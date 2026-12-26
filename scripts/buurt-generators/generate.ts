@@ -81,8 +81,9 @@ export function namedStreets(): GenStreet[] {
   return ways.filter(w => w.name && STREET_CLASSES.has(w.highway ?? '')).flatMap(w => (w.paths ?? [w.path!]).filter(Boolean).map(p => ({ name: w.name!, path: p.map(q => [q[1], q[0]] as const) })));
 }
 
-/** Pands something already describes: a published HouseSpec, a published row front, a model or a building-type instance. */
-export function describedPands(): Set<string> {
+/** Pands something already describes: a published HouseSpec, a published row front, a model or a building-type instance.
+ *  `mine` names the published row fronts a generator made itself and so may make again. */
+export function describedPands(mine: (record: { sources?: { record?: string } }) => boolean = () => false): Set<string> {
   const ids = new Set<string>();
   const norm = (s: string) => s.replace(/^NL\.IMBAG\.Pand\./, '');
   const specDir = `${EXTRACT}/house-specs/14`;
@@ -93,7 +94,7 @@ export function describedPands(): Set<string> {
   }
   const rf = JSON.parse(fs.readFileSync('public/data/front-records/row-front.json', 'utf8'));
   // The generator's own published records (`buurtKit`) do not describe a pand: a re-run regenerates them.
-  for (const r of rf.records ?? []) if (!r.buurtKit) ids.add(norm(String(r.pandId)));
+  for (const r of rf.records ?? []) if (!r.buurtKit && !mine(r)) ids.add(norm(String(r.pandId)));
   const covers = JSON.parse(fs.readFileSync('public/canal-drive/models/covers.json', 'utf8'));
   for (const m of Object.values(covers.models ?? {}) as Array<{ p?: string[] }>) for (const id of m.p ?? []) ids.add(norm(id));
   for (const id of covers.buildingTypes ?? []) ids.add(norm(id));

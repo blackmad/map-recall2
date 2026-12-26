@@ -8,7 +8,7 @@
  *                                                   # write every seen building to artifacts/coverage/ride-buildings.json
  *
  * Reads what the game loads: allSpecs() with models/covers.json, building-types/instances.json, landmark kits, and the
- * house-specs extract. A per-house recipe model counts while no block face replaces it.
+ * house-specs extract, and the fronts read from their own photo in the row fronts (not the district templates). A per-house recipe model counts while no block face replaces it.
  *
  * The same run keeps public/canal-drive/data/building-count.json, the totals on the What's New page: `--update` writes it
  * and the check fails while it is out of date.
@@ -24,6 +24,7 @@ import { fullPandId } from '../../src/canalRecall/bagTiles';
 import { bboxOf, buurtLocator, polygonsOf, ringAreaM2, type Buurt } from '../../src/canalRecall/coverage/coverage';
 import type { ViewLike } from '../../src/canalRecall/coverage/described';
 import { buildingCount, countsAsBuilding, onlyRises, type ModelKind, specEvidence, tally, type Evidence } from '../../src/canalRecall/coverage/evidence';
+import { frontEvidence, type FrontLine } from '../../src/canalRecall/photoFronts/generate';
 import { DEFAULT_HELD_CHUNKS } from '../../src/canalRecall/landmarks/ordinaryChunks';
 import { KITS, kitIds } from '../../src/canalRecall/landmarkKits';
 
@@ -73,6 +74,8 @@ function survey(): { list: Building[]; outlineOnly: OutlineOnly[] } {
   for (const kit of KITS) for (const p of resolveSuppressed(index, kitIds(kit)).pands) claim(p, 'kit', kit.name);
   for (const tile of tiles(path.join(EXTRACT, 'house-specs/14')))
     for (const [id, b] of Object.entries(tile.buildings as Record<string, { v?: ViewLike }>)) { const e = specEvidence(b.v); if (e) claim(id, e, 'house spec'); }
+
+  for (const r of readJson(path.join(ROOT, 'public/data/front-records/row-front.json')).records as FrontLine[]) { const e = frontEvidence(r); if (e) claim(fullPandId(r.pandId), e, 'photo front'); }
 
   type Feature = { geometry: { type: string; coordinates: unknown } | null; properties: { code: string; name: string; gebied?: string; stadsdeel?: string } };
   const features = (readJson(path.join(EXTRACT, 'coverage-v1/buurten.json')).features as Feature[]).filter(f => f.geometry);

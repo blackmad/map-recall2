@@ -1,0 +1,5452 @@
+{
+  "version": 1,
+  "district": "rivierenbuurt",
+  "roofSource": "AHN4 DSM/DTM 0.5 m (PDOK WCS, CC0) via scripts/buurt-generators/measure-roofs.ts",
+  "roofs": {
+    "0363100012157438": {
+      "form": "pitched",
+      "frontRiseM": 6.68,
+      "steepRiseM": 6.68,
+      "ridgeM": 17.71,
+      "eavesM": 11.03,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.68 m within 6 m of the front, 6.68 m per metre at the front",
+      "cells": 588
+    },
+    "0363100012161430": {
+      "form": "pitched",
+      "frontRiseM": 4.63,
+      "steepRiseM": 4.15,
+      "ridgeM": 14.81,
+      "eavesM": 10.18,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.63 m within 6 m of the front, 4.15 m per metre at the front",
+      "cells": 438
+    },
+    "0363100012236179": {
+      "form": "pitched",
+      "frontRiseM": 4.1,
+      "steepRiseM": 4.1,
+      "ridgeM": 15.55,
+      "eavesM": 11.45,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.1 m within 6 m of the front, 4.1 m per metre at the front",
+      "cells": 577
+    },
+    "0363100012069874": {
+      "form": "flat",
+      "frontRiseM": 0.25,
+      "ridgeM": 16.7,
+      "eavesM": 16.45,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13 m lower behind",
+      "cells": 1273
+    },
+    "0363100012118264": {
+      "form": "pitched",
+      "frontRiseM": 1.61,
+      "steepRiseM": 1.5,
+      "ridgeM": 15.61,
+      "eavesM": 14,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.61 m within 6 m of the front, 1.5 m per metre at the front",
+      "cells": 481
+    },
+    "0363100012233436": {
+      "form": "pitched",
+      "frontRiseM": 1.59,
+      "steepRiseM": 1.32,
+      "ridgeM": 16.43,
+      "eavesM": 14.84,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.59 m within 6 m of the front, 1.32 m per metre at the front",
+      "cells": 738
+    },
+    "0363100012132011": {
+      "form": "unclear",
+      "frontRiseM": 0.67,
+      "ridgeM": 20.49,
+      "eavesM": 4.99,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.67 m under 1 m but depth spread 15.5 m (a back pitch or a stepped block)",
+      "cells": 1362
+    },
+    "0363100012233697": {
+      "form": "gable-street",
+      "frontRiseM": 10.91,
+      "ridgeM": 18.04,
+      "eavesM": 7.13,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "flat in depth, 10.91 m swing and 3 turns along the street",
+      "cells": 610
+    },
+    "0363100012237043": {
+      "form": "gable-street",
+      "frontRiseM": 1.01,
+      "ridgeM": 17.68,
+      "eavesM": 16.67,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "flat in depth, 1.01 m swing and 2 turns along the street",
+      "cells": 678
+    },
+    "0363100012165149": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.48,
+      "ridgeM": 14.51,
+      "eavesM": 13.03,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.48 m within 6 m but only 0.89 m per metre at the front: hidden over the eaves",
+      "cells": 661
+    },
+    "0363100012160591": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.29,
+      "ridgeM": 16.97,
+      "eavesM": 15.68,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.29 m within 6 m but only 1.18 m per metre at the front: hidden over the eaves",
+      "cells": 421
+    },
+    "0363100012163756": {
+      "form": "pitched",
+      "frontRiseM": 2.19,
+      "steepRiseM": 2.19,
+      "ridgeM": 16.51,
+      "eavesM": 14.32,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.19 m within 6 m of the front, 2.19 m per metre at the front",
+      "cells": 490
+    },
+    "0363100012162750": {
+      "form": "pitched",
+      "frontRiseM": 1.86,
+      "steepRiseM": 1.86,
+      "ridgeM": 15.88,
+      "eavesM": 14.03,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.86 m within 6 m of the front, 1.86 m per metre at the front",
+      "cells": 432
+    },
+    "0363100012105690": {
+      "form": "pitched",
+      "frontRiseM": 5.14,
+      "steepRiseM": 5.14,
+      "ridgeM": 17.7,
+      "eavesM": 12.56,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.14 m within 6 m of the front, 5.14 m per metre at the front",
+      "cells": 512
+    },
+    "0363100012142706": {
+      "form": "pitched",
+      "frontRiseM": 2,
+      "steepRiseM": 1.48,
+      "ridgeM": 18.48,
+      "eavesM": 16.48,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2 m within 6 m of the front, 1.48 m per metre at the front",
+      "cells": 481
+    },
+    "0363100012156613": {
+      "form": "pitched",
+      "frontRiseM": 4.99,
+      "steepRiseM": 4.99,
+      "ridgeM": 11.55,
+      "eavesM": 6.56,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.99 m within 6 m of the front, 4.99 m per metre at the front",
+      "cells": 588
+    },
+    "0363100012123015": {
+      "form": "pitched",
+      "frontRiseM": 3.89,
+      "steepRiseM": 3.89,
+      "ridgeM": 18.06,
+      "eavesM": 14.17,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.89 m within 6 m of the front, 3.89 m per metre at the front",
+      "cells": 989
+    },
+    "0363100012236340": {
+      "form": "pitched",
+      "frontRiseM": 3.36,
+      "steepRiseM": 2.17,
+      "ridgeM": 14.32,
+      "eavesM": 10.96,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.36 m within 6 m of the front, 2.17 m per metre at the front",
+      "cells": 501
+    },
+    "0363100012150713": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.24,
+      "ridgeM": 17.47,
+      "eavesM": 16.23,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.24 m within 6 m but only 1.14 m per metre at the front: hidden over the eaves",
+      "cells": 375
+    },
+    "0363100012235978": {
+      "form": "pitched",
+      "frontRiseM": 4.97,
+      "steepRiseM": 4.71,
+      "ridgeM": 17.44,
+      "eavesM": 12.47,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.97 m within 6 m of the front, 2.36 m per metre at the front",
+      "cells": 1285
+    },
+    "0363100012108862": {
+      "form": "pitched",
+      "frontRiseM": 6.66,
+      "steepRiseM": 6.66,
+      "ridgeM": 16.41,
+      "eavesM": 9.76,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.66 m within 6 m of the front, 5.2 m per metre at the front",
+      "cells": 616
+    },
+    "0363100012080119": {
+      "form": "pitched",
+      "frontRiseM": 8.2,
+      "steepRiseM": 8.2,
+      "ridgeM": 16.28,
+      "eavesM": 8.09,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 8.2 m within 6 m of the front, 6.88 m per metre at the front",
+      "cells": 571
+    },
+    "0363100012237136": {
+      "form": "pitched",
+      "frontRiseM": 4.26,
+      "steepRiseM": 2.07,
+      "ridgeM": 21.43,
+      "eavesM": 17.17,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.26 m within 6 m of the front, 2.07 m per metre at the front",
+      "cells": 2233
+    },
+    "0363100012090664": {
+      "form": "unclear",
+      "frontRiseM": 0.95,
+      "ridgeM": 15.01,
+      "eavesM": 13.97,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.95 m under 1 m but depth spread 1.23 m (a back pitch or a stepped block)",
+      "cells": 511
+    },
+    "0363100012237013": {
+      "form": "pitched",
+      "frontRiseM": 7.19,
+      "steepRiseM": 4.26,
+      "ridgeM": 18.49,
+      "eavesM": 11.3,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.19 m within 6 m of the front, 4.26 m per metre at the front",
+      "cells": 518
+    },
+    "0363100012104047": {
+      "form": "unclear",
+      "frontRiseM": 0.52,
+      "ridgeM": 13.36,
+      "eavesM": 10.77,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.52 m under 1 m but depth spread 2.6 m (a back pitch or a stepped block)",
+      "cells": 468
+    },
+    "0363100012236783": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.27,
+      "ridgeM": 18.55,
+      "eavesM": 16.28,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.27 m within 6 m but only 1.27 m per metre at the front: hidden over the eaves",
+      "cells": 2841
+    },
+    "0363100012158500": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.04,
+      "ridgeM": 11.66,
+      "eavesM": 10.63,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.04 m within 6 m but only 0.59 m per metre at the front: hidden over the eaves",
+      "cells": 596
+    },
+    "0363100012165160": {
+      "form": "flat",
+      "frontRiseM": 0.04,
+      "ridgeM": 12.46,
+      "eavesM": 12.42,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.1 m",
+      "cells": 273
+    },
+    "0363100012068214": {
+      "form": "flat",
+      "frontRiseM": 0.18,
+      "ridgeM": 17.79,
+      "eavesM": 17.62,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 3.07 m lower behind",
+      "cells": 3545
+    },
+    "0363100012087604": {
+      "form": "pitched",
+      "frontRiseM": 2.87,
+      "steepRiseM": 2.23,
+      "ridgeM": 19.88,
+      "eavesM": 17.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.87 m within 6 m of the front, 2.23 m per metre at the front",
+      "cells": 1913
+    },
+    "0363100012088619": {
+      "form": "pitched",
+      "frontRiseM": 1.91,
+      "steepRiseM": 1.7,
+      "ridgeM": 13.36,
+      "eavesM": 11.45,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.91 m within 6 m of the front, 1.7 m per metre at the front",
+      "cells": 673
+    },
+    "0363100012145693": {
+      "form": "flat",
+      "frontRiseM": 0.38,
+      "ridgeM": 19.91,
+      "eavesM": 19.36,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 16.34 m lower behind",
+      "cells": 2335
+    },
+    "0363100012140291": {
+      "form": "pitched",
+      "frontRiseM": 3.65,
+      "steepRiseM": 0,
+      "ridgeM": 22.37,
+      "eavesM": 18.72,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.65 m within 6 m of the front, 1.77 m per metre at the front",
+      "cells": 2470
+    },
+    "0363100012110784": {
+      "form": "pitched",
+      "frontRiseM": 2.7,
+      "steepRiseM": 2.7,
+      "ridgeM": 19.94,
+      "eavesM": 17.24,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.7 m within 6 m of the front, 1.35 m per metre at the front",
+      "cells": 398
+    },
+    "0363100012072277": {
+      "form": "pitched",
+      "frontRiseM": 2.91,
+      "steepRiseM": 2.91,
+      "ridgeM": 19.28,
+      "eavesM": 16.37,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.91 m within 6 m of the front, 1.72 m per metre at the front",
+      "cells": 954
+    },
+    "0363100012062487": {
+      "form": "pitched",
+      "frontRiseM": 2.23,
+      "steepRiseM": 2.23,
+      "ridgeM": 18.49,
+      "eavesM": 16.26,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.23 m within 6 m of the front, 2.23 m per metre at the front",
+      "cells": 3238
+    },
+    "0363100012128897": {
+      "form": "gable-street",
+      "frontRiseM": 7.85,
+      "ridgeM": 11.92,
+      "eavesM": 4.07,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "flat in depth, 7.85 m swing and 3 turns along the street",
+      "cells": 731
+    },
+    "0363100012118867": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.88,
+      "ridgeM": 15.03,
+      "eavesM": 12.14,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.88 m within 6 m but only 0.13 m per metre at the front: hidden over the eaves",
+      "cells": 986
+    },
+    "0363100012233449": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.09,
+      "ridgeM": 16.84,
+      "eavesM": 14.74,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.09 m within 6 m but only 1.15 m per metre at the front: hidden over the eaves",
+      "cells": 2246
+    },
+    "0363100012146540": {
+      "form": "pitched",
+      "frontRiseM": 4.06,
+      "steepRiseM": 4.03,
+      "ridgeM": 14.71,
+      "eavesM": 10.66,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.06 m within 6 m of the front, 4.03 m per metre at the front",
+      "cells": 1622
+    },
+    "0363100012101603": {
+      "form": "flat",
+      "frontRiseM": 0.2,
+      "ridgeM": 11.7,
+      "eavesM": 11.5,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 4.5 m lower behind",
+      "cells": 518
+    },
+    "0363100012153520": {
+      "form": "unclear",
+      "frontRiseM": 0.75,
+      "ridgeM": 16.04,
+      "eavesM": 15.12,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.75 m under 1 m but depth spread 0.92 m (a back pitch or a stepped block)",
+      "cells": 762
+    },
+    "0363100012151463": {
+      "form": "pitched",
+      "frontRiseM": 3.63,
+      "steepRiseM": 2.7,
+      "ridgeM": 23.05,
+      "eavesM": 19.42,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.63 m within 6 m of the front, 1.63 m per metre at the front",
+      "cells": 400
+    },
+    "0363100012160301": {
+      "form": "pitched",
+      "frontRiseM": 1.74,
+      "steepRiseM": 1.52,
+      "ridgeM": 14.31,
+      "eavesM": 12.57,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.74 m within 6 m of the front, 1.52 m per metre at the front",
+      "cells": 441
+    },
+    "0363100012189744": {
+      "form": "pitched",
+      "frontRiseM": 1.68,
+      "steepRiseM": 1.67,
+      "ridgeM": 16.9,
+      "eavesM": 15.22,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.68 m within 6 m of the front, 1.67 m per metre at the front",
+      "cells": 643
+    },
+    "0363100012212817": {
+      "form": "pitched",
+      "frontRiseM": 1.55,
+      "steepRiseM": 1.55,
+      "ridgeM": 16.89,
+      "eavesM": 15.33,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.55 m within 6 m of the front, 1.55 m per metre at the front",
+      "cells": 628
+    },
+    "0363100012132563": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 14.61,
+      "eavesM": 14.61,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 3.84 m lower behind",
+      "cells": 466
+    },
+    "0363100012233583": {
+      "form": "pitched",
+      "frontRiseM": 1.41,
+      "steepRiseM": 1.41,
+      "ridgeM": 18.76,
+      "eavesM": 17.35,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.41 m within 6 m of the front, 1.41 m per metre at the front",
+      "cells": 1048
+    },
+    "0363100012236242": {
+      "form": "flat",
+      "frontRiseM": 0.45,
+      "ridgeM": 14.51,
+      "eavesM": 14.05,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 1.11 m lower behind",
+      "cells": 421
+    },
+    "0363100012236106": {
+      "form": "hidden-pitch",
+      "frontRiseM": 4.72,
+      "ridgeM": 16.32,
+      "eavesM": 11.6,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 4.72 m within 6 m but only 0.58 m per metre at the front: hidden over the eaves",
+      "cells": 1334
+    },
+    "0363100012156856": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.65,
+      "ridgeM": 16.51,
+      "eavesM": 14.86,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.65 m within 6 m but only 1.11 m per metre at the front: hidden over the eaves",
+      "cells": 514
+    },
+    "0363100012162581": {
+      "form": "pitched",
+      "frontRiseM": 4.47,
+      "steepRiseM": 4.11,
+      "ridgeM": 14.18,
+      "eavesM": 9.71,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.47 m within 6 m of the front, 4.11 m per metre at the front",
+      "cells": 434
+    },
+    "0363100012237303": {
+      "form": "pitched",
+      "frontRiseM": 1.98,
+      "steepRiseM": 1.6,
+      "ridgeM": 18.71,
+      "eavesM": 16.72,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.98 m within 6 m of the front, 1.6 m per metre at the front",
+      "cells": 382
+    },
+    "0363100012142717": {
+      "form": "pitched",
+      "frontRiseM": 6.29,
+      "steepRiseM": 5.09,
+      "ridgeM": 15.23,
+      "eavesM": 8.94,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.29 m within 6 m of the front, 5.09 m per metre at the front",
+      "cells": 2549
+    },
+    "0363100012236941": {
+      "form": "pitched",
+      "frontRiseM": 6.74,
+      "steepRiseM": 6.47,
+      "ridgeM": 15.5,
+      "eavesM": 8.75,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.74 m within 6 m of the front, 6.47 m per metre at the front",
+      "cells": 2359
+    },
+    "0363100012166937": {
+      "form": "pitched",
+      "frontRiseM": 3.33,
+      "steepRiseM": 3.22,
+      "ridgeM": 14.35,
+      "eavesM": 11.02,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.33 m within 6 m of the front, 3.22 m per metre at the front",
+      "cells": 2548
+    },
+    "0363100012237149": {
+      "form": "pitched",
+      "frontRiseM": 4.33,
+      "steepRiseM": 3.66,
+      "ridgeM": 12.23,
+      "eavesM": 7.91,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.33 m within 6 m of the front, 2.21 m per metre at the front",
+      "cells": 923
+    },
+    "0363100012105881": {
+      "form": "pitched",
+      "frontRiseM": 2.89,
+      "steepRiseM": 2.2,
+      "ridgeM": 14.86,
+      "eavesM": 11.97,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.89 m within 6 m of the front, 2.2 m per metre at the front",
+      "cells": 677
+    },
+    "0363100012082864": {
+      "form": "flat",
+      "frontRiseM": 0.2,
+      "ridgeM": 16.05,
+      "eavesM": 15.85,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 6.2 m lower behind",
+      "cells": 1863
+    },
+    "0363100012113133": {
+      "form": "flat",
+      "frontRiseM": 0.13,
+      "ridgeM": 16.13,
+      "eavesM": 16,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.36 m",
+      "cells": 449
+    },
+    "0363100012142316": {
+      "form": "flat",
+      "frontRiseM": 0.23,
+      "ridgeM": 16.18,
+      "eavesM": 15.92,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.56 m",
+      "cells": 448
+    },
+    "0363100012071575": {
+      "form": "pitched",
+      "frontRiseM": 2.78,
+      "steepRiseM": 2.74,
+      "ridgeM": 15.99,
+      "eavesM": 13.2,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.78 m within 6 m of the front, 2.74 m per metre at the front",
+      "cells": 931
+    },
+    "0363100012112080": {
+      "form": "pitched",
+      "frontRiseM": 12.2,
+      "steepRiseM": 12.15,
+      "ridgeM": 16.06,
+      "eavesM": 3.86,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 12.2 m within 6 m of the front, 12.15 m per metre at the front",
+      "cells": 923
+    },
+    "0363100012143077": {
+      "form": "flat",
+      "frontRiseM": 0.19,
+      "ridgeM": 16.22,
+      "eavesM": 16.04,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 10.58 m lower behind",
+      "cells": 978
+    },
+    "0363100012109511": {
+      "form": "flat",
+      "frontRiseM": 0.27,
+      "ridgeM": 16.77,
+      "eavesM": 16.5,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.28 m",
+      "cells": 471
+    },
+    "0363100012084325": {
+      "form": "flat",
+      "frontRiseM": 0.14,
+      "ridgeM": 16.12,
+      "eavesM": 15.94,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 0.68 m lower behind",
+      "cells": 906
+    },
+    "0363100012158592": {
+      "form": "pitched",
+      "frontRiseM": 2.33,
+      "steepRiseM": 1.93,
+      "ridgeM": 16.2,
+      "eavesM": 13.88,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.33 m within 6 m of the front, 1.93 m per metre at the front",
+      "cells": 420
+    },
+    "0363100012126826": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 14.18,
+      "eavesM": 14.18,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 0.92 m lower behind",
+      "cells": 619
+    },
+    "0363100012109347": {
+      "form": "flat",
+      "frontRiseM": 0.01,
+      "ridgeM": 15.85,
+      "eavesM": 15.84,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.03 m",
+      "cells": 347
+    },
+    "0363100012163670": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.51,
+      "ridgeM": 18.12,
+      "eavesM": 15.61,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.51 m within 6 m but only 1.25 m per metre at the front: hidden over the eaves",
+      "cells": 453
+    },
+    "0363100012235882": {
+      "form": "pitched",
+      "frontRiseM": 3.75,
+      "steepRiseM": 2.89,
+      "ridgeM": 14.44,
+      "eavesM": 10.69,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.75 m within 6 m of the front, 1.45 m per metre at the front",
+      "cells": 4068
+    },
+    "0363100012092581": {
+      "form": "pitched",
+      "frontRiseM": 4.62,
+      "steepRiseM": 4.56,
+      "ridgeM": 16.73,
+      "eavesM": 12.11,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.62 m within 6 m of the front, 2.28 m per metre at the front",
+      "cells": 668
+    },
+    "0363100012144118": {
+      "form": "flat",
+      "frontRiseM": 0.74,
+      "ridgeM": 19.02,
+      "eavesM": 18.26,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 2.24 m lower behind",
+      "cells": 831
+    },
+    "0363100012236794": {
+      "form": "pitched",
+      "frontRiseM": 5.43,
+      "steepRiseM": 3.98,
+      "ridgeM": 15.67,
+      "eavesM": 10.23,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.43 m within 6 m of the front, 3.98 m per metre at the front",
+      "cells": 898
+    },
+    "0363100012114350": {
+      "form": "pitched",
+      "frontRiseM": 6.46,
+      "steepRiseM": 5.32,
+      "ridgeM": 16.25,
+      "eavesM": 9.79,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.46 m within 6 m of the front, 5.32 m per metre at the front",
+      "cells": 431
+    },
+    "0363100012236293": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.22,
+      "ridgeM": 19.24,
+      "eavesM": 18.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.22 m within 6 m but only 0.42 m per metre at the front: hidden over the eaves",
+      "cells": 6036
+    },
+    "0363100012117061": {
+      "form": "pitched",
+      "frontRiseM": 3.33,
+      "steepRiseM": 2.15,
+      "ridgeM": 16.91,
+      "eavesM": 13.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.33 m within 6 m of the front, 2.15 m per metre at the front",
+      "cells": 689
+    },
+    "0363100012122255": {
+      "form": "pitched",
+      "frontRiseM": 3.07,
+      "steepRiseM": 3.04,
+      "ridgeM": 9.54,
+      "eavesM": 6.47,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.07 m within 6 m of the front, 3.04 m per metre at the front",
+      "cells": 2238
+    },
+    "0363100012123541": {
+      "form": "pitched",
+      "frontRiseM": 2.82,
+      "steepRiseM": 2.21,
+      "ridgeM": 13.45,
+      "eavesM": 10.63,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.82 m within 6 m of the front, 2.21 m per metre at the front",
+      "cells": 757
+    },
+    "0363100012089576": {
+      "form": "flat",
+      "frontRiseM": 0.76,
+      "ridgeM": 15.53,
+      "eavesM": 14.77,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 4.54 m lower behind",
+      "cells": 543
+    },
+    "0363100012237313": {
+      "form": "flat",
+      "frontRiseM": 0.06,
+      "ridgeM": 11.65,
+      "eavesM": 11.32,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 1.26 m lower behind",
+      "cells": 959
+    },
+    "0363100012083881": {
+      "form": "pitched",
+      "frontRiseM": 2.58,
+      "steepRiseM": 2.24,
+      "ridgeM": 18.54,
+      "eavesM": 15.96,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.58 m within 6 m of the front, 2.24 m per metre at the front",
+      "cells": 732
+    },
+    "0363100012065248": {
+      "form": "flat",
+      "frontRiseM": 0.02,
+      "ridgeM": 13.34,
+      "eavesM": 13.31,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 0.91 m lower behind",
+      "cells": 565
+    },
+    "0363100012108371": {
+      "form": "pitched",
+      "frontRiseM": 1.83,
+      "steepRiseM": 1.55,
+      "ridgeM": 17.48,
+      "eavesM": 15.65,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.83 m within 6 m of the front, 1.55 m per metre at the front",
+      "cells": 420
+    },
+    "0363100012118196": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.71,
+      "ridgeM": 17.59,
+      "eavesM": 15.88,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.71 m within 6 m but only 0.9 m per metre at the front: hidden over the eaves",
+      "cells": 644
+    },
+    "0363100012099490": {
+      "form": "pitched",
+      "frontRiseM": 2.64,
+      "steepRiseM": 2.5,
+      "ridgeM": 16.38,
+      "eavesM": 13.74,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.64 m within 6 m of the front, 2.5 m per metre at the front",
+      "cells": 539
+    },
+    "0363100012099258": {
+      "form": "pitched",
+      "frontRiseM": 1.91,
+      "steepRiseM": 1.91,
+      "ridgeM": 16.2,
+      "eavesM": 14.29,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.91 m within 6 m of the front, 1.91 m per metre at the front",
+      "cells": 594
+    },
+    "0363100012080690": {
+      "form": "pitched",
+      "frontRiseM": 1.66,
+      "steepRiseM": 1.54,
+      "ridgeM": 14.26,
+      "eavesM": 12.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.66 m within 6 m of the front, 1.54 m per metre at the front",
+      "cells": 697
+    },
+    "0363100012154873": {
+      "form": "pitched",
+      "frontRiseM": 1.33,
+      "steepRiseM": 1.33,
+      "ridgeM": 14,
+      "eavesM": 12.67,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.33 m within 6 m of the front, 1.33 m per metre at the front",
+      "cells": 682
+    },
+    "0363100012123938": {
+      "form": "pitched",
+      "frontRiseM": 3.74,
+      "steepRiseM": 3.5,
+      "ridgeM": 15.49,
+      "eavesM": 11.75,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.74 m within 6 m of the front, 1.75 m per metre at the front",
+      "cells": 1570
+    },
+    "0363100012166483": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.07,
+      "ridgeM": 19.61,
+      "eavesM": 17.55,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.07 m within 6 m but only 0.49 m per metre at the front: hidden over the eaves",
+      "cells": 1649
+    },
+    "0363100012237309": {
+      "form": "pitched",
+      "frontRiseM": 2.47,
+      "steepRiseM": 1.43,
+      "ridgeM": 9.92,
+      "eavesM": 7.45,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.47 m within 6 m of the front, 1.43 m per metre at the front",
+      "cells": 828
+    },
+    "0363100012074834": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.15,
+      "ridgeM": 10.95,
+      "eavesM": 8.81,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.15 m within 6 m but only 0.94 m per metre at the front: hidden over the eaves",
+      "cells": 523
+    },
+    "0363100012117556": {
+      "form": "pitched",
+      "frontRiseM": 1.89,
+      "steepRiseM": 1.84,
+      "ridgeM": 16.69,
+      "eavesM": 14.8,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.89 m within 6 m of the front, 1.84 m per metre at the front",
+      "cells": 492
+    },
+    "0363100012088681": {
+      "form": "pitched",
+      "frontRiseM": 3.07,
+      "steepRiseM": 1.9,
+      "ridgeM": 15.15,
+      "eavesM": 12.08,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.07 m within 6 m of the front, 1.9 m per metre at the front",
+      "cells": 508
+    },
+    "0363100012076671": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.04,
+      "ridgeM": 17.92,
+      "eavesM": 15.88,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.04 m within 6 m but only -0.01 m per metre at the front: hidden over the eaves",
+      "cells": 838
+    },
+    "0363100012105845": {
+      "form": "pitched",
+      "frontRiseM": 2.34,
+      "steepRiseM": 2.34,
+      "ridgeM": 15.41,
+      "eavesM": 13.07,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.34 m within 6 m of the front, 1.31 m per metre at the front",
+      "cells": 827
+    },
+    "0363100012109938": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.36,
+      "ridgeM": 17.04,
+      "eavesM": 15.68,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.36 m within 6 m but only 1.16 m per metre at the front: hidden over the eaves",
+      "cells": 394
+    },
+    "0363100012151014": {
+      "form": "pitched",
+      "frontRiseM": 2.66,
+      "steepRiseM": 2.66,
+      "ridgeM": 15.06,
+      "eavesM": 12.4,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.66 m within 6 m of the front, 1.33 m per metre at the front",
+      "cells": 461
+    },
+    "0363100012157314": {
+      "form": "pitched",
+      "frontRiseM": 2.53,
+      "steepRiseM": 1.76,
+      "ridgeM": 13.98,
+      "eavesM": 11.44,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.53 m within 6 m of the front, 1.76 m per metre at the front",
+      "cells": 424
+    },
+    "0363100012158223": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.84,
+      "ridgeM": 11.96,
+      "eavesM": 10.12,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.84 m within 6 m but only 0.65 m per metre at the front: hidden over the eaves",
+      "cells": 417
+    },
+    "0363100012163599": {
+      "form": "hidden-pitch",
+      "frontRiseM": 4.03,
+      "ridgeM": 13.18,
+      "eavesM": 9.15,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 4.03 m within 6 m but only 0.15 m per metre at the front: hidden over the eaves",
+      "cells": 263
+    },
+    "0363100012159941": {
+      "form": "unclear",
+      "frontRiseM": 0.99,
+      "ridgeM": 15.89,
+      "eavesM": 14.76,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.99 m under 1 m but depth spread 1.13 m (a back pitch or a stepped block)",
+      "cells": 687
+    },
+    "0363100012236680": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 12.77,
+      "eavesM": 12.77,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.63 m",
+      "cells": 1048
+    },
+    "0363100012158554": {
+      "form": "flat",
+      "frontRiseM": 0.15,
+      "ridgeM": 14.85,
+      "eavesM": 14.7,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.46 m",
+      "cells": 275
+    },
+    "0363100012166235": {
+      "form": "pitched",
+      "frontRiseM": 2.68,
+      "steepRiseM": 2.6,
+      "ridgeM": 15.51,
+      "eavesM": 12.83,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.68 m within 6 m of the front, 2.6 m per metre at the front",
+      "cells": 658
+    },
+    "0363100012236245": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 14.24,
+      "eavesM": 14.24,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.09 m",
+      "cells": 461
+    },
+    "0363100012236925": {
+      "form": "flat",
+      "frontRiseM": 0.25,
+      "ridgeM": 20.77,
+      "eavesM": 20.52,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 17.6 m lower behind",
+      "cells": 4923
+    },
+    "0363100012237144": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.84,
+      "ridgeM": 18.93,
+      "eavesM": 16.09,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.84 m within 6 m but only 0.82 m per metre at the front: hidden over the eaves",
+      "cells": 1520
+    },
+    "0363100012064881": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.35,
+      "ridgeM": 16.46,
+      "eavesM": 15.11,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.35 m within 6 m but only 0.31 m per metre at the front: hidden over the eaves",
+      "cells": 835
+    },
+    "0363100012088593": {
+      "form": "hidden-pitch",
+      "frontRiseM": 3.69,
+      "ridgeM": 13.61,
+      "eavesM": 9.93,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 3.69 m within 6 m but only 0.93 m per metre at the front: hidden over the eaves",
+      "cells": 696
+    },
+    "0363100012157424": {
+      "form": "pitched",
+      "frontRiseM": 4.74,
+      "steepRiseM": 4.74,
+      "ridgeM": 17.49,
+      "eavesM": 12.75,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.74 m within 6 m of the front, 4.74 m per metre at the front",
+      "cells": 589
+    },
+    "0363100012233490": {
+      "form": "pitched",
+      "frontRiseM": 4.47,
+      "steepRiseM": 2.99,
+      "ridgeM": 15.25,
+      "eavesM": 10.78,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.47 m within 6 m of the front, 2.99 m per metre at the front",
+      "cells": 541
+    },
+    "0363100012236288": {
+      "form": "pitched",
+      "frontRiseM": 4.15,
+      "steepRiseM": 1.45,
+      "ridgeM": 16.63,
+      "eavesM": 12.48,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.15 m within 6 m of the front, 1.45 m per metre at the front",
+      "cells": 1942
+    },
+    "0363100012132812": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.9,
+      "ridgeM": 21.74,
+      "eavesM": 18.84,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.9 m within 6 m but only 1.28 m per metre at the front: hidden over the eaves",
+      "cells": 2305
+    },
+    "0363100012150854": {
+      "form": "pitched",
+      "frontRiseM": 4.73,
+      "steepRiseM": 4.56,
+      "ridgeM": 17.63,
+      "eavesM": 12.9,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.73 m within 6 m of the front, 4.56 m per metre at the front",
+      "cells": 628
+    },
+    "0363100012079951": {
+      "form": "pitched",
+      "frontRiseM": 7.67,
+      "steepRiseM": 5.98,
+      "ridgeM": 18.23,
+      "eavesM": 10.56,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.67 m within 6 m of the front, 5.98 m per metre at the front",
+      "cells": 843
+    },
+    "0363100012140135": {
+      "form": "unclear",
+      "frontRiseM": 0.85,
+      "ridgeM": 17.2,
+      "eavesM": 16.34,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.85 m under 1 m but depth spread 5.56 m (a back pitch or a stepped block)",
+      "cells": 458
+    },
+    "0363100012155454": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.18,
+      "ridgeM": 17.73,
+      "eavesM": 16.55,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.18 m within 6 m but only 1.03 m per metre at the front: hidden over the eaves",
+      "cells": 341
+    },
+    "0363100012165520": {
+      "form": "flat",
+      "frontRiseM": 0.74,
+      "ridgeM": 16.07,
+      "eavesM": 15.33,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.74 m",
+      "cells": 510
+    },
+    "0363100012233691": {
+      "form": "pitched",
+      "frontRiseM": 6.64,
+      "steepRiseM": 6.64,
+      "ridgeM": 18.77,
+      "eavesM": 12.13,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.64 m within 6 m of the front, 5.37 m per metre at the front",
+      "cells": 541
+    },
+    "0363100012236564": {
+      "form": "pitched",
+      "frontRiseM": 3.47,
+      "steepRiseM": 3,
+      "ridgeM": 18.37,
+      "eavesM": 14.9,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.47 m within 6 m of the front, 3 m per metre at the front",
+      "cells": 389
+    },
+    "0363100012116940": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.53,
+      "ridgeM": 20.4,
+      "eavesM": 17.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.53 m within 6 m but only 1.27 m per metre at the front: hidden over the eaves",
+      "cells": 550
+    },
+    "0363100012121060": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.95,
+      "ridgeM": 14.49,
+      "eavesM": 12.54,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.95 m within 6 m but only 1.27 m per metre at the front: hidden over the eaves",
+      "cells": 809
+    },
+    "0363100012236848": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.01,
+      "ridgeM": 17.7,
+      "eavesM": 16.69,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.01 m within 6 m but only 0.5 m per metre at the front: hidden over the eaves",
+      "cells": 1893
+    },
+    "0363100012157606": {
+      "form": "unclear",
+      "frontRiseM": 0.66,
+      "ridgeM": 17.08,
+      "eavesM": 16.2,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.66 m under 1 m but depth spread 0.88 m (a back pitch or a stepped block)",
+      "cells": 749
+    },
+    "0363100012236885": {
+      "form": "pitched",
+      "frontRiseM": 3.68,
+      "steepRiseM": 3.39,
+      "ridgeM": 13.29,
+      "eavesM": 9.6,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.68 m within 6 m of the front, 3.39 m per metre at the front",
+      "cells": 736
+    },
+    "0363100012063666": {
+      "form": "unclear",
+      "frontRiseM": 0.88,
+      "ridgeM": 14.47,
+      "eavesM": 13.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.88 m under 1 m but depth spread 0.88 m (a back pitch or a stepped block)",
+      "cells": 291
+    },
+    "0363100012160975": {
+      "form": "flat",
+      "frontRiseM": 0.51,
+      "ridgeM": 15.19,
+      "eavesM": 14.67,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.52 m",
+      "cells": 819
+    },
+    "0363100012154126": {
+      "form": "pitched",
+      "frontRiseM": 3.35,
+      "steepRiseM": 3.35,
+      "ridgeM": 18.33,
+      "eavesM": 14.98,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.35 m within 6 m of the front, 3.35 m per metre at the front",
+      "cells": 659
+    },
+    "0363100012162100": {
+      "form": "pitched",
+      "frontRiseM": 1.79,
+      "steepRiseM": 1.68,
+      "ridgeM": 15.52,
+      "eavesM": 13.73,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.79 m within 6 m of the front, 1.68 m per metre at the front",
+      "cells": 748
+    },
+    "0363100012153540": {
+      "form": "pitched",
+      "frontRiseM": 3.96,
+      "steepRiseM": 2.1,
+      "ridgeM": 17.55,
+      "eavesM": 13.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.96 m within 6 m of the front, 2.1 m per metre at the front",
+      "cells": 327
+    },
+    "0363100012166699": {
+      "form": "pitched",
+      "frontRiseM": 1.61,
+      "steepRiseM": 1.54,
+      "ridgeM": 17.35,
+      "eavesM": 15.74,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.61 m within 6 m of the front, 1.54 m per metre at the front",
+      "cells": 333
+    },
+    "0363100012236673": {
+      "form": "unclear",
+      "frontRiseM": 0.6,
+      "ridgeM": 20.32,
+      "eavesM": 19.04,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.6 m under 1 m but depth spread 2.28 m (a back pitch or a stepped block)",
+      "cells": 2356
+    },
+    "0363100012093138": {
+      "form": "pitched",
+      "frontRiseM": 2.82,
+      "steepRiseM": 2.58,
+      "ridgeM": 20.57,
+      "eavesM": 17.75,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.82 m within 6 m of the front, 1.31 m per metre at the front",
+      "cells": 2117
+    },
+    "0363100012094362": {
+      "form": "flat",
+      "frontRiseM": 0.04,
+      "ridgeM": 16.28,
+      "eavesM": 16.24,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13.18 m lower behind",
+      "cells": 426
+    },
+    "0363100012101742": {
+      "form": "flat",
+      "frontRiseM": 0.08,
+      "ridgeM": 16.27,
+      "eavesM": 16.19,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13.15 m lower behind",
+      "cells": 428
+    },
+    "0363100012166217": {
+      "form": "pitched",
+      "frontRiseM": 4.07,
+      "steepRiseM": 1.47,
+      "ridgeM": 20.19,
+      "eavesM": 16.12,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.07 m within 6 m of the front, 1.47 m per metre at the front",
+      "cells": 343
+    },
+    "0363100012163763": {
+      "form": "pitched",
+      "frontRiseM": 2.8,
+      "steepRiseM": 2.4,
+      "ridgeM": 17.97,
+      "eavesM": 15.17,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.8 m within 6 m of the front, 2.4 m per metre at the front",
+      "cells": 337
+    },
+    "0363100012076301": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 17.51,
+      "eavesM": 17.51,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.51 m",
+      "cells": 378
+    },
+    "0363100012126949": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 13.26,
+      "eavesM": 13.26,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.08 m",
+      "cells": 569
+    },
+    "0363100012092835": {
+      "form": "pitched",
+      "frontRiseM": 4.17,
+      "steepRiseM": 4.06,
+      "ridgeM": 15.9,
+      "eavesM": 11.73,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.17 m within 6 m of the front, 2.11 m per metre at the front",
+      "cells": 573
+    },
+    "0363100012073017": {
+      "form": "flat",
+      "frontRiseM": 0.55,
+      "ridgeM": 13.19,
+      "eavesM": 12.64,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.55 m",
+      "cells": 1880
+    },
+    "0363100012071799": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 17.54,
+      "eavesM": 17.54,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.68 m",
+      "cells": 432
+    },
+    "0363100012117972": {
+      "form": "pitched",
+      "frontRiseM": 2.52,
+      "steepRiseM": 2.38,
+      "ridgeM": 16.26,
+      "eavesM": 13.74,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.52 m within 6 m of the front, 2.38 m per metre at the front",
+      "cells": 377
+    },
+    "0363100012121676": {
+      "form": "pitched",
+      "frontRiseM": 2.55,
+      "steepRiseM": 1.46,
+      "ridgeM": 17.42,
+      "eavesM": 14.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.55 m within 6 m of the front, 1.46 m per metre at the front",
+      "cells": 382
+    },
+    "0363100012143780": {
+      "form": "pitched",
+      "frontRiseM": 2.79,
+      "steepRiseM": 1.85,
+      "ridgeM": 17.51,
+      "eavesM": 14.73,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.79 m within 6 m of the front, 1.85 m per metre at the front",
+      "cells": 312
+    },
+    "0363100012160592": {
+      "form": "pitched",
+      "frontRiseM": 2.42,
+      "steepRiseM": 2.31,
+      "ridgeM": 18.42,
+      "eavesM": 16,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.42 m within 6 m of the front, 2.31 m per metre at the front",
+      "cells": 544
+    },
+    "0363100012237177": {
+      "form": "hidden-pitch",
+      "frontRiseM": 11.96,
+      "ridgeM": 15.42,
+      "eavesM": 3.46,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 11.96 m within 6 m but only 0.09 m per metre at the front: hidden over the eaves",
+      "cells": 836
+    },
+    "0363100012237248": {
+      "form": "hidden-pitch",
+      "frontRiseM": 3.43,
+      "ridgeM": 23.48,
+      "eavesM": 20.05,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 3.43 m within 6 m but only 1.18 m per metre at the front: hidden over the eaves",
+      "cells": 3657
+    },
+    "0363100012150353": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.91,
+      "ridgeM": 19.77,
+      "eavesM": 16.86,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.91 m within 6 m but only 1.07 m per metre at the front: hidden over the eaves",
+      "cells": 737
+    },
+    "0363100012571600": {
+      "form": "hidden-pitch",
+      "frontRiseM": 3.81,
+      "ridgeM": 17.6,
+      "eavesM": 13.8,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 3.81 m within 6 m but only 0.01 m per metre at the front: hidden over the eaves",
+      "cells": 798
+    },
+    "0363100012164118": {
+      "form": "unclear",
+      "frontRiseM": 0.88,
+      "ridgeM": 14.73,
+      "eavesM": 13.71,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.88 m under 1 m but depth spread 1.02 m (a back pitch or a stepped block)",
+      "cells": 398
+    },
+    "0363100012073489": {
+      "form": "flat",
+      "frontRiseM": 0.1,
+      "ridgeM": 7.53,
+      "eavesM": 7.43,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.17 m",
+      "cells": 361
+    },
+    "0363100012078641": {
+      "form": "pitched",
+      "frontRiseM": 2.18,
+      "steepRiseM": 1.87,
+      "ridgeM": 17.2,
+      "eavesM": 15.02,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.18 m within 6 m of the front, 1.87 m per metre at the front",
+      "cells": 326
+    },
+    "0363100012152941": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.1,
+      "ridgeM": 15.7,
+      "eavesM": 14.6,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.1 m within 6 m but only 0.19 m per metre at the front: hidden over the eaves",
+      "cells": 1974
+    },
+    "0363100012099544": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 16.3,
+      "eavesM": 16.3,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13.12 m lower behind",
+      "cells": 449
+    },
+    "0363100012142916": {
+      "form": "flat",
+      "frontRiseM": 0.01,
+      "ridgeM": 16.27,
+      "eavesM": 16.26,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13.1 m lower behind",
+      "cells": 437
+    },
+    "0363100012085825": {
+      "form": "flat",
+      "frontRiseM": 0.09,
+      "ridgeM": 16.97,
+      "eavesM": 16.86,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 12.06 m lower behind",
+      "cells": 1235
+    },
+    "0363100012108582": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 16.54,
+      "eavesM": 16.54,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 5.1 m lower behind",
+      "cells": 421
+    },
+    "0363100012109125": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 16.53,
+      "eavesM": 16.53,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 11.97 m lower behind",
+      "cells": 539
+    },
+    "0363100012076302": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 16.83,
+      "eavesM": 16.83,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13.64 m lower behind",
+      "cells": 488
+    },
+    "0363100012077874": {
+      "form": "pitched",
+      "frontRiseM": 2.26,
+      "steepRiseM": 1.86,
+      "ridgeM": 17.32,
+      "eavesM": 15.05,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.26 m within 6 m of the front, 1.86 m per metre at the front",
+      "cells": 392
+    },
+    "0363100012089211": {
+      "form": "pitched",
+      "frontRiseM": 2.74,
+      "steepRiseM": 2.25,
+      "ridgeM": 17.31,
+      "eavesM": 14.57,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.74 m within 6 m of the front, 2.25 m per metre at the front",
+      "cells": 557
+    },
+    "0363100012161888": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.62,
+      "ridgeM": 18.08,
+      "eavesM": 15.46,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.62 m within 6 m but only 1.13 m per metre at the front: hidden over the eaves",
+      "cells": 780
+    },
+    "0363100012162894": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.12,
+      "ridgeM": 16.89,
+      "eavesM": 15.76,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.12 m within 6 m but only 0.95 m per metre at the front: hidden over the eaves",
+      "cells": 2065
+    },
+    "0363100012236776": {
+      "form": "pitched",
+      "frontRiseM": 14,
+      "steepRiseM": 13.68,
+      "ridgeM": 17.9,
+      "eavesM": 3.9,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 14 m within 6 m of the front, 9.03 m per metre at the front",
+      "cells": 815
+    },
+    "0363100012117884": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.27,
+      "ridgeM": 7.79,
+      "eavesM": 6.52,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.27 m within 6 m but only 1.27 m per metre at the front: hidden over the eaves",
+      "cells": 2296
+    },
+    "0363100012159341": {
+      "form": "pitched",
+      "frontRiseM": 5.24,
+      "steepRiseM": 4.14,
+      "ridgeM": 12.49,
+      "eavesM": 7.25,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.24 m within 6 m of the front, 4.14 m per metre at the front",
+      "cells": 631
+    },
+    "0363100012143090": {
+      "form": "pitched",
+      "frontRiseM": 3.22,
+      "steepRiseM": 1.89,
+      "ridgeM": 13.07,
+      "eavesM": 9.85,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.22 m within 6 m of the front, 1.89 m per metre at the front",
+      "cells": 748
+    },
+    "0363100012153264": {
+      "form": "pitched",
+      "frontRiseM": 3.88,
+      "steepRiseM": 3.55,
+      "ridgeM": 18.48,
+      "eavesM": 14.6,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.88 m within 6 m of the front, 3.55 m per metre at the front",
+      "cells": 663
+    },
+    "0363100012153074": {
+      "form": "pitched",
+      "frontRiseM": 2.47,
+      "steepRiseM": 1.56,
+      "ridgeM": 18.95,
+      "eavesM": 16.47,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.47 m within 6 m of the front, 1.56 m per metre at the front",
+      "cells": 547
+    },
+    "0363100012157873": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.02,
+      "ridgeM": 14.81,
+      "eavesM": 12.78,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.02 m within 6 m but only 0.72 m per metre at the front: hidden over the eaves",
+      "cells": 572
+    },
+    "0363100012160183": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.31,
+      "ridgeM": 18.41,
+      "eavesM": 17.1,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.31 m within 6 m but only 1.27 m per metre at the front: hidden over the eaves",
+      "cells": 561
+    },
+    "0363100012161170": {
+      "form": "pitched",
+      "frontRiseM": 3.25,
+      "steepRiseM": 3.25,
+      "ridgeM": 20.05,
+      "eavesM": 16.8,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.25 m within 6 m of the front, 2.12 m per metre at the front",
+      "cells": 915
+    },
+    "0363100012166564": {
+      "form": "pitched",
+      "frontRiseM": 4.51,
+      "steepRiseM": 4.23,
+      "ridgeM": 12.39,
+      "eavesM": 7.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.51 m within 6 m of the front, 4.23 m per metre at the front",
+      "cells": 327
+    },
+    "0363100012236450": {
+      "form": "pitched",
+      "frontRiseM": 3.19,
+      "steepRiseM": 3.15,
+      "ridgeM": 13.92,
+      "eavesM": 10.73,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.19 m within 6 m of the front, 3.15 m per metre at the front",
+      "cells": 393
+    },
+    "0363100012099107": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.84,
+      "ridgeM": 15.84,
+      "eavesM": 14,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.84 m within 6 m but only 1.09 m per metre at the front: hidden over the eaves",
+      "cells": 646
+    },
+    "0363100012067476": {
+      "form": "pitched",
+      "frontRiseM": 3.74,
+      "steepRiseM": 3.07,
+      "ridgeM": 20.91,
+      "eavesM": 17.17,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.74 m within 6 m of the front, 1.54 m per metre at the front",
+      "cells": 2856
+    },
+    "0363100012236525": {
+      "form": "pitched",
+      "frontRiseM": 3.64,
+      "steepRiseM": 3.29,
+      "ridgeM": 14,
+      "eavesM": 10.36,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.64 m within 6 m of the front, 2.04 m per metre at the front",
+      "cells": 1595
+    },
+    "0363100012154322": {
+      "form": "pitched",
+      "frontRiseM": 2.31,
+      "steepRiseM": 1.43,
+      "ridgeM": 16.28,
+      "eavesM": 13.98,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.31 m within 6 m of the front, 1.43 m per metre at the front",
+      "cells": 309
+    },
+    "0363100012162633": {
+      "form": "flat",
+      "frontRiseM": 0.44,
+      "ridgeM": 17.09,
+      "eavesM": 16.61,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 7.21 m lower behind",
+      "cells": 360
+    },
+    "0363100012164725": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.1,
+      "ridgeM": 16.66,
+      "eavesM": 15.56,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.1 m within 6 m but only 0.62 m per metre at the front: hidden over the eaves",
+      "cells": 375
+    },
+    "0363100012236186": {
+      "form": "pitched",
+      "frontRiseM": 2.45,
+      "steepRiseM": 1.49,
+      "ridgeM": 15.72,
+      "eavesM": 13.27,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.45 m within 6 m of the front, 1.49 m per metre at the front",
+      "cells": 459
+    },
+    "0363100012158668": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.55,
+      "ridgeM": 14.87,
+      "eavesM": 13.32,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.55 m within 6 m but only 1 m per metre at the front: hidden over the eaves",
+      "cells": 420
+    },
+    "0363100012164684": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.94,
+      "ridgeM": 14.93,
+      "eavesM": 13,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.94 m within 6 m but only 1.24 m per metre at the front: hidden over the eaves",
+      "cells": 417
+    },
+    "0363100012155662": {
+      "form": "unclear",
+      "frontRiseM": 0.77,
+      "ridgeM": 11.73,
+      "eavesM": 10.75,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.77 m under 1 m but depth spread 0.97 m (a back pitch or a stepped block)",
+      "cells": 226
+    },
+    "0363100012161826": {
+      "form": "pitched",
+      "frontRiseM": 2.21,
+      "steepRiseM": 1.7,
+      "ridgeM": 11.46,
+      "eavesM": 9.24,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.21 m within 6 m of the front, 1.7 m per metre at the front",
+      "cells": 267
+    },
+    "0363100012156064": {
+      "form": "pitched",
+      "frontRiseM": 3.51,
+      "steepRiseM": 3.51,
+      "ridgeM": 14.09,
+      "eavesM": 10.58,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.51 m within 6 m of the front, 3.51 m per metre at the front",
+      "cells": 417
+    },
+    "0363100012160059": {
+      "form": "pitched",
+      "frontRiseM": 2.05,
+      "steepRiseM": 2.05,
+      "ridgeM": 14.54,
+      "eavesM": 12.49,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.05 m within 6 m of the front, 2.05 m per metre at the front",
+      "cells": 438
+    },
+    "0363100012160882": {
+      "form": "pitched",
+      "frontRiseM": 2.34,
+      "steepRiseM": 2.34,
+      "ridgeM": 13.21,
+      "eavesM": 10.88,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.34 m within 6 m of the front, 2.34 m per metre at the front",
+      "cells": 391
+    },
+    "0363100012158319": {
+      "form": "pitched",
+      "frontRiseM": 5.57,
+      "steepRiseM": 2.91,
+      "ridgeM": 16.96,
+      "eavesM": 11.38,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.57 m within 6 m of the front, 2.91 m per metre at the front",
+      "cells": 382
+    },
+    "0363100012156069": {
+      "form": "pitched",
+      "frontRiseM": 3.73,
+      "steepRiseM": 3.69,
+      "ridgeM": 14.32,
+      "eavesM": 10.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.73 m within 6 m of the front, 3.69 m per metre at the front",
+      "cells": 385
+    },
+    "0363100012159147": {
+      "form": "pitched",
+      "frontRiseM": 2.7,
+      "steepRiseM": 2.7,
+      "ridgeM": 14.66,
+      "eavesM": 11.96,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.7 m within 6 m of the front, 2.7 m per metre at the front",
+      "cells": 464
+    },
+    "0363100012161942": {
+      "form": "pitched",
+      "frontRiseM": 1.8,
+      "steepRiseM": 1.75,
+      "ridgeM": 14.1,
+      "eavesM": 12.29,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.8 m within 6 m of the front, 1.75 m per metre at the front",
+      "cells": 394
+    },
+    "0363100012157060": {
+      "form": "pitched",
+      "frontRiseM": 2.04,
+      "steepRiseM": 2.04,
+      "ridgeM": 12.5,
+      "eavesM": 10.46,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.04 m within 6 m of the front, 2.04 m per metre at the front",
+      "cells": 369
+    },
+    "0363100012152325": {
+      "form": "pitched",
+      "frontRiseM": 7.13,
+      "steepRiseM": 6.94,
+      "ridgeM": 15.81,
+      "eavesM": 8.68,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.13 m within 6 m of the front, 6.94 m per metre at the front",
+      "cells": 422
+    },
+    "0363100012160033": {
+      "form": "pitched",
+      "frontRiseM": 3.51,
+      "steepRiseM": 3.51,
+      "ridgeM": 14.91,
+      "eavesM": 11.4,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.51 m within 6 m of the front, 3.51 m per metre at the front",
+      "cells": 390
+    },
+    "0363100012167239": {
+      "form": "pitched",
+      "frontRiseM": 5.59,
+      "steepRiseM": 4.72,
+      "ridgeM": 15.81,
+      "eavesM": 10.23,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.59 m within 6 m of the front, 4.72 m per metre at the front",
+      "cells": 387
+    },
+    "0363100012235963": {
+      "form": "pitched",
+      "frontRiseM": 10.37,
+      "steepRiseM": 0,
+      "ridgeM": 13.1,
+      "eavesM": 2.73,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 10.37 m within 6 m of the front, 3.2 m per metre at the front",
+      "cells": 488
+    },
+    "0363100012237228": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 15.52,
+      "eavesM": 15.52,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 12.72 m lower behind",
+      "cells": 412
+    },
+    "0363100012114504": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.07,
+      "ridgeM": 17.09,
+      "eavesM": 16.02,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.07 m within 6 m but only 0.8 m per metre at the front: hidden over the eaves",
+      "cells": 338
+    },
+    "0363100012100039": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.6,
+      "ridgeM": 17.67,
+      "eavesM": 16.06,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.6 m within 6 m but only 1.26 m per metre at the front: hidden over the eaves",
+      "cells": 383
+    },
+    "0363100012119536": {
+      "form": "pitched",
+      "frontRiseM": 1.46,
+      "steepRiseM": 1.46,
+      "ridgeM": 16.7,
+      "eavesM": 15.24,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.46 m within 6 m of the front, 1.46 m per metre at the front",
+      "cells": 324
+    },
+    "0363100012144810": {
+      "form": "pitched",
+      "frontRiseM": 1.87,
+      "steepRiseM": 1.87,
+      "ridgeM": 16.91,
+      "eavesM": 15.04,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.87 m within 6 m of the front, 1.87 m per metre at the front",
+      "cells": 413
+    },
+    "0363100012154652": {
+      "form": "unclear",
+      "frontRiseM": 0.88,
+      "ridgeM": 13.1,
+      "eavesM": 12.23,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.88 m under 1 m but depth spread 0.88 m (a back pitch or a stepped block)",
+      "cells": 705
+    },
+    "0363100012097766": {
+      "form": "pitched",
+      "frontRiseM": 2.87,
+      "steepRiseM": 2.87,
+      "ridgeM": 12,
+      "eavesM": 9.13,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.87 m within 6 m of the front, 2.87 m per metre at the front",
+      "cells": 480
+    },
+    "0363100012124673": {
+      "form": "pitched",
+      "frontRiseM": 2.7,
+      "steepRiseM": 2.7,
+      "ridgeM": 11.7,
+      "eavesM": 9.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.7 m within 6 m of the front, 2.7 m per metre at the front",
+      "cells": 465
+    },
+    "0363100012102212": {
+      "form": "pitched",
+      "frontRiseM": 3.11,
+      "steepRiseM": 3.11,
+      "ridgeM": 11.68,
+      "eavesM": 8.57,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.11 m within 6 m of the front, 3.11 m per metre at the front",
+      "cells": 456
+    },
+    "0363100012144606": {
+      "form": "flat",
+      "frontRiseM": 0.56,
+      "ridgeM": 11.25,
+      "eavesM": 10.68,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 1.81 m lower behind",
+      "cells": 434
+    },
+    "0363100012138687": {
+      "form": "pitched",
+      "frontRiseM": 9.62,
+      "steepRiseM": 9.21,
+      "ridgeM": 15.6,
+      "eavesM": 5.98,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 9.62 m within 6 m of the front, 9.21 m per metre at the front",
+      "cells": 538
+    },
+    "0363100012076024": {
+      "form": "pitched",
+      "frontRiseM": 7.35,
+      "steepRiseM": 7.34,
+      "ridgeM": 16.42,
+      "eavesM": 9.07,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.35 m within 6 m of the front, 5.52 m per metre at the front",
+      "cells": 574
+    },
+    "0363100012132257": {
+      "form": "pitched",
+      "frontRiseM": 7.35,
+      "steepRiseM": 7.35,
+      "ridgeM": 15.99,
+      "eavesM": 8.65,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.35 m within 6 m of the front, 6.28 m per metre at the front",
+      "cells": 573
+    },
+    "0363100012131367": {
+      "form": "pitched",
+      "frontRiseM": 7.76,
+      "steepRiseM": 6.97,
+      "ridgeM": 17.27,
+      "eavesM": 9.5,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.76 m within 6 m of the front, 5.47 m per metre at the front",
+      "cells": 573
+    },
+    "0363100012132314": {
+      "form": "pitched",
+      "frontRiseM": 7.75,
+      "steepRiseM": 7.27,
+      "ridgeM": 16.91,
+      "eavesM": 9.17,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.75 m within 6 m of the front, 5.46 m per metre at the front",
+      "cells": 713
+    },
+    "0363100012151883": {
+      "form": "pitched",
+      "frontRiseM": 2.74,
+      "steepRiseM": 2.74,
+      "ridgeM": 20.73,
+      "eavesM": 18,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.74 m within 6 m of the front, 2.74 m per metre at the front",
+      "cells": 792
+    },
+    "0363100012115579": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 16.27,
+      "eavesM": 16.27,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13.21 m lower behind",
+      "cells": 266
+    },
+    "0363100012161406": {
+      "form": "flat",
+      "frontRiseM": 0.47,
+      "ridgeM": 13.15,
+      "eavesM": 12.53,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.62 m",
+      "cells": 275
+    },
+    "0363100012164703": {
+      "form": "pitched",
+      "frontRiseM": 2.71,
+      "steepRiseM": 2.55,
+      "ridgeM": 13.32,
+      "eavesM": 10.61,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.71 m within 6 m of the front, 2.55 m per metre at the front",
+      "cells": 264
+    },
+    "0363100012121675": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 16.04,
+      "eavesM": 16.04,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 13.29 m lower behind",
+      "cells": 1565
+    },
+    "0363100012164557": {
+      "form": "pitched",
+      "frontRiseM": 4.04,
+      "steepRiseM": 3.91,
+      "ridgeM": 11.37,
+      "eavesM": 7.33,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.04 m within 6 m of the front, 3.91 m per metre at the front",
+      "cells": 230
+    },
+    "0363100012153606": {
+      "form": "pitched",
+      "frontRiseM": 2.69,
+      "steepRiseM": 2.58,
+      "ridgeM": 12.29,
+      "eavesM": 9.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.69 m within 6 m of the front, 2.58 m per metre at the front",
+      "cells": 320
+    },
+    "0363100012161390": {
+      "form": "pitched",
+      "frontRiseM": 3.03,
+      "steepRiseM": 3.03,
+      "ridgeM": 12.12,
+      "eavesM": 9.1,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.03 m within 6 m of the front, 3.03 m per metre at the front",
+      "cells": 309
+    },
+    "0363100012145293": {
+      "form": "pitched",
+      "frontRiseM": 5.25,
+      "steepRiseM": 4.69,
+      "ridgeM": 13.37,
+      "eavesM": 8.12,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.25 m within 6 m of the front, 4.69 m per metre at the front",
+      "cells": 623
+    },
+    "0363100012118112": {
+      "form": "pitched",
+      "frontRiseM": 2.51,
+      "steepRiseM": 1.9,
+      "ridgeM": 13.38,
+      "eavesM": 10.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.51 m within 6 m of the front, 1.9 m per metre at the front",
+      "cells": 612
+    },
+    "0363100012075909": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 17.09,
+      "eavesM": 17.09,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.06 m",
+      "cells": 497
+    },
+    "0363100012078857": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.22,
+      "ridgeM": 18.61,
+      "eavesM": 17.4,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.22 m within 6 m but only 0.35 m per metre at the front: hidden over the eaves",
+      "cells": 495
+    },
+    "0363100012087585": {
+      "form": "flat",
+      "frontRiseM": 0.1,
+      "ridgeM": 17.64,
+      "eavesM": 17.54,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 7.64 m lower behind",
+      "cells": 436
+    },
+    "0363100012090597": {
+      "form": "unclear",
+      "frontRiseM": 0.83,
+      "ridgeM": 18.59,
+      "eavesM": 17.43,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.83 m under 1 m but depth spread 9.09 m (a back pitch or a stepped block)",
+      "cells": 470
+    },
+    "0363100012091029": {
+      "form": "flat",
+      "frontRiseM": 0.15,
+      "ridgeM": 17.64,
+      "eavesM": 17.49,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 9.26 m lower behind",
+      "cells": 455
+    },
+    "0363100012134755": {
+      "form": "flat",
+      "frontRiseM": 0.29,
+      "ridgeM": 17.64,
+      "eavesM": 17.34,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 8.89 m lower behind",
+      "cells": 471
+    },
+    "0363100012138601": {
+      "form": "flat",
+      "frontRiseM": 0.42,
+      "ridgeM": 17.98,
+      "eavesM": 17.56,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 9.6 m lower behind",
+      "cells": 465
+    },
+    "0363100012076155": {
+      "form": "flat",
+      "frontRiseM": 0.42,
+      "ridgeM": 18.17,
+      "eavesM": 17.56,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 9.65 m lower behind",
+      "cells": 462
+    },
+    "0363100012120769": {
+      "form": "flat",
+      "frontRiseM": 0.43,
+      "ridgeM": 17.67,
+      "eavesM": 17.25,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 8.01 m lower behind",
+      "cells": 429
+    },
+    "0363100012077779": {
+      "form": "pitched",
+      "frontRiseM": 2.97,
+      "steepRiseM": 2.69,
+      "ridgeM": 17.27,
+      "eavesM": 14.3,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.97 m within 6 m of the front, 2.69 m per metre at the front",
+      "cells": 518
+    },
+    "0363100012115169": {
+      "form": "flat",
+      "frontRiseM": 0.6,
+      "ridgeM": 17.5,
+      "eavesM": 16.91,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 10.72 m lower behind",
+      "cells": 518
+    },
+    "0363100012091058": {
+      "form": "unclear",
+      "frontRiseM": 0.95,
+      "ridgeM": 17.52,
+      "eavesM": 16.57,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.95 m under 1 m but depth spread 9.78 m (a back pitch or a stepped block)",
+      "cells": 588
+    },
+    "0363100012164333": {
+      "form": "pitched",
+      "frontRiseM": 1.83,
+      "steepRiseM": 1.81,
+      "ridgeM": 17.67,
+      "eavesM": 15.84,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.83 m within 6 m of the front, 1.81 m per metre at the front",
+      "cells": 568
+    },
+    "0363100012105894": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.23,
+      "ridgeM": 17.6,
+      "eavesM": 16.37,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.23 m within 6 m but only 1.21 m per metre at the front: hidden over the eaves",
+      "cells": 620
+    },
+    "0363100012122929": {
+      "form": "pitched",
+      "frontRiseM": 1.72,
+      "steepRiseM": 1.7,
+      "ridgeM": 17.68,
+      "eavesM": 15.95,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.72 m within 6 m of the front, 1.7 m per metre at the front",
+      "cells": 678
+    },
+    "0363100012073056": {
+      "form": "flat",
+      "frontRiseM": 0.14,
+      "ridgeM": 11.84,
+      "eavesM": 11.7,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 0.69 m lower behind",
+      "cells": 558
+    },
+    "0363100012117646": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 11.63,
+      "eavesM": 11.63,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.43 m",
+      "cells": 535
+    },
+    "0363100012131291": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 11.65,
+      "eavesM": 11.65,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 4.84 m lower behind",
+      "cells": 554
+    },
+    "0363100012134429": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 11.62,
+      "eavesM": 11.62,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 8.3 m lower behind",
+      "cells": 532
+    },
+    "0363100012141671": {
+      "form": "pitched",
+      "frontRiseM": 2.76,
+      "steepRiseM": 2.25,
+      "ridgeM": 13.62,
+      "eavesM": 10.86,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.76 m within 6 m of the front, 2.25 m per metre at the front",
+      "cells": 646
+    },
+    "0363100012107659": {
+      "form": "pitched",
+      "frontRiseM": 3.14,
+      "steepRiseM": 1.72,
+      "ridgeM": 13.61,
+      "eavesM": 10.47,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.14 m within 6 m of the front, 1.72 m per metre at the front",
+      "cells": 645
+    },
+    "0363100012122938": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.32,
+      "ridgeM": 13.19,
+      "eavesM": 11.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.32 m within 6 m but only 1.22 m per metre at the front: hidden over the eaves",
+      "cells": 618
+    },
+    "0363100012145619": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.86,
+      "ridgeM": 17.08,
+      "eavesM": 15.22,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.86 m within 6 m but only 1.14 m per metre at the front: hidden over the eaves",
+      "cells": 591
+    },
+    "0363100012090956": {
+      "form": "pitched",
+      "frontRiseM": 2.4,
+      "steepRiseM": 1.56,
+      "ridgeM": 17.08,
+      "eavesM": 14.68,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.4 m within 6 m of the front, 1.56 m per metre at the front",
+      "cells": 586
+    },
+    "0363100012146221": {
+      "form": "pitched",
+      "frontRiseM": 1.98,
+      "steepRiseM": 1.36,
+      "ridgeM": 16.99,
+      "eavesM": 15.02,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.98 m within 6 m of the front, 1.36 m per metre at the front",
+      "cells": 566
+    },
+    "0363100012141867": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.89,
+      "ridgeM": 17.06,
+      "eavesM": 15.17,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.89 m within 6 m but only 1.28 m per metre at the front: hidden over the eaves",
+      "cells": 555
+    },
+    "0363100012105244": {
+      "form": "gable-street",
+      "frontRiseM": 3.48,
+      "ridgeM": 17.69,
+      "eavesM": 14.21,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "flat in depth, 3.48 m swing and 4 turns along the street",
+      "cells": 511
+    },
+    "0363100012075157": {
+      "form": "pitched",
+      "frontRiseM": 3.09,
+      "steepRiseM": 3.09,
+      "ridgeM": 19.9,
+      "eavesM": 16.81,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.09 m within 6 m of the front, 1.56 m per metre at the front",
+      "cells": 470
+    },
+    "0363100012104304": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.21,
+      "ridgeM": 19.66,
+      "eavesM": 17.45,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.21 m within 6 m but only 1.1 m per metre at the front: hidden over the eaves",
+      "cells": 484
+    },
+    "0363100012070647": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.49,
+      "ridgeM": 20,
+      "eavesM": 17.51,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.49 m within 6 m but only 1.25 m per metre at the front: hidden over the eaves",
+      "cells": 483
+    },
+    "0363100012123944": {
+      "form": "pitched",
+      "frontRiseM": 3.12,
+      "steepRiseM": 3.12,
+      "ridgeM": 19.7,
+      "eavesM": 16.58,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.12 m within 6 m of the front, 1.72 m per metre at the front",
+      "cells": 484
+    },
+    "0363100012083412": {
+      "form": "pitched",
+      "frontRiseM": 2.78,
+      "steepRiseM": 2.78,
+      "ridgeM": 19.65,
+      "eavesM": 16.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.78 m within 6 m of the front, 1.62 m per metre at the front",
+      "cells": 570
+    },
+    "0363100012069081": {
+      "form": "pitched",
+      "frontRiseM": 3.16,
+      "steepRiseM": 3.16,
+      "ridgeM": 19.6,
+      "eavesM": 16.44,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.16 m within 6 m of the front, 1.72 m per metre at the front",
+      "cells": 495
+    },
+    "0363100012103357": {
+      "form": "pitched",
+      "frontRiseM": 3.12,
+      "steepRiseM": 3.12,
+      "ridgeM": 19.68,
+      "eavesM": 16.56,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.12 m within 6 m of the front, 1.89 m per metre at the front",
+      "cells": 509
+    },
+    "0363100012075246": {
+      "form": "pitched",
+      "frontRiseM": 2.93,
+      "steepRiseM": 2.93,
+      "ridgeM": 19.7,
+      "eavesM": 16.76,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.93 m within 6 m of the front, 1.74 m per metre at the front",
+      "cells": 513
+    },
+    "0363100012129826": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.13,
+      "ridgeM": 18.24,
+      "eavesM": 17.11,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.13 m within 6 m but only 0.85 m per metre at the front: hidden over the eaves",
+      "cells": 497
+    },
+    "0363100012154036": {
+      "form": "pitched",
+      "frontRiseM": 1.5,
+      "steepRiseM": 1.44,
+      "ridgeM": 17.92,
+      "eavesM": 16.42,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.5 m within 6 m of the front, 1.44 m per metre at the front",
+      "cells": 508
+    },
+    "0363100012092421": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.25,
+      "ridgeM": 17.9,
+      "eavesM": 16.65,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.25 m within 6 m but only 1.2 m per metre at the front: hidden over the eaves",
+      "cells": 493
+    },
+    "0363100012127853": {
+      "form": "unclear",
+      "frontRiseM": 0.79,
+      "ridgeM": 17.95,
+      "eavesM": 17.14,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.79 m under 1 m but depth spread 14.9 m (a back pitch or a stepped block)",
+      "cells": 464
+    },
+    "0363100012138291": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.05,
+      "ridgeM": 17.96,
+      "eavesM": 16.91,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.05 m within 6 m but only 0.97 m per metre at the front: hidden over the eaves",
+      "cells": 518
+    },
+    "0363100012086729": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.21,
+      "ridgeM": 17.92,
+      "eavesM": 16.71,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.21 m within 6 m but only 1.15 m per metre at the front: hidden over the eaves",
+      "cells": 483
+    },
+    "0363100012136080": {
+      "form": "pitched",
+      "frontRiseM": 1.92,
+      "steepRiseM": 1.92,
+      "ridgeM": 17.77,
+      "eavesM": 15.85,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.92 m within 6 m of the front, 1.92 m per metre at the front",
+      "cells": 487
+    },
+    "0363100012133086": {
+      "form": "pitched",
+      "frontRiseM": 2.35,
+      "steepRiseM": 2.31,
+      "ridgeM": 17.94,
+      "eavesM": 15.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.35 m within 6 m of the front, 2.31 m per metre at the front",
+      "cells": 484
+    },
+    "0363100012065680": {
+      "form": "pitched",
+      "frontRiseM": 1.48,
+      "steepRiseM": 1.48,
+      "ridgeM": 17.88,
+      "eavesM": 16.4,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.48 m within 6 m of the front, 1.48 m per metre at the front",
+      "cells": 495
+    },
+    "0363100012061747": {
+      "form": "pitched",
+      "frontRiseM": 3.24,
+      "steepRiseM": 2.9,
+      "ridgeM": 18.11,
+      "eavesM": 14.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.24 m within 6 m of the front, 2.9 m per metre at the front",
+      "cells": 488
+    },
+    "0363100012133383": {
+      "form": "pitched",
+      "frontRiseM": 3.93,
+      "steepRiseM": 3.93,
+      "ridgeM": 11.62,
+      "eavesM": 7.69,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.93 m within 6 m of the front, 3.93 m per metre at the front",
+      "cells": 472
+    },
+    "0363100012151460": {
+      "form": "pitched",
+      "frontRiseM": 2.83,
+      "steepRiseM": 2.83,
+      "ridgeM": 11.64,
+      "eavesM": 8.82,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.83 m within 6 m of the front, 2.83 m per metre at the front",
+      "cells": 512
+    },
+    "0363100012099747": {
+      "form": "pitched",
+      "frontRiseM": 3.8,
+      "steepRiseM": 3.8,
+      "ridgeM": 11.54,
+      "eavesM": 7.74,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.8 m within 6 m of the front, 3.8 m per metre at the front",
+      "cells": 491
+    },
+    "0363100012092189": {
+      "form": "pitched",
+      "frontRiseM": 1.99,
+      "steepRiseM": 1.99,
+      "ridgeM": 11.58,
+      "eavesM": 9.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.99 m within 6 m of the front, 1.99 m per metre at the front",
+      "cells": 483
+    },
+    "0363100012155710": {
+      "form": "pitched",
+      "frontRiseM": 3.18,
+      "steepRiseM": 1.49,
+      "ridgeM": 17.54,
+      "eavesM": 14.36,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.18 m within 6 m of the front, 1.49 m per metre at the front",
+      "cells": 1457
+    },
+    "0363100012102449": {
+      "form": "pitched",
+      "frontRiseM": 3.11,
+      "steepRiseM": 3.11,
+      "ridgeM": 14.92,
+      "eavesM": 11.81,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.11 m within 6 m of the front, 3.11 m per metre at the front",
+      "cells": 311
+    },
+    "0363100012098280": {
+      "form": "pitched",
+      "frontRiseM": 3.19,
+      "steepRiseM": 3.19,
+      "ridgeM": 14.87,
+      "eavesM": 11.67,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.19 m within 6 m of the front, 3.19 m per metre at the front",
+      "cells": 299
+    },
+    "0363100012236451": {
+      "form": "pitched",
+      "frontRiseM": 2.19,
+      "steepRiseM": 1.78,
+      "ridgeM": 16.47,
+      "eavesM": 14.28,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.19 m within 6 m of the front, 1.78 m per metre at the front",
+      "cells": 483
+    },
+    "0363100012089324": {
+      "form": "pitched",
+      "frontRiseM": 6.13,
+      "steepRiseM": 5.97,
+      "ridgeM": 18.35,
+      "eavesM": 12.23,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.13 m within 6 m of the front, 4.68 m per metre at the front",
+      "cells": 702
+    },
+    "0363100012122272": {
+      "form": "unclear",
+      "frontRiseM": 0.95,
+      "ridgeM": 13.83,
+      "eavesM": 12.88,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.95 m under 1 m but depth spread 0.95 m (a back pitch or a stepped block)",
+      "cells": 570
+    },
+    "0363100012149520": {
+      "form": "hidden-pitch",
+      "frontRiseM": 4.93,
+      "ridgeM": 16.7,
+      "eavesM": 11.77,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 4.93 m within 6 m but only 1.28 m per metre at the front: hidden over the eaves",
+      "cells": 408
+    },
+    "0363100012079089": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.96,
+      "ridgeM": 13.94,
+      "eavesM": 11.98,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.96 m within 6 m but only 1.24 m per metre at the front: hidden over the eaves",
+      "cells": 398
+    },
+    "0363100012138696": {
+      "form": "pitched",
+      "frontRiseM": 2.93,
+      "steepRiseM": 2.07,
+      "ridgeM": 13.65,
+      "eavesM": 10.72,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.93 m within 6 m of the front, 2.07 m per metre at the front",
+      "cells": 396
+    },
+    "0363100012098496": {
+      "form": "flat",
+      "frontRiseM": 0.03,
+      "ridgeM": 16.09,
+      "eavesM": 15.96,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.21 m",
+      "cells": 428
+    },
+    "0363100012163635": {
+      "form": "pitched",
+      "frontRiseM": 1.48,
+      "steepRiseM": 1.48,
+      "ridgeM": 15.75,
+      "eavesM": 14.27,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.48 m within 6 m of the front, 1.48 m per metre at the front",
+      "cells": 240
+    },
+    "0363100012155709": {
+      "form": "unclear",
+      "frontRiseM": 0.81,
+      "ridgeM": 17.13,
+      "eavesM": 16.33,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.81 m under 1 m but depth spread 1.56 m (a back pitch or a stepped block)",
+      "cells": 218
+    },
+    "0363100012162700": {
+      "form": "unclear",
+      "frontRiseM": 0.67,
+      "ridgeM": 17.8,
+      "eavesM": 14.51,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.67 m under 1 m but depth spread 3.3 m (a back pitch or a stepped block)",
+      "cells": 218
+    },
+    "0363100012165731": {
+      "form": "pitched",
+      "frontRiseM": 3.88,
+      "steepRiseM": 1.82,
+      "ridgeM": 17.39,
+      "eavesM": 13.51,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.88 m within 6 m of the front, 1.82 m per metre at the front",
+      "cells": 227
+    },
+    "0363100012118975": {
+      "form": "pitched",
+      "frontRiseM": 1.98,
+      "steepRiseM": 1.9,
+      "ridgeM": 15.84,
+      "eavesM": 13.86,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.98 m within 6 m of the front, 1.9 m per metre at the front",
+      "cells": 249
+    },
+    "0363100012163213": {
+      "form": "flat",
+      "frontRiseM": 0.11,
+      "ridgeM": 17.49,
+      "eavesM": 17.3,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 2.58 m lower behind",
+      "cells": 300
+    },
+    "0363100012157146": {
+      "form": "flat",
+      "frontRiseM": 0.08,
+      "ridgeM": 17.68,
+      "eavesM": 17.46,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 2.62 m lower behind",
+      "cells": 312
+    },
+    "0363100012166864": {
+      "form": "flat",
+      "frontRiseM": 0.14,
+      "ridgeM": 17.86,
+      "eavesM": 17.5,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 5.4 m lower behind",
+      "cells": 304
+    },
+    "0363100012158545": {
+      "form": "flat",
+      "frontRiseM": 0.56,
+      "ridgeM": 18.15,
+      "eavesM": 17.47,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 2.38 m lower behind",
+      "cells": 295
+    },
+    "0363100012160960": {
+      "form": "flat",
+      "frontRiseM": 0.58,
+      "ridgeM": 17.76,
+      "eavesM": 17.09,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 3.12 m lower behind",
+      "cells": 333
+    },
+    "0363100012156365": {
+      "form": "unclear",
+      "frontRiseM": 0.87,
+      "ridgeM": 16.65,
+      "eavesM": 15.78,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.87 m under 1 m but depth spread 0.87 m (a back pitch or a stepped block)",
+      "cells": 284
+    },
+    "0363100012066812": {
+      "form": "pitched",
+      "frontRiseM": 5.48,
+      "steepRiseM": 4.71,
+      "ridgeM": 15.18,
+      "eavesM": 9.7,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.48 m within 6 m of the front, 4.71 m per metre at the front",
+      "cells": 417
+    },
+    "0363100012138135": {
+      "form": "pitched",
+      "frontRiseM": 3.44,
+      "steepRiseM": 1.59,
+      "ridgeM": 17.53,
+      "eavesM": 14.09,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.44 m within 6 m of the front, 1.59 m per metre at the front",
+      "cells": 406
+    },
+    "0363100012111363": {
+      "form": "unclear",
+      "frontRiseM": 0.69,
+      "ridgeM": 20.76,
+      "eavesM": 19.62,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.69 m under 1 m but depth spread 17.33 m (a back pitch or a stepped block)",
+      "cells": 2839
+    },
+    "0363100012099742": {
+      "form": "unclear",
+      "frontRiseM": 0.48,
+      "ridgeM": 12.88,
+      "eavesM": 11.49,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.48 m under 1 m but depth spread 9.05 m (a back pitch or a stepped block)",
+      "cells": 718
+    },
+    "0363100012105646": {
+      "form": "unclear",
+      "frontRiseM": 0.56,
+      "ridgeM": 12.77,
+      "eavesM": 11.06,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.56 m under 1 m but depth spread 4.01 m (a back pitch or a stepped block)",
+      "cells": 710
+    },
+    "0363100012142224": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.1,
+      "ridgeM": 12.58,
+      "eavesM": 11.48,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.1 m within 6 m but only 1.1 m per metre at the front: hidden over the eaves",
+      "cells": 689
+    },
+    "0363100012164883": {
+      "form": "flat",
+      "frontRiseM": 0,
+      "ridgeM": 16.7,
+      "eavesM": 16.7,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 3.26 m lower behind",
+      "cells": 951
+    },
+    "0363100012166813": {
+      "form": "pitched",
+      "frontRiseM": 5.62,
+      "steepRiseM": 5.42,
+      "ridgeM": 18.78,
+      "eavesM": 13.16,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.62 m within 6 m of the front, 4.2 m per metre at the front",
+      "cells": 411
+    },
+    "0363100012079467": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.22,
+      "ridgeM": 15.57,
+      "eavesM": 14.35,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.22 m within 6 m but only 0.92 m per metre at the front: hidden over the eaves",
+      "cells": 470
+    },
+    "0363100012077834": {
+      "form": "pitched",
+      "frontRiseM": 3.23,
+      "steepRiseM": 3.23,
+      "ridgeM": 18.18,
+      "eavesM": 14.95,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.23 m within 6 m of the front, 2.16 m per metre at the front",
+      "cells": 472
+    },
+    "0363100012076037": {
+      "form": "pitched",
+      "frontRiseM": 2.96,
+      "steepRiseM": 2.07,
+      "ridgeM": 18.16,
+      "eavesM": 15.2,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.96 m within 6 m of the front, 2.07 m per metre at the front",
+      "cells": 465
+    },
+    "0363100012124449": {
+      "form": "pitched",
+      "frontRiseM": 3.27,
+      "steepRiseM": 3.27,
+      "ridgeM": 18.27,
+      "eavesM": 15.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.27 m within 6 m of the front, 2.04 m per metre at the front",
+      "cells": 490
+    },
+    "0363100012147177": {
+      "form": "pitched",
+      "frontRiseM": 3.05,
+      "steepRiseM": 2.83,
+      "ridgeM": 17.68,
+      "eavesM": 14.63,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.05 m within 6 m of the front, 2.83 m per metre at the front",
+      "cells": 449
+    },
+    "0363100012136130": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.5,
+      "ridgeM": 15.07,
+      "eavesM": 12.57,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.5 m within 6 m but only 1.02 m per metre at the front: hidden over the eaves",
+      "cells": 579
+    },
+    "0363100012121710": {
+      "form": "pitched",
+      "frontRiseM": 3.76,
+      "steepRiseM": 2.41,
+      "ridgeM": 14.96,
+      "eavesM": 11.2,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.76 m within 6 m of the front, 2.41 m per metre at the front",
+      "cells": 641
+    },
+    "0363100012132848": {
+      "form": "pitched",
+      "frontRiseM": 3.47,
+      "steepRiseM": 3.47,
+      "ridgeM": 17.65,
+      "eavesM": 14.18,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.47 m within 6 m of the front, 3.47 m per metre at the front",
+      "cells": 480
+    },
+    "0363100012133971": {
+      "form": "flat",
+      "frontRiseM": 0.07,
+      "ridgeM": 13.27,
+      "eavesM": 13.2,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 4.17 m lower behind",
+      "cells": 604
+    },
+    "0363100012134189": {
+      "form": "pitched",
+      "frontRiseM": 1.48,
+      "steepRiseM": 1.48,
+      "ridgeM": 16.62,
+      "eavesM": 15.14,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.48 m within 6 m of the front, 1.48 m per metre at the front",
+      "cells": 475
+    },
+    "0363100012089294": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.4,
+      "ridgeM": 16.73,
+      "eavesM": 15.33,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.4 m within 6 m but only 1.17 m per metre at the front: hidden over the eaves",
+      "cells": 495
+    },
+    "0363100012071285": {
+      "form": "pitched",
+      "frontRiseM": 1.72,
+      "steepRiseM": 1.54,
+      "ridgeM": 16.74,
+      "eavesM": 15.02,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.72 m within 6 m of the front, 1.54 m per metre at the front",
+      "cells": 532
+    },
+    "0363100012071208": {
+      "form": "pitched",
+      "frontRiseM": 6.12,
+      "steepRiseM": 5.89,
+      "ridgeM": 20.6,
+      "eavesM": 14.48,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.12 m within 6 m of the front, 5.89 m per metre at the front",
+      "cells": 553
+    },
+    "0363100012084847": {
+      "form": "pitched",
+      "frontRiseM": 2.63,
+      "steepRiseM": 2.62,
+      "ridgeM": 20.34,
+      "eavesM": 17.72,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.63 m within 6 m of the front, 2.62 m per metre at the front",
+      "cells": 552
+    },
+    "0363100012097869": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.07,
+      "ridgeM": 14.65,
+      "eavesM": 12.58,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.07 m within 6 m but only 1.28 m per metre at the front: hidden over the eaves",
+      "cells": 547
+    },
+    "0363100012115033": {
+      "form": "hidden-pitch",
+      "frontRiseM": 4.24,
+      "ridgeM": 17.12,
+      "eavesM": 12.89,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 4.24 m within 6 m but only 0.95 m per metre at the front: hidden over the eaves",
+      "cells": 523
+    },
+    "0363100012131286": {
+      "form": "pitched",
+      "frontRiseM": 1.57,
+      "steepRiseM": 1.42,
+      "ridgeM": 20.33,
+      "eavesM": 18.76,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.57 m within 6 m of the front, 1.42 m per metre at the front",
+      "cells": 556
+    },
+    "0363100012144303": {
+      "form": "pitched",
+      "frontRiseM": 2.29,
+      "steepRiseM": 2.29,
+      "ridgeM": 20.05,
+      "eavesM": 17.77,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.29 m within 6 m of the front, 2.29 m per metre at the front",
+      "cells": 559
+    },
+    "0363100012156572": {
+      "form": "hidden-pitch",
+      "frontRiseM": 3.83,
+      "ridgeM": 14.23,
+      "eavesM": 10.4,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 3.83 m within 6 m but only 1.12 m per metre at the front: hidden over the eaves",
+      "cells": 454
+    },
+    "0363100012161690": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.01,
+      "ridgeM": 15.5,
+      "eavesM": 14.49,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.01 m within 6 m but only 0.81 m per metre at the front: hidden over the eaves",
+      "cells": 290
+    },
+    "0363100012157605": {
+      "form": "pitched",
+      "frontRiseM": 3.55,
+      "steepRiseM": 3.55,
+      "ridgeM": 14.7,
+      "eavesM": 11.14,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.55 m within 6 m of the front, 3.55 m per metre at the front",
+      "cells": 303
+    },
+    "0363100012102745": {
+      "form": "pitched",
+      "frontRiseM": 2.84,
+      "steepRiseM": 2.71,
+      "ridgeM": 14.77,
+      "eavesM": 11.93,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.84 m within 6 m of the front, 2.71 m per metre at the front",
+      "cells": 310
+    },
+    "0363100012160500": {
+      "form": "pitched",
+      "frontRiseM": 3.11,
+      "steepRiseM": 2.74,
+      "ridgeM": 15.09,
+      "eavesM": 11.98,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.11 m within 6 m of the front, 2.74 m per metre at the front",
+      "cells": 335
+    },
+    "0363100012121303": {
+      "form": "pitched",
+      "frontRiseM": 5.81,
+      "steepRiseM": 5.22,
+      "ridgeM": 15.12,
+      "eavesM": 9.31,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.81 m within 6 m of the front, 5.22 m per metre at the front",
+      "cells": 345
+    },
+    "0363100012159273": {
+      "form": "pitched",
+      "frontRiseM": 2.63,
+      "steepRiseM": 2.63,
+      "ridgeM": 14.46,
+      "eavesM": 11.83,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.63 m within 6 m of the front, 2.63 m per metre at the front",
+      "cells": 347
+    },
+    "0363100012166897": {
+      "form": "pitched",
+      "frontRiseM": 3.71,
+      "steepRiseM": 3.71,
+      "ridgeM": 14.45,
+      "eavesM": 10.74,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.71 m within 6 m of the front, 3.71 m per metre at the front",
+      "cells": 306
+    },
+    "0363100012155366": {
+      "form": "pitched",
+      "frontRiseM": 3.23,
+      "steepRiseM": 3.23,
+      "ridgeM": 14.05,
+      "eavesM": 10.82,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.23 m within 6 m of the front, 3.23 m per metre at the front",
+      "cells": 348
+    },
+    "0363100012156230": {
+      "form": "pitched",
+      "frontRiseM": 5.58,
+      "steepRiseM": 2.84,
+      "ridgeM": 16.84,
+      "eavesM": 11.25,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.58 m within 6 m of the front, 2.84 m per metre at the front",
+      "cells": 301
+    },
+    "0363100012157000": {
+      "form": "pitched",
+      "frontRiseM": 2.99,
+      "steepRiseM": 2.99,
+      "ridgeM": 14.13,
+      "eavesM": 11.14,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.99 m within 6 m of the front, 2.99 m per metre at the front",
+      "cells": 290
+    },
+    "0363100012156747": {
+      "form": "unclear",
+      "frontRiseM": 0.98,
+      "ridgeM": 14.71,
+      "eavesM": 13.43,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.98 m under 1 m but depth spread 1.28 m (a back pitch or a stepped block)",
+      "cells": 300
+    },
+    "0363100012156718": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.11,
+      "ridgeM": 13.95,
+      "eavesM": 12.83,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.11 m within 6 m but only 1.11 m per metre at the front: hidden over the eaves",
+      "cells": 413
+    },
+    "0363100012233611": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.73,
+      "ridgeM": 16.32,
+      "eavesM": 13.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.73 m within 6 m but only 1.13 m per metre at the front: hidden over the eaves",
+      "cells": 949
+    },
+    "0363100012135946": {
+      "form": "hidden-pitch",
+      "frontRiseM": 4,
+      "ridgeM": 14.39,
+      "eavesM": 10.39,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 4 m within 6 m but only 0.83 m per metre at the front: hidden over the eaves",
+      "cells": 826
+    },
+    "0363100012165579": {
+      "form": "pitched",
+      "frontRiseM": 4.79,
+      "steepRiseM": 4.76,
+      "ridgeM": 17.8,
+      "eavesM": 13.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.79 m within 6 m of the front, 4.76 m per metre at the front",
+      "cells": 590
+    },
+    "0363100012124011": {
+      "form": "hidden-pitch",
+      "frontRiseM": 2.35,
+      "ridgeM": 16.07,
+      "eavesM": 13.71,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 2.35 m within 6 m but only 0.41 m per metre at the front: hidden over the eaves",
+      "cells": 316
+    },
+    "0363100012126017": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.55,
+      "ridgeM": 18.21,
+      "eavesM": 16.66,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.55 m within 6 m but only 0.23 m per metre at the front: hidden over the eaves",
+      "cells": 291
+    },
+    "0363100012062389": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.27,
+      "ridgeM": 15.67,
+      "eavesM": 14.4,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.27 m within 6 m but only 1.02 m per metre at the front: hidden over the eaves",
+      "cells": 492
+    },
+    "0363100012070627": {
+      "form": "pitched",
+      "frontRiseM": 3.89,
+      "steepRiseM": 3.81,
+      "ridgeM": 17.16,
+      "eavesM": 13.27,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.89 m within 6 m of the front, 3.81 m per metre at the front",
+      "cells": 363
+    },
+    "0363100012119364": {
+      "form": "pitched",
+      "frontRiseM": 3.93,
+      "steepRiseM": 3.84,
+      "ridgeM": 17.03,
+      "eavesM": 13.1,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.93 m within 6 m of the front, 3.84 m per metre at the front",
+      "cells": 430
+    },
+    "0363100012113503": {
+      "form": "pitched",
+      "frontRiseM": 4.65,
+      "steepRiseM": 4.43,
+      "ridgeM": 17.06,
+      "eavesM": 12.4,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.65 m within 6 m of the front, 4.43 m per metre at the front",
+      "cells": 452
+    },
+    "0363100012076752": {
+      "form": "pitched",
+      "frontRiseM": 3.96,
+      "steepRiseM": 3.82,
+      "ridgeM": 17.12,
+      "eavesM": 13.15,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.96 m within 6 m of the front, 3.82 m per metre at the front",
+      "cells": 433
+    },
+    "0363100012089113": {
+      "form": "pitched",
+      "frontRiseM": 3.66,
+      "steepRiseM": 3.66,
+      "ridgeM": 13.6,
+      "eavesM": 9.94,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.66 m within 6 m of the front, 3.66 m per metre at the front",
+      "cells": 366
+    },
+    "0363100012125930": {
+      "form": "pitched",
+      "frontRiseM": 6.02,
+      "steepRiseM": 6.02,
+      "ridgeM": 16.76,
+      "eavesM": 10.74,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.02 m within 6 m of the front, 2.81 m per metre at the front",
+      "cells": 352
+    },
+    "0363100012111932": {
+      "form": "pitched",
+      "frontRiseM": 2.7,
+      "steepRiseM": 2.47,
+      "ridgeM": 17.46,
+      "eavesM": 14.76,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.7 m within 6 m of the front, 2.47 m per metre at the front",
+      "cells": 515
+    },
+    "0363100012084204": {
+      "form": "pitched",
+      "frontRiseM": 3,
+      "steepRiseM": 2.68,
+      "ridgeM": 17.72,
+      "eavesM": 14.72,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3 m within 6 m of the front, 2.68 m per metre at the front",
+      "cells": 506
+    },
+    "0363100012157533": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.17,
+      "ridgeM": 17.49,
+      "eavesM": 16.32,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.17 m within 6 m but only 1.09 m per metre at the front: hidden over the eaves",
+      "cells": 373
+    },
+    "0363100012161158": {
+      "form": "hidden-pitch",
+      "frontRiseM": 3.81,
+      "ridgeM": 11.65,
+      "eavesM": 7.83,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 3.81 m within 6 m but only 0.42 m per metre at the front: hidden over the eaves",
+      "cells": 560
+    },
+    "0363100012115927": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.91,
+      "ridgeM": 17.03,
+      "eavesM": 15.12,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.91 m within 6 m but only 0.96 m per metre at the front: hidden over the eaves",
+      "cells": 698
+    },
+    "0363100012105946": {
+      "form": "pitched",
+      "frontRiseM": 3.63,
+      "steepRiseM": 1.66,
+      "ridgeM": 21.09,
+      "eavesM": 17.46,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.63 m within 6 m of the front, 1.66 m per metre at the front",
+      "cells": 510
+    },
+    "0363100012236592": {
+      "form": "pitched",
+      "frontRiseM": 2.16,
+      "steepRiseM": 1.48,
+      "ridgeM": 17.63,
+      "eavesM": 15.47,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.16 m within 6 m of the front, 1.48 m per metre at the front",
+      "cells": 507
+    },
+    "0363100012077492": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.4,
+      "ridgeM": 13.76,
+      "eavesM": 12.36,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.4 m within 6 m but only 1.12 m per metre at the front: hidden over the eaves",
+      "cells": 378
+    },
+    "0363100012236873": {
+      "form": "pitched",
+      "frontRiseM": 2.56,
+      "steepRiseM": 1.9,
+      "ridgeM": 17.57,
+      "eavesM": 15.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.56 m within 6 m of the front, 1.9 m per metre at the front",
+      "cells": 324
+    },
+    "0363100012233703": {
+      "form": "pitched",
+      "frontRiseM": 4.43,
+      "steepRiseM": 3.77,
+      "ridgeM": 17.63,
+      "eavesM": 13.19,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.43 m within 6 m of the front, 3.77 m per metre at the front",
+      "cells": 326
+    },
+    "0363100012159008": {
+      "form": "flat",
+      "frontRiseM": 0.37,
+      "ridgeM": 16.88,
+      "eavesM": 16.5,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "highest at the front, 2.54 m lower behind",
+      "cells": 312
+    },
+    "0363100012159048": {
+      "form": "pitched",
+      "frontRiseM": 3.58,
+      "steepRiseM": 0,
+      "ridgeM": 20.36,
+      "eavesM": 16.78,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.58 m within 6 m of the front, 1.69 m per metre at the front",
+      "cells": 363
+    },
+    "0363100012160803": {
+      "form": "pitched",
+      "frontRiseM": 3.5,
+      "steepRiseM": 0,
+      "ridgeM": 20.12,
+      "eavesM": 16.62,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.5 m within 6 m of the front, 1.75 m per metre at the front",
+      "cells": 353
+    },
+    "0363100012154156": {
+      "form": "pitched",
+      "frontRiseM": 3.24,
+      "steepRiseM": 3.24,
+      "ridgeM": 20.01,
+      "eavesM": 16.77,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.24 m within 6 m of the front, 1.62 m per metre at the front",
+      "cells": 346
+    },
+    "0363100012163058": {
+      "form": "pitched",
+      "frontRiseM": 3.7,
+      "steepRiseM": 3.7,
+      "ridgeM": 19.95,
+      "eavesM": 16.25,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.7 m within 6 m of the front, 1.85 m per metre at the front",
+      "cells": 387
+    },
+    "0363100012236703": {
+      "form": "pitched",
+      "frontRiseM": 2.58,
+      "steepRiseM": 2.58,
+      "ridgeM": 16.62,
+      "eavesM": 14.04,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.58 m within 6 m of the front, 2.58 m per metre at the front",
+      "cells": 659
+    },
+    "0363100012076833": {
+      "form": "unclear",
+      "frontRiseM": 0.62,
+      "ridgeM": 16.37,
+      "eavesM": 13.13,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.62 m under 1 m but depth spread 3.24 m (a back pitch or a stepped block)",
+      "cells": 522
+    },
+    "0363100012151549": {
+      "form": "flat",
+      "frontRiseM": 0.14,
+      "ridgeM": 13.21,
+      "eavesM": 13.07,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.17 m",
+      "cells": 555
+    },
+    "0363100012072231": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.04,
+      "ridgeM": 13.15,
+      "eavesM": 12.11,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.04 m within 6 m but only 1.04 m per metre at the front: hidden over the eaves",
+      "cells": 315
+    },
+    "0363100012140478": {
+      "form": "pitched",
+      "frontRiseM": 1.63,
+      "steepRiseM": 1.63,
+      "ridgeM": 13.24,
+      "eavesM": 11.6,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.63 m within 6 m of the front, 1.63 m per metre at the front",
+      "cells": 530
+    },
+    "0363100012099950": {
+      "form": "flat",
+      "frontRiseM": 0.01,
+      "ridgeM": 13.18,
+      "eavesM": 13.17,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile within 0.16 m",
+      "cells": 615
+    },
+    "0363100012147298": {
+      "form": "pitched",
+      "frontRiseM": 6.24,
+      "steepRiseM": 4.59,
+      "ridgeM": 17.78,
+      "eavesM": 11.55,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.24 m within 6 m of the front, 4.59 m per metre at the front",
+      "cells": 288
+    },
+    "0363100012150046": {
+      "form": "pitched",
+      "frontRiseM": 5.5,
+      "steepRiseM": 4.43,
+      "ridgeM": 13.4,
+      "eavesM": 7.9,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.5 m within 6 m of the front, 4.43 m per metre at the front",
+      "cells": 569
+    },
+    "0363100012164039": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.95,
+      "ridgeM": 17.28,
+      "eavesM": 15.32,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.95 m within 6 m but only 0.99 m per metre at the front: hidden over the eaves",
+      "cells": 317
+    },
+    "0363100012163744": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.13,
+      "ridgeM": 14.47,
+      "eavesM": 13.34,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.13 m within 6 m but only 0.91 m per metre at the front: hidden over the eaves",
+      "cells": 503
+    },
+    "0363100012157809": {
+      "form": "unclear",
+      "frontRiseM": 0.99,
+      "ridgeM": 15.64,
+      "eavesM": 14.63,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.99 m under 1 m but depth spread 11.8 m (a back pitch or a stepped block)",
+      "cells": 714
+    },
+    "0363100012153747": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.18,
+      "ridgeM": 14.84,
+      "eavesM": 13.66,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.18 m within 6 m but only 1.08 m per metre at the front: hidden over the eaves",
+      "cells": 424
+    },
+    "0363100012157890": {
+      "form": "pitched",
+      "frontRiseM": 2.16,
+      "steepRiseM": 1.36,
+      "ridgeM": 15.58,
+      "eavesM": 13.42,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.16 m within 6 m of the front, 1.36 m per metre at the front",
+      "cells": 372
+    },
+    "0363100012233447": {
+      "form": "unclear",
+      "frontRiseM": 0.85,
+      "ridgeM": 15.07,
+      "eavesM": 14.03,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.85 m under 1 m but depth spread 12.14 m (a back pitch or a stepped block)",
+      "cells": 458
+    },
+    "0363100012120761": {
+      "form": "pitched",
+      "frontRiseM": 2.39,
+      "steepRiseM": 1.89,
+      "ridgeM": 17.27,
+      "eavesM": 14.89,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.39 m within 6 m of the front, 1.89 m per metre at the front",
+      "cells": 501
+    },
+    "0363100012155335": {
+      "form": "pitched",
+      "frontRiseM": 3.56,
+      "steepRiseM": 3.23,
+      "ridgeM": 18.49,
+      "eavesM": 14.93,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.56 m within 6 m of the front, 3.23 m per metre at the front",
+      "cells": 450
+    },
+    "0363100012154327": {
+      "form": "pitched",
+      "frontRiseM": 2.7,
+      "steepRiseM": 2.7,
+      "ridgeM": 18.53,
+      "eavesM": 15.83,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.7 m within 6 m of the front, 2.7 m per metre at the front",
+      "cells": 466
+    },
+    "0363100012166268": {
+      "form": "pitched",
+      "frontRiseM": 1.96,
+      "steepRiseM": 1.85,
+      "ridgeM": 18.44,
+      "eavesM": 16.48,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.96 m within 6 m of the front, 1.85 m per metre at the front",
+      "cells": 452
+    },
+    "0363100012166772": {
+      "form": "pitched",
+      "frontRiseM": 5.73,
+      "steepRiseM": 5.73,
+      "ridgeM": 18.72,
+      "eavesM": 12.99,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.73 m within 6 m of the front, 4.22 m per metre at the front",
+      "cells": 408
+    },
+    "0363100012155476": {
+      "form": "pitched",
+      "frontRiseM": 2.7,
+      "steepRiseM": 2.6,
+      "ridgeM": 15.49,
+      "eavesM": 12.79,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.7 m within 6 m of the front, 2.6 m per metre at the front",
+      "cells": 327
+    },
+    "0363100012156857": {
+      "form": "unclear",
+      "frontRiseM": 0.2,
+      "ridgeM": 16.36,
+      "eavesM": 15.48,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.2 m under 1 m but depth spread 0.92 m (a back pitch or a stepped block)",
+      "cells": 315
+    },
+    "0363100012163247": {
+      "form": "pitched",
+      "frontRiseM": 1.73,
+      "steepRiseM": 1.73,
+      "ridgeM": 18.41,
+      "eavesM": 16.68,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.73 m within 6 m of the front, 1.73 m per metre at the front",
+      "cells": 363
+    },
+    "0363100012166179": {
+      "form": "pitched",
+      "frontRiseM": 1.35,
+      "steepRiseM": 1.34,
+      "ridgeM": 18.57,
+      "eavesM": 17.22,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.35 m within 6 m of the front, 1.34 m per metre at the front",
+      "cells": 357
+    },
+    "0363100012161969": {
+      "form": "pitched",
+      "frontRiseM": 1.88,
+      "steepRiseM": 1.88,
+      "ridgeM": 18.63,
+      "eavesM": 16.75,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.88 m within 6 m of the front, 1.88 m per metre at the front",
+      "cells": 360
+    },
+    "0363100012152421": {
+      "form": "pitched",
+      "frontRiseM": 1.59,
+      "steepRiseM": 1.59,
+      "ridgeM": 18.35,
+      "eavesM": 16.76,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.59 m within 6 m of the front, 1.59 m per metre at the front",
+      "cells": 360
+    },
+    "0363100012167007": {
+      "form": "pitched",
+      "frontRiseM": 3.69,
+      "steepRiseM": 2.81,
+      "ridgeM": 19.05,
+      "eavesM": 15.35,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.69 m within 6 m of the front, 2.81 m per metre at the front",
+      "cells": 417
+    },
+    "0363100012157286": {
+      "form": "pitched",
+      "frontRiseM": 5.09,
+      "steepRiseM": 4.1,
+      "ridgeM": 19.17,
+      "eavesM": 14.08,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.09 m within 6 m of the front, 4.1 m per metre at the front",
+      "cells": 421
+    },
+    "0363100012160976": {
+      "form": "pitched",
+      "frontRiseM": 4.23,
+      "steepRiseM": 3.51,
+      "ridgeM": 19.03,
+      "eavesM": 14.8,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.23 m within 6 m of the front, 3.51 m per metre at the front",
+      "cells": 409
+    },
+    "0363100012237213": {
+      "form": "pitched",
+      "frontRiseM": 2.77,
+      "steepRiseM": 2.7,
+      "ridgeM": 17.63,
+      "eavesM": 14.87,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.77 m within 6 m of the front, 2.7 m per metre at the front",
+      "cells": 957
+    },
+    "0363100012159287": {
+      "form": "pitched",
+      "frontRiseM": 2.45,
+      "steepRiseM": 2.33,
+      "ridgeM": 13.26,
+      "eavesM": 10.82,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.45 m within 6 m of the front, 2.33 m per metre at the front",
+      "cells": 827
+    },
+    "0363100012236610": {
+      "form": "pitched",
+      "frontRiseM": 3.87,
+      "steepRiseM": 3.65,
+      "ridgeM": 15.4,
+      "eavesM": 11.53,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.87 m within 6 m of the front, 3.65 m per metre at the front",
+      "cells": 439
+    },
+    "0363100012157072": {
+      "form": "pitched",
+      "frontRiseM": 7.56,
+      "steepRiseM": 7.03,
+      "ridgeM": 16.44,
+      "eavesM": 8.88,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 7.56 m within 6 m of the front, 5.84 m per metre at the front",
+      "cells": 513
+    },
+    "0363100012068485": {
+      "form": "pitched",
+      "frontRiseM": 2.21,
+      "steepRiseM": 1.68,
+      "ridgeM": 15.7,
+      "eavesM": 13.49,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.21 m within 6 m of the front, 1.68 m per metre at the front",
+      "cells": 1884
+    },
+    "0363100012157421": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.43,
+      "ridgeM": 15.7,
+      "eavesM": 14.27,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.43 m within 6 m but only 0.55 m per metre at the front: hidden over the eaves",
+      "cells": 971
+    },
+    "0363100012157576": {
+      "form": "pitched",
+      "frontRiseM": 2.59,
+      "steepRiseM": 2.51,
+      "ridgeM": 15.28,
+      "eavesM": 12.69,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.59 m within 6 m of the front, 2.51 m per metre at the front",
+      "cells": 430
+    },
+    "0363100012161526": {
+      "form": "pitched",
+      "frontRiseM": 5.54,
+      "steepRiseM": 5.54,
+      "ridgeM": 16.49,
+      "eavesM": 10.95,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.54 m within 6 m of the front, 5.54 m per metre at the front",
+      "cells": 397
+    },
+    "0363100012158618": {
+      "form": "pitched",
+      "frontRiseM": 4.54,
+      "steepRiseM": 4.54,
+      "ridgeM": 17.47,
+      "eavesM": 12.93,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.54 m within 6 m of the front, 4.54 m per metre at the front",
+      "cells": 403
+    },
+    "0363100012162673": {
+      "form": "pitched",
+      "frontRiseM": 3.66,
+      "steepRiseM": 2.61,
+      "ridgeM": 16.24,
+      "eavesM": 12.58,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.66 m within 6 m of the front, 2.61 m per metre at the front",
+      "cells": 466
+    },
+    "0363100012158164": {
+      "form": "pitched",
+      "frontRiseM": 5.25,
+      "steepRiseM": 4.32,
+      "ridgeM": 16.35,
+      "eavesM": 11.1,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.25 m within 6 m of the front, 4.32 m per metre at the front",
+      "cells": 437
+    },
+    "0363100012163900": {
+      "form": "pitched",
+      "frontRiseM": 5.94,
+      "steepRiseM": 5.94,
+      "ridgeM": 16.36,
+      "eavesM": 10.42,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.94 m within 6 m of the front, 4.93 m per metre at the front",
+      "cells": 435
+    },
+    "0363100012166069": {
+      "form": "pitched",
+      "frontRiseM": 4.93,
+      "steepRiseM": 4.93,
+      "ridgeM": 17.71,
+      "eavesM": 12.78,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.93 m within 6 m of the front, 4.93 m per metre at the front",
+      "cells": 455
+    },
+    "0363100012157374": {
+      "form": "pitched",
+      "frontRiseM": 2.63,
+      "steepRiseM": 2.63,
+      "ridgeM": 17.64,
+      "eavesM": 15.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.63 m within 6 m of the front, 2.63 m per metre at the front",
+      "cells": 447
+    },
+    "0363100012162937": {
+      "form": "pitched",
+      "frontRiseM": 4.89,
+      "steepRiseM": 4.65,
+      "ridgeM": 17.84,
+      "eavesM": 12.95,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.89 m within 6 m of the front, 4.65 m per metre at the front",
+      "cells": 438
+    },
+    "0363100012162260": {
+      "form": "pitched",
+      "frontRiseM": 5.35,
+      "steepRiseM": 5.06,
+      "ridgeM": 17.71,
+      "eavesM": 12.36,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.35 m within 6 m of the front, 5.06 m per metre at the front",
+      "cells": 448
+    },
+    "0363100012163546": {
+      "form": "pitched",
+      "frontRiseM": 2.96,
+      "steepRiseM": 2.96,
+      "ridgeM": 17.39,
+      "eavesM": 14.43,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.96 m within 6 m of the front, 2.96 m per metre at the front",
+      "cells": 427
+    },
+    "0363100012167040": {
+      "form": "pitched",
+      "frontRiseM": 6.12,
+      "steepRiseM": 5.8,
+      "ridgeM": 17.7,
+      "eavesM": 11.58,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.12 m within 6 m of the front, 5.8 m per metre at the front",
+      "cells": 447
+    },
+    "0363100012237358": {
+      "form": "pitched",
+      "frontRiseM": 5.42,
+      "steepRiseM": 5.4,
+      "ridgeM": 12.77,
+      "eavesM": 7.35,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 5.42 m within 6 m of the front, 5.4 m per metre at the front",
+      "cells": 443
+    },
+    "0363100012152519": {
+      "form": "pitched",
+      "frontRiseM": 1.55,
+      "steepRiseM": 1.55,
+      "ridgeM": 14.59,
+      "eavesM": 13.04,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.55 m within 6 m of the front, 1.55 m per metre at the front",
+      "cells": 213
+    },
+    "0363100012161974": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.24,
+      "ridgeM": 14.75,
+      "eavesM": 13.51,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.24 m within 6 m but only 1.04 m per metre at the front: hidden over the eaves",
+      "cells": 195
+    },
+    "0363100012236712": {
+      "form": "pitched",
+      "frontRiseM": 2.34,
+      "steepRiseM": 2.01,
+      "ridgeM": 14.61,
+      "eavesM": 12.26,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.34 m within 6 m of the front, 2.01 m per metre at the front",
+      "cells": 333
+    },
+    "0363100012235883": {
+      "form": "pitched",
+      "frontRiseM": 2.82,
+      "steepRiseM": 2.59,
+      "ridgeM": 15.16,
+      "eavesM": 12.34,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.82 m within 6 m of the front, 2.59 m per metre at the front",
+      "cells": 324
+    },
+    "0363100012165962": {
+      "form": "pitched",
+      "frontRiseM": 1.65,
+      "steepRiseM": 1.4,
+      "ridgeM": 16.17,
+      "eavesM": 14.53,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.65 m within 6 m of the front, 1.4 m per metre at the front",
+      "cells": 348
+    },
+    "0363100012166754": {
+      "form": "unclear",
+      "frontRiseM": 0.89,
+      "ridgeM": 11.75,
+      "eavesM": 10.69,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.89 m under 1 m but depth spread 5.48 m (a back pitch or a stepped block)",
+      "cells": 292
+    },
+    "0363100012157556": {
+      "form": "unclear",
+      "frontRiseM": 0.86,
+      "ridgeM": 11.84,
+      "eavesM": 10.81,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.86 m under 1 m but depth spread 3.48 m (a back pitch or a stepped block)",
+      "cells": 311
+    },
+    "0363100012153337": {
+      "form": "unclear",
+      "frontRiseM": 0.92,
+      "ridgeM": 15.67,
+      "eavesM": 14.64,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.92 m under 1 m but depth spread 5.24 m (a back pitch or a stepped block)",
+      "cells": 285
+    },
+    "0363100012163036": {
+      "form": "pitched",
+      "frontRiseM": 3.09,
+      "steepRiseM": 2.7,
+      "ridgeM": 16.07,
+      "eavesM": 12.99,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.09 m within 6 m of the front, 2.7 m per metre at the front",
+      "cells": 442
+    },
+    "0363100012157586": {
+      "form": "pitched",
+      "frontRiseM": 2.13,
+      "steepRiseM": 1.62,
+      "ridgeM": 13.42,
+      "eavesM": 11.29,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 2.13 m within 6 m of the front, 1.62 m per metre at the front",
+      "cells": 336
+    },
+    "0363100012164523": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.27,
+      "ridgeM": 12.55,
+      "eavesM": 11.28,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.27 m within 6 m but only 1.08 m per metre at the front: hidden over the eaves",
+      "cells": 351
+    },
+    "0363100012161355": {
+      "form": "unclear",
+      "frontRiseM": 0.9,
+      "ridgeM": 12.81,
+      "eavesM": 11.6,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "front rise 0.9 m under 1 m but depth spread 1.2 m (a back pitch or a stepped block)",
+      "cells": 286
+    },
+    "0363100012157545": {
+      "form": "pitched",
+      "frontRiseM": 1.84,
+      "steepRiseM": 1.8,
+      "ridgeM": 13.27,
+      "eavesM": 11.42,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 1.84 m within 6 m of the front, 1.8 m per metre at the front",
+      "cells": 376
+    },
+    "0363100012161081": {
+      "form": "pitched",
+      "frontRiseM": 4.9,
+      "steepRiseM": 3.96,
+      "ridgeM": 14.61,
+      "eavesM": 9.71,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.9 m within 6 m of the front, 3.96 m per metre at the front",
+      "cells": 955
+    },
+    "0363100012166121": {
+      "form": "pitched",
+      "frontRiseM": 3.27,
+      "steepRiseM": 2.5,
+      "ridgeM": 14.51,
+      "eavesM": 11.23,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.27 m within 6 m of the front, 2.5 m per metre at the front",
+      "cells": 318
+    },
+    "0363100012098390": {
+      "form": "pitched",
+      "frontRiseM": 3.6,
+      "steepRiseM": 3.42,
+      "ridgeM": 14.28,
+      "eavesM": 10.69,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.6 m within 6 m of the front, 3.42 m per metre at the front",
+      "cells": 379
+    },
+    "0363100012154268": {
+      "form": "pitched",
+      "frontRiseM": 3.3,
+      "steepRiseM": 3.29,
+      "ridgeM": 14.19,
+      "eavesM": 10.89,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.3 m within 6 m of the front, 3.29 m per metre at the front",
+      "cells": 396
+    },
+    "0363100012157736": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.15,
+      "ridgeM": 13.17,
+      "eavesM": 12.01,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.15 m within 6 m but only 1.15 m per metre at the front: hidden over the eaves",
+      "cells": 372
+    },
+    "0363100012160086": {
+      "form": "pitched",
+      "frontRiseM": 6.08,
+      "steepRiseM": 5.25,
+      "ridgeM": 15.65,
+      "eavesM": 9.57,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 6.08 m within 6 m of the front, 5.25 m per metre at the front",
+      "cells": 349
+    },
+    "0363100012233412": {
+      "form": "pitched",
+      "frontRiseM": 4.78,
+      "steepRiseM": 3.4,
+      "ridgeM": 15.43,
+      "eavesM": 10.65,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 4.78 m within 6 m of the front, 3.4 m per metre at the front",
+      "cells": 364
+    },
+    "0363100012235929": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.28,
+      "ridgeM": 14.2,
+      "eavesM": 12.92,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.28 m within 6 m but only 1.24 m per metre at the front: hidden over the eaves",
+      "cells": 418
+    },
+    "0363100012236059": {
+      "form": "pitched",
+      "frontRiseM": 3.15,
+      "steepRiseM": 3.15,
+      "ridgeM": 12.87,
+      "eavesM": 9.72,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.15 m within 6 m of the front, 3.15 m per metre at the front",
+      "cells": 309
+    },
+    "0363100012237146": {
+      "form": "pitched",
+      "frontRiseM": 3.82,
+      "steepRiseM": 3.32,
+      "ridgeM": 13.26,
+      "eavesM": 9.44,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "depth profile rises 3.82 m within 6 m of the front, 3.32 m per metre at the front",
+      "cells": 303
+    },
+    "0363100012163913": {
+      "form": "hidden-pitch",
+      "frontRiseM": 1.04,
+      "ridgeM": 10.63,
+      "eavesM": 9.59,
+      "hipped": {
+        "start": false,
+        "end": false
+      },
+      "why": "rises 1.04 m within 6 m but only 1.01 m per metre at the front: hidden over the eaves",
+      "cells": 202
+    }
+  },
+  "rowRoofs": {}
+}

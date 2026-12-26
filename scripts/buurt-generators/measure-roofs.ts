@@ -20,15 +20,16 @@ import { roofFormOf, type RoofCell, type RoofForm } from '../../src/canalRecall/
 import { districtPands, loadLibrary } from './generate.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
-const district = arg('district') ?? 'rivierenbuurt', stage = `artifacts/buurt-generators/${district}`;
+const district = arg('district') ?? 'rivierenbuurt', stage = arg('stage') ?? `artifacts/buurt-generators/${district}`;
 const only = (arg('only') ?? '').split(',').filter(Boolean);
 const MAX_MB = Number(arg('max-mb') ?? 200);
-const OUT = `src/canalRecall/buurtGenerator/districts/measured/${district}.json`;
+// --stage, --out and --buurten: another generator's fronts (scripts/photo-fronts/generate.ts), measured the same way.
+const OUT = arg('out') ?? `src/canalRecall/buurtGenerator/districts/measured/${district}.json`;
 const freeGb = () => { try { return Number(execSync("df -k / | tail -1 | awk '{print $4}'").toString().trim()) / 1048576; } catch { return 99; } };
 
 const rows = (JSON.parse(fs.readFileSync(`${stage}/rows.json`, 'utf8')).rows as any[]).filter(r => !only.length || only.some(o => r.id.startsWith(o)));
 const fronts = JSON.parse(fs.readFileSync(`${stage}/fronts.json`, 'utf8')).fronts as Record<string, { a: [number, number]; b: [number, number] }>;
-const rings = new Map(districtPands(loadLibrary(district)).map(p => [p.id.replace(/^NL\.IMBAG\.Pand\./, ''), p.ring]));
+const rings = new Map(districtPands(arg('buurten') ? { buurten: arg('buurten')!.split(',') } as never : loadLibrary(district)).map(p => [p.id.replace(/^NL\.IMBAG\.Pand\./, ''), p.ring]));
 const prior = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
 /** --refresh: re-read every pand (the AHN tiles stay cached), e.g. after a roofFormOf change. */
 const keep = !process.argv.includes('--refresh');
@@ -101,7 +102,7 @@ for (const r of rows) {
     const { cells: n, ...rest } = roofFormOf(cells, len, { start: false, end: false });
     roofs[m.pandId] = { ...rest, cells: n };
   }
-  if (!rowRoofs[r.id] && r.members.length >= 2) {
+  if (!rowRoofs[r.id] && r.members.length >= 2 && !arg('stage')) {
     const ids: string[] = r.members.map((m: any) => m.pandId), f0 = fronts[ids[0]], f1 = fronts[ids[ids.length - 1]];
     const rs = ids.map(id => rings.get(id)).filter(Boolean) as (readonly (readonly [number, number])[])[];
     if (f0 && f1 && rs.length === ids.length) {

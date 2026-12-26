@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## 2026-12-26: Museumkwartier and Willemspark, front by front from their own photos
+
+- These districts have no repeating rows, so a row template does not fit. Every front is read from its own street photo in bulk (Antigravity) and drawn with the parts the row fronts have:
+  storeys, roof edge, cornice, mansard or dormers, gable, white bands, bay window, balcony, brick (`src/canalRecall/photoFronts/`, how-to in `scripts/photo-fronts/README.md`).
+- First two photo sets: 482 houses read, 49 already described, 357 drawn. Not drawn: 45 not readable, 13 where the storeys do not fit the measured height, 12 wider than 32 m, 6 with two fronts in one photo.
+- **Wall height** comes from the height survey at the front line. 3DBAG's lowest eaves was often a rear wing's: 5 m on a three-storey front.
+- **Brick:** measuring it on the photos gave grey or blue on half of 40 fronts (glass, sky cast, trees), so the reader's colour word picks the house line's own tone, softened for red and yellow.
+- Blind test on 20 random houses in the real game: closer to the photo in 15, worse in 4, one not judgeable. Most common fault left: neighbours that are not read yet still jump in height and gable.
+- They count as covered when both storeys and window bays were read: 192 more in Oud-Zuid. `publish.ts --photo-fronts=` puts them in the game after David's yes.
+
 ## 2026-12-26: Row templates for Bos en Lommer, and De Baarsjes measured
 
 - David: "what ever happened with per-buurt templates to get things mostly right?". Bos en Lommer with Landlust (1,415 houses, 200 rows) is the
