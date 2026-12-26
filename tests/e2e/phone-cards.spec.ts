@@ -47,7 +47,7 @@ async function driveByCard(page: Page) {
       const css = (b: any): Box | null => b ? { x: rect.left + b.x * kx, y: rect.top + b.y * ky, w: (b.w ?? b.width) * kx, h: (b.h ?? b.height) * ky } : null;
       const dom = (selector: string): Box | null => { const r = document.querySelector(selector)?.getBoundingClientRect(); return r ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; };
       const pad = g.hud.layout?.dpad;
-      const padRects = pad ? Object.values(window.CanalRecallUi.streetPadRects(pad)).map(css) : [];
+      const padRects = Object.values(pad?.buttons ?? {}).map(css);
       const hint = g.hud._touchHintDrawn && performance.now() - g.hud._touchHintDrawn.at < 200 ? css(g.hud._touchHintDrawn) : null;
       const chips = [...document.querySelectorAll('#utility-buttons > *')]
         .filter(el => (el as HTMLElement).checkVisibility({ opacityProperty: true, visibilityProperty: true }))

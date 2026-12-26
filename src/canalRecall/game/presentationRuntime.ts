@@ -953,6 +953,12 @@ export class GamePresentationRuntime {
       utility.style.display = visibility === 'none' ? 'none' : '';
       const riding = visibility === 'tuckable';
       const now = performance.now();
+      // On an upright phone the lower corners belong to the thumbs, so on a ride the cluster opens under the top cards,
+      // opposite the minimap, or under the compass where that is drawn there.
+      const beside = riding && this.state === GameState.RACING && this.viewport.mode === 'compact' && this.viewport.orientation === 'portrait'
+        ? this._hudRects().compass : null;
+      if (beside) utility.style.setProperty('--ride-top', `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`);
+      utility.classList.toggle('beside-map', !!beside);
       // A ride's first seconds count as a reveal, so they fade out 3 s in;
       // not over the overview flight, which they used to sit on.
       // Entering the flight also drops a reveal left over from the setup
@@ -1309,7 +1315,7 @@ export class GamePresentationRuntime {
     }
 
     // The radar carries its own N. The rose is for the rides without it.
-    if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
+    if (this._compassDrawn()) this.hud.drawCompass(ctx, this.camera);
     if (showMiniMap) this._renderMinimap();
     this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
     if (free) this._renderFreeRideMarkers();
@@ -1339,7 +1345,7 @@ export class GamePresentationRuntime {
       } else {
         this.hud.drawStick(ctx, this.input.stickView);
       }
-      if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode);
+      if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode, !!this.player?.streetFollowView?.parked);
     }
     if (this.state === GameState.PAUSED) this._renderPaused();
     if (this.state === GameState.FINISHED) this._renderFinish();
@@ -1535,6 +1541,11 @@ export class GamePresentationRuntime {
   }
 
   // ---- Minimap ----
+
+  /** The minimap shows north too, so the compass is only there without it. */
+  _compassDrawn(): boolean {
+    return !rideHudOn() || !this.showMiniMap || !this._radarAvailable();
+  }
 
   /** The radar needs the own-map extract, which exists for Amsterdam only;
    *  the M key's whole-city sheet is the other choice. */

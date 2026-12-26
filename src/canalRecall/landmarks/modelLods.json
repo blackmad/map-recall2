@@ -21747,5 +21747,59 @@
    "triangles": 277,
    "cap": 400
   }
+ },
+ "bos-en-lommerplein-2": {
+  "sourceHash": "1d691b0a46b5aeb2",
+  "buildVersion": 3,
+  "bytes": 126696,
+  "triangles": 7392,
+  "far": true,
+  "lod2": {
+   "sourceHash": "1d691b0a46b5aeb2",
+   "buildVersion": 6,
+   "bytes": 14460,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "bos-en-lommerplein-146": {
+  "sourceHash": "6f43af6e64bd816a",
+  "buildVersion": 2,
+  "bytes": 108212,
+  "triangles": 5198,
+  "lod2": {
+   "sourceHash": "6f43af6e64bd816a",
+   "buildVersion": 6,
+   "bytes": 15864,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "bos-en-lommerplein-250": {
+  "sourceHash": "27d27846b50b02be",
+  "buildVersion": 3,
+  "bytes": 169096,
+  "triangles": 9776,
+  "far": true,
+  "lod2": {
+   "sourceHash": "27d27846b50b02be",
+   "buildVersion": 6,
+   "bytes": 15028,
+   "triangles": 490,
+   "cap": 500
+  }
+ },
+ "meeuwenlaan-128": {
+  "sourceHash": "eff23c88c88f4b5e",
+  "buildVersion": 2,
+  "bytes": 68880,
+  "triangles": 2988,
+  "lod2": {
+   "sourceHash": "eff23c88c88f4b5e",
+   "buildVersion": 6,
+   "bytes": 15800,
+   "triangles": 498,
+   "cap": 500
+  }
  }
 }

@@ -101,7 +101,7 @@ const MARGIN = 12;
 const GAP = 8;
 /** Room the touch hint strip takes over the d-pad: hud.js drawTouchHint draws
  *  it 22 px tall, its top 30 px above the pad. */
-export const TOUCH_HINT_ROOM = 30;
+export const TOUCH_HINT_ROOM = 38;
 
 // Compact row heights, measured against the type sizes hud.js draws.
 const COMPACT_RECALL_H = 40;

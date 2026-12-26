@@ -4,7 +4,7 @@
  *
  *   node --import tsx scripts/buurt-generators/sheet.ts --district=rivierenbuurt --row=<row id> \
  *        --pano=<pano id> --pano-search=<cached panorama search .json> [--ppm=40] [--out=<file.jpg>] [--records=<row-front.json>]
- *        [--members=<from>:<to>]
+ *        [--members=<from>:<to>] [--headroom=2]
  *
  * photo   the panorama rectified onto the line from the first member's left front corner to the last member's right
  *         one (scripts/pand-reference/rectify.ts; the equirectangular_full link is dropped so only the cached medium
@@ -30,6 +30,8 @@ const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slic
 const district = arg('district') ?? 'rivierenbuurt', rowId = arg('row'), panoId = arg('pano'), search = arg('pano-search');
 if (!rowId || !panoId || !search) { console.error('sheet --district=<d> --row=<row id> --pano=<pano id> --pano-search=<cached search json> [--ppm=40] [--out=file]'); process.exit(2); }
 const ppm = Number(arg('ppm') ?? 40);
+/** Sky over the series line (m); an attic storey stands about 2.3 m over it. */
+const HEADROOM_M = Number(arg('headroom') ?? 2);
 const stage = `artifacts/buurt-generators/${district}`;
 const out = arg('out') ?? path.join(stage, 'sheets', rowId, 'sheet.jpg');
 // --records: the after band's records (a kit trial on a copy of the staged file); default the district's staged file.
@@ -61,7 +63,7 @@ const pick: PanoPick = { panoId, timestamp: record.timestamp, missionYear: Numbe
 
 const pano = await loadPano(pick);
 if (!pano) throw new Error(`panorama ${panoId} is not cached (${record._links.equirectangular_medium?.href})`);
-const crop = rectifyWall(pano.img, pick, wall, lineM + 2, ppm);
+const crop = rectifyWall(pano.img, pick, wall, lineM + HEADROOM_M, ppm);
 if (!crop) throw new Error('rectification failed (no camera pose)');
 const W = Math.round(len * crop.ppm), H = crop.height, s = crop.ppm;
 console.log(`photo ${crop.width}x${H} at ${s.toFixed(1)} px/m, line ${len.toFixed(1)} m, missing ${(crop.missingFraction * 100).toFixed(0)} %, ground ${crop.groundSource}`);
@@ -102,7 +104,7 @@ else for (const sp of spans) {
   const [a, b] = lineOf(sp.id).map(p => lngLatToRd(p)), l = Math.hypot(b.x - a.x, b.y - a.y);
   if (l < 0.5) continue;
   const mw: Wall = { a, b, len: l, nx: (b.y - a.y) / l, ny: -(b.x - a.x) / l, mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, roadDistM: 0, facing: 0 };
-  const mc = rectifyWall(pano.img, pick, mw, lineM + 2, s);
+  const mc = rectifyWall(pano.img, pick, mw, lineM + HEADROOM_M, s);
   if (!mc) continue;
   const left = Math.round(Math.min(sp.x0, sp.x1) * s), w = Math.max(1, Math.round(Math.abs(sp.x1 - sp.x0) * s));
   photoComps.push({ input: await sharp(mc.jpeg).resize(w, H, { fit: 'fill' }).png().toBuffer(), left: Math.max(0, Math.min(W - w, left)), top: 0 });
