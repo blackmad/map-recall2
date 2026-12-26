@@ -337,6 +337,8 @@ the 2025 street photo, two of them citywide.
 - **It was drawn twice.** The compiled row `evertsen-91-135` already held the pand, so the new model stood in an orange copy of itself. The row now leaves it
   out: `continuity.ownModels` names the pand, its model and the two houses that may stand apart there; every other pair must still meet within 5 cm.
 - **Tenants:** Dirk is lettered and listed at Mercatorplein 6-13; noi and Primera only on the panoramas of 2025-09-26. One front is empty.
+- **Canopy and signs lined up (26 Dec):** they hung 26 to 44 cm too low beside `evertsen-91-135`; the panoramas show one straight canopy over both joins.
+  `check:row-steps` compared the top of a row's canopy with the underside of a hand-built one; it now compares undersides (`canopy soffit`).
 - Inferred: the walls round the yards, the homes behind the balconies over the canopy, the inside of the gate.
 ## 2026-12-26: Every tool page on What's New, in one look
 

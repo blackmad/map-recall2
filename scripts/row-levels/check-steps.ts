@@ -5,8 +5,9 @@
 //   npm run check:row-steps -- --own-bases         # as it was before rows shared a level (rowLevels.ts)
 //   npm run check:row-steps -- --write             # lower `max` to today's count
 //
-// Canopies: measured on the triangles of every installed street row, at the base the game gives each house. Sign bands,
-// and the canopies of the hand-built blocks: the live shops' places (retail-bays.json) at the base of their model.
+// Canopies: the top edge measured on the triangles of every installed street row, at the base the game gives each house.
+// Sign bands, and the undersides of canopies: the live shops' places (retail-bays.json) at the base of their model. Undersides
+// are how a hand-built block's canopy is held against the row beside it.
 // steps.json: `max` may only fall. A real step goes in `real` with the pands and what shows it, and is not counted.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,7 +52,8 @@ export async function streetLines(root: string, { levelled = true, only }: { lev
     if (base === undefined) continue;
     const push = (line: LineRun['line'], y: number) => runs.push({ pand, model: b.model, line, a, b: e, za: base! + y, zb: base! + y });
     if (b.signs?.main) push('sign band', b.signs.main.y0);
-    if (anchor && b.canopySoffitM !== undefined) push('canopy', b.canopySoffitM);
+    // A row's mesh gives the top of its canopy, a hand-built block only states the underside: compare undersides where they meet.
+    if (b.canopySoffitM !== undefined) push('canopy soffit', b.canopySoffitM);
   }
   return runs;
 }

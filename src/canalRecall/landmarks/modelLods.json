@@ -21041,16 +21041,16 @@
   }
  },
  "mercatorplein-10": {
-  "sourceHash": "f3262d867999a302",
+  "sourceHash": "5a3eef795357f581",
   "buildVersion": 3,
-  "bytes": 153388,
-  "triangles": 10438,
+  "bytes": 153620,
+  "triangles": 10441,
   "far": true,
   "lod2": {
-   "sourceHash": "f3262d867999a302",
+   "sourceHash": "5a3eef795357f581",
    "buildVersion": 6,
-   "bytes": 15800,
-   "triangles": 497,
+   "bytes": 15736,
+   "triangles": 495,
    "cap": 500
   }
  },
