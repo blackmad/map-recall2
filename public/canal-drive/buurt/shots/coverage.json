@@ -286,7 +286,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 77,
+  "buildings": 78,
   "kits": 0,
   "facts": 112,
   "origins": 140,
@@ -384,7 +384,7 @@
  },
  {
   "slug": "marineterrein",
-  "buildings": 10,
+  "buildings": 11,
   "kits": 0,
   "facts": 35,
   "origins": 14,
@@ -459,7 +459,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 143,
+  "buildings": 144,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -494,7 +494,7 @@
  },
  {
   "slug": "oostelijke-eilanden",
-  "buildings": 38,
+  "buildings": 39,
   "kits": 0,
   "facts": 64,
   "origins": 98,
@@ -847,7 +847,7 @@
  },
  {
   "slug": "vondelparkbuurt",
-  "buildings": 27,
+  "buildings": 28,
   "kits": 0,
   "facts": 16,
   "origins": 14,
@@ -873,7 +873,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 58,
+  "buildings": 60,
   "kits": 0,
   "facts": 60,
   "origins": 42,
