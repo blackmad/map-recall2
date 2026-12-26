@@ -415,8 +415,7 @@ class GameDeliveryRuntime {
   /** Where they meet a bike standing at `stop`, coming from `home`. World points; `out`: the way their wall faces. */
   _deliveryMeet(this: Self, stop: Point, home: Point, out: Point | null): { meet: MeetPlace | null; world: Point } {
     const M = PIXELS_PER_METER, p = meetPlace({ x: stop.x / M, y: stop.y / M }, { x: home.x / M, y: home.y / M }, out), world = { x: p.x * M, y: p.y * M };
-    const ll = this._deliveryLatLng(world), road = this.track.getNearestRoad(world.x, world.y);
-    return { meet: ll && { ...ll, road: !!road && road.dist < road.width }, world };
+    return { meet: this._deliveryLatLng(world), world };
   }
 
   _deliveryAct(this: Self, stage: DoorStage): void {

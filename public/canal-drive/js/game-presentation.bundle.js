@@ -10375,8 +10375,7 @@
     /** Where they meet a bike standing at `stop`, coming from `home`. World points; `out`: the way their wall faces. */
     _deliveryMeet(stop, home, out) {
       const M = PIXELS_PER_METER, p = meetPlace({ x: stop.x / M, y: stop.y / M }, { x: home.x / M, y: home.y / M }, out), world = { x: p.x * M, y: p.y * M };
-      const ll = this._deliveryLatLng(world), road = this.track.getNearestRoad(world.x, world.y);
-      return { meet: ll && { ...ll, road: !!road && road.dist < road.width }, world };
+      return { meet: this._deliveryLatLng(world), world };
     }
     _deliveryAct(stage) {
       const round = this._delivery;
