@@ -6,7 +6,7 @@ import { endCarry } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
-import { liftToGrid } from './groundCell.js';
+import { landedRings, liftToGrid } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
 import { landingAt, levelsTo, sideLines, soundAcross } from '../../../scripts/own-ground/stage-deck-ends.js';
 
@@ -56,6 +56,9 @@ test('the pavement and the cycle path beside the road are carried to the line wi
   const over = endCarry(p, x => x > 34, x => x <= 32, x => x <= 34)!;
   assert.ok([...over.hi].every(v => v === 34.5 + HOLE_CARRY_PAD_M), 'under from the measured end on, the pad taken off');
   assert.ok([...endCarry(p, x => x > 34, x => x <= 32)!.hi].every(v => v === 32), 'before: over the path as well');
+  // A lane at the road's edge that crosses a verge before the measured end still reaches the deck.
+  const last = p.s[p.s.length - 1], edge = endCarry(p, x => x < last - p.landing![1], x => x <= 16)!;
+  assert.ok([...edge.hi].every(v => v === 16), `${edge.hi}`);
 });
 
 test('two decks side by side take one height where they touch, and none is given across a gap', () => {
@@ -119,4 +122,13 @@ test('a raised piece on the way to a declared end is drawn where nothing lies be
 test('whether road covers a deck is asked of the deck as measured, not of the stretch to its line', () => {
   const p = { s: Float64Array.from([0, 13, 29, 38]), deck: [0, 38] as [number, number] };
   assert.deepEqual(measuredRange(p), [0, 38]); assert.deepEqual(measuredRange({ ...p, landing: [13, 9] }), [13, 29]);
+});
+
+test('the cut runs on under a deck too low to pass, and past the line over the flat, but not under a bridge or over another slope', () => {
+  const n = 61, s = Float64Array.from({ length: n }, (_, i) => i), y = new Float64Array(n), halfWidth = new Float64Array(n).fill(4);
+  const d = { profile: { x: s, y, s, halfWidth, under: [[0, 45]], landing: [0, 6], deck: [0, 60] }, span: [0, 60] } as never;
+  // Standing 1 m up from 42 m on and 4 m before; on the ground from 45; the street rises to another bridge from 70.
+  const rings = landedRings({ ground: () => 0, height: (x: number) => (x < 42 ? 4 : x < 45 ? 1 : x < 70 ? 0 : 2) }, d);
+  const xs = rings.flat().map(q => q[0]);
+  assert.equal(Math.min(...xs), 42); assert.equal(Math.max(...xs), 69);
 });

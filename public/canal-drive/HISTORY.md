@@ -21,6 +21,11 @@
   the longer deck, seven covered decks in 22 cells showed their bare top (five at the Europaboulevard, 52.33904, 4.8908). And a deck with a
   declared end under a road piece is that piece's own: 80 m² of the IJdoornlaan (52.39999, 4.9386) fell 3.5 m into the underpass, because
   its deck is measured over 11 m of a viaduct of some 75 m. The rest of that viaduct has no deck yet and still hangs in the hole.
+- The carry to a line, lane by lane: a lane at the road's edge crossed a verge on the new stretch and gave up, and the road fell up to 3.8 m
+  there (52.351578, 4.767777). It walks on to the measured end now, stops short only over a street or path below, not over a verge
+  (52.405859, 4.922171), and where the road ends beside the deck it keeps the deck's level up to there. The cut under a raised road runs on
+  where the deck is under 1.5 m up and past the line over the flat: paving lay 11 cm over the road (52.421265, 4.885458; 52.328616, 4.917091).
+  Read on the levels and rings, not counted yet.
 - Tried and taken back, no counter moved: letting the land grid take over from the relief gradually past a line, and stretching two
   decks to the side line they share (the Gooiseweg, 52.318672, 4.961664, keeps a 20 cm dip between them).
 - **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving

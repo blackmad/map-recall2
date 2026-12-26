@@ -394,7 +394,7 @@ export function squareEnds(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'landing'>, e:
  * A measured deck (stackDecks.ts) is cut off square at its ends, the surveyed deck under it often at a slant: between the two the survey still
  * draws the road as ground level (`road`), and it stayed on the slope under the deck. Per lane column, from each end in, that road is
  * carried on the deck up to where the surveyed deck (`onDeck`) begins, at most END_CARRY_M; a column that never meets it carries nothing.
- * `below`: surveyed ground clear under the deck there. At a declared end (DeckProfile.landing) the carry stops right before it, without the
+ * `below`: a surveyed street or path clear under the deck there (a verge is no reason to stop: it left a ragged metre at slanted ends, 52.405859, 4.922171). At a declared end (DeckProfile.landing) the carry stops right before it, without the
  * pad: that lifted the first metre of the path under the Karspeldreef to the bridge's level (52.311478,4.965833).
  */
 export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'under' | 'landing'>, road: (x: number, y: number, station: number) => boolean, onDeck: (x: number, y: number) => boolean, below?: (x: number, y: number, station: number) => boolean): HoleCarry | undefined {
@@ -403,13 +403,17 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
   let reach = 0, any = false, gap = 0;
   for (let i = 0; i < n; i++) reach = Math.max(reach, p.halfWidth[i], p.edges ? Math.max(p.edges.left[i], p.edges.right[i]) : 0);
   const m = Math.floor(reach / HOLE_CARRY_COL_M), cols = Float64Array.from({ length: 2 * m + 1 }, (_, c) => (c - m) * HOLE_CARRY_COL_M), lo = new Float64Array(2 * m + 1).fill(-Infinity), hi = new Float64Array(2 * m + 1).fill(Infinity);
+  // Where a lane's road ends beside the deck, at a declared end.
+  const endLo = lo.slice(), endHi = hi.slice();
   for (const [e, dir] of [[0, 1], [n - 1, -1]] as const) for (let c = 0; c < cols.length; c++) for (let i = e; i >= 0 && i < n && Math.abs(p.s[i] - p.s[e]) <= END_CARRY_M + (p.landing?.[e ? 1 : 0] ?? 0); i += dir) {
     if (i === e) gap = 0;
     const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1, x = p.x[i] - dy / l * cols[c], y = p.y[i] + dx / l * cols[c];
     const stop = i !== e && !!p.landing?.[e ? 1 : 0] && !!below?.(x, y, i), edge = (p.s[i] + p.s[i === e ? i : i - dir]) / 2;
     if (stop && (onDeck(x, y) || !road(x, y, i))) { any = true; if (dir > 0) lo[c] = edge - HOLE_CARRY_PAD_M; else hi[c] = edge + HOLE_CARRY_PAD_M; break; }
     if (onDeck(x, y)) { if (Math.abs(p.s[i] - p.s[e]) > END_CARRY_MIN_M) { any = true; if (dir > 0) lo[c] = p.s[i]; else hi[c] = p.s[i]; } break; }
-    if (road(x, y, i)) gap = 0; else if (++gap > END_CARRY_GAP) break;
+    // On the stretch to a declared line nothing ends the walk: the road's edge lanes cross a verge there, and gave up before the deck (52.351578, 4.767777).
+    if (road(x, y, i) || Math.abs(p.s[i] - p.s[e]) < (p.landing?.[e ? 1 : 0] ?? 0)) gap = 0;
+    else if (++gap > END_CARRY_GAP) { if (p.landing?.[e ? 1 : 0]) (dir > 0 ? endLo : endHi)[c] = p.s[i - dir * gap]; break; }
   }
   if (!any) return undefined;
   // A lane with a hole in its survey goes with the lanes on both sides of it.
@@ -419,6 +423,8 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
     if (c > 0 && b < v.length && b - c <= END_CARRY_LANES) v.fill(less(v[c - 1], v[b]), c, b);
     c = b;
   }
+  // A lane that never met the deck keeps the deck's level up to where its road ends.
+  for (let c = 0; c < cols.length; c++) { if (lo[c] === -Infinity) lo[c] = endLo[c]; if (hi[c] === Infinity) hi[c] = endHi[c]; }
   return { cols, lo, hi };
 }
 /** Stations of the road line where a crosser line crosses it at more than HOLE_CARRY_CROSS_ANGLE (sine). */
