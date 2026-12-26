@@ -1,0 +1,57 @@
+== b8e2798b0 (40ccbb38a) 2_3
+2_3 52.403448,4.93322 | no end lines
+  0,0        klinker@-2.78
+  1,0        klinker@-3.10
+  -1,0       klinker@-2.75
+  0,1        klinker@-2.83
+  0,-1       klinker@-3.13
+  2,2        klinker@-3.06
+  -2,-2      klinker@-2.63
+2_3 52.403448,4.93322 | as it is
+  0,0        klinker@-2.78
+  1,0        klinker@-3.10
+  -1,0       klinker@-2.75
+  0,1        klinker@-2.83
+  0,-1       klinker@-3.13
+  2,2        klinker@-3.06
+  -2,-2      klinker@-2.63
+2_3 52.403448,4.93322 | land grid beside the ends as before
+  0,0        klinker@-2.78
+  1,0        klinker@-3.10
+  -1,0       klinker@-2.75
+  0,1        klinker@-2.83
+  0,-1       klinker@-3.13
+  2,2        klinker@-3.06
+  -2,-2      klinker@-2.63
+2_3 52.403448,4.93322 | no landed stretch (cut, tops, measured rule)
+  0,0        klinker@-2.78
+  1,0        klinker@-3.10
+  -1,0       klinker@-2.75
+  0,1        klinker@-2.83
+  0,-1       klinker@-3.13
+  2,2        klinker@-3.06
+  -2,-2      klinker@-2.63
+2_3 52.403448,4.93322 | no road carried to the line
+  0,0        klinker@-2.78
+  1,0        klinker@-3.10
+  -1,0       klinker@-2.75
+  0,1        klinker@-2.83
+  0,-1       klinker@-3.13
+  2,2        klinker@-3.06
+  -2,-2      klinker@-2.63
+2_3 52.403448,4.93322 | no lean to a side line
+  0,0        klinker@-2.78
+  1,0        klinker@-3.10
+  -1,0       klinker@-2.75
+  0,1        klinker@-2.83
+  0,-1       klinker@-3.13
+  2,2        klinker@-3.06
+  -2,-2      klinker@-2.63
+2_3 52.403448,4.93322 | no clean-up of finished pieces
+  0,0        klinker@-2.78
+  1,0        klinker@-3.10
+  -1,0       klinker@-2.75
+  0,1        klinker@-2.83
+  0,-1       klinker@-3.13
+  2,2        klinker@-3.06
+  -2,-2      klinker@-2.63
