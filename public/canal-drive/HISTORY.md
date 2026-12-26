@@ -114,7 +114,9 @@ Three causes, counted over all 291 cells (4,400 km of kerb) with `kerbContact.ts
 | air under the stone | 20 km | 18 km |
 | kerb triangles | 5.41 million | 4.26 million |
 
-- **The kerb was simplified to 0.2 m, the pavement's edge was not.** `KERB_SIMPLIFY_M` is 0.05 now. The far ring on touch devices keeps its 1 m.
+- **The kerb was simplified to 0.2 m, the pavement's edge was not.** `KERB_SIMPLIFY_M` is 0.05 now. The far ring on touch devices keeps its 1 m. What a run is (its sides, on a bridge or under it) is still
+  read along the 0.2 m line (`KERB_READ_M`), and only the stone follows the finer one: read along the finer line, the middle of a 264 m run fell on the
+  Hoogoorddreef's bridge and its kerb lay across the footway below. `withoutJumps` now also sees a step between two points that lie far apart.
 - **The shade was a ribbon on the road** (`KERB_GUTTER`), 2 to 4 cm over it because the road's own drawing offset hides anything laid flat on it. It is a grey on the
   kerb's face now, from the stone's colour at the top to 42 % at the street. It cannot hang loose and costs no triangles. The idea is the ground thread's (c3aebc87c8).
 - **Every raised tram stop and refuge was inside out:** `ringArea` in `stopIslands.ts` had the wrong sign. The slab's kerb faced inwards, so it hung in the air from the road; the
