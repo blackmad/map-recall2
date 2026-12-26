@@ -10,6 +10,7 @@ import {
   advanceRouteQuiz,
   ROUTE_QUIZ_RETEST_METRES,
   ROUTE_QUIZ_SETTLE_METRES,
+  headingAlongRoad,
   routeQuizContext,
   bridgeGate,
   crossingQuestionKind,
@@ -363,6 +364,16 @@ check('"You made a turn" only after a turn', () => {
   assert.equal(routeQuizContext({ ...base, hadCorridor: false }), 'Where you set off');
   assert.equal(routeQuizContext({ ...base, onBridge: true }), 'Crossing a waterway');
   assert.equal(routeQuizContext({ ...base, transit: true }), 'Riding the corridor');
+});
+
+check('a turn is judged on the streets\' own lines, not on the bike\'s swinging heading', () => {
+  const context = (from: number, fromRoad: number, to: number, toRoad: number) => routeQuizContext({ onBridge: false, transit: false,
+    hadCorridor: true, corridorHeading: headingAlongRoad(from, fromRoad), heading: headingAlongRoad(to, toRoad) });
+  // Westermarkt straight on over the Niek Engelschmanbrug: the street bends 24 degrees, the bike read 30.1.
+  assert.equal(context(-0.007, 0.0144, 0.5175, 0.4295), 'The street name changed');
+  // Keizersgracht to Westermarkt, a real corner, met half way round it. The canal street is drawn southward.
+  assert.equal(context(-0.7117, 1.6068, -0.1969, 0.0144), 'You made a turn');
+  assert.equal(headingAlongRoad(0.3, null), 0.3, 'no road under the wheels: the bike\'s own heading');
 });
 
 check('a name the player has proved they know is adopted, not asked', () => {

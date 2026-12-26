@@ -2117,6 +2117,10 @@
     ));
     return change > ROUTE_QUIZ_TURN_RADIANS ? t("ride.context.turn") : t("ride.context.nameChanged");
   }
+  function headingAlongRoad(heading, roadAngle) {
+    if (roadAngle == null) return heading;
+    return Math.cos(heading - roadAngle) >= 0 ? roadAngle : roadAngle + Math.PI;
+  }
   function headingOffRoad(playerAngle, roadAngle) {
     let difference = Math.abs(playerAngle - roadAngle) % Math.PI;
     if (difference > Math.PI / 2) difference = Math.PI - difference;
@@ -4115,7 +4119,9 @@ Learned names, exploration collection, personal bests, route settings and the ho
       }
       const heading = this.player.angle;
       const name = this._routeQuestionRoadName(heading);
-      if (name && name === this.quizCurrentName) this._quizCorridorHeading = heading;
+      if (name && name === this.quizCurrentName) {
+        this._quizCorridorHeading = headingAlongRoad(heading, this.track.getNearestRoad(this.player.x, this.player.y, heading)?.angle);
+      }
       if (name && name !== this.quizCurrentName) this._armSecondChance(name);
       const interesting = !!name && name !== this.quizCurrentName;
       const nearestRoad = interesting ? this.track.getNearestRoad(this.player.x, this.player.y, heading) : null;
@@ -4224,7 +4230,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
           transit: isTransit(this.travelMode),
           hadCorridor: !!this.quizCurrentName,
           corridorHeading: this._quizCorridorHeading ?? null,
-          heading: this.player.angle
+          heading: headingAlongRoad(heading, nearestRoad?.angle)
         }),
         choices: routeBridge && bridgeAlternatives.length >= 2 ? [decision.name, ...bridgeAlternatives] : lineChoices,
         segmentIndex: quizRoad ? quizRoad.segIdx : -1,

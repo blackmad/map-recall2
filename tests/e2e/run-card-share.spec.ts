@@ -153,7 +153,7 @@ test('the run card shares one picture of the whole run, never a withheld name', 
 
   const picture = await page.evaluate(() => (window as any).canalRecallGame._shareCard as { texts: string[]; ms: number });
   const drawn = picture.texts.join(' | ');
-  expect(picture.texts).toContain('RUN');
+  expect(picture.texts).toContain('Run');
   expect(drawn).toMatch(/3 stops\s+·\s+\d+ names\s+·\s+[\d,]+ points/);
   expect(drawn).not.toMatch(/chain/);
   expect(picture.texts).toContain('Westerkerk');

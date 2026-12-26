@@ -17,6 +17,16 @@ async function setLanguage(page: Page, language: string) {
   }, language);
 }
 
+/** One line of the open arrival card: its text, its width, and whether anything of it is clipped. */
+async function arrivalLine(page: Page, selector: string, having?: RegExp): Promise<{ text: string; w: number; cut: boolean }> {
+  const line = page.locator(`#arrival-card ${selector}`).filter(having ? { hasText: having } : {}).first();
+  return line.evaluate(el => {
+    const card = document.getElementById('arrival-card')!.getBoundingClientRect(), box = el.getBoundingClientRect();
+    return { text: (el.textContent || '').trim(), w: box.width,
+      cut: el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1 || box.left < card.left || box.right > card.right };
+  });
+}
+
 for (const size of SIZES) {
   test.describe(`${size.width}x${size.height}`, () => {
     test.use({ viewport: size });
@@ -82,14 +92,6 @@ for (const size of SIZES) {
         test.skip(testInfo.project.name !== 'iphone', 'the phone layout');
         test.setTimeout(180_000);
         await setLanguage(page, language);
-        await page.addInitScript(() => {
-          const d: string[] = ((window as any).__footers = []);
-          const fillText = CanvasRenderingContext2D.prototype.fillText;
-          CanvasRenderingContext2D.prototype.fillText = function (text: string, ...rest: any[]) {
-            if ((/\s·\s/.test(String(text)) || /★/.test(String(text))) && d.length < 400) d.push(JSON.stringify({ text: String(text), w: this.measureText(String(text)).width }));
-            return (fillText as any).call(this, text, ...rest);
-          };
-        });
         await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
         // The leaderboard key is set at the end of route loading, after the player
         // exists; writing the stored best before it was null (one 390×664 run drew no ★ line).
@@ -105,18 +107,18 @@ for (const size of SIZES) {
         });
         await page.waitForFunction(() => (window as any).canalRecallGame.state === 5, null, { timeout: 30_000 });
         await page.waitForFunction(() => !!(window as any).canalRecallGame._finishButtonBounds?.length, null, { timeout: 10_000 });
-        await page.waitForTimeout(800);
-        const footers = await page.evaluate(() => ((window as any).__footers as string[]).slice(-12).map(s => JSON.parse(s)));
-        console.log('L292 footer', language, size.width, size.height, JSON.stringify(footers));
+        // The arrival card is a page element since 2026-12-17: the old footer's two lines sit behind Details.
+        await page.locator('#arrival-card .arrival-details-toggle').click();
+        const lines = [await arrivalLine(page, '.arrival-best'), await arrivalLine(page, '.arrival-settings')];
+        console.log('L292 footer', language, size.width, size.height, JSON.stringify(lines));
         if (SHOTS) await page.screenshot({ path: `${SHOTS}/arrival-${language}-${size.width}x${size.height}.png` });
-        const best = footers.filter((x: any) => /★|Personal best|Persoonlijk record/.test(x.text));
-        expect(best.length, 'a personal-best line was drawn').toBeGreaterThan(0);
-        // The fit may drop the difficulty item on a narrow card; the line still carries the vehicle or the best.
-        const f = footers.filter((x: any) => /(Medium|Gemiddeld|Bike|Fiets|Personal best|Persoonlijk record).*·|★.*·/.test(x.text)).at(-1);
-        expect(f, 'the footer line was drawn').toBeTruthy();
-        expect(f.text.includes('…'), `footer cut: ${f.text}`).toBe(false);
-        expect(/[·\s]$/.test(f.text), `footer ends mid-list: ${f.text}`).toBe(false);
-        expect(f.w, 'footer inside the card').toBeLessThanOrEqual(size.width - 40);
+        expect(lines[0].text, 'the personal-best line').toMatch(language === 'nl' ? /persoonlijk record/i : /personal best/i);
+        expect(lines[1].text, 'difficulty, vehicle and view').toMatch(/\S+\s+·\s+(Bike|Fiets)\s+·\s+\S+/);
+        for (const f of lines) {
+          expect(f.text.includes('…') || f.cut, `footer cut: ${f.text}`).toBe(false);
+          expect(/[·\s]$/.test(f.text), `footer ends mid-list: ${f.text}`).toBe(false);
+          expect(f.w, 'footer inside the card').toBeLessThanOrEqual(size.width - 40);
+        }
       });
     }
   });
@@ -205,22 +207,22 @@ test.describe('R2-5 phone 390x664, Dutch run arrival and plaque', () => {
     });
     await page.waitForFunction(() => (window as any).canalRecallGame.state === 5, null, { timeout: 30_000 });
     await page.waitForFunction(() => !!(window as any).canalRecallGame._finishButtonBounds?.length, null, { timeout: 10_000 });
-    await page.evaluate(() => { (window as any).canalRecallGame._finishStamp = { kind: 'poi', name: 'Pathé Tuschinski Cinema', isNew: true, earned: 24, total: 120 }; (window as any).__r2.length = 0; });
-    await page.waitForTimeout(900);
+    await page.evaluate(() => { (window as any).canalRecallGame._finishStamp = { kind: 'poi', name: 'Pathé Tuschinski Cinema', isNew: true, earned: 24, total: 120 }; });
+    await page.locator('#arrival-card .arrival-details-toggle').click();
+    await expect(page.locator('#arrival-card .arrival-details-body')).toContainText('Tuschinski');
     const m = await page.evaluate(() => {
       const g = (window as any).canalRecallGame;
-      const texts = (window as any).__r2 as Array<{ t: string; f: string; w: number }>;
-      const end = (g._finishButtonBounds as any[]).find(b => b.id === 'end');
-      const cap = texts.filter(x => /^(Reeks|Stop reeks|End run)/.test(x.t)).at(-1);
-      const stamp = texts.filter(x => /Tuschinski/.test(x.t)).at(-1);
-      return { end: end ? { w: end.w, h: end.h } : null, cap, pad: end && cap ? (end.w - cap.w) / 2 : null, stamp, runLine: g._runArrivalLine?.() ?? null };
+      const end = document.querySelector('#arrival-card [data-arrival-action="end"]'), cap = end?.querySelector('span');
+      const box = end?.getBoundingClientRect(), text = cap?.getBoundingClientRect();
+      return { end: box ? { w: box.width, h: box.height } : null, cap: cap?.textContent ?? '', pad: box && text ? Math.min(text.left - box.left, box.right - text.right) : null, runLine: g._runArrivalLine?.() ?? null };
     });
-    console.log('R2-5 arrival', JSON.stringify(m));
+    const stamp = await arrivalLine(page, '.arrival-details-body p', /Tuschinski/);
+    console.log('R2-5 arrival', JSON.stringify({ ...m, stamp }));
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/r2-5-arrival-${process.env.R2C_BEFORE ? 'before' : 'after'}.png` });
     expect(m.end, 'the run arrival draws an end-run button').toBeTruthy();
     expect(m.pad, 'end-run caption keeps at least 8 px each side').toBeGreaterThanOrEqual(8);
-    expect(m.stamp, 'the stamp line was drawn').toBeTruthy();
-    expect(/\S…/.test(m.stamp!.t), `stamp line cut: ${m.stamp?.t}`).toBe(false);
+    expect(m.cap, 'its Dutch caption').toMatch(/^(Reeks beëindigen|Stop reeks)$/);
+    expect(stamp.text.includes('…') || stamp.cut, `stamp line cut: ${stamp.text}`).toBe(false);
   });
 });
 
@@ -246,7 +248,7 @@ for (const size of [{ width: 390, height: 664 }, { width: 390, height: 844 }, { 
             const landmark = g.landmarks.find((l: any) => l.name === 'Westerkerk');
             g.routePath = null; g.routeTo = { id: 'lm-elsewhere', name: 'Elsewhere' };
             g.quizPromptName = ''; g.quizPromptKind = 'route';
-            Object.assign(g.player, { x: landmark.x - 20 * 3, y: landmark.y, angle: 0, speed: 0, vx: 0, vy: 0 });
+            Object.assign(g.player, { x: landmark.x - 15 * 3, y: landmark.y, angle: 0, speed: 0, vx: 0, vy: 0 });
             g._updateLandmarks(1 / 60);
           }
         }, kind);

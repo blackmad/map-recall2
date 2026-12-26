@@ -21,7 +21,8 @@ test('setup offers no city, destination or tour picker and rides Amsterdam', asy
   await expect(page.locator('.setup-city-select'), 'no city field').toHaveCount(0);
   await expect(page.getByText('City', { exact: true }), 'no city label').toHaveCount(0);
   await expect(page.getByText('Destination', { exact: true }), 'no destination field').toHaveCount(0);
-  await expect(page.getByText('Tours', { exact: true }), 'no tours field').toHaveCount(0);
+  // The tours came back as cover cards (TourCards.tsx), folded away under More options: still no field on the card.
+  await expect(page.getByText('Tours', { exact: true }), 'no tours field').toBeHidden();
   await expect(page.locator('#mission-brief'), 'no briefing line under Start').toHaveCount(0);
 
   const city = page.locator('#city-id');

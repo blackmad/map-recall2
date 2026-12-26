@@ -17,7 +17,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { admitRideableWays, type RoutingFeatureOut } from '../../src/canalRecall/routing/rideablePaths.ts';
 import type { LatLon, OsmWay } from '../../src/canalRecall/routing/deadEnds.ts';
-import { PARK_PATHS_EXTRACT, type ParkPathsExtract } from '../../src/canalRecall/routing/parkPaths.ts';
+import { PARK_PATHS_EXTRACT, withoutWalkedBridges, type ParkPathsExtract } from '../../src/canalRecall/routing/parkPaths.ts';
+import { WALK_BRIDGES_EXTRACT, type WalkBridgeExtract } from '../../src/canalRecall/routing/walkBridges.ts';
 
 const args = Object.fromEntries(process.argv.slice(2).map((arg) => {
   const [key, ...rest] = arg.replace(/^--/, '').split('=');
@@ -96,14 +97,15 @@ const pieces = (line: LatLon[]): LatLon[][] => {
   }
   return out;
 };
+const walkBridges = JSON.parse(await readFile(path.join(from, WALK_BRIDGES_EXTRACT), 'utf8')) as WalkBridgeExtract;
 const extract: ParkPathsExtract = {
   version: 1,
   generatedAt: new Date().toISOString(),
   source: `${path.basename(args.osm)} + ${path.basename(args.parks)} (leisure=park), joined to ${path.relative(process.cwd(), from)}/streets-routing.json`,
-  ways: parkAdded.flatMap((entry) => pieces(byId.get(entry.id)!.path).map((piece, n, all) => ({
+  ways: withoutWalkedBridges(parkAdded.flatMap((entry) => pieces(byId.get(entry.id)!.path).map((piece, n, all) => ({
     id: `park_${entry.osm.replace(/\D/g, '')}${all.length > 1 ? `_${n}` : ''}`, osm: entry.osm,
     highway: osmById.get(entry.osm)?.tags.highway ?? 'footway', path: piece,
-  }))),
+  }))), walkBridges),
 };
 await mkdir(out, { recursive: true });
 await writeFile(path.join(out, PARK_PATHS_EXTRACT), JSON.stringify(extract));

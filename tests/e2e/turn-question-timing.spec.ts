@@ -46,7 +46,9 @@ for (const { bridge: BRIDGE, street: STREET_BEYOND, from: FROM, to: TO } of CASE
       return best;
     };
     game.state = 6; // PAUSED: this test steps the simulation itself
-    // Ask-timing is the subject here, not rationing: ask on every street.
+    // Ask-timing is the subject here, not rationing: ask on every street. A street over budget is passed
+    // silently: it has a prompt name but no card, and the card text read below would be the last question's.
+    game._askBudgetPerMinute = () => Infinity;
     const player = game.player;
     player.handleInput = () => {};
     game._updateLandmarks = () => {};

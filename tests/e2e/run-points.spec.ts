@@ -34,12 +34,17 @@ async function drawnText(page: Page): Promise<string[]> {
   return page.evaluate(() => [...((window as any).__drawn as Set<string>)]);
 }
 
-/** The text drawn right after a label (the stats draw label then value, or value then label). */
-function pointsValue(texts: string[]): string | null {
-  const i = texts.findIndex(t => /^points$/i.test(t.trim()));
-  if (i < 0) return null;
-  const near = [texts[i + 1], texts[i - 1]].filter((t): t is string => !!t && /^\d[\d,]*$/.test(t.trim()));
-  return near[0] ?? null;
+/** What the arrival card (a page element since 2026-12-17) shows: its points, and its run line behind Details. */
+async function arrivalShows(page: Page): Promise<{ shownPoints: string | null; drawnLine: string | null }> {
+  const card = page.locator('#arrival-card');
+  await card.locator('.arrival-details-toggle').click();
+  const numbers = await card.locator('.arrival-number').allInnerTexts();
+  const line = card.locator('.arrival-details-body p').filter({ hasText: /\d+ stops?/ }).first();
+  const drawnLine = await line.evaluate(el => {
+    const text = (el.textContent || '').replace((el.querySelector('.arrival-label')?.textContent) || '', '');
+    return el.scrollWidth > el.clientWidth + 1 ? `cut: ${text}` : text;
+  });
+  return { shownPoints: numbers.map(t => /^([\d,]+) points$/.exec(t.trim())?.[1]).find(Boolean) ?? null, drawnLine };
 }
 
 async function arrive(page: Page, points: number) {
@@ -72,7 +77,7 @@ async function arrive(page: Page, points: number) {
   }
   await page.waitForFunction(() => !!(window as any).canalRecallGame._finishButtonBounds?.length, null, { timeout: 10_000 });
   await page.waitForTimeout(300);
-  const texts = await drawnText(page);
+  const shows = await arrivalShows(page);
   const facts = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     return {
@@ -82,7 +87,7 @@ async function arrive(page: Page, points: number) {
       buttons: (g._finishButtonBounds as { id: string }[]).map(b => b.id),
     };
   });
-  return { ...facts, texts, shownPoints: pointsValue(texts), drawnLine: texts.find(t => /^\d+ stops? /.test(t)) ?? null };
+  return { ...facts, ...shows };
 }
 
 /** The card's text wrapper collapses runs of spaces; compare words, not spacing. */

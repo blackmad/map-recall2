@@ -72,7 +72,8 @@ test('bdbf1bf2: the rider walks the bike over the Kleine Jan Wilsbrug', async ({
   const closest = Math.min(...samples.map(s => s.metresToLanding));
   const cap = samples[0].cap;
   console.log(`${info.project.name}: closest ${closest.toFixed(1)} m, ${walking.length}/${samples.length} samples walking, top on the link ${Math.max(0, ...walking.map(s => s.speed)).toFixed(1)} px/s (cap ${cap.toFixed(1)})`);
-  expect(walking.length, 'the bike walks on the footbridge (frames)').toBeGreaterThan(30);
+  // Timed, not counted in frames: at walking pace the deck takes about 5 s whatever the machine draws.
+  expect(walking.length ? walking.at(-1)!.t - walking[0].t : 0, 'the bike walks on the footbridge (ms)').toBeGreaterThan(frames ? 500 : 3000);
   for (const s of walking) expect(s.speed, 'never faster than walking pace on the link').toBeLessThanOrEqual(cap + 0.5);
   expect(walking.some(s => s.note === 'Footbridge: walk your bike'), 'the plaque says to walk the bike').toBe(true);
   // The corridor guard lets the bike drift a few metres off the drawn centreline; 5 m is the landing, not the
