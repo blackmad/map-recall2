@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { openRoute, waitForCity } from './helpers';
 import { budget } from './helpers/budget';
@@ -11,18 +12,19 @@ import { budget } from './helpers/budget';
 // FrameHost re-asserts the sky clear colour (alpha 1) and the colour mask before each clear; `?skyClear=0` restores the
 // old behaviour for A/B.
 //
-// Named pose: chase camera at its lowest (chasePitch=75, the most sky the chase shows), riding from the default
-// route's start for 20 s, desktop.
+// Named pose: chase camera at its lowest (chasePitch=75, the most sky the chase shows), riding along the
+// Uitdammerdijk for 20 s, desktop.
 //
 //   PW_PORT=4622 npx playwright test sky-flicker --project=desktop          (add --headed to see the compositor)
 
 const sharp = createRequire(import.meta.url)('sharp');
-const RIDE_MS = 20_000;
+/** The ride: 20 s, and longer where a frame takes seconds, until this many frames were seen. */
+const RIDE_MS = 20_000, RIDE_FRAMES = 60;
 /** The sky band: the top rows of the frame, sky in every frame of the named pose. */
 const BAND_ROWS = 8;
 
-/** Composited frames (CDP screencast: what the compositor presents, not the drawing buffer). */
-async function screencast(page: Page, ms: number): Promise<Buffer[]> {
+/** Composited frames (CDP screencast: what the compositor presents, not the drawing buffer): `ms` of them, and on until there are `least`. */
+async function screencast(page: Page, ms: number, least = 0): Promise<Buffer[]> {
   const cdp = await page.context().newCDPSession(page);
   const frames: Buffer[] = [];
   cdp.on('Page.screencastFrame', (f: any) => {
@@ -31,6 +33,7 @@ async function screencast(page: Page, ms: number): Promise<Buffer[]> {
   });
   await cdp.send('Page.startScreencast', { format: 'png', everyNthFrame: 1 });
   await page.waitForTimeout(ms);
+  for (const end = Date.now() + 300_000; frames.length < least && Date.now() < end;) await page.waitForTimeout(500);
   await cdp.send('Page.stopScreencast');
   await cdp.detach();
   return frames;
@@ -71,10 +74,18 @@ async function hideHud(page: Page): Promise<void> {
 }
 
 test('sky: no flicker riding 20 s at the lowest chase pitch', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
+  await page.setViewportSize({ width: 960, height: 600 });
   // highlight=c: no light beam over the destination, which rightly stands in the sky band.
   await openRoute(page, { query: '?engine=own&chasePitch=75&highlight=c', viewMode: 'chase' });
-  await page.evaluate(() => { const p = (window as any).canalRecallGame.player; Object.assign(p, { speed: 0, vx: 0, vy: 0 }); });
+  // The start of the default route is not the same every time, and between houses the camera rises over the roofs behind
+  // it and looks down past the sky: the Uitdammerdijk, north-eastward, a dike road with open water and meadows.
+  await page.evaluate(() => {
+    const g = (window as any).canalRecallGame, l = g.osmLoader, ppm = 3, [lng, lat] = [5.029208, 52.398968];
+    g.player.x = l._lastOffsetX + (lng - l._lastCenterLng) * 111320 * Math.cos(l._lastCenterLat * Math.PI / 180) * ppm;
+    g.player.y = l._lastOffsetY - (lat - l._lastCenterLat) * 111320 * ppm;
+    Object.assign(g.player, { speed: 0, vx: 0, vy: 0, angle: -55 * Math.PI / 180 });
+  });
   await waitForCity(page);
   await hideHud(page);
   await watchClears(page);
@@ -82,19 +93,19 @@ test('sky: no flicker riding 20 s at the lowest chase pitch', async ({ page }) =
   // Standing still: the sky band is pixel-identical frame to frame.
   const stillFrames = await screencast(page, 3000);
   const still = await nonSkyBandPixels(stillFrames);
-  if (Math.max(0, ...still) > 0) await test.info().attach('worst still frame', { body: stillFrames[still.indexOf(Math.max(...still))], contentType: 'image/png' });
+  if (Math.max(0, ...still) > 0) writeFileSync(test.info().outputPath('worst-still-frame.png'), stillFrames[still.indexOf(Math.max(...still))]);
   expect(Math.max(...still), 'standing still: the sky band is all sky').toBe(0);
 
   await page.keyboard.down('ArrowUp');
-  const frames = await screencast(page, RIDE_MS);
+  const frames = await screencast(page, RIDE_MS, RIDE_FRAMES + 1);
   await page.keyboard.up('ArrowUp');
   const bad = await nonSkyBandPixels(frames);
   const badFrames = bad.filter(n => n > 0).length;
-  if (badFrames) await test.info().attach('worst ride frame', { body: frames[bad.indexOf(Math.max(...bad))], contentType: 'image/png' });
+  if (badFrames) writeFileSync(test.info().outputPath('worst-ride-frame.png'), frames[bad.indexOf(Math.max(...bad))]);
   const clears = await page.evaluate(() => (window as any).__skyClears);
   console.log(`[sky-flicker] ${frames.length} frames, ${badFrames} with a non-sky band (max ${Math.max(0, ...bad)} px)`, JSON.stringify(clears));
-  expect(frames.length, 'the screencast saw the ride').toBeGreaterThan(60);
-  expect(clears.clears, 'the host cleared the canvas').toBeGreaterThan(60);
+  expect(frames.length, 'the screencast saw the ride').toBeGreaterThan(RIDE_FRAMES);
+  expect(clears.clears, 'the host cleared the canvas').toBeGreaterThan(RIDE_FRAMES);
   expect(clears.transparent, 'canvas clears with alpha < 1 (budget skyTransparentClears)').toBeLessThanOrEqual(budget('skyTransparentClears'));
   expect(clears.masked, 'canvas clears with a masked colour channel (budget skyTransparentClears)').toBeLessThanOrEqual(budget('skyTransparentClears'));
   expect(badFrames, 'riding: the sky band is sky in every composited frame').toBe(0);

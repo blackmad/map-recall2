@@ -17,7 +17,7 @@ import { test, expect, devices, type Browser, type BrowserContextOptions, type P
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
-import { openRoute, settleWorld, useBundlesDir } from './helpers';
+import { openRoute, settleWorld, useBundlesDir, withoutPainting } from './helpers';
 
 const FIXTURE = JSON.parse(readFileSync(resolve('tests/e2e/thin-focal.fixture.json'), 'utf8'));
 const OUT = process.env.TF_OUT ?? '';
@@ -86,8 +86,8 @@ async function openCase(browser: Browser, c: Case): Promise<Page> {
   const q = [c.camera === 'fps' ? 'cam=fps' : '', c.query ?? ''].filter(Boolean).join('&');
   // 'relative' steering: the default 'street' mode turns a parked rider onto the street it stands on (a rider placed
   // near a junction faced Vijzelgracht, not the row); the camera is still the default chase.
-  // tier=high: a machine without a graphics card is read as `low`, which draws at 0.75 of the screen's own pixels.
-  await openRoute(page, { travelMode: 'car', query: `?tier=high${q ? `&${q}` : ''}`, abortHeavyTiles: true, controlMode: c.camera === 'chase' ? 'relative' : undefined });
+  // A machine without a graphics card is read as `low` (0.75 of the pixels), and as slow (the governor steps the pixels down).
+  await openRoute(page, { travelMode: 'car', query: `?tier=high&governor=0${q ? `&${q}` : ''}`, abortHeavyTiles: true, controlMode: c.camera === 'chase' ? 'relative' : undefined });
   await page.evaluate((fps) => {
     const g = (window as any).canalRecallGame, vm = g.vectorMap;
     g.player.handleInput = () => {};
@@ -117,7 +117,9 @@ async function settle(page: Page, c: Case, lngLat: [number, number], headingDeg:
   await place(page, lngLat, headingDeg, fps);
   await page.waitForTimeout(1500);
   await place(page, lngLat, headingDeg, fps);
-  await settleWorld(page, where, 60_000);
+  await settleWorld(page, where, 150_000);
+  // The detailed houses round the spot are what is measured; a slow machine builds them last.
+  await withoutPainting(page, () => expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap._threeBuildings.loadingWithin(300)), { timeout: 90_000, message: 'the houses round the spot' }).toBe(0));
   await place(page, lngLat, headingDeg, fps);
   await page.waitForTimeout(800);
 }
@@ -143,39 +145,34 @@ const CASES: Case[] = [
 
 test.describe('thin-fade focal (lane TF)', () => {
   test.skip(({ browserName }) => browserName !== 'chromium');
+  test.describe.configure({ mode: 'parallel' });
 
-  test('main-pass facade draws upload the main camera focal at the pass height (first person and chase, dpr 1 and 2)', async ({ browser }, info) => {
+  // One test a case: each loads the world for itself, minutes on a machine without a graphics card.
+  for (const c of CASES) test(`main-pass facade draws upload the main camera focal at the pass height: ${c.name}`, async ({ browser }, info) => {
     test.skip(info.project.name !== 'desktop', 'desktop project only');
-    test.setTimeout(CASES.length * 150_000);
-    const report: Record<string, unknown>[] = [];
-    for (const c of CASES) {
-      const page = await openCase(browser, c);
-      const fp = FIXTURE.fps171218At20m;
-      const at: [number, number] = c.camera === 'fps' ? fp.lngLat : FIXTURE.chase.lngLat, heading = c.camera === 'fps' ? fp.headingDeg : FIXTURE.chase.headingDeg;
-      await settle(page, c, at, heading, fp.fps, c.name);
-      const probe = await record(page);
-      const world = await page.evaluate(() => {
-        const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings;
-        return { baked: tb?.bakedEntries?.size ?? null, chunks: tb?.chunks?.size ?? null, worldCells: !!vm._completeCity?.usingWorldCells };
-      }).catch(() => null);
-      await page.context().close();
-      const main = probe.samples.filter(s => s.fb === 'screen' && s.vpH === s.dbH && s.p11);
-      const ratios = main.map(s => s.v / (s.p11! * s.vpH / 2));
-      const fovs = [...new Set(main.map(s => +fovOf(s.p11!).toFixed(2)))];
-      const kinds = [...new Set(main.map(s => s.kind))];
-      const row = { case: c.name, samples: probe.samples.length, main: main.length, programs: new Set(main.map(s => s.prog)).size, kinds, vpH: [...new Set(main.map(s => s.vpH))], fovs, value: [...new Set(main.map(s => +s.v.toFixed(1)))].slice(0, 6), ratioMin: Math.min(...ratios), ratioMax: Math.max(...ratios), targetDraws: probe.targetDraws, screenDraws: probe.screenDraws, world };
-      report.push(row);
-      console.log(`thin-focal ${JSON.stringify(row)}`);
-    }
-    if (OUT) { mkdirSync(OUT, { recursive: true }); writeFileSync(join(OUT, 'focal-probe.json'), JSON.stringify(report, null, 1)); }
-    for (const [i, row] of report.entries()) {
-      const c = CASES[i], r = row as any;
-      expect(r.main, `${c.name}: facade draws on the main pass`).toBeGreaterThan(0);
-      expect(r.vpH, `${c.name}: one pass height`).toEqual([900 * c.dpr]);
-      for (const f of r.fovs) expect(Math.abs(f - (c.camera === 'fps' ? FPS_FOV : CHASE_FOV)), `${c.name}: the main camera's lens (${f} deg)`).toBeLessThan(0.6);
-      expect(r.ratioMin, `${c.name}: thinFocalPx / (P11 x pass height / 2), lowest`).toBeGreaterThan(0.99);
-      expect(r.ratioMax, `${c.name}: highest`).toBeLessThan(1.01);
-    }
+    test.setTimeout(400_000);
+    const page = await openCase(browser, c);
+    const fp = FIXTURE.fps171218At20m;
+    const at: [number, number] = c.camera === 'fps' ? fp.lngLat : FIXTURE.chase.lngLat, heading = c.camera === 'fps' ? fp.headingDeg : FIXTURE.chase.headingDeg;
+    await settle(page, c, at, heading, fp.fps, c.name);
+    const probe = await record(page);
+    const world = await page.evaluate(() => {
+      const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings;
+      return { baked: tb?.bakedEntries?.size ?? null, chunks: tb?.chunks?.size ?? null, worldCells: !!vm._completeCity?.usingWorldCells };
+    }).catch(() => null);
+    await page.context().close();
+    const main = probe.samples.filter(s => s.fb === 'screen' && s.vpH === s.dbH && s.p11);
+    const ratios = main.map(s => s.v / (s.p11! * s.vpH / 2));
+    const fovs = [...new Set(main.map(s => +fovOf(s.p11!).toFixed(2)))];
+    const kinds = [...new Set(main.map(s => s.kind))];
+    const row = { case: c.name, samples: probe.samples.length, main: main.length, programs: new Set(main.map(s => s.prog)).size, kinds, vpH: [...new Set(main.map(s => s.vpH))], fovs, value: [...new Set(main.map(s => +s.v.toFixed(1)))].slice(0, 6), ratioMin: Math.min(...ratios), ratioMax: Math.max(...ratios), targetDraws: probe.targetDraws, screenDraws: probe.screenDraws, world };
+    console.log(`thin-focal ${JSON.stringify(row)}`);
+    if (OUT) { mkdirSync(OUT, { recursive: true }); writeFileSync(join(OUT, `focal-probe-${CASES.indexOf(c)}.json`), JSON.stringify(row, null, 1)); }
+    expect(row.main, `${c.name}: facade draws on the main pass`).toBeGreaterThan(0);
+    expect(row.vpH, `${c.name}: one pass height`).toEqual([900 * c.dpr]);
+    for (const f of row.fovs) expect(Math.abs(f - (c.camera === 'fps' ? FPS_FOV : CHASE_FOV)), `${c.name}: the main camera's lens (${f} deg)`).toBeLessThan(0.6);
+    expect(row.ratioMin, `${c.name}: thinFocalPx / (P11 x pass height / 2), lowest`).toBeGreaterThan(0.99);
+    expect(row.ratioMax, `${c.name}: highest`).toBeLessThan(1.01);
   });
 
   test('171218 speklagen hold at 20 m in first person 72 deg (thinFade on == off on the wall)', async ({ browser }, info) => {

@@ -1,3 +1,4 @@
+import { writeFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { openRoute, waitForCity, withoutPainting } from './helpers';
 
@@ -12,6 +13,8 @@ test('standing still draws nothing, the still frame equals a redraw, and riding 
   await openRoute(page, { query: '?engine=own', viewMode: 'chase' });
   expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap.engine)).toBe('own');
   await page.evaluate(() => { const p = (window as any).canalRecallGame.player; Object.assign(p, { speed: 0, vx: 0, vy: 0 }); });
+  // A landmark's card comes up beside a rider who stands near one, and lights the building: a drawing with a reason, not the subject.
+  await page.evaluate(() => { const g = (window as any).canalRecallGame; g._clearLandmarkNotice?.(); g._updateLandmarks = () => {}; });
   await waitForCity(page);
   // Fades and late installs finish; then two quiet seconds draw nothing while the simulation keeps running.
   // On failure the poll's last value names who kept asking for repaints (the first app frames of each caller).
@@ -35,6 +38,14 @@ test('standing still draws nothing, the still frame equals a redraw, and riding 
   // visibility, which does not touch layout, so the canvas is neither resized nor redrawn by hiding it.
   const canvas = page.locator('canvas.engine-canvas');
   const hud = await page.addStyleTag({ content: 'body * { visibility: hidden !important; } canvas.engine-canvas { visibility: visible !important; }' });
+  // The canals' ripples and what floats on them move with the clock, so a later redraw rightly differs there: hold it, and draw at it.
+  await page.evaluate(() => {
+    const w = window as any, clocks = { perf: performance.now.bind(performance), date: Date.now }, at = [clocks.perf(), clocks.date()];
+    w.__canalRecallStillWater = 0;
+    performance.now = () => at[0]; Date.now = () => at[1];
+    w.__clocksRun = () => { delete w.__canalRecallStillWater; performance.now = clocks.perf; Date.now = clocks.date; };
+    w.canalRecallGame.vectorMap.host.redraw();
+  });
   // Who asks for a repaint while capturing (named in the failure: the iPhone run drew one frame here, 2026-11-01).
   const framesBefore = await page.evaluate(() => {
     const w = window as any, host = w.canalRecallGame.vectorMap.host, own = host.triggerRepaint;
@@ -68,7 +79,10 @@ test('standing still draws nothing, the still frame equals a redraw, and riding 
   const captured = await page.evaluate(() => { const w = window as any; w.__captureRestore(); return { frames: w.canalRecallGame.vectorMap.host.stats.frames, callers: w.__captureCallers }; });
   expect(captured.frames, `capturing draws nothing (repaints asked by ${JSON.stringify(captured.callers)})`).toBe(framesBefore);
   await page.evaluate(() => (window as any).canalRecallGame.vectorMap.host.redraw());
-  expect(Buffer.compare(still, await canvas.screenshot({ animations: 'disabled' })), 'the still frame is the frame a redraw makes').toBe(0);
+  const redrawn = await canvas.screenshot({ animations: 'disabled' });
+  if (Buffer.compare(still, redrawn)) for (const [name, png] of [['still', still], ['redrawn', redrawn]] as const) writeFileSync(test.info().outputPath(`${name}.png`), png);
+  expect(Buffer.compare(still, redrawn), 'the still frame is the frame a redraw makes').toBe(0);
+  await page.evaluate(() => (window as any).__clocksRun());
   await hud.evaluate(el => el.remove());
 
   // The route's opening question can hold the ride (_quizFreezesRide): ArrowUp then moves nothing and nothing draws,
@@ -76,6 +90,7 @@ test('standing still draws nothing, the still frame equals a redraw, and riding 
   // frame drew anyway, so this step never saw the hold).
   const before = await page.evaluate(() => { const g = (window as any).canalRecallGame; g._quizFreezesRide = () => false; return g.vectorMap.host.stats.frames; });
   await page.keyboard.down('ArrowUp');
-  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.host.stats.frames), { timeout: 2000, intervals: [50] }).toBeGreaterThan(before + 3);
+  // Four frames in two seconds: more than a machine without a graphics card can paint, so there they are made and not painted.
+  await withoutPainting(page, () => expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.host.stats.frames), { timeout: 2000, intervals: [50] }).toBeGreaterThan(before + 3));
   await page.keyboard.up('ArrowUp');
 });

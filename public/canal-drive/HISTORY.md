@@ -5,11 +5,16 @@
 - **Why:** about 20 tests of the night of 26 December were left after the first round (below). Nearly all of them wait for the city to stand still, on machines that draw in software.
 - **The Landmarks and buildings galleries loaded every model at once.** 1,496 landmarks: the page passed 4 GB before it had half of them, enough to end the tab on a phone, and the test waited over two minutes. A card's model is now loaded
   when it comes within a screen of the view, and the farthest of more than 48 are let go (`toolPages/nearView.ts`). First six models after 2.6 s; the phone test 6 s instead of 72. A page opened with `?only=` loads all it names, as before.
+- **On a slow device, houses that had become plain blocks came back late.** At the last step of the frame budget (`frameBudget.ts`, notch 4) a compiled square 600 m from the eye is given to the far blocks. The way back was 600 m too, made for the
+  3 km release from the air, so by distance a released square was due back at 0 m. What brought it back was the detail tier drawing a house in it (`nearInCell`): on a ride from the Jordaan south to the Vondelpark (4.8815 E) at 260 to 320 m, and not at all for a
+  square the detail tier had nothing to draw in. The way back is now at most a quarter of the release distance (`releasedCells`): 450 m. Found by `poi-thin-label-building`, whose fifth building stood in such a square.
 - **The city arrives a piece or two per frame**, and a frame takes seconds without a graphics card: over 200 s of waiting. `withoutPainting` (`tests/e2e/helpers.ts`) leaves out only the draws to the screen while a test waits, then draws the
   whole picture once more: 26 s. With a graphics card it does nothing. `waitForCity`, `settleWorld` and `settleForShot` use it.
 - **Tests that asked for something that is no longer so:** buildings ready-made in the compiled world's cells (`plot-true`, `poi-thin-label-building`, `street-art-landmark-cards`, `nemo-lines`, `stoop-owner`); shop names now on the shop front
   (`label-occlusion`, `?shopLabels=1`); the detail dissolving in 360 ms, not 700 (`swap-zfight`); houses built since in front of the Brakke Grond (`landmark-question-reveal`); a light beam over the destination, standing in the sky
   (`sky-flicker`); the deleted map engine's variants (`sky-flicker`, `thin-focal`).
+- **`sky-flicker` rides on the Uitdammerdijk now.** Between houses the camera rises over the roofs behind the rider and looks down past the sky, so the strip it reads held houses. `render-on-change` compares two pictures of one moment: with the
+  canals' ripples (`__canalRecallStillWater`) and the clocks held, and no landmark card coming up in between.
 - **`plot-true` measures the house, not its awnings.** Its first line failed on a house that is part of a hand-made block now, and hid that 2,321 houses had something more than 35 cm outside their plot: awnings, hanging signs, steps, bays.
   It now asks where the plot's corners are from the nearest wall, in the city's own flat frame, and fails when they are over 20 cm bare with their walls gone one way. It also moves every house by the old fault's 1.58 m, to see that it would
   notice (over 99 % at every spot). A bulge in the middle of a wall is no longer its business.

@@ -5,8 +5,8 @@
 // Not how far anything stands outside the plot, as until 2026-12-26: shop awnings, hanging signs, steps, bays and balconies
 // do, rightly, on 2,321 of 19,103 houses. A house off its plot leaves its corners bare instead. A quarter of them, not half:
 // between neighbours no wall is drawn, so a terraced house can have two corners without one. In a big block more can be bare,
-// but then the walls it has lie on the plot's edge; round a tower only its eaves may be drawn, 0.3 m outside on every side.
-// Neither is a house that has moved: there the walls have all gone one way.
+// but then nothing stands outside the plot as far as that; round a tower only its eaves may be drawn, 0.3 m out on every
+// side. A house that has moved stands outside about as far as its corners are bare, all to one side.
 // The fault this holds: Haarlemmerdijk 29 was drawn 1.58 m off its plot by the facade layer's mean-radius metre. The
 // same shift, put on every house here, has to be seen (MOVED_M); the house itself is part of a hand-made block now.
 //   PW_PORT=<port> npx playwright test tests/e2e/plot-true.spec.ts --project=desktop   (npm run test:plot-true)
@@ -20,6 +20,8 @@ import { openRoute, settleWorld } from './helpers';
 
 /** Rule 9's tolerance. 99 of 100 houses are within 0.08 m (2026-12-26). */
 const TOL_M = 0.2;
+/** Mouldings and gutters stand this far outside a wall that is in its place. */
+const EAVES_M = 0.3;
 /** How far the pinned fault stood off, and the share of the houses that has to fail when all are moved by it. */
 const MOVED_M = 1.58, MOVED_SEEN = 0.99;
 /** Wall band: vertices below this share of the building's height (eaves overhangs and roofs above it are not walls). */
@@ -51,13 +53,13 @@ async function setPose(page: Page, spot: Spot): Promise<void> {
   }, spot);
 }
 
-/** Off its plot: a quarter of the corners bare, their walls all gone the same way and standing outside it, and half the walls not on its edge. */
-const isOff = (r: Row) => r.offM > TOL_M && r.goneM > TOL_M && r.sticksOutM > Math.max(TOL_M, r.offM / 4) && r.edgeM > 0.05;
+/** Off its plot: a quarter of the corners bare, something standing outside about as far, and the corners' walls all gone one way (or over a metre). */
+const isOff = (r: Row) => r.offM > TOL_M && r.sticksOutM > Math.max(EAVES_M, r.offM * 0.6) && (r.goneM > TOL_M || r.sticksOutM > 1);
 
-type Row = { id: string; layer: string; corners: number; walls: number; offM: number; goneM: number; edgeM: number; sticksOutM: number };
+type Row = { id: string; layer: string; corners: number; walls: number; offM: number; goneM: number; sticksOutM: number };
 
 /** In the page, for every drawn generic building, metres: how far a quarter of its plot's corners are from the nearest drawn wall
- *  at least (`offM`), how far and in one direction half of them have gone (`goneM`), how far half its walls are from the plot's edge (`edgeM`), and what stands farthest outside the plot. `movedM` measures as if everything were drawn that far east. */
+ *  at least (`offM`), how far and in one direction half of them have gone (`goneM`), and what stands farthest outside the plot. `movedM` measures as if everything were drawn that far east. */
 async function measure(page: Page, wallBand: number, movedM = 0): Promise<{ rows: Row[]; noCpu: number }> {
   return page.evaluate(([band, movedM, origin, scale, frame]) => {
     const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings;
@@ -83,7 +85,7 @@ async function measure(page: Page, wallBand: number, movedM = 0): Promise<{ rows
         let zMin = Infinity, zMax = -Infinity;
         for (let k = r.start; k < r.start + r.count; k++) { const z = pos.getZ(k) * unit + offset[2]; if (z < zMin) zMin = z; if (z > zMax) zMax = z; }
         const top = zMin + band * (zMax - zMin);
-        let walls = 0, sticksOutM = 0; const edge: number[] = [];
+        let walls = 0, sticksOutM = 0;
         const plot = rings[0].slice(0, -1), bare = plot.map(() => Infinity), goneX = plot.map(() => 0), goneY = plot.map(() => 0), mercM = 2 * Math.PI * R * Math.cos(latOf(plot[0][1]) * Math.PI / 180);
         for (let k = r.start; k < r.start + r.count; k++) {
           const lx = pos.getX(k) * unit + offset[0], ly = pos.getY(k) * unit + offset[1], lz = pos.getZ(k) * unit + offset[2];
@@ -101,11 +103,10 @@ async function measure(page: Page, wallBand: number, movedM = 0): Promise<{ rows
               d = Math.min(d, Math.hypot(x - xi - u * ex, y - yi - u * ey));
             }
           }
-          edge.push(d * mercM);
           if (inside) continue;
           if (d * mercM > sticksOutM) sticksOutM = d * mercM;
         }
-        rows.push({ id: id.replace(/^NL\.IMBAG\.Pand\./, ''), layer, corners: plot.length, walls, offM: walls ? +bare.sort((a, b) => a - b)[plot.length >> 2].toFixed(3) : 0, goneM: walls ? +Math.hypot(middle(goneX), middle(goneY)).toFixed(3) : 0, edgeM: walls ? +middle(edge).toFixed(3) : 0, sticksOutM: +sticksOutM.toFixed(3) });
+        rows.push({ id: id.replace(/^NL\.IMBAG\.Pand\./, ''), layer, corners: plot.length, walls, offM: walls ? +bare.sort((a, b) => a - b)[plot.length >> 2].toFixed(3) : 0, goneM: walls ? +Math.hypot(middle(goneX), middle(goneY)).toFixed(3) : 0, sticksOutM: +sticksOutM.toFixed(3) });
       }
     };
     for (const [key, c] of tb.chunks.entries()) if (key.startsWith('near:') && c.mesh) visit(key, c.source ?? [], c.ranges, c.mesh.geometry, 1, [0, 0, 0]);

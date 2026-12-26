@@ -245,6 +245,9 @@ test('release from the air (lane R4-I #253): the flag, the pure rule with hyster
   assert.ok(between);
   assert.ok(releasedCells(keys, eye, true, 2000, new Set([between]), yes).has(between));
   assert.ok(!releasedCells(keys, eye, true, 2000, new Set(), yes).has(between));
+  // The street release (600 m) leaves room to come back too: a square released from afar draws again once the eye is near it, or in it.
+  const inIt = releasedCells(keys, eye, true, 600, new Set(keys), yes);
+  for (const k of keys) assert.equal(inIt.has(k), d(k) >= 450, `street release, ${k}`);
   // The tier: a cell released drops its mesh but stays covered (no runtime coarse), its fetch is not repeated; coming
   // back nearer fetches and installs it again.
   const h = harness(['0_0', '3_0']);
