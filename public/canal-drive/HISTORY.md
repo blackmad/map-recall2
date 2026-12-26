@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Large tables are data, not program code (2026-12-26)
+
+- **Why:** still the iPhone's 2 GB. A memory snapshot of the iPhone simulator, 1.5 s into a ride, showed 94 of 276 MB as compiled functions. The landmark catalogue (4.7 MB), the ordinary buildings (1.6 MB), the crossings and the wall colours were imported as `.json`, which esbuild writes out as object literals: Safari compiles them, runs them once and keeps the result.
+- **Now** `scripts/lib/json-as-data.mjs` writes `JSON.parse('…')` for every table over 2,000 characters, in every ride bundle that has one (`scripts/esbuild-data.mjs`, `build-3d-bundles.mjs`, `esbuild-ride-bundle.mjs`).
+- **Measured** in Safari's engine on Linux, one bundle on an empty page, above that page: `signature-placement` 270 MB at its peak and 74 after, now 90 and 48; `three-buildings` 210 and 73, now 125 and 56. A whole ride, four pairs: about 100 MB lower 11 s in (1,845 to 1,741 on average); at 34 s no difference three pairs could show.
+- **Not done:** `own-ground-worker` (0.9 MB of tables). The ready-made ground is keyed on that bundle, so changing it rebuilds the whole city.
+
 ## 2026-12-26: Row templates for Bos en Lommer, and De Baarsjes measured
 
 - David: "what ever happened with per-buurt templates to get things mostly right?". Bos en Lommer with Landlust (1,415 houses, 200 rows) is the
