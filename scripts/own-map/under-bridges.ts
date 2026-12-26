@@ -35,7 +35,7 @@ if (has('write')) {
   console.log(`${rings.length} channels under bridges written (${fs.statSync(FILE).size} bytes)`);
 }
 const data = decodeOverview(file), wet = new WaterIndex(data.water, data.underBridges), now: Record<string, number> = {}, seen = new Set<string>();
-for (const { points } of data.waterLines) for (let i = 1; i < points.length; i++) {
+for (const { points, name } of data.waterLines) for (let i = 1; i < points.length; i++) {
   const a = points[i - 1], b = points[i];
   for (const [c, d] of near([Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])])) {
     if (!segmentsCross(a, b, c, d)) continue;
@@ -44,7 +44,7 @@ for (const { points } of data.waterLines) for (let i = 1; i < points.length; i++
     const t = ((c[0] - a[0]) * (d[1] - c[1]) - (c[1] - a[1]) * (d[0] - c[0])) / den, x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t, at = fromLocal(x, y).reverse().map(v => v.toFixed(4)).join(',');
     if (seen.has(at)) continue;
     seen.add(at);
-    if (!wet.contains(x, y)) now[`${l.name} ${at}`] = 1;
+    if (!wet.contains(x, y)) now[`${name} ${at}`] = 1;
   }
 }
 console.log(`${Object.keys(now).length} of ${seen.size} bridges over a named water have land under them`);
