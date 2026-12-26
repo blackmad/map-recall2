@@ -1,0 +1,39 @@
+{
+ "id": "dorpskerk-durgerdam",
+ "name": "Dorpskerk Durgerdam",
+ "heightMetres": 19.4,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1927,
+ "surveyedSource": "BAG pand 0363100012162454 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012162454 Dorpskerk Durgerdam (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6a584d",
+  "greyBrick": "#5d666f",
+  "concrete": "#a4a6a4",
+  "white": "#b5b6b1",
+  "pink": "#a9aba8",
+  "glass": "#3f474b",
+  "slate": "#46464b",
+  "copper": "#6f7478",
+  "stone": "#85847c",
+  "bronze": "#33302c",
+  "dark": "#2c2e30",
+  "ochre": "#a88a3c"
+ },
+ "attribution": {
+  "title": "Dorpskerk Durgerdam",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "extraSuppressOsmIds": ["tower:NL.IMBAG.Pand.0363100012162454"],
+ "zeroAt": [
+  4.98826,
+  52.378299
+ ]
+}

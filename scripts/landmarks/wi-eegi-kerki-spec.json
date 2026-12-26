@@ -1,0 +1,39 @@
+{
+ "id": "wi-eegi-kerki",
+ "name": "Wi Eegi Kerki",
+ "heightMetres": 13.3,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 2013,
+ "surveyedSource": "BAG pand 0363100012240297 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012240297 Wi Eegi Kerki (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "greyBrick": "#8f8a82",
+  "green": "#6f8785",
+  "frame": "#4b4844",
+  "glass": "#46525a",
+  "bronze": "#574b41",
+  "dark": "#34332f",
+  "ochre": "#a3a5a4",
+  "copper": "#6b5a3e",
+  "stone": "#57534d"
+ },
+ "attribution": {
+  "title": "Wi Eegi Kerki",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  161
+ ],
+ "extraSuppressOsmIds": ["tower:NL.IMBAG.Pand.0363100012240297"],
+ "zeroAt": [
+  4.972635,
+  52.31418
+ ]
+}
