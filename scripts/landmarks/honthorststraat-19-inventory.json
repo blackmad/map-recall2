@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "honthorststraat-19",
+ "pand": "0363100012166483",
+ "brief": "scripts/landmarks/honthorststraat-19-builder.ts",
+ "signature": [
+  "attic",
+  "entrance",
+  "striped-foot",
+  "cornice",
+  "rails"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 193,
+   "lengthM": 25.5,
+   "centre": [
+    4.8849161,
+    52.3579717
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002913_pano_0011_0000",
+   "capturedAt": "2023-01-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "attic",
+     "kind": "other",
+     "where": "set-back glass attic with posts under a thin roof that reaches out",
+     "approxSizeM": [
+      25.5,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002913_pano_0011_0000",
+     "how": "attic box and hoa fronts"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "columned entrance up a flight of steps between brick walls",
+     "approxSizeM": [
+      3.9,
+      8.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002913_pano_0011_0000",
+     "how": "porch; the stair walls step down instead of sloping"
+    },
+    {
+     "id": "striped-foot",
+     "kind": "other",
+     "where": "brick foot with grey stone stripes",
+     "approxSizeM": [
+      25.5,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002913_pano_0011_0000",
+     "how": "dress"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "stepped stone cornice",
+     "approxSizeM": [
+      25.5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002913_pano_0011_0000",
+     "how": "dress"
+    },
+    {
+     "id": "rails",
+     "kind": "other",
+     "where": "low window rails on the first floor",
+     "approxSizeM": [
+      1.5,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002913_pano_0011_0000",
+     "how": "two bars"
+    }
+   ]
+  }
+ ]
+}

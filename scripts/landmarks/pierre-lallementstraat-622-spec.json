@@ -1,0 +1,32 @@
+{
+ "id": "pierre-lallementstraat-622",
+ "name": "Three-sided tower, Pierre Lallementstraat 622-880",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2014,
+ "surveyedSource": "BAG pand 0363100012242039 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012242039 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#7d7f80",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4b4948",
+  "concrete": "#5d5b59",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Three-sided tower, Pierre Lallementstraat 622-880",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "all sides measured on straightened municipal panoramas; plan from the national height scan, heights from the storeys on the photos"
+}
