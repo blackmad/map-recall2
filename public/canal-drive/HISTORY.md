@@ -2,6 +2,8 @@
 
 ## 2026-12-26: The search for a crash on phones stops at the first crash
 
+- The speed test now rides through the rider's eyes (David: "either FPS or 3rd person, not overhead"), without the steering buttons, which did nothing there, and with a smaller banner at the bottom. So its frame
+  figures don't compare with those of 25 and 26 Dec, ridden from behind and above. The search for a crash keeps the old view, the one it crashed in.
 - **Why:** on David's iPhone the ordinary ride still crashed (14 s, loading) and the barest one finished (loaded in 8.5 s, 13 frames a second), so the cause is one of the parts between them. The next
   ride crashed too, and Safari then gave up on the tab ("A problem repeatedly occurred"): the other three rides never ran and that crash was never sent.
 - **Now** each ride puts one group of parts back (wall pictures; plants, stalls, bikes and terraces; early loading; normal quality) and the test ends at the first crash, so one test makes one crash at

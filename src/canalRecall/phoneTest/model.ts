@@ -54,7 +54,10 @@ export function planRides(kind: TestKind, engineText: string): string[] {
 
 export function rideQuery(variantId: string): string {
   const v = variantOf(variantId) ?? VARIANTS[0];
-  return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...v.flags }).toString();
+  // Through the rider's eyes, as the game is meant to be seen (David 2026-12-26: "either FPS or 3rd person, not overhead").
+  // The search for a crash keeps the view that the phone crashed in.
+  const view: Record<string, string> = SEARCH.includes(v) ? {} : { cam: 'fps' };
+  return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...view, ...v.flags }).toString();
 }
 
 export interface Beat { at: number; phase: 'loading' | 'riding'; step?: string; s: number; trail?: string }

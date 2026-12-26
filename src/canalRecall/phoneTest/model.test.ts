@@ -9,7 +9,9 @@ test('a comparison rides what this site has, and the plain ride again at the end
   assert.deepEqual(planRides('quick', 'roomKit homeRooms'), ['now']);
   assert.deepEqual(planRides('compare', 'x roomKit y'), ['now', 'shops', 'now']);
   assert.deepEqual(planRides('compare', 'roomKit homeRooms city-life-v1'), ['now', 'shops', 'homes', 'birds', 'now']);
-  assert.match(rideQuery('shops'), /ride=free.*phoneTest=shops&roomKit=1/);
+  assert.match(rideQuery('shops'), /ride=free.*phoneTest=shops.*roomKit=1/);
+  for (const id of ['now', 'shops']) assert.match(rideQuery(id), /cam=fps/, 'through the rider\'s eyes');
+  assert.doesNotMatch(rideQuery('short'), /cam=/, 'the view it crashed in');
   assert.doesNotMatch(rideQuery('now'), /roomKit/);
 });
 
