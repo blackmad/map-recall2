@@ -21749,13 +21749,13 @@
   }
  },
  "zandkasteel-oost": {
-  "sourceHash": "656a66fec9154932",
+  "sourceHash": "8bd4d98a17c82829",
   "buildVersion": 3,
   "bytes": 443884,
   "triangles": 31108,
   "far": true,
   "lod2": {
-   "sourceHash": "656a66fec9154932",
+   "sourceHash": "8bd4d98a17c82829",
    "buildVersion": 6,
    "bytes": 48280,
    "triangles": 2086,
@@ -21763,13 +21763,13 @@
   }
  },
  "zandkasteel-west": {
-  "sourceHash": "ba9f9df161815eac",
+  "sourceHash": "d921b9b280268816",
   "buildVersion": 3,
   "bytes": 389160,
   "triangles": 27371,
   "far": true,
   "lod2": {
-   "sourceHash": "ba9f9df161815eac",
+   "sourceHash": "d921b9b280268816",
    "buildVersion": 6,
    "bytes": 40032,
    "triangles": 1745,

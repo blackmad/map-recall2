@@ -15,10 +15,10 @@
  },
  "materialOverrides": {
   "concrete": "#c9ccc4",
-  "greyBrick": "#6c6468",
+  "greyBrick": "#6e655c",
   "red": "#40312e",
   "ochre": "#b0946a",
-  "brick": "#80787e",
+  "brick": "#898174",
   "blue": "#35608c",
   "white": "#38658f",
   "glass": "#48545c",

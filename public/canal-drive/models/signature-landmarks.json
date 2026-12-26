@@ -554734,10 +554734,10 @@
       "bagYear": 1987,
       "materialOverrides": {
         "concrete": "#c9ccc4",
-        "greyBrick": "#6c6468",
+        "greyBrick": "#6e655c",
         "red": "#40312e",
         "ochre": "#b0946a",
-        "brick": "#80787e",
+        "brick": "#898174",
         "blue": "#35608c",
         "white": "#38658f",
         "glass": "#48545c",
@@ -555605,14 +555605,14 @@
       "bytes": 437652,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "656a66fec9154932",
+        "sourceHash": "8bd4d98a17c82829",
         "buildVersion": 3,
         "bytes": 443884,
         "triangles": 31108,
         "far": true
       },
       "lod2": {
-        "sourceHash": "656a66fec9154932",
+        "sourceHash": "8bd4d98a17c82829",
         "buildVersion": 6,
         "bytes": 48280,
         "triangles": 2086,
@@ -555687,8 +555687,8 @@
       },
       "bagYear": 1987,
       "materialOverrides": {
-        "greyBrick": "#6c6468",
-        "brick": "#80787e",
+        "greyBrick": "#6e655c",
+        "brick": "#898174",
         "blue": "#35608c",
         "white": "#38658f",
         "glass": "#48545c",
@@ -556207,17 +556207,17 @@
         "depthCoverage": 0.8530913432238985
       },
       "triangles": 38075,
-      "bytes": 415100,
+      "bytes": 415104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ba9f9df161815eac",
+        "sourceHash": "d921b9b280268816",
         "buildVersion": 3,
         "bytes": 389160,
         "triangles": 27371,
         "far": true
       },
       "lod2": {
-        "sourceHash": "ba9f9df161815eac",
+        "sourceHash": "d921b9b280268816",
         "buildVersion": 6,
         "bytes": 40032,
         "triangles": 1745,
