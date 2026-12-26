@@ -1,6 +1,7 @@
 // Decks at their measured levels for bridge ways that crossed a street without one (stackDecks.ts, stage-stack-decks.ts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { measuredDeckTop } from './decks.js';
 import { STACK_DECKS, STACK_FLOORS, placeStackDecks, stackDeckProfile, HELD_END_M } from './stackDecks.js';
 import { GroundSurface, type Vec2 } from './surface.js';
 import { toLocal } from './gameFrame.js';
@@ -90,6 +91,22 @@ test('two pieces of a deck that meet hold the level on the line between them, an
     assert.ok(Math.abs(on - near) < 0.12, `${id}: ${on} on the line, ${near} a metre before it`);
     assert.equal(s.gridWeight(j.at[0], j.at[1]), 1, 'the drawn ground takes the deck there too');
   }
+});
+
+test('a sharp bend between two pieces leaves no wedge of ground on its outside', () => {
+  // As on the Vertrekpassage (52.308137, 4.7634), where two ways meet at 21 degrees: a hole of 10 m2 in the pavement of the deck.
+  const s = plain(0), turn = 21 * Math.PI / 180;
+  for (const d of placeStackDecks({ decks: [{ id: '1-0', p: [[-60, 0, 6], [0, 0, 6]] }, { id: '2-0', p: [[0, 0, 6], [60 * Math.cos(turn), 60 * Math.sin(turn), 6]] }] }, q => q as unknown as Vec2, 0)) {
+    const p = stackDeckProfile(d, () => 0)!; p.halfWidth.fill(8); p.bbox = [p.bbox[0] - 8, p.bbox[1] - 8, p.bbox[2] + 8, p.bbox[3] + 8]; s.addDeck(p, () => 0);
+  }
+  // Drawn too: up to the line half way between the two ends, facing up.
+  const tops = s.decks.map(d => measuredDeckTop(d, s.height)), covers = (m: (typeof tops)[number], x: number, y: number) => {
+    const p = m.positions, ix = m.indices;
+    for (let t = 0; t < ix.length; t += 3) { const [a, b, c] = [ix[t] * 3, ix[t + 1] * 3, ix[t + 2] * 3], side = (i: number, j: number) => (p[j] - p[i]) * (y - p[i + 1]) - (p[j + 1] - p[i + 1]) * (x - p[i]); if (side(a, b) >= 0 && side(b, c) >= 0 && side(c, a) >= 0) return true; }
+    return false;
+  };
+  for (const [k, deg] of [[0, -83], [1, -76]] as const) assert.ok(covers(tops[k], 6 * Math.cos(deg * Math.PI / 180), 6 * Math.sin(deg * Math.PI / 180)), `piece ${k}`);
+  for (let deg = -90; deg <= -90 + 21; deg++) for (const r of [1, 4, 7]) assert.equal(s.height(r * Math.cos(deg * Math.PI / 180), r * Math.sin(deg * Math.PI / 180)), 6, `${deg} degrees, ${r} m`);
 });
 
 test('an end that meets no other piece gives its line to the ground', () => {

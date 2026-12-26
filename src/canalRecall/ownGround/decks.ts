@@ -416,6 +416,17 @@ export function measuredDeckTop(deck: DeckSurface, height: HeightFn, across = 4,
     const a = base + r * (J + 1) + j, b = a + 1, c = a + J + 2, d = a + J + 1;
     quad(m, a, b, c, d);
   }
+  // At a bend between two pieces each draws its half of the wedge on the outside (DeckProfile.joinTurns).
+  for (const end of [0, 1] as const) {
+    const turn = p.joinTurns?.[end] ?? 0, i = end ? p.s.length - 1 : 0, r = end ? idx.length - 1 : 0;
+    if (Math.abs(turn) < 1e-3 || !p.heldEnds?.[end] || !p.joinedEnds?.[end] || idx[r] !== i) continue;
+    const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1, along = end ? 1 : -1;
+    const w = W(i)[turn > 0 ? 0 : 1], sg = turn > 0 ? 1 : -1, x = p.x[i] - dy / l * sg * w, y = p.y[i] + dx / l * sg * w, on = along * w * Math.abs(turn);
+    const z = height(p.x[i], p.y[i]) + DECK_TOP_LIFT, k = m.positions.length / 3;
+    vertex(m, p.x[i], p.y[i], z, DECK_TOP); vertex(m, x, y, z, DECK_TOP); vertex(m, x + dx / l * on, y + dy / l * on, z, DECK_TOP);
+    // Counter-clockwise from above.
+    m.indices.push(...(sg * along > 0 ? [k, k + 2, k + 1] : [k, k + 1, k + 2]));
+  }
   return m;
 }
 

@@ -139,6 +139,8 @@ export interface DeckProfile {
   heldEnds?: readonly [boolean, boolean];
   /** Which of the held ends meet another measured piece: only there is the line of the end itself on the deck. */
   joinedEnds?: readonly [boolean, boolean];
+  /** How far a joined end runs on past its line, per metre beside the centreline on the outside of the bend there: the tangent of half the bend, positive where that is the left side along the piece (stackDecks.ts). */
+  joinTurns?: readonly [number, number];
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */
