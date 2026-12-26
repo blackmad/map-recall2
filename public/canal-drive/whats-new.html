@@ -588,9 +588,9 @@ function showMoreChanges() {
   more.hidden = left <= 0;
   more.textContent = `Show older changes (${fmt(left)} more)`;
 }
-function renderCounts({ city, covered, kinds }) {
+function renderCounts({ city, covered, kinds, ring }) {
   const set = (k, n, note) => { $(`[data-k="${k}"]`).textContent = fmt(n); if (note) $(`[data-note="${k}"]`).textContent += note; };
-  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city`);
+  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city${ring ? ` and ${(100 * ring.covered / ring.city).toFixed(1)} % inside the A10` : ''}`);
   for (const k of ['landmarks', 'ordinary', 'rows']) set(k, kinds[k].buildings, `, in ${fmt(kinds[k].models)} models`);
   set('designs', kinds.designs.buildings); set('fronts', kinds.fronts.buildings);
 }

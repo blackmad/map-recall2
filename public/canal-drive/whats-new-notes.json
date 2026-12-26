@@ -2,23 +2,6 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
-      "date": "2026-12-25",
-      "title": "The homepage shows today's city",
-      "text": "All pictures on the homepage are new: water with reflections, trees with real branches, and the Rijksmuseum with every window. Links you share show them too.",
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-homepage-city-before.jpg",
-          "alt": "The homepage of 23 December: flat blue water and simple trees on the Reguliersgracht",
-          "caption": "Before"
-        },
-        {
-          "src": "whats-new/2026-12-25-homepage-city-after.jpg",
-          "alt": "The homepage now: the Reguliersgracht with reflecting water, branching trees and a terrace",
-          "caption": "After"
-        }
-      ]
-    },
-    {
       "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
@@ -210,6 +193,40 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The coverage page counts inside the A10 and the whole city",
+      "text": "The page that tracks how much of the city is copied from what stands there now opens with two counts: 14.2 % of the buildings inside the A10 and 15.6 % of the whole city. Houses drawn from their district's measured row look have their own number, 6,315, and are not in that count. The counts are updated with every batch of buildings; the map below them is older and now says from which day.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-coverage-ring-before.jpg",
+          "alt": "The coverage page with one set of figures for inside the ring",
+          "caption": "Coverage page — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-coverage-ring-after.jpg",
+          "alt": "The coverage page with a count inside the A10 beside one for the whole city",
+          "caption": "Coverage page — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The homepage shows today's city",
+      "text": "All pictures on the homepage are new: water with reflections, trees with real branches, and the Rijksmuseum with every window. Links you share show them too.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-homepage-city-before.jpg",
+          "alt": "The homepage of 23 December: flat blue water and simple trees on the Reguliersgracht",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-homepage-city-after.jpg",
+          "alt": "The homepage now: the Reguliersgracht with reflecting water, branching trees and a terrace",
+          "caption": "After"
         }
       ]
     },
