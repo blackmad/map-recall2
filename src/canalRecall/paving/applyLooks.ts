@@ -114,13 +114,16 @@ export function applyLooks<L extends Layers>(layers: L, surfaces: readonly LookS
   const paths = surfaceFinder(surfaces, new Map([...looks].filter(([i]) => surfaces[i]?.c === 'cycle')));
   const findPath = (x: number, y: number, hint: number) => { for (const [u, v] of BESIDE) { const i = paths(x + u, y + v, hint); if (i >= 0) return i; } return -1; };
   for (const layer of from) {
-    let hint = -1;
+    let hint = -1, last = -1;
     const m = layers[layer], at = layer === 'cycle' ? findPath : find;
     if (!m) continue;
     const to = new Map<string, { take: number[]; look: number[] }>(), P = m.positions, I = m.indices;
     for (let t = 0; t < I.length / 3; t++) {
       const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
       hint = at((P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, hint);
+      // Paving laid on from a surface (the strip along a quay, cornerPaving.ts) touches it with a corner only.
+      if (hint < 0 && layer !== 'cycle') for (const v of [a, b, c]) if ((hint = at(P[v], P[v + 1], last)) >= 0) break;
+      if (hint >= 0) last = hint;
       const look = hint < 0 ? undefined : looks.get(hint), target = (look && lookLayer(layer, look, surfaces[hint].c)) || '';
       let d = to.get(target); if (!d) to.set(target, d = { take: [], look: [] });
       d.take.push(t); d.look.push(target ? bytes.get(hint)! : 0);

@@ -51,14 +51,12 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
       if (!p || !q || p.of === 'grass' || Math.max(p.d, q.d) < capM + LOOK_STEP_M / 2) continue;
       const m = (out[p.of] ??= emptyMesh()), rows = [[feet[k], p], [feet[k + 1], q]].map(([f, h]) => {
         const foot = f as Foot, to = h as NonNullable<ReturnType<typeof hit>>, from: Vec2 = [foot.at[0] + foot.in[0] * (capM - LAP_M), foot.at[1] + foot.in[1] * (capM - LAP_M)];
-        const z0 = foot.z - OVER_M, z1 = height(to.at[0], to.at[1]) + OVER_M;
-        return [0, 0.5, 1].map(t => {
-          const x = from[0] + (to.at[0] - from[0]) * t, y = from[1] + (to.at[1] - from[1]) * t, z = z0 + (z1 - z0) * t;
-          return vertex(m, x, y, t === 0.5 ? Math.max(z, height(x, y) + OVER_M) : z);
-        });
+        // Two triangles, each with a corner on the pavement: from there they take its colour and bond (paving/applyLooks.ts).
+        return [vertex(m, from[0], from[1], foot.z - OVER_M), vertex(m, to.at[0], to.at[1], height(to.at[0], to.at[1]) + OVER_M)];
       });
       const [a, b] = rows;
-      for (let r = 0; r < 2; r++) tri(m, a[r], b[r], b[r + 1]), tri(m, a[r], b[r + 1], a[r + 1]);
+      tri(m, a[0], b[0], b[1]);
+      tri(m, a[0], b[1], a[1]);
     }
   }
   return out;

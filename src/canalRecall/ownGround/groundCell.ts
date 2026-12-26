@@ -163,7 +163,7 @@ export interface BuiltCell {
 }
 
 /** What the cell's bridges drew: deck tops, railing posts, piers, arches, abutments, movable frames (lane report, named regressions). */
-export interface BridgeStats { /** The survey's pillars under these decks (viaductPillars.ts), their middles. */ pillars?: Vec2[]; tops: number; railed: number; railingPosts: number; piers: number; arches: number; abutments: number; frames: number; decks: DeckBuildInfo[]; flat: { id: string; railingPosts: number; frames: number }[]; /** Deck ends that float (decks.ts floatingEnds; flat footprints still over water past the reach): "id:end:reason". */ floating: string[]; /** Decks whose body a bespoke landmark model draws (bespokeBridges.ts): the kit drew only their top. */ bespoke?: string[]; /** Covered decks whose top took the survey's edge material (coveredTop.ts): "id:layer". */ toned?: string[]; /** Quays carried on to a bridge face (bridgeFeet.ts quayJoins). */ quayJoins?: number; landEdges?: number; /** Metres of railing that run on along the quays (bridgeWings.ts). */ wingRailM?: number; }
+export interface BridgeStats { /** The survey's pillars under these decks (viaductPillars.ts), their middles. */ pillars?: Vec2[]; tops: number; railed: number; railingPosts: number; piers: number; arches: number; abutments: number; frames: number; decks: DeckBuildInfo[]; flat: { id: string; railingPosts: number; frames: number }[]; /** Deck ends that float (decks.ts floatingEnds; flat footprints still over water past the reach): "id:end:reason". */ floating: string[]; /** Decks whose body a bespoke landmark model draws (bespokeBridges.ts): the kit drew only their top. */ bespoke?: string[]; /** Covered decks whose top took the survey's edge material (coveredTop.ts): "id:layer". */ toned?: string[]; /** Quays carried on to a bridge face (bridgeFeet.ts quayJoins). */ quayJoins?: number; landEdges?: number; /** Metres of railing that run on along the quays (bridgeWings.ts). */ wingRailM?: number; /** Bridge corners with pavement carried on to the stone edge within 4 m (cornerPaving.ts). */ cornersPaved?: number; }
 
 export interface CellInput {
   key: string;
@@ -1303,7 +1303,9 @@ export function buildCell(input: CellInput): BuiltCell {
         if (roadIndex && copingLaid.length && input.cornerPaving !== false) {
           // Against the pavement as it is drawn: that lies a little over the ridden height, and a thin step showed.
           const laid = copingLaid.filter(c => inCell((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2)), drawnAt = coping(laid.map((c): Vec2[] => [[c.a[0], c.a[1]], [c.b[0], c.b[1]]]));
-          addAll(cornerPaving(laid, feet.flatMap(f => f.face.flat()), QUAY_CAP_M, (x, y) => roadIndex.meshAt(x, y), (x, y) => Math.max(surface.height(x, y), drawnAt?.(x, y) ?? -Infinity)), 'deck');
+          const corners = feet.flatMap(f => f.face.flat()), paved = cornerPaving(laid, corners, QUAY_CAP_M, (x, y) => roadIndex.meshAt(x, y), (x, y) => Math.max(surface.height(x, y), drawnAt?.(x, y) ?? -Infinity));
+          bridges.cornersPaved = corners.filter(c => inCell(c[0], c[1]) && Object.values(paved).some(m => m.positions.some((v, i, P) => i % 3 === 0 && Math.hypot(v - c[0], P[i + 1] - c[1]) < 4))).length;
+          addAll(paved, 'deck');
         }
       }
     };

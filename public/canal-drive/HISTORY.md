@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The pavement reaches the quay beside a bridge (2026-12-26)
+
+David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, BRU0038; also visible at the Bloemgracht): a pale wedge between the pavement and the quay's stone edge at a bridge's foot.
+- **Cause:** the survey's pavement ends at the back of the quay wall and the map's shore lies up to 3 m off it, so a strip of bare land lies between. On a level quay it passes for the wall's top; beside a bridge the
+  pavement climbs and the land does not, and the strip became a hole up to half a metre deep.
+- **Fix:** `cornerPaving.ts` lays the strip within 14 m of every bridge corner in the surface it lies against, from the stone edge to the pavement as drawn. Not where the survey has grass. Reaching the canal's
+  water further past the bridge's face was tried first and changed nothing: the wall follows the map's shore.
+- **Counted:** CORNERS
+
 ## Bridges rest on their own quays (2026-12-26)
 
 David's notes: Leidsegracht 896f1a2c "parts are still not continuous", Muntsluis 660d6049 "is this too small the opening?", Bloemgracht f13db3ca "gap in railing",
