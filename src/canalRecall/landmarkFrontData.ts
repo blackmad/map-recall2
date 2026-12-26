@@ -8,6 +8,8 @@ import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
 import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
 import { fitSpec, specFitOn, type FrontSpecStamp } from './storefrontSpecFit.js';
+import { specLiveOn } from './storefrontLive.js';
+import { LIVE_FRONTS } from './storefrontLive.generated.js';
 import { along, arch, lettering, stripedAwning, type Front, type FrontBox } from './landmarkFronts.js';
 
 const span = (xs: number[], half: number) => xs.flatMap(x => [x - half, x + half]);
@@ -393,6 +395,8 @@ const SPEC_STAMP = new Map<Front, FrontSpecStamp>();
 export const STOREFRONT_BY_SLUG: ReadonlyMap<string, Front> = new Map(Object.entries(STOREFRONT_SPECS).flatMap(([slug, spec]) => {
   const wall = STOREFRONT_WALLS[slug];
   if (!spec || !wall) return [];
+  // Its colours paint the pand's live shop front (storefrontLive.ts), so there is no relief to build.
+  if (specLiveOn() && LIVE_FRONTS[wall.pand]?.slug === slug) return [];
   // Lane 2d-f (`?specRooms=0` off, specRooms.ts): the shop windows open onto a room in the carrying pand.
   const opts = specRoomsOn() ? { rooms: specOpenPanes(slug) } : {};
   if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall, opts)] as const];

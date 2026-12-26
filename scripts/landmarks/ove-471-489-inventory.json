@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-471-489",
+ "pand": "0363100012101023",
+ "brief": "scripts/landmarks/overtoom-471-builder.ts",
+ "signature": [
+  "canted-bays",
+  "hoist-dormers",
+  "white-cornices",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 338,
+   "lengthM": 41.5,
+   "centre": [
+    4.8581579,
+    52.3583055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00110",
+   "capturedAt": "2025-06-30T05:20:28Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "canted-bays",
+     "kind": "other",
+     "where": "white-framed canted bays over three floors",
+     "approxSizeM": [
+      2.6,
+      9
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00110",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00110",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00110",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00110",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00110",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

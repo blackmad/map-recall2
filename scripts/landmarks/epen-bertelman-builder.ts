@@ -640,7 +640,8 @@ function polyRingHex(r: number, wb: number, depth: number): T.BufferGeometry {
 
 const makeHart = (tag: string, raw: unknown) => (_w: number, _d: number, b: BuildingTools) => {
   const src = grounded(part(raw));
-  build(b, src, hartStyle(tag, raw));
+  // the gate's paired doors split 0.2 m from the end of a wall piece: without its jamb there the threshold sinks behind the brick
+  build(b, src, tag === 'h' ? {...hartStyle(tag, raw), joinSplit: false} : hartStyle(tag, raw));
 };
 /** Ordekaart 10111: the Roelof Hartstraat front with the octagonal tower on the Hobbemakade corner (6 panden). */
 export const buildEpenRoelofHartstraat = makeHart('r', hartSource);

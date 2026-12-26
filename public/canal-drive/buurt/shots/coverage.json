@@ -1,7 +1,7 @@
 [
  {
   "slug": "apollobuurt",
-  "buildings": 24,
+  "buildings": 25,
   "kits": 0,
   "facts": 25,
   "origins": 64,
@@ -193,7 +193,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 172,
+  "buildings": 183,
   "kits": 0,
   "facts": 151,
   "origins": 91,
@@ -204,7 +204,7 @@
  },
  {
   "slug": "helmersbuurt",
-  "buildings": 39,
+  "buildings": 44,
   "kits": 0,
   "facts": 12,
   "origins": 26,
@@ -288,7 +288,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 76,
+  "buildings": 77,
   "kits": 0,
   "facts": 96,
   "origins": 140,
@@ -423,7 +423,7 @@
  },
  {
   "slug": "museumkwartier",
-  "buildings": 69,
+  "buildings": 71,
   "kits": 0,
   "facts": 69,
   "origins": 84,
@@ -461,7 +461,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 141,
+  "buildings": 142,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -529,7 +529,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 134,
+  "buildings": 137,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -562,7 +562,7 @@
  },
  {
   "slug": "overtoomse-sluis",
-  "buildings": 16,
+  "buildings": 27,
   "kits": 0,
   "facts": 15,
   "origins": 25,
@@ -771,7 +771,7 @@
  },
  {
   "slug": "tuindorp-nieuwendam",
-  "buildings": 19,
+  "buildings": 22,
   "kits": 660,
   "facts": 5,
   "origins": 51,
@@ -849,7 +849,7 @@
  },
  {
   "slug": "vondelparkbuurt",
-  "buildings": 17,
+  "buildings": 27,
   "kits": 0,
   "facts": 21,
   "origins": 14,
