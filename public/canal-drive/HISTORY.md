@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The churches of Durgerdam, Holysloot and Sloten and the Wi Eegi Kerki get real models (2026-12-26)
+
+- **Models:** `dorpskerk-durgerdam` (1840, white west front with a bell tower, 3,000 triangles), `witte-kerk-holysloot` (1,700), `sint-pancratiuskerk-sloten` (brick church with a corner statue and a slate spire, 12,400)
+  and `wi-eegi-kerki` (Zuidoost, 2013, 2,100). Fifty of the 392 are done. Sides measured on panoramas of 2019 to 2022 laid flat, roofs on the national height scan.
+- **Look at every side before calling it plain:** the blank-wall check asked for a photo of the Wi Eegi Kerki's west end, first drawn as plain brick behind a hedge; from the square it is a two-storey glass front with two pairs of doors.
+- **Not on any photo:** the east gable of Durgerdam (trees and houses before it) and the north-west side of the Pancratiuskerk's tower are plain by assumption, said so in `blank-walls-confirmed.json`.
+- **Sun on pale brick:** brick measured under cloud turns yellow in the game's light; the Wi Eegi Kerki takes a neutral grey and the Pancratiuskerk a darker, greyer brown than their photos.
+
 ## El Ouma, the Joods Cultureel Centrum, Moadon and Hacı Bayram get real models (2026-12-26)
 
 - **Models:** `el-ouma-mosque` (Slotervaart, pale mosque of 1992 with the red wing added later, 10,200 triangles), `joods-cultureel-centrum` (Buitenveldert, 1967, 4,100), `moadon-synagogue`

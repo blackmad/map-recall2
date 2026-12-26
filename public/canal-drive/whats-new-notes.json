@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Three village churches and the Wi Eegi Kerki look like themselves",
+      "text": "The church of Durgerdam has its white west front with the arched door and the bell tower on top, and brick sides with tall white-framed windows. The church of Holysloot is white with a grey foot, pointed windows and a slim tower. The Pancratiuskerk in Sloten has its brick tower with a stair turret, a statue on the corner and a slate spire. The Wi Eegi Kerki in Zuidoost shows its pale brick blocks, a high glass front on the square and a bell in the corner of its roof.",
+      "where": [
+        4.98818,
+        52.37837
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-dorpskerk-durgerdam-before.jpg",
+          "alt": "A red brick church with a gap under its gable",
+          "caption": "Church of Durgerdam — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.0,
+              0.35,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-dorpskerk-durgerdam-after.jpg",
+          "alt": "A white church front with an arched door, piers and wall anchors",
+          "caption": "Church of Durgerdam — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-witte-kerk-holysloot-before.jpg",
+          "alt": "A red brick church without a tower",
+          "caption": "White church, Holysloot — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.02,
+              0.47,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-witte-kerk-holysloot-after.jpg",
+          "alt": "A white church with pointed windows and a slim white tower",
+          "caption": "White church, Holysloot — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-pancratiuskerk-sloten-before.jpg",
+          "alt": "A red brick church with a gap under its roof and no tower",
+          "caption": "Pancratiuskerk, Sloten — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.0,
+              0.52,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-pancratiuskerk-sloten-after.jpg",
+          "alt": "A brown brick church with a tower, a stair turret, a corner statue and a slate roof",
+          "caption": "Pancratiuskerk, Sloten — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wi-eegi-kerki-before.jpg",
+          "alt": "A blank sand-coloured block",
+          "caption": "Wi Eegi Kerki, Zuidoost — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.19,
+              0.32,
+              0.29
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-wi-eegi-kerki-after.jpg",
+          "alt": "A pale brick building with a high glass front and green panels",
+          "caption": "Wi Eegi Kerki, Zuidoost — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Two mosques, a synagogue and the Joods Cultureel Centrum look like themselves",
       "text": "The El Ouma mosque in Slotervaart has its two minarets, its two dark domes and the tall cream portals in the red brick wing. The Joods Cultureel Centrum in Buitenveldert is a long white block again, with its name on the thin canopy and blue panels round the high hall behind. The synagogue Moadon nearby has its red door in a tall blue frame, and the Hacı Bayram mosque in Osdorp its two tiled roofs, five dormers and round-headed doors. A church that never stood behind the Looiersgracht is gone.",
       "where": [
