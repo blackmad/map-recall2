@@ -22021,13 +22021,13 @@
   }
  },
  "nieuwe-uilenburgerstraat-96": {
-  "sourceHash": "7b39b89a26a7e7e0",
+  "sourceHash": "3d088d2d4dfc7722",
   "buildVersion": 3,
-  "bytes": 98356,
-  "triangles": 5552,
+  "bytes": 98464,
+  "triangles": 5556,
   "far": true,
   "lod2": {
-   "sourceHash": "7b39b89a26a7e7e0",
+   "sourceHash": "3d088d2d4dfc7722",
    "buildVersion": 6,
    "bytes": 21676,
    "triangles": 915
