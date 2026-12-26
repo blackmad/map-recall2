@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {facePanel, poly, slab} from './nearbar-kit';
 import {addPolys, type Col, type FR} from './modern-front-kit';
-import {longBand, type Front, type P2, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import {front} from './canal-monument-row-kit';
 import {at, quayRow, type RowSource} from './quay-row-kit';
 import {hipBoxes, raiseBoxes, sides, type HipBox} from './hip-block-kit';
@@ -43,7 +43,7 @@ function canopy(t: BuildingTools, F: FR, [s0, s1]: V2) {
 }
 const pane = (s: number, w: number, y: V2): Win => at(s, w, y, {depth: 0.14, edge: 0.06, bar: 0.05, cols: w > 2 ? 2 : 1, rows: 1, frame: C.frame, colsAt: w < 2 && w > 1.3 ? [w * 0.62] : undefined, sill: false});
 /** The café floor: glass between white piers that lean out to the top. */
-const cafe = (s0: number, s1: number): Win => at((s0 + s1) / 2, s1 - s0, [0.08, 3.28], {depth: 0.7, edge: 0.07, bar: 0.06, cols: Math.max(1, Math.round((s1 - s0) / 1.25)), rows: 1, bars: [2.55], frame: C.frame, shopGlass: true, sill: false});
+const cafe = (s0: number, s1: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, 3.28]);
 function street(tag: string, L: ReturnType<typeof sides>[number], cols: number[], first: number, piers: number[], floors: V2[], top: number, ends: V2, attic: boolean, narrow = 1.72): Front {
   const edge = [0, ...piers.flatMap(p => [p - 0.22, p + 0.22]), L.L], bays: V2[] = []; for (let k = 0; k < edge.length; k += 2) if (edge[k + 1] - edge[k] > 0.8) bays.push([edge[k] + 0.04, edge[k + 1] - 0.04]);
   return front(tag, L, [[99, C.skin]], [...cols.flatMap(s => [pane(s, first, FIRST), ...floors.map(y => pane(s, narrow, y))]), ...bays.map(v => cafe(...v))], (t, F) => {

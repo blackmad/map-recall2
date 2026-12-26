@@ -33234,6 +33234,138 @@
     "isShopGlass": true,
     "pand": 0
    }
+  ],
+  "weteringschans-79": [
+   {
+    "id": "125:-6.5",
+    "base": [
+     -3.2074,
+     1.0504,
+     5.7241
+    ],
+    "n": [
+     0.8201,
+     0.5723
+    ],
+    "t": [
+     0.5723,
+     -0.8201
+    ],
+    "widthM": 2.3008,
+    "sillM": 1.0504,
+    "springM": 4.0505,
+    "crownM": 4.0505,
+    "head": "flat",
+    "bearing": 124.9082,
+    "areaM2": 6.9026,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "125:3.7",
+    "base": [
+     2.6571,
+     1.0504,
+     -2.6762
+    ],
+    "n": [
+     0.8199,
+     0.5725
+    ],
+    "t": [
+     0.5725,
+     -0.8199
+    ],
+    "widthM": 1.5507,
+    "sillM": 1.0504,
+    "springM": 2.8506,
+    "crownM": 2.8506,
+    "head": "flat",
+    "bearing": 124.9217,
+    "areaM2": 2.7916,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "125:0.1",
+    "base": [
+     0.5852,
+     1.0504,
+     0.2918
+    ],
+    "n": [
+     0.8199,
+     0.5725
+    ],
+    "t": [
+     0.5725,
+     -0.8199
+    ],
+    "widthM": 2.7498,
+    "sillM": 1.0504,
+    "springM": 4.0505,
+    "crownM": 4.0505,
+    "head": "flat",
+    "bearing": 124.9251,
+    "areaM2": 8.2497,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "125:7.5",
+    "base": [
+     4.832,
+     0.2998,
+     -5.7918
+    ],
+    "n": [
+     0.8199,
+     0.5726
+    ],
+    "t": [
+     0.5726,
+     -0.8199
+    ],
+    "widthM": 1.7499,
+    "sillM": 0.2998,
+    "springM": 2.8506,
+    "crownM": 2.8506,
+    "head": "flat",
+    "bearing": 124.9297,
+    "areaM2": 4.4635,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "205:-4.4",
+    "base": [
+     -7.9028,
+     1.0504,
+     6.5031
+    ],
+    "n": [
+     -0.4279,
+     0.9038
+    ],
+    "t": [
+     0.9038,
+     0.4279
+    ],
+    "widthM": 2.1001,
+    "sillM": 1.0504,
+    "springM": 4.0505,
+    "crownM": 4.0505,
+    "head": "flat",
+    "bearing": 205.336,
+    "areaM2": 6.3006,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   }
   ]
  }
 }

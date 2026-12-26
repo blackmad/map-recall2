@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {archSlab, poly, put, slab, type Frame} from './nearbar-kit';
 import {strut, type Col, type FR} from './modern-front-kit';
-import {longBand, type Front, type P2, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import {front, line, windowKinds, type Line} from './canal-monument-row-kit';
 import {archBand, at, quayRow, type RowSource} from './quay-row-kit';
 import {hipBoxes, joinShells, lump, prisms, raiseBoxes, sides, type HipBox} from './hip-block-kit';
@@ -19,8 +19,10 @@ const {SASH} = windowKinds(C.frame, C.dark);
 type V2 = [number, number];
 const TOP = 21.7, ROWS: V2[] = [[6.7, 9.35], [10.6, 13.05], [14.45, 16.85], [18.1, 19.95]];
 
+/** An open shop window: the live layer fills it with the shop's own front, room and name (David's yes of 2026-12-26). */
+const open = (s: number, w: number, top: number): Win => retailBay(s, w, [0.15, top]);
 /** A shop opening or a door, glazed. */
-const shop = (s: number, w: number, y: V2, cols: number, bar?: number, head?: number): Win => at(s, w, y, {depth: 0.3, edge: 0.09, bar: 0.07, cols, rows: 1, bars: bar ? [bar - y[0]] : undefined, frame: head ? C.frame : C.black, shopGlass: true, sill: false}, head ? {head: {spring: head, segmental: true}} as Partial<Win> : {});
+const shop = (s: number, w: number, y: V2, cols: number, bar?: number, head?: number): Win => at(s, w, y, {depth: 0.3, edge: 0.09, bar: 0.07, cols, rows: 1, bars: bar ? [bar - y[0]] : undefined, frame: head ? C.frame : C.black, sill: false}, head ? {head: {spring: head, segmental: true}} as Partial<Win> : {});
 
 // ---- the brown brick palace
 /** A window column: middle and width. */
@@ -28,7 +30,7 @@ const sash = (list: V2[]): Win[] => list.flatMap(([s, w]) => ROWS.map(y => at(s,
 type Palace = {cols: V2[]; arches: V2[]; doors?: number[]; piers?: [boolean, boolean]};
 function palace(tag: string, L: Line, p: Palace): Front {
   const doors = (p.doors ?? []).map(s => at(s, 0.95, [0.35, 3.6], {depth: 0.3, back: C.dark, frame: C.frame, cols: 1, rows: 1, bars: [2.3], sill: false}));
-  return front(tag, L, [[99, C.brick]], [...sash(p.cols), ...p.arches.map(([s, w]) => shop(s, w, [0.45, 5.15], 3, 3.55, 4.35)), ...doors], (t, F) => {
+  return front(tag, L, [[99, C.brick]], [...sash(p.cols), ...p.arches.flatMap(([s, w]) => [open(s, w, 3.5), shop(s, w, [3.65, 5.15], 3, undefined, 4.35)]), ...doors], (t, F) => {
     longBand(t, F, 0, F.len, 6.0, 6.14, 0.06, C.brick);
     for (const [s, w] of p.cols) for (const y of ROWS) { slab(t, F.f, s, y[0] - 0.13, w + 0.2, 0.13, 0.12, C.brick, 0); archBand(t, F, s, y[1] + 0.02, w + 0.3, 0.14, C.brick, 0.2, 0.05); for (const g of [-1, 1]) slab(t, F.f, s + g * (w / 2 + 0.05), y[1] - 0.22, 0.22, 0.36, 0.07, C.stone, 0); }
     // the shop arches on stone feet
@@ -60,14 +62,14 @@ function curtain(tag: string, L: Line, s0: number, s1: number, cuts: number[], s
     if (!brickFrom && s1 > 9) longBand(t, F, s0, s1, 4.05, 4.2, 0.95, C.black); longBand(t, F, s0, s1, 0, 0.55, 0.05, C.grey); if (brickFrom) slab(t, F.f, (brickFrom[0] + brickFrom[1]) / 2, 0, brickFrom[1] - brickFrom[0], 18.2, 0.06, C.grey, 0);
   });
 }
-const glazing = (list: [number, number][]): Win[] => list.flatMap(([a, z]) => [shop((a + z) / 2, z - a, [0.6, 3.95], Math.max(1, Math.round((z - a) / 2.2))), shop((a + z) / 2, z - a, [4.25, 4.95], Math.max(1, Math.round((z - a) / 1.1)))]);
+const glazing = (list: [number, number][]): Win[] => list.flatMap(([a, z]) => [open((a + z) / 2, z - a, 3.95), shop((a + z) / 2, z - a, [4.25, 4.95], Math.max(1, Math.round((z - a) / 1.1)))]);
 
 // ---- the red ends with ochre bands
 /** `bays` of three lights between banded piers; `y` gives the rows, `top` the parapet. */
 function banded(tag: string, L: Line, bays: V2[], rows: V2[], top: number, shops: V2[], edge = true, pier?: number): Front {
   const lights = bays.flatMap(([a, z]) => { const n = Math.max(1, Math.round((z - a) / 1.15)), p = (z - a) / n; return Array.from({length: n}, (_, k): V2 => [a + (k + 0.5) * p, p - 0.24]); });
   const posts = [...(pier ? [pier] : []), ...(edge ? [0.32] : []), ...bays.slice(1).map((v, k) => (bays[k][1] + v[0]) / 2), ...(edge ? [L.L - 0.32] : [])], G = rows[0][0] - 1.35;
-  return front(tag, L, [[G, C.grey], [99, C.red]], [...lights.flatMap(([s, w]) => rows.map(y => at(s, w, y, {...SASH(1, 1), bars: [(y[1] - y[0]) * 0.66], sill: false}))), ...shops.map(([a, z]) => shop((a + z) / 2, z - a, [0.6, G - 0.5], Math.max(1, Math.round((z - a) / 1.5))))], (t, F) => {
+  return front(tag, L, [[G, C.grey], [99, C.red]], [...lights.flatMap(([s, w]) => rows.map(y => at(s, w, y, {...SASH(1, 1), bars: [(y[1] - y[0]) * 0.66], sill: false}))), ...shops.flatMap(([a, z]) => [open((a + z) / 2, z - a, 3.6), shop((a + z) / 2, z - a, [3.75, G - 0.5], Math.max(1, Math.round((z - a) / 1.5)))])], (t, F) => {
     longBand(t, F, 0, F.len, G - 0.25, G, 0.3, C.black); longBand(t, F, 0, F.len, G, rows[0][0] - 0.12, 0.14, C.ochre);
     for (const [a, z] of bays) for (const [k, y] of rows.entries()) {
       const m = (a + z) / 2, w = z - a; slab(t, F.f, m, y[1] + 0.02, w, 0.36, 0.1, C.ochre, 0); slab(t, F.f, m, y[0] - 0.14, w, 0.14, 0.14, C.ochre, 0); slab(t, F.f, m, y[0] + (y[1] - y[0]) * 0.64, w, 0.1, 0.05, C.ochre, -0.1);
@@ -93,8 +95,8 @@ export function buildMuntplein24(b: BuildingTools) {
     palace('mpr', L([0.6, -23.3], [-5.0, -20.9]), {cols: [[0.85, 0.52], [2.1, 1.25], [3.4, 0.52]], arches: [[2.3, 3.3]]}),
     palace('mpq', L([5.16, -25.51], [0.6, -23.3]), {cols: [[0.85, 1.1], [2.3, 0.5], [3.5, 1.2]], arches: [[2.4, 3.4]]}),
     curtain('mpg', L([18.12, 0], [42.58, 0]), 2.0, 24.2, [9.8, 16.7], glazing([[2.3, 6.2], [6.6, 11.3], [11.7, 16.2], [16.6, 20.2], [20.6, 24.0]])),
-    curtain('mpn', L([24.85, -33.37], [17.32, -31.26]), 0.1, 7.72, [1.4], [shop(4, 7, [0.6, 4.5], 2)]),
-    curtain('mpo', L([17.32, -31.26], [7.49, -27.02]), 0.05, 9.0, [], [shop(4.45, 8.3, [0.6, 4.5], 3)], [], [9.02, 10.65]),
+    curtain('mpn', L([24.85, -33.37], [17.32, -31.26]), 0.1, 7.72, [1.4], [open(4, 7, 3.5), shop(4, 7, [3.65, 4.5], 4)]),
+    curtain('mpo', L([17.32, -31.26], [7.49, -27.02]), 0.05, 9.0, [], [open(4.45, 8.3, 3.5), shop(4.45, 8.3, [3.65, 4.5], 5)], [], [9.02, 10.65]),
     front('mpe', L([52.93, -6.93], [50.67, -26.9]), [[99, C.grey]], [[1.2, 4.2], [6.3, 9.0], [10.1, 12.8], [13.9, 16.6]].flatMap(y => [6, 14.6].map(s => at(s, 7.6, y as V2, {depth: 0.2, edge: 0.08, bar: 0.06, cols: 3, rows: 2, frame: C.frame, sill: false}))), (t, F) => { for (const y of [5.4, 9.5, 13.3, 17.3]) longBand(t, F, 0, F.len, y, y + 0.35, 0.12, C.white); }),
     front('mps', S, [[4.7, C.grey], [99, C.brick]], [...Array.from({length: 7}, (_, k) => at(2.85, 1.2, [5.2 + k * 2.05, 6.0 + k * 2.05], {...SASH(4, 1), sill: false})), at(2.2, 1.7, [0.4, 2.6], {depth: 0.35, back: C.dark, frame: C.black, cols: 2, rows: 1, sill: false})], (t, F) => { longBand(t, F, 0, F.len, 4.62, 4.75, 0.05, C.grey); longBand(t, F, 0, F.len, 22.25, 22.45, 0.1, C.brick); }),
     front('mpu', U[0], [[99, C.brick]], Array.from({length: 11}, (_, k) => at(2.6 + k * 2.2, 0.75, [21.1, 22.0], {...SASH(3, 1), sill: false})), (t, F) => { longBand(t, F, 0, F.len, 24.7, 25, 0.12, C.brick); longBand(t, F, 0, F.len, 22.9, 23, 0.03, C.grey); }),

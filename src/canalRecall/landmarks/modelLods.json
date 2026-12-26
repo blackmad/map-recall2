@@ -21829,14 +21829,14 @@
   }
  },
  "leidseplein-19-21": {
-  "sourceHash": "43817906a1d05bd5",
+  "sourceHash": "633f3aa9419a4c17",
   "buildVersion": 2,
-  "bytes": 68304,
-  "triangles": 3859,
+  "bytes": 67944,
+  "triangles": 3836,
   "lod2": {
-   "sourceHash": "43817906a1d05bd5",
+   "sourceHash": "633f3aa9419a4c17",
    "buildVersion": 6,
-   "bytes": 12024,
+   "bytes": 11980,
    "triangles": 500,
    "cap": 500
   }
@@ -21920,15 +21920,15 @@
   }
  },
  "muntplein-2-4": {
-  "sourceHash": "fb6e50e94706ce29",
+  "sourceHash": "b26dc3e59e8ec51e",
   "buildVersion": 3,
-  "bytes": 126664,
-  "triangles": 7149,
+  "bytes": 130532,
+  "triangles": 7414,
   "far": true,
   "lod2": {
-   "sourceHash": "fb6e50e94706ce29",
+   "sourceHash": "b26dc3e59e8ec51e",
    "buildVersion": 6,
-   "bytes": 19308,
+   "bytes": 18312,
    "triangles": 700,
    "cap": 700
   }

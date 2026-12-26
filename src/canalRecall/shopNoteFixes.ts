@@ -567,8 +567,21 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'exchange', word: 'GELDMAAT', s: [4.8929945, 52.3672906, 4.8930635, 52.3672676] },
       { template: 'books', word: 'THE ENGLISH BOOKSHOP', s: [4.8929315, 52.3673156, 4.8929875, 52.3672966] },
     ] },
+  { note: 'most-seen-20261226', place: 'Weteringschans 79 (Bagelboy)', pand: P('012172715'), why: 'street photo of 2025: BAGELBOY on the windows of the round corner and of the low wing, one shop all round; Wagyu Kanata has its licence at no. 75A, two houses on',
+    row: { template: 'takeaway', word: 'BAGELBOY' },
+    layout: [
+      { template: 'takeaway', word: 'BAGELBOY', s: [4.8865846, 52.3613368, 4.8866617, 52.3614042] },
+      { template: 'takeaway', word: 'BAGELBOY', s: [4.8866741, 52.3614151, 4.88672, 52.3614553] },
+      { template: 'takeaway', word: 'BAGELBOY', s: [4.8865111, 52.3613423, 4.8865391, 52.3613342] },
+    ] },
+  { note: 'most-seen-20261226', place: 'Weteringschans 75A (Wagyu Kanata)', pand: P('012172717'), why: 'the only catering licence at nos. 71 to 79: Wagyu Kanata, 75A, from 2024-05 to 2027-05; the row still read LE RENDEZ VOUS, which has no licence any more',
+    row: { template: 'eatery', word: 'WAGYU KANATA', at: [4.886385, 52.361421] } },
   { note: 'most-seen-20261226', place: 'Leidseplein 19-21 (Heineken Hoek)', pand: P('012255075'), why: 'catering licence for Heineken Hoek at Leidseplein 19, granted until 2027-08; the café under hotel The Diamond, which replaced the low building in 2024',
-    row: { template: 'eatery', word: 'HEINEKEN HOEK' }, units: 'drop' },
+    row: { template: 'eatery', word: 'HEINEKEN HOEK' },
+    layout: [
+      { template: 'eatery', word: 'HEINEKEN HOEK', s: [4.8830917, 52.3638755, 4.8833379, 52.3636929] },
+      { template: 'eatery', word: 'HEINEKEN HOEK', s: [4.8832051, 52.3639448, 4.8830743, 52.3638791] },
+    ] },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
 ];
