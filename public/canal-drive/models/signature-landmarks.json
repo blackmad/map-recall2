@@ -562422,6 +562422,311 @@
         "triangles": 422,
         "cap": 500
       }
+    },
+    "nieuwe-uilenburgerstraat-96": {
+      "id": "nieuwe-uilenburgerstraat-96",
+      "name": "Nieuwe Uilenburgerstraat 96, primary school",
+      "modelUrl": "./models/nieuwe-uilenburgerstraat-96.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012165625",
+        "tower:0363100012165625"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90400565,
+          52.37044379
+        ],
+        "headingDegrees": 55.5,
+        "lengthMetres": 23.6,
+        "widthMetres": 49.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.904004,
+          52.370441
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012165625 (CC0, built 1921) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 to 2025 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "attribution": {
+        "title": "Nieuwe Uilenburgerstraat 96, primary school, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002031_pano_0001_000427/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Texture-free geometry on the BAG pand 0363100012165625 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "bagYear": 1921,
+      "heightMetres": 15.4,
+      "galleryView": {
+        "yawDeg": 20,
+        "pitchDeg": 16
+      },
+      "materialOverrides": {
+        "brick": "#6a594c",
+        "greyBrick": "#5c4d43",
+        "white": "#ebe8de",
+        "stone": "#cfcabd",
+        "blue": "#232f52",
+        "copper": "#8f9496",
+        "slate": "#5b5a57",
+        "dark": "#25282a",
+        "glass": "#4a5a66"
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -23.74525260925293,
+          -0.48000019788742065,
+          -26.558528900146484
+        ],
+        "max": [
+          23.7196102142334,
+          15.600000381469727,
+          26.445772171020508
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.904004,
+          52.370441
+        ],
+        "altitudeMetres": -0.48000019788742065,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 55.5,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 53.00430107116699,
+        "heightMetres": 16.080000579357147,
+        "depthMetres": 47.46486282348633,
+        "depthCoverage": 0.9569528795057727
+      },
+      "triangles": 25688,
+      "bytes": 346808,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7b39b89a26a7e7e0",
+        "buildVersion": 3,
+        "bytes": 98356,
+        "triangles": 5552,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "7b39b89a26a7e7e0",
+        "buildVersion": 6,
+        "bytes": 21676,
+        "triangles": 915
+      }
+    },
+    "floraweg-170": {
+      "id": "floraweg-170",
+      "name": "Floraweg 170, secondary school",
+      "modelUrl": "./models/floraweg-170.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012117753",
+        "tower:0363100012117753"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91255068,
+          52.40037681
+        ],
+        "headingDegrees": 86.3,
+        "lengthMetres": 65,
+        "widthMetres": 65.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.912553,
+          52.400373
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012117753 (CC0, built 1980) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 to 2022 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "attribution": {
+        "title": "Floraweg 170, secondary school, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002335_pano_0002_000143/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Texture-free geometry on the BAG pand 0363100012117753 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "bagYear": 1980,
+      "heightMetres": 10.5,
+      "galleryView": {
+        "yawDeg": 20,
+        "pitchDeg": 18
+      },
+      "materialOverrides": {
+        "brick": "#65564c",
+        "white": "#e9e8e2",
+        "blue": "#7fb2d6",
+        "green": "#9dbd55",
+        "red": "#263257",
+        "stone": "#8d8a83",
+        "copper": "#b4bfbb",
+        "slate": "#5b5a57",
+        "dark": "#25282a",
+        "glass": "#4a5a66",
+        "concrete": "#dfe3dc",
+        "pink": "#b3d0de",
+        "ochre": "#c3d592",
+        "gold": "#5f79a3",
+        "bronze": "#6d8638"
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -34.44313430786133,
+          -0.4800001084804535,
+          -32.94739532470703
+        ],
+        "max": [
+          34.424278259277344,
+          11.220000267028809,
+          32.924171447753906
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.912553,
+          52.400373
+        ],
+        "altitudeMetres": -0.4800001084804535,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 86.30000000000001,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 68.86741256713867,
+        "heightMetres": 11.700000375509262,
+        "depthMetres": 65.87156677246094,
+        "depthCoverage": 1.0103001038721002
+      },
+      "triangles": 21610,
+      "bytes": 253684,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c1c714ff7d6f0981",
+        "buildVersion": 3,
+        "bytes": 96776,
+        "triangles": 5244,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "c1c714ff7d6f0981",
+        "buildVersion": 6,
+        "bytes": 30848,
+        "triangles": 1447
+      }
+    },
+    "dongestraat-8-dintelstraat-7": {
+      "id": "dongestraat-8-dintelstraat-7",
+      "name": "Dongestraat 8 and Dintelstraat 5-11, school",
+      "modelUrl": "./models/dongestraat-8-dintelstraat-7.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012120896",
+        "NL.IMBAG.Pand.0363100012081973",
+        "tower:0363100012120896"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89343613,
+          52.34548594
+        ],
+        "headingDegrees": 77,
+        "lengthMetres": 87.4,
+        "widthMetres": 101.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.89346,
+          52.345438
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012120896 (CC0, built 1928) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2023 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "attribution": {
+        "title": "Dongestraat 8 and Dintelstraat 5-11, school, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002477_pano_0002_001833/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Texture-free geometry on the BAG pand 0363100012120896 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "bagYear": 1928,
+      "heightMetres": 23.5,
+      "galleryView": {
+        "yawDeg": 200,
+        "pitchDeg": 18
+      },
+      "materialOverrides": {
+        "brick": "#6f5b51",
+        "white": "#ebe8de",
+        "stone": "#b5b0a4",
+        "pink": "#96583f",
+        "red": "#6a3526",
+        "copper": "#8f9496",
+        "slate": "#5b5a57",
+        "dark": "#25282a",
+        "glass": "#4a5a66"
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -41.385223388671875,
+          -0.47999998927116394,
+          -50.039405822753906
+        ],
+        "max": [
+          41.788902282714844,
+          23.6200008392334,
+          52.30461883544922
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89346,
+          52.345438
+        ],
+        "altitudeMetres": -0.47999998927116394,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 77,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 102.34402465820312,
+        "heightMetres": 24.100000828504562,
+        "depthMetres": 83.17412567138672,
+        "depthCoverage": 0.8202576496191983
+      },
+      "triangles": 37855,
+      "bytes": 465992,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3361e7d0cd7cbb44",
+        "buildVersion": 2,
+        "bytes": 53944,
+        "triangles": 2790,
+        "lod1SourceHash": "9a060f932def1c02"
+      },
+      "lod2": {
+        "sourceHash": "3361e7d0cd7cbb44",
+        "buildVersion": 6,
+        "bytes": 17604,
+        "triangles": 739,
+        "lod1SourceHash": "9a060f932def1c02"
+      }
     }
   }
 }
