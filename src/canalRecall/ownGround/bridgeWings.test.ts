@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildKit, type KitRow } from './bridgeKit';
 import { easeJumps, JUMP_M } from './deckLine';
-import { waterBesideZ, type WaterGeometry } from './water';
+import { quayWallMesh, waterBesideZ, type WaterGeometry } from './water';
 import { wetGroundRings } from './wetGround';
 import { WING_LIFT_M, WING_SLOPE, wingLength, wingLift, wingLine, wingRails, type CopingPiece, type WingEnd } from './bridgeWings';
 
@@ -94,4 +94,18 @@ test('a wall a little inland asks its own polder water for the level, not the ca
   assert.equal(at(5, 5), -4.2);
   assert.equal(at(-1.2, 5), -4.2);
   assert.equal(at(-20, 5), -1.77);
+});
+
+test('a stone edge that stands over its pavement has a back one can see from the street', () => {
+  // Water on the left of a shore along +x, so the street lies at -y; the pavement there 30 cm under the stone.
+  const m = quayWallMesh({ polygons: [], shores: [[[0, 0], [4, 0]]], shoreLevels: [-1.77] }, (_x, y) => (y > -0.2 ? 1 : 0.7), -1.77, 4, 0.5), p = m.positions;
+  let back = 0;
+  for (let i = 0; i < m.indices.length; i += 3) {
+    const [a, b, c] = [0, 1, 2].map(k => p.slice(m.indices[i + k] * 3, m.indices[i + k] * 3 + 3));
+    if ([a, b, c].some(q => q[1] > -0.2)) continue;
+    const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
+    assert.ok(ny < 0, 'faces the street');
+    back++;
+  }
+  assert.ok(back >= 2, `${back} triangles`);
 });

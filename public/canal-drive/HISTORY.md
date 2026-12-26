@@ -12,6 +12,8 @@ Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and 
   real ones at all five looked at over 35 m, so `CLEAR_SPAN_M` 35), an end wall across a canal that goes on behind it (`onLand`), and land lifted under a surveyed bridge polygon.
   The Muntsluis's passage is 6.5 m wide; the register says 5.5.
 - **The stone edge and the railing go on along the quay** (`bridgeWings.ts`): down in one slope of 1 in 10, the railing with it for 3 to 12 m (its corner may lie 1.1 m off the coping), as on the photos from the water.
+- **A stone edge without a back:** where the coping stands over its pavement it has a face on the street's side, but that face was wound to the canal, so one saw under the stone to the
+  water, everywhere in the city (`water.ts` "Facing inland").
 - **Railings that stepped:** past its own end the edge now goes straight on (`STRAIGHT_ON_M`), and a sideways jump of up to 1.5 m in the survey's outline is laid as a slant (`easeJumps`).
 - **Gaps:** walls that stood a little inland of their water found no level there and were built for the canals' (`waterBesideZ`), so in the polders they hung over their own water;
   and the land's edge was checked only 10 m from a bridge's faces, now 16.

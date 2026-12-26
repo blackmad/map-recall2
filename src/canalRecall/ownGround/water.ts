@@ -406,8 +406,8 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
           const ba = Math.min(gia, ta) - 0.15, bb = Math.min(gib, tb) - 0.15;
           const s0 = vertex(m, ia[0], ia[1], za, cap), s1 = vertex(m, ib[0], ib[1], zb, cap);
           const s2 = vertex(m, ib[0], ib[1], bb, cap), s3 = vertex(m, ia[0], ia[1], ba, cap);
-          // Facing inland (right of a→b).
-          m.indices.push(s0, s1, s2, s0, s2, s3);
+          // Facing inland (right of a→b). It faced the canal until 2026-12-26: from the pavement one saw under the stone to the water (Atlas Maiorbrug, f13db3ca).
+          m.indices.push(s0, s2, s1, s0, s3, s2);
         }
       }
       const ra = rows(ta + (capM > 0 && !below ? 0.012 : 0)), rb = rows(tb + (capM > 0 && !below ? 0.012 : 0)), colours = ditch ? [DITCH.grass, DITCH.earth, DITCH.timber] : [QUAY.coping, QUAY.brick, QUAY.algae];

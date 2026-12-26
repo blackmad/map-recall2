@@ -283,7 +283,7 @@ Free for Antigravity:
   - A step in the railing is left at 10 of 949 bridges: BRU0247 (1.9 m, real corners in the survey), 2522 (1.4 m), 0186, 0190 and six short footbridges (2268, 1189, 1190, 1753, 1345, 2357).
   - One sees in behind a wall at 22 places at 18 bridges, all slits under 1 m2 at a corner but BRU0767 (cell -8_-2: 4.7 and 1.4 m2, where the canal narrows).
   - 63 bridges still span further than the survey's ground beside them: most are small park bridges without a deck polygon of their own, so nothing says where the head starts.
-  - Atlas Maiorbrug BRU0120 (52.37454,4.87933): the last metre of coping folds back on itself, and a hair-thin slit shows water behind it.
+  - Atlas Maiorbrug BRU0120 (52.37454,4.87933): the last metre of coping folds back on itself.
   - Diemerzeedijk (52.360588,4.969729 heading 270): a solid wall under the deck where the photo is open between piers.
   - Bullebakssluis BRU0119 (note d569ddf6, 52.37386,4.87686): beside the railing's end the pavement drops about 70 cm in half a metre and sticks out over the water.
   - Eenhoornsluis path (note 76b10d46, 52.38233,4.8898): the wooden bridge under the Haarlemmer Houttuinen ends about 40 cm below the quay, whose coping runs across the path.
