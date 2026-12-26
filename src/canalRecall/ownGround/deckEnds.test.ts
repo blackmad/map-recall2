@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, landedStretches, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
-import { endCarry } from './bridgeGaps.js';
+import { endCarry, footwaysAtEnd } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
@@ -154,4 +154,10 @@ test('an end on striped height data keeps the land grid', () => {
   assert.ok(share(x => (Math.floor(x / 2) % 2 ? 2 : 2.65)) > 0.9, 'two levels in turn');
   assert.equal(share((_, y) => (y > 0 ? 2 : -2)), 0, 'the side of a hole is no stripe'); assert.equal(share(x => 2 + 0.1 * x), 0, 'nor is a slope');
   assert.equal(share(x => (x > 3 && x < 8 ? 2 : -2)), 0, 'nor a narrow embankment');
+});
+
+test('the footways at an end line are those across its whole width, at that end only', () => {
+  const p = { x: Float64Array.from([0, 10, 20]), y: new Float64Array(3), s: Float64Array.from([0, 10, 20]), halfWidth: new Float64Array(3).fill(4) } as never;
+  const foot = (x: number, y: number) => (x < 5 && y > 3 ? 7 : x > 15 && y < -3 ? 8 : -1);
+  assert.deepEqual([...footwaysAtEnd(p, 0, foot)], [7]); assert.deepEqual([...footwaysAtEnd(p, 1, foot)], [8]);
 });

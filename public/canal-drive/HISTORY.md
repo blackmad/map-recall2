@@ -28,6 +28,8 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- At a slanted end the bridge's own pavement keeps the deck's level: a footway that runs up to the line and is under 2 m clear is no path
+  below (1_3, 52.405857, 4.922182, bare ground in a corner). It moves lanes at 10 of 307 bridges. Not counted yet.
 - Tried and taken back: evening out small steps in the height data (13 to 28 cm) beside a declared end over 1.5 m. A probe at three spots
   looked better, the count did not: 35 fails against 33, gaps 12 m longer over 80 squares (-1_6 11 against a limit of 4, 2_-4 10 against 6).
 - Under a raised road the paving carried up onto the deck is cut for squares alone (52.305774, 4.974994). With the streets cut as well, the
