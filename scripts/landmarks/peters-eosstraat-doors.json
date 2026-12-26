@@ -12,7 +12,9 @@
    "h": 2.79,
    "leaf": "#7c1f1c",
    "arch": true,
-   "leaves": 2
+   "boarded": true,
+   "leaves": 2,
+   "drawnAs": "red"
   },
   {
    "at": [
@@ -25,7 +27,8 @@
    "w": 2.36,
    "h": 2.35,
    "leaf": "#7c1f1c",
-   "leaves": 3
+   "leaves": 3,
+   "drawnAs": "red"
   },
   {
    "at": [
@@ -38,7 +41,8 @@
    "w": 1.96,
    "h": 2.46,
    "leaf": "#7c1f1c",
-   "leaves": 3
+   "leaves": 3,
+   "drawnAs": "red"
   },
   {
    "at": [
@@ -51,7 +55,8 @@
    "w": 2.75,
    "h": 2.47,
    "leaf": "#7c1f1c",
-   "leaves": 3
+   "leaves": 3,
+   "drawnAs": "red"
   }
  ]
 }

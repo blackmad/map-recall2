@@ -401655,7 +401655,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Admiraal de Ruijterweg 263-271 (1911)",
@@ -414128,7 +414128,7 @@
     "bagYear": 1902,
     "materialOverrides": {
       "brick": "#7f6858",
-      "greyBrick": "#8f5a48",
+      "greyBrick": "#7d5c52",
       "sandstone": "#6a453d",
       "red": "#a05a42",
       "slate": "#5b5b5a",
@@ -424780,7 +424780,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 306-318 (1900)",
@@ -425149,7 +425149,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 320-332 (1900)",
@@ -425449,7 +425449,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 334-344 (1900)",
@@ -425793,7 +425793,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 346-356 (1899)",
@@ -488693,6 +488693,108 @@
           [
             4.9209578,
             52.3748588
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cafe-hoppe",
+    "name": "Café Hoppe",
+    "modelUrl": "./models/cafe-hoppe.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012177199"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88860875,
+        52.36878804
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 13.2,
+      "widthMetres": 13.9
+    },
+    "surveyed": {
+      "anchor": [
+        4.88860875,
+        52.36878804
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012177199 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 14,
+    "galleryView": {
+      "yawDeg": 0,
+      "pitchDeg": 10
+    },
+    "bagYear": 1748,
+    "materialOverrides": {
+      "greyBrick": "#2f3033",
+      "concrete": "#a5a199",
+      "pink": "#a8a497",
+      "white": "#b4b3ab",
+      "glass": "#3d4650",
+      "ochre": "#5b4231",
+      "red": "#b3261e",
+      "bronze": "#7c1f27",
+      "green": "#2f9a5c",
+      "copper": "#7d4a37",
+      "dark": "#26282a"
+    },
+    "attribution": {
+      "title": "Café Hoppe",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8886576,
+            52.3687822
+          ],
+          [
+            4.888648,
+            52.3687928
+          ],
+          [
+            4.8886481,
+            52.3687932
+          ],
+          [
+            4.8886185,
+            52.3688255
+          ],
+          [
+            4.8886163,
+            52.3688279
+          ],
+          [
+            4.8886158,
+            52.3688278
+          ],
+          [
+            4.8884816,
+            52.3688109
+          ],
+          [
+            4.8885306,
+            52.3687393
+          ],
+          [
+            4.8885581,
+            52.3687091
+          ],
+          [
+            4.888686,
+            52.3687506
+          ],
+          [
+            4.8886576,
+            52.3687822
           ]
         ]
       ]

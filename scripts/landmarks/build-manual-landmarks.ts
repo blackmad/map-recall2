@@ -382,6 +382,7 @@ import {buildSimonStevinstraat1} from './koninkrijkszaal-simon-stevinstraat-buil
 import {buildQuba} from './islamitisch-centrum-quba-builder';
 import {buildVoorburgstraat246} from './koninkrijkszaal-voorburgstraat-builder';
 import {buildKloveniersburgwal105115} from './kloveniersburgwal-105-115-builder';
+import {buildCafeHoppe} from './cafe-hoppe-builder';
 import {buildDanzigerkade2} from './danzigerkade-2-builder';
 import {buildDanzigerkade4} from './danzigerkade-4-builder';
 import {buildTheaterAmsterdam} from './theater-amsterdam-builder';
@@ -2885,6 +2886,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='islamitisch-centrum-quba')buildQuba(w,d,helpers);
     else if(id==='koninkrijkszaal-voorburgstraat')buildVoorburgstraat246(w,d,helpers);
     else if(id==='kloveniersburgwal-105-115')buildKloveniersburgwal105115(w,d,helpers);
+    else if(id==='cafe-hoppe')buildCafeHoppe(w,d,helpers);
     else if(id==='danzigerkade-2')buildDanzigerkade2(w,d,helpers);
     else if(id==='danzigerkade-4')buildDanzigerkade4(w,d,helpers);
     else if(id==='theater-amsterdam')buildTheaterAmsterdam(w,d,helpers);

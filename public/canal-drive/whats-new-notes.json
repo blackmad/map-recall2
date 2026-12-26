@@ -3,6 +3,107 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Arched windows above old doors, and Café Hoppe with its own front",
+      "text": "The arches above doors and shops in old rows along the Overtoom, Admiraal de Ruijterweg and Spaarndammerstraat were dark boards. They are windows with bars now. Café Hoppe on the Spui is a real house instead of a flat front with blocks for letters. The school on the Zaandijkstraat has its door, its tall windows and the brick wall beside it, the gate on the Eosstraat is one arched gate again, and Stach on the Nieuwe Spiegelstraat has its corner door.",
+      "where": [
+        4.88862,
+        52.36876
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-zaandijkstraat-school-before.jpg",
+          "alt": "A brick school with small windows, no doors and an open gap beside it",
+          "caption": "Zaandijkstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.14,
+              0.75,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zaandijkstraat-school-after.jpg",
+          "alt": "The school with glass down to its foot, a door, red top lights and a closed brick wall beside it",
+          "caption": "Zaandijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-cafe-hoppe-before.jpg",
+          "alt": "A flat black front with blocks for letters and no windows",
+          "caption": "Café Hoppe, Spui — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.0,
+              0.24,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cafe-hoppe-after.jpg",
+          "alt": "A black gabled house with real windows, the name in green letters and red awnings",
+          "caption": "Café Hoppe, Spui — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-overtoom-arches-before.jpg",
+          "alt": "Dark slate boards in the arches above the shops",
+          "caption": "Overtoom 250-262 — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.2,
+              0.62,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-overtoom-arches-after.jpg",
+          "alt": "Arched windows above the shops",
+          "caption": "Overtoom 250-262 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-eosstraat-gate-before.jpg",
+          "alt": "A red half circle and a second gate drawn across each other",
+          "caption": "Eosstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.0,
+              0.72,
+              0.68
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-eosstraat-gate-after.jpg",
+          "alt": "One arched red gate in its opening",
+          "caption": "Eosstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-stach-corner-before.jpg",
+          "alt": "A closed brick corner",
+          "caption": "Stach, Nieuwe Spiegelstraat — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.0,
+              0.18,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-stach-corner-after.jpg",
+          "alt": "A tall arched glass door on the corner with a white bay above it",
+          "caption": "Stach, Nieuwe Spiegelstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Six buildings on busy routes now look like themselves",
       "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
       "where": [
