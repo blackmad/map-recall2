@@ -96,3 +96,9 @@ test('mesh: a read bay window stands clear of the balconies, and a row seen with
     if (xs['iron-balconies']) assert.ok(Math.min(...xs['iron-balconies']) > Math.max(...xs['read-bay']) || Math.max(...xs['iron-balconies']) < Math.min(...xs['read-bay']), style);
   }
 });
+
+test('counted panes are stamped on a house nothing else was read of', () => {
+  const id = '0363100012176488', f = { properties: { id: `NL.IMBAG.Pand.${id}` } as Record<string, unknown> };
+  applyReadFronts([f], { version: 1, source: '', ids: {}, panes: { six: packIds([id]) } });
+  assert.equal(f.properties.readPaneCells, 'six');
+});

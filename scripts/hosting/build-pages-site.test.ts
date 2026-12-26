@@ -40,6 +40,12 @@ test('the phone test asks for a browser process of its own, so each of its rides
   assert.equal([...headers].some(([k, v]) => k.startsWith('/ride') && /Opener-Policy/.test(String(v))), false);
 });
 
+test('the home page has a process of its own too, so a second ride started there does not begin with the first one in memory', () => {
+  // `-allow-popups`: a sign-in window opened from the page can still answer it.
+  const { headers } = build();
+  for (const p of ['/', '/index.html']) assert.deepEqual(headers.get(p), ['Cross-Origin-Opener-Policy: same-origin-allow-popups'], p);
+});
+
 test('models and map data are kept for minutes, and models go out compressed', () => {
   const { headers } = build();
   for (const p of ['/models/*', '/data/*', '/room-kit/*']) assert.match(String(headers.get(p)), /max-age=600/, p);

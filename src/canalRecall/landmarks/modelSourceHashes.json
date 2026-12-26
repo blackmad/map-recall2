@@ -1,5 +1,5 @@
 {
-  "toolchain": "25463bf9448f73ee90b81a522ac490f18af1f0f25180768ffaf678911524a7e2",
+  "toolchain": "557e0d85f577e2a538865ca61ec9d6c33082f068b9fb353a720c6d9d4d722a83",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1678,6 +1678,10 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "bos-en-lommerplein-146": "559da40ed7cf56d3fcf3d26a9204d084d0972885f014cf6799c1fe97955e87f0",
+    "bos-en-lommerplein-2": "bc289dd3f5e24f2b1450dc5ba4e2bc6bc0379edd2ad1b70a894aa8717b12affd",
+    "bos-en-lommerplein-250": "f6256c1478ae6ec82da150b5d0305d1e7dadf4d0aeb5af896d3b222b4232b960",
+    "meeuwenlaan-128": "a8655c906f3277042a7efb281592a878fcbb9f34f51b8c2511516269e51e5b31"
   }
 }

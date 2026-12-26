@@ -9,6 +9,7 @@
     { "source": "/quiz/**", "destination": "/quiz/index.html" }
   ],
   "headers": [
+    { "source": "/index.html", "headers": [{ "key": "Cross-Origin-Opener-Policy", "value": "same-origin-allow-popups" }] },
     { "source": "/phone-test.html", "headers": [{ "key": "Cross-Origin-Opener-Policy", "value": "same-origin" }] },
     { "source": "/quiz/assets/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/data/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
