@@ -9,6 +9,9 @@
   something else marked, and 4 of 52 places kept out of the tuning. Limits are `FAULTY_PX` in `measures.ts`.
 - **Main at 34701f8a8 (group 12):** 175 of 1,000 views faulty (17.5 %, 15.3 to 20.0): wrong 9.8 %, steep 5.4 %, hole 3.5 %, deckless 2.2 %. Before group 12 (f4bb8272c): 181, with deckless 3.9 %.
   `steep` can mark an upright block under a new deck (Basisweg 52.391613,4.828), and `hole` a thin strip far off at the water's edge (Zuiderzeeweg 52.365949,4.95848).
+- **Steep has a smallest width (2026-12-26):** a third of the steep views showed only a crease up to 15 cm wide beside a kerb. A piece narrower than 30 cm seen from above no longer
+  counts, unless its facets run a metre or more (a slope the picture cuts off). The notes come out the same (41 of 47, 9 of 59), and would up to 50 cm. Counted again: 156 of 1,000
+  after group 12 (15.6 %, 13.5 to 18.0; steep 54 to 30 views), 162 on f4bb8272c. Two views left `wrong` as well, through the quay coping's new offset. Compare with these, not with 175 and 181.
 - `npm run eye:overlap`: both building-overlap audits on all 295 tiles, on walls as the game draws them (15 min with 3 jobs). 5,475 m2 of wall and roof on 12,321 of 342,715 buildings
   share a plane, face the same way and look different; `test:coplanar-surfaces` reads 0 because it takes undecorated walls on three tiles.
 - `npm run eye:fight`: flicker in the real game, by moving the near plane a hair while the rider stands still. Slow on software drawing (2 to 8 min a view). It marks 28 of 34 flicker notes,
