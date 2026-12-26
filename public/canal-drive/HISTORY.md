@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Shop fronts run to their house's ends (2026-12-26)
+
+- **Why:** David on Cartier and Olympiaplein (Golden Thali, De Knappe Knip): "still showing some brick which looks weird". The July 2025 photos show no brick
+  there: a white stone frame at Cartier, pale stone at De Knappe Knip, Golden Thali hidden by its umbrella. A template front (`retailFrontOn`, every shop on a
+  house with no model or bay) kept 0.3 m off each end of its street run (`s0 = max(0.3, …)`, fill-the-run `s0 = 0.3; s1 = L - 0.3`, units clamped the same),
+  and that 0.3 m was the house's wall: brick at both ends of nearly every generated shop front, and a 0.6 m brick pier between two neighbouring shops.
+- **Fix** (`frontEnds.ts`, `?frontEnds=0` off): an end that stopped at that inset runs to 0.02 m of the run's end, the gap the photo-read ground floors already
+  keep. It runs after the corner wrap, corner meet, set-back trim and wall cuts, so an end they set stays; spans, red-light fronts, sign-only and corner-meet
+  fronts are left alone.
+- **Measured** on the 2,704 photo-read fronts (`shops.json`; 1,802 matched on the template path; scripts in `/tmp/strips`, copies under
+  `/mnt/project-files/retail-bays/brick-strips-20261226/`): ends with 0.25-0.35 m of house wall 2,902 → 129; ends where the photo has glass within 0.15 m
+  of the end but the game draws 0.25 m or more of wall 436 (401 fronts, 250 m of glass) → 68 (63 fronts, 162 m). What is left are mostly unit splits and
+  trade width caps of 1 m and more.
+- **Not changed:** most photo fronts don't put glass at the very end (median 0.73 m): the strip is now the front's own post and board, not brick. Cartier is a
+  block face (`chunk-face-hooft-114-142`), not this path; its white frame, middle piers and dark upper glass are still to do.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
