@@ -4,6 +4,8 @@
   project's licence; the files are those of npm `@dgreenheck/ez-tree` 1.1.0). No bark picture is used.
 - `fronts.bin`, `fronts.webp`: Stylized Nature MegaKit (standard) by Quaternius, CC0 1.0 (`License_Standard.txt` in the kit),
   https://opengameart.org/content/stylized-nature-megakit
+- `fronts.webp`, the leaves of hedges and geraniums and the flower heads: cut from the pictures of two models of Poly Haven, CC0 1.0,
+  https://polyhaven.com/a/periwinkle_plant and https://polyhaven.com/a/potted_plant_01 (`scripts/free-plants/photo-leaves.py`)
 
 EZ-Tree's licence:
 

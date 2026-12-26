@@ -23,11 +23,11 @@ test('a pack comes back as it went in', () => {
 });
 test('the extract: every shape is known, stands on the ground and stays inside its budget', () => {
   const pack = decodePack(new Uint8Array(fs.readFileSync(new URL(`../../../public/data/extracts/amsterdam/${FREE_PLANTS_EXTRACT}/fronts.bin`, import.meta.url))));
-  const known = (n: string) => n === 'window-box' || PLANT_MODELS.some(m => n === `plant-${m}`) || (GREEN_MODEL_IDS as readonly string[]).includes(n) || (TUFTS as readonly string[]).includes(n);
+  const known = (n: string) => n === 'window-box' || n === 'cafe-hedge' || PLANT_MODELS.some(m => n === `plant-${m}`) || (GREEN_MODEL_IDS as readonly string[]).includes(n) || (TUFTS as readonly string[]).includes(n);
   for (const [name, m] of pack) {
     const id = name.split('/')[0]; assert.ok(known(id), name);
     assert.ok(m.triangles <= 2450, `${name} ${m.triangles}`); assert.ok(m.positions.every(Number.isFinite), name);
-    if (id !== 'window-box' && !(TUFTS as readonly string[]).includes(id)) for (let i = 2; i < m.positions.length; i += 3) assert.ok(m.positions[i] > -0.05, name);
+    if (id !== 'window-box' && id !== 'cafe-hedge' && !(TUFTS as readonly string[]).includes(id)) for (let i = 2; i < m.positions.length; i += 3) assert.ok(m.positions[i] > -0.05, name);
   }
 });
 test('the extract: every leaf faces the side its light comes from, as only fronts are drawn; grass blades have both', () => {
