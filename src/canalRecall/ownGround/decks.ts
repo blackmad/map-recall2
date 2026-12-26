@@ -202,8 +202,10 @@ export function landedWidths(deck: DeckSurface, w: { left: Float64Array; right: 
   const one = (from: Float64Array, side: 1 | -1) => Float64Array.from(from, (v, i) => {
     if (!low[i]) return v;
     let last = 0;
-    for (let t = 0; t <= v + 1e-6 && t - last <= COVER_GAP_M; t += 0.25) if (covered(...across(i, side * t))) last = t;
-    return Math.min(v, Math.max(last, COVER_GAP_M));
+    // Past a gap only what is raised itself lies on the bridge: a strip between road and pavement is often not surveyed (52.350667, 5.019166).
+    for (let t = 0; t <= v + 1e-6; t += 0.25) { const q = across(i, side * t); if ((t - last <= COVER_GAP_M && covered(...q)) || raised?.(...q)) last = t; }
+    // One step on: the road's edge lies between this one and the next, and a deck short of it left a slit (52.419379, 4.88558).
+    return Math.min(v, Math.max(last + 0.25, COVER_GAP_M));
   });
   return { left: one(w.left, 1), right: one(w.right, -1) };
 }

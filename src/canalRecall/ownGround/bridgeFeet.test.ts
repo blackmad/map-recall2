@@ -126,9 +126,12 @@ test('on the way to a declared end no railing stands in the road and no slab sho
   const wide = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 6), narrow = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 4.2);
   assert.ok(wide(5, 4) && !wide(30, 4), 'in the landed stretch alone'); assert.ok(!narrow(5, 4), 'beside the road it stays'); assert.ok(!railInRoad(deck(), () => true)(5, 4));
   const w = { left: flat(4), right: flat(4) }, got = landedWidths(deck([10, 0]), w, (_x, y) => y < 2.1);
-  assert.equal(got.left[5], 2); assert.equal(got.right[5], 4); assert.equal(got.left[30], 4); assert.equal(landedWidths(deck(), w, () => false), w);
+  assert.equal(got.left[5], 2.25); assert.equal(got.right[5], 4); assert.equal(got.left[30], 4); assert.equal(landedWidths(deck(), w, () => false), w);
+  // A pavement on the bridge past an unsurveyed strip keeps the deck under it; a path on the ground there does not.
+  const strip = (_x: number, y: number) => Math.abs(y) < 1.6 || Math.abs(y) > 2.9;
+  assert.equal(landedWidths(deck([10, 0]), w, strip, strip).left[5], 4); assert.equal(landedWidths(deck([10, 0]), w, strip, () => false).left[5], 1.75);
   assert.equal(landedWidths(deck([10, 0]), w, () => false, () => false).left[5], 4, 'a bridge the survey has no road for keeps its width');
   // Further in as well where the survey has nothing raised across it; under a raised road the bridge keeps its width.
   const inner = landedWidths(deck(), w, (_x, y) => Math.abs(y) < 2.1, x => x > 20);
-  assert.equal(inner.left[10], 2); assert.equal(inner.right[10], 2); assert.equal(inner.left[30], 4);
+  assert.equal(inner.left[10], 2.25); assert.equal(inner.right[10], 2.25); assert.equal(inner.left[30], 4);
 });

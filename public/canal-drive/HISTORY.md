@@ -29,8 +29,10 @@
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
 - The slab and the deck top of a bridge over dry land are no wider than the survey's road at the stations where it has nothing raised (`landedWidths`): the
-  deck ran on at its full width, and bare strips of it lay beside the road. 483 m2 at 73 bridges, 277 m2 of it 50 cm up or more (52.310137, 4.97916).
-  A bridge the survey has no road for keeps its width (52.432935, 4.752006). Older than this branch. Not counted yet.
+  deck ran on at its full width, and bare strips of it lay beside the road. 335 m2 at 35 bridges, 197 m2 of it 50 cm up or more (52.310137, 4.97916).
+  A bridge the survey has no road for keeps its width (52.432935, 4.752006). Older than this branch. 5_-7 back within its limit, but
+  8_-3 went over: the trim stopped at an unsurveyed strip between road and pavement and took the deck from under the pavement (317 m2 at 43 bridges, 52.350667,
+  5.019166). It goes on to the last raised thing across now, and 25 cm past the road's edge instead of up to 25 cm short of it (52.419379, 4.88558). Not counted yet.
 - In front of a tunnel ramp's mouth the road lies on the measured ground (`cutMouths` in tunnels.ts) and the land there is drawn finer, on the same heights
   (`refineMesh`). In a ramp's strip the land counts as standing on the wall tops, and the 5 m land grid smeared that over the road before it: 754 m2 at
   143 of 362 mouths more than 10 cm too high, 16 m2 now (52.403358, 4.933092). On the mouth's own line as well, for the triangles are cut there afterwards
