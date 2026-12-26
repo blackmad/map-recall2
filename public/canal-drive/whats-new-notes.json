@@ -13,8 +13,16 @@
         {
           "src": "whats-new/2026-12-26-phone-lighter-before.jpg",
           "alt": "The Westerkerk and the canals from high behind the bike on a phone, with road markings",
-          "caption": "Westermarkt on a phone — Before"
-        },
+          "caption": "Westermarkt on a phone — Before",
+          "guard": {
+           "target": [
+            0.15,
+            0.45,
+            0.2,
+            0.1
+           ]
+          }
+         },
         {
           "src": "whats-new/2026-12-26-phone-lighter-after.jpg",
           "alt": "The same view with plain road surfaces and a few plainer buildings far away",

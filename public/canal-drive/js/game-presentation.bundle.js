@@ -50,9 +50,9 @@
 
   // src/canalRecall/urlParams.ts
   var parsedFrom = null;
-  var parsed = new URLSearchParams();
+  var parsed = null;
   function urlParams(search) {
-    if (search !== parsedFrom) {
+    if (parsed === null || search !== parsedFrom) {
       parsed = new URLSearchParams(search);
       parsedFrom = search;
     }
@@ -11125,6 +11125,7 @@
     }
     _rideCards;
     _rideHudKey;
+    _rideHudWords;
     _rideMeasureAt;
     /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
     _syncRideHud(view) {
@@ -11161,7 +11162,11 @@
       if (key !== this._rideHudKey) {
         this._rideHudKey = key;
         store.setRide(model);
-        this._rideMeasureAt = 0;
+        const words2 = JSON.stringify(model, (name, value) => name === "distance" ? String(value).length : name === "needleDeg" ? 0 : value);
+        if (words2 !== this._rideHudWords) {
+          this._rideHudWords = words2;
+          this._rideMeasureAt = 0;
+        }
       }
       const now = performance.now();
       if (now >= (this._rideMeasureAt ?? 0)) {
@@ -11173,7 +11178,7 @@
     _clearRideHud() {
       this._syncNotice(null);
       if (!this._rideHudKey) return;
-      this._rideHudKey = "";
+      this._rideHudKey = this._rideHudWords = "";
       this._rideCards = null;
       this._overlay?.store.setRide?.(null);
     }
