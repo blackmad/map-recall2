@@ -7,7 +7,7 @@
 - **Lopsided roofs:** the saddle lies over the box fitted round the whole plan, and on a wedge or a skewed plot the street wall cuts it beside its ridge. `roofs/frontSaddle.ts` starts the ridge over
   the middle of the front and fans the slopes out behind it. Inner city (46,500 roofs in 25 tiles): 1,080 lopsided street fronts, 611 after. About half of the rest is built after 1915, most others are corners.
 - **Squashed fronts:** the register counts the steps to the front door as house, so the front bent round a piece of 1.1 by 1.6 m and the windows were squeezed beside a blank strip. `frontSteps.ts` leaves
-  that piece out on houses built before 1870 (270 houses; 13 of 13 looked at are flat on their photo). Later pieces of this size are often real bays, and stay.
+  that piece out on houses built before 1870 (251 houses; 13 of 13 looked at are flat on their photo; a piece built against a neighbour stays). Later pieces of this size are often real bays, and stay.
 - **No gable by lot:** 3,413 houses nobody described drew a stepped, neck or bell gable by chance. Of 60 looked at beside their photo about 8 have a gable across the front. They wear a straight cornice now,
   with a hoist dormer on the 19th-century ones; about 5,000 more showed a bare brick point on the street and have the cornice too. A gable that is really there goes into `scripts/look/gables-seen.json`
   (`plain` is new: a plain pointed one).
