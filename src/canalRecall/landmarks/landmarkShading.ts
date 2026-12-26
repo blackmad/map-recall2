@@ -39,8 +39,10 @@ export const UNSUPPORTED_MATERIAL_EXTENSIONS = [
   'KHR_materials_pbrSpecularGlossiness',
 ] as const;
 
+import { TIME } from '../look/timeOfDay.js';
+
 /** Constant sky tint added to glass (emissive, linear): view-independent "reflection", never a hotspot. */
-export const GLASS_SKY_TINT = { r: 0.035, g: 0.05, b: 0.07 } as const;
+export const GLASS_SKY_TINT = { r: 0.035 * (TIME?.ambient ?? 1), g: 0.05 * (TIME?.ambient ?? 1), b: 0.07 * (TIME?.ambient ?? 1) } as const;
 
 /** Materials whose name marks them as glazing. */
 export const GLASS_NAME = /glass|glaz|window|vitr|ruit/i;
