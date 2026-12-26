@@ -54,7 +54,15 @@
         {
           "src": "whats-new/2026-12-26-minervahaven-danzigerkade-221-before.jpg",
           "alt": "Danzigerkade 221: a brick block over a glass ground floor",
-          "caption": "Danzigerkade 221 — Before"
+          "caption": "Danzigerkade 221 — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.76,
+              0.5
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-minervahaven-danzigerkade-221-after.jpg",
@@ -116,7 +124,15 @@
         {
           "src": "whats-new/2026-12-26-minervahaven-rigakade-28-before.jpg",
           "alt": "Rigakade 28: a grey shed with four closed shutters",
-          "caption": "Rigakade 28 — Before"
+          "caption": "Rigakade 28 — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.15,
+              0.72,
+              0.36
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-minervahaven-rigakade-28-after.jpg",
