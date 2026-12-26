@@ -64,7 +64,7 @@ test('off: chunks are byte-identical (default and asked off); on changes accent.
 });
 
 test('on: a gable slope runs 0 at its eaves to SLOPE_LEVELS at its ridge', () => {
-  const on = withFlags(true, undefined, () => buildFeatureChunk([house('bag:a', 0, 6)], 'photo', 'walls', streets));
+  const on = withFlags(true, undefined, () => buildFeatureChunk([house('bag:a', 0, 6, { monumentGable: 'neck' })], 'photo', 'walls', streets));
   const zs = { eaves: Infinity, ridge: -Infinity };
   for (let v = 0; v < on.vertexCount; v++) if (on.accents[v * 4 + 3] <= SLOPE_LEVELS) { zs.eaves = Math.min(zs.eaves, on.positions[v * 3 + 2]); zs.ridge = Math.max(zs.ridge, on.positions[v * 3 + 2]); }
   for (let v = 0; v < on.vertexCount; v++) {

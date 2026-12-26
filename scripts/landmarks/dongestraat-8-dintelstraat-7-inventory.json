@@ -1,0 +1,492 @@
+{
+ "schemaVersion": 1,
+ "id": "dongestraat-8-dintelstraat-7",
+ "pand": "0363100012120896",
+ "brief": "scripts/landmarks/dongestraat-8-dintelstraat-7-brief.md",
+ "signature": [
+  "white-window-band",
+  "curved-front",
+  "corner-towers",
+  "ribbed-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-83",
+   "bearing": 83,
+   "lengthM": 29.8,
+   "centre": [
+    4.8939105,
+    52.345395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01099",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "curved-front",
+     "kind": "other",
+     "where": "long street front that curves inward between two towers",
+     "approxSizeM": [
+      62,
+      11.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01103",
+     "how": "thirteen straight wall pieces on a circle fitted to the outline"
+    },
+    {
+     "id": "white-window-band",
+     "kind": "window-shape",
+     "where": "unbroken row of white windows under the eaves, all round the school",
+     "approxSizeM": [
+      62,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_09-44-59_01103",
+     "how": "band of openings with posts between them under a white gutter"
+    }
+   ]
+  },
+  {
+   "tag": "w02-266",
+   "bearing": 266,
+   "lengthM": 25.4,
+   "centre": [
+    4.893688,
+    52.345457
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-168",
+   "bearing": 168,
+   "lengthM": 22.5,
+   "centre": [
+    4.893135,
+    52.3449955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01077",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-185",
+   "bearing": 185,
+   "lengthM": 22.5,
+   "centre": [
+    4.8930205,
+    52.3457685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01206",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-5",
+   "bearing": 5,
+   "lengthM": 22.5,
+   "centre": [
+    4.8930345,
+    52.3458665
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-167",
+   "bearing": 167,
+   "lengthM": 22.4,
+   "centre": [
+    4.8936965,
+    52.3450745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01085",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-5",
+   "bearing": 5,
+   "lengthM": 22.4,
+   "centre": [
+    4.893609,
+    52.3458365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-185",
+   "bearing": 185,
+   "lengthM": 22,
+   "centre": [
+    4.8935915,
+    52.3457385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-348",
+   "bearing": 348,
+   "lengthM": 18.6,
+   "centre": [
+    4.893111,
+    52.3450935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01201",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w10-347",
+   "bearing": 347,
+   "lengthM": 18.5,
+   "centre": [
+    4.8936495,
+    52.345169
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-185",
+   "bearing": 185,
+   "lengthM": 16.8,
+   "centre": [
+    4.893306,
+    52.345736
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-167",
+   "bearing": 167,
+   "lengthM": 16.8,
+   "centre": [
+    4.893423,
+    52.345018
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01081",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w13-92",
+   "bearing": 92,
+   "lengthM": 15.9,
+   "centre": [
+    4.8938865,
+    52.3455995
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01104",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w14-275",
+   "bearing": 275,
+   "lengthM": 13.8,
+   "centre": [
+    4.8937445,
+    52.345668
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-258",
+   "bearing": 258,
+   "lengthM": 13.8,
+   "centre": [
+    4.8937925,
+    52.3452525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-257",
+   "bearing": 257,
+   "lengthM": 11,
+   "centre": [
+    4.892956,
+    52.345021
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01193",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "ribbed-gables",
+     "kind": "other",
+     "where": "gable end with five upright brick ribs on a stone corbel, rising above the roof",
+     "approxSizeM": [
+      1.8,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002477_pano_0002_001642",
+     "how": "ribs, toothed stone block and stone caps standing out from the gable"
+    }
+   ]
+  },
+  {
+   "tag": "w17-275",
+   "bearing": 275,
+   "lengthM": 10.9,
+   "centre": [
+    4.892863,
+    52.345826
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01212",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w18-185",
+   "bearing": 185,
+   "lengthM": 8.2,
+   "centre": [
+    4.893949,
+    52.345668
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-5",
+   "bearing": 5,
+   "lengthM": 8.2,
+   "centre": [
+    4.893955,
+    52.345713
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01110",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w20-168",
+   "bearing": 168,
+   "lengthM": 8.2,
+   "centre": [
+    4.8940115,
+    52.345226
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01091",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-towers",
+     "kind": "tower",
+     "where": "square brick tower with a tiled hipped roof and pairs of small windows, a chimney against it",
+     "approxSizeM": [
+      6,
+      23.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002477_pano_0002_001803",
+     "how": "tower shaft with cut windows, hipped roof and chimney"
+    }
+   ]
+  },
+  {
+   "tag": "w21-347",
+   "bearing": 347,
+   "lengthM": 8.1,
+   "centre": [
+    4.893995,
+    52.3452705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w22-5",
+   "bearing": 5,
+   "lengthM": 8.1,
+   "centre": [
+    4.893327,
+    52.345889
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w23-348",
+   "bearing": 348,
+   "lengthM": 6.6,
+   "centre": [
+    4.893462,
+    52.3451645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w24-348",
+   "bearing": 348,
+   "lengthM": 6.5,
+   "centre": [
+    4.8932835,
+    52.3451395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w25-95",
+   "bearing": 95,
+   "lengthM": 6.5,
+   "centre": [
+    4.893899,
+    52.345745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01107",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w26-347",
+   "bearing": 347,
+   "lengthM": 5.9,
+   "centre": [
+    4.8933805,
+    52.345131
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w27-77",
+   "bearing": 77,
+   "lengthM": 5.1,
+   "centre": [
+    4.8940615,
+    52.3452565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-05_05-59-45_05381",
+   "capturedAt": "2024-09-05",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w28-95",
+   "bearing": 95,
+   "lengthM": 5,
+   "centre": [
+    4.894012,
+    52.3456875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01105",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w29-275",
+   "bearing": 275,
+   "lengthM": 4.9,
+   "centre": [
+    4.893202,
+    52.34588
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w30-95",
+   "bearing": 95,
+   "lengthM": 4.9,
+   "centre": [
+    4.893448,
+    52.345867
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

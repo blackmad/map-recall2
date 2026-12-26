@@ -1,5 +1,5 @@
 {
-  "toolchain": "1a7052bba22f792ab7973854afedc48c344f89abb0e9f0afdc4a17f261f07c97",
+  "toolchain": "f3b6960ac4b4b80529b67aa4a6bf51953b0cdb48790c66e30a3ac9589dc0a491",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -675,7 +675,6 @@
     "karlskrona-hof": "b3e4ca8856d15ec363c3d84b132889f4bc885e24085a0d4c23ed0ba2f2628304",
     "kattenburgergracht-11-17": "9cb28032b3c1ca661e287e42a86337271025d65d1d4dfcc13fbcc8e713105bcd",
     "kattenburgergracht-3-9": "4ab9f9d1404cd823512a7b85c7c1d0135b9fce980dac9a20dd57b853e4b03b80",
-    "kattenburgerstraat-kubus": "0cd634f20ec5522e493c48a65db3f0c9bc5eb398b9daf7e00efffeb4ad22b630",
     "kattenkabinet": "ae3c6110ef247ccfe46c7305a69bce80b6b4a8317dce8c65b89c95a0595f0c0a",
     "keith-haring-mural": "ad15e0000f4ddd81d3c98bb893976a8c3a82118843871a278946712c1bbba5c1",
     "keizersgracht-160-172": "050f63dbaf317ec8819cb3a5030784a613645ca484e6ce5cd1c0a6fd8d4e1403",
@@ -1246,7 +1245,6 @@
     "raadhuisstraat-38-50": "6ac15eefa86aaf46dc4574b0332d6a31a3c0e2d65639cbd62ba5d0756157f2ef",
     "raadhuisstraat-52": "d58ba0221e5fd1c708b1b8c455bca599f67989efbbfc20db602d2b1f4ca5ece7",
     "raadhuisstraat-galerij": "29197ff5930a553e55f8c71684e979c324569a342b124204e6d3c40383cf76ca",
-    "raamgracht-4-6": "51a3b5431c36afa3e1728440d79052723087e329fd629f0f07b42a4b1bdcda6e",
     "radion": "426a0e696765a9b9e73f82feac0ec80c0687c3e0e3ba1b34308034991941e97c",
     "rai-amsterdam": "c1b8871647b34640ba62471c3ab7be6f5333f673c55d10850880bbc8d82c7dda",
     "ransdorp-church": "42164c42beb0897b62915ba9fe572b2c8365b7fcbaec4047cec07f31b191496a",
@@ -1327,8 +1325,6 @@
     "sarphati-villa-straat": "e56a256c6d496da5d769506bf4bd48602fbca99d23a22a3f40f97373667fcedb",
     "sarphatimonument": "6d376600796ed0ed29039196b57dcf1661c443b0a4f1c1e1c29d2688b23975a3",
     "sarphatistraat-141": "658bca8388202d01f4f293313367afbbb4143cc880bf0391471657c1f52102aa",
-    "sarphatistraat-370": "e32d9341b170f4b52cddc894d77b3e25ba0d771e3b8d15d5014aafdc1206ea4e",
-    "sarphatistraat-410": "1ffb6669f7b4e58d62a5892de41ea88b22ad2af999bbe3ad5c388270ab6b1011",
     "sarphatistraat-47": "482b76d5226a81df2fff4611ed9fd6d64bdada66ce3bbba7abe514b7bce1dba2",
     "scheepvaarthuis": "821a65115b2e9cd3502c484c6198fbdbcebbc6b0b26f94bcbdb58096003ad413",
     "scheepvaartmuseum": "bf3e83e7d659fc35e6a1c9c114b23aecaf05ea308f0e1693481efb01b88da12d",
@@ -1440,7 +1436,6 @@
     "staalk-orteliusstraat-west-noord": "ed4d89a02fc85e4e1e5e418f6c38edc3b5a64df175f5c1d7cbcb721cb20f6679",
     "staalk-orteliusstraat-west-zuid": "df7a1ea9a9de12f1afcc70f1503372fee55734a6fc8af73ac7b2942710fe6b38",
     "stadhouderskade-105-114": "d7826ca5ea0b96722bcca57ee5b6ef51596a0e9398f116663069c10640e11c29",
-    "stadhouderskade-7": "957a2a00802658cecfacfd9849f7870e8865438730ee09a6caf0103b9e471eca",
     "stadhuis": "395411c14608947cda995cd9e4f814c4f58e75dc6d88cf006e0ab4d78e2129c2",
     "stadsbank-van-lening": "061794a4bf1d88fc5ba672b520bcf2b95fd7202f79be6f012c9a7fdb2d78b66c",
     "stadsloket-nieuw-west": "84b8fcc8b221c651dffff6c37c9feab8b2af008c8a0853d9f0e159ce18ae3bb1",
@@ -1601,7 +1596,6 @@
     "weteringkerk": "2ee540bf67bd4e8dd4b366ac7b3d4f2f010d68dfc3a1db551cc9a11f3c23f6c3",
     "weteringschans-113": "59451dcfe684eaf2ea7d6494213231139ea33f86ad6f98b51fdca799cacccc4f",
     "weteringschans-165": "8077bedbaa007e604f52e67edb36bf9c72529582b2f5a71412a083110bb86096",
-    "weteringschans-24": "83ebd351c1f4dcf2c3fc36d8e693ab0ba55f466f775f1fa563a75fcbb338aa9c",
     "weteringschans-boogbalkons-noord": "e23d6aed9f323e287aef5e6f20914ab91268a1a81731539ae39e8ec127aed87b",
     "weteringschans-boogbalkons-zuid": "fedcad83c4b63c726155de380120486f682c81933575e743e4060d3962174cbb",
     "weteringschans-corner-office": "4965c977fa8959b6cbff84017b654a69c35f632f9d3c29cfb999e2d67d4e0026",
@@ -1690,6 +1684,15 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "kattenburgerstraat-kubus": "0cd634f20ec5522e493c48a65db3f0c9bc5eb398b9daf7e00efffeb4ad22b630",
+    "raamgracht-4-6": "51a3b5431c36afa3e1728440d79052723087e329fd629f0f07b42a4b1bdcda6e",
+    "sarphatistraat-370": "e32d9341b170f4b52cddc894d77b3e25ba0d771e3b8d15d5014aafdc1206ea4e",
+    "sarphatistraat-410": "1ffb6669f7b4e58d62a5892de41ea88b22ad2af999bbe3ad5c388270ab6b1011",
+    "stadhouderskade-7": "957a2a00802658cecfacfd9849f7870e8865438730ee09a6caf0103b9e471eca",
+    "weteringschans-24": "83ebd351c1f4dcf2c3fc36d8e693ab0ba55f466f775f1fa563a75fcbb338aa9c",
+    "dongestraat-8-dintelstraat-7": "2da22abf0b64641e58b6131ae0cd95d6762fb1e87e51f1ae938223302dba974b",
+    "floraweg-170": "364cf77da9d4a355c66772554341eadcd6026b6ed6abf9b5e4e8adbdc64334d2",
+    "nieuwe-uilenburgerstraat-96": "b7ba32ff0fa58f73371633379dec2bf7780393e33b9e6c20dca7fe70039034a7"
   }
 }

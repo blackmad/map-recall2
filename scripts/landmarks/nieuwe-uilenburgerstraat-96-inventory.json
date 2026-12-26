@@ -1,0 +1,198 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-uilenburgerstraat-96",
+ "pand": "0363100012165625",
+ "brief": "scripts/landmarks/nieuwe-uilenburgerstraat-96-brief.md",
+ "signature": [
+  "round-corner",
+  "window-rows",
+  "bent-steel-tube",
+  "pointed-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-56",
+   "bearing": 56,
+   "lengthM": 47.2,
+   "centre": [
+    4.904159,
+    52.370499
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000221_pano_0000_001764",
+   "capturedAt": "2017-03-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-corner",
+     "kind": "window-shape",
+     "where": "rounded corner on the canal with a tall white window and small windows stepping up beside it",
+     "approxSizeM": [
+      5.5,
+      13.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track14_Sphere_00089",
+     "how": "wall in short straight pieces round the bend, tall window on its own bay, stepped rows cut in"
+    },
+    {
+     "id": "pointed-door",
+     "kind": "other",
+     "where": "deep pointed brick arch with blue double doors",
+     "approxSizeM": [
+      2,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002927_pano_0007_000004",
+     "how": "pointed opening cut in the wall, brick ring, set-back doors"
+    }
+   ]
+  },
+  {
+   "tag": "w02-237",
+   "bearing": 237,
+   "lengthM": 24.6,
+   "centre": [
+    4.904042,
+    52.3704705
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002927_pano_0007_000013",
+   "capturedAt": "2023-01-11",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-326",
+   "bearing": 326,
+   "lengthM": 21.2,
+   "centre": [
+    4.9037885,
+    52.370623
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track14_Sphere_00093",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "window-rows",
+     "kind": "window-shape",
+     "where": "three long rows of small white windows in a nearly blank wall on the canal",
+     "approxSizeM": [
+      12.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track14_Sphere_00094",
+     "how": "thirty separate openings with sills and frames"
+    }
+   ]
+  },
+  {
+   "tag": "w04-145",
+   "bearing": 145,
+   "lengthM": 15.3,
+   "centre": [
+    4.904264,
+    52.370284
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03810",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "bent-steel-tube",
+     "kind": "other",
+     "where": "bent steel tube that loops over the entrance canopy, with a short dark blue piece beside it",
+     "approxSizeM": [
+      2.8,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track14_Sphere_00147",
+     "how": "two bent tubes standing free of the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-146",
+   "bearing": 146,
+   "lengthM": 14.8,
+   "centre": [
+    4.9038535,
+    52.3705255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-236",
+   "bearing": 236,
+   "lengthM": 12.1,
+   "centre": [
+    4.9040255,
+    52.370251
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-326",
+   "bearing": 326,
+   "lengthM": 8.1,
+   "centre": [
+    4.9040245,
+    52.3703165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-146",
+   "bearing": 146,
+   "lengthM": 7.8,
+   "centre": [
+    4.904123,
+    52.370226
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03807",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w09-328",
+   "bearing": 328,
+   "lengthM": 5,
+   "centre": [
+    4.90411,
+    52.370366
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
