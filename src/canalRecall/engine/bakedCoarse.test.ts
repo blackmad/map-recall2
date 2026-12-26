@@ -1,7 +1,6 @@
 // The baked coarse tier (lane R4-A, #243): the flag, the plan (nearest first, budget, hysteresis), the per-building
 // ranges from SHEL bids, the ground lift, and the layer's coverage, install, failure fallback and dissolve.
 // Run: node --import tsx --test src/canalRecall/engine/bakedCoarse.test.ts
-import { InterleavedBuffer, InterleavedBufferAttribute } from 'three';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BAKED_FADE_MS, BAKED_RELEASE_M, BakedCoarse, bakedBytesEnabled, bakedReleaseM, releasedCells, bakedCellOrigin, bakedCoarseBudget, bakedCoarseEnabled, cellDistanceM, liftRanges, planBakedCells, rangeMap, type BakedCellData, type BakedCoarseHost, type BakedEntry } from './bakedCoarse.js';
@@ -130,7 +129,7 @@ test('liftRanges: known bases move their range by the change, unknown ones wait,
 class Attr { needsUpdate = false; uploaded: any = null; constructor(public array: any, public itemSize: number) {} onUpload(f: any) { this.uploaded = f; } }
 class Geometry { attrs = new Map<string, Attr>(); index: Attr | null = null; disposed = false; boundingSphere = { radius: 1 }; setAttribute(n: string, a: Attr) { this.attrs.set(n, a); } getAttribute(n: string) { return this.attrs.get(n)!; } setIndex(a: Attr) { this.index = a; } computeBoundingSphere() {} dispose() { this.disposed = true; } }
 class Mesh { name = ''; visible = true; parent: any = null; castShadow = true; frustumCulled = false; userData: any = {}; position = { x: 0, y: 0, z: 0, set(x: number, y: number, z: number) { this.x = x; this.y = y; this.z = z; } }; constructor(public geometry: Geometry, public material: any) {} }
-const THREE = { BufferGeometry: Geometry, BufferAttribute: Attr, InterleavedBuffer, InterleavedBufferAttribute, Mesh };
+const THREE = { BufferGeometry: Geometry, BufferAttribute: Attr, Mesh };
 const settle = () => new Promise(r => setTimeout(r, 0));
 
 function harness(cellsWithShell: string[]) {
@@ -222,7 +221,7 @@ test('compact layout (lane R4-I #253): accents RGB, everything else byte-identic
     assert.deepEqual(asked, [compact]);
     const mesh = h.added[0];
     assert.equal(mesh.geometry.getAttribute('accent').itemSize, compact ? 3 : 4);
-    assert.equal(baked.residentDetail()[0].accent, mesh.geometry.getAttribute('hidden').array.length * (compact ? 3 : 4));
+    assert.equal(baked.residentDetail()[0].accent, mesh.geometry.getAttribute('accent').array.length);
   }
 });
 

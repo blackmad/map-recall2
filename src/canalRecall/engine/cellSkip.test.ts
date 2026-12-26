@@ -2,7 +2,6 @@
 // index runs, the permutation (drawn runs first in their original order, nothing lost, the upload covers every change),
 // the BakedCoarse wiring (synced just before the draw from the `hidden` bytes, `?cellSkip=0` as before) and the cost.
 // Run: node --import tsx --test src/canalRecall/engine/cellSkip.test.ts
-import { InterleavedBuffer, InterleavedBufferAttribute } from 'three';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -151,7 +150,7 @@ class Geometry {
   setDrawRange(start: number, count: number) { this.drawRange = { start, count }; } computeBoundingSphere() {} dispose() {}
 }
 class Mesh { name = ''; visible = true; parent: any = null; castShadow = true; frustumCulled = false; userData: any = {}; onBeforeRender: any = () => {}; position = { set() {} }; scale = { setScalar() {} }; constructor(public geometry: Geometry, public material: any) {} }
-const THREE = { BufferGeometry: Geometry, BufferAttribute: Attr, InterleavedBuffer, InterleavedBufferAttribute, Mesh };
+const THREE = { BufferGeometry: Geometry, BufferAttribute: Attr, Mesh };
 const settle = () => new Promise(r => setTimeout(r, 0));
 
 async function installOne(cellSkip: boolean) {

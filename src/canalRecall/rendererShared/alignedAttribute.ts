@@ -7,6 +7,14 @@
 //
 // The attribute keeps its itemSize (three reads it: a `color` of four components would switch vertex alpha on), so the
 // padding is the stride of an interleaved buffer that holds this one attribute.
+//
+// Only on Apple devices, where every browser draws through Metal: elsewhere the packed buffer is used as it is, and
+// padding it would only add bytes (+42 MB on a desktop at the Westerkerk). `?alignVertices=0|1` overrides it.
+
+const flag = /[?&]alignVertices=([01])/.exec((globalThis as { location?: { search?: string } }).location?.search ?? '')?.[1];
+/** Whether this browser draws through Metal, by its user agent (an iPad says Macintosh). */
+export const drawsThroughMetal = (userAgent: string): boolean => /Macintosh|iPhone|iPad|iPod/.test(userAgent);
+const METAL = flag ? flag === '1' : drawsThroughMetal((globalThis as { navigator?: { userAgent?: string } }).navigator?.userAgent ?? '');
 
 /** The components a vertex takes so that its step is a multiple of 4 bytes. */
 export function alignedStride(itemSize: number, bytesPerElement: number): number {
@@ -28,8 +36,8 @@ export function alignVertices<T extends { length: number; BYTES_PER_ELEMENT: num
  * A static attribute over `array`, padded where Metal needs it. `released` drops the CPU array once it is uploaded.
  * Not for an attribute that is written again through `.array`: a padded one is an InterleavedBufferAttribute.
  */
-export function alignedAttribute(THREE: any, array: any, itemSize: number, normalized = false, released = false): any {
-  const { array: padded, stride } = alignVertices(array, itemSize);
+export function alignedAttribute(THREE: any, array: any, itemSize: number, normalized = false, released = false, metal = METAL): any {
+  const { array: padded, stride } = metal ? alignVertices(array, itemSize) : { array, stride: itemSize };
   if (stride === itemSize) {
     const attribute = new THREE.BufferAttribute(array, itemSize, normalized);
     if (released) attribute.onUpload(dropArray);

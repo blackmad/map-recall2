@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Vertex data on 4-byte steps, so Safari keeps no second copy (2026-12-26)
+
+- **Why:** in the iPhone simulator the graphics process held 499 MB where a Chromium counts 270. Thousands of small buffers, and more Metal buffers than WebGL ones.
+- **Cause**, read in Safari's own source (ANGLE, `VertexArrayMtl.mm`): Metal takes a vertex attribute only at a step of a multiple of 4 bytes. Normals of 3 bytes, colours of 6 and single bytes such as `layer` get a padded copy, made by a compute pass at the first draw and kept beside the original. Counted over a phone-sized ride: 72 MB of copies.
+- **Now** `rendererShared/alignedAttribute.ts` pads the ground's normals and colours, the far shells and the house layers before the upload, on Apple devices only (`?alignVertices=0|1`). The all-zero `swapSlot` bytes of the house shells are made only when a swap first marks a building there.
+- **Measured:** copies 72 to 36 MB, plain buffers 228 to 246 MB. Two phone pictures at the Raadhuisstraat are the same to the pixel.
+- **Left:** `hidden` (one byte a vertex, 17 MB of copies; padding it would cost the page more than it saves), landmark models, and 11 MB of index copies because of `flat` shader values (Metal takes the first vertex of a triangle, WebGL the last; `WEBGL_provoking_vertex` would end those, but the contact shade counts on the last vertex).
+
 ## The city overview's lines take 16 bytes a vertex, not 28 (2026-12-26)
 
 - **Why:** graphics memory. In the iPhone simulator the page's own memory peaked 270 MB lower with the cuts below (1,467 to 1,199 MB, three rides each), but the graphics part stayed at about 500 MB.
