@@ -22216,5 +22216,259 @@
    "triangles": 260,
    "cap": 320
   }
+ },
+ "vba-2-12": {
+  "sourceHash": "05a6863af3d8b8c8",
+  "buildVersion": 3,
+  "bytes": 125180,
+  "triangles": 7109,
+  "far": true,
+  "lod2": {
+   "sourceHash": "05a6863af3d8b8c8",
+   "buildVersion": 6,
+   "bytes": 13752,
+   "triangles": 354,
+   "cap": 320
+  }
+ },
+ "vba-90": {
+  "lod2": {
+   "sourceHash": "b29aea7023365717",
+   "buildVersion": 6,
+   "bytes": 7964,
+   "triangles": 169,
+   "cap": 320
+  }
+ },
+ "vba-120-134": {
+  "sourceHash": "451f730742b3f99b",
+  "buildVersion": 3,
+  "bytes": 158532,
+  "triangles": 8811,
+  "far": true,
+  "lod2": {
+   "sourceHash": "451f730742b3f99b",
+   "buildVersion": 6,
+   "bytes": 17132,
+   "triangles": 475,
+   "cap": 320
+  }
+ },
+ "vba-164-172": {
+  "sourceHash": "4956edab5c4dfbd9",
+  "buildVersion": 2,
+  "bytes": 114624,
+  "triangles": 5476,
+  "lod2": {
+   "sourceHash": "4956edab5c4dfbd9",
+   "buildVersion": 6,
+   "bytes": 12364,
+   "triangles": 307,
+   "cap": 320
+  }
+ },
+ "vba-15": {
+  "lod2": {
+   "sourceHash": "8e9246ce3649fe77",
+   "buildVersion": 6,
+   "bytes": 10912,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "vba-49-59": {
+  "sourceHash": "736bf9f44c56be4d",
+  "buildVersion": 3,
+  "bytes": 150516,
+  "triangles": 8502,
+  "far": true,
+  "lod2": {
+   "sourceHash": "736bf9f44c56be4d",
+   "buildVersion": 6,
+   "bytes": 15728,
+   "triangles": 350,
+   "cap": 320
+  }
+ },
+ "vba-81-95": {
+  "sourceHash": "bb84a545cb6529d1",
+  "buildVersion": 2,
+  "bytes": 108176,
+  "triangles": 5247,
+  "lod2": {
+   "sourceHash": "bb84a545cb6529d1",
+   "buildVersion": 6,
+   "bytes": 16772,
+   "triangles": 441,
+   "cap": 320
+  }
+ },
+ "vba-102-110": {
+  "sourceHash": "d5638db63fdb09d3",
+  "buildVersion": 2,
+  "bytes": 98820,
+  "triangles": 4948,
+  "lod2": {
+   "sourceHash": "d5638db63fdb09d3",
+   "buildVersion": 6,
+   "bytes": 11860,
+   "triangles": 314,
+   "cap": 320
+  }
+ },
+ "vba-97-103": {
+  "sourceHash": "bf544349c632b247",
+  "buildVersion": 2,
+  "bytes": 113012,
+  "triangles": 5523,
+  "lod2": {
+   "sourceHash": "bf544349c632b247",
+   "buildVersion": 6,
+   "bytes": 13052,
+   "triangles": 379,
+   "cap": 320
+  }
+ },
+ "vba-148-162": {
+  "sourceHash": "5147f675c1193075",
+  "buildVersion": 3,
+  "bytes": 174924,
+  "triangles": 9950,
+  "far": true,
+  "lod2": {
+   "sourceHash": "5147f675c1193075",
+   "buildVersion": 6,
+   "bytes": 15976,
+   "triangles": 460,
+   "cap": 320
+  }
+ },
+ "vba-35-47": {
+  "sourceHash": "3397503f47ceb1db",
+  "buildVersion": 2,
+  "bytes": 81396,
+  "triangles": 3683,
+  "lod2": {
+   "sourceHash": "3397503f47ceb1db",
+   "buildVersion": 6,
+   "bytes": 13240,
+   "triangles": 310,
+   "cap": 320
+  }
+ },
+ "vba-20": {
+  "sourceHash": "779841e2d68fc68a",
+  "buildVersion": 2,
+  "bytes": 64780,
+  "triangles": 2921,
+  "lod2": {
+   "sourceHash": "779841e2d68fc68a",
+   "buildVersion": 6,
+   "bytes": 11876,
+   "triangles": 310,
+   "cap": 320
+  }
+ },
+ "vba-52-54": {
+  "sourceHash": "37d953057ab042b0",
+  "buildVersion": 2,
+  "bytes": 58536,
+  "triangles": 2538,
+  "lod2": {
+   "sourceHash": "37d953057ab042b0",
+   "buildVersion": 6,
+   "bytes": 10044,
+   "triangles": 302,
+   "cap": 320
+  }
+ },
+ "vba-112-118": {
+  "sourceHash": "1b0b4d53ac0d8db7",
+  "buildVersion": 2,
+  "bytes": 76824,
+  "triangles": 3554,
+  "lod2": {
+   "sourceHash": "1b0b4d53ac0d8db7",
+   "buildVersion": 6,
+   "bytes": 12584,
+   "triangles": 305,
+   "cap": 320
+  }
+ },
+ "vba-136-146": {
+  "sourceHash": "f7bbec7048b7bd7f",
+  "buildVersion": 3,
+  "bytes": 175116,
+  "triangles": 10105,
+  "far": true,
+  "lod2": {
+   "sourceHash": "f7bbec7048b7bd7f",
+   "buildVersion": 6,
+   "bytes": 13196,
+   "triangles": 361,
+   "cap": 320
+  }
+ },
+ "vba-1": {
+  "sourceHash": "6833f73c2bf29960",
+  "buildVersion": 2,
+  "bytes": 52588,
+  "triangles": 2125,
+  "lod2": {
+   "sourceHash": "6833f73c2bf29960",
+   "buildVersion": 6,
+   "bytes": 10956,
+   "triangles": 318,
+   "cap": 320
+  }
+ },
+ "vba-3-13": {
+  "sourceHash": "2acbce0c672016a7",
+  "buildVersion": 2,
+  "bytes": 71996,
+  "triangles": 3360,
+  "lod2": {
+   "sourceHash": "2acbce0c672016a7",
+   "buildVersion": 6,
+   "bytes": 12448,
+   "triangles": 316,
+   "cap": 320
+  }
+ },
+ "vba-19": {
+  "lod2": {
+   "sourceHash": "90a5155ba26ee3c2",
+   "buildVersion": 6,
+   "bytes": 10972,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "vba-61-67": {
+  "sourceHash": "8efd1134d59741a0",
+  "buildVersion": 2,
+  "bytes": 114968,
+  "triangles": 5758,
+  "lod2": {
+   "sourceHash": "8efd1134d59741a0",
+   "buildVersion": 6,
+   "bytes": 12240,
+   "triangles": 277,
+   "cap": 320
+  }
+ },
+ "vba-69-79": {
+  "sourceHash": "bdb1b9cd10963ee9",
+  "buildVersion": 3,
+  "bytes": 128364,
+  "triangles": 7047,
+  "far": true,
+  "lod2": {
+   "sourceHash": "bdb1b9cd10963ee9",
+   "buildVersion": 6,
+   "bytes": 11896,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }

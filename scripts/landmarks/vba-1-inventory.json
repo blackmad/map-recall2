@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "vba-1",
+ "pand": "0363100012122426",
+ "brief": "scripts/landmarks/baerle-builder.ts",
+ "signature": [
+  "roof-overhang",
+  "iron-balconies",
+  "square-windows",
+  "low-wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 344,
+   "lengthM": 26.6,
+   "centre": [
+    4.8775025,
+    52.3601305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-59-09_01160",
+   "capturedAt": "2025-07-30T10:29:38Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "roof-overhang",
+     "kind": "other",
+     "where": "wide roof overhang",
+     "approxSizeM": [
+      13.7,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_01160",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_01160",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "square-windows",
+     "kind": "other",
+     "where": "rows of wide square windows",
+     "approxSizeM": [
+      1.5,
+      1.7
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_01160",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "low-wing",
+     "kind": "other",
+     "where": "low shop wing beside the block",
+     "approxSizeM": [
+      12.8,
+      4.5
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_01160",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_01160",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

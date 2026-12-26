@@ -13,6 +13,8 @@ export const NOT_SHOPS: Readonly<Record<string, string>> = {
   'NL.IMBAG.Pand.0363100012169866': 'f823b322: Pylades, a student club at the Leidsegracht (panorama 2024): dark brick with tall sash windows, no shopfront, no sign',
   'NL.IMBAG.Pand.0363100012132809': 'Hagedoornplein 2, the hotel BUNK in the former Stephanuskerk: the register gives the whole building as lodging, 2,740 m2; the front is a church front, the restaurant is inside',
   'NL.IMBAG.Pand.0363100012088135': 'James Wattstraat 56-58, the Chasse Hotel in the former Christus Koningkerk: the register gives lodging and a meeting hall; the front is a church front with its doors, no shop window',
+  'NL.IMBAG.Pand.0363100012152421': 'Van Baerlestraat 77, listed as Terra Incognita: a dwelling house with two sash windows over a half-sunk basement and a pair of front doors (panorama 2025-07-30), no shopfront, no sign',
+  'NL.IMBAG.Pand.0363100012236106': 'Van Baerlestraat 144-146, notary office Ploeg: a town house with raised windows and front doors (panorama 2025-07-30), no shopfront, no sign',
 };
 export const isHomeStay = (tags: Readonly<Record<string, string>> | undefined): boolean => !!tags && HOMES.test(tags.tourism ?? '') && !tags.shop && !tags.amenity;
 

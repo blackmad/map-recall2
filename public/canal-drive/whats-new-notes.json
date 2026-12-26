@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Van Baerlestraat, house by house",
+      "text": "82 houses on the Van Baerlestraat now have their own fronts, read from street photos: plastered shop houses by the Vondelpark, stepped and shouldered gables, wooden gables with hoisting beams, and the brick corners with rounded balconies at the Roelof Hartplein. Before, long stretches wore one made-up front. The shops are open, as before.",
+      "where": [
+        4.88002,
+        52.35615
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-baerle-crossing-before.jpg",
+          "alt": "Two corner blocks of the same brown brick with rows of equal windows",
+          "caption": "Van Baerlestraat, at the crossing by no. 52 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-crossing-after.jpg",
+          "alt": "A row of stepped and shouldered gables on the left and a red corner house with white bands and gables on the right",
+          "caption": "Van Baerlestraat, at the crossing by no. 52 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-north-before.jpg",
+          "alt": "Long rows of brown and black fronts with the same windows",
+          "caption": "Van Baerlestraat, from the Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-north-after.jpg",
+          "alt": "Red fronts with white corner blocks, a dark plastered row, white balconies and tall dark shop fronts",
+          "caption": "Van Baerlestraat, from the Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The Eerste Constantijn Huygensstraat, house by house",
       "text": "51 houses on the Eerste Constantijn Huygensstraat now have their own fronts, read from street photos: the black brick corner with its white bands, red gables with hoisting beams, white balconies and bay windows. Before, the street wore a few made-up fronts. The shops are open, as before.",
       "where": [

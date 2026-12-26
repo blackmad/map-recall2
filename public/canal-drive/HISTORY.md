@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The Van Baerlestraat, house by house (2026-12-26)
+
+- **What:** 82 houses that still wore generated fronts are twenty hand-made rows (`baerle-builder.ts`), read from street photos of 2019 to 2025, with live shops: David approved live shop
+  fronts on all five streets of this round on a card that day. Brick, gables and shops were checked against the street photo in game pictures.
+- **Left alone:** nos. 14-18, 22-50, 56-88, 92-98, 17, 21-27 and 33 already have models.
+- **Not shops:** no. 77 is a home and nos. 144-146 a notary's office; both had a made-up shop front and are in `notShops.ts` now.
+- **Shared pieces:** `rear` (a back wall that shows from a side street), `lit` (a row of real lights over a shop front) and `decks` (balconies round a corner) in `baerle-builder.ts`.
+- **Kit traps:** windows in the ground storey above a shop are hidden by the shop's paint, so use `lit`; a painted ground storey with a side door on a narrow corner front flickers, so leave that door in brick;
+  a pand with fronts on two streets needs both, or its side stays a blank wall (`npm run check:blank-walls`).
+
 ## The Eerste Constantijn Huygensstraat, house by house (2026-12-26)
 
 - **What:** 51 houses that still wore generated fronts are eleven hand-made rows (`constantijn-builder.ts`), read from street photos of 2025, with live shops: David approved
