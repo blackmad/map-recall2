@@ -65,7 +65,7 @@ export function buildOurLordAttic(_w:number,_d:number,b:BuildingTools){
  // black reveals/sills, broad terracotta lintels and reused black wall ties.
  const mr=polygons[1][0][0],mp=mr[5],mq=mr[8],mv=mq.clone().sub(mp),ml=mv.length();mv.normalize();const mn=new T.Vector2(-mv.y,mv.x),ma=Math.atan2(mn.x,mn.y),mc=mp.clone().lerp(mq,.5).addScaledVector(mn,.018),mf=(u:number,d=0)=>offset(mc,ma,d,u);
  // Surveyed side eave is13m; the straight front parapet rises above the hipped roof.
- const frontWall=mf(0,-.065);b.box(frontWall.x,12.95,frontWall.y,ml,.85,.14,'greyBrick',ma);
+ const frontWall=mf(0,-.065);b.box(frontWall.x,12.95,frontWall.y,ml,.85,.18,'greyBrick',ma);
  for(const [y,h,lintel] of [[4.1,2.8,.46],[7.65,2.50,.34],[11.00,2.05,.22]])for(const u of [-2.2,0,2.2]){const c=mf(u);pane(c,y,1.50,h,ma,true);const top=mf(u,.014);b.box(top.x,y+h+.13,top.y,1.68,lintel,.085,'red',ma);}
  // Original ornamental iron anchors survive between and beside the new openings.
  for(const y of [7.3,10.62,13.48])for(const u of [-ml/2+.26,-1.1,1.1,ml/2-.26]){const c=mf(u,.10);b.box(c.x,y-.13,c.y,.07,.30,.075,'dark',ma);for(const dy of [-.10,.02,.12]){const q=mf(u,.125);b.add(new T.SphereGeometry(.075,6,4),'dark',q.x,y+dy,q.y);}const q=mf(u,.14);b.add(new T.TorusGeometry(.09,.028,4,8),'dark',q.x,y-.03,q.y,ma);}
