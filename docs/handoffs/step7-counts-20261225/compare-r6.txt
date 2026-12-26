@@ -1,0 +1,29 @@
+ef5b7290c fails 47 (799: 30, 513dd1527: 50)
+NEW vs 799:
+FAIL -1_-4 deckless: 686, ceiling 683
+FAIL -1_-4 gap: 14, ceiling 5
+FAIL -1_5 mismatch: 370, ceiling 365
+FAIL -1_5 shard: 78, ceiling 71
+FAIL -4_-4 shard: 190, ceiling 179
+FAIL -4_3 mismatch: 2920, ceiling 2912
+FAIL -5_-4 deckless: 861, ceiling 857
+FAIL -9_-3 shard: 102, ceiling 93
+FAIL 1_-5 gap: 27, ceiling 19
+FAIL 1_2 gap: 21, ceiling 17
+FAIL 1_3 shard: 57, ceiling 47
+FAIL 1_4 shard: 112, ceiling 109
+FAIL 2_-9 mismatch: 35, ceiling 32
+FAIL 2_-9 shard: 35, ceiling 29
+FAIL 3_-10 mismatch: 52, ceiling 48
+FAIL 3_-10 shard: 37, ceiling 31
+FAIL 3_-5 mismatch: 920, ceiling 917
+FAIL 3_-6 shard: 326, ceiling 319
+FAIL 4_-6 hanging: 13, ceiling 6
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 4_-8 mismatch: 137, ceiling 133
+FAIL 4_-8 shard: 102, ceiling 97
+FAIL 4_0 mismatch: 1031, ceiling 1027
+FAIL 4_0 shard: 59, ceiling 54
+FAIL 5_-8 mismatch: 164, ceiling 161
+FAIL 5_-9 shard: 21, ceiling 18
+FAIL 8_-8 steep: 892, ceiling 887

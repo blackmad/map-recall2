@@ -9,11 +9,11 @@ const { drawnRaster, surveyRaster, picture, SURVEY_CLASSES, LAYER_CLASS } = awai
 const { default: sharp } = await import(`${R}/node_modules/sharp/dist/index.mjs`);
 const ROOT = join(R, 'public/data/extracts/amsterdam');
 const read = async (p: string) => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-const out = process.argv[2], spots = process.argv.slice(3).map(s => s.split(',').map(Number));
+const out = process.argv[2], spots = process.argv.slice(3).map(s => s.split(','));
 mkdirSync(out, { recursive: true });
 const HALF = 15, RES = 0.125, cells = new Map<string, any>();
-for (const [lat, lng] of spots) {
-  const [x, y] = toLocal(lng, lat), key = `${Math.floor(x / 1000)}_${Math.floor(y / 1000)}`;
+for (const [la, ln, forced] of spots) {
+  const lat = +la, lng = +ln, [x, y] = toLocal(lng, lat), key = forced ?? `${Math.floor(x / 1000)}_${Math.floor(y / 1000)}`;
   const store = new GroundStore(read, { parks: true, roads: true, rails: true }); await store.init();
   const input = await store.cellInput(key, 0), cell = cells.get(key) ?? buildCell(input); cells.set(key, cell);
   const r = { x0: x - HALF, y0: y - HALF, res: RES, w: 2 * HALF / RES, h: 2 * HALF / RES };
