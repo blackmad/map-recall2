@@ -2547,12 +2547,10 @@
    "drop": "dull"
   },
   "extract_bridges_750216778:1t12xn6": {
-   "text": "Designed in the mid-1970s by Sier van Rhijn, later responsible for buildings on the Oostlijn metro.",
-   "interest": 1
+   "drop": "not-this-place"
   },
   "extract_bridges_750216778:onbkp0": {
-   "text": "Look for the little steel balcony: from it, a small sluice hidden under the bridge can be worked by hand.",
-   "interest": 3
+   "drop": "not-this-place"
   },
   "extract_bridges_750216847:1vo8x1p": {
    "drop": "dull"
@@ -7394,15 +7392,13 @@
    "interest": 2
   },
   "extract_streets_1605678642:17of9mx": {
-   "text": "Building of the Second Coen Tunnel began in 2009, and it opened in July 2014.",
-   "interest": 1
+   "drop": "not-this-place"
   },
   "extract_streets_1605678642:1rub53e": {
-   "drop": "dull"
+   "drop": "not-this-place"
   },
   "extract_streets_1605678642:oprp25": {
-   "text": "Two of the five lanes in the Second Coen Tunnel switch direction to suit whichever way traffic is heaviest.",
-   "interest": 2
+   "drop": "not-this-place"
   },
   "extract_streets_1652189797:84ulcw": {
    "text": "Two former petrol stations on this road found new lives, as the cultural centre De Tanker and the café De Gele Pomp.",

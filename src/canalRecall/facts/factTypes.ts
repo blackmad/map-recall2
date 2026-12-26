@@ -106,6 +106,8 @@ export interface Fact {
   sourceUrl: string;
   /** Licence of the source text, carried per statement and never merged away. */
   license: string;
+  /** The article version that was read, where it is known. */
+  sourceRevision?: number;
   /** ISO date the source article was retrieved. */
   retrievedAt: string;
   /** Language of the exact evidence. `text` is English; `textNl` quotes Dutch evidence. */

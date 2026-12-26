@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "1,381 new stories along the streets",
+      "text": "779 streets, canals, bridges and places that only had an encyclopedia introduction now have stories of their own, picked from the whole article and checked against it. De Rode Hoed on the Keizersgracht tells of the church hidden behind its houses, the Kinkerstraat of Johan Cruijff's shoe shop, and the Comeniusstraat of the city's first self-service petrol station.",
+      "where": [
+        4.88726,
+        52.377344
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-new-stories-before.jpg",
+          "alt": "The card of De Rode Hoed with the first lines of an encyclopedia article",
+          "caption": "De Rode Hoed — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.45,
+              0.82,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-new-stories-after.jpg",
+          "alt": "The card tells that a whole church hides here, built for Remonstrants who could not worship in public view",
+          "caption": "De Rode Hoed — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Better stories, and the best one first",
       "text": "Every story on the cards of places, bridges, canals and streets was read again beside its source. One in eight said something the source did not, and those are gone or put right. The others are written more clearly, and the best story of a place now comes first. The Mint Tower now begins with the coins struck here in 1672, not with its scale models in two theme parks. More than 650 street names also have their own explanation back: the Egelantiersgracht is no longer named after the barberry.",
       "where": [

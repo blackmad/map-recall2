@@ -1,6 +1,7 @@
 /**
  * Run the editor's pass (`scripts/data/fact-edits-<city>.json`) over the
- * published facts, and take away articles that are about another place.
+ * published facts, put in the facts written from whole articles
+ * (`added-facts-<city>.json`), and take away articles that are about another place.
  *
  * `facts:publish` runs before this one; a sentence the editor has not read is
  * left out and listed. Safe to repeat. `--check` writes nothing and fails when
@@ -11,7 +12,7 @@
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { applyFactEdits, type FactEditsFile } from '../src/canalRecall/facts/factEdits.ts';
+import { applyFactEdits, mergeAddedFacts, withoutAddedFacts, type AddedFacts, type FactEditsFile } from '../src/canalRecall/facts/factEdits.ts';
 import type { FactsFile } from '../src/canalRecall/facts/factTypes.ts';
 
 const city = process.argv.find((value) => value.startsWith('--city='))?.slice(7) ?? 'amsterdam';
@@ -23,7 +24,10 @@ const problems: string[] = [];
 const factsPath = path.join(directory, 'facts.json');
 const before = await readFile(factsPath, 'utf8');
 const edits = await json<FactEditsFile>(path.resolve(`scripts/data/fact-edits-${city}.json`));
-const { file, unread, dropped, rewritten } = applyFactEdits(JSON.parse(before) as FactsFile, edits);
+const addedPath = path.resolve(`scripts/data/added-facts-${city}.json`);
+const added = existsSync(addedPath) ? await json<AddedFacts>(addedPath) : { cityId: city, features: [] };
+const { file: edited, unread, dropped, rewritten } = applyFactEdits(withoutAddedFacts(JSON.parse(before) as FactsFile, added), edits);
+const file = mergeAddedFacts(edited, added);
 const after = JSON.stringify(file);
 const count = file.features.reduce((sum, feature) => sum + feature.facts.length, 0);
 console.log(`${city}: ${file.features.length} places, ${count} facts (${rewritten} rewritten, ${dropped} dropped, ${unread.length} unread)`);

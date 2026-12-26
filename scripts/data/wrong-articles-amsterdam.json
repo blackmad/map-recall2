@@ -85,6 +85,36 @@
       "name": "Weteringschans",
       "article": "en:Amsterdam-Centrum",
       "reason": "the whole city centre"
+    },
+    {
+      "name": "Brug 361",
+      "article": "nl:Brug 244",
+      "reason": "the bridge designed with it, further along the Nieuwe Hemweg"
+    },
+    {
+      "name": "Brug 388",
+      "article": "nl:Brug 275",
+      "reason": "a railway bridge"
+    },
+    {
+      "name": "HvA",
+      "article": "nl:Hogeschool voor Economische Studies (Amsterdam)",
+      "reason": "a former business school"
+    },
+    {
+      "name": "Monument van voetbalclub BPC",
+      "article": "nl:Lijst van oorlogsmonumenten in Amsterdam",
+      "reason": "a list of all war memorials"
+    },
+    {
+      "name": "Binnen Dommersstraat",
+      "article": "nl:Brug 148",
+      "reason": "the bridge at the end of the street"
+    },
+    {
+      "name": "Ringweg-West",
+      "article": "nl:Tweede Coentunnel",
+      "reason": "the tunnel, not the road"
     }
   ]
 }

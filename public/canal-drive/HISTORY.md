@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## 1,381 new trivia facts for 779 streets, canals and places (2026-12-26)
+
+- David, same day: keep building the trivia knowledge base from the web. 962 places had an encyclopedia article but no fact; the article's first lines were the card. Most are streets.
+- **How:** the whole current article was read (not only its introduction), and up to four facts were picked with the exact sentences they rest on. A script threw out every quote that is not in the article word
+  for word and every year that is not in the quote. A second reader compared all of them with the quote: 74 put right, 33 dropped, 5 graded lower. I read 45 of those left alone: none said something else than its source.
+- About 180 places got nothing, on purpose: an architect's name, a tram line or a renovation is no story.
+- **Where:** `scripts/data/added-facts-amsterdam.json`, with the article version read; `facts:edit` puts them in. A test checks that every street or canal with a fact is one whose card asks for it.
+- Six more names lost a neighbour's article (Brug 361 and 388, HvA, Ringweg-West, Binnen Dommersstraat, the BPC monument). Postjesweg: the register calls a "postje" a fish and the encyclopedia a small bridge, so its line now claims neither.
+- `facts.json` grew from 386 to 668 kB compressed; it loads after the start.
+
 ## Every trivia fact read against its source, and the best one told first (2026-12-26)
 
 - David: keep building the trivia, "and also refining the facts in it, how we summarize and pick".

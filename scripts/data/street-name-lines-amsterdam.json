@@ -23205,10 +23205,10 @@
 },
 "street:Postjesweg": {
 "src": "5b7cfb7eab",
-"line": "The road follows the old Postje waterway, named for a small freshwater fish.",
-"lineNl": "De weg heet naar de Postjeswetering, en een postje is een zoetwatervisje.",
+"line": "The road follows the old Postjeswetering, a waterway through the Sloten polder.",
+"lineNl": "De weg heet naar de Postjeswetering, een oude vaart door de Sloterpolder.",
 "interest": 2,
-"en": "The road follows the old Postje waterway, named for a small freshwater fish."
+"en": "The road follows the old Postjeswetering, a waterway through the Sloten polder."
 },
 "street:Potgieterstraat": {
 "src": "6300d147cb",

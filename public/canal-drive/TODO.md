@@ -524,8 +524,9 @@ Free for Antigravity:
 
 ## Trivia facts (P2, 2026-12-26; HISTORY "Every trivia fact read against its source")
 
-- Grow: about 1,100 streets have an encyclopedia article but no fact. New facts go through `facts:edit` with a grade and a source quote.
-- Check against the live article whether these carry another place's text: Brug 388, Brug 361, HvA, Ringweg-West, Molenaarsweg, Nieuwe Houthaven, IJhaven, the BPC monument.
+- A building's own encyclopedia card (De Bazel, tapped) still shows the article's first lines: those articles have no facts, and the card hides the facts of the landmark inside (the city archive).
+- Other sources than Wikipedia for the places it does not cover (Commons, the monuments register, the city's own street histories); licence first.
+- In the Dutch game a new fact is the first sentence of its Dutch quote, which can miss the point when the quote is longer. A written Dutch sentence per fact (`textNlWriter`) would fix it.
 - Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)

@@ -8,6 +8,7 @@
 // a republish runs through the same edits, and a sentence nobody has read is
 // left out rather than shipped.
 
+import { dutchSentence } from './dutchQuote.ts';
 import { factKey } from './factRotation.ts';
 import type { Fact, FactInterest, FactKind, FactsFile, FeatureFacts } from './factTypes';
 
@@ -74,4 +75,34 @@ export function applyFactEdits(file: FactsFile, edits: FactEditsFile): FactEditR
     features.push({ ...feature, ...(opening === undefined ? {} : { opening }), facts: facts.sort(byInterest) });
   }
   return { file: { ...file, generatedAt: edits.editedAt, features }, unread, dropped, rewritten };
+}
+
+/** Facts written from whole articles (`scripts/data/added-facts-<city>.json`), graded when written. */
+export interface AddedFacts { cityId: string; features: FeatureFacts[] }
+
+const without = (feature: FeatureFacts, keys: ReadonlySet<string>): FeatureFacts => ({
+  ...feature, facts: feature.facts.filter((fact) => !keys.has(factKey(feature.id, fact))),
+});
+
+/** The catalog without the added facts, so that the edits see only what the generator wrote. */
+export function withoutAddedFacts(file: FactsFile, added: AddedFacts): FactsFile {
+  const keys = new Set(added.features.flatMap((feature) => feature.facts.map((fact) => factKey(feature.id, fact))));
+  return { ...file, features: file.features.map((feature) => without(feature, keys)).filter((feature) => feature.facts.length) };
+}
+
+/** Put the added facts in: beside a place's own, or as a place of their own. */
+export function mergeAddedFacts(file: FactsFile, added: AddedFacts): FactsFile {
+  if (file.cityId !== added.cityId) throw new Error(`facts for ${added.cityId} added to ${file.cityId}`);
+  const features = new Map(file.features.map((feature) => [feature.id, feature]));
+  for (const feature of added.features) {
+    const facts = feature.facts.map((fact): Fact => {
+      const textNl = fact.sourceLanguage === 'nl' ? dutchSentence(fact.sourceQuote) : undefined;
+      return { ...fact, ...(textNl ? { textNl } : {}) };
+    });
+    const own = features.get(feature.id);
+    features.set(feature.id, own
+      ? { ...own, facts: [...own.facts, ...facts].sort(byInterest) }
+      : { ...feature, facts });
+  }
+  return { ...file, features: [...features.values()] };
 }

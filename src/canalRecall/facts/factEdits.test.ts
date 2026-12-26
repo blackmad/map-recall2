@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { applyFactEdits, type FactEditsFile } from './factEdits.ts';
+import { applyFactEdits, mergeAddedFacts, withoutAddedFacts, type FactEditsFile } from './factEdits.ts';
 import { chooseFact, emptyRotationState, expandedFacts, factKey, recordShown } from './factRotation.ts';
 import { buildFactIndex, factCardText } from './factStore.ts';
 import type { Fact, FactsFile } from './factTypes.ts';
+import { buildRouteKnowledgeIndex } from '../game/routeKnowledge.ts';
 import { triviaForRound } from '../../mapRecall/localFacts.ts';
 
 const fact = (text: string, extra: Partial<Fact> = {}): Fact => ({
@@ -33,6 +34,19 @@ test('edits rewrite, grade, drop, and leave out what nobody read', () => {
   assert.deepEqual(once.unread.map((entry) => entry.text), ['Never read.']);
   assert.equal(once.dropped, 1);
   assert.deepEqual(applyFactEdits(once.file, plan).file, once.file, 'a second run changes nothing');
+});
+
+test('added facts join a place or make one, and can be taken out again', () => {
+  const base = file([fact(PLAIN, { interest: 1 })]);
+  const added = { cityId: 'amsterdam', features: [
+    { ...base.features[0], facts: [fact(RIGHT, { interest: 3 })] },
+    { ...base.features[0], id: 'a:2', name: 'B', facts: [fact('Drie mannen vielen hier in 1931 in het water.', { sourceLanguage: 'nl' as const, interest: 2 })] },
+  ] };
+  const merged = mergeAddedFacts(base, added);
+  assert.deepEqual(merged.features.map((feature) => feature.facts.length), [2, 1]);
+  assert.equal(merged.features[0].facts[0].text, RIGHT, 'the best sentence leads');
+  assert.ok(merged.features[1].facts[0].textNl, 'a Dutch source gives the Dutch sentence');
+  assert.deepEqual(withoutAddedFacts(merged, added), base);
 });
 
 test('the better story comes first, whatever its kind, and each still comes once', () => {
@@ -89,4 +103,12 @@ test('published, named regressions: sentences that said something else than thei
     if (!/barberry/.test(origin.en)) continue;
     assert.match(origin.name, /Berberis/, `${origin.name} is not named after the barberry`);
   }
+});
+
+test('published: a street or canal with facts is one whose card asks for them', () => {
+  const read = (name: string) => JSON.parse(readFileSync(`public/data/extracts/amsterdam/${name}.json`, 'utf8'));
+  const normalise = (name: string) => name.toLowerCase();
+  const cards = new Set([...buildRouteKnowledgeIndex(read('street-knowledge'), read('streets'), read('water'), normalise).values()].map((entry) => entry.id));
+  const silent = published.features.filter((feature) => ['streets', 'water'].includes(feature.collection) && !cards.has(feature.id));
+  assert.deepEqual(silent.map((feature) => `${feature.name} ${feature.id}`), []);
 });

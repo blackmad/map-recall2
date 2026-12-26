@@ -167,6 +167,13 @@ takes away articles about a namesake (`scripts/data/wrong-articles-amsterdam.jso
 `npm run test:facts-edit` fails when the published files differ from what the
 edits make of them. The other three cities have not had this pass.
 
+**Facts from whole articles.** `scripts/data/added-facts-amsterdam.json` holds
+facts written straight from the full current article, graded, each with the
+exact sentences it rests on and the article version (`sourceRevision`).
+`facts:edit` puts them in after the edits. To add a place: read its article, copy
+the quote word for word, write the sentence in your own words, let someone else
+compare the two.
+
 **Street names.** `street-name-origins.json` has `line` and `lineNl` (one
 sentence, at most 90 characters, for under the street sign) and `interest`,
 from `scripts/data/street-name-lines-amsterdam.json` by
