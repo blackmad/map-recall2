@@ -13,7 +13,15 @@
         {
           "src": "whats-new/2026-12-26-window-blocks-before.jpg",
           "alt": "A brick house with small white blocks up both sides of each window",
-          "caption": "Keizersgracht near the Herenstraat — Before"
+          "caption": "Keizersgracht near the Herenstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.05,
+              0.16,
+              0.9
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-window-blocks-after.jpg",
@@ -34,7 +42,15 @@
         {
           "src": "whats-new/2026-12-26-glass-stair-before.jpg",
           "alt": "A dark strip with a grey grid between a red and a black house",
-          "caption": "Haarlemmerdijk 51-53 — Before"
+          "caption": "Haarlemmerdijk 51-53 — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.02,
+              0.4,
+              0.9
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-glass-stair-after.jpg",
