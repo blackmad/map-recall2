@@ -20,10 +20,10 @@ import {share, verdict} from './check-window-stickers';
 import stickerBaseline from './window-sticker-baseline.json';
 import {budgetOf} from './model-budget';
 import {loadMaterialSoup} from './material-soup';
-import {resolveDocument, type ResolveReport} from './resolve-document';
+import {resolveDocument, unburyDocument, type ResolveReport} from './resolve-document';
 import {findHoles, type Holes} from './resolve-proof';
 
-export interface FileReport extends ResolveReport {bytesBefore: number; bytesAfter: number; before: number; after: number; holes: Holes; /** Opening counts of check-glb-openings.ts that rose, such as `outside 0 -> 3`: the windows no longer read as standing on their wall. */ openingsWorse: string[]; /** Limits of other checks the result would break: size budget, sticker windows. */ overLimit: string[]}
+export interface FileReport extends ResolveReport {/** Hidden windows brought out through their wall first (m2). */ unburied: number; bytesBefore: number; bytesAfter: number; before: number; after: number; holes: Holes; /** Opening counts of check-glb-openings.ts that rose, such as `outside 0 -> 3`: the windows no longer read as standing on their wall. */ openingsWorse: string[]; /** Limits of other checks the result would break: size budget, sticker windows. */ overLimit: string[]}
 
 /** Tried in turn until one passes: fronts of small parts moved out first (fewest triangles), the same with a cut behind those that stand only just clear, cuts alone, and the last two again with every slot closed and a thinner lip. */
 const ATTEMPTS = [{sheets: true}, {sheets: true, recut: true}, {sheets: false, recut: true}, {sheets: true, recut: true, seal: true, lip: 0.002}, {sheets: false, recut: true, seal: true, lip: 0.002}];
@@ -50,7 +50,18 @@ function newPlaces(before: Reading | undefined, now: Reading): V3[] {
 export async function resolveFile(id: string, file: string, dest: string): Promise<FileReport> {
   await MeshoptDecoder.ready; await MeshoptEncoder.ready;
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder}).setLogger(new Logger(Logger.Verbosity.ERROR));
-  const source = fs.readFileSync(file), whole = await loadMaterialSoup(file), before = flicker(whole), bytesBefore = source.length;
+  const shipped = fs.readFileSync(file), original = await loadMaterialSoup(file), before = flicker(original), bytesBefore = shipped.length, trianglesBefore = original.indices.length / 3;
+  // Windows hidden behind their wall come out first. The proof then compares with that model: a window that shows again is not something painted over.
+  let source: Uint8Array = shipped, whole = original;
+  const turned = (await io.readBinary(shipped)).setLogger(new Logger(Logger.Verbosity.ERROR)), unburied = unburyDocument(turned);
+  if (unburied) {
+    await turned.transform(prune({keepAttributes: true, keepExtras: true, keepLeaves: true} as never));
+    source = await io.writeBinary(turned);
+    const tmp = path.join(os.tmpdir(), `unburied-${process.pid}.glb`);
+    fs.writeFileSync(tmp, source);
+    whole = await loadMaterialSoup(tmp);
+    fs.rmSync(tmp);
+  }
   let best: {report: FileReport; bytes: Uint8Array} | undefined;
   let reading: Reading | undefined;
   // An attempt that is sound but makes a window read worse is tried again with the fronts of those windows left in place.
@@ -58,7 +69,7 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
   for (let next = queue.shift(); next; next = queue.shift()) {
     const {hold, round} = next, attempt = {...next.attempt, hold};
     const doc = (await io.readBinary(source)).setLogger(new Logger(Logger.Verbosity.ERROR)), report = resolveDocument(doc, attempt);
-    let bytes: Uint8Array = source, after = before, holes: Holes = {pixels: 0, worstArea: 0, worstPixels: 0, paintedOver: 0, paintedPixels: 0}, openingsWorse: string[] = [], overLimit: string[] = [];
+    let bytes: Uint8Array = source, after = unburied ? flicker(whole) : before, holes: Holes = {pixels: 0, worstArea: 0, worstPixels: 0, paintedOver: 0, paintedPixels: 0}, openingsWorse: string[] = [], overLimit: string[] = [];
     if (report.cut || report.moved) {
       // Street chunks look their pands up by triangle range, so their order stays.
       const ranged = doc.getRoot().listMeshes().some(m => m.listPrimitives().some(p => (p.getExtras() as {pandRanges?: unknown} | null)?.pandRanges));
@@ -71,7 +82,7 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
       after = flicker(soup);
       if (after <= FLICKER_LEFT_M2) {
         const now = readWindows(id, soup);
-        if (GATED.some(k => now.counts[k]) || now.stickers.length) reading ??= readWindows(id, whole);
+        if (GATED.some(k => now.counts[k]) || now.stickers.length) reading ??= readWindows(id, original);
         openingsWorse = GATED.filter(k => now.counts[k] > (reading?.counts[k] ?? 0)).map(k => `${k} ${reading?.counts[k] ?? 0} -> ${now.counts[k]}`);
         overLimit = limitsBroken(id, soup, bytes.length, report.trianglesAfter);
         if (attempt.sheets && round < HOLD_ROUNDS && (openingsWorse.length || overLimit.some(l => l.startsWith('sticker')))) {
@@ -85,11 +96,11 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
       }
       holes = findHoles(whole, soup);
     }
-    const result = {report: {...report, before, after, holes, openingsWorse, overLimit, bytesBefore, bytesAfter: bytes.length}, bytes};
+    const result = {report: {...report, trianglesBefore, unburied, before, after, holes, openingsWorse, overLimit, bytesBefore, bytesAfter: bytes.length}, bytes};
     if (!best || score(result.report) < score(best.report)) best = result;
     if (proven(best.report)) break;
   }
-  if (best!.bytes !== source || file !== dest) fs.writeFileSync(dest, best!.bytes);
+  if (best!.bytes !== shipped || file !== dest) fs.writeFileSync(dest, best!.bytes);
   return best!.report;
 }
 
@@ -116,7 +127,7 @@ const score = (r: FileReport): number => (proven(r) ? 0 : holds(r.holes) ? 1e6 +
 export function flicker(s: MaterialSoup): number { const z = auditZFight(s, undefined, undefined, true); return +(z.area + z.tightArea).toFixed(2); }
 
 /** One line for a build log. */
-export const resolveLine = (id: string, r: FileReport): string => `${proven(r) ? 'ok  ' : 'FAIL'} ${id}: flicker ${r.before} -> ${r.after} m2, ${r.trianglesBefore} -> ${r.trianglesAfter} triangles, ${r.bytesBefore} -> ${r.bytesAfter} bytes, ${r.moved} fronts moved, ${r.cut} faces cut (${r.removedArea.toFixed(0)} m2)${r.seeThroughPairs ? `, ${r.seeThroughPairs} see-through pairs left` : ''}${r.failed ? `, ${r.failed} faces not cut` : ''}, largest hole ${r.holes.worstArea.toFixed(2)} m2${r.holes.at ? ` at ${r.holes.at}` : ''}${r.holes.paintedOver > HOLE_M2 ? `, ${r.holes.paintedOver.toFixed(2)} m2 painted over` : ''}${r.openingsWorse.length ? `, openings ${r.openingsWorse.join(', ')}` : ''}${r.overLimit.length ? `, over a limit: ${r.overLimit.join(', ')}` : ''}`;
+export const resolveLine = (id: string, r: FileReport): string => `${proven(r) ? 'ok  ' : 'FAIL'} ${id}: flicker ${r.before} -> ${r.after} m2, ${r.trianglesBefore} -> ${r.trianglesAfter} triangles, ${r.bytesBefore} -> ${r.bytesAfter} bytes, ${r.unburied ? `${r.unburied.toFixed(0)} m2 of hidden windows brought out, ` : ''}${r.moved} fronts moved, ${r.cut} faces cut (${r.removedArea.toFixed(0)} m2)${r.seeThroughPairs ? `, ${r.seeThroughPairs} see-through pairs left` : ''}${r.failed ? `, ${r.failed} faces not cut` : ''}, largest hole ${r.holes.worstArea.toFixed(2)} m2${r.holes.at ? ` at ${r.holes.at}` : ''}${r.holes.paintedOver > HOLE_M2 ? `, ${r.holes.paintedOver.toFixed(2)} m2 painted over` : ''}${r.openingsWorse.length ? `, openings ${r.openingsWorse.join(', ')}` : ''}${r.overLimit.length ? `, over a limit: ${r.overLimit.join(', ')}` : ''}`;
 
 /**
  * The last step of an export: resolves the GLB just written, in place, and prints what it did. A file that already holds is not touched. A result

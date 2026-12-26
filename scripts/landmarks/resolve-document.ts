@@ -5,13 +5,17 @@
  */
 import type {Accessor, Document, Primitive} from '@gltf-transform/core';
 import {OPENING_MATERIAL} from '../../src/canalRecall/landmarks/geometryAudit';
-import type {ResolverOptions, V3} from '../../src/canalRecall/landmarks/faceGeometry';
+import type {ResolverOptions, ResolverSoup, V3} from '../../src/canalRecall/landmarks/faceGeometry';
 import {spreadSheets} from '../../src/canalRecall/landmarks/sheetSpread';
+import {buriedOpenings} from '../../src/canalRecall/landmarks/buriedOpenings';
 import {resolveFaces, type Corner} from '../../src/canalRecall/landmarks/faceResolver';
 
 export interface ResolveReport {/** Fronts of small parts moved out. */ moved: number; trianglesBefore: number; trianglesAfter: number; cut: number; removedArea: number; seeThroughPairs: number; failed: number}
 
-export function resolveDocument(doc: Document, options: Partial<ResolverOptions> & {/** Move the fronts of small parts out before cutting (default true). */ sheets?: boolean; /** Also cut behind fronts that rounding brought back a millimetre or two after their move. */ recut?: boolean; /** Fronts at these places stay where they are, and the wall is cut behind them. */ hold?: {at: V3; reach: number}[]} = {}): ResolveReport {
+interface Part {prim: Primitive; world: number[]; base: number; verts: number; first: number; count: number; index: number[]}
+
+/** The document as one soup in world coordinates, and where each primitive sits in it. */
+export function documentSoup(doc: Document): ResolverSoup & {positions: number[]; indices: number[]; triMaterial: number[]; triGroup: number[]; twoSided: boolean[]; prims: Part[]} {
   const root = doc.getRoot(), mats = root.listMaterials();
   const materials = mats.map(m => {
     const slot = (m.getExtras() as {materialSlot?: string} | null)?.materialSlot;
@@ -19,7 +23,7 @@ export function resolveDocument(doc: Document, options: Partial<ResolverOptions>
   });
   materials.push({name: '', seeThrough: false, opening: false});
   const positions: number[] = [], indices: number[] = [], triMaterial: number[] = [], triGroup: number[] = [];
-  const prims: {prim: Primitive; world: number[]; base: number; verts: number; first: number; count: number; index: number[]}[] = [], seen = new Set<Primitive>();
+  const prims: Part[] = [], seen = new Set<Primitive>();
   for (const node of root.listNodes()) {
     const mesh = node.getMesh(); if (!mesh) continue;
     const m = node.getWorldMatrix();
@@ -39,6 +43,11 @@ export function resolveDocument(doc: Document, options: Partial<ResolverOptions>
       for (let i = 0; i < index.length; i += 3) { indices.push(base + index[i], base + index[i + 1], base + index[i + 2]); triMaterial.push(at); triGroup.push(prims.length - 1); }
     }
   }
+  return {positions, indices, triMaterial, triGroup, materials, prims, twoSided: [...mats.map(m => m.getDoubleSided()), false]};
+}
+
+export function resolveDocument(doc: Document, options: Partial<ResolverOptions> & {/** Move the fronts of small parts out before cutting (default true). */ sheets?: boolean; /** Also cut behind fronts that rounding brought back a millimetre or two after their move. */ recut?: boolean; /** Fronts at these places stay where they are, and the wall is cut behind them. */ hold?: {at: V3; reach: number}[]} = {}): ResolveReport {
+  const {positions, indices, triMaterial, triGroup, materials, prims} = documentSoup(doc);
   // A stored file has been rounded, often twice, to steps of up to about 6 mm: ties, flatness, the lip and the 3 cm have to allow for that.
   const stored = prims.some(p => p.prim.getAttribute('POSITION')!.getComponentType() !== 5126), r = stored ? 0.004 : 0.002;
   const opts = {...options, gap: (options.gap ?? 0.03) + r, tie: r, flat: r, lip: options.lip ?? Math.max(0.003, r)};
@@ -107,6 +116,46 @@ export function resolveDocument(doc: Document, options: Partial<ResolverOptions>
   }
   return {moved: moves.distances.length, trianglesBefore: triMaterial.length, trianglesAfter: after, cut: res.cuts.length, removedArea: res.removedArea, seeThroughPairs: res.seeThroughPairs, failed: res.failed};
 }
+
+/** Brings windows hidden close behind a wall out through it, and turns inside-out walls round (buriedOpenings.ts). Returns the area brought out (m2). */
+export function unburyDocument(doc: Document): number {
+  const {prims, twoSided, ...soup} = documentSoup(doc), {flip, mirror, area} = buriedOpenings(soup, twoSided);
+  if (!flip.size) return 0;
+  for (const {prim, world, base, first, count, index} of prims) {
+    const local = inverse3(world), next = [...index], semantics = prim.listSemantics(), attrs = semantics.map(s => prim.getAttribute(s)!), n0 = attrs[0].getCount();
+    const added: number[][][] = attrs.map(() => []), made = new Map<string, number>();
+    for (let t = 0; t < count; t++) {
+      const turned = flip.has(first + t), moved = mirror.has(base + index[t * 3]);
+      if (!turned && !moved) continue;
+      const corners = [0, 1, 2].map(k => {
+        const v = index[t * 3 + k], through = mirror.get(base + v), key = `${v}:${turned}`, old = made.get(key);
+        if (old !== undefined) return old;
+        attrs.forEach((a, k2) => {
+          const e = a.getElement(v, []) as number[];
+          if (semantics[k2] === 'POSITION' && through) {
+            const q = [0, 1, 2].map(c => soup.positions[(base + v) * 3 + c]), by = -2 * (dot3(q, through.n) - through.d), m = through.n.map(x => x * by);
+            added[k2].push(e.map((x, c) => x + local[c] * m[0] + local[3 + c] * m[1] + local[6 + c] * m[2]));
+          } else if (semantics[k2] === 'NORMAL') {
+            // The normal turns with its triangle; one mirrored through the wall is mirrored as well.
+            const g = through ? unit([0, 1, 2].map(c => local[c * 3] * through.n[0] + local[c * 3 + 1] * through.n[1] + local[c * 3 + 2] * through.n[2])) : null;
+            const r = g ? e.map((x, c) => x - 2 * dot3(e, g) * g[c]) : e, wind = turned !== !!g;
+            added[k2].push(wind ? r.map(x => -x) : r);
+          } else added[k2].push(e);
+        });
+        made.set(key, n0 + made.size);
+        return n0 + made.size - 1;
+      });
+      next.splice(t * 3, 3, corners[0], corners[turned ? 2 : 1], corners[turned ? 1 : 2]);
+    }
+    if (!made.size) continue;
+    attrs.forEach((a, k) => prim.setAttribute(semantics[k], extend(doc, a, added[k])));
+    const verts = n0 + made.size, old = prim.getIndices();
+    prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(verts > 65535 ? new Uint32Array(next) : new Uint16Array(next)).setBuffer(old?.getBuffer() ?? attrs[0].getBuffer()));
+  }
+  return area;
+}
+const dot3 = (a: readonly number[], b: readonly number[]): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const unit = (a: number[]): number[] => { const l = Math.hypot(...a) || 1; return a.map(x => x / l); };
 
 const FULL: Record<number, number> = {5120: 127, 5121: 255, 5122: 32767, 5123: 65535};
 /** One step of the accessor's stored numbers, in the units getElement returns. */
