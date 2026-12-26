@@ -8,6 +8,10 @@
 // (+z is up in eye-relative world metres).
 
 import { SKY } from '../look/sunny.js';
+import { sunDirection } from '../rendererShared/lightRig.js';
+import type { TimeLook } from '../look/timeOfDay.js';
+
+const n = (v: number): string => { const s = String(v); return /[.e]/.test(s) ? s : `${s}.0`; };
 
 export interface SkyGradientHandle {
   mesh: any;
@@ -23,11 +27,12 @@ void main() {
 }
 `;
 
-const SKY_FRAG = /* glsl */`
+/** Evening and night: a glow round the sun or moon, its disc, and a few stars. By day the text is the plain gradient's. */
+const skyFragment = (time: TimeLook | null) => /* glsl */`
 uniform mat4 uInvProj;
 uniform vec3 uZenith;
 uniform vec3 uHorizon;
-varying vec2 vNdc;
+${time ? 'uniform vec3 uSun; uniform vec3 uGlow; uniform vec3 uGround;\n' : ''}varying vec2 vNdc;
 void main() {
   vec4 nearP = uInvProj * vec4(vNdc, -1.0, 1.0);
   vec4 farP = uInvProj * vec4(vNdc, 1.0, 1.0);
@@ -35,12 +40,21 @@ void main() {
   float elev = clamp(dir.z, 0.0, 1.0);
   float t = smoothstep(0.0, 0.52, elev);
   vec3 col = mix(uHorizon, uZenith, pow(t, 0.85));
-  gl_FragColor = vec4(col, 1.0);
+${time ? `  // Under the horizon the far ground, not the glowing haze: a hair crack between two pavings must not shine.
+  col = mix(col, uGround, smoothstep(0.02, 0.12, -dir.z));
+  float s = max(0.0, dot(dir, uSun));
+  col = mix(col, uGlow, ${n(time.glow.strength)} * pow(s, ${n(time.glow.power)}));
+  col = mix(col, mix(uGlow, vec3(1.0), 0.75), smoothstep(${n(time.glow.disc)}, ${n(time.glow.disc + (1 - time.glow.disc) * 0.12)}, s));
+${time.glow.stars ? `  vec2 sky = vec2(atan(dir.y, dir.x) * 34.0, dir.z * 40.0), cell = floor(sky), at = fract(sky) - 0.5;
+  float dice = fract(sin(dot(cell, vec2(12.9898, 78.233))) * 43758.5453);
+  vec2 off = vec2(fract(dice * 57.0), fract(dice * 91.0)) - 0.5;
+  col += vec3(0.75, 0.8, 1.0) * step(0.86, dice) * (1.0 - smoothstep(0.02, 0.055, length(at - off * 0.7))) * smoothstep(0.1, 0.4, elev) * (0.4 + 0.6 * fract(dice * 33.0));
+` : ''}` : ''}  gl_FragColor = vec4(col, 1.0);
 }
 `;
 
 /** Create a 1-triangle full-screen sky gradient mesh for SharedFrame's main scene. */
-export function createSkyGradient(THREE: any, zenithHex: string = SKY.zenith, horizonHex: string = SKY.haze): SkyGradientHandle | null {
+export function createSkyGradient(THREE: any, zenithHex: string = SKY.zenith, horizonHex: string = SKY.haze, time: TimeLook | null = null): SkyGradientHandle | null {
   if (!THREE?.BufferGeometry || !THREE?.ShaderMaterial || !THREE?.Mesh || !THREE?.Matrix4) return null;
   const geom = new THREE.BufferGeometry();
   // Single clip-space triangle covering [-1, 1] x [-1, 1].
@@ -52,11 +66,12 @@ export function createSkyGradient(THREE: any, zenithHex: string = SKY.zenith, ho
   const invProj = new THREE.Matrix4();
   const mat = new THREE.ShaderMaterial({
     vertexShader: SKY_VERT,
-    fragmentShader: SKY_FRAG,
+    fragmentShader: skyFragment(time),
     uniforms: {
       uInvProj: { value: invProj },
       uZenith: { value: new THREE.Color(zenithHex) },
       uHorizon: { value: new THREE.Color(horizonHex) },
+      ...(time ? { uSun: { value: new THREE.Vector3(...sunDirection(time.rig.sunAzimuthDeg, time.rig.sunElevationDeg)) }, uGlow: { value: new THREE.Color(time.glow.colour) }, uGround: { value: new THREE.Color(time.sky.under) } } : {}),
     },
     depthTest: true,
     depthWrite: false,
