@@ -78,7 +78,7 @@ export function deckEndsNear(ends: readonly Pick<DeckEnd, 'line'>[], project: (p
   };
 }
 
-export interface PlacedStackDeck { id: string; name: string; pts: Vec2[]; z: number[]; box: [number, number, number, number]; /** Another piece carries on from its first, its last point. */ joined: [boolean, boolean]; /** DeckProfile.landing, of a piece with a declared end. */ landing?: [number, number]; /** Its side lines, scene coordinates. */ sides?: { pts: Vec2[]; z: number[] }[] }
+export interface PlacedStackDeck { id: string; name: string; pts: Vec2[]; z: number[]; box: [number, number, number, number]; /** Another piece carries on from its first, its last point. */ joined: [boolean, boolean]; /** The wedge at a joined end's bend (DeckProfile.joinTurns). */ turns: [number, number]; /** DeckProfile.landing, of a piece with a declared end. */ landing?: [number, number]; /** Its side lines, scene coordinates. */ sides?: { pts: Vec2[]; z: number[] }[] }
 /** A cell places the pieces this near it, metres: more than any deck's half-width with its survey edges. */
 export const STACK_DECK_REACH_M = 60;
 type Box = readonly [number, number, number, number];
@@ -141,7 +141,7 @@ export function placeStackDecks(file: StackDeckFile, project: (p: LngLat) => Vec
       put([at[0] + (at[0] - from[0]) / l * LANDING_TAIL_M, at[1] + (at[1] - from[1]) / l * LANDING_TAIL_M], NaN);
     }
     const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
-    return { id: d.id, name: d.name ?? '', pts, z, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], joined: [false, false], ...(landing[0] || landing[1] ? { landing } : {}), ...(beside.has(d.id) ? { sides: beside.get(d.id)! } : {}) };
+    return { id: d.id, name: d.name ?? '', pts, z, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], joined: [false, false], turns: [0, 0], ...(landing[0] || landing[1] ? { landing } : {}), ...(beside.has(d.id) ? { sides: beside.get(d.id)! } : {}) };
   });
   // A declared end lies on the ground: nothing carries on from it.
   const tips = placed.flatMap((d, i) => ([0, 1] as const).filter(e => !d.landing?.[e]).map(e => {
@@ -149,7 +149,14 @@ export function placeStackDecks(file: StackDeckFile, project: (p: LngLat) => Vec
     return { i, e, p, out: [(p[0] - q[0]) / l, (p[1] - q[1]) / l] };
   }));
   // Carries on: two ways that part at one point start side by side, and neither is past the other's end.
-  for (const a of tips) placed[a.i].joined[a.e] = tips.some(b => b.i !== a.i && Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) < MEET_M && a.out[0] * b.out[0] + a.out[1] * b.out[1] < -0.7);
+  for (const a of tips) for (const b of tips) {
+    const along = -(a.out[0] * b.out[0] + a.out[1] * b.out[1]);
+    if (b.i === a.i || Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1]) >= MEET_M || along <= 0.7) continue;
+    placed[a.i].joined[a.e] = true;
+    // Each piece takes its half of the wedge on the outside of the bend: the left side of a turn to the right.
+    const [from, to] = a.e ? [a.out, b.out] : [b.out, a.out], right = from[0] * -to[1] - from[1] * -to[0] < 0, half = Math.tan(Math.acos(Math.min(1, along)) / 2);
+    if (half > Math.abs(placed[a.i].turns[a.e])) placed[a.i].turns[a.e] = right ? half : -half;
+  }
   return placed;
 }
 
@@ -180,7 +187,7 @@ export function stackDeckProfile(d: PlacedStackDeck, ground: (x: number, y: numb
   return {
     id: `OSM${d.id}`, name: d.name, family: DRY_WAY_DECK, x: Float64Array.from(X), y: Float64Array.from(Y), s: Float64Array.from(S),
     h: Float64Array.from(top, (z, i) => z - (g[0] + (g[n - 1] - g[0]) * S[i] / len)), halfWidth: new Float64Array(n).fill(DRY_CORE_HALF_M),
-    water: null, deck: [0, S[n - 1]], ...(under.length ? { under } : {}), heldEnds: [!land?.[0] && top[0] - g[0] >= HELD_END_M, !land?.[1] && top[n - 1] - g[n - 1] >= HELD_END_M], joinedEnds: d.joined,
+    water: null, deck: [0, S[n - 1]], ...(under.length ? { under } : {}), heldEnds: [!land?.[0] && top[0] - g[0] >= HELD_END_M, !land?.[1] && top[n - 1] - g[n - 1] >= HELD_END_M], joinedEnds: d.joined, joinTurns: d.turns,
     ...(d.sides ? { leans: leansOf(X, Y, top, d.sides) } : {}),
     ...(land ? { landing: land, core: [tail(0), S[n - 1] - tail(1)] as [number, number] } : {}),
     bbox: [d.box[0] - DRY_CORE_HALF_M, d.box[1] - DRY_CORE_HALF_M, d.box[2] + DRY_CORE_HALF_M, d.box[3] + DRY_CORE_HALF_M],

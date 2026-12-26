@@ -659,8 +659,8 @@ export class GroundSurface {
    */
   private static onHeldEnd(p: DeckProfile, end: 0 | 1, x: number, y: number): boolean {
     const n = p.x.length, i = end ? n - 1 : 0, j = end ? n - 2 : 1, dx = p.x[i] - p.x[j], dy = p.y[i] - p.y[j], l = Math.hypot(dx, dy) || 1;
-    const past = ((x - p.x[i]) * dx + (y - p.y[i]) * dy) / l, side = Math.abs((x - p.x[i]) * dy - (y - p.y[i]) * dx) / l;
-    return past <= HELD_LINE_M + side * HELD_TURN;
+    const past = ((x - p.x[i]) * dx + (y - p.y[i]) * dy) / l, left = (end ? 1 : -1) * ((y - p.y[i]) * dx - (x - p.x[i]) * dy) / l;
+    return past <= HELD_LINE_M + Math.abs(left) * HELD_TURN + Math.max(0, left * (p.joinTurns?.[end] ?? 0));
   }
 
   /** Where (x, y) sits relative to a deck: station index/fraction, lateral distance, deck z there. */

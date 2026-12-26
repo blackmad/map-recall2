@@ -149,6 +149,8 @@ export interface DeckProfile {
    * height both take where they touch. Per station and side: `d` how far off the line that is, `z` how much higher (0: level across).
    */
   leans?: { left: { d: Float64Array; z: Float64Array }; right: { d: Float64Array; z: Float64Array } };
+  /** How far a joined end runs on past its line, per metre beside the centreline on the outside of the bend there: the tangent of half the bend, positive where that is the left side along the piece (stackDecks.ts). */
+  joinTurns?: readonly [number, number];
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */

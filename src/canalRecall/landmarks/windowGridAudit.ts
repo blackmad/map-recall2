@@ -50,11 +50,13 @@ export interface WindowGridOptions {
   insetBelow: number;
   /** Pane-to-wall search window along the normal (m). */
   revealSearch: [number, number];
+  /** Read a pane set behind a wall with trim in front of it against that wall, not against the wall's inner face (`setBehindOtherFace`). */
+  trimAware: boolean;
 }
 
 export const WINDOW_GRID_OPTIONS: WindowGridOptions = {
   normalTolDeg: 3, planeTol: 0.08, gapSplit: 3, paneMaxWidth: 5, paneMaxHeight: 6.5, paneMin: 0.25, mergeGap: 0.2, rowTol: 0.7,
-  minPanes: 6, facadeTol: 0.6, offGridFrac: 0.1, cell: 0.25, insetBelow: -0.04, revealSearch: [-0.9, 0.6],
+  minPanes: 6, facadeTol: 0.6, offGridFrac: 0.1, cell: 0.25, insetBelow: -0.04, revealSearch: [-0.9, 0.6], trimAware: false,
 };
 
 export interface PaneMeasure { u: number; y: number; w: number; h: number; reveal: number }
@@ -227,6 +229,15 @@ export interface AttachedPane {
   x: number; z: number;
 }
 
+/**
+ * A pane that reads as standing in front of one face (`own`) is set into the wall when the face that looks the other way (`other`) lies in
+ * front of it, no further off, round at least as much of the pane. Piers and boards before a shop front pushed that face's outermost
+ * plane further off than the wall's own inner face, so a pane 20 cm deep in a wall read as stuck on it (Geldersekade 83, Singel 162-182).
+ */
+export function setBehindOtherFace(own: {reveal: number; ring: number}, other: {reveal: number; ring: number}, insetBelow: number): boolean {
+  return own.reveal >= insetBelow && other.reveal < insetBelow && -other.reveal <= Math.abs(own.reveal) + 0.01 && other.ring >= own.ring - 0.01;
+}
+
 /** Wall planes, runs and glass panes of a material soup, each pane attached to the outermost wall run surrounding it. */
 export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGridOptions> = {}): {runs: Run[]; panes: AttachedPane[]; glassPanes: number} {
   const o = {...WINDOW_GRID_OPTIONS, ...options};
@@ -355,6 +366,8 @@ export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGrid
     const uc = (u0 + u1) / 2, yc = (y0 + y1) / 2;
     // candidate runs: parallel (either sign), pane inside the run, wall surrounding the pane
     const bySide: ({run: Run; reveal: number; ua: number} | undefined)[] = [undefined, undefined];
+    /** per side the surrounding plane nearest the pane, and the share of the ring it covers */
+    const nearest: ({reveal: number; ring: number} | undefined)[] = [undefined, undefined];
     for (const r of runs) {
       const dot = r.plane.nx * ax.nx + r.plane.nz * ax.nz;
       if (Math.abs(dot) < cosTol) continue;
@@ -376,9 +389,14 @@ export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGrid
       // per facing side the OUTERMOST surrounding plane is the facade (the mass behind a reveal also surrounds the pane);
       // between the two sides the nearer one wins (an inner face of a thick wall faces the other way and lies further off)
       const side = dot > 0 ? 0 : 1;
+      if (!nearest[side] || Math.abs(reveal) < Math.abs(nearest[side]!.reveal)) nearest[side] = {reveal, ring: hit / n};
       if (!bySide[side] || reveal < bySide[side]!.reveal) bySide[side] = {run: r, reveal, ua: ruc};
     }
-    const best = bySide[0] && bySide[1] ? (Math.abs(bySide[0].reveal) <= Math.abs(bySide[1].reveal) ? bySide[0] : bySide[1]) : bySide[0] ?? bySide[1];
+    let best = bySide[0] && bySide[1] ? (Math.abs(bySide[0].reveal) <= Math.abs(bySide[1].reveal) ? bySide[0] : bySide[1]) : bySide[0] ?? bySide[1];
+    if (o.trimAware && best) {
+      const own = best === bySide[0] ? 0 : 1, other = 1 - own;
+      if (bySide[other] && setBehindOtherFace(nearest[own]!, nearest[other]!, o.insetBelow)) best = bySide[other];
+    }
     if (!best) continue;
     const rtx = -best.run.plane.nz, rtz = best.run.plane.nx;
     let ru0 = Infinity, ru1 = -Infinity, sx = 0, sz = 0;
@@ -389,7 +407,7 @@ export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGrid
 }
 
 export function measureWindowGrid(soup: MaterialSoup, options: Partial<WindowGridOptions> = {}): WindowGridReport {
-  const o = {...WINDOW_GRID_OPTIONS, ...options};
+  const o = {...WINDOW_GRID_OPTIONS, trimAware: true, ...options};
   const cosTol = Math.cos(o.normalTolDeg * Math.PI / 180);
   const {panes: attachedPanes, glassPanes} = attachGlassPanes(soup, o);
   const attached = attachedPanes.length;

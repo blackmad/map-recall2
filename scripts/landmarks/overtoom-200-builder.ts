@@ -18,17 +18,17 @@ const roof = (e: number, up = 1.6, lean = 1.2): Slope => ({eaves: e, roof: e + u
 const on = (i: number[], bays: Bay[]): Bay[] => bays.map(c => ({...c, floors: i}));
 const dk = (t0: number, n = 1, w = 0.85) => doors(t0, n, 'dark', w);
 /** A white hoist dormer under a low pediment. */
-const hoist = (t: number, e: number, h = 2.1, w = 1.35): Piece => p => { flatDormer(p, BRICK, t, w, 2, e + 0.12, e + h); p.slab([[t - w / 2 - 0.3, e + h], [t + w / 2 + 0.3, e + h], [t, e + h + 0.5]], -0.1, 0.45, TRIM); };
+export const hoist = (t: number, e: number, h = 2.1, w = 1.35): Piece => p => { flatDormer(p, BRICK, t, w, 2, e + 0.12, e + h); p.slab([[t - w / 2 - 0.3, e + h], [t + w / 2 + 0.3, e + h], [t, e + h + 0.5]], -0.1, 0.45, TRIM); };
 /** The same with a round top. */
-const roundHoist = (t: number, e: number, h = 1.7, w = 1.35): Piece => p => { const r = w / 2 + 0.2, y = e + h, arc = Array.from({length: 11}, (_, i): Pt => { const u = Math.PI * i / 10; return [t + Math.cos(u) * r, y + Math.sin(u) * r * 0.75]; }); flatDormer(p, BRICK, t, w, 2, e + 0.12, y); p.slab(arc, -0.1, 0.4, TRIM); };
+export const roundHoist = (t: number, e: number, h = 1.7, w = 1.35): Piece => p => { const r = w / 2 + 0.2, y = e + h, arc = Array.from({length: 11}, (_, i): Pt => { const u = Math.PI * i / 10; return [t + Math.cos(u) * r, y + Math.sin(u) * r * 0.75]; }); flatDormer(p, BRICK, t, w, 2, e + 0.12, y); p.slab(arc, -0.1, 0.4, TRIM); };
 /** A front door up a stone stair: a dark leaf with a light over it in a white frame, and four steps before it. */
-const stoop = (t: number, w: number, y0: number, top: number, leaf: typeof WOOD = 'dark'): Piece => p => {
+export const stoop = (t: number, w: number, y0: number, top: number, leaf: typeof WOOD = 'dark'): Piece => p => {
   p.face(rect(t - w / 2 - 0.12, t + w / 2 + 0.12, y0, top + 0.1), [], 0.02, TRIM); p.face(rect(t - w / 2, t + w / 2, y0, top - 0.55), [], 0.035, leaf); p.face(rect(t - w / 2, t + w / 2, top - 0.45, top), [], 0.035, 'green');
   if (w > 1.2) p.face(rect(t - 0.05, t + 0.05, y0, top), [], 0.045, TRIM);
   const n = Math.max(2, Math.round(y0 / 0.3)); for (let i = 0; i < n; i++) p.box(t - w / 2 - 0.2, t + w / 2 + 0.2, 0, y0 * (n - i) / n, 0.26 * i, 0.26 * (i + 1), STONE);
 };
 /** A glazed arch over a shop front, from its foot to its top. */
-const fan = (t: number, w: number, y0: number, spring: number, crown: number): Piece => p => {
+export const fan = (t: number, w: number, y0: number, spring: number, crown: number): Piece => p => {
   const arc = [...archPoints(t, w, spring, crown)].reverse();
   p.face([[t - w / 2, y0], [t + w / 2, y0], ...arc], [], 0.015, 'slate'); archRing(p, {t, w, sill: y0, spring, crown}, TRIM, {th: 0.16}); for (const s of [-1, 1]) p.box(t + s * w * 0.29 - 0.06, t + s * w * 0.29 + 0.06, y0, crown - 0.25, 0, 0.07, TRIM); p.box(t - w / 2, t + w / 2, y0 - 0.1, y0 + 0.12, 0, 0.1, TRIM);
 };

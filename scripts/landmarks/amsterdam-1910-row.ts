@@ -102,7 +102,7 @@ function oriel(b: BuildingTools, p: Pen, look: Look, v: Oriel, S: Floor[], low: 
 }
 
 export function front(b: BuildingTools, a: P2, z: P2, o: Front) {
-  const p = new Pen(b, {a, b: z}), W = length(p.f), holes: Pt[][] = [], k = o.k ?? BRICK, e = o.slope.eaves, foot = o.foot === undefined ? 4 : Math.min(o.foot, o.S[0].floor), top = o.doorTop ?? (o.arches?.length ? foot - 0.95 : Math.min(3.05, foot - 0.45));
+  const p = new Pen(b, {a, b: z}), W = length(p.f), holes: Pt[][] = [], k = o.k ?? BRICK, e = o.slope.eaves, foot = o.foot === undefined ? 4 : Math.min(o.foot, o.S[0]?.floor ?? o.foot), top = o.doorTop ?? (o.arches?.length ? foot - 0.95 : Math.min(3.05, foot - 0.45));
   const g: Ground = o.foot === undefined ? o.g : {...o.g, foot, doors: o.g.doors?.map(d => ({...d, h: top}))};
   for (const c of o.bays) for (const [i, s] of o.S.entries()) if (!c.floors || c.floors.includes(i)) opening(p, holes, k, c, c.low ? {...s, head: s.head - c.low} : s, i, (c.arched ? 'round' : c.head ?? (i === o.S.length - 1 ? c.top : undefined)) ?? o.heads?.[i] ?? 'flat');
   for (const v of o.oriels ?? []) oriel(b, p, k, v, o.S, foot);
