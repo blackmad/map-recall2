@@ -3,6 +3,67 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "All the tools in one place, in one look",
+      "text": "The pages where you build a house, turn a model or compare shopfronts now stand together on this page, each with a picture and a line about what you can do there. They all have the same bar on top, the same letters and the same buttons, on a phone too. Two of them were broken and work again: the trees were black, and the parks lay under a plain blue sheet.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-tool-pages-trees-before.jpg",
+          "alt": "Crowns drawn as black shapes",
+          "caption": "Trees — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.42,
+              0.96,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-trees-after.jpg",
+          "alt": "Green crowns, under the shared bar",
+          "caption": "Trees — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-house-before.jpg",
+          "alt": "The old green and brown controls",
+          "caption": "House playground — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.27,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-house-after.jpg",
+          "alt": "The same controls in the shared look",
+          "caption": "House playground — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-queue-before.jpg",
+          "alt": "The page before, without a bar",
+          "caption": "Building queue — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-tool-pages-queue-after.jpg",
+          "alt": "The page in the shared look",
+          "caption": "Building queue — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
       "where": [
