@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## End walls of post-war housing read from photos, and flats that lost their top floor (2026-12-25)
+
+- **"is this building really single windows on that wall?" (David, Archimedesplantsoen, pand 0363100012105838):** yes, four, one a floor, but by the right-hand corner; the
+  draw of earlier today had put them in the middle. A draw per block has the right number of windows for the city and the wrong wall nearly everywhere: only about one in eight of the
+  windows stood where the photo has one.
+- **Read instead:** `end-walls-list.ts` lists the walls, `end-wall-photos.ts` cuts each out of a panorama, straight and to scale, `end-wall-model.py` finds windows and doors
+  (Faster R-CNN on Open Images, Apache 2.0, on this machine's processor: no paid reading), `end-wall-reads.ts` cleans them and publishes `ends` in `read-fronts.json`.
+  Of 8,825 walls in Amsterdam 3,378 are read, 658 of them blank; 2,572 that no photo shows take the reading of the nearest wall of the same size and year within 150 m,
+  mirrored when it looks the other way (46 % of the openings agree where both are read); 2,875 keep the draw, and so do the towns around the city.
+- 108 random walls beside their photos: about 95 right or nearly so. The rest mostly miss a small, round or ribbon window.
+- **What did not work:** four photos on one sheet (half the windows lost), a smaller picture or fewer proposals (5 to 20 % lost), a blank verdict from more than 22 m off or
+  behind greenery (left unsettled now). Half precision on the processor doubles the speed for one box in 71.
+- **Flats without their top floor:** the same block drew a steep tiled roof by chance and took 4.2 m of wall for it. Post-war flats of 10.5 m or more on which the laser saw no
+  saddle keep their wall up to their height now (`postwarFlat`, roofMesh.ts): 316 in Amsterdam. On photos of 20 of them every wall that could be seen runs to the top.
 ## Shop doors a rider can see (2026-12-25)
 
 - David on Albert Heijn, Damrak 89: "will this shop still have a door? do shops get doors?" There was one, at the far end, drawn as one more pane in the window's own thin frame. Citywide count

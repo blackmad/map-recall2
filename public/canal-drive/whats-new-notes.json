@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Windows on the ends of post-war flats stand where they really are",
+      "text": "The ends of about 5,900 rows and flats in Amsterdam now have the windows and doors that street photos show, in the right place, or a plain wall where there are none. Before, their number and place were a guess. Some 320 flats also get back a top floor that a steep roof had taken.",
+      "where": [
+        4.94498,
+        52.35272
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-end-walls-read-archimedes-before.jpg",
+          "alt": "The end of a flat with one window a floor in the middle, cut off by a steep roof",
+          "caption": "Archimedesplantsoen — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0,
+              0.25,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-end-walls-read-archimedes-after.jpg",
+          "alt": "The same end four floors high, its windows by the right corner",
+          "caption": "Archimedesplantsoen — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-end-walls-read-corner-before.jpg",
+          "alt": "The end of a white flat with two columns of narrow windows",
+          "caption": "Lodewijk van Deysselstraat — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0,
+              0.35,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-end-walls-read-corner-after.jpg",
+          "alt": "The same end with one column of wide windows by the right corner",
+          "caption": "Lodewijk van Deysselstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Shops step down to the pavement",
       "text": "Some shops stood up to a metre too high, with a tall wall under the window and a door you could not reach, because a higher yard behind them held the building up. 100 of them now stand on their own pavement.",
       "where": [
