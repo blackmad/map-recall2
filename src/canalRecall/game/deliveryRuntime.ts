@@ -6,23 +6,27 @@
  * A shift: the ride opens at an oliebollen stand with the first bag already in
  * the basket and its directions on the ticket. Nothing is asked, no route line,
  * no needle until the last help step, the door marked only from 40 m, enamel
- * signs on the corners near the rider. At the door the ticket turns into the
- * customer's thanks for a few seconds while the bike keeps moving, then the
- * next bag starts from where the rider is: the ride never stops or reloads
+ * signs on the corners near the rider. At the end of a leg the bike stops by
+ * itself, someone opens a front door, takes the bag and says one line about
+ * their street (deliveryScene/door.ts, doorLines.ts); then, or as soon as the
+ * rider asks, the next bag starts from where the bike stands. Nothing reloads
  * between doors. After the last door the arrival card sums up the shift.
  */
 import {
-  dealOrder, decodeCorners, deliveryEnabled, DELIVERY_CORNERS_FILE, gradeFor, metresBetween, nextHelp, pathFromRider, pickStand, routeWay,
-  sayFromHere, sayWay, seededRandom, SHIFT_DOORS, shiftSummary, signPosts, streetWeights, warmthOf, wayTrouble,
+  approachSpeed, dealOrder, decodeCorners, deliveryEnabled, DELIVERY_CORNERS_FILE, gradeFor, HAND_OVER_M, handOverNow, metresBetween, nextHelp, pathFromRider, pickStand, routeWay,
+  sayFromHere, sayWay, seededRandom, SHIFT_DOORS, shiftSummary, signPosts, STANDS_AT_M, streetWeights, warmthOf, wayTrouble,
   type Corner, type DeliveryCornersFile, type HelpStep, type Order, type OrderResult, type RouteSample, type RouteWay, type Stand, type WaySay,
 } from './delivery';
 import { inkMap, signStrip, type ArrivalCardModel } from './arrivalCard';
 import { drawEnamelSign, enamelSignLayout } from '../enamelSign';
 import { worldToLatLng } from '../runShareCard';
-import type { DeliveryScene, ScenePlace } from '../engine/deliveryLayer';
+import type { DeliveryScene, MeetPlace, ScenePlace } from '../engine/deliveryLayer';
 import type { RideHudGoal } from './rideHud';
 import { rideWords, type RiderNetwork } from './wordRider';
-import { t as tr } from '../../i18n/index.ts';
+import { DOOR_LINES_FILE, doorLine, readSeconds, type DoorLinesFile } from './doorLines';
+import type { Look } from '../deliveryScene/look';
+import { DOOR_REACH_M, DOORSTEP_M, meetPlace, pickDoor, type DoorStage } from '../deliveryScene/door';
+import { language, t as tr } from '../../i18n/index.ts';
 
 /** An unattended door is marked from this close (the design's 40 m). */
 export const CUSTOMER_VISIBLE_M = 40;
@@ -59,14 +63,18 @@ const waySay = (): WaySay => ({
 /** The customer steps out when the rider is this close; the stall stands at the first of these distances that has room. */
 const CUSTOMER_OUT_M = 110;
 const STALL_AHEAD_M = [13, 17, 22, 28];
-/** The customer stands this far ahead of where the bag is handed over, the door itself first. */
-const CUSTOMER_AHEAD_M = [13, 15, 17, 11, 20, 23];
+/** With no wall near for a door, the customer waits on the pavement this far ahead of where the bike stops. */
+const CUSTOMER_AHEAD_M = [6, 7, 5, 8.5, 10, 12, 15];
+/** Sideways per metre ahead for them: the rider looks round to whoever it is. */
+const BESIDE = 0.8;
 /** Sideways per metre ahead that a portrait phone still shows. */
 const IN_VIEW = 0.3;
-/** The bag is handed over this close to the door: the ordinary finish ring (26 m) is across the street from it. */
-const HAND_OVER_M = 12;
-/** Seconds the customer's thanks stays on the ticket before the next bag. */
-const DOOR_SECONDS = 5;
+/** The door opens when the rider is this close to the end of the leg: late enough to be seen from round the corner. */
+const DOOR_OPENS_M = 28;
+/** From the first place the bag can be handed over to where the bike stands. */
+const STOPPING_M = HAND_OVER_M - STANDS_AT_M;
+/** The speed limit while the bag changes hands: standing still, but not 0, which means no limit. */
+const STANDING = 0.02 * PIXELS_PER_METER;
 /** The lit area on the minimap: this wide, and its centre this far off the door so it does not point at it. */
 const AREA_RADIUS_M = 170;
 const AREA_OFFSET_M = 90;
@@ -75,6 +83,7 @@ const SAMPLE_M = 8;
 
 type Point = { x: number; y: number };
 type LatLngPoint = { lat: number; lng: number };
+type LngLat = { lng: number; lat: number };
 type RecallFeatureLike = { name: string; type: string; cityId: string; center: [number, number] };
 
 interface CornerSet { corners: Corner[]; weights: Map<string, number> }
@@ -103,7 +112,15 @@ export interface DeliveryRound {
   /** The customer has been put on the pavement (once the buildings there are loaded). */
   waiting: boolean;
   /** Someone stands there, so the door needs no other mark. */
+  /** The closest this leg has come to its door, metres. */
+  nearestM: number;
   atDoor: boolean;
+  /** Where they stand, and what they are doing: behind a front door, or on the pavement from the start ('open') when no wall is near. */
+  door: { stage: DoorStage; world: Point } | null;
+  /** What the customer says about the street, or null for a plain thank-you. */
+  line: string | null;
+  /** The shift's top speed, px/s, given back after each door. */
+  speed: number;
   stall: ScenePlace | null;
   /** Ride time at which the next bag starts. */
   doorUntil: number;
@@ -140,6 +157,10 @@ interface DeliveryHost {
     setDeliveryCargo?(bags: number | null): void;
     camViewNow?(): string;
     setCamView?(view: string, remember?: boolean): void;
+    actDelivery?(stage: DoorStage, from?: LngLat | null): LngLat | null;
+    wallsNear?(lngLat: [number, number], radiusM: number): Array<[[number, number], [number, number]]>;
+    lookFrom?(at: [number, number], heading: Point): Look | null;
+    fpsLookToward?(bearingDeg: number | null): void;
     insideBuilding?(lngLat: [number, number], reachM?: number): boolean;
     isWater(x: number, y: number, loader: unknown): boolean;
   };
@@ -168,6 +189,7 @@ interface DeliveryHost {
   _delivery?: DeliveryRound | null;
   _faceTo?: number | null;
   _deliveryCorners?: CornerSet | null;
+  _deliveryLines?: DoorLinesFile | null;
   _deliveryLoading?: Promise<CornerSet> | null;
   _deliveryHudKey?: string;
   routeTo?: unknown;
@@ -190,6 +212,11 @@ class GameDeliveryRuntime {
   async _deliveryLoadCorners(this: Self): Promise<CornerSet> {
     if (this._deliveryCorners) return this._deliveryCorners;
     const base = this._activeCity().extractPath || '/data/extracts/amsterdam';
+    // The customers' lines may come late or never: then they say a plain thank-you.
+    if (this._deliveryLines === undefined) {
+      this._deliveryLines = null;
+      void fetch(`${base}/${DOOR_LINES_FILE}`).then(response => (response.ok ? response.json() : null)).then((file: DoorLinesFile | null) => { this._deliveryLines = file; }).catch(() => undefined);
+    }
     this._deliveryLoading ??= fetch(`${base}/${DELIVERY_CORNERS_FILE}`)
       .then(response => (response.ok ? response.json() : null))
       .then((file: DeliveryCornersFile | null) => decodeCorners(file))
@@ -215,7 +242,7 @@ class GameDeliveryRuntime {
     if (!order) { this._runFinishAction('route'); return; }
     this._delivery = {
       stand, rand, results: [], current: order, phase: 'loading',
-      help: [], way: '', answer: '', shortestM: 0, startPx: 0, plan: null, tries: 0, passed: new Set(), waiting: false, atDoor: false, stall: null, doorUntil: 0, camera: null,
+      help: [], way: '', answer: '', shortestM: 0, startPx: 0, plan: null, tries: 0, passed: new Set(), waiting: false, nearestM: Infinity, atDoor: false, door: null, line: null, speed: 0, stall: null, doorUntil: 0, camera: null,
     };
     // The fly-over intro shows the whole route, door included: a shift never plays it.
     this._skipNextIntro = true;
@@ -238,6 +265,7 @@ class GameDeliveryRuntime {
     if (this._delivery?.camera) this.vectorMap.setCamView?.(this._delivery.camera, false);
     this.vectorMap.setDeliveryScene?.(null);
     this.vectorMap.setDeliveryCargo?.(null);
+    this.vectorMap.fpsLookToward?.(null);
     this.track.hideStartTag = false;
     if (this.player) this.player.speedLimit = null;
     this._delivery = null;
@@ -260,8 +288,16 @@ class GameDeliveryRuntime {
         this._deliverySetOff();
       }
       if (round.phase === 'door' && round.tries < PLAN_TRIES) this._deliveryPlan();
-      if (round.phase === 'riding') this._deliveryCustomer();
-      if (round.phase === 'riding' && this.input.wasPressed('KeyH')) this._deliveryHelp();
+      if (round.phase === 'riding') {
+        this._deliveryCustomer();
+        if (round.speed && this.player && this.track.finishPoint) {
+          this.player.speedLimit = approachSpeed(this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER, round.speed / PIXELS_PER_METER, this.player.speed / PIXELS_PER_METER) * PIXELS_PER_METER;
+        }
+      }
+      if (this.input.wasPressed('KeyH')) this._deliveryHelp();
+      if (round.phase === 'door' && round.door && this.player) {
+        this.vectorMap.fpsLookToward?.(Math.atan2(round.door.world.x - this.player.x, this.player.y - round.door.world.y) * 180 / Math.PI);
+      }
       if (round.phase === 'door' && this.raceTime >= round.doorUntil) this._deliveryNext();
       // Prefs re-applied mid-ride (settings) would turn the line and needle back on.
       const needle = this._deliveryNeedle();
@@ -288,7 +324,7 @@ class GameDeliveryRuntime {
       this.vectorMap.setCamView?.('fps', false);
     }
     const speed = Number(new URLSearchParams(globalThis.location?.search ?? '').get('deliverySpeed')) || TOP_SPEED;
-    this.player!.speedLimit = speed * PIXELS_PER_METER;
+    this.player!.speedLimit = round.speed = speed * PIXELS_PER_METER;
     this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
     // A narrow street has no room for a stall on its pavement: then half on the kerb, as a real one would be.
     round.stall = this._deliveryInView(this.player!, this.player!.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
@@ -299,9 +335,9 @@ class GameDeliveryRuntime {
    * ahead, a little to the right or else the left, never further aside than a portrait phone shows. The first of
    * `rooms` that fits anywhere wins, so a narrow street gets a tighter place and not none.
    */
-  _deliveryInView(this: Self, eye: Point, heading: number, aheads: readonly number[], fromSideM: number, rooms: ReadonlyArray<{ roadM: number; wallM: number }>): ScenePlace | null {
+  _deliveryInView(this: Self, eye: Point, heading: number, aheads: readonly number[], fromSideM: number, rooms: ReadonlyArray<{ roadM: number; wallM: number }>, aside = IN_VIEW): ScenePlace | null {
     for (const room of rooms) for (const aheadM of aheads) for (const hand of [1, -1]) {
-      for (let sideM = fromSideM; sideM <= aheadM * IN_VIEW; sideM += 0.5) {
+      for (let sideM = fromSideM; sideM <= aheadM * aside; sideM += 0.5) {
         const place = this._deliveryStand({
           x: eye.x + (Math.cos(heading) * aheadM - Math.sin(heading) * hand * sideM) * PIXELS_PER_METER,
           y: eye.y + (Math.sin(heading) * aheadM + Math.cos(heading) * hand * sideM) * PIXELS_PER_METER,
@@ -316,18 +352,77 @@ class GameDeliveryRuntime {
   _deliveryCustomer(this: Self): void {
     const round = this._delivery!;
     const finish = this.track.finishPoint;
+    if (round.door?.stage === 'shut' && finish && this.player && this.track.getDistanceToFinish(this.player.x, this.player.y) < DOOR_OPENS_M * PIXELS_PER_METER) this._deliveryAct('open');
     if (round.waiting || !finish || !this.player || this.track.getDistanceToFinish(this.player.x, this.player.y) > CUSTOMER_OUT_M * PIXELS_PER_METER) return;
     round.waiting = true;
-    const path = this.routePath ?? [];
+    // The way they really come: a rider who went astray arrives from another side than planned.
+    const now = this._deliveryRoute(finish), path = now.length > 1 ? now : this.routePath ?? [];
     // Where the bag changes hands, and the way the rider looks there: the customer stands in that view.
     const from = pointBefore(path, finish, HAND_OVER_M * PIXELS_PER_METER) ?? this.player;
     const heading = Math.atan2(finish.y - from.y, finish.x - from.x);
+    if (this._deliveryFrontDoor(from, heading)) return;
     // After a real pavement, the edge of the carriageway (a quay), then the side of a lane from wall to wall (the Jordaan).
     const lane = { roadM: -3, wallM: 0.2 };
-    const spot = this._deliveryInView(from, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane])
-      ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: from });
+    const stop = { x: from.x + Math.cos(heading) * STOPPING_M * PIXELS_PER_METER, y: from.y + Math.sin(heading) * STOPPING_M * PIXELS_PER_METER };
+    const spot = this._deliveryInView(stop, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane], BESIDE)
+      ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: stop });
     round.atDoor = !!spot;
-    this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length } });
+    const world = spot && this.osmLoader?.latLngToWorld?.(spot.lat, spot.lng);
+    const walk = world && this._deliveryMeet(stop, world, null);
+    if (walk) round.door = { stage: 'open', world: walk.world };
+    this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length, meet: walk?.meet } });
+  }
+
+  /** A front door for this leg, in the wall that reads best from where the bike will stand. False when none will do. */
+  _deliveryFrontDoor(this: Self, from: Point, heading: number): boolean {
+    const round = this._delivery!, map = this.vectorMap, M = PIXELS_PER_METER;
+    const facing = { x: Math.cos(heading), y: Math.sin(heading) };
+    const rider = { x: from.x / M + facing.x * STOPPING_M, y: from.y / M + facing.y * STOPPING_M };
+    const here = this._deliveryLatLng({ x: rider.x * M, y: rider.y * M }), toWorld = this.osmLoader?.latLngToWorld;
+    // Without the houses drawn in full there is no telling where their walls are.
+    const look = here && map.lookFrom?.([here.lng, here.lat], facing);
+    if (!here || !look || !toWorld || !map.wallsNear) return false;
+    const point = ([lng, lat]: [number, number]): Point => { const p = toWorld.call(this.osmLoader, lat, lng); return { x: p.x / M, y: p.y / M }; };
+    const inside = (p: Point, reachM: number): boolean => { const ll = this._deliveryLatLng({ x: p.x * M, y: p.y * M }); return !ll || !!map.insideBuilding?.([ll.lng, ll.lat], reachM); };
+    const pick = pickDoor({
+      walls: map.wallsNear([here.lng, here.lat], DOOR_REACH_M[1]).map(([a, b]) => ({ a: point(a), b: point(b) })),
+      rider, facing,
+      free: p => !inside(p, 0.1) && !map.isWater(p.x * M, p.y * M, this.osmLoader),
+      clear: (a, b) => {
+        const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y));
+        return Array.from({ length: n }, (_, i) => (i + 1) / n).every(t => !inside({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, 0));
+      },
+      onStreet: p => {
+        const road = this.track.getNearestRoad(p.x * M, p.y * M);
+        return !!road && this.track.segments?.[road.segIdx]?.name === round.current.street;
+      },
+      front: (at, out) => look.front({ x: at.x - rider.x, y: at.y - rider.y }, out),
+      seen: p => [1, 1.6].every(up => look.seen({ x: p.x - rider.x, y: p.y - rider.y }, up)),
+    });
+    const wall = pick && this._deliveryLatLng({ x: pick.at.x * M, y: pick.at.y * M });
+    if (!pick || !wall) return false;
+    round.atDoor = true;
+    const stop = { x: rider.x * M, y: rider.y * M };
+    const { meet, world } = this._deliveryMeet(stop, { x: (pick.at.x + pick.out.x * DOORSTEP_M) * M, y: (pick.at.y + pick.out.y * DOORSTEP_M) * M }, pick.out);
+    round.door = { stage: 'shut', world };
+    // World y points south; a model's front is north at yaw 0.
+    map.setDeliveryScene?.({ stall: round.stall, customer: { ...wall, yaw: Math.atan2(-pick.out.y, pick.out.x) - Math.PI / 2, look: round.results.length, door: true, meet } });
+    return true;
+  }
+
+  /** Where they meet a bike standing at `stop`, coming from `home`. World points; `out`: the way their wall faces. */
+  _deliveryMeet(this: Self, stop: Point, home: Point, out: Point | null): { meet: MeetPlace | null; world: Point } {
+    const M = PIXELS_PER_METER, p = meetPlace({ x: stop.x / M, y: stop.y / M }, { x: home.x / M, y: home.y / M }, out), world = { x: p.x * M, y: p.y * M };
+    const ll = this._deliveryLatLng(world), road = this.track.getNearestRoad(world.x, world.y);
+    return { meet: ll && { ...ll, road: !!road && road.dist < road.width }, world };
+  }
+
+  _deliveryAct(this: Self, stage: DoorStage): void {
+    const round = this._delivery!;
+    if (round.door) round.door.stage = stage;
+    const met = this.vectorMap.actDelivery?.(stage, stage === 'took' && this.player ? this._deliveryLatLng(this.player) : null);
+    // They come to the bike where it stands, and that is where the rider looks.
+    if (met && round.door) round.door.world = this.osmLoader?.latLngToWorld?.(met.lat, met.lng) ?? round.door.world;
   }
 
   /** Whether something can stand at `at`: `roadM` clear of every carriageway, `wallM` of every building, and dry. */
@@ -369,8 +464,14 @@ class GameDeliveryRuntime {
     round.tries = 0;
     round.passed = new Set([round.current.id]);
     round.way = sayWay(this._deliveryWay(path, this.player!.angle, round.current.street), waySay());
+    this.player!.speedLimit = round.speed || null;
+    this.vectorMap.fpsLookToward?.(null);
+    // They go back in and shut the door; the next customer takes their place in the scene.
+    if (round.door) this._deliveryAct('bye');
+    else this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
     round.waiting = round.atDoor = false;
-    this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
+    round.nearestM = Infinity;
+    round.door = null;
   }
 
   /**
@@ -436,7 +537,9 @@ class GameDeliveryRuntime {
   _deliveryDoor(this: Self): boolean {
     const round = this._delivery;
     if (round?.phase !== 'riding') return !!round;
-    if (this.track.getDistanceToFinish(this.player!.x, this.player!.y) / PIXELS_PER_METER > HAND_OVER_M) return true;
+    const awayM = this.track.getDistanceToFinish(this.player!.x, this.player!.y) / PIXELS_PER_METER;
+    round.nearestM = Math.min(round.nearestM, awayM);
+    if (!handOverNow(awayM, this.player!.speed / PIXELS_PER_METER, round.nearestM)) return true;
     const riddenM = this._deliveryRiddenM();
     const warmth = warmthOf({ riddenM, shortestM: round.shortestM, help: round.help });
     const result: OrderResult = {
@@ -445,7 +548,11 @@ class GameDeliveryRuntime {
     };
     round.results.push(result);
     round.phase = 'door';
-    round.doorUntil = this.raceTime + DOOR_SECONDS;
+    round.line = doorLine(this._deliveryLines, round.current.street, language(), tr(`delivery.hello.${((round.results.length - 1) % 4) + 1}` as 'delivery.hello.1'));
+    round.doorUntil = this.raceTime + readSeconds(round.line);
+    // The bike stops for it, and the rider looks at whoever it is.
+    this.player!.speedLimit = STANDING;
+    this._deliveryAct('took');
     this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round.results.length);
     this._deliveryGrade(result);
     return true;
@@ -471,15 +578,17 @@ class GameDeliveryRuntime {
         reveal: earned || undefined,
       },
       needleDeg: this._deliveryNeedle() ? needleDeg : null,
-      line: last ? tr(`delivery.door.${((number - 1) % 4) + 1}` as 'delivery.door.1') : round.answer || round.way,
+      line: last ? round.line ?? tr(`delivery.door.${((number - 1) % 4) + 1}` as 'delivery.door.1') : round.answer || round.way,
       // Once the steps are spent H gives the way from here again, so nobody is ever stuck.
-      help: last ? null : { id: step ?? 'again', label: tr(`delivery.help.${step ?? 'ask'}`) },
+      help: last ? { id: 'next', label: tr(number < SHIFT_DOORS ? 'delivery.nextBag' : 'delivery.lastBag') } : { id: step ?? 'again', label: tr(`delivery.help.${step ?? 'ask'}`) },
     };
   }
 
   /** The next help step: the way from here in words, the area lit on the minimap, the needle; then the words again. */
   _deliveryHelp(this: Self): void {
     const round = this._delivery;
+    // At the door the same button moves on.
+    if (round?.phase === 'door') { round.doorUntil = 0; return; }
     if (round?.phase !== 'riding') return;
     const step = nextHelp(round.help);
     if (step) round.help = [...round.help, step];

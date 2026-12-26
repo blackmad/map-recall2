@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## A door opens at every delivery (2026-12-26)
+
+- **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
+  four fixed lines. Still behind `?delivery=1`; no clock, no points, no sound.
+- **What happens:** near the address a front door opens, someone steps out, waves and walks up to where the bike will stop. The bag flies from the crate to their hand, the rider's head turns to them and the ticket
+  says their line. They wait as long as it takes to read (6 to 13 s of ride time) or until "Next bag", then go in and shut the door. In a first try they stayed on the step: at 8 to 15 m nobody could see their face.
+- **The lines** (`scripts/delivery/door-lines.txt`, `npm run build:door-lines`): written by hand for 529 of the 812 streets, about 99 % of the doors dealt, each only from the city register's own explanation of
+  the name; Dutch riders hear the register's sentence. The build refuses a street the register does not explain. The register has a few wrong texts (Lindengracht: "a beuk is a beech"); those were written around.
+- **Where the door goes** (`deliveryScene/door.ts`): on a wall near the bike's stopping place, facing it. The outline of a house is not where its drawn front stands (up to 0.4 m out, more with steps), and the drawn
+  walls exist only on the graphics card. So once per delivery the game draws the houses into two 320 x 224 pictures of distances from the rider's eye (`engine/lookProbe.ts`, `deliveryScene/look.ts`) and puts the door on
+  a front that is flat and in view. Glass is left out of those pictures, so a shop window counts as a hole. No good front, or houses not loaded yet: the customer walks up from the pavement.
+- **The hall** (`engine/throughDoor.ts`): the house is solid, so hall, leaf and whoever is still inside keep their place on screen but take the opening's depth, and nothing shows outside it. Clearing the depth inside
+  the opening first did not work: drawn before the wall it is painted over, drawn after it the wall is already nearer.
+- **Stopping:** the bike eases off over the last 20 m and stands 4 to 5 m before the door's place on the road at any speed (before, it stopped anywhere from 4 to 12 m away). Fact cards wait while the customer talks.
+- The sun's shadow map is drawn anew only every so often, so a walking figure's shadow lagged behind it: they have a soft spot under their feet instead.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

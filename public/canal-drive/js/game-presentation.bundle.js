@@ -1115,6 +1115,12 @@
     "delivery.door.2": "\u201COliebollen! The kids have been at the window all morning.\u201D",
     "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
     "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
+    "delivery.nextBag": "Next bag",
+    "delivery.lastBag": "Finish the shift",
+    "delivery.hello.1": "Thank you!",
+    "delivery.hello.2": "Lovely, they smell good!",
+    "delivery.hello.3": "There they are!",
+    "delivery.hello.4": "Just in time!",
     "delivery.door.sign": "On your sign wall",
     "delivery.shift.header": "Basket empty",
     "delivery.shift.place": "Every bag delivered",
@@ -2008,6 +2014,12 @@
     "delivery.door.2": "\u201COliebollen! De kinderen staan al de hele ochtend voor het raam.\u201D",
     "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
     "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
+    "delivery.nextBag": "Volgende zak",
+    "delivery.lastBag": "Klaar voor vandaag",
+    "delivery.hello.1": "Dank je wel!",
+    "delivery.hello.2": "Heerlijk, wat ruiken ze goed!",
+    "delivery.hello.3": "Daar zijn ze!",
+    "delivery.hello.4": "Precies op tijd!",
     "delivery.door.sign": "Aan je bordenmuur",
     "delivery.shift.header": "Mand leeg",
     "delivery.shift.place": "Alle zakken bezorgd",
@@ -9567,6 +9579,19 @@
     }
     return [...posts.values()].sort((x, y) => metresBetween(x, here) - metresBetween(y, here));
   }
+  var HAND_OVER_M = 12;
+  var STANDS_AT_M = 5;
+  var BRAKE_MPS2 = 7;
+  var ROLL_M = 0.9;
+  var ROLL_UP_MPS = 2;
+  var LAG_S = 0.45;
+  function approachSpeed(distanceM2, topMps, speedMps) {
+    return Math.min(topMps, Math.max(ROLL_UP_MPS, Math.sqrt(2 * BRAKE_MPS2 * Math.max(0, distanceM2 - STANDS_AT_M - speedMps * LAG_S))));
+  }
+  function handOverNow(distanceM2, speedMps, nearestM) {
+    if (distanceM2 > HAND_OVER_M) return false;
+    return distanceM2 <= STANDS_AT_M + ROLL_M || Math.abs(speedMps) < 0.5 || distanceM2 > nearestM + 0.5;
+  }
 
   // src/canalRecall/game/arrivalCard.ts
   var MAX_STRIP_SIGNS = 6;
@@ -9639,7 +9664,7 @@
     return `500 condensed ${size}px ${family}`;
   }
   function enamelSignLayout(measure, opts) {
-    const { x, top, height } = opts;
+    const { x, top: top2, height } = opts;
     const family = opts.family ?? enamelTheme.fontSign;
     const padX = Math.round(height * 0.38);
     const maxFont = Math.round(height * 0.68);
@@ -9656,11 +9681,11 @@
     const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
     return {
       x,
-      y: top,
+      y: top2,
       width,
       height,
       // Capitals are 0.7 of the type size.
-      baseline: Math.round(top + height / 2 + size * 0.35),
+      baseline: Math.round(top2 + height / 2 + size * 0.35),
       fontSize: size,
       text,
       radius: Math.max(3, Math.round(height * 0.17))
@@ -9844,6 +9869,110 @@
     }
   }
 
+  // src/canalRecall/game/doorLines.ts
+  var DOOR_LINES_VERSION = 1;
+  var DOOR_LINES_FILE = "delivery-door-lines.json";
+  function doorLine(file, street, language2, greeting) {
+    if (file?.version !== DOOR_LINES_VERSION) return null;
+    const lines = language2 === "nl" ? file.nl : file.en;
+    const line = typeof lines[street] === "string" ? lines[street] : null;
+    return line ? `\u201C${greeting} ${line.replace(/“/g, "\u2018").replace(/”/g, "\u2019")}\u201D` : null;
+  }
+  function readSeconds(line) {
+    return Math.min(13, Math.max(6, 3 + (line?.length ?? 0) / 14));
+  }
+
+  // src/canalRecall/markets/stallKit.ts
+  var STALL = {
+    length: 4,
+    /** The canvas is as long as the frame pitch (frame + placer.ts STALL_GAP_M): neighbouring roofs butt into one tunnel. */
+    roofLength: 4.3,
+    depth: 2.2,
+    post: 0.05,
+    counterH: 0.9,
+    counterDepth: 1,
+    counterT: 0.06,
+    roofFrontZ: 2.4,
+    roofBackZ: 2.8,
+    overhang: 0.5,
+    valance: 0.28,
+    backSheetBottom: 0.9,
+    /** Ten Kate parasol: a rectangular pyramid over the table, its pole at the table's back edge. */
+    parasolW: 4.1,
+    parasolD: 2.8,
+    parasolEdgeZ: 2.35,
+    parasolPeakZ: 2.95,
+    parasolValance: 0.16
+  };
+  var S = STALL;
+  var L = S.length / 2;
+  var SKIRT_X = STALL.roofLength / 2 - 0.01;
+  var top = S.counterH;
+  var gx0 = -L + 0.2;
+  var gx1 = L - 0.2;
+  var gy0 = -S.counterDepth + 0.08;
+
+  // src/canalRecall/deliveryScene/door.ts
+  var DOOR = { width: 1.04, height: 2.24, fanlight: 0.5, frame: 0.15, proud: 0.12, hall: 2.2, step: 0.13 };
+  var DOOR_FRONT_M = DOOR.width + 2 * DOOR.frame + 0.2;
+  var DOORSTEP_M = 1;
+  var UNEVEN_M = 0.5;
+  var OFF_M = 0.9;
+  function frontOffset(points) {
+    const hits = points.filter((v) => v !== null);
+    if (hits.length < points.length * 0.9) return null;
+    const most = Math.max(...hits), least = Math.min(...hits);
+    return most - least > UNEVEN_M || Math.abs(most) > OFF_M ? null : most;
+  }
+  var TRIES = 60;
+  var DOOR_REACH_M = [3, 15];
+  var LIKED_M = 6.5;
+  var HEAD_TURN = Math.PI * 0.42;
+  function pickDoor({ walls, rider, facing, free, clear, onStreet, front, seen }) {
+    const found = [];
+    for (const { a, b } of walls) {
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len < DOOR_FRONT_M + 0.6) continue;
+      const u = { x: (b.x - a.x) / len, y: (b.y - a.y) / len };
+      const side = (rider.x - a.x) * -u.y + (rider.y - a.y) * u.x > 0 ? 1 : -1;
+      const out = { x: -u.y * side, y: u.x * side };
+      const margin = DOOR_FRONT_M / 2 + 0.3, steps = Math.max(1, Math.round((len - 2 * margin) / 0.7));
+      for (let i = 0; i <= steps; i++) {
+        const t2 = len - 2 * margin <= 0 ? len / 2 : margin + (len - 2 * margin) * i / steps;
+        const at = { x: a.x + u.x * t2, y: a.y + u.y * t2 };
+        const to = { x: at.x - rider.x, y: at.y - rider.y }, d = Math.hypot(to.x, to.y);
+        if (d < DOOR_REACH_M[0] || d > DOOR_REACH_M[1]) continue;
+        const square = -(to.x * out.x + to.y * out.y) / d;
+        const turn = Math.acos(Math.max(-1, Math.min(1, (to.x * facing.x + to.y * facing.y) / d)));
+        if (square < 0.42 || turn > HEAD_TURN) continue;
+        found.push({ cost: Math.abs(d - LIKED_M) / 5 + (1 - square) * 1.6 + turn * 0.7 + (onStreet && !onStreet(at) ? 0.8 : 0), pick: { at, out } });
+      }
+    }
+    found.sort((p, q) => p.cost - q.cost);
+    let tries = 0, second = null;
+    for (const { pick: pick2 } of found.slice(0, 80)) {
+      const { at, out } = pick2, across = { x: -out.y, y: out.x };
+      const stand = (along, off2) => ({ x: at.x + across.x * along + out.x * off2, y: at.y + across.y * along + out.y * off2 });
+      if (![[0, DOORSTEP_M], [-DOOR_FRONT_M / 2, 0.45], [DOOR_FRONT_M / 2, 0.45], [0, 0.45]].every(([s, o]) => free(stand(s, o)))) continue;
+      if (!clear(rider, stand(0, 0.5))) continue;
+      if (front && ++tries > TRIES) break;
+      const off = front ? frontOffset(front(at, out)) : 0;
+      if (off === null) continue;
+      const door = { at: { x: at.x + out.x * off, y: at.y + out.y * off }, out };
+      if (!seen || seen({ x: door.at.x + out.x * DOORSTEP_M, y: door.at.y + out.y * DOORSTEP_M })) return door;
+      second ??= door;
+    }
+    return second;
+  }
+  var MEET_M = 3.4;
+  var ASIDE = 0.26;
+  function meetPlace(bike, home, out) {
+    const to = { x: home.x - bike.x, y: home.y - bike.y }, d = Math.hypot(to.x, to.y);
+    if (d <= MEET_M) return home;
+    const u = { x: to.x / d, y: to.y / d }, side = out && -u.y * out.x + u.x * out.y < 0 ? -1 : 1, a = out ? ASIDE * side : 0;
+    return { x: bike.x + (u.x * Math.cos(a) - u.y * Math.sin(a)) * MEET_M, y: bike.y + (u.x * Math.sin(a) + u.y * Math.cos(a)) * MEET_M };
+  }
+
   // src/canalRecall/game/deliveryRuntime.ts
   var CUSTOMER_VISIBLE_M = 40;
   var CORNER_SIGN_M = 70;
@@ -9865,10 +9994,12 @@
   });
   var CUSTOMER_OUT_M = 110;
   var STALL_AHEAD_M = [13, 17, 22, 28];
-  var CUSTOMER_AHEAD_M = [13, 15, 17, 11, 20, 23];
+  var CUSTOMER_AHEAD_M = [6, 7, 5, 8.5, 10, 12, 15];
+  var BESIDE = 0.8;
   var IN_VIEW = 0.3;
-  var HAND_OVER_M = 12;
-  var DOOR_SECONDS = 5;
+  var DOOR_OPENS_M = 28;
+  var STOPPING_M = HAND_OVER_M - STANDS_AT_M;
+  var STANDING = 0.02 * PIXELS_PER_METER;
   var AREA_RADIUS_M = 170;
   var AREA_OFFSET_M = 90;
   var SAMPLE_M = 8;
@@ -9880,6 +10011,12 @@
     async _deliveryLoadCorners() {
       if (this._deliveryCorners) return this._deliveryCorners;
       const base = this._activeCity().extractPath || "/data/extracts/amsterdam";
+      if (this._deliveryLines === void 0) {
+        this._deliveryLines = null;
+        void fetch(`${base}/${DOOR_LINES_FILE}`).then((response) => response.ok ? response.json() : null).then((file) => {
+          this._deliveryLines = file;
+        }).catch(() => void 0);
+      }
       this._deliveryLoading ??= fetch(`${base}/${DELIVERY_CORNERS_FILE}`).then((response) => response.ok ? response.json() : null).then((file) => decodeCorners(file)).catch(() => []).then((corners) => ({ corners, weights: streetWeights(corners) }));
       this._deliveryCorners = await this._deliveryLoading;
       return this._deliveryCorners;
@@ -9915,7 +10052,11 @@
         tries: 0,
         passed: /* @__PURE__ */ new Set(),
         waiting: false,
+        nearestM: Infinity,
         atDoor: false,
+        door: null,
+        line: null,
+        speed: 0,
         stall: null,
         doorUntil: 0,
         camera: null
@@ -9942,6 +10083,7 @@
       if (this._delivery?.camera) this.vectorMap.setCamView?.(this._delivery.camera, false);
       this.vectorMap.setDeliveryScene?.(null);
       this.vectorMap.setDeliveryCargo?.(null);
+      this.vectorMap.fpsLookToward?.(null);
       this.track.hideStartTag = false;
       if (this.player) this.player.speedLimit = null;
       this._delivery = null;
@@ -9965,8 +10107,16 @@
           this._deliverySetOff();
         }
         if (round.phase === "door" && round.tries < PLAN_TRIES) this._deliveryPlan();
-        if (round.phase === "riding") this._deliveryCustomer();
-        if (round.phase === "riding" && this.input.wasPressed("KeyH")) this._deliveryHelp();
+        if (round.phase === "riding") {
+          this._deliveryCustomer();
+          if (round.speed && this.player && this.track.finishPoint) {
+            this.player.speedLimit = approachSpeed(this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER, round.speed / PIXELS_PER_METER, this.player.speed / PIXELS_PER_METER) * PIXELS_PER_METER;
+          }
+        }
+        if (this.input.wasPressed("KeyH")) this._deliveryHelp();
+        if (round.phase === "door" && round.door && this.player) {
+          this.vectorMap.fpsLookToward?.(Math.atan2(round.door.world.x - this.player.x, this.player.y - round.door.world.y) * 180 / Math.PI);
+        }
         if (round.phase === "door" && this.raceTime >= round.doorUntil) this._deliveryNext();
         const needle = this._deliveryNeedle();
         if (this.routeOptions.line || this.routeOptions.arrow !== needle) this.routeOptions = { ...this.routeOptions, line: false, arrow: needle };
@@ -9989,7 +10139,7 @@
         this.vectorMap.setCamView?.("fps", false);
       }
       const speed = Number(new URLSearchParams(globalThis.location?.search ?? "").get("deliverySpeed")) || TOP_SPEED;
-      this.player.speedLimit = speed * PIXELS_PER_METER;
+      this.player.speedLimit = round.speed = speed * PIXELS_PER_METER;
       this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
       round.stall = this._deliveryInView(this.player, this.player.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
     }
@@ -9998,9 +10148,9 @@
      * ahead, a little to the right or else the left, never further aside than a portrait phone shows. The first of
      * `rooms` that fits anywhere wins, so a narrow street gets a tighter place and not none.
      */
-    _deliveryInView(eye, heading, aheads, fromSideM, rooms) {
+    _deliveryInView(eye, heading, aheads, fromSideM, rooms, aside = IN_VIEW) {
       for (const room of rooms) for (const aheadM of aheads) for (const hand of [1, -1]) {
-        for (let sideM = fromSideM; sideM <= aheadM * IN_VIEW; sideM += 0.5) {
+        for (let sideM = fromSideM; sideM <= aheadM * aside; sideM += 0.5) {
           const place = this._deliveryStand({
             x: eye.x + (Math.cos(heading) * aheadM - Math.sin(heading) * hand * sideM) * PIXELS_PER_METER,
             y: eye.y + (Math.sin(heading) * aheadM + Math.cos(heading) * hand * sideM) * PIXELS_PER_METER
@@ -10014,15 +10164,74 @@
     _deliveryCustomer() {
       const round = this._delivery;
       const finish = this.track.finishPoint;
+      if (round.door?.stage === "shut" && finish && this.player && this.track.getDistanceToFinish(this.player.x, this.player.y) < DOOR_OPENS_M * PIXELS_PER_METER) this._deliveryAct("open");
       if (round.waiting || !finish || !this.player || this.track.getDistanceToFinish(this.player.x, this.player.y) > CUSTOMER_OUT_M * PIXELS_PER_METER) return;
       round.waiting = true;
-      const path = this.routePath ?? [];
+      const now = this._deliveryRoute(finish), path = now.length > 1 ? now : this.routePath ?? [];
       const from = pointBefore(path, finish, HAND_OVER_M * PIXELS_PER_METER) ?? this.player;
       const heading = Math.atan2(finish.y - from.y, finish.x - from.x);
+      if (this._deliveryFrontDoor(from, heading)) return;
       const lane = { roadM: -3, wallM: 0.2 };
-      const spot = this._deliveryInView(from, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane]) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: from });
+      const stop = { x: from.x + Math.cos(heading) * STOPPING_M * PIXELS_PER_METER, y: from.y + Math.sin(heading) * STOPPING_M * PIXELS_PER_METER };
+      const spot = this._deliveryInView(stop, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane], BESIDE) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: stop });
       round.atDoor = !!spot;
-      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length } });
+      const world = spot && this.osmLoader?.latLngToWorld?.(spot.lat, spot.lng);
+      const walk = world && this._deliveryMeet(stop, world, null);
+      if (walk) round.door = { stage: "open", world: walk.world };
+      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length, meet: walk?.meet } });
+    }
+    /** A front door for this leg, in the wall that reads best from where the bike will stand. False when none will do. */
+    _deliveryFrontDoor(from, heading) {
+      const round = this._delivery, map = this.vectorMap, M = PIXELS_PER_METER;
+      const facing = { x: Math.cos(heading), y: Math.sin(heading) };
+      const rider = { x: from.x / M + facing.x * STOPPING_M, y: from.y / M + facing.y * STOPPING_M };
+      const here = this._deliveryLatLng({ x: rider.x * M, y: rider.y * M }), toWorld = this.osmLoader?.latLngToWorld;
+      const look = here && map.lookFrom?.([here.lng, here.lat], facing);
+      if (!here || !look || !toWorld || !map.wallsNear) return false;
+      const point = ([lng, lat]) => {
+        const p = toWorld.call(this.osmLoader, lat, lng);
+        return { x: p.x / M, y: p.y / M };
+      };
+      const inside = (p, reachM) => {
+        const ll = this._deliveryLatLng({ x: p.x * M, y: p.y * M });
+        return !ll || !!map.insideBuilding?.([ll.lng, ll.lat], reachM);
+      };
+      const pick2 = pickDoor({
+        walls: map.wallsNear([here.lng, here.lat], DOOR_REACH_M[1]).map(([a, b]) => ({ a: point(a), b: point(b) })),
+        rider,
+        facing,
+        free: (p) => !inside(p, 0.1) && !map.isWater(p.x * M, p.y * M, this.osmLoader),
+        clear: (a, b) => {
+          const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y));
+          return Array.from({ length: n }, (_, i) => (i + 1) / n).every((t2) => !inside({ x: a.x + (b.x - a.x) * t2, y: a.y + (b.y - a.y) * t2 }, 0));
+        },
+        onStreet: (p) => {
+          const road = this.track.getNearestRoad(p.x * M, p.y * M);
+          return !!road && this.track.segments?.[road.segIdx]?.name === round.current.street;
+        },
+        front: (at, out) => look.front({ x: at.x - rider.x, y: at.y - rider.y }, out),
+        seen: (p) => [1, 1.6].every((up) => look.seen({ x: p.x - rider.x, y: p.y - rider.y }, up))
+      });
+      const wall = pick2 && this._deliveryLatLng({ x: pick2.at.x * M, y: pick2.at.y * M });
+      if (!pick2 || !wall) return false;
+      round.atDoor = true;
+      const stop = { x: rider.x * M, y: rider.y * M };
+      const { meet, world } = this._deliveryMeet(stop, { x: (pick2.at.x + pick2.out.x * DOORSTEP_M) * M, y: (pick2.at.y + pick2.out.y * DOORSTEP_M) * M }, pick2.out);
+      round.door = { stage: "shut", world };
+      map.setDeliveryScene?.({ stall: round.stall, customer: { ...wall, yaw: Math.atan2(-pick2.out.y, pick2.out.x) - Math.PI / 2, look: round.results.length, door: true, meet } });
+      return true;
+    }
+    /** Where they meet a bike standing at `stop`, coming from `home`. World points; `out`: the way their wall faces. */
+    _deliveryMeet(stop, home, out) {
+      const M = PIXELS_PER_METER, p = meetPlace({ x: stop.x / M, y: stop.y / M }, { x: home.x / M, y: home.y / M }, out), world = { x: p.x * M, y: p.y * M };
+      const ll = this._deliveryLatLng(world), road = this.track.getNearestRoad(world.x, world.y);
+      return { meet: ll && { ...ll, road: !!road && road.dist < road.width }, world };
+    }
+    _deliveryAct(stage) {
+      const round = this._delivery;
+      if (round.door) round.door.stage = stage;
+      const met = this.vectorMap.actDelivery?.(stage, stage === "took" && this.player ? this._deliveryLatLng(this.player) : null);
+      if (met && round.door) round.door.world = this.osmLoader?.latLngToWorld?.(met.lat, met.lng) ?? round.door.world;
     }
     /** Whether something can stand at `at`: `roadM` clear of every carriageway, `wallM` of every building, and dry. */
     _deliveryStand(at, { roadM, wallM, toward }) {
@@ -10059,8 +10268,13 @@
       round.tries = 0;
       round.passed = /* @__PURE__ */ new Set([round.current.id]);
       round.way = sayWay(this._deliveryWay(path, this.player.angle, round.current.street), waySay());
+      this.player.speedLimit = round.speed || null;
+      this.vectorMap.fpsLookToward?.(null);
+      if (round.door) this._deliveryAct("bye");
+      else this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
       round.waiting = round.atDoor = false;
-      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
+      round.nearestM = Infinity;
+      round.door = null;
     }
     /**
      * One more try at the next door: dealt from where the rider stands, routed, and kept when its way in words is the
@@ -10125,7 +10339,9 @@
     _deliveryDoor() {
       const round = this._delivery;
       if (round?.phase !== "riding") return !!round;
-      if (this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > HAND_OVER_M) return true;
+      const awayM = this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER;
+      round.nearestM = Math.min(round.nearestM, awayM);
+      if (!handOverNow(awayM, this.player.speed / PIXELS_PER_METER, round.nearestM)) return true;
       const riddenM = this._deliveryRiddenM();
       const warmth = warmthOf({ riddenM, shortestM: round.shortestM, help: round.help });
       const result = {
@@ -10138,7 +10354,10 @@
       };
       round.results.push(result);
       round.phase = "door";
-      round.doorUntil = this.raceTime + DOOR_SECONDS;
+      round.line = doorLine(this._deliveryLines, round.current.street, language(), t(`delivery.hello.${(round.results.length - 1) % 4 + 1}`));
+      round.doorUntil = this.raceTime + readSeconds(round.line);
+      this.player.speedLimit = STANDING;
+      this._deliveryAct("took");
       this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round.results.length);
       this._deliveryGrade(result);
       return true;
@@ -10163,14 +10382,18 @@
           reveal: earned || void 0
         },
         needleDeg: this._deliveryNeedle() ? needleDeg : null,
-        line: last ? t(`delivery.door.${(number - 1) % 4 + 1}`) : round.answer || round.way,
+        line: last ? round.line ?? t(`delivery.door.${(number - 1) % 4 + 1}`) : round.answer || round.way,
         // Once the steps are spent H gives the way from here again, so nobody is ever stuck.
-        help: last ? null : { id: step ?? "again", label: t(`delivery.help.${step ?? "ask"}`) }
+        help: last ? { id: "next", label: t(number < SHIFT_DOORS ? "delivery.nextBag" : "delivery.lastBag") } : { id: step ?? "again", label: t(`delivery.help.${step ?? "ask"}`) }
       };
     }
     /** The next help step: the way from here in words, the area lit on the minimap, the needle; then the words again. */
     _deliveryHelp() {
       const round = this._delivery;
+      if (round?.phase === "door") {
+        round.doorUntil = 0;
+        return;
+      }
       if (round?.phase !== "riding") return;
       const step = nextHelp(round.help);
       if (step) round.help = [...round.help, step];
@@ -10272,26 +10495,26 @@
         const at = this.camera.worldToScreen(world.x, world.y);
         if (!at || at.offView || at.x < -40 || at.y < -40 || at.x > CANVAS_W + 40 || at.y > CANVAS_H + 40) continue;
         const names = post.names.filter((name) => name !== current2);
-        let top = at.y - height * names.length - 14;
+        let top2 = at.y - height * names.length - 14;
         for (const name of names) {
           const layout = enamelSignLayout(
             (text, font) => {
               ctx.font = font;
               return ctx.measureText(text).width;
             },
-            { x: 0, top, height, maxWidth: 220, text: name }
+            { x: 0, top: top2, height, maxWidth: 220, text: name }
           );
           layout.x = Math.round(at.x - layout.width / 2);
           ctx.save();
           ctx.strokeStyle = "rgba(31,28,23,.55)";
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(at.x, top + height);
+          ctx.moveTo(at.x, top2 + height);
           ctx.lineTo(at.x, at.y);
           ctx.stroke();
           ctx.restore();
           drawEnamelSign(ctx, layout);
-          top += height + 2;
+          top2 += height + 2;
         }
       }
     }
@@ -13030,9 +13253,9 @@
     const rectOf = (selector) => {
       const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
       if (!shown.length) return null;
-      const left = Math.min(...shown.map((r) => r.left)), top = Math.min(...shown.map((r) => r.top));
+      const left = Math.min(...shown.map((r) => r.left)), top2 = Math.min(...shown.map((r) => r.top));
       const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
-      return { x: (left - box.left) * sx, y: (top - box.top) * sy, width: (right - left) * sx, height: (bottom - top) * sy };
+      return { x: (left - box.left) * sx, y: (top2 - box.top) * sy, width: (right - left) * sx, height: (bottom - top2) * sy };
     };
     const here = rectOf(".ride-here > *");
     const goal = rectOf(".ride-goal");
@@ -13162,11 +13385,11 @@
       if (navigator.webdriver && !forced) return null;
       this._syncHudLayout();
       const layout = this._hudRects();
-      const top = layout.destinationInRecall ? layout.recall.y + layout.recall.height : Math.max(layout.recall.y + layout.recall.height, layout.destination.y + layout.destination.height);
+      const top2 = layout.destinationInRecall ? layout.recall.y + layout.recall.height : Math.max(layout.recall.y + layout.recall.height, layout.destination.y + layout.destination.height);
       const bottom = layout.dpad ? CANVAS_H - layout.dpad.bounds.y : 40;
       const playZoom = this.camera.zoom;
       const start = { x: player.x, y: player.y };
-      const box = { width: CANVAS_W, height: CANVAS_H, top: top + 8, bottom: bottom + 8 };
+      const box = { width: CANVAS_W, height: CANVAS_H, top: top2 + 8, bottom: bottom + 8 };
       let from = introOverview(start, finish, box, playZoom);
       const previous = { introOverview: this.camera.introOverview, rotation: this.camera.rotation };
       this.camera.introOverview = 1;
@@ -13682,7 +13905,7 @@
       if (!player.ferryOrigin && !handoverNotice) return;
       const ctx = this.ctx;
       const layout = this._hudRects();
-      const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : this.camera.detached ? 118 : rideHudOn() ? 16 : 72;
+      const top2 = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : this.camera.detached ? 118 : rideHudOn() ? 16 : 72;
       let title;
       let line;
       let alpha = 1;
@@ -13711,14 +13934,14 @@
       const width = Math.min(room, Math.max(titleWidth, ...lines.map((text) => ctx.measureText(text).width))) + 28;
       const height = 38 + lines.length * 19;
       const x = Math.round((CANVAS_W - width) / 2);
-      this.hud.paperCard(ctx, { x, y: top, width, height }, { solid: true, radius: 10 });
-      this._ferryNoticeBottom = top + height;
+      this.hud.paperCard(ctx, { x, y: top2, width, height }, { solid: true, radius: 10 });
+      this._ferryNoticeBottom = top2 + height;
       ctx.fillStyle = surface.ink;
       ctx.font = titleFont;
-      ctx.fillText(title, x + 14, top + 25, width - 28);
+      ctx.fillText(title, x + 14, top2 + 25, width - 28);
       ctx.font = lineFont;
       ctx.fillStyle = surface.inkMuted;
-      lines.forEach((text, i) => ctx.fillText(text, x + 14, top + 45 + i * 19, width - 28));
+      lines.forEach((text, i) => ctx.fillText(text, x + 14, top2 + 45 + i * 19, width - 28));
       ctx.restore();
     }
     _ferryNoticeBottom;
@@ -14693,17 +14916,17 @@
         const title = fitFinishTitle(ctx, placeName(this.routeTo.name), innerW);
         this._finishTitleLayout = title;
         const titleExtra = (title.lines.length - 1) * title.lineHeight;
-        blocks2.push({ height: 74 + titleExtra, draw: (top) => {
+        blocks2.push({ height: 74 + titleExtra, draw: (top2) => {
           ctx.textAlign = "left";
           ctx.fillStyle = ACCENT2;
           ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-          ctx.fillText(tour?.completed ? t("ride.arrival.tourDone") : t("ride.arrival.header"), cardX + padX, top + 11);
+          ctx.fillText(tour?.completed ? t("ride.arrival.tourDone") : t("ride.arrival.header"), cardX + padX, top2 + 11);
           ctx.fillStyle = INK2;
           ctx.font = `800 ${title.size}px system-ui, sans-serif`;
-          title.lines.forEach((line, index2) => ctx.fillText(line, cardX + padX, top + 42 + index2 * title.lineHeight));
+          title.lines.forEach((line, index2) => ctx.fillText(line, cardX + padX, top2 + 42 + index2 * title.lineHeight));
           ctx.fillStyle = MUTED2;
           ctx.font = "13px system-ui, sans-serif";
-          ctx.fillText(wrapText(ctx, `${placeName(this.routeFrom.name)}  \u2192  ${placeName(this.routeTo.name)}`, innerW, 1)[0], cardX + padX, top + 64 + titleExtra);
+          ctx.fillText(wrapText(ctx, `${placeName(this.routeFrom.name)}  \u2192  ${placeName(this.routeTo.name)}`, innerW, 1)[0], cardX + padX, top2 + 64 + titleExtra);
         } });
         if ((landmark || buurt?.text) && level2 < 3 || tour) {
           const photo = hasImage ? level2 >= 2 ? 64 : 88 : 0;
@@ -14717,11 +14940,11 @@
             tour ? [4, 3, 3, 3][level2] : [hasImage ? 4 : 3, 3, 2, 2][level2]
           );
           const height = Math.max(photo, 20 + blurb.length * 17) + 14;
-          blocks2.push({ height, draw: (top) => {
+          blocks2.push({ height, draw: (top2) => {
             if (hasImage && image) {
               ctx.save();
               ctx.beginPath();
-              roundRect(ctx, cardX + padX, top, photo, photo, 8);
+              roundRect(ctx, cardX + padX, top2, photo, photo, 8);
               ctx.clip();
               const side = Math.min(image.naturalWidth, image.naturalHeight);
               ctx.drawImage(
@@ -14731,7 +14954,7 @@
                 side,
                 side,
                 cardX + padX,
-                top,
+                top2,
                 photo,
                 photo
               );
@@ -14743,16 +14966,16 @@
             if (tour) {
               const where = t("ride.arrival.tourStop", { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
               const credit = [tour.sourceHost, tour.checked].filter(Boolean).join("  \xB7  ");
-              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit}` : where, textW, 1)[0], textX, top + 10);
+              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit}` : where, textW, 1)[0], textX, top2 + 10);
             } else if (buurt) {
-              ctx.fillText(t("ride.arrival.neighborhoodWiki"), textX, top + 10);
+              ctx.fillText(t("ride.arrival.neighborhoodWiki"), textX, top2 + 10);
             } else {
               const kind = kindLabel(String(landmark.type || "landmark"));
-              ctx.fillText(landmark.wikipediaUrl ? `${kind}  \xB7  ${t("card.wikipedia")}` : kind, textX, top + 10);
+              ctx.fillText(landmark.wikipediaUrl ? `${kind}  \xB7  ${t("card.wikipedia")}` : kind, textX, top2 + 10);
             }
             ctx.fillStyle = BODY2;
             ctx.font = "12px system-ui, sans-serif";
-            blurb.forEach((line, index2) => ctx.fillText(line, textX, top + 30 + index2 * 17));
+            blurb.forEach((line, index2) => ctx.fillText(line, textX, top2 + 30 + index2 * 17));
           } });
         }
         const profile = travelProfile(this.travelMode);
@@ -14779,14 +15002,14 @@
         const statsPerRow = compact ? Math.ceil(stats.length / Math.ceil(stats.length / 3)) : stats.length;
         const statRows = Math.ceil(stats.length / statsPerRow);
         const ROW_H = level2 >= 2 ? 42 : 48;
-        blocks2.push({ height: 30 + statRows * ROW_H, rule: true, draw: (top) => {
+        blocks2.push({ height: 30 + statRows * ROW_H, rule: true, draw: (top2) => {
           ctx.textAlign = "center";
           stats.forEach((stat, index2) => {
             const row = Math.floor(index2 / statsPerRow);
             const inRow = Math.min(statsPerRow, stats.length - row * statsPerRow);
             const column = innerW / inRow;
             const sx = cardX + padX + column * (index2 % statsPerRow + 0.5);
-            const sy = top + row * ROW_H;
+            const sy = top2 + row * ROW_H;
             ctx.fillStyle = INK2;
             ctx.font = `700 ${compact ? 19 : 21}px ${window.CanalRecallUi.hudSurface.fontMono}`;
             ctx.fillText(stat.value, sx, sy + 24);
@@ -14796,11 +15019,11 @@
           });
           ctx.fillStyle = MUTED2;
           ctx.font = "11px system-ui, sans-serif";
-          ctx.fillText(fitFooterItems(footerBits, innerW, (text) => ctx.measureText(text).width), cx, top + statRows * ROW_H + 18);
+          ctx.fillText(fitFooterItems(footerBits, innerW, (text) => ctx.measureText(text).width), cx, top2 + statRows * ROW_H + 18);
         } });
         if (ribbon) {
-          blocks2.push({ height: 86, rule: true, draw: (top) => {
-            this._renderRouteRibbon(ctx, cardX + padX, top + 6, innerW, 74);
+          blocks2.push({ height: 86, rule: true, draw: (top2) => {
+            this._renderRouteRibbon(ctx, cardX + padX, top2 + 6, innerW, 74);
           } });
         }
         if (exploration) {
@@ -14844,20 +15067,20 @@
             if (storyLines.length >= lineBudget) break;
           }
           const knowledgeH = (knowledgeStacked ? 34 : 18) + (fresh.length ? 18 : 0) + storyLines.length * 16 + 10;
-          blocks2.push({ height: knowledgeH, rule: true, draw: (top) => {
+          blocks2.push({ height: knowledgeH, rule: true, draw: (top2) => {
             ctx.textAlign = "left";
             ctx.fillStyle = MUTED2;
             ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-            ctx.fillText(t("ride.arrival.cityKnowledge"), cardX + padX, top + 12);
+            ctx.fillText(t("ride.arrival.cityKnowledge"), cardX + padX, top2 + 12);
             ctx.fillStyle = BODY2;
             ctx.font = "12px system-ui, sans-serif";
             if (knowledgeStacked) {
-              ctx.fillText(totals.join("  \xB7  ") || t("ride.startExploring"), cardX + padX, top + 30);
+              ctx.fillText(totals.join("  \xB7  ") || t("ride.startExploring"), cardX + padX, top2 + 30);
             } else {
               ctx.textAlign = "right";
-              ctx.fillText(totals.join("  \xB7  ") || t("ride.startExploring"), cardX + cardW - padX, top + 12);
+              ctx.fillText(totals.join("  \xB7  ") || t("ride.startExploring"), cardX + cardW - padX, top2 + 12);
             }
-            let y2 = top + (knowledgeStacked ? 48 : 30);
+            let y2 = top2 + (knowledgeStacked ? 48 : 30);
             if (fresh.length) {
               ctx.textAlign = "left";
               ctx.fillStyle = ACCENT2;
@@ -14879,12 +15102,12 @@
               held = stampCount(localStorage);
             } catch {
             }
-            blocks2.push({ height: ARRIVAL_STAMP_HEIGHT + 12, rule: true, draw: (top) => {
+            blocks2.push({ height: ARRIVAL_STAMP_HEIGHT + 12, rule: true, draw: (top2) => {
               drawArrivalStamp(ctx, {
                 name: passportFresh[0],
                 isNew: true,
                 x: cardX + padX,
-                y: top + 4,
+                y: top2 + 4,
                 width: innerW,
                 fontMono: window.CanalRecallUi.hudSurface.fontMono,
                 more: passportFresh.length - 1,
@@ -14895,42 +15118,42 @@
           }
         }
         if (bestText && !bestInFooter) {
-          blocks2.push({ height: 26, draw: (top) => {
+          blocks2.push({ height: 26, draw: (top2) => {
             ctx.textAlign = "left";
             ctx.fillStyle = bestText.startsWith("\u2605") ? GOOD : MUTED2;
             ctx.font = "bold 13px system-ui, sans-serif";
-            ctx.fillText(bestText, cardX + padX, top + 14);
+            ctx.fillText(bestText, cardX + padX, top2 + 14);
           } });
         }
-        const drawRun = (top) => {
+        const drawRun = (top2) => {
           if (!runText) return;
           ctx.textAlign = "left";
           ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
           ctx.fillStyle = ACCENT2;
           const runLabel = t("ride.arrival.run");
-          ctx.fillText(runLabel, cardX + padX, top + 13);
+          ctx.fillText(runLabel, cardX + padX, top2 + 13);
           const textX = cardX + padX + ctx.measureText(runLabel).width + 12;
           const lineW = cardX + cardW - padX - textX;
           ctx.fillStyle = INK2;
           ctx.font = "700 13px system-ui, sans-serif";
           if (ctx.measureText(runText).width > lineW) ctx.font = "600 12px system-ui, sans-serif";
-          ctx.fillText(wrapText(ctx, runText, lineW, 1)[0], textX, top + 13);
+          ctx.fillText(wrapText(ctx, runText, lineW, 1)[0], textX, top2 + 13);
         };
         const foldRun = !!runText && !!stamp && level2 >= 3;
         if (runText && !foldRun) blocks2.push({ height: 20, rule: level2 < 3, draw: drawRun });
         if (stamp) {
           blocks2.push({ height: foldRun ? 34 : 20, draw: (blockTop) => {
             if (foldRun) drawRun(blockTop - 2);
-            const top = foldRun ? blockTop + 14 : blockTop;
+            const top2 = foldRun ? blockTop + 14 : blockTop;
             ctx.textAlign = "left";
             const label = stamp.kind === "tour" ? t(stamp.isNew ? "ride.arrival.tourDone" : "ride.arrival.tourAgain") : t(stamp.isNew ? "ride.arrival.placeNew" : "ride.arrival.placeAgain");
             ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
             const labelW = ctx.measureText(label).width;
             ctx.fillStyle = ACCENT2;
             ctx.beginPath();
-            ctx.arc(cardX + padX + 6, top + 9, 6, 0, Math.PI * 2);
+            ctx.arc(cardX + padX + 6, top2 + 9, 6, 0, Math.PI * 2);
             ctx.fill();
-            ctx.fillText(label, cardX + padX + 18, top + 13);
+            ctx.fillText(label, cardX + padX + 18, top2 + 13);
             ctx.fillStyle = INK2;
             ctx.font = "700 13px system-ui, sans-serif";
             const tally = stamp.kind === "poi" && stamp.total > 0 ? `  \xB7  ${t("ride.arrival.placeTally", { earned: stamp.earned, total: stamp.total })}` : "";
@@ -14940,7 +15163,7 @@
             let lineText = `${stampName}${tally}`;
             if (ctx.measureText(lineText).width > lineRoom) lineText = stampName;
             if (ctx.measureText(lineText).width > lineRoom) ctx.font = "700 12px system-ui, sans-serif";
-            ctx.fillText(wrapText(ctx, lineText, lineRoom, 1)[0], textX, top + 13);
+            ctx.fillText(wrapText(ctx, lineText, lineRoom, 1)[0], textX, top2 + 13);
           } });
         }
         const actions = [
@@ -14963,9 +15186,9 @@
         blocks2.push({
           height: compact ? buttonRows * BUTTON_H + (buttonRows - 1) * BUTTON_GAP : 34,
           rule: true,
-          draw: (top) => {
+          draw: (top2) => {
             if (compact) {
-              let by = top;
+              let by = top2;
               const fullW = cardW - padX * 2;
               actions.forEach((action, index2) => {
                 const primary = action.id === "again";
@@ -15010,7 +15233,7 @@
             let ax = cardX + padX;
             const mouse = this.hud.hoverPoint;
             for (const action of actions) {
-              const drawn = drawKeycapAction(ctx, roundRect, { x: ax, top }, action, {
+              const drawn = drawKeycapAction(ctx, roundRect, { x: ax, top: top2 }, action, {
                 ink: INK2,
                 muted: MUTED2,
                 fontMono: window.CanalRecallUi.hudSurface.fontMono,

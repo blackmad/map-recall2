@@ -641,6 +641,8 @@ export class GameLandmarkRuntime {
   // ---- Per-frame ----
 
   _updateLandmarks(dt: number): void {
+    // While a delivery's customer is at the bike, theirs are the only words on screen.
+    if ((this as { _delivery?: { phase: string } | null })._delivery?.phase === 'door') { if (this._landmarkNotice) this._clearLandmarkNotice(); return; }
     // Keep the clicked-building facts for the tiles around the rider loaded.
     if (this._buildingFacts && this.player && this._toLatLon) {
       const at = this._toLatLon(this.player.x, this.player.y);
