@@ -2,6 +2,27 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Leaves no longer sparkle as you ride",
+      "text": "The edges of leaves on trees, hedges and pot plants jumped from pixel to pixel while you rode, which made the view down a green street flicker. They are drawn softly now, all over the city.",
+      "where": [
+        4.837294,
+        52.369681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-soft-leaves-olvg-before.jpg",
+          "alt": "Trees and bushes before the OLVG hospital, with hard, jagged leaf edges",
+          "caption": "Jan Tooropstraat, close up — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-soft-leaves-olvg-after.jpg",
+          "alt": "The same trees and bushes with soft leaf edges",
+          "caption": "Jan Tooropstraat, close up — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
