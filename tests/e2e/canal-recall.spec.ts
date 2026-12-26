@@ -356,10 +356,12 @@ test('a learned street can open its encyclopedia card and article', async ({ pag
 
 test('a named bridge card says what the city bridge register records (Blauwbrug, Magere Brug)', async ({ page }) => {
   await openCarRoute(page);
-  // The register arrives after the ride starts, with the street-name origins.
+  // The register arrives during the start, the name origins once the ride has begun (facts/rideText.ts). The card
+  // below is read at once, so both have to be in; in the game a card opened earlier takes its text when they arrive.
   await expect.poll(() => page.evaluate(() => {
     const game = window.canalRecallGame;
-    return Boolean(game.streetKnowledge.get(`bridge:${game._normaliseCanalName('Blauwbrug')}`)?.structureFact);
+    const entry = (name: string) => game.streetKnowledge.get(`bridge:${game._normaliseCanalName(name)}`);
+    return Boolean(entry('Blauwbrug')?.structureFact && entry('Magere Brug')?.nameOrigin);
   }), { timeout: 20_000 }).toBe(true);
   const cards = await page.evaluate(() => {
     const game = window.canalRecallGame;

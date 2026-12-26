@@ -74,7 +74,7 @@ import type { ChunkHostOpeningConfig } from './hostWallOpenings.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from './streetFacadeRendering.js';
 import { buildingMercatorFromLocal } from './buildingProjectionScale.js';
 import { createFacadeDepthMaterial, createLitFacadeMaterial } from './rendererShared/litFacadeMaterial.js';
-import { HIDDEN, HIGHLIGHT_GLSL, attachHighlightPasses, detachHighlightPasses, footprintCentroid, highlightDefines, highlightRecipe, mPerDegLng, DESATURATE_RADIUS_M, type HighlightFocus, type LngLat } from './look/highlight.js';
+import { HIDDEN, HIGHLIGHT_GLSL, attachHighlightPasses, detachHighlightPasses, footprintCentroid, highlightDefines, highlightRecipe, mPerDegLng, warmHighlightPasses, DESATURATE_RADIUS_M, type HighlightFocus, type LngLat } from './look/highlight.js';
 import { paintAtlasInWorker } from './look/atlasPaint.js';
 import { ROOF_LAYER_COUNT, RESTORE_TEXTURE_SLICE_MS, TEXTURE_SLICE_MS, calmBayLayers, lookAtlasLayers, paintCrispLetterPages, paintLookArrays, type LookAtlasArrays } from './look/paintLookAtlas.js';
 import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } from './look/crispLetters.js';
@@ -3036,6 +3036,8 @@ export class ThreeBuildings {
       this.roomKit.warm(object => this.sharedFrame.compile(object));
     }
     if (this.roomKit) scene.add(this.roomKit.root);
+    // The first building a ride lights up must not link its outline and roof wash inside that frame.
+    warmHighlightPasses(THREE, object => this.sharedFrame.compile(object));
     // CPU copies are freed after upload, so a restored context needs fresh meshes: the shared frame calls
     // rebuildAfterContextLoss once its new renderer exists (onContextRestored).
     this.material = this.newMaterial();

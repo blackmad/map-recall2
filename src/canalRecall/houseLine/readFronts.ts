@@ -25,12 +25,17 @@ export interface ReadRows { bays: string; balconies: string; both: string; bare:
 export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows;
   /** Packed ids of houses whose gable carries carving: `rich` a crest and vases (the monuments register names it), `crest` a carved attic over a cornice (seen on a photo). */
   carving?: { rich: string; crest: string };
+  /** Packed ids by the gable a photo shows, where the register says nothing or names one that is gone (scripts/look/gables-seen.json). */
+  gables?: Partial<Record<ReadGable, string>>;
   /** Packed ids by the panes counted in one upper window (look/smallPanes.ts); beats `w`. */
   panes?: Partial<Record<PaneCells, string>>;
   /** Packed ids by the panes of the higher floors (look/smallPanes.ts highPanesOf: `nine1`). */
   panesHigh?: Record<string, string>;
   /** Free end walls of post-war rows and flats by 16-digit pand: windows and doors as a photo shows them (postwarKit/endWalls.ts parseReadEnd). */
   ends?: Record<string, string> }
+/** The gable shapes a photo reading names: roof planner shapes. */
+export const READ_GABLES = ['neck', 'bell', 'spout', 'step', 'plain', 'cornice'] as const;
+export type ReadGable = typeof READ_GABLES[number];
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -54,6 +59,12 @@ function carvingRead(table: Carving, id: string): keyof Carving | undefined {
   return of.get(id.slice(-16));
 }
 
+const gablesOf = new WeakMap<object, Map<string, ReadGable>>();
+function gableRead(table: NonNullable<ReadFrontsTable['gables']>, id: string): ReadGable | undefined {
+  let of = gablesOf.get(table);
+  if (!of) { of = new Map(); for (const shape of READ_GABLES) for (const pand of unpackIds(table[shape] ?? '')) of.set(pand, shape); gablesOf.set(table, of); }
+  return of.get(id.slice(-16));
+}
 const highs = new WeakMap<Record<string, string>, Map<string, string>>();
 function panesHigh(table: Record<string, string>, id: string): string | undefined {
   let of = highs.get(table);
@@ -89,6 +100,8 @@ export function applyReadFronts(features: Feature[], table: ReadFrontsTable): nu
   for (const f of features) {
     const id = String(f.properties?.id ?? ''), carving = table.carving && carvingRead(table.carving, id);
     if (carving) f.properties.readCarving = carving;
+    const gable = table.gables && gableRead(table.gables, id);
+    if (gable) f.properties.readGable = gable;
     const cells = table.panes && panesCounted(table.panes, id);
     if (cells) f.properties.readPaneCells = cells;
     const high = cells && table.panesHigh && panesHigh(table.panesHigh, id);
