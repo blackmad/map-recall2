@@ -3,18 +3,24 @@
 <head>
 <meta name="robots" content="noindex">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amsterdam tree models</title>
+<title>Trees · Ride Amsterdam</title>
 <style>
 :root{--bg:#ebe7dd;--card:#f7f4ec;--ink:#303b43;--mut:#6d6a63;--line:#d4cfc3;--link:#2f5d8a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}header{padding:24px 28px 8px;max-width:1000px}h1{font-size:24px;margin:0 0 8px}p{margin:8px 0;color:var(--mut)}a{color:var(--link);text-underline-offset:3px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px;padding:16px 28px 40px}article{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}h2{font-size:17px;margin:12px 16px 0}.species{margin:2px 16px;font-size:13px;font-style:italic;min-height:20px}.view{width:100%;height:260px;display:block}.meta{margin:0;padding:10px 16px 14px;border-top:1px solid var(--line);font-size:13px}.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}input[type=range]{width:180px;accent-color:var(--link)}#status{font-size:13px}noscript{display:block;padding:24px}.comparison main{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1050px}@media(max-width:600px){.comparison main{grid-template-columns:1fr}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool main{padding:18px var(--tool-side) 48px;max-width:1280px;margin:0 auto;box-sizing:border-box}
+</style>
 </head>
 <body>
-<header><h1>Amsterdam tree models</h1>
-<p>The municipal inventory selects the tree’s species, height class and recorded management. These sixteen crown forms use the same geometry as the game. Summer foliage, branch shapes and crown widths are authored approximations.</p>
-<p>All examples below are scaled to <strong>15 metres</strong> for comparison. The game uses each tree’s recorded height class instead.</p>
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head"><h1>Trees</h1>
+<p class="tool-lede">The city keeps a record of its trees: the kind, the height and how it is pruned. The game picks one of these crowns for each. Here they all stand 15 metres tall, so you can compare their shapes.</p>
 <div class="controls"><label for="angle">Turn the trees</label><input id="angle" type="range" min="0" max="360" value="0"><a href="park-landscape.html">See them in Amsterdam parks →</a></div>
 <p id="status" role="status">Preparing models…</p></header>
-<main></main><noscript>This model review needs JavaScript.</noscript>
+<main class="tool-main"></main><noscript>This model review needs JavaScript.</noscript>
 <script src="js/three.bundle.js"></script><script src="js/inventory-trees.bundle.js"></script>
 <script type="module">
 import {treeTypology} from './da-costa-block/tree-typology.js';
@@ -32,7 +38,7 @@ const examples=(params.has('willow-serviceberry')||params.has('elm-ash')||params
 ]:[
  ['Rounded','Platanus hispanica','Boom'],['Globose',"Acer platanoides 'Globosum'",'Boom'],['Domed','Aesculus hippocastanum','Boom'],['Irregular spreading','Quercus robur','Boom'],['Airy oval','Fraxinus excelsior','Boom'],['Upright oval','Betula pendula','Boom'],['Pyramidal',"Pyrus calleryana 'Chanticleer'",'Boom'],['Columnar',"Populus nigra 'Italica'",'Boom'],['Evergreen cone','Picea abies','Boom'],['Fan palm','Trachycarpus fortunei','Boom'],['Deciduous cone','Metasequoia glyptostroboides','Boom'],['Weeping',"Salix x sepulcralis 'Chrysocoma'",'Boom'],['Vase',"Prunus serrulata 'Kanzan'",'Boom'],['Pollarded','Salix alba','Knotboom'],['Candelabra pruned','Platanus hispanica','Gekandelaberde boom'],['Trained flat','Tilia cordata','Leiboom']
 ];
-const renderer=new T.WebGLRenderer({antialias:true});renderer.setClearColor('#ebe7dd');renderer.setPixelRatio(1);
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setClearColor('#ebe4d6');renderer.setPixelRatio(1);
 const projection={MercatorCoordinate:{fromLngLat:([lng,lat])=>({x:lng,y:lat,z:0,meterInMercatorCoordinateUnits:()=>1})}};
 const bounds={getWest:()=>4.8,getEast:()=>5,getSouth:()=>52.3,getNorth:()=>52.4};
 const camera=new T.PerspectiveCamera(38,1,.1,100);camera.up.set(0,0,1);camera.position.set(21,-29,18);camera.lookAt(0,0,7.3);
@@ -47,6 +53,8 @@ for(const [label,species,type,before=false] of examples){
  // Reproduce the previous yaw for comparison while keeping exact same proxy and locations.
  if(orientationReview&&before&&proxy.archetype!=='fan-palm')for(const mesh of trees.meshes.filter(m=>!m.userData.wood))for(let i=0;i<mesh.count;i++){const matrix=new T.Matrix4(),position=new T.Vector3(),scale=new T.Vector3(),quaternion=new T.Quaternion();mesh.getMatrixAt(i,matrix);matrix.decompose(position,quaternion,scale);quaternion.setFromAxisAngle(new T.Vector3(0,0,1),proxy.rotation);matrix.compose(position,quaternion,scale);mesh.setMatrixAt(i,matrix);mesh.instanceMatrix.needsUpdate=true;}
  const ground=new T.Mesh(new T.CylinderGeometry(5.2,5.2,.16,24).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:'#c8d0a9',roughness:1}));ground.position.z=-.08;trees.scene.add(ground);
+ // On a ride the shared frame carries the light; a tree's own scene has none.
+ const sun=new T.DirectionalLight('#fff1d6',2.4);sun.position.set(14,-18,24);trees.scene.add(new T.HemisphereLight('#ffffff','#8a8170',1.9),sun);
  const card=document.createElement('article'),heading=document.createElement('h2'),name=document.createElement('p'),canvas=document.createElement('canvas'),meta=document.createElement('p'),link=document.createElement('a');
  heading.textContent=label;name.className='species';name.textContent=species;canvas.className='view';canvas.setAttribute('role','img');canvas.setAttribute('aria-label',`${label} crown, ${species}, 15 metre comparison model`);
  meta.className='meta';link.href=proxy.provenance.foliageReference||proxy.provenance.reference||(species==='Betula nigra'?'https://www.vdberk.com/trees/betula-nigra/':'https://maps.amsterdam.nl/bomen/');link.target='_blank';link.rel='noopener';link.textContent=type==='Boom'?'Species reference ↗':`Inventory management: ${type} ↗`;meta.append(link);
@@ -58,7 +66,7 @@ function render(){
   const w=Math.max(1,entry.canvas.clientWidth),h=260,dpr=Math.min(devicePixelRatio||1,2);entry.canvas.width=Math.round(w*dpr);entry.canvas.height=Math.round(h*dpr);
   renderer.setSize(entry.canvas.width,entry.canvas.height,false);camera.aspect=w/h;camera.updateProjectionMatrix();entry.trees.scene.rotation.z=angle;renderer.render(entry.trees.scene,camera);entry.canvas.getContext('2d').drawImage(renderer.domElement,0,0);
  }
- document.querySelector('#status').textContent=`${entries.length} crown forms · one shared WebGL canvas · normalized comparison height`;
+ document.querySelector('#status').textContent=`${entries.length} crown shapes`;
  window.treeReview.done=true;
 }
 document.querySelector('#angle').addEventListener('input',render);window.addEventListener('resize',render);render();

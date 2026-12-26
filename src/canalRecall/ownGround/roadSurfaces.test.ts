@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodeLine } from './parks';
 import { densifyOnRelief, emptyMesh, type MeshArrays } from './drape';
-import { buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing } from './roadSurfaces';
+import { buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing, deckStretches } from './roadSurfaces';
 import { buildStreets, carriageGrid, crossCuts, discOnSurvey, junctionGeometry, prepareWays, LIFT, PAINT_ON_SURVEY, ROAD_MARK_LIFT, type LocalWay } from './streets';
 import { stations } from './drape';
 import { cycleThrough } from './cycleThrough';
@@ -453,4 +453,11 @@ test('a piece of a low bridge wholly under a high one takes the level of the pat
   assert.ok(heights(path).length > 0 && heights(path).every(z => z < 0.5));
   assert.ok(heights([path[1]]).every(z => z > 3.5), 'alone it lies on the deck above');
   assert.ok(heights([path[0], { ...path[1], c: 'foot', k: 'paving' }, { ...path[1], ring: path[1].ring.map(([x, y]) => [x + 10, y] as Vec2) }]).every(z => z > 3.5), 'another path beside it says nothing');
+});
+
+test('a kerb that goes on to a viaduct and off it again is cut there, not for a station or two', () => {
+  assert.deepEqual(deckStretches(10, [4, 5, 6]), [[0, 3], [3, 6], [6, 10]]);
+  assert.deepEqual(deckStretches(5, [1, 2, 3]), [[0, 3], [3, 5]]);
+  assert.deepEqual(deckStretches(10, [4, 5]), [[0, 10]]);
+  assert.deepEqual(deckStretches(4, []), [[0, 4]]);
 });

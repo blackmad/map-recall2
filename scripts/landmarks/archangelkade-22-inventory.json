@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "archangelkade-22",
+ "pand": "0363100012239306",
+ "brief": "scripts/landmarks/archangelkade-22-brief.md",
+ "signature": [
+  "ak22-steps"
+ ],
+ "walls": [
+  {
+   "tag": "w01-161",
+   "bearing": 161,
+   "lengthM": 40.7,
+   "centre": [
+    4.8715145,
+    52.3983345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ak22-steps",
+     "kind": "other",
+     "where": "floors that step up from west to east with balconies right round",
+     "approxSizeM": [
+      75,
+      20.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-22_06-34-31_01575",
+     "how": "four masses with deck()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-341",
+   "bearing": 341,
+   "lengthM": 40.6,
+   "centre": [
+    4.871413,
+    52.3985145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-162",
+   "bearing": 162,
+   "lengthM": 35,
+   "centre": [
+    4.8720435,
+    52.398423
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00481",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-341",
+   "bearing": 341,
+   "lengthM": 31.4,
+   "centre": [
+    4.871854,
+    52.398739
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_003156",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-251",
+   "bearing": 251,
+   "lengthM": 21.2,
+   "centre": [
+    4.8711815,
+    52.398365
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00583",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

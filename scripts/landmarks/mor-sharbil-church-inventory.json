@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "id": "mor-sharbil-church",
+ "pand": "0363100012066059",
+ "brief": "scripts/landmarks/mor-sharbil-church-brief.md",
+ "signature": [
+  "ms-lantern",
+  "ms-doors",
+  "ms-hall"
+ ],
+ "walls": [
+  {
+   "tag": "w01-269",
+   "bearing": 269,
+   "lengthM": 25.6,
+   "centre": [
+    4.827434,
+    52.383188
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-02_10-04-24_01126",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "ms-lantern",
+     "kind": "tower",
+     "where": "eight-sided concrete bell lantern on an open brick porch",
+     "approxSizeM": [
+      3.3,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002067_pano_0000_002238",
+     "how": "South-west corner"
+    },
+    {
+     "id": "ms-doors",
+     "kind": "other",
+     "where": "three round-arched brick niches with studded double doors under small arched lights",
+     "approxSizeM": [
+      2,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002067_pano_0000_002238",
+     "how": "West front"
+    },
+    {
+     "id": "ms-hall",
+     "kind": "other",
+     "where": "hall with a low hipped tiled roof rising out of flat-roofed walls",
+     "approxSizeM": [
+      25.3,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002067_pano_0000_002238",
+     "how": "Middle"
+    }
+   ]
+  },
+  {
+   "tag": "w02-88",
+   "bearing": 88,
+   "lengthM": 14.9,
+   "centre": [
+    4.827925,
+    52.383357
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 13.6,
+   "centre": [
+    4.8276735,
+    52.3830775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-269",
+   "bearing": 269,
+   "lengthM": 12.5,
+   "centre": [
+    4.8277765,
+    52.383365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-89",
+   "bearing": 89,
+   "lengthM": 11.8,
+   "centre": [
+    4.827933,
+    52.383197
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-179",
+   "bearing": 179,
+   "lengthM": 11.2,
+   "centre": [
+    4.8278565,
+    52.3830595
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-359",
+   "bearing": 359,
+   "lengthM": 10,
+   "centre": [
+    4.8278475,
+    52.3834225
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-178",
+   "bearing": 178,
+   "lengthM": 5.1,
+   "centre": [
+    4.8275385,
+    52.383033
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-269",
+   "bearing": 269,
+   "lengthM": 4.7,
+   "centre": [
+    4.8275,
+    52.383053
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-89",
+   "bearing": 89,
+   "lengthM": 4.7,
+   "centre": [
+    4.827575,
+    52.383055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-89",
+   "bearing": 89,
+   "lengthM": 4.7,
+   "centre": [
+    4.827938,
+    52.383082
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-179",
+   "bearing": 179,
+   "lengthM": 4.1,
+   "centre": [
+    4.827469,
+    52.3830735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

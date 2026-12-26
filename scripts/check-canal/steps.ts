@@ -67,6 +67,8 @@ export const BUILDS = [
   'build:canal-neighborhoods',
   'build:canal-bridges',
   'build:canal-recall-store',
+  // Holds the text of the room shader, so it goes stale whenever the rooms change.
+  'build:room-shuffler',
 ];
 
 /** Typed checks and named geographic regressions (part core). Independent of each other. */
@@ -195,15 +197,15 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:city-life-places', 'check:tunnels', 'check:bridge-ramps', 'check:rail-strips', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:kerb-contact', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
+  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:city-life-places', 'check:tunnels', 'check:bridge-ramps', 'check:rail-strips', 'check:flush-verges', 'check:road-tips', 'check:paths-through', 'check:pavement-gaps', 'check:overhangs', 'check:quay-coping', 'check:kerb-contact', 'check:viaduct-pillars', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
-  'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
+  'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'check:shop-doors', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'check:building-coverage', 'test:building-types',
   'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'check:home-doors', 'test:landmark-abutters',
   'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:shop-signs', 'check:floating-parts', 'check:hovering-models', 'check:model-flicker', 'check:landmark-lods',
-  'check:blank-walls', 'test:blank-walls',
+  'check:blank-walls', 'check:missing-fronts', 'test:blank-walls', 'check:flat-doors',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
   'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees', 'check:tree-pops',

@@ -6,14 +6,21 @@ import {buildFeatureChunk,ORIGIN} from '../src/canalRecall/threeBuildingFeatures
 import type {Chunk} from '../src/canalRecall/threeBuildingMesh.ts';
 import {dropNestedDuplicates} from '../src/canalRecall/buildingNesting.ts';
 import {polygonArea,subtractConvex,type Point2} from '../src/canalRecall/coplanarSurfaces.ts';
+/**
+ * Pairs of overlapping faces on one plane. `facingM2` is the part where both faces look the same way: those fight for the
+ * same pixels. The rest is back to back (a party wall drawn by both houses): one-sided materials never draw both.
+ * `unlikeM2` is the facing part where wall layer or tint differ, so the swap can be seen.
+ */
 export function auditChunk(chunk:Chunk){
- type Face={id:string;normal:number[];d:number;poly:Point2[];box:number[];kind:string};
- const grid=new Map<string,Face[]>(),conflicts=new Map<string,{ids:string[];kind:string;areaM2:number;trianglePairs:number}>();
+ type Face={id:string;normal:number[];up:boolean;look:string;d:number;poly:Point2[];box:number[];kind:string};
+ const tints=(chunk as {tints?:ArrayLike<number>}).tints,layers=(chunk as {layers?:ArrayLike<number>}).layers;
+ const lookOf=(v:number)=>`${layers?.[v]??''}|${tints?[0,1,2].map(k=>Math.round(tints[v*4+k]/8)).join():''}`;
+ const grid=new Map<string,Face[]>(),conflicts=new Map<string,{ids:string[];kind:string;areaM2:number;facingM2:number;unlikeM2:number;trianglePairs:number}>();
  const owner=new Array<string>(chunk.vertexCount);for(const r of chunk.ranges)owner.fill(r.id,r.start,r.start+r.count);
  for(let i=0;i<chunk.indices.length;i+=3){
   const ids=[chunk.indices[i],chunk.indices[i+1],chunk.indices[i+2]],p=ids.map(v=>Array.from(chunk.positions.slice(v*3,v*3+3)));
   const u=p[1].map((v,k)=>v-p[0][k]),v=p[2].map((v,k)=>v-p[0][k]);let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n);if(len<1e-6)continue;n=n.map(v=>v/len);
-  const axis=n.reduce((best,c,k)=>Math.abs(c)>Math.abs(n[best])?k:best,0);if(n[axis]<0)n=n.map(v=>-v);
+  const axis=n.reduce((best,c,k)=>Math.abs(c)>Math.abs(n[best])?k:best,0);const up=n[axis]>=0,look=lookOf(ids[0]);if(!up)n=n.map(v=>-v);
   const d=n.reduce((s,c,k)=>s+c*p[0][k],0),axes=[0,1,2].filter(k=>k!==axis);
   let poly=p.map(q=>[q[axes[0]],q[axes[1]]] as Point2);
   if((poly[1][0]-poly[0][0])*(poly[2][1]-poly[0][1])-(poly[1][1]-poly[0][1])*(poly[2][0]-poly[0][0])<0)poly=poly.toReversed();
@@ -26,9 +33,9 @@ export function auditChunk(chunk:Chunk){
    if(p.some(p=>Math.abs(f.normal.reduce((s,c,k)=>s+c*p[k],0)-f.d)>.002))continue;
    const overlap=(polygonArea(poly)-subtractConvex(poly,f.poly).reduce((s,p)=>s+polygonArea(p),0))/Math.abs(n[axis]);if(overlap<.01)continue;
    const pair=[owner[ids[0]],f.id].sort(),key=pair.join('|')+'|'+kind;
-   const hit=conflicts.get(key)??{ids:pair,kind,areaM2:0,trianglePairs:0};hit.areaM2+=overlap;hit.trianglePairs++;conflicts.set(key,hit);
+   const hit=conflicts.get(key)??{ids:pair,kind,areaM2:0,facingM2:0,unlikeM2:0,trianglePairs:0};hit.areaM2+=overlap;if(f.up===up){hit.facingM2+=overlap;if(f.look!==look)hit.unlikeM2+=overlap;}hit.trianglePairs++;conflicts.set(key,hit);
   }
-  const face={id:owner[ids[0]],normal:n,d,poly,box,kind};for(const key of keys){const bucket=grid.get(key)??[];bucket.push(face);grid.set(key,bucket);}
+  const face={id:owner[ids[0]],normal:n,up,look,d,poly,box,kind};for(const key of keys){const bucket=grid.get(key)??[];bucket.push(face);grid.set(key,bucket);}
  }
  return [...conflicts.values()].sort((a,b)=>b.areaM2-a.areaM2);
 }

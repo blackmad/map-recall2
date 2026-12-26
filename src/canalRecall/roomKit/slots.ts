@@ -98,8 +98,8 @@ export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
     const k = near?.[0] ?? [wall, f(off(s), 4), f(s.z0)].join('|'), l = groups.get(k);
     if (l) l.push(s); else groups.set(k, [s]);
   }
-  // A hall runs on behind its own doors, so that you look down it as you would walk in.
-  for (const s of slots) if (s.door && isHall(s.trade) && !s.door.tl && !s.door.tr) for (const l of groups.values()) { const o = l[0]; if (o.id === s.id && o.key === s.key && o.e.nx * s.e.nx + o.e.ny * s.e.ny > 0.999 && Math.abs(off(o) - off(s)) < 0.3 && Math.abs(o.z0 - s.z0) < 0.4) { l.push(s); break; } }
+  // A room runs on behind its own doors, so that you look in as you would walk in.
+  for (const s of slots) if (s.door && !s.door.tl && !s.door.tr) for (const l of groups.values()) { const o = l[0]; if (o.id === s.id && o.key === s.key && o.e.nx * s.e.nx + o.e.ny * s.e.ny > 0.999 && Math.abs(off(o) - off(s)) < 0.3 && Math.abs(o.z0 - s.z0) < 0.4) { l.push(s); break; } }
   const out: KitRoom[] = [];
   for (const list of groups.values()) {
     // The room starts at the wall line furthest in; a bay standing before it loses that step from its depth. Along-wall

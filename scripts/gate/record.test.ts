@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import type { Part } from '../check-canal/steps.ts';
-import { failingLines, judge, readRecords, sharedDir, syncResults, writeRecord, type Failure, type PartRecord } from './record.ts';
+import { failingLines, judge, mergePasses, readRecords, sharedDir, syncResults, writeRecord, type Failure, type PartRecord } from './record.ts';
 
 const record = (part: Part, failures: Failure[] = [], extra: Partial<PartRecord> = {}): PartRecord => ({
   tree: 't', commit: 'c', part, at: '2026-12-22T10:00:00.000Z', host: 'h', node: 'v24', minutes: 1, units: 2, unchanged: 0, failures, ...extra,
@@ -62,4 +62,32 @@ test('results fetched from the shared folder are not sent back, and an old one n
   assert.equal(readFileSync(join(shared, '7.json'), 'utf8'), 'ours');
   assert.equal(readFileSync(join(shared, '8.json'), 'utf8'), 'newer');
   assert.equal(await syncResults(join(shared, 'none'), here), 0);
+});
+
+const pass = (at: string, state: string, seconds = 1) => ({ at, seconds, files: { 'a.ts': state }, lists: [], globs: [], outputs: {} });
+const stored = (...greens: ReturnType<typeof pass>[]) => `${JSON.stringify({ name: 'u', command: 'c', greens })}\n`;
+const states = (text: string) => (JSON.parse(text) as { greens: ReturnType<typeof pass>[] }).greens.map(green => green.files['a.ts']);
+
+test('merging passes keeps both machines\' own, newest first, one for each state, eight at most', () => {
+  const mine = stored(pass('2026-12-26T03:00', 'x'), pass('2026-12-25T10:00', 'old')), theirs = stored(pass('2026-12-26T04:00', 'y'), pass('2026-12-25T12:00', 'old', 9));
+  assert.deepEqual(states(mergePasses(theirs, mine)), ['y', 'x', 'old']);
+  assert.match(mergePasses(theirs, mine), /"at":"2026-12-25T12:00","seconds":9/, 'the later of two passes on one state');
+  assert.equal(mergePasses(theirs, stored(pass('2026-12-25T12:00', 'old', 9))), theirs, 'nothing to add: the same bytes');
+  assert.equal(states(mergePasses(stored(...'abcdef'.split('').map((s, i) => pass(`2026-12-26T1${i}`, s))), stored(...'ghijkl'.split('').map((s, i) => pass(`2026-12-26T0${i}`, s))))).length, 8);
+  assert.equal(mergePasses('half a fi', mine), 'half a fi');
+  assert.equal(mergePasses(theirs, 'half a fi'), theirs);
+});
+
+test('a machine that never saw a pass does not wipe it from the shared folder', async () => {
+  const dirs = ['shared-', 'one-', 'two-'].map(name => mkdtempSync(join(tmpdir(), name))), [shared, one, two] = dirs;
+  const put = (dir: string, text: string, at: number) => { writeFileSync(join(dir, 'u.json'), text); utimesSync(join(dir, 'u.json'), at, at); };
+  put(shared, stored(pass('2026-12-26T03:00', 'one')), 3000);
+  put(two, stored(pass('2026-12-26T04:00', 'two')), 4000);
+  assert.equal(await syncResults(two, shared), 1);
+  assert.deepEqual(states(readFileSync(join(shared, 'u.json'), 'utf8')), ['two', 'one']);
+  put(one, stored(pass('2026-12-26T02:00', 'only here')), 2000);
+  assert.equal(await syncResults(shared, one), 1);
+  assert.equal(await syncResults(one, shared), 1, 'what the merge added travels back');
+  for (const dir of [shared, one]) assert.deepEqual(states(readFileSync(join(dir, 'u.json'), 'utf8')), ['two', 'one', 'only here']);
+  assert.equal(await syncResults(one, shared), 0);
 });
