@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Six buildings on busy routes now look like themselves",
+      "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
+      "where": [
+        4.879774,
+        52.362922
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-much-seen-hotel-before.jpg",
+          "alt": "A plain orange brick block with rows of equal windows",
+          "caption": "NH hotel, Stadhouderskade 7 — Before",
+          "guard": {
+            "target": [
+              0.43,
+              0.02,
+              0.53,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-hotel-after.jpg",
+          "alt": "The hotel in dark red brick with its round tower, slim lights and black glass corner",
+          "caption": "NH hotel, Stadhouderskade 7 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-raamgracht-before.jpg",
+          "alt": "A brown block with plain windows on the corner",
+          "caption": "Raamgracht 4-6 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.02,
+              0.32,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-raamgracht-after.jpg",
+          "alt": "A red canal house with small panes, stone pediments and an arched door",
+          "caption": "Raamgracht 4-6 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-cube-before.jpg",
+          "alt": "A pale office with long strips of glass",
+          "caption": "Brick cube, Kattenburgerstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.82
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-cube-after.jpg",
+          "alt": "A dark brick wall with a grid of small deep windows",
+          "caption": "Brick cube, Kattenburgerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Shop names in front of the window bars",
       "text": "In some shops the name hung inside the window, cut up by the bars. It now hangs just in front of them, across the city. Mister B's window also reaches down to the pavement, and the garage doors beside it are navy, as they are in real life.",
       "where": [

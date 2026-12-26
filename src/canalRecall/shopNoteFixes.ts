@@ -600,6 +600,12 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'eatery', word: "LOMBARDO'S" } },
   { note: 'pch99-20261225', place: 'P.C. Hooftstraat 99 (Balenciaga)', pand: P('012158770'), why: 'street photos 2024-12-11 and 2025 read BALENCIAGA on the band (block face hooft-67-99 intent); Balenciaga opened its first Amsterdam store here (frameweb.com); OSM still says Cucinelli',
     row: { template: 'boutique', word: 'BALENCIAGA' } },
+  { note: 'nh-corner-20261226', place: 'Stadhouderskade 7 (Shakerato)', pand: P('012233619'), why: 'catering licence for Shakerato at this address from 2025-12-19; its name covers the round glass on street photos of 2024-11 and 2025-07; San George is gone',
+    row: { template: 'cocktailBar', word: 'SHAKERATO' },
+    layout: [
+      { template: 'cocktailBar', word: 'SHAKERATO', s: [4.879705, 52.362943, 4.879705, 52.362812] },
+      { template: 'hotel', word: 'HOTEL NH', s: [4.879593, 52.363015, 4.879468, 52.363116] },
+    ] },
   { note: 'minervahaven-20261226', place: 'Archangelkade 9', pand: P('012140981'), why: 'street photo 2025-09-29 reads SLAGERIJ, WORSTMAKERIJ and BRANDT & LEVIE at the glass corner; the row was a nameless butcher in the middle of the yard side',
     row: { template: 'butcher', word: 'BRANDT & LEVIE', at: [4.871073, 52.396605] } },
   { note: 'minervahaven-20261226', place: 'Danzigerkade 25-27', pand: P('012132481'), why: 'street photo 2025-10-02: the deli fills the whole glass front, with its sign on three panes; the point row lit only its north half',

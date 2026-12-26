@@ -1,5 +1,5 @@
 {
-  "toolchain": "15216949d803309d4c7e95101710cb27118bcfc3bf2af82c1de120157263d96a",
+  "toolchain": "98c2e45c2de5d96bad90c835d4463260299d9bd874f18617511d0b860fd8a9f0",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1684,6 +1684,12 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "kattenburgerstraat-kubus": "0cd634f20ec5522e493c48a65db3f0c9bc5eb398b9daf7e00efffeb4ad22b630",
+    "raamgracht-4-6": "51a3b5431c36afa3e1728440d79052723087e329fd629f0f07b42a4b1bdcda6e",
+    "sarphatistraat-370": "e32d9341b170f4b52cddc894d77b3e25ba0d771e3b8d15d5014aafdc1206ea4e",
+    "sarphatistraat-410": "1ffb6669f7b4e58d62a5892de41ea88b22ad2af999bbe3ad5c388270ab6b1011",
+    "stadhouderskade-7": "957a2a00802658cecfacfd9849f7870e8865438730ee09a6caf0103b9e471eca",
+    "weteringschans-24": "83ebd351c1f4dcf2c3fc36d8e693ab0ba55f466f775f1fa563a75fcbb338aa9c"
   }
 }
