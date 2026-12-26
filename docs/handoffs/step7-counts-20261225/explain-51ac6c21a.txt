@@ -1,0 +1,42 @@
+-5_-4 52.338135,4.841253 | no end lines
+  1.5,8.5    asphalt@1.18
+  1.5,7.5    asphalt@1.20
+  2.5,7.5    asphalt@1.23
+  -1.5,6.5   asphalt@1.15
+  3.5,8.5    asphalt@1.23
+-5_-4 52.338135,4.841253 | as it is
+  1.5,8.5    asphalt@1.19
+  1.5,7.5    asphalt@1.21
+  2.5,7.5    asphalt@1.24
+  -1.5,6.5   asphalt@1.15
+  3.5,8.5    asphalt@1.25
+-5_-4 52.338135,4.841253 | land grid beside the ends as before
+  1.5,8.5    asphalt@1.19
+  1.5,7.5    asphalt@1.21
+  2.5,7.5    asphalt@1.24
+  -1.5,6.5   asphalt@1.15
+  3.5,8.5    asphalt@1.25
+-5_-4 52.338135,4.841253 | no landed stretch (cut, tops, measured rule)
+  1.5,8.5    asphalt@1.19
+  1.5,7.5    asphalt@1.21
+  2.5,7.5    asphalt@1.24
+  -1.5,6.5   asphalt@1.15
+  3.5,8.5    asphalt@1.25
+-5_-4 52.338135,4.841253 | no road carried to the line
+  1.5,8.5    asphalt@1.19
+  1.5,7.5    asphalt@1.21
+  2.5,7.5    asphalt@1.24
+  -1.5,6.5   asphalt@1.15
+  3.5,8.5    asphalt@1.25
+-5_-4 52.338135,4.841253 | no lean to a side line
+  1.5,8.5    asphalt@1.19
+  1.5,7.5    asphalt@1.21
+  2.5,7.5    asphalt@1.24
+  -1.5,6.5   asphalt@1.15
+  3.5,8.5    asphalt@1.25
+-5_-4 52.338135,4.841253 | no clean-up of finished pieces
+  1.5,8.5    asphalt@1.19
+  1.5,7.5    asphalt@1.21
+  2.5,7.5    asphalt@1.24
+  -1.5,6.5   asphalt@1.15
+  3.5,8.5    asphalt@1.25
