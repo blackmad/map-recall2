@@ -1,0 +1,37 @@
+{
+ "id": "sloterkerk",
+ "name": "Sloterkerk",
+ "heightMetres": 29.7,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1861,
+ "surveyedSource": "BAG pand 0363100012137946 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012137946 Sloterkerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#65534a",
+  "greyBrick": "#574740",
+  "stone": "#77736b",
+  "concrete": "#d8d5cb",
+  "slate": "#57534e",
+  "copper": "#4b525b",
+  "pink": "#7d8186",
+  "bronze": "#25322f",
+  "white": "#e4e2d9",
+  "glass": "#4f5b68",
+  "ochre": "#8d7c45"
+ },
+ "attribution": {
+  "title": "Sloterkerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.797546,
+  52.34213
+ ]
+}

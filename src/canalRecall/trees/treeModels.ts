@@ -202,21 +202,34 @@ const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
+/** Numbers appended to one growing block. Plain arrays of them cost a phone 0.3 GB of garbage over a first load. */
+class Numbers {
+  private data = new Float64Array(4096); length = 0;
+  private room(n: number): void { if (this.length + n > this.data.length) { const next = new Float64Array(this.data.length * 2); next.set(this.data); this.data = next; } }
+  add3(v: V3): void { this.room(3); const d = this.data; d[this.length++] = v[0]; d[this.length++] = v[1]; d[this.length++] = v[2]; }
+  add(v: number): void { this.room(1); this.data[this.length++] = v; }
+  floats(by = 1): Float32Array<ArrayBuffer> { const out = new Float32Array(this.length); for (let i = 0; i < out.length; i++) out[i] = this.data[i] / by; return out; }
+}
+
 /** Writes triangles in the reference tree's metres and returns them 1 high. */
 class Soup {
-  private p: number[] = []; private n: number[] = []; private c: number[] = []; private uv: number[] = []; private b: number[] = [];
-  tri(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, ca: V3, cb: V3, cc: V3, bark = 0): void { this.b.push(bark, bark, bark); this.p.push(...a, ...b, ...c); this.n.push(...na, ...nb, ...nc); this.c.push(...ca, ...cb, ...cc); }
-  uvs(...uv: number[]): void { this.uv.push(...uv); }
+  private p = new Numbers(); private n = new Numbers(); private c = new Numbers(); private uv = new Numbers(); private b = new Numbers();
+  tri(a: V3, b: V3, c: V3, na: V3, nb: V3, nc: V3, ca: V3, cb: V3, cc: V3, bark = 0): void {
+    const { p, n, c: tint, b: wood } = this;
+    wood.add(bark); wood.add(bark); wood.add(bark);
+    p.add3(a); p.add3(b); p.add3(c); n.add3(na); n.add3(nb); n.add3(nc); tint.add3(ca); tint.add3(cb); tint.add3(cc);
+  }
+  uvs(...uv: number[]): void { for (const v of uv) this.uv.add(v); }
   finish(m: TreeModel): MeshData {
-    const p = Float32Array.from(this.p, v => v / m.height);
-    return { positions: p, normals: Float32Array.from(this.n), colours: Float32Array.from(this.c), bark: Float32Array.from(this.b), uvs: this.uv.length ? Float32Array.from(this.uv) : null, triangles: p.length / 9 };
+    const p = this.p.floats(m.height);
+    return { positions: p, normals: this.n.floats(), colours: this.c.floats(), bark: this.b.floats(), uvs: this.uv.length ? this.uv.floats() : null, triangles: p.length / 9 };
   }
 }
 
 /** Is `p` inside clump `k`, shrunk to `by` of its size? */
 function inside(k: Clump, p: V3, by: number): boolean {
-  const d = sub(p, k.c), co = Math.cos(k.yaw), si = Math.sin(k.yaw), x = d[0] * co + d[1] * si, y = -d[0] * si + d[1] * co;
-  return (x / k.r[0]) ** 2 + (y / k.r[1]) ** 2 + (d[2] / k.r[2]) ** 2 < by * by;
+  const dx = p[0] - k.c[0], dy = p[1] - k.c[1], dz = p[2] - k.c[2], co = Math.cos(k.yaw), si = Math.sin(k.yaw), x = dx * co + dy * si, y = -dx * si + dy * co;
+  return (x / k.r[0]) ** 2 + (y / k.r[1]) ** 2 + (dz / k.r[2]) ** 2 < by * by;
 }
 
 /** The shade at a crown point: `up` is how far up its clump it lies (-1..1), `depth` how far inside the crown (0..1). */
@@ -397,7 +410,11 @@ function speck(out: Soup, m: TreeModel, style: TreeStyle, far: MeshData): void {
   // How far the clumps reach from the axis round height z towards angle a, over the ring's own band and sector, with the leaf cards that stand off them.
   const reach = (z: number, a: number, dz: number): number => {
     let best = 0.1;
-    for (const e of [-0.4, 0, 0.4]) for (const f of [-0.35, 0, 0.35]) for (let r = m.radius * 1.3; r > best; r -= 0.1) if (clumps.some(k => inside(k, [cx + Math.cos(a + f) * r, cy + Math.sin(a + f) * r, z + e * dz], 1))) { best = r; break; }
+    const p: V3 = [0, 0, 0], hit = (k: Clump) => inside(k, p, 1);
+    for (const e of [-0.4, 0, 0.4]) for (const f of [-0.35, 0, 0.35]) for (let r = m.radius * 1.3; r > best; r -= 0.1) {
+      p[0] = cx + Math.cos(a + f) * r; p[1] = cy + Math.sin(a + f) * r; p[2] = z + e * dz;
+      if (clumps.some(hit)) { best = r; break; }
+    }
     return best + 0.3;
   };
   const lush = style === 'lush', body = lush ? 0.88 : 1, rand = rng((m.variant + 1) * 7919), mid: V3 = [cx, cy, (lo + hi) / 2], h = (hi - lo) / 2;

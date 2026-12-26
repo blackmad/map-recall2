@@ -12,16 +12,14 @@
  },
  {
   "slug": "betondorp",
-  "buildings": 0,
+  "buildings": 1,
   "kits": 0,
   "facts": 5,
   "origins": 27,
   "bridges": 1,
   "shots": 3,
-  "plan": 3,
-  "lacks": [
-   "buildings"
-  ]
+  "plan": 4,
+  "lacks": []
  },
  {
   "slug": "borneo-eiland",
@@ -39,7 +37,7 @@
  },
  {
   "slug": "buitenveldert",
-  "buildings": 6,
+  "buildings": 8,
   "kits": 0,
   "facts": 51,
   "origins": 173,
@@ -50,7 +48,7 @@
  },
  {
   "slug": "buitenveldert-west",
-  "buildings": 4,
+  "buildings": 6,
   "kits": 0,
   "facts": 35,
   "origins": 118,
@@ -96,7 +94,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 55,
+  "buildings": 56,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -228,7 +226,7 @@
  },
  {
   "slug": "hoofdweg-e-o",
-  "buildings": 9,
+  "buildings": 10,
   "kits": 161,
   "facts": 2,
   "origins": 26,
@@ -461,7 +459,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 142,
+  "buildings": 143,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -529,7 +527,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 137,
+  "buildings": 138,
   "kits": 0,
   "facts": 153,
   "origins": 286,
@@ -622,7 +620,7 @@
  },
  {
   "slug": "rijnbuurt",
-  "buildings": 8,
+  "buildings": 9,
   "kits": 0,
   "facts": 9,
   "origins": 28,
@@ -635,7 +633,7 @@
  },
  {
   "slug": "rivierenbuurt",
-  "buildings": 29,
+  "buildings": 31,
   "kits": 0,
   "facts": 22,
   "origins": 93,
@@ -648,7 +646,7 @@
  },
  {
   "slug": "scheldebuurt",
-  "buildings": 15,
+  "buildings": 16,
   "kits": 0,
   "facts": 15,
   "origins": 60,
@@ -735,7 +733,7 @@
  },
  {
   "slug": "staatsliedenbuurt",
-  "buildings": 25,
+  "buildings": 27,
   "kits": 0,
   "facts": 24,
   "origins": 43,
@@ -917,7 +915,7 @@
  },
  {
   "slug": "willemspark",
-  "buildings": 10,
+  "buildings": 11,
   "kits": 0,
   "facts": 7,
   "origins": 30,

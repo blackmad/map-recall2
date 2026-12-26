@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "islamitisch-centrum-quba",
+ "pand": "0363100012128901",
+ "brief": "scripts/landmarks/islamitisch-centrum-quba-brief.md",
+ "signature": [
+  "qu-cladding",
+  "qu-shopfront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-79",
+   "bearing": 79,
+   "lengthM": 40,
+   "centre": [
+    4.9232625,
+    52.3854925
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-16",
+   "bearing": 16,
+   "lengthM": 27.1,
+   "centre": [
+    4.923016,
+    52.3857025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00120",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "qu-cladding",
+     "kind": "other",
+     "where": "large plain hall in grey steel cladding with horizontal ribs",
+     "approxSizeM": [
+      13,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_02697",
+     "how": "All sides"
+    },
+    {
+     "id": "qu-shopfront",
+     "kind": "lettering",
+     "where": "long white name board above wide shop windows round the street corner",
+     "approxSizeM": [
+      8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_02697",
+     "how": "Schaafstraat, both sides of the corner"
+    }
+   ]
+  },
+  {
+   "tag": "w03-171",
+   "bearing": 171,
+   "lengthM": 25.1,
+   "centre": [
+    4.9231365,
+    52.3852975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

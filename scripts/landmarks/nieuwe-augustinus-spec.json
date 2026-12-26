@@ -1,0 +1,36 @@
+{
+ "id": "nieuwe-augustinus",
+ "name": "De Nieuwe Augustinus",
+ "heightMetres": 13.2,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1934,
+ "surveyedSource": "BAG pand 0363100100093821 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100100093821 De Nieuwe Augustinus church; 0363100012067458 Presbytery (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#7f6c62",
+  "greyBrick": "#64534f",
+  "stone": "#b9b2a6",
+  "white": "#e9e6dc",
+  "concrete": "#dedace",
+  "glass": "#56636a",
+  "dark": "#4a4d4f",
+  "slate": "#5d5853",
+  "bronze": "#9a5a2b",
+  "ochre": "#33363a"
+ },
+ "attribution": {
+  "title": "De Nieuwe Augustinus",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.910146,
+  52.39954
+ ]
+}
