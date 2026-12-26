@@ -61,6 +61,11 @@ export function boxOf(points: Iterable<Vec2>): Box {
   return [x0, y0, x1, y1];
 }
 
+/** Polygons a PolygonGrid tests against, however they are held. */
+export interface PolygonSource { readonly length: number; box(i: number): Box; contains(i: number, x: number, y: number): boolean }
+const sourceOf = (polygons: readonly (readonly (readonly Vec2[])[])[]): PolygonSource =>
+  ({ length: polygons.length, box: i => boxOf(polygons[i][0] ?? []), contains: (i, x, y) => pointInPolygon(x, y, polygons[i]) });
+
 /**
  * A point-in-water test over many polygons via a uniform grid of polygon
  * indices. Replaces `vector-map.js isWater` (queryRenderedFeatures on the
@@ -69,23 +74,28 @@ export function boxOf(points: Iterable<Vec2>): Box {
  */
 export class PolygonGrid {
   private cells = new Map<string, number[]>();
-  private boxes: Box[];
-  constructor(private polygons: readonly (readonly (readonly Vec2[])[])[], private cell = 250) {
-    this.boxes = polygons.map(p => boxOf(p[0] ?? []));
-    this.boxes.forEach((b, i) => {
+  /** x0, y0, x1, y1 per polygon. */
+  private readonly boxes: Float64Array;
+  private readonly polygons: PolygonSource;
+  constructor(polygons: readonly (readonly (readonly Vec2[])[])[] | PolygonSource, private cell = 250) {
+    this.polygons = 'contains' in polygons ? polygons : sourceOf(polygons);
+    this.boxes = new Float64Array(this.polygons.length * 4);
+    for (let i = 0; i < this.polygons.length; i++) {
+      const b = this.polygons.box(i);
+      this.boxes.set(b, i * 4);
       for (let cx = Math.floor(b[0] / cell); cx <= Math.floor(b[2] / cell); cx++)
         for (let cy = Math.floor(b[1] / cell); cy <= Math.floor(b[3] / cell); cy++) {
           const k = `${cx},${cy}`; const list = this.cells.get(k); if (list) list.push(i); else this.cells.set(k, [i]);
         }
-    });
+    }
   }
   contains(x: number, y: number): boolean {
     const list = this.cells.get(`${Math.floor(x / this.cell)},${Math.floor(y / this.cell)}`);
     if (!list) return false;
     for (const i of list) {
-      const b = this.boxes[i];
-      if (x < b[0] || x > b[2] || y < b[1] || y > b[3]) continue;
-      if (pointInPolygon(x, y, this.polygons[i])) return true;
+      const b = this.boxes, k = i * 4;
+      if (x < b[k] || x > b[k + 2] || y < b[k + 1] || y > b[k + 3]) continue;
+      if (this.polygons.contains(i, x, y)) return true;
     }
     return false;
   }

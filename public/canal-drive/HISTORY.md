@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The page holds a quarter less of its own data (2026-12-26)
+
+- **Why:** David's iPhone closes the game at 2 GB. Recorded over the cable, the page process passes 1.3 GB in 2.5 s and the game's own page, without its workers, holds about 950 MB.
+- **What was kept for nothing** (what the page's memory snapshot of a phone-sized Chromium named, 11 s into a free ride at the Westerkerk; 404 MB before, 311 after):
+  the city overview (water, land use, street names, 65 MB to 16) held every point as its own small array and a label with its points for each of the 50,000 named street pieces. It is now a few flat number arrays
+  (`overviewFormat.ts` `LineStore`), a pool worker makes them, so the page never parses the 6 MB file, and a label is made when a view first meets it (`labelLayer.ts` `overviewEntry`);
+  the raw street list (27 MB) stayed alive through the whole start hold because `_loadOSMAndStart` kept it in a local (`game-route.js`);
+  the overview's index tiles (10 MB) stayed with the draw callbacks (`tiledGeometry.ts` `drawAsSpans`).
+- **Nothing on screen changes:** every coordinate reads back to the last digit and water answers the same at 40,000 points (`overviewPacked.test.ts`); at 72 views over six zooms the same labels win in the same places.
+- **For the next one:** a callback or an unfinished `async` function keeps every local it can see. Look for `parameters_and_registers` and `context` in the snapshot's owners. The phone itself is not measured yet.
 ## What's New pictures are read against the street photo first (2026-12-26)
 
 - **Why:** on 26 December David pointed at six published What's New pictures (a bare wall, off-centre windows, a daycare drawn as a toy shop). The faults could be seen before publishing.

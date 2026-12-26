@@ -35,8 +35,8 @@ if (has('write')) {
   console.log(`${rings.length} channels under bridges written (${fs.statSync(FILE).size} bytes)`);
 }
 const data = decodeOverview(file), wet = new WaterIndex(data.water, data.underBridges), now: Record<string, number> = {}, seen = new Set<string>();
-for (const l of data.waterLines) for (let i = 1; i < l.points.length; i++) {
-  const a = l.points[i - 1], b = l.points[i];
+for (const { points } of data.waterLines) for (let i = 1; i < points.length; i++) {
+  const a = points[i - 1], b = points[i];
   for (const [c, d] of near([Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])])) {
     if (!segmentsCross(a, b, c, d)) continue;
     const den = (b[0] - a[0]) * (d[1] - c[1]) - (b[1] - a[1]) * (d[0] - c[0]);
