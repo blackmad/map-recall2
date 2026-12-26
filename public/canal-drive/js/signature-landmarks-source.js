@@ -754,7 +754,15 @@ export class SignatureLandmarks {
    */
   _screenWanted(spec, anchor, centre, margin) {
     if (this.screenNearM === null || !anchor) return true;
-    return screenWanted(anchorDistanceM(anchor, centre) - this._radiusM(spec), this.screenNearM, () => this._onScreen(spec, margin));
+    return screenWanted(anchorDistanceM(anchor, centre) - this._radiusM(spec), this.screenNearM, () => this._onScreen(spec, margin) && !this._tooSmall(spec, anchor, margin));
+  }
+
+  /** `?landmarkMinPx=<n>` (off): a model with a smaller radius on the screen than n CSS pixels stays the plain building; one held goes a fifth later. */
+  _tooSmall(spec, anchor, margin) {
+    const min = this._minPx ??= numberFlag('landmarkMinPx') ?? 0;
+    if (!min || this._isLit?.({ spec })) return false;
+    const px = this._chunkRadiusPx(anchor, Math.max(this._radiusM(spec), spec.heightMetres || 0));
+    return px !== null && px < min * (margin > LANDMARK_SCREEN_LOAD_MARGIN ? 0.8 : 1);
   }
 
   /** Keep loading and render culling aligned, including large footprint edges. */
