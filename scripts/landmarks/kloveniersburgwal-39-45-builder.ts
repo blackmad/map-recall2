@@ -253,8 +253,8 @@ export function buildKloveniersburgwal3945(_w: number, _d: number, b: BuildingTo
         s: [0, 4.25],
         bands: [[99, C.grey]],
         wins: [
-          retailBay(1.1, 1.6, [0.4, 3.6]), // the bar's window: an open retail bay (live retail, 2D sweep 2026-12-18)
-          {s: 3.2, w: 1.2, y: [0.05, 3.4], o: DOOR(C.dark, 2.5)},
+          retailBay(2.49, 2.72, [0.4, 3.6]), // the bar's window: an open retail bay (live retail, 2D sweep 2026-12-18)
+          {s: 0.63, w: 0.72, y: [0.05, 3.4], o: DOOR(C.dark, 2.5)},
           ...cells([0.9, 2.2, 3.5], 0.82, [[5.1, 6.9], [7.6, 9.5], [10.2, 11.8]], SASH(2, 2)),
         ],
       },

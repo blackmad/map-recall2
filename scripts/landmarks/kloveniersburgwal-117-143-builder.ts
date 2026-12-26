@@ -271,8 +271,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
         s: [8.4, 11.9],
         bands: [[3.8, C.plinth], [99, C.charcoal]],
         wins: [
-          {s: 9.4, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
-          retailBay(11.0, 1.3, [0.35, 3.45]),
+          retailBay(10.15, 3.2, [0.35, 3.45]),
           ...cells([9.45, 10.9], 1.05, [[4.6, 6.6]], () => SASH(2, 2)),
         ],
       },

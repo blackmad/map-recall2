@@ -189,8 +189,7 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         bands: [[3.9, C.stone], [10.8, C.b3], [99, C.stone]],
         wins: [
           {s: 5.5, w: 0.64, y: [0.05, 2.6], o: DOOR(2.1)},
-          {s: 6.58, w: 0.8, y: [0.05, 2.6], o: DOOR(2.1)},
-          bay(7.35, 9.15, 3.0),
+          bay(6.38, 9.15, 3.0),
           ...cells(c3, 1.42, [[4.0, 6.25], [6.58, 8.58]], WHITE(2, 2)),
           ...cells(c3, 1.42, [[8.83, 10.42]], WHITE(2, 1)),
         ],
@@ -199,8 +198,7 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         s: [9.27, 13.51],
         bands: [[3.85, C.stone], [11.25, C.b5], [99, C.stone]],
         wins: [
-          bay(9.44, 11.06, 3.4),
-          {s: 11.75, w: 0.8, y: [0.05, 3.3], o: DOOR(2.6)},
+          bay(9.44, 12.38, 3.4),
           {s: 12.92, w: 0.8, y: [0.05, 3.3], o: DOOR(2.6)},
           ...cells(c5, 0.95, [[4.17, 6.17], [6.75, 8.42], [8.92, 10.75]], WHITE(2, 3)),
         ],
@@ -229,8 +227,8 @@ export function buildWestermarkt117(_w: number, _d: number, b: BuildingTools) {
         s: [18.45, 22.5],
         bands: [[6.5, C.stone], [14.5, C.b9], [99, C.stone]],
         wins: [
-          bay(18.575, 21.13, 3.35), // both lights one shop (Kim Ngan Nails)
-          {s: 22.0, w: 0.72, y: [0.05, 3.35], o: {...DOOR(2.45, C.frame, C.rframe), depth: 0.55}},
+          bay(20.1, 22.4, 3.35), // both lights one shop (Kim Ngan Nails); the house door at the left, as the 2025 photo has it
+          {s: 19.45, w: 0.82, y: [0.05, 3.35], o: {...DOOR(2.45, C.frame, C.rframe), depth: 0.55}},
           {s: 19.04, w: 0.9, y: [4.33, 5.67], o: REDW(1.34)},
           {s: 20.55, w: 1.25, y: [3.95, 6.0], o: REDW(2.05)},
           {s: 22.04, w: 0.9, y: [4.33, 5.67], o: REDW(1.34)},

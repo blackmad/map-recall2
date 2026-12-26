@@ -48,8 +48,8 @@ export function buildDamstraat2234(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 32: white blocks, oriel and shell dormer
   const H32 = q.house(rings[1], 5.07, 10.02), b32 = [1.05, 2.58, 4.08], w32 = [1.02, 1.12, 0.92], r32 = [pair(4.55, 6.95), pair(7.9, 9.95), pair(10.95, 13.05)], a32 = 2.7;
-  const f32 = front('n28', H32.L, [[4.05, C.iron], [99, C.b32]], [...b32.flatMap((s, i) => cells([s], w32[i], i === 1 ? r32.slice(1) : r32, SASH(1, 2), 0.24)), at(0.95, 0.85, [0.1, 3.2], DOOR(2.2)), shopBay(1.6, 3.55, [0.12, 3.2], [3.42, 3.95]), at(4.15, 0.75, [0.1, 3.2], DOOR(2.2))], (t, F) => {
-    shopFrame(t, F, [3.25, 4.0, 4.14], [[0.25, 0.44], [1.5, 0.12], [3.66, 0.14], [F.len - 0.17, 0.3]], {pier: C.iron, fascia: C.iron, cornice: C.iron}, {proj: 0.22});
+  const f32 = front('n28', H32.L, [[4.05, C.iron], [99, C.b32]], [...b32.flatMap((s, i) => cells([s], w32[i], i === 1 ? r32.slice(1) : r32, SASH(1, 2), 0.24)), shopBay(0.45, 4.4, [0.12, 3.2], [3.42, 3.95])], (t, F) => {
+    shopFrame(t, F, [3.25, 4.0, 4.14], [[0.25, 0.44], [F.len - 0.17, 0.3]], {pier: C.iron, fascia: C.iron, cornice: C.iron}, {proj: 0.22});
     b32.forEach((s, i) => r32.forEach(([y0, y1], j) => { if (i === 1 && !j) return; const w = w32[i]; archBand(t, F, s, y1 - 0.18, w + 0.16, 0.26, C.b32, 0.26, 0.07); poly(t, F.f, s, y1 + 0.04, [[-0.07, 0], [0.07, 0], [0.12, 0.42], [-0.12, 0.42]], 0.12, C.white, 0); for (const sg of [-1, 1]) poly(t, F.f, s + sg * (w / 2 + 0.12), y1 - 0.14, sg > 0 ? [[-0.09, 0], [0.09, -0.02], [0.16, 0.12], [0, 0.24]] : [[-0.09, -0.02], [0.09, 0], [0, 0.24], [-0.16, 0.12]], 0.1, C.white, 0); slab(t, F.f, s, y0 - 0.1, w + 0.14, 0.1, 0.12, C.white, 0); }));
     for (const y of [5.9, 6.65, 8.95, 9.6, 12.05, 12.75]) for (const [x0, x1] of [[0.02, 0.48], [1.62, 1.96], [3.2, 3.58], [4.6, F.len - 0.02]]) { if (y < 7 && x0 > 1 && x0 < 4) continue; longBand(t, F, x0, x1, y, y + 0.15, 0.05, C.white); }
     for (const y of [7.55, 10.62]) for (const [x0, x1] of y < 8 ? [[0, 1.9], [3.6, F.len]] : [[0, F.len]]) longBand(t, F, x0, x1, y, y + 0.17, 0.18, C.iron);
@@ -94,8 +94,8 @@ export function buildDamstraat2234(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 24: the bowed white front
   const H24 = q.house(rings[5], 24.68, 32.37), c24 = 3.95, bow24 = {t: c24, base: 6.1, front: 1.7, out: 0.3}, r24 = [pair(5.2, 7.55), pair(8.5, 10.65), pair(11.6, 13.85)];
-  const f24 = front('n28', H24.L, [[4.2, C.iron], [99, C.glazed]], [shopBay(0.4, 2.9, [0.12, 3.5], [3.65, 4.12]), shopBay(3.15, 5.6, [0.12, 3.5], [3.65, 4.12]), at(6.35, 0.95, [0.1, 3.5], DOOR(2.35))], (t, F) => {
-    shopFrame(t, F, [3.55, 4.2, 4.3], [[0.15, 0.26], [3.02, 0.14], [5.74, 0.14], [F.len - 0.4, 0.7]], {pier: C.iron, fascia: C.iron, cornice: C.iron}, {proj: 0.18});
+  const f24 = front('n28', H24.L, [[4.2, C.iron], [99, C.glazed]], [shopBay(0.4, 2.9, [0.12, 3.5], [3.65, 4.12]), shopBay(3.15, 7.15, [0.12, 3.5], [3.65, 4.12])], (t, F) => {
+    shopFrame(t, F, [3.55, 4.2, 4.3], [[0.15, 0.26], [3.02, 0.14], [F.len - 0.4, 0.7]], {pier: C.iron, fascia: C.iron, cornice: C.iron}, {proj: 0.18});
     cantedBayOn(t, F.f, {plan: bow24, body: [4.32, 15.9], colours: {wall: C.glazed, trim: C.hard, glass: 'glass', frame: C.frame}, bands: [{y: 4.32, h: 0.12, d: 0.05, colour: C.hard}, ...[6.75, 9.85, 13.05].map(y => ({y, h: 0.1, d: 0.045, colour: C.hard}))]});
     for (const f of cantedBayFacets(bow24)) { const G = {...F, f: facetFrame(F.f, f), len: f.width}, w = f.index === 1 ? 1.0 : 0.72, cols = f.index === 1 ? [f.width / 2] : [0.5, f.width - 0.62];
       for (const s of cols) for (const [y0, y1] of r24) { faceWindow(t, G, s, y0 - 0.03, w - 0.1, y1 - y0 - 0.1, 0.0, {frame: C.frame, dark: 'glass'}); slab(t, G.f, s, y0 + (y1 - y0) * 0.62, w, 0.08, 0.13, C.frame, 0); slab(t, G.f, s, y0 - 0.14, w + 0.16, 0.12, 0.14, C.iron, 0); fan(t, G, s, y1 + 0.12, w - 0.02, C.hard, 0.2); for (const sg of [-1, 1]) slab(t, G.f, s + sg * (w / 2 + 0.14), y1 + 0.02, 0.2, 0.3, 0.05, C.hard, 0); }

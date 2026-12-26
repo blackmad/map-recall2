@@ -95,10 +95,10 @@ export function buildHerengracht411435(_w: number, _d: number, b: BuildingTools)
         s: [3.2, 9.7],
         bands: [[0.3, C.plinth], [99, C.brick]],
         wins: [
-          {s: 3.85, w: 0.8, y: [0.3, 3.2], o: DOOR(C.dark, 2.5)},
           // the restaurant's two windows: open retail bays (live retail, 2D sweep 2026-12-18)
-          retailBay(5.2, 1.5, [0.5, 3.2]),
-          retailBay(7.35, 1.5, [0.5, 3.2]),
+          retailBay(4.55, 1.5, [0.5, 3.2]),
+          retailBay(6.67, 1.68, [0.5, 3.2]),
+          retailBay(8.82, 1.56, [0.5, 3.2]),
           ...cells([4.48, 6.54, 8.51], 1.1, [[4.2, 8.0]], SASH(2, 1, [2.7])),
           ...cells([4.48, 6.54, 8.51], 1.1, [[9.4, 11.8], [12.9, 14.9]], SASH(2, 2)),
         ],

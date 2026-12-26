@@ -337,9 +337,9 @@ export function buildPrinsHendrikkade96107(_w: number, _d: number, b: BuildingTo
   // ---- 102: five storeys under the deep cornice on four consoles -------------------------------------------------------------
   const f102 = front('w01-102', L102, [[4.6, C.white], [99, C.h102]], [
     ...boxes([1.0, 2.53, 4.06], 1.28, [pair(5.5, 7.63), pair(8.44, 10.44), pair(11.25, 13.25), pair(14.13, 16.06)], h => DARKT(h, 0.62), 0.2),
-    at(0.95, 0.75, [0.1, 3.3], DOOR(2.6)), at(1.85, 0.85, [0.1, 3.3], DOOR(2.6)), bay(2.55, 4.65, 3.8),
+    at(1.2, 0.75, [0.1, 3.3], DOOR(2.6)), bay(1.72, 4.9, 3.8),
   ], (t, F) => {
-    for (const [q, w] of [[0.95, 0.75], [1.85, 0.85]]) doorLeaf(t, F, at(q, w, [0.1, 3.3], DOOR(2.6)), C.h106);
+    for (const [q, w] of [[1.2, 0.75]]) doorLeaf(t, F, at(q, w, [0.1, 3.3], DOOR(2.6)), C.h106);
     cornice(t, F, 4.6, 4.75, 0.15, 0.25, C.white);
     longBand(t, F, 0, F.len, 16.6, 18.0, 0.06, C.white);
     for (const s of [0.15, 1.65, 3.15, 4.65]) slab(t, F.f, Math.min(F.len - 0.15, s), 16.7, 0.3, 1.3, 0.4, C.white, 0);

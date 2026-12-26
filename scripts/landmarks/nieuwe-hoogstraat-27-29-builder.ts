@@ -23,7 +23,7 @@ export function buildNieuweHoogstraat2729(_w: number, _d: number, b: BuildingToo
   const raw = source as unknown as RowSource, q = quayRow(raw, [-5.276, 7.789], [-0.728, 9.844]), {L0, rings} = q;
   const H = q.house(rings[0], 0, L0.L), aM = 2.32, arches = [1.68, 2.96], cols = [0.98, 1.88, 2.72, 3.6];
   const f = front('n204', H.L, [[4.95, C.white], [99, C.brick]], [
-    ...[[0.3, 0.92], [1.04, 1.82], [1.94, 2.66], [2.78, 3.54], [3.66, 4.42]].map(([x0, x1]) => at((x0 + x1) / 2, x1 - x0, [2.95, 4.52], SASHD(1, 2))), at(0.68, 0.72, [0.1, 2.25], DOORD(1.75)), at(1.58, 0.66, [0.1, 2.25], SASHD(1, 2)), shopBay(2.1, 4.45, [0.5, 2.35], [2.46, 2.78]),
+    ...[[0.3, 0.92], [1.04, 1.82], [1.94, 2.66], [2.78, 3.54], [3.66, 4.42]].map(([x0, x1]) => at((x0 + x1) / 2, x1 - x0, [2.95, 4.52], SASHD(1, 2))), at(0.68, 0.72, [0.1, 2.25], DOORD(1.75)), shopBay(1.18, 4.5, [0.5, 2.35], [2.46, 2.78]),
     at(1.5, 0.68, [5.32, 7.0], SASHD(1, 2)), at(aM, 0.74, [5.32, 7.0], SASHD(1, 2)), at(3.14, 0.68, [5.32, 7.0], SASHD(1, 2)), ...arches.map(s => at(s, 1.02, [8.5, 10.15], SASHD(2, 1), {head: {spring: 9.64}}))], (t, F) => {
     // the shop front: thin columns from the pavement to its own cornice
     longBand(t, F, 0, F.len, 2.42, 2.84, 0.1, C.white); longBand(t, F, 0, F.len, 2.84, 2.93, 0.2, C.white); for (const s of [0.13, F.len - 0.2]) { slab(t, F.f, s, 0.02, 0.24, 4.7, 0.16, C.white, 0); slab(t, F.f, s, 0.02, 0.28, 0.5, 0.2, C.iron, 0); slab(t, F.f, s, 4.3, 0.3, 0.4, 0.26, C.white, 0); }
