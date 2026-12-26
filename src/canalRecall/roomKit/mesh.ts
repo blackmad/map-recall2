@@ -10,6 +10,7 @@
  * from it, so a piece is written once.
  */
 import { labelBytes } from './labels.js';
+import { ART_BITS, artBytes, artTone } from './shopArt.js';
 
 export type V3 = [number, number, number];
 export type Lod = 0 | 1 | 2;
@@ -34,7 +35,7 @@ export class KitMesh {
   readonly pos: number[] = [];
   readonly nor: number[] = [];
   readonly rgb: number[] = [];
-  /** Palette column (low nibble), 16 gloss, 32 glow (its own light, never shaded). */
+  /** Palette column (low nibble), 16 gloss, 32 glow (its own light, never shaded), 64 a label; all three, a cover or poster (shopArt.ts). */
   readonly slot: number[] = [];
   readonly idx: number[] = [];
   constructor(readonly lod: Lod = 0) {}
@@ -79,6 +80,17 @@ export class KitMesh {
   label(o: V3, u: V3, v: V3, cell: number, c: Paint): this {
     const [a, b, top, foot] = labelBytes(cell), n = unit(cross(u, v)), base = this.vertexCount;
     for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]] as const) this.vert([0, 1, 2].map(k => o[k] + u[k] * i + v[k] * j) as V3, n, { ...c, label: true, rgb: [1, (i ? b : a) / 255, (j ? top : foot) / 255] });
+    this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    return this;
+  }
+  /**
+   * A book cover or poster of the shop-art sheet (shopArt.ts) on the same corners. It is the front itself, not a sheet over
+   * one: leave out the face it stands for, or keep it 5 mm clear, or the two flicker. Down the street it is its own average colour.
+   */
+  art(o: V3, u: V3, v: V3, cell: number, c: Paint): this {
+    if (this.lod === 2) return this.rect(o, u, v, paint(artTone(cell)), 9);
+    const [a, b, top, foot] = artBytes(cell), n = unit(cross(u, v)), base = this.vertexCount;
+    for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]] as const) { this.vert([0, 1, 2].map(k => o[k] + u[k] * i + v[k] * j) as V3, n, { ...c, rgb: [1, (i ? b : a) / 255, (j ? top : foot) / 255] }); this.slot[this.vertexCount - 1] |= ART_BITS; }
     this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
     return this;
   }

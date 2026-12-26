@@ -24,10 +24,12 @@ export const pair = (a: number, b: number): [number, number] => [a, b];
 /** the frame `d` m out from the wall: neckGable's solids end on the frame's plane, and the shell's gable end stands there */
 export const proud = (f: Frame, d = 0.05): Frame => ({...f, origin: [f.origin[0] + f.n[0] * d, f.origin[1] + f.n[1] * d]});
 
+/** The openings of a row. A shop window is glass (its dark back read as a black hole; David, 2026-12-25), a door stays dark: draw its
+ *  leaf with `doorLeaf` (quay-row-kit). */
 export const windowKinds = (frame: Col, dark: Col) => ({
   SASH: (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame, cols, rows, ...more}),
   DOOR: (transom?: number): OpenOpts => ({depth: 0.22, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: dark}),
-  SHOP: (cols = 2, bars: number[] = [], f: Col = frame): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: f, cols, rows: 1, bars, back: dark}),
+  SHOP: (cols = 2, bars: number[] = [], f: Col = frame): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: f, cols, rows: 1, bars}),
 });
 /** a grid of openings: every column `cols` at every row `ys`; `head` a segmental head that rises `head` m */
 export const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts, head?: number): Win[] =>

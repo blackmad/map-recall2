@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
+import {buildHandBlock, door, retailBay, type Front, type P2, type Src, type Win} from './hand-block-kit';
 import {blockedHead, defaultRowZone, gableCrown, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-1-29-footprints.json';
 
@@ -40,7 +40,10 @@ const W01_WINS: Win[] = [
   retailBay(54.0, 10.5, [0.1, 3.35]),
   // 19, 21, 23 (60.58..66.47, 66.99..70.71, 71.73..77.52)
   retailBay(63.5, 4.4, [0.1, 3.25]),
-  retailBay(68.85, 2.6, [0.1, 3.25]),
+  // 21: the pand runs 66.47..71.73; the 2025 photo shows its stair door at the left (0.5..1.4 m) and the Salumeria's pui
+  // from there to the party wall (David 2026-12-25: "why are these so narrow in the bay?"; it was a 2.6 m bay)
+  door(67.1, 0.95, C.dark),
+  retailBay(69.77, 3.69, [0.1, 3.25]),
   retailBay(74.6, 4.2, [0.1, 3.25]),
   // 25, 27, 29 (77.52..82.98, 82.98..88.51, 88.51..92.33)
   retailBay(80.25, 4.0, [0.1, 3.3]),

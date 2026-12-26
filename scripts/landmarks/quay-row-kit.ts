@@ -159,12 +159,12 @@ export function joinRow(q: ReturnType<typeof quayRow>, rings: number[][][], orde
  * A panelled leaf in a door opening made with `windowKinds().DOOR`: a tall field over a low one, so a street door reads as a door and
  * not as a black hole. It stands between the opening's back and its bars, from the sill to the transom (`bars` counts from the opening's foot).
  */
-export function doorLeaf(b: BuildingTools, F: FR, w: Win, col: Col) {
+export function doorLeaf(b: BuildingTools, F: FR, w: Win, col: Col, proud = 0.03) {
   const y0 = w.y[0] + 0.06, y1 = (w.o?.bars?.length ? w.y[0] + w.o.bars[0] : w.y[1]) - 0.06, lw = w.w - 0.2, h = y1 - y0, leaves = w.w > 1.35 ? 2 : 1;
   for (let k = 0; k < leaves; k++) {
     const pw = lw / leaves - (leaves > 1 ? 0.02 : 0), s = w.s + (k - (leaves - 1) / 2) * (lw / leaves);
     slab(b, F.f, s, y0, pw, h, 0.045, col, -0.205);
-    slab(b, F.f, s, y0 + 0.14, pw - 0.26, h * 0.3, 0.03, col, -0.16); slab(b, F.f, s, y0 + 0.14 + h * 0.3 + 0.13, pw - 0.26, h * 0.7 - 0.41, 0.03, col, -0.16);
+    slab(b, F.f, s, y0 + 0.14, pw - 0.26, h * 0.3, proud, col, -0.16); slab(b, F.f, s, y0 + 0.14 + h * 0.3 + 0.13, pw - 0.26, h * 0.7 - 0.41, proud, col, -0.16);
   }
 }
 /** A front's street doors: openings `windowKinds().DOOR` made (one pane, a list of bars, a dark back), 0.6 to 1.9 m wide. */
