@@ -409,7 +409,10 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
     if (i === e) gap = 0;
     const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1, x = p.x[i] - dy / l * cols[c], y = p.y[i] + dx / l * cols[c];
     const stop = i !== e && !!p.landing?.[e ? 1 : 0] && !!below?.(x, y, i), edge = (p.s[i] + p.s[i === e ? i : i - dir]) / 2;
-    if (stop && (onDeck(x, y) || !road(x, y, i))) { any = true; if (dir > 0) lo[c] = edge - HOLE_CARRY_PAD_M; else hi[c] = edge + HOLE_CARRY_PAD_M; break; }
+    // A lane is a metre wide: on a slanted end it is over the path below once both its sides are on the deck (52.405859, 4.922171).
+    const side = (o: number) => onDeck(x - dy / l * o, y + dx / l * o);
+    if (stop && (onDeck(x, y) ? side(0.5) && side(-0.5) : !road(x, y, i))) { any = true; if (dir > 0) lo[c] = edge - HOLE_CARRY_PAD_M; else hi[c] = edge + HOLE_CARRY_PAD_M; break; }
+    if (stop && onDeck(x, y)) { gap = 0; continue; }
     if (onDeck(x, y)) { if (Math.abs(p.s[i] - p.s[e]) > END_CARRY_MIN_M) { any = true; if (dir > 0) lo[c] = p.s[i]; else hi[c] = p.s[i]; } break; }
     // On the stretch to a declared line nothing ends the walk: the road's edge lanes cross a verge there, and gave up before the deck (52.351578, 4.767777).
     if (road(x, y, i) || Math.abs(p.s[i] - p.s[e]) < (p.landing?.[e ? 1 : 0] ?? 0)) gap = 0;

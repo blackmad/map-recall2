@@ -795,6 +795,8 @@ export interface RoadBuildInput {
    * the street below lay in the road at the same height. In these rings the ground polygons under it are cut as under a low deck.
    */
   landedEnds?: readonly (readonly Vec2[])[];
+  /** Rings further on from those where a raised carriageway, and nothing else raised, is the one surface (groundCell.ts landedRings). */
+  landedRoads?: readonly (readonly Vec2[])[];
   /** deckSideFine (lane fb-bridges-20261119): is a measured deck near this box (GroundSurface.decksIn)? A ground polygon near one splits across the deck's lateral blend to DECK_SIDE_MIN_EDGE_M. Absent: as before (`?deckSideFine=0`). */
   decksNear?: (x0: number, y0: number, x1: number, y1: number) => boolean;
   overWater: (x: number, y: number) => boolean;
@@ -994,11 +996,11 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const streetBoxes = () => (streets ??= index.records.flatMap((r, j) => (r.h === 0 && (r.c === 'carriage' || r.c === 'parking' || r.c === 'cycle') && index.ringsOf(j)[0]?.length > 2 ? [{ k: j, box: boxOfFlat(index.ringsOf(j)[0].flat()) }] : [])));
   /** landedEnds: the parts of the drawn raised polygons in those rings, and which polygons have one. */
   const landedParts: { k: number; rings: Vec2[][]; box: [number, number, number, number] }[] = [], landedSet = new Set<number>();
-  const landedRings = !carry ? [] : (input.landedEnds ?? []).filter(r => r.length > 2).map(ring => ({ ring, box: boxOfFlat(ring.flat()) }));
+  const landedRings = !carry ? [] : [...(input.landedEnds ?? []).map(ring => ({ ring, road: false })), ...(input.landedRoads ?? []).map(ring => ({ ring, road: true }))].filter(r => r.ring.length > 2).map(r => ({ ...r, box: boxOfFlat(r.ring.flat()) }));
   const inLanded = (x: number, y: number) => landedRings.some(r => x >= r.box[0] && x <= r.box[2] && y >= r.box[1] && y <= r.box[3] && pointInFlat(r.ring, x, y));
   if (landedRings.length) for (const { k, box } of deckBoxes) {
     if (lowDeckSet.has(k)) continue;
-    const near = landedRings.filter(r => r.box[0] < box[2] && r.box[2] > box[0] && r.box[1] < box[3] && r.box[3] > box[1]);
+    const near = landedRings.filter(r => (!r.road || index.records[k].c === 'carriage') && r.box[0] < box[2] && r.box[2] > box[0] && r.box[1] < box[3] && r.box[3] > box[1]);
     if (!near.length) continue;
     // Only one that is drawn with all its triangles: under one left out over a ground polygon the cut would be a hole.
     const { d, before } = decide(k);

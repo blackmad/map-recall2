@@ -124,6 +124,7 @@ test('the cut runs on under a deck too low to pass, and past the line over the f
   const d = { profile: { x: s, y, s, halfWidth, under: [[0, 45]], landing: [0, 6], deck: [0, 60] }, span: [0, 60] } as never;
   // Standing 1 m up from 42 m on and 4 m before; on the ground from 45; the street rises to another bridge from 70.
   const rings = landedRings({ ground: () => 0, height: (x: number) => (x < 42 ? 4 : x < 45 ? 1 : x < 70 ? 0 : 2) }, d);
-  const xs = rings.flat().map(q => q[0]);
+  const xs = [...rings.ends, ...rings.roads].flat().map(q => q[0]);
+  assert.equal(Math.min(...rings.ends.flat().map(q => q[0])), 45, 'a raised verge: the landed stretch alone');
   assert.equal(Math.min(...xs), 42); assert.equal(Math.max(...xs), 69);
 });
