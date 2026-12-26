@@ -528,7 +528,7 @@ var CanalRecallRoadSurface = (() => {
       const points = index.segments[segIdx].points;
       span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
     } else {
-      const connector = index.connectors[-1 - code];
+      const connector = index.connectors.at(-1 - code);
       span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
     }
     index.spanCache[id] = span;

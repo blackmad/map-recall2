@@ -10,7 +10,7 @@
 
 import type { CellDetail } from './groundCell.js';
 
-export type CellJob = { kind: 'cell'; key: string; lod: 0 | 1; gen: number; detail: CellDetail };
+export type CellJob = { kind: 'cell'; key: string; lod: 0 | 1; gen: number; detail: CellDetail; /** Send only these squares (cellPieces.ts). */ pieces?: string };
 export type FarJob = { kind: 'far'; key: string; gen: number };
 /** A roads-first stand-in (roadsFirst.ts): the far build of one cell, before any cell build. */
 export type RoadsJob = { kind: 'roads'; key: string; gen: number };
@@ -23,9 +23,9 @@ export class GroundBuildQueue {
   private rank: Map<string, number> | null = null;
 
   /** Ask for a cell; replaces a queued request for the same cell (a newer LOD, detail level or generation). */
-  build(key: string, lod: 0 | 1, gen: number, detail: CellDetail = 'full'): void {
+  build(key: string, lod: 0 | 1, gen: number, detail: CellDetail = 'full', pieces?: string): void {
     this.cells.delete(key); // re-inserted at the back: arrival order for unranked cells
-    this.cells.set(key, { kind: 'cell', key, lod, gen, detail });
+    this.cells.set(key, { kind: 'cell', key, lod, gen, detail, ...(pieces ? { pieces } : {}) });
   }
 
   /** Ask for a cell's stand-in (roadsFirst.ts); built before any cell, best-ranked first. */

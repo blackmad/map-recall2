@@ -69,7 +69,8 @@ export interface RoadSpatialIndex {
   /** Each way's half-width when the index was built. */
   widths: Float64Array;
   segments: readonly RoadSegmentLike[];
-  connectors: ReadonlyArray<Readonly<{ a: RoadPoint; b: RoadPoint; segmentIndex: number }>>;
+  /** An array, or a reader over the packed record's numbers (roadWorldCache.ts). */
+  connectors: { at(k: number): Readonly<{ a: RoadPoint; b: RoadPoint; segmentIndex: number }> | undefined };
   /** Span objects made so far (sparse). */
   spanCache: (RoadSpan | undefined)[];
 }
@@ -217,7 +218,7 @@ function spanOf(index: RoadSpatialIndex, id: number): RoadSpan {
     const points = index.segments[segIdx].points;
     span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
   } else {
-    const connector = index.connectors[-1 - code];
+    const connector = index.connectors.at(-1 - code)!;
     span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
   }
   index.spanCache[id] = span;
