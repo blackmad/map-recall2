@@ -19,7 +19,7 @@ import { radiusCentre } from '../rendererShared/riderViewBox';
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { TERRACES_EXTRACT, fromLocal, terracesFlag, toLocal, type TerracesExtract } from '../terraces/extract';
 import { TERRACE_MODEL_IDS, terraceModel, type TerraceModelId } from '../terraces/kit';
-import { TABLE_SET_IDS, hashOf, setLevels, setLook, type SetLevel, type TableSetId } from '../terraces/tableSets';
+import { TABLE_SET_IDS, flowerSpot, hashOf, setLevels, setLook, type SetLevel, type TableSetId } from '../terraces/tableSets';
 import { FALLBACK_FILE, terraceFallbackFlag } from '../terraces/fallback';
 
 const W = () => globalThis as any;
@@ -27,8 +27,16 @@ export const terraceLayerFlag = terracesFlag;
 export const MIN_ZOOM = 16;
 export const RADIUS_M = 150;
 export const NEAR_M = 60;
-/** The box hedge's leaves (about 1 x 1 x 1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
+/**
+ * The box hedge's leaves (about 1 x 1 x 1) over the kit's planter. A third of the terraces have it; the others have feather grass or a loose row of olives
+ * and bays (metres already), as photos of 2025 show: rows of one and the same hedge at every café looked made up.
+ */
+const HEDGE_FILL = 0, GRASS_FILL = 1, OLIVE_FILL = 2, planterFill = (seed: number): number => Math.floor(seed / 13) % 3;
+/** Their troughs, by what is in them: anthracite, rusted steel, zinc. */
+const TROUGHS = ['#3d3d3b', '#7d4f38', '#85867f'] as const;
 const HEDGE = [0.95, 0.45, 0.46] as const, HEDGE_FOOT_M = 0.452;
+/** A small geranium in a pot on a café table, metres, and the colours of their flowers, one a terrace. */
+const TABLE_FLOWER = [0.17, 0.17, 0.15] as const, TABLE_BLOOMS = ['#c4283a', '#e07a9a', '#f1ece2', '#d8482f'] as const;
 export const FADE_FROM_M = 110;
 export const REBUILD_M = 20;
 export const BUCKET_M = 50;
@@ -77,6 +85,16 @@ export function decodeUnits(ex: Pick<TerracesExtract, 'terraces' | 'models'>, ma
     }
   }
   return out;
+}
+
+/** One thing a place: two permits over the same café drew 137 tables inside another one (`APART_M`: closer than any two tables stand). The first stays; a parasol may stand over a table. */
+export function oneAPlace(units: readonly DecodedUnit[], isTable: (m: number) => boolean): DecodedUnit[] {
+  const APART_M = 0.6, LAT_M = 111_320, LNG_M = 68_000, taken = new Map<string, [number, number][]>();
+  return units.filter(u => {
+    const x = u.lng * LNG_M, y = u.lat * LAT_M, kind = isTable(u.m) ? 'table' : `m${u.m}`, cx = Math.floor(x), cy = Math.floor(y);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const [a, b] of taken.get(`${kind}/${cx + i}/${cy + j}`) ?? []) if (Math.hypot(a - x, b - y) < APART_M) return false;
+    const key = `${kind}/${cx}/${cy}`; (taken.get(key) ?? taken.set(key, []).get(key)!).push([x, y]); return true;
+  });
 }
 
 /** Units within `radiusM` of (x, y) (local metres), split near / far at `nearM`; `pos` holds each unit's local x, y. */
@@ -132,6 +150,7 @@ export function mergeTerraceUnits(units: readonly MergeUnit[]): { positions: Flo
 /** What to draw for a unit: its mesh at the level for its distance, and its slot colour (sRGB hex; undefined: white). */
 export function unitDrawing(u: Pick<DecodedUnit, 'm' | 'c' | 'seed'>, level: SetLevel, colours: readonly string[]): { id: TerraceModelId; look: number; level: SetLevel; colour: string | undefined; key: string } {
   const id = TERRACE_MODEL_IDS[u.m], set = (TABLE_SET_IDS as readonly string[]).includes(id);
+  if (id === 'planter') { const lv = level === 'far' ? 'far' : 'near'; return { id, look: 0, level: lv, colour: TROUGHS[planterFill(u.seed)], key: `${id}-${lv}` }; }
   if (!set) { const lv = level === 'far' ? 'far' : 'near'; return { id, look: 0, level: lv, colour: u.c >= 0 ? colours[u.c] : undefined, key: `${id}-${lv}` }; }
   const { look, colour } = setLook(id as TableSetId, u.seed);
   return { id, look, level, colour, key: `${id}-${look}-${level}` };
@@ -229,7 +248,7 @@ export class TerraceLayer {
         if (fb?.version === 1 && Array.isArray(fb.terraces) && fb.models.join() === ex.models.join()) ex.terraces = [...ex.terraces, ...fb.terraces];
       }
       const ids = ex.models.map(m => (TERRACE_MODEL_IDS as readonly string[]).indexOf(m));
-      this.units = decodeUnits(ex).filter(u => ids[u.m] >= 0).map(u => ({ ...u, m: ids[u.m] }));
+      this.units = oneAPlace(decodeUnits(ex).filter(u => ids[u.m] >= 0).map(u => ({ ...u, m: ids[u.m] })), m => (TABLE_SET_IDS as readonly string[]).includes(TERRACE_MODEL_IDS[m]));
       this.colours = ex.colours;
       this.pos = new Float64Array(this.units.length * 2); this.buckets.clear();
       this.units.forEach((u, i) => {
@@ -294,20 +313,34 @@ export class TerraceLayer {
     Object.assign(this.debug, { instances: near.length + far.length, near: near.length, far: far.length, byModel, rebuilds: this.debug.rebuilds + 1, buildMs: +(performance.now() - t0).toFixed(2) });
     this.cameraMap.triggerRepaint?.();
   }
-  /** Real leaves over the green block of every near planter (the free models' box hedge, freePlants/pack.ts); the block stays as its dark inside. */
-  private plantHedges(THREE: any, near: number[]): void {
-    const some = near.filter(i => TERRACE_MODEL_IDS[this.units[i].m] === 'planter'); if (!some.length) return;
+  /** Real leaves in every near planter (freePlants/pack.ts), over the kit's low green block, and a small geranium on the tables beside the rider that have a flower pot. */
+  private plantLeaves(THREE: any, near: number[], levels: readonly { i: number; level: SetLevel }[]): void {
+    const some = near.filter(i => TERRACE_MODEL_IDS[this.units[i].m] === 'planter'), pots = levels.flatMap(({ i, level }) => {
+      const u = this.units[i], id = TERRACE_MODEL_IDS[u.m], spot = level === 'close' ? flowerSpot(id as TableSetId, setLook(id as TableSetId, u.seed).look) : null; return spot ? [{ i, spot }] : [];
+    });
+    if (!some.length && !pots.length) return;
     this.plants ??= new PlantParts(THREE, this.root);
     if (!this.plants.here) { if (!this.plantsAsked) { this.plantsAsked = true; void this.plants.ready().then(ok => { if (ok) { this.builtAt = null; this.rebuilds.request(); this.cameraMap.triggerRepaint?.(); } }); } return; }
     // The furniture's own polygonOffset pulls the green block towards the eye, through leaves 4 cm before it; they take the same.
     const leaves = Object.assign(this.plants.leaves(), { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 });
-    const mesh = new THREE.InstancedMesh(this.plants.shape('cafe-hedge/near'), leaves, some.length), m = new THREE.Matrix4();
-    some.forEach((i, j) => {
-      const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
-      mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1));
-    });
-    mesh.name = 'terraces/hedges'; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.computeBoundingSphere();
-    this.scene.add(mesh); this.meshes.push(mesh);
+    const m = new THREE.Matrix4(), tint = new THREE.Color();
+    const draw = (shape: string, name: string, units: readonly { i: number; spot: readonly [number, number, number] }[], [w, d, h]: readonly [number, number, number], colour?: (i: number) => string, loose = false) => {
+      if (!units.length) return;
+      const mesh = new THREE.InstancedMesh(this.plants!.shape(shape), leaves, units.length);
+      units.forEach(({ i, spot: [px, py, pz] }, j) => {
+        const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
+        const f = loose && i % 2 ? -1 : 1, high = loose ? h * (0.85 + 0.3 * ((i * 0.618) % 1)) : h;
+        mesh.setMatrixAt(j, m.set(f * c * w, -f * s * d, 0, this.pos[2 * i] + px * c - py * s, f * s * w, f * c * d, 0, this.pos[2 * i + 1] + px * s + py * c, 0, 0, high, base + pz, 0, 0, 0, 1));
+        mesh.setColorAt(j, colour ? tint.set(colour(i)) : tint.setRGB(1, 1, 1));
+      });
+      mesh.name = name; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.computeBoundingSphere();
+      this.scene.add(mesh); this.meshes.push(mesh);
+    };
+    const rims = (fill: number) => some.filter(i => planterFill(this.units[i].seed) === fill).map(i => ({ i, spot: [0, 0, HEDGE_FOOT_M] as const }));
+    draw('cafe-hedge/near', 'terraces/hedges', rims(HEDGE_FILL), HEDGE);
+    // Every second trough turned round and none quite as high as the next, or a row of them repeats.
+    draw('cafe-grass/near', 'terraces/grasses', rims(GRASS_FILL), [1, 1, 1], undefined, true); draw('cafe-olive/near', 'terraces/olives', rims(OLIVE_FILL), [1, 1, 1], undefined, true);
+    draw('table-flower/near', 'terraces/table-flowers', pots, TABLE_FLOWER, i => TABLE_BLOOMS[Math.floor(this.units[i].seed / 11) % TABLE_BLOOMS.length]);
   }
   private rebuild(): void {
     if (!this.debug.ready || this.suspended) return;
@@ -322,7 +355,7 @@ export class TerraceLayer {
     const picked = selectUnits(this.pos, this.buckets, c[0], c[1]);
     const known = (ids: number[]) => ids.filter(i => onKnownGround([this.units[i]], this.groundBase).length > 0);
     const near = known(picked.near), far = known(picked.far);
-    if (freePlantsOn('beds')) this.plantHedges(THREE, near);
+    if (freePlantsOn('beds')) this.plantLeaves(THREE, near, this.levels(near, far, c));
     if (merge) { this.rebuildMerged(THREE, near, far, c, t0); return; }
     const groups = new Map<string, { id: TerraceModelId; level: SetLevel; look: number; items: { i: number; colour: string | undefined }[] }>();
     for (const { i, level: band } of this.levels(near, far, c)) {

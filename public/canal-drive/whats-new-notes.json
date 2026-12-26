@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Real plants in pots and planters, on phones too",
+      "text": "Pots at shop doors hold a clipped ball of box, and café planters hold grasses, olives or a hedge. Phones now show the same leafy hedges, bushes and wall plants as computers; until now they had flat green shapes there.",
+      "where": [
+        4.897849,
+        52.373601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-planters-cafe-before.jpg",
+          "alt": "A café table with planters behind it, on a phone, before",
+          "caption": "Bulldog, Oudezijds Voorburgwal, on a phone — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planters-cafe-after.jpg",
+          "alt": "A café table with planters behind it, on a phone, after",
+          "caption": "Bulldog, Oudezijds Voorburgwal, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-planters-hedge-before.jpg",
+          "alt": "A long hedge along the pavement, on a phone, before",
+          "caption": "Schellingwouderdijk, on a phone — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planters-hedge-after.jpg",
+          "alt": "A long hedge along the pavement, on a phone, after",
+          "caption": "Schellingwouderdijk, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [
