@@ -4,6 +4,7 @@
 // most of them. shopNoteFixes.test.ts checks that the published extract says what each fix says.
 
 import { SOUVENIR_FIXES } from './shopNoteFixesSouvenir.js';
+import { PHOTO_NAME_FIXES } from './shopNoteFixesPhotoNames.js';
 
 export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
 export type NoteFix = {
@@ -523,4 +524,6 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'coffeeshop', word: 'RUSLAND' } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
+  // Lane photo-names (2026-12-26): names read from street photos that a newer listing backs.
+  ...PHOTO_NAME_FIXES,
 ];

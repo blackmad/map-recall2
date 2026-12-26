@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "99 shop names from the street photos",
+      "text": "99 shops now carry the name on their sign in the 2025 street photos. 53 had an old tenant's name and 46 had none. Each name was checked by eye, and only changed where a listing newer than the game's name agrees with the photo.",
+      "where": [
+        4.891792,
+        52.37111
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-names-before.jpg",
+          "alt": "Kalverstraat 49 lettered SIDESTEP, an old tenant",
+          "caption": "Kalverstraat 49 — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.25,
+              0.35,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-names-after.jpg",
+          "alt": "The same front lettered SWEETS PARADISE, as on the photo",
+          "caption": "Kalverstraat 49 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
       "where": [
