@@ -4,6 +4,7 @@ import {addPolys, flushFaces, pipe, type Col, type FR, type OpenOpts} from './mo
 import {buildHandBlock, longBand, roofSlope, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells} from './canal-ensemble-kit';
 import source from './prins-hendrikkade-159-161-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Prins Hendrikkade 159-161 (monument ensembles, lane mon-ph-voc-20261209): the quay row west of 162, BAG panden
@@ -51,7 +52,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2, frame: Col = C.frame, edge = 0.08): OpenOpts => ({depth: 0.17, edge, bar: 0.05, frame, cols, rows});
+const SASH = (cols = 2, rows = 2, frame: Col = C.frame, edge = 0.08): OpenOpts => ({depth: 0.17, edge, bar: 0.05, frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (transom?: number, cols = 2): OpenOpts => ({depth: 0.26, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: transom === undefined ? [] : [transom], back: C.dark});
 const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts, head?: number): Win[] =>
   ys.flatMap(y => cols.map(s => ({s, w, y, o, ...(head ? {head: {spring: y[1] - head, seg: 6, segmental: true}} : {})})));

@@ -6,7 +6,7 @@
 // Data: <extract>/terraces-v1/index.json (one file, ~2,400 terraces). Units are bucketed on a 50 m grid once at load.
 // Drawing: units within RADIUS_M of the rider (the own engine's camera subject, the view centre without one), one
 // InstancedMesh per model and detail level sharing one vertex-colour material; near units (NEAR_M) take the full kit
-// model, the rest its low twin; a screen-door dither fades units out from FADE_FROM_M to RADIUS_M (no transparency,
+// model, the rest its low twin (table sets have three levels of their own, terraces/tableSets.ts setLevels); a screen-door dither fades units out from FADE_FROM_M to RADIUS_M (no transparency,
 // no sorting). Rebuilt (coalesced, off the game frame) when the rider has moved REBUILD_M or the ground re-based.
 // Stands on the own ground's riding surface like the street furniture: pavement units at RIDE_BASE_LIFT_M, units on a
 // parking bay at the carriageway plane. Registered with the shared frame (order 33, after the furniture's 32).
@@ -19,6 +19,7 @@ import { radiusCentre } from '../rendererShared/riderViewBox';
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { TERRACES_EXTRACT, fromLocal, terracesFlag, toLocal, type TerracesExtract } from '../terraces/extract';
 import { TERRACE_MODEL_IDS, terraceModel, type TerraceModelId } from '../terraces/kit';
+import { TABLE_SET_IDS, hashOf, setLevels, setLook, type SetLevel, type TableSetId } from '../terraces/tableSets';
 import { FALLBACK_FILE, terraceFallbackFlag } from '../terraces/fallback';
 
 const W = () => globalThis as any;
@@ -26,8 +27,8 @@ export const terraceLayerFlag = terracesFlag;
 export const MIN_ZOOM = 16;
 export const RADIUS_M = 150;
 export const NEAR_M = 60;
-/** The box hedge's leaves (about 1.3 x 1.3 x 1.1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
-const HEDGE = [0.84, 0.44, 0.47] as const, HEDGE_FOOT_M = 0.41, HEDGE_GREENS = ['#6c9c4a', '#5c8d47', '#4f8246'];
+/** The box hedge's leaves (about 1 x 1 x 1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
+const HEDGE = [0.95, 0.45, 0.46] as const, HEDGE_FOOT_M = 0.452;
 export const FADE_FROM_M = 110;
 export const REBUILD_M = 20;
 export const BUCKET_M = 50;
@@ -39,7 +40,7 @@ export const BARE_LIFT_M = 0;
 export const unitLiftM = (level: number): number => (level === 1 ? PARKING_LIFT_M : level === 2 ? BARE_LIFT_M : RIDE_BASE_LIFT_M);
 
 /** One decoded unit: model index, lng/lat, yaw (radians, ccw from east), slot colour index (-1 none), level (0 pavement, 1 carriageway, 2 bare ground). */
-export interface DecodedUnit { m: number; lng: number; lat: number; yaw: number; c: number; level: number; /** Metres over the street of the model's deck it stands on. */ deckM?: number }
+export interface DecodedUnit { m: number; lng: number; lat: number; yaw: number; c: number; level: number; /** Metres over the street of the model's deck it stands on. */ deckM?: number; /** From the terrace's id: the look and colour of its tables and chairs. */ seed: number }
 
 /** Per-terrace cap on table sets decoded at runtime (keeps large permits from flooding the pavement with tables, c1695b30). */
 export const MAX_RUNTIME_TABLE_UNITS = 20;
@@ -55,10 +56,11 @@ export function decodeUnits(ex: Pick<TerracesExtract, 'terraces' | 'models'>, ma
     if (name === 'parasol') parasolIdx = idx;
   });
   for (const t of ex.terraces) {
+    const seed = hashOf(t.id ?? '');
     const [ax, ay] = toLocal(t.lng, t.lat);
     const emit = (u: (typeof t.units)[number]) => {
       const [lng, lat] = fromLocal(ax + u[1] / 10, ay + u[2] / 10);
-      out.push({ m: u[0], lng, lat, yaw: u[3] * Math.PI / 180, c: u[4] ?? -1, level: u[5] ?? 0, ...(u[6] ? { deckM: u[6] / 100 } : {}) });
+      out.push({ m: u[0], lng, lat, yaw: u[3] * Math.PI / 180, c: u[4] ?? -1, level: u[5] ?? 0, seed, ...(u[6] ? { deckM: u[6] / 100 } : {}) });
     };
     const tables = t.units.filter(u => tableIdx.has(u[0]));
     if (tables.length <= maxTables) {
@@ -125,6 +127,14 @@ export function mergeTerraceUnits(units: readonly MergeUnit[]): { positions: Flo
     v += k;
   }
   return { positions, colours, anchors, triangles: n / 3 };
+}
+
+/** What to draw for a unit: its mesh at the level for its distance, and its slot colour (sRGB hex; undefined: white). */
+export function unitDrawing(u: Pick<DecodedUnit, 'm' | 'c' | 'seed'>, level: SetLevel, colours: readonly string[]): { id: TerraceModelId; look: number; level: SetLevel; colour: string | undefined; key: string } {
+  const id = TERRACE_MODEL_IDS[u.m], set = (TABLE_SET_IDS as readonly string[]).includes(id);
+  if (!set) { const lv = level === 'far' ? 'far' : 'near'; return { id, look: 0, level: lv, colour: u.c >= 0 ? colours[u.c] : undefined, key: `${id}-${lv}` }; }
+  const { look, colour } = setLook(id as TableSetId, u.seed);
+  return { id, look, level, colour, key: `${id}-${look}-${level}` };
 }
 
 export function terraceMaterial(THREE: any, rider: { value: any }, merged = false) {
@@ -241,11 +251,18 @@ export class TerraceLayer {
   setSuspended(v: boolean): void { const was = this.suspended; this.suspended = !!v; if (was && !v) this.rebuilds.request(); }
   remove(): void { this.unregister?.(); this.unregister = null; this.rebuilds.cancel(); this.clear(); for (const g of this.geometries.values()) g.dispose(); this.geometries.clear(); this.material?.dispose(); this.material = null; }
   private clear(): void { for (const m of this.meshes) { this.scene.remove(m); if (m.userData?.merged) m.geometry.dispose(); else m.dispose?.(); } this.meshes = []; this.culls = []; }
-  private geometry(id: TerraceModelId, lo: boolean): any {
-    const key = lo ? `${id}-lo` : id;
+  /** Every unit to draw with its level: parasols, planters and screens by the near and far lists, table sets by setLevels. */
+  private levels(near: number[], far: number[], at: [number, number]): { i: number; level: SetLevel }[] {
+    const all = [...near.map(i => ({ i, level: 'near' as SetLevel })), ...far.map(i => ({ i, level: 'far' as SetLevel }))];
+    const sets = all.filter(e => (TABLE_SET_IDS as readonly string[]).includes(TERRACE_MODEL_IDS[this.units[e.i].m]));
+    setLevels(sets.map(e => Math.hypot(this.pos[2 * e.i] - at[0], this.pos[2 * e.i + 1] - at[1]))).forEach((level, k) => { sets[k].level = level; });
+    return all;
+  }
+  private geometry(id: TerraceModelId, level: SetLevel, look: number): any {
+    const key = `${id}-${look}-${level}`;
     let g = this.geometries.get(key);
     if (!g) {
-      const { THREE } = W().CanalRecallThree, m = terraceModel(id, lo);
+      const { THREE } = W().CanalRecallThree, m = terraceModel(id, level, look);
       g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(m.positions, 3)); g.setAttribute('color', new THREE.BufferAttribute(m.colours, 3));
       g.computeVertexNormals(); g.computeBoundingSphere(); g.userData.triangles = m.triangles;
@@ -254,14 +271,14 @@ export class TerraceLayer {
     return g;
   }
   /** The merged path (terraceMergeOn): every selected unit in one mesh, one draw. */
-  private rebuildMerged(THREE: any, near: number[], far: number[], t0: number): void {
+  private rebuildMerged(THREE: any, near: number[], far: number[], at: [number, number], t0: number): void {
     const col = new THREE.Color(), byModel: Record<string, number> = {}, list: MergeUnit[] = [];
-    for (const [ids, lo] of [[near, false], [far, true]] as const) for (const i of ids) {
-      const u = this.units[i], id = TERRACE_MODEL_IDS[u.m], key = `${id}${lo ? '-lo' : ''}`;
+    for (const { i, level: band } of this.levels(near, far, at)) {
+      const u = this.units[i], { id, look, level, colour, key } = unitDrawing(u, band, this.colours);
       byModel[key] = (byModel[key] ?? 0) + 1;
       const z = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
-      const slot = u.c >= 0 && this.colours[u.c] ? col.set(this.colours[u.c]) : col.setRGB(1, 1, 1);
-      list.push({ model: terraceModel(id, lo), x: this.pos[2 * i], y: this.pos[2 * i + 1], z, yaw: u.yaw, slot: [slot.r, slot.g, slot.b] });
+      const slot = colour ? col.set(colour) : col.setRGB(1, 1, 1);
+      list.push({ model: terraceModel(id, level, look), x: this.pos[2 * i], y: this.pos[2 * i + 1], z, yaw: u.yaw, slot: [slot.r, slot.g, slot.b] });
     }
     if (list.length) {
       const m = mergeTerraceUnits(list), geometry = new THREE.BufferGeometry();
@@ -282,10 +299,12 @@ export class TerraceLayer {
     const some = near.filter(i => TERRACE_MODEL_IDS[this.units[i].m] === 'planter'); if (!some.length) return;
     this.plants ??= new PlantParts(THREE, this.root);
     if (!this.plants.here) { if (!this.plantsAsked) { this.plantsAsked = true; void this.plants.ready().then(ok => { if (ok) { this.builtAt = null; this.rebuilds.request(); this.cameraMap.triggerRepaint?.(); } }); } return; }
-    const mesh = new THREE.InstancedMesh(this.plants.shape('plant-hedge/near'), this.plants.leaves(), some.length), m = new THREE.Matrix4(), green = new THREE.Color();
+    // The furniture's own polygonOffset pulls the green block towards the eye, through leaves 4 cm before it; they take the same.
+    const leaves = Object.assign(this.plants.leaves(), { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 });
+    const mesh = new THREE.InstancedMesh(this.plants.shape('cafe-hedge/near'), leaves, some.length), m = new THREE.Matrix4();
     some.forEach((i, j) => {
       const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
-      mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1)); mesh.setColorAt(j, green.set(HEDGE_GREENS[i % HEDGE_GREENS.length]));
+      mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1));
     });
     mesh.name = 'terraces/hedges'; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.computeBoundingSphere();
     this.scene.add(mesh); this.meshes.push(mesh);
@@ -304,22 +323,22 @@ export class TerraceLayer {
     const known = (ids: number[]) => ids.filter(i => onKnownGround([this.units[i]], this.groundBase).length > 0);
     const near = known(picked.near), far = known(picked.far);
     if (freePlantsOn('beds')) this.plantHedges(THREE, near);
-    if (merge) { this.rebuildMerged(THREE, near, far, t0); return; }
-    const groups = new Map<string, { id: TerraceModelId; lo: boolean; items: number[] }>();
-    for (const [list, lo] of [[near, false], [far, true]] as const) for (const i of list) {
-      const id = TERRACE_MODEL_IDS[this.units[i].m], key = `${id}${lo ? '-lo' : ''}`;
-      (groups.get(key) ?? groups.set(key, { id, lo, items: [] }).get(key)!).items.push(i);
+    if (merge) { this.rebuildMerged(THREE, near, far, c, t0); return; }
+    const groups = new Map<string, { id: TerraceModelId; level: SetLevel; look: number; items: { i: number; colour: string | undefined }[] }>();
+    for (const { i, level: band } of this.levels(near, far, c)) {
+      const { id, level, look, colour, key } = unitDrawing(this.units[i], band, this.colours);
+      (groups.get(key) ?? groups.set(key, { id, level, look, items: [] }).get(key)!).items.push({ i, colour });
     }
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), z = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), white = new THREE.Color(1, 1, 1), col = new THREE.Color();
     const byModel: Record<string, number> = {};
     for (const [key, g] of groups) {
-      const geometry = this.geometry(g.id, g.lo), mesh = new THREE.InstancedMesh(geometry, this.material, g.items.length);
+      const geometry = this.geometry(g.id, g.level, g.look), mesh = new THREE.InstancedMesh(geometry, this.material, g.items.length);
       mesh.name = `terraces/${key}`;
-      g.items.forEach((i, j) => {
+      g.items.forEach(({ i, colour }, j) => {
         const u = this.units[i], base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
         pos.set(this.pos[2 * i], this.pos[2 * i + 1], base); q.setFromAxisAngle(z, u.yaw);
         m4.compose(pos, q, one); mesh.setMatrixAt(j, m4);
-        mesh.setColorAt(j, u.c >= 0 && this.colours[u.c] ? col.set(this.colours[u.c]) : white);
+        mesh.setColorAt(j, colour ? col.set(colour) : white);
       });
       mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
       mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame;

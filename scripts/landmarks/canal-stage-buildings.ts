@@ -131,39 +131,6 @@ export function buildCanalStageLandmark(id: string, _width: number, _depth: numb
     }
     for (let z=-39.3;z< -24;z+=3.7) {arch(-17.25,4.1,z,2.15,5.85,'stone',-Math.PI/2);arch(-17.31,4.25,z,1.9,5.54,'glass',-Math.PI/2);}
     box(-16.66,11.9,-23.2,.33,4.75,.45,'brick'); box(-16.66,16.65,-23.2,.52,.15,.62,'stone');
-  } else if (id === 'theater-amsterdam') {
-    // Glazing forms the actual foyer envelope rather than covering an opaque hall extrusion.
-    const hall = region(-24,48,-84,-22.4), foyer = region(-21.6,21.6,-22.4,.12);
-    body([hall],16.1,'dark'); plane([hall],16.15);
-    body([foyer],.22,'stone'); plane([foyer],.24,'stone');
-    box(0,.23,.17,43.0,15.84,.11,'glass');
-    for (const x of [-21.5,21.5]) box(x,.23,-11.05,.11,15.84,22.43,'glass');
-    for (let x=-21.1;x<21.3;x+=3.25) box(x,.0,.29,.14,16.27,.17,'frame');
-    for (const y of [.14,5.22,10.31,14.4,16.1]) box(0,y,.28,43.3,.15,.2,'frame');
-    for (const x of [-21.62,21.62]) {
-      for (let z=-21.9;z<.2;z+=3.25) box(x,0,z,.16,16.27,.14,'frame');
-      for (const y of [.14,5.22,10.31,14.4,16.1]) box(x,y,-11.1,.2,.15,22.8,'frame');
-    }
-    for (const y of [5.18,10.27,14.34]) box(0,y,-11.04,42.8,.11,22.0,'stone');
-    // The original roof cantilevers over the glass and open pavement.
-    box(0,16.34,-9.7,47.2,.36,26.6,'slate'); box(0,16.29,3.54,47.2,.08,.14,'stone');
-    for (let x=-20.8;x<21.1;x+=3.25) {
-      box(x,16.11,-9.65,.12,.21,26.2,'frame');
-      add(new T.CylinderGeometry(.13,.13,.07,8),'gold',x,16.07,2.5);
-    }
-    sign('THEATER AMSTERDAM',0,8.86,.4,.18,'red');
-    box(0,.05,1.6,4.88,3.02,3.0,'glass');
-    for (const x of [-2.36,0,2.36]) box(x,0,3.16,.11,3.08,.1,'frame');
-    box(0,3.08,3.14,4.9,.12,.18,'frame');
-    // Corrugated metal rhythm is concentrated on visible sides, avoiding expensive tiny full meshes.
-    for (let z=-81.5;z< -23.0;z+=1.4) {
-      box(46.9,0,z,.12,16.18,.095,'slate'); box(-23.35,0,z,.12,16.18,.095,'slate');
-    }
-    for (let x=-22.7;x<46.8;x+=1.4) box(x,0,-83.07,.095,16.18,.12,'slate');
-    box(10.45,16.7,-18.6,8.05,2.44,12.15,'slate'); box(10.45,19.14,-18.6,8.15,.11,12.25,'stone');
-    box(.1,16.7,-13.0,8.6,2.1,2.0,'slate'); box(1.45,16.7,-20.3,3.8,1.99,2.0,'slate');
-    // A low shallow raised strip follows the long hall roof, with taller rooftop services kept local.
-    box(11.75,16.15,-52.5,56.8,.35,52.0,'slate');
   } else if (id === 'vondelpark-open-air-theater') {
     // Operator drawing: measured 13.3→5m platform,10.5m deep,1.2m high.
     const platform = [[new T.Vector2(-6.65,5.85),new T.Vector2(6.65,5.85),new T.Vector2(2.5,-4.65),new T.Vector2(-2.5,-4.65)]];

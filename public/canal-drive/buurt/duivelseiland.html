@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="../css/enamel.css" rel="stylesheet">
+<link href="../css/tool-page.css" rel="stylesheet">
 <style>
 :root{--page:var(--day-paper);--raised:var(--day-paper-raised);--sunk:var(--day-paper-sunk);--ink:var(--day-ink);--muted:var(--day-ink-muted);--line:var(--day-line);--line-strong:var(--day-line-strong);--copper:var(--day-accent);--copper-ink:var(--day-accent-ink);--gutter:clamp(16px,4.5vw,56px);--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--display:var(--font-plaque);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -31,14 +32,15 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--copper-ink);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1180px,100%);margin:0 auto;padding:0 var(--gutter)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:8px}
-.wordmark{display:inline-flex;align-items:center;padding:10px 16px 11px;font:800 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .top nav{display:flex;gap:clamp(10px,2.4vw,24px)}
 .top nav a{font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:10px 2px}
 .top nav a:hover{color:var(--copper-ink)}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
-h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
-h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
+/* The bar's sheet (tool-page.css, linked above this block) restyles headings and fields under html.tool;
+   these pages keep their own look, so the clashing selectors are repeated with html.tool and win by order. */
+h1,html.tool h1,h2,html.tool h2,h3,html.tool h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,html.tool h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
+h2,html.tool h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
+h3,html.tool h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
 .kicker{font:700 15px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--copper-ink);margin:0 0 12px}
 .kicker a{color:inherit}
 .lede{margin:18px 0 0;max-width:36rem;color:var(--muted);font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
@@ -97,7 +99,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 footer p{margin:0;max-width:46rem}
 footer p a{color:var(--muted)}
 .filter{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 0}
-.filter input{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
+.filter input,html.tool .filter input[type=search]{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
 .filter span{color:var(--muted);font-size:15px}
 .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;list-style:none;margin:0;padding:0}
 .hoods a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -122,8 +124,8 @@ footer p a{color:var(--muted)}
 </style>
 </head>
 <body>
+<script src="../js/tool-page.bundle.js" data-bar></script>
 <header class="wrap top">
-  <a class="wordmark enamel-plaque enamel-framed" href="../landing.html" aria-label="Ride Amsterdam home">Ride Amsterdam</a>
   <nav aria-label="Site">
     <a href="index.html">Neighbourhoods</a>
     <a class="hide-sm" href="../explore.html">Buildings</a>
@@ -149,15 +151,15 @@ footer p a{color:var(--muted)}
 </div></section>
 <section aria-labelledby="built-title"><div class="wrap">
   <div class="sec-head"><h2 id="built-title">Built here</h2><p>Buildings modelled one by one for the ride.</p></div>
-  <ul class="cards"><li class="card"><div class="thumb"><img src="shots/duivelseiland-1.jpg" alt="Sint-Petrus-en-Pauluskerk in Ride Amsterdam" loading="lazy" decoding="async"></div><div class="body"><h3>Sint-Petrus-en-Pauluskerk</h3><p class="meta">Landmark model · 15,663 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3541,4.8846,52.3541,4.8846,52.3581,4.8846">Ride there</a><a href="../manual-landmarks.html?only=petrus-en-paulus-kerk">See the model</a></div></div></li><li class="card"><div class="thumb none">No picture yet</div><div class="body"><h3>Cornelis Anthoniszstraat 70 to 62 (5 houses)</h3><p class="meta">Surveyed street front · 11,853 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3538,4.8858,52.3538,4.8858,52.3578,4.8858">Ride there</a><a href="../street-surveys.html#chunk-face-anthonisz-40-72-r1">See the model</a></div></div></li><li class="card"><div class="thumb none">No picture yet</div><div class="body"><h3>Balthasar Floriszstraat 26 to 20 (4 houses)</h3><p class="meta">Surveyed street front · 7,051 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3532,4.8854,52.3532,4.8854,52.3572,4.8854">Ride there</a><a href="../street-surveys.html#chunk-face-florisz-12-38-r1">See the model</a></div></div></li><li class="card"><div class="thumb none">No picture yet</div><div class="body"><h3>Balthasar Floriszstraat 8 to 2A (4 houses)</h3><p class="meta">Surveyed street front · 7,725 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3530,4.8845,52.3530,4.8845,52.3570,4.8845">Ride there</a><a href="../street-surveys.html#chunk-face-florisz-2-10-r1">See the model</a></div></div></li></ul>
+  <ul class="cards"><li class="card"><div class="thumb"><img src="shots/duivelseiland-1.jpg" alt="Sint-Petrus-en-Pauluskerk in Ride Amsterdam" loading="lazy" decoding="async"></div><div class="body"><h3>Sint-Petrus-en-Pauluskerk</h3><p class="meta">Landmark model · 15,733 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3541,4.8846,52.3541,4.8846,52.3581,4.8846">Ride there</a><a href="../manual-landmarks.html?only=petrus-en-paulus-kerk">See the model</a></div></div></li><li class="card"><div class="thumb none">No picture yet</div><div class="body"><h3>Cornelis Anthoniszstraat 70 to 62 (5 houses)</h3><p class="meta">Surveyed street front · 11,853 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3538,4.8858,52.3538,4.8858,52.3578,4.8858">Ride there</a><a href="../street-surveys.html#chunk-face-anthonisz-40-72-r1">See the model</a></div></div></li><li class="card"><div class="thumb none">No picture yet</div><div class="body"><h3>Balthasar Floriszstraat 26 to 20 (4 houses)</h3><p class="meta">Surveyed street front · 7,051 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3532,4.8854,52.3532,4.8854,52.3572,4.8854">Ride there</a><a href="../street-surveys.html#chunk-face-florisz-12-38-r1">See the model</a></div></div></li><li class="card"><div class="thumb none">No picture yet</div><div class="body"><h3>Balthasar Floriszstraat 8 to 2A (4 houses)</h3><p class="meta">Surveyed street front · 7,725 triangles</p><div class="links"><a href="../index.html?travel=car#race=52.3530,4.8845,52.3530,4.8845,52.3570,4.8845">Ride there</a><a href="../street-surveys.html#chunk-face-florisz-2-10-r1">See the model</a></div></div></li></ul>
 </div></section>
 <section aria-labelledby="facts-title"><div class="wrap">
   <div class="sec-head"><h2 id="facts-title">Did you know</h2><p>Trivia the ride can show you here.</p></div>
-  <ul class="facts"><li>Around 1900 it was a remote little hamlet on a bare plain by the Boerenwetering, near the later Ruysdaelstraat. <a class="src" href="https://nl.wikipedia.org/wiki/Duivelseiland_(Amsterdam)" rel="noopener">Wikipedia</a></li><li>The Sint-Petrus-en-Pauluskerk keeps a special Dordrecht rotating tabernacle from 1789. <a class="src" href="https://nl.wikipedia.org/wiki/Sint-Petrus-en-Pauluskerk_(Amsterdam)" rel="noopener">Wikipedia (translated from Dutch)</a></li><li><span class="who">Sint-Petrus-en-Pauluskerk</span>A rare Dordrecht Rotating Tabernacle from 1789 is housed within this church. <a class="src" href="https://nl.wikipedia.org/wiki/Sint-Petrus-en-Pauluskerk_(Amsterdam)" rel="noopener">nl.wikipedia.org</a></li></ul>
+  <ul class="facts"><li>Around 1900 it was a remote little hamlet on a bare plain by the Boerenwetering, near the later Ruysdaelstraat. <a class="src" href="https://nl.wikipedia.org/wiki/Duivelseiland_(Amsterdam)" rel="noopener">Wikipedia</a></li><li>The Sint-Petrus-en-Pauluskerk keeps a special Dordrecht rotating tabernacle from 1789. <a class="src" href="https://nl.wikipedia.org/wiki/Sint-Petrus-en-Pauluskerk_(Amsterdam)" rel="noopener">Wikipedia (translated from Dutch)</a></li><li><span class="who">Sint-Petrus-en-Pauluskerk</span>A special treasure here is a revolving tabernacle of 1789 from Dordrecht, which reached the Amsterdam parish as a gift. <a class="src" href="https://nl.wikipedia.org/wiki/Sint-Petrus-en-Pauluskerk_(Amsterdam)" rel="noopener">nl.wikipedia.org</a></li></ul>
 </div></section>
 <section aria-labelledby="names-title"><div class="wrap">
   <div class="sec-head"><h2 id="names-title">Names on the map</h2><p>Where the canal, bridge and street names come from.</p></div>
-  <h3 style="margin:30px 0 14px">Streets</h3><ul class="names"><li><b>Balthasar Floriszstraat</b>Balthasar Florisz van Berkenrode (1591-1644), cartographer and land surveyor. In 1625 and 1644 he made large, highly accurate maps of Amsterdam.</li><li><b>Cornelis Anthoniszstraat</b>Painter, engraver and cartographer (1500 - after 1559), known for his maps of Amsterdam. In 1536 he made a painted map; his detailed woodcut dates from 1544.</li><li><b>Pieter Baststraat</b>Pieter Bast (c. 1550-1605), Dutch engraver and draughtsman, a child of the well-known Plantin printing family.</li><li><b>Roelof Hartplein</b>Amsterdam physician and philanthropist (1837-1892).</li></ul>
+  <h3 style="margin:30px 0 14px">Streets</h3><ul class="names"><li><b>Balthasar Floriszstraat</b>Balthasar Florisz van Berkenrode (1591-1644), cartographer and land surveyor. In 1625 and 1644 he made large, highly accurate maps of Amsterdam.</li><li><b>Cornelis Anthoniszstraat</b>Painter, engraver and cartographer (1500 - after 1559), known for his maps of Amsterdam. In 1536 he made a painted map; his detailed woodcut dates from 1544.</li><li><b>Pieter Baststraat</b>Pieter Bast (c. 1550-1605), Dutch engraver and draughtsman, a child of the well-known Plantin printing family.</li><li><b>Roelof Hartplein</b>Roelof Hart was an Amsterdam physician and philanthropist.</li></ul>
 </div></section>
 <section aria-labelledby="around-title"><div class="wrap">
   <div class="sec-head"><h2 id="around-title">Around Duivelseiland</h2></div>

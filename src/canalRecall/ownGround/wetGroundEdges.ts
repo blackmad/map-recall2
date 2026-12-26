@@ -57,8 +57,8 @@ export interface WetGapTests {
 }
 
 /**
- * The land channel with the water cut lifted inside the rings: max(sdf, distance to the ring edge) inside a ring, the
- * mask's own value elsewhere. With `gaps`, a texel over the water outside the rings within WET_GAP_M of one is lifted
+ * The land channel with the water cut lifted inside the rings: max(sdf, distance to the ring edge, negative
+ * outside it): the land and the rings as one. With `gaps`, a texel over the water outside the rings within WET_GAP_M of one is lifted
  * too when a surveyed surface lies both ways along one axis within WET_GAP_M (a sliver between two polygons, a corner
  * the survey left out; never the plein's own edge over open water) and the relief there is at street height. A new
  * array; `mask` is not changed. Byte-identical when no ring meets the mask.
@@ -71,7 +71,9 @@ export function liftLandInRings(mask: Pick<WaterMask, 'x0' | 'y0' | 'res' | 'wid
   const inside = rasterInside({ polygons: near.map(r => [r as Vec2[]]), shores: [] }, x0, y0, res, width, height);
   const dist = new Float32Array(width * height).fill(range);
   segmentDistances(dist, near, true, x0, y0, res, width, height, range);
-  for (let k = 0; k < out.length; k++) if (inside[k] && dist[k] > out[k]) out[k] = dist[k];
+  // The distance on the water's side too: with only the inside raised, the edge drawn between two texels ran up to a texel
+  // back from the ring's own edge, in teeth.
+  for (let k = 0; k < out.length; k++) if (inside[k] || dist[k] < range) out[k] = Math.max(out[k], inside[k] ? dist[k] : -dist[k]);
   if (!gaps) return out;
   const d = Math.SQRT1_2;
   const dirs: Vec2[] = [[1, 0], [0, 1], [d, d], [d, -d]];

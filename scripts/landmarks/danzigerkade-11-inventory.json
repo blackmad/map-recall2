@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-11",
+ "pand": "0363100012075463",
+ "brief": "scripts/landmarks/danzigerkade-11-brief.md",
+ "signature": [
+  "dk11-fins"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 52.6,
+   "centre": [
+    4.876992,
+    52.398234
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00637",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk11-fins",
+     "kind": "other",
+     "where": "tower wing behind upright timber fins",
+     "approxSizeM": [
+      22.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00803",
+     "how": "boxes before three glass bands"
+    }
+   ]
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 52.5,
+   "centre": [
+    4.8768525,
+    52.398528
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 34.1,
+   "centre": [
+    4.877293,
+    52.398447
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00798",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-254",
+   "bearing": 254,
+   "lengthM": 34.1,
+   "centre": [
+    4.8765515,
+    52.398315
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00628",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

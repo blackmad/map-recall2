@@ -25,6 +25,8 @@ const ROW_PANDS = 3, ROW_M = 40, SLOPE_MAX = 0.025;
 const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   // the lawn behind its brick wall lies 0.5 m higher than the survey's smoothed ground says: his foot is level with the wall's top on the photos
   'man-with-violin-case': { lift: 0.73, gx: 0, gy: 0 },
+  // the anchor lies on the car park over the shops, 3.9 m above the Mosveld its fronts stand on
+  'volewijkshof': { lift: -3.75, gx: 0, gy: 0 },
   // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end
   'adr-111-125': { lift: 0.23, gx: -0.0007, gy: 0.0003 },
   'adr-118-132': { lift: 0.04, gx: 0.0006, gy: 0.0003 },
@@ -44,6 +46,9 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'adr-74-82': { lift: 1.3, gx: -0.0012, gy: -0.0001 },
   'adr-98-116': { lift: 0.35, gx: -0.0035, gy: -0.0011 },
   'adr-99-109': { lift: 0.55, gx: -0.0006, gy: 0.0001 },
+  'raamgracht-4-6': { lift: 0.5, gx: -0.0125, gy: 0.0022 },
+  'weteringschans-24': { lift: 0.14, gx: 0.0054, gy: -0.0042 },
+  'stadhouderskade-7': { lift: 0.06, gx: 0.0018, gy: 0.0106 },
   'ove-5-35': { lift: 0.06, gx: 0, gy: 0 },
   'ove-47-55': { lift: 0.19, gx: 0.0007, gy: 0.0004 },
   'ove-89-91': { lift: 0.03, gx: -0.0044, gy: 0.0062 },

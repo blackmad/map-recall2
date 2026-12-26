@@ -28,7 +28,7 @@ const view = (page: Page) => page.evaluate((): View => {
 /** The centre of a street-pad button, in client px, for a real touch. */
 const padButton = (page: Page, button: 'left' | 'right' | 'back') => page.evaluate((name) => {
   const g = (window as any).canalRecallGame;
-  const rect = (window as any).CanalRecallUi.streetPadRects(g.input.dpad)[name];
+  const rect = g.input.dpad.buttons[name];
   const canvas = document.getElementById('gameCanvas')!.getBoundingClientRect();
   const w = (window as any).CANVAS_W ?? canvas.width, h = (window as any).CANVAS_H ?? canvas.height;
   return { x: canvas.left + (rect.x + rect.width / 2) * canvas.width / w, y: canvas.top + (rect.y + rect.height / 2) * canvas.height / h };

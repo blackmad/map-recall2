@@ -1,0 +1,22 @@
+{
+  "id": "bos-en-lommerplein-2",
+  "pand": "0363100012097332",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "bouwjaar": 2003,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "25 December 2026: the shopping centre's own list (bosenlommerplein.com/winkels), openingstijden.nl",
+    "addresses": "Bos en Lommerplein 2-136, Gulden Winckelplantsoen 3-7: Albert Heijn, KFC, HEMA, Holland & Barrett, TrainMore and homes"
+  },
+  "streetNAP": 0.7,
+  "zeroAt": [
+    4.84705,
+    52.37865
+  ],
+  "partyWallBearings": [
+    73,
+    163,
+    253,
+    343
+  ]
+}

@@ -450,6 +450,12 @@
   var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
+  // src/canalRecall/houseLine/statedHouses.ts
+  var held = globalThis;
+  function offerStatedHouses(lookup) {
+    held.__canalRecallStatedHouse = lookup;
+  }
+
   // src/canalRecall/genericFacades.ts
   var FACADE_STYLES = ["canal", "c19", "school", "postwar", "modern", "tower"];
   var FACADE_PIXELS_PER_M = 8;
@@ -639,7 +645,16 @@
   };
   var LOGGIA_LOOK = { parapetM: 1, headM: 0.25, sideM: 0.35, minM: 1.5, dark: "#2f2b29", backInsetM: 0.3 };
   var friezeOf = (kit) => kit.eaves && kit.chequer ? kit.chequer.heightM : kit.eaves && kit.eaves.frieze !== false ? EAVES_LOOK.friezeM : 0;
-  var CHEQUER_LOOK = { frameM: 0.06, sillM: 0.08, sillOutM: 0.05, capM: 0.12, cellO: 5e-3, clearM: 0.08 };
+  var CHEQUER_LOOK = {
+    frameM: 0.06,
+    sillM: 0.08,
+    sillOutM: 0.05,
+    capM: 0.12,
+    cellO: 5e-3,
+    clearM: 0.08,
+    /** The painted cornice band under the line (genericFacades FACADE_CORNICE_M) and its edge. */
+    bandM: 0.47
+  };
   var ATTIC_LOOK = { heightM: 1.3, sillM: 0.12, lightW: 0.32, lightH: 0.6, mullionM: 0.1, pitchM: 1.6, frameM: 0.05, endM: 0.4, glass: "#3e4a52" };
   function eavesSlabOf(kit) {
     const fz = friezeOf(kit), fa = kit.eaves?.fasciaM ?? EAVES_LOOK.thickM;
@@ -1234,7 +1249,14 @@
   }
   function drawChequer(s2, kit, L, W3, e) {
     const C = kit.chequer, K2 = CHEQUER_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), h = C.heightM;
-    q2(-W3 / 2, W3 / 2, 0, h, PLATE_O, "plate");
+    q2(-W3 / 2, W3 / 2, C.flush ? -K2.bandM : 0, h, PLATE_O, "plate");
+    if (C.flush) {
+      const u0 = -L / 2, u1 = L / 2 + 1e-3, v = W3 / 2, uv = (x, z) => s2.wallUv(x, z);
+      const wall = (a, b, w, n) => s2.quad(a, b, [b[0], b[1], h], [a[0], a[1], h], uv(0, 0), uv(w, 0), uv(w, h), uv(0, h), "plate", n);
+      wall([-e * L / 2, -v, 0], [-e * L / 2, v, 0], W3, [-e, 0, 0]);
+      for (const sv of [-1, 1]) wall([u0, sv * v, 0], [u1, sv * v, 0], L, [0, sv, 0]);
+      s2.slopePoly([[u0, -v, h], [u1, -v, h], [u1, v, h], [u0, v, h]], [0, 0, 1]);
+    }
     const spans = [];
     const lt = C.lights;
     if (lt) {
@@ -1478,6 +1500,7 @@
       const p = rim[i], q2 = rim[(i + 1) % n];
       if (star) face([mx, my], p, q2);
       else if (i && i + 1 < n) face(rim[0], p, q2);
+      if (from < 0 && i && i + 1 < n) s2.tri([u0, ...rim[0]], [u0, ...p], [u0, ...q2], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex);
       side(s2, u0, u1, p, q2, [(p[0] + q2[0]) / 2 - mx, (p[1] + q2[1]) / 2 - my], hex);
     }
   }
@@ -1571,7 +1594,7 @@
   function carveGable(s2, g3) {
     const { shape, prof, f: f8, e, hex, kind } = g3;
     const top = Math.max(...prof.map((p) => p[1])), half = Math.max(...prof.map((p) => Math.abs(p[0])));
-    if (half < 1.6 || top < 1.2) return;
+    if (half < 1.5 || shape !== "cornice" && top < 1.2) return;
     if (shape === "cornice") {
       if (kind === "crest") crestFront(s2, g3, half, top + 0.05);
       return;
@@ -2775,6 +2798,7 @@
     const ex = [[-L / 2 - ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, W3 / 2 + ovv(1)], [-L / 2 - ov, W3 / 2 + ovv(1)]];
     for (let i = 0; i < 4; i++) {
       if (sideOf(i) && open(sideOf(i))) continue;
+      if (plan.buurtKit?.chequer?.flush) continue;
       const j = (i + 1) % 4, out = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
       const part = plan.accents ? "trim" : "slope", hex = plan.accents ? trim : void 0;
       s2.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex);
@@ -2800,6 +2824,7 @@
       for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s2, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W3 / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
     }
   }
+  var HOIST_DORMER = [{ a: 0.5, kind: "pediment", hoist: true }];
   var ROW_DORMER_TRIS = /* @__PURE__ */ new WeakSet();
   function rowDormersOnEnds(s2, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
@@ -2920,6 +2945,7 @@
           const prof = gableProfile("cornice", W3, R);
           gableSlab(s2, prof, e, L, accents ? "trim" : "plate", trim);
           if (accents) gableAccents(s2, { shape: "cornice", prof, f: f8, e, W: W3, R, trimHex: trim, shutterHex: "", shutters: false });
+          if (accents && plan.carving) carveGable(s2, { shape: "cornice", prof, f: f8, e, hex: trim, kind: plan.carving });
         } else {
           s2.quad([f8, -W3 / 2, 0], [f8, W3 / 2, 0], [f8, vc, zc], [f8, -vc, zc], s2.wallUv(-W3 / 2, 0), s2.wallUv(W3 / 2, 0), s2.wallUv(vc, zc), s2.wallUv(-vc, zc), "plate", [e, 0, 0]);
           if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s2, f8, e, [[[-W3 / 2, 0], [-vc, zc]], [[vc, zc], [W3 / 2, 0]]], trim);
@@ -2927,7 +2953,8 @@
       }
       const d = vc;
       chimney(s2, plan, L, W3, R, (u, v) => Math.min(surfV(v), Math.abs(u) > L / 2 - d ? zc + (R - zc) * (L / 2 - Math.abs(u)) / d : R));
-      if (plan.rowDormers && plan.dormers) rowDormersOnEnds(s2, plan, L, W3, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
+      const dormers = plan.rowDormers ? plan.dormers && plan.rowDormers : plan.hoistDormer && plan.streetEnds && W3 >= 4.5 && HOIST_DORMER;
+      if (dormers) rowDormersOnEnds(s2, { ...plan, rowDormers: dormers }, L, W3, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
       if (accents) for (const sv of [-1, 1]) fascia(s2, [-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [0, sv, 0], trim);
       return s2.out;
     }
@@ -3967,14 +3994,28 @@
     [`${OVR}0363100012233557`]: "Vincentiuskerk in a 1990 housing block (69 live VBOs, 94% living area); review row 175 photo a 6-storey residential block",
     [`${OVR}0363100012246231`]: "Gerardus Majellakerk OSM tag on a building registered as offices; review row 234 photo a 3-storey house-type front with an arcaded base",
     [`${OVR}0363100012142532`]: "1896 canal house (149 m2) holding a mosque; review row 293 photo a 4-storey house front with sash windows",
-    [`${OVR}0363100012237290`]: "Masjid Al-Karam in a 1904 building registered for industry; review row 307 photo a residential block front with sash windows"
+    [`${OVR}0363100012237290`]: "Masjid Al-Karam in a 1904 building registered for industry; review row 307 photo a residential block front with sash windows",
+    // 2026-12-25: every worship and film kit without a model of its own beside its street photos (71 in the city); BAG uses of the same day.
+    [`${OVR}0363100012097084`]: "Javastraat 116-120: 1914 housing row (10 live VBOs, 66% living area) with a church hall behind the doors; street photos show a four-storey brick front with white windows",
+    [`${OVR}0363100012176840`]: "Beulingstraat 11: 1907 house front in a narrow canal street, meeting rooms inside; street photos show an ordinary house row with a shopfront",
+    [`${OVR}0363100012080392`]: "Waterschapstraat 1: mosque in a 1965 school-type building; street photos show two flat-roofed storeys of brick with window bands",
+    [`${OVR}0363100012126000`]: "Krimpertplein / Kloekhorststraat: 1985 housing block (11 live VBOs, 59% living area); street photo shows four storeys with balconies",
+    [`${OVR}0363100012153991`]: "Kamerpalmhof 24 / Dadelpalmstraat 8: 2003 housing (71% living area); street photos show a brick house row"
   };
   var NOT_PUBLIC_FORM = {
     [`${OVR}0363100012090063`]: "SOB school tag on a 1976 housing block (39 live VBOs, 63% living area); review row 284 photo a housing/shop front with balconies",
     // Kit review round 4 (GitHub #43, row 316): planPublic's height escape took a 20 m2 part of the Bijlmerbios complex as a
     // film house; publicBuildings.ts CINEMA_MIN_PART_AREA_M2 now refuses it, and this drops it until publicBuildingData.ts
     // is regenerated (the generator's other output has drifted, so it is not regenerated here).
-    w1488019256: "Bijlmerbios cinema tag on a 20 m2, 30 m OSM building part (a core or pylon of pand 0363100012079990, 0 kit triangles); drawn as a free-standing windowless pillar in review row 316"
+    w1488019256: "Bijlmerbios cinema tag on a 20 m2, 30 m OSM building part (a core or pylon of pand 0363100012079990, 0 kit triangles); drawn as a free-standing windowless pillar in review row 316",
+    // 2026-12-25, the same round: windowless film-house bodies on buildings full of windows.
+    [`${OVR}0363100012240368`]: "Jan van Galenstraat 400: 2014 school and health building of eight storeys, white-framed windows in red brick all round; the theatre is one room in it",
+    [`${OVR}0363100012236544`]: "Weesperzijde 110 / Marcusstraat: hotel, homes and offices (32 live VBOs); street photos show five storeys of brown brick with window rows; the cinema is in its basement",
+    [`${OVR}0363100012116155`]: "Burgemeester De Vlugtlaan 125: 1967 flat-roofed building of four storeys with window bands on both long sides",
+    [`${OVR}0363100012094391`]: "WG-plein / Ketelhuisplein: 1936 hospital wing, now homes (73 live VBOs, 59% living area); street photos show brick storeys with windows and balconies",
+    [`${OVR}0363100012246190`]: "Cullinanplein / Dora Tamanaplein: 2018 housing block (17 live VBOs, 57% living area) with a theatre at the foot",
+    [`${OVR}0363100012236988`]: "Cliffordstraat 36-38: 1909 street front of four storeys with bays and sash windows",
+    [`${OVR}0363100012168547`]: "Elandsstraat 152 / Lauriergracht 99: 1905 houses and studios (30 live VBOs, 51% living area); street photos show canal-house fronts"
   };
   var PUBLIC_RETYPE = {
     // planPublic({kind: 's', heightM: 11.2, year: 1932, ...}) -> flat plan, era e; the 3DBAG roof (type 3, eaves 4.1,
@@ -6649,6 +6690,28 @@
     return out;
   }
 
+  // src/canalRecall/look/smallPanes.ts
+  function smallPanesOn(search) {
+    try {
+      const g3 = globalThis, q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("smallPanes");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallSmallPanes === "boolean") return g3.__canalRecallSmallPanes;
+      const e = search === void 0 ? g3.process?.env?.SMALL_PANES : void 0;
+      return e === void 0 || e === "" || e !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var CANAL_LARGE_STYLES = [7, 8];
+  var CANAL_LARGE_STYLE = 1;
+  function panePreset(archetype, style, preset) {
+    return archetype === "canal" && CANAL_LARGE_STYLES.includes(style) && preset.sash === void 0 ? { ...preset, sash: "transom" } : preset;
+  }
+  var C19_SMALL_BASE = 6;
+
   // src/canalRecall/look/homeArt.ts
   var HOME_ART = { file: "materials/home-art/pictures.webp", cols: 4, rows: 4, cellPx: 256, landscapes: 8, portraits: 8 };
   var HOME_ART_GLSL = (
@@ -6664,6 +6727,303 @@ vec3 homePicture(float i, vec2 q, vec2 m, vec2 foot) {
 /** The k-th landscape or portrait picture of a room: different k, different picture. */
 float homeLandscape(float seed, float k) { return mod(floor(homeHash(seed, 21.0) * ${HOME_ART.landscapes}.0) + k, ${HOME_ART.landscapes}.0); }
 float homePortrait(float seed, float k) { return ${HOME_ART.landscapes}.0 + mod(floor(homeHash(seed, 22.0) * ${HOME_ART.portraits}.0) + k, ${HOME_ART.portraits}.0); }`
+  );
+
+  // src/canalRecall/look/timeOfDay.ts
+  var TIMES = ["day", "golden", "night"];
+  var TIME_LOOKS = {
+    golden: {
+      rig: { sunAzimuthDeg: 292, sunElevationDeg: 17, sunColour: "#ffb066", sunIntensity: 7, skyColour: "#dccfe2", groundColour: "#efbd8c", skyIntensity: 2.7, skyLean: 0.45, shadowIntensity: 0.9 },
+      tone: { exposure: 1.42, saturation: 1.1 },
+      sky: { zenith: "#a9c2ea", haze: "#ffe3bf", horizon: "#f6c79b", under: "#b8a7a5" },
+      glow: { colour: "#ffb45e", power: 9, strength: 0.6, disc: 0.9994, stars: 0 },
+      mirrored: { facades: "#7a6150", street: "#93806b" },
+      ambient: 0.72,
+      home: { houses: 0.7, upper: 0.4, street: 0.75 },
+      lamp: [1.2, 0.72, 0.32],
+      curtain: [1.2, 0.78, 0.4],
+      room: [1.55, 1.2, 0.8],
+      shop: [1.35, 1.14, 0.88],
+      kit: [1.1, 0.98, 0.82],
+      spill: [0.12, 0.075, 0.035],
+      street: { head: 0, light: 0, pool: 0, colour: "#ffc987" },
+      water: { bank: [0.1, 0.07, 0.04], horizon: [0.8, 0.5, 0.28], zenith: [0.26, 0.34, 0.5], foot: [0.03, 0.022, 0.014], smear: 0.95 }
+    },
+    night: {
+      rig: { sunAzimuthDeg: 215, sunElevationDeg: 40, sunColour: "#b9c9ff", sunIntensity: 0.42, skyColour: "#8ea4e6", groundColour: "#8d86a6", skyIntensity: 0.95, skyLean: 0.2, shadowIntensity: 0.7 },
+      tone: { exposure: 1.4, saturation: 1.1, contrast: 1 },
+      sky: { zenith: "#101c44", haze: "#3b4a7c", horizon: "#33416f", under: "#a89ba1" },
+      glow: { colour: "#8fa3e0", power: 24, strength: 0.4, disc: 0.99965, stars: 1 },
+      mirrored: { facades: "#231f2b", street: "#2c2833" },
+      ambient: 0.16,
+      home: { houses: 0.78, upper: 0.55, street: 0.82 },
+      lamp: [0.95, 0.56, 0.24],
+      curtain: [0.72, 0.45, 0.21],
+      room: [1.25, 0.95, 0.6],
+      shop: [1.05, 0.88, 0.66],
+      kit: [1.02, 0.86, 0.66],
+      spill: [0.17, 0.105, 0.045],
+      street: { head: 1, light: 7.5, pool: 0.07, colour: "#ffc27a" },
+      water: { bank: [0.02, 0.02, 0.03], horizon: [0.045, 0.065, 0.14], zenith: [0.012, 0.02, 0.05], foot: [6e-3, 6e-3, 8e-3], smear: 1.5 }
+    }
+  };
+  function timeOfDayFrom(search) {
+    const g3 = globalThis;
+    const v = /[?&]time=([\w-]+)/.exec(search ?? g3.location?.search ?? "")?.[1] ?? (search === void 0 ? g3.__canalRecallTime : void 0);
+    return TIMES.includes(v ?? "") ? v : "day";
+  }
+  var timeLookOf = (t) => t === "day" ? null : TIME_LOOKS[t];
+  var touch = () => !!globalThis.matchMedia?.("(pointer: coarse)").matches;
+  var TIME = touch() ? null : timeLookOf(timeOfDayFrom());
+
+  // src/canalRecall/look/homeGrand.ts
+  var HOME_GRAND_GLSL = (
+    /* glsl */
+    `
+const vec3 HOME_GOLD = vec3(0.78, 0.55, 0.20);
+/** Wall panels: skirting, a dado with its rail, tall mouldings above it and a cornice under the ceiling. */
+void homePanels(vec2 p, float H, vec3 wall, float aa, inout vec3 c) {
+  float k = 1.0 - smoothstep(0.012, 0.05, aa), w = 0.011 + 0.5 * aa;
+  vec2 a = abs(vec2((fract(p.x / 0.8) - 0.5) * 0.8, p.y - 0.55)) - vec2(0.31, 0.23), b = abs(vec2((fract(p.x / 1.6) - 0.5) * 1.6, p.y - 0.5 * (H + 0.72))) - vec2(0.68, 0.5 * H - 0.70);
+  float d = p.y < 0.94 ? max(a.x, a.y) : max(b.x, b.y);
+  if (p.y < 0.94) c *= 0.93;
+  c = mix(c, c * 1.22 + 0.03, k * (1.0 - smoothstep(w, w + aa, abs(d))));
+  c = mix(c, c * 0.72, k * (1.0 - smoothstep(w, w + aa, abs(d + 0.022))));
+  if (abs(p.y - 0.96) < 0.028) c = mix(wall, vec3(0.86), 0.45);
+  if (p.y < 0.17) c = mix(wall, vec3(0.84), 0.7) * (p.y > 0.15 ? 1.1 : 0.95);
+  float t = H - p.y; if (t < 0.20) c = vec3(0.86, 0.84, 0.79) * (t < 0.05 ? 1.0 : t < 0.10 ? 0.82 : t < 0.16 ? 0.96 : 0.74);
+}
+/** Picture i in a gilt frame, m its half size, q from its middle. */
+void homeGilt(vec2 q, vec2 m, float i, vec2 foot, vec3 a, vec3 b, inout vec3 c) {
+  vec2 e = abs(q) - m; float d = max(e.x, e.y);
+  if (d > 0.07) { if (d < 0.10 && q.y < 0.0) c *= 0.8; return; }
+  if (d > 0.0) c = HOME_GOLD * (d > 0.05 ? 0.75 : d > 0.02 ? 1.15 : 0.6);
+  else c = homeArtReady > 0.5 ? homePicture(i, q / m, 2.0 * m, foot) : mix(a, b, smoothstep(-0.02, 0.02, q.y + 0.1 * sin(q.x * 6.0 + i)));
+}
+vec3 homeMarble(vec2 p, vec3 k) {
+  float v = abs(sin(p.x * 3.1 + p.y * 4.3 + 1.3 * sin(p.y * 5.0 + p.x * 2.0) + 0.5 * sin(p.x * 13.0)));
+  return k * (0.80 + 0.20 * smoothstep(0.0, 0.16, v));
+}
+/** One of five grand lamps, middle at \`at\`; brass, crystal and candle light. */
+void homeChandelier(vec3 o, vec3 rd, vec3 at, float style, vec3 k, float size, inout float t, inout vec3 c, inout float glow) {
+  float tp = (at.z - o.z) / rd.z; if (tp >= t) return;
+  vec2 l = ((o + rd * tp).xy - at.xy) / size, a = vec2(abs(l.x), l.y);
+  if (a.x > 0.62 || l.y < -0.5) return;
+  vec3 warm = vec3(1.25, 1.06, 0.72), s = HOME_GOLD; float g = -1.0;
+  if (style < 0.5) {
+    // Crystal: three tiers of drops on gilt hoops, a row of candles on the widest.
+    float w = l.y > 0.13 ? 0.20 - 0.5 * (l.y - 0.13) : l.y > -0.08 ? 0.46 - 0.5 * abs(l.y + 0.02) : 0.34 * sqrt(max(0.0, 1.0 - pow((l.y + 0.08) / -0.26, 2.0)));
+    if (a.x < w && l.y > -0.34 && l.y < 0.34) {
+      vec2 q = l / vec2(0.042, 0.055), i = floor(q), f = fract(q) - 0.5; float h = homeHash(i.x + 3.0, i.y + 7.0);
+      g = 1.0; c = c; s = vec3(1.0);
+      warm = mix(vec3(0.62, 0.60, 0.56), vec3(1.30, 1.22, 1.02), h * h * step(length(f), 0.42) + 0.25);
+    }
+    if ((abs(l.y + 0.06) < 0.014 && a.x < 0.46) || (abs(l.y - 0.13) < 0.012 && a.x < 0.21)) { g = 0.0; s = HOME_GOLD * 1.2; }
+    vec2 b = vec2(fract(l.x / 0.15 + 0.5) - 0.5, l.y); b.x *= 0.15;
+    if (a.x < 0.50 && l.y > -0.05 && l.y < 0.17) { if (length(vec2(b.x, (b.y - 0.13) * 0.55)) < 0.020) { g = 1.0; warm = vec3(1.4, 1.2, 0.8); } }
+  } else if (style < 1.5) {
+    // The Dutch brass one: a ball under a turned stem, curved arms with a candle on each.
+    if (length(l + vec2(0.0, 0.22)) < 0.10) { g = 0.0; s = HOME_GOLD * (0.7 + 6.0 * max(0.0, 0.07 - length(l + vec2(0.03, 0.18)))); }
+    else if (a.x < 0.026 + 0.022 * abs(sin(l.y * 24.0)) && l.y > -0.2 && l.y < 0.25) g = 0.0;
+    for (int i = 0; i < 3; i++) {
+      float r = 0.20 + 0.15 * float(i), x = a.x / r, y = -0.10 - 0.12 * sin(3.1416 * min(x, 1.0)) + 0.10 * x * x;
+      if (x < 1.0 && abs(l.y - y) < 0.013) g = 0.0;
+      vec2 q = vec2(a.x - r, l.y);
+      if (abs(q.x) < 0.045 && abs(q.y) < 0.012) g = 0.0;
+      if (abs(q.x) < 0.014 && q.y > 0.0 && q.y < 0.10) { g = 0.0; s = vec3(0.86, 0.82, 0.72); }
+      if (length(vec2(q.x, (q.y - 0.135) * 0.55)) < 0.022) { g = 1.0; warm = vec3(1.45, 1.20, 0.72); }
+    }
+  } else if (style < 2.5) {
+    float d = length(l * vec2(1.0, 4.2) + vec2(0.0, 0.3)) - 0.48;
+    if (abs(d) < 0.055) { g = l.y < -0.07 ? 1.0 : 0.0; s = HOME_GOLD * 1.1; }
+    else if (l.y > -0.07 && abs(a.x - 0.44 * (0.28 - l.y) / 0.35) < 0.006 && l.y < 0.28) g = 0.0;
+  } else if (style < 3.5) {
+    for (int i = 0; i < 5; i++) {
+      float x = (float(i) - 2.0) * 0.19, y = (mod(float(i), 2.0) < 0.5 ? -0.16 : 0.06); vec2 q = l - vec2(x, y); float d = length(q);
+      if (d < 0.105) { g = 1.0; warm = mix(vec3(1.35, 1.15, 0.80), vec3(0.80, 0.70, 0.52), smoothstep(0.02, 0.105, d)); }
+      else if (abs(q.x) < 0.007 && q.y > 0.0 && l.y < 0.28 && g < 0.0) g = 0.0;
+    }
+    if (abs(l.y - 0.28) < 0.014 && a.x < 0.42) g = 0.0;
+  } else {
+    if (a.x < 0.40 && abs(l.y) < 0.15) { g = 1.0; warm = mix(vec3(1.12, 0.94, 0.66), k, 0.30) * (1.0 - 1.4 * a.x * a.x) * (0.93 + 0.07 * step(0.5, fract(l.x * 22.0))); }
+    if (a.x < 0.41 && abs(abs(l.y) - 0.15) < 0.016) { g = 0.0; s = HOME_GOLD; }
+  }
+  if (g < 0.0 && a.x < 0.012 && l.y > 0.2) g = 0.0;
+  if (g >= 0.0) { t = tp; c = g > 0.5 ? warm : s; glow = g; }
+}
+/** An armchair with a round, buttoned back (a circle on a plane) and gilt feet. */
+void homeFauteuil(vec3 o, vec3 rd, float x, float z, vec3 k, inout float t, inout vec3 c) {
+  homeBox(o, rd, vec3(x, 0.36, z), vec3(0.32, 0.11, 0.30), k * 1.1, t, c);
+  homeBox(o, rd, vec3(x - 0.36, 0.44, z), vec3(0.06, 0.18, 0.31), k * 0.9, t, c);
+  homeBox(o, rd, vec3(x + 0.36, 0.44, z), vec3(0.06, 0.18, 0.31), k * 0.9, t, c);
+  homeLegs(o, rd, x, z - 0.28, 0.33, 0.26, HOME_GOLD, t, c);
+  float tp = (z + 0.28 - o.z) / rd.z; vec2 p = (o + rd * tp).xy - vec2(x, 0.72); float d = length(p * vec2(1.0, 0.92)) - 0.40;
+  if (tp > 0.0 && tp < t && d < 0.0 && p.y > -0.4) { vec2 b = fract(vec2(p.x + p.y, p.x - p.y) / 0.17) - 0.5; t = tp; c = d > -0.035 ? HOME_GOLD : k * (0.82 + 0.5 * dot(b, b)); }
+}
+/** Flowers in a vase standing on (x, y, z). */
+void homeBouquet(vec3 o, vec3 rd, vec3 b, vec3 vase, vec3 k, float size, inout float t, inout vec3 c) {
+  float tp = (b.z - o.z) / rd.z; if (tp <= 0.0 || tp >= t) return;
+  vec2 p = ((o + rd * tp).xy - b.xy) / size; float d = length(p - vec2(0.0, 0.46)) - 0.21;
+  if (p.y > 0.0 && p.y < 0.26 && abs(p.x) < 0.055 + 0.05 * sin(p.y * 11.0)) { t = tp; c = vase * (1.0 - 1.5 * abs(p.x + 0.03)); }
+  else if (d < 0.0) {
+    vec2 q = p / 0.095, i = floor(q), f = fract(q) - 0.5; float h = homeHash(i.x + 9.0, i.y + 4.0);
+    if (d < -0.05 || length(f) < 0.40) { t = tp; c = length(f) < 0.42 && h > 0.25 ? mix(k, vec3(0.92, 0.88, 0.82), step(0.62, h)) * (1.1 - 0.8 * length(f)) : vec3(0.10, 0.24, 0.08); }
+  }
+}
+vec3 homeGrandDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp) {
+  vec3 wall = homePal(T.wall, vec3(0.84, 0.80, 0.70), vec3(0.56, 0.68, 0.76), vec3(0.10, 0.27, 0.21), vec3(0.30, 0.13, 0.22), vec3(0.82, 0.60, 0.53), vec3(0.10, 0.18, 0.32));
+  vec3 cloth = homePal(T.cloth, vec3(0.03, 0.34, 0.23), vec3(0.07, 0.17, 0.48), vec3(0.42, 0.05, 0.09), vec3(0.74, 0.48, 0.10), vec3(0.80, 0.46, 0.44), vec3(0.80, 0.76, 0.66));
+  vec3 second = homePal(T.cloth, vec3(0.80, 0.56, 0.22), vec3(0.80, 0.72, 0.56), vec3(0.78, 0.60, 0.34), vec3(0.10, 0.28, 0.32), vec3(0.18, 0.34, 0.30), vec3(0.42, 0.10, 0.12));
+  vec3 wood = homePal(T.wood, vec3(0.42, 0.26, 0.14), vec3(0.56, 0.40, 0.23), vec3(0.28, 0.17, 0.10), vec3(0.66, 0.53, 0.37), vec3(0.5), vec3(0.5));
+  vec3 dark = vec3(0.10, 0.09, 0.09), stone = vec3(0.88, 0.86, 0.82), black = vec3(0.045, 0.043, 0.045);
+  if (T.wall > 1.5 && length(wall - cloth) < 0.18) cloth = second;
+  bool salon = T.kind < 0.5, music = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, library = T.kind > 3.5 && T.kind < 4.5, lounge = T.kind > 4.5;
+  if (lounge) wall = mix(wall, vec3(0.86, 0.85, 0.82), 0.75);
+  vec3 lit = vec3(kitchen || dining ? 2.2 : 1.9, min(H - 0.55, 2.22), dining || kitchen ? 1.9 : 0.5 * D);
+  float tz = D / rd.z, ty = rd.y > 0.0 ? (H - o.y) / rd.y : -o.y / rd.y, tx = ((rd.x > 0.0 ? 5.6 : -0.8) - o.x) / rd.x, t = min(min(tz, ty), tx);
+  vec3 p = o + rd * t, c;
+  float aa = max(mpp, 0.002) * (1.2 + 0.25 * t), glow = 0.0;
+  if (tx <= t) {
+    vec2 foot = vec2(aa / max(abs(rd.x), 0.05), aa);
+    c = wall * 0.80;
+    if (!lounge) homePanels(p.zy, H, wall, foot.x, c);
+    if ((rd.x > 0.0) == (homeHash(seed, 7.0) < 0.5)) {
+      // Tall double doors to the next room, white with gilt knobs, a picture on the near side of them.
+      vec2 q = vec2(abs(p.z - 3.0), p.y); float h = min(H - 0.35, 2.55);
+      if (q.x < 0.86 && q.y < h) {
+        vec2 a = abs(vec2(q.x - 0.37, fract(q.y / (0.5 * h)) - 0.5)) - vec2(0.24, 0.38); float d = max(a.x, a.y * 0.5 * h);
+        c = q.x > 0.76 || q.y > h - 0.1 ? vec3(0.84, 0.82, 0.77) : abs(d) < 0.014 ? vec3(0.52, 0.50, 0.46) : q.x < 0.012 ? vec3(0.35) : vec3(0.76, 0.74, 0.69);
+        if (length(q - vec2(0.07, 1.05)) < 0.035) c = HOME_GOLD * 1.3;
+      } else homeGilt(p.zy - vec2(1.35, 1.72), vec2(0.36, 0.48), homePortrait(seed, 4.0), foot, cloth, second, c);
+    } else if (T.back > 0.5 && !lounge) {
+      homeBooks(vec2(p.z - 0.8, p.y - 0.12), H - 0.4, seed + 0.5, mix(wall, vec3(0.8), 0.25), aa, c); homeBooks(vec2(p.z - 3.1, p.y - 0.12), H - 0.4, seed + 0.2, mix(wall, vec3(0.8), 0.25), aa, c); c *= 0.85;
+    } else {
+      // A wall of paintings: large ones low, small ones above.
+      float k = floor((p.z - 0.55) / 1.15); vec2 b = vec2(fract((p.z - 0.55) / 1.15) * 1.15 - 0.575, p.y);
+      if (k > -0.5 && p.z < D - 0.1) { homeGilt(b - vec2(0.0, 1.55), vec2(0.36, 0.46), homePortrait(seed, k), foot, cloth, second, c); if (H > 2.95) homeGilt(b - vec2(0.0, 2.36), vec2(0.32, 0.17), homeLandscape(seed, k + 2.0), foot, second, wall, c); }
+    }
+  } else if (tz <= ty) {
+    c = wall * 0.95;
+    if (!lounge) homePanels(p.xy + vec2(0.7, 0.0), H, wall, aa, c);
+    vec2 f0 = vec2(aa), g0 = vec2(4.05, 1.38);
+    if (library) { homeBooks(vec2(p.x + 0.7, p.y - 0.12), H - 0.32, seed, mix(wood, wall, 0.4), aa, c); homeBooks(vec2(p.x - 1.6, p.y - 0.12), H - 0.32, seed + 0.3, mix(wood, wall, 0.4), aa, c); }
+    else if (dining) homeGilt(p.xy - vec2(1.75, 1.95), vec2(0.86, 0.50), homeLandscape(seed, 0.0), f0, cloth, second, c);
+    else if (music) { homeGilt(p.xy - vec2(0.45, 1.75), vec2(0.40, 0.52), homePortrait(seed, 0.0), f0, cloth, second, c); homeGilt(p.xy - vec2(2.35, 2.02), vec2(0.66, 0.42), homeLandscape(seed, 0.0), f0, second, cloth, c); }
+    else if (lounge) {
+      if (p.x < 0.35 && p.y > 0.1) c = wood * (abs(fract(p.x / 0.07) - 0.5) > 0.34 ? 0.45 : 1.25);
+      homeGilt(p.xy - vec2(1.85, 1.75), vec2(0.98, 0.60), homeLandscape(seed, 0.0), f0, cloth, second, c);
+    } else if (kitchen && p.x > -0.1 && p.x < 3.2 && p.y > 0.9 && p.y < 2.2) c = homeMarble(p.xy, stone);
+    // Tall garden doors under heavy curtains on a gilt rail.
+    vec2 g = abs(p.xy - g0) - vec2(0.66, 1.24); float gd = max(g.x, g.y);
+    if (gd < 0.07) {
+      vec3 garden = mix(vec3(0.24, 0.42, 0.17), vec3(0.88, 0.94, 0.98), smoothstep(1.1, 2.1, p.y + 0.24 * sin(p.x * 6.0 + seed * 30.0)));
+      float bar = min(abs(abs(p.x - g0.x) - 0.33) + 0.012, min(abs(p.x - g0.x) - 0.012, abs(abs(p.y - 1.35) - 0.55)));
+      c = mix(garden * 1.3, vec3(0.88, 0.87, 0.83), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.02, 0.02 + aa, bar)));
+    }
+    float cx = abs(p.x - g0.x);
+    if (p.y < 2.70 && p.y > 0.03 && cx > 0.62 - 0.12 * smoothstep(1.2, 2.7, p.y) && cx < 0.98) c = cloth * (0.95 + 0.35 * sin(cx * 62.0)) * (abs(p.y - 1.05) < 0.03 ? 0.0 : 1.0) + (abs(p.y - 1.05) < 0.03 ? HOME_GOLD : vec3(0.0));
+    if (abs(p.y - 2.70) < 0.03 && cx < 1.08) c = HOME_GOLD;
+  } else if (rd.y > 0.0) {
+    // A stucco ceiling: a border, and a rose above the lamp.
+    c = vec3(0.86, 0.85, 0.81); float r = length(p.xz - lit.xz), e = min(min(p.x + 0.8, 5.6 - p.x), min(p.z, D - p.z));
+    if (!lounge) { if (abs(e - 0.35) < 0.03 || abs(e - 0.45) < 0.012 || e < 0.10) c *= 0.80; if (r < 0.55) c *= 0.84 + 0.16 * step(0.0, cos(atan(p.z - lit.z, p.x - lit.x) * 12.0) * 0.08 + 0.40 - r) - 0.10 * step(r, 0.16); }
+  } else if (kitchen) {
+    // Marble tiles with small dark ones on their corners.
+    vec2 q = fract(p.xz / 0.62) - 0.5; c = abs(q.x) + abs(q.y) > 0.83 ? vec3(0.10, 0.11, 0.12) : homeMarble(p.xz * 1.3, stone * 0.92);
+  } else {
+    // Pointed parquet, and a woven rug with a border.
+    float w = 0.62, q = p.z + abs(fract(p.x / w) - 0.5) * w; c = wood * 1.08 * (0.82 + 0.34 * homeHash(floor(q / 0.085) + 40.0 * floor(p.x / w * 2.0), seed));
+    vec2 rs = vec2(1.75, 1.15), r = abs(p.xz - vec2(lit.x, lit.z + (dining ? 0.0 : 0.15))) - rs; float e = max(r.x, r.y);
+    if (e < 0.0) {
+      vec2 m = abs(fract((p.xz - lit.xz) / 0.42) - 0.5);
+      c = lounge ? vec3(0.80, 0.77, 0.70) * (0.95 + 0.05 * sin(p.x * 50.0)) : e > -0.05 ? second : e > -0.26 ? mix(cloth, dark, 0.35) + (abs(e + 0.15) < 0.035 ? second * 0.5 : vec3(0.0)) : mix(cloth * 0.9 + 0.05, second, step(m.x + m.y, 0.27) * 0.8);
+    }
+  }
+  if (salon) {
+    // The marble chimneypiece with its fire, a gilt mirror over it, two round-backed armchairs and a low table with flowers.
+    vec3 m = homeHash(seed, 16.0) < 0.6 ? stone : vec3(0.20, 0.21, 0.21); vec2 q;
+    if (homeBox(o, rd, vec3(1.9, 0.56, D - 0.14), vec3(0.78, 0.56, 0.14), m, t, c)) {
+      q = (o + rd * t).xy - vec2(1.9, 0.0); c = homeMarble(q * 1.5, c); vec2 a = vec2(abs(q.x), q.y);
+      if (a.x < 0.46 && a.y < 0.80) { float fl = 0.30 + 0.16 * sin(q.x * 17.0 + seed * 9.0) + 0.10 * sin(q.x * 41.0) - 0.9 * q.x * q.x; c = a.x > 0.43 || a.y > 0.77 ? HOME_GOLD : a.y < fl && a.y > 0.06 ? mix(vec3(1.5, 0.95, 0.30), vec3(1.2, 0.34, 0.07), a.y / max(fl, 0.1)) : a.y < 0.10 ? vec3(0.20, 0.09, 0.04) : vec3(0.05, 0.035, 0.03); glow = a.y < fl && a.y > 0.06 && a.x < 0.43 ? 1.0 : 0.0; }
+    }
+    float t0 = t;
+    homeBox(o, rd, vec3(1.9, 1.15, D - 0.17), vec3(0.90, 0.035, 0.18), m * 1.08, t, c);
+    float tp = (D - 0.06 - o.z) / rd.z; q = (o + rd * tp).xy - vec2(1.9, 1.22);
+    float e = q.y > 0.85 ? length(vec2(q.x, q.y - 0.85)) - 0.50 : max(abs(q.x) - 0.50, -q.y);
+    if (tp < t && e < 0.0) { t = tp; c = e > -0.06 ? HOME_GOLD * (e > -0.03 ? 1.15 : 0.7) : mix(vec3(0.42, 0.44, 0.44), vec3(0.80, 0.86, 0.90), smoothstep(0.1, 0.12, abs(q.x + rd.x * 0.3)) * smoothstep(0.25, 0.27, q.y)); }
+    homeBouquet(o, rd, vec3(1.25, 1.18, D - 0.2), vec3(0.20, 0.34, 0.56), second, 0.55, t, c); homeBouquet(o, rd, vec3(2.55, 1.18, D - 0.2), vec3(0.20, 0.34, 0.56), second, 0.55, t, c);
+    homeFauteuil(o, rd, 0.45, D - 1.35, cloth, t, c); homeFauteuil(o, rd, 3.35, D - 1.35, cloth, t, c);
+    homeBox(o, rd, vec3(1.9, 0.40, D - 1.9), vec3(0.55, 0.025, 0.32), stone, t, c); homeLegs(o, rd, 1.9, D - 2.15, 0.50, 0.38, HOME_GOLD, t, c);
+    homeBouquet(o, rd, vec3(1.75, 0.42, D - 1.9), HOME_GOLD, mix(cloth, vec3(0.9, 0.5, 0.4), 0.6), 0.8, t, c);
+    if (t < t0) glow = 0.0;
+  } else if (music) {
+    // A grand piano, its lid up: the curved body on three legs, keys at the left, a stool before them.
+    float z = D - 1.75, tp = (z + 0.30 - o.z) / rd.z; vec2 q = (o + rd * tp).xy - vec2(1.15, 1.02);
+    if (tp > 0.0 && tp < t && q.x > 0.0 && q.x < 1.75 && q.y > 0.0) { float top = 0.86 - 0.10 * q.x - 0.62 * smoothstep(0.75, 1.75, q.x); if (q.y < top) { t = tp; c = q.y > top - 0.03 ? HOME_GOLD * 0.7 : black + vec3(0.10, 0.10, 0.11) * smoothstep(0.25, 0.0, abs(q.y - 0.25 - 0.3 * q.x)); } }
+    if (homeBox(o, rd, vec3(1.98, 0.84, z), vec3(0.88, 0.15, 0.55), black * 1.6, t, c)) { vec3 h = o + rd * t; if (h.y > 0.985) c = vec3(0.55, 0.36, 0.12) * (0.7 + 0.5 * step(0.5, fract(h.x * 14.0))); else if (abs(h.y - 0.93) < 0.008) c = HOME_GOLD; }
+    if (homeBox(o, rd, vec3(0.98, 0.77, z), vec3(0.14, 0.05, 0.52), black * 1.6, t, c) && o.y + rd.y * t > 0.815) c = vec3(0.86, 0.84, 0.78) * (fract((o.z + rd.z * t) / 0.075) < 0.3 ? 0.12 : 1.0);
+    homeLegs(o, rd, 1.95, z - 0.45, 0.80, 0.70, black, t, c); homeLegs(o, rd, 1.95, z - 0.42, 0.77, 0.70, black, t, c); homeLegs(o, rd, 2.4, z + 0.4, 0.05, 0.70, black, t, c);
+    homeBox(o, rd, vec3(0.42, 0.50, z), vec3(0.20, 0.06, 0.34), cloth, t, c); homeLegs(o, rd, 0.42, z - 0.3, 0.16, 0.45, HOME_GOLD * 0.8, t, c);
+    homeFauteuil(o, rd, 3.85, D - 2.3, cloth, t, c);
+  } else if (dining) {
+    // A long polished table laid for eight, a high upholstered back at every place, candlesticks and flowers.
+    homeBox(o, rd, vec3(1.75, 0.45, D - 0.24), vec3(1.05, 0.45, 0.22), wood * 0.9, t, c); homeBouquet(o, rd, vec3(0.95, 0.90, D - 0.24), vec3(0.20, 0.34, 0.56), second, 0.7, t, c);
+    homeBox(o, rd, vec3(2.2, 0.75, 1.95), vec3(1.55, 0.03, 0.50), wood * 1.15, t, c); homeLegs(o, rd, 2.2, 1.70, 0.95, 0.72, wood * 0.7, t, c); homeLegs(o, rd, 2.2, 1.70, 0.90, 0.72, wood * 0.6, t, c);
+    for (int i = 0; i < 4; i++) {
+      float x = 1.0 + 0.8 * float(i);
+      homeBox(o, rd, vec3(x, 0.785, 1.62), vec3(0.13, 0.006, 0.12), vec3(0.92), t, c); homeBox(o, rd, vec3(x, 0.785, 2.26), vec3(0.13, 0.006, 0.12), vec3(0.92), t, c);
+      homeBox(o, rd, vec3(x, 0.84, 2.68), vec3(0.22, 0.32, 0.04), cloth, t, c); homeBox(o, rd, vec3(x, 0.46, 2.52), vec3(0.22, 0.05, 0.20), cloth, t, c);
+      homeBox(o, rd, vec3(x, 0.72, 1.12), vec3(0.22, 0.24, 0.04), cloth * 0.85, t, c); homeBox(o, rd, vec3(x, 0.46, 1.28), vec3(0.22, 0.05, 0.20), cloth, t, c); homeLegs(o, rd, x, 1.10, 0.19, 0.46, dark, t, c);
+      if (i != 1) continue;
+      homeBouquet(o, rd, vec3(2.2, 0.78, 1.95), HOME_GOLD, second, 0.75, t, c);
+    }
+    float tp = (1.95 - o.z) / rd.z; vec2 q = (o + rd * tp).xy - vec2(2.2, 0.78); q.x = abs(abs(q.x) - 0.75);
+    if (tp > 0.0 && tp < t && q.y > 0.0) { if (length(vec2(q.x, (q.y - 0.47) * 0.5)) < 0.018) { t = tp; c = vec3(1.4, 1.15, 0.7); glow = 1.0; } else if (q.x < (q.y < 0.03 ? 0.06 : 0.012) && q.y < 0.44) { t = tp; c = q.y > 0.24 ? vec3(0.88, 0.85, 0.77) : HOME_GOLD; } }
+  } else if (kitchen) {
+    // Painted cupboards to the ceiling with brass pulls, a range under a brass hood, and a marble island.
+    vec3 door = mix(cloth, wall, 0.25); vec3 h;
+    if (homeBox(o, rd, vec3(1.45, 0.44, D - 0.32), vec3(1.65, 0.44, 0.31), door, t, c)) { h = o + rd * t; if (abs(h.x - 1.5) < 0.45) c = h.y > 0.76 ? HOME_GOLD * 0.7 : abs(h.x - 1.5) < 0.36 && h.y > 0.22 && h.y < 0.64 ? vec3(0.03) : dark; else if (fract((h.x - 0.05) / 0.5) < 0.03) c *= 0.5; else if (abs(h.y - 0.72) < 0.012 && abs(fract((h.x - 0.05) / 0.5) - 0.5) < 0.2) c = HOME_GOLD; }
+    homeBox(o, rd, vec3(1.45, 0.90, D - 0.33), vec3(1.67, 0.02, 0.33), stone, t, c);
+    if (homeBox(o, rd, vec3(-0.45, 1.2, D - 0.33), vec3(0.34, 1.2, 0.33), door, t, c)) { h = o + rd * t; if (abs(h.x + 0.16) < 0.012 && abs(h.y - 1.2) < 0.3) c = HOME_GOLD; }
+    homeBox(o, rd, vec3(0.45, 2.0, D - 0.18), vec3(0.45, 0.42, 0.17), door, t, c); homeBox(o, rd, vec3(2.55, 2.0, D - 0.18), vec3(0.45, 0.42, 0.17), door, t, c);
+    homeBox(o, rd, vec3(1.5, 1.80, D - 0.25), vec3(0.50, 0.12, 0.24), HOME_GOLD, t, c); homeBox(o, rd, vec3(1.5, 2.35, D - 0.2), vec3(0.22, 0.45, 0.18), HOME_GOLD * 0.9, t, c);
+    if (homeBox(o, rd, vec3(2.2, 0.45, 2.05), vec3(1.25, 0.45, 0.42), stone, t, c)) { h = o + rd * t; c = homeMarble(h.xy + h.zz * vec2(0.7, 0.3), c); }
+    if (homeBox(o, rd, vec3(2.2, 0.92, 2.0), vec3(1.32, 0.03, 0.50), stone * 1.05, t, c)) { h = o + rd * t; c = homeMarble(h.xz, c); }
+    homeBouquet(o, rd, vec3(2.9, 0.95, 2.0), second, vec3(0.86, 0.40, 0.36), 0.8, t, c); homeBox(o, rd, vec3(1.45, 1.00, 2.0), vec3(0.18, 0.05, 0.14), HOME_GOLD, t, c);
+    for (int i = 0; i < 3; i++) { float x = 1.4 + 0.8 * float(i); homeBox(o, rd, vec3(x, 0.68, 1.30), vec3(0.19, 0.04, 0.18), cloth * 1.1, t, c); homeBox(o, rd, vec3(x, 0.86, 1.14), vec3(0.19, 0.10, 0.025), cloth, t, c); homeLegs(o, rd, x, 1.14, 0.15, 0.66, HOME_GOLD, t, c); }
+  } else if (library) {
+    // A ladder on the shelves, a leather-topped desk with a green lamp, a globe and a wing chair.
+    float tp = (D - 0.35 - o.z) / rd.z; vec2 q = (o + rd * tp).xy; float lx = abs(q.x - 0.55 - 0.05 * q.y);
+    if (tp > 0.0 && tp < t && q.y < H - 0.5 && q.y > 0.0 && lx < 0.24 && (lx > 0.20 || fract(q.y / 0.30) < 0.11)) { t = tp; c = wood * 1.5; }
+    float z = D - 1.75;
+    if (homeBox(o, rd, vec3(2.0, 0.40, z), vec3(0.80, 0.35, 0.34), wood * 0.9, t, c)) { vec3 h = o + rd * t; vec2 a = abs(vec2(abs(h.x - 2.0) - 0.40, h.y - 0.40)) - vec2(0.31, 0.25); if (abs(max(a.x, a.y)) < 0.012) c = HOME_GOLD * 0.8; }
+    if (homeBox(o, rd, vec3(2.0, 0.77, z), vec3(0.90, 0.025, 0.42), wood * 1.2, t, c) && rd.y < 0.0) { vec3 h = abs(o + rd * t - vec3(2.0, 0.0, z)); if (h.x < 0.72 && h.z < 0.30) c = vec3(0.08, 0.26, 0.16); }
+    homeBox(o, rd, vec3(2.35, 0.82, z), vec3(0.16, 0.03, 0.12), second, t, c); homeBox(o, rd, vec3(2.37, 0.87, z), vec3(0.14, 0.02, 0.10), vec3(0.42, 0.05, 0.09), t, c);
+    tp = (z - o.z) / rd.z; q = (o + rd * tp).xy - vec2(1.5, 0.79);
+    if (tp > 0.0 && tp < t && q.y > 0.0) { if (abs(q.x) < 0.17 && q.y > 0.27 && q.y < 0.38) { t = tp; c = vec3(0.10, 0.62, 0.32) * (0.8 + 2.0 * (0.38 - q.y)); glow = 1.0; } else if (abs(q.x) < (q.y < 0.03 ? 0.09 : 0.013) && q.y < 0.40) { t = tp; c = HOME_GOLD; } }
+    tp = (D - 1.2 - o.z) / rd.z; q = (o + rd * tp).xy - vec2(3.25, 0.95); float r = length(q);
+    if (tp > 0.0 && tp < t) { if (r < 0.27) { t = tp; glow = 0.0; c = mix(vec3(0.16, 0.36, 0.48), vec3(0.72, 0.58, 0.32), step(0.15, sin(q.x * 17.0 + seed * 20.0) * sin(q.y * 14.0 + 1.0))) * (1.15 - 2.2 * dot(q + 0.05, q + 0.05)); } else if (r < 0.30 || (q.y < -0.27 && abs(abs(q.x) - 0.22 * (-0.27 - q.y) / 0.68) < 0.018 && q.y > -0.95)) { t = tp; glow = 0.0; c = HOME_GOLD * 0.8; } }
+    float t0 = t; homeFauteuil(o, rd, 4.35, D - 2.0, vec3(0.46, 0.19, 0.08), t, c); if (t < t0) glow = 0.0;
+  } else {
+    // The designer lounge: a long low sofa, an arc lamp over it, a stone table, a sculpture on its plinth.
+    homeSofa(o, rd, 1.85, D - 0.85, 1.45, 1.0, cloth, second, t, c);
+    homeBox(o, rd, vec3(1.7, 0.22, D - 2.1), vec3(0.42, 0.20, 0.36), homeHash(seed, 17.0) < 0.5 ? stone : dark, t, c); homeBox(o, rd, vec3(2.35, 0.16, D - 2.3), vec3(0.30, 0.14, 0.28), HOME_GOLD, t, c);
+    homeBouquet(o, rd, vec3(1.6, 0.42, D - 2.1), dark, second, 0.75, t, c);
+    homeBox(o, rd, vec3(5.0, 0.45, D - 0.6), vec3(0.20, 0.45, 0.20), vec3(0.88), t, c);
+    float tp = (D - 0.6 - o.z) / rd.z; vec2 q = (o + rd * tp).xy - vec2(5.0, 1.18); float r = length(q * vec2(1.0, 0.8));
+    if (tp > 0.0 && tp < t && r < 0.25 && r > 0.11) { t = tp; c = HOME_GOLD * (0.8 + 1.4 * q.y); }
+    homeFauteuil(o, rd, 4.0, D - 1.9, second, t, c);
+    tp = (D - 1.3 - o.z) / rd.z; q = (o + rd * tp).xy - vec2(-0.35, 0.0); vec2 e = (q - vec2(0.0, 1.15)) / vec2(1.25, 0.95);
+    if (tp > 0.0 && tp < t && q.x > -0.06) { if ((q.y > 1.15 && abs(length(e) - 1.0) < 0.017) || (q.y < 1.15 && q.y > 0.0 && abs(q.x) < 0.017) || (q.y < 0.05 && q.y > 0.0 && q.x < 0.2)) { if (q.x < 1.25) { t = tp; c = HOME_GOLD; } }
+      vec2 b = q - vec2(1.25, 1.15); if (length(b) < 0.21 && b.y > -0.02) { t = tp; c = HOME_GOLD * (0.8 + b.y); } else if (length(b + vec2(0.0, 0.02)) < 0.10) { t = tp; c = vec3(1.4, 1.2, 0.85); glow = 1.0; } }
+  }
+  if (kitchen) for (int i = 0; i < 3; i++) homeChandelier(o, rd, vec3(1.4 + 0.8 * float(i), lit.y, 2.0), T.lamp > 1.5 && T.lamp < 2.5 ? 4.0 : T.lamp, second, 0.62, t, c, glow);
+  else homeChandelier(o, rd, lit, T.lamp, second, 1.2, t, c, glow);
+  if (!kitchen && !dining) homeChandelier(o, rd, vec3(4.3, lit.y, lit.z), T.lamp, second, 0.85, t, c, glow);
+  vec3 hp = o + rd * t, hl = hp - lit + vec3(0.0, 0.2, 0.0);
+  c *= glow > 0.5 ? vec3(1.0) : mix(1.0, 0.62, smoothstep(0.0, D, hp.z)) * vec3(0.78, 0.77, 0.75) + 0.60 / (0.6 + dot(hl, hl)) * vec3(0.95, 0.74, 0.46);
+  return c;
+}`
   );
 
   // src/canalRecall/look/homeRooms.ts
@@ -6682,17 +7042,20 @@ float homePortrait(float seed, float k) { return ${HOME_ART.landscapes}.0 + mod(
   }
   var HOME_ROOMS = homeRoomsOn();
   var HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, roomM: 6.4, sideM: 0.8, depthM: [3.8, 5.2], shut: 0.14, light: 0.72 };
+  var GRAND_ROOM = { riseM: 0.4, deepM: 0.6, open: 0.75 };
   var f = (v) => v.toFixed(4);
   var NO_HOME_MARK = [1, 2, 3];
+  var GRAND_MARK = [2, 3, 1];
   var HOME_ROOM_DECLS = (
     /* glsl */
     `
-float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0;`
+float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0, cityGrand = 0.0;`
   );
   var HOME_ROOM_SET = `
     cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);
-    vec3 cityMark = abs(mod(floor(vAccent * 255.0 + 0.5), 4.0) - vec3(${NO_HOME_MARK.map((v) => `${v}.0`).join(", ")}));
-    cityNoHome = cityMark.x + cityMark.y + cityMark.z < 0.5 ? 1.0 : 0.0;`;
+    vec3 cityMark = mod(floor(vAccent * 255.0 + 0.5), 4.0);
+    cityNoHome = distance(cityMark, vec3(${NO_HOME_MARK.map((v) => `${v}.0`).join(", ")})) < 0.5 ? 1.0 : 0.0;
+    cityGrand = distance(cityMark, vec3(${GRAND_MARK.map((v) => `${v}.0`).join(", ")})) < 0.5 ? 1.0 : 0.0;`;
   var HOME_KIND_SHARE = [24, 18, 18, 14, 8, 18];
   var kindSteps = HOME_KIND_SHARE.reduce((a, v) => [...a, (a.at(-1) ?? 0) + v / 100], []).slice(0, -1);
   var HOME_ROOM_GLSL = (
@@ -6814,7 +7177,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     if (gd < 0.09) {
       float bar = min(abs(u - g0.x), kitchen ? 1.0 : abs(p.y - 1.75));
       vec3 garden = mix(vec3(0.30, 0.44, 0.20), vec3(0.86, 0.93, 0.98), smoothstep(1.0, 1.9, p.y + 0.22 * sin(u * 7.0 + seed * 30.0)));
-      c = mix(garden * 1.25, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
+      c = mix(garden * ${TIME ? f(1.25 * TIME.ambient * TIME.ambient) : "1.25"}, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
     } else if (homeArtReady > 0.5 && !kitchen && max(abs(u - 4.95) - 0.33, abs(p.y - 1.62) - 0.44) < 0.03) {
       // A picture on the bare stretch past the garden window, whatever hangs or stands on the other side of it.
       vec2 q = vec2(u - 4.95, p.y - 1.62), a = abs(q) - vec2(0.33, 0.44);
@@ -6927,6 +7290,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
   c *= glow > 0.5 ? vec3(1.0) : mix(1.0, 0.50, smoothstep(0.0, D, hp.z)) * vec3(0.66, 0.66, 0.67) + 0.5 / (0.6 + dot(hl, hl)) * vec3(0.95, 0.72, 0.42);
   return c;
 }
+${HOME_GRAND_GLSL}
 /** Plants on the window sill, in front of everything. */
 vec3 homeSill(vec3 c, vec3 ro, vec3 rd, float sill, float house) {
   float ts = 0.16 / rd.z, sxp = ro.x + rd.x * ts, pc = floor(sxp / 0.62), ph = homeHash(pc, house + 2.0);
@@ -6944,7 +7308,7 @@ vec3 homeSill(vec3 c, vec3 ro, vec3 rd, float sill, float house) {
   return leaf < 0.0 ? mix(vec3(0.03, 0.13, 0.04), vec3(0.17, 0.40, 0.09), tone) * 0.85 : c;
 }
 vec3 homeRay(vec3 rd) { return vec3(abs(rd.x) < 1e-3 ? 1e-3 : rd.x, abs(rd.y) < 1e-3 ? 1e-3 : rd.y, max(rd.z, 0.08)); }
-vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp) {
+vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp, float grand) {
   float sill = halfH > 0.95 ? 0.42 : 0.72, H = 2.0 * halfH + sill + 0.34, D = mix(${f(HOME_ROOM.depthM[0])}, ${f(HOME_ROOM.depthM[1])}, homeHash(house, 1.0));
   vec3 ro = vec3(x, y + halfH + sill, 0.0); rd = homeRay(rd);
   // The room behind this stretch of the front: most houses are one room wide.
@@ -6952,11 +7316,13 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
   vec3 o = vec3(ro.x - at * ${f(HOME_ROOM.roomM)} - ${f(HOME_ROOM.sideM)}, ro.yz), r = rd;
   // Half the rooms are the other way round.
   if (homeHash(house, at + 50.0) < 0.5) { o.x = ${f(HOME_ROOM.roomM - 2 * HOME_ROOM.sideM)} - o.x; r.x = -r.x; }
-  vec3 c = homeRoomDraw(o, r, H, D, homeTasteOf(house, at), fract(house + at * 0.37), mpp);
+  // A grand room is ${GRAND_ROOM.riseM} m higher and ${GRAND_ROOM.deepM} m deeper than the ordinary one behind the same window.
+  vec3 c = grand > 0.5 ? homeGrandDraw(o, r, H + ${f(GRAND_ROOM.riseM)}, D + ${f(GRAND_ROOM.deepM)}, homeTasteOf(house, at), fract(house + at * 0.37), mpp)
+    : homeRoomDraw(o, r, H, D, homeTasteOf(house, at), fract(house + at * 0.37), mpp);
   return homeSill(c, ro, rd, sill, house);
 }`
   );
-  var homeRoomView = (P2) => (
+  var homeRoomView = (P2, time = null) => (
     /* glsl */
     `
   float homeK = ground > 0.5 && cityNoHome < 0.5 && (muntin < 4.5 || muntin > 5.5)
@@ -6965,12 +7331,13 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
     float homeY = qa.y * cityHomeHalfH;
     vec3 homeC = homeHash(house, 40.0) < ${f(HOME_ROOM.shut)}
       ? vec3(0.60, 0.57, 0.51) * (1.0 - 0.10 * (1.0 - smoothstep(0.1, 0.2, fract(homeY / 0.05))) * (1.0 - smoothstep(0.008, 0.025, qa.w)))
-      : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w);
-    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
+      : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w, cityGrand);
+    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}${time ? ` * mix(vec3(${f(time.ambient)}), vec3(${time.room.map(f).join(", ")}), cityLampOn)` : ""}, homeK);
     R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P2.kindsMuntin[0])}, ${f(P2.kindsMuntin[1])}) : vec2(${f(P2.kindsPlain[0])}, ${f(P2.kindsPlain[1])});
     if (homeK > 0.5 && homeKind >= homeNet.x && homeKind < homeNet.y) s = 1.0;
+    if (homeK > 0.5 && cityGrand > 0.5 && homeHash(house, 41.0) < ${f(GRAND_ROOM.open)}) s = 1.0;
   }`
   );
   var HOME_BLIND_UP = (
@@ -8263,8 +8630,8 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
 
   // src/canalRecall/shopCellRooms.ts
   function laneFlag(name, env, fallback) {
-    const g3 = globalThis, key = `__canalRecall${name[0].toUpperCase()}${name.slice(1)}`;
-    if (typeof g3[key] === "boolean") return g3[key];
+    const g3 = globalThis, key2 = `__canalRecall${name[0].toUpperCase()}${name.slice(1)}`;
+    if (typeof g3[key2] === "boolean") return g3[key2];
     const m = new RegExp(`[?&]${name}=(0|1)\\b`).exec(g3.location?.search ?? "");
     if (m) return m[1] === "1";
     const v = g3.process?.env?.[env];
@@ -8886,6 +9253,17 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var CLEAR_WINDOWS = clearWindowsOn();
   var BAR_HALF = CLEAR_WINDOWS ? { bar: 3.5, rail: 4, pane: 2 } : { bar: 2, rail: 3, pane: 1.5 };
   var REVEAL = CLEAR_WINDOWS ? { shareX: 0.05, maxX: 5, shareY: 0.05, maxY: 7, near: 0.7, far: 0.88, soffit: 0.55 } : { shareX: 0.1, maxX: 10, shareY: 0.1, maxY: 14, near: 0.58, far: 0.82, soffit: 0.4 };
+  function softGlassOn(search) {
+    try {
+      const q2 = search ?? globalThis.location?.search;
+      return clearWindowsOn(search) && (q2 ? new URLSearchParams(q2).get("softGlass") : null) !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var SOFT_GLASS = softGlassOn();
+  var PANE_MAX_M = 6;
+  var SOFT_VIEW = { interior: "#2a3037", rowTone: "#767d85", reflMin: 0.42, lift: 0.33, coveredUpper: 0.4, coveredGround: 0.4 };
   var CLEAR_GLASS = {
     interior: "#1d2126",
     rowTone: "#5a5e63",
@@ -8905,9 +9283,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     parted: 1,
     kindsPlain: [0.5, 0.62],
     kindsMuntin: [0.35, 0.5],
-    foldDepth: [0.12, 0.26]
+    foldDepth: [0.12, 0.26],
+    ...SOFT_GLASS ? SOFT_VIEW : {}
   };
-  var ROW_CLEAR = { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"], cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
+  var ROW_PANES = SOFT_GLASS ? { pane: ["#465059", "#4e5964", "#58646f"], light: ["#66737f", "#73818e", "#82919f"] } : { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"] };
+  var ROW_CLEAR = { ...ROW_PANES, cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
   function rowClearGlass(x0, x1, z0, split, z1, t, t2) {
     const w = x1 - x0, h = z1 - z0, tone2 = Math.min(2, Math.floor(t2 * 3)), pane = ROW_CLEAR.pane[tone2], light2 = ROW_CLEAR.light[tone2];
     if (t < ROW_CLEAR.curtained) {
@@ -9110,6 +9490,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 9.5) {
+      // Counted panes (look/smallPanes.ts): three equal rows, 10 two across, 11 three across.
+      float nv = muntin < 10.5 ? 1.0 : 2.0, step3 = (px1 - px0) / (nv + 1.0);
+      if (band) { bh = wsBarFade(${B.pane}, fpx.y); bv = wsBarFade(${B.pane}, fpx.x); barMean = (1.0 - bh) * ${B.pane4} / hp + (1.0 - bv) * nv * 0.5 * ${B.pane4} / wp; }
+      bars = max(bh * max(wsBarH(p, fw, px0, px1, top - h / 3.0, ${B.pane}), wsBarH(p, fw, px0, px1, top - 2.0 * h / 3.0, ${B.pane})),
+        bv * max(wsBarV(p, fw, py0, py1, px0 + step3, ${B.pane}), wsBarV(p, fw, py0, py1, px1 - step3, ${B.pane})));
     } else if (muntin > 6.5) {
       // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
       // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
@@ -13721,9 +14107,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var MEASURED_FRONTS = validateFronts(ROWS);
   var BY_ID = new Map(MEASURED_FRONTS.map((r) => [r.id, r]));
-  var tally = (rows, key) => {
+  var tally = (rows, key2) => {
     const out = {};
-    for (const r of rows) out[key(r)] = (out[key(r)] ?? 0) + 1;
+    for (const r of rows) out[key2(r)] = (out[key2(r)] ?? 0) + 1;
     return out;
   };
   function distributionOf(rows) {
@@ -13759,27 +14145,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var WALLS = validateWalls(corrected_walls_default).walls;
   var CORRECTED_WALL_COUNT = Object.keys(WALLS).length;
-
-  // src/canalRecall/look/smallPanes.ts
-  function smallPanesOn(search) {
-    try {
-      const g3 = globalThis, q2 = search ?? g3.location?.search;
-      if (q2) {
-        const v = new URLSearchParams(q2).get("smallPanes");
-        if (v !== null && v !== "") return v !== "0";
-      }
-      if (search === void 0 && typeof g3.__canalRecallSmallPanes === "boolean") return g3.__canalRecallSmallPanes;
-      const e = search === void 0 ? g3.process?.env?.SMALL_PANES : void 0;
-      return e === void 0 || e === "" || e !== "0";
-    } catch {
-      return true;
-    }
-  }
-  var CANAL_LARGE_STYLES = [7, 8];
-  function panePreset(archetype, style, preset) {
-    return archetype === "canal" && CANAL_LARGE_STYLES.includes(style) && preset.sash === void 0 ? { ...preset, sash: "transom" } : preset;
-  }
-  var C19_SMALL_BASE = 6;
 
   // src/canalRecall/look/modern-frame-readings.json
   var modern_frame_readings_default = {
@@ -14011,7 +14376,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/bayLook.ts
   var TALL_FRENCH_BALCONY = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.46, openingHeight: 0.8, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "french-balcony" };
   var BALCONY_BAND = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.74, openingHeight: 0.78, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "balcony-band" };
-  var PLAN_ZUID_CASEMENT = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", proportions: "wide", openingOccupancy: 0.71, openingHeight: 0.56, sash: "transom", trimDensity: "restrained", lintel: "none", wallMaterial: "brick", door: "portiek-pair" };
+  var PLAN_ZUID_CASEMENT = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", proportions: "wide", openingOccupancy: 0.71, openingHeight: 0.56, sash: "t-window", trimDensity: "restrained", lintel: "none", wallMaterial: "brick", door: "portiek-pair" };
   var PLAN_ZUID_PAIRED = { ...PLAN_ZUID_CASEMENT, sash: "paired-transom", mullionShare: KIT_MULLION_SHARE };
   var BAY_KINDS = ["upper", "ground", "groundDoor", ...SHOP_KINDS, "plain"];
   var isShopKind = (kind) => SHOP_KINDS.includes(kind);
@@ -14104,24 +14469,33 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var entries = [];
   var cellLayers = /* @__PURE__ */ new Map();
   var C19_SMALL_LAYER = -1;
+  var GRID_SLOT = { 17: "six", 18: "nine" };
+  var GRID_LAYER = { six: -1, nine: -1 };
   for (const archetype of ARCHETYPES) for (const [style] of BAY_STYLES[archetype].entries()) for (const kind of BAY_KINDS) {
     if (isShopKind(kind) && style !== 0) continue;
-    const key = cellKey(archetype, style, kind);
+    const key2 = cellKey(archetype, style, kind);
     if (archetype === "canal" && style === 4 && kind === "groundDoor") {
-      cellLayers.set(key, cellLayers.get(cellKey("canal", 3, kind)));
+      cellLayers.set(key2, cellLayers.get(cellKey("canal", 3, kind)));
       C19_SMALL_LAYER = entries.length;
       entries.push({ archetype: "c19", style: C19_SMALL_BASE, kind: "upper", smallPanes: true });
       continue;
     }
-    if (!cellLayers.has(key)) {
-      cellLayers.set(key, entries.length);
+    const grid = archetype === "canal" && kind === "groundDoor" ? GRID_SLOT[style] : void 0;
+    if (grid) {
+      cellLayers.set(key2, cellLayers.get(cellKey("canal", style - 6, kind)));
+      GRID_LAYER[grid] = entries.length;
+      entries.push({ archetype, style: CANAL_LARGE_STYLE, kind: "upper", grid });
+      continue;
+    }
+    if (!cellLayers.has(key2)) {
+      cellLayers.set(key2, entries.length);
       entries.push({ archetype, style: groundStyle(archetype, style, kind), kind });
     }
   }
   for (const archetype of ARCHETYPES) for (const kind of SHOP_KINDS) {
-    const key = cellKey(archetype, 0, kind, true);
-    if (cellLayers.has(key)) continue;
-    cellLayers.set(key, entries.length);
+    const key2 = cellKey(archetype, 0, kind, true);
+    if (cellLayers.has(key2)) continue;
+    cellLayers.set(key2, entries.length);
     entries.push({ archetype, style: 0, kind: sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind] : kind, restrainedShop: true });
   }
   var FATIH_MASONRY_LAYER = entries.length;
@@ -14149,13 +14523,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const lintel = recipe.lintel ?? ((recipe.trim?.arches ?? 0) > 0.5 ? "arch" : "flat");
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
-    const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached10 = recipeStyles.get(key);
+    const key2 = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
+    const cached10 = recipeStyles.get(key2);
     if (cached10) return cached10[(h >>> 4) % cached10.length];
     const scored = styles.filter((_, i) => archetype !== "modern" || i !== LATE_DARK_STYLE).map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
-    recipeStyles.set(key, indices);
+    recipeStyles.set(key2, indices);
     return indices[(h >>> 4) % indices.length];
   }
   var PROFILE_STYLE_INDICES = Object.fromEntries(ARCHETYPES.map((archetype) => [archetype, BAY_STYLES[archetype].flatMap((v, i) => !(archetype === "modern" && i === LATE_DARK_STYLE) && !v.openingGroup && !v.groundAssembly && !v.entranceAssembly && !v.facadeAssembly && (archetype === "modern" ? v.family === "punched" : !v.family || v.family === "masonry") ? [i] : [])]));
@@ -14434,12 +14808,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   function headRise(g3, span) {
     const ring = g3.voussoirs?.depth ?? 0;
     const arch2 = g3.shape === "round" ? span / 2 : g3.shape === "segmental" ? segRise(span) : 0;
-    const key = g3.keystone ? Math.max(HEAD.keyH - HEAD.keyDown - ring, g3.keystone === "plain" ? 0 : HEAD.keyUp) : 0;
+    const key2 = g3.keystone ? Math.max(HEAD.keyH - HEAD.keyDown - ring, g3.keystone === "plain" ? 0 : HEAD.keyUp) : 0;
     if (g3.tablet) return tabletFoot(g3, span) + HEAD.tablet.h;
     const crown2 = g3.crown === "jack-blocks" ? HEAD.jack.mid : 0, base = g3.lintel && !g3.voussoirs ? HEAD.lintel : arch2 + ring;
     const corner = g3.cornerBlocks ? HEAD.corner.h - HEAD.corner.down : 0;
     const hood = g3.hood ? (g3.shape === "flat" ? HEAD.architrave.w : arch2 + ring) + HEAD.hoodM.gap + HEAD.hoodM.h : 0;
-    return Math.max(g3.lintel ? HEAD.lintel : 0, arch2 + ring + key, base + crown2, corner, hood);
+    return Math.max(g3.lintel ? HEAD.lintel : 0, arch2 + ring + key2, base + crown2, corner, hood);
   }
   var tabletFoot = (g3, span) => g3.relieving ? HEAD.relieve.lift + relieveRise(span) + HEAD.relieve.depth - 0.04 : HEAD.tablet.gap;
   var relieveRise = (span) => Math.min(HEAD.relieve.rise, (span + 2 * HEAD.relieve.over) * 0.14);
@@ -15959,14 +16333,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         return;
       }
       const restrained = !!c2.recipe && c2.recipe.trimDensity !== "ornate";
-      const key = !restrained && r < 0.55, n = storeysThatFit(c2, s2, key ? 8 : 4, 5);
+      const key2 = !restrained && r < 0.55, n = storeysThatFit(c2, s2, key2 ? 8 : 4, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c2, k)) {
         if (o.upper.arch) {
           s2.strip(c2.f, w.x - 0.1, w.x + 0.1, 0.07, w.z1 + 0.02, w.z1 + 0.26, WHITE);
           continue;
         }
         s2.strip(c2.f, w.x - w.hw - (restrained ? 0.03 : 0.1), w.x + w.hw + (restrained ? 0.03 : 0.1), restrained ? 0.025 : 0.05, w.z1 + 0.02, w.z1 + (restrained ? 0.07 : 0.2), WHITE);
-        if (key) s2.strip(c2.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE);
+        if (key2) s2.strip(c2.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE);
       }
     } },
     { id: "stucco-hoods", styles: CANAL, p: { c19: 0.5, canal: 0.12 }, wide: true, group: "window-head", build: (c2, s2, r) => {
@@ -17048,6 +17422,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { key: "kruidvat", aspect: 960 / 252 }
   ];
   var GLYPH_FONT = { size: 0.9 * 26 / 32, baseline: 0.5 + 0.9 * (26 / 32) * 0.36 };
+  var SANS_PAGE = TYPE_BASE + TYPE_FACES.indexOf("condensed");
 
   // src/canalRecall/shopFixFlags.ts
   function flagDefaultOn2(global, name, env) {
@@ -18070,7 +18445,7 @@ vec3 facadeRecordColour(out vec2 m) {
     /** Share of the reflected sky covered by drifting cloud (0 = the clear measured sky). */
     clouds: 0.55
   };
-  var GLASS_ENV_COLOURS = { zenith: SKY.zenith, horizon: SKY.horizon, facades: "#69635c", street: "#8f887c", sun: "#fff4e2", cloud: "#e9edf0" };
+  var GLASS_ENV_COLOURS = { zenith: TIME?.sky.zenith ?? SKY.zenith, horizon: TIME?.sky.horizon ?? SKY.horizon, facades: TIME?.mirrored.facades ?? "#69635c", street: TIME?.mirrored.street ?? "#8f887c", sun: TIME?.glow.colour ?? "#fff4e2", cloud: TIME?.sky.haze ?? "#e9edf0" };
   var lin2 = (v) => {
     const s2 = v / 255;
     return s2 <= 0.04045 ? s2 / 12.92 : ((s2 + 0.055) / 1.055) ** 2.4;
@@ -18213,7 +18588,7 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   var GLASS_VIEW_ROLLER_LINEAR = linHex(GLASS_VIEW.roller);
   var GLASS_VIEW_NET_LINEAR = linHex(GLASS_VIEW.net);
   var SKY0 = GLASS_REFLECT.skyline + bandWidth(GLASS_REFLECT.roughness) + 0.01;
-  var GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
+  var GLASS_ROW = { streetM: SOFT_GLASS ? 18 : 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
   var GLASS_ROW_GLSL = (
     /* glsl */
     `
@@ -18232,7 +18607,7 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
 }
 #endif`
   );
-  function glassViewGlsl(coherent, homeRooms = HOME_ROOMS) {
+  function glassViewGlsl(coherent, homeRooms = HOME_ROOMS, time = TIME) {
     const P2 = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
     const hasDepth = coherent && (P2.coverParallax > 0 || P2.roomDepth > 0);
     const home = coherent && hasDepth && homeRooms;
@@ -18260,7 +18635,16 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
 ` : ""}  float s = fract(hash * 3.71), cs = mix(${f7(P2.coveredUpper)}, ${f7(P2.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
   float R = s >= cs && s < cs + ${f7(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f7(P2.reflMin)} + ${f7(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f7(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
+${time ? `  // Somebody in: by house first, then by window; a street room by its house (homeRooms.ts reads the same).
+#ifdef CITY_SLOT
+  // A hand-made model is one record for a whole row of houses: each pane is its own.
+  float cityLampOn = step(fract(${coherent ? "cityW" : "hash"} * 71.9), ${f7(time.home.houses * time.home.upper)});
+#else
+  float cityIn = step(fract(${coherent ? "house" : "hash"} * 57.3), ${f7(time.home.houses)});
+  float cityLampOn = cityIn * (ground > 0.5 ? step(fract(${coherent ? "house" : "hash"} * 91.1), ${f7(time.home.street)}) : step(fract(${coherent ? "cityW" : "hash"} * 71.9), ${f7(time.home.upper)}));
+#endif
+  vec3 cityCoverL = mix(vec3(${f7(time.ambient)}), ${v33(time.curtain)}, cityLampOn);
+` : ""}  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f7(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
@@ -18290,11 +18674,12 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     } else {
       rGain = 0.85 - 0.30 * df;
     }
-    roomC = roomC * rGain + rWarm * 0.14;
-  }` : ""}${home ? `
-#ifndef CITY_SLOT${homeRoomView(P2)}
+    roomC = roomC * rGain + rWarm * 0.14;${time ? `
+    roomC = mix(roomC * ${f7(time.ambient)}, ${v33(time.lamp)} * (0.35 + 0.65 * rGain) * (0.55 + 0.45 * fract(cityW * 83.7)) + rWarm * 0.5, cityLampOn);` : ""}
+  }${time ? ` else roomC = mix(roomC * ${f7(time.ambient)}, ${v33(time.lamp)} * 0.5, cityLampOn);` : ""}` : ""}${home ? `
+#ifndef CITY_SLOT${homeRoomView(P2, time)}
 #endif` : ""}
-  vec3 o = mix(roomC, env, R);
+${time ? "  R *= 1.0 - 0.6 * cityLampOn; // a lit room drowns what the glass mirrors\n" : ""}  vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f7(P2.coverMaxM)}` : ""}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f7(P2.fadePx[0])}, ${f7(P2.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
@@ -18309,7 +18694,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P2.netCover)});
+      o = mix(o, ${v33(linHex(P2.net))}${time ? " * cityCoverL" : ""} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P2.netCover)});
     } else if (isVenetian) {
       float hem = e < ${f7(P2.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
@@ -18320,18 +18705,18 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
       float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
+      o = mix(o * shadow, ${v33(linHex(P2.roller))}${time ? " * cityCoverL" : ""} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < ${f7(P2.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f7(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
+      o = mix(o * shadow, ${v33(linHex(P2.roller))}${time ? " * cityCoverL" : ""} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < ${f7(P2.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
       float pitch = ${f7(P2.foldPitch[0])} + ${f7(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
       float fold = 1.0 + (${f7(P2.foldDepth[0])} + ${f7(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f7(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      o = mix(o, ${v33(linHex(P2.curtain))}${time ? " * cityCoverL" : ""} * fold * (1.0 - ${f7(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ""}
   }
@@ -18577,11 +18962,24 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   var WINDOW_GRID_LAYER_FLAG = 64;
   var BRICK20_FROM = PERIOD_FROM.school;
   var HIGHLIGHT_SRGB = "vec3(1.0, 0.824, 0.122)";
+  var SKY_TINT = TIME ? `vec3(${[0.035, 0.05, 0.07].map((v) => (v * TIME.ambient).toFixed(4)).join(", ")})` : "vec3(0.035, 0.05, 0.07)";
   var GLASS_VIEW_SLOT_SHARE = (
     /* glsl */
     `
 cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : ${CLEAR_WINDOWS ? `vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glassTint}.0) < 0.5 ? 0.75 : ` : ""}0.0;`
   );
+  var PANES_FRAGMENT = SOFT_GLASS ? (
+    /* glsl */
+    `
+#ifdef CITY_PANES
+  if (vPane.z > 0.004) {
+    cityGlassPaneM = vPane.z * ${PANE_MAX_M}.0;
+    cityGlassId = fract(vPane.w * 0.973 + 0.013); cityGlassHouse = cityGlassId; cityGlassMuntin = 1.0;
+    cityQa = vec4(vPane.xy, vPane.x * 0.5 * cityGlassPaneM, cityPaneStep * 0.5 * cityGlassPaneM);
+    cityGlassPx = 2.0 / cityPaneStep;
+  }
+#endif`
+  ) : "";
   var glassViewEmissive = (coherent) => (
     /* glsl */
     `
@@ -18590,9 +18988,12 @@ vec3 cityLP = vFacPos, cityVP = -vViewPosition;
 vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
-if (cityGlassK > 0.0) {
+${coherent && SOFT_GLASS ? `#ifdef CITY_PANES
+float cityPaneStep = max(max(abs(dFdx(vPane.x)), abs(dFdy(vPane.x))), 1e-5);
+#endif
+` : ""}if (cityGlassK > 0.0) {
   float cityGlassId = 0.5, cityGround = 0.0;${coherent ? " float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;" : ""}
-  vec4 cityQa = vec4(0.0);
+  vec4 cityQa = vec4(0.0);${coherent ? PANES_FRAGMENT : ""}
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
@@ -18642,6 +19043,8 @@ float cityGrain(vec3 cell) {
 }`
   );
   var SWAP_SLOTS = 32;
+  var PANES_VERTEX_DECLS = SOFT_GLASS ? "\n#ifdef CITY_PANES\nattribute vec4 pane;\nvarying vec4 vPane;\n#endif" : "";
+  var PANES_VERTEX = SOFT_GLASS ? "\n#ifdef CITY_PANES\n  vPane = pane;\n#endif" : "";
   var SWAP_VERTEX_DECLS = (
     /* glsl */
     `
@@ -18687,7 +19090,7 @@ varying float vFoot;
 varying vec3 vFacPos;
 #elif defined(CITY_GLASS_VIEW)
 varying vec4 vSlotPos;
-#endif
+#endif${PANES_VERTEX_DECLS}
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -18757,7 +19160,7 @@ vFoot = foot;
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
   vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
-#endif
+#endif${PANES_VERTEX}
 ${SHOP_INTERIOR_VERTEX_BODY}`
   );
   var LINING_PUSH_M = 14;
@@ -18869,6 +19272,7 @@ vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
 float cityGlassIdx = 0.0;
+${SOFT_GLASS ? "#ifdef CITY_PANES\nvarying vec4 vPane;\n#endif" : ""}
 ${view}
 ${fragmentDecls(windowSdfGlsl(true))}`
   );
@@ -19032,6 +19436,25 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/houseLine/boxCells.ts
   var SHOP_GLASS_UV = { u0: 0.08, u1: 0.92, v0: 1 - 321 / GROUND_PX, v1: 1 - 86 / GROUND_PX };
 
+  // src/canalRecall/houseLine/rowFrontFlag.ts
+  var ROW_FRONT_DEFAULT = true;
+  function rowFrontEnabled(search, env) {
+    const q2 = search ? /[?&]rowFront=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? ROW_FRONT_DEFAULT : v === "1";
+  }
+
+  // src/canalRecall/houseLine/rowFront.ts
+  var flagNow;
+  function rowFrontOn() {
+    if (flagNow !== void 0) return flagNow;
+    const g3 = globalThis;
+    return flagNow = rowFrontEnabled(g3.location?.search ?? null, g3.process?.env?.ROW_FRONT ?? null);
+  }
+  var records = /* @__PURE__ */ new Map();
+  var key = (id) => String(id).replace(/^NL\.IMBAG\.Pand\./, "").slice(-16);
+  offerStatedHouses((id) => rowFrontOn() && records.has(key(id)));
+
   // src/canalRecall/retailBrandStyles.gen.ts
   var BRAND_STYLES_GEN = {
     "action": { "seenIn": 0, "mount": "band", "fascia": null, "fasciaMaterial": null, "letterStyle": "flat", "letters": "#ffffff", "logoMark": null, "blade": null, "window": "plate", "windowFrame": null, "notes": "Neither crop shows an Action front: crop 1 is blocked by a tram (a white-banded shop with blue base behind it, no name), crop 2 is a row of shuttered/poster-covered units with no Action sign; fields are placeholders.", "conf": 0.05, "panoramas": [{ "pano": "recording_2025-06-30_05-16-46_00382", "date": "2025-06-30" }, { "pano": "2025_09_26_07_01_39_00290", "date": "2025-09-26" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Action_Nederland_Logo_2020.svg", "fetched": "2026-11-16" } },
@@ -19124,7 +19547,7 @@ ${HIGHLIGHT_GLSL}`
   }
   var cache = /* @__PURE__ */ new Map();
   function cityBike(level, crate2 = false) {
-    const key = level + crate2, had = cache.get(key);
+    const key2 = level + crate2, had = cache.get(key2);
     if (had) return had;
     const s2 = new Parts(), near = level === "show" || level === "near", show = level === "show", { r: R, axle: A, bars } = CITY_BIKE;
     for (const x of [-A, A]) {
@@ -19171,7 +19594,7 @@ ${HIGHLIGHT_GLSL}`
       s2.sheet([x1, -y, z0], [x1, y, z0], [x1, y, z1], [x1, -y, z1], "crate");
       s2.sheet([x0, y, z0], [x0, -y, z0], [x0, -y, z1], [x0, y, z1], "crate");
     }
-    cache.set(key, s2.tris);
+    cache.set(key2, s2.tris);
     return s2.tris;
   }
 
@@ -19486,8 +19909,20 @@ ${HIGHLIGHT_GLSL}`
     "holland-and-barrett": c("#005040", "#d9e2c8", { kind: "drugstore", look: 0, wall: "#f3f1e6" }),
     benu: c("#103070", "#dfe6ee", { look: 1 }),
     "service-apotheek": c("#002050", "#dfeaee", { look: 1 }),
-    gamma: c("#003878", "#f2f2f0"),
-    praxis: c("#f4c818", "#3a3e42"),
+    gamma: c("#003878", "#f2f2f0", { kind: "diy" }),
+    praxis: c("#f4c818", "#3a3e42", { kind: "diy" }),
+    "praxis-city": c("#ffd500", "#363437", { kind: "diy" }),
+    karwei: { kind: "diy" },
+    bouwmaat: { kind: "diy" },
+    pontmeyer: { kind: "diy" },
+    starbucks: c("#1e3932", "#8a7258", { kind: "cafe", look: 0, wall: "#c9b394", fixture: "#5a3a26" }),
+    ijscuypje: c("#002060", "#dbe8f4", { kind: "iceCream", look: 1, wall: "#f4f7f8", fixture: "#f3f2ee" }),
+    mcdonalds: { kind: "burgerBar", look: 0 },
+    "burger-king": { kind: "burgerBar", look: 1 },
+    kfc: { kind: "burgerBar", look: 1 },
+    kpn: c("#00b140", "#ffffff", { kind: "telecom" }),
+    vodafone: c("#e01020", "#f2f4f4", { kind: "telecom" }),
+    odido: c("#45484c", "#3f6fc0", { kind: "telecom" }),
     mediamarkt: { kind: "electronics", look: 0, accent: "#d02020", accent2: "#3a3a40" },
     decathlon: { kind: "sports", look: 0 },
     // Filed under a trade whose goods they don't sell.
@@ -19509,32 +19944,53 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/roomKit/listedRooms.gen.ts
   var LISTED_ROOMS = {
     beautySalon: {
-      massage: "accupunctuur-massage-sheng amsterdamcityspa andr-broos-massagepraktijk andre-broos arigato asian-beauty-salon away-spa beijing-massage chada china-health-massage china-massage china-massage-city chinese-beauty chinese-massage city-street claudia-geduld club21 corpus-rub cowshed-spa discover-shiatsu doctor doctor-feelgood energy-revival-health firm-sport firm-sport-massage-gallery fit-well floatspa glow-well glowwell healthy healthy-massage-fang het-massagehuys himalaya house-of-rituals kim-ng-n-nails kim-ngan-nails koan-float lelie-massage les-visages linnaeusstraat linnaeusstraat-massage mahara mahara-holistic-lifestyle manman manman-beautycare massage massage-centrum massage-marin massage-salon massage-salon-oranje massage-ying massage-ying-ying massagehuys massagepraktij massagepraktijk-rust meng-si more nara-wellness nature-skins o-an-chi oasis-beauty oasis-beauty-club praktijk-rene praktijk-rene-wormhoudt rainbow raks-thai rebalance-massage rein-cityspa relax-lounge royal-thai royal-thai-massage sai-thong sala-thai sala-thai-wellness salomao-junior salomao-junior-massage samila-spa sara-thai-spa saranya-wellness-beauty scent-of-bali seloca-massage shanghai shiatsu shiatsu-natuurlijk silk-touch silkthai siya-lymfe slikthai solstice spa springlet studio-martine studio-martine-lunshof studio-vera studio-vera-visser sunny-days sunny-days-chineese-massage tara-massage thai-spa thai-spa-nirvana thai-thara thailand the-city-street-spa the-spa tibet-massage tibetan tibetan-massage-therapy tibetan-wellness-massages tilly-s-nailstudio tokai tokai-spiritual-life-care ton-pho-thai ton-pho-thai-massage vanessa-nail-co-spa veranda veranda-wellness-spa weleda-city weleda-city-spa westerstraat westerstraat-massage wirawellness yi-zhen yi-zhen-massagesalon yin-tui-na yindee yindee-wellness-massage zen-massage",
+      massage: "accupunctuur-massage-sheng amsterdamcityspa andr-broos-massagepraktijk andre-broos arigato asian-beauty-salon away-spa beijing-massage chada china-health-massage china-massage china-massage-city chinese-beauty chinese-massage city-street claudia-geduld club21 corpus-rub cowshed-spa discover-shiatsu doctor doctor-feelgood energy-revival-health firm-sport firm-sport-massage-gallery fit-well floatspa glow-well glowwell healthy healthy-massage-fang het-massagehuys himalaya house-of-rituals kim-ng-n-nails kim-ngan-nails koan-float lelie-massage les-visages linnaeusstraat linnaeusstraat-massage mahara mahara-holistic-lifestyle manman manman-beautycare massage massage-centrum massage-marin massage-salon massage-salon-oranje massage-ying massage-ying-ying massagehuys massagepraktij massagepraktijk-rust meng-si more nara-wellness nature-skins o-an-chi oasis-beauty oasis-beauty-club praktijk-rene praktijk-rene-wormhoudt rainbow raks-thai rebalance-massage rein-cityspa relax-lounge rituals royal-thai royal-thai-massage sai-thong sala-thai sala-thai-wellness salomao-junior salomao-junior-massage samila-spa sara-thai-spa saranya-wellness-beauty scent-of-bali seloca-massage shanghai shiatsu shiatsu-natuurlijk silk-touch siya-lymfe slikthai solstice spa springlet studio-martine studio-martine-lunshof studio-vera studio-vera-visser sunny-days sunny-days-chineese-massage tara-massage thai-spa thai-spa-nirvana thai-thara thailand the-city-street-spa the-spa tibet-massage tibetan tibetan-massage-therapy tibetan-wellness-massages tilly-s-nailstudio tokai tokai-spiritual-life-care ton-pho-thai ton-pho-thai-massage vanessa-nail-co-spa veranda veranda-wellness-spa weleda-city weleda-city-spa westerstraat westerstraat-massage wirawellness yi-zhen yi-zhen-massagesalon yin-tui-na yindee yindee-wellness-massage zen-massage",
       tanning: "clubtan sun-city sunday-s sundays sunfit sunfit-beauty sunfit-beauty-care the-sunflower tropics zonnestudio zonnestudio-spring"
     },
     boutique: {
+      menswear: "9-heren a-fish-named a-fish-named-free afura bb-jeans bijenkorf closed de-9-heren de-bijenkorf english-hatter ermenegildo ermenegildo-zegna fl-neur flaneur four frederick-matthew hackett hoenson hoenson-vrijetijdskleding hope joe-merino just-brands local-service margriet-nannings massimu-dutti n-lson nolabels oger ongers profuomo rob samsoe-samsoe shirt-shop society state-of-art stone-island suit-inc suitable the-english-hatter the-society-shop tip-bruin wam-suit zumo",
+      secondHand: "all-luck-in-world",
+      womenswear: "almohtajiba angel-basics armine azzurro-2 ba-sh beone bershka bijt bimba-y-lola brandmission brandy brandy-melville brick-lane caftan-jauharra-boutique carla carolina carolina-herrera catwalk-junkie cottoncake dante6 darling de-gouden-koets elisabetta elisabetta-franchi esprit g-star-raw jobo-style jutka-riska kant kenza kooka kookai la-peri lady-sting le-bump lena luba maje mango-magna-plaza manzaram max-mara meet-me-there modarabia modelux moise noor only oso-couture prada robin robin-uitgaansmode rum sandro sess-n sessun sisera-due sjerpetine soraya spetters-mode studio-chicas studio-s studio-soraya summum taffi-fashion tally-ho tekbir-giyim the-darling things-i-like things-i-like-things-i-love vera-mode wolf-ware your-brands-2 zilch zyclone",
+      housewares: "artwear-jordaan badjassenwinkel collect concrete-matter dutch-design gays-gadgets lot mulberry",
+      shoes: "australian c-jong-en-zn cafe-moda floris manfield moda sunika",
+      bags: "cellarrich demure-couture demure-couture-hat dsign forever-young gucci jerome jerome-dreyfuss komono louis-vuitton memento romolini",
+      jeweller: "hublot-boutique nana",
       yarnShop: "yarnhugs"
     },
     brownBar: {
       coffeeBar: "bica blend-coffee-and-wine caf-bica caf-koffiebar-osdorp cafe-bloemenmarkt koffie koffie-academie koffiebar"
     },
     coffeeBar: {
-      coffeeBar: "4850 30ml akhi-n-friends al-ponte at-parq back-to-black bakhuys bakkie-noord baskets bendito berry bertus biba bites black-gold bluey-s-coffee-kitchen blushing boes-beis brandmeesters brasserie-b-ton break broody-s bru bruno-s-and-tea bruno-s-coffee-and-tea buno buno-coffee buongiorno buongiorno-espressobar caf-bask-ts cafe-caribe cafe-ristretto caffe-il caffe-il-momento cakes canal-coffee-co cartel catcha ceo-bubble-tea chateau cheeky clapham clapham-speciality-coffee cleen-coffee-cakes cloud coffe-tales coffeblends coffee-and-cakes-singel coffee-and-kids coffee-bites coffee-break coffee-bru coffee-cakes coffee-company coffee-corner coffee-juices coffee-room coffee-star coffee-tales coffeecompany coffeeconcepts coffeemania coffeemania-artemis concerto concerto-koffie corner cotti-coffee crew-de-la-crema cups-chapters cups-chapters-cafe daily-grind dak-showroom de-boshalte de-hoek de-jonge-admiraal de-koffie-broeder de-koffie-salon de-koffiesalon de-markt de-wasserette district doppio-espresso dubble duivenhuis eskina-brasil eurosoft ferment-wine ferment-wine-coffee ferment-wine-coffee-bar filt first first-coffee five-ways five-ways-coffee footnote footnote-coffee fred-s-koffie fuku geitenboerderi geitenboerderij-ridammerhoeve gentle-place-coffee get-down get-down-to-it good-beans good-day-coffee goodnews gratitude gratitude-espresso greek-embassy guji guji-coffee happiness harmani harvey hoek hummingbird illy ipo-s-coffee-gallery ipo-s-gallery jardin jonge-admiraal juices kafenion karl-lagerfeld karl-lagerfeld-cafe kiem-lokaal koffie koffie-bar-prut koffie-broeder koffie-katoen koffie-salon koffie-zo koffiehuis koffiehuis-lamers koffiehuis-t koffiehuis-t-keldertje koffiesalon koffiespot latei li-s-house liever-hier lilo-s locals locals-coffee louffee lucy-s luma luuk-s luuk-s-coffee maracuy markt marvin max-eten melly-s melly-s-cookie-bar mina miro mlt-bakery mlt-bakery-coffee modestraat mokafe moods-coffee-corner moods-corner motion motion-coffee mundi naked-espresso nana nini-s nini-s-coffeebar nomos nook noon-coffee-culture noon-culture nu-koffie nu-koffie-delicatessen ooo-out-of-office ooo-out-of-office-coffee pancakehouse pancakehouse-upstairs panke pantopia patisserie-by-barbara podieum priesthood-coffee quartier quartier-putain ramon-s-coffee-kiosk ramon-s-kiosk recover reload reload-coffee rhumaa-cacao rhumaa-cacao-bar room sam-s-coffee sam-s-koffie scandinavian scandinavian-embassy school-of-life screaming shell skina social stadspaleis star starbucks-zuid stean-s-beans stones stones-cafe stroopist taal tazzina the-coffee-bridge the-coffee-district the-daily-grind the-greek-embassy the-school-of-life the-stroopist theetuin-t theetuin-t-einde toastable toki trakteren tula-cantina un-common vascobelo virus wandu westerperk westerperk-coffee-shop white-label-coffee ynk yusu zamalia zizou zizou-coffee zuivere-koffie",
+      coffeeBar: "4850 30ml akhi-n-friends al-ponte and-cakes at-parq back-to-black bakhuys bakkie-noord baskets bendito berry bertus biba bites black-gold bluey-s-coffee-kitchen blushing boes-beis brandmeesters brasserie-b-ton break broody-s bru bruno-s-and-tea bruno-s-coffee-and-tea buno buno-coffee buongiorno buongiorno-espressobar caf-bask-ts cafe-caribe cafe-ristretto caffe-il caffe-il-momento cakes canal-coffee-co cartel catcha ceo-bubble-tea chateau cheeky clapham clapham-speciality-coffee cleen-coffee-cakes cloud coffe-tales coffeblends coffee-and-cakes-singel coffee-and-kids coffee-bites coffee-break coffee-bru coffee-cakes coffee-company coffee-corner coffee-juices coffee-room coffee-star coffee-tales coffeecompany coffeeconcepts coffeemania coffeemania-artemis concerto concerto-koffie corner cotti-coffee crew-de-la-crema cups-chapters cups-chapters-cafe daily-grind dak-showroom de-boshalte de-hoek de-jonge-admiraal de-koffie-broeder de-koffie-salon de-koffiesalon de-markt de-wasserette district doppio-espresso dubble duivenhuis eskina-brasil eurosoft ferment-wine ferment-wine-coffee ferment-wine-coffee-bar filt first first-coffee five-ways five-ways-coffee footnote footnote-coffee fred-s-koffie fuku geitenboerderi geitenboerderij-ridammerhoeve gentle-place-coffee get-down get-down-to-it good-beans good-day-coffee goodnews gratitude gratitude-espresso greek-embassy guji guji-coffee happiness harmani harvey hoek hummingbird illy ipo-s-coffee-gallery ipo-s-gallery jardin jonge-admiraal juices kafenion karl-lagerfeld karl-lagerfeld-cafe kiem-lokaal koffie koffie-bar-prut koffie-broeder koffie-katoen koffie-salon koffie-zo koffiehuis koffiehuis-lamers koffiehuis-t koffiehuis-t-keldertje koffiesalon koffiespot latei li-s-house liever-hier lilo-s locals locals-coffee louffee lucy-s luma luuk-s luuk-s-coffee maracuy markt marvin max-eten melly-s melly-s-cookie-bar mina miro mlt-bakery mlt-bakery-coffee modestraat mokafe moods-coffee-corner moods-corner motion motion-coffee mundi naked-espresso nana nini-s nini-s-coffeebar noi nomos nook noon-coffee-culture noon-culture nu-koffie nu-koffie-delicatessen ooo-out-of-office ooo-out-of-office-coffee panke pantopia patisserie-by-barbara podieum priesthood-coffee quartier quartier-putain ramon-s-coffee-kiosk ramon-s-kiosk recover reload reload-coffee rhumaa-cacao rhumaa-cacao-bar room sam-s-coffee sam-s-koffie scandinavian scandinavian-embassy school-of-life screaming shell skina social stadspaleis star starbucks-zuid stean-s-beans stones stones-cafe stroopist taal tazzina the-coffee-bridge the-coffee-district the-daily-grind the-greek-embassy the-school-of-life the-stroopist theetuin-t theetuin-t-einde toastable toki trakteren tula-cantina un-common vascobelo virus wandu westerperk westerperk-coffee-shop white-label-coffee ynk yusu zamalia zizou zizou-coffee zuivere-koffie",
       roastery: "bocca-coffee-roasters bocca-roasters bunca coffeeroastery coffeeroastery-dacosta darras-coffee-roasters elevate-coffee-lab elevate-lab elk-roasters espressofabrie espressofabriek lot61-coffee-roasters lot61-roasters sango stooker stooker-roasting-company",
-      warung: "eethuis-warung eethuis-warung-switie"
+      warung: "eethuis-warung eethuis-warung-switie tokoman"
     },
     deli: {
-      coffeeBar: "and-cakes buongiorno buongiorno-espresso-bar coffee-and-cakes-singel de-huismeesters hagen-espresso-bar huismeesters ikinari ikinari-coffee kaffa khaybar kota ky-klub kyo-klub oslo rum-baba sweet-art",
       grocery: "bario-market",
+      coffeeBar: "buongiorno buongiorno-espresso-bar de-huismeesters hagen-espresso-bar huismeesters ikinari ikinari-coffee kaffa khaybar kota ky-klub kyo-klub oslo rum-baba sweet-art",
       drugstore: "holland soulsisters the-soulsisters",
+      teaShop: "peperbol",
       cheeseShop: "sjoerds-loekie"
     },
     eatery: {
-      warung: "50-limapuluh benteng chinese chinese-indonesian-restaurant de-indo-van-jan-eef eethuis-frimangron eethuis-sie eethuis-sie-joe indo-van-jan queen-d sital-sranang waroeng waroeng-soerabaja warung-celebes warung-padi warung-redjo warung-redjo-kim-jane warung-swietie"
+      bistro: "212 1900 a-deauville aaltje aan-poel abina ace adam adam-restaurant arc-by-lut arles auberge balthazar-s balthazar-s-keuken bar-bistro-bravour bar-brasserie bar-brasserie-central bar-brasserie-lempicka bar-buuf baret barista-weesp basement baut belhamel beulings bind bisous bistro bistro-amsterdam bistro-brasserie-bleu bistro-de-carr-kelder bistro-de-la-mer bistro-het-sluisje bistro-la-mer bistro-vincent bistrot-des-alpes bistrot-neuf blauwe blik bonjour bougainville bouillon-d-amsterdam brasserie brasserie-10 brasserie-ambassade brasserie-blazer brasserie-buitenveldert brasserie-de-houten-vier brasserie-flo brasserie-george brasserie-hoge brasserie-keyzer brasserie-margaux brasserie-nel brasserie-nenette brasserie-paardenburg brasserie-scene brasserie-sent brasserie-t brasserie-t-siertje brasserie-van-baerle bret bridges caf-caron caf-de-klepel caf-gar-on caf-modern caf-nieuw caf-parlotte cafe-brasserie-helden cafe-restaurant-meyer calamares cantine-caron cantine-de-caron caron carstens cascada chez-georges chez-moussa chez-nina ciel-bleu cinq-oriental cinq-oriental-bistro coulisse d-a-hummus d-a-hummus-bistro d-vijff d-vijff-vlieghen dame-aan-de-kade dame-aan-kade dauphine de-belhamel de-blauwe-hollander de-duvel de-eendracht de-hollandse-tulp de-juwelier de-kas de-luwte de-oesterbar de-palmboom de-pelikaan de-silveren-spiegel de-struisvogel de-witte-zwaan deauville dignita-hoftuin diner-t diner-t-weesperplein du-monde-bar du-monde-bar-kitchen duvel eendracht eenvistweevis elements-roc entrepot f-tevis fetevis fondue-fondue franzen frens frens-haringhandel garcon george george-w-p george-wpa good-companion graham-s graham-s-kitchen grand-caf-delamar grand-delamar hap-hmm haringspecialist harmsen heemelrijck hendrik het-karbeel het-pompstation hick-s hollandse-pot hollandse-tulp hotel hotel-de-goudfazant in-t-vierde-baarsje ja jaimie-van-heije jansz jaspers johannes john-dory jondani-downtown joost juhique juwelier kaagman kaagman-kortekaas karbeel kas keizers-zeebanket kerkzicht kersentuin klein-breda klein-kalfje klepel koepelcaf koepelcafe l-entrecote l-entrecote-et-les-dames la-cuisine-francaise la-ruelle la-vallade langosta langosta-vishandel lars lastage later-aan-t later-aan-t-water le-french le-french-caf le-french-cafe le-hollandais le-rendez-vous libertine-caf-des-pr-s libertine-des-pres lobby lokaal-van-de-stad lokaal-van-stad lolita lucius luden luwte maris-piper maris-piper-brasserie marlin-bar master-fisher merkelbach meyer modern moeders mont-blanc mr-crab-seafood-bistro mr-sam-asian mr-sam-asian-bistro new-dutch nieuw no-nonsense no-nonsense-restobar o-bistro oceaan ode-aan-amstel ode-aan-de-amstel oesterbar oeuf omri onze-zaak oocker oriole-garden-bistro palmboom pantry parlotte pastis pelikaan pesca petit-lou polly-goudvisch pompstation porto-marina quartier-latin restaurant-212 restaurant-bonjour restaurant-coulisse restaurant-elements-roc restaurant-entrepot restaurant-ja restaurant-lastage restaurant-rivi-ra restaurant-watergang rijks rijsel riviera royalvis royalvis-traiteur rue-sevres salut scheepskameel seafood-bar senses-by-lard senses-by-lard-bertelsen seven-seas silveren simply-fish slagerij-de-beurs smaaqt smelt somm-bistro-a-vin somm-bistro-vin sous-bar sous-bar-bistro spring stro-brasserie struisvogel t-lemmeke t-tuinfeest tannay taste the-amsterdam-basement the-glass-house the-good-companion the-lobby the-marlin-bar the-pantry the-seafood-bar tire-bouchon troef van-kaart van-kerkwijk veda veda-cafe-restaurant veneur venster-33 vermeer vessel visaandescheld visaandeschelde visque watergang wilde-zwijnen wils winekitchen-at-sea wings-food wings-food-drinks witte-zwaan zaza-s zoldering",
+      tapas: "100-montaditos alfonso amarylles arca bacalar braise calle-ocho camino camino-taqueria cantina cantina-caliente casa-peru chicano-s chicanos-tex chicanos-tex-mex cosmo-tacos de-portugees do-brasil dos eethuis-brasa fento floor-s floor-s-catering franggo-west granada hangar hannekes-boom ibericus jottum la-brutal la-margarita la-oliva la-oliva-pintxos-y-vinos las-tapas lazuur madre mama-maria maria-to-go marina-plaza masmais meo-s mesa-mesa mexibite mexican mexican-restaurant mr-haz-taco-bar mr-haz-tacobar mycorner oaxaca parallel paskamer pepito perry-s perry-s-eethuis pica-pica plato-loco popocatepetl portugalia portugalia-tasha portugees restaurante restaurante-dona riaz sagardi salmuera salsa-shop saskia-s saskia-s-huiskamer sjefietshe sol-el-luna tacoteca tapas-and-gril tapas-bar tapas-cafe-duende tapas-duende taqueria the-braise-brothers tres-amigos tropico-b-vof",
+      indian: "29-spices amsterdam-city-farm annapurna ashoka ashoka-kinker at-letting balraj bhatti-pasal bollywood bollywood-indian-restaurant chadni-chowk chandni-chowk-indian-food city-farm cuisine-of-india dutch-dabba dutch-dabba-walla guru himalayan himalayan-kitchen holi-indian holi-indian-restaurant indiaas-mother indian-akbar indian-cuisine indian-cuisine-to-go indian-kitchen indian-spices indian-spices-vibes indian-street indian-street-food-co jahagir-s jahagir-s-kitchen kathmandu kathmandu-kitchen lakhay madras-diaries-south-indian mayur memories-of-india momo-tibet mother-india mount-everest mountain-nepal naan namche namche-nepalese-indian raina-sr rangoli restaurant-shiva saeed-s-curry saeed-s-curry-house samrat seven-chakra shiva sita-indiaas swagat taj taj-indian-restaurant tandoor tandoori tandoori-express tandoori-king tandoori-mahal tangra tasty-indian tasty-indian-bites-amantra the-guru-of-india the-indian-kitchen the-madras-diaries tulp-indian tulp-indian-restaurant vanni",
+      warung: "50-limapuluh benteng chinese chinese-indonesian-restaurant de-indo-van-jan-eef eethuis-frimangron eethuis-sie eethuis-sie-joe indo-van-jan queen-d sital-sranang waroeng waroeng-soerabaja warung-celebes warung-padi warung-redjo warung-redjo-kim-jane warung-swietie",
+      asian: "66-chinese adam-siam asian-flavours asian-kitchen azura b-hn-m-king bab bahn-mi-king banh-mi-corner bar-mai-mai billy-s-thai billy-s-thai-restaurant boi-boi boi-boi-southwest boiboi caf-wu casa-di-leo chang-i chengdu china-si-chuan china-si-chuan-restaurant china-supreme china-town chinees chinees-restaurant-jumbo chok-dee-thai chong-kee chop-chop chopstix chow chutima-s-thai chutima-s-thai-food-house de-patchka dim-sum-district dim-sum-thing dragon-i dumpling-bros fook-sing fu-dumplings fu-dumplings-noodles full-moon full-moon-garden fulu-mandarijn golden-chopsticks gyoza hanoi-old hanoi-old-quarter-restaurant happy-thai happy-thai-take-away-kitchen hawaiian-pok-bowl hawaiian-poke hoi-tin hong-kong hong-kong-kitchen hongdae jeju-korean jeju-korean-kitchen-and-bar jinja-asian jinweide-hand joya kam-yin kediri kediri-indonesische-traiteur khan khong-kha kilo-s-kitchen kim-s-so kim-so-s-korean-food koh-kitchen-of-happiness kooning-van-siam korea krabi-thai kramer kratiam-thai lilly-s-thai lilly-s-thai-take-away little-buddha little-kyoto little-kyoto-noord little-thai little-thai-prince lotus-thai-food lucky-garden mai-caf mai-vietnamees-restaurant mama-wok mchi mei-wah mi-gudu mi-lobie miduo-chinese miduo-chinese-cuisine mister-chen mister-chen-cha-house mr-chikin-amsterdam-west mr-chikin-west my-etles-uyghur-restaurant nam-kee new-china-city new-season nk-thai nk-thai-noodles nom-nom nom-nom-vietnamese-eetwinkel nomi noord-oost noord-oost-chinees-eethuis northeast northeast-kitchen o-cha o-mai olakino-pok-bowl olakino-poke orient-kitchen oriental-city oriental-restaurant-gouden-kom parida-thai patchka pho-91 phutakun pok-sisters poke-lab poke-perfect poke-sisters r-haan-thai r-haan-thai-thai rakang-tha-restaurant rakang-thai restaurant-chang-i restaurant-korea royal-fook royal-fook-long sawaddee-ka sen-viet seoul-food shanghai shanghai-noodle shanghai-soup shanghai-soup-dumplings si-chuan sichuan sichuan-chengdu-paradise sichuan-territory sojubar sukhothai sukhothai-thanee suvarnadhum sweet-asia take-wok tarim-uyghur thai-coon thai-kitchen thai-thai thai-thai-poppetje thai-xpress thais-pasoek thaise-afhaal-dong-son the-bab the-golden-elephant the-pok-lab tjon-express tokoh-asian-deli tom-yum-kung umami-by-han veganees vi-n wang-s-flavour warie-s-thai warie-s-thai-food wau wing-kee wok-rembrandt wok-thai wok-together wu xi-an xi-an-delicious-foods-express yasami yellow-river yuan-s-hot-pot",
+      cafe: "a-d-plas alchemist alchemist-garden alles-voor-de-lunch alles-voor-lunch amsterdam-pancake-company ankara-market at-seven bagels-beans bakers bakers-roasters bar bar-bouwmeester belly-pepper bems-restaurant benji-s bonboon boulesbitesbar-amsterdam-noord breakfast-room brunchdale brunchie buffet-van-odette bussia cafe-wiesje caffe-combo-b cancanteen charlie-s charlie-s-kitchen cora cotidiano-brunch-club dam-tasty davie-s de-deli de-joffers de-nieuwe-rai de-osdorper de-pancake-s de-pindakaaswinkel de-waaghals deli deli-dingen delta dignita-westerpark dutch-pancake dutch-pancake-masters eggs eggs-benaddicted flo-s-deli florentin-st flow foodware fratellini froda-s froda-s-sourdough-focaccia gallery-3 golden-temple gorgo gorgo-lunchroom grand-caf-frankendael groene-paleis haarlemsch-koffiehuis have-a-roll health-corner healthy-spot hearth het-groene-paleis ijver j-j-ooijevaar joe-juice joffers juliette kessens knabbel-en-babbel knock-knock knock-knock-bakery koffie-ende koffie-ende-koecke koffiehuis kok-op-stelten la-salonard lavinia-good lavinia-good-food libertine libertine-petit-cafe little-paradise-sandwich-shop lloyd-hotel locals locals-coffee locatie-nrd lunchcaf-waterloo lunchcafe lunchroom lunchroom-grannies lunchroom-lastig madam-pancake meatless meatless-district meets mems-brunch mkz moak morris-bella nieuwe-rai olive-cookie omelegg osdorper padron pancake pancake-corner pancake-s pancakes park-kiosk-bea paviljoen-van-beuningen pequ pindakaaswinke q-global q-global-kitchen rainbowls renzo-s renzo-s-delicatessen robin-food-kollektief ros-l sab-s-deli samuel-s sardi simz-exotic simz-exotic-food soil-vegan soil-vegan-cafe sophie-eats soup-en-zo spirit sterk-in-eten sterren-van-de-hemel sterren-van-hemel stroom studio-2 t-singeltje testtafel the-healthy-spot the-meets the-sandwich-bar the-villy-rhapsody thulls toos-roos van-dam vascobelo-v vegan-temple vegan-temple-bar vennington verbroederij-b villy-rhapsody waaghals weesper wiesje wild-the-moon wink-eten wink-eten-drinken",
+      japanese: "a-fusion am-sushi ama-sushi ama-sushi-ramen ayumi azuma bar-hana bar-hana-ichiba de-japanner-west en-japanese en-japanese-kitchen-sake-bar fine-sushi geisha genki-sushi genki-sushi-bowl hakata hakata-senpachi hayai-sushi hayai-sushi-amsterdam-zuid hikage hosakowa-shusi i-love-sushi ichiraku-ramen ichisin-ramen-hokkaido in-bread izakaya japans-umeno k-sushi kitchen kitchen-impossible kokohili ku-kitchen-bar kumo-ramen lekker-sushi maru-japanese-kitchen-and-bar maru-japanse mizu momo mr-sushi musashi-sushi-grill new-miso origami otemba otemba-ramen ramen sapporo-ramen sapporo-ramen-sora shouryuu shouryuu-izakaya sukina-sushi sumo sumo-sushi sushi-and-sake sushi-ikigai sushi-kings sushi-misaki sushi-only-amsterdam-west sushi-su sushi-supply sushi-top sushi-world sushiclub-b-v sushipoint sushito takumi-ramen taste-of-culture terrazen terrazen-centre tokyo-ramen tokyo-ramen-takeichi tomo-sushi umei-sushi undercover vegan-sushi vegan-sushi-bar wagyu-kanata wagyu-yakiniku wagyu-yakiniku-kanata wok-sushi yakitori-la-kushi yuzu-dining yuzu-dining-bar zushi",
+      pizzeria: "a-sentimento-pizza a-volo al-bacaro al-dente-pasta al-dente-pasta-lab alberto alberto-pozzetto-private antonio-s antonio-s-restaurante argentalia ava-thomas bar-barolo bar-dancing bar-dancing-multipla bar-ristorante-gallizia barpiazza beatzza bella-regina bella-storia bella-storia-bos-en-lommer bella-storia-trattoria bello-gio-s benissimo bravi-ragazzi buon-gusto cafe-piazza calisto casa-di-italiana casa-di-sergio casa-italiana casa-nostra cecconi-s chateau ciro-1939 ciro-passami-l cucina cucina-casalinga cucina-tipica-italiana dal-pagliaccio dante dapper-tutto de-italiaan de-kaskantine de-pizzabakkers de-pizzabakkers-to-go de-pizzakamer demetra destra-del-ponte dolcica dp-pizzaria duchess eatalia-gastronomia eddy-spaghetti eetcafe-koevoet eetwinkel eetwinkel-buurman-buurman fabian fantasia fantasia-trattoria ferilli-s-specialit-uptown ferrili-s fiaschetteria fiaschetteria-pistoia fiko fireaway-pizza firma firma-pekelhaaring florence focacceria forno frizzanteria gallizia gianna gianna-homemade-pasta gusto-world-of-pizza harry-s-all harry-s-all-day-italian hotel-larende il-boccalino il-bocconcino il-bocconcino-da-rimini il-cavallino il-delfino-blu il-pacioccone il-panorama il-primo il-re-di-puglia incanto italiaan italian italian-district kaskantine klaproos koevoet l-antica l-antica-pizzeria-da-michele l-arena la-casa-di-angelo la-casa-di-madonna la-casa-di-michael la-due-sicilie la-favola la-fiorita la-lotteria la-madonnina la-nostra-gigi la-piazza la-piccola la-piccola-baracca la-piccola-trattoria la-polpetta la-zoccola la-zoccola-del-pacioccone la-zoccola-singel las-estrellas las-marias lazagne le-4-stagioni leonardo-s leonardo-s-ravioli-bar linguini linguini-trattoria linguini-west lo-stivale-d lo-stivale-d-oro lola-italian lola-italian-deli loulou loulou-pizzabar luigi-pizzeri luna-rossa mama-impasto mangia-pasta mangia-pizza mangia-pizza-centrum mangimangi mappa marco-polo mario-s-pasta momenti nico-s-trattoria noemi norma number-1 number-one osteria-bella osteria-bella-ciao papa-john-s parmigiano pasta-e-basta pasta-factory pasta-panini pasta-pasta pastabar pastificio paulien paulien-culinair pazzi pazzo pepenero pepenero-cucina-pizza peperoncino piazza piazzeta piazzeta-romana piccola-storia piccolino piccolo-mondo pinsas-restaurant pisa pizza-beppe pizza-dam pizza-express pizza-pasta pizza-pasta-steaks pizza-project-bar pizza-stazione pizza-taxi pizza-vagabond pizzabakkers pizzakamer pizzalina pizzeria pizzeria-b-v pizzeria-da-michele pizzeria-fantasia pizzeria-san pizzeria-san-marco pizzeria-san-remo pizzeria-steakhouse-ijburg pizzeria-steakhouse-plaza pomodoro pompa-pasta-bar ponte-arcari ponte-magro ponte-vecchio qv-winebar qv-winebar-osteria rafi ravioli-s renato-s renato-s-osteria renato-s-pizzeria restaurant-florence restaurant-il-cavallino restaurant-klaproos restaurant-lucca ristorante ristorante-casa-italiana ristorante-isola-bella ristorante-italiano-gustatio ristorante-orvieto ristorante-papa-carlo ristorante-pepe ristorante-pizzeria ristorante-pizzeria-monte ristorante-sardegna ristorante-settebello rossi-sandwiches rossini rosti rufus rufus-restaurant san-george san-tommaso santa-vergine santi-santini sapore sapore-italiano sophia-s sophia-s-italian sotto-pizza spaghetteria spaghetteria-caff spaghetteria-caff-jan-pieter spaghetteria-pasta-bar spazio steakhouse-pizzeria-baarsjes steakhouse-pizzeria-bos steakhouse-pizzeria-osdorp strangelove the-duchess the-pizza-vagabond toni-loco trattoria-breda trattoria-da-tonino trattoria-l trattoria-l-angoletto trattoria-la-bocca trattoria-that trattoria-that-s-amore uliveto venezia-del-nord ventuno-sky ventuno-sky-lounge verona vincenzo vincenzo-capuano wilde-westen zenzero zenzero-pizzeria zero-zero",
+      mezze: "abyssinia alexandros amra anatoliaa athene baba barada barakah batoni batoni-khinkali ber-nali bere-nali beyrouth biladi bramble brio caf-soleil cedars chhiwat-bladi citria citria-restaurant couscous-bar couscous-club cyrus-de-grote cyrus-grote dabka de-aardige-pers de-buurman de-kruidenier de-vrouwenbazaar demirel dionysos dionysos-taverna eethuis-maraba eetkunst eetkunst-asmara effendy-lahmacun-cafe esh-pitabar esra ethiopisch ethiopisch-restaurant-addis family-home fenan-klein fenan-klein-afrika gibraltar gitane glatt-kosjer greek greek-embassy green-moon grekas-greek grekas-greek-deli grieks-plato gyros-lab harmani hawawshi hello-couscous hfk-halal-food hfk-halal-food-kitchen hummus-habibis i-kriti ikaria-park il-forno kaia kenneh kilimanjaro kruidenier lalibela lavash le-falafel lebanese lemoene lepita makan manoto marhaba mata-hari maydanoz maz-mez mehtap mesiba middl-eat middle-east mima mitsos mosob-asmara mozo mr-blou-i-love-you mykonos nara-nara noara-s noara-s-resturant-and-lounge obalade-suya oeverzicht og-r ogiri olijfje olivity oma ons-dorpje oresti-s oresti-s-taverna orontes-west oud-zuid palmyra paloma-blanca parsa-persian pita-palace pita-queen pota potae queen-of-sheba rainarai restaurant-mesiba reyhoon romio-s romio-s-taverna room-66 roum roum-cafe rue-d-alger rue-la-bastille sababa sallora selam-afrika semai semhar shakshuk sham sham-maza singel sitari soleil soussi sumakh-roses t-stuivertje t-stuivertje-marocaine tasty-eten teheran the-family-home-restaurant the-greek-embassy the-gyros-lab the-lebanese-sajeria toet turquoise turquoise-meating twins-olives tyros-libanese-foodcar vrouwenbazaar yalla-yalla yemen za zest zorba-de-griek",
+      brownBar: "adm-noord ali-ns-cafe alins avonden barlotta black-dog caf-cook caf-luxembourg caf-maxwell cafe-de-prins cook de-nieuwe-khl de-pael-brewery de-tros de-zingende-zwaan eetcaf-adm-noord eetcaf-blauwbrug eetcaf-de-goos eetcaf-lotgenoten eetcaf-t-gasthuys eetcaf-tetouan eetcafe-de-avonden eetcafe-van-beeren gloria-s goos gs-pijp kikkie la-place live-amsterdam-restaurant live-and-bar london-bridge lotgenoten luxembourg maxwell myrabelle nieuwe-khl old-church oliver-s pelusa pllek prins sonneveld sonneveld-eetcafe stoop-stoop stoop-stoop-eetcaf t-gasthuys the-black-dog the-crown-prince the-old-church tros van-beeren vita-lente zingende-zwaan",
+      grill: "agabi-santa agabi-santa-maria allstars american-bar american-bar-bq angus-american-steakhouse angus-steak angus-steak-house bazooka-steak bazooka-steak-burgers beymen-bbq beymen-steakhouserestaurant big-apple black buffalo buffalo-steakhouse caf-carb-n caf-de-klos cannibale-royale-du-nord cannibale-royale-lange-niezel carbon casa-del-toro cheese-steak-factory chicken-bar chris-kip cua-steakhouse day-s-foodbar de-maria de-markies de-nachtwacht de-royal-chop-house doedels-place downtown eetcaf-de-hut eetcaf-menora eetcaf-t-pakhuis el-elasador el-torado el-torado-grill flame flame-steakhouse formosa formosa-argentina gaja-korean gaja-korean-bbq-bar gauchos grasshopper greazy grill-steak-house-mama hard-rock hard-rock-cafe hazenstraat het-wapen-van-diemen hut iris jay-s-bbq juana-la-dama klos la-casa-argentina la-gouch la-reinita la-reinita-empanadas la-stego la-vaca la-vaca-argentijns-grill la-vida la-vida-argentinian-steakhouse loetje los-argentinos los-santos maria markies mas-y-mas maximus-nl-b-v maximus-steak maximus-steak-house menora mr-meat mr-porter mr-watson nachtwacht nader-vof new-york-steakhouse pendergast pera-grillroom pera-restaurant-grillroom piet-de-leeuw piet-leeuw red roos roos-steakhouse royal-chop saint-morris san-thomas seafood-grill siga-la-vaca silver-grill sizzler-grill sizzler-grill-more st-george stacks-diner star-bbq steakhouse-tango t-pakhuis the-big-apple the-chicken-bar the-grasshopper the-uptown-meat-club uptown-meat wapen-van-diemen zanzi-grillroom",
+      wineBar: "badcuyp bar-cocovin bar-pif bar-vergist brut-mer caf-cenc cafe-maurits cenc counter de-wijnkaart f-line feline gertrude kamer lillie maurits proeflokaal proeflokaal-kef rayleigh rayleigh-ramsay sinck vin-fou weinlokal weinlokal-stern wijnbar-clos winebar-shiraz",
+      burgerBar: "bill-s-burger-joint boeuf bon-burger-bar-noord burger-bistro burger-fabriek burger-fries-56 burger-zaken butcher butcher-social caf-geelvink eetcaf-juffrouw-tok-tok ellis-gourmet ellis-gourmet-burger eva-chicken geelvink getto happy-bull holy-fried juffrouw-tok ladybird-fried ladybird-fried-chicken le-smash lombardo-s oh-my-bun ter-marsch-co the-butcher the-butcher-social-club the-happy-bull tlc vegan-burger-brothers",
+      cocktailBar: "de-plantage grand-caf-lido grand-lido graphite-by-peter graphite-by-peter-gast i-dock i-dock-restaurant martin-s-social-club plantage sins-of-sal skatecafe studio studio-westpoort"
     },
     electronics: {
-      phone: "aria-mobile b-kes-phonefix bekes-phonefix casa-repair easytell gsm-020 gsm-king hodo-mobile king-mobile phone-master phone-repair rns-telecom",
-      telecom: "odido vodafone-ziggo vodafoneziggo"
+      phone: "aria-mobile b-kes-phonefix bekes-phonefix casa-repair easytell gsm-020 gsm-king hodo-mobile king-mobile phone-repair rns-telecom",
+      telecom: "vodafone-ziggo vodafoneziggo"
     },
     famServices: {
       warung: "moksi roti-roti toko-bersama"
@@ -19547,7 +20003,8 @@ ${HIGHLIGHT_GLSL}`
       cheeseShop: "willicroft willicroft-vegan-kaaswinkel"
     },
     musicStore: {
-      pianos: "bart-boogaard bart-boogaard-piano-services"
+      pianos: "bart-boogaard bart-boogaard-piano-services",
+      violins: "simone simone-waterman-strijkstokken"
     },
     nuts: {
       candy: "alsham-delights candy-corner candy-lab candy-pirates captain-candy het-oud-hollandsch junior-s kingdom-of-candy kingdom-of-sweets l-amor leonidas life-is-so life-is-so-sweet magic-mushroom oud-hollandsch papabubble-ii snoop sugar-shack sum-sum sweet-tree sweets-city the-candy-corner the-candy-lab the-junior-s",
@@ -19556,29 +20013,47 @@ ${HIGHLIGHT_GLSL}`
       iceCream: "delicious dolce-gelato ice-4-you"
     },
     recordShop: {
-      guitars: "axe-palace casa-guitarra de-plug dijkman fern-s-guitars la-guitarra la-guitarra-buena lidah-drums midi plug sacksioni sacksioni-guitarshop sound-plaza string terpstra terpstra-muziek-drumland the-string",
-      instruments: "bas-maas bas-maas-vioolbouw bol-sanders broekmans-van-poppel hampe het-strijkkwartet r-sonance resonance saxomania strijkkwartet",
-      pianos: "bockting-piano clavis van-kerkwijk van-kerkwijk-piano-s"
+      guitars: "axe-palace casa-guitarra de-plug dijkman fern-s-guitars la-guitarra la-guitarra-buena plug sacksioni sacksioni-guitarshop sound-plaza string the-string",
+      violins: "bas-maas bas-maas-vioolbouw het-strijkkwartet r-sonance resonance strijkkwartet",
+      pianos: "bockting-piano bol-sanders clavis van-kerkwijk van-kerkwijk-piano-s",
+      books: "broekmans-van-poppel",
+      instruments: "hampe",
+      drums: "lidah-drums terpstra terpstra-muziek-drumland",
+      synths: "midi-amsterdam",
+      brass: "saxomania"
     },
     souvenir: {
       candy: "kruithof-souvenirs"
     },
     stationery: {
       yarnShop: "afstap breihoek de-afstap de-breihoek stephen stephen-penelope",
-      boutique: "antonia-z everyday-hero gekaapt maison-rika margareth-m popcult stradivarius",
       souvenir: "christmas christmas-palace",
-      jeweller: "dsign het-stenen-tijdperk stenen",
       housewares: "e-kramer",
+      jeweller: "het-stenen-tijdperk stenen",
       toys: "louis louis-wittenburg witbaard witbaard-feestartikelen",
       discount: "miniso sea-shepherd",
+      boutique: "popcult",
       variety: "poppo",
-      artSupplies: "rip-van-winkel rip-van-winkel-s ru van-beek-art van-beek-art-supplies van-der-linde vlieger"
+      artSupplies: "posthumus rip-van-winkel rip-van-winkel-s ru van-beek-art van-beek-art-supplies van-der-linde vlieger"
     },
     takeaway: {
-      warung: "t-saotohuisje warung-baru warung-swietie warung-swietie-lelydorp"
+      doner: "3hoek baraka dr-falafel greco-taste-of-greece halal-food hira laffa-middle laffa-middle-eastern-street lebanese lecher-a lecheria lila love-bites maoz maoz-falafel meat-greek mima-fresh mima-fresh-mediterranean mr-blou-i-love mr-blou-i-love-you rodja-hummus rodja-hummus-more sababa sinbad the-lebanese-sajeria tigris-en-eufraat traiterie-ela",
+      asian: "a-bao-time asiadam c-c-asian-market de-piraat eazie poke-perfect thai-king thai-take-away thai-take-away-nang-kwak wok-inn wok-to-go wok-to-walk wokman yasai-wok yu-family-kitchen yummy",
+      pizzeria: "amore-mio canaletto domino-s fratelli-d fratelli-d-italia huizinglaan io-mammeta-e-tu italian-fast johnny-s-pizza johnny-s-pizza-expresse la-place la-place-express-arrivals mario-s-pasta mario-s-pasta-osdorp new-york-pizza papa-john-s pasta-burger pastorale pastorale-takeaway pizza pizza-burger pizza-burger-shack pizza-cafe pizza-dam pizza-dam-noord pizza-dam-osdorp pizzalijn pizzalijn-salvatore pizzeria pizzeria-calata pizzeria-michelangelo pizzeria-steakhouse pizzeria-steakhouse-oost presidente the-italian-fast-food vicino vicino-italiaanse-delicatessen",
+      cafe: "an-s-buns bagelboy bagles bagles-sandwich-village beruchte beruchte-broodjes broodje broodje-amstelveen broodje-art broodje-bert broodje-daan broodje-fusion broodje-mokum broodje-popov broodjeszaak broodjeszaak-etenstijd can-s-buns chef-yamen comestibles comestibles-kinders dammie dammie-sandwiches-coffee daniel-s-lunchroom de-osdorper eethoek-10-west eetsalon-van-dobben flo-s flo-s-appetizing food-square fort-negen fort-negen-sandwichbar grand-sandwich grand-sandwich-house heart-garden ijs ijs-bakkerij jennifer kims-burgers-en-broodjes kooy-s-delicatessen leauf lebkov local-deli ludwig-s-deli lunch-hoek lunchroom lunchroom-italy lunchroom-leut meat-balls meat-the-balls mediterranean mediterranean-sandwich-bar monty-s oak-berry oakberry-acai osdorper pek-sandwiches peperwortel pokemasters ranchi royal-bagels royal-bagels-muffins sabbu sandwich-bar smoked-crispy smoked-crispy-bacon-sandwich soup-en-zo the-pokemasters the-prtn-bar the-sandwich-bar tjin-s toastable today-is today-is-greenday v-d-berg-s vd-berg-s-broodjesbar wanica-exotics zero-zero",
+      indian: "asian-dinner asian-dinner-express deep-indian flavours saravanaa saravanaa-bhavan tahoor tahoor-fastfood",
+      burgerBar: "automatiek-het-spui baia-burger billy-buns bobos-chicken bon-burger burger-bar burger-fabriek burger-fabriek-express burger-house burger-maffia burger-n-shake burger-room burgers burgers-n-sweets burgerzaken butcher cheesies-diner chitir-chicken cip-hot cip-hot-chicken de-goede-burger downtown downtown-burger ernos famous-burger fasty-burgers fresh-burger-7 gangnam gangnam-chicken gourmet-burger gunay-burger halal-burgers-chicken holendrecht jungle-burger ma-baker maijard maijard-smashburgers mr-burger naskip nice-burger nude-burger nude-burger-club oh-my-bun-l only-chicken only-chicken-fans roastary sportcaf-de-meerkamp sportcafe stars-burgers tasty-burger tastyz ter-marsch-co the-burger-lab the-burger-maffia the-burger-mafia the-burger-room the-butcher-smashed-burger the-roastary the-wings-paradise vegan-junk vegan-junk-food-bar wingman wings-paradise",
+      bakery: "bakkerij-hicret hicret",
+      bistro: "bistro-bos brasserie brasserie-zuiderbad",
+      warung: "chicken chicken-rotisserie-restaurant de-tokoman t-saotohuisje tokoman warung-baru warung-swietie warung-swietie-lelydorp",
+      tapas: "coba flour-shop jerk-bay mari-peruvian mari-peruvian-delights-more salsa-shop se-or-mostachio senor taco-bell taco-mundo",
+      iceCream: "crepes-wafles del-gelato dunkin ijsje-aan-amstel ijsje-aan-de-amstel sweetella top-churros",
+      fishmonger: "evert-s-vishuisje haringhandel haringhandel-jonk haringkar haringkar-de-gigant omaira-eiland omaira-eiland-familie simon-en-simon simon-en-simon-vishuisje vis-lambertus",
+      japanese: "goldfish-sushi goldfish-sushi-poke japanese japanese-kitchen-express jj-sushi-more rollingsweets shabu-to-go sushi-one sushi-to-go sushito toki-sushi-and-more",
+      grill: "grillroom grillroom-donny grillroom-fame lil-grill shake-n-steak silver-grill spare-rib spare-rib-express steakhouse steakhouse-gely wolf-s-urban-grill-bar"
     },
     toko: {
-      warung: "aarti2 afhaalcentrum afhaalcentrum-terang-boelan albina amoi aneka-rasa aries-noodles ayo-makan bali-brunch-82 bayu-jordaan blauw blue-pepper bojo bromo-indah cafe-amoi cafe-kadijk chicken chicken-rotisserie-restaurant d-sa desa eethuis-parie exotique fook-long hap-li iboenda india-roti india-roti-room indonesia indonesia-indah indonesisch indonesisch-restaurant-betawi indrapura itu-indonesian-snacks jun kaf-kontrast kafe-kontrast kamasutra kartika koeah lalla-rookh long-pura made-s-warung makachi mama-makan manu-asian mari-rasa my-surinaamse-broodjes new-china-town new-draver old-soul omahe papa-aswa paranam proper proper-indofood puri-mas-indonesisch puspita ram-s-roti ricardo-s ron-gastrobar ron-gastrobar-indonesia roopram-roti roti rotishop-gieta sama-sebo sampurna sarinah-java sarinah-java-kitchen selera-anda senayan seth-takeout shanta-s-roti simran-s simran-s-afhaalhuis smeltkroes-2-0 smeltkroes-20 soenda-kelapa soenes-roti soenes-roti-bar-grill spang-makandra srikandi stick-up surikitchen surinaams surinaams-buffet tashi-deleg tastoeamsterda tastoeamsterdam the-old-soul tjon-express toko-bali toko-bayu toko-bersama toko-jai-mata toko-radja toko-restu toko-sinar-mas toko-sumatra toko-sumatra-deli tujuh-maret wan-pipel waroeng-adji warung-celebes warung-kamal warung-kamal-afhaalcentrum warung-marlon warung-mini warung-mini-van-wou warung-spang warungrahayu wenbo willie-wong yemaya-s-vegan yemaya-s-vegan-corner yogya yu-fung"
+      warung: "aarti2 afhaalcentrum afhaalcentrum-terang-boelan albina amoi aneka-rasa aries-noodles ayo-makan bali-brunch-82 bayu-jordaan blauw blue-pepper bojo bromo-indah cafe-amoi cafe-kadijk d-sa desa eethuis-parie exotique fook-long hap-li iboenda india-roti india-roti-room indonesia indonesia-indah indonesisch indonesisch-restaurant-betawi indrapura itu-indonesian-snacks jun kaf-kontrast kafe-kontrast kamasutra kartika koeah lalla-rookh long-pura made-s-warung makachi mama-makan manu-asian mari-rasa my-surinaamse-broodjes new-china-town new-draver old-soul omahe papa-aswa paranam proper proper-indofood puri-mas-indonesisch puspita ram-s-roti ricardo-s ron-gastrobar ron-gastrobar-indonesia roopram-roti roti rotishop-gieta sama-sebo sampurna sarinah-java sarinah-java-kitchen selera-anda senayan seth-takeout shanta-s-roti simran-s simran-s-afhaalhuis smeltkroes-2-0 smeltkroes-20 soenda-kelapa soenes-roti soenes-roti-bar-grill spang-makandra srikandi stick-up surikitchen surinaams surinaams-buffet tashi-deleg tastoeamsterda tastoeamsterdam the-old-soul tjon-express toko-bali toko-bayu toko-bersama toko-jai-mata toko-radja toko-restu toko-sinar-mas toko-sumatra toko-sumatra-deli tujuh-maret wan-pipel waroeng-adji warung-celebes warung-kamal warung-kamal-afhaalcentrum warung-marlon warung-mini warung-mini-van-wou warung-spang warungrahayu wenbo willie-wong yemaya-s-vegan yemaya-s-vegan-corner yogya yu-fung"
     }
   };
 
@@ -21350,8 +21825,8 @@ ${HIGHLIGHT_GLSL}`
   function mergeKitParts(parts) {
     const byId = /* @__PURE__ */ new Map();
     for (const part of parts) {
-      const held = byId.get(part.id);
-      if (held) held.tris.push(...part.tris);
+      const held2 = byId.get(part.id);
+      if (held2) held2.tris.push(...part.tris);
       else byId.set(part.id, { ...part, tris: [...part.tris] });
     }
     return [...byId.values()];

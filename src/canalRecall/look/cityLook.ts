@@ -66,8 +66,9 @@ import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
-import { CLEAR_WINDOWS } from './clearWindows.js';
+import { CLEAR_WINDOWS, PANE_MAX_M, SOFT_GLASS } from './clearWindows.js';
 import { HOME_ROOMS, HOME_ROOM_SET } from './homeRooms.js';
+import { TIME } from './timeOfDay.js';
 import { homeArtUniforms, type HomeArtUniforms } from './homeArt.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
@@ -511,6 +512,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
     if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
+    // A model's own panes (landmarks/modelPanes.ts, `?softGlass=0` off): glass without the `pane` attribute reads width 0.
+    if (SOFT_GLASS && v.kind === 'slot' && glassCoherentOn(v)) d.CITY_PANES = '';
     if (v.kind === 'slot' && slotRankOn()) d.CITY_SLOT_RANK = '';
     return { ...d, ...highlightDefines() };
   }
@@ -536,7 +539,7 @@ export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
-const SKY_TINT = 'vec3(0.035, 0.05, 0.07)';
+const SKY_TINT = TIME ? `vec3(${[0.035, 0.05, 0.07].map(v => (v * TIME!.ambient).toFixed(4)).join(', ')})` : 'vec3(0.035, 0.05, 0.07)';
 /**
  * CITY_GLASS_REFLECT (look/glassReflect.ts): in place of the constant sky tint, the analytic sky reflected with a
  * Fresnel term; the albedo the lights then see keeps (1 - F)(1 - metalness). `normal` and `vViewPosition` are view
@@ -570,15 +573,28 @@ cityC /= max(1.0 - cityGlassK, 1e-4);`;
  * PANE_NONE). The derivatives are taken before the glass branch, in uniform control flow (inside a non-uniform branch
  * they are undefined by spec).
  */
+/** A model's own panes: the pixel's place on its pane, with the window's hash for both the window and the house (`?softGlass=0`: no text). */
+const PANES_FRAGMENT = SOFT_GLASS ? /* glsl */ `
+#ifdef CITY_PANES
+  if (vPane.z > 0.004) {
+    cityGlassPaneM = vPane.z * ${PANE_MAX_M}.0;
+    cityGlassId = fract(vPane.w * 0.973 + 0.013); cityGlassHouse = cityGlassId; cityGlassMuntin = 1.0;
+    cityQa = vec4(vPane.xy, vPane.x * 0.5 * cityGlassPaneM, cityPaneStep * 0.5 * cityGlassPaneM);
+    cityGlassPx = 2.0 / cityPaneStep;
+  }
+#endif` : '';
 const glassViewEmissive = (coherent: boolean): string => /* glsl */ `
 #ifndef CITY_SLOT
 vec3 cityLP = vFacPos, cityVP = -vViewPosition;
 vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
-if (cityGlassK > 0.0) {
+${coherent && SOFT_GLASS ? `#ifdef CITY_PANES
+float cityPaneStep = max(max(abs(dFdx(vPane.x)), abs(dFdy(vPane.x))), 1e-5);
+#endif
+` : ''}if (cityGlassK > 0.0) {
   float cityGlassId = 0.5, cityGround = 0.0;${coherent ? ' float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;' : ''}
-  vec4 cityQa = vec4(0.0);
+  vec4 cityQa = vec4(0.0);${coherent ? PANES_FRAGMENT : ''}
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
@@ -650,6 +666,9 @@ float cityGrain(vec3 cell) {
  * materials of the `swap` variant (CITY_SWAP) carry it; every other program is byte-identical.
  */
 export const SWAP_SLOTS = 32;
+/** A model's own panes (landmarks/modelPanes.ts); `?softGlass=0`: no text. */
+const PANES_VERTEX_DECLS = SOFT_GLASS ? '\n#ifdef CITY_PANES\nattribute vec4 pane;\nvarying vec4 vPane;\n#endif' : '';
+const PANES_VERTEX = SOFT_GLASS ? '\n#ifdef CITY_PANES\n  vPane = pane;\n#endif' : '';
 const SWAP_VERTEX_DECLS = /* glsl */ `
 #ifdef CITY_SWAP
 attribute float swapSlot;
@@ -698,7 +717,7 @@ varying float vFoot;
 varying vec3 vFacPos;
 #elif defined(CITY_GLASS_VIEW)
 varying vec4 vSlotPos;
-#endif
+#endif${PANES_VERTEX_DECLS}
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -771,7 +790,7 @@ vFoot = foot;
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
   vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
-#endif
+#endif${PANES_VERTEX}
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 
 /** Suppressed vertex (hidden = 1: a landmark replaces this facade) leaves the clip volume. */
@@ -889,6 +908,7 @@ vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
 float cityGlassIdx = 0.0;
+${SOFT_GLASS ? '#ifdef CITY_PANES\nvarying vec4 vPane;\n#endif' : ''}
 ${view}
 ${fragmentDecls(windowSdfGlsl(true))}`;
 const GLASS_VIEW_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_GLSL), GLASS_VIEW_COHERENT_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_COHERENT_GLSL);
@@ -1221,7 +1241,7 @@ if (HL_PAINT(vHighlight)) totalEmissiveRadiance += ${HIGHLIGHT_LINEAR} * ${glslF
 ${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} * vSlot.w${view ? ' * (1.0 - cityGlassK)' : ''};`}
 #else
 // Storefronts 2.0 parallax room emissive lamps + bay glazing constant sky tint.
-else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * shopRoomEmissive;
+else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * ${TIME ? `(shopRoomEmissive + vec3(${TIME.shop.map(glslFloat).join(', ')}))` : 'shopRoomEmissive'};
 else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r)${view ? ' * (1.0 - cityGlassK)' : ''};
 #endif${view ? (coherent ? GLASS_VIEW_COHERENT_EMISSIVE : GLASS_VIEW_EMISSIVE) : ''}`);
       if ('CITY_CONTACT_SHADE' in contact) injectContactShade(shader);

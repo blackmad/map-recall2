@@ -100,6 +100,8 @@ export class Builder {
   readonly out: FrontTri[] = [];
   /** Lane r24-d (farFronts.ts): the far form draws no letters, glyphs or props. */
   far = false;
+  /** A colour a letter (retailShopBoard.ts CRAYONS), in turn; else the ink. */
+  hues?: readonly string[];
   /** Note 8d7fa6e3: fins draw a crack-catching back (the ground-floor path, whose wall is cut behind the front). */
   backs = false;
   constructor(readonly e: WallFrame) {}
@@ -132,6 +134,14 @@ export class Builder {
     }
   }
   /** A flat panel parallel to the wall at `o` out. */
+  /** A paper rainbow stuck on the glass, standing on `z`: half discs one over the other, 6 mm apart (20 triangles). */
+  rainbow(a: number, z: number, r: number, o: number): void {
+    const N = this.N(0, 1, 0), n = 6;
+    for (const [k, hex] of ['#dc4a3d', '#f5cb45', '#4a93cf', '#fbf9f4'].entries()) {
+      const at = (i: number): V3 => this.P(a + Math.cos(Math.PI * i / n) * r * (1 - k * 0.2), o + k * 0.006, z + Math.sin(Math.PI * i / n) * r * (1 - k * 0.2));
+      for (let i = 1; i < n; i++) this.tri(at(0), at(i), at(i + 1), N, hex);
+    }
+  }
   panel(a0: number, a1: number, o: number, z0: number, z1: number, hex: string, lit?: boolean, ao?: number): void {
     if (a1 - a0 < 1e-3 || z1 - z0 < 1e-3) return;
     this.face([this.P(a0, o, z0), this.P(a1, o, z0), this.P(a1, o, z1), this.P(a0, o, z1)], this.N(0, 1, 0), hex, lit, ao);
@@ -242,7 +252,7 @@ export class Builder {
     this.face(pts, n, wc.hex, lit);
     const ref = this.P(a, oMid, zMid), r = q.rect;
     for (const t of this.out.slice(first)) {
-      t.layer = layer; t.accentHex = wc.accentHex;
+      t.layer = layer + q.page; t.accentHex = wc.accentHex;
       t.uv = t.p.map(p => [r[0] + (r[2] - r[0]) * (((p[0] - ref[0]) * right[0] + (p[1] - ref[1]) * right[1]) / w + 0.5), r[1] + (r[3] - r[1]) * ((p[2] - zMid) / h + 0.5)] as [number, number]);
     }
   }
@@ -254,13 +264,13 @@ export class Builder {
     if (!fit) return null;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
     if (face) layer = face.layer;
-    for (const q of quads) {
+    for (const [i, q] of quads.entries()) {
       const first = this.out.length;
       // An accent mark (retailLogos.ts glyphLayout `z`) stands over its capital, 3 mm proud of the letter quads it overlaps.
-      const z = (q as { z?: readonly [number, number] }).z;
-      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer!, q.rect);
-      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer!, q.rect);
-      const wc = wordColours(hex, board);
+      const { z, page = 0 } = q as { z?: readonly [number, number]; page?: number }, at = layer! + page;
+      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, at, q.rect);
+      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, at, q.rect);
+      const wc = wordColours(this.hues?.[i % this.hues.length] ?? hex, board);
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
     return [w0, w0 + width * h];
@@ -276,8 +286,8 @@ export class Builder {
     const w0 = (a0 + a1) / 2 - (width * h) / 2, wc = wordColours(hex, ground);
     for (const q of quads) {
       const first = this.out.length, z = (q as { z?: readonly [number, number] }).z;
-      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer, q.rect);
-      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer, q.rect);
+      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer + q.page, q.rect);
+      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer + q.page, q.rect);
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; delete t.lit; }
     }
   }
@@ -603,6 +613,8 @@ export type RetailFrontInput = {
   signOnly?: boolean;
   /** With signOnly: the board this far out from the wall line (m), in front of the model's own face. */
   outM?: number;
+  /** With signOnly: a name plate only as long as its name, on a house wall that keeps its own windows (hotelFront.ts). */
+  plate?: boolean;
   template: RetailTemplate; word?: string; seed: string;
   /** Lane shop-tenant-data (`?shopStale=1`): a successor's own word, lettered on a fixed-word look too (retailTemplates.ts boardWord). */
   ownWord?: boolean;
@@ -647,7 +659,7 @@ export type RetailFrontInput = {
   paint?: string;
   /** Lane retail-r3-20261129 (`?shopBoard=0` off): the pand's own board measured on its panorama (measure-board.ts,
    *  retailShopBoard.ts) and its letters: over the template's board (and a measured pui paint's) on a front with no logo. */
-  board?: { fascia: string; letters: string };
+  board?: { fascia: string; letters: string; /** A colour a letter, in turn. */ hues?: readonly string[] };
   /** Lane ground-floor: a held or unaccepted template drawn only for its ground-floor record: a neutral fill (dark frame
    *  and board, glass, the type's goods; no template board colours, awning or blade). */
   neutral?: boolean;
@@ -656,6 +668,9 @@ export type RetailFrontInput = {
    *  but stands on that sill: posts, a short stall riser, glass and the room from the sill up, no street door (the
    *  model's doors are the shop's), pavement props at `base`. Absent: as before. */
   sillM?: number;
+  /** Live retail in a bay that starts at the shop's window sill: how far the pavement lies under `base` (m). The front stands on
+   *  the sill, its pots, crates and racks on the pavement (note 7246f9af, Oudezijds Voorburgwal: pots hanging at the window). */
+  paveDropM?: number;
   /** Live retail in an opening taller than any front (over 4.6 m; Cartier, P.C. Hooftstraat 132: 5.4 m): the lights over the
    *  transom run up to its lintel, with rails. Else the empty model showed over the board. */
   tall?: boolean;
@@ -740,6 +755,8 @@ export type RetailFrontInput = {
 };
 
 /** Where the door's head stands: under the fascia, at most FRONT.doorHeadM. */
+/** The pavement's top before a front that stands on `base`. */
+const paveTop = (input: Pick<RetailFrontInput, 'paveDropM'>, base: number): number => base - (input.paveDropM ?? 0) + propPavementLift();
 /** The glass bays of a front over [s0, s1] (either side of its door, inside the end posts), as retailFrontTris lays
  *  them out; a red-light row has one. Lane retail-pass round 2: the mesher cuts the wall behind these for rooms. */
 export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM' | 'chain' | 'neutral'>, s0: number, s1: number): Array<[number, number]> {
@@ -753,6 +770,8 @@ export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'doo
 
 /** How far a chain's automatic doors stand behind its glass (m). */
 const SLIDING_DOOR_M = 0.14;
+/** The narrowest shop door, and the narrowest opening two sliding leaves fit (m). */
+const DOOR_MIN_M = 0.9, SLIDING_MIN_M = 1.2, WIDE_FRONT_M = 8;
 /** The front read off a chain's own shops, when this is one. */
 const chainStyleOf = (input: Pick<RetailFrontInput, 'template' | 'chain' | 'neutral'>): ChainFrontStyle | undefined => input.neutral ? undefined : chainFrontStyle(chainFrontKey({ template: input.template, ...(input.chain ? { chain: input.chain } : {}) }));
 /** The panes' foot and head on a front, as the mesher cuts the wall behind them: a chain's glass runs nearly to the
@@ -798,48 +817,61 @@ export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | '
     const d = retailDoor({ template: input.template, seed: input.seed, chain: input.chain, neutral: input.neutral, ...(traced ? { door: traced } : {}) }, p0, p1);
     return d && (d.a1 <= b0 - FRONT.postM + 1e-6 || d.a0 >= b1 + FRONT.postM - 1e-6) ? d : null;
   }
+  const own = chainStyleOf(input), lo = s0 + FRONT.postM, hi = s1 - FRONT.postM;
   if (input.door) {
-    const a0 = Math.max(s0 + FRONT.postM, input.door.a0), a1 = Math.min(s1 - FRONT.postM, input.door.a1);
-    return a1 - a0 > 0.5 ? { a0, a1, depthM: input.door.depthM > 0 ? input.door.depthM : FRONT.recessM } : null;
+    // Wide enough to walk in by, about the place the photo gave. One that misses this front leaves the door to the rules below.
+    const mid = Math.max(lo, Math.min(hi, (input.door.a0 + input.door.a1) / 2)), want = Math.max(input.door.a1 - input.door.a0, DOOR_MIN_M) / 2;
+    const over = Math.min(input.door.a1, hi) - Math.max(input.door.a0, lo);
+    let a0 = Math.max(lo, mid - want), a1 = Math.min(hi, mid + want);
+    if (a1 - a0 < DOOR_MIN_M) { a0 = Math.max(lo, Math.min(a0, hi - DOOR_MIN_M)); a1 = Math.min(hi, Math.max(a1, a0 + DOOR_MIN_M)); }
+    if (over > 0.3) return { a0, a1, depthM: input.door.depthM > 0 ? input.door.depthM : own?.door.kind === 'sliding' && a1 - a0 >= SLIDING_MIN_M ? SLIDING_DOOR_M : FRONT.recessM };
   }
-  const own = chainStyleOf(input);
   if (own) {
     // The chain's own door (retailChainFront.ts): sliding glass leaves stand on the glass line, not in a porch. Which end it
     // is at differs from shop to shop, so the seed picks; a door in the middle needs a window's width on either side.
-    const { kind, side } = own.door, dw = Math.min(own.door.widthM, (s1 - s0) * 0.36), depthM = kind === 'sliding' ? SLIDING_DOOR_M : FRONT.recessM;
-    if (dw <= 0.5) return null;
-    const a0 = side === 'centre' && s1 - s0 - dw >= 3.4 ? (s0 + s1 - dw) / 2 : hash01(`${input.seed}:door`) < 0.5 ? s0 + FRONT.postM : s1 - FRONT.postM - dw;
+    // On a wide front automatic doors stand in the middle, under the name (Damrak 89), where a rider sees them.
+    const { kind, side } = own.door, dw = Math.min(own.door.widthM, Math.max((s1 - s0) * 0.36, Math.min(DOOR_MIN_M, hi - lo))), depthM = kind === 'sliding' ? SLIDING_DOOR_M : FRONT.recessM;
+    const a0 = (side === 'centre' || kind === 'sliding' && s1 - s0 >= WIDE_FRONT_M) && s1 - s0 - dw >= 3.4 ? (s0 + s1 - dw) / 2 : hash01(`${input.seed}:door`) < 0.5 ? s0 + FRONT.postM : s1 - FRONT.postM - dw;
     return { a0, a1: a0 + dw, depthM };
   }
-  const w = Math.min(look.doorM ?? FRONT.doorM, (s1 - s0) * 0.25);
-  if (w <= 0.5) return null;
+  // A quarter of the front, but never too narrow to walk in by: a small shop is mostly door.
+  const w = Math.min(look.doorM ?? FRONT.doorM, Math.max((s1 - s0) * 0.25, Math.min(DOOR_MIN_M, hi - lo)));
   const atStart = hash01(`${input.seed}:door`) < 0.5;
   return atStart ? { a0: s0 + FRONT.postM, a1: s0 + FRONT.postM + w, depthM: FRONT.recessM } : { a0: s1 - FRONT.postM - w, a1: s1 - FRONT.postM, depthM: FRONT.recessM };
 }
 
 /** Glass with nothing modelled behind it, in a front whose rooms are lit: the street's pale sky in it. */
 const DAY_GLASS = '#8d9aa1';
-/** A shop door: a slim frame round a tall glass leaf over a kick plate; at `o` from the wall. */
+/** Polished steel and the white of what is stuck on a door's glass. */
+const DOOR_STEEL = '#c3c8ca', DOOR_WHITE = '#eceeec';
+/**
+ * A shop door, at `o` from the wall. It has to be told from the window panes beside it at riding speed (David on Albert
+ * Heijn, Damrak 89, 2026-12-25: "will this shop still have a door?"), so the leaf is never one more pane in the window's
+ * frame: its stiles are broad and in a tone of their own, over a tall kick plate, with a long steel pull.
+ */
 function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string, open = false, glassHex = glassTone('#4a4642', 0.6), sliding = false): void {
-  const f = 0.06;
+  const w = d1 - d0, dark = hexLuma(frame) < 0.18;
+  const bars = (a0: number, a1: number, t: number, foot: number, top: number, z1: number, hex: string): void => {
+    for (const [x0, x1, z0, z] of [[a0, a0 + t, base, z1], [a1 - t, a1, base, z1], [a0 + t, a1 - t, base, base + foot], [a0 + t, a1 - t, z1 - top, z1]] as const) if (z > z0) b.panel(x0, x1, o + 0.01, z0, z, hex);
+  };
   if (sliding) {
-    // Two automatic glass leaves in slim stiles that meet in the middle, a rail at foot and head.
-    const mid = (d0 + d1) / 2, t = 0.035;
-    for (const [a0, a1] of [[d0, mid], [mid, d1]] as const) {
-      if (!open) b.panel(a0, a1, o, base, head, glassHex);
-      for (const [x0, x1, z0, z1] of [[a0, a0 + t, base, head], [a1 - t, a1, base, head], [a0 + t, a1 - t, base, base + 0.09], [a0 + t, a1 - t, head - 0.07, head]] as const) b.panel(x0, x1, o + 0.01, z0, z1, frame);
+    // Two automatic glass leaves under the box that drives them, in bright metal between dark window frames (dark between
+    // light ones), with the white band across that keeps people from walking into the glass. A shop with a room behind
+    // stands with its leaves half apart: that gap is the way in.
+    const mid = (d0 + d1) / 2, gap = open ? Math.min(0.7, w * 0.36) / 2 : 0, metal = dark ? DOOR_STEEL : '#3b4044', z1 = head - 0.2;
+    b.panel(d0, d1, o + 0.02, z1, head, metal);
+    for (const [a0, a1] of [[d0, mid - gap], [mid + gap, d1]] as const) {
+      if (!open) b.panel(a0, a1, o, base, z1, glassHex);
+      bars(a0, a1, 0.055, 0.12, 0, z1, metal);
+      if (!b.far) b.panel(a0 + 0.055, a1 - 0.055, o + 0.012, base + 1.02, base + 1.1, DOOR_WHITE);
     }
     return;
   }
-  if (open) {
-    // The shared kit's shop shows through the leaf's glass (roomKit/shopSlot.ts kitDoor): stiles, rails and a pull bar.
-    for (const [a0, a1, z0, z1] of [[d0, d0 + f, base, head], [d1 - f, d1, base, head], [d0 + f, d1 - f, base, base + 0.28], [d0 + f, d1 - f, head - f, head]] as const) b.panel(a0, a1, o, z0, z1, frame);
-    b.panel(d1 - f - 0.07, d1 - f - 0.04, o + 0.04, base + 0.85, base + 1.35, '#c9c4b8');
-    return;
-  }
-  b.panel(d0, d1, o, base, head, frame);
-  b.panel(d0 + f, d1 - f, o + 0.01, base + 0.28, head - f, glassHex);
-  // Round 3c (cost): the leaf's reflection and the handle are gone; in the recess's shadow they read as nothing.
+  const leaf = shadeHex(frame, dark ? 1.16 : 0.72), t = Math.min(0.11, w * 0.13), kick = 0.36;
+  if (open) bars(d0, d1, t, kick, t, head, leaf);
+  else { b.panel(d0, d1, o, base, head, leaf); b.panel(d0 + t, d1 - t, o + 0.01, base + kick, head - t, glassHex); }
+  if (b.far) return;
+  b.panel(d1 - t * 0.5 - 0.03, d1 - t * 0.5 + 0.03, o + 0.05, base + 0.8, base + 1.5, DOOR_STEEL);
 }
 
 /** A hex's relative luminance (linear sRGB, Rec. 709). */
@@ -976,20 +1008,11 @@ function drawWindowDressing(b: Builder, tpl: string, c0: number, c1: number, zr:
         b.panel(x0 + j * dw + 0.015, x0 + (j + 1) * dw - 0.015, o, head - norenH, head - 0.02, norenHex, false, 0.88);
       }
     } else if (isDaycare) {
-      // Kinderopvang / daycare window dressing (Partou, CompaNanny — feedback 49443449): soft frosted lower privacy
-      // band + cheerful colourful paper-cutout window art decals along the glass.
-      const bandH = h * 0.28;
+      // Kinderopvang / daycare window dressing (Partou, CompaNanny, feedback 49443449; Fantasieland, Overtoom 215): a low
+      // frosted band, and a paper rainbow standing on it.
+      const bandH = h * 0.2, mid = (x0 + x1) / 2, w = x1 - x0;
       b.panel(x0, x1, o, zr + 0.02, zr + bandH, '#f0ece2', false, 0.94);
-      const decals = ['#e45a48', '#f4c430', '#4aa0d8', '#4ca86c', '#f08c38'];
-      const count = Math.max(1, Math.floor((x1 - x0) / 0.55));
-      const step = (x1 - x0 - 0.08) / count;
-      for (let j = 0; j < count; j++) {
-        const dx = x0 + 0.04 + (j + 0.5) * step;
-        const dz = zr + bandH + 0.18 + ((k + j) % 2) * 0.22;
-        if (dz + 0.14 < head - 0.06) {
-          b.panel(dx - 0.09, dx + 0.09, o + 0.004, dz, dz + 0.16, decals[(k * 2 + j) % decals.length], false, 0.96);
-        }
-      }
+      if (k === (panes - 1) >> 1) b.rainbow(mid, zr + bandH, Math.min(0.42, w * 0.38), o + 0.004);
     } else if (isFrosted) {
       // Subtle lower privacy band (0.24 * h) with a fine acid-etched pinstripe gap above it
       const bandH = h * 0.24;
@@ -1291,11 +1314,12 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
  *  quad is its whole row: caps about 0.27 m, the bold sans's at MIN_LETTER_H), else (a name no pane holds at the
  *  minimum) not lettered. */
 export const GLASS_LETTER_H = 0.5;
+export const GLASS_STRIP_M = 0.46;
 /** The widest pane between two upright bars: the photo's (BayGlass), the template's, the kit's. */
 const paneMax = (look: TemplateLook, input: Pick<RetailFrontInput, 'glass'>) => input.glass?.paneM ?? look.paneM ?? FRONT.paneMaxM;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
   // Over a furnished room the letters stand on the glass itself, without their plate.
-  const g = kitFront(input) ? { ...look.glassWord!, ground: GLASS_CUT_HEX } : look.glassWord!;
+  const g = { ...look.glassWord!, ...(kitFront(input) ? { ground: GLASS_CUT_HEX } : {}) };
   // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
   // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
@@ -1303,7 +1327,11 @@ function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word
   if (!best) return;
   const face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
   const text = face?.face === 'script' ? titleCase(word) : word;
-  const zMid = zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
+  // Pale film on the glass is lost before a light room (MIDI Amsterdam, David 2026-12-26): there the name takes a dark strip
+  // across the head of its bay, as the café next door letters its top light.
+  const strip = kitFront(input) && head - zr > 1.2;
+  const zMid = strip ? head - GLASS_STRIP_M / 2 : zr + (head - zr) * g.at, o = FRONT.contentOutM + 0.03;
+  if (strip) { b.panel(best[0], best[1], FRONT.contentOutM + 0.02, head - GLASS_STRIP_M, head, look.glassWord!.ground); g.ground = look.glassWord!.ground; }
   const panes = Math.max(1, Math.ceil((best[1] - best[0]) / paneMax(look, input)));
   const pw = (best[1] - best[0]) / panes, pad = FRONT.mullionM / 2 + 0.08, paneClear = pw - 2 * pad;
   if (panes > 1 && paneClear >= 0.4) {
@@ -1453,6 +1481,18 @@ export function namelessInput(input: RetailFrontInput): RetailFrontInput {
   const dress = namelessDress(input.template, input.seed ?? '');
   return !dress ? input : 'word' in dress ? { ...input, word: dress.word } : input.awning ? input : { ...input, awning: dress.awning };
 }
+/** The name plate's height, how far under the first floor (its string course) and out from the wall it stands, its margin round the name and the letters' height (m). */
+export const NAME_PLATE = { heightM: 0.37, downM: 0.17, outM: 0.05, padM: 0.24, letterM: 0.34 } as const;
+/** A hotel's name over its house's own windows (hotelFront.ts): a plate as long as the name, its top under the first floor. */
+function namePlate(b: Builder, input: RetailFrontInput, look: TemplateLook, s0: number, s1: number, floorZ: number): void {
+  const word = input.word?.trim(), face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
+  const fit = word ? fitWord(word, s1 - s0 - NAME_PLATE.padM * 2, NAME_PLATE.letterM, face?.face, { keepFullMultiWord: 'oneWordToo' }) : null;
+  if (!fit || b.far) return;
+  const mid = (s0 + s1) / 2, half = fit.widthM / 2 + NAME_PLATE.padM, z1 = floorZ - NAME_PLATE.downM, z0 = z1 - NAME_PLATE.heightM, board = calibrateFasciaHex(look.fascia);
+  b.slab(mid - half, mid + half, 0.005, NAME_PLATE.outM, z0, z1, board, 'bottom');
+  b.word(fit.text, mid - half + 0.05, mid + half - 0.05, (z0 + z1) / 2, NAME_PLATE.outM + FRONT.letterOutM, NAME_PLATE.letterM, look.letters, board, look.lit, input.letters, face, 'oneWordToo');
+}
+
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
   const out0 = frontTris(namelessInput(input), e, s0, s1, base, groundM);
   // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
@@ -1473,12 +1513,13 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const look: TemplateLook = onGlass ? { ...look1, glassWord: onGlass } : look1;
   if (s1 - s0 < (input.minSpanM ?? 1.2)) return [];
   const b = new Builder(e), far = !!input.far;
-  b.far = far;
+  b.far = far; if (input.board?.hues && !input.logo) b.hues = input.board.hues;
   // Lane retail-fit round 5: a historic pui draws its own front (or only its name) in the template's place.
   if (input.host) { historicPuiFront(b, input.host, input, s0, s1, base, base + Math.min(Math.max(2.8, groundM), 4.6), retailDoor(input, s0, s1)); return b.out; }
   // Clamp storefront top height below the 2nd-floor window sill line (groundM) so low ground storeys never cover upper sills.
   const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), input.tall ? TALL_FRONT_MAX_M : FRONT_MAX_M);
   const slot = input.signBay;
+  if (input.plate) { namePlate(b, input, look, s0, s1, base + effGroundM); return b.out; }
   const top = base + (slot ? groundM - SIGN_BAY.headGapM : effGroundM - FRONT.fasciaGapM), bottom = top - (slot ? SIGN_BAY.headM : FRONT.fasciaM);
   // Lane retail-real (coordinator 2026-11-15): a red-light front is lane R's window-front part (groundParts/
   // redLightFront.ts: glazed doors in a cream frame, kick panels, curtains, a lit red tube on the head), with no pui
@@ -1531,7 +1572,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       b.slab(p0, p1, 0.01, FRONT.frameOutM, bottom, top, frame, 'bottom');
     } else if (onWall) {
       // Storefronts 2.0: architectural stone/lintel band + subtle pin-mount backing bar behind wall-mounted channel letters (FEBO, HEMA).
-      b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false);
+      // Lit as its letters are: their ground is this bar's own colour, and drew a lighter plate on it (David 2026-12-25 of HEMA).
+      b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false, look.lit);
       b.slab(p0, p1, 0.01, FRONT.capOutM * 0.65, top, top + FRONT.capM * 0.8, shadeHex(wallHex, 0.76), 'bottom');
     } else if (unnamed) {
       // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead, and the
@@ -1601,17 +1643,24 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
   }
-  const door = retailDoor(input, s0, s1), sliding = !input.door && !input.sillM && chainStyleOf(input)?.door.kind === 'sliding';
+  const door = retailDoor(input, s0, s1), sliding = !!door && !input.sillM && chainStyleOf(input)?.door.kind === 'sliding' && door.a1 - door.a0 >= (input.door ? SLIDING_MIN_M : 0);
   if (door) {
     const d = door.depthM, { a0: d0, a1: d1 } = door;
     // The recess: reveals, soffit and a tiled step floor, the door at the back (the mesher cuts the wall over [d0, d1] x [base, head]).
     // Round 3b tone: the recess reads as a deep shadow in the photos, not a lit reveal.
     const rev = shadeHex(timber, 0.6);
-    b.face([b.P(d0, -d, base), b.P(d0, 0, base), b.P(d0, 0, head), b.P(d0, -d, head)], b.N(1, 0, 0), rev, false, 0.58);
-    b.face([b.P(d1, -d, base), b.P(d1, 0, base), b.P(d1, 0, head), b.P(d1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
+    const r0 = d0 + 0.012, r1 = d1 - 0.012; // clear of the walls of the room that runs on behind the porch
+    b.face([b.P(r0, -d, base), b.P(r0, 0, base), b.P(r0, 0, head), b.P(r0, -d, head)], b.N(1, 0, 0), rev, false, 0.58);
+    b.face([b.P(r1, -d, base), b.P(r1, 0, base), b.P(r1, 0, head), b.P(r1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
+    // The porch's sides as the lit room beside it sees them.
+    const open = kitDoor(input, b.e, d0, d1, base + 0.02, head, d);
+    if (open && d > 0.2) for (const [a, n] of [[d0, -1], [d1, 1]] as const) b.face([b.P(a, -d, base), b.P(a, -0.02, base), b.P(a, -0.02, head), b.P(a, -d, head)], b.N(n, 0, 0), rev, false, 0.8);
     b.face([b.P(d0, -d, head), b.P(d1, -d, head), b.P(d1, 0, head), b.P(d0, 0, head)], [0, 0, -1], '#2a2622', false, 0.52);
-    b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
-    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, kitDoor(input, b.e, d0, d1, base + 0.02, head, d), kitFront(input) ? DAY_GLASS : undefined, sliding);
+    if (!sliding) b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
+    // The step's own face: its foot goes down to the pavement with the walls' (drapeRange), so no door hangs over a gap
+    // where the shop's floor is higher than the street (Amsterdam Today, Damrak 88: 0.5 m).
+    b.panel(d0, d1, 0, base, base + 0.02, '#77736b');
+    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, open, kitFront(input) ? DAY_GLASS : undefined, sliding);
     // Frame round the opening on the glass line, and the transom light over it.
     b.fin(d0 - FRONT.mullionM, d0, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
@@ -1751,11 +1800,11 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   if (props?.outside) {
     const runs = street.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
-    const pave = base + propPavementLift();
+    const pave = paveTop(input, base);
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else if (!far) {
     const [p0, p1] = sd || input.homeDoors?.length ? [...street].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
-    pavement(b, look, p0, p1, base + propPavementLift(), input.seed, door);
+    pavement(b, look, p0, p1, paveTop(input, base), input.seed, door);
   }
   return b.out;
 }
@@ -2240,9 +2289,9 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     const rawRuns = shops.map(({ o }) => [o.a0 + 0.1, o.a1 - 0.1] as [number, number]);
     const runs = clearDoorRuns(rawRuns, doors);
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
-    const pave = base + propPavementLift();
+    const pave = paveTop(input, base);
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
-  } else pavement(b, look, s0, s1, base + propPavementLift(), input.seed);
+  } else pavement(b, look, s0, s1, paveTop(input, base), input.seed);
   return [...b.out, ...bb.out];
 }
 

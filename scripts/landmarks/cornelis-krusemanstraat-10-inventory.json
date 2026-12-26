@@ -1,0 +1,197 @@
+{
+ "schemaVersion": 1,
+ "id": "cornelis-krusemanstraat-10",
+ "pand": "0363100012102419",
+ "brief": "scripts/landmarks/cornelis-krusemanstraat-10-brief.md",
+ "signature": [
+  "big-windows",
+  "balcony",
+  "arched-door",
+  "comb-roof-edge",
+  "round-chimney"
+ ],
+ "walls": [
+  {
+   "tag": "w01-157",
+   "bearing": 157,
+   "lengthM": 15.5,
+   "centre": [
+    4.8633675,
+    52.3515325
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01095",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-337",
+   "bearing": 337,
+   "lengthM": 15.2,
+   "centre": [
+    4.863291,
+    52.3516455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-247",
+   "bearing": 247,
+   "lengthM": 8.3,
+   "centre": [
+    4.863025,
+    52.3515575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01829",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "big-windows",
+     "kind": "window-shape",
+     "where": "wide white windows of three groups with many small panes, stacked three high",
+     "approxSizeM": [
+      4.7,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_07-40-42_01829",
+     "how": "cut openings with thick posts and thin bars"
+    }
+   ]
+  },
+  {
+   "tag": "w04-68",
+   "bearing": 68,
+   "lengthM": 7.7,
+   "centre": [
+    4.8631,
+    52.351656
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-248",
+   "bearing": 248,
+   "lengthM": 7.6,
+   "centre": [
+    4.862997,
+    52.3516285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01827",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "comb-roof-edge",
+     "kind": "other",
+     "where": "upright brick ribs with open gaps at the roof edge over a row of small dark holes",
+     "approxSizeM": [
+      4,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_07-40-42_01827",
+     "how": "ribs, notches and cut holes"
+    },
+    {
+     "id": "round-chimney",
+     "kind": "other",
+     "where": "round-fronted brick chimney on the north-west corner",
+     "approxSizeM": [
+      0.9,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_07-40-42_01827",
+     "how": "curved shaft with a stepped crown"
+    }
+   ]
+  },
+  {
+   "tag": "w06-157",
+   "bearing": 157,
+   "lengthM": 6.8,
+   "centre": [
+    4.8630945,
+    52.351535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01092",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-247",
+   "bearing": 247,
+   "lengthM": 6.2,
+   "centre": [
+    4.863158,
+    52.3515215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_07-40-42_01830",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-157",
+   "bearing": 157,
+   "lengthM": 5.8,
+   "centre": [
+    4.863215,
+    52.3515065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01093",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony",
+     "kind": "other",
+     "where": "round brick balcony with a white door and a hoist beam above",
+     "approxSizeM": [
+      1.7,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01093",
+     "how": "curved parapet, floor, door and beam"
+    },
+    {
+     "id": "arched-door",
+     "kind": "other",
+     "where": "brown double door in a pale round arch under a white name board",
+     "approxSizeM": [
+      1.7,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01093",
+     "how": "cut arch, two leaves and a raised board with letters"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

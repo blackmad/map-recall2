@@ -4,7 +4,7 @@
  * itself through the centre for a minute, then goes back to phone-test.html with the figures.
  */
 import { metresPerDegreeLng } from '../osm/roadProjection.ts';
-import { BEAT_MS, type Beat, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, variantOf, withOutcome, type Outcome } from './model.ts';
+import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
@@ -18,18 +18,20 @@ const RACING = 4, PX_PER_M = 3;
 interface Loader { _lastCenterLat: number; _lastCenterLng: number; _lastOffsetX: number; _lastOffsetY: number; latLngToWorld(lat: number, lng: number): XY }
 interface Player extends XY { angle: number; speed: number; vx: number; vy: number; maxSpeed?: number; update(dt: number): void; handleInput(): void }
 interface GameLike {
-  state: number; freeRide?: boolean; travelMode?: string; player: Player; osmLoader: Loader; camera?: { introOverview?: unknown };
+  state: number; freeRide?: boolean; travelMode?: string; player: Player; osmLoader: Loader; viewMode?: string; camera?: { introOverview?: unknown; viewMode?: string; northUp?: boolean };
   track: { findRoute(a: XY, b: XY): XY[] };
+  hud?: { drawStreetPad?: unknown; drawStick?: unknown; drawTouchHint?: unknown };
   _quizFreezesRide(): boolean;
-  vectorMap?: { host?: { on(event: string, fn: () => void): void } };
+  vectorMap?: { host?: { on(event: string, fn: () => void): void }; setDetailedBuildingsVisible?(on: boolean): void; _threeBuildings?: { chunks?: Map<string, unknown> }; _ownGround?: { startup?: { finishedGround?: string } } };
 }
 declare const Game: { prototype: Record<string, unknown> };
-type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null } }; __canalRecallLoadSteps?: Array<[string, number]> };
+type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null }; rendererInfo?(): { geometries: number; textures: number } | null }; __canalRecallLoadSteps?: Array<[string, number]> };
 const w = window as W;
 
 const read = (): TestState | null => parseState(localStorage.getItem(STATE_KEY));
 const write = (s: TestState) => localStorage.setItem(STATE_KEY, JSON.stringify(s));
-const back = () => location.replace(new URL('phone-test.html', location.href).href.replace(/\.html$/, location.pathname.includes('/canal-drive/') ? '.html' : ''));
+const testPage = location.pathname.includes('/canal-drive/') ? 'phone-test.html' : 'phone-test';
+const back = () => location.replace(new URL(testPage, location.href).href);
 
 /** What the player has saved, put back when the ride ends: the test's streets, stops and settings are not theirs. */
 const saved = new Map<string, string>();
@@ -43,10 +45,13 @@ function run(state: TestState, variant: string): void {
   keepSaves();
   const t0 = performance.now(), clock = () => performance.now();
   let phase: Beat['phase'] = 'loading', over = false, setOff = 0, startedAt = 0, hidden = document.hidden;
+  const held: Held[] = [];
   const beat = () => {
     if (over) return;
-    const step = w.__canalRecallLoadSteps?.at(-1)?.[0];
-    state = { ...state, beat: { at: Date.now(), phase, step, s: Math.round((clock() - (phase === 'loading' ? 0 : setOff)) / 1000) }, left: document.hidden || undefined };
+    const steps = w.__canalRecallLoadSteps ?? [], step = steps.at(-1)?.[0], map = w.canalRecallGame?.vectorMap, gl = w.__canalPerf?.rendererInfo?.();
+    held.push({ s: Math.round(clock() / 1000), blocks: map?._threeBuildings?.chunks?.size, shapes: gl?.geometries, pictures: gl?.textures });
+    const trail = trailText(map?._ownGround?.startup?.finishedGround, steps, held);
+    state = { ...state, beat: { at: Date.now(), phase, step, s: Math.round((clock() - (phase === 'loading' ? 0 : setOff)) / 1000), trail }, left: document.hidden || undefined };
     write(state);
   };
   const finish = (o: Outcome) => { if (over) return; over = true; clearInterval(timer); restoreSaves(); write(withOutcome(state, o)); back(); };
@@ -66,12 +71,14 @@ function run(state: TestState, variant: string): void {
   // One start for every ride, whatever the rider's location or the last start was; the ride page asks for no location.
   Game.prototype._freeRideStart = async () => ({ id: 'phone-test', name: 'Westerkerk', lat: WAYPOINTS[0][0], lng: WAYPOINTS[0][1] });
   const say = banner();
-  keepAwake(() => say('Speed test: it steers itself.'));
+  keepAwake(() => say('Speed test'));
 
   function tryStart(g: GameLike): void {
     if (g.state !== RACING || !g.freeRide || !g.player || g.camera?.introOverview) return;
     // A phone that never opened the game started on the boat, and the canals say nothing about the shopping streets (2026-12-25).
     if (g.travelMode !== 'car') { finish({ variant, kind: 'failed', why: `started on the ${g.travelMode ?? 'wrong vehicle'}, not the bike` }); return; }
+    // The rider's eyes need the 3D view; a player who rides with the flat map keeps that choice.
+    if (new URLSearchParams(location.search).has('cam') && g.camera && g.viewMode !== 'chase') { g.viewMode = g.camera.viewMode = 'chase'; g.camera.northUp = false; g.vectorMap?.setDetailedBuildingsVisible?.(true); }
     phase = 'riding'; startedAt = clock();
     const loadS = Math.round((startedAt) / 100) / 10;
     setOff = startedAt + STAND_STILL_S * 1000;
@@ -88,6 +95,8 @@ function run(state: TestState, variant: string): void {
     let along = 0, last = 0;
     g._quizFreezesRide = () => false;
     p.handleInput = () => {};
+    // It steers itself, so the steering buttons would only cover the street.
+    if (g.hud) g.hud.drawStreetPad = g.hud.drawStick = g.hud.drawTouchHint = () => {};
     p.update = function (this: Player) {
       const now = clock(), key = frame().join();
       if (key !== built) { r = rail(line.map(([lat, lng]) => l.latLngToWorld(lat, lng))); built = key; }
@@ -134,9 +143,9 @@ function keepAwake(held: () => void): void {
 function banner(): (text: string) => void {
   const el = document.createElement('div');
   el.id = 'phone-test-banner';
-  el.textContent = 'Speed test. Tap once to keep the screen on.';
-  el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(180px + env(safe-area-inset-top));z-index:10000;max-width:min(92vw,420px);padding:6px 12px;border-radius:10px;'
-    + 'background:#123f6b;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none';
+  el.textContent = 'Speed test. Tap to keep the screen on';
+  el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:10000;white-space:nowrap;padding:3px 9px;border-radius:8px;'
+    + 'background:#123f6b;color:#fff;font:600 12px/1.3 system-ui,sans-serif;text-align:center;pointer-events:none';
   document.body.appendChild(el);
   return text => { el.textContent = text; };
 }
@@ -149,5 +158,10 @@ else {
   const state = settleUnfinished(found), ride = nextRide(state);
   write(state);
   if (state.results.length !== found.results.length || ride !== asked) back();
-  else if (ride) run(state, ride);
+  else if (ride) {
+    // Safari opens the address of a page that died again by itself, and gives up on the tab when that dies too (David's
+    // iPhone, 2026-12-26). Under the test page's name it opens the test page, which counts the crash. The flags stay readable.
+    history.replaceState(null, '', testPage + location.search);
+    run(state, ride);
+  }
 }

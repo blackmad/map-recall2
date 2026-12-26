@@ -195,10 +195,15 @@ export function buildBeethoven23(_w: number, _d: number, b: BuildingTools) {
 /* No. 40 (1928), a street corner: a brick bay with a rounded front. */
 export function buildBeethoven40(_w: number, _d: number, b: BuildingTools) {
   const S = storeys([4.6, 7.6, 10.6], [6.6, 9.6, 12.5]), E = 13.1, slope = tiles(E, 15.9, 2.2), k: Look = {...BROWN, wall: 'sandstone', arch: 'sandstone'}, RB: Pt[] = [[3.3, 0], [3.75, 0.5], [4.65, 0.8], [5.55, 0.8], [6.1, 0.35], [6.15, 0]];
-  cornerBody(b, [[5.32, 6.99], [9.64, 0.65], [-0.10, -6.00]], 6.5, slope, k);
+  cornerBody(b, [[-6.30, 7.64], [5.32, 6.99], [9.64, 0.65], [-0.10, -6.00]], 6.5, slope, k);
   loose(b, STREET, [[[5.32, 6.99], [9.64, 0.65]], [[9.64, 0.65], [-0.10, -6.00]]], [
-    {k, S, e: E, slope, foot: 4.2, heads: FLAT, bare: true, ends: [0, 2.2], bays: [...at([1.6], 1.15), ...on([2], [{t: 4.2, w: 1.15}])], more: all(gutter(E), bay(b, k, RB, [[4.6, 6.6], [7.6, 9.6]], 4.3, 10.4)), g: {shops: [shop(0.5, 6.8, 'dark', 0.5, 2.8, 0.9)]}},
+    {k, S, e: E, slope, foot: 4.2, heads: FLAT, bare: true, ends: [1.08, 2.2], bays: [...at([1.6], 1.15), ...on([2], [{t: 4.2, w: 1.15}])], more: all(gutter(E), bay(b, k, RB, [[4.6, 6.6], [7.6, 9.6]], 4.3, 10.4)), g: {shops: [shop(0.5, 6.8, 'dark', 0.5, 2.8, 0.9)]}},
     {k, S, e: E, slope, foot: 4.2, heads: FLAT, bare: true, ends: [2.2, 0], bays: [{t: 0.8, w: 0.95}, {t: 2.4, w: 1.15}, {t: 4.9, w: 1.75}, {t: 9.6, w: 1.1}, {t: 10.9, w: 1.1}], more: all(gutter(E), p => { for (const f of S) { p.box(8.9, 11.6, f.sill - 0.75, f.sill - 0.6, 0, 0.8, STONE); for (let x = 8.95; x < 11.6; x += 0.22) p.bar(x, 0.75, f.sill - 0.6, f.sill + 0.35, 0.03, 'green'); p.box(8.9, 11.6, f.sill + 0.33, f.sill + 0.38, 0.72, 0.79, 'green'); } }), g: {shops: [shop(4.4, 8.4, 'dark', 0.5, 2.8, 0.9), shop(9.0, 11.4, 'dark', 0.5, 2.8, 0.9)]}},
+  ]);
+  // the other street front of the same corner: the dry cleaner's black shop, a stone porch with the house door, one more shop
+  loose(b, STREET, [[[-6.30, 7.64], [5.32, 6.99]]], [
+    {k, S, e: E, slope, foot: 4.2, heads: FLAT, bare: true, ends: [0, 1.08], bays: at([1.05, 3.15, 5.35, 7.65, 9.9], 1.3), more: all(gutter(E), course([4.2], STONE, 0.12, 0.08), p => { p.slab(rect(4.35, 8.1, 0.05, 4.2), 0, 0.12, STONE, [rect(5.65, 6.8, 0.05, 2.9)]); for (const t of [5.15, 7.3]) for (const y of [0.9, 1.35, 1.8, 2.25]) p.box(t - 0.16, t + 0.16, y, y + 0.32, 0.1, 0.14, 'green'); for (let i = 0; i < 5; i++) p.box(5.05 + i * 0.5, 5.4 + i * 0.5, 3.05, 3.4, 0.1, 0.14, 'green'); }),
+      g: {street: 'Beethovenstraat', shops: [shop(0.25, 4.1, 'dark', 0.4, 2.8, 0.9), shop(8.4, 11.3, 'dark', 0.5, 2.8, 0.9)], doors: doors(5.8, 1, 'dark', 0.85)}, doorTop: 2.8},
   ]);
 }
 
