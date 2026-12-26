@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { KitFeet } from './bridgeKit';
 import { JOIN_MAX_M, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutSpikes } from './bridgeFeet';
 import { LINE_TOL_M, onSurveyEdge } from './deckLine';
-import { axisAt, besideDecks, landedWidths, railInRoad } from './decks';
+import { axisAt, besideDecks, landedWidths, railInRoad, topTrim } from './decks';
 import type { DeckSurface } from './surface';
 import { cutLandUnderBridges } from './underBridgeWater';
 import type { Vec2 } from './surface';
@@ -134,4 +134,9 @@ test('on the way to a declared end no railing stands in the road and no slab sho
   // Further in as well where the survey has nothing raised across it; under a raised road the bridge keeps its width.
   const inner = landedWidths(deck(), w, (_x, y) => Math.abs(y) < 2.1, x => x > 20);
   assert.equal(inner.left[10], 2.25); assert.equal(inner.right[10], 2.25); assert.equal(inner.left[30], 4);
+});
+
+test('the top of a deck is narrowed only where a wide strip of it lies bare', () => {
+  const w = (l: number, r: number) => ({ left: Float64Array.of(l), right: Float64Array.of(r) }), got = topTrim(w(8.25, 4.75), w(4, 3.5));
+  assert.equal(got.left[0], 4); assert.equal(got.right[0], 4.75);
 });

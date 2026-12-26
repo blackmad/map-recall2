@@ -181,6 +181,15 @@ export function railInRoad(deck: DeckSurface, road: (x: number, y: number) => bo
 const nearestStation = (p: DeckSurface['profile'], x: number, y: number): number => { let k = 0, best = Infinity; for (let i = 0; i < p.x.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < best) { best = d; k = i; } } return p.s[k]; };
 /** A gap in what covers the slab at most this wide, metres, is a seam. */
 const COVER_GAP_M = 0.5;
+/** The deck's top is narrowed only where this much of it lies bare on a side, metres: the land beside it stands at its level, and past a narrower
+ * strip that ended in a step with no face (52.419386, 4.885565). */
+const BARE_TOP_MIN_M = 2;
+/** The top's widths: `trimmed` (landedWidths) where a wide strip of `full` lies bare, `full` elsewhere. */
+export function topTrim(full: { left: Float64Array; right: Float64Array }, trimmed: { left: Float64Array; right: Float64Array }): { left: Float64Array; right: Float64Array } {
+  const one = (f: Float64Array, t: Float64Array) => Float64Array.from(f, (v, i) => (v - t[i] >= BARE_TOP_MIN_M ? t[i] : v));
+  return full === trimmed ? full : { left: one(full.left, trimmed.left), right: one(full.right, trimmed.right) };
+}
+
 /**
  * Widths held to what the survey has there on the way to a declared end, and at the stations before that where the survey has nothing `raised`
  * across the deck: there the road runs on at ground level, and bare slab or deck lay beside it (52.388695, 4.920488; 52.310137, 4.97916: 8 m
