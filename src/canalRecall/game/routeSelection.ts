@@ -772,6 +772,7 @@ export {
   resolveGpsOrigin,
 } from './gpsOrigin.ts';
 export { quickStartPatch } from './teachFirst.ts';
+export { isSadPlace, placesForRide } from './firstRidePlaces.ts';
 export { FREE_RIDE_START_ROTATION, freeRideGpsStart, nextFreeRideStart } from './freeRideStart.ts';
 
 // Today's ride (dailyRide.ts): the surprise picker's draws seeded by the date,
