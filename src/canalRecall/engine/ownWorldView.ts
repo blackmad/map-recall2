@@ -1167,8 +1167,11 @@ export class OwnWorldView implements WorldViewOracles {
   private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
     const tiles = ground.reliefTiles, now = performance.now();
     const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
+    if (restart) {
+      this.reliefSeen = tiles; this.reliefLiftAt = now;
+      hitchBegin(); this.extras.signature?.standArrived?.(); hitchEnd('bases-extras', 0, 'relief');
+    }
     if (!tb || !(restart || this.reliefSlicing)) return;
-    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
     const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
     hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
     this.reliefSlicing = budget.done === false;

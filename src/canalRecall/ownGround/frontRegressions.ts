@@ -23,3 +23,12 @@ export const FRONT_SPOTS: readonly FrontSpot[] = [
   { id: 'postjesweg-north-row-west-2', what: 'the same row, next house east: 1.79 m', pand: '0363100012130924', lng: 4.858864, lat: 52.364911, note: '8bdee44c' },
   { id: 'kinkerstraat-east-corner', what: 'the corner across the Kinkerbrug (Kinkerstraat side): 1.56 m', pand: '0363100012071767', lng: 4.859546, lat: 52.364629, note: 'b19fe125' },
 ];
+
+/**
+ * Low buildings a bank must not lift (placement.ts BANK_RAISE_M). A dike slope behind them raised the base and the draped
+ * walls made blank towers of 3 m high cabins (Uitdammerdijk, seen from 52.38660, 5.01845 looking 199, 2026-12-25).
+ */
+export const LOW_SPOTS: readonly { id: string; pand: string; lng: number; lat: number; maxRaiseM: number }[] = [
+  { id: 'uitdammerdijk-cabin-by-the-path', pand: '0363100012185625', lng: 5.01845, lat: 52.3866, maxRaiseM: 0.6 },
+  { id: 'uitdammerdijk-cabin-under-the-dike', pand: '0363100012185628', lng: 5.01845, lat: 52.3866, maxRaiseM: 0.6 },
+];
