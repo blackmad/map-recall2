@@ -10,7 +10,7 @@
 import type { BuiltCell, CellDetail } from './groundCell.js';
 import { readFinishedCell, type FinishedDecoder } from './finishedCell.js';
 import { maybeGunzip } from './groundStore.js';
-import type { Cut } from './tunnels.js';
+import { readPlan, type CellPlan } from './cellPlan.js';
 
 export const FINISHED_EXTRACT = 'finished-ground';
 /** A hosting project of their own: about 1,450 files that change with every ground change, outside git and the site's 20,000. */
@@ -47,9 +47,8 @@ export function groundSign(init: object): string {
 
 export const finishedName = (key: string, lod: 0 | 1, detail: CellDetail): string => `${key}.lod${lod}.${detail}`;
 
-/** The planned ramps and tunnels of a cell (GroundStore.planCutsFor) lie beside its surface, as a name of the index like the others. */
-export const cutsName = (key: string): string => `${key}.cuts.all`;
-export const packCuts = (cuts: readonly Cut[]): Uint8Array => new TextEncoder().encode(JSON.stringify(cuts));
+/** What is planned for a cell (cellPlan.ts) lies beside its surface, as a name of the index like the others. */
+export const planName = (key: string): string => `${key}.plan.all`;
 
 /** The files of a site's finished ground: `extract` reads one of the site's own. Null: not on this connection. */
 export function finishedFrom(from: FinishedFrom | undefined, sign: string, extract: (path: string) => Promise<Uint8Array>, own: (path: string) => Promise<Uint8Array> = extract): FinishedGround | null {
@@ -103,11 +102,11 @@ export class FinishedGround {
   /** Drops the files asked for cells no longer near (a dropped job never takes its file). */
   forget(keep: ReadonlySet<string>): void { for (const name of this.asked.keys()) if (!keep.has(name.split('.')[0])) this.asked.delete(name); }
 
-  /** The ramps and tunnels planned for `key`; null when they are not in the store, and must be planned here. */
-  async cuts(key: string): Promise<Cut[] | null> {
-    const path = this.files.get(cutsName(key));
+  /** What was planned for `key`; null when it is not in the store, and must be planned here. */
+  async plan(key: string): Promise<CellPlan | null> {
+    const path = this.files.get(planName(key));
     if (path === undefined) return null;
-    try { return JSON.parse(new TextDecoder().decode(await within(this.read(path), FILE_MS))) as Cut[]; } catch { return null; }
+    try { return readPlan(await within(this.read(path), FILE_MS)); } catch { return null; }
   }
 
   /** The cell from its file; throws when the file is missing or does not read. */

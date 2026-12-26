@@ -1,11 +1,11 @@
 # Canal Recall — what is built
 
-## Ramps and tunnels come planned with the ready-made ground (2026-12-26)
+## Ramps, tunnels and deck edges come planned with the ready-made ground (2026-12-26)
 
-- **Why:** planning them from the streets and the relief was the longest job of a ride on the page (0.6-1.0 s of 25 s at phone size), although a cell's plan is the same every time.
-- **What:** the builder of the ready-made ground also writes `<cell>.cuts.all` (a few hundred bytes to 35 KB, 63 of the 294 cells have any). The page reads it (`GroundStore.cutsFrom`, `FinishedGround.cuts`) under the same rules as the surfaces: built from this ground code and data, with these settings. Missing or refused: planned here as before.
-- **Checked:** 121 cells around the centre, stored against planned on the spot: equal in every number. In the same lab ride the planning is gone, and most of the relief it had to read.
-- **Next of the same kind:** the decks (`deck-edges`, `waydecks`), about 0.7 s of that ride.
+- **Why:** planning a cell's ramps and tunnels, and reading the edges of its bridge decks from the road survey, were the longest jobs of a ride on the page (0.6-1.0 s and 0.5 s of 25 s at phone size), although they come out the same every time.
+- **What:** the builder of the ready-made ground also writes `<cell>.plan.all` (`cellPlan.ts`; 0.1 to 40 KB). The page reads it (`GroundStore.plansFrom`, `FinishedGround.plan`) under the same rules as the surfaces: built from this ground code and data, with these settings. Missing or refused: planned here as before.
+- **Checked:** seven cells in the centre prepared with and without the files: 209 decks and 52 ramps and tunnels equal in every number. In the same lab ride both jobs are gone, and most of the relief they read.
+- **Next of the same kind:** the decks of OSM bridges (`waydecks-*`) and the openings under them (`openings-*`), together about 1 s of that ride; harder, because one cell's plan reads what the last one placed.
 
 ## Fewer long frames while the city arrives (2026-12-26)
 

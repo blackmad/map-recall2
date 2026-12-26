@@ -26,9 +26,9 @@ import { gzipSync } from 'node:zlib';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { compareCells } from '../../src/canalRecall/ownGround/finishedCheck.ts';
 import { packFinishedCell, readFinishedCell } from '../../src/canalRecall/ownGround/finishedCell.ts';
-import { cutsName, FINISHED_EXTRACT, finishedName, groundSign, packCuts, type FinishedIndex } from '../../src/canalRecall/ownGround/finishedGround.ts';
+import { FINISHED_EXTRACT, finishedName, groundSign, planName, type FinishedIndex } from '../../src/canalRecall/ownGround/finishedGround.ts';
 import type { BuiltCell, CellDetail } from '../../src/canalRecall/ownGround/groundCell.ts';
-import type { Cut } from '../../src/canalRecall/ownGround/tunnels.ts';
+import { packPlan, type CellPlan } from '../../src/canalRecall/ownGround/cellPlan.ts';
 import { launchBrowser } from '../frame/ride.ts';
 import { serveSite } from '../frame/site.ts';
 import { EXTRACT_ROOT as ROOT, GROUND_FOLDERS, groundSource } from './finishedSource.ts';
@@ -57,18 +57,18 @@ async function pageInit(query: string): Promise<Record<string, unknown>> {
 }
 
 /** The game's ground worker in this process: its messages go to `post`, its files come from the extract on disk. */
-async function worker(init: Record<string, unknown>): Promise<{ build(key: string, lod: 0 | 1, detail: CellDetail): Promise<BuiltCell>; cuts(key: string): Promise<Cut[]> }> {
+async function worker(init: Record<string, unknown>): Promise<{ build(key: string, lod: 0 | 1, detail: CellDetail): Promise<BuiltCell>; plan(key: string): Promise<CellPlan> }> {
   const waiting = new Map<string, { ok(c: never): void; no(e: Error): void }>();
   let ready: (e?: string) => void = () => {};
   const self = {
     onmessage: null as ((e: { data: unknown }) => void) | null,
     location: { href: 'file:///' },
-    postMessage(m: { type: string; key?: string; message?: string; cell?: BuiltCell; cuts?: Cut[] }) {
+    postMessage(m: { type: string; key?: string; message?: string; cell?: BuiltCell; plan?: CellPlan }) {
       if (m.type === 'ready') ready();
       else if (m.type === 'error' && !m.key) ready(m.message);
       else if (m.type === 'error') { waiting.get(m.key!)?.no(new Error(m.message)); waiting.delete(m.key!); }
       else if (m.type === 'cell') { waiting.get(m.cell!.key)?.ok(m.cell! as never); waiting.delete(m.cell!.key); }
-      else if (m.type === 'cuts') { waiting.get(m.key!)?.ok(m.cuts! as never); waiting.delete(m.key!); }
+      else if (m.type === 'plan') { waiting.get(m.key!)?.ok(m.plan! as never); waiting.delete(m.key!); }
     },
   };
   Object.assign(globalThis, { self, fetch: async (url: string) => {
@@ -82,17 +82,18 @@ async function worker(init: Record<string, unknown>): Promise<{ build(key: strin
   self.onmessage!({ data: { ...rest, root: ROOT, compact: true, tiles: 0, index: 0, pageOrigin: performance.timeOrigin } });
   await started;
   const ask = <T>(key: string, data: object): Promise<T> => new Promise<T>((ok, no) => { waiting.set(key, { ok, no }); self.onmessage!({ data: { ...data, key } }); });
-  return { build: (key, lod, detail) => ask(key, { type: 'build', lod, detail, gen: 0 }), cuts: key => ask(key, { type: 'cuts' }) };
+  return { build: (key, lod, detail) => ask(key, { type: 'build', lod, detail, gen: 0 }), plan: key => ask(key, { type: 'plan' }) };
 }
 
 /** One process's share: builds `names` and writes them under `dir`. */
 async function share(names: string[], init: Record<string, unknown>, dir: string): Promise<void> {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
-  const { build, cuts } = await worker(init), sign = groundSign(init);
+  const { build, plan } = await worker(init), sign = groundSign(init);
   const write = (name: string, file: Uint8Array): Uint8Array => { const gz = gzipSync(file, { level: 9 }); writeFileSync(join(dir, `${name}.${createHash('sha256').update(gz).digest('hex').slice(0, 10)}.bin.gz`), gz); return gz; };
   for (const name of names) {
-    if (name === cutsName(name.split('.')[0])) {
-      try { const list = await cuts(name.split('.')[0]), gz = write(name, packCuts(list)); console.log(`${name} ${list.length} ramps and tunnels, ${gz.length} bytes`); } catch (error) { console.log(`${name} not planned: ${String((error as Error).message).slice(0, 200)}`); }
+    const cellKey = name.split('.')[0];
+    if (name === planName(cellKey)) {
+      try { const p = await plan(cellKey), gz = write(name, packPlan(p)); console.log(`${name} ${p.cuts.length} ramps and tunnels, ${Object.keys(p.decks).length} decks, ${gz.length} bytes`); } catch (error) { console.log(`${name} not planned: ${String((error as Error).message).slice(0, 200)}`); }
       continue;
     }
     const [key, lod, detail] = name.split('.') as [string, string, CellDetail], t0 = performance.now();
@@ -138,7 +139,7 @@ async function main(): Promise<void> {
   const [shard, of] = (arg('shard') ?? '1/1').split('/').map(Number);
   // What belongs to one cell stays together: its other versions find its data loaded.
   const each = list('lods', '0,1').length * list('details', 'full').length + 1;
-  const names = keys.flatMap(k => [...list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail))), cutsName(k)]).filter((_, i) => Math.floor(i / each) % of === shard - 1);
+  const names = keys.flatMap(k => [...list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail))), planName(k)]).filter((_, i) => Math.floor(i / each) % of === shard - 1);
   const sign = groundSign(init), source = groundSource();
   rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   const initFile = join(out, 'init.json'); writeFileSync(initFile, JSON.stringify(init));

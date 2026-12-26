@@ -37,6 +37,7 @@ import { openUnderFootbridges, shoreLevelsFromWater, waterZAt, type OpeningDeck,
 import { openUnderHouseboats, type Boat } from './moorings.js';
 import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
+import type { CellPlan, DeckSurvey } from './cellPlan.js';
 import { bridgeRoads, cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
 import { CROSSINGS, crossingIndex, insideRing, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
 import { MODEL_ENVELOPES_PATH, RAIL_DECK_DEPTH_M, type EnvelopeRecord, type ModelEnvelopesFile } from './levels/envelopes.js';
@@ -911,7 +912,7 @@ export class GroundStore {
     await yieldToFrame('decks-place');
     // One width per deck side (bridgeGaps, issue #178): the measured decks around take the survey's deck-level edges
     // before anything here reads them (each deck once, from its owner cell's roads, so every store agrees).
-    if (this.bridgeGapsOn) await Promise.all(GroundStore.neighbours(key).flatMap(n => this.decks(n).filter(d => !isWayDeckFamily(d.profile.family) && !isDryOverpass(d.profile.id)).map(d => this.deckEdges(n, d))));
+    if (this.bridgeGapsOn) await Promise.all(GroundStore.neighbours(key).flatMap(n => this.surveyedDecks(n).map(d => this.deckEdges(n, d))));
     if (this.options.wayDecks !== false) await this.placeWayDecks(key);
     await yieldToFrame('prepare-waydecks');
     if (this.options.tunnels !== false) await Promise.all(GroundStore.neighbours(key).map(n => this.planCutsFor(n)));
@@ -953,16 +954,33 @@ export class GroundStore {
     return p;
   }
 
-  /** Where a cell's ramps and tunnels are read from, planned (finishedGround.ts); null, or null for a cell: planned here. */
-  cutsFrom: ((n: string) => Promise<Cut[] | null>) | null = null;
+  /** Where a cell's plan is read from (finishedGround.ts); null, or null for a cell: planned here. */
+  plansFrom: ((n: string) => Promise<CellPlan | null>) | null = null;
+  private readonly readyPlans = new Map<string, Promise<CellPlan | null>>();
+  /** A plan is a pure function of the cell (deterministic), so a published one is the one this page would make. */
+  private readyPlan(n: string): Promise<CellPlan | null> | null {
+    if (!this.det || !this.plansFrom) return null;
+    let p = this.readyPlans.get(n);
+    if (!p) this.readyPlans.set(n, p = this.plansFrom(n));
+    return p;
+  }
+  /** Everything planned for cell `n`, to be published. */
+  async cellPlan(n: string): Promise<CellPlan> {
+    const cuts = await this.plannedCuts(n), decks: Record<string, DeckSurvey> = {}, [x0, y0, x1, y1] = this.cellRect(n), pad = CELL_RELIEF_PAD_M;
+    await this.ensureRelief([x0 - pad, y0 - pad, x1 + pad, y1 + pad]);
+    this.placeDecks(n);
+    if (this.bridgeGapsOn) for (const d of this.surveyedDecks(n)) decks[d.profile.id] = await this.deckSurvey(n, d);
+    return { cuts, decks };
+  }
+  /** The measured decks of cell `n` that take their edges from the road survey. */
+  private surveyedDecks(n: string): DeckSurface[] { return this.decks(n).filter(d => !isWayDeckFamily(d.profile.family) && !isDryOverpass(d.profile.id)); }
 
   planCutsFor(n: string): Promise<void> {
     let p = this.cutPlans.get(n);
     if (!p) {
       p = (async () => {
-        // The plan is a pure function of the cell (deterministic), so a published one is the one this page would make.
-        const ready = this.det ? await this.cutsFrom?.(n) : null;
-        if (ready) { this.placeCuts(n, ready); return; }
+        const ready = await this.readyPlan(n);
+        if (ready) { this.placeCuts(n, ready.cuts); return; }
         const planned = await this.plannedCuts(n);
         if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); }
       })();
@@ -1538,25 +1556,34 @@ export class GroundStore {
     let plan = this.edgePlans.get(deck.profile.id);
     if (!plan) {
       plan = (async () => {
-        const cells = await Promise.all(GroundStore.neighbours(owner).map(k => this.roadCell(k)));
-        if (loadSliceOn('ground')) pageFrameBudget()?.resume(); // resumed from the fetch: timed from now (as `waited`)
-        if (!cells.some(c => c)) return;
-        const t0 = performance.now();
-        const p = deck.profile, reach = Math.max(...p.halfWidth, ...(p.sides ?? [])) + 4, [x0, y0, x1, y1] = p.bbox;
-        // A null first cell: SurfaceIndex keeps every polygon of its first cell (only the deck's box is wanted).
-        const index = await RoadIndex.paced([null, ...cells], [x0 - reach, y0 - reach, x1 + reach, y1 + reach], pacer(this.options.paceMs, 'deck-edges-index'), groundSlicesOn());
-        const edges = surveyDeckEdges(p, (x, y) => index.onDeck(x, y), (x, y) => index.onGround(x, y) && !index.onDeck(x, y), 0, this.options.medianEdges !== false);
+        const p = deck.profile, held = (await this.readyPlan(owner))?.decks[p.id];
+        const ready = held && [held.edges, held.caps].every(e => !e || e.left.length === p.s.length) ? held : null;
+        const { edges, caps } = ready ?? await this.deckSurvey(owner, deck);
         // edgeTaper (lane fb-ground2-20261120, 3b8ca68b): an edge that narrows abruptly tapers for the riding surface alone (rideEdges), so the lift ends at a slant.
         const ride = edges && this.options.edgeTaper !== false ? taperDeckEdges(p.s, edges) : null;
         if (edges) this.surface.widenDeck(deck, edges, edgesBox(p, edges), ride ? { edges: ride, bbox: edgesBox(p, ride) } : undefined);
-        // Sides the survey says stop well inside the half-width over open water: the kit and deck top stop there too.
-        if (this.options.surveyCaps !== false) { const caps = surveyDeckCaps(p, (x, y) => index.onDeck(x, y), (x, y) => index.findAll(x, y).length > 0, this.options.capSmooth !== false); if (caps) p.caps = caps; }
-        this.told('decks:edges', deck.profile.id, t0);
-        pageFrameBudget()?.close('deck-edges');
+        if (caps) p.caps = caps;
       })();
       this.edgePlans.set(deck.profile.id, plan);
     }
     return plan;
+  }
+
+  /** What the road survey around its owner cell says of a measured deck's sides. */
+  private async deckSurvey(owner: string, deck: DeckSurface): Promise<DeckSurvey> {
+    const cells = await Promise.all(GroundStore.neighbours(owner).map(k => this.roadCell(k)));
+    if (loadSliceOn('ground')) pageFrameBudget()?.resume(); // resumed from the fetch: timed from now (as `waited`)
+    if (!cells.some(c => c)) return { edges: null, caps: null };
+    const t0 = performance.now();
+    const p = deck.profile, reach = Math.max(...p.halfWidth, ...(p.sides ?? [])) + 4, [x0, y0, x1, y1] = p.bbox;
+    // A null first cell: SurfaceIndex keeps every polygon of its first cell (only the deck's box is wanted).
+    const index = await RoadIndex.paced([null, ...cells], [x0 - reach, y0 - reach, x1 + reach, y1 + reach], pacer(this.options.paceMs, 'deck-edges-index'), groundSlicesOn());
+    const edges = surveyDeckEdges(p, (x, y) => index.onDeck(x, y), (x, y) => index.onGround(x, y) && !index.onDeck(x, y), 0, this.options.medianEdges !== false);
+    // Sides the survey says stop well inside the half-width over open water: the kit and deck top stop there too.
+    const caps = this.options.surveyCaps !== false ? surveyDeckCaps(p, (x, y) => index.onDeck(x, y), (x, y) => index.findAll(x, y).length > 0, this.options.capSmooth !== false) : null;
+    this.told('decks:edges', p.id, t0);
+    pageFrameBudget()?.close('deck-edges');
+    return { edges, caps };
   }
 
   /** Measured decks assigned to `key` (optionally only those whose bbox meets `within`), each placed once. */

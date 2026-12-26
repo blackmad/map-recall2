@@ -64,8 +64,8 @@ type In =
   | { type: 'roads'; key: string; gen: number }
   | { type: 'evict'; x: number; y: number; keepM: number; keep: string[] }
   | { type: 'order'; keys: string[] }
-  /** Plan a cell's ramps and tunnels and send them (scripts/own-ground/build-finished-ground.ts). */
-  | { type: 'cuts'; key: string };
+  /** Send what is planned for a cell (cellPlan.ts, for scripts/own-ground/build-finished-ground.ts). */
+  | { type: 'plan'; key: string };
 
 const ctx = self as unknown as { postMessage(message: unknown, transfer?: Transferable[]): void; onmessage: ((event: MessageEvent<In>) => void) | null };
 let store: GroundStore | null = null;
@@ -355,8 +355,8 @@ ctx.onmessage = event => {
   if (msg.type === 'build') { finished?.ask(finishedName(msg.key, msg.lod, msg.detail ?? detail)); askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail, msg.pieces); void pump(s); return; }
   if (msg.type === 'far') { queue.requestFar(msg.key, msg.gen); void pump(s); return; }
   if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pumpRoads(s); return; }
-  if (msg.type === 'cuts') {
-    void ready.then(() => s.plannedCuts(msg.key)).then(cuts => ctx.postMessage({ type: 'cuts', key: msg.key, cuts }), error => ctx.postMessage({ type: 'error', key: msg.key, message: String(error?.message ?? error) }));
+  if (msg.type === 'plan') {
+    void ready.then(() => s.cellPlan(msg.key)).then(plan => ctx.postMessage({ type: 'plan', key: msg.key, plan }), error => ctx.postMessage({ type: 'error', key: msg.key, message: String(error?.message ?? error) }));
     return;
   }
   if (msg.type === 'order') { queue.order(msg.keys); return; }
