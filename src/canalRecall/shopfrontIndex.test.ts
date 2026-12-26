@@ -53,3 +53,10 @@ test('refine and trade templates are counted with refine taking precedence over 
   assert.equal(by['template:garage'].pands, 0);
   assert.equal(by['template:brownBar'].pands, 0);
 });
+
+test('a listed kind several shops share has a card of its own, a rare one stays with its template', () => {
+  const row = (w: string): [number, number, number, string] => [0, 4.9, 52.37, w];
+  const extract = { templates: ['eatery'], buildings: Object.fromEntries(['P1', 'P2', 'P3', 'P4', 'P5', 'S1', 'X1'].map(w => [`p-${w}`, row(w)])) };
+  const out = buildShopfrontIndex({ extract, chainTemplates: [], chainTypeTemplates: [], chains: {}, brandAccepted: () => false, logoSource: () => undefined, thumbBase: '', roomOf: (_t, n) => ({ P: 'pizzeria', S: 'sushi' } as Record<string, string>)[n[0]] });
+  assert.deepEqual(out.map(e => [e.id, e.template, e.pands, e.word]), [['eatery-pizzeria', 'eatery', 5, 'P1'], ['eatery', 'eatery', 2, undefined]]);
+});

@@ -110,8 +110,10 @@ export function agreeBoards(reads: Array<{ board: Lab; ink: Lab | null }>): { bo
 export { oklab };
 /** The extract's encoding: "#board/#letters". */
 export const encodeBoard = (fascia: string, letters: string) => `${fascia}/${letters}`;
+/** "#board/crayons": every letter its own colour, as on a daycare's board (Fantasieland, Overtoom 215, panorama 2025-07). */
+export const CRAYONS = ['#d8402f', '#e87a22', '#2f7fc4', '#3f9a4a', '#c93a7a', '#7a4fa0'] as const;
 /** A stamped `shopBoard` property in the look's palette (`tone`), or undefined. */
-export function shopBoardOf(v: unknown, tone: (hex: string) => string = h => h): { fascia: string; letters: string } | undefined {
-  const m = typeof v === 'string' ? /^(#[0-9a-f]{6})\/(#[0-9a-f]{6})$/i.exec(v) : null;
-  return m ? { fascia: tone(m[1]), letters: m[2] } : undefined;
+export function shopBoardOf(v: unknown, tone: (hex: string) => string = h => h): { fascia: string; letters: string; hues?: readonly string[] } | undefined {
+  const m = typeof v === 'string' ? /^(#[0-9a-f]{6})\/(#[0-9a-f]{6}|crayons)$/i.exec(v) : null;
+  return m ? { fascia: tone(m[1]), letters: m[2] === 'crayons' ? CRAYONS[0] : m[2], ...(m[2] === 'crayons' ? { hues: CRAYONS } : {}) } : undefined;
 }
