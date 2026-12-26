@@ -21963,5 +21963,45 @@
    "triangles": 171,
    "cap": 350
   }
+ },
+ "spuistraat-242-250": {
+  "sourceHash": "c163e81e913be5dd",
+  "buildVersion": 2,
+  "bytes": 75220,
+  "triangles": 3291,
+  "lod2": {
+   "sourceHash": "c163e81e913be5dd",
+   "buildVersion": 6,
+   "bytes": 15516,
+   "triangles": 485,
+   "cap": 500
+  }
+ },
+ "herengracht-149": {
+  "lod2": {
+   "sourceHash": "875db5c0287b690b",
+   "buildVersion": 6,
+   "bytes": 7500,
+   "triangles": 166,
+   "cap": 350
+  }
+ },
+ "kloveniersburgwal-17": {
+  "lod2": {
+   "sourceHash": "7d4ea0ed1df7d3ff",
+   "buildVersion": 6,
+   "bytes": 10736,
+   "triangles": 306,
+   "cap": 350
+  }
+ },
+ "kloveniersburgwal-21": {
+  "lod2": {
+   "sourceHash": "9b9587c327a02ebc",
+   "buildVersion": 6,
+   "bytes": 10508,
+   "triangles": 275,
+   "cap": 350
+  }
  }
 }

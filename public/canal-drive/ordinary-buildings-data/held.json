@@ -205,6 +205,18 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012175754": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012176004": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
+    },
     "ordinary-0363100012176280": {
       "heldAt": "2026-11-13",
       "reason": "Haarlemmerdijk 50: install audit 2026-11-13 failed outside 0.69 m2; protrusion 0.59 m (5f5c57_brick,e6e2d8_frame,2a3a42_glass,55524f_door,e8e4d8_stone_measured)",
@@ -356,6 +368,12 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012182776": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
+    },
     "ordinary-0363100012182848": {
       "reason": "replaced by a hand-made landmark model (nieuwmarkt-14, herengracht-245a, keizersgracht-248)",
       "heldAt": "2026-12-26",
@@ -366,6 +384,12 @@
       "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
       "heldAt": "2026-12-23",
       "batch": "monument-rows-3"
+    },
+    "ordinary-0363100012571679": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
     }
   }
 }

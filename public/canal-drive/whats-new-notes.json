@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Spuistraat 242-250 and three canal houses, rebuilt from photos",
+      "text": "Spuistraat 242-250 was a mustard yellow block; it now has its pinkish brick, rose balconies, red glass bay and the old gabled house beside it. Herengracht 149 gets its curved window hoods, Kloveniersburgwal 17 its high gable and tall shop windows, and number 21 its arched warehouse entrance. The yard sides are on no photo and are a guess.",
+      "where": [
+        4.88902,
+        52.3709
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-spuistraat-242-250-before.jpg",
+          "alt": "A mustard yellow block with green glass",
+          "caption": "Spuistraat 242-250 — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.0,
+              0.7,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-spuistraat-242-250-after.jpg",
+          "alt": "Pinkish brick wings with dark windows and rose balconies, and a set-back middle with a red canopy over the door",
+          "caption": "Spuistraat 242-250 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-149-before.jpg",
+          "alt": "A white front with two bare windows and a door",
+          "caption": "Herengracht 149 — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.0,
+              0.24,
+              0.57
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-149-after.jpg",
+          "alt": "A white front with curved hoods over tall dark windows, a door and two barred windows",
+          "caption": "Herengracht 149 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-kloveniersburgwal-21-before.jpg",
+          "alt": "A dark brick house with loose windows and a wide shop window",
+          "caption": "Kloveniersburgwal 21, with number 17 further on — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.75,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kloveniersburgwal-21-after.jpg",
+          "alt": "A brick warehouse with a big arched entrance between two small doors, and a hatch with white corner blocks",
+          "caption": "Kloveniersburgwal 21, with number 17 further on — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Three old houses get their doors and side walls",
       "text": "Nieuwmarkt 14 and Herengracht 245A stand on a corner, but the game drew only one front and left the other side blank. Both now have their windows, side door and white shopfront round the corner. Keizersgracht 248 has its stoop, double door, small panes and the bicycle shop in the basement. Measured from street photos.",
       "where": [

@@ -484121,5 +484121,398 @@
     ]
    ]
   }
+ },
+ {
+  "id": "spuistraat-242-250",
+  "name": "Spuistraat 242-250",
+  "modelUrl": "./models/spuistraat-242-250.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012175754"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88896156,
+    52.37088195
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 43.4,
+   "widthMetres": 23.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88896156,
+    52.37088195
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012175754 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.6,
+  "galleryView": {
+   "yawDeg": 180,
+   "pitchDeg": 10
+  },
+  "bagYear": 1994,
+  "materialOverrides": {
+   "brick": "#987563",
+   "greyBrick": "#695d55",
+   "stone": "#a5a398",
+   "concrete": "#8f8f8a",
+   "dark": "#3a4046",
+   "glass": "#4b555a",
+   "white": "#e2e1d9",
+   "pink": "#7b6167",
+   "red": "#983340",
+   "ochre": "#b4b8a2",
+   "sandstone": "#5c5450",
+   "slate": "#66645f",
+   "bronze": "#2a2e31",
+   "blue": "#2b2f33"
+  },
+  "attribution": {
+   "title": "Spuistraat 242-250",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8891047,
+      52.3710844
+     ],
+     [
+      4.8890975,
+      52.371082
+     ],
+     [
+      4.8889823,
+      52.3710474
+     ],
+     [
+      4.8889831,
+      52.3710465
+     ],
+     [
+      4.8887626,
+      52.3709787
+     ],
+     [
+      4.8887862,
+      52.3709296
+     ],
+     [
+      4.8887698,
+      52.3708004
+     ],
+     [
+      4.8887806,
+      52.3707999
+     ],
+     [
+      4.8887737,
+      52.3707457
+     ],
+     [
+      4.8889171,
+      52.3707402
+     ],
+     [
+      4.8889133,
+      52.3707031
+     ],
+     [
+      4.8889172,
+      52.3707027
+     ],
+     [
+      4.8889998,
+      52.3706944
+     ],
+     [
+      4.8890041,
+      52.3706939
+     ],
+     [
+      4.8890394,
+      52.3708249
+     ],
+     [
+      4.8890342,
+      52.3708254
+     ],
+     [
+      4.8890527,
+      52.370894
+     ],
+     [
+      4.8890579,
+      52.3708935
+     ],
+     [
+      4.8890935,
+      52.371026
+     ],
+     [
+      4.8891073,
+      52.3710841
+     ],
+     [
+      4.8891047,
+      52.3710844
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "herengracht-149",
+  "name": "Herengracht 149",
+  "modelUrl": "./models/herengracht-149.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176004"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88879747,
+    52.3751944
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 11.3,
+   "widthMetres": 15.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.88879747,
+    52.3751944
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012176004 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.6,
+  "galleryView": {
+   "yawDeg": 180,
+   "pitchDeg": 10
+  },
+  "bagYear": 1700,
+  "materialOverrides": {
+   "stone": "#d8d8d2",
+   "dark": "#2b3236",
+   "glass": "#4b555a",
+   "bronze": "#23282b",
+   "slate": "#4c4b4b",
+   "blue": "#292d31",
+   "concrete": "#cfd3d4"
+  },
+  "attribution": {
+   "title": "Herengracht 149",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8887343,
+      52.3752409
+     ],
+     [
+      4.8887316,
+      52.3752384
+     ],
+     [
+      4.8887226,
+      52.3752292
+     ],
+     [
+      4.8886965,
+      52.3752025
+     ],
+     [
+      4.8888195,
+      52.3751594
+     ],
+     [
+      4.8888362,
+      52.3751604
+     ],
+     [
+      4.8888951,
+      52.3751397
+     ],
+     [
+      4.8889224,
+      52.3751679
+     ],
+     [
+      4.8887343,
+      52.3752409
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "kloveniersburgwal-17",
+  "name": "Kloveniersburgwal 17",
+  "modelUrl": "./models/kloveniersburgwal-17.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012571679"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89993252,
+    52.37170959
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 14.9,
+   "widthMetres": 20.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89993252,
+    52.37170959
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012571679 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "yawDeg": 180,
+   "pitchDeg": 10
+  },
+  "bagYear": 1700,
+  "materialOverrides": {
+   "brick": "#665349",
+   "stone": "#d3cfc0",
+   "dark": "#2b3236",
+   "glass": "#4b555a",
+   "bronze": "#23282b",
+   "slate": "#4c4b4b",
+   "blue": "#292d31",
+   "concrete": "#cfcec6"
+  },
+  "attribution": {
+   "title": "Kloveniersburgwal 17",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8998093,
+      52.3717277
+     ],
+     [
+      4.9000775,
+      52.3716347
+     ],
+     [
+      4.900107,
+      52.3716786
+     ],
+     [
+      4.8998451,
+      52.3717675
+     ],
+     [
+      4.8998101,
+      52.3717289
+     ],
+     [
+      4.8998093,
+      52.3717277
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "kloveniersburgwal-21",
+  "name": "Kloveniersburgwal 21",
+  "modelUrl": "./models/kloveniersburgwal-21.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012182776"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89991499,
+    52.37160172
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 16.5,
+   "widthMetres": 22.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.89991499,
+    52.37160172
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012182776 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.5,
+  "galleryView": {
+   "yawDeg": 180,
+   "pitchDeg": 10
+  },
+  "bagYear": 1700,
+  "materialOverrides": {
+   "brick": "#5f4c43",
+   "stone": "#d3cfc0",
+   "dark": "#2b3236",
+   "glass": "#4b555a",
+   "bronze": "#23282b",
+   "slate": "#4c4b4b",
+   "blue": "#292d31",
+   "greyBrick": "#4b5056"
+  },
+  "attribution": {
+   "title": "Kloveniersburgwal 21",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8997622,
+      52.371679
+     ],
+     [
+      4.8997158,
+      52.3716298
+     ],
+     [
+      4.9000057,
+      52.3715314
+     ],
+     [
+      4.9000365,
+      52.3715756
+     ],
+     [
+      4.9000412,
+      52.3715823
+     ],
+     [
+      4.8997622,
+      52.371679
+     ]
+    ]
+   ]
+  }
  }
 ]

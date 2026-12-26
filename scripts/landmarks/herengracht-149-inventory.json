@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-149",
+ "pand": "0363100012176004",
+ "brief": "scripts/landmarks/herengracht-149-brief.md",
+ "signature": [
+  "hh-hoods",
+  "hh-hoist"
+ ],
+ "walls": [
+  {
+   "tag": "w01-301",
+   "bearing": 301,
+   "lengthM": 4.7,
+   "centre": [
+    4.8887165,
+    52.375223
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00778",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hh-hoods",
+     "kind": "other",
+     "where": "curved hoods with ornaments over eight windows",
+     "approxSizeM": [
+      1.7,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000460",
+     "how": "hoods in the builder"
+    },
+    {
+     "id": "hh-hoist",
+     "kind": "other",
+     "where": "hoist door through the white cornice",
+     "approxSizeM": [
+      1.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000460",
+     "how": "cornice in the builder"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

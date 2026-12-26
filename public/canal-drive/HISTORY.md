@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Spuistraat 242-250, Herengracht 149 and Kloveniersburgwal 17 and 21 rebuilt from photos (2026-12-26)
+
+- **Models:** `spuistraat-242-250` (8,900 triangles), `herengracht-149` (2,400), `kloveniersburgwal-17` and `kloveniersburgwal-21` (2,000 each). They replace installed models whose doors, gables and windows did not match the
+  photos; those are on hold (`held.json`, batch `older-models-20261226b`). Fronts measured on panoramas laid flat, roofs on the national height scan.
+- **One register number, two buildings:** Spuistraat 242-250 is a block of flats of 1990s brick and the old gabled house beside it. The old model stretched the flats over both.
+- **Photos from the water are the best measure of a canal house:** 20 m off, no lens stretch at the gable. The street photo from 5 m gives the doors and the basement. One place can have forty visits over the years, so list
+  the panoramas in the building's own axes (`uvp.py`) and take the winter ones.
+- **Small parts shared:** `canal-house-parts.ts` has the coping, the back of a standing gable, wall anchors, French railings and a door leaf.
+- **Assumed:** the yard sides are on no photo; they have plain rows of windows.
+
 ## Three old houses get their front doors: Nieuwmarkt 14, Herengracht 245A and Keizersgracht 248K (2026-12-26)
 
 - **Models:** `nieuwmarkt-14` (5,300 triangles), `herengracht-245a` (2,300) and `keizersgracht-248` (3,000). They replace installed recipe models of 20 December that had no front door and plain side walls; those installs are
