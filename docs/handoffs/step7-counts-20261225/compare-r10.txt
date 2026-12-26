@@ -1,0 +1,16 @@
+fa91ac5e6 fails 34 (799: 30, ea4cf4be8: 33)
+NEW vs 799:
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -1_-4 gap: 12, ceiling 5
+FAIL -1_5 shard: 74, ceiling 71
+FAIL -4_-1 gap: 5, ceiling 2
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_2 gap: 22, ceiling 17
+FAIL 1_3 shard: 57, ceiling 47
+FAIL 2_-4 steep: 4716, ceiling 4712
+FAIL 2_3 blocked: 3, ceiling 1
+FAIL 2_3 gap: 38, ceiling 35
+FAIL 4_-6 hanging: 13, ceiling 6
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 5_-7 mismatch: 662, ceiling 659
