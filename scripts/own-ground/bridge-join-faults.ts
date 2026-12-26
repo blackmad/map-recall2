@@ -8,6 +8,7 @@
  *
  *   node --import tsx scripts/own-ground/bridge-join-faults.ts [--part=1/3] [--cells=-1_-1,0_0] [--json=out.json]
  */
+import { insideRings } from '../../src/canalRecall/ownGround/wetGroundEdges.js';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -81,9 +82,10 @@ for (const key of cells) {
     const places = cell.mask ? seeIn(cell.mask, walls, [bx0 - 6, by0 - 6, bx1 + 6, by1 + 6], z + SLICE_M, (x, y) => store.surface!.ground(x, y), near) : [];
     // The land's sheet over the span's own water: a triangle under the middle of the deck that the mask does not cut.
     let land = false;
-    const m = cell.mask, w = p.water ?? null;
+    const m = cell.mask, w = p.water ?? null, onHead = insideRings(input.wetGround ?? []);
     if (m && w) for (const i of mid) {
-      if (land || p.s[i] < w[0] + SPAN_IN_M || p.s[i] > w[1] - SPAN_IN_M) continue;
+      // Not on a quay head: the measured water runs on over it (wetGround.ts).
+      if (land || p.s[i] < w[0] + SPAN_IN_M || p.s[i] > w[1] - SPAN_IN_M || onHead(p.x[i], p.y[i])) continue;
       const u = Math.floor((p.x[i] - m.x0) / m.res), v = Math.floor((p.y[i] - m.y0) / m.res);
       if (u < 0 || v < 0 || u >= m.width || v >= m.height || m.texels[(v * m.width + u) * 2] < 128) continue;
       land = covers(L.land, p.x[i], p.y[i]);

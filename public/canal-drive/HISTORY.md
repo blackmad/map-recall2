@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Bridges rest on their own quays (2026-12-26)
+
+David's notes: Leidsegracht 896f1a2c "parts are still not continuous", Muntsluis 660d6049 "is this too small the opening?", Bloemgracht f13db3ca "gap in railing",
+Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and the cause fixed everywhere.
+- **Quay heads** (`wetGround.ts` HEAD_CLEAR_M, option `quayHeads`): a bridge often rests on two brick heads that stand out from the quay. The survey has them as ground beside its
+  deck polygon, the OpenStreetMap water runs on over them. They were drawn only where the land lies 2 m over the water, so 148 of 1,627 bridges crossed the whole canal.
+  The city's bridge register (`doorvaartbreedte`) settles it: over the 62 listed ones ours was 9.0 m too wide on average, 4.4 m with the heads. Hennetjesbrug 20.9 to 10.5 m, register 9.8.
+  **When OSM water and the BGT survey disagree beside a bridge, the survey is right.** Opening the canal to the OSM shore at the Muntsluis was tried and was wrong.
+- **What stood in the passage:** a guessed pier for every 12 m of water where the survey has no pillar (221 beam bridges of 1,723; boat photos show none at 11 of 13 up to 35 m, and
+  real ones at all five looked at over 35 m, so `CLEAR_SPAN_M` 35), an end wall across a canal that goes on behind it (`onLand`), and land lifted under a surveyed bridge polygon.
+  The Muntsluis's passage is 6.5 m wide; the register says 5.5.
+- **The stone edge and the railing go on along the quay** (`bridgeWings.ts`): down in one slope of 1 in 10, the railing with it for 3 to 12 m, as on the photos from the water.
+- **Railings that stepped:** past its own end the edge now goes straight on (`STRAIGHT_ON_M`), and a sideways jump of up to 1.5 m in the survey's outline is laid as a slant (`easeJumps`).
+- **Gaps:** walls that stood a little inland of their water found no level there and were built for the canals' (`waterBesideZ`), so in the polders they hung over their own water;
+  and the land's edge was checked only 10 m from a bridge's faces, now 16.
+- COUNTS_HERE
+
 ## Floor bands beside described houses (2026-12-26)
 
 - **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
