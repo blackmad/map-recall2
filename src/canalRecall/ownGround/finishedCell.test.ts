@@ -3,7 +3,9 @@ import test from 'node:test';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { compareCells } from './finishedCheck.js';
 import { packFinishedCell, readFinishedCell } from './finishedCell.js';
-import { connectionFits, FinishedGround, finishedGroundFlag, finishedName, groundSign } from './finishedGround.js';
+import { cutsName, packCuts, connectionFits, FinishedGround, finishedGroundFlag, finishedName, groundSign } from './finishedGround.js';
+import { GroundStore } from './groundStore.js';
+import type { Cut } from './tunnels.js';
 import type { BuiltCell } from './groundCell.js';
 import type { CompactMesh } from './compactMesh.js';
 
@@ -99,4 +101,27 @@ test('finished cells are standard on the live site, and nowhere else unasked', (
     assert.deepEqual([from('localhost', ''), from('localhost', '?finishedGround=1'), from('localhost', '?a=1&finishedGround=site')], [null, 'local', 'site']);
   } finally { g.location = before; }
   assert.deepEqual([connectionFits(undefined), connectionFits({ effectiveType: '4g' }), connectionFits({ effectiveType: '3g' }), connectionFits({ effectiveType: '4g', saveData: true })], [true, true, false, false]);
+});
+
+test('the ramps and tunnels of a cell come planned, and are planned here when the store has none', async () => {
+  const cut = { id: 'ramp:1', way: 1, kind: 'ramp', motor: true, x: [0.1, 1 / 3], floor: [-1.25, -2e-7], portals: [] } as unknown as Cut, asked: string[] = [];
+  const store = new FinishedGround(async path => {
+    asked.push(path);
+    if (path === 'index.json') return new TextEncoder().encode(JSON.stringify({ version: 2, source: 'g1', sign: 's', cells: { [cutsName('0_0')]: 'a', [cutsName('0_1')]: 'none', [cutsName('0_2')]: 'gone' } }));
+    if (path === 'gone') throw new Error('404');
+    return packCuts(path === 'a' ? [cut] : []);
+  }, 's');
+  await store.init();
+  assert.deepEqual(await store.cuts('0_0'), [cut]);
+  assert.deepEqual(await store.cuts('0_1'), []);
+  assert.equal(await store.cuts('0_2'), null);
+  assert.equal(await store.cuts('9_9'), null);
+  // A cell with only its ramps in the store has no surface there.
+  assert.equal(store.has('0_0'), false);
+  // The page's own store takes them as they are, and plans what is missing.
+  const ground = new GroundStore(async () => { throw new Error('nothing is read'); }), placed: [string, number][] = [];
+  Object.assign(ground, { placeCuts: (n: string, c: Cut[]) => placed.push([n, c.length]), plannedCuts: async () => [cut, cut] });
+  ground.cutsFrom = n => store.cuts(n);
+  for (const n of ['0_0', '0_1', '0_2']) await ground.planCutsFor(n);
+  assert.deepEqual(placed, [['0_0', 1], ['0_1', 0], ['0_2', 2]]);
 });

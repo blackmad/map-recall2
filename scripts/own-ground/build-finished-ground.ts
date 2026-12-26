@@ -26,8 +26,9 @@ import { gzipSync } from 'node:zlib';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { compareCells } from '../../src/canalRecall/ownGround/finishedCheck.ts';
 import { packFinishedCell, readFinishedCell } from '../../src/canalRecall/ownGround/finishedCell.ts';
-import { FINISHED_EXTRACT, finishedName, groundSign, type FinishedIndex } from '../../src/canalRecall/ownGround/finishedGround.ts';
+import { cutsName, FINISHED_EXTRACT, finishedName, groundSign, packCuts, type FinishedIndex } from '../../src/canalRecall/ownGround/finishedGround.ts';
 import type { BuiltCell, CellDetail } from '../../src/canalRecall/ownGround/groundCell.ts';
+import type { Cut } from '../../src/canalRecall/ownGround/tunnels.ts';
 import { launchBrowser } from '../frame/ride.ts';
 import { serveSite } from '../frame/site.ts';
 import { EXTRACT_ROOT as ROOT, GROUND_FOLDERS, groundSource } from './finishedSource.ts';
@@ -56,17 +57,18 @@ async function pageInit(query: string): Promise<Record<string, unknown>> {
 }
 
 /** The game's ground worker in this process: its messages go to `post`, its files come from the extract on disk. */
-async function worker(init: Record<string, unknown>): Promise<(key: string, lod: 0 | 1, detail: CellDetail) => Promise<BuiltCell>> {
-  const waiting = new Map<string, { ok(c: BuiltCell): void; no(e: Error): void }>();
+async function worker(init: Record<string, unknown>): Promise<{ build(key: string, lod: 0 | 1, detail: CellDetail): Promise<BuiltCell>; cuts(key: string): Promise<Cut[]> }> {
+  const waiting = new Map<string, { ok(c: never): void; no(e: Error): void }>();
   let ready: (e?: string) => void = () => {};
   const self = {
     onmessage: null as ((e: { data: unknown }) => void) | null,
     location: { href: 'file:///' },
-    postMessage(m: { type: string; key?: string; message?: string; cell?: BuiltCell }) {
+    postMessage(m: { type: string; key?: string; message?: string; cell?: BuiltCell; cuts?: Cut[] }) {
       if (m.type === 'ready') ready();
       else if (m.type === 'error' && !m.key) ready(m.message);
       else if (m.type === 'error') { waiting.get(m.key!)?.no(new Error(m.message)); waiting.delete(m.key!); }
-      else if (m.type === 'cell') { waiting.get(m.cell!.key)?.ok(m.cell!); waiting.delete(m.cell!.key); }
+      else if (m.type === 'cell') { waiting.get(m.cell!.key)?.ok(m.cell! as never); waiting.delete(m.cell!.key); }
+      else if (m.type === 'cuts') { waiting.get(m.key!)?.ok(m.cuts! as never); waiting.delete(m.key!); }
     },
   };
   Object.assign(globalThis, { self, fetch: async (url: string) => {
@@ -79,22 +81,28 @@ async function worker(init: Record<string, unknown>): Promise<(key: string, lod:
   const { sharePort: _s, railManifestFollows: _f, finishedGround: _g, ...rest } = init;
   self.onmessage!({ data: { ...rest, root: ROOT, compact: true, tiles: 0, index: 0, pageOrigin: performance.timeOrigin } });
   await started;
-  return (key, lod, detail) => new Promise((ok, no) => { waiting.set(key, { ok, no }); self.onmessage!({ data: { type: 'build', key, lod, detail, gen: 0 } }); });
+  const ask = <T>(key: string, data: object): Promise<T> => new Promise<T>((ok, no) => { waiting.set(key, { ok, no }); self.onmessage!({ data: { ...data, key } }); });
+  return { build: (key, lod, detail) => ask(key, { type: 'build', lod, detail, gen: 0 }), cuts: key => ask(key, { type: 'cuts' }) };
 }
 
 /** One process's share: builds `names` and writes them under `dir`. */
 async function share(names: string[], init: Record<string, unknown>, dir: string): Promise<void> {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
-  const build = await worker(init), sign = groundSign(init);
+  const { build, cuts } = await worker(init), sign = groundSign(init);
+  const write = (name: string, file: Uint8Array): Uint8Array => { const gz = gzipSync(file, { level: 9 }); writeFileSync(join(dir, `${name}.${createHash('sha256').update(gz).digest('hex').slice(0, 10)}.bin.gz`), gz); return gz; };
   for (const name of names) {
+    if (name === cutsName(name.split('.')[0])) {
+      try { const list = await cuts(name.split('.')[0]), gz = write(name, packCuts(list)); console.log(`${name} ${list.length} ramps and tunnels, ${gz.length} bytes`); } catch (error) { console.log(`${name} not planned: ${String((error as Error).message).slice(0, 200)}`); }
+      continue;
+    }
     const [key, lod, detail] = name.split('.') as [string, string, CellDetail], t0 = performance.now();
     let cell: BuiltCell;
     try { cell = await build(key, lod === 'lod0' ? 0 : 1, detail); } catch (error) { console.log(`${name} not built: ${String((error as Error).message).slice(0, 200)}`); continue; }
-    const t1 = performance.now(), file = packFinishedCell(cell, sign, MeshoptEncoder, MeshoptDecoder), gz = gzipSync(file, { level: 9 });
+    const t1 = performance.now(), file = packFinishedCell(cell, sign, MeshoptEncoder, MeshoptDecoder);
     const wrong = process.argv.includes('--check') ? compareCells(cell, readFinishedCell(file, sign, MeshoptDecoder)) : [];
     if (wrong.length) { // Left out: the rider's own computer builds it.
       console.log(`${name} DIFFERS ${wrong.slice(0, 5).join('; ')}`); continue; }
-    writeFileSync(join(dir, `${name}.${createHash('sha256').update(gz).digest('hex').slice(0, 10)}.bin.gz`), gz);
+    const gz = write(name, file);
     console.log(`${name} ${cell.stats.triangles} triangles, ${(gz.length / 1e6).toFixed(2)} MB, built in ${Math.round(t1 - t0)} ms, packed in ${Math.round(performance.now() - t1)} ms`);
   }
 }
@@ -129,8 +137,8 @@ async function main(): Promise<void> {
   if (near) for (let x = -reach; x <= reach; x++) for (let y = -reach; y <= reach; y++) keys.push(`${near[0] + x}_${near[1] + y}`);
   const [shard, of] = (arg('shard') ?? '1/1').split('/').map(Number);
   // What belongs to one cell stays together: its other versions find its data loaded.
-  const each = list('lods', '0,1').length * list('details', 'full').length;
-  const names = keys.flatMap(k => list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail)))).filter((_, i) => Math.floor(i / each) % of === shard - 1);
+  const each = list('lods', '0,1').length * list('details', 'full').length + 1;
+  const names = keys.flatMap(k => [...list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail))), cutsName(k)]).filter((_, i) => Math.floor(i / each) % of === shard - 1);
   const sign = groundSign(init), source = groundSource();
   rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   const initFile = join(out, 'init.json'); writeFileSync(initFile, JSON.stringify(init));

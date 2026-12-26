@@ -1,10 +1,17 @@
 # Canal Recall — what is built
 
+## Ramps and tunnels come planned with the ready-made ground (2026-12-26)
+
+- **Why:** planning them from the streets and the relief was the longest job of a ride on the page (0.6-1.0 s of 25 s at phone size), although a cell's plan is the same every time.
+- **What:** the builder of the ready-made ground also writes `<cell>.cuts.all` (a few hundred bytes to 35 KB, 63 of the 294 cells have any). The page reads it (`GroundStore.cutsFrom`, `FinishedGround.cuts`) under the same rules as the surfaces: built from this ground code and data, with these settings. Missing or refused: planned here as before.
+- **Checked:** 121 cells around the centre, stored against planned on the spot: equal in every number. In the same lab ride the planning is gone, and most of the relief it had to read.
+- **Next of the same kind:** the decks (`deck-edges`, `waydecks`), about 0.7 s of that ride.
+
 ## Fewer long frames while the city arrives (2026-12-26)
 
 - **Why:** the same report ("very stuttery"). The recorder's list of a 25 s ride at phone size from the Singel to the Leidseplein, after the per-frame work was cut.
 - **Lizards on the Leidseplein:** the model was made in one frame, 0.3 s. It is made one lizard at a time, 3 ms a frame (`lizardGardenSteps`, `steps` of a street icon); the shapes and shading are the same to the last bit. Every other street object takes 31 ms or less in one go.
-- **Tunnel and ramp planning** (`tunnels.ts` `scanSide`): the cheap height test comes before the search for a neighbouring road, and that search asks a segment's box first. 1.0 s down to 0.6-0.7 s of the ride, same cuts (300 random scans compared). It is still the largest single item. Next: publish the planned cuts with the ready-made ground.
+- **Tunnel and ramp planning** (`tunnels.ts` `scanSide`): the cheap height test comes before the search for a neighbouring road, and that search asks a segment's box first. 1.0 s down to 0.6-0.7 s of the ride, same cuts (300 random scans compared). It was still the largest single item: see above.
 - **Openings in walls behind models:** whether a model may show is asked every frame; the ids of each list of buildings are now read once (`idsIn`).
 
 ## The phone test says why it stutters (2026-12-26)

@@ -51,7 +51,7 @@ import { cellTileGrid, layerTiles, tileTransferables } from './cellTiles.js';
 import { decodeRoadCell, type RoadCell } from './roadCells.js';
 import { applyLooks } from '../paving/applyLooks.js';
 import { BayLines, PavingLooks } from '../paving/load.js';
-import { connectionFits, FINISHED_EXTRACT, FINISHED_HOST, FINISHED_SOURCE_FILE, FinishedGround, finishedName, groundSign, type FinishedFrom } from './finishedGround.js';
+import { finishedFrom, FinishedGround, finishedName, groundSign, type FinishedFrom } from './finishedGround.js';
 import { cellGpuTransferables, compactCell, compactFar, farGpuTransferables } from './compactMesh.js';
 
 type In =
@@ -63,7 +63,9 @@ type In =
   | { type: 'far'; key: string; gen: number }
   | { type: 'roads'; key: string; gen: number }
   | { type: 'evict'; x: number; y: number; keepM: number; keep: string[] }
-  | { type: 'order'; keys: string[] };
+  | { type: 'order'; keys: string[] }
+  /** Plan a cell's ramps and tunnels and send them (scripts/own-ground/build-finished-ground.ts). */
+  | { type: 'cuts'; key: string };
 
 const ctx = self as unknown as { postMessage(message: unknown, transfer?: Transferable[]): void; onmessage: ((event: MessageEvent<In>) => void) | null };
 let store: GroundStore | null = null;
@@ -331,9 +333,7 @@ ctx.onmessage = event => {
     const fetchBytes = msg.sharePort ? sharedFetchBytes(msg.sharePort as unknown as SharePort) : tracedFetchBytes(msg.root);
     paving = msg.pavingLooks ? new PavingLooks(fetchBytes) : null;
     bays = msg.bayLines ? new BayLines(fetchBytes) : null;
-    const from = msg.groundV2 !== true && connectionFits((navigator as { connection?: { saveData?: boolean; effectiveType?: string } } | undefined)?.connection) ? msg.finishedGround : undefined;
-    // The store is another site: its files are not the extract's, so not in the fetch log or the share host either.
-    finished = from === 'site' ? new FinishedGround(path => rawFetch(FINISHED_HOST)(path).then(maybeGunzip), groundSign(msg), () => rawFetch(msg.root)(FINISHED_SOURCE_FILE)) : from === 'local' ? new FinishedGround(path => fetchBytes(`${FINISHED_EXTRACT}/${path}`), groundSign(msg)) : null;
+    finished = finishedFrom(msg.groundV2 !== true ? msg.finishedGround : undefined, groundSign(msg), fetchBytes, rawFetch(msg.root));
     v2Keys = null; v2Fetch = msg.groundV2 === true ? fetchBytes : null;
     v2BakeSurface = msg.groundV2Zone === 'g2c' && !msg.dryWayDecks && msg.crossings !== false && msg.deterministic !== false && msg.railDecks !== false && msg.bridgeGaps !== false && msg.railSpans !== false && !Object.keys(groundFixOptions(msg.groundFixes)).length && !Object.keys(groundTrialOptions(msg.groundTrials)).length;
     store = new GroundStore(fetchBytes, { parks: msg.parks !== false, roads: msg.roads === true, rails: msg.rails !== false, ...(msg.railRetry === false ? { railRetry: false } : {}), ...(msg.parallelInit === false ? { parallelInit: false } : {}), ...(Array.isArray(msg.railManifest) ? { railManifest: msg.railManifest } : msg.railManifestFollows === true ? { railManifest: new Promise<string[] | null>(resolve => { handManifest = resolve; }) } : {}), ...(msg.farRails === false ? { farRails: false } : {}), ...(msg.farRailDrape === false ? { farRailDrape: false } : {}), ...(msg.bridgeGaps === false ? { bridgeGaps: false } : {}), ...(msg.dryWayDecks === true ? { dryWayDecks: true } : msg.dryWayDecks === 'registered' ? { dryWayDecks: 'registered' as const } : {}), ...(msg.bridgeCarry === false ? { bridgeCarry: false } : {}), ...(msg.redDedupe === false ? { redDedupe: false } : {}), ...(msg.portalClip === false ? { portalClip: false } : {}), ...(msg.portalEnds === false ? { portalEnds: false } : {}), ...(msg.rampGaps === false ? { rampGaps: false } : {}), ...(msg.crossings === false ? { crossings: false } : {}), ...(msg.coveredPassages === true ? { coveredPassages: true } : {}), ...(msg.levels === true ? { levels: true, ...(msg.levelsSmooth === false ? { levelsSmooth: false } : {}), ...(msg.levelsHold === true ? { levelsHold: true } : {}) } : {}), ...(msg.roadSlivers === false ? { roadSlivers: false } : {}), ...(msg.planShare === false ? { planShare: false } : {}), ...(msg.deterministic === false ? { deterministic: false } : {}), ...(msg.openGround === false ? { openGround: false } : {}), ...(msg.groundExtras === false ? { groundExtras: false } : {}), ...(msg.motorSigns === false ? { motorSigns: false } : {}), ...(msg.laneAlign === false ? { laneAlign: false } : {}), ...(msg.berthReach === false ? { berthReach: false } : {}), ...(msg.railSpans === false ? { railSpans: false } : {}), ...(msg.railDecks === false ? { railDecks: false } : {}), ...groundFixOptions(msg.groundFixes), ...groundTrialOptions(msg.groundTrials) });
@@ -355,6 +355,10 @@ ctx.onmessage = event => {
   if (msg.type === 'build') { finished?.ask(finishedName(msg.key, msg.lod, msg.detail ?? detail)); askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail, msg.pieces); void pump(s); return; }
   if (msg.type === 'far') { queue.requestFar(msg.key, msg.gen); void pump(s); return; }
   if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pumpRoads(s); return; }
+  if (msg.type === 'cuts') {
+    void ready.then(() => s.plannedCuts(msg.key)).then(cuts => ctx.postMessage({ type: 'cuts', key: msg.key, cuts }), error => ctx.postMessage({ type: 'error', key: msg.key, message: String(error?.message ?? error) }));
+    return;
+  }
   if (msg.type === 'order') { queue.order(msg.keys); return; }
   if (msg.type === 'evict') {
     // Between builds, never under one (a build reads the relief it is evicting).

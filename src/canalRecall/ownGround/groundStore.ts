@@ -953,58 +953,72 @@ export class GroundStore {
     return p;
   }
 
+  /** Where a cell's ramps and tunnels are read from, planned (finishedGround.ts); null, or null for a cell: planned here. */
+  cutsFrom: ((n: string) => Promise<Cut[] | null>) | null = null;
+
   planCutsFor(n: string): Promise<void> {
     let p = this.cutPlans.get(n);
     if (!p) {
       p = (async () => {
-        const osm = await this.osmCell(n);
-        // A covered passage record (crossings.ts game.passage) plans its slot in its first portal's cell.
-        if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail') && !this.crossings?.passageIn(this.cellRect(n))) return;
-        const [x0, y0, x1, y1] = this.cellRect(n), box: Rect = [x0 - CUT_REACH_M, y0 - CUT_REACH_M, x1 + CUT_REACH_M, y1 + CUT_REACH_M];
-        const [around, osms, railCells] = await Promise.all([
-          Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))),
-          Promise.all(GroundStore.neighbours(n).map(k => this.osmCell(k))),
-          Promise.all(GroundStore.neighbours(n).map(k => this.railCell(k).catch(() => [] as RailWay[]))),
-          this.ensureRelief(box),
-        ]);
-        // Only the tracks on the ground: a road under a rail bridge passes under its deck, and a slot cut beside the
-        // abutment lowered the embankment under the tracks that join it (Czaar Peterstraat 328849644 and the cycleway
-        // 737950168 east of Centraal: 12 rail-joins steps and the Frans de Wollantstraat tram's tear, 7a473c5d8d).
-        const railLines = railCells.flat().filter(r => !r.bridge).map(r => r.points);
-        await this.planning(async () => {
-          const t0 = performance.now();
-          await yieldToFrame('cuts-in');
-          // A way crossing a cell edge is in both cells' extracts: once each.
-          const seen = new Set<number>(), ways = around.flat().filter(w => !seen.has(w.id) && !!seen.add(w.id));
-          const inCell = (q: Vec2) => q[0] >= x0 && q[0] < x1 && q[1] >= y0 && q[1] < y1;
-          // A step per way scanned, a task every PACE_BUDGET_MS (one plan was a 60-120 ms task while riding, #129).
-          // Deterministic: each portal cell's plan scans with its own skip set (a pure function of the cell), and placeCuts
-          // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
-          const skip = this.det ? new Set<number>() : this.cutScanned;
-          const fine = loadSliceOn('ground') && pageFrameBudget() !== null;
-          const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, over: () => bridgeRoads(osms.flatMap(o => o?.ways ?? []), q => toLocal(q[0], q[1])), ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
-          const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
-          for (let r = steps.next(); ; r = steps.next()) {
-            if (r.done) {
-              const relief = this.plannerRelief ?? this.surface.relief;
-              const planned = this.crossings ? [...this.crossings.cuts(r.value, this.crossingCutStats, relief), ...this.crossings.passages(ways, inCell, relief, this.relief.sceneDatumNAP)] : r.value;
-              // `?loadSlice` ground: the register's pass and the placing as two slices (one `cuts-end` of up to 13-19 ms).
-              if (fine) await pace('cuts-register');
-              if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); }
-              break;
-            }
-            await pace();
-          }
-          // Deterministic: the ways this plan scanned are still recorded (diagnostics, the prepareOnly pin), never skipped.
-          if (this.det) for (const id of skip) this.cutScanned.add(id);
-          if (scannedBefore) for (const id of this.cutScanned) if (!scannedBefore.has(id)) this.planTrace?.('cutScan', String(id), n);
-          this.told('cuts:plan', n, t0);
-          pageFrameBudget()?.close('cuts-end');
-        });
+        // The plan is a pure function of the cell (deterministic), so a published one is the one this page would make.
+        const ready = this.det ? await this.cutsFrom?.(n) : null;
+        if (ready) { this.placeCuts(n, ready); return; }
+        const planned = await this.plannedCuts(n);
+        if (this.det) this.placeCuts(n, planned); else for (const c of planned) { this.surface.addCut(c); this.planTrace?.('cut', c.id, n); }
       })();
       this.cutPlans.set(n, p);
     }
     return p;
+  }
+
+  /** The ramps and tunnels of cell `n`, planned from the streets and the relief around it; not placed. */
+  async plannedCuts(n: string): Promise<Cut[]> {
+    const osm = await this.osmCell(n);
+    // A covered passage record (crossings.ts game.passage) plans its slot in its first portal's cell.
+    if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail') && !this.crossings?.passageIn(this.cellRect(n))) return [];
+    const [x0, y0, x1, y1] = this.cellRect(n), box: Rect = [x0 - CUT_REACH_M, y0 - CUT_REACH_M, x1 + CUT_REACH_M, y1 + CUT_REACH_M];
+    const [around, osms, railCells] = await Promise.all([
+      Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))),
+      Promise.all(GroundStore.neighbours(n).map(k => this.osmCell(k))),
+      Promise.all(GroundStore.neighbours(n).map(k => this.railCell(k).catch(() => [] as RailWay[]))),
+      this.ensureRelief(box),
+    ]);
+    // Only the tracks on the ground: a road under a rail bridge passes under its deck, and a slot cut beside the
+    // abutment lowered the embankment under the tracks that join it (Czaar Peterstraat 328849644 and the cycleway
+    // 737950168 east of Centraal: 12 rail-joins steps and the Frans de Wollantstraat tram's tear, 7a473c5d8d).
+    const railLines = railCells.flat().filter(r => !r.bridge).map(r => r.points);
+    let out: Cut[] = [];
+    await this.planning(async () => {
+      const t0 = performance.now();
+      await yieldToFrame('cuts-in');
+      // A way crossing a cell edge is in both cells' extracts: once each.
+      const seen = new Set<number>(), ways = around.flat().filter(w => !seen.has(w.id) && !!seen.add(w.id));
+      const inCell = (q: Vec2) => q[0] >= x0 && q[0] < x1 && q[1] >= y0 && q[1] < y1;
+      // A step per way scanned, a task every PACE_BUDGET_MS (one plan was a 60-120 ms task while riding, #129).
+      // Deterministic: each portal cell's plan scans with its own skip set (a pure function of the cell), and placeCuts
+      // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
+      const skip = this.det ? new Set<number>() : this.cutScanned;
+      const fine = loadSliceOn('ground') && pageFrameBudget() !== null;
+      const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, over: () => bridgeRoads(osms.flatMap(o => o?.ways ?? []), q => toLocal(q[0], q[1])), ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
+      const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
+      for (let r = steps.next(); ; r = steps.next()) {
+        if (r.done) {
+          const relief = this.plannerRelief ?? this.surface.relief;
+          const planned = this.crossings ? [...this.crossings.cuts(r.value, this.crossingCutStats, relief), ...this.crossings.passages(ways, inCell, relief, this.relief.sceneDatumNAP)] : r.value;
+          // `?loadSlice` ground: the register's pass and the placing as two slices (one `cuts-end` of up to 13-19 ms).
+          if (fine) await pace('cuts-register');
+          out = planned;
+          break;
+        }
+        await pace();
+      }
+      // Deterministic: the ways this plan scanned are still recorded (diagnostics, the prepareOnly pin), never skipped.
+      if (this.det) for (const id of skip) this.cutScanned.add(id);
+      if (scannedBefore) for (const id of this.cutScanned) if (!scannedBefore.has(id)) this.planTrace?.('cutScan', String(id), n);
+      this.told('cuts:plan', n, t0);
+      pageFrameBudget()?.close('cuts-end');
+    });
+    return out;
   }
 
   /** streetDips (GROUND_TRIALS): the dip fills planned per cell, once each, and their counts. */
