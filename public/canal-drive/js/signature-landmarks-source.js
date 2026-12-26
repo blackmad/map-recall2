@@ -1262,6 +1262,18 @@ export class SignatureLandmarks {
     return this._continueGroundBases(this._groundPass);
   }
 
+  /**
+   * Stand the models that were here before their relief, now that more of it has come. The whole pass above runs when a
+   * ground cell is finished, long after its heights are known: the fire station of Driemond hung 2.6 m up for over a minute.
+   */
+  standArrived() {
+    if (this._groundPass) return 0;
+    const list = (this._entries || []).filter(entry => entry.waitsForGround);
+    if (!list.length) return 0;
+    this._groundPass = { list, i: 0 };
+    return this._continueGroundBases(this._groundPass);
+  }
+
   _continueGroundBases(pass) {
     if (this._groundPass !== pass || this._removed) return 0;
     const end = performance.now() + GROUND_BASE_SLICE_MS;
@@ -1303,6 +1315,7 @@ export class SignatureLandmarks {
     // Street chunks: each pand on its own relief (own-ground bundle helpers, src/canalRecall/ownGround/chunkBases.ts).
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) return this._applyChunkPandBases(entry);
     const base = this._groundBase ? this._groundBase(entry.placement.anchor, 3, entry.spec.id) : 0;
+    entry.waitsForGround = base === undefined;
     if (base === undefined || base === entry.groundBase) return false;
     entry.groundBase = base;
     const slope = this._groundBase && this._groundSlope ? this._groundSlope(entry.spec.id) : null;
@@ -1365,7 +1378,7 @@ export class SignatureLandmarks {
       }
       for (const [pand, lngLat] of m.groundPoints) {
         const z = this._groundBase(lngLat, 0);
-        if (z === undefined) return false;
+        if (z === undefined) { entry.waitsForGround = true; return false; }
         bases.set(pand, Math.min(bases.has(pand) ? bases.get(pand) : Infinity, z ?? 0));
       }
     }
@@ -1374,9 +1387,10 @@ export class SignatureLandmarks {
       const ring = entry.spec.chunkPands[pand]?.footprint?.[0];
       if (!ring) continue;
       const z = front.base(ring);
-      if (z === undefined) return false;
+      if (z === undefined) { entry.waitsForGround = true; return false; }
       if (z !== null && z > low) bases.set(pand, z);
     }
+    entry.waitsForGround = false;
     let changed = false;
     const key = [...bases].map(([k, z]) => `${k}:${z.toFixed(3)}`).join(',');
     if (key !== state.bases) {

@@ -202,7 +202,8 @@ export function buildWillemDeZwijgerFrontage(_w:number,_d:number,tools:BuildingT
   for(const [y,h]of officeGlass){ribbon(y,h,'glass',.20,.09);if(y>=e.height)continue;
    const count=Math.ceil(length/3.8);for(let k=1;k<count;k++){const u=k*length/count;if(stair&&u>stair[0]&&u<stair[1])continue;if(!e.base&&y<16.26)continue;panel(u-.065,u+.065,y,Math.min(h,e.height-y),'frame',.27,.11);}
   }
-  ribbon(e.height-.32,.32,'greyBrick',.55,.42);
+  // the cornice ends 6 cm above the roof: level with it the two flicker
+  for(const [from,to]of stair?[[0,stair[0]],[stair[1],length]]:[[0,length]])panel(from,to,e.height-.32,.38,'greyBrick',.55,.42);
   if(stair){panel(stair[0],stair[1],.15,e.height-.5,'glass',.26,.10);for(const u of[stair[0],stair[0]+1.65,stair[1]])panel(u-.10,u+.10,0,e.height-.32,'concrete',.51,.24);for(let y=3.1;y<e.height;y+=3.3)panel(stair[0],stair[1],y,.10,'frame',.35,.10);}
  }
  officeEdge({p:[-20.7431,171.1784],q:[-20.7431,191.8363],normal:[-1,0],height:24.286,base:true,stair:true});

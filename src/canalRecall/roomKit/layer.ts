@@ -12,6 +12,7 @@ import { layoutRoom, recipeFor, type Item, type Recipe } from './layout.js';
 import type { Trade } from './common.js';
 import { CELL_H, CELL_W, LABEL_COLS, LABEL_ROWS, PACK_ART, PACK_ART_READY, PACK_ART_ROWS, paintLabels } from './labels.js';
 import { PLANS } from './plans.js';
+import { BREAD_COL, BREAD_SHEET, isBread } from './breadSheet.js';
 import { isArt, SHOP_ART, SHOP_ART_READY } from './shopArt.js';
 import { decodePack, LIGHT_MAX, UNITS_PER_M, type Pack, type PackModule } from './pack.js';
 import { floorClimb } from './floorClimb.js';
@@ -29,6 +30,8 @@ const SLACK_M = 1.5;
 const PALETTE_ROWS = 1024;
 /** Goods this far behind the glass take the next plainer model (m). */
 const DEEP_M = 4.5;
+/** ...but from across the street only from here on: a hall seen through its open doors at 12 m had walls of plain colour blocks (Damrak 89). */
+const DEEP_FROM_M = 16;
 /** Meshes made in one frame at most: a street that comes into view with thirty new ones would hold the frame up. */
 const NEW_MESHES = 6;
 
@@ -43,7 +46,9 @@ void main() {
   vec3 pal = texture2D(palette, vec2((floor(s) + 0.5) / 16.0, (row + 0.5) / ${PALETTE_ROWS}.0)).rgb;
   // A label (labels.ts): red is its light, green and blue its place on the sheet. Light below nought: the other sheet (shopArt.ts).
   float art = label * glow * gloss; glow -= art; gloss -= art;
-  vLabel = vec3(packC.gb, label * lit.r * (1.0 - 2.0 * art)); lit = mix(lit, lit.rrr, label);
+  // Bread (breadSheet.ts) is that mark on the palette's last column: ten under, and brown until its sheet is here.
+  float bread = art * step(${BREAD_COL}.0, s); if (bread > 0.5) pal = vec3(0.78, 0.55, 0.34);
+  vLabel = vec3(packC.gb * (1.0 - bread / 256.0), label * lit.r * (1.0 - 2.0 * art) - 10.0 * bread); lit = mix(lit, lit.rrr, label);
   vCol = lit * pal * pal; // the palette is stored as a square root of linear light
   vFlags = glow * 2.0 + gloss;
   vec3 n = vec3(packN.xy, sqrt(max(0.0, 1.0 - dot(packN.xy, packN.xy))) * (1.0 - 2.0 * down));
@@ -56,13 +61,14 @@ void main() {
 /** Evening and night: the shop's lamps are warmer (look/timeOfDay.ts). By day no text. */
 const WARM = TIME ? ` * vec3(${TIME.kit.map(v => v.toFixed(3)).join(', ')})` : '';
 const FRAGMENT = /* glsl */`
-uniform vec3 eye; uniform float exposure; uniform sampler2D labels; uniform sampler2D shopArt;
+uniform vec3 eye; uniform float exposure; uniform sampler2D labels; uniform sampler2D shopArt; uniform sampler2D crust;
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying float vFlags; varying vec3 vLabel;
 void main() {
   vec4 art = texture2D(labels, vLabel.xy) * step(0.0001, vLabel.z);
   vec2 ax = dFdx(vLabel.xy), ay = dFdy(vLabel.xy);
-  if (vLabel.z < -0.0001) art = textureGrad(shopArt, vLabel.xy, ax, ay);
-  vec3 c = vCol * (1.0 - art.a) + art.rgb * abs(vLabel.z);
+  float light = abs(vLabel.z);
+  if (vLabel.z < -9.0) { art = textureGrad(crust, vLabel.xy, ax, ay); light -= 10.0; } else if (vLabel.z < -0.0001) art = textureGrad(shopArt, vLabel.xy, ax, ay);
+  vec3 c = vCol * (1.0 - art.a) + art.rgb * light;
   float gloss = step(0.5, mod(vFlags, 2.0)), glow = step(1.5, vFlags);
   // Lacquer and wrappers catch the ceiling lamps and a little of the bright street behind the rider.
   vec3 v = normalize(eye - vW), n = normalize(vN), h = normalize(v + vec3(0.0, 0.0, 1.0));
@@ -126,7 +132,7 @@ varying vec2 vAt;
 void main() { float side = 1.0 - smoothstep(0.24 + 0.1 * vAt.y, 0.5, abs(vAt.x)), out1 = 1.0 - vAt.y; gl_FragColor = vec4(vec3(${(TIME?.spill ?? [0, 0, 0]).map(v => v.toFixed(3)).join(', ')}) * side * out1 * out1, 1.0); }`;
 
 const PATTERN = { plain: 0, planks: 1, tiles: 2, checker: 3, board: 4, panels: 1 } as const;
-type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; /** Climb of the floor to the back (floorClimb); undefined until the ground is known. */ climb?: number; level: number; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
+type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; /** Climb of the floor to the back (floorClimb); undefined until the ground is known. */ climb?: number; level: number; /** Far enough off for plain goods deep inside. */ plain?: boolean; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
 type Batch = { mesh: any; row: any; module: PackModule; level: number; used: number };
 
 /** The five inside faces of a unit room, gently lit: brighter under the lamps and by the window, soft in the corners. */
@@ -168,8 +174,8 @@ function packArt(texture: any, url: string, done: () => void): void {
   img.src = url;
 }
 
-/** The covers and posters (shopArt.ts), put in place once they are here; without them each keeps its shop's plain colour. */
-function shopArt(THREE: any, slot: { value: any }, url: string, done: () => void): void {
+/** A sheet of pictures (covers and posters, bread), put in place once it is here; without it each piece keeps its plain colour. */
+function sheetInto(THREE: any, slot: { value: any }, url: string, done: () => void): void {
   if (typeof Image === 'undefined') return;
   const img = new Image();
   img.onload = () => {
@@ -177,13 +183,13 @@ function shopArt(THREE: any, slot: { value: any }, url: string, done: () => void
     t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true;
     slot.value = t; clear.dispose(); done();
   };
-  img.onerror = () => { console.warn('room kit: covers and posters unavailable'); done(); };
+  img.onerror = () => { console.warn(`room kit: ${url} unavailable`); done(); };
   img.fetchPriority = 'low'; img.src = url;
 }
 
 export class RoomKitLayer {
   readonly root: any;
-  private artAsked = false; private shopArt: 'unasked' | 'loading' | 'done' = 'unasked';
+  private artAsked = false; private readonly sheets = { shopArt: 'unasked', crust: 'unasked' } as Record<'shopArt' | 'crust', 'unasked' | 'loading' | 'done'>;
   private readonly rooms = new Map<string, Placed[]>();
   private readonly packs = new Map<string, Pack | 'loading' | 'failed'>();
   private readonly batches = new Map<string, Batch>();
@@ -191,14 +197,14 @@ export class RoomKitLayer {
   private readonly palette: any; private readonly material: any; private readonly shell: any; private readonly shadow: any; private readonly glass: any;
   /** Evening and night: the lit shop's light on the pavement before it, one draw; empty by day. */
   private readonly spill: any[] = [];
-  private readonly uniforms: { palette: { value: any }; labels: { value: any }; shopArt: { value: any }; eye: { value: any }; exposure: { value: number }; unitM: { value: number } };
+  private readonly uniforms: { palette: { value: any }; labels: { value: any }; shopArt: { value: any }; crust: { value: any }; eye: { value: any }; exposure: { value: number }; unitM: { value: number } };
   private rows = 0; private readonly rowOf = new Map<string, number>(); private dirty = true; private shown = '';
   readonly stats = { rooms: 0, drawnRooms: 0, instances: 0, draws: 0, triangles: 0, bytes: 0, packKB: 0, packMs: 0, fillMs: 0, levels: [0, 0, 0] };
 
   constructor(private readonly THREE: any, private readonly opts: { base: string; liftOf: (chunk: string, id: string) => number | undefined; /** The ground's height at a layer point (metres), NaN while unknown. */ groundAt?: (x: number, y: number) => number; repaint: () => void; exposure?: number; /** Full detail within this of the rider (NEAR_M). */ nearM?: number }) {
     this.root = new THREE.Group(); this.root.name = 'room-kit';
     this.palette = new THREE.DataTexture(new Uint8Array(16 * PALETTE_ROWS * 4), 16, PALETTE_ROWS); this.palette.needsUpdate = true;
-    this.uniforms = { palette: { value: this.palette }, labels: { value: labelTexture(THREE) }, shopArt: { value: clearTexture(THREE) }, eye: { value: new THREE.Vector3() }, exposure: { value: opts.exposure ?? 1 }, unitM: { value: 1 / UNITS_PER_M } };
+    this.uniforms = { palette: { value: this.palette }, labels: { value: labelTexture(THREE) }, shopArt: { value: clearTexture(THREE) }, crust: { value: clearTexture(THREE) }, eye: { value: new THREE.Vector3() }, exposure: { value: opts.exposure ?? 1 }, unitM: { value: 1 / UNITS_PER_M } };
     const make = (vertexShader: string, fragmentShader: string, more: object = {}): any => new THREE.ShaderMaterial({ vertexShader, fragmentShader, uniforms: this.uniforms, ...more });
     this.material = make(VERTEX, FRAGMENT); this.shell = this.instanced(shellGeometry(THREE), make(SHELL_VERTEX, SHELL_FRAGMENT), 'shell', true);
     const flat = (vertices: number[], n: number[]): any => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setIndex([0, 1, 2, 0, 2, 3]); return g; };
@@ -248,13 +254,18 @@ export class RoomKitLayer {
       this.stats.packKB += Math.round(b.byteLength / 1024); this.stats.packMs = Math.max(this.stats.packMs, performance.now() - t0); this.dirty = true; this.opts.repaint();
     }).catch(e => { this.packs.set(trade, 'failed'); console.warn(`room kit: ${trade} unavailable`, e); });
   }
-  get loading(): boolean { return this.shopArt === 'loading' || [...this.packs.values()].includes('loading'); }
+  get loading(): boolean { return this.sheets.shopArt === 'loading' || this.sheets.crust === 'loading' || [...this.packs.values()].includes('loading'); }
   /** Compile the kit's programs while the ride loads, not in the first frame that shows a shop. `compile` must be the shared
    *  frame's: a program is keyed by the scene's lights, fog and tone curve, so one built against a bare scene is never used. */
   warm(compile: (object: any) => void): void {
     const spare = this.instanced(new this.THREE.BufferGeometry(), this.material, 'warm', true), held = [this.shell, this.shadow, this.glass, ...this.spill, spare].map(b => { const v = b.mesh.visible; b.mesh.visible = true; return v; });
     compile(this.root);
     [this.shell, this.shadow, this.glass, ...this.spill, spare].forEach((b, i) => { b.mesh.visible = held[i]; }); this.root.remove(spare.mesh); spare.mesh.geometry.dispose();
+  }
+  /** Fetch a sheet of pictures when the first mesh that shows it is made, once. */
+  private sheet(slot: 'shopArt' | 'crust', file: string): void {
+    if (this.sheets[slot] !== 'unasked') return;
+    this.sheets[slot] = 'loading'; sheetInto(this.THREE, this.uniforms[slot], `${this.opts.base}/${file}`, () => { this.sheets[slot] = 'done'; this.dirty = true; this.opts.repaint(); });
   }
   private made = 0;
   private batch(id: string, level: number): Batch | null {
@@ -265,11 +276,11 @@ export class RoomKitLayer {
     g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0, false));
     // The normal's and colour's bytes share the vertex: own small arrays, as three.js wants one type per buffer.
     const n = new Int8Array(l.vn * 4), c = new Uint8Array(l.vn * 4);
-    let art = false;
-    for (let i = 0; i < l.vn; i++) { art ||= isArt(ubytes[i * 12 + 11]); n[i * 4] = bytes[i * 12 + 6]; n[i * 4 + 1] = bytes[i * 12 + 7]; for (let k = 0; k < 4; k++) c[i * 4 + k] = ubytes[i * 12 + 8 + k]; }
+    let art = false, bread = false;
+    for (let i = 0; i < l.vn; i++) { const slot = ubytes[i * 12 + 11]; if (isBread(slot)) bread = true; else if (isArt(slot)) art = true; n[i * 4] = bytes[i * 12 + 6]; n[i * 4 + 1] = bytes[i * 12 + 7]; for (let k = 0; k < 4; k++) c[i * 4 + k] = ubytes[i * 12 + 8 + k]; }
     g.setAttribute('packN', new THREE.BufferAttribute(n, 4, true)); g.setAttribute('packC', new THREE.BufferAttribute(c, 4, true));
     g.setIndex(new THREE.BufferAttribute(new Uint16Array(at.pack.buffer, l.i, l.in), 1));
-    if (art && SHOP_ART_READY && this.shopArt === 'unasked') { this.shopArt = 'loading'; shopArt(THREE, this.uniforms.shopArt, `${this.opts.base}/${SHOP_ART}`, () => { this.shopArt = 'done'; this.dirty = true; this.opts.repaint(); }); }
+    if (art && SHOP_ART_READY) this.sheet('shopArt', SHOP_ART); if (bread) this.sheet('crust', BREAD_SHEET);
     const b = this.instanced(g, this.material, key, true); b.module = at.m; b.level = level;
     this.stats.bytes += l.vn * 20 + l.in * 2; this.batches.set(key, b);
     return b;
@@ -292,8 +303,8 @@ export class RoomKitLayer {
       for (const [a, s] of [[0, 1], [0, -1], [1, 1], [1, -1]] as const) { const A = m[3] + s * m[a], B = m[7] + s * m[4 + a], C = m[11] + s * m[8 + a], e = w + s * (m[a] * p.cx + m[4 + a] * p.cy + m[8 + a] * cz + m[12 + a]); if (e < -(p.r + 0.5) * Math.hypot(A, B, C)) { seen = false; break; } }
       if (!seen) continue;
       const near = (this.opts.nearM ?? NEAR_M) + (p.level === 0 ? SLACK_M : 0), mid = MID_M + (p.level >= 0 && p.level < 2 ? SLACK_M : 0);
-      p.level = d < near ? 0 : d < mid ? 1 : 2;
-      list.push(p); pick.push(`${chunk}/${i}/${p.level}`);
+      p.level = d < near ? 0 : d < mid ? 1 : 2; p.plain = d > DEEP_FROM_M - (p.plain ? SLACK_M : 0);
+      list.push(p); pick.push(`${chunk}/${i}/${p.level}${p.plain ? 'p' : ''}`);
     }
     const key = pick.join('|');
     if (key === this.shown && !this.dirty) return;
@@ -318,7 +329,7 @@ export class RoomKitLayer {
       for (const it of p.items) {
         const up = climb * (room.D - it.y);
         // Deep in a hall the shelves are as far off as a shop across the street.
-        const b = this.batch(it.id, Math.min(2, p.level + (room.D - it.y > DEEP_M ? 1 : 0))); if (!b) continue;
+        const b = this.batch(it.id, Math.min(2, p.level + (room.D - it.y > DEEP_M && (p.level === 0 || p.plain) ? 1 : 0))); if (!b) continue;
         add(b, p.row, mat(it.x, it.y, it.z + up, it.yaw, it.sx, it.sy, it.sz));
         if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], it.z + 0.004 + up, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
       }

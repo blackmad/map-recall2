@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-25",
+ "pand": "0363100012132481",
+ "brief": "scripts/landmarks/danzigerkade-25-brief.md",
+ "signature": [
+  "dk25-fascia"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 30.1,
+   "centre": [
+    4.875936,
+    52.400268
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00860",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk25-fascia",
+     "kind": "other",
+     "where": "fascia in green, white and red",
+     "approxSizeM": [
+      29,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-09_07-28-34_00850",
+     "how": "boxes"
+    }
+   ]
+  },
+  {
+   "tag": "w02-164",
+   "bearing": 164,
+   "lengthM": 25.1,
+   "centre": [
+    4.8761745,
+    52.400169
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 18.8,
+   "centre": [
+    4.876287,
+    52.400315
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00842",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-344",
+   "bearing": 344,
+   "lengthM": 18.5,
+   "centre": [
+    4.8760055,
+    52.4004215
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00854",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-54",
+   "bearing": 54,
+   "lengthM": 6.9,
+   "centre": [
+    4.876219,
+    52.400421
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00846",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

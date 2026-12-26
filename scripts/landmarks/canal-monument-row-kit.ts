@@ -26,10 +26,19 @@ export const proud = (f: Frame, d = 0.05): Frame => ({...f, origin: [f.origin[0]
 
 /** Sash bars as the flat photos show them: 3 cm bars, one thicker meeting rail, a slim edge (Kalkmarkt 1, Brouwersgracht 86). */
 export const SLIM = {edge: 0.055, bar: 0.03, mid: 0.07} as const;
+/** The bars as they were before 2026-12-25, for the rows whose photo shows 4 to 5 cm (Wittenburgergracht 5-71, Prins Hendrikkade 153-156). */
+export const STOUT = {edge: 0.07, bar: 0.045, mid: undefined, stile: undefined} as const;
+/**
+ * The bars of a small-paned sash window by its panes, read off 239 flat street photos (2026-12-25). Three or more panes across: thin
+ * bars in every house but the two rows of `STOUT`. Two across: the level bars are thin, but the upright between the two is 3 cm in one
+ * house and 8 to 12 cm in the next, so it keeps 4.5 cm until its photo says otherwise (`stile`). Four big lights or fewer: unchanged.
+ */
+export const slimSash = (cols: number, rows: number): Partial<OpenOpts> => cols < 2 || rows < 2 || cols * rows < 6 ? {} : cols === 2 ? {...SLIM, stile: 0.045} : SLIM;
 /** The openings of a row. A shop window is glass (its dark back read as a black hole; David, 2026-12-25), a door stays dark: draw its
  *  leaf with `doorLeaf` (quay-row-kit). */
 export const windowKinds = (frame: Col, dark: Col, sash: Partial<OpenOpts> = {}) => ({
-  SASH: (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame, cols, rows, ...sash, ...more}),
+  // a window that states its own `bar` keeps it
+  SASH: (cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame, cols, rows, ...(more.bar === undefined ? slimSash(cols, rows) : {}), ...(sash.bar ? {stile: undefined} : {}), ...sash, ...more}),
   DOOR: (transom?: number): OpenOpts => ({depth: 0.22, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: dark}),
   SHOP: (cols = 2, bars: number[] = [], f: Col = frame): OpenOpts => ({depth: 0.2, edge: 0.09, bar: 0.07, frame: f, cols, rows: 1, bars}),
 });

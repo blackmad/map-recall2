@@ -21,6 +21,8 @@ import source from './kalkmarkt-1-6-footprints.json';
  */
 const C = {h6: 'red', h5: 'bronze', h4: 'greyBrick', h3: 'brick', h1: 'pink', cream: 'ochre', leaf: 'green', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
 const {SASH, DOOR} = windowKinds(C.frame, C.dark, SLIM), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark, SLIM);
+// 4 and 3 have a heavy upright between the two lights (flat photo of 17 June 2025: about 11 and 6 cm), the other houses do not
+const {SASH: SASH4} = windowKinds(C.dark, C.dark, {...SLIM, stile: 0.11}), {SASH: SASH3} = windowKinds(C.dark, C.dark, {...SLIM, stile: 0.06});
 type Rows = [number, number][];
 
 export function buildKalkmarkt16(_w: number, _d: number, b: BuildingTools) {
@@ -52,14 +54,14 @@ export function buildKalkmarkt16(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 4
   const H4 = house(2), b4 = [1.1, 2.94], y4 = [pair(4.22, 6.34), pair(7.1, 9.04), pair(9.84, 11.2), pair(11.98, 13.24)];
-  const f4 = front('se144', H4.L, [[1.42, C.hard], [99, C.h4]], [...b4.flatMap(s => y4.map((y, k) => at(s, 1.36, y, SASHD(2, k > 1 ? 2 : 3)))), at(1.06, 1.4, [1.66, 3.62], SASHD(2, 2)), at(2.92, 1.36, [1.14, 3.02], DOORD(1.7)), at(2.92, 1.36, [3.14, 3.54], SASHD(2, 1))], (t, F) => {
+  const f4 = front('se144', H4.L, [[1.42, C.hard], [99, C.h4]], [...b4.flatMap(s => y4.map((y, k) => at(s, 1.36, y, SASH4(2, k > 1 ? 2 : 3)))), at(1.06, 1.4, [1.66, 3.62], SASH4(2, 2)), at(2.92, 1.36, [1.14, 3.02], DOORD(1.7)), at(2.92, 1.36, [3.14, 3.54], SASH4(2, 1))], (t, F) => {
     for (const s of b4) for (const y of y4) { surround(t, F, s, 1.36, y, C.white); fan(t, F, s, y[1] + 0.12, 1.46, C.h4, 0.2); ironRail(t, F, s, 1.3, y[0] + 0.04, 0.14, C.iron, 0.05); } surround(t, F, 1.06, 1.4, [1.66, 3.62], C.white); for (const s of [2.18, 3.66]) slab(t, F.f, s, 1.14, 0.1, 2.44, 0.07, C.white, 0); slab(t, F.f, 2.92, 3.04, 1.4, 0.08, 0.07, C.white, 0); slab(t, F.f, 2.92, 1.14, 0.1, 1.88, 0.06, C.white, -0.1); slab(t, F.f, 2.92, 3.56, 1.58, 0.1, 0.08, C.white, 0);
     longBand(t, F, 0, F.len, 14.26, 14.4, 0.14, C.white); entablature(t, F, [14.4, 14.86, 15.36], C.white, {proj: 0.5}); for (const s of [0.18, 1.9, F.len - 0.2]) { slab(t, F.f, s, 14.2, 0.18, 0.66, 0.24, C.white, 0); slab(t, F.f, s, 14.5, 0.22, 0.34, 0.38, C.white, 0); } stoop(t, F, 2.92, 1.02, 1.9, 0, {stone: C.hard});
   });
 
   // ---- 3
   const H3 = house(3), b3 = [1.12, 2.96, 4.68], y3 = [pair(4.02, 5.86), pair(6.6, 8.44), pair(9.1, 10.92)], a3 = 2.9;
-  const f3 = front('se144', H3.L, [[99, C.h3]], [...b3.flatMap(s => y3.map(y => at(s, 1.12, y, SASHD(2, 2)))), at(1.08, 1.56, [1.08, 3.0], DOORD(1.7)), at(1.08, 1.56, [3.12, 3.46], SASHD(1, 1)), ...b3.slice(1).map(s => at(s, 1.12, [1.4, 3.32], SASHD(2, 2))), ...b3.slice(1).map(s => at(s, 1.12, [0.08, 0.86], SASHD(2, 1)))], (t, F) => {
+  const f3 = front('se144', H3.L, [[99, C.h3]], [...b3.flatMap(s => y3.map(y => at(s, 1.12, y, SASH3(2, 2)))), at(1.08, 1.56, [1.08, 3.0], DOORD(1.7)), at(1.08, 1.56, [3.12, 3.46], SASHD(1, 1)), ...b3.slice(1).map(s => at(s, 1.12, [1.4, 3.32], SASH3(2, 2))), ...b3.slice(1).map(s => at(s, 1.12, [0.08, 0.86], SASH3(2, 1)))], (t, F) => {
     for (const s of b3) for (const y of y3) { surround(t, F, s, 1.12, y, C.white); fan(t, F, s, y[1] + 0.12, 1.24, C.h3, 0.22); ironRail(t, F, s, 1.06, y[0] + 0.04, 0.22, C.iron, 0.05); } heads(t, F, b3.slice(1), 1.12, [[1.4, 3.32]], C.h3);
     for (const s of [0.24, 1.92]) slab(t, F.f, s, 1.08, 0.12, 2.42, 0.08, C.white, 0); slab(t, F.f, 1.08, 3.5, 1.82, 0.12, 0.1, C.white, 0); slab(t, F.f, 1.08, 3.02, 1.56, 0.08, 0.07, C.white, 0); slab(t, F.f, 1.08, 1.08, 0.14, 1.92, 0.06, C.white, -0.1); fan(t, F, 1.08, 3.64, 1.8, C.h3, 0.2); poly(t, F.f, 1.08, 3.16, [[-0.26, 0], [0.26, 0], [0.12, 0.12], [0, 0.24], [-0.12, 0.12]], 0.05, C.white, -0.04);
     // the neck: brick sides that swing in, a thin edge of brick, a straight cornice with short returns
@@ -96,5 +98,5 @@ export function buildKalkmarkt16(_w: number, _d: number, b: BuildingTools) {
   raiseRow(b, raw, q, rings, {
     0: {depth: 12, eaves: 12.5, ridge: 14.8, rear: 9, ...seat(0, 12.4)}, 1: {depth: 10, eaves: 15.5, ridge: 16.2, run: 2.6, rear: 11}, 2: {depth: 10, eaves: 15.2, ridge: 15.9, run: 2.6, rear: 11}, 3: {depth: 11.6, eaves: 11.6, ridge: 14.9, rear: 9, ...seat(3, 11.5)},
     4: {depth: 9, eaves: 13.95, ridge: 17.6, run: 3.6, rear: 12}, 5: {depth: 3.3, eaves: 13.95, ridge: 17.2, run: 1.6, rear: 13.9},
-  }, {walls: [C.h6, C.h5, C.h4, C.h3, C.h1, C.h1], roof: C.slate, ledge: C.cream, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, C.leaf, null]}, [f6, f5, f4, f3, f2, f1, fK, fS], [L0, K, S]);
+  }, {walls: [C.h6, C.h5, C.h4, C.h3, C.h1, C.h1], roof: C.slate, ledge: C.cream, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, C.leaf, null], plainLeaves: true}, [f6, f5, f4, f3, f2, f1, fK, fS], [L0, K, S]);
 }
