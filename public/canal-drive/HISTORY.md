@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Soft leaf edges (2026-12-26)
+
+- **Six older notes about flicker while riding**, measured again at David's own spots (9 steps of 7 cm at double sharpness, four times enlarged round the
+  click): all calm standing still. 022a833a, 9749f3b9, 06bc9b79 and 7f9ec75c are calm on the move too; the fronts they were about have been rebuilt since.
+- **At 244c11dc (OLVG) and aabfa8b4 (Frederik Hendrikstraat) the leaves flickered,** not the walls: a leaf is a picture cut out at a bar, so each pixel was
+  wholly leaf or wholly not and jumped as the bike moved. Pixels that flash back and forth: 4,519 to 1,542 and 1,036 to 614 of 324,000.
+- **Cure (`look/leafEdges.ts`, `?leafEdges=0` off):** the leaf says how many of the canvas's four samples it takes (`alphaToCoverage`), with the cut centred on
+  the bar and 1.6 pixels wide. three's own version starts the cut at the bar: it thins the leaves and helped by a tenth to a third. On every leaf in the city: trees, hedges,
+  beds, climbers, pots and window boxes. Small phones draw without extra samples and keep the hard cut. Shadows keep their own material.
+- **No blending.** The samples leave the leaf's share in the canvas's alpha, where the page would show through; `solidCanvas` clears that one channel after the world is drawn.
+- **Cost:** nothing measurable on an M4 Pro at 2880x1800, two runs at three places: -0.3 to +0.1 ms on whole frames of 10 to 18 ms (`scripts/perf/leaf-edges-ab.mjs`, hard and soft by turns in one page). No phone measured.
+
 ## Eight building faults from the picture check, and dark boards for arched windows in 53 old rows (2026-12-26)
 
 - **Dark board where the photo has arched glass:** the old Overtoom, Admiraal de Ruijterweg, Sarphatistraat and Spaarndammerstraat rows drew the light over a door as a flat slate half disc on the wall. `arches` (`amsterdam-1910-row.ts`)

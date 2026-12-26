@@ -14,6 +14,7 @@
 import { radiusCentre } from '../rendererShared/riderViewBox';
 import { fromLocal, toLocal } from '../ownGround/gameFrame';
 import { LEAF_ALPHA_TEST, leafAtlas } from '../trees/leafAtlas';
+import { softLeafEdges } from '../look/leafEdges';
 import { KEEP_NORMAL, loadPack, packTexture, freePlantsOn, type PlantPack } from '../freePlants/pack';
 import { PLANTING_CELL_M, PLANTING_DIR, decodeArea, plantArea, type EncodedArea, type Plant, type PlantArea, type PlantingCell, type PlantingIndex } from '../planting/plantingData';
 import { PLANT_LODS, PLANT_MODELS, modelFor, plantColour, plantMesh, type PlantLod, type PlantModel } from '../planting/plantingModels';
@@ -335,6 +336,6 @@ export class PlantingLayer {
     const { THREE } = W().CanalRecallThree, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, vertexColors: true, map, alphaTest: kit ? 0.4 : LEAF_ALPHA_TEST });
     m.onBeforeCompile = (shader: any) => { if (kit) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin)); shader.uniforms.uRider = this.part; shader.vertexShader = 'attribute float bark;\nuniform vec3 uRider;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n${PART_GLSL}`).replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);'); };
     m.customProgramCacheKey = () => (kit ? 'canal-planting-kit' : 'canal-planting');
-    return m;
+    return softLeafEdges(m);
   }
 }

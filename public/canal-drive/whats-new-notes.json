@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Leaves no longer sparkle as you ride",
+      "text": "The edges of leaves on trees, hedges and pot plants jumped from pixel to pixel while you rode, which made the view down a green street flicker. They are drawn softly now, all over the city.",
+      "where": [
+        4.837294,
+        52.369681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-soft-leaves-olvg-before.jpg",
+          "alt": "Trees and bushes before the OLVG hospital, with hard, jagged leaf edges",
+          "caption": "Jan Tooropstraat, close up — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-soft-leaves-olvg-after.jpg",
+          "alt": "The same trees and bushes with soft leaf edges",
+          "caption": "Jan Tooropstraat, close up — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Arched windows above old doors, and Café Hoppe with its own front",
       "text": "The arches above doors and shops in old rows along the Overtoom, Admiraal de Ruijterweg and Spaarndammerstraat were dark boards. They are windows with bars now. Café Hoppe on the Spui is a real house instead of a flat front with blocks for letters. The school on the Zaandijkstraat has its door, its tall windows and the brick wall beside it, the gate on the Eosstraat is one arched gate again, and Stach on the Nieuwe Spiegelstraat has its corner door.",
       "where": [
