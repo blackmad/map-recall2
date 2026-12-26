@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Willemsparkweg, house by house",
+      "text": "199 houses on the Willemsparkweg now have their own fronts, read from street photos: stepped and pointed gables, white and iron balconies, black and white painted houses, carved front doors up a few steps, and corner houses that turn the corner. Before, long stretches wore one made-up brick front. The shops are open, as before.",
+      "where": [
+        4.87677,
+        52.3577
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-middle-before.jpg",
+          "alt": "One flat brick front with the same windows, running down the whole street",
+          "caption": "Willemsparkweg, by nos. 29 to 41 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-middle-after.jpg",
+          "alt": "Brick houses with iron balconies, pointed gables and yellow arches, and a tall copper-brown and black clothes shop",
+          "caption": "Willemsparkweg, by nos. 29 to 41 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-east-before.jpg",
+          "alt": "A row of equal brick houses four storeys high with grey bays",
+          "caption": "Willemsparkweg, by nos. 13 to 27 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-east-after.jpg",
+          "alt": "A black and a white shop front two storeys high, then a grey house with a stepped gable, brick houses and a white one",
+          "caption": "Willemsparkweg, by nos. 13 to 27 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The Ceintuurbaan, house by house",
       "text": "198 houses on the Ceintuurbaan now have their own fronts, read from street photos: brick houses with white corner blocks and iron balconies, wooden gables, white bays, narrow houses with deep porches, and hoisting dormers along the roofs. Before, long stretches wore one made-up front. The shops are open, as before.",
       "where": [

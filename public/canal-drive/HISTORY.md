@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The Willemsparkweg, house by house (2026-12-26)
+
+- **What:** 199 houses that still wore generated fronts are 33 hand-made rows (`willemspark-even-builder.ts`, `willemspark-odd-builder.ts`), read from street photos of 2019 to 2025, with live shops: David approved
+  live shop fronts on all five streets of this round on a card that day. This is the last of the five.
+- **Shared pieces:** `willemspark-kit.ts` has the gables (`curls`, `wedge`, `stair`, `flight`, `spire`), `hips` to join roofs where two streets meet, `whole` for a free-standing house and `longCorner` for a corner house with
+  a long middle side.
+- **Left alone:** nos. 1 and 4-6 already have models. Still generated, for want of a photo: 8-10, the small shop beside 160 and the kiosk beside 75.
+- **Not shops:** nos. 142 (a dental practice) and 205 (a small hotel) are plain house fronts and are in `notShops.ts` now.
+- **Awnings** start at 4.05 m on a live shop, or they cover the name board. **Long balconies** use `railing`: loose bars side by side looked like a black board from the bike.
+
 ## The Ceintuurbaan, house by house (2026-12-26)
 
 - **What:** 198 houses that still wore generated fronts are 35 hand-made rows (`ceintuur-even-builder.ts`, `ceintuur-odd-builder.ts`), read from street photos of 2019 to 2025, with live shops: David approved
