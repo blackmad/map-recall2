@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Beds that flash less from a distance (2026-12-26)
+
+- **Fault:** the photographed leaves (PR 809, 917) have strong light and dark inside them. From about 10 m on that is finer than a pixel, so beds, wall plants and pots flashed while riding.
+  Nine frames 7 cm apart at 1440 x 900, jumps there and back per 100,000 pixels in the band 10 to 40 m away: OLVG junction 156 with the old drawn plants, 2,453 with the new ones.
+- **Fix:** `calmFar` in freePlants/pack.ts, in every material that draws from the pack's picture: a leaf drawn small takes its colour half from a coarser level. The picture's anisotropy goes from 4 to 1.
+  OLVG 2,453 to 1,350, Buitenveldert 4,831 to 3,184, a street with beds 1,453 to 1,214 (much of the rest there is windows), a phone with the beds switched on 334 to 266.
+- **Tried and dropped:** reading the whole texel, outline too, from a coarser level flashes no less at full sharpness and closes the gaps between leaves: bushes looked like cabbages at low sharpness.
+  Half way to the average colour (1,037) made far bushes pale and smooth. What is left comes from the leaves' outlines and their shading.
+- Measure at the screen's own sharpness: at half of it the flashing and the lumps both look worse than they are.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
