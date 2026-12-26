@@ -62,6 +62,15 @@ export function copingBase(hard: readonly MeshArrays[], green: readonly MeshArra
   return Object.assign(at, { highest, green: (x: number, y: number) => onGreen(x, y) > onHard(x, y) });
 }
 
+/** The paving alone, without the land and the kerbs. */
+export const PAVED: readonly GroundLayer[] = COPING_ON.filter(l => l !== 'land' && l !== 'bare' && l !== 'kerb');
+/** The top of the paving as it is drawn near these shores, -Infinity where none is. */
+export function pavedTop(paved: readonly MeshArrays[], shores: readonly (readonly Vec2[])[]): HeightFn {
+  if (!shores.length) return () => -Infinity;
+  const h = nearLines(paved, shores);
+  return drawnOver(h.mesh, h.box);
+}
+
 /** Every this far (m) along a shore the buried coping is asked for; and how deep (m) it lies before it counts. */
 const ASK_M = 0.25, BURIED_M = 0.002;
 /**

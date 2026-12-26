@@ -17,15 +17,16 @@ const SWEEPS = 12;
 /**
  * The mask's distances with the cut moved on to these shores (land right of a→b). Only points beside a wrong answer change;
  * the outside wins where both cannot be had (a pier narrower than the raster), since the coping covers the inside.
+ * `keep(x, y)`: land outside the shore that is meant to be there (a quay head the survey has in the mapped water).
  */
-export function trueToShores(m: WaterMask, shores: readonly (readonly Vec2[])[], rect: readonly [number, number, number, number]): Float32Array {
+export function trueToShores(m: WaterMask, shores: readonly (readonly Vec2[])[], rect: readonly [number, number, number, number], keep?: (x: number, y: number) => boolean): Float32Array {
   const { x0, y0, res, width: w, height: h, range } = m, s = Float32Array.from(m.sdf);
   const ask: number[] = [];
   for (const l of shores) for (let k = 0; k + 1 < l.length; k++) {
     const [ax, ay] = l[k], dx = l[k + 1][0] - ax, dy = l[k + 1][1] - ay, len = Math.hypot(dx, dy);
     if (len < 1e-3 || Math.max(ax, ax + dx) < rect[0] || Math.min(ax, ax + dx) > rect[2] || Math.max(ay, ay + dy) < rect[1] || Math.min(ay, ay + dy) > rect[3]) continue;
     const nx = dy / len, ny = -dx / len, n = Math.max(1, Math.ceil(len / ASK_M));
-    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n; ask.push(ax + dx * t, ay + dy * t, nx, ny); }
+    for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = ax + dx * t, y = ay + dy * t; if (!keep?.(x - nx * OUTSIDE_M, y - ny * OUTSIDE_M)) ask.push(x, y, nx, ny); }
   }
   /** Moves the field at a point to `want`, by the least change of the four raster points round it, when it lies on the wrong side of it. */
   const hold = (x: number, y: number, want: number): boolean => {

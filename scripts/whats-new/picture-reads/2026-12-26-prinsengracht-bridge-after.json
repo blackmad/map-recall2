@@ -1,0 +1,26 @@
+{
+ "pic": "2026-12-26-prinsengracht-bridge-after",
+ "sha": "8e37ffbd2333e1ff",
+ "at": "52.362524,4.887989,1",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "corner-red-front (52-62 % from the left)",
+   "what": "4 % of the front is wall left of the windows, 39 % right; the photo has them centred",
+   "answer": "not a fault: the wall right of the windows is the rounded corner of the house"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "broken, jagged lumps of pavement and kerb at the left water's edge",
+   "answer": "known: the left corner of the same bridge, folded paving over a grey block; in TODO \"P1 bridges\""
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "lumpy bulge in the pavement surface at the foot of the right bridge railing",
+   "answer": "known: the pavement has to come down from the bridge to the quay there and does so steeply; in TODO \"P1 bridges\""
+  }
+ ]
+}

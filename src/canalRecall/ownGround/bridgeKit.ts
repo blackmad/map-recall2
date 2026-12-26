@@ -289,6 +289,10 @@ export interface KitInput {
   lateralTol?: number;
   /** Triangle budget override (tests). */
   budget?: number;
+  /** The stone edge and the railing run to the end of the face over the water, and say where (KitFeet.wings, bridgeWings.ts). */
+  wings?: boolean;
+  /** Canal with no street over it: an end wall is drawn only where it has land on one side. */
+  openWater?: (x: number, y: number) => boolean;
   /** Per-bridge facts (bridgeFacts): arch count, shapes, openings, family, parapet, named tier. */
   facts?: BridgeFacts | null;
   /** Stations of the lamp columns (set by the builder: over the piers between measured openings). */
@@ -317,9 +321,15 @@ export interface KitInfo { kind: BridgeKind; triangles: number; level: number; r
  * Where the body stands in the water, for what joins it (bridgeFeet.ts): on each side [left, right] the first and last point
  * whose face goes down to the water, and the outer edges of the openings (null: no arches).
  */
-export interface KitFeet { face: [[Vec2, Vec2], [Vec2, Vec2]]; open: [[Vec2, Vec2], [Vec2, Vec2]] | null }
+export interface KitFeet {
+  face: [[Vec2, Vec2], [Vec2, Vec2]]; open: [[Vec2, Vec2], [Vec2, Vec2]] | null;
+  /** The ends of the stone edge at the quays (`at` the outer corner, `z` its top, `away` from the bridge along it) and of the railing on it, for bridgeWings.ts. `levels`: the rails over the stone. */
+  wings?: { at: Vec2; z: number; away: Vec2; rail?: { p: [number, number, number]; inset: number; post: number; half: number; levels: number[]; colour: RGB } }[];
+}
 
 const BURY = 0.4;
+/** The parapet runs on to the end of the face over the water when that lies this near its own end, m. */
+const WING_REACH_M = 3;
 /** Stone coping band on an arch face, metres under the deck edge: as deep as the quay's (water.ts quayWallMesh), which it runs on into. */
 export const COPE_M = 0.25;
 /** Arch ring (voussoir band) depth, metres. */
@@ -825,7 +835,10 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
     for (const { land, toWater } of changes) {
       const u = [land.n[1] * toWater, -land.n[0] * toWater, 0], ext = 0.4, top = Math.min(land.zL, land.zR) - 0.05, bot = input.slabOnly ? top - thickness + 0.05 : waterZ - 0.4;
       const A: Vec2 = [land.L[0] + land.n[0] * ext, land.L[1] + land.n[1] * ext], B: Vec2 = [land.R[0] - land.n[0] * ext, land.R[1] - land.n[1] * ext];
-      face(m, [[A[0], A[1], top], [B[0], B[1], top], [B[0], B[1], bot], [A[0], A[1], bot]], MASONRY.quay, u);
+      for (const [f0, f1] of onLand(A, B, u, input.openWater)) {
+        const a: Vec2 = [A[0] + (B[0] - A[0]) * f0, A[1] + (B[1] - A[1]) * f0], b: Vec2 = [A[0] + (B[0] - A[0]) * f1, A[1] + (B[1] - A[1]) * f1];
+        face(m, [[a[0], a[1], top], [b[0], b[1], top], [b[0], b[1], bot], [a[0], a[1], bot]], MASONRY.quay, u);
+      }
       info.abutments++;
     }
   }
@@ -839,7 +852,7 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
 
   const tEnds = m.indices.length / 3;
   // Parapet and railings over the deck span.
-  if (lv.railings || lv.inner) parapet(m, arches.length > 1 ? { ...input, lampsAt: arches.slice(1).map((a, j) => (arches[j].s1 + a.s0) / 2) } : input, lv, st, info, fascia);
+  if (lv.railings || lv.inner) parapet(m, arches.length > 1 ? { ...input, lampsAt: arches.slice(1).map((a, j) => (arches[j].s1 + a.s0) / 2) } : input, lv, st, info, fascia, input.wings && info.feet ? wetAt : undefined);
   // The far ring keeps a shaped truss as its silhouette: the top chord along each side and the two end posts.
   if (input.lod === 1 && TRUSS_SHAPE[input.id] && TRUSS_PARAPET.has(input.id)) trussSilhouette(m, input, fascia);
   info.triangles = m.indices.length / 3;
@@ -865,8 +878,23 @@ function trussSilhouette(m: MeshArrays, input: KitInput, fascia: RGB): void {
   }
 }
 
+/**
+ * The stretches of the wall A–B, as fractions, that have land on one side: a deck that ends, or meets its bank askew, over a
+ * canal that goes on under the square beside it had its end wall standing across the passage (the Muntsluis).
+ */
+function onLand(A: Vec2, B: Vec2, u: readonly number[], water?: (x: number, y: number) => boolean): [number, number][] {
+  if (!water) return [[0, 1]];
+  const n = Math.max(1, Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1]) / 0.5)), out: [number, number][] = [];
+  for (let k = 0; k < n; k++) {
+    const x = A[0] + (B[0] - A[0]) * (k + 0.5) / n, y = A[1] + (B[1] - A[1]) * (k + 0.5) / n, last = out[out.length - 1];
+    if ([-1, 1].every(d => water(x + u[0] * d, y + u[1] * d))) continue;
+    if (last && last[1] === k / n) last[1] = (k + 1) / n; else out.push([k / n, (k + 1) / n]);
+  }
+  return out;
+}
+
 /** Parapet (plinth, coping or edge upstand), posts, rails and lamps on both edges of the deck span. */
-function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[], info: KitInfo, fascia: RGB): void {
+function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[], info: KitInfo, fascia: RGB, faceAt?: readonly (readonly [number, number])[]): void {
   const { rows, kind } = input, C = KIT_COLOURS;
   const [g0, g1] = [Math.max(rows[0].s, input.parapet[0]), Math.min(rows[rows.length - 1].s, input.parapet[1])];
   if (g1 - g0 < 1) return;
@@ -921,7 +949,18 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
       runs.splice(0, runs.length, ...[...outside, [trussSpan[0], trussSpan[1]] as [number, number]].sort((x, y) => x[0] - y[0]));
     }
     for (let piece = 0; piece < runs.length; piece++) {
-    const [p0, p1] = runs[piece];
+    let [p0, p1] = runs[piece];
+    // The face goes on a metre or so past the parapet's range, bare brick beside the quay's stone edge.
+    const wet = faceAt?.[side > 0 ? 0 : 1], winged = !!wet && kind !== 'footbridge' && !brickRail && !TRUSS_PARAPET.has(input.id) && !input.dry;
+    const goesOn = (from: number, to: number) => {
+      const a = rowAt(rows, from), b = rowAt(rows, to), e = side > 0 ? [a.L, b.L] : [a.R, b.R], along = Math.abs(to - from);
+      return along < WING_REACH_M && Math.abs((e[1][0] - e[0][0]) * a.n[0] + (e[1][1] - e[0][1]) * a.n[1]) <= along * 0.5;
+    };
+    // An end is a corner with the quay when the face ends near it, whether the edge goes on straight or turns in under the street.
+    const corner = [winged && piece === 0 && Math.abs(p0 - wet![0]) < WING_REACH_M, winged && piece === runs.length - 1 && Math.abs(p1 - wet![1]) < WING_REACH_M];
+    const ends = winged ? [piece === 0 && goesOn(p0, wet![0]), piece === runs.length - 1 && goesOn(p1, wet![1])] : [false, false];
+    if (ends[0]) p0 = Math.min(p0, wet![0]);
+    if (ends[1]) p1 = Math.max(p1, wet![1]);
     const onTruss = !trussSpan || ((p0 + p1) / 2 > trussSpan[0] && (p0 + p1) / 2 < trussSpan[1]);
     const P = [p0, ...st.filter(s => s > p0 + 0.04 && s < p1 - 0.04), p1].map(s => rowAt(rows, s));
     const railSpine = railStations.filter(s => s > p0 + 0.3 && s < p1 - 0.3);
@@ -1004,6 +1043,12 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
       const a = knots[i], b = knots[i + 1];
       beam(m, [a.c[0], a.c[1], a.z + h], [b.c[0], b.c[1], b.z + h], h >= RAILING.height - 0.1 ? style.rail * 1.4 : style.rail, style.railCol, true);
     }
+    if (info.feet) corner.forEach((on, k) => {
+      if (!on) return;
+      const s = k ? p1 : p0, q = rowAt(rows, s), n = rowAt(rows, k ? s - 0.5 : s + 0.5), e = edge(q), i = edge(n), l = Math.hypot(e[0] - i[0], e[1] - i[1]) || 1, cap = Math.min(style.plinth, 0.06);
+      const c = inward(q, style.width / 2);
+      (info.feet!.wings ??= []).push({ at: e, z: zt(q) + cap, away: [(e[0] - i[0]) / l, (e[1] - i[1]) / l], ...(cls === 'iron-rail' || !cls ? { rail: { p: [c[0], c[1], zt(q) + cap], inset: style.width / 2, post: style.post, half: style.rail, levels: levels.map(h => h - cap), colour: style.railCol } } : {}) });
+    });
     // Balusters (stone balustrade, named tier, full detail): a flat stone baluster every 0.45 m between the plinth and the rail, outer face only.
     if (cls === 'stone-balustrade' && facts?.named && lv.postStep <= 1.5) {
       const nb = Math.floor(len / 0.45);

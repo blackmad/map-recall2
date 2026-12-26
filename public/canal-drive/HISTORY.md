@@ -1,5 +1,40 @@
 # Canal Recall — what is built
 
+## The pavement reaches the quay beside a bridge (2026-12-26)
+
+David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, BRU0038; also visible at the Bloemgracht): a pale wedge between the pavement and the quay's stone edge at a bridge's foot.
+- **Cause:** the survey's pavement ends at the back of the quay wall and the map's shore lies up to 3 m off it, so a strip of bare land lies between. On a level quay it passes for the wall's top; beside a bridge the
+  pavement climbs and the land does not, and the strip became a hole up to half a metre deep.
+- **Fix:** `cornerPaving.ts` lays the strip within 14 m of every bridge corner in the surface it lies against, from the stone edge to the pavement as drawn. Not where the survey has grass. Reaching the canal's
+  water further past the bridge's face was tried first and changed nothing: the wall follows the map's shore.
+- **Counted:** more than 2,000 bridge corners (2,125 counted in 124 of the 158 bridge cells, the rest not counted). The land beside ordinary quays is left as it is.
+- **Not paved:** a bank deeper than 70 cm (52.33466,4.93633), and the strip beside a cycle path is pavement, not red.
+- **Quay heads and the shore:** the heads are put into the land after it is cut to the shore (shoreMask.ts), so their edges spilled up to half a metre past the walls beside them; the land is cut once more, but for the heads. `past` in cell 0_0 went from 7 to 2 m.
+- **Second look (note 01e0bffd, Prinsengracht BRU0069):** the hole there showed only from the rider's own view, not from the note's point. The first strip left a tear and pale triangles: it met the pavement where the survey has its edge, not where it is drawn (up to 10 cm higher), and skipped corners between two feet. It now walks the drawn edge (`pavedTop`). A second tear was the deck's own side, kept at the deck's level on land past the parapet's end; it follows the street now (`onStreet`, decks.ts), pinned in `bridgeAndLaneSeams20261213.test.ts`. The Wismarbrug pin there now tells a slope from a step by looking every 5 cm where two points half a metre apart differ by 20 cm.
+- **Found on the way:** a surveyed pillar (viaduct-pillars-v1) stood in viaduct concrete before the arches of BRU0038; an arch bridge draws its own piers and gets none of those.
+
+## Bridges rest on their own quays (2026-12-26)
+
+David's notes: Leidsegracht 896f1a2c "parts are still not continuous", Muntsluis 660d6049 "is this too small the opening?", Bloemgracht f13db3ca "gap in railing",
+Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and the cause fixed everywhere.
+- **Quay heads** (`wetGround.ts` HEAD_CLEAR_M, option `quayHeads`): a bridge often rests on two brick heads that stand out from the quay. The survey has them as ground beside its
+  deck polygon, the OpenStreetMap water runs on over them. They were drawn only where the land lies 2 m over the water, so 148 of 1,627 bridges crossed the whole canal.
+  The city's bridge register (`doorvaartbreedte`) settles it: over the 62 listed ones ours was 9.0 m too wide on average, 4.4 m with the heads. Hennetjesbrug 20.9 to 10.5 m, register 9.8.
+  **When OSM water and the BGT survey disagree beside a bridge, the survey is right.** Opening the canal to the OSM shore at the Muntsluis was tried and was wrong.
+- **What stood in the passage:** a guessed pier for every 12 m of water where the survey has no pillar (221 beam bridges of 1,723; boat photos show none at 11 of 13 up to 35 m, and
+  real ones at all five looked at over 35 m, so `CLEAR_SPAN_M` 35), an end wall across a canal that goes on behind it (`onLand`), and land lifted under a surveyed bridge polygon.
+  The Muntsluis's passage is 6.5 m wide; the register says 5.5.
+- **The stone edge and the railing go on along the quay** (`bridgeWings.ts`): down in one slope of 1 in 10, the railing with it for 3 to 12 m (its corner may lie 1.1 m off the coping), as on the photos from the water.
+- **A stone edge without a back:** where the coping stands over its pavement it has a face on the street's side, but that face was wound to the canal, so one saw under the stone to the
+  water, everywhere in the city (`water.ts` "Facing inland").
+- **Railings that stepped:** past its own end the edge now goes straight on (`STRAIGHT_ON_M`), and a sideways jump of up to 1.5 m in the survey's outline is laid as a slant (`easeJumps`).
+- **Gaps:** walls that stood a little inland of their water found no level there and were built for the canals' (`waterBesideZ`), so in the polders they hung over their own water;
+  and the land's edge was checked only 10 m from a bridge's faces, now 16.
+- **Kept clear:** `check:footbridge-ends` against main showed a longer railing and a raised stone edge lying across paths; the railing stops where a path's own middle passes through it (`wingFree`) and the
+  stone stays low there (`PATH_FREE_M`). A deck with a road under it keeps its own ends (Ringweg-Noord).
+- **Counted on 949 bridges:** stepped railings 56 to 10, places to see in behind a wall 38 to 22 (from 29 bridges to 18; from up to 7 m2 to slits under 1 m2, one bridge aside), railing
+  24.7 to 25.2 km on the bridges themselves. `bridge-join-faults.ts` cuts walls at 0.6 m over the bridge's own water.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
