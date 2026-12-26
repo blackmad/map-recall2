@@ -105,7 +105,7 @@ test('at a landed end the pavement of the street below is cut from under the bri
 });
 
 test('a street just under the land grid is lifted onto it, a path deep under the bridge is not', () => {
-  assert.equal(liftToGrid(-0.1), 0); assert.equal(liftToGrid(0.1), 0.1); assert.equal(liftToGrid(0.6), 0); assert.equal(liftToGrid(3), 0);
+  assert.equal(liftToGrid(-0.1), 0); assert.equal(liftToGrid(0.1), 0.1); assert.equal(liftToGrid(0.15), 0.15); assert.equal(liftToGrid(0.3), 0); assert.equal(liftToGrid(3), 0);
   for (let d = 0; d < 1; d += 0.01) assert.ok(Math.abs(liftToGrid(d + 0.01) - liftToGrid(d)) < 0.011, 'no step');
 });
 

@@ -453,8 +453,11 @@ export function kitDeck(deck: DeckSurface): DeckSurface {
   return { ...deck, profile: { ...deck.profile, deck: core }, span: [Math.max(deck.span[0], core[0]), Math.min(deck.span[1], core[1])] };
 }
 
-/** How far a street this much under the land grid is lifted, metres: onto it up to 15 cm; from 30 cm less and less, and from 60 cm (a path under the bridge) not at all. */
-export const liftToGrid = (under: number): number => (under <= 0 ? 0 : Math.min(under, 0.15) * Math.max(0, Math.min(1, (0.6 - under) / 0.3)));
+/**
+ * How far a street this much under the land grid is lifted, metres: onto it up to 15 cm, from there less and less, and from 30 cm not at all.
+ * Lifted by 15 cm still at 30, a bumpy street by the Europaboulevard got steps where the grid leaves it (52.339031, 4.890802).
+ */
+export const liftToGrid = (under: number): number => (under <= 0 ? 0 : Math.min(under, Math.max(0, 0.3 - under)));
 
 /** The footprints of the decks standing over streets (stackDecks.ts), as far as they stand off the ground: at a landing the street is the ground's. */
 const FOOT_CLEAR_M = 0.75;

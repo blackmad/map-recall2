@@ -28,6 +28,8 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- The lift of a street onto the land grid runs out at 30 cm, not 60: on a bumpy street it made steps of its own, up to 15 cm where the grid
+  leaves the street (Europaboulevard, 52.339031, 4.890802). Not counted yet.
 - The wider cut goes for raised carriageways alone: a raised verge over a car park is itself left out for the car park, and with both gone
   there was a hole of 20 m² (52.315325, 4.955911). Open: a corner of footway still falls at 52.405859, 4.922171.
 - Tried and taken back, no counter moved: letting the land grid take over from the relief gradually past a line, and stretching two
