@@ -10,6 +10,7 @@ import { gunzipSync } from 'node:zlib';
 import { decodeGreens, type GreenTile } from '../../src/canalRecall/frontGreens/extract.ts';
 import { CELL_M } from '../../src/canalRecall/frontGreens/frontMask.ts';
 import { encodeFronts, grounded, leafTone, tuftsOf, type Tuft } from '../../src/canalRecall/frontGreens/leaves.ts';
+import { underEave } from '../../src/canalRecall/frontGreens/lowEaves.ts';
 import { GREEN_SHADE } from '../../src/canalRecall/frontGreens/models.ts';
 import { toLocal } from '../../src/canalRecall/terraces/extract.ts';
 import type { FrontMasks } from './read-fronts.ts';
@@ -53,6 +54,7 @@ for (const f of readdirSync(READ).filter(n => n.endsWith('.json') && existsSync(
       const foots = new Map<number, (typeof cells)[number]>(); for (const c of cells) if (c.z < (foots.get(c.u)?.z ?? 99)) foots.set(c.u, c);
       for (const [u, z] of sure[i][j][1]) { const above = foots.get(u); if (above && z < above.z) cells.push({ ...above, z }); }
       cells = cells.filter(c => (c.z + 1) * CELL_M <= CROWN_M || !tall.some(t => Math.abs(t - (c.u + 0.5) * CELL_M) < TREE_M));
+      cells = cells.filter(c => { const u = (c.u + 0.5) * CELL_M; return underEave(a[0] + dir[0] * u, a[1] + dir[1] * u, (c.z + 0.5) * CELL_M); });
       const foot = Math.min(...cells.map(c => c.z)) * CELL_M, top = (Math.max(...cells.map(c => c.z)) + 1) * CELL_M;
       if (cells.length < 3 || (foot > 1.75 && tall.length)) { count.crown++; continue; }
       if (top <= CELL_M) { count.moss++; continue; }

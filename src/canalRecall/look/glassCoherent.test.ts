@@ -61,7 +61,8 @@ test('programs: glassView off is untouched by the coherence flag; on, one progra
     assert.equal(coh.defines, old.defines, 'no define');
     assert.ok(old.fs.includes(GLASS_VIEW_GLSL.trim()) && !old.fs.includes('cityGlassHouse'), 'the per-window program carries the shipped view text');
     assert.ok(coh.fs.includes(GLASS_VIEW_COHERENT_GLSL.trim()) && coh.fs.includes('cityGlassHouse'));
-    const fetches = (s: string) => (s.match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
+    // The one exception is the pictures in the living rooms (homeArt.ts), sampled on a picture's own pixels.
+    const fetches = (s: string) => (s.replace('textureGrad(homeArt,', '').match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
     assert.equal(fetches(coh.fs), fetches(old.fs), 'no texture sample added');
   }
   // As many programs on as off: the coherence flag swaps the glass-view programs one for one.

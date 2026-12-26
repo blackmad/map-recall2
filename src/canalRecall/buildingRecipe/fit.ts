@@ -652,7 +652,9 @@ function layoutFront(f: FrontIntent, width: number, heightTop: number, era: {pre
   const shopSpans: [number, number][] = [];
   let shopGlass: [number, number] | null = null, shopZone: [number, number] | null = null, entrance: Layout['entrance'] = null, riserTopM = 0;
   if (sf) {
-    const h = heights[0], pier = SHOP.pierM + 0.02, shopH = h + (twoStorey ? heights[1] : 0);
+    // A retail slot's void runs to the party jambs (RETAIL_VOID.pierM): Amsterdam puis span the house wall to wall, and the
+    // 0.32 m shopfront pier left brick strips beside every live front (David 2026-12-25, Kinkerstraat 21 and Haarlemmerdijk 31-33).
+    const h = heights[0], pier = f.retailSlot !== undefined ? RETAIL_VOID.pierM + 0.02 : SHOP.pierM + 0.02, shopH = h + (twoStorey ? heights[1] : 0);
     let left = pier, right = width - pier;
     if (shopEdge) { left = shopEdge[0] + pier; right = shopEdge[1] - pier; }
     if (rd) {

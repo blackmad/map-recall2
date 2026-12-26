@@ -94,6 +94,8 @@ export type Style = {
   /** extra parts drawn on each front after the kit's (porches, crowns, hoist beams, hexagon surrounds), on the front's frame */
   /** outlines of the other parts of a complex split into several models: walls on them are drawn plain (no front) */
   seam?: number[][][];
+  /** `false`: a window split at a wall piece's end keeps a jamb at the split (hand-block-kit `Front.joinSplit`) */
+  joinSplit?: boolean;
   /** an opening may straddle the seam between two wall pieces of its run (3DBAG cuts these fronts into 1.5-5 m pieces; the
    * kit cuts the opening on each piece, the seam reads as a mullion) as long as pieces tall enough cover its whole width;
    * absent: an opening stands on one piece, 0.12 m clear of its ends */
@@ -396,6 +398,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
   for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
   const kept = new Set(wins.map(w => Math.round(w.s * 100)));
   return {
+    ...(st.joinSplit === false ? {joinSplit: false} : {}),
     tag: `${st.tag}${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true,
     segs: [{s: [0, e.len], bands: st.bandsFor?.(e, top) ?? (st.groundBand ? [[st.groundBand, st.plinth], [99, st.brick]] : [[0.1, st.plinth], [99, st.brick]]), wins}],
     extra: (b: BuildingTools, F: FR) => {

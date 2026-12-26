@@ -1,0 +1,18 @@
+{
+ "pair": "wn-quay-stone-edge",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "in the before a spike of the edge stone cuts into the paving, a sliver of paving cuts back and a thin line crosses the stone; in the after the stone is one even band that meets the paving in a straight line",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "593e5ca7c1f8479f8be8ccc727b322cf1f3216b9",
+   "after": "72c6a874ca0f3bde8cd32d1f8fa03f0e5d2a80ee"
+  }
+ ],
+ "answer": "winner: 2"
+}
