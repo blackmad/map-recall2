@@ -28,6 +28,9 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- Two decks that share a side line each carry the street 30 cm past it. They stopped just short of it, and the ground below came through: a slot
+  some 20 cm wide along the viaduct, up to 3.5 m deep (Gooiseweg, 52.318672, 4.961664; 7_-5, 52.332372, 5.014776). It was there before the side
+  lines too. Measured each 2 m along all 195 lines: dips over 10 cm 1,686 to 20, over 50 cm 975 to 3. Not counted yet.
 - Beside a declared end the relief takes over from the land grid only where it lies over 10 cm higher: less is the height data's own
   unevenness (-4_-1, 52.365752, 4.842088). Measured over all 501 ends: steps of 10 to 50 cm 56,421 to 55,615, the repair the same. Not counted yet.
 - At a slanted end the bridge's own pavement keeps the deck's level: a footway that runs up to the line and is under 2 m clear is no path

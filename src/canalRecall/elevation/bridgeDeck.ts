@@ -148,7 +148,7 @@ export interface DeckProfile {
    * Declared side lines (deckEnds.json): where another deck lies against this one, the deck leans evenly from its own line to the
    * height both take where they touch. Per station and side: `d` how far off the line that is, `z` how much higher (0: level across).
    */
-  leans?: { left: { d: Float64Array; z: Float64Array }; right: { d: Float64Array; z: Float64Array } };
+  leans?: { left: { d: Float64Array; z: Float64Array; /** 1 where the line runs beside this station. */ met?: Uint8Array }; right: { d: Float64Array; z: Float64Array; met?: Uint8Array } };
   /** How far a joined end runs on past its line, per metre beside the centreline on the outside of the bend there: the tangent of half the bend, positive where that is the left side along the piece (stackDecks.ts). */
   joinTurns?: readonly [number, number];
 }

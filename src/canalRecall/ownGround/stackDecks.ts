@@ -42,7 +42,7 @@ export const DECK_SIDES = ENDS.sides as unknown as readonly DeckSide[];
 export const SIDE_FADE_M = 8;
 /** DeckProfile.leans from the side lines (scene coordinates) of a deck with stations x, y, its top at `top`. */
 export function leansOf(x: ArrayLike<number>, y: ArrayLike<number>, top: ArrayLike<number>, sides: readonly { pts: readonly Vec2[]; z: readonly number[] }[]): NonNullable<DeckProfile['leans']> {
-  const n = x.length, side = () => ({ d: new Float64Array(n).fill(1), z: new Float64Array(n) }), out = { left: side(), right: side() }, near = { left: new Float64Array(n).fill(Infinity), right: new Float64Array(n).fill(Infinity) };
+  const n = x.length, side = () => ({ d: new Float64Array(n).fill(1), z: new Float64Array(n), met: new Uint8Array(n) }), out = { left: side(), right: side() }, near = { left: new Float64Array(n).fill(Infinity), right: new Float64Array(n).fill(Infinity) };
   for (const { pts, z } of sides) for (let i = 0; i < n; i++) {
     const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), ax = x[b] - x[a], ay = y[b] - y[a], l = Math.hypot(ax, ay) || 1;
     let best = Infinity, px = 0, py = 0, pz = 0;
@@ -52,9 +52,21 @@ export function leansOf(x: ArrayLike<number>, y: ArrayLike<number>, top: ArrayLi
     }
     const along = Math.abs((px - x[i]) * ax + (py - y[i]) * ay) / l, across = (ax * (py - y[i]) - ay * (px - x[i])) / l, on = across >= 0 ? 'left' : 'right', d = Math.abs(across);
     if (along >= SIDE_FADE_M || d >= near[on][i]) continue;
-    near[on][i] = d; out[on].d[i] = Math.max(0.5, d); out[on].z[i] = (pz - top[i]) * Math.min(1, 2 * (1 - along / SIDE_FADE_M));
+    near[on][i] = d; out[on].d[i] = Math.max(0.5, d); out[on].z[i] = (pz - top[i]) * Math.min(1, 2 * (1 - along / SIDE_FADE_M)); out[on].met[i] = along < 1 ? 1 : 0;
   }
   return out;
+}
+/** Two decks that share a side line each lift the street this far past it, metres. */
+export const SEAM_M = 0.3;
+/**
+ * The edges for the lift alone (DeckProfile.rideEdges) of a deck with side lines. Each deck stopped a few centimetres short of the line,
+ * and the ground below came through between them: a slot 20 cm wide and up to 3.5 m deep along the viaduct (52.318672, 4.961664).
+ */
+export function seamEdges(p: Pick<DeckProfile, 'halfWidth' | 'edges' | 'rideEdges' | 'leans'>): { left: Float64Array; right: Float64Array } | null {
+  if (!p.leans) return null;
+  let any = false; const from = p.rideEdges ?? p.edges, one = (on: 'left' | 'right') => Float64Array.from(p.halfWidth, (hw, i) => { const w = Math.max(hw, from?.[on][i] ?? 0), { d, met } = p.leans![on]; if (!met?.[i] || w >= d[i] + SEAM_M) return w; any = true; return d[i] + SEAM_M; });
+  const left = one('left'), right = one('right');
+  return any ? { left, right } : null;
 }
 /** What drapes on the land asks the relief itself this near a declared line, metres: the land grid's quads are 5 m. */
 export const END_NEAR_M = 7.5;

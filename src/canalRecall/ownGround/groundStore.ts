@@ -105,7 +105,7 @@ import { FLOORS_OFF, UNDER_RAIL_FLOORS, fillOnFloor, floorsOffRecords, underRail
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { SURVEYED_STREETS } from './surveyedUnder.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_ROAD_DECK_RECORDS, decksOverFloors, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, DECK_ENDS, DECK_SIDES, deckEndsNear, placeStackDecks, raisedPast, reachesPiece, stackDeckProfile, standingReaches, type DeckEnd, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
+import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, DECK_ENDS, DECK_SIDES, deckEndsNear, placeStackDecks, raisedPast, reachesPiece, seamEdges, stackDeckProfile, standingReaches, type DeckEnd, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
 import { LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput, bankPasses, narrowOnSurvey } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, footwaysAtEnd, holeCarry, holeCrossStations, WALK_UNDER_M, surveyDeckCaps, endCarry, HOLE_CARRY_CROSS_M, squareEnds, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges, approachSides } from './bridgeGaps.js';
@@ -1497,6 +1497,7 @@ export class GroundStore {
           const ride = endLiftEdges(profile, (x, y) => END_LIFT_CLASSES.has(idx.classAt(x, y) ?? ''), this.deckGround, (x, y) => !!registeredDeckAt(this.registeredDecks, x, y), (x, y) => !!registeredDeckAt(this.railRings, x, y) || profiles.some(q => q !== profile && !!q.registered && stationDistance(q, x, y) <= Math.max(...q.halfWidth)));
           if (ride) { profile.rideEdges = ride; const b = edgesBox(profile, ride); profile.bbox = [Math.min(profile.bbox[0], b[0]), Math.min(profile.bbox[1], b[1]), Math.max(profile.bbox[2], b[2]), Math.max(profile.bbox[3], b[3])]; }
         }
+        const seam = seamEdges(profile); if (seam) { profile.rideEdges = seam; const b = edgesBox(profile, seam); profile.bbox = [Math.min(profile.bbox[0], b[0]), Math.min(profile.bbox[1], b[1]), Math.max(profile.bbox[2], b[2]), Math.max(profile.bbox[3], b[3])]; }
         if (profile.heldEnds) {
           // The road itself, not a path below: a path only where the ground lies at the deck's level already.
           const last = profile.s.length - 1, g0 = this.deckGround(profile.x[0], profile.y[0]), g1 = this.deckGround(profile.x[last], profile.y[last]), top = (i: number) => g0 + (g1 - g0) * profile.s[i] / (profile.s[last] || 1) + profile.h[i];

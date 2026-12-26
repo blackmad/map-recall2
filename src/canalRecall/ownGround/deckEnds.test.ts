@@ -1,7 +1,7 @@
 // The measured decks' declared ends and side lines (deckEnds.json, stage-deck-ends.ts; step 7).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, landedStretches, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
+import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, landedStretches, leansOf, placeStackDecks, seamEdges, SEAM_M, stackDeckProfile, type DeckEnd } from './stackDecks.js';
 import { endCarry, footwaysAtEnd } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
@@ -162,4 +162,12 @@ test('the footways at an end line are those across its whole width, at that end 
   const p = { x: Float64Array.from([0, 10, 20]), y: new Float64Array(3), s: Float64Array.from([0, 10, 20]), halfWidth: new Float64Array(3).fill(4) } as never;
   const foot = (x: number, y: number) => (x < 5 && y > 3 ? 7 : x > 15 && y < -3 ? 8 : -1);
   assert.deepEqual([...footwaysAtEnd(p, 0, foot)], [7]); assert.deepEqual([...footwaysAtEnd(p, 1, foot)], [8]);
+});
+
+test('two decks that share a side line both reach a little past it, on that side and along the line alone', () => {
+  const x = Float64Array.from({ length: 21 }, (_, i) => i * 2), y = new Float64Array(21), top = new Float64Array(21).fill(3);
+  const leans = leansOf(x, y, top, [{ pts: [[10, 4], [30, 4]], z: [3.1, 3.1] }]), halfWidth = new Float64Array(21).fill(3.9), e = seamEdges({ halfWidth, leans })!;
+  assert.ok(Math.abs(e.left[10] - (4 + SEAM_M)) < 1e-9); assert.equal(e.left[0], 3.9); assert.equal(e.left[20], 3.9); assert.equal(e.right[10], 3.9);
+  assert.equal(seamEdges({ halfWidth }), null);
+  assert.equal(seamEdges({ halfWidth: new Float64Array(21).fill(6), leans }), null, 'never narrower');
 });
