@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { endLook, endWallEdges, postwarEndsOn, type EndEdge } from './endWalls.ts';
+import { endLook, endWallEdges, formatReadEnd, openingsOnRun, parseReadEnd, postwarEndsOn, type EndEdge } from './endWalls.ts';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.ts';
 import { endWallProbe, layoutProbe } from '../threeBuildingMesh.ts';
 
@@ -63,4 +63,27 @@ test('mesh: both ends of a row are drawn as ends, without a door, and the switch
   };
   assert.deepEqual(build(true).ends, ['0:9', '2:9']);
   assert.deepEqual(build(false).ends, []);
+});
+
+test('a read wall: the text goes there and back, and a run going the other way sees it mirrored', () => {
+  const text = '116 93.109.14.31 d12.22.0.21', read = parseReadEnd(text)!;
+  assert.equal(formatReadEnd(read), text);
+  assert.equal(parseReadEnd('116 93.90.14.31'), null);
+  assert.equal(openingsOnRun(read, 4, 9, true), 'other', 'a jog beside it');
+  const seen = openingsOnRun(read, 11.6, 9, true), back = openingsOnRun(read, 11.6, 9, false);
+  assert.ok(seen !== 'other' && back !== 'other');
+  assert.ok(Math.abs(seen[0].a0 - 9.3) < 1e-9 && Math.abs(back[0].a1 - 2.3) < 1e-9);
+  const low = openingsOnRun(read, 11.6, 1.6, true);
+  assert.ok(low !== 'other' && low.every(o => o.headM <= 1.5), 'cut at the roof edge');
+});
+
+test('mesh: a read end wall draws its windows where the photo has them, and a wall read blank draws none', () => {
+  // The windows' glass on the right end wall (x = 18): the height and the place of every vertex that is no plain corner.
+  const at = (readEnd?: string) => {
+    const c = buildFeatureChunk(row(readEnd === undefined ? {} : { readEnd }) as never, 'photo', 'walls', new Float32Array([-20, -6, 40, -6, 24, -20, 24, 30])), out = new Set<string>();
+    for (let i = 0; i < c.positions.length; i += 3) if (Math.abs(c.positions[i] - 18) < 0.02) out.add(`${c.positions[i + 1].toFixed(1)},${c.positions[i + 2].toFixed(1)}`);
+    return out;
+  };
+  const blank = at('90'), column = at('90 60.75.10.25 60.75.38.53');
+  assert.ok(column.size > blank.size + 4, `${blank.size} ${column.size}`);
 });

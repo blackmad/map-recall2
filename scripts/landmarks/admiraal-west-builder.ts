@@ -36,6 +36,9 @@ export function buildAdmiraal85Row(_w: number, _d: number, b: BuildingTools) {
     {...F, bays: [{t: 0.6}, {t: 2.35, door: 0}, {t: 4.1}], tops: [block(1.58, 1.57, 13.25, y, [[0.6, 1.1], [2.35, 1.1]])], dormers: [3.95], pipe: 5.5, g: paint(6, {col: 'dark', shops: [shop(0.25, 2.9, 'dark', 0.8, 2.85, 0.4), shop(3.6, 4.7, 'dark', 0.35, 2.85, 0.4)], doors: doors(5.0, 1, 'dark')})},
     {...F, bays: [{t: 1.25}, {t: 3.0, door: 0}, {t: 4.75}], tops: [block(4.08, 1.96, 13.55, y, [[3.0, 1.1], [4.75, 1.1]])], dormers: [1.1], pipe: 0.25, g: paint(6, {col: 'dark', shops: [shop(1.3, 3.0, 'dark', 0.8, 2.85, 0.4), shop(3.4, 5.5, 'dark', 0.8, 2.85, 0.4)], doors: doors(0.45, 1, 'dark')})},
   ]);
+  // the single storey beside it, a terrace behind a low wall on its roof
+  front(b, [-11.87, 5.0], back, {S: [], slope: {eaves: 4.0, roof: 4.05, lean: 0.4}, band: null, gutter: 'coping', foot: 3.8, deep: 5.9, bays: [], g: {street: 'Jan Evertsenstraat', windows: [win(1.5, 1.15, 0.95, 3.1), win(3.75, 1.45, 0.95, 3.1)]},
+    more: (p, W) => { for (const t of [0.2, 3.1, W - 0.2]) p.box(t - 0.2, t + 0.2, 4.0, 4.9, -0.3, 0.02, 'brick'); p.box(0.4, W - 0.4, 4.7, 4.78, -0.18, -0.12, 'green'); for (let t = 0.55; t < W - 0.4; t += 0.24) if (Math.abs(t - 3.1) > 0.25) p.box(t - 0.02, t + 0.02, 4.05, 4.7, -0.17, -0.13, 'green'); }});
 }
 
 export function buildAdmiraal154Row(_w: number, _d: number, b: BuildingTools) {

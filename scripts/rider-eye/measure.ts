@@ -27,7 +27,7 @@ export interface Measured { name: string; build?: string; share: Record<Measure,
 
 export const HEIGHT = 600, CLICK_RADIUS = 0.09, BUILDING = 1000, OTHER = 999;
 /** The game's polygon offsets (gameGround.ts RED_OFFSET and RAIL_OFFSET; measure.test.ts holds them equal). */
-export const OFFSETS: Partial<Record<GroundLayer, number>> = { deckTop: 1, quay: 3.5, park: 1, wood: 1, square: 1, parking: 1, lawn: 1.2, garden: 1.2, bed: 1.4, shrub: 1.4, bark: 1.4, sand: 1.5, pond: 1.5, parkGravel: 1.7, parkPath: 1.7, bare: 1.3, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 4, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, kerb: 3.5, paint: 5, tram: 6, turf: 3.5, clay: 3.5, ballast: 3, track: 3 };
+export const OFFSETS: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, lawn: 1.2, garden: 1.2, bed: 1.4, shrub: 1.4, bark: 1.4, sand: 1.5, pond: 1.5, parkGravel: 1.7, parkPath: 1.7, bare: 1.3, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 4, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, kerb: 3.5, quay: 3.5, paint: 5, tram: 6, turf: 3.5, clay: 3.5, ballast: 3, track: 3 };
 const codeOf = (l: GroundLayer): number => { const i = GROUND_LAYERS.indexOf(l); return i < 0 ? OTHER : i + 1; };
 const C = Object.fromEntries(SURVEY_CLASSES.map((c, i) => [c, i])) as Record<SurveyClass, number>;
 const CLASS_OF = GROUND_LAYERS.map(l => (LAYER_CLASS[l] === undefined ? -1 : C[LAYER_CLASS[l]!]));

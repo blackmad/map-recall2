@@ -186,7 +186,7 @@ function stall(b: BuildingTools, p: Plot, index: number) {
   const deep = s.flat ? LAND + 0.6 : D, slope = Math.atan2(RISE, k / 2), len = Math.hypot(RISE, k / 2);
   const wallTop = (t: number) => s.flat ? WALL : WALL + RISE * (1 - Math.abs((t % k) / (k / 2) - 1));
   if (s.flat) {
-    box(0, W, WALL - 0.02, WALL + 0.16, -D, -deep, STEEL);
+    box(0, W, WALL, WALL + 0.16, -D, -deep, STEEL);
     for (let u = 1; u < W - 1; u += 1.7) for (let o = -D + 1; o < -deep - 1; o += 1.7) put(b, F.f, new T.ConeGeometry(0.75, 0.35, 4, 1).rotateY(Math.PI / 4), u, WALL + 0.32, o + 0.4, SHEET);
   }
   for (let i = 0; i < n; i++) {
@@ -220,4 +220,27 @@ function stall(b: BuildingTools, p: Plot, index: number) {
   slab(b, C.f, W / 2, y0, W - 0.08, 0.1, 0.1, bars, 0.09, true); slab(b, C.f, W / 2, WALL - 0.05, W - 0.08, 0.07, 0.1, bars, 0.09, true);
 }
 
-export function buildBloemenmarktStalls(_w: number, _d: number, b: BuildingTools) { footprints.plots.forEach((p, i) => stall(b, p, i)); }
+/** How far each stall's floor is moved to lie just over the pavement in front of it: at its left and its right end, metres. The street climbs to a
+ *  bridge at both ends of the market and lies lower in the middle; on one level the pavement covered the floors of the first two stalls and the last
+ *  one, up to 0.8 m deep, and the others stood 0.2 m above it (2026-12-26). Read from the game's own ground, the highest pavement along each stall. */
+export const STEPS: Record<string, [number, number]> = {
+  'Singel 600': [0.78, 0.53], 'Singel 602': [0.42, 0.12], 'Singel 604': [0, -0.17], 'Singel 606': [-0.19, -0.2], 'Singel 608': [-0.18, -0.18], 'Singel 610': [-0.19, -0.19],
+  'Singel 612': [-0.19, -0.17], 'Singel 614': [-0.17, -0.15], 'Singel 616': [-0.16, -0.18], 'Singel 618': [-0.19, -0.18], 'Singel 620': [-0.15, -0.12], 'Singel 622': [-0.13, -0.09],
+  'Singel 624': [-0.09, -0.05], 'Singel 626': [-0.03, 0.08], 'Singel 628': [0.08, 0.26], 'Singel 630': [0.34, 0.83],
+};
+/** The tools, with everything they add moved to the stall's own level: the floor slopes with the street, the roof stays level, and the barge's
+ *  bottom stays under the water. */
+function onStreet(b: BuildingTools, p: Plot, index: number): BuildingTools {
+  const r = rectOf(p, TRIMS[index].left, TRIMS[index].right), [left, right] = STEPS[p.address], add: BuildingTools['add'] = (g, c) => {
+    const at = g.getAttribute('position');
+    for (let i = 0; i < at.count; i++) {
+      const y = at.getY(i), u = Math.min(1, Math.max(0, ((at.getX(i) - r.c[0]) * r.a[0] + (at.getZ(i) - r.c[1]) * r.a[1]) / (2 * r.w) + 0.5));
+      const floor = left + (right - left) * u, up = Math.min(1, Math.max(0, y / WALL)), under = Math.min(1, Math.max(0, 1 + y / 1.97));
+      at.setY(i, y + (floor + ((left + right) / 2 - floor) * up) * under);
+    }
+    at.needsUpdate = true; b.add(g, c);
+  };
+  return {...b, add};
+}
+
+export function buildBloemenmarktStalls(_w: number, _d: number, b: BuildingTools) { footprints.plots.forEach((p, i) => stall(onStreet(b, p, i), p, i)); }

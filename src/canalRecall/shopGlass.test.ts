@@ -17,12 +17,14 @@ const build = (b: typeof hema, s: Float32Array, mode: 'walls' | 'rooms' | 'cellR
  * (integrate/20261206 at b8fc91cebd, before this lane) built them.
  */
 const BASE: Record<string, string> = {
+  // hema:walls and club:walls re-taken 2026-12-26 (were 0510d37bdac66a82, 1f371a4fd123e744): every shop door is drawn to be told
+  // from the panes beside it (PR 830, retailFront.ts doorUnit; David on Damrak 89, "will this shop still have a door?"). No room moved.
   // hema:rooms and hema:cellRooms re-taken 2026-12-22 (were 0b37fac839e357fb, 2159da351e13bebc): PR 566's unflagged HEMA
   // department windows (shopProps recipes-2.ts, `tpl === 'hema' && vi !== 0`: clothing, stationery, home textiles; David
   // 2026-12-21 "vary the windows") furnish HEMA's other windows; walls did not move.
   // hema:walls and club:walls re-taken 2026-12-22 (were b56868f060a8de1c, a14810e27a322a37): plain wall draws its brick to
   // scale and a pier beside a front takes the wall's colour (threeBuildingMesh.ts plainWallUv, pierTint); no room moved.
-  'hema:walls': '0510d37bdac66a82', 'hema:rooms': '676298eb5cf82454', 'hema:cellRooms': 'f06d0b8cc14e6b1f',
+  'hema:walls': '80ec56b6a3ca3722', 'hema:rooms': '676298eb5cf82454', 'hema:cellRooms': 'f06d0b8cc14e6b1f',
   // club:walls re-taken 2026-12-17 (was edbac1cfa1da5c73): the unflagged 12-13/14 storefront fixes on main (frontage clamp,
   // sign flush, fascia clearances) moved Club 204's walls; the other five digests did not move.
   // club:cellRooms re-taken 2026-12-19 (was 607afcad07c764c9): the unflagged wheel-sized torus in shopProps toTris.ts (PR 455,
@@ -35,7 +37,7 @@ const BASE: Record<string, string> = {
   // (bikes/cityBike.ts); its rooms and cell rooms did not move.
   // club:* walls and rooms re-taken 2026-12-25 (were 33526e398c6b0ef4, 4f53cda18c2baa0c): on both counts (bikes too): one of its
   // windows stands before a wall more than 0.3 m back and now gets its room too (threeBuildingMesh.ts KIT_ROOM_STEP_MAX_M).
-  'club:walls': '1f371a4fd123e744', 'club:rooms': 'cbdbcd823972bd79', 'club:cellRooms': '925aa4841851dfbd',
+  'club:walls': '14f4c84688754496', 'club:rooms': 'cbdbcd823972bd79', 'club:cellRooms': '925aa4841851dfbd',
 };
 // Lane storefront-20261217's flags (frontFit, paneGlass, frontTone, roomFade; default on, pinned in frontFit.test.ts).
 const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false, roomBackstop: false, cutColumns: false, businessRooms: false } as const;

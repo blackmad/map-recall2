@@ -139,8 +139,7 @@ export async function mount(root: El, url = './street-surveys-data/surveys.json'
 
 export function render(root: El, data: StreetSurveyData): void {
   const nav = h('nav', { class: 'streets', 'aria-label': 'Streets' }, ...data.streets.map(s => h('a', { href: `#${slug(s.street)}` }, s.street)));
-  const notice = h('p', { class: 'retired-note', role: 'note' }, `Retired from the game on ${RETIRED_SINCE}: the installed block faces and per-house models rendered as dark masses beside the generic extrusions, and recipe tiles (?recipeTiles=1) replace them. Every surveyed pand now draws as the generic city mesh. `,
-    h('code', {}, '?streetChunks=1'), ' draws the block faces again for comparison; ', h('code', {}, '?streetChunks=0'), ' the per-house models. The face intents stay as the recipe tiles\' input.');
+  const notice = h('p', { class: 'retired-note', role: 'note' }, `Since ${RETIRED_SINCE} the ride draws these houses in another way. Add `, h('code', {}, '?streetChunks=1'), ' to the address of the ride to see these rows in the street again.');
   root.replaceChildren(notice, nav, ...data.streets.map(streetSection));
   window.streetSurveys.faces = data.streets.reduce((s, x) => s + x.faces.length, 0);
   window.streetSurveys.houses = data.streets.reduce((s, x) => s + x.faces.reduce((t, f) => t + f.houses.length, 0), 0);

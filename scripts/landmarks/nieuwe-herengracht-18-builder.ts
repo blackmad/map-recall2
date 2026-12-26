@@ -25,7 +25,7 @@ export function buildNieuweHerengracht18(_w: number, _d: number, b: BuildingTool
   const annex: HipBox = {s: [-3.72, -0.03], d: [-0.3, -7.55], levels: [{y: 2.5, in: all(0)}, {y: 2.6, in: all(0.3)}]};
   const [L0, west, , east] = sides(P, main), [A0, , , Ae] = sides(P, annex);
   const cols = [-11.4, -8.12, -3.45, 3.45, 8.15, 11.4].map(s => ax + s), pil = [ax - 5.75, ax + 5.75];
-  const pair = (s: number, w: number, y: V2): Win => at(s, w, y, SASH(4, y[1] - y[0] > 2 ? 4 : 3));
+  const pair = (s: number, w: number, y: V2): Win => at(s, w, y, SASH(4, y[1] - y[0] > 2 ? 4 : 3, {stile: 0.11}));
   const dress = (t: BuildingTools, F: FR, s: number, w: number, y: V2) => { slab(t, F.f, s, y[0], 0.16, y[1] - y[0], 0.1, C.white, -0.13); slab(t, F.f, s, y[0] - 0.12, w + 0.2, 0.12, 0.13, C.hard, 0); fan(t, F, s, y[1], w, C.brick, 0.3); };
   const door: Win = at(ax, 2.0, [1.98, 4.24], DOOR());
   const f = front('nh18n', L0, [[2.55, C.base], [99, C.brick]], [...cols.flatMap(s => ROWS.map(y => pair(s, 1.62, y))), ...ROWS.slice(1).map(y => pair(ax, 1.7, y)), door, ...[cols[2], cols[3]].map(s => at(s, 1.7, [0.56, 1.82], SASH(6, 1))), ...[cols[0], cols[1], cols[4], cols[5]].map(s => at(s, 1.76, [0.16, 1.84], DOOR()))], (t, F) => {
@@ -56,7 +56,7 @@ export function buildNieuweHerengracht18(_w: number, _d: number, b: BuildingTool
     for (const s of pil) { slab(t, F.f, s, 3.2, 0.06, 1.0, 0.06, C.iron, 0.3); slab(t, F.f, s, 4.0, 0.05, 0.05, 0.24, C.iron, 0.12); slab(t, F.f, s, 3.2, 0.05, 0.05, 0.24, C.iron, 0.12); slab(t, F.f, s, 4.24, 0.32, 0.56, 0.3, C.base, 0.18); slab(t, F.f, s, 4.8, 0.44, 0.08, 0.42, C.iron, 0.12); slab(t, F.f, s, 4.88, 0.26, 0.14, 0.26, C.iron, 0.2); slab(t, F.f, s, 4.2, 0.36, 0.05, 0.34, C.iron, 0.16); }
     for (const s of [3.1, F.len - 3.1]) for (const back of [3.05, 21.1]) chimney(t, F, s, back, [16.9, 19.3], 1.2, 0.95, {brick: C.chimney, cap: C.hard}, 1.1);
   });
-  const small = (s: number, w: number, k: number): Win => at(s, w, ROWS[k], SASH(w > 1.4 ? 4 : 2, 4)), wide = [14.4, 18.4, 21.7];
+  const small = (s: number, w: number, k: number): Win => at(s, w, ROWS[k], SASH(w > 1.4 ? 4 : 2, 4, {stile: 0.11})), wide = [14.4, 18.4, 21.7];
   const plainCols = (t: BuildingTools, F: FR) => { longBand(t, F, 0, F.len, 2.55, 2.68, 0.09, C.base); for (const s of [0.56, F.len - 0.56]) rusticated(t, F, s, 1.08, [2.7, 12.55], 0.72, 0.1, C.brick); eaves(t, F, 12.55, 13.88, 0.6, C.stone); };
   const fe = front('nh18e', east, [[2.55, C.base], [99, C.brick]], [...wide.flatMap(s => ROWS.map((_, k) => small(s, 1.62, k))), ...ROWS.map((_, k) => small(11.1, 1.08, k)), small(8.2, 1.62, 2), at(5.2, 1.9, [11.2, 11.9], SASH(4, 1)), at(8.0, 0.9, [7.9, 8.3], SASH(2, 1)), at(8.0, 0.9, [4.4, 4.8], SASH(2, 1))], (t, F) => {
     plainCols(t, F); for (const s of wide) for (const y of ROWS) dress(t, F, s, 1.62, y); dress(t, F, 8.2, 1.62, ROWS[2]); for (const y of ROWS) { slab(t, F.f, 11.1, y[0] - 0.12, 1.24, 0.12, 0.13, C.hard, 0); fan(t, F, 11.1, y[1], 1.08, C.brick, 0.3); } for (const s of [11.3, 21.6]) dormer(t, F, s, 13.9, 1.5, 1.42, {trim: C.white, frame: C.frame, dark: C.dark}, {flat: true, out: 0, deep: 1.6}); for (const s of [11.3, 21.6]) dormerBars(t, F, s, 13.9, 1.5, 1.42, 0, 4, 3, C.white);
