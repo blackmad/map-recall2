@@ -752,7 +752,8 @@
     "check:city-life-places": "tsx scripts/city-life/place.ts --check",
     "city-life:credits": "tsx scripts/city-life/credits.ts",
     "check:flat-doors": "node --import tsx scripts/landmarks/flat-doors-report.ts",
-    "check:viaduct-pillars": "node --import tsx scripts/own-ground/check-viaduct-pillars.ts"
+    "check:viaduct-pillars": "node --import tsx scripts/own-ground/check-viaduct-pillars.ts",
+    "check:deck-joints": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-deck-joints.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Viaducts are one road again",
+      "text": "Long viaducts are drawn in pieces. Where two pieces met, a thin grey wall hung down to the street and you could see the sky through the road. Both are gone, at all 172 joints in the city.",
+      "where": [
+        4.81667,
+        52.39165
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-deck-joint-before.jpg",
+          "alt": "A thin grey wall hanging from a slot in the viaduct",
+          "caption": "Basisweg — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0,
+              0.06,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-after.jpg",
+          "alt": "The same viaduct in one piece on its pillar",
+          "caption": "Basisweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-2-before.jpg",
+          "alt": "A grey blade from the viaduct down to a traffic island",
+          "caption": "Basisweg, further east — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0,
+              0.08,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-2-after.jpg",
+          "alt": "The same traffic island with nothing hanging over it",
+          "caption": "Basisweg, further east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Climbing plants cover their wall again",
       "text": "Ivy, wisteria and other plants on house walls are one mass of small leaves. Since yesterday they showed as level rows of little bushes with bare wall in between, on about 42,000 stretches of wall across the city.",
       "where": [
