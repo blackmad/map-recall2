@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Roof items stay on their own roof (2026-12-26)
+
+- **Fault:** a white slab and two small pieces hung in the sky above the Brouwersgracht (52.377437,4.885952 heading 300): an air conditioner and two skylights
+  read from the aerial photo, 11 m beside pand 0363100012253897. Citywide 248 items beside 101 houses, up to 48 m away; 33,508 items on 14,051 roofs in all.
+- **Cause:** the items count from the outline's first corner. Where the game draws a house on a straightened outline (`joggedFronts.ts`), that outline may
+  start at another corner; and where a merged outline was split into houses on 22 December, the first corner is another house's.
+- **Fix (`furnitureOnOutline`, roofs/roofFurniture.ts):** items are carried over to the drawn outline, as pitched roofs already were (`planOnOutline`): 79
+  houses have them back on the roof. A reading with an item more than half a metre beside its house was made on another outline and is not drawn: 22 houses.
+  None is left outside. `scripts/roofs/build-roof-facts.mts` over those 22 would bring their items back.
+
 ## Floor bands beside described houses (2026-12-26)
 
 - **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
