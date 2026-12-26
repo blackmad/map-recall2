@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Four more churches get their real shape",
+      "text": "The Sloterkerk in Sloten has its arched door, stone pinnacles and the white wooden lantern under its spire. The Sint-Josephkerk in West, now an indoor playground, shows its concrete bell tower, the long canopy and the little chapel with glass eyes in its cone. The Andrieskerk in Buitenveldert has its folded roof and leaning windows, and the Bethelkerk in Noord its wall of glass between white bars beside an open steel bell frame. All four were plain blocks.",
+      "where": [
+        4.8858,
+        52.4144
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bethelkerk-before.jpg",
+          "alt": "An orange brick block with tall blind windows",
+          "caption": "Bethelkerk, Noord — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bethelkerk-after.jpg",
+          "alt": "A hall on concrete frames with a wall of glass in white bars and a steel bell frame beside it",
+          "caption": "Bethelkerk, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sloterkerk-before.jpg",
+          "alt": "A brick block with blind windows under a loose pointed roof",
+          "caption": "Sloterkerk, Sloten — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.0,
+              0.29,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sloterkerk-after.jpg",
+          "alt": "A brick church front with a green door under a white arch and tall arched windows",
+          "caption": "Sloterkerk, Sloten — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-josephkerk-before.jpg",
+          "alt": "A sand-coloured block with tall blind windows",
+          "caption": "Sint-Josephkerk, Erik de Roodestraat — Before",
+          "guard": {
+            "target": [
+              0.21,
+              0.0,
+              0.46,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-josephkerk-after.jpg",
+          "alt": "A concrete church with a canopy on posts and an eight-sided chapel under a cone with round lights",
+          "caption": "Sint-Josephkerk, Erik de Roodestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-andrieskerk-before.jpg",
+          "alt": "A plain brown block without windows",
+          "caption": "Andrieskerk, Buitenveldert — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.08,
+              0.55,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-andrieskerk-after.jpg",
+          "alt": "Brick halls with a folded roof and the name Andrieskerk on the front",
+          "caption": "Andrieskerk, Buitenveldert — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Three churches and a mosque get their real shape, part three",
       "text": "The El Hijra mosque shows its brick hall with concrete fins, the green bell frame of the old church and the new round hall beside it. Mor Sharbil in Slotermeer has its three arched doors, the bell lantern on the corner and the priests' house. De Nieuwe Augustinus in Noord has its star window, and the Heilige Familiekerk in Betondorp its deep porch with a stone relief. All four were plain blocks with long blind windows.",
       "where": [
