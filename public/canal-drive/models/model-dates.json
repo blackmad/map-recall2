@@ -77,8 +77,8 @@
       "dateSource": "asset-update"
     },
     "adr-111-125": {
-      "updatedAt": "2026-12-25T18:59:23.298Z",
-      "version": "44f68019d60d38bc",
+      "updatedAt": "2026-12-26T06:17:10.829Z",
+      "version": "1722a65da12d6eab",
       "dateSource": "asset-update"
     },
     "adr-111-125.lod1": {
@@ -107,8 +107,8 @@
       "dateSource": "asset-update"
     },
     "adr-127-137": {
-      "updatedAt": "2026-12-23T07:00:16.857Z",
-      "version": "463dd1a758f764ff",
+      "updatedAt": "2026-12-26T06:17:13.361Z",
+      "version": "5e6de1a7bc8f3cea",
       "dateSource": "asset-update"
     },
     "adr-127-137.lod1": {
@@ -137,8 +137,8 @@
       "dateSource": "asset-update"
     },
     "adr-139-149": {
-      "updatedAt": "2026-12-23T07:00:17.861Z",
-      "version": "36021b9a1354aafd",
+      "updatedAt": "2026-12-26T06:17:16.817Z",
+      "version": "1d38e220d83d8d86",
       "dateSource": "asset-update"
     },
     "adr-139-149.lod1": {
@@ -227,8 +227,8 @@
       "dateSource": "asset-update"
     },
     "adr-221-227": {
-      "updatedAt": "2026-12-23T07:00:18.477Z",
-      "version": "d993d90dcea79d5f",
+      "updatedAt": "2026-12-26T06:17:18.885Z",
+      "version": "8a7369b29ea2edb6",
       "dateSource": "asset-update"
     },
     "adr-221-227.lod1": {
@@ -287,8 +287,8 @@
       "dateSource": "asset-update"
     },
     "adr-275-281": {
-      "updatedAt": "2026-12-23T06:56:06.569Z",
-      "version": "6001ab94a21469c9",
+      "updatedAt": "2026-12-26T06:17:21.637Z",
+      "version": "25b34ae3839197ef",
       "dateSource": "asset-update"
     },
     "adr-275-281.lod1": {
@@ -317,8 +317,8 @@
       "dateSource": "asset-update"
     },
     "adr-385-389": {
-      "updatedAt": "2026-12-23T06:56:05.561Z",
-      "version": "24c1ce5c42e699d1",
+      "updatedAt": "2026-12-26T06:17:27.685Z",
+      "version": "26643ed0d19828ff",
       "dateSource": "asset-update"
     },
     "adr-385-389.lod1": {
@@ -347,8 +347,8 @@
       "dateSource": "asset-update"
     },
     "adr-57-63": {
-      "updatedAt": "2026-12-25T19:17:30.666Z",
-      "version": "f85f2f51d40f1a93",
+      "updatedAt": "2026-12-26T06:17:01.293Z",
+      "version": "6107251333e75d96",
       "dateSource": "asset-update"
     },
     "adr-57-63.lod1": {
@@ -377,8 +377,8 @@
       "dateSource": "asset-update"
     },
     "adr-65-71": {
-      "updatedAt": "2026-12-25T19:17:30.686Z",
-      "version": "cfa6f956f8683b36",
+      "updatedAt": "2026-12-26T06:17:03.857Z",
+      "version": "ac919ca73d2c8ee5",
       "dateSource": "asset-update"
     },
     "adr-65-71.lod1": {
@@ -407,8 +407,8 @@
       "dateSource": "asset-update"
     },
     "adr-74-82": {
-      "updatedAt": "2026-12-23T06:56:03.945Z",
-      "version": "f8d279e66d40e68c",
+      "updatedAt": "2026-12-26T06:17:06.313Z",
+      "version": "c85cf9478371caee",
       "dateSource": "asset-update"
     },
     "adr-74-82.lod1": {
@@ -1382,8 +1382,8 @@
       "dateSource": "asset-update"
     },
     "bee-105-119": {
-      "updatedAt": "2026-12-25T19:17:30.674Z",
-      "version": "1470bf5a423b7ace",
+      "updatedAt": "2026-12-26T06:28:04.093Z",
+      "version": "58c80946d2bf26f5",
       "dateSource": "asset-update"
     },
     "bee-105-119.lod1": {
@@ -1412,8 +1412,8 @@
       "dateSource": "asset-update"
     },
     "bee-110-106": {
-      "updatedAt": "2026-12-25T19:17:30.670Z",
-      "version": "83ff119382c3b6d5",
+      "updatedAt": "2026-12-26T06:18:01.505Z",
+      "version": "6612c9cdc7819db2",
       "dateSource": "asset-update"
     },
     "bee-110-106.lod1": {
@@ -1532,8 +1532,8 @@
       "dateSource": "asset-update"
     },
     "bee-81-91": {
-      "updatedAt": "2026-12-25T19:17:30.658Z",
-      "version": "92ca0ccb716915e2",
+      "updatedAt": "2026-12-26T06:17:56.353Z",
+      "version": "45377eba240df6b5",
       "dateSource": "asset-update"
     },
     "bee-81-91.lod1": {
@@ -1562,8 +1562,8 @@
       "dateSource": "asset-update"
     },
     "bee-96-86": {
-      "updatedAt": "2026-12-25T18:59:23.314Z",
-      "version": "8a96160f93dcafeb",
+      "updatedAt": "2026-12-26T06:18:05.493Z",
+      "version": "8f924194861c4a91",
       "dateSource": "asset-update"
     },
     "bee-96-86.lod1": {
@@ -1982,8 +1982,8 @@
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27": {
-      "updatedAt": "2026-12-25T17:55:34.816Z",
-      "version": "38b05f2d37fe7a8c",
+      "updatedAt": "2026-12-26T05:09:07.133Z",
+      "version": "74e1f6495371ebb5",
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27.lod1": {
@@ -2677,8 +2677,8 @@
       "dateSource": "asset-update"
     },
     "bos-en-lommerweg-357": {
-      "updatedAt": "2026-12-23T06:58:52.299Z",
-      "version": "4518d133d8c7e827",
+      "updatedAt": "2026-12-26T05:31:02.333Z",
+      "version": "2f5f1654e0d675aa",
       "dateSource": "asset-update"
     },
     "bos-en-lommerweg-357.lod1": {
@@ -3217,8 +3217,8 @@
       "dateSource": "asset-update"
     },
     "clercq-1-15": {
-      "updatedAt": "2026-12-25T19:17:30.666Z",
-      "version": "e723bd2e3bf0595f",
+      "updatedAt": "2026-12-26T05:53:26.337Z",
+      "version": "97e1e7096916a42b",
       "dateSource": "asset-update"
     },
     "clercq-1-15.lod1": {
@@ -3232,8 +3232,8 @@
       "dateSource": "asset-update"
     },
     "clercq-110-122": {
-      "updatedAt": "2026-12-23T07:00:14.693Z",
-      "version": "42d0af29dd1df284",
+      "updatedAt": "2026-12-26T05:52:35.641Z",
+      "version": "2be3be6ca49b738e",
       "dateSource": "asset-update"
     },
     "clercq-110-122.lod1": {
@@ -3247,8 +3247,8 @@
       "dateSource": "asset-update"
     },
     "clercq-111-129": {
-      "updatedAt": "2026-12-23T07:00:15.693Z",
-      "version": "83adf61e65e0211b",
+      "updatedAt": "2026-12-26T05:51:21.565Z",
+      "version": "b5766124778576c1",
       "dateSource": "asset-update"
     },
     "clercq-111-129.lod1": {
@@ -3277,8 +3277,8 @@
       "dateSource": "asset-update"
     },
     "clercq-17-27": {
-      "updatedAt": "2026-12-25T18:59:23.310Z",
-      "version": "31eb7ab2e1b95b0c",
+      "updatedAt": "2026-12-26T05:53:19.689Z",
+      "version": "f8adf9f9f7a5a1d3",
       "dateSource": "asset-update"
     },
     "clercq-17-27.lod1": {
@@ -3292,8 +3292,8 @@
       "dateSource": "asset-update"
     },
     "clercq-24-40": {
-      "updatedAt": "2026-12-23T06:56:02.041Z",
-      "version": "df4bd31c51161d58",
+      "updatedAt": "2026-12-26T05:50:10.093Z",
+      "version": "596e794129dc42b1",
       "dateSource": "asset-update"
     },
     "clercq-24-40.lod1": {
@@ -3322,8 +3322,8 @@
       "dateSource": "asset-update"
     },
     "clercq-42-50": {
-      "updatedAt": "2026-12-23T07:00:15.057Z",
-      "version": "681629fe68a91e5a",
+      "updatedAt": "2026-12-26T06:12:39.721Z",
+      "version": "ab96835adcad1c4a",
       "dateSource": "asset-update"
     },
     "clercq-42-50.lod1": {
@@ -3352,8 +3352,8 @@
       "dateSource": "asset-update"
     },
     "clercq-52-66": {
-      "updatedAt": "2026-12-25T19:17:30.670Z",
-      "version": "77154db19b44cec3",
+      "updatedAt": "2026-12-26T05:51:54.181Z",
+      "version": "de7b7e09ce2e25cd",
       "dateSource": "asset-update"
     },
     "clercq-52-66.lod1": {
@@ -3367,8 +3367,8 @@
       "dateSource": "asset-update"
     },
     "clercq-59-77": {
-      "updatedAt": "2026-12-25T19:17:30.666Z",
-      "version": "b6962b734c0b9c75",
+      "updatedAt": "2026-12-26T05:53:14.509Z",
+      "version": "17d5e3cc9fa6d08c",
       "dateSource": "asset-update"
     },
     "clercq-59-77.lod1": {
@@ -3382,8 +3382,8 @@
       "dateSource": "asset-update"
     },
     "clercq-68-82": {
-      "updatedAt": "2026-12-25T19:17:30.666Z",
-      "version": "4aa84e019af1cfdb",
+      "updatedAt": "2026-12-26T05:52:01.513Z",
+      "version": "d67dd121513f8b1e",
       "dateSource": "asset-update"
     },
     "clercq-68-82.lod1": {
@@ -3412,8 +3412,8 @@
       "dateSource": "asset-update"
     },
     "clercq-84-94": {
-      "updatedAt": "2026-12-23T07:00:14.561Z",
-      "version": "0dc220aac36c633a",
+      "updatedAt": "2026-12-26T05:52:01.717Z",
+      "version": "8efdd18791a6f28c",
       "dateSource": "asset-update"
     },
     "clercq-84-94.lod1": {
@@ -3427,8 +3427,8 @@
       "dateSource": "asset-update"
     },
     "clercq-95-109": {
-      "updatedAt": "2026-12-23T07:00:15.241Z",
-      "version": "5d0f8192fc527fd5",
+      "updatedAt": "2026-12-26T05:50:46.905Z",
+      "version": "b38749e6b66849d3",
       "dateSource": "asset-update"
     },
     "clercq-95-109.lod1": {
@@ -3812,8 +3812,8 @@
       "dateSource": "asset-update"
     },
     "dac-91-95": {
-      "updatedAt": "2026-12-23T06:56:06.293Z",
-      "version": "116d81c69a3275a5",
+      "updatedAt": "2026-12-26T05:37:19.277Z",
+      "version": "ffbc3bbd5a028c38",
       "dateSource": "asset-update"
     },
     "dac-91-95.lod1": {
@@ -3872,8 +3872,8 @@
       "dateSource": "asset-update"
     },
     "damstraat-1-7": {
-      "updatedAt": "2026-12-25T18:12:24.552Z",
-      "version": "6d018befb097947f",
+      "updatedAt": "2026-12-26T05:05:50.113Z",
+      "version": "cf22c1a0f4668196",
       "dateSource": "asset-update"
     },
     "damstraat-1-7.lod1": {
@@ -3902,8 +3902,8 @@
       "dateSource": "asset-update"
     },
     "damstraat-2-16": {
-      "updatedAt": "2026-12-22T18:32:22.496Z",
-      "version": "bc67b96a68196957",
+      "updatedAt": "2026-12-26T05:06:23.273Z",
+      "version": "349c08dc29ca43d6",
       "dateSource": "asset-update"
     },
     "damstraat-2-16.lod1": {
@@ -3917,8 +3917,8 @@
       "dateSource": "asset-update"
     },
     "damstraat-22-34": {
-      "updatedAt": "2026-12-23T04:34:15.249Z",
-      "version": "f5582fa646aa5542",
+      "updatedAt": "2026-12-26T05:05:46.765Z",
+      "version": "d4da3d1f11673712",
       "dateSource": "asset-update"
     },
     "damstraat-22-34.lod1": {
@@ -3932,8 +3932,8 @@
       "dateSource": "asset-update"
     },
     "damstraat-36-44": {
-      "updatedAt": "2026-12-25T17:55:39.588Z",
-      "version": "7312fb9d44fdc400",
+      "updatedAt": "2026-12-26T05:05:37.121Z",
+      "version": "fc752249476ce717",
       "dateSource": "asset-update"
     },
     "damstraat-36-44.lod1": {
@@ -5212,8 +5212,8 @@
       "dateSource": "asset-update"
     },
     "epen-havikslaan": {
-      "updatedAt": "2026-12-18T01:19:46.706Z",
-      "version": "d6863c7fe13abac5",
+      "updatedAt": "2026-12-26T05:37:34.353Z",
+      "version": "9369d391a5dc5025",
       "dateSource": "asset-update"
     },
     "epen-havikslaan.lod1": {
@@ -5907,8 +5907,8 @@
       "dateSource": "asset-update"
     },
     "geldersekade-3-55": {
-      "updatedAt": "2026-12-25T17:55:34.156Z",
-      "version": "fef3edadbbfeae41",
+      "updatedAt": "2026-12-26T05:08:52.645Z",
+      "version": "65b909c62563d2ea",
       "dateSource": "asset-update"
     },
     "geldersekade-3-55.lod1": {
@@ -6587,8 +6587,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-35-39": {
-      "updatedAt": "2026-12-26T04:06:47.092Z",
-      "version": "dac8fedbb857ec85",
+      "updatedAt": "2026-12-26T05:12:25.785Z",
+      "version": "834d194869aaa639",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-35-39.lod1": {
@@ -6812,8 +6812,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-100-122": {
-      "updatedAt": "2026-12-22T18:31:23.780Z",
-      "version": "0a746473b976a70b",
+      "updatedAt": "2026-12-26T05:12:18.029Z",
+      "version": "c23535e756eabbfd",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-100-122.lod1": {
@@ -6827,8 +6827,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-128-148": {
-      "updatedAt": "2026-12-22T18:31:34.044Z",
-      "version": "b28f007291f79454",
+      "updatedAt": "2026-12-26T05:12:24.125Z",
+      "version": "4f983a6b0c317454",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-128-148.lod1": {
@@ -6842,8 +6842,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-131-139": {
-      "updatedAt": "2026-12-25T17:55:45.252Z",
-      "version": "6d85682e97cd7293",
+      "updatedAt": "2026-12-26T05:12:27.257Z",
+      "version": "4abd4043e9e95069",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-131-139.lod2": {
@@ -6912,8 +6912,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-46-56": {
-      "updatedAt": "2026-12-22T18:32:12.636Z",
-      "version": "3380dcc81fb0020a",
+      "updatedAt": "2026-12-26T05:12:24.201Z",
+      "version": "89cad6f6f0e4d19b",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-46-56.lod1": {
@@ -6957,8 +6957,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-69-71": {
-      "updatedAt": "2026-12-25T17:55:45.220Z",
-      "version": "34a627e9e50fe1f3",
+      "updatedAt": "2026-12-26T05:12:27.229Z",
+      "version": "1efde71568edb7e0",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-69-71.lod1": {
@@ -6972,8 +6972,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-81-91": {
-      "updatedAt": "2026-12-22T18:30:54.612Z",
-      "version": "ec9d10db3ed7fd95",
+      "updatedAt": "2026-12-26T05:12:20.905Z",
+      "version": "b6101d3c6bc973d9",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-81-91.lod1": {
@@ -6987,8 +6987,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-84-96": {
-      "updatedAt": "2026-12-22T18:31:04.496Z",
-      "version": "3dac05333abae788",
+      "updatedAt": "2026-12-26T05:12:18.125Z",
+      "version": "f1a44d558648bb51",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-84-96.lod1": {
@@ -7002,8 +7002,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-95-119": {
-      "updatedAt": "2026-12-22T18:31:13.668Z",
-      "version": "b1e1009aa806a93f",
+      "updatedAt": "2026-12-26T05:12:14.693Z",
+      "version": "ef6dc562f8a85760",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-95-119.lod1": {
@@ -7652,8 +7652,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-155-165": {
-      "updatedAt": "2026-12-22T16:51:28.655Z",
-      "version": "a2e66076c084130b",
+      "updatedAt": "2026-12-26T05:16:17.009Z",
+      "version": "6cfb7bed4b5d57a9",
       "dateSource": "asset-update"
     },
     "herengracht-155-165.lod1": {
@@ -7712,8 +7712,8 @@
       "dateSource": "asset-update"
     },
     "herengracht-411-435": {
-      "updatedAt": "2026-12-23T03:36:57.216Z",
-      "version": "82e580a1a39abfec",
+      "updatedAt": "2026-12-26T05:16:06.017Z",
+      "version": "43fe28e91ba9c1b6",
       "dateSource": "asset-update"
     },
     "herengracht-411-435.lod1": {
@@ -9042,8 +9042,8 @@
       "dateSource": "asset-update"
     },
     "jan-van-galenstraat-168": {
-      "updatedAt": "2026-12-23T06:13:09.136Z",
-      "version": "968ecea62c12f150",
+      "updatedAt": "2026-12-26T06:21:21.877Z",
+      "version": "6f46e2bd91d913f5",
       "dateSource": "asset-update"
     },
     "jan-van-galenstraat-168.lod1": {
@@ -9637,8 +9637,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
-      "updatedAt": "2026-12-25T17:55:36.056Z",
-      "version": "ffa1a8eeb9a7d863",
+      "updatedAt": "2026-12-26T05:38:26.181Z",
+      "version": "cf24b5b49d5f8393",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173.lod1": {
@@ -9772,8 +9772,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-31-49": {
-      "updatedAt": "2026-12-25T17:55:36.444Z",
-      "version": "8b990eab053d3a8d",
+      "updatedAt": "2026-12-26T05:39:12.605Z",
+      "version": "288fc57e1d9ddf0d",
       "dateSource": "asset-update"
     },
     "kinkerstraat-31-49.lod1": {
@@ -10127,8 +10127,8 @@
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143": {
-      "updatedAt": "2026-12-22T16:46:32.099Z",
-      "version": "1dfd717b99fe0211",
+      "updatedAt": "2026-12-26T05:10:52.365Z",
+      "version": "2c734f0395865a36",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-117-143.lod1": {
@@ -10157,8 +10157,8 @@
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-39-45": {
-      "updatedAt": "2026-12-22T16:33:12.611Z",
-      "version": "0b77e534ff1b424c",
+      "updatedAt": "2026-12-26T05:10:55.477Z",
+      "version": "25e08371352dd9f4",
       "dateSource": "asset-update"
     },
     "kloveniersburgwal-39-45.lod1": {
@@ -10532,8 +10532,8 @@
       "dateSource": "asset-update"
     },
     "kromme-waal-9-38": {
-      "updatedAt": "2026-12-25T17:55:34.504Z",
-      "version": "32b077104021e0d6",
+      "updatedAt": "2026-12-26T05:09:04.325Z",
+      "version": "4f04f6a0c95c9cbc",
       "dateSource": "asset-update"
     },
     "kromme-waal-9-38.lod1": {
@@ -11142,8 +11142,8 @@
       "dateSource": "asset-update"
     },
     "loogman-maasstraat": {
-      "updatedAt": "2026-12-18T00:37:56.773Z",
-      "version": "6113701aeb1c5581",
+      "updatedAt": "2026-12-26T05:39:43.429Z",
+      "version": "1328f5fd9d755c81",
       "dateSource": "asset-update"
     },
     "loogman-maasstraat.lod1": {
@@ -11497,8 +11497,8 @@
       "dateSource": "asset-update"
     },
     "mar-319-335": {
-      "updatedAt": "2026-12-25T19:17:30.670Z",
-      "version": "952112abda7f2c5f",
+      "updatedAt": "2026-12-26T06:17:37.837Z",
+      "version": "5c66defaf9337f4a",
       "dateSource": "asset-update"
     },
     "mar-319-335.lod1": {
@@ -11512,8 +11512,8 @@
       "dateSource": "asset-update"
     },
     "mar-341-345": {
-      "updatedAt": "2026-12-23T06:56:07.885Z",
-      "version": "bfc2fb8aa2f144d7",
+      "updatedAt": "2026-12-26T06:17:39.873Z",
+      "version": "1eb3a837c1cd98e4",
       "dateSource": "asset-update"
     },
     "mar-341-345.lod1": {
@@ -11542,8 +11542,8 @@
       "dateSource": "asset-update"
     },
     "mar-372-382": {
-      "updatedAt": "2026-12-23T06:56:20.417Z",
-      "version": "d1f8fba4db1518af",
+      "updatedAt": "2026-12-26T06:17:42.085Z",
+      "version": "ef3b15a2c51e1e88",
       "dateSource": "asset-update"
     },
     "mar-372-382.lod1": {
@@ -13692,8 +13692,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13": {
-      "updatedAt": "2026-12-23T04:34:24.981Z",
-      "version": "937f191bec414289",
+      "updatedAt": "2026-12-26T05:09:59.069Z",
+      "version": "c65f7afafa716e89",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13.lod1": {
@@ -13707,8 +13707,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-15-23": {
-      "updatedAt": "2026-12-22T19:50:27.452Z",
-      "version": "ff45920d2d985a9f",
+      "updatedAt": "2026-12-26T05:10:01.809Z",
+      "version": "6af9431f1916d748",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-15-23.lod1": {
@@ -13722,8 +13722,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-22-26": {
-      "updatedAt": "2026-12-23T01:15:45.987Z",
-      "version": "6c46d3e0267d2d5f",
+      "updatedAt": "2026-12-26T05:10:05.733Z",
+      "version": "74e5bc154a06c125",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-22-26.lod1": {
@@ -13737,8 +13737,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-27-29": {
-      "updatedAt": "2026-12-22T19:50:38.656Z",
-      "version": "ed5ce01ffb55625f",
+      "updatedAt": "2026-12-26T05:10:02.665Z",
+      "version": "82a4ec7daaa0dff9",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-27-29.lod2": {
@@ -13747,8 +13747,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-4-8": {
-      "updatedAt": "2026-12-25T17:55:45.184Z",
-      "version": "5ee4aed14575b1af",
+      "updatedAt": "2026-12-26T05:10:04.281Z",
+      "version": "035e796f9758f3dc",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-4-8.lod1": {
@@ -13972,8 +13972,8 @@
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-churchill-west": {
-      "updatedAt": "2026-12-18T01:19:46.210Z",
-      "version": "4e651d90fd4e325d",
+      "updatedAt": "2026-12-26T06:30:13.889Z",
+      "version": "d55e6892a302c46f",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-churchill-west.lod1": {
@@ -13987,8 +13987,8 @@
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-maasstraat": {
-      "updatedAt": "2026-12-18T00:41:26.529Z",
-      "version": "496d2b18ed800f8d",
+      "updatedAt": "2026-12-26T06:16:53.501Z",
+      "version": "6b0583edc0b79579",
       "dateSource": "asset-update"
     },
     "nieuwen-amstel-maasstraat.lod1": {
@@ -14417,8 +14417,8 @@
       "dateSource": "asset-update"
     },
     "nieuwezijds-voorburgwal-159-177": {
-      "updatedAt": "2026-12-22T20:42:33.483Z",
-      "version": "8c53b534ca91a99e",
+      "updatedAt": "2026-12-26T05:41:32.457Z",
+      "version": "635b873f3e5ff0e5",
       "dateSource": "asset-update"
     },
     "nieuwezijds-voorburgwal-159-177.lod1": {
@@ -14462,8 +14462,8 @@
       "dateSource": "asset-update"
     },
     "nobelweg-27": {
-      "updatedAt": "2026-12-23T03:41:11.518Z",
-      "version": "b9965e2656a4a4ae",
+      "updatedAt": "2026-12-26T05:41:58.405Z",
+      "version": "897a5546d6942443",
       "dateSource": "asset-update"
     },
     "nobelweg-27.lod1": {
@@ -15167,8 +15167,8 @@
       "dateSource": "asset-update"
     },
     "oude-doelenstraat-2-20": {
-      "updatedAt": "2026-12-22T19:50:49.016Z",
-      "version": "cc3ab8ae31ce445b",
+      "updatedAt": "2026-12-26T05:11:00.641Z",
+      "version": "e9badaf370cb3581",
       "dateSource": "asset-update"
     },
     "oude-doelenstraat-2-20.lod1": {
@@ -15182,8 +15182,8 @@
       "dateSource": "asset-update"
     },
     "oude-doelenstraat-3-11": {
-      "updatedAt": "2026-12-25T17:55:39.820Z",
-      "version": "0eff6fd806795ca1",
+      "updatedAt": "2026-12-26T05:11:03.365Z",
+      "version": "49f76a44ccd8815f",
       "dateSource": "asset-update"
     },
     "oude-doelenstraat-3-11.lod1": {
@@ -15347,8 +15347,8 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-151-155": {
-      "updatedAt": "2026-12-25T17:55:24.036Z",
-      "version": "f19f1cde90d5ea27",
+      "updatedAt": "2026-12-26T05:10:57.517Z",
+      "version": "a790211c8e63668b",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-151-155.lod1": {
@@ -15362,8 +15362,8 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82": {
-      "updatedAt": "2026-12-22T16:27:51.147Z",
-      "version": "2e87e2fc5aa685ba",
+      "updatedAt": "2026-12-26T05:10:52.521Z",
+      "version": "7f634cfcd62caba9",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod1": {
@@ -15602,8 +15602,8 @@
       "dateSource": "asset-update"
     },
     "ove-250-262": {
-      "updatedAt": "2026-12-26T04:08:16.020Z",
-      "version": "842f1854d4ac5c34",
+      "updatedAt": "2026-12-26T06:21:02.765Z",
+      "version": "d19811a75cae600f",
       "dateSource": "asset-update"
     },
     "ove-250-262.lod1": {
@@ -15617,8 +15617,8 @@
       "dateSource": "asset-update"
     },
     "ove-264-276": {
-      "updatedAt": "2026-12-26T04:08:16.088Z",
-      "version": "bc837271a62fea17",
+      "updatedAt": "2026-12-26T06:19:28.373Z",
+      "version": "90ebdddb28e52be8",
       "dateSource": "asset-update"
     },
     "ove-264-276.lod1": {
@@ -16992,8 +16992,8 @@
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-96-107": {
-      "updatedAt": "2026-12-25T20:52:50.273Z",
-      "version": "1a60457548ef038b",
+      "updatedAt": "2026-12-26T05:08:52.429Z",
+      "version": "5f02862bd257574a",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-96-107.lod1": {
@@ -17197,8 +17197,8 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807": {
-      "updatedAt": "2026-12-23T03:36:57.920Z",
-      "version": "1360a5b1f26baa19",
+      "updatedAt": "2026-12-26T05:16:14.569Z",
+      "version": "992e0db1f4c897ed",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod1": {
@@ -17287,8 +17287,8 @@
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50": {
-      "updatedAt": "2026-12-22T18:03:54.880Z",
-      "version": "916cada3fd08a88c",
+      "updatedAt": "2026-12-26T05:13:29.393Z",
+      "version": "8a02ce0802489d99",
       "dateSource": "asset-update"
     },
     "raadhuisstraat-38-50.lod1": {
@@ -17972,8 +17972,8 @@
       "dateSource": "asset-update"
     },
     "roodenburgh-surinamestraat": {
-      "updatedAt": "2026-12-23T02:32:04.420Z",
-      "version": "46871578fec4a404",
+      "updatedAt": "2026-12-26T06:16:53.733Z",
+      "version": "956ac99158bc9e19",
       "dateSource": "asset-update"
     },
     "roodenburgh-surinamestraat.lod1": {
@@ -18257,8 +18257,8 @@
       "dateSource": "asset-update"
     },
     "sarphati-plaza": {
-      "updatedAt": "2026-12-18T01:31:20.951Z",
-      "version": "441bdb8ab8fbd9e8",
+      "updatedAt": "2026-12-26T05:17:28.837Z",
+      "version": "02a7c6140dffe18b",
       "dateSource": "asset-update"
     },
     "sarphati-plaza.lod1": {
@@ -19302,8 +19302,8 @@
       "dateSource": "asset-update"
     },
     "spa-30-18": {
-      "updatedAt": "2026-12-23T06:56:17.361Z",
-      "version": "0b88eff950a11103",
+      "updatedAt": "2026-12-26T06:17:50.493Z",
+      "version": "23c7bdbeda6f63f3",
       "dateSource": "asset-update"
     },
     "spa-30-18.lod1": {
@@ -19327,8 +19327,8 @@
       "dateSource": "asset-update"
     },
     "spa-50-34": {
-      "updatedAt": "2026-12-23T06:56:22.933Z",
-      "version": "87f53ca002759856",
+      "updatedAt": "2026-12-26T06:17:47.141Z",
+      "version": "a842e0444d516027",
       "dateSource": "asset-update"
     },
     "spa-50-34.lod1": {
@@ -19412,8 +19412,8 @@
       "dateSource": "asset-update"
     },
     "spa-85-111": {
-      "updatedAt": "2026-12-25T19:17:30.686Z",
-      "version": "729772ee02e3e6e1",
+      "updatedAt": "2026-12-26T06:17:53.321Z",
+      "version": "b5270ce6dd178249",
       "dateSource": "asset-update"
     },
     "spa-85-111.lod1": {
@@ -19802,8 +19802,8 @@
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord": {
-      "updatedAt": "2026-12-23T04:24:53.344Z",
-      "version": "04d4fb8afa45e162",
+      "updatedAt": "2026-12-26T06:16:52.977Z",
+      "version": "cdcb875fde5a2830",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord.lod1": {
@@ -19952,8 +19952,8 @@
       "dateSource": "asset-update"
     },
     "staalk-orteliusstraat-west-noord": {
-      "updatedAt": "2026-12-18T01:19:47.222Z",
-      "version": "d7ca4871c7440f0f",
+      "updatedAt": "2026-12-26T05:45:41.145Z",
+      "version": "aafa4f4dc116ea6a",
       "dateSource": "asset-update"
     },
     "staalk-orteliusstraat-west-noord.lod1": {
@@ -19982,8 +19982,8 @@
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114": {
-      "updatedAt": "2026-12-25T17:52:53.368Z",
-      "version": "008c6e21fc51ab45",
+      "updatedAt": "2026-12-26T05:17:29.029Z",
+      "version": "3cd9aa89a8f946cc",
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114.lod1": {
@@ -20557,8 +20557,8 @@
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-zuid": {
-      "updatedAt": "2026-12-18T00:33:36.205Z",
-      "version": "278c74cc4c5eaac8",
+      "updatedAt": "2026-12-26T05:46:00.981Z",
+      "version": "0bba2166a72551df",
       "dateSource": "asset-update"
     },
     "theseusstraat-gratama-zuid.lod1": {
@@ -20922,8 +20922,8 @@
       "dateSource": "asset-update"
     },
     "van-bleiswijkstraat-10": {
-      "updatedAt": "2026-12-23T06:04:31.959Z",
-      "version": "e19b0d592a27e2cb",
+      "updatedAt": "2026-12-26T06:16:58.517Z",
+      "version": "5ec7a9b14cb6026f",
       "dateSource": "asset-update"
     },
     "van-bleiswijkstraat-10.lod1": {
@@ -21172,8 +21172,8 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11": {
-      "updatedAt": "2026-12-25T18:12:24.860Z",
-      "version": "fab925fbf3dd2173",
+      "updatedAt": "2026-12-26T05:07:33.397Z",
+      "version": "ae61602614a21987",
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11.lod1": {
@@ -21262,8 +21262,8 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-27-35": {
-      "updatedAt": "2026-12-25T15:43:40.951Z",
-      "version": "943e1b5f938821f9",
+      "updatedAt": "2026-12-26T05:07:43.173Z",
+      "version": "47e9e9d7b717547f",
       "dateSource": "asset-update"
     },
     "vijzelgracht-27-35.lod1": {
@@ -21277,8 +21277,8 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-37-49": {
-      "updatedAt": "2026-12-25T17:55:47.936Z",
-      "version": "9013a2e843a568e2",
+      "updatedAt": "2026-12-26T05:07:52.673Z",
+      "version": "e91bcbc26b3404ff",
       "dateSource": "asset-update"
     },
     "vijzelgracht-37-49.lod1": {
@@ -21307,8 +21307,8 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-51-63": {
-      "updatedAt": "2026-12-25T15:43:41.279Z",
-      "version": "b65bd03020a1f74f",
+      "updatedAt": "2026-12-26T05:07:52.785Z",
+      "version": "a0fec01c3ce884aa",
       "dateSource": "asset-update"
     },
     "vijzelgracht-51-63.lod1": {
@@ -22077,8 +22077,8 @@
       "dateSource": "asset-update"
     },
     "westermarkt-1-17": {
-      "updatedAt": "2026-12-25T17:55:25.640Z",
-      "version": "225c0e3c85e84ee8",
+      "updatedAt": "2026-12-26T05:16:42.705Z",
+      "version": "027692ef08f2051c",
       "dateSource": "asset-update"
     },
     "westermarkt-1-17.lod1": {
@@ -22152,8 +22152,8 @@
       "dateSource": "asset-update"
     },
     "wet-131-147": {
-      "updatedAt": "2026-12-25T19:17:30.674Z",
-      "version": "ea2bdaeaa8d56582",
+      "updatedAt": "2026-12-26T06:17:30.973Z",
+      "version": "6488d06ee1f92e2a",
       "dateSource": "asset-update"
     },
     "wet-131-147.lod1": {
@@ -22182,8 +22182,8 @@
       "dateSource": "asset-update"
     },
     "wet-163-171": {
-      "updatedAt": "2026-12-23T07:00:33.685Z",
-      "version": "f8dc58f508b0d2bb",
+      "updatedAt": "2026-12-26T06:17:40.881Z",
+      "version": "54091c7114b447dc",
       "dateSource": "asset-update"
     },
     "wet-163-171.lod1": {
