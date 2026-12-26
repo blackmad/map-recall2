@@ -7,6 +7,9 @@
 - **Fix:** `scripts/look/gables-seen.json` (every one of the 480 disagreements looked at beside its photo, 319 kept) goes into read-fronts.json `gables`; `withHouseSpecCrown` puts it over the register,
   its gate and the draw. Only a hand-made front beats it. The same file adds a crest to 77 gables and a carved attic to 22 cornices.
 - **Houses of 3 to 3.6 m wide had a flat lid whatever their gable** (`NAMED_GABLE_MIN_M` in roofMesh.ts): a described gable now stands from 3 m.
+- **515 described fronts had no crown on the street** (123 gables, 392 cornices): the pieces inscribed in a plan that is no neat rectangle had their only outside end at the back. `onStreetFront`
+  in roofMesh.ts gives them the box round the whole house, cut at the walls. 15 are left (that box covers too little of the house, or sees no street).
+- **Carved attics were drawn only on roofs cut at their walls**, so 14 of the 22 never showed (the cornice branch of `buildRoofTriangles` did not carve). Shells and vases are closed behind.
 - The reading's "scrolls" on 499 houses needed nothing: every neck and bell gable already carries them (gableCarving.ts).
 - The reader is good at tops: with a clear view nearly every neck, bell and step was right. Its errors: a dormer over a cornice called a gable, the neighbour's house, a corner house seen from the side.
 

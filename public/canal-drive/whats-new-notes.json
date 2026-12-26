@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Old houses wear their real gables",
+      "text": "The tops of 319 old houses in the canal belt and the Jordaan were compared with street photos and put right: real neck, bell and step gables stand where the game drew a plain roof, and straight cornices where it drew a gable. 22 cornices carry their carved attic. About 500 more houses with an odd plan had lost the gable or cornice on the street side and have it back.",
+      "where": [
+        4.88561,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-before.jpg",
+          "alt": "Three houses with flat cornices and a pointed roof",
+          "caption": "Prinsengracht by the Westermarkt — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.05,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-after.jpg",
+          "alt": "A bell gable and two carved attics on the same houses",
+          "caption": "Prinsengracht by the Westermarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-before.jpg",
+          "alt": "A row of houses with flat tops behind the trees",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.0,
+              0.4,
+              0.15
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-after.jpg",
+          "alt": "Carved attics stand on three of the houses",
+          "caption": "Singel — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-before.jpg",
+          "alt": "Two houses with pointed roofs",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.05,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-after.jpg",
+          "alt": "The two houses with bell gables",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The car showroom on the Meeuwenlaan",
       "text": "Van Vloten at Meeuwenlaan 128 looks like itself: a low glass showroom that bends round the corner under a white and black roof edge, a tiled box behind it, and the high workshop hall with its grey metal top and its two flags. It was drawn as a plain office block.",
       "where": [
