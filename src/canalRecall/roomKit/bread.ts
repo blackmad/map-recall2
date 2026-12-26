@@ -1,58 +1,76 @@
 /**
- * Bread (David 2026-12-25 of the supermarket's bakery corner: "brood looks bad"; it was a row of five-sided brown balls).
- * Loaves, rolls and croissants are a free photo scan ("couldn't those come from free 3d resources?"); what it lacks is
- * modelled here: baguettes and sliced tin loaves, by their outline, a pale foot, a browned top and the baker's cuts.
- * Every piece lies along y with its end to the shop, its foot at z = 0.
+ * Bread (David 2026-12-25: "brood looks bad", "couldn't those come from free 3d resources?", and of loaves that kept one
+ * colour a corner, "do these look like bread?"). Each kind is a smooth shape with a photo of its crust over it, both from
+ * scripts/room-kit/scan-bread.ts; breadSheet.ts has how the two fit. Every piece lies along y, its foot at z = 0.
  */
-import SCANS from './breadScans.json' with { type: 'json' };
-import { KitMesh, paint, type Paint, type V3 } from './mesh.js';
+import SHAPES from './breadShapes.json' with { type: 'json' };
+import { BREAD_COL, breadBytes, BREADS, type BreadName } from './breadSheet.js';
+import { KitMesh, paint, unit, type Lod, type V3 } from './mesh.js';
+import { ART_BITS } from './shopArt.js';
 
-const CUT = paint('#f1d9a8'), CRUMB = paint('#f3dfb4'), RYE_CRUMB = paint('#b98a58');
-/** Crust from the foot up: pale, golden, browned. */
-type Crust = readonly [Paint, Paint, Paint];
-const crust = (a: string, b: string, c: string): Crust => [paint(a), paint(b), paint(c)];
-export const CRUSTS = { white: crust('#e2b673', '#cf9248', '#b87332'), golden: crust('#d9a561', '#bd7a35', '#9c5a24'), dark: crust('#a06a38', '#7d4a22', '#5f3518') } as const;
-export type CrustName = keyof typeof CRUSTS;
+export type { BreadName } from './breadSheet.js';
+const CELL = Object.fromEntries(BREADS.map((n, i) => [n, i])) as Record<typeof BREADS[number], number>;
+const CRUST = paint(BREAD_COL), CANE = paint('#c08e4c'), CANE_DARK = paint('#6b451f');
 
-/** An arched body from -l to l along y: half width `w`, height `h` at its fullest, drawn in to its ends by `end` (1 square, 0 a point). */
-function body(m: KitMesh, l: number, w: number, h: number, c: Crust, ends: ReadonlyArray<readonly [number, number]>): void {
-  const n = [9, 6, 4][m.lod];
-  m.loft(ends.map(([t, k]) => Array.from({ length: n }, (_, i): V3 => { const a = -0.35 + (Math.PI + 0.7) * i / (n - 1); return [-w * k * Math.cos(a), t * l, Math.max(0, h * k * (0.28 + 0.72 * Math.sin(a)))]; })),
-    (_r, i) => { const a = Math.sin(-0.35 + (Math.PI + 0.7) * i / (n - 1)); return c[a > 0.75 ? 2 : a > 0.2 ? 1 : 0]; });
+/** A vertex on the crust sheet: its place (a, b) on a kind's picture. */
+function crustVert(m: KitMesh, p: V3, n: V3, cell: number, a: number, b: number): number {
+  const [u, v] = breadBytes(cell, a, b), i = m.vert(p, n, { ...CRUST, rgb: [1, u / 255, v / 255] }); m.slot[i] |= ART_BITS; return i;
 }
-/** A cut that sprang open: a pale leaf on top of the crust from (x0, y0) to (x1, y1). */
-function cut(m: KitMesh, x0: number, y0: number, x1: number, y1: number, z: (x: number, y: number) => number, wide: number, c: Paint = CUT): void {
-  const d = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / d * wide, ny = (x1 - x0) / d * wide, mx = (x0 + x1) / 2, my = (y0 + y1) / 2, up = 0.0035;
-  const at = (x: number, y: number): V3 => [x, y, z(x, y) + up], p = [at(x0, y0), at(mx + nx, my + ny), at(x1, y1), at(mx - nx, my - ny)], mid = at(mx, my), base = m.vertexCount;
-  for (const v of [...p, mid]) m.vert(v, [0, 0, 1], c);
-  // Wound to face up whichever way the cut runs.
-  const e = [p[1][0] - p[0][0], p[1][1] - p[0][1]], f = [p[2][0] - p[0][0], p[2][1] - p[0][1]], ccw = e[0] * f[1] - e[1] * f[0] > 0;
-  for (let k = 0; k < 4; k++) m.idx.push(base + 4, base + (ccw ? k : (k + 1) % 4), base + (ccw ? (k + 1) % 4 : k));
-}
-const arch = (l: number, w: number, h: number, pow: number) => (x: number, y: number): number => { const k = Math.sqrt(Math.max(0, 1 - Math.abs(y / l) ** pow)), u = Math.min(1, Math.abs(x) / Math.max(1e-4, w * k)); return h * k * (0.28 + 0.72 * Math.sqrt(1 - u * u)); };
-const ROUND: ReadonlyArray<readonly [number, number]> = [[-1, 0], [-0.93, 0.42], [-0.7, 0.76], [-0.3, 0.97], [0.3, 0.97], [0.7, 0.76], [0.93, 0.42], [1, 0]], FEW: typeof ROUND = [[-1, 0], [-0.75, 0.7], [0, 1], [0.75, 0.7], [1, 0]];
 
-/** A baguette. */
-export function baguette(m: KitMesh, name: CrustName, l = 0.28): void {
-  const w = 0.031, h = 0.05; body(m, l, w, h, CRUSTS[name], m.lod ? FEW : ROUND); if (m.lod) return;
-  const z = arch(l, w, h, 6); for (let k = -2; k <= 2; k++) cut(m, -w * 0.45, l * (0.34 * k - 0.15), w * 0.45, l * (0.34 * k + 0.15), z, 0.008);
-}
-/** A tin loaf, cut: the slice with its bulging top faces the shop. */
-export function tinLoaf(m: KitMesh, name: CrustName, l = 0.14): void {
-  const c = CRUSTS[name], s: Array<[number, number]> = m.lod === 2 ? [[-0.058, 0], [-0.062, 0.1], [0.062, 0.1], [0.058, 0]] : [[-0.054, 0], [-0.056, 0.072], [-0.068, 0.092], [-0.06, 0.12], [-0.028, 0.136], [0.028, 0.136], [0.06, 0.12], [0.068, 0.092], [0.056, 0.072], [0.054, 0]];
-  const ring = (y: number, k = 1): V3[] => s.map(([x, z]) => [x * k, y, 0.066 + (z - 0.066) * k]);
-  m.loft([ring(-l), ring(l)], (_r, i) => c[s[i][1] > 0.11 ? 2 : s[i][1] > 0.08 ? 1 : 0]);
-  m.loft([ring(l + 0.0005), ring(l + 0.001, 0.88)], c[1]); m.loft([ring(l + 0.001, 0.88), ring(l + 0.001, 0.86)], name === 'dark' ? RYE_CRUMB : CRUMB, { cap1: true });
-}
-/** A loaf or roll of the free photo scan (scripts/room-kit/scan-bread.ts), at the mesh's level or `coarser` ones. */
-export type ScanName = keyof typeof SCANS;
-export function scanned(lod: 0 | 1 | 2, name: ScanName, coarser = 0): KitMesh {
-  const m = new KitMesh(lod), s = SCANS[name][Math.min(2, lod + coarser)], n = s.pos.map(() => 0);
-  const at = (i: number): V3 => [s.pos[i * 3] / 1e4, s.pos[i * 3 + 1] / 1e4, s.pos[i * 3 + 2] / 1e4];
-  for (let t = 0; t < s.idx.length; t += 3) {
-    const [a, b, c] = [s.idx[t], s.idx[t + 1], s.idx[t + 2]], p = at(a), q = at(b), r = at(c), u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [r[0] - p[0], r[1] - p[1], r[2] - p[2]], f = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
-    for (const i of [a, b, c]) for (let k = 0; k < 3; k++) n[i * 3 + k] += f[k];
+/** A loaf or roll at the mesh's level, or `coarser` ones for goods behind other goods. */
+export function bake(lod: Lod, name: BreadName, coarser = 0): KitMesh {
+  const m = new KitMesh(lod), level = Math.min(2, lod + coarser), shape = SHAPES[name], pos = shape.pos[level], n = Math.sqrt(pos.length / 3), nor = pos.map(() => 0), at = (i: number): V3 => [pos[i * 3] / 1e4, pos[i * 3 + 1] / 1e4, pos[i * 3 + 2] / 1e4], tris: number[] = [];
+  // The square is folded along both its diagonals: a cell is cut along the one it lies nearer to, so no fold is bridged.
+  for (let j = 0; j + 1 < n; j++) for (let i = 0; i + 1 < n; i++) { const a = j * n + i, b = a + 1, c = a + n, d = c + 1; tris.push(...((i + 0.5 - (n - 1) / 2) * (j + 0.5 - (n - 1) / 2) >= 0 ? [a, b, d, a, d, c] : [a, b, c, b, d, c])); }
+  for (let t = 0; t < tris.length; t += 3) {
+    const [a, b, c] = [tris[t], tris[t + 1], tris[t + 2]], p = at(a), q = at(b), r = at(c), u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [r[0] - p[0], r[1] - p[1], r[2] - p[2]], f = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    for (const i of [a, b, c]) for (let k = 0; k < 3; k++) nor[i * 3 + k] += f[k];
   }
-  for (let i = 0; i < s.pos.length / 3; i++) { const l = Math.hypot(n[i * 3], n[i * 3 + 1], n[i * 3 + 2]) || 1; m.vert(at(i), [n[i * 3] / l, n[i * 3 + 1] / l, n[i * 3 + 2] / l], { rgb: [s.rgb[i * 3] / 255, s.rgb[i * 3 + 1] / 255, s.rgb[i * 3 + 2] / 255], col: 0, gloss: false, glow: false }); }
-  m.idx.push(...s.idx); return m;
+  for (let i = 0; i < n * n; i++) {
+    const e = unit([nor[i * 3], nor[i * 3 + 1], nor[i * 3 + 2]]);
+    if (lod === 2) m.vert(at(i), e, paint(shape.tone[i])); else crustVert(m, at(i), e, CELL[name], i % n / (n - 1), Math.floor(i / n) / (n - 1));
+  }
+  m.idx.push(...tris); return m;
+}
+/** A tin loaf with its heel cut off: the crumb looks out to the shop. */
+export function cutTin(lod: Lod, name: BreadName = 'tinWhite', coarser = 0): KitMesh {
+  const m = bake(lod, name, coarser), y = Math.max(...m.pos.filter((_, i) => i % 3 === 1)) * 0.62, rim: V3[] = [];
+  if (lod === 2) return m;
+  for (let t = 0; t < m.idx.length; t += 3) for (let k = 0; k < 3; k++) { // where the skin's edges cross the cut
+    const a = m.idx[t + k] * 3, b = m.idx[t + (k + 1) % 3] * 3, p = m.pos[a + 1], q = m.pos[b + 1]; if (p > y || q <= y) continue;
+    const s = (y - p) / (q - p); rim.push([m.pos[a] + (m.pos[b] - m.pos[a]) * s, y, m.pos[a + 2] + (m.pos[b + 2] - m.pos[a + 2]) * s]);
+  }
+  const top = Math.max(...rim.map(p => p[2])), wide = Math.max(...rim.map(p => Math.abs(p[0]))), turn = (p: V3): number => (Math.atan2(p[2] - top * 0.45, p[0]) + 2.5 * Math.PI) % (2 * Math.PI); rim.sort((a, b) => turn(a) - turn(b));
+  // Round from the foot's right to its left, and down to the shelf at both.
+  rim.unshift([rim[0][0], y, 0]); rim.push([rim[rim.length - 1][0], y, 0]);
+  // The skin past the cut goes back to it, inside the crumb.
+  for (let i = 0; i < m.pos.length; i += 3) if (m.pos[i + 1] > y) { const s = y / m.pos[i + 1]; m.pos[i] *= s; m.pos[i + 1] = y - 0.004; m.pos[i + 2] *= s; }
+  const face = (k: number, dy: number, cell: number, dark: boolean): void => {
+    const pts = rim.map(([x, , z]): V3 => [x * k, y + dy, top * 0.48 + (z - top * 0.48) * k]), up: V3 = [0, 1, 0], v = (p: V3): number => dark ? m.vert(p, up, paint('#b5793a')) : crustVert(m, p, up, cell, 0.5 - p[0] / wide * 0.48, 1 - p[2] / top * 0.96), mid = v([0, y + dy, top * 0.48]), ring = pts.map(v);
+    for (let i = 0; i < ring.length; i++) m.idx.push(mid, ring[(i + 1) % ring.length], ring[i]);
+  };
+  face(1, 0, 0, true); face(0.93, 0.005, CELL.crumb, false); return m;
+}
+/** A wicker basket, oval: `rx` along the shop window, `ry` deep, open at the top. Its bottom is filled by what lies in it. */
+export function basket(m: KitMesh, x: number, y: number, z: number, rx: number, ry: number, h: number): void {
+  const n = [20, 10, 6][m.lod], ring = (k: number, up: number): V3[] => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [x + rx * k * Math.cos(a), y + ry * k * Math.sin(a), z + up]; });
+  if (m.lod === 2) { m.loft([ring(0.84, 0), ring(1, h)], CANE); m.loft([ring(0.98, h), ring(0.9, h * 0.5)], CANE_DARK, { cap1: true }); return; }
+  // Each stretch of wall is a cell of its own on the sheet, so that the weave goes round without a seam.
+  for (let i = 0; i < n; i++) {
+    const c = [i, i + 1].map(q => { const a = q / n * Math.PI * 2; return { x: Math.cos(a), y: Math.sin(a) }; }), per = 40 / n / 8 * (n === 20 ? 1 : 0.5), from = (i % Math.round(1 / per)) * per;
+    const at = (s: number, up: number): number => { const k = 0.84 + 0.16 * up, q = c[s]; return crustVert(m, [x + rx * k * q.x, y + ry * k * q.y, z + h * up], unit([q.x / rx, q.y / ry, 1.5]), CELL.weave, from + s * per, 1 - up); };
+    const a = at(0, 0), b = at(1, 0), d = at(1, 1), e = at(0, 1); m.idx.push(a, b, d, a, d, e);
+  }
+  m.loft([ring(1, h), ring(0.9, h * 0.35)], CANE_DARK, { cap1: true });
+  if (m.lod === 0) { const path = ring(1, h); m.tube([...path, path[0]], 0.008, CANE, { seg: 5 }); }
+}
+/** How one basket is heaped with one kind: [across, deep, up, turn] in metres and radians, the first ones at the foot. */
+const HEAPS = {
+  loaf: [[0.004, 0.05, 0.034, 1.53], [-0.004, -0.062, 0.03, 1.61]], long: [[0, 0.075, 0.03, 1.5], [0, 0.015, 0.03, 1.62], [0, -0.05, 0.03, 1.55], [0.02, 0.045, 0.075, 1.66], [-0.01, -0.02, 0.075, 1.5]],
+  small: [[-0.105, 0.03, 0, 0.3], [0, 0.065, 0, 1.9], [0.105, 0.03, 0, 1.1], [-0.055, -0.05, 0.005, 2.2], [0.06, -0.05, 0.005, 0.7], [-0.045, 0.02, 0.05, 1.4], [0.05, 0.015, 0.052, 2.6]],
+  curl: [[-0.075, 0.032, 0.022, 1.3], [0.075, 0.03, 0.022, 1.85], [-0.075, -0.045, 0.02, 1.8], [0.075, -0.045, 0.02, 1.3], [0, 0.045, 0.05, 1.62], [0.005, -0.02, 0.066, 1.4]],
+} as const;
+export function pile(m: KitMesh, name: BreadName, x: number, y: number, z: number, seed: number, coarser = 0): void {
+  const heap = HEAPS[name === 'baguette' ? 'long' : name === 'croissant' ? 'curl' : /Roll|bun/.test(name) ? 'small' : 'loaf'], one = bake(m.lod, name, coarser), flip = seed % 2 ? -1 : 1;
+  for (const [dx, dy, dz, yaw] of m.lod === 2 ? heap.slice(-2) : heap) m.add(one, { at: [x + dx * flip, y + dy, z + dz], yaw: yaw * flip, s: heap === HEAPS.loaf ? 0.93 : 1 });
 }

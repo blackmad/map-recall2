@@ -626,6 +626,7 @@
     "build:flush-verges": "node --import tsx scripts/own-ground/build-flush-verges.ts",
     "check:loading-ground": "node --import tsx scripts/own-ground/check-loading-ground.ts",
     "check:flush-verges": "node --import tsx scripts/own-ground/build-flush-verges.ts --check",
+    "check:shop-doors": "node --import tsx scripts/shop-doors/census.ts --check",
     "check:bare-fronts": "node --import tsx scripts/look/check-bare-fronts.ts",
     "check:red-wedges": "node --import tsx scripts/own-ground/check-red-wedges.ts",
     "check:deck-tops": "node --import tsx scripts/own-ground/check-deck-tops.ts",

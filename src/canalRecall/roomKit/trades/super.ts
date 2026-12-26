@@ -7,7 +7,7 @@ import { ACC, ACC2, backPanel, COL, FIX, GLOW, type Module } from '../common.js'
 import { SIGN, type Sign } from '../labels.js';
 import { dice, KitMesh, paint, type Lod, type Paint, type V3 } from '../mesh.js';
 import { block, product as p, stock } from '../stock.js';
-import { baguette, scanned, tinLoaf, type CrustName } from '../bread.js';
+import { bake, cutTin } from '../bread.js';
 import { DARK } from '../pieces.js';
 import { crate, type Row } from './grocer.js';
 
@@ -75,13 +75,12 @@ const run = (id: string, a: Row[], b: Row[]): Module => mod(id, 'floor', 0.84, 1
 });
 /** The bakery corner: baguettes over floor loaves over sliced tin loaves on shelves that lean to the shop, rolls and croissants in bins below. */
 const bread = mod('bread', 'wall', 1.2, 0.6, 2.3, lod => {
-  const m = new KitMesh(lod), at = dice(3), kinds: CrustName[] = ['golden', 'white', 'dark', 'golden', 'white', 'golden'];
-  const one = (draw: (q: KitMesh) => void): KitMesh => { const q = new KitMesh(lod); draw(q); return q; };
+  const m = new KitMesh(lod), at = dice(3);
   backPanel(m, 1.2, 2.3, OAK); m.box(-0.6, 0.6, 0.02, 0.56, 0, 0.42, WOOD, { skip: '-y-z' });
   // Bins behind a low front: two of rolls, one of croissants, one of rolls with seed.
   m.box(-0.6, 0.6, 0.55, 0.575, 0.42, 0.56, OAK, { skip: '-z' }); for (let i = 0; i <= 4; i++) m.box(-0.6 + i * 0.294, -0.576 + i * 0.294, 0.1, 0.55, 0.42, 0.6, OAK, { skip: '-z-y', step: 9 });
   m.box(-0.58, 0.58, 0.08, 0.55, 0.42, 0.47, WOOD_DARK, { skip: '-y-z', step: 9 });
-  const buns = (['bun', 'seedRoll', 'croissant', 'whiteRoll'] as const).map(n => scanned(lod, n, 1));
+  const buns = (['bun', 'seedRoll', 'croissant', 'whiteRoll'] as const).map(n => bake(lod, n, 1));
   for (let b = 0; b < 4; b++) for (let k = 0; k < [12, 9, 4][lod]; k++) {
     const across = lod === 2 ? 2 : 3, x = -0.44 + b * 0.294 + (k % across - (across - 1) / 2) * (lod === 2 ? 0.13 : 0.085) + (at() - 0.5) * 0.012, back = Math.floor(k / across), y = 0.5 - back * 0.09;
     m.add(buns[b], { at: [x, y, 0.47 + back * 0.022], yaw: b === 2 ? 0.4 + at() * 0.4 : at() * 6, s: b === 2 ? 0.85 : 0.95 });
@@ -93,9 +92,9 @@ const bread = mod('bread', 'wall', 1.2, 0.6, 2.3, lod => {
     if (lod === 0) q.rect([-0.58, d - 0.05, -0.0265], [0, 0.02, 0], [1.16, 0, 0], GLOW, 9);
     fill(q); m.add(q, { at: [0, 0.03, z], tilt: -lean });
   };
-  shelfOf(0.93, 0.46, 0.22, q => { for (let i = 0; i < 7; i++) q.add(one(t => tinLoaf(t, kinds[i % 3 === 2 ? 2 : i % 2])), { at: [-0.492 + i * 0.164, 0.29, 0], yaw: (at() - 0.5) * 0.08 }); });
-  shelfOf(1.33, 0.4, 0.36, q => { for (let i = 0; i < 6; i++) q.add(scanned(lod, (['farmer', 'oat', 'poppy', 'farmer', 'sesame', 'oat'] as const)[i]), { at: [-0.49 + i * 0.196, 0.22, 0], yaw: (at() - 0.5) * 0.2 }); });
-  shelfOf(1.72, 0.34, 0.5, q => { const long = [one(t => baguette(t, 'golden')), one(t => baguette(t, 'white'))]; for (let r = 0; r < 4; r++) for (const x of [-0.292, 0.292]) q.add(long[(r + (x > 0 ? 1 : 0)) % 2], { at: [x + (at() - 0.5) * 0.02, 0.06 + r * 0.075, 0], yaw: Math.PI / 2 + (at() - 0.5) * 0.06 }); });
+  shelfOf(0.93, 0.46, 0.22, q => { for (let i = 0; i < 7; i++) q.add(i % 3 === 1 ? cutTin(lod, 'tinWhite', 1) : bake(lod, i % 3 ? 'tinBrown' : 'tinWhite', 1), { at: [-0.492 + i * 0.164, 0.29, 0], yaw: (at() - 0.5) * 0.08 }); });
+  shelfOf(1.33, 0.4, 0.36, q => { for (let i = 0; i < 6; i++) q.add(bake(lod, (['tiger', 'tiger', 'farmer', 'farmer', 'sesame', 'oat'] as const)[i], 1), { at: [-0.49 + i * 0.196, 0.22, 0], yaw: (at() - 0.5) * 0.2 }); });
+  shelfOf(1.72, 0.34, 0.5, q => { const long = bake(lod, 'baguette', 1); for (let r = 0; r < 4; r++) for (const x of [-0.292, 0.292]) q.add(long, { at: [x + (at() - 0.5) * 0.02, 0.06 + r * 0.075, 0], yaw: Math.PI / 2 + (at() - 0.5) * 0.06 }); });
   board(m, -0.6, 0.6, 0.6, 2.04, 2.3, SIGN.brood, BOARD, 0.56); return m;
 });
 /** Crates of fruit and greens in rising tiers against the wall. */

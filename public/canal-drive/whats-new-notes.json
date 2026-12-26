@@ -3,6 +3,82 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Shops step down to the pavement",
+      "text": "Some shops stood up to a metre too high, with a tall wall under the window and a door you could not reach, because a higher yard behind them held the building up. 100 of them now stand on their own pavement.",
+      "where": [
+        4.90256,
+        52.36833
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shops-on-pavement-before.jpg",
+          "alt": "Two shop fronts high above the pavement with a tall wall under their windows",
+          "caption": "Waterlooplein — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.1,
+              0.78,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shops-on-pavement-after.jpg",
+          "alt": "The same two shops with their doors at the pavement",
+          "caption": "Waterlooplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "You can see where to walk in",
+      "text": "Every kind of shop now has a door you can tell from its windows. Supermarkets and big chains have sliding glass doors that stand half open, in the middle of a wide front. Other shops have a solid framed door with a handle. Behind it you look straight into the shop, with the first steps kept free of tables and stands. In 156 shop buildings that had no door at all there is one now, and doors too narrow to walk through are gone. Shelves deep in a supermarket also show their real packs from across the street.",
+      "where": [
+        4.893913,
+        52.37386
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-doors-damrak-before.jpg",
+          "alt": "A supermarket front of glass panes; its door at the far end looks like one more pane, with a bare wall behind it",
+          "caption": "Albert Heijn, Damrak 89 — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.35,
+              0.46,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-doors-damrak-after.jpg",
+          "alt": "Dark sliding doors stand half open in the middle of the front, with a free lane into the shop",
+          "caption": "Albert Heijn, Damrak 89 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-doors-small-before.jpg",
+          "alt": "Four shop fronts, each with a closet of shelves behind the door",
+          "caption": "Bakery, restaurant, butcher and hairdresser — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.15,
+              0.36,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-doors-small-after.jpg",
+          "alt": "The same four with a framed door and handle, and the shop's own room behind it",
+          "caption": "Bakery, restaurant, butcher and hairdresser — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Volewijkshof comes down to the market",
       "text": "In Noord, the Volewijkshof stood almost four metres above the Mosveld, on a bank of pale ground. Its shops and escalators now meet the market. The glass front on the square, the wall on the Wingerdweg and the wall round the car park on its roof are built too.",
       "where": [
@@ -1298,10 +1374,10 @@
     {
       "date": "2026-12-25",
       "title": "Bread that looks like bread",
-      "text": "The loaves in bakeries were brown lumps with stripes on top. Now they are real loaves, rolls and croissants, from a photo scan by Rigsters that anyone may use. Supermarkets get them too, on wooden shelves with baguettes and sliced bread.",
+      "text": "The loaves in bakeries were brown lumps. Now you can tell a tiger loaf from a tin loaf, and see the ridges on a croissant and the flour on a baguette. Most are photo scans by makers who let anyone use them. Supermarkets and cafés have them too.",
       "images": [
         {
-          "src": "whats-new/2026-12-25-bread-bakery-before.jpg",
+          "src": "whats-new/2026-12-25-bread-crust-bakery-before.jpg",
           "alt": "A bakery with baskets of smooth brown loaves with pale bars across them",
           "caption": "A bakery — Before",
           "guard": {
@@ -1314,9 +1390,14 @@
           }
         },
         {
-          "src": "whats-new/2026-12-25-bread-bakery-after.jpg",
-          "alt": "The same baskets with floury round loaves, dark poppy-seed bread and crusty farmhouse loaves",
+          "src": "whats-new/2026-12-25-bread-crust-bakery-after.jpg",
+          "alt": "The same window with wicker baskets of rolls, baguettes, croissants, tin loaves and tiger bread on white linen",
           "caption": "A bakery — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-bread-crust-supermarket.jpg",
+          "alt": "A supermarket's bread shelves with baguettes, tiger loaves, tin loaves and rolls",
+          "caption": "A supermarket's bread shelves"
         }
       ]
     },

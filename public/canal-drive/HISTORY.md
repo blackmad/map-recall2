@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Shop doors a rider can see (2026-12-25)
+
+- David on Albert Heijn, Damrak 89: "will this shop still have a door? do shops get doors?" There was one, at the far end, drawn as one more pane in the window's own thin frame. Citywide count
+  (`scripts/shop-doors/census.ts`, 17,526 fronts): 238 buildings without any door, 2,237 doors under 0.8 m wide (a quarter of a narrow front, and none at all under 2 m).
+- `doorUnit` now draws a door in a tone of its own: sliding leaves half apart under their drive box, with the white band across the glass; a swing door with broad stiles, a tall kick plate and a steel pull.
+  `retailDoor` keeps 0.9 m, puts sliding doors in the middle of fronts of 8 m and more (the photo of Damrak 89 has its shutter there), and never drops a door for want of a share of the front.
+- Behind it the shop's own room runs on (it was a closet of its own with goods across the way in), and `layout.ts` keeps the floor behind the door free. A blind reviewer found the door on every front.
+- Goods deep in a hall took the plainest model from 9 m off, so the open door showed walls of colour blocks; from across the street they keep their labels up to 16 m (`DEEP_FROM_M`). Frame counts unchanged.
+- Doors on a tall step: a shop could go only 0.5 m under its other walls' ground (`shopBase.ts`), a house 1.5 m. 100 shops held up by a yard alone are now in `house-fronts.json` with all their street walls, and take the house limit.
+- `check:shop-doors` holds it: 6 buildings on two tiles still have none, and the list may only get shorter.
+
 ## Volewijkshof stands on the Mosveld, with its shop floor and car park (2026-12-26)
 
 - **Why:** `check:missing-fronts` read 302 m of missing wall. The model's anchor lies on the car park on the roof, so all of it stood 3.8 m over the market; the shop floor under the cars was never built, because 3DBAG leaves it out.
@@ -525,6 +536,17 @@ is with the sign-reading thread; the block faces and hand-made models follow fro
   round the corner with its board, one window on the second upper storey, a small one at street level (`faces/hooft-67-99/wall-windows.json`).
 - **"I think we failed to build the entrance?" (36515e24, OLVG West):** the entrance was there. The block beside it had a window row where the name stands; it carries
   the name and the red cross now, from the street panorama of 2025.
+## 2026-12-25: Bread with a photo of its crust
+
+- **Why:** David of the picture of the first scanned loaves: "... do these look like bread?" They did not. A loaf had 44 to 170 triangles and one colour a corner, so the photo of its crust was lost and its shape had dents.
+- Each kind is now a smooth shape (`roomKit/breadShapes.json`) under a photo of its whole top (`room-kit/bread.webp`, one 1024 px sheet for the city, 281 KB). Both are read off the full scan along the same directions
+  (`breadSheet.ts`), so nothing is stretched and the plainer levels take fewer lines of the same grid. `scripts/room-kit/scan-bread.ts` makes them.
+- **Kinds:** baguette (Rainbow), white and brown tin loaf (hoxsvl), six loaves and rolls (Rigsters), croissant (Poly Haven). No free scan of a tijgerbrood exists: its cracked crust is made in the script, and so are the wicker and the crumb of a cut loaf.
+- The sheet is a third picture of the shared goods material: the shop-art mark on palette column 15. Still one draw a module; fetched with the first bread within 22 m, brown until then.
+- One kind a basket and a place on the shelf, linen on the window's steps, a card at each basket. The café's croissants are the scanned one too.
+- **Cost:** a bakery 60,794 triangles, was 57,216; the supermarket's bread shelf 4,912, was 7,834; the same 12 draws.
+- **How it was judged:** someone who had not seen it named every kind in a still before David was shown it. Do that for any goods a rider sees up close.
+
 ## 2026-12-25: Scanned bread
 
 - **Why:** David of the supermarket's bakery corner: "brood looks bad", then "couldn't the bread come from pre-made models, or no because we're using shader tricks?" It was a row of five-sided balls; bakeries had tubes with bars on top.
