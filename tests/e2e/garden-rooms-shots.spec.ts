@@ -76,15 +76,15 @@ for (const spot of CLOSE) {
       game.camera.introOverview = 0; v.sync(game.camera, game.osmLoader, game.canvas);
       v.sync = () => {}; game.player.update = () => {}; Object.assign(game.player, { speed: 0, vx: 0, vy: 0 });
       const style = document.createElement('style'); style.textContent = '#gameCanvas,#canal-overlay-root,#utility-buttons,#quick-help{display:none!important}'; document.head.append(style);
-      v.map.jumpTo({ center: centre, zoom, pitch: 32, bearing });
+      (v.map ?? v.cameraMap).jumpTo({ center: centre, zoom, pitch: 32, bearing });
       v._facadesOutOfZoom = false; v._applyFacadeState(); v._syncFacadeZoom(zoom); v._threeBuildings.setDetailCentre(...centre);
-      v._completeCity?.setSuspended(false); v._completeCity?.followCamera(); v.map.triggerRepaint();
+      v._completeCity?.setSuspended(false); v._completeCity?.followCamera(); (v.map ?? v.cameraMap).triggerRepaint();
     }, spot);
     // The room's own pand must be in a resident near chunk, or the frame shows the placeholder extrusions.
     await page.waitForFunction(id => { const t = (window as any).canalRecallGame.vectorMap._threeBuildings; return !t.pending.length && !t.inflight.size && !t.pumping && [...t.chunks].some(([key, e]: [string, any]) => key.startsWith('near:') && e.mesh && e.ranges?.has(id)); }, spot.id, { timeout: 150_000 });
     // MapLibre's plain extrusions (the placeholder under a taken-over camera) sat over the gardens as tall tan
     // boxes in some frames: hide them so only the three.js meshes are judged. Close frames only.
-    await page.evaluate(() => { const m = (window as any).canalRecallGame.vectorMap.map; for (const l of m.getStyle().layers) if (l.type === 'fill-extrusion') m.setLayoutProperty(l.id, 'visibility', 'none'); m.triggerRepaint(); });
+    await page.evaluate(() => { const m = (window as any).canalRecallGame.vectorMap.map; for (const l of m?.getStyle().layers ?? []) if (l.type === 'fill-extrusion') m.setLayoutProperty(l.id, 'visibility', 'none'); m.triggerRepaint(); });
     await page.waitForTimeout(Number(process.env.GR_WAIT ?? 6000));
     mkdirSync(OUT, { recursive: true });
     await page.screenshot({ path: `${OUT}/${spot.name}-${info.project.name}.png` });

@@ -66,7 +66,7 @@ async function main(o: Options): Promise<boolean> {
       const site = await serveSite(ROOT, j.side === 'before' ? swapped! : undefined);
       let ride: Ride | null = null;
       try {
-        ride = await Ride.open(browser, { site, device: j.device, cam: o.cam, query: o.query, hud: o.hud, tap: o.tap, boat: o.boat, timeoutMs: o.timeoutS * 1000 }, o.poses[0]);
+        ride = await Ride.open(browser, { site, device: j.device, cam: o.cam, query: o.query, prefs: o.prefs, hud: o.hud, free: o.free, tap: o.tap, boat: o.boat, timeoutMs: o.timeoutS * 1000 }, o.poses[0]);
         for (const p of o.poses) {
           const shot = await ride.shoot(p);
           shots.set(key(p, j), shot);

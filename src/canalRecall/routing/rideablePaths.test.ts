@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { isRideablePathAdmission } from './bikeAccess.ts';
@@ -158,4 +159,14 @@ test('alleys (9f736f75): public -steeg and -gang footways, private ones only by 
   assert.equal(alleysEnabled(''), true); assert.equal(alleysEnabled('?alleys=0'), false);
   const [w] = alleyWays({ ways: [{ id: 'alley_1', osm: 'w1', name: 'Taksteeg', path: [[52, 4], [52.1, 4]], bicycle: 'no' }] });
   assert.deepEqual(w.tags, { name: 'Taksteeg', highway: 'footway', bicycle: 'no', bicycleRestricted: 'yes' });
+});
+
+test('a foot-only bridge the rider walks over is never also a park path (Kleine Jan Wilsbrug, bdbf1bf2)', async () => {
+  const { withoutWalkedBridges } = await import('./parkPaths.ts');
+  const walk = { links: [{ bridges: ['w1', 'w2'] }, { bridges: ['w3'] }] };
+  assert.deepEqual(withoutWalkedBridges([{ osm: 'w2' }, { osm: 'w4' }, { osm: 'w3' }], walk), [{ osm: 'w4' }]);
+  const read = (file: string) => JSON.parse(readFileSync(new URL(`../../../public/data/extracts/amsterdam/${file}`, import.meta.url), 'utf8'));
+  const parks = read('park-paths-v1.json').ways as Array<{ osm: string }>, links = read('walk-bridges-v1.json') as typeof walk;
+  assert.ok(links.links.some((link) => link.bridges.includes('w27302446')), 'the Kleine Jan Wilsbrug is a walk link');
+  assert.equal(withoutWalkedBridges(parks, links).length, parks.length, 'the published park paths hold no walked bridge');
 });

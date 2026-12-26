@@ -27,7 +27,7 @@ import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } fro
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
-import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
+import { activeDrawLimitRampFrom, drawLimitClearRange, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
 import { createSkyGradient, type SkyGradientHandle } from '../engine/skyGradient.js';
 import { isAerialView } from './aerialView.js';
 import { markingFadeFlag, markingFadeRange, markingFadeUniforms, type MarkingFadeUniforms } from '../look/markingFade.js';
@@ -457,7 +457,7 @@ export class SharedFrame {
         const aerial = isAerialView(view.zoom, pitch, view.center().lat) || highView(d, streetM);
         const limit = drawLimitM(aerial, d, streetM);
         const rampFrom = activeDrawLimitRampFrom();
-        r = drawLimitFogRange(distanceHazeOn() ? r : { near: limit * (rampFrom - 0.01), far: limit * (rampFrom - 0.01) * 1.01 }, limit, aerial);
+        r = distanceHazeOn() ? drawLimitFogRange(r, limit, aerial) : drawLimitClearRange(limit);
         publishDrawLimit({ from: Math.round(limit * rampFrom), to: limit, aerial, eyeToCentreM: Math.round(d) });
       }
       this.scene.fog.near = r.near;

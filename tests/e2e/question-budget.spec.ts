@@ -92,7 +92,13 @@ async function ride(page: Page, budget: number): Promise<Ride> {
         if (d < nearestDistance) { nearestDistance = d; index = i; }
       }
       let lookahead = 0, targetIndex = index;
-      while (targetIndex < path.length - 1 && lookahead < 120) {
+      // Look 40 m ahead, but not across a corner: over the Museumplein the route follows a park path that zigzags, and
+      // aiming past the bend holds the bike against the path's edge for good.
+      const cutsCorner = (to: { x: number; y: number }) => path.slice(index, targetIndex + 1).some((p: { x: number; y: number }) => {
+        const dx = to.x - player.x, dy = to.y - player.y, t = Math.max(0, Math.min(1, ((p.x - player.x) * dx + (p.y - player.y) * dy) / (dx * dx + dy * dy || 1)));
+        return Math.hypot(player.x + dx * t - p.x, player.y + dy * t - p.y) > 12;
+      });
+      while (targetIndex < path.length - 1 && lookahead < 120 && !(lookahead > 24 && cutsCorner(path[targetIndex + 1]))) {
         lookahead += Math.hypot(path[targetIndex + 1].x - path[targetIndex].x, path[targetIndex + 1].y - path[targetIndex].y);
         targetIndex++;
       }
@@ -163,7 +169,8 @@ async function ride(page: Page, budget: number): Promise<Ride> {
 test('route questions are rationed to the budget and each one holds the bike (Anne Frank House to the Rijksmuseum)', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'pure simulation; one project is enough');
   test.setTimeout(300_000);
-  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000 });
+  // With teach first off (`?teach=0`): its rides ask at most one street a minute and show the sign of any other.
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000, query: '?teach=0' });
 
   const everything = await ride(page, Infinity);
   console.log(`ask-everything: ${everything.prompts.length} prompts in ${everything.seconds.toFixed(1)} s, `
@@ -173,7 +180,7 @@ test('route questions are rationed to the budget and each one holds the bike (An
   // A fresh profile for the second ride: the first one's answers must not
   // make this one's streets "known".
   await page.evaluate(() => localStorage.clear());
-  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000 });
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000, query: '?teach=0' });
   const budgeted = await ride(page, MAX_ASKS_PER_MINUTE);
   const rate = budgeted.prompts.length / (budgeted.seconds / 60);
   console.log(`budgeted: ${budgeted.prompts.length} prompts in ${budgeted.seconds.toFixed(1)} s = ${rate.toFixed(1)}/min, `

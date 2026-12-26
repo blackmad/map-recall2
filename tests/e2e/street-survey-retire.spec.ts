@@ -7,15 +7,16 @@ import { openRoute } from './helpers';
 // angle (aerial from the south-west over the Nassaukade 300–318 block, Marnixstraat towers beyond), a
 // Bilderdijkstraat chase-height view and De Clercqstraat, per mode.
 //
-//   SS_MODES='default:,chunks:?streetChunks=1' PW_PORT=4463 npx playwright test street-survey-retire --project=desktop
+//   SS_MODES='default:,retired:?streetChunks=retired' PW_PORT=4463 npx playwright test street-survey-retire --project=desktop
 //
 // Writes `<SS_OUT>/<mode>/<view>.png` and `entries.json` (which ordinary/street-survey models were drawn, their
-// materials and lights) so a dark model can be diagnosed from the run. Regression: by default no street-survey model
-// is drawn at the Nassaukade 300–318 block (the user's near-black chunk, 2026-10-13); `?streetChunks=1` draws it.
+// materials and lights) so a dark model can be diagnosed from the run. Regression: with `?streetChunks=retired`
+// no street-survey model is drawn at the Nassaukade 300–318 block (the user's near-black chunk, 2026-10-13); since
+// 2026-10-16 the block faces, relit, are the default again (coverage/coverage.ts) and it is drawn.
 // Diagnostics: SS_EVAL / SS_EVAL_FILE (page script run before each shot, its result kept in entries.json),
 // SS_PROJECT=iphone, SS_HEAVY=1 (keep the 3DBAG tiles), SS_GPU=1 (ANGLE/Metal), SS_VIEWS=a,b (incl. the controls).
 const OUT = process.env.SS_OUT || 'artifacts/street-survey-retire';
-const MODES = (process.env.SS_MODES || 'default:,chunks:?streetChunks=1')
+const MODES = (process.env.SS_MODES || 'default:,retired:?streetChunks=retired')
   .split(',').map(s => { const i = s.indexOf(':'); return { label: s.slice(0, i), query: s.slice(i + 1) }; });
 
 type View = { name: string; target: [number, number]; bearing: number; distM: number; altM: number; targetAltM: number };
@@ -117,8 +118,8 @@ for (const mode of MODES) test(`street-survey shots: ${mode.label}`, async ({ pa
   const atNassaukade = diag['singelgracht'] as { id: string; category: string }[] | undefined;
   if (atNassaukade) {
     const surveys = atNassaukade.filter(e => e.category === 'street-survey').map(e => e.id);
-    if (/streetChunks=1/.test(mode.query)) expect(surveys).toContain('chunk-face-nassau-162289');
-    else if (!/streetChunks=/.test(mode.query)) expect(surveys).toEqual([]);
+    if (/streetChunks=retired/.test(mode.query)) expect(surveys).toEqual([]);
+    else if (!/streetChunks=0/.test(mode.query)) expect(surveys).toContain('chunk-face-nassau-162289');
   }
   expect(errors).toEqual([]);
 });

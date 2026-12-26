@@ -33,10 +33,13 @@ async function seed(page: Page) {
   });
 }
 
+/** The lines of text the page elements show now: the street sign, the cards and the arrival are elements, not canvas. */
+const shownLines = (page: Page) => page.evaluate(() => document.body.innerText.split('\n').map(line => line.trim()).filter(Boolean));
+
 async function drawnText(page: Page): Promise<string[]> {
   await page.evaluate(() => { (window as any).__drawn.length = 0; });
   await page.waitForTimeout(700);
-  return page.evaluate(() => [...new Set((window as any).__drawn as string[])]);
+  return [...new Set([...await page.evaluate(() => (window as any).__drawn as string[]), ...await shownLines(page)])];
 }
 
 // Ride C's English labels, any case: none may be drawn in the Dutch game.
@@ -46,7 +49,7 @@ const ENGLISH_FEEDBACK = /\b(Correct|Not quite|This is|Passed|pts|new name bonus
 test('Dutch ride C: answer feedback and place names', async ({ page }) => {
   test.setTimeout(300_000);
   await seed(page);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
   await page.waitForTimeout(1500);
   const surfaces: Record<string, string> = {};
 
@@ -91,7 +94,7 @@ test('Dutch ride C: answer feedback and place names', async ({ page }) => {
   // Everything drawn from the answer on: a neighbour's card (Pathé de Munt) may follow on desktop.
   await page.waitForFunction(() => !!(window as any).canalRecallGame._landmarkNotice, null, { timeout: 15_000 });
   await page.waitForTimeout(900);
-  const card = await page.evaluate(() => [...new Set((window as any).__drawn as string[])]);
+  const card = [...new Set([...await page.evaluate(() => (window as any).__drawn as string[]), ...await shownLines(page)])];
   surfaces.card = card.filter(text => /munttoren|mint tower/i.test(text)).join(' / ') || '(none)';
   await shot(page, 'r2b-04-after');
 
@@ -100,7 +103,7 @@ test('Dutch ride C: answer feedback and place names', async ({ page }) => {
     const g = (window as any).canalRecallGame;
     g._landmarkNotice = null;
     g.routeFrom = { ...g.routeFrom, name: 'Torture Museum' };
-    g.routeTo = { ...g.routeTo, name: 'Pathé Tuschinski Cinema', reviewStop: undefined };
+    g.routeTo = { ...g.routeTo, name: 'Pathé Tuschinski Cinema' };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 150, quizBestStreak: 2 });
     g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;
   });
@@ -166,7 +169,7 @@ test('Dutch ride C: map labels and the arrival paragraph speak Dutch (#307)', as
       const g = (window as any).canalRecallGame;
       const lm = g.landmarks.find((l: any) => l.id === landmarkId);
       g._landmarkNotice = null;
-      g.routeTo = { ...g.routeTo, landmarkId: lm.id, name: lm.name, reviewStop: undefined };
+      g.routeTo = { ...g.routeTo, landmarkId: lm.id, name: lm.name };
       g._finishBlurb = null;
       g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;
     }, id);

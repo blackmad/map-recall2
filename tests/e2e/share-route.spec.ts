@@ -3,7 +3,7 @@ import { openRoute } from './helpers';
 
 // "Share this route" on the arrival card (src/canalRecall/shareRoute.ts via
 // CanalRouteHistory.shareRide): without a share sheet it copies the link and
-// shows a "Link copied" toast; the link boots the same start, finish and mode
+// says so in a toast ("Picture saved · link copied": the arrival's picture is saved beside it); the link boots the same start, finish and mode
 // in a fresh page; a Home start shares from a public stand-in, never from home.
 
 type Game = {
@@ -12,7 +12,7 @@ type Game = {
   _raceKey: string | null;
   _shareUrl?: string | null;
   routeFrom: { id?: string; name: string; lat: number; lng: number };
-  routeTo: { name: string; reviewStop?: string };
+  routeTo: { name: string };
   routePois: Array<{ id: string; name: string; lat: number; lng: number }>;
   player: { x: number; y: number; speed: number };
   track: { finishPoint: { x: number; y: number } };
@@ -26,11 +26,11 @@ const raceKeyOf = (url: string) => {
 };
 
 async function arrive(page: Page) {
-  await page.waitForFunction(() => Boolean(window.canalRecallGame._shareUrl), null, { timeout: 120_000 });
+  // The race key is set at the end of route loading, after the link.
+  await page.waitForFunction(() => Boolean(window.canalRecallGame._shareUrl) && typeof window.canalRecallGame._raceKey === 'string', null, { timeout: 120_000 });
   await page.evaluate(() => { window.canalRecallGame.state = 4; });
   await page.evaluate(() => {
     const game = window.canalRecallGame;
-    if (game.routeTo.reviewStop) game.routeTo = { ...game.routeTo, reviewStop: undefined };
     game.player.x = game.track.finishPoint.x;
     game.player.y = game.track.finishPoint.y;
     game.player.speed = 0;
@@ -50,7 +50,7 @@ test('Share this route on arrival copies a link that boots the same route; a Hom
   const rideTo = await page.evaluate(() => window.canalRecallGame.routeTo.name);
 
   await page.keyboard.press('KeyC');
-  await expect(page.locator('#canal-share-toast')).toHaveText('Link copied');
+  await expect(page.locator('#canal-share-toast')).toHaveText('Picture saved · link copied');
   const url = await page.evaluate(() => navigator.clipboard.readText());
   expect(url).toMatch(/\/canal-drive\/\?travel=boat#race=/);
   expect(raceKeyOf(url)).toBe(ride.raceKey);

@@ -73,7 +73,8 @@ test('the ride opens on an overview of start and destination, then lands on the 
   expect(misfit, 'overview pins sit on the map (CSS px)').toBeLessThan(4);
   // The vehicle waits for the flight.
   expect(await page.evaluate(() => window.canalRecallGame.player!.speed)).toBe(0);
-  await expect.poll(() => page.evaluate(() => window.canalRecallGame._intro), { timeout: 8_000 }).toBe(null);
+  // The flight runs on the ride clock, 3.5 s of it; without a graphics card a frame takes longer than the step it may count.
+  await expect.poll(() => page.evaluate(() => window.canalRecallGame._intro), { timeout: 45_000 }).toBe(null);
   expect(await page.evaluate(() => window.canalRecallGame.camera.zoom)).toBeCloseTo(playZoom, 6);
 });
 

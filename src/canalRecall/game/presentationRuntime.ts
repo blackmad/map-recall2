@@ -8,6 +8,7 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { hasWorldCamera } from '../engine/worldViewApi';
 import { holdProgress } from './loadProgress';
 import { clearCanvas2d } from '../clearCanvas2d';
 import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
@@ -76,7 +77,6 @@ import type { Landmark } from './worldTypes';
 import { canShowMiniMap, canShowPoiLabels, type TeachingGateInput } from './teachingSurface';
 import { bicycleRestrictionNotice } from '../routing/bikeAccess';
 import { mapLabelSpoils, maskSpoiledName } from '../orientationPois';
-import { isReviewStop, REVIEW_STOP_LABEL } from './routeSelection';
 import { bearingAfterTwist, startTwist, twistStep, wheelTwistDegrees, WHEEL_PINCH_GRACE_MS } from './trackpadTwist';
 import { easeSightline, landmarkSightline, relativeTo, NO_SIGHTLINE, type SightlineView } from './landmarkSightline';
 import { nearestRouteIndex, RADAR_RADIUS_M, radarLocal, radarRadiusForSpeed, RadarMap } from './radar';
@@ -704,8 +704,6 @@ export class GamePresentationRuntime {
   }
 
   _destinationLabel(): string {
-    // A review stop's name is the answer; it shows only on arrival.
-    if (isReviewStop(this.routeTo) && !this.routeTo.name) return REVIEW_STOP_LABEL;
     const name = placeName(this.routeTo?.name || '');
     // Mask only the answer of the question open right now. Masking every
     // street in the ride cut most destinations to "…kerk" for the whole ride
@@ -1167,7 +1165,7 @@ export class GamePresentationRuntime {
     // A name whose street a building hides is not drawn: the canvas paints
     // over every map layer (user 2026-10-25, Oude Doelenstraat). Pitched views only.
     // Any tilted map, not only the pitched views: north- and heading-up tilt 14° (#122).
-    const tilted = occlusionWanted(pitched, (this.vectorMap as { map?: { getPitch?(): number } } | null)?.map?.getPitch?.());
+    const tilted = occlusionWanted(pitched, hasWorldCamera(this.vectorMap) ? this.vectorMap.camera.pitch() : null);
     const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
     // Free Ride asks nothing, so every street and canal is named.
     // Names fade and follow their street on screen (labels/labelFade.ts, #122).
@@ -1364,14 +1362,12 @@ export class GamePresentationRuntime {
     if (!store?.setRide) return;
     const compact = this.viewport.mode === 'compact';
     const free = !!this.freeRide;
-    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
     const goal: RideHudGoal | null = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
       kind: 'ride',
-      label: stop ? tr('hud.rideToDue') : tr('hud.rideTo'),
-      sign: stop ? { name: '', hidden: true } : { name: view.destinationLabel },
+      label: tr('hud.rideTo'),
+      sign: { name: view.destinationLabel },
       distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? '',
       needleDeg: needleDegrees(view.finishAngle),
-      line: stop ? tr('hud.rideToDueLine') : undefined,
     };
     const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  ·  ${tr('hud.streakCompact', { streak: this.quizStreak })}` : '';
     const model = rideHudModel({
@@ -1674,12 +1670,11 @@ export class GamePresentationRuntime {
     const copied = this._copiedTimer > 0;
     if (this._shareUrl) actions.push({ id: 'copy', key: 'C', caption: copied ? tr('ride.linkCopied') : tr('ride.shareRoute') });
     const free = !!this.freeRide;
-    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
-    const name = free || stop ? '' : this._destinationLabel();
+    const name = free ? '' : this._destinationLabel();
     const model: PauseCardModel = {
       title: tr('ride.paused'),
       destination: name ? { label: tr('hud.rideTo'), name } : null,
-      subtitle: free ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ') : stop ? tr('hud.rideToDue') : '',
+      subtitle: free ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ') : '',
       stats: pauseStatsText((key, vars) => tr(key, vars), {
         timeS: this._rideSeconds(),
         km: this._playerDistancePx() / PIXELS_PER_METER / 1000,
@@ -2403,8 +2398,7 @@ export class GamePresentationRuntime {
   /** The landmark that stands for the destination: the one that shares its
    *  name, or failing that the nearest one to the finish point. */
   _finishLandmark(): Landmark | null {
-    // A review stop is a street; a nearby landmark would claim its arrival.
-    if (!this.routeTo || this.routeTo.id === 'home' || isReviewStop(this.routeTo) || !this.landmarks) return null;
+    if (!this.routeTo || this.routeTo.id === 'home' || !this.landmarks) return null;
     const exactId = this.routeTo.landmarkId || (this.routeTo.id.startsWith('lm-') ? this.routeTo.id.slice(3) : '');
     if (exactId) return this.landmarks.find(landmark => landmark.id === exactId) ?? null;
     // A tour stop without a landmark has its own card (the stop's "why");

@@ -60,15 +60,14 @@ async function probe(page: Page) {
   return page.evaluate(() => {
     const g = (window as any).canalRecallGame, vm = g.vectorMap;
     const o = g._streetLabelOcclusion;
-    const overlay = vm?._labelOverlay;
-    const els = overlay ? [...overlay.root.querySelectorAll('.l')].map((el: any) => ({ name: el.dataset.mapLabel, cls: el.className, opacity: el.style.opacity })) : [];
     return {
       viewMode: g.viewMode, freeRide: !!g.freeRide,
-      pitch: vm?.map?.getPitch?.(),
+      pitch: (vm?.map ?? vm?.cameraMap)?.getPitch?.(),
       occlusion: o ? { stats: o.stats, hidden: o.lastHidden, ready: o.index.ready } : null,
       streets: (g.track.lastDrawnLabels || []).map((r: any) => ({ text: r.text, x: Math.round(r.x), y: Math.round(r.y), angle: r.angle, screenAngle: r.screenAngle, alpha: r.alpha })),
-      overlay: els.filter(e => e.opacity !== '0'),
-      markers: (g._freeRideMarkers || []).map((m: any) => m.key),
+      // The engine's own place labels, and the places a pill names (one look per place).
+      labels: (vm?._labels?.drawn || []).filter((l: any) => l.kind === 'poi' && l.alpha === 1).map((l: any) => l.text),
+      pills: (g._freeRideMarkers || []).map((m: any) => (g._freeRideNearby || []).find((p: any) => p.key === m.key)?.name).filter(Boolean),
       nearby: (g._freeRideNearby || []).map((p: any) => p.name),
     };
   });
@@ -76,36 +75,38 @@ async function probe(page: Page) {
 
 /**
  * Label churn while the rider rides on, sampled every animation frame. Each
- * painted street name, place pill and overlay label has a strength (alpha);
+ * painted street name, place pill and map label has a strength (alpha);
  * a "snap" is a jump of more than half its strength in one frame (a pop, the
- * user's complaint); a "flip" is a crossing of half strength either way.
+ * user's complaint) that the 300 ms fade could not have made in the time that
+ * frame took (a machine without a graphics card has frames of 200 ms); a "flip" is a crossing of half strength either way.
  */
 async function flipsPerSecond(page: Page, seconds: number) {
   return page.evaluate((seconds) => new Promise<any>(resolve => {
-    const g = (window as any).canalRecallGame, overlay = g.vectorMap?._labelOverlay;
+    const g = (window as any).canalRecallGame;
     let prev = new Map<string, number>();
     let flips = 0, snaps = 0, frames = 0, first = true;
     const kinds = { street: { flips: 0, snaps: 0 }, place: { flips: 0, snaps: 0 } } as Record<string, { flips: number; snaps: number }>;
     const t0 = performance.now();
+    let last = t0;
+    const popped: string[] = [];
     const tick = () => {
-      const now = new Map<string, number>();
+      const now = new Map<string, number>(), at = performance.now(), frameMs = at - last, couldFade = 1.5 * frameMs / 300; // 1.5: an eased fade's steepest part
+      last = at;
       const painted = g.track.lastPaintedLabels || g.track.lastDrawnLabels || [];
       for (const r of painted) {
         const key = `street:${r.text}@${Math.round(r.wx)},${Math.round(r.wy)}`;
         now.set(key, Math.max(now.get(key) ?? 0, r.alpha ?? 1));
       }
-      if (overlay) for (const el of overlay.root.querySelectorAll('.l')) {
-        const a = Number(getComputedStyle(el as HTMLElement).opacity || 0);
-        if (a > 0) now.set(`place:${(el as HTMLElement).dataset.mapLabel}`, a);
-      }
+      for (const l of g.vectorMap?._labels?.drawn || []) now.set(`${l.kind === 'poi' ? 'place' : 'street'}:map:${l.id}`, Math.max(now.get(`${l.kind === 'poi' ? 'place' : 'street'}:map:${l.id}`) ?? 0, l.alpha));
       const fade = g._freeRideMarkerFade;
-      for (const m of g._freeRideMarkers || []) now.set(`place:pill:${m.key}`, fade ? fade.alpha(m.key) : 1);
-      if (fade) for (const key of fade.leftovers?.() || []) if (fade.alpha(key) > 0) now.set(`place:pill:${key}`, fade.alpha(key));
+      // Every pill the fade still draws: a pill that lost its place is held, then fades, and is in neither the placed
+      // markers nor the fade's leftovers meanwhile.
+      for (const key of fade ? fade.states.keys() : []) now.set(`place:pill:${key}`, fade.alpha(key));
       if (!first) {
         for (const key of new Set([...now.keys(), ...prev.keys()])) {
           const a = prev.get(key) ?? 0, b = now.get(key) ?? 0;
           const kind = kinds[key.split(':')[0]];
-          if (Math.abs(b - a) > 0.5) { snaps++; kind.snaps++; }
+          if (Math.abs(b - a) > Math.max(0.5, couldFade)) { snaps++; kind.snaps++; popped.push(`${key} ${a.toFixed(2)} -> ${b.toFixed(2)} in ${Math.round(frameMs)} ms`); }
           if ((a >= 0.5) !== (b >= 0.5)) { flips++; kind.flips++; }
         }
       }
@@ -113,7 +114,7 @@ async function flipsPerSecond(page: Page, seconds: number) {
       if (performance.now() - t0 < seconds * 1000) requestAnimationFrame(tick);
       else {
         const per = (n: number) => +(n / seconds).toFixed(2);
-        resolve({ seconds, frames, flipsPerS: per(flips), snapsPerS: per(snaps),
+        resolve({ seconds, frames, flipsPerS: per(flips), snapsPerS: per(snaps), popped,
           street: { flipsPerS: per(kinds.street.flips), snapsPerS: per(kinds.street.snaps) },
           place: { flipsPerS: per(kinds.place.flips), snapsPerS: per(kinds.place.snaps) } });
       }
@@ -140,18 +141,10 @@ test('labels 2026-10-30: Oosterdok and Kattenburg in pitched Free Ride', async (
     await page.screenshot({ path: `${dir}/${spot.name}-${TAG}.png` });
   }
   // A scripted ride along De Ruijterkade: label churn per second.
-  // 2. The overlay's own element for Klimmuur Centraal wears the pill, whatever the distance.
-  report.klimmuurLook = await page.evaluate(() => {
-    const overlay = (window as any).canalRecallGame.vectorMap._labelOverlay;
-    const c = overlay?.candidates?.find((x: any) => /Klimmuur Centraal/.test(x.name));
-    if (!c) return null;
-    overlay.syncPills((window as any).canalRecallGame);
-    return { id: c.id, cls: overlay.element(c).className };
-  });
   // 3. North-up / heading-up tilt the map 14°: the sightline test runs there too.
   await page.evaluate(() => { const g = (window as any).canalRecallGame; g.viewMode = 'heading'; g.camera.viewMode = 'heading'; });
   await park(page, OOSTERDOK);
-  await page.waitForTimeout(3000);
+  await settle(page);
   report.headingOcclusion = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     return { pitch: g.vectorMap.camera.pitch(), active: g._streetLabelOcclusion.index.ready && (g._streetLabelOcclusion.stats.tested + g._streetLabelOcclusion.stats.hidden) > 0, stats: g._streetLabelOcclusion.stats };
@@ -171,17 +164,18 @@ test('labels 2026-10-30: Oosterdok and Kattenburg in pitched Free Ride', async (
   expect(oosterdok.freeRide).toBe(true);
   if (process.env.LABELS_PROBE || process.env.LABELS_BEFORE_DIR) return;
   // 1. Labels fade: almost no label pops in or out in one frame.
-  expect((report.ride as any).snapsPerS, 'label pops per second on the ride').toBeLessThan(0.5);
-  // 2. One look per place: no landmark plaque for a place Free Ride marks with a pill.
+  expect((report.ride as any).snapsPerS, `label pops per second on the ride: ${(report.ride as any).popped.join('; ')}`).toBeLessThan(0.5);
+  // 2. One look per place: no map label for a place Free Ride marks with a pill (Klimmuur Centraal had both).
+  // A phone's narrower view can miss them at one spot, never at all three.
+  expect([oosterdok, klimmuur, kattenburg].flatMap(view => view.pills).length, 'the views have pills to compare with').toBeGreaterThan(0);
   for (const view of [oosterdok, klimmuur, kattenburg]) {
-    expect(view.overlay.filter((e: any) => /Klimmuur/.test(e.name) && !/\bpill\b/.test(e.cls)), 'Klimmuur Centraal only ever as a pill').toEqual([]);
+    expect(view.labels.filter((name: string) => view.pills.includes(name)), 'places with a pill and a label').toEqual([]);
   }
-  expect((report.klimmuurLook as any)?.cls, 'Klimmuur Centraal overlay element').toMatch(/\bpill\b/);
   // 3. The occlusion test runs in pitched Free Ride and hides names behind the Oosterdok buildings,
   //    and in the 14° heading-up view as well.
   expect(oosterdok.occlusion?.ready, 'sightline index ready').toBe(true);
   expect(oosterdok.occlusion?.hidden.length, 'names behind Oosterdokseiland hidden').toBeGreaterThan(0);
-  expect((report.headingOcclusion as any).active, 'occlusion runs in heading-up').toBe(true);
+  expect((report.headingOcclusion as any).active, `occlusion runs in heading-up ${JSON.stringify(report.headingOcclusion)}`).toBe(true);
   // 4. Every street name follows its street's on-screen direction and stays upright.
   for (const view of [oosterdok, kattenburg]) {
     for (const s of view.streets) {

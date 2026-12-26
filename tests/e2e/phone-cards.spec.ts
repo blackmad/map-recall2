@@ -98,7 +98,6 @@ test('arrival keycaps are drawn ≥ 44 CSS px on the phone', async ({ page }, te
   await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 200, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
     g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;
@@ -187,8 +186,11 @@ test('the coin is in frame or on the radar at every frame of a ride past it', as
         radar.draw = (ctx: unknown, rect: unknown, view: any, ...rest: unknown[]) => { (window as any).__l4Radar = { at: performance.now(), places: view.places?.length ?? 0 }; return draw(ctx, rect, view, ...rest); };
         radar.__l4 = true;
       }
+      (window as any).__l4Placed = performance.now();
     }, { x: start.x + dx, y: start.y });
     await page.waitForTimeout(250);
+    // Four frames of the ride at the new spot, however long this machine takes to draw one.
+    await page.evaluate(() => new Promise<void>(done => { let n = 4; const next = () => (--n ? requestAnimationFrame(next) : done()); requestAnimationFrame(next); }));
     samples.push(await page.evaluate(() => {
       const g = (window as any).canalRecallGame;
       const c = g._freeRideCollection;
@@ -201,7 +203,7 @@ test('the coin is in frame or on the radar at every frame of a ride past it', as
         screen: !!c.tokenScreen,
         hidden: c.tokenHidden ?? null,
         onRadar: !!token && places.some(p => Math.hypot(p.x - token.x, p.y - token.y) < 1),
-        radarDrawn: !!radar && performance.now() - radar.at < 200 && radar.places === places.length,
+        radarDrawn: !!radar && radar.at > (window as any).__l4Placed && radar.places === places.length,
       };
     }).then(s => ({ ...s, step })));
   }

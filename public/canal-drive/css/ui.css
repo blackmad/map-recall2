@@ -170,6 +170,8 @@
 .cf-launch.cf-launch { white-space: nowrap; }
 @media (max-width: 760px) { .setup-choice-label, .setup-choice-current { font-size: 14px; line-height: 1.1; } }
 .arrival-action.arrival-action.quiet { padding: 8px 6px; font-size: 15px; }
+/* "Reeks beëindigen" had 7 px beside it, the border counted in. */
+.arrival-action.arrival-action.quiet[data-arrival-action="end"] { padding: 8px; }
 
 /* Ride settings: the site's tabs stood against the language buttons above them. */
 #settings-site-switch { margin-top: 10px; }

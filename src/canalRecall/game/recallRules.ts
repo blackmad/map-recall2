@@ -518,7 +518,7 @@ export function routeQuizContext(input: {
   transit: boolean;
   /** The ride has already settled on a corridor before this one. */
   hadCorridor: boolean;
-  /** Heading on the last frame on the previous corridor, if known. */
+  /** Heading along the previous corridor on its last frame (`headingAlongRoad`), if known. */
   corridorHeading: number | null;
   heading: number;
 }): string {
@@ -532,6 +532,16 @@ export function routeQuizContext(input: {
     Math.cos(input.heading - input.corridorHeading),
   ));
   return change > ROUTE_QUIZ_TURN_RADIANS ? t('ride.context.turn') : t('ride.context.nameChanged');
+}
+
+/**
+ * The road's own line, pointed the way the vehicle travels along it. A turn is judged on this and not on the
+ * vehicle's heading, which swings with every steering correction: riding straight on over the Niek Engelschmanbrug
+ * the Raadhuisstraat bends 24°, but the bike's heading read 30.1° and the card said "You made a turn".
+ */
+export function headingAlongRoad(heading: number, roadAngle: number | null | undefined): number {
+  if (roadAngle == null) return heading;
+  return Math.cos(heading - roadAngle) >= 0 ? roadAngle : roadAngle + Math.PI;
 }
 
 /** How far the vehicle's heading is from the road's, folded into [0, π/2]. */

@@ -461,9 +461,13 @@ const plannedTiles = new WeakMap<Chunk, { n: number; plan: PlannedTile[] | null 
 const KIT_HIDE_SET: ReadonlySet<string> = new Set(KIT_HIDE_IDS);
 
 
-/** `?crispLetters` (look/crispLetters.ts): the page's one set of 512 px lettering arrays (undefined: not painted yet). */
+/**
+ * `?crispLetters` (look/crispLetters.ts): one set of 512 px lettering arrays per renderer (undefined: not painted yet).
+ * Per renderer, not per page: their CPU copy goes after the upload, so the renderer a lost context leaves behind takes
+ * them with it, and the next one paints its own.
+ */
 type CrispLetterTextures = { colour: any; mask: any; map: readonly number[] };
-const crispLetters: { textures?: CrispLetterTextures | null; pending?: Promise<void> } = {};
+const crispLettersOf = new WeakMap<object, { textures?: CrispLetterTextures | null; pending?: Promise<void> }>();
 
 /** What stays after upload: counts only, never the typed arrays. */
 type ChunkInfo = { buildingCount: number; wallCount: number; quadCount: number; vertexCount: number; bytes: number };
@@ -743,10 +747,12 @@ export class ThreeBuildings {
 
   /** `?crispLetters=1|2`: paint the lettering pages at 512 px once (crispLetters.ts) and bind them to every chunk material. */
   private bindCrispLetters(): void {
-    const level = crispLettersLevel();
-    if (!level) return;
+    const level = crispLettersLevel(), renderer = this.renderer;
+    if (!level || !renderer) return;
+    const crispLetters = crispLettersOf.get(renderer) ?? {};
+    crispLettersOf.set(renderer, crispLetters);
     const bind = (t: CrispLetterTextures | null) => {
-      if (!t) return;
+      if (!t || this.renderer !== renderer) return;
       for (const m of this.materials.values()) if (m?.uniforms?.letterCells) { m.uniforms.letterCells.value = t.colour; m.uniforms.letterMasks.value = t.mask; m.uniforms.letterMap.value = [...t.map]; }
     };
     if (crispLetters.textures !== undefined) { bind(crispLetters.textures); return; }
@@ -758,7 +764,7 @@ export class ThreeBuildings {
       // What it costs (GPU, full mips): read by the memory A/B (`__canalRecallCrispLetterMB`).
       (globalThis as Record<string, unknown>).__canalRecallCrispLetterMB = crispLetterBytes(crispPageCount(map), a.size, 1) / 1048576;
       bind(crispLetters.textures); this.map.triggerRepaint();
-      if (texCompressEnabled() && canCompress(this.renderer)) void compressPair(THREE, COMPRESS_WORKER_URL, t, twins => {
+      if (texCompressEnabled() && canCompress(renderer)) void compressPair(THREE, COMPRESS_WORKER_URL, t, twins => {
         crispLetters.textures = { ...twins, map };
         bind(crispLetters.textures); t.colour.dispose(); t.mask.dispose(); this.map.triggerRepaint();
       });
@@ -3007,6 +3013,9 @@ export class ThreeBuildings {
     this.ready = false;
     this.restoring = true;
     this.textureSets.clear();
+    // Landmarks and house models sample this atlas too; its bytes went with the old context, so they take the city look's
+    // own small one (which keeps them) until the new atlas is painted.
+    if (this.cityLook && this.sharedFrame && this.THREE) getCityLook(this.THREE).bindAtlas(null);
     for (const key of [...this.chunks.keys()]) this.dropChunk(key);
     this.dropLeaving();
     this.bakedGate?.contextLost?.();

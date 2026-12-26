@@ -24,8 +24,8 @@ import { buildLookTextures, VERTEX as FACADE_VERTEX, FRAGMENT as FACADE_FRAGMENT
 import { bayLayer } from '../bayLook.js';
 import { wallShade } from '../threeBuildingMesh.js';
 import { BRICK_CELL_MEAN, LOOK_VARIANTS, cityTint, hexToRgb } from './palette.js';
-import { litFacadeWallGain, srgbToLinear } from './sunny.js';
-import type { WallExposure } from './chunkWallExposure.js';
+import { litFacadeWallGain, scaleLinear, srgbToLinear } from './sunny.js';
+import { appliedStripRatio, type WallExposure } from './chunkWallExposure.js';
 import { createCityLook, createCityLookMaterial, createCityUniforms, paintSlotLayers } from './cityLook.js';
 import { fitWallHex } from './wallFit.js';
 import { faceNormal, lumaSpread, meanLuma, PARITY_FACES, type ParityFace, type ParityResult } from './lookParityMath.js';
@@ -58,10 +58,24 @@ const HIGHLIGHT_HEX = 0xffd21f;
 
 const SIZE = 96;
 
-/** The exposure record of a chunk whose strip wall measured `hex` under no recorded white (build-chunk-wall-exposure.ts). */
-export function chunkExposureForMeasured(hex: string): WallExposure {
+/** The painted render cell's mean (cityLook.ts STUCCO_GAIN is its inverse). */
+const STUCCO_CELL_MEAN = 243 / 255;
+
+/**
+ * The wall a street chunk is authored with for a strip that reads `hex`, as the block-face loop does it
+ * (scripts/block-face/review.ts, the wall-colour check): the palette colour moves until the wall it draws is the strip's.
+ * The chunk's exposure record trusts only what that loop leaves (chunkWallExposure.ts CHUNK_STRIP_RATIO_TRUSTED), so a
+ * chunk carrying the strip's own colour unmatched is one the installer refuses. A wall no brick reaches (cream) is render.
+ */
+export function chunkWallForMeasured(hex: string): { slot: 'brick' | 'stucco'; tint: string; exposure: WallExposure } {
   const lin = (c: readonly number[]) => srgbToLinear(0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
-  return { white: null, stripOverDrawn: lin(hexToRgb(hex)) / lin(hexToRgb(cityTint('brick', hex)).map(v => v * BRICK_CELL_MEAN)) };
+  const ratio = (slot: 'brick' | 'stucco', tint: string) =>
+    lin(hexToRgb(hex)) / lin(hexToRgb(cityTint(slot, tint)).map(v => v * (slot === 'brick' ? BRICK_CELL_MEAN : STUCCO_CELL_MEAN)));
+  let tint = hex;
+  for (let step = 0; step < 6; step++) tint = scaleLinear(tint, ratio('brick', tint));
+  const matched = { white: null, stripOverDrawn: ratio('brick', tint) };
+  if (appliedStripRatio(matched) === matched.stripOverDrawn) return { slot: 'brick', tint, exposure: matched };
+  return { slot: 'stucco', tint: hex, exposure: { white: null, stripOverDrawn: ratio('stucco', hex) } };
 }
 const WALL_M = 10;
 
@@ -174,11 +188,12 @@ export async function runLookParity(options: ParityOptions = {}): Promise<Parity
       } else if (pipeline === 'chunk' || pipeline === 'recipe-measured') {
         // The same measured wall colour as a street chunk and as a per-house recipe (`tintSource: measured`): what each
         // draws is that colour at the look's exposure. A chunk's measured colour is its strip's (look/chunkWallExposure.ts):
-        // the exposure record says the strip wall is `hex`, i.e. stripOverDrawn = lin(hex) / lin(the chunk's drawn wall).
-        const source = new THREE.MeshStandardMaterial({ color: hex });
-        source.userData = { materialSlot: 'brick', tint: hex, ...(pipeline === 'recipe-measured' ? { tintSource: 'measured' } : {}) };
+        // the wall as authored for a strip that reads `hex`, and the record of what is left between the two.
+        const chunk = pipeline === 'chunk' ? chunkWallForMeasured(hex) : null;
+        const source = new THREE.MeshStandardMaterial({ color: chunk?.tint ?? hex });
+        source.userData = { materialSlot: chunk?.slot ?? 'brick', tint: chunk?.tint ?? hex, ...(chunk ? {} : { tintSource: 'measured' }) };
         mesh = new THREE.Mesh(wallGeometry(normal, WALL_M), source);
-        recipeLit.apply(mesh, pipeline === 'chunk' ? { wallExposure: chunkExposureForMeasured(hex) } : undefined);
+        recipeLit.apply(mesh, chunk ? { wallExposure: chunk.exposure } : undefined);
       } else if (pipeline === 'city-generic' || pipeline === 'city-generic-unlit') {
         // Generic extrusion in the city look: the plain bay cell, with the tint the city gives this brick.
         const g = wallGeometry(normal, 1);

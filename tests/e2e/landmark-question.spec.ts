@@ -11,7 +11,8 @@ import { landmarkKind } from '../../src/canalRecall/game/landmarkKind';
 
 const SHOTS = process.env.G3_SHOTS_DIR || '';
 
-/** Put the bike 110 m west of the Westerkerk, facing it, with the slot empty. */
+/** Put the bike 15 m west of the Westerkerk, facing it, with the slot empty. The question opens only within
+ *  FRONTAGE_M of the outline (landmarkFrontage.ts), so 20 m off nothing may be asked. */
 async function approachWesterkerk(page: Page, extra: { streetOpen?: boolean; keepReview?: boolean } = {}) {
   return page.evaluate(({ streetOpen, keepReview }) => {
     const game = (window as any).canalRecallGame;
@@ -41,7 +42,7 @@ async function approachWesterkerk(page: Page, extra: { streetOpen?: boolean; kee
       game.quizPromptSubject = 'water';
       game._prompt.style.display = 'flex';
     }
-    Object.assign(game.player, { x: landmark.x - 20 * 3, y: landmark.y, angle: 0, speed: 0, vx: 0, vy: 0 });
+    Object.assign(game.player, { x: landmark.x - 15 * 3, y: landmark.y, angle: 0, speed: 0, vx: 0, vy: 0 });
     game._updateLandmarks(1 / 60);
     const prompt = document.getElementById('canal-card');
     const choices = [...document.querySelectorAll('#canal-choices button')].map(b => (b as HTMLElement).dataset.name);
@@ -83,7 +84,7 @@ async function approachWesterkerk(page: Page, extra: { streetOpen?: boolean; kee
 test('a ride past the Westerkerk asks its name, hides it, and stamps it named', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'question logic; the phone layout is the Storybook state');
   test.setTimeout(180000);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
 
   // One-card rule first: with a street question open nothing new is asked.
   const blocked = await approachWesterkerk(page, { streetOpen: true });
@@ -159,7 +160,7 @@ test('a ride past the Westerkerk asks its name, hides it, and stamps it named', 
 test('a drive-by card offers Noticed, and one tap counts the landmark', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'one project is enough');
   test.setTimeout(180000);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
   await page.evaluate(() => {
     const game = (window as any).canalRecallGame;
     const landmark = game.landmarks.find((l: any) => l.name === 'Westerkerk');
@@ -210,7 +211,7 @@ test('?landmarkQuestions=0 keeps drive-by cards only', async ({ page }, testInfo
 // carries over, so this is the real persistence path.
 test('a named landmark is not asked after a reload until its review is due', async ({ page }) => {
   test.setTimeout(240000);
-  const opts = { travelMode: 'car' as const, viewMode: 'chase' as const, query: '?landmarkQuestions=1' };
+  const opts = { travelMode: 'car' as const, viewMode: 'chase' as const, query: '?landmarkQuestions=1', metBefore: true };
   await openRoute(page, opts);
   const open = await approachWesterkerk(page);
   expect(open.kind, JSON.stringify(open)).toBe('landmark');
@@ -243,7 +244,7 @@ test('a named landmark is not asked after a reload until its review is due', asy
 test('the asked landmark and every choice are buildings; a memorial is never asked, and the context names the plaque buurt', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop' && testInfo.project.name !== 'iphone', 'both layouts');
   test.setTimeout(180000);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
   const open = await approachWesterkerk(page);
   expect(open.kind, JSON.stringify(open)).toBe('landmark');
   const records = await page.evaluate((names) => {
@@ -267,7 +268,7 @@ test('the asked landmark and every choice are buildings; a memorial is never ask
     game._questionBudget = { asks: [] }; game._landmarkAsked = new Set(); game._seenLandmarks = new Set();
     game._landmarkReviewsCache = undefined; game._clearLandmarkNotice();
     game._landmarkIsModelled = () => true;
-    Object.assign(game.player, { x: m.x - 20 * 3, y: m.y, angle: 0, speed: 0, vx: 0, vy: 0 });
+    Object.assign(game.player, { x: m.x - 15 * 3, y: m.y, angle: 0, speed: 0, vx: 0, vy: 0 });
     game._updateLandmarks(1 / 60);
     return { kind: game.quizPromptKind, asked: game.quizPromptName };
   });
