@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Slits between houses in the hand-made models (2026-12-26)
+
+- **Kinkerstraat 206-242 (note db01db2e):** light showed between two houses. One front steps back 37 cm there, and the short side of the step was never built. `check:house-slits` judges only the houses
+  the city mesher draws, so no check saw it.
+- **`check:model-slits`** looks at all 1,620 hand-made models: it cuts each one level at up to five heights and looks in at every outside wall, straight and at 50 degrees to either side. Two walls that
+  simply stop with nothing behind them are a slit. It found 83 places on 45 models.
+- **Closed: 45 places on 25 models**, each looked at first. `close-slits.ts` adds the missing piece of wall from `closed-slits.json` when a model is built, up to the lower of the two walls and in its paint.
+- **Left, in `model-slits.known.json` (38 places on 21 models):** 27 on models that open pull requests change; three open loggias, which are no fault; and eight that need a photo or a moved window first.
+
 ## Three fronts David flagged on What's New pictures (2026-12-26)
 
 - **Shop names behind the window bars (Mister B, Prinsengracht 190-192):** live names were hung on the glass of a hand-made model, behind its glazing bars. `extract-glb-apertures.ts` now measures how far the bars

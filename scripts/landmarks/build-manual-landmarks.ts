@@ -1151,6 +1151,7 @@ import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
 import {takeRetailBays} from './hand-block-kit';
 import {addWallWindows,wallWindowsFile} from './wall-windows';
+import {closeSlits} from './close-slits';
 import {addPhotoDoors} from './photo-doors';
 import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
@@ -1477,6 +1478,8 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  triReport(id);
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
+ // The short side of a step in the front that the builder never drew (close-slits.ts, closed-slits.json; none: unchanged).
+ if(snap){const shut=closeSlits(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts);if(shut)console.log(id,'closed slits',JSON.stringify(shut));}
  // Openings a street photo shows on walls the builder left plain (wall-windows.ts, `<id>-wall-windows.json`; none: unchanged). After the snap, which judges the builder's own openings as a set.
  let cutWalls=false; // a wall with holes keeps 16-bit corners: at 14 bits the pieces of a 100 m wall part by up to 6 mm and light shows between them
  if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts,cut);if(added){const {at,...counts}=added;cutWalls=added.placed>Object.values(added.onWall).reduce((s,n)=>s+n,0);if(cutWalls)cutModels.add(id);console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
