@@ -20327,32 +20327,6 @@
    "triangles": 405
   }
  },
- "gunters-meuser": {
-  "sourceHash": "64c14ed5f78f7ffc",
-  "buildVersion": 2,
-  "bytes": 58700,
-  "triangles": 2532,
-  "lod2": {
-   "sourceHash": "64c14ed5f78f7ffc",
-   "buildVersion": 6,
-   "bytes": 30180,
-   "triangles": 1342
-  }
- },
- "kloveniersburgwal-105-115": {
-  "sourceHash": "10c8b79207eed09c",
-  "buildVersion": 3,
-  "bytes": 111360,
-  "triangles": 5807,
-  "far": true,
-  "lod2": {
-   "sourceHash": "10c8b79207eed09c",
-   "buildVersion": 6,
-   "bytes": 17996,
-   "triangles": 599,
-   "cap": 600
-  }
- },
  "waterlooplein-205": {
   "lod2": {
    "sourceHash": "1419e3d218e2fed3",
@@ -20409,6 +20383,588 @@
    "buildVersion": 6,
    "bytes": 33712,
    "triangles": 1499
+  }
+ },
+ "varenweg-schools": {
+  "sourceHash": "01d431a74e72e067",
+  "buildVersion": 2,
+  "bytes": 44032,
+  "triangles": 1791,
+  "lod2": {
+   "sourceHash": "01d431a74e72e067",
+   "buildVersion": 6,
+   "bytes": 16780,
+   "triangles": 609
+  }
+ },
+ "fons-vitae-lyceum": {
+  "sourceHash": "fe1ed2b1f1a40cda",
+  "buildVersion": 3,
+  "bytes": 170128,
+  "triangles": 10254,
+  "far": true,
+  "lod2": {
+   "sourceHash": "fe1ed2b1f1a40cda",
+   "buildVersion": 6,
+   "bytes": 30460,
+   "triangles": 1500
+  }
+ },
+ "ransdorp-church": {
+  "sourceHash": "8bf01934fb07cc39",
+  "buildVersion": 2,
+  "bytes": 64432,
+  "triangles": 2833,
+  "lod2": {
+   "sourceHash": "8bf01934fb07cc39",
+   "buildVersion": 6,
+   "bytes": 15632,
+   "triangles": 506
+  }
+ },
+ "laurenskerk-weesp": {
+  "sourceHash": "82e684db412db83b",
+  "buildVersion": 2,
+  "bytes": 34408,
+  "triangles": 1069,
+  "lod1SourceHash": "91242fbe63d1dacb",
+  "lod2": {
+   "sourceHash": "82e684db412db83b",
+   "buildVersion": 6,
+   "bytes": 19124,
+   "triangles": 709,
+   "lod1SourceHash": "91242fbe63d1dacb"
+  }
+ },
+ "haarlemmerweg-63-89": {
+  "sourceHash": "2f6151896089d9c3",
+  "buildVersion": 3,
+  "bytes": 165940,
+  "triangles": 10036,
+  "far": true,
+  "lod2": {
+   "sourceHash": "2f6151896089d9c3",
+   "buildVersion": 6,
+   "bytes": 19376,
+   "triangles": 693,
+   "cap": 700
+  }
+ },
+ "haarlemmerweg-91-109": {
+  "sourceHash": "6aa7cff04b8373ec",
+  "buildVersion": 2,
+  "bytes": 90932,
+  "triangles": 4937,
+  "lod2": {
+   "sourceHash": "6aa7cff04b8373ec",
+   "buildVersion": 6,
+   "bytes": 18012,
+   "triangles": 666,
+   "cap": 700
+  }
+ },
+ "de-bron": {
+  "sourceHash": "619a72b0cb0e0da7",
+  "buildVersion": 2,
+  "bytes": 55248,
+  "triangles": 2351,
+  "lod2": {
+   "sourceHash": "619a72b0cb0e0da7",
+   "buildVersion": 6,
+   "bytes": 18876,
+   "triangles": 799,
+   "cap": 800
+  }
+ },
+ "schellingwouderkerk": {
+  "sourceHash": "ae62b1146022311d",
+  "buildVersion": 2,
+  "bytes": 31400,
+  "triangles": 940,
+  "lod2": {
+   "sourceHash": "ae62b1146022311d",
+   "buildVersion": 6,
+   "bytes": 11304,
+   "triangles": 301
+  }
+ },
+ "taibah-mosque": {
+  "sourceHash": "ab41f51824ab2a64",
+  "buildVersion": 3,
+  "bytes": 112228,
+  "triangles": 6320,
+  "far": true,
+  "lod2": {
+   "sourceHash": "ab41f51824ab2a64",
+   "buildVersion": 6,
+   "bytes": 20956,
+   "triangles": 796,
+   "cap": 800
+  }
+ },
+ "de-verbinding": {
+  "sourceHash": "f4e90914db630385",
+  "buildVersion": 2,
+  "bytes": 54548,
+  "triangles": 1225,
+  "lod2": {
+   "sourceHash": "f4e90914db630385",
+   "buildVersion": 6,
+   "bytes": 15612,
+   "triangles": 506
+  }
+ },
+ "bunk-stephanuskerk": {
+  "sourceHash": "3fc85a150cd4d2d1",
+  "buildVersion": 2,
+  "bytes": 69344,
+  "triangles": 3192,
+  "lod2": {
+   "sourceHash": "3fc85a150cd4d2d1",
+   "buildVersion": 6,
+   "bytes": 20436,
+   "triangles": 849,
+   "cap": 850
+  }
+ },
+ "christus-koningkerk": {
+  "sourceHash": "9f9f090baacf40a0",
+  "buildVersion": 2,
+  "bytes": 79516,
+  "triangles": 3954,
+  "lod2": {
+   "sourceHash": "9f9f090baacf40a0",
+   "buildVersion": 6,
+   "bytes": 24104,
+   "triangles": 999,
+   "cap": 1000
+  }
+ },
+ "zunderdorp-church": {
+  "sourceHash": "309c9bc25f2ba1c6",
+  "buildVersion": 2,
+  "bytes": 40120,
+  "triangles": 1505,
+  "lod2": {
+   "sourceHash": "309c9bc25f2ba1c6",
+   "buildVersion": 6,
+   "bytes": 16052,
+   "triangles": 528
+  }
+ },
+ "taqwa-mosque": {
+  "sourceHash": "0a0b2a4fef2843d9",
+  "buildVersion": 2,
+  "bytes": 53736,
+  "triangles": 5336,
+  "lod2": {
+   "sourceHash": "0a0b2a4fef2843d9",
+   "buildVersion": 6,
+   "bytes": 17928,
+   "triangles": 1500
+  }
+ },
+ "nieuwe-augustinus": {
+  "sourceHash": "7c1c2e444913c19a",
+  "buildVersion": 2,
+  "bytes": 42832,
+  "triangles": 1649,
+  "lod2": {
+   "sourceHash": "7c1c2e444913c19a",
+   "buildVersion": 6,
+   "bytes": 20264,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "el-hijra-mosque": {
+  "sourceHash": "e7b9893dea2d9582",
+  "buildVersion": 2,
+  "bytes": 50480,
+  "triangles": 2027,
+  "lod2": {
+   "sourceHash": "e7b9893dea2d9582",
+   "buildVersion": 6,
+   "bytes": 18620,
+   "triangles": 667,
+   "cap": 800
+  }
+ },
+ "mor-sharbil-church": {
+  "sourceHash": "16f1f911c81d344a",
+  "buildVersion": 2,
+  "bytes": 55140,
+  "triangles": 2441,
+  "lod2": {
+   "sourceHash": "16f1f911c81d344a",
+   "buildVersion": 6,
+   "bytes": 19604,
+   "triangles": 796,
+   "cap": 800
+  }
+ },
+ "heilige-familiekerk": {
+  "sourceHash": "9e2fbeb0fc4d4679",
+  "buildVersion": 2,
+  "bytes": 46372,
+  "triangles": 1810,
+  "lod2": {
+   "sourceHash": "9e2fbeb0fc4d4679",
+   "buildVersion": 6,
+   "bytes": 19976,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "sloterkerk": {
+  "sourceHash": "f60aa68d381aee81",
+  "buildVersion": 2,
+  "bytes": 51480,
+  "triangles": 1990,
+  "lod2": {
+   "sourceHash": "f60aa68d381aee81",
+   "buildVersion": 6,
+   "bytes": 28528,
+   "triangles": 1273
+  }
+ },
+ "sint-josephkerk": {
+  "sourceHash": "88c590d926565f35",
+  "buildVersion": 2,
+  "bytes": 56016,
+  "triangles": 2553,
+  "lod2": {
+   "sourceHash": "88c590d926565f35",
+   "buildVersion": 6,
+   "bytes": 19136,
+   "triangles": 798,
+   "cap": 800
+  }
+ },
+ "andrieskerk": {
+  "sourceHash": "8c7e28800284e087",
+  "buildVersion": 2,
+  "bytes": 34572,
+  "triangles": 1148,
+  "lod2": {
+   "sourceHash": "8c7e28800284e087",
+   "buildVersion": 6,
+   "bytes": 9564,
+   "triangles": 285
+  }
+ },
+ "bethelkerk": {
+  "sourceHash": "232e3b4f35e7de95",
+  "buildVersion": 2,
+  "bytes": 35884,
+  "triangles": 1092,
+  "lod2": {
+   "sourceHash": "232e3b4f35e7de95",
+   "buildVersion": 6,
+   "bytes": 13496,
+   "triangles": 403
+  }
+ },
+ "evangelisch-centrum-oost": {
+  "sourceHash": "aa544bf4613869d2",
+  "buildVersion": 2,
+  "bytes": 34680,
+  "triangles": 1017,
+  "lod2": {
+   "sourceHash": "aa544bf4613869d2",
+   "buildVersion": 6,
+   "bytes": 14092,
+   "triangles": 451,
+   "cap": 800
+  }
+ },
+ "maranathakerk": {
+  "sourceHash": "639fa99d317da8e9",
+  "buildVersion": 2,
+  "bytes": 35272,
+  "triangles": 1204,
+  "lod2": {
+   "sourceHash": "639fa99d317da8e9",
+   "buildVersion": 6,
+   "bytes": 15580,
+   "triangles": 554,
+   "cap": 800
+  }
+ },
+ "augustinuskerk-amstelveenseweg": {
+  "sourceHash": "c38822632e653455",
+  "buildVersion": 2,
+  "bytes": 50400,
+  "triangles": 2147,
+  "lod2": {
+   "sourceHash": "c38822632e653455",
+   "buildVersion": 6,
+   "bytes": 19600,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "weteringkerk": {
+  "lod2": {
+   "sourceHash": "8a72c0a086d4511a",
+   "buildVersion": 6,
+   "bytes": 15800,
+   "triangles": 640,
+   "cap": 800
+  }
+ },
+ "majellakerk": {
+  "sourceHash": "dc61d75ac40a0dcb",
+  "buildVersion": 3,
+  "bytes": 165900,
+  "triangles": 9303,
+  "far": true,
+  "lod2": {
+   "sourceHash": "dc61d75ac40a0dcb",
+   "buildVersion": 6,
+   "bytes": 24012,
+   "triangles": 999,
+   "cap": 1000
+  }
+ },
+ "koninkrijkszaal-simon-stevinstraat": {
+  "sourceHash": "2f7d124eb92afd9d",
+  "buildVersion": 2,
+  "bytes": 35300,
+  "triangles": 1198,
+  "lod2": {
+   "sourceHash": "2f7d124eb92afd9d",
+   "buildVersion": 6,
+   "bytes": 13400,
+   "triangles": 369,
+   "cap": 800
+  }
+ },
+ "islamitisch-centrum-quba": {
+  "sourceHash": "fbff146fbed8767d",
+  "buildVersion": 2,
+  "bytes": 29816,
+  "triangles": 926,
+  "lod2": {
+   "sourceHash": "fbff146fbed8767d",
+   "buildVersion": 6,
+   "bytes": 11192,
+   "triangles": 289,
+   "cap": 500
+  }
+ },
+ "koninkrijkszaal-voorburgstraat": {
+  "lod2": {
+   "sourceHash": "bc24a164b6ba187e",
+   "buildVersion": 6,
+   "bytes": 8900,
+   "triangles": 277,
+   "cap": 400
+  }
+ },
+ "kerk-jacques-perkstraat": {
+  "lod2": {
+   "sourceHash": "364e977240c18354",
+   "buildVersion": 6,
+   "bytes": 12544,
+   "triangles": 338,
+   "cap": 500
+  }
+ },
+ "herdenkingskerk": {
+  "sourceHash": "565cbec12d2a8fdf",
+  "buildVersion": 2,
+  "bytes": 32080,
+  "triangles": 1492,
+  "lod2": {
+   "sourceHash": "565cbec12d2a8fdf",
+   "buildVersion": 6,
+   "bytes": 11752,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "de-bron-geuzenveld": {
+  "lod2": {
+   "sourceHash": "c896d82ffd4e1e6c",
+   "buildVersion": 6,
+   "bytes": 9060,
+   "triangles": 223,
+   "cap": 450
+  }
+ },
+ "kraaiennest-120": {
+  "sourceHash": "76a9619b50528843",
+  "buildVersion": 2,
+  "bytes": 54172,
+  "triangles": 2232,
+  "lod2": {
+   "sourceHash": "76a9619b50528843",
+   "buildVersion": 6,
+   "bytes": 16256,
+   "triangles": 597,
+   "cap": 600
+  }
+ },
+ "ruigoord-church": {
+  "sourceHash": "3d42fdfe38742b3c",
+  "buildVersion": 2,
+  "bytes": 69668,
+  "triangles": 2943,
+  "lod2": {
+   "sourceHash": "3d42fdfe38742b3c",
+   "buildVersion": 6,
+   "bytes": 41360,
+   "triangles": 2016
+  }
+ },
+ "weerenkapel": {
+  "lod2": {
+   "sourceHash": "0db7bd19f6286812",
+   "buildVersion": 6,
+   "bytes": 8884,
+   "triangles": 292,
+   "cap": 300
+  }
+ },
+ "emilie-knappertstraat-49": {
+  "lod2": {
+   "sourceHash": "f2ea93478b6f0462",
+   "buildVersion": 6,
+   "bytes": 10500,
+   "triangles": 350,
+   "cap": 350
+  }
+ },
+ "lucaskerk-osdorp": {
+  "sourceHash": "702ddb688e585579",
+  "buildVersion": 2,
+  "bytes": 47128,
+  "triangles": 1930,
+  "lod2": {
+   "sourceHash": "702ddb688e585579",
+   "buildVersion": 6,
+   "bytes": 13336,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "el-ouma-mosque": {
+  "sourceHash": "366997e25ce198b8",
+  "buildVersion": 2,
+  "bytes": 47852,
+  "triangles": 2251,
+  "lod2": {
+   "sourceHash": "366997e25ce198b8",
+   "buildVersion": 6,
+   "bytes": 14172,
+   "triangles": 498,
+   "cap": 500
+  }
+ },
+ "joods-cultureel-centrum": {
+  "sourceHash": "565bd96148a180a1",
+  "buildVersion": 2,
+  "bytes": 47188,
+  "triangles": 2388,
+  "lod2": {
+   "sourceHash": "565bd96148a180a1",
+   "buildVersion": 6,
+   "bytes": 10384,
+   "triangles": 302,
+   "cap": 350
+  }
+ },
+ "moadon-synagogue": {
+  "lod2": {
+   "sourceHash": "d72082b850397a66",
+   "buildVersion": 6,
+   "bytes": 7468,
+   "triangles": 219,
+   "cap": 220
+  }
+ },
+ "haci-bayram-mosque": {
+  "sourceHash": "90d2faaf787cb25d",
+  "buildVersion": 2,
+  "bytes": 37888,
+  "triangles": 1526,
+  "lod2": {
+   "sourceHash": "90d2faaf787cb25d",
+   "buildVersion": 6,
+   "bytes": 11264,
+   "triangles": 350,
+   "cap": 350
+  }
+ },
+ "dorpskerk-durgerdam": {
+  "sourceHash": "7d3e25151cf8b831",
+  "buildVersion": 2,
+  "bytes": 29220,
+  "triangles": 721,
+  "lod2": {
+   "sourceHash": "7d3e25151cf8b831",
+   "buildVersion": 6,
+   "bytes": 9476,
+   "triangles": 211,
+   "cap": 350
+  }
+ },
+ "witte-kerk-holysloot": {
+  "lod2": {
+   "sourceHash": "74bb3cb6832e9ef3",
+   "buildVersion": 6,
+   "bytes": 6436,
+   "triangles": 135,
+   "cap": 300
+  }
+ },
+ "wi-eegi-kerki": {
+  "lod2": {
+   "sourceHash": "e660ef37c82b39ef",
+   "buildVersion": 6,
+   "bytes": 7216,
+   "triangles": 159,
+   "cap": 300
+  }
+ },
+ "sint-pancratiuskerk-sloten": {
+  "sourceHash": "3a029c7a57d69b1f",
+  "buildVersion": 2,
+  "bytes": 51684,
+  "triangles": 1995,
+  "lod2": {
+   "sourceHash": "3a029c7a57d69b1f",
+   "buildVersion": 6,
+   "bytes": 18456,
+   "triangles": 671,
+   "cap": 500
+  }
+ },
+ "gunters-meuser": {
+  "sourceHash": "64c14ed5f78f7ffc",
+  "buildVersion": 2,
+  "bytes": 58700,
+  "triangles": 2532,
+  "lod2": {
+   "sourceHash": "64c14ed5f78f7ffc",
+   "buildVersion": 6,
+   "bytes": 30180,
+   "triangles": 1342
+  }
+ },
+ "kloveniersburgwal-105-115": {
+  "sourceHash": "10c8b79207eed09c",
+  "buildVersion": 3,
+  "bytes": 111360,
+  "triangles": 5807,
+  "far": true,
+  "lod2": {
+   "sourceHash": "10c8b79207eed09c",
+   "buildVersion": 6,
+   "bytes": 17996,
+   "triangles": 599,
+   "cap": 600
   }
  },
  "purmerweg-116": {
@@ -20989,57 +21545,6 @@
    "triangles": 583
   }
  },
- "varenweg-schools": {
-  "sourceHash": "01d431a74e72e067",
-  "buildVersion": 2,
-  "bytes": 44032,
-  "triangles": 1791,
-  "lod2": {
-   "sourceHash": "01d431a74e72e067",
-   "buildVersion": 6,
-   "bytes": 16780,
-   "triangles": 609
-  }
- },
- "fons-vitae-lyceum": {
-  "sourceHash": "fe1ed2b1f1a40cda",
-  "buildVersion": 3,
-  "bytes": 170128,
-  "triangles": 10254,
-  "far": true,
-  "lod2": {
-   "sourceHash": "fe1ed2b1f1a40cda",
-   "buildVersion": 6,
-   "bytes": 30460,
-   "triangles": 1500
-  }
- },
- "ransdorp-church": {
-  "sourceHash": "8bf01934fb07cc39",
-  "buildVersion": 2,
-  "bytes": 64432,
-  "triangles": 2833,
-  "lod2": {
-   "sourceHash": "8bf01934fb07cc39",
-   "buildVersion": 6,
-   "bytes": 15632,
-   "triangles": 506
-  }
- },
- "laurenskerk-weesp": {
-  "sourceHash": "82e684db412db83b",
-  "buildVersion": 2,
-  "bytes": 34408,
-  "triangles": 1069,
-  "lod1SourceHash": "91242fbe63d1dacb",
-  "lod2": {
-   "sourceHash": "82e684db412db83b",
-   "buildVersion": 6,
-   "bytes": 19124,
-   "triangles": 709,
-   "lod1SourceHash": "91242fbe63d1dacb"
-  }
- },
  "mercatorplein-10": {
   "sourceHash": "5a3eef795357f581",
   "buildVersion": 3,
@@ -21052,283 +21557,6 @@
    "bytes": 15736,
    "triangles": 495,
    "cap": 500
-  }
- },
- "haarlemmerweg-63-89": {
-  "sourceHash": "2f6151896089d9c3",
-  "buildVersion": 3,
-  "bytes": 165940,
-  "triangles": 10036,
-  "far": true,
-  "lod2": {
-   "sourceHash": "2f6151896089d9c3",
-   "buildVersion": 6,
-   "bytes": 24104,
-   "triangles": 960,
-   "cap": 1000
-  }
- },
- "haarlemmerweg-91-109": {
-  "sourceHash": "6aa7cff04b8373ec",
-  "buildVersion": 2,
-  "bytes": 90932,
-  "triangles": 4937,
-  "lod2": {
-   "sourceHash": "6aa7cff04b8373ec",
-   "buildVersion": 6,
-   "bytes": 22952,
-   "triangles": 991,
-   "cap": 1000
-  }
- },
- "de-bron": {
-  "sourceHash": "619a72b0cb0e0da7",
-  "buildVersion": 2,
-  "bytes": 55248,
-  "triangles": 2351,
-  "lod2": {
-   "sourceHash": "619a72b0cb0e0da7",
-   "buildVersion": 6,
-   "bytes": 18876,
-   "triangles": 799,
-   "cap": 800
-  }
- },
- "schellingwouderkerk": {
-  "sourceHash": "ae62b1146022311d",
-  "buildVersion": 2,
-  "bytes": 31400,
-  "triangles": 940,
-  "lod2": {
-   "sourceHash": "ae62b1146022311d",
-   "buildVersion": 6,
-   "bytes": 11304,
-   "triangles": 301
-  }
- },
- "taibah-mosque": {
-  "sourceHash": "ab41f51824ab2a64",
-  "buildVersion": 3,
-  "bytes": 112228,
-  "triangles": 6320,
-  "far": true,
-  "lod2": {
-   "sourceHash": "ab41f51824ab2a64",
-   "buildVersion": 6,
-   "bytes": 20956,
-   "triangles": 796,
-   "cap": 800
-  }
- },
- "de-verbinding": {
-  "sourceHash": "f4e90914db630385",
-  "buildVersion": 2,
-  "bytes": 54548,
-  "triangles": 1225,
-  "lod2": {
-   "sourceHash": "f4e90914db630385",
-   "buildVersion": 6,
-   "bytes": 15612,
-   "triangles": 506
-  }
- },
- "bunk-stephanuskerk": {
-  "sourceHash": "3fc85a150cd4d2d1",
-  "buildVersion": 2,
-  "bytes": 69344,
-  "triangles": 3192,
-  "lod2": {
-   "sourceHash": "3fc85a150cd4d2d1",
-   "buildVersion": 6,
-   "bytes": 22988,
-   "triangles": 997,
-   "cap": 1000
-  }
- },
- "christus-koningkerk": {
-  "sourceHash": "9f9f090baacf40a0",
-  "buildVersion": 2,
-  "bytes": 79516,
-  "triangles": 3954,
-  "lod2": {
-   "sourceHash": "9f9f090baacf40a0",
-   "buildVersion": 6,
-   "bytes": 24104,
-   "triangles": 999,
-   "cap": 1000
-  }
- },
- "zunderdorp-church": {
-  "sourceHash": "309c9bc25f2ba1c6",
-  "buildVersion": 2,
-  "bytes": 40120,
-  "triangles": 1505,
-  "lod2": {
-   "sourceHash": "309c9bc25f2ba1c6",
-   "buildVersion": 6,
-   "bytes": 16052,
-   "triangles": 528
-  }
- },
- "taqwa-mosque": {
-  "sourceHash": "0a0b2a4fef2843d9",
-  "buildVersion": 2,
-  "bytes": 53736,
-  "triangles": 5336,
-  "lod2": {
-   "sourceHash": "0a0b2a4fef2843d9",
-   "buildVersion": 6,
-   "bytes": 17928,
-   "triangles": 1500
-  }
- },
- "nieuwe-augustinus": {
-  "sourceHash": "7c1c2e444913c19a",
-  "buildVersion": 2,
-  "bytes": 42832,
-  "triangles": 1649,
-  "lod2": {
-   "sourceHash": "7c1c2e444913c19a",
-   "buildVersion": 6,
-   "bytes": 20264,
-   "triangles": 800,
-   "cap": 800
-  }
- },
- "el-hijra-mosque": {
-  "sourceHash": "e7b9893dea2d9582",
-  "buildVersion": 2,
-  "bytes": 50480,
-  "triangles": 2027,
-  "lod2": {
-   "sourceHash": "e7b9893dea2d9582",
-   "buildVersion": 6,
-   "bytes": 18620,
-   "triangles": 667,
-   "cap": 800
-  }
- },
- "mor-sharbil-church": {
-  "sourceHash": "16f1f911c81d344a",
-  "buildVersion": 2,
-  "bytes": 55140,
-  "triangles": 2441,
-  "lod2": {
-   "sourceHash": "16f1f911c81d344a",
-   "buildVersion": 6,
-   "bytes": 19604,
-   "triangles": 796,
-   "cap": 800
-  }
- },
- "heilige-familiekerk": {
-  "sourceHash": "9e2fbeb0fc4d4679",
-  "buildVersion": 2,
-  "bytes": 46372,
-  "triangles": 1810,
-  "lod2": {
-   "sourceHash": "9e2fbeb0fc4d4679",
-   "buildVersion": 6,
-   "bytes": 19976,
-   "triangles": 800,
-   "cap": 800
-  }
- },
- "sloterkerk": {
-  "sourceHash": "f60aa68d381aee81",
-  "buildVersion": 2,
-  "bytes": 51480,
-  "triangles": 1990,
-  "lod2": {
-   "sourceHash": "f60aa68d381aee81",
-   "buildVersion": 6,
-   "bytes": 28528,
-   "triangles": 1273
-  }
- },
- "sint-josephkerk": {
-  "sourceHash": "88c590d926565f35",
-  "buildVersion": 2,
-  "bytes": 56016,
-  "triangles": 2553,
-  "lod2": {
-   "sourceHash": "88c590d926565f35",
-   "buildVersion": 6,
-   "bytes": 19136,
-   "triangles": 798,
-   "cap": 800
-  }
- },
- "andrieskerk": {
-  "sourceHash": "8c7e28800284e087",
-  "buildVersion": 2,
-  "bytes": 34572,
-  "triangles": 1148,
-  "lod2": {
-   "sourceHash": "8c7e28800284e087",
-   "buildVersion": 6,
-   "bytes": 9564,
-   "triangles": 285
-  }
- },
- "bethelkerk": {
-  "sourceHash": "232e3b4f35e7de95",
-  "buildVersion": 2,
-  "bytes": 35884,
-  "triangles": 1092,
-  "lod2": {
-   "sourceHash": "232e3b4f35e7de95",
-   "buildVersion": 6,
-   "bytes": 13496,
-   "triangles": 403
-  }
- },
- "evangelisch-centrum-oost": {
-  "sourceHash": "aa544bf4613869d2",
-  "buildVersion": 2,
-  "bytes": 34680,
-  "triangles": 1017,
-  "lod2": {
-   "sourceHash": "aa544bf4613869d2",
-   "buildVersion": 6,
-   "bytes": 14092,
-   "triangles": 451,
-   "cap": 800
-  }
- },
- "maranathakerk": {
-  "sourceHash": "639fa99d317da8e9",
-  "buildVersion": 2,
-  "bytes": 35272,
-  "triangles": 1204,
-  "lod2": {
-   "sourceHash": "639fa99d317da8e9",
-   "buildVersion": 6,
-   "bytes": 15580,
-   "triangles": 554,
-   "cap": 800
-  }
- },
- "augustinuskerk-amstelveenseweg": {
-  "sourceHash": "c38822632e653455",
-  "buildVersion": 2,
-  "bytes": 50400,
-  "triangles": 2147,
-  "lod2": {
-   "sourceHash": "c38822632e653455",
-   "buildVersion": 6,
-   "bytes": 19600,
-   "triangles": 800,
-   "cap": 800
-  }
- },
- "weteringkerk": {
-  "lod2": {
-   "sourceHash": "8a72c0a086d4511a",
-   "buildVersion": 6,
-   "bytes": 15800,
-   "triangles": 640,
-   "cap": 800
   }
  },
  "danzigerkade-9": {
@@ -21697,55 +21925,6 @@
    "buildVersion": 6,
    "bytes": 9768,
    "triangles": 315
-  }
- },
- "majellakerk": {
-  "sourceHash": "dc61d75ac40a0dcb",
-  "buildVersion": 3,
-  "bytes": 165900,
-  "triangles": 9303,
-  "far": true,
-  "lod2": {
-   "sourceHash": "dc61d75ac40a0dcb",
-   "buildVersion": 6,
-   "bytes": 24012,
-   "triangles": 999,
-   "cap": 1000
-  }
- },
- "koninkrijkszaal-simon-stevinstraat": {
-  "sourceHash": "2f7d124eb92afd9d",
-  "buildVersion": 2,
-  "bytes": 35300,
-  "triangles": 1198,
-  "lod2": {
-   "sourceHash": "2f7d124eb92afd9d",
-   "buildVersion": 6,
-   "bytes": 13400,
-   "triangles": 369,
-   "cap": 800
-  }
- },
- "islamitisch-centrum-quba": {
-  "sourceHash": "fbff146fbed8767d",
-  "buildVersion": 2,
-  "bytes": 29816,
-  "triangles": 926,
-  "lod2": {
-   "sourceHash": "fbff146fbed8767d",
-   "buildVersion": 6,
-   "bytes": 11192,
-   "triangles": 289,
-   "cap": 500
-  }
- },
- "koninkrijkszaal-voorburgstraat": {
-  "lod2": {
-   "sourceHash": "bc24a164b6ba187e",
-   "buildVersion": 6,
-   "bytes": 8900,
-   "triangles": 277,
-   "cap": 400
   }
  },
  "bos-en-lommerplein-2": {

@@ -3998,6 +3998,7 @@
     // 2026-12-25: every worship and film kit without a model of its own beside its street photos (71 in the city); BAG uses of the same day.
     [`${OVR}0363100012097084`]: "Javastraat 116-120: 1914 housing row (10 live VBOs, 66% living area) with a church hall behind the doors; street photos show a four-storey brick front with white windows",
     [`${OVR}0363100012176840`]: "Beulingstraat 11: 1907 house front in a narrow canal street, meeting rooms inside; street photos show an ordinary house row with a shopfront",
+    [`${OVR}0363100012167890`]: "Looiersgracht 70: 1894 building inside the block, registered as a shop, 7 m high; the fronts before it on the street photos are ordinary houses, no church or tower",
     [`${OVR}0363100012080392`]: "Waterschapstraat 1: mosque in a 1965 school-type building; street photos show two flat-roofed storeys of brick with window bands",
     [`${OVR}0363100012126000`]: "Krimpertplein / Kloekhorststraat: 1985 housing block (11 live VBOs, 59% living area); street photo shows four storeys with balconies",
     [`${OVR}0363100012153991`]: "Kamerpalmhof 24 / Dadelpalmstraat 8: 2003 housing (71% living area); street photos show a brick house row",

@@ -1,0 +1,81 @@
+{
+  "id": "joods-cultureel-centrum",
+  "name": "Joods Cultureel Centrum",
+  "heightMetres": 10.1,
+  "galleryView": {
+    "yawDeg": 0,
+    "pitchDeg": 10
+  },
+  "bagYear": 1967,
+  "surveyedSource": "BAG pand 0363100012146056 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+  "identity": {
+    "addresses": "panden 0363100012146056 Joods Cultureel Centrum (BAG)",
+    "monuments": "see monument-facts.json"
+  },
+  "materialOverrides": {
+    "greyBrick": "#979ca4",
+    "concrete": "#a5a49e",
+    "frame": "#a9aaa6",
+    "glass": "#3f4a4e",
+    "blue": "#33506b",
+    "slate": "#5a636b",
+    "pink": "#4f4e4b",
+    "bronze": "#50565d",
+    "dark": "#3a3d40"
+  },
+  "attribution": {
+    "title": "Joods Cultureel Centrum",
+    "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "northOffsetDegrees": -0.41,
+  "zeroAt": [
+    4.861711,
+    52.331889
+  ],
+  "throughPassages": [
+    {
+      "axisBearing": 0,
+      "corridor": [
+        [
+          2.4,
+          -7.6
+        ],
+        [
+          14.0,
+          -7.6
+        ],
+        [
+          14.0,
+          2.0
+        ],
+        [
+          2.4,
+          2.0
+        ]
+      ],
+      "evidence": "The entrance canopy stands on two thin posts and is open underneath on its street, north and garden sides: Gemeente Amsterdam panorama TMX7316010203-002127_pano_0000_004847 (CC BY 4.0)"
+    },
+    {
+      "axisBearing": 90,
+      "corridor": [
+        [
+          2.4,
+          -7.6
+        ],
+        [
+          14.0,
+          -7.6
+        ],
+        [
+          14.0,
+          2.0
+        ],
+        [
+          2.4,
+          2.0
+        ]
+      ],
+      "evidence": "The entrance canopy stands on two thin posts and is open underneath on its street, north and garden sides: Gemeente Amsterdam panorama TMX7316010203-002127_pano_0000_004847 (CC BY 4.0)"
+    }
+  ]
+}

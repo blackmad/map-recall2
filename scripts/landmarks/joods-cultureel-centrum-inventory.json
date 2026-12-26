@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "id": "joods-cultureel-centrum",
+ "pand": "0363100012146056",
+ "brief": "scripts/landmarks/joods-cultureel-centrum-brief.md",
+ "signature": [
+  "jc-canopy",
+  "jc-hall",
+  "jc-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 27.5,
+   "centre": [
+    4.8612375,
+    52.331776
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-90",
+   "bearing": 90,
+   "lengthM": 22.6,
+   "centre": [
+    4.861622,
+    52.3318545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-02_06-51-56_01048",
+   "capturedAt": "2024-09-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "jc-canopy",
+     "kind": "lettering",
+     "where": "thin concrete canopy with the name on its edge",
+     "approxSizeM": [
+      9.1,
+      0.43
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002127_pano_0000_004847",
+     "how": "East side"
+    },
+    {
+     "id": "jc-hall",
+     "kind": "other",
+     "where": "high hall with blue panels above a strip of windows",
+     "approxSizeM": [
+      17,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002127_pano_0000_004847",
+     "how": "Behind the front block"
+    },
+    {
+     "id": "jc-bays",
+     "kind": "window-shape",
+     "where": "fourteen bays of wide windows over blue-grey panels",
+     "approxSizeM": [
+      34,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002127_pano_0000_004847",
+     "how": "South side"
+    }
+   ]
+  },
+  {
+   "tag": "w03-270",
+   "bearing": 270,
+   "lengthM": 21.5,
+   "centre": [
+    4.8610355,
+    52.3318725
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-1",
+   "bearing": 1,
+   "lengthM": 20,
+   "centre": [
+    4.861254,
+    52.3321355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-285",
+   "bearing": 285,
+   "lengthM": 19.2,
+   "centre": [
+    4.861071,
+    52.3320525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-180",
+   "bearing": 180,
+   "lengthM": 12.5,
+   "centre": [
+    4.861531,
+    52.331753
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-90",
+   "bearing": 90,
+   "lengthM": 12.5,
+   "centre": [
+    4.861364,
+    52.332012
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-0",
+   "bearing": 0,
+   "lengthM": 10,
+   "centre": [
+    4.861437,
+    52.331956
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-90",
+   "bearing": 90,
+   "lengthM": 5.6,
+   "centre": [
+    4.861401,
+    52.332093
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-0",
+   "bearing": 0,
+   "lengthM": 5,
+   "centre": [
+    4.861547,
+    52.331978
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

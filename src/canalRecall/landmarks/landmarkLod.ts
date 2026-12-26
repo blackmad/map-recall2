@@ -163,13 +163,16 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Kits to models, 2026-12-26: two broad halls, an oval without small parts and a low church, read by their outline.
   'pathe-noord': 500, 'bijlmerparktheater': 500, 'sacramentskerk': 500, 'de-rietwijker': 400,
   // Kits to models, 2026-12-25: broad low blocks beside a slim tower; 800 to 1,000 triangles keep tower, roofs and ribs and leave the set room.
-  'bunk-stephanuskerk': 1000, 'christus-koningkerk': 1000, 'haarlemmerweg-63-89': 1000, 'haarlemmerweg-91-109': 1000,
+  'bunk-stephanuskerk': 850, 'christus-koningkerk': 1000, 'haarlemmerweg-63-89': 700, 'haarlemmerweg-91-109': 700,
   'majellakerk': 1000, 'koninkrijkszaal-simon-stevinstraat': 800, 'islamitisch-centrum-quba': 500, 'koninkrijkszaal-voorburgstraat': 400, 'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
   // The Nieuwe Spiegelstraat is 10 m wide between closed rows: nobody sees these from far off but over the roofs, so half the usual cap
   'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
   'cafe-hoppe': 350,
   // Much-seen blocks in closed streets (2026-12-26): masses and roofs read at 500, which leaves the set room.
   'raamgracht-4-6': 500, 'sarphatistraat-370': 500, 'sarphatistraat-410': 500, 'stadhouderskade-7': 700, 'kattenburgerstraat-kubus': 300,
+  'dorpskerk-durgerdam': 350, 'witte-kerk-holysloot': 300, 'wi-eegi-kerki': 300, 'sint-pancratiuskerk-sloten': 500, 'kerk-jacques-perkstraat': 500, 'herdenkingskerk': 500,
+  'de-bron-geuzenveld': 450, 'kraaiennest-120': 600, 'weerenkapel': 300, 'emilie-knappertstraat-49': 350, 'lucaskerk-osdorp': 400, 'el-ouma-mosque': 500,
+  'joods-cultureel-centrum': 350, 'moadon-synagogue': 220, 'haci-bayram-mosque': 350,
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
   'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420

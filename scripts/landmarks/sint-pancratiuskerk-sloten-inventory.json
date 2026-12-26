@@ -1,0 +1,174 @@
+{
+ "schemaVersion": 1,
+ "id": "sint-pancratiuskerk-sloten",
+ "pand": "0363100012165936",
+ "brief": "scripts/landmarks/sint-pancratiuskerk-sloten-brief.md",
+ "signature": [
+  "pk-spire",
+  "pk-turret",
+  "pk-rakes",
+  "pk-statue"
+ ],
+ "walls": [
+  {
+   "tag": "w01-314",
+   "bearing": 314,
+   "lengthM": 11,
+   "centre": [
+    4.799977,
+    52.341868
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-226",
+   "bearing": 226,
+   "lengthM": 7,
+   "centre": [
+    4.799749,
+    52.3416345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-17_10-07-21_00346",
+   "capturedAt": "2025-07-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "pk-spire",
+     "kind": "tower",
+     "where": "slate spire with open lantern and onion",
+     "approxSizeM": [
+      3.5,
+      28
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002519_pano_0001_000112",
+     "how": "West tower"
+    },
+    {
+     "id": "pk-turret",
+     "kind": "tower",
+     "where": "eight-sided stair turret",
+     "approxSizeM": [
+      7.7,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002519_pano_0001_000112",
+     "how": "South side of the tower"
+    },
+    {
+     "id": "pk-rakes",
+     "kind": "other",
+     "where": "raking buttress walls over the aisles",
+     "approxSizeM": [
+      8,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002519_pano_0001_000112",
+     "how": "Both long sides"
+    },
+    {
+     "id": "pk-statue",
+     "kind": "other",
+     "where": "statue of Saint Pancras on the corner",
+     "approxSizeM": [
+      7,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002519_pano_0001_000112",
+     "how": "West front"
+    }
+   ]
+  },
+  {
+   "tag": "w03-321",
+   "bearing": 321,
+   "lengthM": 5.6,
+   "centre": [
+    4.799769,
+    52.341743
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-141",
+   "bearing": 141,
+   "lengthM": 5.6,
+   "centre": [
+    4.8000485,
+    52.341718
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-321",
+   "bearing": 321,
+   "lengthM": 5.6,
+   "centre": [
+    4.7998275,
+    52.341778
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-321",
+   "bearing": 321,
+   "lengthM": 5.6,
+   "centre": [
+    4.7998855,
+    52.341813
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-141",
+   "bearing": 141,
+   "lengthM": 5.5,
+   "centre": [
+    4.799991,
+    52.3416835
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

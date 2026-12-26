@@ -611,6 +611,42 @@ nothing tied their lowest leaves to the crown base that street photos gave (`tre
 - **Bars:** the 4.5 cm sash bar was only the kit's default. The photos look like about 3 cm with one thicker rail in the middle (`SLIM` in `canal-monument-row-kit.ts`, `mid` in
   `modern-front-kit.ts`). Only the three rows David named are rebuilt with it, and Oude Waal's yellow is lemon now.
 - The flat glass of described rows is baked into the world cells, so it changes with the next world compile, and `?softGlass=0` does not reach it.
+## The churches of Durgerdam, Holysloot and Sloten and the Wi Eegi Kerki get real models (2026-12-26)
+
+- **Models:** `dorpskerk-durgerdam` (1840, white west front with a bell tower, 3,000 triangles), `witte-kerk-holysloot` (1,700), `sint-pancratiuskerk-sloten` (brick church with a corner statue and a slate spire, 12,400)
+  and `wi-eegi-kerki` (Zuidoost, 2013, 2,100). Fifty of the 392 are done. Sides measured on panoramas of 2019 to 2022 laid flat, roofs on the national height scan.
+- **Look at every side before calling it plain:** the blank-wall check asked for a photo of the Wi Eegi Kerki's west end, first drawn as plain brick behind a hedge; from the square it is a two-storey glass front with two pairs of doors.
+- **Not on any photo:** the east gable of Durgerdam (trees and houses before it) and the north-west side of the Pancratiuskerk's tower are plain by assumption, said so in `blank-walls-confirmed.json`.
+- **Sun on pale brick:** brick measured under cloud turns yellow in the game's light; the Wi Eegi Kerki takes a neutral grey and the Pancratiuskerk a darker, greyer brown than their photos.
+
+## El Ouma, the Joods Cultureel Centrum, Moadon and Hacı Bayram get real models (2026-12-26)
+
+- **Models:** `el-ouma-mosque` (Slotervaart, pale mosque of 1992 with the red wing added later, 10,200 triangles), `joods-cultureel-centrum` (Buitenveldert, 1967, 4,100), `moadon-synagogue`
+  (Buitenveldert, 1992, 1,800) and `haci-bayram-mosque` (Osdorp, a building of 1931, 4,000). Forty-six of the 392 are done. Sides measured on panoramas of 2019 to 2025 laid flat, roofs and domes on the national height scan.
+- **Wrong kit:** Looiersgracht 70 is a shop building of 1894 inside its block, not a church; it is in `kitTypeOverrides.ts` now, the thirteenth of the 392 that never was a church, cinema or hall.
+- **Lettering left out:** the Arabic texts of El Ouma stay plain panels, because the letter kit has Latin capitals only.
+- **Narrow windows:** in a window under 0.6 m wide a frame bar of 9 cm hides more than a third of the glass and the audit calls it buried; `moadon-synagogue-builder.ts` takes thinner bars for those.
+- **Roof edges over windows:** a boarded edge that windows cut into is a thin sheet with notches before one whole brick wall. Two walls meeting at the window's middle made the window count as standing outside its wall.
+
+## The church of Ruigoord, the Weerenkapel, Emilie Knappertstraat 49 and the Sint-Lucaskerk get real models (2026-12-26)
+
+- **Models:** `ruigoord-church` (Sint-Gertrudiskerk, 1894, 10,900 triangles), `weerenkapel` (Het Breed, Noord, 1969, 1,900), `emilie-knappertstraat-49` (Slotervaart, 1968, 2,200) and `lucaskerk-osdorp`
+  (now the Ikeda Centre, 1965, 6,100). Forty-two of the 392 are done. Sides measured on panoramas of 2019 to 2025 laid flat, roofs and towers on the national height scan.
+- **Ruigoord:** a photo of the tower from 10 m reads everything high up too large; heights over the gable are scaled by 0.89, set from the ridge and the tower eaves in the height scan. The north gable shows only between trees.
+- **Weerenkapel:** the roof stands 2.1 m out over two sides that are open from end to end, declared as `throughPassages` with the reason. The painted figures on the back wall are left out.
+- **Sint-Lucaskerk:** the striped walls are bands of wall in two shades side by side, not strips laid on the wall (those flicker). The backs of boards inside the wall counted as a second wall in front of the glass; they now end behind it.
+- **Far models:** Ruigoord keeps 2,000 triangles because the silhouette check protects its spire; caps on two Haarlemmerweg blocks, Kraaiennest 120 and the Bunk church went down to pay for it.
+
+## Gunung Batu, the Herdenkingskerk, De Bron in Geuzenveld and Kraaiennest 120 get real models (2026-12-26)
+
+- **Models:** `kerk-jacques-perkstraat` (Gunung Batu, Geuzenveld, 1972, 2,000 triangles), `herdenkingskerk` (Postjesweg, 1964, 4,400), `de-bron-geuzenveld` (Willem Kloosstraat, 1967, 2,000) and
+  `kraaiennest-120` (church rooms and nursery under the metro, 2001, 9,700). Thirty-eight of the 392 are done. Sides measured on panoramas of 2020 to 2025 laid flat, roofs on the national height scan.
+- **Shared helper:** `plain-hall-kit.ts` holds what the four have in common: walls named by two points on the plan, thick roof sheets, tent roofs closed below, flat roofs with a boarded edge.
+- **Herdenkingskerk:** the south wall is ninety small windows in white concrete. The roof dips to the north and rises again; the scan shows it, no street photo does. The wall between west wing and yard is on no photo.
+- **De Bron:** the hall has seven sides, two of them bent by only 17 degrees, so the tall ribbed windows look as if they stood on a corner. The cloth banner on the south wall and the graffiti are left out.
+- **Kraaiennest 120:** 400 ribs of brick at 0.21 m, and a roof that climbs from the metro side to the street and levels out round the north end (`top()` in the builder). The walls round the yard show only in part through the bars.
+- **Audit lesson:** a rounded wall of facets under about 1.2 m made the audit measure a pane against its neighbour's wall; facets of about 2 m pass and differ 4 cm from the plan.
+
 ## Majellakerk, two Kingdom Halls and Islamic Centre Quba get real models (2026-12-26)
 
 - **Models:** `majellakerk` (Obiplein, 1926, 22,700 triangles), `koninkrijkszaal-simon-stevinstraat` (Oost, 1899, 6,800), `islamitisch-centrum-quba` (Schaafstraat, Noord, 1990, 4,600) and
