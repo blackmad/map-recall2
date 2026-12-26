@@ -3,6 +3,75 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Three more schools: painted flowers, a curved front and a rounded corner",
+      "text": "The school at Floraweg 170 has its painted walls with big flowers between the brick piers. The 1920s school on the Dongestraat curves along the street again, with its two towers, the long row of small white windows under the roof and the red-brown doors. The school at Nieuwe Uilenburgerstraat 96 has its rounded corner on the canal, wide classroom windows and the grey tube sculpture over the blue door. All three were plain blocks with rows of equal windows.",
+      "where": [
+        4.89346,
+        52.345438
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-canal-before.jpg",
+          "alt": "A brown block with rows of equal white windows behind the corner house",
+          "caption": "Nieuwe Uilenburgerstraat, from the canal — Before",
+          "guard": {
+            "target": [
+              0.43,
+              0.0,
+              0.23,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-canal-after.jpg",
+          "alt": "The same corner as a rounded brick school with small square windows and tall stair windows",
+          "caption": "Nieuwe Uilenburgerstraat, from the canal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-door-before.jpg",
+          "alt": "A brick wall with rows of equal windows",
+          "caption": "Nieuwe Uilenburgerstraat, the entrance — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-door-after.jpg",
+          "alt": "Wide classroom windows, a dark blue door and a big grey tube sculpture over it",
+          "caption": "Nieuwe Uilenburgerstraat, the entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-floraweg-school-before.jpg",
+          "alt": "A long brown box with two rows of windows",
+          "caption": "Floraweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-floraweg-school-after.jpg",
+          "alt": "The same school with blue, green and white painted flower walls between brick piers",
+          "caption": "Floraweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-corner-before.jpg",
+          "alt": "A brown block with long bands of dark glass",
+          "caption": "Dongestraat, the corner tower — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-corner-after.jpg",
+          "alt": "A brick school with a corner tower, a white window row under the roof and low red-roofed porches",
+          "caption": "Dongestraat, the corner tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-street-before.jpg",
+          "alt": "A blunt brown block with big dark windows",
+          "caption": "Dongestraat, the curved front — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-street-after.jpg",
+          "alt": "The long curved front with red-brown doors, a tiled porch and the second tower in the distance",
+          "caption": "Dongestraat, the curved front — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The same bar on the neighbourhood pages, and plainer words",
       "text": "The neighbourhood pages, the credits and the privacy page have the same bar at the top as the other pages, so the way back to the game is always in one place. The map of what is modelled, the building lists and the house rows say things in plain words.",
       "images": [

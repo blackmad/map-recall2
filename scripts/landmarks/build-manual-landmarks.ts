@@ -674,6 +674,9 @@ import {buildPurmerweg116} from './purmerweg-116-builder';
 import {buildCornelisKrusemanstraat10} from './cornelis-krusemanstraat-10-builder';
 import {buildLastageweg50} from './lastageweg-50-builder';
 import {buildHogeweg61} from './hogeweg-61-builder';
+import {buildNieuweUilenburgerstraat96} from './nieuwe-uilenburgerstraat-96-builder';
+import {buildFloraweg170} from './floraweg-170-builder';
+import {buildDongestraat8Dintelstraat7} from './dongestraat-8-dintelstraat-7-builder';
 import {buildWillemWitsenstraat14} from './willem-witsenstraat-14-builder';
 import {buildRodeKruisstraat8} from './rode-kruisstraat-8-builder';
 import {buildWognumerplantsoen2} from './wognumerplantsoen-2-builder';
@@ -1778,6 +1781,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='cornelis-krusemanstraat-10')buildCornelisKrusemanstraat10(helpers);
     else if(id==='lastageweg-50')buildLastageweg50(helpers);
     else if(id==='hogeweg-61')buildHogeweg61(helpers);
+    else if(id==='nieuwe-uilenburgerstraat-96')buildNieuweUilenburgerstraat96(helpers);
+    else if(id==='floraweg-170')buildFloraweg170(helpers);
+    else if(id==='dongestraat-8-dintelstraat-7')buildDongestraat8Dintelstraat7(helpers);
     else if(id==='willem-witsenstraat-14')buildWillemWitsenstraat14(helpers);
     else if(id==='rode-kruisstraat-8')buildRodeKruisstraat8(helpers);
     else if(id==='wognumerplantsoen-2')buildWognumerplantsoen2(helpers);
@@ -3099,6 +3105,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   if(preSetIn&&(SET_IN_FLAT_LOD1_IDS.has(id)||cutModels.has(id))){parts=preSetIn;await save(id,lod1SourcePath(id),true,false,false);}
   // A builder with a plain version of itself for the far models.
   if(id==='laurenskerk-weesp'){parts=[];buildLaurenskerkWeesp(0,0,helpers,true);await save(id,lod1SourcePath(id),true,false,false);}
+  if(id==='dongestraat-8-dintelstraat-7'){parts=[];buildDongestraat8Dintelstraat7(helpers,true);await save(id,lod1SourcePath(id),true,false,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
 }
 // Record the source hash of every model this run built; skipped models already match. Models outside this run keep their recorded hash.
