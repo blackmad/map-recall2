@@ -121,8 +121,11 @@ export const DECK_DRAPE_TOL_M = 0.01, DECK_DRAPE_MAX_EDGE_M = 6;
  * and no coarser than DRAPE_MAX_EDGE_M (roads lane R1: a fixed 4 m step was 1.2 triangles per metre on graded streets).
  * It was 0.2 m until 2026-12-25, but the pavement's own edge is not simplified: along 12 % of the kerb the pavement stuck
  * out in front of the stone with nothing under it (David, Saltetstraat: "part meets the street, parts doesn't").
+ * What a run is (its sides, on a deck or under it, where it stops) is still read along the line at KERB_READ_M; only the
+ * stone follows the finer one. Read along the finer line, the middle of a 264 m run fell on a bridge it passes under, and
+ * its kerb lay across the footway below (Hoogoorddreef 52.312506, 4.952431).
  */
-export const KERB_SIMPLIFY_M = 0.05, KERB_RELIEF_TOL_M = 0.02, KERB_PROBE_STEP_M = 4;
+export const KERB_SIMPLIFY_M = 0.05, KERB_READ_M = 0.2, KERB_RELIEF_TOL_M = 0.02, KERB_PROBE_STEP_M = 4;
 /**
  * A `touch` cell (gameGround.ts, CANAL-RECALL-7): the far ring on a touch device. Its polygons drape at
  * TOUCH_DRAPE_TOL_SCALE × DRAPE_TOL and never split finer than TOUCH_MIN_EDGE_SCALE × DRAPE_MIN_EDGE_M, and its kerbs
@@ -1160,8 +1163,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const left = side(1), right = side(-1);
     return left && right && isLow(left) !== isLow(right) ? [left, right] : null;
   };
+  /** What the finer line has between two points of the run as it is read (KERB_READ_M), for the kerb being drawn. */
+  let finer: [Vec2, Vec2, Vec2[]][] = [];
+  const refined = (run: readonly Vec2[]): Vec2[] => (finer.length ? run.flatMap((p, i) => (i ? [...between(finer, run[i - 1], p), onFiner(finer, p)] : [onFiner(finer, p)])) : [...run]);
   const kerbRuns = (e: readonly number[]): Vec2[][] => {
-    const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_SIMPLIFY_M);
+    const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_READ_M);
+    finer = touch ? [] : finerPoints(decodeKerb(e, KERB_SIMPLIFY_M), run);
     let parts: Vec2[][];
     if (!lowDecks.length || run.length < 2) parts = [run];
     else {
@@ -1233,8 +1240,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.
     // Near the rider a kerb that still misses the ground by DRAPE_MISS_M goes finer, as the street's triangles do: with a
     // station every 4 m it stood 17 cm over the road at the foot of a ramp (Erasmusgracht 52.375372, 4.847540).
-    let whole = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
-      : densifyOnRelief(run, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);
+    const stone = refined(run);
+    let whole = bridge ? densifyOnRelief(stone, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
+      : densifyOnRelief(stone, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);
     if (!bridge && !far && !touch && input.drapeMiss !== false) whole = densifyOnRelief(whole, height, DRAPE_MISS_M, KERB_MISS_STEP_M, DRAPE_MAX_EDGE_M, input.calm?.road);
     stats.kerbs++; stats.kerbM += total;
     if (!lowLeft && !lowRight) stats.kerbUnsided++;
@@ -1299,6 +1307,49 @@ function decodeKerb(e: readonly number[], simplifyM: number = KERB_SIMPLIFY_M): 
   let x = 0, y = 0;
   for (let i = 0; i + 1 < e.length; i += 2) { x += e[i]; y += e[i + 1]; out.push([x / 10, y / 10]); }
   return out.length >= 2 ? simplifyLine(out, simplifyM) : out;
+}
+
+/** Per stretch of `coarse` that `fine` follows more closely (both simplified from one line, so in the same order): its two ends and the points between. */
+export function finerPoints(fine: readonly Vec2[], coarse: readonly Vec2[]): [Vec2, Vec2, Vec2[]][] {
+  const out: [Vec2, Vec2, Vec2[]][] = [];
+  let at = 0;
+  for (let i = 0; i + 1 < coarse.length; i++) {
+    const b = coarse[i + 1], last = i + 2 === coarse.length;
+    let to = at + 1;
+    while (to < fine.length - 1 && (last || fine[to][0] !== b[0] || fine[to][1] !== b[1])) to++;
+    if (to > at + 1) out.push([coarse[i], b, fine.slice(at + 1, to)]);
+    at = to;
+  }
+  return out;
+}
+
+/** A point where a run was cut, moved from the coarse stretch it lies on to the finer line there; any other point as it is. */
+function onFiner(finer: readonly [Vec2, Vec2, Vec2[]][], v: Vec2): Vec2 {
+  for (const [p, q, pts] of finer) {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (l < 1e-6) continue;
+    const t = ((v[0] - p[0]) * (q[0] - p[0]) + (v[1] - p[1]) * (q[1] - p[1])) / l;
+    if (t < 0.01 || t > l - 0.01 || Math.abs((v[0] - p[0]) * (q[1] - p[1]) - (v[1] - p[1]) * (q[0] - p[0])) / l > 0.01) continue;
+    let best = v, d = Infinity;
+    [...pts, q].forEach((b, i) => {
+      const a = i ? pts[i - 1] : p, dx = b[0] - a[0], dy = b[1] - a[1], f = Math.max(0, Math.min(1, ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))), c: Vec2 = [a[0] + dx * f, a[1] + dy * f], m = Math.hypot(c[0] - v[0], c[1] - v[1]);
+      if (m < d) { d = m; best = c; }
+    });
+    return best;
+  }
+  return v;
+}
+/** The finer points (finerPoints) on the way from `a` to `b`, which lie on one of the coarse stretches: its ends, or where a run was cut. */
+function between(finer: readonly [Vec2, Vec2, Vec2[]][], a: Vec2, b: Vec2): Vec2[] {
+  for (const [p, q, pts] of finer) {
+    const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
+    if (l < 1e-6) { if (a[0] === p[0] && a[1] === p[1] && b[0] === q[0] && b[1] === q[1]) return pts; continue; }
+    const along = (v: Vec2) => ((v[0] - p[0]) * dx + (v[1] - p[1]) * dy) / l, off = (v: Vec2) => Math.abs((v[0] - p[0]) * dy - (v[1] - p[1]) * dx) / l;
+    const ta = along(a), tb = along(b);
+    if (off(a) > 0.01 || off(b) > 0.01 || ta < -0.01 || tb > l + 0.01 || tb <= ta) continue;
+    return ta < 0.01 && tb > l - 0.01 ? pts : pts.filter(v => along(v) > ta + 0.01 && along(v) < tb - 0.01);
+  }
+  return [];
 }
 
 // ------------------------------------------------------------------ extractor helpers (also the fixture and tests)
