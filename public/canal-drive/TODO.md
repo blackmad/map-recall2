@@ -698,10 +698,10 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 
 ## New homepage and teaser video: what is left (P2, 2026-12-22) — HISTORY "Film a ride frame by frame"
 
-- **Homepage:** retake the shop picture after PR 648 (shops by trade); put four new silent loops on the media server and name them in `LOOPS` in
-  `landing.html`; use the shared classes of `css/ui.css` once that file is on main; retake "My progress" (`knowledge.webp`) in its new look.
-- **Teasers:** rough cuts of both exist. Left: David's remarks, the final film at full size, wide and upright, and four silent loops for
-  the homepage from the same shots.
+- **Homepage:** put four silent loops (`npm run film -- shops boat rijksmuseum question --seconds 6.7`, then `npm run teaser:loops`) on the media server
+  and name them in `LOOPS` in `landing.html`; retake "My progress" (`knowledge.webp`).
+- **Teasers:** both kinds were cut wide and upright on 2026-12-23 (`/mnt/project-files/homepage/final/`), before the new water, trees and street signs.
+  Film and cut them again once the look settles and David has remarked on the cuts.
 
 ## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
 

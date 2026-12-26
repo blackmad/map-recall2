@@ -2,6 +2,23 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The homepage shows today's city",
+      "text": "All pictures on the homepage are new: water with reflections, trees with real branches, and the Rijksmuseum with every window. Links you share show them too.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-homepage-city-before.jpg",
+          "alt": "The homepage of 23 December: flat blue water and simple trees on the Reguliersgracht",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-homepage-city-after.jpg",
+          "alt": "The homepage now: the Reguliersgracht with reflecting water, branching trees and a terrace",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
