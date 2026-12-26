@@ -241,6 +241,14 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
 - **Bands are made with `band`, not `box`.** A box has a back face; `check:window-stickers` measured the windows against it and called 120 of 140 of them stickers.
 - `headM` of a live bay's `glass` is a height over the pavement, not a margin under the top.
 - `solid-word-kit.ts` sets any word in solid letters on a wall.
+## The ride loads its stories after the first view, and a quarter of the bytes (2026-12-26)
+
+- The speed check of merge group 18: the new facts made a phone load 3.3 MB more. `facts.json` and `street-name-origins.json` (4.8 and 3.2 MB) were fetched during the start and are mostly paper trail: quotes, article
+  versions, checkers and the other language. No card reads those.
+- **Own files for the ride** (`facts/rideText.ts`, `build:ride-text`): one language, only what a card shows. English 1.15 + 1.05 MB, 0.66 MB compressed instead of 1.87. That is less than the two files were before the new facts (4.7 MB).
+- **After the first view:** they are asked for when the loading screen goes. A street card asked for in between opens when they arrive (up to 8 s later, not over a question); an open building card takes its fact then.
+  A change of language during the ride fetches the other language.
+- A test compares every fact and name in the ride's files with the record.
 
 ## 881 buildings with an article tell facts from it (2026-12-26)
 
