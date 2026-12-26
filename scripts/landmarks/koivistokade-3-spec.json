@@ -32,5 +32,7 @@
  "partyWallBearings": [
   74,
   344
- ]
+ ],
+ "belowGroundMetres": -1.25,
+ "belowGroundEvidence": "the outer walls run down below the street floor, because the ground falls away by more than a metre round the building (height model of the game)"
 }

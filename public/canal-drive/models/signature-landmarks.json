@@ -523182,7 +523182,7 @@
       "bounds": {
         "min": [
           -43.39729309082031,
-          -0.6000000238418579,
+          -1.399999976158142,
           -18.206357955932617
         ],
         "max": [
@@ -523196,31 +523196,31 @@
           4.87709744,
           52.39843076
         ],
-        "altitudeMetres": -0.6000000238418579,
+        "altitudeMetres": -1.399999976158142,
         "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 61.592519760131836,
-        "heightMetres": 23.200000405311584,
+        "heightMetres": 24.00000035762787,
         "depthMetres": 48.991037368774414,
         "depthCoverage": 0.8192481165346892
       },
-      "triangles": 5026,
-      "bytes": 76232,
+      "triangles": 5032,
+      "bytes": 76392,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "583fe6d03a37730b",
+        "sourceHash": "046a68ed94491c50",
         "buildVersion": 2,
-        "bytes": 34576,
-        "triangles": 1660
+        "bytes": 34740,
+        "triangles": 1664
       },
       "lod2": {
-        "sourceHash": "583fe6d03a37730b",
+        "sourceHash": "046a68ed94491c50",
         "buildVersion": 6,
-        "bytes": 10244,
-        "triangles": 333
+        "bytes": 10304,
+        "triangles": 337
       }
     },
     "danzigerkade-3": {
@@ -523369,11 +523369,11 @@
         "depthMetres": 14.496628761291504,
         "depthCoverage": 0.68704401712282
       },
-      "triangles": 1596,
-      "bytes": 30036,
+      "triangles": 1756,
+      "bytes": 32088,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "33abade0890673e1",
+        "sourceHash": "ca7a09290464a8e0",
         "buildVersion": 6,
         "bytes": 4660,
         "triangles": 70
@@ -523547,9 +523547,9 @@
           -41.175960540771484
         ],
         "max": [
-          30.1746883392334,
+          28.264299392700195,
           23.559999465942383,
-          72.32823181152344
+          72.44880676269531
         ]
       },
       "placement": {
@@ -523563,25 +523563,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 113.50419235229492,
+        "widthMetres": 113.6247673034668,
         "heightMetres": 23.559999465942383,
-        "depthMetres": 58.14236259460449,
-        "depthCoverage": 1.0495011298665071
+        "depthMetres": 56.23197364807129,
+        "depthCoverage": 1.015017574874933
       },
-      "triangles": 3014,
-      "bytes": 50200,
+      "triangles": 3780,
+      "bytes": 60676,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "68d18e8f9041fae4",
+        "sourceHash": "08fc42a87e51c66b",
         "buildVersion": 2,
-        "bytes": 33312,
-        "triangles": 1523
+        "bytes": 35312,
+        "triangles": 1639
       },
       "lod2": {
-        "sourceHash": "68d18e8f9041fae4",
+        "sourceHash": "08fc42a87e51c66b",
         "buildVersion": 6,
-        "bytes": 17352,
-        "triangles": 782
+        "bytes": 18204,
+        "triangles": 806
       }
     },
     "koivistokade-3": {
@@ -523729,7 +523729,7 @@
       "bounds": {
         "min": [
           -21.523284912109375,
-          -0.6000000238418579,
+          -1.2000000476837158,
           -36.70014953613281
         ],
         "max": [
@@ -523743,31 +523743,31 @@
           4.87624627,
           52.39830292
         ],
-        "altitudeMetres": -0.6000000238418579,
+        "altitudeMetres": -1.2000000476837158,
         "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 60.85750961303711,
-        "heightMetres": 23.600000023841858,
+        "heightMetres": 24.200000047683716,
         "depthMetres": 43.76937484741211,
         "depthCoverage": 1.02986764346852
       },
       "triangles": 3164,
-      "bytes": 45084,
+      "bytes": 45104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "67fd207d58a54aa7",
+        "sourceHash": "b95c7bfd757547e6",
         "buildVersion": 2,
-        "bytes": 28552,
-        "triangles": 1402
+        "bytes": 28816,
+        "triangles": 1412
       },
       "lod2": {
-        "sourceHash": "67fd207d58a54aa7",
+        "sourceHash": "b95c7bfd757547e6",
         "buildVersion": 6,
-        "bytes": 10348,
-        "triangles": 400
+        "bytes": 10352,
+        "triangles": 401
       }
     },
     "danzigerkade-1": {
@@ -524089,7 +524089,7 @@
         "greyBrick": "#4f565b",
         "stone": "#c2c1bb",
         "concrete": "#a5a49e",
-        "brick": "#6b5a50",
+        "gold": "#8f8a82",
         "ochre": "#9b8266",
         "red": "#99393a",
         "blue": "#4c7396",
@@ -524331,20 +524331,20 @@
         "depthMetres": 92.54750061035156,
         "depthCoverage": 1.0059510935907778
       },
-      "triangles": 3276,
-      "bytes": 57624,
+      "triangles": 3344,
+      "bytes": 58452,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9a9ec9fd3fc81598",
+        "sourceHash": "95c485d15d9b7d71",
         "buildVersion": 2,
-        "bytes": 31952,
-        "triangles": 1225
+        "bytes": 32436,
+        "triangles": 1265
       },
       "lod2": {
-        "sourceHash": "9a9ec9fd3fc81598",
+        "sourceHash": "95c485d15d9b7d71",
         "buildVersion": 6,
-        "bytes": 9836,
-        "triangles": 310
+        "bytes": 9860,
+        "triangles": 314
       }
     },
     "archangelkade-9-21": {
@@ -524691,20 +524691,20 @@
         "depthMetres": 79.26981925964355,
         "depthCoverage": 1.0059621733457305
       },
-      "triangles": 5673,
-      "bytes": 88104,
+      "triangles": 5909,
+      "bytes": 91036,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "770f07fab012f2db",
+        "sourceHash": "9e1ed57bc3a3f1f0",
         "buildVersion": 2,
-        "bytes": 34208,
-        "triangles": 1466
+        "bytes": 34908,
+        "triangles": 1513
       },
       "lod2": {
-        "sourceHash": "770f07fab012f2db",
+        "sourceHash": "9e1ed57bc3a3f1f0",
         "buildVersion": 6,
-        "bytes": 10672,
-        "triangles": 390
+        "bytes": 10860,
+        "triangles": 402
       }
     },
     "rigakade-12": {
@@ -525543,14 +525543,14 @@
         "depthMetres": 49.170570373535156,
         "depthCoverage": 0.8972731819988168
       },
-      "triangles": 2456,
-      "bytes": 43452,
+      "triangles": 2510,
+      "bytes": 44132,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "f08c4b806a7b7bbe",
+        "sourceHash": "a1b7614d1ef1f41a",
         "buildVersion": 6,
-        "bytes": 7580,
-        "triangles": 207
+        "bytes": 7732,
+        "triangles": 218
       }
     },
     "danzigerkade-17": {
@@ -525708,13 +525708,13 @@
         "depthMetres": 31.000609397888184,
         "depthCoverage": 0.6126602647803989
       },
-      "triangles": 1768,
-      "bytes": 33220,
+      "triangles": 1944,
+      "bytes": 35300,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "834de9c2ead0e087",
+        "sourceHash": "e6a5c9dd11ff295b",
         "buildVersion": 6,
-        "bytes": 6952,
+        "bytes": 6940,
         "triangles": 196
       }
     },
@@ -526108,14 +526108,14 @@
         "depthMetres": 33.69490432739258,
         "depthCoverage": 1.0431858924889343
       },
-      "triangles": 1339,
-      "bytes": 28688,
+      "triangles": 1363,
+      "bytes": 29048,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "32081d8050a24906",
+        "sourceHash": "9a35bd690661c2f3",
         "buildVersion": 6,
-        "bytes": 5676,
-        "triangles": 123
+        "bytes": 5816,
+        "triangles": 131
       }
     },
     "minervahavenweg-17-19": {
@@ -526284,14 +526284,14 @@
         "depthMetres": 46.77293300628662,
         "depthCoverage": 1.0015617346099919
       },
-      "triangles": 2950,
-      "bytes": 54528,
+      "triangles": 2844,
+      "bytes": 53272,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "afcc88fcb434dae4",
+        "sourceHash": "14834b61b3470ed5",
         "buildVersion": 6,
-        "bytes": 6864,
-        "triangles": 125
+        "bytes": 6656,
+        "triangles": 111
       }
     },
     "danzigerbocht-53-59": {
@@ -526539,20 +526539,20 @@
         "depthMetres": 72.25060272216797,
         "depthCoverage": 0.5127792954021857
       },
-      "triangles": 4282,
-      "bytes": 69752,
+      "triangles": 4504,
+      "bytes": 72280,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a0a317e143cb07be",
+        "sourceHash": "fffe896427c8260a",
         "buildVersion": 2,
-        "bytes": 25068,
-        "triangles": 970
+        "bytes": 26576,
+        "triangles": 1088
       },
       "lod2": {
-        "sourceHash": "a0a317e143cb07be",
+        "sourceHash": "fffe896427c8260a",
         "buildVersion": 6,
-        "bytes": 8700,
-        "triangles": 242
+        "bytes": 8876,
+        "triangles": 254
       }
     },
     "rigakade-29-37": {
@@ -527355,20 +527355,20 @@
         "depthMetres": 64.0264663696289,
         "depthCoverage": 0.997296983950606
       },
-      "triangles": 3759,
-      "bytes": 61616,
+      "triangles": 3779,
+      "bytes": 61808,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4c48464d9355cd16",
+        "sourceHash": "e6032f01526c3b4d",
         "buildVersion": 2,
-        "bytes": 25096,
-        "triangles": 941
+        "bytes": 25244,
+        "triangles": 951
       },
       "lod2": {
-        "sourceHash": "4c48464d9355cd16",
+        "sourceHash": "e6032f01526c3b4d",
         "buildVersion": 6,
-        "bytes": 9740,
-        "triangles": 314
+        "bytes": 9768,
+        "triangles": 315
       }
     }
   }

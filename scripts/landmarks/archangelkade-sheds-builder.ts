@@ -53,7 +53,7 @@ export function buildArchangelkade9(_w: number, _d: number, b: BuildingTools) {
   block(b, at, {...pale, at: [[-981.7, 345.7], [-942.1, 376.5], [-960.6, 400.4], [-1000.2, 369.6]], street: [bay(3, 4, 0.05, 4, 2.5)], stub: [...strip(1.2, 6, 4.5, 5.9, 1.2), roller(3.6, 3.4, 3.6, 'stone')],
     east: {items: [door(4.4, 'blue'), ...strip(5.6, 9.4, 5.2, 5.9, 1.3), roller(27, 4, 4.2, 'greyBrick'), door(12.6, 'dark')]}, quay: quay(5.4, 28.2, 'concrete', 'stone', [...entry(1), ...windows([18.4, 24.6], 1.8, 1.4, 2.7, 2), door(21.2, 'dark')], {boxes: [[0.05, 9.4, 3.1, 4.05, 0.3, 'stone']]})});
   block(b, at, {...pale, at: [[-974.5, 319.9], [-934.9, 350.7], [-950.2, 370.4], [-989.8, 339.7]], street: [], stub: [...strip(1.2, 6, 4.5, 5.9, 1.2), roller(3.6, 3.4, 3.6, 'stone')],
-    east: {items: [...strip(1.4, 7, 1, 2.4, 1.4), ...strip(0.8, 4.8, 5.2, 5.9, 1.3), roller(13, 3.6, 3.8, 'greyBrick'), roller(21.4, 4, 4, 'dark')]}, quay: {...quay(5.6, 24, 'concrete', 'stone', [...entry(1), ...windows([13], 1.8, 1.4, 2.7, 2), door(17, 'dark')]), boxes: [[0.05, 9.4, 3.1, 4.05, 0.3, 'stone'], [0.05, 24.4, 4.12, 4.3, 0.1, 'slate'], [0.05, 24.4, 6.2, 6.3, 0.08, 'slate'], [0.05, 24.4, 6.65, 6.75, 0.08, 'slate']]}});
+    east: {items: [...strip(0.6, 8.8, 5.2, 5.9, 1.3), door(3.8, 'dark'), door(6, 'dark'), ...strip(10.8, 21.4, 0.7, 2.6, 1.3), door(23, 'dark')], boxes: [[21.9, 24.4, 3.5, 4, 1, 'slate']]}, quay: {...quay(5.6, 24, 'concrete', 'stone', [...entry(1), ...windows([13], 1.8, 1.4, 2.7, 2), door(17, 'dark')]), boxes: [[0.05, 9.4, 3.1, 4.05, 0.3, 'stone'], [0.05, 24.4, 4.12, 4.3, 0.1, 'slate'], [0.05, 24.4, 6.2, 6.3, 0.08, 'slate'], [0.05, 24.4, 6.65, 6.75, 0.08, 'slate']]}});
   // number 9 to 11, the corner
   const lines = (L: number): NonNullable<ShedWall['boxes']> => [[0.05, L, 4.0, 4.2, 0.1, 'slate'], [0.05, L, 6.2, 6.3, 0.08, 'slate'], [0.05, L, 6.65, 6.75, 0.08, 'slate']];
   const q: P2 = [-974.5, 319.9], c: P2 = [-947.7, 286.9];
@@ -73,7 +73,7 @@ export function buildArchangelkade43(_w: number, _d: number, b: BuildingTools) {
   shed(b, at, {...o, ring: [a, [-898.8, 236.2], [-926.7, 271.4], k, j, m], walls: {
     0: {items: [...windows([2.4], 2.6, 5.6, 7.2, 2), roller(8.6, 4, 4.2, 'copper'), ...windows([8.6], 2.6, 5.6, 7.2, 2), ...strip(11.6, 16, 0.6, 2.9, 1.4), ...strip(11.6, 16, 3.5, 6, 1.4)]},
     1: {items: [...strip(0.4, 6, 0.6, 2.9, 1.4), ...strip(0.4, 6, 3.5, 6, 1.4), door(11.6, 'dark'), door(24, 'dark'), ...windows([39.6], 3, 1.1, 2.8, 2)], boxes: [[0.05, 6.3, 6.3, 8.2, 0.12, 'greyBrick'], [0.05, 6.3, 3, 3.4, 0.12, 'greyBrick']]},
-    2: {items: [roller(7.4, 4, 4.2, 'copper'), roller(22, 4, 4.2, 'copper')]}, 3: 'plain', 4: 'plain', 5: 'plain'}});
+    2: {items: [roller(3.6, 4, 4.2, 'copper'), roller(14.6, 4, 4.2, 'copper'), roller(23, 4, 4.2, 'copper')]}, 3: 'plain', 4: 'plain', 5: 'plain'}});
   const boxesAt = [7.5, 12.6, 17.7, 22.7, 27.6];
   shed(b, at, {...o, ring: [[-935.2, 207.5], a, m, j, w], walls: {
     0: {items: [...boxesAt.map((t): Item => ({t, w: 3.8, y: [4.9, 7.9], kind: 'bay', deep: 0.9, c: 'greyBrick', cols: 3, bars: [0.4]})), roller(7.5, 3.6, 4.4, 'copper'), ...boxesAt.slice(1).flatMap((t): Item[] => [...windows([t - 0.6], 2, 1.6, 2.7, 2), door(t + 1.3, 'greyBrick')]), door(3.4, 'greyBrick')]},

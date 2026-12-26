@@ -20512,47 +20512,47 @@
     }
   },
   "danzigerkade-11": {
-    "sourceHash": "583fe6d03a37730b",
+    "sourceHash": "046a68ed94491c50",
     "buildVersion": 2,
-    "bytes": 34576,
-    "triangles": 1660,
+    "bytes": 34740,
+    "triangles": 1664,
     "lod2": {
-      "sourceHash": "583fe6d03a37730b",
+      "sourceHash": "046a68ed94491c50",
       "buildVersion": 6,
-      "bytes": 10244,
-      "triangles": 333
+      "bytes": 10304,
+      "triangles": 337
     }
   },
   "danzigerkade-3": {
     "lod2": {
-      "sourceHash": "33abade0890673e1",
+      "sourceHash": "ca7a09290464a8e0",
       "buildVersion": 6,
       "bytes": 4660,
       "triangles": 70
     }
   },
   "koivistokade-36": {
-    "sourceHash": "68d18e8f9041fae4",
+    "sourceHash": "08fc42a87e51c66b",
     "buildVersion": 2,
-    "bytes": 33312,
-    "triangles": 1523,
+    "bytes": 35312,
+    "triangles": 1639,
     "lod2": {
-      "sourceHash": "68d18e8f9041fae4",
+      "sourceHash": "08fc42a87e51c66b",
       "buildVersion": 6,
-      "bytes": 17352,
-      "triangles": 782
+      "bytes": 18204,
+      "triangles": 806
     }
   },
   "koivistokade-3": {
-    "sourceHash": "67fd207d58a54aa7",
+    "sourceHash": "b95c7bfd757547e6",
     "buildVersion": 2,
-    "bytes": 28552,
-    "triangles": 1402,
+    "bytes": 28816,
+    "triangles": 1412,
     "lod2": {
-      "sourceHash": "67fd207d58a54aa7",
+      "sourceHash": "b95c7bfd757547e6",
       "buildVersion": 6,
-      "bytes": 10348,
-      "triangles": 400
+      "bytes": 10352,
+      "triangles": 401
     }
   },
   "danzigerkade-1": {
@@ -20572,27 +20572,27 @@
     }
   },
   "danzigerbocht-21-27": {
-    "sourceHash": "9a9ec9fd3fc81598",
+    "sourceHash": "95c485d15d9b7d71",
     "buildVersion": 2,
-    "bytes": 31952,
-    "triangles": 1225,
+    "bytes": 32436,
+    "triangles": 1265,
     "lod2": {
-      "sourceHash": "9a9ec9fd3fc81598",
+      "sourceHash": "95c485d15d9b7d71",
       "buildVersion": 6,
-      "bytes": 9836,
-      "triangles": 310
+      "bytes": 9860,
+      "triangles": 314
     }
   },
   "archangelkade-9-21": {
-    "sourceHash": "770f07fab012f2db",
+    "sourceHash": "9e1ed57bc3a3f1f0",
     "buildVersion": 2,
-    "bytes": 34208,
-    "triangles": 1466,
+    "bytes": 34908,
+    "triangles": 1513,
     "lod2": {
-      "sourceHash": "770f07fab012f2db",
+      "sourceHash": "9e1ed57bc3a3f1f0",
       "buildVersion": 6,
-      "bytes": 10672,
-      "triangles": 390
+      "bytes": 10860,
+      "triangles": 402
     }
   },
   "rigakade-12": {
@@ -20617,17 +20617,17 @@
   },
   "danzigerbocht-15-17": {
     "lod2": {
-      "sourceHash": "f08c4b806a7b7bbe",
+      "sourceHash": "a1b7614d1ef1f41a",
       "buildVersion": 6,
-      "bytes": 7580,
-      "triangles": 207
+      "bytes": 7732,
+      "triangles": 218
     }
   },
   "danzigerkade-17": {
     "lod2": {
-      "sourceHash": "834de9c2ead0e087",
+      "sourceHash": "e6a5c9dd11ff295b",
       "buildVersion": 6,
-      "bytes": 6952,
+      "bytes": 6940,
       "triangles": 196
     }
   },
@@ -20641,30 +20641,30 @@
   },
   "danzigerkade-25": {
     "lod2": {
-      "sourceHash": "32081d8050a24906",
+      "sourceHash": "9a35bd690661c2f3",
       "buildVersion": 6,
-      "bytes": 5676,
-      "triangles": 123
+      "bytes": 5816,
+      "triangles": 131
     }
   },
   "minervahavenweg-17-19": {
     "lod2": {
-      "sourceHash": "afcc88fcb434dae4",
+      "sourceHash": "14834b61b3470ed5",
       "buildVersion": 6,
-      "bytes": 6864,
-      "triangles": 125
+      "bytes": 6656,
+      "triangles": 111
     }
   },
   "danzigerbocht-53-59": {
-    "sourceHash": "a0a317e143cb07be",
+    "sourceHash": "fffe896427c8260a",
     "buildVersion": 2,
-    "bytes": 25068,
-    "triangles": 970,
+    "bytes": 26576,
+    "triangles": 1088,
     "lod2": {
-      "sourceHash": "a0a317e143cb07be",
+      "sourceHash": "fffe896427c8260a",
       "buildVersion": 6,
-      "bytes": 8700,
-      "triangles": 242
+      "bytes": 8876,
+      "triangles": 254
     }
   },
   "rigakade-29-37": {
@@ -20688,15 +20688,15 @@
     }
   },
   "archangelkade-43-49": {
-    "sourceHash": "4c48464d9355cd16",
+    "sourceHash": "e6032f01526c3b4d",
     "buildVersion": 2,
-    "bytes": 25096,
-    "triangles": 941,
+    "bytes": 25244,
+    "triangles": 951,
     "lod2": {
-      "sourceHash": "4c48464d9355cd16",
+      "sourceHash": "e6032f01526c3b4d",
       "buildVersion": 6,
-      "bytes": 9740,
-      "triangles": 314
+      "bytes": 9768,
+      "triangles": 315
     }
   }
 }

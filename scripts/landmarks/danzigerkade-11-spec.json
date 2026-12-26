@@ -32,5 +32,7 @@
  "northOffsetDegrees": -0.41,
  "partyWallBearings": [
   254
- ]
+ ],
+ "belowGroundMetres": -1.45,
+ "belowGroundEvidence": "the outer walls run down below the street floor, because the ground falls away by more than a metre round the building (height model of the game)"
 }

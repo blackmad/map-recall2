@@ -40,7 +40,7 @@ export function buildDanzigerkade25(_w: number, _d: number, b: BuildingTools) {
   const at = placer(danzigerkade25.anchor), A: P2 = [-587.7, 689.6], B: P2 = [-594.7, 711.3], C: P2 = [-598.8, 716.9]; beginParts();
   const glass = (t0: number, t1: number) => [...strip(t0, t1, 0.3, 2.9, 1.3, {gaps: [[t0 + 1, t0 + 2.6]]}), door(t0 + 1.8, 'glass', 1.4, 2.6), ...strip(t0, t1, 3.1, 6.4, 1.5)];
   shed(b, at, {ring: [[-611.8, 682.6], A, B, C, [-620.1, 711.6]], top: 7.9, c: 'greyBrick', rib: 1.1, ribC: 'concrete', all: {base: [0.3, 'dark'], copingBack: true, coping: [0.25, 0.06, 'concrete']}, walls: {
-    1: {items: [...glass(4.2, 11.4), ...glass(11.8, 17.3), ...glass(17.6, 22.6)], rib: 0}, 2: {items: glass(0.3, 6.7), rib: 0}, 3: {items: [...strip(0.4, 3.8, 1.4, 4, 0.9), ...strip(0.4, 3.8, 4.1, 6.9, 0.9), door(7, 'concrete', 0.9, 2.2)]}}});
+    1: {items: [...glass(4.2, 11.4), ...glass(11.8, 17.3), ...glass(17.6, 22.6)], rib: 0}, 2: {items: glass(0.3, 6.7), rib: 0}, 3: {items: [...strip(0.4, 3.8, 1.4, 4, 0.9), ...strip(0.4, 3.8, 4.1, 6.9, 0.9), door(7, 'concrete', 0.9, 2.2)]}, 4: {items: [roller(16, 3.6, 4.2, 'concrete')]}}});
   const F = front(at, A, B), G = front(at, B, C); for (const [t0, t1, c] of [[0, 10, 'green'], [10, 18, 'stone'], [18, F.len, 'red']] as [number, number, 'green' | 'stone' | 'red'][]) box(b, F, t0, t1, 6.6, 8.6, 0, 1.3, c);
   box(b, G, 0.02, G.len, 6.6, 8.6, 0, 1.3, 'red'); for (const t of [11.6, 17.45, 22.7]) box(b, F, t - 0.09, t + 0.09, 0.02, 6.6, 0.95, 1.15, 'concrete');
   endParts(b);
@@ -74,10 +74,10 @@ export function buildDanzigerbocht35(_w: number, _d: number, b: BuildingTools) {
 export function buildMinervahavenweg17(_w: number, _d: number, b: BuildingTools) {
   const at = placer(minervahavenweg17.anchor); beginParts();
   const w: P2 = [-649.4, 705.8], s: P2 = [-641.1, 676.9], e: P2 = [-623.9, 681.9], n: P2 = [-632.1, 710.7];
-  shed(b, at, {ring: [s, e, n, along(n, w, 12), w, along(w, s, 12), along(w, s, 23)], top: 6.7, c: 'concrete', rib: 0.8, ribC: 'stone', all: {copingBack: true, coping: [0.25, 0.08, 'slate']}, walls: {0: 'plain',
+  shed(b, at, {ring: [s, e, n, along(n, w, 12), w], top: 6.7, c: 'concrete', rib: 0.8, ribC: 'stone', all: {copingBack: true, coping: [0.25, 0.08, 'slate']}, walls: {0: 'plain',
     1: {wall: 'gold', ribC: 'ochre', base: [1.4, 'concrete'], items: [bay(20.2, 4, 0.05, 4.7, 4), door(23.7, 'stone', 1, 2.4), ...windows([27.2], 1.8, 4.4, 5.7, 2), ...windows([27.2], 1.8, 1.7, 2.8, 2)]},
     2: {wall: 'greyBrick', ribC: 'slate', base: [1.3, 'gold'], items: [...windows([2.8, 5.4], 1, 4.3, 5.2, 1), ...windows([2.2], 2.2, 1.6, 2.6, 2)]}, 3: {wall: 'blue', ribC: 'greyBrick', base: [0.9, 'gold'], items: windows([1.4, 3.6], 1, 3.8, 4.8, 1)},
-    4: {boxes: [[6.8, 7.9, 1.5, 6.3, 0.08, 'red'], [8.8, 9.9, 1.5, 6.3, 0.08, 'red']], base: [1.3, 'greyBrick']}, 5: {wall: 'blue', ribC: 'greyBrick', items: strip(0.6, 6, 0.6, 2.8, 1.3), boxes: [[0.3, 6.3, 2.9, 3.3, 0.5, 'stone']]}, 6: {items: [{t: 3.6, w: 5.4, y: [0.05, 4], kind: 'gate'}], gate: 'dark', rib: 0}}});
+    4: {boxes: [6.8, 8.8, 22, 24].map((t): [number, number, number, number, number, 'red'] => [t, t + 1.1, 1.5, 6.3, 0.08, 'red']), base: [1.3, 'greyBrick']}}});
   const W: P2 = [-670.5, 685.8], S: P2 = [-661.3, 654.3];
   shed(b, at, {ring: [S, [-646.7, 658.6], [-655.9, 690.1], W, along(W, S, 6)], top: 4.65, c: 'blue', rib: 0.6, ribC: 'greyBrick', all: {base: [1.1, 'concrete'], copingBack: true, coping: [0.2, 0.1, 'stone']}, walls: {
     0: {items: [], boxes: [[1, 4.2, 0.02, 3, 1.5, 'stone']]}, 2: {items: [...strip(9.8, 14.2, 1.2, 2.7, 1.3), ...strip(1.5, 7.5, 1.3, 2.5, 1.5)]}, 3: {items: strip(1.1, 5.2, 1.3, 2.6, 1.3)},
@@ -102,12 +102,12 @@ export function buildDanzigerbocht21(_w: number, _d: number, b: BuildingTools) {
     1: {items: windows([4, 8, 12, 16, 20, 24, 28, 32], 2.4, 4.2, 5.8, 2).concat(windows([12, 20, 28], 2.4, 1, 2.5, 2)), edge: 0.12}, 2: {items: windows([4, 10], 2.4, 4.2, 5.8, 2)}, 3: {items: windows([4, 9, 14], 2.4, 4.2, 5.8, 2)}, 5: {items: [...windows([3.3], 2.4, 4.3, 6, 2), ...windows([2.6], 2.4, 1, 2.6, 2)]}}});
   red(w, a, 5.6, 10); red(a, c, 22.9, 21.4);
   const pav: P2[] = [[-595.4, 277.1], [-611.7, 281.8], [-619.2, 275.1], [-615.9, 271.4], [-598.9, 266]], L = (i: number) => Math.hypot(pav[(i + 1) % 5][0] - pav[i][0], pav[(i + 1) % 5][1] - pav[i][1]);
-  buildMass(b, at, {ring: pav, top: 2.8, c: 'brick', walls: pav.map((_, i) => i === 4 ? 'plain' as const : sheet('brick', strip(0.5, L(i) - 0.5, 0.5, 2.5, 1.4)))});
+  buildMass(b, at, {ring: pav, top: 2.8, c: 'ochre', walls: pav.map((_, i) => i === 4 ? 'plain' as const : sheet('ochre', strip(0.5, L(i) - 0.5, 0.5, 2.5, 1.4)))});
   const eaves = offset(pav, 0.35), top = offset(pav, -3.6); flare(b, at, eaves, 2.75, top, 4.55, 'slate'); buildMass(b, at, {ring: top, y0: 4.45, top: 4.55, c: 'slate', walls: pav.map(() => 'none' as const)}); buildMass(b, at, {ring: eaves, y0: 2.6, top: 2.75, c: 'stone', soffit: 'stone', walls: pav.map(() => 'plain' as const)});
   // number 27: a low pitched hall between a taller street side and a brown south end
   const H = plot([-612.8, 303.2], [-597.6, 307.6]), T = 15.8, V = 39.8;
   buildMass(b, at, {ring: slab(H, 0, T, 0, V), top: 5.6, c: 'concrete', walls: ['plain', sheet('concrete', [roller(12, 4, 4, 'greyBrick'), roller(26, 4, 4, 'greyBrick')]), 'plain', 'plain']}); gables(b, at, H, 0, T, 0, V, 5.6, 6.7, 'concrete', 'slate', 'slate');
-  const p: P2 = [-639.9, 336.7], q: P2 = [-619.6, 304.6]; shed(b, at, {ring: [q, H(-0.03, 0.02), H(-0.03, V - 0.02), p], top: 6.3, c: 'brick', all: {copingBack: true, coping: [0.25, 0.08, 'slate']}, walls: {0: 'plain', 1: 'plain', 2: {items: windows([4, 8, 12], 1.8, 3.9, 5.3, 2)}, 3: {items: [...strip(0.8, 5, 0.9, 2.7, 1.3), ...strip(0.8, 5, 3.9, 5.4, 1.3), roller(13, 5, 5, 'stone'), ...strip(18.5, 24, 4.2, 5.4, 1.3), door(20, 'dark'), ...windows([30, 34], 1.8, 1, 2.6, 2)]}}});
+  const p: P2 = [-639.9, 336.7], q: P2 = [-619.6, 304.6]; shed(b, at, {ring: [q, H(-0.03, 0.02), H(-0.03, V - 0.02), p], top: 6.3, c: 'gold', all: {copingBack: true, coping: [0.25, 0.08, 'slate']}, walls: {0: 'plain', 1: 'plain', 2: {items: windows([4, 8, 12], 1.8, 3.9, 5.3, 2)}, 3: {items: [...windows([2, 4.6], 1.7, 1, 2.5, 2), ...windows([2, 4.6], 1.7, 4, 5.4, 2), roller(13, 5, 5, 'stone'), ...windows([23, 26, 30, 33], 1.7, 4, 5.4, 2), ...strip(24, 29.4, 0.3, 2.8, 1.3), ...windows([20], 1.7, 1, 2.5, 2)]}}});
   buildMass(b, at, {ring: [[-615, 293.5], [-595, 299.6], H(T, -0.05), H(-1.3, -0.05)], top: 4.2, c: 'ochre', walls: [sheet('ochre', [...strip(0.4, 3, 0.8, 3, 1.3), door(8, 'dark', 1.6, 2.7), ...strip(14.2, 18.2, 0.9, 3.4, 1.3)], {base: [0.6, 'concrete'], copingBack: true, coping: [0.25, 0.3, 'slate']}), sheet('ochre', windows([4], 2, 1, 2.6, 2), {copingBack: true, coping: [0.25, 0.1, 'slate']}), 'plain', sheet('ochre', windows([5], 2, 1, 2.6, 2), {copingBack: true, coping: [0.25, 0.1, 'slate']})]});
   rooflight(b, at, slab(H, 7.2, 8.6, 8, 34), 6.55, 0.4);
   for (const [t, v] of [[6, 12], [14, 18]]) rooflight(b, at, slab(plot(a, c), t, t + 3, v, v + 11), 6.95, 1);
@@ -127,7 +127,7 @@ export function buildDanzigerbocht15(_w: number, _d: number, b: BuildingTools) {
   gables(b, at, Q, 0, M, 0, V, 5.65, 7.65, ['greyBrick', 'concrete'], 'slate', 'slate'); gables(b, at, Q, M, T, 0, V, 5.65, 7.65, ['concrete', 'concrete'], 'slate', 'slate');
   for (const t of [M / 2, M * 1.5]) rooflight(b, at, slab(Q, t - 1, t + 1, 5, 38), 7.4, 0.5);
   const R = plot([-545.2, 230.6], [-525, 232.8]), t = 20.32, v = 17.55;
-  shed(b, at, {ring: slab(R, 0, t, 0, v), top: 5.8, c: 'concrete', rib: 0.9, ribC: 'stone', walls: {0: {items: [bay(4.4, 5, 0.05, 4.2, 3)]}, 3: {items: [], boxes: [[11, 14, 0.02, 4.2, 1.2, 'stone']]}}});
+  shed(b, at, {ring: slab(R, 0, t, 0, v), top: 5.8, c: 'concrete', rib: 0.9, ribC: 'stone', walls: {0: {items: [bay(4.4, 5, 0.05, 4.2, 3), ...windows([10.2], 1.8, 4, 5.3, 2)]}, 3: {items: [], boxes: [[11, 14, 0.02, 4.2, 1.2, 'stone']]}}});
   gables(b, at, R, 0, t, 0, v, 5.8, 9.4, 'concrete', 'greyBrick', 'slate');
   buildMass(b, at, {ring: slab(R, 8.7, 11.6, 1.5, 15.5), y0: 8.8, top: 9.6, c: 'stone', roof: 'stone', walls: ['plain', 'plain', 'plain', 'plain']});
   endParts(b);
@@ -140,7 +140,7 @@ export function buildDanzigerbocht53(_w: number, _d: number, b: BuildingTools) {
     4: {items: [roller(2.6, 3, 3.2, 'concrete'), door(5.4, 'dark'), roller(9.5, 4.2, 4, 'concrete'), ...windows([6], 2, 6.4, 7.6, 2)]}, 5: {items: [...strip(1, 7, 6.2, 7.6, 1.4), ...strip(1, 5, 1, 2.6, 1.3), door(8, 'dark', 1.2, 2.5)]}}});
   const Q = plot([-597.9, 200.5], [-591.8, 212.7]), T = 13.64, V = 48.3;
   const N = sheet('brick', [...[[5.4, 8.1], [10, 14.2], [18, 24], [25, 30], [31.2, 35.2], [36.2, 41.2]].flatMap(([a, z]) => strip(a, z, 4.55, 6.2, 1)), ...windows([3.6], 1.7, 1, 3, 2), ...windows([16.2], 1.6, 1, 2.6, 1), ...windows([33.4], 2.6, 1.2, 2.6, 2), ...windows([44], 1.6, 1, 2.6, 1), door(10.6, 'concrete', 1.1, 2.4)], {zones: [[4.4, 9.1, 'greyBrick']], copingBack: true, coping: [0.2, 0.12, 'slate']});
-  const S = sheet('brick', [[5, 12], [20, 28], [36, 43]].flatMap(([a, z]) => strip(a, z, 4.55, 6.2, 1)), {zones: [[4.4, 9.1, 'greyBrick']], copingBack: true, coping: [0.2, 0.12, 'slate']}), end = sheet('brick', [], {zones: [[4.4, 9.1, 'greyBrick']]});
+  const S = sheet('brick', [...[[1, 5], [6, 9.4], [10.4, 14], [15, 22], [23, 30], [31, 38], [39, 47]].flatMap(([a, z]) => strip(a, z, 4.55, 6.2, 1)), ...windows([3.4, 11, 21, 33.6, 44], 1.7, 1, 2.6, 2)], {zones: [[4.4, 9.1, 'greyBrick']], copingBack: true, coping: [0.2, 0.12, 'slate']}), end = sheet('brick', [], {zones: [[4.4, 9.1, 'greyBrick']]});
   // OSM maps the drive as a passage right through the hall, end to end (way 848812240)
   buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: 9.1, c: 'brick', walls: [end, N, end, S], passage: {i: 0, t: [4.7, 9.1], j: 2, s: [T - 9.1, T - 4.7], h: 4, side: 'concrete', ceiling: 'concrete'}}); gables(b, at, Q, 0, T, 0, V, 9.1, 11.35, 'greyBrick', 'slate', 'slate');
   const H = plot([-626.2, 195.6], [-621.3, 205.4]), t = 10.95, v = 20; shed(b, at, {ring: slab(H, 0, t, 0, v), top: 4.2, c: 'concrete', rib: 0.9, ribC: 'stone', walls: {0: {items: [roller(5.5, 4, 3.6, 'greyBrick')]}}}); gables(b, at, H, 0, t, 0, v, 4.2, 5.95, 'concrete', 'stone', 'concrete');
