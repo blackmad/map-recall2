@@ -3,6 +3,49 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "A clearer riding screen on phones",
+      "text": "The turn buttons are now two round ones in the lower corners, with a small one to turn round, instead of three grey blocks over the road. The sign for where you ride to is smaller, questions have more room, and settings and help open beside the minimap. A ride that starts by itself no longer shows the settings first.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-ride-before.jpg",
+          "alt": "A phone with three large grey buttons over the middle of the road",
+          "caption": "Riding on a phone — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.68,
+              0.6,
+              0.31
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-after.jpg",
+          "alt": "The same view with round turn buttons in the lower corners",
+          "caption": "Riding on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-question-before.jpg",
+          "alt": "A question card with the question pressed against the answers",
+          "caption": "A question — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.65,
+              0.96,
+              0.33
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-question-after.jpg",
+          "alt": "The same card with room round the question",
+          "caption": "A question — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Better chairs and tables at the cafés",
       "text": "Café terraces no longer have black blocks for chairs. All 12,349 terrace tables in the city got new ones: bentwood, woven, slatted or metal chairs on real legs, tablecloths that hang, and a flower or a candle on the table. Which kind stands at which café is our own choice.",
       "where": [
