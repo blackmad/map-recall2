@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-182-198",
+ "pand": "0363100012164178",
+ "brief": "scripts/landmarks/overtoom-10-builder.ts",
+ "signature": [
+  "pale-front",
+  "canted-bay",
+  "long-balcony",
+  "low-black-house",
+  "hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 157,
+   "lengthM": 40.7,
+   "centre": [
+    4.8721039,
+    52.3620824
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00056",
+   "capturedAt": "2025-07-31T07:49:52Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "pale-front",
+     "kind": "other",
+     "where": "pale front with broad windows beside a narrow brick strip",
+     "approxSizeM": [
+      7,
+      13
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "canted-bay",
+     "kind": "other",
+     "where": "canted brick bay over two floors",
+     "approxSizeM": [
+      2.8,
+      5.6
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "long-balcony",
+     "kind": "other",
+     "where": "one balcony across the whole front over the shops",
+     "approxSizeM": [
+      15.4,
+      1.1
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "low-black-house",
+     "kind": "other",
+     "where": "low house of black brick with a wooden shop front",
+     "approxSizeM": [
+      4.3,
+      8
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00056",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

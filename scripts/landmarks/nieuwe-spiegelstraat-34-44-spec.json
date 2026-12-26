@@ -1,0 +1,42 @@
+{
+ "id": "nieuwe-spiegelstraat-34-44",
+ "name": "Nieuwe Spiegelstraat 34-44",
+ "heightMetres": 14.2,
+ "galleryView": {
+  "yawDeg": 120,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012171428 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012171428 Nieuwe Spiegelstraat 42-44; 0363100012171431 Nieuwe Spiegelstraat 34-40 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#8a4f45",
+  "bronze": "#75594d",
+  "red": "#a5654f",
+  "greyBrick": "#2f3335",
+  "brick": "#7d4a3c",
+  "blue": "#6f9a8a",
+  "green": "#24302d",
+  "copper": "#8c4f3d",
+  "pink": "#cfc8b8"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 34-44",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  29,
+  209
+ ]
+}

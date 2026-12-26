@@ -4,7 +4,7 @@
  * itself through the centre for a minute, then goes back to phone-test.html with the figures.
  */
 import { metresPerDegreeLng } from '../osm/roadProjection.ts';
-import { BEAT_MS, type Beat, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, withOutcome, type Outcome } from './model.ts';
+import { BEAT_MS, type Beat, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
@@ -110,7 +110,7 @@ function run(state: TestState, variant: string): void {
       if (now < setOff) return;
       if (prev) intervals.push(now - prev);
       prev = now;
-      if (now - setOff > RIDE_S * 1000) end();
+      if (now - setOff > (variantOf(variant)?.rideS ?? RIDE_S) * 1000) end();
     };
     const host = g.vectorMap?.host;
     if (host) host.on('render', drawn);
