@@ -1,0 +1,80 @@
+{
+ "id": "zandkasteel-oost",
+ "name": "Het Zandkasteel (east) and Frame Building",
+ "groundAltitudeMetres": -0.35,
+ "heightMetres": 60,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1987,
+ "surveyedSource": "BAG pand 0363100012079990 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012079990 Het Zandkasteel (east) and Frame Building (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#c9ccc4",
+  "greyBrick": "#6e655c",
+  "red": "#40312e",
+  "ochre": "#b0946a",
+  "brick": "#898174",
+  "blue": "#35608c",
+  "white": "#38658f",
+  "glass": "#48545c",
+  "bronze": "#6b3a2c",
+  "pink": "#6f7d55",
+  "sandstone": "#9c8f80",
+  "stone": "#d3d5d1",
+  "slate": "#7d6f5e",
+  "copper": "#7fa08c",
+  "dark": "#2f3338"
+ },
+ "attribution": {
+  "title": "Het Zandkasteel (east) and Frame Building",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.952219,
+  52.313864
+ ],
+ "extraSuppressOsmIds": [
+  "w1487988892",
+  "w1487988893",
+  "w1487988894",
+  "w1488019247",
+  "w1488019248",
+  "w1488019249",
+  "w1488019250",
+  "w1488019251",
+  "w1488019252",
+  "w1488019253",
+  "w1488019254",
+  "w1488019255",
+  "w1488019256",
+  "w1488019257",
+  "w1488019258",
+  "w1488019259",
+  "w1488019260",
+  "w1488019261",
+  "w1488019262",
+  "w1488019263",
+  "w1488019264",
+  "w1488019265",
+  "w1488019266",
+  "w1488019267",
+  "w1488019268",
+  "w1488019269",
+  "w1488019270",
+  "w1488019271",
+  "w1488019272",
+  "w1488019273",
+  "w1488019274",
+  "w1488019275",
+  "w1488019276",
+  "w1488019277",
+  "w1488019314",
+  "w740921433"
+ ]
+}
