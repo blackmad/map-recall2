@@ -16,6 +16,8 @@ export type NoteFix = {
   units?: 'drop' | Record<number, NoteUnit>;
   /** The pand's whole unit list, re-laid from street photos: each unit's template, word and stretch [lng0, lat0, lng1, lat1]. */
   layout?: ReadonlyArray<NoteUnit & { s: readonly [number, number, number, number] }>;
+  /** The board read off a photo: "#board/#letters" (retailShopBoard.ts; `crayons` for a colour a letter). */
+  board?: string;
   /** Pui paint (#rrggbb). */
   paint?: string;
 };
@@ -297,7 +299,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'overtoom-rows', place: 'Overtoom, row 135-149 (Reclamemakers)', pand: P('012237106'), why: 'panorama 2025-07: full colour prints', row: { template: 'copyShop', word: 'RECLAMEMAKERS', at: [4.8726503, 52.3619165] }, refine: 'copyShop' },
   { note: 'overtoom-rows', place: 'Overtoom, row 148-176 (Huisartsen)', pand: P('012073850'), why: 'panorama 2025-07', row: { template: 'practice', word: 'HUISARTSEN', at: [4.8724929, 52.3621855] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 148-176 (Huisartsen)', pand: P('012116218'), why: 'panorama 2025-07', row: { template: 'practice', word: 'HUISARTSEN', at: [4.8725685, 52.3622061] } },
-  { note: 'overtoom-rows', place: 'Overtoom, row 207-217 (Fantasieland)', pand: P('012237246'), why: 'panorama 2025-07', row: { template: 'daycare', word: 'FANTASIELAND', at: [4.8696713, 52.3611462] } },
+  { note: 'overtoom-rows', place: 'Overtoom, row 207-217 (Fantasieland)', pand: P('012237246'), why: 'panorama 2025-07', row: { template: 'daycare', word: 'FANTASIELAND', at: [4.8696713, 52.3611462] }, board: '#f6f5f1/crayons' },
+  { note: 'david-20261226', place: 'Overtoom 431 (MIDI Amsterdam)', pand: P('012161494'), why: 'panorama 2025-06: MIDI AMSTERDAM in dark brown on a wide white board; synthesizers, modular and studio gear, no guitars', row: { template: 'recordShop', word: 'MIDI AMSTERDAM', at: [4.860519, 52.358903] }, board: '#f3f2ee/#33221c' },
   { note: 'overtoom-rows', place: 'Overtoom, row 337-355 (La Souris)', pand: P('012159099'), why: 'panorama 2025-06: scooters, no minimarket', row: { template: 'bike', word: 'LA SOURIS', at: [4.8641384, 52.3598273] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 401-411 (Bariq)', pand: P('012161465'), why: 'panorama 2025-06: still Bariq on the glass', row: { template: 'coffeeBar', word: 'BARIQ', at: [4.8613328, 52.3591361] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 429-439 (Bycs)', pand: P('012156731'), why: 'panorama 2025-06', row: { template: 'office', word: 'BYCS', at: [4.8603260, 52.3588692] }, refine: 'office' },
@@ -414,7 +417,7 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'turkishBakery', word: 'BAKKERIJ BOS EN LOMMERPLEIN', s: [4.84529, 52.378268, 4.84526, 52.378325] },
       { template: 'kruidvat', word: '', s: [4.845253, 52.378338, 4.845223, 52.378395] },
       { template: 'kruidvat', word: '', s: [4.845217, 52.378408, 4.845187, 52.378465] },
-      { template: 'boutique', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
+      { template: 'stationery', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
       { template: 'febo', word: '', s: [4.845696, 52.378087, 4.84577, 52.378102] },
       { template: 'febo', word: '', s: [4.845772, 52.378122, 4.845751, 52.378163] },
       { template: 'boutique', word: 'MANZARAM', s: [4.84525, 52.377998, 4.845303, 52.378009] },
