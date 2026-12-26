@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { KitFeet } from './bridgeKit';
 import { JOIN_MAX_M, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutSpikes } from './bridgeFeet';
 import { LINE_TOL_M, onSurveyEdge } from './deckLine';
-import { axisAt, besideDecks } from './decks';
+import { axisAt, besideDecks, landedWidths, railInRoad } from './decks';
 import type { DeckSurface } from './surface';
 import { cutLandUnderBridges } from './underBridgeWater';
 import type { Vec2 } from './surface';
@@ -118,4 +118,13 @@ test('of two decks side by side neither has a railing between them', () => {
   // The next piece of the same road goes on from its end, not beside it: the railing runs on over the joint.
   const next = deck('next', 0); (next.profile as { x: Float64Array }).x = Float64Array.from(s, v => v + 20); (next.profile as { bbox: number[] }).bbox = [20, -4, 40, 4];
   for (const x of [18, 19.5, 20]) assert.ok(!besideDecks(deck('a', 0), [next])(x, 4) && !besideDecks(deck('a', 0), [next])(x, -4));
+});
+
+test('on the way to a declared end no railing stands in the road and no slab shows past it', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i), flat = (v: number) => new Float64Array(n).fill(v);
+  const deck = (landing?: [number, number]) => ({ profile: { x: s, y: flat(0), s, halfWidth: flat(4), deck: [0, 40], ...(landing ? { landing } : {}) }, z: flat(0) }) as unknown as DeckSurface;
+  const wide = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 6), narrow = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 4.2);
+  assert.ok(wide(5, 4) && !wide(30, 4), 'in the landed stretch alone'); assert.ok(!narrow(5, 4), 'beside the road it stays'); assert.ok(!railInRoad(deck(), () => true)(5, 4));
+  const w = { left: flat(4), right: flat(4) }, got = landedWidths(deck([10, 0]), w, (_x, y) => y < 2.1);
+  assert.equal(got.left[5], 2); assert.equal(got.right[5], 4); assert.equal(got.left[30], 4); assert.equal(landedWidths(deck(), w, () => false), w);
 });

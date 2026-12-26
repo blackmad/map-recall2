@@ -32,7 +32,7 @@ import { insideRings, liftLandInRings, wetGroundShores } from './wetGroundEdges.
 import { WET_CLEAR_M } from './wetGround.js';
 import { drapeTriangles, emptyMesh, floatBoundGrid, gridHeight, merge, offHeap, onHeap, reliefGrid, type MeshArrays } from './drape.js';
 import { buildStreets, isBridgeWay, prepareWays, resolvePriorSidewalks, LIFT, ROAD_MARK_LIFT, type LocalWay } from './streets.js';
-import { bandCorridor, besideDecks, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, bankUnderDeck, DECK_ACROSS_MAX_M, quayUnderDeck, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
+import { bandCorridor, besideDecks, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, landedWidths, railInRoad, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, bankUnderDeck, DECK_ACROSS_MAX_M, quayUnderDeck, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
 import { crossingWays, type CrossingTest } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
 import { cutPastMask } from './maskOverhang.js';
@@ -1427,8 +1427,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // Over dry land only: beside a bridge over water the deck next to it is a bridge of its own, with its own railing (BRU2275).
   const dryDecks = [...input.decks, ...(input.decksAround ?? [])].filter(d => d.profile.family === DRY_WAY_DECK && !d.profile.overFlat);
   const bodyOf = (deck: DeckSurface, reach: [number, number], info: DeckBuildInfo[]) => {
-    const p = deck.profile, mid = p.x.length >> 1, beside = p.family === DRY_WAY_DECK ? besideDecks(deck, dryDecks) : null, noRail: CrossingTest = beside ? (x, y, d, dry) => beside(x, y) || crossing(x, y, d, dry) : crossing;
-    return measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, p.x[mid], p.y[mid], CANAL_WATER_Z), surface.height, info, lod === 0, reach, clip ? onSurvey(deck, deckWidths(deck, overWater)) : undefined, noRail, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) });
+    const p = deck.profile, mid = p.x.length >> 1, beside = p.family === DRY_WAY_DECK ? besideDecks(deck, dryDecks) : null, inRoad = p.landing && roadIndex ? railInRoad(deck, (x, y) => roadIndex.findAll(x, y).some(k => { const c = roadIndex.drawClass(k); return c === 'carriage' || c === 'cycle' || c === 'parking'; })) : null, noRail: CrossingTest = beside || inRoad ? (x, y, d, dry) => !!beside?.(x, y) || !!inRoad?.(x, y) || crossing(x, y, d, dry) : crossing;
+    const widths = clip ? onSurvey(deck, deckWidths(deck, overWater)) : undefined;
+    return measuredDeckBody(deck, surface.ground, openWater, waterZAt(input.waterAround, p.x[mid], p.y[mid], CANAL_WATER_Z), surface.height, info, lod === 0, reach, widths && p.landing && roadIndex ? landedWidths(deck, widths, (x, y) => roadIndex.findAll(x, y).length > 0) : widths, noRail, plein, { ...(trialOn(input.trials, 'beltArches') ? { beltArches: true } : {}), ...(trialOn(input.trials, 'classicSpan') ? { classicSpan: true } : {}) });
   };
   for (const placed of input.bridgeFeet !== false && lod === 0 ? input.decksAround ?? [] : []) {
     if (placed.profile.overFlat || placed.profile.family === DRY_WAY_DECK || bespokeBridge(placed.profile.id)) continue;

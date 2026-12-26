@@ -28,13 +28,16 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- On the way to a declared end a bridge's slab is no wider than the road or pavement there, and no railing stands in the road (`landedWidths`, `railInRoad` in
+  decks.ts). The declared ends had added both: bare slab 163 to 723 m2 at 311 bridges, railing in the road 270 m more at 34 (52.388676, 4.920517;
+  52.337889, 4.891827). Now 270 m2, and 31 m more. Not counted yet.
 - A pavement that is level with a bridge at its end line belongs to it and is carried on, down to 3.5 m (`levelFoot` in groundStore.ts); before, only where the
   ground lay less than 2 m under the deck. It dropped 2.5 m into the canal's hole beside the bridge (52.405859, 4.922171). 6 of 307 bridges change. Not counted yet.
 - Crossings, their red and bay lines on a street under a viaduct lie on that street. They took the deck's height wherever a deck polygon lay over
   them: 43 m2 of red and 44 m2 of white on the motorway (`onBelow` in groundCell.ts; 52.39214, 4.8357). Older than this branch; the slot between
   the two halves of the viaduct had hidden a part. Not counted yet.
 - A raised strip on a bridge gets a kerb against its road where the survey has none (`bareKerbRuns`, deck level only): the strip between the two
-  halves of the Gooiseweg stood 10 cm over the road without a face (52.318672, 4.961664), before this branch too. Not counted yet.
+  halves of the Gooiseweg stood 10 cm over the road without a face (52.318672, 4.961664), before this branch too. Counted: hanging -11.5 m.
 - Two decks that share a side line each carry the street 30 cm past it. They stopped just short of it, and the ground below came through: a slot
   some 20 cm wide along the viaduct, up to 3.5 m deep (Gooiseweg, 52.318672, 4.961664; 7_-5, 52.332372, 5.014776). It was there before the side
   lines too. Measured each 2 m along all 195 lines: dips over 10 cm 1,686 to 20, over 50 cm 975 to 3. Counted: shards -3.7 m2, cut +5 m2, gaps +1.7 m, -5_2 mismatch 10 over its limit.

@@ -166,6 +166,37 @@ export function deckWidths(deck: DeckSurface, overWater: WaterTest, onBand?: Ban
   return capWidths(deck, { left: out[0], right: out[1] });
 }
 
+/** Is station `s` on the way from the measured deck to a declared end (DeckProfile.landing)? */
+const onLanding = (p: DeckSurface['profile'], s: number): boolean => !!p.landing && ((p.landing[0] > 0 && s <= p.landing[0] + 0.6) || (p.landing[1] > 0 && s >= p.s[p.s.length - 1] - p.landing[1] - 0.6));
+/** How far off a railing road lies on both its sides, metres, where it stands in the road. */
+export const RAIL_IN_ROAD_M = 0.6;
+/**
+ * On the way to a declared end a railing stands beside the road and not in it: another road joins there, or the bridge's own widens
+ * (52.350989, 4.767157: 13 m of it over the asphalt). `road`: is there a road, cycle path or parking bay here?
+ */
+export function railInRoad(deck: DeckSurface, road: (x: number, y: number) => boolean): (x: number, y: number) => boolean {
+  const R = RAIL_IN_ROAD_M;
+  return deck.profile.landing ? (x, y) => onLanding(deck.profile, nearestStation(deck.profile, x, y)) && road(x, y) && road(x + R, y) && road(x - R, y) && road(x, y + R) && road(x, y - R) : () => false;
+}
+const nearestStation = (p: DeckSurface['profile'], x: number, y: number): number => { let k = 0, best = Infinity; for (let i = 0; i < p.x.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < best) { best = d; k = i; } } return p.s[k]; };
+/** A gap in what covers the slab at most this wide, metres, is a seam. */
+const COVER_GAP_M = 0.5;
+/**
+ * Widths on the way to a declared end held to what the survey has there: past it the bare slab showed over the ground, 550 m2 at 106
+ * bridges (52.388676, 4.920517). `covered`: is there a surveyed road or pavement here? The same arrays without a declared end.
+ */
+export function landedWidths(deck: DeckSurface, w: { left: Float64Array; right: Float64Array }, covered: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
+  const p = deck.profile;
+  if (!p.landing) return w;
+  const one = (from: Float64Array, side: 1 | -1) => Float64Array.from(from, (v, i) => {
+    if (!onLanding(p, p.s[i])) return v;
+    const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1; let last = 0;
+    for (let t = 0; t <= v + 1e-6 && t - last <= COVER_GAP_M; t += 0.25) if (covered(p.x[i] - dy / l * side * t, p.y[i] + dx / l * side * t)) last = t;
+    return Math.min(v, Math.max(last, COVER_GAP_M));
+  });
+  return { left: one(w.left, 1), right: one(w.right, -1) };
+}
+
 /**
  * Widths held under the survey's caps (DeckProfile.caps, bridgeGaps.ts surveyDeckCaps): the deck body and top stop where
  * the survey's deck polygons end over open water (the Rijckerbrug BRU0167's 6 m slab beside its railing). Unchanged
