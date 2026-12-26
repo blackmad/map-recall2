@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## 2026-12-25: No more walls under the motorways where two pieces of a deck meet
+
+- **Repairs PR 689.** Its long decks are kept in pieces of about 95 to 120 m. Exactly on the line between two pieces, neither had the
+  point: the level fell to the ground there, and a corner of the deck top on that line was drawn 10 m down. A thin wall hung across the
+  underside of the road at the joint (Basisweg, 52.391846, 4.818400; the A10 at the Diemerzeedijk).
+- A piece's held end now has its own line, and a little beside it where two pieces meet at a bend (`surface.ts` `onHeldEnd`).
+- `check:deck-joints`, in the gate, reads the level across every joint: 172 of 172 dropped before, none may now.
+- **Only where one piece carries on from another** (`joinedEnds`). An end that meets nothing gives its line to the ground: street polygons have corners on it, and with them on the
+  deck the IJdoornlaan (52.4002,4.93808) lost 19 m2 of road and a bridge end on the Johan van Hasseltweg grew by 30 cm. Two ways that part at one point are no joint either.
+- City's cliffs (`check:deck-cliffs`): 268 to 257.
+- **The wedge in a sharp bend.** Two pieces that meet at an angle leave an open wedge on the outside of the bend. At the Vertrekpassage (52.308137, 4.7634; 21 degrees) that was a
+  hole of 10 m2 in the pavement. Each piece now draws its half of the wedge and holds its level there (`joinTurns`). -10_-7: `shard` 38 before, 35 now.
+- **Sky through the slab.** From below there was a slot 1 m wide right across the road at every joint: the kit asks for stations strictly inside an opening, so each slab lost its
+  underside over its last 0.5 m. The old guessed pier hid the one over the Basisweg (52.3917, 4.8184, looking north) until the real pillars came. The opening now runs a centimetre
+  past both ends (`SLAB_PAST_M`), the underside draws its half of the wedge too (`joinWedge`), and `check:deck-joints` looks up at every joint: 172 with sky before, none now.
+
 ## Climbing plants are one mass of leaves again (2026-12-26)
 
 - **Seen** on the live site at Oude Waal 21 (52.37288,4.90420 heading 250): level rows of little trees on shelves with bare wall between them.

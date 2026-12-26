@@ -86,6 +86,7 @@
     "build:walk-bridges": "node --max-old-space-size=12000 --import tsx scripts/routing/build-walk-bridges.ts",
     "check:red-paths": "node --import tsx scripts/routing/check-red-paths.ts",
     "build:road-tips": "node --import tsx scripts/own-ground/build-road-tips.ts",
+    "check:viaduct-pillars": "node --import tsx scripts/own-ground/check-viaduct-pillars.ts",
     "check:kerb-contact": "node --import tsx scripts/own-ground/check-kerb-contact.ts",
     "check:quay-coping": "node --import tsx scripts/own-ground/check-quay-coping.ts",
     "build:paths-through": "node --import tsx scripts/own-ground/build-paths-through.ts",
@@ -743,6 +744,7 @@
     "audit:window-grid": "node --import tsx scripts/landmarks/window-grid-audit.ts",
     "check:window-stickers": "node --import tsx scripts/landmarks/check-window-stickers.ts",
     "check:deck-cliffs": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-deck-cliffs.ts",
+    "check:deck-joints": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-deck-joints.ts",
     "check:stack-ends": "node --max-old-space-size=9000 --import tsx scripts/own-ground/check-stack-ends.ts",
     "stage:stack-decks": "node --import tsx scripts/own-ground/stage-stack-decks.ts",
     "stage:stack-floors": "node --import tsx scripts/own-ground/stage-stack-floors.ts",
@@ -751,8 +753,7 @@
     "city-life:place": "tsx scripts/city-life/place.ts",
     "check:city-life-places": "tsx scripts/city-life/place.ts --check",
     "city-life:credits": "tsx scripts/city-life/credits.ts",
-    "check:flat-doors": "node --import tsx scripts/landmarks/flat-doors-report.ts",
-    "check:viaduct-pillars": "node --import tsx scripts/own-ground/check-viaduct-pillars.ts"
+    "check:flat-doors": "node --import tsx scripts/landmarks/flat-doors-report.ts"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
