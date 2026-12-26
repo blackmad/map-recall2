@@ -2,8 +2,8 @@
 //
 // The survey gives a ramp to a car park's roof or a viaduct the bridge's level. With no bridge modelled there the polygon was left out and bare land
 // showed (52.390617, 4.915599). Most such polygons do stand clear of the ground, and the measured ground runs on level under those. Where it climbs
-// evenly along the way on the polygon, the road lies on it, and so does what the way runs on to at the top: twelve polygons in the city, 4,122 m2 that showed
-// bare land.
+// evenly along the way on the polygon, the road lies on it, and so does what the way runs on to at the top, with what lies
+// against that at the same height: 25 polygons in the city, 4,626 m2 that showed bare land.
 import type { Vec2 } from './surface.js';
 
 interface RaisedIndex { records: readonly { h: number }[]; own: number; ringsOf(k: number): readonly (readonly Vec2[])[]; findAll(x: number, y: number): readonly number[] }
@@ -13,6 +13,8 @@ interface Way { points: readonly Vec2[]; tags: Readonly<Record<string, string>> 
 const CLIMB_MIN_M = 1, STEP_MAX_M = 0.35, SLOPE_MAX = 0.2, LENGTH_MIN_M = 6;
 /** How far under the ramp's top the ground may lie past it, metres. */
 const TOP_FALL_M = 0.5;
+/** Two polygons this near each other touch, metres; at most about so many points of one are asked for its height. */
+const TOUCH_M = 0.2, SAMPLES = 400;
 
 const isYes = (v: string | undefined) => !!v && v !== 'no';
 
@@ -62,7 +64,28 @@ export function climbingRaised(index: RaisedIndex, ways: readonly Way[], ground:
     }
   }
   // Not from a ramp that a bridge carries.
-  for (const { k, next } of tops) if (!never.has(k)) for (const j of next) out.add(j);
+  const flat: number[] = [];
+  for (const { k, next } of tops) if (!never.has(k)) for (const j of next) if (!never.has(j) && !out.has(j)) { out.add(j); flat.push(j); }
   for (const k of never) out.delete(k);
+  // And what lies against it at the same height, though no way runs there: the car park's parking rows.
+  const heights = (k: number): number[] => {
+    const { b } = boxes.find(q => q.k === k)!, z: number[] = [], step = Math.max(0.5, Math.sqrt((b[2] - b[0]) * (b[3] - b[1]) / SAMPLES));
+    for (let x = b[0] + step / 2; x < b[2]; x += step) for (let y = b[1] + step / 2; y < b[3]; y += step) if (index.findAll(x, y).includes(k)) { if (carried(x, y)) return []; z.push(ground(x, y)); }
+    return z.sort((p, q) => p - q);
+  };
+  for (let n = 0; n < flat.length; n++) {
+    const from = boxes.find(q => q.k === flat[n])!, own = heights(flat[n]), level = own[own.length >> 1];
+    for (const { k, b } of boxes) {
+      if (out.has(k) || never.has(k) || b[0] > from.b[2] + TOUCH_M || b[2] < from.b[0] - TOUCH_M || b[1] > from.b[3] + TOUCH_M || b[3] < from.b[1] - TOUCH_M) continue;
+      const ring = index.ringsOf(k)[0], touches = ring.some((p, i) => {
+        const q = ring[(i + 1) % ring.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = (q[1] - p[1]) / l * TOUCH_M, ny = -(q[0] - p[0]) / l * TOUCH_M;
+        for (let t = 0.25; t < l; t += 0.5) { const x = p[0] + (q[0] - p[0]) * t / l, y = p[1] + (q[1] - p[1]) * t / l; if (index.findAll(x + nx, y + ny).includes(flat[n]) || index.findAll(x - nx, y - ny).includes(flat[n])) return true; }
+        return false;
+      });
+      if (!touches) continue;
+      const z = heights(k);
+      if (z.length && z[Math.floor(z.length * 0.05)] > level - TOP_FALL_M && z[Math.floor(z.length * 0.95)] < level + TOP_FALL_M) { out.add(k); flat.push(k); }
+    }
+  }
   return out;
 }

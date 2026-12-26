@@ -28,6 +28,13 @@ test('what the way runs on to at the top lies on that ground too, unless the gro
   assert.equal(climbingRaised(index, [on], x => Math.min(3, slope(x)), x => x > 10 && x < 20).size, 0, 'a deck carries the ramp: nothing follows from it');
 });
 
+test('a parking row against the car park at the top goes with it, one on lower ground or apart from it does not', () => {
+  const box = (x: number, y: number): Vec2[] => [[x, y], [x + 8, y], [x + 8, y + 5], [x, y + 5]];
+  const index = new RoadIndex([cellOf([{ c: 'driveway', h: 1, ring }, { c: 'square', h: 1, ring: [[30, -9], [60, -9], [60, 9], [30, 9]] }, { c: 'parking', h: 1, ring: box(40, 9) }, { c: 'parking', h: 1, ring: box(48, 9) }, { c: 'parking', h: 1, ring: box(40, -14) }, { c: 'parking', h: 1, ring: box(40, 20) }])]) as never;
+  const got = climbingRaised(index, [{ points: [[-5, 0], [55, 0]] as Vec2[], tags: {} }], (x, y) => (y < -9 ? 0 : Math.min(3, slope(x))), clear);
+  assert.deepEqual([...got].sort(), [0, 1, 2, 3]);
+});
+
 test('it is drawn on the ground, but not over a street below', () => {
   const build = (cell: RoadCell, climbs?: Set<number>) => {
     const m = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: slope, deckHeight: () => 9, deckWeight: () => 0, overWater: () => false, bridgeGaps: true, bridgeCarry: true, ...(climbs ? { climbs } : {}) } as never).layers.paving; // a driveway lies at the pavement's height
