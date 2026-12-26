@@ -45,7 +45,7 @@
   road below, some 4 m too low. Three decks, four embankments, six declared ends, three street levels; one old deck at street level goes. No spot list showed these: a list holds
   the ten largest spots per square. Six more ways on that list (`LEFT_OUT`) have another cause and stay out. Not counted yet.
   Behind the Stationsplein bridge the junction's corner sank 1 to 3 m into the cutting: a strip along the Stationsweg, laid by hand (`embankments.json`, id `hand…`), holds it at 1.2 to 1.75 m.
-  `stage-embankments.ts --write` replaces that whole file: keep the line.
+  `stage-embankments.ts --write` keeps such lines.
 - The road past a bridge's end is up right from the surveyed deck's edge (`endCarry`): the height was decided per station, half a metre apart, so where the edge fell between two
   the road's corners on it dropped to the street and land stood up through the road (52.390579, 4.916088). A strip up to 1.25 m wide before the deck goes with the road too: it was
   taken for a path below (52.409314, 4.915388). Of 510 declared ends 40 had it over 153 m of edge; 31 are left over 57 m, some of them paths and verges.

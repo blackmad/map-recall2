@@ -1,12 +1,13 @@
 // Plans src/canalRecall/ownGround/embankments.json: where the survey slopes down before a bridge over dry land and the embankment does not.
 //   node --import tsx scripts/own-ground/stage-embankments.ts --at=<lng,lat>;<lng,lat>;... [--write]
+//   --write replaces the planned strips; those laid by hand (id `hand…`) stay as they are.
 //   … --stack [--jobs=10]: behind every end of the measured decks (stackDecks.ts), into stackDeckRamps.json; what embankments.json has stays there.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import type { RoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
-import { BANK_MAX_M, type Embankment } from '../../src/canalRecall/ownGround/embankment.ts';
+import { BANK_MAX_M, withHandStrips, type Embankment } from '../../src/canalRecall/ownGround/embankment.ts';
 import { fork } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { STACK_DECKS } from '../../src/canalRecall/ownGround/stackDecks.ts';
@@ -119,7 +120,8 @@ async function main(): Promise<void> {
   }
   for (const s of say) console.log(s);
   const list = [...out.values()].sort((a, b) => a.id < b.id ? -1 : 1);
-  if (process.argv.includes('--write')) writeFileSync('src/canalRecall/ownGround/embankments.json', `[\n${list.map(s => JSON.stringify(s)).join(',\n')}\n]\n`);
+  const FILE = 'src/canalRecall/ownGround/embankments.json';
+  if (process.argv.includes('--write')) writeFileSync(FILE, `[\n${withHandStrips(list, JSON.parse(readFileSync(FILE, 'utf8')) as Embankment[]).map(s => JSON.stringify(s)).join(',\n')}\n]\n`);
   console.log(`${list.length} strips`);
   if (process.send) process.send(list, () => process.exit(0));
 }

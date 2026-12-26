@@ -11,6 +11,10 @@ import type { Vec2 } from './surface.js';
 /** `pts` from the bridge's end back to where the survey is level; `nap` the level at each; `l`, `r` the level width each side (m); `bl`, `br` how far the bank may run out beyond it (BANK_MAX_M when absent; less beside a path below); `f` where the raised ground starts, `e` where the surveyed deck over it ends: metres behind the first point, and the slant (more per metre to the left). */
 export interface Embankment { id: string; pts: [number, number][]; nap: number[]; l: number; r: number; bl?: number; br?: number; f?: [number, number]; e?: [number, number] }
 export const EMBANKMENTS = STRIPS as unknown as readonly Embankment[];
+/** A strip laid by hand, where the road turns a corner right behind its bridge: the planner only looks straight back. */
+export const HAND_ID = 'hand';
+/** What stage-embankments.ts writes: the strips it planned, and those by hand as they were in the file. */
+export const withHandStrips = (planned: readonly Embankment[], before: readonly Embankment[]): Embankment[] => [...planned.filter(s => !s.id.startsWith(HAND_ID)), ...before.filter(s => s.id.startsWith(HAND_ID))].sort((a, b) => (a.id < b.id ? -1 : 1));
 /** Beside the strip the bank falls off at this many metres out per metre down. */
 export const BANK_RUN = 1.5;
 /** The strip's bank reaches no further than this, metres. */
