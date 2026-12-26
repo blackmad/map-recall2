@@ -13,9 +13,10 @@
   a front that is flat and in view. Glass is left out of those pictures, so a shop window counts as a hole. No good front, or houses not loaded yet: the customer walks up from the pavement.
 - **The hall** (`engine/throughDoor.ts`): the house is solid, so hall, leaf and whoever is still inside keep their place on screen but take the opening's depth, and nothing shows outside it. Clearing the depth inside
   the opening first did not work: drawn before the wall it is painted over, drawn after it the wall is already nearer.
-- **Monsters** (`deliveryScene/monster.ts`): the first customers were people of bars and boxes. David, 26 Dec: "This is not a good model. Could we use maybe the weird Amsterdam monsters?" Those belong to the Amsterdam
-  Monster Factory (their site: © 2024, Dan BV, a merchandise shop, no licence), so these are our own: gracht, tulp, gevel, nacht, and the baker suiker at the stall. A monster is a handful of soft lumps blended into one
-  skin (surface nets), then hung with locks of fur. About 25,000 to 34,000 triangles, one at a time, sculpted in about 0.1 s when a delivery is dealt, no files to download. A new one is one entry in `MONSTERS`.
+- **Mascots** (`deliveryScene/mascot.ts`): the first customers were people of bars and boxes. David, 26 Dec: "This is not a good model. Could we use maybe the weird Amsterdam monsters?" Those belong to the Amsterdam
+  Monster Factory (their site: © 2024, Dan BV, a merchandise shop, no licence), so furry monsters of our own came first (PR 885), and then, on "think more like 'japanese city mascot' maybe?", these: gracht, tulp, gevel,
+  tram, and the oliebol at the stall. A mascot is a handful of soft lumps blended into one skin (surface nets), with a face of patches laid on it: egg-shaped, tiny arms, dot eyes, rosy cheeks, no detail that does not
+  read at 5 m. 12,000 to 21,000 triangles, one at a time, sculpted in about 0.1 s, no files to download. A new one is one entry in `MASCOTS`.
 - **Stopping:** the bike eases off over the last 20 m and stands 4 to 5 m before the door's place on the road at any speed (before, it stopped anywhere from 4 to 12 m away). Fact cards wait while the customer talks.
 - **Feet on the paving:** the height data knows the street but not its kerbs, and the ride's own road width is far wider than the drawn carriageway, so feet sank 9 cm into a pavement. The place where they meet is now
   looked at from above once, with the same kind of picture (`pavingUnder`).
