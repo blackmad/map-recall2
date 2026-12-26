@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Gaps and flicker measured from the bike (2026-12-25)
+
+- **Why:** David wants the gap, cut-in and flicker complaints to end for good. The checks we had look from above or at three tiles, and passed while riders saw faults.
+- `npm run eye:views` / `eye:measure` (`scripts/rider-eye/`, `src/canalRecall/riderEye/`): 1,000 street views with a fixed seed. Each view's ground is built in Node by the checkout
+  named with `--root`, drawn at rider's height, and marked where it differs from the city survey (`wrong`), shows sky (`hole`), lies crumpled (`steep`) or lacks a bridge's deck (`deckless`).
+- **Proof:** David's old notes replayed on the build each was written on. 41 of 47 ground, viaduct and bridge notes caught (84 % cross-checked); 9 of 59 places with a note about
+  something else marked, and 4 of 52 places kept out of the tuning. Limits are `FAULTY_PX` in `measures.ts`.
+- **Main at 34701f8a8 (group 12):** 175 of 1,000 views faulty (17.5 %, 15.3 to 20.0): wrong 9.8 %, steep 5.4 %, hole 3.5 %, deckless 2.2 %. Before group 12 (f4bb8272c): 181, with deckless 3.9 %.
+  `steep` can mark an upright block under a new deck (Basisweg 52.391613,4.828), and `hole` a thin strip far off at the water's edge (Zuiderzeeweg 52.365949,4.95848).
+- `npm run eye:overlap`: both building-overlap audits on all 295 tiles, on walls as the game draws them (15 min with 3 jobs). 5,475 m2 of wall and roof on 12,321 of 342,715 buildings
+  share a plane, face the same way and look different; `test:coplanar-surfaces` reads 0 because it takes undecorated walls on three tiles.
+- `npm run eye:fight`: flicker in the real game, by moving the near plane a hair while the rider stands still. Slow on software drawing (2 to 8 min a view). It marks 28 of 34 flicker notes,
+  but also 10 of 25 other places, so it is **not** a trusted pass or fail; the six strongest of those ten were looked at and are real flicker nobody had reported.
+  On f4bb8272c it marks 7 of 33 random views (21 %, 11 to 38), three of them with a large patch: Overschiestraat, Niersstraat and Kantershof.
+
 ## Hand-made buildings stand on their ground as soon as its height is known (2026-12-25)
 
 - **Found on a test picture:** the fire station of Driemond (52.307042,5.019929) hung 2.6 m over its street. The height under it was known 5 seconds after the page opened,

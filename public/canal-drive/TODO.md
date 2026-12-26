@@ -746,6 +746,13 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - He did not pick pedal boats, barges, a cruise ship, planes, climbing frames, post boxes, book cases or clocks.
 - 22 mapped cranes were left out because no photo confirmed them.
 
+## Gaps and flicker from the bike: what is left (P1, 2026-12-25) — HISTORY "Gaps and flicker measured from the bike"
+
+- Gaps between buildings (3 of 14 notes caught) and sunken or floating buildings (1 of 7) have no detector to trust: the sampler draws neighbours as plain blocks.
+- The flicker test needs places known to be calm before it can be a pass or fail: its false alarms are counted at places where flicker was never looked for.
+- Count the 1,000 views again after each ground landing (`eye:views`, `eye:measure`); the closing bar is 1 in 100.
+- `test:coplanar-surfaces` should read decorated walls, as `eye:overlap` does.
+
 ## Checks that only let faults fall: what is left (P1, 2026-12-22) — HISTORY "Random rides, round 4"
 
 - `check:brand-looks`: 38 chains (105 shops) still have no colour we can state. Read their boards on open panoramas into `EYE_READ_BOARDS`.
