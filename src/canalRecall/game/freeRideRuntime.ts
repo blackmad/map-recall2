@@ -38,6 +38,7 @@ import type { LandmarkHost } from './host';
 import type { Hud, Track } from './collaborators';
 import { StreetOriginCue } from './freeRideTrivia';
 import { routeKnowledgeFor } from './routeKnowledge';
+import { rideHudOn } from './rideHud';
 import { DEFAULT_NOTICE_CONFIG, type NoticeHold } from './landmarkNotice';
 import type { NoticeSource } from './driveByTrigger';
 import type { LandmarkNotice, WorldPoint } from './worldTypes';
@@ -115,7 +116,7 @@ export interface FreeRideHost extends LandmarkHost {
   _toWorld?(lat: number, lon: number): WorldPoint | null;
 
   _showLandmarkNotice(notice: LandmarkNotice, hold: NoticeHold, source?: NoticeSource): void;
-  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean): void;
+  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean, originTold?: boolean): void;
   _ensureLandmarkImage(landmark: LandmarkNotice | null): void;
   _inspectBuildingAt(clientX: number, clientY: number): void;
   _hudRects(): HudLayout;
@@ -709,7 +710,7 @@ export class GameFreeRideRuntime {
     return true;
   }
 
-  /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
+  /** What is known of the street on the sign besides its name's origin, which stands under the sign, when no place in view has the card (freeRideTrivia.ts). */
   _freeRideStreetOrigin(): void {
     const cue = (this._freeRideOriginCue ||= new StreetOriginCue());
     const name = cue.due(this._lastPlaqueName || '', this.raceTime);
@@ -717,9 +718,9 @@ export class GameFreeRideRuntime {
     const before = this._landmarkNotice;
     cue.tell(name);
     const type = isBoat(this.travelMode) ? 'water' : 'street';
-    if (!routeKnowledgeFor(this.streetKnowledge, name, type, value => this._normaliseCanalName(value))?.nameOrigin) return;
+    if (!(routeKnowledgeFor(this.streetKnowledge, name, type, value => this._normaliseCanalName(value)))) return;
     // The caller has checked that an open card has had its time (`mayReplaceNotice`).
-    this._showStreetKnowledge(name, type, true);
+    this._showStreetKnowledge(name, type, true, rideHudOn());
     if (this._landmarkNotice !== before) this._lastDriveByAt = this.raceTime;
   }
 

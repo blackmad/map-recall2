@@ -68,3 +68,10 @@ test('a long name goes on two lines, broken where the longer line is shortest', 
   assert.deepEqual(signLines('Van Baerlestraat'), ['Van Baerlestraat']);
   assert.deepEqual(signLines('Commandeursdwarsstraat'), ['Commandeursdwarsstraat']);
 });
+
+test('the story stands first under the sign, and never under a withheld name or the turn to find', () => {
+  const story = 'After the lock (spui) that stood here.';
+  assert.deepEqual(rideHudModel({ ...input, story, rule: 'Walk' }).notes.map(note => note.id), ['story', 'rule']);
+  assert.deepEqual(rideHudModel({ ...input, story, hidden: true }).notes, []);
+  assert.deepEqual(rideHudModel({ ...input, story, lead: 'Your next turn' }).notes, []);
+});

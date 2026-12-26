@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Why a street is called that, and cards for what you can see (2026-12-26)
+
+- **Why:** David, 2026-12-26: "Why it's called that. One line under the street sign when you turn into a street" and "Show the fact when the building is in view, not just nearby". The origins of 4,908 of the 5,454 named
+  ridable streets (93 % of their length) were in the game already, but showed only after a right answer, or in Free Ride when no building had the card.
+- **The line** (`game/streetStory.ts`): a plain paper note under the sign on every ride. It comes after 1.5 s on the street, stays 12 s of riding and is said once per street per ride. It reads only what the sign
+  prints and is dropped when it names a withheld street. On a phone it never stands together with a bottom card: whichever comes second waits. The card after a right answer, and Free Ride's street card, no longer repeat it.
+- **Length:** `line`/`lineNl` in `street-name-origins.json` (one written sentence of at most 90 characters, PR 868), else the origin's first sentence; without them 1,057 of 4,904 origins are cut with an ellipsis.
+- **In view** (`game/landmarkSight.ts`): a landmark's card opens by itself when part of its wall is on the screen, within 70 m (35 m for a statue or a plaque) and nothing built stands between, for 0.4 s. The
+  nearest building wins; small things come when no building is in view. In transit, and until the city around has loaded, the old rule (near the path ahead) still picks. Facts marked `interest` 1 wait for a tap.
+- **Measured:** driving past 23 landmarks, 22 got their card. De Duif did not: houses hide it from the street the test rode. (A landmark the game is about to ask about still gets none, on purpose.) The check costs 3 to 14 ms every 0.2 s on a machine without a graphics card.
+- **Not covered:** a building seen from further than 70 m, such as the Buiksloterkerk (76 m from its nearest street). Trees do not count as hiding a building.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

@@ -145,13 +145,18 @@ test('free ride tells the street\'s name and the place ahead by itself, and lets
     Object.assign(g.player, { x: road.x, y: road.y, speed: 0 });
   }, [dx, dy]);
   const pass = (seconds: number) => page.evaluate(limit => {
-    const g = (window as any).canalRecallGame, seen: Array<string | null> = [];
+    const g = (window as any).canalRecallGame, seen: Array<string | null> = [], lines: string[] = [];
+    let together = false;
     for (let t = 0; t < limit; t += 0.1) {
       g.raceTime += 0.1; g._updateLandmarks(0.1);
+      // What every frame does after it, for the line under the sign.
+      const line = g._streetStoryLine = g._streetStory(g._lastPlaqueName, g._teachingGate());
+      if (line && lines.at(-1) !== line) lines.push(line);
+      together ||= !!line && !!g._landmarkNotice;
       const now = g._landmarkNotice ? `${g._landmarkNoticeSource}:${g._landmarkNotice.name}` : null;
       if (seen.at(-1) !== now) seen.push(now);
     }
-    return { seen, quiz: g.quizPromptName as string };
+    return { seen, lines, together, quiz: g.quizPromptName as string };
   }, seconds);
   // On the Prinsengracht, 50 m short of the Westerkerk.
   await page.evaluate(() => {
@@ -163,16 +168,33 @@ test('free ride tells the street\'s name and the place ahead by itself, and lets
     Object.assign(g.player, { x: road.x, y: road.y, speed: 0, angle, _headingTarget: angle });
   });
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._lastPlaqueName)).toBe('Prinsengracht');
-  const street = await pass(6);
-  expect(street.seen).toContain('street:Prinsengracht');
+  // Why it is called that stands under the sign, and leaves the card to the buildings (David, 2026-12-26).
+  const phone = test.info().project.name === 'iphone';
+  // The church is in view from here, and would have the card first.
+  await page.evaluate(() => { const g = (window as any).canalRecallGame; g.__seen = new Set(g._seenLandmarks); for (const l of g.landmarks) g._seenLandmarks.add(l.id); g._clearLandmarkNotice(); g._lastDriveByAt = null; });
+  const street = await pass(4);
+  expect(street.lines.join()).toContain('Princes of Orange');
+  const note = page.locator('.ride-notes [data-ride-note="story"]');
+  await expect(note).toContainText('Princes of Orange');
+  await page.screenshot({ path: `artifacts/street-story/free-ride-${test.info().project.name}.png` });
+  const later = await pass(phone ? 20 : 6);
+  if (phone) expect(street.together || later.together, 'one text at a time on a phone').toBe(false);
+  expect([...street.seen, ...later.seen], 'the article has the card').toContain('street:Prinsengracht');
   const card = page.locator('#notice-card');
-  await expect(card).toContainText('Princes of Orange');
+  await expect(card).toBeVisible();
+  await expect(card, 'the origin is told once').not.toContainText('Princes of Orange');
   await expect(card.locator('[data-notice-action]')).toHaveCount(0);
-  if (test.info().project.name === 'iphone') expect((await card.boundingBox())!.height, 'a strip, clear of the bike').toBeLessThan(110);
+  if (phone) expect((await card.boundingBox())!.height, 'a strip, clear of the bike').toBeLessThan(110);
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     Object.assign(g.player, { x: g.player.x + Math.cos(g.player.angle) * 60, y: g.player.y + Math.sin(g.player.angle) * 60 });
   });
+  await page.evaluate(() => { const g = (window as any).canalRecallGame; g._seenLandmarks = g.__seen; });
+  // The church has to be in view: the camera follows, and the city around it is there.
+  await expect.poll(() => page.evaluate(() => {
+    const g = (window as any).canalRecallGame, church = g.landmarks.find((l: { name: string }) => /^westerkerk$/i.test(l.name));
+    return g.vectorMap.pinSightBlocked('test', church.ownX, church.ownY, g.osmLoader);
+  }), { timeout: 60_000 }).not.toBeNull();
   const place = await pass(20);
   expect(place.seen).toContain('drive-by:Westerkerk');
   expect(place.quiz).toBe('');

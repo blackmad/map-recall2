@@ -2115,6 +2115,19 @@
     return difference;
   }
 
+  // src/canalRecall/game/rideHud.ts
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+
   // src/canalRecall/game/modes.ts
   function isCar(mode) {
     return mode === "car";
@@ -8490,7 +8503,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
         this.quizFeedback = "";
         if (typeof this._reclaimKeyboardFocus === "function") this._reclaimKeyboardFocus();
         else this.canvas.focus();
-        if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true);
+        if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true, rideHudOn());
         else if (learnedBridge) this._showStreetKnowledge(learnedBridge, "bridge", true);
         else if (learnedWater) this._showStreetKnowledge(learnedWater, "water", true);
       }, correct ? ANSWER_HOLD_CORRECT : ANSWER_HOLD_WRONG);

@@ -113,6 +113,9 @@ export interface StreetKnowledgeEntry {
   nameOrigin?: string;
   /** The register's own Dutch sentence for the same name (NL mode). */
   nameOriginNl?: string;
+  /** The origin as one written sentence, for the line under the street sign (streetStory.ts). */
+  nameLine?: string;
+  nameLineNl?: string;
   /** For a bridge: its number, type, material and year from the city's
    *  bridge register (`bridge-register.json`), as one sentence. */
   structureFact?: string;

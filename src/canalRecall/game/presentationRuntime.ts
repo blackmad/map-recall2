@@ -54,6 +54,10 @@ import { installPlaceJump } from './placeJump';
 import { readSightings, sightingCredit } from './landmarkQuestion';
 import { withheldNames } from '../ownMap/labelPolicy';
 import { cardWithheldNames, textSpoils } from './cardSpoilers';
+import type { LandmarkHost } from './host';
+import { StreetStoryCue, streetStoryLine } from './streetStory';
+import { routeKnowledgeFor } from './routeKnowledge';
+import { LEAVE_SECONDS } from './landmarkNotice';
 import { zoomBadgeShouldFlash, zoomBadgeText } from '../hudCopy';
 import { travelProfile } from './travelProfile';
 import { routePlaqueName } from './recallRules';
@@ -1250,6 +1254,7 @@ export class GamePresentationRuntime {
     }
     // What the plaque prints this frame (specs read it: riding-feedback-20261217.spec.ts).
     (this as unknown as { _lastPlaqueName?: string })._lastPlaqueName = routeAnswerHidden ? '' : visibleRouteName;
+    this._streetStoryLine = isTransit(this.travelMode) ? '' : this._streetStory(routeAnswerHidden ? '' : visibleRouteName, teaching);
     // One plaque: street, neighbourhood + trip, score. Speed and odometer live
     // here on every viewport; there is no separate trip pill any more.
     const { feedback, restrictionNote } = this._plaqueNotes();
@@ -1276,7 +1281,7 @@ export class GamePresentationRuntime {
     // A delivery shift has only the goal card, also with the older canvas readouts asked for.
     if (rideHudOn() || this._delivery) {
       this._syncRideHud({
-        routeName: signName, answerHidden: signHidden, signRevealed, neighborhood, tally: called ? '' : teachTally, lead: called ? tr('ride.call.tally') : '',
+        routeName: signName, answerHidden: signHidden, signRevealed, neighborhood, story: this._streetStoryLine, tally: called ? '' : teachTally, lead: called ? tr('ride.call.tally') : '',
         feedback: free ? '' : feedback, restrictionNote, finishAngle, destinationLabel, distanceToFinish,
       });
     } else this.hud.drawPlaque(ctx, {
@@ -1343,13 +1348,45 @@ export class GamePresentationRuntime {
     if (this.state === GameState.FINISHED) this._renderFinish();
   }
 
+  _streetStoryCue?: StreetStoryCue;
+  declare _streetStoryLine?: string;
+  declare _landmarkNotice: LandmarkHost['_landmarkNotice'];
+  declare _landmarkNoticeSource: LandmarkHost['_landmarkNoticeSource'];
+  declare _landmarkNoticeState: LandmarkHost['_landmarkNoticeState'];
+  declare _neighborhoodNoticeTimer: number;
+  declare streetKnowledge: LandmarkHost['streetKnowledge'];
+  _streetStoryKnown?: { from: unknown; name: string; line: string };
+
+  /** Why the street on the sign is called that, for the line under it, or '' (streetStory.ts). */
+  _streetStory(name: string, teaching: TeachingGateInput): string {
+    const compact = this.viewport.mode === 'compact';
+    // A phone shows one text at a time. A card nobody asked for makes way once it has had its time.
+    if (compact && this._landmarkNotice && this._landmarkNoticeSource !== 'click' && this._landmarkNoticeSource !== 'arrival'
+      && this._landmarkNoticeState.elapsed >= LEAVE_SECONDS && this._streetStoryCue?.waiting(name)) this._clearLandmarkNotice();
+    return (this._streetStoryCue ||= new StreetStoryCue()).update({
+      name, now: this.raceTime,
+      busy: teaching.quizOpen || teaching.promptVisible || teaching.utilityOpen
+        || compact && (!!this._landmarkNotice || this._neighborhoodNoticeTimer > 0),
+      lineOf: street => {
+        const from = this.streetKnowledge;
+        if (this._streetStoryKnown?.name !== street || this._streetStoryKnown.from !== from) {
+          const find = (type: 'street' | 'water' | 'bridge') => routeKnowledgeFor(from, street, type, value => this._normaliseCanalName(value));
+          this._streetStoryKnown = { from, name: street, line: streetStoryLine(find(isBoat(this.travelMode) ? 'water' : 'street') ?? find('bridge')) };
+        }
+        const line = this._streetStoryKnown.line;
+        // It may name the street that is asked next.
+        return textSpoils(line, cardWithheldNames(this)) ? '' : line;
+      },
+    });
+  }
+
   _rideCards?: RideCards | null;
   _rideHudKey?: string;
   _rideMeasureAt?: number;
 
   /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
   _syncRideHud(view: {
-    routeName: string; answerHidden: boolean; signRevealed: boolean; neighborhood: string; tally: string | null; lead: string; feedback: string; restrictionNote: string;
+    routeName: string; answerHidden: boolean; signRevealed: boolean; neighborhood: string; story: string; tally: string | null; lead: string; feedback: string; restrictionNote: string;
     finishAngle: number | null; destinationLabel: string; distanceToFinish: number;
   }): void {
     const store = this._overlay?.store;
@@ -1368,7 +1405,7 @@ export class GamePresentationRuntime {
     const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  ·  ${tr('hud.streakCompact', { streak: this.quizStreak })}` : '';
     const model = rideHudModel({
       compact, stacked: this._hudRects().destinationInRecall,
-      street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), lead: view.lead, reveal: view.signRevealed,
+      street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), lead: view.lead, reveal: view.signRevealed, story: view.story,
       // On a ride that teaches, the streets met; it has nothing to say before the first one.
       score: free || this._delivery ? null : view.tally !== null ? view.tally
         : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,

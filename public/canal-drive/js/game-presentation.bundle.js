@@ -2749,9 +2749,9 @@
       best = head;
     }
     if (best) return best + ELLIPSIS;
-    let cut = text.slice(0, Math.max(1, maxChars - 1));
-    while (cut.length > 1 && !fits(cut + ELLIPSIS)) cut = cut.slice(0, -1);
-    return cut + ELLIPSIS;
+    let cut2 = text.slice(0, Math.max(1, maxChars - 1));
+    while (cut2.length > 1 && !fits(cut2 + ELLIPSIS)) cut2 = cut2.slice(0, -1);
+    return cut2 + ELLIPSIS;
   }
 
   // src/canalRecall/labels/labelDedupe.ts
@@ -3245,6 +3245,19 @@
     }
   };
 
+  // src/canalRecall/bridgeLedeRepair.ts
+  var NOT_A_SENTENCE_END = /(?:^|[\s(])(?:[A-Z][a-z]?|[A-Z]\.[A-Z]|Mr|Dr|Ir|St|Prof|ca|nr|no|[A-Z][a-z]*s?z)\.$/;
+  function ledeSentences(text) {
+    const pieces = text.trim().split(/(?<=[.!?])\s+(?=[A-Z"'“‘(0-9])/u).filter(Boolean);
+    const sentences = [];
+    for (const piece of pieces) {
+      const previous = sentences[sentences.length - 1];
+      if (previous !== void 0 && NOT_A_SENTENCE_END.test(previous)) sentences[sentences.length - 1] = `${previous} ${piece}`;
+      else sentences.push(piece);
+    }
+    return sentences;
+  }
+
   // src/canalRecall/game/routeKnowledge.ts
   function routeKnowledgeFor(index2, name, type, normalise2) {
     const key = normalise2(name);
@@ -3252,7 +3265,56 @@
     return index2.get(`${type}:${key}`) || index2.get(`${type === "street" ? "water" : "street"}:${key}`);
   }
 
+  // src/canalRecall/game/rideHud.ts
+  var NEEDLE_STEP = 4;
+  function needleDegrees(screenAngle) {
+    if (screenAngle == null || !Number.isFinite(screenAngle)) return null;
+    const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
+    return (deg % 360 + 360) % 360;
+  }
+  function signSub(name, neighborhood) {
+    const plain = (text) => text.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+    return neighborhood && plain(neighborhood) !== plain(name) ? neighborhood : void 0;
+  }
+  function rideHudModel(input2) {
+    const notes = [];
+    if (input2.story && input2.street && !input2.hidden && !input2.lead) notes.push({ id: "story", text: input2.story });
+    if (input2.rule) notes.push({ id: "rule", text: input2.rule });
+    if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
+    if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
+    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: signSub(input2.street, input2.neighborhood), reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
+    return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
+  }
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+  function measureRideCards(canvas, canvasW, canvasH) {
+    const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
+    const box = canvas?.getBoundingClientRect();
+    if (!root || !box?.width || !box.height) return null;
+    const sx = canvasW / box.width, sy = canvasH / box.height;
+    const rectOf = (selector) => {
+      const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+      if (!shown.length) return null;
+      const left = Math.min(...shown.map((r) => r.left)), top = Math.min(...shown.map((r) => r.top));
+      const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
+      return { x: (left - box.left) * sx, y: (top - box.top) * sy, width: (right - left) * sx, height: (bottom - top) * sy };
+    };
+    const here = rectOf(".ride-here > *");
+    const goal = rectOf(".ride-goal");
+    return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
+  }
+
   // src/canalRecall/game/landmarkNotice.ts
+  var LEAVE_SECONDS = 20;
   var DEFAULT_NOTICE_CONFIG = {
     exitRadius: 480,
     minSeconds: 6,
@@ -4504,7 +4566,7 @@
       this._noteFreeRideOpened(this._landmarkNotice?.id || name);
       return true;
     }
-    /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
+    /** What is known of the street on the sign besides its name's origin, which stands under the sign, when no place in view has the card (freeRideTrivia.ts). */
     _freeRideStreetOrigin() {
       const cue = this._freeRideOriginCue ||= new StreetOriginCue();
       const name = cue.due(this._lastPlaqueName || "", this.raceTime);
@@ -4512,8 +4574,8 @@
       const before = this._landmarkNotice;
       cue.tell(name);
       const type = isBoat(this.travelMode) ? "water" : "street";
-      if (!routeKnowledgeFor(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value))?.nameOrigin) return;
-      this._showStreetKnowledge(name, type, true);
+      if (!routeKnowledgeFor(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value))) return;
+      this._showStreetKnowledge(name, type, true, rideHudOn());
       if (this._landmarkNotice !== before) this._lastDriveByAt = this.raceTime;
     }
     /** Open the shipped origin/register card for a name, even if it was shown
@@ -9649,9 +9711,9 @@
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
     if (measure(text, enamelSignFont(size, family)) > room) {
-      let cut = text;
-      while (cut.length > 1 && measure(`${cut}\u2026`, enamelSignFont(size, family)) > room) cut = cut.slice(0, -1);
-      text = `${cut.trimEnd()}\u2026`;
+      let cut2 = text;
+      while (cut2.length > 1 && measure(`${cut2}\u2026`, enamelSignFont(size, family)) > room) cut2 = cut2.slice(0, -1);
+      text = `${cut2.trimEnd()}\u2026`;
     }
     const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
     return {
@@ -11152,6 +11214,82 @@
     return names.some((name) => mapLabelSpoils(text, text, name));
   }
 
+  // src/canalRecall/game/streetStory.ts
+  var STORY_AFTER_SECONDS = 1.5;
+  var STORY_SECONDS = 12;
+  var STORY_READ_SECONDS = 4;
+  var STORY_CHARS = 110;
+  var THIN_CHARS = 30;
+  var DECISION = /\s*\([^()]*\b(?:council|raadsbesluit|decision|besluit)[^()]*\)/gi;
+  var ASIDE = /\s*\([^()]*\)/g;
+  var tidy = (text) => text.replace(/\s+/g, " ").trim();
+  function cut(sentence2, max) {
+    const room = sentence2.slice(0, max - 1);
+    const pause = Math.max(room.lastIndexOf("; "), room.lastIndexOf(", "), room.lastIndexOf(": "));
+    const at = pause >= max / 2 ? pause : room.lastIndexOf(" ");
+    return `${room.slice(0, at > 0 ? at : room.length).replace(/[\s,;:(–-]+$/, "")}\u2026`;
+  }
+  function shortOrigin(origin, max = STORY_CHARS) {
+    const sentences = ledeSentences(tidy(origin.replace(DECISION, ""))).map(tidy).filter(Boolean);
+    if (!sentences.length) return "";
+    const [first, second] = sentences;
+    if (first.length < THIN_CHARS && second && first.length + 1 + second.length <= max) return `${first} ${second}`;
+    if (first.length <= max) return first;
+    const plain = tidy(first.replace(ASIDE, "").replace(/[;,]\s*,/g, ","));
+    return plain.length <= max ? plain : cut(plain, max);
+  }
+  function streetStoryLine(entry) {
+    if (!entry) return "";
+    if (language() === "nl" && (entry.nameLineNl || entry.nameOriginNl)) return entry.nameLineNl || shortOrigin(entry.nameOriginNl);
+    return entry.nameLine || shortOrigin(entry.nameOrigin || "");
+  }
+  var StreetStoryCue = class {
+    name = "";
+    since = 0;
+    shownFor = 0;
+    last = 0;
+    held = false;
+    /** The street on the sign has a line that has not been read yet. */
+    pending = false;
+    told = /* @__PURE__ */ new Set();
+    /** The line to print this frame, or ''. */
+    update(frame) {
+      if (frame.now < this.last) {
+        this.told.clear();
+        this.name = "";
+        this.shownFor = 0;
+      }
+      this.held = false;
+      const dt = Math.max(0, frame.now - this.last);
+      this.last = frame.now;
+      if (frame.name !== this.name) {
+        this.leave();
+        this.name = frame.name;
+        this.since = frame.now;
+      }
+      this.pending = false;
+      if (!this.name || this.told.has(this.name)) return "";
+      const line = frame.lineOf(this.name);
+      this.pending = !!line;
+      if (!line || frame.now - this.since < STORY_AFTER_SECONDS) return "";
+      this.held = frame.busy;
+      if (frame.busy) return "";
+      this.shownFor += dt;
+      if (this.shownFor < STORY_SECONDS) return line;
+      this.leave();
+      this.pending = false;
+      return "";
+    }
+    /** The street has a line, and only `busy` keeps it back. */
+    waiting(name) {
+      return !!name && name === this.name && this.held;
+    }
+    leave() {
+      if (this.shownFor >= STORY_READ_SECONDS) this.told.add(this.name);
+      this.shownFor = 0;
+    }
+  };
+
   // src/canalRecall/hudCopy.ts
   function zoomBadgeText(zoom) {
     return t("hud.zoom", { percent: Math.round(zoom * 100) });
@@ -11569,8 +11707,8 @@
       if (isSentenceEnd(match.index)) boundary = match.index + 1;
     }
     if (boundary > maxChars * 0.5) return window2.slice(0, boundary).trim();
-    const cut = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
-    return `${(cut > maxChars * 0.5 ? window2.slice(0, cut) : window2).trim()}\u2026`;
+    const cut2 = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
+    return `${(cut2 > maxChars * 0.5 ? window2.slice(0, cut2) : window2).trim()}\u2026`;
   }
   function composeFactWithOpening(factText2, opening) {
     const lead = openingSentence(opening);
@@ -12992,53 +13130,6 @@
     return box;
   }
 
-  // src/canalRecall/game/rideHud.ts
-  var NEEDLE_STEP = 4;
-  function needleDegrees(screenAngle) {
-    if (screenAngle == null || !Number.isFinite(screenAngle)) return null;
-    const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
-    return (deg % 360 + 360) % 360;
-  }
-  function signSub(name, neighborhood) {
-    const plain = (text) => text.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
-    return neighborhood && plain(neighborhood) !== plain(name) ? neighborhood : void 0;
-  }
-  function rideHudModel(input2) {
-    const notes = [];
-    if (input2.rule) notes.push({ id: "rule", text: input2.rule });
-    if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
-    if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
-    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: signSub(input2.street, input2.neighborhood), reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
-    return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
-  }
-  function rideHudOn() {
-    if (cachedOn === null) {
-      try {
-        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
-      } catch {
-        cachedOn = true;
-      }
-    }
-    return cachedOn;
-  }
-  var cachedOn = null;
-  function measureRideCards(canvas, canvasW, canvasH) {
-    const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
-    const box = canvas?.getBoundingClientRect();
-    if (!root || !box?.width || !box.height) return null;
-    const sx = canvasW / box.width, sy = canvasH / box.height;
-    const rectOf = (selector) => {
-      const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
-      if (!shown.length) return null;
-      const left = Math.min(...shown.map((r) => r.left)), top = Math.min(...shown.map((r) => r.top));
-      const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
-      return { x: (left - box.left) * sx, y: (top - box.top) * sy, width: (right - left) * sx, height: (bottom - top) * sy };
-    };
-    const here = rectOf(".ride-here > *");
-    const goal = rectOf(".ride-goal");
-    return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
-  }
-
   // src/canalRecall/game/pauseCard.ts
   function formatPauseTime(seconds) {
     const s = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
@@ -14076,6 +14167,7 @@
         routeAnswerHidden = plaque.answerHidden;
       }
       this._lastPlaqueName = routeAnswerHidden ? "" : visibleRouteName;
+      this._streetStoryLine = isTransit(this.travelMode) ? "" : this._streetStory(routeAnswerHidden ? "" : visibleRouteName, teaching);
       const { feedback, restrictionNote } = this._plaqueNotes();
       const finishAngle = this.routeOptions.arrow && !free ? this.hud.finishDirection(
         player.x,
@@ -14100,6 +14192,7 @@
           answerHidden: signHidden,
           signRevealed,
           neighborhood,
+          story: this._streetStoryLine,
           tally: called ? "" : teachTally,
           lead: called ? t("ride.call.tally") : "",
           feedback: free ? "" : feedback,
@@ -14168,6 +14261,27 @@
       if (this.state === GameState.PAUSED) this._renderPaused();
       if (this.state === GameState.FINISHED) this._renderFinish();
     }
+    _streetStoryCue;
+    _streetStoryKnown;
+    /** Why the street on the sign is called that, for the line under it, or '' (streetStory.ts). */
+    _streetStory(name, teaching) {
+      const compact = this.viewport.mode === "compact";
+      if (compact && this._landmarkNotice && this._landmarkNoticeSource !== "click" && this._landmarkNoticeSource !== "arrival" && this._landmarkNoticeState.elapsed >= LEAVE_SECONDS && this._streetStoryCue?.waiting(name)) this._clearLandmarkNotice();
+      return (this._streetStoryCue ||= new StreetStoryCue()).update({
+        name,
+        now: this.raceTime,
+        busy: teaching.quizOpen || teaching.promptVisible || teaching.utilityOpen || compact && (!!this._landmarkNotice || this._neighborhoodNoticeTimer > 0),
+        lineOf: (street) => {
+          const from = this.streetKnowledge;
+          if (this._streetStoryKnown?.name !== street || this._streetStoryKnown.from !== from) {
+            const find = (type) => routeKnowledgeFor(from, street, type, (value) => this._normaliseCanalName(value));
+            this._streetStoryKnown = { from, name: street, line: streetStoryLine(find(isBoat(this.travelMode) ? "water" : "street") ?? find("bridge")) };
+          }
+          const line = this._streetStoryKnown.line;
+          return textSpoils(line, cardWithheldNames(this)) ? "" : line;
+        }
+      });
+    }
     _rideCards;
     _rideHudKey;
     _rideMeasureAt;
@@ -14195,6 +14309,7 @@
         neighborhood: this._placeNameNow(view.neighborhood || "", ""),
         lead: view.lead,
         reveal: view.signRevealed,
+        story: view.story,
         // On a ride that teaches, the streets met; it has nothing to say before the first one.
         score: free || this._delivery ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
         attempts: view.tally !== null ? 1 : this.quizAttempts,
