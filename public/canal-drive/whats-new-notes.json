@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Three old houses get their doors and side walls",
+      "text": "Nieuwmarkt 14 and Herengracht 245A stand on a corner, but the game drew only one front and left the other side blank. Both now have their windows, side door and white shopfront round the corner. Keizersgracht 248 has its stoop, double door, small panes and the bicycle shop in the basement. Measured from street photos.",
+      "where": [
+        4.89985,
+        52.37283
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-nieuwmarkt-14-before.jpg",
+          "alt": "A blank yellow side wall",
+          "caption": "Nieuwmarkt 14, on the corner of the Monnikenstraat — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.0,
+              0.25,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwmarkt-14-after.jpg",
+          "alt": "A brown brick side with windows, a side door up a stoop and a white shopfront round the corner",
+          "caption": "Nieuwmarkt 14, on the corner of the Monnikenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-245a-before.jpg",
+          "alt": "A dark house with a blank side and tall windows down to the street",
+          "caption": "Herengracht 245A, on the corner of the Gasthuismolensteeg — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.0,
+              0.25,
+              0.54
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-245a-after.jpg",
+          "alt": "A dark house with windows on both sides, and a white shopfront with its door in the cut-off corner",
+          "caption": "Herengracht 245A, on the corner of the Gasthuismolensteeg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-keizersgracht-248-before.jpg",
+          "alt": "A white front with a door at street level and very tall windows",
+          "caption": "Keizersgracht 248 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.0,
+              0.28,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-keizersgracht-248-after.jpg",
+          "alt": "A white front with a stoop, dark small-paned windows and a bicycle shop in the basement",
+          "caption": "Keizersgracht 248 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "A church under an office, an old chapel and a church ship",
       "text": "The Chinese church on the Poeldijkstraat was swallowed by the office above it. It now stands free, half under two floors on columns. The chapel of 1894 on the Looiersgracht has its orange and dark brick, arched windows and wide door. On the Surinamekade a church roof hung in the air over a moored ship: the Avontuur is a ship again. Measured from street photos and the height scan.",
       "where": [

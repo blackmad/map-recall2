@@ -560400,6 +560400,450 @@
         "triangles": 400,
         "cap": 400
       }
+    },
+    "nieuwmarkt-14": {
+      "id": "nieuwmarkt-14",
+      "name": "Nieuwmarkt 14",
+      "modelUrl": "./models/nieuwmarkt-14.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012182848"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89977324,
+          52.37283988
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 11.2,
+        "widthMetres": 13.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.89977324,
+          52.37283988
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012182848 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.6,
+      "galleryView": {
+        "yawDeg": 180,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "brick": "#66524a",
+        "concrete": "#d5d7d3",
+        "stone": "#dddbd2",
+        "white": "#e6e5de",
+        "glass": "#4b555a",
+        "bronze": "#262b2d",
+        "blue": "#2b2d2f",
+        "slate": "#4d4c4d",
+        "green": "#2f9a63",
+        "greyBrick": "#705a50"
+      },
+      "attribution": {
+        "title": "Nieuwmarkt 14",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8997703,
+              52.3728946
+            ],
+            [
+              4.8997147,
+              52.3729032
+            ],
+            [
+              4.8996853,
+              52.3728377
+            ],
+            [
+              4.8996917,
+              52.3728364
+            ],
+            [
+              4.8997151,
+              52.3728316
+            ],
+            [
+              4.8997316,
+              52.3728282
+            ],
+            [
+              4.8997323,
+              52.3728295
+            ],
+            [
+              4.899809,
+              52.3728137
+            ],
+            [
+              4.8998286,
+              52.3728096
+            ],
+            [
+              4.8998375,
+              52.3728078
+            ],
+            [
+              4.899861,
+              52.3728029
+            ],
+            [
+              4.8998848,
+              52.3728378
+            ],
+            [
+              4.8997551,
+              52.372858
+            ],
+            [
+              4.8997703,
+              52.3728946
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.01889181137085,
+          -0.9000000357627869,
+          -7.372716903686523
+        ],
+        "max": [
+          8.226799964904785,
+          14.600000381469727,
+          4.472446918487549
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89977324,
+          52.37283988
+        ],
+        "altitudeMetres": -0.9000000357627869,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 14.245691776275635,
+        "heightMetres": 15.500000417232513,
+        "depthMetres": 11.845163822174072,
+        "depthCoverage": 0.8709679281010347
+      },
+      "triangles": 5179,
+      "bytes": 80120,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8acf6bb7171eb71f",
+        "buildVersion": 2,
+        "bytes": 40532,
+        "triangles": 1512
+      },
+      "lod2": {
+        "sourceHash": "8acf6bb7171eb71f",
+        "buildVersion": 6,
+        "bytes": 12100,
+        "triangles": 398,
+        "cap": 400
+      }
+    },
+    "herengracht-245a": {
+      "id": "herengracht-245a",
+      "name": "Herengracht 245A",
+      "modelUrl": "./models/herengracht-245a.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012177515"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88740264,
+          52.37220274
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 5.7,
+        "widthMetres": 7
+      },
+      "surveyed": {
+        "anchor": [
+          4.88740264,
+          52.37220274
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012177515 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13.47,
+      "galleryView": {
+        "yawDeg": 180,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "greyBrick": "#4d4f55",
+        "concrete": "#d5d7d3",
+        "stone": "#dddbd2",
+        "white": "#e6e5de",
+        "dark": "#2e3436",
+        "glass": "#4b555a",
+        "bronze": "#25292b",
+        "slate": "#5a5a58"
+      },
+      "attribution": {
+        "title": "Herengracht 245A",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8873792,
+              52.3722201
+            ],
+            [
+              4.8873621,
+              52.3722216
+            ],
+            [
+              4.8873614,
+              52.3722111
+            ],
+            [
+              4.887359,
+              52.3721776
+            ],
+            [
+              4.8873602,
+              52.3721776
+            ],
+            [
+              4.8874541,
+              52.3721712
+            ],
+            [
+              4.8874617,
+              52.3722125
+            ],
+            [
+              4.8874618,
+              52.3722134
+            ],
+            [
+              4.8873792,
+              52.3722201
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -3.3831725120544434,
+          -0.46000000834465027,
+          -3.047961711883545
+        ],
+        "max": [
+          4.312808036804199,
+          13.470000267028809,
+          3.3380837440490723
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88740264,
+          52.37220274
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 7.695980548858643,
+        "heightMetres": 13.930000275373459,
+        "depthMetres": 6.386045455932617,
+        "depthCoverage": 0.9122922079903739
+      },
+      "triangles": 2386,
+      "bytes": 42896,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "8bd9164af759016c",
+        "buildVersion": 6,
+        "bytes": 10876,
+        "triangles": 311,
+        "cap": 350
+      }
+    },
+    "keizersgracht-248": {
+      "id": "keizersgracht-248",
+      "name": "Keizersgracht 248",
+      "modelUrl": "./models/keizersgracht-248.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169387"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88417545,
+          52.37200099
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 8.5,
+        "widthMetres": 43.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.88417545,
+          52.37200099
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012169387 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15.75,
+      "galleryView": {
+        "yawDeg": 180,
+        "pitchDeg": 10
+      },
+      "bagYear": 1710,
+      "materialOverrides": {
+        "concrete": "#d3d5d0",
+        "stone": "#dcd9cf",
+        "sandstone": "#8d9496",
+        "dark": "#2b3331",
+        "glass": "#4b555a",
+        "bronze": "#232a28",
+        "slate": "#5a5a58",
+        "blue": "#28323f",
+        "red": "#a63d33",
+        "white": "#e6e5de"
+      },
+      "attribution": {
+        "title": "Keizersgracht 248",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8844818,
+              52.3720199
+            ],
+            [
+              4.8838508,
+              52.3720411
+            ],
+            [
+              4.8838461,
+              52.3719889
+            ],
+            [
+              4.8838538,
+              52.3719886
+            ],
+            [
+              4.8840297,
+              52.3719827
+            ],
+            [
+              4.8840331,
+              52.3720212
+            ],
+            [
+              4.8840901,
+              52.3720193
+            ],
+            [
+              4.8840892,
+              52.372009
+            ],
+            [
+              4.8841168,
+              52.3720081
+            ],
+            [
+              4.8841143,
+              52.3719799
+            ],
+            [
+              4.8844769,
+              52.3719677
+            ],
+            [
+              4.8844771,
+              52.3719686
+            ],
+            [
+              4.8844787,
+              52.3719866
+            ],
+            [
+              4.8844802,
+              52.3720028
+            ],
+            [
+              4.8844818,
+              52.3720199
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -22.287242889404297,
+          -0.46000000834465027,
+          -4.874197006225586
+        ],
+        "max": [
+          22.066204071044922,
+          15.75,
+          3.6798620223999023
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88417545,
+          52.37200099
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 44.35344696044922,
+        "heightMetres": 16.21000000834465,
+        "depthMetres": 8.554059028625488,
+        "depthCoverage": 0.19755332629620068
+      },
+      "triangles": 2964,
+      "bytes": 51352,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "c7517b22883976ce",
+        "buildVersion": 6,
+        "bytes": 7380,
+        "triangles": 171,
+        "cap": 350
+      }
     }
   }
 }

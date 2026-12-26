@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Three old houses get their front doors: Nieuwmarkt 14, Herengracht 245A and Keizersgracht 248K (2026-12-26)
+
+- **Models:** `nieuwmarkt-14` (5,300 triangles), `herengracht-245a` (2,300) and `keizersgracht-248` (3,000). They replace installed recipe models of 20 December that had no front door and plain side walls; those installs are
+  on hold (`held.json`, batch `corner-houses-20261226`). Sides measured on panoramas of 2019 to 2025 laid flat, heights on the national height scan.
+- **A corner house has two fronts:** the recipe described one. Nieuwmarkt 14 has windows and a side door on its long side, Herengracht 245A three window rows and half its shopfront; its shop door stands in the cut-off corner
+  under the house above.
+- **The triage list has aged:** of the 69 ordinary and block models it marks for a missing door, most are no longer in the game or lie under a newer model. The ones left had more wrong than the door, so they are rebuilt.
+- **A light over a door is a box, not a sheet:** glass laid 5 cm in front of a door leaf counts as a part that floats; as a thin box that starts in the leaf it does not.
+
 ## A Chinese church under an office, a chapel of 1894, and a church ship (2026-12-26)
 
 - **Models:** `cec-amsterdam-poeldijkstraat` (Poeldijkstraat 8, 1998) and `looiersgracht-70` (chapel Simon de Looier, 1894), 5,300 and 2,400 triangles. They had only a rule-made kit. Sides measured on panoramas of 2018 to

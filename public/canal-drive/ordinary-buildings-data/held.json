@@ -18,17 +18,37 @@
       "heldAt": "2026-12-11",
       "by": "custom-models-20261211"
     },
+    "ordinary-0363100012091729": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
     "ordinary-0363100012097106": {
       "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
       "heldAt": "2026-12-25",
       "batch": "kits-to-models",
       "by": "landmarks"
     },
+    "ordinary-0363100012100677": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
     "ordinary-0363100012106960": {
       "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
       "heldAt": "2026-12-25",
       "batch": "kits-to-models",
       "by": "landmarks"
+    },
+    "ordinary-0363100012111773": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012131644": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
     },
     "ordinary-0363100012165073": {
       "heldAt": "2026-11-13",
@@ -92,6 +112,12 @@
       "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
       "heldAt": "2026-12-23",
       "batch": "monument-rows-3"
+    },
+    "ordinary-0363100012169387": {
+      "reason": "replaced by a hand-made landmark model (nieuwmarkt-14, herengracht-245a, keizersgracht-248)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-20261226",
+      "by": "landmarks"
     },
     "ordinary-0363100012169539": {
       "heldAt": "2026-11-13",
@@ -219,6 +245,12 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012177515": {
+      "reason": "replaced by a hand-made landmark model (nieuwmarkt-14, herengracht-245a, keizersgracht-248)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-20261226",
+      "by": "landmarks"
+    },
     "ordinary-0363100012177535": {
       "heldAt": "2026-11-13",
       "reason": "Keizersgracht 92: install audit 2026-11-13 failed protrusion 0.39 m (8e8073_brick,e6e2d8_frame,ebe8df_stone_measured)",
@@ -324,30 +356,16 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012182848": {
+      "reason": "replaced by a hand-made landmark model (nieuwmarkt-14, herengracht-245a, keizersgracht-248)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-20261226",
+      "by": "landmarks"
+    },
     "ordinary-0363100012571643": {
       "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
       "heldAt": "2026-12-23",
       "batch": "monument-rows-3"
-    },
-    "ordinary-0363100012091729": {
-      "reason": "Drawn by the new model haarlemmerweg-91-109",
-      "heldAt": "2026-12-25",
-      "batch": "kits-to-models-3"
-    },
-    "ordinary-0363100012111773": {
-      "reason": "Drawn by the new model haarlemmerweg-91-109",
-      "heldAt": "2026-12-25",
-      "batch": "kits-to-models-3"
-    },
-    "ordinary-0363100012131644": {
-      "reason": "Drawn by the new model haarlemmerweg-91-109",
-      "heldAt": "2026-12-25",
-      "batch": "kits-to-models-3"
-    },
-    "ordinary-0363100012100677": {
-      "reason": "Drawn by the new model haarlemmerweg-91-109",
-      "heldAt": "2026-12-25",
-      "batch": "kits-to-models-3"
     }
   }
 }

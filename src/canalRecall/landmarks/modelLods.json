@@ -21932,5 +21932,36 @@
    "triangles": 400,
    "cap": 400
   }
+ },
+ "nieuwmarkt-14": {
+  "sourceHash": "8acf6bb7171eb71f",
+  "buildVersion": 2,
+  "bytes": 40532,
+  "triangles": 1512,
+  "lod2": {
+   "sourceHash": "8acf6bb7171eb71f",
+   "buildVersion": 6,
+   "bytes": 12100,
+   "triangles": 398,
+   "cap": 400
+  }
+ },
+ "herengracht-245a": {
+  "lod2": {
+   "sourceHash": "8bd9164af759016c",
+   "buildVersion": 6,
+   "bytes": 10876,
+   "triangles": 311,
+   "cap": 350
+  }
+ },
+ "keizersgracht-248": {
+  "lod2": {
+   "sourceHash": "c7517b22883976ce",
+   "buildVersion": 6,
+   "bytes": 7380,
+   "triangles": 171,
+   "cap": 350
+  }
  }
 }

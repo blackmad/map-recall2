@@ -24650,6 +24650,41 @@
       "updatedAt": "2026-12-26T17:14:43.419Z",
       "version": "8ec029cff795ae8d",
       "dateSource": "asset-update"
+    },
+    "herengracht-245a": {
+      "updatedAt": "2026-12-26T18:23:38.327Z",
+      "version": "8bd9164af759016c",
+      "dateSource": "asset-update"
+    },
+    "herengracht-245a.lod2": {
+      "updatedAt": "2026-12-26T18:23:45.411Z",
+      "version": "5dd577737fc72249",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-248": {
+      "updatedAt": "2026-12-26T18:56:11.767Z",
+      "version": "c7517b22883976ce",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-248.lod2": {
+      "updatedAt": "2026-12-26T18:23:45.675Z",
+      "version": "a438e753c19210a1",
+      "dateSource": "asset-update"
+    },
+    "nieuwmarkt-14": {
+      "updatedAt": "2026-12-26T18:55:49.335Z",
+      "version": "8acf6bb7171eb71f",
+      "dateSource": "asset-update"
+    },
+    "nieuwmarkt-14.lod1": {
+      "updatedAt": "2026-12-26T18:23:44.391Z",
+      "version": "38d4ef3b1a1890c3",
+      "dateSource": "asset-update"
+    },
+    "nieuwmarkt-14.lod2": {
+      "updatedAt": "2026-12-26T18:23:45.155Z",
+      "version": "4db7fd597703037c",
+      "dateSource": "asset-update"
     }
   }
 }
