@@ -1,0 +1,37 @@
+{
+ "id": "metis-montessori-mauritskade",
+ "name": "Metis Montessori Lyceum, Mauritskade 58",
+ "heightMetres": 23.2,
+ "galleryView": {
+  "yawDeg": 150,
+  "pitchDeg": 10
+ },
+ "bagYear": 1904,
+ "surveyedSource": "BAG pand 0363100012155611 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012155611 Metis Montessori Lyceum (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6d524a",
+  "stone": "#a79f92",
+  "sandstone": "#8d8c88",
+  "white": "#e6e3da",
+  "glass": "#56656d",
+  "dark": "#2a2c2e",
+  "slate": "#5a5b60",
+  "concrete": "#7d7a75",
+  "ochre": "#d8bd7c",
+  "red": "#c23a35",
+  "gold": "#b48a45"
+ },
+ "attribution": {
+  "title": "Metis Montessori Lyceum, Mauritskade 58",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.918374,
+  52.361917
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "schemaVersion": 1,
+ "id": "laurenskerk-weesp",
+ "pand": "0457100000054845",
+ "brief": "scripts/landmarks/laurenskerk-weesp-brief.md",
+ "signature": [
+  "lw-tower",
+  "lw-choir",
+  "lw-aisles"
+ ],
+ "walls": [
+  {
+   "tag": "w01-165",
+   "bearing": 165,
+   "lengthM": 12.5,
+   "centre": [
+    5.0426225,
+    52.307177
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-159",
+   "bearing": 159,
+   "lengthM": 6,
+   "centre": [
+    5.042993,
+    52.307296
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-256",
+   "bearing": 256,
+   "lengthM": 6,
+   "centre": [
+    5.042184,
+    52.307264
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-19_12-20-33_00320",
+   "capturedAt": "2025-09-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "lw-tower",
+     "kind": "tower",
+     "where": "west tower with rows of small arches under its string courses, a slate spire with clocks on the slanting sides and an open lantern",
+     "approxSizeM": [
+      6,
+      43.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001234_pano_0000_001558",
+     "how": "Tower"
+    },
+    {
+     "id": "lw-choir",
+     "kind": "window-shape",
+     "where": "five-sided choir with tall three-light windows between buttresses",
+     "approxSizeM": [
+      2.1,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001234_pano_0000_001558",
+     "how": "Choir"
+    },
+    {
+     "id": "lw-aisles",
+     "kind": "window-shape",
+     "where": "eight bays of pointed three-light windows under a slate lean-to roof",
+     "approxSizeM": [
+      1.95,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001234_pano_0000_001558",
+     "how": "Aisles"
+    }
+   ]
+  },
+  {
+   "tag": "w04-164",
+   "bearing": 164,
+   "lengthM": 6,
+   "centre": [
+    5.04291,
+    52.3072785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-255",
+   "bearing": 255,
+   "lengthM": 5.9,
+   "centre": [
+    5.042523,
+    52.3071875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-75",
+   "bearing": 75,
+   "lengthM": 5.8,
+   "centre": [
+    5.0426995,
+    52.307217
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-166",
+   "bearing": 166,
+   "lengthM": 5.5,
+   "centre": [
+    5.042234,
+    52.307244
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-340",
+   "bearing": 340,
+   "lengthM": 4.7,
+   "centre": [
+    5.0427495,
+    52.3074605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-256",
+   "bearing": 256,
+   "lengthM": 4.6,
+   "centre": [
+    5.0422915,
+    52.307206
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-346",
+   "bearing": 346,
+   "lengthM": 4.6,
+   "centre": [
+    5.0429245,
+    52.307441
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-255",
+   "bearing": 255,
+   "lengthM": 4.4,
+   "centre": [
+    5.0422325,
+    52.307345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-165",
+   "bearing": 165,
+   "lengthM": 4.2,
+   "centre": [
+    5.042415,
+    52.307197
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-346",
+   "bearing": 346,
+   "lengthM": 4.1,
+   "centre": [
+    5.0428185,
+    52.3074575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-345",
+   "bearing": 345,
+   "lengthM": 4.1,
+   "centre": [
+    5.042402,
+    52.307401
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w15-346",
+   "bearing": 346,
+   "lengthM": 4,
+   "centre": [
+    5.0426075,
+    52.3074345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w16-346",
+   "bearing": 346,
+   "lengthM": 4,
+   "centre": [
+    5.0426765,
+    52.3074455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
