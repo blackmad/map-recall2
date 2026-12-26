@@ -249,6 +249,45 @@ export interface Cut {
   foot?: { side: 1 | -1; from: number; /** The run past each mouth, metres. */ ext: [number, number] };
   bbox: [number, number, number, number];
 }
+
+/** In front of a cut's mouth the road lies on the measured ground this far out, then runs over to the land grid's level (a 5 m quad reaches 7 m), metres. */
+const MOUTH_REACH_M = 5, MOUTH_FADE_M = 2;
+/** Ground this near the mouth's floor is the road running in; from the second on it is the land beside, which keeps its level, metres. */
+const MOUTH_LEVEL_M: readonly [number, number] = [0.6, 1.2];
+export interface CutMouths { at: (x: number, y: number) => number; touches: (x0: number, y0: number, x1: number, y1: number) => boolean; inside: (x: number, y: number) => boolean }
+/**
+ * The road in front of the cuts' mouths. In a cut's strip the land counts as standing on its wall tops, and the 5 m land grid smeared that over
+ * the road that runs in: 754 m2 at 143 of the 362 mouths, up to 5 m too high (52.403358, 4.933092). `at`: how much the measured ground counts there
+ * (0 to 1); `touches`: does a box reach such a place? `inside`: in the first metre of the strip, where the land ends under the road.
+ */
+export function cutMouths(cuts: readonly Cut[], ground: (x: number, y: number) => number): CutMouths | null {
+  const R = MOUTH_REACH_M + MOUTH_FADE_M;
+  const ends = cuts.flatMap(c => [0, c.x.length - 1].map(e => {
+    const j = e ? e - 1 : 1, dx = c.x[e] - c.x[j], dy = c.y[e] - c.y[j], l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+    return { ax: c.x[e] - uy * c.left[e], ay: c.y[e] + ux * c.left[e], bx: c.x[e] + uy * c.right[e], by: c.y[e] - ux * c.right[e], ux, uy, z: c.floor[e] };
+  }));
+  if (!ends.length) return null;
+  const off = (f: typeof ends[number], x: number, y: number) => {
+    const gx = f.bx - f.ax, gy = f.by - f.ay, t = Math.max(0, Math.min(1, ((x - f.ax) * gx + (y - f.ay) * gy) / (gx * gx + gy * gy || 1)));
+    return Math.hypot(x - f.ax - gx * t, y - f.ay - gy * t);
+  };
+  const out = (f: typeof ends[number], x: number, y: number) => (x - f.ax) * f.ux + (y - f.ay) * f.uy;
+  return {
+    at: (x, y) => {
+      let w = 0, g = NaN;
+      for (const f of ends) {
+        if (x < Math.min(f.ax, f.bx) - R || x > Math.max(f.ax, f.bx) + R || y < Math.min(f.ay, f.by) - R || y > Math.max(f.ay, f.by) + R || out(f, x, y) < 0) continue;
+        const d = off(f, x, y);
+        if (d >= R) continue;
+        if (g !== g) g = ground(x, y);
+        w = Math.max(w, Math.min(1, (R - d) / MOUTH_FADE_M) * Math.max(0, Math.min(1, (MOUTH_LEVEL_M[1] - Math.abs(g - f.z)) / (MOUTH_LEVEL_M[1] - MOUTH_LEVEL_M[0]))));
+      }
+      return w;
+    },
+    touches: (x0, y0, x1, y1) => ends.some(f => x1 > Math.min(f.ax, f.bx) - R && x0 < Math.max(f.ax, f.bx) + R && y1 > Math.min(f.ay, f.by) - R && y0 < Math.max(f.ay, f.by) + R),
+    inside: (x, y) => ends.some(f => { const o = out(f, x, y); return o < 0 && o > -1 && off(f, x, y) < 1; }),
+  };
+}
 /** The foot side's pavement over the passage's floor, its kerb's width, metres. */
 export const FOOT_SIDE_M = 0.13, FOOT_KERB_M = 0.2;
 /** Under a yard of tracks (at least UNDER_TRACKS of them over it) a slot's walls reach the decks, this high over its floor: the height grid has the street's level there. */

@@ -31,6 +31,9 @@
 - The slab and the deck top of a bridge over dry land are no wider than the survey's road at the stations where it has nothing raised (`landedWidths`): the
   deck ran on at its full width, and bare strips of it lay beside the road. 483 m2 at 73 bridges, 277 m2 of it 50 cm up or more (52.310137, 4.97916).
   A bridge the survey has no road for keeps its width (52.432935, 4.752006). Older than this branch. Not counted yet.
+- In front of a tunnel ramp's mouth the road lies on the measured ground (`cutMouths` in tunnels.ts) and the land there is drawn finer, on the same heights
+  (`refineMesh`). In a ramp's strip the land counts as standing on the wall tops, and the 5 m land grid smeared that over the road before it: 754 m2 at
+  143 of 362 mouths more than 10 cm too high, 16 m2 now (52.403358, 4.933092). Older than this branch. Not counted yet.
 - The cut of a square carried up on to a bridge (next entry) holds under its cycle path and pavement too (`CARRIED_ON`): a metre of the square lay across
   the cycle path at the bridge's end. 187 m2 at 44 bridges (52.404592, 4.925632; 52.350588, 4.766883). Not counted yet.
 - A square below a bridge that is carried up on to it is cut under the bridge's road as far in as it is carried, up to 15 m; it was 6 m (`LANDED_CARRIED_M`).

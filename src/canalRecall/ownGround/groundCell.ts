@@ -30,7 +30,7 @@ import { RAIL_LIGHT_M } from './railLight.js';
 import { buildWaterMask, maskDistance, maskTexels, quayWallMesh, underDeckTop, splitShoresAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water.js';
 import { insideRings, liftLandInRings, wetGroundShores } from './wetGroundEdges.js';
 import { WET_CLEAR_M } from './wetGround.js';
-import { drapeTriangles, emptyMesh, floatBoundGrid, gridHeight, merge, offHeap, onHeap, reliefGrid, type MeshArrays } from './drape.js';
+import { drapeTriangles, emptyMesh, floatBoundGrid, gridHeight, merge, offHeap, onHeap, reliefGrid, refineMesh, type MeshArrays } from './drape.js';
 import { buildStreets, isBridgeWay, prepareWays, resolvePriorSidewalks, LIFT, ROAD_MARK_LIFT, type LocalWay } from './streets.js';
 import { bandCorridor, besideDecks, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, landedWidths, railInRoad, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, bankUnderDeck, DECK_ACROSS_MAX_M, quayUnderDeck, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
 import { crossingWays, type CrossingTest } from './railingRuns.js';
@@ -111,7 +111,7 @@ import type { Rect } from './groundStore.js';
 import { trianglesNear } from './meshBins.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
 import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
-import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, wallsToDecks, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
+import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, cutMouths, wallsToDecks, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
 import { bespokeBridge } from './bespokeBridges.js';
 import readPostCells from '../streetPosts/readCells.json' with { type: 'json' };
 
@@ -602,7 +602,10 @@ export function buildCell(input: CellInput): BuiltCell {
   const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront, nearEnd } = surface;
   // Beside a declared end the grid is smeared into the hole under the bridge: the relief there. Never under the grid, or the land
   // drawn on it shows through the road in slivers. It runs out with the reach of the end: cut off there, the street stepped 30 cm (52.339031, 4.890802).
-  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y), g, w, (nearEnd as EndsNear).uneven?.(x, y)) : g; } : gridZ;
+  const endZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y), g, w, (nearEnd as EndsNear).uneven?.(x, y)) : g; } : gridZ;
+  // And in front of a tunnel ramp's mouth, where the grid is smeared up from the tops of the ramp's walls (tunnels.ts cutMouths).
+  const mouths = fine && !input.bakedSurface ? cutMouths(cuts, landGround) : null;
+  const landZ: HeightFn = !mouths ? endZ : (x, y) => { const z = endZ(x, y), w = mouths.at(x, y); return w > 0 ? z + (landGround(x, y) - z) * w : z; };
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   /** Beside a declared end the street never lies under the land's grid by a little: 5 to 13 cm of land showed through it in slivers (52.33894, 4.827188). */
@@ -856,6 +859,8 @@ export function buildCell(input: CellInput): BuiltCell {
   };
   const landKeep = v2Keep ? (x: number, y: number) => rasterAny(v2Keep, x - step, y - step, x + step, y + step) && keepLand(x, y) : keepLand;
   let landMesh = input.bakedSurface === true ? emptyMesh() : bound ? bound.mesh(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, landKeep) : reliefGrid(gx0, gy0, Math.ceil(x1 / step) * step, Math.ceil(y1 / step) * step, step, surface.ground, landKeep);
+  // The land in front of a ramp's mouth on the road's own heights, or it stood through the road there.
+  if (mouths) landMesh = refineMesh(landMesh, mouths.touches, (x, y) => { const f = mouths.inside(x, y) ? surface.cutFloor(x, y) : NaN; return f === f ? f : landZ(x, y); });
   if ((greenRings.length || (cover && surveyed) || (roadCover && roadDrawn)) && landMesh.indices.length) {
     const p = landMesh.positions, idx = landMesh.indices, keep: number[] = [];
     const ownPark = surveyed ? (k: number) => k < surveyed.own : null;

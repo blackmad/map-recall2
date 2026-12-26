@@ -4,7 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GroundField, type LocalToRd } from './heightField';
 import { GroundSurface, type Vec2 } from './surface';
-import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, clipMeshAtCuts, cutMeshes, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, parallelRuns, wallsToDecks, FOOT_SIDE_M, type Cut, type CutWay, planCutsSteps } from './tunnels';
+import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, clipMeshAtCuts, cutMeshes, cutMouths, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, parallelRuns, wallsToDecks, FOOT_SIDE_M, type Cut, type CutWay, planCutsSteps } from './tunnels';
+import { refineMesh } from './drape';
 import { buildCell } from './groundCell';
 
 const IDENTITY: LocalToRd = { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] };
@@ -419,4 +420,22 @@ test('the foot side of a cycle passage lies in its bore, on its own side, raised
   // A foot tunnel of another name on another level stays out.
   const other = way(7, { highway: 'footway', name: 'Westtunnel', layer: '-1', tunnel: 'yes', bicycle: 'no' }, [[-40, 4], [40, 4]], 2.5);
   assert.equal(parallelRuns(tunnelRuns([cycle, other, ...open])).length, 2);
+});
+
+test('in front of a ramp mouth the measured road counts, not beside the strip nor on the higher land', () => {
+  const cut = { x: [0, 20], y: [0, 0], left: [3, 3], right: [3, 3], floor: [0, -4] } as unknown as Cut;
+  const m = cutMouths([cut], (_x, y) => (Math.abs(y) < 5 ? 0 : 4))!;
+  assert.equal(m.at(-2, 0), 1); assert.equal(m.at(-6, 0), 0.5); assert.equal(m.at(-8, 0), 0);
+  assert.equal(m.at(-2, 6), 0, 'the land beside the road keeps its level'); assert.equal(m.at(5, 0), 0); assert.equal(m.at(22, 0), 0, 'the deep end is no road there');
+  assert.ok(m.inside(0.5, 0) && !m.inside(2, 0) && !m.inside(-0.5, 0)); assert.ok(m.touches(-6, -1, -5, 1) && !m.touches(-20, -1, -10, 1));
+  assert.equal(cutMouths([], () => 0), null);
+});
+
+test('refineMesh lays the triangles near a mouth on the finer height and leaves the others', () => {
+  const m = { positions: [0, 0, 1, 5, 0, 1, 0, 5, 1, 20, 0, 1, 25, 0, 1, 20, 5, 1], uvs: new Array(12).fill(0), indices: [0, 1, 2, 3, 4, 5] };
+  const r = refineMesh(m, (x0) => x0 < 10, x => x / 5);
+  assert.deepEqual(r.indices.slice(-3), [3, 4, 5]); assert.equal(r.indices.length, (64 + 1) * 3);
+  let area = 0; const p = r.positions;
+  for (let t = 0; t < r.indices.length - 3; t += 3) { const [a, b, c] = r.indices.slice(t, t + 3).map(i => i * 3), s = (p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a]); assert.ok(s > 0); area += s / 2; assert.ok(Math.abs(p[a + 2] - p[a] / 5) < 1e-9); }
+  assert.ok(Math.abs(area - 12.5) < 1e-9);
 });
