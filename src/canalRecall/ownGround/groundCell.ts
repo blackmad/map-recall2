@@ -456,17 +456,6 @@ export function kitDeck(deck: DeckSurface): DeckSurface {
 /** The ground beside a declared end, between the land grid (weight 0) and the relief where that is higher (weight 1). */
 export const overGridBy = (relief: number, grid: number, w: number): number => (relief > grid ? grid + (relief - grid) * Math.min(1, w) : grid);
 
-/** The relief beside a declared end is evened over this radius, metres: the height data has steps of its own, 13 to 28 cm (52.365752, 4.842088; 52.405092, 4.936817). */
-export const EVEN_M = 1.5;
-const EVEN_AT: readonly Vec2[] = [EVEN_M / 2, EVEN_M].flatMap(r => Array.from({ length: 8 }, (_, i): Vec2 => [r * Math.cos(i * Math.PI / 4), r * Math.sin(i * Math.PI / 4)]));
-/** What to add to the relief at a point to take a small step out of it: up to 20 cm, and from 50 cm, a wall or the side of a hole, nothing. A slope stays as it is. */
-export function evening(relief: HeightFn, x: number, y: number): number {
-  const z = relief(x, y); let sum = 0;
-  for (const [dx, dy] of EVEN_AT) sum += relief(x + dx, y + dy) - z;
-  const d = sum / (EVEN_AT.length + 1), a = Math.abs(d);
-  return a <= 0.2 ? d : a < 0.5 ? Math.sign(d) * 0.2 * (0.5 - a) / 0.3 : 0;
-}
-
 /** How far a street this much under the land grid is lifted, metres: onto it up to 15 cm; from 30 cm less and less, and from 60 cm (a path under the bridge) not at all. */
 export const liftToGrid = (under: number): number => (under <= 0 ? 0 : Math.min(under, 0.15) * Math.max(0, Math.min(1, (0.6 - under) / 0.3)));
 
@@ -598,16 +587,11 @@ export function buildCell(input: CellInput): BuiltCell {
   const gridZ = bound ? bound.height : gridHeight(landGround, step), { nearFront, nearEnd } = surface;
   // Beside a declared end the grid is smeared into the hole under the bridge: the relief there. Never under the grid, or the land
   // drawn on it shows through the road in slivers. It runs out with the reach of the end: cut off there, the street stepped 30 cm (52.339031, 4.890802).
-  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y) + evening(landGround, x, y), g, w) : g; } : gridZ;
+  const landZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y), g, w) : g; } : gridZ;
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   /** Beside a declared end the street never lies under the land's grid by a little: 5 to 13 cm of land showed through it in slivers (52.33894, 4.827188). */
-  const overGrid = !nearEnd ? (_x: number, _y: number, z: number) => z : (x: number, y: number, z: number) => {
-    const w = nearEnd(x, y); if (w <= 0) return z;
-    // Where the street lies on the relief it takes the relief's evening too; on a deck, 10 cm and more over it, not.
-    const on = 1 - Math.abs(z - surface.ground(x, y)) / 0.1, v = on > 0 ? z + w * on * evening(surface.ground, x, y) : z;
-    return v + w * liftToGrid(gridZ(x, y) - v);
-  };
+  const overGrid = !nearEnd ? (_x: number, _y: number, z: number) => z : (x: number, y: number, z: number) => { const w = nearEnd(x, y); return w > 0 ? z + w * liftToGrid(gridZ(x, y) - z) : z; };
   // On a deck the measured surface wins (blended over the deck's lateral blend).
   const onLand = (x: number, y: number) => {
     const w = surface.gridWeight(x, y);
