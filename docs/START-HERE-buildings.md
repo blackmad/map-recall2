@@ -382,12 +382,13 @@ sources.
 Every model keeps its evidence: original panorama crops, register pages,
 survey and API responses, with provenance and dates.
 
-- **Maintainers** archive per model id into the private companion repository
-  `blackmad/map-recall2-source-data`:
+- **Maintainers** archive per model id into the `map-recall2-source-data`
+  checkout on the SSD:
   `python3 scripts/landmarks/archive-model-sources.py --only <id> --verify --destination <source-data worktree>`
-  (gzip any file over 95 MB). See
+  Push only what cannot be made again (verdicts, labels, notes, manifests, web
+  originals); crops, strips and downloads stay on the SSD. See
   [`landmark-building-recipe.md`](landmark-building-recipe.md) "Archive every
-  source".
+  source, push only what cannot be made again".
 - **Outside contributors** without access: keep the sources under
   `artifacts/` (untracked), and list every panorama id, URL and licence in
   your report so the maintainer can archive them.
