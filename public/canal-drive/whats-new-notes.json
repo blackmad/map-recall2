@@ -3,6 +3,31 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The same place, another story",
+      "text": "Streets, bridges and buildings now have more to say when you come back. 752 new stories were written for places that had only one, and each was checked against its source. A street or bridge used to explain its name every time you saw its card; now it does that first, and tells a different story on each later visit.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-second-stories-before.jpg",
+          "alt": "The Berlagebrug's card explaining again who Berlage was",
+          "caption": "Berlagebrug on a second visit — Before",
+          "guard": {
+            "target": [
+              0.07,
+              0.24,
+              0.79,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-second-stories-after.jpg",
+          "alt": "The same card telling that German troops entered Amsterdam over this bridge in 1940 and Canadian liberators in 1945",
+          "caption": "Berlagebrug on a second visit — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [
