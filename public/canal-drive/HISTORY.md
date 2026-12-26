@@ -40,7 +40,10 @@
   (`clipMeshAtCuts`) and took the wall tops: 660 of 1,504 m of line too high, 27 m now. Older than this branch. Not counted yet.
 - The Johan van Hasseltweg stays level over the Wingerdweg (52.390606, 4.915985): it sank 3 to 4 m to the street over some 50 m. Its two decks had been left out by name
   for want of room for their embankment. The planner (`stage-embankments.ts`) took the street's pavement right in front of the abutment for a path beside the
-  embankment; it lies before the strip, which starts behind it already. Two decks, four embankments, four declared ends and three street levels. Not counted yet; the other embankments were not planned again.
+  embankment; it lies before the strip, which starts behind it already. Two decks, four embankments, four declared ends and three street levels. Counted: 1_2 deckless -321 m2 and
+  steep -147, all its counters within their limits. But its embankment and the let-down pavement took the foot off the car park's ramp beside it, and with it the whole car park
+  (mismatch +705 m2 in 0_2, +66 in 1_2; 52.390547, 4.915668). The embankments are planned a second time, after the street levels, as `stage-stack-floors.ts` asks: 10.4 m wide
+  there, not 14. And a ramp is judged on the ground as measured, not as let down for a street (`floorDrop`). The car park is back; not counted yet. The other embankments were not planned again.
 - The same mistake had left out both carriageways of the IJdoornlaan (52.3986, 4.9474; 70 m) and the Stationsplein in Weesp (52.31104, 5.04548; 20 m): they lay on the
   road below, some 4 m too low. Three decks, four embankments, six declared ends, three street levels; one old deck at street level goes. No spot list showed these: a list holds
   the ten largest spots per square. Six more ways on that list (`LEFT_OUT`) have another cause and stay out. Not counted yet.
