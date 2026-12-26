@@ -1,4 +1,4 @@
-import type { Fact, FactsFile } from '../canalRecall/facts/factTypes';
+import type { Fact, FactInterest, FactsFile } from '../canalRecall/facts/factTypes';
 
 export interface FactBearingFeature {
   id: string;
@@ -22,11 +22,14 @@ export function attachLocalFacts<T extends FactBearingFeature>(
 }
 
 /** A stable per-game choice. The same answer does not flicker on re-render, while a new game seed rotates it. */
-export function triviaForRound<T extends { text: string } = Fact>(
-  facts: readonly T[] | null | undefined,
+export function triviaForRound<T extends { text: string; interest?: FactInterest } = Fact>(
+  allFacts: readonly T[] | null | undefined,
   gameSeed: number,
   roundIndex: number,
 ): T | null {
+  // A plain record (interest 1) only when the place has nothing better.
+  const better = allFacts?.filter((fact) => (fact.interest ?? 2) > 1);
+  const facts = better?.length ? better : allFacts;
   if (!facts?.length) return null;
   let mixed = (gameSeed ^ Math.imul(roundIndex + 1, 0x9e3779b1)) >>> 0;
   mixed ^= mixed >>> 16;

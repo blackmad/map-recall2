@@ -1279,6 +1279,17 @@
      ]
     },
     {
+     "label": "Witte Katbrug",
+     "lat": 52.37271,
+     "lng": 4.921599,
+     "view": "chase",
+     "at": [
+      4.921263,
+      52.372745,
+      100
+     ]
+    },
+    {
      "label": "Kattenburg from above",
      "lat": 52.37260250499999,
      "lng": 4.919540439999999,
