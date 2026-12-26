@@ -1,0 +1,38 @@
+71d84c3d9 fails 33 (799: 30, fa91ac5e6: 34)
+NEW vs 799:
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -1_5 shard: 74, ceiling 71
+FAIL -4_-1 gap: 5, ceiling 2
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_2 gap: 22, ceiling 17
+FAIL 1_3 shard: 57, ceiling 47
+FAIL 2_-4 steep: 4717, ceiling 4712
+FAIL 2_3 blocked: 3, ceiling 1
+FAIL 2_3 gap: 38, ceiling 35
+FAIL 4_-6 hanging: 13, ceiling 6
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 5_-7 mismatch: 662, ceiling 659
+
+Changed vs fa91ac5e6:
+4,5c4
+< FAIL -1_-4 gap: 12, ceiling 5
+< FAIL -1_-4 shard: 116, ceiling 110
+---
+> FAIL -1_-4 shard: 118, ceiling 110
+13c12
+< FAIL -9_-3 steep: 355, ceiling 326
+---
+> FAIL -9_-3 steep: 356, ceiling 326
+20c19
+< FAIL 2_-4 steep: 4716, ceiling 4712
+---
+> FAIL 2_-4 steep: 4717, ceiling 4712
+28c27
+< FAIL 4_-9 steep: 2992, ceiling 2850
+---
+> FAIL 4_-9 steep: 2994, ceiling 2850
+34c33
+< FAIL 8_-5 steep: 3115, ceiling 2128
+---
+> FAIL 8_-5 steep: 3112, ceiling 2128
