@@ -20449,8 +20449,9 @@
   "lod2": {
    "sourceHash": "619a72b0cb0e0da7",
    "buildVersion": 6,
-   "bytes": 26480,
-   "triangles": 1155
+   "bytes": 18876,
+   "triangles": 799,
+   "cap": 800
   }
  },
  "schellingwouderkerk": {
@@ -20474,8 +20475,9 @@
   "lod2": {
    "sourceHash": "f23a63c45da1ac44",
    "buildVersion": 6,
-   "bytes": 28952,
-   "triangles": 1212
+   "bytes": 20780,
+   "triangles": 794,
+   "cap": 800
   }
  },
  "de-verbinding": {
@@ -20590,6 +20592,55 @@
    "bytes": 19976,
    "triangles": 800,
    "cap": 800
+  }
+ },
+ "sloterkerk": {
+  "sourceHash": "f60aa68d381aee81",
+  "buildVersion": 2,
+  "bytes": 51480,
+  "triangles": 1990,
+  "lod2": {
+   "sourceHash": "f60aa68d381aee81",
+   "buildVersion": 6,
+   "bytes": 28528,
+   "triangles": 1273
+  }
+ },
+ "sint-josephkerk": {
+  "sourceHash": "87de6a6ef5a5bc82",
+  "buildVersion": 2,
+  "bytes": 56016,
+  "triangles": 2553,
+  "lod2": {
+   "sourceHash": "87de6a6ef5a5bc82",
+   "buildVersion": 6,
+   "bytes": 19140,
+   "triangles": 798,
+   "cap": 800
+  }
+ },
+ "andrieskerk": {
+  "sourceHash": "8c7e28800284e087",
+  "buildVersion": 2,
+  "bytes": 34572,
+  "triangles": 1148,
+  "lod2": {
+   "sourceHash": "8c7e28800284e087",
+   "buildVersion": 6,
+   "bytes": 9564,
+   "triangles": 285
+  }
+ },
+ "bethelkerk": {
+  "sourceHash": "d074e18e81650369",
+  "buildVersion": 2,
+  "bytes": 35884,
+  "triangles": 1092,
+  "lod2": {
+   "sourceHash": "d074e18e81650369",
+   "buildVersion": 6,
+   "bytes": 13496,
+   "triangles": 403
   }
  }
 }
