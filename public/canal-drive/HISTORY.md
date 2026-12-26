@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Valley's windows stand in front of its walls (2026-12-26)
+
+- 61 of the 71 outlines in Valley's survey run the other way round, so their walls faced inward. The export step that puts a window "just in front" of its wall then put it 1.5 to
+  3 cm behind: 4,348 m2 of windows that nobody could see, and 2,990 m2 of flicker, the most of any model.
+- `valley-builder.ts` now runs every edge so that its wall faces out. Lights below 40 m stand 12 cm deep in real openings; above that they are flat panes 3.5 cm proud, which cost
+  14 triangles less each. The snapping step is off for Valley, the builder places every window right by itself.
+- Room for it: roofs only where no storey stands on them, undersides only where they overhang (polygon difference between storeys), recessed balconies lined with four faces
+  instead of four boxes. 36,638 triangles, 427 KB, flicker 0, flat windows 0.906 to 0.534, blank wall 842 to 184 m2.
+- The same fault elsewhere was counted on every model with the finder on branch `claude/valley-windows`: nothing near this size, the largest of 2,292 is Atrium Zuidas with 104 m2.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
