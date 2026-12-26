@@ -32,7 +32,7 @@ const GRASSES = [
 ];
 /** Low perennials that close over the earth. */
 const MAT = [
-  s('Geranium macrorrhizum', 'leafy', '#86a95a', 0.3, 0.45, 3), s('Geranium Rozanne', 'bloom', '#8d86cf', 0.35, 0.5, 2), s('Alchemilla mollis', 'leafy', '#a5b566', 0.35, 0.5, 2),
+  s('Geranium macrorrhizum', 'leafy', '#86a95a', 0.3, 0.45, 3), s('Geranium Rozanne', 'bloom', '#8d86cf', 0.35, 0.5, 2), s('Alchemilla mollis', 'leafy', '#93a865', 0.35, 0.5, 2),
   s('Vinca minor', 'leafy', '#5f8a4e', 0.2, 0.3, 2), s('Epimedium', 'leafy', '#8ba25a', 0.25, 0.4), s('Luzula sylvatica', 'tussock', '#82a052', 0.35, 0.45), s('Waldsteinia ternata', 'leafy', '#6f9650', 0.2, 0.28),
 ];
 export const SPECIES: Record<PlantKind, readonly Species[]> = {
@@ -49,7 +49,7 @@ export const SPECIES: Record<PlantKind, readonly Species[]> = {
   ],
   perennial: [
     ...MAT, s('Nepeta faassenii', 'spike', '#9b95c9', 0.4, 0.6, 0.6), s('Lavandula angustifolia', 'spike', '#8f84bd', 0.45, 0.6, 0.6), s('Salvia nemorosa', 'spike', '#7c68ac', 0.45, 0.65, 0.4), s('Persicaria amplexicaulis', 'spike', '#b8637c', 0.75, 1.05, 0.4),
-    s('Aster ageratoides', 'bloom', '#dcd8e4', 0.55, 0.8, 2), s('Hemerocallis', 'tussock', '#8bab55', 0.5, 0.7, 2.5), s('Carex morrowii', 'tussock', '#7f9c58', 0.35, 0.5, 2), s('Deschampsia cespitosa', 'tussock', '#9cab62', 0.6, 0.85),
+    s('Aster ageratoides', 'bloom', '#dcd8e4', 0.55, 0.8, 2), s('Hemerocallis', 'tussock', '#7f9c58', 0.5, 0.7, 2.5), s('Carex morrowii', 'tussock', '#7f9c58', 0.35, 0.5, 2), s('Deschampsia cespitosa', 'tussock', '#9cab62', 0.6, 0.85),
   ],
   rose: [s('Rosa rugosa Dagmar Hastrup', 'bloom', '#e3b6c6', 0.8, 1.05, 3), s('Rosa The Fairy', 'bloom', '#dd9fb0', 0.55, 0.75, 2), s('Rosa, white ground cover', 'bloom', '#ece8dc', 0.5, 0.7, 2), s('Rosa, red', 'bloom', '#b8434e', 0.6, 0.85)],
   annual: [s('Pelargonium', 'bloom', '#cc5a62', 0.3, 0.4), s('Begonia', 'bloom', '#e6a9b4', 0.25, 0.35), s('Tagetes', 'bloom', '#e0a63c', 0.25, 0.35), s('Petunia', 'bloom', '#a06bb0', 0.25, 0.35)],

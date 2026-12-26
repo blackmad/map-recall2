@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Climbing plants are one mass of leaves again (2026-12-26)
+
+- **Seen** on the live site at Oude Waal 21 (52.37288,4.90420 heading 250): level rows of little trees on shelves with bare wall between them.
+- **Cause:** plants on fronts (`front-leaves-v1`: 41,723 stretches of wall, 1,023,568 pieces half a metre apart) took the free kit's bush since PR 715, one card in nine. That bush has a few wide, nearly level
+  branches, so each piece read as a tree of its own. The five wall plants of `front-greens-v1` were built from the same bush.
+- **Now:** `Bed.wall()` in `build-fronts.ts`: a leafy body and sprigs of the beds' small leaves that lie along the wall and reach past the rim, in fewer triangles near by than our own pieces (68 against 104). The pieces
+  also stand up to 9 cm off the photo's half-metre grid. A test holds it: the leaves face the street and no wall shows between four pieces. Phones keep the older pieces.
+
 ## Planting beds, up close (2026-12-25)
 
 David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four causes, each mended for the whole city:
@@ -17,6 +25,9 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
 - **Ground cover like rugs** (David: "these flat plants still look bad?"): the low plants were a dome 1 high pressed to a third, so every leaf lay flat, and a plant within a metre of the rider was
   pressed to a seventh again. `cover()` in `build-fronts.ts` lays the leaves out in the plant's real proportions, leaning every way, with tufts seen from the side standing out of an uneven top; plants
   are 1.4 times as wide, so they grow into each other; and none bends below 0.24 m. Tests hold both: more than half of the leaves steeper than 35 degrees, at most 6 % bare earth. Phones keep the old shape.
+- **Closer to the photos** (David on that version: "Keep trying"): laid beside close-ups of seven real beds, our leaves were 3 to 5 times too big, all one green, the grass blades too wide. A sprig is
+  now a closed picture of about 400 leaves of 2 to 5 cm, light on top and dark below, some yellowed (`bed-leaves.ts` `FOLIAGE`); grasses are sheaves of 95 thin blades; greens are lighter and greyer
+  (`SUNLIT` in `build-fronts.ts`); and a last pass plants one more wherever earth would still show.
 - **Speed**, David's Mac, 26 Dec, 9e3a1c71e against 8ea2e33fb: +0.44 ms a frame in a flower bed at the Archimedesplantsoen, -0.15 ms at the Sarphatipark. Phones not measured.
 - **Soil as separate plates, or none** (33,886 beds): the earth was a disc per plant, and the free models had lost it, so grass or paving showed between the plants. `planting/soil.ts`:
   a patch per plant, as wide as the bed allows, whose crumbs and edge depend on the place in the city, so patches run together. One draw, two triangles a plant, out to 70 m.

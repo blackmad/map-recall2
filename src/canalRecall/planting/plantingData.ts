@@ -54,7 +54,7 @@ export function hash(a: number, b: number): number {
 export const PLANT_SPEC: Record<PlantKind, { every: number; wide: number; h: readonly [number, number] }> = {
   wood: { every: 2.5, wide: 3.1, h: [1.9, 3.3] },
   tall: { every: 1.9, wide: 2.3, h: [1.4, 2.1] },
-  shrub: { every: 1.4, wide: 1.75, h: [0.85, 1.35] },
+  shrub: { every: 1.4, wide: 2.1, h: [0.85, 1.35] },
   cover: { every: 1.05, wide: 1.45, h: [0.35, 0.6] },
   perennial: { every: 0.9, wide: 1.2, h: [0.4, 0.8] },
   rose: { every: 0.9, wide: 1.1, h: [0.6, 0.95] },
@@ -116,7 +116,9 @@ function driftAt(x: number, y: number, size: number): number {
 }
 
 /** Shapes that grow into their neighbours until hardly any earth shows, and how much wider than their kind's spacing asks. */
-const CLOSING: Partial<Record<string, number>> = { leafy: 1.4, bloom: 1.4, tussock: 1.25 };
+const CLOSING: Partial<Record<string, number>> = { leafy: 1.55, bloom: 1.55, spike: 1.4, tussock: 1.65 };
+/** Beds that are closed in every street photo. */
+const CLOSED: ReadonlySet<PlantKind> = new Set<PlantKind>(['shrub', 'cover', 'perennial', 'annual', 'mat']);
 /** Plants worked out between two yields. */
 const STEP = 48;
 /**
@@ -132,8 +134,8 @@ export function* plantArea(a: PlantArea): Generator<void, Plant[]> {
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const k of grid.get(at(x + i * s, y + j * s)) ?? []) if (Math.hypot(out[k].x - x, out[k].y - y) < near) return false;
     return true;
   };
-  const add = (x: number, y: number, room: number, yaw: number | null, earth?: Soil) => {
-    if (!free(x, y)) return;
+  const add = (x: number, y: number, room: number, yaw: number | null, earth?: Soil, squeeze = false) => {
+    if (!squeeze && !free(x, y)) return;
     const h = hash(Math.round(x * 100), Math.round(y * 100)), u = (h & 1023) / 1023, v = ((h >>> 10) & 1023) / 1023, w = ((h >>> 20) & 1023) / 1023;
     const drift = DRIFT_M[a.kind], species = speciesOf(a.kind, a.seed, drift ? driftAt(x, y, drift) : a.kind === 'wood' ? h >>> 5 : 0);
     let wide = hedge ? Math.min(1.3, 2 * room + 0.12) : Math.min(spec.wide * (0.85 + 0.3 * v) * (CLOSING[species.model] ?? 1), 2 * (room + SPILL_M));
@@ -177,6 +179,13 @@ export function* plantArea(a: PlantArea): Generator<void, Plant[]> {
     if (!insideRings(a.rings, x, y)) continue;
     const room = edgeDistance(a.rings, x, y);
     if (room > s * 0.45) add(x, y, room, hedge ? 0 : null);
+  }
+  // The two leave gaps where they meet: one more plant wherever earth would show.
+  if (!hedge && CLOSED.has(a.kind)) for (let gx = Math.floor((2 * x0) / s); gx * s <= 2 * x1; gx++) for (let gy = Math.floor((2 * y0) / s); gy * s <= 2 * y1; gy++) {
+    if (++n % STEP === 0) yield;
+    const x = ((gx + 0.5) * s) / 2, y = ((gy + 0.5) * s) / 2; let shut = !insideRings(a.rings, x, y);
+    for (let i = -1; i <= 1 && !shut; i++) for (let j = -1; j <= 1 && !shut; j++) for (const k of grid.get(at(x + i * s, y + j * s)) ?? []) if (Math.hypot(out[k].x - x, out[k].y - y) < (out[k].species.model === 'tussock' ? 0.3 : 0.4) * out[k].wide) { shut = true; break; }
+    if (!shut) { const room = edgeDistance(a.rings, x, y); if (room > 0.15) add(x, y, room, null, undefined, true); }
   }
   return out;
 }
