@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Volewijkshof stands on the Mosveld, with its shop floor and car park (2026-12-26)
+
+- **Why:** `check:missing-fronts` read 302 m of missing wall. The model's anchor lies on the car park on the roof, so all of it stood 3.8 m over the market; the shop floor under the cars was never built, because 3DBAG leaves it out.
+- `volewijkshof` has a set height in `stage-model-bases.ts`. New in its builder: the glass front on the square, the exit ramp's outer wall on the Wingerdweg (3.7 m outside the registered line) and the wall round the cars. The deck itself is
+  the game's ground: the height survey keeps it.
+- **Ground:** the survey has the market and the deck and nothing between, so the hole fill laid a slope through the shops. Three rings in `staleRelief.ts` set it to the market's level. A ring can be `covered` now: it also sets the ground
+  under a building, which `levelNAP` alone skips. Tile 122_489 is spliced, 1,309 of 250,000 samples changed.
+- Left of the 302 m: 208 m, all lines with no wall in reality (the edge of the deck inside the car park, and the underpass below the Johan van Hasseltweg).
+
+## No street front goes missing from a hand-made model unseen (2026-12-25)
+
+- **Why:** eight fronts were missing from the Overtoom's rows. A registered building can have two street fronts, or run on round a corner; a model takes the whole building off the map, so a front left out is a hole. `check:hidden-houses`
+  could not see it: it trusts the outline the model was built on.
+- `npm run check:missing-fronts` (`scripts/landmarks/missing-fronts.ts`, `src/canalRecall/landmarks/missingFronts.ts`) walks every hidden building's registered outline and counts pieces of 3 m or more where no model stands and a rider can
+  see it. Anything of a model over 0.3 m closes a spot, so an arcade or a live shop's void is no hole, and a line between two houses is skipped. Metres per model are in `missing-fronts.known.json` and may only fall. It is in the gate.
+- First run: 348 pieces on 123 of 2,164 models. The 83 on hand-made rows were read beside a street photo; 21 on 19 rows were real holes and are built (Beethoven-, Marnix-, Spaarndammer-, Sarphati- and F. Bolstraat, Admiraal de
+  Ruijterweg, Da Costakade, Vijzelgracht, Kloveniersburgwal and six Overtoom rows). Left: 327 on 105 models.
+- `founded()` takes the highest foot that goes down with the walls, for a front whose basement windows start just over the pavement.
 ## Augustinuskerk, Maranathakerk, Weteringkerk and Evangelisch Centrum get real models (2026-12-26)
 
 - **Models:** `augustinuskerk-amstelveenseweg` (1935, 7,200 triangles), `maranathakerk` (Hunzestraat, 1955, 4,500), `weteringkerk` (Veluwelaan, 1969, 2,800) and `evangelisch-centrum-oost`
@@ -270,6 +288,9 @@ whole street has its own houses, but for the ones that already had their own mod
 - **Bands stop at a shop:** white bands and stone courses at street height ran across the shop glass on five fronts. Write them per wall piece there.
 - **Hotel windows (no. 519):** drawn as flat panels on raised strips they failed `check:window-stickers`; real openings between raised strips pass.
 - **Back walls:** four rows have openings read from the photo; 24 pieces of wall are confirmed blank or hidden, each with its panorama.
+- **Eight fronts that were missing.** Some registered buildings have two street fronts, or run on round a corner, and only one was built, so the
+  street had a hole: nos. 29 (Umami), 31 (half of it), 72, 353 and 363, and three side-street fronts at nos. 123, 255 and 499. Found by walking each
+  building outline along the row's front line and measuring what no front covers (at least 3 m); the older rows show ten more small readings of 3 to 7 m, not looked at.
 ## Kerbs meet the street (2026-12-25)
 
 David, Saltetstraat: "notice kerb on the left looks like part meets the street, parts doesn't"; 23 December, Burgemeester De Vlugtlaan: the shadow "is non-continuous on the bike path".

@@ -3,6 +3,82 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Volewijkshof comes down to the market",
+      "text": "In Noord, the Volewijkshof stood almost four metres above the Mosveld, on a bank of pale ground. Its shops and escalators now meet the market. The glass front on the square, the wall on the Wingerdweg and the wall round the car park on its roof are built too.",
+      "where": [
+        4.91431354,
+        52.39102771
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-volewijkshof-passage-before.jpg",
+          "alt": "Shops and escalators on a white bank above the market",
+          "caption": "The escalators on the Mosveld — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.1,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-volewijkshof-passage-after.jpg",
+          "alt": "The same shops and escalators level with the pavement",
+          "caption": "The escalators on the Mosveld — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-volewijkshof-square-before.jpg",
+          "alt": "A bare bank of ground beside the brick tower",
+          "caption": "The square — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              0.6,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-volewijkshof-square-after.jpg",
+          "alt": "A long glass shop front under a brick band beside the tower",
+          "caption": "The square — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "House fronts that were missing",
+      "text": "Some hand-made houses have a front on two streets, and only one had been built, so the other street had a gap you could look through. Twenty-one of those fronts are built now, on the Overtoom, Beethovenstraat, Marnixstraat, Kloveniersburgwal and six other streets. This one is James Place on the Noorderstraat, round the corner from the Vijzelgracht.",
+      "where": [
+        4.892012,
+        52.361509
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-james-place-front-before.jpg",
+          "alt": "A gap in the street where a house should be, with a view of the yards behind",
+          "caption": "Noorderstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.0,
+              0.6,
+              0.58
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-james-place-front-after.jpg",
+          "alt": "A brick front with a wooden door and the name James Place on a white board",
+          "caption": "Noorderstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The Augustinuskerk and three more churches get their real shape",
       "text": "The Augustinuskerk on the Amstelveenseweg has its deep porch between pink brick piers, the round window, the bishop above it and the clock tower. The Maranathakerk in the Rivierenbuurt is the eight-sided hall with tall windows and a green copper roof. The Weteringkerk on the Veluwelaan has its tall brick wall ends, glass blocks and a bell in a ring, and the Evangelisch Centrum in Oost its gables, timber strips and red corner tower. All four were plain blocks.",
       "where": [
