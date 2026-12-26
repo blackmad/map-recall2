@@ -6,6 +6,7 @@
  * Levels: 0 within NEAR_M of the rider, 1 within MID_M, 2 beyond; a room is drawn when its glass faces the camera and
  * its front is in view. Until a trade's file has arrived a room is its bare painted shell, never a hole.
  */
+import { TIME } from '../look/timeOfDay.js';
 import { posterPacks } from './density.js';
 import { layoutRoom, recipeFor, type Item, type Recipe } from './layout.js';
 import type { Trade } from './common.js';
@@ -57,6 +58,8 @@ void main() {
   vW = w.xyz;
   gl_Position = projectionMatrix * modelViewMatrix * w;
 }`;
+/** Evening and night: the shop's lamps are warmer (look/timeOfDay.ts). By day no text. */
+const WARM = TIME ? ` * vec3(${TIME.kit.map(v => v.toFixed(3)).join(', ')})` : '';
 const FRAGMENT = /* glsl */`
 uniform vec3 eye; uniform float exposure; uniform sampler2D labels; uniform sampler2D shopArt; uniform sampler2D crust;
 varying vec3 vCol; varying vec3 vN; varying vec3 vW; varying float vFlags; varying vec3 vLabel;
@@ -71,7 +74,7 @@ void main() {
   vec3 v = normalize(eye - vW), n = normalize(vN), h = normalize(v + vec3(0.0, 0.0, 1.0));
   float f = pow(1.0 - max(0.0, dot(n, v)), 4.0);
   c += gloss * (0.55 * pow(max(0.0, dot(n, h)), 42.0) + 0.16 * f) * vec3(1.0, 0.97, 0.92);
-  c *= exposure * mix(1.0, 1.35, glow);
+  c *= exposure * mix(1.0, 1.35, glow)${WARM};
   gl_FragColor = vec4(c, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -103,7 +106,7 @@ void main() {
     else if (vPat < 2.5 && vPat > 1.5) { vec2 q = vRoom.xy / 0.6; c *= 0.97 + 0.06 * hash(floor(q)); c *= 1.0 - 0.22 * max(joint(q.x + 0.5, 0.005), joint(q.y + 0.5, 0.005)); }
     else if (vPat > 2.5) { vec2 q = vRoom.xy / 0.4; float k = mod(floor(q.x) + floor(q.y), 2.0), a = max(fwidth(q.x), fwidth(q.y)); c = mix(c, vPat > 3.5 ? c * 0.3 : vec3(0.93, 0.42, 0.5), k * 0.62 * (1.0 - smoothstep(0.5, 1.5, a)) + 0.31 * smoothstep(0.5, 1.5, a)); }
   } else if (vFace.y > 1.5 && vPat > 0.5) c *= 1.0 - 0.16 * joint((vFace.y > 2.5 ? vRoom.y : vRoom.x) / 0.3, 0.012);
-  gl_FragColor = vec4(c * vLight * exposure, 1.0);
+  gl_FragColor = vec4(c * vLight * exposure${WARM}, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
@@ -117,9 +120,16 @@ void main() {
   vec3 v = normalize(eye - vW), n = normalize(vN), r = reflect(-v, n);
   float f = 0.03 + 0.62 * pow(1.0 - abs(dot(n, v)), 3.6);
   vec3 c = mix(vec3(0.50, 0.44, 0.40), vec3(0.74, 0.85, 0.96), smoothstep(-0.02, 0.38, r.z));
-  gl_FragColor = vec4(c, f);
+  gl_FragColor = vec4(c${TIME ? ` * ${TIME.ambient.toFixed(3)}` : ''}, f);
   #include <colorspace_fragment>
 }`;
+
+/** How far a lit shop's light reaches past the sides of its glass and out over the pavement (m). */
+const SPILL_M = [0.8, 3.6] as const;
+const SPILL_VERTEX = 'varying vec2 vAt; void main() { vAt = position.xy; gl_Position = projectionMatrix * modelViewMatrix * (instanceMatrix * vec4(position, 1.0)); }';
+const SPILL_FRAGMENT = /* glsl */`
+varying vec2 vAt;
+void main() { float side = 1.0 - smoothstep(0.24 + 0.1 * vAt.y, 0.5, abs(vAt.x)), out1 = 1.0 - vAt.y; gl_FragColor = vec4(vec3(${(TIME?.spill ?? [0, 0, 0]).map(v => v.toFixed(3)).join(', ')}) * side * out1 * out1, 1.0); }`;
 
 const PATTERN = { plain: 0, planks: 1, tiles: 2, checker: 3, board: 4, panels: 1 } as const;
 type Placed = { room: KitRoom; recipe: Recipe; items: Item[]; row: number; z: number; /** Climb of the floor to the back (floorClimb); undefined until the ground is known. */ climb?: number; level: number; /** Far enough off for plain goods deep inside. */ plain?: boolean; /** Centre of the glass, for distance and view. */ cx: number; cy: number; r: number };
@@ -185,6 +195,8 @@ export class RoomKitLayer {
   private readonly batches = new Map<string, Batch>();
   private readonly module = new Map<string, { pack: Pack; m: PackModule }>();
   private readonly palette: any; private readonly material: any; private readonly shell: any; private readonly shadow: any; private readonly glass: any;
+  /** Evening and night: the lit shop's light on the pavement before it, one draw; empty by day. */
+  private readonly spill: any[] = [];
   private readonly uniforms: { palette: { value: any }; labels: { value: any }; shopArt: { value: any }; crust: { value: any }; eye: { value: any }; exposure: { value: number }; unitM: { value: number } };
   private rows = 0; private readonly rowOf = new Map<string, number>(); private dirty = true; private shown = '';
   readonly stats = { rooms: 0, drawnRooms: 0, instances: 0, draws: 0, triangles: 0, bytes: 0, packKB: 0, packMs: 0, fillMs: 0, levels: [0, 0, 0] };
@@ -199,6 +211,10 @@ export class RoomKitLayer {
     this.shadow = this.instanced(flat([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]), make('varying vec2 vUv2; void main() { vUv2 = position.xy; gl_Position = projectionMatrix * modelViewMatrix * (instanceMatrix * vec4(position, 1.0)); }', SHADOW_FRAGMENT, { transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), 'shadow', false);
     this.glass = this.instanced(flat([0.5, 0, 0, -0.5, 0, 0, -0.5, 0, 1, 0.5, 0, 1], [0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]), make('varying vec3 vW; varying vec3 vN; void main() { vec4 w = instanceMatrix * vec4(position, 1.0); vW = w.xyz; vN = normalize(mat3(instanceMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * w; }', GLASS_FRAGMENT, { transparent: true, depthWrite: false }), 'glass', false);
     this.shadow.mesh.renderOrder = 1; this.glass.mesh.renderOrder = 2;
+    if (TIME) {
+      const spill = this.instanced(flat([-0.5, 0, 0, -0.5, 1, 0, 0.5, 1, 0, 0.5, 0, 0], [0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]), make(SPILL_VERTEX, SPILL_FRAGMENT, { transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16 }), 'spill', false);
+      spill.mesh.renderOrder = 1; this.spill.push(spill);
+    }
   }
   private instanced(geometry: any, material: any, name: string, rows: boolean): Batch {
     const THREE = this.THREE, mesh = new THREE.InstancedMesh(geometry, material, 16), row = new THREE.InstancedBufferAttribute(new Float32Array(16), 1);
@@ -242,9 +258,9 @@ export class RoomKitLayer {
   /** Compile the kit's programs while the ride loads, not in the first frame that shows a shop. `compile` must be the shared
    *  frame's: a program is keyed by the scene's lights, fog and tone curve, so one built against a bare scene is never used. */
   warm(compile: (object: any) => void): void {
-    const spare = this.instanced(new this.THREE.BufferGeometry(), this.material, 'warm', true), held = [this.shell, this.shadow, this.glass, spare].map(b => { const v = b.mesh.visible; b.mesh.visible = true; return v; });
+    const spare = this.instanced(new this.THREE.BufferGeometry(), this.material, 'warm', true), held = [this.shell, this.shadow, this.glass, ...this.spill, spare].map(b => { const v = b.mesh.visible; b.mesh.visible = true; return v; });
     compile(this.root);
-    [this.shell, this.shadow, this.glass, spare].forEach((b, i) => { b.mesh.visible = held[i]; }); this.root.remove(spare.mesh); spare.mesh.geometry.dispose();
+    [this.shell, this.shadow, this.glass, ...this.spill, spare].forEach((b, i) => { b.mesh.visible = held[i]; }); this.root.remove(spare.mesh); spare.mesh.geometry.dispose();
   }
   /** Fetch a sheet of pictures when the first mesh that shows it is made, once. */
   private sheet(slot: 'shopArt' | 'crust', file: string): void {
@@ -295,7 +311,7 @@ export class RoomKitLayer {
     this.shown = key; this.dirty = false; this.fill(list);
   }
   private fill(list: Placed[]): void {
-    const t0 = performance.now(), THREE = this.THREE, all = [this.shell, this.shadow, this.glass, ...this.batches.values()];
+    const t0 = performance.now(), THREE = this.THREE, all = [this.shell, this.shadow, this.glass, ...this.spill, ...this.batches.values()];
     for (const b of all) b.used = 0; this.made = 0;
     const levels = [0, 0, 0], ox = this.root.position.x, oy = this.root.position.y;
     const add = (b: Batch, row: number, e: number[]): void => {
@@ -318,14 +334,18 @@ export class RoomKitLayer {
         if (it.shadow && p.level < 2) add(this.shadow, 0, mat(it.x, it.y + it.shadow[1], it.z + 0.004 + up, 0, it.shadow[0] + 0.22, it.shadow[1] + 0.22, 1));
       }
       if (p.level < 2) for (const [x0, x1] of room.bays) add(this.glass, 0, mat((x0 + x1) / 2, room.D - 0.02, 0, 0, x1 - x0, 1, room.H));
+      for (const spill of this.spill) for (const [x0, x1] of room.bays) {
+        const x = (x0 + x1) / 2, y = room.D + 1, g = this.opts.groundAt?.(room.at[0] + ax[0] * x + bx[0] * y, room.at[1] + ax[1] * x + bx[1] * y) ?? NaN;
+        if (Number.isFinite(g)) add(spill, 0, mat(x, room.D + 0.05, g - z + 0.05, 0, x1 - x0 + 2 * SPILL_M[0], SPILL_M[1], 1));
+      }
     }
     const s = this.stats; s.drawnRooms = list.length; s.rooms = [...this.rooms.values()].reduce((n, r) => n + r.length, 0); s.instances = 0; s.draws = 0; s.triangles = 0; s.levels = levels;
-    for (const b of [this.shell, this.shadow, this.glass, ...this.batches.values()]) {
+    for (const b of [this.shell, this.shadow, this.glass, ...this.spill, ...this.batches.values()]) {
       b.mesh.count = b.used; b.mesh.visible = b.used > 0; if (!b.used) continue;
       b.mesh.instanceMatrix.needsUpdate = true; if (b.row) b.row.needsUpdate = true;
       s.instances += b.used; s.draws++; s.triangles += b.used * b.mesh.geometry.index.count / 3;
     }
     s.fillMs = +(performance.now() - t0).toFixed(2);
   }
-  dispose(): void { for (const b of [this.shell, this.shadow, this.glass, ...this.batches.values()]) { b.mesh.geometry.dispose(); b.mesh.dispose(); } this.material.dispose(); this.palette.dispose(); this.root.removeFromParent(); }
+  dispose(): void { for (const b of [this.shell, this.shadow, this.glass, ...this.spill, ...this.batches.values()]) { b.mesh.geometry.dispose(); b.mesh.dispose(); } this.material.dispose(); this.palette.dispose(); this.root.removeFromParent(); }
 }

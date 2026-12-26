@@ -93,9 +93,9 @@ export function chimney(b: BuildingTools, F: FR, s: number, back: number, y: V2,
   if (pot) { slab(b, F.f, s, y[1] + 0.3, w * 0.42, pot * 0.7, w * 0.42, c.brick, -back - w * 0.21); poly(b, F.f, s, y[1] + 0.3 + pot * 0.7, [[-w * 0.3, 0], [w * 0.3, 0], [0, pot * 0.35]], w * 0.42, c.cap, -back - w * 0.21); }
 }
 /** Rusticated corner or pilaster strip: blocks `h` high with a groove between them, `d` m out, over a backing 5 cm less deep. */
-export function rusticated(b: BuildingTools, F: FR, s: number, w: number, [y0, y1]: V2, h: number, d: number, col: Col) {
+export function rusticated(b: BuildingTools, F: FR, s: number, w: number, [y0, y1]: V2, h: number, d: number, col: Col, joint: Col = col) {
   const n = Math.max(1, Math.round((y1 - y0) / h)), p = (y1 - y0) / n;
-  slab(b, F.f, s, y0, w - 0.02, y1 - y0, d - 0.045, col, 0);
+  slab(b, F.f, s, y0, w - 0.02, y1 - y0, d - 0.045, joint, 0);
   for (let k = 0; k < n; k++) slab(b, F.f, s, y0 + p * k, w, p - 0.06, d, col, 0);
 }
 /** Stairs up to a landing from both sides, iron rails, and a dark cellar door under the landing. */

@@ -79,7 +79,7 @@ test('sphereOnScreen: in front and inside the view (with its radius), not behind
 });
 
 // ------------------------------------------------------------------ residency by bytes (lane landmark-residency 2026-11-27)
-import { landmarkResidencyPolicy, LANDMARK_BUDGET_MB, LANDMARK_KEEP_M, LANDMARK_MAX_MODELS, pickEvictionsByBytes, residentBytes, type ByteResidentModel } from './landmarkResidency';
+import { keepSpareLevels, landmarkResidencyPolicy, LANDMARK_BUDGET_MB, LANDMARK_KEEP_M, LANDMARK_MAX_MODELS, pickEvictionsByBytes, residentBytes, type ByteResidentModel } from './landmarkResidency';
 import { geometryGpuBytes, levelGpuBytes, objectGpuBytes, textureGpuBytes } from './residentBytes';
 import { releaseVertexDataOnUpload } from './releaseVertexData';
 
@@ -194,4 +194,11 @@ test('resident bytes: a level is walked once, its texture bytes read live (the t
   delete level.userData.gpuParts;
   assert.equal(levelGpuBytes(level), 240 + 128 * 128 * 4, 'walked again once invalidated');
   assert.equal(levelGpuBytes(null), 0);
+});
+
+test('touch devices give back the level a model left; desktops keep it for the way back', () => {
+  assert.equal(keepSpareLevels('', true), false);
+  assert.equal(keepSpareLevels('', false), true);
+  assert.equal(keepSpareLevels('?landmarkSpares=1', true), true);
+  assert.equal(keepSpareLevels('?engine=own&landmarkSpares=0', false), false);
 });

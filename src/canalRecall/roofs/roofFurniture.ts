@@ -27,6 +27,37 @@ const DECK_HEX = ROOF_SLOT_TONES.terrace.hex;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
+/** How far outside its house a reading's middle may fall: the outlines and the aerial photo differ by a few decimetres. */
+export const FURNITURE_STRAY_M = 0.5;
+const M_LAT = 111_320;
+
+/**
+ * The reading carried onto the outline the house is drawn with. The items count from the FILED outline's first vertex
+ * (`filed`, lng/lat), the mesh places them from the DRAWN outline's (`drawn`, its polygons), and joggedFronts.ts may
+ * begin that ring elsewhere. A reading with an item beside the house was made on another outline (a merged pand split since,
+ * David's Brouwersgracht, 2026-12-26: an air conditioner and two skylights in the air): none of it can be placed, so none is drawn.
+ */
+export function furnitureOnOutline(items: readonly FurnitureItem[], filed: readonly number[] | undefined, drawn: readonly (readonly (readonly (readonly number[])[])[])[]): readonly FurnitureItem[] {
+  const from = drawn[0]?.[0]?.[0];
+  if (!items.length || !filed || !from) return items;
+  const k = M_LAT * Math.cos(filed[1] * Math.PI / 180), de = (filed[0] - from[0]) * k, dn = (filed[1] - from[1]) * M_LAT;
+  const moved = de || dn ? items.map(it => ({ ...it, e: it.e + de, n: it.n + dn })) : items;
+  const rings = drawn.map(polygon => polygon[0].map(p => [(p[0] - from[0]) * k, (p[1] - from[1]) * M_LAT] as const));
+  return moved.every(it => rings.some(ring => outsideBy(ring, it.e, it.n) <= FURNITURE_STRAY_M)) ? moved : [];
+}
+
+/** Metres from (x, y) to the ring; 0 inside it. */
+function outsideBy(ring: readonly (readonly [number, number])[], x: number, y: number): number {
+  let inside = false, near = Infinity;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j], [bx, by] = ring[i], dx = bx - ax, dy = by - ay;
+    if ((ay > y) !== (by > y) && x < dx * (y - ay) / dy + ax) inside = !inside;
+    const t = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+    near = Math.min(near, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+  }
+  return inside ? 0 : near;
+}
+
 /** A free-standing box centred at (cx, cy), long axis at `yawDeg` (east = 0, counter-clockwise). */
 function unitBox(sink: ExtraSink, cx: number, cy: number, l: number, w: number, yawDeg: number, z0: number, z1: number, hex: string): boolean {
   const t = yawDeg * Math.PI / 180, ux = Math.cos(t), uy = Math.sin(t), nx = -uy, ny = ux;

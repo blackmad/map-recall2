@@ -175,6 +175,13 @@ expectArticle('w754399963', 4.91706, 52.34512, 'Rembrandt Tower', /Rembrandt|199
 expectArticle('NL.IMBAG.Pand.0363100012236309', 4.90422, 52.35594, 'Huis met de Kabouters', /Kabouters|gnome|house/i);
 // A point join: the Koepelkerk's tag sits on nothing the tiles draw.
 expectArticle('w749586949', 4.89378, 52.37791, 'Ronde Lutherse Kerk', /Luther|church/i);
+// 26 Dec 2026: a restaurant named 84 buildings, a ferry and a football club one each (drop:wrong-building-articles).
+const { articleKey } = await import('../src/canalRecall/facts/articleFacts');
+const wrongArticles = new Set((JSON.parse(readFileSync('scripts/data/wrong-building-articles.json', 'utf8')) as { articles: Array<{ url: string }> }).articles.map(article => articleKey(article.url)));
+for (const key of publishedIndex.tiles) {
+  const tile = JSON.parse(gunzipSync(readFileSync(`${articleRoot}/${key}.json.gz`)).toString('utf8')) as BuildingArticleTile;
+  for (const [pand, article] of Object.entries(tile.buildings)) assert.ok(!wrongArticles.has(articleKey(article.u)), `${pand} carries the article ${article.t}, which is not about it`);
+}
 process.stdout.write(`${publishedIndex.tiles.length} article tiles published\n`);
 
 process.stdout.write('Building fact checks passed\n');

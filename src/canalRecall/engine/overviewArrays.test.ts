@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import * as THREE from 'three';
 import { decodeOverview, type OverviewData } from '../ownMap/overviewFormat';
 import { lineGeometry, polygonGeometry } from '../ownMap/layers';
-import { buildOverview, overviewRecipes, railGroups } from '../ownMap/overviewArrays';
+import { buildOverview, forUpload, overviewRecipes, railGroups } from '../ownMap/overviewArrays';
 import { rawTiles } from '../rendererShared/tiledGeometry';
 import { geometryOf, OverviewLayer, OVERVIEW_TILES, OVERVIEW_TILE_MIN_TRIANGLES } from './overviewLayer';
 
@@ -49,7 +49,15 @@ test('overview arrays: every geometry and its span tiles equal the main-thread b
     const make = reference[r.id];
     if (!make) { assert.equal(built[i].index.length, 0, `${r.id}: only an empty street class has no reference`); continue; }
     const ref = make(), g = geometryOf(built[i]);
-    sameGeometry(g, ref, r.id);
+    // The reference in the uploaded form, and that form read back as the shader does.
+    const at = (k: string) => ref.getAttribute(k)?.array as Float32Array | undefined;
+    sameGeometry(g, geometryOf(forUpload({ attributes: { position: at('position')!, aDir: at('aDir'), aCorner: at('aCorner') }, index: ref.index!.array as Uint32Array, sphere: [...ref.boundingSphere!.center.toArray(), ref.boundingSphere!.radius] as [number, number, number, number] })), r.id);
+    for (const k of Object.keys(ref.attributes)) {
+      const a = g.getAttribute(k), b = ref.getAttribute(k), off = k === 'aDir' ? 1 / 65_000 : 0;
+      let worst = 0;
+      for (let i = 0; i < b.count; i++) worst = Math.max(worst, Math.abs(a.getX(i) - b.getX(i)), Math.abs(a.getY(i) - b.getY(i)));
+      assert.ok(worst <= off, `${r.id}.${k}: ${worst} off`);
+    }
     const tiles = rawTiles(ref, OVERVIEW_TILES, OVERVIEW_TILE_MIN_TRIANGLES);
     assert.equal(!!built[i].tiles, !!tiles, `${r.id}: tiled`);
     if (tiles) {

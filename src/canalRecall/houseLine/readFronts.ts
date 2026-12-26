@@ -34,7 +34,7 @@ export interface ReadFrontsTable { version: 1; source: string; ids: Record<strin
   /** Free end walls of post-war rows and flats by 16-digit pand: windows and doors as a photo shows them (postwarKit/endWalls.ts parseReadEnd). */
   ends?: Record<string, string> }
 /** The gable shapes a photo reading names: roof planner shapes. */
-export const READ_GABLES = ['neck', 'bell', 'spout', 'step', 'cornice'] as const;
+export const READ_GABLES = ['neck', 'bell', 'spout', 'step', 'plain', 'cornice'] as const;
 export type ReadGable = typeof READ_GABLES[number];
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
