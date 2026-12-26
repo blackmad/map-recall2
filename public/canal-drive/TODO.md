@@ -634,6 +634,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
 
 - **Clear windows:** the glass of oriels on described rows is still one flat teal (`facadeOrnaments.ts`).
+- **Lighter fronts (2026-12-25), left:** 114 model builders still draw the kit's 4.5 cm sash bars (`windowKinds` default) where photos look like about 3 cm; move one row at a time to `SLIM`
+  beside its photo. Kalkmarkt 1-6's brick is redder than the photo. Oude Waal 17-21 is still busy: the grey blocks and black balconies are real.
 - 1,362 rows of 1945-1984 homes and 86 houses with a half window (a ground storey over a slope) are left.
 
 - **World recompile for the brick colours and roof edges** (`world:compile -- --changed`): near houses have them, baked shells do not.

@@ -32,7 +32,7 @@ const skyFragment = (time: TimeLook | null) => /* glsl */`
 uniform mat4 uInvProj;
 uniform vec3 uZenith;
 uniform vec3 uHorizon;
-${time ? 'uniform vec3 uSun; uniform vec3 uGlow;\n' : ''}varying vec2 vNdc;
+${time ? 'uniform vec3 uSun; uniform vec3 uGlow; uniform vec3 uGround;\n' : ''}varying vec2 vNdc;
 void main() {
   vec4 nearP = uInvProj * vec4(vNdc, -1.0, 1.0);
   vec4 farP = uInvProj * vec4(vNdc, 1.0, 1.0);
@@ -40,7 +40,9 @@ void main() {
   float elev = clamp(dir.z, 0.0, 1.0);
   float t = smoothstep(0.0, 0.52, elev);
   vec3 col = mix(uHorizon, uZenith, pow(t, 0.85));
-${time ? `  float s = max(0.0, dot(dir, uSun));
+${time ? `  // Under the horizon the far ground, not the glowing haze: a hair crack between two pavings must not shine.
+  col = mix(col, uGround, smoothstep(0.02, 0.12, -dir.z));
+  float s = max(0.0, dot(dir, uSun));
   col = mix(col, uGlow, ${n(time.glow.strength)} * pow(s, ${n(time.glow.power)}));
   col = mix(col, mix(uGlow, vec3(1.0), 0.75), smoothstep(${n(time.glow.disc)}, ${n(time.glow.disc + (1 - time.glow.disc) * 0.12)}, s));
 ${time.glow.stars ? `  vec2 sky = vec2(atan(dir.y, dir.x) * 34.0, dir.z * 40.0), cell = floor(sky), at = fract(sky) - 0.5;
@@ -69,7 +71,7 @@ export function createSkyGradient(THREE: any, zenithHex: string = SKY.zenith, ho
       uInvProj: { value: invProj },
       uZenith: { value: new THREE.Color(zenithHex) },
       uHorizon: { value: new THREE.Color(horizonHex) },
-      ...(time ? { uSun: { value: new THREE.Vector3(...sunDirection(time.rig.sunAzimuthDeg, time.rig.sunElevationDeg)) }, uGlow: { value: new THREE.Color(time.glow.colour) } } : {}),
+      ...(time ? { uSun: { value: new THREE.Vector3(...sunDirection(time.rig.sunAzimuthDeg, time.rig.sunElevationDeg)) }, uGlow: { value: new THREE.Color(time.glow.colour) }, uGround: { value: new THREE.Color(time.mirrored.street) } } : {}),
     },
     depthTest: true,
     depthWrite: false,

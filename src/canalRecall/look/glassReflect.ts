@@ -20,7 +20,7 @@
  * Flag off, or a material without the extra: no variant, define, program key or shader text changes (cityLook.ts
  * `reflect` is never set). GLBs without the tag are byte-identical (scripts/landmarks/glass-finish-tags.ts).
  */
-import { CLEAR_GLASS, CLEAR_WINDOWS } from './clearWindows.ts';
+import { CLEAR_GLASS, CLEAR_WINDOWS, SOFT_GLASS } from './clearWindows.ts';
 import { HOME_BLIND_UP, HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomView } from './homeRooms.ts';
 import { SKY } from './sunny.ts';
 import { TIME, type TimeLook } from './timeOfDay.ts';
@@ -637,7 +637,8 @@ export const glassViewCoherentInto = (n0: readonly number[], v: readonly number[
  * Kalverstraat: "what's with the very blurry building on the right?"). Metres; `minNv` fades the detail at grazing views;
  * `stepM` shifts the storeys from house to house, so a wide pane does not read as a punched sheet (Madame Tussauds).
  */
-export const GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
+/** With the lighter glass (clearWindows.ts) the row stands further off (most of these models line a quay), so upper windows show sky above its roofs. */
+export const GLASS_ROW = { streetM: SOFT_GLASS ? 18 : 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
 const rowHash = (k: number) => fract(Math.sin(k * 12.9898) * 43758.5453);
 /** The reflected row (linear): `r` the reflected direction, `n` the pane's normal, `at` the pixel (metres, z up), `dist` its distance from the eye. */
 export function glassRowInto(r: readonly number[], n: readonly number[], at: readonly number[], dist: number, out: number[], P: GlassViewParams = GLASS_VIEW_COHERENT): void {
@@ -698,8 +699,13 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   float darkFloor = ${hasDepth ? '0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))' : '0.0'};
   float R = s >= cs && s < cs + ${f(P.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f(P.reflMin)} + ${f(P.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
 ${time ? `  // Somebody in: by house first, then by window; a street room by its house (homeRooms.ts reads the same).
+#ifdef CITY_SLOT
+  // A hand-made model is one record for a whole row of houses: each pane is its own.
+  float cityLampOn = step(fract(${coherent ? 'cityW' : 'hash'} * 71.9), ${f(time.home.houses * time.home.upper)});
+#else
   float cityIn = step(fract(${coherent ? 'house' : 'hash'} * 57.3), ${f(time.home.houses)});
   float cityLampOn = cityIn * (ground > 0.5 ? step(fract(${coherent ? 'house' : 'hash'} * 91.1), ${f(time.home.street)}) : step(fract(${coherent ? 'cityW' : 'hash'} * 71.9), ${f(time.home.upper)}));
+#endif
   vec3 cityCoverL = mix(vec3(${f(time.ambient)}), ${v3(time.curtain)}, cityLampOn);
 ` : ''}  vec3 roomC = ${v3(linHex(P.interior))} * (1.0 + ${f(P.spread)} * (2.0 * fract(${coherent ? 'cityW' : 'hash'} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
@@ -736,7 +742,7 @@ ${time ? `  // Somebody in: by house first, then by window; a street room by its
   }${time ? ` else roomC = mix(roomC * ${f(time.ambient)}, ${v3(time.lamp)} * 0.5, cityLampOn);` : ''}` : ''}${home ? `
 #ifndef CITY_SLOT${homeRoomView(P, time)}
 #endif` : ''}
-  vec3 o = mix(roomC, env, R);
+${time ? '  R *= 1.0 - 0.6 * cityLampOn; // a lit room drowns what the glass mirrors\n' : ''}  vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f(P.coverMaxM)}` : ''}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f(P.fadePx[0])}, ${f(P.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);

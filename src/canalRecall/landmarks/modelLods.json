@@ -14243,15 +14243,15 @@
   }
  },
  "kalkmarkt-1-6": {
-  "sourceHash": "2cf8262d3de066ae",
+  "sourceHash": "279380f2da3312d0",
   "buildVersion": 2,
-  "bytes": 81628,
-  "triangles": 4068,
+  "bytes": 82064,
+  "triangles": 4076,
   "lod2": {
-   "sourceHash": "2cf8262d3de066ae",
+   "sourceHash": "279380f2da3312d0",
    "buildVersion": 6,
-   "bytes": 18372,
-   "triangles": 600,
+   "bytes": 18400,
+   "triangles": 599,
    "cap": 600
   }
  },
@@ -14268,15 +14268,15 @@
   }
  },
  "oude-waal-17-21": {
-  "sourceHash": "8997264ff57381b3",
+  "sourceHash": "b18dd05ffb48ec93",
   "buildVersion": 2,
-  "bytes": 100540,
-  "triangles": 4106,
+  "bytes": 102544,
+  "triangles": 4174,
   "lod2": {
-   "sourceHash": "8997264ff57381b3",
+   "sourceHash": "b18dd05ffb48ec93",
    "buildVersion": 6,
-   "bytes": 26472,
-   "triangles": 1037
+   "bytes": 27228,
+   "triangles": 1078
   }
  },
  "oude-waal-13-16": {
@@ -14386,15 +14386,15 @@
   }
  },
  "brouwersgracht-82-86": {
-  "sourceHash": "7d48105cd08908d8",
+  "sourceHash": "c96abffdb390bd12",
   "buildVersion": 2,
-  "bytes": 62344,
+  "bytes": 63016,
   "triangles": 2775,
   "lod2": {
-   "sourceHash": "7d48105cd08908d8",
+   "sourceHash": "c96abffdb390bd12",
    "buildVersion": 6,
-   "bytes": 15844,
-   "triangles": 537
+   "bytes": 15808,
+   "triangles": 538
   }
  },
  "weteringschans-165": {
@@ -20597,14 +20597,14 @@
   "buildVersion": 3,
   "bytes": 148660,
   "triangles": 8423,
+  "far": true,
   "lod2": {
    "sourceHash": "a8c2ff9c10ee0fe7",
    "buildVersion": 6,
    "bytes": 14644,
    "triangles": 383,
    "cap": 320
-  },
-  "far": true
+  }
  },
  "ove-182-198": {
   "sourceHash": "9cf1a6fb6a3f254e",
@@ -20761,6 +20761,7 @@
   "buildVersion": 2,
   "bytes": 99520,
   "triangles": 4911,
+  "lod1SourceHash": "49e938b3518a75fd",
   "lod2": {
    "sourceHash": "b99ff98a1c3d54ed",
    "buildVersion": 6,
@@ -20768,8 +20769,7 @@
    "triangles": 357,
    "cap": 320,
    "lod1SourceHash": "49e938b3518a75fd"
-  },
-  "lod1SourceHash": "49e938b3518a75fd"
+  }
  },
  "ove-367-387": {
   "sourceHash": "a6f6b4075c2bdebc",

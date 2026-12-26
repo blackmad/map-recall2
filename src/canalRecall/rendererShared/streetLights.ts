@@ -37,7 +37,7 @@ varying float vNear;
 void main() {
   vec4 at = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   gl_Position = at;
-  gl_PointSize = clamp(pixels * 1.5 / at.w, 3.0, pixels * 0.16);
+  gl_PointSize = clamp(pixels * 0.95 / at.w, 3.0, pixels * 0.075);
   vNear = 1.0 - smoothstep(${(REACH_M * 0.6).toFixed(1)}, ${REACH_M.toFixed(1)}, at.w);
 }`;
 const HEAD_FRAGMENT = /* glsl */`
@@ -46,8 +46,8 @@ varying float vNear;
 void main() {
   float r = length(gl_PointCoord - 0.5) * 2.0;
   if (r > 1.0) discard;
-  float core = 1.0 - smoothstep(0.10, 0.22, r), halo = pow(1.0 - r, 2.6);
-  gl_FragColor = vec4((mix(colour, vec3(1.0, 0.95, 0.85), core) * core + colour * halo * 0.42) * strength * vNear, 1.0);
+  float core = 1.0 - smoothstep(0.08, 0.2, r), halo = pow(1.0 - r, 2.6);
+  gl_FragColor = vec4((mix(colour, vec3(1.0, 0.95, 0.85), core) * core + colour * halo * 0.38) * strength * vNear, 1.0);
 }`;
 const POOL_VERTEX = /* glsl */`
 attribute float strength;

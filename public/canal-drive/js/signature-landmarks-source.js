@@ -50,6 +50,7 @@ import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../..
 // Landmarks from the air (lane R4-B #244): lod2 stand-ins and one batched draw for them.
 import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
 import { drapeFoot, prepareFoot, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
+import { preparePanes } from '../../../src/canalRecall/landmarks/modelPanes.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
@@ -972,7 +973,7 @@ export class SignatureLandmarks {
         // that streams in mid-ride no longer links its shaders inside a draw.
         this._fadeOptOut(spec, gltf.scene);
         if (level === 'lod2' && gltf.scene) this._prepareLod2(gltf.scene);
-        else if (gltf.scene) { this._mergeShared(spec, gltf.scene); if (!spec.sharedModel) prepareFoot(THREE, gltf.scene); }
+        else if (gltf.scene) { this._mergeShared(spec, gltf.scene); if (!spec.sharedModel) { prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene); } }
         (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene)).then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
@@ -1874,7 +1875,7 @@ export class SignatureLandmarks {
     if (this._mergeSharedFlag === undefined) this._mergeSharedFlag = !!this.sharedFrame && flagOn('landmarkMergeShared');
     if (this._mergeSharedFlag && gltf.scene?.userData.recipeLook) mergeSiblingsByMaterial(gltf.scene, THREE);
     // One geometry for every instance: the foot keeps the model's own floor (no street to follow).
-    if (gltf.scene) prepareFoot(THREE, gltf.scene);
+    if (gltf.scene) { prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene); }
     return gltf;
   }
 
@@ -2027,7 +2028,7 @@ export class SignatureLandmarks {
       if (level === 'lod1') this._mergeLevel(scene);
       this._fadeOptOut(spec, scene);
       if (level === 'lod2') this._prepareLod2(scene);
-      else { this._mergeShared(spec, scene); prepareFoot(THREE, scene); }
+      else { this._mergeShared(spec, scene); prepareFoot(THREE, scene); preparePanes(THREE, scene); }
       // As for a first load: its programs compile before the swap, not inside the frame that shows it.
       this._precompile(scene).then(() => {
         if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }

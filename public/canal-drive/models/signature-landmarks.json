@@ -381047,20 +381047,20 @@
         "depthMetres": 22.937684059143066,
         "depthCoverage": 0.5409831146024309
       },
-      "triangles": 17918,
-      "bytes": 256376,
+      "triangles": 17949,
+      "bytes": 256576,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2cf8262d3de066ae",
+        "sourceHash": "279380f2da3312d0",
         "buildVersion": 2,
-        "bytes": 81628,
-        "triangles": 4068
+        "bytes": 82064,
+        "triangles": 4076
       },
       "lod2": {
-        "sourceHash": "2cf8262d3de066ae",
+        "sourceHash": "279380f2da3312d0",
         "buildVersion": 6,
-        "bytes": 18372,
-        "triangles": 600,
+        "bytes": 18400,
+        "triangles": 599,
         "cap": 600
       }
     },
@@ -381561,20 +381561,20 @@
         "depthMetres": 28.82753086090088,
         "depthCoverage": 1.0114923109088028
       },
-      "triangles": 18301,
-      "bytes": 271940,
+      "triangles": 18497,
+      "bytes": 274432,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8997264ff57381b3",
+        "sourceHash": "b18dd05ffb48ec93",
         "buildVersion": 2,
-        "bytes": 100540,
-        "triangles": 4106
+        "bytes": 102544,
+        "triangles": 4174
       },
       "lod2": {
-        "sourceHash": "8997264ff57381b3",
+        "sourceHash": "b18dd05ffb48ec93",
         "buildVersion": 6,
-        "bytes": 26472,
-        "triangles": 1037
+        "bytes": 27228,
+        "triangles": 1078
       }
     },
     "oude-waal-13-16": {
@@ -385071,19 +385071,19 @@
         "depthCoverage": 0.6990204237203682
       },
       "triangles": 12842,
-      "bytes": 181808,
+      "bytes": 181852,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7d48105cd08908d8",
+        "sourceHash": "c96abffdb390bd12",
         "buildVersion": 2,
-        "bytes": 62344,
+        "bytes": 63016,
         "triangles": 2775
       },
       "lod2": {
-        "sourceHash": "7d48105cd08908d8",
+        "sourceHash": "c96abffdb390bd12",
         "buildVersion": 6,
-        "bytes": 15844,
-        "triangles": 537
+        "bytes": 15808,
+        "triangles": 538
       }
     },
     "weteringschans-165": {

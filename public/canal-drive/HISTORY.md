@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Lighter window glass, a window at a time on models too (2026-12-25)
+
+- **Why:** David on four fronts (Brouwersgracht 86, Kalkmarkt 1-6, a street in West, Oude Waal 17-21): "looks a bit heavy", "something busy". Beside flat street photos
+  the cream frame widths are right. Two things were wrong: the clear windows of 23 December went nearly black, and on hand-made models all glass was one flat sheet, because a
+  model has no window table. 2,067 of 2,224 custom models have window glass.
+- **Glass** (`look/clearWindows.ts`, on by default, `?softGlass=0` draws the darker one): paler room behind the pane, more sky and more blinds or curtains (43 % of panes, was 36 %).
+  David picked this level from pictures of all four places; a lighter one turned foggy on ordinary streets.
+- **Models** (`landmarks/modelPanes.ts`): each connected piece of flat upright glass is a pane, with its place, width and hash in a 4-byte `pane` attribute set at load, so it gets
+  its own sky, blind or curtain. A pane over 6 m wide and the lod2 models keep the plain view.
+- **Bars:** the 4.5 cm sash bar was only the kit's default. The photos look like about 3 cm with one thicker rail in the middle (`SLIM` in `canal-monument-row-kit.ts`, `mid` in
+  `modern-front-kit.ts`). Only the three rows David named are rebuilt with it, and Oude Waal's yellow is lemon now.
+- The flat glass of described rows is baked into the world cells, so it changes with the next world compile, and `?softGlass=0` does not reach it.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand} from './hand-block-kit';
-import {front, line, pair, windowKinds} from './canal-monument-row-kit';
+import {front, line, pair, SLIM, windowKinds} from './canal-monument-row-kit';
 import {planPrism} from './canted-bay-kit';
 import {gableFace, gableSeat, scrollNeckGable, type V2} from './canal-gables';
 import {at, entablature, fan, ironRail, joinRow, quayRow, raiseRow, ribbon, stoop, surround, urn, type RowSource} from './quay-row-kit';
@@ -20,7 +20,7 @@ import source from './kalkmarkt-1-6-footprints.json';
  * The neon and posters in the tattoo shop's windows are left off; rear walls are inferred (no panorama reaches the courts).
  */
 const C = {h6: 'red', h5: 'bronze', h4: 'greyBrick', h3: 'brick', h1: 'pink', cream: 'ochre', leaf: 'green', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
-const {SASH, DOOR} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark);
+const {SASH, DOOR} = windowKinds(C.frame, C.dark, SLIM), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark, SLIM);
 type Rows = [number, number][];
 
 export function buildKalkmarkt16(_w: number, _d: number, b: BuildingTools) {
