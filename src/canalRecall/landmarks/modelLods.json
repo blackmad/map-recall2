@@ -21948,5 +21948,43 @@
    "triangles": 739,
    "lod1SourceHash": "9a060f932def1c02"
   }
+ },
+ "corantijnstraat-2": {
+  "sourceHash": "ef40fa040be482a7",
+  "buildVersion": 3,
+  "bytes": 97612,
+  "triangles": 5653,
+  "far": true,
+  "lod2": {
+   "sourceHash": "ef40fa040be482a7",
+   "buildVersion": 6,
+   "bytes": 22128,
+   "triangles": 981
+  }
+ },
+ "willem-witsenstraat-12": {
+  "sourceHash": "ff34581900c406f6",
+  "buildVersion": 2,
+  "bytes": 74592,
+  "triangles": 3673,
+  "lod2": {
+   "sourceHash": "ff34581900c406f6",
+   "buildVersion": 6,
+   "bytes": 12060,
+   "triangles": 365
+  }
+ },
+ "tweede-boerhaavestraat-51": {
+  "sourceHash": "3888acdd06873d1c",
+  "buildVersion": 3,
+  "bytes": 164144,
+  "triangles": 9399,
+  "far": true,
+  "lod2": {
+   "sourceHash": "3888acdd06873d1c",
+   "buildVersion": 6,
+   "bytes": 24724,
+   "triangles": 1064
+  }
  }
 }

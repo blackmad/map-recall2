@@ -3,6 +3,55 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Three more schools rebuilt from street photos",
+      "text": "The school on the corner of the Corantijnstraat is yellow brick again, with its stepped top, round brick boxes over the doors and white corner windows. The Willemspark school at Willem Witsenstraat 12 has its white window bays, red awning and stairs climbing across the front, like its twin next door. The long double school at Tweede Boerhaavestraat 47 to 51 has its two colours of brick, round arches and pointed door canopies. All three were plain boxes with rows of equal windows.",
+      "where": [
+        4.913758,
+        52.35995
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-boerhaavestraat-school-before.jpg",
+          "alt": "A long brick wall with wide dark window bands",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-boerhaavestraat-school-after.jpg",
+          "alt": "The same school with arches in yellow brick, small window panes and a pointed canopy over the door",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemspark-school-before.jpg",
+          "alt": "A brown box with rows of equal windows behind young trees",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemspark-school-after.jpg",
+          "alt": "The same school in pale blocks with hanging window bays and a stair window",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-corantijnstraat-school-before.jpg",
+          "alt": "A dark brown box with small square windows behind a hedge",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.31,
+              0.0,
+              0.3,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-corantijnstraat-school-after.jpg",
+          "alt": "The same corner in yellow brick with a stepped top and white corner window",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [

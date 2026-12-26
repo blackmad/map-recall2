@@ -558724,6 +558724,306 @@
         "triangles": 739,
         "lod1SourceHash": "9a060f932def1c02"
       }
+    },
+    "corantijnstraat-2": {
+      "id": "corantijnstraat-2",
+      "name": "Corantijnstraat 2, primary school",
+      "modelUrl": "./models/corantijnstraat-2.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012080308",
+        "tower:0363100012080308"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.85259564,
+          52.36204847
+        ],
+        "headingDegrees": 89,
+        "lengthMetres": 52.4,
+        "widthMetres": 15.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.852595,
+          52.362048
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012080308 (CC0, built 1924) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2021, 2023 and 2024 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "attribution": {
+        "title": "Corantijnstraat 2, primary school, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002064_pano_0000_004171/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Texture-free geometry on the BAG pand 0363100012080308 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "bagYear": 1924,
+      "heightMetres": 15.5,
+      "galleryView": {
+        "yawDeg": 110,
+        "pitchDeg": 16
+      },
+      "materialOverrides": {
+        "brick": "#93835f",
+        "greyBrick": "#524840",
+        "white": "#ebe8de",
+        "concrete": "#e3e0d5",
+        "stone": "#57544e",
+        "red": "#6b3a2c",
+        "copper": "#8f9496",
+        "slate": "#5b5a57",
+        "dark": "#25282a",
+        "glass": "#4a5a66"
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -26.949811935424805,
+          -0.4800000488758087,
+          -8.07390022277832
+        ],
+        "max": [
+          27.05672264099121,
+          15.520000457763672,
+          8.457464218139648
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.852595,
+          52.362048
+        ],
+        "altitudeMetres": -0.4800000488758087,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 89,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 54.006534576416016,
+        "heightMetres": 16.00000050663948,
+        "depthMetres": 16.53136444091797,
+        "depthCoverage": 1.0875897658498663
+      },
+      "triangles": 20290,
+      "bytes": 252272,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ef40fa040be482a7",
+        "buildVersion": 3,
+        "bytes": 97612,
+        "triangles": 5653,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "ef40fa040be482a7",
+        "buildVersion": 6,
+        "bytes": 22128,
+        "triangles": 981
+      }
+    },
+    "willem-witsenstraat-12": {
+      "id": "willem-witsenstraat-12",
+      "name": "Willemspark school, Willem Witsenstraat 12",
+      "modelUrl": "./models/willem-witsenstraat-12.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012112226",
+        "tower:0363100012112226"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86973516,
+          52.35107127
+        ],
+        "headingDegrees": 86.6,
+        "lengthMetres": 20,
+        "widthMetres": 23.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.869728,
+          52.351071
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012112226 (CC0, built 1983) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2019 and 2022 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "attribution": {
+        "title": "Willemspark school, Willem Witsenstraat 12, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002457_pano_0000_000964/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Texture-free geometry on the BAG pand 0363100012112226 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "bagYear": 1983,
+      "heightMetres": 14.2,
+      "galleryView": {
+        "yawDeg": 250,
+        "pitchDeg": 16
+      },
+      "materialOverrides": {
+        "brick": "#988d7d",
+        "stone": "#c2beb4",
+        "concrete": "#8a8276",
+        "white": "#ecebe4",
+        "dark": "#25282a",
+        "glass": "#4a5a66",
+        "slate": "#5b5a57",
+        "copper": "#9aa0a3",
+        "red": "#c03426",
+        "green": "#7f9a92"
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.23103141784668,
+          -0.4800001084804535,
+          -12.360072135925293
+        ],
+        "max": [
+          10.938261032104492,
+          14.27770709991455,
+          13.018671035766602
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.869728,
+          52.351071
+        ],
+        "altitudeMetres": -0.4800001084804535,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 86.60000000000002,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 25.378743171691895,
+        "heightMetres": 14.757707208395004,
+        "depthMetres": 21.169292449951172,
+        "depthCoverage": 0.9008209553170712
+      },
+      "triangles": 16098,
+      "bytes": 209348,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ff34581900c406f6",
+        "buildVersion": 2,
+        "bytes": 74592,
+        "triangles": 3673
+      },
+      "lod2": {
+        "sourceHash": "ff34581900c406f6",
+        "buildVersion": 6,
+        "bytes": 12060,
+        "triangles": 365
+      }
+    },
+    "tweede-boerhaavestraat-51": {
+      "id": "tweede-boerhaavestraat-51",
+      "name": "Tweede Boerhaavestraat 47-51, former school",
+      "modelUrl": "./models/tweede-boerhaavestraat-51.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012236586",
+        "tower:0363100012236586"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91376055,
+          52.35992704
+        ],
+        "headingDegrees": 72.2,
+        "lengthMetres": 64.7,
+        "widthMetres": 20.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.913767,
+          52.359917
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012236586 (CC0, built 1899) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2023 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "attribution": {
+        "title": "Tweede Boerhaavestraat 47-51, former school, Amsterdam",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002907_pano_0002_000058/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Texture-free geometry on the BAG pand 0363100012236586 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+      },
+      "bagYear": 1899,
+      "heightMetres": 21.6,
+      "galleryView": {
+        "yawDeg": 200,
+        "pitchDeg": 16
+      },
+      "materialOverrides": {
+        "brick": "#6a5145",
+        "ochre": "#b39b70",
+        "greyBrick": "#5e4c46",
+        "white": "#e9e5da",
+        "concrete": "#dcd6c8",
+        "stone": "#8d8a83",
+        "copper": "#9aa0a3",
+        "green": "#2c3b36",
+        "slate": "#5b5a57",
+        "dark": "#25282a",
+        "glass": "#4a5a66"
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -33.406715393066406,
+          -0.48000001907348633,
+          -17.948326110839844
+        ],
+        "max": [
+          33.481292724609375,
+          21.6200008392334,
+          18.53413963317871
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.913767,
+          52.359917
+        ],
+        "altitudeMetres": -0.48000001907348633,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 72.19999999999999,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 66.88800811767578,
+        "heightMetres": 22.100000858306885,
+        "depthMetres": 36.482465744018555,
+        "depthCoverage": 1.7539646992316613
+      },
+      "triangles": 34106,
+      "bytes": 462064,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3888acdd06873d1c",
+        "buildVersion": 3,
+        "bytes": 164144,
+        "triangles": 9399,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "3888acdd06873d1c",
+        "buildVersion": 6,
+        "bytes": 24724,
+        "triangles": 1064
+      }
     }
   }
 }

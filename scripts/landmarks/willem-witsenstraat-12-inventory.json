@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "willem-witsenstraat-12",
+ "pand": "0363100012112226",
+ "brief": "scripts/landmarks/willem-witsenstraat-12-brief.md",
+ "signature": [
+  "stair-windows",
+  "classroom-bays",
+  "red-awning"
+ ],
+ "walls": [
+  {
+   "tag": "w01-267",
+   "bearing": 267,
+   "lengthM": 23.4,
+   "centre": [
+    4.869592,
+    52.351068
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_02253",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-windows",
+     "kind": "window-shape",
+     "where": "white frames that step down with the stairs above a sloping concrete underside over the entrance",
+     "approxSizeM": [
+      6,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_12-06-07_02253",
+     "how": "openings of different lengths over a stepped sill"
+    },
+    {
+     "id": "classroom-bays",
+     "kind": "window-shape",
+     "where": "white window bays hanging out on concrete floors, one above the other",
+     "approxSizeM": [
+      7.5,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_12-06-07_02253",
+     "how": "bays with side windows, lintel and concrete floor"
+    },
+    {
+     "id": "red-awning",
+     "kind": "other",
+     "where": "red awning along the top of the upper bay on the right",
+     "approxSizeM": [
+      7.5,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_12-06-07_02253",
+     "how": "sloping slab with a short front flap"
+    }
+   ]
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 20,
+   "centre": [
+    4.8697275,
+    52.3511785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-177",
+   "bearing": 177,
+   "lengthM": 19,
+   "centre": [
+    4.869742,
+    52.350968
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 16.1,
+   "centre": [
+    4.869874,
+    52.351045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-87",
+   "bearing": 87,
+   "lengthM": 7.5,
+   "centre": [
+    4.8698775,
+    52.3511505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -24700,6 +24700,51 @@
       "updatedAt": "2026-12-26T13:30:26.576Z",
       "version": "c7625f377b3573e7",
       "dateSource": "asset-update"
+    },
+    "corantijnstraat-2": {
+      "updatedAt": "2026-12-26T08:49:02.247Z",
+      "version": "ef40fa040be482a7",
+      "dateSource": "asset-update"
+    },
+    "corantijnstraat-2.lod1": {
+      "updatedAt": "2026-12-26T08:49:24.459Z",
+      "version": "f728fb2bacababcc",
+      "dateSource": "asset-update"
+    },
+    "corantijnstraat-2.lod2": {
+      "updatedAt": "2026-12-26T08:49:25.963Z",
+      "version": "efeb9d7d6d460232",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51": {
+      "updatedAt": "2026-12-26T21:22:42.905Z",
+      "version": "3888acdd06873d1c",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51.lod1": {
+      "updatedAt": "2026-12-26T21:22:42.905Z",
+      "version": "4b9afc9d6748f533",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51.lod2": {
+      "updatedAt": "2026-12-26T21:22:42.905Z",
+      "version": "544db3d119146932",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12": {
+      "updatedAt": "2026-12-26T21:22:42.613Z",
+      "version": "ff34581900c406f6",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12.lod1": {
+      "updatedAt": "2026-12-26T21:22:42.613Z",
+      "version": "a2a6dbbfae47644a",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12.lod2": {
+      "updatedAt": "2026-12-26T21:22:42.613Z",
+      "version": "6d9c3d60165c7a9f",
+      "dateSource": "asset-update"
     }
   }
 }
