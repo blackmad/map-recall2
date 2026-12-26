@@ -62,7 +62,7 @@ test('cache key includes decorative and opening recipe settings', () => {
   const v: BayVariant = { archetype: 'c19', kind: 'upper', windows: 2, shape: 'rect', shutters: false, paintedFrames: false };
   for (const change of [{ family: 'ribbon' }, { proportions: 'wide' }, { frameTone: 'dark' }, { lintel: 'arch' }, { paleAccents: true }] as Partial<BayVariant>[]) assert.notEqual(variantKey(v, 'photo'), variantKey({ ...v, ...change }, 'photo'));
 });
-test('painter draws alternating pale blocks and a masonry arch outside rectangular glazing', () => {
+test('painter draws a masonry arch outside rectangular glazing and no pale blocks up the jambs', () => {
   const calls: Array<{ method: string; args: unknown[] }> = [];
   const ctx = new Proxy({ createLinearGradient: () => ({ addColorStop() {} }) }, { get(target, key) {
     if (key in target) return target[key as keyof typeof target];
@@ -74,7 +74,7 @@ test('painter draws alternating pale blocks and a masonry arch outside rectangul
     const v = { ...bayLookFor('paint', 1890, 12, 'photo', 'quiet', recipe({ paleAccents: true, lintel: 'arch' })).variant, kind: 'upper' as const };
     bayTextures(v, {} as CanvasImageSource, 'photo');
     assert.ok(calls.some(c => c.method === 'ellipse'), 'arched masonry head');
-    assert.ok(calls.some(c => c.method === 'fillRect' && c.args[2] === 10 && c.args[3] === 12), 'pale alternating jamb accents');
+    assert.ok(!calls.some(c => c.method === 'fillRect' && ((c.args[2] === 10 && c.args[3] === 12) || (c.args[2] === 18 && c.args[3] === 18))), 'no jamb blocks: nothing in the data states them (ride note 9007ec63)');
     assert.ok(!calls.some(c => c.method === 'arc'), 'no arched glazing');
   } finally { globalThis.document = previous; }
 });

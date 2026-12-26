@@ -45,8 +45,8 @@ export function buildHaarlemmerdijk4953(_w: number, _d: number, b: BuildingTools
     slab(t, F.f, F.len / 2, 9.94, F.len, 0.46, 0.34, C.white, 0); slab(t, F.f, F.len / 2, 10.42, F.len - 0.1, 1.1, 0.04, C.slate, 0); for (let k = 0; k < 7; k++) slab(t, F.f, 0.1 + k * (F.len - 0.2) / 6, 10.4, 0.1, 1.16, 0.12, C.white, 0);
     for (let k = 0; k < 8; k++) slab(t, F.f, F.len / 2, 11.54 + k * 0.1, F.len, 0.13, 0.17, C.white, k * 0.15);
   });
-  // the glass stair between the two
-  const fs = front('n42', MS, [[99, C.slate]], [at(MS.L / 2, 0.84, [0.1, 2.6], DOORD(2.2))], (t, F) => { for (let k = 0; k <= 10; k++) slab(t, F.f, F.len / 2, 3.78 + k * 0.95, F.len, 0.1, 0.09, C.grey, 0); for (const s of [0.05, F.len - 0.05]) slab(t, F.f, s, 3.78, 0.06, 9.6, 0.11, C.grey, 0); });
+  // the glass stair between the two: a pane between every two bars, in dark frames (ride note 9faef792: it was a dark wall with a grid)
+  const fs = front('n42', MS, [[99, C.slate]], [at(MS.L / 2, 0.84, [0.1, 2.6], DOORD(2.2)), ...Array.from({length: 10}, (_, k) => at(MS.L / 2, MS.L - 0.18, [3.9 + k * 0.95, 4.71 + k * 0.95], SASHD(1, 1)))], (t, F) => { for (let k = 0; k <= 10; k++) slab(t, F.f, F.len / 2, 3.78 + k * 0.95, F.len, 0.1, 0.09, C.grey, 0); for (const s of [0.05, F.len - 0.05]) slab(t, F.f, s, 3.78, 0.06, 9.6, 0.11, C.grey, 0); });
   // the tall dark house over its shop
   const f53 = front('n42', M53, [[3.86, C.white], [99, C.b53]], [...y53.map(y => at(1.92, 1.46, y, BLUE(2, 1))), shopBay(0.36, 3.2, [0.66, 2.92], [3.02, 3.68], 0.08)], (t, F) => {
     for (const y of y53) blue(t, F, 1.92, 1.46, y); longBand(t, F, 0, F.len, 3.86, 4.2, 0.08, C.white); for (const s of [0.16, F.len - 0.14]) slab(t, F.f, s, 0.03, 0.24, 3.8, 0.09, C.white, 0); longBand(t, F, 0.3, F.len - 0.28, 0.03, 0.58, 0.06, C.grey); longBand(t, F, 0.3, F.len - 0.28, 2.98, 3.74, 0.05, C.iron); longBand(t, F, 0, F.len, 16.56, 16.66, 0.08, C.hard);
