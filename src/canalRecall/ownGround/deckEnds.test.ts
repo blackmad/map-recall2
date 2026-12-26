@@ -123,8 +123,10 @@ test('the cut runs on under a deck too low to pass, and past the line over the f
   const n = 61, s = Float64Array.from({ length: n }, (_, i) => i), y = new Float64Array(n), halfWidth = new Float64Array(n).fill(4);
   const d = { profile: { x: s, y, s, halfWidth, under: [[0, 45]], landing: [0, 6], deck: [0, 60] }, span: [0, 60] } as never;
   // Standing 1 m up from 42 m on and 4 m before; on the ground from 45; the street rises to another bridge from 70.
-  const rings = landedRings({ ground: () => 0, height: (x: number) => (x < 42 ? 4 : x < 45 ? 1 : x < 70 ? 0 : 2) }, d);
+  const height = (x: number) => (x < 42 ? 4 : x < 45 ? 1 : x < 70 ? 0 : 2), rings = landedRings({ ground: () => 0, streetHeight: () => 0, height }, d);
   const xs = [...rings.ends, ...rings.roads].flat().map(q => q[0]);
   assert.equal(Math.min(...rings.ends.flat().map(q => q[0])), 45, 'a raised verge: the landed stretch alone');
+  const carried = landedRings({ ground: () => 0, streetHeight: (x: number) => (x < 40 ? 0 : height(x)), height }, d);
+  assert.equal(Math.min(...carried.roads.flat().map(q => q[0])), 40, 'and as far as the paving is carried up to the deck');
   assert.equal(Math.min(...xs), 42); assert.equal(Math.max(...xs), 69);
 });

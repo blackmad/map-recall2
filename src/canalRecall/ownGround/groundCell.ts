@@ -474,21 +474,21 @@ export const LANDED_LOW_M = 1.5, LANDED_FLAT_M = 0.3;
 const LANDED_IN_M = 6, LANDED_OUT_M = 15, LANDED_LANE_M = 2;
 /**
  * The rings where a raised road at a declared end is the one surface (RoadBuildInput.landedEnds): the landed stretch, and lane by lane on
- * from it where the deck is too low to pass under (a metre of pavement lay over the road at 52.421265, 4.885458) and past the line where
+ * from it where the deck is too low to pass under or the paving is carried up onto it (52.305774, 4.974994; a metre of pavement lay over the road at 52.421265, 4.885458) and past the line where
  * the road runs on over the flat (a wedge of it, 52.328616, 4.917091). `roads`: those further rings, for a raised carriageway alone. Of a
  * raised verge the part over a street goes elsewhere (standingFeet), and with the street cut as well there was a hole (52.315325, 4.955911).
  */
-export function landedRings(surface: Pick<GroundSurface, 'height' | 'ground'>, d: DeckSurface): { ends: Vec2[][]; roads: Vec2[][] } {
+export function landedRings(surface: Pick<GroundSurface, 'height' | 'ground' | 'streetHeight'>, d: DeckSurface): { ends: Vec2[][]; roads: Vec2[][] } {
   const p = d.profile, n = p.s.length, ends: Vec2[][] = [], roads: Vec2[][] = [];
   const at = (i: number, c: number): Vec2 => { const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1; return [p.x[i] - dy / l * c, p.y[i] + dx / l * c]; };
-  const over = ([x, y]: Vec2) => surface.height(x, y) - surface.ground(x, y);
+  const over = ([x, y]: Vec2) => surface.height(x, y) - surface.ground(x, y), overStreet = ([x, y]: Vec2) => surface.height(x, y) - surface.streetHeight(x, y);
   for (const span of landedStretches(p)) {
     ends.push(GroundSurface.footprint({ ...d, span }));
     const end = span[0] <= 0 ? 0 : n - 1, out = end ? 1 : -1, j = end - out;
     let from = end; while (from - out >= 0 && from - out < n && (end ? p.s[from - 1] >= span[0] : p.s[from + 1] <= span[1])) from -= out;
     const hl = p.edges ? Math.max(p.halfWidth[from], p.edges.left[from]) : p.halfWidth[from], hr = p.edges ? Math.max(p.halfWidth[from], p.edges.right[from]) : p.halfWidth[from];
     const k = Math.max(1, Math.ceil((hl + hr) / LANDED_LANE_M)), lanes = Array.from({ length: k + 1 }, (_, q) => hl - (hl + hr) * q / k);
-    const inner = lanes.map(c => { let i = from; while (i - out >= 0 && i - out < n && Math.abs(p.s[i - out] - p.s[from]) <= LANDED_IN_M && over(at(i - out, c)) < LANDED_LOW_M) i -= out; return at(i, c); });
+    const inner = lanes.map(c => { let i = from; while (i - out >= 0 && i - out < n && Math.abs(p.s[i - out] - p.s[from]) <= LANDED_IN_M && overStreet(at(i - out, c)) < LANDED_LOW_M) i -= out; return at(i, c); });
     if (inner.some((q, c) => Math.hypot(q[0] - at(from, lanes[c])[0], q[1] - at(from, lanes[c])[1]) > 0.1)) roads.push([...lanes.map(c => at(from, c)), ...inner.reverse()]);
     const l = Math.hypot(p.x[end] - p.x[j], p.y[end] - p.y[j]) || 1, ux = (p.x[end] - p.x[j]) / l, uy = (p.y[end] - p.y[j]) / l;
     const outer = lanes.map(c => { const [x, y] = at(end, c); let m = 0; while (m < LANDED_OUT_M && Math.abs(over([x + ux * (m + 1), y + uy * (m + 1)])) < LANDED_FLAT_M) m++; return [x + ux * m, y + uy * m] as Vec2; });
