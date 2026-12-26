@@ -118,12 +118,14 @@ async function city(cells: readonly string[], jobs: number, out: string): Promis
   })));
   const by = new Map(done.map(c => [c.key, c])), store = new GroundStore(read, {}); await store.init();
   // A hole counts where no neighbour that was built draws either.
-  const cover = new Map<string, Set<number>>(), edges = (key: string) => JSON.parse(gunzipSync(readFileSync(join(out, `${key}.edges.gz`))).toString()) as { holes: Hole[]; cover: Record<string, number[]> };
-  for (const c of done) for (const [k, l] of Object.entries(edges(c.key).cover)) { if (!by.has(k)) continue; let s = cover.get(k); if (!s) cover.set(k, s = new Set()); for (const q of l) s.add(q); }
+  // Kept as plain numbers and made a set for one cell at a time: as sets the whole city's took 8 GB.
+  const cover = new Map<string, Float64Array[]>(), edges = (key: string) => JSON.parse(gunzipSync(readFileSync(join(out, `${key}.edges.gz`))).toString()) as { holes: Hole[]; cover: Record<string, number[]> };
+  for (const c of done) for (const [k, l] of Object.entries(edges(c.key).cover)) if (by.has(k)) cover.set(k, [...(cover.get(k) ?? []), Float64Array.from(l)]);
   for (const c of done) {
-    const spots = new Map<string, Row>(); c.total.hole = 0; c.pairs.hole = {};
+    const spots = new Map<string, Row>(), over = new Set<number>(); for (const l of cover.get(c.key) ?? []) for (const q of l) over.add(q);
+    cover.delete(c.key); c.total.hole = 0; c.pairs.hole = {};
     for (const h of edges(c.key).holes) {
-      if (cover.has(c.key) && covered(h, cover.get(c.key)!)) continue;
+      if (over.size && covered(h, over)) continue;
       c.total.hole += h[4]; c.pairs.hole[h[5]] = (c.pairs.hole[h[5]] ?? 0) + h[4];
       const k = `${h[5]} ${Math.floor(h[0] / 2)} ${Math.floor(h[1] / 2)}`, s = spots.get(k); if (s) { s[1] = +(s[1] + h[4]).toFixed(2); continue; }
       const [lng, lat] = fromLocal(h[0], h[1]); spots.set(k, ['hole', +h[4].toFixed(2), 0, +lat.toFixed(6), +lng.toFixed(6), h[5]]);
