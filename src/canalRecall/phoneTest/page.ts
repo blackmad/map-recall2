@@ -42,6 +42,7 @@ function card(o: Outcome, n: number, again: boolean): HTMLElement {
     row('Loading', `${Math.round(f.loadS)} s`);
     if (f.dprStart != null && f.dprEnd != null) row('Sharpness', f.dprStart === f.dprEnd ? `${f.dprEnd.toFixed(1)}×` : `${f.dprStart.toFixed(1)}× to ${f.dprEnd.toFixed(1)}×`);
     box.append(dl);
+    if (f.why) box.append(el('p', 'why', f.why));
   } else {
     box.append(el('p', 'verdict bad', o.kind === 'crashed' ? `The page crashed ${o.phase === 'loading' ? 'while loading' : 'during the ride'}, after ${o.s} s${o.step ? ` (${o.step})` : ''}.`
       : o.kind === 'interrupted' ? 'Not measured: the page was left or the screen went off.' : `Did not start: ${o.why}.`));
@@ -84,6 +85,8 @@ async function show(s: TestState): Promise<void> {
 
 $('quick').addEventListener('click', () => void start('quick'));
 $('compare').addEventListener('click', () => void start('compare'));
+$('stutter').addEventListener('click', () => void start('stutter'));
+$('views').addEventListener('click', () => void start('views'));
 $('search').addEventListener('click', () => void start('search'));
 $('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });
 

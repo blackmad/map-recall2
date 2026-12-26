@@ -46,11 +46,12 @@ import { groundPalette, isRoadLookId, type GroundLook } from './groundLook.js';
 import type { LightLook } from '../rendererShared/livelyLight.js';
 import { kerbEndTones, setKerbShadowRoadLook } from './roadSurfaces.js';
 import { GroundBuildQueue, type RoadsJob } from './buildQueue.js';
+import { cutCell, pieceTileGrid } from './cellPieces.js';
 import { cellTileGrid, layerTiles, tileTransferables } from './cellTiles.js';
 import { decodeRoadCell, type RoadCell } from './roadCells.js';
 import { applyLooks } from '../paving/applyLooks.js';
 import { BayLines, PavingLooks } from '../paving/load.js';
-import { connectionFits, FINISHED_EXTRACT, FINISHED_HOST, FINISHED_SOURCE_FILE, FinishedGround, finishedName, groundSign, type FinishedFrom } from './finishedGround.js';
+import { finishedFrom, FinishedGround, finishedName, groundSign, type FinishedFrom } from './finishedGround.js';
 import { cellGpuTransferables, compactCell, compactFar, farGpuTransferables } from './compactMesh.js';
 
 type In =
@@ -58,11 +59,13 @@ type In =
   | { type: 'share-host'; root: string; ports: MessagePort[]; capMB?: number }
   /** The page's rail manifest for an init sent with `railManifestFollows` (gameGround.ts groundEarlyWorkersFlag); null: fetch it. */
   | { type: 'rail-manifest'; keys: string[] | null }
-  | { type: 'build'; key: string; lod: 0 | 1; gen: number; detail?: CellDetail; /** Build and post this part of the cell first (groundPatch.ts). */ patch?: [number, number, number, number] }
+  | { type: 'build'; key: string; lod: 0 | 1; gen: number; detail?: CellDetail; /** Send only these squares, when it comes from a finished file (cellPieces.ts). */ pieces?: string; /** Build and post this part of the cell first (groundPatch.ts). */ patch?: [number, number, number, number] }
   | { type: 'far'; key: string; gen: number }
   | { type: 'roads'; key: string; gen: number }
   | { type: 'evict'; x: number; y: number; keepM: number; keep: string[] }
-  | { type: 'order'; keys: string[] };
+  | { type: 'order'; keys: string[] }
+  /** Send what is planned for a cell (cellPlan.ts, for scripts/own-ground/build-finished-ground.ts). */
+  | { type: 'plan'; key: string };
 
 const ctx = self as unknown as { postMessage(message: unknown, transfer?: Transferable[]): void; onmessage: ((event: MessageEvent<In>) => void) | null };
 let store: GroundStore | null = null;
@@ -198,17 +201,17 @@ async function buildPatch(input: CellInput, rect: [number, number, number, numbe
 }
 
 /** Sends a cell from its finished file. False: there is none, or it did not read, and the cell is built. */
-async function sendFinished(files: FinishedGround, job: { key: string; lod: 0 | 1; gen: number; detail?: CellDetail }, t0: number, queued: number): Promise<boolean> {
+async function sendFinished(files: FinishedGround, job: { key: string; lod: 0 | 1; gen: number; detail?: CellDetail; pieces?: string }, t0: number, queued: number): Promise<boolean> {
   const name = finishedName(job.key, job.lod, job.detail ?? detail);
   if (!compact || !files.ask(name)) return false;
   let cell: BuiltCell;
-  try { await MeshoptDecoder.ready; cell = await files.take(name, MeshoptDecoder); } catch (error) {
+  try { await MeshoptDecoder.ready; cell = await files.take(name, MeshoptDecoder); if (job.pieces) cell = cutCell(cell, job.pieces); } catch (error) {
     ctx.postMessage({ type: 'error', message: `finished ${name}: ${String((error as Error)?.message ?? error)}` });
     return false;
   }
   patchFirst.delete(job.key);
   const t2 = performance.now(), asked = askedAt.get(job.key);
-  if (tiles > 1) cell.tiles = layerTiles(cell.layers, cellTileGrid(tiles, nearTiles, cell.lod, cell.detail), tileMin);
+  if (tiles > 1) cell.tiles = layerTiles(cell.layers, pieceTileGrid(cellTileGrid(tiles, nearTiles, cell.lod, cell.detail), cell.pieces), tileMin);
   const t3 = performance.now();
   trace.job({ kind: 'cell', key: job.key, start: t0 + clockOffset, inputEnd: t2 + clockOffset, end: t3 + clockOffset });
   const timing = { finished: true, waitMs: asked == null ? null : Math.round(t0 - asked), inputMs: Math.round(t2 - t0), buildMs: 0, tileMs: Math.round(t3 - t2), worker: index, queuedBehind: queued, askedAt: asked == null ? null : Math.round(asked + clockOffset), startAt: Math.round(t0 + clockOffset) };
@@ -330,9 +333,7 @@ ctx.onmessage = event => {
     const fetchBytes = msg.sharePort ? sharedFetchBytes(msg.sharePort as unknown as SharePort) : tracedFetchBytes(msg.root);
     paving = msg.pavingLooks ? new PavingLooks(fetchBytes) : null;
     bays = msg.bayLines ? new BayLines(fetchBytes) : null;
-    const from = msg.groundV2 !== true && connectionFits((navigator as { connection?: { saveData?: boolean; effectiveType?: string } } | undefined)?.connection) ? msg.finishedGround : undefined;
-    // The store is another site: its files are not the extract's, so not in the fetch log or the share host either.
-    finished = from === 'site' ? new FinishedGround(path => rawFetch(FINISHED_HOST)(path).then(maybeGunzip), groundSign(msg), () => rawFetch(msg.root)(FINISHED_SOURCE_FILE)) : from === 'local' ? new FinishedGround(path => fetchBytes(`${FINISHED_EXTRACT}/${path}`), groundSign(msg)) : null;
+    finished = finishedFrom(msg.groundV2 !== true ? msg.finishedGround : undefined, groundSign(msg), fetchBytes, rawFetch(msg.root));
     v2Keys = null; v2Fetch = msg.groundV2 === true ? fetchBytes : null;
     v2BakeSurface = msg.groundV2Zone === 'g2c' && !msg.dryWayDecks && msg.crossings !== false && msg.deterministic !== false && msg.railDecks !== false && msg.bridgeGaps !== false && msg.railSpans !== false && !Object.keys(groundFixOptions(msg.groundFixes)).length && !Object.keys(groundTrialOptions(msg.groundTrials)).length;
     store = new GroundStore(fetchBytes, { parks: msg.parks !== false, roads: msg.roads === true, rails: msg.rails !== false, ...(msg.railRetry === false ? { railRetry: false } : {}), ...(msg.parallelInit === false ? { parallelInit: false } : {}), ...(Array.isArray(msg.railManifest) ? { railManifest: msg.railManifest } : msg.railManifestFollows === true ? { railManifest: new Promise<string[] | null>(resolve => { handManifest = resolve; }) } : {}), ...(msg.farRails === false ? { farRails: false } : {}), ...(msg.farRailDrape === false ? { farRailDrape: false } : {}), ...(msg.bridgeGaps === false ? { bridgeGaps: false } : {}), ...(msg.dryWayDecks === true ? { dryWayDecks: true } : msg.dryWayDecks === 'registered' ? { dryWayDecks: 'registered' as const } : {}), ...(msg.bridgeCarry === false ? { bridgeCarry: false } : {}), ...(msg.redDedupe === false ? { redDedupe: false } : {}), ...(msg.portalClip === false ? { portalClip: false } : {}), ...(msg.portalEnds === false ? { portalEnds: false } : {}), ...(msg.rampGaps === false ? { rampGaps: false } : {}), ...(msg.crossings === false ? { crossings: false } : {}), ...(msg.coveredPassages === true ? { coveredPassages: true } : {}), ...(msg.levels === true ? { levels: true, ...(msg.levelsSmooth === false ? { levelsSmooth: false } : {}), ...(msg.levelsHold === true ? { levelsHold: true } : {}) } : {}), ...(msg.roadSlivers === false ? { roadSlivers: false } : {}), ...(msg.planShare === false ? { planShare: false } : {}), ...(msg.deterministic === false ? { deterministic: false } : {}), ...(msg.openGround === false ? { openGround: false } : {}), ...(msg.groundExtras === false ? { groundExtras: false } : {}), ...(msg.motorSigns === false ? { motorSigns: false } : {}), ...(msg.laneAlign === false ? { laneAlign: false } : {}), ...(msg.berthReach === false ? { berthReach: false } : {}), ...(msg.railSpans === false ? { railSpans: false } : {}), ...(msg.railDecks === false ? { railDecks: false } : {}), ...groundFixOptions(msg.groundFixes), ...groundTrialOptions(msg.groundTrials) });
@@ -351,9 +352,13 @@ ctx.onmessage = event => {
   }
   if (!store || !ready) return;
   const s = store;
-  if (msg.type === 'build') { finished?.ask(finishedName(msg.key, msg.lod, msg.detail ?? detail)); askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail); void pump(s); return; }
+  if (msg.type === 'build') { finished?.ask(finishedName(msg.key, msg.lod, msg.detail ?? detail)); askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail, msg.pieces); void pump(s); return; }
   if (msg.type === 'far') { queue.requestFar(msg.key, msg.gen); void pump(s); return; }
   if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pumpRoads(s); return; }
+  if (msg.type === 'plan') {
+    void ready.then(() => s.cellPlan(msg.key)).then(plan => ctx.postMessage({ type: 'plan', key: msg.key, plan }), error => ctx.postMessage({ type: 'error', key: msg.key, message: String(error?.message ?? error) }));
+    return;
+  }
   if (msg.type === 'order') { queue.order(msg.keys); return; }
   if (msg.type === 'evict') {
     // Between builds, never under one (a build reads the relief it is evicting).

@@ -791,7 +791,12 @@ class PreviousMap<TMetadata> extends IndexedMap<RoadGraphNode<TMetadata>> {
 }
 
 class CsrRoadGraph<TMetadata> implements RoadGraph<TMetadata> {
-  constructor(readonly storage: RoadGraphStorage<TMetadata>, readonly connectors: readonly RoadGraphConnector[]) {}
+  constructor(readonly storage: RoadGraphStorage<TMetadata>, private links: readonly RoadGraphConnector[] | (() => readonly RoadGraphConnector[])) {}
+  /** Made at the first read where the graph came from a record: a ride reads them only when it builds its own surface index. */
+  get connectors(): readonly RoadGraphConnector[] {
+    if (typeof this.links === 'function') this.links = this.links();
+    return this.links;
+  }
   get nodes(): ReadonlyMap<string, RoadGraphNode<TMetadata>> { return new NodeMap<TMetadata>(this.storage); }
   get allNodes(): RoadGraphNode<TMetadata>[] {
     return Array.from({ length: this.storage.nodeCount }, (_, i) => nodeView(this.storage, i));
@@ -800,7 +805,7 @@ class CsrRoadGraph<TMetadata> implements RoadGraph<TMetadata> {
 
 /** A graph over existing flat storage (roadWorldCache.ts restores a stored build through this; it validates first). */
 export function roadGraphFromStorage<TMetadata>(
-  storage: Omit<RoadGraphStorage<TMetadata>, 'views' | 'keyTable'>, connectors: readonly RoadGraphConnector[],
+  storage: Omit<RoadGraphStorage<TMetadata>, 'views' | 'keyTable'>, connectors: readonly RoadGraphConnector[] | (() => readonly RoadGraphConnector[]),
 ): RoadGraph<TMetadata> {
   return new CsrRoadGraph<TMetadata>({ ...storage, views: new Map(), keyTable: null }, connectors);
 }

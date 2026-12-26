@@ -25,6 +25,7 @@ import { HOME_BLIND_UP, HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomVie
 import { SKY } from './sunny.ts';
 import { TIME, type TimeLook } from './timeOfDay.ts';
 import { SUN_DIRECTION } from '../rendererShared/lightRig.ts';
+import { urlParams } from '../urlParams.ts';
 
 export const GLASS_REFLECT_PARAM = 'glassReflect';
 
@@ -35,7 +36,7 @@ export function glassReflectEnabled(search?: string): boolean {
     const g = globalThis as any;
     if (search === undefined && typeof g.__canalRecallGlassReflect === 'boolean') return g.__canalRecallGlassReflect;
     const q = search ?? g.location?.search;
-    if (q !== undefined) return new URLSearchParams(q).get(GLASS_REFLECT_PARAM) !== '0';
+    if (q !== undefined) return urlParams(q).get(GLASS_REFLECT_PARAM) !== '0';
     return g.process?.env?.GLASS_REFLECT !== '0';
   } catch { return true; }
 }
@@ -198,7 +199,7 @@ export const GLASS_VIEW_PARAM = 'glassView';
 export function glassCostEnabled(search?: string): boolean {
   try {
     const q = search ?? (globalThis as any).location?.search;
-    return q !== undefined && new URLSearchParams(q).get('glassCost') === '1';
+    return q !== undefined && urlParams(q).get('glassCost') === '1';
   } catch { return false; }
 }
 /** Registers a live material's refresh (one set across every bundle that carries the city look, on the page global). */
@@ -220,7 +221,7 @@ export function glassViewEnabled(search?: string): boolean {
     const g = globalThis as any;
     if (search === undefined && typeof g.__canalRecallGlassView === 'boolean') return g.__canalRecallGlassView;
     const q = search ?? g.location?.search;
-    if (q !== undefined) { const v = new URLSearchParams(q).get(GLASS_VIEW_PARAM); return v === null ? GLASS_VIEW_DEFAULT : v !== '0'; }
+    if (q !== undefined) { const v = urlParams(q).get(GLASS_VIEW_PARAM); return v === null ? GLASS_VIEW_DEFAULT : v !== '0'; }
     const e = g.process?.env?.GLASS_VIEW;
     return e === undefined ? GLASS_VIEW_DEFAULT : e !== '0';
   } catch { return GLASS_VIEW_DEFAULT; }
@@ -234,7 +235,7 @@ export function glassDebugEnabled(): boolean {
   try {
     const g = globalThis as any;
     if (typeof g.__canalRecallGlassDebug === 'boolean') return g.__canalRecallGlassDebug;
-    return new URLSearchParams(g.location?.search ?? '').get('glassDebug') === '1';
+    return urlParams(g.location?.search ?? '').get('glassDebug') === '1';
   } catch { return false; }
 }
 /** The debug classes (sRGB bytes): which code path drew the glass pixel. */
@@ -391,7 +392,7 @@ export function glassCoherentEnabled(search?: string): boolean {
     const g = globalThis as any;
     if (search === undefined && typeof g.__canalRecallGlassCoherent === 'boolean') return g.__canalRecallGlassCoherent;
     const q = search ?? g.location?.search;
-    if (q !== undefined) return new URLSearchParams(q).get(GLASS_COHERENT_PARAM) !== '0';
+    if (q !== undefined) return urlParams(q).get(GLASS_COHERENT_PARAM) !== '0';
     return g.process?.env?.GLASS_COHERENT !== '0';
   } catch { return true; }
 }
