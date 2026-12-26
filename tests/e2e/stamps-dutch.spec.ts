@@ -60,7 +60,6 @@ async function drawnText(page: Page): Promise<string[]> {
 async function arrive(page: Page) {
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 150, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
     g.player.x = g.track.finishPoint.x;
@@ -85,7 +84,7 @@ for (const [name, { overrides, earned }] of Object.entries(SEEDS)) {
     await seed(page, { ...landingFixtureEntries('returning', Date.now()), ...overrides });
 
     await page.goto('/canal-drive/landing.html');
-    await expect(page.locator('[data-landing-stats]')).toContainText(`Passport · ${earned} stamps`);
+    await expect(page.locator('[data-landing-progress]')).toContainText(`${earned} stamps`);
     if (name === 'spec') await page.screenshot({ path: shot(`01-landing-${name}`) });
 
     await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=0' });
@@ -129,8 +128,9 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
   test.setTimeout(300_000);
   const phone = test.info().project.name !== 'desktop';
   await seed(page, { [LANGUAGE]: 'nl', ...SEEDS.spec.overrides });
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1&teach=0' });
 
+  // Teach first off: its arrival card shows no points, and this one checks how the Dutch card words them.
   // A landmark question at the Anne Frank Huis: every other landmark already asked.
   const question = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;

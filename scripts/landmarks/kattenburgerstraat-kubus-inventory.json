@@ -1,0 +1,64 @@
+{
+ "schemaVersion": 1,
+ "id": "kattenburgerstraat-kubus",
+ "pand": "0363100012170397",
+ "brief": "scripts/landmarks/kattenburgerstraat-kubus-builder.ts",
+ "signature": [
+  "window-lattice",
+  "pale-reveals",
+  "stair-hall"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 104,
+   "lengthM": 42.8,
+   "centre": [
+    4.9208832,
+    52.374675
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001669_pano_0000_001267",
+   "capturedAt": "2020-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "window-lattice",
+     "kind": "other",
+     "where": "twenty rows of low windows running round the corners between brick piers and bands",
+     "approxSizeM": [
+      42.8,
+      17.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001669_pano_0000_001267",
+     "how": "lattice"
+    },
+    {
+     "id": "pale-reveals",
+     "kind": "other",
+     "where": "a pale sill and a pale right reveal at every window",
+     "approxSizeM": [
+      1.2,
+      0.42
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001669_pano_0000_001267",
+     "how": "lattice"
+    },
+    {
+     "id": "stair-hall",
+     "kind": "other",
+     "where": "tall glazed stair hall behind steel louvres on the south-west side",
+     "approxSizeM": [
+      14,
+      10.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001669_pano_0000_001267",
+     "how": "lattice hole; louvres every 55 cm"
+    }
+   ]
+  }
+ ]
+}
