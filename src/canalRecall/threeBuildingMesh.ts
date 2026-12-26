@@ -1,4 +1,5 @@
 import { reachPieces } from './shopFit.js';
+import { splitHigh } from './look/smallPanes.js';
 import { markNoHome } from './look/homeRooms.js';
 import { BOARDS_ACCENT, boardingGreen } from './look/boards.js';
 import { balconyStoreys } from './houseLine/readFronts.js';
@@ -202,7 +203,7 @@ export type MeshBuilding = {
   /** The register's (or a spec's) finish, threeBuildingFeatures from `registerFinish`: the record's wall material prior (F1). */
   registerFinish?: 'light' | 'brick';
   /** A bay look's own layers and accent colour; absent means the procedural cells. */
-  layers?: { upper: number; ground: number; door: number };
+  layers?: { upper: number; ground: number; door: number; /** Another window cell from this upper storey up (1 = the second one), same openings (look/smallPanes.ts). */ high?: { layer: number; from: number } };
   accentHex?: string;
   /** Note 228f57ec: the pand's own shop-cell colour, which a street run longer than HOST_LONG_RUN_M keeps instead of the template front's board (accentHex). */
   blockAccentHex?: string;
@@ -2112,6 +2113,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         // A lowered run's band: the top pieces carry on up to the wall top in their own uv where they can (no triangle);
         // else, and for a stated parapet, the plain band quad (eavesClearance.ts extendTopQuads).
         const bandUv = lowered > 0 && b.plainLayer !== undefined && extendTopQuads(quads, q0, facadeTop, facadeTop + lowered, b.plainLayer, (b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper))?.sill ?? null);
+        if (b.layers?.high && !b.plainWalls) quads.push(...quads.splice(q0).flatMap(q => splitHigh(q, b.layers!.upper, b.layers!.high!, layout.storeys)));
         const bandZ0 = bandUv ? facadeTop + lowered : facadeTop;
         if (parapet && b.plainLayer !== undefined && top - bandZ0 > 1e-6) quads.push({ kind: 'parapet', e, u0: uOf(k, s, e.len)[0], u1: uOf(k, s, e.len)[1], v1: (top - bandZ0) / layout.storeyM, layer: b.plainLayer, accent, z0: bandZ0, z1: top, tint, along0: 0, along1: 1 });
         if (tintRun) quads.push(...quads.splice(q0).flatMap(q => tintBySubFront(q, tintRun, s, e.len)));

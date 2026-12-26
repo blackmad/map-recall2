@@ -520,7 +520,9 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const canalPaint = panesOpen && archetype === 'canal' && photoPanes ? (bayPreset('canal', worded).sash ?? 'six-over-six') === 'six-over-six' ? 'small' : 'large' : null;
   const cells = panesOpen && archetype === 'canal' ? statedWindows?.cells : undefined;
   const grid: PaneGrid | undefined = cells === 'six' || cells === 'nine' ? cells : undefined;
-  const style = smallC19 ? C19_SMALL_BASE : grid ? CANAL_LARGE_STYLE : cells === 'four' ? CANAL_FOUR_STYLE : canalPaint && canalPaint !== photoPanes ? photoPanes === 'small' ? CANAL_SMALL_STYLE : CANAL_LARGE_STYLE : worded;
+  // Fewer panes on the higher floors: their cell beside the main storey's, so both must have the same openings (two plain windows).
+  const high = cells && statedWindows?.high ? statedWindows.high : undefined;
+  const style = smallC19 ? C19_SMALL_BASE : grid ? CANAL_LARGE_STYLE : high && cells === 'small' ? CANAL_SMALL_STYLE : cells === 'four' ? CANAL_FOUR_STYLE : canalPaint && canalPaint !== photoPanes ? photoPanes === 'small' ? CANAL_SMALL_STYLE : CANAL_LARGE_STYLE : worded;
   // The preset the same pand draws with the window flags at 0 (no corrected cells, no c19 or frame re-pick, no stated pick):
   // its openings decide every wall extra that is not window trim (facadeOpenings Openings.zeros), so the flags add or
   // remove no erker, balcony or canopy. Absent when the flags are off or change nothing about the preset.
@@ -574,7 +576,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     groundHex: recipe?.groundWallHex ? recipe.groundWallHex : shop ? paints[(h >>> 21) % paints.length] : undefined,
     layers: painted
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }
-      : { upper: smallC19 ? C19_SMALL_LAYER : grid ? GRID_LAYER[grid] : bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor') },
+      : { upper: smallC19 ? C19_SMALL_LAYER : grid ? GRID_LAYER[grid] : bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor'), ...(high && high.cells !== 'small' ? { high: { layer: high.cells === 'six' || high.cells === 'nine' ? GRID_LAYER[high.cells] : bayLayer('canal', high.cells === 'four' ? CANAL_FOUR_STYLE : CANAL_LARGE_STYLE, 'upper'), from: high.from } } : {}) },
     plain: painted ? painted.plain : bayLayer(archetype, style, 'plain'),
     // Lane E (`?wallSurface=1`): the finish rule moved a post-war style to its twin. A bare wall (a shed, no facade) paints
     // its own mapped colour, not the vocabulary's, so the mesher keeps today's plain cell for it (plainKept).

@@ -50,6 +50,15 @@ export const paneCellsOf = (across: number, rows: number): PaneCells =>
   across < 2 ? 'large' : across < 3 ? (rows < 3 ? 'four' : 'six') : rows < 4 ? 'nine' : 'small';
 /** The same in the describer's words, for the presets that only know small and large panes (1860-1914). */
 export const PANE_WORDS: Readonly<Record<PaneCells, string>> = { large: 'casement-toplight', four: 't-window', six: 't-window', nine: 'six-pane', small: 'sash-small-panes' };
+/** `from` of a front where only the top storey differs, however many there are. */
+export const TOP_STOREY = 9;
+/** Fewer panes from a higher floor up: `from` counts the storeys above the ground (1 = the second one). */
+export type HighPanes = { cells: PaneCells; from: number };
+/** `nine1`: nine panes from the second upper storey up. */
+export const highPanesOf = (key: unknown): HighPanes | undefined => {
+  const m = typeof key === 'string' ? /^([a-z]+)([1-9])$/.exec(key) : null;
+  return m && PANE_CELLS.includes(m[1] as PaneCells) ? { cells: m[1] as PaneCells, from: Number(m[2]) } : undefined;
+};
 /** The canal preset with a split toplight, for `four`. */
 export const CANAL_FOUR_STYLE = 9;
 /** `six` and `nine` have a cell each, made from the large-paned preset: plain brick heads, pale frames. */
@@ -62,3 +71,13 @@ export function panePreset<P extends { sash?: BayVariant['sash'] }>(archetype: s
 
 /** The 1860-1914 preset the small-paned cell is made from: brick flat heads, pale frames (look/c19Windows.ts index 6). */
 export const C19_SMALL_BASE = 6;
+
+/** An upper wall piece in two where the higher floors have other panes: the same wall, the upper part in their cell. */
+export function splitHigh<Q extends { kind: string; layer: number; v0?: number; v1: number; z0: number; z1: number }>(q: Q, upper: number, high: { layer: number; from: number }, storeys: number): Q[] {
+  if (q.kind !== 'upper' || q.layer !== upper) return [q];
+  const v0 = q.v0 ?? 0, { layer } = high, from = high.from === TOP_STOREY ? Math.max(1, storeys - 1) : high.from;
+  if (q.v1 <= from + 0.05) return [q];
+  if (v0 >= from - 0.05) return [{ ...q, layer }];
+  const z = q.z0 + (q.z1 - q.z0) * (from - v0) / (q.v1 - v0);
+  return [{ ...q, v1: from, z1: z }, { ...q, v0: from, z0: z, layer }];
+}

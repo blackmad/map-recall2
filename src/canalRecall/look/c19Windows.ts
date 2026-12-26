@@ -7,7 +7,7 @@
  * the photographs say.
  */
 import { BAY_PX, C19_HEAD, STOREY_PX, bayWindowGeometry, type BayVariant } from '../bayTextures.js';
-import { PANE_CELLS, PANE_WORDS, type PaneCells } from './smallPanes.js';
+import { highPanesOf, PANE_CELLS, PANE_WORDS, type HighPanes, type PaneCells } from './smallPanes.js';
 import { labToRgb, rgbToLab } from './brickTone.js';
 
 type Preset = Omit<BayVariant, 'kind' | 'archetype'>;
@@ -206,6 +206,8 @@ export interface StatedWindows {
   frameDark?: boolean;
   /** The panes counted on a street photo (look/smallPanes.ts paneCellsOf). */
   cells?: PaneCells;
+  /** The panes of the higher floors, where the photo shows fewer there. */
+  high?: HighPanes;
 }
 const LIGHT_FRAME_NAMES = new Set(['white', 'white-painted', 'cream', 'off-white', 'ivory']);
 function frameDarkOf(frame: unknown): boolean | undefined {
@@ -294,7 +296,10 @@ export function statedPick(style: number, s: StatedWindows | null | undefined): 
 export function statedWindowsOfProps(p: Record<string, unknown>): StatedWindows | null {
   const w = p.houseSpecWindows, stated = w && typeof w === 'object' && !Array.isArray(w) ? w as StatedWindows : null;
   // Counted panes say more than any description's word.
-  if (PANE_CELLS.includes(p.readPaneCells as PaneCells)) return { ...stated, kind: PANE_WORDS[p.readPaneCells as PaneCells], cells: p.readPaneCells as PaneCells };
+  if (PANE_CELLS.includes(p.readPaneCells as PaneCells)) {
+    const cells = p.readPaneCells as PaneCells, high = highPanesOf(p.readPanesHigh);
+    return { ...stated, kind: PANE_WORDS[cells], cells, ...(high ? { high } : {}) };
+  }
   // The panes read off a street photo (houseLine/readFronts.ts), where the description says nothing of the lights.
   if (stated?.kind || (p.readPanes !== 'small' && p.readPanes !== 'large')) return stated;
   return { ...stated, kind: p.readPanes === 'small' ? 'sash-small-panes' : 'casement-toplight' };

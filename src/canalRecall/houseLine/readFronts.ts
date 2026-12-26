@@ -26,7 +26,9 @@ export interface ReadFrontsTable { version: 1; source: string; ids: Record<strin
   /** Packed ids of houses whose gable carries carving: `rich` a crest and vases (the monuments register names it), `crest` a carved attic over a cornice (seen on a photo). */
   carving?: { rich: string; crest: string };
   /** Packed ids by the panes counted in one upper window (look/smallPanes.ts); beats `w`. */
-  panes?: Partial<Record<PaneCells, string>> }
+  panes?: Partial<Record<PaneCells, string>>;
+  /** Packed ids by the panes of the higher floors (look/smallPanes.ts highPanesOf: `nine1`). */
+  panesHigh?: Record<string, string> }
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -50,6 +52,12 @@ function carvingRead(table: Carving, id: string): keyof Carving | undefined {
   return of.get(id.slice(-16));
 }
 
+const highs = new WeakMap<Record<string, string>, Map<string, string>>();
+function panesHigh(table: Record<string, string>, id: string): string | undefined {
+  let of = highs.get(table);
+  if (!of) { of = new Map(); for (const [key, ids] of Object.entries(table)) for (const pand of unpackIds(ids)) of.set(pand, key); highs.set(table, of); }
+  return of.get(id.slice(-16));
+}
 type Panes = NonNullable<ReadFrontsTable['panes']>;
 const counted = new WeakMap<Panes, Map<string, PaneCells>>();
 function panesCounted(table: Panes, id: string): PaneCells | undefined {
@@ -81,6 +89,8 @@ export function applyReadFronts(features: Feature[], table: ReadFrontsTable): nu
     if (carving) f.properties.readCarving = carving;
     const cells = table.panes && panesCounted(table.panes, id);
     if (cells) f.properties.readPaneCells = cells;
+    const high = cells && table.panesHigh && panesHigh(table.panesHigh, id);
+    if (high) f.properties.readPanesHigh = high;
     const own = table.ids[id], row = table.rows && rowFront(table.rows, id);
     if (!own && !row) continue;
     // A house's own reading beats its row's; only the row reading says anything of bay windows.
