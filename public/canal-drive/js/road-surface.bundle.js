@@ -29,6 +29,7 @@ var CanalRecallRoadSurface = (() => {
     CORNER_FILLET_RADIUS: () => CORNER_FILLET_RADIUS,
     CURB_INNER_MARGIN: () => CURB_INNER_MARGIN,
     CURB_OUTER_MARGIN: () => CURB_OUTER_MARGIN,
+    FOLLOW_REACH_PX: () => FOLLOW_REACH_PX,
     GUARD_CROSS_ANGLE: () => GUARD_CROSS_ANGLE,
     NAME_MERGE_SIZE: () => NAME_MERGE_SIZE,
     NAME_WIDTH_SLACK: () => NAME_WIDTH_SLACK,
@@ -53,6 +54,7 @@ var CanalRecallRoadSurface = (() => {
     connectedNamedSegments: () => connectedNamedSegments,
     contactsAt: () => contactsAt,
     contactsInto: () => contactsInto,
+    contactsWithin: () => contactsWithin,
     copyContact: () => copyContact,
     filletedExcess: () => filletedExcess,
     headingDifference: () => headingDifference,
@@ -699,6 +701,14 @@ var CanalRecallRoadSurface = (() => {
   }
   function copyContact(contact) {
     return contact ? { ...contact } : contact;
+  }
+  var FOLLOW_REACH_PX = 60;
+  function contactsWithin(contacts, count, reach) {
+    let nearest = -1;
+    for (let i = 0; i < count; i++) if (nearest < 0 || contacts[i].dist < contacts[nearest].dist) nearest = i;
+    const out = [];
+    for (let i = 0; i < count; i++) if (i === nearest || contacts[i].dist <= contacts[i].width + reach) out.push({ ...contacts[i] });
+    return out;
   }
   var ALIGNMENT_DISTANCE_SLACK = 10;
   var ALIGNMENT_WIDTH_SLACK = 12;

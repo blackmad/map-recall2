@@ -429,6 +429,22 @@ export function copyContact(contact: RoadContact | null): RoadContact | null {
   return contact ? { ...contact } : contact;
 }
 
+/** px outside its corridor at which a street still matters to street following (streetFollow.ts APPROACH_REACH). */
+export const FOLLOW_REACH_PX = 60;
+
+/**
+ * Copies of the first `count` contacts that street following can use, in their order: those within `reach` px of their
+ * corridor, and the nearest one whatever its distance (it names the street underfoot). The rest of the 5x5 ring is
+ * hundreds of spans that every reader skips, several times a frame.
+ */
+export function contactsWithin(contacts: readonly RoadContact[], count: number, reach: number): RoadContact[] {
+  let nearest = -1;
+  for (let i = 0; i < count; i++) if (nearest < 0 || contacts[i].dist < contacts[nearest].dist) nearest = i;
+  const out: RoadContact[] = [];
+  for (let i = 0; i < count; i++) if (i === nearest || contacts[i].dist <= contacts[i].width + reach) out.push({ ...contacts[i] });
+  return out;
+}
+
 /** px — how much further than the nearest road a contact may be and still be
  *  considered the one the player is on. */
 export const ALIGNMENT_DISTANCE_SLACK = 10;

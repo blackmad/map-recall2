@@ -298,9 +298,12 @@ class RoadNetwork {
 
   /** Every corridor around a point, for street following (streetFollow.ts):
    *  the same 5x5 ring as getNearestRoad, so the cross street at a junction
-   *  is among them. */
+   *  is among them. Only those near enough to follow (FOLLOW_REACH_PX). */
   getRoadContacts(x, y) {
-    const contacts = this._levelContacts(x, y, 2);
+    const scratch = this._roadScratch;
+    const contacts = scratch
+      ? SURFACE.contactsWithin(scratch.contacts, this._onLevel(scratch.contacts, x, y, SURFACE.nearbyContacts(this.roadIndex, x, y, 2, scratch)), SURFACE.FOLLOW_REACH_PX)
+      : this._levelContacts(x, y, 2);
     // Named, so a gentle split between two ways of one street is not a fork.
     for (const contact of contacts) contact.name = (this.segments[contact.segIdx] && this.segments[contact.segIdx].name) || '';
     return contacts;
