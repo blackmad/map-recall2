@@ -102,6 +102,6 @@ export function buildStadhouderskade7(b: BuildingTools) {
   // the tall corner that closes the south front
   for (const [k, L] of facing(2, out).filter(v => v.L > 3).entries()) fronts.push(front(`nh7k${k}`, L, [[3.6, C.stone], [99, C.brick]], [5.6, 8.35, 10.95, 13.8, 16.8, 19.8].map(y => pane(L.L / 2, 0.8, [y, y + 1.6])), (t, F) => coping(t, F, 26)));
   // the court behind lies 2 m under the street: every outer wall runs on down to it
-  main.forEach((body, k) => body.ring.forEach((_, e) => { const L = edge(k, e); if (![1, 9, 10].includes(k) && L.L > 0.4) slab(b, {origin: L.A, tangent: L.U, n: L.N}, L.L / 2, -2.3, L.L, 2.35, 0.3, C.stone, -0.32); }));
+  main.forEach((body, k) => body.ring.forEach((_, e) => { const L = edge(k, e); if (L.L > 0.4) slab(b, {origin: L.A, tangent: L.U, n: L.N}, L.L / 2, -2.3, L.L + 0.3, 2.3, 0.5, C.stone, -0.32); }));
   raiseBoxes(b, raw, shell, fronts, {wall: C.brick, roof: C.roof, ledge: C.stone, frame: C.frame}, () => true);
 }

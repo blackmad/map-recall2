@@ -554890,8 +554890,9 @@
       "lod2": {
         "sourceHash": "9669c0df4bdf9eee",
         "buildVersion": 6,
-        "bytes": 31844,
-        "triangles": 1500
+        "bytes": 12664,
+        "triangles": 500,
+        "cap": 500
       }
     },
     "weteringschans-24": {
@@ -555679,8 +555680,9 @@
       "lod2": {
         "sourceHash": "0bf7da53f2a4583c",
         "buildVersion": 6,
-        "bytes": 33300,
-        "triangles": 1495
+        "bytes": 13836,
+        "triangles": 494,
+        "cap": 500
       }
     },
     "sarphatistraat-410": {
@@ -556142,8 +556144,9 @@
       "lod2": {
         "sourceHash": "a91547233d730ef4",
         "buildVersion": 6,
-        "bytes": 31828,
-        "triangles": 1499
+        "bytes": 11288,
+        "triangles": 500,
+        "cap": 500
       }
     },
     "stadhouderskade-7": {
@@ -556836,12 +556839,12 @@
         "min": [
           -57.7745246887207,
           -2.299999952316284,
-          -42.596195220947266
+          -42.750457763671875
         ],
         "max": [
           23.55327033996582,
           32.099998474121094,
-          6.994992733001709
+          7.109409332275391
         ]
       },
       "placement": {
@@ -556857,24 +556860,25 @@
       "extent": {
         "widthMetres": 81.32779502868652,
         "heightMetres": 34.39999842643738,
-        "depthMetres": 49.591187953948975,
-        "depthCoverage": 0.5407981238162375
+        "depthMetres": 49.859867095947266,
+        "depthCoverage": 0.5437281035544957
       },
-      "triangles": 30129,
-      "bytes": 428036,
+      "triangles": 30095,
+      "bytes": 428196,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ab56fd5304514bf0",
+        "sourceHash": "c7ccf64aa7f74bda",
         "buildVersion": 3,
-        "bytes": 191320,
-        "triangles": 12159,
+        "bytes": 192936,
+        "triangles": 12327,
         "far": true
       },
       "lod2": {
-        "sourceHash": "ab56fd5304514bf0",
+        "sourceHash": "c7ccf64aa7f74bda",
         "buildVersion": 6,
-        "bytes": 29396,
-        "triangles": 1499
+        "bytes": 16296,
+        "triangles": 695,
+        "cap": 700
       }
     },
     "kattenburgerstraat-kubus": {
@@ -557007,8 +557011,9 @@
       "lod2": {
         "sourceHash": "602efc8f40e613eb",
         "buildVersion": 6,
-        "bytes": 18764,
-        "triangles": 759
+        "bytes": 9376,
+        "triangles": 249,
+        "cap": 300
       }
     }
   }

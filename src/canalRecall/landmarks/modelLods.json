@@ -21756,8 +21756,9 @@
   "lod2": {
    "sourceHash": "9669c0df4bdf9eee",
    "buildVersion": 6,
-   "bytes": 31844,
-   "triangles": 1500
+   "bytes": 12664,
+   "triangles": 500,
+   "cap": 500
   }
  },
  "weteringschans-24": {
@@ -21781,8 +21782,9 @@
   "lod2": {
    "sourceHash": "0bf7da53f2a4583c",
    "buildVersion": 6,
-   "bytes": 33300,
-   "triangles": 1495
+   "bytes": 13836,
+   "triangles": 494,
+   "cap": 500
   }
  },
  "sarphatistraat-410": {
@@ -21794,21 +21796,23 @@
   "lod2": {
    "sourceHash": "a91547233d730ef4",
    "buildVersion": 6,
-   "bytes": 31828,
-   "triangles": 1499
+   "bytes": 11288,
+   "triangles": 500,
+   "cap": 500
   }
  },
  "stadhouderskade-7": {
-  "sourceHash": "ab56fd5304514bf0",
+  "sourceHash": "c7ccf64aa7f74bda",
   "buildVersion": 3,
-  "bytes": 191320,
-  "triangles": 12159,
+  "bytes": 192936,
+  "triangles": 12327,
   "far": true,
   "lod2": {
-   "sourceHash": "ab56fd5304514bf0",
+   "sourceHash": "c7ccf64aa7f74bda",
    "buildVersion": 6,
-   "bytes": 29396,
-   "triangles": 1499
+   "bytes": 16296,
+   "triangles": 695,
+   "cap": 700
   }
  },
  "kattenburgerstraat-kubus": {
@@ -21819,8 +21823,9 @@
   "lod2": {
    "sourceHash": "602efc8f40e613eb",
    "buildVersion": 6,
-   "bytes": 18764,
-   "triangles": 759
+   "bytes": 9376,
+   "triangles": 249,
+   "cap": 300
   }
  }
 }
