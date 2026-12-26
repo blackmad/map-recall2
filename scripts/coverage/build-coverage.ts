@@ -42,6 +42,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { allSpecs } from '../lib/placedFootprints';
 import { buildContents } from './contents';
+import { buildModelPictures } from './modelPictures';
 import { buildOwnLook, lookItems, readOwnLookSources } from './ownLook';
 import { addFeatures, emptyIndex, resolveSuppressed } from '../../src/canalRecall/bagPandIndex';
 import { fullPandId } from '../../src/canalRecall/bagTiles';
@@ -404,7 +405,14 @@ for (const [tileKey, ids] of tilePands) {
   pandTilesOut.set(tileKey, zlib.gzipSync(JSON.stringify(payload), { level: 9 }));
 }
 
-const contents = buildContents({ ROOT, pands, unitBuurt, modelUnits, kitUnits, instances, survey });
+// A picture of every placed model that stands in a neighbourhood (the page lists no other), from the model file.
+const pictures = await buildModelPictures(specs.flatMap(spec => {
+  const here = new Map<string, number>();
+  for (const u of modelUnits.get(spec.id)?.units ?? []) { const b = unitBuurt.get(u); if (b) here.set(b, (here.get(b) ?? 0) + 1); }
+  const buurt = [...here].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0];
+  return buurt ? [{ id: spec.id, modelUrl: spec.modelUrl, buurt }] : [];
+}), path.join(STAGING, 'models'), path.join(PUBLISH, 'models'), '../data/extracts/amsterdam/coverage-v1/models/');
+const contents = buildContents({ ROOT, pands, unitBuurt, modelUnits, kitUnits, instances, survey, pictures });
 const lookSources = readOwnLookSources(ROOT);
 const looks = buildOwnLook({ sources: lookSources, rows, tierOf, unitBuurt, pands, instances, content: contents.byBuurt });
 const look = lookItems(STAGING, '../data/extracts/amsterdam/coverage-v1/look/', new Set(lookSources.chunks.map(c => c.id)));
@@ -498,6 +506,10 @@ const write = (dir: string) => {
       fs.mkdirSync(lookDir, { recursive: true });
       for (const f of new Set(look.files)) fs.copyFileSync(path.join(STAGING, 'look', f), path.join(lookDir, f));
     } else console.warn(`WARNING: ${plan.reason}`);
+  }
+  if (dir !== STAGING) {
+    fs.rmSync(path.join(dir, 'models'), { recursive: true, force: true });
+    fs.cpSync(path.join(STAGING, 'models'), path.join(dir, 'models'), { recursive: true });
   }
   fs.writeFileSync(path.join(dir, 'buurten.json'), json);
   fs.writeFileSync(path.join(dir, 'buurten.json.gz'), zlib.gzipSync(json, { level: 9 }));

@@ -3,6 +3,23 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "A picture of every building in the building list",
+      "text": "The map of what is modelled showed \"no photo\" for almost every building. Each one now has a small picture, a short name and, where we have it, a line on what it looks like.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-building-list-before.jpg",
+          "alt": "The list of models in Houthavens-West, every box saying no photo",
+          "caption": "Houthavens-West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-building-list-after.jpg",
+          "alt": "The same list with a picture of each building",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [

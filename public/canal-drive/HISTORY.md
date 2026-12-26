@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Every model in the building list has a picture (2026-12-26)
+
+- **Report (David, 26 December):** "Why no photo", on the coverage page's Houthavens-West panel: 24 placed models, 24 boxes saying "no photo".
+- **Cause:** the list only knew the few photos that ship with the site (a reference photo, a house crop, a facade photo): 45 of 1,391 models. Nothing ever made a picture for the others. The list was also
+  two days old and missed about 800 models.
+- **Pictures:** `scripts/coverage/modelPictures.ts` draws every placed model from its own file, in Node, as part of `npm run build:coverage`. It tries sixteen sides and keeps the one with the most to see
+  (windows and doors, not a party wall); a long row is shown by its middle. A photo still goes first where there is one. Rows of houses in the list use the same pictures.
+- **One sheet per district** (`coverage-v1/models/*.webp`), because the host takes 20,000 files. `sheets.json` holds each model file's hash: a rebuild draws only new and changed models.
+- **Names:** about 430 models were named with a whole description, and rows of houses with an id (`face-haen-6-62-r1`). `coverage/modelName.ts` keeps the name, puts the description on its own line and
+  leaves register numbers and working notes out.
+- `npm run test:coverage` fails when a listed model has no picture.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
