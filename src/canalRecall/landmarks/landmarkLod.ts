@@ -167,7 +167,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'majellakerk': 1000, 'koninkrijkszaal-simon-stevinstraat': 800, 'islamitisch-centrum-quba': 500, 'koninkrijkszaal-voorburgstraat': 400, 'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
   // The Nieuwe Spiegelstraat is 10 m wide between closed rows: nobody sees these from far off but over the roofs, so half the usual cap
   'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
+<<<<<<< HEAD
   'cafe-hoppe': 350,
+=======
+  // Much-seen blocks in closed streets (2026-12-26): masses and roofs read at 500, which leaves the set room.
+  'raamgracht-4-6': 500, 'sarphatistraat-370': 500, 'sarphatistraat-410': 500, 'stadhouderskade-7': 700, 'kattenburgerstraat-kubus': 300,
+>>>>>>> d48e78aecbfd12ad847c0bf7684b91b669d12d0c
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
   'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
@@ -194,7 +199,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'nieuwe-doelenstraat-12': 500, 'ndsm-warehouse-complex': 1200, 'rijksakademie': 900, 'amstel-hotel': 1000, 'conservatorium': 1000, 'hotel-jakarta': 700, 'fatih-moskee': 800, 'social-history': 700, 'bloemgracht-121-129': 700, 'hoofdbureau-elandsgracht': 900,
   // Plain blocks at the 1,500 cap (2026-12-23): 32 KB each for fronts that read the same from the air at 780; they pay for the set's average.
   'rapenburgerstraat-220': 780, 'rapenburgerstraat-4': 780, 'stadhouderskade-105-114': 780,
-  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'ferdinand-bolstraat-93': 500,
+  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'bos-en-lommerplein-2': 500, 'bos-en-lommerplein-146': 500, 'bos-en-lommerplein-250': 500, 'meeuwenlaan-128': 500, 'wibautstraat-80': 500, 'elandsgracht-13': 500, 'ferdinand-bolstraat-93': 500,
   'mercatorplein-10': 500,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Admiraal de Ruijterweg, the same kind of row
@@ -726,12 +731,23 @@ export function farLod1Error(primitiveExtentM: number, errorM = FAR_LOD1_MAX_ERR
 }
 
 /**
- * The default far switch for a model whose lod1 record is `record`: FAR_LOD_DEFAULT_M for a far-form lod1, else null.
+ * On a touch device, the eye distance beyond which a model whose facade is one large image (an ordinary install's lod1
+ * record has `texelsPerMetre`) comes with that image at half size. Every triangle stays, and at 300 m a phone's pixel
+ * already covers a texel of the half-size image or more. Seven such offices 400-750 m off held about 100 MB
+ * (2026-12-26; the iPhone closes the page at 2 GB). Other models keep their level: their lod1 loses windows this near.
+ */
+export const FAR_IMAGE_TOUCH_M = 300;
+
+/**
+ * The default far switch for a model whose lod1 record is `record`: FAR_LOD_DEFAULT_M for a far-form lod1,
+ * FAR_IMAGE_TOUCH_M for a large facade image on a touch device, else null.
  * `?landmarkFarLod=0` turns it off; `?landmarkFarLod=<m>` replaces it (landmarkFarLodM, every model); `?landmarkFarFormM=<m>`
  * moves it for the far-form models only.
  */
-export function farLodDefaultM(record: LandmarkLodRecord | undefined, search: string): number | null {
-  if (!record?.far || /[?&]landmarkFarLod=/.test(search)) return null;
+export function farLodDefaultM(record: LandmarkLodRecord | undefined, search: string, coarsePointer = false): number | null {
+  if (/[?&]landmarkFarLod=/.test(search)) return null;
+  if (coarsePointer && record?.texelsPerMetre) return FAR_IMAGE_TOUCH_M;
+  if (!record?.far) return null;
   // `?landmarkFarFormM=<m>` sweeps the distance (floor 50; 0 is off).
   const m = /[?&]landmarkFarFormM=(\d+)/.exec(search);
   if (m) return Number(m[1]) > 0 ? Math.max(50, Number(m[1])) : null;

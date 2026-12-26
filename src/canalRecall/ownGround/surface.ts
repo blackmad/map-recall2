@@ -222,6 +222,10 @@ function rampCrowding(p: DeckProfile, at: number, core: readonly [number, number
 /** A street dip's fill this near a passage's mouth is not drawn (GroundSurface.atMouth), metres. */
 const MOUTH_FILL_M = 8;
 
+/** How far past the line of a held end the piece still has the point, metres: rounding on the line itself, and per metre
+ *  beside the centreline the half of the sharpest bend between two pieces (5 degrees, OSM 82690380), with some to spare. */
+export const HELD_LINE_M = 0.02, HELD_TURN = Math.tan(3 * Math.PI / 180);
+
 export class GroundSurface {
   readonly decks: DeckSurface[] = [];
   /** Decks by BUCKET_M square, keyed bucketKey(bx, by) (a number: the template-string key allocated on every lookup). */
@@ -519,6 +523,8 @@ export class GroundSurface {
       const g = ground(profile.x[i], profile.y[i]);
       z[i] = g + w * (GroundSurface.deckZ(profile, ends, s) - g);
     }
+    // Where two measured pieces meet, the end is on the deck itself, line included (onHeldEnd): no ease at all.
+    for (const i of [0, 1] as const) if (profile.heldEnds?.[i] && profile.joinedEnds?.[i]) ease[i] = 0;
     const deck: DeckSurface = { profile, z, ends, span, ease, ...(this.bisectStations ? { bisect: true as const } : {}) };
     if (profile.ramped) deck.foot = GroundSurface.rampFoot(deck, ground);
     this.decks.push(deck);
@@ -615,9 +621,9 @@ export class GroundSurface {
       }
   }
 
-  /** 0 at either deck end → 1 once past that end's ease. */
+  /** 0 at either deck end → 1 once past that end's ease; an end without one (a held end) is 1 to its line. */
   static easeWeight(s: number, span: readonly [number, number], ease: readonly [number, number]): number {
-    return Math.min(smoothstep((s - span[0]) / ease[0]), smoothstep((span[1] - s) / ease[1]));
+    return Math.min(ease[0] ? smoothstep((s - span[0]) / ease[0]) : 1, ease[1] ? smoothstep((span[1] - s) / ease[1]) : 1);
   }
 
   /**
@@ -636,6 +642,17 @@ export class GroundSurface {
       left.push([p.x[i] + nx * hl, p.y[i] + ny * hl]); right.push([p.x[i] - nx * hr, p.y[i] - ny * hr]);
     }
     return [...left, ...right.reverse()];
+  }
+
+  /**
+   * Is a point whose station is a joined end's (DeckProfile.joinedEnds) still on the piece? Up to the line across the end, the
+   * line included, and beside the centreline a little past it: at a bend the two pieces leave a wedge between their lines on
+   * its outside. An end that meets no other piece gives its line to the ground: street polygons have corners on it. Without this a point on the line of a joint lay on neither piece and fell to the ground.
+   */
+  private static onHeldEnd(p: DeckProfile, end: 0 | 1, x: number, y: number): boolean {
+    const n = p.x.length, i = end ? n - 1 : 0, j = end ? n - 2 : 1, dx = p.x[i] - p.x[j], dy = p.y[i] - p.y[j], l = Math.hypot(dx, dy) || 1;
+    const past = ((x - p.x[i]) * dx + (y - p.y[i]) * dy) / l, left = (end ? 1 : -1) * ((y - p.y[i]) * dx - (x - p.x[i]) * dy) / l;
+    return past <= HELD_LINE_M + Math.abs(left) * HELD_TURN + Math.max(0, left * (p.joinTurns?.[end] ?? 0));
   }
 
   /** Where (x, y) sits relative to a deck: station index/fraction, lateral distance, deck z there. */
@@ -692,7 +709,7 @@ export class GroundSurface {
       halfWidth = Math.max(halfWidth, lerp(left ? edges.left : edges.right));
     }
     // Only the deck span lifts the surface; the approaches are relief.
-    const off = s <= deck.span[0] || s >= deck.span[1];
+    const off = (s <= deck.span[0] && !(p.heldEnds?.[0] && p.joinedEnds?.[0] && GroundSurface.onHeldEnd(p, 0, x, y))) || (s >= deck.span[1] && !(p.heldEnds?.[1] && p.joinedEnds?.[1] && GroundSurface.onHeldEnd(p, 1, x, y)));
     return { d: off ? Infinity : Math.sqrt(best), z: lerp(deck.z), halfWidth, s, lateral: Math.sqrt(best), own: deck.foot ? lerp(deck.foot.own) : 0 };
   }
 
@@ -874,7 +891,8 @@ export class GroundSurface {
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
       // Beside a bank climb the weight falls over the embankment's side (blendAt), as the surface does.
       // On the deck's own width it is whole and past the widest side nothing, whatever the slope: the relief is dear to ask.
-      const beside = at.lateral - at.halfWidth, whole = eased ? GroundSurface.easeWeight(at.s, deck.span, deck.ease) : 1;
+      // Past an end the station stays the end's, which a held end does not ease.
+      const beside = at.lateral - at.halfWidth, whole = eased ? (at.d === Infinity ? 0 : GroundSurface.easeWeight(at.s, deck.span, deck.ease)) : 1;
       if (beside >= BANK_SIDE_MAX_M || whole <= best) continue;
       if (beside <= 0) { best = whole; continue; }
       const blend = p.banks && (p.ramped || inBank(p, at.s)) ? blendAt(p, at.s, at.z - this.ground(x, y)) : DECK_BLEND_M;

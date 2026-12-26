@@ -450,6 +450,12 @@
   var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
+  // src/canalRecall/houseLine/statedHouses.ts
+  var held = globalThis;
+  function offerStatedHouses(lookup) {
+    held.__canalRecallStatedHouse = lookup;
+  }
+
   // src/canalRecall/genericFacades.ts
   var FACADE_STYLES = ["canal", "c19", "school", "postwar", "modern", "tower"];
   var FACADE_PIXELS_PER_M = 8;
@@ -639,7 +645,16 @@
   };
   var LOGGIA_LOOK = { parapetM: 1, headM: 0.25, sideM: 0.35, minM: 1.5, dark: "#2f2b29", backInsetM: 0.3 };
   var friezeOf = (kit) => kit.eaves && kit.chequer ? kit.chequer.heightM : kit.eaves && kit.eaves.frieze !== false ? EAVES_LOOK.friezeM : 0;
-  var CHEQUER_LOOK = { frameM: 0.06, sillM: 0.08, sillOutM: 0.05, capM: 0.12, cellO: 5e-3, clearM: 0.08 };
+  var CHEQUER_LOOK = {
+    frameM: 0.06,
+    sillM: 0.08,
+    sillOutM: 0.05,
+    capM: 0.12,
+    cellO: 5e-3,
+    clearM: 0.08,
+    /** The painted cornice band under the line (genericFacades FACADE_CORNICE_M) and its edge. */
+    bandM: 0.47
+  };
   var ATTIC_LOOK = { heightM: 1.3, sillM: 0.12, lightW: 0.32, lightH: 0.6, mullionM: 0.1, pitchM: 1.6, frameM: 0.05, endM: 0.4, glass: "#3e4a52" };
   function eavesSlabOf(kit) {
     const fz = friezeOf(kit), fa = kit.eaves?.fasciaM ?? EAVES_LOOK.thickM;
@@ -1234,7 +1249,14 @@
   }
   function drawChequer(s2, kit, L, W3, e) {
     const C = kit.chequer, K2 = CHEQUER_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), h = C.heightM;
-    q2(-W3 / 2, W3 / 2, 0, h, PLATE_O, "plate");
+    q2(-W3 / 2, W3 / 2, C.flush ? -K2.bandM : 0, h, PLATE_O, "plate");
+    if (C.flush) {
+      const u0 = -L / 2, u1 = L / 2 + 1e-3, v = W3 / 2, uv = (x, z) => s2.wallUv(x, z);
+      const wall = (a, b, w, n) => s2.quad(a, b, [b[0], b[1], h], [a[0], a[1], h], uv(0, 0), uv(w, 0), uv(w, h), uv(0, h), "plate", n);
+      wall([-e * L / 2, -v, 0], [-e * L / 2, v, 0], W3, [-e, 0, 0]);
+      for (const sv of [-1, 1]) wall([u0, sv * v, 0], [u1, sv * v, 0], L, [0, sv, 0]);
+      s2.slopePoly([[u0, -v, h], [u1, -v, h], [u1, v, h], [u0, v, h]], [0, 0, 1]);
+    }
     const spans = [];
     const lt = C.lights;
     if (lt) {
@@ -2775,6 +2797,7 @@
     const ex = [[-L / 2 - ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, -W3 / 2 - ovv(-1)], [L / 2 + ov, W3 / 2 + ovv(1)], [-L / 2 - ov, W3 / 2 + ovv(1)]];
     for (let i = 0; i < 4; i++) {
       if (sideOf(i) && open(sideOf(i))) continue;
+      if (plan.buurtKit?.chequer?.flush) continue;
       const j = (i + 1) % 4, out = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
       const part = plan.accents ? "trim" : "slope", hex = plan.accents ? trim : void 0;
       s2.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex);
@@ -3973,9 +3996,7 @@
     [`${OVR}0363100012176840`]: "Beulingstraat 11: 1907 house front in a narrow canal street, meeting rooms inside; street photos show an ordinary house row with a shopfront",
     [`${OVR}0363100012080392`]: "Waterschapstraat 1: mosque in a 1965 school-type building; street photos show two flat-roofed storeys of brick with window bands",
     [`${OVR}0363100012126000`]: "Krimpertplein / Kloekhorststraat: 1985 housing block (11 live VBOs, 59% living area); street photo shows four storeys with balconies",
-    [`${OVR}0363100012153991`]: "Kamerpalmhof 24 / Dadelpalmstraat 8: 2003 housing (71% living area); street photos show a brick house row",
-    // 2026-12-26: a ship, not a building; it is drawn with the houseboats (houseboats.json).
-    w276686506: "Avontuur, Surinamekade 5B: a coaster at a registered mooring (BAG ligplaats 0363020001988793); photos from the water show a black hull, wheelhouse and two masts"
+    [`${OVR}0363100012153991`]: "Kamerpalmhof 24 / Dadelpalmstraat 8: 2003 housing (71% living area); street photos show a brick house row"
   };
   var NOT_PUBLIC_FORM = {
     [`${OVR}0363100012090063`]: "SOB school tag on a 1976 housing block (39 live VBOs, 63% living area); review row 284 photo a housing/shop front with balconies",
@@ -6665,6 +6686,28 @@
     return out;
   }
 
+  // src/canalRecall/look/smallPanes.ts
+  function smallPanesOn(search) {
+    try {
+      const g3 = globalThis, q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("smallPanes");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallSmallPanes === "boolean") return g3.__canalRecallSmallPanes;
+      const e = search === void 0 ? g3.process?.env?.SMALL_PANES : void 0;
+      return e === void 0 || e === "" || e !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var CANAL_LARGE_STYLES = [7, 8];
+  var CANAL_LARGE_STYLE = 1;
+  function panePreset(archetype, style, preset) {
+    return archetype === "canal" && CANAL_LARGE_STYLES.includes(style) && preset.sash === void 0 ? { ...preset, sash: "transom" } : preset;
+  }
+  var C19_SMALL_BASE = 6;
+
   // src/canalRecall/look/homeArt.ts
   var HOME_ART = { file: "materials/home-art/pictures.webp", cols: 4, rows: 4, cellPx: 256, landscapes: 8, portraits: 8 };
   var HOME_ART_GLSL = (
@@ -6681,6 +6724,53 @@ vec3 homePicture(float i, vec2 q, vec2 m, vec2 foot) {
 float homeLandscape(float seed, float k) { return mod(floor(homeHash(seed, 21.0) * ${HOME_ART.landscapes}.0) + k, ${HOME_ART.landscapes}.0); }
 float homePortrait(float seed, float k) { return ${HOME_ART.landscapes}.0 + mod(floor(homeHash(seed, 22.0) * ${HOME_ART.portraits}.0) + k, ${HOME_ART.portraits}.0); }`
   );
+
+  // src/canalRecall/look/timeOfDay.ts
+  var TIMES = ["day", "golden", "night"];
+  var TIME_LOOKS = {
+    golden: {
+      rig: { sunAzimuthDeg: 292, sunElevationDeg: 17, sunColour: "#ffb066", sunIntensity: 7, skyColour: "#dccfe2", groundColour: "#efbd8c", skyIntensity: 2.7, skyLean: 0.45, shadowIntensity: 0.9 },
+      tone: { exposure: 1.42, saturation: 1.1 },
+      sky: { zenith: "#a9c2ea", haze: "#ffe3bf", horizon: "#f6c79b", under: "#b8a7a5" },
+      glow: { colour: "#ffb45e", power: 9, strength: 0.6, disc: 0.9994, stars: 0 },
+      mirrored: { facades: "#7a6150", street: "#93806b" },
+      ambient: 0.72,
+      home: { houses: 0.7, upper: 0.4, street: 0.75 },
+      lamp: [1.2, 0.72, 0.32],
+      curtain: [1.2, 0.78, 0.4],
+      room: [1.55, 1.2, 0.8],
+      shop: [1.35, 1.14, 0.88],
+      kit: [1.1, 0.98, 0.82],
+      spill: [0.12, 0.075, 0.035],
+      street: { head: 0, light: 0, pool: 0, colour: "#ffc987" },
+      water: { bank: [0.1, 0.07, 0.04], horizon: [0.8, 0.5, 0.28], zenith: [0.26, 0.34, 0.5], foot: [0.03, 0.022, 0.014], smear: 0.95 }
+    },
+    night: {
+      rig: { sunAzimuthDeg: 215, sunElevationDeg: 40, sunColour: "#b9c9ff", sunIntensity: 0.42, skyColour: "#8ea4e6", groundColour: "#8d86a6", skyIntensity: 0.95, skyLean: 0.2, shadowIntensity: 0.7 },
+      tone: { exposure: 1.4, saturation: 1.1, contrast: 1 },
+      sky: { zenith: "#101c44", haze: "#3b4a7c", horizon: "#33416f", under: "#a89ba1" },
+      glow: { colour: "#8fa3e0", power: 24, strength: 0.4, disc: 0.99965, stars: 1 },
+      mirrored: { facades: "#231f2b", street: "#2c2833" },
+      ambient: 0.16,
+      home: { houses: 0.78, upper: 0.55, street: 0.82 },
+      lamp: [0.95, 0.56, 0.24],
+      curtain: [0.72, 0.45, 0.21],
+      room: [1.25, 0.95, 0.6],
+      shop: [1.05, 0.88, 0.66],
+      kit: [1.02, 0.86, 0.66],
+      spill: [0.17, 0.105, 0.045],
+      street: { head: 1, light: 7.5, pool: 0.07, colour: "#ffc27a" },
+      water: { bank: [0.02, 0.02, 0.03], horizon: [0.045, 0.065, 0.14], zenith: [0.012, 0.02, 0.05], foot: [6e-3, 6e-3, 8e-3], smear: 1.5 }
+    }
+  };
+  function timeOfDayFrom(search) {
+    const g3 = globalThis;
+    const v = /[?&]time=([\w-]+)/.exec(search ?? g3.location?.search ?? "")?.[1] ?? (search === void 0 ? g3.__canalRecallTime : void 0);
+    return TIMES.includes(v ?? "") ? v : "day";
+  }
+  var timeLookOf = (t) => t === "day" ? null : TIME_LOOKS[t];
+  var touch = () => !!globalThis.matchMedia?.("(pointer: coarse)").matches;
+  var TIME = touch() ? null : timeLookOf(timeOfDayFrom());
 
   // src/canalRecall/look/homeGrand.ts
   var HOME_GRAND_GLSL = (
@@ -7083,7 +7173,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     if (gd < 0.09) {
       float bar = min(abs(u - g0.x), kitchen ? 1.0 : abs(p.y - 1.75));
       vec3 garden = mix(vec3(0.30, 0.44, 0.20), vec3(0.86, 0.93, 0.98), smoothstep(1.0, 1.9, p.y + 0.22 * sin(u * 7.0 + seed * 30.0)));
-      c = mix(garden * 1.25, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
+      c = mix(garden * ${TIME ? f(1.25 * TIME.ambient * TIME.ambient) : "1.25"}, vec3(0.86, 0.85, 0.81), max(smoothstep(-aa, 0.0, gd), 1.0 - smoothstep(0.03, 0.03 + aa, bar)));
     } else if (homeArtReady > 0.5 && !kitchen && max(abs(u - 4.95) - 0.33, abs(p.y - 1.62) - 0.44) < 0.03) {
       // A picture on the bare stretch past the garden window, whatever hangs or stands on the other side of it.
       vec2 q = vec2(u - 4.95, p.y - 1.62), a = abs(q) - vec2(0.33, 0.44);
@@ -7228,7 +7318,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
   return homeSill(c, ro, rd, sill, house);
 }`
   );
-  var homeRoomView = (P2) => (
+  var homeRoomView = (P2, time = null) => (
     /* glsl */
     `
   float homeK = ground > 0.5 && cityNoHome < 0.5 && (muntin < 4.5 || muntin > 5.5)
@@ -7238,7 +7328,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
     vec3 homeC = homeHash(house, 40.0) < ${f(HOME_ROOM.shut)}
       ? vec3(0.60, 0.57, 0.51) * (1.0 - 0.10 * (1.0 - smoothstep(0.1, 0.2, fract(homeY / 0.05))) * (1.0 - smoothstep(0.008, 0.025, qa.w)))
       : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w, cityGrand);
-    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
+    roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}${time ? ` * mix(vec3(${f(time.ambient)}), vec3(${time.room.map(f).join(", ")}), cityLampOn)` : ""}, homeK);
     R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P2.kindsMuntin[0])}, ${f(P2.kindsMuntin[1])}) : vec2(${f(P2.kindsPlain[0])}, ${f(P2.kindsPlain[1])});
@@ -8544,8 +8634,8 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
 
   // src/canalRecall/shopCellRooms.ts
   function laneFlag(name2, env, fallback) {
-    const g3 = globalThis, key = `__canalRecall${name2[0].toUpperCase()}${name2.slice(1)}`;
-    if (typeof g3[key] === "boolean") return g3[key];
+    const g3 = globalThis, key2 = `__canalRecall${name2[0].toUpperCase()}${name2.slice(1)}`;
+    if (typeof g3[key2] === "boolean") return g3[key2];
     const m = new RegExp(`[?&]${name2}=(0|1)\\b`).exec(g3.location?.search ?? "");
     if (m) return m[1] === "1";
     const v = g3.process?.env?.[env];
@@ -9404,6 +9494,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 9.5) {
+      // Counted panes (look/smallPanes.ts): three equal rows, 10 two across, 11 three across.
+      float nv = muntin < 10.5 ? 1.0 : 2.0, step3 = (px1 - px0) / (nv + 1.0);
+      if (band) { bh = wsBarFade(${B.pane}, fpx.y); bv = wsBarFade(${B.pane}, fpx.x); barMean = (1.0 - bh) * ${B.pane4} / hp + (1.0 - bv) * nv * 0.5 * ${B.pane4} / wp; }
+      bars = max(bh * max(wsBarH(p, fw, px0, px1, top - h / 3.0, ${B.pane}), wsBarH(p, fw, px0, px1, top - 2.0 * h / 3.0, ${B.pane})),
+        bv * max(wsBarV(p, fw, py0, py1, px0 + step3, ${B.pane}), wsBarV(p, fw, py0, py1, px1 - step3, ${B.pane})));
     } else if (muntin > 6.5) {
       // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
       // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
@@ -14015,9 +14111,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var MEASURED_FRONTS = validateFronts(ROWS);
   var BY_ID = new Map(MEASURED_FRONTS.map((r) => [r.id, r]));
-  var tally = (rows, key) => {
+  var tally = (rows, key2) => {
     const out = {};
-    for (const r of rows) out[key(r)] = (out[key(r)] ?? 0) + 1;
+    for (const r of rows) out[key2(r)] = (out[key2(r)] ?? 0) + 1;
     return out;
   };
   function distributionOf(rows) {
@@ -14053,27 +14149,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var WALLS = validateWalls(corrected_walls_default).walls;
   var CORRECTED_WALL_COUNT = Object.keys(WALLS).length;
-
-  // src/canalRecall/look/smallPanes.ts
-  function smallPanesOn(search) {
-    try {
-      const g3 = globalThis, q2 = search ?? g3.location?.search;
-      if (q2) {
-        const v = new URLSearchParams(q2).get("smallPanes");
-        if (v !== null && v !== "") return v !== "0";
-      }
-      if (search === void 0 && typeof g3.__canalRecallSmallPanes === "boolean") return g3.__canalRecallSmallPanes;
-      const e = search === void 0 ? g3.process?.env?.SMALL_PANES : void 0;
-      return e === void 0 || e === "" || e !== "0";
-    } catch {
-      return true;
-    }
-  }
-  var CANAL_LARGE_STYLES = [7, 8];
-  function panePreset(archetype, style, preset) {
-    return archetype === "canal" && CANAL_LARGE_STYLES.includes(style) && preset.sash === void 0 ? { ...preset, sash: "transom" } : preset;
-  }
-  var C19_SMALL_BASE = 6;
 
   // src/canalRecall/look/modern-frame-readings.json
   var modern_frame_readings_default = {
@@ -14305,7 +14380,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/bayLook.ts
   var TALL_FRENCH_BALCONY = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.46, openingHeight: 0.8, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "french-balcony" };
   var BALCONY_BAND = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "punched", openingOccupancy: 0.74, openingHeight: 0.78, sash: "plain", trimDensity: "restrained", lintel: "none", frameTone: "dark", wallMaterial: "brick", facadeAssembly: "balcony-band" };
-  var PLAN_ZUID_CASEMENT = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", proportions: "wide", openingOccupancy: 0.71, openingHeight: 0.56, sash: "transom", trimDensity: "restrained", lintel: "none", wallMaterial: "brick", door: "portiek-pair" };
+  var PLAN_ZUID_CASEMENT = { windows: 2, shape: "rect", shutters: false, paintedFrames: false, family: "masonry", proportions: "wide", openingOccupancy: 0.71, openingHeight: 0.56, sash: "t-window", trimDensity: "restrained", lintel: "none", wallMaterial: "brick", door: "portiek-pair" };
   var PLAN_ZUID_PAIRED = { ...PLAN_ZUID_CASEMENT, sash: "paired-transom", mullionShare: KIT_MULLION_SHARE };
   var BAY_KINDS = ["upper", "ground", "groundDoor", ...SHOP_KINDS, "plain"];
   var isShopKind = (kind) => SHOP_KINDS.includes(kind);
@@ -14398,24 +14473,33 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var entries = [];
   var cellLayers = /* @__PURE__ */ new Map();
   var C19_SMALL_LAYER = -1;
+  var GRID_SLOT = { 17: "six", 18: "nine" };
+  var GRID_LAYER = { six: -1, nine: -1 };
   for (const archetype of ARCHETYPES) for (const [style] of BAY_STYLES[archetype].entries()) for (const kind of BAY_KINDS) {
     if (isShopKind(kind) && style !== 0) continue;
-    const key = cellKey(archetype, style, kind);
+    const key2 = cellKey(archetype, style, kind);
     if (archetype === "canal" && style === 4 && kind === "groundDoor") {
-      cellLayers.set(key, cellLayers.get(cellKey("canal", 3, kind)));
+      cellLayers.set(key2, cellLayers.get(cellKey("canal", 3, kind)));
       C19_SMALL_LAYER = entries.length;
       entries.push({ archetype: "c19", style: C19_SMALL_BASE, kind: "upper", smallPanes: true });
       continue;
     }
-    if (!cellLayers.has(key)) {
-      cellLayers.set(key, entries.length);
+    const grid = archetype === "canal" && kind === "groundDoor" ? GRID_SLOT[style] : void 0;
+    if (grid) {
+      cellLayers.set(key2, cellLayers.get(cellKey("canal", style - 6, kind)));
+      GRID_LAYER[grid] = entries.length;
+      entries.push({ archetype, style: CANAL_LARGE_STYLE, kind: "upper", grid });
+      continue;
+    }
+    if (!cellLayers.has(key2)) {
+      cellLayers.set(key2, entries.length);
       entries.push({ archetype, style: groundStyle(archetype, style, kind), kind });
     }
   }
   for (const archetype of ARCHETYPES) for (const kind of SHOP_KINDS) {
-    const key = cellKey(archetype, 0, kind, true);
-    if (cellLayers.has(key)) continue;
-    cellLayers.set(key, entries.length);
+    const key2 = cellKey(archetype, 0, kind, true);
+    if (cellLayers.has(key2)) continue;
+    cellLayers.set(key2, entries.length);
     entries.push({ archetype, style: 0, kind: sharedRestrainedShops ? RESTRAINED_SHOP_CELL[kind] : kind, restrainedShop: true });
   }
   var FATIH_MASONRY_LAYER = entries.length;
@@ -14443,13 +14527,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const lintel = recipe.lintel ?? ((recipe.trim?.arches ?? 0) > 0.5 ? "arch" : "flat");
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
-    const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached11 = recipeStyles.get(key);
+    const key2 = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
+    const cached11 = recipeStyles.get(key2);
     if (cached11) return cached11[(h >>> 4) % cached11.length];
     const scored = styles.filter((_, i) => archetype !== "modern" || i !== LATE_DARK_STYLE).map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
-    recipeStyles.set(key, indices);
+    recipeStyles.set(key2, indices);
     return indices[(h >>> 4) % indices.length];
   }
   var PROFILE_STYLE_INDICES = Object.fromEntries(ARCHETYPES.map((archetype) => [archetype, BAY_STYLES[archetype].flatMap((v, i) => !(archetype === "modern" && i === LATE_DARK_STYLE) && !v.openingGroup && !v.groundAssembly && !v.entranceAssembly && !v.facadeAssembly && (archetype === "modern" ? v.family === "punched" : !v.family || v.family === "masonry") ? [i] : [])]));
@@ -14728,12 +14812,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   function headRise(g3, span2) {
     const ring = g3.voussoirs?.depth ?? 0;
     const arch3 = g3.shape === "round" ? span2 / 2 : g3.shape === "segmental" ? segRise(span2) : 0;
-    const key = g3.keystone ? Math.max(HEAD.keyH - HEAD.keyDown - ring, g3.keystone === "plain" ? 0 : HEAD.keyUp) : 0;
+    const key2 = g3.keystone ? Math.max(HEAD.keyH - HEAD.keyDown - ring, g3.keystone === "plain" ? 0 : HEAD.keyUp) : 0;
     if (g3.tablet) return tabletFoot(g3, span2) + HEAD.tablet.h;
     const crown2 = g3.crown === "jack-blocks" ? HEAD.jack.mid : 0, base = g3.lintel && !g3.voussoirs ? HEAD.lintel : arch3 + ring;
     const corner = g3.cornerBlocks ? HEAD.corner.h - HEAD.corner.down : 0;
     const hood = g3.hood ? (g3.shape === "flat" ? HEAD.architrave.w : arch3 + ring) + HEAD.hoodM.gap + HEAD.hoodM.h : 0;
-    return Math.max(g3.lintel ? HEAD.lintel : 0, arch3 + ring + key, base + crown2, corner, hood);
+    return Math.max(g3.lintel ? HEAD.lintel : 0, arch3 + ring + key2, base + crown2, corner, hood);
   }
   var tabletFoot = (g3, span2) => g3.relieving ? HEAD.relieve.lift + relieveRise(span2) + HEAD.relieve.depth - 0.04 : HEAD.tablet.gap;
   var relieveRise = (span2) => Math.min(HEAD.relieve.rise, (span2 + 2 * HEAD.relieve.over) * 0.14);
@@ -16253,14 +16337,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         return;
       }
       const restrained = !!c2.recipe && c2.recipe.trimDensity !== "ornate";
-      const key = !restrained && r < 0.55, n = storeysThatFit(c2, s2, key ? 8 : 4, 5);
+      const key2 = !restrained && r < 0.55, n = storeysThatFit(c2, s2, key2 ? 8 : 4, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c2, k)) {
         if (o.upper.arch) {
           s2.strip(c2.f, w.x - 0.1, w.x + 0.1, 0.07, w.z1 + 0.02, w.z1 + 0.26, WHITE);
           continue;
         }
         s2.strip(c2.f, w.x - w.hw - (restrained ? 0.03 : 0.1), w.x + w.hw + (restrained ? 0.03 : 0.1), restrained ? 0.025 : 0.05, w.z1 + 0.02, w.z1 + (restrained ? 0.07 : 0.2), WHITE);
-        if (key) s2.strip(c2.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE);
+        if (key2) s2.strip(c2.f, w.x - 0.09, w.x + 0.09, 0.09, w.z1 + 0.01, w.z1 + 0.27, WHITE);
       }
     } },
     { id: "stucco-hoods", styles: CANAL, p: { c19: 0.5, canal: 0.12 }, wide: true, group: "window-head", build: (c2, s2, r) => {
@@ -18115,7 +18199,7 @@ vec3 facadeRecordColour(out vec2 m) {
     /** Share of the reflected sky covered by drifting cloud (0 = the clear measured sky). */
     clouds: 0.55
   };
-  var GLASS_ENV_COLOURS = { zenith: SKY.zenith, horizon: SKY.horizon, facades: "#69635c", street: "#8f887c", sun: "#fff4e2", cloud: "#e9edf0" };
+  var GLASS_ENV_COLOURS = { zenith: TIME?.sky.zenith ?? SKY.zenith, horizon: TIME?.sky.horizon ?? SKY.horizon, facades: TIME?.mirrored.facades ?? "#69635c", street: TIME?.mirrored.street ?? "#8f887c", sun: TIME?.glow.colour ?? "#fff4e2", cloud: TIME?.sky.haze ?? "#e9edf0" };
   var lin2 = (v) => {
     const s2 = v / 255;
     return s2 <= 0.04045 ? s2 / 12.92 : ((s2 + 0.055) / 1.055) ** 2.4;
@@ -18277,7 +18361,7 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
 }
 #endif`
   );
-  function glassViewGlsl(coherent, homeRooms = HOME_ROOMS) {
+  function glassViewGlsl(coherent, homeRooms = HOME_ROOMS, time = TIME) {
     const P2 = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
     const hasDepth = coherent && (P2.coverParallax > 0 || P2.roomDepth > 0);
     const home = coherent && hasDepth && homeRooms;
@@ -18305,7 +18389,16 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
 ` : ""}  float s = fract(hash * 3.71), cs = mix(${f7(P2.coveredUpper)}, ${f7(P2.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
   float R = s >= cs && s < cs + ${f7(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f7(P2.reflMin)} + ${f7(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f7(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
+${time ? `  // Somebody in: by house first, then by window; a street room by its house (homeRooms.ts reads the same).
+#ifdef CITY_SLOT
+  // A hand-made model is one record for a whole row of houses: each pane is its own.
+  float cityLampOn = step(fract(${coherent ? "cityW" : "hash"} * 71.9), ${f7(time.home.houses * time.home.upper)});
+#else
+  float cityIn = step(fract(${coherent ? "house" : "hash"} * 57.3), ${f7(time.home.houses)});
+  float cityLampOn = cityIn * (ground > 0.5 ? step(fract(${coherent ? "house" : "hash"} * 91.1), ${f7(time.home.street)}) : step(fract(${coherent ? "cityW" : "hash"} * 71.9), ${f7(time.home.upper)}));
+#endif
+  vec3 cityCoverL = mix(vec3(${f7(time.ambient)}), ${v33(time.curtain)}, cityLampOn);
+` : ""}  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f7(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
@@ -18335,11 +18428,12 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     } else {
       rGain = 0.85 - 0.30 * df;
     }
-    roomC = roomC * rGain + rWarm * 0.14;
-  }` : ""}${home ? `
-#ifndef CITY_SLOT${homeRoomView(P2)}
+    roomC = roomC * rGain + rWarm * 0.14;${time ? `
+    roomC = mix(roomC * ${f7(time.ambient)}, ${v33(time.lamp)} * (0.35 + 0.65 * rGain) * (0.55 + 0.45 * fract(cityW * 83.7)) + rWarm * 0.5, cityLampOn);` : ""}
+  }${time ? ` else roomC = mix(roomC * ${f7(time.ambient)}, ${v33(time.lamp)} * 0.5, cityLampOn);` : ""}` : ""}${home ? `
+#ifndef CITY_SLOT${homeRoomView(P2, time)}
 #endif` : ""}
-  vec3 o = mix(roomC, env, R);
+${time ? "  R *= 1.0 - 0.6 * cityLampOn; // a lit room drowns what the glass mirrors\n" : ""}  vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f7(P2.coverMaxM)}` : ""}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f7(P2.fadePx[0])}, ${f7(P2.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
@@ -18354,7 +18448,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P2.netCover)});
+      o = mix(o, ${v33(linHex(P2.net))}${time ? " * cityCoverL" : ""} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P2.netCover)});
     } else if (isVenetian) {
       float hem = e < ${f7(P2.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
@@ -18365,18 +18459,18 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
       float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
+      o = mix(o * shadow, ${v33(linHex(P2.roller))}${time ? " * cityCoverL" : ""} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < ${f7(P2.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f7(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
+      o = mix(o * shadow, ${v33(linHex(P2.roller))}${time ? " * cityCoverL" : ""} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < ${f7(P2.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
       float pitch = ${f7(P2.foldPitch[0])} + ${f7(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
       float fold = 1.0 + (${f7(P2.foldDepth[0])} + ${f7(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f7(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      o = mix(o, ${v33(linHex(P2.curtain))}${time ? " * cityCoverL" : ""} * fold * (1.0 - ${f7(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ""}
   }
@@ -18622,6 +18716,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   var WINDOW_GRID_LAYER_FLAG = 64;
   var BRICK20_FROM = PERIOD_FROM.school;
   var HIGHLIGHT_SRGB = "vec3(1.0, 0.824, 0.122)";
+  var SKY_TINT = TIME ? `vec3(${[0.035, 0.05, 0.07].map((v) => (v * TIME.ambient).toFixed(4)).join(", ")})` : "vec3(0.035, 0.05, 0.07)";
   var GLASS_VIEW_SLOT_SHARE = (
     /* glsl */
     `
@@ -19095,6 +19190,25 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/houseLine/boxCells.ts
   var SHOP_GLASS_UV = { u0: 0.08, u1: 0.92, v0: 1 - 321 / GROUND_PX, v1: 1 - 86 / GROUND_PX };
 
+  // src/canalRecall/houseLine/rowFrontFlag.ts
+  var ROW_FRONT_DEFAULT = true;
+  function rowFrontEnabled(search, env) {
+    const q2 = search ? /[?&]rowFront=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? ROW_FRONT_DEFAULT : v === "1";
+  }
+
+  // src/canalRecall/houseLine/rowFront.ts
+  var flagNow;
+  function rowFrontOn() {
+    if (flagNow !== void 0) return flagNow;
+    const g3 = globalThis;
+    return flagNow = rowFrontEnabled(g3.location?.search ?? null, g3.process?.env?.ROW_FRONT ?? null);
+  }
+  var records = /* @__PURE__ */ new Map();
+  var key = (id) => String(id).replace(/^NL\.IMBAG\.Pand\./, "").slice(-16);
+  offerStatedHouses((id) => rowFrontOn() && records.has(key(id)));
+
   // src/canalRecall/retailBrandStyles.gen.ts
   var BRAND_STYLES_GEN = {
     "action": { "seenIn": 0, "mount": "band", "fascia": null, "fasciaMaterial": null, "letterStyle": "flat", "letters": "#ffffff", "logoMark": null, "blade": null, "window": "plate", "windowFrame": null, "notes": "Neither crop shows an Action front: crop 1 is blocked by a tram (a white-banded shop with blue base behind it, no name), crop 2 is a row of shuttered/poster-covered units with no Action sign; fields are placeholders.", "conf": 0.05, "panoramas": [{ "pano": "recording_2025-06-30_05-16-46_00382", "date": "2025-06-30" }, { "pano": "2025_09_26_07_01_39_00290", "date": "2025-09-26" }], "source": { "url": "https://commons.wikimedia.org/wiki/File:Action_Nederland_Logo_2020.svg", "fetched": "2026-11-16" } },
@@ -19187,7 +19301,7 @@ ${HIGHLIGHT_GLSL}`
   }
   var cache = /* @__PURE__ */ new Map();
   function cityBike(level, crate2 = false) {
-    const key = level + crate2, had = cache.get(key);
+    const key2 = level + crate2, had = cache.get(key2);
     if (had) return had;
     const s2 = new Parts(), near = level === "show" || level === "near", show = level === "show", { r: R, axle: A, bars } = CITY_BIKE;
     for (const x of [-A, A]) {
@@ -19234,7 +19348,7 @@ ${HIGHLIGHT_GLSL}`
       s2.sheet([x1, -y, z0], [x1, y, z0], [x1, y, z1], [x1, -y, z1], "crate");
       s2.sheet([x0, y, z0], [x0, -y, z0], [x0, -y, z1], [x0, y, z1], "crate");
     }
-    cache.set(key, s2.tris);
+    cache.set(key2, s2.tris);
     return s2.tris;
   }
 
@@ -21646,11 +21760,138 @@ ${HIGHLIGHT_GLSL}`
   function mergeKitParts(parts) {
     const byId = /* @__PURE__ */ new Map();
     for (const part of parts) {
-      const held = byId.get(part.id);
-      if (held) held.tris.push(...part.tris);
+      const held2 = byId.get(part.id);
+      if (held2) held2.tris.push(...part.tris);
       else byId.set(part.id, { ...part, tris: [...part.tris] });
     }
     return [...byId.values()];
+  }
+
+  // src/canalRecall/landmarkFronts.ts
+  function arch2(x0, x1, z, rise, segments = 8) {
+    const r = ((x1 - x0) ** 2 / 4 + rise ** 2) / (2 * rise), cx2 = (x0 + x1) / 2, cz = z + rise - r;
+    const half = Math.asin((x1 - x0) / 2 / r);
+    return Array.from({ length: segments + 1 }, (_, i) => {
+      const a = -half + 2 * half * i / segments;
+      return [cx2 + r * Math.sin(a), cz + r * Math.cos(a)];
+    });
+  }
+  function frontTriangles(front2, toWorld) {
+    const tris = [];
+    const quad = (a, b, c2, d2, hex, hint) => {
+      const [pa, pb, pc, pd] = [a, b, c2, d2].map(([x, z, y]) => toWorld(x, z, y));
+      tris.push({ p: [pa, pb, pc], hex, hint }, { p: [pa, pc, pd], hex, hint });
+    };
+    const box = ({ x0, x1, z0, z1, out0 = 0, out1, hex, face }) => {
+      quad([x0, z0, out1], [x1, z0, out1], [x1, z1, out1], [x0, z1, out1], hex, [0, 0, 1]);
+      if (face) return;
+      quad([x0, z0, out0], [x0, z0, out1], [x0, z1, out1], [x0, z1, out0], hex, [-1, 0, 0]);
+      quad([x1, z0, out1], [x1, z0, out0], [x1, z1, out0], [x1, z1, out1], hex, [1, 0, 0]);
+      quad([x0, z1, out1], [x1, z1, out1], [x1, z1, out0], [x0, z1, out0], hex, [0, 1, 0]);
+      quad([x0, z0, out0], [x1, z0, out0], [x1, z0, out1], [x0, z0, out1], hex, [0, -1, 0]);
+    };
+    const slab2 = (o, o0, o1, hex) => {
+      for (let i = 1; i < o.length; i++) {
+        const [xa, za] = o[i - 1], [xb, zb] = o[i];
+        if (xb <= xa) continue;
+        quad([xa, 0, o1], [xb, 0, o1], [xb, zb, o1], [xa, za, o1], hex, [0, 0, 1]);
+        quad([xa, za, o1], [xb, zb, o1], [xb, zb, o0], [xa, za, o0], hex, [-(zb - za), xb - xa, 0]);
+      }
+      const [xs, zs] = o[0], [xe, ze] = o[o.length - 1];
+      quad([xs, 0, o0], [xs, 0, o1], [xs, zs, o1], [xs, zs, o0], hex, [-1, 0, 0]);
+      quad([xe, 0, o1], [xe, 0, o0], [xe, ze, o0], [xe, ze, o1], hex, [1, 0, 0]);
+    };
+    const d = front2.depthM;
+    slab2(front2.outline, 0, d, front2.hex);
+    for (const extra of front2.slabs ?? []) slab2(extra.outline, extra.out0 + d, extra.out1 + d, extra.hex);
+    for (const b of front2.boxes) box({ ...b, out0: (b.out0 ?? 0) + d, out1: b.out1 + d });
+    for (const e of front2.extrusions ?? []) {
+      const pr = e.profile;
+      for (let i = 1; i < pr.length; i++) {
+        const [oa, za] = pr[i - 1], [ob, zb] = pr[i];
+        quad([e.x0, za, oa + d], [e.x1, za, oa + d], [e.x1, zb, ob + d], [e.x0, zb, ob + d], e.hex, [0, ob - oa, -(zb - za)]);
+        quad([e.x0, za, oa + d], [e.x0, zb, ob + d], [e.x1, zb, ob + d], [e.x1, za, oa + d], e.hex, [0, -(ob - oa), zb - za]);
+      }
+      for (const [x, sgn] of [[e.x0, -1], [e.x1, 1]]) for (let i = 2; i < pr.length; i++) {
+        const [a, b, c2] = [pr[0], pr[i - 1], pr[i]].map(([o, z]) => toWorld(x, z, o + d));
+        tris.push({ p: [a, b, c2], hex: e.hex, hint: [sgn, 0, 0] });
+      }
+    }
+    for (const f8 of front2.faces ?? []) for (let i = 2; i < f8.points.length; i++) {
+      const [a, b, c2] = [f8.points[0], f8.points[i - 1], f8.points[i]].map(([x, z]) => toWorld(x, z, f8.out + d));
+      tris.push({ p: [a, b, c2], hex: f8.hex, hint: [0, 0, 1] });
+    }
+    for (const t of front2.tris ?? []) tris.push({ p: t.p.map(([x, z, o]) => toWorld(x, z, o + d)), hex: t.hex, hint: t.n });
+    for (const grid of front2.windows) for (const cx2 of grid.xs) for (const [z0, z1] of grid.rows) {
+      const x0 = cx2 - grid.w / 2, x1 = cx2 + grid.w / 2;
+      box({ x0: x0 - 0.12, x1: x1 + 0.12, z0: z0 - 0.12, z1: z1 + 0.12, out0: d, out1: d + 0.04, hex: grid.frameHex ?? "#d8d0c0" });
+      box({ x0, x1, z0, z1, out0: d, out1: d + 0.07, hex: grid.hex });
+      box({ x0: x0 - 0.2, x1: x1 + 0.2, z0: z0 - 0.3, z1: z0 - 0.12, out0: d, out1: d + 0.25, hex: front2.hex });
+    }
+    return tris;
+  }
+  function lettering(x0, x1, z0, z1, out, hex, n) {
+    const step = (x1 - x0) / n;
+    return Array.from({ length: n }, (_, i) => ({ x0: x0 + i * step + step * 0.12, x1: x0 + (i + 1) * step - step * 0.12, z0, z1, out0: out, out1: out + 0.04, hex }));
+  }
+  function stripedAwning(x0, x1, z, depth, a, b, stripeM = 0.45) {
+    const out = [];
+    for (let x = x0, i = 0; x < x1 - 1e-6; x += stripeM, i++) out.push({ x0: x, x1: Math.min(x1, x + stripeM), z0: z - 0.35, z1: z, out0: 0, out1: depth, hex: i % 2 ? b : a });
+    return out;
+  }
+  function along(start, end, lengthM, t) {
+    const k = t / lengthM;
+    return [start[0] + (end[0] - start[0]) * k, start[1] + (end[1] - start[1]) * k];
+  }
+
+  // src/canalRecall/storefrontPlanter.ts
+  function storefrontPlantersOn() {
+    const g3 = globalThis;
+    if (typeof g3.__canalRecallStorefrontPlanters === "boolean") return g3.__canalRecallStorefrontPlanters;
+    return !/[?&]storefrontPlanters=0\b/.test(g3.location?.search ?? "") && g3.process?.env?.STOREFRONT_PLANTERS !== "0";
+  }
+  var POTS = ["#6e6d69", "#3c3d3f", "#8a8b87"];
+  var LEAVES = ["#5f7349", "#6d8150", "#4e6a3c"];
+  var STOREFRONT_PLANTER_STEM = ["#5b5245", "#4a4238"];
+  function storefrontPlanter(key2) {
+    const m = new Mesh();
+    const pot = POTS[Math.floor(hash013(`${key2}:pot`) * POTS.length)];
+    const leaf = LEAVES[Math.floor(hash013(`${key2}:leaf`) * LEAVES.length)];
+    const tall = 0.9 + 0.2 * hash013(`${key2}:h`), lean = (hash013(`${key2}:lean`) - 0.5) * 0.12;
+    const b = 0.26, t = 0.29, H2 = 0.56;
+    m.quad([-b, b, 0], [b, b, 0], [t, t, H2], [-t, t, H2], pot, [0, 1, -0.05]);
+    m.quad([-b, -b, 0], [-b, b, 0], [-t, t, H2], [-t, -t, H2], shade2(pot, 0.82), [-1, 0, -0.05]);
+    m.quad([b, b, 0], [b, -b, 0], [t, -t, H2], [t, t, H2], shade2(pot, 0.82), [1, 0, -0.05]);
+    m.box(-t - 0.015, t + 0.015, -t - 0.015, t + 0.015, H2, H2 + 0.035, shade2(pot, 1.12));
+    m.quad([-t + 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, t - 0.03, H2 + 0.03], [-t + 0.03, t - 0.03, H2 + 0.03], "#3a2f25", [0, 0, 1]);
+    const z0 = H2 + 0.03, zc = z0 + 0.6 * tall, top = [lean, 0.02, zc];
+    m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[0], [0, 1, 0]);
+    m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[1], [1, 0, 0]);
+    const tones = [shade2(leaf, 0.72), shade2(leaf, 0.88), leaf, shade2(leaf, 1.12), shade2(leaf, 1.24)];
+    const side2 = hash013(`${key2}:side`) < 0.5 ? 1 : -1;
+    const clumps = [
+      [lean * 1.4, zc + 0.3 * tall, 0.42, 0.56 * tall],
+      [lean + side2 * 0.3, zc + 0.1 * tall, 0.28, 0.38 * tall],
+      [lean - side2 * 0.2, zc + 0.62 * tall, 0.26, 0.36 * tall]
+    ];
+    const N2 = 6;
+    clumps.forEach(([cx2, cz, r, h], c2) => {
+      const rot = hash013(`${key2}:rot${c2}`) * Math.PI, cy = 0.05;
+      const ring = (k, j) => {
+        const a = rot + k * 2 * Math.PI / N2, wob = 1 + 0.25 * (hash013(`${key2}:w${c2}:${k}:${j}`) - 0.5);
+        const rr = r * (j === 0 ? 0.95 : 0.8) * wob;
+        return [cx2 + rr * Math.cos(a), cy + rr * 0.8 * Math.sin(a), cz + (j === 0 ? -0.1 : 0.16) * h * 2 + 0.04 * (hash013(`${key2}:z${c2}:${k}:${j}`) - 0.5)];
+      };
+      const bottom = [cx2, cy, cz - 0.5 * h], apex = [cx2 + 0.02, cy, cz + 0.55 * h];
+      for (let k = 0; k < N2; k++) {
+        const mid = rot + (k + 0.5) * 2 * Math.PI / N2, nx = Math.cos(mid), ny = Math.sin(mid);
+        const t0 = Math.floor(hash013(`${key2}:t${c2}:${k}`) * 2) + (c2 === 0 ? 0 : 1);
+        m.tri(bottom, ring(k + 1, 0), ring(k, 0), tones[t0], [nx * 0.5, ny * 0.5, -1]);
+        m.quad(ring(k, 0), ring(k + 1, 0), ring(k + 1, 1), ring(k, 1), tones[t0 + 1], [nx, ny, 0]);
+        m.tri(ring(k, 1), ring(k + 1, 1), apex, tones[Math.min(4, t0 + 2)], [nx * 0.5, ny * 0.5, 1]);
+      }
+    });
+    return m.tris;
   }
 
   // src/canalRecall/pixelFont.ts
@@ -21731,132 +21972,6 @@ ${HIGHLIGHT_GLSL}`
     const px = Math.min((z1 - z0) / 7, (x1 - x0) / width), w = width * px;
     const left = align === "left" ? x0 : align === "right" ? x1 - w : (x0 + x1) / 2 - w / 2, top = (z0 + z1) / 2 + 3.5 * px;
     return runs.map(({ c0, c1, r }) => ({ x0: left + c0 * px, x1: left + c1 * px, z0: top - (r + 1) * px, z1: top - r * px }));
-  }
-
-  // src/canalRecall/landmarkFronts.ts
-  function arch2(x0, x1, z, rise, segments = 8) {
-    const r = ((x1 - x0) ** 2 / 4 + rise ** 2) / (2 * rise), cx2 = (x0 + x1) / 2, cz = z + rise - r;
-    const half = Math.asin((x1 - x0) / 2 / r);
-    return Array.from({ length: segments + 1 }, (_, i) => {
-      const a = -half + 2 * half * i / segments;
-      return [cx2 + r * Math.sin(a), cz + r * Math.cos(a)];
-    });
-  }
-  function frontTriangles(front2, toWorld) {
-    const tris = [];
-    const quad = (a, b, c2, d2, hex, hint) => {
-      const [pa, pb, pc, pd] = [a, b, c2, d2].map(([x, z, y]) => toWorld(x, z, y));
-      tris.push({ p: [pa, pb, pc], hex, hint }, { p: [pa, pc, pd], hex, hint });
-    };
-    const box = ({ x0, x1, z0, z1, out0 = 0, out1, hex, face }) => {
-      quad([x0, z0, out1], [x1, z0, out1], [x1, z1, out1], [x0, z1, out1], hex, [0, 0, 1]);
-      if (face) return;
-      quad([x0, z0, out0], [x0, z0, out1], [x0, z1, out1], [x0, z1, out0], hex, [-1, 0, 0]);
-      quad([x1, z0, out1], [x1, z0, out0], [x1, z1, out0], [x1, z1, out1], hex, [1, 0, 0]);
-      quad([x0, z1, out1], [x1, z1, out1], [x1, z1, out0], [x0, z1, out0], hex, [0, 1, 0]);
-      quad([x0, z0, out0], [x1, z0, out0], [x1, z0, out1], [x0, z0, out1], hex, [0, -1, 0]);
-    };
-    const slab2 = (o, o0, o1, hex) => {
-      for (let i = 1; i < o.length; i++) {
-        const [xa, za] = o[i - 1], [xb, zb] = o[i];
-        if (xb <= xa) continue;
-        quad([xa, 0, o1], [xb, 0, o1], [xb, zb, o1], [xa, za, o1], hex, [0, 0, 1]);
-        quad([xa, za, o1], [xb, zb, o1], [xb, zb, o0], [xa, za, o0], hex, [-(zb - za), xb - xa, 0]);
-      }
-      const [xs, zs] = o[0], [xe, ze] = o[o.length - 1];
-      quad([xs, 0, o0], [xs, 0, o1], [xs, zs, o1], [xs, zs, o0], hex, [-1, 0, 0]);
-      quad([xe, 0, o1], [xe, 0, o0], [xe, ze, o0], [xe, ze, o1], hex, [1, 0, 0]);
-    };
-    const d = front2.depthM;
-    slab2(front2.outline, 0, d, front2.hex);
-    for (const extra of front2.slabs ?? []) slab2(extra.outline, extra.out0 + d, extra.out1 + d, extra.hex);
-    for (const b of front2.boxes) box({ ...b, out0: (b.out0 ?? 0) + d, out1: b.out1 + d });
-    for (const e of front2.extrusions ?? []) {
-      const pr = e.profile;
-      for (let i = 1; i < pr.length; i++) {
-        const [oa, za] = pr[i - 1], [ob, zb] = pr[i];
-        quad([e.x0, za, oa + d], [e.x1, za, oa + d], [e.x1, zb, ob + d], [e.x0, zb, ob + d], e.hex, [0, ob - oa, -(zb - za)]);
-        quad([e.x0, za, oa + d], [e.x0, zb, ob + d], [e.x1, zb, ob + d], [e.x1, za, oa + d], e.hex, [0, -(ob - oa), zb - za]);
-      }
-      for (const [x, sgn] of [[e.x0, -1], [e.x1, 1]]) for (let i = 2; i < pr.length; i++) {
-        const [a, b, c2] = [pr[0], pr[i - 1], pr[i]].map(([o, z]) => toWorld(x, z, o + d));
-        tris.push({ p: [a, b, c2], hex: e.hex, hint: [sgn, 0, 0] });
-      }
-    }
-    for (const f8 of front2.faces ?? []) for (let i = 2; i < f8.points.length; i++) {
-      const [a, b, c2] = [f8.points[0], f8.points[i - 1], f8.points[i]].map(([x, z]) => toWorld(x, z, f8.out + d));
-      tris.push({ p: [a, b, c2], hex: f8.hex, hint: [0, 0, 1] });
-    }
-    for (const t of front2.tris ?? []) tris.push({ p: t.p.map(([x, z, o]) => toWorld(x, z, o + d)), hex: t.hex, hint: t.n });
-    for (const grid of front2.windows) for (const cx2 of grid.xs) for (const [z0, z1] of grid.rows) {
-      const x0 = cx2 - grid.w / 2, x1 = cx2 + grid.w / 2;
-      box({ x0: x0 - 0.12, x1: x1 + 0.12, z0: z0 - 0.12, z1: z1 + 0.12, out0: d, out1: d + 0.04, hex: grid.frameHex ?? "#d8d0c0" });
-      box({ x0, x1, z0, z1, out0: d, out1: d + 0.07, hex: grid.hex });
-      box({ x0: x0 - 0.2, x1: x1 + 0.2, z0: z0 - 0.3, z1: z0 - 0.12, out0: d, out1: d + 0.25, hex: front2.hex });
-    }
-    return tris;
-  }
-  function lettering(x0, x1, z0, z1, out, hex, text) {
-    return textRects(text, x0, x1, z0, z1).map((r) => ({ ...r, out0: out, out1: out + 0.04, hex, face: true }));
-  }
-  function stripedAwning(x0, x1, z, depth, a, b, stripeM = 0.45) {
-    const out = [];
-    for (let x = x0, i = 0; x < x1 - 1e-6; x += stripeM, i++) out.push({ x0: x, x1: Math.min(x1, x + stripeM), z0: z - 0.35, z1: z, out0: 0, out1: depth, hex: i % 2 ? b : a });
-    return out;
-  }
-  function along(start, end, lengthM, t) {
-    const k = t / lengthM;
-    return [start[0] + (end[0] - start[0]) * k, start[1] + (end[1] - start[1]) * k];
-  }
-
-  // src/canalRecall/storefrontPlanter.ts
-  function storefrontPlantersOn() {
-    const g3 = globalThis;
-    if (typeof g3.__canalRecallStorefrontPlanters === "boolean") return g3.__canalRecallStorefrontPlanters;
-    return !/[?&]storefrontPlanters=0\b/.test(g3.location?.search ?? "") && g3.process?.env?.STOREFRONT_PLANTERS !== "0";
-  }
-  var POTS = ["#6e6d69", "#3c3d3f", "#8a8b87"];
-  var LEAVES = ["#5f7349", "#6d8150", "#4e6a3c"];
-  var STOREFRONT_PLANTER_STEM = ["#5b5245", "#4a4238"];
-  function storefrontPlanter(key) {
-    const m = new Mesh();
-    const pot = POTS[Math.floor(hash013(`${key}:pot`) * POTS.length)];
-    const leaf = LEAVES[Math.floor(hash013(`${key}:leaf`) * LEAVES.length)];
-    const tall = 0.9 + 0.2 * hash013(`${key}:h`), lean = (hash013(`${key}:lean`) - 0.5) * 0.12;
-    const b = 0.26, t = 0.29, H2 = 0.56;
-    m.quad([-b, b, 0], [b, b, 0], [t, t, H2], [-t, t, H2], pot, [0, 1, -0.05]);
-    m.quad([-b, -b, 0], [-b, b, 0], [-t, t, H2], [-t, -t, H2], shade2(pot, 0.82), [-1, 0, -0.05]);
-    m.quad([b, b, 0], [b, -b, 0], [t, -t, H2], [t, t, H2], shade2(pot, 0.82), [1, 0, -0.05]);
-    m.box(-t - 0.015, t + 0.015, -t - 0.015, t + 0.015, H2, H2 + 0.035, shade2(pot, 1.12));
-    m.quad([-t + 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, -t + 0.03, H2 + 0.03], [t - 0.03, t - 0.03, H2 + 0.03], [-t + 0.03, t - 0.03, H2 + 0.03], "#3a2f25", [0, 0, 1]);
-    const z0 = H2 + 0.03, zc = z0 + 0.6 * tall, top = [lean, 0.02, zc];
-    m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[0], [0, 1, 0]);
-    m.strip([0, 0, z0], top, 0.06, STOREFRONT_PLANTER_STEM[1], [1, 0, 0]);
-    const tones = [shade2(leaf, 0.72), shade2(leaf, 0.88), leaf, shade2(leaf, 1.12), shade2(leaf, 1.24)];
-    const side2 = hash013(`${key}:side`) < 0.5 ? 1 : -1;
-    const clumps = [
-      [lean * 1.4, zc + 0.3 * tall, 0.42, 0.56 * tall],
-      [lean + side2 * 0.3, zc + 0.1 * tall, 0.28, 0.38 * tall],
-      [lean - side2 * 0.2, zc + 0.62 * tall, 0.26, 0.36 * tall]
-    ];
-    const N2 = 6;
-    clumps.forEach(([cx2, cz, r, h], c2) => {
-      const rot = hash013(`${key}:rot${c2}`) * Math.PI, cy = 0.05;
-      const ring = (k, j) => {
-        const a = rot + k * 2 * Math.PI / N2, wob = 1 + 0.25 * (hash013(`${key}:w${c2}:${k}:${j}`) - 0.5);
-        const rr = r * (j === 0 ? 0.95 : 0.8) * wob;
-        return [cx2 + rr * Math.cos(a), cy + rr * 0.8 * Math.sin(a), cz + (j === 0 ? -0.1 : 0.16) * h * 2 + 0.04 * (hash013(`${key}:z${c2}:${k}:${j}`) - 0.5)];
-      };
-      const bottom = [cx2, cy, cz - 0.5 * h], apex = [cx2 + 0.02, cy, cz + 0.55 * h];
-      for (let k = 0; k < N2; k++) {
-        const mid = rot + (k + 0.5) * 2 * Math.PI / N2, nx = Math.cos(mid), ny = Math.sin(mid);
-        const t0 = Math.floor(hash013(`${key}:t${c2}:${k}`) * 2) + (c2 === 0 ? 0 : 1);
-        m.tri(bottom, ring(k + 1, 0), ring(k, 0), tones[t0], [nx * 0.5, ny * 0.5, -1]);
-        m.quad(ring(k, 0), ring(k + 1, 0), ring(k + 1, 1), ring(k, 1), tones[t0 + 1], [nx, ny, 0]);
-        m.tri(ring(k, 1), ring(k + 1, 1), apex, tones[Math.min(4, t0 + 2)], [nx * 0.5, ny * 0.5, 1]);
-      }
-    });
-    return m.tris;
   }
 
   // src/canalRecall/storefronts.ts
@@ -23342,9 +23457,9 @@ ${HIGHLIGHT_GLSL}`
       { x0: 0, x1: 5.87, z0: 4.9, z1: 5.9, out1: 0.05, hex: KEMA.glassBlock },
       { x0: 0, x1: 5.87, z0: 4.55, z1: 4.9, out1: 0.4, hex: KEMA.rail },
       { x0: 0, x1: 5.87, z0: 3.9, z1: 4.55, out1: 0.3, hex: KEMA.red },
-      ...lettering(1.4, 5.6, 4.05, 4.4, 0.3, KEMA.white, "KEMA VLEES"),
+      ...lettering(1.4, 5.6, 4.05, 4.4, 0.3, KEMA.white, 10),
       { x0: 0.1, x1: 5.8, z0: 2.4, z1: 3.5, out0: 0, out1: 1.3, hex: KEMA.red },
-      ...lettering(3.6, 5.6, 2.55, 2.8, 1.3, KEMA.white, "KEMA"),
+      ...lettering(3.6, 5.6, 2.55, 2.8, 1.3, KEMA.white, 4),
       { x0: 0.2, x1: 5.7, z0: 0.2, z1: 2.4, out0: -0.05, out1: 0.05, hex: KEMA.glass }
     ],
     windows: []
@@ -23423,7 +23538,7 @@ ${HIGHLIGHT_GLSL}`
       { x0: 0, x1: 6.05, z0: 4.4, z1: 4.6, out1: 0.15, hex: WIN.ledge },
       ...stripedAwning(0, 6.05, 4.4, 1.6, WIN.green, WIN.white),
       { x0: 1.4, x1: 4.65, z0: 3.25, z1: 3.75, out0: 1.3, out1: 1.36, hex: WIN.green },
-      ...lettering(2.1, 4, 3.38, 3.62, 1.36, WIN.white, "WINKEL"),
+      ...lettering(2.1, 4, 3.38, 3.62, 1.36, WIN.white, 6),
       { x0: 0.4, x1: 2.2, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
       { x0: 2.4, x1: 3.6, z0: 0, z1: 3.2, out0: -0.15, out1: -0.1, hex: "#262a2e" },
       { x0: 3.8, x1: 5.65, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
@@ -23434,6 +23549,29 @@ ${HIGHLIGHT_GLSL}`
       { xs: [1.75, 2.7, 3.65], rows: [[7.1, 8.4]], w: 0.85, hex: WIN.glass, frameHex: WIN.white },
       { xs: [1.1, 2.75, 4.4], rows: [[4.8, 6.4]], w: 1, hex: WIN.glass, frameHex: WIN.white }
     ]
+  };
+  var HOP = { dark: "#2f3034", green: "#3ccf7a", red: "#c8321f", cream: "#ece4cc", white: "#f2efe8", glass: "#3a3f45" };
+  var HOP_L = 4.9;
+  var CAFE_HOPPE = {
+    name: "Caf\xE9 Hoppe",
+    roofline: "unmeasured",
+    ids: ["NL.IMBAG.Pand.0363100012177199"],
+    start: [4.888688997110217, 52.36875300224259],
+    end: along([4.888688997110217, 52.36875300224259], [4.888618997109015, 52.368830002243485], 9.8, HOP_L),
+    depthM: 0.25,
+    hex: HOP.dark,
+    bodyTopM: 10.4,
+    outline: [[0, 10.4], [0.5, 11.2], [1, 12.4], [1.5, 12.7], [3.4, 12.7], [3.9, 12.4], [4.4, 11.2], [4.9, 10.4]],
+    boxes: [
+      ...lettering(0.3, 4.6, 10, 10.6, 0.25, HOP.green, 9),
+      ...lettering(0.8, 3.7, 5.1, 5.7, 0.25, HOP.red, 6),
+      { x0: 0, x1: HOP_L, z0: 3.5, z1: 4.9, out1: 0.35, hex: HOP.cream },
+      { x0: 0.2, x1: HOP_L - 0.2, z0: 3.7, z1: 4.3, out0: 0.35, out1: 0.38, hex: HOP.glass },
+      ...stripedAwning(0, HOP_L, 3.4, 1.4, HOP.red, HOP.white, 0.35),
+      { x0: 0.3, x1: 3.6, z0: 0.4, z1: 2.9, out0: -0.05, out1: 0.04, hex: HOP.glass },
+      { x0: 3.8, x1: 4.6, z0: 0, z1: 2.9, out0: -0.1, out1: -0.05, hex: "#20262a" }
+    ],
+    windows: [{ xs: [0.64, 2.2, 3.8], rows: [[8.3, 9.9], [5.9, 7.5]], w: 1.1, hex: HOP.glass, frameHex: HOP.white }]
   };
   var MAS = { black: "#1c1d1f", white: "#f2f0ea", green: "#5a9a3a", cream: "#efe9d6", glass: "#3a4048" };
   function transoms(g0, g1) {
@@ -23452,11 +23590,11 @@ ${HIGHLIGHT_GLSL}`
       outline: [[x0, 3.7], [x1, 3.7]],
       boxes: [
         { x0, x1, z0: 0, z1: 3.7, out1: 0.12, hex: MAS.black },
-        ...lettering(x0 + w * 0.18, x1 - w * 0.18, 3.18, 3.45, 0.12, MAS.white, "MASSIMO GELATO"),
+        ...lettering(x0 + w * 0.18, x1 - w * 0.18, 3.18, 3.45, 0.12, MAS.white, 13),
         // The transom row of small panes, then the big window and the door.
         ...transoms(g0, g1),
         { x0: g0, x1: g1, z0: 0.45, z1: 2.52, out0: 0.12, out1: 0.14, hex: MAS.glass },
-        ...lettering(g0 + (g1 - g0) * 0.36, g1 - (g1 - g0) * 0.36, 1.7, 1.85, 0.14, MAS.white, "GELATO"),
+        ...lettering(g0 + (g1 - g0) * 0.36, g1 - (g1 - g0) * 0.36, 1.7, 1.85, 0.14, MAS.white, 4),
         { x0: d0, x1: d0 + 0.9, z0: 0, z1: 2.5, out0: 0.12, out1: 0.13, hex: "#101112" },
         // The round green sign on its bracket, sticking out from the frame.
         { x0: signAt - 0.03, x1: signAt + 0.03, z0: 3.05, z1: 3.1, out0: 0.12, out1: 0.75, hex: MAS.black },
@@ -23499,6 +23637,7 @@ ${HIGHLIGHT_GLSL}`
     "t-mandje": T_MANDJE,
     "de-jaren": DE_JAREN,
     winkel43: WINKEL_43,
+    hoppe: CAFE_HOPPE,
     "massimo-pretorius": MASSIMO_PRETORIUS,
     "massimo-janhanzen": MASSIMO_JAN_HANZEN,
     "massimo-ostade": MASSIMO_OSTADE
@@ -23541,7 +23680,7 @@ ${HIGHLIGHT_GLSL}`
     ids: BEURS_IDS,
     kit: KITS.find((k) => k.name === "Beurs van Berlage")
   };
-  for (const [key, f8] of Object.entries(FRONTS2)) if (!SETUPS[key]) SETUPS[key] = {
+  for (const [key2, f8] of Object.entries(FRONTS2)) if (!SETUPS[key2]) SETUPS[key2] = {
     centre: [(f8.start[0] + f8.end[0]) / 2, (f8.start[1] + f8.end[1]) / 2],
     ids: [...f8.ids, ...KITS.find((k) => k.name === f8.name) ? KIT_PART_IDS_OF(KITS.find((k) => k.name === f8.name)) : []],
     kit: KITS.find((k) => k.name === f8.name) ?? { name: f8.name, tiers: [], stacks: [], roofs: [] }

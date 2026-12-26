@@ -72,7 +72,7 @@ for (const feature of facts.features || []) {
     missing++;
     continue;
   }
-  if (!force && feature.opening?.trim()) {
+  if (!force && (feature.opening === '' || feature.opening?.trim())) {
     kept++;
     continue;
   }

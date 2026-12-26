@@ -184,6 +184,17 @@ test('one terrace, one set of stripes (Nassaukade, feedback 85ec8220)', () => {
   assert.ok(drew > 0, 'the run rolled bands');
 });
 
+// Jan van Galenstraat, 2026-12-26: a house drawn from its description states its bands, its neighbours in the same run rolled their own
+// and the stripes stopped at the party wall (check:band-steps, tile 8413/5384: 207 to 170).
+test('a run with a described house rolls no bands beside it', () => {
+  const at = (i: number, o: Partial<ExtraContext> = {}) => wall(`NL.IMBAG.Pand.stated${i}`, 'front', 'c19', { bandRun: { seed: `run:stated-${i}`, groundM: 3.4, storeyM: 3.07 }, ...o });
+  const bands = (c: ExtraContext) => used([c]).filter(id => id === 'string-courses' || id === 'floor-cornices');
+  let rolled = 0;
+  for (let i = 0; i < 60; i++) { rolled += bands(at(i)).length; assert.deepEqual(bands(at(i, { runStated: true })), []); }
+  assert.ok(rolled > 0, 'the same runs roll bands without one');
+  assert.ok(bands(at(0, { runStated: true, registerForce: ['string-courses'] })).includes('string-courses'), 'a stated band still draws');
+});
+
 test('the rusticated plinth is never dice (Nassaukade, feedback db81c580)', () => {
   for (let i = 0; i < 300; i++) assert.ok(!used([wall(`NL.IMBAG.Pand.nassau${i}`, 'front', 'c19')]).includes('rusticated-plinth'));
   assert.ok(used([wall('NL.IMBAG.Pand.nassau0', 'front', 'c19', { registerForce: ['rusticated-plinth'] })]).includes('rusticated-plinth'), 'a stated plinth draws');
