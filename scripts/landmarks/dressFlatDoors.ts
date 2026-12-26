@@ -12,6 +12,27 @@ import {panelRects} from './street-door-kit';
 type Look = 'panels' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave' | 'open';
 export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean; /** the part the builder's bare door leaves are in (`plainLeaves`): each is found on its own, whatever dark back or bars are round it */ leaf?: string; /** the part whose colour the panels follow, where a brick is called `bronze` or `green` */ tone?: string};
 export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
+  // ---- models of 26 December 2026, each beside its street photo ----
+  // a flush black door; its letter plate is drawn
+  'herengracht-149': {doors: 'leave', basements: 'leave'},
+  // dark plinth boards under the shop windows
+  'herengracht-245a': {doors: 'leave', basements: 'leave'},
+  // the front door up the stoep has its panels already; the two leaves of the shop below it
+  'keizersgracht-248': {doors: 'leave', basements: 'panels'},
+  'kloveniersburgwal-17': {doors: 'panels', basements: 'panels'},
+  // the smooth board at the foot of the glazed warehouse doors; the small door beside them has panels
+  'kloveniersburgwal-21': {doors: 'panels', basements: 'panels', as: [{at: [-11.61, -6.24], look: 'leave'}]},
+  // the dark strip of tiles under a window
+  'koninkrijkszaal-ganzenhoef': {doors: 'leave', basements: 'leave'},
+  // the plain black leaves of the front door, the side door; black boards under the arched windows (March 2023)
+  'looiersgracht-70': {doors: 'panels', basements: 'leave', as: [{at: [7.31, 10], look: 'panels', leaves: 2}]},
+  // steel and glass doors in the terrace fronts, the others are closed; the door in the glass corner is one dark pane between the bars drawn round it
+  'louise-wentstraat-230': {doors: 'panels', basements: 'leave', as: [{at: [11.96, -68.74], look: 'leave'}, {at: [-36.38, 10.05], look: 'glass'}, {at: [3.43, 16.04], look: 'glass'}, {at: [29.34, -9.67], look: 'glass'}]},
+  // the glazed shop door under the arched light on the corner
+  'nieuwe-spiegelstraat-46-52': {doors: 'glass', basements: 'leave'},
+  // the panelled door on the side street; barred cellar lights
+  'nieuwmarkt-14': {doors: 'panels', basements: 'bars'},
+  'spuistraat-242-250': {doors: 'glass', basements: 'leave'},
   // black doors with cross rails and a letter plate, all 19 of them (panoramas of 2022 and July 2025)
   'stuyt-hilligaert-zuid': {doors: 'panels', basements: 'bars'},
   // the front doors up their stoeps on the Kloveniersburgwal and the panelled service doors on the Nieuwe Doelenstraat side

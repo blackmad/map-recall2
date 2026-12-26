@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './masonry-front-kit';
-import {DECK, NAP, apronSolid, towerSolids, zandkasteelKit, type Apron, type Solid, type TowerSpec} from './zandkasteel-kit';
+import {DECK, NAP, apronSolid, towerSolids, zandkasteelKit, type Apron, type Eave, type Solid, type TowerSpec} from './zandkasteel-kit';
 import source from './zandkasteel-west-footprints.json';
 
 /** The western five towers of Het Zandkasteel, their stair towers, the bridge over the street and the deck round them; see zandkasteel-kit.ts for the sources. */
@@ -21,12 +21,16 @@ const APRONS: Apron[] = [
   [[[[270.5, 595], [275, 600]], [[288.5, 581], [287.5, 591]], [[302, 592.5], [293, 597]], [[296, 604], [291, 606]]], 6.2, 8.8],
   [[[[302, 619.5], [304, 625]], [[321.5, 612], [317, 623]], [[328, 621.5], [321, 629.5]]], 6.2, 8.8],
 ];
+/** The copper roof goes on over the way in from the Hoogoorddreef, on brick piers (panorama of 1 September 2025; heights from the national height scan). */
+const DRIVE: [Eave[], Eave[]] = [[[[250.6, 564], 4.7], [[265.4, 572.3], 4.5], [[272.2, 578.1], 4.4], [[278.5, 585.1], 5.8], [[288.5, 580.6], 5.9]], [[[251.9, 571.6], 5.95], [[264.2, 584.6], 5.95], [[264.8, 585.4], 6], [[270.9, 594.6], 6.1], [[288.4, 581], 6]]];
+const DRIVE_PIERS: P2[] = [[251.6, 565.3], [258.2, 569.1], [264.9, 573], [271.4, 578.5], [277.6, 585.3]];
 const GARDEN: P2[] = [[205, 638], [208, 634], [204, 628], [193.6, 606.5], [203, 594], [208, 582], [216, 572.7], [215.5, 568.3], [227, 547.5], [231.2, 546.3], [251.9, 557.8], [250.7, 564.3], [251.6, 570], [265.3, 585], [262, 589.3], [263.4, 598.7], [267.7, 600.7], [273.2, 589.4], [288.7, 579.6], [303.8, 592.1], [300.9, 599.7], [296.4, 604.4], [304.3, 612], [297.5, 621], [321, 599.7], [325.8, 597.8], [336.9, 603.9], [336.8, 608.5], [322.9, 633.6], [319.4, 640], [312, 643], [311, 650.5], [306.4, 663.5], [285.6, 652], [270.3, 679.7], [263.4, 681.6], [224.3, 660.1], [215, 659.5], [217, 645]];
 
 export function buildZandkasteelWest(_w: number, _d: number, tools: BuildingTools) {
-  const solids: Solid[] = [...TOWERS.flatMap(towerSolids), ...APRONS.map(apronSolid), {ring: GARDEN, top: DECK + 0.3}, ...STAIRS.map(([ring, lo]) => ({ring, top: lo + NAP})), {ring: BRIDGE, top: 17.7, foot: 5}];
-  const {tower, stair, link, apron, deck} = zandkasteelKit(tools, source.anchorRD, solids);
+  const solids: Solid[] = [...TOWERS.flatMap(towerSolids), ...APRONS.map(apronSolid), {ring: [...DRIVE[0].map(e => e[0]), ...DRIVE[1].map(e => e[0]).reverse()], top: 9, foot: 6.9}, {ring: GARDEN, top: DECK + 0.3}, ...STAIRS.map(([ring, lo]) => ({ring, top: lo + NAP})), {ring: BRIDGE, top: 17.7, foot: 5}];
+  const {tower, stair, link, apron, canopy, deck} = zandkasteelKit(tools, source.anchorRD, solids);
   TOWERS.forEach(tower); APRONS.forEach(apron); STAIRS.forEach(([ring, lo, hi, from]) => stair(ring, lo, hi, from));
+  canopy(...DRIVE, DRIVE_PIERS, 2.6);
   link(BRIDGE, 14.9, [[6.6, 9.1], [10.5, 12.3], [14, 15.8]], 5);
   deck(GARDEN, [], [23], {5: 'portal', 6: 'door', 11: 'portal', 12: 'portal', 27: 'doors', 28: 'doors', 29: 'doors', 30: 'doors', 31: 'doors'});
 }

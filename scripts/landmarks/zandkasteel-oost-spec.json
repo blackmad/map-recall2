@@ -76,5 +76,23 @@
   "w1488019277",
   "w1488019314",
   "w740921433"
+ ],
+ "standoffDecks": [
+  {
+   "bearing": 109.9,
+   "span": [
+    [
+     -54.12,
+     -4.48
+    ],
+    [
+     -62.32,
+     18.12
+    ]
+   ],
+   "reach": 6.5,
+   "lateral": true,
+   "evidence": "Main entrance on the Bijlmerplein, panoramas of 2020-01-31 and 2020-06-25 (Gemeente Amsterdam, CC BY 4.0): an open copper roof on brick piers, the glass doors set back 4 to 5 m under it."
+  }
  ]
 }

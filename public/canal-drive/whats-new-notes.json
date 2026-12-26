@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Louise Wentstraat 230 and Van Beuningenstraat 48, rebuilt from photos",
+      "text": "Both were plain blocks without a single front door. Louise Wentstraat 230 now has its glass corner, its stair towers of glass, its three tall towers with balconies and the brick terrace wall along the water. Van Beuningenstraat 48 gets its corner balconies, white bands, dark red pipes and green doors. The painted scene on its west end wall is not drawn yet.",
+      "where": [
+        4.9242,
+        52.3655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-corner-before.jpg",
+          "alt": "A dark brown brick block with one kind of window and no door",
+          "caption": "Louise Wentstraat 230 at its corner — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.85,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-corner-after.jpg",
+          "alt": "A grey-brown brick block with a glass corner from top to bottom, a door in it, and set-back upper floors",
+          "caption": "Louise Wentstraat 230 at its corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-south-before.jpg",
+          "alt": "A dark brown wall with windows and no door",
+          "caption": "Louise Wentstraat 230, the low row on the square — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.66,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-south-after.jpg",
+          "alt": "A lighter brick row with a glass door, recessed balconies and a tower with balconies behind",
+          "caption": "Louise Wentstraat 230, the low row on the square — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-van-beuningenstraat-48-before.jpg",
+          "alt": "An orange block with one long balcony and no doors",
+          "caption": "Van Beuningenstraat 48 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.0,
+              0.75,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-van-beuningenstraat-48-after.jpg",
+          "alt": "A brick block with rounded corner balconies, white bands, dark red pipes and green doors",
+          "caption": "Van Beuningenstraat 48 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Spuistraat 242-250 and three canal houses, rebuilt from photos",
       "text": "Spuistraat 242-250 was a mustard yellow block; it now has its pinkish brick, rose balconies, red glass bay and the old gabled house beside it. Herengracht 149 gets its curved window hoods, Kloveniersburgwal 17 its high gable and tall shop windows, and number 21 its arched warehouse entrance. The yard sides are on no photo and are a guess.",
       "where": [

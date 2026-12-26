@@ -19275,9 +19275,9 @@
   "lod2": {
    "sourceHash": "fb93720a84eed5d6",
    "buildVersion": 6,
-   "bytes": 46972,
-   "triangles": 2467,
-   "cap": 320
+   "bytes": 18580,
+   "triangles": 696,
+   "cap": 700
   }
  },
  "ove-488-494": {
@@ -20489,12 +20489,12 @@
   }
  },
  "nieuwe-spiegelstraat-46-52": {
-  "sourceHash": "fa6cadae1f59eb55",
+  "sourceHash": "ae070d37dac04d09",
   "buildVersion": 2,
-  "bytes": 65768,
-  "triangles": 2522,
+  "bytes": 67276,
+  "triangles": 2542,
   "lod2": {
-   "sourceHash": "fa6cadae1f59eb55",
+   "sourceHash": "ae070d37dac04d09",
    "buildVersion": 6,
    "bytes": 12280,
    "triangles": 299,
@@ -22011,30 +22011,30 @@
   }
  },
  "zandkasteel-oost": {
-  "sourceHash": "8bd4d98a17c82829",
+  "sourceHash": "fae35bd5037e949f",
   "buildVersion": 3,
-  "bytes": 443884,
-  "triangles": 31108,
+  "bytes": 444040,
+  "triangles": 31126,
   "far": true,
   "lod2": {
-   "sourceHash": "8bd4d98a17c82829",
+   "sourceHash": "fae35bd5037e949f",
    "buildVersion": 6,
-   "bytes": 48280,
-   "triangles": 2086,
+   "bytes": 47340,
+   "triangles": 2045,
    "cap": 900
   }
  },
  "zandkasteel-west": {
-  "sourceHash": "d921b9b280268816",
+  "sourceHash": "0bc4d6b84094cd85",
   "buildVersion": 3,
-  "bytes": 389160,
-  "triangles": 27371,
+  "bytes": 385264,
+  "triangles": 27102,
   "far": true,
   "lod2": {
-   "sourceHash": "d921b9b280268816",
+   "sourceHash": "0bc4d6b84094cd85",
    "buildVersion": 6,
-   "bytes": 40032,
-   "triangles": 1745,
+   "bytes": 39196,
+   "triangles": 1715,
    "cap": 900
   }
  },
@@ -22140,22 +22140,22 @@
  },
  "looiersgracht-70": {
   "lod2": {
-   "sourceHash": "c6f0d01e716a9231",
+   "sourceHash": "0eb94094d40072fb",
    "buildVersion": 6,
-   "bytes": 12396,
+   "bytes": 12748,
    "triangles": 400,
    "cap": 400
   }
  },
  "nieuwmarkt-14": {
-  "sourceHash": "8acf6bb7171eb71f",
+  "sourceHash": "88ce5fe6bf82a682",
   "buildVersion": 2,
-  "bytes": 40532,
-  "triangles": 1512,
+  "bytes": 45160,
+  "triangles": 1570,
   "lod2": {
-   "sourceHash": "8acf6bb7171eb71f",
+   "sourceHash": "88ce5fe6bf82a682",
    "buildVersion": 6,
-   "bytes": 12100,
+   "bytes": 12820,
    "triangles": 398,
    "cap": 400
   }
@@ -22170,21 +22170,25 @@
   }
  },
  "keizersgracht-248": {
+  "sourceHash": "3c3276a332602e60",
+  "buildVersion": 2,
+  "bytes": 26664,
+  "triangles": 702,
   "lod2": {
-   "sourceHash": "c7517b22883976ce",
+   "sourceHash": "3c3276a332602e60",
    "buildVersion": 6,
-   "bytes": 7380,
+   "bytes": 7748,
    "triangles": 171,
    "cap": 350
   }
  },
  "spuistraat-242-250": {
-  "sourceHash": "c163e81e913be5dd",
+  "sourceHash": "521a2e45ad6cff89",
   "buildVersion": 2,
-  "bytes": 75220,
-  "triangles": 3291,
+  "bytes": 77068,
+  "triangles": 3341,
   "lod2": {
-   "sourceHash": "c163e81e913be5dd",
+   "sourceHash": "521a2e45ad6cff89",
    "buildVersion": 6,
    "bytes": 15516,
    "triangles": 485,
@@ -22202,7 +22206,7 @@
  },
  "kloveniersburgwal-17": {
   "lod2": {
-   "sourceHash": "7d4ea0ed1df7d3ff",
+   "sourceHash": "ef43a806717f0855",
    "buildVersion": 6,
    "bytes": 10736,
    "triangles": 306,
@@ -22211,24 +22215,24 @@
  },
  "kloveniersburgwal-21": {
   "lod2": {
-   "sourceHash": "9b9587c327a02ebc",
+   "sourceHash": "4e5bb76059b2b595",
    "buildVersion": 6,
-   "bytes": 10508,
-   "triangles": 275,
+   "bytes": 10576,
+   "triangles": 277,
    "cap": 350
   }
  },
  "louise-wentstraat-230": {
-  "sourceHash": "a24bc61612fd0684",
+  "sourceHash": "054235a10d7b93ef",
   "buildVersion": 3,
-  "bytes": 353724,
-  "triangles": 23164,
+  "bytes": 352676,
+  "triangles": 22862,
   "far": true,
   "lod2": {
-   "sourceHash": "a24bc61612fd0684",
+   "sourceHash": "054235a10d7b93ef",
    "buildVersion": 6,
-   "bytes": 34360,
-   "triangles": 1301,
+   "bytes": 33760,
+   "triangles": 1277,
    "cap": 800
   }
  },

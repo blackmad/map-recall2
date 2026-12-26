@@ -10,6 +10,11 @@
   of pipes, windows and balconies, and gives the outline of the roof back with the notches.
 - **Two heights from two photos:** a front seen from 9 m and one from 20 m over the water disagree by up to a tenth. The roof heights of the height scan decide, and a set-back wall needs its own scale.
 - **The openings check compares glass with the wall behind it:** an all-glass corner or porch has too little wall to be judged by. Draw it as small panes in a grid of ironwork, or as one closed glass skin.
+- **Brought up to date with main in the same change:** two checks that main gained that day read these new models too. `check:missing-fronts` found that Het Zandkasteel lacked its entrance roof on the Bijlmerplein and the
+  roof over its drive on the Hoogoorddreef: both are open copper roofs on brick piers (`canopy` in `zandkasteel-kit.ts`), folds and heights from the national height scan. `check:flat-doors` found 39 bare doors and cellar
+  windows on eleven models; each was looked at beside its street photo and has its entry in `dressFlatDoors.ts`.
+- **A merge can hold commits without their files:** main's history had PRs 887 and 891 while their files were missing. Merging main then drops them without a conflict. This branch was merged against the main before that
+  (`git merge-tree --merge-base=`), and the list of files was compared before and after.
 - **Assumed:** the garden sides are on no photo; they have plain rows of windows. The painted scene on the west end wall of Van Beuningenstraat 48 is not drawn.
 
 ## Spuistraat 242-250, Herengracht 149 and Kloveniersburgwal 17 and 21 rebuilt from photos (2026-12-26)

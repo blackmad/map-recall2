@@ -51,6 +51,8 @@ export const simple = (f: Front, h: Hole, frame: Col, glass: Col = C.glass) => {
 /** A band on a wall without its two short ends. */
 export const ledge = (f: Front, t0: number, t1: number, y0: number, y1: number, o: number, c: Col) => { f.quad([t0, y0, o], [t1, y0, o], [t1, y1, o], [t0, y1, o], c); f.quad([t0, y1, o], [t1, y1, o], [t1, y1, 0], [t0, y1, 0], c); f.quad([t0, y0, 0], [t1, y0, 0], [t1, y0, o], [t0, y0, o], c); };
 export const towerSolids = (s: TowerSpec): Solid[] => [{ring: OUTLINE.map(place(s)), top: s.roof + NAP}, ...(s.chimney ? [{ring: Array.from({length: 8}, (_, i) => place(s)([STACK[0] + 2.6 * Math.cos(i * Math.PI / 4), STACK[1] + 2.6 * Math.sin(i * Math.PI / 4)])), top: 45}] : [])];
+/** A point of a roof edge with its height above NAP. */
+export type Eave = [P2, number];
 export type Apron = [pairs: [P2, P2][], lo: number, hi: number, from?: number];
 export const apronSolid = ([pairs, , hi]: Apron): Solid => ({ring: [...pairs.map(p => p[0]), ...pairs.map(p => p[1]).reverse()], top: hi + NAP - 0.2});
 
@@ -163,5 +165,15 @@ export function zandkasteelKit(tools: BuildingTools, anchorRD: readonly number[]
       solidBox(f, 0, f.len, DECK, DECK + 0.4, -0.35, 0, C.brick); solidBox(f, -0.05, f.len + 0.05, DECK + 0.4, DECK + 0.58, -0.4, 0.07, C.band); });
     flat(ring, DECK + 0.09, 0.06, C.garden, C.garden, ring.map((_, i) => i));
   };
-  return {...k, tower, stair, link, apron, deck, front, parapet, free, plain};
+  /** Two edges of an open copper roof, from outer to inner, each point with its height above NAP; the outer edge runs with the outside on its right. */
+  const canopy = (outer: Eave[], inner: Eave[], piers: P2[], foot: number, small = 0.5) => {
+    const tris: [Eave, Eave, Eave][] = [], area = ([[a], [b], [c]]: [Eave, Eave, Eave]) => Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / 2;
+    const add = (t: [Eave, Eave, Eave], keep: number[]) => { if (area(t) < small) return; tris.push(t); sheet(t.map(e => e[0]), (x, z) => NAP + t.find(e => Math.hypot(e[0][0] - x, e[0][1] - z) < 1e-6)![1], C.copper, keep, 0.28); };
+    for (let i = 1; i < outer.length; i++) { const last = i === outer.length - 1; add([outer[i - 1], outer[i], inner[i]], last ? [0, 1] : [0]); add([outer[i - 1], inner[i], inner[i - 1]], i === 1 ? [1, 2] : [1]); }
+    /** Underside of the roof at a point, y. */
+    const under = ([x, z]: P2) => { for (const [a, b, c] of tris) { const d = (b[0][1] - c[0][1]) * (a[0][0] - c[0][0]) + (c[0][0] - b[0][0]) * (a[0][1] - c[0][1]), l = ((b[0][1] - c[0][1]) * (x - c[0][0]) + (c[0][0] - b[0][0]) * (z - c[0][1])) / d, m = ((c[0][1] - a[0][1]) * (x - c[0][0]) + (a[0][0] - c[0][0]) * (z - c[0][1])) / d; if (l > -0.02 && m > -0.02 && l + m < 1.02) return NAP - 0.28 + l * a[1] + m * b[1] + (1 - l - m) * c[1]; } throw new Error(`no roof over ${x}, ${z}`); };
+    for (const [x, z] of piers) { const top = Math.min(...[[-0.4, -0.4], [0.4, -0.4], [0.4, 0.4], [-0.4, 0.4], [0, 0]].map(([a, b]) => { try { return under([x + a, z + b]); } catch { return Infinity; } })), f = wall([x - 0.45, z - 0.45], [x + 0.45, z - 0.45]); solidBox(f, 0, 0.9, foot, top + 0.12, -0.9, 0, C.brick); }
+    return under;
+  };
+  return {...k, tower, stair, link, apron, canopy, deck, front, parapet, free, plain};
 }
