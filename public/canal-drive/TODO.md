@@ -292,7 +292,7 @@ Free for Antigravity:
   - Diemerzeedijk (52.360588,4.969729 heading 270): a solid wall under the deck where the photo is open between piers.
   - Bullebakssluis BRU0119 (note d569ddf6, 52.37386,4.87686): beside the railing's end the pavement drops about 70 cm in half a metre and sticks out over the water.
   - Eenhoornsluis path (note 76b10d46, 52.38233,4.8898): the wooden bridge under the Haarlemmer Houttuinen ends about 40 cm below the quay, whose coping runs across the path.
-  - Reguliersgracht at the Keizersgracht BRU0038 (52.3636,4.89636 heading 205): the wedge of note 8aaf01b7 is closed; the coping there still comes down in steps, and a hairline shows between two pavement pieces. The near railing of the bridge stops at its middle; ask first whether the photo has one there. The quay's end wall stands before the third arch.
+  - Reguliersgracht at the Keizersgracht BRU0038 (52.3636,4.89636 heading 205): the wedge of note 8aaf01b7 is closed; the coping there still comes down in steps, a sloping grey facet with a small dark step shows behind it, and a hairline shows between two pavement pieces. The near railing of the bridge stops at its middle; ask first whether the photo has one there. The quay's end wall stands before the third arch.
   - Along ordinary quays, more than 14 m from a bridge, a strip of bare land up to a metre or two wide still lies between pavement and coping (same place, bottom left). `cornerPaving.ts` could pave it; ask first what the photos show there.
 - **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 
