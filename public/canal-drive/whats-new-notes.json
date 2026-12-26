@@ -55,7 +55,7 @@
     {
       "date": "2026-12-26",
       "title": "All the tools in one place, in one look",
-      "text": "The pages where you build a house, turn a model or compare shopfronts now stand together on this page, each with a picture and a line about what you can do there. They all have the same bar on top, the same letters and the same buttons, on a phone too. Two of them were broken and work again: the trees were black, and the parks lay under a plain blue sheet.",
+      "text": "The pages where you build a house, turn a model or compare shopfronts now stand together on this page, each with a picture and a line about what you can do there. New among them is the Room shuffler: look into made-up homes, grand homes and shops, and change the couch, the lamp or the wall. They all have the same bar on top, the same letters and the same buttons, on a phone too. Two of them were broken and work again: the trees were black, and the parks lay under a plain blue sheet.",
       "images": [
         {
           "src": "whats-new/2026-12-26-tool-pages-trees-before.jpg",
@@ -3206,6 +3206,35 @@
           "src": "whats-new/2026-12-25-leidseplein-lizards-street-after.jpg",
           "alt": "A row of lizards along the granite rim, more of them in the grass behind",
           "caption": "The same lawn from the City cinema — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Grand rooms in the grand neighbourhoods",
+      "text": "Behind the windows of Oud-Zuid and the canal ring you now see chandeliers, panelled walls and gilt frames: a salon with a marble fireplace, a grand piano, a dining room set for eight, a library with a ladder. Every room is made up; the public average home value of a neighbourhood decides how many it gets. On computers for now.",
+      "where": [
+        4.886563,
+        52.369535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-grand-rooms-before.jpg",
+          "alt": "Street windows on the Herengracht with white curtains half over plain grey rooms",
+          "caption": "Herengracht — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.15,
+              0.8,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-grand-rooms-after.jpg",
+          "alt": "The same windows with a red dining room, large gilt-framed paintings, glass globe lamps and velvet seats",
+          "caption": "Herengracht — After"
         }
       ]
     },

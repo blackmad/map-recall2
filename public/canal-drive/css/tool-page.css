@@ -77,6 +77,9 @@ html.tool :is(select, input[type=search], input[type=text], input[type=number]) 
 html.tool fieldset { border: 1px solid var(--day-line); border-radius: 10px; }
 html.tool legend { color: var(--day-ink-muted); font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 
+/* "Report a problem" stands in the page where a page has a place for it. */
+html.tool #utility-buttons .cf-launch { position: static; display: block; margin-top: 12px; }
+
 /* ---- The list on What's New ---- */
 .tool-group { margin: 22px 0 10px; color: var(--day-ink-muted); font: 500 15px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
 .tool-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }

@@ -21,6 +21,7 @@ export const TOOL_GROUPS: ToolGroup[] = [
   {
     title: 'Make something',
     tools: [
+      tool('room-shuffler', 'Room shuffler', 'Look into made-up homes and shops, and change the couch, the lamp or the wall.'),
       tool('house-playground', 'House playground', 'Build a house or a short row: pick the year, the width, the gable and the shop.'),
       tool('shopfronts', 'Shopfronts', 'Every shop chain and every ordinary kind of shop, each on a house you can widen.'),
       tool('building-gallery', 'Building parts', 'The windows, doors, brick, roofs and shopfronts that ordinary houses are put together from.'),

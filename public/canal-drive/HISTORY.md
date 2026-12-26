@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Grand rooms in the costly neighbourhoods (2026-12-25)
+
+- **David:** "interiors: we should also have some fancy ones for the fancy neighborhoods". Homes there now have panelled walls, a stucco ceiling, a chandelier, pointed parquet and gilt frames, in one of six rooms:
+  a salon with a marble fireplace, a music room with a grand piano, a dining room for eight, a marble kitchen, a library, a designer lounge (`look/homeGrand.ts`). They hang the same sixteen paintings.
+- **Which homes:** the public average home value of each neighbourhood (CBS 2024, WOZ). None up to 600,000 euros, nine homes in ten from 1,050,000, a sliding share between; rural neighbourhoods are left out.
+  That is 89 neighbourhoods and about 28,000 homes on paper, 6 % of the city, mostly in Oud-Zuid and on the canals. Which house is a hash of its number: nothing about any one home is read
+  (`look/grandHomes.ts`, data written by `scripts/home-rooms/grand-homes.ts`). Offices and shops never get one.
+- **How:** the same ray and the same parts as the ordinary rooms. The workers put a second mark in the low two bits of the wall's accent colour (`markGrand`, beside `markNoHome`), so no new vertex data and no recompile. An
+  accent carries the mark by chance once in 64: a rare grand room elsewhere. Three in four of these houses leave their panes uncovered, because white curtains hid the rooms.
+- **Cost:** in a software renderer a full window of these rooms takes as long as one of the ordinary rooms (six kinds each: 139 against 138 ms on average). Not timed on a real graphics card. The game's scripts grow by about 12 KB each, zipped.
+- **Preview page:** a third tab, Grand homes, with the same choices and verdicts.
 ## Mercatorplein 10: Dirk van den Broek, taken out of the shop row (2026-12-25)
 
 - **Pand 0363100012085815**, 1927, one part of H.P. Berlage's housing round the square: Dirk on the square, shops and a gate on the Jan Evertsenstraat, a
@@ -281,6 +292,19 @@ paving left of the handlebar, and a thin crack crossed the edge.
   gives them a few per cent of that. Not timed on a phone, which draws none. Rides through the centre on that Mac, first person: 54.2 frames a second with rooms, 53.6 without
   (18.2 ms median both); a repeat with rooms gave 51.9 and one 735 ms stall nobody traced. Three more rides overlapped other jobs. No crash in six.
 
+
+## 2026-12-26: Every tool page on What's New, in one look
+
+- David: "room shuffler (and other generative previewers) should be in the tools here [What's New] - also we should make those tools look and feel consistent".
+- `src/canalRecall/toolPages/list.ts` is the one list. The Tools section and the row of names on What's New are drawn from it, and so is the bar on top of
+  each page (`js/tool-page.bundle.js`, first in the body). `css/tool-page.css` comes after a page's own styles and gives it the paper, letters, cards, buttons
+  and fields; the page keeps its layout. Card pictures: `tools/<page>.jpg` in the screenshots repository.
+- A new page in `public/canal-drive` must go in that list or in `LEFT_OUT` with a reason (`toolPages.test.ts`). Left out: trials the game has replaced, review and
+  measuring work, and pages whose files are not on the site. `allotment-houses-demo` stops with an error since the ride got its own map.
+- **Room shuffler:** `npm run build:room-shuffler` writes `room-shuffler.html` from `scripts/home-rooms/`, the same source as the published page where David
+  rates rooms. The site's copy leaves the rating out and uses "Report a problem". It holds the room shader's text, so the gate rebuilds it with the bundles.
+- **Trees were black:** a tree's scene has no light of its own since the shared frame carries it, so the page adds some.
+- **Parks were plain blue:** `SharedFrame` drew the sky gradient over the whole MapLibre canvas. It now does that only for a host, whose canvas is its own.
 ## Stone blocks on the Prins Hendrikkade, and shop windows that were black (2026-12-25)
 
 David on Prins Hendrikkade 101 (the red stepped gable) and 100 beside it: "brick accents look off here", "also black windows at the bottom of both?".

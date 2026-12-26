@@ -67,6 +67,8 @@ export const BUILDS = [
   'build:canal-neighborhoods',
   'build:canal-bridges',
   'build:canal-recall-store',
+  // Holds the text of the room shader, so it goes stale whenever the rooms change.
+  'build:room-shuffler',
 ];
 
 /** Typed checks and named geographic regressions (part core). Independent of each other. */

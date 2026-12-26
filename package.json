@@ -698,6 +698,7 @@
     "check:designs-page": "node --import tsx scripts/build-designs-images.ts --check && node --import tsx scripts/build-designs-page.ts --check && node --import tsx --test src/canalRecall/designsPage/data.test.ts",
     "build:devlog": "node --import tsx scripts/build-devlog.ts",
     "build:tool-page": "esbuild src/canalRecall/toolPages/page.ts --bundle --format=iife --outfile=public/canal-drive/js/tool-page.bundle.js --minify",
+    "build:room-shuffler": "node --import tsx scripts/home-rooms/build.ts --site",
     "build:devlog-page": "esbuild src/canalRecall/devlog/page.ts --bundle --format=iife --outfile=public/canal-drive/js/devlog.bundle.js --minify",
     "check:devlog": "node --import tsx scripts/build-devlog.ts --check && node --import tsx --test src/canalRecall/devlog/devlog.test.ts src/canalRecall/toolPages/toolPages.test.ts",
     "test:browser-queue": "bash scripts/browser-queue/test.sh",
