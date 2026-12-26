@@ -112,15 +112,15 @@ function north(b: BuildingTools) {
   // the pier over the roof
   for (const [t0, t1, y1, o] of [[20.75, 22.5, 18.4, 0.32], [22.53, 23.75, 18.05, 0.14]] as [number, number, number, number][]) { box(b, N, t0, t1, -2.6, o, 13.45, y1, BROWN); box(b, N, t0 - 0.04, t1 - 0.02, -2.6, o + 0.06, y1, y1 + 0.1, IRON); }
   band(b, N, 0.02, P0, h - 0.12, h + 0.02, 0.1, IRON); band(b, N, P1, 20.7, h - 0.12, h + 0.02, 0.1, IRON); band(b, N, 23.8, L - 0.02, h - 0.12, h + 0.02, 0.1, IRON); for (const t of [3, 10.3, 26.4, 32.6]) slab(b, N.f, t, 15.9, 0.12, 0.6, 0.45, IRON);
-  // canopies, glass blocks over them
+  // canopies, glass blocks over them; the street has one straight canopy, so these stand at the level of the houses on both sides (evertsen-91-135)
   for (const [t0, t1] of [[0.02, 11.4], [23.6, L - 0.02]] as Span[]) {
-    box(b, N, t0, t1 + 0.6, 0, 1.55, 2.62, 2.92, WHITE, ROOF, CONC); const y0 = 3.05, y1 = 4.88; facePanel(b, N.f, (t0 + t1) / 2, y0, t1 - t0, y1 - y0, BLOCKS, 0.05);
+    box(b, N, t0, t1 + 0.6, 0, 1.55, 2.87, 3.08, WHITE, ROOF, CONC); const y0 = 3.2, y1 = 4.88; facePanel(b, N.f, (t0 + t1) / 2, y0, t1 - t0, y1 - y0, BLOCKS, 0.05);
     for (let t = t0; t <= t1 + 0.01; t += 0.42) ledgeStrip(b, N.f, Math.min(t, t1 - 0.02), y0, 0.035, y1 - y0, 0.035, CONC, 0.05); for (let k = 0; k <= 5; k++) ledgeStrip(b, N.f, (t0 + t1) / 2, y0 + (y1 - y0) * k / 5 - 0.02, t1 - t0, 0.035, 0.035, CONC, 0.05);
     for (let t = t0 + 4.4; t < t1; t += 4.45) ledgeStrip(b, N.f, t, y0, 0.16, y1 - y0, 0.09, WHITE, 0.05); band(b, N, t0, t1, y1, y1 + 0.09, 0.12, WHITE);
   }
-  const bay = (X: Face, off: number, s: Span, front: string) => faceRetailBay(b, X, s[0] - off, s[1] - off, [0.1, 2.5], {front, paint: '#4c2a27', canopySoffitM: 2.62, signs: {main: {y0: 2.95, y1: 3.6, outM: 1.35, mount: 'board'}}});
+  const bay = (X: Face, off: number, s: Span, front: string) => faceRetailBay(b, X, s[0] - off, s[1] - off, [0.1, 2.75], {front, paint: '#4c2a27', canopySoffitM: 2.87, signs: {main: {y0: 3.235, y1: 3.885, outM: 1.35, mount: 'board'}}});
   bay(A, 0, [0.35, 11.3], 'evert-31'); bay(C, P1, [23.75, 27.7], 'evert-27'); bay(C, P1, [31, 37], 'evert-25'); for (const t of [28.5, 30.2]) opening(b, C, t - P1, 0.08, 1.05, 2.35, {depth: 0.16, edge: 0.08, frame: WOOD, back: WOOD, cols: 2, bar: 0.04});
-  for (const t of [28.0, 29.4, 30.85]) slab(b, N.f, t, 0, 0.3, 2.55, 0.1, BROWN);
+  for (const t of [28.0, 29.4, 30.85]) slab(b, N.f, t, 0, 0.3, 2.8, 0.1, BROWN);
   // the gate: white soffit, brick piers, white walls; beside it a low side passage under a small brick balcony
   const G = [P0, P1] as const, side = (v: number, s: number) => { const p: P2 = [82.67, v], q: P2 = [75.36, v], S = face(s > 0 ? fr(q, p) : fr(p, q), 0, 3.95, WHITE); for (const t of [0.5, 3.6, 6.8]) slab(b, S.f, t, 0, 0.75, 2.45, 0.12, BROWN); slab(b, S.f, 3.6, 2.45, 7.2, 0.14, 0.16, WHITE); };
   side(V0 + G[0], -1); side(V0 + G[1], 1); capDown(b, [[75.36, V0 + P0], [82.67, V0 + P0], [82.67, V0 + P1], [75.36, V0 + P1]], 3.95, WHITE); band(b, sub(N, P0, P1 - P0, -0.77), 0.02, P1 - P0 - 0.02, 3.95, 4.15, 0.1, WHITE);
