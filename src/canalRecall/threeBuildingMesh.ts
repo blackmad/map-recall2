@@ -81,6 +81,7 @@ import { extrasGridOn, noEmptyBoardOn } from './shopFixFlags.js';
 import { historicPuiInput } from './retailFit/historicPui.js';
 import { hostFrontRunM, runAccentHex, hostGroundFloor, hostPuiOn, shopHostOn, HOST_LONG_RUN_M } from './groundFloor/synth.js';
 import { nearRoomsOn, PANE_SUFFIX } from './nearRooms.js';
+import { frontEndsOn, frontToRunEnds } from './frontEnds.js';
 import { cornerWrap, shopCornerWrapOn, WRAP_POINT_M, WRAP_REACH_M } from './shopCornerWrap.js';
 import { MODEL_FRONT_SUFFIX, modelFrontsOn } from './modelFronts.js';
 import { BAY_INSET_M, BAY_ROOM_CLEAR_M, RETAIL_BAY_SUFFIX, bayFronts } from './retailBays/mesh.js';
@@ -973,6 +974,8 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   }
   // `shopHost`: a business beside the pand's own left narrower than a usable front (UNIT.minM: door, glass and posts) is not drawn.
   if (front.unitOwn && s1 - s0 < UNIT.minM - 1e-6) return { tris: [] };
+  // frontEnds.ts (`?frontEnds=0` off; David 2026-12-26, Cartier and Olympiaplein): no 0.3 m of house brick beside the front.
+  if (frontEndsOn() && !front.signOnly && !front.span && !front.redLight && !front.meet) [s0, s1] = frontToRunEnds(s0, s1, L);
   // Lane storefront-20261217 (notes 12562a0a Tailor, e0ecf6b0 Club 204; front-fit audit): a front whose whole stretch is
   // set back stands on its own wall's line, not the run's outermost (it stood proud, over its neighbour's at the seam).
   // The pieces' set-backs below are measured from that line.

@@ -296,6 +296,11 @@ Free for Antigravity:
     widths and other builders), each from the photo reading of shop glass and stair doors
     (/mnt/project-files/retail-bays/narrow-fronts-20261225/). Make the measure a gate whose count may only fall.
 
+11e. **Shop fronts on ordinary houses: what the end fix left** (HISTORY "Shop fronts run to their house's ends"): 68 ends on 63
+    photo-read fronts still hide photo glass behind 1 m or more of house wall (unit splits and trade width caps; census scripts
+    in /mnt/project-files/retail-bays/brick-strips-20261226/scripts/). Cartier (block face hooft-114-142): white stone frame,
+    two brick piers and dark upper glass with sign panels, after the hooft faces can be recompiled.
+
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
     whether the shop has another front), 3 whose only units run over 40 m (Haarlemmerweg 325, Da Costakade 146, Spinozastraat 51:
