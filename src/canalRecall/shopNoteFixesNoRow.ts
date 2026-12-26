@@ -68,6 +68,7 @@ const FOUND: ReadonlyArray<{ place: string; pand: string; template: string; word
   { place: 'Javastraat 96', pand: P('012160562'), template: 'bakery', word: 'CINAR', at: [4.936312, 52.363635], why: 'name on the glass, photo September 2025' },
   { place: 'Van Baerlestraat 1', pand: P('012122426'), template: 'famServices', word: 'DE HYPOTHEKER', at: [4.877643, 52.36016], why: 'sign, photo July 2025' },
   { place: 'Van Baerlestraat 132', pand: P('012161495'), template: 'practice', word: 'QUALEVITA', at: [4.88065, 52.354867], why: 'name on the glass, photo July 2025; Foursquare October 2026' },
+  { place: 'Van Baerlestraat 154', pand: P('012166772'), template: 'fitness', word: 'TRAINING & RECOVERY', at: [4.881256, 52.354001], why: 'words across the glass, photo November 2024; still a studio in July 2025' },
   { place: 'Van Baerlestraat 156', pand: P('012166268'), template: 'daycare', word: 'SAMSAM', at: [4.88129, 52.353946], why: 'name on the glass, photo July 2025' },
   { place: 'Van Baerlestraat 170', pand: P('012108582'), template: 'books', word: 'HET MARTYRIUM', at: [4.881703, 52.353365], why: 'sign, photo July 2025; Foursquare September 2026' },
   { place: 'Van Baerlestraat 8', pand: P('012153327'), template: 'gallery', word: 'COBRA', at: [4.877204, 52.359797], why: 'sign, photo 2021, and still there beside its neighbours in July 2025' },
