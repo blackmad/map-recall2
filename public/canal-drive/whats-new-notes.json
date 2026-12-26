@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Phones carry less of the far city",
+      "text": "To stop the game from running out of memory on phones, tiny far-off landmarks are now drawn as plain buildings, and the ground is simpler when you look down from high behind the bike. Landmarks near you and the street seen from the saddle stay as they were.",
+      "where": [
+        4.88373,
+        52.37437
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-lighter-before.jpg",
+          "alt": "The Westerkerk and the canals from high behind the bike on a phone, with road markings",
+          "caption": "Westermarkt on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-lighter-after.jpg",
+          "alt": "The same view with plain road surfaces and a few plainer buildings far away",
+          "caption": "Westermarkt on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Six buildings on busy routes now look like themselves",
       "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
       "where": [

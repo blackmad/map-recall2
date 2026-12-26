@@ -1744,6 +1744,7 @@ export class OwnWorldView implements WorldViewOracles {
       // Panned off the rider (RE-CENTER showing), the ground's ring follows the view, not the rider (#232: the user's
       // S4 corridor 2.8 km from the rider drew from the far ring, no ballast beds); `?groundView=0` follows the rider.
       this._ownGround.setHeading?.(view.bearing);
+      this._ownGround.setEyeAtRider?.(this.fpsDrawn);
       this._ownGround.update(groundCentre(view, this.groundView), view.introFlat > 0 ? 0 : view.zoom, pitch, view.lngLat);
       lap('ground update: own ground');
       // First person never flies: `view.zoom` is still the chase camera's there, and a phone's far one with the eye's flat

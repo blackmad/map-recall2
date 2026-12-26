@@ -658,9 +658,12 @@ export class OwnGround {
   /** The screen's outline on the ground at the last plan: a touch ring then holds only the squares of a cell near it (cellPieces.ts; `?groundPieces=0`). */
   private footprint: ViewFootprint | null = null;
   private readonly piecesOn = !/[?&]groundPieces=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
-  /** Metres behind the rider and up where the eye was at the last plan: near and far detail go by the distance from it, on a touch ring with `?groundEye=1` (0: from the rider). */
+  /** Metres behind the rider and up where the eye was at the last plan: near and far detail go by the distance from it, on a touch ring (`?groundEye=0`: from the rider). */
   private eye: { back: number; up: number } | null = null;
-  private readonly eyeOn = /[?&]groundEye=1\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+  /** The picture is drawn from the rider's own eyes (first person): `zoom` and `pitch` do not say where the eye is, so detail goes by the distance from the rider. */
+  private eyeAtRider = false;
+  setEyeAtRider(on: boolean): void { this.eyeAtRider = on; }
+  private readonly eyeOn = !/[?&]groundEye=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
   /** Cells with part of the screen's ground missing at the last plan (cellPieces.ts). */
   private shortCells: ReadonlySet<string> = new Set();
   /** The squares last asked for, per pending cell (undefined: the whole cell). */
@@ -902,7 +905,7 @@ export class OwnGround {
         this.sector = { direction: [Math.sin(a), Math.cos(a)], halfDeg: viewHalfAngleDeg(zoom, pitchDeg, lngLat[1], w, h), headingDeg: heading };
         this.residencyAt = null;
       } else was.halfDeg = viewHalfAngleDeg(zoom, pitchDeg, lngLat[1], w, h);
-      const eye = this.eyeOn && this.sector ? eyeOver(zoom, pitchDeg, lngLat[1], h) : null, stood = this.eye;
+      const eye = this.eyeOn && this.sector && !this.eyeAtRider ? eyeOver(zoom, pitchDeg, lngLat[1], h) : null, stood = this.eye;
       if (!eye !== !stood || (eye && stood && Math.hypot(eye.back - stood.back, eye.up - stood.up) > FOOTPRINT_STEP_M)) { this.eye = eye; this.residencyAt = null; }
       // Only from finished files: a page that builds its own ground would build the cell again for every other view.
       const print = this.piecesOn && this.sector && this.startup.finishedGround === 'on' ? viewFootprint(zoom, pitchDeg, lngLat[1], w, h) : null, had = this.footprint;

@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Phones draw tiny far buildings plain and take ground detail by the eye's distance (2026-12-26)
+
+- **Why:** the iPhone's 2 GB. David chose both from phone-size pictures: these are the first two memory cuts a rider can see.
+- **Models:** on touch a hand-made model whose radius on the screen is under 25 CSS pixels stays the plain building; one that is held goes at 20 (`landmarkResidency.ts` `landmarkScreenMinPx`, `?landmarkMinPx=<n>`, 0 off). Models within 250 m, and the building the ride asks about, always stand. At the Westermarkt 81 models become 63 and 0.6 % of the picture changes.
+- **Ground:** on touch the full detail goes by the distance from the eye instead of from the rider (`gameGround.ts`, `?groundEye=0` off). The raised view behind the bike looks from so far up that its ground takes the simpler version: road markings go and pavements are a little greyer. In first person the map's zoom does not say where the eye is, so there it stays the distance from the rider (`setEyeAtRider`): that picture is unchanged, pixel for pixel.
+- **Measured** in a phone-sized Chromium at the Westermarkt, settled: 786 to about 740 MB.
+
 ## Phones drop copies nobody reads: far-off heights and the houses' second index (2026-12-26)
 
 - **Why:** the iPhone's 2 GB. With the ground cut to squares, half of the page's typed arrays were not shapes on their way to the graphics card.

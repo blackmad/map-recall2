@@ -31,7 +31,7 @@ import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
 import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlotInference.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
 import { buildPickBvhs, nearestVisibleHit } from '../../../src/canalRecall/landmarks/pickBvh.ts';
-import { anchorDistanceM, coolingDown, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
+import { anchorDistanceM, coolingDown, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
 import { levelGpuBytes } from '../../../src/canalRecall/landmarks/residentBytes.ts';
 import { popFadeFlag } from '../../../src/canalRecall/engine/popFade.ts';
 // Lane P3 (#328, `?landmarkDissolve`): a level swap dissolves (screen-door, complementary) instead of switching in one frame.
@@ -190,6 +190,7 @@ export class SignatureLandmarks {
     this.reachM = options.reachM ?? landmarkReachM(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
     /** Phones: only models on the screen or this close (metres) load and count as in view (landmarkResidency.ts); null: all in the bounds. */
     this.screenNearM = landmarkScreenNearM(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
+    this.screenMinPx = landmarkScreenMinPx(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
     /**
      * No model loads below this zoom (2026-10-23). The overview raster draws the
      * city to z15.6; below z15 "visible" is every landmark in Amsterdam, which is
@@ -757,12 +758,11 @@ export class SignatureLandmarks {
     return screenWanted(anchorDistanceM(anchor, centre) - this._radiusM(spec), this.screenNearM, () => this._onScreen(spec, margin) && !this._tooSmall(spec, anchor, margin));
   }
 
-  /** `?landmarkMinPx=<n>` (off): a model with a smaller radius on the screen than n CSS pixels stays the plain building; one held goes a fifth later. */
+  /** Too small on the screen to hold as a model (`landmarkScreenMinPx`); never the building the ride asks about or lights up. */
   _tooSmall(spec, anchor, margin) {
-    const min = this._minPx ??= numberFlag('landmarkMinPx') ?? 0;
-    if (!min || this._isLit?.({ spec })) return false;
+    if (!this.screenMinPx || this._isLit({ spec })) return false;
     const px = this._chunkRadiusPx(anchor, Math.max(this._radiusM(spec), spec.heightMetres || 0));
-    return px !== null && px < min * (margin > LANDMARK_SCREEN_LOAD_MARGIN ? 0.8 : 1);
+    return tooSmallOnScreen(px, this.screenMinPx, margin > LANDMARK_SCREEN_LOAD_MARGIN);
   }
 
   /** Keep loading and render culling aligned, including large footprint edges. */

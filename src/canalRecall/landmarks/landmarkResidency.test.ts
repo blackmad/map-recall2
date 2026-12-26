@@ -79,7 +79,7 @@ test('sphereOnScreen: in front and inside the view (with its radius), not behind
 });
 
 // ------------------------------------------------------------------ residency by bytes (lane landmark-residency 2026-11-27)
-import { keepSpareLevels, landmarkScreenNearM, LANDMARK_SCREEN_NEAR_M, screenWanted, landmarkResidencyPolicy, LANDMARK_BUDGET_MB, LANDMARK_KEEP_M, LANDMARK_MAX_MODELS, pickEvictionsByBytes, residentBytes, type ByteResidentModel } from './landmarkResidency';
+import { keepSpareLevels, landmarkScreenMinPx, LANDMARK_SCREEN_MIN_PX, landmarkScreenNearM, LANDMARK_SCREEN_NEAR_M, tooSmallOnScreen, screenWanted, landmarkResidencyPolicy, LANDMARK_BUDGET_MB, LANDMARK_KEEP_M, LANDMARK_MAX_MODELS, pickEvictionsByBytes, residentBytes, type ByteResidentModel } from './landmarkResidency';
 import { geometryGpuBytes, levelGpuBytes, objectGpuBytes, textureGpuBytes } from './residentBytes';
 import { releaseVertexDataOnUpload } from './releaseVertexData';
 
@@ -214,4 +214,16 @@ test('phones hold the models on the screen or close by; desktops everything in t
   assert.equal(screenWanted(200, 250, never), true, 'close by: whatever the heading');
   assert.equal(screenWanted(300, 250, () => false), false);
   assert.equal(screenWanted(300, 250, () => true), true);
+});
+
+test('a model that is tiny on a phone screen stays the plain building, with a margin before a held one goes', () => {
+  assert.equal(landmarkScreenMinPx('', true), LANDMARK_SCREEN_MIN_PX);
+  assert.equal(landmarkScreenMinPx('', false), 0);
+  assert.equal(landmarkScreenMinPx('?landmarkMinPx=0', true), 0);
+  assert.equal(landmarkScreenMinPx('?a=1&landmarkMinPx=40', false), 40);
+  assert.equal(tooSmallOnScreen(24, 25, false), true);
+  assert.equal(tooSmallOnScreen(24, 25, true), false);
+  assert.equal(tooSmallOnScreen(19, 25, true), true);
+  assert.equal(tooSmallOnScreen(null, 25, false), false, 'before the first frame');
+  assert.equal(tooSmallOnScreen(1, 0, false), false, 'desktops');
 });
