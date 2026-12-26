@@ -1,0 +1,33 @@
+00f3a76fe fails 35 (799: 30, 8a2fee1ea: 33)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -1_5 shard: 74, ceiling 71
+FAIL -1_6 gap: 11, ceiling 4
+FAIL -1_6 hanging: 5, ceiling 1
+FAIL -4_-1 gap: 6, ceiling 2
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_2 gap: 20, ceiling 17
+FAIL 1_3 shard: 57, ceiling 47
+FAIL 2_-4 gap: 10, ceiling 6
+FAIL 2_3 gap: 38, ceiling 35
+FAIL 4_-6 hanging: 13, ceiling 6
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 5_-7 mismatch: 662, ceiling 659
+
+Changed vs 8a2fee1ea:
+7c7,9
+< FAIL -4_-1 gap: 5, ceiling 2
+---
+> FAIL -1_6 gap: 11, ceiling 4
+> FAIL -1_6 hanging: 5, ceiling 1
+> FAIL -4_-1 gap: 6, ceiling 2
+18c20
+< FAIL 1_2 gap: 21, ceiling 17
+---
+> FAIL 1_2 gap: 20, ceiling 17
+20c22
+< FAIL 2_-4 steep: 4715, ceiling 4712
+---
+> FAIL 2_-4 gap: 10, ceiling 6

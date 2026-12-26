@@ -1,0 +1,101 @@
+== 8a2fee1ea
+5_-7 52.310056,4.978951 | no end lines
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | as it is
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.36  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | land grid beside the ends as before
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.36  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | no landed stretch (cut, tops, measured rule)
+  -2.5,1.5   asphalt@0.69  deckTop@0.64  deckBody@0.36  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.69  deckTop@0.59  deckBody@0.36  land@-0.51
+  -1.5,0.5   asphalt@0.69  deckTop@0.56  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.36  land@-0.36
+  -2.5,2.5   asphalt@0.69  deckTop@0.66  deckBody@0.36  land@-0.82
+5_-7 52.310056,4.978951 | no road carried to the line
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@-0.65  land@-0.71
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@-0.38  land@-0.44
+  -2.5,0.5   deckTop@0.66  deckBody@0.36  asphalt@-0.48  land@-0.54
+  -1.5,0.5   deckTop@0.66  deckBody@0.36  asphalt@-0.76  land@-0.82
+  -4,2       deckTop@0.66  deckBody@0.36  asphalt@-0.34  land@-0.40
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.81  land@-0.86
+5_-7 52.310056,4.978951 | no lean to a side line
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.36  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | no clean-up of finished pieces
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.01  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.36  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+
+== 2527e2c11 (PR 799), with this branch's explain-point.ts
+5_-7 52.310056,4.978951 | no end lines
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | as it is
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | land grid beside the ends as before
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | no landed stretch (cut, tops, measured rule)
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | no road carried to the line
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | no lean to a side line
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
+5_-7 52.310056,4.978951 | no clean-up of finished pieces
+  -2.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.11  land@-0.65
+  -3.5,1.5   deckTop@0.66  deckBody@0.36  asphalt@0.01  land@-0.38
+  -2.5,0.5   asphalt@0.64  deckTop@0.63  deckBody@0.36  land@-0.51
+  -1.5,0.5   deckTop@0.63  asphalt@0.57  deckBody@0.36  land@-0.79
+  -4,2       asphalt@0.69  deckTop@0.65  deckBody@0.35  land@-0.36
+  -2.5,2.5   deckTop@0.66  deckBody@0.36  asphalt@-0.42  land@-0.82
