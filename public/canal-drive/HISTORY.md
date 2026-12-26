@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The ride loads its stories after the first view, and a quarter of the bytes (2026-12-26)
+
+- The speed check of merge group 18: the new facts made a phone load 3.3 MB more. `facts.json` and `street-name-origins.json` (4.8 and 3.2 MB) were fetched during the start and are mostly paper trail: quotes, article
+  versions, checkers and the other language. No card reads those.
+- **Own files for the ride** (`facts/rideText.ts`, `build:ride-text`): one language, only what a card shows. English 1.15 + 1.05 MB, 0.66 MB compressed instead of 1.87. That is less than the two files were before the new facts (4.7 MB).
+- **After the first view:** they are asked for when the loading screen goes. A street card asked for in between opens when they arrive (up to 8 s later, not over a question); an open building card takes its fact then.
+  A change of language during the ride fetches the other language.
+- A test compares every fact and name in the ride's files with the record.
+
 ## 881 buildings with an article tell facts from it (2026-12-26)
 
 - 1,831 buildings carry one of 1,224 encyclopedia articles, but their card showed the article's first lines. Now 1,407 facts, each with a written English and a Dutch sentence, made as in the entry below: exact quote,

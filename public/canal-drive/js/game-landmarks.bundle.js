@@ -2101,6 +2101,28 @@
     nl: en["language.nl"]
   };
   var current = null;
+  var listeners = /* @__PURE__ */ new Set();
+  var LANGUAGE_EVENT = "canal-language-change";
+  var crossBundleListening = false;
+  function listenForOtherBundles() {
+    if (crossBundleListening || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+    crossBundleListening = true;
+    window.addEventListener(LANGUAGE_EVENT, (event) => {
+      const next = event.detail?.language;
+      if (!isLanguage(next) || next === current) return;
+      current = next;
+      syncDocumentLanguage();
+      notify(next);
+    });
+  }
+  function notify(language2) {
+    for (const listener of [...listeners]) {
+      try {
+        listener(language2);
+      } catch {
+      }
+    }
+  }
   function storage() {
     try {
       return typeof localStorage === "undefined" ? null : localStorage;
@@ -2111,6 +2133,20 @@
   function language() {
     if (!current) current = readLanguage(storage());
     return current;
+  }
+  function syncDocumentLanguage() {
+    if (typeof document === "undefined") return;
+    try {
+      document.documentElement?.setAttribute("lang", language());
+    } catch {
+    }
+  }
+  function subscribe(listener) {
+    listeners.add(listener);
+    listenForOtherBundles();
+    return () => {
+      listeners.delete(listener);
+    };
   }
   var PLACEHOLDER = /\{(\w+)\}/g;
   function fill(template, params) {
@@ -3596,6 +3632,13 @@ ${register}` : article.e,
       extractLang: article.l ?? "en",
       ...article.q ? { wikidata: article.q } : {}
     };
+  }
+
+  // src/canalRecall/facts/rideText.ts
+  var rideFactsName = (language2) => `ride-facts.${language2}.json`;
+  var rideNamesName = (language2) => `ride-names.${language2}.json`;
+  function originsOfRideNames(file) {
+    return (file?.names ?? []).map(([kind, name, text]) => ({ kind, name, en: text, ...file.language === "nl" ? { nl: text } : {} }));
   }
 
   // src/canalRecall/facts/articleFacts.ts
@@ -5502,6 +5545,11 @@ ${register}` : detail,
     "streets.json",
     "water.json"
   ];
+  var LOADING_STATE = 2;
+  var WAITING_CARD_MS = 8e3;
+  async function rideBegun(loading) {
+    while (loading()) await new Promise((resolve) => setTimeout(resolve, 200));
+  }
   function safeLabelRow(host, name, building) {
     return name ? host._clickPoiInfo?.named?.(name, building.lngLat) ?? null : null;
   }
@@ -5585,6 +5633,19 @@ ${register}` : detail,
       }
       const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
       return { ...notice, ...text };
+    }
+    /** The stories have arrived: a card that opened before them gets its own now. */
+    _tellWaitingCard() {
+      const waiting = this._waitingKnowledge;
+      this._waitingKnowledge = null;
+      const open = this._landmarkNotice;
+      if (waiting && performance.now() - waiting.at < WAITING_CARD_MS && !this.quizPromptName && (!open || open.id === waiting.id)) {
+        this._seenStreetKnowledge?.delete(waiting.id);
+        this._showStreetKnowledge(waiting.name, waiting.type, true);
+      } else if (open && !open.shop && !open.factKind && this._landmarkNoticeSource !== "street") {
+        const told = this._withRotatedFact(open);
+        if (told !== open) this._landmarkNotice = told;
+      }
     }
     _commitFact(choice) {
       this._factRotation = commitShownFact(
@@ -5745,6 +5806,9 @@ ${register}` : detail,
         type,
         (value) => this._normaliseCanalName(value)
       );
+      if (this._rideTextReady === false) {
+        this._waitingKnowledge = { name, type, id: entry?.id || `${type}-knowledge:${key}`, at: performance.now() };
+      }
       if (!entry) return;
       const noticeId = entry.id || `${type}-knowledge:${key}`;
       this._seenStreetKnowledge = this._seenStreetKnowledge || /* @__PURE__ */ new Set();
@@ -5834,34 +5898,35 @@ ${register}` : detail,
           typeof localStorage === "undefined" ? null : localStorage
         );
         const normalise = (name) => this._normaliseCanalName(name);
-        const knowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
-        this.streetKnowledge = knowledge;
+        this.streetKnowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
+        const load = this._landmarkLoad = {};
+        let more = { encyclopedia: [], bridges: {} };
+        let origins = [];
+        const joinKnowledge = () => {
+          this.streetKnowledge = buildRouteKnowledgeIndex(
+            more.encyclopedia,
+            streetFeatures,
+            waterFeatures,
+            normalise,
+            origins,
+            more.bridges,
+            bridgeFeatures
+          );
+        };
         const deferredJson = (name) => fetch(url(name)).then((response) => readJson2(response, null)).catch(() => null);
         void Promise.all([
-          deferredJson("street-name-origins.json"),
           deferredJson("bridge-register.json"),
           deferredJson("street-knowledge.json"),
-          deferredJson("facts.json"),
           deferredJson("branded-pois.json"),
           deferredJson("landmark-buildings.json"),
           deferredJson("click-poi-info.json"),
           deferredJson("street-art.json")
-        ]).then(([originsFile, bridgeRegister, encyclopedia, factsFile, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
-          if (this.streetKnowledge !== knowledge) return;
+        ]).then(([bridgeRegister, encyclopedia, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
+          if (this._landmarkLoad !== load) return;
           this._clickPoiInfo = new ClickPoiIndex(clickPoiInfo);
           this._streetArt = new StreetArtIndex(streetArt);
-          if (factsFile) this._facts = buildFactIndex(factsFile);
-          if (originsFile?.origins?.length || bridgeRegister?.bridges || encyclopedia?.length) {
-            this.streetKnowledge = buildRouteKnowledgeIndex(
-              encyclopedia ?? [],
-              streetFeatures,
-              waterFeatures,
-              normalise,
-              originsFile?.origins ?? [],
-              bridgeRegister?.bridges ?? {},
-              bridgeFeatures
-            );
-          }
+          more = { encyclopedia: encyclopedia ?? [], bridges: bridgeRegister?.bridges ?? {} };
+          joinKnowledge();
           if (brandedPois) this.vectorMap.setBrandedPois(brandedPois);
           if (landmarkBuildings?.buildings && this.landmarks === landmarks) {
             for (const landmark of landmarks) landmark.buildingIds = manualPoiBuildingIds(landmark.id, [
@@ -5869,6 +5934,30 @@ ${register}` : detail,
               ...landmarkBuildings.buildings[landmark.id] ?? []
             ]);
           }
+        });
+        this._rideTextReady = false;
+        const takeRideText = async (languageNow) => {
+          const [names, facts] = await Promise.all([
+            deferredJson(rideNamesName(languageNow)),
+            deferredJson(rideFactsName(languageNow))
+          ]);
+          if (this._landmarkLoad !== load || languageNow !== language()) return;
+          if (names) {
+            origins = originsOfRideNames(names);
+            joinKnowledge();
+          }
+          if (facts) this._facts = buildFactIndex(facts);
+          this._rideTextReady = true;
+          this._tellWaitingCard();
+        };
+        this._rideTextLanguage?.();
+        this._rideTextLanguage = null;
+        void rideBegun(() => this.state === LOADING_STATE).then(() => {
+          if (this._landmarkLoad !== load) return;
+          this._rideTextLanguage = subscribe((next) => {
+            void takeRideText(next);
+          });
+          return takeRideText(language());
         });
         const transitStops = this.osmLoader?.transitLoad?.stops || [];
         this.vectorMap.setSpoilerNames([
