@@ -80,8 +80,9 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 - **Kits, house rows and walk-in shop walls** keep one height (`takesRoofParts`).
 ## Ornate gables and small panes (Claude, lane ornate-gables)
 
-- The bulk photo reading (project folder `ornate-gables/pane-reading/read-by-neon-low.json`) also names carving on 705 houses (499 scrolls, 206 crests). Look at
-  a sample before carving from it: one spout gable with plain stone trim was called scrolls.
+- Gables looked at beside their photo are in `scripts/look/gables-seen.json` (319 shapes, crests, carved attics). Left out because the photo was unclear, cut off or taken from
+  the side: 161 of the 480 houses where the reading and the game disagree, plus the 235 whose top the photo cuts off. A photo from further away settles them.
+- Old houses outside the canal belt and the Jordaan were never read: without a line in the monuments register their gable is still a draw.
 - 260 old houses have no usable street view and 67 have a doubtful pane count; windows of 16 panes and more are drawn with twelve.
 - Per-house models whose windows say `sash-small-panes` still draw 7 to 10 cm bars. Count their panes on the photo, put `panes` on the front and reinstall
   (41 done). Not reinstalled: Geldersekade 90 (over the triangle budget), Nieuwmarkt 20-22 (a reinstall would open its ground floor as a live shop).

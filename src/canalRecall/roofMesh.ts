@@ -406,13 +406,15 @@ export function planBuildingRoof(id: string, style: string, heightM: number, min
         const al = alongMeasuredRidge(ins.main, plan, heightM, measured ? null : ridgeDeg);
         const mainRect = al?.rect ?? ins.main, mainBase = al?.plan ?? plan;
         const mainPlan = mainBase.kind === 'gable' ? { ...mainBase, gableEnds: exteriorGableEnds(mainRect, pts) } : mainBase;
+        // A described gable needs an end on the wall to stand on: with none, the fitted box below carries it.
+        const nowhere = !!measured && measured !== 'cornice' && !tagged && mainPlan.gableEnds?.every(end => !end) === true;
         const pieces: RoofPlan['pieces'] = [{ rect: mainRect, plan: mainPlan }];
         if (ins.second) {
           const w = ins.second, wingKind: RoofKind = plan.kind === 'hipped' || plan.kind === 'school' && w.wid >= 6 ? plan.kind : 'pitched';
           const riseM = Math.min(plan.riseM, riseFor(wingKind, w.wid));
           if (heightM - riseM >= 4.5) pieces.push({ rect: w, plan: { ...plan, kind: wingKind, gable: 'plain', riseM, dormers: false, seed: `${own}:wing`, chimney: false, shutters: undefined } });
         }
-        return { ...mainBase, pieces, keepLid: true };
+        if (!nowhere) return { ...mainBase, pieces, keepLid: true };
       }
     }
   }
@@ -1012,6 +1014,7 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
         const prof = gableProfile('cornice', W, R);
         gableSlab(s, prof, e, L, accents ? 'trim' : 'plate', trim);
         if (accents) gableAccents(s, { shape: 'cornice', prof, f, e, W, R, trimHex: trim, shutterHex: '', shutters: false });
+        if (accents && plan.carving) carveGable(s, { shape: 'cornice', prof, f, e, hex: trim, kind: plan.carving });
       } else {
         s.quad([f, -W / 2, 0], [f, W / 2, 0], [f, vc, zc], [f, -vc, zc], s.wallUv(-W / 2, 0), s.wallUv(W / 2, 0), s.wallUv(vc, zc), s.wallUv(-vc, zc), 'plate', [e, 0, 0]);
         if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s, f, e, [[[-W / 2, 0], [-vc, zc]], [[vc, zc], [W / 2, 0]]], trim);

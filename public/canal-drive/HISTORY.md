@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The gable the photo shows (2026-12-26)
+
+- **Fault:** of 2,745 old canal houses read from street photos, 319 wore another top in the game: 140 real neck and bell gables stood as a plain roof or a cornice, 124 straight cornices wore a
+  drawn gable, 55 were spouts or steps. Where the monuments register says nothing the planner drew lots, and where it does it names the historic gable, which may be gone.
+- **Fix:** `scripts/look/gables-seen.json` (every one of the 480 disagreements looked at beside its photo, 319 kept) goes into read-fronts.json `gables`; `withHouseSpecCrown` puts it over the register,
+  its gate and the draw. Only a hand-made front beats it. The same file adds a crest to 77 gables and a carved attic to 22 cornices.
+- **Houses of 3 to 3.6 m wide had a flat lid whatever their gable** (`NAMED_GABLE_MIN_M` in roofMesh.ts): a described gable now stands from 3 m.
+- The reading's "scrolls" on 499 houses needed nothing: every neck and bell gable already carries them (gableCarving.ts).
+- The reader is good at tops: with a clear view nearly every neck, bell and step was right. Its errors: a dormer over a cornice called a gable, the neighbour's house, a corner house seen from the side.
+
 ## Floor bands beside described houses (2026-12-26)
 
 - **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
