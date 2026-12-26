@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { climbingRaised } from './climbingRoads';
+import { climbingRaised as climbing, climbingWalls } from './climbingRoads';
 import { RoadIndex, buildRoadSurfaces } from './roadSurfaces';
 import { encodeLine } from './parks';
 import type { RoadCell } from './roadCells';
@@ -11,6 +11,9 @@ const cellOf = (polys: { c: string; h: number; ring: Vec2[] }[]) => ({ version: 
 const ramp = cellOf([{ c: 'driveway', h: 1, ring }]);
 const way = (tags: Record<string, string> = {}) => ({ points: [[-5, 0], [35, 0]] as Vec2[], tags });
 const slope = (x: number) => Math.max(0, x) * 0.1, clear = () => false;
+
+/** The polygons alone. */
+const climbingRaised = (...a: Parameters<typeof climbing>) => new Set(climbing(...a).heights.keys());
 
 test('a raised road where the ground climbs along its way lies on the ground; one over level ground, a bridge or a deck does not', () => {
   const index = new RoadIndex([ramp]) as never;
@@ -42,11 +45,31 @@ test('the car park of the ramp next door is followed over the cell edge', () => 
 });
 
 test('it is drawn on the ground, but not over a street below', () => {
-  const build = (cell: RoadCell, climbs?: Set<number>) => {
+  const build = (cell: RoadCell, climbs?: Map<number, typeof slope>) => {
     const m = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: slope, deckHeight: () => 9, deckWeight: () => 0, overWater: () => false, bridgeGaps: true, bridgeCarry: true, ...(climbs ? { climbs } : {}) } as never).layers.paving; // a driveway lies at the pavement's height
     return m?.positions ?? [];
   };
   assert.equal(build(ramp).length, 0);
-  const p = build(ramp, new Set([0]));
+  const p = build(ramp, new Map([[0, slope]]));
   assert.ok(p.length > 0); for (let i = 0; i < p.length; i += 3) assert.ok(Math.abs(p[i + 2] - slope(p[i])) < 0.3);
+});
+
+test('ground too steep for a road is the bank at a bridge end, unless steps are mapped there', () => {
+  const index = new RoadIndex([ramp]) as never, bank = (x: number) => Math.max(0, Math.min(4, (x - 5) * 0.3));
+  assert.equal(climbingRaised(index, [way()], bank, clear).size, 0);
+  assert.equal(climbingRaised(index, [way({ highway: 'steps' })], bank, clear).size, 1);
+});
+
+test('a ramp is level from side to side, with a wall down to the bank under its low edge', () => {
+  const index = new RoadIndex([ramp]) as never, bank = (x: number, y: number) => slope(x) + Math.min(0, y) * 0.5, roads = climbing(index, [way()], bank, clear), h = roads.heights.get(0)!;
+  assert.ok(Math.abs(h(10, -2) - 1) < 0.05); assert.ok(Math.abs(h(10, 2) - 1) < 0.05);
+  const p = climbingWalls(index, roads, bank, () => 0.1).positions;
+  let low = 0; for (let i = 0; i < p.length; i += 3) { assert.ok(p[i + 1] < 0.01 || p[i] < 0.01 || p[i] > 29.9, 'only where the ground falls away'); if (p[i + 1] < -1.9) low++; }
+  assert.ok(low >= 60);
+});
+
+test('a car park keeps its level at its edge on the bank', () => {
+  const index = new RoadIndex([cellOf([{ c: 'driveway', h: 1, ring }, { c: 'square', h: 1, ring: [[30, -9], [60, -9], [60, 9], [30, 9]] }])]) as never;
+  const h = climbing(index, [{ points: [[-5, 0], [55, 0]] as Vec2[], tags: {} }], (x, y) => Math.min(3, slope(x)) - Math.max(0, y - 7) * 0.4, clear).heights.get(1)!;
+  assert.equal(h(45, 0), 3); assert.ok(h(45, 9) > 2.8);
 });

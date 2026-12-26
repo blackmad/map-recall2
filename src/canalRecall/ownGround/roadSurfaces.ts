@@ -788,8 +788,8 @@ export interface RoadBuildInput {
   deckWeight: (x: number, y: number) => number;
   /** deckWeight without the stretches to declared ends (GroundSurface.measuredDeckWeight): what decides whether a raised piece is drawn. Absent: deckWeight. */
   measuredDeckWeight?: (x: number, y: number) => number;
-  /** The cell's own raised polygons that lie on the climbing ground with no bridge there (climbingRoads.ts): drawn on the land. */
-  climbs?: ReadonlySet<number>;
+  /** The cell's own raised polygons that lie on the climbing ground with no bridge there (climbingRoads.ts), each with its level. */
+  climbs?: ReadonlyMap<number, HeightFn>;
   /** On a measured deck standing over a street, and on no other measured deck (CarryInput.standing). */
   standingDeck?: (x: number, y: number) => boolean;
   /** The footprints of the decks standing over streets: beside them no raised paving is drawn over a road on the ground. */
@@ -1088,7 +1088,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       // Not where a street runs below: there it does stand clear.
       tris = tris0.filter((_, i) => { const t = i - i % 3, [a, b, c] = [tris0[t] * 2, tris0[t + 1] * 2, tris0[t + 2] * 2]; return !groundAt((flat[a] + flat[b] + flat[c]) / 3, (flat[a + 1] + flat[b + 1] + flat[c + 1]) / 3); });
       if (!tris.length) { stats.skippedHigh++; skipped.add(k); continue; }
-      height = landHeight;
+      height = input.climbs.get(k)!;
     } else if (rec.h >= 1 && carry) {
       // bridgeCarry: drawn whole when low over the ground (the ground is cut under it), else as before; carried at a bridge.
       const { d, before } = decide(k);
