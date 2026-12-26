@@ -13508,14 +13508,14 @@
   }
  },
  "prinsengracht-186-192": {
-  "sourceHash": "eb6f05fcbe00d1cf",
+  "sourceHash": "ea3675d88ea854fa",
   "buildVersion": 2,
-  "bytes": 42236,
-  "triangles": 1671,
+  "bytes": 42260,
+  "triangles": 1672,
   "lod2": {
-   "sourceHash": "eb6f05fcbe00d1cf",
+   "sourceHash": "ea3675d88ea854fa",
    "buildVersion": 6,
-   "bytes": 11752,
+   "bytes": 11700,
    "triangles": 319,
    "cap": 320
   }
@@ -21641,10 +21641,10 @@
  },
  "danzigerkade-25": {
   "lod2": {
-   "sourceHash": "9a35bd690661c2f3",
+   "sourceHash": "dd3828b924dc2006",
    "buildVersion": 6,
-   "bytes": 5816,
-   "triangles": 131
+   "bytes": 5824,
+   "triangles": 132
   }
  },
  "minervahavenweg-17-19": {
@@ -21656,15 +21656,15 @@
   }
  },
  "danzigerbocht-53-59": {
-  "sourceHash": "3f42e620a25124a7",
+  "sourceHash": "bb9d628d9a3a8f87",
   "buildVersion": 2,
-  "bytes": 26576,
-  "triangles": 1088,
+  "bytes": 35124,
+  "triangles": 1363,
   "lod2": {
-   "sourceHash": "3f42e620a25124a7",
+   "sourceHash": "bb9d628d9a3a8f87",
    "buildVersion": 6,
-   "bytes": 8876,
-   "triangles": 254
+   "bytes": 10940,
+   "triangles": 340
   }
  },
  "rigakade-29-37": {
@@ -21746,6 +21746,87 @@
    "bytes": 8900,
    "triangles": 277,
    "cap": 400
+  }
+ },
+ "bos-en-lommerplein-2": {
+  "sourceHash": "1d691b0a46b5aeb2",
+  "buildVersion": 3,
+  "bytes": 126696,
+  "triangles": 7392,
+  "far": true,
+  "lod2": {
+   "sourceHash": "1d691b0a46b5aeb2",
+   "buildVersion": 6,
+   "bytes": 14460,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "bos-en-lommerplein-146": {
+  "sourceHash": "6f43af6e64bd816a",
+  "buildVersion": 2,
+  "bytes": 108212,
+  "triangles": 5198,
+  "lod2": {
+   "sourceHash": "6f43af6e64bd816a",
+   "buildVersion": 6,
+   "bytes": 15864,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "bos-en-lommerplein-250": {
+  "sourceHash": "27d27846b50b02be",
+  "buildVersion": 3,
+  "bytes": 169096,
+  "triangles": 9776,
+  "far": true,
+  "lod2": {
+   "sourceHash": "27d27846b50b02be",
+   "buildVersion": 6,
+   "bytes": 15028,
+   "triangles": 490,
+   "cap": 500
+  }
+ },
+ "meeuwenlaan-128": {
+  "sourceHash": "eff23c88c88f4b5e",
+  "buildVersion": 2,
+  "bytes": 68880,
+  "triangles": 2988,
+  "lod2": {
+   "sourceHash": "eff23c88c88f4b5e",
+   "buildVersion": 6,
+   "bytes": 15800,
+   "triangles": 498,
+   "cap": 500
+  }
+ },
+ "wibautstraat-80": {
+  "sourceHash": "fc2ed9e9313918c0",
+  "buildVersion": 3,
+  "bytes": 185048,
+  "triangles": 10563,
+  "far": true,
+  "lod2": {
+   "sourceHash": "fc2ed9e9313918c0",
+   "buildVersion": 6,
+   "bytes": 14020,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "elandsgracht-13": {
+  "sourceHash": "07f63db3cee2a4bb",
+  "buildVersion": 2,
+  "bytes": 71332,
+  "triangles": 3266,
+  "lod2": {
+   "sourceHash": "07f63db3cee2a4bb",
+   "buildVersion": 6,
+   "bytes": 16228,
+   "triangles": 498,
+   "cap": 500
   }
  },
  "raamgracht-4-6": {

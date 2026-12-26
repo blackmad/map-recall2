@@ -2766,6 +2766,51 @@
       "version": "23a5b2b04ac84d2b",
       "dateSource": "asset-update"
     },
+    "bos-en-lommerplein-146": {
+      "updatedAt": "2026-12-26T00:05:19.454Z",
+      "version": "6f43af6e64bd816a",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "ebf6157c2c338e3b",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "c81a36b1aef60339",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2": {
+      "updatedAt": "2026-12-26T07:27:26.785Z",
+      "version": "1d691b0a46b5aeb2",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod1": {
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "469c8a5d50cae877",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod2": {
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "dd2d7acc088197d3",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250": {
+      "updatedAt": "2026-12-26T00:02:40.942Z",
+      "version": "27d27846b50b02be",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "73ada991d7b65eb3",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "bcfc55c5762c9bb3",
+      "dateSource": "asset-update"
+    },
     "bos-en-lommerplein-kantoor": {
       "updatedAt": "2026-12-06T17:54:28.848Z",
       "version": "c088464ab003c4a4",
@@ -4177,18 +4222,18 @@
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59": {
-      "updatedAt": "2026-12-26T01:30:26.043Z",
-      "version": "3f42e620a25124a7",
+      "updatedAt": "2026-12-26T11:51:22.656Z",
+      "version": "bb9d628d9a3a8f87",
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59.lod1": {
-      "updatedAt": "2026-12-26T01:30:33.447Z",
-      "version": "00c4151fc4e01c64",
+      "updatedAt": "2026-12-26T11:38:56.161Z",
+      "version": "b97a9226e4d3c650",
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59.lod2": {
-      "updatedAt": "2026-12-26T01:30:35.867Z",
-      "version": "ee44ab2a6b64d876",
+      "updatedAt": "2026-12-26T11:38:18.419Z",
+      "version": "54497ff58490cf56",
       "dateSource": "asset-update"
     },
     "danzigerkade-1": {
@@ -4352,13 +4397,13 @@
       "dateSource": "asset-update"
     },
     "danzigerkade-25": {
-      "updatedAt": "2026-12-26T01:02:05.911Z",
-      "version": "9a35bd690661c2f3",
+      "updatedAt": "2026-12-26T11:37:59.004Z",
+      "version": "dd3828b924dc2006",
       "dateSource": "asset-update"
     },
     "danzigerkade-25.lod2": {
-      "updatedAt": "2026-12-26T01:03:53.391Z",
-      "version": "7f3b660646ec887e",
+      "updatedAt": "2026-12-26T11:38:18.087Z",
+      "version": "40e5e3a5a916bf88",
       "dateSource": "asset-update"
     },
     "danzigerkade-3": {
@@ -5409,6 +5454,21 @@
     "el-tawheed.lod2": {
       "updatedAt": "2026-11-07T14:08:58.147Z",
       "version": "39f6c03005d1e1be",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13": {
+      "updatedAt": "2026-12-26T12:25:49.026Z",
+      "version": "07f63db3cee2a4bb",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod1": {
+      "updatedAt": "2026-12-26T12:06:29.626Z",
+      "version": "bcf1dcdcdf5bab5a",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod2": {
+      "updatedAt": "2026-12-26T12:06:30.766Z",
+      "version": "3680da9165febf13",
       "dateSource": "asset-update"
     },
     "eldering-dacostaplein-noordoost": {
@@ -12566,6 +12626,21 @@
       "version": "f7eec9d3154c3668",
       "dateSource": "asset-update"
     },
+    "meeuwenlaan-128": {
+      "updatedAt": "2026-12-26T08:13:35.365Z",
+      "version": "eff23c88c88f4b5e",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod1": {
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "0fcff3640fe458f0",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod2": {
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "e692adbedfacfa4b",
+      "dateSource": "asset-update"
+    },
     "melkweg": {
       "updatedAt": "2026-12-22T22:09:19.609Z",
       "version": "51f20a24fd54e9eb",
@@ -17882,18 +17957,18 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192": {
-      "updatedAt": "2026-12-22T18:21:29.979Z",
-      "version": "eb6f05fcbe00d1cf",
+      "updatedAt": "2026-12-26T11:37:58.495Z",
+      "version": "ea3675d88ea854fa",
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.423Z",
-      "version": "efec031e592d5344",
+      "updatedAt": "2026-12-26T11:38:17.492Z",
+      "version": "8cb92d5c1a74d732",
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.099Z",
-      "version": "5dfa635255829c45",
+      "updatedAt": "2026-12-26T11:38:17.936Z",
+      "version": "92855d06a9be0b5f",
       "dateSource": "asset-update"
     },
     "prinsengracht-230-246": {
@@ -23564,6 +23639,21 @@
     "wg-pesthuislaan-2-88.lod2": {
       "updatedAt": "2026-12-23T06:54:54.114Z",
       "version": "d6cb4943dc35ac1d",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80": {
+      "updatedAt": "2026-12-26T09:32:24.968Z",
+      "version": "fc2ed9e9313918c0",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod1": {
+      "updatedAt": "2026-12-26T09:32:54.620Z",
+      "version": "baf69dbc7924e083",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod2": {
+      "updatedAt": "2026-12-26T09:32:55.592Z",
+      "version": "7c8d71d040ec17c4",
       "dateSource": "asset-update"
     },
     "wiborgeiland-76": {
