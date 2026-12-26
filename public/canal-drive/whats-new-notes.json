@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Climbing plants cover their wall again",
+      "text": "Ivy, wisteria and other plants on house walls are one mass of small leaves. Since yesterday they showed as level rows of little bushes with bare wall in between, on about 42,000 stretches of wall across the city.",
+      "where": [
+        4.9042,
+        52.37288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-climbers-before.jpg",
+          "alt": "A corner house with level rows of separate small bushes on its wall",
+          "caption": "Oude Waal — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.33,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-climbers-after.jpg",
+          "alt": "The same corner house with one closed mass of dark green leaves around its yellow windows",
+          "caption": "Oude Waal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The car showroom on the Meeuwenlaan",
       "text": "Van Vloten at Meeuwenlaan 128 looks like itself: a low glass showroom that bends round the corner under a white and black roof edge, a tiled box behind it, and the high workshop hall with its grey metal top and its two flags. It was drawn as a plain office block.",
       "where": [
