@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The phone's view behind the bike rides at first-floor height (2026-12-26)
+
+- **Why:** David: "play with the iPhone camera to show off more of the architecture". Seven cameras were compared at iPhone size on a canal, a shopping street and two squares; David picked this one from the best three on a card.
+- **The view:** upright, on the bike: 5.5 m up, 10 m behind, an 80 degree lens, 5 degrees down (was 3.4, 7, 65 and 8). The boat, the ferry and a phone on its side are unchanged. `?follow=<height>,<back>,<lens>,<down>[,<turn>]` tries another one.
+- **Why not higher:** 9 m shows still more of the fronts, but it rides in the tree crowns: blocked at 4 of 8 street spots, against 1 at 5.5 m and none at 3.4 m.
+- **Walls:** on 110 spots in the Jordaan the bike is in view at all of them, at full distance at 81; the nearest was 4.7 m, in the narrow cross streets.
+- **Cost** at phone size, against the high view, at settled spots: 34-42 % fewer triangles, 38-47 % fewer draws, 10-23 % less graphics memory, also after 300 m of riding. Counts, not times: a real iPhone decides the default.
+
 ## A low view behind the bike on phones (2026-12-26)
 
 - **Why:** David rode on an iPhone and found the overhead view a poor way to show the game ("either FPS or 3rd person"). A phone opened in the same `chase` view as a computer, but that view measures its

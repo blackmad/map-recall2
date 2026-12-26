@@ -17,7 +17,7 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
 
-Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once a real iPhone has ridden `?cam=chase`, `close` and `fps` and the low view takes no more memory and holds its frame rate. Riders who chose a view keep it. Also
+Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once `/phone-test` on a real iPhone has ridden `chase`, `close`, `fps` and `chase` again (after PRs 941 and 944 are live), and the low view has no more slow frames, no longer stalls and no lower final sharpness than `chase`. David picked the view itself (first-floor height) on 26 Dec. Riders who chose a view keep it. Also
 left: look at the IJ ferry in it (its distance is worked out, not seen), and the `applyAerialPower` line under the Bright light below, which holds for this view too.
 
 ## Golden hour and night: what is left (P3, 2026-12-26) — HISTORY "Golden hour and night"
