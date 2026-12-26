@@ -9276,6 +9276,11 @@
       "version": "984ecf907d3f0feb",
       "dateSource": "asset-update"
     },
+    "kattenburgerstraat-kubus": {
+      "updatedAt": "2026-12-26T09:35:00.324Z",
+      "version": "602efc8f40e613eb",
+      "dateSource": "asset-update"
+    },
     "kattenkabinet": {
       "updatedAt": "2026-12-23T06:58:06.492Z",
       "version": "0ed0657e3bbcdb39",
@@ -15487,13 +15492,13 @@
       "dateSource": "asset-update"
     },
     "ove-148-176.lod1": {
-      "updatedAt": "2026-12-25T21:17:39.154Z",
-      "version": "45a83d65757b67b1",
+      "updatedAt": "2026-12-26T07:19:34.119Z",
+      "version": "2cb0fcdff477c315",
       "dateSource": "asset-update"
     },
     "ove-148-176.lod2": {
-      "updatedAt": "2026-12-25T21:17:41.862Z",
-      "version": "ea981f8751917c86",
+      "updatedAt": "2026-12-26T07:19:34.119Z",
+      "version": "44109ad4e8b8a799",
       "dateSource": "asset-update"
     },
     "ove-182-198": {
@@ -16027,13 +16032,13 @@
       "dateSource": "asset-update"
     },
     "ove-5-35.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.498Z",
-      "version": "2ed07cd66d412152",
+      "updatedAt": "2026-12-26T07:19:34.239Z",
+      "version": "e42aae3d211c7b1b",
       "dateSource": "asset-update"
     },
     "ove-5-35.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.498Z",
-      "version": "d5963f55021f9b60",
+      "updatedAt": "2026-12-26T07:19:34.239Z",
+      "version": "9ac41da7ba45fd91",
       "dateSource": "asset-update"
     },
     "ove-50-80": {
@@ -16374,6 +16379,11 @@
     "pathe-de-munt.lod1": {
       "updatedAt": "2026-12-25T21:35:39.726Z",
       "version": "1e90a1a46143f4be",
+      "dateSource": "asset-update"
+    },
+    "pathe-de-munt.lod2": {
+      "updatedAt": "2026-12-25T21:35:39.726Z",
+      "version": "1502cc12a94d501e",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -17324,6 +17334,11 @@
     "raadhuisstraat-galerij.lod2": {
       "updatedAt": "2026-12-23T01:32:25.532Z",
       "version": "b9ef4cf87808839a",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-6": {
+      "updatedAt": "2026-12-26T09:32:38.364Z",
+      "version": "3e1e5f22cf47bdf2",
       "dateSource": "asset-update"
     },
     "radion": {
@@ -18424,6 +18439,16 @@
     "sarphatistraat-141.lod2": {
       "updatedAt": "2026-12-25T11:31:59.099Z",
       "version": "b3389a25dbc9b095",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-370": {
+      "updatedAt": "2026-12-26T09:28:45.520Z",
+      "version": "96002f38e79b6a4d",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-410": {
+      "updatedAt": "2026-12-26T09:28:17.516Z",
+      "version": "e45949c790d2f663",
       "dateSource": "asset-update"
     },
     "sarphatistraat-47": {
@@ -19989,6 +20014,11 @@
     "stadhouderskade-105-114.lod2": {
       "updatedAt": "2026-12-25T17:57:57.672Z",
       "version": "759af7c1c41152b3",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-7": {
+      "updatedAt": "2026-12-26T09:37:40.092Z",
+      "version": "a6dbbea7dc4829af",
       "dateSource": "asset-update"
     },
     "stadhuis": {
@@ -22291,6 +22321,11 @@
       "version": "82f55341843a8f75",
       "dateSource": "asset-update"
     },
+    "weteringschans-24": {
+      "updatedAt": "2026-12-26T09:32:55.864Z",
+      "version": "41ba8fcd1de32194",
+      "dateSource": "asset-update"
+    },
     "weteringschans-boogbalkons-noord": {
       "updatedAt": "2026-12-23T01:41:29.955Z",
       "version": "5af3650c17c54184",
@@ -23564,11 +23599,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
-      "dateSource": "asset-update"
-    },
-    "pathe-de-munt.lod2": {
-      "updatedAt": "2026-12-25T21:35:39.726Z",
-      "version": "1502cc12a94d501e",
       "dateSource": "asset-update"
     }
   }
