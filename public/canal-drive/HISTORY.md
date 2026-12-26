@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Three fronts David flagged on What's New pictures (2026-12-26)
+
+- **Shop names behind the window bars (Mister B, Prinsengracht 190-192):** live names were hung on the glass of a hand-made model, behind its glazing bars. `extract-glb-apertures.ts` now measures how far the bars
+  stand out (`barOutM`, 960 of 1,274 openings), and a name on a barred window becomes a board just in front of them. The shop's glass now starts at the pavement and the garage doors beside it are navy, as on the photos.
+- **Danzigerbocht 53-59:** the ends of the long hall had no windows. The south-east end follows a 2019 photo (brown boards, tall lights, yellow door, "55"); no photo shows the other end, so it is built alike.
+  The blue hall's north wall got the small windows and the glass strip a 2025 photo shows.
+- **Buon Gusto (Danzigerkade 25):** the Italian flag is real. Its tones now follow the 2025 photo, and the round sign is on the wall.
+
 ## 2026-12-26: No land past the quay walls
 
 - A pale splinter of ground stuck out over the canal where a quay wall turns (Atlas Maiorbrug, 52.37454, 4.87933). The land is cut at the water with a distance field on a one metre raster, and read

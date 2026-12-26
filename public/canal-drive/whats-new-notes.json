@@ -3,6 +3,58 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Shop names in front of the window bars",
+      "text": "In some shops the name hung inside the window, cut up by the bars. It now hangs just in front of them, across the city. Mister B's window also reaches down to the pavement, and the garage doors beside it are navy, as they are in real life.",
+      "where": [
+        4.88285,
+        52.37362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-mister-b-before.jpg",
+          "alt": "A shop name behind white window bars, the window ending above the pavement",
+          "caption": "Mister B, Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-mister-b-after.jpg",
+          "alt": "The whole name in front of the bars, the window down to the pavement",
+          "caption": "Mister B, Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Windows and a yellow door on the Danzigerbocht",
+      "text": "The ends of the long hall at number 55 were bare walls. They now have brown boards, tall windows and a yellow door. Around the corner, the Buon Gusto deli has its round sign and softer flag colours.",
+      "where": [
+        4.876427,
+        52.3958
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-before.jpg",
+          "alt": "A hall whose end wall is plain brick around a drive",
+          "caption": "Danzigerbocht 55 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-after.jpg",
+          "alt": "The same end with brown boards, tall windows, a yellow door and a big 55",
+          "caption": "Danzigerbocht 55 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-before.jpg",
+          "alt": "A deli with a beige band in its Italian flag",
+          "caption": "Buon Gusto, Danzigerkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-after.jpg",
+          "alt": "The deli with a white band and its round sign",
+          "caption": "Buon Gusto, Danzigerkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Albert Heijn on the Elandsgracht",
       "text": "The supermarket on the Elandsgracht hides behind five different old houses, and now you can see them: three white gables, a dark brick house over the entrance, a neck gable with stone scrolls on the Prinsengracht, and garage doors in the lane behind.",
       "where": [
