@@ -350,6 +350,7 @@ import {buildFonsVitaeLyceum} from './fons-vitae-lyceum-builder';
 import {buildRansdorpChurch} from './ransdorp-church-builder';
 import {buildLaurenskerkWeesp} from './laurenskerk-weesp-builder';
 import {buildKloveniersburgwal105115} from './kloveniersburgwal-105-115-builder';
+import {buildCafeHoppe} from './cafe-hoppe-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2772,6 +2773,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='ransdorp-church')buildRansdorpChurch(w,d,helpers);
     else if(id==='laurenskerk-weesp')buildLaurenskerkWeesp(w,d,helpers);
     else if(id==='kloveniersburgwal-105-115')buildKloveniersburgwal105115(w,d,helpers);
+    else if(id==='cafe-hoppe')buildCafeHoppe(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

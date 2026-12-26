@@ -401403,7 +401403,7 @@
         4.85678817,
         52.37864651
       ],
-      "northOffsetDegrees": -0.41,
+      "northOffsetDegrees": 0,
       "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2022-12 to 2025-09 (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
@@ -401415,9 +401415,9 @@
     },
     "bagYear": 1911,
     "materialOverrides": {
-      "brick": "#94705f",
-      "greyBrick": "#806259",
-      "sandstone": "#a9734a",
+      "brick": "#89746a",
+      "greyBrick": "#7b655e",
+      "sandstone": "#9f8168",
       "red": "#85543f",
       "slate": "#5a5c5d",
       "ochre": "#dfdccf",
@@ -401432,7 +401432,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Admiraal de Ruijterweg 263-271 (1911)",
@@ -413892,7 +413892,7 @@
         4.88038882,
         52.38775207
       ],
-      "northOffsetDegrees": -0.41,
+      "northOffsetDegrees": 0,
       "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
@@ -413905,7 +413905,7 @@
     "bagYear": 1902,
     "materialOverrides": {
       "brick": "#7f6858",
-      "greyBrick": "#8f5a48",
+      "greyBrick": "#7d5c52",
       "sandstone": "#6a453d",
       "red": "#a05a42",
       "slate": "#5b5b5a",
@@ -424528,7 +424528,7 @@
         4.86763822,
         52.36098047
       ],
-      "northOffsetDegrees": -0.41,
+      "northOffsetDegrees": 0,
       "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
@@ -424557,7 +424557,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 306-318 (1900)",
@@ -424897,7 +424897,7 @@
         4.86706928,
         52.3608792
       ],
-      "northOffsetDegrees": -0.41,
+      "northOffsetDegrees": 0,
       "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
@@ -424926,7 +424926,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 320-332 (1900)",
@@ -425197,7 +425197,7 @@
         4.86651381,
         52.3607591
       ],
-      "northOffsetDegrees": -0.41,
+      "northOffsetDegrees": 0,
       "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
@@ -425226,7 +425226,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 334-344 (1900)",
@@ -425541,7 +425541,7 @@
         4.866067,
         52.36065357
       ],
-      "northOffsetDegrees": -0.41,
+      "northOffsetDegrees": 0,
       "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
@@ -425570,7 +425570,7 @@
       "pink": "#938974",
       "gold": "#b39c70",
       "glass": "#3b4448",
-      "blue": "#454c4c"
+      "blue": "#e4e1d6"
     },
     "attribution": {
       "title": "Overtoom 346-356 (1899)",
@@ -463649,5 +463649,107 @@
         ]
       ]
     }
+  },
+ {
+  "id": "cafe-hoppe",
+  "name": "Café Hoppe",
+  "modelUrl": "./models/cafe-hoppe.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012177199"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88860875,
+    52.36878804
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 13.2,
+   "widthMetres": 13.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.88860875,
+    52.36878804
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012177199 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14,
+  "galleryView": {
+   "yawDeg": 0,
+   "pitchDeg": 10
+  },
+  "bagYear": 1748,
+  "materialOverrides": {
+   "greyBrick": "#2f3033",
+   "concrete": "#a5a199",
+   "pink": "#a8a497",
+   "white": "#b4b3ab",
+   "glass": "#3d4650",
+   "ochre": "#5b4231",
+   "red": "#b3261e",
+   "bronze": "#7c1f27",
+   "green": "#2f9a5c",
+   "copper": "#7d4a37",
+   "dark": "#26282a"
+  },
+  "attribution": {
+   "title": "Café Hoppe",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8886576,
+      52.3687822
+     ],
+     [
+      4.888648,
+      52.3687928
+     ],
+     [
+      4.8886481,
+      52.3687932
+     ],
+     [
+      4.8886185,
+      52.3688255
+     ],
+     [
+      4.8886163,
+      52.3688279
+     ],
+     [
+      4.8886158,
+      52.3688278
+     ],
+     [
+      4.8884816,
+      52.3688109
+     ],
+     [
+      4.8885306,
+      52.3687393
+     ],
+     [
+      4.8885581,
+      52.3687091
+     ],
+     [
+      4.888686,
+      52.3687506
+     ],
+     [
+      4.8886576,
+      52.3687822
+     ]
+    ]
+   ]
   }
+ }
 ]
