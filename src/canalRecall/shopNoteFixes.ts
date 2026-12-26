@@ -3,6 +3,7 @@
 // with the evidence that settled it. Foursquare OS Places (data/retail-ground/fsq-places-amsterdam-20261117.json) named
 // most of them. shopNoteFixes.test.ts checks that the published extract says what each fix says.
 
+import { FIVE_STREETS_FIXES } from './shopNoteFixesFiveStreets.js';
 import { SOUVENIR_FIXES } from './shopNoteFixesSouvenir.js';
 
 export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
@@ -542,5 +543,6 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'rusland-20261225', place: 'Rusland 16 (Coffeeshop Rusland)', pand: P('012177863'), why: 'its own address; the front was lettered with a company name (HIT B V)',
     row: { template: 'coffeeshop', word: 'RUSLAND' } },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
+  ...FIVE_STREETS_FIXES,
   ...SOUVENIR_FIXES,
 ];

@@ -8,6 +8,7 @@
   a long middle side.
 - **Left alone:** nos. 1 and 4-6 already have models. Still generated, for want of a photo: 8-10 and the small shop beside 160.
 - **Missing walls found by `check:missing-fronts` (it prints holes but exits 0 with `--id`, so read its lines):** ten rows on the Van Baerlestraat, Ceintuurbaan and Willemsparkweg hid low parts, side fronts and deep wings of the same registered buildings without drawing them. Built, with heights from the national laser scan: the showroom at Vossiusstraat, the practice at Moreelsestraat, side-street fronts of Ceintuurbaan 103-109 and 186-198, the transformer house beside Willemsparkweg 75, and yards behind five rows. The terrace of the café at Van Baerlestraat 51 is registered as a building but is open in the 2025 photos (`missing-fronts.gone.json`). Back walls seen from side streets got their windows and balconies.
+- **Shop names:** 60 open fronts on the five streets had no shop in the extract and would have drawn a nameless front with chance goods. 51 got their trade and, where a sign or listing gives one, their name (`shopNoteFixesFiveStreets.ts`); nine turned out to be homes or offices and now have ordinary windows.
 - **Not shops:** nos. 142 (a dental practice) and 205 (a small hotel) are plain house fronts and are in `notShops.ts` now.
 - **Awnings** start at 4.05 m on a live shop, or they cover the name board. **Long balconies** use `railing`: loose bars side by side looked like a black board from the bike.
 

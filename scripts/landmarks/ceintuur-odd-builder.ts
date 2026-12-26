@@ -128,7 +128,7 @@ const cei157: Build = (_w, _d, b) => {
     [[n, c], F(S157, 15.1, [], {paint: [[0.05, 1.5]], col: DARK, doors: doors(0.35, 1, DARK, 0.9)}, o)],
     [[c, m], F(S157, 15.1, [{t: 5.4, w: 1.0, low: 0.6}, {t: 9.1, w: 0.45, floors: [1, 2], low: 1.4}], {paint: [[0.05, 11.7]], col: DARK, shops: [S(0.6, 5.4, DARK), S(6.2, 11.2, DARK)]}, {...BARE, k: R, ...lidded(15.1, 1.1), heads: WHITE, up: 1.4, more: cornice(15.1, 1.1)})],
     [[m, z], F(fl([[3.2, 3.5]]), 3.9, [], {doors: doors(1.2, 1, DARK, 1.0)}, {k: R, gutter: 'coping', slope: flat(3.9), foot: 3.1, deep: 4})],
-    ...row(z, [16.27, -5.07], [[6.18, H(fl([[4.6, 6.8], [8.1, 10.0], [11.2, 13.2]]), 14.7, sg('R', PAINT), {...STRIPED, ...lidded(14.7, 1.0), bal: [1], top: tall(2.6), up: 1.4})]]),
+    ...row(z, [16.27, -5.07], [[6.18, H(fl([[4.6, 6.8], [8.1, 10.0], [11.2, 13.2]]), 14.7, office('R', PAINT), {...STRIPED, ...lidded(14.7, 1.0), bal: [1], top: tall(2.6), up: 1.4})]]),
     ...row([21.66, -7.79], [48.62, -21.38], [[5.95, calm(home('R'), {bal: [0, 1, 2]})], [6.06, calm(home('R'), {bal: [1, 2]})], [6.06, calm(home('R'), {})], [6.06, calm(home('R'), {bal: [1, 2]})], [6.01, calm(home('R'), {bal: [1, 2]})]]),
   ]));
   cornerBody(b, [s, n, c, m], 5, tiled(15.1, 1.4), R); footing(b, [s, n, c, m], 5);
@@ -187,7 +187,7 @@ const cei235: Build = (_w, _d, b) => {
     [[a, c], F(S235, 15.7, [], {paint: [[0.05, 1.25]], col: GREY}, o)],
     [[c, z], F(S235, 15.7, b3([0.95, 2.9, 5.0], 1.05, 9), {paint: [[0.05, 6.05]], col: GREY, shops: [S(0.4, 3.6, GREY)], doors: doors(4.3, 1, DARK, 0.95)}, {...o, r: [[tall(2.4), 2.9]]})],
     ...row(z, [15.54, 2.28], [[5.7, heavy(sg('L', DARK))], [5.64, heavy(home('R', [2.7, 4.5]), {top: arch(2.8, 1.5), more: all(cornice(15.7, 1.0), p => p.box(0.05, 3.5, 0, 2.5, 0, 0.06, 'copper'))})]]),
-    ...row([20.57, -0.33], [26.62, -3.48], [[6.76, terrace(arched(4.7))]]), ...row([32.67, -6.62], [44.77, -12.91], [[6.81, terrace(arched(4.7))], [6.82, terrace(sg('R', DARK))]]),
+    ...row([20.57, -0.33], [26.62, -3.48], [[6.76, terrace(arched(4.7))]]), ...row([32.67, -6.62], [44.77, -12.91], [[6.81, terrace(arched(4.7))], [6.82, terrace(office('R', GREY))]]),
   ]));
   cornerBody(b, [s, a, c, z], 5, tiled(15.7, 1.7), R); footing(b, [s, a, c, z], 5);
 };
