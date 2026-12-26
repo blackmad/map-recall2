@@ -187,7 +187,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'nieuwe-doelenstraat-12': 500, 'ndsm-warehouse-complex': 1200, 'rijksakademie': 900, 'amstel-hotel': 1000, 'conservatorium': 1000, 'hotel-jakarta': 700, 'fatih-moskee': 800, 'social-history': 700, 'bloemgracht-121-129': 700, 'hoofdbureau-elandsgracht': 900,
   // Plain blocks at the 1,500 cap (2026-12-23): 32 KB each for fronts that read the same from the air at 780; they pay for the set's average.
   'rapenburgerstraat-220': 780, 'rapenburgerstraat-4': 780, 'stadhouderskade-105-114': 780,
-  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'bos-en-lommerplein-2': 500, 'bos-en-lommerplein-146': 500, 'bos-en-lommerplein-250': 500, 'meeuwenlaan-128': 500, 'wibautstraat-80': 500, 'ferdinand-bolstraat-93': 500,
+  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'bos-en-lommerplein-2': 500, 'bos-en-lommerplein-146': 500, 'bos-en-lommerplein-250': 500, 'meeuwenlaan-128': 500, 'wibautstraat-80': 500, 'elandsgracht-13': 500, 'ferdinand-bolstraat-93': 500,
   'mercatorplein-10': 500,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Admiraal de Ruijterweg, the same kind of row

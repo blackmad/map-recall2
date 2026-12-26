@@ -24617,13 +24617,13 @@
       "dateSource": "asset-update"
     },
     "meeuwenlaan-128.lod1": {
-      "updatedAt": "2026-12-26T08:01:42.885Z",
-      "version": "f0a57ffea1a503bf",
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "0fcff3640fe458f0",
       "dateSource": "asset-update"
     },
     "meeuwenlaan-128.lod2": {
-      "updatedAt": "2026-12-26T08:01:43.941Z",
-      "version": "105ecd6d2d17cee1",
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "e692adbedfacfa4b",
       "dateSource": "asset-update"
     },
     "wibautstraat-80": {
@@ -25034,6 +25034,21 @@
     "sacramentskerk": {
       "updatedAt": "2026-12-26T11:30:45.466Z",
       "version": "2f22b7a3bcb50b4d",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13": {
+      "updatedAt": "2026-12-26T12:25:49.026Z",
+      "version": "07f63db3cee2a4bb",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod1": {
+      "updatedAt": "2026-12-26T12:06:29.626Z",
+      "version": "bcf1dcdcdf5bab5a",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod2": {
+      "updatedAt": "2026-12-26T12:06:30.766Z",
+      "version": "3680da9165febf13",
       "dateSource": "asset-update"
     }
   }

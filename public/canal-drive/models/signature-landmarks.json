@@ -568283,6 +568283,194 @@
         "triangles": 399,
         "cap": 400
       }
+    },
+    "elandsgracht-13": {
+      "id": "elandsgracht-13",
+      "name": "Elandsgracht 7-13",
+      "category": "ordinary",
+      "modelUrl": "./models/elandsgracht-13.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012173863"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.882077,
+          52.36974121
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 44.1,
+        "widthMetres": 44.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.882077,
+          52.36974121
+        ],
+        "northOffsetDegrees": -0.4,
+        "source": "Vertex average of the BAG 0363100012173863 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.65 m NAP (scripts/landmarks/elandsgracht-13-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/elandsgracht-13-inventory.json. North offset -0.40: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.4,
+      "bagYear": 1905,
+      "materialOverrides": {
+        "brick": "#69524a",
+        "greyBrick": "#54494a",
+        "white": "#dcdcd2",
+        "concrete": "#a5a39c",
+        "stone": "#d9d5c6",
+        "sandstone": "#a39a86",
+        "red": "#a4573c",
+        "bronze": "#5a2a27",
+        "slate": "#2d3133",
+        "green": "#27392f",
+        "copper": "#77766f",
+        "ochre": "#573b31",
+        "blue": "#2f8fc9",
+        "frame": "#d9d5c6",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Elandsgracht 7-13 (1905)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012173863",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): three plastered gables and a dark house of five floors over the shop on the Elandsgracht, a cornice house and a sandstone-trimmed neck gable on the Prinsengracht, a brick house with garage doors in the lane, and a flat hall between them; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.88235714,
+              52.36976153
+            ],
+            [
+              4.8823579,
+              52.36976178
+            ],
+            [
+              4.88236293,
+              52.36981664
+            ],
+            [
+              4.8823606,
+              52.36982015
+            ],
+            [
+              4.88236555,
+              52.36987898
+            ],
+            [
+              4.88209705,
+              52.36979048
+            ],
+            [
+              4.88207274,
+              52.36978247
+            ],
+            [
+              4.88204623,
+              52.36981258
+            ],
+            [
+              4.88196826,
+              52.36990118
+            ],
+            [
+              4.88182082,
+              52.36985302
+            ],
+            [
+              4.88179744,
+              52.36984538
+            ],
+            [
+              4.88171807,
+              52.36982045
+            ],
+            [
+              4.88184976,
+              52.36967083
+            ],
+            [
+              4.88186841,
+              52.36967698
+            ],
+            [
+              4.88202432,
+              52.369498
+            ],
+            [
+              4.88215077,
+              52.36953866
+            ],
+            [
+              4.88211618,
+              52.36957837
+            ],
+            [
+              4.88208294,
+              52.36961653
+            ],
+            [
+              4.88204597,
+              52.36965897
+            ],
+            [
+              4.88235714,
+              52.36976153
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -24.54144859313965,
+          -0.3700000047683716,
+          -18.011812210083008
+        ],
+        "max": [
+          20.721210479736328,
+          17.190000534057617,
+          27.411157608032227
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.882077,
+          52.36974121
+        ],
+        "altitudeMetres": -0.3700000047683716,
+        "modelRotationDegrees": 89.60000000000002,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 45.422969818115234,
+        "heightMetres": 17.56000053882599,
+        "depthMetres": 45.26265907287598,
+        "depthCoverage": 1.0080770394849883
+      },
+      "triangles": 14774,
+      "bytes": 180640,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "07f63db3cee2a4bb",
+        "buildVersion": 2,
+        "bytes": 71332,
+        "triangles": 3266
+      },
+      "lod2": {
+        "sourceHash": "07f63db3cee2a4bb",
+        "buildVersion": 6,
+        "bytes": 16228,
+        "triangles": 498,
+        "cap": 500
+      }
     }
   }
 }

@@ -22280,5 +22280,18 @@
    "triangles": 399,
    "cap": 400
   }
+ },
+ "elandsgracht-13": {
+  "sourceHash": "07f63db3cee2a4bb",
+  "buildVersion": 2,
+  "bytes": 71332,
+  "triangles": 3266,
+  "lod2": {
+   "sourceHash": "07f63db3cee2a4bb",
+   "buildVersion": 6,
+   "bytes": 16228,
+   "triangles": 498,
+   "cap": 500
+  }
  }
 }

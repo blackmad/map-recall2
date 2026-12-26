@@ -361,6 +361,15 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'etos', word: '@etos', s: [4.910436, 52.356031, 4.91034, 52.356009] },
       { template: 'gallgall', word: '@gallgall', s: [4.911001, 52.355481, 4.910966, 52.355541] },
     ] },
+  { note: 'big-stores-20261226e', place: 'Elandsgracht 7-13', pand: P('012173863'), why: 'Albert Heijn is lettered over the entrance on the panorama of 2024-12-16 and shows through every window on both streets (2025-06-16, 2025-07-03). The points are the measured windows',
+    row: { template: 'ah', word: '', at: [4.881884, 52.369875] },
+    layout: [
+      { template: 'ah', word: '', s: [4.881791, 52.369844, 4.881754, 52.369832] },
+      { template: 'ah', word: '', s: [4.882362, 52.369827, 4.882365, 52.369863] },
+      { template: 'ah', word: '', s: [4.881959, 52.369899, 4.881926, 52.369889] },
+      { template: 'ah', word: '', s: [4.881902, 52.369881, 4.881866, 52.369869] },
+      { template: 'ah', word: '', s: [4.881833, 52.369858, 4.881803, 52.369849] },
+    ] },
   { note: 'big-stores-20261225-2', place: 'Bos en Lommerplein 2', pand: P('012097332'), why: "the shopping centre's own list (bosenlommerplein.com/winkels) and the panoramas of 2025-09-25: KFC, Albert Heijn and TrainMore on the streets, Petit Kaddour, Droppie, HEMA and Holland & Barrett on the square, Coffee Company in the tower",
     row: { template: 'fastFood', word: '@kfc', at: [4.846987, 52.378402] },
     layout: [
