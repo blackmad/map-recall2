@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Less work in every frame of a ride (2026-12-26)
+
+- **Why:** David, on the iPhone: "game still hitches a bit". A recorded ride at phone size showed no single culprit: many small jobs, and the clearing up of short-lived data.
+- **Steering:** street following copied every span of the 5x5 ring (hundreds) several times a frame. It gets the ones within reach and the nearest (`contactsWithin`); the test compares its commands with those from the whole ring at 5,000 points.
+- **Camera guard:** the sightline was walked metre by metre from the eye, up to 600 m. Each building is now asked only about the metres over its box where the line is below its top (`sightlineBlocker`; the test compares it with the plain walk).
+- **Setup screen:** each metre to go redrew the whole overlay, hidden setup and settings included, and measured the page again. The cards over the ride have their own component (`RidingScreen`, `store.getPage`); the page is measured again only when words change.
+- **Address switches** read inside a frame parse the address once (`urlParams.ts`). Use it for any `?switch` that is not read once at start.
+- **Measured** in a phone-sized Chromium, riding: MEASURED
+
 ## Phones let go of paving pictures and street lists, and the city comes back after a lost graphics context (2026-12-26)
 
 - **Fault fixed:** when a phone took the graphics away and gave them back (another app, little memory), the city stayed empty. The far shells' arrays go after upload, but they were only told of the loss through the baked coarse gate, and phones have none: the first frame after the restore threw and nothing drew again. `threeBuildingsBrowser.ts` `onRebuilt` tells them on every device. `context-restore.spec.ts` now fails on such a throw.
