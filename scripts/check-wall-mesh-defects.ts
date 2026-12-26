@@ -165,8 +165,9 @@ for (const id of ['0363100012164997', '0363100012169178', '0363100012167922', '0
   const rows = await session.rows(session.tileOf(id)), styled = rows.map(r => r.styled as Feature);
   const f = styled.find(g => String(g.properties.id).endsWith(id))!;
   const context = new BuildingContextIndex(styled, boxOf).neighbors([f], g => g.properties.id === f.properties.id) as Feature[];
-  const ch = buildFeatureChunk([f] as never, 'photo', 'walls', shellStreets(REPO_ROOT, [f] as never), shellProfiles(REPO_ROOT), context as never) as unknown as Chunk;
-  const seams = openSeams(ch, [f, ...context].flatMap(g => seamFootprints(g, [f, ...context])), g => g.id === String(f.properties.id));
+  const streets = shellStreets(REPO_ROOT, [f] as never);
+  const ch = buildFeatureChunk([f] as never, 'photo', 'walls', streets, shellProfiles(REPO_ROOT), context as never) as unknown as Chunk;
+  const seams = openSeams(ch, [f, ...context].flatMap(g => seamFootprints(g, [f, ...context], streets)), g => g.id === String(f.properties.id));
   assert.deepEqual(seams.map(s => `edge ${s.edge} ${(s.lenM * 100).toFixed(1)} cm`), [], `${id}: no open seam (12d40e24, 65294b6d)`);
 }
 // The two tiles round the notes, each one walls chunk: open seams counted, at most the measured remainder (2026-12-12,
