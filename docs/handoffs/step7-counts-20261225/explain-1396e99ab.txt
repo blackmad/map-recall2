@@ -1,0 +1,113 @@
+=== 3_-10 52.288653,4.947013 -0.5,1.5 0.5,0.5
+3_-10 52.288653,4.947013 | no end lines
+  -0.5,1.5   asphalt@1.06  land@0.89
+  0.5,0.5    asphalt@1.03  garden@0.91
+3_-10 52.288653,4.947013 | as it is
+  -0.5,1.5   land@0.90
+  0.5,0.5    garden@1.05
+3_-10 52.288653,4.947013 | land grid beside the ends as before
+  -0.5,1.5   asphalt@1.06  land@0.90
+  0.5,0.5    asphalt@1.05  garden@0.91
+3_-10 52.288653,4.947013 | no landed stretch (cut, tops, measured rule)
+  -0.5,1.5   land@0.90
+  0.5,0.5    garden@1.05
+3_-10 52.288653,4.947013 | no road carried to the line
+  -0.5,1.5   land@0.90
+  0.5,0.5    garden@1.05
+3_-10 52.288653,4.947013 | no lean to a side line
+  -0.5,1.5   land@0.90
+  0.5,0.5    garden@1.05
+=== 4_0 52.370051,4.962267 -0.5,0.5 0.5,0.5
+4_0 52.370051,4.962267 | no end lines
+  -0.5,0.5   cycle@0.12  land@0.10
+  0.5,0.5    cycle@0.24  land@0.20
+4_0 52.370051,4.962267 | as it is
+  -0.5,0.5   land@0.10  deckBody@0.10
+  0.5,0.5    land@0.20  deckBody@0.10
+4_0 52.370051,4.962267 | land grid beside the ends as before
+  -0.5,0.5   cycle@0.23  land@0.10  deckBody@0.10
+  0.5,0.5    cycle@0.37  land@0.20  deckBody@0.10
+4_0 52.370051,4.962267 | no landed stretch (cut, tops, measured rule)
+  -0.5,0.5   deckTop@0.37  land@0.10  deckBody@0.10
+  0.5,0.5    deckTop@0.38  land@0.20  deckBody@0.10
+4_0 52.370051,4.962267 | no road carried to the line
+  -0.5,0.5   land@0.10  deckBody@0.10
+  0.5,0.5    land@0.20  deckBody@0.10
+4_0 52.370051,4.962267 | no lean to a side line
+  -0.5,0.5   land@0.10  deckBody@0.10
+  0.5,0.5    land@0.20  deckBody@0.10
+=== 2_-9 52.296031,4.941169 0.5,0.5 1.5,0.5
+2_-9 52.296031,4.941169 | no end lines
+  0.5,0.5    asphalt@1.70  land@1.64
+  1.5,0.5    asphalt@1.70  land@1.64
+2_-9 52.296031,4.941169 | as it is
+  0.5,0.5    land@1.70
+  1.5,0.5    land@1.66
+2_-9 52.296031,4.941169 | land grid beside the ends as before
+  0.5,0.5    asphalt@1.71  land@1.65
+  1.5,0.5    asphalt@1.70  land@1.60
+2_-9 52.296031,4.941169 | no landed stretch (cut, tops, measured rule)
+  0.5,0.5    land@1.70
+  1.5,0.5    land@1.66
+2_-9 52.296031,4.941169 | no road carried to the line
+  0.5,0.5    land@1.70
+  1.5,0.5    land@1.66
+2_-9 52.296031,4.941169 | no lean to a side line
+  0.5,0.5    land@1.70
+  1.5,0.5    land@1.66
+=== 1_3 52.405859,4.922171 1.5,1.5 1.5,0.5
+1_3 52.405859,4.922171 | no end lines
+  1.5,1.5    asphalt@1.89  land@-0.24
+  1.5,0.5    asphalt@1.89  land@0.23
+1_3 52.405859,4.922171 | as it is
+  1.5,1.5    land@-0.24
+  1.5,0.5    land@0.23
+1_3 52.405859,4.922171 | land grid beside the ends as before
+  1.5,1.5    land@-0.24
+  1.5,0.5    land@0.23
+1_3 52.405859,4.922171 | no landed stretch (cut, tops, measured rule)
+  1.5,1.5    land@-0.24
+  1.5,0.5    land@0.23
+1_3 52.405859,4.922171 | no road carried to the line
+  1.5,1.5    asphalt@-0.06  land@-0.24
+  1.5,0.5    asphalt@0.40  land@0.23
+1_3 52.405859,4.922171 | no lean to a side line
+  1.5,1.5    land@-0.24
+  1.5,0.5    land@0.23
+=== -1_-4 52.339031,4.890802 0,0 -2,0 2,0 0,-3 0,3
+-1_-4 52.339031,4.890802 | no end lines
+  0,0        asphalt@2.62
+  -2,0       asphalt@2.16
+  2,0        asphalt@2.54
+  0,-3       asphalt@2.38
+  0,3        asphalt@2.40
+-1_-4 52.339031,4.890802 | as it is
+  0,0        asphalt@2.65
+  -2,0       asphalt@2.16
+  2,0        asphalt@2.54
+  0,-3       asphalt@2.69  land@2.35
+  0,3        asphalt@2.41
+-1_-4 52.339031,4.890802 | land grid beside the ends as before
+  0,0        asphalt@2.62
+  -2,0       asphalt@2.16
+  2,0        asphalt@2.54
+  0,-3       asphalt@2.38  land@2.34
+  0,3        asphalt@2.40
+-1_-4 52.339031,4.890802 | no landed stretch (cut, tops, measured rule)
+  0,0        asphalt@2.65
+  -2,0       asphalt@2.16
+  2,0        asphalt@2.54
+  0,-3       asphalt@2.69  land@2.35
+  0,3        asphalt@2.41
+-1_-4 52.339031,4.890802 | no road carried to the line
+  0,0        asphalt@2.65
+  -2,0       asphalt@2.16
+  2,0        asphalt@2.54
+  0,-3       asphalt@2.69  land@2.35
+  0,3        asphalt@2.41
+-1_-4 52.339031,4.890802 | no lean to a side line
+  0,0        asphalt@2.65
+  -2,0       asphalt@2.16
+  2,0        asphalt@2.54
+  0,-3       asphalt@2.69  land@2.35
+  0,3        asphalt@2.41
