@@ -842,13 +842,15 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     // By front width (gates.ts frontTriangleBudget): 375 per metre, 3000..6000 per front.
     const widths = fit.report.fronts.map(f => f.widthM), budget = frontTriangleBudget(widths.length ? widths : intent.fronts.map(() => 0));
     // A baked shop room is the shop's interior, not its front: counted on its own budget (shop-room-budget), not the front's.
-    const roomTris = rooms.get(intent.id)?.triangles ?? 0, photoTris = photoOpenings.get(intent.id)?.triangles ?? 0, frontTris = t.length - roomTris - photoTris;
+    const roomTris = rooms.get(intent.id)?.triangles ?? 0, photoTris = photoOpenings.get(intent.id)?.triangles ?? 0, sideTris = returns.get(intent.id)?.windowTriangles ?? 0, frontTris = t.length - roomTris - photoTris - sideTris;
     // Each room's shell and props cost about the same in a narrow window, so a room counts at least SHOP_ROOM_MIN_M of glass
     // (two 1.1 m windows of one luggage shop, hooft-29-63 161622: 1196 triangles against 999 by glass width alone).
     if (roomTris) { const rs = rooms.get(intent.id)!.rooms, glassM = rs.reduce((a, r) => a + r.widthM, 0), roomBudget = Math.round(SHOP_ROOM_BUDGET_PER_M * Math.max(2, rs.reduce((a, r) => a + Math.max(SHOP_ROOM_MIN_M, r.widthM), 0)));
       g(pand, 'shop-room-budget', roomTris <= roomBudget, roomTris, `<= ${roomBudget}: ${SHOP_ROOM_BUDGET_PER_M} per metre of shop glass, ${SHOP_ROOM_MIN_M} m at least per room (${glassM.toFixed(1)} m in ${rs.length})`); }
     // Photo-read openings stand on other walls than the front's: their own ceiling, and only where a face states some.
     if (photoTris) g(pand, 'photo-openings-budget', photoTris <= 3000, photoTris, '<= 3000 triangles of photo-read openings on one pand');
+    // A side street's real windows are not the front's either (returnGrid.ts): at most 40 or so windows on one corner house.
+    if (sideTris) g(pand, 'side-windows-budget', sideTris <= 3000, sideTris, '<= 3000 triangles of windows on one pand\'s side street');
     g(pand, 'triangle-budget', frontTris <= budget, frontTris, `<= ${budget}: ${FRONT_BUDGET.perMetre} per metre of front, ${FRONT_BUDGET.floor}..${FRONT_BUDGET.ceiling} per front (${widths.map(w => `${w} m`).join(', ') || intent.fronts.length})`);
     const recipe = ground.facts[i].roofSource;
     if (recipe?.kind === 'front') {

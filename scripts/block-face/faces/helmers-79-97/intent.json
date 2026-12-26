@@ -326,7 +326,7 @@
       ],
       "bays": 3,
       "doorBay": 2,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "windowHead": {
        "kind": "relieving",
        "tympanum": "band",
@@ -368,7 +368,17 @@
       "atticWindows": 1,
       "atticShape": "arched",
       "cornice": "simple",
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.5,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -609,7 +619,7 @@
        3.3
       ],
       "bays": 3,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "windowHead": {
        "kind": "flat"
       },
@@ -665,6 +675,10 @@
        "light": 0.8,
        "apron": 0.35,
        "tall": 1.1
+      },
+      "windowShare": 0.62,
+      "axisWindows": {
+       "1": "casement-toplight"
       }
      }
     ],

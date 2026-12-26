@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { alongBay, bayEdge, bayLengthM, bayProblems, baysOf, clipUnitToBay, isProtectedName, modelVerdict, openBaysOf, retailBaysOn, setRetailBays, type RetailBay, type RetailBaysAllowList } from './index.js';
-import { bayFit, slipped } from './fit.js';
+import { bayFit, slipped, withoutPosts } from './fit.js';
 import { MODEL_M_PER_DEG } from './frame.js';
 
 const origin = { lng: 4.87, lat: 52.36 }, kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
@@ -99,6 +99,9 @@ test('the build: anchors for hand-built models with a placement, none for chunk 
   assert.ok(Math.abs((hand.a[1] - 52.37) / (bay.a[1] - 52.37) - 110_540 / MODEL_M_PER_DEG) < 1e-4);
   assert.ok(Math.abs((chunk.a[1] - hand.a[1]) * MODEL_M_PER_DEG - 0.234) < 0.01);
   assert.deepEqual(buildRetailBays([sc('chunk-face-x')], allow, catalogue, 'x').problems.length, 1, 'no anchor: refused, not misplaced');
+  // a single-house recipe model stands where the catalogue puts it (43 such models lost every bay when this was missing, 2026-12-23)
+  const houses = buildRetailBays([sc('ordinary-1')], { models: { 'ordinary-1': { mode: 'open', kind: 'shop-row', why: 't' } } }, new Map(), 'x', [], new Map(), new Map([['ordinary-1', [4.9, 52.37] as const]]));
+  assert.deepEqual(houses.problems, []); assert.deepEqual(houses.extract.bays[bay.pandId][0].a, hand.a);
 });
 
 test('a bay pand with no live tenant still takes its bays, so it draws the vacant shell, not a black void (note 9990deb9)', async () => {
@@ -121,4 +124,11 @@ test('a front beside its opening is a slip; a narrow or wide one, or a wall acro
   assert.deepEqual(bayFit([[-1, 0], [2.28, 2.33], [2.33, 2.42], [4.65, 6]], 4.65), { left: 0, right: 0 }, 'a post in the middle is no wall');
   assert.deepEqual(bayFit([[-1, 0], [2.1, 2.6], [4.65, 6]], 4.65), { left: 0, right: 0 }, 'nor is a pier between two jambs');
   assert.ok(slipped(bayFit([[-1, -0.33], [2.28, 2.36], [4.29, 6]], 4.65)!), 'a post does not hide a slip');
+});
+
+test('a front with a post in its middle is measured at its ends, and one buried in wall still is not', () => {
+  // Haarlemmerdijk 32-36: a 9 cm window post in the middle of a 3.16 m front
+  const post = [[-0.56, -0.25], [-0.25, 0], [1.54, 1.58], [1.58, 1.62], [3.16, 3.36]] as const;
+  assert.deepEqual(bayFit(withoutPosts([...post, [1.55, 1.61]], 3.16), 3.16), { left: 0, right: 0 });
+  assert.equal(bayFit(withoutPosts([[-1, 0], [0.8, 2.4], [3.16, 4]], 3.16), 3.16), null, 'a wall across the middle is no post');
 });

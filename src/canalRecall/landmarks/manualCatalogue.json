@@ -3813,9 +3813,27 @@
       "sourceUrl": "https://www.frascatitheater.nl/nl/contact-en-route-hvkz",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction from primary venue/heritage architecture references, current BAG outlines and mapped 2025 3DBAG height; no imported meshes or textures."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: the brick Nes front with its eight arches and the plastered canal house, read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2021 and 2025. No imported mesh or photo pixels."
     },
-    "bagYear": 1817
+    "bagYear": 1817,
+    "materialOverrides": {
+      "brick": "#a97c56",
+      "ochre": "#8f5a3a",
+      "white": "#e9e6db",
+      "concrete": "#77787a",
+      "stone": "#e5dfcc",
+      "greyBrick": "#54453c",
+      "slate": "#4d535b",
+      "glass": "#5f8597",
+      "dark": "#25292c",
+      "paintBlack": "#3a4046",
+      "red": "#b23a34",
+      "bronze": "#8a6a3c",
+      "green": "#5f8344",
+      "gold": "#d6a740",
+      "blue": "#3f7fa8",
+      "pink": "#cf8f95"
+    }
   },
   {
     "id": "boom-chicago",
@@ -4745,7 +4763,19 @@
       "sourceUrl": "https://arcam.nl/architectuur-gids/voormalige-technische-school-timorplein/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction from primary architecture/venue photos; individual current BAG footprint with courtyards retained. No imported meshes."
+      "modifications": "Original texture-free reconstruction laid out on metre grids of the city's 2025 street panoramas (CC BY 4.0), roof heights from 3DBAG; BAG footprint with its courtyard retained. No imported meshes."
+    },
+    "materialOverrides": {
+      "brick": "#775c50",
+      "stone": "#8f8f82",
+      "white": "#ecebe4",
+      "gold": "#a98f52",
+      "dark": "#24272a",
+      "slate": "#54575a",
+      "bronze": "#4a3a2e",
+      "green": "#7fbfa8",
+      "blue": "#46506a",
+      "concrete": "#7c8084"
     }
   },
   {
@@ -5038,7 +5068,18 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_Athenaeum_Boekhandel.jpg",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction; no imported meshes or photographic textures. Exact mapped parent retained with neighboring buildings excluded."
+      "modifications": "Original texture-free reconstruction laid out on metre grids of the city's 2025 street panoramas (CC BY 4.0), roof heights from 3DBAG; BAG footprint. No imported meshes."
+    },
+    "materialOverrides": {
+      "brick": "#6b5249",
+      "stone": "#b5a88f",
+      "white": "#ece7da",
+      "gold": "#dccb98",
+      "dark": "#24272a",
+      "slate": "#4b4f54",
+      "bronze": "#26302c",
+      "concrete": "#ebe5d6",
+      "red": "#b5322c"
     },
     "relatedLandmarkIds": [
       "osm_shop_3868737201"
@@ -8415,9 +8456,27 @@
       "sourceUrl": "https://www.idfa.nl/en/vondelpark/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free plaster/brick pavilion with exposed arched loggias, balustrades, corner domes, central classical facade and native surveyed roof contours. No imported mesh or photo pixels."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: raised terrace with stairs and balustrades, open arcades of round arches, middle block with sculpted crest, two domed towers, read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2021 and 2025. No imported mesh or photo pixels."
     },
-    "bagYear": 1881
+    "bagYear": 1881,
+    "materialOverrides": {
+      "copper": "#c4bca8",
+      "paintBlack": "#1f2427",
+      "stone": "#e9e4d5",
+      "brick": "#6f4c42",
+      "ochre": "#7d5b49",
+      "concrete": "#8f8f88",
+      "slate": "#59616b",
+      "bronze": "#4a2c26",
+      "frame": "#ece3c8",
+      "dark": "#23282b",
+      "glass": "#5f8597",
+      "canopyGlass": "#7fa9c4",
+      "red": "#b83a3c",
+      "gold": "#c9a24a",
+      "green": "#707d78",
+      "greyBrick": "#6d7680"
+    }
   },
   {
     "id": "social-history",
@@ -218652,7 +218711,7 @@
   },
   {
     "id": "bloemgracht-121-129",
-    "name": "Bloemgracht 121-129 & Tweede Leliedwarsstraat",
+    "name": "Bloemgracht 121-129 & Bloemstraat 146-150",
     "modelUrl": "./models/bloemgracht-121-129.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012167950",
@@ -218677,7 +218736,7 @@
         52.37382608
       ],
       "northOffsetDegrees": 0,
-      "source": "5 contiguous BAG panden (0363100012167950 + 4 neighbours incl. Rijksmonument 541) merged by block-complex-prepare.ts --surface-pand --party=shell --foot-to-ground; details read off Gemeente Amsterdam panoramas in scripts/landmarks/bloemgracht-121-129-brief.md."
+      "source": "Five BAG panden (0363100012167948 to ...7952); four street fronts read off Gemeente Amsterdam panoramas, see scripts/landmarks/bloemgracht-121-129-brief.md."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -218688,18 +218747,24 @@
     },
     "bagYear": 1896,
     "materialOverrides": {
-      "brick": "#7a5a4e",
-      "red": "#945d4a",
-      "greyBrick": "#323538",
-      "stone": "#e5e3dc",
-      "sandstone": "#868b90",
-      "concrete": "#b9c6d0",
-      "frame": "#e4dfd0",
-      "green": "#4b543b",
-      "bronze": "#4b2d22",
-      "ochre": "#854534",
-      "slate": "#4c4c4a",
-      "glass": "#3b4448"
+      "brick": "#6d5a51",
+      "red": "#8c5847",
+      "greyBrick": "#3f3e40",
+      "white": "#eeebe2",
+      "stone": "#d9d3c4",
+      "sandstone": "#a3aeb7",
+      "concrete": "#4d5257",
+      "ochre": "#a8553a",
+      "slate": "#55575a",
+      "bronze": "#2f4a3d",
+      "green": "#48694a",
+      "copper": "#4f7a3f",
+      "gold": "#b9c79a",
+      "pink": "#6e2a30",
+      "blue": "#2f5f9e",
+      "paintBlack": "#24382f",
+      "dark": "#26292b",
+      "glass": "#5f8597"
     },
     "attribution": "3DBAG LoD2.2 shell & BAG footprints (CC BY 4.0 / CC0); Gemeente Amsterdam panoramas (CC BY 4.0)",
     "buildingFootprint": {

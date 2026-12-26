@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {setBehindOtherFace, gridResiduals, isGlassMaterial, runDrift, windowGridScore} from './windowGridAudit';
+import {setBehindOtherFace, gridResiduals, isGlassMaterial, isBackOf, runDrift, windowGridScore} from './windowGridAudit';
 
 const grid = (us: number[], rows: number, w = 1.5) => rows > 0 ? Array.from({length: rows}, (_, k) => us.map(u => ({u, y: 2 + 3.4 * k, w}))).flat() : [];
 
@@ -39,6 +39,15 @@ test('gridResiduals, glass material and score', () => {
   assert.equal(isGlassMaterial({name: 'glass', unlit: true}), false);
   assert.equal(windowGridScore(0, 0), 0);
   assert.equal(windowGridScore(1, 1), 1);
+});
+
+test('a set-in pane in a wall with both facings in one plane does not read from the back; a proud or thin-walled one keeps its reading', () => {
+  const c = (reveal: number, d: number, hit = 36) => ({reveal, hit, run: {plane: {d}}});
+  assert.equal(isBackOf(c(0.158, -7.05), c(-0.164, 7.05)), true);
+  assert.equal(isBackOf(c(-0.164, 7.05), c(0.158, -7.05)), false);
+  assert.equal(isBackOf(c(0.05, -7.05), c(-0.05, 7.05)), false);         // glass stuck on the wall
+  assert.equal(isBackOf(c(0.1, -7.05), c(-0.12, 7.27)), false);          // a thin wall with a front and a back
+  assert.equal(isBackOf(c(0.158, -7.05, 36), c(-0.164, 7.05, 18)), false); // the front barely surrounds the pane
 });
 
 test('a pane set behind a wall with trim before it is not a sticker on the wall\'s inner face', () => {

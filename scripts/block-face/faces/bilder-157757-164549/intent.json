@@ -29,8 +29,8 @@
       "storeys": 4,
       "bays": 3,
       "atticWindows": 1,
-      "doorBay": 0,
-      "windows": "sash",
+      "doorBay": 2,
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -41,16 +41,27 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "black",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2024-11-29"
-      }
+       "evidence": "pano 2024-11-29",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#e4e4e2"
+       }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -118,7 +129,7 @@
       "storeys": 4,
       "bays": 3,
       "doorBay": 0,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bands": "storey",
       "balconies": {
        "storeys": [
@@ -127,15 +138,15 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "black",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2024-11-29"
+       "evidence": "pano 2024-11-29",
+       "residentialDoor": {
+        "side": "left"
+       }
       },
       "tower": {
        "bays": {
@@ -144,7 +155,17 @@
        },
        "rise": 0.92,
        "cap": "flat"
-      }
+      },
+      "windowShare": 0.62,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

@@ -64,6 +64,7 @@ export function buildWarehouseTheatreLandmark(id:string,_w:number,_d:number,b:Bu
   box(-2.16,4.02,front+1.03,.14,3.17,1.32,'blue');for(const [i,ch] of [...'TOBACCO'].entries())sign(ch,-2.16,6.78-i*.35,front+1.76,.039,'white');
   for(const x of [-8,8]){box(x,1.73,front+.24,3.26,.82,.22,'dark');for(let i=0;i<4;i++)box(x-1.13+i*.75,1.83,front+.38,.62,.59,.04,i%2?'red':'blue');}
   box(-10.80,12.5,6.7,.83,1.23,.80,'brick');box(-10.80,13.73,6.7,1.0,.18,.96,'stone');
-  for(const x of [-11,-7,-3,1,5,9,13])sash(x,2.03,-10.9,1.6,2.65,Math.PI);
+  // The rear wall steps back 4.5 m east of x 6.6 (BAG outline); the seven rear windows are cut in by tobacco-theater-wall-windows.json.
+  
  }else throw new Error(`No warehouse theatre builder for ${id}`);
 }

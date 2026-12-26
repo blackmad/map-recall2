@@ -618,7 +618,7 @@
       "gable": "cornice",
       "cornice": "heavy",
       "doorBay": 2,
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -683,6 +683,10 @@
        "form": "portiek",
        "deep": 0.9,
        "jamb": "stone"
+      },
+      "windowShare": 0.54,
+      "axisWindows": {
+       "1": "casement-toplight"
       }
      }
     ],

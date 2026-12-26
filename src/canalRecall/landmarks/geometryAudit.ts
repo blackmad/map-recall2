@@ -448,6 +448,25 @@ function raking(s: MaterialSoup, tris: number[], axis: [number, number]): boolea
   return a1 - a0 >= 2 && b1 - b0 <= 0.2 && slant >= 15 && slant <= 75;
 }
 
+/**
+ * A cornice or fascia board drawn in the window frames' colour: a solid board at least 4 m long, under 0.9 m high and at least six
+ * times as long as high, standing no more than 0.6 m out. Solid is what tells it from the frame of a ribbon window: its largest
+ * face covers nine tenths of its length times its height. It crowns the wall, so its top edge may stand over the wall's.
+ */
+export function corniceShape(s: MaterialSoup, tris: number[], axis: [number, number]): boolean {
+  let a0 = Infinity, a1 = -Infinity, t0 = Infinity, t1 = -Infinity, y0 = Infinity, y1 = -Infinity, front = 0, back = 0;
+  for (const t of tris) {
+    const [a, b, c] = triVerts(s, t), {n, area} = triNormal(a, b, c), out = n[0] * axis[0] + n[2] * axis[1];
+    if (out > 0.9) front += area; else if (out < -0.9) back += area;
+    for (const v of [a, b, c]) {
+      const deep = v[0] * axis[0] + v[2] * axis[1], along = -v[0] * axis[1] + v[2] * axis[0];
+      a0 = Math.min(a0, deep); a1 = Math.max(a1, deep); t0 = Math.min(t0, along); t1 = Math.max(t1, along); y0 = Math.min(y0, v[1]); y1 = Math.max(y1, v[1]);
+    }
+  }
+  const dy = y1 - y0, long = t1 - t0;
+  return long >= 4 && dy <= 0.9 && long >= 6 * dy && a1 - a0 <= 0.6 && Math.max(front, back) >= 0.9 * long * dy;
+}
+
 export function nonOpeningShape(s: MaterialSoup, tris: number[], axis: [number, number]): 'not-vertical' | 'post' | undefined {
   let vert = 0, total = 0;
   let a0 = Infinity, a1 = -Infinity, t0 = Infinity, t1 = -Infinity, y0 = Infinity, y1 = -Infinity;
@@ -1049,6 +1068,7 @@ export function openingsWithinWalls(s: MaterialSoup, th: GeometryAuditThresholds
     const {axis, strength: axisStrength, skin} = facings[k];
     if (nonOpeningShape(s, tris, axis)) continue;
     const glazed = isGlazed(tris);
+    if (!glazed && corniceShape(s, tris, axis)) continue;
     if (glazed && skin / 2 >= th.glazedSkinArea) continue;
     /** The host wall read on a facing `axis` (its `axisStrength`): null when no wall in reach hosts the part. */
     const readHost = (axis: [number, number], axisStrength: number, planes: PlaneSet = {walls, slivers}) => {

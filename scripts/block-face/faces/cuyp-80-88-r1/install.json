@@ -8,10 +8,10 @@
     "id": "chunk-face-cuyp-80-88-r1",
     "category": "street-survey",
     "name": "face-cuyp-80-88-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-cuyp-80-88-r1.glb?asset=500b5f074e58d8a6",
-    "sha256": "500b5f074e58d8a6d288bed79b00cc131c98a45f7254f97f197b5c555ec7276b",
-    "bytes": 103444,
-    "triangles": 3986,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-cuyp-80-88-r1.glb?asset=1fcc0e91d89edb37",
+    "sha256": "1fcc0e91d89edb377a0c5cb63be59cce1f3a3f48c48aac8aed1da795e15d4083",
+    "bytes": 103392,
+    "triangles": 3978,
     "primitives": 13,
     "instance": {
      "anchor": [
@@ -142,7 +142,7 @@
         0.508
        ]
       },
-      "triangles": 1954,
+      "triangles": 1951,
       "ranges": [
        {
         "primitive": 0,
@@ -157,7 +157,7 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 88
+        "triangleCount": 85
        },
        {
         "primitive": 5,
@@ -223,7 +223,7 @@
         0.507
        ]
       },
-      "triangles": 2032,
+      "triangles": 2027,
       "ranges": [
        {
         "primitive": 0,
@@ -238,7 +238,7 @@
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 163
+        "triangleCount": 158
        },
        {
         "primitive": 5,
@@ -284,10 +284,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "500b5f074e58d8a6",
+     "sourceHash": "1fcc0e91d89edb37",
      "buildVersion": 4,
-     "bytes": 37064,
-     "triangles": 1498
+     "bytes": 37260,
+     "triangles": 1497
     }
    }
   }

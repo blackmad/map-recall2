@@ -476,7 +476,7 @@
        "architrave": 0.1,
        "consoles": 4
       },
-      "windows": "casement-toplight",
+      "windows": "casement-transom",
       "windowHead": {
        "kind": "segmental"
       },
@@ -516,7 +516,8 @@
        ],
        "colour": "cream-painted",
        "evidence": "cream-painted timber pui with a moulded head: a door each side and a wide curtained window between"
-      }
+      },
+      "windowShare": 0.5
      }
     ],
     "roof": {

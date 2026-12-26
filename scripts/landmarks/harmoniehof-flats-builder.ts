@@ -5,7 +5,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type WallGeom, type Win, type Zone} from './hand-block-kit';
 import {toRing} from './multi-pand-shell-prepare';
 import type {Surface} from './worship-shell';
-import {eaves, healShell, outerRuns, type Run, type Shell} from './harmoniehof-builder';
+import {eaves, facetWindow, healShell, isBayFacet, outerRuns, type Run, type Shell} from './harmoniehof-builder';
 import westSource from './harmoniehof-west-footprints.json';
 
 /**
@@ -31,7 +31,8 @@ import westSource from './harmoniehof-west-footprints.json';
  * set-back parts, Staal's concave wall round the stair lights and its "rolled-up" dark corner, ivy, downpipes.
  */
 export type Row = [number, number];
-export type Tower = {pand: number; bearing: number; frac: number; kind: 'poly' | 'round' | 'box'; len?: number};
+export type Tower = {pand: number; bearing: number; frac: number; kind: 'poly' | 'round' | 'box'; len?: number;
+  /** the tower's foot in plan (native x, z), in place of `frac` along the pand's wall */ at?: P2};
 export type Style = {
   tag: string; brick: Col; plinth: Col; frame: Col; groundFrame: Col; trim: Col; roof: Col;
   /** column pitch, window width and lights of the storey windows; ground-row width */ pitch: number; winW: number; cols: number; groundW: number;
@@ -40,6 +41,9 @@ export type Style = {
   /** a door bay (paired doors and a stair light above) every `doorEvery`-th column, counted from 1 */ doorEvery?: number;
   /** dark brick to this height (m) over the whole ground storey; absent: a 0.6 m plinth only */ groundBand?: number;
   /** the proud plinth band's height (m), capped under the run's ground-window sills; absent: 0.6 m, 8 cm proud */ plinthBand?: number;
+  /** the facets of the canted bays (isBayFacet) carry one window a storey, on the storey rows: `true` in place of whatever the
+   * style lays there, absent only on a facet the style leaves blank, `false` never */
+  bayFacets?: boolean;
   towers: Tower[];
   /** 3DBAG wall pieces left without openings (end points in plan). Staal: one top light that pierces a lower roof, and a 3.1 m
    * piece standing 20 cm proud of its row whose single window column splits its brick into two 1.07 m strips (more than the
@@ -98,7 +102,8 @@ export type Style = {
   joinSplit?: boolean;
   /** an opening may straddle the seam between two wall pieces of its run (3DBAG cuts these fronts into 1.5-5 m pieces; the
    * kit cuts the opening on each piece, the seam reads as a mullion) as long as pieces tall enough cover its whole width;
-   * absent: an opening stands on one piece, 0.12 m clear of its ends */
+   * `false`: an opening stands on one piece, 0.12 m clear of its ends, and a window that meets a seam is dropped. On by default since
+   * 2026-12-22: the dropped columns left some 300 blank strips on these blocks where the street photos show windows */
   straddle?: boolean;
   /** window and door columns of a run from its pand seams (`seams`: where the BAG outlines of the panden meet along the run,
    * interior only, metres from its start; `i` the run's index), in place of the centred `pitch` grid with a door every
@@ -299,16 +304,21 @@ export function towerColumns(len: number, axes: number[], g: {pitch: number; w: 
 function polyTower(b: BuildingTools, F: Frame, s: number, top: number, y0: number, st: Style, rows: Row[], roof = -Infinity) {
   const W = 1.8, D = 0.85, h = towerTop(top + 2.6, roof) - y0, sh = (pts: [number, number][]) => new T.Shape(pts.map(([x, z]) => new T.Vector2(x, -z)));
   const prism = (pts: [number, number][], hh: number) => new T.ExtrudeGeometry(sh(pts), {depth: hh, bevelEnabled: false}).rotateX(-Math.PI / 2);
-  put(b, F, prism([[-W / 2 - D, 0], [-W / 2, D], [W / 2, D], [W / 2 + D, 0], [W / 2 + D, -0.25], [-W / 2 - D, -0.25]], h), s, y0, 0, st.towerBrick ?? 'greyBrick');
+  // the front face has a groove the lights stand in, set back 0.16 m from the brick that fills it between them
+  const G = 0.62, R = 0.16, B = 0.7, brick = st.towerBrick ?? 'greyBrick';
+  put(b, F, prism([[-W / 2 - D, 0], [-W / 2, D], [-G, D], [-G, D - B], [G, D - B], [G, D], [W / 2, D], [W / 2 + D, 0], [W / 2 + D, -0.25], [-W / 2 - D, -0.25]], h), s, y0, 0, brick);
+  const lights = [...rows.slice(1).map(([a, c]): Row => [a * top, c * top]), [top + 0.9, top + 2.2] as Row];
+  let from = y0;
+  for (const [f0, f1] of [...lights, [y0 + h, y0 + h] as Row]) { if (f0 - from > 0.02) slab(b, F, s, from, 2 * G, f0 - from, B, brick, D - B); from = f1; }
   slab(b, F, s, y0 - 0.22, W + 2 * D + 0.2, 0.22, D + 0.12, 'stone');                    // the white soffit the tower stands on
   slab(b, F, s, y0 + h, W + 2 * D + 0.1, 0.14, D + 0.06, 'slate');                        // its coping
-  // oriel lights on the front face, one per storey, and the lantern band under the coping (6 cm proud of the dark brick)
-  for (const [f0, f1] of [...rows.slice(1).map(([a, c]): Row => [a * top, c * top]), [top + 0.9, top + 2.2] as Row]) {
-    slab(b, F, s, f0 + 0.08, 0.95, f1 - f0 - 0.16, 0.06, 'glass', D);
-    for (const y of [f0, f1 - 0.08]) ledgeStrip(b, F, s, y, 1.15, 0.08, 0.1, st.frame, D);
-    for (const x of [-0.535, 0.535]) ledgeStrip(b, F, s + x, f0 + 0.08, 0.08, f1 - f0 - 0.16, 0.1, st.frame, D);
-    ledgeStrip(b, F, s, f0 + 0.08, 0.06, f1 - f0 - 0.16, 0.1, st.frame, D);
-    ledgeStrip(b, F, s, f0 + (f1 - f0) * 0.72, 0.95, 0.06, 0.1, st.frame, D);
+  // oriel lights on the front face, one per storey, and the lantern band under the coping, set back in the groove
+  for (const [f0, f1] of lights) {
+    slab(b, F, s, f0, 2 * G, f1 - f0, B - R + 0.03, 'glass', D - B);
+    for (const y of [f0, f1 - 0.08]) ledgeStrip(b, F, s, y, 2 * G, 0.08, 0.09, st.frame, D - R);
+    for (const x of [0.04 - G, G - 0.04]) ledgeStrip(b, F, s + x, f0 + 0.08, 0.08, f1 - f0 - 0.16, 0.09, st.frame, D - R);
+    ledgeStrip(b, F, s, f0 + 0.08, 0.06, f1 - f0 - 0.16, 0.08, st.frame, D - R);
+    ledgeStrip(b, F, s, f0 + (f1 - f0) * 0.72, 2 * G - 0.16, 0.06, 0.07, st.frame, D - R);
   }
 }
 
@@ -343,7 +353,7 @@ export function runSeams(rings: number[][][], e: Run): number[] {
   return out.sort((x, y) => x - y);
 }
 
-function front(st: Style, i: number, e: Run, top: number, towers: {s: number; kind: Tower['kind']}[], blocked: (w: Win) => boolean, seams: number[] = []): Front {
+function front(st: Style, i: number, e: Run, top: number, towers: {s: number; kind: Tower['kind']}[], blocked: (w: Win) => boolean, seams: number[] = [], bayFacet = false): Front {
   const wins: Win[] = [], rows = st.absRows ? absRows(st.absRows, top) : st.rows.map(([a, c]): Row => [a * top, c * top]);
   const tg = st.towerGrid && towers.some(t => t.kind !== 'box') ? st.towerGrid : undefined;
   const runW = tg ? tg.w : st.winW;
@@ -351,7 +361,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
   // an opening stands on one 3DBAG wall piece 0.12 m clear of its ends, as on the north and south blocks
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   const spans = (e.pieces ?? []).filter(pc => st.lowPieces || pc[2] >= 0.6 * top).map(([p, q, h]) => [...[p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y), h]);
-  const fits = (w: Win) => st.straddle ? covered(spans, w.s - w.w / 2, w.s + w.w / 2, w.y[1] + 0.25) : spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
+  const fits = (w: Win) => st.straddle !== false ? covered(spans, w.s - w.w / 2, w.s + w.w / 2, w.y[1] + 0.25) : spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
   const lay = st.layout?.(e, seams, i) ?? null;
   const grid = lay ? lay.cols : tg ? towerColumns(e.len, towers.filter(t => t.kind !== 'box').map(t => t.s), tg) : columns(e.len, st.pitch, st.winW, st.facetMin), placedCols = st.nudge ? nudgeColumns(grid, st.winW, st.nudge, s => fits({s, w: st.winW, y: rows[rows.length - 1]})) : grid;
   const cols = placedCols.filter(c => (tg || towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2)) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
@@ -394,8 +404,14 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       wins.push({s, w: gg.w, y: rows[0], o: WIN({frame: gg.frame, cols: 1, bars: [0.7 * (rows[0][1] - rows[0][0])]})});
     }
   }
+  const facetWins = (): Win[] => {
+    const {w, cols: lights} = facetWindow(e.len);
+    return rows.map(y => ({s: e.len / 2, w, y, o: WIN({frame: st.frame, ...(st.winEdge ? {edge: st.winEdge} : {}), cols: lights})}));
+  };
+  if (bayFacet && st.bayFacets) wins.splice(0, wins.length, ...facetWins());
   if (st.runWins) wins.push(...st.runWins(e, top));
   for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
+  if (bayFacet && !wins.length) wins.push(...facetWins().filter(w => fits(w) && w.y[1] <= top - 0.25 && !blocked(w)));
   const kept = new Set(wins.map(w => Math.round(w.s * 100)));
   return {
     ...(st.joinSplit === false ? {joinSplit: false} : {}),
@@ -478,7 +494,7 @@ export function covered(spans: number[][], a: number, b: number, minTop: number,
 
 export function build(b: BuildingTools, raw: Shell, st: Style) {
   const src = healShell(raw);
-  const pts = st.towers.map(t => ({...towerPoint(src.nativeRings, t.pand, t.bearing, t.frac, t.len)!, kind: t.kind})).filter(t => t.p);
+  const pts = st.towers.map(t => ({...(t.at ? {p: t.at, n: [Math.sin(t.bearing * Math.PI / 180), -Math.cos(t.bearing * Math.PI / 180)] as P2} : towerPoint(src.nativeRings, t.pand, t.bearing, t.frac, t.len)!), kind: t.kind})).filter(t => t.p);
   const placed: {F: Frame; s: number; top: number; kind: Tower['kind']}[] = [];
   const seamAt = (x: number, z: number) => !!st.seam?.some(r => toRing(r, x, z) < 0.3);
   const runs = st.seam ? outerRuns(src, st.isCourt).filter(e => !seamAt((e.a[0] + e.b[0]) / 2, (e.a[1] + e.b[1]) / 2)) : outerRuns(src, st.isCourt), owners = pts.map(t => runOf(runs, t));
@@ -492,7 +508,7 @@ export function build(b: BuildingTools, raw: Shell, st: Style) {
     });
     // a column within reach of a tower standing on a neighbouring run goes too (its cylinder or prism would bury it)
     const nearTower = (w: Win) => pts.some((t, k) => owners[k] && owners[k]!.i !== i && Math.hypot(e.a[0] + u[0] * w.s - t.p[0], e.a[1] + u[1] * w.s - t.p[1]) < (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + w.w / 2);
-    return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w, st.frontClear)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : []);
+    return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w, st.frontClear)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : [], st.bayFacets !== false && isBayFacet(runs, i));
   });
   buildHandBlock(b, {
     src, fronts, wall: st.brick, roof: st.roof, ...(st.roofFor ? {roofFor: st.roofFor} : {}), ...(st.shellWallFor ? {shellWallFor: st.shellWallFor} : {}), ledge: st.brick, setbackAbove: st.setbackAbove ?? 99, setbackColour: st.brick,
@@ -516,6 +532,8 @@ const WEST: Style = {
   pitch: 4.0, winW: 2.0, cols: 4, groundW: 2.0, doorEvery: 3,
   // hw2 w01-326 (integrator photo review 2026-12-06): white casements with shallow top lights and broad white bars
   winEdge: 0.11, transom: 0.83, mullion: 0.09, doorNudge: 1.0,
+  // the canted bays (Joh.M. Coenenstraat and court, recording_2025-07-30_09-59-09_00811): a window on each of the three facets
+  bayFacets: true,
   rows: [[0.073, 0.168], [0.267, 0.369], [0.471, 0.571], [0.675, 0.773]], attic: [0.868, 0.912], towers: [],
 };
 const COENEN: Style = {
@@ -526,7 +544,10 @@ const COENEN: Style = {
   // row of tall dark sashes on the ground storey, the white stone doorway at the tower foot, the tower in a darker red brick
   towerGrid: {pitch: 3.4, w: 2.1, first: 3.2, cols: 3}, facetMin: 1.6, groundGrid: {pitch: 1.7, w: 1.0, frame: 'dark'}, towerDoor: {w: 1.1, nudge: 0.5}, towerBrick: 'red',
   // hc0: pand 070818's Gerard Terborgstraat front (NE, 0.44 of 15.8 m); hc1: pand 149357's court front (SW, 0.30 of 15 m)
-  towers: [{pand: 0, bearing: 56, frac: 0.44, kind: 'poly', len: 15.8}, {pand: 8, bearing: 234, frac: 0.3, kind: 'poly', len: 15}],
+  towers: [{pand: 0, bearing: 56, frac: 0.44, kind: 'poly', len: 15.8}, {pand: 8, bearing: 234, frac: 0.3, kind: 'poly', len: 15},
+    // and three more on the Joh.M. Coenenstraat (recording_2025-07-30_09-59-09): two on the long front, one by the corner
+    {pand: 3, bearing: 326, frac: 0, kind: 'poly', at: [-35.7, -16.4]}, {pand: 5, bearing: 326, frac: 0, kind: 'poly', at: [-48.0, -8.05]},
+    {pand: 7, bearing: 56, frac: 0, kind: 'poly', at: [-9.4, -24.0]}],
 };
 const STAAL: Style = {
   tag: 's', brick: 'brick', plinth: 'greyBrick', frame: 'frame', groundFrame: 'frame', trim: 'stone', roof: 'slate',
