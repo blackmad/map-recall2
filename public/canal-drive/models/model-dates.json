@@ -9786,6 +9786,21 @@
       "version": "ec6d1728507a0200",
       "dateSource": "asset-update"
     },
+    "kattenburgerstraat-kubus": {
+      "updatedAt": "2026-12-26T09:35:00.324Z",
+      "version": "602efc8f40e613eb",
+      "dateSource": "asset-update"
+    },
+    "kattenburgerstraat-kubus.lod1": {
+      "updatedAt": "2026-12-26T09:37:48.604Z",
+      "version": "bb4bb612ce2e6dd8",
+      "dateSource": "asset-update"
+    },
+    "kattenburgerstraat-kubus.lod2": {
+      "updatedAt": "2026-12-26T10:40:48.916Z",
+      "version": "d5564b26a28fd703",
+      "dateSource": "asset-update"
+    },
     "kattenkabinet": {
       "updatedAt": "2026-12-23T06:58:06.492Z",
       "version": "0ed0657e3bbcdb39",
@@ -18086,6 +18101,21 @@
       "version": "6f7c67f469e893b9",
       "dateSource": "asset-update"
     },
+    "raamgracht-4-6": {
+      "updatedAt": "2026-12-26T10:31:13.728Z",
+      "version": "9669c0df4bdf9eee",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-6.lod1": {
+      "updatedAt": "2026-12-26T10:32:46.460Z",
+      "version": "0b69240a898d3a77",
+      "dateSource": "asset-update"
+    },
+    "raamgracht-4-6.lod2": {
+      "updatedAt": "2026-12-26T10:40:44.544Z",
+      "version": "883d5872f3155bed",
+      "dateSource": "asset-update"
+    },
     "radion": {
       "updatedAt": "2026-12-13T21:53:03.887Z",
       "version": "6bc94afab5beb379",
@@ -19229,6 +19259,36 @@
     "sarphatistraat-141.lod2": {
       "updatedAt": "2026-12-25T11:31:59.099Z",
       "version": "b3389a25dbc9b095",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-370": {
+      "updatedAt": "2026-12-26T10:31:28.636Z",
+      "version": "0bf7da53f2a4583c",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-370.lod1": {
+      "updatedAt": "2026-12-26T10:32:46.784Z",
+      "version": "db824f80584c13c0",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-370.lod2": {
+      "updatedAt": "2026-12-26T10:40:45.892Z",
+      "version": "704f1e1eb9d23c17",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-410": {
+      "updatedAt": "2026-12-26T10:31:36.900Z",
+      "version": "a91547233d730ef4",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-410.lod1": {
+      "updatedAt": "2026-12-26T09:56:49.040Z",
+      "version": "c3471cb72a8bdf99",
+      "dateSource": "asset-update"
+    },
+    "sarphatistraat-410.lod2": {
+      "updatedAt": "2026-12-26T10:40:46.892Z",
+      "version": "b091958b41f43207",
       "dateSource": "asset-update"
     },
     "sarphatistraat-47": {
@@ -20839,6 +20899,21 @@
     "stadhouderskade-105-114.lod2": {
       "updatedAt": "2026-12-25T17:57:57.672Z",
       "version": "759af7c1c41152b3",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-7": {
+      "updatedAt": "2026-12-26T10:40:37.572Z",
+      "version": "c7ccf64aa7f74bda",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-7.lod1": {
+      "updatedAt": "2026-12-26T10:40:43.876Z",
+      "version": "7fd7d5633c1b9397",
+      "dateSource": "asset-update"
+    },
+    "stadhouderskade-7.lod2": {
+      "updatedAt": "2026-12-26T10:40:48.372Z",
+      "version": "7ba2ceb45908e4bd",
       "dateSource": "asset-update"
     },
     "stadhuis": {
@@ -23184,6 +23259,21 @@
     "weteringschans-165.lod2": {
       "updatedAt": "2026-12-25T11:31:57.975Z",
       "version": "82f55341843a8f75",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-24": {
+      "updatedAt": "2026-12-26T10:31:07.112Z",
+      "version": "babcca2411d6ddf4",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-24.lod1": {
+      "updatedAt": "2026-12-26T09:37:47.848Z",
+      "version": "f6a50bf813aba794",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-24.lod2": {
+      "updatedAt": "2026-12-26T10:32:48.720Z",
+      "version": "ae52ea5dc57826da",
       "dateSource": "asset-update"
     },
     "weteringschans-boogbalkons-noord": {

@@ -22139,5 +22139,85 @@
    "triangles": 353,
    "cap": 320
   }
+ },
+ "raamgracht-4-6": {
+  "sourceHash": "9669c0df4bdf9eee",
+  "buildVersion": 2,
+  "bytes": 89344,
+  "triangles": 5358,
+  "lod2": {
+   "sourceHash": "9669c0df4bdf9eee",
+   "buildVersion": 6,
+   "bytes": 12664,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "weteringschans-24": {
+  "sourceHash": "babcca2411d6ddf4",
+  "buildVersion": 2,
+  "bytes": 54752,
+  "triangles": 2509,
+  "lod2": {
+   "sourceHash": "babcca2411d6ddf4",
+   "buildVersion": 6,
+   "bytes": 13016,
+   "triangles": 456
+  }
+ },
+ "sarphatistraat-370": {
+  "sourceHash": "0bf7da53f2a4583c",
+  "buildVersion": 3,
+  "bytes": 148052,
+  "triangles": 8662,
+  "far": true,
+  "lod2": {
+   "sourceHash": "0bf7da53f2a4583c",
+   "buildVersion": 6,
+   "bytes": 13836,
+   "triangles": 494,
+   "cap": 500
+  }
+ },
+ "sarphatistraat-410": {
+  "sourceHash": "a91547233d730ef4",
+  "buildVersion": 3,
+  "bytes": 142532,
+  "triangles": 9028,
+  "far": true,
+  "lod2": {
+   "sourceHash": "a91547233d730ef4",
+   "buildVersion": 6,
+   "bytes": 11288,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "stadhouderskade-7": {
+  "sourceHash": "c7ccf64aa7f74bda",
+  "buildVersion": 3,
+  "bytes": 192936,
+  "triangles": 12327,
+  "far": true,
+  "lod2": {
+   "sourceHash": "c7ccf64aa7f74bda",
+   "buildVersion": 6,
+   "bytes": 16296,
+   "triangles": 695,
+   "cap": 700
+  }
+ },
+ "kattenburgerstraat-kubus": {
+  "sourceHash": "602efc8f40e613eb",
+  "buildVersion": 2,
+  "bytes": 58756,
+  "triangles": 2667,
+  "lod2": {
+   "sourceHash": "602efc8f40e613eb",
+   "buildVersion": 6,
+   "bytes": 9376,
+   "triangles": 249,
+   "cap": 300
+  }
  }
 }
