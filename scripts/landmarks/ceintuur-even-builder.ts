@@ -9,7 +9,7 @@ import {all, basement, cornice, course, whiteBalcony, type Line} from './amsterd
 import {awnings, cornerBody, panel} from './amsterdam-1930-row';
 import {crow, notch, none, point, steps, type House} from './java-builder';
 import {arch, B, b3, BARE, BLACK, type Build, F, fl, flat, footing, founded, type O, only, R, rows, S, same, tall, tiled, top, white} from './amsterdam-1890-row';
-import {canopy} from './baerle-builder';
+import {canopy, rear} from './baerle-builder';
 import {barn, H, HOIST, home, LOW, office, peak, row, sg, turret} from './ceintuur-kit';
 
 const run = rows('Ceintuurbaan');
@@ -31,6 +31,9 @@ const cei186: Build = (_w, _d, b) => {
       [5.58, H(S196, 13.8, sg('L', GREY), {...YELLOW, top: HOIST, up: 1.6})], [5.58, H(S188, 14.4, sg('R', GREY), {heads: F188, bal: [0, 1, 2], top: tall(2.2), dd: true})],
       [5.5, H(S188, 13.9, sg('L', PAINT), {heads: F188, top: top([[2.65, 0.3], [2.5, 0.9], [1.75, 2.6], [1.5, 2.6], [0.95, 3.95], [0.05, 3.95]], [0.15, 1.8], {w: 1.0, at: -0.62, also: [[0.62, 1.0]], hoist: false})})],
     ]),
+    // The narrow front of the same building on the side street.
+    [[[-3.33, 15.92], [-3.43, 20.67]], H(fl([[4.0, 6.2], [7.1, 9.3], [10.3, 12.5]]), 14.0, W => ({paint: [[0.05, W - 0.05]], col: GREY, doors: doors(0.4, 1, GREY, 0.9), windows: [win(3.1, 2.3, 0.6, 2.9)]}), {ts: [0.95, 2.4, 3.85], w: 1.0, bal: [], heads: same('arch'), ...lidded(14.0), top: HOIST})],
+    rear([8.65, 20.75], [7.75, 16.6], fl([[4.0, 6.2], [7.1, 9.3], [10.3, 12.5]]), 14.0, [1.2, 3.1]),
   ]));
   cornerBody(b, [a, c, d, z], 6, tiled(14.0, 1.7), B); footing(b, [a, c, d, z], 6);
 };
@@ -95,7 +98,7 @@ const cei264: Build = (_w, _d, b) => run(b, founded(row([33.76, -18.0], [-5.37, 
   [6.08, H(S272, 14.6, sg('L', DARK), {...STRIPED, ...lidded(14.6, 0.6), top: tall(2.1), dd: true})], [6.28, towered(sg('R', PAINT), W => W * 0.33)], [6.21, arched(sg('N', DARK))],
   [6.3, arched(sg('R', PAINT), {oriels: [white(3.15, 1.8, [0])]})], [6.28, arched(sg('L', GREY), {more: all(cornice(15.0, 0.55), whiteBalcony(3.14, 1.8, 4.6))})],
 ])));
-const cei280: Build = (_w, _d, b) => run(b, row([0.83, -7.83], [-5.36, -6.7], [[6.25, H(fl([[5.2, 7.3], [8.3, 10.6]]), 12.4, sg('L', DARK), {heads: FLAT, ...lidded(12.4, 0.9), bal: [1], top: tall(2.2), dd: true, up: 1.7})]]));
+const cei280: Build = (_w, _d, b) => run(b, row([0.83, -7.83], [-5.36, -6.7], [[6.25, H(fl([[5.2, 7.3], [8.3, 10.6]]), 12.4, sg('L', DARK), {heads: FLAT, ...lidded(12.4, 0.9), bal: [1], top: tall(2.2), dd: true, up: 1.7, deep: 18.6})]]));
 const S292 = fl([[4.9, 7.0], [8.3, 10.3], [11.6, 13.7]]), brown = (g: Parameters<typeof H>[2], q: Parameters<typeof H>[3] = {}): House => H(S292, 15.0, g, {k: {...B, arch: 'sandstone'}, gutter: 'coping', slope: flat(15.0), ...q});
 const oriel2 = (g: Parameters<typeof H>[2]): House => W => ({...brown(g, {bal: [2]})(W), oriels: [white(W / 2, 1.9, [0, 1])]});
 const cei286: Build = (_w, _d, b) => run(b, founded(row([23.63, -21.59], [-7.22, -15.18], [

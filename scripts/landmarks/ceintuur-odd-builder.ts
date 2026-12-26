@@ -95,10 +95,12 @@ const cei71: Build = (_w, _d, b) => {
   ]));
   cornerBody(b, [s, n, c, z], 4, tiled(E91, 2.0), R); footing(b, [s, n, c, z], 4);
 };
-const cei103: Build = (_w, _d, b) => run(b, founded(row([2.93, 28], [25.04, 23.29], [
+const cei103: Build = (_w, _d, b) => run(b, founded([...row([2.93, 28], [25.04, 23.29], [
   [5.81, W => ({...H(fl([[4.5, 6.4], [7.6, 9.7], [10.9, 12.9]]), 14.3, sg('N', 'stone'), {band: true, heads: WHITE, k: R, gutter: 'coping', slope: flat(14.3)})(W), oriels: [white(W / 2, 1.8, [0])], bays: [{t: W * 0.2, w: 1.12}, {t: W * 0.8, w: 1.12}, {t: W / 2, w: 1.12, floors: [2]}, {t: W / 2, w: 1.12, door: 1, wide: 1.8, floors: [1]}]})],
   [5.6, H(A, 14.3, sg('L', GREY), {k: R, heads: FLAT, gutter: 'coping', slope: flat(14.3), bal: [1]})], [5.6, blocks(sg('N', GREY), {e: 14.2, bal: [0, 1, 2], top: tall(2.1)})], [5.6, blocks(sg('N', GREY), {e: 14.2, bal: [0, 1, 2], top: tall(2.1)})],
-])));
+]), // The same building's front on the Eerste Jan van der Heijdenstraat.
+  [[[-2.32, -25.88], [-7.82, -24.63]], H(fl([[4.1, 5.95], [7.0, 8.85], [9.9, 11.5]]), 13.1, W => ({paint: [[0.05, W - 0.05]], col: PAINT, doors: doors(0.6, 1, 'bronze', 0.95), windows: [win(3.4, 2.4, 1.3, 2.8)]}), {ts: [1.2, 2.75, 4.3], bal: [], heads: FLAT, ...lidded(13.1, 0.9), top: HOIST})],
+]));
 const S141 = fl([[4.8, 6.9], [8.0, 10.1], [11.2, 13.4]]), S151 = fl([[5.0, 7.2], [8.2, 10.3]]);
 const cei141: Build = (_w, _d, b) => {
   const a: P2 = [39.42, 1.64], c: P2 = [66.3, -5.25], z: P2 = [61.9, -15.8], m: P2 = [49.3, -0.45], q: P2 = [65.6, -3.9], SB = fl([[4.8, 5.8], [6.7, 8.8], [9.8, 11.8]]), SC = fl([[5.2, 6.2], [7.3, 9.3], [10.4, 12.4]]);

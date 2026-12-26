@@ -9,7 +9,7 @@ import {BRICK, doors, GREY, PAINT, TRIM, win, WOOD, type Bay} from './amsterdam-
 import {all, basement, cornice, juliet, quoins, whiteBalcony, type Line, type Piece} from './amsterdam-1870-row';
 import {awnings, checks, cornerBody, doorArch, overhang, panel} from './amsterdam-1930-row';
 import {crow, lid, none, point, steps, type House, type Roof} from './java-builder';
-import {B, b3, BARE, BLACK, blind, block, type Build, F, fl, flat, footing, founded, type O, only, R, rows, S, same, type Seg, sh, tall, tiled, top, white} from './amsterdam-1890-row';
+import {B, b3, BARE, BLACK, blind, block, type Build, F, fl, flat, footing, founded, type O, only, R, rows, S, same, type Seg, sh, tall, tiled, top, WB, white} from './amsterdam-1890-row';
 
 const run = rows('Van Baerlestraat');
 /** The point `d` metres along the line from `a` to `z`. */
@@ -32,6 +32,12 @@ export const rear = (l: P2, q: P2, S: Line['S'], e: number, ts: number[], balcon
     ...BARE, k, heads: FLAT, gutter: 'coping', slope: flat(e), foot: Math.min(4, S[0].sill - 0.3),
     more: all(p => { for (const t of [0, W - 0.12]) p.box(t, t + 0.12, 0, e, -0.32, -0.005, k.wall); }, ...S.map((f): Piece => p => { for (const t of balconies) whiteBalcony(t, 3.0, f.sill - 0.12)(p, W); }))})];
 };
+/** A low building in the yard behind a corner, up to `e` metres: brick, or white with a board along its top. */
+const shed = (a: P2, z: P2, e: number, deep: number, g: (W: number) => Line['g'] = () => ({}), k: Look = B, board = false): [Seg, House] => [[a, z], W => F(fl([[e - 0.4, e - 0.25]], 0.02), e, [], g(W), {
+  k, gutter: 'coping', slope: flat(e), foot: e - 0.5, doorTop: Math.min(2.6, e - 0.8), deep, ...(board ? {more: (p, L) => p.box(-0.1, L + 0.1, e - 0.55, e + 0.02, 0, 0.25, TRIM)} : {}),
+})];
+/** The part of a house that runs on behind its row at full height. */
+const wing = (a: P2, z: P2, S: Line['S'], e: number, deep: number): [Seg, House] => [[a, z], W => F(S, e, only([W / 2], 1.15, S.map((_, i) => i)), {windows: [win(W / 2, 1.1, 1.0, 2.9)]}, {heads: FLAT, gutter: 'coping', slope: flat(e), foot: Math.min(4, S[0].sill - 0.3), deep})];
 /** The white canopy over the shops of the 1923 blocks. */
 export const canopy = (y = 3.98): Piece => (p, W) => p.box(0, W, y, y + 0.18, 0, 0.55, TRIM);
 
@@ -48,7 +54,9 @@ const baerle2: Build = (_w, _d, b) => {
     [[[22.85, 14.59], [19.9, 7.85]], W => F(fl([[4.7, 7.2], [8.4, 10.8], [11.9, 14.0]]), 15.0, b3([1.6, 3.8, 5.8], 1.2, 9), sh(W, 'R', 'dark'), {k: R, heads: same('white'), gutter: 'coping', more: all(cornice(15.0, 0.9), whiteBalcony(3.8, 2.0, 4.2), whiteBalcony(3.8, 2.0, 7.9), whiteBalcony(3.8, 2.0, 11.4)), r: [[tall(1.5), 3.8]]})],
     [[[25.62, 21.36], [22.7, 14.65]], W => F(fl([[4.8, 7.3], [8.6, 10.8], [12.0, 13.8]]), 15.0, b3([1.6, 3.7, 5.8], 1.2, 1, 0, 2.0).map(q => q.door === undefined ? q : {...q, floors: [0]}).concat(only([3.7], 1.2, [1, 2])), sh(W, 'L', 'dark'), {k: R, gutter: 'coping', more: all(cornice(15.0, 0.9), quoins([0.35, W - 0.35], 4.2, 14.0, TRIM), panel(2.75, 4.65, 4.1, 11.3, TRIM, [[3.7, 1.22]], [[4.4, 7.32], [8.58, 10.82]])), r: [[tall(1.5), 3.7]]})],
     [[[28.71, 28.14], [25.62, 21.36]], () => F(fl([[5.0, 7.5], [8.7, 10.9]]), 12.9, b3([1.5, 3.7, 6.0], 1.2, 9), {paint: [[0.05, 7.4]], col: 'stone', shops: [S(0.9, 4.5, 'stone')], doors: doors(5.3, 1, 'dark', 1.0)}, {k: R, heads: same('white'), gutter: 'coping', more: all(cornice(12.9, 0.9), whiteBalcony(3.7, 2.4, 4.5)), r: [[tall(2.6), 3.7]]})],
-    rear([-2.4, -6.9], [0.4, -0.7], S2, 15.9, [1.7, 5.0], [1.7], BLACK),
+    rear([-2.4, -6.9], [0.4, -0.7], S2, 15.9, [1.7, 5.0], [1.7], BLACK, [1.7]),
+    // The glass showroom on the Vossiusstraat, one storey high.
+    shed([-0.9, -3.48], [-11.39, 1.25], 4.0, 10.6, () => ({paint: [[0.05, 11.7]], col: 'dark', shops: [S(0.7, 4.2, GREY, 2.9), S(4.8, 9.6, GREY, 2.9)], doors: doors(10.0, 1, GREY, 1.0)}), BLACK, true),
   ]));;
   cornerBody(b, [m, c, z], 7, flat(15.9), BLACK); footing(b, [m, c, z], 7);
 };
@@ -131,7 +139,8 @@ const baerle120: Build = (_w, _d, b) => {
     [[[11.57, 6.47], [9.26, 0.92]], W => F(S120, 15.0, b3([1.3, 3.05, 4.8], 1.2, 1, 0, 1.8), sh(W, 'N', PAINT), {foot: 4.7, heads: FLAT, more: awnings([W / 2], 5.2, 2.6, 'dark', 0.55, 1.0), r: [[tall(2.9), 3.05]], up: 1.9, dormers: [1.0]})],
     [[[9.26, 0.92], c], W => F(S120, 15.0, b3([1.5, 3.4, 5.3], 1.2, 1, 0, 1.8), sh(W, 'N', PAINT), {...BARE, foot: 4.7, heads: FLAT, more: awnings([W / 2], 6.3, 2.6, 'dark', 0.55, 1.0), r: [[tall(2.9), 3.4]], up: 1.9, dormers: [1.4]})],
     [[c, z], F(S120, 15.0, [{t: 3.5, w: 2.1}, {t: 8.7, w: 2.1}, {t: 12.7, w: 1.2}], {paint: [[0.05, 14.7]], col: PAINT, shops: [S(0.5, 6.9, PAINT), S(7.5, 14.2, PAINT)]}, {...BARE, foot: 4.7, heads: FLAT, more: awnings([7.4], 14.2, 2.6, 'dark', 0.55, 1.2), up: 1.9, dormers: [4, 7.4, 11]})],
-    rear([-7.3, -0.1], [-4.85, 5.95], S120, 15.0, [1.4, 4.7], [4.0]),
+    rear([-7.3, -0.1], [-4.85, 5.95], S120, 15.0, [1.4, 4.7], [4.0], B, []),
+    shed([-6.96, -0.26], [-11.84, 1.65], 4.2, 7.0, () => ({doors: doors(1.0, 1, PAINT, 0.95), windows: [win(3.5, 1.2, 1.0, 3.2)]})),
   ]);
   cornerBody(b, [a, k, j], 6, tiled(13.9, 1.8), B); cornerBody(b, [[9.26, 0.92], c, z], 6.5, tiled(15.0, 1.9), B);
 };
@@ -150,7 +159,8 @@ const baerle136: Build = (_w, _d, b) => {
     [[[11.58, -1.19], c], W => F(S136, 16.1, [{t: 1.2, w: 1.15}, {t: 4.1, w: 2.1, door: 0, wide: 2.8}], raised(W, 'L'), {...o, ...BARE, r: [[timbered(4.2, 2.1), 4.1]]})],
     [[c, z], F(S136, 16.1, [...only([1.2], 1.05, [0, 1]), ...only([6.4], 1.15, [0])], {windows: [win(1.2, 1.1, 1.9, 4.2), win(7.2, 1.7, 2.0, 2.7), win(10.9, 1.2, 1.8, 4.4)]}, {...BARE, foot: 5.0, heads: FLAT, up: 2.3})],
     rear([3.6, 9.5], [10.1, 25.6], S136, 16.1, [1.6, 4.4, 7.4, 10.0, 13.2, 15.8], [4.4, 10.0, 15.0]),
-    rear([-3.1, -2.0], [-0.75, 3.8], S136, 16.1, [1.2], [3.8]),
+    rear([-3.1, -2.0], [-0.75, 3.8], S136, 16.1, [1.2], [3.8], B, []),
+    shed([-3.41, -2.94], [-9.92, -0.46], 3.4, 7.0, () => ({doors: doors(4.0, 2, GREY, 0.9), windows: [win(1.9, 1.1, 1.0, 2.4)]}), B, true),
   ]);
   cornerBody(b, [m, k, j], 7, tiled(16.1, 2.3), B); cornerBody(b, [[11.58, -1.19], c, z], 7, tiled(16.1, 2.3), B);
 };
@@ -169,7 +179,10 @@ const baerle148: Build = (_w, _d, b) => {
     [[p0, c], W => F(S148, 13.6, b3([1.3, 3.4], 1.15, 9), {paint: [[1.5, W - 0.05]], col: 'dark', shops: [S(1.7, W - 0.4, 'dark')], doors: doors(0.4, 1, 'dark', 0.85)}, {...BARE, foot: 5.0, r: [[lid(2.2, 1.6), 2.4]], up: 2.2})],
     [[c, d], F(S148, 13.6, [], {paint: [[0.05, 1.6]], col: 'dark', doors: doors(0.35, 1, 'dark', 0.95)}, {...BARE, foot: 5.0, oriels: [{...white(0.82, 1.5, [0, 1], 0.5), up: 13.0}], up: 2.2})],
     [[d, z], F(S148, 13.6, [...b3([8.4, 11.2, 14.9], 1.15, 9), {t: 13.0, w: 1.15, door: 0, wide: 2.6}, {t: 17.6, w: 1.9}], {paint: [[0.9, 5.3]], col: 'dark', shops: [S(1.3, 5.0, 'dark')], windows: [8.4, 11.2, 13.0, 14.9, 17.4].map(t => win(t, 1.15, 2.3, 4.5))}, {...BARE, foot: 5.0, r: [[tall(2.4), 17.6]], more: basement([8.4, 11.2, 13.0, 14.9, 17.4], 1.1, 0.4, 1.3), up: 2.2})],
-    rear([9.9, 42.65], [12.2, 48.15], S162, 16.2, [1.2], [3.8]),
+    rear([9.9, 42.65], [12.2, 48.15], S162, 16.2, [1.2], [3.8], B, [1.2]),
+    // Behind the row, along the building site on the Ruysdaelstraat.
+    rear([10.36, 30.76], [14.26, 39.96], S156, 16.2, [2.6, 5.0, 8.2], [5.0], B, []),
+    shed([7.63, 45.63], [8.6, 48.71], 4.0, 3.2), shed([7.88, 34.12], [9.2, 37.87], 4.4, 4.6), shed([6.84, 31.26], [7.88, 34.12], 4.4, 4.0), wing([3.83, 28.18], [5.08, 31.82], S156, 16.2, 7.2),
   ]);
   cornerBody(b, [a, e, f, g], 6, tiled(16.2, 1.6), B); cornerBody(b, [p0, c, d, z], 4.5, tiled(13.6, 2.2), B);
 };
@@ -262,6 +275,8 @@ const baerle49: Build = (_w, _d, b) => {
     [[[22.71, 59.34], [25.09, 65.08]], F(fl([[5.5, 7.7], [9.4, 11.4], [12.7, 14.4]]), 15.9, [{t: 0.75, w: 0.85}, {t: 2.95, w: 2.1, door: 1, wide: 3.0}, {t: 5.2, w: 1.0}], {doors: doors(4.7, 1, 'dark', 1.0), windows: [win(1.3, 1.4, 1.2, 3.4), win(3.2, 1.4, 1.2, 3.4)]}, {foot: 4.5, heads: same('blocks'), gutter: 'coping', slope: flat(15.9)})],
     rear([27.8, 43.5], [25.3, 37.5], S53, 14.4, [1.3, 3.4, 5.3], [], R),
     rear([36.1, 60.4], [29.25, 43.85], fl([[5.3, 7.5], [8.8, 10.9], [11.9, 14.0]]), 15.9, [1.5, 4.0, 6.8, 9.8, 12.6, 16.0], [4.0, 9.8, 15.2]),
+    // The doctors' practice in the yard on the Moreelsestraat.
+    shed([43.76, 45.92], [31.29, 42.36], 3.7, 4.9, () => ({doors: [...doors(4.0, 2, 'dark', 0.72), ...doors(10.0, 1, 'dark', 0.9)], windows: [win(2.6, 1.9, 0.4, 2.6), win(8.9, 1.6, 0.5, 2.6)]}), WB, true),
     [[[-3.53, 10.96], [7.2, 6.4]], F(fl([[5.2, 7.4], [8.9, 11.2]]), 12.4, [{t: 1.6, w: 1.9, door: 0, wide: 2.9, floors: [0]}, {t: 1.6, w: 1.9, floors: [1]}, {t: 4.1, w: 1.15}, {t: 6.2, w: 1.1}, {t: 8.3, w: 1.15, door: 1, floors: [1]}, {t: 10.7, w: 1.1}], {paint: [[0.05, 11.55]], col: 'green', shops: [S(0.4, 4.6, 'green'), S(6.6, 11.2, 'green')], doors: doors(5.1, 1, 'red', 1.0)}, {...BARE, foot: 4.5, heads: same('arch'), gutter: 'coping', oriels: [white(8.3, 1.8, [0])]})],
   ]);
   cornerBody(b, [s, c, d], 6.5, flat(14.4), R); cornerBody(b, [[-5.86, 5.33], [-3.53, 10.96], [7.2, 6.4]], 6.05, tiled(12.4, 1.4), B);
@@ -291,6 +306,9 @@ const baerle69: Build = (_w, _d, b) => {
     [[y, d], W => wide(W, 0, 'L')],
     [[d, z], F(S69, 16.0, [...only([0.95], 1.1, [1]), ...only([5.5], 1.1, [0])], {windows: [win(1.0, 1.1, 1.8, 4.0)]}, {...o, ...BARE, more: cornice(16.0, 0.5)})],
     rear([17.1, 33.3], [14.6, 27.3], S69, 16.0, [1.4], [4.2]),
+    // The back over the gardens, seen from both side streets.
+    rear([3.77, 2.4], [1.3, -3.4], S69, 16.0, [2.4], [2.4]), rear([11.6, 23.9], [4.3, 6.8], S69, 16.0, [1.6, 4.6, 7.4, 10.8, 13.8, 16.8], [4.6, 13.8]),
+    wing([16.87, 26.06], [15.56, 23.09], S69, 16.0, 3.6), wing([7.61, 4.46], [6.36, 1.48], S69, 16.0, 4.6),
   ]);
   cornerBody(b, [s, c, [-8.12, 6.96]], 6.6, tiled(16.0, 2.3), B); cornerBody(b, [y, d, z], 6.6, tiled(16.0, 2.3), B);
 };

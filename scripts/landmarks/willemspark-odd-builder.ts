@@ -9,7 +9,7 @@ import {BRICK, doors, GREY, PAINT, TRIM, win} from './amsterdam-1910-row';
 import {all, balustrade, basement, cornice, type Line, type Piece} from './amsterdam-1870-row';
 import {awnings, cornerBody} from './amsterdam-1930-row';
 import {lid, type House, type Roof} from './java-builder';
-import {arch, B, b3, BARE, BLACK, type Build, F, fl, flat, footing, founded, type O, only, R, rows, S, same, tall, tiled, top, WB, white} from './amsterdam-1890-row';
+import {arch, B, b3, BARE, BLACK, type Build, F, fl, flat, footing, founded, type O, only, R, rows, S, same, type Seg, tall, tiled, top, WB, white} from './amsterdam-1890-row';
 import {barn, row} from './ceintuur-kit';
 import {hips, longCorner, flight, front, high, N as house, sold, spire, stair, whole, up, type Ground, type N as Q} from './willemspark-kit';
 
@@ -111,16 +111,26 @@ const wpw59: Build = (_w, _d, b) => {
 };
 /* Round the corner with the Cornelis Schuytstraat: cafe corners, whitewashed corner houses and a tall house with a bay. */
 const S73 = fl([[5.1, 6.7], [7.7, 9.3]]);
+const KIOSK: P2[] = [[-20.88, 3.26], [-17.49, 1.69], [-19.08, -1.73], [-22.54, -0.15]];
 const wpw73: Build = (_w, _d, b) => {
   const a: P2 = [1.8, -13.1], c: P2 = [-3.95, -12.3], d: P2 = [-4.71, -11.62], z: P2 = [-5.78, -5.54], m: P2 = [-3.94, -3.3], y: P2 = [-5.3, 4.45], r: P2 = [4.4, 0.3], s75 = fl([[5.7, 7.8], [8.9, 10.9]]), o: O = {...BARE, k: B, band: true, heads: WHITE, more: cornice(10.8, 0.9), gutter: 'coping', foot: 4.3};
-  run(b, founded(hips([
+  run(b, founded([...hips([
     [[a, c], W => F(S73, 10.8, b3([1.2, 3.0, 4.8], 1.1, 9), {paint: [[0.05, W - 0.05]], col: PAINT, shops: [S(0.5, W - 0.5, PAINT)]}, {...o, r: [[tall(1.5), 3.0]]})],
     [[c, d], F(S73, 10.8, only([0.5], 0.7, [0, 1]), {paint: [[0.05, 0.97]], col: PAINT}, o)],
     [[d, z], W => F(S73, 10.8, b3([0.9, 2.55, 4.2, 5.6], 1.0, 9), {paint: [[0.05, W - 0.05]], col: PAINT, shops: [S(0.4, W - 0.4, PAINT)]}, {...o, r: [[tall(1.5), 2.6]], more: all(cornice(10.8, 0.9), awnings([W / 2], W - 1, 4.05, 'bronze', 0.3, 0.9))})],
     [[m, y], W => F(s75, 12.4, b3([1.7, 3.9, 6.0], 1.15, 9), {paint: [[0.05, W - 0.05]], col: GREY, shops: [S(0.4, 5.0, GREY)], doors: doors(6.0, 1, DARK, 1.0)}, {...o, foot: 4.4, more: all(cornice(12.4, 0.9), awnings([2.7], 4.8, 4.05, 'gold', 0.3, 1.0)), r: [[tall(1.7), 1.7]], dormers: [5.6]})],
     [[y, r], side(s75, 12.4, [2.0, 5.0, 8.0], [1.2, 3.4], {k: B, foot: 4.4, more: cornice(12.4, 0.9)})],
-  ], 1.8)));
+  ], 1.8),
+    // The little transformer house on the corner, with its posters and its wide slate eaves.
+    ...KIOSK.map((q, i): [Seg, House] => [[q, KIOSK[(i + 1) % 4]], W => F(fl([[3.6, 3.7]], 0.02), 4.2, [], i ? {} : {doors: doors(0.75, 2, 'green', 0.8)}, {...BARE, k: B, foot: 3.4, gutter: 'coping', slope: flat(4.2), more: p => {
+      p.box(-0.45, W + 0.45, 4.2, 4.34, -0.2, 0.45, 'slate');
+      p.tris([[-0.45, 4.34, 0.45], [W + 0.45, 4.34, 0.45], [W / 2, 5.1, -W / 2]], 'slate');
+      if (!i) { p.box(W / 2 - 0.55, W / 2 + 0.55, 4.85, 5.4, -W / 2 - 0.4, -W / 2 + 0.4, 'stone'); p.box(W / 2 - 0.65, W / 2 + 0.65, 5.4, 5.5, -W / 2 - 0.5, -W / 2 + 0.5, 'slate'); }
+      for (const [n, s] of (i ? [0.7, 1.87, 3.04] : [3.1]).entries()) { p.box(s - 0.45, s + 0.45, 1.1, 2.8, 0, 0.05, 'stone'); p.box(s - 0.38, s + 0.38, 1.18, 2.72, 0.05, 0.06, (['ochre', 'pink', 'blue'] as const)[n]); }
+    }})]),
+  ]));
   bodies(b, [[[a, c, d, z], 6, 10.8, B, 1.8], [[m, y, r], 5, 12.4, B, 1.8]]);
+  whole(b, KIOSK, flat(4.1), B, 4);
 };
 const S77 = fl([[4.2, 6.1], [7.7, 9.6]]);
 const wpw77: Build = (_w, _d, b) => {
