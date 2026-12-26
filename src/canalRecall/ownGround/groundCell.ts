@@ -849,7 +849,9 @@ export function buildCell(input: CellInput): BuiltCell {
   // Under a flush road piece the land and the grass fills go down (sinkUnderFlush.ts).
   const flushRoadAt = (x: number, y: number) => { const k = roadCover!.find(x, y); return k >= 0 && roadIndex!.records[k].f === 1 && roadIndex!.records[k].h === 0 && roadDrawn!(k); };
   const roadDrawnAt = (x: number, y: number) => { const k = roadCover!.find(x, y); return k >= 0 && roadDrawn!(k); };
-  const roadGroundAt = (x: number, y: number) => { const k = roadCover!.find(x, y); return k >= 0 && roadIndex!.records[k].h === 0 && roadDrawn!(k); };
+  /** And where an OSM car park or square lay over a surveyed street (offStreets): the land came through the bricks there as well. */
+  const inPaved = insideRings(areas.filter(a => a.kind === 'paved' || !['park', 'wood', 'garden', undefined].includes(areaLayer[a.kind])).flatMap(a => a.rings.slice(0, 1).map(r => r.slice(0, -1).map(input.project))));
+  const roadGroundAt = (x: number, y: number) => { const k = roadCover!.find(x, y); return k >= 0 && roadIndex!.records[k].h === 0 && roadDrawn!(k) && (roadIndex!.records[k].f === 1 || inPaved(x, y)); };
   const underFlush = !!(roadIndex && roadCover && roadDrawn);
   // The land lies under the green as well, and a fill goes no further down than the land did, or the land would show through it.
   if (underFlush && landMesh.indices.length) landMesh = sinkUnderFlush(landMesh, roadGroundAt, (x, y) => roadDrawnAt(x, y) || (!!cover && cover.find(x, y) >= 0) || inGreenUnion(x, y), FLUSH_SINK_VISIBLE_M);

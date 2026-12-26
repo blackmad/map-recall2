@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import type { MeshArrays } from './drape.js';
 import { toLocal } from './gameFrame.js';
 import { buildCell } from './groundCell.js';
 import { GroundStore } from './groundStore.js';
@@ -11,7 +10,7 @@ import { buildStreets, prepareWays } from './streets.js';
 import type { Vec2 } from './surface.js';
 
 /** Height of a layer at a point, its highest triangle there; NaN where it has none. */
-const heightOf = ({ positions: p, indices }: MeshArrays, x: number, y: number): number => {
+const heightOf = ({ positions: p, indices }: { positions: ArrayLike<number>; indices: ArrayLike<number> }, x: number, y: number): number => {
   let z = NaN;
   for (let t = 0; t < indices.length; t += 3) {
     const [a, b, c] = [indices[t] * 3, indices[t + 1] * 3, indices[t + 2] * 3];
@@ -28,7 +27,7 @@ test('a street from OSM gives way to a surveyed paved yard, and runs on beside i
   const index = new RoadIndex([]), area = (yard?: (x: number, y: number) => boolean) => {
     const out = buildStreets(ways, () => 0, { roads: { index, covered: new Set<number>(), ...(yard ? { yard } : {}) } });
     let on = 0, off = 0;
-    for (const m of [out.klinker, out.asphalt, out.brick]) if (m) for (let t = 0; t < m.indices.length; t += 3) {
+    for (const m of [out.klinker, out.asphalt]) for (let t = 0; t < m.indices.length; t += 3) {
       const [a, b, c] = [0, 1, 2].map(k => m.indices[t + k] * 3), p = m.positions, y = (p[a + 1] + p[b + 1] + p[c + 1]) / 3;
       const s = Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[c] - p[a]) * (p[b + 1] - p[a + 1])) / 2;
       if (y > 0) on += s; else off += s;

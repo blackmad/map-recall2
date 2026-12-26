@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Car parks, squares and yard roads from the open map stop at the survey (2026-12-26)
+
+- **Why:** asphalt patches and paving slabs came up through the brick quay at the Oosterdok (52.3723,4.910186), and dark strips lay in the paving of a yard (David's older note 9b6ab131,
+  52.3586,4.87925).
+- **Cause:** the same ground drawn twice, a few centimetres apart. The Oosterdok: OSM's car park lies over the surveyed street, and only triangles wholly over the street were left
+  out, so the ones half over it stayed. The slabs were the bare land, higher than the street where the quay slopes. The yard: OSM bands give way to surveyed streets, not to surveyed yards.
+- **Fix:** a paved OSM fill is cut at the surveyed streets (`offStreets`, groundCell.ts); the land goes down under every surveyed street, not only under the flush ones
+  (`sinkUnderFlush`); an OSM band gives way to a paved yard that has most of its width (`RoadsOption.yard`).
+- **Citywide:** 1,897 car parks and squares in 225 squares lay partly over a surveyed street (2.18 km2); 916 ways in 146 squares ran over a paved yard (46.6 km, 62 of them named).
+- **Look for the cause in Node:** `build-views.ts` with `see-ground.ts` showed both in a minute; hiding layers in the page did not find the car park, because the area fills are not one of its switches.
+
 ## The ground stays under a bridge, and railway paths off the water (2026-12-26)
 
 - **Why:** two of David's older notes still showed. Jan van Galenstraat (beb400ef, 52.37247,4.84170): a jagged kerb straight across the road where it runs on to the bridge over the A10.
@@ -7,9 +18,10 @@
 - **Cause, the kerb:** the paved slope under the bridge climbs to the deck, and drawn 12 cm over the land it came up through the road. **The strips:** the survey files the service
   paths up on a railway bridge as paving of level 1. No road deck is there, but there is water, and paving over water was drawn at street level.
 - **Fix** (`underStanding.ts`): a ground polygon that rises through a standing deck is cut 30 cm under it (`cutAbove`); a street rises over its last 2 m to the deck it runs on to when
-  the two end at most 45 cm apart (`meetDecks`); a level 1 polygon with 60 % of its area along bridge tracks and no deck is not drawn (`onRailway`). A gap piece at a deck's end is
+  the two end at most 45 cm apart (`meetDecks`); a level 1 polygon along bridge tracks, over water and on no deck, is not drawn (`onRailway`; over land the ground was fitted to such strips, and hiding them made two
+  viaduct records worse). A gap piece at a deck's end is
   dropped only where the deck stands a metre or more over it: a bit of the cycle path went missing there.
-- **Citywide:** 628 pieces of paving in 119 of 272 squares with bridges came up through a deck (3,147 m2); 65 railway paths in 16 squares.
+- **Citywide:** 280 pieces of paving in 79 of 272 squares with bridges came up through a deck (3,130 m2); 53 railway paths in 16 squares.
 - **Speed:** asking every point of every polygon for the deck above made a square four to six times as slow. The standing decks are put on a 0.5 m grid once: as fast as before.
 - **A kerb can hide a pit.** At 52.31157,4.950703 the same kerb covered a hole where the road falls off the end of a skew deck, so it stays there (`fallsAway`, TODO). The survey map
   no longer asks for the railway paths. No counter is over its ceiling in the 7 gate cells; 3_-7 lost its blocked street.
