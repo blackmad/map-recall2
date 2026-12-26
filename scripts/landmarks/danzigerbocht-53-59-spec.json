@@ -31,5 +31,29 @@
   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00053/",
   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
  },
- "northOffsetDegrees": -0.41
+ "northOffsetDegrees": -0.41,
+ "throughPassages": [
+  {
+   "axisBearing": 117,
+   "corridor": [
+    [
+     18.47,
+     10.0
+    ],
+    [
+     20.43,
+     6.07
+    ],
+    [
+     -22.77,
+     -15.53
+    ],
+    [
+     -24.74,
+     -11.6
+    ]
+   ],
+   "evidence": "OSM way 848812240 (highway=service, tunnel=building_passage) runs through the hall from end to end"
+  }
+ ]
 }

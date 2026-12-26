@@ -22,9 +22,9 @@ export function buildKoivistokade3(_w: number, _d: number, b: BuildingTools) {
     ...[[0.4, 4.7], [5, 8.4], [8.7, 12], [12.3, 15.6], [15.9, 19.7]].flatMap(([a, z]) => strip(48.4, 54, a, z, 1.2))], {railC: 'dark', copingBack: true, coping: [0.4, 0.06, 'stone'], boxes: [[7.7, 13, 0.3, 7, 0.25, 'stone'], [0.3, 7.2, 4, 4.25, 1.2, 'stone']]});
   const SOUTH = sheet('concrete', [bay(2.75, 4.7, 0.05, 4.9, 1.6), ...strip(8, 17.9, 9.2, 12.3, 1.2), ...strip(8, 17.9, 12.7, 15.9, 1.2), ...windows([8.7, 10.1, 11.5, 12.9, 14.3, 15.7, 17.1], 0.6, 1.6, 7.2, 1)], {copingBack: true, coping: [0.4, 0.06, 'stone'], boxes: [[7.7, 18.05, 16, 16.35, 0.3, 'dark']]});
   const EAST = {d: sheet('concrete', [...strip(0.3, 9.5, 9.5, 12.3, 1.2), ...strip(0.3, 9.5, 12.7, 15.9, 1.2), ...strip(12, 53, 10, 12.2, 1.6), ...strip(12, 53, 13.2, 15.6, 1.6), ...strip(12, 53, 16.8, 19.4, 1.6)], {copingBack: true, coping: [0.4, 0.06, 'stone']}), from: 0};
-  buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: 20.9, c: 'concrete', sink: 0, walls: [WEST, SOUTH, EAST, 'plain']});
+  buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: 20.9, c: 'concrete', sink: 0.6, walls: [WEST, SOUTH, EAST, 'plain']});
   const low: P2[] = [Q(T - 0.02, V - 0.06), [-576.6, 461.4], [-578.5, 467.9], [-572.4, 469.6], [-585.7, 515.4], Q(0.02, V - 0.06)];
-  buildMass(b, at, {ring: low, top: 9.15, c: 'concrete', walls: [sheet('concrete', windows([0.9, 2.3, 3.7, 5.1], 0.6, 1.6, 7.2, 1)), 'plain', sheet('concrete', [{t: 3, w: 5, y: [0.05, 2.6], kind: 'gate'}], {gate: 'bronze'}), 'plain', 'plain', 'plain']});
+  buildMass(b, at, {ring: low, top: 9.15, c: 'concrete', sink: 0.6, walls: [sheet('concrete', windows([0.9, 2.3, 3.7, 5.1], 0.6, 1.6, 7.2, 1)), 'plain', sheet('concrete', [{t: 3, w: 5, y: [0.05, 2.6], kind: 'gate'}], {gate: 'bronze'}), 'plain', 'plain', 'plain']});
   // joints between the concrete panels of the south wall
   const S = front(at, Q(T, 0), Q(T, V)); for (const y of [7.6, 10.4, 13.1, 15.8, 18.4]) box(b, S, 0.1, 7.6, y, y + 0.05, 0, 0.045, 'dark');
   buildMass(b, at, {ring: slab(Q, 24, 31, 6, 12), y0: 20.85, top: 23, c: 'stone', walls: ['plain', 'plain', 'plain', 'plain']});
@@ -38,7 +38,7 @@ export function buildDanzigerkade11(_w: number, _d: number, b: BuildingTools) {
   const SOUTH = sheet('concrete', [...strip(0.2, 5.4, 0.2, 4.4, 1.7), ...strip(0.2, 5.4, 4.7, 8.6, 1.7), ...strip(10.8, 41.4, 6, 8, 4.4, wood), ...strip(41.6, 52, 6, 8, 1.7), ...strip(10.8, 31.4, 1.4, 4, 4.4, wood), {t: 34.4, w: 5, y: [0.5, 3.7], kind: 'door', c: 'brick'}, ...strip(37.4, 47, 1, 3.8, 4.4, wood)], {boxes: [[31.8, 37, 0.02, 0.4, 1.2, 'concrete']]});
   const EAST = sheet('concrete', [...strip(0.2, 33.8, 6, 8, 1.8), {t: 8.4, w: 5, y: [1.1, 3.8], ...wood, cols: 1}, {t: 16.9, w: 3.8, y: [0.3, 4.1], kind: 'door', c: 'brick'}, {t: 25.2, w: 3.8, y: [0.06, 3.8], kind: 'gate'}, {t: 31.2, w: 4.4, y: [0.06, 3.8], kind: 'gate'}], {gate: 'brick', boxes: [[15, 18.8, 0.02, 0.28, 0.9, 'concrete']]});
   const NORTH = sheet('concrete', [...[4.6, 13, 21.4, 29.8, 38.2, 46.6].map((t): Item => ({t, w: 8, y: [0.4, 4.7], kind: 'void', deep: 3.4, c: 'dark'})), ...strip(0.4, 52.1, 5.4, 9.4, 2)]);
-  buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: 10, c: 'concrete', walls: [SOUTH, EAST, NORTH, 'plain']});
+  buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: 10, c: 'concrete', sink: 0.6, walls: [SOUTH, EAST, NORTH, 'plain']});
   // the wing behind the fins, over the whole depth at the west end
   const W = 22.9, wing = slab(Q, 0, W, 0, V), glass = (len: number) => sheet('stone', [...strip(0.2, len - 0.2, 10.2, 13.2, 1.5), ...strip(0.2, len - 0.2, 13.9, 17.2, 1.5), ...strip(0.2, len - 0.2, 17.6, 21.2, 1.5)], {boxes: [[0, len, 13.3, 13.8, 0.35, 'brick'], [0, len, 17.25, 17.55, 0.2, 'brick']]});
   buildMass(b, at, {ring: wing, y0: 10, top: 21.6, c: 'stone', walls: [glass(W), sheet('stone', strip(0.2, V - 0.2, 17.9, 21.2, 1.5)), glass(W), glass(V)]});
@@ -81,8 +81,8 @@ export function buildDanzigerkade17(_w: number, _d: number, b: BuildingTools) {
 /** DANZIGERKADE 3 (pand 0363100012129144, 2004): ten metres of glass between two bigger offices, a concrete balcony on every storey, front and rear alike. */
 export function buildDanzigerkade3(_w: number, _d: number, b: BuildingTools) {
   const at = placer(danzigerkade3.anchor), Q = plot([-454.45, 277.75], [-457.1, 286.95]), T = 9.57, V = 19.15, fl = [4, 7.1, 10.2, 13.3]; beginParts();
-  const wall = (entry: Item[]) => sheet('dark', [...entry, ...fl.flatMap((y, k) => strip(0.1, T - 0.7, y + 0.15, (fl[k + 1] ?? 16.3) - 0.35, 1.05, {max: 14}))]);
-  buildMass(b, at, {ring: slab(Q, 0.3, T - 0.3, 1.3, V - 1.3), top: 16.3, c: 'dark', walls: [wall([...strip(0.1, 5.4, 0.1, 3.6, 1.2), {t: 6.5, w: 1.8, y: [0.06, 2.6], kind: 'door', c: 'dark'}, ...strip(7.6, 8.9, 0.1, 3.6, 1.2)]), 'none', wall(strip(0.1, T - 0.7, 0.1, 3.6, 1.2)), 'none']});
+  const wall = (entry: Item[]) => sheet('greyBrick', [...entry, ...fl.flatMap((y, k) => strip(0.1, T - 0.7, y + 0.15, (fl[k + 1] ?? 16.3) - 0.35, 1.05, {max: 14}))]);
+  buildMass(b, at, {ring: slab(Q, 0.3, T - 0.3, 1.3, V - 1.3), top: 16.3, c: 'greyBrick', walls: [wall([...strip(0.1, 5.4, 0.1, 3.6, 1.2), {t: 6.5, w: 1.8, y: [0.06, 2.6], kind: 'door', c: 'dark'}, ...strip(7.6, 8.9, 0.1, 3.6, 1.2)]), 'none', wall(strip(0.1, T - 0.7, 0.1, 3.6, 1.2)), 'none']});
   for (const t of [0, T - 0.3]) buildMass(b, at, {ring: slab(Q, t, t + 0.3, 0, V), top: 16.5, c: 'concrete', walls: ['plain', 'plain', 'plain', 'plain']});
   for (const [A, B] of [[Q(0, 0), Q(T, 0)], [Q(T, V), Q(0, V)]] as [P2, P2][]) {
     const F = front(at, A, B); for (const y of [...fl, 16.2]) box(b, F, 0.31, T - 0.31, y - 0.3, y, -1.29, 0.1, 'concrete');

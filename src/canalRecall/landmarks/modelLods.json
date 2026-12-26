@@ -20510,5 +20510,193 @@
       "bytes": 5448,
       "triangles": 85
     }
+  },
+  "danzigerkade-11": {
+    "sourceHash": "583fe6d03a37730b",
+    "buildVersion": 2,
+    "bytes": 34576,
+    "triangles": 1660,
+    "lod2": {
+      "sourceHash": "583fe6d03a37730b",
+      "buildVersion": 6,
+      "bytes": 10244,
+      "triangles": 333
+    }
+  },
+  "danzigerkade-3": {
+    "lod2": {
+      "sourceHash": "33abade0890673e1",
+      "buildVersion": 6,
+      "bytes": 4660,
+      "triangles": 70
+    }
+  },
+  "koivistokade-36": {
+    "sourceHash": "68d18e8f9041fae4",
+    "buildVersion": 2,
+    "bytes": 33312,
+    "triangles": 1523,
+    "lod2": {
+      "sourceHash": "68d18e8f9041fae4",
+      "buildVersion": 6,
+      "bytes": 17352,
+      "triangles": 782
+    }
+  },
+  "koivistokade-3": {
+    "sourceHash": "67fd207d58a54aa7",
+    "buildVersion": 2,
+    "bytes": 28552,
+    "triangles": 1402,
+    "lod2": {
+      "sourceHash": "67fd207d58a54aa7",
+      "buildVersion": 6,
+      "bytes": 10348,
+      "triangles": 400
+    }
+  },
+  "danzigerkade-1": {
+    "lod2": {
+      "sourceHash": "e142a2501451786b",
+      "buildVersion": 6,
+      "bytes": 6416,
+      "triangles": 123
+    }
+  },
+  "danzigerbocht-35": {
+    "lod2": {
+      "sourceHash": "3670768f9efbe740",
+      "buildVersion": 6,
+      "bytes": 5892,
+      "triangles": 112
+    }
+  },
+  "danzigerbocht-21-27": {
+    "sourceHash": "9a9ec9fd3fc81598",
+    "buildVersion": 2,
+    "bytes": 31952,
+    "triangles": 1225,
+    "lod2": {
+      "sourceHash": "9a9ec9fd3fc81598",
+      "buildVersion": 6,
+      "bytes": 9836,
+      "triangles": 310
+    }
+  },
+  "archangelkade-9-21": {
+    "sourceHash": "770f07fab012f2db",
+    "buildVersion": 2,
+    "bytes": 34208,
+    "triangles": 1466,
+    "lod2": {
+      "sourceHash": "770f07fab012f2db",
+      "buildVersion": 6,
+      "bytes": 10672,
+      "triangles": 390
+    }
+  },
+  "rigakade-12": {
+    "lod2": {
+      "sourceHash": "8259102cbfd2ff2a",
+      "buildVersion": 6,
+      "bytes": 5212,
+      "triangles": 67
+    }
+  },
+  "archangelkade-23-31": {
+    "sourceHash": "b6ab13d7878d6cfb",
+    "buildVersion": 2,
+    "bytes": 42240,
+    "triangles": 2157,
+    "lod2": {
+      "sourceHash": "b6ab13d7878d6cfb",
+      "buildVersion": 6,
+      "bytes": 12788,
+      "triangles": 516
+    }
+  },
+  "danzigerbocht-15-17": {
+    "lod2": {
+      "sourceHash": "f08c4b806a7b7bbe",
+      "buildVersion": 6,
+      "bytes": 7580,
+      "triangles": 207
+    }
+  },
+  "danzigerkade-17": {
+    "lod2": {
+      "sourceHash": "834de9c2ead0e087",
+      "buildVersion": 6,
+      "bytes": 6952,
+      "triangles": 196
+    }
+  },
+  "danzigerkade-8": {
+    "lod2": {
+      "sourceHash": "90ae8878a7b5b5e6",
+      "buildVersion": 6,
+      "bytes": 5896,
+      "triangles": 128
+    }
+  },
+  "danzigerkade-25": {
+    "lod2": {
+      "sourceHash": "32081d8050a24906",
+      "buildVersion": 6,
+      "bytes": 5676,
+      "triangles": 123
+    }
+  },
+  "minervahavenweg-17-19": {
+    "lod2": {
+      "sourceHash": "afcc88fcb434dae4",
+      "buildVersion": 6,
+      "bytes": 6864,
+      "triangles": 125
+    }
+  },
+  "danzigerbocht-53-59": {
+    "sourceHash": "a0a317e143cb07be",
+    "buildVersion": 2,
+    "bytes": 25068,
+    "triangles": 970,
+    "lod2": {
+      "sourceHash": "a0a317e143cb07be",
+      "buildVersion": 6,
+      "bytes": 8700,
+      "triangles": 242
+    }
+  },
+  "rigakade-29-37": {
+    "sourceHash": "b4beddfff8b89712",
+    "buildVersion": 2,
+    "bytes": 35848,
+    "triangles": 1543,
+    "lod2": {
+      "sourceHash": "b4beddfff8b89712",
+      "buildVersion": 6,
+      "bytes": 11492,
+      "triangles": 436
+    }
+  },
+  "rigakade-39-41": {
+    "lod2": {
+      "sourceHash": "0223cb7ba0348e12",
+      "buildVersion": 6,
+      "bytes": 6120,
+      "triangles": 131
+    }
+  },
+  "archangelkade-43-49": {
+    "sourceHash": "4c48464d9355cd16",
+    "buildVersion": 2,
+    "bytes": 25096,
+    "triangles": 941,
+    "lod2": {
+      "sourceHash": "4c48464d9355cd16",
+      "buildVersion": 6,
+      "bytes": 9740,
+      "triangles": 314
+    }
   }
 }

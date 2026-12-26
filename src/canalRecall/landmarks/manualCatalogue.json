@@ -451922,6 +451922,7 @@
    "slate": "#4b4c4d",
    "bronze": "#5d6062",
    "canopyGlass": "#a9b9bd",
+   "greyBrick": "#3b3f42",
    "concrete": "#9d9b95"
   },
   "attribution": {
@@ -452004,7 +452005,9 @@
   "name": "Koivistokade 36, car park behind concrete fins",
   "modelUrl": "./models/koivistokade-36.glb",
   "suppressOsmIds": [
-   "NL.IMBAG.Pand.0363100012250252"
+   "NL.IMBAG.Pand.0363100012250252",
+   "w848528449",
+   "w848528458"
   ],
   "spatialSuppression": false,
   "footprint": {
@@ -453240,7 +453243,10 @@
    "NL.IMBAG.Pand.0363100012154507",
    "NL.IMBAG.Pand.0363100012102631",
    "NL.IMBAG.Pand.0363100012194187",
-   "NL.IMBAG.Pand.0363100012091590"
+   "NL.IMBAG.Pand.0363100012091590",
+   "passage:NL.IMBAG.Pand.0363100012154507:0",
+   "passage:NL.IMBAG.Pand.0363100012154507:1",
+   "passage:NL.IMBAG.Pand.0363100012154507:2"
   ],
   "spatialSuppression": false,
   "footprint": {
