@@ -61,6 +61,7 @@ import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/model
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
+import { urlParams } from '../../../src/canalRecall/urlParams.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
 
@@ -102,14 +103,14 @@ const flagOn = (name, fallback = true) => {
   const global = window[`__canalRecall${name[0].toUpperCase()}${name.slice(1)}`];
   if (typeof global === 'boolean') return global;
   try {
-    const value = new URLSearchParams(window.location.search).get(name);
+    const value = urlParams(window.location.search).get(name);
     if (value === '0' || value === 'false') return false;
     if (value === '1' || value === 'true') return true;
   } catch { /* no location */ }
   return fallback;
 };
 const numberFlag = name => {
-  try { const v = Number(new URLSearchParams(window.location.search).get(name)); return Number.isFinite(v) && v > 0 ? v : undefined; } catch { return undefined; }
+  try { const v = Number(urlParams(window.location.search).get(name)); return Number.isFinite(v) && v > 0 ? v : undefined; } catch { return undefined; }
 };
 
 /**
@@ -1649,7 +1650,7 @@ export class SignatureLandmarks {
   _releaseOn() {
     if (this._releaseFlag === undefined) {
       let off = false;
-      try { off = new URLSearchParams(window.location.search).get('landmarkRelease') === '0'; } catch { /* no location */ }
+      try { off = urlParams(window.location.search).get('landmarkRelease') === '0'; } catch { /* no location */ }
       this._releaseFlag = !off;
     }
     return this._releaseFlag;

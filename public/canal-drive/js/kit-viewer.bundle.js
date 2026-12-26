@@ -450,6 +450,17 @@
   var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
+  // src/canalRecall/urlParams.ts
+  var parsedFrom = null;
+  var parsed = new URLSearchParams();
+  function urlParams(search) {
+    if (search !== parsedFrom) {
+      parsed = new URLSearchParams(search);
+      parsedFrom = search;
+    }
+    return parsed;
+  }
+
   // src/canalRecall/houseLine/statedHouses.ts
   var held = globalThis;
   function offerStatedHouses(lookup) {
@@ -17357,7 +17368,7 @@ if (vThinM > 0.0) {
   var DEPTH_FADE_DETAIL_SPAN = 0.4;
   function depthFadeStrength() {
     const g3 = globalThis;
-    const fromUrl = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("fadeStrength") : null;
+    const fromUrl = typeof URLSearchParams === "function" ? urlParams(g3.location?.search ?? "").get("fadeStrength") : null;
     const raw = g3.__canalRecallFadeStrength ?? fromUrl;
     const n = raw === null || raw === void 0 || raw === "" ? NaN : Number(raw);
     return Number.isFinite(n) ? Math.max(0, Math.min(2, n)) : 1;

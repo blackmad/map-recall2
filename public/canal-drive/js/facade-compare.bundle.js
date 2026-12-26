@@ -450,6 +450,17 @@
   var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
+  // src/canalRecall/urlParams.ts
+  var parsedFrom = null;
+  var parsed = new URLSearchParams();
+  function urlParams(search) {
+    if (search !== parsedFrom) {
+      parsed = new URLSearchParams(search);
+      parsedFrom = search;
+    }
+    return parsed;
+  }
+
   // src/canalRecall/houseLine/statedHouses.ts
   var held = globalThis;
   function offerStatedHouses(lookup) {
@@ -17365,7 +17376,7 @@ if (vThinM > 0.0) {
   var DEPTH_FADE_DETAIL_SPAN = 0.4;
   function depthFadeStrength() {
     const g3 = globalThis;
-    const fromUrl = typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get("fadeStrength") : null;
+    const fromUrl = typeof URLSearchParams === "function" ? urlParams(g3.location?.search ?? "").get("fadeStrength") : null;
     const raw = g3.__canalRecallFadeStrength ?? fromUrl;
     const n = raw === null || raw === void 0 || raw === "" ? NaN : Number(raw);
     return Number.isFinite(n) ? Math.max(0, Math.min(2, n)) : 1;
@@ -21993,14 +22004,14 @@ ${HIGHLIGHT_GLSL}`
   var BAY_W2 = { D: 1.05, C: 1.8, d: 1, P: 0.35 };
   var STRIP = { doorM: 0.8, maxM: 1.7, leafM: 0.95 };
   function layoutBays(tokens, x0, x1) {
-    const parsed = tokens.map((t) => {
+    const parsed2 = tokens.map((t) => {
       const [k, w] = t.split(":");
       return { k, w: w ? Number(w) : BAY_W2[k] };
     });
-    const fixed = parsed.reduce((s2, t) => s2 + (t.w ?? 0), 0), flex = parsed.filter((t) => t.w == null).length;
+    const fixed = parsed2.reduce((s2, t) => s2 + (t.w ?? 0), 0), flex = parsed2.filter((t) => t.w == null).length;
     const scale2 = fixed > x1 - x0 - 0.4 * flex || !flex && fixed > 0 ? (x1 - x0 - 0.4 * flex) / fixed : 1, share = flex ? (x1 - x0 - fixed * scale2) / flex : 0;
     let x = x0;
-    return parsed.map((t) => {
+    return parsed2.map((t) => {
       const w = t.w != null ? t.w * scale2 : share, b = { kind: t.k, x0: x, x1: x + w };
       x += w;
       return b;
