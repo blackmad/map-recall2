@@ -394,8 +394,8 @@ Free for Antigravity:
 - **324 open pieces of outline on 105 hand-made models** (`npm run check:missing-fronts`, `missing-fronts.known.json`). On the rows they are yards, gates and low backs over the water (largest: Marnixstraat 307-317, about 50 m on the
   Lijnbaansgracht; Weteringschans 91-181). The 29 most seen on other buildings are read too: squares, gardens,
   underground garages and canopies. Vriesseveem 9 lacks its glass bridge and gate on the Piet Heinkade.
-- **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses", "The Javastraat"):** Eerste Constantijn
-  Huygensstraat, Van Baerlestraat, Ceintuurbaan, Willemsparkweg, in this order. Asked which, David wrote "All of them?" (2026-12-26); live shops on them wait for a plain yes. Left out so far: Weteringschans 24,
+- **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses", "The Javastraat"):** Van Baerlestraat,
+  Ceintuurbaan, Willemsparkweg, in this order. David approved them and their live shops on a card (2026-12-26). Left out so far: Eerste Constantijn Huygensstraat 4-64 (large blocks of 2006-2012); Weteringschans 24,
   140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 16-30, 45, 57-63, 75-90, 370, 410; Admiraal de Ruijterweg 23-27,
   52-58, 79-96, 164-166, 212-226, 235-249, 273, 393-410; Da Costakade 2-8, 15-49, 56-72, 97-134; Zeeburgerdijk 1-25, 70, 84, 88-110.
 - **De Clercqstraat 2-22:** rebuild with `clercq-odd-builder.ts` `house()` and retire `chunk-face-clercq-236681`.

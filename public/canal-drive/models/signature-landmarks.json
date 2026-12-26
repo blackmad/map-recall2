@@ -562661,6 +562661,3298 @@
         "triangles": 353,
         "cap": 320
       }
+    },
+    "ech-68-80": {
+      "id": "ech-68-80",
+      "name": "Eerste Constantijn Huygensstraat 68-80",
+      "modelUrl": "./models/ech-68-80.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012159023",
+        "NL.IMBAG.Pand.0363100012155910",
+        "NL.IMBAG.Pand.0363100012236725",
+        "NL.IMBAG.Pand.0363100012163872"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87422235,
+          52.36365808
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 43.4,
+        "widthMetres": 43.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87422235,
+          52.36365808
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1897,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 68-80 (1897)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8742867,
+                52.3636206
+              ],
+              [
+                4.8744191,
+                52.3636587
+              ],
+              [
+                4.8744166,
+                52.3636622
+              ],
+              [
+                4.8744195,
+                52.3636628
+              ],
+              [
+                4.8743997,
+                52.3636912
+              ],
+              [
+                4.8743963,
+                52.36369
+              ],
+              [
+                4.8743821,
+                52.3637086
+              ],
+              [
+                4.8743849,
+                52.3637094
+              ],
+              [
+                4.8743554,
+                52.3637509
+              ],
+              [
+                4.8743321,
+                52.3637553
+              ],
+              [
+                4.8741727,
+                52.3637082
+              ],
+              [
+                4.8741714,
+                52.3637098
+              ],
+              [
+                4.8741262,
+                52.3636966
+              ],
+              [
+                4.8741276,
+                52.3636948
+              ],
+              [
+                4.874098,
+                52.3636861
+              ],
+              [
+                4.8740209,
+                52.3636635
+              ],
+              [
+                4.8739418,
+                52.3636404
+              ],
+              [
+                4.8740179,
+                52.3635358
+              ],
+              [
+                4.874059,
+                52.3635469
+              ],
+              [
+                4.8740525,
+                52.3635564
+              ],
+              [
+                4.8740917,
+                52.3635677
+              ],
+              [
+                4.8742081,
+                52.3636015
+              ],
+              [
+                4.87419,
+                52.363626
+              ],
+              [
+                4.874235,
+                52.3636386
+              ],
+              [
+                4.8742208,
+                52.3636592
+              ],
+              [
+                4.874255,
+                52.3636688
+              ],
+              [
+                4.8742867,
+                52.3636206
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8744191,
+                52.3636587
+              ],
+              [
+                4.8742867,
+                52.3636206
+              ],
+              [
+                4.8742625,
+                52.3636129
+              ],
+              [
+                4.8743251,
+                52.3635184
+              ],
+              [
+                4.8744873,
+                52.3635605
+              ],
+              [
+                4.8744867,
+                52.3635612
+              ],
+              [
+                4.8744191,
+                52.3636587
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8744888,
+                52.3635584
+              ],
+              [
+                4.8744873,
+                52.3635604
+              ],
+              [
+                4.8743251,
+                52.3635184
+              ],
+              [
+                4.8743522,
+                52.3634775
+              ],
+              [
+                4.8743567,
+                52.3634707
+              ],
+              [
+                4.8743804,
+                52.3634756
+              ],
+              [
+                4.8743992,
+                52.3634463
+              ],
+              [
+                4.8743587,
+                52.363436
+              ],
+              [
+                4.8743713,
+                52.3634169
+              ],
+              [
+                4.8745538,
+                52.3634648
+              ],
+              [
+                4.874522,
+                52.3635117
+              ],
+              [
+                4.8745187,
+                52.363515
+              ],
+              [
+                4.8745175,
+                52.3635146
+              ],
+              [
+                4.8744876,
+                52.3635581
+              ],
+              [
+                4.8744888,
+                52.3635584
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8745538,
+                52.3634648
+              ],
+              [
+                4.8743713,
+                52.3634169
+              ],
+              [
+                4.8744055,
+                52.3633654
+              ],
+              [
+                4.8744727,
+                52.3633822
+              ],
+              [
+                4.8744737,
+                52.3633815
+              ],
+              [
+                4.8745082,
+                52.3633901
+              ],
+              [
+                4.8745078,
+                52.3633907
+              ],
+              [
+                4.8745147,
+                52.3633924
+              ],
+              [
+                4.874515,
+                52.3633918
+              ],
+              [
+                4.8745191,
+                52.3633927
+              ],
+              [
+                4.8745188,
+                52.3633934
+              ],
+              [
+                4.8745693,
+                52.3634062
+              ],
+              [
+                4.8745699,
+                52.3634055
+              ],
+              [
+                4.8745734,
+                52.3634064
+              ],
+              [
+                4.8745728,
+                52.3634069
+              ],
+              [
+                4.8745731,
+                52.3634073
+              ],
+              [
+                4.8745749,
+                52.3634068
+              ],
+              [
+                4.8745845,
+                52.3634218
+              ],
+              [
+                4.8745831,
+                52.363422
+              ],
+              [
+                4.8745828,
+                52.3634228
+              ],
+              [
+                4.8745841,
+                52.3634234
+              ],
+              [
+                4.8745538,
+                52.3634648
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -19.284854888916016,
+          0,
+          -11.215761184692383
+        ],
+        "max": [
+          24.853857040405273,
+          16.68000030517578,
+          33.1095085144043
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87422235,
+          52.36365808
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 44.32526969909668,
+        "heightMetres": 16.68000030517578,
+        "depthMetres": 44.13871192932129,
+        "depthCoverage": 1.0123557781954424
+      },
+      "triangles": 25854,
+      "bytes": 330004,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f22a6d1ea21e1ad7",
+        "buildVersion": 3,
+        "bytes": 166724,
+        "triangles": 9105,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "f22a6d1ea21e1ad7",
+        "buildVersion": 6,
+        "bytes": 14536,
+        "triangles": 377,
+        "cap": 320
+      }
+    },
+    "ech-45-57": {
+      "id": "ech-45-57",
+      "name": "Eerste Constantijn Huygensstraat 45-57",
+      "modelUrl": "./models/ech-45-57.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012164501",
+        "NL.IMBAG.Pand.0363100012153719",
+        "NL.IMBAG.Pand.0363100012236652",
+        "NL.IMBAG.Pand.0363100012157870"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87490603,
+          52.36386223
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 46.4,
+        "widthMetres": 27.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.87490603,
+          52.36386223
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1897,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 45-57 (1897)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8749651,
+                52.3639385
+              ],
+              [
+                4.8748927,
+                52.3639183
+              ],
+              [
+                4.8747636,
+                52.3638806
+              ],
+              [
+                4.8747537,
+                52.3638641
+              ],
+              [
+                4.8747831,
+                52.3638216
+              ],
+              [
+                4.8749139,
+                52.363859
+              ],
+              [
+                4.8749214,
+                52.3638501
+              ],
+              [
+                4.8749453,
+                52.3638573
+              ],
+              [
+                4.874977,
+                52.3638125
+              ],
+              [
+                4.8750333,
+                52.3638292
+              ],
+              [
+                4.8750172,
+                52.3638534
+              ],
+              [
+                4.8749651,
+                52.3639385
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8749214,
+                52.3638501
+              ],
+              [
+                4.8749139,
+                52.363859
+              ],
+              [
+                4.8747831,
+                52.3638216
+              ],
+              [
+                4.8748171,
+                52.3637737
+              ],
+              [
+                4.8749469,
+                52.3638114
+              ],
+              [
+                4.8749214,
+                52.3638501
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8751387,
+                52.3637068
+              ],
+              [
+                4.8751217,
+                52.3637302
+              ],
+              [
+                4.8750494,
+                52.3638337
+              ],
+              [
+                4.8750333,
+                52.3638292
+              ],
+              [
+                4.874977,
+                52.3638125
+              ],
+              [
+                4.8749612,
+                52.3638073
+              ],
+              [
+                4.8749561,
+                52.3638141
+              ],
+              [
+                4.8749469,
+                52.3638114
+              ],
+              [
+                4.8748171,
+                52.3637737
+              ],
+              [
+                4.8748512,
+                52.363726
+              ],
+              [
+                4.8748921,
+                52.3636665
+              ],
+              [
+                4.8749248,
+                52.3636182
+              ],
+              [
+                4.8749579,
+                52.3635712
+              ],
+              [
+                4.8750892,
+                52.3636084
+              ],
+              [
+                4.8750547,
+                52.3636561
+              ],
+              [
+                4.8750663,
+                52.3636584
+              ],
+              [
+                4.8750855,
+                52.3636638
+              ],
+              [
+                4.8751547,
+                52.3636833
+              ],
+              [
+                4.8751387,
+                52.3637068
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8751085,
+                52.3636131
+              ],
+              [
+                4.8750892,
+                52.3636084
+              ],
+              [
+                4.8749579,
+                52.3635712
+              ],
+              [
+                4.8749872,
+                52.3635297
+              ],
+              [
+                4.8749866,
+                52.3635286
+              ],
+              [
+                4.8750156,
+                52.3635217
+              ],
+              [
+                4.8750162,
+                52.3635228
+              ],
+              [
+                4.8751464,
+                52.3635576
+              ],
+              [
+                4.8751483,
+                52.3635581
+              ],
+              [
+                4.8751085,
+                52.3636131
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.98327922821045,
+          0,
+          -8.899163246154785
+        ],
+        "max": [
+          16.3730525970459,
+          17.18000030517578,
+          38.26094055175781
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87490603,
+          52.36386223
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.1601037979126,
+        "heightMetres": 17.18000030517578,
+        "depthMetres": 27.356331825256348,
+        "depthCoverage": 1.005747493575601
+      },
+      "triangles": 29418,
+      "bytes": 375824,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "404b48ca0c9989d4",
+        "buildVersion": 3,
+        "bytes": 180868,
+        "triangles": 9879,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "404b48ca0c9989d4",
+        "buildVersion": 6,
+        "bytes": 12880,
+        "triangles": 305,
+        "cap": 320
+      }
+    },
+    "ech-109-115": {
+      "id": "ech-109-115",
+      "name": "Eerste Constantijn Huygensstraat 109-115",
+      "modelUrl": "./models/ech-109-115.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012157093",
+        "NL.IMBAG.Pand.0363100012154245",
+        "NL.IMBAG.Pand.0363100012159808",
+        "NL.IMBAG.Pand.0363100012158027"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87585977,
+          52.36232202
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 31,
+        "widthMetres": 21.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.87585977,
+          52.36232202
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1872,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 109-115 (1872)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8757351,
+                52.3623229
+              ],
+              [
+                4.8757727,
+                52.362267
+              ],
+              [
+                4.8759839,
+                52.3623219
+              ],
+              [
+                4.8759474,
+                52.3623763
+              ],
+              [
+                4.8757351,
+                52.3623229
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8759451,
+                52.3623118
+              ],
+              [
+                4.8757727,
+                52.362267
+              ],
+              [
+                4.8758093,
+                52.3622124
+              ],
+              [
+                4.8759649,
+                52.3622538
+              ],
+              [
+                4.8759824,
+                52.3622582
+              ],
+              [
+                4.8759451,
+                52.3623118
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8759649,
+                52.3622538
+              ],
+              [
+                4.8758093,
+                52.3622124
+              ],
+              [
+                4.8758373,
+                52.3621707
+              ],
+              [
+                4.8760471,
+                52.3622292
+              ],
+              [
+                4.8760208,
+                52.3622683
+              ],
+              [
+                4.8759824,
+                52.3622582
+              ],
+              [
+                4.8759649,
+                52.3622538
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8760507,
+                52.3621667
+              ],
+              [
+                4.8760205,
+                52.3622092
+              ],
+              [
+                4.8758436,
+                52.3621613
+              ],
+              [
+                4.8758905,
+                52.3620972
+              ],
+              [
+                4.8759862,
+                52.362124
+              ],
+              [
+                4.8759709,
+                52.3621454
+              ],
+              [
+                4.8760507,
+                52.3621667
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          null,
+          null,
+          null
+        ],
+        "max": [
+          null,
+          null,
+          null
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87585977,
+          52.36232202
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": null,
+        "heightMetres": null,
+        "depthMetres": null,
+        "depthCoverage": null
+      },
+      "triangles": 5778,
+      "bytes": 92564,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f6ec42193941caf8",
+        "buildVersion": 2,
+        "bytes": 52608,
+        "triangles": 1956
+      },
+      "lod2": {
+        "sourceHash": "f6ec42193941caf8",
+        "buildVersion": 6,
+        "bytes": 11740,
+        "triangles": 314,
+        "cap": 320
+      }
+    },
+    "ech-31-43": {
+      "id": "ech-31-43",
+      "name": "Eerste Constantijn Huygensstraat 31-43",
+      "modelUrl": "./models/ech-31-43.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012067068",
+        "NL.IMBAG.Pand.0363100012159874",
+        "NL.IMBAG.Pand.0363100012160274",
+        "NL.IMBAG.Pand.0363100012162808",
+        "NL.IMBAG.Pand.0363100012155592"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87452501,
+          52.3643481
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 48.2,
+        "widthMetres": 30.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87452501,
+          52.3643481
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1895,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 31-43 (1895)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8746178,
+                52.3644346
+              ],
+              [
+                4.8744185,
+                52.3643753
+              ],
+              [
+                4.8744107,
+                52.3643626
+              ],
+              [
+                4.8744379,
+                52.3643212
+              ],
+              [
+                4.8744673,
+                52.3642784
+              ],
+              [
+                4.8746356,
+                52.3643248
+              ],
+              [
+                4.8746873,
+                52.3643398
+              ],
+              [
+                4.8746178,
+                52.3644346
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8746356,
+                52.3643248
+              ],
+              [
+                4.8744673,
+                52.3642784
+              ],
+              [
+                4.8745373,
+                52.3641766
+              ],
+              [
+                4.8746914,
+                52.3642194
+              ],
+              [
+                4.8747084,
+                52.3642265
+              ],
+              [
+                4.8746356,
+                52.3643248
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8746914,
+                52.3642194
+              ],
+              [
+                4.8745374,
+                52.3641766
+              ],
+              [
+                4.8745666,
+                52.3641342
+              ],
+              [
+                4.8747231,
+                52.3641763
+              ],
+              [
+                4.8746914,
+                52.3642194
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8747231,
+                52.3641763
+              ],
+              [
+                4.8745666,
+                52.3641342
+              ],
+              [
+                4.8746,
+                52.3640857
+              ],
+              [
+                4.874759,
+                52.3641273
+              ],
+              [
+                4.8747231,
+                52.3641763
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8748019,
+                52.3641392
+              ],
+              [
+                4.874759,
+                52.3641273
+              ],
+              [
+                4.8746,
+                52.3640857
+              ],
+              [
+                4.8746541,
+                52.3640072
+              ],
+              [
+                4.8746781,
+                52.3640013
+              ],
+              [
+                4.8747669,
+                52.3640284
+              ],
+              [
+                4.874864,
+                52.364057
+              ],
+              [
+                4.8748019,
+                52.3641392
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.190896987915039,
+          0,
+          -9.99832820892334
+        ],
+        "max": [
+          23.090503692626953,
+          15.180000305175781,
+          39.104923248291016
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87452501,
+          52.3643481
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 49.103251457214355,
+        "heightMetres": 15.180000305175781,
+        "depthMetres": 31.281400680541992,
+        "depthCoverage": 1.0222679960961434
+      },
+      "triangles": 22262,
+      "bytes": 286028,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "9f94b08a26f27a1f",
+        "buildVersion": 3,
+        "bytes": 139988,
+        "triangles": 7526,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "9f94b08a26f27a1f",
+        "buildVersion": 6,
+        "bytes": 14544,
+        "triangles": 388,
+        "cap": 320
+      }
+    },
+    "ech-3-13": {
+      "id": "ech-3-13",
+      "name": "Eerste Constantijn Huygensstraat 3-13",
+      "modelUrl": "./models/ech-3-13.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012152628",
+        "NL.IMBAG.Pand.0363100012161875",
+        "NL.IMBAG.Pand.0363100012163081",
+        "NL.IMBAG.Pand.0363100012160126",
+        "NL.IMBAG.Pand.0363100012156248",
+        "NL.IMBAG.Pand.0363100012157207",
+        "NL.IMBAG.Pand.0363100012155751"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87377735,
+          52.3653709
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24.8,
+        "widthMetres": 39.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87377735,
+          52.3653709
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1895,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 3-13 (1895)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8739159,
+                52.3653514
+              ],
+              [
+                4.8738838,
+                52.3653507
+              ],
+              [
+                4.8738518,
+                52.3653417
+              ],
+              [
+                4.8738308,
+                52.3653359
+              ],
+              [
+                4.8737587,
+                52.3653145
+              ],
+              [
+                4.8737705,
+                52.3652975
+              ],
+              [
+                4.8737965,
+                52.3652598
+              ],
+              [
+                4.8739505,
+                52.3653064
+              ],
+              [
+                4.8739159,
+                52.3653514
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.874026,
+                52.365287
+              ],
+              [
+                4.8740307,
+                52.3653003
+              ],
+              [
+                4.873965,
+                52.3653103
+              ],
+              [
+                4.8739505,
+                52.3653064
+              ],
+              [
+                4.8737965,
+                52.3652598
+              ],
+              [
+                4.8738253,
+                52.3652177
+              ],
+              [
+                4.8739715,
+                52.3652588
+              ],
+              [
+                4.8739866,
+                52.3652405
+              ],
+              [
+                4.8740049,
+                52.3652387
+              ],
+              [
+                4.874026,
+                52.365287
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8740049,
+                52.3652387
+              ],
+              [
+                4.8739866,
+                52.3652405
+              ],
+              [
+                4.8739715,
+                52.3652588
+              ],
+              [
+                4.8738253,
+                52.3652177
+              ],
+              [
+                4.8738408,
+                52.3651951
+              ],
+              [
+                4.8739766,
+                52.3651738
+              ],
+              [
+                4.8740049,
+                52.3652387
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8741044,
+                52.3652754
+              ],
+              [
+                4.874026,
+                52.365287
+              ],
+              [
+                4.8740049,
+                52.3652387
+              ],
+              [
+                4.8739766,
+                52.3651738
+              ],
+              [
+                4.8740578,
+                52.3651615
+              ],
+              [
+                4.8741044,
+                52.3652754
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8741812,
+                52.365246
+              ],
+              [
+                4.8741883,
+                52.365263
+              ],
+              [
+                4.8741044,
+                52.3652754
+              ],
+              [
+                4.8740578,
+                52.3651615
+              ],
+              [
+                4.8741391,
+                52.3651492
+              ],
+              [
+                4.8741663,
+                52.3652098
+              ],
+              [
+                4.8741812,
+                52.365246
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8742692,
+                52.3652488
+              ],
+              [
+                4.8742057,
+                52.3652304
+              ],
+              [
+                4.8741912,
+                52.3652262
+              ],
+              [
+                4.8741968,
+                52.3652191
+              ],
+              [
+                4.8742663,
+                52.365131
+              ],
+              [
+                4.8742754,
+                52.3651297
+              ],
+              [
+                4.8743439,
+                52.3651503
+              ],
+              [
+                4.8742692,
+                52.3652488
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8741968,
+                52.3652191
+              ],
+              [
+                4.8741663,
+                52.3652098
+              ],
+              [
+                4.8741391,
+                52.3651492
+              ],
+              [
+                4.8742663,
+                52.365131
+              ],
+              [
+                4.8741968,
+                52.3652191
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -1.7166647911071777,
+          0,
+          1.8791110515594482
+        ],
+        "max": [
+          38.800559997558594,
+          17.3799991607666,
+          27.40737533569336
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87377735,
+          52.3653709
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 40.51722478866577,
+        "heightMetres": 17.3799991607666,
+        "depthMetres": 25.52826428413391,
+        "depthCoverage": 0.6430293270562698
+      },
+      "triangles": 25587,
+      "bytes": 327604,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5ef894d85cd57e6d",
+        "buildVersion": 3,
+        "bytes": 152648,
+        "triangles": 8225,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "5ef894d85cd57e6d",
+        "buildVersion": 6,
+        "bytes": 13076,
+        "triangles": 316,
+        "cap": 320
+      }
+    },
+    "ech-82-96": {
+      "id": "ech-82-96",
+      "name": "Eerste Constantijn Huygensstraat 82, 86-96",
+      "modelUrl": "./models/ech-82-96.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012162951",
+        "NL.IMBAG.Pand.0363100012161941",
+        "NL.IMBAG.Pand.0363100012236373",
+        "NL.IMBAG.Pand.0363100012235938",
+        "NL.IMBAG.Pand.0363100012158585",
+        "NL.IMBAG.Pand.0363100012165334"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87465856,
+          52.36325239
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 42.7,
+        "widthMetres": 26.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.87465856,
+          52.36325239
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1896,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 82, 86-96 (1896)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8745348,
+                52.3632529
+              ],
+              [
+                4.8745728,
+                52.3631964
+              ],
+              [
+                4.8747139,
+                52.3632318
+              ],
+              [
+                4.8747112,
+                52.3632356
+              ],
+              [
+                4.8747124,
+                52.3632359
+              ],
+              [
+                4.8746839,
+                52.3632759
+              ],
+              [
+                4.8746846,
+                52.3632769
+              ],
+              [
+                4.874657,
+                52.3632836
+              ],
+              [
+                4.8746564,
+                52.3632826
+              ],
+              [
+                4.8745348,
+                52.3632529
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8747511,
+                52.363181
+              ],
+              [
+                4.8746305,
+                52.3631507
+              ],
+              [
+                4.8746326,
+                52.3631476
+              ],
+              [
+                4.8746087,
+                52.3631416
+              ],
+              [
+                4.8745399,
+                52.363124
+              ],
+              [
+                4.8745459,
+                52.3631149
+              ],
+              [
+                4.8745666,
+                52.36312
+              ],
+              [
+                4.8745811,
+                52.3630992
+              ],
+              [
+                4.8746053,
+                52.3631046
+              ],
+              [
+                4.8746168,
+                52.3630872
+              ],
+              [
+                4.8746434,
+                52.3630943
+              ],
+              [
+                4.8747862,
+                52.3631301
+              ],
+              [
+                4.8747844,
+                52.3631326
+              ],
+              [
+                4.8747853,
+                52.3631329
+              ],
+              [
+                4.8747511,
+                52.363181
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8747862,
+                52.3631301
+              ],
+              [
+                4.8746434,
+                52.3630943
+              ],
+              [
+                4.8746168,
+                52.3630872
+              ],
+              [
+                4.8746088,
+                52.3630851
+              ],
+              [
+                4.8746359,
+                52.3630472
+              ],
+              [
+                4.8746776,
+                52.3630584
+              ],
+              [
+                4.8746867,
+                52.3630456
+              ],
+              [
+                4.8748205,
+                52.3630811
+              ],
+              [
+                4.8748189,
+                52.3630832
+              ],
+              [
+                4.8748182,
+                52.3630831
+              ],
+              [
+                4.8747862,
+                52.3631301
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8748205,
+                52.3630811
+              ],
+              [
+                4.8746867,
+                52.3630456
+              ],
+              [
+                4.8746245,
+                52.3630291
+              ],
+              [
+                4.8746537,
+                52.3629864
+              ],
+              [
+                4.8747169,
+                52.3630032
+              ],
+              [
+                4.8747194,
+                52.3629998
+              ],
+              [
+                4.8748529,
+                52.3630352
+              ],
+              [
+                4.8748205,
+                52.3630811
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8748529,
+                52.3630352
+              ],
+              [
+                4.8747194,
+                52.3629998
+              ],
+              [
+                4.8747578,
+                52.3629459
+              ],
+              [
+                4.8748902,
+                52.362981
+              ],
+              [
+                4.874854,
+                52.3630326
+              ],
+              [
+                4.8748546,
+                52.3630327
+              ],
+              [
+                4.8748529,
+                52.3630352
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8748902,
+                52.362981
+              ],
+              [
+                4.8747579,
+                52.3629459
+              ],
+              [
+                4.8747662,
+                52.3629342
+              ],
+              [
+                4.874788,
+                52.36294
+              ],
+              [
+                4.874816,
+                52.3629007
+              ],
+              [
+                4.8749259,
+                52.3629301
+              ],
+              [
+                4.8749265,
+                52.3629303
+              ],
+              [
+                4.8748909,
+                52.3629812
+              ],
+              [
+                4.8748902,
+                52.362981
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -8.59375,
+          0,
+          -3.8583943843841553
+        ],
+        "max": [
+          20.774681091308594,
+          17.780000686645508,
+          46.17430877685547
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87465856,
+          52.36325239
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 50.032703161239624,
+        "heightMetres": 17.780000686645508,
+        "depthMetres": 29.368431091308594,
+        "depthCoverage": 1.112440571640477
+      },
+      "triangles": 21015,
+      "bytes": 269704,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "43d83551f8fc797c",
+        "buildVersion": 3,
+        "bytes": 131740,
+        "triangles": 7270,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "43d83551f8fc797c",
+        "buildVersion": 6,
+        "bytes": 12440,
+        "triangles": 337,
+        "cap": 320
+      }
+    },
+    "ech-15-29": {
+      "id": "ech-15-29",
+      "name": "Eerste Constantijn Huygensstraat 15-29",
+      "modelUrl": "./models/ech-15-29.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012159829",
+        "NL.IMBAG.Pand.0363100012160640",
+        "NL.IMBAG.Pand.0363100012157570",
+        "NL.IMBAG.Pand.0363100012162284",
+        "NL.IMBAG.Pand.0363100012157519",
+        "NL.IMBAG.Pand.0363100012235894",
+        "NL.IMBAG.Pand.0363100012152776"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87443477,
+          52.36489651
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 52.9,
+        "widthMetres": 23.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.87443477,
+          52.36489651
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1894,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 15-29 (1894)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8743296,
+                52.3648888
+              ],
+              [
+                4.8744686,
+                52.3648479
+              ],
+              [
+                4.8745192,
+                52.3648324
+              ],
+              [
+                4.8744871,
+                52.364872
+              ],
+              [
+                4.8744131,
+                52.3649723
+              ],
+              [
+                4.874391,
+                52.3649657
+              ],
+              [
+                4.8743296,
+                52.3648888
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8744686,
+                52.3648479
+              ],
+              [
+                4.8743296,
+                52.3648888
+              ],
+              [
+                4.8742909,
+                52.3648404
+              ],
+              [
+                4.8744578,
+                52.3647925
+              ],
+              [
+                4.8744938,
+                52.3648398
+              ],
+              [
+                4.8744686,
+                52.3648479
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8744578,
+                52.3647925
+              ],
+              [
+                4.8742909,
+                52.3648404
+              ],
+              [
+                4.8742525,
+                52.3647917
+              ],
+              [
+                4.8744006,
+                52.3647489
+              ],
+              [
+                4.8744223,
+                52.3647434
+              ],
+              [
+                4.8744255,
+                52.3647446
+              ],
+              [
+                4.874463,
+                52.3647412
+              ],
+              [
+                4.8744769,
+                52.3647399
+              ],
+              [
+                4.8744785,
+                52.3647425
+              ],
+              [
+                4.8744808,
+                52.3647462
+              ],
+              [
+                4.8744853,
+                52.3647535
+              ],
+              [
+                4.8744591,
+                52.364762
+              ],
+              [
+                4.8744768,
+                52.3647861
+              ],
+              [
+                4.8744578,
+                52.3647925
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8744006,
+                52.3647489
+              ],
+              [
+                4.8742525,
+                52.3647917
+              ],
+              [
+                4.8741781,
+                52.364697
+              ],
+              [
+                4.8741858,
+                52.3646857
+              ],
+              [
+                4.8743569,
+                52.3647346
+              ],
+              [
+                4.8743998,
+                52.3647466
+              ],
+              [
+                4.8744006,
+                52.3647489
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8743937,
+                52.3646871
+              ],
+              [
+                4.8743634,
+                52.3647262
+              ],
+              [
+                4.8743569,
+                52.3647346
+              ],
+              [
+                4.8741858,
+                52.3646857
+              ],
+              [
+                4.874184,
+                52.3646853
+              ],
+              [
+                4.8742186,
+                52.3646348
+              ],
+              [
+                4.8743789,
+                52.3646827
+              ],
+              [
+                4.8743937,
+                52.3646871
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8744157,
+                52.3646351
+              ],
+              [
+                4.8743789,
+                52.3646827
+              ],
+              [
+                4.8742186,
+                52.3646348
+              ],
+              [
+                4.8742841,
+                52.3645392
+              ],
+              [
+                4.8744182,
+                52.3645769
+              ],
+              [
+                4.874453,
+                52.3645867
+              ],
+              [
+                4.8744157,
+                52.3646351
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8744182,
+                52.3645769
+              ],
+              [
+                4.8742841,
+                52.3645392
+              ],
+              [
+                4.8743107,
+                52.3645004
+              ],
+              [
+                4.8743309,
+                52.3644963
+              ],
+              [
+                4.8744544,
+                52.3645324
+              ],
+              [
+                4.8744182,
+                52.3645769
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          null,
+          null,
+          null
+        ],
+        "max": [
+          null,
+          null,
+          null
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87443477,
+          52.36489651
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": null,
+        "heightMetres": null,
+        "depthMetres": null,
+        "depthCoverage": null
+      },
+      "triangles": 25029,
+      "bytes": 324032,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4d9ba53bb76a2943",
+        "buildVersion": 3,
+        "bytes": 160976,
+        "triangles": 8690,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "4d9ba53bb76a2943",
+        "buildVersion": 6,
+        "bytes": 15068,
+        "triangles": 371,
+        "cap": 320
+      }
+    },
+    "ech-1": {
+      "id": "ech-1",
+      "name": "Eerste Constantijn Huygensstraat 1",
+      "modelUrl": "./models/ech-1.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012160813"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87377735,
+          52.3653709
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 13.3,
+        "widthMetres": 9.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.87377735,
+          52.3653709
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1895,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 1 (1895)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8737759,
+              52.3654345
+            ],
+            [
+              4.8737083,
+              52.3654148
+            ],
+            [
+              4.8736998,
+              52.3654009
+            ],
+            [
+              4.8737587,
+              52.3653145
+            ],
+            [
+              4.8738308,
+              52.3653359
+            ],
+            [
+              4.8738232,
+              52.3653448
+            ],
+            [
+              4.8738446,
+              52.3653509
+            ],
+            [
+              4.8737759,
+              52.3654345
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.672871112823486,
+          0,
+          -7.498503684997559
+        ],
+        "max": [
+          3.317352771759033,
+          16.280000686645508,
+          6.436680316925049
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87377735,
+          52.3653709
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 13.935184001922607,
+        "heightMetres": 16.280000686645508,
+        "depthMetres": 8.99022388458252,
+        "depthCoverage": 0.9173697841410734
+      },
+      "triangles": 5277,
+      "bytes": 85620,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a05c9a03399b4a7b",
+        "buildVersion": 2,
+        "bytes": 55408,
+        "triangles": 2224
+      },
+      "lod2": {
+        "sourceHash": "a05c9a03399b4a7b",
+        "buildVersion": 6,
+        "bytes": 10868,
+        "triangles": 248,
+        "cap": 320
+      }
+    },
+    "ech-108-118": {
+      "id": "ech-108-118",
+      "name": "Eerste Constantijn Huygensstraat 108-118",
+      "modelUrl": "./models/ech-108-118.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012158176",
+        "NL.IMBAG.Pand.0363100012158719",
+        "NL.IMBAG.Pand.0363100012160030",
+        "NL.IMBAG.Pand.0363100012163854",
+        "NL.IMBAG.Pand.0363100012160719",
+        "NL.IMBAG.Pand.0363100012165396"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87522307,
+          52.36252372
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 44.1,
+        "widthMetres": 28.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87522307,
+          52.36252372
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1874,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 108-118 (1874)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8753617,
+                52.3624094
+              ],
+              [
+                4.8751989,
+                52.3623698
+              ],
+              [
+                4.8752341,
+                52.3623165
+              ],
+              [
+                4.8753973,
+                52.3623563
+              ],
+              [
+                4.8753617,
+                52.3624094
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8753973,
+                52.3623563
+              ],
+              [
+                4.8752341,
+                52.3623165
+              ],
+              [
+                4.8752727,
+                52.3622581
+              ],
+              [
+                4.8754365,
+                52.362298
+              ],
+              [
+                4.8753973,
+                52.3623563
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8754365,
+                52.362298
+              ],
+              [
+                4.8752727,
+                52.3622581
+              ],
+              [
+                4.8752185,
+                52.3622449
+              ],
+              [
+                4.8751865,
+                52.362237
+              ],
+              [
+                4.8752041,
+                52.3622104
+              ],
+              [
+                4.8752903,
+                52.3622314
+              ],
+              [
+                4.8753119,
+                52.3621986
+              ],
+              [
+                4.875476,
+                52.3622392
+              ],
+              [
+                4.8754365,
+                52.362298
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.875476,
+                52.3622392
+              ],
+              [
+                4.8753119,
+                52.3621986
+              ],
+              [
+                4.8753477,
+                52.3621443
+              ],
+              [
+                4.8755123,
+                52.362185
+              ],
+              [
+                4.875476,
+                52.3622392
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8755123,
+                52.362185
+              ],
+              [
+                4.8753477,
+                52.3621443
+              ],
+              [
+                4.8753841,
+                52.3620893
+              ],
+              [
+                4.8754737,
+                52.3621114
+              ],
+              [
+                4.8755492,
+                52.3621301
+              ],
+              [
+                4.8755123,
+                52.362185
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8755492,
+                52.3621301
+              ],
+              [
+                4.8754737,
+                52.3621114
+              ],
+              [
+                4.8754828,
+                52.3620978
+              ],
+              [
+                4.8754968,
+                52.3620768
+              ],
+              [
+                4.8755121,
+                52.3620806
+              ],
+              [
+                4.8755228,
+                52.3620645
+              ],
+              [
+                4.8754836,
+                52.3620547
+              ],
+              [
+                4.8754786,
+                52.3620534
+              ],
+              [
+                4.8754621,
+                52.3620493
+              ],
+              [
+                4.8754798,
+                52.3620227
+              ],
+              [
+                4.8754856,
+                52.362014
+              ],
+              [
+                4.8756092,
+                52.3620448
+              ],
+              [
+                4.8755492,
+                52.3621301
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          null,
+          null,
+          null
+        ],
+        "max": [
+          null,
+          null,
+          null
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87522307,
+          52.36252372
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": null,
+        "heightMetres": null,
+        "depthMetres": null,
+        "depthCoverage": null
+      },
+      "triangles": 10650,
+      "bytes": 149752,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e2c2d0eadc4c5a91",
+        "buildVersion": 2,
+        "bytes": 70380,
+        "triangles": 3076
+      },
+      "lod2": {
+        "sourceHash": "e2c2d0eadc4c5a91",
+        "buildVersion": 6,
+        "bytes": 11400,
+        "triangles": 283,
+        "cap": 320
+      }
+    },
+    "ech-59-69": {
+      "id": "ech-59-69",
+      "name": "Eerste Constantijn Huygensstraat 59-69",
+      "modelUrl": "./models/ech-59-69.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012126847",
+        "NL.IMBAG.Pand.0363100012099309",
+        "NL.IMBAG.Pand.0363100012124793",
+        "NL.IMBAG.Pand.0363100012126894",
+        "NL.IMBAG.Pand.0363100012166619",
+        "NL.IMBAG.Pand.0363100012163936"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87518285,
+          52.3633937
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 40.4,
+        "widthMetres": 29.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.87518285,
+          52.3633937
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1911,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 59-69 (1911)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8752789,
+                52.3634462
+              ],
+              [
+                4.8751766,
+                52.3634194
+              ],
+              [
+                4.8750991,
+                52.3633989
+              ],
+              [
+                4.8750976,
+                52.3633995
+              ],
+              [
+                4.8750877,
+                52.3633837
+              ],
+              [
+                4.8750891,
+                52.3633834
+              ],
+              [
+                4.8751152,
+                52.363346
+              ],
+              [
+                4.8752806,
+                52.3633896
+              ],
+              [
+                4.8752865,
+                52.3633814
+              ],
+              [
+                4.8753172,
+                52.3633889
+              ],
+              [
+                4.8752789,
+                52.3634462
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8752865,
+                52.3633814
+              ],
+              [
+                4.8752806,
+                52.3633896
+              ],
+              [
+                4.8751152,
+                52.363346
+              ],
+              [
+                4.8751503,
+                52.3632956
+              ],
+              [
+                4.8752982,
+                52.363335
+              ],
+              [
+                4.8752805,
+                52.3633592
+              ],
+              [
+                4.8752865,
+                52.3633814
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.875354,
+                52.3632953
+              ],
+              [
+                4.875387,
+                52.3633042
+              ],
+              [
+                4.8753724,
+                52.3633253
+              ],
+              [
+                4.8753188,
+                52.3633104
+              ],
+              [
+                4.875302,
+                52.3633359
+              ],
+              [
+                4.8752982,
+                52.363335
+              ],
+              [
+                4.8751503,
+                52.3632956
+              ],
+              [
+                4.8751824,
+                52.363249
+              ],
+              [
+                4.875354,
+                52.3632953
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.875431,
+                52.3632361
+              ],
+              [
+                4.8754732,
+                52.3632471
+              ],
+              [
+                4.8754621,
+                52.3632662
+              ],
+              [
+                4.8754341,
+                52.363259
+              ],
+              [
+                4.8754316,
+                52.363263
+              ],
+              [
+                4.8754125,
+                52.3632577
+              ],
+              [
+                4.8753913,
+                52.3632883
+              ],
+              [
+                4.8753626,
+                52.3632809
+              ],
+              [
+                4.8751908,
+                52.3632369
+              ],
+              [
+                4.8752283,
+                52.3631824
+              ],
+              [
+                4.875431,
+                52.3632361
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8754657,
+                52.3631899
+              ],
+              [
+                4.8755285,
+                52.3632067
+              ],
+              [
+                4.8755112,
+                52.3632299
+              ],
+              [
+                4.8754464,
+                52.363213
+              ],
+              [
+                4.875431,
+                52.3632361
+              ],
+              [
+                4.8752283,
+                52.3631824
+              ],
+              [
+                4.8752604,
+                52.3631359
+              ],
+              [
+                4.8754657,
+                52.3631899
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8755186,
+                52.363146
+              ],
+              [
+                4.8755069,
+                52.3631627
+              ],
+              [
+                4.875485,
+                52.3631641
+              ],
+              [
+                4.8754657,
+                52.3631899
+              ],
+              [
+                4.8752604,
+                52.3631359
+              ],
+              [
+                4.8752967,
+                52.3630833
+              ],
+              [
+                4.8755114,
+                52.3631394
+              ],
+              [
+                4.8755091,
+                52.3631441
+              ],
+              [
+                4.8755186,
+                52.363146
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.139864921569824,
+          0,
+          -6.49222469329834
+        ],
+        "max": [
+          18.13553237915039,
+          19.68000030517578,
+          34.61294937133789
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87518285,
+          52.3633937
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 41.10517406463623,
+        "heightMetres": 19.68000030517578,
+        "depthMetres": 25.275397300720215,
+        "depthCoverage": 0.8453310134020139
+      },
+      "triangles": 15554,
+      "bytes": 210440,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c49a1c703e95191a",
+        "buildVersion": 2,
+        "bytes": 99368,
+        "triangles": 4937
+      },
+      "lod2": {
+        "sourceHash": "c49a1c703e95191a",
+        "buildVersion": 6,
+        "bytes": 13284,
+        "triangles": 308,
+        "cap": 320
+      }
+    },
+    "ech-103": {
+      "id": "ech-103",
+      "name": "Eerste Constantijn Huygensstraat 103",
+      "modelUrl": "./models/ech-103.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012153215"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87577884,
+          52.36250295
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 13.3,
+        "widthMetres": 18
+      },
+      "surveyed": {
+        "anchor": [
+          4.87577884,
+          52.36250295
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15,
+      "galleryView": {
+        "theta": 0.6,
+        "phi": 1.2
+      },
+      "bagYear": 1872,
+      "materialOverrides": {
+        "brick": "#6f5d56",
+        "greyBrick": "#7a5a50",
+        "sandstone": "#a39079",
+        "red": "#7e2f2a",
+        "slate": "#5a5c5d",
+        "ochre": "#dfdccf",
+        "white": "#e4e1d6",
+        "frame": "#e4e2d8",
+        "green": "#2b3230",
+        "bronze": "#7a5136",
+        "copper": "#55565a",
+        "stone": "#a5a49c",
+        "concrete": "#6d7478",
+        "dark": "#1f2422",
+        "pink": "#938974",
+        "gold": "#b39c70",
+        "glass": "#3b4448",
+        "blue": "#3d3b3d"
+      },
+      "attribution": {
+        "title": "Eerste Constantijn Huygensstraat 103 (1872)",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8758644,
+              52.3625579
+            ],
+            [
+              4.8756191,
+              52.3624958
+            ],
+            [
+              4.8756581,
+              52.3624376
+            ],
+            [
+              4.8758349,
+              52.3624821
+            ],
+            [
+              4.875814,
+              52.3625133
+            ],
+            [
+              4.8758825,
+              52.362531
+            ],
+            [
+              4.8758644,
+              52.3625579
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.418937683105469,
+          0,
+          -4.130499839782715
+        ],
+        "max": [
+          3.7812044620513916,
+          17.799999237060547,
+          7.461602687835693
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87577884,
+          52.36250295
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 15.20014214515686,
+        "heightMetres": 17.799999237060547,
+        "depthMetres": 11.592102527618408,
+        "depthCoverage": 0.6440056959788004
+      },
+      "triangles": 1475,
+      "bytes": 34064,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "e567a4dd16a94920",
+        "buildVersion": 6,
+        "bytes": 9104,
+        "triangles": 260,
+        "cap": 320
+      }
     }
   }
 }

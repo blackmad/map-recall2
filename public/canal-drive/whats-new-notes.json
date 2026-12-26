@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Eerste Constantijn Huygensstraat, house by house",
+      "text": "51 houses on the Eerste Constantijn Huygensstraat now have their own fronts, read from street photos: the black brick corner with its white bands, red gables with hoisting beams, white balconies and bay windows. Before, the street wore a few made-up fronts. The shops are open, as before.",
+      "where": [
+        4.87443,
+        52.364
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-constantijn-north-before.jpg",
+          "alt": "The same brown brick corner house repeated along a street",
+          "caption": "Eerste Constantijn Huygensstraat, north of the Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-north-after.jpg",
+          "alt": "A black brick corner house with white bands, then red brick gables with hoisting beams",
+          "caption": "Eerste Constantijn Huygensstraat, north of the Overtoom — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-south-before.jpg",
+          "alt": "Brown fronts with the same large windows on both sides",
+          "caption": "Eerste Constantijn Huygensstraat, south of the Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-south-after.jpg",
+          "alt": "Lower brick houses with dormers, white balconies and one tall gabled house",
+          "caption": "Eerste Constantijn Huygensstraat, south of the Overtoom — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The Javastraat, house by house",
       "text": "140 houses on the Javastraat now have their own fronts, read from street photos: brown and pale brick, balconies, striped brick, gables with hoisting beams, the yellow Eltheto house and the two schools. Before, the whole street wore a few made-up fronts. The shops are open, as before.",
       "where": [

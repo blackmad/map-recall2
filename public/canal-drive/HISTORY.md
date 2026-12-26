@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The Eerste Constantijn Huygensstraat, house by house (2026-12-26)
+
+- **What:** 51 houses that still wore generated fronts are eleven hand-made rows (`constantijn-builder.ts`), read from street photos of 2025, with live shops: David approved
+  live shop fronts on all five streets of this round on a card that day. The brick and the gables were checked against the street photo in game pictures.
+- **Left alone:** nos. 71-73, 84, 98 and 102-106 already have models; 4-64 and the other large blocks of 2006-2012 are not repeated houses and wait for a lane of their own.
+- **Shared kit:** the looks and the one-line fronts of this street moved to `amsterdam-1890-row.ts`, for the Van Baerlestraat and the streets after it.
+- **Kit traps:** a street that slopes needs two models where the pavement bends (1 and 3-13); a yard lower than the street needs `founded`; an awning's top stays under 3.25 m or it covers the shop's name;
+  a corner facet under about 2 m takes straight window heads, as an arch runs outside its frame.
+
 ## The Javastraat, house by house (2026-12-26)
 
 - **What:** the 140 houses of the Javastraat (nos. 1 to 196) that still wore generated fronts are 24 hand-made rows (`java-builder.ts`, `java-2-builder.ts`),
