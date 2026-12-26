@@ -95,7 +95,7 @@ export function withRoofParts(b: MeshBuilding, properties: Readonly<Record<strin
     const published = Number(properties.height) || b.heightM;
     const main = i < halves.length, peak = piece.heightM ?? published;
     const top = main && roofed ? Math.max(b.heightM + peak - published, b.minHeightM + 1) : peak;
-    const out: MeshBuilding = { ...b, polygons: piece.polygons, heightM: top, partOf: b.id };
+    const out: MeshBuilding = { ...b, polygons: piece.polygons, heightM: top, partOf: b.id, planM2: all * M_LAT * M_LAT * Math.cos(outline[0][0][0][1] * Math.PI / 180) };
     if (!roofed) out.roof = undefined;
     if (b.measuredRoof) out.measuredRoof = furnitureOn(b.measuredRoof, outline[0][0][0], piece);
     if (i) {

@@ -103,7 +103,7 @@ export const GROUND_TRIALS = [
   'benchClear',
   /** Classic steel/concrete decks draw brick arch faces inside the canal belt only, girders outside (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug). */
   'beltArches',
-  /** The kerb shadow as a 0.2 m gutter line at the kerb foot, not the 0.45–0.8 m ramp (roadSurfaces.ts KERB_GUTTER, feedback 92c11038 / 82a2c4e9). */
+  /** The kerb shadow on the kerb's own face, not a 0.45–0.8 m ramp on the road (roadSurfaces.ts KERB_GUTTER, feedback 92c11038 / 82a2c4e9). */
   'kerbGutter',
   /** The kerb shadow's outer tone per piece of the kerb run, not one per run: no red tail along a klinker kerb (roadSurfaces.ts kerbEndPieces, feedback 1c053e46 / 3802ecd9). */
   'kerbEnds',

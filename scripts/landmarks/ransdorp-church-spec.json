@@ -1,0 +1,40 @@
+{
+ "id": "ransdorp-church",
+ "name": "Church of Ransdorp, Dorpsweg",
+ "heightMetres": 33.9,
+ "galleryView": {
+  "yawDeg": 287,
+  "pitchDeg": 10
+ },
+ "bagYear": 1500,
+ "surveyedSource": "BAG pand 0363100012161358 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012161358 Kerk van Ransdorp (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#86645a",
+  "red": "#69504a",
+  "stone": "#a39a8a",
+  "white": "#e6e2d6",
+  "glass": "#56636b",
+  "dark": "#26282b",
+  "slate": "#56565a",
+  "concrete": "#77736c",
+  "ochre": "#9a5c22",
+  "bronze": "#2c302f"
+ },
+ "attribution": {
+  "title": "Church of Ransdorp, Dorpsweg",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.993335,
+  52.392906
+ ],
+ "extraSuppressOsmIds": [
+  "w57860431",
+  "w489622487"
+ ]
+}

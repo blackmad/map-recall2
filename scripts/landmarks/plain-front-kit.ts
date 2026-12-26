@@ -40,6 +40,22 @@ export function sunk(b: BuildingTools, d: number, floor = 0): BuildingTools {
     box: (x, y, z, w, h, dp, c, angle) => { const y0 = Math.max(floor, y - d), y1 = y + h - d; if (y1 > y0) b.box(x, y0, z, w, y1 - y0, dp, c, angle); }};
 }
 
+/** The same tools with walls running on `d` metres into the ground, for a row whose yard lies far below its street: the game's own foot
+ *  goes down 0.6 m only (modelFoot.ts) and leaves daylight under the back walls. Every part that starts at the floor, or as
+ *  low over it as a shop's sill, goes down with them. */
+export function founded(b: BuildingTools, d: number): BuildingTools {
+  const low = (y: number) => y > -0.03 && y < 0.3;
+  return {...b,
+    add: (g, c, x, y, z, angle) => {
+      const p = g.getAttribute('position'), n = g.getAttribute('normal'), at = y ?? 0;
+      let foot = Infinity;
+      for (let i = 0; i < p.count; i++) foot = Math.min(foot, p.getY(i));
+      if (low(foot + at)) for (let i = 0; i < p.count; i++) if (p.getY(i) < foot + 0.03 && !(n && n.getY(i) > 0.5)) p.setY(i, -at - d);
+      p.needsUpdate = true; b.add(g, c, x, y, z, angle);
+    },
+    box: (x, y, z, w, h, dp, c, angle) => low(y) ? b.box(x, -d, z, w, y + h + d, dp, c, angle) : b.box(x, y, z, w, h, dp, c, angle)};
+}
+
 /** n equal windows from `t0` with step `d`, on every height in `ys`. */
 export const row = (t0: number, d: number, n: number, ys: number[], l: Omit<Light, 't' | 'y'>): Light[] => ys.flatMap(y => Array.from({length: n}, (_, i) => ({...l, t: t0 + i * d, y})));
 /** The same window at the given places. */
