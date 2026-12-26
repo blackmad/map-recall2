@@ -66,6 +66,10 @@ import { DRY_WAY_DECK, calmZones } from './wayDecks.js';
 /** deckSideFine skips ground polygons within this of a deck with hole ranges (its box), metres. */
 /** The layers a street, path or pavement is drawn in. */
 const READ_POST_CELLS: ReadonlySet<string> = new Set(readPostCells as string[]);
+/** A deck this far over the street, metres, is a viaduct over it: the street's markings stay below. */
+export const MARK_BELOW_M = 2;
+/** Is there a road, path or pavement of the ground level under a deck polygon here? */
+export const streetBelow = (index: Pick<RoadIndex, 'onDeck' | 'findAtLevel'>, x: number, y: number): boolean => index.onDeck(x, y) && index.findAtLevel(x, y, false) >= 0;
 const STREET_TOPS: readonly GroundLayer[] = ['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'square', 'parking', 'kerb'];
 /** A cell's street polygons reach at most this far (m) outside its square, for the decks they can pass under. */
 const STREET_REACH_M = 300;
@@ -1210,16 +1214,18 @@ export function buildCell(input: CellInput): BuiltCell {
   let surveyRed: MeshArrays | null = null;
   // Markings follow the polygon they lie on: a deck-level one keeps the deck's lift, a ground one under a hole the relief.
   const onMark = !holeStreets || !roadIndex ? onLand : (x: number, y: number) => (roadIndex.onDeck(x, y) ? onLand(x, y) : onStreet(x, y));
+  // Crossings, their red and the bays are placed for ground ways alone: with a street below the deck they lie on that, not on the motorway over it (52.39214, 4.8357).
+  const onBelow = !holeStreets || !roadIndex ? onMark : (x: number, y: number) => (streetBelow(roadIndex, x, y) && onLand(x, y) - onStreet(x, y) > MARK_BELOW_M ? onStreet(x, y) : onMark(x, y));
   if (roadIndex && lod === 0 && SURVEY_MARKINGS) {
     const inCell = (p: Vec2) => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1;
-    const mk = buildSurveyMarkings({ ways, ownsWay: w => own.has(w.id), ownsPoint: inCell, marks: input.marks ?? [], box: [rb[0] - 30, rb[1] - 30, rb[2] + 30, rb[3] + 30], index: roadIndex, height: onMark, lift: { paint: ROAD_MARK_LIFT.paint, red: ROAD_MARK_LIFT.lane }, ...(input.evidence ? { evidence: input.evidence } : {}) });
+    const mk = buildSurveyMarkings({ ways, ownsWay: w => own.has(w.id), ownsPoint: inCell, marks: input.marks ?? [], box: [rb[0] - 30, rb[1] - 30, rb[2] + 30, rb[3] + 30], index: roadIndex, height: onBelow, lift: { paint: ROAD_MARK_LIFT.paint, red: ROAD_MARK_LIFT.lane }, ...(input.evidence ? { evidence: input.evidence } : {}) });
     add('paint', mk.paint, 'nodePaint'); add('cycle', mk.red, 'cycleCross');
     surveyRed = mk.red;
     surveyMarks = mk.stats;
   }
   if (roadIndex && lod === 0 && input.bayLines?.length) {
     const street = new Set<unknown>(['parking', 'carriage', 'cycle']);
-    add('paint', bayLinePaint(input.bayLines, (x, y) => onMark(x, y) + ROAD_MARK_LIFT.paint, (x, y) => street.has(roadIndex.classAt(x, y))), 'nodePaint');
+    add('paint', bayLinePaint(input.bayLines, (x, y) => onBelow(x, y) + ROAD_MARK_LIFT.paint, (x, y) => street.has(roadIndex.classAt(x, y))), 'nodePaint');
   }
   // The fietspad's red across the junction mouths the survey calls rijbaan (cycleThrough.ts; look over accuracy).
   let through: ThroughStats | null = null, strips: StripStats | null = null;

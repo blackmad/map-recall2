@@ -6,7 +6,7 @@ import { endCarry, footwaysAtEnd } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
-import { landedRings, liftToGrid, overGridBy } from './groundCell.js';
+import { landedRings, liftToGrid, overGridBy, streetBelow } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
 import { landingAt, levelsTo, sideLines, soundAcross, stripedShare, unevenShare } from '../../../scripts/own-ground/stage-deck-ends.js';
 
@@ -177,4 +177,9 @@ test('an end is uneven where the height data steps with level ground on both sid
   assert.ok(share((_, y) => (y > 1 ? 2.2 : 2)) > 0.01); assert.equal(share((_, y) => (y > 1 ? 2 : -2)), 0, 'the side of a hole'); assert.equal(share(x => 0.1 * x), 0, 'a slope');
   const line: [[number, number], [number, number]] = [[0, 0], [10, 0]], near = deckEndsNear([{ line, uneven: 0.02 }, { line: [[0, 40], [10, 40]], uneven: 0.004 }], p => [p[0], p[1]])!;
   assert.equal(near(5, 1), 1); assert.equal(near.uneven!(5, 1), 1); assert.equal(near(5, 41), 1); assert.equal(near.uneven!(5, 41), 0);
+});
+
+test('a street under a viaduct keeps its own markings; a road that is only up there does too', () => {
+  const at = (deck: boolean, ground: number) => ({ onDeck: () => deck, findAtLevel: () => ground });
+  assert.ok(streetBelow(at(true, 3), 0, 0)); assert.ok(!streetBelow(at(true, -1), 0, 0)); assert.ok(!streetBelow(at(false, 3), 0, 0));
 });
