@@ -11,7 +11,8 @@ Off by default (`?groundWhole=1`), so nothing visible changes yet.
   In the five trial squares ground lying on ground fell from 215,000-334,000 m2 a square to 47-523. Faulty rider's views: 11 to 9 of 100, holes 1 to 0.
 - **Found on the way:** a folded or widthless triangle shares an edge and hides a real step, so edges are counted by direction. A road that dives under the end of a deck must not own the deck's
   top. What was laid on a square (beds, terraces) owns its place whatever the usual order says.
-- **Not good enough to switch on:** the build takes 1.5 to 1.6 times as long and one viaduct record is over its ceiling (TODO "Gaps and flicker").
+- **Not good enough to switch on:** a square takes 1.2 to 1.6 times as long to build. In the ready-made squares that costs a rider nothing, but there the files grow by half; and one viaduct record
+  is over its ceiling (TODO "Gaps and flicker"). Switched off, a square comes out byte for byte as before (-5_-3, both distances, computer and phone, 26 Dec).
 
 ## Ground squares arrive finished (2026-12-25)
 
