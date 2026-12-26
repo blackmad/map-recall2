@@ -74,6 +74,7 @@ import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
 import { oneShopOn } from '../retailBays/flag.ts';
+import { urlParams } from '../urlParams.ts';
 
 // ---------------------------------------------------------------------------
 // Flag
@@ -90,7 +91,7 @@ export function cityLookEnabled(search?: string): boolean {
     const g = globalThis as any;
     if (search === undefined && g.__canalRecallCityLook === false) return false;
     if (search === undefined && g.__canalRecallCityLook === true) return true;
-    return new URLSearchParams(search ?? g.location?.search ?? '').get(CITY_LOOK_PARAM) !== '0';
+    return urlParams(search ?? g.location?.search ?? '').get(CITY_LOOK_PARAM) !== '0';
   } catch { return true; }
 }
 

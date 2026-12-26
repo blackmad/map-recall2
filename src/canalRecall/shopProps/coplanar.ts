@@ -26,16 +26,21 @@ function prep(t: CoTri): Prep | null {
   const u: V3 = [u0[0] / ul, u0[1] / ul, u0[2] / ul], v = cross(n, u);
   return { t, n, d: dot(n, a), u, v, area: l / 2 };
 }
-type P2 = [number, number];
-const proj = (p: Prep, q: V3): P2 => [dot(p.u, q), dot(p.v, q)];
-/** Separating-axis test of two 2D triangles, shrunk so shared edges and touching corners do not count. */
-function overlap2(a: P2[], b: P2[]): boolean {
-  const shrink = (t: P2[]): P2[] => { const cx = (t[0][0] + t[1][0] + t[2][0]) / 3, cy = (t[0][1] + t[1][1] + t[2][1]) / 3; return t.map(([x, y]) => [cx + (x - cx) * 0.98, cy + (y - cy) * 0.98] as P2); };
-  const A = shrink(a), B = shrink(b);
-  for (const T of [A, B]) for (let i = 0; i < 3; i++) {
-    const p = T[i], q = T[(i + 1) % 3], ax: P2 = [q[1] - p[1], p[0] - q[0]];
-    const pa = A.map(s => s[0] * ax[0] + s[1] * ax[1]), pb = B.map(s => s[0] * ax[0] + s[1] * ax[1]);
-    if (Math.max(...pa) <= Math.min(...pb) + 1e-6 || Math.max(...pb) <= Math.min(...pa) + 1e-6) return false;
+/** The two triangles of a pair in the first one's plane, x y three times; written over by every pair (a street of shops asks for millions). */
+const A2 = new Float64Array(6), B2 = new Float64Array(6);
+/** `t` in the plane of `p`, shrunk so shared edges and touching corners do not count. */
+function projShrunk(p: Prep, t: CoTri, out: Float64Array): void {
+  for (let i = 0; i < 3; i++) { out[i * 2] = dot(p.u, t.p[i]); out[i * 2 + 1] = dot(p.v, t.p[i]); }
+  const cx = (out[0] + out[2] + out[4]) / 3, cy = (out[1] + out[3] + out[5]) / 3;
+  for (let i = 0; i < 3; i++) { out[i * 2] = cx + (out[i * 2] - cx) * 0.98; out[i * 2 + 1] = cy + (out[i * 2 + 1] - cy) * 0.98; }
+}
+/** Separating-axis test of the two triangles in `A2` and `B2`. */
+function overlap2(): boolean {
+  for (let k = 0; k < 6; k++) {
+    const T = k < 3 ? A2 : B2, i = (k % 3) * 2, j = ((k + 1) % 3) * 2, ax = T[j + 1] - T[i + 1], ay = T[i] - T[j];
+    const a0 = A2[0] * ax + A2[1] * ay, a1 = A2[2] * ax + A2[3] * ay, a2 = A2[4] * ax + A2[5] * ay;
+    const b0 = B2[0] * ax + B2[1] * ay, b1 = B2[2] * ax + B2[3] * ay, b2 = B2[4] * ax + B2[5] * ay;
+    if (Math.max(a0, a1, a2) <= Math.min(b0, b1, b2) + 1e-6 || Math.max(b0, b1, b2) <= Math.min(a0, a1, a2) + 1e-6) return false;
   }
   return true;
 }
@@ -54,7 +59,8 @@ export function coplanarPairs(tris: readonly CoTri[], eps = COPLANAR_EPS_M): Arr
         const Q = preps[idx[b]]!;
         if (Q.d - P.d > eps) break;
         if (P.t.hex === Q.t.hex || dot(P.n, Q.n) < 0.9995) continue;
-        if (overlap2(P.t.p.map(q => proj(P, q)), Q.t.p.map(q => proj(P, q)))) out.push(idx[a] < idx[b] ? [idx[a], idx[b]] : [idx[b], idx[a]]);
+        projShrunk(P, P.t, A2); projShrunk(P, Q.t, B2);
+        if (overlap2()) out.push(idx[a] < idx[b] ? [idx[a], idx[b]] : [idx[b], idx[a]]);
       }
     }
   }

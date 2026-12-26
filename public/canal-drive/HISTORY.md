@@ -1,5 +1,72 @@
 # Canal Recall — what is built
 
+## The phone test says why it stutters (2026-12-26)
+
+- **Why:** David, on build 7772706: "iPhone ride is very stuttery". No simulator and no cloud browser has the iPhone's graphics chip, and Safari gives a page no profiler.
+- **What:** `phone-test` has "It stutters: find out why": four rides of 25 s at a rider's speed: from above as it is, with plain leaf edges, with one pixel a point, and from the saddle (`STUTTER` in `phoneTest/model.ts`).
+- **Reading it:** every finished ride now sends `why` (`phoneTest/why.ts`), from the game's own hitch recorder: our work per frame (half of the frames / 95 in 100), the slow frames by class, the costliest causes, what arrived. Smooth only with the coarse picture: the graphics chip is the limit. `node scripts/phone-test/results.mjs` prints it.
+- **Lab rides:** use the speed of a rider, 218 px/s (0.62 of the top speed, 60 m/s on the map), not a cyclist's: earlier rides at 20 px/s hid most of what arrives.
+
+## Less work in every frame of a ride (2026-12-26)
+
+- **Why:** David, on the iPhone: "game still hitches a bit". A recorded ride at phone size showed no single culprit: many small jobs, and the clearing up of short-lived data.
+- **Steering:** street following copied every span of the 5x5 ring (hundreds) several times a frame. It gets the ones within reach and the nearest (`contactsWithin`); the test compares its commands with those from the whole ring at 5,000 points.
+- **Camera guard:** the sightline was walked metre by metre from the eye, up to 600 m. Each building is now asked only about the metres over its box where the line is below its top (`sightlineBlocker`; the test compares it with the plain walk).
+- **Setup screen:** each metre to go redrew the whole overlay, hidden setup and settings included, and measured the page again. The cards over the ride have their own component (`RidingScreen`, `store.getPage`); the page is measured again only when words change.
+- **Address switches** read inside a frame parse the address once (`urlParams.ts`). Use it for any `?switch` that is not read once at start.
+- **Measured** in a phone-sized Chromium, at riding speed, three pairs side by side: the page's own code 20.1 to 17.5 ms a frame (single rides differ by 3), short-lived data 6.4 to 4.6 MB a frame. The longest single stalls did not measurably change: those are models and houses arriving.
+
+## Phones let go of paving pictures and street lists, and the city comes back after a lost graphics context (2026-12-26)
+
+- **Fault fixed:** when a phone took the graphics away and gave them back (another app, little memory), the city stayed empty. The far shells' arrays go after upload, but they were only told of the loss through the baked coarse gate, and phones have none: the first frame after the restore threw and nothing drew again. `threeBuildingsBrowser.ts` `onRebuilt` tells them on every device. `context-restore.spec.ts` now fails on such a throw.
+- **Pictures:** three.js keeps the pixels of every texture it has uploaded. On touch the ground's scans, pavings, painted canvases and water masks let theirs go, and are made again after a lost context (`pixelRelease.ts`, `?texturePixels=1` keeps them). `loadScan` no longer holds the unpacked pixels either.
+- **Street network:** the box of every way (5.6 MB) had no reader; gone. The links between ways stay the packed record's numbers and become objects only where a ride passes (5.8 MB).
+- **House builder:** a chunk's outlines are measured once, not again for every house that asks for its neighbours: the same outlines, 0.6 GB less short-lived data in a phone's loading.
+- **Measured** side by side in a phone-sized Chromium at the Westermarkt, settled: 756 to 734 MB, painted canvases not counted.
+
+## Phones draw tiny far buildings plain and take ground detail by the eye's distance (2026-12-26)
+
+- **Why:** the iPhone's 2 GB. David chose both from phone-size pictures: these are the first two memory cuts a rider can see.
+- **Models:** on touch a hand-made model whose radius on the screen is under 25 CSS pixels stays the plain building; one that is held goes at 20 (`landmarkResidency.ts` `landmarkScreenMinPx`, `?landmarkMinPx=<n>`, 0 off). Models within 250 m, and the building the ride asks about, always stand. At the Westermarkt 81 models become 63 and 0.6 % of the picture changes.
+- **Ground:** on touch the full detail goes by the distance from the eye instead of from the rider (`gameGround.ts`, `?groundEye=0` off). The raised view behind the bike looks from so far up that its ground takes the simpler version: road markings go and pavements are a little greyer. In first person the map's zoom does not say where the eye is, so there it stays the distance from the rider (`setEyeAtRider`): that picture is unchanged, pixel for pixel.
+- **Measured** in a phone-sized Chromium at the Westermarkt, settled: 786 to about 740 MB.
+
+## Phones drop copies nobody reads: far-off heights and the houses' second index (2026-12-26)
+
+- **Why:** the iPhone's 2 GB. With the ground cut to squares, half of the page's typed arrays were not shapes on their way to the graphics card.
+- **Heights:** the page kept the relief of 47 km² (29 MB) for a view of about 7. Cells asked for before the view was known arrived when nobody wanted them, and nothing let them go until the rider was 3.4 km on. On touch it now keeps what lies under the wanted cells or within 1.5 km (`gameGround.ts` `evictHeights`): 23 squares, 12 MB.
+- **Houses:** a house chunk on touch is drawn through its culled tiles, each with its own index, and also kept the index of the whole. That one goes (`threeBuildingsBrowser.ts`, `?wholeIndex=1` keeps it): 14 MB.
+- **Measured** in a phone-sized Chromium at the Westermarkt, settled: 814 to 786 MB.
+
+## Phones hold the ground in squares of 125 m, and quays lose the points that bend nothing (2026-12-26)
+
+- **Why:** the iPhone's 2 GB. Counted in the default phone view: 88 % of the ground triangles in memory lay off the screen, and 57 % of the quay triangles on it were smaller than half a pixel.
+- **Quays:** a sloping or humped quay was cut every half metre. Now only where its height bends or a deck begins (`water.ts` `quayWallMesh`): 45 to 60 % fewer points for the whole ground of a centre cell, the same shape.
+- **Squares:** a cell stays 1 km, but on touch the page names the squares of an 8x8 grid it wants (`cellPieces.ts`): the screen's outline on the ground, 24 degrees of turn and 120 m around it, and 220 m round the rider. The worker sends only the triangles that reach into them, on their own points. When the screen needs a square that is not held, the cell is read again from its finished file. Pages that build their own ground hold whole cells. `?groundPieces=0` turns it off.
+- **Turns:** cells with something missing on the screen load first, and the far ring, now built under every cell, shows until they are in. Turned at 30 and 90 degrees a second in a Chromium: never bare, full ground 0.5 to 1 s later.
+- **Measured** at the Westermarkt in a phone-sized Chromium, page + workers + graphics once settled: 876 MB, 856 with the lighter quays, 814 with squares too. The ground's own shapes went from 95 MB with the lighter quays to about 47. The picture is the same to the pixel, near a quay in first person and from the default view.
+- **Tried and dropped:** the prebuilt house shells (`?bakedCoarse=1`) on a phone. They are the desktop's walls: four cells take 111 MB of graphics memory, so the total rose by about 150 MB.
+- **Tried, off:** `?groundEye=1` picks near or far detail by the distance from the camera, not from the rider. From the default view every cell is then far: 27 MB. But road markings go and pavements turn greyer, which shows, so it is David's choice.
+- **Also:** the overlap test for shop props (`shopProps/coplanar.ts`) made about 890 MB of short-lived lists in 28 s of loading; it now works on plain numbers, with the same answers.
+
+## Phones hold what is on the screen or close by, not the whole box around the view (2026-12-26)
+
+- **Why:** the iPhone's 2 GB again. A profile of one phone-sized ride (Prinsengracht, 45 s, 1,054 MB) put 152 MB in hand-made models and 268 in the ground. Only about 170 MB is city-wide data.
+- **Models:** "in view" meant the box around the view's four ground corners, and a model in view is never given back. So a phone held 180 models under a budget of 24, with 69 on the screen, and on the Dam 415. Now, on touch, a model counts when it is within 250 m or within a third of a screen of the picture (`landmarkResidency.ts` `screenWanted`). Prinsengracht 87, Dam 184. `?landmarkScreen=0` gives the box back.
+- **Ground:** a tilted view on a tall screen reaches 1.2 km ahead, and the squares were held that far in every direction. Now those past 400 m must lie in the camera's sector (`worldStreamer.ts` `inViewSector`): 10 squares to 7, on the Dam 9 to 4. One already held stays until it is 45 degrees outside. `?groundSector=0` gives the disc back.
+- **Far shells** drop their arrays once uploaded, about 7 MB. A lost graphics context fetches them again.
+- **Measured** in a phone-sized Chromium, 48 s in, page + workers + graphics: 990 MB, 930 with the models, 882 with the ground too, 876 with the shells.
+- **Pictures:** the Westermarkt is the same with and without. On the Dam everything within 1 km is there; a few models past it, which the old rule had kept from earlier in the start, are plain blocks.
+- **Trade-off:** after a sharp turn the ground and models beyond the near ring load again, from the browser's cache.
+
+## Vertex data on 4-byte steps: tried against Safari's second copies, off (2026-12-26)
+
+- **Why:** in the iPhone simulator the graphics process held 499 MB where a Chromium counts 270. Thousands of small buffers, and more Metal buffers than WebGL ones.
+- **Cause**, read in Safari's own source (ANGLE, `VertexArrayMtl.mm`): Metal takes a vertex attribute only at a step of a multiple of 4 bytes. Normals of 3 bytes, colours of 6 and single bytes such as `layer` get a padded copy, made by a compute pass at the first draw and kept beside the original. Counted over a phone-sized ride: 72 MB of copies.
+- **Tried**, behind `?alignVertices=1`: `rendererShared/alignedAttribute.ts` pads the ground's normals and colours, the far shells and the house layers before the upload. Two phone pictures at the Raadhuisstraat are the same to the pixel.
+- **Measured** in the simulator, three rides each: 494 MB without, 521 with. There are fewer Metal buffers (about 1,060 extra ones to 610) and less address space (806 to 664 MB), but the copies are hardly counted as used memory there, and the padding is. So it stays off until a real iPhone shows that it counts the copies.
+- **Kept:** the all-zero `swapSlot` bytes of the house shells are made only when a swap first marks a building there. On phones the culled tiles get them too.
+- **Also copied:** the index of anything drawn with `flat` shader values (Metal takes the first vertex of a triangle, WebGL the last), about 11 MB.
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
@@ -285,6 +352,7 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
 - **Why:** graphics memory. In the iPhone simulator the page's own memory peaked 270 MB lower with the cuts below (1,467 to 1,199 MB, three rides each), but the graphics part stayed at about 500 MB.
 - **Now** `overviewArrays.ts` `forUpload` leaves out the height that was always 0 and sends the line direction and corner as 16-bit numbers. The span tiles are cut first, from the full arrays (`uploadWithTiles`).
 - **Measured:** the overview 34.3 to 23.3 MB of graphics memory on a phone-sized ride, on every device. Drawn both ways over 0.8, 5 and 24 km, 5, 3 and 1 of 640,000 pixels differ.
+- The cycle-track, transit and neighbourhood lines (`overlays/flatLines.ts`) use the same form: the cycle tracks 7.2 to 4.6 MB.
 
 ## On touch the page drops the streets its bridges were planned from (2026-12-26)
 

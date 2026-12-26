@@ -79,7 +79,7 @@ test('sphereOnScreen: in front and inside the view (with its radius), not behind
 });
 
 // ------------------------------------------------------------------ residency by bytes (lane landmark-residency 2026-11-27)
-import { keepSpareLevels, landmarkResidencyPolicy, LANDMARK_BUDGET_MB, LANDMARK_KEEP_M, LANDMARK_MAX_MODELS, pickEvictionsByBytes, residentBytes, type ByteResidentModel } from './landmarkResidency';
+import { keepSpareLevels, landmarkScreenMinPx, LANDMARK_SCREEN_MIN_PX, landmarkScreenNearM, LANDMARK_SCREEN_NEAR_M, tooSmallOnScreen, screenWanted, landmarkResidencyPolicy, LANDMARK_BUDGET_MB, LANDMARK_KEEP_M, LANDMARK_MAX_MODELS, pickEvictionsByBytes, residentBytes, type ByteResidentModel } from './landmarkResidency';
 import { geometryGpuBytes, levelGpuBytes, objectGpuBytes, textureGpuBytes } from './residentBytes';
 import { releaseVertexDataOnUpload } from './releaseVertexData';
 
@@ -201,4 +201,29 @@ test('touch devices give back the level a model left; desktops keep it for the w
   assert.equal(keepSpareLevels('', false), true);
   assert.equal(keepSpareLevels('?landmarkSpares=1', true), true);
   assert.equal(keepSpareLevels('?engine=own&landmarkSpares=0', false), false);
+});
+
+test('phones hold the models on the screen or close by; desktops everything in the bounds', () => {
+  assert.equal(landmarkScreenNearM('', true), LANDMARK_SCREEN_NEAR_M);
+  assert.equal(landmarkScreenNearM('', false), null);
+  assert.equal(landmarkScreenNearM('?landmarkScreen=0', true), null);
+  assert.equal(landmarkScreenNearM('?x=1&landmarkScreen=1', false), LANDMARK_SCREEN_NEAR_M);
+  assert.equal(landmarkScreenNearM('?landmarkScreen=400', true), 400);
+  const never = () => { throw new Error('asked'); };
+  assert.equal(screenWanted(900, null, never), true);
+  assert.equal(screenWanted(200, 250, never), true, 'close by: whatever the heading');
+  assert.equal(screenWanted(300, 250, () => false), false);
+  assert.equal(screenWanted(300, 250, () => true), true);
+});
+
+test('a model that is tiny on a phone screen stays the plain building, with a margin before a held one goes', () => {
+  assert.equal(landmarkScreenMinPx('', true), LANDMARK_SCREEN_MIN_PX);
+  assert.equal(landmarkScreenMinPx('', false), 0);
+  assert.equal(landmarkScreenMinPx('?landmarkMinPx=0', true), 0);
+  assert.equal(landmarkScreenMinPx('?a=1&landmarkMinPx=40', false), 40);
+  assert.equal(tooSmallOnScreen(24, 25, false), true);
+  assert.equal(tooSmallOnScreen(24, 25, true), false);
+  assert.equal(tooSmallOnScreen(19, 25, true), true);
+  assert.equal(tooSmallOnScreen(null, 25, false), false, 'before the first frame');
+  assert.equal(tooSmallOnScreen(1, 0, false), false, 'desktops');
 });

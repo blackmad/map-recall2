@@ -315,8 +315,15 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
         const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], tm = topAt(mid, nx, ny);
         // Nor may a segment half under a bridge be left out, or drawn, whole.
         if (Math.abs(ta - tb) > 0.08 || Math.abs(tm - (ta + tb) / 2) > 0.03 || (skip && (skip(a[0], a[1], nx, ny) !== skip(b[0], b[1], nx, ny) || skip(a[0], a[1], nx, ny) !== skip(mid[0], mid[1], nx, ny))) || (crossed && new Set([a, mid, b].map(p => crossed(p[0], p[1], nx, ny))).size > 1)) {
-          const n = Math.ceil(len / 0.5);
-          for (let k = 1; k < n; k++) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
+          // Cut at its half metres, but only where the bank bends or what is drawn changes: a bank that merely slopes is
+          // one piece (every half metre of it took 1.2 million of the quays' 1.9 million vertices round the Prinsengracht).
+          const n = Math.ceil(len / 0.5), at = (k: number): Vec2 => [a[0] + dx * k / n, a[1] + dy * k / n];
+          const z: number[] = [], left: unknown[] = [], over: unknown[] = [];
+          for (let k = 0; k <= n; k++) { const p = at(k); z.push(topAt(p, nx, ny)); left.push(skip?.(p[0], p[1], nx, ny)); over.push(crossed?.(p[0], p[1], nx, ny)); }
+          const cuts = new Set(bends(z));
+          for (let k = 1; k <= n; k++) if (left[k] !== left[k - 1] || over[k] !== over[k - 1]) { cuts.add(k - 1); cuts.add(k); }
+          // A wall under a deck ends at the deck's underside, which these heights say nothing about: all of its half metres.
+          for (let k = 1; k < n; k++) if (cuts.has(k) || left[k] === 'under') pts.push(at(k));
         }
       }
       pts.push(b);
