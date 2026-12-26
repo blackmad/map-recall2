@@ -97,7 +97,7 @@ import { shaderFacadesEnabled } from './look/facadeShader.js';
 import type { FacadeRecordSet } from './world/facadeStreams.js';
 import { boundingSphereOf, computeBoundingSphereFast, fastBoundsFlag } from './geometryBounds.js';
 import { alignedAttribute } from './rendererShared/alignedAttribute.js';
-import { cutMesh, disposeTiles, growTileSpheres } from './rendererShared/tiledGeometry.js';
+import { cutMesh, disposeTiles, growTileSpheres, tileDrawFlag } from './rendererShared/tiledGeometry.js';
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
@@ -136,6 +136,7 @@ function pageFlag(name: string): string | null {
 }
 /** `?keepVerts=1`: chunk vertex arrays stay on the CPU after upload (tests/e2e/plot-true.spec.ts reads them). */
 const KEEP_VERTS = pageFlag('keepVerts') === '1';
+const KEEP_WHOLE_INDEX = pageFlag('wholeIndex') === '1';
 import { createWindowTableTexture, layerWindowRects, windowTableData } from './look/windowTable.js';
 
 type BuildOptions = { surveyedEnvelopeData: EnvelopeTransport["envelopes"]; surveyedEnvelopeRevision: string; look: BuildingLook; streets?: Float32Array; profiles: readonly StreetAppearanceProfile[]; contextFeatures?: readonly Feature[]; appearanceRevision: string; hostOpenings: readonly ChunkHostOpeningConfig[]; hostOpeningRevision: string };
@@ -2639,7 +2640,10 @@ export class ThreeBuildings {
     // Culled tiles over the same buffers (FACADE_TILES), measured while the CPU arrays still exist; a building stays in one tile.
     // A worker-built chunk brings its tiles' partition (x/y only); the heights are read here, after the ground lift.
     const planned = plannedTiles.get(chunk);
-    cutMesh(THREE, mesh, this.facadeTiles, FACADE_TILE_MIN_TRIANGLES, { groups: chunk.ranges, release: true, tiles: planned && planned.n === this.facadeTiles ? planned.plan && finishTiles(chunk.positions, planned.plan) : undefined });
+    // A phone draws them through the tiles only and keeps no second index for the whole mesh (`?wholeIndex=1` keeps it).
+    const tilesOnly = this.detail === 'touch' && tileDrawFlag() === 'tiles' && !KEEP_WHOLE_INDEX;
+    const cut = cutMesh(THREE, mesh, this.facadeTiles, FACADE_TILE_MIN_TRIANGLES, { groups: chunk.ranges, release: true, tilesOnly, tiles: planned && planned.n === this.facadeTiles ? planned.plan && finishTiles(chunk.positions, planned.plan) : undefined });
+    if (cut && tilesOnly && mesh.userData.tiles?.length) geometry.setIndex(null);
     mesh.userData ??= {};
     mesh.userData.installedSurveyedEnvelopeData = options?.surveyedEnvelopeData;
     mesh.userData.boundParentIds = boundParentIds;

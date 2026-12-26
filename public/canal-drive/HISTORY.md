@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Phones drop copies nobody reads: far-off heights and the houses' second index (2026-12-26)
+
+- **Why:** the iPhone's 2 GB. With the ground cut to squares, half of the page's typed arrays were not shapes on their way to the graphics card.
+- **Heights:** the page kept the relief of 47 km² (29 MB) for a view of about 7. Cells asked for before the view was known arrived when nobody wanted them, and nothing let them go until the rider was 3.4 km on. On touch it now keeps what lies under the wanted cells or within 1.5 km (`gameGround.ts` `evictHeights`): 23 squares, 12 MB.
+- **Houses:** a house chunk on touch is drawn through its culled tiles, each with its own index, and also kept the index of the whole. That one goes (`threeBuildingsBrowser.ts`, `?wholeIndex=1` keeps it): 14 MB.
+- **Measured** in a phone-sized Chromium at the Westermarkt, settled: 814 to 786 MB.
+
 ## Phones hold the ground in squares of 125 m, and quays lose the points that bend nothing (2026-12-26)
 
 - **Why:** the iPhone's 2 GB. Counted in the default phone view: 88 % of the ground triangles in memory lay off the screen, and 57 % of the quay triangles on it were smaller than half a pixel.

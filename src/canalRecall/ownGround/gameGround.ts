@@ -471,6 +471,8 @@ const FOOTPRINT_STEP_M = 30;
 const EYE_KEEP_M = 80;
 /** A ring held in squares asks for every far block: any of its cells can be short of some after a turn. */
 const NO_CELLS: ReadonlySet<string> = new Set();
+/** A phone's page keeps every square of heights whose middle is this near, metres. */
+const TOUCH_RELIEF_KEEP_M = 1500;
 const RADIUS_M = 1400;
 /** Cell tiles per side (OwnGroundOptions.tiles), and the smallest layer worth cutting (fewer draw calls for the rest). */
 const CELL_TILES = 3;
@@ -1136,9 +1138,7 @@ export class OwnGround {
     const keepM = this.radiusM + 2200;
     const evict = { type: 'evict', x: this.centre[0], y: this.centre[1], keepM, keep: [...keep].flatMap(k => GroundStore.neighbours(k)) };
     for (const worker of this.workers) worker.postMessage(evict);
-    if (this.store.evictRelief(this.centre[0], this.centre[1], keepM)) {
-      for (const key of [...this.prepared]) if (!keep.has(key)) this.prepared.delete(key);
-    }
+    this.evictHeights(keepM);
     const around = new Set([...keep].flatMap(k => GroundStore.neighbours(k)));
     this.store.forgetCells(around);
     // The workers forget the same cells (the evict message above).
@@ -1361,6 +1361,13 @@ export class OwnGround {
     return { on: this.roadsFirstOn, asked: s.asked, built: s.built, installed: s.installed, empty: s.empty, unneeded: s.unneeded, dropped: s.dropped, replaced: s.replaced, drawn: this.standIns.size, inFlight: this.standInAsked.size, firstAt: s.firstAt, buildMsMedian: med(s.buildMs), inputMsMedian: med(s.inputMs), inputMsMax: s.inputMs.length ? Math.max(...s.inputMs) : null, installMsMedian: med(s.installMs), installMsMax: s.installMs.length ? Math.round(Math.max(...s.installMs) * 10) / 10 : null, trianglesMean: s.installed ? Math.round(s.triangles / s.installed) : null };
   }
 
+  /** The page's own relief far from the rider goes. A phone keeps it near the rider and under the cells it wants: half a megabyte a square kilometre. */
+  private evictHeights(keepM: number): void {
+    if (!this.centre) return;
+    const [x, y] = this.centre, gone = this.opts.ring === 'view' ? this.store.evictRelief(x, y, TOUCH_RELIEF_KEEP_M, this.wantedKeys) : this.store.evictRelief(x, y, keepM);
+    if (gone) for (const key of [...this.prepared]) if (!this.wantedKeys.has(key)) this.prepared.delete(key);
+  }
+
   private prepareMain(key: string): void {
     if (this.prepared.has(key) || this.preparing.has(key)) return;
     this.preparing.add(key);
@@ -1368,7 +1375,12 @@ export class OwnGround {
       this.prepared.add(key);
       this.surfaceRevision++;
       this.host.repaint();
-    }).catch(error => this.stats.errors.push(`prepare ${key}: ${String(error)}`)).finally(() => { this.preparing.delete(key); this.restSoon(); });
+    }).catch(error => this.stats.errors.push(`prepare ${key}: ${String(error)}`)).finally(() => {
+      this.preparing.delete(key);
+      // Cells asked for before the view was known arrive when nobody wants them any more.
+      if (this.opts.ring === 'view' && !this.preparing.size) this.evictHeights(0);
+      this.restSoon();
+    });
   }
 
   private onWorker(msg: any, wi?: number): void {
