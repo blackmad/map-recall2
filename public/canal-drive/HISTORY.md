@@ -6,7 +6,7 @@
   survey has every pillar's outline (BGT overbruggingsdelen, type pijler: 5,933), so none has to be guessed. `viaduct-pillars-v1` (122 KB, `fetch-viaduct-pillars.ts`) holds them.
 - **How tall.** `viaductPillars.ts` raises each outline from the ground to the underside of the deck, read from the deck's mesh as drawn: a pillar can neither end in the air nor
   come through the road. Where the game draws no road deck over it there is none; most of those carry the railway and the metro, which draw their own (`railBridge.ts`).
-- **Count.** PILLARCOUNT Off: `viaductPillars: false`. Pin: `check:viaduct-pillars` (Basisweg, Diemerzeedijk); `--city` counts all.
+- **Count.** 897 pillars stand under road decks now, none before. Five more would stand in the middle of a mapped footpath and are left out (`PILLAR_WAY_M`). Off: `viaductPillars: false`. Pin: `check:viaduct-pillars` (Basisweg, Diemerzeedijk); `--city` counts all.
 
 ## 2026-12-25: No bridge you can see in behind, straight railings (second bridge pass)
 
@@ -22,7 +22,8 @@
   the edge over 5 m, and lays its lines on the ground, not in widths: the road's line wavers by a degree, and 22 m out that is a sawtooth (Van der Pekbrug, Westertoegang). Bridges with a step in
   the railing: 94 before, 56 after (258 steps, now 101). Thirteen, mostly short footbridges, have one to five steps more (BRU2268 the most). Railing in all: 24,718 m, now 24,704 m.
 - **Two railings on a median.** Each carriageway of a viaduct is a deck of its own and drew its inner railing (Daalwijkdreef, Hoogoorddreef). `besideDecks` leaves out
-  what lies between two dry decks at one level. Not over water: there the deck next door is a bridge with a railing of its own (BRU2275).
+  what lies between two dry decks at one level. Not over water: there the deck next door is a bridge with a railing of its own (BRU2275). The question is asked just outside
+  the edge, station by station: asked on the edge itself, the next piece of the same road answered too, and the railing had a hole of 2 m at every joint (Basisweg).
 - **Land under the bridge.** What the old count called land under 19 bridges is 11 now, mostly real: pier islands in the map (Nieuwebrug, Duizendste Brug) and street ends over the water. They stand on walls.
 - **Tried and dropped:** stone blocks on the pier heads, as on the Zaagpoort. The survey shows both heads of a pier at too few bridges, and it put blocks where there are none.
 
@@ -33,6 +34,8 @@
   a test begun when it still said "nothing is sent" stays on the phone. Only the live site sends.
 - The page has no sign-in, so `firestore.rules` lets anyone add one (David's yes on a card): only new documents of that shape, under today's day number and a number below 1,000, so at most 1,000 a day.
   Nobody can read or change one through it. The rules are deployed by hand: `npx firebase-tools@15 deploy --only firestore:rules --project map-recall2-blackmad`. `npx firebase-tools@15 emulators:exec --only firestore --project demo-canal-feedback --config firebase.feedback.json 'node scripts/phone-test/rules.test.mjs'` checks them.
+- **Every ride gets a browser process of its own** (`Cross-Origin-Opener-Policy` on `/phone-test`, pages-rules.json). David's iPhone closes a page at 2 GB, and in one tab the next
+  ride began with the last one's memory: in WebKit on Linux 2.7-3.0 GB within 10 s, against 2.1-2.4 at the highest with the header. A first ride is as heavy as before.
 - "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
 - `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
 
