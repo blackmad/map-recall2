@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Viaducts stand on pillars",
+      "text": "Motorways and roads that cross over your street used to hang in the air. They now stand on their pillars, 897 across the city, each one where the city's own survey has it and as thick as it really is.",
+      "where": [
+        4.8184,
+        52.3915
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-viaduct-pillars-before.jpg",
+          "alt": "A motorway viaduct over the road with nothing under it",
+          "caption": "Basisweg — Before",
+          "guard": {
+            "target": [
+              0.77,
+              0.2,
+              0.08,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-viaduct-pillars-after.jpg",
+          "alt": "The same viaduct on broad concrete pillars",
+          "caption": "Basisweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Closed walls under the bridges, straight railings on top",
       "text": "Under many canal bridges a piece of the bank wall was missing, so you looked past it into the sky or under the street. The land now has a wall wherever it meets the water: all 949 bridges were checked, and 350 such places became 38. Railings run straight past the piers instead of stepping round each one, and roads with two decks side by side, like the Daalwijkdreef, no longer have a railing in the middle.",
       "where": [
