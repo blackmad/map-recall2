@@ -1,0 +1,45 @@
+42a2bd85e fails 34 (799: 30, c24e665ad: 32)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -1_5 gap: 11, ceiling 8
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-3 steep: 3096, ceiling 3084
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL -5_2 hole: 7, ceiling 3
+FAIL -5_2 raised: 6, ceiling 0
+FAIL -5_2 steep: 2666, ceiling 2589
+FAIL 1_2 deckless: 1156, ceiling 1153
+FAIL 1_2 steep: 3510, ceiling 3388
+FAIL 1_3 shard: 50, ceiling 47
+FAIL 2_-4 steep: 4715, ceiling 4712
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 4_-7 steep: 5116, ceiling 5087
+799 fails now passing: -10_-3 cut:,-1_-4 shard:,-1_5 hanging:,-4_0 gap:,-5_2 gap:,-6_2 gap:,0_3 shard:,2_-8 steep:,2_2 shard:,3_-1 cut:,4_-6 cut:,
+
+Changed vs c24e665ad:
+6c6
+< FAIL -4_-4 mismatch: 1735, ceiling 1729
+---
+> FAIL -4_-4 mismatch: 1736, ceiling 1729
+8a9
+> FAIL -5_-3 steep: 3096, ceiling 3084
+9a11,13
+> FAIL -5_2 steep: 2666, ceiling 2589
+> FAIL -5_2 hole: 7, ceiling 3
+> FAIL -5_2 raised: 6, ceiling 0
+11c15
+< FAIL -9_-3 steep: 357, ceiling 326
+---
+> FAIL -9_-3 steep: 356, ceiling 326
+14d17
+< FAIL 0_4 mismatch: 94, ceiling 91
+18c21
+< FAIL 1_2 steep: 3416, ceiling 3388
+---
+> FAIL 1_2 steep: 3510, ceiling 3388
+23a27
+> FAIL 4_-7 steep: 5116, ceiling 5087
+30,31d33
+< FAIL 8_-3 mismatch: 63, ceiling 43
+< FAIL 8_-3 cut: 277, ceiling 149
