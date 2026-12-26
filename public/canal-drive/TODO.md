@@ -73,7 +73,8 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 
 - Read the panes of the other houses from before 1860 without a model (canal belt and Jordaan, about 3,000) from street photos, and which of the
   82 houses with a cornice and register-named carving have a carved attic. Results go in `scripts/look/build-read-fronts.ts` (`w`, `carving`).
-- 16 stepped fronts are left in the three tiles of `check:bare-fronts` (`--list`): their outline comes from another source.
+- 13 stepped fronts and 25 pushed off the middle are left in the three tiles of `check:bare-fronts` (`--list`): their outline comes from another source.
+- The readings of the city's front plants are only partly saved (`street-realism/readings`), so `build-front-leaves.ts` can't be run again for the whole city.
 
 ## Canal houses from photos (Claude, lane canal-gables)
 
