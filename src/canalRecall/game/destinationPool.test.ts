@@ -186,9 +186,9 @@ test('a stored run leg the pool would not deal is replaced on reload; a chosen o
   }
   const westerkerk: RunLeg = { from: kinker, to: point(byName('Westerkerk')) };
   assert.equal(resumeLeg(westerkerk, pool).leg, westerkerk);
-  // A review stop is not a pool place; a landmark gone from the pool is replaced.
+  // A stored leg to the old hidden review stop has no name to ride to, and a landmark gone from the pool is replaced.
   const reviewStop: RunLeg = { from: kinker, to: { id: 'review-stop:Kinkerstraat', name: '', lat: 52.366, lng: 4.87 } };
-  assert.equal(resumeLeg(reviewStop, pool).leg, reviewStop);
+  assert.notEqual(resumeLeg(reviewStop, pool).leg?.to.id, reviewStop.to.id);
   const gone: RunLeg = { from: kinker, to: { id: 'lm-extract_landmarks_gone', name: 'Gone', lat: 52.37, lng: 4.88 } };
   assert.equal(judgeResumedLeg(gone, pool), 'left-the-pool');
   assert.notEqual(resumeLeg(gone, pool).leg?.to.id, gone.to.id);
