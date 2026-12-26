@@ -1051,7 +1051,8 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
 - **Flicker while riding** (measured again 2026-12-26, HISTORY "Soft leaf edges"): the six notes are calm standing still; 022a833a, 9749f3b9, 06bc9b79
   and 7f9ec75c are calm on the move too. What was left at 244c11dc and aabfa8b4 were leaf edges, fixed with `leafEdges`; close both once it is live. Still open:
   thin overhead wires and cornices draw their fade as dots. `?thinFade=smooth` cost 3 to 4.5 ms a frame (M4 Pro, 2026-12-22) and blends every wall; try it as a
-  sample mask without blending, since `solidCanvas` now puts the canvas's alpha back. f65f4e97, 5be13f74 and 4d29f506 were calm standing still on 22 Dec.
+  sample mask without blending, since `solidCanvas` now puts the canvas's alpha back. Trees changing between
+  their near and far drawing do so in dots too. f65f4e97, 5be13f74 and 4d29f506 were calm standing still on 22 Dec.
 - **Building faces.** 4f960194 is
   real: two pilasters of `rijksmuseum.glb` left of the passage share a plane (2,074 pixels; `facade()` meets `passageFront`). Party walls and
   cornices at roof level still overlap in places (15 m2 at 4.894216,52.365198). Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
