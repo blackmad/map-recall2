@@ -20826,5 +20826,53 @@
    "triangles": 400,
    "cap": 400
   }
+ },
+ "el-ouma-mosque": {
+  "sourceHash": "366997e25ce198b8",
+  "buildVersion": 2,
+  "bytes": 47852,
+  "triangles": 2251,
+  "lod2": {
+   "sourceHash": "366997e25ce198b8",
+   "buildVersion": 6,
+   "bytes": 14172,
+   "triangles": 498,
+   "cap": 500
+  }
+ },
+ "joods-cultureel-centrum": {
+  "sourceHash": "e31e3ca1fbfbdbe9",
+  "buildVersion": 2,
+  "bytes": 47192,
+  "triangles": 2388,
+  "lod2": {
+   "sourceHash": "e31e3ca1fbfbdbe9",
+   "buildVersion": 6,
+   "bytes": 10384,
+   "triangles": 302,
+   "cap": 350
+  }
+ },
+ "moadon-synagogue": {
+  "lod2": {
+   "sourceHash": "62e71a5b328d233f",
+   "buildVersion": 6,
+   "bytes": 7468,
+   "triangles": 219,
+   "cap": 220
+  }
+ },
+ "haci-bayram-mosque": {
+  "sourceHash": "90d2faaf787cb25d",
+  "buildVersion": 2,
+  "bytes": 37888,
+  "triangles": 1526,
+  "lod2": {
+   "sourceHash": "90d2faaf787cb25d",
+   "buildVersion": 6,
+   "bytes": 11264,
+   "triangles": 350,
+   "cap": 350
+  }
  }
 }

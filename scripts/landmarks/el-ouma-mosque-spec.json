@@ -1,0 +1,35 @@
+{
+ "id": "el-ouma-mosque",
+ "name": "El Ouma mosque",
+ "heightMetres": 18.0,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1992,
+ "surveyedSource": "BAG pand 0363100012136224 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012136224 El Ouma (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6d4032",
+  "greyBrick": "#968b73",
+  "stone": "#bdb59f",
+  "concrete": "#7f7d75",
+  "dark": "#2f3638",
+  "glass": "#3c474b",
+  "slate": "#4b4541",
+  "pink": "#4f4e4b",
+  "bronze": "#5e2b22"
+ },
+ "attribution": {
+  "title": "El Ouma mosque",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.839275,
+  52.363348
+ ]
+}

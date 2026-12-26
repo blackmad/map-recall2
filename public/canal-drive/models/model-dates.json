@@ -22936,6 +22936,11 @@
       "version": "21e05e9ddb00192a",
       "dateSource": "asset-update"
     },
+    "el-ouma-mosque": {
+      "updatedAt": "2026-12-26T06:18:18.749Z",
+      "version": "366997e25ce198b8",
+      "dateSource": "asset-update"
+    },
     "emilie-knappertstraat-49": {
       "updatedAt": "2026-12-26T05:14:42.609Z",
       "version": "f2ea93478b6f0462",
@@ -23006,6 +23011,11 @@
       "version": "dc30b5d56310ed51",
       "dateSource": "asset-update"
     },
+    "haci-bayram-mosque": {
+      "updatedAt": "2026-12-26T06:18:41.101Z",
+      "version": "90d2faaf787cb25d",
+      "dateSource": "asset-update"
+    },
     "heilige-familiekerk": {
       "updatedAt": "2026-12-25T23:13:35.652Z",
       "version": "9e2fbeb0fc4d4679",
@@ -23049,6 +23059,11 @@
     "islamitisch-centrum-quba.lod2": {
       "updatedAt": "2026-12-26T03:30:26.997Z",
       "version": "db5819540493c53f",
+      "dateSource": "asset-update"
+    },
+    "joods-cultureel-centrum": {
+      "updatedAt": "2026-12-26T06:14:00.305Z",
+      "version": "e31e3ca1fbfbdbe9",
       "dateSource": "asset-update"
     },
     "kerk-jacques-perkstraat": {
@@ -23122,13 +23137,13 @@
       "dateSource": "asset-update"
     },
     "lucaskerk-osdorp.lod1": {
-      "updatedAt": "2026-12-26T05:22:25.569Z",
-      "version": "e01047bb3aefdf96",
+      "updatedAt": "2026-12-26T05:43:53.793Z",
+      "version": "6429e649e8810b17",
       "dateSource": "asset-update"
     },
     "lucaskerk-osdorp.lod2": {
-      "updatedAt": "2026-12-26T05:22:30.457Z",
-      "version": "4ae8f5523c4d9d35",
+      "updatedAt": "2026-12-26T05:43:56.861Z",
+      "version": "a6981b22fce1f897",
       "dateSource": "asset-update"
     },
     "majellakerk": {
@@ -23174,6 +23189,11 @@
     "metis-montessori-mauritskade.lod2": {
       "updatedAt": "2026-12-25T17:49:12.360Z",
       "version": "3330817dd1e9f3ed",
+      "dateSource": "asset-update"
+    },
+    "moadon-synagogue": {
+      "updatedAt": "2026-12-26T06:15:47.125Z",
+      "version": "62e71a5b328d233f",
       "dateSource": "asset-update"
     },
     "montessori-lyceum-hobbemakade": {
