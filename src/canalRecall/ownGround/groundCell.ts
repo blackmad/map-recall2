@@ -1423,7 +1423,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const [bx0, by0, bx1, by1] = deck.profile.bbox, near = (input.pillars ?? []).filter(({ centre: [x, y] }) => x > bx0 - 5 && x < bx1 + 5 && y > by0 - 5 && y < by1 + 5 && !carrying.has(x * 1e5 + y));
       if (near.length) {
         // In the water a bridge has the piers of its kit; a viaduct's slab has none.
-        const kitPiers = !!bridges.decks[bridges.decks.length - 1]?.piers, { mesh, drawn } = pillarMesh(near, undersides(body), (x, y) => (overWater(x, y) ? Math.min(surface.ground(x, y), CANAL_WATER_Z) : surface.ground(x, y)), q => !(kitPiers && overWater(q.centre[0], q.centre[1])) && !inWay(waysBelow, q));
+        const kit = bridges.decks[bridges.decks.length - 1], kitPiers = !!kit?.piers, { mesh, drawn } = pillarMesh(near, undersides(body), (x, y) => (overWater(x, y) ? Math.min(surface.ground(x, y), CANAL_WATER_Z) : surface.ground(x, y)), q => !(kitPiers && (kit.kind === 'arch' || overWater(q.centre[0], q.centre[1]))) && !inWay(waysBelow, q));
         for (const { centre: [x, y] } of drawn) carrying.add(x * 1e5 + y);
         if (drawn.length) { add('deckBody', mesh, 'deck'); (bridges.pillars ??= []).push(...drawn.map(p => p.centre)); }
       }

@@ -1,0 +1,18 @@
+{
+ "pair": "wn-reguliersgracht-corner",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the pavement runs unbroken to the coping and up onto the bridge and the arches stand clear; the other has a blank pale block in the water and a sunken wedge by the lamp post (left: a smeared sloping facet with a small dark step behind the corner's coping, the coping comes down in lumps, patches of another paving along the coping; in both: no railing on the near side of the bridge from its middle to the corner)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "5b1d359d649e73b34af0ad1d4bcd6eac6bf84459",
+   "after": "2c23a5a4ff271b73902b1bca2fbb3344e2184917"
+  }
+ ],
+ "answer": "winner: 2"
+}
