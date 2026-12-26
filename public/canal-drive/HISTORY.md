@@ -29,8 +29,9 @@
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
 - The ground beside a declared end fades from the relief to the land grid over 3 m. It was cut off at the reach of the end, and the street
-  stepped there. One end, 175657342-0/0 by the Europaboulevard (52.339031, 4.890802), keeps the land grid: the height data lies there in
-  stripes 65 cm apart, 1 to 3 m wide, and the street followed them. Of 501 ends no other is striped so. Taken back: the lift of a street
+  stepped there. An end keeps the land grid where over a quarter of the ground round it lies in stripes (`striped` in deckEnds.json,
+  measured by stage-deck-ends.ts): high and low ground in turn. By the Europaboulevard (52.339031, 4.890802) that is 33 %, two levels 65 cm
+  apart and 1 to 3 m wide, and the street followed them; the next of the 501 ends has 14 %. Taken back: the lift of a street
   onto the land grid running out at 30 cm, not 60; it moved only that spot (gap 15 to 12 m), and not to its cause. Not counted yet.
 - The wider cut goes for raised carriageways alone: a raised verge over a car park is itself left out for the car park, and with both gone
   there was a hole of 20 m² (52.315325, 4.955911). Open: a corner of footway still falls at 52.405859, 4.922171.

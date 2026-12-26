@@ -90,6 +90,23 @@ export function sideLines(a: Line, b: Line, paved: (x: number, y: number) => boo
   return out;
 }
 
+/** Striped: this much lower, or higher, than the ground at both sides, STRIPE_M metres off or less; sampled this far before and past the line. */
+export const STRIPE_STEP_M = 0.3, STRIPE_M = 4, STRIPE_ALONG_M = 7;
+/**
+ * The share of the ground round a line that lies in stripes: the height data has two levels there in turn. As much of it high as low: a hole's side
+ * falls one way, and a narrow embankment (109377788-0) is high ground alone.
+ */
+export function stripedShare(relief: (x: number, y: number) => number, a: Vec2, b: Vec2): number {
+  const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / l, uy = (b[1] - a[1]) / l, h = Math.SQRT1_2;
+  const ways: Vec2[] = [[ux, uy], [-uy, ux], [(ux - uy) * h, (uy + ux) * h], [(ux + uy) * h, (uy - ux) * h]]; let all = 0, high = 0, low = 0;
+  for (let t = 0; t <= l; t++) for (let o = -STRIPE_ALONG_M; o <= STRIPE_ALONG_M; o++) {
+    const x = a[0] + ux * t - uy * o, y = a[1] + uy * t + ux * o, z = relief(x, y); if (Number.isNaN(z)) continue;
+    const sides = ways.flatMap(([dx, dy]) => Array.from({ length: STRIPE_M }, (_, r) => [relief(x + dx * (r + 1), y + dy * (r + 1)) - z, relief(x - dx * (r + 1), y - dy * (r + 1)) - z]));
+    all++; if (sides.some(([p, q]) => Math.max(p, q) < -STRIPE_STEP_M)) high++; if (sides.some(([p, q]) => Math.min(p, q) > STRIPE_STEP_M)) low++;
+  }
+  return all ? 2 * Math.min(high, low) / all : 0;
+}
+
 async function main(): Promise<void> {
   const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3), ROOT = 'public/data/extracts/amsterdam';
   const store = new GroundStore(async p => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); }, { roads: true, deckEndLines: false });
@@ -107,7 +124,7 @@ async function main(): Promise<void> {
     const past = (m: number): Vec2 => [q[0] + ux * m, q[1] + uy * m];
     const carried = (m: number) => { const [x, y] = past(m); return decks.some(o => o !== d && o.pts.some((b, i) => { if (!i) return false; const a = o.pts[i - 1], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) < JOIN_M && Math.abs(o.z[i - 1] + (o.z[i] - o.z[i - 1]) * t - z) < JOIN_Z_M; })); };
     if (carried(2) && carried(5)) continue;
-    await inner.ensureRelief([q[0] - 30, q[1] - 30, q[0] + 30, q[1] + 30]);
+    await inner.ensureRelief([q[0] - 50, q[1] - 50, q[0] + 50, q[1] + 50]);
     const ground = Array.from({ length: Math.round((REACH_M + SOUND_M) / STEP_M) + 2 }, (_, i) => { const [x, y] = past(i * STEP_M); return store.surface.relief(x, y); });
     const at = fromLocal(q[0], q[1]), where: [number, number] = [+at[1].toFixed(6), +at[0].toFixed(6)], m = landingAt(z, ground);
     const leave = (why: string) => left.push({ id: d.id, end, name: d.name, at: where, why, ground: ground.map(g => +(g - z).toFixed(2)) });
@@ -129,7 +146,8 @@ async function main(): Promise<void> {
     const after = Math.round((line + LANDING_TAIL_M) / STEP_M);
     if (wide === null && z - Math.min(...ground.slice(0, Math.round(line / STEP_M) + 1)) < HOLE_M && lanes.filter(c => Math.abs(c[after] - ground[after]) > TILT_M).length >= TILT_LANES) { leave('no hole there, and the street lies on a slope across the line'); continue; }
     const pin = store.surface.relief(lx, ly), ll = (x: number, y: number): [number, number] => { const p = fromLocal(x, y); return [+p[0].toFixed(7), +p[1].toFixed(7)]; };
-    ends.push({ id: d.id, end, p: levelsTo(z, pin, line).map(s => { const [x, y] = past(s.d); return [...ll(x, y), +(s.z + datum).toFixed(3)] as [number, number, number]; }), line: [ll(lx - uy * wl, ly + ux * wl), ll(lx + uy * wr, ly - ux * wr)], pin: +(pin + datum).toFixed(3), basis: line <= 5 && wide !== null ? 'measured' : 'derived', joins: 'ground' });
+    const striped = +stripedShare(store.surface.relief, [lx - uy * wl, ly + ux * wl], [lx + uy * wr, ly - ux * wr]).toFixed(2);
+    ends.push({ id: d.id, end, p: levelsTo(z, pin, line).map(s => { const [x, y] = past(s.d); return [...ll(x, y), +(s.z + datum).toFixed(3)] as [number, number, number]; }), line: [ll(lx - uy * wl, ly + ux * wl), ll(lx + uy * wr, ly - ux * wr)], pin: +(pin + datum).toFixed(3), basis: line <= 5 && wide !== null ? 'measured' : 'derived', joins: 'ground', ...(striped ? { striped } : {}) });
   }
   ends.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : a.end - b.end));
   const sides: DeckSide[] = [], R = 60;

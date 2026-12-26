@@ -8,7 +8,7 @@ import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
 import { landedRings, liftToGrid, overGridBy } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
-import { landingAt, levelsTo, sideLines, soundAcross } from '../../../scripts/own-ground/stage-deck-ends.js';
+import { landingAt, levelsTo, sideLines, soundAcross, stripedShare } from '../../../scripts/own-ground/stage-deck-ends.js';
 
 const flat = (q: readonly number[]) => [q[0], q[1]] as Vec2;
 /** Ground that a scene x alone decides. */
@@ -137,6 +137,10 @@ test('the ground beside a declared end runs from the relief to the land grid wit
 });
 
 test('an end on striped height data keeps the land grid', () => {
-  const line: [[number, number], [number, number]] = [[0, 0], [10, 0]], at = (id: string, end: 0 | 1) => deckEndsNear([{ id, end, line }], p => [p[0], p[1]]);
-  assert.equal(at('175657342-0', 0), undefined); assert.equal(at('175657342-0', 1)?.(5, 1), 1); assert.equal(at('1-0', 0)?.(5, 1), 1);
+  const line: [[number, number], [number, number]] = [[0, 0], [10, 0]], at = (striped?: number) => deckEndsNear([{ line, striped }], p => [p[0], p[1]]);
+  assert.equal(at(0.33), undefined); assert.equal(at(0.2)?.(5, 1), 1); assert.equal(at()?.(5, 1), 1);
+  const share = (f: (x: number, y: number) => number) => stripedShare(f, [0, 0], [12, 0]);
+  assert.ok(share(x => (Math.floor(x / 2) % 2 ? 2 : 2.65)) > 0.9, 'two levels in turn');
+  assert.equal(share((_, y) => (y > 0 ? 2 : -2)), 0, 'the side of a hole is no stripe'); assert.equal(share(x => 2 + 0.1 * x), 0, 'nor is a slope');
+  assert.equal(share(x => (x > 3 && x < 8 ? 2 : -2)), 0, 'nor a narrow embankment');
 });
