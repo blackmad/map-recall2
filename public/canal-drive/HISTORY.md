@@ -5,6 +5,8 @@
 - David, same day: keep building the trivia knowledge base from the web. 962 places had an encyclopedia article but no fact; the article's first lines were the card. Most are streets.
 - **How:** the whole current article was read (not only its introduction), and up to four facts were picked with the exact sentences they rest on. A script threw out every quote that is not in the article word
   for word and every year that is not in the quote. A second reader compared all of them with the quote: 74 put right, 33 dropped, 5 graded lower. I read 45 of those left alone: none said something else than its source.
+- **The source itself can be wrong.** The article on the Max Euweplein says Latin has no verb "urinare"; it has, and it means to dive. So "first", "largest" and "has no" claims got a second look: 14 of 3,346 facts put right, softened or
+  dropped (the Boas works was the largest in Europe, not the world). A corrected fact names its second source (`correctedByUrl`) and has its own Dutch sentence, because the quote would repeat the mistake.
 - About 180 places got nothing, on purpose: an architect's name, a tram line or a renovation is no story.
 - **Where:** `scripts/data/added-facts-amsterdam.json`, with the article version read; `facts:edit` puts them in. A test checks that every street or canal with a fact is one whose card asks for it.
 - Six more names lost a neighbour's article (Brug 361 and 388, HvA, Ringweg-West, Binnen Dommersstraat, the BPC monument). Postjesweg: the register calls a "postje" a fish and the encyclopedia a small bridge, so its line now claims neither.

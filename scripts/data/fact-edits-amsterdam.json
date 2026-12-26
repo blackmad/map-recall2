@@ -3857,7 +3857,7 @@
    "drop": "duplicate"
   },
   "extract_landmarks_1617200654:170k7a1": {
-   "text": "Founded by the city in 1632, this is the fourth-oldest academic institution in the Netherlands still going.",
+   "text": "The university was founded by the city itself, in 1632.",
    "interest": 2
   },
   "extract_landmarks_1617200654:1r0q16q": {
@@ -4411,7 +4411,7 @@
    "interest": 2
   },
   "extract_landmarks_2001162595:1vcloti": {
-   "text": "Artis is the fifth-oldest zoo in the world still operating.",
+   "text": "Artis is the oldest zoo in the Netherlands, and one of the oldest in the world still open.",
    "interest": 2
   },
   "extract_landmarks_2001162595:1yadq7b": {
@@ -5231,7 +5231,7 @@
    "interest": 2
   },
   "extract_landmarks_600078703:19tpp38": {
-   "text": "The city authorities founded the university in 1632, making it the fourth-oldest in the Netherlands still in operation.",
+   "text": "The university was founded by the city itself, in 1632.",
    "interest": 2
   },
   "extract_landmarks_600078703:1l8w4b8": {
@@ -6665,8 +6665,9 @@
    "interest": 2
   },
   "extract_parks_87383478:28d3tx": {
-   "text": "A calisthenics (bodyweight training) park opened here in June 2017 as the largest in the world.",
-   "interest": 2
+   "text": "A calisthenics (bodyweight training) park opened here in June 2017, billed as the largest in the world.",
+   "interest": 2,
+   "textNl": "In juni 2017 ging hier een calisthenicspark open dat werd aangekondigd als het grootste ter wereld."
   },
   "extract_parks_905672558:1kkdg9o": {
    "drop": "not-this-place"
@@ -7870,8 +7871,9 @@
    "interest": 3
   },
   "extract_streets_347103758:1e78los": {
-   "text": "At 8.3 kilometres, the Haarlemmerweg is Amsterdam's longest street.",
-   "interest": 2
+   "text": "The Haarlemmerweg is more than 8 kilometres long.",
+   "interest": 2,
+   "textNl": "De Haarlemmerweg is ruim 8 kilometer lang."
   },
   "extract_streets_347103758:1yf97vl": {
    "text": "A path here was paved in 1762, and so became the Haarlemmerweg.",

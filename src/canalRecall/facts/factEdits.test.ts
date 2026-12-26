@@ -47,6 +47,8 @@ test('added facts join a place or make one, and can be taken out again', () => {
   assert.equal(merged.features[0].facts[0].text, RIGHT, 'the best sentence leads');
   assert.ok(merged.features[1].facts[0].textNl, 'a Dutch source gives the Dutch sentence');
   assert.deepEqual(withoutAddedFacts(merged, added), base);
+  added.features[1].facts[0].textNl = 'Hier vielen drie mannen in het water.';
+  assert.equal(mergeAddedFacts(base, added).features[1].facts[0].textNl, 'Hier vielen drie mannen in het water.', 'a written Dutch sentence wins');
 });
 
 test('the better story comes first, whatever its kind, and each still comes once', () => {

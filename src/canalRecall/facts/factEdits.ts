@@ -15,6 +15,8 @@ import type { Fact, FactInterest, FactKind, FactsFile, FeatureFacts } from './fa
 export interface FactEdit {
   /** The new sentence; absent when the old one was right as it stood. */
   text?: string;
+  /** Dutch text to show instead of the source's own sentence, when that one claims too much. */
+  textNl?: string;
   kind?: FactKind;
   /** Absent only on a dropped sentence. */
   interest?: FactInterest;
@@ -67,6 +69,7 @@ export function applyFactEdits(file: FactsFile, edits: FactEditsFile): FactEditR
       if (text !== fact.text) rewritten++;
       facts.push({
         ...fact, text, kind: edit.kind ?? fact.kind, interest: edit.interest,
+        ...(edit.textNl ? { textNl: edit.textNl } : {}),
         ...(edit.text ? { model: edits.editor, verifierModel: edits.checker } : {}),
       });
     }
@@ -96,7 +99,8 @@ export function mergeAddedFacts(file: FactsFile, added: AddedFacts): FactsFile {
   const features = new Map(file.features.map((feature) => [feature.id, feature]));
   for (const feature of added.features) {
     const facts = feature.facts.map((fact): Fact => {
-      const textNl = fact.sourceLanguage === 'nl' ? dutchSentence(fact.sourceQuote) : undefined;
+      // A written Dutch sentence wins: the source's own may hold a claim we do not repeat.
+      const textNl = fact.textNl ?? (fact.sourceLanguage === 'nl' ? dutchSentence(fact.sourceQuote) : undefined);
       return { ...fact, ...(textNl ? { textNl } : {}) };
     });
     const own = features.get(feature.id);

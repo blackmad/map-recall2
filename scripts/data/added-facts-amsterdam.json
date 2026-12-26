@@ -255,7 +255,7 @@
      "verification": "grounded"
     },
     {
-     "text": "Pierre Cuypers's Sint-Willibrorduskerk, once Amsterdam's largest church, stood on the corner with the Amsteldijk from 1873 to 1970.",
+     "text": "The largest church Pierre Cuypers ever built, the Sint-Willibrorduskerk, stood on the corner with the Amsteldijk from 1873 to 1970.",
      "kind": "history",
      "interest": 2,
      "section": "Architectuur",
@@ -480,7 +480,7 @@
      "verification": "grounded"
     },
     {
-     "text": "Dirk van den Broek's supermarket chain grew from a milk shop that in 1948 opened Amsterdam's first self-service shop here.",
+     "text": "Dirk van den Broek's supermarket chain grew from a milk shop here that in 1948 became one of the country's first self-service shops.",
      "kind": "history",
      "interest": 2,
      "section": "Geschiedenis en ligging",
@@ -492,7 +492,9 @@
      "sourceLanguage": "nl",
      "model": "agent:claude-sonnet-facts-write-2026-12-26",
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-26",
-     "verification": "grounded"
+     "verification": "grounded",
+     "textNl": "De supermarktketen van Dirk van den Broek begon met een melkwinkel hier, die in 1948 een van de eerste zelfbedieningswinkels van het land werd.",
+     "correctedByUrl": "https://retaildetail.be/nl/news/food/nederland-verliest-retailicoon-dirk-van-den-broek"
     }
    ],
    "openingNl": "Het Mercatorplein is een plein in Amsterdam-West."
@@ -597,7 +599,7 @@
      "verification": "grounded"
     },
     {
-     "text": "The Boas diamond works at 173-175 was the largest in the world when it opened in 1879.",
+     "text": "The Boas diamond works at 173-175 was the largest in Europe when it opened in 1879.",
      "kind": "history",
      "interest": 2,
      "section": "Diamantslijperij Boas",
@@ -609,7 +611,9 @@
      "sourceLanguage": "nl",
      "model": "agent:claude-sonnet-facts-write-2026-12-26",
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-26",
-     "verification": "grounded"
+     "verification": "grounded",
+     "textNl": "De diamantslijperij van Boas op nummer 173-175 was bij de opening in 1879 de grootste van Europa.",
+     "correctedByUrl": "https://www.industrieel-erfgoed.nl/sites/default/files/bijlagen/bestanden/pie_rapport_14_diamantbewerkende_industrie.pdf"
     },
     {
      "text": "Slum clearance under the 1901 Housing Act swept away 333 properties here and in the Batavierstraat.",
@@ -1656,7 +1660,7 @@
    "opening": "A long street running west from De Baarsjes to the Sloterplas.",
    "facts": [
     {
-     "text": "Awnings over its shopfronts made this Amsterdam's first covered shopping street in 1925.",
+     "text": "In 1925 the shops here got awnings all along their fronts, turning it into a covered shopping street.",
      "kind": "history",
      "interest": 2,
      "section": "",
@@ -1668,7 +1672,8 @@
      "sourceLanguage": "nl",
      "model": "agent:claude-sonnet-facts-write-2026-12-26",
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-26",
-     "verification": "grounded"
+     "verification": "grounded",
+     "textNl": "In 1925 kregen de winkels hier over de hele lengte luifels, zodat het een overdekte winkelstraat werd."
     },
     {
      "text": "The Knijtijzer flats at the western end were meant to be demolished in urban renewal, but were kept and done up instead.",
@@ -4017,7 +4022,7 @@
      "verification": "grounded"
     },
     {
-     "text": "The Latin on the colonnade, 'man does not pee into the wind', is mock Latin: the language has no verb 'urinare'.",
+     "text": "The text on the colonnade is mock Latin for 'man does not pee into the wind'. To a Roman, 'urinari' meant to dive.",
      "kind": "surprise",
      "interest": 3,
      "section": "Kunst",
@@ -4029,7 +4034,9 @@
      "sourceLanguage": "nl",
      "model": "agent:claude-sonnet-facts-write-2026-12-26",
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-26",
-     "verification": "grounded"
+     "verification": "grounded",
+     "textNl": "Het potjeslatijn op de zuilenrij betekent 'de mens plast niet tegen de wind in'. Voor een Romein betekende 'urinari' duiken.",
+     "correctedByUrl": "https://kaikki.org/dictionary/Latin/meaning/u/ur/urinor.html"
     },
     {
      "text": "The giant chessboard in the paving was thought up in 1996 by a 10-year-old, David van Zeggeren.",
@@ -17520,7 +17527,7 @@
    "opening": "A former canal in the Jordaan, filled in in 1895.",
    "facts": [
     {
-     "text": "In 1886 police tried to stop the banned game of eel pulling over this canal; the riot that followed left 25 people dead.",
+     "text": "In 1886 police tried to stop the banned game of eel pulling over this canal; the riot that followed left some 25 people dead.",
      "kind": "history",
      "interest": 3,
      "section": "History",
@@ -21210,21 +21217,6 @@
      "model": "agent:claude-sonnet-facts-write-2026-12-26",
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-26",
      "verification": "grounded"
-    },
-    {
-     "text": "Zeedijk was the first street to have permanent street lights installed, back in 1544.",
-     "kind": "surprise",
-     "interest": 2,
-     "section": "History",
-     "sourceQuote": "In 1544, Zeedijk was the first street to have permanent street lights installed.",
-     "sourceUrl": "https://en.wikipedia.org/wiki/Zeedijk",
-     "sourceRevision": 1355412341,
-     "license": "CC BY-SA 4.0",
-     "retrievedAt": "2026-12-26",
-     "sourceLanguage": "en",
-     "model": "agent:claude-sonnet-facts-write-2026-12-26",
-     "verifierModel": "agent:claude-sonnet-facts-check-2026-12-26",
-     "verification": "grounded"
     }
    ]
   },
@@ -22240,7 +22232,7 @@
      "verification": "grounded"
     },
     {
-     "text": "Amsterdam's canal tour boats began here: the city's first, named De Tourist, set off from the hotel in 1909.",
+     "text": "An early canal tour boat, De Tourist, set off from this hotel in 1909; it is often called the city's first.",
      "kind": "history",
      "interest": 3,
      "section": "History",
@@ -25277,7 +25269,7 @@
    "opening": "A busy shopping street from Dam Square to Muntplein.",
    "facts": [
     {
-     "text": "On 7 May 1945, drunk German soldiers fired from a building at the Dam end, killing 19 civilians who were celebrating liberation.",
+     "text": "On 7 May 1945, German soldiers fired from a building at the Dam end into a crowd celebrating liberation, and many civilians were killed.",
      "kind": "history",
      "interest": 3,
      "section": "History",

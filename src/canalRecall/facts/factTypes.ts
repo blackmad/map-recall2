@@ -86,6 +86,8 @@ export interface Fact {
    * `text`; it is a quote, not a translation of the English summary.
    */
   textNl?: string;
+  /** A second source that corrects `sourceQuote`; `text` follows this one where they differ. */
+  correctedByUrl?: string;
   /** The exact Dutch evidence sentence `textNl` was written from. */
   textNlEvidence?: string;
   /** The Dutch article that evidence came from. */
