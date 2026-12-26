@@ -34,10 +34,12 @@ test('cutAbove: colours follow', () => {
 test('onRailway: a path between two tracks of a bridge, on no deck of its own', () => {
   const rail = (y: number, bridge = true) => ({ kind: 'rail' as const, bridge, service: false, points: [[0, y], [100, y]] as [number, number][] });
   const strip = [10, 1, 60, 1, 60, 2, 10, 2], tris = [0, 1, 2, 0, 2, 3], none = () => false;
-  assert.equal(onRailway([rail(0), rail(4)])(strip, tris, none), true);
-  assert.equal(onRailway([rail(0, false)])(strip, tris, none), false, 'a track on the ground');
-  assert.equal(onRailway([rail(20)])(strip, tris, none), false, 'a bridge further off');
-  assert.equal(onRailway([rail(0)])(strip, tris, () => true), false, 'a road deck carries it');
+  const all = () => true;
+  assert.equal(onRailway([rail(0), rail(4)])(strip, tris, none, all), true);
+  assert.equal(onRailway([rail(0, false)])(strip, tris, none, all), false, 'a track on the ground');
+  assert.equal(onRailway([rail(20)])(strip, tris, none, all), false, 'a bridge further off');
+  assert.equal(onRailway([rail(0)])(strip, tris, none, none), false, 'over land');
+  assert.equal(onRailway([rail(0)])(strip, tris, () => true, all), false, 'a road deck carries it');
 });
 
 const deckRing: [number, number][] = [[0, 0], [20, 0], [20, 6], [0, 6]];

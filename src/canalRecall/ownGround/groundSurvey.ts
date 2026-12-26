@@ -93,14 +93,16 @@ export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'par
   const cls = new Uint8Array(r.w * r.h), low = new Uint8Array(r.w * r.h), stack = new Uint8Array(r.w * r.h), other = new Uint8Array(r.w * r.h), raw = new Uint8Array(r.w * r.h), soft = new Uint8Array(r.w * r.h);
   const paint = (rings: readonly (readonly Vec2[])[], c: SurveyClass, key = input.key) => { const o = key === input.key ? 0 : 1; fillRings(r, rings, k => { cls[k] = C[c]; other[k] = o; raw[k] = 0; soft[k] = c === 'water' ? 0 : 1; }); };
   for (const g of input.waterAround) for (const rings of g.polygons) paint(rings, 'water');
+  const raw0 = Uint8Array.from(cls, c => (c === C.water ? 1 : 0));
   for (const c of input.openGroundAround ?? []) for (const a of c?.areas ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[OPEN_GROUND_LAYER[a.k]]!, c!.key);
   for (const c of input.courtyardsAround ?? []) for (const a of c?.areas ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[SURFACE_LAYER[a.k]]!, c!.key);
   for (const c of input.parksAround ?? []) for (const a of c?.surfaces ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[SURFACE_LAYER[a.k]]!, c!.key);
   const roads = (input.roadsAround ?? []).flatMap(c => (c ? decodeRoadCell(c).surfaces.map(q => ({ ...q, o: c.key === input.key ? 0 : 1 })) : [])).sort((a, b) => a.h - b.h);
   // Paths up on a railway bridge are no surface of the street's (underStanding.ts): what lies below them is what should be drawn.
   const railway = onRailway(input.railsAround ?? []), carried = (x: number, y: number) => (input.decks ?? []).some(d => { const at = GroundSurface.locate(d, x, y); return at.d !== Infinity && at.lateral <= at.halfWidth; });
+  const wet = (x: number, y: number) => { const i = Math.floor((x - r.x0) / r.res), j = Math.floor((y - r.y0) / r.res); return i >= 0 && j >= 0 && i < r.w && j < r.h && raw0[j * r.w + i] === 1; };
   for (const s of roads) {
-    if (s.h >= 1 && input.railsAround?.length) { const f = flatten(s.rings as Vec2[][]); if (railway(f.flat, earcut(f.flat, f.holes), carried)) continue; }
+    if (s.h >= 1 && input.railsAround?.length) { const f = flatten(s.rings as Vec2[][]); if (railway(f.flat, earcut(f.flat, f.holes), carried, wet)) continue; }
     const own = C[s.k === 'grass' ? 'grass' : LAYER_CLASS[s.k]!], layer = s.c === 'square' && s.k === 'asphalt' && ringAreaM2(s.rings[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(s.c, s.k), c = C[LAYER_CLASS[layer as GroundLayer]!];
     fillRings(r, s.rings, k => { cls[k] = c; other[k] = s.o || (s.h >= 1 && (s.c === 'square' || s.c === 'parking') ? 2 : 0); raw[k] = own === c ? 0 : own; soft[k] = 0; if (s.h >= 1) { if (low[k]) stack[k] = 1; } else low[k] = 1; });
   }

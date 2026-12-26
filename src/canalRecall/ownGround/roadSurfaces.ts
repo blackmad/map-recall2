@@ -39,7 +39,7 @@ import type { CalmZones } from './wayDecks.js';
 import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, ZONE_PLATEAU_TRAM_M, type EdgeSide } from './zonePlateaus.js';
 import { clipToRings, cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
 import { SURVEYED_STREETS } from './surveyedUnder.js';
-import { append, cutAbove, fallsAway, gridPoints, MEET_M, meetDecks, UNDER_TOP_M } from './underStanding.js';
+import { append, cutAbove, fallsAway, gridPoints, MEET_M, meetDecks, type OnRailway, UNDER_TOP_M } from './underStanding.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
 import { ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
@@ -799,7 +799,7 @@ export interface RoadBuildInput {
   /** Inside an unmeasured (flat) deck footprint (bridgeGaps, issue #178): a deck polygon there drapes on the riding surface, as the footprint's top does. Absent: flat footprints carry no deck polygon (the pre-fix build). */
   onFlatDeck?: (x: number, y: number) => boolean;
   /** A deck polygon's triangulation lies up on a railway bridge (underStanding.ts onRailway). */
-  onRailway?: (flat: readonly number[], tris: readonly number[], carried: (x: number, y: number) => boolean) => boolean;
+  onRailway?: OnRailway;
   /** bridgeGaps (issue #178): a deck polygon whose interior point misses every deck is still drawn when DECK_SHARE_MIN of it lies on one, without its triangles over a ground polygon. */
   bridgeGaps?: boolean;
   /**
@@ -916,6 +916,8 @@ const KERB_CLEAR_M = 0.75;
 const inRing = (ring: readonly Vec2[], x: number, y: number): boolean => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if ((ring[i][1] > y) !== (ring[j][1] > y) && x < (ring[j][0] - ring[i][0]) * (y - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) c = !c; return c; };
 /** Spacing of the points that ask whether a ground polygon comes up through a deck over it, metres. */
 const COMES_UP_STEP_M = 0.5;
+/** A polygon is cut at a deck when at least this much of it goes, m2. */
+const RISE_MIN_M2 = 0.5;
 /** How near a `rounderNear` box a ground polygon's own box comes, metres. */
 const AT_BRIDGE_M = 10;
 const boxOfFlat = (f: ArrayLike<number>): [number, number, number, number] => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i < f.length; i += 2) { x0 = Math.min(x0, f[i]); y0 = Math.min(y0, f[i + 1]); x1 = Math.max(x1, f[i]); y1 = Math.max(y1, f[i + 1]); } return [x0, y0, x1, y1]; };
@@ -959,7 +961,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const onRailway = (k: number): boolean => {
     if (!input.onRailway || index.records[k].h < 1) return false;
     let v = railwayPaths.get(k);
-    if (v === undefined) { const { flat, tris } = index.flatOf(k); railwayPaths.set(k, v = input.onRailway(flat, tris, hasDeck)); }
+    if (v === undefined) { const { flat, tris } = index.flatOf(k); railwayPaths.set(k, v = input.onRailway(flat, tris, hasDeck, input.overWater)); }
     return v;
   };
   /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
@@ -1201,16 +1203,6 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         if (!pieces.length && !floorPieces.length) { stats.groundUnder = (stats.groundUnder ?? 0) + 1; continue; }
       }
     }
-    // A ground polygon that comes up through a standing deck: its part under that deck is drawn by itself and cut at the deck.
-    let under: Vec2[][][] = [];
-    if (rec.h === 0 && standingDecks.length) {
-      const box = boxOfFlat(flat), over = standingDecks.filter(l => l.box[0] < box[2] && l.box[2] > box[0] && l.box[1] < box[3] && l.box[3] > box[1] && !pitted(l.k)).map(l => index.ringsOf(l.k));
-      if (over.length && comesUp(flat, tris0, surfaceLift(index.drawClass(k), rec.f === 1 && !isLow(index.drawClass(k))))) {
-        const whole = pieces ?? [[...index.ringsOf(k)] as Vec2[][]];
-        under = whole.flatMap(p => clipToRings(p, over));
-        if (under.length) pieces = whole.flatMap(p => cutUnderDecks(p, over) ?? [p]);
-      }
-    }
     const cls = index.drawClass(k);
     const layer = get(layerOf(k));
     // redDedupe: the fietspad's float bounded (RED_CYCLE_TOL), whatever its colour: a path that turned grey lay loose again.
@@ -1220,6 +1212,22 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
     // The street under a canal bridge and the ground beside it (rounderNear).
     const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && atBridge(flat) ? flipThin(c, q, height) : q);
+    // A ground polygon that comes up through a standing deck: its part under that deck is drawn by itself and cut at the deck.
+    if (rec.h === 0 && standingDecks.length) {
+      const box = boxOfFlat(flat), over = standingDecks.filter(l => l.box[0] < box[2] && l.box[2] > box[0] && l.box[1] < box[3] && l.box[3] > box[1] && !pitted(l.k)).map(l => index.ringsOf(l.k));
+      if (over.length && comesUp(flat, tris0, lift)) {
+        const whole = pieces ?? [[...index.ringsOf(k)] as Vec2[][]], tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], below = emptyMesh();
+        for (const piece of whole.flatMap(p => clipToRings(p, over))) { const f = flatten(piece); if (f.flat.length >= 6) drapeAdaptive(below, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M / 2, tol.sag * tolScale, minEdgeM, tol.float * tolScale); }
+        const { mesh, cutM2 } = cutAbove(below, ceiling);
+        // Cut only where something goes: a split changes the triangles beside it.
+        if (cutM2 >= RISE_MIN_M2) {
+          pieces = whole.flatMap(p => cutUnderDecks(p, over) ?? [p]);
+          append(layer, mesh);
+          stats.roseThrough = (stats.roseThrough ?? 0) + 1;
+          stats.roseThroughM2 = (stats.roseThroughM2 ?? 0) + cutM2;
+        }
+      }
+    }
     const walked = cls === 'foot' || cls === 'pedestrian', calmHere = walked ? input.calm?.walk : cls === 'square' ? input.calm?.square : input.calm?.road;
     const calmEdge = walked || cls === 'square' ? DRAPE_CALM_WALK_EDGE_M : DRAPE_CALM_EDGE_M;
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).
@@ -1247,14 +1255,6 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
       const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
       drapeAdaptive(layer, flat, shape(flat, tris), height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far || input.drapeMiss === false ? Infinity : DRAPE_MISS_EDGE_M, calmHere, calmEdge);
-    }
-    if (under.length) {
-      const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], below = emptyMesh();
-      for (const piece of under) { const f = flatten(piece); if (f.flat.length >= 6) drapeAdaptive(below, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M / 2, tol.sag * tolScale, minEdgeM, tol.float * tolScale); }
-      const { mesh, cutM2 } = cutAbove(below, ceiling);
-      append(layer, mesh);
-      stats.roseThrough = (stats.roseThrough ?? 0) + 1;
-      stats.roseThroughM2 = (stats.roseThroughM2 ?? 0) + cutM2;
     }
     // covers: the parts in a roof's strip on the passage floor (the drape is measured there: no coarse gates).
     for (const piece of floorPieces) {

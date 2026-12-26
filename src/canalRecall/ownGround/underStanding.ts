@@ -14,8 +14,8 @@ import type { HeightFn, Vec2 } from './surface.js';
 export const UNDER_TOP_M = 0.3;
 /** A surveyed strip on a railway bridge lies this near a track's middle, metres: between two tracks, or the path beside one. */
 export const RAIL_REACH_M = 5;
-/** Share of a polygon that must lie there. */
-export const RAIL_SHARE = 0.6;
+/** Share of a polygon that must lie there, and share that lies over water: on land the ground under such a strip was fitted to it (Nieuwe Haagseweg). */
+export const RAIL_SHARE = 0.6, RAIL_WET_SHARE = 0.5;
 
 /** `m` without its parts above `ceiling` (NaN: no ceiling there); the cut runs straight through each triangle. */
 export function cutAbove(m: MeshArrays, ceiling: HeightFn): { mesh: MeshArrays; cutM2: number } {
@@ -72,24 +72,27 @@ export function append(m: MeshArrays, add: MeshArrays): void {
   for (const i of add.indices) m.indices.push(at + i);
 }
 
-/** Does a polygon's triangulation lie on a railway bridge, along a track, and on no deck of its own (`carried`)? */
-export function onRailway(rails: readonly RailWay[]): (flat: readonly number[], tris: readonly number[], carried: (x: number, y: number) => boolean) => boolean {
+type At = (x: number, y: number) => boolean;
+export type OnRailway = (flat: readonly number[], tris: readonly number[], carried: At, wet: At) => boolean;
+/** Does a polygon's triangulation lie on a railway bridge over water (`wet`), along a track, and on no deck of its own (`carried`)? */
+export function onRailway(rails: readonly RailWay[]): OnRailway {
   const lines = rails.filter(w => w.bridge && w.points.length > 1).map(w => w.points);
   const near = (x: number, y: number): boolean => lines.some(l => {
     for (let i = 1; i < l.length; i++) if (segment(l[i - 1], l[i], x, y) <= RAIL_REACH_M) return true;
     return false;
   });
-  return (flat, tris, carried) => {
+  return (flat, tris, carried, wet) => {
     if (!lines.length) return false;
-    let on = 0, all = 0;
+    let on = 0, over = 0, all = 0;
     for (let t = 0; t < tris.length; t += 3) {
       const [a, b, c] = [tris[t] * 2, tris[t + 1] * 2, tris[t + 2] * 2];
       const m2 = Math.abs((flat[b] - flat[a]) * (flat[c + 1] - flat[a + 1]) - (flat[c] - flat[a]) * (flat[b + 1] - flat[a + 1])) / 2;
       const x = (flat[a] + flat[b] + flat[c]) / 3, y = (flat[a + 1] + flat[b + 1] + flat[c + 1]) / 3;
       all += m2;
+      if (wet(x, y)) over += m2;
       if (near(x, y) && !carried(x, y)) on += m2;
     }
-    return all > 0 && on >= RAIL_SHARE * all;
+    return all > 0 && over >= RAIL_WET_SHARE * all && on >= RAIL_SHARE * all;
   };
 }
 
