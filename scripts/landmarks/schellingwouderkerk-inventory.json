@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderkerk",
+ "pand": "0363100012097194",
+ "brief": "scripts/landmarks/schellingwouderkerk-brief.md",
+ "signature": [
+  "sw-tower",
+  "sw-windows",
+  "sw-porch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-168",
+   "bearing": 168,
+   "lengthM": 14.2,
+   "centre": [
+    4.965422,
+    52.383519
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-348",
+   "bearing": 348,
+   "lengthM": 14.2,
+   "centre": [
+    4.965395,
+    52.383594
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "sw-tower",
+     "kind": "tower",
+     "where": "square white tower out of the gable with louvres, black clocks with gold numerals and a lead spirelet",
+     "approxSizeM": [
+      3,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001070_pano_0000_000124",
+     "how": "Front"
+    },
+    {
+     "id": "sw-windows",
+     "kind": "window-shape",
+     "where": "round-headed iron windows with crossed bars",
+     "approxSizeM": [
+      0.98,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001070_pano_0000_000124",
+     "how": "Front and both sides"
+    },
+    {
+     "id": "sw-porch",
+     "kind": "other",
+     "where": "porch with a pointed gable and dark blue doors",
+     "approxSizeM": [
+      2.6,
+      4.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001070_pano_0000_000124",
+     "how": "Front"
+    }
+   ]
+  },
+  {
+   "tag": "w03-77",
+   "bearing": 77,
+   "lengthM": 4.7,
+   "centre": [
+    4.965558,
+    52.3835775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

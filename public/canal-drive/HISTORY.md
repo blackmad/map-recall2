@@ -1,5 +1,68 @@
 # Canal Recall — what is built
 
+## Augustinuskerk, Maranathakerk, Weteringkerk and Evangelisch Centrum get real models (2026-12-26)
+
+- **Models:** `augustinuskerk-amstelveenseweg` (1935, 7,200 triangles), `maranathakerk` (Hunzestraat, 1955, 4,500), `weteringkerk` (Veluwelaan, 1969, 2,800) and `evangelisch-centrum-oost`
+  (1914, 3,100). Thirty of the 392 are done. Sides measured on panoramas of 2016 to 2025 laid flat, roofs on the national height scan, plans on the register.
+- **Augustinuskerk:** summer trees hide its long sides and its tower; the panoramas of 2016, 2017 and 2021 show them. The east gable of the nave is a declared party wall: choir and sacristy stand
+  against it, and its point is plain brick on a winter panorama from 110 m away. The east windows of sacristy and presbytery are on no photo and are inferred.
+- **Straight-sided points:** `pointed()` in the kit is a Gothic arc and reads too round on churches of the 1930s; the builder draws its own arch of four straight pieces.
+- **Closed roofs:** a roof sheet of over 30 m that hangs free of its walls leaves one long hole loop (`holes`). Give it an underside 5 cm lower and edges, but no edge along the ridge.
+- **Weteringkerk:** the four pairs of tall wall ends are one-metre pixels in the height scan (9.9 m over the pavement) and brick outside, bare concrete on the roof side.
+
+## Sloterkerk, Sint-Josephkerk, Andrieskerk and Bethelkerk get real models (2026-12-26)
+
+- **Models:** `sloterkerk` (Sloten, 1861, 7,500 triangles), `sint-josephkerk` (Erik de Roodestraat, 1952, 8,900), `andrieskerk` (Buitenveldert, 1971, 3,500) and `bethelkerk`
+  (Orionplantsoen, 1958, 5,400). Twenty-six of the 392 are done. Sides measured on panoramas of 2017 to 2025 laid flat, roofs on the national height scan, plans on the register.
+- **Sint-Josephkerk:** the canopy before the porch is open on all sides, so its spec declares it in `standoffDecks`, with the photo; without that the see-through check reads it as a missing wall.
+- **Bethelkerk:** the steel bell frame and the broad steps to the upper doors are in neither the register nor the walls' photos; frame height (18.5 m) is from the photo of the south-east end and
+  agrees with the highest scan points. The lower half of the last glass bay is behind the frame, its doors are inferred.
+- **Roof edges:** a boxed eave laid over an open roof leaves a hole loop as long as the front (`holes`). End roof, fascia, soffit and wall on shared corner points instead.
+- **Far models:** a cap under about 800 triangles can make a church's stand-in larger, because the silhouette guard bakes it again at 0.75 m (Bunk went from 23 to 43 KB at 760).
+
+## Three more churches and the El Hijra mosque get real models (2026-12-26)
+
+- **Models:** `nieuwe-augustinus` (Noord, 1934, church and presbytery, 6,100 triangles), `el-hijra-mosque` (the former church De Olijftak, 1956, 6,200), `mor-sharbil-church`
+  (Slotermeer, 1958, church and presbytery, 8,600) and `heilige-familiekerk` (Betondorp, 1952, 6,800). Twenty-two of the 392 are done. Sides measured on panoramas of 2020 to 2025
+  laid flat, roofs on the national height scan, plans on the register.
+- **El Hijra:** the round hall beside the old church was rebuilt from 2021 on and is younger than the height scan, so its heights come from the photographs of June 2025. The south-eastern
+  sides of the brick hall are behind trees now; the photographs of February 2020 show them.
+- **Not on any photo:** the yard sides of De Nieuwe Augustinus, the garden sides of Mor Sharbil and the courtyard of the Heilige Familiekerk repeat the windows of the sides that can be seen.
+- **Ironwork on a door:** studs in a `bitumen` colour count as a roof that cuts through the door (`opening-outside`, "pierces a roof"). Give them the door's own colour. The same goes for a
+  dormer's cheeks.
+
+## Three churches and the Taqwa mosque get real models (2026-12-25)
+
+- **Models:** `bunk-stephanuskerk` (the hotel in the former St Stephanus church, Hagedoornplein, 14,100 triangles), `christus-koningkerk` (James Wattstraat, 1958, 14,400),
+  `zunderdorp-church` (7,100) and `taqwa-mosque` (Generatorstraat, 2014, 18,100). Eighteen of the 392 are done. Sides measured on panoramas of 2019 to 2025 laid flat, roofs on the
+  national height scan, plans on the register.
+- **Taqwa:** the yard wall with its two gateways and the western minaret are in neither the register nor the height scan; they come from the photographs of 2021 and 2025. The star
+  screens of the minarets are cut out, one tile repeated, about 15,000 of the model's triangles. The north side faces the railway and is on no photo, so its ground floor is plain.
+- **Zunderdorp:** the tower was in scaffolding in 2021, so the photos are from 2019 and 2025. The four sides of its upper stages are one description.
+- **Stone window frames:** a frame in a `stone` colour in front of its own glass reads as a wall that hides it (`opening-buried`). Frames belong in the `frame` slot.
+
+## Three churches and a mosque get real models, and twelve houses stop being one (2026-12-25)
+
+- **Models:** `de-bron` (Middenweg, 1939, 10,700 triangles), `schellingwouderkerk` (1866, 5,000), `de-verbinding` (Slotermeer, 1964, 4,000) and `taibah-mosque`
+  (Kraaiennest, 21,800). Fourteen of the 392 are done. Every side measured on panoramas laid flat, roofs on the national height scan, plans on the register.
+- **Twelve wrong kits:** the street photos of the 71 non-school kits in the list that have one were looked at. Five "churches" (Javastraat 116-120, Beulingstraat 11, Waterschapstraat 1,
+  Krimpertplein, Kamerpalmhof) and seven "halls" (among them Weesperzijde 110, Jan van Galenstraat 400 and Cliffordstraat 36-38) are ordinary houses, shops or offices. The register only says that people
+  gather there. They are in `src/canalRecall/kitTypeOverrides.ts` and draw as the building they are.
+- **Eight-sided towers:** build them with the same turn as the building; 1.3 degrees off is enough for a slit window to sink into the wall. A thick roof plate whose edge
+  lies in the wall flickers and leaves the whole wall outline open; a flat sheet that shares the wall's top corners does neither.
+- **Two birds in lines:** the relief on De Verbinding is one list of lines read off a flat photo, drawn twice in mirror image as thin bars. The panels under its vaults sit 14 cm
+  back between the white ribs.
+- **Seen from one side only:** the mosque stands under the metro; its round stair and the bare concrete wall behind it are drawn from one photo.
+
+## Haarlemmerweg 63 to 109 are two real models (2026-12-25)
+
+- **Models:** `haarlemmerweg-63-89` (1983, five register buildings, 27,400 triangles) and `haarlemmerweg-91-109` (1992, four, 13,900). They replace eight installed
+  ordinary models without doors and one generated front; those eight are on hold (`ordinary-buildings-data/held.json`). Fronts and side streets measured on panoramas of 2021 and
+  2022, roofs on the national height scan.
+- **Said once:** both blocks repeat and mirror. 63-89 is written by distance from its middle, 91-109 by distance from its east corner with four stairwells in lists.
+- **Doors and the audit:** a door box in front of a white back counts as a wall that buries the frame (`opening-buried`). A door that fills its own opening, with its light as a second
+  opening above it, reads the same and passes.
+- **Inferred:** the yard of 91-109 is closed on all sides and on no photo; its windows are plain. Three blind walls of 63-89 were checked on photos (`blank-walls-confirmed.json`).
 ## Holiday cabins are cabins, and a dike lifts no small building (2026-12-25)
 
 - Seen from the Uitdammerdijk (52.38660, 5.01845, 199°): a row of tall blank towers on the campsite. They are real cabins, 14 to 26 m² and 3 m high

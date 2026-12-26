@@ -14037,12 +14037,12 @@
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437.lod1": {
-      "updatedAt": "2026-12-25T20:30:59.165Z",
+      "updatedAt": "2026-12-25T19:34:59.104Z",
       "version": "6ea0b6c7170aa6fc",
       "dateSource": "asset-update"
     },
     "nieuwendammerdijk-437.lod2": {
-      "updatedAt": "2026-12-25T20:30:59.165Z",
+      "updatedAt": "2026-12-25T19:34:59.104Z",
       "version": "318bdd888712d818",
       "dateSource": "asset-update"
     },
@@ -17362,12 +17362,12 @@
       "dateSource": "asset-update"
     },
     "ransdorp-church.lod1": {
-      "updatedAt": "2026-12-25T20:30:59.453Z",
+      "updatedAt": "2026-12-25T19:35:00.192Z",
       "version": "7cd5e20b84647b96",
       "dateSource": "asset-update"
     },
     "ransdorp-church.lod2": {
-      "updatedAt": "2026-12-25T20:30:59.453Z",
+      "updatedAt": "2026-12-25T19:35:00.192Z",
       "version": "fb571e5e52048f5d",
       "dateSource": "asset-update"
     },
@@ -23584,6 +23584,331 @@
     "mercatorplein-10.lod2": {
       "updatedAt": "2026-12-25T21:36:58.021Z",
       "version": "f7d64dd8ae893460",
+      "dateSource": "asset-update"
+    },
+    "andrieskerk": {
+      "updatedAt": "2026-12-26T00:49:45.709Z",
+      "version": "8c7e28800284e087",
+      "dateSource": "asset-update"
+    },
+    "andrieskerk.lod1": {
+      "updatedAt": "2026-12-26T00:58:03.105Z",
+      "version": "94bb6ec09ed07721",
+      "dateSource": "asset-update"
+    },
+    "andrieskerk.lod2": {
+      "updatedAt": "2026-12-26T00:58:10.089Z",
+      "version": "2ffdf115fd153eaa",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-amstelveenseweg": {
+      "updatedAt": "2026-12-26T02:56:51.609Z",
+      "version": "c38822632e653455",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-amstelveenseweg.lod1": {
+      "updatedAt": "2026-12-26T02:15:51.645Z",
+      "version": "95aa4f96a9c9239c",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-amstelveenseweg.lod2": {
+      "updatedAt": "2026-12-26T02:15:55.893Z",
+      "version": "4d23cee4bfa3577d",
+      "dateSource": "asset-update"
+    },
+    "bethelkerk": {
+      "updatedAt": "2026-12-26T01:28:55.357Z",
+      "version": "232e3b4f35e7de95",
+      "dateSource": "asset-update"
+    },
+    "bethelkerk.lod1": {
+      "updatedAt": "2026-12-26T01:29:22.249Z",
+      "version": "825922cbe0b91992",
+      "dateSource": "asset-update"
+    },
+    "bethelkerk.lod2": {
+      "updatedAt": "2026-12-26T01:29:26.497Z",
+      "version": "0463fe9ef3b7d0a7",
+      "dateSource": "asset-update"
+    },
+    "bunk-stephanuskerk": {
+      "updatedAt": "2026-12-25T21:56:03.288Z",
+      "version": "3fc85a150cd4d2d1",
+      "dateSource": "asset-update"
+    },
+    "bunk-stephanuskerk.lod1": {
+      "updatedAt": "2026-12-25T22:22:23.612Z",
+      "version": "822ad654dbf2caf3",
+      "dateSource": "asset-update"
+    },
+    "bunk-stephanuskerk.lod2": {
+      "updatedAt": "2026-12-25T22:24:36.948Z",
+      "version": "44b88f9730540493",
+      "dateSource": "asset-update"
+    },
+    "christus-koningkerk": {
+      "updatedAt": "2026-12-25T22:08:31.896Z",
+      "version": "9f9f090baacf40a0",
+      "dateSource": "asset-update"
+    },
+    "christus-koningkerk.lod1": {
+      "updatedAt": "2026-12-25T22:22:23.724Z",
+      "version": "f9ebfb5863387a1e",
+      "dateSource": "asset-update"
+    },
+    "christus-koningkerk.lod2": {
+      "updatedAt": "2026-12-25T22:24:38.184Z",
+      "version": "9819a1a85884f5d1",
+      "dateSource": "asset-update"
+    },
+    "de-bron": {
+      "updatedAt": "2026-12-25T20:22:26.384Z",
+      "version": "619a72b0cb0e0da7",
+      "dateSource": "asset-update"
+    },
+    "de-bron.lod1": {
+      "updatedAt": "2026-12-25T20:26:28.520Z",
+      "version": "1f4924362c2e2582",
+      "dateSource": "asset-update"
+    },
+    "de-bron.lod2": {
+      "updatedAt": "2026-12-26T01:02:38.465Z",
+      "version": "1f6f89158ebc279b",
+      "dateSource": "asset-update"
+    },
+    "de-verbinding": {
+      "updatedAt": "2026-12-25T21:19:11.296Z",
+      "version": "f4e90914db630385",
+      "dateSource": "asset-update"
+    },
+    "de-verbinding.lod1": {
+      "updatedAt": "2026-12-25T21:20:07.456Z",
+      "version": "23a0701739817e29",
+      "dateSource": "asset-update"
+    },
+    "de-verbinding.lod2": {
+      "updatedAt": "2026-12-25T21:20:08.184Z",
+      "version": "ecd996f41a5ff3d7",
+      "dateSource": "asset-update"
+    },
+    "el-hijra-mosque": {
+      "updatedAt": "2026-12-25T23:46:27.437Z",
+      "version": "e7b9893dea2d9582",
+      "dateSource": "asset-update"
+    },
+    "el-hijra-mosque.lod1": {
+      "updatedAt": "2026-12-25T23:47:19.693Z",
+      "version": "03082c08faf2b181",
+      "dateSource": "asset-update"
+    },
+    "el-hijra-mosque.lod2": {
+      "updatedAt": "2026-12-25T23:47:23.769Z",
+      "version": "21e05e9ddb00192a",
+      "dateSource": "asset-update"
+    },
+    "evangelisch-centrum-oost": {
+      "updatedAt": "2026-12-26T01:56:35.201Z",
+      "version": "aa544bf4613869d2",
+      "dateSource": "asset-update"
+    },
+    "evangelisch-centrum-oost.lod1": {
+      "updatedAt": "2026-12-26T02:15:51.401Z",
+      "version": "68b5c10a75952ac6",
+      "dateSource": "asset-update"
+    },
+    "evangelisch-centrum-oost.lod2": {
+      "updatedAt": "2026-12-26T02:15:55.065Z",
+      "version": "cc1fd60ea6c2bddf",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-63-89": {
+      "updatedAt": "2026-12-25T20:14:41.868Z",
+      "version": "2f6151896089d9c3",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-63-89.lod1": {
+      "updatedAt": "2026-12-25T20:15:09.268Z",
+      "version": "cb8af8250c56bf81",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-63-89.lod2": {
+      "updatedAt": "2026-12-25T22:24:34.772Z",
+      "version": "fd8133fad80336f3",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-91-109": {
+      "updatedAt": "2026-12-25T20:10:57.724Z",
+      "version": "6aa7cff04b8373ec",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-91-109.lod1": {
+      "updatedAt": "2026-12-25T20:11:27.240Z",
+      "version": "4d5a193bf1ed9a45",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerweg-91-109.lod2": {
+      "updatedAt": "2026-12-25T22:24:36.040Z",
+      "version": "2776313a67f479df",
+      "dateSource": "asset-update"
+    },
+    "heilige-familiekerk": {
+      "updatedAt": "2026-12-25T23:13:35.652Z",
+      "version": "9e2fbeb0fc4d4679",
+      "dateSource": "asset-update"
+    },
+    "heilige-familiekerk.lod1": {
+      "updatedAt": "2026-12-25T23:14:25.344Z",
+      "version": "16c3493885e1c6ea",
+      "dateSource": "asset-update"
+    },
+    "heilige-familiekerk.lod2": {
+      "updatedAt": "2026-12-25T23:18:02.272Z",
+      "version": "c8c7c621881b3f3e",
+      "dateSource": "asset-update"
+    },
+    "maranathakerk": {
+      "updatedAt": "2026-12-26T02:56:33.629Z",
+      "version": "639fa99d317da8e9",
+      "dateSource": "asset-update"
+    },
+    "maranathakerk.lod1": {
+      "updatedAt": "2026-12-26T02:15:51.533Z",
+      "version": "cd255a9d0ab8ffb8",
+      "dateSource": "asset-update"
+    },
+    "maranathakerk.lod2": {
+      "updatedAt": "2026-12-26T02:15:55.421Z",
+      "version": "1c1ebf43a55f2f74",
+      "dateSource": "asset-update"
+    },
+    "mor-sharbil-church": {
+      "updatedAt": "2026-12-25T23:46:50.473Z",
+      "version": "16f1f911c81d344a",
+      "dateSource": "asset-update"
+    },
+    "mor-sharbil-church.lod1": {
+      "updatedAt": "2026-12-25T23:47:19.837Z",
+      "version": "dd6ce965d125c4b5",
+      "dateSource": "asset-update"
+    },
+    "mor-sharbil-church.lod2": {
+      "updatedAt": "2026-12-25T23:47:24.993Z",
+      "version": "a29116bc2c28c5d7",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-augustinus": {
+      "updatedAt": "2026-12-25T22:50:27.480Z",
+      "version": "7c1c2e444913c19a",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-augustinus.lod1": {
+      "updatedAt": "2026-12-25T23:14:24.968Z",
+      "version": "1d7394d817d2cff5",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-augustinus.lod2": {
+      "updatedAt": "2026-12-25T23:17:59.368Z",
+      "version": "75938a1c0afe64a2",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderkerk": {
+      "updatedAt": "2026-12-25T20:36:36.528Z",
+      "version": "ae62b1146022311d",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderkerk.lod1": {
+      "updatedAt": "2026-12-25T20:45:27.768Z",
+      "version": "8504cdabbe5e77da",
+      "dateSource": "asset-update"
+    },
+    "schellingwouderkerk.lod2": {
+      "updatedAt": "2026-12-25T20:45:30.528Z",
+      "version": "50689669ad0884e5",
+      "dateSource": "asset-update"
+    },
+    "sint-josephkerk": {
+      "updatedAt": "2026-12-26T01:28:30.429Z",
+      "version": "88c590d926565f35",
+      "dateSource": "asset-update"
+    },
+    "sint-josephkerk.lod1": {
+      "updatedAt": "2026-12-26T01:29:22.101Z",
+      "version": "14c5033d775f4950",
+      "dateSource": "asset-update"
+    },
+    "sint-josephkerk.lod2": {
+      "updatedAt": "2026-12-26T01:29:26.013Z",
+      "version": "912b7f9b6daad32d",
+      "dateSource": "asset-update"
+    },
+    "sloterkerk": {
+      "updatedAt": "2026-12-26T00:31:56.985Z",
+      "version": "f60aa68d381aee81",
+      "dateSource": "asset-update"
+    },
+    "sloterkerk.lod1": {
+      "updatedAt": "2026-12-26T00:58:02.841Z",
+      "version": "3cc1af4cb9362c3a",
+      "dateSource": "asset-update"
+    },
+    "sloterkerk.lod2": {
+      "updatedAt": "2026-12-26T00:58:08.001Z",
+      "version": "53a7e8b100cdf1b1",
+      "dateSource": "asset-update"
+    },
+    "taibah-mosque": {
+      "updatedAt": "2026-12-25T20:46:46.456Z",
+      "version": "f23a63c45da1ac44",
+      "dateSource": "asset-update"
+    },
+    "taibah-mosque.lod1": {
+      "updatedAt": "2026-12-25T20:47:16.704Z",
+      "version": "8491e3be48f2fec5",
+      "dateSource": "asset-update"
+    },
+    "taibah-mosque.lod2": {
+      "updatedAt": "2026-12-26T01:02:39.513Z",
+      "version": "c3885fc314b25682",
+      "dateSource": "asset-update"
+    },
+    "taqwa-mosque": {
+      "updatedAt": "2026-12-25T22:21:23.036Z",
+      "version": "0a0b2a4fef2843d9",
+      "dateSource": "asset-update"
+    },
+    "taqwa-mosque.lod1": {
+      "updatedAt": "2026-12-25T22:22:23.940Z",
+      "version": "b0cb5e8b18c13014",
+      "dateSource": "asset-update"
+    },
+    "taqwa-mosque.lod2": {
+      "updatedAt": "2026-12-25T22:22:34.072Z",
+      "version": "42581d74d5503ecb",
+      "dateSource": "asset-update"
+    },
+    "weteringkerk": {
+      "updatedAt": "2026-12-26T02:13:29.729Z",
+      "version": "8a72c0a086d4511a",
+      "dateSource": "asset-update"
+    },
+    "weteringkerk.lod2": {
+      "updatedAt": "2026-12-26T02:15:56.185Z",
+      "version": "916e103c46abbe70",
+      "dateSource": "asset-update"
+    },
+    "zunderdorp-church": {
+      "updatedAt": "2026-12-25T22:19:33.308Z",
+      "version": "309c9bc25f2ba1c6",
+      "dateSource": "asset-update"
+    },
+    "zunderdorp-church.lod1": {
+      "updatedAt": "2026-12-25T22:22:23.836Z",
+      "version": "d6f6156062bd4b2e",
+      "dateSource": "asset-update"
+    },
+    "zunderdorp-church.lod2": {
+      "updatedAt": "2026-12-25T22:22:30.720Z",
+      "version": "d72acb861679477f",
       "dateSource": "asset-update"
     }
   }

@@ -3,6 +3,255 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Augustinuskerk and three more churches get their real shape",
+      "text": "The Augustinuskerk on the Amstelveenseweg has its deep porch between pink brick piers, the round window, the bishop above it and the clock tower. The Maranathakerk in the Rivierenbuurt is the eight-sided hall with tall windows and a green copper roof. The Weteringkerk on the Veluwelaan has its tall brick wall ends, glass blocks and a bell in a ring, and the Evangelisch Centrum in Oost its gables, timber strips and red corner tower. All four were plain blocks.",
+      "where": [
+        4.8585,
+        52.3223
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-augustinuskerk-before.jpg",
+          "alt": "A plain red brick block with long blind windows",
+          "caption": "Augustinuskerk, Amstelveenseweg — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.06,
+              0.5,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-augustinuskerk-after.jpg",
+          "alt": "A brick church front with a porch of three pointed bays, a round window and a square clock tower",
+          "caption": "Augustinuskerk, Amstelveenseweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-maranathakerk-before.jpg",
+          "alt": "A plain brick block with blind windows",
+          "caption": "Maranathakerk, Hunzestraat — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.4,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-maranathakerk-after.jpg",
+          "alt": "An eight-sided brick hall with tall windows under a low green roof",
+          "caption": "Maranathakerk, Hunzestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-weteringkerk-before.jpg",
+          "alt": "A bare brown brick box without windows",
+          "caption": "Weteringkerk, Veluwelaan — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.2,
+              0.4,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-weteringkerk-after.jpg",
+          "alt": "A dark brick church with concrete bands, black windows and tall wall ends",
+          "caption": "Weteringkerk, Veluwelaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-evangelisch-centrum-before.jpg",
+          "alt": "A brown shed with small blind windows under a pointed roof",
+          "caption": "Evangelisch Centrum, Oost — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.05,
+              0.48,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-evangelisch-centrum-after.jpg",
+          "alt": "A long hall with timber strips, gables with arched windows and a square corner tower",
+          "caption": "Evangelisch Centrum, Oost — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Four more churches get their real shape",
+      "text": "The Sloterkerk in Sloten has its arched door, stone pinnacles and the white wooden lantern under its spire. The Sint-Josephkerk in West, now an indoor playground, shows its concrete bell tower, the long canopy and the little chapel with glass eyes in its cone. The Andrieskerk in Buitenveldert has its folded roof and leaning windows, and the Bethelkerk in Noord its wall of glass between white bars beside an open steel bell frame. All four were plain blocks.",
+      "where": [
+        4.8858,
+        52.4144
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bethelkerk-before.jpg",
+          "alt": "An orange brick block with tall blind windows",
+          "caption": "Bethelkerk, Noord — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bethelkerk-after.jpg",
+          "alt": "A hall on concrete frames with a wall of glass in white bars and a steel bell frame beside it",
+          "caption": "Bethelkerk, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sloterkerk-before.jpg",
+          "alt": "A brick block with blind windows under a loose pointed roof",
+          "caption": "Sloterkerk, Sloten — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.0,
+              0.29,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sloterkerk-after.jpg",
+          "alt": "A brick church front with a green door under a white arch and tall arched windows",
+          "caption": "Sloterkerk, Sloten — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-josephkerk-before.jpg",
+          "alt": "A sand-coloured block with tall blind windows",
+          "caption": "Sint-Josephkerk, Erik de Roodestraat — Before",
+          "guard": {
+            "target": [
+              0.21,
+              0.0,
+              0.46,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-josephkerk-after.jpg",
+          "alt": "A concrete church with a canopy on posts and an eight-sided chapel under a cone with round lights",
+          "caption": "Sint-Josephkerk, Erik de Roodestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-andrieskerk-before.jpg",
+          "alt": "A plain brown block without windows",
+          "caption": "Andrieskerk, Buitenveldert — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.08,
+              0.55,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-andrieskerk-after.jpg",
+          "alt": "Brick halls with a folded roof and the name Andrieskerk on the front",
+          "caption": "Andrieskerk, Buitenveldert — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three churches and a mosque get their real shape, part three",
+      "text": "The El Hijra mosque shows its brick hall with concrete fins, the green bell frame of the old church and the new round hall beside it. Mor Sharbil in Slotermeer has its three arched doors, the bell lantern on the corner and the priests' house. De Nieuwe Augustinus in Noord has its star window, and the Heilige Familiekerk in Betondorp its deep porch with a stone relief. All four were plain blocks with long blind windows.",
+      "where": [
+        4.8279,
+        52.3832
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-mor-sharbil-church-before.jpg",
+          "alt": "A pink brick block with tall blind windows",
+          "caption": "Mor Sharbil church, Burgemeester Vening Meineszlaan — Before",
+          "guard": {
+            "target": [
+              0.21,
+              0.03,
+              0.54,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-mor-sharbil-church-after.jpg",
+          "alt": "A yellow brick church with arched doors, a tiled roof and a bell lantern on the corner",
+          "caption": "Mor Sharbil church, Burgemeester Vening Meineszlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-el-hijra-mosque-before.jpg",
+          "alt": "A brown block with a tall blind window",
+          "caption": "El Hijra mosque, Burgemeester Rendorpstraat — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.44,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-el-hijra-mosque-after.jpg",
+          "alt": "A brick hall with a white double door under a tilted canopy and a round hall beside it",
+          "caption": "El Hijra mosque, Burgemeester Rendorpstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwe-augustinus-before.jpg",
+          "alt": "A long brick wall with blind windows",
+          "caption": "De Nieuwe Augustinus, Noord — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.08,
+              0.7,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwe-augustinus-after.jpg",
+          "alt": "A brick church front with a round star window over an arched door",
+          "caption": "De Nieuwe Augustinus, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-heilige-familiekerk-before.jpg",
+          "alt": "A red brick block with blind windows",
+          "caption": "Heilige Familiekerk, Betondorp — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.03,
+              0.42,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-heilige-familiekerk-after.jpg",
+          "alt": "A brick porch with a wooden door under a stone relief",
+          "caption": "Heilige Familiekerk, Betondorp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "All the tools in one place, in one look",
       "text": "The pages where you build a house, turn a model or compare shopfronts now stand together on this page, each with a picture and a line about what you can do there. New among them is the Room shuffler: look into made-up homes, grand homes and shops, and change the couch, the lamp or the wall. They all have the same bar on top, the same letters and the same buttons, on a phone too. Two of them were broken and work again: the trees were black, and the parks lay under a plain blue sheet.",
       "images": [
@@ -254,6 +503,248 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Three churches and a mosque get their real shape, part two",
+      "text": "The old brick tower of Zunderdorp stands there with its corner stones, clocks and slate spire. The Taqwa mosque is white, with a walled yard and two minarets of cut-out stars. Bunk, the hotel in the church on the Hagedoornplein, and the Christus Koningkerk on the James Wattstraat have their own doors, windows and towers. They were plain brick blocks.",
+      "where": [
+        4.96678,
+        52.40695
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-zunderdorp-church-before.jpg",
+          "alt": "A brown brick block without windows or a tower",
+          "caption": "Church of Zunderdorp — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.04,
+              0.3,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-zunderdorp-church-after.jpg",
+          "alt": "A brick tower with an arched door and a white church beside it",
+          "caption": "Church of Zunderdorp — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-taqwa-mosque-before.jpg",
+          "alt": "An orange brick box without windows",
+          "caption": "Taqwa mosque, Generatorstraat — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.22,
+              0.39,
+              0.26
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-taqwa-mosque-after.jpg",
+          "alt": "A white mosque with two star-patterned minarets and a green name",
+          "caption": "Taqwa mosque, Generatorstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-bunk-stephanuskerk-before.jpg",
+          "alt": "A brown church block with blind windows",
+          "caption": "Bunk, Hagedoornplein — Before",
+          "guard": {
+            "target": [
+              0.21,
+              0.02,
+              0.5,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-bunk-stephanuskerk-after.jpg",
+          "alt": "A brick church front with an arched green door and a small round stair tower",
+          "caption": "Bunk, Hagedoornplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-christus-koningkerk-before.jpg",
+          "alt": "A brown wall with dark strips for windows",
+          "caption": "Christus Koningkerk, James Wattstraat — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0,
+              0.82,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-christus-koningkerk-after.jpg",
+          "alt": "A brick wall with a concrete porch, a cross and real windows",
+          "caption": "Christus Koningkerk, James Wattstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Three churches and a mosque get their real shape",
+      "text": "De Bron on the Middenweg has its three arched doors and square tower, and the white church of Schellingwoude its wooden steeple with clocks. De Verbinding in Slotermeer stands under three round roofs with two big orange birds over the entrance, and the Taibah mosque in Zuidoost has its four minarets and brown domes. They were brick boxes with dark strips for windows.",
+      "where": [
+        4.9797,
+        52.3161
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-taibah-mosque-before.jpg",
+          "alt": "A brown brick box without windows",
+          "caption": "Taibah mosque, Kraaiennest — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.2,
+              0.6,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-taibah-mosque-after.jpg",
+          "alt": "A white mosque with minarets, domes and pointed windows",
+          "caption": "Taibah mosque, Kraaiennest — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-de-verbinding-before.jpg",
+          "alt": "A brown office block with rows of windows",
+          "caption": "De Verbinding, Louis Couperusstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.67,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-de-verbinding-after.jpg",
+          "alt": "A church hall with brick panels in a white frame and two orange birds over the door",
+          "caption": "De Verbinding, Louis Couperusstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-de-bron-before.jpg",
+          "alt": "A dark brick wall with three tall blind strips",
+          "caption": "De Bron, Middenweg — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0,
+              0.61,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-de-bron-after.jpg",
+          "alt": "A brick church front with three arched red doors on steps",
+          "caption": "De Bron, Middenweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-schellingwouderkerk-before.jpg",
+          "alt": "A sand-coloured church without a tower",
+          "caption": "Schellingwouderkerk — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.08,
+              0.33,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-schellingwouderkerk-after.jpg",
+          "alt": "A white church with a small clock tower",
+          "caption": "Schellingwouderkerk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Twelve houses are no longer drawn as a church",
+      "text": "Twelve ordinary houses, shops and offices, such as Javastraat 116 to 120 and Weesperzijde 110, stood there as a church or hall with hardly a window. They have their own fronts with doors and windows again.",
+      "where": [
+        4.9371,
+        52.3636
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-javastraat-116-before.jpg",
+          "alt": "A pale brick wall with two dark holes between the shops",
+          "caption": "Javastraat 116 to 120 — Before",
+          "guard": {
+            "target": [
+              0.23,
+              0.33,
+              0.19,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-javastraat-116-after.jpg",
+          "alt": "A brick house front with windows and a door",
+          "caption": "Javastraat 116 to 120 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Haarlemmerweg blocks opposite the Westerpark get their real fronts",
+      "text": "Numbers 63 to 109 are now modelled from street photos. The block from 1983 has windows round its corners, glass stairwells between the brick fronts and half-round balconies with red rails. The block from 1992 has slanted glass bays, a tall strip of stair windows at every entrance, red-brown brick at the foot and the top, and round parapets round the corner. Nine buildings had generated fronts without doors.",
+      "where": [
+        4.8755,
+        52.3853
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-63-before.jpg",
+          "alt": "A sand-coloured block with plain rows of windows",
+          "caption": "Haarlemmerweg 63 to 89 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.5,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-63-after.jpg",
+          "alt": "The same corner with windows round it, red balconies and doors",
+          "caption": "Haarlemmerweg 63 to 89 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-91-before.jpg",
+          "alt": "A plain sand-coloured block with even rows of windows",
+          "caption": "Haarlemmerweg 91 to 109 — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-haarlemmerweg-91-after.jpg",
+          "alt": "A buff block with a red-brown foot, slanted glass bays and a cream eaves board",
+          "caption": "Haarlemmerweg 91 to 109 — After"
         }
       ]
     },
