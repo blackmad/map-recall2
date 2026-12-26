@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Pathé Noord, the Bijlmerparktheater, the Sacramentskerk and De Rietwijker get real models (2026-12-26)
+
+- **Models:** `pathe-noord` (2020, 8,400 triangles), `bijlmerparktheater` (2009, 8,800), `sacramentskerk` (1939, 6,100) and `de-rietwijker` (community hall, 1981, 2,400). They had only a rule-made kit. Sides measured on
+  panoramas of 2016 to 2025 laid flat, roofs on the national height scan. Counted with the batch of Durgerdam, Holysloot and Sloten (PR 863), 54 of the 392 are done.
+- **An oval by arc length:** every window, fin and letter of the theatre has a distance along the wall, read from several panoramas at once; that finds the same window within 0.3 m from different spots.
+- **The blank-wall check pays again:** it asked for a photo of the theatre's water side, first drawn as closed steel. Pictures of 2020 between the trees show a strip of glass over the water all along it.
+- **Not on any photo:** the top storey of the theatre's water side and the wall behind the choir of the Sacramentskerk are behind trees and gardens; both are drawn by assumption, said so in the builders.
+- **Window frames need a frame name:** a frame in the palette colour `stone` or `blue` counts as wall and buries its own glass in the audit; `white` with a grey hex does not.
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back

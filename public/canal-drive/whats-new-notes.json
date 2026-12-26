@@ -2,6 +2,89 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Two theatres, a church and a community hall look like themselves",
+      "text": "The Bijlmerparktheater was a blind oval and is now the grey steel theatre with its wooden fins, windows and name. Pathé Noord has its white window boxes, dark brick corner and glass bays. The Sacramentskerk and the community hall De Rietwijker in Noord are real buildings too, measured from street photos.",
+      "where": [
+        4.96015,
+        52.31456
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-before.jpg",
+          "alt": "A blind cream oval without a single window",
+          "caption": "Bijlmerparktheater — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.04,
+              0.4,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-after.jpg",
+          "alt": "The oval theatre in grey steel with wooden fins, bands of windows and its name along the roof edge",
+          "caption": "Bijlmerparktheater — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-before.jpg",
+          "alt": "A cream office block with small windows",
+          "caption": "Pathé Noord, Buikslotermeerplein — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.0,
+              0.65,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-after.jpg",
+          "alt": "The dark brick corner and the glass bays of the cinema",
+          "caption": "Pathé Noord, Buikslotermeerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-before.jpg",
+          "alt": "A red brick box with slate boards for windows",
+          "caption": "Sacramentskerk, Noord — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.04,
+              0.92,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-after.jpg",
+          "alt": "A low brown church with a gabled porch, wooden doors and round-headed windows",
+          "caption": "Sacramentskerk, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-before.jpg",
+          "alt": "A red two-storey block",
+          "caption": "De Rietwijker, Noord — Before",
+          "guard": {
+            "target": [
+              0.59,
+              0.24,
+              0.41,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-after.jpg",
+          "alt": "The low white hall with its dark red roof edge and the name RIETWIJKER in thin lines",
+          "caption": "De Rietwijker, Noord — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
