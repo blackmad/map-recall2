@@ -48,6 +48,17 @@
     ];
   }
 
+  // src/canalRecall/urlParams.ts
+  var parsedFrom = null;
+  var parsed = new URLSearchParams();
+  function urlParams(search) {
+    if (search !== parsedFrom) {
+      parsed = new URLSearchParams(search);
+      parsedFrom = search;
+    }
+    return parsed;
+  }
+
   // src/canalRecall/engine/fpsCamera.ts
   function boundedParam(v, lo, hi) {
     if (v == null || v.trim() === "") return null;
@@ -136,8 +147,8 @@
     try {
       const raw = store.getItem(key);
       if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      return parsed ?? fallback;
+      const parsed2 = JSON.parse(raw);
+      return parsed2 ?? fallback;
     } catch {
       return fallback;
     }
@@ -2148,8 +2159,8 @@
     try {
       const raw = store.getItem(PLACE_STREAK_STORAGE_KEY);
       if (!raw) return emptyPlaceStreak();
-      const parsed = JSON.parse(raw);
-      return recompute(Array.isArray(parsed.days) ? parsed.days.map(String) : [], now);
+      const parsed2 = JSON.parse(raw);
+      return recompute(Array.isArray(parsed2.days) ? parsed2.days.map(String) : [], now);
     } catch {
       return emptyPlaceStreak();
     }
@@ -2185,13 +2196,13 @@
     try {
       const raw = store.getItem(PASSPORT_STORAGE_KEY);
       if (!raw) return emptyPassport();
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       const dates = {};
-      if (parsed.dates && typeof parsed.dates === "object") {
-        for (const [hood, at] of Object.entries(parsed.dates)) if (typeof at === "string") dates[hood] = at;
+      if (parsed2.dates && typeof parsed2.dates === "object") {
+        for (const [hood, at] of Object.entries(parsed2.dates)) if (typeof at === "string") dates[hood] = at;
       }
       return {
-        stamped: Array.isArray(parsed.stamped) ? parsed.stamped.map(String) : [],
+        stamped: Array.isArray(parsed2.stamped) ? parsed2.stamped.map(String) : [],
         ...Object.keys(dates).length ? { dates } : {}
       };
     } catch {
@@ -3738,10 +3749,10 @@
     try {
       const raw = store?.getItem(COLLECTION_STORAGE_KEY);
       if (!raw) return emptyCollection();
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       return {
-        opened: Array.isArray(parsed.opened) ? parsed.opened.map(String) : [],
-        stamps: Array.isArray(parsed.stamps) ? parsed.stamps.filter((s) => s && typeof s.hood === "string").map((s) => ({ hood: s.hood, at: String(s.at || "") })) : []
+        opened: Array.isArray(parsed2.opened) ? parsed2.opened.map(String) : [],
+        stamps: Array.isArray(parsed2.stamps) ? parsed2.stamps.filter((s) => s && typeof s.hood === "string").map((s) => ({ hood: s.hood, at: String(s.at || "") })) : []
       };
     } catch {
       return emptyCollection();
@@ -5380,7 +5391,7 @@
   }
   function runsEnabled(search) {
     try {
-      return new URLSearchParams(search).get("run") !== "0";
+      return urlParams(search).get("run") !== "0";
     } catch {
       return true;
     }
@@ -7893,9 +7904,9 @@
     try {
       const raw = store?.getItem(LANDMARK_SIGHTINGS_KEY);
       if (!raw) return {};
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       const out = {};
-      for (const [id, value] of Object.entries(parsed || {})) {
+      for (const [id, value] of Object.entries(parsed2 || {})) {
         if (!value || value.how !== "noticed" && value.how !== "named") continue;
         out[id] = { hood: String(value.hood || ""), how: value.how, at: Number(value.at) || 0 };
       }
@@ -8200,7 +8211,7 @@
       const points = index2.segments[segIdx].points;
       span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
     } else {
-      const connector = index2.connectors[-1 - code];
+      const connector = index2.connectors.at(-1 - code);
       span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
     }
     index2.spanCache[id] = span;
@@ -10012,28 +10023,28 @@
   var chaseCloseOn;
   function arrivalCardOnCanvas() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("arrivalCard") === "canvas";
+      return urlParams(globalThis.location?.search ?? "").get("arrivalCard") === "canvas";
     } catch {
       return false;
     }
   }
   function fpsZoomOn() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsZoom") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsZoom") !== "0";
     } catch {
       return true;
     }
   }
   function fpsRiderFxHidden() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsRiderFx") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsRiderFx") !== "0";
     } catch {
       return true;
     }
   }
   function fpsDragOn() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsDrag") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsDrag") !== "0";
     } catch {
       return true;
     }
@@ -10147,7 +10158,7 @@
      */
     async _startHoldWait(kind) {
       if (!this._waitForMapSettle) return;
-      const search = new URLSearchParams(window.location.search);
+      const search = urlParams(window.location.search);
       const w = window;
       if (!startHoldEnabled(w.__canalRecallStartHold ?? search.get("startHold"))) {
         await this._waitForMapSettle(kind === "ride" ? 4e3 : 1800);
