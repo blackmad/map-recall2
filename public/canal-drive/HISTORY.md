@@ -4569,6 +4569,9 @@ Three open lines of the board, and a fault met on random ride 6 (`ride:random --
   filmed shots instead of live captures; `npm run teaser:ride` is "the same corner, twice", with words, street signs and synthesised street sounds.
   David asked for both (2026-12-22).
 - A shot without cards still gets asked for the street name. The rider answers at once; before, the bike stood still behind the blue question line.
+- **Upright and phone shots were saved at half their sharpness until 2026-12-26.** The browser's own screenshot call ignores the page's device scale (540x960 for a 1080x1920 film)
+  unless it is given a clip with that scale. The upright teasers of 23 December have the soft footage.
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.

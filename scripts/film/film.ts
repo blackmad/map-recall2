@@ -101,6 +101,8 @@ async function film(name: string, shot: Shot): Promise<void> {
     if (limit) console.log(`${name}: rode ${(ran / runUp).toFixed(1)} s before filming`);
     await page.evaluate(() => { const w = window as any; w.canalRecallGame.vectorMap.host.setPixelRatio(w.__ratio); });
     const cdp: CDPSession = await context.newCDPSession(page), marks: { t: number; what: string }[] = [{ t: 0, what: 'start' }];
+    // Without a clip at the page's own scale, a phone or upright shot comes back at half its sharpness.
+    const clip = await page.evaluate(() => ({ x: 0, y: 0, width: innerWidth, height: innerHeight, scale: devicePixelRatio }));
     const total = Math.round((secondsOverride || shot.seconds) * fps), late: number[] = [];
     let asked = '', askedAt = 0;
     console.log(`${name}: ready after ${((Date.now() - t0) / 1000).toFixed(0)} s, ${total} frames to draw`);
@@ -108,7 +110,7 @@ async function film(name: string, shot: Shot): Promise<void> {
       await page.evaluate(ms => (window as any).__film.step(ms), 1000 / fps);
       left = await drawn(page, () => site.traffic().idleMs + (site.traffic().open ? 0 : 400), 20_000, () => page.evaluate(() => { const w = window as any; w.__rider.held = true; w.__film.pump(); w.__rider.held = false; }));
       if (left.length) late.push(i);
-      const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 94, optimizeForSpeed: true });
+      const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 94, optimizeForSpeed: true, clip });
       fs.writeFileSync(path.join(dir, `f${String(i).padStart(5, '0')}.jpg`), Buffer.from(data, 'base64'));
       const s = await page.evaluate(() => (window as any).__rider.state());
       if (s.question && s.question !== asked) { asked = s.question; askedAt = i; marks.push({ t: i / fps, what: `question: ${asked}` }); }
