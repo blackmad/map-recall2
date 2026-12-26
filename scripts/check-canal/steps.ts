@@ -197,7 +197,7 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:city-life-places', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:kerb-contact', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
+  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:city-life-places', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:kerb-contact', 'check:viaduct-pillars', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'check:shop-doors', 'test:bag-tiles',

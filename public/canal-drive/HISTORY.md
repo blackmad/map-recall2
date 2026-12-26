@@ -1,5 +1,34 @@
 # Canal Recall — what is built
 
+## 2026-12-26: Viaducts stand on their pillars
+
+- **What was missing.** A road viaduct over streets was drawn as a slab with nothing under it (`slabOnly`): a guessed row of piers had stood in the streets below. The city's
+  survey has every pillar's outline (BGT overbruggingsdelen, type pijler: 5,933), so none has to be guessed. `viaduct-pillars-v1` (122 KB, `fetch-viaduct-pillars.ts`) holds them.
+- **How tall.** `viaductPillars.ts` raises each outline from the ground to the underside of the deck, read from the deck's mesh as drawn: a pillar can neither end in the air nor
+  come through the road. Where the game draws no road deck over it there is none; most of those carry the railway and the metro, which draw their own (`railBridge.ts`).
+- **Count.** 871 pillars stand under road decks now, none before. 31 more would stand in or against a mapped path and are left out (`PILLAR_WAY_M`, asked of the whole
+  outline: a pillar can be a wall of 6 m, and one stood across a footpath with its middle beside it). Off: `viaductPillars: false`. Pin: `check:viaduct-pillars` (Basisweg, Diemerzeedijk); `--city` counts all.
+
+## 2026-12-25: No bridge you can see in behind, straight railings (second bridge pass)
+
+- **A better measure first.** The first pass counted loose ends of walls; most of those lie hidden in the bank, and a whole stretch with no wall has none.
+  `bridge-see-in.ts` looks the way a rider in a boat does: from the open water, round the walls, on to land that stands higher. On 949 bridges:
+  350 places at 137 bridges (924 m²) before, 38 at 29 (103 m²) after, and no bridge has more than it had.
+- **Scallops of land in front of the abutments.** `cutLandUnderBridges` and `liftLandInRings` set the distance on one side of their edge only, so the line the
+  mask draws between two texels swung up to a texel out, in teeth. Both sides are set now. The slivers between survey polygons are no longer filled under a deck.
+- **Edges with no wall.** The walls run where the map's shore, a street's edge and the bridge's feet say; the land ends where the mask cuts it. `landEdge.ts` takes
+  the cut itself, compares it with the walls as drawn (the meshes cut at 0.6 m over the water) and gives every piece that has none a wall. So it holds whatever the reason
+  for the gap. Off: `closeLandEdge: false`.
+- **Railings round every pier head.** The survey's deck runs out half a metre round its piers, and railing and coping followed (Rotterdammerbrug, Zaagpoort). `deckLine.ts` levels
+  the edge over 5 m, and lays its lines on the ground, not in widths: the road's line wavers by a degree, and 22 m out that is a sawtooth (Van der Pekbrug, Westertoegang). Bridges with a step in
+  the railing: 94 before, 56 after (258 steps, now 101). Thirteen, mostly short footbridges, have one to five steps more (BRU2268 the most). Railing in all: 24,718 m, now 24,704 m.
+- **Two railings on a median.** Each carriageway of a viaduct is a deck of its own and drew its inner railing (Daalwijkdreef, Hoogoorddreef). `besideDecks` leaves out
+  what lies between two dry decks at one level. Not over water: there the deck next door is a bridge with a railing of its own (BRU2275). The question is asked just outside
+  the edge, station by station: asked on the edge itself, the next piece of the same road answered too, and the railing had a hole of 2 m at every joint (Basisweg).
+- **A kerb on the street below.** Without the inner railings the ground count found 6 m of median without a kerb face (Karspeldreef). The survey's kerb runs 336 m round the whole island, on the street and
+  then over the viaduct, and got the street's level all along. `deckStretches` cuts such a run where it goes on to the deck and off it.
+- **Land under the bridge.** What the old count called land under 19 bridges is 11 now, mostly real: pier islands in the map (Nieuwebrug, Duizendste Brug) and street ends over the water. They stand on walls.
+- **Tried and dropped:** stone blocks on the pier heads, as on the Zaagpoort. The survey shows both heads of a pier at too few bridges, and it put blocks where there are none.
 ## Black doorways, batch 3: 68 more models (2026-12-25)
 
 - The housing rows of West and Zuid (Orteliusstraat, Hoofdweg, Mercatorplein, Aurikelstraat) and the last single buildings no other pull request held:
