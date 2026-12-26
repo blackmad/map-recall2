@@ -104,6 +104,16 @@ test('at a landed end the pavement of the street below is cut from under the bri
   assert.deepEqual(paving(false), [2, 58]); assert.deepEqual(paving(true), [2, 45]);
 });
 
+test('where the paving is carried up onto the deck a square is cut under the road, a cycle path is not', () => {
+  const end = (c: 'square' | 'cycle' | 'berm') => {
+    const polys = [{ c: 'carriage', k: 'asphalt', h: 1, ring: [[0, -4], [60, -4], [60, 4], [0, 4]] }, { c, k: c === 'cycle' ? 'cycle' : 'paving', h: 0, ring: [[2, -1], [58, -1], [58, 1], [2, 1]] }];
+    const cell = { version: 1, key: '0_0', surfaces: polys.map(p => ({ k: p.k, c: p.c, h: p.h, r: [encodeLine(p.ring as Vec2[])] })), kerbs: [], coverWays: [] } as unknown as RoadCell;
+    const l = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: (x: number) => (x < 45 ? 5 : 0), deckWeight: (x: number, y: number) => (x > 0 && x < 60 && Math.abs(y) < 4.5 ? 1 : 0), overWater: () => false, bridgeGaps: true, bridgeCarry: true, landedCarried: [[[45, -4], [60, -4], [60, 4], [45, 4]]] } as never).layers;
+    return Math.round(Math.max(...Object.entries(l).filter(([name]) => name !== 'asphalt').flatMap(([, m]) => Array.from(m?.positions ?? []).filter((_, i) => i % 3 === 0))));
+  };
+  assert.equal(end('square'), 45); assert.equal(end('cycle'), 58); assert.equal(end('berm'), 58);
+});
+
 test('a street just under the land grid is lifted onto it, a path deep under the bridge is not', () => {
   assert.equal(liftToGrid(-0.1), 0); assert.equal(liftToGrid(0.1), 0.1); assert.equal(liftToGrid(0.6), 0); assert.equal(liftToGrid(3), 0);
   for (let d = 0; d < 1; d += 0.01) assert.ok(Math.abs(liftToGrid(d + 0.01) - liftToGrid(d)) < 0.011, 'no step');
@@ -127,7 +137,8 @@ test('the cut runs on under a deck too low to pass, and past the line over the f
   const xs = [...rings.ends, ...rings.roads].flat().map(q => q[0]);
   assert.equal(Math.min(...rings.ends.flat().map(q => q[0])), 45, 'a raised verge: the landed stretch alone');
   const carried = landedRings({ ground: () => 0, streetHeight: (x: number) => (x < 40 ? 0 : height(x)), height }, d);
-  assert.equal(Math.min(...carried.roads.flat().map(q => q[0])), 40, 'and as far as the paving is carried up to the deck');
+  assert.equal(Math.min(...carried.carried.flat().map(q => q[0])), 40, 'and for squares as far as the paving is carried up to the deck');
+  assert.equal(Math.min(...carried.roads.flat().map(q => q[0])), 42, 'not for the streets');
   assert.equal(Math.min(...xs), 42); assert.equal(Math.max(...xs), 69);
 });
 

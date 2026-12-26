@@ -28,6 +28,8 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- Under a raised road the paving carried up onto the deck is cut for squares alone (52.305774, 4.974994). With the streets cut as well, the
+  cycle path under the IJdoornlaan stood up into its own underpass (52.39945, 4.939952; blocked 3 against a limit of 1). Not counted yet.
 - The ground beside a declared end fades from the relief to the land grid over 3 m. It was cut off at the reach of the end, and the street
   stepped there. An end keeps the land grid where over a quarter of the ground round it lies in stripes (`striped` in deckEnds.json,
   measured by stage-deck-ends.ts): high and low ground in turn. By the Europaboulevard (52.339031, 4.890802) that is 33 %, two levels 65 cm
