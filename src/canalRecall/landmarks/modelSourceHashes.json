@@ -1,5 +1,5 @@
 {
-  "toolchain": "4edd03d4813aee8fbf360451fd539c0c0a463683dd825be6b9d449c0fdcf8c6b",
+  "toolchain": "c9ff1ad692d5c93160f7101a0eadb443f5c07803dabbc44efdde4a10b2f9ad82",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1690,6 +1690,9 @@
     "sarphatistraat-370": "e32d9341b170f4b52cddc894d77b3e25ba0d771e3b8d15d5014aafdc1206ea4e",
     "sarphatistraat-410": "1ffb6669f7b4e58d62a5892de41ea88b22ad2af999bbe3ad5c388270ab6b1011",
     "stadhouderskade-7": "957a2a00802658cecfacfd9849f7870e8865438730ee09a6caf0103b9e471eca",
-    "weteringschans-24": "83ebd351c1f4dcf2c3fc36d8e693ab0ba55f466f775f1fa563a75fcbb338aa9c"
+    "weteringschans-24": "83ebd351c1f4dcf2c3fc36d8e693ab0ba55f466f775f1fa563a75fcbb338aa9c",
+    "dongestraat-8-dintelstraat-7": "2da22abf0b64641e58b6131ae0cd95d6762fb1e87e51f1ae938223302dba974b",
+    "floraweg-170": "364cf77da9d4a355c66772554341eadcd6026b6ed6abf9b5e4e8adbdc64334d2",
+    "nieuwe-uilenburgerstraat-96": "b790f390f5bc80825004492da757939357d293a518423769b1c94f7d1103cb3a"
   }
 }
