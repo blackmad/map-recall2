@@ -14,13 +14,22 @@
   "monuments": "none"
  },
  "materialOverrides": {
-  "brick": "#8d634d",
-  "ochre": "#a7795c",
-  "greyBrick": "#4e463d",
-  "stone": "#eceae0",
-  "frame": "#f1f0e8",
-  "dark": "#26292b",
-  "slate": "#383b3e"
+   "brick": "#896a5d",
+   "ochre": "#947263",
+   "greyBrick": "#6d605d",
+   "pink": "#6f5049",
+   "bronze": "#393d43",
+   "stone": "#efede5",
+   "frame": "#f2f0e8",
+   "blue": "#e6e4dc",
+   "green": "#2f5038",
+   "red": "#8b8c8c",
+   "copper": "#c0a676",
+   "slate": "#565256",
+   "concrete": "#8f8d88",
+   "gold": "#77756f",
+   "glass": "#4f6d80",
+   "paintBlack": "#25282c"
  },
  "attribution": {
   "title": "Kinkerstraat 31-49 (1886-1890 historic commercial row)",
