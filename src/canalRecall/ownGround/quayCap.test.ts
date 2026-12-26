@@ -61,3 +61,11 @@ test('the stone goes down under a lawn that lies on it, and is drawn over the pa
   assert.ok(quay(base)(4, 0.34) > 0.5, 'beside the land it is level');
   for (const layer of ['land', 'klinker', 'asphalt', 'paving', 'pavingTile', 'kerb'] as const) assert.ok(RED_OFFSET.quay! >= (RED_OFFSET[layer] ?? 0), layer);
 });
+
+test('a quay that only slopes is one piece; one with a hump is cut where it bends, and follows it', () => {
+  const wall = (ground: (x: number, y: number) => number) => quayWallMesh({ polygons: [], shores: [[[0, 0], [16, 0]]] }, ground, -1.77, 16, 0.35);
+  const slope = wall(x => 0.5 + x * 0.02), hump = wall(x => 0.5 + Math.max(0, 0.4 - Math.abs(x - 8) * 0.1));
+  const xs = (m: { positions: number[] }) => [...new Set(m.positions.filter((_, i) => i % 3 === 0).map(x => +x.toFixed(3)))].sort((a, b) => a - b);
+  assert.deepEqual(xs(slope), [0, 16], 'a slope of 32 cm over 16 m');
+  assert.deepEqual(xs(hump), [0, 4, 8, 12, 16], 'the foot, the top and the foot of the hump');
+});

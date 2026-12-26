@@ -34,6 +34,27 @@
     },
     {
       "date": "2026-12-26",
+      "title": "Phones carry less of the far city",
+      "text": "To stop the game from running out of memory on phones, tiny far-off landmarks are now drawn as plain buildings, and the ground is simpler when you look down from high behind the bike. Landmarks near you and the street seen from the saddle stay as they were.",
+      "where": [
+        4.88373,
+        52.37437
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-lighter-before.jpg",
+          "alt": "The Westerkerk and the canals from high behind the bike on a phone, with road markings",
+          "caption": "Westermarkt on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-lighter-after.jpg",
+          "alt": "The same view with plain road surfaces and a few plainer buildings far away",
+          "caption": "Westermarkt on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [

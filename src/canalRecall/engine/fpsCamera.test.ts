@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cameraFrame, metresPerPixel } from '../ownMap/mapCamera';
-import { camViewAtStart, followBackM, followEyeHeightM, followSide, stepToward, followLens, PHONE_CAM_DEFAULT, easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, clearTowardRoad, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
+import { camViewAtStart, followBackM, followEyeHeightM, followFromQuery, followSide, stepToward, followLens, PHONE_CAM_DEFAULT, easeSpeedToCap, fpsSpeedScaleFromQuery, FPS_SPEED_SCALE, camViewRequested, clearBackM, clearTowardRoad, fpsPose, fpsRequested, nextCamView, FPS_EYE_HEIGHT_M, headBobM, stepFpsYaw, wrapDeg, zoomForMetresPerPixel } from './fpsCamera';
 
 const LAT = 52.3702;
 const kx = 111_320 * Math.cos(LAT * Math.PI / 180);
@@ -252,4 +252,10 @@ test('the head turns to a door the short way round, within what a drag allows, a
   for (let i = 0; i < 400; i++) look = turnFpsLook(look, 170, 1 / 60);
   assert.ok(look.yawDeg <= FPS_LOOK_MAX_YAW_DEG && look.yawDeg > FPS_LOOK_MAX_YAW_DEG - 1);
   assert.equal(turnFpsLook(look, 0, 0), look);
+});
+
+test('?follow= asks for another stand, and nonsense is ignored', () => {
+  assert.deepEqual(followFromQuery('?follow=9,16,65,14'), { eyeHeightM: 9, backM: 16, fovDeg: 65, lookDownDeg: 14, turnDeg: 0 });
+  assert.equal(followFromQuery('?follow=9,16,65,14,-18')?.turnDeg, -18);
+  for (const q of ['', '?follow=', '?follow=9,16', '?follow=900,16,65,14', '?follow=a,b,c,d']) assert.equal(followFromQuery(q), null);
 });

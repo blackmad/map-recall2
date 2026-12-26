@@ -89,7 +89,7 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, turnFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewAtStart, followBackM, followSide, stepToward, FOLLOW_SIDE_M_S, followEyeHeightM, followLens, isPhoneScreen, FOLLOW_HIDE_RIDER_M, FOLLOW_OUT_M_S, FOLLOW_YAW_TAU_S, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, turnFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewAtStart, followBackM, followSide, stepToward, FOLLOW_SIDE_M_S, followEyeHeightM, followFromQuery, followLens, isPhoneScreen, FOLLOW_HIDE_RIDER_M, FOLLOW_OUT_M_S, FOLLOW_YAW_TAU_S, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -1006,6 +1006,7 @@ export class OwnWorldView implements WorldViewOracles {
         available: () => available,
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse() });
+      tb.onRebuilt = () => this._farShells?.contextLost();
     }
     this._farShells.setEnabled(this._threeBuildings?.visible !== false);
     this.updateBakedCoarse(subject);
@@ -1046,7 +1047,6 @@ export class OwnWorldView implements WorldViewOracles {
         ...(records.size ? { recordMaterial: (key: string, set: FacadeRecordSet, wallUnit: number) => tb.bakedCoarseHost()?.recordMaterial(key, set, wallUnit) ?? null, freeRecords: (key: string) => tb.bakedCoarseHost()?.freeRecords(key) } : {}),
         attach: entry => tb.bakedCoarseHost()?.attach(entry),
         detach: entry => tb.bakedCoarseHost()?.detach(entry),
-        swapSlots: () => !!tb.bakedCoarseHost()?.swapSlots(),
         // Lane R4-K (#255): not where a near detail chunk draws inside the cell (its far part stays hidden there).
         farReady: (key: string) => !!this._farShells?.ready?.(key) && !tb.farShellHost?.()?.nearInCell?.(key),
         fetchShell: (key: string, signal: AbortSignal, exact?: boolean, compact?: boolean) => world.shell(key, signal, base, exact, compact, records.has(key)),
@@ -1409,6 +1409,7 @@ export class OwnWorldView implements WorldViewOracles {
    */
   settleTick(): void {
     const cam = this.cameraMap.camera, subject: [number, number] = [cam.lng, cam.lat];
+    this._ownGround?.setHeading?.(cam.bearing);
     this._ownGround?.update(subject, cam.zoom, cam.pitch);
     this.updateFarShells(subject, this._ownGround?.farRadiusM ?? 0);
     this.host.triggerRepaint();
@@ -1743,6 +1744,8 @@ export class OwnWorldView implements WorldViewOracles {
     if (this._ownGround) {
       // Panned off the rider (RE-CENTER showing), the ground's ring follows the view, not the rider (#232: the user's
       // S4 corridor 2.8 km from the rider drew from the far ring, no ballast beds); `?groundView=0` follows the rider.
+      this._ownGround.setHeading?.(view.bearing);
+      this._ownGround.setEyeAtRider?.(this.fpsDrawn);
       this._ownGround.update(groundCentre(view, this.groundView), view.introFlat > 0 ? 0 : view.zoom, pitch, view.lngLat);
       lap('ground update: own ground');
       // First person never flies: `view.zoom` is still the chase camera's there, and a phone's far one with the eye's flat
@@ -1856,6 +1859,8 @@ export class OwnWorldView implements WorldViewOracles {
   private get follow(): boolean { return this.phoneScreen && this.camView === 'close' && !this.transitShow; }
   /** Riding tram or metro: it runs under the ground too, so it keeps the high chase. */
   private transitShow = false;
+  /** `?follow=`: another stand to try (fpsCamera.ts followFromQuery). */
+  private readonly followAsked = (() => { try { return followFromQuery(globalThis.location?.search ?? ''); } catch { return null; } })();
   /** Metres the eye stands behind the rider this frame; null while the follow view is not drawn. */
   private followBack: number | null = null;
   /** Metres the eye has stepped aside towards the road (fpsCamera.ts followSide). */
@@ -2004,8 +2009,8 @@ export class OwnWorldView implements WorldViewOracles {
       if (this.fpsLook.yawDeg || this.fpsLook.downDeg) this.host.triggerRepaint();
     }
     const base = { rider: view.subject, bearingDeg: this.fpsYaw + this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg, viewportHeightPx: vp.height, bobM, maxPitchDeg, eyeHeightM: this.fpsLens.eyeHeightM, fovDeg: this.fpsFov ?? this.fpsLens.fovDeg };
-    const follow = this.follow ? followLens(vp.width / Math.max(1, vp.height), this.bikeHudShow ? 'bike' : this.boatHudShow ? 'boat' : 'ferry') : null;
-    if (follow) Object.assign(base, { eyeHeightM: follow.eyeHeightM, fovDeg: this.fpsFov ?? follow.fovDeg, lookDownDeg: follow.lookDownDeg + this.fpsLook.downDeg });
+    const follow = this.follow ? this.followAsked ?? followLens(vp.width / Math.max(1, vp.height), this.bikeHudShow ? 'bike' : this.boatHudShow ? 'boat' : 'ferry') : null;
+    if (follow) Object.assign(base, { eyeHeightM: follow.eyeHeightM, fovDeg: this.fpsFov ?? follow.fovDeg, lookDownDeg: follow.lookDownDeg + this.fpsLook.downDeg, bearingDeg: base.bearingDeg + (this.followAsked?.turnDeg ?? 0) });
     let backM = follow?.backM ?? 0, stuckId: string | null = null;
     this.fpsNearDivisor = FPS_NEAR_DIVISOR;
     const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;

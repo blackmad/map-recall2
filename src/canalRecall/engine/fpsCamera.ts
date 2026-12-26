@@ -10,6 +10,7 @@
 // near-plane and far-plane options it needs.
 
 import { DEFAULT_FOV_DEG, EARTH_RADIUS, MAX_PITCH_DEG } from '../ownMap/mapCamera';
+import { urlParams } from '../urlParams';
 
 /** The first lane's eye (issue #171: a pedestrian's 1.6 m) and lens (72 deg); `?fpsEye=1.6&fpsFov=72` brings them back. */
 export const FPS_EYE_HEIGHT_LEGACY_M = 1.6;
@@ -166,7 +167,7 @@ export function fpsRequested(search: string, stored: string | null): boolean {
 export const CAM_VIEWS = ['chase', 'close', 'fps'] as const;
 export type CamView = typeof CAM_VIEWS[number];
 export function camViewRequested(search: string, stored: string | null, fallback: CamView = 'chase'): CamView {
-  const q = new URLSearchParams(search).get('cam');
+  const q = urlParams(search).get('cam');
   const ok = (v: string | null): v is CamView => !!v && (CAM_VIEWS as readonly string[]).includes(v);
   return ok(q) ? q : ok(stored) ? stored : fallback;
 }
@@ -192,6 +193,19 @@ const FOLLOW_STAND: Record<FollowVehicle, { eyeHeightM: number; backM: number }>
 export function followLens(aspect: number, vehicle: FollowVehicle = 'bike'): FollowLens {
   return { ...FOLLOW_STAND[vehicle], ...(aspect < 1 ? { fovDeg: 65, lookDownDeg: 8 } : { fovDeg: 45, lookDownDeg: 12 }) };
 }
+/**
+ * Another stand to try on a phone: `?follow=<height>,<back>,<lens>,<look down>[,<turn>]`, metres and degrees; `turn` looks
+ * that far right (left when negative) of the way ahead. Null when absent or out of bounds.
+ */
+export function followFromQuery(search: string): (FollowLens & { turnDeg: number }) | null {
+  const q = urlParams(search).get('follow');
+  if (!q) return null;
+  const [eyeHeightM, backM, fovDeg, lookDownDeg, turnDeg = 0] = q.split(',').map(Number);
+  const within = (v: number, lo: number, hi: number) => Number.isFinite(v) && v >= lo && v <= hi;
+  return within(eyeHeightM, 1, 60) && within(backM, 1, 80) && within(fovDeg, 30, 100) && within(lookDownDeg, 5, 60) && within(turnDeg, -60, 60)
+    ? { eyeHeightM, backM, fovDeg, lookDownDeg, turnDeg } : null;
+}
+
 /** The eye's height `backM` behind the rider: the lens's own at full distance, the rider's eye when a wall leaves no room. */
 export function followEyeHeightM(lens: FollowLens, backM: number): number {
   const share = Math.max(0, Math.min(1, backM / lens.backM));
@@ -250,7 +264,7 @@ export function isPhoneScreen(w: ScreenOf = globalThis as never): boolean {
 export const PHONE_CAM_DEFAULT: CamView = 'chase';
 /** What `camViewRequested` falls back to on this screen. */
 export function camDefault(search: string, phone: boolean): CamView {
-  const q = new URLSearchParams(search).get('phoneCam');
+  const q = urlParams(search).get('phoneCam');
   return phone ? (CAM_VIEWS.find(v => v === q) ?? PHONE_CAM_DEFAULT) : 'chase';
 }
 /** The view this page opens in: the address, the rider's last choice, else the screen's default. */
