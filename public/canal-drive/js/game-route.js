@@ -62,7 +62,12 @@ class GameRouteRuntime {
   _setupRouteForm() {
     this._overlay = window.CanalRecallOverlay.install(document.getElementById('canal-overlay-root'));
     this._overlay.callbacks.zoom = this._overlayZoom();
-    this._overlay.callbacks.onStart = () => this._startConfiguredRoute();
+    this._overlay.callbacks.onStart = () => {
+      // Another light than this page was opened in: the same ride, on a fresh page (preferences.ts rideInLight).
+      const next = window.CanalRecallPreferences?.rideInLight?.(this._prefs(), this._overlay.store.getState().tourId, window.__canalRecallTime, window.location.search, matchMedia('(pointer: coarse)').matches);
+      if (next) { this._applyPrefsToRuntime(this._prefs(), { persist: true, applySound: false }); window.location.assign(window.location.pathname + next); return; }
+      this._startConfiguredRoute();
+    };
     this._overlay.callbacks.onLiveChange = () => this._readLiveSettings();
     this._overlay.callbacks.onCloseSettings = () => this._closeUtilityPanels();
     this._overlay.callbacks.onNewRoute = () => this._openRouteSetup();
