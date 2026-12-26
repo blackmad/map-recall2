@@ -367,13 +367,8 @@ export function drawnOutline(feature: Feature, pool: readonly Feature[], profile
   const p = feature.properties, filed = asPolygons(feature.geometry);
   if (p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
   if (profiles.some(s => s.buildingIds?.includes(String(p.id)) || s.frontages?.some(front => front.buildingId === p.id))) return filed;
-  const neighbours = () => {
-    const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5;
-    return pool.filter(f => f.properties.id !== p.id).map(f => asPolygons(f.geometry)).filter(q => {
-      const [a0, b0, a1, b1] = lngLatBox(q);
-      return a0 <= x1 + pad && a1 >= x0 - pad && b0 <= y1 + pad && b1 >= y0 - pad;
-    });
-  };
+  let near: number[][][][][] | undefined;
+  const neighbours = () => near ??= neighboursOf(filed, p.id, pool);
   // A described house draws its corners as filed, but a flat front filed as short steps held no window at all.
   const year = Number(p.constructionYear), house = streets && year > 0 && year < STEPS_BUILT_BEFORE ? cutFrontStepsPolygons(filed, (a, b) => wallSeesStreet(a, b, streets), (a, b) => !builtAgainst(a, b, neighbours())) : filed;
   if (p.specRecipe) return house; // read wall by wall, on the front as it stands behind its steps
@@ -397,6 +392,24 @@ function wallSeesStreet(a: number[], b: number[], streets: SegmentGrid): boolean
 }
 /** Built before the brick styles that really step a house front (joggedFronts.ts). An unknown year is not old. */
 export const isOldHouse = (p: { constructionYear?: unknown }): boolean => Number(p.constructionYear) > 0 && Number(p.constructionYear) < STEP_BUILT_BEFORE;
+/** The outlines of `pool` (not `id`'s own) whose box touches that of `filed`, in the pool's order. */
+function neighboursOf(filed: number[][][][], id: unknown, pool: readonly Feature[]): number[][][][][] {
+  const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5, boxes = poolBoxes(pool), out: number[][][][][] = [];
+  for (let i = 0, at = 0; i < pool.length; i++, at += 4) {
+    if (boxes[at] <= x1 + pad && boxes[at + 2] >= x0 - pad && boxes[at + 1] <= y1 + pad && boxes[at + 3] >= y0 - pad && pool[i].properties.id !== id) out.push(asPolygons(pool[i].geometry));
+  }
+  return out;
+}
+/** The boxes of a chunk's features, measured once per list: every house of the chunk asks the same list for its neighbours. */
+const POOL_BOXES = new WeakMap<readonly Feature[], Float64Array>();
+function poolBoxes(pool: readonly Feature[]): Float64Array {
+  const held = POOL_BOXES.get(pool);
+  if (held && held.length === pool.length * 4) return held;
+  const boxes = new Float64Array(pool.length * 4);
+  pool.forEach((f, i) => boxes.set(lngLatBox(asPolygons(f.geometry)), i * 4));
+  POOL_BOXES.set(pool, boxes);
+  return boxes;
+}
 function lngLatBox(polygons: number[][][][]): [number, number, number, number] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const polygon of polygons) for (const [x, y] of polygon[0] ?? []) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }

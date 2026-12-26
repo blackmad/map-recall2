@@ -4,7 +4,7 @@ name: Finished ground
 # (src/canalRecall/ownGround/finishedGround.ts). After every push to main it compares the ground's code and data with
 # what the live files were built from: equal, nothing happens; else all squares are built and published. Until then the
 # site sees that the files are of other ground and every page builds its own, so a ground change never waits for this.
-# The files have a Cloudflare Pages project of their own: 1,160 files, about 1.3 GB, new with every ground change.
+# The files have a Cloudflare Pages project of their own: 1,450 files, about 1.3 GB, new with every ground change.
 on:
   push:
     branches: [main]

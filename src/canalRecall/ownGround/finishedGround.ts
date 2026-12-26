@@ -9,9 +9,11 @@
  */
 import type { BuiltCell, CellDetail } from './groundCell.js';
 import { readFinishedCell, type FinishedDecoder } from './finishedCell.js';
+import { maybeGunzip } from './groundStore.js';
+import { readPlan, type CellPlan } from './cellPlan.js';
 
 export const FINISHED_EXTRACT = 'finished-ground';
-/** A hosting project of their own: about 1,160 files that change with every ground change, outside git and the site's 20,000. */
+/** A hosting project of their own: about 1,450 files that change with every ground change, outside git and the site's 20,000. */
 export const FINISHED_HOST = 'https://rideamsterdam-ground.pages.dev';
 /** On the site only, beside the extracts: the ground code and data it was deployed with (scripts/own-ground/finishedSource.ts). */
 export const FINISHED_SOURCE_FILE = 'finished-ground.json';
@@ -44,6 +46,21 @@ export function groundSign(init: object): string {
 }
 
 export const finishedName = (key: string, lod: 0 | 1, detail: CellDetail): string => `${key}.lod${lod}.${detail}`;
+
+/** What is planned for a cell (cellPlan.ts) lies beside its surface, as a name of the index like the others. */
+export const planName = (key: string): string => `${key}.plan.all`;
+
+/** The files of a site's finished ground: `extract` reads one of the site's own. Null: not on this connection. */
+export function finishedFrom(from: FinishedFrom | undefined, sign: string, extract: (path: string) => Promise<Uint8Array>, own: (path: string) => Promise<Uint8Array> = extract): FinishedGround | null {
+  if (!from || !connectionFits((globalThis as { navigator?: { connection?: Connection } }).navigator?.connection)) return null;
+  // The store is another site: its files are not the extract's, so not in the fetch log or the share host either.
+  if (from === 'local') return new FinishedGround(path => extract(`${FINISHED_EXTRACT}/${path}`), sign);
+  return new FinishedGround(async path => {
+    const res = await fetch(`${FINISHED_HOST}/${path}`);
+    if (!res.ok) throw new Error(`${path}: ${res.status}`);
+    return maybeGunzip(new Uint8Array(await res.arrayBuffer()));
+  }, sign, () => own(FINISHED_SOURCE_FILE));
+}
 
 /** Longest wait for the index at the start, and for one file, before the cell is built after all. */
 const INDEX_MS = 3000, FILE_MS = 20_000;
@@ -84,6 +101,13 @@ export class FinishedGround {
 
   /** Drops the files asked for cells no longer near (a dropped job never takes its file). */
   forget(keep: ReadonlySet<string>): void { for (const name of this.asked.keys()) if (!keep.has(name.split('.')[0])) this.asked.delete(name); }
+
+  /** What was planned for `key`; null when it is not in the store, and must be planned here. */
+  async plan(key: string): Promise<CellPlan | null> {
+    const path = this.files.get(planName(key));
+    if (path === undefined) return null;
+    try { return readPlan(await within(this.read(path), FILE_MS)); } catch { return null; }
+  }
 
   /** The cell from its file; throws when the file is missing or does not read. */
   async take(name: string, decoder: FinishedDecoder): Promise<BuiltCell> {
