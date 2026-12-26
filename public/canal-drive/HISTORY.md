@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Augustinuskerk, Maranathakerk, Weteringkerk and Evangelisch Centrum get real models (2026-12-26)
+
+- **Models:** `augustinuskerk-amstelveenseweg` (1935, 7,200 triangles), `maranathakerk` (Hunzestraat, 1955, 4,500), `weteringkerk` (Veluwelaan, 1969, 2,800) and `evangelisch-centrum-oost`
+  (1914, 3,100). Thirty of the 392 are done. Sides measured on panoramas of 2016 to 2025 laid flat, roofs on the national height scan, plans on the register.
+- **Augustinuskerk:** summer trees hide its long sides and its tower; the panoramas of 2016, 2017 and 2021 show them. The east gable of the nave is a declared party wall: choir and sacristy stand
+  against it, and its point is plain brick on a winter panorama from 110 m away. The east windows of sacristy and presbytery are on no photo and are inferred.
+- **Straight-sided points:** `pointed()` in the kit is a Gothic arc and reads too round on churches of the 1930s; the builder draws its own arch of four straight pieces.
+- **Closed roofs:** a roof sheet of over 30 m that hangs free of its walls leaves one long hole loop (`holes`). Give it an underside 5 cm lower and edges, but no edge along the ridge.
+- **Weteringkerk:** the four pairs of tall wall ends are one-metre pixels in the height scan (9.9 m over the pavement) and brick outside, bare concrete on the roof side.
+
 ## Sloterkerk, Sint-Josephkerk, Andrieskerk and Bethelkerk get real models (2026-12-26)
 
 - **Models:** `sloterkerk` (Sloten, 1861, 7,500 triangles), `sint-josephkerk` (Erik de Roodestraat, 1952, 8,900), `andrieskerk` (Buitenveldert, 1971, 3,500) and `bethelkerk`

@@ -528608,7 +528608,20 @@
       },
       "triangles": 3128,
       "bytes": 54580,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "aa544bf4613869d2",
+        "buildVersion": 2,
+        "bytes": 34680,
+        "triangles": 1017
+      },
+      "lod2": {
+        "sourceHash": "aa544bf4613869d2",
+        "buildVersion": 6,
+        "bytes": 14092,
+        "triangles": 451,
+        "cap": 800
+      }
     },
     "maranathakerk": {
       "id": "maranathakerk",
@@ -528962,7 +528975,20 @@
       },
       "triangles": 4486,
       "bytes": 74004,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "cb0a45fea9212072",
+        "buildVersion": 2,
+        "bytes": 35272,
+        "triangles": 1204
+      },
+      "lod2": {
+        "sourceHash": "cb0a45fea9212072",
+        "buildVersion": 6,
+        "bytes": 15580,
+        "triangles": 554,
+        "cap": 800
+      }
     },
     "augustinuskerk-amstelveenseweg": {
       "id": "augustinuskerk-amstelveenseweg",
@@ -529196,7 +529222,20 @@
       },
       "triangles": 7222,
       "bytes": 96452,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "85f54130bd34461c",
+        "buildVersion": 2,
+        "bytes": 50400,
+        "triangles": 2147
+      },
+      "lod2": {
+        "sourceHash": "85f54130bd34461c",
+        "buildVersion": 6,
+        "bytes": 19596,
+        "triangles": 800,
+        "cap": 800
+      }
     },
     "weteringkerk": {
       "id": "weteringkerk",
@@ -529369,7 +529408,14 @@
       },
       "triangles": 2810,
       "bytes": 43588,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "8a72c0a086d4511a",
+        "buildVersion": 6,
+        "bytes": 15800,
+        "triangles": 640,
+        "cap": 800
+      }
     }
   }
 }
