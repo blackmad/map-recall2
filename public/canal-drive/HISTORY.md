@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Phones hold what is on the screen or close by, not the whole box around the view (2026-12-26)
+
+- **Why:** the iPhone's 2 GB again. A profile of one phone-sized ride (Prinsengracht, 45 s, 1,054 MB) put 152 MB in hand-made models and 268 in the ground. Only about 170 MB is city-wide data.
+- **Models:** "in view" meant the box around the view's four ground corners, and a model in view is never given back. So a phone held 180 models under a budget of 24, with 69 on the screen, and on the Dam 415. Now, on touch, a model counts when it is within 250 m or within a third of a screen of the picture (`landmarkResidency.ts` `screenWanted`). Prinsengracht 87, Dam 184. `?landmarkScreen=0` gives the box back.
+- **Ground:** a tilted view on a tall screen reaches 1.2 km ahead, and the squares were held that far in every direction. Now those past 400 m must lie in the camera's sector (`worldStreamer.ts` `inViewSector`): 10 squares to 7, on the Dam 9 to 4. One already held stays until it is 45 degrees outside. `?groundSector=0` gives the disc back.
+- **Far shells** drop their arrays once uploaded, about 7 MB. A lost graphics context fetches them again.
+- **Measured** in a phone-sized Chromium, 48 s in, page + workers + graphics: 990 MB, 930 with the models, 882 with the ground too, 876 with the shells.
+- **Pictures:** the Westermarkt is the same with and without. On the Dam everything within 1 km is there; a few models past it, which the old rule had kept from earlier in the start, are plain blocks.
+- **Trade-off:** after a sharp turn the ground and models beyond the near ring load again, from the browser's cache.
+
 ## Vertex data on 4-byte steps: tried against Safari's second copies, off (2026-12-26)
 
 - **Why:** in the iPhone simulator the graphics process held 499 MB where a Chromium counts 270. Thousands of small buffers, and more Metal buffers than WebGL ones.

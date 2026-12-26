@@ -893,6 +893,21 @@ export class SignatureLandmarks {
     this._requestModelsPass(null);
   }
 
+  /**
+   * The walk judges the screen by the last drawn camera, and skips while its clock runs, so a camera that stops may leave
+   * models on the screen unasked. Looks again after the clock, until the camera it judged is the one that is drawn.
+   */
+  _walkAgainOnceDrawn() {
+    if (this._screenWalkTimer) return;
+    const judged = this._clipFromWorld?.elements.slice() ?? null;
+    this._screenWalkTimer = setTimeout(() => {
+      this._screenWalkTimer = 0;
+      const now = this._clipFromWorld?.elements;
+      if (this._removed || !now || (judged && now.every((v, i) => v === judged[i]))) return;
+      this._requestModels();
+    }, LANDMARK_SCREEN_WALK_MS);
+  }
+
   /** One request walk; `reveal` (the reveal hand-over) lets it run while suspended, for its remaining budget. */
   _requestModelsPass(reveal) {
     const maxPending = this._maxFetchPending || 8;
@@ -912,11 +927,7 @@ export class SignatureLandmarks {
     // Models beside the screen wait (`screenNearM`); a turn brings them in without moving the bounds much, so the walk is
     // repeated on a clock while any wait.
     const screenRule = this.loadVisibleOnly && !reveal && this.screenNearM !== null && !this._aerialNow();
-    if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < LANDMARK_SCREEN_WALK_MS) {
-      // The camera may stop before the clock runs out: one walk afterwards, for where it ended.
-      this._screenWalkTimer ||= setTimeout(() => { this._screenWalkTimer = 0; this._requestModels(); }, LANDMARK_SCREEN_WALK_MS);
-      return;
-    }
+    if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < LANDMARK_SCREEN_WALK_MS) return;
     const reachFrom = this.loadVisibleOnly && Number.isFinite(this.reachM) ? this.camera.center() : null;
     let candidates = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
       !this._failed.has(spec.id) && (!this.loadVisibleOnly || (this._nearby(spec, undefined, view)
@@ -931,6 +942,7 @@ export class SignatureLandmarks {
       });
     }
     this._screenWalk = beside && !candidates.length ? { at: performance.now(), rev: this._requestRev } : null;
+    if (beside) this._walkAgainOnceDrawn();
     // Desktop-perf 2026-11-27 (landmarkResidency.ts, `?landmarkCooldown=0` off): one given back lately waits, unless on
     // screen. While any waits the gate stays open, so it is asked for the walk after its wait ends.
     let cooling = 0;
