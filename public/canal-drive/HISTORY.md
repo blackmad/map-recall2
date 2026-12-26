@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Dark rings on ribbed walls (2026-12-25)
+
+- **"what's that word when you get moire banding" (d8fff53b, Haparandaweg 57):** the rings were the soft corner shade (`contactAo.ts`), not the ribs and not the sun's
+  shadow. The pass reads the depth of every second or third pixel. The hall's ribs are 2.6 cm wide, 20 cm apart and 5 cm proud, so from the street a pixel's
+  neighbours fell now on a rib and now beside it. The surface seemed to tilt by up to 30 degrees and was shaded as a corner, in rings that moved with the rider.
+- **Fix:** where the surface 30 cm to every side lies within 8 cm of one plane, the pass takes that plane's normal (`RELIEF_M`, `RELIEF_REACH_M`). Real corners, ledges
+  and the foot of a wall keep their shade. The side of a shallow recess keeps its own too: its plane goes on for
+  four pixels, a rib's edge does not. Nearer than about 1.7 m nothing changes: there it put a bright streak on a window sill. It holds for every wall with fine relief, with no list: a search through all 2,264 model files found
+  about 76 with rows of bars up to 5.5 cm wide on a wall.
+- **Tried first and dropped:** fading the ribs out below two pixels. It hid the rings, and the ribs with them; on a sharp screen the half-faded ribs turned to dots.
+- **Test:** `contact-ao-ribs.spec.ts` draws an all-white ribbed hall at three distances and two sharpnesses. Its darkest patch was 87 to 95 % bright, now 98.7 % or more. It
+  runs with the boot smoke test. `?wallRelief=0` turns the rule off.
+- **Cost on David's M4 Pro**, 2880 x 1800, `scripts/perf/contact-shade-ab.mjs`, two runs at three places, 240 frames each way: the shade's median 4.3 to 5.8 ms before,
+  between 0.015 less and 0.066 ms more after. Whole frames: no direction (-1.2 to +0.2 ms). The Mac was busy (load 8 to 84), but both kinds alternate frame by frame.
+
 ## Machines no longer wipe each other's remembered checks (2026-12-26)
 
 - **Fault:** the shared folder holds one file per check with its last eight passes, and `syncResults` replaced that file whole by whichever copy was newer. A machine that had not seen a pass wiped it.

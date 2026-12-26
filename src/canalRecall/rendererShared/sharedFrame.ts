@@ -277,6 +277,8 @@ export class SharedFrame {
   /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
   lively: LivelyLight | null = null;
   private contactAo: ContactAo | null = null;
+  /** `?wallRelief=0`: the contact shade takes fine ribs for corners again (contactAo.ts RELIEF_M). */
+  private readonly wallRelief = !/[?&]wallRelief=0/.test(typeof location === 'undefined' ? '' : location.search);
   /** `?edges=0` off (look/brickFoot.ts): the shade line where walls meet the street and the light on proud corners. */
   private softEdges = softEdgesOn();
   private readonly skyGradient: SkyGradientHandle | null = null;
@@ -957,7 +959,7 @@ export class SharedFrame {
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
       if (this.lively && this.contactAo && ctx.zoom >= CONTACT_AO_MIN_ZOOM) {
-        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
+        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, relief: this.wallRelief, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
         renderer.resetState();
       }
     } else {

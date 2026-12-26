@@ -2,120 +2,128 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
-     "date": "2026-12-26",
-     "title": "The sheds round the Minervahaven get their own walls",
-     "text": "The older halls of the Danzigerbocht, Rigakade and Archangelkade were plain boxes with the same windows. Each is now built from street photos: painted gables, ribbed sheet, orange and yellow gates, dark window boxes. With the offices of this morning, every building round the Minervahaven has its own model.",
-     "where": [
-      4.877793,
-      52.396703
-     ],
-     "images": [
-      {
-       "src": "whats-new/2026-12-26-minervahaven-gables-before.jpg",
-       "alt": "Danzigerbocht 15: a plain cream box",
-       "caption": "Danzigerbocht 15 and 17 — Before"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-gables-after.jpg",
-       "alt": "Danzigerbocht 15: two pale gables with a long dark window in each and a yellow gate",
-       "caption": "Danzigerbocht 15 and 17 — After"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-archangelkade-before.jpg",
-       "alt": "Archangelkade 43: a row of blank white boxes",
-       "caption": "Archangelkade 43 to 49 — Before"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-archangelkade-after.jpg",
-       "alt": "Archangelkade 43: ribbed halls with dark window boxes upstairs and an orange gate",
-       "caption": "Archangelkade 43 to 49 — After"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-rigakade-before.jpg",
-       "alt": "Rigakade 29: a long beige wall with grey hatches",
-       "caption": "Rigakade 29 to 37 — Before"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-rigakade-after.jpg",
-       "alt": "Rigakade 29: a dark row of workshops under an orange band",
-       "caption": "Rigakade 29 to 37 — After"
-      }
-     ]
+      "date": "2026-12-26",
+      "title": "The sheds round the Minervahaven get their own walls",
+      "text": "The older halls of the Danzigerbocht, Rigakade and Archangelkade were plain boxes with the same windows. Each is now built from street photos: painted gables, ribbed sheet, orange and yellow gates, dark window boxes. With the offices of this morning, every building round the Minervahaven has its own model.",
+      "where": [
+        4.877793,
+        52.396703
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-gables-before.jpg",
+          "alt": "Danzigerbocht 15: a plain cream box",
+          "caption": "Danzigerbocht 15 and 17 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-gables-after.jpg",
+          "alt": "Danzigerbocht 15: two pale gables with a long dark window in each and a yellow gate",
+          "caption": "Danzigerbocht 15 and 17 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-archangelkade-before.jpg",
+          "alt": "Archangelkade 43: a row of blank white boxes",
+          "caption": "Archangelkade 43 to 49 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-archangelkade-after.jpg",
+          "alt": "Archangelkade 43: ribbed halls with dark window boxes upstairs and an orange gate",
+          "caption": "Archangelkade 43 to 49 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-rigakade-before.jpg",
+          "alt": "Rigakade 29: a long beige wall with grey hatches",
+          "caption": "Rigakade 29 to 37 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-rigakade-after.jpg",
+          "alt": "Rigakade 29: a dark row of workshops under an orange band",
+          "caption": "Rigakade 29 to 37 — After"
+        }
+      ]
     },
     {
-     "date": "2026-12-26",
-     "title": "A drive right through Danzigerbocht 55",
-     "text": "This brick hall with a dark top has a street running through it. The opening is as wide and high as the real one now, and you can ride through.",
-     "where": [
-      4.875424,
-      52.396109
-     ],
-     "images": [
-      {
-       "src": "whats-new/2026-12-26-minervahaven-drive-before.jpg",
-       "alt": "A tall grey block with a narrow slot at the bottom",
-       "caption": "Danzigerbocht 55 — Before"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-drive-after.jpg",
-       "alt": "A brick hall with a dark gable and a square drive through the middle",
-       "caption": "Danzigerbocht 55 — After"
-      }
-     ]
+      "date": "2026-12-26",
+      "title": "A drive right through Danzigerbocht 55",
+      "text": "This brick hall with a dark top has a street running through it. The opening is as wide and high as the real one now, and you can ride through.",
+      "where": [
+        4.875424,
+        52.396109
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-drive-before.jpg",
+          "alt": "A tall grey block with a narrow slot at the bottom",
+          "caption": "Danzigerbocht 55 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-drive-after.jpg",
+          "alt": "A brick hall with a dark gable and a square drive through the middle",
+          "caption": "Danzigerbocht 55 — After"
+        }
+      ]
     },
     {
-     "date": "2026-12-26",
-     "title": "Koivistokade: a car park behind concrete fins",
-     "text": "Koivistokade 36 was drawn as flats. It is a car park, with open decks behind upright fins and a brown lift tower. Koivistokade 3 and Danzigerkade 11 next to it are the pale concrete offices with narrow slits and orange wood they are in the street.",
-     "where": [
-      4.876263,
-      52.398004
-     ],
-     "images": [
-      {
-       "src": "whats-new/2026-12-26-minervahaven-carpark-before.jpg",
-       "alt": "Koivistokade 36: dark brick flats beside a white tower",
-       "caption": "Koivistokade 36 — Before"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-carpark-after.jpg",
-       "alt": "Koivistokade 36: open parking decks behind upright concrete fins",
-       "caption": "Koivistokade 36 — After"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-koivistokade-3-before.jpg",
-       "alt": "Koivistokade 3 and Danzigerkade 11: two dark brick blocks",
-       "caption": "Koivistokade 3 and Danzigerkade 11 — Before"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-koivistokade-3-after.jpg",
-       "alt": "Koivistokade 3 and Danzigerkade 11: pale concrete with tall slits, and orange wood in front of the top floors",
-       "caption": "Koivistokade 3 and Danzigerkade 11 — After"
-      }
-     ]
+      "date": "2026-12-26",
+      "title": "Koivistokade: a car park behind concrete fins",
+      "text": "Koivistokade 36 was drawn as flats. It is a car park, with open decks behind upright fins and a brown lift tower. Koivistokade 3 and Danzigerkade 11 next to it are the pale concrete offices with narrow slits and orange wood they are in the street.",
+      "where": [
+        4.876263,
+        52.398004
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-carpark-before.jpg",
+          "alt": "Koivistokade 36: dark brick flats beside a white tower",
+          "caption": "Koivistokade 36 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-carpark-after.jpg",
+          "alt": "Koivistokade 36: open parking decks behind upright concrete fins",
+          "caption": "Koivistokade 36 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-koivistokade-3-before.jpg",
+          "alt": "Koivistokade 3 and Danzigerkade 11: two dark brick blocks",
+          "caption": "Koivistokade 3 and Danzigerkade 11 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-koivistokade-3-after.jpg",
+          "alt": "Koivistokade 3 and Danzigerkade 11: pale concrete with tall slits, and orange wood in front of the top floors",
+          "caption": "Koivistokade 3 and Danzigerkade 11 — After"
+        }
+      ]
     },
     {
-     "date": "2026-12-26",
-     "title": "A deli and a butcher at the Minervahaven",
-     "text": "The Italian deli at Danzigerkade 25 has its flag along the roof edge and tables behind the glass. The sausage makers at Archangelkade 9 have their glass corner under a white band. You can look into both, and into the cafés at Danzigerkade 4 and 8.",
-     "where": [
-      4.876437,
-      52.400574
-     ],
-     "images": [
-      {
-       "src": "whats-new/2026-12-26-minervahaven-deli-before.jpg",
-       "alt": "Danzigerkade 25: a dark brown box with one shop window",
-       "caption": "Danzigerkade 25 — Before"
-      },
-      {
-       "src": "whats-new/2026-12-26-minervahaven-deli-after.jpg",
-       "alt": "Danzigerkade 25: a grey front with a green, white and red edge along the roof",
-       "caption": "Danzigerkade 25 — After"
-      },
-      {"src": "whats-new/2026-12-26-minervahaven-butcher-before.jpg", "alt": "Archangelkade 9: a blank blue hall corner", "caption": "Archangelkade 9 — Before"},
-      {"src": "whats-new/2026-12-26-minervahaven-butcher-after.jpg", "alt": "Archangelkade 9: a dark tower over a glass corner shop with a white band", "caption": "Archangelkade 9 — After"}
-     ]
+      "date": "2026-12-26",
+      "title": "A deli and a butcher at the Minervahaven",
+      "text": "The Italian deli at Danzigerkade 25 has its flag along the roof edge and tables behind the glass. The sausage makers at Archangelkade 9 have their glass corner under a white band. You can look into both, and into the cafés at Danzigerkade 4 and 8.",
+      "where": [
+        4.876437,
+        52.400574
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-minervahaven-deli-before.jpg",
+          "alt": "Danzigerkade 25: a dark brown box with one shop window",
+          "caption": "Danzigerkade 25 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-deli-after.jpg",
+          "alt": "Danzigerkade 25: a grey front with a green, white and red edge along the roof",
+          "caption": "Danzigerkade 25 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-butcher-before.jpg",
+          "alt": "Archangelkade 9: a blank blue hall corner",
+          "caption": "Archangelkade 9 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-minervahaven-butcher-after.jpg",
+          "alt": "Archangelkade 9: a dark tower over a glass corner shop with a white band",
+          "caption": "Archangelkade 9 — After"
+        }
+      ]
     },
     {
       "date": "2026-12-26",
@@ -1214,6 +1222,35 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "No more dark rings on ribbed walls",
+      "text": "The ribbed teal hall on the Haparandaweg showed dark rings that moved as you rode past. They came from the soft shade the game puts in corners, which mistook some of the thin ribs for corners. It now sees such a wall as one flat surface, so the ribs stay and the rings are gone, on this hall and on every other wall with fine ribs or slats.",
+      "where": [
+        4.876535,
+        52.394578
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-ribbed-walls-before.jpg",
+          "alt": "A teal ribbed hall with dark curved bands across its walls",
+          "caption": "Haparandaweg 57 — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.02,
+              0.7,
+              0.23
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-ribbed-walls-after.jpg",
+          "alt": "The same hall with even teal walls and thin upright ribs",
+          "caption": "Haparandaweg 57 — After"
         }
       ]
     },
