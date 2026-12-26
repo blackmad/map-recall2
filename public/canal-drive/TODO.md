@@ -97,8 +97,6 @@ Rules for every packet:
 - Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
 
 ### Light and surfaces (Claude, lane lively-light-20261222)
-- What's New note for the Bright light, brick and clinker: held back. The ground verdict guard refuses it and David is asked whether it is a ground
-  note; its pictures are in the screenshots repository (`whats-new/2026-12-22-{bright-light,wall-brick,clinkers}-*`).
 - The contact shade's pass takes 4.7 to 5.8 ms on David's M4 Pro at 2880 x 1800, edges or not, though its shaders got much cheaper: what is left is probably
   the copy of the multisampled depth buffer (not measured apart). A depth texture drawn by the scene itself would end it.
 - Scanned brick, eye within about 30 cm of a wall: single pixels take another spot of the scan where a wall's metres per uv sit halfway between two 0.1 m
