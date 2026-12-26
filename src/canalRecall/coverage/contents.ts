@@ -6,7 +6,8 @@
 
 /** A link from coverage.html to another page of the app, relative to public/canal-drive/ (or an absolute repo URL). */
 export type Link = { label: string; href: string };
-export type Thumb = { src: string; label: string };
+/** `cell`: the picture is one of a sheet, at [column, row] of [columns, rows]. */
+export type Thumb = { src: string; label: string; cell?: [column: number, row: number, columns: number, rows: number] };
 export type Swatch = { name: string; colors: [role: string, color: string][] };
 
 export type TypeItem = {
@@ -28,7 +29,7 @@ export type FaceItem = {
   links: Link[]; thumbs: Thumb[];
 };
 export type DesignItem = { family: string; label: string; variant: string; storeys: number | null; roof: string; instances: number; links: Link[]; preview?: string };
-export type ModelItem = { name: string; tier: string; links: Link[]; thumb?: Thumb };
+export type ModelItem = { name: string; /** What it looks like, when the model was named with a description. */ about?: string; tier: string; links: Link[]; thumb?: Thumb };
 export type KitItem = { hand: boolean; links: Link[] };
 export type SurveyItem = { links: Link[] };
 /** A thumbnail for the own-look examples, with the photo's licence when it is a photo. */

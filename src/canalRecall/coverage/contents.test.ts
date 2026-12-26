@@ -77,6 +77,16 @@ test('published catalogue: every thumbnail ships under public/ and every link na
   }
 });
 
+test('every placed model in a neighbourhood has a picture, on a sheet that ships', { skip: !published }, () => {
+  const { feats, items } = load();
+  const without = [...new Set(feats.flatMap(f => f.properties.content.models.map(([id]) => id)))].filter(id => !items.models[id].thumb);
+  assert.deepEqual(without, [], 'models listed as "no photo"');
+  for (const { thumb } of Object.values(items.models)) if (thumb?.cell) {
+    const [column, row, columns, rows] = thumb.cell;
+    assert.ok(column < columns && row < rows, thumb.src);
+  }
+});
+
 test('published regressions: Da Costabuurt-Noord has faces and types, a Nieuw-West buurt has designs, Terrasdorp has building-type designs only, Paramariboplein e.o. has the Surinameplein models, Petroleumhaven has nothing', { skip: !published }, () => {
   const { feats, items } = load();
   const by = (code: string) => feats.find(f => f.properties.code === code)!.properties;
