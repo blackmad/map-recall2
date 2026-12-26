@@ -18,6 +18,15 @@ for (const [la, ln, forced] of spots) {
   const input = await store.cellInput(key, 0), cell = cells.get(key) ?? buildCell(input); cells.set(key, cell);
   const r = { x0: x - HALF, y0: y - HALF, res: RES, w: 2 * HALF / RES, h: 2 * HALF / RES };
   const s = surveyRaster(input, r), d = drawnRaster(cell, r);
+  if (process.env.NEIGHBOURS) {
+    const keys = new Set<string>(); for (const [dx, dy] of [[-HALF, -HALF], [HALF, -HALF], [-HALF, HALF], [HALF, HALF]]) keys.add(`${Math.floor((x + dx) / 1000)}_${Math.floor((y + dy) / 1000)}`);
+    keys.delete(key);
+    for (const nk of keys) {
+      const nc = cells.get(nk) ?? buildCell(await store.cellInput(nk, 0)); cells.set(nk, nc);
+      const nd = drawnRaster(nc, r);
+      for (let k = 0; k < d.z.length; k++) if (nd.z[k] === nd.z[k] && !(d.z[k] >= nd.z[k] - 0.02)) { d.z[k] = nd.z[k]; d.layer[k] = nd.layer[k]; }
+    }
+  }
   let lo = Infinity, hi = -Infinity; for (const v of d.z) if (v === v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
   const hp = new Uint8Array(r.w * r.h * 3);
   for (let k = 0; k < r.w * r.h; k++) { const v = d.z[k]; const g = v === v ? Math.round(30 + 225 * (v - lo) / (hi - lo || 1)) : 0; hp[3 * k] = g; hp[3 * k + 1] = g; hp[3 * k + 2] = v === v ? g : 120; }
