@@ -58,6 +58,8 @@ export function buildSpaarndammer846Row(_w: number, _d: number, b: BuildingTools
     mid1914, mid1914, mid1914,
     white1914(8.25, [{t: 1.5, w: 1.1}, {t: 4.0, w: 1.7}, {t: 6.75, w: 1.1}], peak(4.0), [4.0], {piers: true, shops: [shop(0.9, 2.2, 'dark', 0.6, 2.8, 0.3), shop(3.0, 5.0, 'dark', 0.6, 2.8, 0.3), shop(5.7, 7.7, 'dark', 0.4, 2.8, 0.3)]}),
   ]);
+  // round the corner: the same front with one gable, a restaurant under it
+  loose(b, STREET, [[[1.47, 42.28], [15.3, 45.95]]], [{...white1914(14.31, [{t: 2.7, w: 1.6, door: 0, wide: 2.5}, {t: 6.0, w: 1.05}, {t: 8.6, w: 1.1}, {t: 11.8, w: 1.6, door: 0, wide: 2.5}], [[3.2, 13.25], [6.0, 17.0], [8.8, 13.25]], [6.0], {windows: [win(2.2, 1.3, 0.7, 2.7), win(8.5, 1.1, 0.9, 2.7)], shops: [shop(9.9, 13.6, 'dark', 0.5, 2.75, 0.3)], doors: doors(5.0, 2, 'dark', 0.95)}), deep: 7.4, lucarnes: [{t: 11.8, w: 1.1}]}]);
 }
 
 /* No. 612 (1911), the police station: tall round-headed windows, a frieze of small arches, a stair gable. */
@@ -67,6 +69,11 @@ export function buildSpaarndammer612(_w: number, _d: number, b: BuildingTools) {
     {k: Y, S: storeys([6.0], [9.0]), e: 11.5, slope: roof(11.5, 1.9, 0.9), foot: 5.2, heads: ['round'], bays: [{t: 1.1, w: 1.6, grid: true}, {t: 3.75, w: 1.6, grid: true}, {t: 7.2, w: 1.6, grid: true}], lucarnes: [{t: 1.3, w: 1.6, flat: true, h: 1.9}, {t: 3.9, w: 1.6, flat: true, h: 1.9}],
       tops: [{m: 7.2, half: [[1.75, 13.0], [0.85, 13.2], [0.85, 14.6], [0.4, 14.9], [0.4, 15.4]], w: 0.95, y: [11.0, 12.9], round: true, coping: STONE, hoist: false}], gutter: 'arcade', more: all(course([5.25], STONE, 0.3, 0.16), course([10.95], STONE, 0.2, 0.12, [0, 5.4]), piers([5.4, 8.95], 0.3, 11.4, 0.3, 0.14)),
       g: {windows: [win(3.75, 1.6, 1.5, 4.2), win(7.2, 1.6, 0.8, 4.2)], doors: [...doors(0.4, 1, 'dark', 1.6)]}, doorTop: 4.3},
+  ]);
+  // its last two windows, up to the next house
+  loose(b, STREET, [[[-6.54, 4.94], [-3.88, 10.32]]], [
+    {k: Y, S: storeys([6.0], [9.0]), e: 11.5, slope: roof(11.5, 1.9, 0.9), foot: 5.2, heads: ['round'], bays: [{t: 1.75, w: 1.6, grid: true}, {t: 4.35, w: 1.6, grid: true}], lucarnes: [{t: 1.75, w: 1.6, flat: true, h: 1.9}, {t: 4.35, w: 1.6, flat: true, h: 1.9}], gutter: 'arcade', more: all(course([5.25], STONE, 0.3, 0.16), course([10.95], STONE, 0.2, 0.12), piers([0.2, 5.8], 0.3, 11.4, 0.3, 0.14)),
+      g: {windows: [win(1.75, 1.6, 0.9, 4.2), win(4.35, 1.6, 0.9, 4.2)]}},
   ]);
 }
 
@@ -115,6 +122,8 @@ export function buildSpaarndammer30Row(_w: number, _d: number, b: BuildingTools)
     home1909([...BIG(1.65), {t: 4.35, w: 1.3}, ...BIG(6.95)], {windows: two(1.65, 6.95), doors: doors(3.45, 2, 'dark', 0.9)}, steps(4.35)),
     home1909([{t: 1.75, w: 1.35}], {windows: [win(1.75, 1.3, 0.75, 2.85)]}, {...steps(1.75)}),
   ]);
+  // no. 18, in the bend of the block
+  loose(b, STREET, [[[18.73, 36.19], [24.14, 41.95]]], [home1909([...BIG(1.4), {t: 4.1, w: 1.3}, ...BIG(6.7)], {windows: two(1.4, 6.7), doors: doors(3.22, 2, 'dark', 0.84)}, {lucarnes: [{t: 4.1, w: 1.8, flat: true}]})]);
 }
 
 /* Nos. 12 and 14 (1912): French windows behind low railings. */

@@ -6,6 +6,7 @@ import {houseShells, isParty} from './canal-ensemble-kit';
 import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './singel-184-208-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Singel 184-208 (monument ensembles, lane mon-driekoningen-20261209): the west bank of the Singel between the Oude
@@ -81,7 +82,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const WHITE = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows});
+const WHITE = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 /** 194-198: white sashes with a dark mullion under a dark transom */
 const TBAR = (h: number): OpenOpts => ({depth: 0.17, edge: 0.09, bar: 0.07, frame: C.frame, barCol: C.dark, cols: 2, bars: [h * 0.66]});
 const DARKW = (cols = 2, rows = 3): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.dark, cols, rows});

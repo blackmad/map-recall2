@@ -3,9 +3,9 @@
  "tiles": {
   "8414/5384": {
    "emptyColumns": 51,
-   "stepWalls": 58,
+   "stepWalls": 63,
    "bareRoofs": 9,
-   "steppedFronts": 10,
+   "steppedFronts": 6,
    "lostRoofs": 0
   },
   "8413/5384": {

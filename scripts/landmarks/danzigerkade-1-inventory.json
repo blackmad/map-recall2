@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-1",
+ "pand": "0363100012140253",
+ "brief": "scripts/landmarks/danzigerkade-1-brief.md",
+ "signature": [
+  "dk1-posts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 38.3,
+   "centre": [
+    4.8781205,
+    52.3959835
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00080",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 38.3,
+   "centre": [
+    4.8785165,
+    52.3960535
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00724",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk1-posts",
+     "kind": "other",
+     "where": "dark posts between beige panels",
+     "approxSizeM": [
+      38,
+      6.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_11_11_01_00082",
+     "how": "boxes"
+    }
+   ]
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 28.1,
+   "centre": [
+    4.878397,
+    52.395853
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00140",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
