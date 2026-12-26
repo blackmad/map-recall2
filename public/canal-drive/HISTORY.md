@@ -46,7 +46,8 @@
   the ten largest spots per square. Six more ways on that list (`LEFT_OUT`) have another cause and stay out. Not counted yet.
 - The road past a bridge's end is up right from the surveyed deck's edge (`endCarry`): the height was decided per station, half a metre apart, so where the edge fell between two
   the road's corners on it dropped to the street and land stood up through the road (52.390579, 4.916088). A strip up to 1.25 m wide before the deck goes with the road too: it was
-  taken for a path below (52.409314, 4.915388). Of 510 declared ends 40 had it over 153 m of edge; 31 are left over 57 m, some of them paths and verges. Not counted yet.
+  taken for a path below (52.409314, 4.915388). Of 510 declared ends 40 had it over 153 m of edge; 31 are left over 57 m, some of them paths and verges.
+  The lift reached a metre in under the deck, over the edge of a street there too: it stops where that street begins (the Oeverlandenweg, 52.338720, 4.821674). Not counted yet.
 - A raised road with no bridge under it is drawn on the ground where the measured ground climbs evenly along its way (`climbingRaised`): ramps up a bank showed bare
   land (52.390617, 4.915599). So is what the way runs on to at the ramp's top without a step, and what touches that at the same height, over a cell's edge as
   well: a car park (52.390773, 4.915094; 52.391206, 4.913832) and a square (52.348892, 4.8316). 45 polygons, 5,580 m2, in seven cells. First count: mismatch

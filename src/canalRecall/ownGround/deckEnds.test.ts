@@ -195,3 +195,11 @@ test('the road is carried onto the surveyed deck, wherever its edge lies between
   const from = (wide: number) => endCarry(p, x => x > 30 + wide, x => x <= 30, () => true)!.hi[5] - HOLE_CARRY_PAD_M;
   assert.ok(from(1) < 30, `${from(1)}`); assert.ok(from(3) > 32, `${from(3)}`);
 });
+
+test('the lift at a deck\'s end stops where a street below begins', () => {
+  const n = 81, s = Float64Array.from({ length: n }, (_, i) => i / 2), p = { x: s, y: new Float64Array(n), s, halfWidth: new Float64Array(n).fill(5), under: [[8, 40]] as [number, number][], landing: [0, 6] as [number, number] };
+  // Surveyed deck up to 30 m; the street under it reaches 29.5 m, or lies far off.
+  const up = (street: number) => endCarry(p, x => x > 30, x => x <= 30, x => x <= street)!.hi[5] - HOLE_CARRY_PAD_M;
+  assert.ok(up(29.5) > 29.5 && up(29.5) <= 30, `${up(29.5)}`);
+  assert.equal(up(20), 29, 'a metre onto the deck as before');
+});

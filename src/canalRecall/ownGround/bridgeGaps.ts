@@ -427,7 +427,13 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
       any = true; if (dir > 0) lo[c] = at - HOLE_CARRY_PAD_M; else hi[c] = at + HOLE_CARRY_PAD_M; break;
     }
     if (stop && onDeck(x, y)) { gap = 0; continue; }
-    if (onDeck(x, y)) { if (Math.abs(p.s[i] - p.s[e]) > END_CARRY_MIN_M) { any = true; if (dir > 0) lo[c] = p.s[i]; else hi[c] = p.s[i]; } break; }
+    if (onDeck(x, y)) { if (Math.abs(p.s[i] - p.s[e]) > END_CARRY_MIN_M) {
+        any = true;
+        // The pad stops where a street below begins: the bridge's end stood 45 cm over the edge of the Oeverlandenweg (52.338720, 4.821674).
+        let at = p.s[i] + dir * HOLE_CARRY_PAD_M;
+        if (p.landing?.[e ? 1 : 0] && below) for (let j = i + dir; j >= 0 && j < n && Math.abs(p.s[j] - p.s[i]) <= HOLE_CARRY_PAD_M + 0.5; j += dir) if (below(p.x[j] - dy / l * cols[c], p.y[j] + dx / l * cols[c], j)) { const q = p.s[j - dir]; at = dir > 0 ? Math.min(at, q) : Math.max(at, q); break; }
+        if (dir > 0) lo[c] = at - HOLE_CARRY_PAD_M; else hi[c] = at + HOLE_CARRY_PAD_M;
+      } break; }
     // On the stretch to a declared line nothing ends the walk: the road's edge lanes cross a verge there, and gave up before the deck (52.351578, 4.767777).
     if (road(x, y, i) || Math.abs(p.s[i] - p.s[e]) < (p.landing?.[e ? 1 : 0] ?? 0)) gap = 0;
     else if (++gap > END_CARRY_GAP) { if (p.landing?.[e ? 1 : 0]) (dir > 0 ? endLo : endHi)[c] = p.s[i - dir * gap]; break; }
