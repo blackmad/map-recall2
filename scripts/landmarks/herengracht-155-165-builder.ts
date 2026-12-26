@@ -331,16 +331,14 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
   // ---- 12: the white pui with its mezzanine and awning, the bell top --------------------------------------------------------
   const g12: BellCrestSpec = {axis: 2.07, half: 1.45, neckHalf: 0.8, footY: 13.15, shoulderY: 14.9, neckTopY: 14.9, headRise: 1.1};
   const f12 = front('w04-204', L12, [[5.25, C.white], [99, C.olBrick]], [
-    bay(0.325, 1.475, 2.8),
-    {s: 2.15, w: 0.62, y: [0.5, 2.7], o: DOOR()},
-    {s: 3.1, w: 0.58, y: [0.5, 2.7], o: DOOR()},
+    bay(0.33, 4.0, 2.8),
     {s: 1.0, w: 1.15, y: [3.7, 4.75], o: SASH(3, 2)},
     {s: 2.4, w: 0.95, y: [3.7, 4.75], o: SASH(3, 2)},
     {s: 3.55, w: 0.85, y: [3.7, 4.75], o: SASH(3, 2)},
     ...cells([0.98, 2.7], 0.98, [pair(6.2, 8.0), pair(9.1, 10.9)], SASH(2, 3)),
     {s: 2.07, w: 0.85, y: [12.25, 13.08], o: SASH(2, 2)},
   ], (t, F) => {
-    puiFront(t, F, [[0.12, 0.24], [1.66, 0.3], [2.635, 0.3], [4.0, 0.24]], 4.9, C.white, 0.35, 3.45);
+    puiFront(t, F, [[0.12, 0.24], [4.0, 0.24]], 4.9, C.white, 0.35, 3.45);
     fabricAwning(t, F, 0.15, L12.L - 0.3, 3.55, 1.1, 0.25, C.pale, C.dark);
     bell(t, F, g12, C.olBrick);
     for (const s of [0.4, L12.L - 0.4]) footScroll(t, F, s, 12.8, 0.7, 0.95, C.white);
@@ -364,12 +362,12 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
   const f8 = front('w04-204', L8, [[5.05, C.white], [99, C.ol8]], [
     {s: 0.78, w: 0.62, y: [0.6, 3.1], o: DOOR()},
     {s: 0.78, w: 0.62, y: [3.15, 3.45], o: SASH(1, 1)},
-    bay(1.935, 3.385, 3.6),
+    bay(1.46, 3.93, 3.6),
     {s: 1.21, w: 1.3, y: [3.7, 4.6], o: SASH(3, 1)},
     {s: 2.7, w: 1.35, y: [3.7, 4.6], o: SASH(3, 1)},
     ...cells([1.09, 2.84], 1.2, [pair(5.75, 7.6), pair(8.4, 10.05)], SASH(2, 3)),
   ], (t, F) => {
-    puiFront(t, F, [[0.14, 0.26], [1.6, 0.4], [3.85, 0.26]], 4.7, C.white, 0.35);
+    puiFront(t, F, [[0.14, 0.26], [3.95, 0.14]], 4.7, C.white, 0.35);
     neckGable(t, proud(F.f), {x0: 0.05, x1: L8.L - 0.05, axis: 1.97, neckHalf: 1.45, shoulderY: 10.4, clawTopY: 11.8, corniceY: 13.0,
       corniceH: 0.22, corniceHalf: 1.55, apexY: 14.1, crown: 'segment', thick: 0.35, footScroll: false}, {wall: C.ol8, trim: C.white, neck: C.ol8});
     faceWindow(t, F, 1.96, 10.75, 0.95, 12.35 - 10.75, 0.05);
@@ -377,8 +375,7 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
 
   // ---- 6: the brown wooden shop, the cornice ---------------------------------------------------------------------------------
   const f6 = front('w04-204', L6, [[3.6, C.h157], [99, C.ol8]], [
-    bay(0.505, 2.455, 3.0),
-    {s: 3.08, w: 0.78, y: [0.3, 3.0], o: DOOR()},
+    bay(0.36, 4.0, 3.0),
     ...cells([1.18, 3.06], 1.15, [pair(3.95, 5.6)], SASH(2, 3)),
     {s: 1.0, w: 0.8, y: [6.0, 7.6], o: SASH(1, 2)},
     {s: 2.16, w: 1.2, y: [6.0, 7.6], o: SASH(2, 2)},

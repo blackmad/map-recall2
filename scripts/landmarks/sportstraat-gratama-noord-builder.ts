@@ -66,7 +66,7 @@ function marathonweg(b: BuildingTools, f: LitFront) {
   for (const t of [6.15, 8.45, 10.75, ...GAPS.flatMap(g => [g - 3.35, g - 1.12, g + 1.12, g + 3.35]), 71.6, 73.9, 76.1]) tops.push(h(t, 1.4, UP));
   for (const c of TOWERS) doors.push(h(c, 1.1, [0.08, 2.5]));
   // one unit: its door, the ladder light, the window; `s` says which way the unit runs from the pillar
-  const unit = (p: number, s: 1 | -1) => { shopDoors.push(h(p + s * 1.02, 0.85, [0.08, 2.62])); ladders.push(h(p + s * 1.77, 0.42, [0.72, 2.62])); shops.push(h(p + s * 3.35, 2.5, [0.62, 2.62])); };
+  const unit = (p: number, s: 1 | -1) => { shopDoors.push(h(p + s * 1.02, 0.85, [0.08, 2.62])); ladders.push(h(p + s * 1.77, 0.42, [0.72, 2.62])); shops.push(h(p + s * 3.625, 3.15, [0.62, 2.62])); };
   for (const g of GAPS) { unit(g, -1); unit(g, 1); }
   unit(7.75, 1); unit(74.75, -1);
   const corner = [h(5.45, 2.1, [0.62, 2.55]), h(76.6, 1.5, [0.62, 2.55])]; // the corner shops' windows on this front, glazed

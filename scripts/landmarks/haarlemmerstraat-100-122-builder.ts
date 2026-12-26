@@ -55,7 +55,7 @@ export function buildHaarlemmerstraat100122(_w: number, _d: number, b: BuildingT
   // ---- 116-120: the red block
   const H116 = q.house(rings[6], 5.08, 19.61), m = 7.4, wing = [1.75, 12.95], mid = [4.65, 6.15, 8.65, 10.15];
   const w116 = [...cells(wing, 1.02, [pair(5.56, 7.25), pair(8.77, 10.52), pair(12.1, 13.19)], SASHD(2, 1)), ...cells(mid, 1.02, [pair(5.56, 7.25), pair(9.43, 10.95), pair(13.35, 14.33)], SASH(2, 1))];
-  const f116 = front('w222', H116.L, [[4.91, C.granite], [99, C.red]], [...w116, shop(3.4, 6.25, 1.04, 3.43), shop(8.75, 11.5, 1.04, 3.43)], (t, F) => {
+  const f116 = front('w222', H116.L, [[4.91, C.granite], [99, C.red]], [...w116, shop(3.4, 6.25, 1.04, 3.43), shop(6.65, 8.15, 0.12, 2.7), shop(8.75, 11.5, 1.04, 3.43)], (t, F) => {
     // the raised middle and the corner piers
     slab(t, F.f, m, 15.86, 9.7, 2.29, 0.45, C.red, -0.32); for (const s of [0.25, F.len - 0.25]) slab(t, F.f, s, 5.01, 0.5, 11.28, 0.1, C.red, 0);
     longBand(t, F, 0, F.len, 4.74, 5.01, 0.16, C.granite);
@@ -72,7 +72,7 @@ export function buildHaarlemmerstraat100122(_w: number, _d: number, b: BuildingT
     for (const s of wing) for (const y of [5.56, 8.77, 12.1]) { slab(t, F.f, s, y - 0.12, 1.2, 0.12, 0.13, C.hard, 0); }
     for (const s of [4.3, 5.75, 6.7, 8.1, 9.05, 10.5]) { faceWindow(t, F, s, 16.05, 0.5, 0.5, 0.14, {frame: C.red, dark: C.dark}); slab(t, F.f, s, 15.93, 0.78, 0.13, 0.14, C.hard, 0.13); }
     // the oak doors and the lights over them, the middle door on its step
-    for (const [s, w] of [[1.35, 0.92], [2.55, 0.92], [m, 1.45], [12.35, 0.92], [13.55, 0.92]]) {
+    for (const [s, w] of [[1.35, 0.92], [2.55, 0.92], [12.35, 0.92], [13.55, 0.92]]) {
       slab(t, F.f, s, 0.02, w + 0.3, 0.28, 0.2, C.hard, 0); slab(t, F.f, s, 0.35, w, 2.13, 0.06, C.oak, 0); slab(t, F.f, s, 0.6, w - 0.3, 0.6, 0.1, C.oak, 0); slab(t, F.f, s, 1.36, w - 0.3, 0.87, 0.1, C.oak, 0);
       if (s !== m) faceWindow(t, F, s, 2.67, w - 0.16, 0.6, 0, {frame: C.oak, dark: C.dark});
     }

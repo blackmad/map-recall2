@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## More shop glass as wide as the photo's (2026-12-26)
+
+With 637 fronts read, a second pass widened about 120 fronts in hand-made models (De Clercqstraat rows, Vijzelgracht,
+Sportstraat, the old centre, the canal ring, west and south). Measured against the published bays
+(`photo-vs-bays.py` now reads public retail-bays.json, so block faces count): photo glass covered 75 %, fronts under 75 %
+117 of 631, 42 of them block faces where the kit put the shop and the stair door on the wrong sides. Not done: shops with
+no retail bay on that front (Bos en Lommerweg 357, Kinkerstraat 1-29 / 31-49 / 173, Panamalaan 10, Stadhouderskade
+105-114 and others), generated or office glazing (Gratama blocks, Nobelweg 27), Overtoom 250-262 and Bee 105-119 stop
+where the openings gate allows. Nieuwe Amstel Churchill-west: one upper window moved 0.2 m so a fresh build passes the
+openings gate, not from a photo. Gotcha: a picture of a widened bay needs the spot world compile to have installed
+(`git status` shows world-v1 changed); without it the new void shows bare brick behind no glass.
+
+## Shop glass as wide as the photo's (2026-12-25)
+
+The sign-reading thread read the shop glass, shop doors and stair doors of the narrow fronts off the 2025 panoramas, in
+metres along each front. On the first 213 fronts the photo glass was covered 64 % by the models' live bays; most fronts
+measured "narrow" really are (a stair door, a porch, brick piers), so the old 70 % width measure overstated the fault.
+Widened where the photo had more glass: Kinkerstraat 120-124 (both bays had been drawn at the stair doors), 48 fronts on
+the Haarlemmerdijk, 36 on the Overtoom and Ferdinand Bolstraat, 11 on the Kinkerstraat and Haarlemmerstraat: 77 % covered,
+fronts under 75 % from 125 to 28 (22 of them block faces, still to do). Ove 444-458 stops 0.6 m short at its keyhole stair
+porch. Gotcha: a bay that starts within a few cm of a modelled door can drop out of the sidecar; leave a gap.
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

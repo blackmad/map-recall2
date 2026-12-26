@@ -169,7 +169,7 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
   // ---- 12: two bays over five storeys under the cornice on consoles ------------------------------------------------------------
   const f12 = front('w01-104', L.k12, [[3.9, C.white], [99, C.dark2]], [
     ...cells([1.6, 3.7], 1.3, [pair(4.5, 6.6), pair(7.2, 9.3), pair(9.8, 11.3), pair(11.9, 13.4)], SASH(2, 3)),
-    retailBay(1.6, 1.8, [0.3, 3.5]), at(3.9, 1.0, [0.1, 3.5], DOOR(2.7)),
+    retailBay(1.33, 2.22, [0.3, 3.5]), retailBay(3.38, 0.66, [0.3, 3.5]), at(4.2, 0.76, [0.1, 3.5], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 14.1, 15.0, 0.45, 0.45, C.white);
     consoles(t, F, 15.0, 4);

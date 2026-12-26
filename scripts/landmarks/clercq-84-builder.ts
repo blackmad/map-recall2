@@ -126,7 +126,7 @@ export function buildClercq84Row(_w: number, _d: number, b: BuildingTools) {
   {
     const k = WARM, {p, holes} = mk([-23.83, 15.3], [-16.26, 12.53]);
     for (const s of S) { for (const t of [0.95, 2.6]) arched(p, holes, k, t, 1.15, s); doors(p, holes, k, 5.6, s, {w: 2.4, wide: 3.6}); }
-    finish(p, holes, {k, terra: true, gables: [{l: 3.75, r: 7.5, shoulder: 16.2, line: stepped(3.75, 7.5, 16.2, 18.1), lights: light(p, k, 5.62, 2.0, 14.35, 16.0, 3), hoist: 17.2}], dormers: [{t: 1.75, w: 0.9}], pipe: 0.08, g: {col: WOOD, paint: [[0.1, 7.9]], shops: [{t0: 0.45, t1: 4.75, y0: 0.4, y1: 2.65, col: WOOD, fascia: 0.95}], doors: [{t0: 5.2, t1: 6.05, leaf: WOOD}, {t0: 6.2, t1: 7.05, leaf: WOOD}]}});
+    finish(p, holes, {k, terra: true, gables: [{l: 3.75, r: 7.5, shoulder: 16.2, line: stepped(3.75, 7.5, 16.2, 18.1), lights: light(p, k, 5.62, 2.0, 14.35, 16.0, 3), hoist: 17.2}], dormers: [{t: 1.75, w: 0.9}], pipe: 0.08, g: {col: WOOD, paint: [[0.1, 7.9]], shops: [{t0: 0.8, t1: 6.35, y0: 0.4, y1: 2.65, col: WOOD, fascia: 0.95}], doors: [{t0: 6.45, t1: 7.3, leaf: WOOD}]}});
     body(b, p.f, k);
   }
   {
@@ -142,7 +142,7 @@ export function buildClercq84Row(_w: number, _d: number, b: BuildingTools) {
       arched(F.p, F.holes, k, 1.3, 2.0, s, {n: 2}); arched(F.p, F.holes, k, 3.7, 0.9, s);
       arched(Z.p, Z.holes, k, 1.9, 2.05, s, {n: 2}); doors(Z.p, Z.holes, k, 6.0, s, {w: 2.3, wide: 3.5}); arched(Z.p, Z.holes, k, 10.45, 2.05, s, {n: 2});
     }
-    finish(F.p, F.holes, {k, terra: true, dormers: [{t: 1.5, w: 0.9}], ends: [ROOF.lean, 0], g: {col: GREY, paint: [[0, F.W]], shops: [{t0: 0.3, t1: 2.75, y0: 0.5, y1: 2.6, col: GREY, fascia: 0.2}], doors: [{t0: 3.35, t1: 4.15}]}});
+    finish(F.p, F.holes, {k, terra: true, dormers: [{t: 1.5, w: 0.9}], ends: [ROOF.lean, 0], g: {col: GREY, paint: [[0, F.W]], shops: [{t0: 0.85, t1: 3.6, y0: 0.5, y1: 2.6, col: GREY, fascia: 0.2}], doors: [{t0: 4.2, t1: 5.02}]}});
     finish(Z.p, Z.holes, {k, terra: true, gables: [{l: 4.1, r: 7.85, shoulder: 16.4, line: stepped(4.1, 7.85, 16.4, 18.3), lights: light(Z.p, k, 5.97, 2.0, 14.5, 16.1, 3), hoist: 17.4}], dormers: [{t: 2.2, w: 0.9}, {t: 10.3, w: 0.9}], ends: [0, ROOF.lean],
       g: {street: 'Agatha Dekenstraat', paint: [[0, Z.W]], piers: true, shops: ([[0.7, 3.0], [4.8, 7.15], [8.8, 11.75]] as Pt[]).map(([t0, t1]) => ({t0, t1, y0: 0.5, y1: 2.6, col: PAINT, fascia: 0.2}))}});
     bayWindow(C.p, {...k, trim: TRIM}, {t: c, w: C.W - 0.1, foot: 3.95, depth: 0.5, storeys: [{sill: 4.75, head: 6.8, top: 7.4}, {sill: 8.0, head: 10.1, top: 10.8}, {sill: 11.4, head: 13.6, top: 14.6}]});

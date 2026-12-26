@@ -74,7 +74,7 @@ export function buildVijzelgracht111(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 7
   const w7 = grid([[1.28, 1.24], [3.2, 1.24], [5.06, 1.24]], [[4.86, 7.86]], () => SASHD(1, 2)), a7 = 3.16;
-  const f7 = front('s300d', L(3), [[4.4, C.shop], [99, C.h7]], [...w7, shopBay(1.45, 4.55, [0.4, 3.5], [3.9, 4.24]), at(0.94, 0.8, [0.1, 3.5], DOORD(2.1)), at(5.02, 0.7, [0.1, 3.5], DOORD(2.1))], (t, F) => {
+  const f7 = front('s300d', L(3), [[4.4, C.shop], [99, C.h7]], [...w7, shopBay(0.7, 4.52, [0.4, 3.5], [3.9, 4.24]), at(5.02, 0.7, [0.1, 3.5], DOORD(2.1))], (t, F) => {
     const s = S(t, F); trim(t, F, w7, C.h7); for (const w of w7) for (const g of [-1, 1]) s(w.s + g * 0.62, 4.86, 0.07, 3.0, 0.08, C.white, -0.06);
     for (const q of [0.22, F.len - 0.42]) s(q, 0.03, q < 1 ? 0.42 : 0.82, 3.6, 0.09, C.shop); s(3, 0.03, 3.2, 0.36, 0.08, C.shop); longBand(t, F, 0, F.len, 3.62, 3.8, 0.12, C.iron); longBand(t, F, 0, F.len, 4.28, 4.42, 0.2, C.iron); longBand(t, F, 0, F.len, 8.5, 8.66, 0.1, C.white); wallAnchors(t, F, [0.3, 2.24, 4.1, 5.96].map((q): V2 => [q, 8.02]), C.iron, 0.42);
     const st: V2[] = [[3.14, 11.98], [2.6, 12.42], [2.05, 12.92], [1.45, 13.4], [0.9, 13.9], [0.42, 14.36]], half: V2[] = []; st.forEach(([w, y], k) => { half.push([w, y]); if (st[k + 1]) half.push([st[k + 1][0], y]); });
@@ -96,12 +96,12 @@ export function buildVijzelgracht111(_w: number, _d: number, b: BuildingTools) {
     for (const g of [-1, 1]) { const e = g < 0 ? axis - w : F.len - axis - w, dir = g * Math.min(e, 1.0); for (const [u, y, r, h] of [[0.72, 9.24, 0.2, 0.18], [0.45, 9.46, 0.2, 0.24], [0.25, 9.8, 0.13, 0.3]]) lump(t, F, axis + g * w + dir * u, y, r, h, 0.3, C.white, -0.25, -g * 0.5); } lump(t, F, axis, 10.7, 0.3, 0.2, 0.06, C.white, 0.05); longBand(t, F, 0, F.len, 8.92, 9.02, 0.08, C.white);
   };
   const w9 = grid([[0.96, 1.06], [2.56, 1.06]], [[3.86, 5.8]], () => SASH(3, 5)), m9 = at(1.86, 1.06, [6.96, 8.2], SASH(4, 3));
-  const f9 = front('s300e', L(4), [[99, C.cream]], [...w9, m9, shopBay(0.3, 1.1, [0.3, 2.4]), at(1.72, 0.76, [0.1, 2.0], DOORD()), shopBay(2.3, 3.1, [0.3, 2.4])], (t, F) => {
-    const s = S(t, F); half(t, F, w9, 1.86, ['1', '6'], m9, 0.62, 0); longBand(t, F, 0, F.len, 3.05, 3.58, 0.12, C.white); s(0.72, 3.08, 0.26, 0.46, 0.05, C.awn1, 0.12); longBand(t, F, 0, F.len, 2.84, 3.05, 0.22, C.pub); longBand(t, F, 0, F.len, 3.58, 3.66, 0.26, C.white); awning(t, F, 0.25, F.len - 0.1, 2.82, 0.12, 0.6, [C.white, C.pub], 0.2, 0.08); for (const q of [0.12, 1.22, 2.2, F.len - 0.08]) s(q, 0.03, 0.14, 2.8, 0.07, C.shop); s(1.72, 2.08, 0.84, 0.62, 0.05, C.dark); doorLeaf(t, F, at(1.72, 0.76, [0.1, 2.0], DOORD()), C.white);
+  const f9 = front('s300e', L(4), [[99, C.cream]], [...w9, m9, shopBay(0.2, 3.15, [0.3, 2.4])], (t, F) => {
+    const s = S(t, F); half(t, F, w9, 1.86, ['1', '6'], m9, 0.62, 0); longBand(t, F, 0, F.len, 3.05, 3.58, 0.12, C.white); s(0.72, 3.08, 0.26, 0.46, 0.05, C.awn1, 0.12); longBand(t, F, 0, F.len, 2.84, 3.05, 0.22, C.pub); longBand(t, F, 0, F.len, 3.58, 3.66, 0.26, C.white); awning(t, F, 0.25, F.len - 0.1, 2.82, 0.12, 0.6, [C.white, C.pub], 0.2, 0.08); for (const q of [0.12, F.len - 0.08]) s(q, 0.03, 0.14, 2.8, 0.07, C.shop);
   });
   const w11 = grid([[0.9, 1.06], [2.46, 1.08]], [[4.14, 6.16]], () => SASH(3, 5)), m11 = at(1.72, 1.08, [7.2, 8.5], SASH(4, 3));
-  const f11 = front('s300f', L(5), [[99, C.cream]], [...w11, m11, shopBay(0.35, 2.2, [0.36, 2.2], [3.32, 3.58]), at(2.62, 0.72, [0.1, 2.2], DOORD()), at(1.7, 2.72, [2.38, 2.94], SASH(3, 1))], (t, F) => {
-    const s = S(t, F); half(t, F, w11, 1.74, ['7', '8'], m11, 0.78, 0.1); s(1.72, 3.28, 3.0, 0.36, 0.1, C.shop); awning(t, F, 0.3, 3.18, 3.26, 0.14, 0.55, [C.white, C.pub], 0.2, 0.08); for (const q of [0.12, 3.18]) s(q, 0.03, 0.2, 3.6, 0.07, C.white); s(2.24, 0.1, 0.08, 2.2, 0.07, C.white); s(1.28, 0.03, 1.9, 0.32, 0.06, C.hard); doorLeaf(t, F, at(2.62, 0.72, [0.1, 2.2], DOORD()), C.shop); longBand(t, F, 0, F.len, 3.7, 3.8, 0.1, C.white);
+  const f11 = front('s300f', L(5), [[99, C.cream]], [...w11, m11, shopBay(0.25, 3.0, [0.36, 2.2], [3.32, 3.58]), at(1.7, 2.72, [2.38, 2.94], SASH(3, 1))], (t, F) => {
+    const s = S(t, F); half(t, F, w11, 1.74, ['7', '8'], m11, 0.78, 0.1); s(1.72, 3.28, 3.0, 0.36, 0.1, C.shop); awning(t, F, 0.3, 3.18, 3.26, 0.14, 0.55, [C.white, C.pub], 0.2, 0.08); for (const q of [0.12, 3.18]) s(q, 0.03, 0.2, 3.6, 0.07, C.white); s(1.62, 0.03, 2.75, 0.32, 0.06, C.hard); longBand(t, F, 0, F.len, 3.7, 3.8, 0.1, C.white);
   });
   const N0 = L(0).N;
   raiseBoxes(b, raw, hipBoxes(P, boxes), [f1, side1, f3, f5, f7, f9, f11], {wall: C.h1, roof: C.slate, ledge: C.white, frame: C.frame, walls: [C.h1, C.h3, C.h5, C.h7, C.cream, C.cream]}, w => w.n[0] * N0[0] + w.n[1] * N0[1] > -0.9);

@@ -45,7 +45,7 @@ const villa = (d: number, w: [number, number], o: {m?: number; h?: number; top?:
 };
 export function buildAdmiraal111Row(_w: number, _d: number, b: BuildingTools) {
   row(b, [[8.79, 2.51], [7.31, -5.63], [5.82, -13.78], [4.34, -21.93], [2.85, -30.07], [1.37, -38.22], [-0.12, -46.36], [-1.6, -54.51], [-3.09, -62.66]], S111, R111, [
-    villa(1.95, [4.65, 6.75], {white: true, h: 1.9, from: 1, pipe: 0.1, g: paint(8.0, {col: WOOD, shops: [shop(0.7, 2.6, WOOD, 0.7, 2.7, 0.7), shop(4.0, 6.0, WOOD, 0.7, 2.7, 0.7)], doors: [...doors(2.95, 1), ...doors(6.3, 1)]})}),
+    villa(1.95, [4.65, 6.75], {white: true, h: 1.9, from: 1, pipe: 0.1, g: paint(8.0, {col: WOOD, shops: [shop(0.7, 6.62, WOOD, 0.7, 2.7, 0.7)], doors: doors(6.75, 1, WOOD, 1.05)})}),
     villa(6.2, [1.2, 3.35], {white: true, h: 1.9, at: 0.45, pipe: 0.1}),
     villa(2.3, [5.1, 7.15], {white: true, h: 1.85, at: 6.4, pipe: 8.2, k: DARK}),
     villa(5.6, [0.7, 2.75], {white: true, h: 1.9, top: 17.3, pipe: 7.55, k: DARK, g: {paint: [[3.8, 7.1]], col: WOOD, shops: [shop(4.75, 6.95, WOOD, 0.7, 2.6, 0.8)], windows: [win(2.75)], doors: [...doors(0.2, 1, WOOD, 0.95), ...doors(3.9, 1)]}}),
@@ -66,7 +66,7 @@ export function buildAdmiraal127Row(_w: number, _d: number, b: BuildingTools) {
     {...base, bays: four([1.15, 3.1, 5.1, 7.1], 1), lucarnes: [{t: 3.1, flat: true}], pipe: 8.2, g: {paint: [[0, 5.95]], shops: [shop(0.6, 3.1, PAINT, 0.75, 2.65, 0.7), shop(4.5, 5.75, PAINT, 0.75, 2.65, 0.7)], doors: [...doors(3.35, 1, PAINT), ...doors(6.35, 2, 'dark')]}},
     {...base, bays: four([0.7, 2.6, 4.5, 6.55], 2), lucarnes: [{t: 4.5, flat: true}], dormers: [1.55], g: paint(8.4, {col: WOOD, shops: [shop(1.9, 3.3, WOOD, 0.7, 2.6, 0.8), shop(4.9, 7.6, WOOD, 0.7, 2.6, 0.8)], doors: [...doors(0.2, 1), ...doors(3.7, 1)]})},
     {...base, slope: HIGH, gutter: 'coping', bays: four([1.2, 3.15, 5.05, 7.0], 1), tops: [top(3.1, 16.8)], pipe: 8.2, g: paint(8.8, {shops: [shop(0.6, 3.0, PAINT, 0.7, 2.6, 0.5), shop(4.7, 6.8, PAINT, 0.7, 2.6, 0.5)], doors: [...doors(3.45, 1, 'dark'), ...doors(7.1, 1, 'dark')]})},
-    {...base, bays: four([0.75, 2.65, 4.6, 6.5], 2), lucarnes: [{t: 4.55, flat: true}], dormers: [1.3], g: paint(8.4, {shops: [shop(0.9, 2.9, PAINT, 0.7, 2.6, 0.7), shop(4.6, 7.0, PAINT, 0.7, 2.6, 0.7)], doors: [...doors(0.1, 1, 'dark'), ...doors(3.4, 1, 'dark')]})},
+    {...base, bays: four([0.75, 2.65, 4.6, 6.5], 2), lucarnes: [{t: 4.55, flat: true}], dormers: [1.3], g: paint(8.4, {shops: [shop(0.95, 3.27, PAINT, 0.7, 2.6, 0.7), shop(3.79, 4.74, PAINT, 0.7, 2.6, 0.7), shop(5.36, 7.68, PAINT, 0.7, 2.6, 0.7)], doors: doors(0.1, 1, 'dark')})},
   ]);
 }
 
@@ -74,7 +74,7 @@ export function buildAdmiraal127Row(_w: number, _d: number, b: BuildingTools) {
 export function buildAdmiraal139Row(_w: number, _d: number, b: BuildingTools) {
   const R: Slope = {eaves: 14.2, roof: 15.35, lean: 0.9}, S = at([4.65, 6.7, 4.2], [7.95, 10.1, 7.4], [11.2, 13.2, 10.6]), over = (t: number): Partial<Line> => ({oriels: [{t, w: 3.4, on: [0, 1, 2], up: 14.2}], tops: [{m: t, half: [[1.72, 16.2], [0.02, 17.4]], w: 2.4, y: [14.55, 15.75], n: 3, barge: true, hoist: false}]});
   row(b, [[10.56, 1.27], [9.03, -7.09], [7.51, -15.45]], S, R, [
-    {k: DARK, band: null, gutter: 'blocks', heads: BLOCKS, bays: [{t: 4.7, grid: true}, {t: 6.35, grid: true}], ...over(1.75), lucarnes: [{t: 5.5, flat: true}], pipe: 8.0, g: paint(8.4, {shops: [shop(0.4, 3.0, PAINT, 0.8, 2.68, 0.5)], windows: [win(4.9, 1.1, 1.1, 2.9)], doors: [...doors(3.35, 1), ...doors(6.2, 1, WOOD, 0.95), ...doors(7.55, 1)]})},
+    {k: DARK, band: null, gutter: 'blocks', heads: BLOCKS, bays: [{t: 4.7, grid: true}, {t: 6.35, grid: true}], ...over(1.75), lucarnes: [{t: 5.5, flat: true}], pipe: 8.0, g: paint(8.4, {shops: [shop(0.3, 3.28, PAINT, 0.8, 2.68, 0.5), shop(3.7, 4.55, PAINT, 0.8, 2.68, 0.5), shop(5.14, 6.4, PAINT, 0.8, 2.68, 0.5)], doors: doors(6.9, 1, WOOD, 1.05)})},
     {k: DARK, band: null, gutter: 'blocks', heads: BLOCKS, bays: [{t: 1.5, grid: true}, {t: 3.05, grid: true}], ...over(6.5), lucarnes: [{t: 2.3, flat: true}], pipe: 0.1, g: {paint: [[4.6, 7.9]], col: GREY, shops: [shop(4.8, 7.6, PAINT, 0.7, 2.9, 0.4)], windows: [win(2.25)], doors: [...doors(0.35, 1), ...doors(3.45, 1, 'dark')]}},
   ]);
   row(b, [[7.51, -15.45], [5.92, -24.16], [4.42, -32.37], [2.79, -41.32], [1.23, -49.92]], S111, R111, [

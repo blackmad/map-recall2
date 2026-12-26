@@ -285,7 +285,7 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   const ax68 = L68.L / 2, b68 = [1.0, 2.9];
   const f68 = front('w02-137', L68, [[99, C.grey]], [
     {s: 0.6, w: 0.8, y: [0.05, N(3.0)], o: DOOR(N(2.4))},
-    bay(1.4, 3.7, N(3.6)),
+    bay(1.1, 3.97, N(3.6)),
     ...cells(b68, 1.0, [pair(N(4.6), N(6.4)), pair(N(7.4), N(9.4)), pair(N(10.4), N(11.9))], SASH(2, 2)),
   ], (t, F) => {
     shopFront(t, F, [[0.1, 0.16], [1.18, 0.26], [4.15, 0.2]], N(3.9));
@@ -296,14 +296,13 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
 
   // ---- 66: the brown wooden pui, the bell -------------------------------------------------------------------------------------
   const f66 = front('w02-137', L66, [[99, C.brick]], [
-    {s: 1.05, w: 0.65, y: [0.05, N(3.6)], o: DOOR(N(2.9))},
-    bay(1.5, 3.9, N(4.0)),
+    bay(0.63, 4.0, N(4.0)),
     ...cells([1.25, 3.1], 1.3, [pair(N(5.1), N(7.1))], SASH(2, 2)),
     {s: 0.75, w: 0.7, y: [N(8.3), N(9.5)], o: SASH(1, 2)},
     {s: 2.2, w: 1.45, y: [N(8.3), N(9.5)], o: SASH(2, 2)},
     {s: 3.6, w: 0.7, y: [N(8.3), N(9.5)], o: SASH(1, 2)},
   ], (t, F) => {
-    for (const [s, w] of [[0.1, 0.2], [1.55, 0.2], [4.17, 0.2]] as [number, number][]) slab(t, F.f, s, 0, w, N(4.6), 0.19, C.wood, 0);
+    for (const [s, w] of [[0.1, 0.2], [4.17, 0.2]] as [number, number][]) slab(t, F.f, s, 0, w, N(4.6), 0.19, C.wood, 0);
     longBand(t, F, 0, L66.L, N(4.6), N(4.95), 0.16, C.wood);
     bell(t, F, L66.L, 2.15, 1.15, N(9.9), N(12.2), N(14.3), C.brick);
     poly(t, F.f, 2.15, N(14.3) - 0.2, [[-1.2, 0], [1.2, 0], [0.9, 0.3], [0, 0.42], [-0.9, 0.3]], 0.45, C.white, -0.35);

@@ -100,8 +100,8 @@ export function buildOudeDoelenstraat220(_w: number, _d: number, b: BuildingTool
 
   // ---- 10: tall cream shop
   const H10 = q.house(rings[3], 21.11, 25.27), b10 = [1.2, 2.96], r10 = [pair(5.65, 7.9), pair(8.95, 11.1)];
-  const f10 = front('n30', H10.L, [[5.4, C.cream], [99, C.b10]], [...cells(b10, 1.18, r10, SASH(2, 2), 0.1), shopBay(0.38, 2.55, [0.12, 4.5], [4.68, 5.12]), at(3.32, 0.95, [0.1, 4.45], DOOR(2.55))], (t, F) => {
-    shopFrame(t, F, [4.6, 5.22, 5.42], [[0.17, 0.3], [2.7, 0.18], [F.len - 0.15, 0.26]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.3}); slab(t, F.f, 3.32, 3.0, 0.85, 0.12, 0.08, C.cream, -0.12); headsAndSills(t, F, b10, 1.18, r10, C.b10, C.white); for (const s of b10) for (const [y0] of r10) ironRail(t, F, s, 1.1, y0 + 0.3, 0.02, C.iron, 0.02);
+  const f10 = front('n30', H10.L, [[5.4, C.cream], [99, C.b10]], [...cells(b10, 1.18, r10, SASH(2, 2), 0.1), shopBay(0.38, 3.75, [0.12, 4.5], [4.68, 5.12])], (t, F) => {
+    shopFrame(t, F, [4.6, 5.22, 5.42], [[0.17, 0.3], [F.len - 0.15, 0.26]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.3}); slab(t, F.f, 3.32, 3.0, 0.85, 0.12, 0.08, C.cream, -0.12); headsAndSills(t, F, b10, 1.18, r10, C.b10, C.white); for (const s of b10) for (const [y0] of r10) ironRail(t, F, s, 1.1, y0 + 0.3, 0.02, C.iron, 0.02);
     entablature(t, F, [11.85, 12.55, 13.35], C.white, {proj: 0.6, dentils: 0.15}); for (const s of [0.18, F.len - 0.18]) slab(t, F.f, s, 11.95, 0.24, 0.8, 0.3, C.white, 0); dormer(t, F, 2.2, 13.3, 1.3, 0.75, {trim: C.slate, frame: C.frame, dark: C.dark}, {out: -0.9});
   });
 

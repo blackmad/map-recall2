@@ -96,8 +96,8 @@ const home1912 = (top: boolean, right: Line['g'], k: Look = BROWN): Line => ({k:
   g: {...right, windows: [win(1.2, 0.8, 0.8, 2.5), win(2.05, 0.8, 0.8, 2.5), ...(right.windows ?? [])], doors: [...doors(3.5, 2, 'dark', 0.76), ...(right.doors ?? [])]}});
 export function buildSpaarndammer50Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[-10.93, 0.40], [-7.09, 8.37]], [[-7.09, 8.37], [-3.15, 16.53]], [[-3.15, 16.53], [0.76, 24.63]], [[0.76, 24.63], [4.67, 32.74]], [[4.67, 32.74], [8.56, 40.80]]], [
-    home1912(true, {windows: [win(6.35, 0.95, 0.8, 2.5), win(7.65, 0.95, 0.8, 2.5)]}), home1912(false, {doors: doors(6.05, 1, TERRA, 0.8), windows: [win(7.75, 1.4, 0.7, 2.5)]}), home1912(true, {doors: doors(5.95, 1, 'dark', 0.8), shops: [shop(6.95, 8.6, PAINT, 0.5, 2.6, 0.2)]}),
-    home1912(false, {doors: doors(6.05, 1, 'dark', 0.8), shops: [shop(7.05, 8.75, PAINT, 0.5, 2.6, 0.2)]}), home1912(true, {doors: doors(5.95, 1, PAINT, 0.8), shops: [shop(6.95, 8.6, PAINT, 0.5, 2.6, 0.2)]}),
+    home1912(true, {windows: [win(6.35, 0.95, 0.8, 2.5), win(7.65, 0.95, 0.8, 2.5)]}), home1912(false, {doors: doors(6.05, 1, TERRA, 0.8), windows: [win(7.75, 1.4, 0.7, 2.5)]}), home1912(true, {shops: [shop(5.95, 8.65, PAINT, 0.5, 2.6, 0.2)]}),
+    home1912(false, {shops: [shop(5.95, 8.68, PAINT, 0.5, 2.6, 0.2)]}), home1912(true, {shops: [shop(5.95, 8.65, PAINT, 0.5, 2.6, 0.2)]}),
   ]);
 }
 
@@ -110,7 +110,7 @@ export function buildSpaarndammer30Row(_w: number, _d: number, b: BuildingTools)
   loose(b, STREET, [[[-8.92, -0.32], [-5.23, 7.33]], [[-5.23, 7.33], [-1.93, 14.14]], [[-1.32, 14.80], [6.42, 23.06]], [[6.42, 23.06], [12.58, 29.63]], [[12.58, 29.63], [18.73, 36.19]], [[24.14, 41.95], [27.52, 43.85]]], [
     home1909([...BIG(1.35), {t: 4.1, w: 1.35}, ...BIG(6.9)], {windows: two(1.35, 6.9), doors: doors(3.15, 2, 'dark', 0.9)}, {tops: [{m: 4.1, half: [[1.6, 13.4], [1.6, 14.7], [1.25, 15.25], [0.68, 15.6], [0.68, 16.3], [0.4, 16.6]], w: 0.95, y: [13.2, 14.8], round: true, coping: STONE}]}),
     home1909([...BIG(1.7, 1.75), {t: 4.45, w: 1.35}, {t: 6.75, w: 1.15}], {windows: [win(1.28, 0.84, 0.75, 2.85), win(2.13, 0.84, 0.75, 2.85), win(6.75, 1.1, 0.75, 2.85)], doors: doors(3.5, 2, 'dark', 0.86)}, {lucarnes: [{t: 4.45, w: 1.8, flat: true}]}),
-    home1909([{t: 1.45, w: 0.95}, ...BIG(4.15, 1.75), {t: 7.05, w: 1.3}, ...BIG(9.65, 1.75)], {shops: [shop(2.5, 5.3, 'dark', 0.6, 2.7, 0.5), shop(8.5, 10.8, 'dark', 0.6, 2.7, 0.5)], windows: [win(1.45, 0.95, 0.75, 2.85)], doors: doors(6.2, 2, 'dark', 0.8)}, {...steps(1.5, 0.95), lucarnes: [{t: 7.05, w: 1.7, flat: true}]}),
+    home1909([{t: 1.45, w: 0.95}, ...BIG(4.15, 1.75), {t: 7.05, w: 1.3}, ...BIG(9.65, 1.75)], {shops: [shop(0.87, 1.8, 'dark', 0.6, 2.7, 0.5), shop(2.4, 5.6, 'dark', 0.6, 2.7, 0.5), shop(7.25, 8.14, 'dark', 0.6, 2.7, 0.5), shop(8.6, 11.1, 'dark', 0.6, 2.7, 0.5)], doors: doors(6.2, 1, 'dark', 0.95)}, {...steps(1.5, 0.95), lucarnes: [{t: 7.05, w: 1.7, flat: true}]}),
     home1909([...BIG(1.75), {t: 4.5, w: 1.3}, ...BIG(7.15)], {windows: two(1.75, 7.15), doors: doors(3.65, 2, 'dark', 0.84)}, steps(4.5)),
     home1909([...BIG(1.65), {t: 4.35, w: 1.3}, ...BIG(6.95)], {windows: two(1.65, 6.95), doors: doors(3.45, 2, 'dark', 0.9)}, steps(4.35)),
     home1909([{t: 1.75, w: 1.35}], {windows: [win(1.75, 1.3, 0.75, 2.85)]}, {...steps(1.75)}),
@@ -153,7 +153,7 @@ export function buildSpaarndammer85Row(_w: number, _d: number, b: BuildingTools)
   loose(b, STREET, [[[9.40, 1.52], [5.73, -6.07]], [[5.73, -6.07], [2.10, -13.58]], [[2.10, -13.58], [-2.64, -23.49]], [[-7.05, -32.71], [-9.21, -37.22]], [[-9.21, -37.22], [-11.36, -41.73]], [[-11.36, -41.73], [-13.52, -46.24]], [[-13.52, -46.24], [-15.67, -50.76]], [[-15.67, -50.76], [-17.83, -55.27]], [[-17.83, -55.27], [-19.98, -59.78]], [[-19.98, -59.78], [-22.14, -64.29]], [[-22.14, -64.29], [-24.32, -68.86]]], [
     pair85({shops: [shop(5.6, 7.8, TERRA, 0.4, 2.4, 0.7)], doors: [...doors(1.0, 2, 'dark', 0.95), ...doors(3.65, 1, 'dark', 1.0)]}, 13.0), pair85({shops: [shop(0.7, 2.6, TERRA, 0.4, 2.4, 0.7), shop(5.6, 7.7, 'dark', 0.4, 2.8, 0.4)], doors: doors(3.65, 1, 'dark', 1.0)}, 12.7),
     {k: RED, S: storeys([4.4, 7.2, 10.1], [6.1, 8.9, 11.7]), e: 12.9, slope: roof(12.9, 1.0, 1.6), foot: 3.7, heads: FLAT, bays: [...TOP93.map((t): Bay => ({t, w: 1.12, floors: [2]})), {t: 2.55, w: 2.5, floors: [0, 1]}, {t: 8.4, w: 2.5, floors: [0, 1]}, SL(5.45)], more: cornice(12.9, 0.36, 0),
-      g: {paint: [[0, 11]], col: PAINT, shops: [shop(1.0, 4.0, PAINT, 0.4, 2.5, 0.6), shop(7.9, 10.1, PAINT, 0.4, 2.5, 0.6)], doors: [...doors(4.8, 1, TERRA, 0.95), ...doors(6.8, 1, TERRA, 0.85)]}},
+      g: {paint: [[0, 11]], col: PAINT, shops: [shop(1.0, 4.0, PAINT, 0.4, 2.5, 0.6), shop(7.16, 10.3, PAINT, 0.4, 2.5, 0.6)], doors: doors(4.8, 1, TERRA, 0.95)}},
     bay99(dorm, shops), bay99(dorm, shops), bay99(dorm, shops), bay99(dorm, shops), bay99(dorm, shops), bay99(point, shops), bay99(point, {paint: [[0, 5]], col: GREY, shops: [shop(2.6, 4.7, GREY, 0.5, 3.2, 0.5)], doors: doors(0.8, 1, 'dark', 1.3)}),
     bay99({deep: 8.1, gutter: 'coping', more: () => {}, tops: [{m: 2.5, half: [[2.0, 13.5], [2.0, 14.0], [1.4, 14.0], [1.4, 14.6], [0.85, 14.6], [0.85, 15.2], [0.45, 15.2], [0.45, 15.8]], w: 0.9, at: 1.85, also: [[3.15, 0.9]], y: [12.65, 14.0], coping: STONE}]}, {shops: [shop(0.35, 4.65, GREY, 0.5, 3.2, 0.7)], col: GREY}),
   ]);

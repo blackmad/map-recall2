@@ -84,9 +84,9 @@ export function buildOve334Row(_w: number, _d: number, b: BuildingTools) {
     lucarnes: [{t: T[0] + 0.15, w: 0.8}, {t: T[1], w: 1.3, flat: true, h: 1.9}, {t: T[2] - 0.15, w: 0.8}], more: all(p => p.slab([[T[1] - 0.9, e + 2.0], [T[1] + 0.9, e + 2.0], [T[1] + 0.9, e + 2.15], [T[1], e + 2.65], [T[1] - 0.9, e + 2.15]], 0, 0.45, TRIM), ...(more ? [more] : [])), g});
   const store = four({paint: [[0, W]], col: PAINT, shops: [shop(1.35, 4.15, PAINT, 0.6, 2.5, 0.55)], doors: [...dk(0.35, 1, 0.8), ...dk(4.3, 1, 0.8)]}), tiles: Piece = p => { for (let i = 0; i < 8; i++) p.face(rect(1.05 + i * 0.42, 1.38 + i * 0.42, 2.98, 3.38), [], 0.05, 'green'); }, h = homes([1.1, 2.75], 2.6);
   const tall = (left: boolean): Line => { const ts = left ? [1.5, 3.75] : [1.6, 3.9], d = left ? 1.5 : 3.9, f = left ? 1.95 : 3.55; return {k: RED, S: storeys([4.3, 7.3, 10.5, 13.6], [6.5, 9.6, 12.7, 15.7]), e: 17.0, slope: roof(17, 1.5, 1.2), foot: 3.8, heads: ARCH, gutter: 'arcade', band: TILE, bandYs: [5.9, 6.3, 9.0, 9.4, 12.1, 12.5, 15.1, 15.5], bays: [...on([1, 2, 3], at(ts, 1.3)), {t: f, w: 2.1, floors: [0]}], lucarnes: [{t: d, w: 1.3, flat: true, h: 1.75}],
-    more: all(slats(left ? 4.5 : 0.95, 1.4, 3.95, 6.4), p => p.box(d - 0.85, d + 0.85, 18.85, 19.1, -0.3, 0.4, TRIM)), g: left ? {shops: [shop(1.6, 5.0, 'dark', 0.6, 2.9, 0.5)], doors: dk(0.5)} : {shops: [shop(0.4, 3.7, 'dark', 0.6, 2.9, 0.5)], doors: dk(4.1)}}; };
+    more: all(slats(left ? 4.5 : 0.95, 1.4, 3.95, 6.4), p => p.box(d - 0.85, d + 0.85, 18.85, 19.1, -0.3, 0.4, TRIM)), g: left ? {shops: [shop(1.6, 5.0, 'dark', 0.6, 2.9, 0.5)], doors: dk(0.5)} : {piers: true, shops: [shop(1.75, 5.1, 'dark', 0.6, 2.9, 0.5)]}}; };
   loose(b, STREET, [[[-24.75, 20.29], [-19.68, 18.51]], [[-19.68, 18.51], [-14.49, 16.66]], [[-14.49, 16.66], [-9.35, 14.82]], [[-9.35, 14.82], [-4.27, 13.01]], [[-4.27, 13.01], [0.81, 11.19]], [[0.81, 11.19], [5.98, 9.36]]], [
-    tall(false), tall(true), {...store, more: all(store.more!, tiles)}, {...store, more: all(store.more!, tiles)}, store, four({windows: h.g, doors: dk(3.95, 1, 0.95)}, all(h.arch, doorArch(4.42, 0.95, 3.05))),
+    tall(false), tall(true), {...store, more: all(store.more!, tiles)}, {...store, more: all(store.more!, tiles), g: {...store.g, piers: true, shops: [shop(0.5, 4.22, PAINT, 0.6, 2.5, 0.55)], doors: dk(4.3, 1, 0.8)}}, {...store, g: {...store.g, piers: true, shops: [shop(1.33, 5.12, PAINT, 0.6, 2.5, 0.55)], doors: dk(0.4, 1, 0.8)}}, four({windows: h.g, doors: dk(3.95, 1, 0.95)}, all(h.arch, doorArch(4.42, 0.95, 3.05))),
   ]);
 }
 
@@ -101,7 +101,7 @@ export function buildOve346Row(_w: number, _d: number, b: BuildingTools) {
       g: {shops: [shop(1.4, 5.0, 'dark', 0.6, 2.8, 0.4)], doors: dk(0.4)}},
     {k: RED, S: storeys([4.0, 6.4, 9.3, 12.3], [5.5, 8.6, 11.5, 14.1]), e: 14.9, slope: roof(14.9, 1.2, 1.2), foot: 3.4, heads: ['arch', 'arch', 'arch', 'flat'], gutter: 'coping', bays: [{t: 1.6, w: 2.2, floors: [0]}, {t: 1.6, w: 2.0, door: 1, wide: 2.9, floors: [1]}, {t: 4.35, w: 1.15, floors: [1]}, ...on([2, 3], at([1.1, 2.75, 4.4], 1.2))], tops: [{m: 2.75, half: [[2.6, 16.1], [1.2, 16.2], [1.2, 17.0], [0.65, 17.4], [0.65, 18.3]], w: 1.2, round: true, y: [15.2, 16.8], coping: STONE}],
       porch: [4.35, 1.5], g: {shops: [shop(0.5, 3.0, 'dark', 0.4, 2.3, 0.4)]}},
-    twin, twin,
+    twin, {...twin, g: {piers: true, shops: [shop(1.48, 5.22, PAINT, 0.6, 2.8, 0.5)], doors: dk(0.48, 1, 0.85)}},
   ]);
 }
 

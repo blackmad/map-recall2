@@ -228,7 +228,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const f23 = front('w03-206', L.g23, [[4.0, C.white], [99, C.charcoal]], [
     ...cells([1.02, 3.17], 1.3, [pair(4.6, 6.9), pair(7.3, 9.2)], SASH(2, 3)),
     ...tripled(2.08, 0.8, 1.4, [9.8, 11.4]),
-    bay(0.35, 2.05, 3.6), at(3.1, 1.3, [0.1, 3.6], DOOR(2.7)),
+    bay(0.35, 3.23, 3.6), at(3.75, 0.8, [0.1, 3.6], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 3.75, 4.0, 0.15, 0.2, C.white);
     scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.08, neckHalf: 1.0, shoulderY: 12.2, clawTopY: 14.5, corniceY: 14.9, corniceH: 0.22, corniceHalf: 1.2, apexY: 15.75, crown: 'segment', thick: 0.45},
@@ -240,7 +240,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const f27 = front('w03-206', L.g27, [[4.2, C.puiDark], [99, C.charcoal]], [
     ...cells([1.12, 3.12], 1.3, [pair(4.9, 6.9), pair(7.3, 9.2)], SASH(2, 3)),
     at(2.12, 1.4, [9.7, 11.4], SASH(2, 3)),
-    at(1.0, 1.0, [0.1, 3.4], DOOR(2.7)), bay(2.1, 3.9, 3.6),
+    at(0.73, 0.72, [0.1, 3.4], DOOR(2.7)), bay(1.2, 3.9, 3.6),
   ], (t, F) => {
     crest(t, F, {axis: 2.12, half: 2.12, neckHalf: 0.7, footY: 12.1, shoulderY: 14.3, neckTopY: 14.5, headRise: 0.55}, C.charcoal);
     faceWindow(t, F, 2.12, 12.15, 0.75, 0.9, 0.05, FD);
@@ -286,7 +286,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   // ---- 43: the white cornice on consoles ------------------------------------------------------------------------------------------
   const f43 = front('w01-287', L.g43, [[4.0, C.white], [99, C.brown]], [
     ...cells([1.1, 2.9, 4.65], 1.2, [pair(4.7, 6.5), pair(7.0, 8.8), pair(9.6, 10.9), pair(11.9, 13.4)], SASH(2, 3)),
-    at(0.8, 0.9, [0.1, 3.4], DOOR(2.7)), bay(1.95, 3.85, 3.6), at(4.95, 0.9, [0.1, 3.4], DOOR(2.7)),
+    at(0.8, 0.9, [0.1, 3.4], DOOR(2.7)), bay(1.95, 3.85, 3.6), bay(4.5, 5.4, 3.4),
   ], (t, F) => {
     cornice(t, F, 3.75, 4.0, 0.15, 0.2, C.white);
     longBand(t, F, 0, F.len, 14.0, 15.1, 0.06, C.white);

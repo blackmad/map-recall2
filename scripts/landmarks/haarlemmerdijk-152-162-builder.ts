@@ -37,15 +37,15 @@ export function buildHaarlemmerdijk152162(_w: number, _d: number, b: BuildingToo
 
   // ---- 160-162
   const H160 = q.house(rings[0], X[0], X[1]), b160 = [1.62, 3.4], y160 = [pair(4.32, 6.34), pair(6.94, 8.92)];
-  const f160 = front('n223', H160.L, [[4.14, C.wood], [99, C.b160]], [...cells(b160, 1.2, y160, SASHD(1, 2)), at(1.0, 0.8, [0.1, 2.76], DOORD(2.3)), shopBay(1.56, 3.4, [0.64, 2.76], [3.66, 3.96], 0.14), at(3.94, 0.72, [0.1, 2.76], DOORD(2.3))], (t, F) => {
-    oldShop(t, F, 0.4, [1.5, 3.46], [0.48, 1.48, 3.5, F.len - 0.12]); for (const s of b160) for (const y of y160) { surround(t, F, s, 1.2, y, C.white); fan(t, F, s, y[1] + 0.12, 1.34, C.b160, 0.24); } anchors(t, F, [0.66, 2.5, 4.3], [6.38, 9.16]);
+  const f160 = front('n223', H160.L, [[4.14, C.wood], [99, C.b160]], [...cells(b160, 1.2, y160, SASHD(1, 2)), shopBay(0.8, 3.48, [0.64, 2.76], [3.66, 3.96], 0.14), at(3.94, 0.72, [0.1, 2.76], DOORD(2.3))], (t, F) => {
+    oldShop(t, F, 0.4, [0.78, 3.5], [0.48, 3.55, F.len - 0.12]); for (const s of b160) for (const y of y160) { surround(t, F, s, 1.2, y, C.white); fan(t, F, s, y[1] + 0.12, 1.34, C.b160, 0.24); } anchors(t, F, [0.66, 2.5, 4.3], [6.38, 9.16]);
     entablature(t, F, [9.5, 10.32, 11.1], C.white, {proj: 0.62}); dormer(t, F, 2.52, 11.1, 1.14, 0.86, TRIM, {lights: 2, out: -0.1}); drawHoistBeam(t, F, 2.66, 12.1, {c: C.white, reach: 1.4, out: 0.05});
   });
 
   // ---- 156-158
   const H156 = q.house(rings[1], X[1], X[2]), b156 = [1.2, 2.94], y156 = [pair(4.32, 6.34), pair(6.94, 8.36), pair(9.02, 9.72)];
-  const f156 = front('n223', H156.L, [[4.14, C.wood], [99, C.b160]], [...cells(b156, 1.18, y156.slice(0, 2), SASHD(1, 2)), ...cells(b156, 1.18, y156.slice(2), SASHD(2, 1)), shopBay(0.42, 2.44, [0.64, 2.76], [3.66, 3.96], 0.14), at(3.12, 0.84, [0.1, 2.76], DOORD(2.3))], (t, F) => {
-    oldShop(t, F, 0, [0.36, 2.5], [0.12, 2.56, F.len - 0.14]); for (const s of b156) for (const [k, y] of y156.entries()) { surround(t, F, s, 1.18, y, C.white); if (k !== 1) fan(t, F, s, y[1] + 0.12, 1.32, C.b160, 0.2); slab(t, F.f, s, y[0] + 0.3, 1.18, 0.04, 0.05, C.white, 0.02); } anchors(t, F, [0.12, 2.07, 3.76], [6.38, 8.46]);
+  const f156 = front('n223', H156.L, [[4.14, C.wood], [99, C.b160]], [...cells(b156, 1.18, y156.slice(0, 2), SASHD(1, 2)), ...cells(b156, 1.18, y156.slice(2), SASHD(2, 1)), shopBay(0.34, 3.64, [0.64, 2.76], [3.66, 3.96], 0.14)], (t, F) => {
+    oldShop(t, F, 0, [0.32, 3.66], [0.12, F.len - 0.14]); for (const s of b156) for (const [k, y] of y156.entries()) { surround(t, F, s, 1.18, y, C.white); if (k !== 1) fan(t, F, s, y[1] + 0.12, 1.32, C.b160, 0.2); slab(t, F.f, s, y[0] + 0.3, 1.18, 0.04, 0.05, C.white, 0.02); } anchors(t, F, [0.12, 2.07, 3.76], [6.38, 8.46]);
     entablature(t, F, [10.2, 11.3, 12.26], C.cream, {proj: 0.68, dentils: 0.14}); drawHoistBeam(t, F, 2.1, 10.5, {c: C.iron, reach: 0.7, out: 0.14});
   });
 
@@ -53,15 +53,15 @@ export function buildHaarlemmerdijk152162(_w: number, _d: number, b: BuildingToo
   const stoneShop = (t: BuildingTools, F: FR, posts: [number, number][]) => { for (const [s, w] of posts) slab(t, F.f, s, 0.02, w, 2.98, 0.07, C.grey, 0); longBand(t, F, 0, F.len, 3.0, 3.98, 0.07, C.grey); longBand(t, F, 0, F.len, 3.98, 4.12, 0.2, C.grey); };
   // ---- 154
   const H154 = q.house(rings[2], X[2], X[3]), b154 = [1.42, 3.18], y154 = [pair(4.36, 6.24), pair(7.2, 8.64)];
-  const f154 = front('n223', H154.L, [[4.0, C.grey], [99, C.b154]], [...cells(b154, 1.16, y154, SASH(2, 2)), at(1.04, 0.8, [0.1, 2.92], DOORD(2.2)), shopBay(1.68, 2.84, [0.3, 2.92], [3.38, 3.74]), at(3.36, 0.86, [0.1, 2.92], DOORD(2.2))], (t, F) => {
+  const f154 = front('n223', H154.L, [[4.0, C.grey], [99, C.b154]], [...cells(b154, 1.16, y154, SASH(2, 2)), shopBay(0.66, 2.9, [0.3, 2.92], [3.38, 3.74]), at(3.36, 0.86, [0.1, 2.92], DOORD(2.2))], (t, F) => {
     stoneShop(t, F, [[0.3, 0.56], [4.06, 0.46]]); for (const s of b154) for (const y of y154) { surround(t, F, s, 1.16, y, C.white); fan(t, F, s, y[1] + 0.12, 1.3, C.b154, 0.24); } anchors(t, F, [0.3, 2.3, 4.1], [8.76]);
     entablature(t, F, [9.32, 9.66, 10.2], C.white, {proj: 0.52}); dormer(t, F, 2.3, 10.2, 1.04, 0.7, TRIM, {lights: 2, out: -0.1}); drawHoistBeam(t, F, 2.34, 11.05, {c: C.iron, reach: 1.3, out: 0.05});
   });
 
   // ---- 152
   const H152 = q.house(rings[3], X[3], X[4]), e = H152.L.L - 0.03, a152 = H152.L.L / 2 + 0.02, b152: [number, number][] = [[1.02, 1.24], [2.84, 1.16]], hi = [a152 - 0.64, a152 + 0.64];
-  const f152 = front('n223', H152.L, [[4.0, C.grey], [99, C.b152]], [...b152.map(([s, w]) => at(s, w, [4.36, 6.3], SASHD(2, 2))), ...hi.map(s => at(s, 0.76, [7.86, 9.46], SASH(1, 2), {head: {spring: 9.08}})), shopBay(0.32, 2.5, [0.5, 2.9], [3.38, 3.74]), at(3.14, 0.94, [0.1, 2.9], DOORD(2.6))], (t, F) => {
-    stoneShop(t, F, [[0.14, 0.26], [2.6, 0.18], [3.72, 0.2]]); slab(t, F.f, 1.4, 0.4, 2.24, 0.09, 0.12, C.hard, 0);
+  const f152 = front('n223', H152.L, [[4.0, C.grey], [99, C.b152]], [...b152.map(([s, w]) => at(s, w, [4.36, 6.3], SASHD(2, 2))), ...hi.map(s => at(s, 0.76, [7.86, 9.46], SASH(1, 2), {head: {spring: 9.08}})), shopBay(0.32, 2.66, [0.5, 2.9], [3.38, 3.74]), at(3.14, 0.94, [0.1, 2.9], DOORD(2.6))], (t, F) => {
+    stoneShop(t, F, [[0.14, 0.26], [3.72, 0.2]]); slab(t, F.f, 1.49, 0.4, 2.42, 0.09, 0.12, C.hard, 0);
     // first floor: white tympana under brick arches with keys; stone bands
     for (const [s, w] of b152) { surround(t, F, s, w, [4.36, 6.3], C.white); archBand(t, F, s, 6.42, w + 0.02, 0.6, C.white, 0.1, 0.09); for (let k = 0; k < 3; k++) slab(t, F.f, s, 6.4 + k * 0.17, w * [1, 0.86, 0.56][k], 0.165, 0.05, C.white, 0); archBand(t, F, s, 6.5, w + 0.26, 0.72, C.b152, 0.24, 0.14); slab(t, F.f, s, 7.12, 0.16, 0.34, 0.19, C.white, 0); }
     for (const [x0, x1] of [[0, 0.3], [1.74, 2.18], [3.52, F.len]]) for (const y of [4.42, 6.3]) longBand(t, F, x0, x1, y, y + 0.18, 0.05, C.white); longBand(t, F, 0.5, F.len - 0.4, 7.62, 7.72, 0.16, C.iron); for (const s of [a152 - 1.24, a152, a152 + 1.24]) { slab(t, F.f, s, 7.46, 0.3, 0.16, 0.22, C.iron, 0); slab(t, F.f, s, 7.72, 0.3, 1.62, 0.12, C.b152, 0); slab(t, F.f, s, 8.6, 0.32, 0.14, 0.15, C.white, 0); slab(t, F.f, s, 9.3, 0.34, 0.1, 0.17, C.white, 0); }

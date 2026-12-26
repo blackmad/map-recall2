@@ -52,7 +52,7 @@ const W01_WINS: Win[] = [];
 const BALC_AXES: number[] = [];
 
 // Bestseller corner (315-319, s 0..21.0)
-for (const s of [3.5, 9.5, 15.5]) W01_WINS.push(retailBay(s, 4.8, [0.1, 3.3]));
+for (const [s, w] of [[3.18, 5.45], [9.5, 4.8], [15.5, 4.8]]) W01_WINS.push(retailBay(s, w, [0.1, 3.3])); // first bay: 2025 photo glass from 0.45
 for (const s of [2.5, 6.0, 9.5, 13.0, 17.5]) {
   for (const y of UPPER_CORNER) W01_WINS.push({s, w: s > 15 ? 2.8 : 1.9, y, o: MOD, across: true});
 }

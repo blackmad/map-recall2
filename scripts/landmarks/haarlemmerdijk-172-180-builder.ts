@@ -38,8 +38,8 @@ export function buildHaarlemmerdijk172180(_w: number, _d: number, b: BuildingToo
 
   // ---- 178
   const H178 = q.house(rings[1], X[1], X[2]), b178: [number, number][] = [[1.15, 1.26], [2.95, 1.26]];
-  const f178 = front('n223', H178.L, [[3.04, C.white], [99, C.b178]], [...b178.map(([s, w]) => at(s, w, [6.52, 8.84], SASH(2, 2))), ...b178.map(([s, w]) => at(s, w, [9.8, 11.6], SASH(2, 2))), at(0.72, 0.78, [0.1, 2.2], DOORD(2.05)), shopBay(1.28, 2.9, [0.46, 2.32], [2.42, 2.8], 0.08), at(3.4, 0.72, [0.1, 2.2], DOORD(2.05))], (t, F) => {
-    slab(t, F.f, 2.09, 0.03, 1.7, 0.4, 0.05, C.iron, 0); for (const s of [0.14, 1.19, 2.98, F.len - 0.2]) slab(t, F.f, s, 0.03, 0.12, 2.86, 0.09, C.white, 0); longBand(t, F, 0, F.len, 2.88, 3.04, 0.2, C.white);
+  const f178 = front('n223', H178.L, [[3.04, C.white], [99, C.b178]], [...b178.map(([s, w]) => at(s, w, [6.52, 8.84], SASH(2, 2))), ...b178.map(([s, w]) => at(s, w, [9.8, 11.6], SASH(2, 2))), at(0.72, 0.78, [0.1, 2.2], DOORD(2.05)), shopBay(1.25, 3.88, [0.46, 2.32], [2.42, 2.8], 0.08)], (t, F) => {
+    slab(t, F.f, 2.565, 0.03, 2.67, 0.4, 0.05, C.iron, 0); for (const s of [0.14, 1.19, F.len - 0.18]) slab(t, F.f, s, 0.03, 0.12, 2.86, 0.09, C.white, 0); longBand(t, F, 0, F.len, 2.88, 3.04, 0.2, C.white);
     cantedBayOn(t, F.f, {plan: {t: 2.05, base: 3.2, front: 2.44, out: 0.56}, body: [3.08, 5.86], colours: {wall: C.white, trim: C.white, glass: 'glass', frame: C.frame}, windows: [{y0: 3.86, y1: 5.7, cols: 3, rows: 2, rowWeights: [5, 3], sideCols: 1, margin: 0.1, out: 0.02}], bands: [{y: 3.08, h: 0.12, d: 0.08, colour: C.white}, {y: 3.72, h: 0.1, d: 0.1, colour: C.white}]});
     slab(t, F.f, 2.05, 5.86, 3.5, 0.3, 0.74, C.white, 0); slab(t, F.f, 2.05, 6.16, 3.8, 0.24, 0.9, C.white, 0); ironRail(t, F, 2.05, 3.7, 6.4, 0.9, C.iron, 0.84); for (const s of [0.24, 3.86]) { slab(t, F.f, s, 6.42, 0.05, 0.9, 0.05, C.iron, 0.8); slab(t, F.f, s, 7.26, 0.05, 0.05, 0.84, C.iron, 0); }
     for (const [s, w] of b178) for (const y of [[6.52, 8.84], [9.8, 11.6]] as [number, number][]) { surround(t, F, s, w, y, C.white); fan(t, F, s, y[1] + 0.12, w + 0.12, C.b178, 0.22); } for (const [s, w] of b178) { for (let k = 0; k < 9; k++) slab(t, F.f, s - w / 2 + 0.1 + k * (w - 0.2) / 8, 9.86, 0.03, 0.82, 0.04, C.white, 0.05); slab(t, F.f, s, 10.68, w, 0.05, 0.05, C.white, 0.05); }
@@ -48,8 +48,8 @@ export function buildHaarlemmerdijk172180(_w: number, _d: number, b: BuildingToo
 
   // ---- 176
   const H176 = q.house(rings[2], X[2], X[3]), a176 = 2.7, side: [number, number][] = [[0.97, 1.28], [4.42, 1.28]];
-  const f176 = front('n223', H176.L, [[3.0, C.iron], [99, C.b176]], [...side.flatMap(([s, w]) => [pair(4.0, 5.58), pair(7.06, 8.62), pair(10.12, 11.68)].map(y => at(s, w, y, SASH(1, 1)))), ...[pair(3.36, 5.58), pair(6.4, 8.62), pair(9.46, 11.68)].map(y => at(a176, 1.24, y, SASH(2, 2))), at(a176, 1.22, [12.9, 14.42], SASH(2, 2)), at(0.82, 0.86, [0.1, 2.5], DOORD(2.0)), shopBay(1.5, 3.96, [0.56, 2.4], [2.52, 2.88], 0.1), at(4.62, 0.86, [0.1, 2.5], DOORD(2.0))], (t, F) => {
-    slab(t, F.f, 2.73, 0.03, 2.5, 0.46, 0.08, C.b178, 0); slab(t, F.f, 2.73, 0.49, 2.56, 0.08, 0.14, C.white, 0); for (const s of [1.4, 4.06]) slab(t, F.f, s, 0.1, 0.1, 2.36, 0.09, C.white, 0); longBand(t, F, 0, F.len, 2.9, 3.0, 0.26, C.iron);
+  const f176 = front('n223', H176.L, [[3.0, C.iron], [99, C.b176]], [...side.flatMap(([s, w]) => [pair(4.0, 5.58), pair(7.06, 8.62), pair(10.12, 11.68)].map(y => at(s, w, y, SASH(1, 1)))), ...[pair(3.36, 5.58), pair(6.4, 8.62), pair(9.46, 11.68)].map(y => at(a176, 1.24, y, SASH(2, 2))), at(a176, 1.22, [12.9, 14.42], SASH(2, 2)), shopBay(0.32, 4.03, [0.56, 2.4], [2.52, 2.88], 0.1), at(4.62, 0.86, [0.1, 2.5], DOORD(2.0))], (t, F) => {
+    slab(t, F.f, 2.18, 0.03, 3.71, 0.46, 0.08, C.b178, 0); slab(t, F.f, 2.18, 0.49, 3.77, 0.08, 0.14, C.white, 0); for (const s of [0.24, 4.11]) slab(t, F.f, s, 0.1, 0.1, 2.36, 0.09, C.white, 0); longBand(t, F, 0, F.len, 2.9, 3.0, 0.26, C.iron);
     for (const [s, w] of side) for (const y of [pair(4.0, 5.58), pair(7.06, 8.62), pair(10.12, 11.68)]) { surround(t, F, s, w, y, C.white); fan(t, F, s, y[1] + 0.12, w + 0.16, C.b176, 0.24); ironRail(t, F, s, w + 0.1, y[0] + 0.06, 0.3, C.iron, 0.1); }
     for (const y of [pair(3.36, 5.58), pair(6.4, 8.62), pair(9.46, 11.68)]) { surround(t, F, a176, 1.24, y, C.white); fan(t, F, a176, y[1] + 0.12, 1.4, C.b176, 0.24); ironRail(t, F, a176, 1.3, y[0] + 0.02, 0.98, C.iron, 0.1); } surround(t, F, a176, 1.22, [12.9, 14.42], C.white);
     // the round windows
@@ -59,8 +59,8 @@ export function buildHaarlemmerdijk172180(_w: number, _d: number, b: BuildingToo
 
   // ---- 174
   const H174 = q.house(rings[3], X[3], X[4]), b174 = [1.0, 2.83], y174 = [pair(4.5, 6.6), pair(7.3, 9.1)];
-  const f174 = front('n223', H174.L, [[4.1, C.cream], [99, C.b174]], [...cells(b174, 1.2, y174, SASHD(1, 2)), at(0.56, 0.7, [0.1, 3.2], DOORD(2.25)), at(1.52, 0.72, [0.1, 3.2], DOORD(2.25)), shopBay(2.12, 3.76, [0.62, 3.0], [3.32, 3.6], 0.1)], (t, F) => {
-    for (const s of [0.1, 1.04, 2.0, F.len - 0.06]) slab(t, F.f, s, 0.03, 0.12, 3.2, 0.09, C.cream, 0); longBand(t, F, 0, F.len, 3.28, 3.62, 0.05, C.iron); longBand(t, F, 0, F.len, 3.94, 4.1, 0.24, C.cream);
+  const f174 = front('n223', H174.L, [[4.1, C.cream], [99, C.b174]], [...cells(b174, 1.2, y174, SASHD(1, 2)), at(0.56, 0.7, [0.1, 3.2], DOORD(2.25)), shopBay(1.22, 3.76, [0.62, 3.0], [3.32, 3.6], 0.1)], (t, F) => {
+    for (const s of [0.1, 1.04, F.len - 0.06]) slab(t, F.f, s, 0.03, 0.12, 3.2, 0.09, C.cream, 0); longBand(t, F, 0, F.len, 3.28, 3.62, 0.05, C.iron); longBand(t, F, 0, F.len, 3.94, 4.1, 0.24, C.cream);
     for (const s of b174) for (const y of y174) { surround(t, F, s, 1.2, y, C.cream); fan(t, F, s, y[1] + 0.12, 1.36, C.b174, 0.2); } anchors(t, F, [0.12, 1.92, F.len - 0.14], [6.86]);
     entablature(t, F, [9.44, 9.94, 10.6], C.cream, {proj: 0.54}); dormer(t, F, 1.9, 10.6, 1.06, 0.72, TRIM, {lights: 2, out: -0.1, flat: true}); drawHoistBeam(t, F, 1.8, 9.8, {c: C.white, reach: 0.9, out: 0.06});
   });

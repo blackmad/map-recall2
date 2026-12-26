@@ -124,8 +124,8 @@ export function buildClercq52Row(_w: number, _d: number, b: BuildingTools) {
   {
     const p = new Pen(b, f(0)), holes: Pt[][] = [], k = PALE;
     for (const s of S) { door(p, holes, k, 1.38, s, 1.8); window(p, holes, k, 3.32, s); door(p, holes, k, 5.36, s, 1.8); }
-    const h: House = {k, floors: S, ...BLUE_BANDS, top: {kind: 'flat', windows: [3.32, 1.4, 5.36]}, g: {col: GREY, paint: [[0.05, 7.85]], shops: [{t0: 0.5, t1: 3.9, y0: 0.5, y1: 2.85, col: GREY, fascia: 0.75}],
-      windows: [{t: 5.3, w: 1.0, sill: 0.6, head: 3.2, arch: false}], doors: [{t0: 6.5, t1: 7.3, leaf: PAINT}]}};
+    const h: House = {k, floors: S, ...BLUE_BANDS, top: {kind: 'flat', windows: [3.32, 1.4, 5.36]}, g: {col: GREY, paint: [[0.05, 7.85]], shops: [{t0: 0.5, t1: 4.45, y0: 0.5, y1: 2.85, col: GREY, fascia: 0.75}, {t0: 5.05, t1: 6.45, y0: 0.5, y1: 2.85, col: GREY, fascia: 0.75}],
+      doors: [{t0: 6.9, t1: 7.7, leaf: PAINT}]}};
     finish(b, p, holes, h); body(b, p.f, h);
   }
   // no. 54, dark brick, a second window beside the common three
@@ -152,10 +152,10 @@ export function buildClercq68Row(_w: number, _d: number, b: BuildingTools) {
   common(b, f(1), {k: SAND, c: [0.66, 2.17, 4.2], narrow: 1, top: {kind: 'dormer', t: 2.17}, porch: {at: 'right', t: w(1), w: 1.25}, g: {col: GREY, paint: [[0.05, 5.1]], shops: [{t0: 0.35, t1: 4.8, y0: 0.4, y1: 2.65, col: GREY, fascia: 0.85}]}});
   common(b, f(2), {k: SAND, c: [1.17, 3.12, 4.78], narrow: 0, top: {kind: 'flat', windows: [3.12, 1.17]}, g: {col: GREY, paint: [[0.05, 5.95]], shops: [{t0: 1.35, t1: 5.45, y0: 0.45, y1: 2.65, col: GREY, fascia: 0.85}], doors: [{t0: 0.25, t1: 1.05, leaf: GREY}]}});
   const twoDoors = (l: Pt, r: Pt, leaf: Col): Ground['doors'] => [{t0: l[0], t1: l[1], leaf}, {t0: r[0], t1: r[1], leaf}];
-  banded(b, f(3), {k: DARK, c: [0.66, 2.55, 4.55], arched: true, wide: [{t: 0.95, w: 1.5}], g: {col: GREY, paint: [[1.05, 4.25]], shops: [{t0: 1.2, t1: 4.1, y0: 0.75, y1: 3.3, col: GREY, fascia: 0.35}], doors: twoDoors([0.2, 0.95], [4.4, 5.15], 'bronze')}});
-  banded(b, f(4), {k: DARK, c: [0.66, 2.66, 4.66], arched: true, wide: [{t: 5.0, w: 1.6}], g: {col: GREY, paint: [[1.0, 4.35]], shops: [{t0: 1.1, t1: 4.25, y0: 0.6, y1: 3.2, col: GREY, fascia: 0.45}], doors: twoDoors([0.12, 0.88], [4.5, 5.25], 'bronze')}, pipe: 5.95});
+  banded(b, f(3), {k: DARK, c: [0.66, 2.55, 4.55], arched: true, wide: [{t: 0.95, w: 1.5}], g: {col: GREY, paint: [[1.05, 4.25]], shops: [{t0: 1.45, t1: 5.65, y0: 0.75, y1: 3.3, col: GREY, fascia: 0.35}], doors: [{t0: 0.55, t1: 1.35, leaf: 'bronze'}]}});
+  banded(b, f(4), {k: DARK, c: [0.66, 2.66, 4.66], arched: true, wide: [{t: 5.0, w: 1.6}], g: {col: GREY, paint: [[1.0, 4.35]], shops: [{t0: 0.45, t1: 4.25, y0: 0.6, y1: 3.2, col: GREY, fascia: 0.45}], doors: [{t0: 4.9, t1: 5.75, leaf: 'bronze'}]}, pipe: 5.95});
   banded(b, f(5), {k: PALE, c: [1.0, 2.95, 4.78], arched: false, g: {paint: [[0.05, 5.9]], shops: [{t0: 1.35, t1: 5.35, y0: 0.45, y1: 2.95, col: PAINT, fascia: 0.65}], doors: [{t0: 0.3, t1: 1.12, leaf: 'bronze'}]}, pipe: 5.95});
-  banded(b, f(6), {k: PALE, c: [0.66, 2.5, 4.45], arched: false, wide: [{t: 5.05, w: 1.6}], g: {col: STONE, paint: [[0.05, 5.4]], shops: [{t0: 0.2, t1: 3.45, y0: 0.65, y1: 2.8, col: STONE, fascia: 0.75}], doors: twoDoors([3.6, 4.35], [4.55, 5.25], 'green')}, pipe: 0.1});
+  banded(b, f(6), {k: PALE, c: [0.66, 2.5, 4.45], arched: false, wide: [{t: 5.05, w: 1.6}], g: {col: STONE, paint: [[0.05, 5.4]], shops: [{t0: 0.45, t1: 4.82, y0: 0.65, y1: 2.8, col: STONE, fascia: 0.75}], doors: [{t0: 4.95, t1: 5.75, leaf: 'green'}]}, pipe: 0.1});
   // no. 82 and the Bilderdijkkade: the brewery's cafe on the corner, orange awnings all round
   {
     const back: P2 = R[7][1], c0: P2 = [-38.15, 28.49], c1: P2 = [-36.22, 29.3], k = PALE, AWN: Col = 'red', side = 'Bilderdijkkade';

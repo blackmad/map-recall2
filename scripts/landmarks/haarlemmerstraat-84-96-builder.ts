@@ -84,8 +84,8 @@ export function buildHaarlemmerstraat8496(_w: number, _d: number, b: BuildingToo
 
   // ---- 84: the neck gable with carved wings
   const H84 = q.house(rings[0], 20.51, 26.38), b84 = [1.08, 2.8, 4.7], a84 = 2.82, r84 = [pair(4.65, 6.51), pair(7.67, 9.49)];
-  const f84 = front('w204', H84.L, [[3.91, C.slateBlue], [99, C.dkbrown]], [...cells(b84, 1.3, r84, SASH(1, 2)), at(0.78, 0.84, [0.14, 3.3], DOOR(2.19)), shop(1.4, 4.5, 0.12, 3.32, [3.4, 3.69]), at(5.12, 0.84, [0.14, 3.3], DOOR(2.19))], (t, F) => {
-    shopFrame(t, F, [3.37, 3.72, 3.89], [[0.17, 0.3], [1.3, 0.14], [4.6, 0.14], [F.len - 0.15, 0.26]], {pier: C.slateBlue, fascia: C.slateBlue, cornice: C.slateBlue}, {proj: 0.3});
+  const f84 = front('w204', H84.L, [[3.91, C.slateBlue], [99, C.dkbrown]], [...cells(b84, 1.3, r84, SASH(1, 2)), at(0.78, 0.84, [0.14, 3.3], DOOR(2.19)), shop(1.4, 5.6, 0.12, 3.32, [3.4, 3.69])], (t, F) => {
+    shopFrame(t, F, [3.37, 3.72, 3.89], [[0.17, 0.3], [1.3, 0.14], [F.len - 0.15, 0.26]], {pier: C.slateBlue, fascia: C.slateBlue, cornice: C.slateBlue}, {proj: 0.3});
     heads(t, F, b84, 1.3, r84, C.dkbrown);
     scrollNeckGable(t, F.f, gable(F.len, a84, 1.02, 10.79, 12.69, 12.97, 0.24, 1.32, 13.9), {brick: C.dkbrown, stone: C.white, frame: C.frame, scroll: 0.36, wingTop: 0.2, tympanum: C.dkbrown, crownHalf: 1.12, crest: {kind: 'palmette', h: 0.95}});
     faceWindow(t, F, a84, 10.65, 1.25, 1.21, 0.05, {frame: C.frame, dark: C.dark}); slab(t, F.f, a84, 10.79, 0.07, 1.07, 0.03, C.frame, 0.15); drawHoistBeam(t, F, a84, 12.46, {c: C.white, reach: 1.5, out: 0.05});

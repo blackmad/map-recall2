@@ -38,13 +38,13 @@ export function buildVijzelgracht5163(_w: number, _d: number, b: BuildingTools) 
     for (const [q, wd] of signs) s(q, 2.78, wd, 0.42, 0.13, C.green);
   }); };
   const cols = [0.98, 2.33, 3.44, 4.74, 5.84, 7.18, 8.28, 9.4, 10.5, 11.84, 12.94, 14.24, 15.34, 16.64], piers = [0.24, 2.62, 5.02, 7.42, 9.82, 12.24, 14.62, 17.3];
-  const f51 = office('s300a', L(0), cols, piers, piers.slice(0, -1).flatMap((p, k): Win[] => (k === 2 || k === 5 ? [at(p + 1.2, 1.5, [0.12, 2.56], DOORD(2.2))] : [shopBay(p + 0.26, piers[k + 1] - 0.26, [0.42, 2.6], [2.8, 3.18], 0.14)])), [[2.62, 4.4]]);
+  const f51 = office('s300a', L(0), cols, piers, piers.slice(0, -1).flatMap((p, k): Win[] => (k === 3 || k === 5 ? [at(p + 1.2, 1.5, [0.12, 2.56], DOORD(2.2))] : [shopBay(p + 0.26, piers[k + 1] - 0.26, [0.42, 2.6], [2.8, 3.18], 0.14)])), [[2.62, 4.4]]);
   const LN = line(north, P(X[0], 0)), n51 = office('n20a', LN, [2.1, 3.36, 4.42, 5.76, 6.84, 8.18].map(v => v * LN.L / 8.8), [0.22, 3.95, 6.2, LN.L - 0.2], [at(1.6, 1.3, [0.12, 2.56], DOORD(2.2)), shopBay(4.2, 5.95, [0.42, 2.6]), shopBay(6.45, LN.L - 0.45, [0.42, 2.6])], [[5.1, 1.9]]);
 
   // ---- 59
   const w59 = [at(2.0, 2.34, [6.72, 8.18], SASH(3, 1)), at(2.0, 2.34, [9.44, 10.94], SASH(3, 1)), at(2.0, 1.52, [4.0, 5.5], SASH(2, 1))];
   // the awning hangs high (its valance ends near 2.6 m), the name is on the glass under it
-  const f59 = front('s300b', L(1), [[3.5, C.white], [99, C.h59]], [...w59, shopBay(0.55, 1.5, [0.5, 2.32]), at(2.02, 0.76, [0.12, 2.3], SASH(1, 1)), shopBay(2.55, 3.5, [0.5, 2.32])], (t, F) => {
+  const f59 = front('s300b', L(1), [[3.5, C.white], [99, C.h59]], [...w59, shopBay(0.4, 3.54, [0.5, 2.32])], (t, F) => {
     const s = S(t, F); for (const w of w59) { s(w.s, w.y[0] - 0.1, w.w + 0.24, 0.1, 0.12, C.iron); s(w.s, w.y[1], w.w + 0.12, 0.07, 0.07, C.white); const n = w.w > 2 ? 3 : 2; for (let k = 0; k < n; k++) if (n === 2 || k === 1) s(w.s + (k - (n - 1) / 2) * w.w / n, w.y[1] - 0.3, w.w / n - 0.18, 0.24, 0.05, C.block, -0.12); }
     for (const [q, w] of [[0.26, 0.46], [F.len - 0.42, 0.46]] as V2[]) for (let k = 0; k < 14; k++) s(q, 3.96 + k * 0.62, w, 0.3, 0.035, C.block); longBand(t, F, 0.4, F.len - 0.4, 11.72, 11.84, 0.12, C.block); for (const q of [0.62, 2.04, 3.46]) s(q, 11.9, 0.3, 0.36, 0.05, C.dark); longBand(t, F, 0, F.len, 12.42, 12.62, 0.16, C.h61); drawHoistBeam(t, F, 2.0, 12.72, {c: C.block, reach: 1.4, out: 0.06});
     s(2.12, 3.2, 3.68, 0.14, 0.15, C.white);

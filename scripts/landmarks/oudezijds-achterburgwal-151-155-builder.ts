@@ -315,8 +315,7 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
         s: [0, 4.16],
         bands: [[99, C.oh12]],
         wins: [
-          shopBay(m12, 1.8, 2.4, 1.0, 4.3),
-          win(m12, 3.55, 0.9, 0.6, 4.2, DOOR([3.0], C.dark, C.shop)),
+          shopBay(m12, 2.76, 3.85, 1.0, 4.3),
           ...[1.44, 3.36].flatMap(s => [[5.4, 7.6], [8.4, 10.5], [11.4, 13.3], [14.3, 15.9]].map(([y0, y1]) => win(m12, s, 1.35, y0, y1, SASH(2, 2)))),
         ],
       },
@@ -325,8 +324,7 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
         bands: [[99, C.oh8]],
         wins: [
           win(m8, 10.1, 0.8, 0.6, 4.0, DOOR([], C.dark, C.shop)),
-          shopBay(m8, 11.75, 1.9, 1.0, 3.5),
-          win(m8, 13.15, 0.55, 0.6, 4.0, DOOR([], C.dark, C.shop)),
+          shopBay(m8, 11.97, 2.62, 1.0, 3.5),
           win(m8, 11.55, 3.4, 4.75, 5.35, {...SASH(8, 1, C.shop), depth: 0.15}),
           ...[10.0, 12.55].flatMap(s => [[6.7, 9.0], [9.9, 12.3]].map(([y0, y1]) => win(m8, s, 1.55, y0, y1, SASH(2, 2)))),
           win(m8, 11.15, 1.6, 13.2, 14.8, SASH(4, 2)),
@@ -338,9 +336,7 @@ export function buildOudezijdsAchterburgwal151155(_w: number, _d: number, b: Bui
         bands: [[m6.y(1.3), C.plinth], [99, C.oh6]],
         wins: [
           win(m6, 14.65, 0.65, 0.9, 3.6, DOOR([], C.redDoor, C.stone)),
-          shopBay(m6, 15.9, 1.3, 1.4, 3.7),
-          win(m6, 17.05, 0.75, 0.9, 3.6, DOOR([], C.redDoor, C.stone)),
-          shopBay(m6, 18.25, 1.4, 1.4, 3.7),
+          shopBay(m6, 17.0, 3.7, 1.4, 3.7),
           ...[15.9, 18.25].map(s => win(m6, s, 1.3, 3.9, 4.6, {...SASH(1, 1, C.stone), depth: 0.12, back: C.dark})),
           ...[15.1, 16.8, 18.4].flatMap(s => [[5.9, 7.9], [8.7, 10.6]].map(([y0, y1]) => win(m6, s, 1.2, y0, y1, SASH(2, 2), {spring: y1 - 0.2, seg: 3, segmental: true}))),
         ],
