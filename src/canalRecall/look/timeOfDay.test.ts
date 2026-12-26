@@ -3,6 +3,7 @@ import test from 'node:test';
 import { glassViewGlsl } from './glassReflect.js';
 import { TIME, TIME_LOOKS, timeLookOf, timeOfDayFrom } from './timeOfDay.js';
 import { LIT, nearestLamps, StreetLights } from '../rendererShared/streetLights.js';
+import { defaultPreferences, parsePreferences, rideInLight } from '../game/preferences.js';
 import * as THREE from 'three';
 
 test('day unless the address asks for another time', () => {
@@ -47,4 +48,19 @@ test('the count of real lights never changes, so no material is built again on t
   s.set('a', []); s.set('b', []);
   assert.equal(s.update(0, 0, 900, place), false);
   assert.ok(s.lights.every((l: { intensity: number }) => l.intensity === 0));
+});
+
+test('another light starts the same ride on a fresh page, once', () => {
+  const surprise = { light: 'night', routePattern: 'surprise' } as const;
+  assert.equal(rideInLight(surprise, null, undefined, '', false), '?ride=go');
+  assert.equal(rideInLight(surprise, null, 'night', '', false), null);
+  assert.equal(rideInLight({ ...surprise, light: 'day' }, null, 'night', '?x=1', false), '?x=1&ride=go');
+  assert.equal(rideInLight({ ...surprise, routePattern: 'free' }, 'jordaan', 'day', '?at=1,2', false), '?ride=free');
+  assert.equal(rideInLight(surprise, 'jordaan', 'day', '', false), '?tour=jordaan');
+  assert.equal(rideInLight(surprise, null, 'day', '?time=golden', false), null, 'an address that names a light keeps it');
+  assert.equal(rideInLight(surprise, null, 'day', '', true), null, 'phones stay on day');
+  const zoom = { min: 0.1, max: 1.3, defaultZoom: 0.5 };
+  assert.equal(defaultPreferences(zoom).light, 'day');
+  assert.equal(parsePreferences({ light: 'golden' }, zoom).light, 'golden');
+  assert.equal(parsePreferences({ light: 'noon' }, zoom).light, 'day');
 });

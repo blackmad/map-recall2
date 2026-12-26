@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Ride at golden hour or at night",
+      "text": "There is a new choice called Light under More options. At golden hour the sun is low and warm, and people are home. At night the street lamps are lit where they really stand, shops and living rooms glow, and the water catches the light. Bright daylight stays the standard. For now only on computers.",
+      "where": [
+        4.887094,
+        52.382723
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-light-haarlemmerdijk-before.jpg",
+          "alt": "The Haarlemmerdijk in bright daylight",
+          "caption": "Haarlemmerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-haarlemmerdijk-after.jpg",
+          "alt": "The same street at night with lit shops and windows under a starry sky",
+          "caption": "Haarlemmerdijk, night — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-magere-brug-before.jpg",
+          "alt": "A lantern beside the Magere Brug and the Amstel in bright daylight",
+          "caption": "Magere Brug — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-magere-brug-after.jpg",
+          "alt": "The same quay at golden hour, the Amstel gold under a low sun",
+          "caption": "Magere Brug, golden hour — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Lighter windows on every street",
       "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",

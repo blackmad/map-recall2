@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Golden hour and night (2026-12-26)
+
+- **Why:** David on a list of ideas: "sure try it: Golden hour. A low evening sun with shops and living rooms lit from inside", "a nightime mode might be nice too". Shown on four streets, both approved on
+  a card. Under More options, "Light"; Bright stays the default. Computers only: phones and tablets stay on day while the crash there is open. `?time=golden|night` in the address wins.
+- **On top of the day, not beside it** (`look/timeOfDay.ts`): wall, paving and water tones are all fitted on the Bright light, so that fit is not touched. A time swaps the lights, tone curve and sky of the
+  shared frame and tells the glass and shop rooms whether the lamps are on. It is read once a page: by day every shader is the same text as before, and another light starts the ride on a fresh page
+  (`preferences.ts rideInLight`).
+- **Who is in:** a share of houses is home, and of their windows lit; a street room goes by its house, so the rooms behind the windows light as one. A hand-made model is one record for a whole row, so its panes
+  go one by one.
+- **Lamps** (`rendererShared/streetLights.ts`, night only): at the places the furniture layers draw them. The four nearest are real lights, always four, so no material is built again on the way; one that leaves fades over 7 m.
+  The others lay a soft round on the street in one draw, and all heads shine in one more. The layers count metres on the mean earth radius and the shared frame on the equator's: 0.8 m apart at the Magere Brug.
+- **Under the horizon** the sky takes the street's own tone at these hours, or a hair crack between two pavings shines.
+- **Cost, counted** (`perf:quick`): day unchanged; golden hour 1 draw more, night 3, on 376 and 445. TIMING_LINE
+
 ## Lighter window glass, a window at a time on models too (2026-12-25)
 
 - **Why:** David on four fronts (Brouwersgracht 86, Kalkmarkt 1-6, a street in West, Oude Waal 17-21): "looks a bit heavy", "something busy". Beside flat street photos

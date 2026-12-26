@@ -11,8 +11,8 @@ import type { TimeLook } from '../look/timeOfDay.js';
 /** One lamp in the layers' metres (east, north from the city's origin): its head's height and the ground under it. */
 export interface LampAt { readonly x: number; readonly y: number; readonly z: number; readonly ground: number }
 
-/** Real lights at once. A constant number: three.js builds every lit program for it. */
-export const LIT = 6;
+/** Real lights at once, a constant number: three.js builds every lit program for it. Each costs about 0.3 ms a frame on David's Mac at the Amstel. */
+export const LIT = 4;
 /** Metres over which the farthest of the nearest gives way to the next. */
 const YIELD_M = 7;
 const REACH_M = 260, POOL_M = 7.5, REBUILD_M = 12, LIGHT_REACH_M = 21;
