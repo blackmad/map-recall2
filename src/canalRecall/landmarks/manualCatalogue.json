@@ -481922,5 +481922,412 @@
     ]
    ]
   }
+ },
+ {
+  "id": "koninkrijkszaal-breedveld",
+  "name": "Koninkrijkszaal Breedveld",
+  "modelUrl": "./models/koninkrijkszaal-breedveld.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012239394"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93385385,
+    52.39587866
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 29.5,
+   "widthMetres": 21.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.93385385,
+    52.39587866
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012239394 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 5.4,
+  "galleryView": {
+   "yawDeg": 33,
+   "pitchDeg": 10
+  },
+  "bagYear": 2010,
+  "materialOverrides": {
+   "brick": "#62484a",
+   "greyBrick": "#4a4446",
+   "dark": "#3b383a",
+   "sandstone": "#a5a39c",
+   "white": "#dcddd8",
+   "glass": "#48545c",
+   "slate": "#55575a",
+   "stone": "#8d9294"
+  },
+  "attribution": {
+   "title": "Koninkrijkszaal Breedveld",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9337619,
+      52.3959302
+     ],
+     [
+      4.9338313,
+      52.3959024
+     ],
+     [
+      4.933834,
+      52.3959049
+     ],
+     [
+      4.9338719,
+      52.3958897
+     ],
+     [
+      4.933824,
+      52.3958449
+     ],
+     [
+      4.9337567,
+      52.3957821
+     ],
+     [
+      4.9338809,
+      52.3957323
+     ],
+     [
+      4.9340659,
+      52.3959048
+     ],
+     [
+      4.9338339,
+      52.3959977
+     ],
+     [
+      4.9337619,
+      52.3959302
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "al-houda-moskee",
+  "name": "Al Houda Moskee",
+  "modelUrl": "./models/al-houda-moskee.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012128930"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.94405854,
+    52.4015233
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 37.8,
+   "widthMetres": 35.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.94405854,
+    52.4015233
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012128930 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 5.3,
+  "galleryView": {
+   "yawDeg": 303,
+   "pitchDeg": 10
+  },
+  "bagYear": 1974,
+  "materialOverrides": {
+   "brick": "#746258",
+   "blue": "#1f5f9e",
+   "white": "#dcddd8",
+   "glass": "#48545c",
+   "bronze": "#1f5f9e",
+   "concrete": "#cfd2d1",
+   "slate": "#55575a",
+   "stone": "#b4b8b8"
+  },
+  "attribution": {
+   "title": "Al Houda Moskee",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9442839,
+      52.4016047
+     ],
+     [
+      4.944237,
+      52.4016233
+     ],
+     [
+      4.9442097,
+      52.4015977
+     ],
+     [
+      4.9441854,
+      52.4016074
+     ],
+     [
+      4.9441695,
+      52.4015925
+     ],
+     [
+      4.9441321,
+      52.4016075
+     ],
+     [
+      4.944148,
+      52.4016224
+     ],
+     [
+      4.9439863,
+      52.4016869
+     ],
+     [
+      4.9439237,
+      52.4016287
+     ],
+     [
+      4.9439901,
+      52.4016022
+     ],
+     [
+      4.9439497,
+      52.4015644
+     ],
+     [
+      4.9439076,
+      52.4015812
+     ],
+     [
+      4.9438802,
+      52.4015555
+     ],
+     [
+      4.9438558,
+      52.4015653
+     ],
+     [
+      4.9437935,
+      52.401507
+     ],
+     [
+      4.9438173,
+      52.4014972
+     ],
+     [
+      4.9437896,
+      52.4014711
+     ],
+     [
+      4.9438322,
+      52.4014543
+     ],
+     [
+      4.9438161,
+      52.4014393
+     ],
+     [
+      4.9439113,
+      52.4014011
+     ],
+     [
+      4.9439274,
+      52.4014161
+     ],
+     [
+      4.9439648,
+      52.401401
+     ],
+     [
+      4.9439488,
+      52.4013861
+     ],
+     [
+      4.9440442,
+      52.4013478
+     ],
+     [
+      4.9441068,
+      52.4014065
+     ],
+     [
+      4.9440403,
+      52.401433
+     ],
+     [
+      4.9440837,
+      52.4014736
+     ],
+     [
+      4.9440592,
+      52.4014833
+     ],
+     [
+      4.9440839,
+      52.4015066
+     ],
+     [
+      4.9442413,
+      52.401444
+     ],
+     [
+      4.9443033,
+      52.4015023
+     ],
+     [
+      4.944279,
+      52.4015122
+     ],
+     [
+      4.9443068,
+      52.4015378
+     ],
+     [
+      4.9442652,
+      52.4015547
+     ],
+     [
+      4.9442807,
+      52.4015693
+     ],
+     [
+      4.9442563,
+      52.4015791
+     ],
+     [
+      4.9442839,
+      52.4016047
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "emir-sultan-moskee",
+  "name": "Emir Sultan Moskee",
+  "modelUrl": "./models/emir-sultan-moskee.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012119483"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.9440399,
+    52.40050439
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 32.3,
+   "widthMetres": 42.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.9440399,
+    52.40050439
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012119483 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 3.8,
+  "galleryView": {
+   "yawDeg": 213,
+   "pitchDeg": 10
+  },
+  "bagYear": 1968,
+  "materialOverrides": {
+   "concrete": "#c6c9c6",
+   "dark": "#2f323c",
+   "red": "#a32f28",
+   "white": "#dcddd8",
+   "glass": "#48545c",
+   "greyBrick": "#7d8884",
+   "slate": "#55575a",
+   "stone": "#c0c3bc",
+   "sandstone": "#d5d2ca",
+   "blue": "#2b4a86"
+  },
+  "attribution": {
+   "title": "Emir Sultan Moskee",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9437012,
+      52.4003699
+     ],
+     [
+      4.9438413,
+      52.4003143
+     ],
+     [
+      4.9440344,
+      52.4004966
+     ],
+     [
+      4.9442341,
+      52.4004172
+     ],
+     [
+      4.9443255,
+      52.4005027
+     ],
+     [
+      4.9441881,
+      52.4005572
+     ],
+     [
+      4.944152,
+      52.400523
+     ],
+     [
+      4.9440919,
+      52.4005474
+     ],
+     [
+      4.9440932,
+      52.4005487
+     ],
+     [
+      4.9439508,
+      52.4006051
+     ],
+     [
+      4.9439166,
+      52.4005729
+     ],
+     [
+      4.9439173,
+      52.4005726
+     ],
+     [
+      4.9437012,
+      52.4003699
+     ]
+    ]
+   ]
+  }
  }
 ]

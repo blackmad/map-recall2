@@ -1,0 +1,163 @@
+{
+ "schemaVersion": 1,
+ "id": "emir-sultan-moskee",
+ "pand": "0363100012119483",
+ "brief": "scripts/landmarks/emir-sultan-moskee-brief.md",
+ "signature": [
+  "es-roof",
+  "es-boards"
+ ],
+ "walls": [
+  {
+   "tag": "w01-303",
+   "bearing": 303,
+   "lengthM": 31.2,
+   "centre": [
+    4.943829,
+    52.4004895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-123",
+   "bearing": 123,
+   "lengthM": 24.1,
+   "centre": [
+    4.9439405,
+    52.400408
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-34",
+   "bearing": 34,
+   "lengthM": 16.4,
+   "centre": [
+    4.9440545,
+    52.400566
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-214",
+   "bearing": 214,
+   "lengthM": 16.3,
+   "centre": [
+    4.944137,
+    52.400459
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-123",
+   "bearing": 123,
+   "lengthM": 11.4,
+   "centre": [
+    4.9442825,
+    52.400462
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-213",
+   "bearing": 213,
+   "lengthM": 11.3,
+   "centre": [
+    4.943774,
+    52.4003445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-33",
+   "bearing": 33,
+   "lengthM": 11.1,
+   "centre": [
+    4.9442595,
+    52.400532
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_10-07-36_00845",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "es-roof",
+     "kind": "other",
+     "where": "flat white roof standing out over red posts",
+     "approxSizeM": [
+      27.6,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_10-07-36_00848",
+     "how": "ROOF in the builder"
+    },
+    {
+     "id": "es-boards",
+     "kind": "other",
+     "where": "two sign boards on the white wall beside the entrance",
+     "approxSizeM": [
+      1.6,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_10-07-36_00848",
+     "how": "boxes on the entrance wall"
+    }
+   ]
+  },
+  {
+   "tag": "w08-303",
+   "bearing": 303,
+   "lengthM": 4.5,
+   "centre": [
+    4.944173,
+    52.400542
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -24476,34 +24476,19 @@
       "version": "c831f0fc7b75b1f5",
       "dateSource": "asset-update"
     },
-    "zandkasteel-oost": {
-      "updatedAt": "2026-12-26T14:13:40.534Z",
-      "version": "8bd4d98a17c82829",
+    "al-houda-moskee": {
+      "updatedAt": "2026-12-26T14:37:08.490Z",
+      "version": "bd43da47fe89df8c",
       "dateSource": "asset-update"
     },
-    "zandkasteel-oost.lod1": {
-      "updatedAt": "2026-12-26T14:04:12.782Z",
-      "version": "63007e5736a87fb4",
+    "emir-sultan-moskee": {
+      "updatedAt": "2026-12-26T14:38:49.494Z",
+      "version": "9ccdb0af45f61f58",
       "dateSource": "asset-update"
     },
-    "zandkasteel-oost.lod2": {
-      "updatedAt": "2026-12-26T14:04:16.890Z",
-      "version": "2146beabfab3f258",
-      "dateSource": "asset-update"
-    },
-    "zandkasteel-west": {
-      "updatedAt": "2026-12-26T14:13:43.158Z",
-      "version": "d921b9b280268816",
-      "dateSource": "asset-update"
-    },
-    "zandkasteel-west.lod1": {
-      "updatedAt": "2026-12-26T14:04:12.946Z",
-      "version": "dc3d92749e8a61d4",
-      "dateSource": "asset-update"
-    },
-    "zandkasteel-west.lod2": {
-      "updatedAt": "2026-12-26T14:04:19.794Z",
-      "version": "98b5329740575777",
+    "koninkrijkszaal-breedveld": {
+      "updatedAt": "2026-12-26T14:39:30.250Z",
+      "version": "f3fc3e7598d3d8de",
       "dateSource": "asset-update"
     }
   }

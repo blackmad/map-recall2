@@ -21748,32 +21748,36 @@
    "cap": 400
   }
  },
- "zandkasteel-oost": {
-  "sourceHash": "8bd4d98a17c82829",
-  "buildVersion": 3,
-  "bytes": 443884,
-  "triangles": 31108,
-  "far": true,
+ "koninkrijkszaal-breedveld": {
   "lod2": {
-   "sourceHash": "8bd4d98a17c82829",
+   "sourceHash": "f3fc3e7598d3d8de",
    "buildVersion": 6,
-   "bytes": 48280,
-   "triangles": 2086,
-   "cap": 900
+   "bytes": 16788,
+   "triangles": 750
   }
  },
- "zandkasteel-west": {
-  "sourceHash": "d921b9b280268816",
-  "buildVersion": 3,
-  "bytes": 389160,
-  "triangles": 27371,
-  "far": true,
+ "al-houda-moskee": {
+  "sourceHash": "bd43da47fe89df8c",
+  "buildVersion": 2,
+  "bytes": 38516,
+  "triangles": 1641,
   "lod2": {
-   "sourceHash": "d921b9b280268816",
+   "sourceHash": "bd43da47fe89df8c",
    "buildVersion": 6,
-   "bytes": 40032,
-   "triangles": 1745,
-   "cap": 900
+   "bytes": 15232,
+   "triangles": 610
+  }
+ },
+ "emir-sultan-moskee": {
+  "sourceHash": "9ccdb0af45f61f58",
+  "buildVersion": 2,
+  "bytes": 69068,
+  "triangles": 3464,
+  "lod2": {
+   "sourceHash": "9ccdb0af45f61f58",
+   "buildVersion": 6,
+   "bytes": 27968,
+   "triangles": 1500
   }
  }
 }
