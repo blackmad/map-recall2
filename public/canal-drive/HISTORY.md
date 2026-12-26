@@ -134,6 +134,11 @@ the 2025 street photo, two of them citywide.
 - Left out until their builder is looked at (a rebuild differs from the model in the game): midwest, petruskerk, oba-staatsliedenbuurt, amsterdam-pipe-museum, kesbeke-shop.
 - Door pieces of all batches carry their own material name (`leafpaint-`): as `decal-` they counted as lettering, and `check:shop-signs` read panels as hidden
   shop names. SIMYO (KPN Teleport) and BIOSCOOP (De Roode Bioscoop) moved a few centimetres clear of a window bar and the console.
+- After the merge with group 15: eleven models that reached main in the meantime start in `flat-doors.known.json` with the patches they came with (63 on ten new
+  models, one more on driekoningenstraat-1-17). They are first in line for the next batch.
+- Group 16 lands 33 more new models beside the check; they start in the list with their 130 patches too, and are next in line.
+- `check:model-flicker` named seven of the dressed models. Six are under its limit now and voc-kade-600 is lower than before; the roof edge of beest-boulders and voc-kade-600 stood level with the roof and ends
+  6 cm above it. `resolve-file.ts` kept a result that only lowered the flicker without counting its openings: it counts them now.
 
 ## Black doorways, batch 2: 72 more models (2026-12-25)
 
