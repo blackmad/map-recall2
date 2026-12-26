@@ -11,7 +11,7 @@ import type { PosterName } from './shopArt.js';
 export const FILL: Readonly<Record<Kind, number>> = {
   dental: 0.3, practice: 0.35, tanning: 0.45, massage: 0.45, vacant: 1, redLight: 1, laundry: 0.7, office: 0.5, telecom: 0.5, hotel: 0.55,
   jeweller: 0.45, gallery: 0.8, boutique: 0.55, lingerie: 0.75, bags: 0.55, tailor: 0.6, optician: 0.6, hairdresser: 0.65, beautySalon: 0.45, tattoo: 0.6,
-  shoes: 0.6, sports: 0.65, kids: 0.65, secondHand: 0.8, pianos: 0.4, guitars: 0.7, instruments: 0.6, synths: 0.75, drums: 0.7, violins: 0.6, brass: 0.6, artSupplies: 0.7, yarnShop: 0.65, furniture: 0.6, bedroom: 0.5, lighting: 0.75,
+  shoes: 0.6, sports: 0.65, kids: 0.65, secondHand: 0.8, pianos: 0.4, guitars: 0.7, instruments: 0.6, synths: 0.75, drums: 0.7, violins: 0.6, brass: 0.6, artSupplies: 0.7, yarnShop: 0.65, furniture: 0.6, bedroom: 0.5, lighting: 0.6,
   cafe: 0.7, coffeeBar: 0.65, coffeeshop: 0.6, restaurant: 0.75, tapas: 0.75, pizzeria: 0.75, japanese: 0.7, asian: 0.75, indian: 0.75, grill: 0.7, brownBar: 0.8, cocktailBar: 0.7, queerBar: 0.8,
   takeaway: 0.7, doner: 0.7, snackWall: 0.8, iceCream: 0.65, warung: 0.7, bakery: 0.65, pastryShop: 0.55, cheeseShop: 0.7, butcher: 0.6, fishmonger: 0.6, deli: 0.65, nutShop: 0.65, teaShop: 0.65, roastery: 0.65, wineShop: 0.7,
   albertHeijn: 1, supermarket: 1, discounter: 1, organicShop: 1, grocery: 0.85, toko: 0.95, greengrocer: 0.8, tobacco: 0.75, smartshop: 0.65, souvenir: 0.75, toys: 0.75, books: 0.8, cards: 0.7, records: 0.7, candy: 0.7,

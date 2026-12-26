@@ -76,3 +76,17 @@ test('every trade read by hand stands in the extract, and fronts at odds with th
   const apart: string[] = read('data/retail-ground/settled-trades.json').apart; assert.ok(apart.length <= APART_MAX, `${apart.length} fronts at odds, ${APART_MAX} known`);
   assert.ok(worldsApart('toko', 'hairdresser') && worldsApart('famServices', 'daycare') && !worldsApart('cafe', 'coffeeBar') && !worldsApart('famGoods', 'boutique'));
 });
+
+test('a restaurant, a takeaway and a boutique are named for what they sell (David 2026-12-25: "do we really have 1400 eateries with no more specific category?")', () => {
+  for (const [name, fsq, osm, kind] of [
+    ['DE AARDIGE PERS', ['Persian Restaurant'], {}, 'mezze'], ['SALUT', ['French Restaurant', 'Wine Bar'], { cuisine: 'french' }, 'bistro'], ['BEATZZA', [], { cuisine: 'pizza' }, 'pizzeria'], ['WIJNBAR CLOS', ['Bar'], {}, 'wineBar'],
+    ['LUNCHCAFÉ WATERLOO', [], {}, 'cafe'], ['EETCAFÉ X', ['Restaurant'], {}, 'brownBar'], ['PESCA', ['Seafood Restaurant'], { cuisine: 'fish;seafood' }, 'bistro'],
+    // The tag a person set outranks the listing.
+    ['X', ['Italian Restaurant'], { cuisine: 'greek' }, 'mezze'],
+  ] as Array<[string, string[], Record<string, string>, Kind]>) assert.deepEqual(at('eatery', name, fsq, { amenity: 'restaurant', ...osm }), { kind }, name);
+  assert.equal(at('eatery', 'CLANDESTINO', ['Restaurant'], { amenity: 'restaurant' }), null);
+  assert.equal(at('takeaway', 'HET FRIETHUYS', ['Fast Food Restaurant'], { amenity: 'fast_food', cuisine: 'friture;burger' }), null);
+  assert.deepEqual(at('takeaway', 'MAOZ', ['Falafel Restaurant'], {}), { kind: 'doner' });
+  assert.deepEqual(at('boutique', 'OGER', ["Men's Store"], { shop: 'clothes' }), { kind: 'menswear' });
+  assert.equal(at('boutique', 'BOTH', ["Men's Store", "Women's Store"], { shop: 'clothes' }), null);
+});

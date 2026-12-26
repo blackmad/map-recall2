@@ -1,5 +1,6 @@
 // Live retail in custom buildings (`?retailBays=1`): a covered pand's open bay takes the live front into `<id>:bay`.
 // Named regression pattern after modelFronts.test.ts (Giant, Overtoom 197).
+import { SANS_PAGE } from '../retailLogos.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildChunk } from '../threeBuildingMesh.js';
@@ -31,7 +32,7 @@ test('off: nothing drawn and byte-identical; on: the live front in its own range
   let xMin = Infinity, xMax = -Infinity, zMax = -Infinity, lettered = 0;
   for (let i = r!.start; i < r!.start + r!.count; i++) {
     xMin = Math.min(xMin, on.positions[i * 3]); xMax = Math.max(xMax, on.positions[i * 3]); zMax = Math.max(zMax, on.positions[i * 3 + 2]);
-    if (on.layers[i] === 200) lettered++;
+    if (on.layers[i] === 200 + SANS_PAGE) lettered++;
   }
   assert.ok(xMin > 0.9 && xMax < 11.1 + 0.6, `front within the bay: x ${xMin.toFixed(2)}..${xMax.toFixed(2)}`);
   assert.ok(zMax < 3.6 + 1.2, `front top ${zMax.toFixed(2)} m under the lintel (plus props/awning)`);
@@ -75,7 +76,7 @@ test('Ceintuurbaan 99 (Toverschaar): an 11-letter name fits a 3.4 m bay, since a
     const c = buildChunk([tailor], origin, 'walls', streets);
     const r = c.ranges.find(x => x.id.endsWith(RETAIL_BAY_SUFFIX))!;
     let lettered = 0;
-    for (let i = r.start; i < r.start + r.count; i++) if (c.layers[i] === 200) lettered++;
+    for (let i = r.start; i < r.start + r.count; i++) if (c.layers[i] === 200 + SANS_PAGE) lettered++;
     assert.ok(lettered > 0, 'TOVERSCHAAR is lettered');
     const [p] = bayFronts([narrow], { template: 'tailor', at: ll(2.7, -0.3), word: 'TOVERSCHAAR' }, origin);
     assert.equal(p.front.meet, 'both');
@@ -101,7 +102,7 @@ test('raised bay (Baarsjesweg 310-312, 1.0 m sill): the front stands on its sill
     let inWallLow = 0, zMax = -Infinity, roomFloor = Infinity, lettered = 0;
     for (let i = r.start; i < r.start + r.count; i++) {
       const x = c.positions[i * 3], y = c.positions[i * 3 + 1], z = c.positions[i * 3 + 2];
-      if (c.layers[i] === 200) lettered++;
+      if (c.layers[i] === 200 + SANS_PAGE) lettered++;
       if (x < 1 || x > 11) continue;
       // The front's plane and what stands in the void (posts and riser 0.1 m proud of the inset front at most).
       if (y > -0.1 && z < 1.0 - 1e-3) inWallLow++;

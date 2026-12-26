@@ -36,7 +36,7 @@ const WORDS: Partial<Record<RetailTemplate, string>> = {
   jeweller: 'KENNETH', furnishing: 'HUIS & STIJL', laundry: 'SUPERVORM',
   fishmonger: 'MOLENAAR', gallery: 'GALERIE PRINS', famHoreca: 'DE KROON',
   famGoods: 'WINKEL', famServices: 'STUDIO WEST', famHealth: 'FYSIOWEST',
-  famFood: 'OLIJCK', coffeeBar: 'TRAKTEREN', hotel: 'AMBASSADE',
+  famFood: 'OLIJCK', coffeeBar: 'TRAKTEREN', hotel: 'HOTEL PRINSEN',
   dentalClinic: 'TANDARTS JORDAAN', fitness: 'STUDIO KRACHT', homeShop: 'DE KASSTUGA',
   deli: 'CAULILS', wineShop: 'CHABROL', electronics: 'RADIO HOLI',
   hardware: 'GUNTERS & MEUSER', opticien: 'BRILLENHUIS', tailor: 'ATELIER GOUD',

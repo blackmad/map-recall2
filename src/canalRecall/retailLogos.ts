@@ -97,6 +97,7 @@ export function glyphCellBox(): { x: number; y: number; w: number; h: number } {
  */
 export type GlyphQuad = { ch: string; a0: number; a1: number; rect: [number, number, number, number]; z?: readonly [number, number]; /** Pages past the first logo page. */ page: number };
 /** The cell a sans letter is drawn in on the condensed face's page (scripts/retail-real/add-sans-letters.ts), px: 2.4 times the logo page's. */
+export const SANS_PAGE = TYPE_BASE + TYPE_FACES.indexOf('condensed');
 export const SANS_CELL = { w: 61.44, h: 76.8 } as const;
 const sansRect = ([x, y, w, h]: readonly [number, number, number, number]): [number, number, number, number] => [x / 512, 1 - (y + h) / 512, (x + w) / 512, 1 - y / 512];
 
@@ -130,7 +131,7 @@ const MARKS: Readonly<Record<string, Array<{ slot: keyof typeof ACCENT_SLOTS; fl
  */
 export function glyphLayout(word: string, sharp = retailRealOn()): { quads: GlyphQuad[]; width: number } {
   const box = glyphCellBox(), gw = box.w / GLYPH_GRID.cols, gh = box.h / GLYPH_GRID.rows, quads: GlyphQuad[] = [];
-  const cellAspect = gw / gh, page = sharp ? TYPE_BASE + TYPE_FACES.indexOf('condensed') : 0;
+  const cellAspect = gw / gh, page = sharp ? SANS_PAGE : 0;
   const slotXY = (i: number) => [box.x + (i % GLYPH_GRID.cols) * gw, box.y + Math.floor(i / GLYPH_GRID.cols) * gh] as const;
   let x = 0;
   for (const raw of [...word.toUpperCase()]) {
