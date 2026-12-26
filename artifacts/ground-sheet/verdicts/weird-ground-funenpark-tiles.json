@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-funenpark-tiles",
+ "sheet": "weird-ground-20261225",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "irregular angular grey slabs in mixed tones match the real paving; 1 has plain rectangular slabs",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "64e75e9f11181a58dda7089a413229fb7229c3f2",
+   "after": "33b03307533a6e5a1cf900b54791bbbfbb87d03b"
+  }
+ ],
+ "answer": "weird-ground-20261225"
+}

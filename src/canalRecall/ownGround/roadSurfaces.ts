@@ -26,7 +26,7 @@
 // OSM stays for routing, paint and the fallback: covered ways (roadCells
 // coverWays) emit no bands; cells without the extract and the far ring keep bands.
 
-import { flipThin } from './flipThin.js';
+import { flipThin, RAIL_FLIPS } from './flipThin.js';
 import { darkLanePieces, type DarkLane } from './darkLanes.js';
 import { densify, densifyOnRelief, withoutJumps, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
@@ -238,8 +238,32 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
 export const DRAPE_MISS_M = 0.05, DRAPE_MISS_EDGE_M = 0.75, DRAPE_CALM_EDGE_M = 4;
 /** The same for a pavement or a square there: a piece of it under the deck shows its edge through the road above when it is cut finer (wayDecks.ts calmZones). */
 export const DRAPE_CALM_WALK_EDGE_M = 8;
+/** A stretch of a kerb on a deck of fewer stations than this (KERB_PROBE_STEP_M) is no part of its own. */
+const DECK_STRETCH_MIN = 3;
+/** A kerb of `n` steps cut where it goes on to a deck and off it: `on` the steps (1..n) on the deck, as pairs of the first and last station of each part. */
+export function deckStretches(n: number, on: readonly number[]): [number, number][] {
+  const deck = new Set(on), cuts = new Set([0, n]);
+  for (let i = 1; i <= n;) {
+    let j = i; while (j <= n && deck.has(j) === deck.has(i)) j++;
+    if (deck.has(i) && j - i >= DECK_STRETCH_MIN) { cuts.add(i - 1); cuts.add(j - 1); }
+    i = j;
+  }
+  const at = [...cuts].sort((a, b) => a - b);
+  return at.slice(1).map((b, i) => [at[i], b]);
+}
+
 /** The shortest piece of a kerb line cut for that reason (densifyOnRelief `minStep`), metres. */
 export const KERB_MISS_STEP_M = 0.5;
+
+const ALONG_M = 4;
+/** Does any triangle edge pass a place where `at` holds (tried every ALONG_M)? */
+function alongEdges(xy: ArrayLike<number>, tris: ArrayLike<number>, at: (x: number, y: number) => boolean): boolean {
+  for (let t = 0; t < tris.length; t++) {
+    const a = tris[t] * 2, b = tris[t % 3 === 2 ? t - 2 : t + 1] * 2, n = Math.max(1, Math.ceil(Math.hypot(xy[b] - xy[a], xy[b + 1] - xy[a + 1]) / ALONG_M));
+    for (let k = 0; k < n; k++) if (at(xy[a] + ((xy[b] - xy[a]) * k) / n, xy[a + 1] + ((xy[b + 1] - xy[a + 1]) * k) / n)) return true;
+  }
+  return false;
+}
 
 /**
  * Earcut triangles draped where the relief needs it: a triangle is split at its longest edge while that edge is
@@ -738,6 +762,8 @@ const COVER_EDGE_REACH_M = 0.5;
 export interface RoadBuildInput {
   /** Where a ground triangle is split for DRAPE_MISS_M only down to DRAPE_CALM_EDGE_M, and a kerb not at all: the road at the ends of decks over dry land; a pavement or a square down to DRAPE_CALM_WALK_EDGE_M (wayDecks.ts calmZones). */
   calm?: CalmZones;
+  /** Under or beside a railway's bridge: the ground there gets rounder triangles too (flipThin.ts). */
+  underRail?: (x: number, y: number) => boolean;
   /** false: nothing is split for DRAPE_MISS_M (groundFixes.ts `drapeMiss`). */
   drapeMiss?: boolean;
   /** The land surface the h = 0 polygons drape on (groundCell `onLand`). */
@@ -915,9 +941,34 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const ownDeck = (k: number): HeightFn | null => {
     if (!input.deckHeightFor || index.records[k].h < 1) return null;
     let f = ownDecks.get(k);
-    if (f === undefined) { const { flat, tris } = index.flatOf(k), own = input.deckHeightFor(flat, tris); ownDecks.set(k, f = own && memoHeight(own)); }
+    if (f === undefined) {
+      const { flat, tris } = index.flatOf(k);
+      let own = input.deckHeightFor(flat, tris);
+      // The survey cuts one path over a bridge into pieces. A piece that lies wholly under a higher bridge shows no jump of
+      // its own, the path it is part of does (the Eenhoornsluis cycle bridge, 52.382463, 4.889924: 7 m of it lay on the
+      // Haarlemmer Houttuinen above, notes 76b10d46 and 8dcca1ef).
+      const mates = own ? [] : deckMates(k);
+      if (mates.length) {
+        const all = [...flat], at = [...tris];
+        for (const j of mates) { const m = index.flatOf(j), base = all.length / 2; for (const v of m.flat) all.push(v); for (const t of m.tris) at.push(t + base); }
+        own = input.deckHeightFor(all, at);
+      }
+      ownDecks.set(k, f = own && memoHeight(own));
+    }
     return f;
   };
+  /** The deck polygons of the same class and level that share an edge (two corners) with this one. */
+  let deckCorners: Map<string, number[]> | null = null;
+  const cornerKey = (p: Vec2) => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
+  function deckMates(k: number): number[] {
+    if (!deckCorners) {
+      deckCorners = new Map();
+      for (let j = 0; j < index.records.length; j++) if (index.records[j].h >= 1) for (const p of index.ringsOf(j)[0] ?? []) { const key = cornerKey(p), list = deckCorners.get(key); if (!list) deckCorners.set(key, [j]); else if (!list.includes(j)) list.push(j); }
+    }
+    const rec = index.records[k], shared = new Map<number, number>();
+    for (const p of index.ringsOf(k)[0] ?? []) for (const j of deckCorners.get(cornerKey(p)) ?? []) if (j !== k && index.records[j].h === rec.h && index.drawClass(j) === index.drawClass(k)) shared.set(j, (shared.get(j) ?? 0) + 1);
+    return [...shared].filter(([, n]) => n >= 2).map(([j]) => j).sort((a, b) => a - b);
+  }
   /** A bridge kerb's: its polygons' own deck where every deck polygon beside it has one. */
   const ownDeckAt = (x: number, y: number): HeightFn | null => {
     if (!input.deckHeightFor) return null;
@@ -1108,8 +1159,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const flush = rec.f === 1 && !isLow(cls), lift = surfaceLift(cls, flush);
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
-    // The street under a canal bridge and the ground beside it (rounderNear).
-    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && atBridge(flat) ? flipThin(c, q, height) : q);
+    // The street under a canal bridge (rounderNear) or a railway's (underRail) and the ground beside it.
+    const byCanal = rec.h === 0 && atBridge(flat), byRail = rec.h === 0 && !far && !byCanal && !!input.underRail && alongEdges(flat, tris, input.underRail);
+    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (byCanal ? flipThin(c, q, height) : byRail ? flipThin(c, q, height, RAIL_FLIPS) : q);
     const walked = cls === 'foot' || cls === 'pedestrian', calmHere = walked ? input.calm?.walk : cls === 'square' ? input.calm?.square : input.calm?.road;
     const calmEdge = walked || cls === 'square' ? DRAPE_CALM_WALK_EDGE_M : DRAPE_CALM_EDGE_M;
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).
@@ -1216,6 +1268,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       if (deckKerb((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, -(q[1] - p[1]) / len, (q[0] - p[0]) / len)) onDeckAt.push(i);
     }
     const ofDeck = onDeckAt.length * 2 >= probe.length - 1 && onDeckAt.length > 0;
+    // One run round a whole island, at street level and then over a viaduct: a kerb of its own for each part, or the deck's part
+    // lay on the street below (Karspeldreef 52.308124, 4.955900: 26 of 91 stations).
+    if (split && !ofDeck && onDeckAt.length) {
+      const parts = deckStretches(probe.length - 1, onDeckAt);
+      if (parts.length > 1) { for (const [i, j] of parts) drawKerb(probe.slice(i, j + 1)); return; }
+    }
     const mid = ofDeck ? onDeckAt.reduce((m, i) => (Math.abs(i - middle) < Math.abs(m - middle) ? i : m)) : middle, a = probe[Math.max(0, mid - 1)], b = probe[Math.min(probe.length - 1, mid)];
     const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
     const h = index.heightAt(cx, cy) ?? 0, bridge = ofDeck || h >= 1, own = ofDeck ? deckKerb(cx, cy, nx, ny) : null;

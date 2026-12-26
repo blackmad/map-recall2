@@ -1,0 +1,18 @@
+{
+ "pair": "weird-ground-westerdokskade-water",
+ "sheet": "weird-ground-20261225b",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2: thin grey paving strips float over the water and cut through the bridge deck and railing",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "d06afa605f4b5bce4f87132e56764dfcebe71b96",
+   "after": "6303ecddcbd5d4d71bdae6f09de4276566739e46"
+  }
+ ],
+ "answer": "weird-ground-20261225b"
+}

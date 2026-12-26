@@ -68,7 +68,7 @@ export function drawnTone(c: readonly number[], search?: string): [number, numbe
  * paint and rails on them; water is matched to photos of its own. The pavings read off street photos (paving-v1) stay
  * lifted too: their scans were tuned beside panoramas as the lifted light draws them.
  */
-const KEEPS_LIFT: ReadonlySet<string> = new Set(['asphalt', 'klinker', 'parking', 'paint', 'tram', 'track', 'ballast', 'water', 'pond', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab']);
+const KEEPS_LIFT: ReadonlySet<string> = new Set(['asphalt', 'klinker', 'parking', 'paint', 'tram', 'track', 'ballast', 'water', 'pond', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab', 'pavingPentagon']);
 export const keepsLift = (layer: string): boolean => KEEPS_LIFT.has(layer);
 
 /**

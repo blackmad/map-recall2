@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "rigakade-12",
+ "pand": "0363100012080324",
+ "brief": "scripts/landmarks/rigakade-12-brief.md",
+ "signature": [
+  "rk12-sheet"
+ ],
+ "walls": [
+  {
+   "tag": "w01-228",
+   "bearing": 228,
+   "lengthM": 25,
+   "centre": [
+    4.874206,
+    52.3954665
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00219",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-48",
+   "bearing": 48,
+   "lengthM": 21.1,
+   "centre": [
+    4.8744045,
+    52.3956335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "rk12-sheet",
+     "kind": "other",
+     "where": "blue-grey sheet over a brick foot",
+     "approxSizeM": [
+      24.9,
+      6.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00219",
+     "how": "shed()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-117",
+   "bearing": 117,
+   "lengthM": 18.3,
+   "centre": [
+    4.8744485,
+    52.3954895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-319",
+   "bearing": 319,
+   "lengthM": 17.9,
+   "centre": [
+    4.874181,
+    52.3956035
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00226",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -753,6 +753,8 @@ export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'doo
 
 /** How far a chain's automatic doors stand behind its glass (m). */
 const SLIDING_DOOR_M = 0.14;
+/** The narrowest shop door, and the narrowest opening two sliding leaves fit (m). */
+const DOOR_MIN_M = 0.9, SLIDING_MIN_M = 1.2, WIDE_FRONT_M = 8;
 /** The front read off a chain's own shops, when this is one. */
 const chainStyleOf = (input: Pick<RetailFrontInput, 'template' | 'chain' | 'neutral'>): ChainFrontStyle | undefined => input.neutral ? undefined : chainFrontStyle(chainFrontKey({ template: input.template, ...(input.chain ? { chain: input.chain } : {}) }));
 /** The panes' foot and head on a front, as the mesher cuts the wall behind them: a chain's glass runs nearly to the
@@ -798,48 +800,61 @@ export function retailDoor(input: Pick<RetailFrontInput, 'template' | 'door' | '
     const d = retailDoor({ template: input.template, seed: input.seed, chain: input.chain, neutral: input.neutral, ...(traced ? { door: traced } : {}) }, p0, p1);
     return d && (d.a1 <= b0 - FRONT.postM + 1e-6 || d.a0 >= b1 + FRONT.postM - 1e-6) ? d : null;
   }
+  const own = chainStyleOf(input), lo = s0 + FRONT.postM, hi = s1 - FRONT.postM;
   if (input.door) {
-    const a0 = Math.max(s0 + FRONT.postM, input.door.a0), a1 = Math.min(s1 - FRONT.postM, input.door.a1);
-    return a1 - a0 > 0.5 ? { a0, a1, depthM: input.door.depthM > 0 ? input.door.depthM : FRONT.recessM } : null;
+    // Wide enough to walk in by, about the place the photo gave. One that misses this front leaves the door to the rules below.
+    const mid = Math.max(lo, Math.min(hi, (input.door.a0 + input.door.a1) / 2)), want = Math.max(input.door.a1 - input.door.a0, DOOR_MIN_M) / 2;
+    const over = Math.min(input.door.a1, hi) - Math.max(input.door.a0, lo);
+    let a0 = Math.max(lo, mid - want), a1 = Math.min(hi, mid + want);
+    if (a1 - a0 < DOOR_MIN_M) { a0 = Math.max(lo, Math.min(a0, hi - DOOR_MIN_M)); a1 = Math.min(hi, Math.max(a1, a0 + DOOR_MIN_M)); }
+    if (over > 0.3) return { a0, a1, depthM: input.door.depthM > 0 ? input.door.depthM : own?.door.kind === 'sliding' && a1 - a0 >= SLIDING_MIN_M ? SLIDING_DOOR_M : FRONT.recessM };
   }
-  const own = chainStyleOf(input);
   if (own) {
     // The chain's own door (retailChainFront.ts): sliding glass leaves stand on the glass line, not in a porch. Which end it
     // is at differs from shop to shop, so the seed picks; a door in the middle needs a window's width on either side.
-    const { kind, side } = own.door, dw = Math.min(own.door.widthM, (s1 - s0) * 0.36), depthM = kind === 'sliding' ? SLIDING_DOOR_M : FRONT.recessM;
-    if (dw <= 0.5) return null;
-    const a0 = side === 'centre' && s1 - s0 - dw >= 3.4 ? (s0 + s1 - dw) / 2 : hash01(`${input.seed}:door`) < 0.5 ? s0 + FRONT.postM : s1 - FRONT.postM - dw;
+    // On a wide front automatic doors stand in the middle, under the name (Damrak 89), where a rider sees them.
+    const { kind, side } = own.door, dw = Math.min(own.door.widthM, Math.max((s1 - s0) * 0.36, Math.min(DOOR_MIN_M, hi - lo))), depthM = kind === 'sliding' ? SLIDING_DOOR_M : FRONT.recessM;
+    const a0 = (side === 'centre' || kind === 'sliding' && s1 - s0 >= WIDE_FRONT_M) && s1 - s0 - dw >= 3.4 ? (s0 + s1 - dw) / 2 : hash01(`${input.seed}:door`) < 0.5 ? s0 + FRONT.postM : s1 - FRONT.postM - dw;
     return { a0, a1: a0 + dw, depthM };
   }
-  const w = Math.min(look.doorM ?? FRONT.doorM, (s1 - s0) * 0.25);
-  if (w <= 0.5) return null;
+  // A quarter of the front, but never too narrow to walk in by: a small shop is mostly door.
+  const w = Math.min(look.doorM ?? FRONT.doorM, Math.max((s1 - s0) * 0.25, Math.min(DOOR_MIN_M, hi - lo)));
   const atStart = hash01(`${input.seed}:door`) < 0.5;
   return atStart ? { a0: s0 + FRONT.postM, a1: s0 + FRONT.postM + w, depthM: FRONT.recessM } : { a0: s1 - FRONT.postM - w, a1: s1 - FRONT.postM, depthM: FRONT.recessM };
 }
 
 /** Glass with nothing modelled behind it, in a front whose rooms are lit: the street's pale sky in it. */
 const DAY_GLASS = '#8d9aa1';
-/** A shop door: a slim frame round a tall glass leaf over a kick plate; at `o` from the wall. */
+/** Polished steel and the white of what is stuck on a door's glass. */
+const DOOR_STEEL = '#c3c8ca', DOOR_WHITE = '#eceeec';
+/**
+ * A shop door, at `o` from the wall. It has to be told from the window panes beside it at riding speed (David on Albert
+ * Heijn, Damrak 89, 2026-12-25: "will this shop still have a door?"), so the leaf is never one more pane in the window's
+ * frame: its stiles are broad and in a tone of their own, over a tall kick plate, with a long steel pull.
+ */
 function doorUnit(b: Builder, d0: number, d1: number, o: number, base: number, head: number, frame: string, open = false, glassHex = glassTone('#4a4642', 0.6), sliding = false): void {
-  const f = 0.06;
+  const w = d1 - d0, dark = hexLuma(frame) < 0.18;
+  const bars = (a0: number, a1: number, t: number, foot: number, top: number, z1: number, hex: string): void => {
+    for (const [x0, x1, z0, z] of [[a0, a0 + t, base, z1], [a1 - t, a1, base, z1], [a0 + t, a1 - t, base, base + foot], [a0 + t, a1 - t, z1 - top, z1]] as const) if (z > z0) b.panel(x0, x1, o + 0.01, z0, z, hex);
+  };
   if (sliding) {
-    // Two automatic glass leaves in slim stiles that meet in the middle, a rail at foot and head.
-    const mid = (d0 + d1) / 2, t = 0.035;
-    for (const [a0, a1] of [[d0, mid], [mid, d1]] as const) {
-      if (!open) b.panel(a0, a1, o, base, head, glassHex);
-      for (const [x0, x1, z0, z1] of [[a0, a0 + t, base, head], [a1 - t, a1, base, head], [a0 + t, a1 - t, base, base + 0.09], [a0 + t, a1 - t, head - 0.07, head]] as const) b.panel(x0, x1, o + 0.01, z0, z1, frame);
+    // Two automatic glass leaves under the box that drives them, in bright metal between dark window frames (dark between
+    // light ones), with the white band across that keeps people from walking into the glass. A shop with a room behind
+    // stands with its leaves half apart: that gap is the way in.
+    const mid = (d0 + d1) / 2, gap = open ? Math.min(0.7, w * 0.36) / 2 : 0, metal = dark ? DOOR_STEEL : '#3b4044', z1 = head - 0.2;
+    b.panel(d0, d1, o + 0.02, z1, head, metal);
+    for (const [a0, a1] of [[d0, mid - gap], [mid + gap, d1]] as const) {
+      if (!open) b.panel(a0, a1, o, base, z1, glassHex);
+      bars(a0, a1, 0.055, 0.12, 0, z1, metal);
+      if (!b.far) b.panel(a0 + 0.055, a1 - 0.055, o + 0.012, base + 1.02, base + 1.1, DOOR_WHITE);
     }
     return;
   }
-  if (open) {
-    // The shared kit's shop shows through the leaf's glass (roomKit/shopSlot.ts kitDoor): stiles, rails and a pull bar.
-    for (const [a0, a1, z0, z1] of [[d0, d0 + f, base, head], [d1 - f, d1, base, head], [d0 + f, d1 - f, base, base + 0.28], [d0 + f, d1 - f, head - f, head]] as const) b.panel(a0, a1, o, z0, z1, frame);
-    b.panel(d1 - f - 0.07, d1 - f - 0.04, o + 0.04, base + 0.85, base + 1.35, '#c9c4b8');
-    return;
-  }
-  b.panel(d0, d1, o, base, head, frame);
-  b.panel(d0 + f, d1 - f, o + 0.01, base + 0.28, head - f, glassHex);
-  // Round 3c (cost): the leaf's reflection and the handle are gone; in the recess's shadow they read as nothing.
+  const leaf = shadeHex(frame, dark ? 1.16 : 0.72), t = Math.min(0.11, w * 0.13), kick = 0.36;
+  if (open) bars(d0, d1, t, kick, t, head, leaf);
+  else { b.panel(d0, d1, o, base, head, leaf); b.panel(d0 + t, d1 - t, o + 0.01, base + kick, head - t, glassHex); }
+  if (b.far) return;
+  b.panel(d1 - t * 0.5 - 0.03, d1 - t * 0.5 + 0.03, o + 0.05, base + 0.8, base + 1.5, DOOR_STEEL);
 }
 
 /** A hex's relative luminance (linear sRGB, Rec. 709). */
@@ -1601,17 +1616,24 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
   }
-  const door = retailDoor(input, s0, s1), sliding = !input.door && !input.sillM && chainStyleOf(input)?.door.kind === 'sliding';
+  const door = retailDoor(input, s0, s1), sliding = !!door && !input.sillM && chainStyleOf(input)?.door.kind === 'sliding' && door.a1 - door.a0 >= (input.door ? SLIDING_MIN_M : 0);
   if (door) {
     const d = door.depthM, { a0: d0, a1: d1 } = door;
     // The recess: reveals, soffit and a tiled step floor, the door at the back (the mesher cuts the wall over [d0, d1] x [base, head]).
     // Round 3b tone: the recess reads as a deep shadow in the photos, not a lit reveal.
     const rev = shadeHex(timber, 0.6);
-    b.face([b.P(d0, -d, base), b.P(d0, 0, base), b.P(d0, 0, head), b.P(d0, -d, head)], b.N(1, 0, 0), rev, false, 0.58);
-    b.face([b.P(d1, -d, base), b.P(d1, 0, base), b.P(d1, 0, head), b.P(d1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
+    const r0 = d0 + 0.012, r1 = d1 - 0.012; // clear of the walls of the room that runs on behind the porch
+    b.face([b.P(r0, -d, base), b.P(r0, 0, base), b.P(r0, 0, head), b.P(r0, -d, head)], b.N(1, 0, 0), rev, false, 0.58);
+    b.face([b.P(r1, -d, base), b.P(r1, 0, base), b.P(r1, 0, head), b.P(r1, -d, head)], b.N(-1, 0, 0), rev, false, 0.58);
+    // The porch's sides as the lit room beside it sees them.
+    const open = kitDoor(input, b.e, d0, d1, base + 0.02, head, d);
+    if (open && d > 0.2) for (const [a, n] of [[d0, -1], [d1, 1]] as const) b.face([b.P(a, -d, base), b.P(a, -0.02, base), b.P(a, -0.02, head), b.P(a, -d, head)], b.N(n, 0, 0), rev, false, 0.8);
     b.face([b.P(d0, -d, head), b.P(d1, -d, head), b.P(d1, 0, head), b.P(d0, 0, head)], [0, 0, -1], '#2a2622', false, 0.52);
-    b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
-    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, kitDoor(input, b.e, d0, d1, base + 0.02, head, d), kitFront(input) ? DAY_GLASS : undefined, sliding);
+    if (!sliding) b.face([b.P(d0, -d, base + 0.02), b.P(d1, -d, base + 0.02), b.P(d1, 0, base + 0.02), b.P(d0, 0, base + 0.02)], [0, 0, 1], '#4a4540', false, 0.72);
+    // The step's own face: its foot goes down to the pavement with the walls' (drapeRange), so no door hangs over a gap
+    // where the shop's floor is higher than the street (Amsterdam Today, Damrak 88: 0.5 m).
+    b.panel(d0, d1, 0, base, base + 0.02, '#77736b');
+    doorUnit(b, d0, d1, -d, base + 0.02, head, frame, open, kitFront(input) ? DAY_GLASS : undefined, sliding);
     // Frame round the opening on the glass line, and the transom light over it.
     b.fin(d0 - FRONT.mullionM, d0, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);
     b.fin(d1, d1 + FRONT.mullionM, 0, FRONT.frameOutM - 0.02, base, puiTop, frame);

@@ -6,7 +6,7 @@ import type { PackedMesh } from '../ownGround/groundCell.js';
 import { slabScan, tileScan } from '../look/tileScan.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
 import { applyLooks, lookLayer } from './applyLooks.js';
-import { type RGB, NUDGE_MAX, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redness, runOf, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
+import { type RGB, BONDS, NUDGE_MAX, PENTAGON_LOOK, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redness, runOf, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
 
 test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
@@ -114,4 +114,19 @@ test('the drawn setts and slabs are neutral too, and every stone is closed by a 
 test('every look in the installed city names its surface', () => {
   const dir = 'public/data/extracts/amsterdam/paving-v1/cells', bad = readdirSync(dir).filter(f => (JSON.parse(gunzipSync(readFileSync(`${dir}/${f}`)).toString()) as { looks: unknown[][] }).looks.some(l => !Number.isInteger(l[0])));
   assert.deepEqual(bad, []);
+});
+test('the Funenpark\'s five-sided tiles have a layer of their own, one pattern over the whole park', () => {
+  assert.equal(lookLayer('paving', PENTAGON_LOOK), 'pavingPentagon');
+  const paths = ['1_-1', '2_-1', '2_0'].flatMap(k => (JSON.parse(gunzipSync(readFileSync(`public/data/extracts/amsterdam/paving-v1/cells/${k}.json.gz`)).toString()) as { looks: number[][] }).looks.filter(l => BONDS[l[5]] === 'pentagon'));
+  assert.ok(paths.length >= 30, `${paths.length} paths: run scripts/street-life/lay-pentagons.ts after a build of paving-v1`);
+  assert.equal(new Set(paths.map(l => l.slice(1).join())).size, 1);
+});
+test('a bridge keeps its own surface over a street with a look, and the street its look under the bridge (Haarlemmer Houttuinen, 52.3825, 4.8892)', () => {
+  const at = (z: number, m = strip()): PackedMesh => { for (let i = 2; i < m.positions.length; i += 3) m.positions[i] = z; return m; };
+  const bay = lookOf('concrete', 'bay'), layers = { land: at(-0.05), klinker: at(0), asphalt: at(3.7), deckTop: at(3.5) };
+  const out = applyLooks(layers, [square(0)], new Map([[0, bay]]));
+  assert.equal(out.asphalt!.indices.length, layers.asphalt.indices.length); assert.equal(out.klinker!.indices.length, layers.klinker.indices.length); assert.ok(out.klinker!.look);
+  // The other way round: the look is the bridge's.
+  const deck = applyLooks({ ...layers, klinker: undefined, asphalt: at(0), brick: at(3.7) }, [{ ...square(0), h: 1 }], new Map([[0, lookOf('baked', 'road')]]));
+  assert.equal(deck.asphalt!.indices.length, layers.asphalt.indices.length); assert.ok(deck.brick!.look); assert.equal(deck.klinker, undefined);
 });

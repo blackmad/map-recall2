@@ -73,7 +73,7 @@ test('landmark gallery lists landmarks only; ordinary gallery lists no street-su
   const names = await page.locator('main article h2').allTextContents();
   expect(names.length).toBeGreaterThan(100);
   expect(names.filter(n => /Bilderdijkstraat|^face-|Haparandaweg 9$|Het Pakhuis/.test(n))).toEqual([]);
-  await expect(page.locator('header a[href="street-surveys.html"]').first()).toBeVisible();
+  await expect(page.locator('.tool-bar a[href="whats-new.html#tools"]')).toBeVisible();
 
   await page.goto('/canal-drive/manual-ordinary-buildings.html?sort=name');
   await page.waitForFunction(() => (window as any).review?.total >= 0);

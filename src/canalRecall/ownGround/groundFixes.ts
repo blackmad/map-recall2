@@ -66,6 +66,8 @@ export const GROUND_FIXES = [
   'drapeMiss',
   /** Small broken road pieces, 2026-12-22: land kept, as grass, in a narrow strip between two greens (greenStrips.ts), where the sky showed: 52.400182, 4.809922. */
   'greenStrips',
+  /** Weird ground, 2026-12-25: two greens drawn up to 0.8 m apart join up, where a groove ran through the lawn (greenCracks.ts): the Rietzangerweg car park, 52.38717, 4.91706. */
+  'greenCracks',
 ] as const;
 export type GroundFix = (typeof GROUND_FIXES)[number];
 export type GroundFixFlags = Partial<Record<GroundFix, boolean>>;

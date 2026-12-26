@@ -21,6 +21,8 @@ export interface StaleRelief {
    * side (the hole's rim is half canal), so it is set to the street level measured around it instead.
    */
   levelNAP?: number;
+  /** The survey left the ground under a building out: set it as well (only with `levelNAP`, and never over water). */
+  covered?: true;
 }
 
 export const STALE_RELIEF: readonly StaleRelief[] = [
@@ -46,5 +48,26 @@ export const STALE_RELIEF: readonly StaleRelief[] = [
     label: 'EYE Filmmuseum, the outdoor stair from the IJ promenade up to the terrace (modelled by the eye-filmmuseum landmark)',
     evidence: 'AHN dtm_05m measures the stair as ground, 0.2 m to 3.0 m over the plaza along the mapped stair (OSM w1207014127, BAG 0363100012237838 level 0); the 2 m field smoothed it into a hump 2 m beyond the treads that buried the modelled steps. The ring is the stair outline (convex hull) grown 3 m.',
     rd: [[121911.5, 488583.9], [121912.4, 488586], [121918.3, 488592.1], [121920.4, 488593], [121923.2, 488592], [121928, 488590.4], [121930.1, 488589.5], [121945.7, 488556.7], [121946.6, 488554.5], [121945.7, 488552.4], [121944.1, 488551.3], [121942, 488550.4], [121934.4, 488553.5], [121932.3, 488554.4], [121912.4, 488581.7]],
+  },
+  {
+    id: 'volewijkshof-shops',
+    label: 'Volewijkshof, under the shops along the Mosveld and the passage up to the car park',
+    evidence: 'AHN dtm_05m has the street on both sides (0.8 m NAP) and the car park on the roof (5.5 m NAP) and nothing between, so the hole fill laid a slope of 6 to 15 m through the shops; Gemeente Amsterdam panoramas (2025-06-30, recording_2025-06-30_10-32-24_00386, _07-34-08_00492) show level paving up to the walls',
+    levelNAP: 0.82, covered: true,
+    rd: [[122712.2, 489375.5], [122796.6, 489321.6], [122848.4, 489283.5], [122847.9, 489277.5], [122879.3, 489258.2], [122882.3, 489262.2], [122885.1, 489270.5], [122858.6, 489290.2], [122810.8, 489325.2], [122813.3, 489329.4], [122805.6, 489334.8], [122801.7, 489331.9], [122755.1, 489359.6], [122723.0, 489379.1], [122719.3, 489383.5]],
+  },
+  {
+    id: 'volewijkshof-square',
+    label: 'Volewijkshof, the square before its glass front',
+    evidence: 'as volewijkshof-shops',
+    levelNAP: 0.82, covered: true,
+    rd: [[122722.5, 489381.4], [122735.1, 489405.1], [122733.1, 489408.2], [122725.5, 489410.1], [122712.8, 489386.6], [122717.3, 489381.5]],
+  },
+  {
+    id: 'volewijkshof-wingerdweg',
+    label: 'Volewijkshof, the pavement along the wall of the exit ramp on the Wingerdweg',
+    evidence: 'as volewijkshof-shops',
+    levelNAP: 0.82, covered: true,
+    rd: [[122884.2, 489273.7], [122895.5, 489292.0], [122898.0, 489291.6], [122904.7, 489288.1], [122892.1, 489267.2], [122882.9, 489265.7]],
   },
 ];

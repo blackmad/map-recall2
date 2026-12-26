@@ -82,6 +82,7 @@ import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN, keepsLift, litGain } from './groundLight.js';
 import { lightLookFrom } from '../rendererShared/livelyLight.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
+import { PENTAGON_SCAN, pentagonScan } from '../look/pentagonScan.js';
 import { SLAB_SCAN, slabScan, TILE_SCAN, tileScan } from '../look/tileScan.js';
 import { bayLinesFlag, pavingLooksFlag } from '../paving/load.js';
 import { roadsFirstFlag, standInAsks, standInFate, sinkBoxes, standInWorker, STAND_IN_IN_FLIGHT, STAND_IN_SINK_M } from './roadsFirst.js';
@@ -476,7 +477,7 @@ const RESIDENCY_STEP_M = 60;
 const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
   land: 'r', park: 'r', garden: 'r', wood: 'r', square: 'r', parking: 'r',
   lawn: 'r', bed: 'r', shrub: 'r', bark: 'r', sand: 'r', parkGravel: 'r', parkPath: 'r', pond: 'r', bare: 'r', turf: 'r', clay: 'r',
-  asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', klinkerRun: 'g', pavingTile: 'g', pavingSett: 'g', pavingSlab: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
+  asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', klinkerRun: 'g', pavingTile: 'g', pavingSett: 'g', pavingSlab: 'g', pavingPentagon: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
 };
 /** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. The kerb's stone lies in the pavement's
  *  own plane: without a rank over it the pavement drew over the stone from some metres off, in a saw-toothed end. The
@@ -485,7 +486,7 @@ const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
 const UNGAINED = new Set(['hedge', 'furniture', 'bollard', 'tram', 'track']);
 /** Layers painted in the pavement tone of the road look (makeMaterials `pavingMap`). */
 const PAVEMENT_LAYERS = new Set(['land', 'paving', 'square']);
-const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, kerb: 3.5, paint: 4, tram: 5, turf: 3.5, clay: 3.5, quay: 3.5 };
+const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, pavingPentagon: 3, kerb: 3.5, paint: 4, tram: 5, turf: 3.5, clay: 3.5, quay: 3.5 };
 /** redDedupe (lane R5-C1, issue #262): the red on its own plane, two offset steps over the asphalt (paint and rails above it); `?redDedupe=0` keeps OFFSET. */
 export const RED_OFFSET: Partial<Record<GroundLayer, number>> = { ...OFFSET, cycle: 4, paint: 5, tram: 6 };
 /**
@@ -1482,7 +1483,7 @@ export class OwnGround {
     };
     // `?scans=` (look/scannedSurfaces.ts): the brick streets and bays take one scanned herringbone with relief, in their
     // own colours. Set after the table, so every painted texture keeps its random stream; the two painted ones are never uploaded.
-    const scanned = scanOn('klinker') ? ['klinker', 'brick', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab'] : [];
+    const scanned = scanOn('klinker') ? ['klinker', 'brick', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab', 'pavingPentagon'] : [];
     if (scanned.length) {
       const map = scanTexture(THREE, 'klinker', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
       map.repeat.setScalar(1 / SCANNED_SURFACES.klinker.metres);
@@ -1496,7 +1497,12 @@ export class OwnGround {
         t.repeat.setScalar(1 / metres);
         return t;
       };
-      for (const [layer, map] of [['klinkerRun', run], ['pavingTile', drawn(tileScan(), TILE_SCAN)], ['pavingSett', drawn(settScan(), SETT_SCAN)], ['pavingSlab', drawn(slabScan(), SLAB_SCAN)]] as const) M[layer] = std({ map, color: `rgb(${lookTones.pavement.map(Math.round).join(',')})` });
+      // One park has these, and they take 0.1 s to draw: drawn when the first of them is put on the screen.
+      const pentagons = drawn(new Uint8Array(4), { px: PENTAGON_SCAN.px, metres: PENTAGON_SCAN.metres });
+      let pixels: Uint8Array | null = null;
+      Object.defineProperty(pentagons.image, 'data', { get: () => (pixels ??= pentagonScan()) });
+      pentagons.repeat.set(1 / PENTAGON_SCAN.metres, 1 / PENTAGON_SCAN.across);
+      for (const [layer, map] of [['klinkerRun', run], ['pavingTile', drawn(tileScan(), TILE_SCAN)], ['pavingSett', drawn(settScan(), SETT_SCAN)], ['pavingSlab', drawn(slabScan(), SLAB_SCAN)], ['pavingPentagon', pentagons]] as const) M[layer] = std({ map, color: `rgb(${lookTones.pavement.map(Math.round).join(',')})` });
       for (const layer of ['klinker', 'brick']) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
     }
     for (const [layer, k] of Object.entries({ ...(redDedupeFlag() ? RED_OFFSET : OFFSET), ...(railOffsetFlag() ? RAIL_OFFSET : {}) })) Object.assign(M[layer], { polygonOffset: true, polygonOffsetFactor: -k!, polygonOffsetUnits: -2 * k! });

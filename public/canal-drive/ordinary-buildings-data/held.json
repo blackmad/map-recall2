@@ -1,10 +1,34 @@
 {
   "_doc": "Installed ordinary GLBs held out of the game (src/canalRecall/landmarks/ordinaryHolds.ts). The catalogue entry and its GLB stay; the game neither draws the model nor hides the pand, so the pand draws through the generic mesher with its published house spec. Written by scripts/building-recipes/hold-installs.ts; after a change rebuild covers.json, the touched world cells and the signature-placement bundle (the script prints the commands). Release = remove the id.",
   "held": {
+    "ordinary-0363100012081533": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012084332": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
+    },
     "ordinary-0363100012084999": {
       "reason": "Superseded by the bespoke landmark reade-overtoom-283 (feedback 4c7e50dc 2026-12-11): the recipe's three wall groups kept different storey counts and bay grids, its other walls were blank.",
       "heldAt": "2026-12-11",
       "by": "custom-models-20261211"
+    },
+    "ordinary-0363100012097106": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012106960": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
     },
     "ordinary-0363100012165073": {
       "heldAt": "2026-11-13",
@@ -304,6 +328,26 @@
       "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
       "heldAt": "2026-12-23",
       "batch": "monument-rows-3"
+    },
+    "ordinary-0363100012091729": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012111773": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012131644": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012100677": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
     }
   }
 }

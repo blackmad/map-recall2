@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import earcut from 'earcut';
-import { flipThin } from './flipThin.js';
+import { flipThin, RAIL_FLIPS } from './flipThin.js';
 
 const area = (p: number[], a: number, b: number, c: number) => ((p[b * 2] - p[a * 2]) * (p[c * 2 + 1] - p[a * 2 + 1]) - (p[b * 2 + 1] - p[a * 2 + 1]) * (p[c * 2] - p[a * 2])) / 2;
 const total = (p: number[], t: ArrayLike<number>) => { let s = 0; for (let i = 0; i < t.length; i += 3) s += Math.abs(area(p, t[i], t[i + 1], t[i + 2])); return s; };
@@ -48,4 +48,22 @@ test('no turn makes a triangle steeper than LEVEL', () => {
   // The bend as a bank: 1 in 3 across it. Nothing may turn.
   const before = earcut(bend), bank = (x: number, y: number) => (Math.hypot(x, y) - 33) / 3, tri = (t: ArrayLike<number>) => Array.from({ length: t.length / 3 }, (_, i) => [t[i * 3], t[i * 3 + 1], t[i * 3 + 2]].sort((a, b) => a - b).join()).sort();
   assert.deepEqual(tri(flipThin(bend, before, bank)), tri(before));
+});
+
+test('a street that dips under a railway is still turned with its own limits', () => {
+  // The bend climbs 1 in 5 along x: past LEVEL, within RAIL_FLIPS.
+  const before = earcut(bend), climb = (x: number, _y: number) => x / 5;
+  assert.ok(Math.abs(thin(bend, flipThin(bend, before, climb)) - thin(bend, before)) < 1e-9);
+  assert.ok(thin(bend, flipThin(bend, before, climb, RAIL_FLIPS)) < thin(bend, before) / 2);
+});
+
+test('the second round leaves no more needles than the first', () => {
+  // Two long sides a metre apart with corners out of step: the rounder pair is not always the smaller needle.
+  const p: number[] = [];
+  for (let x = 0; x <= 90; x += 15) p.push(x, 0);
+  for (let x = 83; x >= 8; x -= 25) p.push(x, 0.9);
+  const needles = (t: ArrayLike<number>) => { let s = 0; for (let i = 0; i < t.length; i += 3) { const l = Math.max(...[[0, 1], [1, 2], [2, 0]].map(([a, b]) => Math.hypot(p[t[i + a] * 2] - p[t[i + b] * 2], p[t[i + a] * 2 + 1] - p[t[i + b] * 2 + 1]))), a = Math.abs(area(p, t[i], t[i + 1], t[i + 2])); if (2 * a / l < 0.5 && l * l > 40 * a) s += a; } return s; };
+  const before = earcut(p), flat = () => 0, once = flipThin(p, before, flat, { ...RAIL_FLIPS, needle: undefined }), twice = flipThin(p, before, flat, RAIL_FLIPS);
+  assert.ok(Math.abs(total(p, twice) - total(p, before)) < 1e-9);
+  assert.ok(needles(twice) <= needles(once) + 1e-9, `${needles(once)} -> ${needles(twice)}`);
 });

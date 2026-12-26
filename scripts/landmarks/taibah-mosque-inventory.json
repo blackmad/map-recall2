@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "id": "taibah-mosque",
+ "pand": "0363100012125533",
+ "brief": "scripts/landmarks/taibah-mosque-brief.md",
+ "signature": [
+  "tb-minarets",
+  "tb-domes",
+  "tb-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 27.4,
+   "centre": [
+    4.97957,
+    52.3156865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-314",
+   "bearing": 314,
+   "lengthM": 27.3,
+   "centre": [
+    4.9795605,
+    52.315881
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-134",
+   "bearing": 134,
+   "lengthM": 20.4,
+   "centre": [
+    4.9799965,
+    52.3155905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-61",
+   "bearing": 61,
+   "lengthM": 12.2,
+   "centre": [
+    4.9800555,
+    52.315705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-61",
+   "bearing": 61,
+   "lengthM": 10.1,
+   "centre": [
+    4.97996,
+    52.3158125
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-224",
+   "bearing": 224,
+   "lengthM": 9.6,
+   "centre": [
+    4.979801,
+    52.3155525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-44",
+   "bearing": 44,
+   "lengthM": 8.7,
+   "centre": [
+    4.9797795,
+    52.315944
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-01_11-37-05_05664",
+   "capturedAt": "2025-09-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "tb-minarets",
+     "kind": "tower",
+     "where": "two minarets of three platforms at the front and two lower ones halfway, with green edges and brown caps",
+     "approxSizeM": [
+      4.8,
+      28
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_11-37-05_05673",
+     "how": "Corners"
+    },
+    {
+     "id": "tb-domes",
+     "kind": "other",
+     "where": "one large and two small ribbed brown domes with crescents",
+     "approxSizeM": [
+      13,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_11-37-05_05673",
+     "how": "Roof"
+    },
+    {
+     "id": "tb-windows",
+     "kind": "window-shape",
+     "where": "pointed windows in lilac-grey panels, and three pointed entrances",
+     "approxSizeM": [
+      1.65,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_11-37-05_05673",
+     "how": "Every front"
+    }
+   ]
+  },
+  {
+   "tag": "w08-60",
+   "bearing": 60,
+   "lengthM": 4.1,
+   "centre": [
+    4.979909,
+    52.315868
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

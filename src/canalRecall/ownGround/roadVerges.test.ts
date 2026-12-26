@@ -4,7 +4,7 @@ import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { toLocal } from './gameFrame.js';
 import type { EncodedLine, RoadCell, RoadClass, RoadSurface } from './roadCells.js';
-import { flushVerges } from './roadVerges.js';
+import { flushVerges, toothed } from './roadVerges.js';
 import { ROAD_LIFT, surfaceLift } from './roadSurfaces.js';
 
 const CELLS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL_M = 1000;
@@ -84,6 +84,38 @@ test('the published dykes have no kerb in the grass; a street with footways keep
     return m;
   };
   assert.equal(kerbNear(5.007675, 52.382787, 25), 0, 'Uitdammerdijk');
+  assert.equal(kerbNear(5.018326, 52.385536, 10), 0, 'Uitdammerdijk, the path on top beside the stairs');
   assert.equal(kerbNear(4.941023, 52.410523, 25), 0, 'Buikslotermeerdijk');
   assert.ok(kerbNear(5.003402, 52.349415, 25) > 50, 'Jan Vrijmanstraat');
+});
+
+test('in town a small verge between a cycle path and grass lies flush, a bed in the pavement and a verge at a street do not', () => {
+  // A verge of 20 by 2 m; 4 m off it a footway of 40 m2 makes the place a town.
+  const verge = box('verge', 0, 3, 20, 5), footway = box('foot', 0, 9, 20, 11);
+  const flushBeside = (low: 'cycle' | 'carriage', foot = footway) => flushVerges([cell('0_0', [box(low, 0, 0, 20, 3), verge, foot], [])]).cells[0].surfaces[1].f;
+  assert.equal(flushBeside('cycle'), 1);
+  assert.equal(flushBeside('carriage'), undefined);
+  // Stairs of 8 m2 make no town.
+  assert.equal(flushBeside('carriage', box('foot', 0, 9, 4, 11)), 1);
+});
+
+test('a verge cut at the edge of its cell is judged with its other part', () => {
+  const part = (x0: number, x1: number, y1: number) => ({ ...box('verge', x0, 4, x1, y1), p: 1 as const });
+  // Two parts of 100 m2 in a town street: 200 m2 together, too large for a bed.
+  const cells = [cell('0_0', [box('carriage', 0, 0, 20, 4), part(0, 10, 14), box('foot', 0, 20, 20, 24)], []), cell('0_1', [part(10, 20, 14)], [])];
+  const { cells: [a, b] } = flushVerges(cells);
+  assert.equal(a.surfaces[1].f, 1); assert.equal(b.surfaces[0].f, 1);
+  assert.equal(flushVerges([cells[0]]).cells[0].surfaces[1].f, undefined);
+});
+
+test('a path whose edge is toothed by its tiles lies level in the grass; a plain path and one along a street keep their kerb', () => {
+  /** Along x, 20 m, its two long sides toothed by tiles of half a metre. */
+  const teeth = (y: number): [number, number][] => [...Array.from({ length: 41 }, (_, i): [number, number] => [i * 5, y + (i % 2 ? 3 : 0)]), ...Array.from({ length: 41 }, (_, i): [number, number] => [200 - i * 5, y + 30 + (i % 2 ? 3 : 0)])];
+  const path = (pts: [number, number][]): RoadSurface => ({ k: 'paving', c: 'foot', h: 0, r: [line(pts)] });
+  assert.ok(toothed([teeth(0)])); assert.ok(!toothed([[[0, 0], [400, 0], [400, 30], [0, 30]]]));
+  const { cells: [c], stats } = flushVerges([cell('0_0', [path(teeth(0)), box('foot', 0, 40, 40, 43)], [])]);
+  assert.deepEqual(c.surfaces.map(s => s.f), [1, undefined]); assert.equal(stats.toothedPaths, 1);
+  // A street along its smooth end side: the same path keeps its kerb.
+  const street = box('carriage', -10, 0, 0, 3), touching = flushVerges([cell('0_0', [path(teeth(0)), street], [])]);
+  assert.equal(touching.stats.toothedPaths, 0);
 });
