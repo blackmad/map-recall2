@@ -3,6 +3,118 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Straight roofs and whole fronts on the canals",
+      "text": "Roofs on crooked plots now stand on the middle of their front instead of sloping from one side to the other. 270 old canal houses lost a blank strip of brick that squeezed their windows. And 3,400 houses that wore a stepped or bell gable by chance have a straight cornice, as most of them do in the street.",
+      "where": [
+        4.88554,
+        52.37747
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-before.jpg",
+          "alt": "A house whose roof slopes from its left side to its right",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.53,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-after.jpg",
+          "alt": "The same house with a pointed gable in the middle",
+          "caption": "Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-before.jpg",
+          "alt": "Houses with blank brick strips beside squeezed windows",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.12,
+              0.52,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-after.jpg",
+          "alt": "The same houses with windows over the whole front",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Old houses wear their real gables",
+      "text": "The tops of 319 old houses in the canal belt and the Jordaan were compared with street photos and put right: real neck, bell and step gables stand where the game drew a plain roof, and straight cornices where it drew a gable. 22 cornices carry their carved attic. About 500 more houses with an odd plan had lost the gable or cornice on the street side and have it back.",
+      "where": [
+        4.88561,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-before.jpg",
+          "alt": "Three houses with flat cornices and a pointed roof",
+          "caption": "Prinsengracht by the Westermarkt — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.05,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-after.jpg",
+          "alt": "A bell gable and two carved attics on the same houses",
+          "caption": "Prinsengracht by the Westermarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-before.jpg",
+          "alt": "A row of houses with flat tops behind the trees",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.06,
+              0.12,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-after.jpg",
+          "alt": "Carved attics stand on three of the houses",
+          "caption": "Singel — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-before.jpg",
+          "alt": "Two houses with pointed roofs",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.05,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-after.jpg",
+          "alt": "The two houses with bell gables",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Three more schools: painted flowers, a curved front and a rounded corner",
       "text": "The school at Floraweg 170 has its painted walls with big flowers between the brick piers. The 1920s school on the Dongestraat curves along the street again, with its two towers, the long row of small white windows under the roof and the red-brown doors. The school at Nieuwe Uilenburgerstraat 96 has its rounded corner on the canal, wide classroom windows and the grey tube sculpture over the blue door. All three were plain blocks with rows of equal windows.",
       "where": [

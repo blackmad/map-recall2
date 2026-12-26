@@ -1500,6 +1500,7 @@
       const p = rim[i], q2 = rim[(i + 1) % n];
       if (star) face([mx, my], p, q2);
       else if (i && i + 1 < n) face(rim[0], p, q2);
+      if (from < 0 && i && i + 1 < n) s2.tri([u0, ...rim[0]], [u0, ...p], [u0, ...q2], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex);
       side(s2, u0, u1, p, q2, [(p[0] + q2[0]) / 2 - mx, (p[1] + q2[1]) / 2 - my], hex);
     }
   }
@@ -1593,7 +1594,7 @@
   function carveGable(s2, g3) {
     const { shape, prof, f: f8, e, hex, kind } = g3;
     const top = Math.max(...prof.map((p) => p[1])), half = Math.max(...prof.map((p) => Math.abs(p[0])));
-    if (half < 1.6 || top < 1.2) return;
+    if (half < 1.5 || shape !== "cornice" && top < 1.2) return;
     if (shape === "cornice") {
       if (kind === "crest") crestFront(s2, g3, half, top + 0.05);
       return;
@@ -2823,6 +2824,7 @@
       for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s2, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W3 / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
     }
   }
+  var HOIST_DORMER = [{ a: 0.5, kind: "pediment", hoist: true }];
   var ROW_DORMER_TRIS = /* @__PURE__ */ new WeakSet();
   function rowDormersOnEnds(s2, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
@@ -2943,6 +2945,7 @@
           const prof = gableProfile("cornice", W3, R);
           gableSlab(s2, prof, e, L, accents ? "trim" : "plate", trim);
           if (accents) gableAccents(s2, { shape: "cornice", prof, f: f8, e, W: W3, R, trimHex: trim, shutterHex: "", shutters: false });
+          if (accents && plan.carving) carveGable(s2, { shape: "cornice", prof, f: f8, e, hex: trim, kind: plan.carving });
         } else {
           s2.quad([f8, -W3 / 2, 0], [f8, W3 / 2, 0], [f8, vc, zc], [f8, -vc, zc], s2.wallUv(-W3 / 2, 0), s2.wallUv(W3 / 2, 0), s2.wallUv(vc, zc), s2.wallUv(-vc, zc), "plate", [e, 0, 0]);
           if (accents && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) vergeBoards(s2, f8, e, [[[-W3 / 2, 0], [-vc, zc]], [[vc, zc], [W3 / 2, 0]]], trim);
@@ -2950,7 +2953,8 @@
       }
       const d = vc;
       chimney(s2, plan, L, W3, R, (u, v) => Math.min(surfV(v), Math.abs(u) > L / 2 - d ? zc + (R - zc) * (L / 2 - Math.abs(u)) / d : R));
-      if (plan.rowDormers && plan.dormers) rowDormersOnEnds(s2, plan, L, W3, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
+      const dormers = plan.rowDormers ? plan.dormers && plan.rowDormers : plan.hoistDormer && plan.streetEnds && W3 >= 4.5 && HOIST_DORMER;
+      if (dormers) rowDormersOnEnds(s2, { ...plan, rowDormers: dormers }, L, W3, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
       if (accents) for (const sv of [-1, 1]) fascia(s2, [-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [0, sv, 0], trim);
       return s2.out;
     }

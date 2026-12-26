@@ -4,6 +4,7 @@ import { towersOnWalls } from './towerPodium.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
+import { cutFrontStepsPolygons, STEPS_BUILT_BEFORE, STEPS_STREET_M } from './frontSteps.js';
 import { STEP_BUILT_BEFORE, straightenJoggedPolygons } from './joggedFronts.js';
 import { HOME_PORCHES, type HomePorch } from './homeDoors.js';
 import { hotelPlainSkips } from './hotelFront.js';
@@ -68,7 +69,7 @@ import { SHED_LID_HEX, eavesOf, isGardenShed, isHolidayCabin, isStreetShed, ring
 import { MODERN_STYLE, postwarBrickColour } from './modernFacades.js';
 import { asShopKiosk, shopKioskIds, shopKioskOn } from './shopKiosk.js';
 import { asUtilityKiosk, kioskIds, kioskTriangles, utilityKioskOn } from './utilityKiosk.js';
-import { SegmentGrid } from './streetFronts.js';
+import { SegmentGrid, streetDistance } from './streetFronts.js';
 import { prewarWall } from './look/prewarWalls.js';
 import { postwarWall } from './look/postwarWalls.js';
 import { annexesOn, annexHostOf, houseNear } from './look/annexes.js';
@@ -357,13 +358,14 @@ type UnitLogo = { layer: number; rect: readonly [number, number, number, number]
 type UnitChain = NonNullable<NonNullable<NonNullable<MeshBuilding['retailFront']>['units']>[number]['chain']>;
 /**
  * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts), a flat front filed as short
- * steps, or an old house's with one small step, as one line (joggedFronts.ts). Not where walls were read
+ * steps, or an old house's with one small step, as one line (joggedFronts.ts), and without the stone steps before an old
+ * house's door (frontSteps.ts, where the chunk's `streets` are known). Not where walls were read
  * or traced edge by edge (a street survey's `profiles` name their houses, and match them by wall), and never a corner
  * another of `pool` (the chunk's features and its context) stands on.
  */
-export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = []): number[][][][] {
+export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = [], streets: SegmentGrid | null = null): number[][][][] {
   const p = feature.properties, filed = asPolygons(feature.geometry);
-  if (p.specRecipe || p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
+  if (p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
   if (profiles.some(s => s.buildingIds?.includes(String(p.id)) || s.frontages?.some(front => front.buildingId === p.id))) return filed;
   const neighbours = () => {
     const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5;
@@ -373,8 +375,15 @@ export function drawnOutline(feature: Feature, pool: readonly Feature[], profile
     });
   };
   // A described house draws its corners as filed, but a flat front filed as short steps held no window at all.
-  const straight = straightenJoggedPolygons(filed, neighbours, isOldHouse(p));
+  const year = Number(p.constructionYear), house = streets && year > 0 && year < STEPS_BUILT_BEFORE ? cutFrontStepsPolygons(filed, (a, b) => wallSeesStreet(a, b, streets)) : filed;
+  if (p.specRecipe) return house; // read wall by wall, on the front as it stands behind its steps
+  const straight = straightenJoggedPolygons(house, neighbours, isOldHouse(p));
   return p.houseSpec ? straight : smoothJaggedPolygons(straight, neighbours);
+}
+/** Whether the wall from a to b (degrees, the house on its left) looks at a street close by. */
+function wallSeesStreet(a: number[], b: number[], streets: SegmentGrid): boolean {
+  const [[x0, y0], [x1, y1]] = [a, b].map(([lng, lat]) => [(lng - ORIGIN.lng) * KX_ORIGIN, (lat - ORIGIN.lat) * KY_ORIGIN]), len = Math.hypot(x1 - x0, y1 - y0);
+  return len > 0 && streetDistance({ x0, y0, x1, y1, nx: (y1 - y0) / len, ny: (x0 - x1) / len, len }, streets, null, -1, STEPS_STREET_M) < Infinity;
 }
 /** Built before the brick styles that really step a house front (joggedFronts.ts). An unknown year is not old. */
 export const isOldHouse = (p: { constructionYear?: unknown }): boolean => Number(p.constructionYear) > 0 && Number(p.constructionYear) < STEP_BUILT_BEFORE;
@@ -1098,7 +1107,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
     const shellRoof = flat && !!chunkOptions.shellRoofs && !f.properties.gardenShed && !f.properties.kitRoof;
     // House rows: a series member's roof is its series' (no surveyed visual roof in place of it).
     const visualRoof = (!flat || shellRoof) && profiles.length && typeof f.properties.rowSeries !== 'string' ? sourceVisualRoof(f, profiles) : undefined;
-    const building = meshBuildingFor(visualRoof?.feature ?? f, look, flat && !shellRoof, visualRoof?.plan, surveyedEnvelopes.has(String(f.properties.id)) || (f.properties.roofParts && roofPartsOn()) ? undefined : drawnOutline(visualRoof?.feature ?? f, outlinePool, profiles));
+    const building = meshBuildingFor(visualRoof?.feature ?? f, look, flat && !shellRoof, visualRoof?.plan, surveyedEnvelopes.has(String(f.properties.id)) || (f.properties.roofParts && roofPartsOn()) ? undefined : drawnOutline(visualRoof?.feature ?? f, outlinePool, profiles, shedStreets));
     if (building && mode === 'walls' && f.properties.utilityKiosk && !f.properties.gardenRoom) {
       const outer = asPolygons(f.geometry)[0]?.[0], ring = outer && outer.length >= 4 ? localRing(outer) : null;
       if (ring) building.gardenRoom = { tris: kioskTriangles(ring, building.heightM, String(f.properties.id), nearestStreetPoint(ring, shedStreets)) };
