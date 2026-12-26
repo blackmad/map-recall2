@@ -4,7 +4,7 @@
     {
       "date": "2026-12-26",
       "title": "No more holes beside the bridges",
-      "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
+      "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
       "where": [
         4.89636,
         52.3636
@@ -16,10 +16,10 @@
           "caption": "Reguliersgracht — Before",
           "guard": {
             "target": [
-              0.6,
-              0.43,
-              0.12,
-              0.16
+              0.53,
+              0.44,
+              0.22,
+              0.12
             ]
           }
         },
@@ -27,6 +27,24 @@
           "src": "whats-new/2026-12-26-reguliersgracht-corner-after.jpg",
           "alt": "The pavement runs on to the stone edge up to the bridge",
           "caption": "Reguliersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-prinsengracht-bridge-before.jpg",
+          "alt": "A hole with bare brick lies between the pavement and the stone edge at the foot of the bridge",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.58,
+              0.52,
+              0.14,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-prinsengracht-bridge-after.jpg",
+          "alt": "The pavement runs on to the stone edge at the foot of the bridge",
+          "caption": "Prinsengracht — After"
         }
       ]
     },

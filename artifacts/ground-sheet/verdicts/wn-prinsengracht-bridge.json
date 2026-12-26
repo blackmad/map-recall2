@@ -1,0 +1,18 @@
+{
+ "pair": "wn-prinsengracht-bridge",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the pavement runs on to the quay's edge and the bridge; the other has a hole with bare brick, a coping hanging free and a mismatched pale strip (left, only in the after: two posts close together at the railing's end, a folded mound with a grey block at the left corner where the other has an open gap, a steep slope at the right bridge end, a few dark specks along the quay; in both: no railing along the near right quay, where the photo has one)",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "e0b591ec347d8e6390a7fa1e2717a893fc174e00",
+   "after": "b60f3ad72e0e1e420db79026829e563426cdfcc2"
+  }
+ ],
+ "answer": "winner: 1"
+}

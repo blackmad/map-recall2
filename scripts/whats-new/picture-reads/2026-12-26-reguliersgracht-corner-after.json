@@ -1,32 +1,14 @@
 {
  "pic": "2026-12-26-reguliersgracht-corner-after",
- "sha": "3ec55759ca09af67",
+ "sha": "876957485e6a9368",
  "at": "52.36360,4.89636,205",
  "photo": "2025, 3 m away",
  "faults": [
   {
-   "kind": "object",
-   "where": "picture",
-   "what": "huge smooth tan post from the ground out of the top of the picture, reads as a blank pillar (probably the big tree trunk in the photo, but with no crown or bark in view)",
-   "answer": "not a fault: the trunk of the street tree; its crown starts above the picture"
-  },
-  {
-   "kind": "object",
-   "where": "picture",
-   "what": "plain cream box standing in the water against the bridge, in front of the arch/abutment, looks like an untextured block",
-   "answer": "fixed: a surveyed viaduct pillar stood in front of the arch; arch bridges no longer get those"
-  },
-  {
-   "kind": "object",
-   "where": "picture",
-   "what": "bridge corner kerb and ramp surface is jagged and folded, with stepped broken-looking coping and a warped grey wedge",
-   "answer": "known: the stone edge still comes down in steps here; in TODO \"P1 bridges\""
-  },
-  {
-   "kind": "object",
-   "where": "picture",
-   "what": "thin dark stick/line standing on the pavement",
-   "answer": "known: a hairline between two pavement pieces, there before; in TODO \"P1 bridges\""
+   "kind": "off centre",
+   "where": "left-house-2-tall (10-19 % from the left)",
+   "what": "15 % of the front is wall left of the windows, 1 % right; the photo has them centred",
+   "answer": "known: a house front, unchanged by this pull request; in TODO \"P1 bridges\""
   }
  ]
 }
