@@ -560075,6 +560075,331 @@
         "triangles": 423,
         "cap": 500
       }
+    },
+    "cec-amsterdam-poeldijkstraat": {
+      "id": "cec-amsterdam-poeldijkstraat",
+      "name": "C.E.C. Amsterdam",
+      "modelUrl": "./models/cec-amsterdam-poeldijkstraat.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012069508",
+        "w916676791",
+        "tower:NL.IMBAG.Pand.0363100012069508",
+        "passage:NL.IMBAG.Pand.0363100012571511:1"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.84356058,
+          52.35073423
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 18.1,
+        "widthMetres": 32.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.84356058,
+          52.35073423
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012069508 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.92,
+      "galleryView": {
+        "yawDeg": 180,
+        "pitchDeg": 10
+      },
+      "bagYear": 1998,
+      "materialOverrides": {
+        "brick": "#a57d58",
+        "dark": "#34373b",
+        "ochre": "#cdb95f",
+        "glass": "#46525a",
+        "bronze": "#7a4f2f",
+        "greyBrick": "#5b534c",
+        "slate": "#5a5a58",
+        "stone": "#c9cbc7",
+        "concrete": "#74787b",
+        "green": "#aebfb9",
+        "red": "#8a5233",
+        "sandstone": "#303236"
+      },
+      "attribution": {
+        "title": "C.E.C. Amsterdam",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8437537,
+              52.3507687
+            ],
+            [
+              4.8437439,
+              52.3507686
+            ],
+            [
+              4.8436739,
+              52.3507681
+            ],
+            [
+              4.8436711,
+              52.350768
+            ],
+            [
+              4.8435353,
+              52.3507671
+            ],
+            [
+              4.8435349,
+              52.3507786
+            ],
+            [
+              4.8435342,
+              52.350798
+            ],
+            [
+              4.8434472,
+              52.3507973
+            ],
+            [
+              4.8434472,
+              52.3507968
+            ],
+            [
+              4.8432862,
+              52.3507958
+            ],
+            [
+              4.8432892,
+              52.350634
+            ],
+            [
+              4.8434506,
+              52.3506351
+            ],
+            [
+              4.8434499,
+              52.3506659
+            ],
+            [
+              4.8434613,
+              52.3506659
+            ],
+            [
+              4.8435494,
+              52.3506665
+            ],
+            [
+              4.8436963,
+              52.3506675
+            ],
+            [
+              4.8437597,
+              52.3506679
+            ],
+            [
+              4.8437579,
+              52.3507687
+            ],
+            [
+              4.8437537,
+              52.3507687
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -18.511167526245117,
+          -0.46000000834465027,
+          -13.56947135925293
+        ],
+        "max": [
+          13.750083923339844,
+          17.920000076293945,
+          10.828009605407715
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.84356058,
+          52.35073423
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 32.26125144958496,
+        "heightMetres": 18.380000084638596,
+        "depthMetres": 24.397480964660645,
+        "depthCoverage": 0.7576857442441193
+      },
+      "triangles": 5489,
+      "bytes": 75880,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "35da8b21e7694364",
+        "buildVersion": 2,
+        "bytes": 53924,
+        "triangles": 2358
+      },
+      "lod2": {
+        "sourceHash": "35da8b21e7694364",
+        "buildVersion": 6,
+        "bytes": 15204,
+        "triangles": 457,
+        "cap": 500
+      }
+    },
+    "looiersgracht-70": {
+      "id": "looiersgracht-70",
+      "name": "Simon de Looier (Looiersgracht 70)",
+      "modelUrl": "./models/looiersgracht-70.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167890",
+        "w266659840",
+        "tower:NL.IMBAG.Pand.0363100012167890"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88036352,
+          52.36843202
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24,
+        "widthMetres": 24.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.88036352,
+          52.36843202
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012167890 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 10.4,
+      "galleryView": {
+        "yawDeg": 180,
+        "pitchDeg": 10
+      },
+      "bagYear": 1894,
+      "materialOverrides": {
+        "brick": "#a4624a",
+        "greyBrick": "#75615b",
+        "sandstone": "#4c4a4d",
+        "white": "#e4e2d8",
+        "stone": "#d9d7cd",
+        "glass": "#4b555a",
+        "bronze": "#2f3435",
+        "green": "#33503f",
+        "red": "#9a4f3a",
+        "slate": "#5c5b59"
+      },
+      "attribution": {
+        "title": "Simon de Looier (Looiersgracht 70)",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8804525,
+              52.3684749
+            ],
+            [
+              4.880449,
+              52.3684739
+            ],
+            [
+              4.8804182,
+              52.368509
+            ],
+            [
+              4.8802856,
+              52.3684683
+            ],
+            [
+              4.8802792,
+              52.3684759
+            ],
+            [
+              4.8802778,
+              52.3684775
+            ],
+            [
+              4.8801883,
+              52.3684483
+            ],
+            [
+              4.8803185,
+              52.3682931
+            ],
+            [
+              4.8803954,
+              52.3683171
+            ],
+            [
+              4.8805437,
+              52.3683613
+            ],
+            [
+              4.8804525,
+              52.3684749
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -11.816431045532227,
+          -0.46000000834465027,
+          -8.810614585876465
+        ],
+        "max": [
+          12.510079383850098,
+          10.8100004196167,
+          15.284826278686523
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88036352,
+          52.36843202
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 24.326510429382324,
+        "heightMetres": 11.27000042796135,
+        "depthMetres": 24.09544086456299,
+        "depthCoverage": 0.9998108242557256
+      },
+      "triangles": 2442,
+      "bytes": 43464,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "c6f0d01e716a9231",
+        "buildVersion": 6,
+        "bytes": 12396,
+        "triangles": 400,
+        "cap": 400
+      }
     }
   }
 }

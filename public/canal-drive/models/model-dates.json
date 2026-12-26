@@ -24625,6 +24625,31 @@
       "updatedAt": "2026-12-26T16:31:12.175Z",
       "version": "1c1013ad82b81d8b",
       "dateSource": "asset-update"
+    },
+    "cec-amsterdam-poeldijkstraat": {
+      "updatedAt": "2026-12-26T17:14:00.163Z",
+      "version": "35da8b21e7694364",
+      "dateSource": "asset-update"
+    },
+    "cec-amsterdam-poeldijkstraat.lod1": {
+      "updatedAt": "2026-12-26T17:14:42.243Z",
+      "version": "609909edf0bca8f4",
+      "dateSource": "asset-update"
+    },
+    "cec-amsterdam-poeldijkstraat.lod2": {
+      "updatedAt": "2026-12-26T17:14:43.019Z",
+      "version": "a621c15916f09b57",
+      "dateSource": "asset-update"
+    },
+    "looiersgracht-70": {
+      "updatedAt": "2026-12-26T17:59:23.011Z",
+      "version": "c6f0d01e716a9231",
+      "dateSource": "asset-update"
+    },
+    "looiersgracht-70.lod2": {
+      "updatedAt": "2026-12-26T17:14:43.419Z",
+      "version": "8ec029cff795ae8d",
+      "dateSource": "asset-update"
     }
   }
 }

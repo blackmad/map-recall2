@@ -14,7 +14,8 @@ import { dirname } from 'node:path';
 const BBOX = '52.28,4.75,52.43,5.05';
 const STAGING = 'tmp/houseboats/houseboats.json';
 const PUBLISHED = 'public/data/extracts/amsterdam/houseboats.json';
-const QUERY = `[out:json][timeout:120];(way["building"="houseboat"](${BBOX});way["building"="boathouse"](${BBOX});way["building"]["floating"="yes"](${BBOX}););out tags geom;`;
+// 276686506 is the church ship Avontuur on the Surinamekade, mapped as building=church.
+const QUERY = `[out:json][timeout:120];(way["building"="houseboat"](${BBOX});way["building"="boathouse"](${BBOX});way["building"]["floating"="yes"](${BBOX});way(id:276686506););out tags geom;`;
 
 type Way = { id: number; tags: Record<string, string>; geometry?: { lat: number; lon: number }[] };
 

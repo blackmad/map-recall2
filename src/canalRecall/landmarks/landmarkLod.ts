@@ -151,6 +151,7 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  'cec-amsterdam-poeldijkstraat': 500, 'looiersgracht-70': 400,
   // Het Zandkasteel, 2026-12-26: two city blocks of towers up to 60 m, seen from far: more than a hall, but still by outline and roofs.
   'zandkasteel-oost': 900, 'zandkasteel-west': 900,
   // Three low buildings in Noord, read by their roof line.

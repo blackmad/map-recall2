@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## A Chinese church under an office, a chapel of 1894, and a church ship (2026-12-26)
+
+- **Models:** `cec-amsterdam-poeldijkstraat` (Poeldijkstraat 8, 1998) and `looiersgracht-70` (chapel Simon de Looier, 1894), 5,300 and 2,400 triangles. They had only a rule-made kit. Sides measured on panoramas of 2018 to
+  2021 laid flat, roofs on the national height scan. With PRs 847, 848, 852, 863, 891, 908, 910 and 921, 64 of the 392 are done.
+- **An office on columns stood on the church:** the register outline of Heemstede Veste is a solid block to the street and swallowed half the church. The model draws that wing itself (two floors on round columns, the glass
+  front set back) and hides the piece `passage:NL.IMBAG.Pand.0363100012571511:1`. The hall behind it is seen on no photo but for a strip through the car park; its windows there are an assumption, copied from its south side.
+- **A church can be a ship:** OpenStreetMap w276686506, tagged as a church on the Surinamekade, is the coaster Avontuur. Its church kit is off (`NOT_WORSHIP_FORM`) and it is in `houseboats.json` with the shape the height scan
+  and the photos from the water give. Counted as the fourteenth wrong kit.
+
 ## Four churches from the fifties and nineties get real models (2026-12-26)
 
 - **Models:** `calvariekerk` (Derkinderenstraat 90, 1957), `augustanakerk` (by the Westerpark, 1957), `kerkgebouw-de-nieuwe-stad` (Bijlmer, 1992) and `koninkrijkszaal-ganzenhoef` (Bijlmer, 1998), 3,900 to 10,000 triangles

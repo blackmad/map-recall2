@@ -3,6 +3,66 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "A church under an office, an old chapel and a church ship",
+      "text": "The Chinese church on the Poeldijkstraat was swallowed by the office above it. It now stands free, half under two floors on columns. The chapel of 1894 on the Looiersgracht has its orange and dark brick, arched windows and wide door. On the Surinamekade a church roof hung in the air over a moored ship: the Avontuur is a ship again. Measured from street photos and the height scan.",
+      "where": [
+        4.84378,
+        52.35072
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-cec-poeldijkstraat-before.jpg",
+          "alt": "A bare brown block without windows",
+          "caption": "The Chinese church from the Poeldijkstraat — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.0,
+              0.18,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cec-poeldijkstraat-after.jpg",
+          "alt": "The yellow brick church with its cross, half under a grey office on round columns",
+          "caption": "The Chinese church from the Poeldijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-looiersgracht-70-before.jpg",
+          "alt": "Plain brown brick with blind arched windows",
+          "caption": "The chapel on the Looiersgracht — Before",
+          "guard": {
+            "target": [0, 0, 1, 0.64]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-looiersgracht-70-after.jpg",
+          "alt": "Orange and dark brick, arched windows, two hanging signs and a wide white-framed door",
+          "caption": "The chapel on the Looiersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-avontuur-ship-before.jpg",
+          "alt": "A hull of brick with a loose church roof hanging over it",
+          "caption": "The church ship on the Surinamekade — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.08,
+              0.56,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-avontuur-ship-after.jpg",
+          "alt": "A coaster with a dark hull and a wheelhouse, moored along the quay",
+          "caption": "The church ship on the Surinamekade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Four churches stop being bare boxes",
       "text": "The Calvariekerk near the Postjesweg, the Augustanakerk by the Westerpark, and De Nieuwe Stad and the Kingdom Hall in the Bijlmer were plain blocks. They now have their own walls, windows, doors and roofs, the Augustanakerk its bell tower, and De Nieuwe Stad the bell on its square. Measured from street photos and the height scan.",
       "where": [

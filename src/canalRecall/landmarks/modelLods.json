@@ -21910,5 +21910,27 @@
    "triangles": 423,
    "cap": 500
   }
+ },
+ "cec-amsterdam-poeldijkstraat": {
+  "sourceHash": "35da8b21e7694364",
+  "buildVersion": 2,
+  "bytes": 53924,
+  "triangles": 2358,
+  "lod2": {
+   "sourceHash": "35da8b21e7694364",
+   "buildVersion": 6,
+   "bytes": 15204,
+   "triangles": 457,
+   "cap": 500
+  }
+ },
+ "looiersgracht-70": {
+  "lod2": {
+   "sourceHash": "c6f0d01e716a9231",
+   "buildVersion": 6,
+   "bytes": 12396,
+   "triangles": 400,
+   "cap": 400
+  }
  }
 }
