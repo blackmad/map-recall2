@@ -56,7 +56,7 @@ export function turnRidgeToStreet(rect: Rect, plan: RoofPlan, facing: StreetFaci
   const out: Array<{ rect: Rect; plan: RoofPlan }> = [];
   for (let i = 0; i < n; i++) {
     const offset = -rect.len / 2 + (i + 0.5) * bay;
-    const gable: GableShape = i === 0 ? plan.gable : sr.gables[(i - 1) % sr.gables.length];
+    const gable: GableShape = i === 0 && !plan.undescribed ? plan.gable : sr.gables[Math.max(0, i - 1) % sr.gables.length];
     const piece: Rect = { ...turnRect(rect), cx: rect.cx + rect.ux * offset, cy: rect.cy + rect.uy * offset, wid: bay };
     out.push({ rect: piece, plan: {
       ...plan, kind: 'gable', gable, dormers: false, streetRidge: undefined, streetEnds: undefined,

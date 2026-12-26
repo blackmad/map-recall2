@@ -1,0 +1,18 @@
+{
+ "pair": "wn-volewijkshof",
+ "sheet": "three-panel sheet: street photo recording_2024-10-21_11-57-59_01433, then the two published pictures shuffled; reviewer (Opus, not the builder) saw only the sheet",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Panel 1 has flat brick paving running level to the shopfronts and stair foot as in the photo, while panel 2 has a lumpy pale ground surface heaving up against the facade, burying the shopfront bases and tearing raggedly into the pavement.",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "6b45a61551ce4ba12ee89fe17b687e77b1d9faf3",
+   "after": "67860f88e6e6cb63dab29682358d1f441b1ef6b0"
+  }
+ ],
+ "answer": "01 1 broken: 2 Panel 1 has flat brick paving running level to the shopfronts and stair foot as in the photo, while panel 2 has a lumpy pale ground surface heaving up against the facade, burying the shopfront bases and tearing raggedly into the pavement."
+}

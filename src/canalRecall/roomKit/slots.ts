@@ -42,16 +42,16 @@ const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'spor
   boutique: 'boutique', clothes: 'boutique', thrift: 'secondHand', lingerie: 'lingerie', kidsClothes: 'kids', bestseller: 'boutique', zeeman: 'discount', episode: 'boutique', simonMeijssen: 'bakery', leather: 'boutique',
   hairdresser: 'hairdresser', kinki: 'hairdresser', beautySalon: 'beautySalon', cosmetics: 'beautySalon', rituals: 'beautySalon',
   office: 'office', telecom: 'telecom', practice: 'practice', famHealth: 'practice', dentalClinic: 'dental', hotel: 'hotel',
-  bakery: 'bakery', bbrood: 'bakery', vlaamschBrood: 'bakery', simonLevelt: 'deli', turkishBakery: 'pastryShop', chocolatier: 'pastryShop', donuts: 'pastryShop', cheese: 'cheeseShop', henriWillig: 'cheeseShop', amsterdamCheese: 'cheeseShop', zuivelhoeve: 'cheeseShop',
+  bakery: 'bakery', bbrood: 'bakery', vlaamschBrood: 'bakery', simonLevelt: 'deli', turkishBakery: 'turkishBakery', chocolatier: 'pastryShop', donuts: 'pastryShop', cheese: 'cheeseShop', henriWillig: 'cheeseShop', amsterdamCheese: 'cheeseShop', zuivelhoeve: 'cheeseShop',
   butcher: 'butcher', fishmonger: 'fishmonger', deli: 'deli', nuts: 'nutShop', stach: 'deli', wineShop: 'wineShop', liquor: 'wineShop', gallgall: 'wineShop', grapedistrict: 'wineShop',
   minimarket: 'grocery', ah: 'albertHeijn', jumbo: 'supermarket', dirk: 'supermarket', lidl: 'discounter', aldi: 'discounter', vomar: 'supermarket', spar: 'supermarket', supermarket: 'supermarket', organic: 'grocery', toko: 'toko', greengrocer: 'greengrocer',
-  fastCasual: 'takeaway', subway: 'takeaway', burgerKing: 'takeaway', mcdonalds: 'takeaway', salsaShop: 'takeaway', wokToWalk: 'takeaway', saladBar: 'takeaway', nyp: 'takeaway', dominos: 'takeaway', snackbar: 'takeaway', frites: 'takeaway',
-  doner: 'doner', febo: 'snackWall', gelato: 'iceCream', ijscuypje: 'iceCream', waffle: 'iceCream', wakuli: 'cafe', cafecito: 'cafe', anneMax: 'cafe', joeJuice: 'cafe', breakfastClub: 'cafe', pancake: 'restaurant', duck: 'souvenir',
+  fastCasual: 'takeaway', subway: 'takeaway', burgerKing: 'burgerBar', mcdonalds: 'burgerBar', salsaShop: 'takeaway', wokToWalk: 'takeaway', saladBar: 'takeaway', nyp: 'takeaway', dominos: 'takeaway', snackbar: 'takeaway', frites: 'takeaway',
+  doner: 'doner', febo: 'snackWall', gelato: 'iceCream', ijscuypje: 'iceCream', waffle: 'iceCream', wakuli: 'cafe', cafecito: 'cafe', anneMax: 'cafe', joeJuice: 'cafe', breakfastClub: 'cafe', pancake: 'restaurant', duck: 'ducks',
   souvenir: 'souvenir', toyShop: 'toys', toys: 'toys', daycare: 'daycare', books: 'books', stationery: 'cards', bruna: 'cards', primera: 'cards', recordShop: 'records', musicStore: 'records',
   famGoods: 'variety', variety: 'variety', hema: 'department', action: 'discount', blokker: 'housewares',
-  furnishing: 'furniture', homeShop: 'furniture', leenBakker: 'furniture', jysk: 'furniture', kwantum: 'furniture', carpet: 'furniture', bedroom: 'bedroom', lighting: 'lighting', hardware: 'hardware', locksmith: 'hardware', heating: 'hardware', laundry: 'laundry',
-  jeweller: 'jeweller', luggage: 'bags', opticien: 'optician', optician: 'optician', phone: 'phone', kpn: 'telecom', odido: 'telecom', electronics: 'electronics', appliance: 'electronics', gallery: 'gallery', casino: 'arcade',
-  bike: 'bikes', garage: 'garage', fitness: 'gym', yoga: 'gym', florist: 'florist', petShop: 'petShop', petshop: 'petShop', veterinary: 'practice', exchange: 'office', moneyTransfer: 'office',
+  furnishing: 'furniture', homeShop: 'furniture', leenBakker: 'furniture', jysk: 'furniture', kwantum: 'furniture', carpet: 'carpets', bedroom: 'bedroom', lighting: 'lighting', hardware: 'hardware', locksmith: 'hardware', heating: 'hardware', laundry: 'laundry',
+  jeweller: 'jeweller', luggage: 'bags', opticien: 'optician', optician: 'optician', phone: 'phone', kpn: 'telecom', odido: 'telecom', electronics: 'electronics', appliance: 'appliances', gallery: 'gallery', casino: 'arcade',
+  bike: 'bikes', garage: 'garage', fitness: 'gym', yoga: 'yoga', florist: 'florist', petShop: 'petShop', petshop: 'petShop', veterinary: 'practice', exchange: 'office', moneyTransfer: 'office',
   apotheek: 'pharmacy', benu: 'pharmacy', serviceApotheek: 'pharmacy', drugstore: 'drugstore', kruidvat: 'drugstore', etos: 'drugstore', hb: 'drugstore', vanharen: 'shoes', tailor: 'tailor', tattoo: 'tattoo',
   coffeeshop: 'coffeeshop', smartshop: 'smartshop', tobacco: 'tobacco', cigo: 'tobacco', vape: 'tobacco', redLight: 'redLight', erotic: 'boutique', vacant: 'vacant',
 };
@@ -98,8 +98,8 @@ export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
     const k = near?.[0] ?? [wall, f(off(s), 4), f(s.z0)].join('|'), l = groups.get(k);
     if (l) l.push(s); else groups.set(k, [s]);
   }
-  // A hall runs on behind its own doors, so that you look down it as you would walk in.
-  for (const s of slots) if (s.door && isHall(s.trade) && !s.door.tl && !s.door.tr) for (const l of groups.values()) { const o = l[0]; if (o.id === s.id && o.key === s.key && o.e.nx * s.e.nx + o.e.ny * s.e.ny > 0.999 && Math.abs(off(o) - off(s)) < 0.3 && Math.abs(o.z0 - s.z0) < 0.4) { l.push(s); break; } }
+  // A room runs on behind its own doors, so that you look in as you would walk in.
+  for (const s of slots) if (s.door && !s.door.tl && !s.door.tr) for (const l of groups.values()) { const o = l[0]; if (o.id === s.id && o.key === s.key && o.e.nx * s.e.nx + o.e.ny * s.e.ny > 0.999 && Math.abs(off(o) - off(s)) < 0.3 && Math.abs(o.z0 - s.z0) < 0.4) { l.push(s); break; } }
   const out: KitRoom[] = [];
   for (const list of groups.values()) {
     // The room starts at the wall line furthest in; a bay standing before it loses that step from its depth. Along-wall

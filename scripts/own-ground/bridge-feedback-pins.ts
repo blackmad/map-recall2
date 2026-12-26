@@ -158,7 +158,7 @@ export async function parapetLines(readExtract: Read, opts: Record<string, boole
   await st.init();
   const [x, y] = toLocal(at[0], at[1]), key = st.cellAt(x, y);
   await st.prepareCell(key);
-  const input = await st.cellInput(key, 0);
+  const input = { ...await st.cellInput(key, 0), ...bridgeLookOff(opts) };
   const lines = new Map<string, { level: number; pieces: ParapetPoint[][] }>();
   parapetTrace.fn = (bid, side, line, lv) => {
     if (!ids.includes(bid)) return;
@@ -193,7 +193,7 @@ export async function f1bRegressions(readExtract: Read, check: Check): Promise<v
       const { lines } = await parapetLines(readExtract, opts, reg.at, [reg.id]);
       return [...lines.values()].flatMap(l => l.pieces).reduce((a, l) => a + parapetCrossings(l, () => false).turnM, 0);
     };
-    const t = await turns({}), was = await turns({ capSmooth: false, approachRamps: false }); // the fault stood on the old, short ramps
+    const t = await turns({}), was = await turns({ capSmooth: false, approachRamps: false, deckLevel: false }); // the fault stood on the old, short ramps; the levelled edge (deckLine.ts) cures it too
     check(t === 0, `${reg.id} (survey caps smoothed): railing turns ${t.toFixed(1)} m (0)`);
     check(was >= reg.pinMinM, `${reg.id}: without capSmooth ${was.toFixed(1)} m of turns (>= ${reg.pinMinM}, the pin is live)`);
   }
@@ -441,16 +441,16 @@ export async function pandHoles(readExtract: Read, ring: readonly [number, numbe
   return n;
 }
 /** The canal bridge look of 2026-12-25: deck edges on the survey's line, quays run on to the bridge, land cut under it. */
-const BRIDGE_LOOK = ['deckLines', 'bridgeFeet', 'cutUnderBridges'] as const;
+const BRIDGE_LOOK = ['deckLines', 'bridgeFeet', 'cutUnderBridges', 'closeLandEdge', 'deckLevel'] as const;
+/** Those switches are the cell's own (groundCell.ts CellInput), not the store's. */
+const bridgeLookOff = (opts: Record<string, boolean>) => Object.fromEntries(BRIDGE_LOOK.filter(k => opts[k] === false).map(k => [k, false]));
 export async function topLayerCount(readExtract: Read, opts: Record<string, boolean>, spot: (typeof TOP_LAYER_SPOTS)[number]): Promise<number> {
   const st = new GroundStore(readExtract, { roads: true, ...opts });
   await st.init();
   const [cx, cy] = toLocal(spot.at[0], spot.at[1]), keys = new Set<string>();
   for (const dx of [-spot.half, spot.half]) for (const dy of [-spot.half, spot.half]) keys.add(st.cellAt(cx + dx, cy + dy));
   const cells: { cell: ReturnType<typeof buildCell>; rect: readonly number[] }[] = [];
-  // The bridge look's switches are the cell's own (groundCell.ts CellInput), not the store's.
-  const own = Object.fromEntries(BRIDGE_LOOK.filter(k => opts[k] === false).map(k => [k, false]));
-  for (const k of keys) if (st.covers(k)) cells.push({ cell: buildCell({ ...await st.cellInput(k, 0), ...own }), rect: st.cellRect(k) });
+  for (const k of keys) if (st.covers(k)) cells.push({ cell: buildCell({ ...await st.cellInput(k, 0), ...bridgeLookOff(opts) }), rect: st.cellRect(k) });
   let n = 0;
   for (let y = cy - spot.half; y <= cy + spot.half; y += 0.5) for (let x = cx - spot.half; x <= cx + spot.half; x += 0.5) {
     const c = cells.find(c => x >= c.rect[0] && x < c.rect[2] && y >= c.rect[1] && y < c.rect[3]);
@@ -478,7 +478,7 @@ export async function round396Regressions(readExtract: Read, check: Check): Prom
     check(was >= spot.pinMin, `${spot.id}: without ${[spot.flag, ...(spot.alsoOff ?? [])].join('+')} ${was} (>= ${spot.pinMin}, the pin is live)`);
   }
   // Lane fb-ground2-20261120 (4c1344ce): the Doelensluis plein's edge over the Amstel stands on a quay face.
-  const f = DOELENSLUIS_FACE, faces = await faceGaps(readExtract, {}, f.at, f.half), bare = await faceGaps(readExtract, { wetFaces: false }, f.at, f.half);
+  const f = DOELENSLUIS_FACE, faces = await faceGaps(readExtract, {}, f.at, f.half), bare = await faceGaps(readExtract, { wetFaces: false, closeLandEdge: false }, f.at, f.half);
   check(faces.bare <= f.maxBare, `${f.label}: ${faces.bare} of ${faces.edge} ground/water boundary points with no quay face (<= ${f.maxBare})`);
   check(bare.bare >= f.pinMin, `${f.label}: without wetFaces ${bare.bare} (>= ${f.pinMin}, the pin is live)`);
   // Lane fb-ground2-20261120 (3b8ca68b): no ledge across De Clercqstraat where BRU0108's survey edge narrows.
@@ -503,7 +503,7 @@ export async function faceGaps(readExtract: Read, opts: Record<string, boolean>,
   const [cx, cy] = toLocal(at[0], at[1]), keys = new Set<string>();
   for (const dx of [-half, half]) for (const dy of [-half, half]) keys.add(st.cellAt(cx + dx, cy + dy));
   const cells: { cell: ReturnType<typeof buildCell>; rect: readonly number[] }[] = [];
-  for (const k of keys) if (st.covers(k)) cells.push({ cell: buildCell(await st.cellInput(k, 0)), rect: st.cellRect(k) });
+  for (const k of keys) if (st.covers(k)) cells.push({ cell: buildCell({ ...await st.cellInput(k, 0), ...bridgeLookOff(opts) }), rect: st.cellRect(k) });
   const segs: number[] = [];
   for (const { cell } of cells) for (const layer of ['quay', 'deckBody'] as const) {
     const m = cell.layers[layer];

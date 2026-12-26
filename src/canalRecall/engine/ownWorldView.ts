@@ -28,6 +28,7 @@ import { PerfHud, type PerfSnapshot } from './perfHud';
 import { latOfFrameMercatorY, lngOfFrameMercatorX } from '../rendererShared/worldFrame';
 import { SharedFrame } from '../rendererShared/sharedFrame';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny';
+import { TIME } from '../look/timeOfDay';
 import { FrameHost, type FrameSimulation } from './frameHost';
 import { guardFrameHost } from './frameGuards';
 import { SETTLE_GROUND_RADIUS_M, settleChecks } from './settle';
@@ -40,14 +41,12 @@ import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercat
 import { GameCameraSolver, lngLatToWorld, worldToLngLat, type GameCamera, type LoaderFrame } from './gameCamera';
 import { bikeViewDistanceScale } from '../game/vehicleZoomScale';
 import { clearCamera, clearanceResidents, residentIndex } from './cameraClearance';
-import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
+import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, outerWalls, type LngLatPair, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
 import { RiderCoverTracker } from './riderCover';
 import { markLoadStep } from '../loadSteps';
 import { idleScheduler } from './idleBoxGrid';
 import { coverRouteFlag, footprintContains, routeAheadPoints, type LngLat as CoverLngLat } from '../coveredPassage';
-import { decodeOverviewBytes, fetchOverviewBytes, OverviewLayer, overviewTileGrid, OVERVIEW_TILE_MIN_TRIANGLES } from './overviewLayer';
-import { overviewFromPool } from '../ownMap/overviewPool';
-import { awaitWorkerPool } from './workerPool';
+import { loadOverviewParts, OverviewLayer } from './overviewLayer';
 import type { JumpOptions, ScreenPoint, WorldCamera, WorldViewOracles } from './worldViewApi';
 import { FlatLines, type LngLatLine } from './overlays/flatLines';
 import { FarShells, farCellOrigin, farShellsEnabled } from './farShells';
@@ -90,7 +89,7 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, turnFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
@@ -415,7 +414,7 @@ export class OwnWorldView implements WorldViewOracles {
     const askedDpr = Number(new URLSearchParams(W().location?.search ?? '').get('dpr'));
     if (Number.isFinite(askedDpr) && askedDpr > 0) cap = askedDpr;
     const sky = mapLibreSky() as Record<string, unknown> | null;
-    const clearHex = hazeV2Flag() ? SKY.haze : (typeof sky?.['sky-color'] === 'string' ? sky['sky-color'] : '#bfd8ee');
+    const clearHex = TIME ? TIME.sky.haze : hazeV2Flag() ? SKY.haze : (typeof sky?.['sky-color'] === 'string' ? sky['sky-color'] : '#bfd8ee');
     const clear = new THREE.Color(clearHex).getHex();
     this.host = new FrameHost(THREE, container, {
       render: () => this.renderFrame(),
@@ -789,19 +788,12 @@ export class OwnWorldView implements WorldViewOracles {
 
   private async loadOverview(): Promise<void> {
     try {
-      // The geometry is built in the worker pool from a copy of the bytes while this thread decodes its own copy for
-      // the water index and the labels (ownMap/overviewPool.ts, #129: 184 ms of boot -> submit); without a pool, or if
-      // the worker fails, it is built here as before.
-      const bytes = await fetchOverviewBytes(this.absoluteExtractRoot());
-      // The facades layer owns the pool's stamped URL and loads in parallel: wait for its decision instead of racing it.
-      const pooled = awaitWorkerPool().then(pool => overviewFromPool(pool, bytes, overviewTileGrid(), OVERVIEW_TILE_MIN_TRIANGLES));
-      const data = await decodeOverviewBytes(bytes);
-      const prebuilt = await pooled;
+      const { data, prebuilt } = await loadOverviewParts(this.absoluteExtractRoot());
       this.status.overviewBuilt = prebuilt ? 'pool' : 'main';
       this._overview = new OverviewLayer(data, { center: () => this.camera.center(), zoom: () => this.camera.zoom(), rider: () => this.lastSubject, ground: () => (this._ownGround?.ready && this._ownGround.coversRect ? this._ownGround : null), repaint: () => this.host.triggerRepaint(), viewport: () => this.host.viewport() }, prebuilt);
       // First in the main pass, under every 3D participant.
       this._sharedFrame.register('engine-overview', this._overview, { order: -100 });
-      this.status.overview = { water: data.water.length, parks: data.parks.length, streets: data.streets.length };
+      this.status.overview = { water: data.waterStore.length, parks: data.parks.length, streets: data.streets.length };
       this._labels.setOverview(data);
       this._overview.setTheme(this.theme);
       if (this._tileFeatures.length) this._overview.setFootprints(this._tileFeatures as never);
@@ -1176,8 +1168,11 @@ export class OwnWorldView implements WorldViewOracles {
   private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
     const tiles = ground.reliefTiles, now = performance.now();
     const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
+    if (restart) {
+      this.reliefSeen = tiles; this.reliefLiftAt = now;
+      hitchBegin(); this.extras.signature?.standArrived?.(); hitchEnd('bases-extras', 0, 'relief');
+    }
     if (!tb || !(restart || this.reliefSlicing)) return;
-    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
     const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
     hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
     this.reliefSlicing = budget.done === false;
@@ -1947,6 +1942,17 @@ export class OwnWorldView implements WorldViewOracles {
   /** The delivery shift (game/deliveryRuntime.ts): bags in the bike's crate, null for no crate; its stall and customer. */
   setDeliveryCargo(bags: number | null): void { this.bikeCargo = bags; this.host.triggerRepaint(); }
   setDeliveryScene(scene: import('./deliveryLayer').DeliveryScene | null): void { this.extras?.setDeliveryScene(scene); }
+  actDelivery(stage: import('../deliveryScene/door').DoorStage, from: { lng: number; lat: number } | null = null): { lng: number; lat: number } | null { return this.extras?.actDelivery(stage, from) ?? null; }
+  /** See CityExtras.lookFrom. */
+  lookFrom(at: [number, number], heading: { x: number; y: number }) { return this.extras?.lookFrom(at, heading) ?? null; }
+  /** The outer walls of the buildings loaded within `radiusM` of a point, as pieces of [lng, lat]: a door goes in one. */
+  wallsNear(lngLat: [number, number], radiusM: number): Array<[LngLatPair, LngLatPair]> {
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
+    return city?.sampleFeatures ? outerWalls(footprintsNear(lngLat, radiusM, clearanceResidents(city as { sampleFeatures(limit: number): any[] }))) : [];
+  }
+  /** First person: turn the rider's head to a compass bearing and hold it there; null lets it ease back. A drag wins. */
+  fpsLookToward(bearingDeg: number | null): void { this.fpsLookAt = bearingDeg; this.host.triggerRepaint(); }
+  private fpsLookAt: number | null = null;
   _bikeHud: BikeHudLayer | null = null;
   private stepBikeHud(dtS: number, speedPxS: number, bobM: number, fovDeg: number, vp: { width: number; height: number }): void {
     const player = W().canalRecallGame?.player;
@@ -1981,7 +1987,10 @@ export class OwnWorldView implements WorldViewOracles {
     const speed = Number(W().canalRecallGame?.player?.speed) || 0, pxPerM = 3;
     const bobM = this.fpsBob ? headBobM(Number(W().canalRecallGame?.player?.distancePx) / pxPerM || 0, speed / pxPerM) : 0;
     const vp = this.host.viewport(), maxPitchDeg = MAX_PITCH_DEG;
-    if (!this.fpsLookHeld && (this.fpsLook.yawDeg || this.fpsLook.downDeg)) {
+    if (!this.fpsLookHeld && this.fpsLookAt !== null) {
+      this.fpsLook = turnFpsLook(this.fpsLook, this.fpsLookAt - this.fpsYaw, dt);
+      this.host.triggerRepaint();
+    } else if (!this.fpsLookHeld && (this.fpsLook.yawDeg || this.fpsLook.downDeg)) {
       this.fpsLook = releaseFpsLook(this.fpsLook, dt);
       if (this.fpsLook.yawDeg || this.fpsLook.downDeg) this.host.triggerRepaint();
     }

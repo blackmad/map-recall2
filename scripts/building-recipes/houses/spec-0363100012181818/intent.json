@@ -20,6 +20,10 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
+   "panes": [
+    2,
+    3
+   ],
    "shopfront": {
     "colour": "#7a1c1c",
     "fascia": true,

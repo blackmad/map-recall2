@@ -16,9 +16,9 @@ class LoadingScreen {
     ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
 
     ctx.fillStyle = ink;
-    ctx.font = `800 30px ${plaque}`;
+    ctx.font = `700 26px ${plaque}`;
     ctx.textAlign = 'center';
-    ctx.fillText((message || 'Loading…').toUpperCase(), CANVAS_W / 2, CANVAS_H / 2 - 32);
+    ctx.fillText(message || 'Loading…', CANVAS_W / 2, CANVAS_H / 2 - 32);
 
     const barW = Math.min(400, CANVAS_W - 64), barH = 6;
     const barX = CANVAS_W / 2 - barW / 2;
@@ -38,7 +38,7 @@ class LoadingScreen {
       ctx.save();
       ctx.globalAlpha = clamp(quip.alpha, 0, 1);
       ctx.fillStyle = muted;
-      ctx.font = `italic 500 18px ${ui}`;
+      ctx.font = `500 16px ${ui}`;
       ctx.fillText(quip.text, CANVAS_W / 2, CANVAS_H / 2 + 34);
       ctx.restore();
     }

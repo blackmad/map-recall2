@@ -103,7 +103,7 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
     assert.ok(fit.widthM <= avail + 1e-9, `${name} @${avail}: ${fit.widthM} m of letters on ${avail} m`);
   }
   // Every glyph quad's uv lies in the lettering cell, and letters advance left to right.
-  const cell = glyphCellBox(), { quads } = glyphLayout('TASHI DELEG 420');
+  const cell = glyphCellBox(), { quads } = glyphLayout('TASHI DELEG 420', false);
   assert.equal(quads.length, 13);
   for (const [i, q] of quads.entries()) {
     assert.ok(q.rect[0] >= cell.x - 1e-9 && q.rect[2] <= cell.x + cell.w + 1e-9 && q.rect[1] >= 1 - (cell.y + cell.h) - 1e-9 && q.rect[3] <= 1 - cell.y + 1e-9, q.ch);
@@ -598,7 +598,7 @@ test("round 6b: the second logo page (McDonald's, Gall & Gall, Kruidvat), & and 
   assert.equal(glyphLayout("McDONALD'S").quads.map(q => q.ch).join(''), "MCDONALD'S");
   // Every glyph's rect stays inside the lettering cell.
   const g = glyphCellBox();
-  for (const q of glyphLayout("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&'").quads) assert.ok(q.rect[0] >= g.x - 1e-9 && q.rect[2] <= g.x + g.w + 1e-9, q.ch);
+  for (const q of glyphLayout("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&'", false).quads) assert.ok(q.rect[0] >= g.x - 1e-9 && q.rect[2] <= g.x + g.w + 1e-9, q.ch);
   assert.equal(templateForTags({ shop: 'chemist', name: 'Kruidvat', brand: 'Kruidvat' }), 'kruidvat');
   assert.equal(templateForTags({ shop: 'alcohol', name: 'Gall & Gall' }), 'gallgall');
   assert.equal(templateForTags({ amenity: 'fast_food', name: "McDonald's" }), 'mcdonalds');

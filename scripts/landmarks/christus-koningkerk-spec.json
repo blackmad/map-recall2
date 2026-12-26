@@ -1,0 +1,36 @@
+{
+ "id": "christus-koningkerk",
+ "name": "Christus Koningkerk, James Wattstraat",
+ "heightMetres": 18.4,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1958,
+ "surveyedSource": "BAG pand 0363100012088135 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012088135 Christus Koningkerk with rectory and flats (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#8b6b5e",
+  "greyBrick": "#76635c",
+  "stone": "#aaa498",
+  "white": "#e9e6dc",
+  "glass": "#55646e",
+  "dark": "#3a4046",
+  "slate": "#4c4a49",
+  "concrete": "#7d7c79",
+  "pink": "#d8cfb4",
+  "ochre": "#3b4044"
+ },
+ "attribution": {
+  "title": "Christus Koningkerk, James Wattstraat",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.925137,
+  52.351784
+ ]
+}

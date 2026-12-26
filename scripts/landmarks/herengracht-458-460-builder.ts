@@ -5,6 +5,7 @@ import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-bl
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {stoop} from './canal-front-kit';
 import source from './herengracht-458-460-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Herengracht 458 and 460, two double houses on the Golden Bend west of Sweerts de Landas (462, modelled as `sweederijck`)
@@ -39,7 +40,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (frame: Col, cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows, ...more});
+const SASH = (frame: Col, cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows, ...slimSash(cols, rows), ...more});
 const DOOR = (transom?: number, frame: Col = C.dark): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: C.dark});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
