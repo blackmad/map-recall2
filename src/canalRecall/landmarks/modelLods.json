@@ -20815,12 +20815,12 @@
   }
  },
  "lucaskerk-osdorp": {
-  "sourceHash": "4fad103bb8b12241",
+  "sourceHash": "702ddb688e585579",
   "buildVersion": 2,
   "bytes": 47128,
   "triangles": 1930,
   "lod2": {
-   "sourceHash": "4fad103bb8b12241",
+   "sourceHash": "702ddb688e585579",
    "buildVersion": 6,
    "bytes": 13336,
    "triangles": 400,
