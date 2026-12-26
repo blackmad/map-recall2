@@ -1,0 +1,36 @@
+{
+ "id": "andrieskerk",
+ "name": "Andrieskerk",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1971,
+ "surveyedSource": "BAG pand 0363100012120748 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012120748 Andrieskerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6c5f57",
+  "stone": "#7d786f",
+  "slate": "#76857f",
+  "copper": "#5f6d68",
+  "glass": "#46525a",
+  "bronze": "#8a5630",
+  "ochre": "#8a6a48",
+  "white": "#d5d8d6",
+  "concrete": "#8f8a80",
+  "pink": "#4c4a48"
+ },
+ "attribution": {
+  "title": "Andrieskerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.868404,
+  52.331843
+ ]
+}

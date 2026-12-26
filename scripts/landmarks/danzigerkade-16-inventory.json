@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-16",
+ "pand": "0363100012249426",
+ "brief": "scripts/landmarks/danzigerkade-16-brief.md",
+ "signature": [
+  "dk16-loggias"
+ ],
+ "walls": [
+  {
+   "tag": "w01-165",
+   "bearing": 165,
+   "lengthM": 49.6,
+   "centre": [
+    4.8764845,
+    52.3993615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-255",
+   "bearing": 255,
+   "lengthM": 25.4,
+   "centre": [
+    4.8760835,
+    52.399411
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-75",
+   "bearing": 75,
+   "lengthM": 17.6,
+   "centre": [
+    4.8768125,
+    52.399537
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00823",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk16-loggias",
+     "kind": "other",
+     "where": "five storeys of loggias with sliding panels",
+     "approxSizeM": [
+      25.5,
+      21
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00828",
+     "how": "deck() with panels in another place on every storey"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

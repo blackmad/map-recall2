@@ -61,7 +61,9 @@ const panesTable = Object.fromEntries(Object.entries(counted).filter(([, l]) => 
 console.log(`panes counted: ${Object.entries(counted).map(([c, l]) => `${c} ${l.length}`).join(', ')}`);
 // The rows read by eye (prewar-fronts.ts) share the table and pass through.
 const rows = isReadFrontsTable(old) ? old.rows : undefined;
-const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), carving, panes: panesTable, panesHigh, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas; post-war fronts read by eye', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
+// So do the end walls read by scripts/postwar-fronts/end-wall-reads.ts.
+const ends = isReadFrontsTable(old) ? old.ends : undefined;
+const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), ...(ends ? { ends } : {}), carving, panes: panesTable, panesHigh, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas; post-war fronts read by eye', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
 const out = `artifacts/read-fronts/${READ_FRONTS_FILE}`;
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(table));

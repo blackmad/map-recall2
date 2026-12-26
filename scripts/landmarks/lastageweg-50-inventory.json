@@ -1,0 +1,195 @@
+{
+ "schemaVersion": 1,
+ "id": "lastageweg-50",
+ "pand": "0363100012171760",
+ "brief": "scripts/landmarks/lastageweg-50-brief.md",
+ "signature": [
+  "concrete-frame",
+  "red-sashes",
+  "roof-lanterns",
+  "sunscreens",
+  "name-letters",
+  "entrance-portal",
+  "brick-picture"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 27.2,
+   "centre": [
+    4.9023475,
+    52.3731465
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001051_pano_0002_002632",
+   "capturedAt": "2019-01-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "sunscreens",
+     "kind": "other",
+     "where": "grey sunscreens let down over the top-floor windows",
+     "approxSizeM": [
+      16.8,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001051_pano_0002_002632",
+     "how": "flat blind with a tilted flap on side arms"
+    },
+    {
+     "id": "entrance-portal",
+     "kind": "other",
+     "where": "concrete portal with cut-off corners round a deep entrance with a red glazed door",
+     "approxSizeM": [
+      2.4,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001051_pano_0002_002632",
+     "how": "proud frame, open porch and a glazed leaf"
+    }
+   ]
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 26.9,
+   "centre": [
+    4.902022,
+    52.373138
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250108_1041_Track25_Sphere_00022",
+   "capturedAt": "2025-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "concrete-frame",
+     "kind": "other",
+     "where": "grey concrete posts with brackets at every floor, bands between the storeys",
+     "approxSizeM": [
+      27,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track25_Sphere_00022",
+     "how": "stepped posts, collars and bands"
+    },
+    {
+     "id": "red-sashes",
+     "kind": "window-shape",
+     "where": "wide window bays with narrow white bars and dark red opening frames",
+     "approxSizeM": [
+      2.1,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track25_Sphere_00022",
+     "how": "cut openings with separate frames and rails"
+    },
+    {
+     "id": "roof-lanterns",
+     "kind": "other",
+     "where": "low glass and metal blocks on the flat roofs",
+     "approxSizeM": [
+      6.3,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track25_Sphere_00022",
+     "how": "sloping glass with ribs under a metal lid"
+    },
+    {
+     "id": "name-letters",
+     "kind": "lettering",
+     "where": "St. Antonius school in small dark letters with an emblem on the band",
+     "approxSizeM": [
+      1.7,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track25_Sphere_00022",
+     "how": "raised stroke letters"
+    }
+   ]
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 7.3,
+   "centre": [
+    4.9019095,
+    52.373246
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002982_pano_0004_000164",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-43",
+   "bearing": 43,
+   "lengthM": 7.2,
+   "centre": [
+    4.902444,
+    52.373259
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002863_pano_0001_000006",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-picture",
+     "kind": "relief",
+     "where": "gate and pig in orange and dark brick",
+     "approxSizeM": [
+      2.1,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002863_pano_0001_000006",
+     "how": "raised brick shapes"
+    }
+   ]
+  },
+  {
+   "tag": "w05-312",
+   "bearing": 312,
+   "lengthM": 5.1,
+   "centre": [
+    4.902361,
+    52.373264
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-44",
+   "bearing": 44,
+   "lengthM": 5,
+   "centre": [
+    4.901992,
+    52.3732545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

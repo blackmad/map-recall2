@@ -28,7 +28,9 @@ export interface ReadFrontsTable { version: 1; source: string; ids: Record<strin
   /** Packed ids by the panes counted in one upper window (look/smallPanes.ts); beats `w`. */
   panes?: Partial<Record<PaneCells, string>>;
   /** Packed ids by the panes of the higher floors (look/smallPanes.ts highPanesOf: `nine1`). */
-  panesHigh?: Record<string, string> }
+  panesHigh?: Record<string, string>;
+  /** Free end walls of post-war rows and flats by 16-digit pand: windows and doors as a photo shows them (postwarKit/endWalls.ts parseReadEnd). */
+  ends?: Record<string, string> }
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -91,6 +93,8 @@ export function applyReadFronts(features: Feature[], table: ReadFrontsTable): nu
     if (cells) f.properties.readPaneCells = cells;
     const high = cells && table.panesHigh && panesHigh(table.panesHigh, id);
     if (high) f.properties.readPanesHigh = high;
+    const end = table.ends?.[id.slice(-16)];
+    if (end) f.properties.readEnd = end;
     const own = table.ids[id], row = table.rows && rowFront(table.rows, id);
     if (!own && !row) continue;
     // A house's own reading beats its row's; only the row reading says anything of bay windows.

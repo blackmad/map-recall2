@@ -100,10 +100,9 @@ ${vars}
 export function renderDesignsPage(designs: readonly Design[], t: DesignTotals): string {
   const options = t.stadsdelen.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
   const body = `
-<div class="wrap" style="padding-top:clamp(20px,5vw,56px);padding-bottom:clamp(24px,4vw,40px)">
-  <p class="kicker">Amsterdam, house by house</p>
-  <h1>Building designs</h1>
-  <p class="lede">Whole streets of Amsterdam were built to one design. The game measures each design once from street photos, then places it on every real footprint where it was built. Here is every design, the street it was measured on, and where its houses stand.</p>
+<div class="wrap" style="padding-top:26px;padding-bottom:24px">
+  <h1>House designs</h1>
+  <p class="lede tool-lede">Whole streets of Amsterdam were built to one design. The game measures each design once from street photos, then places it on every real footprint where it was built. Here is every design, the street it was measured on, and where its houses stand.</p>
   <div class="stats">
     <div class="stat"><b>${fmt(t.designs)}</b><span>designs</span></div>
     <div class="stat"><b>${fmt(t.houses)}</b><span>houses placed</span></div>
@@ -141,16 +140,10 @@ ${designs.map(designCard).join('\n')}
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="css/enamel.css" rel="stylesheet">
 <style>${STYLE}${DESIGN_STYLE}</style>
+<link href="css/tool-page.css" rel="stylesheet">
 </head>
 <body>
-<header class="wrap top">
-  <a class="wordmark enamel-plaque enamel-framed" href="landing.html" aria-label="Ride Amsterdam home">Ride Amsterdam</a>
-  <nav aria-label="Site">
-    <a href="buurt/index.html">Neighbourhoods</a>
-    <a class="hide-sm" href="explore.html">Buildings</a>
-    <a href="index.html">Ride</a>
-  </nav>
-</header>
+<script src="js/tool-page.bundle.js"></script>
 <main>
 ${body}
 </main>
