@@ -96,8 +96,8 @@
     },
     {
      "date": "2026-12-26",
-     "title": "Danzigerkade 25 in green, white and red",
-     "text": "The Italian wholesaler on the corner of the Minervahavenweg has the Italian flag along its roof edge now, over a grey front on thin posts.",
+     "title": "A deli and a butcher at the Minervahaven",
+     "text": "The Italian deli at Danzigerkade 25 has its flag along the roof edge and tables behind the glass. The sausage makers at Archangelkade 9 have their glass corner under a white band. You can look into both, and into the cafés at Danzigerkade 4 and 8.",
      "where": [
       4.876437,
       52.400574
@@ -106,14 +106,15 @@
       {
        "src": "whats-new/2026-12-26-minervahaven-deli-before.jpg",
        "alt": "Danzigerkade 25: a dark brown box with one shop window",
-       "caption": "Danzigerkade 25 — Before",
-       "guard": {"target": [0.2, 0.12, 0.6, 0.4]}
+       "caption": "Danzigerkade 25 — Before"
       },
       {
        "src": "whats-new/2026-12-26-minervahaven-deli-after.jpg",
        "alt": "Danzigerkade 25: a grey front with a green, white and red edge along the roof",
        "caption": "Danzigerkade 25 — After"
-      }
+      },
+      {"src": "whats-new/2026-12-26-minervahaven-butcher-before.jpg", "alt": "Archangelkade 9: a blank blue hall corner", "caption": "Archangelkade 9 — Before"},
+      {"src": "whats-new/2026-12-26-minervahaven-butcher-after.jpg", "alt": "Archangelkade 9: a dark tower over a glass corner shop with a white band", "caption": "Archangelkade 9 — After"}
      ]
     },
     {

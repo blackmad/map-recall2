@@ -7074,7 +7074,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     greyBrick: {slot: 'paint', measured: '#3d4245', why: 'dark grey boarded walls'},
     stone: {slot: 'frame', measured: '#c9c9c4', why: 'white window frames and render'},
     concrete: {slot: 'stucco', measured: '#8f8a80', why: 'gravel roofs and edges'},
-    blue: {slot: 'paint', measured: '#4f9092', why: 'turquoise porch'},
+    gold: {slot: 'paint', measured: '#c99512', why: 'yellow porch and side house (repainted 2025)'},
   },
   'danzigerkade-25': {
     frame: {slot: 'frame', measured: '#8d8a80', why: 'grey-beige aluminium window frames'},

@@ -461,6 +461,10 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'eatery', word: "LOMBARDO'S" } },
   { note: 'pch99-20261225', place: 'P.C. Hooftstraat 99 (Balenciaga)', pand: P('012158770'), why: 'street photos 2024-12-11 and 2025 read BALENCIAGA on the band (block face hooft-67-99 intent); Balenciaga opened its first Amsterdam store here (frameweb.com); OSM still says Cucinelli',
     row: { template: 'boutique', word: 'BALENCIAGA' } },
+  { note: 'minervahaven-20261226', place: 'Archangelkade 9', pand: P('012140981'), why: 'street photo 2025-09-29 reads SLAGERIJ, WORSTMAKERIJ and BRANDT & LEVIE at the glass corner; the row was a nameless butcher in the middle of the yard side',
+    row: { template: 'butcher', word: 'BRANDT & LEVIE', at: [4.871073, 52.396605] } },
+  { note: 'minervahaven-20261226', place: 'Danzigerkade 25-27', pand: P('012132481'), why: 'street photo 2025-10-02: the deli fills the whole glass front, with its sign on three panes; the point row lit only its north half',
+    row: { template: 'eatery', word: 'BUON GUSTO' }, layout: [{ template: 'eatery', word: 'BUON GUSTO', s: [4.876335, 52.400224, 4.876188, 52.400441] }] },
   // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
   ...SOUVENIR_FIXES,
 ];

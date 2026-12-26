@@ -20584,15 +20584,15 @@
     }
   },
   "archangelkade-9-21": {
-    "sourceHash": "d425e04281b0380e",
+    "sourceHash": "b5097cf57c7dbb4c",
     "buildVersion": 2,
-    "bytes": 34904,
-    "triangles": 1513,
+    "bytes": 34764,
+    "triangles": 1520,
     "lod2": {
-      "sourceHash": "d425e04281b0380e",
+      "sourceHash": "b5097cf57c7dbb4c",
       "buildVersion": 6,
-      "bytes": 10860,
-      "triangles": 402
+      "bytes": 10680,
+      "triangles": 401
     }
   },
   "rigakade-12": {
@@ -20633,10 +20633,10 @@
   },
   "danzigerkade-8": {
     "lod2": {
-      "sourceHash": "90ae8878a7b5b5e6",
+      "sourceHash": "aee33116cbcc9ec3",
       "buildVersion": 6,
-      "bytes": 5896,
-      "triangles": 128
+      "bytes": 6164,
+      "triangles": 110
     }
   },
   "danzigerkade-25": {

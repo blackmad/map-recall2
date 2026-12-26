@@ -9,7 +9,8 @@
 - Every plain wall that a street sees was laid beside its photo and is in `blank-walls-confirmed.json`. Where trees or storage racks hide a wall the entry says so. That round
   found missing gates, windows and fins on nine models.
 - In a yard that no photo shows, the wall is plain or repeats the side that is known.
-- Danzigerkade 8 and 25 showed a live shop in the generated wall. Their models have no shop room yet (TODO, Houthavens).
+- Four of the new models hid a live shop (`check:hidden-shops`): Danzigerkade 4, 8 and 25 and Archangelkade 9. Their glass is open now (`allow.json`, aperture mode); panes that are no shop are
+  skipped with a reason. The newest street photo decides: number 8 was repainted yellow and dark grey and got its cafés after the photo of 2024, and Archangelkade 9 has a glass corner on the yard side.
 
 ## 2026-12-26: Eighteen newer offices by the Minervahaven
 
