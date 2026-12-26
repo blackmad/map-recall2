@@ -15,11 +15,6 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
-## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
-
-On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
-hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; the grand rooms (HISTORY "Grand rooms in the costly neighbourhoods") have not been timed on a real graphics card; David's verdicts from the preview page (`scripts/home-rooms/`).
-
 ## Tool pages: what the shared look has not reached (P3, 2026-12-26) — HISTORY "Every tool page on What's New"
 
 The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privacy still have a header of their own. Several tool pages print words for builders
@@ -28,6 +23,11 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 
 On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
 hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; David's verdicts from the preview page (`scripts/home-rooms/`).
+
+## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
+
+On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
+hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; the grand rooms (HISTORY "Grand rooms in the costly neighbourhoods") have not been timed on a real graphics card; David's verdicts from the preview page (`scripts/home-rooms/`).
 
 ## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"
 
@@ -334,7 +334,6 @@ Free for Antigravity:
     live-retail thread adds large-kit bays on top of "Fix weak large-building models"' branch.
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
-- **Ask David for 58 to 63 `stepWalls` on tile 8414/5384**, then empty `HELD` in `scripts/storefronts/build-live.ts`: three buildings by the Dam get their live shops.
 - **A window over a bend in the wall** loses a third to a plain cream strip (seen 2026-12-25 on the Radisson, Rusland 17, `?at=52.370094,4.896221`, the window on the far right of every storey). Count it in the city, then keep windows off the bend.
 - **Shops on the wrong side of the street:** Coffeeshop Rusland's map point put it on the hotel opposite. Compare each shop's street number with the building the register gives it, citywide.
 12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts). Published 2026-12-22 after David's yes. The compiled world shows them only after `npm run world:compile` (integrator), with `house:specs -- --publish` for their 11 specs.
@@ -654,6 +653,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
 
 - **Clear windows:** the glass of oriels on described rows is still one flat teal (`facadeOrnaments.ts`).
+- **Lighter fronts (2026-12-25), left:** the middle upright of two-pane-wide sashes is 4.5 cm everywhere; the photos show 8 to 12 cm on geldersekade-3-55, haarlemmerstraat-46-56, herengracht-141-147,
+  keizersgracht-181-183 and -574-590, kloveniersburgwal-47-55, prins-hendrikkade-142-152, prinsengracht-525-531 and -791-807, oudezijds-achterburgwal-74-82 and -133-149, and on some houses of kloveniersburgwal-77-85 and -105-115: set `stile` per house.
+  Kalkmarkt 1-6's brick is redder than the photo. Oude Waal 17-21 is still busy: the grey blocks and black balconies are real.
 - 1,362 rows of 1945-1984 homes and 86 houses with a half window (a ground storey over a slope) are left.
 
 - **World recompile for the brick colours and roof edges** (`world:compile -- --changed`): near houses have them, baked shells do not.
@@ -784,7 +786,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
   export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; AVL curved w29 wall drawn straight. *(Landed in #539, Wave 9: `huis-met-de-kabouters` pointed-arch doors and street-facing `galleryView`, plus `danzigerkade-165` white blade undersides and wavy south balcony bands. Landed in #548, Wave 10: `koivistokade-24` curved pavilion roof edge, `stadsloket-nieuw-west` curved stone wall `w05`, `oba-bijlmerplein` recessed plinth, and `astoria` verified pale stone on upper side walls.)*
 - **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
-- **Rule-made kits to real models** (P2, 2026-12-25): thirty of 392 are done and twelve were never a church, cinema or hall (HISTORY); 350 left, 268 of the 392 are schools. Next: down the ranking
+- **Rule-made kits to real models** (P2, 2026-12-25): thirty-four of 392 are done and twelve were never a church, cinema or hall (HISTORY); 346 left, 268 of the 392 are schools. Next: down the ranking
   (`building-triage/rule-made-only.json` in the project files). New models need `build-covers` and a world compile before they show in the default world.
 - **Weak-model pass, rounds 1 to 10** (P2, 2026-12-23): seventy-eight models are done (HISTORY); the rest of the ranking is not. Known gaps: `de-bazel` has 7
   plain patches nobody has checked on a photo; `pentagon` has close-lying faces (2-8 cm) in its frame; `arcam` lod2 is crude round its window; Melkweg's gable has a wall anchor across its name;

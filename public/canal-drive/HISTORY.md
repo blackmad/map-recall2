@@ -1,5 +1,45 @@
 # Canal Recall — what is built
 
+## Thinner sash bars on 130 more hand-made blocks (2026-12-25)
+
+- **Count:** of 595 older hand-made models, 137 have small-paned sashes, and 131 of those drew them mostly at 4 cm or more (5,172 windows; the 2,337
+  two-by-two ones stay as they were). With the canal rows that reached main the same day, 130 models and 2,998 windows are thinned.
+- **Rule**, read off flat street photos of 287 houses: a sash with six panes or more gets 3 cm bars and a 7 cm meeting rail (`slimSash` in `canal-monument-row-kit.ts`, now the
+  `windowKinds` default). A sash two panes wide gets thin level bars but keeps a 4.5 cm middle upright, because about half the real ones are 8 to 12 cm (`stile` in `modern-front-kit.ts`).
+- **Left thick, as in their photos:** Wittenburgergracht 5-71 and Prins Hendrikkade 153-156 (`STOUT`). Nieuwe Herengracht 18 has thin bars round an 11 cm middle upright.
+- **Correction:** the change before this one also thinned the uprights of Kalkmarkt 3 and 4. The real ones are about 6 and 11 cm, so they are thick again.
+- With three rows of panes the thick rail stands above the lower two, as the upper sash is the smaller one.
+- `onRail` starts a window's uprights on the bottom rail. They used to run 3 cm down behind it, and at Oude Waal 41 the openings check read that as a sunk bar.
+- `audit:glb` has two new false readings from thinner bars; the walls are the same faces as before. binnen-bantammerstraat-3-27: 2.1 m² of overlap on a party wall inside the row, where a sample ray
+  gets out past a bar. damstraat-1-7: its windowless side wall falls just under the share of openings that counts as a wall with windows.
+
+## Lighter window glass, a window at a time on models too (2026-12-25)
+
+- **Why:** David on four fronts (Brouwersgracht 86, Kalkmarkt 1-6, a street in West, Oude Waal 17-21): "looks a bit heavy", "something busy". Beside flat street photos
+  the cream frame widths are right. Two things were wrong: the clear windows of 23 December went nearly black, and on hand-made models all glass was one flat sheet, because a
+  model has no window table. 2,067 of 2,224 custom models have window glass.
+- **Glass** (`look/clearWindows.ts`, on by default, `?softGlass=0` draws the darker one): paler room behind the pane, more sky and more blinds or curtains (43 % of panes, was 36 %).
+  David picked this level from pictures of all four places; a lighter one turned foggy on ordinary streets.
+- **Models** (`landmarks/modelPanes.ts`): each connected piece of flat upright glass is a pane, with its place, width and hash in a 4-byte `pane` attribute set at load, so it gets
+  its own sky, blind or curtain. A pane over 6 m wide and the lod2 models keep the plain view.
+- **Bars:** the 4.5 cm sash bar was only the kit's default. The photos look like about 3 cm with one thicker rail in the middle (`SLIM` in `canal-monument-row-kit.ts`, `mid` in
+  `modern-front-kit.ts`). Only the three rows David named are rebuilt with it, and Oude Waal's yellow is lemon now.
+- The flat glass of described rows is baked into the world cells, so it changes with the next world compile, and `?softGlass=0` does not reach it.
+## Majellakerk, two Kingdom Halls and Islamic Centre Quba get real models (2026-12-26)
+
+- **Models:** `majellakerk` (Obiplein, 1926, 22,700 triangles), `koninkrijkszaal-simon-stevinstraat` (Oost, 1899, 6,800), `islamitisch-centrum-quba` (Schaafstraat, Noord, 1990, 4,600) and
+  `koninkrijkszaal-voorburgstraat` (Slotervaart, 1985, 1,600). Thirty-four of the 392 are done. Sides measured on panoramas of 2016 to 2025 laid flat, roofs on the national height scan, plans on the register.
+- **Majellakerk:** a twelve-sided drum on a plan that mirrors both ways. West front, north portal and drum are on photos; the apse, the stair turret and the vestry windows show in part between
+  the trees of Halmaheirastraat (2020 to 2025); the south side repeats the north. Its old cone was a tile feature of its own (`tower:NL.IMBAG.Pand...`), so the spec suppresses that id too.
+- **Simon Stevinstraat 1:** the rule-made list called it a chapel without a name. The pointed roof planes are 6 cm thick (`sheet`), which keeps the free eaves from counting as one long hole.
+- **Quba:** the Arabic name on the board is left out, because the letter font of the models has no Arabic. The west side stands against the lower hall next door.
+- **Voorburgstraat 246:** the garden side is on no photo; its narrow windows repeat the street side. The lines on the black name sign are strokes, too small to be letters.
+
+## Three buildings by the Dam get their live shops (2026-12-26)
+
+- Radisson Blu (0363100012171180), The Sting's (0363100012165128) and Hotel de l'Europe (0363100012168170) had been held back from the live shop fronts, because `check:bare-fronts` then counts
+  63 `stepWalls` on tile 8414/5384 where 58 were allowed. David said yes to 63 on a card (2026-12-25). None of the five is a new fault, see "Coffeeshop Rusland back on its own side of the street".
+- In the same tile the fronts in short steps go from 10 to 6, and that ceiling comes down with them. The list of held fronts in `scripts/storefronts/build-live.ts` is gone.
 ## Gaps and flicker measured from the bike (2026-12-25)
 
 - **Why:** David wants the gap, cut-in and flicker complaints to end for good. The checks we had look from above or at three tiles, and passed while riders saw faults.
@@ -136,7 +176,7 @@ the 2025 street photo, two of them citywide.
   shop names. SIMYO (KPN Teleport) and BIOSCOOP (De Roode Bioscoop) moved a few centimetres clear of a window bar and the console.
 - After the merge with group 15: eleven models that reached main in the meantime start in `flat-doors.known.json` with the patches they came with (63 on ten new
   models, one more on driekoningenstraat-1-17). They are first in line for the next batch.
-- Group 16 lands 33 more new models beside the check; they start in the list with their 130 patches too, and are next in line.
+- Group 16 lands 35 more new models beside the check, and thinner bars on five old ones uncover patches; they start in the list too (147 patches) and are next in line.
 - `check:model-flicker` named seven of the dressed models. Six are under its limit now and voc-kade-600 is lower than before; the roof edge of beest-boulders and voc-kade-600 stood level with the roof and ends
   6 cm above it. `resolve-file.ts` kept a result that only lowered the flicker without counting its openings: it counts them now.
 
@@ -307,6 +347,18 @@ the 2025 street photo, two of them citywide.
   measuring work, and pages whose files are not on the site. `allotment-houses-demo` stops with an error since the ride got its own map.
 - **Trees were black:** a tree's scene has no light of its own since the shared frame carries it, so the page adds some.
 - **Parks were plain blue:** `SharedFrame` drew the sky gradient over the whole MapLibre canvas. It now does that only for a host, whose canvas is its own.
+
+## Grand rooms in the costly neighbourhoods (2026-12-25)
+
+- **David:** "interiors: we should also have some fancy ones for the fancy neighborhoods". Homes there now have panelled walls, a stucco ceiling, a chandelier, pointed parquet and gilt frames, in one of six rooms:
+  a salon with a marble fireplace, a music room with a grand piano, a dining room for eight, a marble kitchen, a library, a designer lounge (`look/homeGrand.ts`). They hang the same sixteen paintings.
+- **Which homes:** the public average home value of each neighbourhood (CBS 2024, WOZ). None up to 600,000 euros, nine homes in ten from 1,050,000, a sliding share between; rural neighbourhoods are left out.
+  That is 89 neighbourhoods and about 28,000 homes on paper, 6 % of the city, mostly in Oud-Zuid and on the canals. Which house is a hash of its number: nothing about any one home is read
+  (`look/grandHomes.ts`, data written by `scripts/home-rooms/grand-homes.ts`). Offices and shops never get one.
+- **How:** the same ray and the same parts as the ordinary rooms. The workers put a second mark in the low two bits of the wall's accent colour (`markGrand`, beside `markNoHome`), so no new vertex data and no recompile. An
+  accent carries the mark by chance once in 64: a rare grand room elsewhere. Three in four of these houses leave their panes uncovered, because white curtains hid the rooms.
+- **Cost:** in a software renderer a full window of these rooms takes as long as one of the ordinary rooms (six kinds each: 139 against 138 ms on average). Not timed on a real graphics card. The game's scripts grow by about 12 KB each, zipped.
+- **Preview page:** a third tab, Grand homes, with the same choices and verdicts.
 ## 2026-12-25: The flat bike, boat, ferry and metro
 
 - David: "that top-down bicycle sprite is not great". There were two: a cyclist on the map view, and a cruder one, half side view, on a ride until

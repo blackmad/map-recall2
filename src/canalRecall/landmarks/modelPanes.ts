@@ -1,0 +1,80 @@
+/**
+ * Panes on hand-made models (`?softGlass=0` off, look/clearWindows.ts). A model's glass has no window table, so the glass view
+ * drew every window of a house as the same flat dark sheet: no blind, no curtain, no difference between two panes. Here each
+ * opening gets its own place in the shader: a connected piece of flat upright glass is one pane, and its vertices carry where
+ * on the pane they stand, how wide it is and a hash of its own. The bars stand before the glass, so one opening is one piece.
+ */
+import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG } from '../look/cityLook.js';
+import { PANE_MAX_M, SOFT_GLASS } from '../look/clearWindows.js';
+
+const MIN_M = 0.15;
+
+/** `pane` values (x, y in -1..1 across and up the pane, width / PANE_MAX_M, hash), signed bytes; zero width where there is no pane. */
+export function paneValues(position: ArrayLike<number>, index: ArrayLike<number>): Int8Array {
+  const n = position.length / 3, out = new Int8Array(n * 4), root = new Map<string, number>(), parent: number[] = [];
+  const find = (a: number): number => { while (parent[a] !== a) a = parent[a] = parent[parent[a]]; return a; };
+  const keyOf = (v: number): string => `${Math.round(position[v * 3] * 1000)},${Math.round(position[v * 3 + 1] * 1000)},${Math.round(position[v * 3 + 2] * 1000)}`;
+  // Pieces join only where they share a place and a facing: glass that turns a corner is two panes.
+  const faces: { v: [number, number, number]; id: number; n: [number, number] }[] = [];
+  for (let t = 0; t + 2 < index.length; t += 3) {
+    const v: [number, number, number] = [index[t], index[t + 1], index[t + 2]], p = v.map(i => [position[i * 3], position[i * 3 + 1], position[i * 3 + 2]]);
+    const a = [0, 1, 2].map(k => p[1][k] - p[0][k]), b = [0, 1, 2].map(k => p[2][k] - p[0][k]);
+    const nx = a[1] * b[2] - a[2] * b[1], ny = a[2] * b[0] - a[0] * b[2], nz = a[0] * b[1] - a[1] * b[0], l = Math.hypot(nx, ny, nz);
+    if (l < 1e-8 || Math.abs(ny) / l > 0.2) continue;
+    const h = Math.hypot(nx, nz), dir = `${Math.round(nx / h * 20)},${Math.round(nz / h * 20)}`;
+    let id = -1;
+    for (const i of v) {
+      const key = `${keyOf(i)}|${dir}`, was = root.get(key);
+      if (was === undefined) { if (id < 0) { id = parent.length; parent.push(id); } root.set(key, id); }
+      else if (id < 0) id = find(was);
+      else parent[find(was)] = find(id);
+    }
+    faces.push({ v, id, n: [nx / h, nz / h] });
+  }
+  type Pane = { n: [number, number]; s0: number; s1: number; y0: number; y1: number; v: Set<number> };
+  const panes = new Map<number, Pane>();
+  for (const f of faces) {
+    const id = find(f.id);
+    let q = panes.get(id);
+    if (!q) panes.set(id, q = { n: f.n, s0: Infinity, s1: -Infinity, y0: Infinity, y1: -Infinity, v: new Set() });
+    for (const i of f.v) {
+      const s = position[i * 3] * q.n[1] - position[i * 3 + 2] * q.n[0], y = position[i * 3 + 1];
+      q.s0 = Math.min(q.s0, s); q.s1 = Math.max(q.s1, s); q.y0 = Math.min(q.y0, y); q.y1 = Math.max(q.y1, y); q.v.add(i);
+    }
+  }
+  for (const q of panes.values()) {
+    const w = q.s1 - q.s0, h = q.y1 - q.y0;
+    if (w < MIN_M || h < MIN_M || w > PANE_MAX_M) continue;
+    const seed = Math.sin((q.s0 + q.s1) * 6.353 + (q.y0 + q.y1) * 39.117 + q.n[0] * 17.1) * 43758.5453, hash = seed - Math.floor(seed);
+    for (const i of q.v) {
+      const s = position[i * 3] * q.n[1] - position[i * 3 + 2] * q.n[0];
+      out[i * 4] = Math.round(127 * (2 * (s - q.s0) / w - 1)); out[i * 4 + 1] = Math.round(127 * (2 * (position[i * 3 + 1] - q.y0) / h - 1));
+      out[i * 4 + 2] = Math.max(1, Math.round(127 * w / PANE_MAX_M)); out[i * 4 + 3] = Math.round(127 * hash);
+    }
+  }
+  return out;
+}
+
+/** Give a dressed model's glass its `pane` attribute (glTF: y up, metres); with the darker glass nothing changes. */
+export function preparePanes(THREE: any, root: any): number {
+  if (!SOFT_GLASS || !root.userData.recipeLook) return 0;
+  root.updateWorldMatrix(true, true);
+  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), rel = new THREE.Matrix4(), v = new THREE.Vector3();
+  let meshes = 0;
+  root.traverse((o: any) => {
+    const position = o.isMesh && o.geometry?.getAttribute('position'), layer = o.isMesh && o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
+    if (!position || !layer || o.isInstancedMesh || o.geometry.getAttribute('pane')) return;
+    const ix = o.geometry.getIndex()?.array, m = ix ? ix.length : position.count, glass: number[] = [];
+    for (let t = 0; t + 2 < m; t += 3) {
+      const a = ix ? ix[t] : t, ordinal = layer.getX(a), cell = ordinal >= 128 ? null : SLOT_LAYERS[ordinal % WINDOW_GRID_LAYER_FLAG]?.cell;
+      if (cell === 'glass' || cell === 'glassTint') glass.push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
+    }
+    if (!glass.length) return;
+    rel.copy(inverse).multiply(o.matrixWorld);
+    const xyz = new Float32Array(position.count * 3);
+    for (const i of glass) { v.fromBufferAttribute(position, i).applyMatrix4(rel); xyz[i * 3] = v.x; xyz[i * 3 + 1] = v.y; xyz[i * 3 + 2] = v.z; }
+    o.geometry.setAttribute('pane', new THREE.BufferAttribute(paneValues(xyz, glass), 4, true));
+    meshes++;
+  });
+  return meshes;
+}

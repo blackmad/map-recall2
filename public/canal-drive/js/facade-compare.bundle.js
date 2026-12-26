@@ -9165,6 +9165,17 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var CLEAR_WINDOWS = clearWindowsOn();
   var BAR_HALF = CLEAR_WINDOWS ? { bar: 3.5, rail: 4, pane: 2 } : { bar: 2, rail: 3, pane: 1.5 };
   var REVEAL = CLEAR_WINDOWS ? { shareX: 0.05, maxX: 5, shareY: 0.05, maxY: 7, near: 0.7, far: 0.88, soffit: 0.55 } : { shareX: 0.1, maxX: 10, shareY: 0.1, maxY: 14, near: 0.58, far: 0.82, soffit: 0.4 };
+  function softGlassOn(search) {
+    try {
+      const q2 = search ?? globalThis.location?.search;
+      return clearWindowsOn(search) && (q2 ? new URLSearchParams(q2).get("softGlass") : null) !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var SOFT_GLASS = softGlassOn();
+  var PANE_MAX_M = 6;
+  var SOFT_VIEW = { interior: "#2a3037", rowTone: "#767d85", reflMin: 0.42, lift: 0.33, coveredUpper: 0.4, coveredGround: 0.4 };
   var CLEAR_GLASS = {
     interior: "#1d2126",
     rowTone: "#5a5e63",
@@ -9184,9 +9195,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     parted: 1,
     kindsPlain: [0.5, 0.62],
     kindsMuntin: [0.35, 0.5],
-    foldDepth: [0.12, 0.26]
+    foldDepth: [0.12, 0.26],
+    ...SOFT_GLASS ? SOFT_VIEW : {}
   };
-  var ROW_CLEAR = { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"], cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
+  var ROW_PANES = SOFT_GLASS ? { pane: ["#465059", "#4e5964", "#58646f"], light: ["#66737f", "#73818e", "#82919f"] } : { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"] };
+  var ROW_CLEAR = { ...ROW_PANES, cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
   function rowClearGlass(x0, x1, z0, split, z1, t, t2) {
     const w = x1 - x0, h = z1 - z0, tone2 = Math.min(2, Math.floor(t2 * 3)), pane = ROW_CLEAR.pane[tone2], light2 = ROW_CLEAR.light[tone2];
     if (t < ROW_CLEAR.curtained) {
@@ -18243,7 +18256,7 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   var GLASS_VIEW_ROLLER_LINEAR = linHex(GLASS_VIEW.roller);
   var GLASS_VIEW_NET_LINEAR = linHex(GLASS_VIEW.net);
   var SKY0 = GLASS_REFLECT.skyline + bandWidth(GLASS_REFLECT.roughness) + 0.01;
-  var GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
+  var GLASS_ROW = { streetM: SOFT_GLASS ? 18 : 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
   var GLASS_ROW_GLSL = (
     /* glsl */
     `
@@ -18612,6 +18625,18 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
     `
 cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : ${CLEAR_WINDOWS ? `vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glassTint}.0) < 0.5 ? 0.75 : ` : ""}0.0;`
   );
+  var PANES_FRAGMENT = SOFT_GLASS ? (
+    /* glsl */
+    `
+#ifdef CITY_PANES
+  if (vPane.z > 0.004) {
+    cityGlassPaneM = vPane.z * ${PANE_MAX_M}.0;
+    cityGlassId = fract(vPane.w * 0.973 + 0.013); cityGlassHouse = cityGlassId; cityGlassMuntin = 1.0;
+    cityQa = vec4(vPane.xy, vPane.x * 0.5 * cityGlassPaneM, cityPaneStep * 0.5 * cityGlassPaneM);
+    cityGlassPx = 2.0 / cityPaneStep;
+  }
+#endif`
+  ) : "";
   var glassViewEmissive = (coherent) => (
     /* glsl */
     `
@@ -18620,9 +18645,12 @@ vec3 cityLP = vFacPos, cityVP = -vViewPosition;
 vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
-if (cityGlassK > 0.0) {
+${coherent && SOFT_GLASS ? `#ifdef CITY_PANES
+float cityPaneStep = max(max(abs(dFdx(vPane.x)), abs(dFdy(vPane.x))), 1e-5);
+#endif
+` : ""}if (cityGlassK > 0.0) {
   float cityGlassId = 0.5, cityGround = 0.0;${coherent ? " float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;" : ""}
-  vec4 cityQa = vec4(0.0);
+  vec4 cityQa = vec4(0.0);${coherent ? PANES_FRAGMENT : ""}
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
@@ -18672,6 +18700,8 @@ float cityGrain(vec3 cell) {
 }`
   );
   var SWAP_SLOTS = 32;
+  var PANES_VERTEX_DECLS = SOFT_GLASS ? "\n#ifdef CITY_PANES\nattribute vec4 pane;\nvarying vec4 vPane;\n#endif" : "";
+  var PANES_VERTEX = SOFT_GLASS ? "\n#ifdef CITY_PANES\n  vPane = pane;\n#endif" : "";
   var SWAP_VERTEX_DECLS = (
     /* glsl */
     `
@@ -18717,7 +18747,7 @@ varying float vFoot;
 varying vec3 vFacPos;
 #elif defined(CITY_GLASS_VIEW)
 varying vec4 vSlotPos;
-#endif
+#endif${PANES_VERTEX_DECLS}
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -18787,7 +18817,7 @@ vFoot = foot;
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
   vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
-#endif
+#endif${PANES_VERTEX}
 ${SHOP_INTERIOR_VERTEX_BODY}`
   );
   var LINING_PUSH_M = 14;
@@ -18899,6 +18929,7 @@ vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
 float cityGlassIdx = 0.0;
+${SOFT_GLASS ? "#ifdef CITY_PANES\nvarying vec4 vPane;\n#endif" : ""}
 ${view}
 ${fragmentDecls(windowSdfGlsl(true))}`
   );
@@ -22956,6 +22987,7 @@ ${HIGHLIGHT_GLSL}`
     "NL.IMBAG.Pand.0363100012166559": { "slug": "de-italiaan-66559", "paint": "#2a2420", "board": "#2a2420/#f4f1ea", "awning": "#b8282a", "wall": "#3a3c40" },
     "NL.IMBAG.Pand.0363100012177678": { "slug": "de-juwelier-77678", "paint": "#5a3420", "board": "#4a2a18/#f4f1ea" },
     "NL.IMBAG.Pand.0363100012093538": { "slug": "de-nieuwe-rai-93538", "paint": "#3a2a22", "board": "#ecebe6/#3a2a22", "awning": "#c8282a" },
+    "NL.IMBAG.Pand.0363100012171180": { "slug": "de-palmboom-71180", "paint": "#ecebe6", "board": "#e8e2cc/#2a2c2e", "wall": "#3a3c40", "doors": [[4.8967721, 52.3700979]] },
     "NL.IMBAG.Pand.0363100012156486": { "slug": "de-patchka-56486", "paint": "#2a2c2e", "board": "#e8e6e0/#1d1d1f", "awning": "#e8e6e0" },
     "NL.IMBAG.Pand.0363100012130670": { "slug": "de-pizzakamer-30670", "paint": "#3a3a2a", "board": "#2a2c2e/#e8e6e0", "doors": [[4.894712, 52.3524807]] },
     "NL.IMBAG.Pand.0363100012161346": { "slug": "desa-61346", "paint": "#ece6d6", "board": "#ece6d6/#8a6a4a", "awning": "#ece6d6" },
@@ -22973,6 +23005,7 @@ ${HIGHLIGHT_GLSL}`
     "NL.IMBAG.Pand.0363100012178620": { "slug": "fabian-78620", "paint": "#ecebe6", "board": "#3a3c40/#ece6d6", "doors": [[4.8987697, 52.3749823], [4.8987226, 52.3749999]] },
     "NL.IMBAG.Pand.0363100012085026": { "slug": "feduzzi-85026", "paint": "#4a2a1c", "board": "#4a2a1c/#d8d4cc", "awning": "#9a1f22" },
     "NL.IMBAG.Pand.0363100012159698": { "slug": "fiaschetteria-pistoia-59698", "paint": "#ecebe6", "board": "#ecebe6/#2a2c2e", "doors": [[4.8937006, 52.3556981]] },
+    "NL.IMBAG.Pand.0363100012168170": { "slug": "flore-68170", "paint": "#f2f0ea", "board": "#f2f0ea/#2a2c2e", "awning": "#f2f0ea" },
     "NL.IMBAG.Pand.0363100012162418": { "slug": "flow-62418", "paint": "#2a2c2e", "board": "#2a2c2e/#f4f1ea", "awning": "#2a2c2e", "doors": [[4.8898858, 52.3574896], [4.8898326, 52.3574926], [4.8899036, 52.3574886]] },
     "NL.IMBAG.Pand.0363100012083027": { "slug": "food-brothers-83027", "paint": "#3a3d40", "board": "#3a8aa8/#e8f0f2", "doors": [[4.9126645, 52.3500794]] },
     "NL.IMBAG.Pand.0363100012063449": { "slug": "fuku-ramen-63449", "paint": "#2a2c2e", "board": "#ecebe6/#d8a040", "awning": "#4a4c50" },
@@ -23015,6 +23048,7 @@ ${HIGHLIGHT_GLSL}`
     "NL.IMBAG.Pand.0363100012172953": { "slug": "la-oliva-pintxos-y-vinos-72953", "paint": "#1d1d1f", "board": "#1d1d1f/#f4f1ea" },
     "NL.IMBAG.Pand.0363100012178816": { "slug": "la-paella-78816", "paint": "#e8e2d4", "board": "#2a2c2e/#d8a030", "doors": [[4.8984433, 52.3754959]] },
     "NL.IMBAG.Pand.0363100012172878": { "slug": "la-perla-72878", "paint": "#23408a", "board": "#23408a/#f4f1ea", "awning": "#ecebe6", "doors": [[4.8818835, 52.3770259], [4.8818582, 52.3770668]] },
+    "NL.IMBAG.Pand.0363100012165128": { "slug": "la-piazza-65128", "paint": "#2a2420", "board": "#4a2a1e/#e8dcc0" },
     "NL.IMBAG.Pand.0363100012181243": { "slug": "la-roma-81243", "paint": "#ecebe6", "board": "#ecebe6/#c8282a", "doors": [[4.911693, 52.3661257], [4.9116632, 52.3660944]] },
     "NL.IMBAG.Pand.0363100012159331": { "slug": "leonardo-s-ravioli-bar-59331", "paint": "#1d1d1f", "board": "#1d1d1f/#f4f1ea" },
     "NL.IMBAG.Pand.0363100012071219": { "slug": "leziz-71219", "paint": "#2a2c2e", "board": "#e8e6e0/#2a2c2e" },
