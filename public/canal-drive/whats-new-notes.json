@@ -23,7 +23,15 @@
         {
           "src": "whats-new/2026-12-26-under-bridge-water-before.jpg",
           "alt": "Strips of paving lying in the water",
-          "caption": "Tussen de Bogen — Before"
+          "caption": "Tussen de Bogen — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.55,
+              0.4,
+              0.4
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-26-under-bridge-water-after.jpg",
