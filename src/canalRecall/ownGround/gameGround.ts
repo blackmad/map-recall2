@@ -69,7 +69,7 @@ import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
 import { finishedGroundFlag } from './finishedGround.js';
-import { GROUND_REST_MS, groundRestFlag, mayRest, REST_MESSAGE } from './groundRest.js';
+import { GROUND_REST_MS, groundRestFlag, mayRest, REST_MESSAGE, restStore } from './groundRest.js';
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
@@ -669,7 +669,7 @@ export class OwnGround {
    * (worker queue wait / data in / build / tiles, the main thread's request → install latency and install ms), last 200.
    */
   readonly startup: { /** Finished cells (finishedGround.ts): 'on', or why every cell is built here. */ finishedGround?: string; /** Ground workers created; each one's ready time (page ms). */ workers?: number; workerReady?: number[]; /** The hold's first camera-pose residency (groundPrefetch.ts) and its cell. */ prefetchAt?: number; prefetchKey?: string; loadAt?: number; storeReadyAt?: number; workerPostedAt?: number; workerReadyAt?: number; workerInitMs?: number; firstInstallAt?: number; /** The first patch around the rider (groundPatch.ts) drawn (page ms). */ patchAt?: number; cells: Record<string, unknown>[] } = { cells: [] };
-  readonly stats = { cellsBuilt: 0, buildMs: [] as number[], installMs: [] as number[], latencyMs: [] as number[], errors: [] as string[], lastBuild: null as null | Record<string, unknown>, /** Times the workers let go of their raw data (groundRest.ts). */ rests: 0 };
+  readonly stats = { cellsBuilt: 0, buildMs: [] as number[], installMs: [] as number[], latencyMs: [] as number[], errors: [] as string[], lastBuild: null as null | Record<string, unknown>, /** Times the page let go of the streets its cells were planned from (groundRest.ts restStore). */ storeRests: 0, /** Times the workers let go of their raw data (groundRest.ts). */ rests: 0 };
 
   constructor(THREE: any, frame: any, host: GroundHost, options: OwnGroundOptions) {
     this.THREE = THREE;
@@ -1109,6 +1109,7 @@ export class OwnGround {
     if (this.restTimer) clearTimeout(this.restTimer);
     this.restTimer = setTimeout(() => {
       this.restTimer = null;
+      if (!this.preparing.size) this.stats.storeRests += restStore(this.store) ? 1 : 0;
       if (!mayRest({ finished: this.startup.finishedGround, cells: this.pending.size + this.sentTo.size, far: this.farPending.size, standIns: this.standInAsked.size })) return;
       for (const worker of this.workers) worker.postMessage(REST_MESSAGE);
       for (const loaded of this.loadedBy) loaded.clear();
@@ -1304,7 +1305,7 @@ export class OwnGround {
       this.prepared.add(key);
       this.surfaceRevision++;
       this.host.repaint();
-    }).catch(error => this.stats.errors.push(`prepare ${key}: ${String(error)}`)).finally(() => this.preparing.delete(key));
+    }).catch(error => this.stats.errors.push(`prepare ${key}: ${String(error)}`)).finally(() => { this.preparing.delete(key); this.restSoon(); });
   }
 
   private onWorker(msg: any, wi?: number): void {
