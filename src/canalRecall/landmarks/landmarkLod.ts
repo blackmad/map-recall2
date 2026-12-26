@@ -167,12 +167,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'majellakerk': 1000, 'koninkrijkszaal-simon-stevinstraat': 800, 'islamitisch-centrum-quba': 500, 'koninkrijkszaal-voorburgstraat': 400, 'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
   // The Nieuwe Spiegelstraat is 10 m wide between closed rows: nobody sees these from far off but over the roofs, so half the usual cap
   'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
-<<<<<<< HEAD
   'cafe-hoppe': 350,
-=======
   // Much-seen blocks in closed streets (2026-12-26): masses and roofs read at 500, which leaves the set room.
   'raamgracht-4-6': 500, 'sarphatistraat-370': 500, 'sarphatistraat-410': 500, 'stadhouderskade-7': 700, 'kattenburgerstraat-kubus': 300,
->>>>>>> d48e78aecbfd12ad847c0bf7684b91b669d12d0c
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
   'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420

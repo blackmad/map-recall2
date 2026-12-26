@@ -335,7 +335,7 @@ export function buildApertureGeometry(
                 op,
                 uStart + q.a0 * letterH, uStart + q.a1 * letterH,
                 choice.vM - letterH / 2, choice.vM + letterH / 2,
-                outM, letterLayer, q.rect, tintRgb, accRgb, 255,
+                outM, letterLayer + q.page, q.rect, tintRgb, accRgb, 255,
               );
             }
           } else if (showCompactLogo && logo) {

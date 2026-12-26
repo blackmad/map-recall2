@@ -476624,6 +476624,175 @@
     }
   },
   {
+    "id": "nieuwe-uilenburgerstraat-96",
+    "name": "Nieuwe Uilenburgerstraat 96, primary school",
+    "modelUrl": "./models/nieuwe-uilenburgerstraat-96.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012165625",
+      "tower:0363100012165625"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90400565,
+        52.37044379
+      ],
+      "headingDegrees": 55.5,
+      "lengthMetres": 23.6,
+      "widthMetres": 49.6
+    },
+    "surveyed": {
+      "anchor": [
+        4.904004,
+        52.370441
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012165625 (CC0, built 1921) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 to 2025 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Nieuwe Uilenburgerstraat 96, primary school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002031_pano_0001_000427/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012165625 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1921,
+    "heightMetres": 15.4,
+    "galleryView": {
+      "yawDeg": 20,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#6a594c",
+      "greyBrick": "#5c4d43",
+      "white": "#ebe8de",
+      "stone": "#cfcabd",
+      "blue": "#232f52",
+      "copper": "#8f9496",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
+    "id": "floraweg-170",
+    "name": "Floraweg 170, secondary school",
+    "modelUrl": "./models/floraweg-170.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012117753",
+      "tower:0363100012117753"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.91255068,
+        52.40037681
+      ],
+      "headingDegrees": 86.3,
+      "lengthMetres": 65,
+      "widthMetres": 65.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.912553,
+        52.400373
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012117753 (CC0, built 1980) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 to 2022 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Floraweg 170, secondary school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002335_pano_0002_000143/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012117753 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1980,
+    "heightMetres": 10.5,
+    "galleryView": {
+      "yawDeg": 20,
+      "pitchDeg": 18
+    },
+    "materialOverrides": {
+      "brick": "#65564c",
+      "white": "#e9e8e2",
+      "blue": "#7fb2d6",
+      "green": "#9dbd55",
+      "red": "#263257",
+      "stone": "#8d8a83",
+      "copper": "#b4bfbb",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66",
+      "concrete": "#dfe3dc",
+      "pink": "#b3d0de",
+      "ochre": "#c3d592",
+      "gold": "#5f79a3",
+      "bronze": "#6d8638"
+    }
+  },
+  {
+    "id": "dongestraat-8-dintelstraat-7",
+    "name": "Dongestraat 8 and Dintelstraat 5-11, school",
+    "modelUrl": "./models/dongestraat-8-dintelstraat-7.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012120896",
+      "NL.IMBAG.Pand.0363100012081973",
+      "tower:0363100012120896"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.89343613,
+        52.34548594
+      ],
+      "headingDegrees": 77,
+      "lengthMetres": 87.4,
+      "widthMetres": 101.4
+    },
+    "surveyed": {
+      "anchor": [
+        4.89346,
+        52.345438
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012120896 (CC0, built 1928) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2023 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Dongestraat 8 and Dintelstraat 5-11, school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002477_pano_0002_001833/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012120896 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1928,
+    "heightMetres": 23.5,
+    "galleryView": {
+      "yawDeg": 200,
+      "pitchDeg": 18
+    },
+    "materialOverrides": {
+      "brick": "#6f5b51",
+      "white": "#ebe8de",
+      "stone": "#b5b0a4",
+      "pink": "#96583f",
+      "red": "#6a3526",
+      "copper": "#8f9496",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
     "id": "lastageweg-50",
     "name": "St. Antoniusschool, Lastageweg 50",
     "modelUrl": "./models/lastageweg-50.glb",
