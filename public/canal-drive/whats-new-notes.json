@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Pots on the pavement, better window boxes and hedges",
+      "text": "Potted trees, racks and boards outside shops stand on the pavement. At about 1,260 shop windows in hand-made buildings they hung in the air, and at 300 they stood partly in the ground. Window boxes have small leaves and heads of little flowers, like geraniums, instead of a few big stars. The clipped hedges round café terraces and in the city's beds have small leaves too.",
+      "where": [
+        4.896025,
+        52.371722
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-sill-pots-before.jpg",
+          "alt": "A black corner shop with three potted trees hanging at window height",
+          "caption": "Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.69,
+              0.49,
+              0.22,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sill-pots-after.jpg",
+          "alt": "The same shop with the potted trees on the pavement",
+          "caption": "Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-box-hedge-before.jpg",
+          "alt": "Three terrace planters with large pale leaves printed on green blocks",
+          "caption": "The Bulldog, Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.46,
+              0.6,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-box-hedge-after.jpg",
+          "alt": "The same planters with clipped hedges of small dark leaves",
+          "caption": "The Bulldog, Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-geraniums-before.jpg",
+          "alt": "A window box with a few big orange star-shaped flowers",
+          "caption": "Nieuwe Ridderstraat — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.28,
+              0.36,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-geraniums-after.jpg",
+          "alt": "The same window box with small leaves and heads of little orange and pink flowers",
+          "caption": "Nieuwe Ridderstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Climbing plants cover their wall again",
       "text": "Ivy, wisteria and other plants on house walls are one mass of small leaves. Since yesterday they showed as level rows of little bushes with bare wall in between, on about 42,000 stretches of wall across the city.",
       "where": [

@@ -656,6 +656,9 @@ export type RetailFrontInput = {
    *  but stands on that sill: posts, a short stall riser, glass and the room from the sill up, no street door (the
    *  model's doors are the shop's), pavement props at `base`. Absent: as before. */
   sillM?: number;
+  /** Live retail in a bay that starts at the shop's window sill: how far the pavement lies under `base` (m). The front stands on
+   *  the sill, its pots, crates and racks on the pavement (note 7246f9af, Oudezijds Voorburgwal: pots hanging at the window). */
+  paveDropM?: number;
   /** Live retail in an opening taller than any front (over 4.6 m; Cartier, P.C. Hooftstraat 132: 5.4 m): the lights over the
    *  transom run up to its lintel, with rails. Else the empty model showed over the board. */
   tall?: boolean;
@@ -740,6 +743,8 @@ export type RetailFrontInput = {
 };
 
 /** Where the door's head stands: under the fascia, at most FRONT.doorHeadM. */
+/** The pavement's top before a front that stands on `base`. */
+const paveTop = (input: Pick<RetailFrontInput, 'paveDropM'>, base: number): number => base - (input.paveDropM ?? 0) + propPavementLift();
 /** The glass bays of a front over [s0, s1] (either side of its door, inside the end posts), as retailFrontTris lays
  *  them out; a red-light row has one. Lane retail-pass round 2: the mesher cuts the wall behind these for rooms. */
 export function retailWindowBays(input: Pick<RetailFrontInput, 'template' | 'door' | 'seed' | 'spanDoor' | 'homeDoors' | 'sillM' | 'chain' | 'neutral'>, s0: number, s1: number): Array<[number, number]> {
@@ -1773,11 +1778,11 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   if (props?.outside) {
     const runs = street.flatMap(([p0, p1]) => door && door.a0 >= p0 && door.a1 <= p1 ? [[p0 + 0.1, door.a0 - 0.32], [door.a1 + 0.32, p1 - 0.1]] : [[p0 + 0.1, p1 - 0.1]] as Array<[number, number]>).filter(([r0, r1]) => r1 - r0 > 0.5) as Array<[number, number]>;
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
-    const pave = base + propPavementLift();
+    const pave = paveTop(input, base);
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
   } else if (!far) {
     const [p0, p1] = sd || input.homeDoors?.length ? [...street].sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0] : [s0, s1];
-    pavement(b, look, p0, p1, base + propPavementLift(), input.seed, door);
+    pavement(b, look, p0, p1, paveTop(input, base), input.seed, door);
   }
   return b.out;
 }
@@ -2262,9 +2267,9 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     const rawRuns = shops.map(({ o }) => [o.a0 + 0.1, o.a1 - 0.1] as [number, number]);
     const runs = clearDoorRuns(rawRuns, doors);
     const fleet = input.bike?.cls === 'rental' ? input.bike.fleetHex : undefined, frames = new Set<string>(BIKE_HEXES);
-    const pave = base + propPavementLift();
+    const pave = paveTop(input, base);
     b.put(outsideProps(props, runs, input.seed, input.pavementM), q => [q[0], q[1], pave + q[2]], fleet ? hex => (frames.has(hex) ? fleet : hex) : undefined);
-  } else pavement(b, look, s0, s1, base + propPavementLift(), input.seed);
+  } else pavement(b, look, s0, s1, paveTop(input, base), input.seed);
   return [...b.out, ...bb.out];
 }
 

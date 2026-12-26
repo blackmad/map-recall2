@@ -3,6 +3,7 @@
 //
 //   node --import tsx scripts/retail-bays/build.ts             # writes artifacts/retail-bays/retail-bays.json, prints coverage
 //   node --import tsx scripts/retail-bays/build.ts --publish   # integrator: also public/data/extracts/amsterdam/retail-bays.json
+//   node --import tsx scripts/retail-bays/build.ts --pave      # only measures the pavement before the published bays again (after the ground or a model's height changed)
 //
 // Sources (RetailBaySidecar, schema retail-bays-sidecar-v1):
 //   scripts/landmarks/<model>-retail-bays.json          hand-built blocks (hand-block-kit retailBay())
@@ -11,10 +12,13 @@
 // A model not on scripts/retail-bays/allow.json is refused, with its reason; so is any protected building.
 import fs from 'node:fs';
 import path from 'node:path';
+import { gunzipSync } from 'node:zlib';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
 import { tileDatumAnchor } from '../../src/canalRecall/streetChunks/chunkDatum.ts';
 import { placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
 import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
+import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { pavePublished } from '../../src/canalRecall/retailBays/pavement.ts';
 import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { RETAIL_BAY_DEFAULT_DEPTH_M, type RetailBay, type RetailBaySidecar, type RetailBaysAllowList, type RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
 
@@ -33,6 +37,14 @@ export function sidecarPaths(root = ROOT): string[] {
   const houses = path.join(root, 'scripts/building-recipes/houses');
   if (fs.existsSync(houses)) for (const d of fs.readdirSync(houses)) { const f = path.join(houses, d, 'retail-bays.json'); if (fs.existsSync(f)) out.push(f); }
   return out.sort();
+}
+
+/** Measures the pavement before each bay on the game's own ground (src/canalRecall/retailBays/pavement.ts). */
+async function pave(extract: RetailBaysExtract): Promise<void> {
+  const store = new GroundStore(async (p: string) => { const b = fs.readFileSync(path.join(ROOT, 'public/data/extracts/amsterdam', p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); }, { parks: true, roads: true, rails: true });
+  await store.init();
+  const found = (await pavePublished(extract, { ground: (x, y) => store.surface.ground(x, y), toLocal, ready: box => store.ensureRelief(box) })).sort((a, b) => a - b), at = (q: number) => found[Math.floor(q * (found.length - 1))];
+  console.log(`pavement before ${found.length} bays, over the model's floor: ${[0.05, 0.25, 0.5, 0.75, 0.95].map(q => at(q).toFixed(2)).join(' / ')} m (5, 25, 50, 75, 95 %)`);
 }
 
 type Footprint = { model: string; polys: number[][][][]; pands?: string[] };
@@ -86,7 +98,11 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
   return { extract: out, refused, problems };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+const direct = import.meta.url === `file://${process.argv[1]}`;
+if (direct && process.argv.includes('--pave')) {
+  const extract = JSON.parse(fs.readFileSync(PUBLISH, 'utf8')) as RetailBaysExtract;
+  await pave(extract); fs.writeFileSync(PUBLISH, JSON.stringify(extract));
+} else if (direct) {
   const allow = read('scripts/retail-bays/allow.json') as RetailBaysAllowList;
   const lms = read('public/canal-drive/models/signature-landmarks.json').models as Record<string, CatalogueEntry>;
   const catalogue = new Map(Object.entries(lms));
@@ -116,6 +132,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const { extract, refused, problems } = buildRetailBays(sidecars.filter(sc => !notDrawn.has(sc.model)), allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, recipeAnchors);
   for (const id of notDrawn) if (sidecars.some(sc => sc.model === id)) refused[id] = 'not drawn in the game (a landmark shadows it, a hold keeps it out, or a block-face chunk took its pand)';
   console.log('backed bays', Object.values(extract.bays).flat().filter(b => b.clearM !== undefined).map(b => `${b.pandId} ${b.model} ${b.clearM}`));
+  await pave(extract);
   // Coverage: live shops (shop-templates.json) under each model's pands, with and without a bay.
   const templates = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };
   const live = new Set(Object.keys(templates.buildings).map(k => k.split('.').pop()!));

@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Pots on the pavement, flower heads in window boxes, small leaves on clipped hedges (2026-12-26)
+
+Three notes of David on pictures in What's New.
+
+- **"why floating?"** (7246f9af, Oudezijds Voorburgwal 181): a live shop front in a custom model starts where the model's opening starts, and under 0.75 m that is the window's own sill, not a raised floor.
+  Everything of the shop's pavement (pots, racks, crates, boards) stood on that height. A model's floor is also level while its street may climb to a bridge. So `scripts/retail-bays/build.ts` now measures the drawn
+  ground before each bay over its model's floor (`retailBays/pavement.ts`, field `pavedM`; `--pave` measures the published file again after the ground or a model's height changed), and `retailFront.ts` (`paveTop`)
+  stands the goods there. Nothing else of a front moves. Of 2,591 open bays 1,853 have a model on one floor and are measured. Goods stood over 10 cm too high at 1,259 bays (over 30 cm at 428) and over 10 cm too low
+  at 299. The sixteen pavements that builders had read from photos (Waterlooplein, Hugo de Grootplein, Zeeburgerpad) lie 0.03 to 0.4 m from the measured ones, the six at the Waterlooplein within 6 cm. **Needs a world recompile.**
+- **"looks mediocre"** (dce8294b, Nieuwe Ridderstraat): a window box had fifteen big five-petalled flowers of the free kit, each as wide as a hand. `windowBox()` in `build-fronts.ts`: the beds' small leaves in a closed
+  mass, and seven loose groups of flower heads like geraniums. All window boxes of houses, landmarks and boats, phones too. 176 triangles (before 126), no recompile.
+- **"looks bad"** (6e113021, The Bulldog): the pin is on the café's clipped hedge, not on the flowers. The kit's big leaves lay on a block that the planter then squashed to half its height, light on dark, like a
+  printed cushion. `Bed.clipped()` now gives a flat skin of small leaves with cards of the same leaves on it, and `metres` keeps their shape where a hedge is scaled. 461 café planters, the 13,801 clipped hedges
+  of the city's beds and the hedges at fronts, all with fewer triangles than before (planter 402, before 492; front hedge 1,024, before 1,530).
+  The café furniture's `polygonOffset` pulled the planter's plain green block through leaves standing 4 cm before it; the leaves take the same offset.
+
 ## Climbing plants are one mass of leaves again (2026-12-26)
 
 - **Seen** on the live site at Oude Waal 21 (52.37288,4.90420 heading 250): level rows of little trees on shelves with bare wall between them.
