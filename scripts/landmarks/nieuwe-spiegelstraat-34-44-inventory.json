@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-34-44",
+ "pand": "0363100012171428",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-34-44-brief.md",
+ "signature": [
+  "h40",
+  "h34"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 7.6,
+   "centre": [
+    4.8888035,
+    52.363642
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track17_Sphere_00071",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h40",
+     "kind": "other",
+     "where": "38 and 40: a pair of neck gables with carved white wings and round crowns over two shops with a row of small panes above",
+     "approxSizeM": [
+      8,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "h34",
+     "kind": "other",
+     "where": "34-36: red brick of 1988 on granite columns, deep eaves on struts, a white bay with a green screen",
+     "approxSizeM": [
+      12.6,
+      13.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "slab, eaves"
+    }
+   ]
+  },
+  {
+   "tag": "w02-28",
+   "bearing": 28,
+   "lengthM": 3.9,
+   "centre": [
+    4.8886255,
+    52.36369
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -23,7 +23,7 @@
 import earcut from 'earcut';
 import { edgeWall, emptyMesh, ribbon, type MeshArrays } from './drape.js';
 import type { HeightFn, Vec2 } from './surface.js';
-import { drapeAdaptive, KERB_FACE_BOTTOM, type RoadIndex } from './roadSurfaces.js';
+import { drapeAdaptive, KERB_FACE_BOTTOM, kerbFootTint, type RoadIndex } from './roadSurfaces.js';
 import { LIFT } from './streets.js';
 import { linesThroughRing } from './zonePlateaus.js';
 
@@ -71,7 +71,11 @@ const segDist = (p: Vec2, a: Vec2, b: Vec2): number => {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L));
   return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
 };
-const ringArea = (r: readonly Vec2[]): number => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]); return s / 2; };
+/**
+ * Signed: positive counter-clockwise. The sign was the wrong way round until 2026-12-25, so every platform's kerb faced
+ * inwards (from the road its slab hung in the air) and the white line lay outside the slab, over the track.
+ */
+const ringArea = (r: readonly Vec2[]): number => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] + r[i][0]) * (r[i][1] - r[j][1]); return s / 2; };
 const nearLine = (p: Vec2, lines: readonly (readonly Vec2[])[], d: number): boolean => lines.some(l => { for (let i = 0; i + 1 < l.length; i++) if (segDist(p, l[i], l[i + 1]) <= d) return true; return false; });
 /** Is a point within `d` of the lines' segments: segments bucketed on a grid of `d`-wide cells (exact, like nearLine). */
 function lineGrid(lines: readonly (readonly Vec2[])[], d: number): (p: Vec2) => boolean {
@@ -145,7 +149,7 @@ export function isStop(ring: readonly Vec2[], platforms: readonly Platform[]): b
  * white track-side line. `height`: the land surface.
  */
 export function stopIslandMeshes(index: RoadIndex, islands: readonly number[], trams: readonly (readonly Vec2[])[], height: HeightFn, platforms: readonly Platform[] = []): StopIslandMeshes {
-  const paving = emptyMesh(), kerb = emptyMesh(), paint = emptyMesh(), stats: StopIslandStats = { islands: 0, stops: 0, refuges: 0, areaM2: 0, kerbM: 0 };
+  const paving = emptyMesh(), kerb: MeshArrays = { ...emptyMesh(), colors: [] }, paint = emptyMesh(), stats: StopIslandStats = { islands: 0, stops: 0, refuges: 0, areaM2: 0, kerbM: 0 };
   const top = LIFT.carriageway + STOP_TOP_M, nearTram = lineGrid(trams, STOP_TRAM_M);
   for (const k of islands) {
     const ring = index.ringsOf(k)[0];
@@ -156,7 +160,7 @@ export function stopIslandMeshes(index: RoadIndex, islands: readonly number[], t
     const closed = [...ring, ring[0]];
     const ccw = ringArea(ring) > 0;
     // edgeWall's offset is along the left normal; for a counter-clockwise ring the outside is on the right (facing −1).
-    edgeWall(kerb, closed, 0, height, top, KERB_FACE_BOTTOM, ccw ? -1 : 1, { step: STOP_KERB_STEP_M });
+    edgeWall(kerb, closed, 0, height, top, KERB_FACE_BOTTOM, ccw ? -1 : 1, { step: STOP_KERB_STEP_M, colour: [1, 1, 1], footColour: kerbFootTint(KERB_FACE_BOTTOM) });
     // A stop: the white line along the edges facing the track, just inside the ring. A refuge: none.
     const stop = isStop(ring, platforms);
     if (stop) stats.stops++; else stats.refuges++;

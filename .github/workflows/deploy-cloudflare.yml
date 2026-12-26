@@ -51,6 +51,8 @@ jobs:
           # function rewrites (a text/plain sendBeacon needs no CORS).
           ANALYTICS_ENDPOINT: https://europe-west4-map-recall2-blackmad.cloudfunctions.net/analytics
         run: node scripts/write-runtime-config.mjs
+      # What this site's ground is made of: a page takes finished ground squares only when they were built from the same.
+      - run: npx tsx scripts/own-ground/finishedSource.ts --write public/data/extracts/amsterdam/finished-ground.json
       # No DEPLOY_TARGET here: each Firebase site serves from its own domain
       # root, so the build keeps Vite's default '/' base.
       - run: npm run build

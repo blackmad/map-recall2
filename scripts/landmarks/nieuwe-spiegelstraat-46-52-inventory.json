@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-46-52",
+ "pand": "0363100012177098",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-46-52-brief.md",
+ "signature": [
+  "h52",
+  "h46"
+ ],
+ "walls": [
+  {
+   "tag": "w01-226",
+   "bearing": 226,
+   "lengthM": 7.6,
+   "centre": [
+    4.888605,
+    52.3635175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00235",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h52",
+     "kind": "other",
+     "where": "52: black corner house with white bands, red-edged windows, a small stepped gable on each street",
+     "approxSizeM": [
+      3.9,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "hippedPrism, poly"
+    },
+    {
+     "id": "h46",
+     "kind": "other",
+     "where": "46: narrow black house with a double white cornice, a high stoop beside a cellar",
+     "approxSizeM": [
+      3.5,
+      10.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "longBand, stoop"
+    },
+    {
+     "id": "h50",
+     "kind": "other",
+     "where": "50: cream shop front with gilt masks, a dormer with a hoist beam",
+     "approxSizeM": [
+      4,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "dormer"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
