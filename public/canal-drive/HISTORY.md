@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## The ground count sees the end of a bridge, and red beside its deck (2026-12-26)
+
+- **Why:** two of the nightly ground counts blamed good ground. The thread that repairs the ground asked about both; each rule was changed only as far as its false alarms go.
+- **`deckless`** (a bridge without its deck) flagged the last metres of every bridge: there the deck comes down to the street, so less than 1.5 m is open below it. A sample is now let off when a deck top is drawn
+  within 0.33 m under it *and* that deck goes on, unbroken, to where the bridge does stand 1.5 m clear (`onStandingDeck`, `groundSurvey.ts`). Still counted: no deck there, a deck too far under the street, a bridge pressed
+  flat over its whole length, and a flat piece cut off from the bridge. "Any deck close under the road" was the first idea; it would have let pressed-flat bridges through (75 m² at 52.38974, 4.91760).
+- **`red`** (loose bits of red cycle path) flagged narrow strips where a ground-level cycle path runs on under a deck's edge. Let off only where the strip is narrower than 1.25 m and lies along red that is right
+  (`liesAlong`, `groundPieces.ts`). A first, wider rule would have hidden real faults, found by looking at all 61 places: a sliver through a deck (52.310650, 4.960200) and a wedge between two deck halves
+  (52.298781, 4.943633). Those keep counting.
+- **The whole city, before and after:** `deckless` 131,856 to 124,135 m² in the 211 squares that have any, 84 squares fall; `red` 148 to 32 m² in the 24 squares where a ground-level cycle path runs under a deck and the count changes. No square rises in either.
+- **Limits:** lowered by what each rule removes (`deckless` 7,676 m² in 75 squares, `red` 113 m² in 23); none raised.
+- The nightly count still fails in the squares that were over their limits before for other reasons (TODO).
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of

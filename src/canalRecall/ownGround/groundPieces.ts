@@ -11,13 +11,15 @@
 //   needle   a corner of pavement sharper than NEEDLE_DEG sticking into the road
 //   red      a loose piece of red cycle surface where the survey has none
 import { GROUND_LAYERS, type BuiltCell } from './groundCell.js';
-import { fillRings, SURVEY_CLASSES, type DrawnRaster, type Raster, type SurveyRaster } from './groundSurvey.js';
+import { fillRings, RAISED_M, RAISED_OVER_RELIEF_M, SURVEY_CLASSES, type DrawnRaster, type Raster, type SurveyRaster } from './groundSurvey.js';
 
 type Vec2 = [number, number];
 export const PIECES_RES_M = 0.25;
 export const STEP_MIN_M = 0.05, STEP_MAX_M = 1.5, LOOSE_MIN_M2 = 0.4, LOOSE_MAX_M2 = 12;
 /** A corner this sharp or sharper, with both its sides at least LEG_M long, is a needle. */
 export const NEEDLE_DEG = 70, LEG_M = 1, RED_MAX_M2 = 4;
+/** Wider than this, what hides a cycle path is a deck and not the edge of one. */
+export const EDGE_STRIP_M = 1.25;
 export interface SurveyPolygon { c: string; h: number; rings: readonly (readonly Vec2[])[] }
 const ROAD_LEVEL = new Set(['carriage', 'parking', 'cycle']), PAVED_RAISED = new Set(['square', 'foot', 'berm', 'island']), PAVEMENT = new Set(['foot', 'square', 'pedestrian', 'island', 'berm']);
 const C = Object.fromEntries(SURVEY_CLASSES.map((c, i) => [c, i])) as Record<(typeof SURVEY_CLASSES)[number], number>;
@@ -70,6 +72,12 @@ export function groups(r: Raster, flag: Uint8Array, join = 1): number[][] {
 
 /** Does the group lie against a sample `is` holds for? */
 const touches = (r: Raster, g: readonly number[], is: (k: number) => boolean) => g.some(k => is(k - 1) || is(k + 1) || is(k - r.w) || is(k + r.w));
+/** Does it lie against them along half its length or more, and not just end there? */
+const liesAlong = (r: Raster, g: readonly number[], is: (k: number) => boolean) => {
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const k of g) { const x = k % r.w, y = Math.floor(k / r.w); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  return 2 * g.filter(k => touches(r, [k], is)).length >= Math.max(x1 - x0, y1 - y0) + 1;
+};
 const middle = (r: Raster, g: readonly number[]): Vec2 => { const k = g[g.length >> 1]; return [r.x0 + (k % r.w + 0.5) * r.res, r.y0 + (Math.floor(k / r.w) + 0.5) * r.res]; };
 /** Wide enough to see: two samples across somewhere, so the raster's own stair-steps along an edge do not count. */
 const thick = (r: Raster, flag: Uint8Array, g: readonly number[]) => g.some(k => flag[k + 1] && flag[k + r.w] && flag[k + r.w + 1]);
@@ -125,7 +133,18 @@ export function groundPieces(cell: Pick<BuiltCell, 'layers'>, r: Raster, s: Surv
   for (const g of groups(r, raised)) if (g.length * a >= LOOSE_MIN_M2) { const [x, y] = middle(r, g); out.push({ kind: 'raised', size: g.length * a, x, y, what: name(g[0]) }); }
 
   const red = new Uint8Array(n);
-  for (let k = 0; k < n; k++) if (drawn[k] === C.cycle && s.cls[k] !== C.cycle && s.other[k] !== 1) red[k] = 1;
+  // The surveyed cycle path running on under the thin edge of a bridge that is not drawn: the red is in its right place, and what is missing is the edge, which `deckless`
+  // counts on these very samples (the same limits). Only a strip narrower than EDGE_STRIP_M, and only where the path beside it is red too: along half its length:
+  // a sliver of red showing through a drawn deck (52.310650, 4.960200) and a wedge between two halves of one (52.298781, 4.943633) are loose pieces, and so is red up on a deck.
+  const path = new Uint8Array(n), under = new Uint8Array(n);
+  for (const p of roads) if (p.h === 0 && p.c === 'cycle') fillRings(r, p.rings, k => { path[k] = 1; });
+  for (let k = 0; k < n; k++) if (drawn[k] === C.cycle && s.cls[k] !== C.cycle && s.other[k] !== 1) {
+    red[k] = 1;
+    if (path[k] && s.stack[k] && !(d.z[k] - d.low[k] >= RAISED_M) && !(d.z[k] - relief(r.x0 + (k % r.w + 0.5) * r.res, r.y0 + (Math.floor(k / r.w) + 0.5) * r.res) >= RAISED_OVER_RELIEF_M)) under[k] = 1;
+  }
+  const onPath = (k: number) => drawn[k] === C.cycle && s.cls[k] === C.cycle, across = Math.round(EDGE_STRIP_M / r.res);
+  const wide = (k: number) => { for (let y = 0; y < across; y++) for (let x = 0; x < across; x++) if (!under[k + y * r.w + x]) return false; return true; };
+  for (const g of groups(r, under)) if (liesAlong(r, g, onPath) && !g.some(wide)) for (const k of g) red[k] = 0;
   for (const g of groups(r, red)) if (g.length * a >= LOOSE_MIN_M2 && g.length * a < RED_MAX_M2 && thick(r, red, g) && !touches(r, g, structure)) { const [x, y] = middle(r, g); out.push({ kind: 'red', size: g.length * a, x, y, what: `on ${SURVEY_CLASSES[s.cls[g[g.length >> 1]]]}` }); }
 
   const at = (x: number, y: number) => { const i = Math.floor((x - r.x0) / r.res), j = Math.floor((y - r.y0) / r.res); return i < 0 || j < 0 || i >= r.w || j >= r.h ? 0 : ground[j * r.w + i]; };

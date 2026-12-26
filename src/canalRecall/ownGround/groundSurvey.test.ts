@@ -8,6 +8,7 @@ type V = [number, number];
 const box = (x0: number, y0: number, x1: number, y1: number): V[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 /** A quad over a box, its height given at the west and the east side. */
 const quad = (b: V[], w: number, e = w) => ({ positions: new Float32Array(b.flatMap((p, i) => [p[0], p[1], i === 0 || i === 3 ? w : e])), indices: new Uint32Array([0, 1, 2, 0, 2, 3]) });
+const join = (parts: ReturnType<typeof quad>[]) => ({ positions: new Float32Array(parts.flatMap(p => [...p.positions])), indices: new Uint32Array(parts.flatMap((p, i) => [...p.indices].map(k => k + 4 * i))) });
 const r = rasterOf([0, 0, 40, 40]);
 const survey = (surfaces: { c: string; k: string; h?: number; b: V[] }[], key = '0_0', water: V[][] = []) => surveyRaster({
   key: '0_0', waterAround: water.length ? [{ polygons: water.map(b => [b]), shores: [] }] : [],
@@ -55,6 +56,17 @@ test('a raised road over a street needs its deck; a raised car park with nothing
   assert.equal(judge(r, s, drawn({ asphalt: quad(all, 4) }), flat).m2.deckless, 0, 'the road stands over the relief');
   const q = judge(r, survey([{ c: 'parking', k: 'asphalt', h: 1, b: all }]), drawn({ land: quad(all, 0) }), flat);
   assert.equal(q.roofs, 1600); assert.equal(q.m2.mismatch, 0);
+});
+
+test('the end of a bridge on a deck that stands has its deck; pressed flat, cut off from it, or with none under it, the road is deckless', () => {
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }, { c: 'carriage', k: 'asphalt', h: 1, b: box(0, 10, 40, 20) }]), street = quad(all, 0);
+  const high = box(0, 10, 30, 20), end = box(30, 10, 40, 20), judged = (paving: ReturnType<typeof quad>[], decks: ReturnType<typeof quad>[]) => judge(r, s, drawn({ asphalt: street, klinker: join(paving), deckTop: join(decks) }), flat).m2.deckless;
+  assert.equal(judged([quad(high, 5), quad(end, 1)], [quad(high, 4.85), quad(end, 0.85)]), 0, 'it comes down at its end');
+  assert.equal(judged([quad(high, 5), quad(end, 1)], [quad(high, 4.85)]), 100, 'no deck under the end');
+  assert.equal(judged([quad(high, 5), quad(end, 1)], [quad(high, 4.85), quad(end, 0.4)]), 100, 'the deck lies too far under it to be its own');
+  assert.equal(judged([quad(high, 1), quad(end, 1)], [quad(high, 0.85), quad(end, 0.85)]), 400, 'the whole bridge pressed flat, deck and all');
+  assert.equal(judged([quad(box(0, 10, 28, 20), 5), quad(end, 1)], [quad(box(0, 10, 28, 20), 4.85), quad(end, 0.85)]), 120, 'a flat piece beside a standing bridge, not of it');
+  assert.equal(judge(r, s, drawn({ asphalt: street }), flat).m2.deckless, 400, 'no bridge at all');
 });
 
 test('steep: paving on a sustained slope, not a kerb, not grass, not steps', () => {
