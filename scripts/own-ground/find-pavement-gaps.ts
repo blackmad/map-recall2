@@ -25,6 +25,9 @@ const keys = files.map(f => f.split('.')[0]).filter((k, i) => (only ? only.inclu
 const PIT_M = 0.07, PIT_MAX_M = 0.35, BARE = new Set(['land', 'square', 'parking', 'asphalt', 'paving', 'klinker', 'parkGravel']), PAVED = new Set(['paving', 'kerb', 'asphalt', 'klinker', 'square']);
 /** What stands on the pavement where it was measured (a bench) is no taller. */
 const FURNITURE_MAX_M = 1.1;
+/** Where the land itself drops more than this over a metre, the hole is a bank's wall or stair. */
+const SLOPE_MAX = 0.15;
+const slopeAt = (g: (x: number, y: number) => number, x: number, y: number) => Math.max(...[[1, 0], [0, 1], [0.7, 0.7], [0.7, -0.7]].flatMap(([a, b]) => [-1, 0, 1].map(t => Math.abs(g(x + a * (t + 0.5), y + b * (t + 0.5)) - g(x + a * (t - 0.5), y + b * (t - 0.5))))));
 /** What lies on top at a hole, or at the pavement beside it. */
 interface Seen { at: [number, number]; x: number; y: number; z: number; layer: string }
 const all: unknown[] = [];
@@ -61,7 +64,7 @@ for (const [n, key] of keys.entries()) {
     tops[k] = (tops[k] ?? 0) + 1;
     all.push([+s.at[0].toFixed(1), +s.at[1].toFixed(1), s.layer, beside.layer, +deep.toFixed(2)]);
     const pit = BARE.has(s.layer) && deep >= PIT_M && (deep <= PIT_MAX_M && PAVED.has(beside.layer) || s.layer === 'land' && beside.layer === 'furniture' && deep < FURNITURE_MAX_M);
-    if (pit) out.push([Math.round(s.at[0] * 10) / 10, Math.round(s.at[1] * 10) / 10]);
+    if (pit && slopeAt(store.surface.ground, s.x, s.y) <= SLOPE_MAX) out.push([Math.round(s.at[0] * 10) / 10, Math.round(s.at[1] * 10) / 10]);
   }
   writeFileSync(argOf('--out') ?? '/tmp/pavement-gaps.json', JSON.stringify(out));
   if (argOf('--all')) writeFileSync(argOf('--all')!, JSON.stringify(all));

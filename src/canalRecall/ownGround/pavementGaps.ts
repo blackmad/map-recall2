@@ -10,6 +10,7 @@
  * `pavementGaps` finds the holes, `fillGaps` lays the paving in those that `inside` names. Holes with a garden, a hedge or
  * a square of their own in them are drawn already: scripts/own-ground/build-pavement-gaps.ts asks the built ground which.
  */
+import { pointInside } from './ringPoint.js';
 import { kerbBetween, type EncodedLine, type RoadCell, type RoadClass, type RoadSurface } from './roadCells.js';
 
 type P = [number, number];
@@ -44,6 +45,9 @@ export function pavementGaps(cells: readonly RoadCell[]): PavementGap[] {
       r.forEach((a, j) => { const b = r[(j + 1) % r.length], ka = key(a), kb = key(b), id = ka < kb ? `${ka}|${kb}` : `${kb}|${ka}`; once.set(id, once.has(id) ? null : { a, b, cell: c, i, used: false }); });
     });
   }));
+  // Under a bridge or viaduct a hole is a pillar's, and the pillar stands in it (the viaduct pillars, 2026-12-26).
+  const decks = cells.flatMap(c => c.surfaces.filter(s => s.h >= 1).map(s => { const r = decode(s.r[0]), xs = r.map(p => p[0]), ys = r.map(p => p[1]); return { r, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; }));
+  const underDeck = ([x, y]: P) => decks.some(d => x >= d.x0 && x <= d.x1 && y >= d.y0 && y <= d.y1 && insideRing(d.r, x, y));
   const from = new Map<string, Edge[]>();
   for (const e of once.values()) if (e) { const k = key(e.a), l = from.get(k); if (l) l.push(e); else from.set(k, [e]); }
   const out: PavementGap[] = [];
@@ -62,7 +66,7 @@ export function pavementGaps(cells: readonly RoadCell[]): PavementGap[] {
     const ring = loop.map(e => e.a), m2 = -signed(ring) / 100;
     if (m2 < GAP_MIN_M2) continue;
     const metres = (e: Edge) => Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]) / 10, round = loop.reduce((s, e) => s + metres(e), 0);
-    if (m2 > (2 * m2 / round < GAP_NARROW_M ? GAP_LONG_M2 : GAP_MAX_M2) || new Set(ring.map(key)).size < ring.length) continue;
+    if (m2 > (2 * m2 / round < GAP_NARROW_M ? GAP_LONG_M2 : GAP_MAX_M2) || new Set(ring.map(key)).size < ring.length || underDeck(pointInside(ring))) continue;
     const along = new Map<string, { e: Edge; m: number }>();
     for (const e of loop) if (HIGH.has(cells[e.cell].surfaces[e.i].c)) { const k = `${e.cell}/${e.i}`, was = along.get(k); if (was) was.m += metres(e); else along.set(k, { e, m: metres(e) }); }
     const most = [...along.values()].sort((p, q) => q.m - p.m)[0];

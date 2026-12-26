@@ -51,6 +51,11 @@ test('a courtyard, and a gap in the road, are not pavement gaps', () => {
   assert.equal(pavementGaps([cell(poly('carriage', box(0, 0, 200, 200), box(40, 40, 50, 50)))]).length, 0);
 });
 
+test('a pillar\'s hole under a viaduct stays open', () => {
+  const deck: RoadSurface = { ...poly('carriage', box(0, 30, 100, 60)), h: 1 };
+  assert.equal(pavementGaps([cell(poly('foot', box(0, 0, 100, 100), box(40, 40, 45, 45)), deck)]).length, 0);
+});
+
 test('a point inside a bent ring lies in it', () => {
   const [x, y] = pointInside([[0, 0], [30, 0], [30, 5], [5, 5], [5, 30], [0, 30]]);
   assert.ok(x > 0 && y > 0 && (x < 5 || y < 5));
