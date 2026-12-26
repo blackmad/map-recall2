@@ -554724,7 +554724,7 @@
         "northOffsetDegrees": -0.41,
         "source": "BAG pand 0363100012079990 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
       },
-      "groundAltitudeMetres": 0,
+      "groundAltitudeMetres": -0.35,
       "facingOffsetDegrees": 0,
       "heightMetres": 60,
       "galleryView": {
@@ -555590,7 +555590,7 @@
           4.95307689,
           52.31359989
         ],
-        "altitudeMetres": -0.46000000834465027,
+        "altitudeMetres": -0.8100000083446502,
         "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -555678,7 +555678,7 @@
         "northOffsetDegrees": -0.41,
         "source": "BAG pand 0363100012076532 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
       },
-      "groundAltitudeMetres": 0,
+      "groundAltitudeMetres": -4.35,
       "facingOffsetDegrees": 0,
       "heightMetres": 42,
       "galleryView": {
@@ -556195,7 +556195,7 @@
           4.9507713,
           52.31278441
         ],
-        "altitudeMetres": -0.46000000834465027,
+        "altitudeMetres": -4.81000000834465,
         "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1

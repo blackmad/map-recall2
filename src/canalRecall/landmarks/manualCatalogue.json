@@ -480515,7 +480515,7 @@
    "northOffsetDegrees": -0.41,
    "source": "BAG pand 0363100012079990 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
   },
-  "groundAltitudeMetres": 0,
+  "groundAltitudeMetres": -0.35,
   "facingOffsetDegrees": 0,
   "heightMetres": 60,
   "galleryView": {
@@ -481423,7 +481423,7 @@
    "northOffsetDegrees": -0.41,
    "source": "BAG pand 0363100012076532 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
   },
-  "groundAltitudeMetres": 0,
+  "groundAltitudeMetres": -4.35,
   "facingOffsetDegrees": 0,
   "heightMetres": 42,
   "galleryView": {

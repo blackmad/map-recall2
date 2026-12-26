@@ -1,6 +1,7 @@
 {
  "id": "zandkasteel-oost",
  "name": "Het Zandkasteel (east) and Frame Building",
+ "groundAltitudeMetres": -0.35,
  "heightMetres": 60,
  "galleryView": {
   "yawDeg": 0,

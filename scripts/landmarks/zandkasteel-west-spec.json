@@ -1,6 +1,7 @@
 {
  "id": "zandkasteel-west",
  "name": "Het Zandkasteel (west)",
+ "groundAltitudeMetres": -4.35,
  "heightMetres": 42,
  "galleryView": {
   "yawDeg": 0,
