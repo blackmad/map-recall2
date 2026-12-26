@@ -4,7 +4,7 @@
     {
       "date": "2026-12-26",
       "title": "Canal house windows with the right number of panes",
-      "text": "The window panes of about 75 old canal houses were counted on street photos. Houses with four, six or nine panes now show four, six or nine, not twelve, and the heavy white bars between the panes are thin, as they are in the street.",
+      "text": "The window panes of about 2,500 old canal houses were counted on street photos. A house with four, six, nine or twelve panes in a window now shows that many, and fewer on the higher floors where the photo has fewer. The heavy white bars between the panes are thin on 41 more houses, as they are in the street.",
       "where": [
         4.88705,
         52.37698
@@ -27,6 +27,24 @@
           "src": "whats-new/2026-12-26-counted-panes-after.jpg",
           "alt": "The same house with thin bars and six panes in each window",
           "caption": "Keizersgracht 118 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-street-before.jpg",
+          "alt": "A row of canal houses that nearly all have plain windows with one bar",
+          "caption": "Keizersgracht near the Herenstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.09,
+              0.48,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-street-after.jpg",
+          "alt": "The same row, with twelve panes, nine panes and plain windows side by side",
+          "caption": "Keizersgracht near the Herenstraat — After"
         }
       ]
     },

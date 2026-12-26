@@ -4,7 +4,12 @@
 
 - "Small panes" drew twelve panes. On 147 photos of houses whose reading we had, 28 of the 71 "small" houses have only four or six panes, and five
   "large" ones have nine. Now the count itself is the reading: `scripts/look/pane-counts.json` (across, rows), packed into `read-fronts.json` `panes`.
-- Generated houses (68 of them): `look/smallPanes.ts` picks one of five windows, among them new ones of six and nine panes. The window atlas is full, so
+- The other 2,745 houses from before 1860 without a model were read in bulk (Gemini low on David's plan); 60 looked at by eye, every drawn grid in the sample was
+  really a grid. 2,516 houses now carry a count: 522 plain, 1,003 of four panes, 334 of six, 239 of nine, 418 of twelve and more (drawn as twelve).
+  Not drawn: 281 hidden, 67 doubtful, and 24 with two lights and no cross bar.
+- Fewer panes higher up (`readPanesHigh`, 378 houses): the upper wall is cut in two at that storey, two triangles a wall piece (`splitHigh`). Only
+  where the photo note names a floor and a smaller count; notes about side, middle or gable windows are left alone.
+- Generated houses: `look/smallPanes.ts` picks one of five windows, among them new ones of six and nine panes. The window atlas is full, so
   they took the slots of two door pictures that were pixel for pixel the same as two others; the layer count stays 191.
 - Per-house models (41 reinstalled): `panes` on a front draws the counted bars at 3 cm (`buildingRecipe/paneBars.ts`), where `sash-small-panes` drew bars
   of 7 to 10 cm. +1.1 % triangles over the 41.
