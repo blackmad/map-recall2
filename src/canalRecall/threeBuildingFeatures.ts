@@ -375,10 +375,20 @@ export function drawnOutline(feature: Feature, pool: readonly Feature[], profile
     });
   };
   // A described house draws its corners as filed, but a flat front filed as short steps held no window at all.
-  const year = Number(p.constructionYear), house = streets && year > 0 && year < STEPS_BUILT_BEFORE ? cutFrontStepsPolygons(filed, (a, b) => wallSeesStreet(a, b, streets)) : filed;
+  const year = Number(p.constructionYear), house = streets && year > 0 && year < STEPS_BUILT_BEFORE ? cutFrontStepsPolygons(filed, (a, b) => wallSeesStreet(a, b, streets), (a, b) => !builtAgainst(a, b, neighbours())) : filed;
   if (p.specRecipe) return house; // read wall by wall, on the front as it stands behind its steps
   const straight = straightenJoggedPolygons(house, neighbours, isOldHouse(p));
   return p.houseSpec ? straight : smoothJaggedPolygons(straight, neighbours);
+}
+/** Whether another building stands within 0.3 m of the middle of the wall from a to b (degrees, the house on its left). */
+function builtAgainst(a: number[], b: number[], others: readonly number[][][][][]): boolean {
+  const dx = (b[0] - a[0]) * KX_ORIGIN, dy = (b[1] - a[1]) * KY_ORIGIN, len = Math.hypot(dx, dy) || 1;
+  const x = (a[0] + b[0]) / 2 + dy / len * 0.3 / KX_ORIGIN, y = (a[1] + b[1]) / 2 - dx / len * 0.3 / KY_ORIGIN;
+  return others.some(polygons => polygons.some(([ring]) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if ((ring[i][1] > y) !== (ring[j][1] > y) && x < (ring[j][0] - ring[i][0]) * (y - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) inside = !inside;
+    return inside;
+  }));
 }
 /** Whether the wall from a to b (degrees, the house on its left) looks at a street close by. */
 function wallSeesStreet(a: number[], b: number[], streets: SegmentGrid): boolean {
