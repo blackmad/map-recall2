@@ -1,0 +1,114 @@
+5_-7 52.310056,4.978951 | no end lines
+  0,0        paving@0.81  asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.12
+  1,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.40
+  -1,0       asphalt@0.69  deckTop@0.57  deckBody@0.36  land@-0.87
+  0,1        paving@0.81  asphalt@0.70  deckTop@0.54  deckBody@0.37  land@-1.24
+  0,-1       paving@0.81  asphalt@0.69  deckTop@0.60  deckBody@0.36  land@-1.03
+  2,2        asphalt@0.71  deckTop@0.56  deckBody@0.38  paving@-1.70  land@-1.78
+  -2,-2      asphalt@0.69  deckTop@0.56  deckBody@0.35  land@-0.37
+5_-7 52.310056,4.978951 | as it is
+  0,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.12
+  1,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.40
+  -1,0       asphalt@0.69  deckTop@0.57  deckBody@0.36  land@-0.87
+  0,1        asphalt@0.70  deckTop@0.54  deckBody@0.37  land@-1.24
+  0,-1       asphalt@0.69  deckTop@0.60  deckBody@0.36  land@-1.03
+  2,2        asphalt@0.71  deckTop@0.56  deckBody@0.38  paving@-1.70  land@-1.78
+  -2,-2      asphalt@0.69  deckTop@0.56  deckBody@0.35  land@-0.37
+5_-7 52.310056,4.978951 | land grid beside the ends as before
+  0,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.12
+  1,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.40
+  -1,0       asphalt@0.69  deckTop@0.57  deckBody@0.36  land@-0.87
+  0,1        asphalt@0.70  deckTop@0.54  deckBody@0.37  land@-1.24
+  0,-1       asphalt@0.69  deckTop@0.60  deckBody@0.36  land@-1.03
+  2,2        asphalt@0.71  deckTop@0.56  deckBody@0.38  paving@-1.70  land@-1.78
+  -2,-2      asphalt@0.69  deckTop@0.56  deckBody@0.35  land@-0.37
+5_-7 52.310056,4.978951 | no landed stretch (cut, tops, measured rule)
+  0,0        paving@0.81  asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.12
+  1,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.40
+  -1,0       asphalt@0.69  deckTop@0.53  deckBody@0.36  land@-0.87
+  0,1        paving@0.81  asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.24
+  0,-1       paving@0.81  asphalt@0.69  deckTop@0.60  deckBody@0.36  land@-1.03
+  2,2        asphalt@0.71  deckTop@0.56  deckBody@0.38  paving@-1.70  land@-1.78
+  -2,-2      asphalt@0.69  deckTop@0.59  deckBody@0.35  land@-0.37
+5_-7 52.310056,4.978951 | no road carried to the line
+  0,0        asphalt@0.70  deckTop@0.60  deckBody@0.37  paving@-0.99  land@-1.12
+  1,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  paving@-1.26  land@-1.40
+  -1,0       deckTop@0.66  deckBody@0.36  asphalt@-0.83  land@-0.89
+  0,1        asphalt@0.70  deckTop@0.55  deckBody@0.37  paving@-1.11  land@-1.24
+  0,-1       asphalt@0.69  deckTop@0.67  deckBody@0.36  furniture@-0.40  furniture@-0.46  furniture@-0.46  paving@-0.93
+  2,2        asphalt@0.71  deckTop@0.56  deckBody@0.38  paving@-1.70  land@-1.78
+  -2,-2      deckTop@0.66  deckBody@0.35  asphalt@-0.34  land@-0.40
+5_-7 52.310056,4.978951 | no lean to a side line
+  0,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.12
+  1,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.40
+  -1,0       asphalt@0.69  deckTop@0.57  deckBody@0.36  land@-0.87
+  0,1        asphalt@0.70  deckTop@0.54  deckBody@0.37  land@-1.24
+  0,-1       asphalt@0.69  deckTop@0.60  deckBody@0.36  land@-1.03
+  2,2        asphalt@0.71  deckTop@0.56  deckBody@0.38  paving@-1.70  land@-1.78
+  -2,-2      asphalt@0.69  deckTop@0.56  deckBody@0.35  land@-0.37
+5_-7 52.310056,4.978951 | no clean-up of finished pieces
+  0,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  land@-1.12
+  1,0        asphalt@0.70  deckTop@0.55  deckBody@0.37  paving@-0.71  land@-1.40
+  -1,0       asphalt@0.69  deckTop@0.57  deckBody@0.36  land@-0.87
+  0,1        asphalt@0.70  deckTop@0.54  deckBody@0.37  land@-1.24
+  0,-1       asphalt@0.69  deckTop@0.60  deckBody@0.36  land@-1.03
+  2,2        asphalt@0.71  deckTop@0.56  deckBody@0.38  paving@-1.70  land@-1.78
+  -2,-2      asphalt@0.69  deckTop@0.56  deckBody@0.35  land@-0.37
+
+=====
+-10_-3 52.35062,4.766748 | no end lines
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  paving@1.42  land@0.72
+  2,0        asphalt@2.50  paving@1.44  land@0.72
+  -2,0       asphalt@2.48  deckBody@2.15  deckTop@1.82  paving@1.40  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.42  land@1.80
+  3,3        asphalt@2.54  deckTop@2.39  deckBody@2.21  paving@-4.71  land@-4.75
+  -3,-3      asphalt@2.32  land@2.17
+-10_-3 52.35062,4.766748 | as it is
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.73  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.33  deckBody@2.13  land@2.02
+  3,3        asphalt@2.54  deckTop@2.39  deckBody@2.21  paving@-4.71  land@-4.76
+  -3,-3      asphalt@2.36  land@2.19  deckBody@2.02
+-10_-3 52.35062,4.766748 | land grid beside the ends as before
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.73  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.33  deckBody@2.13  land@2.02
+  3,3        asphalt@2.54  deckTop@2.39  deckBody@2.21  paving@-4.71  land@-4.76
+  -3,-3      asphalt@2.35  land@2.19  deckBody@2.02
+-10_-3 52.35062,4.766748 | no landed stretch (cut, tops, measured rule)
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.44  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  paving@2.29  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.27  deckBody@2.13  land@2.02
+  3,3        asphalt@2.54  deckTop@2.39  deckBody@2.21  paving@-4.71  land@-4.75
+  -3,-3      asphalt@2.36  deckTop@2.20  land@2.19  deckBody@2.02
+-10_-3 52.35062,4.766748 | no road carried to the line
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.44  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.36  deckBody@2.13  land@2.02
+  3,3        asphalt@2.54  deckTop@2.39  deckBody@2.21  paving@-4.71  land@-4.76
+  -3,-3      asphalt@2.36  land@2.19  deckBody@2.02
+-10_-3 52.35062,4.766748 | no lean to a side line
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.73  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.33  deckBody@2.13  land@2.02
+  3,3        asphalt@2.54  deckTop@2.39  deckBody@2.21  paving@-4.71  land@-4.76
+  -3,-3      asphalt@2.36  land@2.19  deckBody@2.02
+-10_-3 52.35062,4.766748 | no clean-up of finished pieces
+  0,0        asphalt@2.49  deckTop@2.31  deckBody@2.16  land@0.72
+  2,0        deckBody@3.59  deckBody@3.07  asphalt@2.50  paving@1.73  land@0.72
+  -2,0       asphalt@2.48  deckTop@2.33  deckBody@2.15  land@1.26
+  0,2        asphalt@2.51  deckTop@2.36  deckBody@2.18  land@-0.33
+  0,-2       asphalt@2.46  deckTop@2.33  deckBody@2.13  land@2.02
+  3,3        asphalt@2.54  deckTop@2.39  deckBody@2.21  paving@-4.71  land@-4.76
+  -3,-3      asphalt@2.36  land@2.19  deckBody@2.02
