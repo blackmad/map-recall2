@@ -1,0 +1,43 @@
+{
+ "id": "augustanakerk",
+ "name": "Augustanakerk",
+ "heightMetres": 19.5,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1957,
+ "surveyedSource": "BAG pand 0363100012107219 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012107219 Augustanakerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#75614e",
+  "sandstone": "#4a4240",
+  "stone": "#bdbdb3",
+  "concrete": "#dcdcd6",
+  "slate": "#55575a",
+  "glass": "#44505a",
+  "dark": "#3a3835",
+  "bronze": "#6b665c",
+  "greyBrick": "#77736b",
+  "ochre": "#57493f",
+  "frame": "#9da0a0"
+ },
+ "attribution": {
+  "title": "Augustanakerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.853194,
+  52.376687
+ ],
+ "belowGroundMetres": -1.55,
+ "belowGroundEvidence": "The canal side of the low wings stands in the water, about 1.15 m below the forecourt: the brick runs down to it on TMX7316010203-001953_pano_0000_000272 and 000273, taken from a boat.",
+ "extraSuppressOsmIds": [
+  "w314261187",
+  "tower:NL.IMBAG.Pand.0363100012107219"
+ ]
+}

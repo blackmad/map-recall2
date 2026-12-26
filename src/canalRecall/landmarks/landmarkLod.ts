@@ -155,6 +155,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'zandkasteel-oost': 900, 'zandkasteel-west': 900,
   // Three low buildings in Noord, read by their roof line.
   'koninkrijkszaal-breedveld': 300, 'al-houda-moskee': 400, 'emir-sultan-moskee': 500,
+  'calvariekerk': 700, 'augustanakerk': 800, 'kerkgebouw-de-nieuwe-stad': 600, 'koninkrijkszaal-ganzenhoef': 500,
   // Kits to models, 2026-12-26: two broad halls, an oval without small parts and a low church, read by their outline.
   'pathe-noord': 500, 'bijlmerparktheater': 500, 'sacramentskerk': 500, 'de-rietwijker': 400,
   // Kits to models, 2026-12-25: broad low blocks beside a slim tower; 800 to 1,000 triangles keep tower, roofs and ribs and leave the set room.

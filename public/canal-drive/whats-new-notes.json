@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Four churches stop being bare boxes",
+      "text": "The Calvariekerk near the Postjesweg, the Augustanakerk by the Westerpark, and De Nieuwe Stad and the Kingdom Hall in the Bijlmer were plain blocks. They now have their own walls, windows, doors and roofs, the Augustanakerk its bell tower, and De Nieuwe Stad the bell on its square. Measured from street photos and the height scan.",
+      "where": [
+        4.9688,
+        52.319
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-kerkgebouw-de-nieuwe-stad-before.jpg",
+          "alt": "Bare brown walls",
+          "caption": "De Nieuwe Stad from the Luthuliplein — Before",
+          "guard": {
+            "target": [
+              0.09,
+              0.07,
+              0.68,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kerkgebouw-de-nieuwe-stad-after.jpg",
+          "alt": "The fan of yellow-brown brick with strips of glass, the low round wing and the bell in its frame",
+          "caption": "De Nieuwe Stad from the Luthuliplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-augustanakerk-before.jpg",
+          "alt": "A brown box with seven arched windows",
+          "caption": "The Augustanakerk by the Westerpark — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.19,
+              0.4,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-augustanakerk-after.jpg",
+          "alt": "The church with its slim bell tower, three tall windows and the long low wing",
+          "caption": "The Augustanakerk by the Westerpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-calvariekerk-before.jpg",
+          "alt": "A low brown hall with arched windows",
+          "caption": "The Calvariekerk from the Postjesweg — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.21,
+              0.26,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-calvariekerk-after.jpg",
+          "alt": "The tall gabled front with a pale plaster field, a cross and a canopy over the doors",
+          "caption": "The Calvariekerk from the Postjesweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-ganzenhoef-before.jpg",
+          "alt": "A dark block without windows",
+          "caption": "The Kingdom Hall from the street — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.02,
+              0.4,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-ganzenhoef-after.jpg",
+          "alt": "The dark brick wedge with its bent side of grey boards, windows and timber doors",
+          "caption": "The Kingdom Hall from the street — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Two mosques and a Kingdom Hall in Noord",
       "text": "Three low buildings in Noord were bare boxes. The Al Houda mosque now has its brown brick, blue edge and corner windows, the Emir Sultan mosque its red posts and rows of small windows, and the Kingdom Hall on the Breedveld its strip of glass over the hall. Measured from street photos and the height scan.",
       "where": [

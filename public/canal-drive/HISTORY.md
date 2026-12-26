@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Four churches from the fifties and nineties get real models (2026-12-26)
+
+- **Models:** `calvariekerk` (Derkinderenstraat 90, 1957), `augustanakerk` (by the Westerpark, 1957), `kerkgebouw-de-nieuwe-stad` (Bijlmer, 1992) and `koninkrijkszaal-ganzenhoef` (Bijlmer, 1998), 3,500 to 9,500 triangles
+  each. They had only a rule-made kit. Sides measured on panoramas of 2016 to 2025 laid flat, roofs on the national height scan. With PRs 847, 848, 852, 863, 891, 908 and 910, 62 of the 392 are done.
+- **A building's register outline names its parts:** at the Kingdom Hall every small jog in the outline is a strip of glass or a fin that the photos show, so read the jogs before measuring.
+- **Things on the square belong to the church:** the bell of De Nieuwe Stad hangs in a steel frame that the register does not have; its place comes from the air photo and the height scan (`detachedStructures` in the spec).
+
 ## Two mosques and a Kingdom Hall in Noord get real models (2026-12-26)
 
 - **Models:** `al-houda-moskee` (J. Drijverweg 5, 1974, with the !WOON office), `emir-sultan-moskee` (Spelderholt 167, 1968) and `koninkrijkszaal-breedveld` (Breedveld 9, 2010), 2,400 to 6,000 triangles each. They had only

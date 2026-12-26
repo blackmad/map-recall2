@@ -24565,6 +24565,66 @@
       "updatedAt": "2026-12-26T14:46:36.466Z",
       "version": "e69ae422f5c166f8",
       "dateSource": "asset-update"
+    },
+    "augustanakerk": {
+      "updatedAt": "2026-12-26T16:53:23.667Z",
+      "version": "4aa2756c20f2ebad",
+      "dateSource": "asset-update"
+    },
+    "augustanakerk.lod1": {
+      "updatedAt": "2026-12-26T15:58:13.479Z",
+      "version": "47e84d63ed2e6047",
+      "dateSource": "asset-update"
+    },
+    "augustanakerk.lod2": {
+      "updatedAt": "2026-12-26T15:58:16.039Z",
+      "version": "dbf0b00d94cf027e",
+      "dateSource": "asset-update"
+    },
+    "calvariekerk": {
+      "updatedAt": "2026-12-26T15:31:17.431Z",
+      "version": "cf8004404b22d293",
+      "dateSource": "asset-update"
+    },
+    "calvariekerk.lod1": {
+      "updatedAt": "2026-12-26T15:58:13.323Z",
+      "version": "aeec5860297e65dc",
+      "dateSource": "asset-update"
+    },
+    "calvariekerk.lod2": {
+      "updatedAt": "2026-12-26T15:58:15.003Z",
+      "version": "1fc2d853a0660141",
+      "dateSource": "asset-update"
+    },
+    "kerkgebouw-de-nieuwe-stad": {
+      "updatedAt": "2026-12-26T16:38:47.679Z",
+      "version": "feb3635f2b65349b",
+      "dateSource": "asset-update"
+    },
+    "kerkgebouw-de-nieuwe-stad.lod1": {
+      "updatedAt": "2026-12-26T16:39:24.107Z",
+      "version": "996caa5188b482fd",
+      "dateSource": "asset-update"
+    },
+    "kerkgebouw-de-nieuwe-stad.lod2": {
+      "updatedAt": "2026-12-26T16:39:25.007Z",
+      "version": "c260dbba1f398432",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-ganzenhoef": {
+      "updatedAt": "2026-12-26T16:31:04.399Z",
+      "version": "64cc63d3916cc8ce",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-ganzenhoef.lod1": {
+      "updatedAt": "2026-12-26T16:31:11.143Z",
+      "version": "62c7626121be6c3c",
+      "dateSource": "asset-update"
+    },
+    "koninkrijkszaal-ganzenhoef.lod2": {
+      "updatedAt": "2026-12-26T16:31:12.175Z",
+      "version": "1c1013ad82b81d8b",
+      "dateSource": "asset-update"
     }
   }
 }

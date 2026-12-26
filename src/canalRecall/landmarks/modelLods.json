@@ -21858,5 +21858,57 @@
    "triangles": 422,
    "cap": 500
   }
+ },
+ "calvariekerk": {
+  "sourceHash": "cf8004404b22d293",
+  "buildVersion": 2,
+  "bytes": 49972,
+  "triangles": 2162,
+  "lod2": {
+   "sourceHash": "cf8004404b22d293",
+   "buildVersion": 6,
+   "bytes": 16868,
+   "triangles": 558,
+   "cap": 700
+  }
+ },
+ "augustanakerk": {
+  "sourceHash": "4aa2756c20f2ebad",
+  "buildVersion": 2,
+  "bytes": 62644,
+  "triangles": 2845,
+  "lod2": {
+   "sourceHash": "4aa2756c20f2ebad",
+   "buildVersion": 6,
+   "bytes": 18264,
+   "triangles": 782,
+   "cap": 800
+  }
+ },
+ "kerkgebouw-de-nieuwe-stad": {
+  "sourceHash": "feb3635f2b65349b",
+  "buildVersion": 2,
+  "bytes": 38424,
+  "triangles": 1334,
+  "lod2": {
+   "sourceHash": "feb3635f2b65349b",
+   "buildVersion": 6,
+   "bytes": 21280,
+   "triangles": 830,
+   "cap": 600
+  }
+ },
+ "koninkrijkszaal-ganzenhoef": {
+  "sourceHash": "64cc63d3916cc8ce",
+  "buildVersion": 2,
+  "bytes": 29784,
+  "triangles": 1122,
+  "lod2": {
+   "sourceHash": "64cc63d3916cc8ce",
+   "buildVersion": 6,
+   "bytes": 12748,
+   "triangles": 423,
+   "cap": 500
+  }
  }
 }
