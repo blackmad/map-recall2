@@ -1,0 +1,42 @@
+-4_-4 52.338135,4.841253 | no end lines
+  1.5,8.5    land@1.17
+  1.5,7.5    land@1.20
+  2.5,7.5    land@1.23
+  -1.5,6.5   nothing
+  3.5,8.5    land@1.20
+-4_-4 52.338135,4.841253 | as it is
+  1.5,8.5    land@1.17
+  1.5,7.5    land@1.20
+  2.5,7.5    land@1.23
+  -1.5,6.5   land@1.13
+  3.5,8.5    land@1.20  deckBody@0.85
+-4_-4 52.338135,4.841253 | land grid beside the ends as before
+  1.5,8.5    land@1.17
+  1.5,7.5    land@1.20
+  2.5,7.5    land@1.23
+  -1.5,6.5   land@1.13
+  3.5,8.5    land@1.20  deckBody@0.85
+-4_-4 52.338135,4.841253 | no landed stretch (cut, tops, measured rule)
+  1.5,8.5    land@1.17
+  1.5,7.5    land@1.20
+  2.5,7.5    land@1.23
+  -1.5,6.5   land@1.13
+  3.5,8.5    land@1.20  deckTop@1.18  deckBody@0.85
+-4_-4 52.338135,4.841253 | no road carried to the line
+  1.5,8.5    land@1.17
+  1.5,7.5    land@1.20
+  2.5,7.5    land@1.23
+  -1.5,6.5   land@1.13
+  3.5,8.5    land@1.20  deckBody@0.85
+-4_-4 52.338135,4.841253 | no lean to a side line
+  1.5,8.5    land@1.17
+  1.5,7.5    land@1.20
+  2.5,7.5    land@1.23
+  -1.5,6.5   land@1.13
+  3.5,8.5    land@1.20  deckBody@0.85
+-4_-4 52.338135,4.841253 | no clean-up of finished pieces
+  1.5,8.5    land@1.17
+  1.5,7.5    land@1.20
+  2.5,7.5    land@1.23
+  -1.5,6.5   land@1.13
+  3.5,8.5    land@1.20  deckBody@0.85
