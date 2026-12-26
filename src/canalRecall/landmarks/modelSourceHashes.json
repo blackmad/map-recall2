@@ -1,5 +1,5 @@
 {
-  "toolchain": "e1f1f5a84a3f80b7df4042beccfcb1c792265c51615736d17420568c93292d08",
+  "toolchain": "a990ed41883b2b8a0cee9c3bdf7644284da3351d3d9e66a8d78d9860cf82ba5d",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -375,7 +375,7 @@
     "effectenbeurs": "221b87364b0395f93038e99bdf5af305fd3fa588f5f2393d6569875e5b89b1b7",
     "el-hijra-mosque": "ac1b28c760d9d3ea42f7d8e32bfa51a63d668e294d07481d6d7adbbfaf13f1e9",
     "el-tawheed": "9054c567169cf77d5b541f725fc2c6e9f25666f9c157b8e067765b1864e26e3b",
-    "elandsgracht-13": "44b4caad5d4b8be892aa727d45b9eb98462264e4a761fe1b380b57fa945607de",
+    "elandsgracht-13": "4d154fcc26a3c042794a4877a89ad2c5ed83538c2205c6e0634b49e47ed2eac9",
     "eldering-dacostaplein-noordoost": "679947e0e49a14e2cf62a68c02911786fb93d62bab8ced4b3ce4283abfd26191",
     "eldering-dacostaplein-noordwest": "cb37fc6d5a468c00779356a2b94ab39b09381d5d63affa0b48847c6b0e0b9aab",
     "eldering-dacostaplein-zuidoost": "df7d667be2c0165888d3020a92e3baf5f201393f4159fb10372287336869e2b7",
@@ -1608,7 +1608,7 @@
     "wg-bastiaansestraat-2-10": "a615a9133163ad7f9590840ea8959bc47f6d784d42a73c098a1920c9e6b234ce",
     "wg-helmersplantsoen-1-11": "c56c82e5df19e5fbde399428b92c81733591841fda1e3785414d6a8f215806a6",
     "wg-pesthuislaan-2-88": "f3998d24eaf99e3c06eab8747efabad583296f0a41fc84e30964b950a9f23afb",
-    "wibautstraat-80": "721c0f66e06d566568f883d7fa8872dd3fb86408e2f9a68c642fd1010eed4ee0",
+    "wibautstraat-80": "f2602aa8db6f926008429dfef20a9f61f759ff548fcb94a873eef97b1d699a20",
     "wiborgeiland-76": "4a2bbdd32d88822af27a904e151b3379424ed26fff2791a82da241198cc6d974",
     "wiborgeiland-solar": "0290b23c2a49acf743e5be62753fba9b20fb4cd53dd73dfa98b66a5881ec164f",
     "wilhelmina-ruiterstandbeeld": "2ad083f08ea2554af7acb8d8d7f1295e8037e3fb7a5c2f303b38259e1ac33470",

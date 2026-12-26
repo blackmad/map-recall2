@@ -90,26 +90,26 @@ export function overviewRecipes(data: OverviewData): OverviewRecipe[] {
     { id: 'parks', make: () => polygonArrays(data.parks.flatMap(p => p.rings.map(r => [r]))) },
   ];
   for (const cls of LANDUSE_CLASSES) {
-    const polys = data.landuse.filter(l => l.cls === cls).map(l => l.rings);
-    if (polys.length) out.push({ id: `landuse:${cls}`, make: () => polygonArrays(polys) });
+    const areas = data.landuse.filter(l => l.cls === cls);
+    if (areas.length) out.push({ id: `landuse:${cls}`, make: () => polygonArrays(areas.map(l => l.rings)) });
   }
   if (data.piers.length) out.push({ id: 'piers', make: () => polygonArrays(data.piers.map(r => [r])) });
   if (data.pierLines.length) out.push({ id: 'pierLines', make: () => lineArrays(data.pierLines) });
-  for (const g of railGroups(data)) out.push({ id: `rail:${g.key}`, make: () => lineArrays(g.lines) });
+  for (const g of railGroups(data)) out.push({ id: `rail:${g.key}`, make: () => lineArrays(g.lines()) });
   for (const cls of STREET_CLASSES) out.push({ id: `street:${cls}`, make: () => lineArrays(data.streets.filter(s => s.cls === cls).map(s => s.points)) });
   return out;
 }
 
 /** The rail lines grouped by kind, tunnel and service, in first-seen order (each group is one draw). */
-export function railGroups(data: OverviewData): { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; lines: Vec2[][] }[] {
-  const groups = new Map<string, { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; lines: Vec2[][] }>();
+export function railGroups(data: OverviewData): { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; lines: () => Vec2[][] }[] {
+  const groups = new Map<string, { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; tracks: OverviewData['rail'] }>();
   for (const r of data.rail) {
     const key = `${r.kind}|${r.tunnel}|${r.service}`;
     let g = groups.get(key);
-    if (!g) groups.set(key, g = { key, kind: r.kind, tunnel: r.tunnel, service: r.service, lines: [] });
-    g.lines.push(r.points);
+    if (!g) groups.set(key, g = { key, kind: r.kind, tunnel: r.tunnel, service: r.service, tracks: [] });
+    g.tracks.push(r);
   }
-  return [...groups.values()];
+  return [...groups.values()].map(({ tracks, ...g }) => ({ ...g, lines: () => tracks.map(t => t.points) }));
 }
 
 /** A geometry built off the main thread: its arrays and its span tiles (null: kept whole). */
