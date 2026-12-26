@@ -452,9 +452,9 @@
 
   // src/canalRecall/urlParams.ts
   var parsedFrom = null;
-  var parsed = new URLSearchParams();
+  var parsed = null;
   function urlParams(search) {
-    if (search !== parsedFrom) {
+    if (parsed === null || search !== parsedFrom) {
       parsed = new URLSearchParams(search);
       parsedFrom = search;
     }
