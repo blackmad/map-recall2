@@ -127,10 +127,10 @@ class Bed {
   card(p: V3[], n: V3, c: V3, uv: [number, number][], own: number): this {
     const first = this.m.bark.length; this.put(p, p.map(() => n), p.map(() => c), uv, [0, 1, 2, 0, 2, 3]); this.m.bark.fill(own, first); return this;
   }
-  /** A dark body behind the leaves; `leaves`: itself covered in them, so a gap between the cards is no hole. */
+  /** A dark body behind the leaves; `leaves`: itself covered in them, so a gap between the cards is no hole, and standing on the ground as wide as it is, not on a point. */
   core(at: V3, r: V3, green: string, dark = 0.3, sides = 8, leaves: Sprig | null = null): this {
     const base = (this.bark ? lin(green) : [1, 1, 1]).map(v => v * dark) as V3, rings = [-0.9, -0.3, 0.4, 0.95], p: V3[] = [], n: V3[] = [], tris: number[] = [];
-    rings.forEach(h => { for (let k = 0; k < sides; k++) { const a = k / sides * Math.PI * 2, w = Math.sqrt(1 - h * h); p.push([at[0] + Math.cos(a) * w * r[0], Math.max(0.03, at[1] + Math.sin(a) * w * r[1]), Math.max(0.03, at[2] + h * r[2])]); n.push([Math.cos(a) * w, Math.sin(a) * w, h + 0.3]); } });
+    rings.forEach(h => { for (let k = 0; k < sides; k++) { const a = k / sides * Math.PI * 2, w = leaves && h < 0 ? 0.95 : Math.sqrt(1 - h * h); p.push([at[0] + Math.cos(a) * w * r[0], Math.max(0.03, at[1] + Math.sin(a) * w * r[1]), Math.max(0.03, at[2] + h * r[2])]); n.push([Math.cos(a) * w, Math.sin(a) * w, h + 0.3]); } });
     for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k < sides; k++) { const a = i * sides + k, b = i * sides + (k + 1) % sides; tris.push(a, b, b + sides, a, b + sides, a + sides); }
     this.put(p, n, p.map(() => base), p.map((_, i) => (leaves ? inSprig(leaves, 1 - Math.abs(2 * ((i % sides) / sides) - 1), Math.floor(i / sides) / 3) : [WHITE_UV, WHITE_UV])), tris); return this;
   }
@@ -160,15 +160,15 @@ class Bed {
   }
   /**
    * Sprigs of our own beds' leaves (bed-leaves.ts) over a dome 1 wide: `count` of them, `size` half their width, lying like
-   * roof tiles from the foot up. `low`, `top`: where the dome starts and ends.
+   * roof tiles from the ground up. `low`, `top`: where the dome starts and ends.
    */
   sprigs(kinds: readonly Sprig[], count: number, size: number, top: number, r = 0.5, own = 0, tint: V3 = [1, 1, 1]): this {
     let seed = 57; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
     for (let i = 0; i < count; i++) {
-      const h = -0.25 + 1.24 * ((i + 0.5) / count), w = Math.sqrt(Math.max(0, 1 - h * h)), a = i * 2.39996 + rnd() * 0.5, deep = (size > 0.2 ? 0.8 : 0.88) + 0.16 * rnd(), foot = top * 0.42;
-      const at: V3 = [Math.cos(a) * w * r * deep, Math.sin(a) * w * r * deep, foot + h * (top - foot) * deep];
+      const h = -0.36 + 1.35 * ((i + 0.5) / count), w = Math.sqrt(Math.max(0, 1 - h * h)), a = i * 2.39996 + rnd() * 0.5, deep = (size > 0.2 ? 0.8 : 0.88) + 0.16 * rnd(), foot = top * 0.42;
+      const at: V3 = [Math.cos(a) * w * r * deep, Math.sin(a) * w * r * deep, h < 0 ? foot + (h / 0.36) * (foot - size * 0.5) : foot + h * (top - foot) * deep];
       const round: V3 = [Math.cos(a) * w, Math.sin(a) * w, Math.max(0, h) + 0.35], out = unit([round[0] * 1.2 + (rnd() - 0.5) * 1.1, round[1] * 1.2 + (rnd() - 0.5) * 1.1, h * 0.8 + 0.4 * rnd()]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]];
-      const s = size * (0.8 + 0.4 * rnd()), spin = rnd() * 6.28, up = (h + 0.25) / 1.24, tone = (0.62 + 0.58 * up) * (0.86 + 0.28 * rnd()), warm = 0.94 + 0.12 * rnd();
+      const s = size * (0.8 + 0.4 * rnd()), spin = rnd() * 6.28, up = (h + 0.36) / 1.35, tone = (0.62 + 0.58 * up) * (0.86 + 0.28 * rnd()), warm = 0.94 + 0.12 * rnd();
       const corner = (p: number, q: number): V3 => { const c = p * Math.cos(spin) - q * Math.sin(spin), d = p * Math.sin(spin) + q * Math.cos(spin); return [0, 1, 2].map(k => at[k] + s * (u[k] * c + v[k] * d)).map((z, k) => (k === 2 ? Math.max(0.02, z) : z)) as V3; };
       this.card([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], unit(round), [tint[0] * tone * warm, tint[1] * tone, tint[2] * tone * (2 - warm)], sprigUv(kinds[i % kinds.length]), own);
     }
