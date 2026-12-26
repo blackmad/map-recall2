@@ -1,0 +1,17 @@
+{
+ "pair": "wn-front-strip",
+ "sheet": "the two published pictures, shuffled as A and B; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The pavement runs as one continuous brick surface from the kerb to a clean line at the house walls, while the other has a mismatched pale strip along the facade with a hard edge and a stray raised ledge.",
+ "valid": true,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "228fb47a8283ea460e9a7c0f2bcae55bce0fd493",
+   "after": "9152569dfa2ab4ddc34a837e9ba0056704211c52"
+  }
+ ],
+ "answer": "pair 1: B, clearly."
+}
