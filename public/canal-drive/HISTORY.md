@@ -21,6 +21,15 @@
   list at 61 or fewer. All 61 were looked at: stray tags, or two shops in one house.
 - **Names on glass:** pale film letters vanished before a light room, which is why MIDI had no name. Over a furnished room the name stands on a dark strip across the head of its bay.
 - **Signs:** a note fix may carry the board read off a photo (`board: '#f6f5f1/crayons'`, a colour a letter, for Fantasieland).
+## 2026-12-26: What's New in the order things went live
+
+- **David:** "Why don't I see anything except bikes square on what's new?" Notes were sorted by the day they were written, and a landing brings a
+  day's worth of them: 25 of the 26 that landed at 04:55 stood under 25 December, between notes that had been live since noon.
+- **The time is worked out, not written:** `scripts/whats-new/landed.ts` reads main's own landings (first parents) and notes for each note the first
+  landing that had it. The deploys run it on the commit they publish and fetch the history they need, so no pull request touches
+  `whats-new-landed.json`. The committed file only saves the walk from the first note. A note that got a new title keeps its time (its first picture).
+- **The page** starts with "Newest update", its time, its count and all its titles, then a part for each day. The toast on the homepage names a note from the newest landing.
+- When the history cannot be read, new notes get the published commit's time and the deploy goes on.
 
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
