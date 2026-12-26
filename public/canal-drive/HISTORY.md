@@ -16,6 +16,8 @@
 - **Two railings on a median.** Each carriageway of a viaduct is a deck of its own and drew its inner railing (Daalwijkdreef, Hoogoorddreef). `besideDecks` leaves out
   what lies between two dry decks at one level. Not over water: there the deck next door is a bridge with a railing of its own (BRU2275). The question is asked just outside
   the edge, station by station: asked on the edge itself, the next piece of the same road answered too, and the railing had a hole of 2 m at every joint (Basisweg).
+- **A kerb on the street below.** Without the inner railings the ground count found 6 m of median without a kerb face (Karspeldreef). The survey's kerb runs 336 m round the whole island, on the street and
+  then over the viaduct, and got the street's level all along. `deckStretches` cuts such a run where it goes on to the deck and off it.
 - **Land under the bridge.** What the old count called land under 19 bridges is 11 now, mostly real: pier islands in the map (Nieuwebrug, Duizendste Brug) and street ends over the water. They stand on walls.
 - **Tried and dropped:** stone blocks on the pier heads, as on the Zaagpoort. The survey shows both heads of a pier at too few bridges, and it put blocks where there are none.
 
