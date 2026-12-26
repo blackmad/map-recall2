@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Better chairs and tables at the cafés",
+      "text": "Café terraces no longer have black blocks for chairs. All 12,349 terrace tables in the city got new ones: bentwood, woven, slatted or metal chairs on real legs, tablecloths that hang, and a flower or a candle on the table. Which kind stands at which café is our own choice.",
+      "where": [
+        4.865687,
+        52.346829
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-terrace-chairs-before.jpg",
+          "alt": "Black slab chairs round two white boxes in front of Golden Thali",
+          "caption": "Golden Thali — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.5,
+              0.55,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-terrace-chairs-after.jpg",
+          "alt": "Bentwood chairs round two tables with white cloths",
+          "caption": "Golden Thali — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "A calmer homepage when you come back",
       "text": "The big picture is at the top again, with one button to continue riding. Free ride and your stamps are links below it, and news is one line under the picture.",
       "images": [

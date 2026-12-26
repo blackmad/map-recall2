@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Café chairs and tables with legs (2026-12-26)
+
+- **Why:** David sent a picture of the terrace of Golden Thali: black slabs and white boxes. Every terrace chair was a seat on two side plates, and a restaurant table a solid white box.
+- **How many:** every table set in the city, 12,349 at 2,262 terraces (4,044 restaurant tables with four chairs, 2,872 lunchroom, 2,770 café, 1,302 brown café, 1,252 benches against
+  the wall, 109 bar tables). Places, sizes and the terraces file are unchanged; parasols, planters and wind screens too.
+- **Now** (`terraces/tableSets.ts`): bentwood, woven, slatted and pressed-metal chairs, high stools and slatted benches in flat colours, tables you can see under, a cloth with hanging corners,
+  a flower or a candle on the table. A terrace keeps one kind and one colour, chosen from its permit id: no register says which chairs stand where, so that part is made up.
+  No near-black: its shape is lost in the ride's light. Drawn by ourselves rather than borrowed, so the three levels of detail share one outline and one draw.
+- **No heavier:** the 8 sets nearest the rider (within 30 m) are drawn in full, 170 to 480 triangles; the rest to 36 m in thin flat parts, and beyond that in a few faces (the blocks ran to 60 m).
+  Standing at each terrace in turn, the furniture within 150 m is 3,386 triangles on average (blocks: 3,428) and 15,207 at the busiest (22,268). Still one draw. `tableSets.test.ts` holds it.
 ## The page holds a quarter less of its own data (2026-12-26)
 
 - **Why:** David's iPhone closes the game at 2 GB. Recorded over the cable, the page process passes 1.3 GB in 2.5 s and the game's own page, without its workers, holds about 950 MB.
