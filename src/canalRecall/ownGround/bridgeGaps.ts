@@ -430,8 +430,8 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
   for (let c = 0; c < cols.length; c++) { if (lo[c] === -Infinity) lo[c] = endLo[c]; if (hi[c] === Infinity) hi[c] = endHi[c]; }
   return { cols, lo, hi };
 }
-/** Nobody walks under a deck this low, metres. */
-export const WALK_UNDER_M = 2;
+/** Nobody walks under a deck this low, metres. A footway that is up at the deck's level at its line, within LEVEL_AT_LINE_M, does not pass below either, down to LEVEL_DOWN_M. */
+export const WALK_UNDER_M = 2, LEVEL_AT_LINE_M = 0.5, LEVEL_DOWN_M = 3.5;
 /** The surveyed footways at a deck's end line, a sample each half metre across it. `foot`: the footway on the ground at a point, or -1. */
 export function footwaysAtEnd(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges'>, end: 0 | 1, foot: (x: number, y: number) => number): Set<number> {
   const n = p.s.length, e = end ? n - 1 : 0, j = end ? n - 2 : 1, out = new Set<number>(), dx = (p.x[e] - p.x[j]) * (end ? 1 : -1), dy = (p.y[e] - p.y[j]) * (end ? 1 : -1), l = Math.hypot(dx, dy) || 1;

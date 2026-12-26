@@ -28,6 +28,8 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- A pavement that is level with a bridge at its end line belongs to it and is carried on, down to 3.5 m (`levelFoot` in groundStore.ts); before, only where the
+  ground lay less than 2 m under the deck. It dropped 2.5 m into the canal's hole beside the bridge (52.405859, 4.922171). 6 of 307 bridges change. Not counted yet.
 - Crossings, their red and bay lines on a street under a viaduct lie on that street. They took the deck's height wherever a deck polygon lay over
   them: 43 m2 of red and 44 m2 of white on the motorway (`onBelow` in groundCell.ts; 52.39214, 4.8357). Older than this branch; the slot between
   the two halves of the viaduct had hidden a part. Not counted yet.
