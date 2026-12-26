@@ -2,6 +2,27 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Climbing plants cover their wall again",
+      "text": "Ivy, wisteria and other plants on house walls are one mass of small leaves. Since yesterday they showed as level rows of little bushes with bare wall in between, on about 42,000 stretches of wall across the city.",
+      "where": [
+        4.9042,
+        52.37288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-climbers-before.jpg",
+          "alt": "A corner house with level rows of separate small bushes on its wall",
+          "caption": "Oude Waal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-climbers-after.jpg",
+          "alt": "The same corner house with one closed mass of dark green leaves around its yellow windows",
+          "caption": "Oude Waal — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
