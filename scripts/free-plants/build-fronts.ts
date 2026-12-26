@@ -80,6 +80,9 @@ function trimmed(p: V3[], uv: [number, number][]): { p: V3[]; uv: [number, numbe
 const inSprig = (id: Sprig, u: number, v: number): [number, number] => { const [x, y, w, h] = SPRIGS[id], [cx, cy] = CELLS.Leaves; return [(cx + x + w * (0.24 + 0.52 * u)) / 2, (cy + y + h * (0.24 + 0.52 * v)) / 2]; };
 /** A sprig's place in the sheet, as a card's four corners. */
 const sprigUv = (id: Sprig): [number, number][] => { const [x, y, w, h] = SPRIGS[id], [cx, cy] = CELLS.Leaves, e = 1 / 512; return [[x + e, y + h - e], [x + w - e, y + h - e], [x + w - e, y + e], [x + e, y + e]].map(([u, v]) => [(cx + u) / 2, (cy + v) / 2]); };
+/** TRIAL (three versions for David to pick from): the photo leaves' cell in place of the kit's flowers. */
+const TRIAL = process.env.PLANT_TRIAL ?? '', PHOTO = { shoot: [0, 0, 0.3, 0.6], mass: [0.3, 0, 0.35, 0.35], tuft: [0.65, 0, 0.35, 0.35], geran: [0, 0.6, 0.4, 0.4], head: [0.4, 0.35, 0.3, 0.3], head2: [0.7, 0.35, 0.3, 0.3], single: [0.4, 0.65, 0.2, 0.2] } as const;
+const photoUv = (id: keyof typeof PHOTO, k0 = 0, k1 = 1, v0 = 0, v1 = 1): [number, number][] => { const [x, y, w, h] = PHOTO[id], e = 0.004; return [[k0, v1], [k1, v1], [k1, v0], [k0, v0]].map(([u, v]) => [(1 + x + e + (w - 2 * e) * u) / 2, (1 + y + e + (h - 2 * e) * v) / 2]); };
 const unit = (v: number[]): V3 => { const l = Math.hypot(...v) || 1; return v.map(q => q / l) as V3; };
 const turned = (tris: number[]) => tris.map((_, i) => tris[i % 3 === 0 ? i : i % 3 === 1 ? i + 1 : i - 1]);
 /** Above 0 where a triangle's front lies on the side its normals point to. */
@@ -198,6 +201,52 @@ class Bed {
     }
     return this;
   }
+  /** A picture card at `at` facing `out`, its picture's up along `up` as far as it goes; w, h half sizes in metres, `m` metres per unit. */
+  pic(id: keyof typeof PHOTO, at: V3, out: V3, up: V3, w: number, h: number, light: number, own: number, m: V3, warm = 1, normal: V3 = out): this {
+    const n = unit(out), d = up[0] * n[0] + up[1] * n[1] + up[2] * n[2], v = unit(up.map((q, k) => q - n[k] * d)), u: V3 = [v[1] * n[2] - v[2] * n[1], v[2] * n[0] - v[0] * n[2], v[0] * n[1] - v[1] * n[0]], c = (a: number, b: number) => [0, 1, 2].map(k => at[k] + (u[k] * a * w + v[k] * b * h) / m[k]) as V3;
+    return this.card([c(-1, -1), c(1, -1), c(1, 1), c(-1, 1)], unit(normal), [light * warm, light, light * (own ? 2 - warm : warm)], photoUv(id), own);
+  }
+  /** TRIAL hedges in a box of half sizes x, y, height z. */
+  photoHedge(x: number, y: number, z: number, m: V3, kind: string): this {
+    let seed = 91; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; }, G = 1.2;
+    if (kind === 'C') {
+      // Three clipped balls in a row, as in many terrace planters.
+      const R = 0.205, zc = 0.2;
+      for (const cx of [-0.3, 0, 0.3]) {
+        const at = (th: number, ph: number, k = 1): V3 => [(cx + Math.cos(th) * Math.cos(ph) * R * k) / m[0], Math.sin(th) * Math.cos(ph) * R * k / m[1], Math.max(0, zc + Math.sin(ph) * R * k) / m[2]], N = 8, rows = [-0.9, -0.2, 0.5, 1.1, 1.5];
+        for (let q = 0; q + 1 < rows.length; q++) for (let k = 0; k < N; k++) { const a = k / N * 6.2832, b = (k + 1) / N * 6.2832, p = [at(a, rows[q], 0.95), at(b, rows[q], 0.95), at(b, rows[q + 1], 0.95), at(a, rows[q + 1], 0.95)], u = k % 2 * 0.5, mid = (a + b) / 2, pm = (rows[q] + rows[q + 1]) / 2, nn: V3 = [Math.cos(mid) * Math.cos(pm), Math.sin(mid) * Math.cos(pm), Math.sin(pm) + 0.2]; this.put(p, [nn, nn, nn, nn], p.map(v => { const t = G * (0.4 + 0.45 * v[2] * m[2] / 0.4); return [t, t, t]; }), photoUv('mass', u, u + 0.5, q % 2 * 0.5, q % 2 * 0.5 + 0.5), [0, 1, 2, 0, 2, 3]); this.m.bark.fill(1, this.m.bark.length - 4); }
+        for (let i = 0, n = 52; i < n; i++) { const zz = 1 - 1.5 * (i + 0.5) / n, a = i * 2.39996 + cx * 5, ph = Math.asin(zz), nn: V3 = [Math.cos(a) * Math.cos(ph), Math.sin(a) * Math.cos(ph), zz], light = G * (0.72 + 0.42 * zz) * (0.85 + 0.3 * rnd()), s = 0.05 + 0.014 * rnd(); this.pic('tuft', at(a, ph, 1), [nn[0] + (rnd() - 0.5) * 0.5, nn[1] + (rnd() - 0.5) * 0.5, nn[2] + 0.1 + (rnd() - 0.5) * 0.4], [rnd() - 0.5, rnd() - 0.5, 1], s, s, light, 1, m, 0.95 + 0.1 * rnd(), [nn[0], nn[1], nn[2] + 0.25]); }
+      }
+      return this;
+    }
+    const over = 0.012, hx = x + over / m[0], hy = y + over / m[1], hz = z + 0.02 + over / m[2], leaf = kind === 'C' ? 0.34 : 0.2, bev = (kind === 'C' ? 0.075 : 0.03);
+    // Body: a box with bevelled edges, covered in leaves; dark at the foot.
+    const ring = (dx: number, h: number): V3[] => { const a = hx - dx / m[0], b = hy - dx / m[1], q = bev / m[0], r = bev / m[1]; return [[-a + q, -b, h], [a - q, -b, h], [a, -b + r, h], [a, b - r, h], [a - q, b, h], [-a + q, b, h], [-a, b - r, h], [-a, -b + r, h]]; };
+    const rows: [number, number][] = [[0, 0], [0, hz * 0.5], [0, hz - bev / m[2]], [bev, hz]];
+    // Each strip takes as much of the picture as it is high, going on where the one below ended.
+    const band = (z0: number, z1: number, r: number, q: number): [number, number] => { const high = Math.min(1, (r === 2 ? bev * 1.4 : (z1 - z0) * m[2]) / leaf), top = r === 0 ? 1 - high : r === 1 ? Math.max(0, 1 - high - Math.min(1, (rows[1][1] - rows[0][1]) * m[2] / leaf)) : 0; return [top + 0 * q, top + high]; };
+    for (let r = 0; r + 1 < rows.length; r++) for (let k = 0; k < 8; k++) {
+      const lo = ring(...rows[r]), hi = ring(...rows[r + 1]), j = (k + 1) % 8, mid = [0, 1].map(q => (lo[k][q] + lo[j][q]) / 2 * m[q]), long = Math.hypot((lo[j][0] - lo[k][0]) * m[0], (lo[j][1] - lo[k][1]) * m[1]), across = Math.max(1, Math.round(long / leaf));
+      const face = k % 2 ? [mid[0], mid[1]] : k === 0 ? [0, -1] : k === 2 ? [1, 0] : k === 4 ? [0, 1] : [-1, 0], n = unit([face[0], face[1], r === 2 ? 1 : 0.25]), part = Math.min(1, long / across / leaf);
+      for (let q = 0; q < across; q++) { const at = (a: V3, b: V3, t: number) => a.map((v, i) => v + (b[i] - v) * t) as V3, sh = (h: number) => G * (0.42 + 0.42 * h / hz), o = 0.5 * (1 - part), p = [at(lo[k], lo[j], q / across), at(lo[k], lo[j], (q + 1) / across), at(hi[k], hi[j], (q + 1) / across), at(hi[k], hi[j], q / across)];
+        this.put(p, [n, n, n, n], p.map(v => [sh(v[2]), sh(v[2]), sh(v[2])]), photoUv('mass', o, 1 - o, ...band(rows[r][1], rows[r + 1][1], r, q + k)), [0, 1, 2, 0, 2, 3]); this.m.bark.fill(1, this.m.bark.length - 4); }
+    }
+    const nx = Math.max(1, Math.round(2 * hx * m[0] / leaf)), ny = Math.max(1, Math.round(2 * hy * m[1] / leaf)), ex = hx - bev * 0.8 / m[0], ey = hy - bev * 0.8 / m[1];
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const c = (a: number, b: number): V3 => [ex * (2 * a / nx - 1), ey * (2 * b / ny - 1), hz], g = G * 0.95; this.put([c(i, j), c(i + 1, j), c(i + 1, j + 1), c(i, j + 1)], Array(4).fill([0, 0, 1]), Array(4).fill([g, g, g]), photoUv('mass'), [0, 1, 2, 0, 2, 3]); this.m.bark.fill(1, this.m.bark.length - 4); }
+    if (kind === 'C') return this;
+    const X = 2 * hx * m[0], Y = 2 * hy * m[1], Z = hz * m[2], sides: { n: V3; u: V3; at: V3; w: number; h: number }[] = [{ n: [0, 1, 0], u: [1, 0, 0], at: [0, hy, 0], w: X, h: Z }, { n: [0, -1, 0], u: [1, 0, 0], at: [0, -hy, 0], w: X, h: Z }, { n: [1, 0, 0], u: [0, 1, 0], at: [hx, 0, 0], w: Y, h: Z }, { n: [-1, 0, 0], u: [0, 1, 0], at: [-hx, 0, 0], w: Y, h: Z }];
+    const A = kind === 'A', per = A ? 0.0085 : 0.0085;
+    for (const f of sides) for (let i = 0, n = Math.round(f.w * f.h / per); i < n; i++) {
+      const a = (A ? (i + 0.5) / n - 0.5 : rnd() - 0.5) * f.w * 0.98, h = ((i * 0.618) % 1) * f.h * 0.96 + (A ? 0.02 : -0.02), t = h / f.h, at = [0, 1, 2].map(k => f.at[k] + (f.u[k] * a + f.n[k] * 0.015) / m[k] + (k === 2 ? h / m[2] : 0)) as V3, light = G * (0.55 + 0.45 * t) * (0.85 + 0.3 * rnd()), warm = 0.94 + 0.12 * rnd(), sl = (rnd() - 0.5) * 0.9, out: V3 = [f.n[0] + f.u[0] * sl, f.n[1] + f.u[1] * sl, A ? 0.1 + 0.5 * rnd() : -0.35 * rnd()], nm: V3 = [f.n[0], f.n[1], 0.35 + 0.5 * t];
+      if (A) this.pic('tuft', at, out, [rnd() - 0.5, rnd() - 0.5, rnd() - 0.3], 0.062 + 0.02 * rnd(), 0.062 + 0.02 * rnd(), light, 1, m, warm, nm); else this.pic('shoot', [at[0], at[1], at[2] + 0.06 / m[2]], out, [f.n[0] * 0.5 + f.u[0] * sl * 1.6, f.n[1] * 0.5 + f.u[1] * sl * 1.6, 1], 0.036, 0.055 + 0.035 * rnd(), light * (0.8 + 0.3 * rnd()), 1, m, warm, nm);
+    }
+    for (let i = 0, n = Math.round(X * Y / (A ? 0.012 : 0.0065)); i < n; i++) {
+      const at: V3 = [hx * 0.98 * (2 * ((i + 0.5) / n) - 1), hy * 0.96 * (2 * ((i * 0.618) % 1) - 1), hz], light = G * (1 + 0.4 * rnd()), warm = 0.95 + 0.14 * rnd(), a = rnd() * 6.28;
+      if (A) this.pic('tuft', [at[0], at[1], at[2] + 0.012 / m[2]], [Math.cos(a) * 0.5, Math.sin(a) * 0.5, 0.9], [Math.sin(a), Math.cos(a), 0.4], 0.065 + 0.02 * rnd(), 0.065 + 0.02 * rnd(), light, 1, m, warm, [0, 0, 1]);
+      else for (const s of [1, -1]) this.pic('shoot', [at[0], at[1], at[2] + (0.025 + 0.035 * rnd()) / m[2]], [Math.cos(a) * s, Math.sin(a) * s, 0], [(rnd() - 0.5) * 1.5, (rnd() - 0.5) * 1.5, 1], 0.034, 0.05 + 0.035 * rnd(), light * 0.92, 1, m, warm, [0, 0, 1]);
+    }
+    return this;
+  }
   /** Grass in its own colours, foot on z. */
   blades(src: Plant, at: V3, wide: number, high: number, keep = 1): this {
     const foot = src.mid[2] - src.half[2];
@@ -246,10 +295,31 @@ function climb(b: Bed, lo: boolean, roses: boolean): void {
   }
 }
 
+/** TRIAL window boxes: A geraniums on stems, B flowers trailing over the front, C a neat mound with large heads. */
+function photoBox(kind: string): Bed {
+  const b = new Bed(1), M: V3 = [1, 1, 1]; let seed = 7; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+  const leafy = (n: number, z0: number, z1: number, y: number, r: number, wide = 0.45) => { for (let i = 0; i < n; i++) { const t = (i * 0.618) % 1, x = wide * (2 * ((i + 0.5) / n) - 1), z = z0 + (z1 - z0) * t; b.pic('geran', [x, y - 0.1 * t + 0.03 * rnd(), z], [(rnd() - 0.5) * 0.6, 1, 0.3 + 0.6 * t], [rnd() - 0.5, 0, 1], r * (0.85 + 0.3 * rnd()), r * (0.85 + 0.3 * rnd()), 0.72 * (0.55 + 0.6 * t), 1, M, 1, [0, 0.8, 0.6]); } };
+  if (kind === 'B') {
+    leafy(34, -0.2, 0.14, 0.045, 0.075, 0.45);
+    for (let i = 0; i < 105; i++) { const t = (i * 0.618) % 1, x = 0.5 * (2 * ((i + 0.5) / 105) - 1) + 0.03 * (rnd() - 0.5), low = -0.27 + 0.09 * Math.sin(x * 11 + 1) + 0.04 * Math.sin(x * 29), z = low + (0.19 - low) * t, r = 0.03 + 0.008 * rnd(); b.pic('single', [x, 0.075 - 0.13 * t * t + 0.03 * rnd(), z], [(rnd() - 0.5) * 0.8, 1, 0.2 + 0.9 * t * t], [rnd() - 0.5, 0, 1], r, r, 0.85 + 0.45 * t * rnd() + 0.1, i % 5 === 2 ? 0.45 : 0, M, 1, [0, 0.7, 0.7]); }
+    return b;
+  }
+  const C = kind === 'C';
+  leafy(C ? 26 : 34, C ? -0.02 : -0.05, C ? 0.15 : 0.14, 0.03, C ? 0.09 : 0.075, C ? 0.4 : 0.46);
+  for (let i = 0, n = C ? 26 : 58; i < n; i++) {
+    // Heads stand over the leaves on their stems and lean out at both ends.
+    const s = 2 * ((i + 0.5) / n) - 1, t = (i * 0.618) % 1, x = (C ? 0.43 : 0.53) * s + (C ? 0 : 0.05 * (rnd() - 0.5)), z = C ? 0.1 + 0.16 * t * (1 - 0.35 * s * s) : 0.03 + 0.24 * t * (1 - 0.5 * s * s) + 0.03 * rnd(), y = 0.1 - 0.2 * t + (C ? 0.02 : 0.04 * rnd()), r = C ? 0.058 : 0.03 + 0.024 * rnd();
+    b.pic(i % 2 ? 'head' : 'head2', [x, y, z], [(rnd() - 0.5) * 0.7, 1, 0.35], [(rnd() - 0.5) * 0.5, 0, 1], r * 1.22, r * 0.9, 1.15 + 0.3 * rnd(), i % 9 === 4 ? 0.2 : 0, M, 1, [0, 0.6, 0.8]);
+    if (!C && t > 0.35) b.card([[x - 0.002, y - 0.01, z - 0.12], [x + 0.002, y - 0.01, z - 0.12], [x + 0.002, y - 0.01, z - 0.02], [x - 0.002, y - 0.01, z - 0.02]], [0, 1, 0.3], lin('#6f8a4a'), [[WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV]], 1);
+  }
+  return b;
+}
+
 /** One of the kit's five-petalled flowers, the pale one (its yellow heart stays): `size` half its width. */
 const PALE = [0.006, 0.005, 0.462, 0.445];
 /** The plants of a window box: 1 wide, hanging over its front edge. x along the wall, y out, z up, from the middle of the lower front edge. */
 function windowBox(): Bed {
+  if (TRIAL) return photoBox(TRIAL);
   const b = new Bed(1); let seed = 7; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
   /** A place on the plants' round front, `t` from its hanging foot (below 0) over the front to the top (1.5). */
   const at = (x: number, t: number, r: number): V3 => [x, -0.11 + Math.cos(t) * r, 0.13 + Math.sin(t) * r];
@@ -290,7 +360,7 @@ TUFTS.forEach((id, i) => { for (const lo of [false, true]) {
 for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (const lod of ['near', 'mid'] as const) {
   // The leaves of a flowering mound are always green: its colour is the flowers'.
   const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' || id === 'flower' ? 4 : 0;
-  if (id === 'hedge') b.box(0.475, 0.45, 0.94, HEDGE, 0.4).clipped(0.49, 0.47, 0.96, far ? 24 : 150, far ? 0.16 : 0.085, HEDGE, [0.9, 0.5, 0.6]);
+  if (id === 'hedge' && TRIAL && !far) b.photoHedge(0.5, 0.48, 0.98, [0.95, 0.45, 0.5], TRIAL); else if (id === 'hedge') b.box(0.475, 0.45, 0.94, HEDGE, 0.4).clipped(0.49, 0.47, 0.96, far ? 24 : 150, far ? 0.16 : 0.085, HEDGE, [0.9, 0.5, 0.6]);
   else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 9 : 4, card: far ? 2.2 : 1.55, turn: t });
   if (id === 'flower') b.faces(lod);
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
@@ -298,7 +368,7 @@ for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (c
 
 const W = 1024, H = W / 2, px = Buffer.alloc(W * W * 4);
 for (const [name, [cx, cy]] of Object.entries(CELLS)) {
-  const raw = name === 'Leaves' ? await bedLeaves(H) : await sharp(path.join(values.kit, `${name}.png`)).ensureAlpha().resize(H, H, { fit: 'fill' }).raw().toBuffer(), white = name.includes('Tree');
+  const raw = TRIAL && name === 'Flowers' ? await sharp('/tmp/w/pc/cell.png').ensureAlpha().resize(H, H).raw().toBuffer() : name === 'Leaves' ? await bedLeaves(H) : await sharp(path.join(values.kit, `${name}.png`)).ensureAlpha().resize(H, H, { fit: 'fill' }).raw().toBuffer(), white = name.includes('Tree');
   for (let y = 0; y < H; y++) for (let x = 0; x < H; x++) for (let q = 0; q < 4; q++) px[4 * ((cy * H + y) * W + cx * H + x) + q] = q < 3 && white ? 255 : raw[4 * (y * H + x) + q];
 }
 for (let y = W - 6; y < W; y++) for (let x = W - 6; x < W; x++) px.fill(255, 4 * (y * W + x), 4 * (y * W + x) + 4);

@@ -27,7 +27,7 @@ export const MIN_ZOOM = 16;
 export const RADIUS_M = 150;
 export const NEAR_M = 60;
 /** The box hedge's leaves (about 1 x 1 x 1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
-const HEDGE = [0.95, 0.45, 0.5] as const, HEDGE_FOOT_M = 0.41, HEDGE_GREENS = ['#6c9c4a', '#5c8d47', '#4f8246'];
+const HEDGE = [0.95, 0.45, 0.46] as const, HEDGE_FOOT_M = 0.452, HEDGE_GREENS = ['#6c9c4a', '#5c8d47', '#4f8246'];
 export const FADE_FROM_M = 110;
 export const REBUILD_M = 20;
 export const BUCKET_M = 50;

@@ -173,7 +173,7 @@ export const TERRACE_MODELS: Readonly<Record<TerraceModelId, () => TerraceMesh>>
   planter: () => {
     const b = new Builder(), T = TERRACE_TONES;
     b.box(-0.475, -0.2, 0, 0.475, 0.2, 0.45, T.planterBox, true);
-    b.box(-0.44, -0.17, 0.45, 0.44, 0.17, 0.85, T.hedge);
+    b.box(-0.44, -0.17, 0.45, 0.44, 0.17, 0.46, T.hedge);
     return b.done('planter');
   },
   screen: () => {
