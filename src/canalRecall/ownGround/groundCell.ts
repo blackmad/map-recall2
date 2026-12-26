@@ -61,7 +61,7 @@ import { ChunkNodes } from './levels/chunks.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
-import { onLine, pillarMesh, undersides, type PlacedPillar } from './viaductPillars.js';
+import { inWay, pillarMesh, undersides, type PlacedPillar } from './viaductPillars.js';
 import { DRY_WAY_DECK, calmZones } from './wayDecks.js';
 /** deckSideFine skips ground polygons within this of a deck with hole ranges (its box), metres. */
 /** The layers a street, path or pavement is drawn in. */
@@ -1376,7 +1376,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const deck = kitDeck(placed);
     bodyOf(deck, deckReach(deck, overWater, input.reachDeckWidth !== false).reach, feetAround);
   }
-  /** Ways on the ground: no pillar in the middle of one. */
+  /** Ways on the ground: no pillar stands in one. */
   const waysBelow = input.pillars?.length ? all.filter(w => !isBridgeWay(w) && !w.tags.tunnel && !(Number(w.tags.layer) > 0)).map(w => w.points) : [];
   /** Pillars that carry a deck already. */
   const carrying = new Set<number>();
@@ -1402,7 +1402,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const [bx0, by0, bx1, by1] = deck.profile.bbox, near = (input.pillars ?? []).filter(({ centre: [x, y] }) => x > bx0 - 5 && x < bx1 + 5 && y > by0 - 5 && y < by1 + 5 && !carrying.has(x * 1e5 + y));
       if (near.length) {
         // In the water a bridge has the piers of its kit; a viaduct's slab has none.
-        const kitPiers = !!bridges.decks[bridges.decks.length - 1]?.piers, { mesh, drawn } = pillarMesh(near, undersides(body), surface.ground, ({ centre: [x, y] }) => !(kitPiers && overWater(x, y)) && !onLine(waysBelow, x, y));
+        const kitPiers = !!bridges.decks[bridges.decks.length - 1]?.piers, { mesh, drawn } = pillarMesh(near, undersides(body), surface.ground, q => !(kitPiers && overWater(q.centre[0], q.centre[1])) && !inWay(waysBelow, q));
         for (const { centre: [x, y] } of drawn) carrying.add(x * 1e5 + y);
         if (drawn.length) { add('deckBody', mesh, 'deck'); (bridges.pillars ??= []).push(...drawn.map(p => p.centre)); }
       }

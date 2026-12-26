@@ -19,8 +19,8 @@ export const PILLAR_SIMPLIFY_M = 0.07;
 export const PILLAR_MIN_M = 1;
 /** A pillar goes this far into the ground and into the deck, metres: no light between them. */
 export const PILLAR_FOOT_M = 0.4, PILLAR_HEAD_M = 0.04;
-/** A pillar this near the middle of a way on the ground stands in the rider's road (a path the map draws along the row itself), metres. */
-export const PILLAR_WAY_M = 0.6;
+/** A way on the ground that comes this near a pillar runs through it (a path the map draws along the row, or through a wall of a pillar), metres. */
+export const PILLAR_WAY_M = 0.7;
 /** Smooth concrete, a shade lighter than the deck's dark underside. */
 export const PILLAR_COLOUR: [number, number, number] = [0.60, 0.58, 0.54];
 
@@ -44,12 +44,23 @@ export function placePillars(g: readonly (readonly number[])[], project: (p: Vec
   return out;
 }
 
-/** Whether a point lies within PILLAR_WAY_M of one of the lines. */
-export function onLine(lines: readonly (readonly Vec2[])[], x: number, y: number): boolean {
+const toSegment = (p: Vec2, a: Vec2, b: Vec2): number => {
+  const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1]);
+};
+const turn = (a: Vec2, b: Vec2, c: Vec2): number => (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+
+/** Whether one of the lines runs through a pillar, or within PILLAR_WAY_M of it: its whole outline, for a pillar can be a wall of 6 m. */
+export function inWay(lines: readonly (readonly Vec2[])[], pillar: PlacedPillar): boolean {
+  const { ring, bbox: [x0, y0, x1, y1] } = pillar, m = PILLAR_WAY_M;
   return lines.some(l => l.some((b, i) => {
     if (!i) return false;
-    const a = l[i - 1], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
-    return Math.hypot(a[0] + t * dx - x, a[1] + t * dy - y) < PILLAR_WAY_M;
+    const a = l[i - 1];
+    if (Math.max(a[0], b[0]) < x0 - m || Math.min(a[0], b[0]) > x1 + m || Math.max(a[1], b[1]) < y0 - m || Math.min(a[1], b[1]) > y1 + m) return false;
+    return ring.some((q, k) => {
+      const r = ring[(k + 1) % ring.length];
+      return (turn(a, b, q) * turn(a, b, r) < 0 && turn(q, r, a) * turn(q, r, b) < 0) || toSegment(q, a, b) < m || toSegment(a, q, r) < m || toSegment(b, q, r) < m;
+    }) || ring.every((q, k) => turn(q, ring[(k + 1) % ring.length], a) > 0);
   }));
 }
 

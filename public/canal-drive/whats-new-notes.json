@@ -5,7 +5,7 @@
     {
       "date": "2026-12-26",
       "title": "Viaducts stand on pillars",
-      "text": "Motorways and roads that cross over your street used to hang in the air. They now stand on their pillars, 897 across the city, each one where the city's own survey has it and as thick as it really is.",
+      "text": "Motorways and roads that cross over your street used to hang in the air. They now stand on their pillars, 871 across the city, each one where the city's own survey has it and as thick as it really is.",
       "where": [
         4.8184,
         52.3915
@@ -1030,6 +1030,35 @@
           "src": "whats-new/2026-12-25-building-count-after.jpg",
           "alt": "The new boxes: 20,629 real buildings, 15.4 % of the city, then landmarks, other buildings, rows and repeated designs",
           "caption": "The numbers on this page — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The ground is there before you are",
+      "text": "Streets, paving and grass now arrive ready made instead of being worked out while you ride. In a fast ride on a Mac, about a fifth of the nearby ground used to be missing on the way; now none was, and the ride could start 3 seconds sooner. A 50-second ride downloads about 34 MB more. Phones get it too, which also saves them memory. Where the browser reports a slow connection, the ground is built as before.",
+      "where": [
+        4.8775,
+        52.3465
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-ready-made-ground-before.jpg",
+          "alt": "The Apollobuurt on arriving: behind the first blocks only bare grey ground with thin road lines",
+          "caption": "First picture on arriving in the Apollobuurt — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.63,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-ready-made-ground-after.jpg",
+          "alt": "The same view with paving, grass and streets all the way back",
+          "caption": "First picture on arriving in the Apollobuurt — After"
         }
       ]
     },

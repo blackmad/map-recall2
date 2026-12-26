@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyMesh, vertex, type MeshArrays } from './drape.js';
-import { onLine, pillarMesh, packOutline, placePillars, undersides, unpackOutline, PILLAR_FOOT_M, PILLAR_HEAD_M } from './viaductPillars.js';
+import { inWay, pillarMesh, packOutline, placePillars, undersides, unpackOutline, PILLAR_FOOT_M, PILLAR_HEAD_M } from './viaductPillars.js';
 import type { Vec2 } from './surface.js';
 
 /** A slab over 20 by 10 m, `under` its underside, rising `rise` over its length; the top face looks up. */
@@ -61,8 +61,11 @@ test('an outline comes back from the extract as it went in', () => {
   assert.deepEqual(unpackOutline(packOutline(flat)), flat);
 });
 
-test('a pillar on the middle of a path is told from one beside it', () => {
-  const path: Vec2[][] = [[[0, 0], [10, 0], [10, 10]]];
-  assert.ok(onLine(path, 5, 0.5)); assert.ok(onLine(path, 10.3, 9));
-  assert.ok(!onLine(path, 5, 0.7)); assert.ok(!onLine(path, 11, 5));
+test('a pillar in a path is told from one beside it, by its whole outline', () => {
+  const path: Vec2[][] = [[[0, 0], [10, 0], [10, 10]]], at = (g: number[]) => inWay(path, placePillars([g], same)[0]);
+  assert.ok(at(square(5, 1.1))); assert.ok(at(square(10.3, 9)));
+  assert.ok(!at(square(5, 1.3))); assert.ok(!at(square(11.3, 5)));
+  // A wall of 6 m that the path runs through, 2 m from its middle; and a path that lies wholly inside a pillar.
+  assert.ok(at([4.8, -1, 4.8, 5, 5.2, 5, 5.2, -1]));
+  assert.ok(inWay([[[4.9, 5], [5.1, 5]]], placePillars([square(5, 5, 2)], same)[0]));
 });
