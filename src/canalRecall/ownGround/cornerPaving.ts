@@ -20,6 +20,9 @@ const OFF_LINE_M = 0.04, FEET_MIN_M = 0.05;
 /** It goes in under the stone and over the pavement's edge by this much, m, and lies this much over the land. */
 const LAP_M = 0.06, OVER_M = 0.015;
 
+/** Where the pavement stands more than this over the stone, m, a bank lies between them and not a gap in the paving (52.33466, 4.93633, a road bridge over a ditch). */
+const BANK_M = 0.7;
+
 type Foot = { at: Vec2; z: number; in: Vec2 };
 
 /**
@@ -51,6 +54,9 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
     const ux = c.b[0] - c.a[0], uy = c.b[1] - c.a[1], t = dx * ux + dy * uy;
     return t >= 0 && t <= ux * ux + uy * uy;
   });
+  type Hit = NonNullable<ReturnType<typeof hit>>;
+  /** Stretches of strip without a break in them: a stretch that is a bank anywhere is one all along. */
+  const stretches: { bank: boolean; end: string; parts: [Foot, Hit, Foot, Hit][] }[] = [];
   for (const c of near) {
     const l = Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]), n = Math.max(1, Math.ceil(l / ALONG_M)), ia = inland(c.a, c.in), ib = inland(c.b, c.in);
     const foot = (t: number): Foot => {
@@ -76,15 +82,19 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
       if (!p || !q || p.of === 'grass' || Math.max(p.d, q.d) < capM + 0.02) continue;
       const g = feet[k], h = feet[k + 1], d = (p.d + q.d) / 2;
       if ([0.25, 0.5, 0.75, 1].some(t => [g, h, null].some(f => { const at = f ?? { at: mid(g.at, h.at), in: mid(g.in, h.in) }, s = capM + (d - capM) * t; return onStone(at.at[0] + at.in[0] * s, at.at[1] + at.in[1] * s); }))) continue;
-      const m = (out[p.of] ??= emptyMesh()), rows = [[feet[k], p], [feet[k + 1], q]].map(([f, h]) => {
-        const foot = f as Foot, to = h as NonNullable<ReturnType<typeof hit>>, from: Vec2 = [foot.at[0] + foot.in[0] * (capM - LAP_M), foot.at[1] + foot.in[1] * (capM - LAP_M)];
-        // Two triangles, each with a corner on the pavement: from there they take its colour and bond (paving/applyLooks.ts).
-        return [vertex(m, from[0], from[1], foot.z - OVER_M), vertex(m, to.at[0], to.at[1], height(to.at[0], to.at[1]) + OVER_M)];
-      });
-      const [a, b] = rows;
-      tri(m, a[0], b[0], b[1]);
-      tri(m, a[0], b[1], a[1]);
+      const bank = [[g, p], [h, q]].some(([f, to]) => Math.abs((f as Foot).z - height((to as Hit).at[0], (to as Hit).at[1])) > BANK_M), open = stretches[stretches.length - 1];
+      if (open?.end === key(g.at)) { open.parts.push([g, p, h, q]); open.end = key(h.at); open.bank ||= bank; } else stretches.push({ bank, end: key(h.at), parts: [[g, p, h, q]] });
     }
+  }
+  for (const { bank, parts } of stretches) if (!bank) for (const [g, p, h, q] of parts) {
+    // Beside a cycle path it is pavement: the red stops at the path's own edge.
+    const m = (out[p.of === 'cycle' ? 'paving' : p.of] ??= emptyMesh()), row = (f: Foot, to: Hit) => {
+      // Two triangles, each with a corner on the pavement: from there they take its colour and bond (paving/applyLooks.ts).
+      return [vertex(m, f.at[0] + f.in[0] * (capM - LAP_M), f.at[1] + f.in[1] * (capM - LAP_M), f.z - OVER_M), vertex(m, to.at[0], to.at[1], height(to.at[0], to.at[1]) + OVER_M)];
+    };
+    const a = row(g, p), b = row(h, q);
+    tri(m, a[0], b[0], b[1]);
+    tri(m, a[0], b[1], a[1]);
   }
   return out;
 }

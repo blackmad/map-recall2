@@ -34,3 +34,10 @@ test('a corner of the pavement between two feet leaves no tear: the strip follow
   for (const x of [2.3, 2.9, 3.6, 4.2]) assert.ok(deepest(x) >= 1.7, `bare land at x ${x}: paved to ${deepest(x).toFixed(2)} m`);
   assert.ok(deepest(3.25) < 0.9, 'over the tooth it stops at the tooth');
 });
+
+test('a bank is not paved, also where its foot runs out; beside a cycle path the strip is pavement', () => {
+  const at = (h: (x: number) => number, of: 'paving' | 'cycle' = 'paving') => cornerPaving(quay, [[0, 0]], CAP, (_x, y) => (y <= -1.5 ? of : null), x => h(x));
+  assert.deepEqual(at(x => 1.2 + 0.05 * x), {});
+  assert.ok(at(() => 1.6).paving, 'a wedge of 0.6 m is');
+  assert.deepEqual(Object.keys(at(() => 1, 'cycle')), ['paving']);
+});
