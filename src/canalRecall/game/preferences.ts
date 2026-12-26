@@ -266,12 +266,11 @@ export function defaultPreferences(zoom: ZoomClamp): CanalPreferences {
     cityId: DEFAULT_CITY_ID,
     difficulty: 'medium',
     ...DIFFICULTY_PRESETS.medium,
-    // Boat and Chase are the product start (2026-10-22, user's call; cockpit
-    // is retired and the setup View row offers the 2D and 3D views). Ride
-    // review R2-9 (#302) argued for a bike start; the user decided on
-    // 2026-11-09 (#306): "boat is more fun somehow". The boat stays the
-    // first ride; R2-9 is dropped for good.
-    travelMode: 'boat',
+    // Chase is the product start (2026-10-22; cockpit is retired and the
+    // setup View row offers the 2D and 3D views). A new rider starts on the
+    // bike: David's choice of 2026-12-22 for the teach-first rides, in place
+    // of the boat he chose on 2026-11-09 (#306).
+    travelMode: 'car',
     controlMode: defaultControlMode(),
     viewMode: 'chase',
     themeMode: 'clean',

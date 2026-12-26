@@ -20,6 +20,8 @@ export async function setHiddenSelect(page: Page, id: string, value: string): Pr
 export type OpenRouteOptions = {
   /** The page refuses WebGL on purpose: the ride runs on nullWorldView, so skip the own-engine check. */
   nullWorld?: boolean;
+  /** For specs about the question cards: a rider who has met every name before (metBefore). */
+  metBefore?: boolean;
   travelMode?: 'boat' | 'car' | 'transit';
   viewMode?: 'north' | 'heading' | 'chase';
   seedRandom?: boolean;
@@ -91,6 +93,7 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
     query = '',
     controlMode,
     nullWorld = false,
+    metBefore: met = false,
   } = options;
 
   if (seedRandom) {
@@ -126,9 +129,31 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
     () => page.evaluate(() => Boolean(window.canalRecallGame?.player?.x)),
     { timeout: playerTimeoutMs },
   ).toBe(true);
+  if (met) await metBefore(page);
   if (enterRacing) {
     await page.evaluate(() => { window.canalRecallGame.state = 4; });
   }
+}
+
+/**
+ * A rider who has met every street, bridge, water and landmark on earlier rides, and is asked streets on the card.
+ * Teach first (game/teachFirst.ts) asks nothing on a first ride and never asks a name it has not shown, and at Medium
+ * a met street is asked by steering (game/junctionCall.ts), so a new profile never sees the cards. This ride keeps
+ * its own ask budget too, not the one card a minute.
+ */
+export async function metBefore(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const g = window.canalRecallGame as any;
+    g.recall.hasMet = () => true;
+    g.recall.hasMetAny = () => true;
+    g._landmarkNamesSeenBefore = () => g.landmarks.map((landmark: { name: string }) => landmark.name);
+    g._junctionCallsOn = () => false;
+    g.maxAsksPerMinute ??= g._prefs().maxAsksPerMinute;
+    g._junctionCall = null;
+    g._metMemo = null;
+    if (g._teachRide) g._teachRide = { firstRide: false, metNames: [] };
+    g.revealedNames.clear();
+  });
 }
 
 /**

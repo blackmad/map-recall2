@@ -3,11 +3,12 @@
 // stand on the arms of the junction, and the rider answers by riding into one. A wrong turn costs nothing: the
 // right sign lights up and the route bends back. The bike never stops.
 //
-// The rules, without a DOM or a map; junctionCallRuntime.ts feeds them. Behind `?calls=1`, Medium only.
+// The rules, without a DOM or a map; junctionCallRuntime.ts feeds them. Medium only;
+// on since 2026-12-26 with teach first, and `?calls=0` turns it off.
 
 import { queryFlag } from '../featureFlags.ts';
 
-export const JUNCTION_CALLS_DEFAULT = false;
+export const JUNCTION_CALLS_DEFAULT = true;
 export function junctionCallsEnabled(search: string): boolean {
   return queryFlag(search, 'calls', JUNCTION_CALLS_DEFAULT);
 }
