@@ -78,3 +78,14 @@ test('a species has its own leaf, or the nearest; it travels with the instance c
   assert.equal(withLeaf(0.3, ''), 0.3);
   for (const species of ['fraxinus excelsior', 'tilia cordata']) { const r = Math.fround(withLeaf(0.3, species)); assert.equal(Math.floor(r / 2) - 1, LEAF_CELL[leafOf(species)!]); assert.ok(Math.abs(r % 2 - 0.3) < 1e-5); }
 });
+test('the extract: the leaves of ground cover stand up at its real height, a third to half its width, instead of lying like a rug', () => {
+  const pack = decodePack(new Uint8Array(fs.readFileSync(new URL(`../../../public/data/extracts/amsterdam/${FREE_PLANTS_EXTRACT}/fronts.bin`, import.meta.url))));
+  for (const [id, flat] of [['leafy', 0.33], ['bloom', 0.45]] as const) {
+    const m = pack.get(`plant-${id}/near`)!; let up = 0;
+    for (let t = 0; t < m.triangles; t++) {
+      const p = (k: number) => [m.positions[9 * t + 3 * k], m.positions[9 * t + 3 * k + 1], m.positions[9 * t + 3 * k + 2] * flat], [a, b, c] = [p(0), p(1), p(2)], e = b.map((v, q) => v - a[q]), f = c.map((v, q) => v - a[q]);
+      const n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; if (Math.abs(n[2]) < 0.82 * Math.hypot(...n)) up++;
+    }
+    assert.ok(up > 0.5 * m.triangles, `${id}: ${up} of ${m.triangles} steeper than 35 degrees`);
+  }
+});

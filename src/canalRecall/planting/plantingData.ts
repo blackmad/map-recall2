@@ -115,6 +115,8 @@ function driftAt(x: number, y: number, size: number): number {
   return id;
 }
 
+/** Shapes that grow into their neighbours until hardly any earth shows, and how much wider than their kind's spacing asks. */
+const CLOSING: Partial<Record<string, number>> = { leafy: 1.4, bloom: 1.4, tussock: 1.25 };
 /** Plants worked out between two yields. */
 const STEP = 48;
 /**
@@ -133,10 +135,11 @@ export function* plantArea(a: PlantArea): Generator<void, Plant[]> {
   const add = (x: number, y: number, room: number, yaw: number | null, earth?: Soil) => {
     if (!free(x, y)) return;
     const h = hash(Math.round(x * 100), Math.round(y * 100)), u = (h & 1023) / 1023, v = ((h >>> 10) & 1023) / 1023, w = ((h >>> 20) & 1023) / 1023;
-    let wide = hedge ? Math.min(1.3, 2 * room + 0.12) : Math.min(spec.wide * (0.85 + 0.3 * v), 2 * (room + SPILL_M));
+    const drift = DRIFT_M[a.kind], species = speciesOf(a.kind, a.seed, drift ? driftAt(x, y, drift) : a.kind === 'wood' ? h >>> 5 : 0);
+    let wide = hedge ? Math.min(1.3, 2 * room + 0.12) : Math.min(spec.wide * (0.85 + 0.3 * v) * (CLOSING[species.model] ?? 1), 2 * (room + SPILL_M));
     if (wide < (hedge ? 0.2 : 0.35)) return;
     if (hedge) wide = Math.max(0.35, wide);
-    const known = a.height > 0.2, drift = DRIFT_M[a.kind], species = speciesOf(a.kind, a.seed, drift ? driftAt(x, y, drift) : a.kind === 'wood' ? h >>> 5 : 0), [low, tall] = hedge ? spec.h : species.h;
+    const known = a.height > 0.2, [low, tall] = hedge ? spec.h : species.h;
     // A plant squeezed by its bed is lower too; a hedge is clipped level along its whole length.
     const high = hedge ? (known ? Math.min(2.6, a.height) : (low + tall) / 2) : known && a.height < 4 ? a.height * (0.85 + 0.3 * u) : (low + (tall - low) * u) * Math.min(1, 0.45 + (0.6 * wide) / spec.wide);
     const cell = at(x, y), list = grid.get(cell);

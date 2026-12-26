@@ -41,16 +41,17 @@ const WIDE_KEEP = 0.36;
 /** A rider in a bed is under some plant's leaves. The plants round them take this many seconds to lie down or stand up. */
 const PART_S = 0.35;
 /**
- * `uRider`: the rider in the layer's metres, z 0..1 how much they are in a bed. A plant touching the rider lies flat. In a
+ * `uRider`: the rider in the layer's metres, z 0..1 how much they are in a bed. A plant touching the rider bends to a
+ * seventh, but not below FLAT_M: ground cover gives way under a wheel and stays a plant. In a
  * bed nothing within 7 m stands higher than LOW_M, rising to full height at 13: flowers and ground cover are lower than
  * that and keep their shape. Measured at each corner of a leaf, not at each plant, so a hedge's top stays one line.
  * From a path beside the bed nothing changes.
  */
-const LOW_M = 0.5;
+const LOW_M = 0.5, FLAT_M = 0.24;
 const PART_GLSL = `
 #ifdef USE_INSTANCING
  float partW = 0.5 * length(instanceMatrix[1].xyz);
- transformed.z *= min(mix(0.14, 1.0, smoothstep(partW, partW + 0.6, distance(instanceMatrix[3].xy, uRider.xy))),
+ transformed.z *= min(mix(clamp(${FLAT_M.toFixed(2)} / max(instanceMatrix[2].z, 0.01), 0.14, 1.0), 1.0, smoothstep(partW, partW + 0.6, distance(instanceMatrix[3].xy, uRider.xy))),
   mix(min(1.0, ${LOW_M.toFixed(2)} / max(instanceMatrix[2].z, 0.01)), 1.0, smoothstep(7.0, 13.0, distance((instanceMatrix * vec4(position, 1.0)).xy, uRider.xy) + 13.0 * (1.0 - uRider.z))));
 #endif`;
 /** The most a hedge piece or a patch of earth leans, metres per metre: more is a wall or a ditch beside it, not a slope. */

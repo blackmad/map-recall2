@@ -174,6 +174,28 @@ class Bed {
     }
     return this;
   }
+  /**
+   * Ground cover, 1 wide and `flat` high: leaves on stems that stand up and lean every way, the rim lowest and ragged, the top
+   * uneven. Cards are laid out in the plant's real proportions and only then stretched to 1 high, so an instance puts them
+   * back as they were; a dome would be pressed into a rug. `size`: half a sprig's width; `fans`: tufts seen from the side that stand out of the top.
+   */
+  cover(kinds: readonly Sprig[], count: number, size: number, flat: number, fans: number, own = 0, tint: V3 = [1, 1, 1]): this {
+    let seed = 83; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    const edge = (a: number) => 0.86 + 0.1 * Math.sin(3 * a + 1) + 0.08 * Math.sin(5 * a), top = (q: number) => flat * (1 - 0.5 * q ** 3), lay = (p: V3[], n: V3, c: V3, uv: [number, number][]) => this.card(p.map(([x, y, z]): V3 => [x, y, Math.max(0.02, z / flat)]), n, c, uv, own);
+    for (let i = 0; i < count; i++) {
+      const q = Math.sqrt((i + 0.5) / count), a = i * 2.39996 + rnd() * 0.5, r = 0.5 * q * edge(a), lift = 0.4 + 0.6 * rnd(), z = top(q) * lift, turn = a + (rnd() - 0.5) * (3.6 - 2.4 * q), tip = 0.3 + 0.55 * rnd() + 0.45 * q ** 2;
+      const out: V3 = unit([Math.cos(turn) * tip, Math.sin(turn) * tip, 0.8]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], s = size * (0.7 + 0.6 * rnd()), spin = rnd() * 6.28, tone = (0.05 + 1.25 * lift) * (0.8 + 0.4 * rnd()), warm = 0.94 + 0.12 * rnd();
+      const corner = (p: number, w: number): V3 => { const c = p * Math.cos(spin) - w * Math.sin(spin), d = p * Math.sin(spin) + w * Math.cos(spin); return [Math.cos(a) * r + s * (u[0] * c + v[0] * d), Math.sin(a) * r + s * (u[1] * c + v[1] * d), z + s * (u[2] * c + v[2] * d)]; };
+      lay([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], unit([out[0] * 0.8, out[1] * 0.8, out[2] + 0.2]), [tint[0] * tone * warm, tint[1] * tone, tint[2] * tone * (2 - warm)], sprigUv(kinds[i % kinds.length]));
+    }
+    for (let i = 0; i < fans; i++) {
+      const q = Math.sqrt((i + 0.5) / fans), a = i * 2.39996 + 1, r = 0.46 * q * edge(a), turn = a + (rnd() - 0.5) * 1.8, back = 0.3 + 0.35 * rnd(), high = flat * (0.48 + 0.34 * rnd()), s = high * 0.95, z = top(q) * (0.85 + 0.6 * rnd()) - high * 0.6, side: V3 = [-Math.sin(turn), Math.cos(turn), 0], tone = 0.95 + 0.35 * rnd();
+      const at = (k: number, h: number): V3 => [Math.cos(a) * r + side[0] * k * s - Math.cos(turn) * h * back * high, Math.sin(a) * r + side[1] * k * s - Math.sin(turn) * h * back * high, z + h * high];
+      const n = unit([Math.cos(turn), Math.sin(turn), 0.55]), lit = (k: number): V3 => [tint[0] * k, tint[1] * k, tint[2] * k];
+      const first = this.m.bark.length; this.put([at(-1, 0), at(1, 0), at(1, 1), at(-1, 1)].map(([x, y, w]): V3 => [x, y, Math.max(0.02, w / flat)]), Array(4).fill(n), [lit(tone * 0.6), lit(tone * 0.6), lit(tone * 1.1), lit(tone * 1.1)], sprigUv('fan'), [0, 1, 2, 0, 2, 3]); this.m.bark.fill(own, first);
+    }
+    return this;
+  }
   /** Flower spikes standing out of the leaves, each a card seen from both sides. */
   spikes(count: number, half: number): this {
     let seed = 19; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
@@ -303,8 +325,11 @@ for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
   if (id === 'hedge') b.box(0.49, 0.46, 0.95, HEDGE, 0.34).clipped(0.5, 0.5, 0.97, far ? 34 : 240, far ? 0.24 : 0.12, HEDGE);
   else if (id === 'tussock') b.tussock(far ? 40 : 88, far ? 0.034 : 0.019, far ? 2 : 3);
   else {
-    const top = id === 'spike' ? 0.66 : id === 'bloom' ? 0.94 : 1, big = id === 'bush0' || id === 'bush1', kinds: Sprig[] = id === 'bush1' ? ['broad'] : id === 'bush0' ? ['small'] : id === 'leafy' ? ['lobed', 'small'] : id === 'bloom' ? ['lobed'] : ['narrow'];
-    b.core([0, 0, top * 0.42], [0.43, 0.43, top * (far ? 0.54 : 0.5)], id === 'spike' ? '#8ea67c' : '#86a95a', 0.52, sides, kinds[0]).sprigs(kinds, far ? (big ? 22 : 13) : big ? 96 : 60, far ? (big ? 0.24 : 0.3) : big ? 0.13 : 0.16, top, 0.48, flowers ? 1 : 0, flowers ? leaf : [1.04, 1.04, 1.04]);
+    const top = id === 'spike' ? 0.66 : id === 'bloom' ? 0.94 : 1, big = id === 'bush0' || id === 'bush1', kinds: Sprig[] = id === 'bush1' ? ['broad'] : id === 'bush0' ? ['small'] : id === 'leafy' || id === 'bloom' ? ['lobed'] : ['narrow'];
+// Low plants lie wide and flat: species.ts has them a third (leaves) or half (flowers) as high as wide.
+    const flat = id === 'leafy' ? 0.33 : id === 'bloom' ? 0.45 : 0;
+    if (flat) b.core([0, 0, 0.2], [0.36, 0.36, 0.4], '#86a95a', 0.3, sides, kinds[0]).cover(kinds, far ? 18 : 78, far ? 0.2 : 0.095, flat, far ? 8 : 28, flowers ? 1 : 0, flowers ? leaf : [1.04, 1.04, 1.04]);
+    else b.core([0, 0, top * 0.42], [0.43, 0.43, top * (far ? 0.54 : 0.5)], id === 'spike' ? '#8ea67c' : '#86a95a', 0.52, sides, kinds[0]).sprigs(kinds, far ? (big ? 22 : 13) : big ? 96 : 60, far ? (big ? 0.24 : 0.3) : big ? 0.13 : 0.16, top, 0.48, flowers ? 1 : 0, flowers ? leaf : [1.04, 1.04, 1.04]);
     if (id === 'spike') b.spikes(far ? 10 : 22, far ? 0.05 : 0.03);
     if (id === 'bloom') b.heads(far ? 6 : 16, far ? 0.055 : 0.034, top);
   }

@@ -115,3 +115,10 @@ test('a hedge is as high as its clipped top in the survey, whatever hangs over i
   assert.equal(hedgeDecimetres(null, 8), 8, 'a reading of the register stays');
   assert.equal(hedgeDecimetres(null, 10), 0, 'its default does not');
 });
+test('ground cover closes over its bed: hardly any earth shows between the plants', () => {
+  for (const seed of [1, 2, 3, 4]) {
+    const ring: [number, number][] = [[0, 0], [9, 0], [9, 7], [0, 7]], g = plantArea({ kind: 'cover', height: 0, rings: [ring], box: [0, 0, 9, 7], seed }); let r = g.next(); while (!r.done) r = g.next();
+    let open = 0, all = 0; for (let x = 0.5; x < 8.6; x += 0.1) for (let y = 0.5; y < 6.6; y += 0.1) { all++; if (!r.value.some(p => Math.hypot(p.x - x, p.y - y) < 0.43 * p.wide)) open++; }
+    assert.ok(open / all < 0.06, `seed ${seed}: ${(100 * open / all).toFixed(1)} % bare`);
+  }
+});

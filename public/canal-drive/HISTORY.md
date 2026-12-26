@@ -14,6 +14,9 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
   shrubs of about 0.7 m, little laurel, lavender in 1 perennial bed in 20. Photos and answers: `/mnt/project-files/plant-beds`.
 - **Bushes on a point**: the leaf cards of the bed models began a third of the way up and the dark body under them tapered, so tall shrubs (Sarphatipark, 52.35437,4.8990 heading 270)
   showed a smooth dark belly. Both reach the ground now, with as many triangles as before.
+- **Ground cover like rugs** (David: "these flat plants still look bad?"): the low plants were a dome 1 high pressed to a third, so every leaf lay flat, and a plant within a metre of the rider was
+  pressed to a seventh again. `cover()` in `build-fronts.ts` lays the leaves out in the plant's real proportions, leaning every way, with tufts seen from the side standing out of an uneven top; plants
+  are 1.4 times as wide, so they grow into each other; and none bends below 0.24 m. Tests hold both: more than half of the leaves steeper than 35 degrees, at most 6 % bare earth. Phones keep the old shape.
 - **Speed**, David's Mac, 26 Dec, 9e3a1c71e against 8ea2e33fb: +0.44 ms a frame in a flower bed at the Archimedesplantsoen, -0.15 ms at the Sarphatipark. Phones not measured.
 - **Soil as separate plates, or none** (33,886 beds): the earth was a disc per plant, and the free models had lost it, so grass or paving showed between the plants. `planting/soil.ts`:
   a patch per plant, as wide as the bed allows, whose crumbs and edge depend on the place in the city, so patches run together. One draw, two triangles a plant, out to 70 m.

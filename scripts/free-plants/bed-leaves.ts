@@ -8,7 +8,7 @@ import sharp from 'sharp';
 /** x, y, width, height in the cell, 0..1. */
 export const SPRIGS = {
   small: [0, 0, 0.4, 0.4], broad: [0.4, 0, 0.4, 0.4], lobed: [0, 0.4, 0.4, 0.4], narrow: [0.4, 0.4, 0.4, 0.4],
-  spike: [0.82, 0, 0.16, 0.8], blossom: [0, 0.8, 0.2, 0.2], single: [0.2, 0.8, 0.2, 0.2],
+  fan: [0.4, 0.8, 0.4, 0.2], spike: [0.82, 0, 0.16, 0.8], blossom: [0, 0.8, 0.2, 0.2], single: [0.2, 0.8, 0.2, 0.2],
 } as const;
 export type Sprig = keyof typeof SPRIGS;
 
@@ -23,24 +23,33 @@ const lobed: Leaf = t => {
   return `<path d="${d}L0 -.3Z" fill="${grey(t)}"/><path d="${ribs}" stroke="${grey(t * 0.8)}" stroke-width=".035" fill="none"/>`;
 };
 /** `twigs`: how many the leaves sit on, two by two; none: they lie in a round. */
-const LEAVES: Partial<Record<Sprig, { leaf: Leaf; n: number; size: number; reach: number; twigs?: number }>> = {
+const LEAVES: Partial<Record<Sprig, { leaf: Leaf; n: number; size: number; reach: number; twigs?: number; /** How far the leaves differ in light. */ spread?: number }>> = {
   small: { leaf: oval(0.6, 0.45), n: 110, size: 0.17, reach: 0.42, twigs: 11 }, broad: { leaf: oval(0.42, 0.5), n: 34, size: 0.34, reach: 0.31 },
-  lobed: { leaf: lobed, n: 52, size: 0.2, reach: 0.43 }, narrow: { leaf: oval(0.26, 0.45), n: 100, size: 0.23, reach: 0.37, twigs: 9 },
+  lobed: { leaf: lobed, n: 26, size: 0.25, reach: 0.4, spread: 0.7 }, narrow: { leaf: oval(0.26, 0.45), n: 100, size: 0.23, reach: 0.37, twigs: 9 },
 };
 const S = 512;
 
 export async function bedLeaves(side: number): Promise<Buffer> {
   let seed = 3; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
   const parts: string[] = [];
-  for (const [id, { leaf, n, size, reach, twigs }] of Object.entries(LEAVES)) {
+  for (const [id, { leaf, n, size, reach, twigs, spread = 0.34 }] of Object.entries(LEAVES)) {
     const [x, y, w] = SPRIGS[id as Sprig].map(v => v * S), mid = w / 2, L = size * w; let out = '';
     // The outermost first, so the middle lies on top; the lower ones are darker.
     for (let k = 0; k < n; k++) {
-      const t = 1 - (k + 0.5) / n, twig = twigs ? k % twigs : 0, r = w * reach * (twigs ? t * (0.72 + 0.4 * ((twig * 0.618) % 1)) : Math.sqrt(t) * (0.8 + 0.25 * rnd())), a = twigs ? (twig * 6.283) / twigs + 0.55 * t : k * 2.39996, cx = mid + Math.cos(a) * r, cy = mid + Math.sin(a) * r, turn = (a * 180) / Math.PI + 90 + (twigs ? (Math.floor(k / twigs) % 2 ? 48 : -48) + (rnd() - 0.5) * 40 : (rnd() - 0.5) * 110), tone = (138 + 80 * (k + 1) / n) * (0.82 + 0.34 * rnd());
+      const t = 1 - (k + 0.5) / n, twig = twigs ? k % twigs : 0, r = w * reach * (twigs ? t * (0.72 + 0.4 * ((twig * 0.618) % 1)) : Math.sqrt(t) * (0.8 + 0.25 * rnd())), a = twigs ? (twig * 6.283) / twigs + 0.55 * t : k * 2.39996, cx = mid + Math.cos(a) * r, cy = mid + Math.sin(a) * r, turn = (a * 180) / Math.PI + 90 + (twigs ? (Math.floor(k / twigs) % 2 ? 48 : -48) + (rnd() - 0.5) * 40 : (rnd() - 0.5) * 110), tone = (138 + 80 * (k + 1) / n) * (1 - 0.53 * spread + spread * rnd());
       const c = Math.cos(((turn - 90) * Math.PI) / 180), q = Math.sin(((turn - 90) * Math.PI) / 180), far = Math.hypot(cx + c * L * 0.5 - mid, cy + q * L * 0.5 - mid) + L * 0.5, k1 = Math.min(1, (w * 0.49) / far);
       out += `<g transform="translate(${(mid + (cx - mid) * k1 - c * L * 0.5).toFixed(1)} ${(mid + (cy - mid) * k1 - q * L * 0.5).toFixed(1)}) rotate(${turn.toFixed(0)}) scale(${(L * (0.8 + 0.35 * rnd())).toFixed(1)})">${leaf(tone)}</g>`;
     }
     parts.push(`<svg x="${x}" y="${y}" width="${w}" height="${w}">${out}</svg>`);
+  }
+  {
+    // A tuft from the side: leaves on stalks that spread from one foot, the outer ones lower.
+    const [x, y, w, h] = SPRIGS.fan.map(v => v * S); let out = '';
+    for (let k = 0; k < 17; k++) {
+      const a = (((k * 0.618) % 1) - 0.5) * 2.3, far = h * (0.42 + 0.36 * rnd()) * (1 - 0.12 * Math.abs(a)), px = w / 2 + Math.sin(a) * far * 1.25, py = h - Math.cos(a) * far, L = h * (0.3 + 0.12 * rnd()), tone = 120 + 110 * rnd();
+      out += `<path d="M${w / 2 + a * 6} ${h}Q${(w / 2 + (px - w / 2) * 0.4).toFixed(1)} ${(h - (h - py) * 0.7).toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}" stroke="${grey(tone * 0.6)}" stroke-width="3" fill="none"/><g transform="translate(${px.toFixed(1)} ${(py + L * 0.3).toFixed(1)}) rotate(${(a * 50 + (rnd() - 0.5) * 50).toFixed(0)}) scale(${L.toFixed(1)})">${(k % 3 ? oval(0.62, 0.45) : lobed)(tone)}</g>`;
+    }
+    parts.push(`<svg x="${x}" y="${y}" width="${w}" height="${h}">${out}</svg>`);
   }
   {
     // Whorls of small flowers up a stem, the lowest the fullest.
