@@ -389,6 +389,7 @@ let modeNow: RegisterGableMode = registerGableMode(G.location?.search ?? null, G
 export function setRegisterGableMode(mode: RegisterGableMode): void { modeNow = mode; }
 export const currentRegisterGableMode = (): RegisterGableMode => modeNow;
 export const PHOTO_GABLE_SOURCES: ReadonlySet<string> = new Set(['vision-judge', 'streetlevel-measured', 'reviewed', 'author']);
+const HAND_GABLE_SOURCES: ReadonlySet<string> = new Set(['reviewed', 'author']);
 /** Lane WG step 2 (routeAFields.ts): a passing crown reading (cornice, step, curved register-then-neck) is the view's
  *  gable for the roof planner, unless `?specFields=0`. Without fields the view is returned as is. */
 function withFieldCrown(view: HouseSpecView | null | undefined): HouseSpecView | null | undefined {
@@ -426,6 +427,12 @@ const plannedKind = (feature: { properties: Props }): string | null => {
  *  then the register gable gate. Same object back when nothing changes. */
 export function withHouseSpecCrown<T extends { properties: Props }>(feature: T, mode: RegisterGableMode = modeNow, planKind: (f: { properties: Props }) => string | null = plannedKind): T {
   const p = feature.properties, view = withFieldCrown(viewOf(p));
+  // A gable looked at on a street photo (houseLine/readFronts.ts `gables`) beats the register, its gate and the planner's
+  // draw; only a hand-made front knows better.
+  if (typeof p.readGable === 'string' && !excluded(p) && !HAND_GABLE_SOURCES.has(view?.src.gable ?? '')) {
+    if (p.monumentGable === p.readGable) return feature;
+    return { ...feature, properties: { ...p, monumentGable: p.readGable, ...(typeof p.monumentGable === 'string' ? { historicGable: p.monumentGable } : {}) } };
+  }
   const photo = !!view?.gable && PHOTO_GABLE_SOURCES.has(view.src.gable ?? '') && !excluded(p);
   // A photo cornice is the front's ledge, not the roof: over a mansard (a stated roof storey, or the planner's own mansard
   // from 3DBAG) it leaves the roof alone (ring tranche round 2: Weteringschans 169476 and 172727 lost their slate mansards).

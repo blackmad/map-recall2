@@ -51,6 +51,148 @@
 - **How:** three designs carry most of the street. `three`, `pairs`, `wide` and `homes` in `java-builder.ts` each take a roof, a balcony side and a shop colour, so a house is one line.
 - **Brick:** the first build used `#805c4e` for the redder houses. The game's light turned that orange beside the brown street, so it is `#7a5f56` now, and the pale brick lost its yellow (not Eltheto's, which is yellow).
 - **Kit traps:** a first-floor window below the ground storey's height (`foot`, 4 m unless set) is hidden behind it; give the row its real `foot`. Two rears that can be seen from the Borneostraat got their windows and the low shops in front of them.
+## Straight roofs, whole fronts, no gable by lot (2026-12-26)
+
+- **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
+  way too flat" (pointed tops where the photos show cornices).
+- **Lopsided roofs:** the saddle lies over the box fitted round the whole plan, and on a wedge or a skewed plot the street wall cuts it beside its ridge. `roofs/frontSaddle.ts` starts the ridge over
+  the middle of the front and fans the slopes out behind it. Inner city (46,500 roofs in 25 tiles): 1,080 lopsided street fronts, 611 after. About half of the rest is built after 1915, most others are corners.
+- **Squashed fronts:** the register counts the steps to the front door as house, so the front bent round a piece of 1.1 by 1.6 m and the windows were squeezed beside a blank strip. `frontSteps.ts` leaves
+  that piece out on houses built before 1870 (251 houses; 13 of 13 looked at are flat on their photo; a piece built against a neighbour stays). Later pieces of this size are often real bays, and stay.
+- **No gable by lot:** 3,413 houses nobody described drew a stepped, neck or bell gable by chance. Of 60 looked at beside their photo about 8 have a gable across the front. They wear a straight cornice now,
+  with a hoist dormer on the 19th-century ones; about 5,000 more showed a bare brick point on the street and have the cornice too. A gable that is really there goes into `scripts/look/gables-seen.json`
+  (`plain` is new: a plain pointed one).
+- **Carving left hanging in the air:** the cut at the walls kept crumbs of the scrolls of a gable standing before its wall. The crown of a saddle seated on its front is outside the cut.
+- A window on a narrow bent piece of wall was dropped when a cornice came down over it; the band is now its own piece of wall.
+- `check:bare-fronts` builds each house with its streets, as the ride does. The new ceilings are not comparable with the old ones; on the same measure nothing went up.
+
+## The gable the photo shows (2026-12-26)
+
+- **Fault:** of 2,745 old canal houses read from street photos, 319 wore another top in the game: 140 real neck and bell gables stood as a plain roof or a cornice, 124 straight cornices wore a
+  drawn gable, 55 were spouts or steps. Where the monuments register says nothing the planner drew lots, and where it does it names the historic gable, which may be gone.
+- **Fix:** `scripts/look/gables-seen.json` (every one of the 480 disagreements looked at beside its photo, 319 kept) goes into read-fronts.json `gables`; `withHouseSpecCrown` puts it over the register,
+  its gate and the draw. Only a hand-made front beats it. The same file adds a crest to 77 gables and a carved attic to 22 cornices.
+- **Houses of 3 to 3.6 m wide had a flat lid whatever their gable** (`NAMED_GABLE_MIN_M` in roofMesh.ts): a described gable now stands from 3 m.
+- **515 described fronts had no crown on the street** (123 gables, 392 cornices): the pieces inscribed in a plan that is no neat rectangle had their only outside end at the back. `onStreetFront`
+  in roofMesh.ts gives them the box round the whole house, cut at the walls. 15 are left (that box covers too little of the house, or sees no street).
+- **Carved attics were drawn only on roofs cut at their walls**, so 14 of the 22 never showed (the cornice branch of `buildRoofTriangles` did not carve). Shells and vases are closed behind.
+- The reading's "scrolls" on 499 houses needed nothing: every neck and bell gable already carries them (gableCarving.ts).
+- The reader is good at tops: with a clear view nearly every neck, bell and step was right. Its errors: a dormer over a cornice called a gable, the neighbour's house, a corner house seen from the side.
+
+## The tool bar on the neighbourhood pages, credits and privacy, and plain words (2026-12-26)
+
+- The 79 neighbourhood pages get the shared bar from their template (`buurtPages/template.ts`) and keep their own headings; credits and privacy get it by hand. Those two no longer go dark with the system,
+  as the rest of the site does not, and they load no web font: no request to Google from the privacy page.
+- The map of what is modelled, Building parts, Building queue and House rows say "building", "outline", "row of houses", "hand-made model", "ready but not in the game yet" instead of pand, footprint, block
+  face, GLB, staged. Left: words that come from the data ("pand", "chunk" in notes, "Chunk in 3D"), which need the data rebuilt.
+- Made with Mistral's command line tool and checked here.
+
+## Goods outside shops stand on the pavement (2026-12-26)
+
+- **"why floating?"** (7246f9af, Oudezijds Voorburgwal 181): a live shop front in a custom model starts where the model's opening starts, and under 0.75 m that is the window's own sill, not a raised floor.
+  Everything of the shop's pavement (pots, racks, crates, boards) stood on that height. A model's floor is also level while its street may climb to a bridge. So `scripts/retail-bays/build.ts` now measures the drawn
+  ground before each bay over its model's floor (`retailBays/pavement.ts`, field `pavedM`; `--pave` measures the published file again after the ground or a model's height changed), and `retailFront.ts` (`paveTop`)
+  stands the goods there. Nothing else of a front moves. Of 2,591 open bays 1,853 have a model on one floor and are measured. Goods stood over 10 cm too high at 1,259 bays (over 30 cm at 428) and over 10 cm too low
+  at 299. The sixteen pavements that builders had read from photos (Waterlooplein, Hugo de Grootplein, Zeeburgerpad) lie 0.03 to 0.4 m from the measured ones, the six at the Waterlooplein within 6 cm. **Needs a world recompile.**
+
+## David's 26 notes on the shop page: rooms by trade, names on hotels, generics sorted (2026-12-26)
+
+- **Why:** David went through `/shopfronts` card by card. Most notes had one of four causes, so each was fixed for every trade: a trade borrowed another trade's room, shelves were too full, printed letters were
+  blurry, or a card held shops of many kinds.
+- **Rooms:** new trades `white`, `lamps`, `rugs`, `pets`, `diy`, `yoga`, `duck`, `burger`, `turkish`, `club` (`roomKit/trades/`), plus men's and women's clothes; chain rooms take the chain's own fascia colour.
+- **Letters:** sans signs come from a second, sharper page of the letter atlas (`SANS_PAGE` in `retailLogos.ts`, `add-sans-letters.ts`), so a sans letter's layer is the word's layer plus `SANS_PAGE`.
+- **Sorting:** `listedRooms.ts` reads the Foursquare category, the OSM tags and the name. Of 1,940 named eateries 1,390 get a kind; of the other 550, 261 have no category anywhere and the rest only say "Restaurant".
+  251 of 326 takeaways and 163 of 624 boutiques are sorted; the other boutiques are mixed clothing. The page has a card for each kind with five shops or more (`ROOM_CARD_MIN`).
+- **Hotels:** 24 random street photos of the 263: nearly all keep house windows and doors and only carry a name. So no shopfront was made up; a `NAME_PLATE` hangs under the string course (`hotelName`, `namePlate()`).
+- **Judged:** a reviewer without context named 15 of 16 shops. `perf:quick` is within limits; one run in two of `desktop belt-36s` caught an extra far block loading (+5.8 % triangles), the repeat gave +0.4 %.
+
+## Shops sell what they sell: synths, daycares, 49 wrong trades (2026-12-26)
+
+- **Why:** David on Overtoom 431 ("it's not a guitar shop it's a synth store") and 215 ("I think it might be a daycarE?"). Every instrument shop took the guitar room unless its name said otherwise; the
+  daycare room was a copy of the toy shop; and many trades had been guessed from a word in the name.
+- **Rooms:** new kinds `synths`, `drums`, `violins`, `brass` and a real `daycare` (`roomKit/trades/synth.ts`, `play.ts`, two modules in `sound.ts`). No maker's name or panel is copied.
+- **Trades:** `listedRooms.ts` moves a childcare listing from a general front to `daycare` (26; a speech therapist filed as childcare stays) and sorts instruments by name. `roomKit/tradeFixes.ts` holds 49 shops
+  read one by one against OpenStreetMap and Foursquare. `settle-trades.ts` applies them and lists every front that shares nothing with its OSM tag (`apart` in `settled-trades.json`); a test keeps that
+  list at 61 or fewer. All 61 were looked at: stray tags, or two shops in one house.
+- **Names on glass:** pale film letters vanished before a light room, which is why MIDI had no name. Over a furnished room the name stands on a dark strip across the head of its bay.
+- **Signs:** a note fix may carry the board read off a photo (`board: '#f6f5f1/crayons'`, a colour a letter, for Fantasieland).
+
+## Roof items stay on their own roof (2026-12-26)
+
+- **Fault:** a white slab and two small pieces hung in the sky above the Brouwersgracht (52.377437,4.885952 heading 300): an air conditioner and two skylights
+  read from the aerial photo, 11 m beside pand 0363100012253897. Citywide 248 items beside 101 houses, up to 48 m away; 33,508 items on 14,051 roofs in all.
+- **Cause:** the items count from the outline's first corner. Where the game draws a house on a straightened outline (`joggedFronts.ts`), that outline may
+  start at another corner; and where a merged outline was split into houses on 22 December, the first corner is another house's.
+- **Fix (`furnitureOnOutline`, roofs/roofFurniture.ts):** items are carried over to the drawn outline, as pitched roofs already were (`planOnOutline`): 79
+  houses have them back on the roof. A reading with an item more than half a metre beside its house was made on another outline and is not drawn: 22 houses.
+  None is left outside. `scripts/roofs/build-roof-facts.mts` over those 22 would bring their items back.
+
+## Soft leaf edges (2026-12-26)
+
+- **Six older notes about flicker while riding**, measured again at David's own spots (9 steps of 7 cm at double sharpness, four times enlarged round the
+  click): all calm standing still. 022a833a, 9749f3b9, 06bc9b79 and 7f9ec75c are calm on the move too; the fronts they were about have been rebuilt since.
+- **At 244c11dc (OLVG) and aabfa8b4 (Frederik Hendrikstraat) the leaves flickered,** not the walls: a leaf is a picture cut out at a bar, so each pixel was
+  wholly leaf or wholly not and jumped as the bike moved. Pixels that flash back and forth: 4,519 to 1,542 and 1,036 to 614 of 324,000.
+- **Cure (`look/leafEdges.ts`, `?leafEdges=0` off):** the leaf says how many of the canvas's four samples it takes (`alphaToCoverage`), with the cut centred on
+  the bar and 1.6 pixels wide. three's own version starts the cut at the bar: it thins the leaves and helped by a tenth to a third. On every leaf in the city: trees, hedges,
+  beds, climbers, pots and window boxes. Small phones draw without extra samples and keep the hard cut. Shadows keep their own material.
+- **No blending.** The samples leave the leaf's share in the canvas's alpha, where the page would show through; `solidCanvas` clears that one channel after the world is drawn.
+- **Cost:** nothing measurable on an M4 Pro at 2880x1800, two runs at three places: -0.3 to +0.1 ms on whole frames of 10 to 18 ms (`scripts/perf/leaf-edges-ab.mjs`, hard and soft by turns in one page). No phone measured.
+## Planting beds, up close (2026-12-25)
+
+David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four causes, each mended for the whole city:
+
+- **Flat flowers**: `flowers()` drew each as one five-cornered plate, and the free models copied them. Our own shape, which phones draw, has petals now.
+- **The wrong plants** (David: "those plants don't really look like the kinds of stuff we plant here"): beds were anonymous mounds with bright mixed flowers. `planting/species.ts` holds about 60
+  plants from the city's own purchase list, tree-pit guide and a neighbourhood's planting plan (links in the file). The register gives a bed's kind, never its species, so which plant
+  stands where is a rule: one kind in a block for shrubs, a handful in patches for perennials. 1,631 beds became ornamental grass, prairie planting or ground-covering perennials, which the
+  register does tell apart (`build-planting.ts --kinds`). Shapes: small-leaved and broad-leaved shrub, leafy mat, mat with a few flowers, flower spikes, tussock; their leaves are drawn in
+  `scripts/free-plants/bed-leaves.ts`. 85 street photos were the yardstick: closed green mats, few and muted flowers. How often each occurs follows
+  photos of 420 random beds read by Antigravity (45 of 53 known ones right; 177 name a plant with enough certainty; the rest mostly show no bed, as panoramas can be 3 m out): mostly small-leaved
+  shrubs of about 0.7 m, little laurel, lavender in 1 perennial bed in 20. Photos and answers: `/mnt/project-files/plant-beds`.
+- **Bushes on a point**: the leaf cards of the bed models began a third of the way up and the dark body under them tapered, so tall shrubs (Sarphatipark, 52.35437,4.8990 heading 270)
+  showed a smooth dark belly. Both reach the ground now, with as many triangles as before.
+- **Ground cover like rugs** (David: "these flat plants still look bad?"): the low plants were a dome 1 high pressed to a third, so every leaf lay flat, and a plant within a metre of the rider was
+  pressed to a seventh again. `cover()` in `build-fronts.ts` lays the leaves out in the plant's real proportions, leaning every way, with tufts seen from the side standing out of an uneven top; plants
+  are 1.4 times as wide, so they grow into each other; and none bends below 0.24 m. Tests hold both: more than half of the leaves steeper than 35 degrees, at most 6 % bare earth. Phones keep the old shape.
+- **Closer to the photos** (David on that version: "Keep trying"): laid beside close-ups of seven real beds, our leaves were 3 to 5 times too big, all one green, the grass blades too wide. A sprig is
+  now a closed picture of about 400 leaves of 2 to 5 cm, light on top and dark below, some yellowed (`bed-leaves.ts` `FOLIAGE`); grasses are sheaves of 95 thin blades; greens are lighter and greyer
+  (`SUNLIT` in `build-fronts.ts`); and a last pass plants one more wherever earth would still show.
+- **Speed**, David's Mac, 26 Dec, 9e3a1c71e against 8ea2e33fb: +0.44 ms a frame in a flower bed at the Archimedesplantsoen, -0.15 ms at the Sarphatipark. Phones not measured.
+- **Soil as separate plates, or none** (33,886 beds): the earth was a disc per plant, and the free models had lost it, so grass or paving showed between the plants. `planting/soil.ts`:
+  a patch per plant, as wide as the bed allows, whose crumbs and edge depend on the place in the city, so patches run together. One draw, two triangles a plant, out to 70 m.
+- **Hedges in steps** (13,801 hedges, 633,000 pieces): each piece stood flat on the ground under its middle. It leans between the ground at its two ends now.
+  A rider in a bed also pressed every plant round them to 14 % of its height, piece by piece. Now nothing near them stands over 0.5 m, so flowers keep their shape and a hedge its line.
+- **Blocky grass**: lawn, park, garden and wood floors were random squares of 4 to 7 cm. `ownGround/grassTexture.ts` paints one picture of blades for all four, each in its own tone;
+  its average is the tone, so the ground from afar is what it was.
+- **Photographed leaves** (26 December): David said the ground cover still looked flat, and later that the drawn hedge leaves were bad. The sprays, grass tufts and flower spikes of `bed-leaves.ts` are now laid together
+  from photographed leaves (`bed-leaves.py`, CC0 models of Poly Haven), nearly grey, so each species keeps its own colour. The same pictures dress the plants on walls and in pots. No more triangles or pictures than before.
+
+## Hedges and geraniums with photographed leaves (2026-12-26)
+
+- **Why:** David on the first new hedges and window boxes (PR 897, never landed): "hedges bad, new flowers bad". Beside street photos the drawn small leaves read as even noise on a razor-sharp block, and the
+  flowers as ragged blotches on a mossy lump. A real hedge has leaves you can tell apart, dark gaps, loose shoots and a light top; real geraniums are many small round heads on stems above their leaves.
+- **How:** David picked hedge A and flowers A out of three versions of each, photographed in the game beside a street photo. The leaves are cut from the pictures of two CC0 models of Poly Haven and laid together
+  as clumps (`scripts/free-plants/photo-leaves.py` writes `photo-leaves.png`, which takes the place of the kit's flowers in `fronts.webp`). `Bed.hedge()` in `build-fronts.ts` is a closed bevelled wall of leaves with
+  loose clumps over it, in metres, so leaves are as big on a planter as on a long hedge. `Bed.geraniums()` and `windowBox()` make the flowers.
+- **Where:** café planters (own shape `cafe-hedge/near`), the city's 13,801 hedges (half of their bed's green comes through), front garden hedges and beds, flower pots, every window box.
+- The leaves on a planter take the furniture's `polygonOffset`; without it the green block under them drew an olive edge through the leaves.
+
+## Elandsgracht 13 (2026-12-26)
+
+- **Elandsgracht 7-13, Prinsengracht 300-302 and the lane at 6-8** (0363100012173863): one Albert Heijn behind five houses that BAG counts as one building. The game drew
+  one tan row with an empty shop front beside the shop. Now: three plastered gables, a dark house of five floors, a cornice house, a sandstone neck gable and a brick house with
+  garage doors, each measured on its own flat photo.
+- **A pand can be several houses on several streets.** `elandsgracht-13-builder.ts` gives each front its own frame from two ring corners (`row`), so every house is built in its own metres.
+- The walls round the yard have no photo and are plain.
+- `partyWallBearings` in the spec tells the quality audit which plain walls stand against neighbours.
+
+## Floor bands beside described houses (2026-12-26)
+
+- **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
+  house draws only the bands its record states; its neighbours in the same wall run still rolled their own.
+- **Fix:** a run that holds a described house rolls no bands at all (`runStated`, stamped by `constructionYearEnricher`). A band a register or record states still draws. The tile
+  went to 170 breaks, below the old count. In the city 840 runs hold a described house, with 1,885 other houses beside them.
 
 ## A door opens at every delivery (2026-12-26)
 
@@ -122,6 +264,14 @@
 - **Bands are made with `band`, not `box`.** A box has a back face; `check:window-stickers` measured the windows against it and called 120 of 140 of them stickers.
 - `headM` of a live bay's `glass` is a height over the pavement, not a margin under the top.
 - `solid-word-kit.ts` sets any word in solid letters on a wall.
+## The ride loads its stories after the first view, and a quarter of the bytes (2026-12-26)
+
+- The speed check of merge group 18: the new facts made a phone load 3.3 MB more. `facts.json` and `street-name-origins.json` (4.8 and 3.2 MB) were fetched during the start and are mostly paper trail: quotes, article
+  versions, checkers and the other language. No card reads those.
+- **Own files for the ride** (`facts/rideText.ts`, `build:ride-text`): one language, only what a card shows. English 1.15 + 1.05 MB, 0.66 MB compressed instead of 1.87. That is less than the two files were before the new facts (4.7 MB).
+- **After the first view:** they are asked for when the loading screen goes. A street card asked for in between opens when they arrive (up to 8 s later, not over a question); an open building card takes its fact then.
+  A change of language during the ride fetches the other language.
+- A test compares every fact and name in the ride's files with the record.
 
 ## 881 buildings with an article tell facts from it (2026-12-26)
 

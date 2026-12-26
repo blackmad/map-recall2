@@ -158,6 +158,591 @@
     },
     {
       "date": "2026-12-26",
+      "title": "Hedges and geraniums that look planted",
+      "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
+      "where": [
+        4.897849,
+        52.373601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-before.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, before",
+          "caption": "Bulldog, Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.06,
+              0.63,
+              0.88,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-after.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, now with photographed leaves",
+          "caption": "Bulldog, Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-before.jpg",
+          "alt": "A window box with orange geraniums on a brick house, before",
+          "caption": "Nieuwe Ridderstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.38,
+              0.42,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-after.jpg",
+          "alt": "A window box with orange geraniums on a brick house, now with photographed leaves",
+          "caption": "Nieuwe Ridderstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-before.jpg",
+          "alt": "A long hedge along the pavement in front of houses, before",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.2,
+              0.72,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-after.jpg",
+          "alt": "A long hedge along the pavement in front of houses, now with photographed leaves",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Beds hold the plants Amsterdam really uses",
+      "text": "The city's 33,886 planting beds are filled from Amsterdam's own plant lists: cranesbill, lady's mantle, lavender, catmint, grasses and daylilies in patches, with snowberry, cotoneaster and laurel among the shrubs. Flowers are fewer and softer in colour. The city's register names the kind of bed but not the plants, so which one stands where is our pick, in the proportions that 177 beds show on street photos. The leaves come from photographs. The soil of every bed is one dark surface, hedges lean with their slope, and lawns show blades of grass up close.",
+      "where": [
+        4.971449,
+        52.298007
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-planted-beds-before.jpg",
+          "alt": "Flat green leaves lying on the lawn beside a path",
+          "caption": "Holendrecht — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.12,
+              1.0,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planted-beds-after.jpg",
+          "alt": "Beds of closed knee-high shrubs with small leaves on both sides of a path",
+          "caption": "Holendrecht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Straight roofs and whole fronts on the canals",
+      "text": "Roofs on crooked plots now stand on the middle of their front instead of sloping from one side to the other. 250 old canal houses lost a blank strip of brick that squeezed their windows. And 3,400 houses that wore a stepped or bell gable by chance have a straight cornice, as most of them do in the street.",
+      "where": [
+        4.88554,
+        52.37747
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-before.jpg",
+          "alt": "A house whose roof slopes from its left side to its right",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.53,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-after.jpg",
+          "alt": "The same house with a pointed gable in the middle",
+          "caption": "Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-before.jpg",
+          "alt": "Houses with blank brick strips beside squeezed windows",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.12,
+              0.52,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-after.jpg",
+          "alt": "The same houses with windows over the whole front",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Old houses wear their real gables",
+      "text": "The tops of 319 old houses in the canal belt and the Jordaan were compared with street photos and put right: real neck, bell and step gables stand where the game drew a plain roof, and straight cornices where it drew a gable. 22 cornices carry their carved attic. About 500 more houses with an odd plan had lost the gable or cornice on the street side and have it back.",
+      "where": [
+        4.88561,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-before.jpg",
+          "alt": "Three houses with flat cornices and a pointed roof",
+          "caption": "Prinsengracht by the Westermarkt — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.05,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-after.jpg",
+          "alt": "A bell gable and two carved attics on the same houses",
+          "caption": "Prinsengracht by the Westermarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-before.jpg",
+          "alt": "A row of houses with flat tops behind the trees",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.06,
+              0.12,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-after.jpg",
+          "alt": "Carved attics stand on three of the houses",
+          "caption": "Singel — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-before.jpg",
+          "alt": "Two houses with pointed roofs",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.05,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-after.jpg",
+          "alt": "The two houses with bell gables",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three more schools: painted flowers, a curved front and a rounded corner",
+      "text": "The school at Floraweg 170 has its painted walls with big flowers between the brick piers. The 1920s school on the Dongestraat curves along the street again, with its two towers, the long row of small white windows under the roof and the red-brown doors. The school at Nieuwe Uilenburgerstraat 96 has its rounded corner on the canal, wide classroom windows and the grey tube sculpture over the blue door. All three were plain blocks with rows of equal windows.",
+      "where": [
+        4.89346,
+        52.345438
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-canal-before.jpg",
+          "alt": "A brown block with rows of equal white windows behind the corner house",
+          "caption": "Nieuwe Uilenburgerstraat, from the canal — Before",
+          "guard": {
+            "target": [
+              0.43,
+              0.0,
+              0.23,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-canal-after.jpg",
+          "alt": "The same corner as a rounded brick school with small square windows and tall stair windows",
+          "caption": "Nieuwe Uilenburgerstraat, from the canal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-door-before.jpg",
+          "alt": "A brick wall with rows of equal windows",
+          "caption": "Nieuwe Uilenburgerstraat, the entrance — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-door-after.jpg",
+          "alt": "Wide classroom windows, a dark blue door and a big grey tube sculpture over it",
+          "caption": "Nieuwe Uilenburgerstraat, the entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-floraweg-school-before.jpg",
+          "alt": "A long brown box with two rows of windows",
+          "caption": "Floraweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-floraweg-school-after.jpg",
+          "alt": "The same school with blue, green and white painted flower walls between brick piers",
+          "caption": "Floraweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-corner-before.jpg",
+          "alt": "A brown block with long bands of dark glass",
+          "caption": "Dongestraat, the corner tower — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-corner-after.jpg",
+          "alt": "A brick school with a corner tower, a white window row under the roof and low red-roofed porches",
+          "caption": "Dongestraat, the corner tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-street-before.jpg",
+          "alt": "A blunt brown block with big dark windows",
+          "caption": "Dongestraat, the curved front — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-street-after.jpg",
+          "alt": "The long curved front with red-brown doors, a tiled porch and the second tower in the distance",
+          "caption": "Dongestraat, the curved front — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The same bar on the neighbourhood pages, and plainer words",
+      "text": "The neighbourhood pages, the credits and the privacy page have the same bar at the top as the other pages, so the way back to the game is always in one place. The map of what is modelled, the building lists and the house rows say things in plain words.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-before.jpg",
+          "alt": "The page of the Apollobuurt with its own blue sign at the top",
+          "caption": "Apollobuurt — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-after.jpg",
+          "alt": "The same page with the bar of the other pages",
+          "caption": "Apollobuurt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-map-before.jpg",
+          "alt": "The map page with words such as GLB, kit chunk and generic extrusion",
+          "caption": "What is modelled where — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.32,
+              0.94,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-map-after.jpg",
+          "alt": "The same page with hand-made model, row set and plain shapes",
+          "caption": "What is modelled where — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Pots outside shops stand on the pavement",
+      "text": "Potted trees, racks and boards outside shops stand on the pavement. At about 1,260 shop windows in hand-made buildings they could hang in the air, and at 300 they could stand partly in the ground.",
+      "where": [
+        4.896025,
+        52.371722
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-sill-pots-before.jpg",
+          "alt": "A black corner shop with three potted trees hanging at window height",
+          "caption": "Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.69,
+              0.49,
+              0.22,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sill-pots-after.jpg",
+          "alt": "The same shop with the potted trees on the pavement",
+          "caption": "Oudezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Shops that sell what is on their sign",
+      "text": "Many shops borrowed another shop's room: a lamp shop full of sofas, a washing machine shop full of phones, a yoga studio with dumbbells. Lamps, white goods, carpets, pets, tools, yoga, burgers, rubber ducks and Turkish bakeries now have rooms of their own, and Starbucks, McDonald's, Praxis, HEMA and Odido are nearer to the real ones. Printed shop names are sharper everywhere.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-notes-appliance-before.jpg",
+          "alt": "A white goods shop full of phones",
+          "caption": "White goods shop — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-appliance-after.jpg",
+          "alt": "The same shop with washing machines and fridges",
+          "caption": "White goods shop — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-lighting-before.jpg",
+          "alt": "A lamp shop with sofas between the lamps",
+          "caption": "Lamp shop — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-lighting-after.jpg",
+          "alt": "The same shop with dozens of lit lamps",
+          "caption": "Lamp shop — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-turkishbakery-before.jpg",
+          "alt": "A Turkish bakery drawn as a pink pastry shop",
+          "caption": "Turkish bakery — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-turkishbakery-after.jpg",
+          "alt": "The same bakery with blue tiles, simit and flat breads",
+          "caption": "Turkish bakery — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-yoga-before.jpg",
+          "alt": "A yoga studio with dumbbell racks",
+          "caption": "Yoga studio — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-yoga-after.jpg",
+          "alt": "The same studio with mats, plants and paper lamps",
+          "caption": "Yoga studio — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Restaurants by what they cook",
+      "text": "Some 1,400 restaurants all shared one dining room. About 900 of them now have a room that fits: Italian with a pizza oven, Japanese, Indian, Asian, Middle Eastern, Spanish and Latin, grill, bistro, lunch room or wine bar. Takeaways and clothes shops are sorted the same way, so a snack bar no longer looks like a toko and men's and women's shops differ.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-notes-eatery-before.jpg",
+          "alt": "The dining room every restaurant shared",
+          "caption": "Restaurant — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-eatery-after.jpg",
+          "alt": "An Italian restaurant with a pizza oven",
+          "caption": "Restaurant — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Hotels carry their name",
+      "text": "Most Amsterdam hotels look like ordinary houses with a name by the door, so in the game nothing told you they were hotels. Now a small dark name plate hangs above the ground floor.",
+      "where": [
+        4.8797,
+        52.36465
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-hotel-name-before.jpg",
+          "alt": "A brick hotel front without a name",
+          "caption": "Hotel Kooyk, Leidsekade — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.185,
+              0.2,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hotel-name-after.jpg",
+          "alt": "The same front with a name plate over the door",
+          "caption": "Hotel Kooyk, Leidsekade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Synths in the synth shop, a playroom in the daycare",
+      "text": "MIDI Amsterdam on the Overtoom showed a wall of guitars; it sells synthesizers, so it now has keyboards, patched modular cases, drum machines and speakers, under its own sign. Drum, violin, saxophone and piano shops show their own instruments too. Daycares looked like toy shops: all 50 now have a playroom with children's drawings, small coats, a low table and blocks, and 26 of them had been drawn as something else. Another 49 shops with the wrong trade are put right, such as the hairdresser Tommy'z Toko, which was a grocery. Names lettered on shop windows stand on a dark strip, so you can read them.",
+      "where": [
+        4.860519,
+        52.358903
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-before.jpg",
+          "alt": "A cream shop front without a readable name, full of guitars",
+          "caption": "MIDI Amsterdam, Overtoom 431 — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.05,
+              0.62,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-after.jpg",
+          "alt": "The same front with a MIDI AMSTERDAM board, synthesizers and speakers in the window",
+          "caption": "MIDI Amsterdam, Overtoom 431 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-before.jpg",
+          "alt": "A daycare with white letters on black and shelves of toys behind the glass",
+          "caption": "Fantasieland, Overtoom 215 — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.05,
+              0.35,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-after.jpg",
+          "alt": "A white board with a colour for every letter; drawings, coats and a rainbow on the window",
+          "caption": "Fantasieland, Overtoom 215 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more roof boxes in the sky",
+      "text": "Beside 101 houses, air conditioners, skylights and solar panels hung in the air, up to 48 metres from their own roof. They stand on the right roof again, or are gone where a house has been redrawn since the aerial photo was read.",
+      "where": [
+        4.885578,
+        52.377891
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-roof-items-brouwersgracht-before.jpg",
+          "alt": "Canal houses with a white slab and two small boxes floating in the sky above them",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0,
+              0.22,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-roof-items-brouwersgracht-after.jpg",
+          "alt": "The same canal houses under an empty sky",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Leaves sparkle far less as you ride",
+      "text": "The edges of leaves on trees, hedges and pot plants jumped from pixel to pixel while you rode, which made the view down a green street flicker. They are drawn softly now, all over the city.",
+      "where": [
+        4.837294,
+        52.369681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-leaf-flicker-olvg-before.jpg",
+          "alt": "Bushes before the OLVG hospital in grey, with every spot that flashes while riding marked in red: hundreds, all over the leaves",
+          "caption": "Jan Tooropstraat, what flashes while riding in red — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.2,
+              0.95,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-leaf-flicker-olvg-after.jpg",
+          "alt": "The same bushes with about a third of the red marks left",
+          "caption": "Jan Tooropstraat, what flashes while riding in red — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Six buildings on busy routes now look like themselves",
       "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
       "where": [

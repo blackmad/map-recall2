@@ -23505,5 +23505,45 @@
    "triangles": 249,
    "cap": 300
   }
+ },
+ "nieuwe-uilenburgerstraat-96": {
+  "sourceHash": "3d088d2d4dfc7722",
+  "buildVersion": 3,
+  "bytes": 98464,
+  "triangles": 5556,
+  "far": true,
+  "lod2": {
+   "sourceHash": "3d088d2d4dfc7722",
+   "buildVersion": 6,
+   "bytes": 21676,
+   "triangles": 915
+  }
+ },
+ "floraweg-170": {
+  "sourceHash": "c1c714ff7d6f0981",
+  "buildVersion": 3,
+  "bytes": 96776,
+  "triangles": 5244,
+  "far": true,
+  "lod2": {
+   "sourceHash": "c1c714ff7d6f0981",
+   "buildVersion": 6,
+   "bytes": 30848,
+   "triangles": 1447
+  }
+ },
+ "dongestraat-8-dintelstraat-7": {
+  "sourceHash": "3361e7d0cd7cbb44",
+  "buildVersion": 2,
+  "bytes": 53944,
+  "triangles": 2790,
+  "lod1SourceHash": "9a060f932def1c02",
+  "lod2": {
+   "sourceHash": "3361e7d0cd7cbb44",
+   "buildVersion": 6,
+   "bytes": 17604,
+   "triangles": 739,
+   "lod1SourceHash": "9a060f932def1c02"
+  }
  }
 }
