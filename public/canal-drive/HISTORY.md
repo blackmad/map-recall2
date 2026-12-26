@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Fewer names of little-known places over the street (2026-12-26)
+
+- **David (note d9aac962):** "why am I still seeing a floating text label (just text, no border) for a very low reputation business (apotheek?)". The pharmacies went earlier; the same case was left in other
+  kinds. 824 more names go: daycares, playgrounds, gyms and padel halls, community centres and arts studios without a Wikidata entry (`MINOR_BELOW` in `labels/labelPlan.ts`).
+- Schools, parks, stadiums, police stations, theatres, museums, churches and markets keep their names. `?shopLabels=1` still brings everything back.
+
 ## Slits between houses in the hand-made models (2026-12-26)
 
 - **Kinkerstraat 206-242 (note db01db2e):** light showed between two houses. One front steps back 37 cm there, and the short side of the step was never built. `check:house-slits` judges only the houses

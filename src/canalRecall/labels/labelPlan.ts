@@ -74,13 +74,19 @@ export const MAJOR_ART_RANK = 45;
 export const MAJOR_HEALTH_RANK = 45;
 /** Galleries (55), libraries (55), attractions and music venues (50) and nightclubs (35) without a Wikidata entry (+25)
  *  are small businesses behind their own named front, like the "Gallery 100" text floating over the Haarlemmerstraat
- *  (David 2026-12-18, "why the gallery 100 label?"); theatres (70), cinemas (65), arts centres (60) and museums (80) keep
- *  theirs. Post offices (25) sit inside shops: civic below 30 goes too. */
-export const MAJOR_CULTURE_RANK = 60;
-export const MAJOR_CIVIC_RANK = 30;
+ *  (David 2026-12-18, "why the gallery 100 label?"); theatres (70), cinemas (65) and museums (80) keep theirs.
+ *  Arts centres (60) went on 2026-12-26: all 40 are studios nobody outside knows (Kunstkerk, dé Beeldhouwschool). Post offices
+ *  (25) sit inside shops, and community centres (30, 38 for a whole building) are as little known: civic below 40 goes. */
+export const MAJOR_CULTURE_RANK = 61;
+export const MAJOR_CIVIC_RANK = 40;
+/** Daycares (10, 18): the pharmacy's case again (note d9aac962). Schools (40 and up) keep their names. */
+export const MAJOR_EDUCATION_RANK = 40;
+/** Playgrounds, allotments, gyms and padel halls (8 to 38) without a Wikidata entry; parks (53 and up) and stadiums keep theirs. */
+export const MAJOR_LEISURE_RANK = 40;
 /** Per category, the rank below which the storefront sign replaces the floating label. */
 const MINOR_BELOW: Readonly<Record<string, number>> = {
   lodging: MAJOR_HOTEL_RANK, art: MAJOR_ART_RANK, health: MAJOR_HEALTH_RANK, culture: MAJOR_CULTURE_RANK, civic: MAJOR_CIVIC_RANK,
+  education: MAJOR_EDUCATION_RANK, leisure: MAJOR_LEISURE_RANK,
 };
 /** A label candidate the storefront sign replaces: an OSM POI of a storefront category, a minor upstairs lodging/street-art POI, or a branded chain shop. */
 export const signedByStorefront = (source: 'own' | 'brand', category?: string, rank?: number): boolean =>

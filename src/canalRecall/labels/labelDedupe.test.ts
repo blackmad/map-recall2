@@ -61,6 +61,9 @@ test('storefront chips: shops, food and bike POIs and branded chains drop by def
   assert.equal(signedByStorefront('own', 'culture', 80), false);
   assert.equal(signedByStorefront('own', 'civic', 25), true);
   assert.equal(signedByStorefront('own', 'civic', 40), false);
+  // little-known places (note d9aac962, 2026-12-26): a studio, a community centre, a daycare, a playground
+  for (const [cat, rank] of [['culture', 60], ['civic', 38], ['education', 18], ['leisure', 38]] as const) assert.equal(signedByStorefront('own', cat, rank), true, `${cat} ${rank}`);
+  for (const [cat, rank] of [['education', 40], ['leisure', 53], ['civic', 53]] as const) assert.equal(signedByStorefront('own', cat, rank), false, `${cat} ${rank}`);
   assert.equal(signedByStorefront('own', 'worship', 60), false);
   assert.equal(signedByStorefront('own', 'culture'), false);
   assert.equal(signedByStorefront('brand'), true);
