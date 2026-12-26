@@ -28,6 +28,8 @@
 - `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
   the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
   4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- A square below a bridge that is carried up on to it is cut under the bridge's road as far in as it is carried, up to 15 m; it was 6 m (`LANDED_CARRIED_M`).
+  Past that a strip of paving lay over the road: 121 m2 at 16 bridges (52.419359, 4.885668; 52.310107, 4.979141). Not counted yet.
 - On the way to a declared end a bridge's slab is no wider than the road or pavement there, and no railing stands in the road (`landedWidths`, `railInRoad` in
   decks.ts). The declared ends had added both: bare slab 163 to 723 m2 at 311 bridges, railing in the road 270 m more at 34 (52.388676, 4.920517;
   52.337889, 4.891827). Now 270 m2, and 31 m more. Not counted yet.

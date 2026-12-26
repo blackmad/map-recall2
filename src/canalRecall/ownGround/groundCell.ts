@@ -485,6 +485,8 @@ function standingFeet(surface: GroundSurface): Vec2[][] {
 export const LANDED_LOW_M = 1.5, LANDED_FLAT_M = 0.3;
 /** How far the cut under a raised road runs on from a landed stretch, in under the bridge and out past the line; the lanes it is asked in. */
 const LANDED_IN_M = 6, LANDED_OUT_M = 15, LANDED_LANE_M = 2;
+/** The same for a square carried up onto the deck, which can be longer: 8 m at 52.419359, 4.885668, and 3 m2 of it lay over the road. */
+const LANDED_CARRIED_M = 15;
 /**
  * The rings where a raised road at a declared end is the one surface (RoadBuildInput.landedEnds): the landed stretch, and lane by lane on
  * from it where the deck is too low to pass under (a metre of pavement lay over the road at 52.421265, 4.885458) and past the line where
@@ -504,9 +506,9 @@ export function landedRings(surface: Pick<GroundSurface, 'height' | 'ground' | '
     const hl = p.edges ? Math.max(p.halfWidth[from], p.edges.left[from]) : p.halfWidth[from], hr = p.edges ? Math.max(p.halfWidth[from], p.edges.right[from]) : p.halfWidth[from];
     const k = Math.max(1, Math.ceil((hl + hr) / LANDED_LANE_M)), lanes = Array.from({ length: k + 1 }, (_, q) => hl - (hl + hr) * q / k);
     // Inward from the landed stretch while `low` holds, a lane at a time.
-    const inward = (low: (q: Vec2) => number) => { const inner = lanes.map(c => { let i = from; while (i - out >= 0 && i - out < n && Math.abs(p.s[i - out] - p.s[from]) <= LANDED_IN_M && low(at(i - out, c)) < LANDED_LOW_M) i -= out; return at(i, c); });
+    const inward = (low: (q: Vec2) => number, reach: number) => { const inner = lanes.map(c => { let i = from; while (i - out >= 0 && i - out < n && Math.abs(p.s[i - out] - p.s[from]) <= reach && low(at(i - out, c)) < LANDED_LOW_M) i -= out; return at(i, c); });
       return inner.some((q, c) => Math.hypot(q[0] - at(from, lanes[c])[0], q[1] - at(from, lanes[c])[1]) > 0.1) ? [[...lanes.map(c => at(from, c)), ...inner.reverse()]] : []; };
-    roads.push(...inward(over)); carried.push(...inward(overStreet));
+    roads.push(...inward(over, LANDED_IN_M)); carried.push(...inward(overStreet, LANDED_CARRIED_M));
     const l = Math.hypot(p.x[end] - p.x[j], p.y[end] - p.y[j]) || 1, ux = (p.x[end] - p.x[j]) / l, uy = (p.y[end] - p.y[j]) / l;
     const outer = lanes.map(c => { const [x, y] = at(end, c); let m = 0; while (m < LANDED_OUT_M && Math.abs(over([x + ux * (m + 1), y + uy * (m + 1)])) < LANDED_FLAT_M) m++; return [x + ux * m, y + uy * m] as Vec2; });
     if (outer.some((q, c) => Math.hypot(q[0] - at(end, lanes[c])[0], q[1] - at(end, lanes[c])[1]) > 0.1)) roads.push([...lanes.map(c => at(end, c)), ...outer.reverse()]);
