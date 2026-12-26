@@ -50,6 +50,7 @@ import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
 import { fieldsDraw, ownFields, specFieldsOn, type RouteAFields } from './houseSpec/routeAFields.js';
 import { PERIOD_WALLS, BARE_WALL_HEX, DEFAULT_FACADE_WALL_HEX, DEFAULT_SHOP_SIGN_HEX, FLAT_ROOF_GREYS, LOOK_VARIANTS, ROOF_SLOT_TONES, hexToRgb, roofTone, type BuildingLook } from './look/palette.js';
 import { decodeFurniture, MIN_CONFIDENCE, roofSlotHex } from './roofs/roofSlots.js';
+import { furnitureOnOutline } from './roofs/roofFurniture.js';
 import { FLAT_LID_EXPOSURE, flatRoofPriorHex, flatRoofToneEnabled, lowConfidenceReading, mappedTowardPrior, roofStampConfident, scaleHex } from './roofs/flatRoofTone.js';
 import { BOX_MIN_M2, LIP_MIN_M2, flatRoofSurfaceEnabled, flatRoofSurfaceLayer } from './roofs/flatRoofSurface.js';
 import { isRoofSlot } from './roofs/roofFacts.js';
@@ -612,7 +613,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // A roof read from the orthophoto (roof-facts sidecar) outranks the mapped tag and the grey prior.
   const measured = measuredRoofOf(p, look);
   building.lid = { hex: measured?.hex ?? mapped ?? FLAT_ROOF_GREYS[lookVariant(sid) % FLAT_ROOF_GREYS.length], flatLayer: roofBase + 3 };
-  if (measured?.furniture) building.measuredRoof = measured.furniture;
+  if (measured?.furniture) building.measuredRoof = { ...measured.furniture, furniture: furnitureOnOutline(measured.furniture.furniture, asPolygons(feature.geometry)[0]?.[0]?.[0], polygons) };
   // A real flat roof (no planned pitched roof): lane R5-E's tone and surface (roofs/flatRoofTone.ts, flatRoofSurface.ts).
   if ((!p.roofPlanned || p.roofShape === 'parapet') && !p.kitRoof && !p.kitWall) applyFlatRoof(building, p, look, sid, measured, !!mapped, look, footprintAreaM2(feature.geometry));
   // `?roofEdge=1` (roofs/roofEdge.ts): a flat kit roof (the generic school, feedback 8022e3's building) takes the edge band only.
