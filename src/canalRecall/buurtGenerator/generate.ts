@@ -115,6 +115,8 @@ export interface DistrictLibrary {
     /** Bos en Lommer: what the row's photo shows over the full storeys: a low attic storey (`atticBand`), a strip of roof
      *  tiles, a broad eaves slab, or the bare parapet. It wins over the heights' reading. */
     top?: 'attic' | 'tile' | 'eaves' | 'parapet';
+    /** The tiles' rise over the cornice (m) on a `tile` row; absent the district's cap. */
+    riseM?: number;
     /** The full storeys the photo shows under an attic: a line that counts one more has the attic inside it. */
     storeys?: number;
     /** true: the photo shows the broad eaves slab (`flatEaves`) over that attic. */
@@ -349,7 +351,7 @@ export const bagRiseOf = (s: GenSeries): number | null => median(s.members.flatM
 export function pitchedRiseOf(lib: DistrictLibrary, s: GenSeries): number | null {
   if (!lib.pitched || pitchGate(lib, s) !== null) return null;
   const rise = bagRiseOf(s);
-  if (lib.rowNotes?.[rowIdOf(s)]?.top === 'tile') return pitchedVariantOf(lib, s)?.capRiseM ?? lib.pitched.minRiseM;
+  if (lib.rowNotes?.[rowIdOf(s)]?.top === 'tile') return lib.rowNotes[rowIdOf(s)].riseM ?? +Math.max(lib.pitched.minRiseM, Math.min(pitchedVariantOf(lib, s)?.capRiseM ?? Infinity, rise ?? Infinity)).toFixed(2);
   if (rise === null || rise < lib.pitched.minRiseM) return null;
   const seen = lib.streetNotes?.[s.members[0]?.front.street ?? '']?.riseM, cap = pitchedVariantOf(lib, s)?.capRiseM ?? lib.pitched.capRiseM;
   return +Math.min(lib.pitched.maxRiseM, rise, seen ?? cap ?? Infinity).toFixed(2);

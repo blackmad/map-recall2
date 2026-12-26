@@ -217,12 +217,14 @@
   "van-gentstraat-097824": {
    "top": "tile",
    "axisM": 3.04,
-   "evidence": "straightened panorama front of 127378 (sheet 2025-12-25, no. 22), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 127378 (sheet 2025-12-25, no. 22), the row's middle member: tile, 3 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "van-gentstraat-150251": {
    "top": "tile",
    "axisM": 3.04,
-   "evidence": "straightened panorama front of 063804 (sheet 2025-12-25, no. 23), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 063804 (sheet 2025-12-25, no. 23), the row's middle member: tile, 3 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "admiraal-de-ruijterweg-154605": {
    "top": "attic",
@@ -243,7 +245,8 @@
   "doggersbankstraat-126119": {
    "top": "tile",
    "axisM": 3.04,
-   "evidence": "straightened panorama front of 095665 (sheet 2025-12-25, no. 26), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 095665 (sheet 2025-12-25, no. 26), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "granidastraat-145301": {
    "top": "eaves",
@@ -322,7 +325,8 @@
   "kijkduinstraat-108680": {
    "top": "tile",
    "axisM": 3.04,
-   "evidence": "straightened panorama front of 092440 (sheet 2025-12-25, no. 41), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 092440 (sheet 2025-12-25, no. 41), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "lucellestraat-117186": {
    "top": "eaves",
@@ -365,7 +369,8 @@
   "haarlemmerweg-102782": {
    "top": "tile",
    "axisM": 2.79,
-   "evidence": "straightened panorama front of 107945 (sheet 2025-12-25, no. 50), the row's middle member: tile, 4 full storeys, 3 windows a storey"
+   "evidence": "straightened panorama front of 107945 (sheet 2025-12-25, no. 50), the row's middle member: tile, 4 full storeys, 3 windows a storey",
+   "riseM": 1.8
   },
   "hofwijckstraat-061190": {
    "top": "eaves",
@@ -398,7 +403,8 @@
   "doggersbankstraat-084356": {
    "top": "tile",
    "axisM": 2.98,
-   "evidence": "straightened panorama front of 081367 (sheet 2025-12-25, no. 55), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 081367 (sheet 2025-12-25, no. 55), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "esmoreitstraat-072888": {
    "top": "eaves",
@@ -408,7 +414,8 @@
   "kijkduinstraat-127696": {
    "top": "tile",
    "axisM": 2.98,
-   "evidence": "straightened panorama front of 091842 (sheet 2025-12-25, no. 59), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 091842 (sheet 2025-12-25, no. 59), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "bestev-erstraat-070415": {
    "top": "parapet",
@@ -581,17 +588,20 @@
   "doggersbankstraat-144147": {
    "top": "tile",
    "axisM": 3.03,
-   "evidence": "straightened panorama front of 061994 (sheet 2025-12-25, no. 88), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 061994 (sheet 2025-12-25, no. 88), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "gibraltarstraat-115945": {
    "top": "tile",
    "axisM": 3.08,
-   "evidence": "straightened panorama front of 155185 (sheet 2025-12-25, no. 90), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 155185 (sheet 2025-12-25, no. 90), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "gibraltarstraat-116206": {
    "top": "tile",
    "axisM": 3.71,
-   "evidence": "straightened panorama front of 135689 (sheet 2025-12-25, no. 91), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 135689 (sheet 2025-12-25, no. 91), the row's middle member: tile, 3 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "hoofdweg-154455": {
    "top": "attic",
@@ -623,12 +633,14 @@
   "van-gentstraat-094451": {
    "top": "tile",
    "axisM": 3.04,
-   "evidence": "straightened panorama front of 140221 (sheet 2025-12-25, no. 98), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 140221 (sheet 2025-12-25, no. 98), the row's middle member: tile, 3 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "van-gentstraat-132661": {
    "top": "tile",
    "axisM": 2.98,
-   "evidence": "straightened panorama front of 140153 (sheet 2025-12-25, no. 99), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 140153 (sheet 2025-12-25, no. 99), the row's middle member: tile, 3 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "willem-de-zwijgerlaan-072083": {
    "top": "tile",
@@ -735,7 +747,8 @@
   "gibraltarstraat-144518": {
    "top": "tile",
    "axisM": 3.6,
-   "evidence": "straightened panorama front of 124653 (sheet 2025-12-25, no. 116), the row's middle member: tile, 3 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 124653 (sheet 2025-12-25, no. 116), the row's middle member: tile, 3 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "grianestraat-076896": {
    "top": "eaves",
@@ -744,12 +757,14 @@
   "haarlemmerweg-120419": {
    "top": "tile",
    "axisM": 3.6,
-   "evidence": "straightened panorama front of 144993 (sheet 2025-12-25, no. 118), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 144993 (sheet 2025-12-25, no. 118), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "haarlemmerweg-126143": {
    "top": "tile",
    "axisM": 3.6,
-   "evidence": "straightened panorama front of 110767 (sheet 2025-12-25, no. 119), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 110767 (sheet 2025-12-25, no. 119), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "hondiusstraat-068285": {
    "top": "attic",
@@ -856,7 +871,8 @@
   "doggersbankstraat-072978": {
    "top": "tile",
    "axisM": 4.08,
-   "evidence": "straightened panorama front of 107647 (sheet 2025-12-25, no. 139), the row's middle member: tile, 4 full storeys, 2 windows a storey"
+   "evidence": "straightened panorama front of 107647 (sheet 2025-12-25, no. 139), the row's middle member: tile, 4 full storeys, 2 windows a storey",
+   "riseM": 1.8
   },
   "erasmusgracht-089277": {
    "top": "attic",
@@ -942,10 +958,9 @@
   "evidence": "22 rows of 1927-1939 show tiles behind the cornice with one box dormer a front; AHN4 reads the front pitched",
   "roofHex": "#8f4a3a",
   "roofHexEvidence": "the red tiles of the 1934-1936 rows (Orteliusstraat side) read by eye on the photo sheet; dark-tiled rows carry their own",
-  "eavesM": 0.4,
   "eavesFrieze": false,
-  "capRiseM": 2.0,
-  "capRiseEvidence": "1.5-2 m of tile seen over the gutter on the straightened photos",
+  "capRiseM": 3.4,
+  "capRiseEvidence": "16 game views beside their street photos, judged blind (2026-12-26): at 2.0 m the tiles all but vanished behind the cornice; 3DBAG gives 3-5 m on these rows",
   "kneeM": 1.5
  },
  "atticBand": {

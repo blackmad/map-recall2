@@ -48,11 +48,11 @@ export const BALCONY_BAND = { windows: 2, shape: 'rect', shutters: false, painte
  * Buurt generator kit (`?buurtKit=1`, buurtGenerator/kitFlag.ts): the Plan Zuid casement block (Rivierenbuurt,
  * scripts/block-face/types/rivierenbuurt/rijn-1934-flat-three.json): white-framed casements under a toplight on even
  * axes in plain brick, no stone floor band, no lintel, no pale accents. `proportions` keeps the school painter's paired
- * windows and floor band (bayTextures.ts) out of these cells. The only school preset with a transom sash, so a row whose
- * windows are `casement-toplight` (rowSeries.ts ROW_SASH) takes it through `sashStyle`; its door is the portiek pair
+ * windows and floor band (bayTextures.ts) out of these cells. The only school preset of this glazing (one toplight over
+ * two leaves, painted as `t-window`), so a row whose windows are `casement-toplight` (rowSeries.ts ROW_SASH, `transom`) takes it through `sashStyle`; its door is the portiek pair
  * (bayTextures.ts portiekPair, round 3). Only in the array with the flag on.
  */
-export const PLAN_ZUID_CASEMENT = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'masonry', proportions: 'wide', openingOccupancy: .71, openingHeight: .56, sash: 'transom', trimDensity: 'restrained', lintel: 'none', wallMaterial: 'brick', door: 'portiek-pair' } as const;
+export const PLAN_ZUID_CASEMENT = { windows: 2, shape: 'rect', shutters: false, paintedFrames: false, family: 'masonry', proportions: 'wide', openingOccupancy: .71, openingHeight: .56, sash: 't-window', trimDensity: 'restrained', lintel: 'none', wallMaterial: 'brick', door: 'portiek-pair' } as const;
 /** Its paired casements (Maasstraat, round 3): two lights parted by a broad white mullion (the kit's `sash`). The row's
  *  upper windows are row-glazing's (facadeOrnaments.ts, rowDress.mullionShare); this paints the same pair in the cells. */
 export const PLAN_ZUID_PAIRED = { ...PLAN_ZUID_CASEMENT, sash: 'paired-transom', mullionShare: KIT_MULLION_SHARE } as const;
@@ -304,8 +304,9 @@ export function nearestStyle(archetype: Archetype, traits: { pale: boolean | nul
 /** The preset nearest `from` (frame tone, heads, accents, opening height) that paints `sash`; `from` when none does. */
 export function sashStyle(archetype: Archetype, from: number, sash: NonNullable<BayVariant['sash']>, bays?: number): number {
   const styles = BAY_STYLES[archetype], base = styles[from] as BayVariant;
-  if ((base.sash ?? 'six-over-six') === sash) return from;
-  const plain = styles.flatMap((v, i) => (v.sash ?? 'six-over-six') === sash && !v.facadeAssembly && !v.entranceAssembly && !v.openingGroup && !v.groundAssembly
+  const paints = (v: Pick<BayVariant, 'sash'>) => (v.sash ?? 'six-over-six') === sash || (sash === 'transom' && v === PLAN_ZUID_CASEMENT);
+  if (paints(base)) return from;
+  const plain = styles.flatMap((v, i) => paints(v) && !v.facadeAssembly && !v.entranceAssembly && !v.openingGroup && !v.groundAssembly
     && (!v.family || v.family === 'masonry') ? [i] : []);
   // Presets whose window count divides the stated bays first; a row's exact bays split cells into axis units anyway
   // (streetFacadeRendering.ts axisUnitPlan), so any plain preset that paints the glazing will do.

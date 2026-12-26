@@ -1496,10 +1496,9 @@
   "evidence": "22 rows of 1927-1939 show tiles behind the cornice with one box dormer a front; AHN4 reads the front pitched",
   "roofHex": "#8f4a3a",
   "roofHexEvidence": "the red tiles of the 1934-1936 rows (Orteliusstraat side) read by eye on the photo sheet; dark-tiled rows carry their own",
-  "eavesM": 0.4,
   "eavesFrieze": false,
-  "capRiseM": 2.0,
-  "capRiseEvidence": "1.5-2 m of tile seen over the gutter on the straightened photos",
+  "capRiseM": 3.4,
+  "capRiseEvidence": "16 game views beside their street photos, judged blind (2026-12-26): at 2.0 m the tiles all but vanished behind the cornice; 3DBAG gives 3-5 m on these rows",
   "kneeM": 1.5
  },
  "wallRange": [

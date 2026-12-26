@@ -344,3 +344,11 @@ test('an attic storey read from the heights is a brick band over the line, not a
   assert.equal(bare.storeys, 4); assert.equal(bare.buurtKit.chequer, undefined);
   assert.ok(kitOf({ ...read, rowNotes: { [a.rowId]: { top: 'tile', evidence: 'test' } } }).rec.buurtKit.roof.riseM > 0);
 });
+
+test('casement cells at the stated width keep their own set-in glass: no flat panes over them; a wider or other window still gets them', async () => {
+  const { rowDressOf } = await import('../houseLine/rowFront.ts');
+  const extras = (sash: 'transom' | 'plain', windowShare: number) => rowDressOf({ id: 's', windowShare, look: { bays: 2, year: 1930, heightM: 13, sash } } as never).extras ?? [];
+  assert.ok(!extras('transom', 0.71).includes('row-glazing'));
+  assert.ok(extras('transom', 0.75).includes('row-glazing'));
+  assert.ok(extras('plain', 0.71).includes('row-glazing'));
+});

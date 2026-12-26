@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Bos en Lommer and De Baarsjes look like their own streets",
+      "text": "The brick blocks of the 1920s and 1930s in Bos en Lommer and Landlust (1,415 houses) are drawn as whole rows now: one roof edge, one brick and one kind of window per row, with the number of storeys and the low attic floor read from street photos. De Baarsjes (2,370 houses) got its own measured brick and roofs. The upper windows of all rows drawn this way, in the Rivierenbuurt and the Apollobuurt too, have real glass set into the wall.",
+      "where": [
+        4.852501,
+        52.384518
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Kijkduinstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Kijkduinstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Solebaystraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Solebaystraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Tables on the square at Republica, and doors and windows put right",
       "text": "More from the ride notes. The tables of Papillon stand on the raised square at Republica instead of inside its edge. A door at the top of a few steps has its frame around it, not a beam across it. Where a house stands a little forward of its neighbour, the narrow strip of side wall is plain brick, never half a window. The side of P.C. Hooftstraat 99 has the shop window that is really there, and OLVG West carries its name.",
       "where": [
