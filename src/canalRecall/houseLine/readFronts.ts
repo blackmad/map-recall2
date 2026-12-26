@@ -10,6 +10,7 @@
  * the roof planner's own `roofDormer`. It is composed into gameTileEnricher.ts, so live tiles and baked cells agree.
  */
 import { unpackIds } from '../look/packedIds.js';
+import { streetFrontText, type StreetFronts } from '../postwarKit/readStreet.js';
 
 export const READ_FRONTS_FILE = 'read-fronts.json';
 export const READ_FRONTS_DEFAULT: boolean = true;
@@ -25,7 +26,9 @@ export interface ReadFrontsTable { version: 1; source: string; ids: Record<strin
   /** Packed ids of houses whose gable carries carving: `rich` a crest and vases (the monuments register names it), `crest` a carved attic over a cornice (seen on a photo). */
   carving?: { rich: string; crest: string };
   /** Free end walls of post-war rows and flats by 16-digit pand: windows and doors as a photo shows them (postwarKit/endWalls.ts parseReadEnd). */
-  ends?: Record<string, string> }
+  ends?: Record<string, string>;
+  /** Street fronts of post-war flats: windows, doors, balconies and stair glass as a photo shows them. */
+  streets?: StreetFronts }
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -72,6 +75,8 @@ export function applyReadFronts(features: Feature[], table: ReadFrontsTable): nu
     if (carving) f.properties.readCarving = carving;
     const end = table.ends?.[id.slice(-16)];
     if (end) f.properties.readEnd = end;
+    const front = table.streets && streetFrontText(table.streets, id.slice(-16));
+    if (front) f.properties.readStreet = front;
     const own = table.ids[id], row = table.rows && rowFront(table.rows, id);
     if (!own && !row) continue;
     // A house's own reading beats its row's; only the row reading says anything of bay windows.

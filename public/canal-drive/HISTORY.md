@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## The street front of a post-war flat as its photo shows it: Lauernessestraat first (2026-12-26)
+
+- **Reported:** on the Lauernessestraat flats (52.38241, 4.8416) windows and balconies ran on over the entrances; the photo has a tall strip of stair glass there. The drawn front
+  puts an even grid of windows on the wall and a balcony stack beside the middle, whatever the stair.
+- **A whole front, not a strip:** `postwarKit/readStreet.ts` holds a front as measured on a straightened photo: windows, doors, balconies with their door, colour and rail, and stair glass, each at its own
+  place. The mesher draws the windows as on a read end wall, `postwar-read-front` (fronts.ts) the rest, only on the wall of that length that looks the photo's way. `?postwarStreets=0` turns it off.
+- `read-fronts.json` `streets` keeps each design once and per flat which one it has, its bearing and its hand. Two designs measured by eye (`scripts/postwar-fronts/street-fronts.json`) cover 40 of the
+  block's 44 flats; the four head buildings by the cross streets have fronts of their own and keep the drawn one.
+- `street-walls-list.ts` lists the walls of all 19,294 post-war flats; `street-reads.ts` gives a front to the flats of the same block and size. The front is the wall nearest its street: right for 552 of
+  590 photographed flats. A flat that ends its row at the other side gets it mirrored (checked on photos of three corner flats).
+
 ## End walls of post-war housing read from photos, and flats that lost their top floor (2026-12-25)
 
 - **"is this building really single windows on that wall?" (David, Archimedesplantsoen, pand 0363100012105838):** yes, four, one a floor, but by the right-hand corner; the

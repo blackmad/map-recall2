@@ -7032,6 +7032,103 @@ if (vGrid > 1.5) {
 }`
   );
 
+  // src/canalRecall/rendererShared/lightRig.ts
+  var SHADOW_FILL = 0.15;
+  var DEFAULT_LIGHT_RIG = {
+    // South-south-west afternoon sun: shadows fall north-north-east, so the
+    // canal-side facades that face the street on the main belt stay mostly lit.
+    sunAzimuthDeg: 215,
+    sunElevationDeg: 40,
+    // Mood pass (2026-10-13): a warmer afternoon sun (was #fff1dc), a less blue
+    // sky and a lighter, warmer street bounce (were #dbe8ff over #8d8270), so
+    // shade sides read as daylight rather than dusk. Bands: docs/LOOK.md §Parity.
+    sunColour: "#ffe9cc",
+    sunIntensity: 2.15,
+    skyColour: "#e3ebf6",
+    groundColour: "#998a72",
+    skyIntensity: 1.75,
+    shadows: true,
+    shadowMapSize: 2048,
+    shadowIntensity: 1 - SHADOW_FILL,
+    skyLean: 0
+  };
+  var SUNNY_LIGHT_RIG = { ...DEFAULT_LIGHT_RIG, ...SUNNY_LIGHT };
+  function sunDirection(azimuthDeg, elevationDeg) {
+    const az2 = azimuthDeg * Math.PI / 180, el2 = elevationDeg * Math.PI / 180;
+    return [Math.sin(az2) * Math.cos(el2), Math.cos(az2) * Math.cos(el2), Math.sin(el2)];
+  }
+  var SUN_DIRECTION = sunDirection(DEFAULT_LIGHT_RIG.sunAzimuthDeg, DEFAULT_LIGHT_RIG.sunElevationDeg);
+  var SUN_HORIZONTAL = (() => {
+    const a = DEFAULT_LIGHT_RIG.sunAzimuthDeg * Math.PI / 180;
+    return [Math.sin(a), Math.cos(a)];
+  })();
+  var BAKED_FACE_LIGHT = [SUN_HORIZONTAL[0] * 0.6, SUN_HORIZONTAL[1] * 0.6, 0.8];
+  var BAKED_WALL_MIN = 0.84;
+  function bakedFaceShade(n) {
+    const d = n[0] * BAKED_FACE_LIGHT[0] + n[1] * BAKED_FACE_LIGHT[1] + n[2] * BAKED_FACE_LIGHT[2];
+    return Math.max(0.5, Math.min(1, 0.58 + 0.42 * Math.max(0, d)));
+  }
+  var BAKED_LID_SHADE = bakedFaceShade([0, 0, 1]);
+  var glslFloat = (v) => Number.isInteger(v) ? v.toFixed(1) : String(+v.toFixed(6));
+  var BAKED_SHADE_GLSL = `
+  float shade;
+  if (abs(n.z) < 0.5) { vec2 h = normalize(n.xy + vec2(1e-6, 0.0)); shade = ${glslFloat(BAKED_WALL_MIN)} + ${glslFloat(1 - BAKED_WALL_MIN)} * (0.5 + 0.5 * dot(h, vec2(${glslFloat(SUN_HORIZONTAL[0])}, ${glslFloat(SUN_HORIZONTAL[1])}))); }
+  else if (n.z < 0.0) shade = 0.5;
+  else shade = clamp(0.58 + 0.42 * max(0.0, dot(n, vec3(${BAKED_FACE_LIGHT.map(glslFloat).join(", ")}))), 0.5, 1.0);`;
+
+  // src/canalRecall/wallShadeGrid.ts
+  var CONTACT_SHADE = {
+    /** Crown, wall side-on to or facing away from the sun: shade at the crown's underside, rising to 1 over reachM. */
+    crown: { edge: 0.66, reachM: 0.45 },
+    /** Crown, sun-facing wall: shade down to the cast line, then to 1 over featherM; the cast line is capped at capM. */
+    crownSun: { edge: 0.62, featherM: 0.08, capM: 1.2 },
+    /** Base: shade at the wall's foot, 1 at reachM up. */
+    base: { edge: 0.86, reachM: 1 },
+    /** Under a projection: shade at its underside, 1 at min(reachMaxM, reachPerOut x out) below; sideM soft sides. */
+    under: { edge: 0.66, reachMaxM: 0.9, reachPerOut: 1.2, sideM: 0.05 },
+    /** Pass 3: an under term's darkening scales with its projection, `minWeight` at register.projectM (a flower box, a
+     *  window head) to 1 at fullOutM (a balcony slab, a canopy): at the strengths that make slabs read (k 2-2.5), the
+     *  small parts' full-strength patches read drawn-on in the Node frames (Brederodestraat 25's flower boxes). */
+    underOut: { minWeight: 0.35, fullOutM: 0.8 },
+    /** The sun's cast line: cos of the wall's angle to the sun's azimuth floored at minCos; a wall is sun-facing above sunFacingCos. */
+    sun: { elevationDeg: DEFAULT_LIGHT_RIG.sunElevationDeg, minCos: 0.25, sunFacingCos: 0.25 },
+    /** A part registers a shade term when it stands within attachM of the wall, projects projectM (a crown part crownProjectM)
+     *  or more, is minWidthM wide or more, and its underside is liftM over the wall's base. */
+    register: { attachM: 0.02, projectM: 0.3, crownProjectM: 0.1, minWidthM: 0.3, liftM: 0.05 },
+    /** Undersides: a registering box whose underside is aboveM over the wall's base gets a bottom face at `soffit` of its
+     *  colour (one it already draws takes the same factor); its sides and top, which meet the wall, `reentrant`. At most
+     *  `cap` added triangles a building, outside the extras budget. */
+    faces: { soffit: 0.68, reentrant: 0.85, aboveM: 2.2, cap: 120 },
+    /** Above a projection's underside the term ends over lipM (behind the part), so the grid needs no doubled vertices. */
+    lipM: 0.02,
+    /** Breakpoints closer than mergeM are one line. */
+    mergeM: 5e-3,
+    /** The strength knob's range. */
+    kMax: 3
+  };
+  var TAN_EL = Math.tan(CONTACT_SHADE.sun.elevationDeg * Math.PI / 180);
+
+  // src/canalRecall/facadeExtraCore.ts
+  function hash012(text) {
+    let h = 2166136261;
+    for (const c2 of text) {
+      h ^= c2.charCodeAt(0);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967296;
+  }
+  var BOX_TRIS = 8;
+
+  // src/canalRecall/wallBays.ts
+  function hashSeed(value) {
+    let hash = 2166136261;
+    for (let i = 0; i < value.length; i++) {
+      hash ^= value.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
   // src/canalRecall/buildingRecipe/ironRailing.ts
   var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
   function guardRun(box, r, y, top, kind, guardM) {
@@ -7469,93 +7566,6 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var GABLES = ["spout", "neck", "raised-neck", "bell", "step", "point", "cornice", "flat", "shouldered"];
   var ROOF_MATERIALS = ["slate", "black-tile", "red-tile", "bitumen", "zinc", "copper"];
 
-  // src/canalRecall/rendererShared/lightRig.ts
-  var SHADOW_FILL = 0.15;
-  var DEFAULT_LIGHT_RIG = {
-    // South-south-west afternoon sun: shadows fall north-north-east, so the
-    // canal-side facades that face the street on the main belt stay mostly lit.
-    sunAzimuthDeg: 215,
-    sunElevationDeg: 40,
-    // Mood pass (2026-10-13): a warmer afternoon sun (was #fff1dc), a less blue
-    // sky and a lighter, warmer street bounce (were #dbe8ff over #8d8270), so
-    // shade sides read as daylight rather than dusk. Bands: docs/LOOK.md §Parity.
-    sunColour: "#ffe9cc",
-    sunIntensity: 2.15,
-    skyColour: "#e3ebf6",
-    groundColour: "#998a72",
-    skyIntensity: 1.75,
-    shadows: true,
-    shadowMapSize: 2048,
-    shadowIntensity: 1 - SHADOW_FILL,
-    skyLean: 0
-  };
-  var SUNNY_LIGHT_RIG = { ...DEFAULT_LIGHT_RIG, ...SUNNY_LIGHT };
-  function sunDirection(azimuthDeg, elevationDeg) {
-    const az2 = azimuthDeg * Math.PI / 180, el2 = elevationDeg * Math.PI / 180;
-    return [Math.sin(az2) * Math.cos(el2), Math.cos(az2) * Math.cos(el2), Math.sin(el2)];
-  }
-  var SUN_DIRECTION = sunDirection(DEFAULT_LIGHT_RIG.sunAzimuthDeg, DEFAULT_LIGHT_RIG.sunElevationDeg);
-  var SUN_HORIZONTAL = (() => {
-    const a = DEFAULT_LIGHT_RIG.sunAzimuthDeg * Math.PI / 180;
-    return [Math.sin(a), Math.cos(a)];
-  })();
-  var BAKED_FACE_LIGHT = [SUN_HORIZONTAL[0] * 0.6, SUN_HORIZONTAL[1] * 0.6, 0.8];
-  var BAKED_WALL_MIN = 0.84;
-  function bakedFaceShade(n) {
-    const d = n[0] * BAKED_FACE_LIGHT[0] + n[1] * BAKED_FACE_LIGHT[1] + n[2] * BAKED_FACE_LIGHT[2];
-    return Math.max(0.5, Math.min(1, 0.58 + 0.42 * Math.max(0, d)));
-  }
-  var BAKED_LID_SHADE = bakedFaceShade([0, 0, 1]);
-  var glslFloat = (v) => Number.isInteger(v) ? v.toFixed(1) : String(+v.toFixed(6));
-  var BAKED_SHADE_GLSL = `
-  float shade;
-  if (abs(n.z) < 0.5) { vec2 h = normalize(n.xy + vec2(1e-6, 0.0)); shade = ${glslFloat(BAKED_WALL_MIN)} + ${glslFloat(1 - BAKED_WALL_MIN)} * (0.5 + 0.5 * dot(h, vec2(${glslFloat(SUN_HORIZONTAL[0])}, ${glslFloat(SUN_HORIZONTAL[1])}))); }
-  else if (n.z < 0.0) shade = 0.5;
-  else shade = clamp(0.58 + 0.42 * max(0.0, dot(n, vec3(${BAKED_FACE_LIGHT.map(glslFloat).join(", ")}))), 0.5, 1.0);`;
-
-  // src/canalRecall/wallShadeGrid.ts
-  var CONTACT_SHADE = {
-    /** Crown, wall side-on to or facing away from the sun: shade at the crown's underside, rising to 1 over reachM. */
-    crown: { edge: 0.66, reachM: 0.45 },
-    /** Crown, sun-facing wall: shade down to the cast line, then to 1 over featherM; the cast line is capped at capM. */
-    crownSun: { edge: 0.62, featherM: 0.08, capM: 1.2 },
-    /** Base: shade at the wall's foot, 1 at reachM up. */
-    base: { edge: 0.86, reachM: 1 },
-    /** Under a projection: shade at its underside, 1 at min(reachMaxM, reachPerOut x out) below; sideM soft sides. */
-    under: { edge: 0.66, reachMaxM: 0.9, reachPerOut: 1.2, sideM: 0.05 },
-    /** Pass 3: an under term's darkening scales with its projection, `minWeight` at register.projectM (a flower box, a
-     *  window head) to 1 at fullOutM (a balcony slab, a canopy): at the strengths that make slabs read (k 2-2.5), the
-     *  small parts' full-strength patches read drawn-on in the Node frames (Brederodestraat 25's flower boxes). */
-    underOut: { minWeight: 0.35, fullOutM: 0.8 },
-    /** The sun's cast line: cos of the wall's angle to the sun's azimuth floored at minCos; a wall is sun-facing above sunFacingCos. */
-    sun: { elevationDeg: DEFAULT_LIGHT_RIG.sunElevationDeg, minCos: 0.25, sunFacingCos: 0.25 },
-    /** A part registers a shade term when it stands within attachM of the wall, projects projectM (a crown part crownProjectM)
-     *  or more, is minWidthM wide or more, and its underside is liftM over the wall's base. */
-    register: { attachM: 0.02, projectM: 0.3, crownProjectM: 0.1, minWidthM: 0.3, liftM: 0.05 },
-    /** Undersides: a registering box whose underside is aboveM over the wall's base gets a bottom face at `soffit` of its
-     *  colour (one it already draws takes the same factor); its sides and top, which meet the wall, `reentrant`. At most
-     *  `cap` added triangles a building, outside the extras budget. */
-    faces: { soffit: 0.68, reentrant: 0.85, aboveM: 2.2, cap: 120 },
-    /** Above a projection's underside the term ends over lipM (behind the part), so the grid needs no doubled vertices. */
-    lipM: 0.02,
-    /** Breakpoints closer than mergeM are one line. */
-    mergeM: 5e-3,
-    /** The strength knob's range. */
-    kMax: 3
-  };
-  var TAN_EL = Math.tan(CONTACT_SHADE.sun.elevationDeg * Math.PI / 180);
-
-  // src/canalRecall/facadeExtraCore.ts
-  function hash012(text) {
-    let h = 2166136261;
-    for (const c2 of text) {
-      h ^= c2.charCodeAt(0);
-      h = Math.imul(h, 16777619);
-    }
-    return (h >>> 0) / 4294967296;
-  }
-  var BOX_TRIS = 8;
-
   // src/canalRecall/facadeCells.ts
   var CELL_KINDS = ["upper", "ground", "door", "plain", "shop"];
   var CELL_VARIANTS = 2;
@@ -7842,16 +7852,6 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     const g3 = globalThis;
     if (typeof g3.__canalRecallShutterDoorClear === "boolean") return g3.__canalRecallShutterDoorClear;
     return cached2 ??= shutterDoorClearEnabled(g3.location?.search ?? null, g3.process?.env?.SHUTTER_DOOR_CLEAR ?? null);
-  }
-
-  // src/canalRecall/wallBays.ts
-  function hashSeed(value) {
-    let hash = 2166136261;
-    for (let i = 0; i < value.length; i++) {
-      hash ^= value.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    return hash >>> 0;
   }
 
   // src/canalRecall/retailRoomTone.ts
@@ -16783,6 +16783,243 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/houseSpec/structurePrior.ts
   var KX4 = 111320 * Math.cos(52.37 * Math.PI / 180);
 
+  // src/canalRecall/postwarKit/fronts.ts
+  var POSTWAR_FRONTS_DEFAULT = true;
+  function postwarFrontsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("postwarFronts");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallPostwarFronts === "boolean") return g3.__canalRecallPostwarFronts;
+      const e = search === void 0 ? g3.process?.env?.POSTWAR_FRONTS : void 0;
+      return e === void 0 || e === "" ? POSTWAR_FRONTS_DEFAULT : e !== "0";
+    } catch {
+      return POSTWAR_FRONTS_DEFAULT;
+    }
+  }
+  var FRONT_SHARES = {
+    "flat-1945": { balcony: 24 / 43, panelFront: 6 / 24, bands: 4 / 43, panels: 7 / 43 },
+    "flat-1965": { balcony: 7 / 11, panelFront: 6 / 7, bands: 3 / 11, panels: 2 / 11 },
+    "flat-1975": { balcony: 13 / 21, panelFront: 7 / 12, bands: 11 / 21, panels: 10 / 21 },
+    row: { balcony: 0, panelFront: 0, bands: 3 / 31, panels: 11 / 31 },
+    // 2026-12-23: 28 flats and 31 low houses of 1985-2004 whose front could be read, sampled the same way.
+    "flat-1985": { balcony: 10 / 28, panelFront: 3 / 10, bands: 1 / 28, panels: 4 / 28 },
+    "row-1985": { balcony: 0, panelFront: 0, bands: 2 / 31, panels: 1 / 31 }
+  };
+  var GROUND_SHARES = {
+    "flat-1945": { garages: 0, stores: 5 / 19, lights: 5 / 19 },
+    "flat-1955": { garages: 5 / 22, stores: 2 / 22, lights: 8 / 22 },
+    "flat-1965": { garages: 5 / 11, stores: 0, lights: 2 / 11 },
+    "flat-1975": { garages: 0, stores: 0, lights: 3 / 20 },
+    "flat-1985": { garages: 3 / 28, stores: 1 / 28, lights: 2 / 28 }
+  };
+  var DECK = { storeys: 6, lengthM: 35, depth: 1.2 };
+  var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.18, rise: 0.08, rail: 1.05, barEvery: 0.21, barHalfW: 0.026, topRail: 0.08, maxStacks: 6, maxStoreys: 8, trisPerFloor: 84 };
+  var STACK_DOOR = { width: 0.9, frame: 0.08, foot: 0.32, out: 0.1 };
+  var SLAB_HEX = "#cfccc3";
+  var FRAME_HEX = "#efece4";
+  var GLASS_HEX2 = "#3b444a";
+  function stackAxes(count, doorAxis, most = STACK.maxStacks) {
+    if (count < 3) return [];
+    const door = doorAxis ?? Math.floor(count / 2), inner = (i) => i > 0 && i < count - 1;
+    if (count < 5) return [[door + 1, door - 1, 1].find(inner) ?? 1];
+    for (let every = 5; ; every += 5) {
+      const out = [];
+      for (let i = 1; i < count - 1; i++) {
+        const m = ((i - door) % every + every) % every;
+        if (m === 1 || m === every - 1) out.push(i);
+      }
+      if (out.length <= Math.max(2, most)) return out;
+    }
+  }
+  function balconyDoor(c2, s2, d0, d1, deck, head, light2 = head - (head - deck) * 0.2) {
+    const fr = STACK_DOOR.frame, o = STACK_DOOR.out;
+    s2.strip(c2.f, d0, d1, o, deck, head, FRAME_HEX, o);
+    s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, deck + STACK_DOOR.foot, light2 - 0.03, GLASS_HEX2, 4e-3);
+    s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, light2 + 0.03, head - fr, GLASS_HEX2, 4e-3);
+  }
+  function balconyFront(c2, s2, b) {
+    const { a0, a1, deck, depth, front, hex, framed } = b, rail3 = deck + STACK.rail;
+    const side2 = (at, sign) => ({ x0: c2.f.x0 + c2.f.ux * at, y0: c2.f.y0 + c2.f.uy * at, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth });
+    const posts = (f8, from, to, out) => {
+      s2.strip(f8, from, to, out, rail3 - STACK.topRail, rail3, hex, 0.05);
+      const n = Math.max(1, Math.round((to - from) / STACK.barEvery));
+      for (let i = 0; i <= n; i++) {
+        const b2 = from + STACK.barHalfW + (to - from - 2 * STACK.barHalfW) * i / n;
+        s2.slope(f8, b2 - STACK.barHalfW, b2 + STACK.barHalfW, out - 0.01, out - 0.01, rail3 - STACK.topRail, deck, hex);
+      }
+    };
+    if (front === "panel") s2.box(c2.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail3, hex, true, true);
+    else {
+      posts(c2.f, a0, a1, depth);
+      s2.strip(c2.f, a0, a1, depth, deck + 0.07, deck + 0.11, hex, 0.02);
+    }
+    if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]]) {
+      if (front === "panel") s2.strip(side2(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail3, hex, 0.01);
+      else posts(side2(at, sign), 0.02, depth - 0.02, 0.01);
+    }
+  }
+  function balconyStacks(c2, s2) {
+    const front = c2.postwarFront;
+    if (!front?.balcony || !front.frontHex || c2.readBalconies || c2.layout.storeys < 2) return;
+    const row = windowSpans(c2, 0).sort((a, b) => a.x - b.x), door = doorSpan(c2);
+    const doorAxis = door && row.length ? row.reduce((best, w, i) => Math.abs(w.x - door.x) < Math.abs(row[best].x - door.x) ? i : best, 0) : null;
+    const floors = Math.min(STACK.maxStoreys, c2.layout.storeys);
+    if (front.balcony === "deck" && c2.f.len >= DECK.lengthM) {
+      for (let k = 0; k < c2.layout.storeys; k++) {
+        const z = storeyZ(c2, k);
+        if (z + STACK.rail > c2.top - 0.2 || s2.room() < 24) break;
+        s2.box(c2.f, 0.15, c2.f.len - 0.15, 0, DECK.depth, z - STACK.slab, z, SLAB_HEX, true);
+        s2.box(c2.f, 0.15, c2.f.len - 0.15, DECK.depth - 0.06, DECK.depth, z + 0.06, z + STACK.rail, front.frontHex, true, true);
+      }
+      return;
+    }
+    const most = Math.min(STACK.maxStacks, Math.floor(s2.room() / (floors * STACK.trisPerFloor + 40)));
+    if (most < 1) return;
+    const framed = front.balcony === "framed", depth = framed ? STACK.framedDepth : STACK.depth;
+    const back = shadeHex2(c2.wallHex, 0.62);
+    const casementRight = (x) => {
+      const cell = (x - (c2.layout.gridStartM ?? 0)) / c2.layout.bayWidthM / ((c2.openings?.upper.axes.length ?? 1) > 1 ? 1 : 2);
+      return cell - Math.floor(cell) > 0.5;
+    };
+    for (const axis of stackAxes(row.length, doorAxis, most)) {
+      const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
+      const half = Math.min(STACK.halfW, gap - 0.08);
+      if (half < row[axis].hw + 0.1) continue;
+      const a0 = x - half, a1 = x + half;
+      if (a0 < 0.1 || a1 > c2.f.len - 0.1) continue;
+      if (s2.room() < floors * STACK.trisPerFloor + 40) return;
+      let topZ = 0;
+      for (let k = 0; k < floors; k++) {
+        const w = windowSpans(c2, k).find((q2) => Math.abs(q2.x - x) < 1e-3), deck = storeyZ(c2, k) + STACK.rise, rail3 = deck + STACK.rail;
+        const ceiling = Math.min(deck + c2.layout.storeyM - STACK.slab, c2.top - 0.25);
+        if (!w || rail3 + 0.3 > ceiling) break;
+        s2.begin();
+        s2.box(c2.f, a0, a1, 0, depth, deck - STACK.slab, deck, SLAB_HEX, true);
+        if (framed) {
+          s2.strip(c2.f, a0, w.x - w.hw, 0.012, deck, ceiling, back, 4e-3);
+          s2.strip(c2.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 4e-3);
+          if (ceiling > w.z1 + 0.02) s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 4e-3);
+        }
+        const l = w.x - w.hw, r = w.x + w.hw, doorW = Math.min(STACK_DOOR.width, 2 * w.hw);
+        if (framed) s2.strip(c2.f, l, r, 0.012, deck, w.z0, back, 4e-3);
+        const onRight = front.casement ? casementRight(x) : x < (door?.x ?? c2.f.len / 2);
+        const d0 = onRight ? r - doorW : l, d1 = d0 + doorW, light2 = w.z1 - (w.z1 - w.z0) * 0.3;
+        balconyDoor(c2, s2, d0, d1, deck, w.z1, light2);
+        balconyFront(c2, s2, { a0, a1, deck, depth, front: front.front ?? "bars", hex: front.frontHex, framed });
+        if (!s2.commit()) break;
+        topZ = ceiling;
+      }
+      if (framed && topZ > 0) {
+        const z0 = storeyZ(c2, 0) + STACK.rise - STACK.slab, cap2 = topZ + STACK.slab;
+        s2.begin();
+        for (const [f0, f12] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s2.box(c2.f, f0, f12, 0, depth, z0, cap2, SLAB_HEX, true, true);
+        s2.box(c2.f, a0, a1, 0, depth, topZ, cap2, SLAB_HEX, true);
+        s2.commit();
+      }
+    }
+  }
+  var STAIR_STRIP = { out: 0.05, frame: 0.07, paneM: 0.95 };
+  var CANOPY = { side: 0.45, out: 0.7, thick: 0.14, over: 0.12, maxHeadM: 3.4 };
+  function readFront(c2, s2) {
+    const read = c2.postwarFront?.read;
+    if (!read) return;
+    const on = (o) => o.a0 > 0.04 && o.a1 < c2.f.len - 0.04;
+    for (const b of read.stairs) {
+      if (!on(b)) continue;
+      const z0 = c2.base + b.footM, z1 = c2.base + b.headM, fr = STAIR_STRIP.frame, out = STAIR_STRIP.out;
+      s2.begin();
+      s2.strip(c2.f, b.a0, b.a1, out, z0, z1, FRAME_HEX, out);
+      const panes = Math.max(1, Math.round((z1 - z0) / STAIR_STRIP.paneM)), high = (z1 - z0) / panes;
+      for (let i = 0; i < panes; i++) s2.strip(c2.f, b.a0 + fr, b.a1 - fr, out + 8e-3, z0 + i * high + fr / 2, z0 + (i + 1) * high - fr / 2, GLASS_HEX2, 4e-3);
+      s2.commit();
+    }
+    for (const o of read.openings) {
+      if (!o.door || !on(o) || o.headM > CANOPY.maxHeadM || !read.stairs.some((q2) => Math.min(q2.a1, o.a1) > Math.max(q2.a0, o.a0) && q2.footM > o.headM)) continue;
+      const z = c2.base + o.headM + CANOPY.over;
+      s2.begin();
+      s2.box(c2.f, Math.max(0.05, o.a0 - CANOPY.side), Math.min(c2.f.len - 0.05, o.a1 + CANOPY.side), 0, CANOPY.out, z, z + CANOPY.thick, SLAB_HEX, true);
+      s2.commit();
+    }
+    for (const b of read.balconies) {
+      if (!on(b)) continue;
+      const deck = c2.base + b.deckM, depth = b.framed ? STACK.framedDepth : STACK.depth;
+      s2.begin();
+      s2.box(c2.f, b.a0, b.a1, 0, depth, deck - STACK.slab, deck, SLAB_HEX, true);
+      if (b.door) balconyDoor(c2, s2, b.door.a0, b.door.a1, deck, c2.base + b.door.headM);
+      balconyFront(c2, s2, { a0: b.a0, a1: b.a1, deck, depth, front: b.front, hex: b.hex, framed: !!b.framed });
+      if (b.framed) for (const [f0, f12] of [[b.a0 - 0.1, b.a0], [b.a1, b.a1 + 0.1]]) s2.box(c2.f, f0, f12, 0, depth, deck - STACK.slab, Math.min(c2.top, deck + 2.6), SLAB_HEX, true, true);
+      s2.commit();
+    }
+  }
+  var STYLES = ["postwar", "modern"];
+  function floorBands(c2, s2) {
+    if (!c2.postwarFront?.bands) return;
+    const pitch = c2.postwarFront.bandPitchM;
+    for (let k = 0; k < Math.min(10, c2.layout.storeys); k++) {
+      const z = pitch ? c2.base + (k + 1) * pitch : storeyZ(c2, k);
+      drawClearBand(c2, s2, k, z - 0.11, z + 0.07, 0.06, "#dedbd2");
+    }
+  }
+  function windowPanels(c2, s2) {
+    const hex = c2.postwarFront?.panelHex;
+    if (!hex) return;
+    for (let k = 0; k < Math.min(8, c2.layout.storeys); k++) {
+      const below = k > 0 ? windowSpans(c2, k - 1) : [];
+      for (const w of windowSpans(c2, k)) {
+        const under = below.find((q2) => Math.abs(q2.x - w.x) < 1e-3), z0 = under ? under.z1 + 0.08 : storeyZ(c2, k) + 0.05, z1 = w.z0 - 0.06;
+        if (z1 - z0 < 0.3 || w.x - w.hw < 0.05 || w.x + w.hw > c2.f.len - 0.05) continue;
+        s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 8e-3, z0, z1, hex, 4e-3);
+      }
+    }
+  }
+  function closedGround(c2, s2) {
+    const front = c2.postwarFront, l = c2.layout;
+    if (!front?.ground || !front.groundHex || !c2.groundLevel || c2.shopfront) return;
+    const doors = new Set(l.doorBays), start = l.gridStartM ?? 0, axes2 = c2.openings?.upper.axes ?? [0.5], hex = front.groundHex, line = shadeHex2(hex, 0.8);
+    const spots = [];
+    for (let i = 0; i < l.bays; i++) if (!doors.has(i)) for (const a of axes2) spots.push(start + (i + a) * l.bayWidthM);
+    const pitch = l.bayWidthM / axes2.length, door = doorSpan(c2);
+    const leaf = (x, half, top2, grooves) => {
+      if (x - half < 0.12 || x + half > c2.f.len - 0.12 || door && Math.abs(x - door.x) < half + door.hw + 0.15 || s2.room() < 12 + grooves * 2) return;
+      s2.begin();
+      s2.strip(c2.f, x - half - 0.07, x + half + 0.07, 0.012, c2.base + 0.02, c2.base + top2 + 0.07, FRAME_HEX, 6e-3);
+      s2.strip(c2.f, x - half, x + half, 0.022, c2.base + 0.02, c2.base + top2, hex, 6e-3);
+      for (let g3 = 1; g3 <= grooves; g3++) {
+        const z = c2.base + top2 * g3 / (grooves + 1);
+        s2.strip(c2.f, x - half, x + half, 0.03, z - 0.012, z + 0.012, line, 4e-3);
+      }
+      s2.commit();
+    };
+    const light2 = (x) => {
+      const top2 = Math.min(2.1, l.groundM - 0.45), half = 0.32;
+      if (top2 < 1.5 || x - half < 0.12 || x + half > c2.f.len - 0.12 || s2.room() < 12) return;
+      s2.begin();
+      s2.strip(c2.f, x - half, x + half, 0.012, c2.base + top2 - 0.62, c2.base + top2, FRAME_HEX, 6e-3);
+      s2.strip(c2.f, x - half + 0.07, x + half - 0.07, 0.022, c2.base + top2 - 0.55, c2.base + top2 - 0.07, GLASS_HEX2, 6e-3);
+      s2.commit();
+    };
+    const top = Math.min(2.15, l.groundM - 0.35);
+    spots.forEach((x, i) => {
+      if (front.ground === "garages") {
+        if (pitch >= 2.5) leaf(x, Math.min(1.15, pitch * 0.4), top, 4);
+        else if (i % 2 === 0) leaf(x, 1, top, 4);
+      } else if (front.ground === "stores" && i % 2 === 0) leaf(x, 0.45, top, 0);
+      else light2(x);
+    });
+  }
+  var READ_FRONT = "postwar-read-front";
+  var POSTWAR_FRONT_COMPONENTS = [
+    { id: "postwar-balcony-stacks", styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => balconyStacks(c2, s2) },
+    { id: "postwar-floor-bands", styles: STYLES, p: 0, wide: true, build: (c2, s2) => floorBands(c2, s2) },
+    { id: "postwar-window-panels", styles: STYLES, p: 0, wide: true, build: (c2, s2) => windowPanels(c2, s2) },
+    { id: READ_FRONT, styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => readFront(c2, s2) },
+    { id: "postwar-closed-ground", styles: STYLES, p: 0, wide: true, street: true, build: (c2, s2) => closedGround(c2, s2) }
+  ];
+
   // src/canalRecall/retailLogos.ts
   var LOGOS = [
     { key: "ah", aspect: 864 / 910 },
@@ -20110,7 +20347,7 @@ ${HIGHLIGHT_GLSL}`
   }
 
   // src/canalRecall/postwarKit/components.ts
-  var STYLES = ["postwar", "modern", "tower"];
+  var STYLES2 = ["postwar", "modern", "tower"];
   var BAND = { depth: 1.3, slab: 0.18, rail: 1, inset: 0.3, maxStoreys: 8 };
   var ROUND = { steps: [[1.55, 0.75], [0.95, 1.25]], slab: 0.16, rail: 1, maxStoreys: 6 };
   var PROJECT = { halfW: 1.2, depth: 1.1, slab: 0.16, rail: 1, perStorey: 2, maxStoreys: 6 };
@@ -20290,210 +20527,16 @@ ${HIGHLIGHT_GLSL}`
     }
   }
   var POSTWAR_COMPONENTS = [
-    { id: "postwar-balcony-band", styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => balconyBand(c2, s2) },
-    { id: "postwar-round-balconies", styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => roundBalconies(c2, s2) },
-    { id: "postwar-projecting-balconies", styles: STYLES, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => projectingBalconies(c2, s2) },
-    { id: "postwar-arcade", styles: STYLES, p: 0, wide: true, street: true, group: "postwar-ground", build: (c2, s2) => arcade(c2, s2) },
-    { id: "postwar-dark-erkers", styles: STYLES, p: 0, wide: true, street: true, group: "oriel", build: (c2, s2) => darkErkers(c2, s2) },
-    { id: "postwar-white-erkers", styles: STYLES, p: 0, wide: true, street: true, group: "oriel", build: (c2, s2) => whiteErkers(c2, s2) },
-    { id: "postwar-brick-erkers", styles: STYLES, p: 0, wide: true, street: true, group: "oriel", build: (c2, s2) => brickErkers(c2, s2) },
-    { id: "postwar-stair-glazing", styles: STYLES, p: 0, wide: true, street: true, group: "postwar-stair", build: (c2, s2) => stairGlazing(c2, s2) }
+    { id: "postwar-balcony-band", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => balconyBand(c2, s2) },
+    { id: "postwar-round-balconies", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => roundBalconies(c2, s2) },
+    { id: "postwar-projecting-balconies", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => projectingBalconies(c2, s2) },
+    { id: "postwar-arcade", styles: STYLES2, p: 0, wide: true, street: true, group: "postwar-ground", build: (c2, s2) => arcade(c2, s2) },
+    { id: "postwar-dark-erkers", styles: STYLES2, p: 0, wide: true, street: true, group: "oriel", build: (c2, s2) => darkErkers(c2, s2) },
+    { id: "postwar-white-erkers", styles: STYLES2, p: 0, wide: true, street: true, group: "oriel", build: (c2, s2) => whiteErkers(c2, s2) },
+    { id: "postwar-brick-erkers", styles: STYLES2, p: 0, wide: true, street: true, group: "oriel", build: (c2, s2) => brickErkers(c2, s2) },
+    { id: "postwar-stair-glazing", styles: STYLES2, p: 0, wide: true, street: true, group: "postwar-stair", build: (c2, s2) => stairGlazing(c2, s2) }
   ];
   var POSTWAR_COMPONENT_IDS = new Set(POSTWAR_COMPONENTS.map((c2) => c2.id));
-
-  // src/canalRecall/postwarKit/fronts.ts
-  var POSTWAR_FRONTS_DEFAULT = true;
-  function postwarFrontsOn(search) {
-    try {
-      const g3 = globalThis;
-      const q2 = search ?? g3.location?.search;
-      if (q2) {
-        const v = new URLSearchParams(q2).get("postwarFronts");
-        if (v !== null && v !== "") return v !== "0";
-      }
-      if (search === void 0 && typeof g3.__canalRecallPostwarFronts === "boolean") return g3.__canalRecallPostwarFronts;
-      const e = search === void 0 ? g3.process?.env?.POSTWAR_FRONTS : void 0;
-      return e === void 0 || e === "" ? POSTWAR_FRONTS_DEFAULT : e !== "0";
-    } catch {
-      return POSTWAR_FRONTS_DEFAULT;
-    }
-  }
-  var FRONT_SHARES = {
-    "flat-1945": { balcony: 24 / 43, panelFront: 6 / 24, bands: 4 / 43, panels: 7 / 43 },
-    "flat-1965": { balcony: 7 / 11, panelFront: 6 / 7, bands: 3 / 11, panels: 2 / 11 },
-    "flat-1975": { balcony: 13 / 21, panelFront: 7 / 12, bands: 11 / 21, panels: 10 / 21 },
-    row: { balcony: 0, panelFront: 0, bands: 3 / 31, panels: 11 / 31 },
-    // 2026-12-23: 28 flats and 31 low houses of 1985-2004 whose front could be read, sampled the same way.
-    "flat-1985": { balcony: 10 / 28, panelFront: 3 / 10, bands: 1 / 28, panels: 4 / 28 },
-    "row-1985": { balcony: 0, panelFront: 0, bands: 2 / 31, panels: 1 / 31 }
-  };
-  var GROUND_SHARES = {
-    "flat-1945": { garages: 0, stores: 5 / 19, lights: 5 / 19 },
-    "flat-1955": { garages: 5 / 22, stores: 2 / 22, lights: 8 / 22 },
-    "flat-1965": { garages: 5 / 11, stores: 0, lights: 2 / 11 },
-    "flat-1975": { garages: 0, stores: 0, lights: 3 / 20 },
-    "flat-1985": { garages: 3 / 28, stores: 1 / 28, lights: 2 / 28 }
-  };
-  var DECK = { storeys: 6, lengthM: 35, depth: 1.2 };
-  var STACK = { halfW: 1.45, depth: 1.1, framedDepth: 0.75, slab: 0.18, rise: 0.08, rail: 1.05, barEvery: 0.21, barHalfW: 0.026, topRail: 0.08, maxStacks: 6, maxStoreys: 8, trisPerFloor: 84 };
-  var STACK_DOOR = { width: 0.9, frame: 0.08, foot: 0.32, out: 0.1 };
-  var SLAB_HEX = "#cfccc3";
-  var FRAME_HEX = "#efece4";
-  var GLASS_HEX2 = "#3b444a";
-  function stackAxes(count, doorAxis, most = STACK.maxStacks) {
-    if (count < 3) return [];
-    const door = doorAxis ?? Math.floor(count / 2), inner = (i) => i > 0 && i < count - 1;
-    if (count < 5) return [[door + 1, door - 1, 1].find(inner) ?? 1];
-    for (let every = 5; ; every += 5) {
-      const out = [];
-      for (let i = 1; i < count - 1; i++) {
-        const m = ((i - door) % every + every) % every;
-        if (m === 1 || m === every - 1) out.push(i);
-      }
-      if (out.length <= Math.max(2, most)) return out;
-    }
-  }
-  function balconyStacks(c2, s2) {
-    const front = c2.postwarFront;
-    if (!front?.balcony || !front.frontHex || c2.readBalconies || c2.layout.storeys < 2) return;
-    const row = windowSpans(c2, 0).sort((a, b) => a.x - b.x), door = doorSpan(c2);
-    const doorAxis = door && row.length ? row.reduce((best, w, i) => Math.abs(w.x - door.x) < Math.abs(row[best].x - door.x) ? i : best, 0) : null;
-    const floors = Math.min(STACK.maxStoreys, c2.layout.storeys);
-    if (front.balcony === "deck" && c2.f.len >= DECK.lengthM) {
-      for (let k = 0; k < c2.layout.storeys; k++) {
-        const z = storeyZ(c2, k);
-        if (z + STACK.rail > c2.top - 0.2 || s2.room() < 24) break;
-        s2.box(c2.f, 0.15, c2.f.len - 0.15, 0, DECK.depth, z - STACK.slab, z, SLAB_HEX, true);
-        s2.box(c2.f, 0.15, c2.f.len - 0.15, DECK.depth - 0.06, DECK.depth, z + 0.06, z + STACK.rail, front.frontHex, true, true);
-      }
-      return;
-    }
-    const most = Math.min(STACK.maxStacks, Math.floor(s2.room() / (floors * STACK.trisPerFloor + 40)));
-    if (most < 1) return;
-    const framed = front.balcony === "framed", depth = framed ? STACK.framedDepth : STACK.depth;
-    const back = shadeHex2(c2.wallHex, 0.62);
-    const casementRight = (x) => {
-      const cell = (x - (c2.layout.gridStartM ?? 0)) / c2.layout.bayWidthM / ((c2.openings?.upper.axes.length ?? 1) > 1 ? 1 : 2);
-      return cell - Math.floor(cell) > 0.5;
-    };
-    for (const axis of stackAxes(row.length, doorAxis, most)) {
-      const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
-      const half = Math.min(STACK.halfW, gap - 0.08);
-      if (half < row[axis].hw + 0.1) continue;
-      const a0 = x - half, a1 = x + half;
-      if (a0 < 0.1 || a1 > c2.f.len - 0.1) continue;
-      if (s2.room() < floors * STACK.trisPerFloor + 40) return;
-      let topZ = 0;
-      for (let k = 0; k < floors; k++) {
-        const w = windowSpans(c2, k).find((q2) => Math.abs(q2.x - x) < 1e-3), deck = storeyZ(c2, k) + STACK.rise, rail3 = deck + STACK.rail;
-        const ceiling = Math.min(deck + c2.layout.storeyM - STACK.slab, c2.top - 0.25);
-        if (!w || rail3 + 0.3 > ceiling) break;
-        s2.begin();
-        s2.box(c2.f, a0, a1, 0, depth, deck - STACK.slab, deck, SLAB_HEX, true);
-        if (framed) {
-          s2.strip(c2.f, a0, w.x - w.hw, 0.012, deck, ceiling, back, 4e-3);
-          s2.strip(c2.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 4e-3);
-          if (ceiling > w.z1 + 0.02) s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 4e-3);
-        }
-        const l = w.x - w.hw, r = w.x + w.hw, doorW = Math.min(STACK_DOOR.width, 2 * w.hw), fr = STACK_DOOR.frame, o = STACK_DOOR.out;
-        if (framed) s2.strip(c2.f, l, r, 0.012, deck, w.z0, back, 4e-3);
-        const onRight = front.casement ? casementRight(x) : x < (door?.x ?? c2.f.len / 2);
-        const d0 = onRight ? r - doorW : l, d1 = d0 + doorW, light2 = w.z1 - (w.z1 - w.z0) * 0.3;
-        s2.strip(c2.f, d0, d1, o, deck, w.z1, FRAME_HEX, o);
-        s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, deck + STACK_DOOR.foot, light2 - 0.03, GLASS_HEX2, 4e-3);
-        s2.strip(c2.f, d0 + fr, d1 - fr, o + 8e-3, light2 + 0.03, w.z1 - fr, GLASS_HEX2, 4e-3);
-        const side2 = (at, sign) => ({ x0: c2.f.x0 + c2.f.ux * at, y0: c2.f.y0 + c2.f.uy * at, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth });
-        const hex = front.frontHex, posts = (f8, from, to, out) => {
-          s2.strip(f8, from, to, out, rail3 - STACK.topRail, rail3, hex, 0.05);
-          const n = Math.max(1, Math.round((to - from) / STACK.barEvery));
-          for (let i = 0; i <= n; i++) {
-            const b = from + STACK.barHalfW + (to - from - 2 * STACK.barHalfW) * i / n;
-            s2.slope(f8, b - STACK.barHalfW, b + STACK.barHalfW, out - 0.01, out - 0.01, rail3 - STACK.topRail, deck, hex);
-          }
-        };
-        if (front.front === "panel") s2.box(c2.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail3, hex, true, true);
-        else {
-          posts(c2.f, a0, a1, depth);
-          s2.strip(c2.f, a0, a1, depth, deck + 0.07, deck + 0.11, hex, 0.02);
-        }
-        if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]]) {
-          if (front.front === "panel") s2.strip(side2(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail3, hex, 0.01);
-          else posts(side2(at, sign), 0.02, depth - 0.02, 0.01);
-        }
-        if (!s2.commit()) break;
-        topZ = ceiling;
-      }
-      if (framed && topZ > 0) {
-        const z0 = storeyZ(c2, 0) + STACK.rise - STACK.slab, cap2 = topZ + STACK.slab;
-        s2.begin();
-        for (const [f0, f12] of [[a0 - 0.1, a0], [a1, a1 + 0.1]]) s2.box(c2.f, f0, f12, 0, depth, z0, cap2, SLAB_HEX, true, true);
-        s2.box(c2.f, a0, a1, 0, depth, topZ, cap2, SLAB_HEX, true);
-        s2.commit();
-      }
-    }
-  }
-  var STYLES2 = ["postwar", "modern"];
-  function floorBands(c2, s2) {
-    if (!c2.postwarFront?.bands) return;
-    const pitch = c2.postwarFront.bandPitchM;
-    for (let k = 0; k < Math.min(10, c2.layout.storeys); k++) {
-      const z = pitch ? c2.base + (k + 1) * pitch : storeyZ(c2, k);
-      drawClearBand(c2, s2, k, z - 0.11, z + 0.07, 0.06, "#dedbd2");
-    }
-  }
-  function windowPanels(c2, s2) {
-    const hex = c2.postwarFront?.panelHex;
-    if (!hex) return;
-    for (let k = 0; k < Math.min(8, c2.layout.storeys); k++) {
-      const below = k > 0 ? windowSpans(c2, k - 1) : [];
-      for (const w of windowSpans(c2, k)) {
-        const under = below.find((q2) => Math.abs(q2.x - w.x) < 1e-3), z0 = under ? under.z1 + 0.08 : storeyZ(c2, k) + 0.05, z1 = w.z0 - 0.06;
-        if (z1 - z0 < 0.3 || w.x - w.hw < 0.05 || w.x + w.hw > c2.f.len - 0.05) continue;
-        s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 8e-3, z0, z1, hex, 4e-3);
-      }
-    }
-  }
-  function closedGround(c2, s2) {
-    const front = c2.postwarFront, l = c2.layout;
-    if (!front?.ground || !front.groundHex || !c2.groundLevel || c2.shopfront) return;
-    const doors = new Set(l.doorBays), start = l.gridStartM ?? 0, axes2 = c2.openings?.upper.axes ?? [0.5], hex = front.groundHex, line = shadeHex2(hex, 0.8);
-    const spots = [];
-    for (let i = 0; i < l.bays; i++) if (!doors.has(i)) for (const a of axes2) spots.push(start + (i + a) * l.bayWidthM);
-    const pitch = l.bayWidthM / axes2.length, door = doorSpan(c2);
-    const leaf = (x, half, top2, grooves) => {
-      if (x - half < 0.12 || x + half > c2.f.len - 0.12 || door && Math.abs(x - door.x) < half + door.hw + 0.15 || s2.room() < 12 + grooves * 2) return;
-      s2.begin();
-      s2.strip(c2.f, x - half - 0.07, x + half + 0.07, 0.012, c2.base + 0.02, c2.base + top2 + 0.07, FRAME_HEX, 6e-3);
-      s2.strip(c2.f, x - half, x + half, 0.022, c2.base + 0.02, c2.base + top2, hex, 6e-3);
-      for (let g3 = 1; g3 <= grooves; g3++) {
-        const z = c2.base + top2 * g3 / (grooves + 1);
-        s2.strip(c2.f, x - half, x + half, 0.03, z - 0.012, z + 0.012, line, 4e-3);
-      }
-      s2.commit();
-    };
-    const light2 = (x) => {
-      const top2 = Math.min(2.1, l.groundM - 0.45), half = 0.32;
-      if (top2 < 1.5 || x - half < 0.12 || x + half > c2.f.len - 0.12 || s2.room() < 12) return;
-      s2.begin();
-      s2.strip(c2.f, x - half, x + half, 0.012, c2.base + top2 - 0.62, c2.base + top2, FRAME_HEX, 6e-3);
-      s2.strip(c2.f, x - half + 0.07, x + half - 0.07, 0.022, c2.base + top2 - 0.55, c2.base + top2 - 0.07, GLASS_HEX2, 6e-3);
-      s2.commit();
-    };
-    const top = Math.min(2.15, l.groundM - 0.35);
-    spots.forEach((x, i) => {
-      if (front.ground === "garages") {
-        if (pitch >= 2.5) leaf(x, Math.min(1.15, pitch * 0.4), top, 4);
-        else if (i % 2 === 0) leaf(x, 1, top, 4);
-      } else if (front.ground === "stores" && i % 2 === 0) leaf(x, 0.45, top, 0);
-      else light2(x);
-    });
-  }
-  var POSTWAR_FRONT_COMPONENTS = [
-    { id: "postwar-balcony-stacks", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => balconyStacks(c2, s2) },
-    { id: "postwar-floor-bands", styles: STYLES2, p: 0, wide: true, build: (c2, s2) => floorBands(c2, s2) },
-    { id: "postwar-window-panels", styles: STYLES2, p: 0, wide: true, build: (c2, s2) => windowPanels(c2, s2) },
-    { id: "postwar-closed-ground", styles: STYLES2, p: 0, wide: true, street: true, build: (c2, s2) => closedGround(c2, s2) }
-  ];
 
   // src/canalRecall/facadeExtras.ts
   var BAR = 0.04;

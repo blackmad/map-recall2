@@ -759,7 +759,7 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   const rowWalls = ordered.filter(({ c }) => (c.rowDress || c.designMember || c.postwarKit || c.postwarFront) && isStreetWall(c)).length;
   // Stated joinery (row-sash, round 5) draws every upper window's frame and bars: its walls get that much more.
   const glazed = ordered.filter(({ c }) => c.rowDress?.glazing && isStreetWall(c)).length * EXTRA_BUDGET.rowGlazing;
-  const stacks = ordered.filter(({ c }) => c.postwarFront?.balcony && isStreetWall(c)).length * EXTRA_BUDGET.balconyStacks;
+  const stacks = ordered.filter(({ c }) => (c.postwarFront?.balcony || c.postwarFront?.read) && isStreetWall(c)).length * EXTRA_BUDGET.balconyStacks;
   // Stated 3D warehouse bays (row-warehouse-bay): scale budget by sub-fronts x sideBays so 7-bay warehouses (sideBays: 3)
   // and 5-gable pands never overflow and roll back their 3D frames, arches, sills, shutters and railings.
   const warehouseBays = ordered.filter(({ c }) => c.rowDress?.warehouseBays?.length && isStreetWall(c)).reduce((n, { c }) => n + c.rowDress!.warehouseBays!.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0), 0) * EXTRA_BUDGET.rowWarehouseBay;
@@ -848,7 +848,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   const street = isStreetWall(c), period = c.period ?? c.style, outer = sink.budget;
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
-  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) + (c.postwarFront?.balcony ? EXTRA_BUDGET.balconyStacks : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) + (c.readBay ? EXTRA_BUDGET.readBay : 0) : EXTRA_BUDGET.sideWall) - state.spent);
+  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) + (c.postwarFront?.balcony || c.postwarFront?.read ? EXTRA_BUDGET.balconyStacks : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) + (c.readBay ? EXTRA_BUDGET.readBay : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
   if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
   const kept = (id: string) => !replay || replay.used.has(id);

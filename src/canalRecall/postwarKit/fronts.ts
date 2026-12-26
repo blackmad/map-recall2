@@ -19,6 +19,7 @@ import type { ExtraContext, ExtraSink, WallComponent } from '../facadeExtraCore.
 import { doorSpan, drawClearBand, shadeHex, storeyZ, windowSpans } from '../facadeOrnaments.js';
 import { LATE_YEARS } from '../look/housingBlocks.js';
 import { hashSeed } from '../wallBays.js';
+import type { ReadStreet } from './readStreet.js';
 
 type FlagGlobals = { __canalRecallPostwarFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 export const POSTWAR_FRONTS_DEFAULT: boolean = true;
@@ -46,6 +47,8 @@ export type PostwarFront = {
   bandPitchM?: number;
   /** A closed ground storey (storage or garages, no homes) on the street side: what stands in its bare brick. */
   ground?: 'garages' | 'stores' | 'lights'; groundHex?: string;
+  /** This wall as a photo shows it (readStreet.ts), in the wall's own metres; its windows and doors are the mesher's. */
+  read?: Pick<ReadStreet, 'openings' | 'stairs' | 'balconies'>;
 };
 type Shares = { balcony: number; panelFront: number; bands: number; panels: number };
 /** Shares of the read fronts; french balconies (a rail on a window) are not a stack and are left out. */
@@ -138,6 +141,31 @@ export function stackAxes(count: number, doorAxis: number | null, most: number =
   }
 }
 
+/** A balcony door: its frame, a pane over a bottom panel, and a light over the leaf from `light`. */
+function balconyDoor(c: ExtraContext, s: ExtraSink, d0: number, d1: number, deck: number, head: number, light = head - (head - deck) * 0.2): void {
+  const fr = STACK_DOOR.frame, o = STACK_DOOR.out;
+  s.strip(c.f, d0, d1, o, deck, head, FRAME_HEX, o);
+  s.strip(c.f, d0 + fr, d1 - fr, o + 0.008, deck + STACK_DOOR.foot, light - 0.03, GLASS_HEX, 0.004);
+  s.strip(c.f, d0 + fr, d1 - fr, o + 0.008, light + 0.03, head - fr, GLASS_HEX, 0.004);
+}
+
+/** A balcony's front from its floor to the rail, and its two sides when it stands out from the wall. */
+function balconyFront(c: ExtraContext, s: ExtraSink, b: { a0: number; a1: number; deck: number; depth: number; front: 'bars' | 'panel'; hex: string; framed: boolean }): void {
+  const { a0, a1, deck, depth, front, hex, framed } = b, rail = deck + STACK.rail;
+  const side = (at: number, sign: number) => ({ x0: c.f.x0 + c.f.ux * at, y0: c.f.y0 + c.f.uy * at, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth });
+  const posts = (f: ExtraContext['f'], from: number, to: number, out: number) => {
+    s.strip(f, from, to, out, rail - STACK.topRail, rail, hex, 0.05);
+    const n = Math.max(1, Math.round((to - from) / STACK.barEvery));
+    for (let i = 0; i <= n; i++) { const b = from + STACK.barHalfW + (to - from - 2 * STACK.barHalfW) * i / n; s.slope(f, b - STACK.barHalfW, b + STACK.barHalfW, out - 0.01, out - 0.01, rail - STACK.topRail, deck, hex); }
+  };
+  if (front === 'panel') s.box(c.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail, hex, true, true);
+  else { posts(c.f, a0, a1, depth); s.strip(c.f, a0, a1, depth, deck + 0.07, deck + 0.11, hex, 0.02); }
+  if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]] as const) {
+    if (front === 'panel') s.strip(side(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail, hex, 0.01);
+    else posts(side(at, sign), 0.02, depth - 0.02, 0.01);
+  }
+}
+
 function balconyStacks(c: ExtraContext, s: ExtraSink): void {
   const front = c.postwarFront;
   if (!front?.balcony || !front.frontHex || c.readBalconies || c.layout.storeys < 2) return;
@@ -182,25 +210,12 @@ function balconyStacks(c: ExtraContext, s: ExtraSink): void {
         s.strip(c.f, w.x + w.hw, a1, 0.012, deck, ceiling, back, 0.004);
         if (ceiling > w.z1 + 0.02) s.strip(c.f, w.x - w.hw, w.x + w.hw, 0.012, w.z1, ceiling, back, 0.004);
       }
-      const l = w.x - w.hw, r = w.x + w.hw, doorW = Math.min(STACK_DOOR.width, 2 * w.hw), fr = STACK_DOOR.frame, o = STACK_DOOR.out;
+      const l = w.x - w.hw, r = w.x + w.hw, doorW = Math.min(STACK_DOOR.width, 2 * w.hw);
       if (framed) s.strip(c.f, l, r, 0.012, deck, w.z0, back, 0.004);
       const onRight = front.casement ? casementRight(x) : x < (door?.x ?? c.f.len / 2);
       const d0 = onRight ? r - doorW : l, d1 = d0 + doorW, light = w.z1 - (w.z1 - w.z0) * 0.3;
-      s.strip(c.f, d0, d1, o, deck, w.z1, FRAME_HEX, o);
-      s.strip(c.f, d0 + fr, d1 - fr, o + 0.008, deck + STACK_DOOR.foot, light - 0.03, GLASS_HEX, 0.004);
-      s.strip(c.f, d0 + fr, d1 - fr, o + 0.008, light + 0.03, w.z1 - fr, GLASS_HEX, 0.004);
-      const side = (at: number, sign: number) => ({ x0: c.f.x0 + c.f.ux * at, y0: c.f.y0 + c.f.uy * at, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth });
-      const hex = front.frontHex, posts = (f: ExtraContext['f'], from: number, to: number, out: number) => {
-        s.strip(f, from, to, out, rail - STACK.topRail, rail, hex, 0.05);
-        const n = Math.max(1, Math.round((to - from) / STACK.barEvery));
-        for (let i = 0; i <= n; i++) { const b = from + STACK.barHalfW + (to - from - 2 * STACK.barHalfW) * i / n; s.slope(f, b - STACK.barHalfW, b + STACK.barHalfW, out - 0.01, out - 0.01, rail - STACK.topRail, deck, hex); }
-      };
-      if (front.front === 'panel') s.box(c.f, a0, a1, depth - 0.05, depth, deck + 0.06, rail, hex, true, true);
-      else { posts(c.f, a0, a1, depth); s.strip(c.f, a0, a1, depth, deck + 0.07, deck + 0.11, hex, 0.02); }
-      if (!framed) for (const [at, sign] of [[a0, -1], [a1, 1]] as const) {
-        if (front.front === 'panel') s.strip(side(at, sign), 0, depth - 0.02, 0.01, deck + 0.06, rail, hex, 0.01);
-        else posts(side(at, sign), 0.02, depth - 0.02, 0.01);
-      }
+      balconyDoor(c, s, d0, d1, deck, w.z1, light);
+      balconyFront(c, s, { a0, a1, deck, depth, front: front.front ?? 'bars', hex: front.frontHex, framed });
       if (!s.commit()) break;
       topZ = ceiling;
     }
@@ -211,6 +226,43 @@ function balconyStacks(c: ExtraContext, s: ExtraSink): void {
       s.box(c.f, a0, a1, 0, depth, topZ, cap, SLAB_HEX, true);
       s.commit();
     }
+  }
+}
+
+/** The glass over a stair (m), measured on Lauernessestraat 13-15: three panes a storey between slim pale frames. */
+const STAIR_STRIP = { out: 0.05, frame: 0.07, paneM: 0.95 } as const;
+/** The slab over a street door (m). */
+const CANOPY = { side: 0.45, out: 0.7, thick: 0.14, over: 0.12, maxHeadM: 3.4 } as const;
+/** A photographed front's balconies, stair strips and door canopies (readStreet.ts), those that stand whole on this edge. */
+function readFront(c: ExtraContext, s: ExtraSink): void {
+  const read = c.postwarFront?.read;
+  if (!read) return;
+  const on = (o: { a0: number; a1: number }) => o.a0 > 0.04 && o.a1 < c.f.len - 0.04;
+  for (const b of read.stairs) {
+    if (!on(b)) continue;
+    const z0 = c.base + b.footM, z1 = c.base + b.headM, fr = STAIR_STRIP.frame, out = STAIR_STRIP.out;
+    s.begin();
+    s.strip(c.f, b.a0, b.a1, out, z0, z1, FRAME_HEX, out);
+    const panes = Math.max(1, Math.round((z1 - z0) / STAIR_STRIP.paneM)), high = (z1 - z0) / panes;
+    for (let i = 0; i < panes; i++) s.strip(c.f, b.a0 + fr, b.a1 - fr, out + 0.008, z0 + i * high + fr / 2, z0 + (i + 1) * high - fr / 2, GLASS_HEX, 0.004);
+    s.commit();
+  }
+  for (const o of read.openings) {
+    if (!o.door || !on(o) || o.headM > CANOPY.maxHeadM || !read.stairs.some(q => Math.min(q.a1, o.a1) > Math.max(q.a0, o.a0) && q.footM > o.headM)) continue;
+    const z = c.base + o.headM + CANOPY.over;
+    s.begin();
+    s.box(c.f, Math.max(0.05, o.a0 - CANOPY.side), Math.min(c.f.len - 0.05, o.a1 + CANOPY.side), 0, CANOPY.out, z, z + CANOPY.thick, SLAB_HEX, true);
+    s.commit();
+  }
+  for (const b of read.balconies) {
+    if (!on(b)) continue;
+    const deck = c.base + b.deckM, depth = b.framed ? STACK.framedDepth : STACK.depth;
+    s.begin();
+    s.box(c.f, b.a0, b.a1, 0, depth, deck - STACK.slab, deck, SLAB_HEX, true);
+    if (b.door) balconyDoor(c, s, b.door.a0, b.door.a1, deck, c.base + b.door.headM);
+    balconyFront(c, s, { a0: b.a0, a1: b.a1, deck, depth, front: b.front, hex: b.hex, framed: !!b.framed });
+    if (b.framed) for (const [f0, f1] of [[b.a0 - 0.1, b.a0], [b.a1, b.a1 + 0.1]]) s.box(c.f, f0, f1, 0, depth, deck - STACK.slab, Math.min(c.top, deck + 2.6), SLAB_HEX, true, true);
+    s.commit();
   }
 }
 
@@ -296,13 +348,17 @@ function closedGround(c: ExtraContext, s: ExtraSink): void {
   });
 }
 
+const READ_FRONT = 'postwar-read-front';
+/** The only parts on a photographed front: its own, and the pale edge of a flat roof. */
+export const READ_FRONT_EXTRAS: readonly string[] = [READ_FRONT, 'white-fascia'];
 /** Never dice: a block's drawn front (threeBuildingFeatures.ts) forces the ones it has. */
 export const POSTWAR_FRONT_COMPONENTS: readonly WallComponent[] = [
   { id: 'postwar-balcony-stacks', styles: STYLES, p: 0, wide: true, street: true, group: 'balcony', build: (c, s) => balconyStacks(c, s) },
   { id: 'postwar-floor-bands', styles: STYLES, p: 0, wide: true, build: (c, s) => floorBands(c, s) },
   { id: 'postwar-window-panels', styles: STYLES, p: 0, wide: true, build: (c, s) => windowPanels(c, s) },
+  { id: READ_FRONT, styles: STYLES, p: 0, wide: true, street: true, group: 'balcony', build: (c, s) => readFront(c, s) },
   { id: 'postwar-closed-ground', styles: STYLES, p: 0, wide: true, street: true, build: (c, s) => closedGround(c, s) },
 ];
-export const postwarFrontIds = (f: PostwarFront): string[] => [...(f.balcony ? ['postwar-balcony-stacks'] : []), ...(f.bands ? ['postwar-floor-bands'] : []), ...(f.panelHex ? ['postwar-window-panels'] : []), ...(f.ground ? ['postwar-closed-ground'] : [])];
+export const postwarFrontIds = (f: PostwarFront): string[] => [...(f.balcony ? ['postwar-balcony-stacks'] : []), ...(f.bands ? ['postwar-floor-bands'] : []), ...(f.panelHex ? ['postwar-window-panels'] : []), ...(f.read ? [READ_FRONT] : []), ...(f.ground ? ['postwar-closed-ground'] : [])];
 /** The dice a post-war front replaces: other balconies, access decks, floor bands of any year, flower boxes. */
 export const POSTWAR_FRONT_REPLACES: ReadonlySet<string> = new Set(['balcony-slabs', 'glass-balconies', 'gallery-walkway', 'floor-slab-edges', 'flower-boxes']);

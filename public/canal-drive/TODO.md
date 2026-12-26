@@ -1206,11 +1206,12 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
 - **Post-war housing, left over** (fronts shipped 2026-12-23, HISTORY; sample and readings in `scripts/postwar-fronts/`): stair
-  doors and garages stand above the pavement where the wall's foot shows; the bay beside a stair door keeps its house window; stair glazing is not drawn; low rows
+  doors and garages stand above the pavement where the wall's foot shows; the bay beside a stair door keeps its house window; only the Lauernessestraat block has its street front from photos
+  (HISTORY 2026-12-26: `scripts/postwar-fronts/street-fronts.json`; 1,215 more photos for 80 % of the city's flats wait for their balconies and stairs); low rows
   have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
   ribbons) are unchanged, so the homes whose photo reads plaster or concrete keep narrow windows (about 5,200 more since the photo wall
   colours): they need a smooth twin of the post-war cells, and the atlas is full. Wall colours belong to the finish item above.
-  End walls are read from photos in Amsterdam (HISTORY 2026-12-25); the towns around it keep a draw per block (12,800 walls). Not drawn: brick chimney breasts, stair glazing in one strip,
+  End walls are read from photos in Amsterdam (HISTORY 2026-12-25); the towns around it keep a draw per block (12,800 walls). Not drawn: brick chimney breasts,
   round windows. Not found by the reader: some small and ribbon windows. The ends of flats that stand alone keep a full front.
   Which flat has balconies is still drawn by share, except on the 100 or so fronts read by eye: reading them per building from photos is the next real gain.
 - **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,800 plain walls on custom models are not yet compared with a

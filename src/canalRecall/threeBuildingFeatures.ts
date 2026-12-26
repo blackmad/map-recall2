@@ -81,6 +81,7 @@ import { deckFloorM, isPassageDeck } from './passageFloors.js';
 import { wholeWindowsOn } from './partyWallStoreys.js';
 import { postwarStoreys } from './look/postwarWindows.js';
 import { parseReadEnd } from './postwarKit/endWalls.js';
+import { parseReadStreet, postwarStreetsOn } from './postwarKit/readStreet.js';
 import { DECK, levelRunBands, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn, withClosedGround } from './postwarKit/fronts.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
@@ -759,6 +760,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     const front = building.shop || building.shopfront || minHeightM > 0.5 || building.postwarGrid.old || building.plainLayer === undefined ? drawn : withClosedGround(drawn, year, storeys, seed);
     if (building.readBalconies) { delete front.balcony; delete front.front; delete front.frontHex; }
     if (front.balcony && building.postwarGrid.casement) front.casement = true;
+    // A photographed street front (postwarKit/readStreet.ts): drawn on its own wall, without the bands the block drew.
+    const read = typeof p.readStreet === 'string' && !building.shop && !building.shopfront && !building.readBalconies && building.plainLayer !== undefined && postwarStreetsOn() ? parseReadStreet(p.readStreet) : null;
+    if (read) { building.readStreet = read; delete front.bands; }
     building.postwarFront = front;
     const ids = postwarFrontIds(front);
     if (ids.length) building.registerForce = [...(building.registerForce ?? []), ...ids];
