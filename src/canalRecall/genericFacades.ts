@@ -37,6 +37,7 @@ import { pandAreaOf, wholePandId } from './splitPands.js';
 import { measuredWallForYear, measuredWallsEnabled } from './look/measuredWalls.js';
 import { decodeWallRows, decodeWallRunHexes } from './look/wallRows.js';
 import { wallRunsOn } from './look/wallFamilies.js';
+import { rowFrontFor } from './houseLine/rowFront.js';
 import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PERIOD_FROM, materialWallDisplayPrior, type ContextualBuildingColour } from './look/palette.js';
 import { BUILDING_FACT_ZOOM, BUILDING_TYPES, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
 
@@ -228,6 +229,9 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
     }
     return (features: Feature[]) => {
       if (!rows) return;
+      // Runs with a described house: that house draws only the bands its record states, so its neighbours roll none either.
+      const statedRuns = new Set<string>();
+      if (runs && wallRows) for (const [id, run] of wallRows) if (rowFrontFor(id)) statedRuns.add(run);
       for (const feature of features) {
         const drawnId = String(feature.properties?.id ?? ''), id = wholePandId(feature.properties);
         const row = rows[shortBuildingId(drawnId)] ?? rows[shortBuildingId(id)];
@@ -240,7 +244,7 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
         // New buildings stored in pieces can miss a facts row, but their pieces state the register's year.
         else if (id !== drawnId && plausibleYear(Number(feature.properties?.year))) feature.properties.constructionYear = Number(feature.properties.year);
         const run = runs && wallRows ? wallRows.get(shortBuildingId(id)) : undefined;
-        if (run) { feature.properties.wallRun = run; const hex = runWalls?.get(run); if (hex) feature.properties.wallRunHex = hex; }
+        if (run) { feature.properties.wallRun = run; const hex = runWalls?.get(run); if (hex) feature.properties.wallRunHex = hex; if (statedRuns.has(run)) feature.properties.wallRunStated = true; }
         // The pieces of one building draw one wall, as the houses of a run do.
         else if (runs && id !== drawnId) feature.properties.wallRun = id;
       }

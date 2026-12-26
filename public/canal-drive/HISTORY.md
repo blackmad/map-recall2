@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Floor bands beside described houses (2026-12-26)
+
+- **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described
+  house draws only the bands its record states; its neighbours in the same wall run still rolled their own.
+- **Fix:** a run that holds a described house rolls no bands at all (`runStated`, stamped by `constructionYearEnricher`). A band a register or record states still draws. The tile
+  went to 170 breaks, below the old count. In the city 840 runs hold a described house, with 1,885 other houses beside them.
+
 ## Van Vloten, Meeuwenlaan 128 (2026-12-26)
 
 - One pand (0363100012095789, 1952), three parts that share nothing: a glass showroom bent round the corner, a tiled box, and a hall of concrete frames with metal cladding. The generic
