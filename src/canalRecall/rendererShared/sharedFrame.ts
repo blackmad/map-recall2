@@ -279,7 +279,8 @@ export class SharedFrame {
   private lightStreets(s: StreetLights): void {
     this.streetLights = s;
     for (const light of s.lights) this.scene.add(light);
-    const [ox, oy] = mercatorOfLngLat(4.9, 52.37), u = mercatorUnitsPerMetre(oy);
+    // The layers' metres are the map's (mean earth radius, engine/cameraMap.ts), 0.1 % off this frame's: 0.8 m at the Magere Brug.
+    const [ox, oy] = mercatorOfLngLat(4.9, 52.37), u = 1 / (2 * Math.PI * 6371008.8 * Math.cos(52.37 * Math.PI / 180));
     const place = [u, 0, 0, 0, 0, -u, 0, 0, 0, 0, u, 0, ox, oy, 0, 1];
     this.register('street-lights', { root: s.root, mercatorFromLocal: () => place, beforeRender: ctx => {
       const e = ctx.frame.eye;
