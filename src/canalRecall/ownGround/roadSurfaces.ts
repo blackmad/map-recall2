@@ -1104,6 +1104,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const onCoverDeck = (x: number, y: number) => coverDecks.size > 0 && index.findAll(x, y).some(j => coverDecks.has(j));
   /** Ground polygons and their kerbs: the passage floor under a roof, else the street. */
   const groundHeight: HeightFn = covers ? (x, y) => { const f = covers.floor(x, y); return f === f ? f : streetHeight(x, y); } : streetHeight;
+  /** Under a path that lies up on a railway bridge: that path used to cut the street into short pieces, and whole it needs rounder triangles. */
+  const railwayPathsOn = input.onRailway ? deckBoxes.filter(({ k }) => onRailway(k)) : [];
+  const underRailway = (flat: ArrayLike<number>): boolean => { if (!railwayPathsOn.length) return false; const b = boxOfFlat(flat); return railwayPathsOn.some(({ box: o }) => o[0] < b[2] && o[2] > b[0] && o[1] < b[3] && o[3] > b[1]); };
   /** The pieces in a strip: its floor up to its edges (a vertex on the wall line takes the floor, not the street). */
   const floorHeight: HeightFn = covers ? (x, y) => { const f = covers.floor(x, y, COVER_EDGE_REACH_M); return f === f ? f : streetHeight(x, y); } : streetHeight;
   const atBridge = (flat: ArrayLike<number>): boolean => { if (!input.rounderNear?.length) return false; const b = boxOfFlat(flat); return input.rounderNear.some(o => o[0] - AT_BRIDGE_M < b[2] && o[2] + AT_BRIDGE_M > b[0] && o[1] - AT_BRIDGE_M < b[3] && o[3] + AT_BRIDGE_M > b[1]); };
@@ -1211,7 +1214,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
     // The street under a canal bridge and the ground beside it (rounderNear).
-    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && atBridge(flat) ? flipThin(c, q, height) : q);
+    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && (atBridge(flat) || underRailway(flat)) ? flipThin(c, q, height) : q);
+    // Under a path up on a railway bridge the street keeps the pieces that path used to cut it into: whole, ear clipping spans it with long thin triangles.
+    if (rec.h === 0 && underRailway(flat)) {
+      const b = boxOfFlat(flat), over = railwayPathsOn.filter(({ box: o }) => o[0] < b[2] && o[2] > b[0] && o[1] < b[3] && o[3] > b[1]).map(l => index.ringsOf(l.k));
+      pieces = (pieces ?? [[...index.ringsOf(k)] as Vec2[][]]).flatMap(p => { const out = cutUnderDecks(p, over); return out ? [...out, ...clipToRings(p, over)] : [p]; });
+    }
     // A ground polygon that comes up through a standing deck: its part under that deck is drawn by itself and cut at the deck.
     if (rec.h === 0 && standingDecks.length) {
       const box = boxOfFlat(flat), over = standingDecks.filter(l => l.box[0] < box[2] && l.box[2] > box[0] && l.box[1] < box[3] && l.box[3] > box[1] && !pitted(l.k)).map(l => index.ringsOf(l.k));
