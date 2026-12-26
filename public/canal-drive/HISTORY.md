@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The workers let go of their raw data when idle, on touch (2026-12-26)
+
+- **Why:** iOS counts the workers towards the page's 2 GB, and a forced clean-up in the iPhone simulator returned only a quarter of 1.3 GB: most of it is really held.
+- **What was held:** the ground worker kept the relief, water, streets and parks round the rider for the next cell it builds, but with ready-made ground near cells need none of it. The building worker kept every decoded cell after the page had its buildings.
+- **Now** both drop them after 2.5 s with nothing asked (`ownGround/groundRest.ts`, `world/worldCells.ts` `restSoon`). What is needed again comes from the browser's cache. `?groundRest=0`, `?cellRest=0` keep it; desktops keep it anyway, and so does a ground worker without ready-made ground.
+- **Measured** on a phone-sized ride in Chromium after 30 s: ground worker 69 to 23 MB, building worker 65 to 35. Safari's engine on Linux, three pairs of 44 s: peaks 2,340 / 2,304 / 2,283 before, 2,125 / 2,248 / 2,313 after, about 80 MB lower on average with one pair the other way. Moved 1.5 km after the rest, the two far blocks that were built anew had the same triangles.
+
 ## Large tables are data, not program code (2026-12-26)
 
 - **Why:** still the iPhone's 2 GB. A memory snapshot of the iPhone simulator, 1.5 s into a ride, showed 94 of 276 MB as compiled functions. The landmark catalogue (4.7 MB), the ordinary buildings (1.6 MB), the crossings and the wall colours were imported as `.json`, which esbuild writes out as object literals: Safari compiles them, runs them once and keeps the result.
