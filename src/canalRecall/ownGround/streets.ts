@@ -79,7 +79,7 @@ export interface MarkingStats { stopLines: number; giveWays: number; teeth: numb
  * surface) but stay in the junction graph; node fills and corner patches are skipped where the node lies in a
  * polygon; paint, rails and painted lane ribbons are kept only over carriageway polygons (`index.onRoad`).
  */
-export interface RoadsOption { index: RoadIndex; covered: ReadonlySet<number>; /** What the orthophoto backs (photoEvidence.ts): given, a lane ribbon draws only on its red runs. */ evidence?: PhotoEvidence }
+export interface RoadsOption { index: RoadIndex; covered: ReadonlySet<number>; /** What the orthophoto backs (photoEvidence.ts): given, a lane ribbon draws only on its red runs. */ evidence?: PhotoEvidence; /** On a surveyed paved yard (courtyards-v1): a band gives way to it, both lie at the same height. */ yard?: (x: number, y: number) => boolean }
 
 export interface LocalWay { id: number; tags: Record<string, string>; points: Vec2[]; section: CrossSection; bw?: BgtWidthDm }
 
@@ -491,7 +491,7 @@ export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: 
       // rijbaan for the rest fails the 80 % coverWays rule) keeps its band only off the survey: inside it the polygons
       // of any class are the surface (lane roads-lanes 2026-10-23, R2: a red band kept over the rijbaan drew a second
       // cycle lane across De Clercqstraat's east arm, 133 m² of band and 98 m² of red pieces the photo shows grey).
-      if (bgt) { const cc = coverCuts(w, band, bgt.index); if (cc.length) { clipped.bandStations += cc.length; cuts = [...cuts, ...cc]; } }
+      if (bgt) { const cc = coverCuts(w, band, bgt); if (cc.length) { clipped.bandStations += cc.length; cuts = [...cuts, ...cc]; } }
       out.stats.trims += cuts.length;
       const pieces = cuts.length ? cutIntervals(w.points, cuts).filter(pc => carriage || keepPathPiece(w, pc)) : [w.points];
       const from = m.indices.length;
@@ -500,7 +500,7 @@ export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: 
         for (const piece of pieces) {
           if (piece.length < 2) continue;
           ribbon(m, piece, band.offset, band.width, height, top, { step, across: acrossOf(band.width) });
-          if (bgt) clipped.bandTris += dropOnSurvey(m, from, bgt.index, isBridgeWay(w));
+          if (bgt) clipped.bandTris += dropOnSurvey(m, from, bgt, isBridgeWay(w));
           // Kerb face toward the carriageway (both sides for a mapped sidewalk).
           const inner = band.offset - Math.sign(band.offset || 1) * band.width / 2;
           if (band.kerb === 'both') {
@@ -524,7 +524,7 @@ export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: 
         if (piece.length < 2) continue;
         ribbon(m, piece, band.offset, band.width, height, lift, { step, across: acrossOf(band.width) });
       }
-      if (bgt) clipped.bandTris += dropOnSurvey(m, from, bgt.index, isBridgeWay(w));
+      if (bgt) clipped.bandTris += dropOnSurvey(m, from, bgt, isBridgeWay(w));
       // Paths meeting only paths join with a small round fill (no junction polygon is built for them).
       if (!carriage && band.offset === 0) {
         for (const p of [w.points[0], w.points[w.points.length - 1], ...w.points]) {
@@ -532,7 +532,7 @@ export function buildStreets(ways: readonly LocalWay[], height: HeightFn, opts: 
           if (!n || n.ways.size < 2 || n.arms.length) continue;
           // roads-v1: on the survey the polygons are the join (a disc there was a blob of another surface; a red one on
           // the rijbaan, De Clercqstraat, R2 2026-10-23).
-          if (bgt && bgt.index.classAt(p[0], p[1], isBridgeWay(w)) !== null) continue;
+          if (bgt && (bgt.index.classAt(p[0], p[1], isBridgeWay(w)) !== null || (!isBridgeWay(w) && bgt.yard?.(p[0], p[1])))) continue;
           const k = `${key(p)}:${band.surface}:${band.width.toFixed(1)}`;
           if (discDone.has(k)) continue;
           discDone.add(k);
@@ -743,14 +743,16 @@ function chop(pts: readonly Vec2[], len: number): Vec2[][] {
  * lies under the band (dropOnSurvey then takes the triangles still reaching over a polygon): the survey is the surface there (R2, 2026-10-23: before, a red band yielded only to
  * a polygon of its own kind and lay over the rijbaan as a second lane).
  */
-function coverCuts(w: LocalWay, band: Band, index: RoadIndex): [number, number][] {
+function coverCuts(w: LocalWay, band: Band, { index, yard }: RoadsOption): [number, number][] {
   const st = stations(w.points), total = st[st.length - 1], bridge = isBridgeWay(w), cuts: [number, number][] = [];
   for (let s = 0; s <= total; s += 1) {
     const t = Math.min(s, total), p = pointAt(w.points, st, t), q = pointAt(w.points, st, Math.min(total, t + 0.5)), r = pointAt(w.points, st, Math.max(0, t - 0.5));
     const nl = leftOf(dirOf(r, q));
     // The axis and the lines a sixth and a third of the width either side: a band whose axis runs in a survey gap
     // beside a polygon (De Clercqstraat's east arm, between the tram rijbaan and the fietspad) is not drawn half over it.
-    if ([0, 1 / 6, -1 / 6, 1 / 3, -1 / 3].some(k => index.classAt(p[0] + nl[0] * (band.offset + k * band.width), p[1] + nl[1] * (band.offset + k * band.width), bridge) !== null)) cuts.push([s - 0.5, s + 0.5]);
+    const across = [0, 1 / 6, -1 / 6, 1 / 3, -1 / 3].map((k): Vec2 => [p[0] + nl[0] * (band.offset + k * band.width), p[1] + nl[1] * (band.offset + k * band.width)]);
+    // A paved yard takes it where it has most of the width: a drive may run along a yard's edge.
+    if (across.some(([x, y]) => index.classAt(x, y, bridge) !== null) || (yard && !bridge && across.filter(([x, y]) => yard(x, y)).length >= 3)) cuts.push([s - 0.5, s + 0.5]);
   }
   return cuts;
 }
@@ -770,12 +772,13 @@ export function discOnSurvey(p: Vec2, r: number, index: RoadIndex, bridge: boole
   return false;
 }
 
-function dropOnSurvey(m: MeshArrays, from: number, index: RoadIndex, bridge: boolean): number {
+function dropOnSurvey(m: MeshArrays, from: number, { index, yard }: RoadsOption, bridge: boolean): number {
   const idx = m.indices, p = m.positions;
   let w = from, dropped = 0;
   for (let t = from; t < idx.length; t += 3) {
     const A = idx[t] * 3, B = idx[t + 1] * 3, C = idx[t + 2] * 3;
-    if (index.classAt((p[A] + p[B] + p[C]) / 3, (p[A + 1] + p[B + 1] + p[C + 1]) / 3, bridge) !== null) { dropped++; continue; }
+    const x = (p[A] + p[B] + p[C]) / 3, y = (p[A + 1] + p[B + 1] + p[C + 1]) / 3;
+    if (index.classAt(x, y, bridge) !== null || (!bridge && yard?.(x, y))) { dropped++; continue; }
     if (w !== t) { idx[w] = idx[t]; idx[w + 1] = idx[t + 1]; idx[w + 2] = idx[t + 2]; }
     w += 3;
   }
