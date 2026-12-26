@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-29-41",
+ "pand": "0363100012159514",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "yellow-fields",
+  "iron-balconies",
+  "wide-windows",
+  "street-gables",
+  "tall-shops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 337,
+   "lengthM": 48.2,
+   "centre": [
+    4.8767097,
+    52.3575515
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_10-47-04_00292",
+   "capturedAt": "2025-07-30T10:55:01Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-fields",
+     "kind": "other",
+     "where": "round fields of yellow brick over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00292",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00292",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "wide-windows",
+     "kind": "other",
+     "where": "wide windows of three lights behind long balconies",
+     "approxSizeM": [
+      2.4,
+      2.7
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00292",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "one great gable shared by two houses",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00292",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "tall-shops",
+     "kind": "other",
+     "where": "painted shop fronts two storeys high with a row of small windows on top",
+     "approxSizeM": [
+      6,
+      5.2
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00292",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00292",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

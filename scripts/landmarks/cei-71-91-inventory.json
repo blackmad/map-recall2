@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "cei-71-91",
+ "pand": "0363100012236508",
+ "brief": "scripts/landmarks/ceintuur-odd-builder.ts",
+ "signature": [
+  "street-gables",
+  "brick-towers",
+  "white-wooden-bays",
+  "white-stripes",
+  "white-hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 168,
+   "lengthM": 50.4,
+   "centre": [
+    4.8904808,
+    52.3528364
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001063_pano_0000_000169",
+   "capturedAt": "2019-01-18T07:34:29.567750Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "broad curved gables beside narrow pointed ones",
+     "approxSizeM": [
+      5.5,
+      3
+     ],
+     "seenIn": "TMX7316010203-001063_pano_0000_000169",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "brick-towers",
+     "kind": "other",
+     "where": "two raised brick towers with a white edge",
+     "approxSizeM": [
+      3,
+      4
+     ],
+     "seenIn": "TMX7316010203-001063_pano_0000_000169",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays over the shops",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "TMX7316010203-001063_pano_0000_000169",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "TMX7316010203-001063_pano_0000_000169",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "TMX7316010203-001063_pano_0000_000169",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-001063_pano_0000_000169",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

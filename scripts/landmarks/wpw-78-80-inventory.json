@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-78-80",
+ "pand": "0363100012158971",
+ "brief": "scripts/landmarks/willemspark-even-builder.ts",
+ "signature": [
+  "basement-homes",
+  "yellow-bands",
+  "street-gables",
+  "round-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 103,
+   "lengthM": 21.1,
+   "centre": [
+    4.8743073,
+    52.3571723
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_11-08-35_00469",
+   "capturedAt": "2025-07-30T11:18:34Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "basement-homes",
+     "kind": "other",
+     "where": "homes a few steps up, with small dark basement windows under them",
+     "approxSizeM": [
+      5.6,
+      1.6
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "yellow-bands",
+     "kind": "other",
+     "where": "thin bands of yellow brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "small stepped brick gables between slate dormers",
+     "approxSizeM": [
+      2,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "round-corner",
+     "kind": "other",
+     "where": "narrow front at both cut-off corners",
+     "approxSizeM": [
+      2.7,
+      9.8
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00469",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-119-133",
+ "pand": "0363100012236239",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "basement-homes",
+  "white-stripes",
+  "white-porches",
+  "white-cornices",
+  "street-gables",
+  "white-wooden-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 336,
+   "lengthM": 53.8,
+   "centre": [
+    4.8725382,
+    52.3564147
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00263",
+   "capturedAt": "2025-07-30T12:11:39Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "basement-homes",
+     "kind": "other",
+     "where": "homes a few steps up, with small dark basement windows under them",
+     "approxSizeM": [
+      5.6,
+      1.6
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00263",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00263",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-porches",
+     "kind": "other",
+     "where": "white stone frames with a pediment round the front doors",
+     "approxSizeM": [
+      1.4,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00263",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00263",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "black and brown gables with shoulders",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00263",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays over the shops",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00263",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

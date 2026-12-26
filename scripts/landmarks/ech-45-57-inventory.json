@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ech-45-57",
+ "pand": "0363100012164501",
+ "brief": "scripts/landmarks/constantijn-builder.ts",
+ "signature": [
+  "black-corner",
+  "street-gables",
+  "white-stripes",
+  "iron-balconies",
+  "awnings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 247,
+   "lengthM": 40.5,
+   "centre": [
+    4.8748686,
+    52.3636969
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00749",
+   "capturedAt": "2025-07-31T09:17:45Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-corner",
+     "kind": "other",
+     "where": "black painted corner house with white stripes and a stepped gable",
+     "approxSizeM": [
+      15,
+      13
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00749",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped, notched and pointed red gables",
+     "approxSizeM": [
+      3.6,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00749",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00749",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00749",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "red, yellow and green awnings",
+     "approxSizeM": [
+      4,
+      0.7
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00749",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00749",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

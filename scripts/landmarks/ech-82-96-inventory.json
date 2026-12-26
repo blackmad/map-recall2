@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "ech-82-96",
+ "pand": "0363100012162951",
+ "brief": "scripts/landmarks/constantijn-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-wooden-bays",
+  "white-stripes",
+  "white-corner-bays",
+  "iron-balconies",
+  "carved-stones"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 67,
+   "lengthM": 41.6,
+   "centre": [
+    4.8748349,
+    52.363057
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001500_pano_0000_001336",
+   "capturedAt": "2019-12-09T09:21:11.553930Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "round, curved and square red gables",
+     "approxSizeM": [
+      2.2,
+      2.8
+     ],
+     "seenIn": "TMX7316010203-001500_pano_0000_001336",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays over the shops",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "TMX7316010203-001500_pano_0000_001336",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "TMX7316010203-001500_pano_0000_001336",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-corner-bays",
+     "kind": "other",
+     "where": "narrow white front with a window on every floor at the cut-off corner",
+     "approxSizeM": [
+      1.9,
+      9
+     ],
+     "seenIn": "TMX7316010203-001500_pano_0000_001336",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-001500_pano_0000_001336",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "carved-stones",
+     "kind": "other",
+     "where": "white carved stones on the blank half of the corner walls",
+     "approxSizeM": [
+      1.1,
+      2
+     ],
+     "seenIn": "TMX7316010203-001500_pano_0000_001336",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-001500_pano_0000_001336",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-30-44",
+ "pand": "0363100012164761",
+ "brief": "scripts/landmarks/willemspark-even-builder.ts",
+ "signature": [
+  "basement-homes",
+  "white-stripes",
+  "iron-balconies",
+  "white-cornices",
+  "street-gables",
+  "tall-shops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 156,
+   "lengthM": 53.2,
+   "centre": [
+    4.8764177,
+    52.3576685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_10-47-04_00295",
+   "capturedAt": "2025-07-30T10:55:02Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "basement-homes",
+     "kind": "other",
+     "where": "homes a few steps up, with small dark basement windows under them",
+     "approxSizeM": [
+      5.6,
+      1.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00295",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00295",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00295",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00295",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "broad straight gable with a square head",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00295",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "tall-shops",
+     "kind": "other",
+     "where": "painted shop fronts two storeys high with a row of small windows on top",
+     "approxSizeM": [
+      6,
+      5.2
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00295",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00295",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

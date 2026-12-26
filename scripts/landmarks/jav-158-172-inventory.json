@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "jav-158-172",
+ "pand": "0363100012107867",
+ "brief": "scripts/landmarks/java-2-builder.ts",
+ "signature": [
+  "wide-windows",
+  "dark-stair-strip",
+  "porch-lintels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 13,
+   "lengthM": 44.2,
+   "centre": [
+    4.9419583,
+    52.3634023
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_00993",
+   "capturedAt": "2025-09-26T07:55:08Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "wide-windows",
+     "kind": "other",
+     "where": "wide white windows in several lights",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_00993",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "dark-stair-strip",
+     "kind": "other",
+     "where": "strip of darker brick with small windows",
+     "approxSizeM": [
+      2.25,
+      13
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_00993",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "porch-lintels",
+     "kind": "other",
+     "where": "white lintels over the front doors",
+     "approxSizeM": [
+      3.7,
+      0.42
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_00993",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_00993",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-103-117",
+ "pand": "0363100012167399",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "round-gable",
+  "iron-balconies",
+  "white-cornices",
+  "white-hoist-dormers",
+  "corbelled-bays",
+  "timber-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 336,
+   "lengthM": 55.0,
+   "centre": [
+    4.873268,
+    52.3566134
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00252",
+   "capturedAt": "2025-07-30T12:11:33Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-gable",
+     "kind": "other",
+     "where": "gable with a round head and a hoisting beam",
+     "approxSizeM": [
+      4,
+      4.3
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00252",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00252",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00252",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00252",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "corbelled-bays",
+     "kind": "other",
+     "where": "white bays on stone corbels with an iron balcony on top",
+     "approxSizeM": [
+      1.6,
+      2.4
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00252",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "timber-gables",
+     "kind": "other",
+     "where": "broad timbered gable",
+     "approxSizeM": [
+      7.7,
+      3.6
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00252",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "basement-homes",
+     "kind": "other",
+     "where": "homes a few steps up, with small dark basement windows under them",
+     "approxSizeM": [
+      5.6,
+      1.6
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00252",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}
