@@ -1,0 +1,44 @@
+== 8a2fee1ea 52.324622,4.95899
+4_-6 52.324622,4.95899 | as it is
+  0,0        cycle@-3.28  land@-3.35
+  1,0        cycle@-3.29  land@-3.35
+  -1,0       cycle@-3.28  land@-3.34
+  0,1        cycle@-3.28  land@-3.34
+  0,-1       cycle@-3.29  land@-3.35
+4_-6 52.324622,4.95899 | land grid beside the ends as before
+== 8a2fee1ea 52.324452,4.959144
+4_-6 52.324452,4.959144 | as it is
+  0,0        cycle@-3.43  land@-3.49
+  1,0        cycle@-3.43  land@-3.49
+  -1,0       cycle@-3.41  land@-3.47
+  0,1        cycle@-3.42  land@-3.48
+  0,-1       cycle@-3.43  land@-3.49
+4_-6 52.324452,4.959144 | land grid beside the ends as before
+== 2527e2c11 (799) 52.324622,4.95899
+4_-6 52.324622,4.95899 | as it is
+  0,0        cycle@-3.28  land@-3.35
+  1,0        cycle@-3.29  land@-3.35
+  -1,0       cycle@-3.28  land@-3.34
+  0,1        cycle@-3.28  land@-3.34
+  0,-1       cycle@-3.29  land@-3.35
+4_-6 52.324622,4.95899 | land grid beside the ends as before
+== 2527e2c11 (799) 52.324452,4.959144
+4_-6 52.324452,4.959144 | as it is
+  0,0        cycle@-3.43  land@-3.49
+  1,0        cycle@-3.43  land@-3.49
+  -1,0       cycle@-3.41  land@-3.47
+  0,1        cycle@-3.42  land@-3.48
+  0,-1       cycle@-3.43  land@-3.49
+4_-6 52.324452,4.959144 | land grid beside the ends as before
+== 8a2fee1ea at 799's hanging deckTop
+4_-6 52.324593,4.95917 | as it is
+  0,0        asphalt@0.33  deckTop@0.19  deckBody@0.00  land@-0.31
+  1,0        asphalt@0.34  land@0.19  deckBody@-0.01
+  -1,0       asphalt@0.33  deckTop@0.19  deckBody@0.00  land@-0.85
+  0,1        asphalt@0.34  deckBody@0.00  land@-0.28
+  0,-1       asphalt@0.33  deckTop@0.18  deckBody@0.00  land@-0.43
+  2,0        asphalt@0.34  land@0.24  deckBody@-0.02
+  -2,0       asphalt@0.34  deckTop@0.19  deckBody@0.01  land@-1.26
+  0,2        asphalt@0.34  land@-0.02  deckBody@-0.01
+  0,-2       asphalt@0.33  deckTop@0.18  deckBody@0.00  land@-0.76
+4_-6 52.324593,4.95917 | land grid beside the ends as before
