@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## 2026-12-26: No land past the quay walls
+
+- A pale splinter of ground stuck out over the canal where a quay wall turns (Atlas Maiorbrug, 52.37454, 4.87933). The land is cut at the water with a distance field on a one metre raster, and read
+  between its points that field rounds every corner off, up to half a metre past the wall. `shoreMask.ts` corrects the field beside the shores until it says water 3 cm outside a wall and land 25 cm
+  inside it, under the coping. The rest of the field stays as it was.
+- Two traps. The walls that close the land's edge beside a bridge (`landEdge`) still follow the raster's own edge: on the corrected one they doubled the quay's wall. And land is only kept behind a wall
+  where the raster had it: put back beside a bridge's opening it grew a knob (52.34415, 4.83699).
+- `check:quay-coping` counts both faults of the quays: the buried stone, and (`<cell> past`) the land past the wall. One square in seven
+  had 4.4 km of it before, so about 30 km in the city; half a kilometre is left, on 4,000 km of banks.
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back
