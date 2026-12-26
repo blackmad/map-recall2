@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The Augustinuskerk and three more churches get their real shape",
+      "text": "The Augustinuskerk on the Amstelveenseweg has its deep porch between pink brick piers, the round window, the bishop above it and the clock tower. The Maranathakerk in the Rivierenbuurt is the eight-sided hall with tall windows and a green copper roof. The Weteringkerk on the Veluwelaan has its tall brick wall ends, glass blocks and a bell in a ring, and the Evangelisch Centrum in Oost its gables, timber strips and red corner tower. All four were plain blocks.",
+      "where": [
+        4.8585,
+        52.3223
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-augustinuskerk-before.jpg",
+          "alt": "A plain red brick block with long blind windows",
+          "caption": "Augustinuskerk, Amstelveenseweg — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.06,
+              0.5,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-augustinuskerk-after.jpg",
+          "alt": "A brick church front with a porch of three pointed bays, a round window and a square clock tower",
+          "caption": "Augustinuskerk, Amstelveenseweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-maranathakerk-before.jpg",
+          "alt": "A plain brick block with blind windows",
+          "caption": "Maranathakerk, Hunzestraat — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.4,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-maranathakerk-after.jpg",
+          "alt": "An eight-sided brick hall with tall windows under a low green roof",
+          "caption": "Maranathakerk, Hunzestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-weteringkerk-before.jpg",
+          "alt": "A bare brown brick box without windows",
+          "caption": "Weteringkerk, Veluwelaan — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.2,
+              0.4,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-weteringkerk-after.jpg",
+          "alt": "A dark brick church with concrete bands, black windows and tall wall ends",
+          "caption": "Weteringkerk, Veluwelaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-evangelisch-centrum-before.jpg",
+          "alt": "A brown shed with small blind windows under a pointed roof",
+          "caption": "Evangelisch Centrum, Oost — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.05,
+              0.48,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-evangelisch-centrum-after.jpg",
+          "alt": "A long hall with timber strips, gables with arched windows and a square corner tower",
+          "caption": "Evangelisch Centrum, Oost — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Four more churches get their real shape",
       "text": "The Sloterkerk in Sloten has its arched door, stone pinnacles and the white wooden lantern under its spire. The Sint-Josephkerk in West, now an indoor playground, shows its concrete bell tower, the long canopy and the little chapel with glass eyes in its cone. The Andrieskerk in Buitenveldert has its folded roof and leaning windows, and the Bethelkerk in Noord its wall of glass between white bars beside an open steel bell frame. All four were plain blocks.",
       "where": [
