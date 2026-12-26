@@ -185,9 +185,29 @@ function hull(points: readonly EN[]): EN[] {
   return [...half(p), ...half(p.reverse())];
 }
 
-/** The bed and everything that sits on it, as one mesh. Bronze and lawn are shaded round, granite edges stay sharp. */
+/**
+ * The bed and everything that sits on it, as one mesh. Bronze and lawn are shaded round, granite edges stay sharp.
+ * One lizard a step: made in one go it held a frame for a third of a second.
+ */
+export function* lizardGardenSteps(): Generator<void, IconArrays> {
+  const rim = new Set(RIM_LIZARDS), bed = lizardBed();
+  yield;
+  const parts = [bed.done(60)];
+  for (const z of LIZARDS) {
+    yield;
+    const s = new IconSoup();
+    s.add(lizardModel(z), z.at[0], z.at[1], rim.has(z) ? LIZARD_BED.rim : LIZARD_BED.lawn, yawOf(z.bearing));
+    parts.push(s.done(60));
+  }
+  yield;
+  const join = (of: (a: IconArrays) => Float32Array): Float32Array => {
+    const out = new Float32Array(parts.reduce((n, a) => n + of(a).length, 0)); let at = 0;
+    for (const a of parts) { out.set(of(a), at); at += of(a).length; }
+    return out;
+  };
+  return { positions: join(a => a.positions), colours: join(a => a.colours), normals: join(a => a.normals!), triangles: parts.reduce((n, a) => n + a.triangles, 0) };
+}
 export function lizardGarden(): IconArrays {
-  const s = lizardBed(), rim = new Set(RIM_LIZARDS);
-  for (const z of LIZARDS) s.add(lizardModel(z), z.at[0], z.at[1], rim.has(z) ? LIZARD_BED.rim : LIZARD_BED.lawn, yawOf(z.bearing));
-  return s.done(60);
+  const steps = lizardGardenSteps();
+  for (;;) { const r = steps.next(); if (r.done) return r.value; }
 }

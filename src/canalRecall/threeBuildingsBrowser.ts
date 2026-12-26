@@ -1680,7 +1680,7 @@ export class ThreeBuildings {
       if (!this.hostWallOpenings.some(c => c.hostIdentity === config.hostIdentity)) return false;
       let resident = false;
       for (const [key, source] of this.sourceGroups) {
-        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key) || !source.some(f => String(f.properties.id) === config.hostIdentity)) continue;
+        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key) || !this.idsIn(source).has(config.hostIdentity)) continue;
         resident = true;
         const entry = this.chunks.get(key);
         if (!entry?.mesh || entry.mesh.userData.hostOpeningRevision !== this.openingRevision(key, source)
@@ -1691,9 +1691,16 @@ export class ThreeBuildings {
     return true;
   }
 
+  /** The building ids of a chunk's list, read once a list: whether a model may show is asked every frame. */
+  private readonly sourceIds = new WeakMap<readonly Feature[], Set<string>>();
+  private idsIn(source: readonly Feature[]): Set<string> {
+    let ids = this.sourceIds.get(source);
+    if (!ids) this.sourceIds.set(source, ids = new Set(source.map(f => String(f.properties.id))));
+    return ids;
+  }
   private openingsFor(key: string, source: readonly Feature[], configs = this.hostWallOpenings): readonly ChunkHostOpeningConfig[] {
     if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key)) return [];
-    const ids = new Set(source.map(f => String(f.properties.id)));
+    const ids = this.idsIn(source);
     // Reveals belong to this chunk's atlas: the layer comes from the kit layers, never from the declarative config.
     const revealLayer = this.kitLayers().flat;
     return configs.filter(c => ids.has(c.hostIdentity)).map(c => ({ ...c, revealLayer }))

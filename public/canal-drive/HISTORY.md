@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Fewer long frames while the city arrives (2026-12-26)
+
+- **Why:** the same report ("very stuttery"). The recorder's list of a 25 s ride at phone size from the Singel to the Leidseplein, after the per-frame work was cut.
+- **Lizards on the Leidseplein:** the model was made in one frame, 0.3 s. It is made one lizard at a time, 3 ms a frame (`lizardGardenSteps`, `steps` of a street icon); the shapes and shading are the same to the last bit. Every other street object takes 31 ms or less in one go.
+- **Tunnel and ramp planning** (`tunnels.ts` `scanSide`): the cheap height test comes before the search for a neighbouring road, and that search asks a segment's box first. 1.0 s down to 0.6-0.7 s of the ride, same cuts (300 random scans compared). It is still the largest single item. Next: publish the planned cuts with the ready-made ground.
+- **Openings in walls behind models:** whether a model may show is asked every frame; the ids of each list of buildings are now read once (`idsIn`).
+
 ## The phone test says why it stutters (2026-12-26)
 
 - **Why:** David, on build 7772706: "iPhone ride is very stuttery". No simulator and no cloud browser has the iPhone's graphics chip, and Safari gives a page no profiler.
