@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## An arriving hand-made model costs less (2026-12-26)
+
+- **Why:** a ride past the 338 waiting canal houses (PR 776) gave 12 % more frames over 25 ms on David's Mac. The new models are not heavier than the old ones; there are more of them, and every arrival had a price.
+- **Placing:** each arrival worked out the hidden shells, light, bias and level of every model standing in the city again. A model that dissolves in now settles only itself (`landmarks/arrivalPlan.ts`); the
+  levels follow in one pass 250 ms later. Models that cut a neighbour's wall, carry the asked landmark or bring their own scene still settle everything. `?landmarkArrivalAll=1` is the old way.
+  With 186 models resident, on the cloud machine: 0.6 ms to under 0.01 ms an arrival.
+- **Reading:** dressing, foot, sibling merge and panes read quantised coordinates one boxed number at a time, and the panes kept a string key per corner. They read the arrays directly now. 94 models of
+  the main canals in Node: 3.5 to 1.9 ms each, every attribute, index and box the same byte for byte.
+- On David's Mac, three rides each of main and of the waiting houses with this change: frames over 25 ms a minute 520 and 513, over 34 ms 131 and 90, over 50 ms 42 and 30. Level, not proven faster: the rides
+  vary a lot. Reading fell from 1,793 to 1,078 ms a ride with more models read. Phones not measured.
+
 ## Floor bands beside described houses (2026-12-26)
 
 - **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described

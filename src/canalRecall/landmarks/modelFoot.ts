@@ -2,6 +2,7 @@
 // round it is never flat: at 79 of the 84 models stage-model-bases.ts lifts, a part of the walls ended up to 30 cm over the
 // pavement, and the sun shone through under them (the Bijenkorf, 52.373641,4.893909). Every vertex at floor level goes down,
 // except of a face that looks up: a floor inside stays a floor.
+import { positionsOf } from '../rendererShared/fastBounds.js';
 import type { BufferAttribute, InterleavedBufferAttribute, Matrix4, Mesh, Object3D } from 'three';
 
 export const FOOT = {
@@ -31,18 +32,20 @@ export function sinkFoot(three: FootThree, root: Object3D): number {
     if (!geometry || !p || done.has(geometry) || (mesh as { isInstancedMesh?: boolean }).isInstancedMesh || (mesh as { isSkinnedMesh?: boolean }).isSkinnedMesh) return;
     done.add(geometry);
     const m = toRoot.clone().multiply(mesh.matrixWorld), back = m.clone().invert(), e = m.elements;
+    const from = positionsOf(p);
     let out: Float32Array | null = null;
     for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const x = from[i * 3], y = from[i * 3 + 1], z = from[i * 3 + 2];
       if (e[1] * x + e[5] * y + e[9] * z + e[13] > FOOT.floorM) continue;
       if (normal) { n.set(normal.getX(i), normal.getY(i), normal.getZ(i)); n.transformDirection(m); if (n.y > FOOT.upMin) continue; }
-      if (!out) { out = new Float32Array(p.count * 3); for (let k = 0; k < p.count; k++) { out[k * 3] = p.getX(k); out[k * 3 + 1] = p.getY(k); out[k * 3 + 2] = p.getZ(k); } }
+      out ??= new Float32Array(from);
       at.set(x, y, z); at.applyMatrix4(m); at.y -= FOOT.deepM; at.applyMatrix4(back);
       out[i * 3] = at.x; out[i * 3 + 1] = at.y; out[i * 3 + 2] = at.z; moved++;
     }
     if (!out) return;
     geometry.setAttribute('position', new three.BufferAttribute(out, 3));
-    geometry.boundingBox = null; geometry.boundingSphere = null; geometry.computeBoundingBox(); geometry.computeBoundingSphere();
+    // The sphere is left to whoever asks first: the sibling merge that follows throws most of these geometries away.
+    geometry.boundingBox = null; geometry.boundingSphere = null; geometry.computeBoundingBox();
   });
   // The model still stands by its floor, not by the end of its foot: whoever sets it down reads this (standingMinY).
   if (moved) root.userData.footLowest = lowest;

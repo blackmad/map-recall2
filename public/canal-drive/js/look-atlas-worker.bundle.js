@@ -1484,7 +1484,7 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   vec3 F = f0 + (max(vec3(${M(1-ie.roughness)}), f0) - f0) * pow(1.0 - nv, 5.0);
   keep = (1.0 - F) * ${M(1-ie.metalness)};
   return F * (cityGlassEnv(r) + glint * ${ae(Pe.sun)});
-}`;var Es=[{name:"analytic windows (windowSdf)",rgb:[255,0,0]},{name:"painted cell glass (heuristic: untinted grey-blue texel)",rgb:[0,255,0]},{name:"kit/recipe stock glass slot",rgb:[0,0,255]},{name:"measured glass slot (glassTint)",rgb:[0,255,255]},{name:"tagged reflective glass",rgb:[255,0,255]}],V1={f0:.06,gain:3,interior:"#1c1e21",curtain:"#b2aea6",roller:"#b3afa7",net:"#c6c3bc",netCover:.62,spread:.2,tilt:.026,ramp:.25,coveredGround:.4,coveredUpper:.3,dark:.1,reflMin:.58,reflVar:.15,kindsPlain:[.6,.85],kindsMuntin:[.25,.8],foldPitch:[.06,.2],foldDepth:[.05,.15],head:.25,fullVenetian:.3,fullRoller:.2,parted:.5,hemBar:.4,hemShadow:.3,fadePx:[8,16],lift:.32,liftJitter:.1,skyBlend:.18,rowFreq:40,rowLo:1,rowAmp:.5,rowStorey:30,rowTone:x1.facades,depart:0,coverMaxM:1/0,coverParallax:0,roomDepth:0,roomShift:0,venetianShare:0,lampWarmth:0},Ls={...V1,interior:"#2b2e34",curtain:"#9a968f",roller:"#9c9993",net:"#aba8a2",netCover:.5,coveredGround:.345,coveredUpper:.345,dark:.12,tilt:.008,spread:.06,lift:.75,liftJitter:.04,skyBlend:.35,rowAmp:.3,rowTone:"#85868a",reflMin:.64,reflVar:.06,kindsMuntin:[.15,.85],depart:.1,coverMaxM:1.8,coverParallax:.09,roomDepth:1.35,roomShift:.35,venetianShare:.25,lampWarmth:.35,...Qe?aa:{}},Zr=2;var hS=le(V1.interior),mS=le(V1.curtain),gS=le(V1.roller),yS=le(V1.net),Os=ie.skyline+Ts(ie.roughness)+.01;var de={streetM:Oe?18:10,houseM:5.6,bayM:2.8,storeyM:3.2,winHalfM:.55,winLowM:.8,winHighM:2.5,roofM:9,roofVarM:5,window:.74,minNv:.05,stepM:1.7};var cd=`
+}`;var Es=[{name:"analytic windows (windowSdf)",rgb:[255,0,0]},{name:"painted cell glass (heuristic: untinted grey-blue texel)",rgb:[0,255,0]},{name:"kit/recipe stock glass slot",rgb:[0,0,255]},{name:"measured glass slot (glassTint)",rgb:[0,255,255]},{name:"tagged reflective glass",rgb:[255,0,255]}],V1={f0:.06,gain:3,interior:"#1c1e21",curtain:"#b2aea6",roller:"#b3afa7",net:"#c6c3bc",netCover:.62,spread:.2,tilt:.026,ramp:.25,coveredGround:.4,coveredUpper:.3,dark:.1,reflMin:.58,reflVar:.15,kindsPlain:[.6,.85],kindsMuntin:[.25,.8],foldPitch:[.06,.2],foldDepth:[.05,.15],head:.25,fullVenetian:.3,fullRoller:.2,parted:.5,hemBar:.4,hemShadow:.3,fadePx:[8,16],lift:.32,liftJitter:.1,skyBlend:.18,rowFreq:40,rowLo:1,rowAmp:.5,rowStorey:30,rowTone:x1.facades,depart:0,coverMaxM:1/0,coverParallax:0,roomDepth:0,roomShift:0,venetianShare:0,lampWarmth:0},Ls={...V1,interior:"#2b2e34",curtain:"#9a968f",roller:"#9c9993",net:"#aba8a2",netCover:.5,coveredGround:.345,coveredUpper:.345,dark:.12,tilt:.008,spread:.06,lift:.75,liftJitter:.04,skyBlend:.35,rowAmp:.3,rowTone:"#85868a",reflMin:.64,reflVar:.06,kindsMuntin:[.15,.85],depart:.1,coverMaxM:1.8,coverParallax:.09,roomDepth:1.35,roomShift:.35,venetianShare:.25,lampWarmth:.35,...Qe?aa:{}},Zr=2;var mS=le(V1.interior),gS=le(V1.curtain),yS=le(V1.roller),wS=le(V1.net),Os=ie.skyline+Ts(ie.roughness)+.01;var de={streetM:Oe?18:10,houseM:5.6,bayM:2.8,storeyM:3.2,winHalfM:.55,winLowM:.8,winHighM:2.5,roofM:9,roofVarM:5,window:.74,minNv:.05,stepM:1.7};var cd=`
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
 varying vec4 vSlotPos;
 // TS twin: glassRowInto.
@@ -1787,7 +1787,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
 
   outCol = mix(interior, skyRefl, fresnel) + vec3(sheen);
   outEmissive = ((emMask + midEm) * (0.35 + 0.55 * warmth) + 0.06 * warmth) * (1.0 - fresnel);
-}`;var bd={legacy:.9,sunny:1},ud=(e=Q1())=>bd[e],Ne=ud(),_0=255/Ce,fd=255/228,pd=255/243,hd=255/246,K1=[{cell:"brick",tileM:ve.brick,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"stucco",tileM:ve.stucco,clampUv:!1,litGain:pd*Ne,skyTint:!1},{cell:"stone",tileM:ve.stone,clampUv:!1,litGain:fd*Ne,skyTint:!1},{cell:"white",tileM:1,clampUv:!1,litGain:1,skyTint:!1},{cell:"door",tileM:ve.door,clampUv:!1,litGain:1,skyTint:!1},{cell:"glass",tileM:ve.glass,clampUv:!0,litGain:1,skyTint:!0},{cell:"tile",tileM:ve.roofTile,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"slate",tileM:ve.slate,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"flat",tileM:ve.bitumen,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"brick20",tileM:ve.brick,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"whiteStucco",tileM:ve.stucco,clampUv:!1,litGain:hd*Ne,skyTint:!1},{cell:"glassTint",tileM:ve.glass,clampUv:!0,litGain:1,skyTint:!0}],Y1=K1.length,At=Object.fromEntries(K1.map((e,t)=>[e.cell,t])),Gs=64,a_=Dt.school;function md(e,t,r){switch(t){case"brick":return No(e,r);case"brick20":return Ko(e,r);case"stucco":return Vo(e);case"whiteStucco":return Xo(e);case"stone":return Yo(e);case"white":case"frame":return Zo(e);case"door":return Uo(e);case"glass":return zo(e);case"glassTint":return Ho(e);case"tile":return xt(e,"tile");case"slate":return xt(e,"slate");case"flat":return xt(e,"flat")}}var Jr=(e,t)=>K1.map(r=>md(e,r.cell,t));function qs(e,t,r,n=Jr(e,t)){let a=r*r,s=new Uint8Array(a*4*Y1),i=new Uint8Array(a*2*Y1),o=e.createElement("canvas");o.width=o.height=r;let c=o.getContext("2d",{willReadFrequently:!0});return c.imageSmoothingQuality="high",K1.forEach((l,d)=>{c.clearRect(0,0,r,r),c.drawImage(n[d],0,0,r,r);let b=c.getImageData(0,0,r,r).data;for(let f=0;f<r;f++)for(let m=0;m<r;m++){let g=((r-1-f)*r+m)*4,h=d*a+f*r+m;s[h*4]=b[g],s[h*4+1]=b[g+1],s[h*4+2]=b[g+2],s[h*4+3]=255,i[h*2]=255,i[h*2+1]=0}}),{colour:s,mask:i}}var gd="materials/ambientcg/Bricks057/colour.jpg";async function Ws(e=document){let t=new Image;t.src=new URL(gd,e.baseURI).href;try{return await t.decode(),t}catch{return null}}var yd="vec3(1.0, 0.824, 0.122)";var o_=`
+}`;var bd={legacy:.9,sunny:1},ud=(e=Q1())=>bd[e],Ne=ud(),_0=255/Ce,fd=255/228,pd=255/243,hd=255/246,K1=[{cell:"brick",tileM:ve.brick,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"stucco",tileM:ve.stucco,clampUv:!1,litGain:pd*Ne,skyTint:!1},{cell:"stone",tileM:ve.stone,clampUv:!1,litGain:fd*Ne,skyTint:!1},{cell:"white",tileM:1,clampUv:!1,litGain:1,skyTint:!1},{cell:"door",tileM:ve.door,clampUv:!1,litGain:1,skyTint:!1},{cell:"glass",tileM:ve.glass,clampUv:!0,litGain:1,skyTint:!0},{cell:"tile",tileM:ve.roofTile,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"slate",tileM:ve.slate,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"flat",tileM:ve.bitumen,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"brick20",tileM:ve.brick,clampUv:!1,litGain:_0*Ne,skyTint:!1},{cell:"whiteStucco",tileM:ve.stucco,clampUv:!1,litGain:hd*Ne,skyTint:!1},{cell:"glassTint",tileM:ve.glass,clampUv:!0,litGain:1,skyTint:!0}],Y1=K1.length,At=Object.fromEntries(K1.map((e,t)=>[e.cell,t])),Gs=64,i_=Dt.school;function md(e,t,r){switch(t){case"brick":return No(e,r);case"brick20":return Ko(e,r);case"stucco":return Vo(e);case"whiteStucco":return Xo(e);case"stone":return Yo(e);case"white":case"frame":return Zo(e);case"door":return Uo(e);case"glass":return zo(e);case"glassTint":return Ho(e);case"tile":return xt(e,"tile");case"slate":return xt(e,"slate");case"flat":return xt(e,"flat")}}var Jr=(e,t)=>K1.map(r=>md(e,r.cell,t));function qs(e,t,r,n=Jr(e,t)){let a=r*r,s=new Uint8Array(a*4*Y1),i=new Uint8Array(a*2*Y1),o=e.createElement("canvas");o.width=o.height=r;let c=o.getContext("2d",{willReadFrequently:!0});return c.imageSmoothingQuality="high",K1.forEach((l,d)=>{c.clearRect(0,0,r,r),c.drawImage(n[d],0,0,r,r);let b=c.getImageData(0,0,r,r).data;for(let f=0;f<r;f++)for(let m=0;m<r;m++){let g=((r-1-f)*r+m)*4,h=d*a+f*r+m;s[h*4]=b[g],s[h*4+1]=b[g+1],s[h*4+2]=b[g+2],s[h*4+3]=255,i[h*2]=255,i[h*2+1]=0}}),{colour:s,mask:i}}var gd="materials/ambientcg/Bricks057/colour.jpg";async function Ws(e=document){let t=new Image;t.src=new URL(gd,e.baseURI).href;try{return await t.decode(),t}catch{return null}}var yd="vec3(1.0, 0.824, 0.122)";var l_=`
 cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${At.glass}.0) < 0.5 ? 1.0 : ${Qe?`vSlot.w > 0.5 && abs(vLayer - slotBase - ${At.glassTint}.0) < 0.5 ? 0.75 : `:""}0.0;`;var wd=Oe?`
 #ifdef CITY_PANES
   if (vPane.z > 0.004) {
@@ -1826,7 +1826,7 @@ float cityPaneStep = max(max(abs(dFdx(vPane.x)), abs(dFdy(vPane.x))), 1e-5);
   }
 #endif
   totalEmissiveRadiance += cityGlassView(normalize((vec4(normal, 0.0) * viewMatrix).xyz), normalize((vec4(vViewPosition, 0.0) * viewMatrix).xyz), cityGlassId, ${e?"cityGlassHouse, cityGlassPaneM, ":""}cityQa, cityGlassPx, cityGround, cityGlassMuntin) * cityGlassK;
-}`,s_=Ns(!1),i_=Ns(!0),A0=e=>`vec4(${Es[e].rgb.map(t=>(t/255).toFixed(1)).join(", ")}, 1.0)`,l_=`
+}`,c_=Ns(!1),d_=Ns(!0),A0=e=>`vec4(${Es[e].rgb.map(t=>(t/255).toFixed(1)).join(", ")}, 1.0)`,b_=`
 #ifdef CITY_GLASS_DEBUG
 #if defined(CITY_GLASS_REFLECT)
 if (vSlot.w > 0.5) gl_FragColor = ${A0(4)};
@@ -1966,7 +1966,7 @@ if (layer < 128.0) {
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${Ed}
 ${Pd}
-if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`,Fd={brick:0,brick20:0,stucco:0,whiteStucco:0,tile:.2,slate:.2,flat:.2,stone:1,glass:1.5,glassTint:1.5,door:2,white:2.5,frame:2.5},Dd=2e-4,Id=.018;var c_=`
+if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`,Fd={brick:0,brick20:0,stucco:0,whiteStucco:0,tile:.2,slate:.2,flat:.2,stone:1,glass:1.5,glassTint:1.5,door:2,white:2.5,frame:2.5},Dd=2e-4,Id=.018;var u_=`
 #ifdef CITY_SLOT
 if (layer < 128.0 && projectionMatrix[3][2] < 0.0 && dot(abs(projectionMatrix[3].xyw), vec3(1.0)) < 1e-3) {
   const float cityRank[CITY_SLOT_COUNT] = float[CITY_SLOT_COUNT](${K1.map(e=>ke(Fd[e.cell])).join(", ")});
@@ -2016,7 +2016,7 @@ ${Oe?`#ifdef CITY_PANES
 varying vec4 vPane;
 #endif`:""}
 ${e}
-${Vs(mr(!0))}`,d_=Ys(Bs),b_=Ys(Fs),Gd=`
+${Vs(mr(!0))}`,f_=Ys(Bs),p_=Ys(Fs),Gd=`
 if (HL_GHOST(vHighlight)) discard;
 #ifdef CITY_SWAP
 float cityHash = fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296)));
@@ -2071,7 +2071,7 @@ ${Mo("cityM")}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
 #ifndef CITY_SLOT${ss}
 #endif
-}`,u_=`
+}`,h_=`
 uniform mat3 enuFromWorld;
 ${_d}
 varying float vShade;
@@ -2093,7 +2093,7 @@ ${jo}
   vShade = tint.a;
 #endif
 ${Bd}
-}`,f_=`
+}`,m_=`
 precision highp float;
 ${$d}
 varying float vShade;
@@ -2110,7 +2110,7 @@ ${qd}
 #ifdef CELL_DEBUG_RHO
   gl_FragColor = vec4(cellDebugColour(vLayer), 1.0);
 #endif
-}`,p_=`
+}`,g_=`
 attribute float hidden;
 flat varying float vHighlight;
 varying float vFacDist;
@@ -2123,13 +2123,13 @@ uniform float cityBoxUv;
 #endif
 ${Hs}
 ${S0}
-${xs}`,h_=`
+${xs}`,y_=`
 ${Us}
 vHighlight = hlState(hidden);
 #ifdef CITY_VARIANT_UNIFORMS
 if (cityForce > 0.5) vHighlight = cityForce;
 #endif
-${Ms}`,m_=`
+${Ms}`,w_=`
 uniform float cityFade;
 uniform float wallGain;
 ${ks}

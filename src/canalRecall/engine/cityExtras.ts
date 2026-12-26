@@ -144,7 +144,7 @@ export class CityExtras {
           onHostWallOpeningsChanged: () => this.syncHostWallOpenings(),
           canShowModel: (spec: any) => !spec.hostWallOpenings?.length
             || (this.hostOpeningsActive() && !!h.threeBuildings()?.hostWallOpeningsVisible?.(spec.hostWallOpenings)),
-          onModelShown: () => { this.syncHostWallOpenings(); h.relight(); },
+          onModelShown: (spec: any, _placement: unknown, lit?: boolean) => { if (!lit || spec?.hostWallOpenings?.length) this.syncHostWallOpenings(); if (!lit) h.relight(); },
         });
       } catch (error) { h.fail('signature landmarks', error); }
       if (this.signature) this.signature.onArrivalYield = (entry: any) => this.arrivalYield(entry);
