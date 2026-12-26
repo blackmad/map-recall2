@@ -65,9 +65,15 @@ const byId = new Map(result.features.map(f => [f.id, f]));
 const key6 = ([lat, lon]: LatLon) => `${Math.round(lat * 1e6)},${Math.round(lon * 1e6)}`, shared = new Map<string, number>();
 for (const w of osm.values()) for (const k of new Set(w.line.map(key6))) shared.set(k, (shared.get(k) ?? 0) + 1);
 const pieces = (line: LatLon[]) => { const o: LatLon[][] = []; let s = 0; for (let i = 1; i < line.length; i++) { if (i < line.length - 1 && (shared.get(key6(line[i])) ?? 0) < 2) continue; o.push(line.slice(s, i + 1)); s = i; } return o; };
+/** Drawn cycle paths that OpenStreetMap has no way for: their middle line by the survey's outlines, both ends on a node of the street they run beside. */
+const SURVEYED: { id: string; path: LatLon[] }[] = [
+  // Beside the Santoriniweg, in two parts: nothing is drawn between them.
+  { id: 'red_santoriniweg_0', path: [[52.418318, 4.794965], [52.418248, 4.79496], [52.418144, 4.794622], [52.418098, 4.794445], [52.418087, 4.794283], [52.418085, 4.793106], [52.418083, 4.791061], [52.41808, 4.78856], [52.418076, 4.787383], [52.418084, 4.78728], [52.418114, 4.787192], [52.418162, 4.787125], [52.418226, 4.787089], [52.418859, 4.787089], [52.418919, 4.787191]] },
+  { id: 'red_santoriniweg_1', path: [[52.419547, 4.787189], [52.419619, 4.787089], [52.421401, 4.787089], [52.421437, 4.787074], [52.421487, 4.78703], [52.421523, 4.786986], [52.421582, 4.787191]] },
+];
 const extract: RedPathsExtract = {
   version: 1, generatedAt: new Date().toISOString(), source: 'own-ground-osm-v1 (OpenStreetMap, ODbL) under roads-v1 cycle paths, joined to streets-routing.json',
-  ways: result.added.flatMap(a => pieces(byId.get(a.id)!.path).map((p, n, ps) => ({ id: `red_${a.osm.slice(1)}${ps.length > 1 ? `_${n}` : ''}`, osm: a.osm, highway: osm.get(a.osm.slice(1))!.tags.highway!, path: p }))),
+  ways: result.added.flatMap(a => pieces(byId.get(a.id)!.path).map((p, n, ps) => ({ id: `red_${a.osm.slice(1)}${ps.length > 1 ? `_${n}` : ''}`, osm: a.osm, highway: osm.get(a.osm.slice(1))!.tags.highway!, path: p }))).concat(SURVEYED.map(w => ({ id: w.id, osm: '', highway: 'cycleway', path: w.path }))),
 };
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, RED_PATHS_EXTRACT), JSON.stringify(extract));

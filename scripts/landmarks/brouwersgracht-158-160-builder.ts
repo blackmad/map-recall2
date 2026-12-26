@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import source from './brouwersgracht-158-160-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Brouwersgracht 158-160 with the corner warehouse Korte Prinsengracht 103-111 (monument ensembles, lane
@@ -47,7 +48,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 4): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.04, frame: C.frame, cols, rows});
+const SASH = (cols = 2, rows = 4): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.04, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 const DARK = (cols = 1, rows = 2): OpenOpts => ({depth: 0.2, edge: 0.07, bar: 0.05, frame: C.green, cols, rows, sill: C.hard});
 const DOOR = (back: Col = C.green, transom?: number, cols = 1, frame: Col = C.frame): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame, cols, bars: transom === undefined ? [] : [transom], back});

@@ -440,11 +440,16 @@ export function batchingAware(vertexShader: string): string {
 #include <begin_vertex>`);
 }
 
-/** Exact layout key: names, item sizes, array types and normalisation of every attribute, and whether it is indexed. */
+const storedArray = (a: any) => a.isInterleavedBufferAttribute ? a.data.array : a.array;
+/** Whether a stored attribute reads as plain numbers in the shader: floats, or integers normalised to them. */
+const readsAsFloat = (a: any) => a.normalized || storedArray(a) instanceof Float32Array;
+
+/** Exact layout key: names, item sizes, array types and normalisation of every attribute, and whether it is indexed.
+ *  Positions that read as floats share a key: `modelFoot.ts` writes the ones it lowers as Float32 and leaves the rest. */
 function exactLayoutOf(geometry: any): string {
   return `${geometry.getIndex() ? 'i' : 'n'}|` + Object.keys(geometry.attributes).sort().map(name => {
-    const a = geometry.getAttribute(name), array = a.isInterleavedBufferAttribute ? a.data.array : a.array;
-    return `${name}:${a.itemSize}:${a.normalized}:${array.constructor.name}`;
+    const a = geometry.getAttribute(name);
+    return name === 'position' && readsAsFloat(a) ? `position:${a.itemSize}` : `${name}:${a.itemSize}:${a.normalized}:${storedArray(a).constructor.name}`;
   }).join(',');
 }
 
@@ -457,7 +462,10 @@ function rawComponent(a: any, vertex: number, c: number): number {
  * Full and lod1 levels under the city look (lane R4-B #244): a landmark GLB is one node of ~8 primitives, and the
  * look gives them 1–3 shared city materials, so ~8 draws draw what 1–3 could. Sibling meshes (same parent, same local
  * matrix, same material object, same exact attribute layout) are merged into one: the stored vertex values copied as
- * they are (quantised streams stay quantised), indices offset, the transform and material kept. The GPU sees the same
+ * they are (quantised streams stay quantised), indices offset, the transform and material kept. Positions stored in two
+ * ways become Float32, the numbers the GPU reads from the quantised ones: since the foot of a model runs on into the
+ * ground (modelFoot.ts), its walls are Float32 and the rest is not, which cost nearly every model a second draw
+ * (100 of the 118 in view on two canals, 2026-12-25). The GPU sees the same
  * vertices through the same matrices and program, so the pixels are the same; only the draw count changes.
  * Morph targets, skins, instancing, groups and multi-material meshes are left alone. Returns meshes before and after.
  */
@@ -486,16 +494,19 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
     for (const m of meshes) { const n = m.geometry.getAttribute('position').count; vertices += n; indices += indexed ? m.geometry.getIndex().count : n; }
     const geometry = new THREE.BufferGeometry();
     for (const name of names) {
-      const a = first.getAttribute(name), Array_ = (a.isInterleavedBufferAttribute ? a.data.array : a.array).constructor, size = a.itemSize;
+      const a = first.getAttribute(name), size = a.itemSize, stored = meshes.map(m => m.geometry.getAttribute(name));
+      const mixed = stored.some(b => b.normalized !== a.normalized || storedArray(b).constructor !== storedArray(a).constructor);
+      const Array_ = mixed ? Float32Array : storedArray(a).constructor;
       const out = new Array_(vertices * size);
       let vo = 0;
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
-        if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
+        if (mixed) for (let v = 0; v < n; v++) for (let c = 0; c < size; c++) out[(vo + v) * size + c] = src.getComponent(v, c);
+        else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
         else for (let v = 0; v < n; v++) for (let c = 0; c < size; c++) out[(vo + v) * size + c] = rawComponent(src, v, c);
         vo += n;
       }
-      geometry.setAttribute(name, new THREE.BufferAttribute(out, size, a.normalized));
+      geometry.setAttribute(name, new THREE.BufferAttribute(out, size, !mixed && a.normalized));
     }
     const index = vertices > 65535 ? new Uint32Array(indices) : new Uint16Array(indices);
     let vo = 0, io = 0;

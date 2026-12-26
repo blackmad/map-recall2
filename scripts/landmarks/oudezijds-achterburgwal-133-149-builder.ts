@@ -6,6 +6,7 @@ import {houseShells, isParty} from './canal-ensemble-kit';
 import {bellGable, gableSeat, type GableLight} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './oudezijds-achterburgwal-133-149-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Oudezijds Achterburgwal 133-149 canal ensemble (monument cluster round the Walenpleintje / Oude Hoogstraat; the east bank
@@ -75,7 +76,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows});
+const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (bars: number[] = [], back: Col = C.dark, frame: Col = C.frame): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame, bars, back});
 /** a blind window: a shallow recess with the wall's own colour at its back, no frame */
 const BLIND = (back: Col): OpenOpts => ({depth: 0.1, edge: 0, back});

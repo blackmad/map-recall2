@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-augustinus",
+ "pand": "0363100100093821",
+ "brief": "scripts/landmarks/nieuwe-augustinus-brief.md",
+ "signature": [
+  "na-star",
+  "na-portal",
+  "na-lancets"
+ ],
+ "walls": [
+  {
+   "tag": "w01-75",
+   "bearing": 75,
+   "lengthM": 22.7,
+   "centre": [
+    4.9100841,
+    52.399535
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002569_pano_0001_001885",
+   "capturedAt": "2022-05-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "na-star",
+     "kind": "window-shape",
+     "where": "round window with a six-pointed star in stone",
+     "approxSizeM": [
+      2.5,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001736_pano_0000_003956",
+     "how": "Street gable"
+    },
+    {
+     "id": "na-portal",
+     "kind": "window-shape",
+     "where": "wide pointed portal with iron gates on three steps",
+     "approxSizeM": [
+      3.85,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001736_pano_0000_003956",
+     "how": "Street front"
+    },
+    {
+     "id": "na-lancets",
+     "kind": "window-shape",
+     "where": "rows of six small pointed windows between brick piers",
+     "approxSizeM": [
+      5.3,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001736_pano_0000_003956",
+     "how": "Long sides"
+    }
+   ]
+  },
+  {
+   "tag": "w02-255",
+   "bearing": 255,
+   "lengthM": 12.2,
+   "centre": [
+    4.909629,
+    52.3994536
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-345",
+   "bearing": 345,
+   "lengthM": 7,
+   "centre": [
+    4.9096555,
+    52.3995145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-345",
+   "bearing": 345,
+   "lengthM": 6.6,
+   "centre": [
+    4.9099384,
+    52.3996073
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-165",
+   "bearing": 165,
+   "lengthM": 6.6,
+   "centre": [
+    4.9099218,
+    52.3994026
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-345",
+   "bearing": 345,
+   "lengthM": 6.6,
+   "centre": [
+    4.9097394,
+    52.3995742
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-345",
+   "bearing": 345,
+   "lengthM": 6.6,
+   "centre": [
+    4.9098388,
+    52.3995907
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-165",
+   "bearing": 165,
+   "lengthM": 6.2,
+   "centre": [
+    4.9098248,
+    52.3993866
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-255",
+   "bearing": 255,
+   "lengthM": 5.9,
+   "centre": [
+    4.9096939,
+    52.3995485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-255",
+   "bearing": 255,
+   "lengthM": 5.8,
+   "centre": [
+    4.90972,
+    52.3993853
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

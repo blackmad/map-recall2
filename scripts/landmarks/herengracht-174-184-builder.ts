@@ -5,6 +5,7 @@ import {buildHandBlock, longBand, roofSlope, stripDormer, type Front, type P2, t
 import {balustradeRun, cornice, oculus, stoop, stoopFront} from './canal-front-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import source from './herengracht-174-184-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Herengracht 174-184 (5 BAG panden, Rijksmonumenten 1763-1765, 1767, 1768; anchored at BAG 0363100012165020, Herengracht
@@ -60,7 +61,7 @@ type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][]
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
 /** A front from its viewer's-left end a to its right end b: n is the outward normal (the kit's tangent is (n.z, -n.x)). */
 const frontLine = (a: P2, b: P2) => { const u = norm2(b[0] - a[0], b[1] - a[1]); return {a, b, n: [-u[1], u[0]] as P2}; };
-const SASH = (cols = 2, rows = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows});
+const SASH = (cols = 2, rows = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (back: Col = C.door, transom?: number): OpenOpts => ({depth: 0.26, edge: 0.07, bar: 0.05, frame: C.frame, back, ...(transom ? {bars: [transom]} : {})});
 const SHOP = (cols = 2, back: Col | null = 'glass'): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.dark, cols, back});
 const cells = (ss: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => ss.map(s => ({s, w, y, o})));
