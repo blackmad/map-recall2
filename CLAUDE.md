@@ -108,6 +108,8 @@ The disk is shared by every lane and has hit 99 % full. Rules:
 - Create lane worktrees with `scripts/worktrees/new.sh`; it links `node_modules` and `.cache`.
 - Archive sources through a sparse source-data worktree,
   `scripts/worktrees/new-source-data.sh <branch> <dir-in-repo>`, never a full checkout (20 GB each).
+  Commit there only what cannot be made again: verdicts, labels, notes, manifests, web originals. Photos, strips,
+  crops and downloads stay on the SSD, uncommitted (David, 2026-12-26; `docs/landmark-building-recipe.md`).
 - Screenshot copies are worktrees of `~/Code/map-recall2-screenshots`, not new clones.
 - Stop your dev server by its port's PID when the lane ends; an orphaned server keeps its worktree alive.
 - Cleanup is automatic: user-level hooks in `~/.claude/hooks/map-recall2/` run `sweep.sh` after every push to

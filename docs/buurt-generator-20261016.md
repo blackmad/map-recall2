@@ -144,8 +144,8 @@ The first Oud-Oost buurt showed three things the Bellamy recipe got wrong.
    frontage bends. Expect this on any buurt with curved streets or squares.
 5. **Strips are the lane's evidence; carry them forward.** `staging/block-face/<face>/strip.jpg` is
    untracked and a buurt-wide auto-place run deletes the run-face staging dirs. Copy the strips
-   into the next lane's worktree and archive the exemplar strips in `map-recall2-source-data`
-   `block-face-strips/<face>/` at integration.
+   into the next lane's worktree and keep the exemplar strips in `map-recall2-source-data`
+   `block-face-strips/<face>/` on the SSD, uncommitted: they can be made again.
 
 Round 2 (#151) added two more.
 
