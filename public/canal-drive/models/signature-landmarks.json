@@ -537762,21 +537762,21 @@
         "depthMetres": 54.24988555908203,
         "depthCoverage": 0.5530059690018556
       },
-      "triangles": 31064,
-      "bytes": 446816,
+      "triangles": 29100,
+      "bytes": 422476,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "96002f38e79b6a4d",
+        "sourceHash": "98a5d85d69e4f96f",
         "buildVersion": 3,
-        "bytes": 140380,
-        "triangles": 8339,
+        "bytes": 146060,
+        "triangles": 8662,
         "far": true
       },
       "lod2": {
-        "sourceHash": "96002f38e79b6a4d",
+        "sourceHash": "98a5d85d69e4f96f",
         "buildVersion": 6,
-        "bytes": 32984,
-        "triangles": 1499
+        "bytes": 33332,
+        "triangles": 1496
       }
     },
     "sarphatistraat-410": {
@@ -538225,20 +538225,20 @@
         "depthMetres": 67.31462097167969,
         "depthCoverage": 1.0107300446198153
       },
-      "triangles": 30051,
-      "bytes": 392160,
+      "triangles": 31451,
+      "bytes": 409452,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e45949c790d2f663",
+        "sourceHash": "a91547233d730ef4",
         "buildVersion": 3,
-        "bytes": 136556,
-        "triangles": 8577,
+        "bytes": 142532,
+        "triangles": 9028,
         "far": true
       },
       "lod2": {
-        "sourceHash": "e45949c790d2f663",
+        "sourceHash": "a91547233d730ef4",
         "buildVersion": 6,
-        "bytes": 31868,
+        "bytes": 31828,
         "triangles": 1499
       }
     },
@@ -538956,21 +538956,21 @@
         "depthMetres": 49.591187953948975,
         "depthCoverage": 0.5407981238162375
       },
-      "triangles": 28500,
-      "bytes": 407516,
+      "triangles": 30129,
+      "bytes": 428036,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a6dbbea7dc4829af",
+        "sourceHash": "ab56fd5304514bf0",
         "buildVersion": 3,
-        "bytes": 183068,
-        "triangles": 11378,
+        "bytes": 191320,
+        "triangles": 12159,
         "far": true
       },
       "lod2": {
-        "sourceHash": "a6dbbea7dc4829af",
+        "sourceHash": "ab56fd5304514bf0",
         "buildVersion": 6,
-        "bytes": 29128,
-        "triangles": 1500
+        "bytes": 29396,
+        "triangles": 1499
       }
     },
     "kattenburgerstraat-kubus": {

@@ -11,10 +11,10 @@ import source from './sarphatistraat-370-footprints.json';
  * Sarphatistraat 370, the officers' building of the Oranje-Nassau barracks: brown brick under a deep white entablature, three pavilions with
  * pediments and rusticated white corners, five windows between them, and behind the east pavilion a modern wing of white concrete frames with
  * brick panels down to the Singelgracht. Fronts are measured on straightened municipal panoramas; plan, eaves and ridges come from the
- * national height scan. The court side is not in any photo: it repeats the street side's windows. The two open floors at the end of the
+ * national height scan. The court side repeats the street side's windows, as the 2025 photo through the west gate shows. The two open floors at the end of the
  * modern wing are drawn as deep glass.
  */
-const C = {brick: 'brick', panel: 'pink', white: 'stone', base: 'sandstone', roof: 'slate', frame: 'frame', dark: 'dark', door: 'green', arms: 'ochre', grid: 'concrete'} as const satisfies Record<string, Col>;
+const C = {brick: 'brick', panel: 'pink', white: 'stone', base: 'sandstone', roof: 'slate', frame: 'frame', dark: 'dark', door: 'green', arms: 'ochre', joint: 'greyBrick', grid: 'concrete'} as const satisfies Record<string, Col>;
 const {SASH, DOOR} = windowKinds(C.frame, C.dark);
 type V2 = [number, number];
 type Line = ReturnType<typeof sides>[number];
@@ -32,7 +32,7 @@ function wall(t: BuildingTools, F: FR, cols: number[], gate?: Win, wrap = 0) {
   for (const s of cols) {
     if (!wrap) slab(t, F.f, s, 13.45, 1.1, 0.32, 0.03, C.dark, 0.07);
     for (const [y0] of [FIRST, SECOND]) slab(t, F.f, s, y0 - 0.12, 1.75, 0.1, 0.12, C.base, 0);
-    if (gate?.s !== s) { archBand(t, F, s, GROUND[1] - 0.8, 1.72, 0.86, C.white, 0.12, 0.05); slab(t, F.f, s, GROUND[0] - 0.14, 1.8, 0.14, 0.14, C.base, 0); }
+    if (gate?.s !== s) { slab(t, F.f, s, GROUND[0] - 0.14, 1.8, 0.14, 0.14, C.base, 0); }
   }
 }
 /** A pavilion's front: rusticated corners and the pediment before its own roof. */
@@ -42,8 +42,8 @@ function pavilion(tag: string, L: Line, mid: 'arms' | 'light', turned = false): 
   return front(tag, L, [[99, C.brick]], wins, (t, F) => {
     wall(t, F, cols, turned ? undefined : gate, BACK); if (!turned) { doorLeaf(t, F, gate, C.door); archBand(t, F, c, gate.y[1] - gate.w / 2, gate.w + 0.2, gate.w / 2 + 0.08, C.base, 0.3, 0.1); }
     if (mid === 'arms' && !turned) { for (const g of [-1, 1]) slab(t, F.f, c + g * 1.5, 0, 0.5, 4.3, 0.3, C.base, 0); slab(t, F.f, c, 4.35, 3.7, 0.24, 0.5, C.base, 0); }
-    for (const s of [0.6, F.len - 0.6]) rusticated(t, F, s, 1.2, [0.6, 12.75], 0.62, 0.14, C.white);
-    for (const g of [0, 1]) rusticated(t, {...F, f: {...F.f, origin: [F.f.origin[0] - F.f.n[0] * BACK, F.f.origin[1] - F.f.n[1] * BACK]}}, g ? F.len + 0.02 : -0.02, 0.16, [0.6, 12.75], 0.62, BACK, C.white);
+    for (const s of [0.6, F.len - 0.6]) rusticated(t, F, s, 1.2, [0.6, 12.75], 0.62, 0.14, C.white, C.joint);
+    for (const g of [0, 1]) rusticated(t, {...F, f: {...F.f, origin: [F.f.origin[0] - F.f.n[0] * BACK, F.f.origin[1] - F.f.n[1] * BACK]}}, g ? F.len + 0.02 : -0.02, 0.16, [0.6, 12.75], 0.62, BACK, C.white, C.joint);
     poly(t, F.f, 0, EAVES, [[0, 0], [F.len, 0], [c, RIDGE - EAVES]], 0.03, C.brick, 0);
     const rake = (d: number, h: number, out: number, y: number) => { for (const g of [-1, 1]) ribbon(t, F, (g < 0 ? [[-0.45, y], [c, RIDGE + y - EAVES + 0.12]] : [[c, RIDGE + y - EAVES + 0.12], [F.len + 0.45, y]]) as V2[], h, d, C.white, out); };
     rake(0.7, 0.3, -0.1, EAVES + 0.06); rake(0.35, 0.28, -0.05, EAVES - 0.2);

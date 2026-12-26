@@ -45,7 +45,7 @@ const street = (tag: string, L: Line): Front => { const c = L.L / 2, cols = [-5.
 const flank = (tag: string, L: Line, cols: number[]): Front => front(tag, L, [[99, C.brick]], cols.flatMap(column), (t, F) => dress(t, F, cols));
 /** The lower ranges round the court: two floors and lights in the steep roof. */
 function range(tag: string, L: Line): Front {
-  const n = Math.max(2, Math.floor((L.L - 1) / 3.3)), cols = Array.from({length: n}, (_, k) => L.L / 2 + (k - (n - 1) / 2) * 3.3);
+  const n = Math.max(2, Math.round(L.L / 3.45)), cols = Array.from({length: n}, (_, k) => (k + 0.5) * L.L / n);
   return front(tag, L, [[99, C.brick]], cells(cols, 1.25, [[0.7, 2.9], [4.75, 6.95]], SASH(2, 2)), (t, F) => {
     longBand(t, F, 0, F.len, 3.95, 4.2, 0.09, C.stone); longBand(t, F, 0, F.len, 7.9, 8.05, 0.07, C.stone); entablature(t, F, [9.1, 9.5, 10], C.cornice, {proj: 0.4});
     for (const s of cols) for (const y of [2.94, 6.99]) archBand(t, F, s, y, 1.45, 0.2, C.stone, 0.2, 0.05);
@@ -72,6 +72,6 @@ export function buildSarphatistraat410(b: BuildingTools) {
     range('sar4x', court[0]), range('sar4xr', X[2]), range('sar4xe', X[3]), range('sar4xw', X[1]), gate('sar4le', LE[0]), gate('sar4lw', LW[0]),
     ...[LE[1], LW[3]].map((L, k) => gate(`sar4l${k}`, L, false)),
   ];
-  const S = P(0, -46), N = sides(P, boxes[0])[0].N, behind = (w: {cx: number; cz: number}) => (w.cx - S[0]) * N[0] + (w.cz - S[1]) * N[1] < 0;
+  const S = P(0, -41.5), N = sides(P, boxes[0])[0].N, behind = (w: {cx: number; cz: number}) => (w.cx - S[0]) * N[0] + (w.cz - S[1]) * N[1] < 0;
   raiseBoxes(b, raw, hipBoxes(P, boxes), fronts, {wall: C.brick, roof: C.roof, ledge: C.stone, frame: C.frame}, w => !behind(w));
 }

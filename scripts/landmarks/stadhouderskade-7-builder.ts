@@ -59,6 +59,9 @@ function wingFront(tag: string, L: Line, o: {a?: number; z?: number; step?: numb
 /** A set-back floor: a ribbon of low windows under the coping. */
 const attic = (tag: string, L: Line, y: V2, top: number, step = 2.48, w = 1.6, a = 0.5): Front => front(tag, L, [[99, C.brick]], evenly(a, L.L - 0.5, step).map(s => strip(s, w, y)), (t, F) => coping(t, F, top));
 
+/** A wall on the inner court over its low roof: five floors of windows; a short one shows only its top floor over the low wing. */
+const court = (tag: string, L: Line, top: number, o = 0.6): Front => front(tag, L, [[99, C.brick]], (L.L < 6 ? [1.1, 3] : evenly(0.6, L.L - o, 3)).flatMap(s => (L.L < 6 ? [18] : [5.6, 8.7, 11.8, 14.9, 18]).map(y => pane(s, 1.35, [y, y + 1.7]))), (t, F) => coping(t, F, top));
+
 export function buildStadhouderskade7(b: BuildingTools) {
   const raw = source as unknown as RowSource & {corners: Record<'a' | 'c', P2>}, {P} = quayRow({...raw, nativeRings: []}, raw.corners.a, raw.corners.c);
   // every body's outline runs clockwise from above as (s, d), so that an edge reads left to right from outside
@@ -90,12 +93,12 @@ export function buildStadhouderskade7(b: BuildingTools) {
     street(edge(0, 0)), attic('nh7u', facing(1, [0, 1])[0], [24.1, 24.85], 26, 2.48, 1.7, 1.4), ...facing(1, [0, -1]).map((L, k) => attic(`nh7ur${k}`, L, [24.1, 24.9], 26)), ...turret, ...bulge, ...glass,
     wingFront('nh7s', south, {a: 1, z: south.L - 1, step: 2.25}),
     ...facing(7, out).map((L, k) => attic(`nh7p${k}`, L, [17.6, 18.5], 19.6, 2.25, 1.4)), ...facing(8, out).map((L, k) => attic(`nh7q${k}`, L, [21.1, 22], 23.3, 2.25, 1.4)),
-    ...facing(8, [-u[1], u[0]]).map((L, k) => attic(`nh7r${k}`, L, [20.6, 21.9], 23.3)), ...[...facing(8, [0, -1]), ...facing(8, [1, 0])].map((L, k) => wingFront(`nh7w${k}`, L, {top: 23.3})),
+    ...facing(8, [-u[1], u[0]]).map((L, k) => court(`nh7r${k}`, L, 23.3)), ...facing(8, [-0.97, -0.235]).filter(L => L.L > 4).map((L, k) => court(`nh7v${k}`, L, 23.3)), ...[...facing(8, [0, -1]), ...facing(8, [1, 0])].map((L, k) => wingFront(`nh7w${k}`, L, {top: 23.3})),
     ...facing(11, [0, 1]).map((L, k) => attic(`nh7g${k}`, L, [17.1, 18.4], 19.2)), ...[...facing(11, [0, -1]), ...facing(11, [1, -0.3])].filter(L => L.L > 5).map((L, k) => wingFront(`nh7h${k}`, L, {top: 19.2})), ...facing(12, [0.2, 1]).filter(L => L.L > 5).map((L, k) => wingFront(`nh7i${k}`, L, {top: 16.5, ground: false})),
     ...facing(13, [1, 0]).map((L, k) => front(`nh7y${k}`, L, [[99, C.brick]], evenly(0.5, L.L - 0.5, 3).map(s => pane(s, 1.6, [1, 3], 2)), (t, F) => coping(t, F, 4.6))), ...facing(14, [0.2, 1]).map((L, k) => front(`nh7z${k}`, L, [[99, C.brick]], evenly(0.5, L.L - 0.5, 3).map(s => pane(s, 1.6, [1, 3], 2)), (t, F) => coping(t, F, 4.4))),
   ];
-  // the end wall beside the café: four small lights to a floor
-  const end = facing(2, [-1, 0]).filter(L => L.L > 5)[0]; if (end) fronts.push(front('nh7e', end, [[3.6, C.stone], [99, C.brick]], [8.4, 11.2, 14.1, 17, 19.8].flatMap(y => [3, 6.4].map(s => pane(s, 1.2, [y, y + 1.7], 2))), (t, F) => { coping(t, F, 26); for (let k = 0; k < Math.floor(F.len / 0.4); k++) slab(t, F.f, 0.2 + k * 0.4, 26, 0.14, 0.4, 0.2, C.stone, -0.1); }));
+  // the end wall beside the café: two wide windows to a floor, and a shop window in the stone foot clear of the café's ring
+  const end = facing(2, [-1, 0]).filter(L => L.L > 5)[0]; if (end) fronts.push(front('nh7e', end, [[4.5, C.stone], [99, C.brick]], [...[8.4, 11.2, 14.1, 17, 19.8].flatMap(y => [3.2, 6.8].map(s => pane(s, 1.8, [y, y + 1.8], 3))), pane(5, 1, [23.4, 24.3], 2), at(3.2, 1.8, [1.4, 4.2], SASH(1, 1, {frame: C.iron}))], (t, F) => { coping(t, F, 26); for (let k = 0; k < Math.floor(F.len / 0.4); k++) slab(t, F.f, 0.2 + k * 0.4, 26, 0.14, 0.4, 0.2, C.stone, -0.1); }));
   // the tall corner that closes the south front
   for (const [k, L] of facing(2, out).filter(v => v.L > 3).entries()) fronts.push(front(`nh7k${k}`, L, [[3.6, C.stone], [99, C.brick]], [5.6, 8.35, 10.95, 13.8, 16.8, 19.8].map(y => pane(L.L / 2, 0.8, [y, y + 1.6])), (t, F) => coping(t, F, 26)));
   // the court behind lies 2 m under the street: every outer wall runs on down to it

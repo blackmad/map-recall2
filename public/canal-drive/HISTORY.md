@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Six much-seen buildings that looked plainly wrong (2026-12-26)
+
+- **Why these:** David on the 1920s brick streets: "was this super worth the immediate effort? looks like it was pretty good already". So the ride list (`check:building-coverage -- --rides`) was laid beside the street photos first,
+  57 pairs of the most-seen generated buildings, and only the ones a rider would call wrong at a glance were taken.
+- **Built:** Raamgracht 4-6 (three neck gables, the black house), Weteringschans 24 (the villa beside the Rijksmuseum: bay, tower, plaster hoods), Sarphatistraat 370 (three pediments and the modern wing), Sarphatistraat 410 (two pavilions
+  round a court), Stadhouderskade 7 (the NH hotel: tower with stone crown, loggias), and the dark brick cube of 2009 on the Kattenburgerstraat, which the game drew as a white office. 9,000 to 31,000 triangles each, far versions of 760 to 2,900.
+- **How:** bodies from the national height scan through `hip-block-kit` (`hipBoxes`, `prisms`), fronts measured on straightened panoramas. A steep building on two street levels gets its measured ground slope in `stage-model-bases.ts`.
+- **Cheap window grid:** the cube has 1,900 windows. Its builder stands brick piers and bands before one glass wall (45 boxes a side) instead of cutting each window; use `lattice` in `kattenburgerstraat-kubus-builder.ts` for the next one.
+- **A trap:** `frontOf` gives a wall to the first front within 1.2 m of its plane. Two set-back floors 0.8 m apart became one front and their mouldings landed inside the wall. Keep steps 1.3 m apart or list the nearest front first.
+- **Not shops:** Raamgracht 4-6 and Sarphatistraat 370 and 410 were listed as service shops; their photos show closed doors and windows (`notShops.ts`).
+- **Guessed:** court sides (no photo), the back of the villa behind trees, the hotel's stone figure is left out.
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

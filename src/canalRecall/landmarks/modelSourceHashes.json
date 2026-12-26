@@ -1,5 +1,5 @@
 {
-  "toolchain": "b339e52ce4f79a2f81b48035cea2bacef05eb0132bc2aa6b0163238914e9f712",
+  "toolchain": "5c36a8955e758ef28f111b11b91a72071591a7a49641693784948d307e516be6",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1263,8 +1263,8 @@
     "sarphati-villa-straat": "e56a256c6d496da5d769506bf4bd48602fbca99d23a22a3f40f97373667fcedb",
     "sarphatimonument": "6d376600796ed0ed29039196b57dcf1661c443b0a4f1c1e1c29d2688b23975a3",
     "sarphatistraat-141": "658bca8388202d01f4f293313367afbbb4143cc880bf0391471657c1f52102aa",
-    "sarphatistraat-370": "3de5963445e8538afcec64473ddf51ba7d5f3072dd74d13821143baf5873215b",
-    "sarphatistraat-410": "40609a8a0978702b86748b7937c3116d296bd7bcc4a0ed95c59053ac263bbf70",
+    "sarphatistraat-370": "f4e124c31708f5ecdd1a649afb5b1d3a6bc1a120e085fba84435ee731de7b004",
+    "sarphatistraat-410": "6fd3b5217bdee82b32b1f172936bdb443ae412013fa032d5a1447aa3d141195b",
     "sarphatistraat-47": "88e5e7b376c371d37027b9eead02630dcf9302cb8bd6fedcc351d29175a3c69c",
     "scheepvaarthuis": "821a65115b2e9cd3502c484c6198fbdbcebbc6b0b26f94bcbdb58096003ad413",
     "scheepvaartmuseum": "3aa87c860b247710e49dd8024fe914253578c4d6882da04ac5d6932144204aa6",
@@ -1373,7 +1373,7 @@
     "staalk-orteliusstraat-west-noord": "7db809f1927dc303585032399a25bb0b1e72a3f8c02c43af75b3a353867300cf",
     "staalk-orteliusstraat-west-zuid": "3bcaecf79154bf8ab628e2c0d389facd46b0a552b3b3e9423d1b5f94ed79b756",
     "stadhouderskade-105-114": "d7826ca5ea0b96722bcca57ee5b6ef51596a0e9398f116663069c10640e11c29",
-    "stadhouderskade-7": "fd68c816a60484db8a6671496002e8dcc280f6085a872e2180535cd7985a2584",
+    "stadhouderskade-7": "2d53cc7cce8b4565ae292c0e19e9fd8d43304b2c476993ba25a7e7cd86a6bf4c",
     "stadhuis": "299eba6b4f85f82ea74917ce7d65f8ed5ed34e266762e3e74d481d84a4149dd7",
     "stadsbank-van-lening": "a22765492c7e00b1dd19acf2fbf4accb289556ed309254f7718df439216b891f",
     "stadsloket-nieuw-west": "84b8fcc8b221c651dffff6c37c9feab8b2af008c8a0853d9f0e159ce18ae3bb1",

@@ -512,6 +512,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'eatery', word: "LOMBARDO'S" } },
   { note: 'pch99-20261225', place: 'P.C. Hooftstraat 99 (Balenciaga)', pand: P('012158770'), why: 'street photos 2024-12-11 and 2025 read BALENCIAGA on the band (block face hooft-67-99 intent); Balenciaga opened its first Amsterdam store here (frameweb.com); OSM still says Cucinelli',
     row: { template: 'boutique', word: 'BALENCIAGA' } },
+  { note: 'nh-corner-20261226', place: 'Stadhouderskade 7 (Shakerato)', pand: P('012233619'), why: 'catering licence for Shakerato at this address from 2025-12-19; its name covers the round glass on street photos of 2024-11 and 2025-07; San George is gone',
+    row: { template: 'cocktailBar', word: 'SHAKERATO' }, units: { 0: { template: 'cocktailBar', word: 'SHAKERATO' } } },
   // Coffeeshop Rusland: listed at no. 16, but its map point fell on the hotel over the road, which drew it over the garage door.
   { note: 'rusland-20261225', place: 'Rusland 17-21 (Radisson Blu, De Palmboom)', pand: P('012171180'), why: 'BAG has nos. 7, 17 and 21 in this pand and no. 16 in 012177863; the street photo of 2025 shows the hotel\'s garage where RUSLAND was lettered',
     layout: [

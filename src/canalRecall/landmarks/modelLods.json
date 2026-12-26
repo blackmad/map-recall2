@@ -21015,42 +21015,42 @@
   }
  },
  "sarphatistraat-370": {
-  "sourceHash": "96002f38e79b6a4d",
+  "sourceHash": "98a5d85d69e4f96f",
   "buildVersion": 3,
-  "bytes": 140380,
-  "triangles": 8339,
+  "bytes": 146060,
+  "triangles": 8662,
   "far": true,
   "lod2": {
-   "sourceHash": "96002f38e79b6a4d",
+   "sourceHash": "98a5d85d69e4f96f",
    "buildVersion": 6,
-   "bytes": 32984,
-   "triangles": 1499
+   "bytes": 33332,
+   "triangles": 1496
   }
  },
  "sarphatistraat-410": {
-  "sourceHash": "e45949c790d2f663",
+  "sourceHash": "a91547233d730ef4",
   "buildVersion": 3,
-  "bytes": 136556,
-  "triangles": 8577,
+  "bytes": 142532,
+  "triangles": 9028,
   "far": true,
   "lod2": {
-   "sourceHash": "e45949c790d2f663",
+   "sourceHash": "a91547233d730ef4",
    "buildVersion": 6,
-   "bytes": 31868,
+   "bytes": 31828,
    "triangles": 1499
   }
  },
  "stadhouderskade-7": {
-  "sourceHash": "a6dbbea7dc4829af",
+  "sourceHash": "ab56fd5304514bf0",
   "buildVersion": 3,
-  "bytes": 183068,
-  "triangles": 11378,
+  "bytes": 191320,
+  "triangles": 12159,
   "far": true,
   "lod2": {
-   "sourceHash": "a6dbbea7dc4829af",
+   "sourceHash": "ab56fd5304514bf0",
    "buildVersion": 6,
-   "bytes": 29128,
-   "triangles": 1500
+   "bytes": 29396,
+   "triangles": 1499
   }
  },
  "kattenburgerstraat-kubus": {

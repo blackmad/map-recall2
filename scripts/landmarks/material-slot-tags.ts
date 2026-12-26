@@ -4090,7 +4090,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'paint', measured: '#23262a', why: 'dark interior'},
   },
   'sarphatistraat-370': {
-    brick: {slot: 'brick', measured: '#80685a', why: 'brown brick'},
+    brick: {slot: 'brick', measured: '#7a6a62', why: 'brown brick'},
     stone: {slot: 'stucco', measured: '#dedacb', why: 'white entablature, pediments and corners'},
     bronze: {slot: 'paint', measured: '#2b2d31', why: 'black frames, doors and boards'},
     slate: {slot: 'slate', measured: '#4a4d50', why: 'slate roofs'},

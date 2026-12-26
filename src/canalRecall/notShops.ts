@@ -11,6 +11,9 @@ const HOMES = /^(apartment|guest_house|chalet|holiday_home)$/;
 /** Single buildings read off a street photo as having no shopfront. */
 export const NOT_SHOPS: Readonly<Record<string, string>> = {
   'NL.IMBAG.Pand.0363100012169866': 'f823b322: Pylades, a student club at the Leidsegracht (panorama 2024): dark brick with tall sash windows, no shopfront, no sign',
+  'NL.IMBAG.Pand.0363100012178217': 'an office called Equals, Raamgracht 4-6 (panorama 2020): a canal house with sash windows down to the foot and closed doors, no shopfront',
+  'NL.IMBAG.Pand.0363100012164970': 'an office, Sarphatistraat 370 (panorama 2021): a barracks with round-headed windows, no shopfront',
+  'NL.IMBAG.Pand.0363100012171254': 'the offices of a housing association, Sarphatistraat 410 (panorama 2022): two brick pavilions with windows, no shopfront',
 };
 export const isHomeStay = (tags: Readonly<Record<string, string>> | undefined): boolean => !!tags && HOMES.test(tags.tourism ?? '') && !tags.shop && !tags.amenity;
 
