@@ -29,7 +29,8 @@ const w = window as W;
 
 const read = (): TestState | null => parseState(localStorage.getItem(STATE_KEY));
 const write = (s: TestState) => localStorage.setItem(STATE_KEY, JSON.stringify(s));
-const back = () => location.replace(new URL('phone-test.html', location.href).href.replace(/\.html$/, location.pathname.includes('/canal-drive/') ? '.html' : ''));
+const testPage = location.pathname.includes('/canal-drive/') ? 'phone-test.html' : 'phone-test';
+const back = () => location.replace(new URL(testPage, location.href).href);
 
 /** What the player has saved, put back when the ride ends: the test's streets, stops and settings are not theirs. */
 const saved = new Map<string, string>();
@@ -152,5 +153,10 @@ else {
   const state = settleUnfinished(found), ride = nextRide(state);
   write(state);
   if (state.results.length !== found.results.length || ride !== asked) back();
-  else if (ride) run(state, ride);
+  else if (ride) {
+    // Safari opens the address of a page that died again by itself, and gives up on the tab when that dies too (David's
+    // iPhone, 2026-12-26). Under the test page's name it opens the test page, which counts the crash. The flags stay readable.
+    history.replaceState(null, '', testPage + location.search);
+    run(state, ride);
+  }
 }

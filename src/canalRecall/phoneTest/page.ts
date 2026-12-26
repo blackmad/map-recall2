@@ -8,6 +8,8 @@ const write = (s: TestState) => localStorage.setItem(STATE_KEY, JSON.stringify(s
 const nameOf = (id: string) => variantOf(id)?.name ?? id;
 /** Between two rides, so the last page's memory is really gone. */
 const BREAK_S = 5;
+/** After a crash: Safari gives up on a tab that dies twice in a short time. */
+const BREAK_AFTER_CRASH_S = 30;
 
 const rideUrl = (id: string) => `${location.pathname.includes('/canal-drive/') ? './' : '/ride'}?${rideQuery(id)}`;
 
@@ -63,7 +65,7 @@ async function show(s: TestState): Promise<void> {
   $('intro').hidden = true;
   $('results').replaceChildren(...s.results.map((o, i) => card(o, i + 1, s.results.findIndex(x => x.variant === o.variant) < i)));
   if (next) {
-    let left = BREAK_S;
+    let left = s.results.at(-1)?.kind === 'crashed' ? BREAK_AFTER_CRASH_S : BREAK_S;
     const tick = () => { $('status').textContent = `Next: ${nameOf(next).toLowerCase()} (ride ${s.results.length + 1} of ${s.plan.length}), in ${left} s`; if (left-- <= 0) location.href = rideUrl(next); else setTimeout(tick, 1000); };
     tick();
     return;
