@@ -10,7 +10,7 @@ import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
 import { fitSpec, specFitOn, type FrontSpecStamp } from './storefrontSpecFit.js';
 import { specLiveOn } from './storefrontLive.js';
 import { LIVE_FRONTS } from './storefrontLive.generated.js';
-import { along, arch, lettering, stripedAwning, type Front, type FrontBox } from './landmarkFronts.js';
+import { along, arch, stripedAwning, words, type Front, type FrontBox } from './landmarkFronts.js';
 
 const span = (xs: number[], half: number) => xs.flatMap(x => [x - half, x + half]);
 
@@ -219,11 +219,10 @@ export const KEMA_VLEES: Front = {
     { x0: 0, x1: 5.87, z0: 4.9, z1: 5.9, out1: 0.05, hex: KEMA.glassBlock },
     { x0: 0, x1: 5.87, z0: 4.55, z1: 4.9, out1: 0.4, hex: KEMA.rail },
     { x0: 0, x1: 5.87, z0: 3.9, z1: 4.55, out1: 0.3, hex: KEMA.red },
-    ...lettering(1.4, 5.6, 4.05, 4.4, 0.3, KEMA.white, 10),
     { x0: 0.1, x1: 5.8, z0: 2.4, z1: 3.5, out0: 0, out1: 1.3, hex: KEMA.red },
-    ...lettering(3.6, 5.6, 2.55, 2.8, 1.3, KEMA.white, 4),
     { x0: 0.2, x1: 5.7, z0: 0.2, z1: 2.4, out0: -0.05, out1: 0.05, hex: KEMA.glass },
   ],
+  tris: [...words('KEMA VLEES', 3.5, 4.22, 0.36, 4.2, 0.3, KEMA.white), ...words('KEMA', 4.6, 2.68, 0.26, 2, 1.3, KEMA.white)],
   windows: [],
 };
 
@@ -298,12 +297,12 @@ export const WINKEL_43: Front = {
     { x0: 0, x1: 6.05, z0: 4.4, z1: 4.6, out1: 0.15, hex: WIN.ledge },
     ...stripedAwning(0, 6.05, 4.4, 1.6, WIN.green, WIN.white),
     { x0: 1.4, x1: 4.65, z0: 3.25, z1: 3.75, out0: 1.3, out1: 1.36, hex: WIN.green },
-    ...lettering(2.1, 4.0, 3.38, 3.62, 1.36, WIN.white, 6),
     { x0: 0.4, x1: 2.2, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
     { x0: 2.4, x1: 3.6, z0: 0, z1: 3.2, out0: -0.15, out1: -0.1, hex: '#262a2e' },
     { x0: 3.8, x1: 5.65, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
     ...[0.3, 2.3, 3.7, 5.75].map(x => ({ x0: x - 0.1, x1: x + 0.1, z0: 0, z1: 3.3, out1: 0.08, hex: WIN.white })),
   ],
+  tris: words('WINKEL', 3.05, 3.5, 0.28, 2, 1.36, WIN.white),
   windows: [
     { xs: [3.0], rows: [[9.5, 10.5]], w: 0.9, hex: WIN.glass, frameHex: WIN.white },
     { xs: [1.75, 2.7, 3.65], rows: [[7.1, 8.4]], w: 0.85, hex: WIN.glass, frameHex: WIN.white },
@@ -311,28 +310,51 @@ export const WINKEL_43: Front = {
   ],
 };
 
-// Café Hoppe, Spui 18 (1670): a dark-painted bell gable with green neon "café HOPPE", red
-// "AMSTEL" letters, a cream fascia over the bar and a red-and-white striped awning.
-const HOP = { dark: '#2f3034', green: '#3ccf7a', red: '#c8321f', cream: '#ece4cc', white: '#f2efe8', glass: '#3a3f45' };
-const HOP_L = 4.9;
+// Café Hoppe, Spui 18 and 20 (1670), one pand with two fronts of black-painted brick, off the 2024 and 2025 panoramas. Left: a
+// neck gable with hollow shoulders, "café HOPPE" in green neon, "AMSTEL BIER" in red, a white band of low lights, a red awning
+// with the name on its edge and the glazed terrace front. Right: a straight white cornice, the same signs, and the old
+// brown-wood bar front with its door in the middle.
+const HOP = { dark: '#2f3034', green: '#3ccf7a', red: '#c8412f', cream: '#ece4cc', white: '#f2efe8', glass: '#4a565e', awning: '#a51f2b', wood: '#5e3f2b', lead: '#5d6a68' };
+const HOP_M = 5.3, HOP_L = 9.8, HOP_POSTS = [0.07, 1.36, 2.65, 3.94, 5.23];
+/** The gable's hollow side, from the shoulder at the eaves up to the neck. */
+const hopSweep = (x0: number, x1: number): [number, number][] => [0, 0.25, 0.5, 0.75, 1].map(k => [x0 + (x1 - x0) * k, 10.55 + 1.55 * (1 - Math.sqrt(1 - k * k))]);
+const hopAwning = (x0: number, x1: number, z: number) => ({ x0, x1, profile: [[0.35, z], [1.45, z - 0.5], [1.45, z - 0.8], [1.42, z - 0.8], [1.42, z - 0.54], [0.35, z - 0.06]] as [number, number][], hex: HOP.awning });
 export const CAFE_HOPPE: Front = {
   name: 'Café Hoppe', roofline: 'unmeasured',
   ids: ['NL.IMBAG.Pand.0363100012177199'],
-  start: [4.888688997110217, 52.36875300224259], end: along([4.888688997110217, 52.36875300224259], [4.888618997109015, 52.368830002243485], 9.8, HOP_L),
+  start: [4.888688997110217, 52.36875300224259], end: [4.888618997109015, 52.368830002243485],
   depthM: 0.25, hex: HOP.dark, bodyTopM: 10.4,
-  outline: [[0, 10.4], [0.5, 11.2], [1.0, 12.4], [1.5, 12.7], [3.4, 12.7], [3.9, 12.4], [4.4, 11.2], [4.9, 10.4]],
+  outline: [...hopSweep(0, 1.75), [1.77, 12.6], [3.53, 12.6], ...hopSweep(HOP_M, 3.55).reverse(), [HOP_M + 0.01, 10.6], [HOP_L, 10.6]],
   boxes: [
-    ...lettering(0.3, 4.6, 10.0, 10.6, 0.25, HOP.green, 9),
-    ...lettering(0.8, 3.7, 5.1, 5.7, 0.25, HOP.red, 6),
-    { x0: 0, x1: HOP_L, z0: 3.5, z1: 4.9, out1: 0.35, hex: HOP.cream },
-    { x0: 0.2, x1: HOP_L - 0.2, z0: 3.7, z1: 4.3, out0: 0.35, out1: 0.38, hex: HOP.glass },
-    ...stripedAwning(0, HOP_L, 3.4, 1.4, HOP.red, HOP.white, 0.35),
-    { x0: 0.3, x1: 3.6, z0: 0.4, z1: 2.9, out0: -0.05, out1: 0.04, hex: HOP.glass },
-    { x0: 3.8, x1: 4.6, z0: 0, z1: 2.9, out0: -0.1, out1: -0.05, hex: '#20262a' },
+    { x0: 1.65, x1: 3.65, z0: 12.45, z1: 12.7, out1: 0.18, hex: HOP.white },
+    { x0: 0, x1: 0.42, z0: 10.4, z1: 10.58, out1: 0.14, hex: HOP.white }, { x0: HOP_M - 0.42, x1: HOP_M, z0: 10.4, z1: 10.58, out1: 0.14, hex: HOP.white },
+    // the white band with its row of low lights, over the awning
+    { x0: 0, x1: HOP_M, z0: 3.5, z1: 4.9, out1: 0.35, hex: HOP.cream },
+    ...HOP_POSTS.slice(1).map((x, i): FrontBox => ({ x0: HOP_POSTS[i] + 0.12, x1: x - 0.12, z0: 3.75, z1: 4.4, out0: 0.35, out1: 0.38, hex: HOP.glass })),
+    // the terrace front: panes between white posts on a low white foot
+    { x0: 0, x1: HOP_M, z0: 0.02, z1: 2.95, out0: -0.05, out1: 0.04, hex: HOP.glass },
+    { x0: 0, x1: HOP_M, z0: 0, z1: 0.55, out1: 0.1, hex: HOP.white }, { x0: 0, x1: HOP_M, z0: 2.9, z1: 3.5, out1: 0.1, hex: HOP.white },
+    ...HOP_POSTS.map(x => ({ x0: x - 0.07, x1: x + 0.07, z0: 0.55, z1: 2.9, out1: 0.1, hex: HOP.white })),
+    // number 20: the cornice, then the wooden front: leaded top lights, a big pane either side of the double door
+    { x0: HOP_M + 0.05, x1: HOP_L, z0: 9.45, z1: 10.35, out1: 0.14, hex: HOP.white }, { x0: HOP_M, x1: HOP_L, z0: 10.35, z1: 10.62, out1: 0.5, hex: HOP.white },
+    { x0: HOP_M + 0.05, x1: HOP_L, z0: 0, z1: 3.4, out1: 0.06, hex: HOP.wood },
+    ...[[5.6, 6.75], [8.35, 9.5]].flatMap(([x0, x1]): FrontBox[] => [{ x0, x1, z0: 0.75, z1: 2.1, out0: 0.06, out1: 0.08, hex: HOP.glass }, { x0, x1, z0: 2.25, z1: 3.0, out0: 0.06, out1: 0.08, hex: HOP.lead }]),
+    { x0: 7.05, x1: 8.05, z0: 2.25, z1: 3.0, out0: 0.06, out1: 0.08, hex: HOP.dark },
+    ...[[7.1, 7.52], [7.58, 8.0]].map(([x0, x1]): FrontBox => ({ x0, x1, z0: 0.7, z1: 2.05, out0: 0.06, out1: 0.08, hex: HOP.glass })),
+    ...[5.42, 6.9, 8.2, 9.68].map(x => ({ x0: x - 0.09, x1: x + 0.09, z0: 0, z1: 3.4, out1: 0.14, hex: HOP.wood })),
   ],
-  windows: [{ xs: [0.64, 2.2, 3.8], rows: [[8.3, 9.9], [5.9, 7.5]], w: 1.1, hex: HOP.glass, frameHex: HOP.white }],
+  extrusions: [hopAwning(0, HOP_M, 3.62), hopAwning(HOP_M + 0.1, HOP_L, 3.72)],
+  tris: [
+    ...words('CAFE', 0.95, 10.3, 0.42, 1.1, 0.06, HOP.green), ...words('HOPPE', 3.3, 10.3, 0.55, 3, 0.06, HOP.green), ...words('AMSTEL BIER', 2.65, 5.4, 0.34, 2.9, 0.06, HOP.red),
+    ...words('CAFE HOPPE', 1.5, 2.97, 0.17, 1.7, 1.45, HOP.white), ...words('CAFE HOPPE', 7.3, 3.07, 0.17, 1.7, 1.45, HOP.white),
+    ...words('HOPPE', 7.55, 3.98, 0.42, 2.2, 0.06, HOP.green), ...words('AMSTEL BIER', 7.55, 6.85, 0.3, 2.6, 0.06, HOP.red),
+  ],
+  windows: [
+    { xs: [0.93, 2.65, 4.37], rows: [[8.2, 9.75], [5.95, 7.5]], w: 1.1, hex: HOP.glass, frameHex: HOP.white },
+    { xs: [2.65], rows: [[10.95, 12.1]], w: 0.95, hex: HOP.glass, frameHex: HOP.white },
+    { xs: [6.2, 7.55, 8.9], rows: [[7.4, 8.95], [4.55, 6.35]], w: 0.95, hex: HOP.glass, frameHex: HOP.white },
+  ],
 };
-
 
 // Massimo Gelato: the current branding (Pretoriusstraat panorama, 2022, and the shop's own
 // signmaker photo found by web search): a black frame and fascia with white "MASSIMO GELATO"
@@ -350,17 +372,16 @@ function massimoFront(base: Pick<Front, 'ids' | 'start' | 'end'>, x0: number, x1
     depthM: 0.2, hex: '#7a4a3a', outline: [[x0, 3.7], [x1, 3.7]],
     boxes: [
       { x0, x1, z0: 0, z1: 3.7, out1: 0.12, hex: MAS.black },
-      ...lettering(x0 + w * 0.18, x1 - w * 0.18, 3.18, 3.45, 0.12, MAS.white, 13),
       // The transom row of small panes, then the big window and the door.
       ...transoms(g0, g1),
       { x0: g0, x1: g1, z0: 0.45, z1: 2.52, out0: 0.12, out1: 0.14, hex: MAS.glass },
-      ...lettering(g0 + (g1 - g0) * 0.36, g1 - (g1 - g0) * 0.36, 1.7, 1.85, 0.14, MAS.white, 4),
       { x0: d0, x1: d0 + 0.9, z0: 0, z1: 2.5, out0: 0.12, out1: 0.13, hex: '#101112' },
       // The round green sign on its bracket, sticking out from the frame.
       { x0: signAt - 0.03, x1: signAt + 0.03, z0: 3.05, z1: 3.1, out0: 0.12, out1: 0.75, hex: MAS.black },
       { x0: signAt - 0.06, x1: signAt + 0.06, z0: 2.55, z1: 3.05, out0: 0.25, out1: 0.75, hex: MAS.green },
       { x0: signAt - 0.07, x1: signAt + 0.07, z0: 2.72, z1: 2.88, out0: 0.33, out1: 0.67, hex: MAS.cream },
     ],
+    tris: [...words('MASSIMO GELATO', x0 + w / 2, 3.32, 0.28, w * 0.64, 0.12, MAS.white), ...words('GELATO', (g0 + g1) / 2, 1.78, 0.16, (g1 - g0) * 0.28, 0.14, MAS.white)],
     windows: [],
   };
 }

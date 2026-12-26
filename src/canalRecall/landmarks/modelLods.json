@@ -13508,14 +13508,14 @@
   }
  },
  "prinsengracht-186-192": {
-  "sourceHash": "eb6f05fcbe00d1cf",
+  "sourceHash": "ea3675d88ea854fa",
   "buildVersion": 2,
-  "bytes": 42236,
-  "triangles": 1671,
+  "bytes": 42260,
+  "triangles": 1672,
   "lod2": {
-   "sourceHash": "eb6f05fcbe00d1cf",
+   "sourceHash": "ea3675d88ea854fa",
    "buildVersion": 6,
-   "bytes": 11752,
+   "bytes": 11700,
    "triangles": 319,
    "cap": 320
   }
@@ -21641,10 +21641,10 @@
  },
  "danzigerkade-25": {
   "lod2": {
-   "sourceHash": "9a35bd690661c2f3",
+   "sourceHash": "dd3828b924dc2006",
    "buildVersion": 6,
-   "bytes": 5816,
-   "triangles": 131
+   "bytes": 5824,
+   "triangles": 132
   }
  },
  "minervahavenweg-17-19": {
@@ -21656,15 +21656,15 @@
   }
  },
  "danzigerbocht-53-59": {
-  "sourceHash": "3f42e620a25124a7",
+  "sourceHash": "bb9d628d9a3a8f87",
   "buildVersion": 2,
-  "bytes": 26576,
-  "triangles": 1088,
+  "bytes": 35124,
+  "triangles": 1363,
   "lod2": {
-   "sourceHash": "3f42e620a25124a7",
+   "sourceHash": "bb9d628d9a3a8f87",
    "buildVersion": 6,
-   "bytes": 8876,
-   "triangles": 254
+   "bytes": 10940,
+   "triangles": 340
   }
  },
  "rigakade-29-37": {

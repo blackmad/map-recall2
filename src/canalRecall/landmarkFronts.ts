@@ -12,6 +12,7 @@
 // reference only: no photo pixels reach the game, so there is no texture
 // licence to clear and nothing that clashes with the flat-shaded city.
 
+import { letteringGeometry } from './buildingRecipe/signage.js';
 import { type BuildingLook } from './look/palette.js';
 
 export type FrontBox = {
@@ -182,10 +183,13 @@ export function frontKitGeometry(front: Front, origin: { lng: number; lat: numbe
   return { id: front.ids[0], tris };
 }
 
-/** A sign's name as pale letter blocks: n blocks across x0..x1 (lettering read at a distance, not text). */
-export function lettering(x0: number, x1: number, z0: number, z1: number, out: number, hex: string, n: number): FrontBox[] {
-  const step = (x1 - x0) / n;
-  return Array.from({ length: n }, (_, i) => ({ x0: x0 + i * step + step * 0.12, x1: x0 + (i + 1) * step - step * 0.12, z0, z1, out0: out, out1: out + 0.04, hex }));
+/** A sign's name in real letters (the stroke font of buildingRecipe/signage.ts), centred at (x, z), at most `maxW` wide, a hand
+ *  proud of what stands at `out`. It was a row of blank blocks once; at the Spui those read as green and red tiles (note bb79d4f5). */
+export function words(text: string, x: number, z: number, heightM: number, maxW: number, out: number, hex: string): FrontFreeTri[] {
+  const { positions: p } = letteringGeometry({ text, heightM, maxWidthM: maxW }), tris: FrontFreeTri[] = [];
+  const at = (i: number): [number, number, number] => [x + p[i], z + p[i + 1], out + 0.03];
+  for (let i = 0; i < p.length; i += 9) tris.push({ p: [at(i), at(i + 3), at(i + 6)], n: [0, 0, 1], hex });
+  return tris;
 }
 
 /** An awning in alternating stripes, sloping down and out from the wall. */

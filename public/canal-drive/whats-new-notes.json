@@ -2,6 +2,79 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "Café Hoppe with its own name",
+      "text": "Café Hoppe on the Spui had rows of green and red tiles where its signs should be. It now has its green neon name, the red Amstel Bier letters, its curved gable and both of its fronts. Kema Vlees, Winkel 43 and Massimo have real letters now too.",
+      "where": [
+        4.88865,
+        52.3688
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-spui-hoppe-before.jpg",
+          "alt": "A black house with blank green and red tiles instead of signs",
+          "caption": "Café Hoppe, Spui — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-spui-hoppe-after.jpg",
+          "alt": "The same house with Hoppe in green letters, Amstel Bier in red and a red awning",
+          "caption": "Café Hoppe, Spui — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Shop names in front of the window bars",
+      "text": "In some shops the name hung inside the window, cut up by the bars. It now hangs just in front of them, across the city. Mister B's window also reaches down to the pavement, and the garage doors beside it are navy, as they are in real life.",
+      "where": [
+        4.88285,
+        52.37362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-mister-b-before.jpg",
+          "alt": "A shop name behind white window bars, the window ending above the pavement",
+          "caption": "Mister B, Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-mister-b-after.jpg",
+          "alt": "The whole name in front of the bars, the window down to the pavement",
+          "caption": "Mister B, Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Windows and a yellow door on the Danzigerbocht",
+      "text": "The ends of the long hall at number 55 were bare walls. They now have brown boards, tall windows and a yellow door. Around the corner, the Buon Gusto deli has its round sign and softer flag colours.",
+      "where": [
+        4.876427,
+        52.3958
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-before.jpg",
+          "alt": "A hall whose end wall is plain brick around a drive",
+          "caption": "Danzigerbocht 55 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-after.jpg",
+          "alt": "The same end with brown boards, tall windows, a yellow door and a big 55",
+          "caption": "Danzigerbocht 55 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-before.jpg",
+          "alt": "A deli with a beige band in its Italian flag",
+          "caption": "Buon Gusto, Danzigerkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-after.jpg",
+          "alt": "The deli with a white band and its round sign",
+          "caption": "Buon Gusto, Danzigerkade — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",

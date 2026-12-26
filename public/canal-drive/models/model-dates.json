@@ -4177,18 +4177,18 @@
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59": {
-      "updatedAt": "2026-12-26T01:30:26.043Z",
-      "version": "3f42e620a25124a7",
+      "updatedAt": "2026-12-26T11:51:22.656Z",
+      "version": "bb9d628d9a3a8f87",
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59.lod1": {
-      "updatedAt": "2026-12-26T01:30:33.447Z",
-      "version": "00c4151fc4e01c64",
+      "updatedAt": "2026-12-26T11:38:56.161Z",
+      "version": "b97a9226e4d3c650",
       "dateSource": "asset-update"
     },
     "danzigerbocht-53-59.lod2": {
-      "updatedAt": "2026-12-26T01:30:35.867Z",
-      "version": "ee44ab2a6b64d876",
+      "updatedAt": "2026-12-26T11:38:18.419Z",
+      "version": "54497ff58490cf56",
       "dateSource": "asset-update"
     },
     "danzigerkade-1": {
@@ -4352,13 +4352,13 @@
       "dateSource": "asset-update"
     },
     "danzigerkade-25": {
-      "updatedAt": "2026-12-26T01:02:05.911Z",
-      "version": "9a35bd690661c2f3",
+      "updatedAt": "2026-12-26T11:37:59.004Z",
+      "version": "dd3828b924dc2006",
       "dateSource": "asset-update"
     },
     "danzigerkade-25.lod2": {
-      "updatedAt": "2026-12-26T01:03:53.391Z",
-      "version": "7f3b660646ec887e",
+      "updatedAt": "2026-12-26T11:38:18.087Z",
+      "version": "40e5e3a5a916bf88",
       "dateSource": "asset-update"
     },
     "danzigerkade-3": {
@@ -17777,18 +17777,18 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192": {
-      "updatedAt": "2026-12-22T18:21:29.979Z",
-      "version": "eb6f05fcbe00d1cf",
+      "updatedAt": "2026-12-26T11:37:58.495Z",
+      "version": "ea3675d88ea854fa",
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.423Z",
-      "version": "efec031e592d5344",
+      "updatedAt": "2026-12-26T11:38:17.492Z",
+      "version": "8cb92d5c1a74d732",
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.099Z",
-      "version": "5dfa635255829c45",
+      "updatedAt": "2026-12-26T11:38:17.936Z",
+      "version": "92855d06a9be0b5f",
       "dateSource": "asset-update"
     },
     "prinsengracht-230-246": {

@@ -364992,19 +364992,19 @@
         "depthMetres": 19.157203674316406,
         "depthCoverage": 1.0642890930175781
       },
-      "triangles": 5546,
-      "bytes": 91956,
+      "triangles": 5548,
+      "bytes": 92104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "eb6f05fcbe00d1cf",
+        "sourceHash": "ea3675d88ea854fa",
         "buildVersion": 2,
-        "bytes": 42236,
-        "triangles": 1671
+        "bytes": 42260,
+        "triangles": 1672
       },
       "lod2": {
-        "sourceHash": "eb6f05fcbe00d1cf",
+        "sourceHash": "ea3675d88ea854fa",
         "buildVersion": 6,
-        "bytes": 11752,
+        "bytes": 11700,
         "triangles": 319,
         "cap": 320
       }
@@ -551235,14 +551235,14 @@
         "depthMetres": 33.69490432739258,
         "depthCoverage": 1.0431858924889343
       },
-      "triangles": 1363,
-      "bytes": 29048,
+      "triangles": 2297,
+      "bytes": 40700,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "9a35bd690661c2f3",
+        "sourceHash": "dd3828b924dc2006",
         "buildVersion": 6,
-        "bytes": 5816,
-        "triangles": 131
+        "bytes": 5824,
+        "triangles": 132
       }
     },
     "minervahavenweg-17-19": {
@@ -551666,20 +551666,20 @@
         "depthMetres": 72.25060272216797,
         "depthCoverage": 0.5127792954021857
       },
-      "triangles": 4504,
-      "bytes": 72280,
+      "triangles": 5798,
+      "bytes": 91940,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3f42e620a25124a7",
+        "sourceHash": "bb9d628d9a3a8f87",
         "buildVersion": 2,
-        "bytes": 26576,
-        "triangles": 1088
+        "bytes": 35124,
+        "triangles": 1363
       },
       "lod2": {
-        "sourceHash": "3f42e620a25124a7",
+        "sourceHash": "bb9d628d9a3a8f87",
         "buildVersion": 6,
-        "bytes": 8876,
-        "triangles": 254
+        "bytes": 10940,
+        "triangles": 340
       }
     },
     "rigakade-29-37": {
