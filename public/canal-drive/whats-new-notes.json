@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Leaves sparkle far less as you ride",
+      "text": "The edges of leaves on trees, hedges and pot plants jumped from pixel to pixel while you rode, which made the view down a green street flicker. They are drawn softly now, all over the city.",
+      "where": [
+        4.837294,
+        52.369681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-leaf-flicker-olvg-before.jpg",
+          "alt": "Bushes before the OLVG hospital in grey, with every spot that flashes while riding marked in red: hundreds, all over the leaves",
+          "caption": "Jan Tooropstraat, what flashes while riding in red — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.2,
+              0.95,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-leaf-flicker-olvg-after.jpg",
+          "alt": "The same bushes with about a third of the red marks left",
+          "caption": "Jan Tooropstraat, what flashes while riding in red — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Two mosques and a Kingdom Hall in Noord",
       "text": "Three low buildings in Noord were bare boxes. The Al Houda mosque now has its brown brick, blue edge and corner windows, the Emir Sultan mosque its red posts and rows of small windows, and the Kingdom Hall on the Breedveld its strip of glass over the hall. Measured from street photos and the height scan.",
       "where": [
