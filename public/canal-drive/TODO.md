@@ -555,6 +555,8 @@ Free for Antigravity:
 - The building story on a shop's card (`_shopBuildingStory`) still shows the article's first lines, not the building's facts.
 - Other sources than Wikipedia for the places it does not cover (Commons, the monuments register, the city's own street histories); licence first.
 - In the Dutch game a street's or canal's new fact is the first sentence of its Dutch quote, which can miss the point when the quote is longer. A written Dutch sentence per fact (`textNlWriter`) would fix it.
+- 482 Amsterdam places still have one story; their Wikipedia articles have no more to give (HISTORY "Second and third stories"). They need another source, see above. Most passed: Waalseilandgracht, Spiegelgracht, Huiszittenbrug, Sarphatipark.
+- The 90 parks and squares with facts are known by ids of `all.json`, which no card uses, so their facts seem to show only on the neighbourhood pages. Check, then join them to the park and square cards.
 - Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)

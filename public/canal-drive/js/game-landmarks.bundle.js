@@ -3522,6 +3522,24 @@ Map source: ${osmUrl(places[i][0])}`);
       factKind: rotated.factKind
     };
   }
+  function originTurn(noticeId, entry, rotation, story) {
+    const text = (entry.nameOrigin || "").trim();
+    if (!text) return null;
+    const key = factKey(noticeId, { text });
+    const toldAt = rotation.history[key];
+    const due = toldAt === void 0 || story.repeat && toldAt < rotation.history[story.key];
+    return due ? { key, fact: { kind: "naming" } } : null;
+  }
+  function streetCardLedByStory(entry, story, rotated) {
+    const origin = (originOf(entry) || "").trim();
+    const fact = (entry.structureFact || "").trim();
+    return {
+      detail: story,
+      longDetail: [story, fact].filter(Boolean).join(" "),
+      factTexts: [story, ...rotated.factTexts.filter((text) => text !== story), origin, fact].filter(Boolean),
+      factKind: rotated.factKind
+    };
+  }
   function structureLessCardText(entry) {
     const origin = sentencesOf(originOf(entry) || "");
     const extract = sentencesOf(entry.wikipediaExtract || "");
@@ -5598,13 +5616,14 @@ ${register}` : detail,
       );
       if (!chosen) return notice;
       if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
-      this._commitFact(chosen.choice);
+      const origin = streetEntry ? originTurn(notice.id, streetEntry, this._factRotation, chosen.choice) : null;
+      this._commitFact(origin ?? chosen.choice);
       if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : "en" };
       if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
         return { ...notice, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
       }
-      const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
-      return { ...notice, ...text };
+      if (!streetEntry) return { ...notice, ...chosen.text };
+      return { ...notice, ...origin || !streetEntry.nameOrigin ? streetCardWithRotatedFact(streetEntry, chosen.text) : streetCardLedByStory(streetEntry, factText(chosen.choice.fact), chosen.text) };
     }
     _commitFact(choice) {
       this._factRotation = commitShownFact(

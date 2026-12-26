@@ -3,6 +3,7 @@ import { language } from '../../i18n/index.ts';
 import { sentencesUpTo } from './landmarkData';
 import { describeRegisteredBridge, type BridgeRegisterFact } from '../bridgeRegister';
 import { ledeSentences } from '../bridgeLedeRepair';
+import { factKey, type FactChoice, type RotationState, type ToldSentence } from '../facts/factRotation.ts';
 
 export type RouteKnowledgeType = 'street' | 'water' | 'bridge';
 export type RouteKnowledgeIndex = Map<string, StreetKnowledgeEntry>;
@@ -157,6 +158,51 @@ export function streetCardWithRotatedFact(
     detail: origin ? text.detail : rotated.detail,
     longDetail: text.longDetail,
     factTexts: [origin, ...rotated.factTexts, fact].filter(Boolean),
+    factKind: rotated.factKind,
+  };
+}
+
+/**
+ * A street or bridge card whose name is explained AND whose place has stories.
+ *
+ * The origin used to lead every time, and the story followed only in the long
+ * text, if it still fitted: the Berlagebrug said who Berlage was on every
+ * visit (1,140 of the city's 1,273 streets, waters and bridges with stories,
+ * 26 Dec 2026). The origin now takes a turn like any story: first of all,
+ * because it makes the name stick, and again once every story has been told
+ * more recently than the origin was.
+ */
+export function originTurn(
+  noticeId: string,
+  entry: Pick<StreetKnowledgeEntry, 'nameOrigin'>,
+  rotation: RotationState,
+  story: FactChoice,
+): ToldSentence | null {
+  const text = (entry.nameOrigin || '').trim();
+  if (!text) return null;
+  const key = factKey(noticeId, { text });
+  const toldAt = rotation.history[key];
+  const due = toldAt === undefined || (story.repeat && toldAt < rotation.history[story.key]);
+  return due ? { key, fact: { kind: 'naming' } } : null;
+}
+
+/**
+ * The same card on a story's turn. The story comes before the article's opening
+ * line: the card shows about four lines, and the opening ("A bascule bridge
+ * designed by…") pushed the story behind "Read more". The register line
+ * follows; the origin waits in the opened card, where it is its own paragraph.
+ */
+export function streetCardLedByStory(
+  entry: Pick<StreetKnowledgeEntry, 'nameOrigin' | 'nameOriginNl' | 'structureFact'>,
+  story: string,
+  rotated: RotatedCardText,
+): RotatedCardText {
+  const origin = (originOf(entry) || '').trim();
+  const fact = (entry.structureFact || '').trim();
+  return {
+    detail: story,
+    longDetail: [story, fact].filter(Boolean).join(' '),
+    factTexts: [story, ...rotated.factTexts.filter(text => text !== story), origin, fact].filter(Boolean),
     factKind: rotated.factKind,
   };
 }

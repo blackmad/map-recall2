@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Second and third stories, and a name explanation that takes its turn (2026-12-26)
+
+- **Why:** a ride note (a1d279d8) asked whether facts rotate and whether the game remembers what a rider has seen. It does (`factRotation.ts`), but 1,091 of the 2,562 places with stories had one, so those repeated.
+- **Stories:** the articles of all 1,044 of them with more than about 800 characters were read again, and only for things not told yet: 752 new facts for 609 places, each with English, Dutch and the exact sentences it rests on, in
+  `scripts/data/added-facts-amsterdam.json`. Places with one story: 1,091 to 482, and on 3,000 simulated rides about a third as many passes of a one-story place. 5,504 facts in all.
+- **How:** Sonnet wrote, a script checked quotes and years, a second Sonnet compared each with its source (39 dropped, 64 English and 54 Dutch sentences corrected), and all were read once more. About 385 articles had nothing else worth
+  telling; a second fact that is dull is worse than the first one again. The other-language Wikipedia is no way out: the Dutch-only places have no English article.
+- **The bigger fault, found while taking the picture:** a street, water or bridge with a name explanation led with it on every card, and the story followed only in the long text, if it still fitted. That was 1,140 of the 1,273 with stories, about
+  2,500 facts, and each was counted as told. Now the explanation takes a turn (`routeKnowledge.originTurn`): first of all, because it makes the name stick, then each story, then the explanation again. On its turn no story is spent.
+- On a story's turn the story comes before the article's opening line, which pushed it behind "Read more"; opening and origin wait in the opened card.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of

@@ -10,7 +10,9 @@ import {
 import { mergeSidecar, splitSidecar, updateSidecar } from './extractSidecar.ts';
 import { dropUnfinishedSentence, ledeSentences, repairBridgeLede } from './bridgeLedeRepair.ts';
 import { submitAnswer } from './answerPath.ts';
-import { buildRouteKnowledgeIndex, streetCardText, streetCardWithRotatedFact } from './game/routeKnowledge.ts';
+import { chooseFact, emptyRotationState, recordShown } from './facts/factRotation.ts';
+import type { Fact } from './facts/factTypes.ts';
+import { buildRouteKnowledgeIndex, originTurn, streetCardLedByStory, streetCardText, streetCardWithRotatedFact } from './game/routeKnowledge.ts';
 import { routePlaqueName } from './game/recallRules.ts';
 import { openingSentence } from './facts/factStore.ts';
 
@@ -185,6 +187,32 @@ test('named regression: a rotated trivia fact keeps the origin first and the reg
 
   // No origin and no register: the catalog card is unchanged.
   assert.deepEqual(streetCardWithRotatedFact({ wikipediaExtract: 'A lede.' }, rotated), rotated);
+});
+
+// 26 Dec 2026: the Berlagebrug said who Berlage was on every visit; its stories only followed in the long text, or not at all.
+test('named regression: a name origin takes its turn among the stories (Berlagebrug)', () => {
+  const origin = 'Hendrik Petrus Berlage (1856-1934), architect. His buildings include the Koopmansbeurs on the Damrak.';
+  const facts = ['German troops entered Amsterdam over this bridge in 1940.', 'The control tower was first designed round.']
+    .map(text => ({ text, kind: 'history' as const, section: '', sourceQuote: text, sourceUrl: '', license: '' })) as unknown as Fact[];
+  let state = emptyRotationState();
+  const told: string[] = [];
+  for (let visit = 0; visit < 6; visit++) {
+    const story = chooseFact('berlagebrug', facts, state)!;
+    const turn = originTurn('berlagebrug', { nameOrigin: origin }, state, story);
+    told.push(turn ? 'origin' : story.fact.text);
+    state = recordShown(state, turn ?? story);
+  }
+  assert.deepEqual(told, ['origin', facts[0].text, facts[1].text, 'origin', facts[0].text, facts[1].text]);
+
+  // No origin: every turn is a story's.
+  assert.equal(originTurn('x', {}, emptyRotationState(), chooseFact('x', facts, emptyRotationState())!), null);
+
+  const register = 'Bridge 423: a movable steel bridge.';
+  const card = streetCardLedByStory({ nameOrigin: origin, structureFact: register }, facts[0].text,
+    { detail: `A bascule bridge. ${facts[0].text}`, longDetail: '', factTexts: ['A bascule bridge.', facts[0].text], factKind: 'History' });
+  assert.equal(card.detail, facts[0].text);
+  assert.equal(card.longDetail, `${facts[0].text} ${register}`);
+  assert.deepEqual(card.factTexts, [facts[0].text, 'A bascule bridge.', origin, register]);
 });
 
 test('answer feedback speaks the caller\'s language (R2-2, #303)', async () => {

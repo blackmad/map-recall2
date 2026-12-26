@@ -48,12 +48,12 @@ import {
   keepDutchLede,
   loadRotationState,
 } from '../facts/factStore';
-import type { FactsFile } from '../facts/factTypes';
-import type { FactChoice } from '../facts/factRotation';
+import { factText, type FactsFile } from '../facts/factTypes';
+import type { ToldSentence } from '../facts/factRotation';
 import type { LandmarkHost } from './host';
 import type { BuildingHit, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
 import { factsIdOf } from '../engine/labelPand';
-import { buildRouteKnowledgeIndex, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
+import { buildRouteKnowledgeIndex, originTurn, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardLedByStory, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
 import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
 import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
@@ -217,18 +217,20 @@ export class GameLandmarkRuntime {
     if (!chosen) return notice;
     // The Dutch game keeps a Dutch lede over a fact with no Dutch text (#307).
     if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
-    this._commitFact(chosen.choice);
+    // A street's name origin takes its turn among the stories; on that turn no story is spent.
+    const origin = streetEntry ? originTurn(notice.id, streetEntry, this._factRotation, chosen.choice) : null;
+    this._commitFact(origin ?? chosen.choice);
     if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : 'en' };
     // The description is English, so the Dutch game shows the facts alone.
     if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
       return { ...notice, ...(language() === 'en' ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text) };
     }
-    // A street/bridge card keeps its name origin first and its register line.
-    const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
-    return { ...notice, ...text };
+    if (!streetEntry) return { ...notice, ...chosen.text };
+    return { ...notice, ...(origin || !streetEntry.nameOrigin
+      ? streetCardWithRotatedFact(streetEntry, chosen.text) : streetCardLedByStory(streetEntry, factText(chosen.choice.fact), chosen.text)) };
   }
 
-  _commitFact(choice: FactChoice): void {
+  _commitFact(choice: ToldSentence): void {
     this._factRotation = commitShownFact(
       typeof localStorage === 'undefined' ? null : localStorage,
       this._factRotation,
