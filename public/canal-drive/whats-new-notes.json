@@ -2,96 +2,378 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
-      "date": "2026-12-25",
-      "title": "Thinner window bars on old houses",
-      "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
+      "date": "2026-12-26",
+      "title": "881 buildings tell their own stories",
+      "text": "Tap a building with an encyclopedia article and its card now tells a story instead of the article's first lines, in English and in Dutch. Paradiso was squatted by hippies in 1967, the Trippenhuis carries weapons on its front because the brothers Trip traded in them, and the Victoria Hotel stands around two small houses that were too dear to buy. Another 146 buildings lost an article that was about something else, such as a ferry or a football club.",
       "where": [
-        4.88594,
-        52.3739
+        4.88387,
+        52.36222
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-before.jpg",
-          "alt": "A brick front whose small-paned window has thick white bars",
-          "caption": "Raadhuisstraat 38-50 — Before",
+          "src": "whats-new/2026-12-26-building-stories-before.jpg",
+          "alt": "The card of Paradiso says it is a music venue in a former church",
+          "caption": "Paradiso — Before",
           "guard": {
             "target": [
-              0.32,
-              0.12,
-              0.68,
-              0.75
+              0.02,
+              0.4,
+              0.9,
+              0.35
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-after.jpg",
-          "alt": "The same window with thin bars and one stronger rail in the middle",
-          "caption": "Raadhuisstraat 38-50 — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-before.jpg",
-          "alt": "A canal house window with many small panes and thick bars",
-          "caption": "Brouwersgracht 88-98 — Before",
-          "guard": {
-            "target": [
-              0.76,
-              0.46,
-              0.24,
-              0.53
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-after.jpg",
-          "alt": "The same window with thin bars",
-          "caption": "Brouwersgracht 88-98 — After"
+          "src": "whats-new/2026-12-26-building-stories-after.jpg",
+          "alt": "The card of Paradiso tells that Keith Richards called the Rolling Stones' shows here their best live shows ever",
+          "caption": "Paradiso — After"
         }
       ]
     },
     {
-      "date": "2026-12-25",
-      "title": "Lighter windows on every street",
-      "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",
+      "date": "2026-12-26",
+      "title": "1,381 new stories along the streets",
+      "text": "779 streets, canals, bridges and places that only had an encyclopedia introduction now have stories of their own, picked from the whole article and checked against it. De Rode Hoed on the Keizersgracht tells of the church hidden behind its houses, the Kinkerstraat of Johan Cruijff's shoe shop, and the Comeniusstraat of the city's first self-service petrol station.",
       "where": [
-        4.890278,
-        52.379707
+        4.88726,
+        52.377344
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-before.jpg",
-          "alt": "A dark corner house with nearly black windows behind thick bars",
-          "caption": "Brouwersgracht 86 — Before",
+          "src": "whats-new/2026-12-26-new-stories-before.jpg",
+          "alt": "The card of De Rode Hoed with the first lines of an encyclopedia article",
+          "caption": "De Rode Hoed — Before",
           "guard": {
             "target": [
+              0.08,
+              0.45,
+              0.82,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-new-stories-after.jpg",
+          "alt": "The card tells that a whole church hides here, built for Remonstrants who could not worship in public view",
+          "caption": "De Rode Hoed — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Better stories, and the best one first",
+      "text": "Every story on the cards of places, bridges, canals and streets was read again beside its source. One in eight said something the source did not, and those are gone or put right. The others are written more clearly, and the best story of a place now comes first. The Mint Tower now begins with the coins struck here in 1672, not with its scale models in two theme parks. More than 650 street names also have their own explanation back: the Egelantiersgracht is no longer named after the barberry.",
+      "where": [
+        4.893206,
+        52.367029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-better-stories-before.jpg",
+          "alt": "The card of the Mint Tower tells about scale models in Madurodam and Mini-Europe",
+          "caption": "The Mint Tower's card — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.74,
+              0.47,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-better-stories-after.jpg",
+          "alt": "The card tells how coins were struck in the guard house in 1672",
+          "caption": "The Mint Tower's card — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The car showroom on the Meeuwenlaan",
+      "text": "Van Vloten at Meeuwenlaan 128 looks like itself: a low glass showroom that bends round the corner under a white and black roof edge, a tiled box behind it, and the high workshop hall with its grey metal top and its two flags. It was drawn as a plain office block.",
+      "where": [
+        4.92395,
+        52.38692
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-close-before.jpg",
+          "alt": "A plain office block with a dark shop front",
+          "caption": "The showroom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-close-after.jpg",
+          "alt": "A low showroom with big windows between white brick piers",
+          "caption": "The showroom — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-yard-before.jpg",
+          "alt": "A plain office block of two and four floors",
+          "caption": "From the petrol station — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-yard-after.jpg",
+          "alt": "A low showroom with two flags and a hall behind it",
+          "caption": "From the petrol station — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-street-before.jpg",
+          "alt": "An office block with rows of windows",
+          "caption": "Across the Meeuwenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-street-after.jpg",
+          "alt": "A showroom, a tiled box and a workshop hall",
+          "caption": "Across the Meeuwenlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-corner-before.jpg",
+          "alt": "A plain office block behind a tree",
+          "caption": "The crossing — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.28,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-corner-after.jpg",
+          "alt": "The low showroom behind the tree",
+          "caption": "The crossing — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Canal house windows with the right number of panes",
+      "text": "The window panes of about 2,500 old canal houses were counted on street photos. A house with four, six, nine or twelve panes in a window now shows that many, and fewer on the higher floors where the photo has fewer. The heavy white bars between the panes are thin on 41 more houses, as they are in the street.",
+      "where": [
+        4.88705,
+        52.37698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-counted-panes-before.jpg",
+          "alt": "A grey canal house with thick white bars and twelve panes in each window",
+          "caption": "Keizersgracht 118 — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.18,
+              0.37,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-after.jpg",
+          "alt": "The same house with thin bars and six panes in each window",
+          "caption": "Keizersgracht 118 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-street-before.jpg",
+          "alt": "A row of canal houses that nearly all have plain windows with one bar",
+          "caption": "Keizersgracht near the Herenstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.09,
               0.48,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-street-after.jpg",
+          "alt": "The same row, with twelve panes, nine panes and plain windows side by side",
+          "caption": "Keizersgracht near the Herenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Old house fronts stand in the middle again",
+      "text": "On about a thousand old houses the windows and the gable stood a little to one side, with a strip of bare brick beside them. They now spread over the whole front, as in the street.",
+      "where": [
+        4.912475,
+        52.357355
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-centred-fronts-blasius-before.jpg",
+          "alt": "A row of brick houses with a bare strip of brick beside the windows of each",
+          "caption": "Blasiusstraat — Before",
+          "guard": {
+            "target": [
               0,
-              0.3,
+              0,
+              0.88,
               0.5
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-after.jpg",
-          "alt": "The same house with grey-blue glass, a few blinds and thinner bars",
-          "caption": "Brouwersgracht 86 — After"
+          "src": "whats-new/2026-12-26-centred-fronts-blasius-after.jpg",
+          "alt": "The same row with the windows spread evenly over each house",
+          "caption": "Blasiusstraat — After"
         },
         {
-          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-before.jpg",
-          "alt": "Brick houses with rows of black windows",
-          "caption": "Kalkmarkt 1-6 — Before",
+          "src": "whats-new/2026-12-26-centred-fronts-prinsengracht-before.jpg",
+          "alt": "Windows to one side on two canal houses, with bare brick beside them",
+          "caption": "Prinsengracht 120 and 122 — Before",
           "guard": {
             "target": [
-              0.25,
+              0.28,
               0,
-              0.7,
+              0.45,
               0.55
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-after.jpg",
-          "alt": "The same houses with sky, blinds and curtains in the windows",
-          "caption": "Kalkmarkt 1-6 — After"
+          "src": "whats-new/2026-12-26-centred-fronts-prinsengracht-after.jpg",
+          "alt": "The same two houses with three even windows on every floor",
+          "caption": "Prinsengracht 120 and 122 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Bos en Lommer and De Baarsjes look like their own streets",
+      "text": "The brick blocks of the 1920s and 1930s in Bos en Lommer and Landlust (1,415 houses) are drawn as whole rows now: one roof edge, one brick and one kind of window per row, with the number of storeys and the low attic floor read from street photos. De Baarsjes (2,370 houses) got its own measured brick and roofs. The upper windows of all rows drawn this way, in the Rivierenbuurt and the Apollobuurt too, have real glass set into the wall.",
+      "where": [
+        4.852501,
+        52.384518
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Kijkduinstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Kijkduinstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Solebaystraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Solebaystraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A clearer riding screen on phones",
+      "text": "The turn buttons are now two round ones in the lower corners, with a small one to turn round, instead of three grey blocks over the road. The sign for where you ride to is smaller, questions have more room, and settings and help open beside the minimap. A ride that starts by itself no longer shows the settings first.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-ride-before.jpg",
+          "alt": "A phone with three large grey buttons over the middle of the road",
+          "caption": "Riding on a phone — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.68,
+              0.6,
+              0.31
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-after.jpg",
+          "alt": "The same view with round turn buttons in the lower corners",
+          "caption": "Riding on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-question-before.jpg",
+          "alt": "A question card with the question pressed against the answers",
+          "caption": "A question — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.65,
+              0.96,
+              0.33
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-question-after.jpg",
+          "alt": "The same card with room round the question",
+          "caption": "A question — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Better chairs and tables at the cafés",
+      "text": "Café terraces no longer have black blocks for chairs. All 12,349 terrace tables in the city got new ones: bentwood, woven, slatted or metal chairs on real legs, tablecloths that hang, and a flower or a candle on the table. Which kind stands at which café is our own choice.",
+      "where": [
+        4.865687,
+        52.346829
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-terrace-chairs-before.jpg",
+          "alt": "Black slab chairs round two white boxes in front of Golden Thali",
+          "caption": "Golden Thali — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.5,
+              0.55,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-terrace-chairs-after.jpg",
+          "alt": "Bentwood chairs round two tables with white cloths",
+          "caption": "Golden Thali — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A calmer homepage when you come back",
+      "text": "The big picture is at the top again, with one button to continue riding. Free ride and your stamps are links below it, and news is one line under the picture.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-homepage-welcome-back-before.jpg",
+          "alt": "The homepage for a returning rider: two cards push the picture and its title down, and a blue pill lies over the text",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-homepage-welcome-back-after.jpg",
+          "alt": "The homepage for a returning rider: Welcome back over the picture of the canal, with one button and two quiet links",
+          "caption": "After"
         }
       ]
     },
@@ -1173,88 +1455,55 @@
     },
     {
       "date": "2026-12-26",
-      "title": "881 buildings tell their own stories",
-      "text": "Tap a building with an encyclopedia article and its card now tells a story instead of the article's first lines, in English and in Dutch. Paradiso was squatted by hippies in 1967, the Trippenhuis carries weapons on its front because the brothers Trip traded in them, and the Victoria Hotel stands around two small houses that were too dear to buy. Another 146 buildings lost an article that was about something else, such as a ferry or a football club.",
-      "where": [
-        4.88387,
-        52.36222
-      ],
+      "title": "What's New puts the newest update first",
+      "text": "This page now follows the moment a change reached the game, not the day somebody wrote about it. The newest update stands at the top with its time and a list of everything in it. Before, 25 of last night's 26 changes were hidden among those of the day before.",
       "images": [
         {
-          "src": "whats-new/2026-12-26-building-stories-before.jpg",
-          "alt": "The card of Paradiso says it is a music venue in a former church",
-          "caption": "Paradiso — Before",
+          "src": "whats-new/2026-12-26-whats-new-order-before.jpg",
+          "alt": "The list of changes sorted by the day they were written, with one change dated today at the top",
+          "caption": "What's New this morning — Before",
           "guard": {
             "target": [
-              0.02,
-              0.4,
-              0.9,
-              0.35
+              0,
+              0.2,
+              1,
+              0.8
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-26-building-stories-after.jpg",
-          "alt": "The card of Paradiso tells that Keith Richards called the Rolling Stones' shows here their best live shows ever",
-          "caption": "Paradiso — After"
+          "src": "whats-new/2026-12-26-whats-new-order-after.jpg",
+          "alt": "The same list with Newest update, its time, and the titles of all 26 changes",
+          "caption": "What's New this morning — After"
         }
       ]
     },
     {
       "date": "2026-12-26",
-      "title": "1,381 new stories along the streets",
-      "text": "779 streets, canals, bridges and places that only had an encyclopedia introduction now have stories of their own, picked from the whole article and checked against it. De Rode Hoed on the Keizersgracht tells of the church hidden behind its houses, the Kinkerstraat of Johan Cruijff's shoe shop, and the Comeniusstraat of the city's first self-service petrol station.",
+      "title": "Room to ride under the trees",
+      "text": "Tree crowns now begin as high as they do on photos of Amsterdam's streets: about 3 metres up on a small tree and 5.5 on a tall one. On one tree in four the leaves used to begin below 2 metres, so on some streets a rider went right through them and saw leaves as wide as a shop front.",
       "where": [
-        4.88726,
-        52.377344
+        4.86596,
+        52.34653
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-26-new-stories-before.jpg",
-          "alt": "The card of De Rode Hoed with the first lines of an encyclopedia article",
-          "caption": "De Rode Hoed — Before",
+          "src": "whats-new/2026-12-26-street-tree-crowns-before.jpg",
+          "alt": "Leaves down to the grass that hide the street behind",
+          "caption": "Olympiaplein — Before",
           "guard": {
             "target": [
-              0.08,
-              0.45,
-              0.82,
-              0.3
+              0.2,
+              0.1,
+              0.6,
+              0.5
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-26-new-stories-after.jpg",
-          "alt": "The card tells that a whole church hides here, built for Remonstrants who could not worship in public view",
-          "caption": "De Rode Hoed — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Better stories, and the best one first",
-      "text": "Every story on the cards of places, bridges, canals and streets was read again beside its source. One in eight said something the source did not, and those are gone or put right. The others are written more clearly, and the best story of a place now comes first. The Mint Tower now begins with the coins struck here in 1672, not with its scale models in two theme parks. More than 650 street names also have their own explanation back: the Egelantiersgracht is no longer named after the barberry.",
-      "where": [
-        4.893206,
-        52.367029
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-26-better-stories-before.jpg",
-          "alt": "The card of the Mint Tower tells about scale models in Madurodam and Mini-Europe",
-          "caption": "The Mint Tower's card — Before",
-          "guard": {
-            "target": [
-              0.26,
-              0.74,
-              0.47,
-              0.12
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-26-better-stories-after.jpg",
-          "alt": "The card tells how coins were struck in the guard house in 1672",
-          "caption": "The Mint Tower's card — After"
+          "src": "whats-new/2026-12-26-street-tree-crowns-after.jpg",
+          "alt": "The same trees on clear trunks, with the shops of the Olympiaplein behind them",
+          "caption": "Olympiaplein — After"
         }
       ]
     },
@@ -1544,6 +1793,171 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Bos en Lommerplein shopping centre",
+      "text": "The shopping centre next to the Stadsloket West is there: dark brick homes with balconies over a glass floor of shops, the Blue Tower on the square, the red steel offices of the Stadsloket, and the two buildings that bridge the streets. The shops are the ones on the city's street photos.",
+      "where": [
+        4.84655,
+        52.37825
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-lommerplein-square-before.jpg",
+          "alt": "Plain brick blocks round the square",
+          "caption": "The square — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-square-after.jpg",
+          "alt": "Red brick and glass over the shops on the square",
+          "caption": "The square — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-corner-before.jpg",
+          "alt": "A plain brick block",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-corner-after.jpg",
+          "alt": "Dark brick homes with balconies and a corner tower",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-loket-before.jpg",
+          "alt": "A plain brick block",
+          "caption": "Stadsloket West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-loket-after.jpg",
+          "alt": "Red steel offices on a black tiled foot",
+          "caption": "Stadsloket West — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-tower-before.jpg",
+          "alt": "A plain brick tower",
+          "caption": "The Blue Tower — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-tower-after.jpg",
+          "alt": "A tower of blue glass panels",
+          "caption": "The Blue Tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-west-before.jpg",
+          "alt": "A plain block across the street",
+          "caption": "The west side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-west-after.jpg",
+          "alt": "A building that bridges the street",
+          "caption": "The west side — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-stairs-before.jpg",
+          "alt": "Plain brick walls",
+          "caption": "The Albert Heijn side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-stairs-after.jpg",
+          "alt": "Shop windows under homes with balconies",
+          "caption": "The Albert Heijn side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Thinner window bars on old houses",
+      "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
+      "where": [
+        4.88594,
+        52.3739
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-before.jpg",
+          "alt": "A brick front whose small-paned window has thick white bars",
+          "caption": "Raadhuisstraat 38-50 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.12,
+              0.68,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-after.jpg",
+          "alt": "The same window with thin bars and one stronger rail in the middle",
+          "caption": "Raadhuisstraat 38-50 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-before.jpg",
+          "alt": "A canal house window with many small panes and thick bars",
+          "caption": "Brouwersgracht 88-98 — Before",
+          "guard": {
+            "target": [
+              0.76,
+              0.46,
+              0.24,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-after.jpg",
+          "alt": "The same window with thin bars",
+          "caption": "Brouwersgracht 88-98 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Lighter windows on every street",
+      "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",
+      "where": [
+        4.890278,
+        52.379707
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-before.jpg",
+          "alt": "A dark corner house with nearly black windows behind thick bars",
+          "caption": "Brouwersgracht 86 — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0,
+              0.3,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-after.jpg",
+          "alt": "The same house with grey-blue glass, a few blinds and thinner bars",
+          "caption": "Brouwersgracht 86 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-before.jpg",
+          "alt": "Brick houses with rows of black windows",
+          "caption": "Kalkmarkt 1-6 — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.7,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-after.jpg",
+          "alt": "The same houses with sky, blinds and curtains in the windows",
+          "caption": "Kalkmarkt 1-6 — After"
         }
       ]
     },
