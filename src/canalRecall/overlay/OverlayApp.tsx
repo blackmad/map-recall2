@@ -349,6 +349,14 @@ const answerChoices = (t: Translate): Choice<CanalPreferences['answerMode']>[] =
   { value: 'typing', title: t('options.answers.type'), hint: t('options.answers.typeHint') },
 ];
 
+const lightChoices = (t: Translate): Choice<CanalPreferences['light']>[] => [
+  { value: 'day', title: t('options.light.day') },
+  { value: 'golden', title: t('options.light.golden') },
+  { value: 'night', title: t('options.light.night') },
+];
+/** Phones and tablets keep the Bright day (look/timeOfDay.ts). */
+const lightOffered = (): boolean => typeof matchMedia === 'undefined' || !matchMedia('(pointer: coarse)').matches;
+
 const difficultyMain = (t: Translate): Choice<CanalPreferences['difficulty']>[] => [
   { value: 'easy', title: t('setup.difficulty.easy') },
   { value: 'medium', title: t('setup.difficulty.medium') },
@@ -416,6 +424,17 @@ function RideOptions({
         layout="strip"
         gloss={t('options.asksPerMinuteGloss')}
       />
+      {lightOffered() ? (
+        <ChoiceRow
+          label={t('options.light')}
+          name={name('light')}
+          value={prefs.light}
+          onChange={light => set({ light })}
+          options={lightChoices(t)}
+          layout="strip"
+          gloss={t(live ? 'options.lightGlossLive' : 'options.lightGloss')}
+        />
+      ) : null}
       <ToggleGroup label={t('options.onTheMap')}>
         <ToggleTile id={id('assist-line', 'live-line')} checked={prefs.line} onChange={line => set({ line })} title={t('options.routeLine')} />
         <ToggleTile id={id('assist-arrow', 'live-arrow')} checked={prefs.arrow} onChange={arrow => set({ arrow })} title={t('options.arrow')} hint={t('options.arrowHint')} />

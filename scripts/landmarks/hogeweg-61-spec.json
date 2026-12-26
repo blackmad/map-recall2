@@ -1,0 +1,32 @@
+{
+ "id": "hogeweg-61",
+ "name": "Hogeweg 61, primary school Frankendael",
+ "heightMetres": 13.9,
+ "bagYear": 1921,
+ "galleryView": {
+  "yawDeg": 200,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012113669 (CC0, built 1921) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 and 2023 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#695a52",
+  "greyBrick": "#544741",
+  "white": "#e9e5da",
+  "stone": "#e4e0d6",
+  "concrete": "#8f8a80",
+  "red": "#5a2320",
+  "copper": "#8f9496",
+  "ochre": "#8a5140",
+  "slate": "#4c4b49",
+  "dark": "#25282a",
+  "glass": "#4a5a66"
+ },
+ "attribution": {
+  "title": "Hogeweg 61, primary school Frankendael, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001602_pano_0003_000571/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012113669 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

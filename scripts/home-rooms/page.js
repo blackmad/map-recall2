@@ -1,18 +1,20 @@
 // The room shuffler page (scripts/home-rooms/build.ts). ROOMS comes from rooms.js, written from the game's own shader text.
 {
 const $ = id => document.getElementById(id), R = window.ROOMS;
+const homeParts = T => ({ kind: ['Room', T.kind], lamp: ['Hanging lamp', T.lamp], cloth: ['Couch colour', T.cloth], wall: ['Wall', T.wall], wood: ['Wood', T.wood], back: ['Back wall', T.back], pane: ['Window', ['Two tall sashes', 'One wide pane', 'Post-war window', 'Small pane']], cover: ['Covering', ['Open', 'Curtains drawn back', 'Blind half down', 'Blind shut']] });
 const PARTS = {
-  home: { kind: ['Room', R.taste.kind], lamp: ['Hanging lamp', R.taste.lamp], cloth: ['Couch colour', R.taste.cloth], wall: ['Wall', R.taste.wall], wood: ['Wood', R.taste.wood], back: ['Back wall', R.taste.back], pane: ['Window', ['Two tall sashes', 'One wide pane', 'Post-war window', 'Small pane']], cover: ['Covering', ['Open', 'Curtains drawn back', 'Blind half down', 'Blind shut']] },
+  home: homeParts(R.taste), grand: homeParts(R.grandTaste),
   shop: { kind: ['Shop', R.shops.map(s => s[1])], size: ['Width', ['Narrow', 'Normal', 'Wide']] },
 };
 const TAGS = { home: ['Couch', 'TV', 'Table and chairs', 'Hanging lamp', 'Kitchen', 'Colours', 'Too empty', 'Too busy', 'Too dark', 'Looks fake'], shop: ['Goods', 'Counter', 'Lights', 'Colours', 'Too empty', 'Too busy', 'Too dark', 'Looks fake', 'Wrong for this shop'] };
-const S = { tab: 'home', keep: { home: {}, shop: {} }, room: {}, past: { home: [], shop: [] }, x: 0.35, near: false };
+TAGS.grand = [...TAGS.home.map(t => t === 'TV' ? 'Paintings' : t), 'Not grand enough', 'Too grand'];
+const S = { tab: 'home', keep: { home: {}, grand: {}, shop: {} }, room: {}, past: { home: [], grand: [], shop: [] }, x: 0.35, near: false };
 const rnd = n => Math.floor(Math.random() * n);
 const deal = (tab, old) => {
   const r = { seed: Math.round(Math.random() * 1e4) / 1e4 };
   for (const k in PARTS[tab]) {
     r[k] = rnd(PARTS[tab][k][1].length);
-    if (tab === 'home' && k === 'cover') r[k] = Math.random() < 0.7 ? 0 : 1 + rnd(3);
+    if (tab !== 'shop' && k === 'cover') r[k] = Math.random() < 0.7 ? 0 : 1 + rnd(3);
     if (old && S.keep[tab][k]) r[k] = old[k];
   }
   // Never the same room kind twice running, unless it is kept.
@@ -27,7 +29,7 @@ const VS = `#version 300 es
 in vec2 a; void main() { gl_Position = vec4(a, 0.0, 1.0); }`;
 const FS = `#version 300 es
 precision highp float; out vec4 frag;
-uniform vec2 res, eye; uniform vec4 taste, pane; uniform vec3 more; uniform float seed, scale;
+uniform vec2 res, eye; uniform vec4 taste, pane; uniform vec3 more; uniform float seed, scale, grand;
 ${R.glsl}
 float n2(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 43758.5); }
 vec3 brick(vec2 p) {
@@ -56,7 +58,7 @@ vec3 look(vec2 fc) {
   float H = 2.0 * hh + sill + 0.34, D = 4.5, nv = -rd.z * -1.0;
   vec3 o = vec3(p.x + 2.3, p.y, 0.0), r = homeRay(rd);
   HomeTaste T = HomeTaste(taste.x, taste.y, taste.z, taste.w, more.x, more.y);
-  vec3 c = homeRoomDraw(o, r, H, D, T, seed, scale / res.y);
+  vec3 c = grand > 0.5 ? homeGrandDraw(o, r, H + float(${R.grandRoom.riseM}), D + float(${R.grandRoom.deepM}), T, seed, scale / res.y) : homeRoomDraw(o, r, H, D, T, seed, scale / res.y);
   c = homeSill(c, o, r, sill, seed);
   float cover = more.z; vec3 linen = vec3(0.74, 0.71, 0.64);
   if (cover > 0.5 && cover < 1.5) { float d = hw - abs(q.x); if (d < 0.26 * min(hw, 0.9)) c = linen * (0.72 + 0.28 * sin(q.x * 95.0)); }
@@ -76,7 +78,7 @@ const setup = () => {
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
   gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  for (const u of ['res', 'eye', 'taste', 'pane', 'more', 'seed', 'scale', 'homeArtReady']) U[u] = gl.getUniformLocation(prog, u);
+  for (const u of ['res', 'eye', 'taste', 'pane', 'more', 'seed', 'scale', 'grand', 'homeArtReady']) U[u] = gl.getUniformLocation(prog, u);
   const im = new Image(); im.src = R.art;
   im.decode().then(() => {
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
@@ -89,7 +91,7 @@ const drawHome = r => {
   const [w, h] = size(), c = $('cv'); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
   gl.viewport(0, 0, w, h); gl.uniform2f(U.res, w, h); gl.uniform2f(U.eye, S.x * (S.near ? 1.6 : 3), S.near ? 2.2 : 5);
   gl.uniform4f(U.taste, r.kind, r.wall, r.cloth, r.wood); gl.uniform3f(U.more, r.lamp, r.back, r.cover); gl.uniform4f(U.pane, ...PANES[r.pane]);
-  gl.uniform1f(U.seed, r.seed);
+  gl.uniform1f(U.seed, r.seed); gl.uniform1f(U.grand, S.tab === 'grand' ? 1 : 0);
   // The whole window fits a narrow phone picture too.
   const wide = PANES[r.pane][0] * 2 * PANES[r.pane][2] + PANES[r.pane][3] + 0.3;
   gl.uniform1f(U.scale, Math.max(S.near ? 2.35 : 3.3, wide * h / w)); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -109,14 +111,14 @@ const drawShop = async r => {
   if (again) { again = false; if (S.tab === 'shop') drawShop(S.room.shop); }
 };
 let queued = false;
-const draw = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; $('cv').hidden = S.tab !== 'home'; if (S.tab === 'home') { $('im').hidden = true; if (prog) drawHome(S.room.home); } else drawShop(S.room.shop); }); };
+const draw = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; $('cv').hidden = S.tab === 'shop'; if (S.tab !== 'shop') { $('im').hidden = true; if (prog) drawHome(S.room[S.tab]); } else drawShop(S.room.shop); }); };
 
 // ---- feedback: one document per room, written one at a time
 let db = null, me = null, chain = Promise.resolve(), timer;
 const say = t => { $('status').textContent = t; };
 const blank = () => ({ verdict: '', tags: [], id: '' });
 let F = blank();
-const words = (tab, r) => tab === 'home' ? `${R.taste.kind[r.kind]}, ${PARTS.home.pane[1][r.pane].toLowerCase()}, lamp: ${R.taste.lamp[r.lamp].toLowerCase()}` : `${R.shops[r.kind][1]}, ${PARTS.shop.size[1][r.size].toLowerCase()}`;
+const words = (tab, r) => tab !== 'shop' ? `${PARTS[tab].kind[1][r.kind]}, ${PARTS[tab].pane[1][r.pane].toLowerCase()}, lamp: ${PARTS[tab].lamp[1][r.lamp].toLowerCase()}` : `${R.shops[r.kind][1]}, ${PARTS.shop.size[1][r.size].toLowerCase()}`;
 const store = () => {
   const note = $('note').value.trim();
   if (!F.verdict && !F.tags.length && !note) return;
@@ -134,7 +136,7 @@ const list = docs => {
     const v = d.data(), li = document.createElement('li'), t = document.createElement('span'), b = document.createElement('b'), go = document.createElement('button');
     b.textContent = [{ good: 'Good', nearly: 'Nearly', no: 'No' }[v.verdict], v.words].filter(Boolean).join(': ');
     t.append(b, [(v.tags || []).join(', '), v.note].filter(Boolean).join('. ')); go.textContent = 'Show';
-    go.onclick = () => { leave(); S.tab = v.tab === 'shop' ? 'shop' : 'home'; S.room[S.tab] = { ...deal(S.tab), ...v.room }; S.x = v.x ?? 0.9; S.near = !!v.near; F = { id: d.id, verdict: v.verdict || '', tags: [...(v.tags || [])] }; $('note').value = v.note || ''; show(); scrollTo({ top: 0 }); };
+    go.onclick = () => { leave(); S.tab = PARTS[v.tab] ? v.tab : 'home'; S.room[S.tab] = { ...deal(S.tab), ...v.room }; S.x = v.x ?? 0.9; S.near = !!v.near; F = { id: d.id, verdict: v.verdict || '', tags: [...(v.tags || [])] }; $('note').value = v.note || ''; show(); scrollTo({ top: 0 }); };
     li.append(t, go); $('list').append(li);
   }
 };
@@ -144,7 +146,7 @@ const leave = () => { if (F.id || F.verdict || F.tags.length || $('note').value.
 const fresh = r => { leave(); S.past[S.tab].push(S.room[S.tab]); S.room[S.tab] = r; F = blank(); $('note').value = ''; say(''); show(); };
 const show = () => {
   const r = S.room[S.tab];
-  for (const t of ['home', 'shop']) $(`t-${t}`).setAttribute('aria-pressed', S.tab === t);
+  for (const t of ['home', 'grand', 'shop']) $(`t-${t}`).setAttribute('aria-pressed', S.tab === t);
   $('name').textContent = words(S.tab, r); $('back').disabled = !S.past[S.tab].length; $('dist').textContent = S.near ? 'Further' : 'Closer';
   for (const b of document.querySelectorAll('.rate button')) b.classList.toggle('on', b.dataset.v === F.verdict);
   $('tags').textContent = '';
@@ -162,7 +164,7 @@ const show = () => {
 $('shuffle').onclick = () => fresh(deal(S.tab, S.room[S.tab]));
 $('back').onclick = () => { const p = S.past[S.tab].pop(); if (!p) return; leave(); S.room[S.tab] = p; F = blank(); $('note').value = ''; say(''); show(); };
 $('dist').onclick = () => { S.near = !S.near; show(); };
-for (const t of ['home', 'shop']) $(`t-${t}`).onclick = () => { if (S.tab === t) return; leave(); S.tab = t; F = blank(); $('note').value = ''; say(''); show(); };
+for (const t of ['home', 'grand', 'shop']) $(`t-${t}`).onclick = () => { if (S.tab === t) return; leave(); S.tab = t; F = blank(); $('note').value = ''; say(''); show(); };
 for (const b of document.querySelectorAll('.rate button')) b.onclick = () => { F.verdict = F.verdict === b.dataset.v ? '' : b.dataset.v; for (const o of document.querySelectorAll('.rate button')) o.classList.toggle('on', o.dataset.v === F.verdict); flush(); };
 $('save').onclick = () => { if (!$('note').value.trim() && !F.verdict && !F.tags.length) { say('Write a note first.'); $('note').focus(); } else flush(); };
 let drag = null;
@@ -172,8 +174,8 @@ $('view').onpointerup = $('view').onpointercancel = () => { drag = null; };
 addEventListener('keydown', e => { if (/TEXTAREA|SELECT|INPUT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { S.x = Math.max(-1.4, Math.min(1.4, S.x + (e.key === 'ArrowRight' ? 0.1 : -0.1))); draw(); } else if (e.key === 's') $('shuffle').click(); });
 const onSize = new ResizeObserver(() => draw());
 const start = d => {
-  if (d?.room) { Object.assign(S, d.S); F = d.F; $('note').value = d.note; }
-  S.room.home ??= { ...deal('home'), kind: 1, pane: 0, cover: 0 }; S.room.shop ??= deal('shop');
+  if (d?.room) { Object.assign(S, d.S); S.keep.grand ??= {}; S.past.grand ??= []; F = d.F; $('note').value = d.note; }
+  S.room.home ??= { ...deal('home'), kind: 1, pane: 0, cover: 0 }; S.room.grand ??= { ...deal('grand'), kind: 0, pane: 0, cover: 0 }; S.room.shop ??= deal('shop');
   if (gl) { try { setup(); } catch (e) { say(`The rooms cannot be drawn on this device (${e.message}).`); } } else say('This browser cannot draw the rooms: it has no WebGL 2.');
   show(); onSize.observe($('view'));
 };

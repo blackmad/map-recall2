@@ -104,6 +104,7 @@ export interface FreeRideHost extends LandmarkHost {
   _freeRideOriginCue?: StreetOriginCue | null;
   /** What the street sign says (presentationRuntime.ts). */
   _lastPlaqueName?: string;
+  _rideTextReady?: boolean;
   _freeRideRestore?: { labels: boolean } | null;
   _freeRideLabels?: { labels: unknown; names: Set<string>; index: StreetLabelCandidates<StreetLabelAnchor> } | null;
   /** The collection (freeRideCollection.ts); null unless `?collection=1` (off by default, F1 #311). */
@@ -711,6 +712,8 @@ export class GameFreeRideRuntime {
 
   /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
   _freeRideStreetOrigin(): void {
+    // The reasons behind the names are still on their way: the cue keeps the name.
+    if (this._rideTextReady === false) return;
     const cue = (this._freeRideOriginCue ||= new StreetOriginCue());
     const name = cue.due(this._lastPlaqueName || '', this.raceTime);
     if (!name) return;

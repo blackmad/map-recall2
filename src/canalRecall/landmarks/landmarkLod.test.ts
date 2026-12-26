@@ -237,4 +237,11 @@ test('far-form lod1: heavy models without a lod1 source, glass whole, a metric b
   assert.equal(farLodDefaultM(far, '?landmarkFarFormM=300'), 300, 'the sweep knob');
   assert.equal(farLodDefaultM(far, '?landmarkFarFormM=0'), null);
   assert.equal(farLodDefaultM(plain, '?landmarkFarFormM=300'), null);
+  // A large facade image (texelsPerMetre): half size beyond 300 m on a touch device only, and only that kind of model.
+  const image = { ...plain, texelsPerMetre: 8.26, ordinary: true as const };
+  assert.equal(farLodDefaultM(image, '', true), 300);
+  assert.equal(farLodDefaultM(image, ''), null, 'desktops keep the full image');
+  assert.equal(farLodDefaultM(plain, '', true), null, 'other models keep their windows on a phone too');
+  assert.equal(farLodDefaultM(far, '', true), FAR_LOD_DEFAULT_M);
+  assert.equal(farLodDefaultM(image, '?landmarkFarLod=0', true), null, '=0 turns it off');
 });

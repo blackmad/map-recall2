@@ -246,7 +246,7 @@ export interface Hud {
   cardRects?(): Array<{ x: number; y: number; width: number; height: number }>;
   beginFrame?(): void;
   noteCard?(rect: { x: number; y: number; width: number; height: number }): void;
-  drawTouchHint(ctx: CanvasRenderingContext2D, controlMode: string): void;
+  drawTouchHint(ctx: CanvasRenderingContext2D, controlMode: string, parked?: boolean): void;
   drawStick(ctx: CanvasRenderingContext2D, view: import('../touchControls.ts').StickView | null): void;
   drawStreetPad(ctx: CanvasRenderingContext2D, view: StreetPadView | null): void;
   /** A chevron on the map where a queued turn will be taken. */
@@ -275,11 +275,6 @@ export interface Renderer {
   ): void;
   drawSkidMarks(particles: ParticleSystem, camera: Camera): void;
   drawParticles(particles: ParticleSystem, camera: Camera): void;
-  /** The boat glyph. */
-  drawFerry?(car: unknown, camera: Camera): void;
-  drawCar(car: unknown, camera: Camera): void;
-  /** The bike/car glyph. */
-  drawPlayerCar(car: unknown, camera: Camera): void;
 }
 
 export interface VectorMap {

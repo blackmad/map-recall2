@@ -20,9 +20,10 @@
  * Flag off, or a material without the extra: no variant, define, program key or shader text changes (cityLook.ts
  * `reflect` is never set). GLBs without the tag are byte-identical (scripts/landmarks/glass-finish-tags.ts).
  */
-import { CLEAR_GLASS, CLEAR_WINDOWS } from './clearWindows.ts';
+import { CLEAR_GLASS, CLEAR_WINDOWS, SOFT_GLASS } from './clearWindows.ts';
 import { HOME_BLIND_UP, HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomView } from './homeRooms.ts';
 import { SKY } from './sunny.ts';
+import { TIME, type TimeLook } from './timeOfDay.ts';
 import { SUN_DIRECTION } from '../rendererShared/lightRig.ts';
 
 export const GLASS_REFLECT_PARAM = 'glassReflect';
@@ -66,7 +67,7 @@ export const GLASS_REFLECT = {
 } as const;
 
 /** The reflected surroundings (sRGB): the measured sunny sky, the facades opposite, the street. */
-export const GLASS_ENV_COLOURS = { zenith: SKY.zenith, horizon: SKY.horizon, facades: '#69635c', street: '#8f887c', sun: '#fff4e2', cloud: '#e9edf0' } as const;
+export const GLASS_ENV_COLOURS = { zenith: TIME?.sky.zenith ?? SKY.zenith, horizon: TIME?.sky.horizon ?? SKY.horizon, facades: TIME?.mirrored.facades ?? '#69635c', street: TIME?.mirrored.street ?? '#8f887c', sun: TIME?.glow.colour ?? '#fff4e2', cloud: TIME?.sky.haze ?? '#e9edf0' };
 
 const lin = (v: number) => { const s = v / 255; return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4; };
 const fract = (x: number) => x - Math.floor(x);
@@ -636,7 +637,8 @@ export const glassViewCoherentInto = (n0: readonly number[], v: readonly number[
  * Kalverstraat: "what's with the very blurry building on the right?"). Metres; `minNv` fades the detail at grazing views;
  * `stepM` shifts the storeys from house to house, so a wide pane does not read as a punched sheet (Madame Tussauds).
  */
-export const GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
+/** With the lighter glass (clearWindows.ts) the row stands further off (most of these models line a quay), so upper windows show sky above its roofs. */
+export const GLASS_ROW = { streetM: SOFT_GLASS ? 18 : 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
 const rowHash = (k: number) => fract(Math.sin(k * 12.9898) * 43758.5453);
 /** The reflected row (linear): `r` the reflected direction, `n` the pane's normal, `at` the pixel (metres, z up), `dist` its distance from the eye. */
 export function glassRowInto(r: readonly number[], n: readonly number[], at: readonly number[], dist: number, out: number[], P: GlassViewParams = GLASS_VIEW_COHERENT): void {
@@ -670,7 +672,7 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
  * mpp) and px, ground, muntin as PaneAt) and `cityGlassHash(key)`, a hash constant over a window. Its sky is the env's
  * gradient without clouds (no cityGlassEnv); cityLook.ts never puts this and GLASS_REFLECT_GLSL in one program.
  */
-export function glassViewGlsl(coherent: boolean, homeRooms = HOME_ROOMS): string {
+export function glassViewGlsl(coherent: boolean, homeRooms = HOME_ROOMS, time: TimeLook | null = TIME): string {
   const P = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
   const hasDepth = coherent && (P.coverParallax > 0 || P.roomDepth > 0);
   const home = coherent && hasDepth && homeRooms;
@@ -696,7 +698,16 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
 ` : ''}  float s = fract(hash * 3.71), cs = mix(${f(P.coveredUpper)}, ${f(P.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? '0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))' : '0.0'};
   float R = s >= cs && s < cs + ${f(P.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f(P.reflMin)} + ${f(P.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v3(linHex(P.interior))} * (1.0 + ${f(P.spread)} * (2.0 * fract(${coherent ? 'cityW' : 'hash'} * 7.13) - 1.0));${hasDepth ? `
+${time ? `  // Somebody in: by house first, then by window; a street room by its house (homeRooms.ts reads the same).
+#ifdef CITY_SLOT
+  // A hand-made model is one record for a whole row of houses: each pane is its own.
+  float cityLampOn = step(fract(${coherent ? 'cityW' : 'hash'} * 71.9), ${f(time.home.houses * time.home.upper)});
+#else
+  float cityIn = step(fract(${coherent ? 'house' : 'hash'} * 57.3), ${f(time.home.houses)});
+  float cityLampOn = cityIn * (ground > 0.5 ? step(fract(${coherent ? 'house' : 'hash'} * 91.1), ${f(time.home.street)}) : step(fract(${coherent ? 'cityW' : 'hash'} * 71.9), ${f(time.home.upper)}));
+#endif
+  vec3 cityCoverL = mix(vec3(${f(time.ambient)}), ${v3(time.curtain)}, cityLampOn);
+` : ''}  vec3 roomC = ${v3(linHex(P.interior))} * (1.0 + ${f(P.spread)} * (2.0 * fract(${coherent ? 'cityW' : 'hash'} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
@@ -726,11 +737,12 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     } else {
       rGain = 0.85 - 0.30 * df;
     }
-    roomC = roomC * rGain + rWarm * 0.14;
-  }` : ''}${home ? `
-#ifndef CITY_SLOT${homeRoomView(P)}
+    roomC = roomC * rGain + rWarm * 0.14;${time ? `
+    roomC = mix(roomC * ${f(time.ambient)}, ${v3(time.lamp)} * (0.35 + 0.65 * rGain) * (0.55 + 0.45 * fract(cityW * 83.7)) + rWarm * 0.5, cityLampOn);` : ''}
+  }${time ? ` else roomC = mix(roomC * ${f(time.ambient)}, ${v3(time.lamp)} * 0.5, cityLampOn);` : ''}` : ''}${home ? `
+#ifndef CITY_SLOT${homeRoomView(P, time)}
 #endif` : ''}
-  vec3 o = mix(roomC, env, R);
+${time ? '  R *= 1.0 - 0.6 * cityLampOn; // a lit room drowns what the glass mirrors\n' : ''}  vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f(P.coverMaxM)}` : ''}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f(P.fadePx[0])}, ${f(P.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
@@ -745,7 +757,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v3(linHex(P.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
+      o = mix(o, ${v3(linHex(P.net))}${time ? ' * cityCoverL' : ''} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
     } else if (isVenetian) {
       float hem = e < ${f(P.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ''}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
@@ -756,18 +768,18 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v3(linHex(P.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
+      o = mix(o * shadow, ${v3(linHex(P.roller))}${time ? ' * cityCoverL' : ''} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
       float hem = e < ${f(P.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ''}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f(P.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v3(linHex(P.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
+      o = mix(o * shadow, ${v3(linHex(P.roller))}${time ? ' * cityCoverL' : ''} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
       float cover = (fract(hash * 19.3) < ${f(P.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
       float pitch = ${f(P.foldPitch[0])} + ${f(P.foldPitch[1] - P.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
       float fold = 1.0 + (${f(P.foldDepth[0])} + ${f(P.foldDepth[1] - P.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v3(linHex(P.curtain))} * fold * (1.0 - ${f(P.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      o = mix(o, ${v3(linHex(P.curtain))}${time ? ' * cityCoverL' : ''} * fold * (1.0 - ${f(P.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ''}
   }

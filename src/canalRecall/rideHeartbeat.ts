@@ -46,6 +46,24 @@ export interface HeartbeatSample {
    */
   worldSegments?: number;
   groundCells?: number;
+  /** The page's own trial switches (`rideFlags`): which ride of the phone test this was, and so on. */
+  flags?: Record<string, string>;
+}
+
+/** Switches in the address that a report keeps: Sentry's own URL has no query, so a crash did not say which ride it was. */
+const REPORTED_FLAGS = ['phoneTest', 'groundWorkers', 'finishedGround'] as const;
+
+/** The reported switches in a page address, short plain values only; undefined when there are none. */
+export function rideFlags(url: string): Record<string, string> | undefined {
+  const flags: Record<string, string> = {};
+  try {
+    const query = new URL(url).searchParams;
+    for (const name of REPORTED_FLAGS) {
+      const value = query.get(name);
+      if (value != null && /^[\w.-]{1,24}$/.test(value)) flags[name] = value;
+    }
+  } catch { return undefined; }
+  return Object.keys(flags).length ? flags : undefined;
 }
 
 export interface HeartbeatStamp extends HeartbeatSample {
@@ -77,7 +95,7 @@ export function readStamp(storage: StorageLike | null | undefined): HeartbeatSta
 export function unendedReport(stamp: HeartbeatStamp | null, now: number, maxAgeMs = HEARTBEAT_MAX_AGE_MS):
   { message: string; tags: Record<string, string>; extra: Record<string, unknown> } | null {
   if (!stamp || stamp.ended || now - stamp.at > maxAgeMs || now < stamp.at) return null;
-  const tags: Record<string, string> = { heartbeat: 'unended', previousVisible: String(stamp.visible) };
+  const tags: Record<string, string> = { ...stamp.flags, heartbeat: 'unended', previousVisible: String(stamp.visible) };
   if (stamp.engine) tags.engine = stamp.engine;
   if (stamp.tier) tags.tier = stamp.tier;
   if (stamp.phase) tags.phase = stamp.phase;
@@ -146,23 +164,37 @@ export function orphanReport(stamp: HeartbeatStamp, now: number): { message: str
  */
 export const STALL_DEFAULTS = { minMs: 250, count: 6, windowMs: 10_000, singleMs: 2000, maxReports: 2, gapMs: 120_000 } as const;
 export interface StallOptions { minMs: number; count: number; windowMs: number; singleMs: number; maxReports: number; gapMs: number }
-export interface Stall { longest: number; count: number; totalMs: number; windowMs: number }
+/** `longestFrameScripts` describes the longest frame in the window, not the one that tripped the report. */
+export interface Stall { longest: number; count: number; totalMs: number; windowMs: number; longestFrameScripts: string[] }
+
+/** The part of a long-animation-frame `scripts` entry that a stall report reads. */
+export interface FrameScript { sourceURL?: string; sourceFunctionName?: string; sourceCharPosition?: number; invoker?: string; duration?: number }
+
+/** The three longest scripts of a frame, as text. The character position finds the function in a minified bundle. */
+export function describeFrameScripts(scripts: readonly FrameScript[] | undefined): string[] {
+  return (scripts ?? []).slice().sort((a, b) => (b.duration ?? 0) - (a.duration ?? 0)).slice(0, 3).map(s => {
+    const file = (s.sourceURL ?? '').split('/').pop() ?? '';
+    const at = file && (s.sourceCharPosition ?? -1) >= 0 ? `@${s.sourceCharPosition}` : '';
+    return [`${Math.round(s.duration ?? 0)} ms`, s.invoker, s.sourceFunctionName, file + at].filter(Boolean).join(' ');
+  });
+}
 
 export class StallWatch {
-  private readonly recent: { at: number; ms: number }[] = [];
+  private readonly recent: { at: number; ms: number; scripts: string[] }[] = [];
   private reports = 0;
   private lastReport = -Infinity;
   constructor(private readonly o: StallOptions = STALL_DEFAULTS) {}
   /** A long frame of `ms` that started at `at` (page ms); returns a stall to report, or null. */
-  note(at: number, ms: number): Stall | null {
+  note(at: number, ms: number, scripts?: readonly FrameScript[]): Stall | null {
     if (ms < this.o.minMs) return null;
-    this.recent.push({ at, ms });
+    this.recent.push({ at, ms, scripts: describeFrameScripts(scripts) });
     while (this.recent.length && at - this.recent[0].at > this.o.windowMs) this.recent.shift();
     if (this.reports >= this.o.maxReports || at - this.lastReport < this.o.gapMs) return null;
     if (this.recent.length < this.o.count && ms < this.o.singleMs) return null;
     this.reports++;
     this.lastReport = at;
-    const stall = { longest: Math.round(Math.max(...this.recent.map(r => r.ms))), count: this.recent.length, totalMs: Math.round(this.recent.reduce((a, r) => a + r.ms, 0)), windowMs: this.o.windowMs };
+    const longest = this.recent.reduce((a, r) => (r.ms > a.ms ? r : a));
+    const stall = { longest: Math.round(longest.ms), count: this.recent.length, totalMs: Math.round(this.recent.reduce((a, r) => a + r.ms, 0)), windowMs: this.o.windowMs, longestFrameScripts: longest.scripts };
     this.recent.length = 0;
     return stall;
   }

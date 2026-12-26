@@ -1,5 +1,5 @@
 /**
- * What's New, once per new build, as a one-line toast on the landing page
+ * What's New, once per new build, as one line under the homepage's first picture
  * (G7, #277). Never inside the ride: only landing.html loads this bundle.
  *
  * "New build" means a build that carries a new What's New note: the toast
@@ -10,6 +10,8 @@
  * visit records the current note without showing it: a newcomer has nothing
  * to compare against.
  */
+
+import { landedAt, newestFirst, type LandedFile } from './whatsNewLanded.ts';
 
 export const WHATS_NEW_SEEN_KEY = 'canalRecall.whatsNewSeen.v1';
 /** The ride sets this on load (siteLinks.ts RETURNING_PLAYER_KEY). */
@@ -23,23 +25,21 @@ export const noteKey = (note: WhatsNewNote): string => `${note.date}|${note.titl
 
 export type ToastDecision = { show: false; record: SeenRecord | null } | { show: true; record: SeenRecord; note: WhatsNewNote };
 
-/** Newest by date; notes are written newest first, ties keep file order. */
-export function newestNote(notes: readonly WhatsNewNote[] | null | undefined): WhatsNewNote | null {
-  let best: WhatsNewNote | null = null;
-  for (const note of notes ?? []) {
-    if (!note || typeof note.date !== 'string' || typeof note.title !== 'string' || !note.title.trim()) continue;
-    if (!best || note.date > best.date) best = note;
-  }
-  return best;
+/** The first note of the newest landing, as the What's New page has it; without landing times the newest by date, ties in file order. */
+export function newestNote(notes: readonly WhatsNewNote[] | null | undefined, landed?: LandedFile | null): WhatsNewNote | null {
+  const usable = (notes ?? []).filter(note => note && typeof note.date === 'string' && typeof note.title === 'string' && note.title.trim());
+  const live = landed ? usable.filter(note => landedAt(note, landed)) : [];
+  return newestFirst(live.length ? live : usable, live.length ? landed : null)[0] ?? null;
 }
 
 export function decideToast(input: {
   notes: readonly WhatsNewNote[] | null | undefined;
+  landed?: LandedFile | null;
   seen: SeenRecord | null;
   returning: boolean;
   build?: string | null;
 }): ToastDecision {
-  const note = newestNote(input.notes);
+  const note = newestNote(input.notes, input.landed);
   if (!note) return { show: false, record: null };
   const record = { note: noteKey(note), build: input.build ?? null };
   if (input.seen?.note === record.note) return { show: false, record: null };
@@ -57,22 +57,15 @@ export function parseSeen(raw: string | null): SeenRecord | null {
   }
 }
 
+// A line of the page itself, under the first picture: it covers nothing on any screen (David, 2026-12-26; #304).
 const TOAST_CSS = `
-.whats-new-toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 50;
-  display: flex; align-items: center; gap: 10px; max-width: min(640px, calc(100vw - 32px)); box-sizing: border-box; padding: 8px 8px 8px 14px;
-  border-radius: 999px; background: #1d2877; color: #fff; font: 600 14px/1.3 system-ui, sans-serif; box-shadow: 0 6px 22px rgba(10,20,40,.28); }
-.whats-new-toast-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.whats-new-toast-text b { font-weight: 800; letter-spacing: .04em; margin-right: 6px; }
-.whats-new-toast a { flex: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.whats-new-toast button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font: 700 18px/1 system-ui, sans-serif; cursor: pointer; }
-.whats-new-toast button:hover, .whats-new-toast button:focus-visible { background: rgba(255,255,255,.28); }
-/* A phone (R2-11, #304): an in-flow banner above the page, so it covers nothing; the title wraps; both targets are 44 px. */
-@media (max-width: 600px), (pointer: coarse) {
-  .whats-new-toast { position: relative; left: auto; bottom: auto; transform: none; max-width: none; margin: 8px 16px 0; padding: 4px 4px 4px 14px; border-radius: 14px; }
-  .whats-new-toast-text { overflow: visible; text-overflow: clip; white-space: normal; flex: 1 1 0; padding: 6px 0; }
-  .whats-new-toast a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
-  .whats-new-toast button { width: 44px; height: 44px; }
-}
+.whats-new-toast { display: flex; align-items: center; gap: 4px 14px; width: min(1240px, 100%); margin: 0 auto; padding: 6px clamp(16px, 4.5vw, 56px); box-sizing: border-box;
+  color: var(--day-ink, #1f1c17); font: 400 16px/1.35 system-ui, sans-serif; }
+.whats-new-toast-text { min-width: 0; }
+.whats-new-toast-text b { font-weight: 700; margin-right: 8px; }
+.whats-new-toast a { flex: none; display: inline-flex; align-items: center; min-height: 44px; color: var(--day-accent-ink, #8a4b12); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.whats-new-toast button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; border: 0; border-radius: 6px; background: none; color: var(--day-ink-muted, #6b6459); font: 400 22px/1 system-ui, sans-serif; cursor: pointer; }
+.whats-new-toast button:hover { background: var(--day-paper-sunk, #ece6d9); }
 `;
 
 function store(storage: Storage | undefined, record: SeenRecord): void {
@@ -88,9 +81,10 @@ export async function mountWhatsNewToast(doc: Document = document, win: Window =
   const storage = (() => { try { return win.localStorage; } catch { return undefined; } })();
   const getJson = (url: string) => win.fetch(new URL(url, win.location.href), { cache: 'no-store' })
     .then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const [notesFile, deployment] = await Promise.all([getJson('whats-new-notes.json'), getJson('deployment.json')]);
+  const [notesFile, landed, deployment] = await Promise.all([getJson('whats-new-notes.json'), getJson('whats-new-landed.json'), getJson('deployment.json')]);
   const decision = decideToast({
     notes: notesFile?.notes,
+    landed,
     seen: parseSeen(read(storage, WHATS_NEW_SEEN_KEY)),
     returning: read(storage, RETURNING_KEY) === '1',
     build: typeof deployment?.short === 'string' ? deployment.short : null,
@@ -127,8 +121,7 @@ export async function mountWhatsNewToast(doc: Document = document, win: Window =
   link.addEventListener('click', seen);
   close.addEventListener('click', () => { seen(); toast.remove(); });
   toast.append(text, link, close);
-  // Before the page on a phone (an in-flow banner), fixed to the bottom edge elsewhere: the CSS decides.
-  doc.body.prepend(toast);
+  (doc.getElementById('whats-new-slot') ?? doc.body).append(toast);
   // Shown counts as seen: the toast appears once per new note, not until clicked.
   seen();
   return toast;

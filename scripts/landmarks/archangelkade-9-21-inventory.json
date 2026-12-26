@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "archangelkade-9-21",
+ "pand": "0363100012068941",
+ "brief": "scripts/landmarks/archangelkade-9-21-brief.md",
+ "signature": [
+  "ak9-strip"
+ ],
+ "walls": [
+  {
+   "tag": "w01-53",
+   "bearing": 53,
+   "lengthM": 30.2,
+   "centre": [
+    4.870998,
+    52.3974935
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00652",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "ak9-strip",
+     "kind": "other",
+     "where": "strip of windows high on the quay side",
+     "approxSizeM": [
+      42.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-22_06-34-31_00480",
+     "how": "strip()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-233",
+   "bearing": 233,
+   "lengthM": 28.4,
+   "centre": [
+    4.870407,
+    52.397223
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00738",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-233",
+   "bearing": 233,
+   "lengthM": 25,
+   "centre": [
+    4.8705445,
+    52.396967
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00554",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-53",
+   "bearing": 53,
+   "lengthM": 24.8,
+   "centre": [
+    4.8711295,
+    52.397243
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00646",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-143",
+   "bearing": 143,
+   "lengthM": 10,
+   "centre": [
+    4.871076,
+    52.3973585
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00644",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

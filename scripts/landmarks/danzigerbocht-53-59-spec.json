@@ -1,0 +1,61 @@
+{
+ "id": "danzigerbocht-53-59",
+ "name": "Danzigerbocht 53 to 59, brick hall with a pitched roof",
+ "heightMetres": 11.4,
+ "galleryView": {
+  "yawDeg": 200,
+  "pitchDeg": 14
+ },
+ "bagYear": 1991,
+ "surveyedSource": "BAG pand 0363100012154507 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_11_11_01_00053 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012154507 hall; 0363100012102631 hall; 0363100012194187 shed; 0363100012091590 hall (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "pink": "#46302b",
+  "gold": "#d2a93c",
+  "frame": "#8d8a80",
+  "glass": "#566b76",
+  "dark": "#35383b",
+  "slate": "#5f6366",
+  "bronze": "#5b4039",
+  "canopyGlass": "#a9b9bd",
+  "greyBrick": "#4a4f53",
+  "brick": "#64574f",
+  "concrete": "#9c9d9a",
+  "stone": "#b9bab4",
+  "blue": "#8b979d"
+ },
+ "attribution": {
+  "title": "Danzigerbocht 53 to 59, brick hall with a pitched roof",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00053/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "throughPassages": [
+  {
+   "axisBearing": 117,
+   "corridor": [
+    [
+     18.47,
+     10.0
+    ],
+    [
+     20.43,
+     6.07
+    ],
+    [
+     -22.77,
+     -15.53
+    ],
+    [
+     -24.74,
+     -11.6
+    ]
+   ],
+   "evidence": "OSM way 848812240 (highway=service, tunnel=building_passage) runs through the hall from end to end"
+  }
+ ]
+}

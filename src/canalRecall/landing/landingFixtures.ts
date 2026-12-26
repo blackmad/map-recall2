@@ -1,4 +1,4 @@
-// Seeded localStorage for the landing cards (G2, #272): unit tests, Storybook
+// Seeded localStorage for the homepage's returning rider (G2, #272): unit tests, Storybook
 // and the Playwright spec all draw the same players. Plain data, no DOM.
 
 import { CANAL_CITIES } from '../game/cities';
@@ -13,7 +13,7 @@ import { RETURNING_PLAYER_KEY } from '../../siteLinks';
  *  (DAILY_POOL_CUTOVER, 10 Nov), board days included, so the cards show buurt names. */
 export const LANDING_FIXTURE_NOW = Date.UTC(2026, 10, 16, 10, 0, 0);
 
-export type LandingScenario = 'first-time' | 'opened-once' | 'returning' | 'nothing-due' | 'ridden-today';
+export type LandingScenario = 'first-time' | 'opened-once' | 'returning' | 'nothing-due';
 
 const DAY = 86_400_000;
 /** Jordaan names with their rough centres: a review ride can pass them. */
@@ -76,7 +76,6 @@ export function landingFixtureEntries(scenario: LandingScenario, now = LANDING_F
     dailyRide(now, 2, 548, 3, 5),
     dailyRide(now, 4, 701, 5, 6),
   ];
-  if (scenario === 'ridden-today') rides.unshift(dailyRide(now, 0, 530, 5, 6));
   return {
     [RETURNING_PLAYER_KEY]: '1',
     [REVIEW_STATES_KEY]: JSON.stringify(states),
