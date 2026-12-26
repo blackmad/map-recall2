@@ -1601,6 +1601,9 @@ export class OwnGround {
       mesh.castShadow = layer === 'deckBody' || layer === 'hedge' || layer === 'furniture';
       group.add(mesh);
     }
+    // The route band and the street highlight are laid mid-ride; the four overlays share two programs (fog or none).
+    const bare = new THREE.BufferGeometry().setAttribute('position', plain.getAttribute('position'));
+    for (const name of ['route', 'highlight']) if (this.base[name]) group.add(new THREE.Mesh(bare, this.base[name]));
     group.updateMatrixWorld(true);
     this.canalSeen?.compile(object => this.frame.compile(object));
     const budget = this.opts.precompilePerFrame ?? Infinity;
