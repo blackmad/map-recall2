@@ -1,45 +1,5 @@
 # Canal Recall — what is built
 
-## Grand rooms in the costly neighbourhoods (2026-12-25)
-
-- **David:** "interiors: we should also have some fancy ones for the fancy neighborhoods". Homes there now have panelled walls, a stucco ceiling, a chandelier, pointed parquet and gilt frames, in one of six rooms:
-  a salon with a marble fireplace, a music room with a grand piano, a dining room for eight, a marble kitchen, a library, a designer lounge (`look/homeGrand.ts`). They hang the same sixteen paintings.
-- **Which homes:** the public average home value of each neighbourhood (CBS 2024, WOZ). None up to 600,000 euros, nine homes in ten from 1,050,000, a sliding share between; rural neighbourhoods are left out.
-  That is 89 neighbourhoods and about 28,000 homes on paper, 6 % of the city, mostly in Oud-Zuid and on the canals. Which house is a hash of its number: nothing about any one home is read
-  (`look/grandHomes.ts`, data written by `scripts/home-rooms/grand-homes.ts`). Offices and shops never get one.
-- **How:** the same ray and the same parts as the ordinary rooms. The workers put a second mark in the low two bits of the wall's accent colour (`markGrand`, beside `markNoHome`), so no new vertex data and no recompile. An
-  accent carries the mark by chance once in 64: a rare grand room elsewhere. Three in four of these houses leave their panes uncovered, because white curtains hid the rooms.
-- **Cost:** in a software renderer a full window of these rooms takes as long as one of the ordinary rooms (six kinds each: 139 against 138 ms on average). Not timed on a real graphics card. The game's scripts grow by about 12 KB each, zipped.
-- **Preview page:** a third tab, Grand homes, with the same choices and verdicts.
-
-## Pictures on the living-room walls (2026-12-25)
-
-- **David**, on invented pictures from the image model in his Antigravity plan: "seem worth driving". The rooms behind home windows had two-colour shapes for paintings; they now hang from a sheet of
-  sixteen made-up paintings and prints (`look/homeArt.ts`, `materials/home-art/pictures.webp`). `?homeArt=0` is the wall of before.
-- **Rules:** every picture is invented. No text (half the rooms are mirrored, so letters would read backwards), no real artwork or artist's hand, no people or brands. Real buildings, shop fronts and logos stay on photos.
-- **How:** one 1024 px sheet for the city, 4 x 4 cells, loaded at low priority on computers only (phones draw no rooms). The glass samples it on a picture's own pixels with its own gradients, because a branch has no
-  screen derivatives. No triangles, draw calls or worker jobs. On David's Mac (M4 Pro) a full 1600 x 1000 screen of rooms, drawn blended: 0.220 ms with the pictures, 0.218 without. Every room but a kitchen also got a picture on the bare stretch past its garden window, so one is in view from more angles.
-- **Making more:** `agy` on David's Mac draws a grid of pictures parted by white gaps; `scripts/home-rooms/pack-art.py` finds the gaps, cuts and packs the sheet.
-
-## Living rooms behind home windows (2026-12-25)
-
-- **David:** "have you thought about domestic interiors, especially for big first floor windows?"; then yes to every street-level home window, with "hanging light fixtures inside",
-  dining tables, couches and TVs. On by default; `?homeRooms=0` is the glass of before (`look/homeRooms.ts`).
-- **How:** no models. The facade shader already casts a ray into a plain dark box behind each pane (`glassReflect.ts`); it now goes on into a furnished room: sitting room, TV room, dining
-  room, kitchen, study, or sofa and dining table. A room is 6.4 m of front, so most houses are one room seen from every window. All of it is invented, picked by a hash. A rider sees the side
-  walls most, so those carry the hall door, books or pictures.
-- **Which windows:** street storey, glass from about 0.8 m wide and 18-44 pixels on screen. A blind in front of a room is rolled up into the top quarter of the pane (lower down it hid the hanging lamps); curtains stay; net curtains go; 14 % of houses (a
-  guess) keep their street blinds down. The window beside a front door was only ever painted; it is a drawn window now.
-- **Not homes:** offices, schools, sports halls and old school blocks (`noRooms`) mark the low two bits of their walls' accent colour (`markNoHome`), which the shader reads. No new vertex
-  data; the workers add it as they build, so the compiled cells stay as they are. Offices from before 1945 in ordinary houses are not told apart from homes.
-- **Count, every tenth tile:** 84 % of 19,794 homes have street glass of 1 m or wider, 52 % of 1.3 m, 7 % of 1.8 m. "First floor" is read as street level.
-- **Phones** draw painted windows, not the shader's (`windowSdfEnabled`), so they show no rooms.
-- **Preview page:** `scripts/home-rooms/build.ts` writes a page that shuffles these rooms and the shop rooms and keeps David's verdicts.
-- **Cost:** no triangles, texture, download or worker job. On an M4 Pro 0.5-0.6 ms when rooms fill all of 1600 x 1000 pixels (the room code alone, blended so nothing is skipped); a street view
-  gives them a few per cent of that. Not timed on a phone, which draws none. Rides through the centre on that Mac, first person: 54.2 frames a second with rooms, 53.6 without
-  (18.2 ms median both); a repeat with rooms gave 51.9 and one 735 ms stall nobody traced. Three more rides overlapped other jobs. No crash in six.
-
-
 ## 2026-12-26: Every tool page on What's New, in one look
 
 - David: "room shuffler (and other generative previewers) should be in the tools here [What's New] - also we should make those tools look and feel consistent".
@@ -52,6 +12,18 @@
   rates rooms. The site's copy leaves the rating out and uses "Report a problem". It holds the room shader's text, so the gate rebuilds it with the bundles.
 - **Trees were black:** a tree's scene has no light of its own since the shared frame carries it, so the page adds some.
 - **Parks were plain blue:** `SharedFrame` drew the sky gradient over the whole MapLibre canvas. It now does that only for a host, whose canvas is its own.
+
+## Grand rooms in the costly neighbourhoods (2026-12-25)
+
+- **David:** "interiors: we should also have some fancy ones for the fancy neighborhoods". Homes there now have panelled walls, a stucco ceiling, a chandelier, pointed parquet and gilt frames, in one of six rooms:
+  a salon with a marble fireplace, a music room with a grand piano, a dining room for eight, a marble kitchen, a library, a designer lounge (`look/homeGrand.ts`). They hang the same sixteen paintings.
+- **Which homes:** the public average home value of each neighbourhood (CBS 2024, WOZ). None up to 600,000 euros, nine homes in ten from 1,050,000, a sliding share between; rural neighbourhoods are left out.
+  That is 89 neighbourhoods and about 28,000 homes on paper, 6 % of the city, mostly in Oud-Zuid and on the canals. Which house is a hash of its number: nothing about any one home is read
+  (`look/grandHomes.ts`, data written by `scripts/home-rooms/grand-homes.ts`). Offices and shops never get one.
+- **How:** the same ray and the same parts as the ordinary rooms. The workers put a second mark in the low two bits of the wall's accent colour (`markGrand`, beside `markNoHome`), so no new vertex data and no recompile. An
+  accent carries the mark by chance once in 64: a rare grand room elsewhere. Three in four of these houses leave their panes uncovered, because white curtains hid the rooms.
+- **Cost:** in a software renderer a full window of these rooms takes as long as one of the ordinary rooms (six kinds each: 139 against 138 ms on average). Not timed on a real graphics card. The game's scripts grow by about 12 KB each, zipped.
+- **Preview page:** a third tab, Grand homes, with the same choices and verdicts.
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
