@@ -10,7 +10,7 @@ import {panelRects} from './street-door-kit';
  * passage, cladding); `open` for one still to be looked at, which stays in the count of flat-doors-report.ts.
  */
 type Look = 'panels' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave' | 'open';
-export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean};
+export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean; /** the part the builder's bare door leaves are in (`plainLeaves`): each is found on its own, whatever dark back or bars are round it */ leaf?: string; /** the part whose colour the panels follow, where a brick is called `bronze` or `green` */ tone?: string};
 export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // black doors with cross rails and a letter plate, all 19 of them (panoramas of 2022 and July 2025)
   'stuyt-hilligaert-zuid': {doors: 'panels', basements: 'bars'},
@@ -268,6 +268,13 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'oba-reigersbos': {doors: 'slats', basements: 'leave', as: [{at: [-7.47, -15.49], look: 'panels'}, {at: [8.12, 53.05], look: 'panels'}, {at: [0.58, 55.05], look: 'panels'}, {at: [16.5, -7.17], look: 'panels'}]},
   'zonnehuis': {doors: 'panels', basements: 'leave'},
   'houtveemloods': {doors: 'panels', basements: 'window'},
+  // ---- rows whose thinner sash bars (26 December 2026) left their doors bare ----
+  'kalkmarkt-1-6': {leaf: 'green', tone: 'dark', doors: 'panels', basements: 'leave'},
+  // doors up the stoeps and the panelled doors and shutters of the souterrain
+  'keizersgracht-574-590': {doors: 'panels', basements: 'panels'},
+  // the tall middle door of no. 4 is glass with a curtain behind it
+  'oude-waal-2-12': {leaf: 'green', tone: 'dark', doors: 'panels', basements: 'leave', as: [{at: [-23.39, -29.59], look: 'glass'}]},
+  'vijzelgracht-37-49': {tone: 'dark', doors: 'panels', basements: 'leave'},
 };
 
 /** How far a panel or pane stands before the patch: nearer than 3.5 cm, two faces flicker from a distance (PR 743). */
@@ -386,8 +393,13 @@ export function dressFlatDoors(id: string, parts: readonly DressPart[], dress = 
     materials: parts.map(p => ({name: p.name, baseColor: [...rgb(p.hex).map(lin), 1], unlit: p.unlit, extras: {materialSlot: p.slot}})),
     primitives: parts.map((p, material) => { const positions = p.g.getAttribute('position').array, n = positions.length / 3; return {positions, indices: p.g.index?.array ?? Uint32Array.from({length: n}, (_, i) => i), material}; }),
   };
-  const darkest = parts.filter(p => p.slot === 'door' || /^(dark|bronze|green)$/.test(p.name))[0]?.hex ?? '#2c2e31';
-  return flatDarkPatches(scene, true).flatMap(p => {
+  const darkest = parts.find(p => p.name === dress.tone)?.hex ?? parts.filter(p => p.slot === 'door' || /^(dark|bronze|green)$/.test(p.name))[0]?.hex ?? '#2c2e31';
+  let patches = flatDarkPatches(scene, true);
+  if (dress.leaf) {
+    const bare = flatDarkPatches({...scene, primitives: scene.primitives.filter((_, i) => parts[i].name !== 'dark')}, true).filter(p => p.kind === 'door');
+    patches = [...bare, ...patches.filter(p => !bare.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 0.4))];
+  }
+  return patches.flatMap(p => {
     if (process.env.DRESS_AT) console.log(id, p.kind, p.x, p.z, p.y, p.w, p.h, p.bearing);
     const own = dress.as?.find(a => Math.hypot(a.at[0] - p.x, a.at[1] - p.z) < 0.6);
     return clearOfDetail(p, dressPatch(own?.high ? {...p, h: own.high} : p, own?.look ?? (p.kind === 'door' ? dress.doors : dress.basements), own?.leaves, dress.framed, dress.slim), scene).map(piece => ({...piece, g: dress.slim ? slimmed(piece.g, piece.kind !== 'panel' && piece.kind !== 'glass') : piece.g, leaf: darkest}));

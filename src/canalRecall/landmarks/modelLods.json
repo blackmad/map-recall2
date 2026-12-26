@@ -13671,14 +13671,14 @@
   }
  },
  "keizersgracht-574-590": {
-  "sourceHash": "b515734e7b92f1d4",
+  "sourceHash": "d01a5aa30d16bbe2",
   "buildVersion": 2,
-  "bytes": 74244,
-  "triangles": 3911,
+  "bytes": 77324,
+  "triangles": 3964,
   "lod2": {
-   "sourceHash": "b515734e7b92f1d4",
+   "sourceHash": "d01a5aa30d16bbe2",
    "buildVersion": 6,
-   "bytes": 12148,
+   "bytes": 12500,
    "triangles": 318,
    "cap": 320
   }
@@ -14252,14 +14252,14 @@
   }
  },
  "kalkmarkt-1-6": {
-  "sourceHash": "21367acf73cfe6cd",
+  "sourceHash": "fe3a9bd113a22d0e",
   "buildVersion": 2,
-  "bytes": 82176,
-  "triangles": 4076,
+  "bytes": 84304,
+  "triangles": 4062,
   "lod2": {
-   "sourceHash": "21367acf73cfe6cd",
+   "sourceHash": "fe3a9bd113a22d0e",
    "buildVersion": 6,
-   "bytes": 18400,
+   "bytes": 18736,
    "triangles": 599,
    "cap": 600
   }
@@ -14301,15 +14301,15 @@
   }
  },
  "oude-waal-2-12": {
-  "sourceHash": "c98f233efb228997",
+  "sourceHash": "a9bfa107f4c13353",
   "buildVersion": 3,
-  "bytes": 111236,
-  "triangles": 6275,
+  "bytes": 114684,
+  "triangles": 6276,
   "far": true,
   "lod2": {
-   "sourceHash": "c98f233efb228997",
+   "sourceHash": "a9bfa107f4c13353",
    "buildVersion": 6,
-   "bytes": 17764,
+   "bytes": 18512,
    "triangles": 600,
    "cap": 600
   }
@@ -20136,15 +20136,15 @@
   }
  },
  "vijzelgracht-37-49": {
-  "sourceHash": "215baa86cafbe94b",
+  "sourceHash": "a3e98c0f06acbc38",
   "buildVersion": 3,
-  "bytes": 112908,
-  "triangles": 5782,
+  "bytes": 115856,
+  "triangles": 5816,
   "far": true,
   "lod2": {
-   "sourceHash": "215baa86cafbe94b",
+   "sourceHash": "a3e98c0f06acbc38",
    "buildVersion": 6,
-   "bytes": 18304,
+   "bytes": 18680,
    "triangles": 600,
    "cap": 600
   }

@@ -27,6 +27,14 @@ test('still counts a door with one rail across it, and leaves dark paint and hig
   assert.equal(flatDarkPatches(scene([house, {...plate, slot: 'paint'}]), true).length, 1);
   assert.equal(flatDarkPatches(scene([house, {g: box(-0.5, 0.5, 4, 6, 0, 0.02), dark: true}])).length, 0);
 });
+test('sees a leaf far along a row that turns a third of a degree, but not a black one', () => {
+  // the dark back of the first house sets the group's plane; the second door stands 20 m on, its front turned by 0.3 degrees
+  const turn = (g: T.BufferGeometry) => g.rotateY(0.3 * Math.PI / 180), first = {g: box(-0.5, 0.5, 0.05, 2.45, 0, 0.02), dark: true}, wall = {g: turn(box(16, 24, 0, 8, -6, 0))};
+  const back = {g: turn(box(19.5, 20.5, 0.05, 2.45, 0, 0.02)), dark: true}, leaf = () => turn(box(19.6, 20.4, 0.1, 2.3, 0.02, 0.08)), at20 = (parts: Parameters<typeof scene>[0]) => flatDarkPatches(scene([house, first, wall, ...parts])).filter(p => p.x > 10).length;
+  assert.equal(at20([back]), 1);
+  assert.equal(at20([back, {g: leaf()}]), 0);
+  assert.equal(at20([back, {g: leaf(), dark: true, slot: 'paint'}]), 1);
+});
 test('is content once the door has its panels, and those stay inside the patch', () => {
   const plate = {g: box(-0.9, 0.9, 0.05, 2.45, 0, 0.02), dark: true}, base = [house, plate], [p] = flatDarkPatches(scene(base));
   const pieces = dressPatch(p, 'panels');
