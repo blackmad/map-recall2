@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## Van Vloten, Meeuwenlaan 128 (2026-12-26)
+
+- One pand (0363100012095789, 1952), three parts that share nothing: a glass showroom bent round the corner, a tiled box, and a hall of concrete frames with metal cladding. The generic
+  drawing gave all of it office windows, because the register only says "shop, 1,998 m2". Walls laid flat from the city's street panoramas, roofs from 3DBAG.
+- **The windows of the showroom are single tall panes**, so the live bays state their own glass (`glass: {paneM, headM, riserM}`): without it a front draws a high foot and a row of small lights on top.
+- **Look for a wall from further away before calling it unseen.** The back of the hall was first drawn plain as "no photo". It is visible over the petrol station from 40 m: two fields of brown brick
+  between white columns. The Volvo signs of 2022 are gone on the photos of 2025, so they are not drawn.
+- Inferred: that back wall below 5.6 m, the height of the lean-to behind it, the foot of the wall against the neighbours.
+
+## Bos en Lommerplein shopping centre (2026-12-25)
+
+- **Three models, six panden, one kit** (`bos-en-lommerplein-kit.ts`): number 2 (0363100012097332), 146 with the Blue Tower and both bridge buildings
+  (0363100012150733, 0363100012201129, 0363100012227645, 0363100012201127) and 250 with the Stadsloket West (0363100012118358). Outlines from the BAG, heights from 3DBAG,
+  walls and shops read from the city's street panoramas.
+- **The square stands a storey over the streets.** Each model's zero is the pavement of the Leeuwendalersweg (`zeroAt`) and the square is a floor at 4.05 m, so one
+  model has shops at two heights.
+- **A pand cut by a passage has tile pieces of its own**, `passage:<pand>:0..2`. Suppressing the pand alone left a plain block standing inside the west bridge; the pieces
+  go in `suppressOsmIds` too.
+- **A chain without a sign word drew its neighbour's shop.** Albert Heijn's bays showed the room of the KFC next door: `bayFronts` took every unit without a word for the
+  pand's own shop. Another chain is now a neighbour when the row names a unit of its own. Five panden in the city had one, two of them here.
+- **The blank wall check found real gaps.** Its photos beside the model showed a glass hall and glass strips on the ring road side, black tiles with louvres in the passage, and
+  shops beside the stairs and under the west bridge, all missing at first. The 17 walls that stay plain are in `blank-walls-confirmed.json`, each with its panorama.
+- Inferred, no photo: the walls round the yards, the tower's and the homes' side to the square at number 2, one pair of windows beside the stairs. Pand 0363100012201127 is
+  hidden and not modelled: it has no surveyed height. The stairs under the east bridge are missing: the game's ground is a slope there.
+
 ## Old house fronts stand in the middle again (2026-12-26)
 
 - **Why:** David, 2026-12-26, with a picture of Prinsengracht 122 and 120: "why slightly offcenter?" Both are straight and evenly spread in the street.
