@@ -6,7 +6,7 @@ import { endCarry } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
-import { landedRings, liftToGrid, overGridBy } from './groundCell.js';
+import { evening, landedRings, liftToGrid, overGridBy } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
 import { landingAt, levelsTo, sideLines, soundAcross, stripedShare } from '../../../scripts/own-ground/stage-deck-ends.js';
 
@@ -154,4 +154,12 @@ test('an end on striped height data keeps the land grid', () => {
   assert.ok(share(x => (Math.floor(x / 2) % 2 ? 2 : 2.65)) > 0.9, 'two levels in turn');
   assert.equal(share((_, y) => (y > 0 ? 2 : -2)), 0, 'the side of a hole is no stripe'); assert.equal(share(x => 2 + 0.1 * x), 0, 'nor is a slope');
   assert.equal(share(x => (x > 3 && x < 8 ? 2 : -2)), 0, 'nor a narrow embankment');
+});
+
+test('a small step in the height data beside an end is evened out, a slope and the side of a hole are not', () => {
+  const evened = (f: (x: number, y: number) => number, x: number) => f(x, 0) + evening(f, x, 0);
+  const small = (x: number) => (x < 0 ? 2.1 : 2.38), hole = (x: number) => (x < 0 ? -1 : 2.38), slope = (x: number) => 2 + 0.08 * x;
+  let most = 0; for (let x = -3; x < 3; x += 0.1) most = Math.max(most, Math.abs(evened(small, x + 0.1) - evened(small, x)));
+  assert.ok(most < 0.12, `steps of ${most.toFixed(2)} m`);
+  assert.equal(evened(hole, 0.05), 2.38); assert.ok(Math.abs(evening(slope, 1, 0)) < 1e-9);
 });
