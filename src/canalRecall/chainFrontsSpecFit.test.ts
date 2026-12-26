@@ -2,6 +2,7 @@
 // own shop (storefrontSpecFit.ts). David's notes 4bbb6778 (Westermarkt AH), 4d040a66 (AH Frederik Hendrikstraat),
 // 093d1931 / eccff7f9 (Salvo under De Aardige Pers, 2e Hugo de Grootstraat) and 5b5469d3 (El Torado, Reguliersbreestraat).
 //   node --import tsx --test src/canalRecall/chainFrontsSpecFit.test.ts
+import './storefrontRelief.testenv.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';

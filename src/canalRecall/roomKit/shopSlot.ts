@@ -3,7 +3,7 @@ import type { RetailFrontInput } from '../retailFront.js';
 import { archetypeFor } from '../shopProps/archetypes/index.js';
 import { ROOM } from '../shopProps/interiors.js';
 import { CHAIN_ROOMS } from './chainRooms.js';
-import { MIN_DEPTH_M, STEP_M, fitRoom, type DepthSpan } from './fit.js';
+import { MIN_DEPTH_M, depthSpans, fitRoom, type DepthSpan } from './fit.js';
 import type { Kind } from './plans.js';
 import { LISTED_ROOMS } from './listedRooms.gen.js';
 import { PLOT_DEPTH_M, bayScope, collecting, maxDepthOf, recordSlot, roomDepthOf, roomKitAll, tradeOfArchetype } from './slots.js';
@@ -31,8 +31,7 @@ export function kitDoor(input: RetailFrontInput, e: Frame, d0: number, d1: numbe
   const bay = bayScope();
   if (!kitFront(input) || !input.roomDepthM && !bay || z1 - z0 < 1.6) return false;
   const key = keyOf(input), trade = tradeOf(input, key); if (!trade || trade === 'redLight') return false;
-  const n = Math.ceil((d1 - d0) / STEP_M), w = (d1 - d0) / n;
-  const spans = Array.from({ length: n }, (_, i): DepthSpan => { const a = d0 + i * w, b = a + w; return [a, b, roomDepthOf(trade, Math.min(input.roomDepthM?.(a, b) ?? PLOT_DEPTH_M, bay?.limits(e, a, b).depthM ?? Infinity))]; }), fit = fitRoom(spans, d0, d1, maxDepthOf(trade));
+  const spans = depthSpans(d0, d1, (a, b) => roomDepthOf(trade, Math.min(input.roomDepthM?.(a, b) ?? PLOT_DEPTH_M, bay?.limits(e, a, b).depthM ?? Infinity))), fit = fitRoom(spans, d0, d1, maxDepthOf(trade));
   if (!fit || fit.depth - recess < MIN_AISLE_M) return false;
   if (bay || input.roomTier === 'walls') recordSlot({ id: bay?.id ?? input.seed, key: key || input.template, trade, seed: input.seed, e: { x0: e.x0, y0: e.y0, ux: e.ux, uy: e.uy, nx: e.nx, ny: e.ny }, c0: d0, c1: d1, r0: d0, r1: d1, z0, z1: z1 + 0.1, depth: fit.depth, sill: 0, door: { recess, tl: fit.tl, tr: fit.tr } });
   return true;
@@ -54,8 +53,7 @@ export function kitSlot(input: RetailFrontInput, e: Frame, c0: number, c1: numbe
   const depth = roomDepthOf(trade, plot), most = maxDepthOf(trade);
   let spans: DepthSpan[] | undefined;
   if (depth < most - 0.01 && input.roomDepthM) {
-    const n = Math.ceil((r1 - r0) / STEP_M), w = (r1 - r0) / n;
-    spans = Array.from({ length: n }, (_, i): DepthSpan => { const a = r0 + i * w, b = a + w; return [a, b, roomDepthOf(trade, Math.min(input.roomDepthM!(a, b), bay?.limits(e, a, b).depthM ?? Infinity))]; });
+    spans = depthSpans(r0, r1, (a, b) => roomDepthOf(trade, Math.min(input.roomDepthM!(a, b), bay?.limits(e, a, b).depthM ?? Infinity)));
     if (!fitRoom(spans, r0, r1, most)) return false;
   } else if (depth < MIN_DEPTH_M) return false;
   // Behind the riser the floor stands a hand higher than the pavement, which climbs along the building and would show through.

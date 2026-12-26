@@ -1,0 +1,18 @@
+{
+ "pair": "wn-kerbs-tram-stop",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "loss",
+ "why": "before closer",
+ "reason": "narrow: with its kerb drawn, the platform ends in a raised step across the island, where a real stop slopes down; against the before: a heavy dark band that stops where the white strip begins",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "44fe05aa326860cb212544d349f0c2275e97deff",
+   "after": "d3e7e04799c76b44fcf22cd49a347141c03de544"
+  }
+ ],
+ "answer": "winner: 2"
+}
