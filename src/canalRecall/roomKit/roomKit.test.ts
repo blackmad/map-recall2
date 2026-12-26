@@ -80,8 +80,12 @@ test('a bay goes to the kit only with the switch on, in a chunk build, for a tra
 test('a shop shows through its door: the room that reaches past it, else an aisle behind the leaf', () => {
   const door = (c0: number, c1: number) => slot({ c0, c1, r0: c0, r1: c1, depth: 4.5, door: { recess: 0.6, tl: 0, tr: 0 } });
   assert.equal(roomsOfSlots([slot(), door(2.1, 3.1), slot({ c0: 3.2, c1: 5, r0: 3.2, r1: 5 })]).length, 1, 'between two windows of one room');
-  const [room, aisle, ...more] = roomsOfSlots([slot(), door(2.1, 3.1), door(2.1, 3.1)]);
-  assert.equal(more.length, 0); assert.equal(room.aisle, undefined); assert.equal(aisle.aisle, true);
+  // A door at the end of the windows is part of the room too, and nothing stands on the floor behind it.
+  const [room, ...none] = roomsOfSlots([slot(), door(2.1, 3.1), door(2.1, 3.1)]);
+  assert.equal(none.length, 0); assert.equal(room.aisle, undefined); assert.equal(room.bays.length, 1); assert.equal(room.doors?.length, 1);
+  for (const kind of KINDS) for (let seed = 0; seed < 8; seed++) for (const i of layoutRoom(kind, room, seed)) if (i.shadow && i.y + i.shadow[1] * 2 > room.D - 0.9) for (const [a, b] of room.doors!) assert.ok(i.x + i.shadow[0] <= a + 0.051 || i.x - i.shadow[0] >= b - 0.051, `${kind}: ${i.id} stands in the way in`);
+  // Beside a slanted party wall no room is that wide: an aisle of its own behind the leaf.
+  const slant = { ...door(2.1, 3.1), door: { recess: 0.6, tl: 0.4, tr: 0 } }, aisle = roomsOfSlots([slot(), slant]).find(r => r.aisle)!;
   assert.ok(Math.abs(aisle.D - 3.9) < 1e-9 && Math.abs(aisle.W - 1) < 1e-9); assert.deepEqual(aisle.at.map(v => +v.toFixed(3)), [12.6, 9.5]);
   for (const kind of KINDS) for (const i of layoutRoom(kind, aisle, 7)) assert.ok(Math.abs(i.x) <= 0.5 && i.y <= 3.9);
 });

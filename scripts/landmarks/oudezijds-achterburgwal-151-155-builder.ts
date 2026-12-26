@@ -5,6 +5,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, flushFront, longBand, retailBay, roofSlope, type Front, type P2, type PointedHead, type Win} from './hand-block-kit';
 import {houseShells} from './canal-ensemble-kit';
 import source from './oudezijds-achterburgwal-151-155-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Oudezijds Achterburgwal 151-155 and Oude Hoogstraat 2-12 (monument cluster round the Walenpleintje / Oude Hoogstraat: the
@@ -65,7 +66,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows});
+const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (bars: number[] = [], back: Col = C.dark, frame: Col = C.frame): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame, bars, back});
 /** a cross window (kruisvenster): mullion and transom, the transom at 60 per cent */
 const CROSS = (h: number): OpenOpts => ({depth: 0.18, edge: 0.08, bar: 0.07, frame: C.frame, cols: 2, rows: 1, bars: [h * 0.6]});

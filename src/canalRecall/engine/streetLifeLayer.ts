@@ -17,6 +17,7 @@ import { TilePackReader } from '../parkedCars/tilePacks';
 import { FRONT_GREENS_DEFAULT, FRONT_GREENS_EXTRACT, decodeGreens } from '../frontGreens/extract';
 import { FRONT_LEAVES_EXTRACT, decodeLeaves } from '../frontGreens/leaves';
 import { tuftModel, type Tuft } from '../frontGreens/tuft';
+import { softLeafEdges } from '../look/leafEdges';
 import { POST_SHADE, STREET_POSTS_EXTRACT, decodePosts, postMesh } from '../streetPosts/extract';
 import { STREET_BINS_EXTRACT, decodeBins } from '../streetBins/extract';
 import { binMesh, binShade, type BinId } from '../streetBins/binModels';
@@ -57,6 +58,8 @@ export interface StreetSet {
   lift: number;
   decode(key: string, tile: any): StreetItem[];
   mesh(model: string, lo: boolean): CarMesh;
+  /** How far a street lamp's light hangs under the item's own height (evening and night, rendererShared/streetLights.ts). */
+  lampDrop?: number;
   /** The dark patch: length along the item, depth, and its middle's distance along the item's +y. Nothing stands in for a shadow without it. */
   shade?(model: string): readonly [number, number, number];
 }
@@ -90,7 +93,7 @@ export const STREET_BINS: StreetSet = {
 export const HANGING_LIGHTS: StreetSet = {
   name: 'hanging-lights', extract: HANGING_LIGHTS_EXTRACT, order: 34, roughness: 0.6, merged: true, lift: 0,
   range: { desktop: { radius: 150, fade: 110, near: 26 }, touch: { radius: 90, fade: 65, near: 14 } },
-  decode: decodeLights, mesh: lightMesh,
+  decode: decodeLights, mesh: lightMesh, lampDrop: 0.36,
 };
 export const ROAD_COVERS: StreetSet = {
   name: 'road-covers', extract: ROAD_COVERS_EXTRACT, order: 33, roughness: 0.7, flat: true, lift: 0,
@@ -245,7 +248,7 @@ export class StreetLifeLayer {
       m.customProgramCacheKey = () => key;
       return m;
     };
-    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(pack ? { map: packTexture(THREE, pack), alphaTest: 0.4 } : {}), ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}${pack ? '-kit' : ''}`, true);
+    this.material = softLeafEdges(dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(pack ? { map: packTexture(THREE, pack), alphaTest: 0.4 } : {}), ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}${pack ? '-kit' : ''}`, true));
     this.patchMaterial = dither(new THREE.MeshBasicMaterial({ color: '#0c0d10', transparent: true, depthWrite: false, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16 }), `canal-street-life-patch-${radius}-${fade}`, false);
     // The patch: dark under the body, gone a hand's breadth outside it (alpha in the vertex colour).
     const inner = 0.40, outer = 0.60, pos: number[] = [], col: number[] = [], ring = (s: number): [number, number][] => [[-s, -s], [s, -s], [s, s], [-s, s]];
@@ -309,6 +312,9 @@ export class StreetLifeLayer {
       this.scene.add(mesh); this.meshes.push(mesh); this.culls.push(new InstanceCull(THREE, mesh, { castShadow: false }));
     };
     const all = [...near, ...far];
+    if (this.set.lampDrop) this.opts.sharedFrame?.streetLights?.set(this.set.name, all.filter(i => this.items[i].item.model === 'lamp').map(i => {
+      const { item, x, y } = this.items[i], z = this.foot(item); return { x, y, z: z - this.set.lampDrop!, ground: z - (item.z ?? 0) };
+    }));
     if (all.length && this.set.shade) { const m = new THREE.InstancedMesh(this.patch, this.patchMaterial, all.length); m.name = `${this.set.name}/shade`; m.renderOrder = -1; place(m, all, true); }
     if (this.set.merged) this.merge(THREE, near, far);
     else for (const [key, g] of groups) { const m = new THREE.InstancedMesh(this.geometry(g.id, g.lo), this.material, g.items.length); m.name = `${this.set.name}/${key}`; place(m, g.items, false); }

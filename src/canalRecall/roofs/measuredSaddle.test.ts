@@ -96,3 +96,13 @@ test('a wall of five and a half metres has two floors, a wall of three and a hal
   assert.equal(one.storeys, 0); assert.equal(one.groundM, 3.5);
   assert.equal(layoutWall('modern', 40, 5.5, 0.3)!.storeys, 0, 'a hall stays one floor');
 });
+
+test('a flat of 1945 or later without a measured saddle keeps its wall up to its height', () => {
+  const flats = (year: number, height = 13.52, over: Record<string, unknown> = {}) => Array.from({ length: 200 }, (_, i) =>
+    decorateRoof(house({ id: `NL.IMBAG.Pand.03631000121${String(i).padStart(5, '0')}`, facadeStyle: 'postwar', constructionYear: year, height, roofSaddle: undefined, ...over }, 30, 11)).properties);
+  const steep = (list: Record<string, unknown>[]) => list.filter(p => p.roofShape === 'pitched' || p.roofShape === 'hipped').length;
+  assert.equal(steep(flats(1957)), 0);
+  assert.ok(steep(flats(1957, 10)) > 0, 'a low house still draws one');
+  assert.equal(steep(flats(1957, 13.52, { roofShape: 'hipped' })), 200, 'a mapped roof stays');
+});
+

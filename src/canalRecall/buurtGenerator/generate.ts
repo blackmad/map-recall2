@@ -91,7 +91,14 @@ export interface DistrictLibrary {
     /** The roof's seen rise over the eaves on the street's photo (m; round 8): the drawn rise there. */ riseM?: number;
     /** The chequer frieze the street's photos show (frontKit.ts KitChequer), as on a row note. */ chequer?: unknown; evidence: string }>;
   /** A flat series' top (round 7, Apollo): the broad eaves slab over the street front, no frieze. */
-  flatEaves?: { eavesM: number; frieze?: false; evidence: string };
+  flatEaves?: { eavesM: number; frieze?: false; evidence: string;
+    /** Bos en Lommer: only a series built from this year on wears the slab (its photos: 1930s rows do, 1920s rows do not). */
+    fromYear?: number; /** The slab's white edge (m). */ fasciaM?: number };
+  /** Bos en Lommer: the attic storey read from the heights. 3DBAG's eaves is the top full storey's head and AHN4 reads the
+   *  flat front `minM`-`maxM` over it: that wall is a low attic storey, drawn as the plain brick band `band` (frontKit.ts
+   *  KitChequer) at AHN's own height, not as a full storey more (blockLines AHN_RAISE). `heightM` is the band where a
+   *  row's photo shows the attic (row note `top`) and AHN reads none. Absent, nothing changes. */
+  atticBand?: { minM: number; maxM: number; heightM: number; band: Record<string, unknown>; evidence: string };
   /** Hoofddorpplein pilot: the district's attic band (frontKit.ts KitChequer), under the street and row notes' own; a
    *  plain brick band with its lights over the series line on every generated member. Absent, nothing changes. */
   chequer?: { evidence: string } & Record<string, unknown>;
@@ -105,6 +112,19 @@ export interface DistrictLibrary {
     wallFamily?: { family: JudgedFamily; evidence: string }; roof?: { hex: string; evidence: string }; axisM?: number; loggias?: string[];
     /** The series line the photo measures (m; round 7: Achillesstraat's fifth storey stands over 3DBAG's eaves). */
     topM?: number;
+    /** Bos en Lommer: what the row's photo shows over the full storeys: a low attic storey (`atticBand`), a strip of roof
+     *  tiles, a broad eaves slab, or the bare parapet. It wins over the heights' reading. */
+    top?: 'attic' | 'tile' | 'eaves' | 'parapet';
+    /** The tiles' rise over the cornice (m) on a `tile` row; absent the district's cap. */
+    riseM?: number;
+    /** The full storeys the photo shows under an attic: a line that counts one more has the attic inside it. */
+    storeys?: number;
+    /** true: the photo shows the broad eaves slab (`flatEaves`) over that attic. */
+    slab?: true;
+    /** Attic lights on the row's median front, counted on the photo. */
+    atticLights?: number;
+    /** Their width (m) where the photo shows wide ones; absent the band's. */
+    atticLightM?: number;
     /** The entrances, member by member along the row (left to right as seen), the list repeating (round 7). */
     entries?: BuurtEntry[];
     /** Round 12 (lane R): the row's erkers are white timber fronts; `erkers` the bays the row's photo shows, per member
@@ -132,6 +152,9 @@ export interface DistrictLibrary {
     chequer?: unknown;
     evidence: string }>;
   notDrawn: Array<{ component: string; what: string }>;
+  /** Bos en Lommer: the OKLab lightness a measured brick is held in. A read under it is a wall in deep shade (Bloys van
+   *  Treslongstraat 114190: #3d2e22 on an ordinary red-brown front); over 0.8 it is plaster and stands. Absent: as read. */
+  wallRange?: [number, number];
   /** Round 9: the per-row measurements (`districts/measured/<district>.json`, staged by scripts/buurt-generators/
    *  measure-walls.ts and measure-roofs.ts), under the row and street notes and over the family and district. */
   measured?: DistrictMeasured;
@@ -230,6 +253,24 @@ export function warmWall(hex: string): string {
 export function chequerOf(lib: DistrictLibrary, rowId: string, street: string): KitChequer | null {
   return kitChequerOf(lib.rowNotes?.[rowId]?.chequer) ?? kitChequerOf(lib.streetNotes?.[street]?.chequer) ?? kitChequerOf(lib.chequer);
 }
+const rowIdOf = (s: GenSeries) => s.id.split(':')[0];
+/** The attic storey over a series' line (m; `atticBand`): the row's photo first, then AHN4's flat front over 3DBAG's line; null without one. */
+export function atticOver(lib: DistrictLibrary, s: GenSeries): number | null {
+  const A = lib.atticBand, top = lib.rowNotes?.[rowIdOf(s)]?.top, roofs = lib.measured?.roofs;
+  if (!A || s.eavesM === null || (top && top !== 'attic')) return null;
+  const v = s.members.flatMap(m => { const r = roofs?.[pandNumber(m.pand.id)]; return r?.form === 'flat' && typeof r.eavesM === 'number' && r.eavesM > 2 ? [r.eavesM] : []; });
+  const over = v.length >= s.members.length * AHN_RAISE.share ? median(v)! - s.eavesM : null;
+  if (over !== null && over >= A.minM && over <= A.maxM) return +over.toFixed(2);
+  return top === 'attic' ? A.heightM : null;
+}
+/** The attic storey as the kit's plain brick band, its lights spread over the series' median front. */
+function atticBandOf(lib: DistrictLibrary, s: GenSeries): KitChequer | null {
+  const h = atticOver(lib, s); if (h === null) return null;
+  const note = lib.rowNotes?.[rowIdOf(s)], n = note?.atticLights, w = median(s.members.map(m => m.front.lengthM))!;
+  const stated = lib.atticBand!.band.lights as { widthM: number; pitchM: number } | undefined;
+  const lights = stated && note?.atticLightM ? { ...stated, widthM: note.atticLightM, pitchM: Math.max(stated.pitchM, note.atticLightM) } : stated;
+  return kitChequerOf({ ...lib.atticBand!.band, flush: true, heightM: h, ...(lights && n ? { lights: { ...lights, pitchM: +Math.min(6, Math.max(lights.widthM, w / n)).toFixed(2) } } : {}) });
+}
 /** The street a row id names (`roerstraat-150901` -> `roerstraat`). */
 const streetSlugOf = (rowId: string) => rowId.replace(/(-\d{6})+$/, '');
 /** An unmeasured row's neighbours: the measured rows on its street, their median in OKLab; null when there are none. */
@@ -246,7 +287,12 @@ export function wallHexOf(lib: DistrictLibrary, fam: DistrictFamily | null, rowI
   if (own) return { hex: own.hex, evidence: `the row's own photo: ${own.evidence}` };
   const stated = lib.rowNotes?.[rowId]?.wallFamily;
   if (stated) return { hex: variedTone(stated.family, `${rowId}:${stated.family}`), family: stated.family, evidence: `the row's own photo states ${stated.family}: ${stated.evidence}` };
-  const warmed = (hex: string) => { const w = warmWall(hex); return w === hex ? { hex, note: '' } : { hex: w, note: ` (warmed from ${hex}: brick is never drawn grey)` }; };
+  const held = (hex: string) => {
+    const r = lib.wallRange; if (!r) return hex;
+    const n = parseInt(hex.slice(1), 16), [L, a, b] = oklab(n >> 16, (n >> 8) & 255, n & 255);
+    return L > 0.8 || (L >= r[0] && L <= r[1]) ? hex : labHex([Math.min(r[1], Math.max(r[0], L)), a, b]);
+  };
+  const warmed = (hex: string) => { const w = warmWall(held(hex)); return w === hex ? { hex, note: '' } : { hex: w, note: ` (warmed from ${hex}: brick is never drawn grey)` }; };
   const m = lib.measured?.walls?.[rowId];
   if (m) { const w = warmed(m.hex); return { hex: w.hex, evidence: `the row's panoramas: ${m.n} of ${m.of} reads agree (${m.dates} capture date${m.dates === 1 ? '' : 's'}; ${m.reads.map(r => `${r.pano} ${r.date} ${r.hex}`).join(', ')})${w.note}` }; }
   const street = streetWallOf(lib, rowId);
@@ -267,6 +313,9 @@ export function seriesRoofCode(s: GenSeries): number | null {
  *  measuredRoofOf); else 3DBAG's roof type must read slanted, and a
  *  `streetNoteOnly` district asks for the note. */
 export function pitchGate(lib: DistrictLibrary, s: GenSeries): string | null {
+  const top = lib.rowNotes?.[rowIdOf(s)]?.top;
+  if (top) return top === 'tile' ? null : `the row's photo shows ${top === 'attic' ? 'an attic storey' : top === 'eaves' ? 'a flat eaves slab' : 'a parapet'}`;
+  if (atticOver(lib, s) !== null) return 'AHN4 reads an attic storey over the line';
   const note = lib.streetNotes?.[s.members[0]?.front.street ?? '']?.roof;
   if (note === 'flat') return 'the street note measures a flat top';
   if (note === 'pitched') return null;
@@ -302,6 +351,7 @@ export const bagRiseOf = (s: GenSeries): number | null => median(s.members.flatM
 export function pitchedRiseOf(lib: DistrictLibrary, s: GenSeries): number | null {
   if (!lib.pitched || pitchGate(lib, s) !== null) return null;
   const rise = bagRiseOf(s);
+  if (lib.rowNotes?.[rowIdOf(s)]?.top === 'tile') return lib.rowNotes[rowIdOf(s)].riseM ?? +Math.max(lib.pitched.minRiseM, Math.min(pitchedVariantOf(lib, s)?.capRiseM ?? Infinity, rise ?? Infinity)).toFixed(2);
   if (rise === null || rise < lib.pitched.minRiseM) return null;
   const seen = lib.streetNotes?.[s.members[0]?.front.street ?? '']?.riseM, cap = pitchedVariantOf(lib, s)?.capRiseM ?? lib.pitched.capRiseM;
   return +Math.min(lib.pitched.maxRiseM, rise, seen ?? cap ?? Infinity).toFixed(2);
@@ -330,7 +380,7 @@ export function seriesDesign(lib: DistrictLibrary, fam: DistrictFamily, s: GenSe
   const f = <T>(value: T, why = ''): RowField<T> => ({ value, source: 'period-default', ref: why ? `${ref}: ${why}` : ref });
   const design: RowDesign & { windowShare: RowField<number> } = {
     corniceTopM: f<number | null>(s.eavesM, `series line = median 3DBAG eaves of ${s.members.length} members`),
-    crown: f(d.crown), cornice: f(d.cornice),
+    crown: f(d.crown), cornice: atticOver(lib, s) !== null ? f<RowCorniceKind>('none', 'the attic storey stands on this line: no cornice under it') : f(d.cornice),
     storeys: f(fam.storeys, `${s.eavesM} m line over a ${d.groundM} m ground and ${d.storeyM} m storeys${riseM !== null && pitchedVariantOf(lib, s)?.kneeM ? `, less ${pitchedVariantOf(lib, s)!.kneeM} m of wall under the pitched eaves` : ''}`),
     bays: f(bays, `median front ${(s.members.map(m => m.front.lengthM).sort((a, b) => a - b)[s.members.length >> 1]).toFixed(1)} m at ${d.axisM} m axes${baysWhy ? `; ${baysWhy}` : ''}`),
     windows: f(d.windows), heads: f<RowHeads | RowHeads[]>(d.heads), whiteFrames: f(d.whiteFrames), sills: f(d.sills),
@@ -418,6 +468,7 @@ export function blockLines(lib: DistrictLibrary, rows: readonly GenRow[]): { row
     // Round 11 (Kuinderstraat 067158: five storeys under a deep eaves slab at ~16 m, drawn 4 at 13 m): a series AHN4
     // reads flat at the front a storey over its 3DBAG line, its members agreeing, draws AHN's line (AHN_RAISE).
     const S0 = row.series.map(sr => {
+      if (lib.rowNotes?.[row.id]?.top || atticOver(lib, sr) !== null) return sr; // the wall over the line is read: an attic or a roof, not a storey
       const v = readsOf(sr), forms = sr.members.map(m => roofs[pandNumber(m.pand.id)]?.form), h = median(v);
       if (sr.eavesM === null || h === null || v.length < Math.max(AHN_RAISE.minReads, sr.members.length * AHN_RAISE.share) || forms.filter(f => f === 'flat').length < sr.members.length * AHN_RAISE.share) return sr;
       if (h - sr.eavesM <= AHN_RAISE.minM || Math.max(...v) - Math.min(...v) > ROW_EAVES_STEP_M) return sr;
@@ -475,7 +526,12 @@ export function blockLines(lib: DistrictLibrary, rows: readonly GenRow[]): { row
 export function generateDistrict(lib: DistrictLibrary, pands: readonly GenPand[], streets: readonly GenStreet[], described: ReadonlySet<string>, at: string): GenResult {
   const skipped: GenResult['skipped'] = [];
   const free = pands.filter(p => { const d = described.has(pandNumber(p.id)); if (d) skipped.push({ id: pandNumber(p.id), reason: 'described' }); return !d; });
-  const resD: RowsResult = districtRows(free, streets), block = blockLines(lib, resD.rows);
+  const placed = districtRows(free, streets);
+  // A row whose photo shows N full storeys under an attic, on a line that counts N + 1: 3DBAG's eaves took the attic in.
+  const resD: RowsResult = !lib.atticBand ? placed : { ...placed, rows: placed.rows.map(r => {
+    const n = lib.rowNotes?.[r.id]; if (n?.top !== 'attic' || !n.storeys) return r;
+    return { ...r, series: r.series.map(s => s.eavesM !== null && storeysFor(s.eavesM, lib.design) === n.storeys! + 1 ? { ...s, eavesM: +(s.eavesM - lib.atticBand!.heightM).toFixed(2) } : s) };
+  }) }, block = blockLines(lib, resD.rows);
   const res0: RowsResult = { ...resD, rows: block.rows }, eavesOverruled = block.clamped;
   // A row whose photo measures its line (row note `topM`) draws every series at it.
   // A row whose photo measures its line (row note `topM`) draws every series at it. A stated chequer frieze stands OVER
@@ -522,14 +578,15 @@ export function generateDistrict(lib: DistrictLibrary, pands: readonly GenPand[]
     // front (ribbon, erkers, eaves, entrance), every member draws it, so the roof line runs through (David on
     // Hunzestraat: the erker members' coping stood 0.55 m over their neighbours').
     // Round 13: the row note's eaves slab, attic band and raised parts (lane R's kit), validated by the kit's own readers.
-    const chequer = chequerOf(lib, r.id, r.street);
+    const chequer = chequerOf(lib, r.id, r.street) ?? atticBandOf(lib, s);
+    const fe = lib.flatEaves, flatEaves = fe && (fe.fromYear === undefined || (note?.top ? note.top === 'eaves' || !!note.slab : (s.year ?? 0) >= fe.fromYear)) ? fe : null;
     const noteEaves = note?.eaves ? kitEavesOf({ overhangM: note.eaves.overhangM ?? lib.flatEaves?.eavesM ?? 0.6, frieze: note.eaves.frieze ?? lib.flatEaves?.frieze, fasciaM: note.eaves.fasciaM, lid: note.eaves.lid }) : null;
     const attic = note?.attic ? kitAtticOf(note.attic) : null, raisedFor = (pid: string) => raisedOf(note?.raised?.[pid.slice(-6)]);
     const own = (pid: string) => note?.members?.[pid.slice(-6)];
     const ownEntries = (pid: string): BuurtEntry[] | null => { const v = own(pid)?.entries; return Array.isArray(v) ? entriesOf(v.map(e => ({ cells: bays, ...e }))) : null; };
     // Round 15: a cant is drawn by the kit, so BAG's erker over the same run (a fold read as a bay) goes.
     const bayErkers = (f: GenMember['front']) => f.cants ? f.erkers.filter(k => !f.cants!.some(c => k.a1 > c.a0 + 0.01 && k.a0 < c.a1 - 0.01)) : f.erkers;
-    const seriesCoping = s.members.some(mm => drawn.has(pandNumber(mm.pand.id)) && (fam?.kit?.ribbon || bayErkers(mm.front).length || mm.front.cants?.length || note?.erkers?.[pandNumber(mm.pand.id).slice(-6)]?.length || note?.stairAxis?.[pandNumber(mm.pand.id).slice(-6)] || countedFor(mm.front.lengthM) || lib.flatEaves || noteEaves || attic || raisedFor(pandNumber(mm.pand.id)).length || entryAt(r.members.indexOf(mm)) || chequer));
+    const seriesCoping = s.members.some(mm => drawn.has(pandNumber(mm.pand.id)) && (fam?.kit?.ribbon || bayErkers(mm.front).length || mm.front.cants?.length || note?.erkers?.[pandNumber(mm.pand.id).slice(-6)]?.length || note?.stairAxis?.[pandNumber(mm.pand.id).slice(-6)] || countedFor(mm.front.lengthM) || flatEaves || noteEaves || attic || raisedFor(pandNumber(mm.pand.id)).length || entryAt(r.members.indexOf(mm)) || chequer));
     for (const m of s.members) {
       const pid = pandNumber(m.pand.id);
       if (!drawn.has(pid)) continue;
@@ -547,7 +604,7 @@ export function generateDistrict(lib: DistrictLibrary, pands: readonly GenPand[]
         ...(rise === null && attic ? { attic } : {}), ...(raisedFor(pid).filter(p => rise === null || p.depthM).length ? { raised: raisedFor(pid).filter(p => rise === null || p.depthM) } : {}),
         ...((bands || whiteErker(pid)) && (bayErkers(m.front).length || note?.erkers?.[pid.slice(-6)]?.length) ? { erkerBands: true as const } : {}), ...(note?.loggias?.includes(pid.slice(-6)) ? { loggias: true as const } : {}),
         ...(rise === null && seriesCoping && coping ? { copingHex: coping } : {}),
-        ...(rise === null && noteEaves ? { eaves: noteEaves } : rise === null && lib.flatEaves ? { eaves: { overhangM: lib.flatEaves.eavesM, ...(lib.flatEaves.frieze === false ? { frieze: false as const } : {}) } } : {}),
+        ...(rise === null && noteEaves ? { eaves: noteEaves } : rise === null && flatEaves ? { eaves: { overhangM: flatEaves.eavesM, ...(flatEaves.frieze === false ? { frieze: false as const } : {}), ...(flatEaves.fasciaM ? { fasciaM: flatEaves.fasciaM } : {}) } } : {}),
         ...(ownEntries(pid)?.length ? { entries: ownEntries(pid)! } : entryAt(i) ? { entries: [entryAt(i)!] } : {}),
         ...(balconiesOf(own(pid)?.balconies).length ? { balconies: balconiesOf(own(pid)?.balconies) } : {}),
         ...(kitPanesOf(own(pid)?.panes) ? { panes: kitPanesOf(own(pid)?.panes)! } : {}),

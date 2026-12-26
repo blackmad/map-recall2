@@ -72,9 +72,9 @@ test('one sign per arm, also for the arm the probe ring starts in', () => {
   assert.equal(signs[1].x, 6);
 });
 
-test('the switch is off unless asked for', () => {
-  assert.equal(junctionCallsEnabled(''), false);
-  assert.equal(junctionCallsEnabled('?calls=1'), true);
+test('on for everyone; ?calls=0 turns it off', () => {
+  assert.equal(junctionCallsEnabled(''), true);
+  assert.equal(junctionCallsEnabled('?calls=0'), false);
 });
 
 test('the arm the rider comes along has no sign; the same street straight on has', () => {

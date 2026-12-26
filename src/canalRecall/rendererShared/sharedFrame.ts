@@ -26,6 +26,8 @@ import { softEdgesOn } from '../look/brickFoot.js';
 import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } from './livelyLight.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
+import { TIME } from '../look/timeOfDay.js';
+import { StreetLights } from './streetLights.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
 import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
 import { createSkyGradient, type SkyGradientHandle } from '../engine/skyGradient.js';
@@ -239,8 +241,10 @@ export class SharedFrame {
       installDepthIgnoresInstanceColor(THREE, g.__canalRecallDepthInstanceColor ?? /[?&]depthInstanceColor=([^&]*)/.exec(g.location?.search ?? '')?.[1]); }
     // `?depthFade=1`: aerial perspective toward the horizon haze (look/depthFade.ts), ranged per frame by the
     // eye-to-centre distance.
-    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(hazeV2Flag() ? SKY.haze : SKY.horizon, 1e7, 2e7); }
-    this.skyGradient = hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
+    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(TIME?.sky.haze ?? (hazeV2Flag() ? SKY.haze : SKY.horizon), 1e7, 2e7); }
+    // Only for a host, whose canvas is this frame's alone: on a MapLibre map the gradient fills the screen and hid the
+    // map under it (the Parks page was trees on plain blue, 2026-12-25). There `attach` sets the map's own sky.
+    this.skyGradient = options.host && hazeV2Flag() ? createSkyGradient(THREE, TIME?.sky.zenith ?? SKY.zenith, TIME?.sky.haze ?? SKY.haze, TIME) : null;
     if (this.skyGradient) this.scene.add(this.skyGradient.mesh);
     // World matrices are refreshed right before each render for what can draw (drawnWorld.ts: three's
     // updateMatrixWorld without the invisible subtrees, #129); the camera's own matrices stay identity (the view
@@ -248,12 +252,13 @@ export class SharedFrame {
     this.scene.matrixWorldAutoUpdate = false;
     this.camera = new THREE.Camera();
     this.camera.matrixWorldAutoUpdate = false;
-    this.rig = createLightRig(THREE, { ...options.light, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
+    this.rig = createLightRig(THREE, { ...options.light, ...TIME?.rig, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
     for (const object of this.rig.objects) this.scene.add(object);
+    if (TIME?.street.head) this.lightStreets(new StreetLights(THREE, TIME));
     // `?light=` (livelyLight.ts, default bright): the tone curve and the contact darkening; the rig above already took its light.
     const look = lightLookFrom();
     if (look !== 'today' && this.host) {
-      this.lively = LIVELY_LIGHTS[look];
+      this.lively = { ...LIVELY_LIGHTS[look], ...TIME?.tone };
       installLivelyTone(THREE, this.lively);
       // A touch device keeps the light and the tone but not the contact shade: a full-screen pass and a depth copy every
       // frame, never timed on a phone. `?contactAo=1` tries it there, `=0` drops it anywhere.
@@ -271,10 +276,26 @@ export class SharedFrame {
     this.map.on?.('webglcontextrestored', () => this.contextRestored());
   }
 
+  /** The street lamps' light, evening and night only (look/timeOfDay.ts): the layers that draw lamps hand over their heads. */
+  streetLights: StreetLights | null = null;
+  private lightStreets(s: StreetLights): void {
+    this.streetLights = s;
+    for (const light of s.lights) this.scene.add(light);
+    // The layers' metres are the map's (mean earth radius, engine/cameraMap.ts), 0.1 % off this frame's: 0.8 m at the Magere Brug.
+    const [ox, oy] = mercatorOfLngLat(4.9, 52.37), u = 1 / (2 * Math.PI * 6371008.8 * Math.cos(52.37 * Math.PI / 180));
+    const place = [u, 0, 0, 0, 0, -u, 0, 0, 0, 0, u, 0, ox, oy, 0, 1];
+    this.register('street-lights', { root: s.root, mercatorFromLocal: () => place, beforeRender: ctx => {
+      const e = ctx.frame.eye;
+      return s.update((e[0] - ox) / u, -(e[1] - oy) / u, this.viewport[1] || 900, p => worldOfMercator(ctx.frame, [ox + p.x * u, oy - p.y * u, p.z * u])) && ctx.zoom >= 15;
+    } }, { order: 90 });
+  }
+
   private readonly host: FrameRendererHost | null;
   /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
   lively: LivelyLight | null = null;
   private contactAo: ContactAo | null = null;
+  /** `?wallRelief=0`: the contact shade takes fine ribs for corners again (contactAo.ts RELIEF_M). */
+  private readonly wallRelief = !/[?&]wallRelief=0/.test(typeof location === 'undefined' ? '' : location.search);
   /** `?edges=0` off (look/brickFoot.ts): the shade line where walls meet the street and the light on proud corners. */
   private softEdges = softEdgesOn();
   private readonly skyGradient: SkyGradientHandle | null = null;
@@ -955,7 +976,7 @@ export class SharedFrame {
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
       if (this.lively && this.contactAo && ctx.zoom >= CONTACT_AO_MIN_ZOOM) {
-        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
+        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, relief: this.wallRelief, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
         renderer.resetState();
       }
     } else {
