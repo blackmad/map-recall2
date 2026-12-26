@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Het Zandkasteel gets a real model (2026-12-26)
+
+- **Models:** `zandkasteel-oost` and `zandkasteel-west` (Alberts and Van Huut, 1987; 40,000 and 38,000 triangles, one per register building). The game drew it as 70 loose OpenStreetMap parts and called it a cinema. The eastern
+  one also holds the white flats over the shops of Bijlmerplein and the Frame Building, which share its deck and its register number. With PRs 847, 848, 852, 863 and 891, 55 of the 392 rule-made kits are done.
+- **One tower, ten times:** cutting the height scan into its flat roofs showed ten towers with the same outline, turned and mirrored. `zandkasteel-kit.ts` holds that tower once; a tower is a place, a turn and a roof height.
+- **A building younger than the height scan:** the Frame Building (about 2021) is missing on it. Its 57 m come from two panoramas laid flat.
+- **Which level a wide building stands on:** the western half lies between a raised road and a square 4 m lower, and its anchor sits in between, so the model stood 3 m too high. `check:hovering-models` found it; `groundAltitudeMetres` puts it on the square.
+- **The blank-wall check pays again:** it asked for photos of 25 plain walls. Winter panoramas of 2020 show arched doors and windows, a second car park entrance and red doors between the leaning piers; eleven walls really are plain or hidden.
+- **Light windows:** more than a thousand windows fit in the budget as a flat frame, a pane 4.5 cm behind it and one quad for the sill, instead of a full reveal.
+
 ## Pathé Noord, the Bijlmerparktheater, the Sacramentskerk and De Rietwijker get real models (2026-12-26)
 
 - **Models:** `pathe-noord` (2020, 8,400 triangles), `bijlmerparktheater` (2009, 8,800), `sacramentskerk` (1939, 6,100) and `de-rietwijker` (community hall, 1981, 2,400). They had only a rule-made kit. Sides measured on
