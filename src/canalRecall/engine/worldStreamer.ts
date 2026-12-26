@@ -278,6 +278,23 @@ export function viewCornerReachM(zoom: number, pitchDeg: number, latDeg: number,
   return Math.hypot(ahead, halfWidth);
 }
 
+/** Where the eye is over the ground: metres behind the point under the screen's centre, and up. */
+export function eyeOver(zoom: number, pitchDeg: number, latDeg: number, heightPx: number): { back: number; up: number } {
+  const distance = CENTRE_DISTANCE_VIEWPORTS * heightPx * 40075016.686 * Math.cos(latDeg * Math.PI / 180) / (512 * 2 ** zoom), pitch = Math.min(pitchDeg, 85) * Math.PI / 180;
+  return { back: distance * Math.sin(pitch), up: distance * Math.cos(pitch) };
+}
+
+/** The screen's outline on the ground: metres behind and ahead of the point under its centre, and half its width at each end. */
+export interface ViewFootprint { back: number; backHalf: number; ahead: number; aheadHalf: number }
+
+export function viewFootprint(zoom: number, pitchDeg: number, latDeg: number, widthPx: number, heightPx: number): ViewFootprint {
+  const { ahead, halfWidth } = viewCorner(zoom, pitchDeg, latDeg, widthPx, heightPx);
+  const mpp = 40075016.686 * Math.cos(latDeg * Math.PI / 180) / (512 * 2 ** zoom), distance = CENTRE_DISTANCE_VIEWPORTS * heightPx * mpp;
+  const pitch = Math.min(pitchDeg, 85) * Math.PI / 180, height = distance * Math.cos(pitch), bottomEdge = pitch - FOV / 2;
+  const back = Math.max(0, distance * Math.sin(pitch) - height * Math.tan(bottomEdge));
+  return { back, backHalf: height / Math.cos(bottomEdge) * Math.sin(FOV / 2) * widthPx / Math.max(1, heightPx), ahead, aheadHalf: halfWidth };
+}
+
 /** A top corner of the screen on the ground: metres ahead of the point under the centre, and to the side. */
 function viewCorner(zoom: number, pitchDeg: number, latDeg: number, widthPx: number, heightPx: number): { ahead: number; halfWidth: number } {
   const mpp = 40075016.686 * Math.cos(latDeg * Math.PI / 180) / (512 * 2 ** zoom);

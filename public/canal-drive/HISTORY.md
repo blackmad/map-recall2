@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Phones hold the ground in squares of 125 m, and quays lose the points that bend nothing (2026-12-26)
+
+- **Why:** the iPhone's 2 GB. Counted in the default phone view: 88 % of the ground triangles in memory lay off the screen, and 57 % of the quay triangles on it were smaller than half a pixel.
+- **Quays:** a sloping or humped quay was cut every half metre. Now only where its height bends or a deck begins (`water.ts` `quayWallMesh`): 45 to 60 % fewer points for the whole ground of a centre cell, the same shape.
+- **Squares:** a cell stays 1 km, but on touch the page names the squares of an 8x8 grid it wants (`cellPieces.ts`): the screen's outline on the ground, 24 degrees of turn and 120 m around it, and 220 m round the rider. The worker sends only the triangles that reach into them, on their own points. When the screen needs a square that is not held, the cell is read again from its finished file. Pages that build their own ground hold whole cells. `?groundPieces=0` turns it off.
+- **Turns:** cells with something missing on the screen load first, and the far ring, now built under every cell, shows until they are in. Turned at 30 and 90 degrees a second in a Chromium: never bare, full ground 0.5 to 1 s later.
+- **Measured** at the Westermarkt, phone-sized: ground shapes 124 MB, 95 with the lighter quays, 40 with squares.
+- **Tried, off:** `?groundEye=1` picks near or far detail by the distance from the camera, not from the rider. From the default view every cell is then far: 27 MB. But road markings go and pavements turn greyer, which shows, so it is David's choice.
+- **Also:** the overlap test for shop props (`shopProps/coplanar.ts`) made about 890 MB of short-lived lists in 28 s of loading; it now works on plain numbers, with the same answers.
+
 ## Phones hold what is on the screen or close by, not the whole box around the view (2026-12-26)
 
 - **Why:** the iPhone's 2 GB again. A profile of one phone-sized ride (Prinsengracht, 45 s, 1,054 MB) put 152 MB in hand-made models and 268 in the ground. Only about 170 MB is city-wide data.

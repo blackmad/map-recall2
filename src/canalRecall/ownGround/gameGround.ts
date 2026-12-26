@@ -64,7 +64,8 @@ import { bridgeHouseSeat, bridgeHousesOn, pierMesh, ringArea, BRIDGE_HOUSE_MAX_A
 import { alignedAttribute } from '../rendererShared/alignedAttribute.js';
 import { cutMesh, disposeTiles, setTileReach } from '../rendererShared/tiledGeometry.js';
 import { cellTileGrid, type CellTile } from './cellTiles.js';
-import { inTouchRing, inViewSector, residentRadius, TOUCH_SECTOR_KEEP_DEG, TOUCH_SECTOR_LOAD_DEG, TOUCH_SECTOR_STEP_DEG, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewHalfAngleDeg, viewReachM } from '../engine/worldStreamer.js';
+import { inTouchRing, inViewSector, residentRadius, TOUCH_SECTOR_KEEP_DEG, TOUCH_SECTOR_LOAD_DEG, TOUCH_SECTOR_STEP_DEG, touchAheadMarginM, touchResidentRadius, eyeOver, viewCornerReachM, viewFootprint, viewHalfAngleDeg, viewReachM, type ViewFootprint } from '../engine/worldStreamer.js';
+import { anyPiece, piecesCover, piecesFor, piecesSpare, pieceTileGrid, PIECES_LOAD, PIECES_NEED, PIECES_SEEN, type Pieces } from './cellPieces.js';
 import { farBlockCells, farBlocksWithin, farRadiusM, horizonReachM, FAR_KEEP_M, FAR_STEP_M, type BuiltFar } from './farRing.js';
 import { LIFT, routeRibbon } from './streets.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
@@ -462,8 +463,14 @@ type LngLat = [number, number];
 interface Fade { start: number; uniform: { value: number }; meshes: { mesh: any; original: any; clone: any }[] }
 /** A far block on screen: one mesh per 1 km part, keyed by the streamed cell it stands in for. */
 interface FarResident { key: string; group: any; parts: Map<string, any>; triangles: number; bytes: number }
-interface Resident { key: string; lod: 0 | 1; detail: CellDetail; group: any; materials: any[]; textures: any[]; triangles: number; bytes: number; maskInfo: { x0: number; y0: number; res: number } | null; fade?: Fade }
+interface Resident { key: string; lod: 0 | 1; detail: CellDetail; /** cellPieces.ts; undefined: whole. */ pieces?: Pieces; /** From its finished file, so asking again is cheap. */ finished?: boolean; group: any; materials: any[]; textures: any[]; triangles: number; bytes: number; maskInfo: { x0: number; y0: number; res: number } | null; fade?: Fade }
 
+/** The ground re-plans once the screen's outline on it has moved this far, metres (zoom or pitch). */
+const FOOTPRINT_STEP_M = 30;
+/** A cell held near stays near until the eye is this much further off, metres. */
+const EYE_KEEP_M = 80;
+/** A ring held in squares asks for every far block: any of its cells can be short of some after a turn. */
+const NO_CELLS: ReadonlySet<string> = new Set();
 const RADIUS_M = 1400;
 /** Cell tiles per side (OwnGroundOptions.tiles), and the smallest layer worth cutting (fewer draw calls for the rest). */
 const CELL_TILES = 3;
@@ -565,7 +572,7 @@ export class OwnGround {
   /** Nine cells have been drawn (the first ring): from then on every wanted cell may get a stand-in. */
   private startRingDrawn = false;
   private wantedOrder: string[] = [];
-  private readonly asks = new Map<string, { lod: 0 | 1; detail: CellDetail }>();
+  private readonly asks = new Map<string, { lod: 0 | 1; detail: CellDetail; pieces?: Pieces }>();
   /** Affinity (groundWorkers.ts sharedNeighbours): the cells whose data each worker has loaded. */
   private loadedBy: Set<string>[] = [];
   private workerReady = false;
@@ -646,6 +653,16 @@ export class OwnGround {
   /** A `view` ring's heading (unit vector) and half angle at the last plan; null: the whole disc (`?groundSector=0`, no heading yet, or seen from above). */
   private sector: { direction: Vec2; halfDeg: number; headingDeg: number } | null = null;
   private headingDeg: number | null = null;
+  /** The screen's outline on the ground at the last plan: a touch ring then holds only the squares of a cell near it (cellPieces.ts; `?groundPieces=0`). */
+  private footprint: ViewFootprint | null = null;
+  private readonly piecesOn = !/[?&]groundPieces=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+  /** Metres behind the rider and up where the eye was at the last plan: near and far detail go by the distance from it, on a touch ring with `?groundEye=1` (0: from the rider). */
+  private eye: { back: number; up: number } | null = null;
+  private readonly eyeOn = /[?&]groundEye=1\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+  /** Cells with part of the screen's ground missing at the last plan (cellPieces.ts). */
+  private shortCells: ReadonlySet<string> = new Set();
+  /** The squares last asked for, per pending cell (undefined: the whole cell). */
+  private readonly askedPieces = new Map<string, Pieces | undefined>();
   private readonly sectorOn = !/[?&]groundSector=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
   private readonly far = new Map<string, FarResident>();
   private readonly farPending = new Set<string>();
@@ -883,6 +900,11 @@ export class OwnGround {
         this.sector = { direction: [Math.sin(a), Math.cos(a)], halfDeg: viewHalfAngleDeg(zoom, pitchDeg, lngLat[1], w, h), headingDeg: heading };
         this.residencyAt = null;
       } else was.halfDeg = viewHalfAngleDeg(zoom, pitchDeg, lngLat[1], w, h);
+      const eye = this.eyeOn && this.sector ? eyeOver(zoom, pitchDeg, lngLat[1], h) : null, stood = this.eye;
+      if (!eye !== !stood || (eye && stood && Math.hypot(eye.back - stood.back, eye.up - stood.up) > FOOTPRINT_STEP_M)) { this.eye = eye; this.residencyAt = null; }
+      // Only from finished files: a page that builds its own ground would build the cell again for every other view.
+      const print = this.piecesOn && this.sector && this.startup.finishedGround === 'on' ? viewFootprint(zoom, pitchDeg, lngLat[1], w, h) : null, had = this.footprint;
+      if (!print !== !had || (print && had && Math.max(Math.abs(print.back - had.back), Math.abs(print.backHalf - had.backHalf), Math.abs(Math.min(print.ahead, radius) - Math.min(had.ahead, radius)), Math.abs(print.aheadHalf - had.aheadHalf)) > FOOTPRINT_STEP_M)) { this.footprint = print; this.residencyAt = null; }
     } else {
       reach = viewReachM(zoom, pitchDeg, lngLat[1]);
       radius = residentRadius(reach, this.opts.radiusM, this.opts.aerialRadiusM);
@@ -1043,15 +1065,30 @@ export class OwnGround {
       const rect = this.store.cellRect(key), d = this.rectDistance(rect, this.centre);
       const near: [number, number] = [Math.max(rect[0], Math.min(rect[2], x)), Math.max(rect[1], Math.min(rect[3], y))];
       if (view ? !inTouchRing(d, d > 1e-6 && direction ? ((near[0] - x) * direction[0] + (near[1] - y) * direction[1]) / d : 0, R, ahead) : d > R) continue;
-      if (view && this.sector && d > this.opts.radiusM) {
+      if (view && this.footprint) {
+        if (d > 0 && !anyPiece(this.pieces(rect, PIECES_LOAD)!)) continue;
+      } else if (view && this.sector && d > this.opts.radiusM) {
         const { direction: looking, halfDeg } = this.sector, held = this.resident.has(key) || this.pending.has(key);
         if (!inViewSector(rect, this.centre, looking, halfDeg + (held ? TOUCH_SECTOR_KEEP_DEG : TOUCH_SECTOR_LOAD_DEG), R + ahead)) continue;
       }
       const own = dx === 0 && dy === 0, beside = Math.abs(dx) <= 1 && Math.abs(dy) <= 1;
       const fine = this.opts.groundNear === 'all' ? false : own || (this.opts.groundNear === 'block' && beside);
-      out.push({ key, lod: d <= this.opts.nearM ? 0 : 1, detail: this.opts.detail === 'touch' && !fine ? 'touch' : 'full', d, rank: this.focus && inFocusBlock(key, this.focusCell) ? FOCUS_RANK_BASE + this.rectDistance(rect, this.focus) : direction ? aheadRankXY(this.centre, near, direction) : d });
+      const seenFrom = this.eyeDistance(rect), close = (seenFrom ?? d) <= this.opts.nearM + (seenFrom !== null && this.resident.get(key)?.lod === 0 ? EYE_KEEP_M : 0);
+      out.push({ key, lod: close ? 0 : 1, detail: this.opts.detail === 'touch' && (!fine || (seenFrom !== null && !close)) ? 'touch' : 'full', d, rank: this.focus && inFocusBlock(key, this.focusCell) ? FOCUS_RANK_BASE + this.rectDistance(rect, this.focus) : direction ? aheadRankXY(this.centre, near, direction) : d });
     }
     return out.sort((a, b) => a.rank - b.rank || a.d - b.d);
+  }
+
+  /** Metres from the eye to the nearest ground of a cell; null where detail goes by the distance from the rider. */
+  private eyeDistance(rect: Rect): number | null {
+    if (!this.eye || !this.sector || !this.centre) return null;
+    const { direction: [x, y] } = this.sector, at: Vec2 = [this.centre[0] - x * this.eye.back, this.centre[1] - y * this.eye.back];
+    return Math.hypot(this.rectDistance(rect, at), this.eye.up);
+  }
+
+  /** The squares of a cell the view wants, with `margin`; undefined: all of it. */
+  private pieces(rect: Rect, margin: typeof PIECES_NEED): Pieces | undefined {
+    return this.footprint && this.sector && this.centre ? piecesFor(rect, this.centre, this.sector.headingDeg, this.footprint, margin, this.radiusM + this.aheadM) : undefined;
   }
 
   private updateResidency(): void {
@@ -1066,24 +1103,31 @@ export class OwnGround {
     for (const key of [...this.patches.keys()]) if (!keep.has(key)) this.dropPatch(key);
     for (const key of [...this.pending.keys()]) if (!keep.has(key)) { this.pending.delete(key); this.asks.delete(key); this.discards.unwanted++; this.retries.forget(key); }
     for (let i = this.installQueue.length - 1; i >= 0; i--) if (!keep.has(this.installQueue[i].key)) this.installQueue.splice(i, 1);
+    const short = new Set<string>();
     for (const w of wanted) {
       // Main-thread surface for poses, bases and overlays: relief + decks of every wanted cell. Not during the hold
       // (groundPrefetch.ts): the page is still loading on this thread; the game's first update prepares them.
       if (this.gameUpdated || !this.prefetchCells) this.prepareMain(w.key);
       const have = this.resident.get(w.key);
       const want = levelOf(w.lod, w.detail);
-      if ((have && levelOf(have.lod, have.detail) === want) || this.pending.get(w.key) === want) continue;
+      const rect = this.store.cellRect(w.key), need = this.pieces(rect, PIECES_NEED), pieces = this.pieces(rect, PIECES_LOAD);
+      if (this.footprint) { const seen = this.pieces(rect, PIECES_SEEN)!; if (anyPiece(seen) && !(have && piecesCover(have.pieces, seen))) short.add(w.key); }
+      if ((have && levelOf(have.lod, have.detail) === want && piecesCover(have.pieces, need) && !(have.finished && piecesSpare(have.pieces, pieces))) || (this.pending.get(w.key) === want && piecesCover(this.askedPieces.get(w.key), need))) continue;
       // Built and waiting its frame to install (no longer pending, not yet resident): not asked again (R5-A #260: the
       // hold's camera cell, arrived just as the game's first update re-planned, was built twice, 1.5 s of a worker).
-      if (this.installQueue.some(c => c.key === w.key && levelOf(c.lod, c.detail) === want)) continue;
+      if (this.installQueue.some(c => c.key === w.key && levelOf(c.lod, c.detail) === want && piecesCover(c.pieces, need))) continue;
       // A cell that becomes near again (or that the ring wants at another LOD) rebuilds through this same path: one
       // request, then the install swaps the whole cell, so two levels are never on screen together.
       if (!this.pending.has(w.key)) this.workerOf.delete(w.key);
       this.pending.set(w.key, want);
+      this.askedPieces.set(w.key, pieces);
       this.requestedAt.set(`${w.key}:${want}`, performance.now());
       // Pull: the cell waits here until a worker has room (dispatch below).
-      this.asks.set(w.key, { lod: w.lod, detail: w.detail });
+      this.asks.set(w.key, { lod: w.lod, detail: w.detail, ...(pieces ? { pieces } : {}) });
     }
+    // Cells with something on the screen that is not there yet go first; the far ring stands in under them (syncFar).
+    if (short.size) wanted = [...wanted.filter(w => short.has(w.key)), ...wanted.filter(w => !short.has(w.key))];
+    if (short.size || this.shortCells.size) { this.shortCells = short; this.syncFar(); }
     this.wantedOrder = wanted.map(w => w.key);
     // Full builds first, then stand-ins for the wanted cells no worker has taken yet.
     this.dispatch();
@@ -1099,7 +1143,7 @@ export class OwnGround {
     this.store.forgetCells(around);
     // The workers forget the same cells (the evict message above).
     for (const loaded of this.loadedBy) for (const k of [...loaded]) if (!around.has(k)) loaded.delete(k);
-    this.updateFar(keep);
+    this.updateFar(this.footprint ? NO_CELLS : keep);
   }
 
   /** Pull (groundWorkers.ts): hand the best-ranked waiting cells to the workers with room. */
@@ -1117,7 +1161,7 @@ export class OwnGround {
       this.held[wi].add(key);
       this.sentTo.set(key, wi);
       this.workerOf.set(key, wi);
-      this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(patch ? { patch } : {}) });
+      this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(ask.pieces ? { pieces: ask.pieces } : {}), ...(patch ? { patch } : {}) });
     }
   }
 
@@ -1218,7 +1262,7 @@ export class OwnGround {
     }
     for (const f of this.far.values()) for (const [key, mesh] of f.parts) {
       const r = this.resident.get(key);
-      mesh.visible = (!r || !!r.fade) && !this.standIns.has(key);
+      mesh.visible = (!r || !!r.fade || (r.pieces !== undefined && this.shortCells.has(key))) && !this.standIns.has(key);
     }
   }
 
@@ -1355,7 +1399,8 @@ export class OwnGround {
     if (msg.type === 'error') { this.stats.errors.push(`${msg.key ?? ''}: ${msg.message}`.slice(0, 400)); if (msg.key) { this.pending.delete(msg.key); this.discards.error++; if (this.requeueOn) this.retries.fail(msg.key, performance.now()); } return; }
     if (msg.type !== 'cell' || msg.gen !== this.gen) return;
     const cell = msg.cell as BuiltCell;
-    if (this.pending.get(cell.key) !== levelOf(cell.lod, cell.detail)) { this.discards.stale++; return; }
+    // Cut to squares asked for before the view turned on: the newer ask is on its way. One the worker had to build comes whole.
+    if (this.pending.get(cell.key) !== levelOf(cell.lod, cell.detail) || (cell.pieces !== undefined && cell.pieces !== this.askedPieces.get(cell.key))) { this.discards.stale++; return; }
     this.pending.delete(cell.key);
     this.retries.forget(cell.key);
     this.stats.cellsBuilt++;
@@ -1364,6 +1409,7 @@ export class OwnGround {
     this.cellBuilds.set(cell.key, { ...cell.stats, lod: cell.lod, detail: cell.detail, ...(typeof msg.railFetch === 'string' ? { railFetch: msg.railFetch } : {}), ...(typeof msg.groundV2 === 'string' ? { groundV2: msg.groundV2 } : {}) });
     if (msg.pose) this.v2Poses.set(cell.key, msg.pose as PoseIndex); else if (this.v2Poses.size) this.v2Poses.delete(cell.key);
     (cell as BuiltCell & { arrival?: unknown }).arrival = { at: performance.now(), ...(msg.timing && typeof msg.timing === 'object' ? msg.timing as object : {}) };
+    cell.finished = msg.railFetch === 'finished';
     this.installQueue.push(cell);
     this.host.repaint();
   }
@@ -1782,6 +1828,7 @@ export class OwnGround {
     this.drop(cell.key);
     const { resident, bytes } = this.mount(cell, arriving);
     this.resident.set(cell.key, resident);
+    if (this.shortCells.has(cell.key) && this.footprint && piecesCover(cell.pieces, this.pieces(cell.rect, PIECES_SEEN))) { const rest = new Set(this.shortCells); rest.delete(cell.key); this.shortCells = rest; }
     if (resident.fade) this.fading.add(cell.key);
     this.syncFar();
     this.stats.installMs.push(performance.now() - t0);
@@ -1858,7 +1905,7 @@ export class OwnGround {
       // Deck bodies, hedges and park furniture stand up; the rest is ground.
       mesh.castShadow = layer === 'deckBody' || layer === 'hedge' || layer === 'furniture';
       mesh.renderOrder = layer === 'water' || layer === 'quay' ? 0 : layer === 'land' ? 1 : 2;
-      this.tile(mesh, cell.tiles ? cell.tiles[layer] ?? null : undefined, cellTileGrid(this.opts.tiles, this.opts.nearTiles, cell.lod, cell.detail));
+      this.tile(mesh, cell.tiles ? cell.tiles[layer] ?? null : undefined, pieceTileGrid(cellTileGrid(this.opts.tiles, this.opts.nearTiles, cell.lod, cell.detail), cell.pieces));
       if (this.canalSeen && layer === 'water') for (const o of [mesh, ...(mesh.userData.tiles ?? [])]) { const before = o.onBeforeRender; o.onBeforeRender = (...a: unknown[]) => { this.waterDrawn = true; before.apply(o, a); }; }
       if (!patch && this.reachM > 0 && cell.lod === 0 && cell.detail === 'full' && REACH_LAYERS.has(layer)) this.reachMeshes.set(cell.key, [...(this.reachMeshes.get(cell.key) ?? []), mesh]);
       group.add(mesh);
@@ -1867,7 +1914,7 @@ export class OwnGround {
     }
     group.matrixAutoUpdate = false;
     this.root.add(group);
-    return { resident: { key: cell.key, lod: cell.lod, detail: cell.detail, group, materials, textures, triangles, bytes, maskInfo: cell.mask ? { x0: cell.mask.x0, y0: cell.mask.y0, res: cell.mask.res } : null, fade }, bytes };
+    return { resident: { key: cell.key, lod: cell.lod, detail: cell.detail, pieces: cell.pieces, finished: cell.finished, group, materials, textures, triangles, bytes, maskInfo: cell.mask ? { x0: cell.mask.x0, y0: cell.mask.y0, res: cell.mask.res } : null, fade }, bytes };
   }
 
   private drop(key: string): void {
