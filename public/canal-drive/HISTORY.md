@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Long names stay whole on the "Ride to" sign (2026-12-26)
+
+- **Report (the thread that films the teaser, 26 December):** a phone ride to the Keizersgrachtkerk showed "KEIZERSGRACHTKE / RK".
+- **Cause:** a sign sizes its type by the width of its container (`cqw`), and only the street you are on had one. The goal card and the pause card measured the whole screen, and on an upright phone
+  the goal sign shares its line with "Ride to" and the distance. Of the 444 places a ride can go to, 36 broke inside a word at 390 px, 65 at 375 px and 266 at 320 px.
+- **Fix:** both cards are size containers, `--sign-room` (ui.css) says what stands beside the sign, and a word too long even at 12 px gets the line to itself. `longestWord` counts an M or W for 1.4
+  letters (HOMOMONUMENT). All 444 names are whole at 320, 375 and 390 px, on a phone on its side, on a desktop and on the pause card.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look

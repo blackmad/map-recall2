@@ -56,7 +56,8 @@ test('a street named like its neighbourhood is said once; a real neighbourhood s
 
 test('a sign sizes its type by the longest word, not the whole name', () => {
   assert.equal(longestWord('Utrechtsestraat'), 15);
-  assert.equal(longestWord('Eerste Weteringdwarsstraat'), 19);
+  assert.equal(longestWord('Eerste Weteringdwarsstraat'), 19.8, 'a W is wider');
+  assert.equal(longestWord('Homomonument'), 13.2, 'an M is wider');
   assert.equal(longestWord('Narva-eiland'), 6);
   assert.equal(longestWord(''), 1);
 });
