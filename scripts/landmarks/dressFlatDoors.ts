@@ -275,6 +275,8 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // the tall middle door of no. 4 is glass with a curtain behind it
   'oude-waal-2-12': {leaf: 'green', tone: 'dark', doors: 'panels', basements: 'leave', as: [{at: [-23.39, -29.59], look: 'glass'}]},
   'vijzelgracht-37-49': {tone: 'dark', doors: 'panels', basements: 'leave'},
+  // the end of MOMO's black awning, seen sideways above the first shop window (panoramas of 14 July 2025); the other patch is still to be looked at
+  'park-centraal-stadhouderskade': {doors: 'open', basements: 'open', as: [{at: [-10.77, -28.38], look: 'leave'}]},
 };
 
 /** How far a panel or pane stands before the patch: nearer than 3.5 cm, two faces flicker from a distance (PR 743). */
