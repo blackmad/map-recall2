@@ -2,10 +2,12 @@
 
 ## Shop names read from the street photos (2026-12-26)
 
-- **What:** 99 fronts take the name on their 2025 sign (`shopNoteFixesPhotoNames.ts`, spread into `NOTE_FIXES`): 53 where the game had another name
-  (changeBackedByListing) and 46 where it had none (namelessBackedByListing), from the sign-reading thread's
+- **What:** 77 fronts take the name on their 2025 sign (`shopNoteFixesPhotoNames.ts`, spread into `NOTE_FIXES`): 34 where the game had another name
+  (changeBackedByListing) and 43 where it had none (namelessBackedByListing), from the sign-reading thread's
   `/mnt/project-files/sign-reading/answers/names-to-change.json`, each looked at by eye. Only listing-backed names: a newer listing than the game's
   name must agree with the photo (David's rule, De Clercqstraat 40). The trade follows the name.
+- **Held back (22):** the sign-reading thread's `heldBack` list: a third, newer tenant at the address (Overtoom 534 Arlin, Hoofdweg 141 Cooking
+  Workshops and five more), or no known date for the game's name so the photo may be the older one. Never go back in time: a name needs a date.
 - **Left out:** AMSTA (a vacant note fix wins), a sushi sign that can't be read, RONGSEN and WILLEM TIEMAN (trade unclear). The 67 photo-only changes
   and 41 photo-only names, and the 10 listing-backed entries added at 09:10 UTC, are not applied yet.
 - **Watch:** Kinkerstraat 8 (TeleWorld) was already lettered on the neighbouring pand, so a name can stand twice where two pands share a front.
