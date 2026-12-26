@@ -1,5 +1,5 @@
 {
-  "toolchain": "6367703fdc0ba4ec3ab07c66b000e54ae35b907761a43e24df673099f9eb498c",
+  "toolchain": "c95a2803b6852676704a90b5cdfd31475e53ab7cdd7142ec70cdbe1e1e314cc5",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -134,6 +134,7 @@
     "berlage-nachtegaalstraat": "3e9e3e4a2cd20552a23907d37fddf87387687504575b5a3746f9b88558cd649f",
     "berlage-spreeuwenpark": "429b67bbbfd068886b09fb6c4fc12ef5cfbf0eabcd75727cb72b389f915a7057",
     "beta-boulders": "246ed48c3411a783bb9fda7f9e60109937598e09a406ddd4ef7352edcb8b233b",
+    "bethelkerk": "2eda05c70f67a2a6aaccadbc93f01a7a54471b078dc920b8b9de10c46e0a5782",
     "betonnen-silo-silodam": "4bf306838dc81c551b9f67680912e20ee39c534f368687ff79bc491cf6f36c0f",
     "bilderdijkstraat-37": "8363730c851d4656745638239e88177300569c5c4f8008c3dcc866fb762611cd",
     "bilderdijkstraat-91": "29cfcb6002eeca628a6a5d8e9b5622d57ac663f910fbfe37826f83d8021628a7",
