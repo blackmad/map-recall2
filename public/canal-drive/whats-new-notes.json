@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-26",
+      "title": "The Javastraat, house by house",
+      "text": "140 houses on the Javastraat now have their own fronts, read from street photos: brown and pale brick, balconies, striped brick, gables with hoisting beams, the yellow Eltheto house and the two schools. Before, the whole street wore a few made-up fronts. The shops are open, as before.",
+      "where": [
+        4.93345,
+        52.36362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-before.jpg",
+          "alt": "A long row of near-identical dark brick fronts",
+          "caption": "Javastraat, odd side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-after.jpg",
+          "alt": "Brown and pale brick fronts with their own gables, balconies and stripes",
+          "caption": "Javastraat, odd side — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-before.jpg",
+          "alt": "A row of brick fronts with flat roofs",
+          "caption": "Javastraat, even side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-after.jpg",
+          "alt": "Brick fronts with gables, dormers and iron balconies",
+          "caption": "Javastraat, even side — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "Thinner window bars on old houses",
       "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
