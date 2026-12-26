@@ -1,0 +1,22 @@
+9389fdcc7 fails 29 (799: 30, 0c8e53875: 28) [82 cells: +3_3, 9_-7]
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_3 shard: 50, ceiling 47
+FAIL 2_-4 steep: 4715, ceiling 4712
+FAIL 3_3 blocked: 1, ceiling 0
+FAIL 3_3 shard: 48, ceiling 45
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 9_-7 blocked: 3, ceiling 0
+
+Changed vs 0c8e53875:
+15,16d14
+< FAIL 1_2 deckless: 1156, ceiling 1153
+< FAIL 1_2 steep: 3447, ceiling 3388
+20a19,20
+> FAIL 3_3 blocked: 1, ceiling 0
+> FAIL 3_3 shard: 48, ceiling 45
+28a29
+> FAIL 9_-7 blocked: 3, ceiling 0
