@@ -27,6 +27,7 @@ button:disabled{opacity:.5}
 #about{color:var(--muted);font-size:13px}
 .ride{background:var(--panel);border-radius:10px;box-shadow:0 2px 8px rgba(31,28,23,.2);padding:12px 14px;margin:10px 0}
 .verdict{margin:1px 0 5px}
+.why{margin:6px 0 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
 .bad{color:var(--bad)}
 dl{display:grid;grid-template-columns:1fr 1fr;gap:1px 18px;margin:0;font-size:14px}
 dl div{display:flex;justify-content:space-between;gap:8px}
@@ -41,6 +42,7 @@ dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap
 <div id="intro">
 <p>The game rides one fixed minute through the centre by itself and measures how smooth it is on this device. Use Wi-Fi, switch Low Power Mode off, and tap the screen once when a ride opens, so it stays on.</p>
 <button id="quick" type="button">One ride<small>As phones get the game now, about 2 minutes</small></button>
+<button id="stutter" type="button" class="quiet">It stutters: find out why<small>Four short rides, about 4 minutes</small></button>
 <button id="compare" type="button" class="quiet">Compare<small>Also with the parts that are off on phones, about 2 minutes each</small></button>
 <button id="search" type="button" class="quiet">It crashes: find out why<small>Up to 5 short rides that put one part back at a time, about 3 minutes. It stops at the first crash. If Safari shows an error instead, open this page again to see and send the result</small></button>
 <p id="note">The result is sent to the makers: these figures, the phone's system and its screen size. No name, account or location.</p>

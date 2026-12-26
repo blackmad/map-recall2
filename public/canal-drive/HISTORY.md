@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The phone test says why it stutters (2026-12-26)
+
+- **Why:** David, on build 7772706: "iPhone ride is very stuttery". No simulator and no cloud browser has the iPhone's graphics chip, and Safari gives a page no profiler.
+- **What:** `phone-test` has "It stutters: find out why": four rides of 25 s at a rider's speed: from above as it is, with plain leaf edges, with one pixel a point, and from the saddle (`STUTTER` in `phoneTest/model.ts`).
+- **Reading it:** every finished ride now sends `why` (`phoneTest/why.ts`), from the game's own hitch recorder: our work per frame (half of the frames / 95 in 100), the slow frames by class, the costliest causes, what arrived. Smooth only with the coarse picture: the graphics chip is the limit. `node scripts/phone-test/results.mjs` prints it.
+- **Lab rides:** use the speed of a rider, 218 px/s (0.62 of the top speed, 60 m/s on the map), not a cyclist's: earlier rides at 20 px/s hid most of what arrives.
+
 ## Less work in every frame of a ride (2026-12-26)
 
 - **Why:** David, on the iPhone: "game still hitches a bit". A recorded ride at phone size showed no single culprit: many small jobs, and the clearing up of short-lived data.
