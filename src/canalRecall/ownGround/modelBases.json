@@ -258,6 +258,7 @@
 "schreierstoren":{"lift":0.25,"gx":0,"gy":0},
 "singel-162-182":{"lift":0.1,"gx":0.011,"gy":-0.0128},
 "singel-480-500":{"lift":-0.05,"gx":-0.0077,"gy":0.003},
+"sint-josephkerk":{"lift":-0.15,"gx":0,"gy":0},
 "slavernijmonument":{"lift":-0.15,"gx":0,"gy":0},
 "spa-11-13":{"lift":1.29,"gx":0.0008,"gy":-0.0015},
 "spa-139-149":{"lift":1.5,"gx":-0.002,"gy":0.0116},
