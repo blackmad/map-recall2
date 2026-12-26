@@ -2,96 +2,19 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
-      "date": "2026-12-25",
-      "title": "Thinner window bars on old houses",
-      "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
-      "where": [
-        4.88594,
-        52.3739
-      ],
+      "date": "2026-12-26",
+      "title": "A calmer homepage when you come back",
+      "text": "The big picture is at the top again, with one button to continue riding. Free ride and your stamps are links below it, and news is one line under the picture.",
       "images": [
         {
-          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-before.jpg",
-          "alt": "A brick front whose small-paned window has thick white bars",
-          "caption": "Raadhuisstraat 38-50 — Before",
-          "guard": {
-            "target": [
-              0.32,
-              0.12,
-              0.68,
-              0.75
-            ]
-          }
+          "src": "whats-new/2026-12-26-homepage-welcome-back-before.jpg",
+          "alt": "The homepage for a returning rider: two cards push the picture and its title down, and a blue pill lies over the text",
+          "caption": "Before"
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-after.jpg",
-          "alt": "The same window with thin bars and one stronger rail in the middle",
-          "caption": "Raadhuisstraat 38-50 — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-before.jpg",
-          "alt": "A canal house window with many small panes and thick bars",
-          "caption": "Brouwersgracht 88-98 — Before",
-          "guard": {
-            "target": [
-              0.76,
-              0.46,
-              0.24,
-              0.53
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-after.jpg",
-          "alt": "The same window with thin bars",
-          "caption": "Brouwersgracht 88-98 — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Lighter windows on every street",
-      "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",
-      "where": [
-        4.890278,
-        52.379707
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-before.jpg",
-          "alt": "A dark corner house with nearly black windows behind thick bars",
-          "caption": "Brouwersgracht 86 — Before",
-          "guard": {
-            "target": [
-              0.48,
-              0,
-              0.3,
-              0.5
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-after.jpg",
-          "alt": "The same house with grey-blue glass, a few blinds and thinner bars",
-          "caption": "Brouwersgracht 86 — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-before.jpg",
-          "alt": "Brick houses with rows of black windows",
-          "caption": "Kalkmarkt 1-6 — Before",
-          "guard": {
-            "target": [
-              0.25,
-              0,
-              0.7,
-              0.55
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-after.jpg",
-          "alt": "The same houses with sky, blinds and curtains in the windows",
-          "caption": "Kalkmarkt 1-6 — After"
+          "src": "whats-new/2026-12-26-homepage-welcome-back-after.jpg",
+          "alt": "The homepage for a returning rider: Welcome back over the picture of the canal, with one button and two quiet links",
+          "caption": "After"
         }
       ]
     },
@@ -1511,6 +1434,100 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Thinner window bars on old houses",
+      "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
+      "where": [
+        4.88594,
+        52.3739
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-before.jpg",
+          "alt": "A brick front whose small-paned window has thick white bars",
+          "caption": "Raadhuisstraat 38-50 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.12,
+              0.68,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-after.jpg",
+          "alt": "The same window with thin bars and one stronger rail in the middle",
+          "caption": "Raadhuisstraat 38-50 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-before.jpg",
+          "alt": "A canal house window with many small panes and thick bars",
+          "caption": "Brouwersgracht 88-98 — Before",
+          "guard": {
+            "target": [
+              0.76,
+              0.46,
+              0.24,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-after.jpg",
+          "alt": "The same window with thin bars",
+          "caption": "Brouwersgracht 88-98 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Lighter windows on every street",
+      "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",
+      "where": [
+        4.890278,
+        52.379707
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-before.jpg",
+          "alt": "A dark corner house with nearly black windows behind thick bars",
+          "caption": "Brouwersgracht 86 — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0,
+              0.3,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-after.jpg",
+          "alt": "The same house with grey-blue glass, a few blinds and thinner bars",
+          "caption": "Brouwersgracht 86 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-before.jpg",
+          "alt": "Brick houses with rows of black windows",
+          "caption": "Kalkmarkt 1-6 — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.7,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-after.jpg",
+          "alt": "The same houses with sky, blinds and curtains in the windows",
+          "caption": "Kalkmarkt 1-6 — After"
         }
       ]
     },
