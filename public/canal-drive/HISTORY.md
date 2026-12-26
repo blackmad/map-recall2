@@ -7,7 +7,7 @@
   the wall, 109 bar tables). Places, sizes and the terraces file are unchanged; parasols, planters and wind screens too.
 - **Now** (`terraces/tableSets.ts`): bentwood, woven, slatted and pressed-metal chairs, high stools and slatted benches in flat colours, tables you can see under, a cloth with hanging corners,
   a flower or a candle on the table. A terrace keeps one kind and one colour, chosen from its permit id: no register says which chairs stand where, so that part is made up.
-  No near-black: its shape is lost in the ride's light. Free models were not used: the packs we may use have hundreds to thousands of triangles a chair.
+  No near-black: its shape is lost in the ride's light. Drawn by ourselves rather than borrowed, so the three levels of detail share one outline and one draw.
 - **No heavier:** the 8 sets nearest the rider (within 30 m) are drawn in full, 170 to 480 triangles; the rest to 36 m in thin flat parts, and beyond that in a few faces (the blocks ran to 60 m).
   Standing at each terrace in turn, the furniture within 150 m is 3,386 triangles on average (blocks: 3,428) and 15,207 at the busiest (22,268). Still one draw. `tableSets.test.ts` holds it.
 
