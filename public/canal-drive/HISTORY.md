@@ -12,7 +12,9 @@
 - **Lamps** (`rendererShared/streetLights.ts`, night only): at the places the furniture layers draw them. The four nearest are real lights, always four, so no material is built again on the way; one that leaves fades over 7 m.
   The others lay a soft round on the street in one draw, and all heads shine in one more. The layers count metres on the mean earth radius and the shared frame on the equator's: 0.8 m apart at the Magere Brug.
 - **Under the horizon** the sky takes the street's own tone at these hours, or a hair crack between two pavings shines.
-- **Cost, counted** (`perf:quick`): day unchanged; golden hour 1 draw more, night 3, on 376 and 445. TIMING_LINE
+- **Cost, counted** (`perf:quick`): day unchanged; golden hour 1 draw more, night 3, on 376 and 445. David's M4 Pro, 1512 x 900 at double resolution, median graphics time a frame
+  (`scripts/perf/time-of-day-cost.ts`): golden hour as day; night 15.66 against 14.36 ms at the Magere Brug with four real lamps (16.30 with six), and 12.22 against 11.31 ms on the Haarlemmerdijk with six.
+  Day at the Magere Brug is already near the 16.7 ms of 60 frames a second.
 
 ## Lighter window glass, a window at a time on models too (2026-12-25)
 
