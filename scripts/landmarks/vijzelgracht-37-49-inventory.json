@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-37-49",
+ "pand": "0363100012175794",
+ "brief": "scripts/landmarks/vijzelgracht-37-49-brief.md",
+ "signature": [
+  "painted",
+  "h47",
+  "h49"
+ ],
+ "walls": [
+  {
+   "tag": "w01-11",
+   "bearing": 11,
+   "lengthM": 5.3,
+   "centre": [
+    4.891492,
+    52.3608255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-282",
+   "bearing": 282,
+   "lengthM": 5,
+   "centre": [
+    4.8914465,
+    52.360808
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00199",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "h39",
+     "kind": "other",
+     "where": "39: neck gable with white scrolls; 41-43: a pair under one cornice; 45: tall sashes, tiled roof",
+     "approxSizeM": [
+      17,
+      14.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "bellGable, dormer"
+    },
+    {
+     "id": "h47",
+     "kind": "other",
+     "where": "47: black bell gable with shutters over a tall wooden shop front",
+     "approxSizeM": [
+      4.3,
+      12.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "gableFace"
+    },
+    {
+     "id": "h49",
+     "kind": "other",
+     "where": "49: step gable in yellow brick with white bands, a round stone",
+     "approxSizeM": [
+      4.4,
+      12.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "gableFace"
+    },
+    {
+     "id": "painted",
+     "kind": "other",
+     "where": "37: old painted advertisements on the side wall in the Fokke Simonszstraat",
+     "approxSizeM": [
+      3.5,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "letters"
+    }
+   ]
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 3.6,
+   "centre": [
+    4.891577,
+    52.3608155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

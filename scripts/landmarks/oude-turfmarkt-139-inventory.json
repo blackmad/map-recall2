@@ -433,12 +433,8 @@
       4,
       0.4
      ],
-     "plan": "skipped",
-     "seenIn": "TMX7316010203-001174_pano_0000_002533",
-     "skip": {
-      "reason": "too-small",
-      "note": "0.35 m letters at 2.5 m height, below reading size at gallery distance; the map label names the museum"
-     }
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001174_pano_0000_002533"
     }
    ]
   },
@@ -522,12 +518,8 @@
       4,
       0.3
      ],
-     "plan": "skipped",
-     "seenIn": "TMX7316010203-000354_pano_0001_000244",
-     "skip": {
-      "reason": "too-small",
-      "note": "0.3 m letters at 1 m height"
-     }
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000354_pano_0001_000244"
     }
    ]
   },
@@ -572,13 +564,14 @@
     {
      "id": "museum-door",
      "kind": "other",
-     "where": "painted lower storeys of the pavilion with the museum door and two lights over it",
+     "where": "white lower part of the north pavilion: panelled double door in a stone portal, ledge and two small lights over it, rusticated corner strips",
      "approxSizeM": [
-      1.7,
-      3.1
+      2.6,
+      4.8
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-001975_pano_0000_001319"
+     "seenIn": "TMX7316010203-001975_pano_0000_001319",
+     "how": "door cut 0.32 m deep between jambs with capitals; gilt squares on the leaves as plain blocks"
     },
     {
      "id": "archeologisch-letters",
@@ -613,13 +606,14 @@
     {
      "id": "dnb-pavilion-s",
      "kind": "window-shape",
-     "where": "south pavilion: the same aedicule; three windows in its painted lower storeys",
+     "where": "south pavilion: the same aedicule window; white portal with a tall dark entrance and two small lights over it",
      "approxSizeM": [
-      3,
-      5
+      7.6,
+      18
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-001975_pano_0000_001324"
+     "seenIn": "TMX7316010203-001975_pano_0000_001324",
+     "how": "same shape as the north pavilion; glass doors in pale steel up one step under a dark name board"
     }
    ]
   },
@@ -762,9 +756,9 @@
       3.6,
       1.6
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001174_pano_0000_002554",
-     "how": "one stone block for the stoep and stair"
+     "how": "stone landing with its flight of steps along the wall and an iron railing"
     }
    ]
   },
@@ -837,13 +831,14 @@
     {
      "id": "carriage-entrance",
      "kind": "other",
-     "where": "Bijzondere Collecties carriage entrance with a white surround and sign band",
+     "where": "Bijzondere Collecties entrance in the grey base",
      "approxSizeM": [
       3.3,
       4.2
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-001174_pano_0000_002553"
+     "seenIn": "TMX7316010203-001174_pano_0000_002553",
+     "how": "the grey base has no gate: the way in is the double door under a fanlight, with the letters beside it"
     }
    ]
   },
@@ -890,12 +885,8 @@
       3,
       0.4
      ],
-     "plan": "skipped",
-     "seenIn": "TMX7316010203-001174_pano_0000_002554",
-     "skip": {
-      "reason": "too-small",
-      "note": "0.4 m letters on the lintel"
-     }
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001174_pano_0000_002554"
     }
    ]
   }

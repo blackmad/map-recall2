@@ -10,6 +10,9 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { modelFootprint, outsidePoints, type Placed } from './modelOutline.ts';
+import { modelEdge, monumentLift, ownFoot } from '../../src/canalRecall/landmarks/modelEdge.ts';
+import { SIDEWALK_TOP } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
+import { loadMaterialSoup } from '../landmarks/material-soup.ts';
 import { a10Ring, inRingLL } from './levels/ringCells.ts';
 
 type V = [number, number];
@@ -20,6 +23,8 @@ const OUT_M = 0.75, STEP_M = 2, DEEP_M = 0.3, BURIED_SHARE = 0.3, GAIN = 0.15, H
 const ROW_PANDS = 3, ROW_M = 40, SLOPE_MAX = 0.025;
 /** Rows set by the ground along their front, not by the walls all round: the street climbs, but under BURIED_SHARE of the walls drown. */
 const SET: Record<string, { lift: number; gx: number; gy: number }> = {
+  // the lawn behind its brick wall lies 0.5 m higher than the survey's smoothed ground says: his foot is level with the wall's top on the photos
+  'man-with-violin-case': { lift: 0.73, gx: 0, gy: 0 },
   // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end
   'adr-111-125': { lift: 0.23, gx: -0.0007, gy: 0.0003 },
   'adr-118-132': { lift: 0.04, gx: 0.0006, gy: 0.0003 },
@@ -39,6 +44,32 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'adr-74-82': { lift: 1.3, gx: -0.0012, gy: -0.0001 },
   'adr-98-116': { lift: 0.35, gx: -0.0035, gy: -0.0011 },
   'adr-99-109': { lift: 0.55, gx: -0.0006, gy: 0.0001 },
+  'ove-5-35': { lift: 0.06, gx: 0, gy: 0 },
+  'ove-47-55': { lift: 0.19, gx: 0.0007, gy: 0.0004 },
+  'ove-89-91': { lift: 0.03, gx: -0.0044, gy: 0.0062 },
+  'ove-109-121': { lift: 0.04, gx: -0.002, gy: -0.0005 },
+  'ove-123-133': { lift: 0.02, gx: 0.004, gy: -0.0059 },
+  'ove-135-149': { lift: 0.28, gx: 0.0003, gy: 0.0001 },
+  'ove-207-217': { lift: 0.21, gx: 0.0006, gy: 0.0018 },
+  'ove-219-227': { lift: 0.33, gx: 0.0019, gy: 0.0019 },
+  'ove-237-261': { lift: 0.34, gx: -0.0018, gy: -0.0004 },
+  'ove-305-325': { lift: 0.23, gx: -0.0025, gy: 0.0032 },
+  'ove-337-355': { lift: 0.26, gx: 0.0001, gy: 0.0001 },
+  'ove-367-387': { lift: 0, gx: -0.0008, gy: -0.0003 },
+  'ove-391-395': { lift: -0.01, gx: -0.0003, gy: -0.0001 },
+  'ove-401-411': { lift: 0.2, gx: 0.002, gy: 0.0005 },
+  'ove-415-427': { lift: -0.05, gx: -0.0051, gy: 0 },
+  'ove-429-439': { lift: 0.28, gx: -0.0028, gy: 0.0059 },
+  'ove-441-447': { lift: 0.04, gx: -0.0019, gy: 0.001 },
+  'ove-451-467': { lift: 0.33, gx: -0.0002, gy: 0.0033 },
+  'ove-471-489': { lift: 0.2, gx: -0.0015, gy: -0.0006 },
+  'ove-491-499': { lift: 0.08, gx: -0.0007, gy: 0.0011 },
+  'ove-501-519': { lift: 0.18, gx: 0.0001, gy: 0 },
+  'ove-10-36': { lift: 0.02, gx: -0.0001, gy: 0 },
+  'ove-50-80': { lift: 0.11, gx: -0.002, gy: 0.0028 },
+  'ove-112-146': { lift: 0.05, gx: -0.0006, gy: -0.0009 },
+  'ove-148-176': { lift: 0.57, gx: -0.0008, gy: -0.0003 },
+  'ove-182-198': { lift: 0.34, gx: 0.0014, gy: 0.0006 },
   'ove-306-318': { lift: 0.03, gx: 0.0033, gy: -0.0022 },
   'ove-320-332': { lift: 0.18, gx: -0.0014, gy: -0.0005 },
   'ove-334-344': { lift: 0.16, gx: 0.0006, gy: 0.0002 },
@@ -176,6 +207,8 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'sarphati-dubbelgevel': { lift: 0.92, gx: 0, gy: 0 }, 'sarphati-grachtenpand': { lift: 0.83, gx: 0, gy: 0 },
   // wide flat monuments on a foot of their own (onFoot in scripts/landmarks/memorial-frame.ts): the foot goes into the ground, the floor lies just over it
   'rembrandtmonument': { lift: -0.12, gx: 0, gy: 0 }, 'slavernijmonument': { lift: -0.15, gx: 0, gy: 0 }, 'spanjemonument': { lift: -0.18, gx: 0, gy: 0 }, 'walraven-van-hall': { lift: -0.2, gx: 0, gy: 0 },
+  // Houthavens: the student hotel's anchor lies on its raised court, 0.7 m over the streets round it; Narva-eiland's floors belong to the low inner street, not to the road
+  'archangelkade-20': { lift: -0.65, gx: 0, gy: 0 }, 'narva-252366': { lift: 0.15, gx: -0.0032, gy: -0.0021 },
   'rijksmuseum': { lift: -1.3, gx: 0, gy: 0 }, 'de-schreeuw-oosterpark': { lift: 0.12, gx: 0, gy: 0 },
 };
 /** A hand-built model on a slope says where its y = 0 is (`zeroAt` in its spec: a point on the pavement it was measured from). */
@@ -200,6 +233,18 @@ interface Group { anchor: V; pands: number; len: number; b0: number; pts: [numbe
 const groups = new Map<string, Group>(); let bare = 0, traced = 0;
 /** Statues and other small monuments: a model without a building outline, at most this long, has a foot instead of walls. */
 const MONUMENT_MAX_M = 6, monuments = new Map<string, number>();
+/**
+ * A wide monument stands on the ground round its edge, not on the ground under its middle: the height survey holds the round steps of
+ * the National Monument on the Dam as a mound, and it stood on top of that, 0.94 m over the square (David, 2026-12-25: "floating").
+ */
+const wide = new Map<string, number>();
+async function wideMonument(s: Spec, anchor: V): Promise<void> {
+  const soup = await loadMaterialSoup(`public/canal-drive/${s.modelUrl.replace('./', '')}`), edge = modelEdge(soup.positions, soup.indices, s.surveyed);
+  const [x, y] = toLocal(...anchor), east = edge.points.map(p => x + p[0]), north = edge.points.map(p => y + p[1]);
+  await store.ensureRelief([Math.min(x, ...east) - 20, Math.min(y, ...north) - 20, Math.max(x, ...east) + 20, Math.max(y, ...north) + 20]);
+  let b0 = Infinity; for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) b0 = Math.min(b0, store.surface.ground(x + dx, y + dy));
+  wide.set(s.id, monumentLift(edge.points.map(([e, n, low]) => b0 + low - store.surface.ground(x + e, y + n)), ownFoot(edge.lowest), SIDEWALK_TOP));
+}
 for (const s of specs) {
   const anchor = s.surveyed?.anchor ?? s.footprint.centre, g = s.buildingFootprint;
   if (!inRingLL(anchor, ring)) continue;
@@ -207,7 +252,7 @@ for (const s of specs) {
   if (NOT_GROUNDED.has(s.id)) { bare++; continue; }
   if (!polys.length && s.assetKind === 'memorial') {
     const half = Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0) / 2;
-    if (half * 2 > MONUMENT_MAX_M) { bare++; continue; }
+    if (half * 2 > MONUMENT_MAX_M) { await wideMonument(s, anchor); continue; }
     // The lowest ground within 3 m can be the water steps beside it: it stands on the lowest ground under its own foot.
     const [x, y] = toLocal(...anchor), r = Math.min(half / 2, 1); await store.ensureRelief([x - 20, y - 20, x + 20, y + 20]);
     const low = (h: number) => { let z = Infinity; for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) z = Math.min(z, store.surface.ground(x + dx, y + dy)); return z; };
@@ -291,12 +336,13 @@ for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
 }
 let raised = 0;
 for (const [id, lift] of monuments) if (lift > DEEP_M && lift <= LIFT_MAX_M) { raised++; out[id] = { lift: +lift.toFixed(2), gx: 0, gy: 0 }; console.log(`monument ${id}: raised ${lift.toFixed(2)} m`); }
+for (const [id, lift] of wide) if (lift) { out[id] = { lift, gx: 0, gy: 0 }; console.log(`wide monument ${id}: set down ${(-lift).toFixed(2)} m`); }
 const dist = (v: number[]) => [2, 1, 0.5, 0.3, 0.1, -0.1, -0.3, -0.5, -1].map(t => `${t > 0 ? '>' : '<'}${t} m ${(100 * v.filter(w => t > 0 ? w > t : w < t).length / v.length).toFixed(1)} %`).join(', ');
 console.log(`${groups.size} models in the ring measured, ${traced} of them on their own outline (${bare} left out: bridges, and monuments under 2.5 m), ${before.length} wall samples`);
 console.log(`ground over the floor, before: ${dist(before)}\n                        after: ${dist(after)}`);
 console.log(`${sunk} models with over ${BURIED_SHARE * 100} % of their walls over ${DEEP_M} m under the ground: ${sunk - left} moved, ${left} left as they are`);
 for (const r of rest) console.log(`  ${r}`);
-console.log(`${monuments.size} small monuments: ${raised} stood over ${DEEP_M} m in the ground under their own foot`);
+console.log(`${wide.size} wide monuments measured along their edge; ${monuments.size} small monuments: ${raised} stood over ${DEEP_M} m in the ground under their own foot`);
 Object.assign(out, SET);
 const sorted = Object.fromEntries(Object.entries(out).sort((a, b) => a[0] < b[0] ? -1 : 1));
 const text = `${JSON.stringify(sorted, null, 0).replace(/\},/g, '},\n')}\n`;

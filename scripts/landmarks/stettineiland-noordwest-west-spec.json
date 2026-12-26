@@ -1,0 +1,37 @@
+{
+ "id": "stettineiland-noordwest-west",
+ "name": "Stettineiland, the north-western row by the Haparandaweg",
+ "heightMetres": 13.5,
+ "galleryView": {
+  "yawDeg": 320,
+  "pitchDeg": 14
+ },
+ "bagYear": 2018,
+ "surveyedSource": "BAG pand 0363100012247643 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 31 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0001_000077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012247643 Stettineiland, water houses; 0363100012247642 Stettineiland, water houses; 0363100012247641 Stettineiland, water houses; 0363100012247640 Stettineiland, water houses; 0363100012247639 Stettineiland, water houses; 0363100012247638 Stettineiland, water houses; 0363100012247637 Stettineiland, water houses; 0363100012247636 Stettineiland, water houses; 0363100012247635 Stettineiland, water houses; 0363100012247634 Stettineiland, water houses; 0363100012247633 Stettineiland, water houses; 0363100012247632 Stettineiland, water houses; 0363100012247631 Stettineiland, water houses; 0363100012247630 Stettineiland, water houses; 0363100012247629 Stettineiland, water houses; 0363100012247628 Stettineiland, water houses; 0363100012247627 Stettineiland, water houses; 0363100012247626 Stettineiland, water houses; 0363100012247625 Stettineiland, water houses; 0363100012247624 Stettineiland, water houses; 0363100012247623 Stettineiland, water houses; 0363100012247622 Stettineiland, water houses; 0363100012247621 Stettineiland, water houses; 0363100012247620 Stettineiland, water houses; 0363100012247619 Stettineiland, water houses; 0363100012247618 Stettineiland, water houses; 0363100012247617 Stettineiland, water houses; 0363100012247616 Stettineiland, water houses; 0363100012247615 Stettineiland, water houses; 0363100012247614 Stettineiland, water houses; 0363100012247613 Stettineiland, water houses (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#7d8482",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#45454a",
+  "bronze": "#7b858a",
+  "canopyGlass": "#b7c8cb",
+  "brick": "#a9543c",
+  "concrete": "#dfdbcf",
+  "white": "#ece8dd",
+  "red": "#a83029",
+  "blue": "#2b3850",
+  "stone": "#a9a59b",
+  "greyBrick": "#6e4a47"
+ },
+ "attribution": {
+  "title": "Stettineiland, the north-western row by the Haparandaweg",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0001_000077/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

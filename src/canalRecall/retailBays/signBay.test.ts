@@ -106,3 +106,11 @@ test('a unit\'s word and door go on the bay that may have a door, not on a wider
   const p = withBays(() => bayFronts([bay(0, 5, 0, { door: false }), bay(6, 10, 0), bay(11, 16.5, 0, { door: false })], f as never, origin)).map(q => [q.front.word, !!q.front.noDoor, (q.front.chain as { shop?: string }).shop]);
   assert.deepEqual(p, [[undefined, true, 'Decathlon'], ['DECATHLON', false, undefined], [undefined, true, 'Decathlon']]);
 });
+
+test('a bay\'s own glass: one wide pane, a lower crossbar, and the photo\'s frame colour over the chain\'s (Carl Denig, Coolblue 2026-12-25)', () => {
+  const plain = front({}), wide = front({ glass: { paneM: 10, headM: 2, frame: '#e8e6de', lights: '#2c3230' } });
+  assert.ok(wide.length < plain.length, 'fewer uprights');
+  assert.deepEqual(front({ glass: undefined }), plain, 'absent: the same front');
+  const hexes = new Set(wide.map(t => (t as unknown as { hex?: string }).hex));
+  assert.ok(hexes.has('#e8e6de') && hexes.has('#2c3230'), [...hexes].join(' '));
+});

@@ -159,12 +159,12 @@ export function joinRow(q: ReturnType<typeof quayRow>, rings: number[][][], orde
  * A panelled leaf in a door opening made with `windowKinds().DOOR`: a tall field over a low one, so a street door reads as a door and
  * not as a black hole. It stands between the opening's back and its bars, from the sill to the transom (`bars` counts from the opening's foot).
  */
-export function doorLeaf(b: BuildingTools, F: FR, w: Win, col: Col) {
+export function doorLeaf(b: BuildingTools, F: FR, w: Win, col: Col, proud = 0.03) {
   const y0 = w.y[0] + 0.06, y1 = (w.o?.bars?.length ? w.y[0] + w.o.bars[0] : w.y[1]) - 0.06, lw = w.w - 0.2, h = y1 - y0, leaves = w.w > 1.35 ? 2 : 1;
   for (let k = 0; k < leaves; k++) {
     const pw = lw / leaves - (leaves > 1 ? 0.02 : 0), s = w.s + (k - (leaves - 1) / 2) * (lw / leaves);
     slab(b, F.f, s, y0, pw, h, 0.045, col, -0.205);
-    slab(b, F.f, s, y0 + 0.14, pw - 0.26, h * 0.3, 0.03, col, -0.16); slab(b, F.f, s, y0 + 0.14 + h * 0.3 + 0.13, pw - 0.26, h * 0.7 - 0.41, 0.03, col, -0.16);
+    slab(b, F.f, s, y0 + 0.14, pw - 0.26, h * 0.3, proud, col, -0.16); slab(b, F.f, s, y0 + 0.14 + h * 0.3 + 0.13, pw - 0.26, h * 0.7 - 0.41, proud, col, -0.16);
   }
 }
 /** A front's street doors: openings `windowKinds().DOOR` made (one pane, a list of bars, a dark back), 0.6 to 1.9 m wide. */
@@ -215,9 +215,9 @@ export function shopFrame(b: BuildingTools, F: FR, y: [number, number, number], 
 
 /** One opening of a front: `w` wide at `s`, between the heights `y`, made by `windowKinds`. */
 export const at = (s: number, w: number, y: [number, number], o: Win['o'], more: Partial<Win> = {}): Win => ({s, w, y, o, ...more});
-/** A live shop bay from `s0` to `s1`; with `sign`, the tenant's name hangs on the front's own fascia between those heights, `out` m from the wall. */
-export const shopBay = (s0: number, s1: number, y: [number, number], sign?: [number, number], out = 0.12): Win =>
-  retailBay((s0 + s1) / 2, s1 - s0, y, sign ? {signs: {main: {y0: sign[0], y1: sign[1], outM: out}}} : {});
+/** A live shop bay from `s0` to `s1`; with `sign`, the tenant's name hangs on the front's own fascia between those heights, `out` m from the wall; 'model' = the model letters the name itself. */
+export const shopBay = (s0: number, s1: number, y: [number, number], sign?: [number, number] | 'model', out = 0.12): Win =>
+  retailBay((s0 + s1) / 2, s1 - s0, y, sign === 'model' ? {signs: {}} : sign ? {signs: {main: {y0: sign[0], y1: sign[1], outM: out}}} : {});
 /** Flat brick heads and stone sills over a grid of windows. */
 export function headsAndSills(b: BuildingTools, F: FR, cols: number[], w: number, ys: [number, number][], head: Col, sill: Col) {
   for (const s of cols) for (const [y0, y1] of ys) { fan(b, F, s, y1, w, head, 0.24); slab(b, F.f, s, y0 - 0.1, w + 0.12, 0.1, 0.11, sill, 0); }

@@ -15,13 +15,15 @@ export const READ_FRONTS_FILE = 'read-fronts.json';
 export const READ_FRONTS_DEFAULT: boolean = true;
 
 /** Rows with balconies (0 = ground, [] = seen, none; null = not read), whether the roof shows a dormer, and a bay window. */
-export type ReadFront = { b: number[] | null; d: boolean | null; e?: boolean };
+export type ReadFront = { b: number[] | null; d: boolean | null; e?: boolean; /** Upper windows: small panes in a grid, or large ones. */ w?: 'small' | 'large' };
 /**
  * Whole rows of 1870-1944 read by eye, one photograph a row (scripts/look/prewar-fronts.ts): their homes by what the
  * front carries, as packed ids (look/packedIds.ts). `bare` is as good as the others: seen, and nothing there.
  */
 export interface ReadRows { bays: string; balconies: string; both: string; bare: string }
-export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows }
+export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows;
+  /** Packed ids of houses whose gable carries carving: `rich` a crest and vases (the monuments register names it), `crest` a carved attic over a cornice (seen on a photo). */
+  carving?: { rich: string; crest: string } }
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -36,6 +38,13 @@ function rowFront(rows: ReadRows, id: string): ReadFront | undefined {
     unpacked.set(rows, fronts);
   }
   return fronts.get(id.slice(-16));
+}
+type Carving = NonNullable<ReadFrontsTable['carving']>;
+const carvings = new WeakMap<Carving, Map<string, keyof Carving>>();
+function carvingRead(table: Carving, id: string): keyof Carving | undefined {
+  let of = carvings.get(table);
+  if (!of) { of = new Map(); for (const kind of ['rich', 'crest'] as const) for (const pand of unpackIds(table[kind] ?? '')) of.set(pand, kind); carvings.set(table, of); }
+  return of.get(id.slice(-16));
 }
 
 type FlagGlobals = { __canalRecallReadFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -57,12 +66,15 @@ interface Feature { properties: Record<string, unknown> }
 export function applyReadFronts(features: Feature[], table: ReadFrontsTable): number {
   let n = 0;
   for (const f of features) {
-    const id = String(f.properties?.id ?? ''), own = table.ids[id], row = table.rows && rowFront(table.rows, id);
+    const id = String(f.properties?.id ?? ''), carving = table.carving && carvingRead(table.carving, id);
+    if (carving) f.properties.readCarving = carving;
+    const own = table.ids[id], row = table.rows && rowFront(table.rows, id);
     if (!own && !row) continue;
     // A house's own reading beats its row's; only the row reading says anything of bay windows.
     const read: ReadFront = { b: own?.b ?? row?.b ?? null, d: own?.d ?? null, e: row?.e };
     if (read.e !== undefined) f.properties.readBay = read.e;
     if (read.b) f.properties.readBalconies = read.b;
+    if (own?.w) f.properties.readPanes = own.w;
     if (read.d !== null) f.properties.roofDormer = read.d;
     n++;
   }

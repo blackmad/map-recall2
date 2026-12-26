@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-20-22",
+ "pand": "0363100012176162",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-20-22-brief.md",
+ "signature": [
+  "h22",
+  "corner",
+  "h20"
+ ],
+ "walls": [
+  {
+   "tag": "w01-118",
+   "bearing": 118,
+   "lengthM": 15.1,
+   "centre": [
+    4.889618,
+    52.364555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00392",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h22",
+     "kind": "other",
+     "where": "22: red-brown brick with white stone bands, a deep white cornice on brackets and two dormers with arched lights under pediments",
+     "approxSizeM": [
+      11.4,
+      17.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "longBand, poly"
+    },
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "Keizersgracht 543: cut corner with a white oriel three floors high over the shop door and a pointed roof, twin windows under shell arches",
+     "approxSizeM": [
+      2.8,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "prisms, shellArch"
+    },
+    {
+     "id": "h20",
+     "kind": "other",
+     "where": "20 (1992): light brown brick, wide dark windows, a steel balcony, a sloping dark roof screen",
+     "approxSizeM": [
+      7.6,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "balcony"
+    },
+    {
+     "id": "k541",
+     "kind": "other",
+     "where": "Keizersgracht 539 and 541: old brick houses, one with a boxed white cornice, one with a bell gable, over white shop fronts",
+     "approxSizeM": [
+      7.5,
+      14.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "bellGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 11.3,
+   "centre": [
+    4.889487,
+    52.364528
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "id": "augustinuskerk-nieuwendam",
+ "pand": "0363100012120986",
+ "brief": "scripts/landmarks/augustinuskerk-nieuwendam-brief.md",
+ "signature": [
+  "aug-spire",
+  "aug-porch",
+  "aug-bells"
+ ],
+ "walls": [
+  {
+   "tag": "w01-105",
+   "bearing": 105,
+   "lengthM": 22.9,
+   "centre": [
+    4.9355125,
+    52.3915995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-285",
+   "bearing": 285,
+   "lengthM": 14.3,
+   "centre": [
+    4.9353435,
+    52.391824
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-285",
+   "bearing": 285,
+   "lengthM": 13.6,
+   "centre": [
+    4.9353165,
+    52.391672
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-195",
+   "bearing": 195,
+   "lengthM": 6.6,
+   "centre": [
+    4.935269,
+    52.3915315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00742",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "aug-spire",
+     "kind": "tower",
+     "where": "tall slate needle on a square skirt, open clock ring in front",
+     "approxSizeM": [
+      6.8,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002015_pano_0000_000208",
+     "how": "sheet"
+    },
+    {
+     "id": "aug-porch",
+     "kind": "other",
+     "where": "one tall pointed recess holding the oak doors and the great window",
+     "approxSizeM": [
+      3.4,
+      10.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002015_pano_0000_000208",
+     "how": "wall, glaze"
+    },
+    {
+     "id": "aug-bells",
+     "kind": "window-shape",
+     "where": "pairs of pointed bell openings with louvres",
+     "approxSizeM": [
+      1.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002015_pano_0000_000208",
+     "how": "lancet"
+    }
+   ]
+  },
+  {
+   "tag": "w05-15",
+   "bearing": 15,
+   "lengthM": 6,
+   "centre": [
+    4.9354125,
+    52.391879
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-188",
+   "bearing": 188,
+   "lengthM": 4.1,
+   "centre": [
+    4.9353445,
+    52.3915035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-195",
+   "bearing": 195,
+   "lengthM": 4,
+   "centre": [
+    4.9354425,
+    52.3915045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -123,6 +123,17 @@
    "name": "Buitenveldert",
    "shots": [
     {
+     "label": "Buitenveldert",
+     "lat": 52.33399717,
+     "lng": 4.86954782,
+     "view": "chase",
+     "at": [
+      4.868044,
+      52.33362,
+      68
+     ]
+    },
+    {
      "label": "ING House / Infinity",
      "lat": 52.33717,
      "lng": 4.85519,
@@ -142,17 +153,6 @@
       4.874983,
       52.332264,
       64
-     ]
-    },
-    {
-     "label": "Watertoren Amstelveenseweg",
-     "lat": 52.3361771,
-     "lng": 4.85644852,
-     "view": "chase",
-     "at": [
-      4.857279,
-      52.336181,
-      270
      ]
     },
     {
@@ -173,6 +173,17 @@
    "name": "Buitenveldert-West",
    "shots": [
     {
+     "label": "Buitenveldert",
+     "lat": 52.33399717,
+     "lng": 4.86954782,
+     "view": "chase",
+     "at": [
+      4.868044,
+      52.33362,
+      68
+     ]
+    },
+    {
      "label": "ING House / Infinity",
      "lat": 52.33717,
      "lng": 4.85519,
@@ -192,17 +203,6 @@
       4.874983,
       52.332264,
       64
-     ]
-    },
-    {
-     "label": "Watertoren Amstelveenseweg",
-     "lat": 52.3361771,
-     "lng": 4.85644852,
-     "view": "chase",
-     "at": [
-      4.857279,
-      52.336181,
-      270
      ]
     },
     {
@@ -323,28 +323,6 @@
    "name": "Da Costabuurt",
    "shots": [
     {
-     "label": "Bilderdijkstraat 37",
-     "lat": 52.37059203,
-     "lng": 4.87084123,
-     "view": "chase",
-     "at": [
-      4.870559,
-      52.369843,
-      13
-     ]
-    },
-    {
-     "label": "Bilderdijkstraat 87-97",
-     "lat": 52.36950099,
-     "lng": 4.87150428,
-     "view": "chase",
-     "at": [
-      4.870972,
-      52.368824,
-      26
-     ]
-    },
-    {
      "label": "Da Costakade 53-65",
      "lat": 52.37117112,
      "lng": 4.87259162,
@@ -353,6 +331,28 @@
       4.871776,
       52.371245,
       98
+     ]
+    },
+    {
+     "label": "Da Costakade 91-95",
+     "lat": 52.36977295,
+     "lng": 4.87257742,
+     "view": "chase",
+     "at": [
+      4.872515,
+      52.369325,
+      5
+     ]
+    },
+    {
+     "label": "De Clercqstraat 42-50",
+     "lat": 52.37124914,
+     "lng": 4.87083167,
+     "view": "chase",
+     "at": [
+      4.872257,
+      52.371306,
+      266
      ]
     },
     {
@@ -640,14 +640,14 @@
    "name": "Funenpark",
    "shots": [
     {
-     "label": "Het Funen, Cruquiuskade",
-     "lat": 52.36863952,
-     "lng": 4.93169551,
+     "label": "Funenpark 427, Amsterdam (Funenpark / Oostelijke Handelskade side)",
+     "lat": 52.3686743,
+     "lng": 4.9317865,
      "view": "chase",
      "at": [
-      4.932022,
-      52.367666,
-      348
+      4.932386,
+      52.369604,
+      201
      ]
     },
     {
@@ -667,6 +667,17 @@
    "slug": "gelderlandpleinbuurt",
    "name": "Gelderlandpleinbuurt",
    "shots": [
+    {
+     "label": "Buitenveldert",
+     "lat": 52.33399717,
+     "lng": 4.86954782,
+     "view": "chase",
+     "at": [
+      4.868044,
+      52.33362,
+      68
+     ]
+    },
     {
      "label": "OBA Buitenveldert",
      "lat": 52.33255346,
@@ -907,17 +918,6 @@
    "name": "Houthaven",
    "shots": [
     {
-     "label": "Haparandadam 2",
-     "lat": 52.39598414,
-     "lng": 4.88001399,
-     "view": "chase",
-     "at": [
-      4.880232,
-      52.396437,
-      196
-     ]
-    },
-    {
      "label": "Het 4e Gymnasium",
      "lat": 52.39419,
      "lng": 4.87309,
@@ -937,6 +937,17 @@
       4.88047,
       52.394625,
       97
+     ]
+    },
+    {
+     "label": "Pontsteiger",
+     "lat": 52.39322790632504,
+     "lng": 4.886177718796409,
+     "view": "chase",
+     "at": [
+      4.886023,
+      52.392189,
+      5
      ]
     },
     {
@@ -1207,14 +1218,14 @@
    "name": "Karlskrona-eiland",
    "shots": [
     {
-     "label": "Karlskrona-eiland centre",
-     "lat": 52.392052539999995,
-     "lng": 4.883749679999999,
+     "label": "Court at the Karlskrona side of Libau-eiland, round corners and waves",
+     "lat": 52.391746,
+     "lng": 4.8834089,
      "view": "chase",
      "at": [
-      4.883241,
-      52.392218,
-      118
+      4.884266,
+      52.391143,
+      319
      ]
     },
     {
@@ -1402,14 +1413,14 @@
    "name": "Libau-eiland",
    "shots": [
     {
-     "label": "Libau-eiland centre",
-     "lat": 52.39239746,
-     "lng": 4.88315496,
+     "label": "Libau-eiland, the timber warehouses",
+     "lat": 52.39262141,
+     "lng": 4.88364437,
      "view": "chase",
      "at": [
-      4.883432,
-      52.392081,
-      332
+      4.882123,
+      52.393021,
+      113
      ]
     },
     {
@@ -1480,14 +1491,25 @@
    "name": "Memeleiland",
    "shots": [
     {
-     "label": "Memeleiland, Houthavens",
-     "lat": 52.3922882,
-     "lng": 4.8820812,
+     "label": "Libau-eiland, park side",
+     "lat": 52.39227604,
+     "lng": 4.88187358,
      "view": "chase",
      "at": [
-      4.881346,
-      52.393128,
-      152
+      4.883432,
+      52.392081,
+      282
+     ]
+    },
+    {
+     "label": "Libau-eiland, U-block east",
+     "lat": 52.39317602,
+     "lng": 4.88385182,
+     "view": "chase",
+     "at": [
+      4.882743,
+      52.392576,
+      48
      ]
     },
     {
@@ -1597,14 +1619,25 @@
    "name": "Narva-eiland",
    "shots": [
     {
-     "label": "Narva-eiland, Houthavens",
-     "lat": 52.3931219,
-     "lng": 4.88106,
+     "label": "Narva-eiland 247036",
+     "lat": 52.39232905,
+     "lng": 4.88014022,
      "view": "chase",
      "at": [
-      4.88254,
-      52.39272,
-      294
+      4.879187,
+      52.392595,
+      115
+     ]
+    },
+    {
+     "label": "Narva-eiland 247038",
+     "lat": 52.39307114,
+     "lng": 4.88156404,
+     "view": "chase",
+     "at": [
+      4.88231,
+      52.392883,
+      292
      ]
     },
     {
@@ -2147,14 +2180,14 @@
      ]
     },
     {
-     "label": "Overtoom 390-398",
-     "lat": 52.3604257,
-     "lng": 4.86525694,
+     "label": "Overtoom 367-387",
+     "lat": 52.3595255,
+     "lng": 4.86318308,
      "view": "chase",
      "at": [
-      4.865097,
-      52.360875,
-      168
+      4.862196,
+      52.358997,
+      49
      ]
     },
     {
@@ -2336,25 +2369,25 @@
      ]
     },
     {
-     "label": "Houthavens",
-     "lat": 52.39267672,
-     "lng": 4.87853548,
+     "label": "De Nieuwe Houthaven, Revaleiland",
+     "lat": 52.39297392,
+     "lng": 4.87904038,
      "view": "chase",
      "at": [
-      4.878086,
-      52.39339,
-      159
+      4.877741,
+      52.393641,
+      130
      ]
     },
     {
-     "label": "Revaleiland 121-286 housing block",
-     "lat": 52.3936686,
-     "lng": 4.88035597,
+     "label": "Revaleiland, Houthavens",
+     "lat": 52.3936897,
+     "lng": 4.8802354,
      "view": "chase",
      "at": [
-      4.881893,
-      52.393412,
-      285
+      4.881706,
+      52.39332,
+      292
      ]
     },
     {
@@ -2881,14 +2914,25 @@
    "name": "Stettineiland",
    "shots": [
     {
-     "label": "Stettineiland centre",
-     "lat": 52.394274440000004,
-     "lng": 4.879696539999999,
+     "label": "Stettineiland, the north-western row by the Haparandaweg",
+     "lat": 52.3934902,
+     "lng": 4.87807221,
      "view": "chase",
      "at": [
-      4.880271,
-      52.394349,
-      258
+      4.877569,
+      52.3944,
+      161
+     ]
+    },
+    {
+     "label": "Stettineiland, the north-western row towards the IJ",
+     "lat": 52.39457288,
+     "lng": 4.88013218,
+     "view": "chase",
+     "at": [
+      4.878726,
+      52.395,
+      116
      ]
     },
     {
@@ -2920,14 +2964,14 @@
      ]
     },
     {
-     "label": "Nieuwendammerdijk: black gable and low white houses",
-     "lat": 52.38869635,
-     "lng": 4.94505026,
+     "label": "Nieuwendammerdijk 437, former church",
+     "lat": 52.38916901,
+     "lng": 4.94481786,
      "view": "chase",
      "at": [
-      4.945773,
-      52.389019,
-      234
+      4.945233,
+      52.389387,
+      229
      ]
     },
     {
@@ -3387,25 +3431,25 @@
    "name": "Wiborgeiland",
    "shots": [
     {
-     "label": "Wiborgeiland 76-171 housing row",
-     "lat": 52.3940991,
-     "lng": 4.87833156,
-     "view": "chase",
-     "at": [
-      4.87677,
-      52.394347,
-      105
-     ]
-    },
-    {
-     "label": "Wiborgeiland, Houthavens",
-     "lat": 52.3950821,
-     "lng": 4.880224,
+     "label": "Afzelia, five gables between two brick blocks",
+     "lat": 52.3950666,
+     "lng": 4.88021051,
      "view": "chase",
      "at": [
       4.880271,
       52.394349,
-      358
+      357
+     ]
+    },
+    {
+     "label": "Houthavenweg, the gabled block round the raised court",
+     "lat": 52.39358526,
+     "lng": 4.87708709,
+     "view": "chase",
+     "at": [
+      4.876851,
+      52.392754,
+      10
      ]
     },
     {

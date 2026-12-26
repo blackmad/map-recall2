@@ -7,7 +7,7 @@ import {cutGable, type GableOpening} from './shell-gable-fit';
 import {shutterLeaves, type ShutterOptions} from '../../src/canalRecall/landmarks/shutterLeaves';
 import {hoistBeamParts, type HoistBeamOptions} from '../../src/canalRecall/landmarks/hoistBeam';
 import * as T from 'three';
-import {RETAIL_BAY_DEFAULT_DEPTH_M, type SignSlots} from '../../src/canalRecall/retailBays/types';
+import {RETAIL_BAY_DEFAULT_DEPTH_M, type BayGlass, type SignSlots} from '../../src/canalRecall/retailBays/types';
 
 /**
  * Shared machinery for hand-modelled multi-front housing blocks on a 3DBAG LoD2.2 shell (lane hand-blocks-a-20261121),
@@ -102,8 +102,9 @@ export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: 
    * model-fixes-20261212; before, they were dropped without a word). `false` keeps the old drop for a front whose newly cut
    * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut. */
   bandCut?: boolean;
-  /** An opening split at a wall piece's end keeps one window's joinery: no jambs at the split, the bars at the whole window's places.
-   * Absent: each piece draws its own frame, two jambs side by side at the split, as before. */
+  /** An opening split at a wall piece's end keeps one window's joinery: no jambs at the split, the bars at the whole window's places
+   * (the default since 2026-12-25: David saw the white strip inside the windows of Prins Hendrikkade 101). `false`: each piece draws
+   * its own frame, two jambs side by side at the split. */
   joinSplit?: boolean};
 export type Src = {surfaces: Surface[]; nativeRing: number[][]; /** building index of every surface, in a block of several */ surfacePand?: number[]};
 
@@ -141,6 +142,8 @@ export type RetailBayOpts = {
   signs?: SignSlots;
   /** How far the shopfront stands behind the pand's outline (an arcade): its business is then looked for that much further out. */
   setbackM?: number; pavementM?: number;
+  /** How the photo divides the glass (retailBays/types.ts BayGlass). */
+  glass?: BayGlass;
   door?: false;
 };
 /** The bay's default void depth (m); the contract's RETAIL_BAY_DEFAULT_DEPTH_M (src/canalRecall/retailBays/types.ts). */
@@ -171,7 +174,7 @@ export type CutRetailBay = {
   depthM: number; askedDepthM: number;
   /** The colour of the wall band the bay is cut in (the pui paint the model draws around it). */
   wallCol: Col;
-  paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number; /** The pavement before the bay over the model's zero (retailBays/types.ts). */ pavementM?: number; /** The photos show glass and no way in (retailBays/types.ts). */ door?: false;
+  paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number; /** The pavement before the bay over the model's zero (retailBays/types.ts). */ pavementM?: number; glass?: BayGlass; /** The photos show glass and no way in (retailBays/types.ts). */ door?: false;
   /** The pand whose tenant is drawn in the bay, where that is not the pand the bay stands in (one business over two houses). */
   tenantPand?: string;
 };
@@ -202,6 +205,7 @@ export function faceRetailBay(b: BuildingTools, F: Face, t0: number, t1: number,
     ...(opts.canopySoffitM !== undefined ? {canopySoffitM: opts.canopySoffitM} : {}),
     ...(opts.signs ? {signs: opts.signs} : {}),
     ...(opts.setbackM ? {setbackM: opts.setbackM} : {}), ...(opts.pavementM ? {pavementM: opts.pavementM} : {}),
+    ...(opts.glass ? {glass: opts.glass} : {}),
     ...(opts.door === false ? {door: opts.door} : {}),
   };
   RETAIL_BAYS.push(bay);
@@ -458,7 +462,7 @@ function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win,
 function surveyLog(F: Face, t: number, win: Win, o: OpenOpts) {
   const a = at(F, t - win.w / 2, 0, 0), c = at(F, t + win.w / 2, 0, 0);
   console.log('RETAIL_BAY_SURVEY ' + JSON.stringify({front: BAY_FRONT, s: +win.s.toFixed(3), w: +win.w.toFixed(3), y: win.y, a: [a[0], a[2]], b: [c[0], c[2]],
-    n: [F.f.n[0], F.f.n[1]], bay: !!win.bay, glass: o.glass ?? null, cols: o.cols ?? null}));
+    n: [F.f.n[0], F.f.n[1]], bay: !!win.bay, glass: null, cols: o.cols ?? null}));
 }
 /** Clamps an open retail bay's depth inside the shell (`o.depth` is set to the clamped depth) and records the cut. */
 function registerBay(F: Face, t: number, win: Win, o: OpenOpts) {
@@ -720,7 +724,7 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
       // an opening split by a wall piece's end (an across gable's front takes a vertex under its ridge): the piece holding its
       // middle hangs both leaves at the whole opening's jambs, the other pieces none
       const split = win.shutters && c - a < win.w - 1e-6 ? {shutters: undefined} : {};
-      const part = F.joinSplit && c - a < win.w - 1e-6 ? {part: {ends: [a > win.s - win.w / 2 + 1e-6, c < win.s + win.w / 2 - 1e-6] as [boolean, boolean], t: win.s - s0 - p0, w: win.w}} : undefined;
+      const part = F.joinSplit !== false && c - a < win.w - 1e-6 ? {part: {ends: [a > win.s - win.w / 2 + 1e-6, c < win.s + win.w / 2 - 1e-6] as [boolean, boolean], t: win.s - s0 - p0, w: win.w}} : undefined;
       const made = cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(part ?? (cols ? {cols} : {}))}, ...head, ...split}, o.defaults ?? {}, F.bandCut !== false);
       if (made && (isEntrance(win) || isStoopDoor(win))) ENTERED.add(seg);
       if (win.shutters && 'shutters' in split && a <= win.s && win.s < c) drawShutters(b, faceAt(win.y[0] + 0.01), win.s - s0 - p0, win.w, win.y, win.shutters);

@@ -55,6 +55,22 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -90.00277400738435,
+    "materialOverrides": {
+      "brick": "#8e6050",
+      "ochre": "#b89268",
+      "red": "#7d4a3c",
+      "stone": "#8d867b",
+      "concrete": "#a3a8a4",
+      "greyBrick": "#e9e6dc",
+      "white": "#e9e6dc",
+      "dark": "#363e43",
+      "copper": "#30383c",
+      "bronze": "#4b565d",
+      "glass": "#4a5a62",
+      "slate": "#5f6365",
+      "gold": "#b07256",
+      "blue": "#3f7f8e"
+    },
     "attribution": {
       "title": "Zuiveringshal West \u00b7 Fabrique des Lumi\u00e8res",
       "author": "Map Recall",
@@ -106,6 +122,19 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -180.00518176963328,
+    "materialOverrides": {
+      "brick": "#8e6050",
+      "ochre": "#b89268",
+      "red": "#7d4a3c",
+      "stone": "#8d867b",
+      "concrete": "#a3a8a4",
+      "greyBrick": "#e9e6dc",
+      "dark": "#363e43",
+      "bronze": "#454e54",
+      "glass": "#4a5a62",
+      "slate": "#5f6365",
+      "gold": "#b07256"
+    },
     "attribution": {
       "title": "Amsterdam in Motion \u00b7 Zuiveringshal Oost",
       "author": "Map Recall",
