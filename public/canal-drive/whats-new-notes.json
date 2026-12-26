@@ -2,57 +2,6 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
-      "date": "2026-12-25",
-      "title": "The Dirk on the Mercatorplein",
-      "text": "The big corner on the Mercatorplein has its real building from 1927: brick bays over concrete arches, balconies along the front, a row of white windows under the roof, and the Dirk van den Broek with its shelves in view. The gate and the shops on the Jan Evertsenstraat are there too.",
-      "where": [
-        4.85208,
-        52.36986
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-square-before.jpg",
-          "alt": "A plain brown block",
-          "caption": "The square — Before"
-        },
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-square-after.jpg",
-          "alt": "Balconies, brick bays over concrete arches and the red Dirk letters",
-          "caption": "The square — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-gate-before.jpg",
-          "alt": "A plain brick front",
-          "caption": "The gate — Before"
-        },
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-gate-after.jpg",
-          "alt": "The gate in the brick front with shops beside it",
-          "caption": "The gate — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-north-before.jpg",
-          "alt": "A plain brick row",
-          "caption": "Jan Evertsenstraat — Before"
-        },
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-north-after.jpg",
-          "alt": "Brown brick, bay windows and a band of glass blocks",
-          "caption": "Jan Evertsenstraat — After"
-        },
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-wing-before.jpg",
-          "alt": "A plain brick wall",
-          "caption": "The car-free street — Before"
-        },
-        {
-          "src": "whats-new/2026-12-25-mercatorplein-wing-after.jpg",
-          "alt": "Red brick with rows of white windows and a white bay",
-          "caption": "The car-free street — After"
-        }
-      ]
-    },
-    {
       "date": "2026-12-26",
       "title": "All the tools in one place, in one look",
       "text": "The pages where you build a house, turn a model or compare shopfronts now stand together on this page, each with a picture and a line about what you can do there. New among them is the Room shuffler: look into made-up homes, grand homes and shops, and change the couch, the lamp or the wall. They all have the same bar on top, the same letters and the same buttons, on a phone too. Two of them were broken and work again: the trees were black, and the parks lay under a plain blue sheet.",
@@ -305,6 +254,78 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The towers by the Uitdammerdijk are holiday cabins",
+      "text": "The tall blank boxes beside the dike near Durgerdam turned out to be real holiday cabins, about 3 metres high. They now have a pitched roof where it was measured, a door and windows, and the slope of the dike no longer pushes them up. The same goes for four more rows of cabins on the water, 179 in all. Another 186 small buildings beside a dike or bank stand lower too. The colours and the side with the door are guesses.",
+      "where": [
+        5.01845,
+        52.3866
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-uitdammerdijk-cabins-before.jpg",
+          "alt": "A row of tall blank brown boxes beside a path",
+          "caption": "Uitdammerdijk campsite — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-uitdammerdijk-cabins-after.jpg",
+          "alt": "A row of small cabins with pitched roofs, doors and windows",
+          "caption": "Uitdammerdijk campsite — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Dirk on the Mercatorplein",
+      "text": "The big corner on the Mercatorplein has its real building from 1927: brick bays over concrete arches, balconies along the front, a row of white windows under the roof, and the Dirk van den Broek with its shelves in view. The gate and the shops on the Jan Evertsenstraat are there too.",
+      "where": [
+        4.85208,
+        52.36986
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-square-before.jpg",
+          "alt": "A plain brown block",
+          "caption": "The square — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-square-after.jpg",
+          "alt": "Balconies, brick bays over concrete arches and the red Dirk letters",
+          "caption": "The square — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-gate-before.jpg",
+          "alt": "A plain brick front",
+          "caption": "The gate — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-gate-after.jpg",
+          "alt": "The gate in the brick front with shops beside it",
+          "caption": "The gate — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-north-before.jpg",
+          "alt": "A plain brick row",
+          "caption": "Jan Evertsenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-north-after.jpg",
+          "alt": "Brown brick, bay windows and a band of glass blocks",
+          "caption": "Jan Evertsenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-wing-before.jpg",
+          "alt": "A plain brick wall",
+          "caption": "The car-free street — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-mercatorplein-wing-after.jpg",
+          "alt": "Red brick with rows of white windows and a white bay",
+          "caption": "The car-free street — After"
         }
       ]
     },

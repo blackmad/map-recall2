@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Holiday cabins are cabins, and a dike lifts no small building (2026-12-25)
+
+- Seen from the Uitdammerdijk (52.38660, 5.01845, 199°): a row of tall blank towers on the campsite. They are real cabins, 14 to 26 m² and 3 m high
+  (register, 3DBAG and the PDOK aerial photo agree). Two faults made towers of them.
+- **Look:** by size they were garden sheds, so blank boxes. `gardenSheds.ts HOLIDAY_PARKS` names five parks by the water (Uitdammerdijk three times, Muiderberg,
+  Nieuwe Meer; 179 cabins), found by grouping free-standing small pands with pitched roofs and looking at each group from the air. `allotmentHouses.ts` draws them with
+  their measured eaves and ridge, windows and a door. Which end has the door, and the colours, are guesses. Garages and allotment huts stay as they were.
+- **Height:** `frontBase` set a building on the 90th percentile of the ground around it, which on a dike is the slope: 0.6 to 1 m under the cabins, over 2 m elsewhere. For footprints
+  under 45 m² raised over 0.4 m, samples on ground steeper than 1 in 5 no longer count. 186 buildings come down by over 0.25 m, 54 by over 1 m; low buildings
+  raised by over half their height fall from 150 to 129. The cost: 143 more small buildings have some wall over 0.3 m in the slope, as on a real bank.
+- `audit-building-fronts.ts --check` counts the lifted ones (ceiling 129) and names two cabins; the named part runs inside `check:ground-spots`.
 ## Grand rooms in the costly neighbourhoods (2026-12-25)
 
 - **David:** "interiors: we should also have some fancy ones for the fancy neighborhoods". Homes there now have panelled walls, a stucco ceiling, a chandelier, pointed parquet and gilt frames, in one of six rooms:
