@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Hedges and geraniums with photographed leaves (2026-12-26)
+
+- **Why:** David on the first new hedges and window boxes (PR 897, never landed): "hedges bad, new flowers bad". Beside street photos the drawn small leaves read as even noise on a razor-sharp block, and the
+  flowers as ragged blotches on a mossy lump. A real hedge has leaves you can tell apart, dark gaps, loose shoots and a light top; real geraniums are many small round heads on stems above their leaves.
+- **How:** David picked hedge A and flowers A out of three versions of each, photographed in the game beside a street photo. The leaves are cut from the pictures of two CC0 models of Poly Haven and laid together
+  as clumps (`scripts/free-plants/photo-leaves.py` writes `photo-leaves.png`, which takes the place of the kit's flowers in `fronts.webp`). `Bed.hedge()` in `build-fronts.ts` is a closed bevelled wall of leaves with
+  loose clumps over it, in metres, so leaves are as big on a planter as on a long hedge. `Bed.geraniums()` and `windowBox()` make the flowers.
+- **Where:** café planters (own shape `cafe-hedge/near`), the city's 13,801 hedges (half of their bed's green comes through), front garden hedges and beds, flower pots, every window box.
+- The leaves on a planter take the furniture's `polygonOffset`; without it the green block under them drew an olive edge through the leaves.
+
 ## Elandsgracht 13 (2026-12-26)
 
 - **Elandsgracht 7-13, Prinsengracht 300-302 and the lane at 6-8** (0363100012173863): one Albert Heijn behind five houses that BAG counts as one building. The game drew

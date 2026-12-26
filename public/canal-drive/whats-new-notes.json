@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Hedges and geraniums that look planted",
+      "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
+      "where": [
+        4.897849,
+        52.373601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-before.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, before",
+          "caption": "Bulldog, Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.06,
+              0.63,
+              0.88,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-after.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, now with photographed leaves",
+          "caption": "Bulldog, Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-before.jpg",
+          "alt": "A window box with orange geraniums on a brick house, before",
+          "caption": "Nieuwe Ridderstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.38,
+              0.42,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-after.jpg",
+          "alt": "A window box with orange geraniums on a brick house, now with photographed leaves",
+          "caption": "Nieuwe Ridderstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-before.jpg",
+          "alt": "A long hedge along the pavement in front of houses, before",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.2,
+              0.72,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-after.jpg",
+          "alt": "A long hedge along the pavement in front of houses, now with photographed leaves",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Albert Heijn on the Elandsgracht",
       "text": "The supermarket on the Elandsgracht hides behind five different old houses, and now you can see them: three white gables, a dark brick house over the entrance, a neck gable with stone scrolls on the Prinsengracht, and garage doors in the lane behind.",
       "where": [
