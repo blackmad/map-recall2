@@ -29,7 +29,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { buildCell, type BuiltCell, type CellInput, type PackedMesh } from '../../src/canalRecall/ownGround/groundCell.ts';
-import { CLASS_COLOUR, FAULT_COLOUR, STEPS_HALF_M, SURVEY_CLASSES, drawnRaster, fillRings, judge, nearLines, pavedOnGrass, picture, rasterOf, surveyRaster, worstSpots, type Raster } from '../../src/canalRecall/ownGround/groundSurvey.ts';
+import { CLASS_COLOUR, FAULT_COLOUR, STEPS_HALF_M, SURVEY_CLASSES, drawnRaster, fillRings, underNeighbours, judge, nearLines, pavedOnGrass, picture, rasterOf, surveyRaster, worstSpots, type DrawnRaster, type Raster } from '../../src/canalRecall/ownGround/groundSurvey.ts';
 import { photoOf } from './aerial-photo.ts';
 import { decodeRoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
 import { groundPieces, PIECES_RES_M, type Piece as GroundPiece } from '../../src/canalRecall/ownGround/groundPieces.ts';
@@ -91,7 +91,7 @@ const NEAR_M = 15, NOT_RIDDEN = /^(steps|footway|motorway|motorway_link|corridor
 /**
  * The small pieces, on a raster twice as fine as the areas'. Only what stands in this cell counts for it, and no bridge
  * from next door: where one hides half a lawn, the half left over is not a broken piece. */
-function smallPieces(store: GroundStore, key: string, input: CellInput, cell: BuiltCell, steps: readonly (readonly [number, number][])[]): GroundPiece[] {
+async function smallPieces(store: GroundStore, key: string, input: CellInput, cell: BuiltCell, steps: readonly (readonly [number, number][])[], fresh: () => Promise<GroundStore>): Promise<GroundPiece[]> {
   const r = rasterOf(store.cellRect(key), PIECES_RES_M), s = surveyRaster(input, r), d = drawnRaster(cell, r), relief = (x: number, y: number) => store.surface.relief(x, y);
   const q = judge(r, s, d, relief, nearLines(r, steps, STEPS_HALF_M)), own = input.roads ? decodeRoadCell(input.roads) : null;
   const around = [...new Map([input.roads, ...(input.roadsAround ?? [])].flatMap(c => (c ? [[c.key, c] as const] : []))).values()].flatMap(c => decodeRoadCell(c).surfaces);
@@ -100,7 +100,35 @@ function smallPieces(store: GroundStore, key: string, input: CellInput, cell: Bu
   // A 5 m square of the land grid is drawn by the cell of its middle: along the cell's edge that is the neighbour's.
   const [ex0, ey0, ex1, ey1] = store.cellRect(key), mid = (v: number) => (Math.floor(v / LAND_GRID_M) + 0.5) * LAND_GRID_M;
   for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) { const x = mid(r.x0 + (i + 0.5) * r.res), y = mid(r.y0 + (j + 0.5) * r.res); if (x < ex0 || x >= ex1 || y < ey0 || y >= ey1) elsewhere[j * r.w + i] = 1; }
-  return groundPieces(cell, r, s, d, q.drawn, q.fault.mismatch, around, own?.kerbs ?? [], relief, builtRaster(r), elsewhere).filter(p => p.x >= r.x0 && p.y >= r.y0 && p.x < r.x0 + r.w * r.res && p.y < r.y0 + r.h * r.res);
+  const built = builtRaster(r), count = (d: DrawnRaster, drawn: Uint8Array, wrong: Uint8Array) => groundPieces(cell, r, s, d, drawn, wrong, around, own?.kerbs ?? [], relief, built, elsewhere).filter(p => p.x >= r.x0 && p.y >= r.y0 && p.x < r.x0 + r.w * r.res && p.y < r.y0 + r.h * r.res);
+  const pieces = count(d, q.drawn, q.fault.mismatch), over = await neighbourGround(key, input, pieces.filter(p => p.kind === 'shard'), fresh);
+  if (!over.length) return pieces;
+  const seen = underNeighbours(r, s, d, q.drawn, q.fault.mismatch, over);
+  return [...pieces.filter(p => p.kind !== 'shard'), ...count(seen.d, seen.drawn, seen.wrong).filter(p => p.kind === 'shard')];
+}
+
+/** Metres round a loose patch in which a neighbour's ground is read; the largest patch is LOOSE_MAX_M2. */
+const PATCH_WINDOW_M = 10;
+/** The cell last built for each neighbour: the patches along an edge ask for the same ones. */
+const builtNear = new Map<string, BuiltCell>();
+/**
+ * The ground that neighbours draw over this cell's loose patches. A street polygon is drawn whole by the cell of its middle, so
+ * along an edge a neighbour's road can lie over what this cell draws, and the patch under it is not seen. A neighbour is
+ * built only where one of its polygons reaches a patch.
+ */
+async function neighbourGround(key: string, input: CellInput, patches: readonly GroundPiece[], fresh: () => Promise<GroundStore>): Promise<{ r: Raster; d: DrawnRaster }[]> {
+  const out: { r: Raster; d: DrawnRaster }[] = [];
+  for (const c of input.roadsAround ?? []) {
+    if (!c || c.key === key) continue;
+    const boxes = decodeRoadCell(c).surfaces.map(q => q.rings[0]).filter(g => g.length).map(g => [Math.min(...g.map(p => p[0])), Math.min(...g.map(p => p[1])), Math.max(...g.map(p => p[0])), Math.max(...g.map(p => p[1]))]);
+    const near = patches.filter(p => boxes.some(b => p.x > b[0] - 2 && p.x < b[2] + 2 && p.y > b[1] - 2 && p.y < b[3] + 2));
+    if (!near.length) continue;
+    let cell = builtNear.get(c.key);
+    if (!cell) { cell = buildCell(await (await fresh()).cellInput(c.key, 0)); if (builtNear.size >= 3) builtNear.delete(builtNear.keys().next().value!); builtNear.set(c.key, cell); }
+    const snap = (v: number) => Math.round(v / PIECES_RES_M) * PIECES_RES_M;
+    for (const p of near) { const w = rasterOf([snap(p.x) - PATCH_WINDOW_M, snap(p.y) - PATCH_WINDOW_M, snap(p.x) + PATCH_WINDOW_M, snap(p.y) + PATCH_WINDOW_M], PIECES_RES_M); out.push({ r: w, d: drawnRaster(cell, w) }); }
+  }
+  return out;
 }
 
 /** Built once a process: a cell's bridges can reach into several others. */
@@ -136,7 +164,7 @@ async function measure(store: GroundStore, key: string, pieces: readonly Piece[]
   const at = (x: number, y: number): [number, number] => { const [lng, lat] = fromLocal(x, y); return [+lat.toFixed(6), +lng.toFixed(6)]; };
   const spots: CellReport['spots'] = worstSpots(r, s, d, { ...q.fault, ...(grass ? { grass } : {}) }, job.worst).map(w => ({ fault: w.fault, m2: Math.round(w.m2), at: at(w.x, w.y), what: w.what, cell: key }));
   for (const { row } of blocked) spots.push({ fault: 'blocked', m2: +Math.max(...Object.values(row.across).map(a => a.m)).toFixed(1), at: [+row.at[1].toFixed(6), +row.at[0].toFixed(6)], what: `${row.highway} ${row.name} w${row.way} under ${row.deck}: ${Object.keys(row.across).join(', ')}`, cell: key });
-  const small = smallPieces(store, key, input, cell, stepWays), sizes = Object.fromEntries(PIECE_KINDS.map(k => [k, Math.round(small.reduce((t, p) => t + (p.kind === k ? p.size : 0), 0))]));
+  const small = await smallPieces(store, key, input, cell, stepWays, fresh), sizes = Object.fromEntries(PIECE_KINDS.map(k => [k, Math.round(small.reduce((t, p) => t + (p.kind === k ? p.size : 0), 0))]));
   const rideable = nearLines(r, [input.osm, ...input.osmAround].flatMap(o => o?.ways ?? []).filter(w => w.tags.highway && !NOT_RIDDEN.test(w.tags.highway)).map(w => w.g.map(p => toLocal(p[0], p[1]) as [number, number])), NEAR_M);
   const list = small.map((p): SmallPiece => ({ kind: p.kind, size: +p.size.toFixed(2), at: at(p.x, p.y), what: p.what, near: rideable[Math.min(r.h - 1, Math.floor((p.y - r.y0) / r.res)) * r.w + Math.min(r.w - 1, Math.floor((p.x - r.x0) / r.res))] === 1, cell: key }));
   for (const k of PIECE_KINDS) for (const p of small.filter(q => q.kind === k).sort((a, b) => b.size - a.size).slice(0, job.worst)) spots.push({ fault: k, m2: +p.size.toFixed(1), at: at(p.x, p.y), what: p.what, cell: key });

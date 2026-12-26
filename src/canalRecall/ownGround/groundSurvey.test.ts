@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawnRaster, fillRings, judge, nearLines, pavedOnGrass, rasterOf, surveyRaster, worstSpots } from './groundSurvey';
+import { drawnRaster, fillRings, judge, nearLines, pavedOnGrass, rasterOf, surveyRaster, underNeighbours, worstSpots } from './groundSurvey';
 import { encodeLine } from './parks';
 import { judgeCounters, shardOf, type Counters } from '../../../scripts/own-ground/ground-survey';
 
@@ -136,6 +136,19 @@ test('a bridge the neighbour cell draws hides the slope under it; level with the
   assert.ok(open.steep > 1000); assert.ok(under.steep <= open.steep - 300 && under.steep >= open.steep - 500, `${open.steep} -> ${under.steep}`);
   assert.equal(under.mismatch, 0, 'the street under it is still drawn');
   assert.deepEqual(judged([quad(box(0, 10, 40, 20), 0, 12)]), open);
+});
+
+test('a patch is judged by the neighbour\'s ground where that lies over it, and only there', () => {
+  // The survey has a street; this cell draws grass, the neighbour its asphalt over one strip and, further on, under the grass.
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }]), d = drawn({ lawn: quad(all, 1) }), q = judge(r, s, d, flat);
+  const near = rasterOf([10, 10, 20, 20], r.res), over = (l: string, z: number) => underNeighbours(r, s, d, q.drawn, q.fault.mismatch, [{ r: near, d: drawnRaster({ layers: { [l]: quad(all, z) }, mask: null } as never, near) }]);
+  const wrong = (m: Uint8Array) => m.reduce((n, v) => n + v, 0) * r.res * r.res;
+  assert.equal(wrong(q.fault.mismatch) - wrong(over('asphalt', 1.2).wrong), 100, 'the road lies over the grass inside its window');
+  assert.equal(wrong(over('asphalt', 0.5).wrong), wrong(q.fault.mismatch), 'a road under the grass is not seen');
+  const paved = over('paving', 1.2);
+  assert.equal(wrong(paved.wrong), wrong(q.fault.mismatch), 'the wrong surface from next door stays a fault');
+  assert.notDeepEqual(paved.d.layer, d.layer, 'and is named by what is seen');
+  assert.deepEqual(q.drawn, judge(r, s, d, flat).drawn, 'the cell\'s own reading is left as it was');
 });
 
 test('the shards of a city run hold every cell once', () => {

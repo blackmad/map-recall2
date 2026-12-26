@@ -172,6 +172,26 @@ export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster,
   return { layer, z, low, under, gap: gaps };
 }
 
+/**
+ * The cell as seen with its neighbours' ground over it: each part of `over` is a neighbour drawn on a small raster of the same
+ * grid. Where it is level with this cell's ground or above it, it is what a rider sees, and it is held against the survey.
+ */
+export function underNeighbours(r: Raster, s: Pick<SurveyRaster, 'cls'>, d: DrawnRaster, drawn: Uint8Array, wrong: Uint8Array, over: readonly { r: Raster; d: DrawnRaster }[]): { d: DrawnRaster; drawn: Uint8Array; wrong: Uint8Array } {
+  const out = { d: { ...d, layer: d.layer.slice(), z: d.z.slice() }, drawn: drawn.slice(), wrong: wrong.slice() };
+  for (const o of over) {
+    const di = Math.round((o.r.x0 - r.x0) / r.res), dj = Math.round((o.r.y0 - r.y0) / r.res);
+    for (let j = 0; j < o.r.h; j++) for (let i = 0; i < o.r.w; i++) {
+      const x = i + di, y = j + dj, q = j * o.r.w + i, k = y * r.w + x;
+      if (x < 0 || y < 0 || x >= r.w || y >= r.h || o.d.layer[q] === 255 || (out.d.layer[k] !== 255 && o.d.z[q] < out.d.z[k] - TIE_M)) continue;
+      const c = C[LAYER_CLASS[GROUND_LAYERS[o.d.layer[q]]]!];
+      if (c === C.none) continue;
+      out.d.layer[k] = o.d.layer[q]; out.d.z[k] = o.d.z[q]; out.drawn[k] = c;
+      if (c === s.cls[k]) out.wrong[k] = 0;
+    }
+  }
+  return out;
+}
+
 /** Samples within `half` of a line. */
 export function nearLines(r: Raster, lines: readonly (readonly Vec2[])[], half: number): Uint8Array {
   const out = new Uint8Array(r.w * r.h);
