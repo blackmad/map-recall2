@@ -7,8 +7,10 @@
 export type BikeV = [number, number, number];
 export type BikePart = 'frame' | 'dark' | 'saddle' | 'tyre' | 'chrome' | 'crate';
 export interface BikeTri { part: BikePart; p: [BikeV, BikeV, BikeV] }
-/** `near` has round tubes, rims and spokes; `far` flat tubes and plain tyres. */
-export type BikeLevel = 'near' | 'far';
+/** `near` has round tubes, rims and spokes; `far` flat tubes and plain tyres. `show` is `near` with wheels too round to
+ *  see a corner in (David 2026-12-23: "can we really not model circles"), for the one or two bikes before a shop; `window`, behind
+ *  its glass, is `far` with round wheels. */
+export type BikeLevel = 'show' | 'near' | 'window' | 'far';
 
 /** Wheel radius, half the wheelbase, the tyre's width and depth, the bars' width across. */
 export const CITY_BIKE = { r: 0.36, axle: 0.58, tyreW: 0.07, tyreD: 0.055, bars: 0.56 } as const;
@@ -57,9 +59,9 @@ export function wheelTris(cx: number, r: number, sides: number): BikeTri[] { con
 const cache = new Map<string, readonly BikeTri[]>();
 export function cityBike(level: BikeLevel, crate = false): readonly BikeTri[] {
   const key = level + crate, had = cache.get(key); if (had) return had;
-  const s = new Parts(), near = level === 'near', { r: R, axle: A, bars } = CITY_BIKE;
+  const s = new Parts(), near = level === 'show' || level === 'near', show = level === 'show', { r: R, axle: A, bars } = CITY_BIKE;
   for (const x of [-A, A]) {
-    wheel(s, x, R, R, near ? 14 : 9, near);
+    wheel(s, x, R, R, show ? 24 : level === 'window' ? 20 : near ? 14 : 9, near);
     if (near) for (let k = 0; k < 4; k++) { const a = (k + 0.5) / 4 * Math.PI, c = Math.cos(a) * 0.29, z = Math.sin(a) * 0.29; s.flat([x - c, 0, R - z], [x + c, 0, R + z], 0.007, 'chrome'); }
   }
   const tube = (a: BikeV, b: BikeV, w: number, part: BikePart) => near ? s.tube(a, b, w, part) : s.flat(a, b, w, part);
@@ -72,7 +74,7 @@ export function cityBike(level: BikeLevel, crate = false): readonly BikeTri[] {
   // The chain case on the right, mudguards round the tyres, the carrier with its struts.
   if (near) s.box(-0.62, -0.04, -0.085, -0.06, 0.26, 0.4, 'dark'); else s.flat([-0.62, -0.06, 0.33], [-0.04, -0.06, 0.33], 0.14, 'dark');
   const guard = (x: number, from: number, to: number, n: number) => s.turned(x, R, [[R + 0.025, -0.036, 'dark'], [R + 0.025, 0.036, 'dark']], n, from, to);
-  guard(-A, 0.15, 2.95, near ? 6 : 3); guard(A, 0.75, 2.55, near ? 4 : 2);
+  guard(-A, 0.15, 2.95, show ? 14 : near ? 6 : 3); guard(A, 0.75, 2.55, show ? 9 : near ? 4 : 2);
   if (near) { s.box(-0.9, -0.36, -0.065, 0.065, 0.775, 0.795, 'dark'); legs([-0.8, 0, 0.775], [-A, 0, R], 0.02, 'dark'); }
   else s.sheet([-0.9, -0.065, 0.785], [-0.36, -0.065, 0.785], [-0.36, 0.065, 0.785], [-0.9, 0.065, 0.785], 'dark');
   // Saddle, upright bars with their grips swept back, lamp.

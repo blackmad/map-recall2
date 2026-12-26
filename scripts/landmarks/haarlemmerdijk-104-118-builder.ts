@@ -49,7 +49,7 @@ export function buildHaarlemmerdijk104118(_w: number, _d: number, b: BuildingToo
   // ---- 116
   const H116 = q.house(rings[3], X[1], X[2]), b116 = [1.42, 3.12], y116 = [pair(4.02, 5.64), pair(6.52, 8.12), pair(8.7, 10.28)];
   const f116 = front('n223', H116.L, [[3.72, C.white], [99, C.b116]], [...cells(b116, 1.16, y116, SASHD(2, 2)), at(1.3, 0.64, [0.1, 2.1], DOORD(1.98)), shopBay(1.95, 4.12, [0.42, 2.24], [2.36, 2.62])], (t, F) => {
-    lightRow(t, F, 0.86, 4.12, 2.76, 3.28, 7, {frame: C.green, light: C.dark}, 0.04); slab(t, F.f, 2.49, 2.7, 3.36, 0.07, 0.1, C.green, 0); slab(t, F.f, 2.49, 3.29, 3.36, 0.07, 0.1, C.green, 0); longBand(t, F, 0, F.len, 3.66, 3.78, 0.13, C.hard); slab(t, F.f, 0.2, 0.03, 0.34, 10.2, 0.05, C.hard, 0);
+    lightRow(t, F, 0.86, 4.12, 2.76, 3.28, 7, {frame: C.green, light: 'glass'}, 0.04); slab(t, F.f, 2.49, 2.7, 3.36, 0.07, 0.1, C.green, 0); slab(t, F.f, 2.49, 3.29, 3.36, 0.07, 0.1, C.green, 0); longBand(t, F, 0, F.len, 3.66, 3.78, 0.13, C.hard); slab(t, F.f, 0.2, 0.03, 0.34, 10.2, 0.05, C.hard, 0);
     slab(t, F.f, 3.04, 0.04, 2.2, 0.38, 0.06, C.hard, 0); for (const s of [1.89, 4.18]) slab(t, F.f, s, 0.5, 0.09, 1.8, 0.08, C.white, 0); for (const s of [1.3]) slab(t, F.f, s, 2.1, 0.78, 0.14, 0.09, C.white, 0);
     headsAndSills(t, F, b116, 1.16, y116, C.b116, C.white); for (const s of b116) for (const y of y116) surround(t, F, s, 1.16, y, C.white);
     entablature(t, F, [10.44, 10.86, 11.4], C.white, {proj: 0.66}); longBand(t, F, 0, F.len, 10.3, 10.44, 0.1, C.white); for (const s of [1.42, 3.12]) slab(t, F.f, s, 10.6, 1.2, 0.2, 0.1, C.white, 0); drawHoistBeam(t, F, 2.3, 11.6, {c: C.white, reach: 1.3, out: 0.06});
@@ -86,7 +86,7 @@ export function buildHaarlemmerdijk104118(_w: number, _d: number, b: BuildingToo
   // ---- 106: the low bell gable
   const H106 = q.house(rings[1], X[5], X[6]), b106 = [1.32, 2.94], a106 = 2.14, y106 = [pair(4.22, 5.9), pair(6.55, 7.86)];
   const f106 = front('n223', H106.L, [[3.4, C.white], [99, C.b118]], [...cells(b106, 1.06, y106, SASH(3, 3)), shopBay(0.34, 3.62, [0.34, 2.2], [2.28, 2.56])], (t, F) => {
-    lightRow(t, F, 0.42, 3.62, 2.64, 3.14, 8, {frame: C.white, light: C.dark}, 0.04); slab(t, F.f, 1.98, 0.04, 3.3, 0.28, 0.08, C.white, 0); for (const s of [0.28, 3.7]) slab(t, F.f, s, 0.32, 0.1, 2.9, 0.1, C.white, 0); slab(t, F.f, 0.18, 0.03, 0.26, 3.3, 0.06, C.b118, 0);
+    lightRow(t, F, 0.42, 3.62, 2.64, 3.14, 8, {frame: C.white, light: 'glass'}, 0.04); slab(t, F.f, 1.98, 0.04, 3.3, 0.28, 0.08, C.white, 0); for (const s of [0.28, 3.7]) slab(t, F.f, s, 0.32, 0.1, 2.9, 0.1, C.white, 0); slab(t, F.f, 0.18, 0.03, 0.26, 3.3, 0.06, C.b118, 0);
     longBand(t, F, 0, F.len, 3.2, 3.34, 0.36, C.white); longBand(t, F, 0, F.len, 3.46, 3.6, 0.1, C.white); longBand(t, F, 0, F.len, 3.6, 3.74, 0.26, C.hard);
     // the carved post at the right of the porch
     slab(t, F.f, F.len - 0.18, 0.03, 0.26, 3.12, 0.12, C.white, 0); for (let k = 0; k < 6; k++) slab(t, F.f, F.len - 0.18, 0.5 + k * 0.45, 0.16, 0.26, 0.18, C.hard, 0);

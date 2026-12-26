@@ -1,0 +1,178 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendammerdijk-437",
+ "pand": "0363100012208081",
+ "brief": "scripts/landmarks/nieuwendammerdijk-437-brief.md",
+ "signature": [
+  "n437-needle",
+  "n437-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-144",
+   "bearing": 144,
+   "lengthM": 12.9,
+   "centre": [
+    4.9448285,
+    52.3890835
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-232",
+   "bearing": 232,
+   "lengthM": 10.9,
+   "centre": [
+    4.9445975,
+    52.3890705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-322",
+   "bearing": 322,
+   "lengthM": 10,
+   "centre": [
+    4.9446895,
+    52.389213
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-323",
+   "bearing": 323,
+   "lengthM": 9.7,
+   "centre": [
+    4.9446045,
+    52.3891355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-142",
+   "bearing": 142,
+   "lengthM": 6.8,
+   "centre": [
+    4.9446865,
+    52.389051
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00007",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "n437-gable",
+     "kind": "window-shape",
+     "where": "steep gable with three tall windows, five small ones and a row of eleven at the foot",
+     "approxSizeM": [
+      10,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002563_pano_0000_000944",
+     "how": "wall, slot"
+    },
+    {
+     "id": "n437-needle",
+     "kind": "tower",
+     "where": "square brick bell tower with a green copper needle",
+     "approxSizeM": [
+      2.9,
+      25.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002563_pano_0000_000944",
+     "how": "cone"
+    }
+   ]
+  },
+  {
+   "tag": "w06-142",
+   "bearing": 142,
+   "lengthM": 4.5,
+   "centre": [
+    4.94491,
+    52.3891465
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-322",
+   "bearing": 322,
+   "lengthM": 4.5,
+   "centre": [
+    4.944794,
+    52.3892375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-52",
+   "bearing": 52,
+   "lengthM": 4.4,
+   "centre": [
+    4.944916,
+    52.3891745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-52",
+   "bearing": 52,
+   "lengthM": 4.4,
+   "centre": [
+    4.94484,
+    52.3892345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

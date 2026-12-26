@@ -1,0 +1,39 @@
+{
+ "id": "ove-148-176",
+ "name": "Overtoom 148-176",
+ "heightMetres": 18.0,
+ "bagYear": 1879,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#7a5b51",
+  "greyBrick": "#8f5a48",
+  "sandstone": "#85755f",
+  "red": "#8a5443",
+  "slate": "#5a5c5d",
+  "ochre": "#dfdccf",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#7a5136",
+  "copper": "#55565a",
+  "stone": "#a5a49c",
+  "concrete": "#6d7478",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#cbbd9c",
+  "glass": "#3b4448",
+  "blue": "#3b3e40"
+ },
+ "attribution": {
+  "title": "Overtoom 148-176 (1879)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

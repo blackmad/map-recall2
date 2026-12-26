@@ -1,0 +1,160 @@
+/**
+ * The phone test (phone-test.html, David 2026-12-25 "any idea how phone performance is going?"): a fixed ride that
+ * measures itself on whatever device opens it, shows the numbers on screen and sends them (send.ts). Pure logic: which
+ * rides to make, what a page left behind says about a crash, and the figures. The ride itself is ride.ts, the page
+ * page.ts. The state is one localStorage entry.
+ */
+export const STATE_KEY = 'canalRecall.phoneTest.v1';
+/** The ride page writes a beat this often; the last one says where a page that died was. */
+export const BEAT_MS = 1000;
+export const RIDE_S = 60;
+
+export interface Variant {
+  id: string;
+  name: string;
+  /** Extra flags of the ride's address. */
+  flags: Record<string, string>;
+  /** Text the drawing bundles (engine, three-buildings) hold once the feature is on this site; the ride is left out until then. */
+  needs?: string;
+  /** How long to ride, seconds (RIDE_S). */
+  rideS?: number;
+}
+export const VARIANTS: readonly Variant[] = [
+  { id: 'now', name: 'As phones get it now', flags: {} },
+  { id: 'shops', name: 'With shop interiors', flags: { roomKit: '1' }, needs: 'roomKit' },
+  { id: 'homes', name: 'With living rooms', flags: { windowSdf: '1', homeRooms: '1' }, needs: 'homeRooms' },
+  { id: 'birds', name: 'With birds', flags: { cityLife: 'birds' }, needs: 'city-life-v1' },
+];
+
+/** Every load crashed on David's iPhone (2026-12-25), and no simulator does that: the same ride with parts off, the barest first. */
+// Not texCompress=0: in the iPhone simulator that takes the page from 1.4 to 2.5 GB.
+const PICTURES_LATE = { earlyLoad: '0', atlasWorker: '0' };
+export const SEARCH: readonly Variant[] = [
+  { id: 'bare', name: 'Almost everything off', flags: { ...PICTURES_LATE, tier: 'low', cityLook: '0', freePlants: '0', markets: '0', parkedBikes: '0', terraces: '0', startHold: '0' }, rideS: 15 },
+  { id: 'plain-walls', name: 'Walls without pictures', flags: { cityLook: '0' }, rideS: 15 },
+  { id: 'pictures-late', name: 'Wall pictures painted later', flags: PICTURES_LATE, rideS: 15 },
+  { id: 'low', name: 'Low quality', flags: { tier: 'low' }, rideS: 15 },
+  { id: 'short', name: 'As phones get it now, short', flags: {}, rideS: 15 },
+];
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id);
+export type TestKind = 'quick' | 'compare' | 'search';
+
+/** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
+export function planRides(kind: TestKind, engineText: string): string[] {
+  if (kind === 'search') return SEARCH.map(v => v.id);
+  if (kind === 'quick') return ['now'];
+  const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
+  return [...there, 'now'];
+}
+
+export function rideQuery(variantId: string): string {
+  const v = variantOf(variantId) ?? VARIANTS[0];
+  return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...v.flags }).toString();
+}
+
+export interface Beat { at: number; phase: 'loading' | 'riding'; step?: string; s: number }
+export interface Figures {
+  /** Seconds from opening the page until the ride could start. */
+  loadS: number;
+  rodeS: number;
+  /** Frames drawn a second over the whole ride. */
+  fps: number;
+  /** Half of the frames came within this many ms, and 95 in 100 within p95. */
+  medianMs: number;
+  p95Ms: number;
+  pauses: number;
+  longestMs: number;
+  /** Pixels drawn per screen point at the start and the end: the game draws coarser when a device can't keep up. */
+  dprStart: number | null;
+  dprEnd: number | null;
+  tier: string | null;
+}
+export type Outcome = { variant: string } & (
+  | { kind: 'done'; figures: Figures }
+  | { kind: 'crashed'; phase: Beat['phase']; s: number; step?: string }
+  | { kind: 'interrupted' }
+  | { kind: 'failed'; why: string });
+
+export interface TestState {
+  v: 1;
+  kind: TestKind;
+  plan: string[];
+  results: Outcome[];
+  startedAt: number;
+  /** The ride under way: set by the ride page's first beat, gone once it has an outcome. */
+  beat?: Beat;
+  /** The ride page was closed or left by hand, so an unfinished ride is no crash. */
+  left?: boolean;
+  /** Attempts at the ride under way that were interrupted. */
+  retries?: number;
+  /** The page said that results are sent when this test began. */
+  tells?: true;
+  /** Rides of `results` already sent. */
+  sent?: number;
+}
+
+export const newTest = (kind: TestState['kind'], plan: string[], now: number): TestState => ({ v: 1, kind, plan, results: [], startedAt: now, tells: true });
+export const nextRide = (s: TestState): string | null => s.plan[s.results.length] ?? null;
+
+export function parseState(raw: string | null): TestState | null {
+  try {
+    const s = JSON.parse(raw ?? 'null') as TestState | null;
+    return s && s.v === 1 && Array.isArray(s.plan) && Array.isArray(s.results) ? s : null;
+  } catch { return null; }
+}
+
+export function withOutcome(s: TestState, o: Outcome): TestState {
+  return { v: 1, kind: s.kind, plan: s.plan, results: [...s.results, o], startedAt: s.startedAt, ...(s.tells && { tells: s.tells }), ...(s.sent && { sent: s.sent }) };
+}
+
+/**
+ * What a page finds when it opens with a ride still under way. A page the browser killed left a beat and no goodbye:
+ * that is a crash (iOS reloads the same address by itself). One that said goodbye was closed or reloaded by hand: the
+ * ride is made again, once.
+ */
+export function settleUnfinished(s: TestState): TestState {
+  const variant = nextRide(s);
+  if (!s.beat || !variant) return s;
+  if (!s.left) return withOutcome(s, { variant, kind: 'crashed', phase: s.beat.phase, s: s.beat.s, step: s.beat.step });
+  if ((s.retries ?? 0) >= 1) return withOutcome(s, { variant, kind: 'interrupted' });
+  return { ...s, beat: undefined, left: undefined, retries: (s.retries ?? 0) + 1 };
+}
+
+/** A frame that took this long is a pause the rider sees. */
+export const PAUSE_MS = 100;
+
+export function frameFigures(intervals: readonly number[]): Pick<Figures, 'rodeS' | 'fps' | 'medianMs' | 'p95Ms' | 'pauses' | 'longestMs'> {
+  if (!intervals.length) return { rodeS: 0, fps: 0, medianMs: 0, p95Ms: 0, pauses: 0, longestMs: 0 };
+  const sorted = [...intervals].sort((a, b) => a - b);
+  const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+  const total = intervals.reduce((a, b) => a + b, 0), r1 = (v: number) => Math.round(v * 10) / 10;
+  return {
+    rodeS: r1(total / 1000), fps: r1(intervals.length / total * 1000), medianMs: r1(at(0.5)), p95Ms: r1(at(0.95)),
+    pauses: intervals.filter(ms => ms >= PAUSE_MS).length, longestMs: Math.round(sorted[sorted.length - 1]),
+  };
+}
+
+/** One plain sentence on a finished ride. */
+export function verdict(f: Figures): string {
+  // iOS holds every page to 30 frames a second in Low Power Mode: an even 33 ms is that, not a slow game.
+  if (f.medianMs >= 32 && f.medianMs <= 35 && f.p95Ms <= 40) return 'An even 30 frames a second. Is Low Power Mode on? It holds every page to 30.';
+  if (f.fps >= 50 && f.pauses <= 3) return 'Smooth.';
+  if (f.fps >= 28 && f.pauses <= 10) return 'Playable, not smooth.';
+  return f.fps >= 28 ? 'Fast enough between the pauses, but too many pauses.' : 'Too slow.';
+}
+
+export interface XY { x: number; y: number }
+export interface Rail { points: XY[]; cum: number[] }
+export function rail(points: XY[]): Rail {
+  const cum = [0];
+  for (let i = 1; i < points.length; i++) cum.push(cum[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+  return { points, cum };
+}
+/** Where `along` of the rail is, and the way it runs there; its end once past it. */
+export function railAt(r: Rail, along: number): XY & { angle: number; done: boolean } {
+  const n = r.points.length, total = r.cum[n - 1], d = Math.max(0, Math.min(along, total));
+  let lo = 1, hi = n - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (r.cum[mid] < d) lo = mid + 1; else hi = mid; }
+  const a = r.points[lo - 1], b = r.points[lo], f = (d - r.cum[lo - 1]) / Math.max(1e-6, r.cum[lo] - r.cum[lo - 1]);
+  return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, angle: Math.atan2(b.y - a.y, b.x - a.x), done: along >= total };
+}

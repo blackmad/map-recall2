@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {getSink, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
+import {disc, getSink, put, ringFrame, setSink, slab, type Frame} from './nearbar-kit';
 import {shellRows, shellWalls, wallLetters} from './houthavens-shell';
 import {cutShellOpenings, rectOutline, revealLining, type Outline} from './shell-openings';
 import source from './olvg-west-footprints.json';
@@ -233,14 +233,20 @@ function stairTower(b: BuildingTools, f: Frame, t0: number, t1: number) {
 }
 
 /**
- * The white 1966 block south of the entrance (edge 59, 15.6 m, 18.7 m tall; n3): grey ribbon windows in white frames on four
- * upper floors and the ground floor. Its blue lettering near the top is only half visible in the photos: not drawn.
+ * The white 1966 block south of the entrance (edge 59, 15.6 m, 18.7 m tall; n3): grey ribbon windows in white frames on three
+ * upper floors and the ground floor, and at the top, on a closed wall, "olvg west" in blue with a white cross on a red disc
+ * (city panorama of summer 2025 from across the street; feedback 36515e24).
  */
 function whiteBlock(b: BuildingTools) {
   const {f, len} = ringFrame(src.facadeRing, 59);
-  for (const y of [1.0, 4.6, 8.2, 11.8, 15.2]) {
+  for (const y of [1.0, 4.6, 8.2, 11.8]) {
     slab(b, f, len / 2, y, len - 3.2, 1.5, 0.1, 'glass', 0);
     for (let t = 1.6; t <= len - 1.5; t += (len - 3.2) / 6) slab(b, f, t, y + 0.02, 0.08, 1.46, 0.16, 'white', 0);
     slab(b, f, len / 2, y - 0.08, len - 3.1, 0.08, 0.14, 'white', 0);
   }
+  wallLetters(b, f, 'olvg', 4.8, 14.9, 1.9, 5.4, 'blue', 0.04, 0.06);
+  wallLetters(b, f, 'west', 3.4, 13.9, 0.7, 2.6, 'blue', 0.04, 0.06);
+  disc(b, f, 8.4, 16.9, 0.75, 0.1, 'red', 0);
+  setSink(0);
+  for (const [w, h] of [[0.9, 0.24], [0.24, 0.9]]) slab(b, f, 8.4, 16.9 - h / 2, w, h, 0.04, 'white', 0.11);
 }

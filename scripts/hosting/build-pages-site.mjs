@@ -2,8 +2,7 @@
 //   node scripts/hosting/build-pages-site.mjs [--src=dist-canalrecall] [--out=dist-pages]
 // Clones the assembled Firebase site (copy-on-write where the filesystem allows), drops
 // the files firebase.json's `ignore` keeps off Hosting, and writes `_redirects` and
-// `_headers` translated from the canalrecall target's redirects, rewrites and headers,
-// so firebase.json stays the single source of routing truth while both hosts exist.
+// `_headers` from pages-rules.json beside this file.
 //
 // Pages differences handled here:
 // - Pages serves `/ride` from `ride.html` by itself and 308s `/ride.html` to `/ride`, so a
@@ -23,12 +22,13 @@ const arg = (name, fallback) => process.argv.find((a) => a.startsWith(`--${name}
 const src = arg('src', 'dist-canalrecall');
 const out = arg('out', 'dist-pages');
 const MAX_FILES = 20000;
+const MAX_HEADER_RULES = 100;
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 
 const target = JSON.parse(fs.readFileSync('firebase.json', 'utf8')).hosting.find((h) => h.target === 'canalrecall');
 if (!target) throw new Error('firebase.json has no canalrecall hosting target');
-// The shop interiors' goods (room-kit/*.bin, 11 MB; the site build serves canal-drive/ from the root): Cloudflare compresses by Content-Type and an unknown binary is not on its list.
-target.headers = [...(target.headers ?? []), { source: '/room-kit/**', headers: [{ key: 'Content-Type', value: 'application/x-protobuf' }] }];
+// Routing and cache lifetimes: pages-rules.json (firebase.json now only redirects the old host and lists what stays off the site).
+const rules = JSON.parse(fs.readFileSync(new URL('./pages-rules.json', import.meta.url), 'utf8'));
 if (!fs.existsSync(path.join(src, 'index.html'))) throw new Error(`${src}/index.html missing: run the site build and assemble-canalrecall-site first`);
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -74,13 +74,13 @@ const pagesDestination = (destination) =>
   destination.replace(/\/index\.html$/, '/').replace(/^(\/.+)\.html$/, '$1');
 
 const redirects = [];
-for (const r of target.redirects ?? []) {
+for (const r of rules.redirects) {
   // Firebase `regex` redirects (e.g. redirecting the legacy .web.app host to rideamsterdam.nl)
   // have no `source` glob and do not belong in Pages' own `_redirects`.
   if (!r.source) continue;
   redirects.push(`${splat(r.source)} ${r.destination} ${r.type ?? 301}`);
 }
-for (const r of target.rewrites ?? []) {
+for (const r of rules.rewrites) {
   const destination = pagesDestination(r.destination);
   // `/ride` → `ride.html` is Pages' own behaviour; a rule onto itself would loop.
   if (destination === r.source) continue;
@@ -119,9 +119,12 @@ const regexSources = (h) => {
   const re = new RegExp(h.regex);
   return files.map((rel) => `/${rel.split(path.sep).join('/')}`).filter((p) => re.test(p));
 };
-const headerBlocks = (target.headers ?? []).flatMap((h) => (h.regex ? regexSources(h) : headerSources(h.source)).map((source) =>
+const headerBlocks = rules.headers.flatMap((h) => (h.regex ? regexSources(h) : headerSources(h.source)).map((source) =>
   [source, ...h.headers.map(({ key, value }) => `  ${key}: ${value}`)].join('\n')));
-headerBlocks.push('/*.glb\n  Content-Type: application/x-protobuf');
+headerBlocks.unshift('/*.glb\n  Content-Type: application/x-protobuf');
+// Pages reads 100 rules and drops the rest without failing. Scripts that would not fit keep the host's own rule (ask again every time).
+if (headerBlocks.length > MAX_HEADER_RULES) console.warn(`::warning::${headerBlocks.length} header rules; the host takes ${MAX_HEADER_RULES}, the last ${headerBlocks.length - MAX_HEADER_RULES} scripts stay uncached`);
+headerBlocks.length = Math.min(headerBlocks.length, MAX_HEADER_RULES);
 fs.writeFileSync(path.join(out, '_headers'), `${headerBlocks.join('\n')}\n`);
 
 const tooBig = files.filter((rel) => fs.statSync(path.join(out, rel)).size > MAX_FILE_BYTES);

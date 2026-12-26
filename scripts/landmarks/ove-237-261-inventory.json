@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-237-261",
+ "pand": "0363100012163585",
+ "brief": "scripts/landmarks/overtoom-219-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-courses",
+  "square-bays",
+  "raised-doors",
+  "white-cornices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 337,
+   "lengthM": 53.1,
+   "centre": [
+    4.8681579,
+    52.3607571
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01590",
+   "capturedAt": "2025-07-31T07:44:02Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed gables banded in white over both ends",
+     "approxSizeM": [
+      5,
+      4
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01590",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01590",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "square-bays",
+     "kind": "other",
+     "where": "white square bays round the corner of no. 255",
+     "approxSizeM": [
+      2.2,
+      9
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01590",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "raised-doors",
+     "kind": "other",
+     "where": "front doors up a stone stair",
+     "approxSizeM": [
+      1.2,
+      3.8
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01590",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01590",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01590",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}
