@@ -451484,5 +451484,677 @@
     ]
    ]
   }
+ },
+ {
+  "id": "koivistokade-3",
+  "category": "ordinary",
+  "name": "Koivistokade 3, concrete offices with an open gallery",
+  "modelUrl": "./models/koivistokade-3.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012135579"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87624627,
+    52.39830292
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 60.7,
+   "widthMetres": 42.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.87624627,
+    52.39830292
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012135579 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00911 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 23,
+  "galleryView": {
+   "yawDeg": 250,
+   "pitchDeg": 14
+  },
+  "bagYear": 2006,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#566b76",
+   "dark": "#3a3d40",
+   "slate": "#4b4c4d",
+   "bronze": "#3f4143",
+   "canopyGlass": "#a9b9bd",
+   "concrete": "#a19e96",
+   "stone": "#b3b1a9"
+  },
+  "attribution": {
+   "title": "Koivistokade 3, concrete offices with an open gallery",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00911/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8762415,
+      52.3980995
+     ],
+     [
+      4.8762419,
+      52.3980987
+     ],
+     [
+      4.876509,
+      52.3981461
+     ],
+     [
+      4.8765131,
+      52.3981469
+     ],
+     [
+      4.8765021,
+      52.3981697
+     ],
+     [
+      4.8764851,
+      52.3982054
+     ],
+     [
+      4.8764992,
+      52.3982079
+     ],
+     [
+      4.876574,
+      52.3982213
+     ],
+     [
+      4.8763792,
+      52.3986311
+     ],
+     [
+      4.8763786,
+      52.3986324
+     ],
+     [
+      4.8760003,
+      52.3985651
+     ],
+     [
+      4.8759453,
+      52.3985553
+     ],
+     [
+      4.8759465,
+      52.398553
+     ],
+     [
+      4.8759765,
+      52.39849
+     ],
+     [
+      4.8759867,
+      52.3984685
+     ],
+     [
+      4.8759976,
+      52.3984457
+     ],
+     [
+      4.8761404,
+      52.3981447
+     ],
+     [
+      4.8761681,
+      52.3980859
+     ],
+     [
+      4.8762003,
+      52.3980919
+     ],
+     [
+      4.8762401,
+      52.3980992
+     ],
+     [
+      4.8762415,
+      52.3980995
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "danzigerkade-11",
+  "category": "ordinary",
+  "name": "Danzigerkade 11, Kade 11 with timber fins",
+  "modelUrl": "./models/danzigerkade-11.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012075463"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87709744,
+    52.39843076
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 47.1,
+   "widthMetres": 59.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.87709744,
+    52.39843076
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012075463 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00803 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 22.6,
+  "galleryView": {
+   "yawDeg": 130,
+   "pitchDeg": 14
+  },
+  "bagYear": 2006,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#566b76",
+   "dark": "#35383b",
+   "slate": "#4b4c4d",
+   "bronze": "#6a6b69",
+   "canopyGlass": "#a9b9bd",
+   "concrete": "#a6a298",
+   "stone": "#bdbbb4",
+   "brick": "#94552b"
+  },
+  "attribution": {
+   "title": "Danzigerkade 11, Kade 11 with timber fins",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00803/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8764794,
+      52.3984602
+     ],
+     [
+      4.8765912,
+      52.3982244
+     ],
+     [
+      4.8766187,
+      52.3981662
+     ],
+     [
+      4.8767299,
+      52.3981859
+     ],
+     [
+      4.8772922,
+      52.3982854
+     ],
+     [
+      4.8773605,
+      52.3982975
+     ],
+     [
+      4.8772994,
+      52.3984269
+     ],
+     [
+      4.8772823,
+      52.3984633
+     ],
+     [
+      4.8772637,
+      52.3985027
+     ],
+     [
+      4.8772603,
+      52.398502
+     ],
+     [
+      4.8772453,
+      52.3985332
+     ],
+     [
+      4.8772488,
+      52.3985338
+     ],
+     [
+      4.8772437,
+      52.3985441
+     ],
+     [
+      4.8772227,
+      52.3985868
+     ],
+     [
+      4.8772205,
+      52.3985917
+     ],
+     [
+      4.8772004,
+      52.3985881
+     ],
+     [
+      4.8764794,
+      52.3984602
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "danzigerkade-17",
+  "category": "ordinary",
+  "name": "Danzigerkade 17, white steel front with open terraces",
+  "modelUrl": "./models/danzigerkade-17.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012114685"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87651291,
+    52.39968286
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 30.9,
+   "widthMetres": 50.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.87651291,
+    52.39968286
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012114685 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00829 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 27.4,
+  "galleryView": {
+   "yawDeg": 70,
+   "pitchDeg": 14
+  },
+  "bagYear": 2001,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#5b727c",
+   "dark": "#35383b",
+   "slate": "#4b4c4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "concrete": "#a3a3a0",
+   "stone": "#c6c8c6",
+   "brick": "#6e4a35"
+  },
+  "attribution": {
+   "title": "Danzigerkade 17, white steel front with open terraces",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00829/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8766876,
+      52.3996397
+     ],
+     [
+      4.8766657,
+      52.3996869
+     ],
+     [
+      4.8766728,
+      52.3996881
+     ],
+     [
+      4.8766713,
+      52.3996915
+     ],
+     [
+      4.8766642,
+      52.3996903
+     ],
+     [
+      4.8766402,
+      52.3997429
+     ],
+     [
+      4.8766472,
+      52.3997442
+     ],
+     [
+      4.8766456,
+      52.3997477
+     ],
+     [
+      4.8766385,
+      52.3997465
+     ],
+     [
+      4.8766171,
+      52.3997936
+     ],
+     [
+      4.8766147,
+      52.3997988
+     ],
+     [
+      4.8759461,
+      52.3996835
+     ],
+     [
+      4.8760122,
+      52.3995393
+     ],
+     [
+      4.8760215,
+      52.399519
+     ],
+     [
+      4.8763722,
+      52.3995794
+     ],
+     [
+      4.8766899,
+      52.3996344
+     ],
+     [
+      4.8766876,
+      52.3996397
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "danzigerkade-3",
+  "category": "ordinary",
+  "name": "Danzigerkade 3, narrow offices with concrete balconies",
+  "modelUrl": "./models/danzigerkade-3.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012129144"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87817286,
+    52.3965192
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 14.5,
+   "widthMetres": 21.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.87817286,
+    52.3965192
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012129144 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00733 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.5,
+  "galleryView": {
+   "yawDeg": 70,
+   "pitchDeg": 14
+  },
+  "bagYear": 2004,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#566b76",
+   "dark": "#35383b",
+   "slate": "#4b4c4d",
+   "bronze": "#5d6062",
+   "canopyGlass": "#a9b9bd",
+   "concrete": "#9d9b95"
+  },
+  "attribution": {
+   "title": "Danzigerkade 3, narrow offices with concrete balconies",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00733/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.878299,
+      52.3965148
+     ],
+     [
+      4.8782698,
+      52.3965777
+     ],
+     [
+      4.8782713,
+      52.396578
+     ],
+     [
+      4.8782703,
+      52.3965802
+     ],
+     [
+      4.8782685,
+      52.3965799
+     ],
+     [
+      4.8779994,
+      52.3965334
+     ],
+     [
+      4.8780004,
+      52.3965312
+     ],
+     [
+      4.8780019,
+      52.3965314
+     ],
+     [
+      4.8780387,
+      52.3964511
+     ],
+     [
+      4.8780372,
+      52.3964509
+     ],
+     [
+      4.8780383,
+      52.3964486
+     ],
+     [
+      4.8783095,
+      52.3964957
+     ],
+     [
+      4.8783085,
+      52.396498
+     ],
+     [
+      4.878307,
+      52.3964977
+     ],
+     [
+      4.878299,
+      52.3965148
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "koivistokade-36",
+  "category": "ordinary",
+  "name": "Koivistokade 36, car park behind concrete fins",
+  "modelUrl": "./models/koivistokade-36.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012250252"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87623949,
+    52.39733886
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 112.8,
+   "widthMetres": 55.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.87623949,
+    52.39733886
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012250252 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00624 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 23.5,
+  "galleryView": {
+   "yawDeg": 150,
+   "pitchDeg": 14
+  },
+  "bagYear": 2019,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#566b76",
+   "dark": "#35383b",
+   "slate": "#4b4c4d",
+   "bronze": "#696c6e",
+   "canopyGlass": "#a9b9bd",
+   "concrete": "#94938d",
+   "stone": "#a9a8a1",
+   "greyBrick": "#6f6761"
+  },
+  "attribution": {
+   "title": "Koivistokade 36, car park behind concrete fins",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00624/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8764113,
+      52.3972736
+     ],
+     [
+      4.8764065,
+      52.3972837
+     ],
+     [
+      4.8764053,
+      52.3972862
+     ],
+     [
+      4.8764047,
+      52.3972874
+     ],
+     [
+      4.876475,
+      52.3973001
+     ],
+     [
+      4.8762832,
+      52.3977035
+     ],
+     [
+      4.8762124,
+      52.397691
+     ],
+     [
+      4.8761405,
+      52.3976784
+     ],
+     [
+      4.876111,
+      52.3976732
+     ],
+     [
+      4.8761104,
+      52.3976744
+     ],
+     [
+      4.8760919,
+      52.3976711
+     ],
+     [
+      4.876068,
+      52.3976668
+     ],
+     [
+      4.8760442,
+      52.3976626
+     ],
+     [
+      4.8760202,
+      52.3976582
+     ],
+     [
+      4.8760039,
+      52.3976553
+     ],
+     [
+      4.875832,
+      52.3976235
+     ],
+     [
+      4.8758906,
+      52.3975002
+     ],
+     [
+      4.8758878,
+      52.3974997
+     ],
+     [
+      4.8762729,
+      52.3966892
+     ],
+     [
+      4.8764409,
+      52.396719
+     ],
+     [
+      4.8764467,
+      52.3967065
+     ],
+     [
+      4.8765694,
+      52.3967284
+     ],
+     [
+      4.8765628,
+      52.3967419
+     ],
+     [
+      4.8766561,
+      52.3967585
+     ],
+     [
+      4.8764113,
+      52.3972736
+     ]
+    ]
+   ]
+  }
  }
 ]
