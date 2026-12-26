@@ -1,5 +1,183 @@
 # Canal Recall — what is built
 
+## A door opens at every delivery (2026-12-26)
+
+- **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
+  four fixed lines. Still behind `?delivery=1`; no clock, no points, no sound.
+- **What happens:** near the address a front door opens, someone steps out, waves and walks up to where the bike will stop. The bag flies from the crate to their hand, the rider's head turns to them and the ticket
+  says their line. They wait as long as it takes to read (6 to 13 s of ride time) or until "Next bag", then go in and shut the door. In a first try they stayed on the step: at 8 to 15 m nobody could see their face.
+- **The lines** (`scripts/delivery/door-lines.txt`, `npm run build:door-lines`): written by hand for 529 of the 812 streets, about 99 % of the doors dealt, each only from the city register's own explanation of
+  the name; Dutch riders hear the register's sentence. The build refuses a street the register does not explain. The register has a few wrong texts (Lindengracht: "a beuk is a beech"); those were written around.
+- **Where the door goes** (`deliveryScene/door.ts`): on a wall near the bike's stopping place, facing it. The outline of a house is not where its drawn front stands (up to 0.4 m out, more with steps), and the drawn
+  walls exist only on the graphics card. So once per delivery the game draws the houses into two 320 x 224 pictures of distances from the rider's eye (`engine/lookProbe.ts`, `deliveryScene/look.ts`) and puts the door on
+  a front that is flat and in view. Glass is left out of those pictures, so a shop window counts as a hole. No good front, or houses not loaded yet: the customer walks up from the pavement.
+- **The hall** (`engine/throughDoor.ts`): the house is solid, so hall, leaf and whoever is still inside keep their place on screen but take the opening's depth, and nothing shows outside it. Clearing the depth inside
+  the opening first did not work: drawn before the wall it is painted over, drawn after it the wall is already nearer.
+- **Mascots** (`deliveryScene/mascot.ts`): the first customers were people of bars and boxes. David, 26 Dec: "This is not a good model. Could we use maybe the weird Amsterdam monsters?" Those belong to the Amsterdam
+  Monster Factory (their site: © 2024, Dan BV, a merchandise shop, no licence), so furry monsters of our own came first, and then, on "think more like 'japanese city mascot' maybe?", these: gracht, tulp, gevel,
+  tram, and the oliebol at the stall. A mascot is a handful of soft lumps blended into one skin (surface nets), with a face of patches laid on it: egg-shaped, tiny arms, dot eyes, rosy cheeks, no detail that does not
+  read at 5 m. 12,000 to 21,000 triangles, one at a time, sculpted in about 0.1 s, no files to download. A new one is one entry in `MASCOTS`.
+- **Stopping:** the bike eases off over the last 20 m and stands 4 to 5 m before the door's place on the road at any speed (before, it stopped anywhere from 4 to 12 m away). Fact cards wait while the customer talks.
+- **Feet on the paving:** the height data knows the street but not its kerbs, and the ride's own road width is far wider than the drawn carriageway, so feet sank 9 cm into a pavement. The place where they meet is now
+  looked at from above once, with the same kind of picture (`pavingUnder`).
+- The sun's shadow map is drawn anew only every so often, so a walking figure's shadow lagged behind it: they have a soft spot under their feet instead.
+
+## Six much-seen buildings that looked plainly wrong (2026-12-26)
+
+- **Why these:** David on the 1920s brick streets: "was this super worth the immediate effort? looks like it was pretty good already". So the ride list (`check:building-coverage -- --rides`) was laid beside the street photos first,
+  57 pairs of the most-seen generated buildings, and only the ones a rider would call wrong at a glance were taken.
+- **Built:** Raamgracht 4-6 (three neck gables, the black house), Weteringschans 24 (the villa beside the Rijksmuseum: bay, tower, plaster hoods), Sarphatistraat 370 (three pediments and the modern wing), Sarphatistraat 410 (two pavilions
+  round a court), Stadhouderskade 7 (the NH hotel: tower with stone crown, loggias), and the dark brick cube of 2009 on the Kattenburgerstraat, which the game drew as a white office. 9,000 to 31,000 triangles each, far versions of 760 to 2,900.
+- **How:** bodies from the national height scan through `hip-block-kit` (`hipBoxes`, `prisms`), fronts measured on straightened panoramas. A steep building on two street levels gets its measured ground slope in `stage-model-bases.ts`.
+- **Cheap window grid:** the cube has 1,900 windows. Its builder stands brick piers and bands before one glass wall (45 boxes a side) instead of cutting each window; use `lattice` in `kattenburgerstraat-kubus-builder.ts` for the next one.
+- **A trap:** `frontOf` gives a wall to the first front within 1.2 m of its plane. Two set-back floors 0.8 m apart became one front and their mouldings landed inside the wall. Keep steps 1.3 m apart or list the nearest front first.
+- **Not shops:** Raamgracht 4-6 and Sarphatistraat 370 and 410 were listed as service shops; their photos show closed doors and windows (`notShops.ts`).
+- **After the game pictures:** Sarphatistraat 370 got grey joints in its white corners (`rusticated` takes a joint colour) and lost its heavy white arches; the hotel's end
+  on the Vondelstraat got its wide windows. San George in the hotel's glass corner became Shakerato (city catering licence of 2025-12-19).
+- **Guessed:** court sides (Sarphatistraat 370's west court is on a photo), the back of the villa behind trees, the hotel's stone figure is left out.
+## Three fronts David flagged on What's New pictures (2026-12-26)
+
+- **Shop names behind the window bars (Mister B, Prinsengracht 190-192):** live names were hung on the glass of a hand-made model, behind its glazing bars. `extract-glb-apertures.ts` now measures how far the bars
+  stand out (`barOutM`, 960 of 1,274 openings), and a name on a barred window becomes a board just in front of them. The shop's glass now starts at the pavement and the garage doors beside it are navy, as on the photos.
+- **Danzigerbocht 53-59:** the ends of the long hall had no windows. The south-east end follows a 2019 photo (brown boards, tall lights, yellow door, "55"); no photo shows the other end, so it is built alike.
+  The blue hall's north wall got the small windows and the glass strip a 2025 photo shows.
+- **Buon Gusto (Danzigerkade 25):** the Italian flag is real. Its tones now follow the 2025 photo, and the round sign is on the wall.
+
+## 2026-12-26: No land past the quay walls
+
+- A pale splinter of ground stuck out over the canal where a quay wall turns (Atlas Maiorbrug, 52.37454, 4.87933). The land is cut at the water with a distance field on a one metre raster, and read
+  between its points that field rounds every corner off, up to half a metre past the wall. `shoreMask.ts` corrects the field beside the shores until it says water 3 cm outside a wall and land 25 cm
+  inside it, under the coping. The rest of the field stays as it was.
+- Two traps. The walls that close the land's edge beside a bridge (`landEdge`) still follow the raster's own edge: on the corrected one they doubled the quay's wall. And land is only kept behind a wall
+  where the raster had it: put back beside a bridge's opening it grew a knob (52.34415, 4.83699).
+- `check:quay-coping` counts both faults of the quays: the buried stone, and (`<cell> past`) the land past the wall. One square in seven
+  had 4.4 km of it before, so about 30 km in the city; half a kilometre is left, on 4,000 km of banks.
+## Elandsgracht 13 (2026-12-26)
+
+- **Elandsgracht 7-13, Prinsengracht 300-302 and the lane at 6-8** (0363100012173863): one Albert Heijn behind five houses that BAG counts as one building. The game drew
+  one tan row with an empty shop front beside the shop. Now: three plastered gables, a dark house of five floors, a cornice house, a sandstone neck gable and a brick house with
+  garage doors, each measured on its own flat photo.
+- **A pand can be several houses on several streets.** `elandsgracht-13-builder.ts` gives each front its own frame from two ring corners (`row`), so every house is built in its own metres.
+- The walls round the yard have no photo and are plain.
+- `partyWallBearings` in the spec tells the quality audit which plain walls stand against neighbours.
+
+## Wibautstraat 80 (2026-12-26)
+
+- **Wibautstraat 62-84** (0363100012129127), a 1966 office block turned into homes over Albert Heijn, Gall & Gall and Etos, replaces a generated large recipe
+  (`ordinary-0363100012129127`, now in `SHADOWED_BY_LANDMARK`). Its walls were beige with every window the same; the real one has white brick bands, a dark open floor
+  and a two-storey crown of staggered posts that stands half a metre out.
+- **The crown is typed in as two strings per front** (W, N, D for a pair, a single pane, a dark panel), read off photos of 2018 and 2023, when the trees were bare.
+- **Bands are made with `band`, not `box`.** A box has a back face; `check:window-stickers` measured the windows against it and called 120 of 140 of them stickers.
+- `headM` of a live bay's `glass` is a height over the pavement, not a margin under the top.
+- `solid-word-kit.ts` sets any word in solid letters on a wall.
+
+## 881 buildings with an article tell facts from it (2026-12-26)
+
+- 1,831 buildings carry one of 1,224 encyclopedia articles, but their card showed the article's first lines. Now 1,407 facts, each with a written English and a Dutch sentence, made as in the entry below: exact quote,
+  a script for quotes and years, a second reader for all of them (109 English and 124 Dutch sentences put right, 40 facts dropped). 178 articles had nothing worth telling.
+- **Finding them:** a tapped building is known by its register number and one article can cover several buildings, so the facts are found by the article they were read from (`articleFacts.ts`). De Bazel shares those of the
+  city archive that way. A hand-made building has our own description and names no article: 45 are joined by register number in the data (`alsoFor`); the description follows the facts unless they told all of it.
+- **Wrong articles:** 37 articles stood on 146 buildings they do not describe (one person's on 84 houses, a ferry, football clubs, demolished buildings). `drop:wrong-building-articles` takes them off, the builder skips them, and
+  `test:building-facts` fails when one comes back.
+- `building-article-card.spec.ts` had stopped working: it looks for the live building tiles while the game loads the ready-made ones, and a landmark question hid the card. It rides `?world=live` without questions now.
+- `facts.json` grew from 665 to about 1,000 kB compressed; it loads after the start.
+
+## 1,381 new trivia facts for 779 streets, canals and places (2026-12-26)
+
+- David, same day: keep building the trivia knowledge base from the web. 962 places had an encyclopedia article but no fact; the article's first lines were the card. Most are streets.
+- **How:** the whole current article was read (not only its introduction), and up to four facts were picked with the exact sentences they rest on. A script threw out every quote that is not in the article word
+  for word and every year that is not in the quote. A second reader compared all of them with the quote: 74 put right, 33 dropped, 5 graded lower. I read 45 of those left alone: none said something else than its source.
+- **The source itself can be wrong.** The article on the Max Euweplein says Latin has no verb "urinare"; it has, and it means to dive. So "first", "largest" and "has no" claims got a second look: 14 of 3,346 facts put right, softened or
+  dropped (the Boas works was the largest in Europe, not the world). A corrected fact names its second source (`correctedByUrl`) and has its own Dutch sentence, because the quote would repeat the mistake.
+- About 180 places got nothing, on purpose: an architect's name, a tram line or a renovation is no story.
+- **Where:** `scripts/data/added-facts-amsterdam.json`, with the article version read; `facts:edit` puts them in. A test checks that every street or canal with a fact is one whose card asks for it.
+- Six more names lost a neighbour's article (Brug 361 and 388, HvA, Ringweg-West, Binnen Dommersstraat, the BPC monument). Postjesweg: the register calls a "postje" a fish and the encyclopedia a small bridge, so its line now claims neither.
+- `facts.json` grew from 386 to 668 kB compressed; it loads after the start.
+
+## Every trivia fact read against its source, and the best one told first (2026-12-26)
+
+- David: keep building the trivia, "and also refining the facts in it, how we summarize and pick".
+- **All 2,351 Amsterdam facts were read beside their source quotes.** 296, one in eight, said something the source did not: "2 hoog" (second floor) had become a two-metre window, the
+  Kostverlorenvaart a "Lost Fleet", clockworks hourglasses. 382 facts went, nearly all others were rewritten; 1,969 are left at 904 places. A second model read the rewrites and flagged 11, 9 of them rightly.
+- **Picking:** each fact has a grade (`interest` 1 to 3) and the best unseen one comes first; before, the kind of fact decided. The map quiz tells a plain record only where there is nothing better.
+- **What a place is:** the card's first line was the encyclopedia's first sentence, often with pronunciation signs or cut off with "…". It is now one short line, or none where the name says it all.
+- **Wrong place:** 17 names carried the article of a namesake (the Grote Haven told of Valletta's harbour); removed from streets, water and street knowledge.
+- **Street names:** 5,427 names have one sentence in English and Dutch saying why. 655 of them had another street's English: translations were cached by the Dutch text, so the Egelantiersgracht was named after the barberry.
+- The verdicts are data (`scripts/data/fact-edits-amsterdam.json`, `street-name-lines-amsterdam.json`), applied by `facts:edit` and `add:street-name-lines`; `test:facts-edit` is in the gate. See `FACT_PIPELINE.md`.
+## Teach first is the normal ride (2026-12-26)
+
+- **Why:** David, 2026-12-26, on turning on the rides that teach first: "sure try it". Built 2026-12-22 behind switches (entries below); this flips them.
+- **On for everyone:** `TEACH_FIRST_DEFAULT` and `JUNCTION_CALLS_DEFAULT`. `?teach=0` puts the old questions back for the tab, `?calls=0` only the cards at Medium. The boat follows the same rules:
+  ten routes by bike and ten by boat, ridden exactly, gave 17 and 11 calls and no false wrong turn (`junction-calls.spec.ts`).
+- **At Medium no card asks for a street any more**, only the turn does; Easy and Hard keep the card, at most one a minute. Bridges, waters and landmarks are asked on a card once met.
+- **"Start a ride" on the homepage** links to `/ride?ride=go`. "Ride" in the header still opens route setup, where a new rider now also starts on the bike (David's choice of 2026-12-22, in place of the boat of #306).
+- **"The mystery street" is gone** (`reviewStop` in routeSelection, game-route, game and the HUD). A due street no route passes waits for a ride that does; a stored run leg to one is dealt afresh.
+- **Tests:** `metBefore` in `tests/e2e/helpers.ts` gives a rider who has met everything, for specs about the cards. Failing before this change as well as after, in the cloud: `crossing-quiz` (3), `landmark-question` (3),
+  `landmark-question-reveal`, `dutch-ride` C, `chained-run` R2-1, `run-card-share`, `run-points`, `share-route` (Share on arrival), `tours-stamps` (chosen destination), `stamps-dutch` (run card).
+## Golden hour and night (2026-12-26)
+
+- **Why:** David on a list of ideas: "sure try it: Golden hour. A low evening sun with shops and living rooms lit from inside", "a nightime mode might be nice too". Shown on four streets, both approved on
+  a card. Under More options, "Light"; Bright stays the default. Computers only: phones and tablets stay on day while the crash there is open. `?time=golden|night` in the address wins.
+- **On top of the day, not beside it** (`look/timeOfDay.ts`): wall, paving and water tones are all fitted on the Bright light, so that fit is not touched. A time swaps the lights, tone curve and sky of the
+  shared frame and tells the glass and shop rooms whether the lamps are on. It is read once a page: by day every shader is the same text as before, and another light starts the ride on a fresh page
+  (`preferences.ts rideInLight`).
+- **Who is in:** a share of houses is home, and of their windows lit; a street room goes by its house, so the rooms behind the windows light as one. A hand-made model is one record for a whole row, so its panes
+  go one by one.
+- **Lamps** (`rendererShared/streetLights.ts`, night only): at the places the furniture layers draw them. The four nearest are real lights, always four, so no material is built again on the way; one that leaves fades over 7 m.
+  The others lay a soft round on the street in one draw, and all heads shine in one more. The layers count metres on the mean earth radius and the shared frame on the equator's: 0.8 m apart at the Magere Brug.
+- **Under the horizon** the sky takes the street's own tone at these hours, or a hair crack between two pavings shines.
+- **Cost, counted** (`perf:quick`): day unchanged; golden hour 1 draw more, night 3, on 376 and 445. David's M4 Pro, 1512 x 900 at double resolution, median graphics time a frame
+  (`scripts/perf/time-of-day-cost.ts`): golden hour as day; night 15.66 against 14.36 ms at the Magere Brug with four real lamps (16.30 with six), and 12.22 against 11.31 ms on the Haarlemmerdijk with six.
+  Day at the Magere Brug is already near the 16.7 ms of 60 frames a second.
+## The city overview's lines take 16 bytes a vertex, not 28 (2026-12-26)
+
+- **Why:** graphics memory. In the iPhone simulator the page's own memory peaked 270 MB lower with the cuts below (1,467 to 1,199 MB, three rides each), but the graphics part stayed at about 500 MB.
+- **Now** `overviewArrays.ts` `forUpload` leaves out the height that was always 0 and sends the line direction and corner as 16-bit numbers. The span tiles are cut first, from the full arrays (`uploadWithTiles`).
+- **Measured:** the overview 34.3 to 23.3 MB of graphics memory on a phone-sized ride, on every device. Drawn both ways over 0.8, 5 and 24 km, 5, 3 and 1 of 640,000 pixels differ.
+
+## On touch the page drops the streets its bridges were planned from (2026-12-26)
+
+- **Why:** still the iPhone's 2 GB. The page's own ground store reads the streets of some 50 squares to plan bridge decks and tunnel ramps, then answers heights from the plan. It kept the streets: 0.3 MB files that take many times that as small objects.
+- **Now** they go 2.5 s after the last square is planned (`ownGround/groundRest.ts` `restStore`). A new square reads its neighbours again from the browser's cache; one street file parses in 1 to 5 ms. `?groundRest=0` keeps them.
+- **Measured**, phone-sized Chromium, 70 s in: the page's live data 304 to 252 MB. It helps only once the squares are planned, so not at the very start. After a jump of 1.5 km the heights at 1,681 points are the same with and without.
+- The maps are named from outside the store on purpose: `groundStore.ts` is in the ground worker's bundle, and a changed byte there rebuilds the ready-made ground of the whole city.
+
+## Phones hold distant offices with a half-size facade image (2026-12-26)
+
+- **Why:** still the iPhone's 2 GB. A phone is meant to keep 20 MB of building models, but nothing in view is ever removed, and "in view" reaches 1 km: 80 s at the Westermarkt held 180 models and 188 MB of graphics memory.
+- **About 100 MB of it was seven offices** 420 to 750 m away (`ordinary-…`, facade image 2,048 pixels wide). They came in full, went to their half-size image later, and the full one was kept for the way back.
+- **Now**, on touch only: such a model takes its half-size image beyond 300 m from the start (`landmarkLod.ts` `FAR_IMAGE_TOUCH_M`; the lod1 keeps every triangle), and the level any model leaves is freed (`landmarkResidency.ts` `keepSpareLevels`). `?landmarkFarLod=0` and `?landmarkSpares=1` give the old behaviour.
+- **Measured**, phone-sized Chromium, same place and time: 188 to 69 MB, still 180 models. A phone picture over the Raadhuisstraat differs from the old one no more than two pictures with the same settings do (2,930 against 3,308 pixels).
+- **Tried and dropped:** every model on its lod1 beyond 300 m. It saved the same, but house fronts lost white windows. The "always" far step failed the blind test before (29 Nov, the Westerkerk).
+
+## The workers let go of their raw data when idle, on touch (2026-12-26)
+
+- **Why:** iOS counts the workers towards the page's 2 GB, and a forced clean-up in the iPhone simulator returned only a quarter of 1.3 GB: most of it is really held.
+- **What was held:** the ground worker kept the relief, water, streets and parks round the rider for the next cell it builds, but with ready-made ground near cells need none of it. The building worker kept every decoded cell after the page had its buildings.
+- **Now** both drop them after 2.5 s with nothing asked (`ownGround/groundRest.ts`, `world/worldCells.ts` `restSoon`). What is needed again comes from the browser's cache. `?groundRest=0`, `?cellRest=0` keep it; desktops keep it anyway, and so does a ground worker without ready-made ground.
+- **Measured** on a phone-sized ride in Chromium after 30 s: ground worker 69 to 23 MB, building worker 65 to 35. Safari's engine on Linux, three pairs of 44 s: peaks 2,340 / 2,304 / 2,283 before, 2,125 / 2,248 / 2,313 after, about 80 MB lower on average with one pair the other way. Moved 1.5 km after the rest, the two far blocks that were built anew had the same triangles.
+## 2026-12-25: No more walls under the motorways where two pieces of a deck meet
+
+- **Repairs PR 689.** Its long decks are kept in pieces of about 95 to 120 m. Exactly on the line between two pieces, neither had the
+  point: the level fell to the ground there, and a corner of the deck top on that line was drawn 10 m down. A thin wall hung across the
+  underside of the road at the joint (Basisweg, 52.391846, 4.818400; the A10 at the Diemerzeedijk).
+- A piece's held end now has its own line, and a little beside it where two pieces meet at a bend (`surface.ts` `onHeldEnd`).
+- `check:deck-joints`, in the gate, reads the level across every joint: 172 of 172 dropped before, none may now.
+- **Only where one piece carries on from another** (`joinedEnds`). An end that meets nothing gives its line to the ground: street polygons have corners on it, and with them on the
+  deck the IJdoornlaan (52.4002,4.93808) lost 19 m2 of road and a bridge end on the Johan van Hasseltweg grew by 30 cm. Two ways that part at one point are no joint either.
+- City's cliffs (`check:deck-cliffs`): 268 to 257.
+- **The wedge in a sharp bend.** Two pieces that meet at an angle leave an open wedge on the outside of the bend. At the Vertrekpassage (52.308137, 4.7634; 21 degrees) that was a
+  hole of 10 m2 in the pavement. Each piece now draws its half of the wedge and holds its level there (`joinTurns`). -10_-7: `shard` 38 before, 35 now.
+- **Sky through the slab.** From below there was a slot 1 m wide right across the road at every joint: the kit asks for stations strictly inside an opening, so each slab lost its
+  underside over its last 0.5 m. The old guessed pier hid the one over the Basisweg (52.3917, 4.8184, looking north) until the real pillars came. The opening now runs a centimetre
+  past both ends (`SLAB_PAST_M`), the underside draws its half of the wedge too (`joinWedge`), and `check:deck-joints` looks up at every joint: 172 with sky before, none now.
+## Climbing plants are one mass of leaves again (2026-12-26)
+
+- **Seen** on the live site at Oude Waal 21 (52.37288,4.90420 heading 250): level rows of little trees on shelves with bare wall between them.
+- **Cause:** plants on fronts (`front-leaves-v1`: 41,723 stretches of wall, 1,023,568 pieces half a metre apart) took the free kit's bush since PR 715, one card in nine. That bush has a few wide, nearly level
+  branches, so each piece read as a tree of its own. The five wall plants of `front-greens-v1` were built from the same bush.
+- **Now:** `Bed.wall()` in `build-fronts.ts`: a leafy body and sprigs of the beds' small leaves that lie along the wall and reach past the rim, in fewer triangles near by than our own pieces (68 against 104). The pieces
+  also stand up to 9 cm off the photo's half-metre grid. A test holds it: the leaves face the street and no wall shows between four pieces. Phones keep the older pieces.
 ## Floor bands beside described houses (2026-12-26)
 
 - **Fault:** publishing the Bos en Lommer and De Baarsjes templates left pale floor bands that stopped at a party wall (check:band-steps, tile 8413/5384: 207, was 204). A described

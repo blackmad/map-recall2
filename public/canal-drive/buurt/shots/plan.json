@@ -1279,6 +1279,17 @@
      ]
     },
     {
+     "label": "Witte Katbrug",
+     "lat": 52.37271,
+     "lng": 4.921599,
+     "view": "chase",
+     "at": [
+      4.921263,
+      52.372745,
+      100
+     ]
+    },
+    {
      "label": "Kattenburg from above",
      "lat": 52.37260250499999,
      "lng": 4.919540439999999,
@@ -1474,14 +1485,14 @@
      ]
     },
     {
-     "label": "Depot Scheepvaartmuseum, Kattenburgerstraat",
-     "lat": 52.37319661,
-     "lng": 4.91865782,
+     "label": "Dark brick cube, Kattenburgerstraat",
+     "lat": 52.37475487,
+     "lng": 4.92054661,
      "view": "chase",
      "at": [
-      4.917285,
-      52.373397,
-      103
+      4.920877,
+      52.374176,
+      341
      ]
     },
     {

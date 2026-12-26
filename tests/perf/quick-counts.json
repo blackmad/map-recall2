@@ -1,36 +1,36 @@
 {
  "views": {
   "desktop westerkerk": {
-   "triangles": 3362094,
-   "draws": 375,
-   "programs": 89,
-   "linksInFrame": 47,
-   "gpuMB": 620.7,
-   "loadMB": 240.3
+   "triangles": 3335650,
+   "draws": 338,
+   "programs": 90,
+   "linksInFrame": 48,
+   "gpuMB": 627.8,
+   "loadMB": 249.6
   },
   "phone westerkerk": {
-   "triangles": 1067955,
-   "draws": 302,
-   "programs": 60,
+   "triangles": 1044916,
+   "draws": 287,
+   "programs": 61,
    "linksInFrame": 31,
-   "gpuMB": 234.9,
-   "loadMB": 144.6
+   "gpuMB": 221.2,
+   "loadMB": 154.9
   },
   "desktop belt-36s": {
-   "triangles": 3606018,
-   "draws": 444,
-   "programs": 94,
-   "linksInFrame": 52,
-   "gpuMB": 777.8,
-   "loadMB": 259.1
+   "triangles": 3793916,
+   "draws": 388,
+   "programs": 96,
+   "linksInFrame": 54,
+   "gpuMB": 815.8,
+   "loadMB": 273
   },
   "phone belt-36s": {
-   "triangles": 1309569,
-   "draws": 334,
-   "programs": 65,
-   "linksInFrame": 34,
-   "gpuMB": 245.8,
-   "loadMB": 168.6
+   "triangles": 1287870,
+   "draws": 311,
+   "programs": 63,
+   "linksInFrame": 32,
+   "gpuMB": 229.2,
+   "loadMB": 177.9
   }
  },
  "history": [
@@ -107,6 +107,44 @@
      "linksInFrame": 34,
      "gpuMB": 245.8,
      "loadMB": 168.6
+    }
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "why": "Group 18 (David's card, 26 Dec 15:54 UTC): PR 884's 1,381 trivia facts and name origins (+3.3 MB unpacked on phones), PR 879's teach-first highlights (+3 desktop shader programs), and main's drift since group 14",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3335650,
+     "draws": 338,
+     "programs": 90,
+     "linksInFrame": 48,
+     "gpuMB": 627.8,
+     "loadMB": 249.6
+    },
+    "phone westerkerk": {
+     "triangles": 1044916,
+     "draws": 287,
+     "programs": 61,
+     "linksInFrame": 31,
+     "gpuMB": 221.2,
+     "loadMB": 154.9
+    },
+    "desktop belt-36s": {
+     "triangles": 3793916,
+     "draws": 388,
+     "programs": 96,
+     "linksInFrame": 54,
+     "gpuMB": 815.8,
+     "loadMB": 273
+    },
+    "phone belt-36s": {
+     "triangles": 1287870,
+     "draws": 311,
+     "programs": 63,
+     "linksInFrame": 32,
+     "gpuMB": 229.2,
+     "loadMB": 177.9
     }
    }
   }

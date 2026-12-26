@@ -3,6 +3,448 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Six buildings on busy routes now look like themselves",
+      "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
+      "where": [
+        4.879774,
+        52.362922
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-much-seen-hotel-before.jpg",
+          "alt": "A plain orange brick block with rows of equal windows",
+          "caption": "NH hotel, Stadhouderskade 7 — Before",
+          "guard": {
+            "target": [
+              0.43,
+              0.02,
+              0.53,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-hotel-after.jpg",
+          "alt": "The hotel in dark red brick with its round tower, slim lights and black glass corner",
+          "caption": "NH hotel, Stadhouderskade 7 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-raamgracht-before.jpg",
+          "alt": "A brown block with plain windows on the corner",
+          "caption": "Raamgracht 4-6 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.02,
+              0.32,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-raamgracht-after.jpg",
+          "alt": "A red canal house with small panes, stone pediments and an arched door",
+          "caption": "Raamgracht 4-6 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-cube-before.jpg",
+          "alt": "A pale office with long strips of glass",
+          "caption": "Brick cube, Kattenburgerstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.82
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-cube-after.jpg",
+          "alt": "A dark brick wall with a grid of small deep windows",
+          "caption": "Brick cube, Kattenburgerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Shop names in front of the window bars",
+      "text": "In some shops the name hung inside the window, cut up by the bars. It now hangs just in front of them, across the city. Mister B's window is also as tall as in real life, and the garage doors beside it are navy, as they really are.",
+      "where": [
+        4.88285,
+        52.37362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-mister-b-before.jpg",
+          "alt": "A shop name behind white window bars, the window ending above the pavement",
+          "caption": "Mister B, Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-mister-b-after.jpg",
+          "alt": "The whole name in front of the bars, the window down to the pavement",
+          "caption": "Mister B, Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Windows and a yellow door on the Danzigerbocht",
+      "text": "The ends of the long hall at number 55 were bare walls. They now have brown boards, tall windows and a yellow door. Around the corner, the Buon Gusto deli has its round sign and softer flag colours.",
+      "where": [
+        4.876427,
+        52.3958
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-before.jpg",
+          "alt": "A hall whose end wall is plain brick around a drive",
+          "caption": "Danzigerbocht 55 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-after.jpg",
+          "alt": "The same end with brown boards, tall windows, a yellow door and a big 55",
+          "caption": "Danzigerbocht 55 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-before.jpg",
+          "alt": "A deli with a beige band in its Italian flag",
+          "caption": "Buon Gusto, Danzigerkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-after.jpg",
+          "alt": "The deli with a white band and its round sign",
+          "caption": "Buon Gusto, Danzigerkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Albert Heijn on the Elandsgracht",
+      "text": "The supermarket on the Elandsgracht hides behind five different old houses, and now you can see them: three white gables, a dark brick house over the entrance, a neck gable with stone scrolls on the Prinsengracht, and garage doors in the lane behind.",
+      "where": [
+        4.8818,
+        52.3698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-front-before.jpg",
+          "alt": "One tan row with an empty shop front",
+          "caption": "The Elandsgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-front-after.jpg",
+          "alt": "Three white gables and a dark house over the shop",
+          "caption": "The Elandsgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-ah-before.jpg",
+          "alt": "A blank dark shop front",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-ah-after.jpg",
+          "alt": "The entrance under its blue name",
+          "caption": "Albert Heijn — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-prins-before.jpg",
+          "alt": "Plain tan houses",
+          "caption": "The Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-prins-after.jpg",
+          "alt": "A neck gable with sandstone scrolls beside a white cornice",
+          "caption": "The Prinsengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-lane-before.jpg",
+          "alt": "Three windows and a door",
+          "caption": "The lane behind — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-lane-after.jpg",
+          "alt": "Green garage doors and an arched stair",
+          "caption": "The lane behind — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Albert Heijn on the Wibautstraat",
+      "text": "The big block on the corner of the Wibautstraat and the Eerste Oosterparkstraat looks like itself: white brick bands, a crown of posts on the roof, balconies at the back, and Albert Heijn between its forked columns, with Gall & Gall and Etos beside it.",
+      "where": [
+        4.9112,
+        52.3557
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-before.jpg",
+          "alt": "A beige block with even windows",
+          "caption": "Across the Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.56,
+              0,
+              0.14,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-after.jpg",
+          "alt": "White brick bands, dark windows and a crown of posts on top",
+          "caption": "Across the Wibautstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-before.jpg",
+          "alt": "A row of beige shopfronts",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-after.jpg",
+          "alt": "A shop entrance between two forked concrete columns",
+          "caption": "Albert Heijn — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-before.jpg",
+          "alt": "Beige walls",
+          "caption": "The back — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-after.jpg",
+          "alt": "Balconies over a grey hall",
+          "caption": "The back — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-before.jpg",
+          "alt": "A beige block",
+          "caption": "From the south — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-after.jpg",
+          "alt": "White brick with a dark shop floor",
+          "caption": "From the south — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "881 buildings tell their own stories",
+      "text": "Tap a building with an encyclopedia article and its card now tells a story instead of the article's first lines, in English and in Dutch. Paradiso was squatted by hippies in 1967, the Trippenhuis carries weapons on its front because the brothers Trip traded in them, and the Victoria Hotel stands around two small houses that were too dear to buy. Another 146 buildings lost an article that was about something else, such as a ferry or a football club.",
+      "where": [
+        4.88387,
+        52.36222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-building-stories-before.jpg",
+          "alt": "The card of Paradiso says it is a music venue in a former church",
+          "caption": "Paradiso — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.4,
+              0.9,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-building-stories-after.jpg",
+          "alt": "The card of Paradiso tells that Keith Richards called the Rolling Stones' shows here their best live shows ever",
+          "caption": "Paradiso — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "1,381 new stories along the streets",
+      "text": "779 streets, canals, bridges and places that only had an encyclopedia introduction now have stories of their own, picked from the whole article and checked against it. De Rode Hoed on the Keizersgracht tells of the church hidden behind its houses, the Kinkerstraat of Johan Cruijff's shoe shop, and the Comeniusstraat of the city's first self-service petrol station.",
+      "where": [
+        4.88726,
+        52.377344
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-new-stories-before.jpg",
+          "alt": "The card of De Rode Hoed with the first lines of an encyclopedia article",
+          "caption": "De Rode Hoed — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.45,
+              0.82,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-new-stories-after.jpg",
+          "alt": "The card tells that a whole church hides here, built for Remonstrants who could not worship in public view",
+          "caption": "De Rode Hoed — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Better stories, and the best one first",
+      "text": "Every story on the cards of places, bridges, canals and streets was read again beside its source. One in eight said something the source did not, and those are gone or put right. The others are written more clearly, and the best story of a place now comes first. The Mint Tower now begins with the coins struck here in 1672, not with its scale models in two theme parks. More than 650 street names also have their own explanation back: the Egelantiersgracht is no longer named after the barberry.",
+      "where": [
+        4.893206,
+        52.367029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-better-stories-before.jpg",
+          "alt": "The card of the Mint Tower tells about scale models in Madurodam and Mini-Europe",
+          "caption": "The Mint Tower's card — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.74,
+              0.47,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-better-stories-after.jpg",
+          "alt": "The card tells how coins were struck in the guard house in 1672",
+          "caption": "The Mint Tower's card — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Learn a street first, then steer into it",
+      "text": "A street you have never ridden now shows you its sign as you turn into it. Once you have met it, the ride asks for it at the turn: the blue line stops at the corner, street signs stand on the side streets, and you answer by steering into the right one. A wrong turn costs nothing, and the bike never stops for it. Your first ride asks nothing at all. Start a ride on the homepage now puts you straight on the bike, and every ride goes to a place with a name. On Easy and Hard a met street is still asked on a card, at most once a minute.",
+      "where": [
+        4.88804,
+        52.36165
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-steer-to-answer-before.jpg",
+          "alt": "The bike stopped in the Weteringstraat with a card that asks which street this is",
+          "caption": "A street you did not know — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-steer-to-answer-after.jpg",
+          "alt": "The bike in the Weteringstraat; the line stops at the corner and signs for Prinsengracht and Eerste Weteringdwarsstraat stand on the side streets",
+          "caption": "The next turn, on a street you have met — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Ride at golden hour or at night",
+      "text": "There is a new choice called Light under More options. At golden hour the sun is low and warm, and people are home. At night the street lamps are lit where they really stand, shops and living rooms glow, and the water catches the light. Bright daylight stays the standard. For now only on computers.",
+      "where": [
+        4.887094,
+        52.382723
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-light-haarlemmerdijk-before.jpg",
+          "alt": "The Haarlemmerdijk in bright daylight",
+          "caption": "Haarlemmerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-haarlemmerdijk-after.jpg",
+          "alt": "The same street at night with lit shops and windows under a starry sky",
+          "caption": "Haarlemmerdijk, night — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-magere-brug-before.jpg",
+          "alt": "A lantern beside the Magere Brug and the Amstel in bright daylight",
+          "caption": "Magere Brug — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-magere-brug-after.jpg",
+          "alt": "The same quay at golden hour, the Amstel gold under a low sun",
+          "caption": "Magere Brug, golden hour — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Viaducts are one road again",
+      "text": "Long viaducts are drawn in pieces. Where two pieces met, a thin grey wall hung down to the street and you could see the sky through the road. Both are gone, at all 172 joints in the city.",
+      "where": [
+        4.81667,
+        52.39165
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-deck-joint-before.jpg",
+          "alt": "A thin grey wall hanging from a slot in the viaduct",
+          "caption": "Basisweg — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0,
+              0.06,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-after.jpg",
+          "alt": "The same viaduct in one piece on its pillar",
+          "caption": "Basisweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-2-before.jpg",
+          "alt": "A grey blade from the viaduct down to a traffic island",
+          "caption": "Basisweg, further east — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0,
+              0.08,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-2-after.jpg",
+          "alt": "The same traffic island with nothing hanging over it",
+          "caption": "Basisweg, further east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Climbing plants cover their wall again",
+      "text": "Ivy, wisteria and other plants on house walls are one mass of small leaves. Since yesterday they showed as level rows of little bushes with bare wall in between, on about 42,000 stretches of wall across the city.",
+      "where": [
+        4.9042,
+        52.37288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-climbers-before.jpg",
+          "alt": "A corner house with level rows of separate small bushes on its wall",
+          "caption": "Oude Waal — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.33,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-climbers-after.jpg",
+          "alt": "The same corner house with one closed mass of dark green leaves around its yellow windows",
+          "caption": "Oude Waal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "The car showroom on the Meeuwenlaan",
       "text": "Van Vloten at Meeuwenlaan 128 looks like itself: a low glass showroom that bends round the corner under a white and black roof edge, a tiled box behind it, and the high workshop hall with its grey metal top and its two flags. It was drawn as a plain office block.",
       "where": [
@@ -1363,6 +1805,40 @@
           "src": "whats-new/2026-12-26-kleine-nicolaas-school-after.jpg",
           "alt": "The same corner with stepped brown-brick walls and white grid windows",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "City mascots take the oliebollen (?delivery=1)",
+      "text": "The end of a delivery is a meeting now. As you ride up, a front door opens and a mascot comes out, walks up to your bike and takes the bag. There are four of them, in the manner of the mascots Japanese towns have, each a thing of Amsterdam: a drop of canal with a tugboat on its head, a tulip, a canal house and a tram. The oliebollen are sold by an oliebol. Then they tell you one thing about their street: where its name comes from, or what stood there. It is on the ticket for as long as it takes to read, or until you press Next bag. 529 streets have a line of their own, all from the city's own register of street names. The bike slows down by itself for the last few metres. At a shop corner or on a square there is no front door to open, so they walk up from the street. Add ?delivery=1 to the ride's address to try it.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-delivery-door-before.jpg",
+          "alt": "Someone waves from far off beside the recycling bins; the ticket says a general thank-you",
+          "caption": "Before",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-delivery-door-after.jpg",
+          "alt": "A smiling canal house with rosy cheeks holds the bag of oliebollen on the Paardenstraat, an open door behind it",
+          "caption": "Paardenstraat, after",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-delivery-mascots-gracht.jpg",
+          "alt": "A blue drop of canal water with a little green tug on its head on the Koningsplein",
+          "caption": "The canal one",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
         }
       ]
     },

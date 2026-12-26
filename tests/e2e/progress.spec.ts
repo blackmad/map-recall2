@@ -12,7 +12,7 @@ type Game = {
   _raceKey: string | null;
   _rideNamedNames?: string[];
   quizCorrect: number; quizAttempts: number; quizPoints: number;
-  routeFrom: { name: string }; routeTo: { name: string; reviewStop?: string };
+  routeFrom: { name: string }; routeTo: { name: string };
   player: { x: number; y: number; speed: number };
   track: { finishPoint: { x: number; y: number } };
 };
@@ -66,7 +66,6 @@ test('a finished ride shows on My progress and Ride again boots the same route',
     const game = window.canalRecallGame;
     game._rideNamedNames = ['Prinsengracht', 'Bloemgracht'];
     Object.assign(game, { quizCorrect: 2, quizAttempts: 3, quizPoints: 240 });
-    if (game.routeTo.reviewStop) game.routeTo = { ...game.routeTo, reviewStop: undefined };
     game.player.x = game.track.finishPoint.x;
     game.player.y = game.track.finishPoint.y;
     game.player.speed = 0;
