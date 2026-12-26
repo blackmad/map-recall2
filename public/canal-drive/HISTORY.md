@@ -1,5 +1,51 @@
 # Canal Recall — what is built
 
+## The city overview's lines take 16 bytes a vertex, not 28 (2026-12-26)
+
+- **Why:** graphics memory. In the iPhone simulator the page's own memory peaked 270 MB lower with the cuts below (1,467 to 1,199 MB, three rides each), but the graphics part stayed at about 500 MB.
+- **Now** `overviewArrays.ts` `forUpload` leaves out the height that was always 0 and sends the line direction and corner as 16-bit numbers. The span tiles are cut first, from the full arrays (`uploadWithTiles`).
+- **Measured:** the overview 34.3 to 23.3 MB of graphics memory on a phone-sized ride, on every device. Drawn both ways over 0.8, 5 and 24 km, 5, 3 and 1 of 640,000 pixels differ.
+- The cycle-track, transit and neighbourhood lines (`overlays/flatLines.ts`) use the same form: the cycle tracks 7.2 to 4.6 MB.
+
+## On touch the page drops the streets its bridges were planned from (2026-12-26)
+
+- **Why:** still the iPhone's 2 GB. The page's own ground store reads the streets of some 50 squares to plan bridge decks and tunnel ramps, then answers heights from the plan. It kept the streets: 0.3 MB files that take many times that as small objects.
+- **Now** they go 2.5 s after the last square is planned (`ownGround/groundRest.ts` `restStore`). A new square reads its neighbours again from the browser's cache; one street file parses in 1 to 5 ms. `?groundRest=0` keeps them.
+- **Measured**, phone-sized Chromium, 70 s in: the page's live data 304 to 252 MB. It helps only once the squares are planned, so not at the very start. After a jump of 1.5 km the heights at 1,681 points are the same with and without.
+- The maps are named from outside the store on purpose: `groundStore.ts` is in the ground worker's bundle, and a changed byte there rebuilds the ready-made ground of the whole city.
+
+## Phones hold distant offices with a half-size facade image (2026-12-26)
+
+- **Why:** still the iPhone's 2 GB. A phone is meant to keep 20 MB of building models, but nothing in view is ever removed, and "in view" reaches 1 km: 80 s at the Westermarkt held 180 models and 188 MB of graphics memory.
+- **About 100 MB of it was seven offices** 420 to 750 m away (`ordinary-…`, facade image 2,048 pixels wide). They came in full, went to their half-size image later, and the full one was kept for the way back.
+- **Now**, on touch only: such a model takes its half-size image beyond 300 m from the start (`landmarkLod.ts` `FAR_IMAGE_TOUCH_M`; the lod1 keeps every triangle), and the level any model leaves is freed (`landmarkResidency.ts` `keepSpareLevels`). `?landmarkFarLod=0` and `?landmarkSpares=1` give the old behaviour.
+- **Measured**, phone-sized Chromium, same place and time: 188 to 69 MB, still 180 models. A phone picture over the Raadhuisstraat differs from the old one no more than two pictures with the same settings do (2,930 against 3,308 pixels).
+- **Tried and dropped:** every model on its lod1 beyond 300 m. It saved the same, but house fronts lost white windows. The "always" far step failed the blind test before (29 Nov, the Westerkerk).
+
+## The workers let go of their raw data when idle, on touch (2026-12-26)
+
+- **Why:** iOS counts the workers towards the page's 2 GB, and a forced clean-up in the iPhone simulator returned only a quarter of 1.3 GB: most of it is really held.
+- **What was held:** the ground worker kept the relief, water, streets and parks round the rider for the next cell it builds, but with ready-made ground near cells need none of it. The building worker kept every decoded cell after the page had its buildings.
+- **Now** both drop them after 2.5 s with nothing asked (`ownGround/groundRest.ts`, `world/worldCells.ts` `restSoon`). What is needed again comes from the browser's cache. `?groundRest=0`, `?cellRest=0` keep it; desktops keep it anyway, and so does a ground worker without ready-made ground.
+- **Measured** on a phone-sized ride in Chromium after 30 s: ground worker 69 to 23 MB, building worker 65 to 35. Safari's engine on Linux, three pairs of 44 s: peaks 2,340 / 2,304 / 2,283 before, 2,125 / 2,248 / 2,313 after, about 80 MB lower on average with one pair the other way. Moved 1.5 km after the rest, the two far blocks that were built anew had the same triangles.
+
+## Large tables are data, not program code (2026-12-26)
+
+- **Why:** still the iPhone's 2 GB. A memory snapshot of the iPhone simulator, 1.5 s into a ride, showed 94 of 276 MB as compiled functions. The landmark catalogue (4.7 MB), the ordinary buildings (1.6 MB), the crossings and the wall colours were imported as `.json`, which esbuild writes out as object literals: Safari compiles them, runs them once and keeps the result.
+- **Now** `scripts/lib/json-as-data.mjs` writes `JSON.parse('…')` for every table over 2,000 characters, in every ride bundle that has one (`scripts/esbuild-data.mjs`, `build-3d-bundles.mjs`, `esbuild-ride-bundle.mjs`).
+- **Measured** in Safari's engine on Linux, one bundle on an empty page, above that page: `signature-placement` 270 MB at its peak and 74 after, now 90 and 48; `three-buildings` 210 and 73, now 125 and 56. A whole ride, four pairs: about 100 MB lower 11 s in (1,845 to 1,741 on average); at 34 s no difference three pairs could show.
+- **Not done:** `own-ground-worker` (0.9 MB of tables). The ready-made ground is keyed on that bundle, so changing it rebuilds the whole city.
+
+## The page holds a quarter less of its own data (2026-12-26)
+
+- **Why:** David's iPhone closes the game at 2 GB. Recorded over the cable, the page process passes 1.3 GB in 2.5 s and the game's own page, without its workers, holds about 950 MB.
+- **What was kept for nothing** (what the page's memory snapshot of a phone-sized Chromium named, 11 s into a free ride at the Westerkerk; 404 MB before, 311 after):
+  the city overview (water, land use, street names, 65 MB to 16) held every point as its own small array and a label with its points for each of the 50,000 named street pieces. It is now a few flat number arrays
+  (`overviewFormat.ts` `LineStore`), a pool worker makes them, so the page never parses the 6 MB file, and a label is made when a view first meets it (`labelLayer.ts` `overviewEntry`);
+  the raw street list (27 MB) stayed alive through the whole start hold because `_loadOSMAndStart` kept it in a local (`game-route.js`);
+  the overview's index tiles (10 MB) stayed with the draw callbacks (`tiledGeometry.ts` `drawAsSpans`).
+- **Nothing on screen changes:** every coordinate reads back to the last digit and water answers the same at 40,000 points (`overviewPacked.test.ts`); at 72 views over six zooms the same labels win in the same places.
+- **For the next one:** a callback or an unfinished `async` function keeps every local it can see. Look for `parameters_and_registers` and `context` in the snapshot's owners. The phone itself is not measured yet.
 ## 2026-12-26: What's New in the order things went live
 
 - **David:** "Why don't I see anything except bikes square on what's new?" Notes were sorted by the day they were written, and a landing brings a
