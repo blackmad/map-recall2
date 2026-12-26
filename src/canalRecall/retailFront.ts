@@ -252,7 +252,7 @@ export class Builder {
     this.face(pts, n, wc.hex, lit);
     const ref = this.P(a, oMid, zMid), r = q.rect;
     for (const t of this.out.slice(first)) {
-      t.layer = layer; t.accentHex = wc.accentHex;
+      t.layer = layer + q.page; t.accentHex = wc.accentHex;
       t.uv = t.p.map(p => [r[0] + (r[2] - r[0]) * (((p[0] - ref[0]) * right[0] + (p[1] - ref[1]) * right[1]) / w + 0.5), r[1] + (r[3] - r[1]) * ((p[2] - zMid) / h + 0.5)] as [number, number]);
     }
   }
@@ -267,9 +267,9 @@ export class Builder {
     for (const [i, q] of quads.entries()) {
       const first = this.out.length;
       // An accent mark (retailLogos.ts glyphLayout `z`) stands over its capital, 3 mm proud of the letter quads it overlaps.
-      const z = (q as { z?: readonly [number, number] }).z;
-      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer!, q.rect);
-      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer!, q.rect);
+      const { z, page = 0 } = q as { z?: readonly [number, number]; page?: number }, at = layer! + page;
+      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, at, q.rect);
+      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, at, q.rect);
       const wc = wordColours(this.hues?.[i % this.hues.length] ?? hex, board);
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; if (!lit) delete t.lit; }
     }
@@ -286,8 +286,8 @@ export class Builder {
     const w0 = (a0 + a1) / 2 - (width * h) / 2, wc = wordColours(hex, ground);
     for (const q of quads) {
       const first = this.out.length, z = (q as { z?: readonly [number, number] }).z;
-      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer, q.rect);
-      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer, q.rect);
+      if (z) this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o + 0.003, zMid - h / 2 + z[0] * h, zMid - h / 2 + z[1] * h, layer + q.page, q.rect);
+      else this.textured(w0 + q.a0 * h, w0 + q.a1 * h, o, zMid - h / 2, zMid + h / 2, layer + q.page, q.rect);
       for (const t of this.out.slice(first)) { t.hex = wc.hex; t.accentHex = wc.accentHex; delete t.lit; }
     }
   }
@@ -613,6 +613,8 @@ export type RetailFrontInput = {
   signOnly?: boolean;
   /** With signOnly: the board this far out from the wall line (m), in front of the model's own face. */
   outM?: number;
+  /** With signOnly: a name plate only as long as its name, on a house wall that keeps its own windows (hotelFront.ts). */
+  plate?: boolean;
   template: RetailTemplate; word?: string; seed: string;
   /** Lane shop-tenant-data (`?shopStale=1`): a successor's own word, lettered on a fixed-word look too (retailTemplates.ts boardWord). */
   ownWord?: boolean;
@@ -1474,6 +1476,18 @@ export function namelessInput(input: RetailFrontInput): RetailFrontInput {
   const dress = namelessDress(input.template, input.seed ?? '');
   return !dress ? input : 'word' in dress ? { ...input, word: dress.word } : input.awning ? input : { ...input, awning: dress.awning };
 }
+/** The name plate's height, how far under the first floor (its string course) and out from the wall it stands, its margin round the name and the letters' height (m). */
+export const NAME_PLATE = { heightM: 0.37, downM: 0.17, outM: 0.05, padM: 0.24, letterM: 0.34 } as const;
+/** A hotel's name over its house's own windows (hotelFront.ts): a plate as long as the name, its top under the first floor. */
+function namePlate(b: Builder, input: RetailFrontInput, look: TemplateLook, s0: number, s1: number, floorZ: number): void {
+  const word = input.word?.trim(), face = look.face && input.faces !== undefined ? { face: look.face, layer: input.faces + ['serif', 'condensed', 'script'].indexOf(look.face) } : undefined;
+  const fit = word ? fitWord(word, s1 - s0 - NAME_PLATE.padM * 2, NAME_PLATE.letterM, face?.face, { keepFullMultiWord: 'oneWordToo' }) : null;
+  if (!fit || b.far) return;
+  const mid = (s0 + s1) / 2, half = fit.widthM / 2 + NAME_PLATE.padM, z1 = floorZ - NAME_PLATE.downM, z0 = z1 - NAME_PLATE.heightM, board = calibrateFasciaHex(look.fascia);
+  b.slab(mid - half, mid + half, 0.005, NAME_PLATE.outM, z0, z1, board, 'bottom');
+  b.word(fit.text, mid - half + 0.05, mid + half - 0.05, (z0 + z1) / 2, NAME_PLATE.outM + FRONT.letterOutM, NAME_PLATE.letterM, look.letters, board, look.lit, input.letters, face, 'oneWordToo');
+}
+
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
   const out0 = frontTris(namelessInput(input), e, s0, s1, base, groundM);
   // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
@@ -1500,6 +1514,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Clamp storefront top height below the 2nd-floor window sill line (groundM) so low ground storeys never cover upper sills.
   const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), input.tall ? TALL_FRONT_MAX_M : FRONT_MAX_M);
   const slot = input.signBay;
+  if (input.plate) { namePlate(b, input, look, s0, s1, base + effGroundM); return b.out; }
   const top = base + (slot ? groundM - SIGN_BAY.headGapM : effGroundM - FRONT.fasciaGapM), bottom = top - (slot ? SIGN_BAY.headM : FRONT.fasciaM);
   // Lane retail-real (coordinator 2026-11-15): a red-light front is lane R's window-front part (groundParts/
   // redLightFront.ts: glazed doors in a cream frame, kick panels, curtains, a lit red tube on the head), with no pui
@@ -1552,7 +1567,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       b.slab(p0, p1, 0.01, FRONT.frameOutM, bottom, top, frame, 'bottom');
     } else if (onWall) {
       // Storefronts 2.0: architectural stone/lintel band + subtle pin-mount backing bar behind wall-mounted channel letters (FEBO, HEMA).
-      b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false);
+      // Lit as its letters are: their ground is this bar's own colour, and drew a lighter plate on it (David 2026-12-25 of HEMA).
+      b.slab(p0, p1, 0.005, 0.04, bottom, top, shadeHex(wallHex, 0.94), 'bottom', false, look.lit);
       b.slab(p0, p1, 0.01, FRONT.capOutM * 0.65, top, top + FRONT.capM * 0.8, shadeHex(wallHex, 0.76), 'bottom');
     } else if (unnamed) {
       // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead, and the

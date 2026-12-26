@@ -3,6 +3,9 @@
 // licence, artist, sha1 per logo; no brand sites, no Google/Apple). scripts/retail-ground/build-logo-atlas.ts paints the
 // atlas with this module's layout; look/paintLookAtlas.ts loads it into the layer; the mesher maps fascia quads onto a
 // logo's rect. Pure (no DOM): the worker and Node tests use it.
+import { retailRealOn, TYPE_BASE } from './retailPages.js';
+import { SANS_RECTS } from './retailSansMetrics.gen.js';
+import { TYPE_FACES } from './retailTypeFaces.js';
 import { BAY_LAYER_COUNT } from './bayLook.js';
 import { SURFACE_ROOF_LAYERS, SURFACE_SLOT_LAYERS } from './roofs/flatRoofSurface.js';
 import type { RetailTemplate } from './retailTemplates.js';
@@ -92,7 +95,10 @@ export function glyphCellBox(): { x: number; y: number; w: number; h: number } {
  * A letter quad: its span along the word (units of the quad's height) and uv rect. `z` (accent marks only): its
  * vertical span in units of the quad's height from the letter quad's foot, where it differs from the letter's [0, 1].
  */
-export type GlyphQuad = { ch: string; a0: number; a1: number; rect: [number, number, number, number]; z?: readonly [number, number] };
+export type GlyphQuad = { ch: string; a0: number; a1: number; rect: [number, number, number, number]; z?: readonly [number, number]; /** Pages past the first logo page. */ page: number };
+/** The cell a sans letter is drawn in on the condensed face's page (scripts/retail-real/add-sans-letters.ts), px: 2.4 times the logo page's. */
+export const SANS_CELL = { w: 61.44, h: 76.8 } as const;
+const sansRect = ([x, y, w, h]: readonly [number, number, number, number]): [number, number, number, number] => [x / 512, 1 - (y + h) / 512, (x + w) / 512, 1 - y / 512];
 
 // Lane shopfront-feedback-20261123 (David's note fd607d78, "Café Bonjour: missing the é"): accented letters drew as a
 // gap ('CAF BONJOUR'). The lettering cell's two free slots (after the apostrophe) hold two marks, an acute stroke and
@@ -122,9 +128,9 @@ const MARKS: Readonly<Record<string, Array<{ slot: keyof typeof ACCENT_SLOTS; fl
  * the word's width. An accented letter is its base letter and a mark quad over it (ACCENT_SLOTS). Other characters
  * outside A-Z 0-9 advance as a space.
  */
-export function glyphLayout(word: string): { quads: GlyphQuad[]; width: number } {
+export function glyphLayout(word: string, sharp = retailRealOn()): { quads: GlyphQuad[]; width: number } {
   const box = glyphCellBox(), gw = box.w / GLYPH_GRID.cols, gh = box.h / GLYPH_GRID.rows, quads: GlyphQuad[] = [];
-  const cellAspect = gw / gh;
+  const cellAspect = gw / gh, page = sharp ? TYPE_BASE + TYPE_FACES.indexOf('condensed') : 0;
   const slotXY = (i: number) => [box.x + (i % GLYPH_GRID.cols) * gw, box.y + Math.floor(i / GLYPH_GRID.cols) * gh] as const;
   let x = 0;
   for (const raw of [...word.toUpperCase()]) {
@@ -136,15 +142,16 @@ export function glyphLayout(word: string): { quads: GlyphQuad[]; width: number }
     const side = GLYPH_SIDE * (GLYPH_V[1] - GLYPH_V[0]) / cellAspect;
     const f0 = Math.max(0, ink[0] - side), f1 = Math.min(1, ink[1] + side), w = (f1 - f0) * cellAspect / (GLYPH_V[1] - GLYPH_V[0]);
     const y0 = cy + GLYPH_V[0] * gh, y1 = cy + GLYPH_V[1] * gh;
-    quads.push({ ch, a0: x, a1: x + w, rect: [cx + f0 * gw, 1 - y1, cx + f1 * gw, 1 - y0] });
+    quads.push({ ch, a0: x, a1: x + w, rect: sharp ? sansRect(SANS_RECTS[ch]) : [cx + f0 * gw, 1 - y1, cx + f1 * gw, 1 - y0], page });
     const mid = x + w / 2;
     for (const m of parts.slice(1).flatMap(c => MARKS[c] ?? [])) {
       const [sx, sy] = slotXY(ACCENT_SLOTS[m.slot]);
-      let u0 = sx + ACCENT_UV.u[0] * gw, u1 = sx + ACCENT_UV.u[1] * gw;
+      const s = sharp ? sansRect(SANS_RECTS[m.slot]) : null;
+      let u0 = s ? s[0] : sx + ACCENT_UV.u[0] * gw, u1 = s ? s[2] : sx + ACCENT_UV.u[1] * gw;
       if (m.flip) [u0, u1] = [u1, u0];
       const half = m.half === undefined ? null : m.half, mw = half === null ? ACCENT_W : ACCENT_W * 0.55;
       const c = half === null ? mid : mid + (half === 0 ? -1 : 1) * mw * 0.45;
-      quads.push({ ch: `${ch}${m.slot}`, a0: c - mw / 2, a1: c + mw / 2, rect: [u0, 1 - (sy + ACCENT_UV.v[1] * gh), u1, 1 - (sy + ACCENT_UV.v[0] * gh)], z: ACCENT_Z });
+      quads.push({ ch: `${ch}${m.slot}`, a0: c - mw / 2, a1: c + mw / 2, rect: [u0, s ? s[1] : 1 - (sy + ACCENT_UV.v[1] * gh), u1, s ? s[3] : 1 - (sy + ACCENT_UV.v[0] * gh)], z: ACCENT_Z, page });
     }
     x += w;
   }

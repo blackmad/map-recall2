@@ -4,6 +4,7 @@
 // a change to the game's fronts is a change to the gallery. Pure (no DOM, no three), so a test can pin it.
 import { setShopfronts, setShopTemplates } from './shopfronts.js';
 import { CHAIN_TEMPLATES, RETAIL_TEMPLATES } from './retailTemplates.js';
+import { hotelPlainSkips } from './hotelFront.js';
 import { SHOP_KINDS } from './bayTextures.js';
 import { fromLocal, gameDecorator, type Feature, type Vec2 } from './galleryPipeline.js';
 import { buildTransportedEnvelopeChunk } from './surveyedEnvelopeTransport.js';
@@ -29,7 +30,7 @@ export function shopfrontScene(e: SceneEntry, o: SceneOptions = {}): ShopfrontSc
     geometry: { type: 'Polygon', coordinates: [([[xa, 0], [xb, 0], [xb, DEPTH_M], [xa, DEPTH_M], [xa, 0]] as Vec2[]).map(([x, y]) => fromLocal(x, y))] },
   });
   const at = fromLocal(0, -0.4), template = (RETAIL_TEMPLATES as readonly string[]).indexOf(e.template);
-  setShopfronts({ version: 1, kinds: [...SHOP_KINDS], buildings: { [id(0)]: SHOP_KINDS.indexOf('groundShop') } });
+  setShopfronts({ version: 1, kinds: [...SHOP_KINDS], buildings: hotelPlainSkips(e.template) ? {} : { [id(0)]: SHOP_KINDS.indexOf('groundShop') } });
   setShopTemplates({ version: 1, templates: [...RETAIL_TEMPLATES], buildings: { [id(0)]: [template, at[0], at[1], rowWord(e)] } });
   const decorate = gameDecorator();
   const features = [house(0, -w / 2, w / 2), house(1, -w / 2 - NEIGHBOUR_M, -w / 2), house(2, w / 2, w / 2 + NEIGHBOUR_M)].map(decorate);

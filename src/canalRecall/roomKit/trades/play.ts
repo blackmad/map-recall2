@@ -13,7 +13,7 @@ const BIRCH = paint('#dcbd8c'), BEECH = paint('#c99a63'), PAPER = paint('#fbf8f0
 const BOW = ['#dc4a3d', '#f08a35', '#f5cb45', '#5fae57', '#4a93cf', '#8a63ae'].map(c => paint(c));
 
 /** A flat disc on the wall, facing +y. */
-function disc(m: KitMesh, x: number, y: number, z: number, r: number, c: Paint, sx = 1): void { const n = [18, 10, 6][m.lod], ring = (yy: number, k: number): V3[] => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [x - Math.cos(a) * r * k * sx, yy, z + Math.sin(a) * r * k]; }); m.loft([ring(y, 1), ring(y + 0.006, 0.985)], c, { cap1: true }); }
+export function disc(m: KitMesh, x: number, y: number, z: number, r: number, c: Paint, sx = 1): void { const n = [18, 10, 6][m.lod], ring = (yy: number, k: number): V3[] => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return [x - Math.cos(a) * r * k * sx, yy, z + Math.sin(a) * r * k]; }); m.loft([ring(y, 1), ring(y + 0.006, 0.985)], c, { cap1: true }); }
 /** Half a hoop standing on z, `t` thick from y. */
 function arch(m: KitMesh, x: number, y: number, t: number, z: number, r0: number, r1: number, c: Paint): void { const n = [14, 8, 5][m.lod]; m.loft(Array.from({ length: n + 1 }, (_, i): V3[] => { const a = Math.PI * i / n, u = Math.cos(a), v = Math.sin(a); return [[x + u * r1, y, z + v * r1], [x + u * r1, y + t, z + v * r1], [x + u * r0, y + t, z + v * r0], [x + u * r0, y, z + v * r0]]; }), c, { cap0: true, cap1: true }); }
 function rainbow(m: KitMesh, x: number, y: number, t: number, z: number, r: number, gap = 0): void { const w = r * 0.115; for (const [i, c] of (m.lod === 2 ? BOW.filter((_, k) => k % 2 === 0) : BOW).entries()) { const k = m.lod === 2 ? 2 : 1; arch(m, x, y, t, z, r - (i + 1) * w * k + gap, r - i * w * k, c); } }

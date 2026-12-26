@@ -12,6 +12,7 @@ const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slic
 const G = globalThis as { __canalRecallRetailReal?: boolean; __canalRecallRetailBrand?: boolean };
 G.__canalRecallRetailReal = true; G.__canalRecallRetailBrand = true;
 const { RETAIL_TEMPLATES, CHAIN_TEMPLATES, CHAIN_TYPE_TEMPLATES, REAL_ONLY_TEMPLATES, realAccepted, TEMPLATE_LOOKS } = await import('../../src/canalRecall/retailTemplates.ts');
+const { listedKind } = await import('../../src/canalRecall/roomKit/shopSlot.ts');
 const { chainLogo, TEMPLATE_CHAIN_LOGO, TEMPLATE_WORDMARK } = await import('../../src/canalRecall/retailChainLogos.ts');
 const { RETAIL_CHAINS, chainOwnFront } = await import('../../src/canalRecall/retailChains.ts');
 const { ACCEPTED_BRANDS } = await import('../../src/canalRecall/retailBrandStyles.ts');
@@ -30,7 +31,7 @@ const WORDS: Partial<Record<RetailTemplate, string>> = {
   tobacco: 'HAJÉNIUS', phone: 'GSM CENTER', gelato: 'MASSIMO', butcher: 'POUW',
   exchange: 'POTT CHANGE', tattoo: 'SALON SERPENT', snackbar: 'DE KROKET',
   hairdresser: 'HOFMAN KAPPERS', florist: 'FLEURMONDE', apotheek: 'DE RUYTER',
-  eatery: 'PASTAI', takeaway: 'WARUNG CELEBES', boutique: 'ATELIER NOORD',
+  eatery: 'PASTAI', takeaway: 'HET FRIETHUYS', boutique: 'ATELIER NOORD',
   salon: 'KAPPERSHUIS', minimarket: 'AVONDMARKT', beautySalon: 'STUDIO GLOW',
   jeweller: 'KENNETH', furnishing: 'HUIS & STIJL', laundry: 'SUPERVORM',
   fishmonger: 'MOLENAAR', gallery: 'GALERIE PRINS', famHoreca: 'DE KROON',
@@ -60,6 +61,12 @@ const NAMES: Record<string, string> = {
   famGoods: 'Shop, trade unknown',
 };
 
+/** What a shop with a listed room is, in the words of the page (roomKit/listedRooms.ts). */
+const ROOM_NAMES: Record<string, string> = {
+  bistro: 'French, Dutch and fine dining', mezze: 'Middle Eastern, Greek and African', pizzeria: 'Italian and pizza', tapas: 'Spanish and Latin American', grill: 'steak and grill', burgerBar: 'burgers and chicken',
+  brownBar: 'eating pub', coffeeBar: 'specialty coffee', synths: 'synthesizers', warung: 'Surinamese and Indonesian kitchen', cafe: 'lunch and sandwiches', menswear: "men's clothes", womenswear: "women's clothes", asian: 'Chinese, Thai and other Asian', housewares: 'gifts and home', bags: 'bags and accessories',
+};
+
 const dir = 'public/canal-drive/materials/retail-logos';
 const extract = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8'));
 const chainProv = JSON.parse(fs.readFileSync(path.join(dir, 'chain-provenance.json'), 'utf8')) as Record<string, { wikidata?: string; source?: string }>;
@@ -73,6 +80,8 @@ const logoSource = (key: string, kind: 'chain' | 'template'): string | undefined
 const index = buildShopfrontIndex({
   extract, chainTemplates: CHAIN_TEMPLATES, chainTypeTemplates: CHAIN_TYPE_TEMPLATES, chains: RETAIL_CHAINS, names: NAMES, words: WORDS,
   brandAccepted: k => ACCEPTED_BRANDS.includes(k), logoSource, thumbBase: PICTURES,
+  roomOf: (t, name) => listedKind(t, name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')),
+  roomNames: ROOM_NAMES,
 });
 /** Whether the game draws the front at all: some types wait for a chain or for a verdict. */
 const drawn = ({ kind, id, template }: { kind: string; id: string; template: string }): boolean => {

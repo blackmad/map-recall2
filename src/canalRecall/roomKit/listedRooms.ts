@@ -19,7 +19,7 @@ const coffeeName = /\b(coffee|koffie|espresso|koffiebar)/i, roasterName = /roast
 const cannabis = (l: Listing): boolean => /cannabis|marihuana/.test(l.osm.shop ?? '') || l.osm.amenity === 'cannabis' || /cannabis|soft_drugs/.test(l.osm.cuisine ?? '') || has(l, CANNABIS) || /cof+e+ ?shop|\breefer\b|skunk|dutch flowers/i.test(l.name);
 /** Coffee is the point of the place: both a listing's category and nothing that says bar or kitchen first. */
 function coffee(l: Listing): Kind | null {
-  if (cannabis(l)) return null;
+  if (cannabis(l) || /pancake|pannenkoek/i.test(l.name)) return null;
   const listed = has(l, COFFEE) && !/boerderij|speeltuin/i.test(l.name) && !has(l, /Restaurant|Bistro|Gastropub|Hotel|^Bar$|^Pub$/), tagged = /coffee_shop/.test(l.osm.cuisine ?? '') && (!l.fsq.length || has(l, /Coffee|Café/)), named = coffeeName.test(l.name) && !has(l, /Restaurant|^Bar$/);
   if (has(l, /^Coffee Roaster$/) || roasterName.test(l.name) && (listed || named)) return 'roastery';
   return listed || tagged || named || l.osm.shop === 'coffee' ? 'coffeeBar' : null;
@@ -49,6 +49,62 @@ const PAPER: Readonly<Record<string, Kind>> = { clothes: 'boutique', fashion_acc
 const INSTRUMENT: ReadonlyArray<readonly [RegExp, Kind]> = [
   [/\bmidi\b|synth|modular/i, 'synths'], [/\bdrum/i, 'drums'], [/piano|vleugel|clavis|van kerkwijk|bol & sanders/i, 'pianos'], [/viool|strijk|r[eé]sonance/i, 'violins'], [/saxo/i, 'brass'], [/broekmans/i, 'books'], [/hampe/i, 'instruments'],
 ];
+/**
+ * Whose kitchen a restaurant is (David 2026-12-25: "do we really have 1400 eateries with no more specific category?"), by
+ * Foursquare's word, OSM's cuisine and the name. In order: a stated kitchen before a kind of place, a plain "Restaurant" last.
+ */
+const KITCHEN: ReadonlyArray<readonly [fsq: RegExp, cuisine: RegExp, name: RegExp, kind: Kind]> = [
+  [/^(Italian|Sicilian|Roman) Restaurant$|^(Pizzeria|Trattoria)$/, /pizza|italian|pasta|sicilian/, /pizz|trattoria|osteria|ristorante|\bitalian\b|\bpasta\b/i, 'pizzeria'],
+  [/^(Japanese|Sushi|Ramen|Udon|Yakitori|Teppanyaki|Donburi|Tempura) Restaurant$|^(Sake Bar|Izakaya)$/, /japanese|sushi|ramen|izakaya|teppanyaki/, /sushi|ramen|izakaya/i, 'japanese'],
+  [/^(Chinese|Thai|Asian|Vietnamese|Korean|Noodle|Dim Sum|Cantonese|Szechuan|Hotpot|Malay|Filipino|Taiwanese|Dumpling|Korean BBQ|Hawaiian|Poke) Restaurant$|^Bubble Tea Shop$/, /chinese|thai|asian|vietnam|korean|noodle|dim_sum|sichuan|malaysian|filipino|oriental|pok[eé]|hawaiian/, /\bthai\b|\bwok|chine[es]+\b|dim ?sum|\bpho\b/i, 'asian'],
+  [/^(Indian|South Indian|North Indian|Pakistani|Nepalese|Himalayan|Sri Lankan|Bangladeshi|Tibetan) Restaurant$|^Indian/, /indian|nepal|pakistan|sri_lankan|bangladesh|tibet/, /tandoor|masala|\bcurry\b/i, 'indian'],
+  [/^(Middle Eastern|Lebanese|Syrian|Moroccan|Persian|Israeli|Greek|Turkish|Kurdish|Egyptian|Ethiopian|African|Falafel|Mediterranean|Afghan|Iraqi|Kebab|Meze|Caucasian|Georgian|Arabian|Jewish|Halal) Restaurant$/, /lebanese|syrian|moroccan|persian|iranian|israeli|greek|turkish|egyptian|ethiopian|eritrean|african|falafel|mediterranean|afghan|arab|middle_eastern|azerbaijan|georgian|jewish|pita|balkan/, /\bmez[zé]*e?\b|falafel|couscous|\bgriek/i, 'mezze'],
+  [/^(Mexican|Taco|Burrito|Spanish|Tapas|Portuguese|South American|Peruvian|Brazilian|Latin American|Caribbean|Colombian|Cuban|Venezuelan|Paella) Restaurant$/, /mexican|tacos|burrito|tex-mex|spanish|tapas|portuguese|peruvian|brazilian|latin|caribbean|colombian|basque/, /\btapas\b|\btacos?\b|cantina/i, 'tapas'],
+  [/^(Steakhouse|BBQ Joint|Churrascaria)$|^(Argentinian|American|Schnitzel) Restaurant$/, /steak|argentin|barbecue|grill|spare_?ribs|american/, /\bgrill|steak|argentin|gaucho|spare ?ribs?|\bbbq\b/i, 'grill'],
+  [/^(Burger Joint|Fried Chicken Joint|Wings Joint)$/, /burger|^chicken/, /burger/i, 'burgerBar'],
+  [/^Wine Bar$/, /wine_bar/, /wijnbar|wine ?bar|vinoth?e/i, 'wineBar'],
+  [/^(French Restaurant|Bistro|Brasserie|Belgian Restaurant|Fondue Restaurant)$/, /french|bistro|brasserie|belgian|fondue|savoyard/, /bistro|brasserie|^chez\b|\bcaf[eé] de paris\b/i, 'bistro'],
+];
+/** Where people come to eat a sandwich or an egg, not to dine. */
+const LUNCH = /^(Café|Breakfast Spot|Coffee Shop|Sandwich Spot|Deli|Bagel Shop|Tea Room|Juice Bar|Smoothie Shop|Salad Restaurant|Soup Spot|Bakery|Pancake House|Creperie|Vegan and Vegetarian Restaurant)$/;
+const DINNER = /Restaurant$|^(Bistro|Gastropub|Diner|Steakhouse|Bar|Pub|Lounge|Cocktail Bar)$/;
+function kitchen(l: Listing): Kind | null {
+  const cuisine = l.osm.cuisine ?? '';
+  // The name says it, then OSM's cuisine (a person tagged it), then Foursquare.
+  for (const by of [(k: (typeof KITCHEN)[number]) => k[2].test(l.name), (k: (typeof KITCHEN)[number]) => k[1].test(cuisine.split(/[;,]/)[0]?.trim() ?? ''), (k: (typeof KITCHEN)[number]) => has(l, k[0]), (k: (typeof KITCHEN)[number]) => k[1].test(cuisine)]) { const k = KITCHEN.find(by); if (k) return k[3]; }
+  return null;
+}
+function eatery(l: Listing): Kind | null {
+  const k = kitchen(l); if (k) return k;
+  if (/eetcaf[eé]|\bpub\b/i.test(l.name) || has(l, /^(Gastropub|Pub|Beer Bar|Beer Garden|Dive Bar|Irish Pub)$/)) return 'brownBar';
+  if (has(l, /^(Cocktail Bar|Lounge|Night Club|Speakeasy)$/) && !has(l, /Restaurant$/)) return 'cocktailBar';
+  if (/lunch|ontbijt|breakfast|brunch|pancake|pannenkoek|bagel|\bkoffie|\bcoffee/i.test(l.name) || /breakfast|brunch|coffee_shop|sandwich|lunch|pancake|bagel|juice|salad|soup/.test(l.osm.cuisine ?? '') || has(l, LUNCH) && !l.fsq.some(c => DINNER.test(c) && !LUNCH.test(c))) return 'cafe';
+  return /^(regional|dutch|local|fine_dining|seafood|fish)/.test(l.osm.cuisine ?? '') || has(l, /^(Dutch|Modern European|Seafood) Restaurant$/) ? 'bistro' : null;
+}
+/** A takeaway by what it hands over (David 2026-12-25: "not really what a toko looks like"); chips and snacks keep the plain one. */
+function takeaway(l: Listing): Kind | null {
+  const c = l.osm.cuisine ?? '';
+  if (/friet|frites|patat|snack|cafetaria|fish_and_chips|friture/i.test(`${l.name} ${c}`) || has(l, /^(Friterie|Fish and Chips Shop)$/)) return null;
+  if (/^(sandwich|bagel|salad|juice|soup|smoothie|breakfast|wraps)/.test(c) || /broodje|bagel|sandwich|juice|salad|\blunch/i.test(l.name)) return 'cafe';
+  if (/bakkerij|bakery/i.test(l.name)) return 'bakery';
+  if (/^(ice_cream|donut|crepe|waffle|dessert)/.test(c) || has(l, /^(Dessert Shop|Ice Cream Parlor|Creperie)$/)) return 'iceCream';
+  if (/^(fish|seafood)/.test(c) || has(l, /^Fish Market$/) || /\bvis(handel|winkel|specialist)?\b|haring/i.test(l.name)) return 'fishmonger';
+  const k = kitchen(l);
+  return k === 'mezze' ? 'doner' : k ?? (has(l, /^(Sandwich Spot|Deli|Bagel Shop|Smoothie Shop|Juice Bar|Salad Restaurant|Soup Spot|Café|Coffee Shop|Breakfast Spot)$/) ? 'cafe' : null);
+}
+/** Clothes for whom, and the boutiques that sell something else. A shop listed for both keeps the mixed room. */
+function boutique(l: Listing): Kind | null {
+  const c = l.osm.clothes ?? '', men = /\bmen\b/.test(c) || has(l, /^Men's Store$/), women = /\bwomen\b|dress|maternity/.test(c) || has(l, /^Women's Store$/);
+  const other = ([[/^Shoe Store$/, 'shoes'], [/^Vintage and Thrift Store$/, 'secondHand'], [/^Children's Clothing Store$/, 'kids'], [/^Lingerie Store$/, 'lingerie'], [/^(Jewelry|Watch) Store$/, 'jeweller']] as const).find(([re]) => has(l, re));
+  if (other && !men && !women && l.osm.shop !== 'clothes') return other[1];
+  if (/^(shoes|jewelry|bag)$/.test(l.osm.shop ?? '')) return ({ shoes: 'shoes', jewelry: 'jeweller', bag: 'bags' } as const)[l.osm.shop as 'shoes'];
+  if (/^(louis vuitton|gucci|herm[eè]s|longchamp)\b/i.test(l.name)) return 'bags';
+  if (l.osm.shop === 'gift' || !l.osm.shop && only(l, /^Gift Store$/)) return 'housewares';
+  if (l.osm.shop === 'fashion_accessories' || !l.osm.shop && only(l, /^Fashion Accessories Store$/)) return 'bags';
+  if (/heren(mode|kleding)|\bmenswear\b|\bsuits?\b|\bgentle|shirtmaker/i.test(l.name)) return 'menswear';
+  if (/dames(mode|kleding)|\blad(y|ies)\b/i.test(l.name)) return 'womenswear';
+  return men === women ? null : men ? 'menswear' : 'womenswear';
+}
 /** Instruments, filed with the record shops (David 2026-12-23: "do we have a guitar shop interior, btw?"). */
 function instruments(l: Listing): Kind | null {
   const named = /guitar|gitaar|\bstring\b|\baxe\b|\bpiano|vleugel|viool|strijk|saxo|\bdrum|synth/i.test(l.name), records = /record|platen|vinyl/i.test(l.name) || has(l, /^Record Store$/) || l.osm.shop === 'music' && !/broekmans/i.test(l.name);
@@ -64,13 +120,14 @@ export function listedRoom(template: string, l: Listing): Verdict {
   // A network's own shop is no wall of phone cases, and a phone repairer no television shop.
   if (template === 'electronics') return /^(kpn|odido|vodafone|ziggo|t-mobile)/i.test(l.name) ? { kind: 'telecom' } : /^(apple|samsung)\b/i.test(l.name) ? null : has(l, /^Mobile Phone Store$/) || l.osm.shop === 'mobile_phone' || /\b(gsm|phone|mobile|telecom)/i.test(l.name) ? { kind: 'phone' } : null;
   if (template === 'toko') return !l.osm.shop && (servesFood(l) || !l.fsq.length) ? { kind: 'warung' } : null;
-  if (/^(takeaway|eatery|coffeeBar|famServices|cafe)$/.test(template) && !cannabis(l) && (WARUNG.test(l.osm.cuisine ?? '') || has(l, /^Indonesian Restaurant$/) || /\b(warung|roti|saoto)/i.test(l.name)) && servesFood(l) && !has(l, /^(Gastropub|Sandwich Spot)$/)) return { kind: 'warung' };
+  if (/^(takeaway|eatery|coffeeBar|famServices|cafe)$/.test(template) && !cannabis(l) && (WARUNG.test(l.osm.cuisine ?? '') || has(l, /^Indonesian Restaurant$/) || /\b(warung|waroeng|roti|saoto)|tokoman\b/i.test(l.name)) && servesFood(l) && !has(l, /^(Gastropub|Sandwich Spot)$/)) return { kind: 'warung' };
   if (template === 'beautySalon') {
     if (has(l, /^Tanning Salon$/) || l.osm.leisure === 'tanning_salon' || /zonnestudio|zonnebank|\btan\b|clubtan|\bsunday'?s\b|\bsunfit\b|\bsun ?(city|point|studio)\b/i.test(l.name)) return { kind: 'tanning' };
     return l.osm.shop === 'massage' || only(l, /^(Massage Clinic|Spa)$/) || /massage/i.test(l.name) ? { kind: 'massage' } : null;
   }
   if (template === 'stationery' || template === 'famGoods' || template === 'boutique') {
     if (l.osm.shop === 'wool' || /\b(yarn|wol|breihoek|breiwol)|penelope/i.test(l.name) && (l.osm.shop === 'craft' || has(l, /^Arts and Crafts Store$/))) return { kind: 'yarnShop' };
+    if (template === 'boutique') { const k = boutique(l); return k ? { kind: k } : null; }
     if (template !== 'stationery') return null;
     if (has(l, /^Arts and Crafts Store$/) || l.osm.shop === 'craft' && !l.osm.craft || /art supplies|kunstschilder/i.test(l.name)) return { kind: 'artSupplies' };
     const k = PAPER[l.osm.shop ?? '']; return k ? { kind: k } : null;
@@ -79,11 +136,12 @@ export function listedRoom(template: string, l: Listing): Verdict {
   if (/\b(noten|notenbar|nootjes|nuts)\b|notenhoek|notenshop/i.test(l.name) && MAY[template]) return template === 'nuts' ? null : { kind: 'nutShop' };
   if (template === 'coffeeBar' || template === 'cafe' || template === 'brownBar' || template === 'eatery') {
     if (cannabis(l)) return { template: 'coffeeshop' };
-    if (template === 'eatery') return null;
+    if (template === 'eatery') { const k = eatery(l); return k ? { kind: k } : null; }
     const k = coffee(l);
     if (template === 'brownBar') return k && !has(l, /Bar|Pub|Beer|Wine|Night/) && (l.osm.amenity === 'cafe' || coffeeName.test(l.name)) ? { kind: k } : null;
     return k ? { kind: k } : only(l, BAR) && !/thee|tea/i.test(l.name) ? { template: 'brownBar' } : null;
   }
+  if (template === 'takeaway') { const k = takeaway(l); return k ? { kind: k } : null; }
   const may = MAY[template]; if (!may) return null;
   if (template !== 'minimarket' && template !== 'souvenir') { const k = coffee(l); if (k) return { kind: k }; }
   if (template === 'nuts') { if (/choco/i.test(l.name)) return { kind: 'pastryShop' }; if (/bakker|bakery/i.test(l.name)) return { kind: 'bakery' }; if (/\bice\b|\bijs/i.test(l.name)) return { kind: 'iceCream' }; }
