@@ -76,7 +76,7 @@ const ROLLS_S = 0.4;
 /** From the first place the bag can be handed over to where the bike stands. */
 const STOPPING_M = HAND_OVER_M - STANDS_AT_M;
 /** The speed limit while the bag changes hands: standing still, but not 0, which means no limit. */
-const STANDING = 0.02 * PIXELS_PER_METER;
+const STANDING_M = 0.02;
 /** The lit area on the minimap: this wide, and its centre this far off the door so it does not point at it. */
 const AREA_RADIUS_M = 170;
 const AREA_OFFSET_M = 90;
@@ -554,7 +554,7 @@ class GameDeliveryRuntime {
     round.line = doorLine(this._deliveryLines, round.current.street, language(), tr(`delivery.hello.${((round.results.length - 1) % 4) + 1}` as 'delivery.hello.1'));
     round.doorUntil = this.raceTime + readSeconds(round.line);
     // The bike stops for it, and the rider looks at whoever it is.
-    this.player!.speedLimit = STANDING;
+    this.player!.speedLimit = STANDING_M * PIXELS_PER_METER;
     this._deliveryAct('took');
     this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round.results.length);
     this._deliveryGrade(result);

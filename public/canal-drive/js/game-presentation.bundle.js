@@ -6711,7 +6711,7 @@
   var DOOR_OPENS_M = 28;
   var ROLLS_S = 0.4;
   var STOPPING_M = HAND_OVER_M - STANDS_AT_M;
-  var STANDING = 0.02 * PIXELS_PER_METER;
+  var STANDING_M = 0.02;
   var AREA_RADIUS_M = 170;
   var AREA_OFFSET_M = 90;
   var SAMPLE_M = 8;
@@ -7068,7 +7068,7 @@
       round.phase = "door";
       round.line = doorLine(this._deliveryLines, round.current.street, language(), t(`delivery.hello.${(round.results.length - 1) % 4 + 1}`));
       round.doorUntil = this.raceTime + readSeconds(round.line);
-      this.player.speedLimit = STANDING;
+      this.player.speedLimit = STANDING_M * PIXELS_PER_METER;
       this._deliveryAct("took");
       this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round.results.length);
       this._deliveryGrade(result);
