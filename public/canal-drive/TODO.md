@@ -1669,6 +1669,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **strawinskypad-100:** the canopy is 1.55 m deep where the real one is ~4 m (the see-through gate limits it); the glass corners are square where the real ones are rounded.
 - **oosterdokseiland-wonen:** no glass balustrades; curved corner facets have no windows; the loggia pattern is approximate.
 - **republica:** the north-strip balconies fail the overhang gate; the outside stair and roof railings are missing.
+- **Van Vloten, Meeuwenlaan 128:** the room behind the windows is the workshop of the garage trade (tyres, tools); the real one is a car showroom, which the room kit does not have.
 - **bos-en-lommerplein-kantoor:** the tower's metal-panel face is drawn as brick, and the low east part is not separated from the tower.
 - **zaandammerplein-blok-a:**
   - The gablets over the chamfered gateway corners are missing.

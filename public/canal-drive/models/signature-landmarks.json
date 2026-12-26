@@ -536758,6 +536758,205 @@
         "triangles": 709,
         "lod1SourceHash": "91242fbe63d1dacb"
       }
+    },
+    "meeuwenlaan-128": {
+      "id": "meeuwenlaan-128",
+      "name": "Van Vloten, Meeuwenlaan 128",
+      "category": "ordinary",
+      "modelUrl": "./models/meeuwenlaan-128.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012095789"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.92403226,
+          52.3868915
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45.5,
+        "widthMetres": 56.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.92403226,
+          52.3868915
+        ],
+        "northOffsetDegrees": -0.367,
+        "source": "Vertex average of the BAG 0363100012095789 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.95 m NAP (scripts/landmarks/meeuwenlaan-128-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/meeuwenlaan-128-inventory.json. North offset -0.37: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.3,
+      "bagYear": 1952,
+      "materialOverrides": {
+        "brick": "#cfcdc6",
+        "stone": "#dfe1de",
+        "white": "#d3d8d8",
+        "slate": "#2f3133",
+        "concrete": "#9aa0a4",
+        "pink": "#82888d",
+        "bronze": "#b9bebd",
+        "greyBrick": "#6d6f6e",
+        "sandstone": "#cfd2d0",
+        "copper": "#a5765c",
+        "ochre": "#75675f",
+        "blue": "#8b9092",
+        "frame": "#e4e6e4",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Van Vloten, Meeuwenlaan 128 (1952)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012095789",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): a low glass showroom between white brick piers that bends round the corner under a white and black roof edge, a white tiled box, and a workshop hall of white frames under grey corrugated cladding; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9237657,
+              52.38693519
+            ],
+            [
+              4.92370103,
+              52.38687251
+            ],
+            [
+              4.92363075,
+              52.38680441
+            ],
+            [
+              4.92365462,
+              52.38679568
+            ],
+            [
+              4.92416394,
+              52.38660089
+            ],
+            [
+              4.92429912,
+              52.38673321
+            ],
+            [
+              4.92410922,
+              52.38680642
+            ],
+            [
+              4.92411699,
+              52.38681456
+            ],
+            [
+              4.92412191,
+              52.38681933
+            ],
+            [
+              4.92419166,
+              52.38688698
+            ],
+            [
+              4.92419113,
+              52.38688838
+            ],
+            [
+              4.9242307,
+              52.38689405
+            ],
+            [
+              4.92423268,
+              52.38689428
+            ],
+            [
+              4.92422327,
+              52.38691974
+            ],
+            [
+              4.92422556,
+              52.38692006
+            ],
+            [
+              4.92426418,
+              52.38695776
+            ],
+            [
+              4.92422613,
+              52.38705971
+            ],
+            [
+              4.92409902,
+              52.38710873
+            ],
+            [
+              4.92393181,
+              52.38708549
+            ],
+            [
+              4.92378479,
+              52.38694248
+            ],
+            [
+              4.92377698,
+              52.386935
+            ],
+            [
+              4.9237687,
+              52.38693809
+            ],
+            [
+              4.9237657,
+              52.38693519
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -27.499055862426758,
+          -0.3500000834465027,
+          -24.633251190185547
+        ],
+        "max": [
+          19.784286499023438,
+          14.300000190734863,
+          32.61311721801758
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.92403226,
+          52.3868915
+        ],
+        "altitudeMetres": -0.3500000834465027,
+        "modelRotationDegrees": 89.63299999999998,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 57.246368408203125,
+        "heightMetres": 14.650000274181366,
+        "depthMetres": 47.283342361450195,
+        "depthCoverage": 0.8368733161318619
+      },
+      "triangles": 17630,
+      "bytes": 211404,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "eff23c88c88f4b5e",
+        "buildVersion": 2,
+        "bytes": 68880,
+        "triangles": 2988
+      },
+      "lod2": {
+        "sourceHash": "eff23c88c88f4b5e",
+        "buildVersion": 6,
+        "bytes": 15800,
+        "triangles": 498,
+        "cap": 500
+      }
     }
   }
 }

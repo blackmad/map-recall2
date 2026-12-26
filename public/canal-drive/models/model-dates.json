@@ -11851,6 +11851,21 @@
       "version": "f7eec9d3154c3668",
       "dateSource": "asset-update"
     },
+    "meeuwenlaan-128": {
+      "updatedAt": "2026-12-26T08:13:35.365Z",
+      "version": "eff23c88c88f4b5e",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod1": {
+      "updatedAt": "2026-12-26T08:01:42.885Z",
+      "version": "f0a57ffea1a503bf",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod2": {
+      "updatedAt": "2026-12-26T08:01:43.941Z",
+      "version": "105ecd6d2d17cee1",
+      "dateSource": "asset-update"
+    },
     "melkweg": {
       "updatedAt": "2026-12-22T22:09:19.609Z",
       "version": "51f20a24fd54e9eb",
@@ -15487,13 +15502,13 @@
       "dateSource": "asset-update"
     },
     "ove-148-176.lod1": {
-      "updatedAt": "2026-12-25T21:17:39.154Z",
-      "version": "45a83d65757b67b1",
+      "updatedAt": "2026-12-26T07:26:02.113Z",
+      "version": "2cb0fcdff477c315",
       "dateSource": "asset-update"
     },
     "ove-148-176.lod2": {
-      "updatedAt": "2026-12-25T21:17:41.862Z",
-      "version": "ea981f8751917c86",
+      "updatedAt": "2026-12-26T07:26:02.113Z",
+      "version": "44109ad4e8b8a799",
       "dateSource": "asset-update"
     },
     "ove-182-198": {
@@ -16027,13 +16042,13 @@
       "dateSource": "asset-update"
     },
     "ove-5-35.lod1": {
-      "updatedAt": "2026-12-25T20:58:40.498Z",
-      "version": "2ed07cd66d412152",
+      "updatedAt": "2026-12-26T07:26:02.161Z",
+      "version": "e42aae3d211c7b1b",
       "dateSource": "asset-update"
     },
     "ove-5-35.lod2": {
-      "updatedAt": "2026-12-25T20:58:40.498Z",
-      "version": "d5963f55021f9b60",
+      "updatedAt": "2026-12-26T07:26:02.161Z",
+      "version": "9ac41da7ba45fd91",
       "dateSource": "asset-update"
     },
     "ove-50-80": {
@@ -16374,6 +16389,11 @@
     "pathe-de-munt.lod1": {
       "updatedAt": "2026-12-25T21:35:39.726Z",
       "version": "1e90a1a46143f4be",
+      "dateSource": "asset-update"
+    },
+    "pathe-de-munt.lod2": {
+      "updatedAt": "2026-12-25T21:35:39.726Z",
+      "version": "1502cc12a94d501e",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -23564,11 +23584,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
-      "dateSource": "asset-update"
-    },
-    "pathe-de-munt.lod2": {
-      "updatedAt": "2026-12-25T21:35:39.726Z",
-      "version": "1502cc12a94d501e",
       "dateSource": "asset-update"
     }
   }

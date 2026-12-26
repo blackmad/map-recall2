@@ -20597,14 +20597,14 @@
   "buildVersion": 3,
   "bytes": 148660,
   "triangles": 8423,
+  "far": true,
   "lod2": {
    "sourceHash": "a8c2ff9c10ee0fe7",
    "buildVersion": 6,
    "bytes": 14644,
    "triangles": 383,
    "cap": 320
-  },
-  "far": true
+  }
  },
  "ove-182-198": {
   "sourceHash": "9cf1a6fb6a3f254e",
@@ -20761,6 +20761,7 @@
   "buildVersion": 2,
   "bytes": 99520,
   "triangles": 4911,
+  "lod1SourceHash": "49e938b3518a75fd",
   "lod2": {
    "sourceHash": "b99ff98a1c3d54ed",
    "buildVersion": 6,
@@ -20768,8 +20769,7 @@
    "triangles": 357,
    "cap": 320,
    "lod1SourceHash": "49e938b3518a75fd"
-  },
-  "lod1SourceHash": "49e938b3518a75fd"
+  }
  },
  "ove-367-387": {
   "sourceHash": "a6f6b4075c2bdebc",
@@ -20988,6 +20988,19 @@
    "bytes": 19124,
    "triangles": 709,
    "lod1SourceHash": "91242fbe63d1dacb"
+  }
+ },
+ "meeuwenlaan-128": {
+  "sourceHash": "eff23c88c88f4b5e",
+  "buildVersion": 2,
+  "bytes": 68880,
+  "triangles": 2988,
+  "lod2": {
+   "sourceHash": "eff23c88c88f4b5e",
+   "buildVersion": 6,
+   "bytes": 15800,
+   "triangles": 498,
+   "cap": 500
   }
  }
 }
