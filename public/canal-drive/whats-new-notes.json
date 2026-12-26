@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The flower market stands on its street, and 6,764 pits in the pavement are filled",
+      "text": "The Singel climbs to a bridge at both ends of the Bloemenmarkt, but all sixteen stalls stood on one level, so the pavement buried the flowers of the outer ones. Each stall now stands on its own piece of street. All over the city, small holes in the pavement around posts and along walls showed bare ground; 6,764 of them are paved, and tree beds of bare soil lie level with the pavement.",
+      "where": [
+        4.892836,
+        52.36665
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bloemenmarkt-floor-before.jpg",
+          "alt": "Crates and buckets of flowers sunk into the pavement",
+          "caption": "Bloemenmarkt — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              0.7,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bloemenmarkt-floor-after.jpg",
+          "alt": "The stall and its flowers stand on their own floor",
+          "caption": "Bloemenmarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-namenmonument-pavement-before.jpg",
+          "alt": "A pit in the pavement along the wall",
+          "caption": "Namenmonument — Before",
+          "guard": {
+            "target": [
+              0,
+              0.6,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-namenmonument-pavement-after.jpg",
+          "alt": "The pavement runs up to the wall",
+          "caption": "Namenmonument — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Cycle paths run on past garages, and no more double pavements",
       "text": "The red cycle path used to stop on both sides of a garage entrance and start again behind it. It now runs on, at 236 driveways in the city. Next to tram lines, 239 pavements were drawn twice, 15 centimetres apart, because the game took them for tram stops; they are one pavement again. At Park Centraal the floor of the passage lies on the street.",
       "where": [

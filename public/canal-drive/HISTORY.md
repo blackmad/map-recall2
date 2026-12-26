@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Pits in the pavement are paved, and the flower market stands on its street (2026-12-26)
+
+Follow-up of the Park Centraal round below: every hand-made model whose floor seemed to lie under its street was looked at, and what those places showed was counted citywide.
+
+- **78 models, one real case.** 61 of them are live shop windows, where the game draws its own floor and the model's is never seen. Of the 17 others most look right in the game.
+- **Bloemenmarkt.** Sixteen stalls stood on one level, while the Singel climbs to a bridge at both ends: the pavement covered the floor and half the goods of the first two stalls and
+  the last one, up to 0.8 m deep, and the others stood 0.2 m over it. Each stall now has its own level at both ends (`STEPS`); its roof stays level, its barge in the water.
+- **Holes in the survey's pavement.** Posts, pillars, walls and kiosks are cut out of the pavement polygons, and nothing paved the hole: bare land showed 14 cm down (the passage of the
+  Coöperatiehof 52.350615,4.899701; the Namenmonument 52.365905,4.904789). `find-pavement-gaps.ts` built every square and looked into 15,888 such holes: 6,764 were pits, and get the
+  paving round them, with its look (`pavementGaps.ts`, `npm run build:pavement-gaps`, first in the row before `build:flush-verges`; `check:pavement-gaps` is in the gate).
+  Left open: holes with a garden, a hedge or a track of their own, pillars' holes under viaducts, 159 on steep banks, and 203 where no ground at all was found.
+- **Tree beds of bare soil or sand** lay in the same pits (1,342 of the holes). `greenBeds.ts` lifts them with the green beds now.
+- **Waterlooplein 131:** the pavement stops at the building's outline and the porch behind it had its floor 12 cm lower; the model's floor lies level with the square.
+- **The last four driveways** of the round below: a strip bends round a corner that sticks into it (`aroundCorners`), 240 of 240.
+- Ground counters: no square over its ceiling, `cut` 330 m2 lower in the seven panel squares.
+
 ## Cycle paths across driveways, pavements drawn once, and a passage floor on the street (2026-12-25)
 
 David, on the picture of Park Centraal's passage (Stadhouderskade, 52.36157, 4.88320): "still some bad terrain here". Three causes, each checked against
