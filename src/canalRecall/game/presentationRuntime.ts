@@ -8,6 +8,7 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { hasWorldCamera } from '../engine/worldViewApi';
 import { holdProgress } from './loadProgress';
 import { clearCanvas2d } from '../clearCanvas2d';
 import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
@@ -1164,7 +1165,7 @@ export class GamePresentationRuntime {
     // A name whose street a building hides is not drawn: the canvas paints
     // over every map layer (user 2026-10-25, Oude Doelenstraat). Pitched views only.
     // Any tilted map, not only the pitched views: north- and heading-up tilt 14° (#122).
-    const tilted = occlusionWanted(pitched, (this.vectorMap as { map?: { getPitch?(): number } } | null)?.map?.getPitch?.());
+    const tilted = occlusionWanted(pitched, hasWorldCamera(this.vectorMap) ? this.vectorMap.camera.pitch() : null);
     const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
     // Free Ride asks nothing, so every street and canal is named.
     // Names fade and follow their street on screen (labels/labelFade.ts, #122).

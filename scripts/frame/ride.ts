@@ -81,7 +81,7 @@ export function changedShare(a: Uint8Array, b: Uint8Array, tolerance = 14): numb
 }
 
 export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null; /** Sky showing below the horizon (holes.ts); null when the view has no sky to mark. */ holes: Holes | null }
-export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; prefs?: Options['prefs']; hud: boolean; tap: Options['tap']; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
+export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; prefs?: Options['prefs']; hud: boolean; free?: boolean; tap: Options['tap']; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
 
 export class Ride {
   private readonly errors: string[] = [];
@@ -109,15 +109,16 @@ export class Ride {
   private async start(p: Pose): Promise<void> {
     const { page, o } = this;
     // `?at=` is the live site's own link to a place: it starts there, on the bike.
-    await page.goto(`${o.site.url}/canal-drive/?at=${p.lat},${p.lng},${p.heading}&cam=${o.cam}&tier=high&governor=0&detailNotch=0${o.query ? `&${o.query}` : ''}`);
+    await page.goto(`${o.site.url}/canal-drive/?at=${p.lat},${p.lng},${p.heading}&cam=${o.cam === 'heading' ? 'chase' : o.cam}&tier=high&governor=0&detailNotch=0${o.query ? `&${o.query}` : ''}`);
     await page.waitForFunction(() => {
       const g = (window as any).canalRecallGame;
       return g?.player && g.camera?.introOverview === 0 && g.state >= 3;
     }, null, { timeout: o.timeoutMs, polling: 250 });
-    await page.evaluate(({ boat }) => {
+    await page.evaluate(({ boat, free }) => {
       const w = window as any, g = w.canalRecallGame;
       g.state = 4;
       if (boat) g.travelMode = 'boat';
+      if (free) g.freeRide = true;
       g.player.handleInput = () => {};
       g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
       // The boat's own guards sail it back to a mapped fairway: a pose close to the quay turned into a picture from the street.
@@ -125,7 +126,7 @@ export class Ride {
       g._updateCanalQuiz = () => {}; g._updateBridgeQuiz = () => {};
       // The bundle's exports are getters: swap the global for a copy whose guards leave the rider alone.
       if (w.CanalRecallCar) w.CanalRecallCar = { ...w.CanalRecallCar, constrainCarToRoad: () => 'on-road', trackDeadEnd: () => false };
-    }, { boat: o.boat });
+    }, { boat: o.boat, free: !!o.free });
     if (!o.hud) await page.addStyleTag({ content: 'body > *:not(#vector-map) { visibility: hidden !important; }' });
   }
 
@@ -137,8 +138,8 @@ export class Ride {
       const x = at ? at.x : l._lastOffsetX + (p.lng - l._lastCenterLng) * kLng, y = at ? at.y : l._lastOffsetY - (p.lat - l._lastCenterLat) * 111320 * ppm;
       Object.assign(g.player, { x, y, angle: (p.heading - 90) * Math.PI / 180, speed: 0, vx: 0, vy: 0 });
       g.__framePose = [x, y, g.player.angle];
-      g.camera.viewMode = 'chase';
-      g.vectorMap.setCamView?.(cam);
+      g.viewMode = g.camera.viewMode = cam === 'heading' ? 'heading' : 'chase';
+      if (cam !== 'heading') g.vectorMap.setCamView?.(cam);
       g.camera.resetForRide?.(g.player);
       const road = g.track?.getNearestRoad?.(x, y);
       return { frame: [l._lastCenterLng, l._lastCenterLat, l._lastOffsetX, l._lastOffsetY].join(), offStreetM: road ? Math.max(0, (road.dist - road.width) / ppm) : null };

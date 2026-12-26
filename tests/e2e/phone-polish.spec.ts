@@ -34,7 +34,7 @@ for (const size of SIZES) {
     test('drive-by photo card clears the bike', async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== 'iphone', 'the phone layout');
       test.setTimeout(180_000);
-      await openRoute(page, { travelMode: 'car', query: '?landmarkQuestions=1', controlMode: 'street' });
+      await openRoute(page, { travelMode: 'car', query: '?landmarkQuestions=1', controlMode: 'street', metBefore: true });
       await page.evaluate(() => {
         const g = (window as any).canalRecallGame;
         const landmark = g.landmarks.find((l: any) => l.name === 'Concertgebouw') ?? g.landmarks.find((l: any) => l.name === 'Westerkerk');
@@ -92,7 +92,8 @@ for (const size of SIZES) {
         test.skip(testInfo.project.name !== 'iphone', 'the phone layout');
         test.setTimeout(180_000);
         await setLanguage(page, language);
-        await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
+        // Teach first off: its arrival card has no personal best, and this test measures that line.
+        await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?teach=0' });
         // The leaderboard key is set at the end of route loading, after the player
         // exists; writing the stored best before it was null (one 390×664 run drew no ★ line).
         await page.waitForFunction(() => typeof (window as any).canalRecallGame._raceKey === 'string', null, { timeout: 30_000 });
@@ -166,15 +167,6 @@ async function serveOriginals(page: Page) {
   await page.route(/\/js\/hud\.js/, route => route.fulfill({ contentType: 'text/javascript', body: readFileSync(`${dir}/hud.js`) }));
   await page.route(/\/js\/game-presentation\.bundle\.js/, route => route.fulfill({ contentType: 'text/javascript', body: readFileSync(`${dir}/game-presentation.bundle.js`) }));
 }
-const recordText = () => {
-  const rec: Array<{ t: string; f: string; w: number }> = ((window as any).__r2 = []);
-  const fillText = CanvasRenderingContext2D.prototype.fillText;
-  CanvasRenderingContext2D.prototype.fillText = function (text: string, ...rest: any[]) {
-    if (rec.length > 4000) rec.splice(0, 2000);
-    rec.push({ t: String(text), f: this.font, w: this.measureText(String(text)).width });
-    return (fillText as any).call(this, text, ...rest);
-  };
-};
 
 test.describe('R2-5 phone 390x664, Dutch run arrival and plaque', () => {
   test.use({ viewport: { width: 390, height: 664 } });
@@ -183,7 +175,6 @@ test.describe('R2-5 phone 390x664, Dutch run arrival and plaque', () => {
     test.setTimeout(240_000);
     await setLanguage(page, 'nl');
     await serveOriginals(page);
-    await page.addInitScript(recordText);
     await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
     await page.waitForFunction(() => typeof (window as any).canalRecallGame._raceKey === 'string', null, { timeout: 30_000 });
     // The plaque: a long destination and a buurt, in the HUD's second row.
@@ -193,10 +184,15 @@ test.describe('R2-5 phone 390x664, Dutch run arrival and plaque', () => {
       g.currentNeighborhood = 'Centrum';
     });
     await page.waitForTimeout(1500);
-    const plaque = await page.evaluate(() => ((window as any).__r2 as any[]).filter(x => /^naar |Pathé|Centrum/.test(x.t) && !/·\s*$/.test(x.t) || /Centrum ·/.test(x.t)).slice(-6));
+    // The goal sign is a page element since 2026-12: no ellipsis, and nothing wider than its box.
+    const sign = page.locator('.ride-goal');
+    await expect(sign).toContainText('Tuschinski');
+    const plaque = await sign.evaluate(el => ({ text: (el as HTMLElement).innerText, cut: [el, ...el.querySelectorAll<HTMLElement>('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== 'visible').map(e => e.className) }));
     console.log('R2-5 plaque', JSON.stringify(plaque));
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/r2-5-plaque-${process.env.R2C_BEFORE ? 'before' : 'after'}.png` });
-    expect(plaque.some((x: any) => /\S…/.test(x.t)), 'no word cut by an ellipsis on the plaque').toBe(false);
+    expect(plaque.text, 'no word cut by an ellipsis on the plaque').not.toContain('…');
+    expect(plaque.cut, 'nothing on the plaque is cut off').toEqual([]);
+
     // The arrival, in a run.
     await page.evaluate(() => {
       const g = (window as any).canalRecallGame;
@@ -234,7 +230,7 @@ for (const size of [{ width: 390, height: 664 }, { width: 390, height: 844 }, { 
       test('question card clears the vehicle and keeps 44 px choices', async ({ page }, testInfo) => {
         test.skip(testInfo.project.name !== 'iphone', 'the phone layout');
         test.setTimeout(180_000);
-        await openRoute(page, { travelMode: 'car', query: '?landmarkQuestions=1', controlMode: 'street' });
+        await openRoute(page, { travelMode: 'car', query: '?landmarkQuestions=1', controlMode: 'street', metBefore: true });
         await page.evaluate((k) => {
           const g = (window as any).canalRecallGame;
           g.routeOptions.answerMode = 'multiple';

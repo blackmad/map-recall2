@@ -3,6 +3,48 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Street names stay off the roofs",
+      "text": "In the view from above, a street name could lie across a tower that stands in front of the street, as if the roof were called Mahlerlaan. Names behind a building are left out now, as they already were in the views behind the bike.",
+      "where": [
+        4.87235,
+        52.33745
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-names-from-above-before.jpg",
+          "alt": "The Zuidas from above; Mahlerlaan is written on the roof of a tower and George Gershwinlaan across another building",
+          "caption": "Mahlerlaan on a tower's roof (top right) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-names-from-above-after.jpg",
+          "alt": "The same view; the names on the roofs are gone and Gustav Mahlerplein stands on the open street",
+          "caption": "Names only where the street is in sight — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The buildings map opens the building you tap",
+      "text": "On the buildings map, a tap opened whichever pin was drawn on top, not the one under your finger. On the view of the whole city, seven in ten pins opened a different building: a tap on the Anne Frank House showed Prinsengracht 134. Now the nearest pin opens. Zoom in where pins lie right on top of each other.",
+      "where": [
+        4.88398,
+        52.37522
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-map-tap-before.jpg",
+          "alt": "The buildings map after a tap on the pin of the Anne Frank House, marked with a red ring; the card shows Prinsengracht 134",
+          "caption": "A tap on the Anne Frank House (red ring; streets left out of this picture) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-map-tap-after.jpg",
+          "alt": "The same tap; the card shows the Anne Frank House",
+          "caption": "The same tap — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Learn a street first, then steer into it",
       "text": "A street you have never ridden now shows you its sign as you turn into it. Once you have met it, the ride asks for it at the turn: the blue line stops at the corner, street signs stand on the side streets, and you answer by steering into the right one. A wrong turn costs nothing, and the bike never stops for it. Your first ride asks nothing at all. Start a ride on the homepage now puts you straight on the bike, and every ride goes to a place with a name. On Easy and Hard a met street is still asked on a card, at most once a minute.",
       "where": [

@@ -48,7 +48,9 @@ file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of
 
 - Hand-made models take 126 of 354 draws at the Westerkerk (80 on 21 December): only the far ones are drawn together. The full-detail ones share a few materials, so they could be too.
 - 39 programs are still built inside a frame on desktop, nearly all behind the loading screen; the late ones are shadow variants and the landmark batch.
-- The first full nightly run in 16 jobs will show failures nobody has seen, because the old run never got that far. Sort them: broken test or broken game.
+- The nightly browser tests, second round (HISTORY "The night's browser tests, first round"). Not settled yet, nearly all because GitHub's machines draw 3 to 5 frames a second: `label-occlusion`, `sky-flicker`, `swap-zfight`, `streaming-gaps`,
+  `shadow-fill`, `stoop-owner`, `street-depth`, `thin-focal`, `render-on-change`, `plot-true`, `poi-thin-label-building`, `nemo-lines`, `street-furniture-shots`, `street-art-landmark-cards`, `governor-no-flash`; two that set a time limit
+  (`knowledge-map` 100 ms, `street-label-occlusion` 0.5 ms a frame); `keyboard-ride`, which the driving job already runs. `wall-material-demo` tests a page that needs the deleted MapLibre world: remove both? Four of the 16 jobs hit their time limit.
 - No real phone has been measured.
 
 ## Free plant models: what is left (P2, 2026-12-25)

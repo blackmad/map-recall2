@@ -143,12 +143,16 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
     // Inside the view cone: 40 px short of it, facing it.
     g.player.x = anne.x - Math.cos(g.player.angle) * 40; g.player.y = anne.y - Math.sin(g.player.angle) * 40; g.player.speed = 0;
     g.quizCandidateName = ''; g.quizPromptName = ''; g.quizFeedback = '';
+    // The ride ends at the Anne Frank Huis, and a destination is never asked about: end it elsewhere for the question.
+    const destination = g.routeTo;
+    g.routeTo = { id: 'lm-elsewhere', name: 'Elsewhere' };
     const debug = {
       on: g._landmarkQuestionsOn(), worth: !!anne.wikipediaExtract, seen: g._seenLandmarks?.has(anne.id),
       gate: g._teachingGate(), prompt: g.quizPromptName, silent: !!g._silentPass, ferry: !!g.player.ferryOrigin,
       budget: g._questionBudget, dest: g.routeTo?.name,
     };
     const opened = g._tryLandmarkQuestion();
+    g.routeTo = destination;
     return { debug, opened, name: g.quizPromptName as string, withheld: g.quizWithheldNames as string[] };
   });
   expect(question, 'Anne Frank House is in the landmarks').toBeTruthy();

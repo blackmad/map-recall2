@@ -1,5 +1,11 @@
 "use strict";
 (() => {
+  // src/canalRecall/engine/worldViewApi.ts
+  function hasWorldCamera(view) {
+    const c = view?.camera;
+    return !!c && typeof c.project === "function" && typeof c.center === "function";
+  }
+
   // src/canalRecall/game/loadProgress.ts
   var HOLD_FROM = 0.5;
   var HOLD_TO = 0.94;
@@ -946,6 +952,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -1843,6 +1850,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -10706,7 +10714,7 @@
         }
         return hit;
       };
-      const tilted = occlusionWanted(pitched, this.vectorMap?.map?.getPitch?.());
+      const tilted = occlusionWanted(pitched, hasWorldCamera(this.vectorMap) ? this.vectorMap.camera.pitch() : null);
       const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
       const placement = this._streetLabelPlacement ||= new StreetLabelPlacement();
       placement.maxTiltDeg = pitched ? steepCap() : null;

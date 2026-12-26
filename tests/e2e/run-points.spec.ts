@@ -107,7 +107,8 @@ async function nextStop(page: Page) {
 test('run points agree on the arrival card, the run line and the run card; every arrival has its share link', async ({ page }) => {
   test.setTimeout(360_000);
   await captureText(page);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
+  // Teach first off: its arrival card shows no points, and these add up across the three cards.
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?teach=0' });
   const arrivals = [];
   const deals: { share: string | null; to: number[] }[] = [];
   for (const [i, pts] of SEED.entries()) {
@@ -167,7 +168,7 @@ test('a ride arrived at the moment it is dealt already has its share link', asyn
       g._waitForMapSettle = async (ms: number) => { await settle(ms); await new Promise(r => setTimeout(r, ms)); };
     }, 20);
   });
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?teach=0' }); // as above: the card with the run line
   // The link as the rider is placed: the first frame they could arrive on.
   const atDeal = await page.evaluate(() => { const g = (window as any).canalRecallGame; return { share: g._shareUrl as string | null, to: [g.routeTo.lat, g.routeTo.lng] }; });
   const a = await arrive(page, 50);

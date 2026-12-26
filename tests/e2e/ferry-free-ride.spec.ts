@@ -36,20 +36,17 @@ async function startFreeRide(page: Page) {
     const g = (window as any).canalRecallGame, W = window as any;
     g._intro = null;
     g.player.controlMode = 'relative'; if (g.input.setPadMode) g.input.setPadMode('relative');
-    const rt = W.CanalRecallFerryTravel, orig = rt.afterMove.bind(rt);
-    W.__f3 = { lastMove: null, banner: 0, log: [] as any[], logging: false };
-    rt.afterMove = (game: any, prev: any) => { const r = orig(game, prev); W.__f3.lastMove = r; return r; };
+    W.__f3 = { banner: 0, log: [] as any[], logging: false };
     const fill = g.ctx.fillText.bind(g.ctx);
     g.ctx.fillText = (text: string, ...rest: any[]) => { if (/^Ferry from /.test(String(text))) W.__f3.banner++; return fill(text, ...rest); };
     const racing = g._updateRacing.bind(g);
     g._updateRacing = (dt: number) => {
-      W.__f3.lastMove = null;
       const before = W.__f3.banner;
       racing(dt);
       if (!W.__f3.logging) return;
       const p = g.player;
       W.__f3.log.push({ t: +performance.now().toFixed(0), x: +p.x.toFixed(1), y: +p.y.toFixed(1), speed: Math.round(p.speed),
-        boat: !!p.isBoat, aboard: !!p.ferryOrigin, move: W.__f3.lastMove, bannerBefore: before,
+        boat: !!p.isBoat, aboard: !!p.ferryOrigin, bannerBefore: before,
         nearest: p.ferryNearest ? Math.round(p.ferryNearest.distance / 3) : null,
         water: g.vectorMap.isWater(p.x, p.y, g.osmLoader) });
     };
@@ -73,9 +70,12 @@ async function boardAt(page: Page, id: string, freeRide: boolean, pose?: { lat: 
     let shore = null;
     for (let i = 0; i < 40 && !shore; i++) { await new Promise(r => setTimeout(r, 300)); shore = F.nearestWater(t, isWater); }
     p.angle = shore?.angle ?? Math.atan2(t.y - t.land.y, t.x - t.land.x);
-    p.speed = 20; p.vx = Math.cos(p.angle) * 20; p.vy = Math.sin(p.angle) * 20;
-    for (let i = 0; i < 300 && !p.ferryOrigin; i++) // a few frames of riding, however slowly this machine draws them
+    // A few frames of riding at the water, however slowly this machine draws them, with the throttle held as a player holds it.
+    const angle = p.angle;
+    for (let i = 0; i < 300 && !p.ferryOrigin; i++) {
+      p.angle = angle; p.speed = 20; p.vx = Math.cos(angle) * 20; p.vy = Math.sin(angle) * 20;
       await new Promise(r => setTimeout(r, 50));
+    }
     const boarded = !!p.ferryOrigin;
     if (boarded && pose) {
       const l = g.osmLoader, mLat = 111320, mLng = 111320 * Math.cos(l._lastCenterLat * Math.PI / 180);
@@ -114,8 +114,9 @@ function windows(log: any[], ms: number) {
 
 function summary(log: any[]) {
   const moves: Record<string, number> = {};
-  for (const e of log) moves[e.move ?? (e.aboard ? 'none' : 'bike')] = (moves[e.move ?? (e.aboard ? 'none' : 'bike')] ?? 0) + 1;
-  const landedAt = log.findIndex(e => e.move === 'landed' || e.move === 'docked');
+  for (const e of log) { const how = e.aboard ? 'aboard' : 'bike'; moves[how] = (moves[how] ?? 0) + 1; }
+  // Landed: off the vessel, and on dry ground.
+  const landedAt = log.findIndex((e, i) => i > 0 && log[i - 1].aboard && !e.aboard && !e.water);
   const aboard = log.filter(e => e.aboard);
   return { frames: log.length, moves, landedAfterMs: landedAt >= 0 ? log[landedAt].t - log[0].t : null,
     aboardMeanSpeed: aboard.length ? Math.round(aboard.reduce((s, e) => s + e.speed, 0) / aboard.length) : null,
@@ -148,7 +149,7 @@ test('#318 host-state log at the user pose, 20 s steering away from the pier (be
     const s = summary(log);
     console.log('HOSTLOG', mode, testInfo.project.name, JSON.stringify({ ...s, bannerDraws: banner }));
     console.log('HOSTTRAIL', mode, testInfo.project.name, log.filter((_: any, i: number) => i % 30 === 0).map((e: any) =>
-      `${e.aboard ? 'F' : 'B'}${e.speed}/${e.move ?? '-'}/${e.nearest ?? '-'}${e.water ? '' : '!'}`).join(' '));
+      `${e.aboard ? 'F' : 'B'}${e.speed}/${e.nearest ?? '-'}${e.water ? '' : '!'}`).join(' '));
     if (mode === 'after') {
       expect(banner, 'no ferry banner in Free Ride').toBe(0);
       expect(s.landedAfterMs, 'the Free Ride vessel lands at the quay').not.toBeNull();

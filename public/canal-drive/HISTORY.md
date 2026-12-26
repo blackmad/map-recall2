@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## The night's browser tests, first round (2026-12-26)
+
+- **Why:** the first nightly run that finished (26 December) had 88 failing browser tests. Most asked for screens that had changed since; eight were right, and the game was wrong.
+- **Foot-only bridges are walked again.** `park-paths-v1.json` had the ways over nine of the 90 walked bridges as rideable, so the bike crossed them at full speed. `withoutWalkedBridges` (parkPaths.ts) takes them out
+  of the staged extract: 13 of 3,690 ways.
+- **"You made a turn" and "The street name changed" were judged on the bike's wobble.** A right angle could read as a name change. Both headings are now measured on the street's own line (`headingAlongRoad`, recallRules.ts).
+- **A tap on the buildings map opened the topmost pin, not the nearest.** Tapping every pin at its own centre: on the whole-city view 1,059 of 1,473 opened another building (the Anne Frank House gave Prinsengracht 134), on the
+  Grachtengordel 221 of 600. Now 81 and 4, all pins that lie on top of each other. `tappedPin`, explorer/pins.ts.
+- **"Distance haze" off still left a trace of haze from 500 m** (3 of 255 at 1.2 km, hardly visible). Without haze the draw limit is a clear edge now (`drawLimitClearRange`, engine/drawLimit.ts).
+- **After a lost graphics context the shop lettering and the walls of hand-made buildings had no texture.** Two arrays had freed their bytes after the first upload and were sent again: the 512 px lettering was cached per page (now per
+  renderer), and the city look kept the lost atlas until the new one was painted (now its own small one).
+- **From above, street names were painted over the buildings in front of them.** North-up and heading-up asked the deleted MapLibre map for its tilt, got none, and never hid a name behind a building. They ask the world's
+  camera now (`presentationRuntime.ts`); it was the last place in the game that read that map.
+- **The Dutch "Reeks beëindigen" button** on a phone had 7 px beside its words, now 9 (css/ui.css).
+- **The note that a shared link hides your home** went missing when sharing became a picture. The link itself was always safe.
+- **Tests brought up to date, none loosened.** Main kinds: text read off the canvas that is a page element since 17 December; standing 20 m from a landmark, too far since `FRONTAGE_M`; waits in frames or milliseconds that a machine without a
+  graphics card cannot keep, now in ride time; files of other sites (map tiles, glyphs), now stood in for. `look-parity` authors its street block wall the way the block-face loop does, `street-chunks-page` accepts block faces, which
+  have no per-house report, and `own-ground-default` asks that `?ownGround=0` still rides on a ground: the map it uncovered is deleted.
+- **A label pops** only when it changes by more than its fade could in that frame; the pills are read from the fade itself.
+- `npm run frame -- --cam heading --free` takes a picture of the view from above, street names included.
+- `npm run frame -- --prefs '{"distanceHaze":false}'` takes a picture with a rider's settings.
+- **Traps for the next one:** `DEV_NO_WATCH=1` on the dev server, or every saved file reloads the page under a running test. More than two browsers at once here and tests fail on time alone.
+
 ## Teach first is the normal ride (2026-12-26)
 
 - **Why:** David, 2026-12-26, on turning on the rides that teach first: "sure try it". Built 2026-12-22 behind switches (entries below); this flips them.
