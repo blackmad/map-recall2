@@ -43,6 +43,7 @@ import { updateDrawnWorld, type WorldNode } from './drawnWorld.js';
 import { coverPauseFlag, MapCoverWatch, RESUME_DEFERRED_COMPILE_MS, RESUME_WARMUP_HOLD_MS } from './mapCover.js';
 import { PRECOMPILE_STEP_MS } from './compileBudget.js';
 import { disposeShadowPrimer, shadowPrimer } from './shadowPrimer.js';
+import { UploadAhead, uploadAheadOn } from './uploadAhead.js';
 import { installDepthIgnoresInstanceColor } from './depthInstanceColor.js';
 
 export type FrameContext = {
@@ -216,6 +217,8 @@ export class SharedFrame {
   coverSkipped = 0;
   get coverPaused(): boolean { return !!this.coverWatch?.covered; }
   private readonly deferredCompiles: any[] = [];
+  /** Finished meshes go to the graphics card before they are seen (touch; uploadAhead.ts). */
+  readonly uploadAhead: UploadAhead | null;
   /** When the map last showed again after a cover; warm-ups wait a little longer than the first draw's own compiles. */
   private resumedAt = -Infinity;
   private lastDeferredCompile = -Infinity;
@@ -261,6 +264,7 @@ export class SharedFrame {
       const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
       if (asked ? asked === '1' : !touch) this.contactAo = new ContactAo();
     }
+    this.uploadAhead = uploadAheadOn() ? new UploadAhead(THREE) : null;
     this.worldFromMercatorM = new THREE.Matrix4();
     this.tmp = new THREE.Matrix4();
     this.mainLayer = this.makeLayer(SHARED_FRAME_MAIN_ID, 'main');
@@ -324,6 +328,7 @@ export class SharedFrame {
     }
     shadowOnlyLayerPass(this.renderer);
     const restored = this.restorePending;
+    this.uploadAhead?.reset();
     this.restorePending = false;
     for (const entry of this.registry.all()) {
       if (!entry.participant.attached) { this.attachParticipant(entry.participant); continue; }
@@ -904,6 +909,11 @@ export class SharedFrame {
       renderer.setViewport(0, 0, w, h);
     }
     renderer.info.autoReset = false;
+    if (pass === 'main' && this.uploadAhead) {
+      renderer.shadowMap.needsUpdate = false;
+      if (this.uploadAhead.step(renderer, this.scene, t0)) this.map.triggerRepaint?.();
+      if (phases) phases.add('upload ahead', performance.now() - t0);
+    }
     renderer.info.reset();
     if (pass === 'main') {
       // Tiled meshes (tiledGeometry.ts): whole or through their culled tiles, per mesh, from what is on screen.

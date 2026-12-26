@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## What is behind the rider leaves the page's memory (2026-12-26)
+
+- **Why:** ground, houses and landmarks free their arrays once the graphics card has them, but three.js sends a mesh only when the camera first meets it. Everything behind the rider stayed in the page,
+  which iOS closes at 2 GB; the graphics process has its own allowance.
+- **Now** (`rendererShared/uploadAhead.ts`, touch only, `?uploadAhead=0` off): up to 2 MB of finished meshes a frame go to the card with an empty draw. In a phone-sized Chromium, 28 s into a free ride at the
+  Westerkerk, the page's own data went from 649 to 544 MB; in WebKit on Linux the page process held about 140 MB less after 36 s (two pairs). The phone itself is not measured yet.
+- `scripts/phone-test/iphone-memory/` records a connected iPhone's memory (`record.py`) and takes heap snapshots in the simulator (`sim_heap.py`, read by `heap-owners.mjs`).
+
 ## The page holds a quarter less of its own data (2026-12-26)
 
 - **Why:** David's iPhone closes the game at 2 GB. Recorded over the cable, the page process passes 1.3 GB in 2.5 s and the game's own page, without its workers, holds about 950 MB.

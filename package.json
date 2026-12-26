@@ -647,7 +647,7 @@
     "check:fuel-stations": "node --import tsx scripts/build-fuel-stations.ts",
     "check:under-bridges": "node --import tsx scripts/own-map/under-bridges.ts",
     "check:hidden-houses": "node --max-old-space-size=8192 --import tsx scripts/check-hidden-houses.ts",
-    "test:self-policing": "node --import tsx --test src/canalRecall/officeEntrance.test.ts src/canalRecall/pieceFacts.test.ts src/canalRecall/tornDown.test.ts src/canalRecall/osmPieces.test.ts src/canalRecall/seenPassages.test.ts src/canalRecall/industrial/publicUse.test.ts scripts/lib/ratchet.test.ts scripts/look/bandSteps.test.ts scripts/retail-bays/emptyBays.test.ts src/canalRecall/brandLooks.test.ts src/canalRecall/sharedOutlines.test.ts src/canalRecall/fuelStations.test.ts src/canalRecall/ownMap/underBridges.test.ts src/canalRecall/ownMap/overviewPacked.test.ts",
+    "test:self-policing": "node --import tsx --test src/canalRecall/officeEntrance.test.ts src/canalRecall/pieceFacts.test.ts src/canalRecall/tornDown.test.ts src/canalRecall/osmPieces.test.ts src/canalRecall/seenPassages.test.ts src/canalRecall/industrial/publicUse.test.ts scripts/lib/ratchet.test.ts scripts/look/bandSteps.test.ts scripts/retail-bays/emptyBays.test.ts src/canalRecall/brandLooks.test.ts src/canalRecall/sharedOutlines.test.ts src/canalRecall/fuelStations.test.ts src/canalRecall/ownMap/underBridges.test.ts src/canalRecall/ownMap/overviewPacked.test.ts src/canalRecall/rendererShared/uploadAhead.test.ts",
     "ground:survey": "node --import tsx scripts/own-ground/ground-survey.ts",
     "check:ground-counters": "node --import tsx scripts/own-ground/ground-survey.ts --check",
     "check:undecked-bridges": "node --import tsx scripts/own-ground/check-undecked-bridges.ts",
