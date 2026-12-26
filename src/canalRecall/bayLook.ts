@@ -25,7 +25,7 @@ import { postwarKitEnabled } from './postwarKit/flag.js';
 import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/kit.js';
 import { labToRgb, rgbToLab } from './look/brickTone.js';
 import { eraPreset, eraWindowsOn } from './look/eraWindows.js';
-import { C19_SMALL_BASE, CANAL_LARGE_STYLE, CANAL_SMALL_STYLE, panePreset, smallPanesOn, statedPanes } from './look/smallPanes.js';
+import { C19_SMALL_BASE, CANAL_FOUR_STYLE, CANAL_LARGE_STYLE, PANE_GRID_SASH, type PaneGrid, CANAL_SMALL_STYLE, panePreset, smallPanesOn, statedPanes } from './look/smallPanes.js';
 import { housingBlockSeed } from './look/housingBlocks.js';
 import { LATE_DARK_STYLE, POSTWAR_PRESETS, postwarWindowFor, postwarWindowsOn, unpainted } from './look/postwarWindows.js';
 import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, C19_KEYSTONE_OF_ARCH, brickToneHex, brickToneStrength, c19WindowsOn, statedPick, type StatedWindows } from './look/c19Windows.js';
@@ -136,7 +136,7 @@ const PANES_FIX = smallPanesOn();
 const panedPreset = (archetype: Archetype, style: number): BayStyle => PANES_FIX ? panePreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
 export const bayPreset = (archetype: Archetype, style: number): BayStyle => ERA_FIX ? eraPreset(archetype, style, panedPreset(archetype, style)) : panedPreset(archetype, style);
 
-type Entry = { archetype: Archetype; style: number; kind: (typeof BAY_KINDS)[number]; layer: number; restrainedShop?: boolean; originalMasonry?: boolean; smooth?: boolean; /** The style's window with a grid of small panes (look/smallPanes.ts). */ smallPanes?: boolean };
+type Entry = { archetype: Archetype; style: number; kind: (typeof BAY_KINDS)[number]; layer: number; restrainedShop?: boolean; originalMasonry?: boolean; smooth?: boolean; /** The style's window with a grid of small panes (look/smallPanes.ts). */ smallPanes?: boolean; /** Its window with counted panes. */ grid?: PaneGrid };
 /**
  * A restrained shopfront (bayTextures.ts `quietShopAt`) reads its kind twice: the bar's fascia ink and the valance of
  * the mapped cafe/restaurant kinds. Every other kind paints the same pixels, colour and mask, in every look (pinned by
@@ -173,12 +173,18 @@ const entries: Omit<Entry, 'layer'>[] = [];
 const cellLayers = new Map<string, number>();
 /** The 1860-1914 window with small panes: an upper cell only; ground storeys, doors and bare walls are its base style's. */
 let C19_SMALL_LAYER = -1;
+/** The canal windows of six and nine panes (look/smallPanes.ts PaneGrid): upper cells only, on the large-paned preset's walls. */
+const GRID_SLOT: Partial<Record<number, PaneGrid>> = { 17: 'six', 18: 'nine' };
+const GRID_LAYER: Record<PaneGrid, number> = { six: -1, nine: -1 };
 for (const archetype of ARCHETYPES) for (const [style] of BAY_STYLES[archetype].entries()) for (const kind of BAY_KINDS) {
   if (isShopKind(kind) && style !== 0) continue;
   const key = cellKey(archetype, style, kind);
   // A door cell paints no shutters, so canal preset 4 takes preset 3's (smallPanes.test.ts compares the pixels). The array
   // is full: the slot this frees holds the small-paned 1860-1914 window, and every other layer keeps its index.
   if (archetype === 'canal' && style === 4 && kind === 'groundDoor') { cellLayers.set(key, cellLayers.get(cellKey('canal', 3, kind))!); C19_SMALL_LAYER = entries.length; entries.push({ archetype: 'c19', style: C19_SMALL_BASE, kind: 'upper', smallPanes: true }); continue; }
+  // So do the doors of canal presets 17 and 18 (three windows over the door of 11 and 12): their slots hold the counted grids.
+  const grid = archetype === 'canal' && kind === 'groundDoor' ? GRID_SLOT[style] : undefined;
+  if (grid) { cellLayers.set(key, cellLayers.get(cellKey('canal', style - 6, kind))!); GRID_LAYER[grid] = entries.length; entries.push({ archetype, style: CANAL_LARGE_STYLE, kind: 'upper', grid }); continue; }
   if (!cellLayers.has(key)) { cellLayers.set(key, entries.length); entries.push({ archetype, style: groundStyle(archetype, style, kind), kind }); }
 }
 for (const archetype of ARCHETYPES) for (const kind of SHOP_KINDS) {
@@ -220,6 +226,7 @@ export const bayVariant = (e: Entry): BayVariant => {
   const v = { archetype: e.archetype, kind: e.kind, ...bayPreset(e.archetype, e.style) };
   if (e.smooth) return { ...v, wallMaterial: 'smooth' };
   if (e.smallPanes) return { ...v, sash: 'six-over-six' };
+  if (e.grid) return { ...v, sash: PANE_GRID_SASH[e.grid] };
   if (isShopKind(e.kind)) return { ...v, trimDensity: e.restrainedShop ? 'restrained' : undefined };
   return v;
 };
@@ -512,7 +519,11 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   const flatHead = !statedWindows?.head || statedWindows.head === 'flat';
   const smallC19 = panesOpen && archetype === 'c19' && C19_FIX && photoPanes === 'small' && flatHead && !(spec?.bays && spec.bays % 2);
   const canalPaint = panesOpen && archetype === 'canal' && photoPanes ? (bayPreset('canal', worded).sash ?? 'six-over-six') === 'six-over-six' ? 'small' : 'large' : null;
-  const style = smallC19 ? C19_SMALL_BASE : canalPaint && canalPaint !== photoPanes ? photoPanes === 'small' ? CANAL_SMALL_STYLE : CANAL_LARGE_STYLE : worded;
+  const cells = panesOpen && archetype === 'canal' ? statedWindows?.cells : undefined;
+  const grid: PaneGrid | undefined = cells === 'six' || cells === 'nine' ? cells : undefined;
+  // Fewer panes on the higher floors: their cell beside the main storey's, so both must have the same openings (two plain windows).
+  const high = cells && statedWindows?.high ? statedWindows.high : undefined;
+  const style = smallC19 ? C19_SMALL_BASE : grid ? CANAL_LARGE_STYLE : high && cells === 'small' ? CANAL_SMALL_STYLE : cells === 'four' ? CANAL_FOUR_STYLE : canalPaint && canalPaint !== photoPanes ? photoPanes === 'small' ? CANAL_SMALL_STYLE : CANAL_LARGE_STYLE : worded;
   // The preset the same pand draws with the window flags at 0 (no corrected cells, no c19 or frame re-pick, no stated pick):
   // its openings decide every wall extra that is not window trim (facadeOpenings Openings.zeros), so the flags add or
   // remove no erker, balcony or canopy. Absent when the flags are off or change nothing about the preset.
@@ -562,11 +573,11 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // A shop's ground floor is painted, and the paint is its own colour, not the brick's.
   const paints = GROUND_PAINTS[look];
   return {
-    archetype, style, ...(vocab && !postwarRead ? { modern: vocab } : {}), ...(postwarAll ? { postwar: postwarAll } : {}), ...(contemporary ? { contemporary } : {}), variant: { archetype, ...bayPreset(archetype, style), ...(smallC19 ? { sash: 'six-over-six' as const } : {}) }, ...((poolWall ?? traits?.wall) && !periodWall && !recipe?.wallHex ? { profileWall: (poolWall ?? traits!.wall)! } : {}), layout: ARCHETYPE_LAYOUT[archetype], wallHex: palette.wall, accentHex: recipe?.openingGroup ? (recipe.frameHex ?? '#f1ede2') : palette.accent,
+    archetype, style, ...(vocab && !postwarRead ? { modern: vocab } : {}), ...(postwarAll ? { postwar: postwarAll } : {}), ...(contemporary ? { contemporary } : {}), variant: { archetype, ...bayPreset(archetype, style), ...(smallC19 ? { sash: 'six-over-six' as const } : grid ? { sash: PANE_GRID_SASH[grid] } : {}) }, ...((poolWall ?? traits?.wall) && !periodWall && !recipe?.wallHex ? { profileWall: (poolWall ?? traits!.wall)! } : {}), layout: ARCHETYPE_LAYOUT[archetype], wallHex: palette.wall, accentHex: recipe?.openingGroup ? (recipe.frameHex ?? '#f1ede2') : palette.accent,
     groundHex: recipe?.groundWallHex ? recipe.groundWallHex : shop ? paints[(h >>> 21) % paints.length] : undefined,
     layers: painted
       ? { upper: painted.upper, ground: shop ? bayLayer(archetype, style, shopKind) : painted.ground, door: painted.groundDoor }
-      : { upper: smallC19 ? C19_SMALL_LAYER : bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor') },
+      : { upper: smallC19 ? C19_SMALL_LAYER : grid ? GRID_LAYER[grid] : bayLayer(archetype, style, 'upper'), ground: bayLayer(archetype, style, shop && !recipe?.openingGroup && !(recipe?.facadeAssembly === 'stacked-open-balcony' && (shopKind === 'shopWindow' || shopKind === 'groundShop')) ? shopKind : 'ground', !!recipe && recipe.trimDensity !== 'ornate'), door: bayLayer(archetype, style, 'groundDoor'), ...(high && high.cells !== 'small' ? { high: { layer: high.cells === 'six' || high.cells === 'nine' ? GRID_LAYER[high.cells] : bayLayer('canal', high.cells === 'four' ? CANAL_FOUR_STYLE : CANAL_LARGE_STYLE, 'upper'), from: high.from } } : {}) },
     plain: painted ? painted.plain : bayLayer(archetype, style, 'plain'),
     // Lane E (`?wallSurface=1`): the finish rule moved a post-war style to its twin. A bare wall (a shed, no facade) paints
     // its own mapped colour, not the vocabulary's, so the mesher keeps today's plain cell for it (plainKept).

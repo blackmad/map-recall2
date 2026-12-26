@@ -6680,6 +6680,28 @@
     return out;
   }
 
+  // src/canalRecall/look/smallPanes.ts
+  function smallPanesOn(search) {
+    try {
+      const g3 = globalThis, q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("smallPanes");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallSmallPanes === "boolean") return g3.__canalRecallSmallPanes;
+      const e = search === void 0 ? g3.process?.env?.SMALL_PANES : void 0;
+      return e === void 0 || e === "" || e !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var CANAL_LARGE_STYLES = [7, 8];
+  var CANAL_LARGE_STYLE = 1;
+  function panePreset(archetype, style, preset) {
+    return archetype === "canal" && CANAL_LARGE_STYLES.includes(style) && preset.sash === void 0 ? { ...preset, sash: "transom" } : preset;
+  }
+  var C19_SMALL_BASE = 6;
+
   // src/canalRecall/look/homeArt.ts
   var HOME_ART = { file: "materials/home-art/pictures.webp", cols: 4, rows: 4, cellPx: 256, landscapes: 8, portraits: 8 };
   var HOME_ART_GLSL = (
@@ -9419,6 +9441,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 9.5) {
+      // Counted panes (look/smallPanes.ts): three equal rows, 10 two across, 11 three across.
+      float nv = muntin < 10.5 ? 1.0 : 2.0, step3 = (px1 - px0) / (nv + 1.0);
+      if (band) { bh = wsBarFade(${B.pane}, fpx.y); bv = wsBarFade(${B.pane}, fpx.x); barMean = (1.0 - bh) * ${B.pane4} / hp + (1.0 - bv) * nv * 0.5 * ${B.pane4} / wp; }
+      bars = max(bh * max(wsBarH(p, fw, px0, px1, top - h / 3.0, ${B.pane}), wsBarH(p, fw, px0, px1, top - 2.0 * h / 3.0, ${B.pane})),
+        bv * max(wsBarV(p, fw, py0, py1, px0 + step3, ${B.pane}), wsBarV(p, fw, py0, py1, px1 - step3, ${B.pane})));
     } else if (muntin > 6.5) {
       // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
       // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
@@ -14069,27 +14097,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var WALLS = validateWalls(corrected_walls_default).walls;
   var CORRECTED_WALL_COUNT = Object.keys(WALLS).length;
 
-  // src/canalRecall/look/smallPanes.ts
-  function smallPanesOn(search) {
-    try {
-      const g3 = globalThis, q2 = search ?? g3.location?.search;
-      if (q2) {
-        const v = new URLSearchParams(q2).get("smallPanes");
-        if (v !== null && v !== "") return v !== "0";
-      }
-      if (search === void 0 && typeof g3.__canalRecallSmallPanes === "boolean") return g3.__canalRecallSmallPanes;
-      const e = search === void 0 ? g3.process?.env?.SMALL_PANES : void 0;
-      return e === void 0 || e === "" || e !== "0";
-    } catch {
-      return true;
-    }
-  }
-  var CANAL_LARGE_STYLES = [7, 8];
-  function panePreset(archetype, style, preset) {
-    return archetype === "canal" && CANAL_LARGE_STYLES.includes(style) && preset.sash === void 0 ? { ...preset, sash: "transom" } : preset;
-  }
-  var C19_SMALL_BASE = 6;
-
   // src/canalRecall/look/modern-frame-readings.json
   var modern_frame_readings_default = {
     v: 1,
@@ -14413,6 +14420,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var entries = [];
   var cellLayers = /* @__PURE__ */ new Map();
   var C19_SMALL_LAYER = -1;
+  var GRID_SLOT = { 17: "six", 18: "nine" };
+  var GRID_LAYER = { six: -1, nine: -1 };
   for (const archetype of ARCHETYPES) for (const [style] of BAY_STYLES[archetype].entries()) for (const kind of BAY_KINDS) {
     if (isShopKind(kind) && style !== 0) continue;
     const key = cellKey(archetype, style, kind);
@@ -14420,6 +14429,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       cellLayers.set(key, cellLayers.get(cellKey("canal", 3, kind)));
       C19_SMALL_LAYER = entries.length;
       entries.push({ archetype: "c19", style: C19_SMALL_BASE, kind: "upper", smallPanes: true });
+      continue;
+    }
+    const grid = archetype === "canal" && kind === "groundDoor" ? GRID_SLOT[style] : void 0;
+    if (grid) {
+      cellLayers.set(key, cellLayers.get(cellKey("canal", style - 6, kind)));
+      GRID_LAYER[grid] = entries.length;
+      entries.push({ archetype, style: CANAL_LARGE_STYLE, kind: "upper", grid });
       continue;
     }
     if (!cellLayers.has(key)) {

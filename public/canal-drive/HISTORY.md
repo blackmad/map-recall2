@@ -1,5 +1,35 @@
 # Canal Recall — what is built
 
+## Old house fronts stand in the middle again (2026-12-26)
+
+- **Why:** David, 2026-12-26, with a picture of Prinsengracht 122 and 120: "why slightly offcenter?" Both are straight and evenly spread in the street.
+- **Cause:** the building register files one step of a few to 45 cm in such a front. The step ends the wall run, so the windows and the gable stood in the
+  middle of the wide piece and the narrow piece stayed bare. Four storeys high, that reads as a front pushed to one side.
+- **Fix:** `isSteppedHouseFront` (joggedFronts.ts): a front of 3 to 9 m between two real corners, with a step of at most 45 cm and a piece under 2 m, is drawn
+  as one straight wall. 1,529 houses in the city, 997 of them on the street without a model of their own; 667 of those stood 15 cm or more off the middle.
+- **Only houses built before 1915.** Street photos of 106 such fronts: on every older one that shows clearly the windows spread evenly over the whole width (the
+  step is often a door recess at street level). From the 1920s on the narrow piece is often a stair, a porch or a bay, and the windows really stand to one side.
+- **Not** where the front steps on past the piece (a wider front would be cut in two), and not where a neighbour stands against the step.
+- `check:bare-fronts` counts such fronts (`pushedFronts`). The stair doors of the homes above shops moved along with their walls (`home-doors.ts --only`, 55 houses);
+  three café sets moved off a door, and `street-life/leaves-off-doors.ts` took the leaves off 166 doors.
+- `home-doors.ts` lost homes in crowded squares: a cut-off page of the address service now holds 990 to 999 addresses, not 1,000, and was taken for whole.
+  Anything over 700 is split. Delete `.cache/retail-ground/home-doors` from before this date.
+
+## 2026-12-26: Window panes counted, not guessed from a word
+
+- "Small panes" drew twelve panes. On 147 photos of houses whose reading we had, 28 of the 71 "small" houses have only four or six panes, and five
+  "large" ones have nine. Now the count itself is the reading: `scripts/look/pane-counts.json` (across, rows), packed into `read-fronts.json` `panes`.
+- The other 2,745 houses from before 1860 without a model were read in bulk (Gemini low on David's plan); 60 looked at by eye, every drawn grid in the sample was
+  really a grid. 2,516 houses now carry a count: 522 plain, 1,003 of four panes, 334 of six, 239 of nine, 418 of twelve and more (drawn as twelve).
+  Not drawn: 281 hidden, 67 doubtful, and 24 with two lights and no cross bar.
+- Fewer panes higher up (`readPanesHigh`, 378 houses): the upper wall is cut in two at that storey, two triangles a wall piece (`splitHigh`). Only
+  where the photo note names a floor and a smaller count; notes about side, middle or gable windows are left alone.
+- Generated houses: `look/smallPanes.ts` picks one of five windows, among them new ones of six and nine panes. The window atlas is full, so
+  they took the slots of two door pictures that were pixel for pixel the same as two others; the layer count stays 191.
+- Per-house models (41 reinstalled): `panes` on a front draws the counted bars at 3 cm (`buildingRecipe/paneBars.ts`), where `sash-small-panes` drew bars
+  of 7 to 10 cm. +1.1 % triangles over the 41.
+- A house that takes the six- or nine-pane window also takes that window's plain brick heads, so diced pale corner blocks go.
+
 ## Large tables are data, not program code (2026-12-26)
 
 - **Why:** still the iPhone's 2 GB. A memory snapshot of the iPhone simulator, 1.5 s into a ride, showed 94 of 276 MB as compiled functions. The landmark catalogue (4.7 MB), the ordinary buildings (1.6 MB), the crossings and the wall colours were imported as `.json`, which esbuild writes out as object literals: Safari compiles them, runs them once and keeps the result.
