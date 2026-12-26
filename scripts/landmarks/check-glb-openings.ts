@@ -6,7 +6,7 @@
  *   node --import tsx scripts/landmarks/check-glb-openings.ts --id=de-hallen  # one or more ids (comma list); prints offenders
  *   node --import tsx scripts/landmarks/check-glb-openings.ts --report        # per-model table, builders and worst offenders
  *   node --import tsx scripts/landmarks/check-glb-openings.ts --write         # LOWER the allow-list to today's counts (never raises)
- *   flags: --no-cache  --out=<report.json>  --top=25  --shard=<k>/<n> (CI matrix: every n-th model)  --verbose
+ *   flags: --no-cache  --out=<report.json>  --top=25  --shard=<k>/<n> (every n-th model)  --jobs=<n>  --verbose
  *
  * It reuses the landmark geometry audit (src/canalRecall/landmarks/geometryAudit.ts: auditOpenings, openingsWithinWalls) and
  * differs from audit:glb in what it gates. audit:glb counted a floating assembly as a failure only when a host wall plane was in
@@ -23,19 +23,24 @@
  * Allow-list: scripts/landmarks/opening-wall-allowlist.json, per model, per gated count. It may only shrink: a count above its
  * entry fails (new exports have no entry, so they must be 0), and a count BELOW its entry fails as stale until `--write`
  * lowers the entry (the file can only move down; `--write` refuses to raise). Fix the builder, then run --write.
+ *
+ * In the gate (part rest) since 2026-12-26: until then nothing ran it over the whole catalogue, and two models with glass running
+ * through their own roof reached main (Reinwardt Academie, Raadhuisstraat 52). A model's counts are remembered by the GLB's content
+ * (scripts/gate/derived.ts), so a run costs only the models that changed; a cold run splits over child processes.
  */
+import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
+import os from 'node:os';
 import {auditOpenings, GEOMETRY_THRESHOLDS, openingsWithinWalls, partsOf, type OpeningIssue} from '../../src/canalRecall/landmarks/geometryAudit';
 import {LAYERED_SHEET_IDS, listTargets} from '../audit-glb-quality';
 import type {MaterialSoup} from '../../src/canalRecall/landmarks/facadeCompare';
 import {loadMaterialSoup} from './material-soup';
+import {codeKey, Derived, fileKey} from '../gate/derived';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const ALLOW = path.join(ROOT, 'scripts/landmarks/opening-wall-allowlist.json');
-const CACHE_DIR = path.join(ROOT, '.cache/glb-openings');
-const CHECK_VERSION = 12; // bump when the measurement changes (invalidates the cache)
+const SELF = 'scripts/landmarks/check-glb-openings.ts';
 
 export const GATED = ['float', 'poke', 'outside'] as const;
 export type Counts = Record<(typeof GATED)[number], number>;
@@ -100,15 +105,25 @@ export function builderOf(id: string): string {
   return hit ? `scripts/landmarks/${hit}` : 'scripts/landmarks/build-manual-landmarks.ts (inline builder)';
 }
 
-async function cached(id: string, file: string): Promise<ModelResult> {
-  const key = crypto.createHash('sha1').update(fs.readFileSync(file)).update(String(CHECK_VERSION)).update(String(LAYERED_SHEET_IDS.has(id))).digest('hex');
-  const cf = path.join(CACHE_DIR, `${id}.${key.slice(0, 16)}.json`);
-  if (!flag('no-cache') && fs.existsSync(cf)) return JSON.parse(fs.readFileSync(cf, 'utf8'));
-  const r = await measureModel(id, file);
-  fs.mkdirSync(CACHE_DIR, {recursive: true});
-  for (const old of fs.readdirSync(CACHE_DIR)) if (old.startsWith(`${id}.`) && old !== path.basename(cf)) fs.rmSync(path.join(CACHE_DIR, old));
-  fs.writeFileSync(cf, JSON.stringify(r));
-  return r;
+/** What the counts are made from besides the GLB: the audit, the soup loader and the thresholds of this file. */
+const CODE = {closures: ['src/canalRecall/landmarks/geometryAudit.ts', 'scripts/landmarks/material-soup.ts'], files: [SELF]};
+let memo: Derived<ModelResult> | undefined;
+async function remembered(id: string, file: string): Promise<ModelResult> {
+  memo ??= new Derived<ModelResult>('glb-openings', codeKey(CODE).key, flag('no-cache') ? {mode: 'off'} : {});
+  return memo.through(() => [id, fileKey(file), LAYERED_SHEET_IDS.has(id)], () => measureModel(id, file), id);
+}
+
+/** Every model, split over child processes: one process would take about eight minutes on a cold memory. */
+async function measureAll(jobs: number): Promise<ModelResult[]> {
+  const parts = await Promise.all(Array.from({length: jobs}, (_, i) => new Promise<ModelResult[]>((done, fail) => {
+    const child = spawn(process.execPath, ['--max-old-space-size=3072', '--import', 'tsx', SELF, '--measure', `--shard=${i + 1}/${jobs}`, ...(flag('no-cache') ? ['--no-cache'] : [])],
+      {cwd: ROOT, stdio: ['ignore', 'pipe', 'inherit']});
+    let text = '';
+    child.stdout.on('data', chunk => { text += chunk; });
+    child.on('error', fail);
+    child.on('close', code => { if (code === 0) done(JSON.parse(text)); else fail(new Error(`shard ${i + 1}/${jobs} exited with ${code}`)); });
+  })));
+  return parts.flat().sort((a, b) => a.id.localeCompare(b.id));
 }
 
 /** Landmark build hook (build-manual-landmarks.ts): judge the models just written; returns true when any is over its allow-list. */
@@ -131,13 +146,21 @@ async function main() {
   const ids = arg('id')?.split(',');
   const shard = arg('shard')?.split('/').map(Number); // --shard=2/4: every 4th model starting at the 2nd (CI matrix)
   const targets = listTargets().filter(t => !ids || ids.includes(t.id)).filter((_, i) => !shard || i % shard[1] === shard[0] - 1);
+  if (flag('measure')) { // a child of measureAll: the counts as JSON, no verdict
+    const counts: ModelResult[] = [];
+    for (const t of targets) counts.push(await remembered(t.id, t.file));
+    process.stdout.write(JSON.stringify(counts));
+    return;
+  }
   const allow = readAllow();
+  const jobs = ids || shard ? 1 : Number(arg('jobs') ?? Math.min(4, os.availableParallelism()));
   const results: ModelResult[] = [];
-  for (const t of targets) {
-    const r = await cached(t.id, t.file);
-    results.push(r);
+  if (jobs > 1) results.push(...await measureAll(jobs));
+  else for (const t of targets) results.push(await remembered(t.id, t.file));
+  if (!targets.length) throw new Error('no models to check');
+  for (const r of results) {
     if (ids || flag('verbose')) {
-      console.log(`${t.id}: float ${r.counts.float} poke ${r.counts.poke} outside ${r.counts.outside} (worst float gap ${r.worstGapM.toFixed(2)} m, ${r.assemblies} assemblies)`);
+      console.log(`${r.id}: float ${r.counts.float} poke ${r.counts.poke} outside ${r.counts.outside} (worst float gap ${r.worstGapM.toFixed(2)} m, ${r.assemblies} assemblies)`);
       for (const o of r.offenders.slice(0, Number(arg('top') ?? 8))) console.log(`   ${o.kind} ${o.gapM ? `${o.gapM} m ` : ''}${o.materials.join('+')} at (${o.at.join(', ')}): ${o.note}`);
     }
   }

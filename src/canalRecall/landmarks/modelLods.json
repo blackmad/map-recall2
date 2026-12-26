@@ -6703,15 +6703,15 @@
   }
  },
  "reinwardt-academie": {
-  "sourceHash": "caebce8b82aa152a",
+  "sourceHash": "cff5e4e1631274c4",
   "buildVersion": 2,
-  "bytes": 40792,
-  "triangles": 1493,
+  "bytes": 43808,
+  "triangles": 1727,
   "lod2": {
-   "sourceHash": "caebce8b82aa152a",
+   "sourceHash": "cff5e4e1631274c4",
    "buildVersion": 6,
-   "bytes": 7508,
-   "triangles": 152
+   "bytes": 16536,
+   "triangles": 624
   }
  },
  "de-jaren": {
@@ -8047,14 +8047,14 @@
   }
  },
  "raadhuisstraat-52": {
-  "sourceHash": "70c96e7854e2c004",
+  "sourceHash": "e3ff3b5e0c917202",
   "buildVersion": 2,
-  "bytes": 65716,
-  "triangles": 2000,
+  "bytes": 65180,
+  "triangles": 2002,
   "lod2": {
-   "sourceHash": "70c96e7854e2c004",
+   "sourceHash": "e3ff3b5e0c917202",
    "buildVersion": 6,
-   "bytes": 9264,
+   "bytes": 9260,
    "triangles": 198
   }
  },

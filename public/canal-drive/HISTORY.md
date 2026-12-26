@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## 2026-12-26: No window runs through its own roof, and the landing checks look for it
+
+- **Fault:** `check:glb-openings` failed on main for two hand-made buildings, and nobody saw it: only its unit test was in the gate. The glass of the Reinwardt Academie's two small dormers started below
+  the slates, and the frame of the top balcony door of Raadhuisstraat 52 ran back through its dormer front into them. Whole city: those two of 1,679 models.
+- **Repair:** both windows stand on the front of their dormer, not sunk (`setSink(0)`): a kit frame's hidden back reaches up to 0.3 m behind the wall, which on a dormer is roof. From the bike nothing changes.
+- **Gate:** the check is in part rest. It remembers each model by its content (`scripts/gate/derived.ts`) and splits over child processes: 7 minutes and 3 GB cold on 4 cores, 3 seconds after that. Nine allowances that had become too high are lowered.
+
 ## 2026-12-26: What's New in the order things went live
 
 - **David:** "Why don't I see anything except bikes square on what's new?" Notes were sorted by the day they were written, and a landing brings a

@@ -75,7 +75,11 @@ export function buildReinwardtAcademie(_w: number, _d: number, b: BuildingTools)
     for (const t of [3.8, 9.2]) {
       slab(b, f, t, 15.9, 1.1, 1.7, 0.7, 'concrete', -1.3);
       poly(b, f, t, 17.55, [[-0.62, 0], [0.62, 0], [0, 0.9]], 0.75, 'concrete', -1.32);
-      slab(b, f, t, 16.45, 0.6, 0.85, 0.09, 'glass', -0.6);
+      // the light stands on the dormer's own front, not sunk, above the slates that reach 16.9 m there (a lower foot ran through them)
+      const sink = getSink();
+      setSink(0);
+      slab(b, f, t, 16.96, 0.6, 0.55, 0.09, 'glass', -0.6);
+      setSink(sink);
     }
   }
 
