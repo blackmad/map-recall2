@@ -1,6 +1,6 @@
 /**
  * The delivery shift's own things in the street: the oliebollen stall it
- * starts from. Who opens the door is in monster.ts. Pure geometry (no three.js),
+ * starts from. Who opens the door is in mascot.ts. Pure geometry (no three.js),
  * flat-shaded triangle soup like the market stalls (markets/stallKit.ts).
  *
  * Local frame (metres): x right, +y the front (toward the rider), z up, origin
@@ -45,8 +45,8 @@ function ball(s: Soup, x: number, y: number, z: number, r: number, hex: string, 
   lathe(s, [[-0.95, 0.3], [-0.6, 0.8], [0, 1], [0.6, 0.8], [0.95, 0.3]].map(([h, k]) => [z + h * r * squash, k * r, k * r, x, y]), hex, sides);
 }
 
-/** Where the baker stands behind the counter, on the trailer's floor (monster.ts BAKER). */
-export const BAKER_AT: V = [0.42, -0.85, 0.43];
+/** Where the seller stands behind the counter (mascot.ts BAKER): on a crate, for he is short, between the heaped trays. */
+export const BAKER_AT: V = [0.5, -0.85, 0.9];
 
 /** The oliebollen stall, front at y = 0. */
 export function stallModel(): SceneMesh {

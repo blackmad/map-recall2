@@ -8,7 +8,7 @@ import { Doorway } from './throughDoor';
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { bagModel, DOOR, CustomerWalk, DOORSTEP_M, doorModel, meetPlace, type DoorStage } from '../deliveryScene/door';
 import { BAKER_AT, FASCIA, stallModel, type SceneMesh } from '../deliveryScene/kit';
-import { BAKER, handOut, monsterModel, MONSTERS, type MonsterLook } from '../deliveryScene/monster';
+import { BAKER, handOut, mascotModel, MASCOTS, type MascotLook } from '../deliveryScene/mascot';
 
 const W = () => globalThis as any;
 /** Below this zoom a person is a pixel. */
@@ -19,7 +19,7 @@ export interface ScenePlace { lng: number; lat: number; yaw: number }
 export interface MeetPlace { lng: number; lat: number }
 export interface DeliveryScene {
   stall: ScenePlace | null;
-  /** The customer, `look` picks who (monster.ts MONSTERS). `door`: the place is on a wall, and they come out of a door there. `meet`: where they walk up to. */
+  /** The customer, `look` picks who (mascot.ts MASCOTS). `door`: the place is on a wall, and they come out of a door there. `meet`: where they walk up to. */
   customer: (ScenePlace & { look: number; door?: boolean; meet?: MeetPlace | null }) | null;
 }
 /** Milliseconds between two frames asked for while something moves; the ride itself draws faster. */
@@ -39,8 +39,8 @@ export class DeliveryLayer {
   private bagFrom: [number, number, number] = [0, 3, 0.9];
   /** The customer's hand when it is held out, from their own origin. */
   private hand: [number, number, number] = [0.35, 0.55, 1.2];
-  /** The last customer's shape: finding their door sets the scene anew, and a monster takes a tenth of a second to sculpt. */
-  private sculpted: { who: MonsterLook; model: ReturnType<typeof monsterModel> } | null = null;
+  /** The last customer's shape: finding their door sets the scene anew, and a mascot takes a tenth of a second to sculpt. */
+  private sculpted: { who: MascotLook; model: ReturnType<typeof mascotModel> } | null = null;
   /** The doorway, and the materials of what is seen through it: the hall, and anyone or anything still inside. */
   private doorway: Doorway | null = null; private hallMaterial: any = null; private insideMaterial: any = null;
   private placed: Array<{ group: any; place: ScenePlace }> = [];
@@ -163,8 +163,8 @@ export class DeliveryLayer {
     const x = out ? sx + (mx - sx) * k : 0, y = out ? sy + (my - sy) * k : p.along ?? 0;
     const lift = out ? this.startRise + (this.rise - this.startRise) * k : this.leaf && y < DOOR.proud + 0.3 ? DOOR.step : 0;
     this.person.position.set(x, y, p.bob + lift);
-    // A monster rolls from foot to foot.
-    this.person.rotation.y = p.bob ? Math.sin(((p.along ?? 0) * Math.PI) / 0.72) * 0.07 : 0;
+    // A mascot waddles.
+    this.person.rotation.y = p.bob ? Math.sin(((p.along ?? 0) * Math.PI) / 0.72) * 0.1 : 0;
     // Facing +y is turn 0; they turn over about a third of a second.
     const bearing = (dx: number, dy: number) => Math.atan2(-dx, dy), way = out ? bearing(mx - sx, my - sy) : 0;
     const want = p.face === 'home' ? way + Math.PI : p.face === 'way' ? way : bearing(this.bagFrom[0] - x, this.bagFrom[1] - y);
@@ -174,7 +174,7 @@ export class DeliveryLayer {
     this.bag.visible = p.bag !== null;
     if (p.bag !== null) {
       const [hx, hy, hz] = this.hand, c = Math.cos(this.turn), s = Math.sin(this.turn), t = p.bag;
-      const to = [x + hx * c - hy * s, y + hx * s + hy * c, hz - 0.32 + this.person.position.z];
+      const to = [x + hx * c - hy * s, y + hx * s + hy * c, hz - 0.36 + this.person.position.z];
       this.bag.position.set(...this.bagFrom.map((f, i) => f + (to[i] - f) * t) as [number, number, number]);
       this.bag.position.z += Math.sin(t * Math.PI) * 0.45;
       this.bag.rotation.z = (1 - t) * 2.4 + this.turn;
@@ -234,8 +234,8 @@ export class DeliveryLayer {
   }
   private buildCustomer(look: number, door: boolean): any {
     const { THREE } = W().CanalRecallThree;
-    const who = MONSTERS[look % MONSTERS.length], group = new THREE.Group();
-    if (this.sculpted?.who !== who) this.sculpted = { who, model: monsterModel(who) };
+    const who = MASCOTS[look % MASCOTS.length], group = new THREE.Group();
+    if (this.sculpted?.who !== who) this.sculpted = { who, model: mascotModel(who) };
     const { model } = this.sculpted;
     this.arm = this.mesh(model.arm); this.arm.position.set(...who.shoulder); this.hand = handOut(who);
     this.person = new THREE.Group(); this.person.rotation.order = 'ZXY';
@@ -264,7 +264,7 @@ export class DeliveryLayer {
   private buildStall(): any {
     const { THREE } = W().CanalRecallThree;
     const group = new THREE.Group();
-    const baker = monsterModel(BAKER), arm = this.mesh(baker.arm), who = new THREE.Group();
+    const baker = mascotModel(BAKER), arm = this.mesh(baker.arm), who = new THREE.Group();
     arm.position.set(...BAKER.shoulder); arm.rotation.y = 0.15;
     who.add(this.mesh(baker.body), arm); who.position.set(...BAKER_AT);
     group.add(this.mesh(stallModel()), who);

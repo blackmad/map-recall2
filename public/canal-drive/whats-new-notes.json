@@ -3,8 +3,8 @@
   "notes": [
     {
       "date": "2026-12-26",
-      "title": "Monsters take the oliebollen (?delivery=1)",
-      "text": "The end of a delivery is a meeting now. As you ride up, a front door opens and a monster comes out, walks up to your bike and takes the bag. There are four of them, made for this game after things of the city: the canal, a tulip, a stepped gable and the night. A fifth, white with powdered sugar, bakes at the stall. Then they tell you one thing about their street: where its name comes from, or what stood there. It is on the ticket for as long as it takes to read, or until you press Next bag. 529 streets have a line of their own, all from the city's own register of street names. The bike slows down by itself for the last few metres. At a shop corner or on a square there is no front door to open, so they come up from the pavement. Add ?delivery=1 to the ride's address to try it.",
+      "title": "City mascots take the oliebollen (?delivery=1)",
+      "text": "The end of a delivery is a meeting now. As you ride up, a front door opens and a mascot comes out, walks up to your bike and takes the bag. There are four of them, in the manner of the mascots Japanese towns have, each a thing of Amsterdam: a drop of canal with a tugboat on its head, a tulip, a canal house and a tram. The oliebollen are sold by an oliebol. Then they tell you one thing about their street: where its name comes from, or what stood there. It is on the ticket for as long as it takes to read, or until you press Next bag. 529 streets have a line of their own, all from the city's own register of street names. The bike slows down by itself for the last few metres. At a shop corner or on a square there is no front door to open, so they come up from the pavement. Add ?delivery=1 to the ride's address to try it.",
       "images": [
         {
           "src": "whats-new/2026-12-26-delivery-door-before.jpg",
@@ -17,8 +17,17 @@
         },
         {
           "src": "whats-new/2026-12-26-delivery-door-after.jpg",
-          "alt": "A brick-red furry monster with a stepped gable on its head holds a bag of oliebollen at the bike, an open door with a stair behind it, and tells about the stream the Wetering",
-          "caption": "Eerste Weteringplantsoen, after",
+          "alt": "A smiling canal house with rosy cheeks holds the bag of oliebollen on the Paardenstraat, an open door behind it",
+          "caption": "Paardenstraat, after",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-delivery-mascots-gracht.jpg",
+          "alt": "A blue drop of canal water with a little green tug on its head on the Koningsplein",
+          "caption": "The canal one",
           "guard": {
             "kind": "single",
             "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
