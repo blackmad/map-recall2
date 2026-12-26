@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Tree crowns begin above the rider's head (2026-12-26)
+
+David's picture before Golden Thali on the Olympiaplein (52.346743, 4.865772): leaves as wide as a shop. The grown trees (`freePlants/grownTrees.ts`) are drawn 1 high and scaled, and
+nothing tied their lowest leaves to the crown base that street photos gave (`treeShapeMeasured.ts`, 3.3 m on a small tree to 5.5 m from 12 m up). A leaf card is a sprig of up to 1.4 m, so near the eye it is huge.
+
+- **Count**: 71,915 of 294,909 grown trees had their crown below 2 m. Every 3 m along the middle of every street (192,522 points), leaves were at a rider's eyes on 775 points, 124 streets; now 6.
+- **Mended** in `trees/crownClearance.ts`: the vertex shader raises a crown that begins too low to the measured height and shortens it above; our own models on phones too. Weeping, trained, conifer and
+  palm trees keep their shape. Leaves within 1.2 to 2.4 m of the eye thin out, for bridges and slopes. Shadows still come from the unraised model.
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
