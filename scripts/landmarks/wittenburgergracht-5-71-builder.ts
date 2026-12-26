@@ -3,7 +3,7 @@ import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {buildHandBlock, longBand, type Front, type P2, type Seg, type Win} from './hand-block-kit';
 import {gableWall} from './shell-gable-fit';
-import {along, cornice, line, windowKinds, type Line} from './canal-monument-row-kit';
+import {along, cornice, line, STOUT, windowKinds, type Line} from './canal-monument-row-kit';
 import source from './wittenburgergracht-5-71-footprints.json';
 
 /**
@@ -39,7 +39,7 @@ const C = {
 
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRings: number[][][]; nativeRing: number[][]; surfacePand: number[]};
-const {SASH, DOOR, SHOP} = windowKinds(C.frame, C.dark);
+const {SASH, DOOR, SHOP} = windowKinds(C.frame, C.dark, STOUT);
 /** the thick white box frames of the woonhuis and the school: `CROSS` two leaves under a transom light at `t` of the height */
 const BOX = {depth: 0.2, edge: 0.14, bar: 0.07, frame: C.frame};
 const CROSS = (h: number, cols = 2, t = 0.68): Win['o'] => ({...BOX, cols, bars: [h * t]});

@@ -88,7 +88,7 @@ test('peer tabs: ids heard recently, this page included, stale ones dropped', ()
 });
 
 // Lane R1-C (#225): the shared copy and the stall watch.
-import { ORPHAN_HIDDEN_MS, SHARED_HEARTBEAT_PREFIX, StallWatch, orphanReport, takeOrphans } from './rideHeartbeat';
+import { ORPHAN_HIDDEN_MS, SHARED_HEARTBEAT_PREFIX, StallWatch, orphanReport, rideFlags, takeOrphans } from './rideHeartbeat';
 
 function keyed() {
   const m = new Map<string, string>();
@@ -139,6 +139,27 @@ test('stall watch: six long frames in 10 s, or one of 2 s, is a stall; at most t
   const single = w.note(200_000, 2500)!;
   assert.equal(single.longest, 2500);
   assert.equal(w.note(400_000, 3000), null, 'two reports a page');
+});
+
+test('a crash report says which trial ride it was, from the address of the page that died', () => {
+  assert.deepEqual(rideFlags('https://x/ride?ride=free&phoneTest=shops&roomKit=1&groundWorkers=2'), { phoneTest: 'shops', groundWorkers: '2' });
+  assert.equal(rideFlags('https://x/ride?to=home'), undefined);
+  assert.equal(rideFlags('https://x/ride?phoneTest=a%20b'), undefined, 'plain values only');
+  assert.equal(rideFlags('not an address'), undefined);
+  const storage = memory();
+  const hb = new RideHeartbeat({ storage, now: () => 1000, sample: () => ({ phase: 'loading', flags: { phoneTest: 'shops' } }), setInterval: () => 1 });
+  hb.start();
+  assert.equal(unendedReport(readStamp(storage), 2000)?.tags.phoneTest, 'shops');
+});
+
+test('stall watch: the report names the scripts of the longest frame, not of the last one', () => {
+  const w = new StallWatch();
+  const script = (duration: number, sourceURL: string, sourceCharPosition?: number) => ({ duration, invoker: 'Scheduler.yield.then', sourceURL, sourceCharPosition });
+  w.note(0, 1800, [script(4, ''), script(1700, 'https://x/js/ground.js?v=1', 4321)]);
+  for (let i = 1; i < 5; i++) w.note(i * 1900, 300);
+  const s = w.note(9600, 552, [script(540, 'https://x/js/engine.js')])!;
+  assert.equal(s.longest, 1800);
+  assert.deepEqual(s.longestFrameScripts, ['1700 ms Scheduler.yield.then ground.js?v=1@4321', '4 ms Scheduler.yield.then']);
 });
 
 test('loading steps: the last completed step and its trail ride in the stamp and the report (CANAL-RECALL-V, 2026-11-27)', () => {

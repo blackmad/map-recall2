@@ -10,6 +10,7 @@ import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
 import {archRing, balcony, railing, type Col, type Look, type Pen, type Pt, type Slope} from './amsterdam-1900/pieces';
 import type {Floor} from './clercq-84-builder';
+import {founded} from './plain-front-kit';
 import {BAND, BRICK, doors, front as anyFront, PAINT, shop, STONE, TERRA, TILE, TRIM, win, WOOD, type Bay, type Front, type Head, type Top} from './amsterdam-1910-row';
 import {all, basement, cornice, course, juliet, lids, moulds, piers, surrounds, whiteBalcony, type Piece} from './amsterdam-1870-row';
 
@@ -50,11 +51,15 @@ function pair(b: BuildingTools, P: [P2, P2, P2, P2, P2, P2], k: Look = ROW) {
 }
 const run = (b: BuildingTools, P: P2[], list: House[]) => list.forEach((h, i) => house(b, P[i], P[i + 1], h));
 
-export function buildSarphatistraat167Row(_w: number, _d: number, b: BuildingTools) {
+export function buildSarphatistraat167Row(_w: number, _d: number, tools: BuildingTools) {
+  const b = founded(tools, 1.3, 0.1); // the yards behind lie a metre under the street; the basement windows stay where they are
   run(b, [[-0.95, 7.45], [5.19, 5.42], [11.33, 3.4], [17.46, 1.37], [23.6, -0.65], [29.74, -2.68], [35.88, -4.7], [42.01, -6.73], [48.15, -8.75]],
     [{grid: true}, {flip: true}, {}, {flip: true}, {}, {flip: true}, {k: DARKROW}, {k: DARKROW, flip: true, grid: true}]);
+  // the brick store at the end of its yard, on the street behind
+  anyFront(b, [15.12, -27.54], [8.91, -25.71], {S: [], slope: {eaves: 3.4, roof: 3.45, lean: 0.4}, band: null, gutter: 'coping', foot: 3.2, deep: 3.7, bays: [], doorTop: 2.5, more: p => { p.box(1.9, 5.7, 2.62, 2.8, 0, 0.04, 'greyBrick'); p.box(1.95, 5.65, 0.1, 2.6, 0, 0.03, PAINT); for (let y = 0.6; y < 2.5; y += 0.5) p.box(1.95, 5.65, y, y + 0.04, 0.03, 0.05, 'concrete'); }, g: {street: 'Valckenierstraat'}});
 }
-export function buildSarphatistraat183Row(_w: number, _d: number, b: BuildingTools) {
+export function buildSarphatistraat183Row(_w: number, _d: number, tools: BuildingTools) {
+  const b = founded(tools, 1.3, 0.1); // the yards behind lie a metre under the street; the basement windows stay where they are
   pair(b, [[-2.56, 4.68], [1.17, 3.45], [1.42, 4.19], [6.45, 2.53], [6.2, 1.79], [9.72, 0.63]]);
   // no. 187, in the middle: a restaurant under a shallow arch
   anyFront(b, [9.72, 0.63], [15.86, -1.4], {k: ROW, S: [...S3([4.75, 8.05, 11.45], [7.05, 10.4, 13.7], 0.45), {sill: 14.75, head: 16.4, floor: 14.7}], slope: {eaves: 17.6, roof: 19.6, lean: 2.4}, heads: [...BLOCKS, 'blocks'], band: TILE, bandYs: YELLOW, gutter: 'coping', pipe: 0.12,
@@ -62,6 +67,8 @@ export function buildSarphatistraat183Row(_w: number, _d: number, b: BuildingToo
     g: {street: 'Sarphatistraat', shops: [shop(1.75, 4.65, 'dark', 0.5, 2.9, 0.05)], doors: [...doors(0.25, 1, 'dark', 0.95), ...doors(5.1, 1, 'dark', 0.95)]}});
   pair(b, [[15.86, -1.4], [19.64, -2.65], [19.89, -1.9], [24.92, -3.55], [24.67, -4.3], [28.13, -5.45]], DARKROW);
   run(b, [[28.13, -5.45], [34.27, -7.47], [40.41, -9.5], [46.54, -11.52]], [{}, {flip: true}, {}]);
+  // the brick store at the end of its yard, on the street behind
+  anyFront(b, [7.64, -27.64], [1.43, -25.69], {S: [], slope: {eaves: 3.4, roof: 3.45, lean: 0.4}, band: null, gutter: 'coping', foot: 3.2, deep: 3.7, bays: [], doorTop: 2.5, more: p => { for (const t of [1.35, 5.15]) p.face([[t - 0.95, 0.3], [t + 0.95, 0.3], [t + 0.95, 2.6], [t - 0.95, 2.6]], [], 0.02, 'greyBrick'); }, g: {street: 'Valckenierstraat', doors: doors(2.75, 1, 'concrete', 1.0)}});
 }
 export function buildSarphatistraat199Row(_w: number, _d: number, b: BuildingTools) {
   run(b, [[-0.95, 7.45], [5.19, 5.42], [11.33, 3.4], [17.47, 1.37], [23.6, -0.66]], [{flip: true}, {k: DARKROW}, {k: DARKROW, flip: true}, {}]);

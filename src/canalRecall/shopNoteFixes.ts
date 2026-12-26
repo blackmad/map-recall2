@@ -412,6 +412,22 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'boutique', word: 'MANZARAM', s: [4.845339, 52.378016, 4.845415, 52.378031] },
       { template: 'boutique', word: 'MANZARAM', s: [4.845439, 52.378036, 4.845527, 52.378054] },
     ] },
+  { note: 'big-stores-20261223r', place: 'Mercatorplein 10', pand: P('012085815'), why: 'Dirk van den Broek is lettered on the panoramas and still listed at Mercatorplein 6-13 (openingstijden.nl, December 2026); on the Jan Evertsenstraat noi coffee and eatery and Primera are lettered on 2025-09-26, the front east of the gate stands empty',
+    row: { template: 'dirk', word: '', at: [4.851705, 52.369416] },
+    layout: [
+      { template: 'dirk', word: '', s: [4.851698, 52.369429, 4.851709, 52.369403] },
+      { template: 'dirk', word: '', s: [4.851713, 52.369394, 4.851735, 52.369347] },
+      { template: 'dirk', word: '', s: [4.851635, 52.369542, 4.851647, 52.369516] },
+      { template: 'dirk', word: '', s: [4.851651, 52.369507, 4.851662, 52.369483] },
+      { template: 'dirk', word: '', s: [4.851666, 52.369474, 4.851677, 52.36945] },
+      { template: 'dirk', word: '', s: [4.852295, 52.369478, 4.852282, 52.369508] },
+      { template: 'dirk', word: '', s: [4.852277, 52.369518, 4.85226, 52.369555] },
+      { template: 'dirk', word: '', s: [4.852247, 52.369584, 4.852236, 52.369608] },
+      { template: 'dirk', word: '', s: [4.852225, 52.369632, 4.852213, 52.369659] },
+      { template: 'tobacco', word: '@primera', s: [4.851857, 52.370172, 4.851772, 52.370157] },
+      { template: 'coffeeBar', word: 'NOI', s: [4.851959, 52.370189, 4.851903, 52.37018] },
+      { template: 'vacant', word: '', s: [4.852291, 52.370247, 4.852136, 52.37022] },
+    ] },
   { note: 'big-stores-20261223q', place: 'Bos en Lommerweg 369', pand: P('012130909'), why: 'lettered on the panoramas of 2025-06-17, west to east: By Meseuut, an empty front, Fotostudio Tac, Evim Vloeren, two furniture shops, Albeni, Miracle Kids, Almohtajiba',
     row: { template: 'supermarket', word: 'ALBENI SUPERMARKT', at: [4.840215, 52.378286] },
     layout: [
@@ -575,6 +591,10 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'eatery', word: "LOMBARDO'S" } },
   { note: 'pch99-20261225', place: 'P.C. Hooftstraat 99 (Balenciaga)', pand: P('012158770'), why: 'street photos 2024-12-11 and 2025 read BALENCIAGA on the band (block face hooft-67-99 intent); Balenciaga opened its first Amsterdam store here (frameweb.com); OSM still says Cucinelli',
     row: { template: 'boutique', word: 'BALENCIAGA' } },
+  { note: 'minervahaven-20261226', place: 'Archangelkade 9', pand: P('012140981'), why: 'street photo 2025-09-29 reads SLAGERIJ, WORSTMAKERIJ and BRANDT & LEVIE at the glass corner; the row was a nameless butcher in the middle of the yard side',
+    row: { template: 'butcher', word: 'BRANDT & LEVIE', at: [4.871073, 52.396605] } },
+  { note: 'minervahaven-20261226', place: 'Danzigerkade 25-27', pand: P('012132481'), why: 'street photo 2025-10-02: the deli fills the whole glass front, with its sign on three panes; the point row lit only its north half',
+    row: { template: 'eatery', word: 'BUON GUSTO' }, layout: [{ template: 'eatery', word: 'BUON GUSTO', s: [4.876335, 52.400224, 4.876188, 52.400441] }] },
   // Coffeeshop Rusland: listed at no. 16, but its map point fell on the hotel over the road, which drew it over the garage door.
   { note: 'rusland-20261225', place: 'Rusland 17-21 (Radisson Blu, De Palmboom)', pand: P('012171180'), why: 'BAG has nos. 7, 17 and 21 in this pand and no. 16 in 012177863; the street photo of 2025 shows the hotel\'s garage where RUSLAND was lettered',
     layout: [
