@@ -135,6 +135,10 @@ import { narrowerUpperCells } from './narrowFacetCells.js';
 import { SeamIndex, partyShare, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
 import { entranceBay, entranceRun, officeEntranceOn } from './officeEntrance.js';
 import { computeWarehouseOpenings, type WarehouseOpening } from './warehouseBayLayout.js';
+/** `target.push(...items)` without passing each item as an argument: a long list overflowed the worker's call stack (CANAL-RECALL-Y). */
+export function appendTo<T>(target: T[], items: readonly T[]): void {
+  for (const item of items) target.push(item);
+}
 /** Door walls this much further from the street than the nearest still count as on the nearest road (stoop wall choice). */
 const STOOP_ROAD_SLACK_M = 4;
 
@@ -2472,8 +2476,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const e = [...doorAllowed].find(w => !w.hole);
       if (e) sign.push(...annexDoorTris(b.id, annexDoorKind(e.len, depthBehind(e, edges.filter(w => !w.hole).map(w => [w.x0, w.y0] as [number, number])), b.heightM - b.minHeightM), e, b.minHeightM, b.heightM));
     }
-    if (retail && mode !== 'extras') sign.push(...retail.tris, ...cellTris);
-    if (specTris.length) sign.push(...specTris);
+    if (retail && mode !== 'extras') { appendTo(sign, retail.tris); appendTo(sign, cellTris); }
+    appendTo(sign, specTris);
     // Live retail in custom buildings (`?retailBays=1`, retailBays/mesh.ts): the covering model leaves open bays; the live
     // front (or the neutral vacant front) draws into each, into `<id>:bay` (shown only while the model hides the pand).
     if (mode === 'walls' && b.retailBays?.length && b.lid) {
@@ -2571,7 +2575,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         stoneAccentProbe.sink?.(b.id, extraSink.tris.length, changed, warm);
       }
       extraTris = extraSink.tris.length;
-      sign.push(...extraSink.tris);
+      appendTo(sign, extraSink.tris);
     }
     if (walled && lid && b.flatRoof) {
       // A real flat roof's surface (lane R5-E, roofs/flatRoofSurface.ts): the measured furniture (from the air too, so in

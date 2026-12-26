@@ -1,8 +1,8 @@
 import * as Sentry from '@sentry/browser';
 import { PENDING_GRAPHICS_FAILURES } from './mapGuard';
-import { IGNORED_ERRORS } from './monitoringFilters';
+import { IGNORED_ERRORS, isTestRide } from './monitoringFilters';
 import { LOAD_STEP_EVENT, LOAD_STEPS_KEY, type LoadStep, loadStepSummary } from './loadSteps';
-import { type HeartbeatSample, type KeyedStorage, PeerTabs, RideHeartbeat, SHARED_HEARTBEAT_PREFIX, StallWatch, orphanReport, phaseName, takeOrphans, unendedReport } from './rideHeartbeat';
+import { type FrameScript, type HeartbeatSample, type KeyedStorage, PeerTabs, RideHeartbeat, SHARED_HEARTBEAT_PREFIX, StallWatch, orphanReport, phaseName, rideFlags, takeOrphans, unendedReport } from './rideHeartbeat';
 
 /**
  * Canal Recall error monitoring.
@@ -48,6 +48,9 @@ function sentryWrap(): boolean {
 }
 const enabled = Boolean(config.sentryDsn);
 
+/** This page's trial switches, from the address it was opened with (the game may shorten the visible one later). */
+const pageFlags = rideFlags(performance.getEntriesByType?.('navigation')[0]?.name || window.location.href);
+
 if (enabled) {
   Sentry.init({
     dsn: config.sentryDsn,
@@ -72,7 +75,9 @@ if (enabled) {
     // used to capture them a second time from its own listeners below, so
     // every one arrived twice: CANAL-RECALL-F was -G's duplicate.)
     beforeSend(event) {
-      event.tags = { ...routeTags(), ...event.tags };
+      // A report about the previous page carries that page's switches, not this one's.
+      const previousPage = event.tags?.heartbeat === 'unended' || event.tags?.heartbeat === 'orphaned';
+      event.tags = { ...routeTags(), ...(previousPage ? {} : pageFlags), ...(isTestRide(navigator) ? { testRide: 'yes' } : {}), ...event.tags };
       return event;
     },
   });
@@ -219,6 +224,7 @@ if (enabled && !/[?&]heartbeat=0\b/.test(location.search)) {
         distanceM: Number.isFinite(distancePx) ? Math.round(distancePx / 3) : undefined,
         workers: workerCount(game),
         tabs: (() => { try { channel?.postMessage({ id: peers.id }); } catch { /* closed */ } return peers.count(Date.now()); })(),
+        ...(pageFlags ? { flags: pageFlags } : {}),
         ...memoryProxy(game),
         ...perfSample(),
         ...loadStepSummary((window as unknown as Record<string, LoadStep[] | undefined>)[LOAD_STEPS_KEY]),
@@ -240,21 +246,19 @@ if (enabled && !/[?&]heartbeat=0\b/.test(location.search)) {
   // send, with what the page holds. `?stallReport=0` turns it off.
   if (!/[?&]stallReport=0\b/.test(location.search) && typeof PerformanceObserver === 'function') {
     const watch = new StallWatch();
-    const onEntry = (entry: PerformanceEntry & { scripts?: Array<{ sourceURL?: string; sourceFunctionName?: string; invoker?: string; duration?: number }> }) => {
+    const onEntry = (entry: PerformanceEntry & { scripts?: FrameScript[] }) => {
       // Riding only (GameState.RACING): the load and the menu have their own long tasks and their own gates.
       if ((window as unknown as { canalRecallGame?: CanalRecallGameGlobals }).canalRecallGame?.state !== 4) return;
-      const stall = watch.note(entry.startTime, entry.duration);
+      const stall = watch.note(entry.startTime, entry.duration, entry.scripts);
       if (!stall) return;
       heartbeat.beat();
       const now = heartbeat.current();
-      const scripts = (entry.scripts ?? []).slice().sort((a, b) => (b.duration ?? 0) - (a.duration ?? 0)).slice(0, 3)
-        .map(s => `${Math.round(s.duration ?? 0)} ms ${s.invoker ?? ''} ${s.sourceFunctionName ?? ''} ${(s.sourceURL ?? '').split('/').pop()}`.trim());
       Sentry.captureMessage('ride stalled: long frames', {
         level: 'warning',
         tags: { ...routeTags(), heartbeat: 'stall', phase: now?.phase ?? 'unknown' },
         extra: { ...stall, heapMB: now?.heapMB ?? null, peakHeapMB: now?.peakHeapMB ?? null, gpuMB: now?.gpuMB ?? null, geometries: now?.geometries ?? null,
           textures: now?.textures ?? null, cells: now?.cells ?? null, chunks: now?.chunks ?? null, models: now?.models ?? null, dpr: now?.dpr ?? null,
-          workers: now?.workers ?? null, tabs: now?.tabs ?? null, uptimeS: now ? Math.round((now.at - now.startedAt) / 1000) : null, lastFrameScripts: scripts },
+          workers: now?.workers ?? null, tabs: now?.tabs ?? null, uptimeS: now ? Math.round((now.at - now.startedAt) / 1000) : null },
         fingerprint: ['canal-recall', 'ride-stall', routeTags().engine ?? 'unknown'],
       });
     };
