@@ -3,6 +3,7 @@ import test from 'node:test';
 import type { MeshArrays } from './drape.js';
 import { buriedCoping, copingBase } from './quayCap.js';
 import { drawnOver } from './decks.js';
+import { RED_OFFSET } from './gameGround.js';
 import type { Vec2 } from './surface.js';
 import { quayWallMesh } from './water.js';
 
@@ -33,4 +34,30 @@ test('one pavement beside a long quay cuts the stone edge where it begins and en
   const xs = new Set(m.positions.filter((_, i) => i % 3 === 0));
   assert.ok(xs.size > 6 && xs.size <= 16, `${xs.size} stations`);
   assert.equal(buriedCoping([long], drawnOver([m], [-5, -5, 45, 10]), base, CAP).buriedM, 0);
+});
+
+/** The inland corners of every coping piece: per piece the two points where its cap ends on the bank. */
+const inlandCorners = (m: MeshArrays): [Vec2, Vec2][] => {
+  const out: [Vec2, Vec2][] = [], P = m.positions, at = (i: number): Vec2 => [P[i * 3], P[i * 3 + 1]];
+  // A cap is c0 c2 c1, c0 c3 c2: the only triangles facing up.
+  for (let t = 0; t < m.indices.length; t += 6) {
+    const [c0, c2, c1, , c3] = [0, 1, 2, 3, 4].map(e => m.indices[t + e]), [a, b, c] = [at(c0), at(c2), at(c1)];
+    if (Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) > 1e-6) out.push([at(c3), at(c2)]);
+  }
+  return out;
+};
+
+test('the pieces of the stone meet at a bend of the quay (Prinsengracht 52.37535, 4.88392, David 2026-12-25)', () => {
+  const bent: Vec2[] = [[40, 0], [25, 0], [12, 1.5], [0, 6]], wide = flat(-5, 45, 0, 30, 0.5);
+  const caps = inlandCorners(quayWallMesh({ polygons: [], shores: [bent] }, relief, WATER, 8, CAP, undefined, undefined, undefined, copingBase([wide], [], [bent], relief)));
+  assert.ok(caps.length >= 3);
+  for (let i = 0; i + 1 < caps.length; i++) assert.ok(Math.hypot(caps[i][1][0] - caps[i + 1][0][0], caps[i][1][1] - caps[i + 1][0][1]) < 1e-9, `piece ${i} ends where the next begins`);
+  // As wide everywhere as beside a straight quay: 35 cm across the first bend's own piece.
+  assert.ok(Math.abs(caps[0][0][1] - CAP) < 1e-9);
+});
+
+test('the stone goes down under a lawn that lies on it, and is drawn over the pavement and its kerb', () => {
+  assert.ok(quay(base)(38, 0.34) < 0.4, 'its inland edge is under the grass');
+  assert.ok(quay(base)(4, 0.34) > 0.5, 'beside the land it is level');
+  for (const layer of ['land', 'klinker', 'asphalt', 'paving', 'pavingTile', 'kerb'] as const) assert.ok(RED_OFFSET.quay! >= (RED_OFFSET[layer] ?? 0), layer);
 });

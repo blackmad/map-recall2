@@ -33,6 +33,7 @@ import {M_PER_DEG_LAT, mPerDegLng} from '../../src/canalRecall/retailBays/frame.
 import {closeRenderer} from './render.ts';
 import {loadBagTiles} from '../lib/bagTileIndex.ts';
 import {applyRunCost, costFlags} from '../../src/canalRecall/buildingRecipe/factoryCost.ts';
+import {resolveInstall} from '../landmarks/resolve-file.ts';
 import {installAliases} from '../../src/canalRecall/buildingRecipe/installAliases.ts';
 import {buildingsIn} from '../lib/placedFootprints.ts';
 
@@ -135,7 +136,10 @@ if (process.argv[1]?.endsWith('install-large.ts')) {
       await fs.writeFile(path.join(ARTIFACTS, id, 'catalogue-entry.json'), JSON.stringify(entry, null, 2) + '\n');
       if (install) {
         await fs.mkdir(MODELS, {recursive: true});
-        await fs.copyFile(glbPath, path.join(MODELS, `recipe-large-${id}.glb`));
+        // No two faces on one plane (resolve-file.ts): the entry describes the resolved file.
+        const shipped = await resolveInstall(entry.id, await fs.readFile(glbPath), entry.triangles);
+        await fs.writeFile(path.join(MODELS, `recipe-large-${id}.glb`), shipped.bytes);
+        Object.assign(entry, shipped.entry);
         // replace in place (a re-install keeps the catalogue order, so its diff is the one entry), else append
         const at = catalogue.models.findIndex((m: any) => m.id === entry.id);
         if (at >= 0) catalogue.models[at] = entry; else catalogue.models.push(entry);
