@@ -54,7 +54,7 @@ export function canopyEdges(primitives: readonly StepPrimitive[], fronts: readon
 }
 
 /** A stretch of one line on a house: its two ends (own ground metres) and its height in the game at each. */
-export interface LineRun { pand: string; model: string; line: 'canopy' | 'sign band'; a: readonly [number, number]; b: readonly [number, number]; za: number; zb: number }
+export interface LineRun { pand: string; model: string; line: 'canopy' | 'canopy soffit' | 'sign band'; a: readonly [number, number]; b: readonly [number, number]; za: number; zb: number }
 export interface RowStep { pands: [string, string]; models: [string, string]; line: LineRun['line']; stepM: number }
 
 /** Neighbouring runs of one line (ends that meet, one direction) whose heights differ. `pairs`: how many met. */

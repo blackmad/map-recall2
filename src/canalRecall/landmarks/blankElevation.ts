@@ -19,7 +19,7 @@ const OPENING_SURFACES = new Set(['shopRoom', 'void', 'sign', 'awning', 'shop', 
 export function surfaceClass(m: {name: string; slot?: string; tint?: string; retailBay?: boolean; windowGrid?: boolean; textured?: boolean}): SurfaceClass {
   // A shop bay the game fills with a live room, a wall the shader paints windows on, and a wall with a picture of its windows.
   if (m.retailBay || m.windowGrid || m.textured) return 'opening';
-  if (/^(sign-label|decal|lod-)/.test(m.name) || /glass|door|window|sign_logos/i.test(m.name)) return 'opening';
+  if (/^(sign-label|decal|leafpaint|lod-)/.test(m.name) || /glass|door|window|sign_logos/i.test(m.name)) return 'opening';
   if (m.slot && OPENING_SLOTS.has(m.slot)) return 'opening';
   if (m.tint && OPENING_SURFACES.has(m.tint)) return 'opening';
   return m.slot === 'paint' ? 'panel' : 'wall';

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-2",
+ "pand": "0363100012242103",
+ "brief": "scripts/landmarks/danzigerkade-2-brief.md",
+ "signature": [
+  "dk2-teeth"
+ ],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 31.7,
+   "centre": [
+    4.8780085,
+    52.396295
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00087",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 11.6,
+   "centre": [
+    4.878369,
+    52.396451
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00733",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 10.5,
+   "centre": [
+    4.8783785,
+    52.39635
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00731",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 9.6,
+   "centre": [
+    4.8784525,
+    52.3962685
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00729",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk2-teeth",
+     "kind": "other",
+     "where": "saw-tooth roof of six sheds",
+     "approxSizeM": [
+      31.7,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00725",
+     "how": "crest() along both long sides"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

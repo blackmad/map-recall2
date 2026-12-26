@@ -20,6 +20,8 @@ export interface UnderBridge {
 
 /** A shore piece this long is tested as one: as short as quayWallMesh cuts any, so both ask about the same pieces. */
 const PIECE_M = 0.5;
+/** The land's edge lies this far behind the bank's wall, m. */
+const BEHIND_M = 0.1;
 /** The carried water reaches this far into the water at both ends, so no seam shows. */
 const LAP_M = 0.3;
 
@@ -99,7 +101,9 @@ export function cutLandUnderBridges(mask: Pick<WaterMask, 'x0' | 'y0' | 'res' | 
   if (!rings.length) return out;
   const wet = rasterInside({ polygons: rings.map(r => [r]), shores: [] }, x0, y0, res, width, height), dist = new Float32Array(width * height).fill(range);
   segmentDistances(dist, banks, false, x0, y0, res, width, height, range);
-  for (let k = 0; k < out.length; k++) if (wet[k]) out[k] = Math.min(out[k], -dist[k]);
+  // The distance on the land's side too: with only the inside set, the edge drawn between two texels swung up to a texel
+  // out into the opening, scallops of land in front of the abutment.
+  for (let k = 0; k < out.length; k++) if (wet[k] || dist[k] < range) out[k] = Math.min(out[k], (wet[k] ? -dist[k] : dist[k]) - BEHIND_M);
   return out;
 }
 

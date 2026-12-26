@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "evangelisch-centrum-oost",
+ "pand": "0363100012117241",
+ "brief": "scripts/landmarks/evangelisch-centrum-oost-brief.md",
+ "signature": [
+  "ec-tower",
+  "ec-gables",
+  "ec-timber"
+ ],
+ "walls": [
+  {
+   "tag": "w01-179",
+   "bearing": 179,
+   "lengthM": 43.1,
+   "centre": [
+    4.9346035,
+    52.3649045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-359",
+   "bearing": 359,
+   "lengthM": 17.9,
+   "centre": [
+    4.9345505,
+    52.3650765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-26",
+   "bearing": 26,
+   "lengthM": 14.6,
+   "centre": [
+    4.9347805,
+    52.3650515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-86",
+   "bearing": 86,
+   "lengthM": 7.1,
+   "centre": [
+    4.934912,
+    52.364984
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_01819",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ec-tower",
+     "kind": "tower",
+     "where": "square corner tower with red boards and white panels under a low tiled roof",
+     "approxSizeM": [
+      1.5,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_01821",
+     "how": "South-east corner"
+    },
+    {
+     "id": "ec-gables",
+     "kind": "window-shape",
+     "where": "three gables with wide arched windows on the south side",
+     "approxSizeM": [
+      30,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_01821",
+     "how": "South side"
+    },
+    {
+     "id": "ec-timber",
+     "kind": "other",
+     "where": "beige timber strips that divide the brick into panels",
+     "approxSizeM": [
+      6,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_01821",
+     "how": "All round"
+    }
+   ]
+  },
+  {
+   "tag": "w05-0",
+   "bearing": 0,
+   "lengthM": 5.9,
+   "centre": [
+    4.9343765,
+    52.365065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-82",
+   "bearing": 82,
+   "lengthM": 4.7,
+   "centre": [
+    4.934915,
+    52.364931
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
