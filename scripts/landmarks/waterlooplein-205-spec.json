@@ -1,0 +1,39 @@
+{
+ "id": "waterlooplein-205",
+ "name": "Waterlooplein 205-207",
+ "heightMetres": 14.5,
+ "galleryView": {
+  "yawDeg": 214,
+  "pitchDeg": 10
+ },
+ "bagYear": 1969,
+ "surveyedSource": "BAG pand 0363100012171989 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012171989 Waterlooplein 205-207 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#5b5046",
+  "frame": "#d9d8d0",
+  "slate": "#55534f",
+  "stone": "#b7ad97",
+  "concrete": "#8d9290",
+  "dark": "#24282a",
+  "green": "#3b3f3c",
+  "glass": "#54666f"
+ },
+ "attribution": {
+  "title": "Waterlooplein 205-207",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  124,
+  304,
+  34
+ ],
+ "zeroAt": [
+  4.90287,
+  52.368236
+ ]
+}

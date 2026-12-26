@@ -180,3 +180,15 @@ test('an empty shop beside a named one stays empty: its unit has no word, but it
     assert.deepEqual(p.map(x => x.front.template), ['bakery', 'vacant']);
   } finally { delete g.__canalRecallRetailBays; }
 });
+
+test('an opening taller than a front is filled to its lintel, and a strip closes the slit under it (Cartier, P.C. Hooftstraat 132)', () => {
+  g.__canalRecallRetailBays = true;
+  try {
+    for (const y1 of [3.6, 5.44, 7.5]) {
+      const c = buildChunk([{ ...pand(true), retailBays: [{ ...bay, y0: 0, y1 }] }] as never, origin, 'walls', streets), r = rangeOf(c)!;
+      const z = Array.from({ length: r.count }, (_, i) => c.positions[(r.start + i) * 3 + 2]);
+      assert.ok(z.some(v => Math.abs(v - (y1 - 0.12)) < 0.02), `y1 ${y1}: the board's top stands under the lintel`);
+      assert.ok(Math.max(...z) > y1 + 0.3, `y1 ${y1}: the strip runs up behind it`);
+    }
+  } finally { delete g.__canalRecallRetailBays; }
+});

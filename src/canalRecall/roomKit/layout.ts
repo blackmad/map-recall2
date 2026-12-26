@@ -5,7 +5,7 @@
  */
 import { CHAIN_ROOMS } from './chainRooms.js';
 import { COL } from './common.js';
-import { FILL, filled, restsOf } from './density.js';
+import { FILL, filled, posterPacks, restsOf } from './density.js';
 import { dice } from './mesh.js';
 import { PLANS, type Kind, type Look } from './plans.js';
 
@@ -31,8 +31,10 @@ const BACK_M = 0.35;
 
 export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
   const plan = PLANS[kind], fill = FILL[kind], rests = restsOf(kind), { W, D, H } = room, out: Item[] = [], roll = dice(seed ^ 0x51ed), from = Math.floor(roll() * 3), sz = Math.min(1, (H - 0.06) / plan.wallH);
+  // Where the back wall shows a trade's first poster, the side walls show its other one, so that a corner has no twins.
+  const other = posterPacks(kind).length ? 2 : 0;
   /** The module of place `i` of `n` along a wall: goods, or one of the trade's rests. */
-  const wallAt = (list: readonly string[], i: number, n: number, k: number): string => (filled(i, n, fill, k) ? list[(i + k) % list.length] : rests[(i + k) % rests.length]);
+  const wallAt = (list: readonly string[], i: number, n: number, k: number, shift = 0): string => (filled(i, n, fill, k) ? list[(i + k) % list.length] : rests[(i + k + shift) % rests.length]);
   const put = (id: string, x: number, y: number, yaw = 0, o: Partial<Item> = {}): void => { out.push({ id, x, y, z: 0, yaw, sx: 1, sy: 1, sz: 1, ...o }); };
   // Where the side walls stand at depth y; a slanted plot narrows toward the back.
   const tl = room.tl ?? 0, tr = room.tr ?? 0, left = (y: number): number => -W / 2 + tl * (1 - y / D), right = (y: number): number => W / 2 - tr * (1 - y / D), slim = W - (tl + tr) / 2;
@@ -53,7 +55,7 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
     const byDoor = plan.aisles && D > 3.5 && (room.doors ?? []).some(d => (s < 0 ? d[0] + W / 2 : W / 2 - d[1]) < 0.7);
     for (let i = 0; i < k; i++) {
       if (byDoor && y0 + (i + 0.5) * ww > D - 1.6) continue;
-      put(plan.benchTables ? plan.sides[(i + from + (s > 0 ? 1 : 0)) % plan.sides.length] : wallAt(plan.sides, i, k, from + (s > 0 ? (plan.aisles ? plan.sides.length >> 1 : 1) : 0)), x(y0 + (i + 0.5) * ww), y0 + (i + 0.5) * ww, yaw, { sx: long / k / MODULE_W, sz });
+      put(plan.benchTables ? plan.sides[(i + from + (s > 0 ? 1 : 0)) % plan.sides.length] : wallAt(plan.sides, i, k, from + (s > 0 ? (plan.aisles ? plan.sides.length >> 1 : 1) : 0), other), x(y0 + (i + 0.5) * ww), y0 + (i + 0.5) * ww, yaw, { sx: long / k / MODULE_W, sz });
       const y = y0 + (i + 0.5) * ww; if (benches && y > 1 && y < D - wd - 0.75) put(benches, x(y) - s * 0.5, y, yaw, { shadow: [0.36, 0.5] });
     }
   }

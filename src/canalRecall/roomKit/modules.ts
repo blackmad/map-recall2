@@ -18,6 +18,7 @@ import { GROCER } from './trades/grocer.js';
 import { HOME } from './trades/home.js';
 import { LARDER } from './trades/larder.js';
 import { OFFICE } from './trades/office.js';
+import { poster, POSTERS } from './trades/posters.js';
 import { RESTAURANT } from './trades/restaurant.js';
 import { SALON } from './trades/salon.js';
 import { SHOW } from './trades/show.js';
@@ -30,6 +31,8 @@ import { TELCO } from './trades/telco.js';
 import { WEED } from './trades/weed.js';
 import { WHEELS } from './trades/wheels.js';
 import { board, BLACK, CHROME, croissant, cup, DARK, heap, hung, mannequin, muffin, pair, pendant, plant, plinth, stack, sweetJar, swirl, trousers, WHITE, type ShoeKind } from './pieces.js';
+
+import { POSTER } from './shopArt.js';
 
 export { COL } from './common.js';
 export type { Module, Trade } from './common.js';
@@ -217,8 +220,9 @@ const MODULES_LIST: Module[] = [
   } },
   { id: 'cafe-bench', trade: 'cafe', w: 1.2, d: 0.55, h: 1.05, at: 'wall', build: lod => {
     const m = new KitMesh(lod); m.rect([0.6, 0.012, 0], [-1.2, 0, 0], [0, 0, 2.3], SOFT, 0.25); m.box(-0.6, 0.6, 0.02, 0.5, 0.05, 0.36, FIX, { skip: '-y-z', step: 0.25 }); m.box(-0.59, 0.59, 0.04, 0.53, 0.36, 0.46, ACC, { r: 0.04 }); for (let i = 0; i < 3; i++) m.box(-0.59 + i * 0.395, -0.205 + i * 0.395, 0.03, 0.13, 0.5, 0.95, ACC, { r: 0.04 }); m.box(-0.2, 0.18, 0.13, 0.24, 0.47, 0.8, ACC2, { r: 0.05 });
-    // Two framed prints over the bench.
-    for (const [x, z, w, h, c] of [[-0.3, 1.35, 0.36, 0.5, 1], [0.27, 1.45, 0.42, 0.34, 4]] as const) { m.box(x - w / 2, x + w / 2, 0.012, 0.035, z, z + h, DARK, { r: 0.004, skip: '-y' }); m.rect([x + w / 2 - 0.02, 0.037, z + 0.02], [0.04 - w, 0, 0], [0, 0, h - 0.04], WHITE, 9); m.rect([x + w / 2 - 0.06, 0.038, z + 0.06], [0.12 - w, 0, 0], [0, 0, (h - 0.12) * 0.55], g(c), 9); m.rect([x + w / 2 - 0.06, 0.038, z + 0.06 + (h - 0.12) * 0.55], [0.12 - w, 0, 0], [0, 0, (h - 0.12) * 0.45], g(c + 2), 9); }
+    // A poster over the bench, and a small framed print.
+    poster(m, -0.28, 1.3, 0.42, POSTER.koffie, g(1), DARK);
+    for (const [x, z, w, h, c] of [[0.27, 1.45, 0.42, 0.34, 4]] as const) { m.box(x - w / 2, x + w / 2, 0.012, 0.035, z, z + h, DARK, { r: 0.004, skip: '-y' }); m.rect([x + w / 2 - 0.02, 0.037, z + 0.02], [0.04 - w, 0, 0], [0, 0, h - 0.04], WHITE, 9); m.rect([x + w / 2 - 0.06, 0.038, z + 0.06], [0.12 - w, 0, 0], [0, 0, (h - 0.12) * 0.55], g(c), 9); m.rect([x + w / 2 - 0.06, 0.038, z + 0.06 + (h - 0.12) * 0.55], [0.12 - w, 0, 0], [0, 0, (h - 0.12) * 0.45], g(c + 2), 9); }
     return m;
   } },
   // ---- Any shop ---------------------------------------------------------------------------------------------------
@@ -244,6 +248,6 @@ const MODULES_LIST: Module[] = [
   { id: 'any-track', trade: 'any', w: 1.4, d: 0.2, h: 0.24, at: 'hang', build: lod => { const m = new KitMesh(lod); m.box(-0.7, 0.7, -0.015, 0.015, -0.03, 0, DARK, { skip: '+z' }); for (const x of [-0.45, 0, 0.45]) { m.tube([[x, 0, -0.03], [x, -0.01, -0.09]], 0.008, DARK, { seg: 4 }); m.tube([[x, 0.05, -0.08], [x, -0.05, -0.17]], [0.032, 0.045], DARK, { caps: true }); m.ball(x, -0.052, -0.172, 0.036, GLOW, { sy: 0.6, sz: 0.6 }); } return m; } },
   { id: 'any-pendant', trade: 'any', w: 0.5, d: 0.5, h: 0.5, at: 'hang', build: lod => pendant(lod, 0.42, 0.17, ACC) },
 ];
-export const MODULES: readonly Module[] = [...MODULES_LIST, ...RESTAURANT, ...CUISINE, ...BAR, ...FASHION, ...WEAR, ...DEPT, ...BREW, ...LARDER, ...SMOKE, ...STUDIO, ...SOUND, ...TELCO, ...SUPER, ...WEED, ...SALON, ...OFFICE, ...FOOD, ...GROCER, ...TAKEAWAY, ...GIFTS, ...HOME, ...SHOW, ...WHEELS, ...CARE];
+export const MODULES: readonly Module[] = [...MODULES_LIST, ...RESTAURANT, ...POSTERS, ...CUISINE, ...BAR, ...FASHION, ...WEAR, ...DEPT, ...BREW, ...LARDER, ...SMOKE, ...STUDIO, ...SOUND, ...TELCO, ...SUPER, ...WEED, ...SALON, ...OFFICE, ...FOOD, ...GROCER, ...TAKEAWAY, ...GIFTS, ...HOME, ...SHOW, ...WHEELS, ...CARE];
 export const moduleOf = (id: string): Module => { const m = MODULES.find(x => x.id === id); if (!m) throw new Error(`room kit: no module ${id}`); return m; };
 export { ALL as GOODS_PAINTS };
