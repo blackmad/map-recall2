@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Elandsgracht 13 (2026-12-26)
+
+- **Elandsgracht 7-13, Prinsengracht 300-302 and the lane at 6-8** (0363100012173863): one Albert Heijn behind five houses that BAG counts as one building. The game drew
+  one tan row with an empty shop front beside the shop. Now: three plastered gables, a dark house of five floors, a cornice house, a sandstone neck gable and a brick house with
+  garage doors, each measured on its own flat photo.
+- **A pand can be several houses on several streets.** `elandsgracht-13-builder.ts` gives each front its own frame from two ring corners (`row`), so every house is built in its own metres.
+- The walls round the yard have no photo and are plain.
+- `partyWallBearings` in the spec tells the quality audit which plain walls stand against neighbours.
+
+## Wibautstraat 80 (2026-12-26)
+
+- **Wibautstraat 62-84** (0363100012129127), a 1966 office block turned into homes over Albert Heijn, Gall & Gall and Etos, replaces a generated large recipe
+  (`ordinary-0363100012129127`, now in `SHADOWED_BY_LANDMARK`). Its walls were beige with every window the same; the real one has white brick bands, a dark open floor
+  and a two-storey crown of staggered posts that stands half a metre out.
+- **The crown is typed in as two strings per front** (W, N, D for a pair, a single pane, a dark panel), read off photos of 2018 and 2023, when the trees were bare.
+- **Bands are made with `band`, not `box`.** A box has a back face; `check:window-stickers` measured the windows against it and called 120 of 140 of them stickers.
+- `headM` of a live bay's `glass` is a height over the pavement, not a margin under the top.
+- `solid-word-kit.ts` sets any word in solid letters on a wall.
+
 ## 881 buildings with an article tell facts from it (2026-12-26)
 
 - 1,831 buildings carry one of 1,224 encyclopedia articles, but their card showed the article's first lines. Now 1,407 facts, each with a written English and a Dutch sentence, made as in the entry below: exact quote,

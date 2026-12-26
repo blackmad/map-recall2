@@ -3,6 +3,116 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Albert Heijn on the Elandsgracht",
+      "text": "The supermarket on the Elandsgracht hides behind five different old houses, and now you can see them: three white gables, a dark brick house over the entrance, a neck gable with stone scrolls on the Prinsengracht, and garage doors in the lane behind.",
+      "where": [
+        4.8818,
+        52.3698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-front-before.jpg",
+          "alt": "One tan row with an empty shop front",
+          "caption": "The Elandsgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-front-after.jpg",
+          "alt": "Three white gables and a dark house over the shop",
+          "caption": "The Elandsgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-ah-before.jpg",
+          "alt": "A blank dark shop front",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-ah-after.jpg",
+          "alt": "The entrance under its blue name",
+          "caption": "Albert Heijn — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-prins-before.jpg",
+          "alt": "Plain tan houses",
+          "caption": "The Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-prins-after.jpg",
+          "alt": "A neck gable with sandstone scrolls beside a white cornice",
+          "caption": "The Prinsengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-lane-before.jpg",
+          "alt": "Three windows and a door",
+          "caption": "The lane behind — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-lane-after.jpg",
+          "alt": "Green garage doors and an arched stair",
+          "caption": "The lane behind — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Albert Heijn on the Wibautstraat",
+      "text": "The big block on the corner of the Wibautstraat and the Eerste Oosterparkstraat looks like itself: white brick bands, a crown of posts on the roof, balconies at the back, and Albert Heijn between its forked columns, with Gall & Gall and Etos beside it.",
+      "where": [
+        4.9112,
+        52.3557
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-before.jpg",
+          "alt": "A beige block with even windows",
+          "caption": "Across the Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.56,
+              0,
+              0.14,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-after.jpg",
+          "alt": "White brick bands, dark windows and a crown of posts on top",
+          "caption": "Across the Wibautstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-before.jpg",
+          "alt": "A row of beige shopfronts",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-after.jpg",
+          "alt": "A shop entrance between two forked concrete columns",
+          "caption": "Albert Heijn — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-before.jpg",
+          "alt": "Beige walls",
+          "caption": "The back — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-after.jpg",
+          "alt": "Balconies over a grey hall",
+          "caption": "The back — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-before.jpg",
+          "alt": "A beige block",
+          "caption": "From the south — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-after.jpg",
+          "alt": "White brick with a dark shop floor",
+          "caption": "From the south — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "881 buildings tell their own stories",
       "text": "Tap a building with an encyclopedia article and its card now tells a story instead of the article's first lines, in English and in Dutch. Paradiso was squatted by hippies in 1967, the Trippenhuis carries weapons on its front because the brothers Trip traded in them, and the Victoria Hotel stands around two small houses that were too dear to buy. Another 146 buildings lost an article that was about something else, such as a ferry or a football club.",
       "where": [

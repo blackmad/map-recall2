@@ -1,5 +1,5 @@
 {
-  "toolchain": "557e0d85f577e2a538865ca61ec9d6c33082f068b9fb353a720c6d9d4d722a83",
+  "toolchain": "a990ed41883b2b8a0cee9c3bdf7644284da3351d3d9e66a8d78d9860cf82ba5d",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -190,6 +190,9 @@
     "boom-chicago": "db788bc18b5660ebd14778201d07a60e84a7f1a5c327f2403feffe5a40ec6dc2",
     "boomkerk": "6768ebcadabb46fed536d87006e2d5c15efb298471c7f1168c8b2b8a79b00651",
     "bos-en-lommerplein-1": "8d0756f30f2ba960d8a9fd84db0baf22e16c010e7abf6e20fee5f0021765f89e",
+    "bos-en-lommerplein-146": "559da40ed7cf56d3fcf3d26a9204d084d0972885f014cf6799c1fe97955e87f0",
+    "bos-en-lommerplein-2": "bc289dd3f5e24f2b1450dc5ba4e2bc6bc0379edd2ad1b70a894aa8717b12affd",
+    "bos-en-lommerplein-250": "f6256c1478ae6ec82da150b5d0305d1e7dadf4d0aeb5af896d3b222b4232b960",
     "bos-en-lommerplein-kantoor": "a75f15b2bb6c20d4de16ac4f0d11a2e5aad3cb00eee63f3db629b8aaaa50cbfe",
     "bos-en-lommerweg-357": "f41ac764f023181953a9f64599d32a408c0c4c4a9ad778d10daf2dc13af34981",
     "bos-en-lommerweg-369": "ebfb4ceeb4268f16bd761a833f01d5885a8d4a2beb74ed56beb217c5e0c786df",
@@ -372,6 +375,7 @@
     "effectenbeurs": "221b87364b0395f93038e99bdf5af305fd3fa588f5f2393d6569875e5b89b1b7",
     "el-hijra-mosque": "ac1b28c760d9d3ea42f7d8e32bfa51a63d668e294d07481d6d7adbbfaf13f1e9",
     "el-tawheed": "9054c567169cf77d5b541f725fc2c6e9f25666f9c157b8e067765b1864e26e3b",
+    "elandsgracht-13": "4d154fcc26a3c042794a4877a89ad2c5ed83538c2205c6e0634b49e47ed2eac9",
     "eldering-dacostaplein-noordoost": "679947e0e49a14e2cf62a68c02911786fb93d62bab8ced4b3ce4283abfd26191",
     "eldering-dacostaplein-noordwest": "cb37fc6d5a468c00779356a2b94ab39b09381d5d63affa0b48847c6b0e0b9aab",
     "eldering-dacostaplein-zuidoost": "df7d667be2c0165888d3020a92e3baf5f201393f4159fb10372287336869e2b7",
@@ -859,6 +863,7 @@
     "mediamatic": "cef4ce7b158ea49af5ccb25576ccb5f3915adc9be670257368e287e3763e07b0",
     "meerpadkerk": "dd473d8699d96bf09ab0f7a78140f1b74071aa76071dbe3af4585570bbfea479",
     "meervaart": "8f34c14da28f1a630eba7bc7e13e3637cd01e3298d9aa225f401cdccbaba4a66",
+    "meeuwenlaan-128": "a8655c906f3277042a7efb281592a878fcbb9f34f51b8c2511516269e51e5b31",
     "melkweg": "0c4277eb9df31d73e7bdd54a0c5717f29aec371addb156b8f723eb526879e7bb",
     "memel-153": "a75f6cf39d5aa4bf37a50ed1bb6f4fb7e9fb2f974acf71dcc79d1551e7bbc3ab",
     "memel-west": "c036b9efba2dd03aa752798a0158e7674dd8f53b63f3ef829bc440dd84daa3b4",
@@ -1603,6 +1608,7 @@
     "wg-bastiaansestraat-2-10": "a615a9133163ad7f9590840ea8959bc47f6d784d42a73c098a1920c9e6b234ce",
     "wg-helmersplantsoen-1-11": "c56c82e5df19e5fbde399428b92c81733591841fda1e3785414d6a8f215806a6",
     "wg-pesthuislaan-2-88": "f3998d24eaf99e3c06eab8747efabad583296f0a41fc84e30964b950a9f23afb",
+    "wibautstraat-80": "f2602aa8db6f926008429dfef20a9f61f759ff548fcb94a873eef97b1d699a20",
     "wiborgeiland-76": "4a2bbdd32d88822af27a904e151b3379424ed26fff2791a82da241198cc6d974",
     "wiborgeiland-solar": "0290b23c2a49acf743e5be62753fba9b20fb4cd53dd73dfa98b66a5881ec164f",
     "wilhelmina-ruiterstandbeeld": "2ad083f08ea2554af7acb8d8d7f1295e8037e3fb7a5c2f303b38259e1ac33470",
@@ -1678,10 +1684,6 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
-    "bos-en-lommerplein-146": "559da40ed7cf56d3fcf3d26a9204d084d0972885f014cf6799c1fe97955e87f0",
-    "bos-en-lommerplein-2": "bc289dd3f5e24f2b1450dc5ba4e2bc6bc0379edd2ad1b70a894aa8717b12affd",
-    "bos-en-lommerplein-250": "f6256c1478ae6ec82da150b5d0305d1e7dadf4d0aeb5af896d3b222b4232b960",
-    "meeuwenlaan-128": "a8655c906f3277042a7efb281592a878fcbb9f34f51b8c2511516269e51e5b31"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
   }
 }

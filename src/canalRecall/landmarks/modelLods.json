@@ -21801,5 +21801,32 @@
    "triangles": 498,
    "cap": 500
   }
+ },
+ "wibautstraat-80": {
+  "sourceHash": "fc2ed9e9313918c0",
+  "buildVersion": 3,
+  "bytes": 185048,
+  "triangles": 10563,
+  "far": true,
+  "lod2": {
+   "sourceHash": "fc2ed9e9313918c0",
+   "buildVersion": 6,
+   "bytes": 14020,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "elandsgracht-13": {
+  "sourceHash": "07f63db3cee2a4bb",
+  "buildVersion": 2,
+  "bytes": 71332,
+  "triangles": 3266,
+  "lod2": {
+   "sourceHash": "07f63db3cee2a4bb",
+   "buildVersion": 6,
+   "bytes": 16228,
+   "triangles": 498,
+   "cap": 500
+  }
  }
 }
