@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Goods outside shops stand on the pavement (2026-12-26)
+
+- **"why floating?"** (7246f9af, Oudezijds Voorburgwal 181): a live shop front in a custom model starts where the model's opening starts, and under 0.75 m that is the window's own sill, not a raised floor.
+  Everything of the shop's pavement (pots, racks, crates, boards) stood on that height. A model's floor is also level while its street may climb to a bridge. So `scripts/retail-bays/build.ts` now measures the drawn
+  ground before each bay over its model's floor (`retailBays/pavement.ts`, field `pavedM`; `--pave` measures the published file again after the ground or a model's height changed), and `retailFront.ts` (`paveTop`)
+  stands the goods there. Nothing else of a front moves. Of 2,591 open bays 1,853 have a model on one floor and are measured. Goods stood over 10 cm too high at 1,259 bays (over 30 cm at 428) and over 10 cm too low
+  at 299. The sixteen pavements that builders had read from photos (Waterlooplein, Hugo de Grootplein, Zeeburgerpad) lie 0.03 to 0.4 m from the measured ones, the six at the Waterlooplein within 6 cm. **Needs a world recompile.**
+
 ## Shops turn their corner, openings follow the glass, fewer nameless fronts (2026-12-26)
 
 - **Why:** older ride notes of David's (a shop that stops at its corner, Haarlemmerplein, Odin, Xenos) and faults read off our own What's New pictures. Each was looked for citywide.
