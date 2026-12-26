@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Pots outside shops stand on the pavement",
+      "text": "Potted trees, racks and boards outside shops stand on the pavement. At about 1,260 shop windows in hand-made buildings they could hang in the air, and at 300 they could stand partly in the ground.",
+      "where": [
+        4.896025,
+        52.371722
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-sill-pots-before.jpg",
+          "alt": "A black corner shop with three potted trees hanging at window height",
+          "caption": "Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.69,
+              0.49,
+              0.22,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sill-pots-after.jpg",
+          "alt": "The same shop with the potted trees on the pavement",
+          "caption": "Oudezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Shops that sell what is on their sign",
       "text": "Many shops borrowed another shop's room: a lamp shop full of sofas, a washing machine shop full of phones, a yoga studio with dumbbells. Lamps, white goods, carpets, pets, tools, yoga, burgers, rubber ducks and Turkish bakeries now have rooms of their own, and Starbucks, McDonald's, Praxis, HEMA and Odido are nearer to the real ones. Printed shop names are sharper everywhere.",
       "images": [
