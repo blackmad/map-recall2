@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toLocal } from '../terraces/extract.js';
+import { readFileSync, readdirSync } from 'node:fs';
 import { agreed, CELL_M, isLeaf, PER, plantsOf, ROWS } from './frontMask.js';
-import { decodeLeaves, encodeFronts, leafTone, grounded, tuftsOf } from './leaves.js';
+import { decodeLeaves, encodeFronts, leafTone, grounded, tuftsOf, type LeafTile } from './leaves.js';
+import { underEave } from './lowEaves.js';
 import { TUFTS, TUFT_R, tuftModel } from './tuft.js';
 
 const N = 200;
@@ -37,4 +39,9 @@ test('a shrub read from its middle up reaches the ground, not in front of a door
   const has = (l: readonly { u: number; z: number }[], u: number, z: number) => l.filter(c => c.u === u && c.z === z).length;
   const shrub = grounded(block(0, 4, 3, 6), u => u === 3); assert.deepEqual([0, 1, 2, 3].map(u => has(shrub, u, 0)), [1, 1, 1, 0]); assert.equal(shrub.length, 12 + 9);
   assert.equal(grounded(block(0, 4, 9, 13)).length, 16); assert.equal(grounded(block(0, 2, 9, 11)).length, 0);
+});
+test('no leaf hangs above a low eave', () => {
+  const dir = 'public/data/extracts/amsterdam/front-leaves-v1', [x, y] = toLocal(4.947620, 52.389780);
+  assert.ok(underEave(x, y, 1)); assert.ok(!underEave(x, y, 4));
+  for (const f of readdirSync(dir).filter(n => n.startsWith('pack'))) for (const [k, t] of Object.entries((JSON.parse(readFileSync(`${dir}/${f}`, 'utf8')) as { tiles: Record<string, LeafTile> }).tiles)) for (const l of decodeLeaves(k, t)) { const [lx, ly] = toLocal(l.lng, l.lat); assert.ok(underEave(lx, ly, l.z), `${f} ${k} ${l.lng},${l.lat} ${l.z}`); }
 });

@@ -26,7 +26,7 @@ export function buildHaarlemmerdijk132134(_w: number, _d: number, b: BuildingToo
   joinRow(q, rings, [0, 1]);
   /** the shop front's lights over the doors, its fascia and rolled awning */
   const pui = (t: BuildingTools, F: FR, n: number) => {
-    longBand(t, F, 0.02, F.len - 0.02, 2.36, 2.68, 0.08, C.grey); lightRow(t, F, 0.42, F.len - 0.42, 2.74, 3.22, n, {frame: C.grey, light: C.dark}, 0.02); longBand(t, F, 0, F.len, 3.66, 3.84, 0.14, C.grey); longBand(t, F, 0, F.len, 3.84, 3.94, 0.34, C.grey);
+    longBand(t, F, 0.02, F.len - 0.02, 2.36, 2.68, 0.08, C.grey); lightRow(t, F, 0.42, F.len - 0.42, 2.74, 3.22, n, {frame: C.grey, light: 'glass'}, 0.02); longBand(t, F, 0, F.len, 3.66, 3.84, 0.14, C.grey); longBand(t, F, 0, F.len, 3.84, 3.94, 0.34, C.grey);
     for (const s of [0.18, F.len - 0.18]) { slab(t, F.f, s, 0.02, 0.32, 0.4, 0.13, C.hard, 0); slab(t, F.f, s, 0.42, 0.28, 3.24, 0.09, C.grey, 0); }
     stripedAwningOn(t, F.f, {head: [[0.1, 0.12], [F.len - 0.1, 0.12]], yHead: 3.62, drop: 0.12, proj: 0.55, stripe: 0.16, valance: 0.18, colours: [C.blue, C.white]});
   };

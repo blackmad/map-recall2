@@ -1,0 +1,418 @@
+{
+ "schemaVersion": 1,
+ "id": "fons-vitae-lyceum",
+ "pand": "0363100012076543",
+ "brief": "scripts/landmarks/fons-vitae-lyceum-brief.md",
+ "signature": [
+  "fv-front",
+  "fv-chapel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-286",
+   "bearing": 286,
+   "lengthM": 48.6,
+   "centre": [
+    4.8778605,
+    52.35201
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-197",
+   "bearing": 197,
+   "lengthM": 27.6,
+   "centre": [
+    4.8784305,
+    52.351701
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_08-35-53_00983",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "fv-front",
+     "kind": "window-shape",
+     "where": "raised entrance block with a row of six-sided windows under its parapet and FONS VITAE LYCEUM in loose letters",
+     "approxSizeM": [
+      27.7,
+      23
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001967_pano_0000_000156",
+     "how": "Entrance block"
+    },
+    {
+     "id": "fv-chapel",
+     "kind": "tower",
+     "where": "chapel with a polygonal choir, a rose window and a small spire on the ridge",
+     "approxSizeM": [
+      12,
+      25
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001967_pano_0000_000156",
+     "how": "Chapel"
+    }
+   ]
+  },
+  {
+   "tag": "w03-326",
+   "bearing": 326,
+   "lengthM": 26.4,
+   "centre": [
+    4.8781685,
+    52.352398
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-106",
+   "bearing": 106,
+   "lengthM": 23.8,
+   "centre": [
+    4.878611,
+    52.351905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-146",
+   "bearing": 146,
+   "lengthM": 23.3,
+   "centre": [
+    4.878311,
+    52.352284
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-56",
+   "bearing": 56,
+   "lengthM": 22,
+   "centre": [
+    4.8787045,
+    52.3525035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-146",
+   "bearing": 146,
+   "lengthM": 22,
+   "centre": [
+    4.878663,
+    52.352366
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-326",
+   "bearing": 326,
+   "lengthM": 22,
+   "centre": [
+    4.87848,
+    52.352529
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-197",
+   "bearing": 197,
+   "lengthM": 21.5,
+   "centre": [
+    4.8780885,
+    52.351772
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-298",
+   "bearing": 298,
+   "lengthM": 18.2,
+   "centre": [
+    4.8783585,
+    52.3519795
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-96",
+   "bearing": 96,
+   "lengthM": 15.2,
+   "centre": [
+    4.8781345,
+    52.352004
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-16",
+   "bearing": 16,
+   "lengthM": 12.2,
+   "centre": [
+    4.878198,
+    52.351894
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-196",
+   "bearing": 196,
+   "lengthM": 11.4,
+   "centre": [
+    4.8778435,
+    52.351786
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-16",
+   "bearing": 16,
+   "lengthM": 10.6,
+   "centre": [
+    4.878592,
+    52.35177
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w15-107",
+   "bearing": 107,
+   "lengthM": 8.8,
+   "centre": [
+    4.87807,
+    52.352127
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w16-251",
+   "bearing": 251,
+   "lengthM": 7.1,
+   "centre": [
+    4.878026,
+    52.352301
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w17-17",
+   "bearing": 17,
+   "lengthM": 6.6,
+   "centre": [
+    4.8780985,
+    52.3520805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w18-286",
+   "bearing": 286,
+   "lengthM": 5.7,
+   "centre": [
+    4.8779975,
+    52.3522395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w19-106",
+   "bearing": 106,
+   "lengthM": 4.8,
+   "centre": [
+    4.8787005,
+    52.352023
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w20-287",
+   "bearing": 287,
+   "lengthM": 4.7,
+   "centre": [
+    4.878486,
+    52.352062
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w21-16",
+   "bearing": 16,
+   "lengthM": 4.6,
+   "centre": [
+    4.8786085,
+    52.3520755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w22-197",
+   "bearing": 197,
+   "lengthM": 4.6,
+   "centre": [
+    4.87812,
+    52.352159
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w23-107",
+   "bearing": 107,
+   "lengthM": 4.4,
+   "centre": [
+    4.878158,
+    52.352207
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w24-16",
+   "bearing": 16,
+   "lengthM": 4.2,
+   "centre": [
+    4.8786805,
+    52.352049
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w25-16",
+   "bearing": 16,
+   "lengthM": 4.2,
+   "centre": [
+    4.8785255,
+    52.352077
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
