@@ -35,6 +35,12 @@ test('a parking row against the car park at the top goes with it, one on lower g
   assert.deepEqual([...got].sort(), [0, 1, 2, 3]);
 });
 
+test('the car park of the ramp next door is followed over the cell edge', () => {
+  const next = cellOf([{ c: 'square', h: 1, ring: [[30, -9], [60, -9], [60, 9], [30, 9]] }]);
+  const index = new RoadIndex([next, ramp]) as never;
+  assert.deepEqual([...climbingRaised(index, [{ points: [[-5, 0], [55, 0]] as Vec2[], tags: {} }], x => Math.min(3, slope(x)), clear)], [0], 'its own square, not the ramp of the other cell');
+});
+
 test('it is drawn on the ground, but not over a street below', () => {
   const build = (cell: RoadCell, climbs?: Set<number>) => {
     const m = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: slope, deckHeight: () => 9, deckWeight: () => 0, overWater: () => false, bridgeGaps: true, bridgeCarry: true, ...(climbs ? { climbs } : {}) } as never).layers.paving; // a driveway lies at the pavement's height

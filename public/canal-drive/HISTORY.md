@@ -39,7 +39,8 @@
   (`clipMeshAtCuts`) and took the wall tops: 660 of 1,504 m of line too high, 27 m now. Older than this branch. Not counted yet.
 - A raised road with no bridge under it is drawn on the ground where the measured ground climbs evenly along its way (`climbingRaised`): ramps up a bank showed
   bare land, 1,758 m2 (52.390617, 4.915599; 52.388717, 4.836988). So is what the way runs on to at the ramp's top without a step: a car park and a pavement, 2,364 m2
-  (52.390773, 4.915094; 52.348892, 4.8316), and what lies against those at the same height, the parking rows: 504 m2. Another 60,000 m2 with a way that is no bridge lies over level ground, much of it truly
+  (52.390773, 4.915094; 52.348892, 4.8316), and what lies against those at the same height, the parking rows, over a
+  cell's edge as well: 1,190 m2. Another 60,000 m2 with a way that is no bridge lies over level ground, much of it truly
   raised (the squares round the stadium, 52.317186, 4.957141), and stays undrawn. Not counted yet.
 - A ramp up a bank is no tunnel ramp (`onBank`): a car-park ramp had an 11 m wide floor hanging up to 4 m over the slope beside it (52.390585, 4.91563). The only
   one of 181. Asked after neighbouring trenches are merged; before that 15 more looked the same. Not counted yet.
