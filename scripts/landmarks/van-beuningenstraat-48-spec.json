@@ -1,0 +1,35 @@
+{
+ "id": "van-beuningenstraat-48",
+ "name": "Van Beuningenstraat 48",
+ "heightMetres": 18.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1978,
+ "surveyedSource": "BAG pand 0363100012093853 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012093853 Van Beuningenstraat 48 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#7f6a5b",
+  "concrete": "#9a9ea0",
+  "stone": "#b3a998",
+  "dark": "#25463f",
+  "frame": "#2f4272",
+  "glass": "#4b585e",
+  "red": "#5b3033",
+  "slate": "#66645f",
+  "green": "#23423d"
+ },
+ "attribution": {
+  "title": "Van Beuningenstraat 48",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.877366,
+  52.3843
+ ]
+}

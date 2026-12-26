@@ -1,0 +1,223 @@
+{
+ "schemaVersion": 1,
+ "id": "al-houda-moskee",
+ "pand": "0363100012128930",
+ "brief": "scripts/landmarks/al-houda-moskee-brief.md",
+ "signature": [
+  "ah-edge",
+  "ah-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-33",
+   "bearing": 33,
+   "lengthM": 13.1,
+   "centre": [
+    4.94407,
+    52.401657
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-214",
+   "bearing": 214,
+   "lengthM": 12.8,
+   "centre": [
+    4.9441655,
+    52.4014775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-123",
+   "bearing": 123,
+   "lengthM": 7.8,
+   "centre": [
+    4.944078,
+    52.4013795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_10-07-36_00319",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "ah-edge",
+     "kind": "other",
+     "where": "deep blue edge with white boards over glass walls and blue posts",
+     "approxSizeM": [
+      7.7,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_10-07-36_00323",
+     "how": "RING in the builder"
+    },
+    {
+     "id": "ah-corner",
+     "kind": "other",
+     "where": "tall corner windows under blue boards in the higher brick part",
+     "approxSizeM": [
+      2,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_10-07-36_00323",
+     "how": "TALL in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w04-304",
+   "bearing": 304,
+   "lengthM": 7.7,
+   "centre": [
+    4.9438275,
+    52.401538
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-304",
+   "bearing": 304,
+   "lengthM": 7.7,
+   "centre": [
+    4.9439575,
+    52.40166
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-214",
+   "bearing": 214,
+   "lengthM": 7.7,
+   "centre": [
+    4.9439995,
+    52.401369
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-214",
+   "bearing": 214,
+   "lengthM": 7.7,
+   "centre": [
+    4.9438665,
+    52.401422
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-124",
+   "bearing": 124,
+   "lengthM": 7.7,
+   "centre": [
+    4.944275,
+    52.401475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-214",
+   "bearing": 214,
+   "lengthM": 5.5,
+   "centre": [
+    4.9439595,
+    52.4016175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-123",
+   "bearing": 123,
+   "lengthM": 5.4,
+   "centre": [
+    4.9440645,
+    52.4014555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-33",
+   "bearing": 33,
+   "lengthM": 5.3,
+   "centre": [
+    4.944076,
+    52.401422
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-304",
+   "bearing": 304,
+   "lengthM": 5,
+   "centre": [
+    4.9439725,
+    52.4015855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

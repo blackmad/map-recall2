@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "moadon-synagogue",
+ "pand": "0363100012073895",
+ "brief": "scripts/landmarks/moadon-synagogue-brief.md",
+ "signature": [
+  "mo-entrance",
+  "mo-boards",
+  "mo-letters"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 18.4,
+   "centre": [
+    4.860472,
+    52.3257185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-90",
+   "bearing": 90,
+   "lengthM": 13.9,
+   "centre": [
+    4.860571,
+    52.3258485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-270",
+   "bearing": 270,
+   "lengthM": 11.5,
+   "centre": [
+    4.8603365,
+    52.3259125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-28_08-39-34_01059",
+   "capturedAt": "2025-07-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "mo-entrance",
+     "kind": "other",
+     "where": "tall blue frame with a red door, a yellow panel and a window",
+     "approxSizeM": [
+      1.5,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002915_pano_0003_000075",
+     "how": "West front"
+    },
+    {
+     "id": "mo-boards",
+     "kind": "other",
+     "where": "broad boarded roof edges that slope a little",
+     "approxSizeM": [
+      11.4,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002915_pano_0003_000075",
+     "how": "All low blocks"
+    },
+    {
+     "id": "mo-letters",
+     "kind": "lettering",
+     "where": "the name in loose letters on the higher block",
+     "approxSizeM": [
+      2.1,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002915_pano_0003_000075",
+     "how": "West front"
+    }
+   ]
+  },
+  {
+   "tag": "w04-0",
+   "bearing": 0,
+   "lengthM": 10,
+   "centre": [
+    4.8604095,
+    52.3259645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-270",
+   "bearing": 270,
+   "lengthM": 9.7,
+   "centre": [
+    4.860391,
+    52.3258185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-90",
+   "bearing": 90,
+   "lengthM": 7.5,
+   "centre": [
+    4.860607,
+    52.3257525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-270",
+   "bearing": 270,
+   "lengthM": 6.3,
+   "centre": [
+    4.860337,
+    52.3257465
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-90",
+   "bearing": 90,
+   "lengthM": 6,
+   "centre": [
+    4.860483,
+    52.325938
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-0",
+   "bearing": 0,
+   "lengthM": 6,
+   "centre": [
+    4.860527,
+    52.325911
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

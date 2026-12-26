@@ -1,0 +1,236 @@
+{
+ "schemaVersion": 1,
+ "id": "kraaiennest-120",
+ "pand": "0363100012101255",
+ "brief": "scripts/landmarks/kraaiennest-120-brief.md",
+ "signature": [
+  "kr-ribs",
+  "kr-band",
+  "kr-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-61",
+   "bearing": 61,
+   "lengthM": 68.8,
+   "centre": [
+    4.9806525,
+    52.3160305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-08_13-55-22_00118",
+   "capturedAt": "2025-09-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "kr-ribs",
+     "kind": "window-shape",
+     "where": "long rounded wall of dark brick with some four hundred upright ribs",
+     "approxSizeM": [
+      91,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-08_13-55-22_00263",
+     "how": "Karspeldreef and Kraaiennest"
+    },
+    {
+     "id": "kr-band",
+     "kind": "tower",
+     "where": "heavy concrete band round the roof over a strip of glass",
+     "approxSizeM": [
+      91,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-08_13-55-22_00263",
+     "how": "All round"
+    },
+    {
+     "id": "kr-bays",
+     "kind": "window-shape",
+     "where": "west side of glass bays between blue-grey posts, with doors and an open yard behind bars",
+     "approxSizeM": [
+      73,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-08_13-55-22_00263",
+     "how": "Under the metro"
+    }
+   ]
+  },
+  {
+   "tag": "w02-241",
+   "bearing": 241,
+   "lengthM": 50.1,
+   "centre": [
+    4.9804245,
+    52.3158555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-151",
+   "bearing": 151,
+   "lengthM": 23.2,
+   "centre": [
+    4.980752,
+    52.31571
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-241",
+   "bearing": 241,
+   "lengthM": 15.5,
+   "centre": [
+    4.9804785,
+    52.316035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-241",
+   "bearing": 241,
+   "lengthM": 13.6,
+   "centre": [
+    4.980342,
+    52.316138
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-241",
+   "bearing": 241,
+   "lengthM": 10.9,
+   "centre": [
+    4.980121,
+    52.3161875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-151",
+   "bearing": 151,
+   "lengthM": 10.4,
+   "centre": [
+    4.9802265,
+    52.316168
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-61",
+   "bearing": 61,
+   "lengthM": 8.8,
+   "centre": [
+    4.9804635,
+    52.3159945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-51",
+   "bearing": 51,
+   "lengthM": 8.6,
+   "centre": [
+    4.9803795,
+    52.316055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-331",
+   "bearing": 331,
+   "lengthM": 7.6,
+   "centre": [
+    4.9801195,
+    52.3163115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-331",
+   "bearing": 331,
+   "lengthM": 7.4,
+   "centre": [
+    4.9802925,
+    52.3160685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-264",
+   "bearing": 264,
+   "lengthM": 6.9,
+   "centre": [
+    4.9800765,
+    52.316261
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

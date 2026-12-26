@@ -219,9 +219,9 @@ export const KEMA_VLEES: Front = {
     { x0: 0, x1: 5.87, z0: 4.9, z1: 5.9, out1: 0.05, hex: KEMA.glassBlock },
     { x0: 0, x1: 5.87, z0: 4.55, z1: 4.9, out1: 0.4, hex: KEMA.rail },
     { x0: 0, x1: 5.87, z0: 3.9, z1: 4.55, out1: 0.3, hex: KEMA.red },
-    ...lettering(1.4, 5.6, 4.05, 4.4, 0.3, KEMA.white, 10),
+    ...lettering(1.4, 5.6, 4.05, 4.4, 0.3, KEMA.white, 'KEMA VLEES'),
     { x0: 0.1, x1: 5.8, z0: 2.4, z1: 3.5, out0: 0, out1: 1.3, hex: KEMA.red },
-    ...lettering(3.6, 5.6, 2.55, 2.8, 1.3, KEMA.white, 4),
+    ...lettering(3.6, 5.6, 2.55, 2.8, 1.3, KEMA.white, 'KEMA'),
     { x0: 0.2, x1: 5.7, z0: 0.2, z1: 2.4, out0: -0.05, out1: 0.05, hex: KEMA.glass },
   ],
   windows: [],
@@ -298,7 +298,7 @@ export const WINKEL_43: Front = {
     { x0: 0, x1: 6.05, z0: 4.4, z1: 4.6, out1: 0.15, hex: WIN.ledge },
     ...stripedAwning(0, 6.05, 4.4, 1.6, WIN.green, WIN.white),
     { x0: 1.4, x1: 4.65, z0: 3.25, z1: 3.75, out0: 1.3, out1: 1.36, hex: WIN.green },
-    ...lettering(2.1, 4.0, 3.38, 3.62, 1.36, WIN.white, 6),
+    ...lettering(2.1, 4.0, 3.38, 3.62, 1.36, WIN.white, 'WINKEL'),
     { x0: 0.4, x1: 2.2, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
     { x0: 2.4, x1: 3.6, z0: 0, z1: 3.2, out0: -0.15, out1: -0.1, hex: '#262a2e' },
     { x0: 3.8, x1: 5.65, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
@@ -310,29 +310,6 @@ export const WINKEL_43: Front = {
     { xs: [1.1, 2.75, 4.4], rows: [[4.8, 6.4]], w: 1.0, hex: WIN.glass, frameHex: WIN.white },
   ],
 };
-
-// Café Hoppe, Spui 18 (1670): a dark-painted bell gable with green neon "café HOPPE", red
-// "AMSTEL" letters, a cream fascia over the bar and a red-and-white striped awning.
-const HOP = { dark: '#2f3034', green: '#3ccf7a', red: '#c8321f', cream: '#ece4cc', white: '#f2efe8', glass: '#3a3f45' };
-const HOP_L = 4.9;
-export const CAFE_HOPPE: Front = {
-  name: 'Café Hoppe', roofline: 'unmeasured',
-  ids: ['NL.IMBAG.Pand.0363100012177199'],
-  start: [4.888688997110217, 52.36875300224259], end: along([4.888688997110217, 52.36875300224259], [4.888618997109015, 52.368830002243485], 9.8, HOP_L),
-  depthM: 0.25, hex: HOP.dark, bodyTopM: 10.4,
-  outline: [[0, 10.4], [0.5, 11.2], [1.0, 12.4], [1.5, 12.7], [3.4, 12.7], [3.9, 12.4], [4.4, 11.2], [4.9, 10.4]],
-  boxes: [
-    ...lettering(0.3, 4.6, 10.0, 10.6, 0.25, HOP.green, 9),
-    ...lettering(0.8, 3.7, 5.1, 5.7, 0.25, HOP.red, 6),
-    { x0: 0, x1: HOP_L, z0: 3.5, z1: 4.9, out1: 0.35, hex: HOP.cream },
-    { x0: 0.2, x1: HOP_L - 0.2, z0: 3.7, z1: 4.3, out0: 0.35, out1: 0.38, hex: HOP.glass },
-    ...stripedAwning(0, HOP_L, 3.4, 1.4, HOP.red, HOP.white, 0.35),
-    { x0: 0.3, x1: 3.6, z0: 0.4, z1: 2.9, out0: -0.05, out1: 0.04, hex: HOP.glass },
-    { x0: 3.8, x1: 4.6, z0: 0, z1: 2.9, out0: -0.1, out1: -0.05, hex: '#20262a' },
-  ],
-  windows: [{ xs: [0.64, 2.2, 3.8], rows: [[8.3, 9.9], [5.9, 7.5]], w: 1.1, hex: HOP.glass, frameHex: HOP.white }],
-};
-
 
 // Massimo Gelato: the current branding (Pretoriusstraat panorama, 2022, and the shop's own
 // signmaker photo found by web search): a black frame and fascia with white "MASSIMO GELATO"
@@ -350,11 +327,11 @@ function massimoFront(base: Pick<Front, 'ids' | 'start' | 'end'>, x0: number, x1
     depthM: 0.2, hex: '#7a4a3a', outline: [[x0, 3.7], [x1, 3.7]],
     boxes: [
       { x0, x1, z0: 0, z1: 3.7, out1: 0.12, hex: MAS.black },
-      ...lettering(x0 + w * 0.18, x1 - w * 0.18, 3.18, 3.45, 0.12, MAS.white, 13),
+      ...lettering(x0 + w * 0.18, x1 - w * 0.18, 3.18, 3.45, 0.12, MAS.white, 'MASSIMO GELATO'),
       // The transom row of small panes, then the big window and the door.
       ...transoms(g0, g1),
       { x0: g0, x1: g1, z0: 0.45, z1: 2.52, out0: 0.12, out1: 0.14, hex: MAS.glass },
-      ...lettering(g0 + (g1 - g0) * 0.36, g1 - (g1 - g0) * 0.36, 1.7, 1.85, 0.14, MAS.white, 4),
+      ...lettering(g0 + (g1 - g0) * 0.36, g1 - (g1 - g0) * 0.36, 1.7, 1.85, 0.14, MAS.white, 'GELATO'),
       { x0: d0, x1: d0 + 0.9, z0: 0, z1: 2.5, out0: 0.12, out1: 0.13, hex: '#101112' },
       // The round green sign on its bracket, sticking out from the frame.
       { x0: signAt - 0.03, x1: signAt + 0.03, z0: 3.05, z1: 3.1, out0: 0.12, out1: 0.75, hex: MAS.black },
@@ -385,7 +362,7 @@ export const MASSIMO_OSTADE: Front = {
 };
 
 export const FRONTS: Record<string, Front> = { bijenkorf: BIJENKORF, beurs: BEURS_BEURSPLEIN, 'royal-palace': ROYAL_PALACE_DAM, concertgebouw: CONCERTGEBOUW, tuschinski: TUSCHINSKI,
-  'kema-vlees': KEMA_VLEES, 't-mandje': T_MANDJE, 'de-jaren': DE_JAREN, winkel43: WINKEL_43, hoppe: CAFE_HOPPE,
+  'kema-vlees': KEMA_VLEES, 't-mandje': T_MANDJE, 'de-jaren': DE_JAREN, winkel43: WINKEL_43,
   'massimo-pretorius': MASSIMO_PRETORIUS, 'massimo-janhanzen': MASSIMO_JAN_HANZEN, 'massimo-ostade': MASSIMO_OSTADE };
 
 /** Hand-tuned storefronts from one-line specs (storefrontSpecs.ts), on their reference walls. */

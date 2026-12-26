@@ -1,0 +1,133 @@
+{
+ "schemaVersion": 1,
+ "id": "koninkrijkszaal-breedveld",
+ "pand": "0363100012239394",
+ "brief": "scripts/landmarks/koninkrijkszaal-breedveld-brief.md",
+ "signature": [
+  "kz-name",
+  "kz-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-124",
+   "bearing": 124,
+   "lengthM": 23,
+   "centre": [
+    4.9339765,
+    52.3958205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-34",
+   "bearing": 34,
+   "lengthM": 18.9,
+   "centre": [
+    4.933953,
+    52.3959535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-304",
+   "bearing": 304,
+   "lengthM": 14.4,
+   "centre": [
+    4.933817,
+    52.395838
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-214",
+   "bearing": 214,
+   "lengthM": 10.2,
+   "centre": [
+    4.9338215,
+    52.395759
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_13-10-01_00503",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "kz-name",
+     "kind": "lettering",
+     "where": "the name of the hall in small letters on the dark band",
+     "approxSizeM": [
+      4.7,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-10-01_00510",
+     "how": "strokeLetters on the wall beside the doors"
+    },
+    {
+     "id": "kz-glass",
+     "kind": "other",
+     "where": "strip of glass under the flat roof of the hall",
+     "approxSizeM": [
+      9.7,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-10-01_00510",
+     "how": "HALL in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w05-303",
+   "bearing": 303,
+   "lengthM": 9,
+   "centre": [
+    4.933801,
+    52.395966
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-211",
+   "bearing": 211,
+   "lengthM": 8.7,
+   "centre": [
+    4.93382,
+    52.395912
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

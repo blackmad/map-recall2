@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "spuistraat-242-250",
+ "pand": "0363100012175754",
+ "brief": "scripts/landmarks/spuistraat-242-250-brief.md",
+ "signature": [
+  "sp-bay",
+  "sp-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-334",
+   "bearing": 334,
+   "lengthM": 25.5,
+   "centre": [
+    4.8889325,
+    52.3710325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-99",
+   "bearing": 99,
+   "lengthM": 22.5,
+   "centre": [
+    4.889031,
+    52.370796
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01305",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "sp-bay",
+     "kind": "other",
+     "where": "glass bay with red frames bulging out over the set-back middle",
+     "approxSizeM": [
+      7.7,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001054_pano_0000_001706",
+     "how": "middle in the builder"
+    },
+    {
+     "id": "sp-gable",
+     "kind": "other",
+     "where": "old house with a curved gable at the north end",
+     "approxSizeM": [
+      6.5,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001054_pano_0000_001706",
+     "how": "old house in the builder"
+    },
+    {
+     "id": "sp-strips",
+     "kind": "other",
+     "where": "strips of glass doors behind rose panels",
+     "approxSizeM": [
+      1.9,
+      10.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001054_pano_0000_001706",
+     "how": "wings in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w03-99",
+   "bearing": 99,
+   "lengthM": 21.4,
+   "centre": [
+    4.8890855,
+    52.370991
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-190",
+   "bearing": 190,
+   "lengthM": 6.3,
+   "centre": [
+    4.8889615,
+    52.3707005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

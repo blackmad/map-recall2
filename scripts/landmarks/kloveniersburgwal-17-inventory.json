@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "kloveniersburgwal-17",
+ "pand": "0363100012571679",
+ "brief": "scripts/landmarks/kloveniersburgwal-17-brief.md",
+ "signature": [
+  "kl-neck",
+  "kl-wings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-113",
+   "bearing": 113,
+   "lengthM": 5.3,
+   "centre": [
+    4.900095,
+    52.371659
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-299",
+   "bearing": 299,
+   "lengthM": 5.1,
+   "centre": [
+    4.89983,
+    52.37175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03076",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "kl-neck",
+     "kind": "other",
+     "where": "neck gable under a curved pediment",
+     "approxSizeM": [
+      3.2,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001225",
+     "how": "gable in the builder"
+    },
+    {
+     "id": "kl-wings",
+     "kind": "other",
+     "where": "white carved wings beside the neck",
+     "approxSizeM": [
+      1,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001225",
+     "how": "gable in the builder"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

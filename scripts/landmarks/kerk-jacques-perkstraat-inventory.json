@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "kerk-jacques-perkstraat",
+ "pand": "0363100012109328",
+ "brief": "scripts/landmarks/kerk-jacques-perkstraat-brief.md",
+ "signature": [
+  "gb-tents",
+  "gb-slits",
+  "gb-cross"
+ ],
+ "walls": [
+  {
+   "tag": "w01-100",
+   "bearing": 100,
+   "lengthM": 12.7,
+   "centre": [
+    4.818093,
+    52.3769995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-280",
+   "bearing": 280,
+   "lengthM": 12.7,
+   "centre": [
+    4.817934,
+    52.3770155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-02_06-56-10_00848",
+   "capturedAt": "2025-07-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "gb-tents",
+     "kind": "tower",
+     "where": "one large and two small tent roofs of brown slates",
+     "approxSizeM": [
+      5.2,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002074_pano_0000_001681",
+     "how": "Hall and pavilions"
+    },
+    {
+     "id": "gb-slits",
+     "kind": "window-shape",
+     "where": "rows of narrow windows from the foot to the eaves",
+     "approxSizeM": [
+      5.4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002074_pano_0000_001681",
+     "how": "West and north side"
+    },
+    {
+     "id": "gb-cross",
+     "kind": "other",
+     "where": "cross on the point of the roof",
+     "approxSizeM": [
+      5.2,
+      10.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002074_pano_0000_001681",
+     "how": "Hall"
+    }
+   ]
+  },
+  {
+   "tag": "w03-10",
+   "bearing": 10,
+   "lengthM": 11,
+   "centre": [
+    4.8180285,
+    52.377064
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-280",
+   "bearing": 280,
+   "lengthM": 6.7,
+   "centre": [
+    4.817901,
+    52.3768905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-100",
+   "bearing": 100,
+   "lengthM": 6.5,
+   "centre": [
+    4.818109,
+    52.376905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-190",
+   "bearing": 190,
+   "lengthM": 6.1,
+   "centre": [
+    4.817982,
+    52.3769035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-99",
+   "bearing": 99,
+   "lengthM": 5.6,
+   "centre": [
+    4.8179315,
+    52.376883
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-190",
+   "bearing": 190,
+   "lengthM": 5.5,
+   "centre": [
+    4.8180615,
+    52.37688
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-279",
+   "bearing": 279,
+   "lengthM": 4.2,
+   "centre": [
+    4.8178825,
+    52.3769435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

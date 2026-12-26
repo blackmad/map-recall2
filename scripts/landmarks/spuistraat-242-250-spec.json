@@ -1,0 +1,42 @@
+{
+ "partyWallBearings": [335],
+ "partyWallNote": "335: the old house on a gated alley 1 to 3 m wide; seen on no panorama.",
+ "id": "spuistraat-242-250",
+ "name": "Spuistraat 242-250",
+ "heightMetres": 16.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1994,
+ "surveyedSource": "BAG pand 0363100012175754 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012175754 Spuistraat 242-250 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#987563",
+  "greyBrick": "#695d55",
+  "stone": "#a5a398",
+  "concrete": "#8f8f8a",
+  "dark": "#3a4046",
+  "glass": "#4b555a",
+  "white": "#e2e1d9",
+  "pink": "#7b6167",
+  "red": "#983340",
+  "ochre": "#b4b8a2",
+  "sandstone": "#5c5450",
+  "slate": "#66645f",
+  "bronze": "#2a2e31",
+  "blue": "#2b2f33"
+ },
+ "attribution": {
+  "title": "Spuistraat 242-250",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.889063,
+  52.370884
+ ]
+}

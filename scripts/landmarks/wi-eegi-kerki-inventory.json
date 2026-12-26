@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "id": "wi-eegi-kerki",
+ "pand": "0363100012240297",
+ "brief": "scripts/landmarks/wi-eegi-kerki-brief.md",
+ "signature": [
+  "we-bell",
+  "we-climb",
+  "we-name"
+ ],
+ "walls": [
+  {
+   "tag": "w01-331",
+   "bearing": 331,
+   "lengthM": 29.7,
+   "centre": [
+    4.972393,
+    52.314378
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-161",
+   "bearing": 161,
+   "lengthM": 25.3,
+   "centre": [
+    4.972621,
+    52.3142155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-61",
+   "bearing": 61,
+   "lengthM": 21.5,
+   "centre": [
+    4.972719,
+    52.3143375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-151",
+   "bearing": 151,
+   "lengthM": 15,
+   "centre": [
+    4.972225,
+    52.31415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-08_07-35-47_00722",
+   "capturedAt": "2025-09-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "we-bell",
+     "kind": "tower",
+     "where": "open bell chamber in the high corner",
+     "approxSizeM": [
+      45.4,
+      11.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000497_pano_0008_001069",
+     "how": "South side"
+    },
+    {
+     "id": "we-climb",
+     "kind": "other",
+     "where": "parapet that climbs to the east",
+     "approxSizeM": [
+      35,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000497_pano_0008_001069",
+     "how": "South side"
+    },
+    {
+     "id": "we-name",
+     "kind": "lettering",
+     "where": "name of the church in thin letters",
+     "approxSizeM": [
+      6.2,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316060226-000497_pano_0008_001069",
+     "how": "West part of the south side"
+    }
+   ]
+  },
+  {
+   "tag": "w05-331",
+   "bearing": 331,
+   "lengthM": 15,
+   "centre": [
+    4.972126,
+    52.314259
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-241",
+   "bearing": 241,
+   "lengthM": 13.9,
+   "centre": [
+    4.9720795,
+    52.3141715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-150",
+   "bearing": 150,
+   "lengthM": 7.2,
+   "centre": [
+    4.9723865,
+    52.314177
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

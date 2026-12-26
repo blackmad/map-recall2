@@ -1,0 +1,56 @@
+{
+ "id": "kerkgebouw-de-nieuwe-stad",
+ "name": "Kerkgebouw De Nieuwe Stad",
+ "heightMetres": 8.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1992,
+ "surveyedSource": "BAG pand 0363100012119597 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012119597 De Nieuwe Stad (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#94795a",
+  "concrete": "#e2e2dc",
+  "stone": "#b3b6b2",
+  "blue": "#6f97b8",
+  "green": "#7fa596",
+  "glass": "#46525a",
+  "dark": "#34383a",
+  "slate": "#6d625c",
+  "ochre": "#a89a80",
+  "sandstone": "#55557d",
+  "greyBrick": "#b6bbbd",
+  "bronze": "#4d3a32"
+ },
+ "attribution": {
+  "title": "Kerkgebouw De Nieuwe Stad",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "detachedStructures": [
+  {
+   "box": [
+    7.8,
+    8.5,
+    14.2,
+    14.9
+   ],
+   "evidence": "The church's bell in an open steel frame on four posts, about 6.5 m high, free on the square before the door; recorded on TMX7316010203-000837_pano_0000_001738 and 001775 (2018-07-12), its place from the PDOK air photo and the national height scan."
+  }
+ ],
+ "zeroAt": [
+  4.968696,
+  52.318862
+ ],
+ "extraSuppressOsmIds": [
+  "w1435276700",
+  "w1435276701",
+  "w1435276702",
+  "w1435276703",
+  "tower:NL.IMBAG.Pand.0363100012119597"
+ ]
+}

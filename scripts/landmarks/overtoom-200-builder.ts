@@ -6,7 +6,7 @@
  * Sizes were read off rectified panoramas of 2019-01 to 2023-01 (Gemeente Amsterdam, CC BY 4.0).
  */
 import type {BuildingTools} from './cultural-builders';
-import {archPoints, archRing, rect, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archedLight, type Pen, rect, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {BRICK, doors, GREY, PAINT, shop, STONE, TERRA, TILE, TRIM, win, WOOD, type Bay, type Head, type Top} from './amsterdam-1910-row';
 import {all, at, balustrade, basement, cornice, course, loose, quoins, storeys, stripes, type Line, type Piece} from './amsterdam-1870-row';
 import {awnings, bay, canted, cornerBody, doorArch} from './amsterdam-1930-row';
@@ -28,9 +28,11 @@ export const stoop = (t: number, w: number, y0: number, top: number, leaf: typeo
   const n = Math.max(2, Math.round(y0 / 0.3)); for (let i = 0; i < n; i++) p.box(t - w / 2 - 0.2, t + w / 2 + 0.2, 0, y0 * (n - i) / n, 0.26 * i, 0.26 * (i + 1), STONE);
 };
 /** A glazed arch over a shop front, from its foot to its top. */
-export const fan = (t: number, w: number, y0: number, spring: number, crown: number): Piece => p => {
-  const arc = [...archPoints(t, w, spring, crown)].reverse();
-  p.face([[t - w / 2, y0], [t + w / 2, y0], ...arc], [], 0.015, 'slate'); archRing(p, {t, w, sill: y0, spring, crown}, TRIM, {th: 0.16}); for (const s of [-1, 1]) p.box(t + s * w * 0.29 - 0.06, t + s * w * 0.29 + 0.06, y0, crown - 0.25, 0, 0.07, TRIM); p.box(t - w / 2, t + w / 2, y0 - 0.1, y0 + 0.12, 0, 0.1, TRIM);
+export const fan = (t: number, w: number, y0: number, spring: number, crown: number): Piece => {
+  const h = {t, w, sill: y0, spring, crown};
+  return Object.assign((p: Pen) => {
+    archedLight(p, [], {...BRICK, frame: TRIM, sill: TRIM, arch: TRIM}, h, {posts: [t - w * 0.29, t + w * 0.29], ring: {th: 0.16}}); p.box(t - w / 2, t + w / 2, y0 - 0.1, y0 + 0.12, -0.1, 0.1, TRIM);
+  }, {opens: [h]});
 };
 
 /* Nos. 200-206 (1888): tall fronts banded in white stone, arched fields over the first floor, a panelled frieze. */
@@ -114,7 +116,7 @@ export function buildOve224Row(_w: number, _d: number, b: BuildingTools) {
 function arched(W: number, o: Partial<Line> = {}): Line {
   const T = [1.45, W / 2 + 0.05, W - 1.4], e = 12.8;
   return {k: RED, S: storeys([6.3, 9.65], [8.45, 11.75]), e, slope: roof(e, 1.9, 0.9), foot: 5.5, heads: BLOCKS, gutter: 'blocks', band: TILE, bandYs: [8.5, 11.8], bays: [{t: T[0], w: 1.3}, {t: T[1], w: 1.3, door: 0, wide: 1.9}, {t: T[2], w: 1.3}], lucarnes: [{t: 0.95, w: 0.65, flat: true, h: 0.8}, {t: W - 0.95, w: 0.65, flat: true, h: 0.8}], ...o,
-    more: all(fan(W / 2, W - 1.4, 3.25, 4.2, 5.1), ...(o.more ? [o.more] : [p => flatDormer(p, BRICK, W / 2, 3.2, 4, e + 0.1, e + 1.85)] as Piece[])), g: {paint: [[0, W]], col: 'dark', shops: [shop(1.75, W - 1.75, STONE, 0.5, 2.6, 0.5)], doors: [...dk(0.7, 1, 0.85), ...dk(W - 1.55, 1, 0.85)], ...o.g}, doorTop: 2.6};
+    more: all(fan(W / 2, W - 1.4, 3.25, 4.2, 4.98), ...(o.more ? [o.more] : [p => flatDormer(p, BRICK, W / 2, 3.2, 4, e + 0.1, e + 1.85)] as Piece[])), g: {paint: [[0, W]], col: 'dark', shops: [shop(1.75, W - 1.75, STONE, 0.5, 2.6, 0.5)], doors: [...dk(0.7, 1, 0.85), ...dk(W - 1.55, 1, 0.85)], ...o.g}, doorTop: 2.6};
 }
 export function buildOve250Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[-35.58, 24.16], [-26.21, 20.16]], [[-26.21, 20.16], [-17.03, 16.40]], [[-17.03, 16.40], [-11.21, 13.82]], [[-11.21, 13.82], [-5.28, 11.23]], [[-5.28, 11.23], [0.63, 8.69]], [[0.63, 8.69], [5.18, 6.86]]], [

@@ -1,0 +1,36 @@
+{
+ "id": "moadon-synagogue",
+ "name": "Synagogue and youth house Moadon",
+ "heightMetres": 6.0,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1992,
+ "surveyedSource": "BAG pand 0363100012073895 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012073895 Moadon (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "greyBrick": "#92979f",
+  "concrete": "#7d827f",
+  "slate": "#5f7488",
+  "blue": "#33506f",
+  "glass": "#3f4a4e",
+  "pink": "#4f4e4b",
+  "red": "#8a1f2c",
+  "gold": "#b98a2c",
+  "dark": "#3a3d40",
+  "copper": "#80827f"
+ },
+ "attribution": {
+  "title": "Synagogue and youth house Moadon",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.860261,
+  52.325827
+ ]
+}
