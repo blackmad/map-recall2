@@ -20739,5 +20739,49 @@
    "triangles": 277,
    "cap": 400
   }
+ },
+ "kerk-jacques-perkstraat": {
+  "lod2": {
+   "sourceHash": "364e977240c18354",
+   "buildVersion": 6,
+   "bytes": 12544,
+   "triangles": 338,
+   "cap": 500
+  }
+ },
+ "herdenkingskerk": {
+  "sourceHash": "565cbec12d2a8fdf",
+  "buildVersion": 2,
+  "bytes": 32080,
+  "triangles": 1492,
+  "lod2": {
+   "sourceHash": "565cbec12d2a8fdf",
+   "buildVersion": 6,
+   "bytes": 11752,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "de-bron-geuzenveld": {
+  "lod2": {
+   "sourceHash": "c896d82ffd4e1e6c",
+   "buildVersion": 6,
+   "bytes": 9060,
+   "triangles": 223,
+   "cap": 450
+  }
+ },
+ "kraaiennest-120": {
+  "sourceHash": "76a9619b50528843",
+  "buildVersion": 2,
+  "bytes": 54172,
+  "triangles": 2232,
+  "lod2": {
+   "sourceHash": "76a9619b50528843",
+   "buildVersion": 6,
+   "bytes": 18080,
+   "triangles": 700,
+   "cap": 700
+  }
  }
 }

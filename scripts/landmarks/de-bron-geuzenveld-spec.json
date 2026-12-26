@@ -1,0 +1,38 @@
+{
+ "id": "de-bron-geuzenveld",
+ "name": "De Bron, Willem Kloosstraat",
+ "heightMetres": 11,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1967,
+ "surveyedSource": "BAG pand 0363100012123194 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012123194 De Bron Geuzenveld (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6a453b",
+  "stone": "#b9b9b2",
+  "concrete": "#8a857b",
+  "white": "#cfcfc8",
+  "dark": "#2b2d30",
+  "glass": "#454d52",
+  "bronze": "#74452c",
+  "slate": "#575a5c",
+  "pink": "#3f4245",
+  "ochre": "#80878a",
+  "blue": "#253a6e",
+  "gold": "#a5793f"
+ },
+ "attribution": {
+  "title": "De Bron, Willem Kloosstraat",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.8228,
+  52.375634
+ ]
+}

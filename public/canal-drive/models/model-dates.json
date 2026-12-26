@@ -22881,6 +22881,11 @@
       "version": "9819a1a85884f5d1",
       "dateSource": "asset-update"
     },
+    "de-bron-geuzenveld": {
+      "updatedAt": "2026-12-26T04:36:10.281Z",
+      "version": "c896d82ffd4e1e6c",
+      "dateSource": "asset-update"
+    },
     "de-bron": {
       "updatedAt": "2026-12-25T20:22:26.384Z",
       "version": "619a72b0cb0e0da7",
@@ -23001,6 +23006,11 @@
       "version": "c8c7c621881b3f3e",
       "dateSource": "asset-update"
     },
+    "herdenkingskerk": {
+      "updatedAt": "2026-12-26T04:23:23.549Z",
+      "version": "565cbec12d2a8fdf",
+      "dateSource": "asset-update"
+    },
     "islamitisch-centrum-quba": {
       "updatedAt": "2026-12-26T03:29:12.477Z",
       "version": "fbff146fbed8767d",
@@ -23014,6 +23024,11 @@
     "islamitisch-centrum-quba.lod2": {
       "updatedAt": "2026-12-26T03:30:26.997Z",
       "version": "db5819540493c53f",
+      "dateSource": "asset-update"
+    },
+    "kerk-jacques-perkstraat": {
+      "updatedAt": "2026-12-26T04:20:50.201Z",
+      "version": "364e977240c18354",
       "dateSource": "asset-update"
     },
     "koninkrijkszaal-simon-stevinstraat": {
@@ -23039,6 +23054,11 @@
     "koninkrijkszaal-voorburgstraat.lod2": {
       "updatedAt": "2026-12-26T03:30:27.169Z",
       "version": "4150a31c9032a8ca",
+      "dateSource": "asset-update"
+    },
+    "kraaiennest-120": {
+      "updatedAt": "2026-12-26T04:36:42.441Z",
+      "version": "76a9619b50528843",
       "dateSource": "asset-update"
     },
     "laurenskerk-weesp": {

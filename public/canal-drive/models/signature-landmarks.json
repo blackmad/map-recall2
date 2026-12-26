@@ -531581,6 +531581,794 @@
         "triangles": 277,
         "cap": 400
       }
+    },
+    "kerk-jacques-perkstraat": {
+      "id": "kerk-jacques-perkstraat",
+      "name": "Gunung Batu",
+      "modelUrl": "./models/kerk-jacques-perkstraat.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012109328"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8179809,
+          52.37694257
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.8,
+        "widthMetres": 16.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.8179809,
+          52.37694257
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012109328 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 11.4,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1972,
+      "materialOverrides": {
+        "brick": "#8b8272",
+        "greyBrick": "#453d38",
+        "concrete": "#574f4c",
+        "white": "#c4c5c0",
+        "dark": "#26282b",
+        "glass": "#3b444a",
+        "blue": "#a9b0b0",
+        "slate": "#76655f",
+        "pink": "#4d4d4a",
+        "bronze": "#4b4a4c",
+        "ochre": "#7b7d7c"
+      },
+      "attribution": {
+        "title": "Gunung Batu",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8180795,
+              52.3770563
+            ],
+            [
+              4.8179467,
+              52.3770696
+            ],
+            [
+              4.8179251,
+              52.3769881
+            ],
+            [
+              4.8179218,
+              52.3769758
+            ],
+            [
+              4.8179167,
+              52.3769568
+            ],
+            [
+              4.8178848,
+              52.3769599
+            ],
+            [
+              4.8178749,
+              52.3769228
+            ],
+            [
+              4.8178746,
+              52.3769211
+            ],
+            [
+              4.8179064,
+              52.3769179
+            ],
+            [
+              4.8178907,
+              52.3768589
+            ],
+            [
+              4.817922,
+              52.3768558
+            ],
+            [
+              4.8179352,
+              52.3769054
+            ],
+            [
+              4.8179442,
+              52.3769045
+            ],
+            [
+              4.8180233,
+              52.3768966
+            ],
+            [
+              4.8180194,
+              52.3768818
+            ],
+            [
+              4.8180988,
+              52.3768739
+            ],
+            [
+              4.8181142,
+              52.3769316
+            ],
+            [
+              4.8181054,
+              52.3769379
+            ],
+            [
+              4.8180752,
+              52.376941
+            ],
+            [
+              4.8181052,
+              52.3770538
+            ],
+            [
+              4.8180795,
+              52.3770563
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.175392150878906,
+          -0.46000000834465027,
+          -14.503963470458984
+        ],
+        "max": [
+          9.263927459716797,
+          11.399999618530273,
+          9.426963806152344
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8179809,
+          52.37694257
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 23.930927276611328,
+        "heightMetres": 11.859999626874924,
+        "depthMetres": 16.439319610595703,
+        "depthCoverage": 1.0085472153739694
+      },
+      "triangles": 1985,
+      "bytes": 39176,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "364e977240c18354",
+        "buildVersion": 6,
+        "bytes": 12544,
+        "triangles": 338,
+        "cap": 500
+      }
+    },
+    "herdenkingskerk": {
+      "id": "herdenkingskerk",
+      "name": "Herdenkingskerk",
+      "modelUrl": "./models/herdenkingskerk.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012102877"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.83609523,
+          52.36448369
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24.9,
+        "widthMetres": 30.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.83609523,
+          52.36448369
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012102877 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 10.4,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1964,
+      "materialOverrides": {
+        "brick": "#694a3f",
+        "concrete": "#bab8ae",
+        "white": "#c6c6c0",
+        "dark": "#2b2f33",
+        "glass": "#46525a",
+        "red": "#6e2226",
+        "pink": "#6b6a64",
+        "slate": "#3f4347",
+        "ochre": "#84888a"
+      },
+      "attribution": {
+        "title": "Herdenkingskerk",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8358433,
+              52.3645794
+            ],
+            [
+              4.8358445,
+              52.3645394
+            ],
+            [
+              4.8359706,
+              52.364541
+            ],
+            [
+              4.8359766,
+              52.3643592
+            ],
+            [
+              4.8360522,
+              52.3643601
+            ],
+            [
+              4.8361068,
+              52.3643608
+            ],
+            [
+              4.8361963,
+              52.3643619
+            ],
+            [
+              4.8362221,
+              52.3643623
+            ],
+            [
+              4.8362996,
+              52.3643632
+            ],
+            [
+              4.8362924,
+              52.3645845
+            ],
+            [
+              4.8362149,
+              52.3645836
+            ],
+            [
+              4.8361993,
+              52.3645834
+            ],
+            [
+              4.8360498,
+              52.3645817
+            ],
+            [
+              4.8360272,
+              52.3645815
+            ],
+            [
+              4.8358433,
+              52.3645794
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.971242904663086,
+          -0.46000000834465027,
+          -11.510000228881836
+        ],
+        "max": [
+          14.121329307556152,
+          10.479999542236328,
+          13.570496559143066
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.83609523,
+          52.36448369
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 31.09257221221924,
+        "heightMetres": 10.939999550580978,
+        "depthMetres": 25.080496788024902,
+        "depthCoverage": 0.8116665627192525
+      },
+      "triangles": 4358,
+      "bytes": 56812,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "565cbec12d2a8fdf",
+        "buildVersion": 2,
+        "bytes": 32080,
+        "triangles": 1492
+      },
+      "lod2": {
+        "sourceHash": "565cbec12d2a8fdf",
+        "buildVersion": 6,
+        "bytes": 11752,
+        "triangles": 500,
+        "cap": 500
+      }
+    },
+    "de-bron-geuzenveld": {
+      "id": "de-bron-geuzenveld",
+      "name": "De Bron, Willem Kloosstraat",
+      "modelUrl": "./models/de-bron-geuzenveld.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012123194"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.822697,
+          52.37550223
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 26.8,
+        "widthMetres": 35.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.822697,
+          52.37550223
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012123194 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 11,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 1967,
+      "materialOverrides": {
+        "brick": "#6a453b",
+        "stone": "#b9b9b2",
+        "concrete": "#8a857b",
+        "white": "#cfcfc8",
+        "dark": "#2b2d30",
+        "glass": "#454d52",
+        "bronze": "#74452c",
+        "slate": "#575a5c",
+        "pink": "#3f4245",
+        "ochre": "#80878a",
+        "blue": "#253a6e",
+        "gold": "#a5793f"
+      },
+      "attribution": {
+        "title": "De Bron, Willem Kloosstraat",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8229291,
+              52.3755626
+            ],
+            [
+              4.8228769,
+              52.3755825
+            ],
+            [
+              4.8226953,
+              52.3756109
+            ],
+            [
+              4.8226624,
+              52.3755791
+            ],
+            [
+              4.8226511,
+              52.375552
+            ],
+            [
+              4.8225666,
+              52.3755653
+            ],
+            [
+              4.822573,
+              52.3755808
+            ],
+            [
+              4.8224776,
+              52.3755957
+            ],
+            [
+              4.8224764,
+              52.3755929
+            ],
+            [
+              4.8224081,
+              52.3754295
+            ],
+            [
+              4.8224977,
+              52.3754154
+            ],
+            [
+              4.8227874,
+              52.3753701
+            ],
+            [
+              4.8227884,
+              52.3753724
+            ],
+            [
+              4.822812,
+              52.3754283
+            ],
+            [
+              4.8227956,
+              52.3754309
+            ],
+            [
+              4.8228019,
+              52.3754458
+            ],
+            [
+              4.8228182,
+              52.3754432
+            ],
+            [
+              4.8228797,
+              52.3754451
+            ],
+            [
+              4.8229291,
+              52.3755626
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -19.9324893951416,
+          -0.46000000834465027,
+          -12.495378494262695
+        ],
+        "max": [
+          16.274368286132812,
+          12.600000381469727,
+          14.728135108947754
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.822697,
+          52.37550223
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 36.206857681274414,
+        "heightMetres": 13.060000389814377,
+        "depthMetres": 27.22351360321045,
+        "depthCoverage": 0.7647054382924283
+      },
+      "triangles": 2003,
+      "bytes": 42212,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "c896d82ffd4e1e6c",
+        "buildVersion": 6,
+        "bytes": 9060,
+        "triangles": 223,
+        "cap": 450
+      }
+    },
+    "kraaiennest-120": {
+      "id": "kraaiennest-120",
+      "name": "Kraaiennest 120",
+      "modelUrl": "./models/kraaiennest-120.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012101255"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.98031716,
+          52.31619815
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 76.2,
+        "widthMetres": 56.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.98031716,
+          52.31619815
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012101255 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 8,
+      "galleryView": {
+        "yawDeg": 0,
+        "pitchDeg": 10
+      },
+      "bagYear": 2001,
+      "materialOverrides": {
+        "brick": "#4a3f40",
+        "stone": "#b4b6b5",
+        "concrete": "#8b8d82",
+        "slate": "#4b5359",
+        "white": "#c3c7c6",
+        "dark": "#2f3337",
+        "glass": "#4b5b5a",
+        "pink": "#5a574e",
+        "greyBrick": "#4c545a",
+        "gold": "#c9a72c",
+        "red": "#9a2a22",
+        "bronze": "#3c4146"
+      },
+      "attribution": {
+        "title": "Kraaiennest 120",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9802905,
+              52.316189
+            ],
+            [
+              4.9803878,
+              52.3160825
+            ],
+            [
+              4.9804201,
+              52.3160935
+            ],
+            [
+              4.9805313,
+              52.3159718
+            ],
+            [
+              4.980492,
+              52.3159583
+            ],
+            [
+              4.9804289,
+              52.3160273
+            ],
+            [
+              4.980416,
+              52.3160229
+            ],
+            [
+              4.9803375,
+              52.3160827
+            ],
+            [
+              4.9802442,
+              52.3160507
+            ],
+            [
+              4.9802423,
+              52.31605
+            ],
+            [
+              4.9806015,
+              52.3156572
+            ],
+            [
+              4.9808342,
+              52.3157373
+            ],
+            [
+              4.9808974,
+              52.3157591
+            ],
+            [
+              4.9804196,
+              52.3162819
+            ],
+            [
+              4.9804115,
+              52.3162901
+            ],
+            [
+              4.9804023,
+              52.3162979
+            ],
+            [
+              4.980392,
+              52.3163051
+            ],
+            [
+              4.9803808,
+              52.3163118
+            ],
+            [
+              4.9803687,
+              52.3163179
+            ],
+            [
+              4.9803558,
+              52.3163234
+            ],
+            [
+              4.9803422,
+              52.3163282
+            ],
+            [
+              4.980328,
+              52.3163322
+            ],
+            [
+              4.9803133,
+              52.3163355
+            ],
+            [
+              4.9802982,
+              52.316338
+            ],
+            [
+              4.9802827,
+              52.3163398
+            ],
+            [
+              4.9802671,
+              52.3163407
+            ],
+            [
+              4.9802515,
+              52.3163408
+            ],
+            [
+              4.9802358,
+              52.3163402
+            ],
+            [
+              4.9802204,
+              52.3163387
+            ],
+            [
+              4.980206,
+              52.3163365
+            ],
+            [
+              4.9801919,
+              52.3163337
+            ],
+            [
+              4.9801782,
+              52.3163302
+            ],
+            [
+              4.9801651,
+              52.316326
+            ],
+            [
+              4.9800688,
+              52.3162929
+            ],
+            [
+              4.9800704,
+              52.3162911
+            ],
+            [
+              4.980068,
+              52.3162903
+            ],
+            [
+              4.9800759,
+              52.3162481
+            ],
+            [
+              4.9800796,
+              52.3162289
+            ],
+            [
+              4.9800797,
+              52.3162283
+            ],
+            [
+              4.9801575,
+              52.3161434
+            ],
+            [
+              4.9801588,
+              52.3161438
+            ],
+            [
+              4.9802905,
+              52.316189
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.885955810546875,
+          -0.46000000834465027,
+          -16.256847381591797
+        ],
+        "max": [
+          39.72854232788086,
+          8.039999961853027,
+          60.28104019165039
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.98031716,
+          52.31619815
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 76.53788757324219,
+        "heightMetres": 8.499999970197678,
+        "depthMetres": 56.614498138427734,
+        "depthCoverage": 1.007375411715796
+      },
+      "triangles": 9702,
+      "bytes": 136696,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "76a9619b50528843",
+        "buildVersion": 2,
+        "bytes": 54172,
+        "triangles": 2232
+      },
+      "lod2": {
+        "sourceHash": "76a9619b50528843",
+        "buildVersion": 6,
+        "bytes": 18080,
+        "triangles": 700,
+        "cap": 700
+      }
     }
   }
 }
