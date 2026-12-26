@@ -128,7 +128,8 @@ export function signLines(name: string): string[] {
   return breaks.reduce((best, lines) => (Math.max(...lines.map(l => l.length)) < Math.max(...best.map(l => l.length)) ? lines : best));
 }
 
-/** Letters in a name's longest word: what the sign sizes its type by, so that it never breaks a word in the middle. */
+/** Width of a name's longest word in capitals (an M or W counts for 1.4): what the sign sizes its type by, so that it never
+ *  breaks a word in the middle. */
 export function longestWord(name: string): number {
-  return Math.max(1, ...name.split(/[\s-]+/).map(word => word.length));
+  return Math.max(1, ...name.split(/[\s-]+/).map(word => word.length + .4 * (word.match(/[mw]/gi)?.length ?? 0)));
 }
