@@ -2682,13 +2682,13 @@
       "dateSource": "asset-update"
     },
     "bos-en-lommerplein-2.lod1": {
-      "updatedAt": "2026-12-25T23:56:38.678Z",
-      "version": "21b9648d6ba5b61d",
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "469c8a5d50cae877",
       "dateSource": "asset-update"
     },
     "bos-en-lommerplein-2.lod2": {
-      "updatedAt": "2026-12-25T23:56:39.646Z",
-      "version": "988ee67add952c23",
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "dd2d7acc088197d3",
       "dateSource": "asset-update"
     },
     "bos-en-lommerplein-250": {
@@ -22509,6 +22509,21 @@
     "wg-pesthuislaan-2-88.lod2": {
       "updatedAt": "2026-12-23T06:54:54.114Z",
       "version": "d6cb4943dc35ac1d",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80": {
+      "updatedAt": "2026-12-26T09:32:24.968Z",
+      "version": "fc2ed9e9313918c0",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod1": {
+      "updatedAt": "2026-12-26T09:21:59.212Z",
+      "version": "5e5f676547af6a3f",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod2": {
+      "updatedAt": "2026-12-26T09:22:00.484Z",
+      "version": "fcb1b464444875a1",
       "dateSource": "asset-update"
     },
     "wiborgeiland-76": {

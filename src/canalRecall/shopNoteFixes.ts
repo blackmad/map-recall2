@@ -349,6 +349,18 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'restaurant', word: 'ATILLA TURKISH CUISINE', s: [4.840795, 52.378196, 4.840676, 52.378214] },
       { template: 'travelAgency', word: 'TAOUFIK REIZEN', s: [4.840673, 52.378215, 4.840562, 52.378232] },
     ] },
+  { note: 'big-stores-20261226w', place: 'Wibautstraat 62-84', pand: P('012129127'), why: 'Gall & Gall, Albert Heijn and Etos are lettered on the Wibautstraat on the panoramas of 2025-06-20, Etos also round the corner; openingstijden.nl and ah.nl list all three in December 2026. The points are the measured windows',
+    row: { template: 'ah', word: '', at: [4.910856, 52.355695] },
+    layout: [
+      { template: 'ah', word: '', s: [4.910831, 52.355767, 4.910793, 52.355832] },
+      { template: 'ah', word: '', s: [4.910961, 52.35555, 4.910919, 52.355619] },
+      { template: 'ah', word: '', s: [4.910787, 52.355841, 4.910749, 52.355906] },
+      { template: 'ah', word: '', s: [4.910871, 52.355669, 4.91084, 52.35572] },
+      { template: 'etos', word: '@etos', s: [4.910617, 52.355977, 4.910593, 52.356018] },
+      { template: 'etos', word: '@etos', s: [4.91054, 52.356054, 4.910449, 52.356033] },
+      { template: 'etos', word: '@etos', s: [4.910436, 52.356031, 4.91034, 52.356009] },
+      { template: 'gallgall', word: '@gallgall', s: [4.911001, 52.355481, 4.910966, 52.355541] },
+    ] },
   { note: 'big-stores-20261225-2', place: 'Bos en Lommerplein 2', pand: P('012097332'), why: "the shopping centre's own list (bosenlommerplein.com/winkels) and the panoramas of 2025-09-25: KFC, Albert Heijn and TrainMore on the streets, Petit Kaddour, Droppie, HEMA and Holland & Barrett on the square, Coffee Company in the tower",
     row: { template: 'fastFood', word: '@kfc', at: [4.846987, 52.378402] },
     layout: [
