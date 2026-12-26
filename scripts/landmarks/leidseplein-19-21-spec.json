@@ -1,0 +1,34 @@
+{
+ "id": "leidseplein-19-21",
+ "name": "The Diamond, Leidseplein 19-21",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2021,
+ "surveyedSource": "BAG pand 0363100012255075 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012255075 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#d9e3e8",
+  "bronze": "#26282a",
+  "slate": "#8f989c",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#66717a",
+  "blue": "#5a707d",
+  "white": "#e8e9e6",
+  "concrete": "#9aa7ad",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "The Diamond, Leidseplein 19-21",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "fronts measured on straightened municipal panoramas of December 2024 and July 2025; the height scan still holds the building that stood here before, so heights come from the photos; the rear is not seen"
+}

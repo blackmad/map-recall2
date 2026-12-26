@@ -395,6 +395,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
   'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
   'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
+  // eight much-seen buildings, 2026-12-26
+  'herengracht-498-500': 500, 'honthorststraat-19': 500, 'joh-m-coenenstraat-32-64': 500, 'leidseplein-19-21': 500,
+  'muntplein-2-4': 700, 'pierre-lallementstraat-622': 500, 'rijksmuseum-philipsvleugel': 700, 'weteringschans-79': 500,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

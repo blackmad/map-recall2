@@ -1,0 +1,33 @@
+{
+ "id": "honthorststraat-19",
+ "name": "Honthorststraat 19",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1912,
+ "surveyedSource": "BAG pand 0363100012166483 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012166483 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#a8573f",
+  "stone": "#a9a497",
+  "bronze": "#35383a",
+  "slate": "#c3c1b8",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#5b5d5c",
+  "white": "#e4e0d4",
+  "frame": "#e9e5d8",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Honthorststraat 19",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "front and sides measured on straightened municipal panoramas; roof heights from the national height scan; the rear repeats the side, seen only at an angle"
+}

@@ -695,8 +695,8 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - **Row templates by district** (`docs/handoffs/buurt-generators-20261115.md`, round 10): Bos en Lommer and the measured De Baarsjes are staged and need David's yes on the look, then
   `publish.ts` and a world recompile. Next in the template: bay windows, balconies, stair strips, wide and narrow windows, paired doors. Next area: Museumkwartier and Willemspark, front by front (3,255
   fronts, readings in the project's `coverage/reads/museumkwartier`).
-- **Most-seen buildings that look plainly wrong beside their photo** (HISTORY "Six much-seen buildings"). Left: Weteringschans 79 (172715), Herengracht 498-500 (167974), Muntplein 2-4 (165110), 093138, 235882, the tower 242039
-  and the glass pavilion 255075. Ferdinand Bolstraat 82-86 (236454) too, but it holds Etos and De Stadsfiets, whose live rooms a model would hide until David answers on live shops in rebuilt fronts.
+- **Most-seen buildings that look plainly wrong beside their photo** (HISTORY "Eight more much-seen buildings"). Left, last six digits of the pand: 222388, 128727, 182986, 092333, 079455, 098026.
+  Ferdinand Bolstraat 82-86 (236454) too, but it holds Etos and De Stadsfiets, whose live rooms a model would hide until David answers on live shops in rebuilt fronts.
 - **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
 - **Sarphatistraat and Weteringschans:** after-1950 buildings are done (HISTORY). Left: 181046, 180766, 170467, 570341 and Weteringschans 171974, 172644, 193147, 184747, 167511, 175092.
 - **Sint Antoniesbreestraat:** main blocks done; neighbours left: panden 171628 (Pentagon), 182986-182988, 183056, 182579, 182578, 182320, 182329-182331, 182909, 185844, 171311.

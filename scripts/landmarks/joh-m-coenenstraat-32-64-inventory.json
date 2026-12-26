@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "joh-m-coenenstraat-32-64",
+ "pand": "0363100012093138",
+ "brief": "scripts/landmarks/joh-m-coenenstraat-32-64-builder.ts",
+ "signature": [
+  "eaves",
+  "pairs",
+  "french-balconies",
+  "dormers",
+  "brick-panels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 197,
+   "lengthM": 21.5,
+   "centre": [
+    4.8787766,
+    52.351648
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000263_pano_0001_000677",
+   "capturedAt": "2017-04-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "eaves",
+     "kind": "other",
+     "where": "cream eaves that reach far out on beams, white gutter edge",
+     "approxSizeM": [
+      46,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000263_pano_0001_000677",
+     "how": "reach"
+    },
+    {
+     "id": "pairs",
+     "kind": "other",
+     "where": "broad white windows in pairs",
+     "approxSizeM": [
+      2,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000263_pano_0001_000677",
+     "how": "pairOf"
+    },
+    {
+     "id": "french-balconies",
+     "kind": "other",
+     "where": "iron rails before the windows of two upper floors",
+     "approxSizeM": [
+      2.1,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000263_pano_0001_000677",
+     "how": "ironRail"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "flat white dormers in the slate mansard",
+     "approxSizeM": [
+      3.4,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000263_pano_0001_000677",
+     "how": "roofLight"
+    },
+    {
+     "id": "brick-panels",
+     "kind": "other",
+     "where": "darker brick panels between the floors of the head front",
+     "approxSizeM": [
+      1.9,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-000263_pano_0001_000677",
+     "how": "flat panels"
+    }
+   ]
+  }
+ ]
+}

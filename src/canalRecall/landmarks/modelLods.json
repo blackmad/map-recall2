@@ -21908,5 +21908,110 @@
    "triangles": 249,
    "cap": 300
   }
+ },
+ "leidseplein-19-21": {
+  "sourceHash": "633f3aa9419a4c17",
+  "buildVersion": 2,
+  "bytes": 67944,
+  "triangles": 3836,
+  "lod2": {
+   "sourceHash": "633f3aa9419a4c17",
+   "buildVersion": 6,
+   "bytes": 11980,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "pierre-lallementstraat-622": {
+  "sourceHash": "562ff9a307c907cb",
+  "buildVersion": 2,
+  "bytes": 50644,
+  "triangles": 2621,
+  "lod2": {
+   "sourceHash": "562ff9a307c907cb",
+   "buildVersion": 6,
+   "bytes": 46540,
+   "triangles": 2499,
+   "cap": 500
+  }
+ },
+ "herengracht-498-500": {
+  "sourceHash": "e12b165c6a350b48",
+  "buildVersion": 2,
+  "bytes": 86568,
+  "triangles": 5149,
+  "lod2": {
+   "sourceHash": "e12b165c6a350b48",
+   "buildVersion": 6,
+   "bytes": 12080,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "weteringschans-79": {
+  "sourceHash": "7703dcc02dc35b79",
+  "buildVersion": 2,
+  "bytes": 45316,
+  "triangles": 2021,
+  "lod2": {
+   "sourceHash": "7703dcc02dc35b79",
+   "buildVersion": 6,
+   "bytes": 15216,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "rijksmuseum-philipsvleugel": {
+  "sourceHash": "247f2f9bec507804",
+  "buildVersion": 2,
+  "bytes": 50856,
+  "triangles": 2170,
+  "lod2": {
+   "sourceHash": "247f2f9bec507804",
+   "buildVersion": 6,
+   "bytes": 11332,
+   "triangles": 335,
+   "cap": 700
+  }
+ },
+ "joh-m-coenenstraat-32-64": {
+  "sourceHash": "fd7e28c133795e70",
+  "buildVersion": 2,
+  "bytes": 99064,
+  "triangles": 5946,
+  "lod2": {
+   "sourceHash": "fd7e28c133795e70",
+   "buildVersion": 6,
+   "bytes": 12640,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "honthorststraat-19": {
+  "sourceHash": "404f19d4adeac03a",
+  "buildVersion": 2,
+  "bytes": 68604,
+  "triangles": 3872,
+  "lod2": {
+   "sourceHash": "404f19d4adeac03a",
+   "buildVersion": 6,
+   "bytes": 14508,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "muntplein-2-4": {
+  "sourceHash": "b26dc3e59e8ec51e",
+  "buildVersion": 3,
+  "bytes": 130532,
+  "triangles": 7414,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b26dc3e59e8ec51e",
+   "buildVersion": 6,
+   "bytes": 18312,
+   "triangles": 700,
+   "cap": 700
+  }
  }
 }

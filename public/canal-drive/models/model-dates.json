@@ -8356,6 +8356,21 @@
       "version": "3bef791f90702381",
       "dateSource": "asset-update"
     },
+    "herengracht-498-500": {
+      "updatedAt": "2026-12-26T12:33:01.992Z",
+      "version": "e12b165c6a350b48",
+      "dateSource": "asset-update"
+    },
+    "herengracht-498-500.lod1": {
+      "updatedAt": "2026-12-26T12:50:03.652Z",
+      "version": "28c0d23cdea1c08f",
+      "dateSource": "asset-update"
+    },
+    "herengracht-498-500.lod2": {
+      "updatedAt": "2026-12-26T13:09:24.088Z",
+      "version": "ea3807bc99a6bf5d",
+      "dateSource": "asset-update"
+    },
     "herepoort-bergpoort": {
       "updatedAt": "2026-10-20T10:12:58.145Z",
       "version": "04ba05c7a02dbb7d",
@@ -8599,6 +8614,21 @@
     "homomonument.lod2": {
       "updatedAt": "2026-12-23T01:47:19.258Z",
       "version": "3e7dddf17d69c1b1",
+      "dateSource": "asset-update"
+    },
+    "honthorststraat-19": {
+      "updatedAt": "2026-12-26T12:43:59.032Z",
+      "version": "404f19d4adeac03a",
+      "dateSource": "asset-update"
+    },
+    "honthorststraat-19.lod1": {
+      "updatedAt": "2026-12-26T12:50:04.220Z",
+      "version": "57a030c8120b4e29",
+      "dateSource": "asset-update"
+    },
+    "honthorststraat-19.lod2": {
+      "updatedAt": "2026-12-26T13:09:26.480Z",
+      "version": "9319efb8b3889605",
       "dateSource": "asset-update"
     },
     "hoofdbureau-elandsgracht": {
@@ -9669,6 +9699,21 @@
     "jodenbreestraat-11.lod2": {
       "updatedAt": "2026-12-22T21:42:25.876Z",
       "version": "d46320f2b457e4b5",
+      "dateSource": "asset-update"
+    },
+    "joh-m-coenenstraat-32-64": {
+      "updatedAt": "2026-12-26T13:00:33.240Z",
+      "version": "fd7e28c133795e70",
+      "dateSource": "asset-update"
+    },
+    "joh-m-coenenstraat-32-64.lod1": {
+      "updatedAt": "2026-12-26T13:09:19.884Z",
+      "version": "6997b0513720f2d1",
+      "dateSource": "asset-update"
+    },
+    "joh-m-coenenstraat-32-64.lod2": {
+      "updatedAt": "2026-12-26T13:09:25.976Z",
+      "version": "201e26f586fa6b03",
       "dateSource": "asset-update"
     },
     "john-blankenstein-toren": {
@@ -11424,6 +11469,21 @@
     "laurenskerk-weesp.lod2": {
       "updatedAt": "2026-12-25T19:17:33.876Z",
       "version": "ce8c0d7ba71e12e2",
+      "dateSource": "asset-update"
+    },
+    "leidseplein-19-21": {
+      "updatedAt": "2026-12-26T16:20:18.859Z",
+      "version": "633f3aa9419a4c17",
+      "dateSource": "asset-update"
+    },
+    "leidseplein-19-21.lod1": {
+      "updatedAt": "2026-12-26T12:50:03.376Z",
+      "version": "e42105ed5746a98e",
+      "dateSource": "asset-update"
+    },
+    "leidseplein-19-21.lod2": {
+      "updatedAt": "2026-12-26T13:09:20.764Z",
+      "version": "c07ea99f71d4270d",
       "dateSource": "asset-update"
     },
     "leidsestraat-1": {
@@ -14054,6 +14114,21 @@
     "muntplein-1.lod2": {
       "updatedAt": "2026-12-23T07:02:53.898Z",
       "version": "94d0c9002ff569eb",
+      "dateSource": "asset-update"
+    },
+    "muntplein-2-4": {
+      "updatedAt": "2026-12-26T16:19:43.483Z",
+      "version": "b26dc3e59e8ec51e",
+      "dateSource": "asset-update"
+    },
+    "muntplein-2-4.lod1": {
+      "updatedAt": "2026-12-26T13:09:20.084Z",
+      "version": "78f0e2046ffaa088",
+      "dateSource": "asset-update"
+    },
+    "muntplein-2-4.lod2": {
+      "updatedAt": "2026-12-26T13:09:28.104Z",
+      "version": "3679c41c7a64a5e0",
       "dateSource": "asset-update"
     },
     "munttoren-amsterdam": {
@@ -17346,6 +17421,21 @@
       "version": "0eeba6e1d3a12982",
       "dateSource": "asset-update"
     },
+    "pierre-lallementstraat-622": {
+      "updatedAt": "2026-12-26T14:58:28.321Z",
+      "version": "562ff9a307c907cb",
+      "dateSource": "asset-update"
+    },
+    "pierre-lallementstraat-622.lod1": {
+      "updatedAt": "2026-12-26T14:58:44.013Z",
+      "version": "d54c877f68bee248",
+      "dateSource": "asset-update"
+    },
+    "pierre-lallementstraat-622.lod2": {
+      "updatedAt": "2026-12-26T14:58:46.581Z",
+      "version": "1836f2da73f8ab1c",
+      "dateSource": "asset-update"
+    },
     "pieter-de-hoochstraat-13": {
       "updatedAt": "2026-11-21T15:06:08.020Z",
       "version": "8179e7406930013b",
@@ -18664,6 +18754,21 @@
     "rijksakademie.lod2": {
       "updatedAt": "2026-12-25T10:47:00.119Z",
       "version": "e6eba623d52786a0",
+      "dateSource": "asset-update"
+    },
+    "rijksmuseum-philipsvleugel": {
+      "updatedAt": "2026-12-26T13:09:03.156Z",
+      "version": "247f2f9bec507804",
+      "dateSource": "asset-update"
+    },
+    "rijksmuseum-philipsvleugel.lod1": {
+      "updatedAt": "2026-12-26T13:09:19.720Z",
+      "version": "d558896cbd9c24c5",
+      "dateSource": "asset-update"
+    },
+    "rijksmuseum-philipsvleugel.lod2": {
+      "updatedAt": "2026-12-26T13:09:25.428Z",
+      "version": "c823645255d7eda5",
       "dateSource": "asset-update"
     },
     "rijksmuseum": {
@@ -23349,6 +23454,21 @@
     "weteringschans-24.lod2": {
       "updatedAt": "2026-12-26T10:32:48.720Z",
       "version": "ae52ea5dc57826da",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-79": {
+      "updatedAt": "2026-12-26T14:19:36.156Z",
+      "version": "7703dcc02dc35b79",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-79.lod1": {
+      "updatedAt": "2026-12-26T14:19:56.868Z",
+      "version": "a38263753ce26629",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-79.lod2": {
+      "updatedAt": "2026-12-26T13:09:24.532Z",
+      "version": "24c0c8fdfc42165d",
       "dateSource": "asset-update"
     },
     "weteringschans-boogbalkons-noord": {

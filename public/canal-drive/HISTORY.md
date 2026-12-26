@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Eight more much-seen buildings (2026-12-26)
+
+- **Built:** Muntplein 2-4, Herengracht 498-500, Leidseplein 19-21 (hotel The Diamond, 2024), the Philips wing of the Rijksmuseum, Weteringschans 79, Joh. M. Coenenstraat 32-64, Honthorststraat 19 and the three-sided tower at Pierre
+  Lallementstraat 622. The next plainly wrong ones on the ride list after "Six much-seen buildings", each picked beside its photo. 9,000 to 32,000 triangles, far versions of 500 to 2,900.
+- **How:** as the six before: bodies from the national height scan (`hip-block-kit`), fronts measured on straightened panoramas. The tower and the flats stand on sloping ground and carry their walls below the street (`founded`, `belowGroundMetres`).
+- **Who is in the shops:** Muntplein 2-4 is Zeekr, Oogwereld, The English Bookshop and Geldmaat (street photos of 2025), Leidseplein 19 the Heineken Hoek (catering licence). Herengracht 498-500 left the shop list: a consulate and
+  offices behind house windows, and Hanro is in the next building, where it is listed too.
+- **Live shops** (David on a card, "Yes, in all three"): Muntplein 2-4 and the Leidseplein are cut as open bays (`retailBay`), Weteringschans 79 keeps its own windows (aperture mode) because its cream shop floor is the architecture. In
+  aperture mode Zeekr, the bookshop and the Heineken Hoek stayed dark glass with a name; open bays gave them the full front. An arched shop window is an open bay to 3.5 m with the arch's glass over it.
+- **Two bodies side by side** 2 cm apart showed the brick side wall as a red line through a cream shop floor (Weteringschans 79): put a thin strip in the front's own material over the joint.
+- **Guessed:** court sides nobody can photograph, and the roof edge of the tower.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of

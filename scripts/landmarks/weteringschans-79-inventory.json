@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-79",
+ "pand": "0363100012172715",
+ "brief": "scripts/landmarks/weteringschans-79-builder.ts",
+ "signature": [
+  "round-corner",
+  "hoods",
+  "cornice",
+  "shop-floor",
+  "low-wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 125,
+   "lengthM": 18.9,
+   "centre": [
+    4.8866575,
+    52.3613971
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002985_pano_0003_000370",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-corner",
+     "kind": "other",
+     "where": "rounded corner with a lantern and a low dome",
+     "approxSizeM": [
+      2.8,
+      20.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002985_pano_0003_000370",
+     "how": "three facets; lantern slabs and dome triangles"
+    },
+    {
+     "id": "hoods",
+     "kind": "other",
+     "where": "plaster hoods and striped flat heads over the windows",
+     "approxSizeM": [
+      1.6,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0003_000370",
+     "how": "hoods"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "dentilled cornice with garlands and a bent pediment",
+     "approxSizeM": [
+      17,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002985_pano_0003_000370",
+     "how": "crown; the garlands are plain lumps"
+    },
+    {
+     "id": "shop-floor",
+     "kind": "other",
+     "where": "cream shop floor with ribs and a scalloped edge",
+     "approxSizeM": [
+      24,
+      5.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0003_000370",
+     "how": "shopFloor"
+    },
+    {
+     "id": "low-wing",
+     "kind": "other",
+     "where": "low wing with a rounded corner",
+     "approxSizeM": [
+      6,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0003_000370",
+     "how": "prisms"
+    }
+   ]
+  }
+ ]
+}
