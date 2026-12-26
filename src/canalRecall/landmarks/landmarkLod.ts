@@ -151,6 +151,9 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Kits to models, 2026-12-25: broad low blocks beside a slim tower; 800 to 1,000 triangles keep tower, roofs and ribs and leave the set room.
+  'bunk-stephanuskerk': 1000, 'christus-koningkerk': 1000, 'haarlemmerweg-63-89': 1000, 'haarlemmerweg-91-109': 1000,
+  'majellakerk': 1000, 'koninkrijkszaal-simon-stevinstraat': 800, 'islamitisch-centrum-quba': 500, 'koninkrijkszaal-voorburgstraat': 400, 'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
   // The Nieuwe Spiegelstraat is 10 m wide between closed rows: nobody sees these from far off but over the roofs, so half the usual cap
   'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
@@ -179,7 +182,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'nieuwe-doelenstraat-12': 500, 'ndsm-warehouse-complex': 1200, 'rijksakademie': 900, 'amstel-hotel': 1000, 'conservatorium': 1000, 'hotel-jakarta': 700, 'fatih-moskee': 800, 'social-history': 700, 'bloemgracht-121-129': 700, 'hoofdbureau-elandsgracht': 900,
   // Plain blocks at the 1,500 cap (2026-12-23): 32 KB each for fronts that read the same from the air at 780; they pay for the set's average.
   'rapenburgerstraat-220': 780, 'rapenburgerstraat-4': 780, 'stadhouderskade-105-114': 780,
-  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'meeuwenlaan-128': 500, 'ferdinand-bolstraat-93': 500,
+  'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'bos-en-lommerplein-2': 500, 'bos-en-lommerplein-146': 500, 'bos-en-lommerplein-250': 500, 'meeuwenlaan-128': 500, 'ferdinand-bolstraat-93': 500,
+  'mercatorplein-10': 500,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Admiraal de Ruijterweg, the same kind of row
   'adr-111-125': 320, 'adr-118-132': 320, 'adr-127-137': 320, 'adr-134-146': 320, 'adr-139-149': 320, 'adr-151-161': 320,

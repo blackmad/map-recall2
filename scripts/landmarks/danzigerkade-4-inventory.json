@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-4",
+ "pand": "0363100012246287",
+ "brief": "scripts/landmarks/danzigerkade-4-brief.md",
+ "signature": [
+  "dk4-floors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-345",
+   "bearing": 345,
+   "lengthM": 18.3,
+   "centre": [
+    4.8780615,
+    52.3967505
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00101",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-76",
+   "bearing": 76,
+   "lengthM": 13.4,
+   "centre": [
+    4.878239,
+    52.3967075
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00680",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-257",
+   "bearing": 257,
+   "lengthM": 11.9,
+   "centre": [
+    4.8778745,
+    52.396636
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00094",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 6.8,
+   "centre": [
+    4.8779295,
+    52.3965585
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00093",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-74",
+   "bearing": 74,
+   "lengthM": 6.4,
+   "centre": [
+    4.878252,
+    52.3966165
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00681",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk4-floors",
+     "kind": "other",
+     "where": "gold floors right round with rounded corners",
+     "approxSizeM": [
+      26,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_11_11_01_00107",
+     "how": "deck() on a rounded ring"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

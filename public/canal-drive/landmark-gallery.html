@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landmark kits</title>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Landmark kits · Ride Amsterdam</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--bg:#f4f1e8;--ink:#2b2622;--mut:#6d655b;--card:#fffdf8;--line:#ddd5c4;--accent:#9a4a2e}
@@ -32,13 +32,18 @@ nav a{color:var(--accent);margin-right:14px}
 .card.big .view{flex:1;aspect-ratio:auto}.card.big canvas{touch-action:none}
 .card.big .expand{display:none}.card.big .close{display:block}
 @media (max-width:560px){.kits{grid-template-columns:1fr}h1{font-size:22px}}
-</style></head><body>
-<header><h1>Landmark kits</h1>
-<p>Every individually modelled landmark, built live from its real OSM footprints with the game's own kit geometry, decoration chain and facade shader, over grey context. Cards build as they scroll into view. Not linked from the app.</p>
-<nav><a href="building-gallery.html">Building assets</a><a href="house-playground.html">House playground</a></nav>
-<div class="bar"><label for="look">Look</label><select id="look"></select><input id="filter" type="search" placeholder="Filter by name" aria-label="Filter kits"><button id="measure" type="button">Measure every kit</button></div>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+</head><body>
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head">
+  <h1>Landmark kits</h1>
+  <p class="tool-lede">Churches, stations and towers that the game builds from their outline on the map. Drag one to turn it, or make it big.</p>
+<div class="bar tool-buttons"><label for="look">Look</label><select id="look"></select><input id="filter" type="search" placeholder="Search by name" aria-label="Search by name"><button id="measure" type="button">Count the triangles of all</button></div>
 <div id="status" role="status">Starting...</div></header>
-<main></main>
+<main class="tool-main"></main>
 <script src="js/three.bundle.js"></script><script src="js/landmark-gallery.bundle.js"></script>
 <script src="js/feedback/browser.js"></script>
 </body></html>

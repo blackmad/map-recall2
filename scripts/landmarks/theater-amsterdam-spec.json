@@ -1,0 +1,79 @@
+{
+ "id": "theater-amsterdam",
+ "name": "Theater Amsterdam",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 2014,
+ "surveyedSource": "BAG pand 0363100012242100 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_10_23_36_00673 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012242100 theatre (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4e5f68",
+  "dark": "#2b2d2f",
+  "slate": "#3a3b3d",
+  "bronze": "#38393b",
+  "canopyGlass": "#a9b9bd",
+  "greyBrick": "#4a4a48",
+  "concrete": "#848688",
+  "red": "#9a3a34"
+ },
+ "attribution": {
+  "title": "Theater Amsterdam",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_10_23_36_00673/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "throughPassages": [
+  {
+   "axisBearing": 74,
+   "corridor": [
+    [
+     57.68,
+     26.39
+    ],
+    [
+     42.64,
+     -25.05
+    ],
+    [
+     16.05,
+     -17.28
+    ],
+    [
+     31.09,
+     34.17
+    ]
+   ],
+   "evidence": "The roof hangs 5 m out on slender columns, open between them on three sides: panoramas 2025_10_02_10_23_36_00673 and 2024-10-09_07-28-34_00726."
+  },
+  {
+   "axisBearing": 344,
+   "corridor": [
+    [
+     57.68,
+     26.39
+    ],
+    [
+     42.64,
+     -25.05
+    ],
+    [
+     16.05,
+     -17.28
+    ],
+    [
+     31.09,
+     34.17
+    ]
+   ],
+   "evidence": "The roof hangs 5 m out on slender columns, open between them on three sides: panoramas 2025_10_02_10_23_36_00673 and 2024-10-09_07-28-34_00726."
+  }
+ ]
+}
