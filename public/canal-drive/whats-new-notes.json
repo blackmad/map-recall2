@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "881 buildings tell their own stories",
+      "text": "Tap a building with an encyclopedia article and its card now tells a story instead of the article's first lines, in English and in Dutch. Paradiso was squatted by hippies in 1967, the Trippenhuis carries weapons on its front because the brothers Trip traded in them, and the Victoria Hotel stands around two small houses that were too dear to buy. Another 146 buildings lost an article that was about something else, such as a ferry or a football club.",
+      "where": [
+        4.88387,
+        52.36222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-building-stories-before.jpg",
+          "alt": "The card of Paradiso says it is a music venue in a former church",
+          "caption": "Paradiso — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.4,
+              0.9,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-building-stories-after.jpg",
+          "alt": "The card of Paradiso tells that Keith Richards called the Rolling Stones' shows here their best live shows ever",
+          "caption": "Paradiso — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "1,381 new stories along the streets",
       "text": "779 streets, canals, bridges and places that only had an encyclopedia introduction now have stories of their own, picked from the whole article and checked against it. De Rode Hoed on the Keizersgracht tells of the church hidden behind its houses, the Kinkerstraat of Johan Cruijff's shoe shop, and the Comeniusstraat of the city's first self-service petrol station.",
       "where": [

@@ -142,6 +142,9 @@ export interface FeatureFacts {
   opening?: string;
   /** The Dutch article's first lede sentence, when there is a Dutch fact. */
   openingNl?: string;
+  /** Landmark ids that are this same building: hand-made models, whose cards
+   *  carry our own description and name no article to find the facts by. */
+  alsoFor?: string[];
   facts: Fact[];
 }
 

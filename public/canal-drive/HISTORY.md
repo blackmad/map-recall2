@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## 881 buildings with an article tell facts from it (2026-12-26)
+
+- 1,831 buildings carry one of 1,224 encyclopedia articles, but their card showed the article's first lines. Now 1,407 facts, each with a written English and a Dutch sentence, made as in the entry below: exact quote,
+  a script for quotes and years, a second reader for all of them (109 English and 124 Dutch sentences put right, 40 facts dropped). 178 articles had nothing worth telling.
+- **Finding them:** a tapped building is known by its register number and one article can cover several buildings, so the facts are found by the article they were read from (`articleFacts.ts`). De Bazel shares those of the
+  city archive that way. A hand-made building has our own description and names no article: 45 are joined by register number in the data (`alsoFor`); the description follows the facts unless they told all of it.
+- **Wrong articles:** 37 articles stood on 146 buildings they do not describe (one person's on 84 houses, a ferry, football clubs, demolished buildings). `drop:wrong-building-articles` takes them off, the builder skips them, and
+  `test:building-facts` fails when one comes back.
+- `building-article-card.spec.ts` had stopped working: it looks for the live building tiles while the game loads the ready-made ones, and a landmark question hid the card. It rides `?world=live` without questions now.
+- `facts.json` grew from 665 to about 1,000 kB compressed; it loads after the start.
+
 ## 1,381 new trivia facts for 779 streets, canals and places (2026-12-26)
 
 - David, same day: keep building the trivia knowledge base from the web. 962 places had an encyclopedia article but no fact; the article's first lines were the card. Most are streets.

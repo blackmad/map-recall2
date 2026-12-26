@@ -174,6 +174,13 @@ exact sentences it rests on and the article version (`sourceRevision`).
 the quote word for word, write the sentence in your own words, let someone else
 compare the two.
 
+**Facts for buildings.** Features of collection `buildings` in the same file
+(`building_<language>_<title>`) belong to an article, not to one building: a
+tapped building finds them by the article on its card (`articleFacts.ts`).
+`alsoFor` lists the hand-made landmarks that are the same building. An article
+that is not about the building goes into `wrong-building-articles.json`;
+`npm run drop:wrong-building-articles` takes it off the tiles.
+
 **Street names.** `street-name-origins.json` has `line` and `lineNl` (one
 sentence, at most 90 characters, for under the street sign) and `interest`,
 from `scripts/data/street-name-lines-amsterdam.json` by

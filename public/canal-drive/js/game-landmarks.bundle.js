@@ -3258,12 +3258,14 @@ Map source: ${osmUrl(places[i][0])}`);
     const index = /* @__PURE__ */ new Map();
     for (const feature of file?.features || []) {
       if (feature?.id && feature.facts?.length) {
-        index.set(feature.id, {
+        const entry = {
           facts: feature.facts,
           // '' stays '': the editor's "no framing line", not a missing one.
           opening: feature.opening?.trim(),
           openingNl: feature.openingNl?.trim() || void 0
-        });
+        };
+        index.set(feature.id, entry);
+        for (const id of feature.alsoFor ?? []) if (!index.has(id)) index.set(id, { ...entry, ownDescription: true });
       }
     }
     return index;
@@ -3586,6 +3588,47 @@ ${register}` : article.e,
       extractLang: article.l ?? "en",
       ...article.q ? { wikidata: article.q } : {}
     };
+  }
+
+  // src/canalRecall/facts/articleFacts.ts
+  function articleKey(url) {
+    const match = /^https?:\/\/(\w+)\.(?:m\.)?wikipedia\.org\/wiki\/([^#?]+)/.exec(url ?? "");
+    if (!match) return "";
+    let title = match[2];
+    try {
+      title = decodeURIComponent(title);
+    } catch {
+    }
+    return `${match[1]}:${title.replace(/_/g, " ").trim()}`;
+  }
+  var articleIndexes = /* @__PURE__ */ new WeakMap();
+  function factIdForArticle(index, url) {
+    const wanted = articleKey(url);
+    if (!wanted) return "";
+    let byArticle = articleIndexes.get(index);
+    if (!byArticle) {
+      byArticle = /* @__PURE__ */ new Map();
+      for (const [id, entry] of index) for (const fact of entry.facts) {
+        const key = articleKey(fact.sourceUrl);
+        if (key && !byArticle.has(key)) byArticle.set(key, id);
+      }
+      articleIndexes.set(index, byArticle);
+    }
+    return byArticle.get(wanted) ?? "";
+  }
+  function withArticleFacts(card, facts) {
+    const lede = card.detail ?? "";
+    const rest = lede && card.longDetail?.startsWith(lede) ? card.longDetail.slice(lede.length).trim() : "";
+    const factTexts = card.factTexts?.length ? [...facts.factTexts, ...card.factTexts.filter((text) => text !== lede)] : [...facts.factTexts, ...rest ? [rest] : []];
+    return { ...card, ...facts, longDetail: [facts.longDetail, rest].filter(Boolean).join("\n\n"), factTexts };
+  }
+  var SAME_STORY = 0.6;
+  function withOwnDescription(facts, description) {
+    const adds = ledeSentences(description ?? "").some((sentence) => !facts.factTexts.some((told) => similarity(told, sentence) >= SAME_STORY));
+    if (!adds || !description) return facts;
+    return { ...facts, longDetail: `${facts.longDetail}
+
+${description}`, factTexts: [...facts.factTexts, description] };
   }
 
   // src/canalRecall/streetArt.ts
@@ -9687,8 +9730,9 @@ ${register}` : detail,
      */
     _withRotatedFact(notice, streetEntry) {
       if (!this._facts || !this._facts.size) return notice;
+      const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
       const chosen = factCardText(
-        notice.id,
+        articleFacts || notice.id,
         this._facts,
         this._factRotation,
         notice.detail || notice.longDetail
@@ -9696,6 +9740,10 @@ ${register}` : detail,
       if (!chosen) return notice;
       if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
       this._commitFact(chosen.choice);
+      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : "en" };
+      if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
+        return { ...notice, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
+      }
       const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
       return { ...notice, ...text };
     }
@@ -9822,11 +9870,12 @@ ${register}` : detail,
       inFlight.add(plainId);
       void store.ensureAt(building.lngLat[0], building.lngLat[1]).then(() => {
         if (!stillOpen() || !store.lookup(factsIdOf(building)) && !store.article(building.id)) return;
-        const card = this._cardForClickedBuilding(building);
+        const plain2 = this._cardForClickedBuilding(building);
         const open = this._landmarkNotice;
-        if (!card || !open || !cardIds.has(open.id)) return;
-        const { name, detail, longDetail, factTexts, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, wikipediaUrl, imageUrl, extractLang, wikidata };
+        if (!plain2 || !open || !cardIds.has(open.id) || open.factKind) return;
+        const card = this._facts ? this._withRotatedFact(plain2) : plain2;
+        const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
         this._ensureLandmarkImage(this._landmarkNotice);
       }).finally(() => inFlight.delete(plainId));
     }

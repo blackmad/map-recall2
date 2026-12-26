@@ -29,6 +29,8 @@ export interface FeatureFactEntry {
   opening?: string;
   /** The Dutch article's own lede sentence, when there is a Dutch fact. */
   openingNl?: string;
+  /** The card has a description of our own, which follows the facts (`FeatureFacts.alsoFor`). */
+  ownDescription?: boolean;
 }
 
 /** Facts by feature id, as the runtime holds them. */
@@ -38,12 +40,14 @@ export function buildFactIndex(file: FactsFile | null | undefined): FactIndex {
   const index: FactIndex = new Map();
   for (const feature of file?.features || []) {
     if (feature?.id && feature.facts?.length) {
-      index.set(feature.id, {
+      const entry: FeatureFactEntry = {
         facts: feature.facts,
         // '' stays '': the editor's "no framing line", not a missing one.
         opening: feature.opening?.trim(),
         openingNl: feature.openingNl?.trim() || undefined,
-      });
+      };
+      index.set(feature.id, entry);
+      for (const id of feature.alsoFor ?? []) if (!index.has(id)) index.set(id, { ...entry, ownDescription: true });
     }
   }
   return index;
