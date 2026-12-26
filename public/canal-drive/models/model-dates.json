@@ -22862,8 +22862,8 @@
       "dateSource": "asset-update"
     },
     "bunk-stephanuskerk.lod2": {
-      "updatedAt": "2026-12-25T22:24:36.948Z",
-      "version": "44b88f9730540493",
+      "updatedAt": "2026-12-26T05:22:26.429Z",
+      "version": "4fcd5a2262416e44",
       "dateSource": "asset-update"
     },
     "christus-koningkerk": {
@@ -22884,6 +22884,11 @@
     "de-bron-geuzenveld": {
       "updatedAt": "2026-12-26T04:36:10.281Z",
       "version": "c896d82ffd4e1e6c",
+      "dateSource": "asset-update"
+    },
+    "de-bron-geuzenveld.lod2": {
+      "updatedAt": "2026-12-26T04:37:44.709Z",
+      "version": "c4756e3275e53292",
       "dateSource": "asset-update"
     },
     "de-bron": {
@@ -22931,6 +22936,16 @@
       "version": "21e05e9ddb00192a",
       "dateSource": "asset-update"
     },
+    "emilie-knappertstraat-49": {
+      "updatedAt": "2026-12-26T05:14:42.609Z",
+      "version": "f2ea93478b6f0462",
+      "dateSource": "asset-update"
+    },
+    "emilie-knappertstraat-49.lod2": {
+      "updatedAt": "2026-12-26T05:19:12.853Z",
+      "version": "1b1d1d8215ea6167",
+      "dateSource": "asset-update"
+    },
     "evangelisch-centrum-oost": {
       "updatedAt": "2026-12-26T01:56:35.201Z",
       "version": "aa544bf4613869d2",
@@ -22972,8 +22987,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerweg-63-89.lod2": {
-      "updatedAt": "2026-12-25T22:24:34.772Z",
-      "version": "fd8133fad80336f3",
+      "updatedAt": "2026-12-26T05:21:35.497Z",
+      "version": "4b6ad4a7ef633076",
       "dateSource": "asset-update"
     },
     "haarlemmerweg-91-109": {
@@ -22987,8 +23002,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerweg-91-109.lod2": {
-      "updatedAt": "2026-12-25T22:24:36.040Z",
-      "version": "2776313a67f479df",
+      "updatedAt": "2026-12-26T05:21:36.473Z",
+      "version": "dc30b5d56310ed51",
       "dateSource": "asset-update"
     },
     "heilige-familiekerk": {
@@ -23011,6 +23026,16 @@
       "version": "565cbec12d2a8fdf",
       "dateSource": "asset-update"
     },
+    "herdenkingskerk.lod1": {
+      "updatedAt": "2026-12-26T04:37:40.897Z",
+      "version": "a142d80684060779",
+      "dateSource": "asset-update"
+    },
+    "herdenkingskerk.lod2": {
+      "updatedAt": "2026-12-26T04:37:44.517Z",
+      "version": "26aa054858f117d3",
+      "dateSource": "asset-update"
+    },
     "islamitisch-centrum-quba": {
       "updatedAt": "2026-12-26T03:29:12.477Z",
       "version": "fbff146fbed8767d",
@@ -23029,6 +23054,11 @@
     "kerk-jacques-perkstraat": {
       "updatedAt": "2026-12-26T04:20:50.201Z",
       "version": "364e977240c18354",
+      "dateSource": "asset-update"
+    },
+    "kerk-jacques-perkstraat.lod2": {
+      "updatedAt": "2026-12-26T04:37:44.033Z",
+      "version": "8753069733c1cb00",
       "dateSource": "asset-update"
     },
     "koninkrijkszaal-simon-stevinstraat": {
@@ -23061,6 +23091,16 @@
       "version": "76a9619b50528843",
       "dateSource": "asset-update"
     },
+    "kraaiennest-120.lod1": {
+      "updatedAt": "2026-12-26T04:37:41.029Z",
+      "version": "4264eae1fe430015",
+      "dateSource": "asset-update"
+    },
+    "kraaiennest-120.lod2": {
+      "updatedAt": "2026-12-26T05:21:37.073Z",
+      "version": "d4d4db44800a6190",
+      "dateSource": "asset-update"
+    },
     "laurenskerk-weesp": {
       "updatedAt": "2026-12-25T19:17:25.576Z",
       "version": "82e684db412db83b",
@@ -23074,6 +23114,21 @@
     "laurenskerk-weesp.lod2": {
       "updatedAt": "2026-12-25T19:17:33.876Z",
       "version": "ce8c0d7ba71e12e2",
+      "dateSource": "asset-update"
+    },
+    "lucaskerk-osdorp": {
+      "updatedAt": "2026-12-26T05:22:16.465Z",
+      "version": "4fad103bb8b12241",
+      "dateSource": "asset-update"
+    },
+    "lucaskerk-osdorp.lod1": {
+      "updatedAt": "2026-12-26T05:22:25.569Z",
+      "version": "e01047bb3aefdf96",
+      "dateSource": "asset-update"
+    },
+    "lucaskerk-osdorp.lod2": {
+      "updatedAt": "2026-12-26T05:22:30.457Z",
+      "version": "4ae8f5523c4d9d35",
       "dateSource": "asset-update"
     },
     "majellakerk": {
@@ -23201,6 +23256,21 @@
       "version": "fb571e5e52048f5d",
       "dateSource": "asset-update"
     },
+    "ruigoord-church": {
+      "updatedAt": "2026-12-26T05:17:46.725Z",
+      "version": "3d42fdfe38742b3c",
+      "dateSource": "asset-update"
+    },
+    "ruigoord-church.lod1": {
+      "updatedAt": "2026-12-26T05:19:08.017Z",
+      "version": "f48f2ec1b17aec6e",
+      "dateSource": "asset-update"
+    },
+    "ruigoord-church.lod2": {
+      "updatedAt": "2026-12-26T05:19:12.313Z",
+      "version": "7cd1e810006efadf",
+      "dateSource": "asset-update"
+    },
     "schellingwouderkerk": {
       "updatedAt": "2026-12-25T20:36:36.528Z",
       "version": "ae62b1146022311d",
@@ -23299,6 +23369,16 @@
     "waterlooplein-205.lod2": {
       "updatedAt": "2026-12-25T16:48:24.528Z",
       "version": "6c81a3b3763024ca",
+      "dateSource": "asset-update"
+    },
+    "weerenkapel": {
+      "updatedAt": "2026-12-26T05:12:57.061Z",
+      "version": "0db7bd19f6286812",
+      "dateSource": "asset-update"
+    },
+    "weerenkapel.lod2": {
+      "updatedAt": "2026-12-26T05:19:12.625Z",
+      "version": "b25a337ee609d12a",
       "dateSource": "asset-update"
     },
     "weteringkerk": {

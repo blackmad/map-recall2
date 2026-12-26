@@ -20423,9 +20423,9 @@
   "lod2": {
    "sourceHash": "2f6151896089d9c3",
    "buildVersion": 6,
-   "bytes": 24104,
-   "triangles": 960,
-   "cap": 1000
+   "bytes": 19376,
+   "triangles": 693,
+   "cap": 700
   }
  },
  "haarlemmerweg-91-109": {
@@ -20436,9 +20436,9 @@
   "lod2": {
    "sourceHash": "6aa7cff04b8373ec",
    "buildVersion": 6,
-   "bytes": 22952,
-   "triangles": 991,
-   "cap": 1000
+   "bytes": 18012,
+   "triangles": 666,
+   "cap": 700
   }
  },
  "de-bron": {
@@ -20500,9 +20500,9 @@
   "lod2": {
    "sourceHash": "3fc85a150cd4d2d1",
    "buildVersion": 6,
-   "bytes": 22988,
-   "triangles": 997,
-   "cap": 1000
+   "bytes": 20436,
+   "triangles": 849,
+   "cap": 850
   }
  },
  "christus-koningkerk": {
@@ -20779,9 +20779,52 @@
   "lod2": {
    "sourceHash": "76a9619b50528843",
    "buildVersion": 6,
-   "bytes": 18080,
-   "triangles": 700,
-   "cap": 700
+   "bytes": 16256,
+   "triangles": 597,
+   "cap": 600
+  }
+ },
+ "ruigoord-church": {
+  "sourceHash": "3d42fdfe38742b3c",
+  "buildVersion": 2,
+  "bytes": 69668,
+  "triangles": 2943,
+  "lod2": {
+   "sourceHash": "3d42fdfe38742b3c",
+   "buildVersion": 6,
+   "bytes": 41360,
+   "triangles": 2016
+  }
+ },
+ "weerenkapel": {
+  "lod2": {
+   "sourceHash": "0db7bd19f6286812",
+   "buildVersion": 6,
+   "bytes": 8884,
+   "triangles": 292,
+   "cap": 300
+  }
+ },
+ "emilie-knappertstraat-49": {
+  "lod2": {
+   "sourceHash": "f2ea93478b6f0462",
+   "buildVersion": 6,
+   "bytes": 10500,
+   "triangles": 350,
+   "cap": 350
+  }
+ },
+ "lucaskerk-osdorp": {
+  "sourceHash": "4fad103bb8b12241",
+  "buildVersion": 2,
+  "bytes": 47128,
+  "triangles": 1930,
+  "lod2": {
+   "sourceHash": "4fad103bb8b12241",
+   "buildVersion": 6,
+   "bytes": 13336,
+   "triangles": 400,
+   "cap": 400
   }
  }
 }

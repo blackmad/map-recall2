@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "id": "ruigoord-church",
+ "pand": "0363100012161518",
+ "brief": "scripts/landmarks/ruigoord-church-brief.md",
+ "signature": [
+  "ru-tower",
+  "ru-arcade",
+  "ru-cross-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-7",
+   "bearing": 7,
+   "lengthM": 10.3,
+   "centre": [
+    4.7489155,
+    52.4103895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-284",
+   "bearing": 284,
+   "lengthM": 4.7,
+   "centre": [
+    4.748824,
+    52.4103715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-278",
+   "bearing": 278,
+   "lengthM": 4.6,
+   "centre": [
+    4.7487875,
+    52.4101865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-104",
+   "bearing": 104,
+   "lengthM": 4.2,
+   "centre": [
+    4.7489555,
+    52.4101795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_06-27-23_00981",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "ru-tower",
+     "kind": "tower",
+     "where": "slim brick front tower with a clock and two bell openings a side under a slate spire",
+     "approxSizeM": [
+      2.4,
+      24.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001721_pano_0001_011412",
+     "how": "South front"
+    },
+    {
+     "id": "ru-arcade",
+     "kind": "other",
+     "where": "stepped brick arcade of seven arches a side climbing under the gable",
+     "approxSizeM": [
+      11.3,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001721_pano_0001_011412",
+     "how": "South front"
+    },
+    {
+     "id": "ru-cross-gable",
+     "kind": "tower",
+     "where": "small gable with three niches and an iron cross over the second bay",
+     "approxSizeM": [
+      3.9,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001721_pano_0001_011412",
+     "how": "West side"
+    }
+   ]
+  },
+  {
+   "tag": "w05-104",
+   "bearing": 104,
+   "lengthM": 4.2,
+   "centre": [
+    4.7489635,
+    52.4102165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-284",
+   "bearing": 284,
+   "lengthM": 4.2,
+   "centre": [
+    4.748808,
+    52.4102995
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-284",
+   "bearing": 284,
+   "lengthM": 4.1,
+   "centre": [
+    4.748792,
+    52.410226
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-104",
+   "bearing": 104,
+   "lengthM": 4.1,
+   "centre": [
+    4.748972,
+    52.410253
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-284",
+   "bearing": 284,
+   "lengthM": 4.1,
+   "centre": [
+    4.7488,
+    52.410263
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-104",
+   "bearing": 104,
+   "lengthM": 4.1,
+   "centre": [
+    4.74898,
+    52.41029
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

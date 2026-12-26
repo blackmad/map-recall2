@@ -1,0 +1,42 @@
+{
+ "id": "lucaskerk-osdorp",
+ "name": "Sint-Lucaskerk (Ikeda Centre)",
+ "heightMetres": 16.5,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1965,
+ "surveyedSource": "BAG pand 0363100012124586 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012124586 Sint-Lucaskerk Osdorp (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#5f4640",
+  "greyBrick": "#7a6a58",
+  "stone": "#bfbcaf",
+  "concrete": "#aaa89e",
+  "white": "#c4c2b6",
+  "dark": "#5e5e58",
+  "glass": "#3f474b",
+  "green": "#64857c",
+  "slate": "#5d574d",
+  "pink": "#55534f",
+  "ochre": "#7d8384"
+ },
+ "attribution": {
+  "title": "Sint-Lucaskerk (Ikeda Centre)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.796013,
+  52.361452
+ ],
+ "partyWallBearings": [
+  162.2,
+  342.2
+ ],
+ "partyWallNote": "No neighbour: the two long striped walls are blind on the street photos (recording_2025-09-09_06-44-43_03853 for Osdorper Ban, TMX7316010203-002092_pano_0001_000980 over the hedge for the garden side)."
+}

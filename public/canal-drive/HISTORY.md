@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The church of Ruigoord, the Weerenkapel, Emilie Knappertstraat 49 and the Sint-Lucaskerk get real models (2026-12-26)
+
+- **Models:** `ruigoord-church` (Sint-Gertrudiskerk, 1894, 10,900 triangles), `weerenkapel` (Het Breed, Noord, 1969, 1,900), `emilie-knappertstraat-49` (Slotervaart, 1968, 2,200) and `lucaskerk-osdorp`
+  (now the Ikeda Centre, 1965, 6,100). Forty-two of the 392 are done. Sides measured on panoramas of 2019 to 2025 laid flat, roofs and towers on the national height scan.
+- **Ruigoord:** a photo of the tower from 10 m reads everything high up too large; heights over the gable are scaled by 0.89, set from the ridge and the tower eaves in the height scan. The north gable shows only between trees.
+- **Weerenkapel:** the roof stands 2.1 m out over two sides that are open from end to end, declared as `throughPassages` with the reason. The painted figures on the back wall are left out.
+- **Sint-Lucaskerk:** the striped walls are bands of wall in two shades side by side, not strips laid on the wall (those flicker). The backs of boards inside the wall counted as a second wall in front of the glass; they now end behind it.
+- **Far models:** Ruigoord keeps 2,000 triangles because the silhouette check protects its spire; caps on two Haarlemmerweg blocks, Kraaiennest 120 and the Bunk church went down to pay for it.
+
 ## Gunung Batu, the Herdenkingskerk, De Bron in Geuzenveld and Kraaiennest 120 get real models (2026-12-26)
 
 - **Models:** `kerk-jacques-perkstraat` (Gunung Batu, Geuzenveld, 1972, 2,000 triangles), `herdenkingskerk` (Postjesweg, 1964, 4,400), `de-bron-geuzenveld` (Willem Kloosstraat, 1967, 2,000) and

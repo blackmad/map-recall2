@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "weerenkapel",
+ "pand": "0363100012134386",
+ "brief": "scripts/landmarks/weerenkapel-brief.md",
+ "signature": [
+  "wk-roof",
+  "wk-strip",
+  "wk-name"
+ ],
+ "walls": [
+  {
+   "tag": "w01-214",
+   "bearing": 214,
+   "lengthM": 20.3,
+   "centre": [
+    4.9387545,
+    52.395223
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-304",
+   "bearing": 304,
+   "lengthM": 20.2,
+   "centre": [
+    4.9387115,
+    52.395349
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-34",
+   "bearing": 34,
+   "lengthM": 20.2,
+   "centre": [
+    4.938917,
+    52.395375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_13-10-01_00732",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "wk-roof",
+     "kind": "tower",
+     "where": "square flat roof with deep dark green boards, two metres over the walls on every side",
+     "approxSizeM": [
+      20.2,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_08-30-21_01971",
+     "how": "All round"
+    },
+    {
+     "id": "wk-strip",
+     "kind": "window-shape",
+     "where": "strip of glass between the white walls and the roof",
+     "approxSizeM": [
+      16.1,
+      0.85
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_08-30-21_01971",
+     "how": "All round"
+    },
+    {
+     "id": "wk-name",
+     "kind": "lettering",
+     "where": "WEERENKAPEL in grey letters on the white wall",
+     "approxSizeM": [
+      2,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-10_08-30-21_01971",
+     "how": "Het Breed"
+    }
+   ]
+  },
+  {
+   "tag": "w04-123",
+   "bearing": 123,
+   "lengthM": 20.2,
+   "centre": [
+    4.93896,
+    52.395249
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
