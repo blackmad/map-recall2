@@ -159,6 +159,10 @@ export function buildOve476Row(_w: number, _d: number, b: BuildingTools) {
     three(T, {more: big(T)}, {windows: [win(1.1, 1.15, 0.9, 3.1), win(2.98, 1.15, 0.9, 3.1)], doors: dk(4.1, 2, 0.85)}), three(T, {more: all(big(T), course([4.05], TRIM, 0.4, 0.14))}, {shops: [shop(0.4, 5.8, 'dark', 0.5, 3.0, 0.7)]}),
     three(T, {more: all(big(T), course([4.05], TRIM, 0.4, 0.14))}, {shops: [shop(0.4, 3.0, 'dark', 0.5, 3.0, 0.7), shop(3.3, 5.8, 'dark', 0.5, 3.0, 0.7)]}),
   ]);
+  // no. 476, the left half of the first front, its shop set back under the grey board
+  loose(b, STREET, [[[-31.36, 22.43], [-26.66, 20.46]]], [
+    {k: THIRD, S: storeys([4.15, 7.35, 10.65], [6.3, 9.6, 12.55]), e: 13.4, slope: roof(13.4, 0.15, 0.5), foot: 3.6, heads: ['arch', 'arch', 'flat'], deep: 15, bays: [{t: 0.75, w: 1.15}, {t: 2.55, w: 1.15}, {t: 4.3, w: 1.0, door: 0, wide: 1.4, floors: [0]}, {t: 4.3, w: 1.0, floors: [1, 2]}], more: cornice(13.4, 0.75, 0), g: {paint: [[0, 5.1]], col: GREY, shops: [shop(0.4, 4.7, GREY, 0.4, 2.8, 0.5)]}},
+  ]);
 }
 
 /* Nos. 488-494: a black-painted corner house of about 1908 and a low grey front with a white middle strip. */

@@ -34,6 +34,11 @@ export function buildOve219Row(_w: number, _d: number, b: BuildingTools) {
     {k: BROWN, S: storeys([5.8, 8.8], [8.0, 11.1]), e: 12.9, slope: roof(12.9, 0.35, 1.2), foot: 5.2, heads: ARCH, bays: at([1.13, 2.97], 1.3), more: all(cornice(12.9, 1.3, 1.1), keys([1.13, 2.97], [8.0, 11.1], 1.3), stoop(0.75, 0.85, 1.2, 4.5)), g: base(4.22, TRIM, {windows: [win(2.7, 1.3, 2.3, 4.6)]})},
     {k: BLACK, S: storeys([5.8, 8.8], [8.0, 11.1]), e: 12.9, slope: roof(12.9, 0.35, 1.2), foot: 5.2, heads: ARCH, bays: at([1.13, 2.97], 1.3), more: all(cornice(12.9, 1.3, 1.1), keys([1.13, 2.97], [8.0, 11.1], 1.3), course([5.15], TRIM, 0.16, 0.1)), g: {shops: [shop(0.4, 2.6, TRIM, 0.7, 3.6, 0.6)], doors: dk(3.0, 1, 0.9)}, doorTop: 3.6},
   ]);
+  // behind it on the side street: a wall painted all over, and a brick gate house with a carved gable
+  loose(b, STREET, [[[4.10, 3.55], [2.26, -0.99]], [[5.45, 6.60], [4.10, 3.55]]], [
+    {k: {...WHITE, wall: 'copper'}, S: [], e: 5.2, slope: roof(5.2, 0.05, 0.4), foot: 4.8, gutter: 'coping', bays: [], deep: 4.5, more: p => { for (const [t0, t1, y0, y1, c] of [[0.3, 2.3, 0.7, 2.3, TRIM], [2.6, 4.4, 0.9, 2.0, TERRA], [1.2, 3.2, 2.9, 3.9, TRIM]] as const) p.slab([[t0, y0 + 0.2], [t0 + 0.3, y0], [t1, y0 + 0.1], [t1 - 0.1, y1], [t0 + 0.2, y1 - 0.1]], 0, 0.015, c); }, g: {street: 'Anna van den Vondelstraat'}},
+    {k: RED, S: [], e: 4.2, slope: roof(4.2, 1.3, 1.6), foot: 3.6, gutter: 'coping', bays: [], deep: 3.5, tops: [{m: 1.67, half: [[1.62, 4.3], [0.05, 5.7]], w: 0.5, n: 0, y: [4.4, 5], hoist: false, coping: 'green'}], more: portal(1.67, 2.1, 3.0, 'green', true), g: {street: 'Anna van den Vondelstraat', doors: doors(0.67, 2, 'dark', 0.96)}, doorTop: 2.9},
+  ]);
 }
 
 /* Nos. 249-253 (1885): red brown brick banded in white all over, stone door cases, a gable at each end of the three. */
@@ -47,7 +52,7 @@ function gabled(W: number, extra: Partial<Line> = {}): Line {
 export function buildOve237Row(_w: number, _d: number, b: BuildingTools) {
   const white = {...WHITE, arch: 'white' as const}, eC = 13.5, sC = roof(eC, 0.35, 1.2), SC = storeys([5.1, 8.0, 10.9], [7.0, 10.0, 12.7]), T9 = [0.95, 2.48, 4.0];
   cornerBody(b, [[-59.3, 26.6], [-63.8, 14.2], [-67.8, 15.8]], 6, sC, WHITE); cornerBody(b, [[-48.88, 8.63], [-54.55, 10.66], [-49.8, 23.8]], 7, roof(13.2, 2.4, 1.8), RED);
-  loose(b, STREET, [[[-1.35, -10.69], [-5.76, -8.86]], [[-5.76, -8.86], [-10.17, -7.02]], [[-31.12, 2.0], [-37.54, 4.19]], [[-37.54, 4.19], [-43.84, 6.72]], [[-43.84, 6.72], [-48.88, 8.63]], [[-48.88, 8.63], [-54.55, 10.66]], [[-54.55, 10.66], [-49.8, 23.8]], [[-59.3, 26.6], [-63.8, 14.2]], [[-63.8, 14.2], [-67.8, 15.8]], [[-67.8, 15.72], [-72.70, 17.54]], [[-72.74, 17.58], [-77.36, 19.33]], [[-77.36, 19.33], [-81.24, 20.71]]], [
+  loose(b, STREET, [[[-1.35, -10.69], [-5.76, -8.86]], [[-5.76, -8.86], [-10.17, -7.02]], [[-31.12, 2.0], [-37.54, 4.19]], [[-37.54, 4.19], [-43.84, 6.72]], [[-43.84, 6.72], [-48.88, 8.63]], [[-48.88, 8.63], [-54.55, 10.66]], [[-54.55, 10.66], [-49.8, 23.8]], [[-59.3, 26.6], [-63.8, 14.2]], [[-63.8, 14.2], [-67.8, 15.8]], [[-67.8, 15.72], [-72.70, 17.54]], [[-72.74, 17.58], [-77.36, 19.33]], [[-77.36, 19.33], [-81.24, 20.71]], [[-55.79, 36.90], [-59.30, 26.61]]], [
     // nos. 237 and 239 (1878)
     {k: WHITE, S: storeys([4.6, 7.3], [6.4, 9.2]), e: 9.9, slope: roof(9.9, 1.2, 1.3), foot: 4.0, heads: FLAT, bays: [...on([0], at([0.9, 2.38, 3.85], 1.05)), ...on([1], at([1.6, 3.15], 1.1))], more: all(cornice(9.9, 0.25, 0), hoist(2.38, 9.9, 1.2, 0.9)), g: base(4.77, TRIM, {windows: [win(3.5, 1.8, 0.75, 3.6)], doors: dk(0.5, 2, 0.8)}), doorTop: 3.5},
     {k: BROWN, S: storeys([4.6], [6.4]), e: 7.9, slope: roof(7.9, 1.1, 1.1), foot: 4.1, heads: FLAT, bays: at([0.95, 2.38, 3.8], 1.05), more: all(cornice(7.9, 0.9, 0.8), hoist(2.38, 7.9, 1.3, 0.95)), g: base(4.78, TRIM, {shops: [shop(0.35, 3.5, TRIM, 0.5, 3.1, 0.6)], doors: dk(3.75, 1, 0.8)})},
@@ -64,6 +69,8 @@ export function buildOve237Row(_w: number, _d: number, b: BuildingTools) {
     {k: BROWN, S: storeys([4.95], [6.75]), e: 7.6, slope: roof(7.6, 1.4, 1.3), foot: 4.3, heads: ARCH, bays: at([1.45, 3.5], 1.25), more: all(cornice(7.6, 0.6, 0), balustrade(0.1, 5.1, 7.65, 0.7), roundHoist(2.6, 7.7, 1.8, 1.1)), g: base(5.22, 'dark', {shops: [shop(0.4, 3.8, 'dark', 0.6, 3.1, 0.6)], doors: dk(4.1, 1, 0.85)})},
     {k: BROWN, S: storeys([5.0, 8.1], [7.0, 10.0]), e: 11.75, slope: roof(11.75, 1.1, 1.1), foot: 4.4, heads: FLAT, bays: at(T9, 1.1), more: all(cornice(11.75, 1.15, 0), hoist(2.48, 11.75, 1.7, 1.05)), g: base(4.94, 'dark', {shops: [shop(1.25, 3.75, TRIM, 0.9, 3.4, 0.5)], doors: [...dk(0.25, 1, 0.8), ...dk(3.95, 1, 0.8)]})},
     {k: DARK, S: storeys([5.6, 8.65, 11.75, 14.8], [7.4, 10.5, 13.55, 16.1]), e: 16.6, slope: roof(16.6, 1.9, 1.9), foot: 4.7, heads: FLAT, gutter: 'coping', bays: [{t: 2.06, w: 1.85, floors: [3]}], tops: [{m: 2.06, half: [[2.0, 16.7], [2.0, 16.9], [0.12, 19.0]], n: 0, y: [17, 18], hoist: false, coping: 'dark'}], more: all(...[5.6, 8.65, 11.75].map(y => bay(b, WHITE, [[0.75, 0], [1.2, 0.6], [2.9, 0.6], [3.37, 0]], [[y, y + 1.75]], y - 0.35, y + 2.15)), course([4.45], TRIM, 0.14, 0.4)), g: base(4.12, 'dark', {shops: [shop(0.4, 2.4, 'dark', 0.5, 3.0, 0.6)], doors: doors(2.8, 1, 'red', 0.95)})},
+    // the low black shed behind no. 255
+    {k: BLACK, S: [], e: 3.0, slope: roof(3.0, 0.15, 0.4), foot: 2.8, gutter: 'coping', bays: [], deep: 6, more: p => p.box(0, 10.87, 2.75, 3.0, 0, 0.08, TRIM), g: {street: 'Gerard Brandtstraat', windows: [win(2.3, 1.4, 0.9, 2.2)], doors: dk(7.4, 1, 0.9)}},
   ]);
 }
 

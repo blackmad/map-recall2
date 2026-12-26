@@ -275,11 +275,6 @@ export interface Renderer {
   ): void;
   drawSkidMarks(particles: ParticleSystem, camera: Camera): void;
   drawParticles(particles: ParticleSystem, camera: Camera): void;
-  /** The boat glyph. */
-  drawFerry?(car: unknown, camera: Camera): void;
-  drawCar(car: unknown, camera: Camera): void;
-  /** The bike/car glyph. */
-  drawPlayerCar(car: unknown, camera: Camera): void;
 }
 
 export interface VectorMap {

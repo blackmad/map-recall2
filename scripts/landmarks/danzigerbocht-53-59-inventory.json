@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerbocht-53-59",
+ "pand": "0363100012154507",
+ "brief": "scripts/landmarks/danzigerbocht-53-59-brief.md",
+ "signature": [
+  "db55-band"
+ ],
+ "walls": [
+  {
+   "tag": "w01-27",
+   "bearing": 27,
+   "lengthM": 48.4,
+   "centre": [
+    4.8759705,
+    52.3960083
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00049",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-207",
+   "bearing": 207,
+   "lengthM": 39.6,
+   "centre": [
+    4.8758235,
+    52.3959157
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "db55-band",
+     "kind": "other",
+     "where": "dark band with windows over the brick",
+     "approxSizeM": [
+      48,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_11_11_01_00053",
+     "how": "zones"
+    }
+   ]
+  },
+  {
+   "tag": "w03-117",
+   "bearing": 117,
+   "lengthM": 13.7,
+   "centre": [
+    4.8762441,
+    52.3958567
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_003329",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-297",
+   "bearing": 297,
+   "lengthM": 13.7,
+   "centre": [
+    4.8756075,
+    52.3960498
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-207",
+   "bearing": 207,
+   "lengthM": 8.7,
+   "centre": [
+    4.8761418,
+    52.3958191
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

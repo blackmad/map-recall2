@@ -15,6 +15,7 @@
  * On by default; `?homeRooms=0` (global `__canalRecallHomeRooms`, env HOME_ROOMS=0) leaves the shader text as it was before.
  */
 import { HOME_ART_GLSL } from './homeArt.ts';
+import { HOME_GRAND_GLSL } from './homeGrand.ts';
 
 type FlagGlobals = { __canalRecallHomeRooms?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
@@ -37,6 +38,9 @@ export const HOME_ROOMS = homeRoomsOn();
  */
 export const HOME_ROOM = { paneM: 0.75, paneFadeM: 0.1, px: 18, pxFade: 26, reflMin: 0.05, reflGain: 1.4, roomM: 6.4, sideM: 0.8, depthM: [3.8, 5.2], shut: 0.14, light: 0.72 } as const;
 
+/** What a grand room (look/homeGrand.ts) adds to the ordinary one, in metres, and the share of those houses that leave their panes uncovered: the rooms bring curtains of their own on the garden side. */
+export const GRAND_ROOM = { riseM: 0.4, deepM: 0.6, open: 0.75 } as const;
+
 const f = (v: number) => v.toFixed(4);
 
 /**
@@ -48,15 +52,21 @@ export const NO_HOME_MARK = [1, 2, 3] as const;
 export const markNoHome = (rgb: readonly [number, number, number]): [number, number, number] =>
   rgb.map((v, i) => (Math.max(0, Math.min(255, Math.round(v))) & ~3) + NO_HOME_MARK[i]) as [number, number, number];
 export const marksNoHome = (rgb: readonly number[]): boolean => NO_HOME_MARK.every((m, i) => (Math.round(rgb[i]) & 3) === m);
+/** A home with a grand room (look/homeGrand.ts, chosen by look/grandHomes.ts) carries another mark in the same bits. */
+export const GRAND_MARK = [2, 3, 1] as const;
+export const markGrand = (rgb: readonly [number, number, number]): [number, number, number] =>
+  rgb.map((v, i) => (Math.max(0, Math.min(255, Math.round(v))) & ~3) + GRAND_MARK[i]) as [number, number, number];
+export const marksGrand = (rgb: readonly number[]): boolean => GRAND_MARK.every((m, i) => (Math.round(rgb[i]) & 3) === m);
 
 /** Globals the chunk's glass block fills in before it calls cityGlassView: metres along the house's wall, half the pane's height. */
 export const HOME_ROOM_DECLS = /* glsl */ `
-float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0;`;
+float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0, cityGrand = 0.0;`;
 /** ...from the same derivatives as the pane (cityLook.ts glassViewEmissive): cityMu metres per facade u, cityPV per v. */
 export const HOME_ROOM_SET = `
     cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);
-    vec3 cityMark = abs(mod(floor(vAccent * 255.0 + 0.5), 4.0) - vec3(${NO_HOME_MARK.map(v => `${v}.0`).join(', ')}));
-    cityNoHome = cityMark.x + cityMark.y + cityMark.z < 0.5 ? 1.0 : 0.0;`;
+    vec3 cityMark = mod(floor(vAccent * 255.0 + 0.5), 4.0);
+    cityNoHome = distance(cityMark, vec3(${NO_HOME_MARK.map(v => `${v}.0`).join(', ')})) < 0.5 ? 1.0 : 0.0;
+    cityGrand = distance(cityMark, vec3(${GRAND_MARK.map(v => `${v}.0`).join(', ')})) < 0.5 ? 1.0 : 0.0;`;
 
 /** What a room can be: names for the preview page (scripts/home-rooms), in the order of the shader's numbers. */
 export const HOME_TASTE = {
@@ -306,6 +316,7 @@ vec3 homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
   c *= glow > 0.5 ? vec3(1.0) : mix(1.0, 0.50, smoothstep(0.0, D, hp.z)) * vec3(0.66, 0.66, 0.67) + 0.5 / (0.6 + dot(hl, hl)) * vec3(0.95, 0.72, 0.42);
   return c;
 }
+${HOME_GRAND_GLSL}
 /** Plants on the window sill, in front of everything. */
 vec3 homeSill(vec3 c, vec3 ro, vec3 rd, float sill, float house) {
   float ts = 0.16 / rd.z, sxp = ro.x + rd.x * ts, pc = floor(sxp / 0.62), ph = homeHash(pc, house + 2.0);
@@ -323,7 +334,7 @@ vec3 homeSill(vec3 c, vec3 ro, vec3 rd, float sill, float house) {
   return leaf < 0.0 ? mix(vec3(0.03, 0.13, 0.04), vec3(0.17, 0.40, 0.09), tone) * 0.85 : c;
 }
 vec3 homeRay(vec3 rd) { return vec3(abs(rd.x) < 1e-3 ? 1e-3 : rd.x, abs(rd.y) < 1e-3 ? 1e-3 : rd.y, max(rd.z, 0.08)); }
-vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp) {
+vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp, float grand) {
   float sill = halfH > 0.95 ? 0.42 : 0.72, H = 2.0 * halfH + sill + 0.34, D = mix(${f(HOME_ROOM.depthM[0])}, ${f(HOME_ROOM.depthM[1])}, homeHash(house, 1.0));
   vec3 ro = vec3(x, y + halfH + sill, 0.0); rd = homeRay(rd);
   // The room behind this stretch of the front: most houses are one room wide.
@@ -331,7 +342,9 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
   vec3 o = vec3(ro.x - at * ${f(HOME_ROOM.roomM)} - ${f(HOME_ROOM.sideM)}, ro.yz), r = rd;
   // Half the rooms are the other way round.
   if (homeHash(house, at + 50.0) < 0.5) { o.x = ${f(HOME_ROOM.roomM - 2 * HOME_ROOM.sideM)} - o.x; r.x = -r.x; }
-  vec3 c = homeRoomDraw(o, r, H, D, homeTasteOf(house, at), fract(house + at * 0.37), mpp);
+  // A grand room is ${GRAND_ROOM.riseM} m higher and ${GRAND_ROOM.deepM} m deeper than the ordinary one behind the same window.
+  vec3 c = grand > 0.5 ? homeGrandDraw(o, r, H + ${f(GRAND_ROOM.riseM)}, D + ${f(GRAND_ROOM.deepM)}, homeTasteOf(house, at), fract(house + at * 0.37), mpp)
+    : homeRoomDraw(o, r, H, D, homeTasteOf(house, at), fract(house + at * 0.37), mpp);
   return homeSill(c, ro, rd, sill, house);
 }`;
 
@@ -347,12 +360,13 @@ export const homeRoomView = (P: { kindsPlain: readonly number[]; kindsMuntin: re
     float homeY = qa.y * cityHomeHalfH;
     vec3 homeC = homeHash(house, 40.0) < ${f(HOME_ROOM.shut)}
       ? vec3(0.60, 0.57, 0.51) * (1.0 - 0.10 * (1.0 - smoothstep(0.1, 0.2, fract(homeY / 0.05))) * (1.0 - smoothstep(0.008, 0.025, qa.w)))
-      : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w);
+      : cityHomeRoom(cityHomeX, homeY, cityHomeHalfH, vec3(gvX, gvY, gvZ), house, qa.w, cityGrand);
     roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
     R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
     float homeKind = fract(hash * 5.31);
     vec2 homeNet = muntin > 0.5 ? vec2(${f(P.kindsMuntin[0])}, ${f(P.kindsMuntin[1])}) : vec2(${f(P.kindsPlain[0])}, ${f(P.kindsPlain[1])});
     if (homeK > 0.5 && homeKind >= homeNet.x && homeKind < homeNet.y) s = 1.0;
+    if (homeK > 0.5 && cityGrand > 0.5 && homeHash(house, 41.0) < ${f(GRAND_ROOM.open)}) s = 1.0;
   }`;
 
 /** A blind in front of an open room is rolled up into the top quarter of the pane, clear of the lamps. */

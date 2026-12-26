@@ -55,12 +55,21 @@ vec3 facing(ivec2 p, vec3 c) {
   return dot(n, c) > 0.0 ? -n : n;
 }`;
 
+/**
+ * A wall with fine relief (the 2.6 cm ribs of the hall at Haparandaweg 57, slats, boarding) is one flat surface to this
+ * pass. The ribs stand 5 cm proud of the wall. The few pixels between neighbours fell now on a rib and now beside it, so the normal swung by 30 degrees from one
+ * small pixel to the next and the shade drew dark rings that moved with the rider (ride note d8fff53b, "moire banding").
+ * Where the surface RELIEF_REACH_M either way lies within RELIEF_M of one plane, the normal is that plane's.
+ */
+export const RELIEF_M = 0.08, RELIEF_REACH_M = 0.3;
+
 const OCCLUSION = `${COMMON}
 #define NEAR ${NEAR_SAMPLES}
 uniform float uReach;
 uniform float uPxPerM;
 uniform float uNear;
 uniform float uNearReach;
+uniform bool uRelief;
 out vec4 o;
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy) * uStep;
@@ -69,6 +78,19 @@ void main() {
   float dist = length(c);
   if (dist > ${FADE_M[1].toFixed(1)}) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   vec3 n = facing(p, c);
+  // Nearer than about 1.7 m a rib is many pixels wide and the pixels beside this one are right.
+  int wide = int(uPxPerM * ${RELIEF_REACH_M.toFixed(2)} / dist);
+  if (uRelief && wide > 2 && float(wide) < uSize.y * 0.12) {
+    vec3 r = worldAt(p + ivec2(wide, 0)) - c, l = worldAt(p - ivec2(wide, 0)) - c, u = worldAt(p + ivec2(0, wide)) - c, b = worldAt(p - ivec2(0, wide)) - c;
+    vec3 m = normalize(cross(r - l, u - b));
+    vec4 off = abs(vec4(dot(r, m), dot(l, m), dot(u, m), dot(b, m)));
+    if (dot(m, c) > 0.0) m = -m;
+    if (max(max(off.x, off.y), max(off.z, off.w)) < ${RELIEF_M.toFixed(2)} && dot(m, n) < 0.98) {
+      // The side of a shallow recess looks another way than its wall too, and rightly: its own plane goes on for a few pixels, a rib's edge does not.
+      vec4 on = abs(vec4(dot(worldAt(p + ivec2(4, 0)) - c, n), dot(worldAt(p - ivec2(4, 0)) - c, n), dot(worldAt(p + ivec2(0, 4)) - c, n), dot(worldAt(p - ivec2(0, 4)) - c, n)));
+      if (max(min(on.x, on.y), min(on.z, on.w)) > 0.01) n = m;
+    }
+  }
   float px = min(uPxPerM * uReach / dist, uSize.y * 0.25);
   if (px < 2.0) { o = vec4(1.0, 0.0, 0.0, 0.0); return; }
   float turn = fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) * 6.2831853;
@@ -163,6 +185,8 @@ export interface ContactAoOptions {
   near?: number; nearM?: number;
   /** Light on corners that stand proud, a share of the colour under it (0 none). */
   proud?: number;
+  /** false: fine ribs on a wall draw rings again, as before 25 Dec 2026 (`?wallRelief=0`, to compare). */
+  relief?: boolean;
 }
 
 interface Resources {
@@ -280,6 +304,7 @@ export class ContactAo {
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uPxPerM'), pxPerM);
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNear'), options.near || options.proud ? Math.max(options.near ?? 0, 1e-4) : 0);
     gl.uniform1f(gl.getUniformLocation(r.occlusion, 'uNearReach'), options.nearM ?? 0.4);
+    gl.uniform1i(gl.getUniformLocation(r.occlusion, 'uRelief'), options.relief === false ? 0 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.activeTexture(gl.TEXTURE1); gl.bindSampler(1, null);
     for (const [from, to, x, y] of [[r.open, r.acrossFbo, 1, 0], [r.across, r.openFbo, 0, 1]] as const) {

@@ -127,7 +127,8 @@ function square131(b: BuildingTools, decal: Decal) {
   for (const [t, w] of [[1.05, 1.45], [3.52, 3.1], [5.4, 0.5], [6.3, 1.1]]) opening(b, G, t, 2.62, w, 1.52, {depth: 0.15, edge: 0.05});
   // the porch: two white doors under a row of panes
   wall(b, fr([7.15, 0], [7.15, 1.2]), 0, BAND, 'stone'); wall(b, fr([13.62, 1.2], [13.62, 0]), 0, BAND, 'stone');
-  const B = face(P, 0.02, BAND, 'stone'); capUp(b, [[7.15, 0], [13.62, 0], [13.62, 1.2], [7.15, 1.2]], 0.02, 'concrete');
+  // its floor level with the square's pavement, which stops at the building's outline: lower, it was a pit (2026-12-26)
+  const B = face(P, 0.02, BAND, 'stone'); capUp(b, [[7.15, 0], [13.62, 0], [13.62, 1.2], [7.15, 1.2]], 0.16, 'concrete');
   addPolys(b, S.f, [{pts: [[7.15, BAND, 0], [13.62, BAND, 0], [13.62, BAND, -1.2], [7.15, BAND, -1.2]]}], 'stone');
   opening(b, B, 1.5, 2.6, 2.8, 1.7, {depth: 0.14, edge: 0.06, cols: 4, rows: 2, bar: 0.06}); opening(b, B, 4.4, 2.6, 1.9, 1.7, {depth: 0.14, edge: 0.06, cols: 3, rows: 2});
   opening(b, B, 0.4, 0.35, 0.65, 1.85, {depth: 0.14, edge: 0.06, bars: [0.5]}); opening(b, B, 1.5, 0.05, 1.3, 2.2, {depth: 0.14, edge: 0.13, cols: 2, bar: 0.18}); opening(b, B, 2.65, 0.35, 0.65, 1.85, {depth: 0.14, edge: 0.06, bars: [0.5]});
