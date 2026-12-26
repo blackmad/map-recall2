@@ -9,10 +9,11 @@
 // ground and the buildings.
 
 import * as THREE from 'three';
-import { decodeOverview, STREET_CLASSES, type OverviewData, type OverviewFile, type StreetClass } from '../ownMap/overviewFormat';
+import { decodeOverview, openOverview, STREET_CLASSES, type OverviewData, type OverviewFile, type StreetClass } from '../ownMap/overviewFormat';
 import { fillMaterial, lineMaterial, handover, railLineMaterial, railViewport } from '../ownMap/layers';
 import { overviewRecipes, railGroups, type BuiltOverviewGeometry, type GeometryArrays } from '../ownMap/overviewArrays';
-import { overviewText } from '../ownMap/overviewPool';
+import { overviewFromPool, overviewText } from '../ownMap/overviewPool';
+import { awaitWorkerPool } from './workerPool';
 import type { CellTile } from '../ownGround/cellTiles';
 import { interpolateStops, LANDUSE_STYLE, MIN_LINE_PX, overviewRailFlag, PALETTE, PIER_STYLE, RAIL_LINE_STYLE, RAIL_STYLE, RAIL_TUNNEL_STYLE, railLinePx, STREET_STYLE, type Stops } from '../ownMap/style';
 import type { RailKind } from '../ownMap/overviewFormat';
@@ -43,6 +44,18 @@ export async function fetchOverviewBytes(extractRoot: string): Promise<Uint8Arra
   const r = await fetch(`${extractRoot}/own-map-v1/overview.json.gz`);
   if (!r.ok) throw new Error(`own-map overview: ${r.status}`);
   return new Uint8Array(await r.arrayBuffer());
+}
+
+/**
+ * The overview's data and its geometry, both made in a pool worker (ownMap/overviewPool.ts) so that the page never holds
+ * the parsed file; without a pool, or if the worker fails, the data is decoded here and the layer builds the geometry.
+ * A function of its own: the layer's callbacks live all ride long and must not keep the file's bytes with them.
+ */
+export async function loadOverviewParts(extractRoot: string): Promise<{ data: OverviewData; prebuilt: readonly BuiltOverviewGeometry[] | null }> {
+  const bytes = await fetchOverviewBytes(extractRoot);
+  // The facades layer owns the pool's stamped URL and loads in parallel: wait for its decision instead of racing it.
+  const made = await overviewFromPool(await awaitWorkerPool(), bytes, overviewTileGrid(), OVERVIEW_TILE_MIN_TRIANGLES);
+  return made ? { data: openOverview(made.packed), prebuilt: made.built } : { data: await decodeOverviewBytes(bytes), prebuilt: null };
 }
 
 /** A geometry over these arrays (overviewArrays.ts): the attributes, index and bounding sphere polygonGeometry / lineGeometry make. */
@@ -167,7 +180,7 @@ export class OverviewLayer implements FrameParticipant {
     // water, which then failed the depth test: at zoom 14.2 (presence 0.11) the view showed the clear colour through
     // a 10 % ground, ΔE>20 on 17.7 % of the frame (overview-transition:101 under ?engine=own).
     this.root.renderOrder = OVERVIEW_GROUP_ORDER;
-    this.water = new WaterIndex(data.water, data.underBridges);
+    this.water = new WaterIndex(data.waterStore, data.underBridges);
     for (const r of overviewRecipes(data)) this.recipes.set(r.id, r.make);
     for (const g of prebuilt ?? []) if (this.recipes.has(g.id)) this.prebuilt.set(g.id, g);
     this.land = new THREE.Mesh(this.built('land'), fillMaterial(PALETTE.land, OVERVIEW_Z));
@@ -227,6 +240,8 @@ export class OverviewLayer implements FrameParticipant {
       }
       this.spanned.push({ owner, meshes, line: !!geo.getAttribute('aDir') });
     }
+    // The spans hold their own ranges: the pool's index copies (9 MB) are done with.
+    this.preTiles.clear();
   }
 
   /** The A/B for span culling (the census, specs): off draws every geometry whole. */

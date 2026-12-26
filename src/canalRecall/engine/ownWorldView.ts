@@ -45,9 +45,7 @@ import { RiderCoverTracker } from './riderCover';
 import { markLoadStep } from '../loadSteps';
 import { idleScheduler } from './idleBoxGrid';
 import { coverRouteFlag, footprintContains, routeAheadPoints, type LngLat as CoverLngLat } from '../coveredPassage';
-import { decodeOverviewBytes, fetchOverviewBytes, OverviewLayer, overviewTileGrid, OVERVIEW_TILE_MIN_TRIANGLES } from './overviewLayer';
-import { overviewFromPool } from '../ownMap/overviewPool';
-import { awaitWorkerPool } from './workerPool';
+import { loadOverviewParts, OverviewLayer } from './overviewLayer';
 import type { JumpOptions, ScreenPoint, WorldCamera, WorldViewOracles } from './worldViewApi';
 import { FlatLines, type LngLatLine } from './overlays/flatLines';
 import { FarShells, farCellOrigin, farShellsEnabled } from './farShells';
@@ -789,19 +787,12 @@ export class OwnWorldView implements WorldViewOracles {
 
   private async loadOverview(): Promise<void> {
     try {
-      // The geometry is built in the worker pool from a copy of the bytes while this thread decodes its own copy for
-      // the water index and the labels (ownMap/overviewPool.ts, #129: 184 ms of boot -> submit); without a pool, or if
-      // the worker fails, it is built here as before.
-      const bytes = await fetchOverviewBytes(this.absoluteExtractRoot());
-      // The facades layer owns the pool's stamped URL and loads in parallel: wait for its decision instead of racing it.
-      const pooled = awaitWorkerPool().then(pool => overviewFromPool(pool, bytes, overviewTileGrid(), OVERVIEW_TILE_MIN_TRIANGLES));
-      const data = await decodeOverviewBytes(bytes);
-      const prebuilt = await pooled;
+      const { data, prebuilt } = await loadOverviewParts(this.absoluteExtractRoot());
       this.status.overviewBuilt = prebuilt ? 'pool' : 'main';
       this._overview = new OverviewLayer(data, { center: () => this.camera.center(), zoom: () => this.camera.zoom(), rider: () => this.lastSubject, ground: () => (this._ownGround?.ready && this._ownGround.coversRect ? this._ownGround : null), repaint: () => this.host.triggerRepaint(), viewport: () => this.host.viewport() }, prebuilt);
       // First in the main pass, under every 3D participant.
       this._sharedFrame.register('engine-overview', this._overview, { order: -100 });
-      this.status.overview = { water: data.water.length, parks: data.parks.length, streets: data.streets.length };
+      this.status.overview = { water: data.waterStore.length, parks: data.parks.length, streets: data.streets.length };
       this._labels.setOverview(data);
       this._overview.setTheme(this.theme);
       if (this._tileFeatures.length) this._overview.setFootprints(this._tileFeatures as never);

@@ -179,7 +179,7 @@ test('A guest: first visit landing → Start a ride → question → arrival →
   await page.waitForTimeout(2000);
   await snap(page, 'A', '01-landing-guest', true);
   await page.screenshot({ path: `${OUT}/A-01b-landing-guest-full-${dev()}.png`, fullPage: true });
-  fact('A', 'landing', { returningSlot: await page.locator('#landing-returning-slot').isVisible(), toast: await page.locator('#whats-new-toast').isVisible().catch(() => false), daily: await page.locator('[data-landing-go="daily"]').count() });
+  fact('A', 'landing', { returning: await page.locator('html.landing-returning').count(), toast: await page.locator('#whats-new-toast').isVisible().catch(() => false), daily: await page.locator('[data-landing-go="daily"]').count() });
   const start = page.locator('a.stamp', { hasText: /Start a ride|Ride/ }).first();
   const href = await start.getAttribute('data-dev-href').catch(() => null);
   await page.goto(`/canal-drive/${(href || './').replace(/^\.\//, '')}`);
@@ -241,12 +241,11 @@ test('B returning: landing hook → Today’s ride → arrival → What’s New'
     for (const [k, v] of Object.entries(data)) localStorage.setItem(k, v);
   }, entries);
   await page.goto('/canal-drive/landing.html');
-  await expect(page.locator('[data-landing-card]').first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('[data-landing-go]').first()).toBeVisible({ timeout: 20_000 });
   await page.waitForTimeout(1000);
   await snap(page, 'B', '01-landing-returning', true);
   fact('B', 'landing', {
-    stats: await page.locator('[data-landing-stats]').innerText().catch(() => null),
-    cards: await page.locator('[data-landing-card]').allInnerTexts(),
+    words: await page.locator('.hero-words').innerText(),
     toast: await page.locator('#whats-new-toast').innerText().catch(() => null),
     taps: await page.locator('[data-landing-go], #whats-new-toast a, #whats-new-toast button').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { t: (e.textContent || '').trim(), w: Math.round(r.width), h: Math.round(r.height) }; })),
   });
