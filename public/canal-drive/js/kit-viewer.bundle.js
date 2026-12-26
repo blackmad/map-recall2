@@ -1833,7 +1833,7 @@
   var CHIMNEY_CAP_HEX = "#d9d3c7";
   function chimneyStack(s2, ch, f8, e, T, cap2) {
     const hw = Math.max(0.2, ch.widthM / 2), uf = f8 - e * 0.12, ub = f8 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap2 - 0.4), z1 = ch.topM;
-    const box = (zb, zt, grow, hex) => {
+    const box2 = (zb, zt, grow, hex) => {
       const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
       s2.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
       s2.quad([b, w, zb], [b, -w, zb], [b, -w, zt], [b, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex);
@@ -1841,8 +1841,8 @@
       s2.quad([a, w, zb], [b, w, zb], [b, w, zt], [a, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 1, 0], hex);
       s2.quad([a, -w, zt], [a, w, zt], [b, w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
     };
-    box(z0, z1 - 0.12, 0, CHIMNEY_HEX);
-    box(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
+    box2(z0, z1 - 0.12, 0, CHIMNEY_HEX);
+    box2(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
   }
   function tracedLights(s2, lights, prof, f8, e, trimHex) {
     const fr = 0.07;
@@ -2537,10 +2537,10 @@
     const add2 = (x, y) => pts.push([x, Math.max(y, slope(x) + 0.04)]);
     const mirror = (left) => {
       const right = left.slice(0, -1).reverse().map(([x, y]) => [-x, y]);
-      const all = [...left, ...right];
-      all[0] = [all[0][0], 0];
-      all[all.length - 1] = [all[all.length - 1][0], 0];
-      return dedupe(all);
+      const all2 = [...left, ...right];
+      all2[0] = [all2[0][0], 0];
+      all2[all2.length - 1] = [all2[all2.length - 1][0], 0];
+      return dedupe(all2);
     };
     const N2 = 10;
     if (shape === "plain") {
@@ -2569,7 +2569,7 @@
         left.push([x1, prev]);
       }
       const right = left.slice(0, -1).reverse().map(([x, y]) => [-x, y]);
-      return dedupe([...left, ...right].map(([x, y], i, all) => [x, i === 0 || i === all.length - 1 ? 0 : y]));
+      return dedupe([...left, ...right].map(([x, y], i, all2) => [x, i === 0 || i === all2.length - 1 ? 0 : y]));
     }
     if (shape === "neck") {
       const top2 = roofRiseM * 1.45 + 0.7, neck = half * 0.42, shoulder = roofRiseM * 0.62;
@@ -2691,38 +2691,38 @@
   var ORNATE_STONE = "#e6e0d2";
   var HOIST_HEX = "#3b2f27";
   function rowDormerDress(s2, d, P2, n, b0, b1, zb, zt, ph, trim) {
-    const f8 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
+    const f8 = d.pf + 0.02, o = 0.1, box2 = (a0, a1, c0, c1, z0, z1, hex = trim) => {
       s2.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
       s2.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
       for (const [c3, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(a0, c3, z0), P2(a1, c3, z0), P2(a1, c3, z1), P2(a0, c3, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
     };
     if (d.kind === "plain") {
-      box(d.pf - 0.1, f8 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
+      box2(d.pf - 0.1, f8 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
       if (d.hoist && d.kitHoist) {
-        box(d.pf - 0.2, f8 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
-        box(f8 + 0.72, f8 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
+        box2(d.pf - 0.2, f8 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
+        box2(f8 + 0.72, f8 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
       }
       return;
     }
     if (d.kind !== "pediment" && d.kind !== "ornate-pinnacle") return;
     if (d.kind === "ornate-pinnacle") {
       const S = ORNATE_STONE, c3 = d.c, half = (b1 - b0) / 2 + 0.16;
-      box(d.pf - 0.1, f8 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
-      box(d.pf - 0.1, f8 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
-      box(d.pf - 0.1, f8 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
+      box2(d.pf - 0.1, f8 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
+      box2(d.pf - 0.1, f8 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
+      box2(d.pf - 0.1, f8 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
       let z = zt + 0.12;
       for (const [k, hh] of [[1, 0.24], [0.72, 0.22], [0.46, 0.2]]) {
-        box(d.pf - 0.1, f8 + 0.08, c3 - half * k, c3 + half * k, z, z + hh, S);
+        box2(d.pf - 0.1, f8 + 0.08, c3 - half * k, c3 + half * k, z, z + hh, S);
         z += hh;
       }
-      box(d.pf - 0.1, f8 + o, c3 - half * 0.56, c3 + half * 0.56, z, z + 0.08, S);
-      box(d.pf - 0.06, f8 + 0.06, c3 - 0.08, c3 + 0.08, z + 0.08, z + 0.32, S);
-      box(d.pf - 0.06, f8 + 0.07, c3 - 0.12, c3 + 0.12, z + 0.32, z + 0.38, S);
+      box2(d.pf - 0.1, f8 + o, c3 - half * 0.56, c3 + half * 0.56, z, z + 0.08, S);
+      box2(d.pf - 0.06, f8 + 0.06, c3 - 0.08, c3 + 0.08, z + 0.08, z + 0.32, S);
+      box2(d.pf - 0.06, f8 + 0.07, c3 - 0.12, c3 + 0.12, z + 0.32, z + 0.38, S);
       return;
     }
-    box(d.pf - 0.1, f8 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
-    box(d.pf - 0.1, f8 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
-    box(d.pf - 0.1, f8 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
+    box2(d.pf - 0.1, f8 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
+    box2(d.pf - 0.1, f8 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
+    box2(d.pf - 0.1, f8 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
     const apex = zt + 0.1 + ph + 0.08, c2 = d.c;
     for (const [c0, c1] of [[b0 - 0.14, c2], [c2, b1 + 0.14]]) {
       const z0 = c0 < c2 ? zt + 0.1 : apex, z1 = c0 < c2 ? apex : zt + 0.1;
@@ -2738,7 +2738,7 @@
       beam(d.pf - 0.2, f8 + 0.9, c2 - 0.11, c2 + 0.11, apex - 0.5, apex - 0.28);
       beam(f8 + 0.72, f8 + 0.86, c2 - 0.05, c2 + 0.05, apex - 0.85, apex - 0.5);
     }
-    box(d.pf - 0.05, f8 + o, c2 - 0.05, c2 + 0.05, apex + 0.08, apex + 0.38);
+    box2(d.pf - 0.05, f8 + o, c2 - 0.05, c2 + 0.05, apex + 0.08, apex + 0.38);
   }
   function chimney(s2, plan, L, W3, R, surf) {
     if (plan.chimney === false || hash01(`${plan.seed}:chim`) >= 0.62) return;
@@ -6244,11 +6244,11 @@
     const hint = [n[0], n[1], 0];
     for (let k = 1; k + 1 < pts.length; k++) sink.tri(at(pts[0]), at(pts[k]), at(pts[k + 1]), [0, 0], [1, 0], [1, 1], "flat", hex, hint);
   }
-  function opening(sink, o, t, n, s2, row, glass, frame, sash) {
-    const head = row.head ?? "round", w = row.widthM;
-    if (frame) wallPolygon(sink, o, t, n, OFF.frame, openingOutline(s2 - w / 2 - 0.18, s2 + w / 2 + 0.18, row.z0 - 0.15, row.z1 + 0.18, head), frame);
-    wallPolygon(sink, o, t, n, OFF.glass, openingOutline(s2 - w / 2, s2 + w / 2, row.z0, row.z1, head), glass);
-    if (sash) sashBars(sink, o, t, n, s2 - w / 2, s2 + w / 2, row.z0, head === "flat" ? row.z1 : Math.min(row.z1, row.z0 + Math.max(0, row.z1 - row.z0 - w / 2)), sash);
+  function opening(sink, o, t, n, s2, row2, glass, frame, sash) {
+    const head = row2.head ?? "round", w = row2.widthM;
+    if (frame) wallPolygon(sink, o, t, n, OFF.frame, openingOutline(s2 - w / 2 - 0.18, s2 + w / 2 + 0.18, row2.z0 - 0.15, row2.z1 + 0.18, head), frame);
+    wallPolygon(sink, o, t, n, OFF.glass, openingOutline(s2 - w / 2, s2 + w / 2, row2.z0, row2.z1, head), glass);
+    if (sash) sashBars(sink, o, t, n, s2 - w / 2, s2 + w / 2, row2.z0, head === "flat" ? row2.z1 : Math.min(row2.z1, row2.z0 + Math.max(0, row2.z1 - row2.z0 - w / 2)), sash);
   }
   var SASH_BAR_M = 0.08;
   function sashBars(sink, o, t, n, s0, s1, z0, z1, sash) {
@@ -6278,14 +6278,14 @@
     }
     wallPolygon(sink, o, t, n, OFF.tracery, disc2(r * 0.26, 8), stone);
   }
-  function ribbon(sink, e, row, glass, frame) {
+  function ribbon(sink, e, row2, glass, frame) {
     const inset = Math.min(0.6, e.len * 0.1), s0 = inset, s1 = e.len - inset, f8 = 0.1;
-    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f8, row.z0 - f8], [s1 + f8, row.z0 - f8], [s1 + f8, row.z1 + f8], [s0 - f8, row.z1 + f8]], frame);
-    wallPolygon(sink, e.o, e.t, e.n, OFF.glass, [[s0, row.z0], [s1, row.z0], [s1, row.z1], [s0, row.z1]], glass);
-    const n = Math.max(1, Math.round((s1 - s0) / row.bayM));
+    wallPolygon(sink, e.o, e.t, e.n, OFF.frame, [[s0 - f8, row2.z0 - f8], [s1 + f8, row2.z0 - f8], [s1 + f8, row2.z1 + f8], [s0 - f8, row2.z1 + f8]], frame);
+    wallPolygon(sink, e.o, e.t, e.n, OFF.glass, [[s0, row2.z0], [s1, row2.z0], [s1, row2.z1], [s0, row2.z1]], glass);
+    const n = Math.max(1, Math.round((s1 - s0) / row2.bayM));
     for (let k = 1; k < n; k++) {
       const s2 = s0 + (s1 - s0) * k / n;
-      wallPolygon(sink, e.o, e.t, e.n, OFF.tracery, [[s2 - 0.05, row.z0], [s2 + 0.05, row.z0], [s2 + 0.05, row.z1], [s2 - 0.05, row.z1]], frame);
+      wallPolygon(sink, e.o, e.t, e.n, OFF.tracery, [[s2 - 0.05, row2.z0], [s2 + 0.05, row2.z0], [s2 + 0.05, row2.z1], [s2 - 0.05, row2.z1]], frame);
     }
   }
   var CLADDING_PITCH = { ribs: 0.5, boards: 0.35, louvres: 0.3, panels: 1.2, curtain: 1.5 };
@@ -6335,8 +6335,8 @@
         horizontal(c2.rowM ?? CLADDING_ROW_M.panels, line, w);
         break;
       case "curtain": {
-        const row = c2.rowM ?? CLADDING_ROW_M.curtain, band2 = Math.max(w, c2.spandrelM ?? 0), bands = [[z0, z0 + w, line], [z1 - w, z1, line]];
-        for (let z = z0 + row; z < z1 - band2 / 2 - w; z += row) bands.push([z - band2 / 2, z + band2 / 2, c2.spandrelHex ?? line]);
+        const row2 = c2.rowM ?? CLADDING_ROW_M.curtain, band2 = Math.max(w, c2.spandrelM ?? 0), bands = [[z0, z0 + w, line], [z1 - w, z1, line]];
+        for (let z = z0 + row2; z < z1 - band2 / 2 - w; z += row2) bands.push([z - band2 / 2, z + band2 / 2, c2.spandrelHex ?? line]);
         bands.sort((a, b) => a[0] - b[0]);
         for (const [a, b, hex] of bands) rect4(0, e.len, a, b, OFF.frame, hex);
         const n = Math.max(1, Math.round((s1 - s0) / pitch));
@@ -6408,22 +6408,22 @@
       });
       return { ...a, o: [a.o[0] + a.n[0] * out, a.o[1] + a.n[1] * out] };
     };
-    for (const { row, edge, s: s2 } of placed) {
-      const e = plane(edge), n = row.count ?? 1;
-      for (let k = 0; k < n; k++) opening(sink, e.o, e.t, e.n, s2 + (k - (n - 1) / 2) * row.bayM, row, glass, win.frameHex, win.sash);
+    for (const { row: row2, edge, s: s2 } of placed) {
+      const e = plane(edge), n = row2.count ?? 1;
+      for (let k = 0; k < n; k++) opening(sink, e.o, e.t, e.n, s2 + (k - (n - 1) / 2) * row2.bayM, row2, glass, win.frameHex, win.sash);
     }
-    for (const row of win.rows) {
-      if (row.at || row.z1 > spec.eavesM) continue;
+    for (const row2 of win.rows) {
+      if (row2.at || row2.z1 > spec.eavesM) continue;
       edges.forEach((e, i) => {
-        if (claimed.has(i) || e.len < row.widthM + 1) return;
-        if (row.ribbon) {
-          ribbon(sink, e, row, glass, win.frameHex ?? stone);
+        if (claimed.has(i) || e.len < row2.widthM + 1) return;
+        if (row2.ribbon) {
+          ribbon(sink, e, row2, glass, win.frameHex ?? stone);
           return;
         }
-        const n = Math.max(1, Math.floor(e.len / row.bayM));
+        const n = Math.max(1, Math.floor(e.len / row2.bayM));
         for (let k = 0; k < n; k++) {
           const s2 = (k + 0.5) * e.len / n;
-          if (!inTower([e.o[0] + e.t[0] * s2 + e.n[0] * 0.5, e.o[1] + e.t[1] * s2 + e.n[1] * 0.5])) opening(sink, e.o, e.t, e.n, s2, row, glass, win.frameHex, win.sash);
+          if (!inTower([e.o[0] + e.t[0] * s2 + e.n[0] * 0.5, e.o[1] + e.t[1] * s2 + e.n[1] * 0.5])) opening(sink, e.o, e.t, e.n, s2, row2, glass, win.frameHex, win.sash);
         }
       });
     }
@@ -6437,10 +6437,10 @@
       for (let f8 = 0; f8 < 4; f8++) {
         const na = a + f8 * Math.PI / 2, n = [Math.cos(na), Math.sin(na)], tt = [-n[1], n[0]];
         const o = [cx + n[0] * half - tt[0] * half, cy + n[1] * half - tt[1] * half];
-        for (const row of win.towerRows ?? []) {
-          if (row.z1 > t.z1 - 0.6 || row.z0 < (t.z0 ?? 0)) continue;
-          const count = row.count ?? Math.max(1, Math.floor(t.widthM / row.bayM));
-          for (let k = 0; k < count; k++) opening(sink, o, tt, n, half + (k - (count - 1) / 2) * row.bayM, row, glass, win.frameHex);
+        for (const row2 of win.towerRows ?? []) {
+          if (row2.z1 > t.z1 - 0.6 || row2.z0 < (t.z0 ?? 0)) continue;
+          const count = row2.count ?? Math.max(1, Math.floor(t.widthM / row2.bayM));
+          for (let k = 0; k < count; k++) opening(sink, o, tt, n, half + (k - (count - 1) / 2) * row2.bayM, row2, glass, win.frameHex);
         }
       }
     }
@@ -6708,6 +6708,280 @@
   }
   var C19_SMALL_BASE = 6;
 
+  // src/canalRecall/look/homeFurniture.ts
+  var FIXED = {
+    dark: [0.11, 0.1, 0.095],
+    stone: [0.88, 0.86, 0.82],
+    black: [0.045, 0.043, 0.045],
+    gold: [0.78, 0.55, 0.2],
+    blue: [0.18, 0.32, 0.58],
+    cream: [0.78, 0.74, 0.66],
+    cane: [0.72, 0.52, 0.28],
+    leather: [0.46, 0.19, 0.08],
+    wine: [0.42, 0.05, 0.09],
+    red: [0.78, 0.2, 0.12]
+  };
+  var CHOSEN = ["white", "wood", "cloth", "second", "extra"];
+  var COLOURS = [...CHOSEN, ...Object.keys(FIXED)];
+  var PIECES = ["box", "legs", "sofa", "chair", "fauteuil", "fauteuilIfFree", "vase"];
+  var row = (sort, x, y, z, a, b, c2, colour, k = 1) => [x, y, z, PIECES.indexOf(sort), a, b, c2, COLOURS.indexOf(colour) * 4 + k];
+  var chosen = (colour) => COLOURS.indexOf(colour);
+  var box = (x, y, z, sx, sy, sz, colour, k) => row("box", x, y, z, sx, sy, sz, colour, k);
+  var legs = (x, z, w, h, colour, k) => row("legs", x, h, z, w, 0, 0, colour, k);
+  var sofa = (x, z, w, colour, cushion, k) => row("sofa", x, 1, z, w, chosen(cushion), 0, colour, k);
+  var sofaBack = (x, z, w, colour, cushion, k) => row("sofa", x, -1, z, w, chosen(cushion), 0, colour, k);
+  var chair = (x, z, colour, k) => row("chair", x, 1, z, 0, 0, 0, colour, k);
+  var chairBack = (x, z, colour, k) => row("chair", x, -1, z, 0, 0, 0, colour, k);
+  var fauteuil = (x, z, colour, k) => row("fauteuil", x, 0, z, 0, 0, 0, colour, k);
+  var fauteuilIfFree = (x, z, colour, k) => row("fauteuilIfFree", x, 0, z, 0, 0, 0, colour, k);
+  var vase2 = (x, y, z, size, colour, flowers, k) => row("vase", x, y, z, size, chosen(flowers), 0, colour, k);
+  var HOME_FURNITURE = [
+    // Couch by the window
+    [
+      sofa(1.7, -0.75, 1, "cloth", "second"),
+      box(1.7, 0.36, -1.85, 0.55, 0.03, 0.3, "wood", 1.35),
+      legs(1.7, -2.08, 0.48, 0.34, "dark"),
+      box(1.5, 0.41, -1.85, 0.14, 0.02, 0.1, "second"),
+      sofa(3.65, -1.5, 0.3, "second", "cloth", 0.9)
+    ],
+    // Television
+    [
+      box(1.7, 0.26, -0.24, 1.05, 0.22, 0.22, "wood", 1.2),
+      sofaBack(1.7, 1.55, 1, "cloth", "second"),
+      box(3.75, 0.42, -1, 0.24, 0.02, 0.24, "wood", 1.3),
+      legs(3.75, -1.1, 0.18, 0.4, "dark")
+    ],
+    // Dining table
+    [
+      box(1.75, 0.42, -0.24, 0.95, 0.38, 0.22, "wood", 1.1),
+      box(1.15, 0.94, -0.24, 0.09, 0.14, 0.09, "second"),
+      box(2.2, 0.74, 1.75, 1.15, 0.03, 0.45, "wood", 1.4),
+      legs(2.2, 1.4, 1.05, 0.72, "wood", 0.85),
+      legs(2.2, 2.1, 1.05, 0.72, "wood", 0.75),
+      box(2.05, 0.85, 1.75, 0.07, 0.09, 0.07, "cloth"),
+      box(2.55, 0.8, 1.7, 0.15, 0.035, 0.12, "cream"),
+      chair(1.45, 2.4, "extra"),
+      chairBack(1.49, 1.08, "extra"),
+      chair(2.2, 2.4, "extra"),
+      chairBack(2.24, 1.08, "extra"),
+      chair(2.95, 2.4, "extra"),
+      chairBack(2.99, 1.08, "extra")
+    ],
+    // Kitchen
+    [
+      box(2.3, 0.9, -0.32, 2.12, 0.02, 0.33, "wood", 1.4),
+      box(1.35, 1.02, -0.32, 0.11, 0.09, 0.11, "dark"),
+      box(3.9, 1.05, -0.28, 0.06, 0.13, 0.06, "second"),
+      box(2.2, 0.44, 1.85, 0.95, 0.44, 0.32, "extra", 0.92),
+      box(2.2, 0.9, 1.8, 1.05, 0.025, 0.42, "wood", 1.45),
+      box(1.75, 0.97, 1.8, 0.17, 0.045, 0.13, "second"),
+      box(1.5, 0.66, 1.18, 0.17, 0.025, 0.17, "wood", 1.1),
+      legs(1.5, 1.06, 0.13, 0.64, "dark"),
+      box(2.2, 0.66, 1.18, 0.17, 0.025, 0.17, "wood", 1.1),
+      legs(2.2, 1.06, 0.13, 0.64, "dark"),
+      box(2.9, 0.66, 1.18, 0.17, 0.025, 0.17, "wood", 1.1),
+      legs(2.9, 1.06, 0.13, 0.64, "dark")
+    ],
+    // Desk
+    [
+      box(1.6, 0.73, -0.95, 0.85, 0.025, 0.36, "wood", 1.4),
+      legs(1.6, -1.25, 0.78, 0.71, "dark"),
+      box(1.45, 0.8, -0.83, 0.04, 0.06, 0.04, "dark"),
+      box(2.15, 0.8, -0.95, 0.13, 0.05, 0.1, "second"),
+      chairBack(1.5, -1.55, "dark"),
+      sofa(3.6, -1.3, 0.32, "cloth", "second")
+    ],
+    // Couch and table
+    [
+      sofa(1.7, -0.75, 1, "cloth", "second"),
+      box(3.35, 0.74, 1.35, 0.72, 0.03, 0.42, "wood", 1.35),
+      legs(3.35, 1, 0.62, 0.72, "wood", 0.8),
+      chair(3.02, 1.95, "dark"),
+      chair(3.68, 1.95, "dark")
+    ],
+    // Playroom
+    [
+      box(3.75, 0.46, -1.7, 0.42, 0.02, 0.3, "wood", 1.5),
+      legs(3.75, -1.9, 0.36, 0.45, "wood", 1.2),
+      box(3.45, 0.24, -2.2, 0.14, 0.03, 0.14, "cloth", 1.2),
+      box(4.05, 0.24, -2.2, 0.14, 0.03, 0.14, "second"),
+      legs(3.45, -2.32, 0.11, 0.22, "wood"),
+      legs(4.05, -2.32, 0.11, 0.22, "wood")
+    ],
+    // Painter
+    [
+      box(2.15, 0.74, -0.36, 0.62, 0.03, 0.28, "wood", 1.3),
+      legs(2.15, -0.6, 0.55, 0.72, "wood"),
+      box(2.15, 0.56, -1.75, 0.17, 0.025, 0.17, "wood", 1.2),
+      legs(2.15, -1.88, 0.14, 0.54, "wood", 0.8)
+    ],
+    // Plants
+    [
+      box(1.3, 0.62, -0.26, 0.62, 0.02, 0.2, "wood", 1.4),
+      box(1.3, 1.22, -0.26, 0.62, 0.02, 0.2, "wood", 1.4),
+      legs(1.3, -0.44, 0.6, 1.22, "wood"),
+      sofa(1.95, -1.5, 0.28, "cane", "cloth")
+    ],
+    // Bike workshop
+    [
+      box(2.55, 0.86, -0.32, 0.62, 0.035, 0.28, "wood", 1.4),
+      legs(2.55, -0.56, 0.55, 0.84, "wood", 0.9),
+      box(2.55, 0.35, -0.3, 0.55, 0.02, 0.22, "wood"),
+      box(2.3, 0.96, -0.34, 0.17, 0.065, 0.1, "red"),
+      box(2.75, 0.45, -0.32, 0.18, 0.08, 0.13, "cloth")
+    ]
+  ];
+  var GRAND_FURNITURE = [
+    // Salon
+    [
+      vase2(1.25, 1.18, -0.2, 0.55, "blue", "second"),
+      vase2(2.55, 1.18, -0.2, 0.55, "blue", "second"),
+      fauteuil(0.45, -1.35, "cloth"),
+      fauteuil(3.35, -1.35, "cloth"),
+      box(1.9, 0.4, -1.9, 0.55, 0.025, 0.32, "stone"),
+      legs(1.9, -2.15, 0.5, 0.38, "gold"),
+      vase2(1.75, 0.42, -1.9, 0.8, "gold", "extra")
+    ],
+    // Music room
+    [
+      legs(1.95, -2.2, 0.8, 0.7, "black"),
+      legs(1.95, -2.17, 0.77, 0.7, "black"),
+      legs(2.4, -1.35, 0.05, 0.7, "black"),
+      box(0.42, 0.5, -1.75, 0.2, 0.06, 0.34, "cloth"),
+      legs(0.42, -2.05, 0.16, 0.45, "gold", 0.8),
+      fauteuil(3.85, -2.3, "cloth")
+    ],
+    // Dining room
+    [
+      box(1.75, 0.45, -0.24, 1.05, 0.45, 0.22, "wood", 0.9),
+      vase2(0.95, 0.9, -0.24, 0.7, "blue", "second"),
+      box(2.2, 0.75, 1.95, 1.55, 0.03, 0.5, "wood", 1.15),
+      legs(2.2, 1.7, 0.95, 0.72, "wood", 0.7),
+      legs(2.2, 1.7, 0.9, 0.72, "wood", 0.6),
+      box(1, 0.785, 1.62, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(1, 0.785, 2.26, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(1.8, 0.785, 1.62, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(1.8, 0.785, 2.26, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(2.6, 0.785, 1.62, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(2.6, 0.785, 2.26, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(3.4, 0.785, 1.62, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(3.4, 0.785, 2.26, 0.13, 6e-3, 0.12, "white", 0.92),
+      box(1, 0.84, 2.68, 0.22, 0.32, 0.04, "cloth"),
+      box(1, 0.46, 2.52, 0.22, 0.05, 0.2, "cloth"),
+      box(1.8, 0.84, 2.68, 0.22, 0.32, 0.04, "cloth"),
+      box(1.8, 0.46, 2.52, 0.22, 0.05, 0.2, "cloth"),
+      box(2.6, 0.84, 2.68, 0.22, 0.32, 0.04, "cloth"),
+      box(2.6, 0.46, 2.52, 0.22, 0.05, 0.2, "cloth"),
+      box(3.4, 0.84, 2.68, 0.22, 0.32, 0.04, "cloth"),
+      box(3.4, 0.46, 2.52, 0.22, 0.05, 0.2, "cloth"),
+      box(1, 0.72, 1.12, 0.22, 0.24, 0.04, "cloth", 0.85),
+      box(1, 0.46, 1.28, 0.22, 0.05, 0.2, "cloth"),
+      legs(1, 1.1, 0.19, 0.46, "dark"),
+      box(1.8, 0.72, 1.12, 0.22, 0.24, 0.04, "cloth", 0.85),
+      box(1.8, 0.46, 1.28, 0.22, 0.05, 0.2, "cloth"),
+      legs(1.8, 1.1, 0.19, 0.46, "dark"),
+      box(2.6, 0.72, 1.12, 0.22, 0.24, 0.04, "cloth", 0.85),
+      box(2.6, 0.46, 1.28, 0.22, 0.05, 0.2, "cloth"),
+      legs(2.6, 1.1, 0.19, 0.46, "dark"),
+      box(3.4, 0.72, 1.12, 0.22, 0.24, 0.04, "cloth", 0.85),
+      box(3.4, 0.46, 1.28, 0.22, 0.05, 0.2, "cloth"),
+      legs(3.4, 1.1, 0.19, 0.46, "dark"),
+      vase2(2.2, 0.78, 1.95, 0.75, "gold", "second")
+    ],
+    // Marble kitchen
+    [
+      box(1.45, 0.9, -0.33, 1.67, 0.02, 0.33, "stone"),
+      box(0.45, 2, -0.18, 0.45, 0.42, 0.17, "extra"),
+      box(2.55, 2, -0.18, 0.45, 0.42, 0.17, "extra"),
+      box(1.5, 1.8, -0.25, 0.5, 0.12, 0.24, "gold"),
+      box(1.5, 2.35, -0.2, 0.22, 0.45, 0.18, "gold", 0.9),
+      vase2(2.9, 0.95, 2, 0.8, "second", "white"),
+      box(1.45, 1, 2, 0.18, 0.05, 0.14, "gold"),
+      box(1.4, 0.68, 1.3, 0.19, 0.04, 0.18, "cloth", 1.1),
+      box(1.4, 0.86, 1.14, 0.19, 0.1, 0.025, "cloth"),
+      legs(1.4, 1.14, 0.15, 0.66, "gold"),
+      box(2.2, 0.68, 1.3, 0.19, 0.04, 0.18, "cloth", 1.1),
+      box(2.2, 0.86, 1.14, 0.19, 0.1, 0.025, "cloth"),
+      legs(2.2, 1.14, 0.15, 0.66, "gold"),
+      box(3, 0.68, 1.3, 0.19, 0.04, 0.18, "cloth", 1.1),
+      box(3, 0.86, 1.14, 0.19, 0.1, 0.025, "cloth"),
+      legs(3, 1.14, 0.15, 0.66, "gold")
+    ],
+    // Library
+    [
+      box(2.35, 0.82, -1.75, 0.16, 0.03, 0.12, "second"),
+      box(2.37, 0.87, -1.75, 0.14, 0.02, 0.1, "wine"),
+      fauteuil(4.35, -2, "leather")
+    ],
+    // Lounge
+    [
+      sofa(1.85, -0.85, 1.45, "cloth", "second"),
+      box(2.35, 0.16, -2.3, 0.3, 0.14, 0.28, "gold"),
+      vase2(1.6, 0.42, -2.1, 0.75, "dark", "second"),
+      box(5, 0.45, -0.6, 0.2, 0.45, 0.2, "white", 0.88),
+      fauteuil(4, -1.9, "second")
+    ],
+    // Winter garden
+    [
+      box(3.95, 0.72, -2.2, 0.36, 0.015, 0.3, "white", 0.88),
+      legs(3.95, -2.2, 0.03, 0.71, "white", 0.82),
+      chair(3.42, -2.1, "white", 0.8),
+      chair(4.48, -2.1, "white", 0.8),
+      vase2(3.95, 0.735, -2.2, 0.5, "blue", "second")
+    ],
+    // Billiards
+    [
+      fauteuilIfFree(4.15, -1.4, "cloth")
+    ],
+    // Sculptures
+    [
+      box(3.85, 0.42, -2.1, 0.62, 0.05, 0.24, "cloth"),
+      legs(3.85, -2.3, 0.54, 0.38, "gold")
+    ],
+    // Bar
+    [
+      box(1.55, 0.2, -1.58, 1.3, 0.016, 0.016, "gold", 1.2),
+      vase2(2.55, 1.1, -1.3, 0.62, "gold", "second"),
+      box(0.75, 0.74, -1.95, 0.19, 0.045, 0.18, "second"),
+      box(0.75, 0.92, -2.11, 0.19, 0.09, 0.02, "second", 0.92),
+      legs(0.75, -2.08, 0.15, 0.7, "gold"),
+      box(1.55, 0.74, -1.95, 0.19, 0.045, 0.18, "second"),
+      box(1.55, 0.92, -2.11, 0.19, 0.09, 0.02, "second", 0.92),
+      legs(1.55, -2.08, 0.15, 0.7, "gold"),
+      box(2.35, 0.74, -1.95, 0.19, 0.045, 0.18, "second"),
+      box(2.35, 0.92, -2.11, 0.19, 0.09, 0.02, "second", 0.92),
+      legs(2.35, -2.08, 0.15, 0.7, "gold"),
+      fauteuilIfFree(4.2, -1.5, "cloth")
+    ]
+  ];
+  var all = [...HOME_FURNITURE, ...GRAND_FURNITURE];
+  var pieces = all.flat();
+  var starts = all.reduce((a, rows) => [...a, a.at(-1) + rows.length], [0]);
+  var fixed = Object.values(FIXED).map((c2) => `vec3(${c2.join(", ")})`);
+  var HOME_PIECES = new Float32Array(pieces.flat());
+  var HOME_FURNITURE_GLSL = (
+    /* glsl */
+    `
+uniform vec4 homePieces[${HOME_PIECES.length / 4}];
+const int HOME_ROWS[${starts.length}] = int[${starts.length}](${starts.join(", ")});
+vec3 homeTint(float i, vec3 wood, vec3 cloth, vec3 second, vec3 extra) {
+  return i < 0.5 ? vec3(1.0) : i < 1.5 ? wood : i < 2.5 ? cloth : i < 3.5 ? second : i < 4.5 ? extra${fixed.map((c2, i) => i < fixed.length - 1 ? ` : i < ${i + 5}.5 ? ${c2}` : ` : ${c2}`).join("")};
+}
+void homeFurnish(vec3 o, vec3 rd, float D, int kind, bool free, vec3 wood, vec3 cloth, vec3 second, vec3 extra, inout float t, inout vec3 c) {
+  int end = HOME_ROWS[kind + 1];
+  for (int i = HOME_ROWS[kind]; i < end; i++) {
+    vec4 a = homePieces[2 * i], b = homePieces[2 * i + 1];
+    float z = a.z < 0.0 ? D + a.z : a.z, n = floor(b.w * 0.25); vec3 k = homeTint(n, wood, cloth, second, extra) * (b.w - 4.0 * n);
+    if (a.w < 0.5) homeBox(o, rd, vec3(a.xy, z), b.xyz, k, t, c);
+    else if (a.w < 1.5) homeLegs(o, rd, a.x, z, b.x, a.y, k, t, c);
+    else if (a.w < 2.5) homeSofa(o, rd, a.x, z, b.x, a.y, k, homeTint(b.y, wood, cloth, second, extra), t, c);
+    else if (a.w < 3.5) homeChair(o, rd, a.x, z, a.y, k, t, c);
+    else if (a.w < 5.5) { if (free || a.w < 4.5) homeFauteuil(o, rd, a.x, z, k, t, c); }
+    else homeBouquet(o, rd, vec3(a.xy, z), k, homeTint(b.y, wood, cloth, second, extra), b.x, t, c);
+  }
+}`
+  );
+
   // src/canalRecall/look/homeArt.ts
   var HOME_ART = { file: "materials/home-art/pictures.webp", cols: 4, rows: 4, cellPx: 256, landscapes: 8, portraits: 8 };
   var HOME_ART_GLSL = (
@@ -6874,13 +7148,14 @@ void homeBouquet(vec3 o, vec3 rd, vec3 b, vec3 vase, vec3 k, float size, inout f
   var HOME_GRAND_GLSL = (
     /* glsl */
     `
-void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float seed, float mpp, inout float t, inout vec3 c, inout float glow, out vec3 wood, out vec3 cloth, out vec3 lit) {
+void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float seed, float mpp, inout float t, inout vec3 c, inout float glow, out vec3 wood, out vec3 cloth, out vec3 second, out vec3 extra, out vec3 lit) {
   vec3 wall = homePal(T.wall, vec3(0.84, 0.80, 0.70), vec3(0.56, 0.68, 0.76), vec3(0.10, 0.27, 0.21), vec3(0.30, 0.13, 0.22), vec3(0.82, 0.60, 0.53), vec3(0.10, 0.18, 0.32));
   cloth = homePal(T.cloth, vec3(0.03, 0.34, 0.23), vec3(0.07, 0.17, 0.48), vec3(0.42, 0.05, 0.09), vec3(0.74, 0.48, 0.10), vec3(0.80, 0.46, 0.44), vec3(0.80, 0.76, 0.66));
-  vec3 second = homePal(T.cloth, vec3(0.80, 0.56, 0.22), vec3(0.80, 0.72, 0.56), vec3(0.78, 0.60, 0.34), vec3(0.10, 0.28, 0.32), vec3(0.18, 0.34, 0.30), vec3(0.42, 0.10, 0.12));
+  second = homePal(T.cloth, vec3(0.80, 0.56, 0.22), vec3(0.80, 0.72, 0.56), vec3(0.78, 0.60, 0.34), vec3(0.10, 0.28, 0.32), vec3(0.18, 0.34, 0.30), vec3(0.42, 0.10, 0.12));
   wood = homePal(T.wood, vec3(0.42, 0.26, 0.14), vec3(0.56, 0.40, 0.23), vec3(0.28, 0.17, 0.10), vec3(0.66, 0.53, 0.37), vec3(0.5), vec3(0.5));
   vec3 dark = vec3(0.10, 0.09, 0.09), stone = vec3(0.88, 0.86, 0.82), black = vec3(0.045, 0.043, 0.045);
   if (T.wall > 1.5 && length(wall - cloth) < 0.18) cloth = second;
+  extra = mix(cloth, vec3(0.9, 0.5, 0.4), 0.6);
   bool salon = T.kind < 0.5, music = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, library = T.kind > 3.5 && T.kind < 4.5, lounge = T.kind > 4.5 && T.kind < 5.5, winter = T.kind > 5.5 && T.kind < 6.5, gallery = T.kind > 7.5 && T.kind < 8.5;
   if (lounge || gallery) wall = mix(wall, vec3(0.86, 0.85, 0.82), 0.75);
   lit = vec3(kitchen || dining ? 2.2 : 1.9, min(H - 0.55, 2.22), dining || kitchen ? 1.9 : 0.5 * D);
@@ -6959,10 +7234,6 @@ void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float s
     float tp = (D - 0.06 - o.z) / rd.z; q = (o + rd * tp).xy - vec2(1.9, 1.22);
     float e = q.y > 0.85 ? length(vec2(q.x, q.y - 0.85)) - 0.50 : max(abs(q.x) - 0.50, -q.y);
     if (tp < t && e < 0.0) { t = tp; c = e > -0.06 ? HOME_GOLD * (e > -0.03 ? 1.15 : 0.7) : mix(vec3(0.42, 0.44, 0.44), vec3(0.80, 0.86, 0.90), smoothstep(0.1, 0.12, abs(q.x + rd.x * 0.3)) * smoothstep(0.25, 0.27, q.y)); }
-    homeVase(vec3(1.25, 1.18, D - 0.2), vec3(0.20, 0.34, 0.56), second, 0.55); homeVase(vec3(2.55, 1.18, D - 0.2), vec3(0.20, 0.34, 0.56), second, 0.55);
-    homeSeat(0.45, D - 1.35, 0.0, 4.0, cloth, vec3(0.0)); homeSeat(3.35, D - 1.35, 0.0, 4.0, cloth, vec3(0.0));
-    homeBox(o, rd, vec3(1.9, 0.40, D - 1.9), vec3(0.55, 0.025, 0.32), stone, t, c); homeLegs(o, rd, 1.9, D - 2.15, 0.50, 0.38, HOME_GOLD, t, c);
-    homeVase(vec3(1.75, 0.42, D - 1.9), HOME_GOLD, mix(cloth, vec3(0.9, 0.5, 0.4), 0.6), 0.8);
     if (t < t0) glow = 0.0;
   } else if (music) {
     // A grand piano, its lid up: the curved body on three legs, keys at the left, a stool before them.
@@ -6970,35 +7241,21 @@ void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float s
     if (tp > 0.0 && tp < t && q.x > 0.0 && q.x < 1.75 && q.y > 0.0) { float top = 0.86 - 0.10 * q.x - 0.62 * smoothstep(0.75, 1.75, q.x); if (q.y < top) { t = tp; c = q.y > top - 0.03 ? HOME_GOLD * 0.7 : black + vec3(0.10, 0.10, 0.11) * smoothstep(0.25, 0.0, abs(q.y - 0.25 - 0.3 * q.x)); } }
     if (homeBox(o, rd, vec3(1.98, 0.84, z), vec3(0.88, 0.15, 0.55), black * 1.6, t, c)) { vec3 h = o + rd * t; if (h.y > 0.985) c = vec3(0.55, 0.36, 0.12) * (0.7 + 0.5 * step(0.5, fract(h.x * 14.0))); else if (abs(h.y - 0.93) < 0.008) c = HOME_GOLD; }
     if (homeBox(o, rd, vec3(0.98, 0.77, z), vec3(0.14, 0.05, 0.52), black * 1.6, t, c) && o.y + rd.y * t > 0.815) c = vec3(0.86, 0.84, 0.78) * (fract((o.z + rd.z * t) / 0.075) < 0.3 ? 0.12 : 1.0);
-    homeLegs(o, rd, 1.95, z - 0.45, 0.80, 0.70, black, t, c); homeLegs(o, rd, 1.95, z - 0.42, 0.77, 0.70, black, t, c); homeLegs(o, rd, 2.4, z + 0.4, 0.05, 0.70, black, t, c);
-    homeBox(o, rd, vec3(0.42, 0.50, z), vec3(0.20, 0.06, 0.34), cloth, t, c); homeLegs(o, rd, 0.42, z - 0.3, 0.16, 0.45, HOME_GOLD * 0.8, t, c);
-    homeSeat(3.85, D - 2.3, 0.0, 4.0, cloth, vec3(0.0));
   } else if (dining) {
     // A long polished table laid for eight, a high upholstered back at every place, candlesticks and flowers.
-    homeBox(o, rd, vec3(1.75, 0.45, D - 0.24), vec3(1.05, 0.45, 0.22), wood * 0.9, t, c); homeVase(vec3(0.95, 0.90, D - 0.24), vec3(0.20, 0.34, 0.56), second, 0.7);
-    homeBox(o, rd, vec3(2.2, 0.75, 1.95), vec3(1.55, 0.03, 0.50), wood * 1.15, t, c); homeLegs(o, rd, 2.2, 1.70, 0.95, 0.72, wood * 0.7, t, c); homeLegs(o, rd, 2.2, 1.70, 0.90, 0.72, wood * 0.6, t, c);
     for (int i = 0; i < 4; i++) {
       float x = 1.0 + 0.8 * float(i);
-      homeBox(o, rd, vec3(x, 0.785, 1.62), vec3(0.13, 0.006, 0.12), vec3(0.92), t, c); homeBox(o, rd, vec3(x, 0.785, 2.26), vec3(0.13, 0.006, 0.12), vec3(0.92), t, c);
-      homeBox(o, rd, vec3(x, 0.84, 2.68), vec3(0.22, 0.32, 0.04), cloth, t, c); homeBox(o, rd, vec3(x, 0.46, 2.52), vec3(0.22, 0.05, 0.20), cloth, t, c);
-      homeBox(o, rd, vec3(x, 0.72, 1.12), vec3(0.22, 0.24, 0.04), cloth * 0.85, t, c); homeBox(o, rd, vec3(x, 0.46, 1.28), vec3(0.22, 0.05, 0.20), cloth, t, c); homeLegs(o, rd, x, 1.10, 0.19, 0.46, dark, t, c);
       if (i != 1) continue;
-      homeVase(vec3(2.2, 0.78, 1.95), HOME_GOLD, second, 0.75);
     }
     float tp = (1.95 - o.z) / rd.z; vec2 q = (o + rd * tp).xy - vec2(2.2, 0.78); q.x = abs(abs(q.x) - 0.75);
     if (tp > 0.0 && tp < t && q.y > 0.0) { if (length(vec2(q.x, (q.y - 0.47) * 0.5)) < 0.018) { t = tp; c = vec3(1.4, 1.15, 0.7); glow = 1.0; } else if (q.x < (q.y < 0.03 ? 0.06 : 0.012) && q.y < 0.44) { t = tp; c = q.y > 0.24 ? vec3(0.88, 0.85, 0.77) : HOME_GOLD; } }
   } else if (kitchen) {
     // Painted cupboards to the ceiling with brass pulls, a range under a brass hood, and a marble island.
-    vec3 door = mix(cloth, wall, 0.25); vec3 h;
+    vec3 door = extra = mix(cloth, wall, 0.25); vec3 h;
     if (homeBox(o, rd, vec3(1.45, 0.44, D - 0.32), vec3(1.65, 0.44, 0.31), door, t, c)) { h = o + rd * t; if (abs(h.x - 1.5) < 0.45) c = h.y > 0.76 ? HOME_GOLD * 0.7 : abs(h.x - 1.5) < 0.36 && h.y > 0.22 && h.y < 0.64 ? vec3(0.03) : dark; else if (fract((h.x - 0.05) / 0.5) < 0.03) c *= 0.5; else if (abs(h.y - 0.72) < 0.012 && abs(fract((h.x - 0.05) / 0.5) - 0.5) < 0.2) c = HOME_GOLD; }
-    homeBox(o, rd, vec3(1.45, 0.90, D - 0.33), vec3(1.67, 0.02, 0.33), stone, t, c);
     if (homeBox(o, rd, vec3(-0.45, 1.2, D - 0.33), vec3(0.34, 1.2, 0.33), door, t, c)) { h = o + rd * t; if (abs(h.x + 0.16) < 0.012 && abs(h.y - 1.2) < 0.3) c = HOME_GOLD; }
-    homeBox(o, rd, vec3(0.45, 2.0, D - 0.18), vec3(0.45, 0.42, 0.17), door, t, c); homeBox(o, rd, vec3(2.55, 2.0, D - 0.18), vec3(0.45, 0.42, 0.17), door, t, c);
-    homeBox(o, rd, vec3(1.5, 1.80, D - 0.25), vec3(0.50, 0.12, 0.24), HOME_GOLD, t, c); homeBox(o, rd, vec3(1.5, 2.35, D - 0.2), vec3(0.22, 0.45, 0.18), HOME_GOLD * 0.9, t, c);
     if (homeBox(o, rd, vec3(2.2, 0.45, 2.05), vec3(1.25, 0.45, 0.42), stone, t, c)) { h = o + rd * t; c = homeMarble(h.xy + h.zz * vec2(0.7, 0.3), c); }
     if (homeBox(o, rd, vec3(2.2, 0.92, 2.0), vec3(1.32, 0.03, 0.50), stone * 1.05, t, c)) { h = o + rd * t; c = homeMarble(h.xz, c); }
-    homeVase(vec3(2.9, 0.95, 2.0), second, vec3(0.86, 0.40, 0.36), 0.8); homeBox(o, rd, vec3(1.45, 1.00, 2.0), vec3(0.18, 0.05, 0.14), HOME_GOLD, t, c);
-    for (int i = 0; i < 3; i++) { float x = 1.4 + 0.8 * float(i); homeBox(o, rd, vec3(x, 0.68, 1.30), vec3(0.19, 0.04, 0.18), cloth * 1.1, t, c); homeBox(o, rd, vec3(x, 0.86, 1.14), vec3(0.19, 0.10, 0.025), cloth, t, c); homeLegs(o, rd, x, 1.14, 0.15, 0.66, HOME_GOLD, t, c); }
   } else if (library) {
     // A ladder on the shelves, a leather-topped desk with a green lamp, a globe and a wing chair.
     float tp = (D - 0.35 - o.z) / rd.z; vec2 q = (o + rd * tp).xy; float lx = abs(q.x - 0.55 - 0.05 * q.y);
@@ -7006,23 +7263,17 @@ void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float s
     float z = D - 1.75;
     if (homeBox(o, rd, vec3(2.0, 0.40, z), vec3(0.80, 0.35, 0.34), wood * 0.9, t, c)) { vec3 h = o + rd * t; vec2 a = abs(vec2(abs(h.x - 2.0) - 0.40, h.y - 0.40)) - vec2(0.31, 0.25); if (abs(max(a.x, a.y)) < 0.012) c = HOME_GOLD * 0.8; }
     if (homeBox(o, rd, vec3(2.0, 0.77, z), vec3(0.90, 0.025, 0.42), wood * 1.2, t, c) && rd.y < 0.0) { vec3 h = abs(o + rd * t - vec3(2.0, 0.0, z)); if (h.x < 0.72 && h.z < 0.30) c = vec3(0.08, 0.26, 0.16); }
-    homeBox(o, rd, vec3(2.35, 0.82, z), vec3(0.16, 0.03, 0.12), second, t, c); homeBox(o, rd, vec3(2.37, 0.87, z), vec3(0.14, 0.02, 0.10), vec3(0.42, 0.05, 0.09), t, c);
     tp = (z - o.z) / rd.z; q = (o + rd * tp).xy - vec2(1.5, 0.79);
     if (tp > 0.0 && tp < t && q.y > 0.0) { if (abs(q.x) < 0.17 && q.y > 0.27 && q.y < 0.38) { t = tp; c = vec3(0.10, 0.62, 0.32) * (0.8 + 2.0 * (0.38 - q.y)); glow = 1.0; } else if (abs(q.x) < (q.y < 0.03 ? 0.09 : 0.013) && q.y < 0.40) { t = tp; c = HOME_GOLD; } }
     tp = (D - 1.2 - o.z) / rd.z; q = (o + rd * tp).xy - vec2(3.25, 0.95); float r = length(q);
     if (tp > 0.0 && tp < t) { if (r < 0.27) { t = tp; glow = 0.0; c = mix(vec3(0.16, 0.36, 0.48), vec3(0.72, 0.58, 0.32), step(0.15, sin(q.x * 17.0 + seed * 20.0) * sin(q.y * 14.0 + 1.0))) * (1.15 - 2.2 * dot(q + 0.05, q + 0.05)); } else if (r < 0.30 || (q.y < -0.27 && abs(abs(q.x) - 0.22 * (-0.27 - q.y) / 0.68) < 0.018 && q.y > -0.95)) { t = tp; glow = 0.0; c = HOME_GOLD * 0.8; } }
-    float t0 = t; homeSeat(4.35, D - 2.0, 0.0, 4.0, vec3(0.46, 0.19, 0.08), vec3(0.0)); if (t < t0) glow = 0.0;
   } else if (!lounge) {
     homeMoreGrand(o, rd, H, D, T.kind, seed, T.right, wall, cloth, second, wood, t, c, glow);
   } else {
     // The designer lounge: a long low sofa, an arc lamp over it, a stone table, a sculpture on its plinth.
-    homeSeat(1.85, D - 0.85, 1.45, 0.0, cloth, second);
-    homeBox(o, rd, vec3(1.7, 0.22, D - 2.1), vec3(0.42, 0.20, 0.36), homeHash(seed, 17.0) < 0.5 ? stone : dark, t, c); homeBox(o, rd, vec3(2.35, 0.16, D - 2.3), vec3(0.30, 0.14, 0.28), HOME_GOLD, t, c);
-    homeVase(vec3(1.6, 0.42, D - 2.1), dark, second, 0.75);
-    homeBox(o, rd, vec3(5.0, 0.45, D - 0.6), vec3(0.20, 0.45, 0.20), vec3(0.88), t, c);
+    homeBox(o, rd, vec3(1.7, 0.22, D - 2.1), vec3(0.42, 0.20, 0.36), homeHash(seed, 17.0) < 0.5 ? stone : dark, t, c);
     float tp = (D - 0.6 - o.z) / rd.z; vec2 q = (o + rd * tp).xy - vec2(5.0, 1.18); float r = length(q * vec2(1.0, 0.8));
     if (tp > 0.0 && tp < t && r < 0.25 && r > 0.11) { t = tp; c = HOME_GOLD * (0.8 + 1.4 * q.y); }
-    homeSeat(4.0, D - 1.9, 0.0, 4.0, second, vec3(0.0));
     tp = (D - 1.3 - o.z) / rd.z; q = (o + rd * tp).xy - vec2(-0.35, 0.0); vec2 e = (q - vec2(0.0, 1.15)) / vec2(1.25, 0.95);
     if (tp > 0.0 && tp < t && q.x > -0.06) { if ((q.y > 1.15 && abs(length(e) - 1.0) < 0.017) || (q.y < 1.15 && q.y > 0.0 && abs(q.x) < 0.017) || (q.y < 0.05 && q.y > 0.0 && q.x < 0.2)) { if (q.x < 1.25) { t = tp; c = HOME_GOLD; } }
       vec2 b = q - vec2(1.25, 1.15); if (length(b) < 0.21 && b.y > -0.02) { t = tp; c = HOME_GOLD * (0.8 + b.y); } else if (length(b + vec2(0.0, 0.02)) < 0.10) { t = tp; c = vec3(1.4, 1.2, 0.85); glow = 1.0; } }
@@ -7242,8 +7493,6 @@ void homeMoreRoom(vec3 o, vec3 rd, float H, float D, float kind, float seed, vec
     if (homeBox(o, rd, vec3(2.25, 0.42, D - 0.24), vec3(0.62, 0.42, 0.22), vec3(0.86, 0.84, 0.79), t, c)) { vec3 h = o + rd * t; vec2 q = vec2((h.x - 1.63) / 0.4133, h.y / 0.42), i = floor(q), f = abs(fract(q) - 0.5); if (h.z < D - 0.45 && max(f.x, f.y) < 0.43) c = homePick(homeHash(i.x + 2.0, i.y + seed), vec3(0.84, 0.30, 0.18), vec3(0.94, 0.70, 0.22), vec3(0.18, 0.46, 0.58), vec3(0.42, 0.60, 0.32)) * (f.y < 0.08 && f.x < 0.14 ? 0.35 : 0.9); }
     for (int i = 0; i < 5; i++) { float a = float(i); homeBox(o, rd, vec3(1.95 + 0.035 * sin(a * 2.3 + seed * 9.0), 0.10 + 0.17 * a, D - 1.65), vec3(0.085), homePick(fract(a * 0.381), vec3(0.90, 0.32, 0.18), vec3(0.98, 0.76, 0.24), vec3(0.20, 0.52, 0.64), vec3(0.48, 0.68, 0.34)), t, c); }
     if (homeFlat(o, rd, vec3(2.75, 0.20, D - 1.9), t, p, tp) && length(p) < 0.20) { t = tp; c = (fract(atan(p.y, p.x + 0.05) / 1.5708) < 0.5 ? vec3(0.90, 0.25, 0.18) : vec3(0.92, 0.89, 0.82)) * (1.1 - 9.0 * dot(p + vec2(0.05, -0.05), p + vec2(0.05, -0.05))); }
-    homeBox(o, rd, vec3(3.75, 0.46, D - 1.7), vec3(0.42, 0.02, 0.30), wood * 1.5, t, c); homeLegs(o, rd, 3.75, D - 1.9, 0.36, 0.45, wood * 1.2, t, c);
-    homeBox(o, rd, vec3(3.45, 0.24, D - 2.2), vec3(0.14, 0.03, 0.14), cloth * 1.2, t, c); homeBox(o, rd, vec3(4.05, 0.24, D - 2.2), vec3(0.14, 0.03, 0.14), pillow, t, c); homeLegs(o, rd, 3.45, D - 2.32, 0.11, 0.22, wood, t, c); homeLegs(o, rd, 4.05, D - 2.32, 0.11, 0.22, wood, t, c);
   } else if (kind < 7.5) {
     // Two easels with work on them, canvases against the wall, a table of pots and brushes, a stool.
     for (int i = 0; i < 2; i++) {
@@ -7254,23 +7503,19 @@ void homeMoreRoom(vec3 o, vec3 rd, float H, float D, float kind, float seed, vec
       else if (homeSeg(vec2(abs(p.x), p.y), vec2(0.34, 0.0), vec2(0.06, 1.85)) < 0.020 || (abs(p.y - 0.76) < 0.022 && abs(p.x) < 0.42)) { t = tp; c = wood * 1.35; }
     }
     if (homeFlat(o, rd, vec3(0.05, 0.0, D - 0.20), t, p, tp) && p.y > 0.0) for (int i = 0; i < 3; i++) { vec2 m = vec2(0.24 + 0.05 * float(i), 0.30 + 0.09 * float(i)), q = p - vec2(-0.25 + 0.22 * float(i), m.y), e = abs(q) - m; if (max(e.x, e.y) < 0.0) { t = tp; bool rim = max(e.x, e.y) > -0.012; c = rim ? vec3(0.70, 0.62, 0.48) : i == 0 ? vec3(0.84, 0.81, 0.74) : cloth; homeHang(homePortrait(seed, 3.0 + float(i)), q / m, 2.0 * m, vec2(0.004 * tp), tp, rim || i == 0 ? 0.0 : 1.0); break; } }
-    homeBox(o, rd, vec3(2.15, 0.74, D - 0.36), vec3(0.62, 0.03, 0.28), wood * 1.3, t, c); homeLegs(o, rd, 2.15, D - 0.60, 0.55, 0.72, wood, t, c);
     if (homeFlat(o, rd, vec3(2.15, 0.77, D - 0.42), t, p, tp) && p.y > 0.0 && abs(p.x) < 0.55) {
       float i = floor(p.x / 0.17), x = (fract(p.x / 0.17) - 0.5) * 0.17, h = homeHash(i, seed);
       if (abs(x) < 0.055 && p.y < 0.13) { t = tp; c = p.y > 0.095 ? homePick(h, vec3(0.86, 0.22, 0.14), vec3(0.96, 0.74, 0.16), vec3(0.14, 0.36, 0.66), vec3(0.30, 0.56, 0.28)) : vec3(0.74, 0.74, 0.72); }
       else if (h > 0.4 && p.y < 0.32 && p.y > 0.12 && min(abs(x - 0.25 * (p.y - 0.12)), abs(x + 0.18 * (p.y - 0.12))) < 0.007) { t = tp; c = p.y > 0.28 ? vec3(0.22, 0.12, 0.07) : wood * 1.5; }
     }
-    homeBox(o, rd, vec3(2.15, 0.56, D - 1.75), vec3(0.17, 0.025, 0.17), wood * 1.2, t, c); homeLegs(o, rd, 2.15, D - 1.88, 0.14, 0.54, wood * 0.8, t, c);
   } else if (kind < 8.5) {
     // Plants on the floor, on a rack and hanging, with one cane chair among them.
     homeGreens(o, rd, D, 0.0, seed, cloth, pillow, t, c);
-    homeBox(o, rd, vec3(1.3, 0.62, D - 0.26), vec3(0.62, 0.02, 0.20), wood * 1.4, t, c); homeBox(o, rd, vec3(1.3, 1.22, D - 0.26), vec3(0.62, 0.02, 0.20), wood * 1.4, t, c); homeLegs(o, rd, 1.3, D - 0.44, 0.60, 1.22, wood, t, c);
     for (int i = 0; i < 2; i++) if (homeFlat(o, rd, vec3(0.45 + 3.1 * float(i), H - 0.75, D - 1.2 - 0.4 * float(i)), t, p, tp) && abs(p.x) < 0.30 && p.y > -0.75) {
       if (length(p * vec2(1.0, 1.3)) < 0.15 && p.y < 0.05) { t = tp; c = vec3(0.82, 0.78, 0.70); }
       else if (p.y > 0.0 && abs(abs(p.x) - 0.14 * (1.0 - p.y / 0.75)) < 0.007) { t = tp; c = vec3(0.60, 0.50, 0.36); }
       else { float k = floor(p.x / 0.075 + 0.5), x = p.x - k * 0.075 - 0.012 * sin(p.y * 22.0 + k), l = 0.35 + 0.36 * homeHash(k, seed + float(i)); if (abs(k) < 3.5 && p.y < 0.10 && p.y > -l && abs(x) < 0.030 * abs(sin(p.y * 26.0 + k))) { t = tp; c = mix(vec3(0.08, 0.26, 0.09), vec3(0.32, 0.56, 0.20), homeHash(k, floor(p.y * 8.3))); } }
     }
-    homeSeat(1.95, D - 1.5, 0.28, 0.0, vec3(0.72, 0.52, 0.28), cloth);
   } else {
     // A bike on the wall, one on the stand, a bench under a board of tools, wheels.
     homeBike(o, rd, vec3(1.0, 1.40, D - 0.14), cloth * 1.25, t, c);
@@ -7280,8 +7525,6 @@ void homeMoreRoom(vec3 o, vec3 rd, float H, float D, float kind, float seed, vec
       vec2 i = floor(p / vec2(0.21, 0.36)), q = p - (i + 0.5) * vec2(0.21, 0.36); float h = homeHash(i.x + 4.0, i.y + 2.0); t = tp; c = vec3(0.70, 0.56, 0.38) * (length(fract(p / 0.07) - 0.5) < 0.12 ? 0.75 : 1.0);
       if (h < 0.35 ? abs(length(q - vec2(0.0, 0.07)) - 0.035) < 0.014 || (abs(q.x) < 0.012 && q.y < 0.05 && q.y > -0.13) : h < 0.7 ? (abs(q.x) < 0.012 && abs(q.y) < 0.12) || (abs(q.x) < 0.055 && abs(q.y - 0.10) < 0.022) : (abs(q.x) < 0.018 && q.y < 0.0 && q.y > -0.12) || (abs(q.x) < 0.007 && q.y > 0.0 && q.y < 0.13)) c = h < 0.7 ? vec3(0.32, 0.33, 0.35) : vec3(0.80, 0.22, 0.12);
     }
-    homeBox(o, rd, vec3(2.55, 0.86, D - 0.32), vec3(0.62, 0.035, 0.28), wood * 1.4, t, c); homeLegs(o, rd, 2.55, D - 0.56, 0.55, 0.84, wood * 0.9, t, c); homeBox(o, rd, vec3(2.55, 0.35, D - 0.30), vec3(0.55, 0.02, 0.22), wood, t, c);
-    homeBox(o, rd, vec3(2.30, 0.96, D - 0.34), vec3(0.17, 0.065, 0.10), vec3(0.78, 0.20, 0.12), t, c); homeBox(o, rd, vec3(2.75, 0.45, D - 0.32), vec3(0.18, 0.08, 0.13), cloth, t, c);
     for (int i = 0; i < 2; i++) if (homeFlat(o, rd, vec3(4.55 + 0.22 * float(i), 0.34, D - 0.60 - 0.18 * float(i)), t, p, tp)) { float r = length(p), a = atan(p.y, p.x); if (abs(r - 0.315) < 0.024 || r < 0.032 || (r < 0.30 && abs(fract(a / 0.3927 + 0.5) - 0.5) * r < 0.012)) { t = tp; c = r > 0.30 ? vec3(0.06) : vec3(0.66); } }
   }
 }
@@ -7299,8 +7542,6 @@ void homeMoreGrand(vec3 o, vec3 rd, float H, float D, float kind, float seed, fl
       if (abs(p.x - 0.27 * sqrt(max(0.0, 1.30 - p.y)) * 1.25) < 0.012 + 0.010 * sin(p.y * 60.0) && p.y > 0.34 && p.y < 1.30) s = vec3(0.50, 0.78, 0.95);
       if (s.x >= 0.0) { t = tp; c = s; }
     }
-    homeBox(o, rd, vec3(3.95, 0.72, D - 2.2), vec3(0.36, 0.015, 0.30), vec3(0.88), t, c); homeLegs(o, rd, 3.95, D - 2.2, 0.03, 0.71, vec3(0.82), t, c);
-    homeSeat(3.42, D - 2.1, 0.0, 2.0, vec3(0.80), vec3(0.0)); homeSeat(4.48, D - 2.1, 0.0, 2.0, vec3(0.80), vec3(0.0)); homeVase(vec3(3.95, 0.735, D - 2.2), blue, second, 0.5);
   } else if (kind < 7.5) {
     // The table on turned legs, balls in play, a cue left on it, a rack of cues on the wall.
     if (homeFlat(o, rd, vec3(0.35, 1.45, D - 0.05), t, p, tp) && abs(p.x) < 0.36 && abs(p.y) < 0.62) { float x = abs(fract((p.x + 0.36) / 0.12) - 0.5) * 0.12; if (abs(abs(p.y) - 0.52) < 0.045) { t = tp; c = wood * 0.9; } else if (x < 0.013) { t = tp; c = p.y < -0.1 ? vec3(0.22, 0.09, 0.05) : vec3(0.78, 0.60, 0.34); } }
@@ -7319,7 +7560,6 @@ void homeMoreGrand(vec3 o, vec3 rd, float H, float D, float kind, float seed, fl
       if (homeFlat(o, rd, at, t, p, tp) && length(p) < 0.036) { t = tp; c = (i == 0 ? vec3(0.95, 0.93, 0.86) : homePal(a - 1.0, vec3(0.95, 0.74, 0.10), vec3(0.12, 0.24, 0.66), vec3(0.82, 0.12, 0.10), vec3(0.40, 0.14, 0.44), vec3(0.95, 0.44, 0.08), vec3(0.05))) * (length(p - vec2(-0.010, 0.013)) < 0.010 ? 2.0 : 1.0); }
     }
     for (int i = 0; i < 2; i++) { float s = float(i) * 2.0 - 1.0; if (homeFlat(o, rd, vec3(2.0, 0.0, z + 0.50 * s), t, p, tp) && p.y > 0.0 && p.y < 0.72 && abs(abs(p.x) - 1.05) < 0.055 + 0.030 * sin(p.y * 15.0)) { t = tp; c = wood * (0.95 - 0.2 * s); } }
-    if (right < 0.5) homeSeat(4.15, D - 1.4, 0.0, 4.0, cloth, vec3(0.0));
   } else if (kind < 8.5) {
     // Three works on white plinths: a tulip taller than its plinth, a stack of pebbles, a looped ribbon.
     for (int i = 0; i < 3; i++) {
@@ -7340,7 +7580,6 @@ void homeMoreGrand(vec3 o, vec3 rd, float H, float D, float kind, float seed, fl
       }
       if (s.x >= 0.0) { t = tp; c = i == 2 ? s : s * max(sh, 0.6); }
     }
-    homeBox(o, rd, vec3(3.85, 0.42, D - 2.1), vec3(0.62, 0.05, 0.24), cloth, t, c); homeLegs(o, rd, 3.85, D - 2.3, 0.54, 0.38, HOME_GOLD, t, c);
   } else {
     // Lit shelves of bottles behind a panelled bar with a brass rail, and three stools.
     if (homeFlat(o, rd, vec3(1.55, 1.05, D - 0.10), t, p, tp) && abs(p.x) < 1.30 && p.y > 0.0 && p.y < 1.45) {
@@ -7351,11 +7590,7 @@ void homeMoreGrand(vec3 o, vec3 rd, float H, float D, float kind, float seed, fl
     }
     if (homeBox(o, rd, vec3(1.55, 0.52, D - 1.25), vec3(1.35, 0.52, 0.24), mix(cloth, vec3(0.05), 0.25), t, c)) { glow = 0.0; vec3 h = o + rd * t; vec2 a = abs(vec2((fract((h.x - 0.2) / 0.54) - 0.5) * 0.54, h.y - 0.56)) - vec2(0.21, 0.34); if (abs(max(a.x, a.y)) < 0.012) c = HOME_GOLD; }
     float t1 = t; if (homeBox(o, rd, vec3(1.55, 1.07, D - 1.27), vec3(1.45, 0.03, 0.34), stone, t, c)) c = homeMarble((o + rd * t).xz * 1.4, c);
-    homeBox(o, rd, vec3(1.55, 0.20, D - 1.58), vec3(1.30, 0.016, 0.016), HOME_GOLD * 1.2, t, c);
     if (homeFlat(o, rd, vec3(0.65, 1.10, D - 1.3), t, p, tp) && p.y > 0.0) for (int i = 0; i < 3; i++) { vec2 q = vec2(abs(p.x - 0.16 * float(i)), p.y); if (q.y < 0.012 ? q.x < 0.036 : q.y < 0.09 ? q.x < 0.005 : q.y < 0.18 && q.x < 0.5 * (q.y - 0.085) + 0.008) { t = tp; c = q.y > 0.13 && q.y < 0.165 ? vec3(0.95, 0.52, 0.20) : vec3(0.80, 0.86, 0.88); } }
-    homeVase(vec3(2.55, 1.10, D - 1.3), HOME_GOLD, second, 0.62);
-    for (int i = 0; i < 3; i++) { float x = 0.75 + 0.8 * float(i); homeBox(o, rd, vec3(x, 0.74, D - 1.95), vec3(0.19, 0.045, 0.18), second, t, c); homeBox(o, rd, vec3(x, 0.92, D - 2.11), vec3(0.19, 0.09, 0.02), second * 0.92, t, c); homeLegs(o, rd, x, D - 2.08, 0.15, 0.70, HOME_GOLD, t, c); }
-    if (right < 0.5) homeSeat(4.2, D - 1.5, 0.0, 4.0, cloth, vec3(0.0));
     if (t < t1) glow = 0.0;
     return;
   }
@@ -7410,7 +7645,7 @@ HomeTaste homeTasteOf(float house, float at) {
     floor(homeHash(house, at + 61.0) * 5.0), floor(homeHash(house, at + 71.0) * 5.0));
 }
 // Every call below is written out again by the graphics card's compiler, so what a hit needs only once (the edges of a box,
-// a painting, a chair) is noted here and done once, by homeDraw.
+// a painting) is noted here and done once, by homeDraw.
 vec3 homeInv, homeHitB, homeHitS; float homeHitT;
 /** A box (centre b, half size s) of colour k, if it is nearer than t. homeEdge shades it. */
 bool homeBox(vec3 o, vec3 rd, vec3 b, vec3 s, vec3 k, inout float t, inout vec3 c) {
@@ -7430,10 +7665,6 @@ float homeEdge(vec3 o, vec3 rd, float t) {
 /** The painting on the spot that is seen: number, point and half size, footprint, how much of it shows. */
 vec2 homePicQ, homePicM, homePicF; float homePicI, homePicT, homePicW;
 void homeHang(float i, vec2 q, vec2 m, vec2 foot, float t, float w) { homePicI = i; homePicQ = q; homePicM = m; homePicF = foot; homePicT = t; homePicW = w; }
-/** Seats and flowers of a room, drawn in one loop: (x, z, half width, sort), sort 0 a sofa, 1 one with its back to the street, 2 a chair, 3 one with its back to the street, 4 a round-backed armchair. */
-int homeSeats, homeVases; vec4 homeSeatAt[6], homeVaseAt[4]; vec3 homeSeatK[6], homeSeatL[6], homeVaseK[4], homeVaseL[4];
-void homeSeat(float x, float z, float w, float sort, vec3 k, vec3 l) { homeSeatAt[homeSeats] = vec4(x, z, w, sort); homeSeatK[homeSeats] = k; homeSeatL[homeSeats++] = l; }
-void homeVase(vec3 at, vec3 vase, vec3 k, float size) { homeVaseAt[homeVases] = vec4(at, size); homeVaseK[homeVases] = vase; homeVaseL[homeVases++] = k; }
 /** A pair of legs at x = lx +- w, h high, on the plane z. */
 void homeLegs(vec3 o, vec3 rd, float lx, float z, float w, float h, vec3 k, inout float t, inout vec3 c) {
   float tp = (z - o.z) / rd.z; vec2 p = (o + rd * tp).xy;
@@ -7491,14 +7722,14 @@ void homeBooks(vec2 b, float top, float seed, vec3 wood, float aa, inout vec3 c)
   c = mix(c, vec3(0.33, 0.24, 0.17), smoothstep(0.02, 0.10, aa) * 0.7);
   if (q.x < 0.05 || q.x > 0.95 || q.y < 0.08) c = wood * 1.1;
 }
-${HOME_GOLD_GLSL}${HOME_THINGS_GLSL}${HOME_GRAND_PARTS_GLSL}${HOME_MORE_GLSL}
-void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp, inout float t, inout vec3 c, inout float glow, out vec3 wood, out vec3 cloth, out vec3 lit) {
+${HOME_GOLD_GLSL}${HOME_THINGS_GLSL}${HOME_GRAND_PARTS_GLSL}${HOME_MORE_GLSL}${HOME_FURNITURE_GLSL}
+void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp, inout float t, inout vec3 c, inout float glow, out vec3 wood, out vec3 cloth, out vec3 pillow, out vec3 extra, out vec3 lit) {
   vec3 wall = homePal(T.wall, vec3(0.82, 0.76, 0.64), vec3(0.52, 0.66, 0.52), vec3(0.80, 0.50, 0.34), vec3(0.36, 0.54, 0.68), vec3(0.86, 0.85, 0.82), vec3(0.16, 0.32, 0.26));
   cloth = homePal(T.cloth, vec3(0.07, 0.30, 0.34), vec3(0.62, 0.20, 0.08), vec3(0.62, 0.56, 0.46), vec3(0.68, 0.43, 0.07), vec3(0.09, 0.15, 0.32), vec3(0.72, 0.36, 0.36));
-  vec3 pillow = homePal(T.cloth, vec3(0.78, 0.60, 0.26), vec3(0.84, 0.76, 0.60), vec3(0.60, 0.24, 0.14), vec3(0.12, 0.28, 0.34), vec3(0.80, 0.42, 0.20), vec3(0.24, 0.36, 0.30));
+  pillow = homePal(T.cloth, vec3(0.78, 0.60, 0.26), vec3(0.84, 0.76, 0.60), vec3(0.60, 0.24, 0.14), vec3(0.12, 0.28, 0.34), vec3(0.80, 0.42, 0.20), vec3(0.24, 0.36, 0.30));
   wood = homePal(T.wood, vec3(0.42, 0.26, 0.14), vec3(0.56, 0.40, 0.23), vec3(0.28, 0.17, 0.10), vec3(0.66, 0.53, 0.37), vec3(0.5), vec3(0.5));
   vec3 shade = homePal(floor(homeHash(seed, 8.0) * 5.0), vec3(0.80, 0.34, 0.10), vec3(0.12, 0.13, 0.13), vec3(0.84, 0.80, 0.70), vec3(0.16, 0.36, 0.32), vec3(0.76, 0.60, 0.16), vec3(0.5));
-  vec3 dark = vec3(0.12, 0.11, 0.10);
+  vec3 dark = vec3(0.12, 0.11, 0.10); extra = dark;
   bool sofaAtBack = T.kind < 0.5 || (T.kind > 4.5 && T.kind < 5.5), tv = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, study = T.kind > 3.5 && T.kind < 4.5;
   // Floor, ceiling, side walls and back wall.
   float tz = D / rd.z, ty = rd.y > 0.0 ? (H - o.y) / rd.y : -o.y / rd.y, tx = ((rd.x > 0.0 ? ${f(HOME_ROOM.roomM - HOME_ROOM.sideM)} : ${f(-HOME_ROOM.sideM)}) - o.x) / rd.x; t = min(min(tz, ty), tx);
@@ -7569,68 +7800,29 @@ void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
   if (bk.x > -0.5) { homeBooks(bk, min(H - 0.5, side ? 2.0 : 2.3), seed1, wood, aa, c); if (side) c *= 0.8; }
   // The lamp or lamps hang over (lit.x, lit.z).
   lit = vec3(1.7, min(H - 0.55, 1.85), D - 1.7);
-  if (sofaAtBack) {
-    homeSeat(1.7, D - 0.75, 1.0, 0.0, cloth, pillow);
-    if (T.kind < 0.5) {
-      // Coffee table with a book and a bowl, an armchair by the window, a reading lamp.
-      homeBox(o, rd, vec3(1.7, 0.36, D - 1.85), vec3(0.55, 0.03, 0.30), wood * 1.35, t, c);
-      homeLegs(o, rd, 1.7, D - 2.08, 0.48, 0.34, dark, t, c);
-      homeBox(o, rd, vec3(1.5, 0.41, D - 1.85), vec3(0.14, 0.02, 0.10), pillow, t, c);
-      homeSeat(3.65, D - 1.5, 0.30, 0.0, pillow * 0.9, cloth);
-    } else {
-      lit = vec3(3.35, min(H - 0.55, 1.75), 1.35);
-      homeBox(o, rd, vec3(3.35, 0.74, 1.35), vec3(0.72, 0.03, 0.42), wood * 1.35, t, c);
-      homeLegs(o, rd, 3.35, 1.0, 0.62, 0.72, wood * 0.8, t, c);
-      homeSeat(3.02, 1.95, 0.0, 2.0, dark, vec3(0.0)); homeSeat(3.68, 1.95, 0.0, 2.0, dark, vec3(0.0));
-    }
-  } else if (tv) {
+  if (sofaAtBack) { if (T.kind > 0.5) lit = vec3(3.35, min(H - 0.55, 1.75), 1.35); }
+  else if (tv) {
     // The television on a low cabinet, watched from a sofa with its back to the street.
-    homeBox(o, rd, vec3(1.7, 0.26, D - 0.24), vec3(1.05, 0.22, 0.22), wood * 1.2, t, c);
     homeTv(o, rd, vec3(1.7, 1.02, D - 0.22), vec2(0.72, 0.42), homeHash(seed, 12.0), t, c, glow);
     if (homeBox(o, rd, vec3(0.42, 0.62, D - 0.28), vec3(0.13, 0.16, 0.13), vec3(0.72, 0.70, 0.65), t, c)) glow = 0.0;
-    float t0 = t; homeSeat(1.7, 1.55, 1.0, 1.0, cloth, pillow);
-    homeBox(o, rd, vec3(3.75, 0.42, D - 1.0), vec3(0.24, 0.02, 0.24), wood * 1.3, t, c); homeLegs(o, rd, 3.75, D - 1.1, 0.18, 0.4, dark, t, c);
-    if (t < t0) glow = 0.0;
   } else if (dining) {
     // A long table for six, under the lamps, a sideboard with a vase along the back.
     lit = vec3(2.2, min(H - 0.55, 1.75), 1.75);
-    homeBox(o, rd, vec3(1.75, 0.42, D - 0.24), vec3(0.95, 0.38, 0.22), wood * 1.1, t, c);
-    homeBox(o, rd, vec3(1.15, 0.94, D - 0.24), vec3(0.09, 0.14, 0.09), pillow, t, c);
-    homeBox(o, rd, vec3(2.2, 0.74, 1.75), vec3(1.15, 0.03, 0.45), wood * 1.4, t, c);
-    homeLegs(o, rd, 2.2, 1.40, 1.05, 0.72, wood * 0.85, t, c); homeLegs(o, rd, 2.2, 2.10, 1.05, 0.72, wood * 0.75, t, c);
-    homeBox(o, rd, vec3(2.05, 0.85, 1.75), vec3(0.07, 0.09, 0.07), cloth, t, c);
-    homeBox(o, rd, vec3(2.55, 0.80, 1.70), vec3(0.15, 0.035, 0.12), vec3(0.78, 0.74, 0.66), t, c);
-    vec3 ck = homeHash(seed, 14.0) < 0.5 ? dark : cloth * 0.9;
-    for (int i = 0; i < 3; i++) { float x = 1.45 + 0.75 * float(i); homeSeat(x, 2.40, 0.0, 2.0, ck, vec3(0.0)); homeSeat(x + 0.04, 1.08, 0.0, 3.0, ck, vec3(0.0)); }
+    extra = homeHash(seed, 14.0) < 0.5 ? dark : cloth * 0.9;
   } else if (kitchen) {
     // (The door lines stand 2 cm off the cabinets' ends, where they would flicker over a whole side.)
     // Cupboards and worktop along the back, an island with stools under the lamps.
     lit = vec3(2.2, min(H - 0.55, 1.80), 1.75);
-    vec3 door = mix(cloth, vec3(0.80, 0.79, 0.75), homeHash(seed, 15.0) < 0.5 ? 0.12 : 0.88);
+    vec3 door = extra = mix(cloth, vec3(0.80, 0.79, 0.75), homeHash(seed, 15.0) < 0.5 ? 0.12 : 0.88);
     if (homeBox(o, rd, vec3(2.3, 0.44, D - 0.31), vec3(2.1, 0.44, 0.30), door, t, c)) { vec3 h = o + rd * t; if (fract((h.x - 0.18) / 0.6) < 0.025) c *= 0.55; else if (abs(h.y - 0.74) < 0.012 && abs(fract((h.x - 0.2) / 0.6) - 0.5) < 0.22) c = dark; }
-    homeBox(o, rd, vec3(2.3, 0.90, D - 0.32), vec3(2.12, 0.02, 0.33), wood * 1.4, t, c);
     if (homeBox(o, rd, vec3(1.55, 1.82, D - 0.18), vec3(0.75, 0.32, 0.17), door, t, c) && fract((o.x + rd.x * t - 0.78) / 0.5) < 0.03) c *= 0.55;
     if (homeBox(o, rd, vec3(0.45, 1.0, D - 0.34), vec3(0.32, 1.0, 0.33), vec3(0.66, 0.68, 0.69), t, c) && abs(o.y + rd.y * t - 1.25) < 0.012) c *= 0.4;
-    homeBox(o, rd, vec3(1.35, 1.02, D - 0.32), vec3(0.11, 0.09, 0.11), dark, t, c);
-    homeBox(o, rd, vec3(3.9, 1.05, D - 0.28), vec3(0.06, 0.13, 0.06), pillow, t, c);
-    homeBox(o, rd, vec3(2.2, 0.44, 1.85), vec3(0.95, 0.44, 0.32), door * 0.92, t, c);
-    homeBox(o, rd, vec3(2.2, 0.90, 1.80), vec3(1.05, 0.025, 0.42), wood * 1.45, t, c);
-    homeBox(o, rd, vec3(1.75, 0.97, 1.80), vec3(0.17, 0.045, 0.13), pillow, t, c);
-    for (int i = 0; i < 3; i++) { float x = 1.5 + 0.7 * float(i); homeBox(o, rd, vec3(x, 0.66, 1.18), vec3(0.17, 0.025, 0.17), wood * 1.1, t, c); homeLegs(o, rd, x, 1.06, 0.13, 0.64, dark, t, c); }
   } else if (T.kind > 5.5) {
     homeMoreRoom(o, rd, H, D, T.kind, seed, wall, cloth, pillow, wood, t, c);
   } else {
     // A desk against the wall with a screen, a chair pulled up to it, and an armchair to read in.
     lit = vec3(2.2, min(H - 0.55, 1.85), 1.9);
-    homeBox(o, rd, vec3(1.6, 0.73, D - 0.95), vec3(0.85, 0.025, 0.36), wood * 1.4, t, c);
-    homeLegs(o, rd, 1.6, D - 1.25, 0.78, 0.71, dark, t, c);
     homeTv(o, rd, vec3(1.45, 1.06, D - 0.85), vec2(0.34, 0.20), 0.5, t, c, glow);
-    float t0 = t;
-    homeBox(o, rd, vec3(1.45, 0.80, D - 0.83), vec3(0.04, 0.06, 0.04), dark, t, c);
-    homeBox(o, rd, vec3(2.15, 0.80, D - 0.95), vec3(0.13, 0.05, 0.10), pillow, t, c);
-    homeSeat(1.5, D - 1.55, 0.0, 3.0, dark, vec3(0.0));
-    homeSeat(3.6, D - 1.3, 0.32, 0.0, cloth, pillow);
-    if (t < t0) glow = 0.0;
   }
   // Two or three lamps in a row over a long table, or one large one; elsewhere a second one at the other end, so a window near either side wall has one in view.
   bool row = dining || kitchen, one = row && T.lamp > 0.5 && T.lamp < 1.5; int n = one ? 1 : row ? 3 : 2;
@@ -7639,18 +7831,12 @@ void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
 ${HOME_GRAND_GLSL}
 /** The room T as the ray sees it: walls and furniture by homeRoomDraw or homeGrandDraw, then what both have in common. */
 vec3 homeDraw(float grand, vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp) {
-  float t, glow = 0.0; vec3 c = vec3(0.0), wood, cloth, lit;
-  homeInv = 1.0 / rd; homeHitT = homePicT = -1.0; homePicW = 0.0; homeSeats = homeVases = 0;
-  if (grand > 0.5) homeGrandDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, lit);
-  else homeRoomDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, lit);
+  float t, glow = 0.0; vec3 c = vec3(0.0), wood, cloth, second, extra, lit;
+  homeInv = 1.0 / rd; homeHitT = homePicT = -1.0; homePicW = 0.0;
+  if (grand > 0.5) homeGrandDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, second, extra, lit);
+  else homeRoomDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, second, extra, lit);
   float t0 = t;
-  for (int i = 0; i < homeSeats; i++) {
-    vec4 q = homeSeatAt[i]; vec3 k = homeSeatK[i];
-    if (q.w < 1.5) homeSofa(o, rd, q.x, q.y, q.z, q.w < 0.5 ? 1.0 : -1.0, k, homeSeatL[i], t, c);
-    else if (q.w < 3.5) homeChair(o, rd, q.x, q.y, q.w < 2.5 ? 1.0 : -1.0, k, t, c);
-    else homeFauteuil(o, rd, q.x, q.y, k, t, c);
-  }
-  for (int i = 0; i < homeVases; i++) homeBouquet(o, rd, homeVaseAt[i].xyz, homeVaseK[i], homeVaseL[i], homeVaseAt[i].w, t, c);
+  homeFurnish(o, rd, D, int(T.kind + 0.5) + (grand > 0.5 ? 10 : 0), T.right < 0.5, wood, cloth, second, extra, t, c);
   if (t < t0) glow = 0.0;
   homeLeft(o, rd, D, H, T.left, wood, cloth, t, c, glow);
   homeRight(o, rd, D, T.right, seed, wood, cloth, t, c, glow);
@@ -7774,16 +7960,16 @@ if (vGrid > 1.5) {
 
   // src/canalRecall/buildingRecipe/ironRailing.ts
   var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
-  function guardRun(box, r, y, top, kind, guardM) {
+  function guardRun(box2, r, y, top, kind, guardM) {
     const B2 = BALUSTER;
-    const rail3 = (ya, yb, w) => r.along === "x" ? box(r.a - w / 2, r.c + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, ["back"]) : box(r.at - w / 2, r.at + w / 2, ya, yb, r.a, r.c, ["back"]);
+    const rail3 = (ya, yb, w) => r.along === "x" ? box2(r.a - w / 2, r.c + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, ["back"]) : box2(r.at - w / 2, r.at + w / 2, ya, yb, r.a, r.c, ["back"]);
     rail3(top - B2.railHM, top, B2.railDM);
     rail3(y, y + B2.baseHM, B2.railDM * 0.8);
     const pitch = kind === "iron" ? B2.ironPitchM : B2.turnedPitchM, count = Math.max(1, Math.floor((r.c - r.a) / pitch));
     let balusters = 0;
     for (let k = 1; k < count; k++) {
       const t = r.a + (r.c - r.a) * k / count;
-      const post = (w, ya, yb, skip) => r.along === "x" ? box(t - w / 2, t + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, skip) : box(r.at - w / 2, r.at + w / 2, ya, yb, t - w / 2, t + w / 2, skip);
+      const post = (w, ya, yb, skip) => r.along === "x" ? box2(t - w / 2, t + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, skip) : box2(r.at - w / 2, r.at + w / 2, ya, yb, t - w / 2, t + w / 2, skip);
       if (kind === "iron") post(B2.ironBarM, y + B2.baseHM, top - B2.railHM, ["top", "bottom", "back"]);
       else {
         const span = guardM - B2.railHM - B2.baseHM, mid = y + B2.baseHM + span * B2.bulbAtK;
@@ -10032,8 +10218,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const quiet = v.trimDensity === "restrained" && !v.head;
     if (v.door === "portiek-pair") return { x: 30, width: 200, height: 236, bottom: 24, fanlight: false };
     if (v.groundAssembly) {
-      const row = canalGroundGeometry(v);
-      return { x: BAY_PX * (row.doorAxis - row.width / 2), width: BAY_PX * row.width, height: GROUND_PX * (row.head - row.sill), bottom: GROUND_PX * row.sill, fanlight: false };
+      const row2 = canalGroundGeometry(v);
+      return { x: BAY_PX * (row2.doorAxis - row2.width / 2), width: BAY_PX * row2.width, height: GROUND_PX * (row2.head - row2.sill), bottom: GROUND_PX * row2.sill, fanlight: false };
     }
     if (v.entranceAssembly === "raised-plain") return { x: BAY_PX * 0.71, width: BAY_PX * 0.18, height: 222, bottom: 70, fanlight: false };
     if (v.entranceAssembly === "raised-pilaster") return { x: BAY_PX * 0.115, width: BAY_PX * 0.18, height: 222, bottom: 52, fanlight: true };
@@ -10043,8 +10229,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   function bayDoorWindowGeometry(v, look = "photo") {
     const quiet = v.trimDensity === "restrained" && !v.head;
     if (v.groundAssembly) {
-      const row = canalGroundGeometry(v);
-      return { axis: row.axes[0], width: BAY_PX * row.width, y: GROUND_PX * (1 - row.head), height: GROUND_PX * (row.head - row.sill) };
+      const row2 = canalGroundGeometry(v);
+      return { axis: row2.axes[0], width: BAY_PX * row2.width, y: GROUND_PX * (1 - row2.head), height: GROUND_PX * (row2.head - row2.sill) };
     }
     if (v.entranceAssembly === "raised-plain") return { axis: 0.335, width: BAY_PX * 0.205, y: 78, height: 166 };
     if (v.entranceAssembly === "raised-pilaster") return { axis: 0.68, width: BAY_PX * 0.205, y: 78, height: 166 };
@@ -14928,7 +15114,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         ribbon: true
       };
     }
-    const row = (n, y, h, H2, ground = false) => {
+    const row2 = (n, y, h, H2, ground = false) => {
       const g3 = bayWindowGeometry({ ...v, windows: n }, y, h, look), base = { ...rowPx(n, g3.y, g3.height, H2, g3.width), arch: v.shape === "arch" };
       if (ground && v.groundWide) {
         const q2 = groundWideOf(BAY_W);
@@ -14940,7 +15126,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
       return base;
     };
-    const upper = v.archetype === "school" && !v.proportions ? { axes: [0.3, 0.7], width: 76 / BAY_W, sill: (STOREY_H - 248) / STOREY_H, head: (STOREY_H - 68) / STOREY_H } : row(v.windows, 62, 188, STOREY_H);
+    const upper = v.archetype === "school" && !v.proportions ? { axes: [0.3, 0.7], width: 76 / BAY_W, sill: (STOREY_H - 248) / STOREY_H, head: (STOREY_H - 68) / STOREY_H } : row2(v.windows, 62, 188, STOREY_H);
     const dw = bayDoorWindowGeometry(v, look), dg = bayDoorGeometry(v);
     const doorWindow = { ...rowPx(1, dw.y, dw.height, GROUND_H, dw.width), axes: [dw.axis] };
     const door = { axis: (dg.x + dg.width / 2) / BAY_W, width: dg.width / BAY_W, bottom: dg.bottom / GROUND_H, top: (dg.bottom + dg.height) / GROUND_H, fanlight: dg.fanlight };
@@ -14954,14 +15140,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     if (v.entranceAssembly === "raised-pilaster") {
       const ground = { axes: [0.53, 0.8], width: dw.width / BAY_W, sill: (GROUND_H - dw.y - dw.height) / GROUND_H, head: (GROUND_H - dw.y) / GROUND_H };
-      return { upper: { ...upper, axes: [0.205, 0.53, 0.8] }, ground: row(v.windows, 70, 150, GROUND_H), doorWindow: ground, door };
+      return { upper: { ...upper, axes: [0.205, 0.53, 0.8] }, ground: row2(v.windows, 70, 150, GROUND_H), doorWindow: ground, door };
     }
     if (v.facadeAssembly === "stacked-open-balcony") {
       const group = { axes: [0.17, 0.5, 0.83], width: 0.145, widths: [0.145, 0.28, 0.145] };
-      const ground = { ...row(v.windows, 70, 240, GROUND_H), ...group };
+      const ground = { ...row2(v.windows, 70, 240, GROUND_H), ...group };
       return { upper: { ...upper, ...group }, ground, doorWindow: { ...ground, axes: [0.17, 0.83], widths: [0.145, 0.145] }, door };
     }
-    return { upper, ground: row(v.windows, 70, 150, GROUND_H, true), doorWindow, door };
+    return { upper, ground: row2(v.windows, 70, 150, GROUND_H, true), doorWindow, door };
   }
   function bayLookOpenings(id, style, look = "photo") {
     const archetype = style === "school" ? "school" : style === "c19" ? "c19" : style === "modern" || style === "postwar" || style === "tower" ? "modern" : "canal";
@@ -15474,8 +15660,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var storeyZ = (c2, s2) => c2.base + c2.layout.groundM + s2 * c2.layout.storeyM;
   function ironBalconyPlaces(c2, r) {
     if (c2.readBalconies?.length) return { rows: [...c2.readBalconies], all: false, on: (i, windows) => windows < 3 ? i === 0 : i % 3 === 1 && i < windows - 1 };
-    const per = openingsOf(c2).upper.axes.length, all = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
-    return { rows: [0, 1, 2].filter((k) => k < c2.layout.storeys), all, on: (i) => all || i % per === pick3 };
+    const per = openingsOf(c2).upper.axes.length, all2 = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
+    return { rows: [0, 1, 2].filter((k) => k < c2.layout.storeys), all: all2, on: (i) => all2 || i % per === pick3 };
   }
   var READ_BAY = { hw: 1.35, cant: 0.5, depth: 0.6, post: 0.09, rail: 0.08, perM: 9, glass: "#858d95" };
   function readBays(c2) {
@@ -15487,28 +15673,28 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const fit = fitProjectionFor(c2.id, "read-bay", at, READ_BAY.hw, spans.flat(), c2.f.len);
       if (!fit || out.some((b) => Math.abs(b.x - fit.x) < 2 * READ_BAY.hw + 0.3)) continue;
       const z0 = storeyZ(c2, 0) + 0.1, z1 = Math.min(storeyZ(c2, c2.layout.storeys), c2.top) - 0.45;
-      const rows = spans.map((row, k) => ({ z0: row[0]?.z0 ?? storeyZ(c2, k) + 0.8, z1: Math.min(row[0]?.z1 ?? storeyZ(c2, k + 1) - 0.5, z1 - 0.15) })).filter((r) => r.z1 - r.z0 > 0.7);
+      const rows = spans.map((row2, k) => ({ z0: row2[0]?.z0 ?? storeyZ(c2, k) + 0.8, z1: Math.min(row2[0]?.z1 ?? storeyZ(c2, k + 1) - 0.5, z1 - 0.15) })).filter((r) => r.z1 - r.z0 > 0.7);
       if (z1 - z0 > 1.5 && rows.length) out.push({ x: fit.x, hw: READ_BAY.hw * fit.scale, scale: fit.scale, z0, z1, rows });
     }
     return out;
   }
   function windowSpans(c2, s2) {
     const grid = gridSpans(c2, s2), cells = c2.glassCells;
-    const all = c2.bareStart || c2.bareEnd ? grid.filter((w) => !(c2.bareStart && w.x - w.hw < 0 || c2.bareEnd && w.x + w.hw > c2.f.len)) : grid;
-    return cells ? all.filter((w) => {
+    const all2 = c2.bareStart || c2.bareEnd ? grid.filter((w) => !(c2.bareStart && w.x - w.hw < 0 || c2.bareEnd && w.x + w.hw > c2.f.len)) : grid;
+    return cells ? all2.filter((w) => {
       const z = (w.z0 + w.z1) / 2;
       return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1);
-    }) : all;
+    }) : all2;
   }
   function gridSpans(c2, s2) {
     const o = openingsOf(c2), l = c2.layout, bw = l.bayWidthM, g3 = l.gridStartM ?? 0, out = [];
     const doors = new Set(l.doorBays);
     for (let i = 0; i < l.bays; i++) {
-      const row = s2 >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c2.shopfront || c2.postwarFront?.ground && c2.streetSide ? null : o.ground;
-      if (!row) continue;
+      const row2 = s2 >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c2.shopfront || c2.postwarFront?.ground && c2.streetSide ? null : o.ground;
+      if (!row2) continue;
       const z = s2 >= 0 ? storeyZ(c2, s2) : c2.base, h = s2 >= 0 ? l.storeyM : l.groundM;
       const share = s2 >= 0 ? c2.rowDress?.windowShare : void 0;
-      for (const [index, axis] of row.axes.entries()) out.push({ x: g3 + (i + axis) * bw, hw: share ? share * bw / row.axes.length / 2 - ROW_FRAME_M : (row.widths?.[index] ?? row.width) * bw / 2, z0: z + row.sill * h, z1: z + row.head * h });
+      for (const [index, axis] of row2.axes.entries()) out.push({ x: g3 + (i + axis) * bw, hw: share ? share * bw / row2.axes.length / 2 - ROW_FRAME_M : (row2.widths?.[index] ?? row2.width) * bw / 2, z0: z + row2.sill * h, z1: z + row2.head * h });
     }
     return out;
   }
@@ -15636,9 +15822,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     return top;
   }
-  function blockCourse(c2, s2, row) {
-    const B2 = ROW_DRESS.block, z = Math.max(...row.map((w) => w.z1)), white = c2.accentHex && c2.accentHex !== "#ffffff" ? WHITE : WHITE;
-    const xs = row.map((w) => [w.x0, w.x1]).sort((p, q2) => p[0] - q2[0]);
+  function blockCourse(c2, s2, row2) {
+    const B2 = ROW_DRESS.block, z = Math.max(...row2.map((w) => w.z1)), white = c2.accentHex && c2.accentHex !== "#ffffff" ? WHITE : WHITE;
+    const xs = row2.map((w) => [w.x0, w.x1]).sort((p, q2) => p[0] - q2[0]);
     for (const [x0, x1] of xs) {
       const n = Math.max(2, Math.round((x1 - x0 + 0.2) / (B2.w + B2.gap))), step = (x1 - x0 + 0.2) / n;
       for (let i = 0; i < n; i++) {
@@ -15661,8 +15847,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     }
   }
-  function brickBand(c2, s2, row) {
-    const B2 = ROW_DRESS.brickBand, z = Math.max(...row.map((w) => w.z1)), zt = Math.min(c2.top, z + B2.h);
+  function brickBand(c2, s2, row2) {
+    const B2 = ROW_DRESS.brickBand, z = Math.max(...row2.map((w) => w.z1)), zt = Math.min(c2.top, z + B2.h);
     if (zt - z < 0.1) return;
     s2.strip(c2.f, 0, c2.f.len, B2.out, z, zt, shadeHex2(c2.wallHex, B2.band));
     const n = Math.max(1, Math.floor(c2.f.len / B2.pitch)), zm = (z + zt) / 2;
@@ -15689,7 +15875,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     return best;
   }
-  var windowDice = (c2, row, x) => [hash012(`${c2.id}:hang:${row}:${x.toFixed(1)}`), hash012(`${c2.id}:hang2:${row}:${x.toFixed(1)}`)];
+  var windowDice = (c2, row2, x) => [hash012(`${c2.id}:hang:${row2}:${x.toFixed(1)}`), hash012(`${c2.id}:hang2:${row2}:${x.toFixed(1)}`)];
   function rowSashPieces(g3, x0, x1, z0, z1, dice) {
     const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B2 = g3.barM;
     if (w < 0.3 || h < 0.4) return [];
@@ -16667,14 +16853,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     { id: "iron-balconies", styles: CANAL, p: { c19: 0.6, canal: 0.12 }, wide: true, street: true, group: "balcony", build: (c2, s2, r) => {
       if (c2.layout.storeys < 1) return;
-      const { on, all, rows: placed } = ironBalconyPlaces(c2, r);
+      const { on, all: all2, rows: placed } = ironBalconyPlaces(c2, r);
       const bays = readBays(c2), clear = (w) => bays.every((b) => Math.abs(w.x - b.x) > b.hw + w.hw + 0.2);
       const spans = (k) => {
         const free = windowSpans(c2, k).filter(clear);
-        return free.filter((_, i, all2) => on(i, all2.length));
+        return free.filter((_, i, all3) => on(i, all3.length));
       };
       const room3 = Math.floor(s2.room() / Math.max(1, spans(0).length * 44));
-      const rows = placed.slice(0, all ? 1 : Math.max(1, room3));
+      const rows = placed.slice(0, all2 ? 1 : Math.max(1, room3));
       for (const k of rows) for (const w of spans(k)) {
         const a0 = w.x - w.hw - 0.12, a1 = w.x + w.hw + 0.12, z = w.z0 - 0.02;
         s2.box(c2.f, a0, a1, 0, 0.42, z - 0.1, z, STONE, true);
@@ -19681,7 +19867,7 @@ ${HIGHLIGHT_GLSL}`
       }
     }
     const tube = (a, b, w, part) => near ? s2.tube(a, b, w, part) : s2.flat(a, b, w, part);
-    const legs = (a, b, w, part) => {
+    const legs2 = (a, b, w, part) => {
       for (const y of [-1, 1]) tube([a[0], y * 0.05, a[2]], [b[0], y * 0.055, b[2]], w, part);
     };
     const crank = [-0.1, 0, 0.31], seat = [-0.29, 0, 0.84], head = [0.35, 0, 0.97], neck = [0.425, 0, 0.77];
@@ -19689,9 +19875,9 @@ ${HIGHLIGHT_GLSL}`
     tube(crank, neck, 0.052, "frame");
     tube([-0.21, 0, 0.62], [0.4, 0, 0.85], 0.045, "frame");
     tube(neck, head, 0.055, "frame");
-    legs(neck, [A, 0, R], 0.034, "frame");
-    legs([-0.26, 0, 0.76], [-A, 0, R], 0.028, "frame");
-    if (near) legs(crank, [-A, 0, R], 0.03, "dark");
+    legs2(neck, [A, 0, R], 0.034, "frame");
+    legs2([-0.26, 0, 0.76], [-A, 0, R], 0.028, "frame");
+    if (near) legs2(crank, [-A, 0, R], 0.03, "dark");
     if (near) s2.box(-0.62, -0.04, -0.085, -0.06, 0.26, 0.4, "dark");
     else s2.flat([-0.62, -0.06, 0.33], [-0.04, -0.06, 0.33], 0.14, "dark");
     const guard = (x, from, to, n) => s2.turned(x, R, [[R + 0.025, -0.036, "dark"], [R + 0.025, 0.036, "dark"]], n, from, to);
@@ -19699,7 +19885,7 @@ ${HIGHLIGHT_GLSL}`
     guard(A, 0.75, 2.55, show ? 9 : near ? 4 : 2);
     if (near) {
       s2.box(-0.9, -0.36, -0.065, 0.065, 0.775, 0.795, "dark");
-      legs([-0.8, 0, 0.775], [-A, 0, R], 0.02, "dark");
+      legs2([-0.8, 0, 0.775], [-A, 0, R], 0.02, "dark");
     } else s2.sheet([-0.9, -0.065, 0.785], [-0.36, -0.065, 0.785], [-0.36, 0.065, 0.785], [-0.9, 0.065, 0.785], "dark");
     tube(seat, [-0.32, 0, 0.94], 0.03, "chrome");
     s2.box(-0.46, -0.19, -0.08, 0.08, 0.93, 0.985, "saddle");
@@ -19741,7 +19927,7 @@ ${HIGHLIGHT_GLSL}`
     return lod === "perp" ? m.tris : m.tris.filter((t) => t.n[1] >= -0.2);
   }
   var OMAFIETS_SIZE = (() => {
-    const all = cityBike("near").flatMap((t) => t.p), xs = all.map((p) => p[0]), ys = all.map((p) => p[1]);
+    const all2 = cityBike("near").flatMap((t) => t.p), xs = all2.map((p) => p[0]), ys = all2.map((p) => p[1]);
     return { lengthM: Math.max(...xs) - Math.min(...xs), widthM: Math.max(...ys) - Math.min(...ys) };
   })();
   var PRODUCE = {
@@ -21151,8 +21337,8 @@ ${HIGHLIGHT_GLSL}`
   function balconyStacks(c2, s2) {
     const front = c2.postwarFront;
     if (!front?.balcony || !front.frontHex || c2.readBalconies || c2.layout.storeys < 2) return;
-    const row = windowSpans(c2, 0).sort((a, b) => a.x - b.x), door = doorSpan(c2);
-    const doorAxis = door && row.length ? row.reduce((best, w, i) => Math.abs(w.x - door.x) < Math.abs(row[best].x - door.x) ? i : best, 0) : null;
+    const row2 = windowSpans(c2, 0).sort((a, b) => a.x - b.x), door = doorSpan(c2);
+    const doorAxis = door && row2.length ? row2.reduce((best, w, i) => Math.abs(w.x - door.x) < Math.abs(row2[best].x - door.x) ? i : best, 0) : null;
     const floors = Math.min(STACK.maxStoreys, c2.layout.storeys);
     if (front.balcony === "deck" && c2.f.len >= DECK.lengthM) {
       for (let k = 0; k < c2.layout.storeys; k++) {
@@ -21171,10 +21357,10 @@ ${HIGHLIGHT_GLSL}`
       const cell = (x - (c2.layout.gridStartM ?? 0)) / c2.layout.bayWidthM / ((c2.openings?.upper.axes.length ?? 1) > 1 ? 1 : 2);
       return cell - Math.floor(cell) > 0.5;
     };
-    for (const axis of stackAxes(row.length, doorAxis, most)) {
-      const x = row[axis].x, gap = Math.min(x - row[axis - 1].x - row[axis - 1].hw, row[axis + 1].x - row[axis + 1].hw - x);
+    for (const axis of stackAxes(row2.length, doorAxis, most)) {
+      const x = row2[axis].x, gap = Math.min(x - row2[axis - 1].x - row2[axis - 1].hw, row2[axis + 1].x - row2[axis + 1].hw - x);
       const half = Math.min(STACK.halfW, gap - 0.08);
-      if (half < row[axis].hw + 0.1) continue;
+      if (half < row2[axis].hw + 0.1) continue;
       const a0 = x - half, a1 = x + half;
       if (a0 < 0.1 || a1 > c2.f.len - 0.1) continue;
       if (s2.room() < floors * STACK.trisPerFloor + 40) return;
@@ -21304,7 +21490,7 @@ ${HIGHLIGHT_GLSL}`
       if (widest > narrowest * 1.05) {
         candidates = candidates.filter((w) => Math.abs(w.hw - widest) < 1e-3);
       } else {
-        const row = openingsOf(c2), axis = row.upper.axes.reduce((best, value) => Math.abs(value - row.door.axis) < Math.abs(best - row.door.axis) ? value : best, row.upper.axes[0]);
+        const row2 = openingsOf(c2), axis = row2.upper.axes.reduce((best, value) => Math.abs(value - row2.door.axis) < Math.abs(best - row2.door.axis) ? value : best, row2.upper.axes[0]);
         const u = (w) => (w.x - (c2.layout.gridStartM ?? 0)) / c2.layout.bayWidthM;
         candidates = candidates.filter((w) => Math.abs(u(w) - Math.floor(u(w)) - axis) < 1e-3);
       }
@@ -21391,8 +21577,8 @@ ${HIGHLIGHT_GLSL}`
     return out;
   }
   function julietSpans(c2) {
-    const row = rowWindowsOf(c2).filter((w) => w.storey === 2);
-    const spans = row.length ? row.map((w) => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2 })) : windowSpans(c2, 1).map((w) => ({ x: w.x, hw: w.hw }));
+    const row2 = rowWindowsOf(c2).filter((w) => w.storey === 2);
+    const spans = row2.length ? row2.map((w) => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2 })) : windowSpans(c2, 1).map((w) => ({ x: w.x, hw: w.hw }));
     return spans.slice(0, 4).map((w) => ({ x: w.x, hw: w.hw + JULIET_SIDE_M }));
   }
   var JULIET_SIDE_M = 0.08;
@@ -21961,17 +22147,17 @@ ${HIGHLIGHT_GLSL}`
     } else if (id === "iron-balconies") {
       if (c2.layout.storeys < 1) return { parts, fits: true, missing };
       const { on, rows } = ironBalconyPlaces(zc, r);
-      for (const k of rows) windowSpans(zc, k).forEach((w, i, all) => {
-        if (on(i, all.length)) push(k, w.x, 0.12, 2 * w.hw + 0.24, (d) => [d.z0 - 0.42, d.z0 + 0.92]);
+      for (const k of rows) windowSpans(zc, k).forEach((w, i, all2) => {
+        if (on(i, all2.length)) push(k, w.x, 0.12, 2 * w.hw + 0.24, (d) => [d.z0 - 0.42, d.z0 + 0.92]);
       });
     }
     const byRow = /* @__PURE__ */ new Map();
     for (const q2 of parts) byRow.set(q2.storey, [...byRow.get(q2.storey) ?? [], q2]);
     let fits = true;
-    for (const row of byRow.values()) {
-      row.sort((a, b) => a.a0 - b.a0);
-      if (row[0].a0 < WINDOW_PART_GAP_M || row[row.length - 1].a1 > c2.f.len - WINDOW_PART_GAP_M) fits = false;
-      for (let i = 1; i < row.length; i++) if (row[i].a0 - row[i - 1].a1 < WINDOW_PART_GAP_M) fits = false;
+    for (const row2 of byRow.values()) {
+      row2.sort((a, b) => a.a0 - b.a0);
+      if (row2[0].a0 < WINDOW_PART_GAP_M || row2[row2.length - 1].a1 > c2.f.len - WINDOW_PART_GAP_M) fits = false;
+      for (let i = 1; i < row2.length; i++) if (row2[i].a0 - row2[i - 1].a1 < WINDOW_PART_GAP_M) fits = false;
     }
     return { parts, fits, missing };
   }

@@ -14,6 +14,7 @@
  *
  * On by default; `?homeRooms=0` (global `__canalRecallHomeRooms`, env HOME_ROOMS=0) leaves the shader text as it was before.
  */
+import { HOME_FURNITURE_GLSL } from './homeFurniture.ts';
 import { HOME_ART_GLSL } from './homeArt.ts';
 import { TIME, type TimeLook } from './timeOfDay.ts';
 import { HOME_GOLD_GLSL, HOME_GRAND_GLSL, HOME_GRAND_PARTS_GLSL } from './homeGrand.ts';
@@ -105,7 +106,7 @@ HomeTaste homeTasteOf(float house, float at) {
     floor(homeHash(house, at + 61.0) * 5.0), floor(homeHash(house, at + 71.0) * 5.0));
 }
 // Every call below is written out again by the graphics card's compiler, so what a hit needs only once (the edges of a box,
-// a painting, a chair) is noted here and done once, by homeDraw.
+// a painting) is noted here and done once, by homeDraw.
 vec3 homeInv, homeHitB, homeHitS; float homeHitT;
 /** A box (centre b, half size s) of colour k, if it is nearer than t. homeEdge shades it. */
 bool homeBox(vec3 o, vec3 rd, vec3 b, vec3 s, vec3 k, inout float t, inout vec3 c) {
@@ -125,10 +126,6 @@ float homeEdge(vec3 o, vec3 rd, float t) {
 /** The painting on the spot that is seen: number, point and half size, footprint, how much of it shows. */
 vec2 homePicQ, homePicM, homePicF; float homePicI, homePicT, homePicW;
 void homeHang(float i, vec2 q, vec2 m, vec2 foot, float t, float w) { homePicI = i; homePicQ = q; homePicM = m; homePicF = foot; homePicT = t; homePicW = w; }
-/** Seats and flowers of a room, drawn in one loop: (x, z, half width, sort), sort 0 a sofa, 1 one with its back to the street, 2 a chair, 3 one with its back to the street, 4 a round-backed armchair. */
-int homeSeats, homeVases; vec4 homeSeatAt[6], homeVaseAt[4]; vec3 homeSeatK[6], homeSeatL[6], homeVaseK[4], homeVaseL[4];
-void homeSeat(float x, float z, float w, float sort, vec3 k, vec3 l) { homeSeatAt[homeSeats] = vec4(x, z, w, sort); homeSeatK[homeSeats] = k; homeSeatL[homeSeats++] = l; }
-void homeVase(vec3 at, vec3 vase, vec3 k, float size) { homeVaseAt[homeVases] = vec4(at, size); homeVaseK[homeVases] = vase; homeVaseL[homeVases++] = k; }
 /** A pair of legs at x = lx +- w, h high, on the plane z. */
 void homeLegs(vec3 o, vec3 rd, float lx, float z, float w, float h, vec3 k, inout float t, inout vec3 c) {
   float tp = (z - o.z) / rd.z; vec2 p = (o + rd * tp).xy;
@@ -186,14 +183,14 @@ void homeBooks(vec2 b, float top, float seed, vec3 wood, float aa, inout vec3 c)
   c = mix(c, vec3(0.33, 0.24, 0.17), smoothstep(0.02, 0.10, aa) * 0.7);
   if (q.x < 0.05 || q.x > 0.95 || q.y < 0.08) c = wood * 1.1;
 }
-${HOME_GOLD_GLSL}${HOME_THINGS_GLSL}${HOME_GRAND_PARTS_GLSL}${HOME_MORE_GLSL}
-void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp, inout float t, inout vec3 c, inout float glow, out vec3 wood, out vec3 cloth, out vec3 lit) {
+${HOME_GOLD_GLSL}${HOME_THINGS_GLSL}${HOME_GRAND_PARTS_GLSL}${HOME_MORE_GLSL}${HOME_FURNITURE_GLSL}
+void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp, inout float t, inout vec3 c, inout float glow, out vec3 wood, out vec3 cloth, out vec3 pillow, out vec3 extra, out vec3 lit) {
   vec3 wall = homePal(T.wall, vec3(0.82, 0.76, 0.64), vec3(0.52, 0.66, 0.52), vec3(0.80, 0.50, 0.34), vec3(0.36, 0.54, 0.68), vec3(0.86, 0.85, 0.82), vec3(0.16, 0.32, 0.26));
   cloth = homePal(T.cloth, vec3(0.07, 0.30, 0.34), vec3(0.62, 0.20, 0.08), vec3(0.62, 0.56, 0.46), vec3(0.68, 0.43, 0.07), vec3(0.09, 0.15, 0.32), vec3(0.72, 0.36, 0.36));
-  vec3 pillow = homePal(T.cloth, vec3(0.78, 0.60, 0.26), vec3(0.84, 0.76, 0.60), vec3(0.60, 0.24, 0.14), vec3(0.12, 0.28, 0.34), vec3(0.80, 0.42, 0.20), vec3(0.24, 0.36, 0.30));
+  pillow = homePal(T.cloth, vec3(0.78, 0.60, 0.26), vec3(0.84, 0.76, 0.60), vec3(0.60, 0.24, 0.14), vec3(0.12, 0.28, 0.34), vec3(0.80, 0.42, 0.20), vec3(0.24, 0.36, 0.30));
   wood = homePal(T.wood, vec3(0.42, 0.26, 0.14), vec3(0.56, 0.40, 0.23), vec3(0.28, 0.17, 0.10), vec3(0.66, 0.53, 0.37), vec3(0.5), vec3(0.5));
   vec3 shade = homePal(floor(homeHash(seed, 8.0) * 5.0), vec3(0.80, 0.34, 0.10), vec3(0.12, 0.13, 0.13), vec3(0.84, 0.80, 0.70), vec3(0.16, 0.36, 0.32), vec3(0.76, 0.60, 0.16), vec3(0.5));
-  vec3 dark = vec3(0.12, 0.11, 0.10);
+  vec3 dark = vec3(0.12, 0.11, 0.10); extra = dark;
   bool sofaAtBack = T.kind < 0.5 || (T.kind > 4.5 && T.kind < 5.5), tv = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, study = T.kind > 3.5 && T.kind < 4.5;
   // Floor, ceiling, side walls and back wall.
   float tz = D / rd.z, ty = rd.y > 0.0 ? (H - o.y) / rd.y : -o.y / rd.y, tx = ((rd.x > 0.0 ? ${f(HOME_ROOM.roomM - HOME_ROOM.sideM)} : ${f(-HOME_ROOM.sideM)}) - o.x) / rd.x; t = min(min(tz, ty), tx);
@@ -264,68 +261,29 @@ void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
   if (bk.x > -0.5) { homeBooks(bk, min(H - 0.5, side ? 2.0 : 2.3), seed1, wood, aa, c); if (side) c *= 0.8; }
   // The lamp or lamps hang over (lit.x, lit.z).
   lit = vec3(1.7, min(H - 0.55, 1.85), D - 1.7);
-  if (sofaAtBack) {
-    homeSeat(1.7, D - 0.75, 1.0, 0.0, cloth, pillow);
-    if (T.kind < 0.5) {
-      // Coffee table with a book and a bowl, an armchair by the window, a reading lamp.
-      homeBox(o, rd, vec3(1.7, 0.36, D - 1.85), vec3(0.55, 0.03, 0.30), wood * 1.35, t, c);
-      homeLegs(o, rd, 1.7, D - 2.08, 0.48, 0.34, dark, t, c);
-      homeBox(o, rd, vec3(1.5, 0.41, D - 1.85), vec3(0.14, 0.02, 0.10), pillow, t, c);
-      homeSeat(3.65, D - 1.5, 0.30, 0.0, pillow * 0.9, cloth);
-    } else {
-      lit = vec3(3.35, min(H - 0.55, 1.75), 1.35);
-      homeBox(o, rd, vec3(3.35, 0.74, 1.35), vec3(0.72, 0.03, 0.42), wood * 1.35, t, c);
-      homeLegs(o, rd, 3.35, 1.0, 0.62, 0.72, wood * 0.8, t, c);
-      homeSeat(3.02, 1.95, 0.0, 2.0, dark, vec3(0.0)); homeSeat(3.68, 1.95, 0.0, 2.0, dark, vec3(0.0));
-    }
-  } else if (tv) {
+  if (sofaAtBack) { if (T.kind > 0.5) lit = vec3(3.35, min(H - 0.55, 1.75), 1.35); }
+  else if (tv) {
     // The television on a low cabinet, watched from a sofa with its back to the street.
-    homeBox(o, rd, vec3(1.7, 0.26, D - 0.24), vec3(1.05, 0.22, 0.22), wood * 1.2, t, c);
     homeTv(o, rd, vec3(1.7, 1.02, D - 0.22), vec2(0.72, 0.42), homeHash(seed, 12.0), t, c, glow);
     if (homeBox(o, rd, vec3(0.42, 0.62, D - 0.28), vec3(0.13, 0.16, 0.13), vec3(0.72, 0.70, 0.65), t, c)) glow = 0.0;
-    float t0 = t; homeSeat(1.7, 1.55, 1.0, 1.0, cloth, pillow);
-    homeBox(o, rd, vec3(3.75, 0.42, D - 1.0), vec3(0.24, 0.02, 0.24), wood * 1.3, t, c); homeLegs(o, rd, 3.75, D - 1.1, 0.18, 0.4, dark, t, c);
-    if (t < t0) glow = 0.0;
   } else if (dining) {
     // A long table for six, under the lamps, a sideboard with a vase along the back.
     lit = vec3(2.2, min(H - 0.55, 1.75), 1.75);
-    homeBox(o, rd, vec3(1.75, 0.42, D - 0.24), vec3(0.95, 0.38, 0.22), wood * 1.1, t, c);
-    homeBox(o, rd, vec3(1.15, 0.94, D - 0.24), vec3(0.09, 0.14, 0.09), pillow, t, c);
-    homeBox(o, rd, vec3(2.2, 0.74, 1.75), vec3(1.15, 0.03, 0.45), wood * 1.4, t, c);
-    homeLegs(o, rd, 2.2, 1.40, 1.05, 0.72, wood * 0.85, t, c); homeLegs(o, rd, 2.2, 2.10, 1.05, 0.72, wood * 0.75, t, c);
-    homeBox(o, rd, vec3(2.05, 0.85, 1.75), vec3(0.07, 0.09, 0.07), cloth, t, c);
-    homeBox(o, rd, vec3(2.55, 0.80, 1.70), vec3(0.15, 0.035, 0.12), vec3(0.78, 0.74, 0.66), t, c);
-    vec3 ck = homeHash(seed, 14.0) < 0.5 ? dark : cloth * 0.9;
-    for (int i = 0; i < 3; i++) { float x = 1.45 + 0.75 * float(i); homeSeat(x, 2.40, 0.0, 2.0, ck, vec3(0.0)); homeSeat(x + 0.04, 1.08, 0.0, 3.0, ck, vec3(0.0)); }
+    extra = homeHash(seed, 14.0) < 0.5 ? dark : cloth * 0.9;
   } else if (kitchen) {
     // (The door lines stand 2 cm off the cabinets' ends, where they would flicker over a whole side.)
     // Cupboards and worktop along the back, an island with stools under the lamps.
     lit = vec3(2.2, min(H - 0.55, 1.80), 1.75);
-    vec3 door = mix(cloth, vec3(0.80, 0.79, 0.75), homeHash(seed, 15.0) < 0.5 ? 0.12 : 0.88);
+    vec3 door = extra = mix(cloth, vec3(0.80, 0.79, 0.75), homeHash(seed, 15.0) < 0.5 ? 0.12 : 0.88);
     if (homeBox(o, rd, vec3(2.3, 0.44, D - 0.31), vec3(2.1, 0.44, 0.30), door, t, c)) { vec3 h = o + rd * t; if (fract((h.x - 0.18) / 0.6) < 0.025) c *= 0.55; else if (abs(h.y - 0.74) < 0.012 && abs(fract((h.x - 0.2) / 0.6) - 0.5) < 0.22) c = dark; }
-    homeBox(o, rd, vec3(2.3, 0.90, D - 0.32), vec3(2.12, 0.02, 0.33), wood * 1.4, t, c);
     if (homeBox(o, rd, vec3(1.55, 1.82, D - 0.18), vec3(0.75, 0.32, 0.17), door, t, c) && fract((o.x + rd.x * t - 0.78) / 0.5) < 0.03) c *= 0.55;
     if (homeBox(o, rd, vec3(0.45, 1.0, D - 0.34), vec3(0.32, 1.0, 0.33), vec3(0.66, 0.68, 0.69), t, c) && abs(o.y + rd.y * t - 1.25) < 0.012) c *= 0.4;
-    homeBox(o, rd, vec3(1.35, 1.02, D - 0.32), vec3(0.11, 0.09, 0.11), dark, t, c);
-    homeBox(o, rd, vec3(3.9, 1.05, D - 0.28), vec3(0.06, 0.13, 0.06), pillow, t, c);
-    homeBox(o, rd, vec3(2.2, 0.44, 1.85), vec3(0.95, 0.44, 0.32), door * 0.92, t, c);
-    homeBox(o, rd, vec3(2.2, 0.90, 1.80), vec3(1.05, 0.025, 0.42), wood * 1.45, t, c);
-    homeBox(o, rd, vec3(1.75, 0.97, 1.80), vec3(0.17, 0.045, 0.13), pillow, t, c);
-    for (int i = 0; i < 3; i++) { float x = 1.5 + 0.7 * float(i); homeBox(o, rd, vec3(x, 0.66, 1.18), vec3(0.17, 0.025, 0.17), wood * 1.1, t, c); homeLegs(o, rd, x, 1.06, 0.13, 0.64, dark, t, c); }
   } else if (T.kind > 5.5) {
     homeMoreRoom(o, rd, H, D, T.kind, seed, wall, cloth, pillow, wood, t, c);
   } else {
     // A desk against the wall with a screen, a chair pulled up to it, and an armchair to read in.
     lit = vec3(2.2, min(H - 0.55, 1.85), 1.9);
-    homeBox(o, rd, vec3(1.6, 0.73, D - 0.95), vec3(0.85, 0.025, 0.36), wood * 1.4, t, c);
-    homeLegs(o, rd, 1.6, D - 1.25, 0.78, 0.71, dark, t, c);
     homeTv(o, rd, vec3(1.45, 1.06, D - 0.85), vec2(0.34, 0.20), 0.5, t, c, glow);
-    float t0 = t;
-    homeBox(o, rd, vec3(1.45, 0.80, D - 0.83), vec3(0.04, 0.06, 0.04), dark, t, c);
-    homeBox(o, rd, vec3(2.15, 0.80, D - 0.95), vec3(0.13, 0.05, 0.10), pillow, t, c);
-    homeSeat(1.5, D - 1.55, 0.0, 3.0, dark, vec3(0.0));
-    homeSeat(3.6, D - 1.3, 0.32, 0.0, cloth, pillow);
-    if (t < t0) glow = 0.0;
   }
   // Two or three lamps in a row over a long table, or one large one; elsewhere a second one at the other end, so a window near either side wall has one in view.
   bool row = dining || kitchen, one = row && T.lamp > 0.5 && T.lamp < 1.5; int n = one ? 1 : row ? 3 : 2;
@@ -334,18 +292,12 @@ void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
 ${HOME_GRAND_GLSL}
 /** The room T as the ray sees it: walls and furniture by homeRoomDraw or homeGrandDraw, then what both have in common. */
 vec3 homeDraw(float grand, vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, float mpp) {
-  float t, glow = 0.0; vec3 c = vec3(0.0), wood, cloth, lit;
-  homeInv = 1.0 / rd; homeHitT = homePicT = -1.0; homePicW = 0.0; homeSeats = homeVases = 0;
-  if (grand > 0.5) homeGrandDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, lit);
-  else homeRoomDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, lit);
+  float t, glow = 0.0; vec3 c = vec3(0.0), wood, cloth, second, extra, lit;
+  homeInv = 1.0 / rd; homeHitT = homePicT = -1.0; homePicW = 0.0;
+  if (grand > 0.5) homeGrandDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, second, extra, lit);
+  else homeRoomDraw(o, rd, H, D, T, seed, mpp, t, c, glow, wood, cloth, second, extra, lit);
   float t0 = t;
-  for (int i = 0; i < homeSeats; i++) {
-    vec4 q = homeSeatAt[i]; vec3 k = homeSeatK[i];
-    if (q.w < 1.5) homeSofa(o, rd, q.x, q.y, q.z, q.w < 0.5 ? 1.0 : -1.0, k, homeSeatL[i], t, c);
-    else if (q.w < 3.5) homeChair(o, rd, q.x, q.y, q.w < 2.5 ? 1.0 : -1.0, k, t, c);
-    else homeFauteuil(o, rd, q.x, q.y, k, t, c);
-  }
-  for (int i = 0; i < homeVases; i++) homeBouquet(o, rd, homeVaseAt[i].xyz, homeVaseK[i], homeVaseL[i], homeVaseAt[i].w, t, c);
+  homeFurnish(o, rd, D, int(T.kind + 0.5) + (grand > 0.5 ? 10 : 0), T.right < 0.5, wood, cloth, second, extra, t, c);
   if (t < t0) glow = 0.0;
   homeLeft(o, rd, D, H, T.left, wood, cloth, t, c, glow);
   homeRight(o, rd, D, T.right, seed, wood, cloth, t, c, glow);

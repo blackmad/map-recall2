@@ -12,6 +12,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { GRAND_ROOM, HOME_ROOM, HOME_ROOM_GLSL, HOME_SILL, HOME_TASTE } from '../../src/canalRecall/look/homeRooms.js';
 import { GRAND_TASTE } from '../../src/canalRecall/look/homeGrand.js';
+import { HOME_PIECES } from '../../src/canalRecall/look/homeFurniture.js';
 import { HOME_ART } from '../../src/canalRecall/look/homeArt.js';
 import { PLANS } from '../../src/canalRecall/roomKit/plans.js';
 
@@ -20,7 +21,7 @@ const out = site ? path.join(drive, 'js/room-shuffler') : process.argv[2] ?? 'ar
 fs.mkdirSync(out, { recursive: true });
 const sentence = (k: string): string => { const s = k.replace(/([A-Z])/g, ' $1').toLowerCase(); return s[0].toUpperCase() + s.slice(1); };
 const shops = Object.keys(PLANS).filter(k => !['vacant', 'redLight'].includes(k)).map(k => [k, sentence(k), k]);
-const rooms = { version: crypto.createHash('sha1').update(HOME_ROOM_GLSL).digest('hex').slice(0, 8), taste: HOME_TASTE, grandTaste: GRAND_TASTE, sill: HOME_SILL, grandRoom: GRAND_ROOM, reflMin: HOME_ROOM.reflMin.toFixed(4), reflGain: HOME_ROOM.reflGain.toFixed(4), glsl: HOME_ROOM_GLSL, art: site ? HOME_ART.file : 'pictures.webp', shops };
+const rooms = { version: crypto.createHash('sha1').update(HOME_ROOM_GLSL + HOME_PIECES.join()).digest('hex').slice(0, 8), taste: HOME_TASTE, grandTaste: GRAND_TASTE, sill: HOME_SILL, grandRoom: GRAND_ROOM, reflMin: HOME_ROOM.reflMin.toFixed(4), reflGain: HOME_ROOM.reflGain.toFixed(4), glsl: HOME_ROOM_GLSL, pieces: [...HOME_PIECES].map(v => +v.toFixed(4)), art: site ? HOME_ART.file : 'pictures.webp', shops };
 fs.writeFileSync(path.join(out, 'rooms.js'), `window.ROOMS = ${JSON.stringify(rooms, null, 1)};\n`);
 fs.copyFileSync(path.join(here, 'page.js'), path.join(out, 'page.js'));
 await build({ entryPoints: [path.join(here, '../room-kit/preview.ts')], bundle: true, minify: true, format: 'esm', outfile: path.join(out, 'shops.js'), define: { __KIT_BASE__: site ? '"./room-kit"' : '"./kit"' } });

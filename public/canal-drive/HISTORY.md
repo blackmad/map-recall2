@@ -7,8 +7,11 @@
 - **Loose things,** in any room with space for them: a tall clock, a reading lamp, a wood stove or a guitar in the left corner; a dog in its basket, an aquarium, a record player or a big plant in the right one;
   and on some sills a cat, tulips, little canal houses, a model ship or candles in place of the plant (one stretch of glass in seven).
 - **Preview page:** choices for Left corner, Right corner and Window sill.
-- **Cost:** @@COST@@
-- **Written as loops:** what a room costs to prepare grows with every call written out in the shader, not with how often it runs. All plants are one loop over a table of places.
+- **Cost:** on David's M4 Pro, a screen of 1600 x 1000 filled with nothing but rooms takes 0.92 ms (0.53 before) and with grand rooms 1.14 ms (0.57 before); a street view has a small part of that. The card needs
+  0.69 s to prepare the shader, 0.48 s before. (`?homeRooms=0` takes all of it away.)
+- **How the furniture is written** (`look/homeFurniture.ts`): the first version took 0.98 s to prepare, because the compiler writes every call out again. Gathering the seats in arrays while drawing prepared no faster and drew seven
+  times slower (3.8 ms). Now everything that stands in one place is a list of 157 pieces in a uniform, walked by one loop, and paintings and box edges are worked out once, for what is seen. Same picture to the pixel in the game.
+  A new piece that needs no drawing of its own goes in that list; each of the eight new rooms, with its own drawing, is about 4 % of the preparing time.
 
 ## A door opens at every delivery (2026-12-26)
 
