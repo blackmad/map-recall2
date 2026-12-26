@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GroundField, type LocalToRd } from './heightField';
 import { GroundSurface, type Vec2 } from './surface';
-import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, clipMeshAtCuts, cutMeshes, cutMouths, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, parallelRuns, wallsToDecks, FOOT_SIDE_M, type Cut, type CutWay, planCutsSteps } from './tunnels';
+import { BANK_GAP_STATIONS, BANK_SPAN_SCALE, MIN_RISE_M, WALL_REACH_MOTOR_M, bridgeBankGaps, clipMeshAtCuts, cutMeshes, cutMouths, onBank, type SideScan, cutRelief, mergeNeighbours, insideCut, locateCut, planCuts, scanSide, slotCut, splitAtCrossings, tunnelRuns, findPortals, parallelRuns, wallsToDecks, FOOT_SIDE_M, type Cut, type CutWay, planCutsSteps } from './tunnels';
 import { refineMesh } from './drape';
 import { buildCell } from './groundCell';
 
@@ -424,9 +424,11 @@ test('the foot side of a cycle passage lies in its bore, on its own side, raised
 
 test('in front of a ramp mouth the measured road counts, not beside the strip nor on the higher land', () => {
   const cut = { x: [0, 20], y: [0, 0], left: [3, 3], right: [3, 3], floor: [0, -4] } as unknown as Cut;
-  const m = cutMouths([cut], (_x, y) => (Math.abs(y) < 5 ? 0 : 4))!;
-  assert.equal(m.at(-2, 0), 1); assert.equal(m.at(-6, 0), 0.5); assert.equal(m.at(-8, 0), 0);
-  assert.equal(m.at(-2, 6), 0, 'the land beside the road keeps its level'); assert.equal(m.at(5, 0), 0); assert.equal(m.at(22, 0), 0, 'the deep end is no road there');
+  // The land grid reads 3 m all over; the road at 0 runs in from the left, the strip itself reads its wall tops at 4.
+  const m = cutMouths([cut], (x, y) => (Math.abs(y) < 5 && x < 0 ? 0 : 4))!, at = (x: number, y: number) => m.height(x, y, 3);
+  assert.equal(at(-2, 0), 0); assert.equal(at(-6, 0), 1.5); assert.equal(at(-8, 0), 3);
+  for (const x of [-0.01, 0, 0.01]) assert.equal(at(x, 2.9), 0, 'on the line, where triangles are cut');
+  assert.equal(at(-2, 6), 3, 'the land beside the road keeps its level'); assert.equal(at(5, 0), 3); assert.equal(at(22, 0), 3, 'the deep end is no road there');
   assert.ok(m.inside(0.5, 0) && !m.inside(2, 0) && !m.inside(-0.5, 0)); assert.ok(m.touches(-6, -1, -5, 1) && !m.touches(-20, -1, -10, 1));
   assert.equal(cutMouths([], () => 0), null);
 });
@@ -438,4 +440,10 @@ test('refineMesh lays the triangles near a mouth on the finer height and leaves 
   let area = 0; const p = r.positions;
   for (let t = 0; t < r.indices.length - 3; t += 3) { const [a, b, c] = r.indices.slice(t, t + 3).map(i => i * 3), s = (p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a]); assert.ok(s > 0); area += s / 2; assert.ok(Math.abs(p[a + 2] - p[a] / 5) < 1e-9); }
   assert.ok(Math.abs(area - 12.5) < 1e-9);
+});
+
+test('a ramp up a bank is no tunnel ramp, a trench beside a lower one is', () => {
+  const cut = { x: [0, 0, 0], y: [0, 10, 20], s: [0, 10, 20], floor: [0, 0, 0], left: [3, 3, 3], right: [8, 8, 8] };
+  assert.equal(onBank(cut, x => (x < -2 ? 2 : x > 3 ? -3 : 0)), true, 'the ground falls away on the open side');
+  assert.equal(onBank(cut, x => (x < 5 && x > -2 ? 0 : x > 7 ? -3 : 3)), false, 'a lower trench at the edge');
 });

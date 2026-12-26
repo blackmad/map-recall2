@@ -252,13 +252,15 @@ export interface Cut {
 
 /** In front of a cut's mouth the road lies on the measured ground this far out, then runs over to the land grid's level (a 5 m quad reaches 7 m), metres. */
 const MOUTH_REACH_M = 5, MOUTH_FADE_M = 2;
+/** Triangles are cut on the mouth's line (clipMeshAtCuts), so points this near it count as before it, metres. */
+const MOUTH_LINE_M = 0.3;
 /** Ground this near the mouth's floor is the road running in; from the second on it is the land beside, which keeps its level, metres. */
 const MOUTH_LEVEL_M: readonly [number, number] = [0.6, 1.2];
-export interface CutMouths { at: (x: number, y: number) => number; touches: (x0: number, y0: number, x1: number, y1: number) => boolean; inside: (x: number, y: number) => boolean }
+export interface CutMouths { height: (x: number, y: number, z: number) => number; touches: (x0: number, y0: number, x1: number, y1: number) => boolean; inside: (x: number, y: number) => boolean }
 /**
  * The road in front of the cuts' mouths. In a cut's strip the land counts as standing on its wall tops, and the 5 m land grid smeared that over
- * the road that runs in: 754 m2 at 143 of the 362 mouths, up to 5 m too high (52.403358, 4.933092). `at`: how much the measured ground counts there
- * (0 to 1); `touches`: does a box reach such a place? `inside`: in the first metre of the strip, where the land ends under the road.
+ * the road that runs in: 754 m2 at 143 of the 362 mouths, up to 5 m too high (52.403358, 4.933092). `height`: the land's level
+ * `z` there with the measured ground worked in; `touches`: does a box reach such a place? `inside`: in the first metre of the strip, where the land ends under the road.
  */
 export function cutMouths(cuts: readonly Cut[], ground: (x: number, y: number) => number): CutMouths | null {
   const R = MOUTH_REACH_M + MOUTH_FADE_M;
@@ -273,16 +275,18 @@ export function cutMouths(cuts: readonly Cut[], ground: (x: number, y: number) =
   };
   const out = (f: typeof ends[number], x: number, y: number) => (x - f.ax) * f.ux + (y - f.ay) * f.uy;
   return {
-    at: (x, y) => {
-      let w = 0, g = NaN;
+    height: (x, y, z) => {
+      let w = 0, h = z;
       for (const f of ends) {
-        if (x < Math.min(f.ax, f.bx) - R || x > Math.max(f.ax, f.bx) + R || y < Math.min(f.ay, f.by) - R || y > Math.max(f.ay, f.by) + R || out(f, x, y) < 0) continue;
-        const d = off(f, x, y);
-        if (d >= R) continue;
-        if (g !== g) g = ground(x, y);
-        w = Math.max(w, Math.min(1, (R - d) / MOUTH_FADE_M) * Math.max(0, Math.min(1, (MOUTH_LEVEL_M[1] - Math.abs(g - f.z)) / (MOUTH_LEVEL_M[1] - MOUTH_LEVEL_M[0]))));
+        if (x < Math.min(f.ax, f.bx) - R || x > Math.max(f.ax, f.bx) + R || y < Math.min(f.ay, f.by) - R || y > Math.max(f.ay, f.by) + R) continue;
+        const o = out(f, x, y), d = off(f, x, y);
+        if (o < -MOUTH_LINE_M || d >= R) continue;
+        // On the line itself the ground already reads as the wall tops: the road just before it.
+        const m = Math.max(0, MOUTH_LINE_M - o), g = ground(x + f.ux * m, y + f.uy * m);
+        const v = Math.min(1, (R - d) / MOUTH_FADE_M) * Math.max(0, Math.min(1, (MOUTH_LEVEL_M[1] - Math.abs(g - f.z)) / (MOUTH_LEVEL_M[1] - MOUTH_LEVEL_M[0])));
+        if (v > w) { w = v; h = z + (g - z) * v; }
       }
-      return w;
+      return h;
     },
     touches: (x0, y0, x1, y1) => ends.some(f => x1 > Math.min(f.ax, f.bx) - R && x0 < Math.max(f.ax, f.bx) + R && y1 > Math.min(f.ay, f.by) - R && y0 < Math.max(f.ay, f.by) + R),
     inside: (x, y) => ends.some(f => { const o = out(f, x, y); return o < 0 && o > -1 && off(f, x, y) < 1; }),
@@ -419,6 +423,20 @@ export function bridgeRoads(ways: readonly OsmWay[], project: (p: [number, numbe
 }
 
 export interface CutWay { id: number; tags: Record<string, string>; points: Vec2[]; half: number; tunnel: boolean }
+
+/**
+ * Is a planned cut a ramp up a bank? That has a wall on one side as well, but on the other the ground falls away: its floor hung up to 4 m over the
+ * slope (a car-park ramp, 52.390585, 4.91563: 104 m2 of floor hanging, 1 m2 of ground standing over it). Asked over the whole strip, for a trench
+ * beside a lower one hangs over that one at its edge and is a trench all the same.
+ */
+export function onBank(c: Pick<Cut, 'x' | 'y' | 's' | 'floor' | 'left' | 'right'>, ground: HeightFn): boolean {
+  let hangs = 0, stands = 0;
+  for (let i = 0, n = c.x.length; i < n; i++) {
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = c.x[b] - c.x[a], dy = c.y[b] - c.y[a], l = Math.hypot(dx, dy) || 1;
+    for (let t = -c.right[i]; t <= c.left[i]; t += 0.5) { const d = ground(c.x[i] - dy / l * t, c.y[i] + dx / l * t) - c.floor[i]; if (d < -1) hangs++; else if (d > 0.5) stands++; }
+  }
+  return hangs > stands;
+}
 
 /**
  * Scan a way for ramp cuts: stations every STATION_M, each side scanned (scanSide), runs of stations with a wall on
@@ -1065,6 +1083,9 @@ export function* planCutsSteps(ways: readonly CutWay[], ground: HeightFn, within
   if (opts?.fine) yield;
   mergeNeighbours(cuts, ground);
   if (opts?.fine) yield;
+  // Only one that stands alone: before the merge a real trench beside a lower one looks the same.
+  const alone = (c: Cut) => c.kind === 'ramp' && !c.portals.length && !c.gapL?.some(g => g > 0) && !c.gapR?.some(g => g > 0);
+  for (let i = cuts.length - 1; i >= 0; i--) if (alone(cuts[i]) && onBank(cuts[i], ground)) cuts.splice(i, 1);
   if (opts?.portalSanity) saneMouths(cuts, ways);
   return cuts;
 }

@@ -33,7 +33,10 @@
   A bridge the survey has no road for keeps its width (52.432935, 4.752006). Older than this branch. Not counted yet.
 - In front of a tunnel ramp's mouth the road lies on the measured ground (`cutMouths` in tunnels.ts) and the land there is drawn finer, on the same heights
   (`refineMesh`). In a ramp's strip the land counts as standing on the wall tops, and the 5 m land grid smeared that over the road before it: 754 m2 at
-  143 of 362 mouths more than 10 cm too high, 16 m2 now (52.403358, 4.933092). Older than this branch. Not counted yet.
+  143 of 362 mouths more than 10 cm too high, 16 m2 now (52.403358, 4.933092). On the mouth's own line as well, for the triangles are cut there afterwards
+  (`clipMeshAtCuts`) and took the wall tops: 660 of 1,504 m of line too high, 27 m now. Older than this branch. Not counted yet.
+- A ramp up a bank is no tunnel ramp (`onBank`): a car-park ramp had an 11 m wide floor hanging up to 4 m over the slope beside it (52.390585, 4.91563). The only
+  one of 181. Asked after neighbouring trenches are merged; before that 15 more looked the same. Not counted yet.
 - The cut of a square carried up on to a bridge (next entry) holds under its cycle path and pavement too (`CARRIED_ON`): a metre of the square lay across
   the cycle path at the bridge's end. 187 m2 at 44 bridges (52.404592, 4.925632; 52.350588, 4.766883). Not counted yet.
 - A square below a bridge that is carried up on to it is cut under the bridge's road as far in as it is carried, up to 15 m; it was 6 m (`LANDED_CARRIED_M`).

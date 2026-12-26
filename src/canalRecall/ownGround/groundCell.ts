@@ -605,7 +605,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const endZ: HeightFn = nearFront || nearEnd ? (x, y) => { if (nearFront?.(x, y)) return landGround(x, y); const g = gridZ(x, y); const w = nearEnd ? nearEnd(x, y) : 0; return w > 0 ? overGridBy(landGround(x, y), g, w, (nearEnd as EndsNear).uneven?.(x, y)) : g; } : gridZ;
   // And in front of a tunnel ramp's mouth, where the grid is smeared up from the tops of the ramp's walls (tunnels.ts cutMouths).
   const mouths = fine && !input.bakedSurface ? cutMouths(cuts, landGround) : null;
-  const landZ: HeightFn = !mouths ? endZ : (x, y) => { const z = endZ(x, y), w = mouths.at(x, y); return w > 0 ? z + (landGround(x, y) - z) * w : z; };
+  const landZ: HeightFn = !mouths ? endZ : (x, y) => mouths.height(x, y, endZ(x, y));
   /** The fills' float bound on the refined land (parks.ts DrapeBound): their planes split where they bridge a hollow. */
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   /** Beside a declared end the street never lies under the land's grid by a little: 5 to 13 cm of land showed through it in slivers (52.33894, 4.827188). */
