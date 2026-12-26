@@ -31,6 +31,8 @@
 - The slab and the deck top of a bridge over dry land are no wider than the survey's road at the stations where it has nothing raised (`landedWidths`): the
   deck ran on at its full width, and bare strips of it lay beside the road. 483 m2 at 73 bridges, 277 m2 of it 50 cm up or more (52.310137, 4.97916).
   A bridge the survey has no road for keeps its width (52.432935, 4.752006). Older than this branch. Not counted yet.
+- The cut of a square carried up on to a bridge (next entry) holds under its cycle path and pavement too (`CARRIED_ON`): a metre of the square lay across
+  the cycle path at the bridge's end. 187 m2 at 44 bridges (52.404592, 4.925632; 52.350588, 4.766883). Not counted yet.
 - A square below a bridge that is carried up on to it is cut under the bridge's road as far in as it is carried, up to 15 m; it was 6 m (`LANDED_CARRIED_M`).
   Past that a strip of paving lay over the road: 121 m2 at 16 bridges (52.419359, 4.885668; 52.310107, 4.979141). Counted with the four before it: 31 to 29 over.
 - On the way to a declared end a bridge's slab is no wider than the road or pavement there, and no railing stands in the road (`landedWidths`, `railInRoad` in

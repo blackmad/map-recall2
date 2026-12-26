@@ -105,13 +105,14 @@ test('at a landed end the pavement of the street below is cut from under the bri
 });
 
 test('where the paving is carried up onto the deck a square is cut under the road, a cycle path is not', () => {
-  const end = (c: 'square' | 'cycle' | 'berm') => {
-    const polys = [{ c: 'carriage', k: 'asphalt', h: 1, ring: [[0, -4], [60, -4], [60, 4], [0, 4]] }, { c, k: c === 'cycle' ? 'cycle' : 'paving', h: 0, ring: [[2, -1], [58, -1], [58, 1], [2, 1]] }];
+  const end = (c: 'square' | 'cycle' | 'berm', on = 'carriage') => {
+    const polys = [{ c: on, k: 'asphalt', h: 1, ring: [[0, -4], [60, -4], [60, 4], [0, 4]] }, { c, k: c === 'cycle' ? 'cycle' : 'paving', h: 0, ring: [[2, -1], [58, -1], [58, 1], [2, 1]] }];
     const cell = { version: 1, key: '0_0', surfaces: polys.map(p => ({ k: p.k, c: p.c, h: p.h, r: [encodeLine(p.ring as Vec2[])] })), kerbs: [], coverWays: [] } as unknown as RoadCell;
     const l = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: (x: number) => (x < 45 ? 5 : 0), deckWeight: (x: number, y: number) => (x > 0 && x < 60 && Math.abs(y) < 4.5 ? 1 : 0), overWater: () => false, bridgeGaps: true, bridgeCarry: true, landedCarried: [[[45, -4], [60, -4], [60, 4], [45, 4]]] } as never).layers;
     return Math.round(Math.max(...Object.entries(l).filter(([name]) => name !== 'asphalt').flatMap(([, m]) => Array.from(m?.positions ?? []).filter((_, i) => i % 3 === 0))));
   };
   assert.equal(end('square'), 45); assert.equal(end('cycle'), 58); assert.equal(end('berm'), 58);
+  for (const on of ['cycle', 'foot']) assert.equal(end('square', on), 45, on);
 });
 
 test('a street just under the land grid is lifted onto it, a path deep under the bridge is not', () => {

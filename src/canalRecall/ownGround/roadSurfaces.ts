@@ -229,6 +229,9 @@ export interface DeckSideFine { minEdge: number; at: (x: number, y: number) => n
 /** deckSideFine's minimum edge, metres: the chord error on the steepest blend (0.6 m over DECK_BLEND_M) stays under 2 cm. */
 export const DECK_SIDE_MIN_EDGE_M = 0.15;
 
+/** What a bridge may carry, besides a carriageway, for a square below to be cut under it where it is carried up onto the deck: a metre of one lay
+ * across the cycle path of a bridge for cycles and walkers alone (52.404592, 4.925632). */
+const CARRIED_ON: ReadonlySet<string> = new Set(['cycle', 'foot', 'pedestrian', 'island']);
 /**
  * Under the finest split, or the coarse relief's area gate, a triangle is still halved, down to DRAPE_MISS_EDGE_M, but
  * only while it misses the surface by more than this (m): on a bend in a steep slope 3 m triangles cut the corner by 11 cm, and the red lane strip over them, one row a
@@ -1002,7 +1005,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const inLanded = (x: number, y: number) => landedRings.some(r => !r.carried && x >= r.box[0] && x <= r.box[2] && y >= r.box[1] && y <= r.box[3] && pointInFlat(r.ring, x, y));
   if (landedRings.length) for (const { k, box } of deckBoxes) {
     if (lowDeckSet.has(k)) continue;
-    const near = landedRings.filter(r => (!r.road || index.records[k].c === 'carriage') && r.box[0] < box[2] && r.box[2] > box[0] && r.box[1] < box[3] && r.box[3] > box[1]);
+    const near = landedRings.filter(r => (!r.road || index.records[k].c === 'carriage' || (r.carried && CARRIED_ON.has(index.records[k].c))) && r.box[0] < box[2] && r.box[2] > box[0] && r.box[1] < box[3] && r.box[3] > box[1]);
     if (!near.length) continue;
     // Only one that is drawn with all its triangles: under one left out over a ground polygon the cut would be a hole.
     const { d, before } = decide(k);
