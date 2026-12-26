@@ -23,7 +23,45 @@
  "houses": [
   {
    "pandId": "0363100012070651",
-   "returns": {"wall": [{"street":"Vespuccistraat","finish":"brick","colour":"#574a3c","notDrawn":"unanchored brick (fallback gain ~1.17x)","evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0005_000001","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) median #574a3c over 30080 px","patch":[[0,12.9,1,8]]}}], "upper": [{"street":"Vespuccistraat","read":"windows","perStorey":3,"evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0005_000001","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 53)","read":"three windows per storey (behind a ginkgo)"}}]},
+   "returns": {
+    "wall": [
+     {
+      "street": "Vespuccistraat",
+      "finish": "brick",
+      "colour": "#574a3c",
+      "notDrawn": "unanchored brick (fallback gain ~1.17x)",
+      "evidence": {
+       "source": "panorama",
+       "pano": "TMX7316010203-002638_pano_0005_000001",
+       "capturedAt": "2022-06-28",
+       "readBy": "Claude (lane return-ground round 54)",
+       "read": "brown brick; eye-level wall (1-8 m) median #574a3c over 30080 px",
+       "patch": [
+        [
+         0,
+         12.9,
+         1,
+         8
+        ]
+       ]
+      }
+     }
+    ],
+    "upper": [
+     {
+      "street": "Vespuccistraat",
+      "read": "windows",
+      "perStorey": 3,
+      "evidence": {
+       "source": "panorama",
+       "pano": "TMX7316010203-002638_pano_0005_000001",
+       "capturedAt": "2022-06-28",
+       "readBy": "Claude (lane return-ground round 53)",
+       "read": "three windows per storey (behind a ginkgo)"
+      }
+     }
+    ]
+   },
    "slug": "evertsen-070651",
    "address": "Jan Evertsenstraat 89-91",
    "type": {
@@ -996,392 +1034,6 @@
    }
   },
   {
-   "pandId": "0363100012085815",
-   "slug": "evertsen-085815",
-   "address": "Jan Evertsenstraat 121-125",
-   "type": {
-    "type": "evertsen-1926-hood-lisene",
-    "crown": "parapet",
-    "palette": "dark-brown",
-    "paletteOverrides": {
-     "brick": "#473a28",
-     "wallTint": "measured",
-     "whitePoint": "#acab93",
-     "glassBlock": "#9aa5a3"
-    },
-    "modules": [
-     {
-      "share": 0.18,
-      "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": false,
-        "entrance": "none",
-        "stallriser": "low",
-        "glazing": "split",
-        "awning": {
-         "style": "rigid",
-         "colour": "#b9b7ae",
-         "fasciaColour": "#d2cfc5",
-         "luifel": {
-          "edge": "gutter",
-          "joints": "light"
-         },
-         "glassBlocks": {
-          "rows": 8
-         },
-         "wallCourses": 8
-        },
-        "evidence": "strip.jpg 2024-12-06 pand 16 (0-6.7 m): shop glass under the canopy, glass-block band over it"
-       }
-      }
-     },
-     {
-      "share": 0.145,
-      "mirror": true,
-      "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": false,
-        "entrance": "none",
-        "stallriser": "low",
-        "glazing": "split",
-        "awning": {
-         "style": "rigid",
-         "colour": "#b9b7ae",
-         "fasciaColour": "#d2cfc5",
-         "luifel": {
-          "edge": "gutter",
-          "joints": "light"
-         },
-         "glassBlocks": {
-          "rows": 8
-         },
-         "wallCourses": 8
-        },
-        "evidence": "strip.jpg 2024-12-06 pand 16 (6.7-12.1 m): shop glass under the canopy, glass-block band over it"
-       }
-      }
-     },
-     {
-      "share": 0.22,
-      "overrides": {
-       "bays": [
-        1,
-        2,
-        2,
-        2
-       ],
-       "axisGrid": 4,
-       "storeyAxes": {
-        "1": [
-         1,
-         3
-        ],
-        "2": [
-         1,
-         3
-        ],
-        "3": [
-         1,
-         3
-        ]
-       },
-       "bayWidths": [
-        1.5,
-        2.7,
-        1.8,
-        2.2
-       ],
-       "bayFill": [
-        0.5,
-        0.98,
-        0.5,
-        0.95
-       ],
-       "bayWindows": null,
-       "lisenes": {
-        "leftEnd": "full"
-       }
-      },
-      "ground": {
-       "groundFront": {
-        "kind": "wall",
-        "bays": [
-         "panel",
-         "door",
-         "panel"
-        ],
-        "evidence": "strip.jpg 2024-12-06 pand 16 (13.5-18.6 m): the gateway to the Hudsonhof courtyard under a short canopy; drawn as a wall with a door (the open passage cannot be said)"
-       }
-      }
-     },
-     {
-      "share": 0.078,
-      "crown": "raised-end",
-      "overrides": {
-       "bays": [
-        1,
-        1,
-        1,
-        1
-       ],
-       "storeyAxes": {
-        "1": [
-         2
-        ],
-        "2": [
-         2
-        ],
-        "3": [
-         2
-        ]
-       },
-       "bayWidths": [
-        0.5,
-        0.4,
-        1.1,
-        0.4,
-        0.5
-       ],
-       "bayFill": [
-        0.5,
-        0.5,
-        0.95,
-        0.5,
-        0.5
-       ],
-       "bayWindows": null,
-       "lisenes": null
-      },
-      "ground": {
-       "groundFront": {
-        "kind": "wall",
-        "bays": [
-         "glazed-door"
-        ],
-        "evidence": "strip.jpg 2024-12-06 pand 16 (20.3-23.2 m): the stair tower's entrance under a canopy"
-       }
-      }
-     },
-     {
-      "share": 0.377,
-      "overrides": {
-       "bays": [
-        1,
-        4,
-        4,
-        4
-       ],
-       "axisGrid": 8,
-       "storeyAxes": {
-        "1": [
-         1,
-         3,
-         5,
-         7
-        ],
-        "2": [
-         1,
-         3,
-         5,
-         7
-        ],
-        "3": [
-         1,
-         3,
-         5,
-         7
-        ]
-       },
-       "bayWidths": [
-        0.5,
-        2.7,
-        1.1,
-        2.7,
-        1.2,
-        2.7,
-        1,
-        2.15
-       ],
-       "bayFill": [
-        0.5,
-        0.98,
-        0.5,
-        0.98,
-        0.5,
-        0.98,
-        0.5,
-        0.97
-       ],
-       "windows": "casement-toplight-double",
-       "bayWindows": null,
-       "lisenes": null
-      },
-      "ground": {
-       "shopfront": {
-        "colour": "black",
-        "fascia": false,
-        "entrance": "none",
-        "stallriser": "low",
-        "glazing": "split",
-        "awning": {
-         "style": "rigid",
-         "colour": "#b9b7ae",
-         "fasciaColour": "#d2cfc5",
-         "luifel": {
-          "edge": "gutter",
-          "joints": "light"
-         },
-         "glassBlocks": {
-          "rows": 8
-         },
-         "wallCourses": 8
-        },
-        "evidence": "strip.jpg 2024-12-06 pand 16 (23.2-37.25 m): the Dirk supermarket glass under the canopy, glass-block band over it"
-       }
-      }
-     }
-    ],
-    "roof": {
-     "form": "flat",
-     "evidence": "strip.jpg 2024-12-06: sky directly over the coping (skyline 16.6-16.9 m along the row); the 3DBAG roof max 17.1-18.9 m reads the rear roofs and stair housings, not seen from the street"
-    }
-   },
-   "groundFloor": {
-    "use": "shop",
-    "photoDate": "2024-12-06",
-    "osm": {
-     "type": "node",
-     "id": 4455699189,
-     "name": "Dirk"
-    },
-    "name": "Dirk",
-    "category": "shop=supermarket",
-    "bag": [
-     "woonfunctie",
-     "winkelfunctie",
-     "bijeenkomstfunctie",
-     "bijeenkomstfunctie",
-     "bijeenkomstfunctie",
-     "bijeenkomstfunctie",
-     "woonfunctie",
-     "bijeenkomstfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "winkelfunctie",
-     "winkelfunctie",
-     "winkelfunctie",
-     "winkelfunctie",
-     "winkelfunctie",
-     "winkelfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie",
-     "woonfunctie"
-    ],
-    "agreement": "osm-only"
-   },
-   "rhythm": {
-    "bays": "five modules: two hood-lisene houses, the gate bay, the stair tower, four wide windows",
-    "windowsPerStorey": "ground: shops, gate, tower door | 1-3: 2 + 1 box pair, 2, 1, 4",
-    "symmetry": "none",
-    "groundFloor": "shops under the canopy, the Hudsonhof gate and the tower door",
-    "signage": "Dirk letters on the glass-block band (not drawn)",
-    "roofline": "the row parapet at 16.7 m, the stair tower to 18.2 m",
-    "citation": "strip.jpg 2024-12-06 pand 16 (37.25 m; ruler crops at 50 px/m): boxes 1.4-2.5 and 10.6-11.6 m, a 2.8 m window over the 6.7 m line, lisene 12.1-13.6 m to 15.6 m, windows 13.6-16.3 and 18.1-20.2 m, tower 20.3-23.2 m, windows at 23.7, 27.5, 31.4 m (2.7 m) and 35.1-37.25 m (the party-wall window with 127)",
-    "photoRows": [
-     5,
-     10,
-     10,
-     10
-    ],
-    "photoGables": 1,
-    "schemaLimits": [
-     "the open gateway to the Hudsonhof is drawn as a wall with a door",
-     "the wide lisene steps up to 15.6 m (drawn as a plain full lisene)",
-     "trees and a pole ghost the 23-37 m strip"
-    ]
-   },
-   "returns": {"wall": [{"street":"Hudsonhof","finish":"brick","colour":"#413530","whitePoint":"#acab93","evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0007_000010","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 54)","read":"red-brown brick, sunlit (ours drew olive); eye-level wall (1-8 m) reads #63514a (91998 px); the pand's measured front reads #66594f in this photo against its stated #473a28, so the return is drawn in the front's exposure (#413530, the front's white point)","patch":[[0,26.09,1,8]]}}], 
-    "upper": [{"street":"Hudsonhof","read":"windows","perStorey":8,"evidence":{"source":"panorama","pano":"TMX7316010203-002638_pano_0007_000010","capturedAt":"2022-06-28","readBy":"Claude (lane return-ground round 53)","read":"eight windows per storey"}}],
-    "ground": [
-     {
-      "street": "Hudsonhof",
-      "finish": "render",
-      "colour": "#e6e3da",
-      "frame": "#ece9e0",
-      "windowM": [
-       2.2,
-       1.6
-      ],
-      "sillM": 0.85,
-      "doorM": [
-       0.95,
-       2.2
-      ],
-      "door": "#22322b",
-      "transomM": 0.32,
-      "topM": 3.2,
-      "plinth": {
-       "heightM": 0.55
-      },
-      "band": {
-       "heightM": 0.38,
-       "colour": "#ece9e0"
-      },
-      "sideLightsM": 0.3,
-      "openings": "d w w d w w d w d w w",
-      "evidence": {
-       "source": "panorama",
-       "pano": "TMX7316010203-002638_pano_0007_000008",
-       "capturedAt": "2022-06-28",
-       "readBy": "Claude (lane return-ground round 2)",
-       "read": "Hudsonhof side, cut at headings 45 and 125 from the pano: the ground storey is white render on a low dark brick plinth under a white band, with white frames: from the Jan Evertsenstraat gate end a glazed entrance door under glass block, the two windows of no. 30, a door with side lights, a wide window over the letterboxes (two bays), a door, a window, a door, two windows to the far end. Measured on the 2022-06-28 pano _000010 square-on (9.0 m from the wall by the street line, 0.0076 m/px at the wall): door 0.95 x 2.2 m with its head at 2.4 m, windows about 2.2 x 1.6 m with side lights, sill 0.85 m on a 0.55 m brick plinth, a transom row of small panes 0.32 m deep over every bay, a cream band 0.38 m deep whose top is 3.2 m up; door leaves dark green in white frames (the pixels read near-black #1d1e1c in the shade). Read, not drawn: the glass block, the letterbox panel, the door lights, the gate passage at the corner end (part of the front)."
-      }
-     }
-    ]
-   }
-  },
-  {
    "pandId": "0363100012118443",
    "slug": "evertsen-118443",
    "address": "Jan Evertsenstraat 127 (127A, 127C, 127D, 127B)",
@@ -1534,7 +1186,21 @@
   },
   {
    "pandId": "0363100012096363",
-   "returns": {"upper": [{"street":"(cycleway)","read":"unseen","evidence":{"source":"panorama","pano":"b_20241206_0806_Track35_Sphere_00252","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 53)","read":"a market stall and 28.7 m distance; the return is not in view"}}]},
+   "returns": {
+    "upper": [
+     {
+      "street": "(cycleway)",
+      "read": "unseen",
+      "evidence": {
+       "source": "panorama",
+       "pano": "b_20241206_0806_Track35_Sphere_00252",
+       "capturedAt": "2024-12-06",
+       "readBy": "Claude (lane return-ground round 53)",
+       "read": "a market stall and 28.7 m distance; the return is not in view"
+      }
+     }
+    ]
+   },
    "slug": "evertsen-096363",
    "address": "Jan Evertsenstraat 133-135",
    "design": {
@@ -1727,11 +1393,6 @@
     "evidence": "strip.jpg: one coping line for 101-119 (1926): the median skyline row 165 (16.73 m) of the members' rows 166/165/165/165/165/165/165/164/164/163; 3DBAG front eaves read the canopy (4.5-5.4 m on 93-99) or the rear roofs"
    },
    {
-    "pand": "0363100012085815",
-    "stripRow": 167,
-    "evidence": "strip.jpg: one coping line for 121-125 (1927 block, its own coping 10 cm under the 1926 row's): the median skyline row 167 (16.68 m) of the members' rows 167; 3DBAG front eaves read the canopy (4.5-5.4 m on 93-99) or the rear roofs"
-   },
-   {
     "pand": "0363100012118443",
     "stripRow": 161,
     "evidence": "strip.jpg: one coping line for 127-129 (1926): the median skyline row 161 (16.82 m) of the members' rows 161/158; 3DBAG front eaves read the canopy (4.5-5.4 m on 93-99) or the rear roofs"
@@ -1782,12 +1443,26 @@
      "0363100012099114",
      "0363100012151042",
      "0363100012142949",
-     "0363100012096804",
-     "0363100012085815",
+     "0363100012096804"
+    ],
+    "evidence": "strip.jpg: one canopy runs from the corner bar to 129, broken only by the Hudsonhof gate; 121-125 has a model of its own"
+   },
+   {
+    "pands": [
      "0363100012118443",
      "0363100012102496"
     ],
-    "evidence": "strip.jpg: one canopy runs from the corner bar to 129, broken only by the Hudsonhof gate"
+    "evidence": "strip.jpg: one canopy runs from the corner bar to 129, broken only by the Hudsonhof gate; 121-125 has a model of its own"
+   }
+  ],
+  "ownModels": [
+   {
+    "pand": "0363100012085815",
+    "model": "mercatorplein-10",
+    "between": [
+     "0363100012096804",
+     "0363100012118443"
+    ]
    }
   ]
  }

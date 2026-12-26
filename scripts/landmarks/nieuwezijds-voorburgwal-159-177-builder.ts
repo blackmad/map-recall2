@@ -8,6 +8,7 @@ import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {bellGable, gableSeat} from './canal-gables';
 import source from './nieuwezijds-voorburgwal-159-177-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Nieuwezijds Voorburgwal 159-177, the monument row behind the Royal Palace (5 BAG panden, Rijksmonumenten, anchored at
@@ -58,7 +59,7 @@ type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
 const SASH = (h: number, cols = 2): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.05, frame: C.frame, cols, bars: [h * 0.55]});
-const GRID = (cols: number, rows: number): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols, rows});
+const GRID = (cols: number, rows: number): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (back: Col = C.door): OpenOpts => ({depth: 0.24, edge: 0.07, bar: 0.05, frame: C.frame, back});
 const sash = (s: number, w: number, y: [number, number], cols = 2): Win => ({s, w, y, o: SASH(y[1] - y[0], cols)});
 const grid = (s: number, w: number, y: [number, number], cols: number, rows: number): Win => ({s, w, y, o: GRID(cols, rows)});

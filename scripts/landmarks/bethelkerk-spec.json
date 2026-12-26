@@ -1,0 +1,38 @@
+{
+ "id": "bethelkerk",
+ "name": "Bethelkerk",
+ "heightMetres": 18.6,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1958,
+ "surveyedSource": "BAG pand 0363100012072736 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012072736 Bethelkerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8f918c",
+  "brick": "#584d42",
+  "white": "#c9cbc6",
+  "glass": "#4e5c69",
+  "blue": "#2d4d72",
+  "slate": "#66788a",
+  "red": "#33231f",
+  "pink": "#6b6964",
+  "ochre": "#4a5360",
+  "gold": "#77704a",
+  "stone": "#7d7c76",
+  "dark": "#33302d"
+ },
+ "attribution": {
+  "title": "Bethelkerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.885593,
+  52.414128
+ ]
+}
