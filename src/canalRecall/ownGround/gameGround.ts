@@ -34,6 +34,7 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
+import { PixelRelease } from '../rendererShared/pixelRelease';
 import { shopBaseOn, shopFrontBase, type FrontPoints } from './shopBase.js';
 import { RiderLevel, sameLevel } from './riderLevel.js';
 import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
@@ -75,7 +76,7 @@ import { GROUND_REST_MS, groundRestFlag, mayRest, REST_MESSAGE, restStore } from
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
-import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
+import { SCANNED_SURFACES, fillScan, scanTexture, type ScannedSurfaceId, scanOn } from '../look/scannedSurfaces.js';
 import { BRIDGE_TONES } from './bridgeKit.js';
 import { bridgeSurface, CANAL_WATER, canalLookOn, canalSeconds, quaySurface, waterSurface } from './canalSurfaces.js';
 import { copiesFrame, LIVELY_WATER, livelyWaterOn, livelyWaterSurface, rippleTexture } from './livelyWater.js';
@@ -830,6 +831,7 @@ export class OwnGround {
     for (const key of [...this.resident.keys()]) this.drop(key);
     for (const key of [...this.far.keys()]) this.dropFar(key);
     for (const key of [...this.patches.keys()]) this.dropPatch(key);
+    this.pixels.restore();
     this.clearStandIns();
     this.residencyAt = null;
     if (this.centre && this.ready) this.updateResidency();
@@ -1431,11 +1433,13 @@ export class OwnGround {
 
   // ------------------------------------------------------------------ meshes
 
+  /** On a touch ring the ground's textures let their pictures go once uploaded (pixelRelease.ts, `?texturePixels=1` keeps them). */
+  private get pixels(): PixelRelease { return this.pixelRelease ??= new PixelRelease(!!this.opts.releaseArrays && !!this.opts.tilesOnly && !/[?&]texturePixels=1\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '')); }
+  private pixelRelease: PixelRelease | null = null;
   private canvasTexture(size: number, metres: number, paint: (g: CanvasRenderingContext2D, s: number) => void): any {
     const THREE = this.THREE;
-    const c = document.createElement('canvas'); c.width = c.height = size;
-    paint(c.getContext('2d')!, size);
-    const t = new THREE.CanvasTexture(c);
+    const painted = () => { const c = document.createElement('canvas'); c.width = c.height = size; paint(c.getContext('2d')!, size); return c; };
+    const t = this.pixels.after(new THREE.CanvasTexture(painted()), (x: any) => { x.image = painted(); x.needsUpdate = true; });
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace;
     // Anisotropy from the one texture policy (look/texturePolicy.ts): 16 on desktop `high` (rails, kerbs and pavers at
     // the chase camera's grazing angle), 4 everywhere else and under `?texturePolicy=0`; three clamps it to the GPU's.
@@ -1582,19 +1586,20 @@ export class OwnGround {
     // own colours. Set after the table, so every painted texture keeps its random stream; the two painted ones are never uploaded.
     const scanned = scanOn('klinker') ? ['klinker', 'brick', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab'] : [];
     if (scanned.length) {
-      const map = scanTexture(THREE, 'klinker', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
+      const scan = (id: ScannedSurfaceId) => this.pixels.after(scanTexture(THREE, id, pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint()), (t: any) => fillScan(t, id, () => this.host.repaint()));
+      const map = scan('klinker');
       map.repeat.setScalar(1 / SCANNED_SURFACES.klinker.metres);
       // Pavements by the city's paving register (paving/looks.ts): brick in running bond, concrete tiles. Their colour
       // comes with each surface; the palette's pavement stands in for a surface without one.
-      const anisotropy = pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, run = scanTexture(THREE, 'klinkerRun', anisotropy, () => this.host.repaint());
+      const anisotropy = pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, run = scan('klinkerRun');
       run.repeat.set(1 / SCANNED_SURFACES.klinkerRun.metres, 1 / SCANNED_SURFACES.klinkerRun.across);
-      const drawn = (pixels: Uint8Array, { px, metres }: { px: number; metres: number }) => {
-        const t = new THREE.DataTexture(pixels, px, px, THREE.RGBAFormat);
+      const drawn = (pixels: () => Uint8Array, { px, metres }: { px: number; metres: number }) => {
+        const t = this.pixels.after(new THREE.DataTexture(pixels(), px, px, THREE.RGBAFormat), (x: any) => { x.image = { data: pixels(), width: px, height: px }; x.needsUpdate = true; });
         Object.assign(t, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy, needsUpdate: true });
         t.repeat.setScalar(1 / metres);
         return t;
       };
-      for (const [layer, map] of [['klinkerRun', run], ['pavingTile', drawn(tileScan(), TILE_SCAN)], ['pavingSett', drawn(settScan(), SETT_SCAN)], ['pavingSlab', drawn(slabScan(), SLAB_SCAN)]] as const) M[layer] = std({ map, color: `rgb(${lookTones.pavement.map(Math.round).join(',')})` });
+      for (const [layer, map] of [['klinkerRun', run], ['pavingTile', drawn(tileScan, TILE_SCAN)], ['pavingSett', drawn(settScan, SETT_SCAN)], ['pavingSlab', drawn(slabScan, SLAB_SCAN)]] as const) M[layer] = std({ map, color: `rgb(${lookTones.pavement.map(Math.round).join(',')})` });
       for (const layer of ['klinker', 'brick']) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
     }
     for (const [layer, k] of Object.entries({ ...(redDedupeFlag() ? RED_OFFSET : OFFSET), ...(railOffsetFlag() ? RAIL_OFFSET : {}) })) Object.assign(M[layer], { polygonOffset: true, polygonOffsetFactor: -k!, polygonOffsetUnits: -2 * k! });
@@ -1620,7 +1625,7 @@ export class OwnGround {
     // Canal water and quay walls (canalSurfaces.ts, `?canalLook=0`: one flat colour each).
     const surfaces: Record<string, SurfaceEdit> = {};
     if (canalLookOn()) {
-      const brick = scanTexture(THREE, 'brick', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
+      const brick = this.pixels.after(scanTexture(THREE, 'brick', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint()), (t: any) => fillScan(t, 'brick', () => this.host.repaint()));
       surfaces.water = surfaces.pond = waterSurface(this.canalTime);
       surfaces.quay = quaySurface({ value: brick }, QUAY);
       surfaces.deckBody = bridgeSurface({ value: brick }, BRIDGE_TONES);
@@ -1897,7 +1902,7 @@ export class OwnGround {
     const materials: any[] = [], textures: any[] = [];
     let uniforms: Record<string, { value: unknown }> | null = null;
     if (cell.mask) {
-      const tex = new THREE.DataTexture(cell.mask.texels, cell.mask.width, cell.mask.height, THREE.RGFormat, THREE.UnsignedByteType);
+      const tex = this.pixels.once(new THREE.DataTexture(cell.mask.texels, cell.mask.width, cell.mask.height, THREE.RGFormat, THREE.UnsignedByteType));
       tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.unpackAlignment = 2; tex.needsUpdate = true;
       textures.push(tex);
       uniforms = { waterMask: { value: tex }, maskOrigin: { value: new THREE.Vector2(cell.mask.x0, cell.mask.y0) }, maskSize: { value: new THREE.Vector2(cell.mask.width * cell.mask.res, cell.mask.height * cell.mask.res) } };

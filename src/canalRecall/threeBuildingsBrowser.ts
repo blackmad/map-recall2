@@ -3004,6 +3004,8 @@ export class ThreeBuildings {
   /** The next texture build is a context restore's (RESTORE_TEXTURE_SLICE_MS). */
   private restoring = false;
 
+  /** A lost context came back: whoever draws with this layer's materials drops the meshes whose arrays it let go (the far shells; not through the baked gate, which phones do not have). */
+  onRebuilt: (() => void) | null = null;
   private rebuildAfterContextLoss(): void {
     this.ready = false;
     this.restoring = true;
@@ -3011,6 +3013,7 @@ export class ThreeBuildings {
     for (const key of [...this.chunks.keys()]) this.dropChunk(key);
     this.dropLeaving();
     this.bakedGate?.contextLost?.();
+    this.onRebuilt?.();
     for (const material of this.materials.values()) material.dispose();
     this.materials.clear();
     this.material.uniforms.cells.value = null;

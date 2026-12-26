@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Phones let go of paving pictures and street lists, and the city comes back after a lost graphics context (2026-12-26)
+
+- **Fault fixed:** when a phone took the graphics away and gave them back (another app, little memory), the city stayed empty. The far shells' arrays go after upload, but they were only told of the loss through the baked coarse gate, and phones have none: the first frame after the restore threw and nothing drew again. `threeBuildingsBrowser.ts` `onRebuilt` tells them on every device. `context-restore.spec.ts` now fails on such a throw.
+- **Pictures:** three.js keeps the pixels of every texture it has uploaded. On touch the ground's scans, pavings, painted canvases and water masks let theirs go, and are made again after a lost context (`pixelRelease.ts`, `?texturePixels=1` keeps them). `loadScan` no longer holds the unpacked pixels either.
+- **Street network:** the box of every way (5.6 MB) had no reader; gone. The links between ways stay the packed record's numbers and become objects only where a ride passes (5.8 MB).
+- **House builder:** a chunk's outlines are measured once, not again for every house that asks for its neighbours: the same outlines, 0.6 GB less short-lived data in a phone's loading.
+- **Measured** side by side in a phone-sized Chromium at the Westermarkt, settled: 756 to 734 MB, painted canvases not counted.
+
 ## Phones draw tiny far buildings plain and take ground detail by the eye's distance (2026-12-26)
 
 - **Why:** the iPhone's 2 GB. David chose both from phone-size pictures: these are the first two memory cuts a rider can see.

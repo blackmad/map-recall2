@@ -127,7 +127,7 @@ class RoadNetwork {
 
   constructor(segments, startPoint, finishPoint, tiles, routingGraph = null, surfaceIndex = null) {
     this.isOpenTrack = true;
-    this.segments = segments; // [{points, width, type, bounds}]
+    this.segments = segments; // [{points, width, type}]
     this.tiles = tiles || []; // [{img, gameX, gameY, gameW, gameH}]
     this.startPoint = { ...startPoint };
     this.finishPoint = { ...finishPoint };
@@ -141,7 +141,6 @@ class RoadNetwork {
     this._homeBias = null;
     this._preferredCorridorName = null;
 
-    this._computeSegmentGeometry();
     if (!surfaceIndex) this._buildGrid();
     this._computeBounds();
     this._buildLabels();
@@ -171,21 +170,11 @@ class RoadNetwork {
     this._computeEndpointAngles();
   }
 
-  // Only the per-segment box stays resident. The per-point normals and edge
+  // Nothing per segment stays resident. The per-point normals and edge
   // polylines (three {x,y} objects per OSM point, ~47 MB of heap on a phone
   // at ride start, 2026-10-23) were read only by preRender, which the ride
   // never calls (the network is an open track); it derives them on demand.
-  _computeSegmentGeometry() {
-    for (const seg of this.segments) {
-      seg.bounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
-      for (const p of seg.points) {
-        seg.bounds.minX = Math.min(seg.bounds.minX, p.x - seg.width);
-        seg.bounds.minY = Math.min(seg.bounds.minY, p.y - seg.width);
-        seg.bounds.maxX = Math.max(seg.bounds.maxX, p.x + seg.width);
-        seg.bounds.maxY = Math.max(seg.bounds.maxY, p.y + seg.width);
-      }
-    }
-  }
+  // The boxes (5.6 MB) had no reader at all (2026-12-26).
 
   /** Per-point unit normals and the two edge polylines of one segment (for preRender). */
   _segmentEdges(seg) {

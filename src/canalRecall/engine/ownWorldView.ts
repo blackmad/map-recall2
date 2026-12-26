@@ -1006,6 +1006,7 @@ export class OwnWorldView implements WorldViewOracles {
         available: () => available,
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse() });
+      tb.onRebuilt = () => this._farShells?.contextLost();
     }
     this._farShells.setEnabled(this._threeBuildings?.visible !== false);
     this.updateBakedCoarse(subject);
@@ -1067,7 +1068,7 @@ export class OwnWorldView implements WorldViewOracles {
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse(), paceInstalls: !!arrivalPaceOption()?.baked, compact: bakedBytesEnabled(), releaseM: bakedReleaseM() });
       this._bakedCoarse = baked;
-      host.setGate({ plan: (cells: ReadonlySet<string>) => baked.plan(cells), covers: (cell: string) => baked.covers(cell), previewCovers: (cells: ReadonlySet<string>) => baked.previewCovers(cells), drawn: (cell: string) => baked.drawn(cell), holdsFar: (cell: string) => baked.holdsFar(cell), contextLost: () => { baked.contextLost(); this._farShells?.contextLost(); } });
+      host.setGate({ plan: (cells: ReadonlySet<string>) => baked.plan(cells), covers: (cell: string) => baked.covers(cell), previewCovers: (cells: ReadonlySet<string>) => baked.previewCovers(cells), drawn: (cell: string) => baked.drawn(cell), holdsFar: (cell: string) => baked.holdsFar(cell), contextLost: () => baked.contextLost() });
       host.setFrame(() => baked.frame());
     }
     const baked = this._bakedCoarse;
