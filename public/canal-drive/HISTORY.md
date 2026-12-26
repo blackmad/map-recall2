@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Elandsgracht 13 (2026-12-26)
+
+- **Elandsgracht 7-13, Prinsengracht 300-302 and the lane at 6-8** (0363100012173863): one Albert Heijn behind five houses that BAG counts as one building. The game drew
+  one tan row with an empty shop front beside the shop. Now: three plastered gables, a dark house of five floors, a cornice house, a sandstone neck gable and a brick house with
+  garage doors, each measured on its own flat photo.
+- **A pand can be several houses on several streets.** `elandsgracht-13-builder.ts` gives each front its own frame from two ring corners (`row`), so every house is built in its own metres.
+- The walls round the yard have no photo and are plain.
+- `partyWallBearings` in the spec tells the quality audit which plain walls stand against neighbours.
+
 ## Wibautstraat 80 (2026-12-26)
 
 - **Wibautstraat 62-84** (0363100012129127), a 1966 office block turned into homes over Albert Heijn, Gall & Gall and Etos, replaces a generated large recipe

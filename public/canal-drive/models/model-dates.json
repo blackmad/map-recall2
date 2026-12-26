@@ -2766,6 +2766,51 @@
       "version": "23a5b2b04ac84d2b",
       "dateSource": "asset-update"
     },
+    "bos-en-lommerplein-146": {
+      "updatedAt": "2026-12-26T00:05:19.454Z",
+      "version": "6f43af6e64bd816a",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "ebf6157c2c338e3b",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-146.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.345Z",
+      "version": "c81a36b1aef60339",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2": {
+      "updatedAt": "2026-12-26T07:27:26.785Z",
+      "version": "1d691b0a46b5aeb2",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod1": {
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "469c8a5d50cae877",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-2.lod2": {
+      "updatedAt": "2026-12-26T09:09:33.344Z",
+      "version": "dd2d7acc088197d3",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250": {
+      "updatedAt": "2026-12-26T00:02:40.942Z",
+      "version": "27d27846b50b02be",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod1": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "73ada991d7b65eb3",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-250.lod2": {
+      "updatedAt": "2026-12-26T07:24:52.453Z",
+      "version": "bcfc55c5762c9bb3",
+      "dateSource": "asset-update"
+    },
     "bos-en-lommerplein-kantoor": {
       "updatedAt": "2026-12-06T17:54:28.848Z",
       "version": "c088464ab003c4a4",
@@ -5409,6 +5454,21 @@
     "el-tawheed.lod2": {
       "updatedAt": "2026-11-07T14:08:58.147Z",
       "version": "39f6c03005d1e1be",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13": {
+      "updatedAt": "2026-12-26T12:25:49.026Z",
+      "version": "07f63db3cee2a4bb",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod1": {
+      "updatedAt": "2026-12-26T12:06:29.626Z",
+      "version": "bcf1dcdcdf5bab5a",
+      "dateSource": "asset-update"
+    },
+    "elandsgracht-13.lod2": {
+      "updatedAt": "2026-12-26T12:06:30.766Z",
+      "version": "3680da9165febf13",
       "dateSource": "asset-update"
     },
     "eldering-dacostaplein-noordoost": {
@@ -12489,6 +12549,21 @@
     "meervaart.lod2": {
       "updatedAt": "2026-12-23T06:54:13.382Z",
       "version": "f7eec9d3154c3668",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128": {
+      "updatedAt": "2026-12-26T08:13:35.365Z",
+      "version": "eff23c88c88f4b5e",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod1": {
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "0fcff3640fe458f0",
+      "dateSource": "asset-update"
+    },
+    "meeuwenlaan-128.lod2": {
+      "updatedAt": "2026-12-26T11:16:34.230Z",
+      "version": "e692adbedfacfa4b",
       "dateSource": "asset-update"
     },
     "melkweg": {
@@ -23356,6 +23431,21 @@
       "version": "d6cb4943dc35ac1d",
       "dateSource": "asset-update"
     },
+    "wibautstraat-80": {
+      "updatedAt": "2026-12-26T09:32:24.968Z",
+      "version": "fc2ed9e9313918c0",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod1": {
+      "updatedAt": "2026-12-26T09:32:54.620Z",
+      "version": "baf69dbc7924e083",
+      "dateSource": "asset-update"
+    },
+    "wibautstraat-80.lod2": {
+      "updatedAt": "2026-12-26T09:32:55.592Z",
+      "version": "7c8d71d040ec17c4",
+      "dateSource": "asset-update"
+    },
     "wiborgeiland-76": {
       "updatedAt": "2026-12-23T06:49:06.746Z",
       "version": "d3d58a5da5a77568",
@@ -24474,81 +24564,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-146": {
-      "updatedAt": "2026-12-26T00:05:19.454Z",
-      "version": "6f43af6e64bd816a",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-146.lod1": {
-      "updatedAt": "2026-12-26T07:24:52.345Z",
-      "version": "ebf6157c2c338e3b",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-146.lod2": {
-      "updatedAt": "2026-12-26T07:24:52.345Z",
-      "version": "c81a36b1aef60339",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-2": {
-      "updatedAt": "2026-12-26T07:27:26.785Z",
-      "version": "1d691b0a46b5aeb2",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-2.lod1": {
-      "updatedAt": "2026-12-26T09:09:33.344Z",
-      "version": "469c8a5d50cae877",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-2.lod2": {
-      "updatedAt": "2026-12-26T09:09:33.344Z",
-      "version": "dd2d7acc088197d3",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-250": {
-      "updatedAt": "2026-12-26T00:02:40.942Z",
-      "version": "27d27846b50b02be",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-250.lod1": {
-      "updatedAt": "2026-12-26T07:24:52.453Z",
-      "version": "73ada991d7b65eb3",
-      "dateSource": "asset-update"
-    },
-    "bos-en-lommerplein-250.lod2": {
-      "updatedAt": "2026-12-26T07:24:52.453Z",
-      "version": "bcfc55c5762c9bb3",
-      "dateSource": "asset-update"
-    },
-    "meeuwenlaan-128": {
-      "updatedAt": "2026-12-26T08:13:35.365Z",
-      "version": "eff23c88c88f4b5e",
-      "dateSource": "asset-update"
-    },
-    "meeuwenlaan-128.lod1": {
-      "updatedAt": "2026-12-26T08:01:42.885Z",
-      "version": "f0a57ffea1a503bf",
-      "dateSource": "asset-update"
-    },
-    "meeuwenlaan-128.lod2": {
-      "updatedAt": "2026-12-26T08:01:43.941Z",
-      "version": "105ecd6d2d17cee1",
-      "dateSource": "asset-update"
-    },
-    "wibautstraat-80": {
-      "updatedAt": "2026-12-26T09:32:24.968Z",
-      "version": "fc2ed9e9313918c0",
-      "dateSource": "asset-update"
-    },
-    "wibautstraat-80.lod1": {
-      "updatedAt": "2026-12-26T09:32:54.620Z",
-      "version": "baf69dbc7924e083",
-      "dateSource": "asset-update"
-    },
-    "wibautstraat-80.lod2": {
-      "updatedAt": "2026-12-26T09:32:55.592Z",
-      "version": "7c8d71d040ec17c4",
       "dateSource": "asset-update"
     }
   }
