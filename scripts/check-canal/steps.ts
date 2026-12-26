@@ -10,7 +10,7 @@
  *   joins  the city-wide rail join check.
  *   ground check:ground-spots and check:viaducts, out of rest (2026-12-18): beside them on CI's 4-core runner the
  *          look specs timed out (3 of 4 main runs, 12-17/18), and rest ran 44–56 min of a 60 min job timeout.
- *   smoke  the game boots and a route starts, in a browser (its own CI job until 2026-12-22, when the gate moved to
+ *   smoke  the game boots and a route starts, in a browser, then its main rides and what a frame costs (its own CI job until 2026-12-22, when the gate moved to
  *          our own machines and one command had to cover everything a landing needs).
  *
  * Until 2026-11-29 `check:canal` ran the four one after another (~30 min on the Mac); now one runner takes every
@@ -195,7 +195,7 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
+  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:viaduct-pillars', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
@@ -232,8 +232,12 @@ export const REST_CHECKS = [
  *  measuring both ran past CI's 120 min job limit from 2026-12-20 on, so the check's verdict was never seen. */
 export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only', 'check:deck-cliffs', 'check:bores'];
 
+/** Part smoke: the game boots with drawing on; then, drawing off, the rides, cards and controls of canal-recall.spec.ts
+ *  (3 min) and what four pinned views cost against the recorded counts (3 min, scripts/perf/quickBudget.ts). */
+export const SMOKE_CHECKS = ['test:e2e:smoke', 'test:e2e:core', 'perf:quick'];
+
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
-export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke']);
+export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke', 'test:e2e:core', 'perf:quick']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
@@ -251,7 +255,7 @@ export const NO_CACHE = new Set<string>(['check:bundles-fresh', 'check:site-file
 /** Memory of a unit of these scripts before it was ever measured here, MB (check-canal.ts keeps the measured peaks). */
 export const MEMORY_MB: Readonly<Record<string, number>> = {
   'check:viaducts': 4500, 'check:rail-joins': 11000, 'check:ground-spots': 4500, 'check:bridge-gaps': 4000, 'check:rail-street': 3000, 'check:tunnels': 3000,
-  'check:terrace-doors': 3400, 'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500,
+  'check:terrace-doors': 3400, 'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500, 'test:e2e:core': 2500, 'perf:quick': 7500,
 };
 
 export interface StepOptions {
@@ -301,7 +305,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
       }
       add('rail', 'check:rail-street');
     }
-    if (part === 'smoke') add('smoke', 'test:e2e:smoke');
+    if (part === 'smoke') for (const entry of SMOKE_CHECKS) add('smoke', entry);
     if (part === 'rest') for (const entry of REST_CHECKS) add('rest', entry);
     if (part === 'ground') for (const entry of GROUND_CHECKS) {
       const { script, args = [] } = parse(entry);

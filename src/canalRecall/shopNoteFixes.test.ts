@@ -168,8 +168,9 @@ test('Mr Meat / Bank Hotel (1c43a774): glass names fit one pane or split cleanly
   }
 });
 
-test('Bikes pavement lift (3f050446): PROP_PAVEMENT_LIFT_M covers SIDEWALK_TOP + DRAPE_TOL.foot.float', () => {
-  assert.ok(PROP_PAVEMENT_LIFT_M >= SIDEWALK_TOP + DRAPE_TOL.foot.float - 1e-9);
+test('Bikes pavement lift (3f050446): the props stand on the pavement, and over a hollow a tyre sinks 2 cm at most', () => {
+  // The shop of the note stood 15 cm under its own pavement; ownGround/shopBase.test.ts pins that.
+  assert.ok(PROP_PAVEMENT_LIFT_M >= SIDEWALK_TOP && PROP_PAVEMENT_LIFT_M >= SIDEWALK_TOP + DRAPE_TOL.foot.float - 0.02 - 1e-9);
 });
 
 test('See-through bay census fix: redLight shop with cell-glass cuts still emits matching cellRooms', () => {

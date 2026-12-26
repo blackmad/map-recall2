@@ -97,6 +97,28 @@ export function selectAutoRetailApertures(
   return scoped.filter(isShopApertureEligible);
 }
 
+/**
+ * A pand point tenant (one shop on the pand, no unit spans) fills only the panes near it: those within
+ * POINT_TENANT_REACH_M of the pane closest to its point. A block that is one pand (Heinekenplein, Plein '40-'45)
+ * would otherwise letter one chemist into all 24 windows of a 70 m front (hidden shops plan, 2026-12-25).
+ */
+export const POINT_TENANT_REACH_M = 9;
+
+function pruneToPointReach(assignments: Array<{ op: ShopAperture; tenant: TenantMatch }>): void {
+  const nearest = new Map<TenantMatch, ShopAperture>();
+  for (const a of assignments) {
+    if (a.tenant.seg) continue;
+    const prev = nearest.get(a.tenant);
+    const d = (o: ShopAperture) => Math.hypot(a.tenant.mid[0] - o.base[0], a.tenant.mid[1] - o.base[2]);
+    if (!prev || d(a.op) < d(prev)) nearest.set(a.tenant, a.op);
+  }
+  for (let i = assignments.length - 1; i >= 0; i--) {
+    const { op, tenant } = assignments[i];
+    const c = nearest.get(tenant);
+    if (c && Math.hypot(op.base[0] - c.base[0], op.base[2] - c.base[2]) > POINT_TENANT_REACH_M) assignments.splice(i, 1);
+  }
+}
+
 /** Match each custom-geometry opening to its live tenant on `suppressOsmIds` (unit spans first, then pand points). */
 export function matchLiveTenants(
   ops: readonly ShopAperture[],
@@ -170,6 +192,8 @@ export function matchLiveTenants(
     if (!hit && op.pand !== undefined) hit = byPandIdx.get(op.pand);
     if (hit) assignments.push({ op, tenant: hit });
   }
+  if (!assignments.length) return [];
+  pruneToPointReach(assignments);
   if (!assignments.length) return [];
 
   // Pick one primary bay per tenant (closest to the tenant midpoint among its street-facing bays, preferring wider bays).
