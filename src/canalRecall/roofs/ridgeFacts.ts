@@ -7,7 +7,7 @@
  *
  * `eaves` and `top` (scripts/roofs/stamp-saddles.ts), in the order of `ridge`, are the laser's eaves and ridge heights of
  * a pand whose whole roof is that saddle (roofs/measuredSaddle.ts), 0 for the others. They stamp `roofSaddle: [eaves, ridge]`
- * in metres: roofMesh.ts then draws the roof that was measured, where the dice left 90,000 of them flat.
+ * in metres (and where `from` and `to` are not both 0, the part of the outline the saddle covers): roofMesh.ts then draws the roof that was measured, where the dice left 90,000 of them flat.
  */
 type Feature = { properties: Record<string, unknown> };
 type Tile = { z: number; x: number; y: number };
@@ -31,10 +31,10 @@ async function readJson(response: Response): Promise<unknown> {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
-export interface RidgeTile { version?: number; ridge?: Record<string, number>; eaves?: number[]; top?: number[] }
+export interface RidgeTile { version?: number; ridge?: Record<string, number>; eaves?: number[]; top?: number[]; from?: number[]; to?: number[] }
 
-export function applyRidgeAxes(features: Feature[], ridge: Record<string, number>, saddles?: Pick<RidgeTile, 'eaves' | 'top'>): void {
-  const ids = Object.keys(ridge), { eaves, top } = saddles ?? {};
+export function applyRidgeAxes(features: Feature[], ridge: Record<string, number>, saddles?: Pick<RidgeTile, 'eaves' | 'top' | 'from' | 'to'>): void {
+  const ids = Object.keys(ridge), { eaves, top, from, to } = saddles ?? {};
   const at = eaves?.length === ids.length && top?.length === ids.length ? new Map(ids.map((id, k) => [id, k])) : null;
   for (const f of features) {
     const id = String(f.properties?.id ?? '');
@@ -42,7 +42,7 @@ export function applyRidgeAxes(features: Feature[], ridge: Record<string, number
     const deg = ridge[id.slice(PAND_PREFIX.length)];
     if (typeof deg === 'number' && Number.isFinite(deg)) f.properties.roofRidgeDeg = deg;
     const k = at?.get(id.slice(PAND_PREFIX.length));
-    if (k !== undefined && top![k] > 0) f.properties.roofSaddle = [eaves![k] / 10, top![k] / 10];
+    if (k !== undefined && top![k] > 0) f.properties.roofSaddle = [eaves![k] / 10, top![k] / 10, ...(from?.[k] || to?.[k] ? [from![k] / 10, to![k] / 10] : [])];
   }
 }
 

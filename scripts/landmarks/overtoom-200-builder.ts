@@ -18,17 +18,17 @@ const roof = (e: number, up = 1.6, lean = 1.2): Slope => ({eaves: e, roof: e + u
 const on = (i: number[], bays: Bay[]): Bay[] => bays.map(c => ({...c, floors: i}));
 const dk = (t0: number, n = 1, w = 0.85) => doors(t0, n, 'dark', w);
 /** A white hoist dormer under a low pediment. */
-const hoist = (t: number, e: number, h = 2.1, w = 1.35): Piece => p => { flatDormer(p, BRICK, t, w, 2, e + 0.12, e + h); p.slab([[t - w / 2 - 0.3, e + h], [t + w / 2 + 0.3, e + h], [t, e + h + 0.5]], -0.1, 0.45, TRIM); };
+export const hoist = (t: number, e: number, h = 2.1, w = 1.35): Piece => p => { flatDormer(p, BRICK, t, w, 2, e + 0.12, e + h); p.slab([[t - w / 2 - 0.3, e + h], [t + w / 2 + 0.3, e + h], [t, e + h + 0.5]], -0.1, 0.45, TRIM); };
 /** The same with a round top. */
-const roundHoist = (t: number, e: number, h = 1.7, w = 1.35): Piece => p => { const r = w / 2 + 0.2, y = e + h, arc = Array.from({length: 11}, (_, i): Pt => { const u = Math.PI * i / 10; return [t + Math.cos(u) * r, y + Math.sin(u) * r * 0.75]; }); flatDormer(p, BRICK, t, w, 2, e + 0.12, y); p.slab(arc, -0.1, 0.4, TRIM); };
+export const roundHoist = (t: number, e: number, h = 1.7, w = 1.35): Piece => p => { const r = w / 2 + 0.2, y = e + h, arc = Array.from({length: 11}, (_, i): Pt => { const u = Math.PI * i / 10; return [t + Math.cos(u) * r, y + Math.sin(u) * r * 0.75]; }); flatDormer(p, BRICK, t, w, 2, e + 0.12, y); p.slab(arc, -0.1, 0.4, TRIM); };
 /** A front door up a stone stair: a dark leaf with a light over it in a white frame, and four steps before it. */
-const stoop = (t: number, w: number, y0: number, top: number, leaf: typeof WOOD = 'dark'): Piece => p => {
+export const stoop = (t: number, w: number, y0: number, top: number, leaf: typeof WOOD = 'dark'): Piece => p => {
   p.face(rect(t - w / 2 - 0.12, t + w / 2 + 0.12, y0, top + 0.1), [], 0.02, TRIM); p.face(rect(t - w / 2, t + w / 2, y0, top - 0.55), [], 0.035, leaf); p.face(rect(t - w / 2, t + w / 2, top - 0.45, top), [], 0.035, 'green');
   if (w > 1.2) p.face(rect(t - 0.05, t + 0.05, y0, top), [], 0.045, TRIM);
   const n = Math.max(2, Math.round(y0 / 0.3)); for (let i = 0; i < n; i++) p.box(t - w / 2 - 0.2, t + w / 2 + 0.2, 0, y0 * (n - i) / n, 0.26 * i, 0.26 * (i + 1), STONE);
 };
 /** A glazed arch over a shop front, from its foot to its top. */
-const fan = (t: number, w: number, y0: number, spring: number, crown: number): Piece => p => {
+export const fan = (t: number, w: number, y0: number, spring: number, crown: number): Piece => p => {
   const arc = [...archPoints(t, w, spring, crown)].reverse();
   p.face([[t - w / 2, y0], [t + w / 2, y0], ...arc], [], 0.015, 'slate'); archRing(p, {t, w, sill: y0, spring, crown}, TRIM, {th: 0.16}); for (const s of [-1, 1]) p.box(t + s * w * 0.29 - 0.06, t + s * w * 0.29 + 0.06, y0, crown - 0.25, 0, 0.07, TRIM); p.box(t - w / 2, t + w / 2, y0 - 0.1, y0 + 0.12, 0, 0.1, TRIM);
 };
@@ -97,6 +97,16 @@ export function buildOve224Row(_w: number, _d: number, b: BuildingTools) {
     {k: BROWN, S: storeys([4.25, 6.95, 9.75], [6.1, 8.85, 11.5]), e: 13.0, slope: roof(13, 1.3, 1.0), foot: 3.6, heads: ['round', 'round', 'white'], bays: at([1.45, 2.95, 4.45, 6.35, 7.85, 9.35], 1.05), more: all(cornice(13, 1.05, 0.9), stripes([1.45, 2.95, 4.45, 6.35, 7.85, 9.35], [4.9, 5.7, 7.8, 8.5, 9.4, 10.9], 1.25), hoist(2.9, 13, 2.0, 1.2), hoist(8.1, 13, 2.0, 1.2)),
       g: {paint: [[0, 10.31]], col: 'dark', shops: [shop(1.9, 4.6, 'dark', 0.6, 2.7, 0.5), shop(6.9, 9.4, 'dark', 0.6, 2.7, 0.5)], doors: [...dk(0.5, 1, 0.9), ...dk(5.0, 1, 0.8), ...doors(5.95, 1, PAINT, 0.8)]}},
     {k: BROWN, S: storeys([4.1], [6.15]), e: 7.2, slope: roof(7.2, 1.7, 1.5), foot: 3.6, heads: ['arch'], gutter: 'coping', bays: at([1.25, 3.3], 1.2), tops: [{m: 2.3, half: [[1.95, 8.4], [1.45, 8.4], [1.45, 9.1], [0.95, 9.1], [0.95, 9.8], [0.38, 9.8], [0.38, 10.6]], w: 0.8, y: [6.95, 8.45], coping: STONE}], g: {windows: [win(1.25, 1.2, 0.75, 2.7), win(3.3, 1.2, 0.75, 2.7)]}},
+  ]);
+  // no. 248, the rest of the old farmhouse: its middle with the gate under a tiled roof between stepped gables, and the lower wing with the porch
+  const tiles: Look = {...BROWN, roof: TERRA};
+  loose(b, STREET, [[[1.30, 12.02], [5.37, 10.30]], [[4.45, 7.21], [8.22, 5.80]]], [
+    {k: tiles, S: storeys([4.3], [6.35]), e: 7.4, slope: roof(7.4, 2.6, 2.6), foot: 3.6, heads: ['arch'], gutter: 'coping', deep: 5.5, bays: [{t: 1.0, w: 0.9}, {t: 2.85, w: 1.3}], lucarnes: [{t: 2.3, w: 0.8, h: 1.1}],
+      more: all(cornice(7.4, 0.35, 0), p => { for (const [y0, y1, a, z] of [[0, 8.5, -5.4, 0.08], [8.5, 9.5, -4.4, -1.0], [9.5, 10.5, -3.6, -1.8], [10.5, 11.0, -3.0, -2.4]]) p.box(4.2, 4.52, y0, y1, a, z, 'brick'); p.box(4.15, 4.57, 11.0, 11.12, -3.05, -2.35, STONE); archRing(p, {t: 1.95, w: 2.0, sill: 0.1, spring: 2.5, crown: 3.1}, STONE, {th: 0.16}); }),
+      g: {doors: doors(0.98, 2, 'green', 0.94)}, doorTop: 2.6},
+    {k: tiles, S: storeys([3.95], [6.0]), e: 7.0, slope: roof(7.0, 2.4, 2.4), foot: 3.5, heads: ['arch'], gutter: 'coping', deep: 9, bays: at([1.35, 2.95], 1.15),
+      more: all(cornice(7.0, 0.35, 0), p => { p.box(0.02, 1.0, 0, 2.6, 0, 1.5, 'brick'); p.quad([-0.05, 2.6, 1.65], [1.15, 2.6, 1.65], [1.0, 3.7, 0], [-0.05, 3.7, 0], TERRA); p.tris([[1.15, 2.6, 1.65], [1.15, 2.6, 0], [1.0, 3.7, 0]], TERRA); }),
+      g: {windows: [win(2.95, 1.15, 0.8, 2.9), win(1.65, 1.1, 0.8, 2.9)]}},
   ]);
 }
 

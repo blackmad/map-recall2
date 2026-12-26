@@ -3,7 +3,7 @@
   "0363100012133467": {
    "kind": "canal-house",
    "triangles": 1745,
-   "triangleHash": "025e38fc86783f9b",
+   "triangleHash": "c69e53048ea89926",
    "unit": null
   },
   "0363100012137280": {
@@ -15,55 +15,55 @@
   "0363100012152363": {
    "kind": "canal-house",
    "triangles": 1169,
-   "triangleHash": "242df031a3065ccc",
+   "triangleHash": "418b3ffe8ca5b5d0",
    "unit": null
   },
   "0363100012153622": {
    "kind": "canal-house",
    "triangles": 1696,
-   "triangleHash": "fe830043cf74f57b",
+   "triangleHash": "b4cb2325250a3a49",
    "unit": null
   },
   "0363100012153782": {
    "kind": "canal-house",
    "triangles": 1296,
-   "triangleHash": "17964acf811a61c1",
+   "triangleHash": "f20cfed6d65cf4a7",
    "unit": null
   },
   "0363100012154127": {
    "kind": "canal-house",
-   "triangles": 887,
-   "triangleHash": "6e86f2ebfbde6637",
+   "triangles": 892,
+   "triangleHash": "75d96183998f3193",
    "unit": null
   },
   "0363100012156732": {
    "kind": "canal-house",
    "triangles": 774,
-   "triangleHash": "429cfc8840388d15",
+   "triangleHash": "3e0bc915fbf5d965",
    "unit": null
   },
   "0363100012159426": {
    "kind": "canal-house",
    "triangles": 1493,
-   "triangleHash": "c95216e06532868f",
+   "triangleHash": "fa32d0a773110701",
    "unit": null
   },
   "0363100012159649": {
    "kind": "canal-house",
    "triangles": 1663,
-   "triangleHash": "87f0e604d75e42bf",
+   "triangleHash": "7dcf2e0e95142f8a",
    "unit": null
   },
   "0363100012161613": {
    "kind": "canal-house",
    "triangles": 1203,
-   "triangleHash": "40284454829f312f",
+   "triangleHash": "74cdcf970b036adb",
    "unit": null
   },
   "0363100012165632": {
    "kind": "canal-house",
    "triangles": 896,
-   "triangleHash": "9643b7376499918d",
+   "triangleHash": "5ec9baf09a9225bd",
    "unit": null
   },
   "0363100012169550": {
@@ -120,9 +120,9 @@
  "16/33657/21536": {
   "0363100012164998": {
    "kind": "glb",
-   "triangles": 39744,
-   "triangleHash": "b526d432cc47d927",
-   "unit": "gcf8f38a52f693be"
+   "triangles": 39898,
+   "triangleHash": "5eb058d4e7bf0f41",
+   "unit": "g192c556694132e5"
   },
   "0363100012169583": {
    "kind": "glb",
@@ -132,9 +132,9 @@
   },
   "0363100012176355": {
    "kind": "glb",
-   "triangles": 5804,
-   "triangleHash": "90324a1b79cd9c00",
-   "unit": "gf7331a04ad95b9a"
+   "triangles": 5884,
+   "triangleHash": "7e641fff3f48f437",
+   "unit": "g4923bbbdeabb5f7"
   }
  },
  "16/33638/21541": {

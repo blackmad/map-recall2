@@ -102,8 +102,9 @@ export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: 
    * model-fixes-20261212; before, they were dropped without a word). `false` keeps the old drop for a front whose newly cut
    * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut. */
   bandCut?: boolean;
-  /** An opening split at a wall piece's end keeps one window's joinery: no jambs at the split, the bars at the whole window's places.
-   * Absent: each piece draws its own frame, two jambs side by side at the split, as before. */
+  /** An opening split at a wall piece's end keeps one window's joinery: no jambs at the split, the bars at the whole window's places
+   * (the default since 2026-12-25: David saw the white strip inside the windows of Prins Hendrikkade 101). `false`: each piece draws
+   * its own frame, two jambs side by side at the split. */
   joinSplit?: boolean};
 export type Src = {surfaces: Surface[]; nativeRing: number[][]; /** building index of every surface, in a block of several */ surfacePand?: number[]};
 
@@ -725,7 +726,7 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
       // an opening split by a wall piece's end (an across gable's front takes a vertex under its ridge): the piece holding its
       // middle hangs both leaves at the whole opening's jambs, the other pieces none
       const split = win.shutters && c - a < win.w - 1e-6 ? {shutters: undefined} : {};
-      const part = F.joinSplit && c - a < win.w - 1e-6 ? {part: {ends: [a > win.s - win.w / 2 + 1e-6, c < win.s + win.w / 2 - 1e-6] as [boolean, boolean], t: win.s - s0 - p0, w: win.w}} : undefined;
+      const part = F.joinSplit !== false && c - a < win.w - 1e-6 ? {part: {ends: [a > win.s - win.w / 2 + 1e-6, c < win.s + win.w / 2 - 1e-6] as [boolean, boolean], t: win.s - s0 - p0, w: win.w}} : undefined;
       const made = cut(b, faceAt, (a + c) / 2 - s0 - p0, {...win, s: (a + c) / 2, w: c - a, o: {...win.o, ...(part ?? (cols ? {cols} : {}))}, ...head, ...split}, o.defaults ?? {}, F.bandCut !== false);
       if (made && (isEntrance(win) || isStoopDoor(win))) ENTERED.add(seg);
       if (win.shutters && 'shutters' in split && a <= win.s && win.s < c) drawShutters(b, faceAt(win.y[0] + 0.01), win.s - s0 - p0, win.w, win.y, win.shutters);

@@ -6,6 +6,7 @@ import {houseShells, isParty} from './canal-ensemble-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './groenburgwal-45-73-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Groenburgwal 45-57 canal row (Zuiderkerkbuurt; 7 contiguous panden anchored at municipal monument Groenburgwal 49,
@@ -53,7 +54,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows});
+const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 /** A door; `transom` is the transom bar's height above the door's foot. */
 const DOOR = (back: Col = C.dark, transom?: number, cols = 1): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: transom === undefined ? [] : [transom], back});

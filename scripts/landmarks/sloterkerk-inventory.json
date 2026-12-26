@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "id": "sloterkerk",
+ "pand": "0363100012137946",
+ "brief": "scripts/landmarks/sloterkerk-brief.md",
+ "signature": [
+  "sk-tower",
+  "sk-lantern",
+  "sk-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-344",
+   "bearing": 344,
+   "lengthM": 23.4,
+   "centre": [
+    4.79779,
+    52.3422365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-164",
+   "bearing": 164,
+   "lengthM": 22.5,
+   "centre": [
+    4.797848,
+    52.342131
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 4.3,
+   "centre": [
+    4.797635,
+    52.3421885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 4.3,
+   "centre": [
+    4.797669,
+    52.3421185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-17_10-07-21_00188",
+   "capturedAt": "2025-07-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "sk-tower",
+     "kind": "tower",
+     "where": "slim brick tower before the west gable with a white cornice above the door",
+     "approxSizeM": [
+      1.85,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002103_pano_0000_000457",
+     "how": "West front"
+    },
+    {
+     "id": "sk-lantern",
+     "kind": "tower",
+     "where": "white eight-sided wooden lantern with gables and clocks under a slate spire",
+     "approxSizeM": [
+      1.85,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002103_pano_0000_000457",
+     "how": "On the tower"
+    },
+    {
+     "id": "sk-door",
+     "kind": "other",
+     "where": "tall round-arched green doors under a white hood",
+     "approxSizeM": [
+      1.85,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002103_pano_0000_000457",
+     "how": "West front"
+    }
+   ]
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 3.8,
+   "centre": [
+    4.7976185,
+    52.342165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-165",
+   "bearing": 165,
+   "lengthM": 3.7,
+   "centre": [
+    4.7976345,
+    52.3421325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-253",
+   "bearing": 253,
+   "lengthM": 3.7,
+   "centre": [
+    4.7976,
+    52.342144
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-74",
+   "bearing": 74,
+   "lengthM": 3.1,
+   "centre": [
+    4.7980485,
+    52.3422245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

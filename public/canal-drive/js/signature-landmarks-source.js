@@ -29,6 +29,7 @@ import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
 import { readBrickOf } from '../../../src/canalRecall/look/stockBrickRead.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
 import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlotInference.ts';
+import { arrivalPlan } from '../../../src/canalRecall/landmarks/arrivalPlan.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
 import { buildPickBvhs, nearestVisibleHit } from '../../../src/canalRecall/landmarks/pickBvh.ts';
 import { anchorDistanceM, coolingDown, keepReachM, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
@@ -50,6 +51,7 @@ import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../..
 // Landmarks from the air (lane R4-B #244): lod2 stand-ins and one batched draw for them.
 import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
 import { drapeFoot, prepareFoot, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
+import { preparePanes } from '../../../src/canalRecall/landmarks/modelPanes.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
@@ -132,7 +134,8 @@ export class SignatureLandmarks {
    * @param map            a MapLibre map
    * @param maplibregl     the MapLibre module, for MercatorCoordinate
    * @param onModelShown   called with a spec once its model is actually drawn,
-   *                       so the caller can hide the matching extrusion
+   *                       so the caller can hide the matching extrusion; third argument true: the
+   *                       model already carries its own highlight, and no other model's changed
    * @param onSuppressionChanged called when the loaded-only replacement mask
    *                       changes, including disable, removal and rollback
    */
@@ -600,17 +603,21 @@ export class SignatureLandmarks {
     this.map.triggerRepaint();
   }
 
-  _applyHighlightStyle(landmark) {
+  /** One model's highlight state: its materials and passes, and in or out of the batch. */
+  _lightEntry(entry, state) {
+    if (entry.highlightState === state) return;
     const city = this._recipeLook?.city;
+    entry.highlightState = state;
+    entry.highlighted = state === 'highlight';
+    this._syncBatch(entry);
+    // Highlight passes are new children: give them world matrices (legacy scenes no longer auto-update).
+    applyMeshHighlight(THREE, entry.group, state, { cityVariant: (m, s) => city ? city.dimmed(m, s === 'dim') : m, up: this.sharedFrame ? LANDMARK_WORLD_UP.shared : LANDMARK_WORLD_UP.legacy });
+  }
+
+  _applyHighlightStyle(landmark) {
     const { states, ids, focus } = landmarkHighlightStates(this._entries || [], landmark);
     for (const entry of this._entries || []) {
-      const state = states.get(entry) || 'plain';
-      if (entry.highlightState === state) continue;
-      entry.highlightState = state;
-      entry.highlighted = state === 'highlight';
-      this._syncBatch(entry);
-      applyMeshHighlight(THREE, entry.group, state, { cityVariant: (m, s) => city ? city.dimmed(m, s === 'dim') : m, up: this.sharedFrame ? LANDMARK_WORLD_UP.shared : LANDMARK_WORLD_UP.legacy });
-      // Highlight passes are new children: give them world matrices (legacy scenes no longer auto-update).
+      this._lightEntry(entry, states.get(entry) || 'plain');
     }
     if (this._lod2On()) this._updateLevels();
     for (const area of Object.values(window.__canalRecallBuildingTypes || {})) area.setHighlighted?.(ids, focus);
@@ -644,25 +651,9 @@ export class SignatureLandmarks {
       this._hostOpeningRevision = openingRevision;
       this.onHostWallOpeningsChanged();
     }
-    const bias = this.enabled && this.suppressing && this.depthBiasEnabled ? -1 : 0;
-    this._depthBias = bias;
+    const bias = this._currentDepthBias();
     this._batch?.setDepthBias(bias);
-    for (const entry of this._entries || []) {
-      if (entry.depthBias === bias) continue;
-      entry.depthBias = bias;
-      entry.group.traverse(child => {
-        if (!child.isMesh || !child.material) return;
-        const materials = Array.isArray(child.material) ? child.material : [child.material];
-        for (const material of materials) {
-          material.polygonOffset = bias !== 0;
-          // Constant offset only: a slope-scaled factor reorders the model's own faces at grazing angles
-          // (striped slab tops through the Rijksmuseum entrance and H'ART portico, 2026-10-10 audit).
-          material.polygonOffsetFactor = 0;
-          material.polygonOffsetUnits = bias * 4096;
-          material.needsUpdate = true;
-        }
-      });
-    }
+    for (const entry of this._entries || []) this._biasEntry(entry, bias);
     // Hosts also draw ordinary shells/roofs outside the basemap. Notify on
     // disable, rollback and removal as well as successful insertion, so an
     // unavailable replacement immediately restores every fallback layer.
@@ -671,6 +662,26 @@ export class SignatureLandmarks {
       this._suppressionRevision = suppressionRevision;
       this.onSuppressionChanged();
     }
+  }
+
+  _currentDepthBias() { return this._depthBias = this.enabled && this.suppressing && this.depthBiasEnabled ? -1 : 0; }
+
+  /** One model's materials biased towards the viewer, once per level it draws. */
+  _biasEntry(entry, bias) {
+    if (entry.depthBias === bias) return;
+    entry.depthBias = bias;
+    entry.group.traverse(child => {
+      if (!child.isMesh || !child.material) return;
+      const materials = Array.isArray(child.material) ? child.material : [child.material];
+      for (const material of materials) {
+        material.polygonOffset = bias !== 0;
+        // Constant offset only: a slope-scaled factor reorders the model's own faces at grazing angles
+        // (striped slab tops through the Rijksmuseum entrance and H'ART portico, 2026-10-10 audit).
+        material.polygonOffsetFactor = 0;
+        material.polygonOffsetUnits = bias * 4096;
+        material.needsUpdate = true;
+      }
+    });
   }
 
   /** Optional explicit attachment metadata, available only for loaded/shown models.
@@ -972,7 +983,7 @@ export class SignatureLandmarks {
         // that streams in mid-ride no longer links its shaders inside a draw.
         this._fadeOptOut(spec, gltf.scene);
         if (level === 'lod2' && gltf.scene) this._prepareLod2(gltf.scene);
-        else if (gltf.scene) { this._mergeShared(spec, gltf.scene); if (!spec.sharedModel) prepareFoot(THREE, gltf.scene); }
+        else if (gltf.scene) { this._mergeShared(spec, gltf.scene); if (!spec.sharedModel) { prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene); } }
         (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene)).then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
@@ -1261,6 +1272,18 @@ export class SignatureLandmarks {
     return this._continueGroundBases(this._groundPass);
   }
 
+  /**
+   * Stand the models that were here before their relief, now that more of it has come. The whole pass above runs when a
+   * ground cell is finished, long after its heights are known: the fire station of Driemond hung 2.6 m up for over a minute.
+   */
+  standArrived() {
+    if (this._groundPass) return 0;
+    const list = (this._entries || []).filter(entry => entry.waitsForGround);
+    if (!list.length) return 0;
+    this._groundPass = { list, i: 0 };
+    return this._continueGroundBases(this._groundPass);
+  }
+
   _continueGroundBases(pass) {
     if (this._groundPass !== pass || this._removed) return 0;
     const end = performance.now() + GROUND_BASE_SLICE_MS;
@@ -1302,6 +1325,7 @@ export class SignatureLandmarks {
     // Street chunks: each pand on its own relief (own-ground bundle helpers, src/canalRecall/ownGround/chunkBases.ts).
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) return this._applyChunkPandBases(entry);
     const base = this._groundBase ? this._groundBase(entry.placement.anchor, 3, entry.spec.id) : 0;
+    entry.waitsForGround = base === undefined;
     if (base === undefined || base === entry.groundBase) return false;
     entry.groundBase = base;
     const slope = this._groundBase && this._groundSlope ? this._groundSlope(entry.spec.id) : null;
@@ -1364,7 +1388,7 @@ export class SignatureLandmarks {
       }
       for (const [pand, lngLat] of m.groundPoints) {
         const z = this._groundBase(lngLat, 0);
-        if (z === undefined) return false;
+        if (z === undefined) { entry.waitsForGround = true; return false; }
         bases.set(pand, Math.min(bases.has(pand) ? bases.get(pand) : Infinity, z ?? 0));
       }
     }
@@ -1373,9 +1397,10 @@ export class SignatureLandmarks {
       const ring = entry.spec.chunkPands[pand]?.footprint?.[0];
       if (!ring) continue;
       const z = front.base(ring);
-      if (z === undefined) return false;
+      if (z === undefined) { entry.waitsForGround = true; return false; }
       if (z !== null && z > low) bases.set(pand, z);
     }
+    entry.waitsForGround = false;
     let changed = false;
     const key = [...bases].map(([k, z]) => `${k}:${z.toFixed(3)}`).join(',');
     if (key !== state.bases) {
@@ -1564,9 +1589,25 @@ export class SignatureLandmarks {
     if (this._groundBase) this._applyGroundBase(entry);
     this.shown.add(spec.id);
     // Only now is it safe to take the grey box away.
-    this._applySuppression();
-    this.onModelShown(spec, placement);
+    this.onModelShown(spec, placement, this._settleArrival(entry));
     map.triggerRepaint();
+  }
+
+  /**
+   * The newcomer's own suppression, depth bias and highlight (landmarks/arrivalPlan.ts). True: nothing else changed, so
+   * the host need not light every model again. `?landmarkArrivalAll=1` goes over all of them, as before 2026-12-26.
+   */
+  _settleArrival(entry) {
+    if (this._arrivalAll === undefined) this._arrivalAll = flagOn('landmarkArrivalAll', false);
+    const plan = this._arrivalAll ? { suppression: 'all', light: null }
+      : arrivalPlan({ entry, landmark: this._highlightLandmark, keepMaterials: highlightRecipe().keepMaterials, managesBasemap: this.manageBasemapFilter });
+    if (plan.suppression === 'all') this._applySuppression();
+    else this._biasEntry(entry, this._currentDepthBias());
+    if (!plan.light) return false;
+    if (highlightRecipe().keepMaterials) this._lightEntry(entry, plan.light);
+    // Levels follow the camera; standing still, one pass a little later serves every model that arrived meanwhile.
+    if (this._lod2On() && !this._levelsSoon) this._levelsSoon = setTimeout(() => { this._levelsSoon = 0; this._updateLevels(); }, 250);
+    return true;
   }
 
   /** Flowers and pots the builder only marked (freePlants/modelPlants.ts): beside the model in its holder, in the model's own metres. */
@@ -1874,7 +1915,7 @@ export class SignatureLandmarks {
     if (this._mergeSharedFlag === undefined) this._mergeSharedFlag = !!this.sharedFrame && flagOn('landmarkMergeShared');
     if (this._mergeSharedFlag && gltf.scene?.userData.recipeLook) mergeSiblingsByMaterial(gltf.scene, THREE);
     // One geometry for every instance: the foot keeps the model's own floor (no street to follow).
-    if (gltf.scene) prepareFoot(THREE, gltf.scene);
+    if (gltf.scene) { prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene); }
     return gltf;
   }
 
@@ -2027,7 +2068,7 @@ export class SignatureLandmarks {
       if (level === 'lod1') this._mergeLevel(scene);
       this._fadeOptOut(spec, scene);
       if (level === 'lod2') this._prepareLod2(scene);
-      else { this._mergeShared(spec, scene); prepareFoot(THREE, scene); }
+      else { this._mergeShared(spec, scene); prepareFoot(THREE, scene); preparePanes(THREE, scene); }
       // As for a first load: its programs compile before the swap, not inside the frame that shows it.
       this._precompile(scene).then(() => {
         if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }

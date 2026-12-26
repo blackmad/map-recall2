@@ -8,6 +8,7 @@ import { PLANS, type Kind } from './plans.js';
 import { decodePack } from './pack.js';
 import { BAY_MERGE_GAP_M, HALL_DEPTH_M, KIT_DEPTH_M, collectSlots, recordSlot, roomDepthOf, roomsOfSlots, type RoomSlot } from './slots.js';
 import { kitSlot } from './shopSlot.js';
+import { shopCellFillTris } from '../retailFront.js';
 
 const TRADES = [...new Set(MODULES.map(m => m.trade))].filter(t => t !== 'any'), KINDS = Object.keys(PLANS) as Kind[];
 const slot = (o: Partial<RoomSlot> = {}): RoomSlot => ({ id: 'a', key: 'x', trade: 'shoes', seed: 'a', e: { x0: 10, y0: 5, ux: 1, uy: 0, nx: 0, ny: -1 }, c0: 0, c1: 2, r0: 0, r1: 2, z0: 0, z1: 2.6, depth: 4, sill: 0.4, ...o });
@@ -79,8 +80,12 @@ test('a bay goes to the kit only with the switch on, in a chunk build, for a tra
 test('a shop shows through its door: the room that reaches past it, else an aisle behind the leaf', () => {
   const door = (c0: number, c1: number) => slot({ c0, c1, r0: c0, r1: c1, depth: 4.5, door: { recess: 0.6, tl: 0, tr: 0 } });
   assert.equal(roomsOfSlots([slot(), door(2.1, 3.1), slot({ c0: 3.2, c1: 5, r0: 3.2, r1: 5 })]).length, 1, 'between two windows of one room');
-  const [room, aisle, ...more] = roomsOfSlots([slot(), door(2.1, 3.1), door(2.1, 3.1)]);
-  assert.equal(more.length, 0); assert.equal(room.aisle, undefined); assert.equal(aisle.aisle, true);
+  // A door at the end of the windows is part of the room too, and nothing stands on the floor behind it.
+  const [room, ...none] = roomsOfSlots([slot(), door(2.1, 3.1), door(2.1, 3.1)]);
+  assert.equal(none.length, 0); assert.equal(room.aisle, undefined); assert.equal(room.bays.length, 1); assert.equal(room.doors?.length, 1);
+  for (const kind of KINDS) for (let seed = 0; seed < 8; seed++) for (const i of layoutRoom(kind, room, seed)) if (i.shadow && i.y + i.shadow[1] * 2 > room.D - 0.9) for (const [a, b] of room.doors!) assert.ok(i.x + i.shadow[0] <= a + 0.051 || i.x - i.shadow[0] >= b - 0.051, `${kind}: ${i.id} stands in the way in`);
+  // Beside a slanted party wall no room is that wide: an aisle of its own behind the leaf.
+  const slant = { ...door(2.1, 3.1), door: { recess: 0.6, tl: 0.4, tr: 0 } }, aisle = roomsOfSlots([slot(), slant]).find(r => r.aisle)!;
   assert.ok(Math.abs(aisle.D - 3.9) < 1e-9 && Math.abs(aisle.W - 1) < 1e-9); assert.deepEqual(aisle.at.map(v => +v.toFixed(3)), [12.6, 9.5]);
   for (const kind of KINDS) for (const i of layoutRoom(kind, aisle, 7)) assert.ok(Math.abs(i.x) <= 0.5 && i.y <= 3.9);
 });
@@ -99,6 +104,16 @@ test('a hand-made building: one room behind a shop\'s bays however wide the pier
   assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.4) })]).length, 2, 'a wall further back is another front');
   // HEMA, Ferdinand Bolstraat 93: windows either side of its own entrances, which stand 1.5 m back. A room past them would hang in the porch.
   assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.5) }), at(8, 12)]).length, 3);
+});
+
+test('a painted cell\'s window shallow at one end still gets its room (The Barberhood; 129 of 135 flat windows in the centre)', () => {
+  const g = globalThis as { __canalRecallRoomKit?: boolean }, before = g.__canalRecallRoomKit, e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  g.__canalRecallRoomKit = true;
+  try {
+    const roomDepthM = (a: number) => a < 0.6 ? 0.3 : 4.5, ask = (extra: object) => collectSlots(() => shopCellFillTris({ template: 'shoes', seed: 'p', roomTier: 'walls', ...extra } as never, e, 0, 6, 0, 0.5, 2.6, 0, undefined, 0.3)).slots.length;
+    assert.equal(ask({ roomDepthM }), 1);
+    assert.equal(ask({}), 0, 'without the depths along the glass it reads as shallow all along');
+  } finally { g.__canalRecallRoomKit = before; }
 });
 
 test('a supermarket is one deep hall with its way in open (David 2026-12-25)', () => {

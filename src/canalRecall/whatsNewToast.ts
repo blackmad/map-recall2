@@ -11,6 +11,8 @@
  * to compare against.
  */
 
+import { landedAt, newestFirst, type LandedFile } from './whatsNewLanded.ts';
+
 export const WHATS_NEW_SEEN_KEY = 'canalRecall.whatsNewSeen.v1';
 /** The ride sets this on load (siteLinks.ts RETURNING_PLAYER_KEY). */
 export const RETURNING_KEY = 'canalRecall.returningPlayer.v1';
@@ -23,23 +25,21 @@ export const noteKey = (note: WhatsNewNote): string => `${note.date}|${note.titl
 
 export type ToastDecision = { show: false; record: SeenRecord | null } | { show: true; record: SeenRecord; note: WhatsNewNote };
 
-/** Newest by date; notes are written newest first, ties keep file order. */
-export function newestNote(notes: readonly WhatsNewNote[] | null | undefined): WhatsNewNote | null {
-  let best: WhatsNewNote | null = null;
-  for (const note of notes ?? []) {
-    if (!note || typeof note.date !== 'string' || typeof note.title !== 'string' || !note.title.trim()) continue;
-    if (!best || note.date > best.date) best = note;
-  }
-  return best;
+/** The first note of the newest landing, as the What's New page has it; without landing times the newest by date, ties in file order. */
+export function newestNote(notes: readonly WhatsNewNote[] | null | undefined, landed?: LandedFile | null): WhatsNewNote | null {
+  const usable = (notes ?? []).filter(note => note && typeof note.date === 'string' && typeof note.title === 'string' && note.title.trim());
+  const live = landed ? usable.filter(note => landedAt(note, landed)) : [];
+  return newestFirst(live.length ? live : usable, live.length ? landed : null)[0] ?? null;
 }
 
 export function decideToast(input: {
   notes: readonly WhatsNewNote[] | null | undefined;
+  landed?: LandedFile | null;
   seen: SeenRecord | null;
   returning: boolean;
   build?: string | null;
 }): ToastDecision {
-  const note = newestNote(input.notes);
+  const note = newestNote(input.notes, input.landed);
   if (!note) return { show: false, record: null };
   const record = { note: noteKey(note), build: input.build ?? null };
   if (input.seen?.note === record.note) return { show: false, record: null };
@@ -88,9 +88,10 @@ export async function mountWhatsNewToast(doc: Document = document, win: Window =
   const storage = (() => { try { return win.localStorage; } catch { return undefined; } })();
   const getJson = (url: string) => win.fetch(new URL(url, win.location.href), { cache: 'no-store' })
     .then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const [notesFile, deployment] = await Promise.all([getJson('whats-new-notes.json'), getJson('deployment.json')]);
+  const [notesFile, landed, deployment] = await Promise.all([getJson('whats-new-notes.json'), getJson('whats-new-landed.json'), getJson('deployment.json')]);
   const decision = decideToast({
     notes: notesFile?.notes,
+    landed,
     seen: parseSeen(read(storage, WHATS_NEW_SEEN_KEY)),
     returning: read(storage, RETURNING_KEY) === '1',
     build: typeof deployment?.short === 'string' ? deployment.short : null,

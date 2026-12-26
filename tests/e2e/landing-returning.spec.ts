@@ -72,9 +72,9 @@ test('a returning player gets Continue and Free Ride from localStorage alone, no
   // The static hero still follows.
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Learn Amsterdam');
   await page.waitForLoadState('networkidle');
-  // The What's New toast (G7, whats-new-toast.bundle.js) reads the notes and the deployment stamp on
+  // The What's New toast (G7, whats-new-toast.bundle.js) reads the notes, their landing times and the deployment stamp on
   // every landing load; the returning player's cards themselves come from localStorage alone.
-  const toastReads = /\/(whats-new-notes|deployment)\.json(\?|$)/;
+  const toastReads = /\/(whats-new-notes|whats-new-landed|deployment)\.json(\?|$)/;
   expect(reads.filter(r => !toastReads.test(r.url())).map(r => `${r.resourceType()} ${r.url()}`)).toEqual([]);
   await page.screenshot({ path: `${shots}/landing-returning-${info.project.name}.png` });
   await page.locator('#landing-returning-slot').screenshot({ path: `${shots}/landing-cards-${info.project.name}.png` });

@@ -20,7 +20,8 @@
  * Flag off, or a material without the extra: no variant, define, program key or shader text changes (cityLook.ts
  * `reflect` is never set). GLBs without the tag are byte-identical (scripts/landmarks/glass-finish-tags.ts).
  */
-import { CLEAR_GLASS, CLEAR_WINDOWS } from './clearWindows.ts';
+import { CLEAR_GLASS, CLEAR_WINDOWS, SOFT_GLASS } from './clearWindows.ts';
+import { HOME_BLIND_UP, HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomView } from './homeRooms.ts';
 import { SKY } from './sunny.ts';
 import { SUN_DIRECTION } from '../rendererShared/lightRig.ts';
 
@@ -635,7 +636,8 @@ export const glassViewCoherentInto = (n0: readonly number[], v: readonly number[
  * Kalverstraat: "what's with the very blurry building on the right?"). Metres; `minNv` fades the detail at grazing views;
  * `stepM` shifts the storeys from house to house, so a wide pane does not read as a punched sheet (Madame Tussauds).
  */
-export const GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
+/** With the lighter glass (clearWindows.ts) the row stands further off (most of these models line a quay), so upper windows show sky above its roofs. */
+export const GLASS_ROW = { streetM: SOFT_GLASS ? 18 : 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
 const rowHash = (k: number) => fract(Math.sin(k * 12.9898) * 43758.5453);
 /** The reflected row (linear): `r` the reflected direction, `n` the pane's normal, `at` the pixel (metres, z up), `dist` its distance from the eye. */
 export function glassRowInto(r: readonly number[], n: readonly number[], at: readonly number[], dist: number, out: number[], P: GlassViewParams = GLASS_VIEW_COHERENT): void {
@@ -669,10 +671,13 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
  * mpp) and px, ground, muntin as PaneAt) and `cityGlassHash(key)`, a hash constant over a window. Its sky is the env's
  * gradient without clouds (no cityGlassEnv); cityLook.ts never puts this and GLASS_REFLECT_GLSL in one program.
  */
-export function glassViewGlsl(coherent: boolean): string {
+export function glassViewGlsl(coherent: boolean, homeRooms = HOME_ROOMS): string {
   const P = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
   const hasDepth = coherent && (P.coverParallax > 0 || P.roomDepth > 0);
-  return /* glsl */ `${coherent ? GLASS_ROW_GLSL : ''}
+  const home = coherent && hasDepth && homeRooms;
+  return /* glsl */ `${coherent ? GLASS_ROW_GLSL : ''}${home ? `
+#ifndef CITY_SLOT${HOME_ROOM_DECLS}${HOME_ROOM_GLSL}
+#endif` : ''}
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float paneM, ' : ''}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
@@ -723,7 +728,9 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       rGain = 0.85 - 0.30 * df;
     }
     roomC = roomC * rGain + rWarm * 0.14;
-  }` : ''}
+  }` : ''}${home ? `
+#ifndef CITY_SLOT${homeRoomView(P)}
+#endif` : ''}
   vec3 o = mix(roomC, env, R);
   if (s < cs${coherent ? ` && paneM <= ${f(P.coverMaxM)}` : ''}) {
     float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f(P.fadePx[0])}, ${f(P.fadePx[1])}, px);
@@ -741,7 +748,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     if (k >= kinds.x && k < kinds.y) {
       o = mix(o, ${v3(linHex(P.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
     } else if (isVenetian) {
-      float hem = e < ${f(P.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;
+      float hem = e < ${f(P.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ''}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
       float slatPitch = 0.85 / slatFreq;
@@ -752,7 +759,7 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v3(linHex(P.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
-      float hem = e < ${f(P.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;
+      float hem = e < ${f(P.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ''}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f(P.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));

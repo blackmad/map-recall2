@@ -63,10 +63,13 @@ import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
 import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
-import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
+import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
-import { CLEAR_WINDOWS } from './clearWindows.js';
+import { positionsOf } from '../rendererShared/fastBounds.ts';
+import { CLEAR_WINDOWS, PANE_MAX_M, SOFT_GLASS } from './clearWindows.js';
+import { HOME_ROOMS, HOME_ROOM_SET } from './homeRooms.js';
+import { homeArtUniforms, type HomeArtUniforms } from './homeArt.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
@@ -509,6 +512,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
     if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
+    // A model's own panes (landmarks/modelPanes.ts, `?softGlass=0` off): glass without the `pane` attribute reads width 0.
+    if (SOFT_GLASS && v.kind === 'slot' && glassCoherentOn(v)) d.CITY_PANES = '';
     if (v.kind === 'slot' && slotRankOn()) d.CITY_SLOT_RANK = '';
     return { ...d, ...highlightDefines() };
   }
@@ -568,15 +573,28 @@ cityC /= max(1.0 - cityGlassK, 1e-4);`;
  * PANE_NONE). The derivatives are taken before the glass branch, in uniform control flow (inside a non-uniform branch
  * they are undefined by spec).
  */
+/** A model's own panes: the pixel's place on its pane, with the window's hash for both the window and the house (`?softGlass=0`: no text). */
+const PANES_FRAGMENT = SOFT_GLASS ? /* glsl */ `
+#ifdef CITY_PANES
+  if (vPane.z > 0.004) {
+    cityGlassPaneM = vPane.z * ${PANE_MAX_M}.0;
+    cityGlassId = fract(vPane.w * 0.973 + 0.013); cityGlassHouse = cityGlassId; cityGlassMuntin = 1.0;
+    cityQa = vec4(vPane.xy, vPane.x * 0.5 * cityGlassPaneM, cityPaneStep * 0.5 * cityGlassPaneM);
+    cityGlassPx = 2.0 / cityPaneStep;
+  }
+#endif` : '';
 const glassViewEmissive = (coherent: boolean): string => /* glsl */ `
 #ifndef CITY_SLOT
 vec3 cityLP = vFacPos, cityVP = -vViewPosition;
 vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
-if (cityGlassK > 0.0) {
+${coherent && SOFT_GLASS ? `#ifdef CITY_PANES
+float cityPaneStep = max(max(abs(dFdx(vPane.x)), abs(dFdy(vPane.x))), 1e-5);
+#endif
+` : ''}if (cityGlassK > 0.0) {
   float cityGlassId = 0.5, cityGround = 0.0;${coherent ? ' float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;' : ''}
-  vec4 cityQa = vec4(0.0);
+  vec4 cityQa = vec4(0.0);${coherent ? PANES_FRAGMENT : ''}
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
@@ -590,7 +608,7 @@ if (cityGlassK > 0.0) {
     cityGlassId = cityGlassHash(vec3(floor(cityUv) + mod(cityWallCell, 256.0) * 19.0, cityGlassIdx + 1.0 + cityGround * 5.0));${coherent ? `
     cityGlassHouse = cityGlassHash(vec3(cityWallCell, 7.0));` : ''}
     float cityMu = length(cityPU);${coherent ? `
-    cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;` : ''}
+    cityGlassPaneM = 2.0 * cityGlassOff.z * cityMu;${HOME_ROOMS ? HOME_ROOM_SET : ''}` : ''}
     cityQa = vec4(-cityGlassOff.xy / max(cityGlassOff.zw, vec2(1e-5)), -cityGlassOff.x * cityMu, max(cityMu * length(vec2(cityUX.x, cityUY.x)), length(cityPV) * length(vec2(cityUX.y, cityUY.y))));
   }
 #endif
@@ -648,6 +666,9 @@ float cityGrain(vec3 cell) {
  * materials of the `swap` variant (CITY_SWAP) carry it; every other program is byte-identical.
  */
 export const SWAP_SLOTS = 32;
+/** A model's own panes (landmarks/modelPanes.ts); `?softGlass=0`: no text. */
+const PANES_VERTEX_DECLS = SOFT_GLASS ? '\n#ifdef CITY_PANES\nattribute vec4 pane;\nvarying vec4 vPane;\n#endif' : '';
+const PANES_VERTEX = SOFT_GLASS ? '\n#ifdef CITY_PANES\n  vPane = pane;\n#endif' : '';
 const SWAP_VERTEX_DECLS = /* glsl */ `
 #ifdef CITY_SWAP
 attribute float swapSlot;
@@ -696,7 +717,7 @@ varying float vFoot;
 varying vec3 vFacPos;
 #elif defined(CITY_GLASS_VIEW)
 varying vec4 vSlotPos;
-#endif
+#endif${PANES_VERTEX_DECLS}
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -769,7 +790,7 @@ vFoot = foot;
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
   vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
-#endif
+#endif${PANES_VERTEX}
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 
 /** Suppressed vertex (hidden = 1: a landmark replaces this facade) leaves the clip volume. */
@@ -887,6 +908,7 @@ vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
 float cityGlassIdx = 0.0;
+${SOFT_GLASS ? '#ifdef CITY_PANES\nvarying vec4 vPane;\n#endif' : ''}
 ${view}
 ${fragmentDecls(windowSdfGlsl(true))}`;
 const GLASS_VIEW_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_GLSL), GLASS_VIEW_COHERENT_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_COHERENT_GLSL);
@@ -1090,7 +1112,8 @@ export type CityLookUniforms = {
   /** The window grid's box and frame (cityGridUniforms); a grid material's own override these. */
   cityGridBox: { value: number[] };
   cityGridFrame: { value: number[] };
-};
+  /** The pictures in the living rooms (homeArt.ts), one sheet for every material of the page. */
+} & HomeArtUniforms;
 
 let brickScanShared: any;
 /** The page's one scanned brick, or null with the flag off (nothing is fetched). */
@@ -1126,6 +1149,8 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     letterMasks: init.letterMasks ?? { value: null },
     brickScan: init.brickScan ?? { value: brickScanTexture(THREE) },
     letterMap: init.letterMap ?? { value: [-1, 0, 0, 0] },
+    // Touch devices draw painted windows and so no rooms: they don't fetch the sheet.
+    ...homeArtUniforms(THREE, HOME_ROOMS && windowSdfEnabled(!!(globalThis as any).matchMedia?.('(pointer: coarse)').matches)),
     ...cityGridUniforms(),
     ...windowSdfBandUniforms(),
     ...(init.windowSdfBand ? { windowSdfBand: init.windowSdfBand } : {}),
@@ -1295,8 +1320,9 @@ export function setSlotAttributes(THREE: any, geometry: any, slot: MaterialSlot,
     return same;
   }
   geometry.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array(n).fill(layer), 1, false));
+  // One vertex, then doubled: a `set` per vertex was half of what dressing an arriving model cost.
   const tints = new Uint8Array(n * 4);
-  for (let i = 0; i < n; i++) tints.set(tint, i * 4);
+  if (n) { tints.set(tint); for (let filled = 4; filled < tints.length; filled *= 2) tints.copyWithin(filled, 0, filled); }
   geometry.setAttribute('tint', new THREE.BufferAttribute(tints, 4, true));
   return true;
 }
@@ -1311,12 +1337,13 @@ export function levelFacesAsFlatRoof(THREE: any, root: any, mesh: any, geometry:
   const [r, g, b] = slotTintBytes('bitumen', hex, hints.source);
   root.updateWorldMatrix(true, true);
   const rel = new THREE.Matrix4().copy(root.matrixWorld).invert().multiply(mesh.matrixWorld);
-  const nm = new THREE.Matrix3().getNormalMatrix(rel), v = new THREE.Vector3();
+  const m = new THREE.Matrix3().getNormalMatrix(rel).elements, normals = positionsOf(normal);
   const flat = slotLayerOf('bitumen', hints);
   let moved = 0;
   for (let i = 0; i < normal.count; i++) {
-    v.set(normal.getX(i), normal.getY(i), normal.getZ(i)).applyMatrix3(nm).normalize();
-    if (v.y < LEVEL_ROOF_MIN_UP) continue;
+    const nx = normals[i * 3], ny = normals[i * 3 + 1], nz = normals[i * 3 + 2];
+    const x = m[0] * nx + m[3] * ny + m[6] * nz, y = m[1] * nx + m[4] * ny + m[7] * nz, z = m[2] * nx + m[5] * ny + m[8] * nz;
+    if (y * (1 / (Math.sqrt(x * x + y * y + z * z) || 1)) < LEVEL_ROOF_MIN_UP) continue;
     layer.setX(i, flat); tint.setXYZW(i, r / 255, g / 255, b / 255, 1);
     moved++;
   }

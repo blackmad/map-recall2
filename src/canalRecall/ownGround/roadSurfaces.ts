@@ -119,8 +119,13 @@ export const DECK_DRAPE_TOL_M = 0.01, DECK_DRAPE_MAX_EDGE_M = 6;
  * Kerb runs are simplified to this before drawing (the survey's 0.1 m vertices are 4 triangles each), then
  * densified where the relief bends more than KERB_RELIEF_TOL_M off the chord, no finer than the relief's data step
  * and no coarser than DRAPE_MAX_EDGE_M (roads lane R1: a fixed 4 m step was 1.2 triangles per metre on graded streets).
+ * It was 0.2 m until 2026-12-25, but the pavement's own edge is not simplified: along 12 % of the kerb the pavement stuck
+ * out in front of the stone with nothing under it (David, Saltetstraat: "part meets the street, parts doesn't").
+ * What a run is (its sides, on a deck or under it, where it stops) is still read along the line at KERB_READ_M; only the
+ * stone follows the finer one. Read along the finer line, the middle of a 264 m run fell on a bridge it passes under, and
+ * its kerb lay across the footway below (Hoogoorddreef 52.312506, 4.952431).
  */
-export const KERB_SIMPLIFY_M = 0.2, KERB_RELIEF_TOL_M = 0.02, KERB_PROBE_STEP_M = 4;
+export const KERB_SIMPLIFY_M = 0.05, KERB_READ_M = 0.2, KERB_RELIEF_TOL_M = 0.02, KERB_PROBE_STEP_M = 4;
 /**
  * A `touch` cell (gameGround.ts, CANAL-RECALL-7): the far ring on a touch device. Its polygons drape at
  * TOUCH_DRAPE_TOL_SCALE × DRAPE_TOL and never split finer than TOUCH_MIN_EDGE_SCALE × DRAPE_MIN_EDGE_M, and its kerbs
@@ -128,7 +133,7 @@ export const KERB_SIMPLIFY_M = 0.2, KERB_RELIEF_TOL_M = 0.02, KERB_PROBE_STEP_M 
  * Measured 2026-10-27 at the Westerkerk place (scripts/gpu-load-ipad.mjs). Every polygon and kerb is still drawn: the
  * footprint never changes, only the number of vertices following the relief.
  */
-export const TOUCH_DRAPE_TOL_SCALE = 8, TOUCH_MIN_EDGE_SCALE = 4, TOUCH_KERB_SIMPLIFY_SCALE = 5, TOUCH_KERB_RELIEF_SCALE = 6;
+export const TOUCH_DRAPE_TOL_SCALE = 8, TOUCH_MIN_EDGE_SCALE = 4, TOUCH_KERB_SIMPLIFY_SCALE = 20, TOUCH_KERB_RELIEF_SCALE = 6;
 /**
  * The kerb's shadow line (issue #52, user 2026-10-24: "no kerbs or edges anywhere, so the whole junction reads as a
  * diagram"; islands "flat lighter grey slabs with no kerb"): a dark strip on the low side at the foot of every sided
@@ -174,9 +179,14 @@ export function setKerbShadowRoadLook(look: RoadLookId | null): void {
  * untextured vertex-tinted strip in the kerb material, so from the rider's eye it reads as a metre-wide smooth smudge
  * over the klinkers and the cycle path, its apparent size swinging with the view, and a 30 % tail (round 1 of this
  * trial) still drew the smooth strip. The panoramas show a gutter: a dark line a hand wide at the foot of the face.
- * KERB_GUTTER draws only that: the ramp `coreM` wide, from the groove tint to the low side's tone.
+ * KERB_GUTTER draws only that, on the kerb's face itself: its own tone at the top, `shade` of it where the street lies.
+ * Until 2026-12-25 it was a strip 0.2 m wide on the road, 2 to 4 cm over it: beside the kerb it read as a gap (David, Dam
+ * 52.37255, 4.89255: "the curb doesn't meet the road"), and it broke off wherever something higher covered it (Saltetstraat,
+ * Burgemeester De Vlugtlaan). A shade on the face cannot hang loose, and it costs no triangles.
  */
-export const KERB_GUTTER = { coreM: 0.2 } as const;
+export const KERB_GUTTER = { shade: 0.42 } as const;
+/** The grey at a face's lower edge, `bottom` over the relief, that makes it KERB_GUTTER.shade at the street's lift. */
+export const kerbFootTint = (bottom: number): Tint => { const t = Math.max(0, 1 - (1 - KERB_GUTTER.shade) * (KERB_TOP - bottom) / (KERB_TOP - LIFT.carriageway)); return [t, t, t]; };
 /**
  * kerbEnds (lane street-fixes-20261211, feedback 1c053e46 Jacob van Lennepstraat "why is there only a little sliver of
  * red here?" and 3802ecd9 Brederodestraat): the shadow ramp ends in the low side's own tone so it fades into it, but the
@@ -228,6 +238,20 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
 export const DRAPE_MISS_M = 0.05, DRAPE_MISS_EDGE_M = 0.75, DRAPE_CALM_EDGE_M = 4;
 /** The same for a pavement or a square there: a piece of it under the deck shows its edge through the road above when it is cut finer (wayDecks.ts calmZones). */
 export const DRAPE_CALM_WALK_EDGE_M = 8;
+/** A stretch of a kerb on a deck of fewer stations than this (KERB_PROBE_STEP_M) is no part of its own. */
+const DECK_STRETCH_MIN = 3;
+/** A kerb of `n` steps cut where it goes on to a deck and off it: `on` the steps (1..n) on the deck, as pairs of the first and last station of each part. */
+export function deckStretches(n: number, on: readonly number[]): [number, number][] {
+  const deck = new Set(on), cuts = new Set([0, n]);
+  for (let i = 1; i <= n;) {
+    let j = i; while (j <= n && deck.has(j) === deck.has(i)) j++;
+    if (deck.has(i) && j - i >= DECK_STRETCH_MIN) { cuts.add(i - 1); cuts.add(j - 1); }
+    i = j;
+  }
+  const at = [...cuts].sort((a, b) => a - b);
+  return at.slice(1).map((b, i) => [at[i], b]);
+}
+
 /** The shortest piece of a kerb line cut for that reason (densifyOnRelief `minStep`), metres. */
 export const KERB_MISS_STEP_M = 0.5;
 
@@ -796,7 +820,7 @@ export interface RoadBuildInput {
    * elsewhere. Default off here, buildCell passes it on (`?kerbLevels=0` off).
    */
   kerbLevels?: boolean;
-  /** kerbGutter (lane street-fixes-20261211, `?kerbGutter=1`): the kerb shadow as a gutter line and a faint tail (KERB_GUTTER), not the 0.8 m ramp. */
+  /** kerbGutter (lane street-fixes-20261211, `?kerbGutter=1`): the kerb shadow on the kerb's own face (KERB_GUTTER), not a ramp on the road. */
   kerbGutter?: boolean;
   /** kerbEnds (lane street-fixes-20261211, `?kerbEnds=1`): the shadow ramp's outer tone per piece of the kerb run (kerbEndPieces), not one per run. */
   kerbEnds?: boolean;
@@ -1153,8 +1177,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const left = side(1), right = side(-1);
     return left && right && isLow(left) !== isLow(right) ? [left, right] : null;
   };
+  /** What the finer line has between two points of the run as it is read (KERB_READ_M), for the kerb being drawn. */
+  let finer: [Vec2, Vec2, Vec2[]][] = [];
+  const refined = (run: readonly Vec2[]): Vec2[] => (finer.length ? run.flatMap((p, i) => (i ? [...between(finer, run[i - 1], p), onFiner(finer, p)] : [onFiner(finer, p)])) : [...run]);
   const kerbRuns = (e: readonly number[]): Vec2[][] => {
-    const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_SIMPLIFY_M);
+    const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_READ_M);
+    finer = touch ? [] : finerPoints(decodeKerb(e, KERB_SIMPLIFY_M), run);
     let parts: Vec2[][];
     if (!lowDecks.length || run.length < 2) parts = [run];
     else {
@@ -1202,6 +1230,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       if (deckKerb((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, -(q[1] - p[1]) / len, (q[0] - p[0]) / len)) onDeckAt.push(i);
     }
     const ofDeck = onDeckAt.length * 2 >= probe.length - 1 && onDeckAt.length > 0;
+    // One run round a whole island, at street level and then over a viaduct: a kerb of its own for each part, or the deck's part
+    // lay on the street below (Karspeldreef 52.308124, 4.955900: 26 of 91 stations).
+    if (split && !ofDeck && onDeckAt.length) {
+      const parts = deckStretches(probe.length - 1, onDeckAt);
+      if (parts.length > 1) { for (const [i, j] of parts) drawKerb(probe.slice(i, j + 1)); return; }
+    }
     const mid = ofDeck ? onDeckAt.reduce((m, i) => (Math.abs(i - middle) < Math.abs(m - middle) ? i : m)) : middle, a = probe[Math.max(0, mid - 1)], b = probe[Math.min(probe.length - 1, mid)];
     const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
     const h = index.heightAt(cx, cy) ?? 0, bridge = ofDeck || h >= 1, own = ofDeck ? deckKerb(cx, cy, nx, ny) : null;
@@ -1226,8 +1260,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.
     // Near the rider a kerb that still misses the ground by DRAPE_MISS_M goes finer, as the street's triangles do: with a
     // station every 4 m it stood 17 cm over the road at the foot of a ramp (Erasmusgracht 52.375372, 4.847540).
-    let whole = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
-      : densifyOnRelief(run, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);
+    const stone = refined(run);
+    let whole = bridge ? densifyOnRelief(stone, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
+      : densifyOnRelief(stone, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);
     if (!bridge && !far && !touch && input.drapeMiss !== false) whole = densifyOnRelief(whole, height, DRAPE_MISS_M, KERB_MISS_STEP_M, DRAPE_MAX_EDGE_M, input.calm?.road);
     stats.kerbs++; stats.kerbM += total;
     if (!lowLeft && !lowRight) stats.kerbUnsided++;
@@ -1238,23 +1273,20 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         continue;
       }
       const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
-      edgeWall(kerb, line, 0, height, KERB_TOP, bridge ? BRIDGE_KERB_BOTTOM : KERB_FACE_BOTTOM, facing, { step: Infinity });
+      const foot = bridge ? BRIDGE_KERB_BOTTOM : KERB_FACE_BOTTOM;
+      edgeWall(kerb, line, 0, height, KERB_TOP, foot, facing, { step: Infinity, footColour: input.kerbGutter ? kerbFootTint(foot) : undefined });
       ribbon(kerb, line, into * KERB_LINE_M / 2, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
-      // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
-      // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
-      // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
-      // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
-      // the face (and the dark end) is the ramp's left edge.
-      const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
-      const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
-      // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
-      const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
-      for (const { pts, end } of pieces) {
-        if (input.kerbGutter) {
-          // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
-          const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
-          ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
-        } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+      if (!input.kerbGutter) {
+        // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
+        // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
+        // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
+        // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
+        // the face (and the dark end) is the ramp's left edge.
+        const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
+        const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
+        // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
+        const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
+        for (const { pts, end } of pieces) ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
       }
       // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
       // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).
@@ -1295,6 +1327,49 @@ function decodeKerb(e: readonly number[], simplifyM: number = KERB_SIMPLIFY_M): 
   let x = 0, y = 0;
   for (let i = 0; i + 1 < e.length; i += 2) { x += e[i]; y += e[i + 1]; out.push([x / 10, y / 10]); }
   return out.length >= 2 ? simplifyLine(out, simplifyM) : out;
+}
+
+/** Per stretch of `coarse` that `fine` follows more closely (both simplified from one line, so in the same order): its two ends and the points between. */
+export function finerPoints(fine: readonly Vec2[], coarse: readonly Vec2[]): [Vec2, Vec2, Vec2[]][] {
+  const out: [Vec2, Vec2, Vec2[]][] = [];
+  let at = 0;
+  for (let i = 0; i + 1 < coarse.length; i++) {
+    const b = coarse[i + 1], last = i + 2 === coarse.length;
+    let to = at + 1;
+    while (to < fine.length - 1 && (last || fine[to][0] !== b[0] || fine[to][1] !== b[1])) to++;
+    if (to > at + 1) out.push([coarse[i], b, fine.slice(at + 1, to)]);
+    at = to;
+  }
+  return out;
+}
+
+/** A point where a run was cut, moved from the coarse stretch it lies on to the finer line there; any other point as it is. */
+function onFiner(finer: readonly [Vec2, Vec2, Vec2[]][], v: Vec2): Vec2 {
+  for (const [p, q, pts] of finer) {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    if (l < 1e-6) continue;
+    const t = ((v[0] - p[0]) * (q[0] - p[0]) + (v[1] - p[1]) * (q[1] - p[1])) / l;
+    if (t < 0.01 || t > l - 0.01 || Math.abs((v[0] - p[0]) * (q[1] - p[1]) - (v[1] - p[1]) * (q[0] - p[0])) / l > 0.01) continue;
+    let best = v, d = Infinity;
+    [...pts, q].forEach((b, i) => {
+      const a = i ? pts[i - 1] : p, dx = b[0] - a[0], dy = b[1] - a[1], f = Math.max(0, Math.min(1, ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))), c: Vec2 = [a[0] + dx * f, a[1] + dy * f], m = Math.hypot(c[0] - v[0], c[1] - v[1]);
+      if (m < d) { d = m; best = c; }
+    });
+    return best;
+  }
+  return v;
+}
+/** The finer points (finerPoints) on the way from `a` to `b`, which lie on one of the coarse stretches: its ends, or where a run was cut. */
+function between(finer: readonly [Vec2, Vec2, Vec2[]][], a: Vec2, b: Vec2): Vec2[] {
+  for (const [p, q, pts] of finer) {
+    const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
+    if (l < 1e-6) { if (a[0] === p[0] && a[1] === p[1] && b[0] === q[0] && b[1] === q[1]) return pts; continue; }
+    const along = (v: Vec2) => ((v[0] - p[0]) * dx + (v[1] - p[1]) * dy) / l, off = (v: Vec2) => Math.abs((v[0] - p[0]) * dy - (v[1] - p[1]) * dx) / l;
+    const ta = along(a), tb = along(b);
+    if (off(a) > 0.01 || off(b) > 0.01 || ta < -0.01 || tb > l + 0.01 || tb <= ta) continue;
+    return ta < 0.01 && tb > l - 0.01 ? pts : pts.filter(v => along(v) > ta + 0.01 && along(v) < tb - 0.01);
+  }
+  return [];
 }
 
 // ------------------------------------------------------------------ extractor helpers (also the fixture and tests)

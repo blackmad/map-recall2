@@ -56,6 +56,17 @@
    "name": "Betondorp",
    "shots": [
     {
+     "label": "Heilige Familiekerk",
+     "lat": 52.34006437,
+     "lng": 4.93930741,
+     "view": "chase",
+     "at": [
+      4.938812,
+      52.33958,
+      32
+     ]
+    },
+    {
      "label": "Fré Cohenbrug",
      "lat": 52.344295,
      "lng": 4.945445,
@@ -123,6 +134,28 @@
    "name": "Buitenveldert",
    "shots": [
     {
+     "label": "Andrieskerk",
+     "lat": 52.33183227,
+     "lng": 4.8681941,
+     "view": "chase",
+     "at": [
+      4.867952,
+      52.33143,
+      20
+     ]
+    },
+    {
+     "label": "Augustinuskerk",
+     "lat": 52.32225728,
+     "lng": 4.85851048,
+     "view": "chase",
+     "at": [
+      4.857672,
+      52.322012,
+      64
+     ]
+    },
+    {
      "label": "Buitenveldert",
      "lat": 52.33399717,
      "lng": 4.86954782,
@@ -131,28 +164,6 @@
       4.868044,
       52.33362,
       68
-     ]
-    },
-    {
-     "label": "ING House / Infinity",
-     "lat": 52.33717,
-     "lng": 4.85519,
-     "view": "chase",
-     "at": [
-      4.853709,
-      52.336749,
-      65
-     ]
-    },
-    {
-     "label": "OBA Buitenveldert",
-     "lat": 52.33255346,
-     "lng": 4.87596849,
-     "view": "chase",
-     "at": [
-      4.874983,
-      52.332264,
-      64
      ]
     },
     {
@@ -173,6 +184,28 @@
    "name": "Buitenveldert-West",
    "shots": [
     {
+     "label": "Andrieskerk",
+     "lat": 52.33183227,
+     "lng": 4.8681941,
+     "view": "chase",
+     "at": [
+      4.867952,
+      52.33143,
+      20
+     ]
+    },
+    {
+     "label": "Augustinuskerk",
+     "lat": 52.32225728,
+     "lng": 4.85851048,
+     "view": "chase",
+     "at": [
+      4.857672,
+      52.322012,
+      64
+     ]
+    },
+    {
      "label": "Buitenveldert",
      "lat": 52.33399717,
      "lng": 4.86954782,
@@ -181,28 +214,6 @@
       4.868044,
       52.33362,
       68
-     ]
-    },
-    {
-     "label": "ING House / Infinity",
-     "lat": 52.33717,
-     "lng": 4.85519,
-     "view": "chase",
-     "at": [
-      4.853709,
-      52.336749,
-      65
-     ]
-    },
-    {
-     "label": "OBA Buitenveldert",
-     "lat": 52.33255346,
-     "lng": 4.87596849,
-     "view": "chase",
-     "at": [
-      4.874983,
-      52.332264,
-      64
      ]
     },
     {
@@ -2180,14 +2191,14 @@
      ]
     },
     {
-     "label": "Overtoom 390-398",
-     "lat": 52.3604257,
-     "lng": 4.86525694,
+     "label": "Overtoom 367-387",
+     "lat": 52.3595255,
+     "lng": 4.86318308,
      "view": "chase",
      "at": [
-      4.865097,
-      52.360875,
-      168
+      4.862196,
+      52.358997,
+      49
      ]
     },
     {
@@ -2408,6 +2419,17 @@
    "name": "Rijnbuurt",
    "shots": [
     {
+     "label": "Maranathakerk",
+     "lat": 52.34233222,
+     "lng": 4.90529045,
+     "view": "chase",
+     "at": [
+      4.905905,
+      52.342712,
+      225
+     ]
+    },
+    {
      "label": "Boterdiepstraat 66 to 36 (16 houses)",
      "lat": 52.34171705931869,
      "lng": 4.9097755988755925,
@@ -2427,17 +2449,6 @@
       4.909534,
       52.343186,
       218
-     ]
-    },
-    {
-     "label": "Hoendiepstraat 5 to 9 (3 houses)",
-     "lat": 52.342625508343474,
-     "lng": 4.910637983434217,
-     "view": "chase",
-     "at": [
-      4.910331,
-      52.342979,
-      152
      ]
     },
     {
@@ -2836,14 +2847,14 @@
      ]
     },
     {
-     "label": "OBA Staatsliedenbuurt block",
-     "lat": 52.37959761,
-     "lng": 4.87224989,
+     "label": "Haarlemmerweg 63-89, housing block",
+     "lat": 52.38531426,
+     "lng": 4.87543449,
      "view": "chase",
      "at": [
-      4.873811,
-      52.379581,
-      271
+      4.874702,
+      52.384439,
+      27
      ]
     },
     {
@@ -2964,14 +2975,14 @@
      ]
     },
     {
-     "label": "Nieuwendammerdijk: black gable and low white houses",
-     "lat": 52.38869635,
-     "lng": 4.94505026,
+     "label": "Nieuwendammerdijk 437, former church",
+     "lat": 52.38916901,
+     "lng": 4.94481786,
      "view": "chase",
      "at": [
-      4.945773,
-      52.389019,
-      234
+      4.945233,
+      52.389387,
+      229
      ]
     },
     {
@@ -3492,14 +3503,14 @@
      ]
     },
     {
-     "label": "De Zonne-Wijzer, Valeriusplein 13",
-     "lat": 52.35164385,
-     "lng": 4.86497837,
+     "label": "De Kleine Nicolaas, Cornelis Krusemanstraat 10",
+     "lat": 52.35159,
+     "lng": 4.863221,
      "view": "chase",
      "at": [
-      4.865269,
-      52.351952,
-      210
+      4.862944,
+      52.351287,
+      29
      ]
     },
     {

@@ -36,7 +36,7 @@ import { secondStreetFront, streetGableEnds, type StreetFacing } from './streetG
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
-import { SADDLE_MIN_M2, saddleOf, saddleRiseM } from './roofs/measuredSaddle.js';
+import { chimneyShare, SADDLE_MIN_M2, saddleOf, saddleRiseM, type SaddleStamp } from './roofs/measuredSaddle.js';
 import { zeroArea } from './roofOverhang.js';
 import { terraceSeedOf } from './terraceRows.js';
 import { runDesignOf } from './look/runDesign.js';
@@ -454,20 +454,35 @@ export function alongMeasuredRidge(rect: Rect, plan: RoofPlan, heightM: number, 
   return { rect: turned, plan: { ...plan, riseM, ridgeDeg: deg } };
 }
 
-/**
- * The saddle the laser measured (roofs/measuredSaddle.ts), along its ridge, with the building's top at the measured ridge.
- * An outline that is no plain box takes the roof of the box around it, cut at the walls. Null: no saddle can stand there.
- */
-export function measuredSaddlePlan(seed: string, saddle: readonly [number, number], ring: readonly Vec2[], ridgeDeg: number, year: number | null): RoofPlan | null {
+/** The box a measured saddle stands on, its length along the ridge; `plain` when the outline is that box. Also the stamper's (stamp-saddles.ts). */
+export function measuredSaddleBox(ring: readonly Vec2[], ridgeDeg: number): { rect: Rect; plain: boolean; deg: number } | null {
   const pts = openRing(ring);
   if (pts.length < 4 || ringAreaM2(pts) < SADDLE_MIN_M2) return null;
   const fit = fitRect(pts), plain = !!fit && fit.coverage >= 0.88 && fit.maxDev <= 1.0, box = plain ? fit : fitRect(pts, 40);
   if (!box || box.coverage < 0.6) return null;
   const base: Rect = plain ? box : { ...box, coverage: 1, maxDev: 0 }, deg = ((ridgeDeg % 180) + 180) % 180;
-  const rect = axisGapDeg(rectAxisDeg(base), deg) <= 45 ? base : turnRect(base), riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
+  return { rect: axisGapDeg(rectAxisDeg(base), deg) <= 45 ? base : turnRect(base), plain, deg };
+}
+
+/**
+ * The saddle the laser measured (roofs/measuredSaddle.ts), along its ridge, with the building's top at the measured ridge.
+ * An outline that is no plain box takes the roof of the box around it, cut at the walls. Null: no saddle can stand there.
+ */
+export function measuredSaddlePlan(seed: string, saddle: SaddleStamp, ring: readonly Vec2[], ridgeDeg: number, year: number | null): RoofPlan | null {
+  const box = measuredSaddleBox(ring, ridgeDeg);
+  if (!box) return null;
+  const { plain, deg } = box, [, , from, to] = saddle;
+  let { rect } = box;
+  // The saddle stands on the house; the kitchen behind it keeps the flat lid.
+  const part = from !== undefined && to !== undefined;
+  if (part) {
+    const a = (deg * Math.PI) / 180, sign = rect.ux * Math.cos(a) + rect.uy * Math.sin(a) < 0 ? -1 : 1, by = (sign * (from + to)) / 2;
+    rect = { ...rect, cx: rect.cx - rect.uy * by, cy: rect.cy + rect.ux * by, wid: to - from };
+  }
+  const riseM = saddleRiseM(saddle[0], saddle[1], rect.wid);
   if (riseM === null) return null;
-  const plan: RoofPlan = { kind: 'pitched', gable: 'plain', riseM, dormers: false, material: year !== null && year >= 1945 || hash01(`${seed}:mat`) < 0.75 ? 'tile' : 'slate', tone: hash01(`${seed}:tone2`), seed, ridgeDeg: deg };
-  return { ...plan, pieces: [{ rect, plan }], ...(plain ? {} : { clipToOutline: true }) };
+  const plan: RoofPlan = { kind: 'pitched', gable: 'plain', riseM, dormers: false, material: year !== null && year >= 1945 || hash01(`${seed}:mat`) < 0.75 ? 'tile' : 'slate', tone: hash01(`${seed}:tone2`), seed, ridgeDeg: deg, ...(hash01(`${seed}:chim`) < chimneyShare(year) ? {} : { chimney: false }) };
+  return { ...plan, pieces: [{ rect, plan }], ...(plain ? {} : { clipToOutline: true }), ...(part ? { keepLid: true } : {}) };
 }
 
 /** No pitched roof: the flat lid, or a parapet in the flat-roofed periods. */
@@ -1728,6 +1743,13 @@ export function replanTerraceRoof<T extends GeoFeature>(feature: T): T {
 }
 
 /**
+ * A flat of 1945 or later, on which the laser saw no saddle: the draw gave it a pitched roof, and took 2 to 5 m of wall for
+ * it (Archimedesplantsoen, David 2026-12-25). On street photos of 20 of the 323 in Amsterdam every wall that could be seen
+ * runs up to the building's height.
+ */
+const postwarFlat = (p: Record<string, unknown>): boolean => Number(p.constructionYear) >= 1945 && Number(p.height) >= 10.5 && !saddleOf(p.roofSaddle);
+
+/**
  * Tile decorator for the three.js looks: buildings that get a real roof have
  * their plain wall lowered to the eaves (`roofEavesHeightM`, which the wall-top
  * expression already honours) and stop drawing the flat lid (a shaped
@@ -1754,6 +1776,7 @@ export function decorateRoof<T extends GeoFeature>(feature: T): T {
     if (own) return { ...feature, properties: { ...measured.properties, roofPlanned: true, roofShape: 'pitched', roofEavesHeightM: saddle[1] - own.riseM } as T['properties'] };
   }
   if (!plan) return feature;
+  if (postwarFlat(p) && !tagged && !p.monumentGable && !p.rowRoof && (plan.kind === 'pitched' || plan.kind === 'hipped')) return feature;
   // `?flatRoofs` (look/flatRoofs.ts): a mapped 'flat' is a tag, so the dice may draw only what planRoof draws for a flat
   // roof (its lid, or the flat periods' parapet); any other kind, run seed or not, gives the plain lid at the tile height.
   // A register or HouseSpec gable (`monumentGable`) still outranks it, as it does any tag.

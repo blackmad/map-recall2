@@ -84,13 +84,14 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
     if (!applies) { assert.deepEqual(b, a, `${variantKey(v)}: untouched (unlit, records, tagged reflective glass, no analytic windows)`); continue; }
     assert.equal(b.key, `${a.key}|gview`, `${variantKey(v)}: one suffix on the shipped key`);
     assert.equal(b.vkey, `${a.vkey}|gview`);
-    assert.deepEqual(JSON.parse(b.defines), { ...JSON.parse(a.defines), CITY_GLASS_VIEW: '' });
+    assert.deepEqual(JSON.parse(b.defines), { ...JSON.parse(a.defines), CITY_GLASS_VIEW: '', ...(v.kind === 'slot' ? { CITY_PANES: '' } : {}) }); // CITY_PANES: a model's own panes (landmarks/modelPanes.ts)
     assert.equal(b.uniforms, a.uniforms, 'no new uniform');
     assert.equal(b.vs, a.vs, 'the vertex stage is shared');
     assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, (cityGlassHouse, cityGlassPaneM, )?cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
     assert.match(b.fs, /diffuseColor\.rgb \*= 1\.0 - cityGlassK;/);
-    // Arithmetic only: the view adds no texture fetch.
-    const fetches = (s: string) => (s.match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
+    // Arithmetic only: the view adds no texture fetch of its own.
+    // The one exception is the pictures in the living rooms (homeArt.ts), sampled on a picture's own pixels.
+    const fetches = (s: string) => (s.replace('textureGrad(homeArt,', '').match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
     assert.equal(fetches(b.fs), fetches(a.fs), `${variantKey(v)}: no texture sample added`);
   }
   // Program count: the variants map one-to-one, so the set of programs is the same size on and off.
@@ -119,7 +120,7 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
       for (let i = fs.indexOf('{', at); i < fs.length; i++) { if (fs[i] === '{') depth++; else if (fs[i] === '}' && --depth === 0) { end = i; break; } }
       assert.doesNotMatch(fs.slice(at, end), /\b(dFdx|dFdy|fwidth)\b/, 'no derivative inside the glass branch');
     }
-    assert.match(chunk.fs, /vec3 cityLP = vFacPos, cityVP = -vViewPosition;\nvec3 cityLX = \(vec4\(dFdx\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz, cityLY = \(vec4\(dFdy\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz;\nvec2 cityUX = dFdx\(cityUv\), cityUY = dFdy\(cityUv\);\n#endif\nif \(cityGlassK > 0\.0\) \{/);
+    assert.match(chunk.fs, /vec3 cityLP = vFacPos, cityVP = -vViewPosition;\nvec3 cityLX = \(vec4\(dFdx\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz, cityLY = \(vec4\(dFdy\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz;\nvec2 cityUX = dFdx\(cityUv\), cityUY = dFdy\(cityUv\);\n#endif\n(?:#ifdef CITY_PANES\nfloat cityPaneStep = .*\n#endif\n)?if \(cityGlassK > 0\.0\) \{/);
     assert.doesNotMatch(chunk.fs, /gc = min\(gc \* glassGain/, 'no longer scaled to the wall (glassGain)');
     const slot = describe({ lit: true, kind: 'slot' });
     assert.equal(slot.key, 'city-look-v4|lit|slot|gview');
