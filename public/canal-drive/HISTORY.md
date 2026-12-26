@@ -41,6 +41,9 @@
 - The Johan van Hasseltweg stays level over the Wingerdweg (52.390606, 4.915985): it sank 3 to 4 m to the street over some 50 m. Its two decks had been left out by name
   for want of room for their embankment. The planner (`stage-embankments.ts`) took the street's pavement right in front of the abutment for a path beside the
   embankment; it lies before the strip, which starts behind it already. Two decks, four embankments, four declared ends and three street levels. Not counted yet; the other embankments were not planned again.
+- The same mistake had left out both carriageways of the IJdoornlaan (52.3986, 4.9474; 70 m) and the Stationsplein in Weesp (52.31104, 5.04548; 20 m): they lay on the
+  road below, some 4 m too low. Three decks, four embankments, six declared ends, three street levels; one old deck at street level goes. No spot list showed these: a list holds
+  the ten largest spots per square. Six more ways on that list (`LEFT_OUT`) have another cause and stay out. Not counted yet.
 - A raised road with no bridge under it is drawn on the ground where the measured ground climbs evenly along its way (`climbingRaised`): ramps up a bank showed bare
   land (52.390617, 4.915599). So is what the way runs on to at the ramp's top without a step, and what touches that at the same height, over a cell's edge as
   well: a car park (52.390773, 4.915094; 52.391206, 4.913832) and a square (52.348892, 4.8316). 45 polygons, 5,580 m2, in seven cells. First count: mismatch

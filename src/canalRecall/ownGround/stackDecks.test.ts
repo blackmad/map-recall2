@@ -146,3 +146,12 @@ test('the Johan van Hasseltweg stays level over the Wingerdweg (52.390606, 4.915
   }
   assert.ok(STACK_FLOORS.some(f => f.id.startsWith('w7043039@4.9160')), 'the street below on its own level');
 });
+
+test('the IJdoornlaan and the Stationsplein in Weesp stand clear of the road below (52.3986, 4.9474; 52.31104, 5.04548)', () => {
+  assert.ok(STACK_DECKS.drop!.includes('OSM7041649'), 'the old deck, 4 m too low, is gone');
+  for (const [way, lo, hi] of [[7041649, 0.2, 0.7], [1141513345, 0.2, 0.7], [1142940877, 1.6, 2]] as const) {
+    const d = STACK_DECKS.decks.find(q => q.id === `${way}-0`)!, ends = DECK_ENDS.filter(e => e.id === d.id);
+    assert.equal(ends.length, 2, `${way}: both ends come down on the road`);
+    for (const z of [...d.p.map(p => p[2]), ...ends.map(e => e.pin)]) assert.ok(z > lo && z < hi, `${way}: ${z}`);
+  }
+});
