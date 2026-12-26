@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>House playground</title>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>House playground · Ride Amsterdam</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--bg:#f4f1e8;--ink:#2b2622;--mut:#6d655b;--card:#fffdf8;--line:#ddd5c4;--accent:#9a4a2e;--field:#fff}
@@ -44,13 +44,20 @@ button.act.primary{background:var(--accent);color:#fff;border-color:var(--accent
   aside{border-right:0;overflow:visible;padding:12px 16px 40px}
   .row{grid-template-columns:88px 1fr}
 }
-</style></head><body>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool .app{height:calc(100dvh - var(--tool-bar))}html.tool h1{font-size:30px}html.tool .tool-lede{font-size:14px;margin-bottom:10px}html.tool .hud :is(span,button){border-radius:6px}html.tool button.act{border-radius:6px}html.tool button.act.primary{background:var(--enamel-copper-mid);color:var(--day-ink);border-color:transparent;font-weight:700}html.tool .notes{color:var(--day-accent-ink)}@media(max-width:760px){html.tool .app{height:auto}}
+</style>
+</head><body>
+<script src="js/tool-page.bundle.js"></script>
 <div class="app">
 <aside>
   <h1>House playground</h1>
-  <p class="lead">Build a house or short terrace with the game's own generic facade, roof, shopfront and extras code, or load a real building. Not linked from the app.</p>
-  <nav><a href="building-gallery.html">Building assets</a><a href="landmark-gallery.html">Landmark gallery</a></nav>
-  <div class="tabs" role="tablist"><button id="tab-gen" role="tab" aria-selected="true" type="button">Generator</button><button id="tab-real" role="tab" aria-selected="false" type="button">Real building</button></div>
+  <p class="tool-lede">Build a house or a short row the way the game does, or load a real building.</p>
+  <div class="tabs tool-buttons" role="tablist"><button id="tab-gen" role="tab" aria-selected="true" type="button">Generator</button><button id="tab-real" role="tab" aria-selected="false" type="button">Real building</button></div>
 
   <fieldset><legend>Look</legend>
     <div class="row"><label for="look">Look</label><select id="look"></select></div>

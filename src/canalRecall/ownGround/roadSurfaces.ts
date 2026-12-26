@@ -238,6 +238,20 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
 export const DRAPE_MISS_M = 0.05, DRAPE_MISS_EDGE_M = 0.75, DRAPE_CALM_EDGE_M = 4;
 /** The same for a pavement or a square there: a piece of it under the deck shows its edge through the road above when it is cut finer (wayDecks.ts calmZones). */
 export const DRAPE_CALM_WALK_EDGE_M = 8;
+/** A stretch of a kerb on a deck of fewer stations than this (KERB_PROBE_STEP_M) is no part of its own. */
+const DECK_STRETCH_MIN = 3;
+/** A kerb of `n` steps cut where it goes on to a deck and off it: `on` the steps (1..n) on the deck, as pairs of the first and last station of each part. */
+export function deckStretches(n: number, on: readonly number[]): [number, number][] {
+  const deck = new Set(on), cuts = new Set([0, n]);
+  for (let i = 1; i <= n;) {
+    let j = i; while (j <= n && deck.has(j) === deck.has(i)) j++;
+    if (deck.has(i) && j - i >= DECK_STRETCH_MIN) { cuts.add(i - 1); cuts.add(j - 1); }
+    i = j;
+  }
+  const at = [...cuts].sort((a, b) => a - b);
+  return at.slice(1).map((b, i) => [at[i], b]);
+}
+
 /** The shortest piece of a kerb line cut for that reason (densifyOnRelief `minStep`), metres. */
 export const KERB_MISS_STEP_M = 0.5;
 
@@ -1216,6 +1230,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       if (deckKerb((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, -(q[1] - p[1]) / len, (q[0] - p[0]) / len)) onDeckAt.push(i);
     }
     const ofDeck = onDeckAt.length * 2 >= probe.length - 1 && onDeckAt.length > 0;
+    // One run round a whole island, at street level and then over a viaduct: a kerb of its own for each part, or the deck's part
+    // lay on the street below (Karspeldreef 52.308124, 4.955900: 26 of 91 stations).
+    if (split && !ofDeck && onDeckAt.length) {
+      const parts = deckStretches(probe.length - 1, onDeckAt);
+      if (parts.length > 1) { for (const [i, j] of parts) drawKerb(probe.slice(i, j + 1)); return; }
+    }
     const mid = ofDeck ? onDeckAt.reduce((m, i) => (Math.abs(i - middle) < Math.abs(m - middle) ? i : m)) : middle, a = probe[Math.max(0, mid - 1)], b = probe[Math.min(probe.length - 1, mid)];
     const cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
     const h = index.heightAt(cx, cy) ?? 0, bridge = ofDeck || h >= 1, own = ofDeck ? deckKerb(cx, cy, nx, ny) : null;

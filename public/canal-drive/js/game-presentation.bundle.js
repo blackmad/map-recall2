@@ -2242,11 +2242,11 @@
     const maxW = size - margin * 3;
     let px = size * 0.2;
     ctx.font = `700 ${px}px "Barlow Condensed", system-ui, sans-serif`;
-    while (px > 6 && Math.max(...lines.map((line) => ctx.measureText(line).width)) > maxW) {
+    while (px > 6 && Math.max(...lines.map((line2) => ctx.measureText(line2).width)) > maxW) {
       px -= 1;
       ctx.font = `700 ${px}px "Barlow Condensed", system-ui, sans-serif`;
     }
-    lines.forEach((line, index2) => ctx.fillText(line, size / 2, size / 2 + (index2 - (lines.length - 1) / 2) * px * 1.05));
+    lines.forEach((line2, index2) => ctx.fillText(line2, size / 2, size / 2 + (index2 - (lines.length - 1) / 2) * px * 1.05));
     ctx.restore();
     punchPerforations(ctx, size);
   }
@@ -2542,16 +2542,16 @@
     }
     if (input2.routePattern === "here") {
       const key = rawDestination ? pick(HERE, salt) : "mission.here.2";
-      const line2 = t(key, { destination: dest });
+      const line3 = t(key, { destination: dest });
       return {
-        line: line2,
+        line: line3,
         tease: input2.hasColdOpenReview ? t("mission.warmUp") : t("mission.arrive", { city: input2.cityName })
       };
     }
     const pool = input2.travelMode === "boat" ? BOAT : input2.travelMode === "transit" ? TRANSIT : BIKE;
-    const line = t(pick(pool, salt), { destination: dest });
+    const line2 = t(pick(pool, salt), { destination: dest });
     return {
-      line,
+      line: line2,
       tease: input2.hasColdOpenReview ? t("mission.warmUp") : t("mission.arrive", { city: input2.cityName })
     };
   }
@@ -2562,15 +2562,15 @@
   var INTRO_MAX_ZOOM_FRACTION = 0.2;
   var INTRO_CONTEXT = 0.7;
   var INTRO_MIN_ZOOM = 0.012;
-  function introOverview(start, finish, box, playZoom, screenScale = 1) {
+  function introOverview(start, finish, box2, playZoom, screenScale = 1) {
     const pad = 56;
-    const usableW = Math.max(80, box.width - pad * 2);
-    const usableH = Math.max(80, box.height - box.top - box.bottom - pad * 2);
+    const usableW = Math.max(80, box2.width - pad * 2);
+    const usableH = Math.max(80, box2.height - box2.top - box2.bottom - pad * 2);
     const spanX = Math.max(1, Math.abs(finish.x - start.x));
     const spanY = Math.max(1, Math.abs(finish.y - start.y));
     const fit = Math.min(usableW / spanX, usableH / spanY) * INTRO_CONTEXT / screenScale;
     const zoom = Math.min(fit, Math.max(INTRO_MIN_ZOOM, Math.min(fit, playZoom * INTRO_MAX_ZOOM_FRACTION)));
-    const bandShift = (box.top - box.bottom) / 2 / (zoom * screenScale);
+    const bandShift = (box2.top - box2.bottom) / 2 / (zoom * screenScale);
     return {
       x: (start.x + finish.x) / 2,
       y: (start.y + finish.y) / 2 - bandShift,
@@ -2695,6 +2695,156 @@
   var BIKE_VIEW_MIN_SCALE = 1.5 / 4.5;
   var BIKE_VIEW_MAX_SCALE = 12 / 4.5;
 
+  // src/canalRecall/game/vehicleGlyph.ts
+  var GLYPH_LENGTH = 100;
+  var HALO = "#FFFCF4";
+  var SHADOW = "rgba(19,30,32,.28)";
+  var RUBBER = "#22282A";
+  var STEEL = "#4A5355";
+  function glyphTransform(at, ahead, beside, lengthPx) {
+    const ax = ahead.x - at.x, ay = ahead.y - at.y, bx = beside.x - at.x, by = beside.y - at.y;
+    const longest = Math.max(Math.hypot(ax, ay), Math.hypot(bx, by));
+    if (!(longest > 1e-6) || !Number.isFinite(longest)) return [lengthPx / GLYPH_LENGTH, 0, 0, lengthPx / GLYPH_LENGTH, at.x, at.y];
+    const k = lengthPx / GLYPH_LENGTH / longest;
+    return [ax * k, ay * k, bx * k, by * k, at.x, at.y];
+  }
+  var clamp = (v, low, high) => Math.max(low, Math.min(high, v));
+  function glyphLengthPx(kind, zoom, pitched, size = 30) {
+    const z = zoom > 0 ? zoom : 1;
+    if (kind === "ferry") return 96 * z;
+    if (kind === "boat") return size * 1.35 * z;
+    if (kind === "transit") return clamp(150 * z, 80, 150);
+    return pitched ? clamp(88 * z, 56, 80) : clamp(78 * z, 50, 78);
+  }
+  var line = (stroke, width, ...points) => ({
+    stroke,
+    width,
+    path: (ctx) => points.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))
+  });
+  var box = (fill2, x, y, w, h) => ({ fill: fill2, path: (ctx) => ctx.rect(x, y, w, h) });
+  var BIKE2 = [
+    // Tyres seen edge-on, the frame between them, forks round each wheel.
+    line(RUBBER, 8.5, [-45, 0], [-20, 0]),
+    line(RUBBER, 8.5, [26, 0], [45, 0]),
+    line("#2F9468", 8, [-16, 0], [24, 0]),
+    line("#2F9468", 3.5, [-32, -6], [-14, -4], [-14, 4], [-32, 6]),
+    line("#2F9468", 3.5, [36, -6], [24, -5], [24, 5], [36, 6]),
+    // Rear carrier.
+    line(STEEL, 2.6, [-22, -6.5], [-42, -6.5], [-42, 6.5], [-22, 6.5]),
+    // Pedals, one forward and one back.
+    line(STEEL, 3, [-3, -4], [-3, -12], [-9, -12]),
+    line(STEEL, 3, [2, 4], [2, 12], [8, 12]),
+    // The wide swept-back bars say which end is the front.
+    { stroke: RUBBER, width: 5.5, path: (ctx) => {
+      ctx.moveTo(6, -19);
+      ctx.quadraticCurveTo(24, -19, 24, 0);
+      ctx.quadraticCurveTo(24, 19, 6, 19);
+    } },
+    line("#A8643A", 6.5, [4, -19], [10, -18.8]),
+    line("#A8643A", 6.5, [4, 19], [10, 18.8]),
+    // Brown saddle, nose forward; the lamp.
+    { fill: "#8A4F2C", path: (ctx) => {
+      ctx.moveTo(-3, 0);
+      ctx.bezierCurveTo(-8, -3, -12, -8.5, -19, -8.5);
+      ctx.bezierCurveTo(-27, -8.5, -27, 8.5, -19, 8.5);
+      ctx.bezierCurveTo(-12, 8.5, -8, 3, -3, 0);
+    } },
+    { fill: "#FFE08A", path: (ctx) => ctx.arc(31, 0, 4, 0, Math.PI * 2) }
+  ];
+  var hull = (ctx, inset) => {
+    const stern = -48 + inset, bow = 50 - inset * 1.7, half = 19 - inset;
+    ctx.moveTo(bow, 0);
+    ctx.bezierCurveTo(34, -half * 0.75, 14, -half, -8, -half);
+    ctx.lineTo(stern + 5, -half * 0.8);
+    ctx.quadraticCurveTo(stern, -half * 0.75, stern, -half * 0.4);
+    ctx.lineTo(stern, half * 0.4);
+    ctx.quadraticCurveTo(stern, half * 0.75, stern + 5, half * 0.8);
+    ctx.lineTo(-8, half);
+    ctx.bezierCurveTo(14, half, 34, half * 0.75, bow, 0);
+  };
+  var BOAT2 = [
+    { fill: "#E9DDC3", path: (ctx) => hull(ctx, 0) },
+    { fill: "#1F4A3E", path: (ctx) => hull(ctx, 5) },
+    // Foredeck, two thwarts, the stern bench and the motor box.
+    { fill: "#E9DDC3", path: (ctx) => {
+      ctx.moveTo(44, 0);
+      ctx.quadraticCurveTo(34, -10, 22, -14);
+      ctx.lineTo(22, 14);
+      ctx.quadraticCurveTo(34, 10, 44, 0);
+    } },
+    box("#B98B57", 3, -13.5, 6, 27),
+    box("#B98B57", -42, -10.5, 9, 21),
+    box("#D9CBAE", -24, -5.5, 13, 11)
+  ];
+  var FERRY = [
+    { fill: "#16356B", path: (ctx) => {
+      ctx.moveTo(-50, -10);
+      ctx.lineTo(-44, -14.5);
+      ctx.lineTo(44, -14.5);
+      ctx.lineTo(50, -10);
+      ctx.lineTo(50, 10);
+      ctx.lineTo(44, 14.5);
+      ctx.lineTo(-44, 14.5);
+      ctx.lineTo(-50, 10);
+    } },
+    box("#8A9296", -42, -12, 84, 24),
+    box("#FFFFFF", -25, -12.5, 50, 25),
+    box("#239DE6", -14, -12.5, 28, 25),
+    line("#F4C83F", 2, [-47.5, -8], [-47.5, 8]),
+    line("#F4C83F", 2, [47.5, -8], [47.5, 8])
+  ];
+  var car = (x) => [
+    box("#FFFFFF", x, -7, 48.5, 14),
+    box("#1D4C8F", x + 6, -7, 36, 14),
+    box("#59646A", x + 1.5, -4.8, 45.5, 9.6),
+    line("#39424A", 1.6, [x + 19, -3], [x + 27, 0], [x + 19, 3])
+  ];
+  var TRANSIT2 = [box("#39424A", -3, -4, 6, 8), ...car(-50), ...car(1.5), box("#FFE08A", 47.5, -5, 2.5, 3), box("#FFE08A", 47.5, 2, 2.5, 3)];
+  var PARTS = { bike: BIKE2, boat: BOAT2, ferry: FERRY, transit: TRANSIT2 };
+  var SHADOWS = {
+    bike: { stroke: SHADOW, width: 9, path: (ctx) => {
+      ctx.moveTo(-46, 0);
+      ctx.lineTo(46, 0);
+      ctx.moveTo(6, -19);
+      ctx.quadraticCurveTo(24, -19, 24, 0);
+      ctx.quadraticCurveTo(24, 19, 6, 19);
+    } },
+    boat: { fill: SHADOW, path: (ctx) => hull(ctx, -1.5) },
+    ferry: { ...FERRY[0], fill: SHADOW },
+    transit: box(SHADOW, -51, -8, 102, 16)
+  };
+  function paint(ctx, part) {
+    ctx.beginPath();
+    part.path(ctx);
+    if (part.fill) {
+      ctx.closePath();
+      ctx.fillStyle = part.fill;
+      ctx.fill();
+    }
+    if (part.stroke) {
+      ctx.strokeStyle = part.stroke;
+      ctx.lineWidth = part.width ?? 1;
+      ctx.stroke();
+    }
+  }
+  var RIM_PX = 1.6;
+  function drawVehicleGlyph(ctx, kind, transform) {
+    const scale = Math.max(Math.hypot(transform[0], transform[1]), Math.hypot(transform[2], transform[3])) || 1;
+    ctx.save();
+    ctx.setLineDash([]);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.save();
+    ctx.translate(1.5, 2.5);
+    ctx.transform(...transform);
+    paint(ctx, SHADOWS[kind]);
+    ctx.restore();
+    ctx.transform(...transform);
+    for (const part of PARTS[kind]) paint(ctx, { path: part.path, fill: part.fill && HALO, stroke: HALO, width: (part.width ?? 0) + 2 * RIM_PX / scale });
+    for (const part of PARTS[kind]) paint(ctx, part);
+    ctx.restore();
+  }
+
   // src/canalRecall/game/vehicleScreenBox.ts
   function glyphBox(x, y, radius) {
     return { left: x - radius, top: y - radius, right: x + radius, bottom: y + radius };
@@ -2705,8 +2855,8 @@
   var START_TAG_GAP_PX = 4;
   function startTagCentreY(centreX, defaultCentreY, pill, avoid, gap = START_TAG_GAP_PX) {
     if (!avoid) return defaultCentreY;
-    const box = { left: centreX - pill.width / 2, right: centreX + pill.width / 2, top: defaultCentreY - pill.height / 2 - gap, bottom: defaultCentreY + pill.height / 2 + gap };
-    if (!boxesIntersect(box, avoid)) return defaultCentreY;
+    const box2 = { left: centreX - pill.width / 2, right: centreX + pill.width / 2, top: defaultCentreY - pill.height / 2 - gap, bottom: defaultCentreY + pill.height / 2 + gap };
+    if (!boxesIntersect(box2, avoid)) return defaultCentreY;
     return Math.min(defaultCentreY, avoid.top - gap - pill.height / 2);
   }
   var START_TAG_HIDE_M = 50;
@@ -2992,10 +3142,10 @@
       push(near, `${cx},${cy}`, c);
       const foot = footprints.get(c.id);
       if (foot && c.cls === "landmark") {
-        const box = footprintBox(foot);
-        if (box && footprintAreaM2(foot) <= BUILDING_MAX_AREA_M2) {
+        const box2 = footprintBox(foot);
+        if (box2 && footprintAreaM2(foot) <= BUILDING_MAX_AREA_M2) {
           const sx = FOOTPRINT_SLACK_M / metresPerLng(c.lat), sy = FOOTPRINT_SLACK_M / 111320;
-          buildings.push({ c, foot, box: [box[0] - sx, box[1] - sy, box[2] + sx, box[3] + sy] });
+          buildings.push({ c, foot, box: [box2[0] - sx, box2[1] - sy, box2[2] + sx, box2[3] + sy] });
         }
       }
     }
@@ -3077,25 +3227,25 @@
     const placed = [];
     for (const request of requests) {
       if (!Number.isFinite(request.anchorX) || !Number.isFinite(request.anchorY)) continue;
-      const box = {
+      const box2 = {
         x: request.anchorX - request.width / 2,
         y: request.anchorY - MARKER_STEM - request.height,
         w: request.width,
         h: request.height
       };
-      if (box.x < 4 || box.y < 4 || box.x + box.w > screen.width - 4 || request.anchorY > screen.height - 4) continue;
-      if (blocked.some((rect) => overlaps(box, rect, 4))) continue;
-      if (placed.some((other) => overlaps(box, other.box, 3))) continue;
-      placed.push({ ...request, box });
+      if (box2.x < 4 || box2.y < 4 || box2.x + box2.w > screen.width - 4 || request.anchorY > screen.height - 4) continue;
+      if (blocked.some((rect) => overlaps(box2, rect, 4))) continue;
+      if (placed.some((other) => overlaps(box2, other.box, 3))) continue;
+      placed.push({ ...request, box: box2 });
     }
     return placed;
   }
   var MARKER_STEM_HALF_WIDTH = 8;
   function markerAt(placed, x, y, slop = 6, stem = true) {
     for (let i = placed.length - 1; i >= 0; i--) {
-      const { box, anchorX, anchorY } = placed[i];
-      const onPlate = x >= box.x - slop && x <= box.x + box.w + slop && y >= box.y - slop && y <= box.y + box.h + slop;
-      const onStem = stem && Math.abs(x - anchorX) <= MARKER_STEM_HALF_WIDTH && y >= box.y + box.h && y <= anchorY + slop;
+      const { box: box2, anchorX, anchorY } = placed[i];
+      const onPlate = x >= box2.x - slop && x <= box2.x + box2.w + slop && y >= box2.y - slop && y <= box2.y + box2.h + slop;
+      const onStem = stem && Math.abs(x - anchorX) <= MARKER_STEM_HALF_WIDTH && y >= box2.y + box2.h && y <= anchorY + slop;
       if (onPlate || onStem) return placed[i];
     }
     return null;
@@ -3155,10 +3305,10 @@
   function deckPoints(lines, crossing, isWater = () => false, reachPx = DECK_VERTEX_REACH_PX) {
     const out = [];
     const near = (p) => Math.hypot(p.x - crossing.x, p.y - crossing.y) <= reachPx;
-    for (const line of lines) {
-      if (!line || line.length < 2 || !line.some(near)) continue;
-      for (const p of line) if (near(p)) out.push({ x: p.x, y: p.y });
-      for (const [end, prev] of [[line[0], line[1]], [line[line.length - 1], line[line.length - 2]]]) {
+    for (const line2 of lines) {
+      if (!line2 || line2.length < 2 || !line2.some(near)) continue;
+      for (const p of line2) if (near(p)) out.push({ x: p.x, y: p.y });
+      for (const [end, prev] of [[line2[0], line2[1]], [line2[line2.length - 1], line2[line2.length - 2]]]) {
         const dx = end.x - prev.x, dy = end.y - prev.y, len = Math.hypot(dx, dy);
         if (!len || !near(end) || !isWater(end.x, end.y)) continue;
         for (let d = DECK_LAND_STEP_PX; d <= DECK_LAND_SEARCH_PX; d += DECK_LAND_STEP_PX) {
@@ -4285,7 +4435,7 @@
       const collection = this._freeRideCollection;
       const distanceOf = new Map((nearby || []).map((place) => [place.key, place.distance / PIXELS_PER_METER]));
       const far = (key) => distanceAlpha(distanceOf.get(key) ?? Infinity);
-      const draw = (key, kind, label, anchorX, anchorY, box, rawAlpha) => {
+      const draw = (key, kind, label, anchorX, anchorY, box2, rawAlpha) => {
         const alpha = rawAlpha * (activeId === key ? 1 : far(key));
         const active = activeId === key || kind === "bridge" && this._landmarkNotice?.name === nearby?.find((p) => p.key === key)?.name;
         const dot = kind === "bridge" ? BRIDGE_COLOUR : surface.arrow;
@@ -4293,7 +4443,7 @@
         ctx.globalAlpha = 0.55 * alpha;
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.moveTo(anchorX, box.y + box.h);
+        ctx.moveTo(anchorX, box2.y + box2.h);
         ctx.lineTo(anchorX, anchorY);
         ctx.stroke();
         ctx.globalAlpha = alpha;
@@ -4305,7 +4455,7 @@
         ctx.shadowBlur = 6;
         ctx.shadowOffsetY = 1;
         ctx.fillStyle = active ? surface.ink : surface.cardSolid;
-        roundRect(ctx, box.x, box.y, box.w, box.h, box.h / 2);
+        roundRect(ctx, box2.x, box2.y, box2.w, box2.h, box2.h / 2);
         ctx.fill();
         ctx.shadowColor = "transparent";
         ctx.strokeStyle = active ? surface.ink : surface.border;
@@ -4313,13 +4463,13 @@
         ctx.stroke();
         ctx.fillStyle = dot;
         ctx.beginPath();
-        ctx.arc(box.x + box.h / 2, box.y + box.h / 2, box.h * 0.2, 0, Math.PI * 2);
+        ctx.arc(box2.x + box2.h / 2, box2.y + box2.h / 2, box2.h * 0.2, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = active ? surface.cardSolid : surface.ink;
         ctx.font = font;
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillText(label, box.x + box.h - 2, box.y + box.h / 2 + 0.5);
+        ctx.fillText(label, box2.x + box2.h - 2, box2.y + box2.h / 2 + 0.5);
         ctx.globalAlpha = 1;
       };
       const shown = /* @__PURE__ */ new Set();
@@ -4331,8 +4481,8 @@
       const fading = (key, anchorX, anchorY, item, noHold) => {
         const alpha = fade.want(key, false, { noHold });
         if (alpha <= 0) return;
-        const box = { x: anchorX - item.width / 2, y: anchorY - MARKER_STEM - item.height, w: item.width, h: item.height };
-        draw(key, item.kind, item.label, anchorX, anchorY, box, alpha);
+        const box2 = { x: anchorX - item.width / 2, y: anchorY - MARKER_STEM - item.height, w: item.width, h: item.height };
+        draw(key, item.kind, item.label, anchorX, anchorY, box2, alpha);
       };
       for (const request of requests) if (!shown.has(request.key)) fading(request.key, request.anchorX, request.anchorY, request, false);
       for (const key of fade.leftovers()) {
@@ -8889,8 +9039,8 @@
   // src/canalRecall/game/keycapAction.ts
   var KEYCAP_ROW_H = 28;
   var GAP = 8;
-  function keycapHover(mouse, box) {
-    return !!mouse && mouse.x >= box.x && mouse.x <= box.x + box.w && mouse.y >= box.y && mouse.y <= box.y + box.h;
+  function keycapHover(mouse, box2) {
+    return !!mouse && mouse.x >= box2.x && mouse.x <= box2.x + box2.w && mouse.y >= box2.y && mouse.y <= box2.y + box2.h;
   }
   function drawKeycapAction(ctx, roundRect2, at, action, style, mouse) {
     ctx.font = "12px system-ui, sans-serif";
@@ -9238,7 +9388,7 @@
       y += 74;
       ctx.fillStyle = BODY;
       ctx.font = "13px system-ui, sans-serif";
-      story.forEach((line, index2) => ctx.fillText(line, cardX + padX, y - 8 + index2 * 18));
+      story.forEach((line2, index2) => ctx.fillText(line2, cardX + padX, y - 8 + index2 * 18));
       y += story.length * 18;
       rule(y);
       y += 16;
@@ -9875,11 +10025,11 @@
   function doorLine(file, street, language2, greeting) {
     if (file?.version !== DOOR_LINES_VERSION) return null;
     const lines = language2 === "nl" ? file.nl : file.en;
-    const line = typeof lines[street] === "string" ? lines[street] : null;
-    return line ? `\u201C${greeting} ${line.replace(/“/g, "\u2018").replace(/”/g, "\u2019")}\u201D` : null;
+    const line2 = typeof lines[street] === "string" ? lines[street] : null;
+    return line2 ? `\u201C${greeting} ${line2.replace(/“/g, "\u2018").replace(/”/g, "\u2019")}\u201D` : null;
   }
-  function readSeconds(line) {
-    return Math.min(13, Math.max(6, 3 + (line?.length ?? 0) / 14));
+  function readSeconds(line2) {
+    return Math.min(13, Math.max(6, 3 + (line2?.length ?? 0) / 14));
   }
 
   // src/canalRecall/markets/stallKit.ts
@@ -10717,11 +10867,11 @@
   var SAME_NAME_CLUSTER_M = 1200;
   function namedLinePlaces(lines, kind) {
     const byName2 = /* @__PURE__ */ new Map();
-    for (const line of lines) {
-      const name = line.name?.trim();
+    for (const line2 of lines) {
+      const name = line2.name?.trim();
       if (!name) continue;
-      const lines2 = line.paths ?? (line.path ? [line.path] : []);
-      for (const path of lines2.length ? lines2 : line.center ? [[line.center]] : []) {
+      const lines2 = line2.paths ?? (line2.path ? [line2.path] : []);
+      for (const path of lines2.length ? lines2 : line2.center ? [[line2.center]] : []) {
         if (!path.length) continue;
         let length = 0;
         const legs = [];
@@ -11867,20 +12017,20 @@
   function wrapWords(measure, text, width, maxLines) {
     const words2 = text.trim().split(/\s+/).filter(Boolean);
     const lines = [];
-    let line = "";
+    let line2 = "";
     let index2 = 0;
     for (; index2 < words2.length; index2++) {
-      const next = line ? `${line} ${words2[index2]}` : words2[index2];
-      if (!line || measure(next) <= width) {
-        line = next;
+      const next = line2 ? `${line2} ${words2[index2]}` : words2[index2];
+      if (!line2 || measure(next) <= width) {
+        line2 = next;
         continue;
       }
-      lines.push(line);
-      line = words2[index2];
+      lines.push(line2);
+      line2 = words2[index2];
       if (lines.length === maxLines) break;
     }
     if (lines.length < maxLines) {
-      lines.push(line);
+      lines.push(line2);
       return lines.map((l) => clip(measure, l, width));
     }
     const last = lines.length - 1;
@@ -13177,12 +13327,12 @@
     ctx.font = lead || main;
     const leadWidth = tag.lead ? ctx.measureText(tag.lead).width + GAP2 : 0;
     ctx.font = main;
-    const box = tagBox(tag, leadWidth + ctx.measureText(tag.text).width);
+    const box2 = tagBox(tag, leadWidth + ctx.measureText(tag.text).width);
     if (tag.anchor) {
       ctx.strokeStyle = hudSurface.cardSolid;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(tag.anchor.x, box.y + box.h);
+      ctx.moveTo(tag.anchor.x, box2.y + box2.h);
       ctx.lineTo(tag.anchor.x, tag.anchor.y);
       ctx.stroke();
       ctx.beginPath();
@@ -13196,7 +13346,7 @@
     ctx.shadowOffsetY = 2;
     ctx.fillStyle = hudSurface.cardSolid;
     ctx.beginPath();
-    ctx.roundRect(box.x, box.y, box.w, box.h, 6);
+    ctx.roundRect(box2.x, box2.y, box2.w, box2.h, 6);
     ctx.fill();
     ctx.shadowColor = "transparent";
     if (tag.strong) {
@@ -13204,17 +13354,17 @@
       ctx.strokeStyle = hudSurface.accent;
       ctx.stroke();
     }
-    const middle = box.y + box.h / 2 + 0.5;
+    const middle = box2.y + box2.h / 2 + 0.5;
     if (tag.lead) {
       ctx.font = lead;
       ctx.fillStyle = hudSurface.inkMuted;
-      ctx.fillText(tag.lead, box.x + PAD, middle);
+      ctx.fillText(tag.lead, box2.x + PAD, middle);
     }
     ctx.font = main;
     ctx.fillStyle = hudSurface.ink;
-    ctx.fillText(tag.text, box.x + PAD + leadWidth, middle, box.w - PAD * 2 - leadWidth);
+    ctx.fillText(tag.text, box2.x + PAD + leadWidth, middle, box2.w - PAD * 2 - leadWidth);
     ctx.restore();
-    return box;
+    return box2;
   }
 
   // src/canalRecall/game/rideHud.ts
@@ -13249,15 +13399,15 @@
   var cachedOn = null;
   function measureRideCards(canvas, canvasW, canvasH) {
     const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
-    const box = canvas?.getBoundingClientRect();
-    if (!root || !box?.width || !box.height) return null;
-    const sx = canvasW / box.width, sy = canvasH / box.height;
+    const box2 = canvas?.getBoundingClientRect();
+    if (!root || !box2?.width || !box2.height) return null;
+    const sx = canvasW / box2.width, sy = canvasH / box2.height;
     const rectOf = (selector) => {
       const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
       if (!shown.length) return null;
       const left = Math.min(...shown.map((r) => r.left)), top2 = Math.min(...shown.map((r) => r.top));
       const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
-      return { x: (left - box.left) * sx, y: (top2 - box.top) * sy, width: (right - left) * sx, height: (bottom - top2) * sy };
+      return { x: (left - box2.left) * sx, y: (top2 - box2.top) * sy, width: (right - left) * sx, height: (bottom - top2) * sy };
     };
     const here = rectOf(".ride-here > *");
     const goal = rectOf(".ride-goal");
@@ -13391,8 +13541,8 @@
       const bottom = layout.dpad ? CANVAS_H - layout.dpad.bounds.y : 40;
       const playZoom = this.camera.zoom;
       const start = { x: player.x, y: player.y };
-      const box = { width: CANVAS_W, height: CANVAS_H, top: top2 + 8, bottom: bottom + 8 };
-      let from = introOverview(start, finish, box, playZoom);
+      const box2 = { width: CANVAS_W, height: CANVAS_H, top: top2 + 8, bottom: bottom + 8 };
+      let from = introOverview(start, finish, box2, playZoom);
       const previous = { introOverview: this.camera.introOverview, rotation: this.camera.rotation };
       this.camera.introOverview = 1;
       this.camera.rotation = 0;
@@ -13405,7 +13555,7 @@
         const worldSpan = Math.hypot(finish.x - start.x, finish.y - start.y) * from.zoom;
         const scale = Math.hypot(b.x - a.x, b.y - a.y) / worldSpan;
         if (!Number.isFinite(scale) || scale <= 0.05 || scale > 20) break;
-        from = introOverview(start, finish, box, playZoom, scale);
+        from = introOverview(start, finish, box2, playZoom, scale);
       }
       this.camera.introOverview = previous.introOverview;
       this.camera.rotation = previous.rotation;
@@ -13909,18 +14059,18 @@
       const layout = this._hudRects();
       const top2 = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : this.camera.detached ? 118 : rideHudOn() ? 16 : 72;
       let title;
-      let line;
+      let line2;
       let alpha = 1;
       if (handoverNotice) {
         title = this._placeNameNow(handoverNotice.title, t("ferry.docked"));
-        line = handoverNotice.subtitle;
+        line2 = handoverNotice.subtitle;
         alpha = handoverNotice.alpha;
       } else {
         const origin = player.ferryOrigin;
         const isCanalBoat = player.ferryVessel === "boat";
         title = t(isCanalBoat ? "ferry.boatFrom" : "ferry.ferryFrom", { name: this._placeNameNow(origin.name, t("ferry.pier")) });
         const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-        line = near ? t("ferry.steerIn", { name: this._placeNameNow(near.name, t("ferry.pier")), metres: Math.max(1, Math.round(near.distance / PIXELS_PER_METER)) }) : isCanalBoat ? t("ferry.anyDock") : t("ferry.dockAt", { name: this._placeNameNow(player.ferryDestinations || t("ferry.otherSide"), t("ferry.otherSide")) });
+        line2 = near ? t("ferry.steerIn", { name: this._placeNameNow(near.name, t("ferry.pier")), metres: Math.max(1, Math.round(near.distance / PIXELS_PER_METER)) }) : isCanalBoat ? t("ferry.anyDock") : t("ferry.dockAt", { name: this._placeNameNow(player.ferryDestinations || t("ferry.otherSide"), t("ferry.otherSide")) });
       }
       const surface = window.CanalRecallUi.hudSurface;
       const titleFont = `700 18px ${surface.fontPlaque}`, lineFont = `500 14px ${surface.fontUi}`;
@@ -13932,7 +14082,7 @@
       const titleWidth = ctx.measureText(title).width;
       ctx.font = lineFont;
       const room = CANVAS_W - 24 - 28;
-      const lines = wrapText(ctx, line, Math.min(room, 420), 2);
+      const lines = wrapText(ctx, line2, Math.min(room, 420), 2);
       const width = Math.min(room, Math.max(titleWidth, ...lines.map((text) => ctx.measureText(text).width))) + 28;
       const height = 38 + lines.length * 19;
       const x = Math.round((CANVAS_W - width) / 2);
@@ -14070,9 +14220,9 @@
         const now = performance.now();
         if (riding && !this._wasRiding) this._utilityRevealUntil = revealOnEnter(true, !!this._intro) ? now + UTILITY_REVEAL_MS : 0;
         this._wasRiding = riding;
-        const box = utility.getBoundingClientRect();
+        const box2 = utility.getBoundingClientRect();
         const pointer = this._utilityPointer;
-        if (pointer && pointer.x >= box.left - 8 && pointer.x <= box.right + 8 && pointer.y >= box.top - 8 && pointer.y <= box.bottom + 8) {
+        if (pointer && pointer.x >= box2.left - 8 && pointer.x <= box2.right + 8 && pointer.y >= box2.top - 8 && pointer.y <= box2.bottom + 8) {
           this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
         }
         let revealed = !riding || now < (this._utilityRevealUntil || 0);
@@ -14190,13 +14340,19 @@
       if (!fpsHidesRiderFx) this.renderer.drawSkidMarks(this.particles, this.camera);
       this._renderBridgeLabels();
       const meshReady = pitched && (byFerry ? this.vectorMap.isPlayerFerryReady?.() : byBoat ? this.vectorMap.isPlayerBoatReady() : byTransit ? typeof this.vectorMap.isPlayerTransitReady === "function" && this.vectorMap.isPlayerTransitReady() : this.vectorMap.isPlayerBikeReady());
+      const kind = byFerry ? "ferry" : byBoat ? "boat" : byTransit ? "transit" : "bike";
+      const glyphPx = glyphLengthPx(kind, this.camera.zoom, pitched, player.length);
       if (!meshReady && !fpsHidesRiderFx) {
-        if (byFerry) this.renderer.drawFerry?.(player, this.camera);
-        else if (byBoat) this.renderer.drawCar(player, this.camera);
-        else this.renderer.drawPlayerCar(player, this.camera);
+        const cos = Math.cos(player.angle), sin = Math.sin(player.angle), sample = 24;
+        const on = (dx, dy) => this.camera.worldToScreen(player.x + dx * sample, player.y + dy * sample);
+        drawVehicleGlyph(this.ctx, kind, glyphTransform(
+          this.camera.worldToScreen(player.x, player.y),
+          on(cos, sin),
+          on(-sin, cos),
+          glyphPx
+        ));
       }
       if (!fpsHidesRiderFx) this.renderer.drawParticles(this.particles, this.camera);
-      const kind = byFerry ? "ferry" : byBoat ? "boat" : byTransit ? "transit" : "bike";
       let vehicleBox = null;
       const meshBox = meshReady ? this.vectorMap.playerScreenBox?.(kind) ?? null : null;
       const rect = meshBox ? this.canvas.getBoundingClientRect() : null;
@@ -14206,8 +14362,7 @@
       }
       if (!vehicleBox) {
         const at = this.camera.worldToScreen(player.x, player.y);
-        const p = player;
-        vehicleBox = glyphBox(at.x, at.y, (Math.max(p.length || 30, p.width || 12) / 2 * 1.35 + 3) * (this.camera.zoom || 1));
+        vehicleBox = glyphBox(at.x, at.y, glyphPx / 2 + 3);
       }
       this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
       this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
@@ -14925,7 +15080,7 @@
           ctx.fillText(tour?.completed ? t("ride.arrival.tourDone") : t("ride.arrival.header"), cardX + padX, top2 + 11);
           ctx.fillStyle = INK2;
           ctx.font = `800 ${title.size}px system-ui, sans-serif`;
-          title.lines.forEach((line, index2) => ctx.fillText(line, cardX + padX, top2 + 42 + index2 * title.lineHeight));
+          title.lines.forEach((line2, index2) => ctx.fillText(line2, cardX + padX, top2 + 42 + index2 * title.lineHeight));
           ctx.fillStyle = MUTED2;
           ctx.font = "13px system-ui, sans-serif";
           ctx.fillText(wrapText(ctx, `${placeName(this.routeFrom.name)}  \u2192  ${placeName(this.routeTo.name)}`, innerW, 1)[0], cardX + padX, top2 + 64 + titleExtra);
@@ -14977,7 +15132,7 @@
             }
             ctx.fillStyle = BODY2;
             ctx.font = "12px system-ui, sans-serif";
-            blurb.forEach((line, index2) => ctx.fillText(line, textX, top2 + 30 + index2 * 17));
+            blurb.forEach((line2, index2) => ctx.fillText(line2, textX, top2 + 30 + index2 * 17));
           } });
         }
         const profile = travelProfile(this.travelMode);
@@ -15093,8 +15248,8 @@
             ctx.textAlign = "left";
             ctx.fillStyle = BODY2;
             ctx.font = "12px system-ui, sans-serif";
-            for (const line of storyLines) {
-              ctx.fillText(line, cardX + padX, y2);
+            for (const line2 of storyLines) {
+              ctx.fillText(line2, cardX + padX, y2);
               y2 += 16;
             }
           } });
@@ -15539,22 +15694,22 @@
     }
     /** Emit tyre smoke, exhaust, and dirt particles for ambient traffic cars. */
     _emitCarParticles() {
-      for (const car of this.cars || []) {
-        const cos = Math.cos(car.angle), sin = Math.sin(car.angle);
-        if (car.isDrifting) {
+      for (const car2 of this.cars || []) {
+        const cos = Math.cos(car2.angle), sin = Math.sin(car2.angle);
+        if (car2.isDrifting) {
           const rx = -sin, ry = cos;
           for (const s of [-1, 1]) {
-            const wx = car.x - cos * car.length * 0.35 + rx * s * car.width * 0.4;
-            const wy = car.y - sin * car.length * 0.35 + ry * s * car.width * 0.4;
+            const wx = car2.x - cos * car2.length * 0.35 + rx * s * car2.width * 0.4;
+            const wy = car2.y - sin * car2.length * 0.35 + ry * s * car2.width * 0.4;
             this.particles.emit(wx, wy, (Math.random() - 0.5) * 20, (Math.random() - 0.5) * 20 - 10, "smoke");
             this.particles.addSkidMark(wx, wy, 0.6);
           }
         }
-        if (car.throttle > 0.5 && Math.abs(car.speed) > 50) {
-          this.particles.emit(car.x - cos * car.length * 0.5, car.y - sin * car.length * 0.5, -cos * 15 + (Math.random() - 0.5) * 5, -sin * 15 + (Math.random() - 0.5) * 5, "exhaust");
+        if (car2.throttle > 0.5 && Math.abs(car2.speed) > 50) {
+          this.particles.emit(car2.x - cos * car2.length * 0.5, car2.y - sin * car2.length * 0.5, -cos * 15 + (Math.random() - 0.5) * 5, -sin * 15 + (Math.random() - 0.5) * 5, "exhaust");
         }
-        if (car.surfaceType === "grass" && Math.abs(car.speed) > 30) {
-          this.particles.emit(car.x, car.y, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, "dirt");
+        if (car2.surfaceType === "grass" && Math.abs(car2.speed) > 30) {
+          this.particles.emit(car2.x, car2.y, (Math.random() - 0.5) * 30, (Math.random() - 0.5) * 30, "dirt");
         }
       }
     }

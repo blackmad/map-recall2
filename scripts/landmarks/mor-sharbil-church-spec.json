@@ -1,0 +1,37 @@
+{
+ "id": "mor-sharbil-church",
+ "name": "Mor Sharbil church",
+ "heightMetres": 15,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1958,
+ "surveyedSource": "BAG pand 0363100012066059 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012066059 Mor Sharbil; 0363100012110348 Sint Henricuskerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#98866a",
+  "greyBrick": "#7b6c58",
+  "stone": "#77716a",
+  "concrete": "#a79d8b",
+  "slate": "#6a655d",
+  "pink": "#77736c",
+  "bronze": "#4c3a31",
+  "white": "#e9e7e0",
+  "dark": "#33363a",
+  "glass": "#56636a",
+  "ochre": "#2f3133"
+ },
+ "attribution": {
+  "title": "Mor Sharbil church",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.827397,
+  52.383045
+ ]
+}

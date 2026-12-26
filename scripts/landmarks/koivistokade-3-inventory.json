@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "id": "koivistokade-3",
+ "pand": "0363100012135579",
+ "brief": "scripts/landmarks/koivistokade-3-brief.md",
+ "signature": [
+  "kk3-gallery"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 54.3,
+   "centre": [
+    4.8760595,
+    52.3983225
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00913",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk3-gallery",
+     "kind": "other",
+     "where": "open gallery over the whole front",
+     "approxSizeM": [
+      47.6,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00911",
+     "how": "loggia items"
+    }
+   ]
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 47.7,
+   "centre": [
+    4.876479,
+    52.398429
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 30.7,
+   "centre": [
+    4.8761645,
+    52.398596
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00904",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-164",
+   "bearing": 164,
+   "lengthM": 19.2,
+   "centre": [
+    4.8763805,
+    52.398125
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00629",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-74",
+   "bearing": 74,
+   "lengthM": 6.8,
+   "centre": [
+    4.876502,
+    52.3981785
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00634",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-165",
+   "bearing": 165,
+   "lengthM": 6.3,
+   "centre": [
+    4.8765325,
+    52.3982155
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00631",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

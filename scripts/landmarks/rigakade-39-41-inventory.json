@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "rigakade-39-41",
+ "pand": "0363100012085691",
+ "brief": "scripts/landmarks/rigakade-39-41-brief.md",
+ "signature": [
+  "rk39-offices"
+ ],
+ "walls": [
+  {
+   "tag": "w01-138",
+   "bearing": 138,
+   "lengthM": 29,
+   "centre": [
+    4.8725675,
+    52.3958955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-49",
+   "bearing": 49,
+   "lengthM": 11.9,
+   "centre": [
+    4.8726635,
+    52.396092
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00243",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-228",
+   "bearing": 228,
+   "lengthM": 10.5,
+   "centre": [
+    4.8723585,
+    52.395843
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00414",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "rk39-offices",
+     "kind": "other",
+     "where": "glazed offices in blue and white",
+     "approxSizeM": [
+      11.6,
+      5.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00260",
+     "how": "strip()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-273",
+   "bearing": 273,
+   "lengthM": 10.5,
+   "centre": [
+    4.87231,
+    52.395925
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00418",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

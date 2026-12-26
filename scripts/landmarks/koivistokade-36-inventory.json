@@ -1,0 +1,135 @@
+{
+ "schemaVersion": 1,
+ "id": "koivistokade-36",
+ "pand": "0363100012250252",
+ "brief": "scripts/landmarks/koivistokade-36-brief.md",
+ "signature": [
+  "kk36-fins"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 108.2,
+   "centre": [
+    4.8760525,
+    52.3971563
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 59.7,
+   "centre": [
+    4.8765337,
+    52.397016
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 46.7,
+   "centre": [
+    4.8763791,
+    52.3975018
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-344",
+   "bearing": 344,
+   "lengthM": 32,
+   "centre": [
+    4.8760576,
+    52.3976635
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00621",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-164",
+   "bearing": 164,
+   "lengthM": 11.9,
+   "centre": [
+    4.8763569,
+    52.3967041
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "kk36-fins",
+     "kind": "other",
+     "where": "upright concrete fins over open decks",
+     "approxSizeM": [
+      31.9,
+      21
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00624",
+     "how": "boxes on the street end"
+    }
+   ]
+  },
+  {
+   "tag": "w06-164",
+   "bearing": 164,
+   "lengthM": 8.7,
+   "centre": [
+    4.876508,
+    52.3967175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-164",
+   "bearing": 164,
+   "lengthM": 6.6,
+   "centre": [
+    4.8766094,
+    52.3967502
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
