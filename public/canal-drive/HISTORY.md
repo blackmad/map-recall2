@@ -1,11 +1,9 @@
 # Canal Recall — what is built
 
-## Four fronts David flagged on What's New pictures, and their citywide causes (2026-12-26)
+## Three fronts David flagged on What's New pictures (2026-12-26)
 
 - **Shop names behind the window bars (Mister B, Prinsengracht 190-192):** live names were hung on the glass of a hand-made model, behind its glazing bars. `extract-glb-apertures.ts` now measures how far the bars
   stand out (`barOutM`, 960 of 1,274 openings), and a name on a barred window becomes a board just in front of them. The shop's glass now starts at the pavement and the garage doors beside it are navy, as on the photos.
-- **Blank blocks for letters (Café Hoppe, Spui 18-20):** the hand-made fronts drew every name as a row of plain tiles. `words()` in `landmarkFronts.ts` replaces that helper, so Hoppe, Kema Vlees, Winkel 43 and
-  Massimo have real letters. Hoppe is drawn again from 2024 and 2025 photos as the two fronts it has.
 - **Danzigerbocht 53-59:** the ends of the long hall had no windows. The south-east end follows a 2019 photo (brown boards, tall lights, yellow door, "55"); no photo shows the other end, so it is built alike.
   The blue hall's north wall got the small windows and the glass strip a 2025 photo shows.
 - **Buon Gusto (Danzigerkade 25):** the Italian flag is real. Its tones now follow the 2025 photo, and the round sign is on the wall.

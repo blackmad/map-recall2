@@ -525,16 +525,16 @@
     }
     /** An axis-aligned box in local coordinates, all six faces unless `open` names some (e.g. 'bottom'). */
     box(u0, u1, v0, v1, z0, z1, part, hex, open = []) {
-      const P3 = (u, v, z) => [u, v, z];
+      const P2 = (u, v, z) => [u, v, z];
       const f8 = (name2, a, b, c2, d, hint) => {
         if (!open.includes(name2)) this.quad(a, b, c2, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex);
       };
-      f8("bottom", P3(u0, v0, z0), P3(u1, v0, z0), P3(u1, v1, z0), P3(u0, v1, z0), [0, 0, -1]);
-      f8("top", P3(u0, v0, z1), P3(u1, v0, z1), P3(u1, v1, z1), P3(u0, v1, z1), [0, 0, 1]);
-      f8("u0", P3(u0, v0, z0), P3(u0, v1, z0), P3(u0, v1, z1), P3(u0, v0, z1), [-1, 0, 0]);
-      f8("u1", P3(u1, v0, z0), P3(u1, v1, z0), P3(u1, v1, z1), P3(u1, v0, z1), [1, 0, 0]);
-      f8("v0", P3(u0, v0, z0), P3(u1, v0, z0), P3(u1, v0, z1), P3(u0, v0, z1), [0, -1, 0]);
-      f8("v1", P3(u0, v1, z0), P3(u1, v1, z0), P3(u1, v1, z1), P3(u0, v1, z1), [0, 1, 0]);
+      f8("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
+      f8("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
+      f8("u0", P2(u0, v0, z0), P2(u0, v1, z0), P2(u0, v1, z1), P2(u0, v0, z1), [-1, 0, 0]);
+      f8("u1", P2(u1, v0, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u1, v0, z1), [1, 0, 0]);
+      f8("v0", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v0, z1), P2(u0, v0, z1), [0, -1, 0]);
+      f8("v1", P2(u0, v1, z0), P2(u1, v1, z0), P2(u1, v1, z1), P2(u0, v1, z1), [0, 1, 0]);
     }
   };
 
@@ -685,7 +685,7 @@
   function drawErkers(s2, kit, L, W3, e) {
     const Lk = ERKER_LOOK, T = TIMBER_LOOK, z0 = kit.z0, ev = kit.eaves;
     const zLine = kit.chequer ? 0 : !ev ? kit.capM : ev.lid ? eavesSlabOf(kit).z0 : friezeOf(kit);
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     const H2 = (dc, doo, dz) => [e * doo, e * dc, dz];
     for (const k of kit.erkers) {
       const rows = erkerRowsOf(k, kit.attic && kit.rows > 1 && !k.storeys ? kit.rows - 1 : kit.rows), partial = rows < kit.rows, timber = k.front === "timber";
@@ -705,7 +705,7 @@
         const [pc, po] = plan[i], [qc, qo] = plan[i + 1], sl = Math.hypot(qc - pc, qo - po);
         if (sl < 0.05) continue;
         const nc = -(qo - po), no = qc - pc, nl = Math.hypot(nc, no), hint = H2(nc / nl, no / nl, 0);
-        const at = (f8, out2, z) => P3(pc + (qc - pc) * f8 + nc / nl * out2, po + (qo - po) * f8 + no / nl * out2, z);
+        const at = (f8, out2, z) => P2(pc + (qc - pc) * f8 + nc / nl * out2, po + (qo - po) * f8 + no / nl * out2, z);
         s2.quad(at(0, 0, z0), at(1, 0, z0), at(1, 0, z1), at(0, 0, z1), s2.wallUv(0, z0), s2.wallUv(sl, z0), s2.wallUv(sl, z1), s2.wallUv(0, z1), "plate", hint);
         if (timber) {
           timberFace(s2, at, hint, sl, kit.storeyM, z0, z1, rows, !!k.apron, i === 0 || i === 1 && openL, i === 2 || i === 1 && openR);
@@ -731,8 +731,8 @@
           else if (sl > 1.1) strip(0.5 - fr / 2, 0.5 + fr / 2, za, zt);
         }
       }
-      const out = Lk.capOutM, centre = P3(cm, -1, 0);
-      const ring = (z) => plan.map(([c2, o], i) => P3(i === 0 ? c2 - out : i === 3 ? c2 + out : c2 + Math.sign(c2 - cm) * out, i === 1 || i === 2 ? o + out : o, z));
+      const out = Lk.capOutM, centre = P2(cm, -1, 0);
+      const ring = (z) => plan.map(([c2, o], i) => P2(i === 0 ? c2 - out : i === 3 ? c2 + out : c2 + Math.sign(c2 - cm) * out, i === 1 || i === 2 ? o + out : o, z));
       const slab2 = (za, zb) => {
         const lo = ring(za), hi = ring(zb);
         for (let i = 0; i < 3; i++) {
@@ -815,14 +815,14 @@
     }
   }
   function drawCants(s2, kit, L, W3, e) {
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z], z0 = kit.footZ ?? kit.z0 - 3, z1 = -0.02;
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z], z0 = kit.footZ ?? kit.z0 - 3, z1 = -0.02;
     for (const k of kit.cants ?? []) {
       const c0 = (k.a0 - 0.5) * W3, cp = (k.ap - 0.5) * W3, c1 = (k.a1 - 0.5) * W3, o = k.outM, b = PLATE_O - 0.02;
       const face = (ca, oa, cb, ob) => {
         const l = Math.hypot(cb - ca, ob - oa);
         if (l < 0.02) return;
         const nc = -(ob - oa) / l, no = (cb - ca) / l;
-        s2.quad(P3(ca, oa, z0), P3(cb, ob, z0), P3(cb, ob, z1), P3(ca, oa, z1), s2.wallUv(0, z0), s2.wallUv(l, z0), s2.wallUv(l, z1), s2.wallUv(0, z1), "plate", [e * no, e * nc, 0]);
+        s2.quad(P2(ca, oa, z0), P2(cb, ob, z0), P2(cb, ob, z1), P2(ca, oa, z1), s2.wallUv(0, z0), s2.wallUv(l, z0), s2.wallUv(l, z1), s2.wallUv(0, z1), "plate", [e * no, e * nc, 0]);
       };
       face(c0, b, cp, o);
       face(cp, o, c1, b);
@@ -832,7 +832,7 @@
       }
       const atL = k.ap <= 1e-4, atR = k.ap >= 0.9999;
       if (atL && !kit.joins?.left || atR && !kit.joins?.right) face(atR ? cp : cp, atR ? o : b, atR ? cp : cp, atR ? b : o);
-      s2.tri(P3(c0, b, z1), P3(cp, o, z1), P3(c1, b, z1), [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], kit.roofHex ?? "#6b6560");
+      s2.tri(P2(c0, b, z1), P2(cp, o, z1), P2(c1, b, z1), [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], kit.roofHex ?? "#6b6560");
     }
   }
   var RAISED_LOOK = { backM: 0.35, copingM: 0.08, copingOutM: 0.04 };
@@ -856,22 +856,22 @@
   var RAISED_CAP_LOOK = { heightM: 0.18, outM: 0.15 };
   var ROUND_RAISED_LOOK = { segments: 16 };
   function drawRoundRaised(s2, kit, L, e, r, c0, c1, out, foot) {
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     const cc = (c0 + c1) / 2, rad = (c1 - c0) / 2, n = ROUND_RAISED_LOOK.segments, R = RAISED_LOOK, C = RAISED_CAP_LOOK;
     const ring = (rr, z0, z1, part, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n, m = (a + b) / 2;
         const ca = cc + rr * Math.cos(a), oa = out + rr * Math.sin(a), cb = cc + rr * Math.cos(b), ob = out + rr * Math.sin(b);
         const ua = rr * a, ub = rr * b, uv = (u, z) => part === "plate" ? s2.wallUv(u, z) : [0, 0];
-        s2.quad(P3(cb, ob, z0), P3(ca, oa, z0), P3(ca, oa, z1), P3(cb, ob, z1), uv(ub, z0), uv(ua, z0), uv(ua, z1), uv(ub, z1), part, [e * Math.sin(m), e * Math.cos(m), 0], hex);
+        s2.quad(P2(cb, ob, z0), P2(ca, oa, z0), P2(ca, oa, z1), P2(cb, ob, z1), uv(ub, z0), uv(ua, z0), uv(ua, z1), uv(ub, z1), part, [e * Math.sin(m), e * Math.cos(m), 0], hex);
       }
     };
     const disc3 = (rr, z, part, up, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n;
-        const A = P3(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B2 = P3(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O2 = P3(cc, out, z);
-        if (up) s2.tri(O2, A, B2, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
-        else s2.tri(O2, B2, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
+        const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B2 = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
+        if (up) s2.tri(O, A, B2, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
+        else s2.tri(O, B2, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
       }
     };
     ring(rad, foot, r.riseM, "plate");
@@ -883,11 +883,11 @@
   }
   var RAISED_LIGHT_LOOK = { footM: 0.7, maxHeightM: 1.4, headM: 0.5, maxWidthM: 1.3, gapM: 0.45, minRiseM: 1.9 };
   function raisedLights(s2, kit, L, e, r, c0, c1, out) {
-    const P3 = RAISED_LIGHT_LOOK, n = r.lights, rows = r.riseM < P3.minRiseM ? 0 : Math.max(1, Math.floor((r.riseM - P3.headM) / kit.storeyM + 0.25));
-    const q2 = frontQuadAt(s2, L, e, out), cw = (c1 - c0) / n, w = Math.min(P3.maxWidthM, cw - P3.gapM);
+    const P2 = RAISED_LIGHT_LOOK, n = r.lights, rows = r.riseM < P2.minRiseM ? 0 : Math.max(1, Math.floor((r.riseM - P2.headM) / kit.storeyM + 0.25));
+    const q2 = frontQuadAt(s2, L, e, out), cw = (c1 - c0) / n, w = Math.min(P2.maxWidthM, cw - P2.gapM);
     if (w < 0.4) return;
     for (let k = 0; k < rows; k++) {
-      const za = k * kit.storeyM + P3.footM, zb = Math.min(za + P3.maxHeightM, Math.min((k + 1) * kit.storeyM, r.riseM) - P3.headM);
+      const za = k * kit.storeyM + P2.footM, zb = Math.min(za + P2.maxHeightM, Math.min((k + 1) * kit.storeyM, r.riseM) - P2.headM);
       if (zb - za < 0.5) continue;
       for (let i = 0; i < n; i++) {
         const m = c0 + cw * (i + 0.5);
@@ -896,12 +896,12 @@
     }
   }
   function frontBox(s2, L, e, c0, c1, o0, o1, z0, z1, part, hex) {
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     const uv = (a, z) => part === "plate" ? s2.wallUv(a, z) : [0, 0];
-    s2.quad(P3(c0, o1, z0), P3(c1, o1, z0), P3(c1, o1, z1), P3(c0, o1, z1), uv(c0, z0), uv(c1, z0), uv(c1, z1), uv(c0, z1), part, [e, 0, 0], hex);
-    s2.quad(P3(c0, o0, z1), P3(c0, o1, z1), P3(c1, o1, z1), P3(c1, o0, z1), uv(c0, o0), uv(c0, o1), uv(c1, o1), uv(c1, o0), part, [0, 0, 1], hex);
-    s2.quad(P3(c0, o0, z0), P3(c1, o0, z0), P3(c1, o1, z0), P3(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex);
-    for (const [c2, sg] of [[c0, -1], [c1, 1]]) s2.quad(P3(c2, o0, z0), P3(c2, o1, z0), P3(c2, o1, z1), P3(c2, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex);
+    s2.quad(P2(c0, o1, z0), P2(c1, o1, z0), P2(c1, o1, z1), P2(c0, o1, z1), uv(c0, z0), uv(c1, z0), uv(c1, z1), uv(c0, z1), part, [e, 0, 0], hex);
+    s2.quad(P2(c0, o0, z1), P2(c0, o1, z1), P2(c1, o1, z1), P2(c1, o0, z1), uv(c0, o0), uv(c0, o1), uv(c1, o1), uv(c1, o0), part, [0, 0, 1], hex);
+    s2.quad(P2(c0, o0, z0), P2(c1, o0, z0), P2(c1, o1, z0), P2(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex);
+    for (const [c2, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(c2, o0, z0), P2(c2, o1, z0), P2(c2, o1, z1), P2(c2, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex);
   }
   function drawEntries(s2, kit, L, W3, e) {
     const E = ENTRY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), gz = kit.groundZ ?? kit.z0 - 3;
@@ -949,8 +949,8 @@
         const gw = E.gableW / 2;
         frontBox(s2, L, e, c2 - gw, c2 + gw, o - E.gableD, o + 0.02, -0.05, E.gableH, "trim", wh);
         frontBox(s2, L, e, c2 - gw - 0.1, c2 + gw + 0.1, o - E.gableD, o + 0.1, E.gableH, E.gableH + 0.15, "trim", wh);
-        const P3 = (cc, z) => [e * (L / 2 + o + 0.04), e * cc, z], d = E.diamondM / 2, zm = E.gableH * 0.55;
-        s2.quad(P3(c2, zm - d), P3(c2 + d, zm), P3(c2, zm + d), P3(c2 - d, zm), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], E.dark);
+        const P2 = (cc, z) => [e * (L / 2 + o + 0.04), e * cc, z], d = E.diamondM / 2, zm = E.gableH * 0.55;
+        s2.quad(P2(c2, zm - d), P2(c2 + d, zm), P2(c2, zm + d), P2(c2 - d, zm), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], E.dark);
       } else q2(c2 - half, c2 + half, gz, gz + E.doorH + 0.35, PLATE_O + o, "plate");
       const qd = frontQuadAt(s2, L, e, o), dw = E.doorW / 2, f8 = E.frameM;
       qd(c2 - dw - f8, c2 + dw + f8, gz, gz + E.doorH + f8, PLATE_O + 5e-3, "trim", wh);
@@ -985,32 +985,32 @@
     const top = Math.min(kit.z0 - 0.1, gz + (en.kind === "porch" ? K2.porch.heightM + K2.porch.canopyT : en.kind === "portiek" ? K2.portiek.heightM + K2.portiek.revealM : K2.arched.springM + (en.widthM ?? K2.arched.widthM) / 2 + K2.arched.ringM) + 0.15);
     q2(c2 - half, c2 + half, gz, top, PLATE_O, "plate");
     if (en.kind === "porch") {
-      const P3 = K2.porch, w = Math.min(en.widthM ?? P3.widthM, 2 * (half - P3.pierM)), h = Math.min(P3.heightM, top - gz - P3.canopyT), a = c2 - w / 2, b = c2 + w / 2;
+      const P2 = K2.porch, w = Math.min(en.widthM ?? P2.widthM, 2 * (half - P2.pierM)), h = Math.min(P2.heightM, top - gz - P2.canopyT), a = c2 - w / 2, b = c2 + w / 2;
       q2(a, b, gz, gz + h, PLATE_O + 4e-3, "trim", K2.timber);
-      const n = Math.max(1, Math.round(w / P3.leafM)), lw = w / n, zt = gz + h - P3.toplightM;
+      const n = Math.max(1, Math.round(w / P2.leafM)), lw = w / n, zt = gz + h - P2.toplightM;
       for (let i = 0; i < n; i++) {
         const l0 = a + i * lw, l1 = l0 + lw;
         q2(l0 + 0.14, l1 - 0.14, gz + 0.9, zt - 0.14, PLATE_O + 8e-3, "trim", K2.glass);
-        if (i) q2(l0 - P3.stileM / 2, l0 + P3.stileM / 2, gz, zt, PLATE_O + 0.012, "trim", K2.timberDark);
+        if (i) q2(l0 - P2.stileM / 2, l0 + P2.stileM / 2, gz, zt, PLATE_O + 0.012, "trim", K2.timberDark);
       }
       q2(a, b, zt + 0.07, gz + h - 0.07, PLATE_O + 8e-3, "trim", K2.glass);
       q2(a, b, zt - 0.04, zt + 0.07, PLATE_O + 0.012, "trim", K2.timber);
-      const m = Math.max(2, Math.round(w / P3.paneM));
+      const m = Math.max(2, Math.round(w / P2.paneM));
       for (let i = 1; i < m; i++) {
         const x = a + w * i / m;
         q2(x - 0.025, x + 0.025, zt + 0.07, gz + h - 0.07, PLATE_O + 0.012, "trim", K2.timber);
       }
-      for (const [p0, p1] of [[a - P3.pierM, a], [b, b + P3.pierM]]) frontBox(s2, L, e, p0, p1, base - 0.02, base + P3.pierO, gz, gz + h, "trim", K2.stone);
-      frontBox(s2, L, e, a - P3.pierM - P3.canopyOverM, b + P3.pierM + P3.canopyOverM, base - 0.02, base + P3.canopyO, gz + h, gz + h + P3.canopyT, "trim", K2.stone);
+      for (const [p0, p1] of [[a - P2.pierM, a], [b, b + P2.pierM]]) frontBox(s2, L, e, p0, p1, base - 0.02, base + P2.pierO, gz, gz + h, "trim", K2.stone);
+      frontBox(s2, L, e, a - P2.pierM - P2.canopyOverM, b + P2.pierM + P2.canopyOverM, base - 0.02, base + P2.canopyO, gz + h, gz + h + P2.canopyT, "trim", K2.stone);
     } else if (en.kind === "portiek") {
-      const P3 = K2.portiek, w = Math.min(en.widthM ?? P3.widthM, 2 * (half - P3.revealM)), h = Math.min(P3.heightM, top - gz - P3.revealM), a = c2 - w / 2, b = c2 + w / 2;
+      const P2 = K2.portiek, w = Math.min(en.widthM ?? P2.widthM, 2 * (half - P2.revealM)), h = Math.min(P2.heightM, top - gz - P2.revealM), a = c2 - w / 2, b = c2 + w / 2;
       q2(a, b, gz, gz + h, PLATE_O + 4e-3, "trim", K2.recess);
-      const dw = Math.min(P3.doorW, w * P3.doorShare) / 2, sh = P3.steps * P3.stepM;
-      q2(c2 - dw, c2 + dw, gz + sh, gz + Math.min(h - P3.headM, sh + P3.doorH), PLATE_O + 8e-3, "trim", door);
-      for (let i = 0; i < P3.steps; i++) q2(a, b, gz + i * P3.stepM, gz + i * P3.stepM + 0.05, PLATE_O + 0.012 + (P3.steps - i) * 0.01, "trim", K2.step);
-      frontBox(s2, L, e, a - P3.revealM, a, base - 0.02, base + P3.revealO, gz, gz + h + P3.revealM, "plate");
-      frontBox(s2, L, e, b, b + P3.revealM, base - 0.02, base + P3.revealO, gz, gz + h + P3.revealM, "plate");
-      frontBox(s2, L, e, a, b, base - 0.02, base + P3.revealO, gz + h, gz + h + P3.revealM, "plate");
+      const dw = Math.min(P2.doorW, w * P2.doorShare) / 2, sh = P2.steps * P2.stepM;
+      q2(c2 - dw, c2 + dw, gz + sh, gz + Math.min(h - P2.headM, sh + P2.doorH), PLATE_O + 8e-3, "trim", door);
+      for (let i = 0; i < P2.steps; i++) q2(a, b, gz + i * P2.stepM, gz + i * P2.stepM + 0.05, PLATE_O + 0.012 + (P2.steps - i) * 0.01, "trim", K2.step);
+      frontBox(s2, L, e, a - P2.revealM, a, base - 0.02, base + P2.revealO, gz, gz + h + P2.revealM, "plate");
+      frontBox(s2, L, e, b, b + P2.revealM, base - 0.02, base + P2.revealO, gz, gz + h + P2.revealM, "plate");
+      frontBox(s2, L, e, a, b, base - 0.02, base + P2.revealO, gz + h, gz + h + P2.revealM, "plate");
     } else {
       const A = K2.arched, r = Math.min((en.widthM ?? A.widthM) / 2, half - A.ringM), zs = gz + Math.min(A.springM, top - gz - r - A.ringM);
       q2(c2 - r, c2 + r, gz, zs, PLATE_O + 4e-3, "trim", K2.recess);
@@ -1019,10 +1019,10 @@
         const x0 = -r + 2 * r * i / strips, x1 = x0 + 2 * r / strips, xm = Math.min(Math.abs(x0), Math.abs(x1));
         q2(c2 + x0, c2 + x1, zs - 0.01, zs + Math.sqrt(Math.max(0, r * r - xm * xm)), PLATE_O + 4e-3, "trim", K2.recess);
       }
-      const P3 = (x, z) => [e * (L / 2 + base + A.ringO), e * x, z], R = r + A.ringM;
+      const P2 = (x, z) => [e * (L / 2 + base + A.ringO), e * x, z], R = r + A.ringM;
       for (let i = 0; i < A.segs; i++) {
         const t0 = Math.PI * (1 - i / A.segs), t1 = Math.PI * (1 - (i + 1) / A.segs);
-        const p = [[r, t0], [R, t0], [R, t1], [r, t1]].map(([rr, t]) => P3(c2 + rr * Math.cos(t), zs + rr * Math.sin(t)));
+        const p = [[r, t0], [R, t0], [R, t1], [r, t1]].map(([rr, t]) => P2(c2 + rr * Math.cos(t), zs + rr * Math.sin(t)));
         s2.quad(p[0], p[3], p[2], p[1], s2.wallUv(c2 + r * Math.cos(t0), zs), s2.wallUv(c2 + r * Math.cos(t1), zs), s2.wallUv(c2 + R * Math.cos(t1), zs + 0.2), s2.wallUv(c2 + R * Math.cos(t0), zs + 0.2), "plate", [e, 0, 0]);
       }
       for (const [j0, j1] of [[c2 - R, c2 - r], [c2 + r, c2 + R]]) q2(j0, j1, gz, zs, PLATE_O + A.ringO, "plate");
@@ -1034,7 +1034,7 @@
   var BALCONY_LOOK = { depthM: 1, slabM: 0.2, railM: 1, barM: 0.025, barGapM: 0.11, railBarM: 0.05, slab: "#c9c4b8", dark: "#262828" };
   function drawBalconies(s2, kit, L, W3, e) {
     const B2 = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     for (const b of kit.balconies ?? []) {
       const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B2.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B2.dark;
       const r0 = (b.from ?? 1) - 1, r1 = Math.min(kit.rows, b.storeys ? r0 + b.storeys : top);
@@ -1055,10 +1055,10 @@
         const m = Math.max(2, Math.round((d - PLATE_O) / B2.barGapM));
         for (const [c2, sg] of [[c0, -1], [c1, 1]]) {
           const hint = [0, e * sg, 0];
-          s2.quad(P3(c2, PLATE_O, zr - B2.railBarM), P3(c2, d, zr - B2.railBarM), P3(c2, d, zr), P3(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
+          s2.quad(P2(c2, PLATE_O, zr - B2.railBarM), P2(c2, d, zr - B2.railBarM), P2(c2, d, zr), P2(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           for (let i = 0; i < m; i++) {
             const o = PLATE_O + (d - PLATE_O) * i / m, h = B2.barM / 2;
-            s2.quad(P3(c2, o - h, zf), P3(c2, o + h, zf), P3(c2, o + h, zr), P3(c2, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
+            s2.quad(P2(c2, o - h, zf), P2(c2, o + h, zf), P2(c2, o + h, zr), P2(c2, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           }
         }
       }
@@ -1101,8 +1101,8 @@
     return (c0, c1, z0, z1, oo, part, hex) => q2(c0, c1, z0, z1, oo + o, part, hex);
   }
   function frontQuad(s2, L, e) {
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
-    return (c0, c1, z0, z1, o, part, hex, hint = [e, 0, 0]) => s2.quad(P3(c0, o, z0), P3(c1, o, z0), P3(c1, o, z1), P3(c0, o, z1), part === "plate" ? s2.wallUv(c0, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z1) : [0, 0], part === "plate" ? s2.wallUv(c0, z1) : [0, 0], part, hint, hex);
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
+    return (c0, c1, z0, z1, o, part, hex, hint = [e, 0, 0]) => s2.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s2.wallUv(c0, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z1) : [0, 0], part === "plate" ? s2.wallUv(c0, z1) : [0, 0], part, hint, hex);
   }
   function light(q2, c0, c1, za, zb, bar) {
     const f8 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
@@ -1179,11 +1179,11 @@
       if ((sg < 0 ? kit.sides?.left : kit.sides?.right) !== "pier") continue;
       const wall = sg * W3 / 2, inner = wall - sg * Pl.halfM, c0 = Math.min(wall, inner), c1 = Math.max(wall, inner);
       q2(c0, c1, kit.z0, Pl.stackM, o1, "plate");
-      const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z], hint = [0, -e * sg, 0];
-      s2.quad(P3(inner, -Pl.stackBackM, 0), P3(inner, o1, 0), P3(inner, o1, Pl.stackM), P3(inner, -Pl.stackBackM, Pl.stackM), s2.wallUv(0, 0), s2.wallUv(o1 + Pl.stackBackM, 0), s2.wallUv(o1 + Pl.stackBackM, Pl.stackM), s2.wallUv(0, Pl.stackM), "plate", hint);
-      s2.quad(P3(inner, 0, kit.z0), P3(inner, o1, kit.z0), P3(inner, o1, 0), P3(inner, 0, 0), s2.wallUv(0, kit.z0), s2.wallUv(o1, kit.z0), s2.wallUv(o1, 0), s2.wallUv(0, 0), "plate", hint);
+      const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z], hint = [0, -e * sg, 0];
+      s2.quad(P2(inner, -Pl.stackBackM, 0), P2(inner, o1, 0), P2(inner, o1, Pl.stackM), P2(inner, -Pl.stackBackM, Pl.stackM), s2.wallUv(0, 0), s2.wallUv(o1 + Pl.stackBackM, 0), s2.wallUv(o1 + Pl.stackBackM, Pl.stackM), s2.wallUv(0, Pl.stackM), "plate", hint);
+      s2.quad(P2(inner, 0, kit.z0), P2(inner, o1, kit.z0), P2(inner, o1, 0), P2(inner, 0, 0), s2.wallUv(0, kit.z0), s2.wallUv(o1, kit.z0), s2.wallUv(o1, 0), s2.wallUv(0, 0), "plate", hint);
       q2(c0, c1, 0, Pl.stackM, -Pl.stackBackM, "plate", void 0, [-e, 0, 0]);
-      s2.quad(P3(c0, -Pl.stackBackM, Pl.stackM), P3(c1, -Pl.stackBackM, Pl.stackM), P3(c1, o1, Pl.stackM), P3(c0, o1, Pl.stackM), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], "#6b6560");
+      s2.quad(P2(c0, -Pl.stackBackM, Pl.stackM), P2(c1, -Pl.stackBackM, Pl.stackM), P2(c1, o1, Pl.stackM), P2(c0, o1, Pl.stackM), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], "#6b6560");
     }
   }
   function drawLoggias(s2, kit, L, W3, e) {
@@ -1220,17 +1220,17 @@
     for (let i = 0; i < n; i++) {
       const c2 = -W3 / 2 + (i + 0.5) * bay, h = Math.min(E.openM, bay - 0.12) / 2;
       q2(c2 - h, c2 + h, za, zb, GLASS_O, "trim", E.dark);
-      const P4 = (cc, z) => [e * (L / 2 + FRAME_O), e * cc, z], t = E.strutM / 2;
-      for (const sg of [-1, 1]) s2.quad(P4(c2 - t, za), P4(c2 + t, za), P4(c2 + sg * h + t, zb), P4(c2 + sg * h - t, zb), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
+      const P3 = (cc, z) => [e * (L / 2 + FRAME_O), e * cc, z], t = E.strutM / 2;
+      for (const sg of [-1, 1]) s2.quad(P3(c2 - t, za), P3(c2 + t, za), P3(c2 + sg * h + t, zb), P3(c2 + sg * h - t, zb), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
     }
     const cL = -W3 / 2 - (kit.joins?.left ? 0 : ov), cR = W3 / 2 + (kit.joins?.right ? 0 : ov), { z0: zb0, z1: zt } = eavesSlabOf(kit);
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     if (kit.eaves.lid && zb0 > fz) q2(-W3 / 2, W3 / 2, fz - 0.02, zb0, PLATE_O, "plate");
-    s2.quad(P3(cL, -E.backM, zb0), P3(cR, -E.backM, zb0), P3(cR, ov, zb0), P3(cL, ov, zb0), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, -1], wh);
-    s2.quad(P3(cL, ov, zb0), P3(cR, ov, zb0), P3(cR, ov, zt), P3(cL, ov, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
-    s2.quad(P3(cL, ov, zt), P3(cR, ov, zt), P3(cR, -E.backM, zt), P3(cL, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], wh);
+    s2.quad(P2(cL, -E.backM, zb0), P2(cR, -E.backM, zb0), P2(cR, ov, zb0), P2(cL, ov, zb0), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, -1], wh);
+    s2.quad(P2(cL, ov, zb0), P2(cR, ov, zb0), P2(cR, ov, zt), P2(cL, ov, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], wh);
+    s2.quad(P2(cL, ov, zt), P2(cR, ov, zt), P2(cR, -E.backM, zt), P2(cL, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], wh);
     for (const [c2, sg, open] of [[cL, -1, kit.joins?.left], [cR, 1, kit.joins?.right]]) if (!open)
-      s2.quad(P3(c2, -E.backM, zb0), P3(c2, ov, zb0), P3(c2, ov, zt), P3(c2, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, e * sg, 0], wh);
+      s2.quad(P2(c2, -E.backM, zb0), P2(c2, ov, zb0), P2(c2, ov, zt), P2(c2, -E.backM, zt), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, e * sg, 0], wh);
   }
   function drawChequer(s2, kit, L, W3, e) {
     const C = kit.chequer, K2 = CHEQUER_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), h = C.heightM;
@@ -1296,11 +1296,11 @@
   }
   function drawRibbon(s2, kit, L, W3, e) {
     const Rl = RIBBON_LOOK, wh = ERKER_LOOK.white, z0 = -kit.storeyM, za = z0 + Rl.footM, zb = za + Rl.heightM;
-    const P3 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
+    const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     const hint = [e, 0, 0];
     const endOf = (side2) => kit.sides?.[side2] === "pier" ? PIER_LOOK.ribbonInsetM : kit.joins?.[side2] ? 0 : Rl.endM;
     const cL = -W3 / 2 + endOf("left"), cR = W3 / 2 - endOf("right"), openL = endOf("left") === 0, openR = endOf("right") === 0;
-    const q2 = (c0, c1, z0q, z1q, o, part, hex) => s2.quad(P3(c0, o, z0q), P3(c1, o, z0q), P3(c1, o, z1q), P3(c0, o, z1q), part === "plate" ? s2.wallUv(c0, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z1q) : [0, 0], part === "plate" ? s2.wallUv(c0, z1q) : [0, 0], part, hint, hex);
+    const q2 = (c0, c1, z0q, z1q, o, part, hex) => s2.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s2.wallUv(c0, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z1q) : [0, 0], part === "plate" ? s2.wallUv(c0, z1q) : [0, 0], part, hint, hex);
     q2(-W3 / 2, W3 / 2, z0 + 0.05, -0.02, 0.09, "plate");
     if (cR - cL < 0.8) return;
     q2(cL, cR, za, zb, 0.1, "trim", ERKER_LOOK.glass);
@@ -1482,8 +1482,8 @@
     }
   }
   function side(s2, u0, u1, a, b, out, hex) {
-    const P3 = (u, p) => [u, p[0], p[1]];
-    s2.quad(P3(u0, a), P3(u1, a), P3(u1, b), P3(u0, b), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, out[0], out[1]], hex);
+    const P2 = (u, p) => [u, p[0], p[1]];
+    s2.quad(P2(u0, a), P2(u1, a), P2(u1, b), P2(u0, b), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, out[0], out[1]], hex);
   }
   function boss(s2, f8, e, cx2, cy, r, hex) {
     const rim = ngon(cx2, cy, r, 6, 0.1);
@@ -2622,7 +2622,7 @@
     }
   }
   function dormer(s2, d, plan) {
-    const P3 = (a, b, z) => d.axis === "v" ? [b, d.side * a, z] : [d.side * a, b, z];
+    const P2 = (a, b, z) => d.axis === "v" ? [b, d.side * a, z] : [d.side * a, b, z];
     const n = d.axis === "v" ? [0, d.side, 0] : [d.side, 0, 0];
     const tan = (sg) => d.axis === "v" ? [sg, 0, 0] : [0, sg, 0];
     const flat = d.band || d.kind === "plain";
@@ -2645,34 +2645,34 @@
     if (pb < 0) return false;
     const zt = zb + hd, b0 = d.c - d.dw / 2, b1 = d.c + d.dw / 2, accents = !!plan.accents, trim = plan.trimHex ?? TRIM_WHITE;
     const rep = d.band ? Math.max(1, Math.round(d.dw / 1.5)) : 1;
-    s2.quad(P3(d.pf, b0, zb), P3(d.pf, b1, zb), P3(d.pf, b1, zt), P3(d.pf, b0, zt), [0, 0], [rep, 0], [rep, 1], [0, 1], "dormerFace", n);
-    for (const [b, sg] of [[b0, -1], [b1, 1]]) s2.quad(P3(d.pf, b, zb), P3(pb, b, zb), P3(pb, b, zt), P3(d.pf, b, zt), [0, 0], [1, 0], [1, 1], [0, 1], accents ? "trim" : "dormerSide", tan(sg), accents ? trim : void 0);
+    s2.quad(P2(d.pf, b0, zb), P2(d.pf, b1, zb), P2(d.pf, b1, zt), P2(d.pf, b0, zt), [0, 0], [rep, 0], [rep, 1], [0, 1], "dormerFace", n);
+    for (const [b, sg] of [[b0, -1], [b1, 1]]) s2.quad(P2(d.pf, b, zb), P2(pb, b, zb), P2(pb, b, zt), P2(d.pf, b, zt), [0, 0], [1, 0], [1, 1], [0, 1], accents ? "trim" : "dormerSide", tan(sg), accents ? trim : void 0);
     if (back !== null) {
       const nb = [-n[0], -n[1], 0], z0 = Math.min(back, zt);
-      s2.quad(P3(pb, b1, z0), P3(pb, b0, z0), P3(pb, b0, zt), P3(pb, b1, zt), [0, 0], [1, 0], [1, 1], [0, 1], "dormerSide", nb);
-      if (!flat) s2.tri(P3(pb, b1, zt), P3(pb, b0, zt), P3(pb, d.c, zt + ph), [0, 0], [0, 0], [0, 0], "dormerSide", nb);
+      s2.quad(P2(pb, b1, z0), P2(pb, b0, z0), P2(pb, b0, zt), P2(pb, b1, zt), [0, 0], [1, 0], [1, 1], [0, 1], "dormerSide", nb);
+      if (!flat) s2.tri(P2(pb, b1, zt), P2(pb, b0, zt), P2(pb, d.c, zt + ph), [0, 0], [0, 0], [0, 0], "dormerSide", nb);
     }
-    if (d.kind) rowDormerDress(s2, d, P3, n, b0, b1, zb, zt, ph, trim);
+    if (d.kind) rowDormerDress(s2, d, P2, n, b0, b1, zb, zt, ph, trim);
     if (flat) {
-      s2.quad(P3(d.pf, b0, zt), P3(d.pf, b1, zt), P3(pb, b1, zt), P3(pb, b0, zt), [0, 0], [1, 0], [1, 1], [0, 1], "dormerSide", [0, 0, 1]);
-      if (accents) s2.quad(P3(d.pf + 0.012, b0, zt - 0.14), P3(d.pf + 0.012, b1, zt - 0.14), P3(d.pf + 0.012, b1, zt), P3(d.pf + 0.012, b0, zt), [0, 0], [0, 0], [0, 0], [0, 0], "decal", n, trim);
+      s2.quad(P2(d.pf, b0, zt), P2(d.pf, b1, zt), P2(pb, b1, zt), P2(pb, b0, zt), [0, 0], [1, 0], [1, 1], [0, 1], "dormerSide", [0, 0, 1]);
+      if (accents) s2.quad(P2(d.pf + 0.012, b0, zt - 0.14), P2(d.pf + 0.012, b1, zt - 0.14), P2(d.pf + 0.012, b1, zt), P2(d.pf + 0.012, b0, zt), [0, 0], [0, 0], [0, 0], [0, 0], "decal", n, trim);
     } else {
-      s2.tri(P3(d.pf, b0, zt), P3(d.pf, b1, zt), P3(d.pf, d.c, zt + ph), [0, 0], [0, 0], [0, 0], accents ? "trim" : "plate", n, accents ? trim : void 0);
+      s2.tri(P2(d.pf, b0, zt), P2(d.pf, b1, zt), P2(d.pf, d.c, zt + ph), [0, 0], [0, 0], [0, 0], accents ? "trim" : "plate", n, accents ? trim : void 0);
       for (const sg of [-1, 1]) {
         const b = sg < 0 ? b0 : b1;
-        s2.slopeTri(P3(d.pf, b, zt), P3(pb, b, zt), P3(pb, d.c, zt + ph), [...tan(sg).slice(0, 2), 0.8], "dormerSide");
-        s2.slopeTri(P3(d.pf, b, zt), P3(pb, d.c, zt + ph), P3(d.pf, d.c, zt + ph), [...tan(sg).slice(0, 2), 0.8], "dormerSide");
+        s2.slopeTri(P2(d.pf, b, zt), P2(pb, b, zt), P2(pb, d.c, zt + ph), [...tan(sg).slice(0, 2), 0.8], "dormerSide");
+        s2.slopeTri(P2(d.pf, b, zt), P2(pb, d.c, zt + ph), P2(d.pf, d.c, zt + ph), [...tan(sg).slice(0, 2), 0.8], "dormerSide");
       }
     }
     return true;
   }
   var ORNATE_STONE = "#e6e0d2";
   var HOIST_HEX = "#3b2f27";
-  function rowDormerDress(s2, d, P3, n, b0, b1, zb, zt, ph, trim) {
+  function rowDormerDress(s2, d, P2, n, b0, b1, zb, zt, ph, trim) {
     const f8 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
-      s2.quad(P3(a1, c0, z0), P3(a1, c1, z0), P3(a1, c1, z1), P3(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
-      s2.quad(P3(a0, c0, z1), P3(a1, c0, z1), P3(a1, c1, z1), P3(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
-      for (const [c3, sg] of [[c0, -1], [c1, 1]]) s2.quad(P3(a0, c3, z0), P3(a1, c3, z0), P3(a1, c3, z1), P3(a0, c3, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
+      s2.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
+      s2.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
+      for (const [c3, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(a0, c3, z0), P2(a1, c3, z0), P2(a1, c3, z1), P2(a0, c3, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
     };
     if (d.kind === "plain") {
       box(d.pf - 0.1, f8 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
@@ -2704,14 +2704,14 @@
     const apex = zt + 0.1 + ph + 0.08, c2 = d.c;
     for (const [c0, c1] of [[b0 - 0.14, c2], [c2, b1 + 0.14]]) {
       const z0 = c0 < c2 ? zt + 0.1 : apex, z1 = c0 < c2 ? apex : zt + 0.1;
-      s2.quad(P3(f8 + o, c0, z0), P3(f8 + o, c1, z1), P3(f8 + o, c1, z1 + 0.12), P3(f8 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
+      s2.quad(P2(f8 + o, c0, z0), P2(f8 + o, c1, z1), P2(f8 + o, c1, z1 + 0.12), P2(f8 + o, c0, z0 + 0.12), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, trim);
     }
-    s2.tri(P3(f8 + o - 0.02, b0 - 0.1, zt + 0.1), P3(f8 + o - 0.02, b1 + 0.1, zt + 0.1), P3(f8 + o - 0.02, c2, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
+    s2.tri(P2(f8 + o - 0.02, b0 - 0.1, zt + 0.1), P2(f8 + o - 0.02, b1 + 0.1, zt + 0.1), P2(f8 + o - 0.02, c2, apex - 0.02), [0, 0], [0, 0], [0, 0], "trim", n, trim);
     if (d.hoist) {
       const beam = (a0, a1, c0, c1, z0, z1) => {
-        s2.quad(P3(a1, c0, z0), P3(a1, c1, z0), P3(a1, c1, z1), P3(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, HOIST_HEX);
-        s2.quad(P3(a0, c0, z1), P3(a1, c0, z1), P3(a1, c1, z1), P3(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], HOIST_HEX);
-        for (const [cc, sg] of [[c0, -1], [c1, 1]]) s2.quad(P3(a0, cc, z0), P3(a1, cc, z0), P3(a1, cc, z1), P3(a0, cc, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], HOIST_HEX);
+        s2.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, HOIST_HEX);
+        s2.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], HOIST_HEX);
+        for (const [cc, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(a0, cc, z0), P2(a1, cc, z0), P2(a1, cc, z1), P2(a0, cc, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], HOIST_HEX);
       };
       beam(d.pf - 0.2, f8 + 0.9, c2 - 0.11, c2 + 0.11, apex - 0.5, apex - 0.28);
       beam(f8 + 0.72, f8 + 0.86, c2 - 0.05, c2 + 0.05, apex - 0.85, apex - 0.5);
@@ -7226,7 +7226,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
   return homeSill(c, ro, rd, sill, house);
 }`
   );
-  var homeRoomView = (P3) => (
+  var homeRoomView = (P2) => (
     /* glsl */
     `
   float homeK = ground > 0.5 && cityNoHome < 0.5 && (muntin < 4.5 || muntin > 5.5)
@@ -7239,7 +7239,7 @@ vec3 cityHomeRoom(float x, float y, float halfH, vec3 rd, float house, float mpp
     roomC = mix(roomC, homeC * ${f(HOME_ROOM.light)}, homeK);
     R = mix(R, min(0.92, ${f(HOME_ROOM.reflMin)} + ${f(HOME_ROOM.reflGain)} * pow(1.0 - nv, 5.0)), homeK);
     float homeKind = fract(hash * 5.31);
-    vec2 homeNet = muntin > 0.5 ? vec2(${f(P3.kindsMuntin[0])}, ${f(P3.kindsMuntin[1])}) : vec2(${f(P3.kindsPlain[0])}, ${f(P3.kindsPlain[1])});
+    vec2 homeNet = muntin > 0.5 ? vec2(${f(P2.kindsMuntin[0])}, ${f(P2.kindsMuntin[1])}) : vec2(${f(P2.kindsPlain[0])}, ${f(P2.kindsPlain[1])});
     if (homeK > 0.5 && homeKind >= homeNet.x && homeKind < homeNet.y) s = 1.0;
     if (homeK > 0.5 && cityGrand > 0.5 && homeHash(house, 41.0) < ${f(GRAND_ROOM.open)}) s = 1.0;
   }`
@@ -7665,94 +7665,6 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   var isNode = typeof process !== "undefined" && !!process.versions?.node;
   var nodeFs = isNode ? process.getBuiltinModule("node:fs") : void 0;
   var nodePath = isNode ? process.getBuiltinModule("node:path") : void 0;
-
-  // src/canalRecall/buildingRecipe/signage.ts
-  var O = [[1, 0], [0, 1], [0, 5], [1, 6], [3, 6], [4, 5], [4, 1], [3, 0], [1, 0]];
-  var P2 = [[0, 0], [0, 6], [3, 6], [4, 5], [4, 4], [3, 3], [0, 3]];
-  var GLYPHS = {
-    A: { w: 4, s: [[[0, 0], [2, 6], [4, 0]], [[0.8, 2], [3.2, 2]]] },
-    B: { w: 4, s: [[[0, 0], [0, 6], [3, 6], [4, 5], [4, 4], [3, 3], [0, 3]], [[3, 3], [4, 2], [4, 1], [3, 0], [0, 0]]] },
-    C: { w: 4, s: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1]]] },
-    D: { w: 4, s: [[[0, 0], [0, 6], [2.5, 6], [4, 4.5], [4, 1.5], [2.5, 0], [0, 0]]] },
-    E: { w: 4, s: [[[4, 6], [0, 6], [0, 0], [4, 0]], [[0, 3], [3, 3]]] },
-    F: { w: 4, s: [[[4, 6], [0, 6], [0, 0]], [[0, 3], [3, 3]]] },
-    G: { w: 4, s: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1], [4, 3], [2, 3]]] },
-    H: { w: 4, s: [[[0, 0], [0, 6]], [[4, 0], [4, 6]], [[0, 3], [4, 3]]] },
-    I: { w: 0, s: [[[0, 0], [0, 6]]] },
-    J: { w: 4, s: [[[4, 6], [4, 1], [3, 0], [1, 0], [0, 1]]] },
-    K: { w: 4, s: [[[0, 0], [0, 6]], [[4, 6], [0, 2.5]], [[1.2, 3.7], [4, 0]]] },
-    L: { w: 4, s: [[[0, 6], [0, 0], [4, 0]]] },
-    M: { w: 4, s: [[[0, 0], [0, 6], [2, 2.5], [4, 6], [4, 0]]] },
-    N: { w: 4, s: [[[0, 0], [0, 6], [4, 0], [4, 6]]] },
-    O: { w: 4, s: [O] },
-    P: { w: 4, s: [P2] },
-    Q: { w: 4, s: [O, [[2.5, 1.5], [4, -0.5]]] },
-    R: { w: 4, s: [P2, [[2, 3], [4, 0]]] },
-    S: { w: 4, s: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 4], [1, 3], [3, 3], [4, 2], [4, 1], [3, 0], [1, 0], [0, 1]]] },
-    T: { w: 4, s: [[[0, 6], [4, 6]], [[2, 6], [2, 0]]] },
-    U: { w: 4, s: [[[0, 6], [0, 1], [1, 0], [3, 0], [4, 1], [4, 6]]] },
-    V: { w: 4, s: [[[0, 6], [2, 0], [4, 6]]] },
-    W: { w: 5, s: [[[0, 6], [1.2, 0], [2.5, 4], [3.8, 0], [5, 6]]] },
-    X: { w: 4, s: [[[0, 0], [4, 6]], [[0, 6], [4, 0]]] },
-    Y: { w: 4, s: [[[0, 6], [2, 3], [4, 6]], [[2, 3], [2, 0]]] },
-    Z: { w: 4, s: [[[0, 6], [4, 6], [0, 0], [4, 0]]] },
-    "0": { w: 4, s: [O] },
-    "1": { w: 3, s: [[[0, 5], [2, 6], [2, 0]]] },
-    "2": { w: 4, s: [[[0, 5], [1, 6], [3, 6], [4, 5], [4, 4], [0, 0], [4, 0]]] },
-    "3": { w: 4, s: [[[0, 5], [1, 6], [3, 6], [4, 5], [4, 4], [3, 3], [1.5, 3]], [[3, 3], [4, 2], [4, 1], [3, 0], [1, 0], [0, 1]]] },
-    "4": { w: 4, s: [[[3, 0], [3, 6], [0, 2], [4, 2]]] },
-    "5": { w: 4, s: [[[4, 6], [0, 6], [0, 3], [3, 3], [4, 2], [4, 1], [3, 0], [0, 0]]] },
-    "6": { w: 4, s: [[[4, 5], [3, 6], [1, 6], [0, 5], [0, 1], [1, 0], [3, 0], [4, 1], [4, 2], [3, 3], [0, 3]]] },
-    "7": { w: 4, s: [[[0, 6], [4, 6], [1.5, 0]]] },
-    "8": { w: 4, s: [[[1, 3], [0, 4], [0, 5], [1, 6], [3, 6], [4, 5], [4, 4], [3, 3], [1, 3], [0, 2], [0, 1], [1, 0], [3, 0], [4, 1], [4, 2], [3, 3]]] },
-    "9": { w: 4, s: [[[0, 1], [1, 0], [3, 0], [4, 1], [4, 5], [3, 6], [1, 6], [0, 5], [0, 4], [1, 3], [4, 3]]] },
-    "-": { w: 3, s: [[[0, 3], [3, 3]]] },
-    ".": { w: 0, s: [[[0, 0], [0, 0.4]]] },
-    "'": { w: 0, s: [[[0, 6], [0, 4.6]]] },
-    "&": { w: 4, s: [[[4, 0], [0, 4], [1, 6], [3, 6], [3, 4], [0, 1], [1, 0], [3, 0], [4, 2]]] },
-    " ": { w: 3, s: [] }
-  };
-  var GAP = 1.6;
-  var STROKE = 0.85;
-  function letteringGeometry(o, mirrorX = false) {
-    const chars = [...o.text.toUpperCase()].filter((c2) => c2 in GLYPHS);
-    let units = 0;
-    for (const c2 of chars) units += GLYPHS[c2].w + GAP;
-    units -= GAP;
-    const unit3 = Math.min(o.heightM / 6, o.maxWidthM / Math.max(units, 1)), widthM = units * unit3, h = 6 * unit3;
-    const stroke = o.weight === void 0 ? STROKE * unit3 : o.weight * h, positions = [];
-    const x0 = -widthM / 2;
-    const quad = (ax, ay, bx, by) => {
-      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, nx = -uy * stroke / 2, ny = ux * stroke / 2, ex = ux * stroke / 2, ey = uy * stroke / 2;
-      const p = [[ax - ex + nx, ay - ey + ny], [ax - ex - nx, ay - ey - ny], [bx + ex - nx, by + ey - ny], [bx + ex + nx, by + ey + ny]];
-      const tri2 = (i, j, k) => {
-        const order = (p[j][0] - p[i][0]) * (p[k][1] - p[i][1]) - (p[j][1] - p[i][1]) * (p[k][0] - p[i][0]) > 0 ? [i, j, k] : [i, k, j];
-        for (const v of order) positions.push(p[v][0], p[v][1], 0);
-      };
-      tri2(0, 1, 2);
-      tri2(0, 2, 3);
-    };
-    let cursor = 0;
-    for (const c2 of chars) {
-      const g3 = GLYPHS[c2];
-      for (const stroke2 of g3.s) for (let i = 0; i + 1 < stroke2.length; i++) {
-        const [ax, ay] = stroke2[i], [bx, by] = stroke2[i + 1];
-        quad(x0 + (cursor + ax) * unit3, -h / 2 + ay * unit3, x0 + (cursor + bx) * unit3, -h / 2 + by * unit3);
-      }
-      cursor += g3.w + GAP;
-    }
-    if (mirrorX) for (let i = 0; i < positions.length; i += 9) for (const k of [0, 3, 6]) positions[i + k] = -positions[i + k];
-    if (mirrorX) {
-      for (let i = 0; i < positions.length; i += 9) {
-        for (const k of [0, 1, 2]) {
-          const t = positions[i + 3 + k];
-          positions[i + 3 + k] = positions[i + 6 + k];
-          positions[i + 6 + k] = t;
-        }
-      }
-    }
-    return { positions, widthM, heightM: h, triangles: positions.length / 9 };
-  }
 
   // src/canalRecall/blockBuilding/components.ts
   var PORTAL = { jamb: 0.32, out: 2 * SHEET_PITCH, entH: 0.42, maxTympanumH: 1.4 };
@@ -8307,8 +8219,8 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     ring(cx2, cz, y, r, w, sides, hex) {
       for (let k = 0; k < sides; k++) {
         const a0 = k / sides * Math.PI * 2, a1 = (k + 1) / sides * Math.PI * 2;
-        const P3 = (a, rr) => [cx2 + rr * Math.cos(a), y, cz + rr * Math.sin(a)];
-        this.quad(P3(a0, r - w / 2), P3(a1, r - w / 2), P3(a1, r + w / 2), P3(a0, r + w / 2), hex, [0, 1, 0]);
+        const P2 = (a, rr) => [cx2 + rr * Math.cos(a), y, cz + rr * Math.sin(a)];
+        this.quad(P2(a0, r - w / 2), P2(a1, r - w / 2), P2(a1, r + w / 2), P2(a0, r + w / 2), hex, [0, 1, 0]);
       }
     }
     /** A four-sided bump (a low pyramid) over the rectangle at height z, apex `h` up: 4 tris, each face its own light. */
@@ -15429,14 +15341,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const p = erkerPlan(c2), e = c2.rowDress?.erker;
     if (!p || !e) return;
     const E = ROW_ERKER, f8 = c2.f, { xa, xb, fa, fb, d, zb, zt } = p;
-    const P3 = (x, o, z) => [f8.x0 + f8.ux * x + f8.nx * o, f8.y0 + f8.uy * x + f8.ny * o, z];
+    const P2 = (x, o, z) => [f8.x0 + f8.ux * x + f8.nx * o, f8.y0 + f8.uy * x + f8.ny * o, z];
     const faces = [[[xa, 0], [fa, d]], [[fa, d], [fb, d]], [[fb, d], [xb, 0]]];
     const quadOn = (q2, u0, u1, out, z0, z1, hex) => {
       const [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
       const nx = -dy / l, no = dx / l;
-      const X = (u) => a[0] + dx * u + nx * out, O2 = (u) => a[1] + dy * u + no * out;
+      const X = (u) => a[0] + dx * u + nx * out, O = (u) => a[1] + dy * u + no * out;
       const n = [f8.ux * nx + f8.nx * no, f8.uy * nx + f8.ny * no, 0];
-      s2.quad(P3(X(u0), O2(u0), z0), P3(X(u1), O2(u1), z0), P3(X(u1), O2(u1), z1), P3(X(u0), O2(u0), z1), n, hex);
+      s2.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex);
     };
     for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE);
     s2.box(f8, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
@@ -15508,10 +15420,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var STOOP_PARALLEL = { PD: 1.15, LW: 0.15, FW: 1, tread: 0.22, rise: 0.21, minTread: 0.18, railH: 0.9, rail: 0.05, bar: 0.13, barW: 0.025, iron: "#1d1f20" };
   function stoopFlights(len, d, n, form) {
-    const P3 = STOOP_PARALLEL, lx0 = d.x - d.hw - P3.LW, lx1 = d.x + d.hw + P3.LW, steps = Math.max(1, n - 1);
+    const P2 = STOOP_PARALLEL, lx0 = d.x - d.hw - P2.LW, lx1 = d.x + d.hw + P2.LW, steps = Math.max(1, n - 1);
     const fit = (dir) => {
-      const room3 = (dir > 0 ? len - lx1 : lx0) - 0.05, t = Math.min(P3.tread, room3 / steps);
-      return t >= P3.minTread ? { dir, tread: t } : null;
+      const room3 = (dir > 0 ? len - lx1 : lx0) - 0.05, t = Math.min(P2.tread, room3 / steps);
+      return t >= P2.minTread ? { dir, tread: t } : null;
     };
     const l = fit(-1), r = fit(1);
     if (form === "double" && l && r) {
@@ -15522,16 +15434,16 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return one ? { lx0, lx1, flights: [one] } : null;
   }
   function ironRail(c2, s2, out, xa, za, xb, zb) {
-    const P3 = STOOP_PARALLEL, h = P3.railH;
-    s2.wallQuad(c2.f, [[xa, za + h - P3.rail], [xb, zb + h - P3.rail], [xb, zb + h], [xa, za + h]], out, P3.iron);
-    const len = Math.abs(xb - xa), m = Math.max(1, Math.round(len / P3.bar));
+    const P2 = STOOP_PARALLEL, h = P2.railH;
+    s2.wallQuad(c2.f, [[xa, za + h - P2.rail], [xb, zb + h - P2.rail], [xb, zb + h], [xa, za + h]], out, P2.iron);
+    const len = Math.abs(xb - xa), m = Math.max(1, Math.round(len / P2.bar));
     for (let i = 0; i <= m; i++) {
-      const t = i / m, x = xa + (xb - xa) * t, z = za + (zb - za) * t, w = i === 0 || i === m ? 0.05 : P3.barW / 2;
-      s2.strip(c2.f, x - w, x + w, out, z, z + h - P3.rail / 2, P3.iron, 0.03);
+      const t = i / m, x = xa + (xb - xa) * t, z = za + (zb - za) * t, w = i === 0 || i === m ? 0.05 : P2.barW / 2;
+      s2.strip(c2.f, x - w, x + w, out, z, z + h - P2.rail / 2, P2.iron, 0.03);
     }
   }
   function parallelStoop(c2, s2, d, n, rise, form, rail3) {
-    const P3 = STOOP_PARALLEL, plan = stoopFlights(c2.f.len, d, n, form);
+    const P2 = STOOP_PARALLEL, plan = stoopFlights(c2.f.len, d, n, form);
     if (!plan) return false;
     const { lx0, lx1, flights } = plan, steps = n - 1;
     const ends2 = flights.map((f8) => f8.dir > 0 ? lx1 + steps * f8.tread : lx0 - steps * f8.tread);
@@ -15541,16 +15453,16 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       hi = Math.max(hi, w.x + w.hw);
     }
     for (const [a, b, z0, z1] of stoopHiddenWindows(c2, lo, hi)) s2.strip(c2.f, a, b, 0.1, z0, z1, c2.wallHex);
-    s2.box(c2.f, lx0, lx1, 0, P3.PD, c2.base, d.z0, STOOP2.hex);
+    s2.box(c2.f, lx0, lx1, 0, P2.PD, c2.base, d.z0, STOOP2.hex);
     for (const f8 of flights) for (let k = 0; k < steps; k++) {
       const reach = (steps - k) * f8.tread, a = f8.dir > 0 ? lx1 : lx0 - reach, b = f8.dir > 0 ? lx1 + reach : lx0;
-      s2.box(c2.f, a, b, 0, P3.FW, c2.base + k * rise, c2.base + (k + 1) * rise, STOOP2.hex);
+      s2.box(c2.f, a, b, 0, P2.FW, c2.base + k * rise, c2.base + (k + 1) * rise, STOOP2.hex);
     }
     if (!rail3) return true;
-    ironRail(c2, s2, P3.PD - 0.02, lx0, d.z0, lx1, d.z0);
+    ironRail(c2, s2, P2.PD - 0.02, lx0, d.z0, lx1, d.z0);
     for (const f8 of flights) {
       const x0 = f8.dir > 0 ? lx1 : lx0, x1 = x0 + f8.dir * steps * f8.tread;
-      ironRail(c2, s2, P3.FW - 0.02, x0, d.z0, x1 - f8.dir * f8.tread * 0.5, c2.base + rise);
+      ironRail(c2, s2, P2.FW - 0.02, x0, d.z0, x1 - f8.dir * f8.tread * 0.5, c2.base + rise);
     }
     return true;
   }
@@ -15575,14 +15487,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const K2 = ROW_DOORCASE, hex = dc.material === "stone" ? K2.stone : WHITE, L = c2.f.len;
     const wins = windowSpans(c2, -1);
     const opens = [[d.x - d.hw, d.x + d.hw, d.z1], ...wins.map((w) => [w.x - w.hw, w.x + w.hw, w.z1])].sort((p, q2) => p[0] - q2[0]);
-    const zt = Math.max(...opens.map((o) => o[2])) + 0.08, P3 = K2.pilaster + 0.06, zf = zt + K2.frieze + 0.08, zc = zf + K2.cornice;
-    const xs = [0, L - P3, ...[d.x - d.hw - 0.06 - P3, d.x + d.hw + 0.06].filter((a) => a > P3 + 0.1 && a + P3 < L - P3 - 0.1)];
+    const zt = Math.max(...opens.map((o) => o[2])) + 0.08, P2 = K2.pilaster + 0.06, zf = zt + K2.frieze + 0.08, zc = zf + K2.cornice;
+    const xs = [0, L - P2, ...[d.x - d.hw - 0.06 - P2, d.x + d.hw + 0.06].filter((a) => a > P2 + 0.1 && a + P2 < L - P2 - 0.1)];
     const shadow = shadeHex2(hex, 0.5);
-    for (const a of xs) for (const [p, q2] of [[a - 0.07, a], [a + P3, a + P3 + 0.07]]) if (p >= 0 && q2 <= L) s2.strip(c2.f, p, q2, 0.045, z0, zt, shadow);
+    for (const a of xs) for (const [p, q2] of [[a - 0.07, a], [a + P2, a + P2 + 0.07]]) if (p >= 0 && q2 <= L) s2.strip(c2.f, p, q2, 0.045, z0, zt, shadow);
     s2.strip(c2.f, 0, L, 0.045, zt - 0.09, zt, shadow);
     if (wins.length) {
-      const dl = d.x - d.hw - 0.06 - P3, dr = d.x + d.hw + 0.06 + P3;
-      for (const [a, b] of [[P3 + 0.08, dl - 0.08], [dr + 0.08, L - P3 - 0.08]]) {
+      const dl = d.x - d.hw - 0.06 - P2, dr = d.x + d.hw + 0.06 + P2;
+      for (const [a, b] of [[P2 + 0.08, dl - 0.08], [dr + 0.08, L - P2 - 0.08]]) {
         if (b - a < 0.9) continue;
         const g0 = z0 + 0.45, g1 = zt - 0.1, F = 0.07, bar = 0.06, tz = g0 + (g1 - g0) * 0.74;
         s2.strip(c2.f, a, b, 0.05, g0, g1, K2.glass);
@@ -15596,9 +15508,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     }
     for (const a of xs) {
-      s2.box(c2.f, a, a + P3, 0, K2.out, z0, zt, hex);
-      s2.box(c2.f, a - 0.03, a + P3 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex);
-      s2.box(c2.f, a - 0.03, a + P3 + 0.03, 0, K2.out + 0.03, zt - 0.12, zt, hex);
+      s2.box(c2.f, a, a + P2, 0, K2.out, z0, zt, hex);
+      s2.box(c2.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex);
+      s2.box(c2.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, zt - 0.12, zt, hex);
     }
     s2.box(c2.f, 0, L, 0, K2.out, zt, zf, hex);
     s2.strip(c2.f, 0, L, K2.out + 5e-3, zf - 0.05, zf, shadow);
@@ -15606,7 +15518,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var ROW_GROUND_FRAME = { post: 0.15, rail: 0.12, beam: 0.18, out: 0.09, corniceOut: 0.16, cornice: 0.08, sill: 0.3, bar: 0.05, entresol: 0.58, tiers: 0.5, under: 0.3 };
   function rowGroundFrame(c2, s2, d, dc, z0) {
-    const K2 = ROW_GROUND_FRAME, hex = dc.material === "stone" ? ROW_DOORCASE.stone : WHITE, L = c2.f.len, P3 = K2.post;
+    const K2 = ROW_GROUND_FRAME, hex = dc.material === "stone" ? ROW_DOORCASE.stone : WHITE, L = c2.f.len, P2 = K2.post;
     const wins = windowSpans(c2, -1);
     const opens = [{ a: d.x - d.hw, b: d.x + d.hw, z1: d.z1, door: true }, ...wins.map((w) => ({ a: w.x - w.hw, b: w.x + w.hw, z1: w.z1, door: false }))].sort((p, q2) => p.a - q2.a);
     const next = Array.from({ length: c2.layout.storeys + 1 }, (_, k) => storeyZ(c2, k)).find((z) => z > z0 + 1.5);
@@ -15615,7 +15527,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const cuts = [0, ...opens.slice(1).map((o, i) => (opens[i].b + o.a) / 2), L];
     const shadow = shadeHex2(hex, 0.5), leaf = dc.door === "black" ? ROW_DOORCASE.black : dc.door ?? STOOP2.door;
     for (let i = 0; i < opens.length; i++) {
-      const a = cuts[i] + (i ? P3 / 2 : P3), b = cuts[i + 1] - (i + 1 < opens.length ? P3 / 2 : P3);
+      const a = cuts[i] + (i ? P2 / 2 : P2), b = cuts[i + 1] - (i + 1 < opens.length ? P2 / 2 : P2);
       if (b - a < 0.3) continue;
       const mid = (a + b) / 2, g0 = opens[i].door ? d.z0 : z0 + K2.sill;
       s2.strip(c2.f, a, b, 0.05, ze + K2.rail / 2, zt, ROW_DOORCASE.glass);
@@ -15631,9 +15543,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     }
     for (let i = 0; i < cuts.length; i++) {
-      const a = i === 0 ? 0 : i === cuts.length - 1 ? L - P3 : cuts[i] - P3 / 2;
-      for (const [p, q2] of [[a - 0.06, a], [a + P3, a + P3 + 0.06]]) if (p >= 0 && q2 <= L) s2.strip(c2.f, p, q2, 0.045, z0, zt, shadow);
-      s2.box(c2.f, a, a + P3, 0, K2.out, z0, zt, hex);
+      const a = i === 0 ? 0 : i === cuts.length - 1 ? L - P2 : cuts[i] - P2 / 2;
+      for (const [p, q2] of [[a - 0.06, a], [a + P2, a + P2 + 0.06]]) if (p >= 0 && q2 <= L) s2.strip(c2.f, p, q2, 0.045, z0, zt, shadow);
+      s2.box(c2.f, a, a + P2, 0, K2.out, z0, zt, hex);
     }
     s2.box(c2.f, 0, L, 0, K2.out - 0.02, ze - K2.rail / 2, ze + K2.rail / 2, hex);
     s2.strip(c2.f, 0, L, 0.045, zt - 0.06, zt, shadow);
@@ -15659,21 +15571,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   };
   function rowTimberCornice(c2, s2, dr) {
     const K2 = ROW_TIMBER_CORNICE, t = c2.top, L = c2.f.len;
-    const P3 = dr.paint ? K2.paints[dr.paint] ?? dr.paint : WHITE;
+    const P2 = dr.paint ? K2.paints[dr.paint] ?? dr.paint : WHITE;
     const zc = t - K2.corona, zb = zc - K2.bed;
     const ws = rowWindowsOf(c2), topZ1 = ws.length ? Math.max(...ws.map((w) => w.z1)) : zb - K2.frieze.plain;
     const top = ws.filter((w) => w.z1 > topZ1 - 0.3);
     const fmax = dr.frieze ? K2.frieze[dr.frieze] : K2.frieze.plain;
     const fz0 = Math.max(zb - fmax, Math.max(rowHeadsTop(c2), topZ1) + 0.12), fh = zb - fz0;
     if (dr.frieze && fh >= K2.frieze.min) {
-      s2.strip(c2.f, 0, L, 0.03, fz0, zb, P3);
-      s2.box(c2.f, 0, L, 0, K2.archOut, fz0 - K2.architrave, fz0, P3, true);
+      s2.strip(c2.f, 0, L, 0.03, fz0, zb, P2);
+      s2.box(c2.f, 0, L, 0, K2.archOut, fz0 - K2.architrave, fz0, P2, true);
       if (dr.frieze === "attic-lights") {
         const sup = dr.supports === "modillions" ? K2.modillion.h : dr.supports === "dentils" ? ROW_DENTILS.h : 0, fr = fh - sup;
         const lh = Math.min(K2.light.h, fr - 0.16), lz0 = fz0 + (fr - lh) / 2;
         if (lh >= 0.18) for (const w of top) {
           const xm = (w.x0 + w.x1) / 2, hw = Math.min(K2.light.maxW, (w.x1 - w.x0) * 0.95) / 2, F = K2.light.frame;
-          const R = 0.035, Wf = WHITE, bar = 0.03, sh = shadeHex2(P3, 0.62);
+          const R = 0.035, Wf = WHITE, bar = 0.03, sh = shadeHex2(P2, 0.62);
           s2.strip(c2.f, xm - hw - R, xm + hw + R, 0.035, lz0 - R, lz0 + lh + R, sh);
           s2.strip(c2.f, xm - hw, xm + hw, 0.04, lz0, lz0 + lh, ROW_DOORCASE.glass);
           s2.strip(c2.f, xm - hw, xm + hw, 0.05, lz0, lz0 + F * 0.6, Wf);
@@ -15690,72 +15602,72 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         for (let i = 0; i + 1 < xs.length; i++) {
           const a = xs[i] + m, b = xs[i + 1] - m, z0 = fz0 + m, z1 = zb - m;
           if (b - a < 0.3 || z1 - z0 < 0.12) continue;
-          s2.strip(c2.f, a, b, 0.035, z0, z1, shadeHex2(P3, 0.9));
-          for (const [p, q2, r, u] of [[a, b, z0 - 0.04, z0], [a, b, z1, z1 + 0.04], [a - 0.04, a, z0 - 0.04, z1 + 0.04], [b, b + 0.04, z0 - 0.04, z1 + 0.04]]) s2.strip(c2.f, p, q2, 0.05, r, u, P3);
+          s2.strip(c2.f, a, b, 0.035, z0, z1, shadeHex2(P2, 0.9));
+          for (const [p, q2, r, u] of [[a, b, z0 - 0.04, z0], [a, b, z1, z1 + 0.04], [a - 0.04, a, z0 - 0.04, z1 + 0.04], [b, b + 0.04, z0 - 0.04, z1 + 0.04]]) s2.strip(c2.f, p, q2, 0.05, r, u, P2);
         }
       }
     }
     if (dr.supports === "modillions") {
-      s2.strip(c2.f, 0, L, 0.035, zb - K2.modillion.h, zb, shadeHex2(P3, K2.soffit));
+      s2.strip(c2.f, 0, L, 0.035, zb - K2.modillion.h, zb, shadeHex2(P2, K2.soffit));
       const n = Math.max(3, Math.round(L / K2.modillion.pitch));
       for (let i = 0; i < n; i++) {
         const x = (i + 0.5) * L / n;
-        s2.box(c2.f, Math.max(0, x - K2.modillion.w / 2), Math.min(L, x + K2.modillion.w / 2), 0, K2.bedOut + 0.06, zb - K2.modillion.h, zb, P3);
+        s2.box(c2.f, Math.max(0, x - K2.modillion.w / 2), Math.min(L, x + K2.modillion.w / 2), 0, K2.bedOut + 0.06, zb - K2.modillion.h, zb, P2);
       }
     } else if (dr.supports === "consoles") {
       const h = Math.min(K2.console.h, Math.max(0.3, zb - fz0 + K2.bed)), W22 = K2.console.w / 2;
       for (const x of pierXs(c2)) {
         const a = Math.max(0, x - W22), b = Math.min(L, x + W22);
-        s2.strip(c2.f, Math.max(0, a - 0.05), Math.min(L, b + 0.05), 0.035, zb - h - 0.04, zb, shadeHex2(P3, K2.soffit));
-        s2.box(c2.f, a, b, 0, K2.bedOut + 0.04, zb - 0.22, zb, P3);
-        s2.box(c2.f, a + 0.02, b - 0.02, 0, K2.console.out * 0.6, zb - h * 0.65, zb - 0.22, P3);
-        s2.box(c2.f, a + 0.04, b - 0.04, 0, K2.console.out * 0.35, zb - h, zb - h * 0.65, P3);
-        wallDisc(c2, s2, x, zb - 0.13, W22 * 0.8, K2.console.out + 0.02, shadeHex2(P3, 0.72));
-        wallDisc(c2, s2, x, zb - 0.13, W22 * 0.4, K2.console.out + 0.03, P3);
-        wallDisc(c2, s2, x, zb - h + 0.08, W22 * 0.55, K2.console.out * 0.35 + 0.02, shadeHex2(P3, 0.72));
-        s2.wallQuad(c2.f, [[x - W22 * 0.35, zb - 0.26], [x + W22 * 0.35, zb - 0.26], [x + 0.01, zb - h * 0.7], [x - 0.01, zb - h * 0.7]], K2.console.out * 0.6 + 0.01, shadeHex2(P3, 0.8));
+        s2.strip(c2.f, Math.max(0, a - 0.05), Math.min(L, b + 0.05), 0.035, zb - h - 0.04, zb, shadeHex2(P2, K2.soffit));
+        s2.box(c2.f, a, b, 0, K2.bedOut + 0.04, zb - 0.22, zb, P2);
+        s2.box(c2.f, a + 0.02, b - 0.02, 0, K2.console.out * 0.6, zb - h * 0.65, zb - 0.22, P2);
+        s2.box(c2.f, a + 0.04, b - 0.04, 0, K2.console.out * 0.35, zb - h, zb - h * 0.65, P2);
+        wallDisc(c2, s2, x, zb - 0.13, W22 * 0.8, K2.console.out + 0.02, shadeHex2(P2, 0.72));
+        wallDisc(c2, s2, x, zb - 0.13, W22 * 0.4, K2.console.out + 0.03, P2);
+        wallDisc(c2, s2, x, zb - h + 0.08, W22 * 0.55, K2.console.out * 0.35 + 0.02, shadeHex2(P2, 0.72));
+        s2.wallQuad(c2.f, [[x - W22 * 0.35, zb - 0.26], [x + W22 * 0.35, zb - 0.26], [x + 0.01, zb - h * 0.7], [x - 0.01, zb - h * 0.7]], K2.console.out * 0.6 + 0.01, shadeHex2(P2, 0.8));
       }
     } else if (dr.supports === "dentils") {
       const D2 = ROW_DENTILS, n = Math.max(4, Math.round(L / D2.pitch));
-      s2.strip(c2.f, 0, L, 0.035, zb - D2.h, zb, shadeHex2(P3, K2.soffit));
+      s2.strip(c2.f, 0, L, 0.035, zb - D2.h, zb, shadeHex2(P2, K2.soffit));
       for (let i = 0; i < n; i++) {
         const x = (i + 0.5) * L / n;
-        s2.box(c2.f, Math.max(0, x - D2.w / 2), Math.min(L, x + D2.w / 2), 0, K2.bedOut + 0.06, zb - D2.h, zb, P3);
+        s2.box(c2.f, Math.max(0, x - D2.w / 2), Math.min(L, x + D2.w / 2), 0, K2.bedOut + 0.06, zb - D2.h, zb, P2);
       }
     }
-    s2.box(c2.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P3, 0.84), true);
-    s2.box(c2.f, 0, L, 0, K2.coronaOut, zc, t, P3, true);
+    s2.box(c2.f, 0, L, 0, K2.bedOut, zb, zc, shadeHex2(P2, 0.84), true);
+    s2.box(c2.f, 0, L, 0, K2.coronaOut, zc, t, P2, true);
     if (dr.centre === "pediment" || dr.centre === "segmental") {
       const w = L * (dr.centreShare ?? 0.5), a = (L - w) / 2, b = a + w, mid = L / 2, rise = w / 2 * K2.pediment.slope, B2 = K2.pediment.band;
       if (dr.centre === "pediment") {
-        s2.wallQuad(c2.f, [[a, t], [b, t], [mid, t + rise], [mid, t + rise]], 0.04, shadeHex2(P3, 0.9));
+        s2.wallQuad(c2.f, [[a, t], [b, t], [mid, t + rise], [mid, t + rise]], 0.04, shadeHex2(P2, 0.9));
         for (const [p0, p1] of [[[a - 0.04, t], [mid, t + rise]], [[mid, t + rise], [b + 0.04, t]]]) {
-          wallBar(c2, s2, [p0[0], p0[1] - B2 * 0.35], [p1[0], p1[1] - B2 * 0.35], 0.05, 0.08, shadeHex2(P3, 0.6));
-          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.15], [p1[0], p1[1] + B2 * 0.15], B2 * 0.7, K2.bedOut - 0.08, shadeHex2(P3, 0.86));
-          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.6], [p1[0], p1[1] + B2 * 0.6], B2 * 0.55, K2.bedOut, P3);
+          wallBar(c2, s2, [p0[0], p0[1] - B2 * 0.35], [p1[0], p1[1] - B2 * 0.35], 0.05, 0.08, shadeHex2(P2, 0.6));
+          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.15], [p1[0], p1[1] + B2 * 0.15], B2 * 0.7, K2.bedOut - 0.08, shadeHex2(P2, 0.86));
+          wallBar(c2, s2, [p0[0], p0[1] + B2 * 0.6], [p1[0], p1[1] + B2 * 0.6], B2 * 0.55, K2.bedOut, P2);
         }
-        s2.box(c2.f, a, b, 0, K2.bedOut - 0.08, t, t + 0.08, shadeHex2(P3, 0.86));
+        s2.box(c2.f, a, b, 0, K2.bedOut - 0.08, t, t + 0.08, shadeHex2(P2, 0.86));
       } else {
         const n = 12, h = (u) => rise * 1.3 * Math.sin(Math.PI * u);
         for (let i = 0; i < n; i++) {
           const u0 = i / n, u1 = (i + 1) / n, x0 = a + w * u0, x1 = a + w * u1;
-          s2.wallQuad(c2.f, [[x0, t], [x1, t], [x1, t + h(u1)], [x0, t + h(u0)]], 0.06, P3);
-          wallBar(c2, s2, [x0, t + h(u0) + B2 / 2], [x1, t + h(u1) + B2 / 2], B2, K2.bedOut, P3);
+          s2.wallQuad(c2.f, [[x0, t], [x1, t], [x1, t + h(u1)], [x0, t + h(u0)]], 0.06, P2);
+          wallBar(c2, s2, [x0, t + h(u0) + B2 / 2], [x1, t + h(u1) + B2 / 2], B2, K2.bedOut, P2);
         }
       }
     } else if (dr.centre === "balustrade") {
       const w = L * (dr.centreShare ?? 1), a = (L - w) / 2, b = a + w, Bq = K2.balustrade, out = K2.coronaOut - 0.12;
-      s2.box(c2.f, a, b, 0.02, out, t, t + 0.12, P3);
+      s2.box(c2.f, a, b, 0.02, out, t, t + 0.12, P2);
       const n = Math.max(2, Math.floor(w / Bq.pitch));
       const bh = Bq.h - 0.24, bz = t + 0.12, bw = Bq.baluster;
       for (let i = 0; i < n; i++) {
         const x = a + (i + 0.5) * w / n;
-        s2.box(c2.f, x - bw / 2, x + bw / 2, out - 0.2, out - 0.06, bz, bz + bh * 0.45, P3);
-        s2.box(c2.f, x - bw * 0.28, x + bw * 0.28, out - 0.18, out - 0.08, bz + bh * 0.45, bz + bh * 0.8, P3);
-        s2.box(c2.f, x - bw * 0.42, x + bw * 0.42, out - 0.19, out - 0.07, bz + bh * 0.8, bz + bh, P3);
+        s2.box(c2.f, x - bw / 2, x + bw / 2, out - 0.2, out - 0.06, bz, bz + bh * 0.45, P2);
+        s2.box(c2.f, x - bw * 0.28, x + bw * 0.28, out - 0.18, out - 0.08, bz + bh * 0.45, bz + bh * 0.8, P2);
+        s2.box(c2.f, x - bw * 0.42, x + bw * 0.42, out - 0.19, out - 0.07, bz + bh * 0.8, bz + bh, P2);
       }
-      for (const x of [a, b - 0.2]) s2.box(c2.f, x, x + 0.2, 0.02, out, t + 0.12, t + Bq.h - 0.12, P3);
-      s2.box(c2.f, a, b, 0.02, out, t + Bq.h - 0.12, t + Bq.h, P3);
+      for (const x of [a, b - 0.2]) s2.box(c2.f, x, x + 0.2, 0.02, out, t + 0.12, t + Bq.h - 0.12, P2);
+      s2.box(c2.f, a, b, 0.02, out, t + Bq.h - 0.12, t + Bq.h, P2);
     }
   }
   function wallDisc(c2, s2, x, z, r, out, hex, n = 12) {
@@ -17079,7 +16991,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   function wallSink(c2, s2, hex) {
     const f8 = c2.f, base = c2.base;
-    const P3 = (p) => [f8.x0 + f8.ux * p[0] + f8.nx * p[2], f8.y0 + f8.uy * p[0] + f8.ny * p[2], base + p[1]];
+    const P2 = (p) => [f8.x0 + f8.ux * p[0] + f8.nx * p[2], f8.y0 + f8.uy * p[0] + f8.ny * p[2], base + p[1]];
     const N2 = (n) => [f8.ux * n[0] + f8.nx * n[2], f8.uy * n[0] + f8.ny * n[2], n[1]];
     return {
       // ExtraSink boxes leave out the back (against the wall) and the bottom unless asked: a stoop never needs either.
@@ -17087,7 +16999,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         s2.box(f8, x0, x1, z0, z1, base + y0, base + y1, hex);
       },
       quad: (a, b, cc, d, n) => {
-        s2.quad(P3(a), P3(b), P3(cc), P3(d), N2(n), hex);
+        s2.quad(P2(a), P2(b), P2(cc), P2(d), N2(n), hex);
       }
     };
   }
@@ -18364,8 +18276,8 @@ vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
 #endif`
   );
   function glassViewGlsl(coherent, homeRooms = HOME_ROOMS) {
-    const P3 = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
-    const hasDepth = coherent && (P3.coverParallax > 0 || P3.roomDepth > 0);
+    const P2 = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
+    const hasDepth = coherent && (P2.coverParallax > 0 || P2.roomDepth > 0);
     const home = coherent && hasDepth && homeRooms;
     return (
       /* glsl */
@@ -18376,63 +18288,63 @@ float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.7
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float paneM, " : ""}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
   float cityW = hash;
-  hash = fract(cityW * 41.7) < ${f7(P3.depart)} ? cityW : house;` : ""}
+  hash = fract(cityW * 41.7) < ${f7(P2.depart)} ? cityW : house;` : ""}
   vec2 cityT = normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0));
-  n = normalize(n + vec3(${f7(P3.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 13.7) - 1.0) * cityT, ${f7(P3.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 29.3) - 1.0)));
+  n = normalize(n + vec3(${f7(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 13.7) - 1.0) * cityT, ${f7(P2.tilt)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 29.3) - 1.0)));
   float nv = clamp(dot(n, v), 0.0, 1.0);
-  float F = min((${f7(P3.f0)} + ${f7(1 - P3.f0)} * pow(1.0 - nv, 5.0)) * ${f7(P3.gain)}, 1.0);
-  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f7(P3.lift)} + ${f7(P3.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
-  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f7(P3.rowFreq)} + hash * 6.2831853));
-  vec3 rowC = ${v33(linHex(P3.rowTone))} * (${f7(P3.rowLo)} + ${f7(P3.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f7(P3.rowStorey)} + hash * 17.0));
-  vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f7(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f7(SKY0)})), smoothstep(-${f7(P3.skyBlend)}, ${f7(P3.skyBlend)}, r.z)) * (1.0 + ${f7(P3.ramp)} * qa.y);
+  float F = min((${f7(P2.f0)} + ${f7(1 - P2.f0)} * pow(1.0 - nv, 5.0)) * ${f7(P2.gain)}, 1.0);
+  vec3 r = 2.0 * nv * n - v - vec3(0.0, 0.0, ${f7(P2.lift)} + ${f7(P2.liftJitter)} * (2.0 * fract(hash * 11.3) - 1.0));
+  float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f7(P2.rowFreq)} + hash * 6.2831853));
+  vec3 rowC = ${v33(linHex(P2.rowTone))} * (${f7(P2.rowLo)} + ${f7(P2.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f7(P2.rowStorey)} + hash * 17.0));
+  vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f7(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f7(SKY0)})), smoothstep(-${f7(P2.skyBlend)}, ${f7(P2.skyBlend)}, r.z)) * (1.0 + ${f7(P2.ramp)} * qa.y);
 ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   if (abs(n.z) < 0.5) env = cityGlassRow(2.0 * nv * n - v, n, vSlotPos.w);
 #endif
-` : ""}  float s = fract(hash * 3.71), cs = mix(${f7(P3.coveredUpper)}, ${f7(P3.coveredGround)}, ground);
+` : ""}  float s = fract(hash * 3.71), cs = mix(${f7(P2.coveredUpper)}, ${f7(P2.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
-  float R = s >= cs && s < cs + ${f7(P3.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f7(P3.reflMin)} + ${f7(P3.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
-  vec3 roomC = ${v33(linHex(P3.interior))} * (1.0 + ${f7(P3.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
+  float R = s >= cs && s < cs + ${f7(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f7(P2.reflMin)} + ${f7(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
+  vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f7(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
   vec3 cityT3 = vec3(normalize(vec2(-n.y, n.x) + vec2(1e-6, 0.0)), 0.0);
   vec3 cityB3 = normalize(cross(n, cityT3));
   float gvX = -dot(v, cityT3), gvY = -dot(v, cityB3), gvZ = max(nv, 0.08);
   bool hasPane = paneM > 0.01;
   if (hasPane) {
-    float rOx = ${f7(P3.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
-    float rOy = ${f7(0.6 * P3.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
-    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f7(1 + P3.roomShift)}, ${f7(1 + 0.6 * P3.roomShift)}), vec2(-0.998), vec2(0.998));
-    float tz = ${f7(P3.roomDepth)} / gvZ;
+    float rOx = ${f7(P2.roomShift)} * (2.0 * fract(cityW * 37.9) - 1.0);
+    float rOy = ${f7(0.6 * P2.roomShift)} * (2.0 * fract(cityW * 47.3) - 1.0);
+    vec2 cq = clamp((qa.xy + vec2(rOx, rOy)) / vec2(${f7(1 + P2.roomShift)}, ${f7(1 + 0.6 * P2.roomShift)}), vec2(-0.998), vec2(0.998));
+    float tz = ${f7(P2.roomDepth)} / gvZ;
     float tx = gvX > 1e-4 ? (1.0 - cq.x) / gvX : (gvX < -1e-4 ? (-1.0 - cq.x) / gvX : 1e5);
     float ty = gvY > 1e-4 ? (1.0 - cq.y) / gvY : (gvY < -1e-4 ? (-1.0 - cq.y) / gvY : 1e5);
     float tHit = min(tz, min(tx, ty));
     vec3 hp = vec3(cq.x + gvX * tHit, cq.y + gvY * tHit, gvZ * tHit);
-    float df = clamp(hp.z / ${f7(P3.roomDepth)}, 0.0, 1.0);
+    float df = clamp(hp.z / ${f7(P2.roomDepth)}, 0.0, 1.0);
     float rGain = 1.0;
     vec3 rWarm = vec3(0.0);
-    bool hasLamp = ${f7(P3.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
+    bool hasLamp = ${f7(P2.lampWarmth)} > 0.0 && fract(cityW * 53.1) < 0.35;
     float lampX = 0.28 * (2.0 * fract(cityW * 19.7) - 1.0);
     if (tHit == tz) {
       rGain = 0.70 + 0.28 * (1.0 - smoothstep(0.45, 1.0, max(abs(hp.x), abs(hp.y))));
-      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f7(P3.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
+      if (hasLamp) rWarm = vec3(1.5, 1.12, 0.72) * (${f7(P2.lampWarmth * 0.75)} * (1.0 - smoothstep(0.05, 0.70, length(hp.xy - vec2(lampX, 0.12)))));
     } else if (tHit == tx) {
       rGain = 1.15 - 0.43 * df;
     } else if (gvY > 0.0) {
       rGain = 1.28 - 0.43 * df;
-      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f7(P3.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
+      if (hasLamp) rWarm = vec3(1.6, 1.25, 0.80) * (${f7(P2.lampWarmth)} * (1.0 - smoothstep(0.04, 0.40, length(vec2(hp.x - lampX, df - 0.55)))));
     } else {
       rGain = 0.85 - 0.30 * df;
     }
     roomC = roomC * rGain + rWarm * 0.14;
   }` : ""}${home ? `
-#ifndef CITY_SLOT${homeRoomView(P3)}
+#ifndef CITY_SLOT${homeRoomView(P2)}
 #endif` : ""}
   vec3 o = mix(roomC, env, R);
-  if (s < cs${coherent ? ` && paneM <= ${f7(P3.coverMaxM)}` : ""}) {
-    float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f7(P3.fadePx[0])}, ${f7(P3.fadePx[1])}, px);
+  if (s < cs${coherent ? ` && paneM <= ${f7(P2.coverMaxM)}` : ""}) {
+    float k = fract(hash * 5.31), e = fract(hash * 9.7), fade = smoothstep(${f7(P2.fadePx[0])}, ${f7(P2.fadePx[1])}, px);
     float edge = clamp(3.0 / max(px, 1.0), 0.02, 0.2);
-    vec2 kinds = muntin > 0.5 ? vec2(${f7(P3.kindsMuntin[0])}, ${f7(P3.kindsMuntin[1])}) : vec2(${f7(P3.kindsPlain[0])}, ${f7(P3.kindsPlain[1])});${hasDepth ? `
-    bool isVenetian = k < kinds.x && ${f7(P3.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f7(P3.venetianShare)};
+    vec2 kinds = muntin > 0.5 ? vec2(${f7(P2.kindsMuntin[0])}, ${f7(P2.kindsMuntin[1])}) : vec2(${f7(P2.kindsPlain[0])}, ${f7(P2.kindsPlain[1])});${hasDepth ? `
+    bool isVenetian = k < kinds.x && ${f7(P2.venetianShare)} > 0.0 && fract(hash * 31.7) < ${f7(P2.venetianShare)};
     float dScale = k >= kinds.x && k < kinds.y ? 0.7 : (isVenetian ? 0.9 : (k < kinds.x ? 1.0 : 1.25));
-    float covD = hasPane ? ${f7(P3.coverParallax)} * dScale : 0.0;
+    float covD = hasPane ? ${f7(P2.coverParallax)} * dScale : 0.0;
     vec2 covQ = qa.xy + vec2(gvX, gvY) * (covD / gvZ);
     float covXm = qa.z + (gvX / gvZ) * (covD * 0.5 * paneM);
     float revealAo = hasPane ? (1.0 - 0.14 * smoothstep(0.84, 1.0, abs(covQ.x))) * (1.0 - 0.16 * smoothstep(0.84, 1.0, covQ.y)) : 1.0;
@@ -18440,9 +18352,9 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
     bool isVenetian = false;
     vec2 covQ = qa.xy; float covXm = qa.z; float revealAo = 1.0;`}
     if (k >= kinds.x && k < kinds.y) {
-      o = mix(o, ${v33(linHex(P3.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P3.netCover)});
+      o = mix(o, ${v33(linHex(P2.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f7(P2.netCover)});
     } else if (isVenetian) {
-      float hem = e < ${f7(P3.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ""}
+      float hem = e < ${f7(P2.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
       float slatPitch = 0.85 / slatFreq;
@@ -18450,19 +18362,19 @@ ${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
       float slatPhase = fract(covQ.y * slatFreq * 0.5 + hash * 7.1);
       float slatTilt = 0.25 + 0.55 * fract(hash * 31.3);
       float slatShade = 0.52 + 0.48 * slatTilt + 0.38 * aa * (sin(slatPhase * 6.2831853) * 0.65 - 0.15);
-      float shadow = 1.0 - ${f7(P3.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P3.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
+      float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      o = mix(o * shadow, ${v33(linHex(P2.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
-      float hem = e < ${f7(P3.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ""}
+      float hem = e < ${f7(P2.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;${home ? HOME_BLIND_UP : ""}
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
-      float bar = 1.0 - ${f7(P3.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
-      float shadow = 1.0 - ${f7(P3.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
-      o = mix(o * shadow, ${v33(linHex(P3.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
+      float bar = 1.0 - ${f7(P2.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
+      float shadow = 1.0 - ${f7(P2.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
+      o = mix(o * shadow, ${v33(linHex(P2.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
-      float cover = (fract(hash * 19.3) < ${f7(P3.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
-      float pitch = ${f7(P3.foldPitch[0])} + ${f7(P3.foldPitch[1] - P3.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
-      float fold = 1.0 + (${f7(P3.foldDepth[0])} + ${f7(P3.foldDepth[1] - P3.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
-      o = mix(o, ${v33(linHex(P3.curtain))} * fold * (1.0 - ${f7(P3.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
+      float cover = (fract(hash * 19.3) < ${f7(P2.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
+      float pitch = ${f7(P2.foldPitch[0])} + ${f7(P2.foldPitch[1] - P2.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
+      float fold = 1.0 + (${f7(P2.foldDepth[0])} + ${f7(P2.foldDepth[1] - P2.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
+      o = mix(o, ${v33(linHex(P2.curtain))} * fold * (1.0 - ${f7(P2.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);
     }${hasDepth ? `
     }` : ""}
   }
@@ -20657,11 +20569,11 @@ ${HIGHLIGHT_GLSL}`
   }
   function bayQuad(c2, s2, q2, u0, u1, out, z0, z1, hex) {
     const f8 = c2.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
-    const P3 = (u, z) => {
-      const X = a[0] + dx * u + nx * out, O2 = a[1] + dy * u + no * out;
-      return [f8.x0 + f8.ux * X + f8.nx * O2, f8.y0 + f8.uy * X + f8.ny * O2, z];
+    const P2 = (u, z) => {
+      const X = a[0] + dx * u + nx * out, O = a[1] + dy * u + no * out;
+      return [f8.x0 + f8.ux * X + f8.nx * O, f8.y0 + f8.uy * X + f8.ny * O, z];
     };
-    s2.quad(P3(u0, z0), P3(u1, z0), P3(u1, z1), P3(u0, z1), [f8.ux * nx + f8.nx * no, f8.uy * nx + f8.ny * no, 0], hex);
+    s2.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f8.ux * nx + f8.nx * no, f8.uy * nx + f8.ny * no, 0], hex);
   }
   function bayStack(c2, s2, x, body, frame, glass) {
     const n = upperStoreys(c2, ERKER.maxStoreys), z0 = storeyZ(c2, 0) - 0.1, z1 = Math.min(c2.top - 0.3, storeyZ(c2, n));
@@ -21802,11 +21714,9 @@ ${HIGHLIGHT_GLSL}`
     }
     return tris;
   }
-  function words(text, x, z, heightM, maxW, out, hex) {
-    const { positions: p } = letteringGeometry({ text, heightM, maxWidthM: maxW }), tris = [];
-    const at = (i) => [x + p[i], z + p[i + 1], out + 0.03];
-    for (let i = 0; i < p.length; i += 9) tris.push({ p: [at(i), at(i + 3), at(i + 6)], n: [0, 0, 1], hex });
-    return tris;
+  function lettering(x0, x1, z0, z1, out, hex, n) {
+    const step = (x1 - x0) / n;
+    return Array.from({ length: n }, (_, i) => ({ x0: x0 + i * step + step * 0.12, x1: x0 + (i + 1) * step - step * 0.12, z0, z1, out0: out, out1: out + 0.04, hex }));
   }
   function stripedAwning(x0, x1, z, depth, a, b, stripeM = 0.45) {
     const out = [];
@@ -23431,10 +23341,11 @@ ${HIGHLIGHT_GLSL}`
       { x0: 0, x1: 5.87, z0: 4.9, z1: 5.9, out1: 0.05, hex: KEMA.glassBlock },
       { x0: 0, x1: 5.87, z0: 4.55, z1: 4.9, out1: 0.4, hex: KEMA.rail },
       { x0: 0, x1: 5.87, z0: 3.9, z1: 4.55, out1: 0.3, hex: KEMA.red },
+      ...lettering(1.4, 5.6, 4.05, 4.4, 0.3, KEMA.white, 10),
       { x0: 0.1, x1: 5.8, z0: 2.4, z1: 3.5, out0: 0, out1: 1.3, hex: KEMA.red },
+      ...lettering(3.6, 5.6, 2.55, 2.8, 1.3, KEMA.white, 4),
       { x0: 0.2, x1: 5.7, z0: 0.2, z1: 2.4, out0: -0.05, out1: 0.05, hex: KEMA.glass }
     ],
-    tris: [...words("KEMA VLEES", 3.5, 4.22, 0.36, 4.2, 0.3, KEMA.white), ...words("KEMA", 4.6, 2.68, 0.26, 2, 1.3, KEMA.white)],
     windows: []
   };
   var MAN = { brick: "#6b4535", stone: "#d8d2c4", lead: "#2c3134", glass: "#3e4248", door: "#2a2a2a" };
@@ -23511,70 +23422,40 @@ ${HIGHLIGHT_GLSL}`
       { x0: 0, x1: 6.05, z0: 4.4, z1: 4.6, out1: 0.15, hex: WIN.ledge },
       ...stripedAwning(0, 6.05, 4.4, 1.6, WIN.green, WIN.white),
       { x0: 1.4, x1: 4.65, z0: 3.25, z1: 3.75, out0: 1.3, out1: 1.36, hex: WIN.green },
+      ...lettering(2.1, 4, 3.38, 3.62, 1.36, WIN.white, 6),
       { x0: 0.4, x1: 2.2, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
       { x0: 2.4, x1: 3.6, z0: 0, z1: 3.2, out0: -0.15, out1: -0.1, hex: "#262a2e" },
       { x0: 3.8, x1: 5.65, z0: 0.6, z1: 3.2, out0: -0.05, out1: 0.04, hex: WIN.glass },
       ...[0.3, 2.3, 3.7, 5.75].map((x) => ({ x0: x - 0.1, x1: x + 0.1, z0: 0, z1: 3.3, out1: 0.08, hex: WIN.white }))
     ],
-    tris: words("WINKEL", 3.05, 3.5, 0.28, 2, 1.36, WIN.white),
     windows: [
       { xs: [3], rows: [[9.5, 10.5]], w: 0.9, hex: WIN.glass, frameHex: WIN.white },
       { xs: [1.75, 2.7, 3.65], rows: [[7.1, 8.4]], w: 0.85, hex: WIN.glass, frameHex: WIN.white },
       { xs: [1.1, 2.75, 4.4], rows: [[4.8, 6.4]], w: 1, hex: WIN.glass, frameHex: WIN.white }
     ]
   };
-  var HOP = { dark: "#2f3034", green: "#3ccf7a", red: "#c8412f", cream: "#ece4cc", white: "#f2efe8", glass: "#4a565e", awning: "#a51f2b", wood: "#5e3f2b", lead: "#5d6a68" };
-  var HOP_M = 5.3;
-  var HOP_L = 9.8;
-  var HOP_POSTS = [0.07, 1.36, 2.65, 3.94, 5.23];
-  var hopSweep = (x0, x1) => [0, 0.25, 0.5, 0.75, 1].map((k) => [x0 + (x1 - x0) * k, 10.55 + 1.55 * (1 - Math.sqrt(1 - k * k))]);
-  var hopAwning = (x0, x1, z) => ({ x0, x1, profile: [[0.35, z], [1.45, z - 0.5], [1.45, z - 0.8], [1.42, z - 0.8], [1.42, z - 0.54], [0.35, z - 0.06]], hex: HOP.awning });
+  var HOP = { dark: "#2f3034", green: "#3ccf7a", red: "#c8321f", cream: "#ece4cc", white: "#f2efe8", glass: "#3a3f45" };
+  var HOP_L = 4.9;
   var CAFE_HOPPE = {
     name: "Caf\xE9 Hoppe",
     roofline: "unmeasured",
     ids: ["NL.IMBAG.Pand.0363100012177199"],
     start: [4.888688997110217, 52.36875300224259],
-    end: [4.888618997109015, 52.368830002243485],
+    end: along([4.888688997110217, 52.36875300224259], [4.888618997109015, 52.368830002243485], 9.8, HOP_L),
     depthM: 0.25,
     hex: HOP.dark,
     bodyTopM: 10.4,
-    outline: [...hopSweep(0, 1.75), [1.77, 12.6], [3.53, 12.6], ...hopSweep(HOP_M, 3.55).reverse(), [HOP_M + 0.01, 10.6], [HOP_L, 10.6]],
+    outline: [[0, 10.4], [0.5, 11.2], [1, 12.4], [1.5, 12.7], [3.4, 12.7], [3.9, 12.4], [4.4, 11.2], [4.9, 10.4]],
     boxes: [
-      { x0: 1.65, x1: 3.65, z0: 12.45, z1: 12.7, out1: 0.18, hex: HOP.white },
-      { x0: 0, x1: 0.42, z0: 10.4, z1: 10.58, out1: 0.14, hex: HOP.white },
-      { x0: HOP_M - 0.42, x1: HOP_M, z0: 10.4, z1: 10.58, out1: 0.14, hex: HOP.white },
-      // the white band with its row of low lights, over the awning
-      { x0: 0, x1: HOP_M, z0: 3.5, z1: 4.9, out1: 0.35, hex: HOP.cream },
-      ...HOP_POSTS.slice(1).map((x, i) => ({ x0: HOP_POSTS[i] + 0.12, x1: x - 0.12, z0: 3.75, z1: 4.4, out0: 0.35, out1: 0.38, hex: HOP.glass })),
-      // the terrace front: panes between white posts on a low white foot
-      { x0: 0, x1: HOP_M, z0: 0.02, z1: 2.95, out0: -0.05, out1: 0.04, hex: HOP.glass },
-      { x0: 0, x1: HOP_M, z0: 0, z1: 0.55, out1: 0.1, hex: HOP.white },
-      { x0: 0, x1: HOP_M, z0: 2.9, z1: 3.5, out1: 0.1, hex: HOP.white },
-      ...HOP_POSTS.map((x) => ({ x0: x - 0.07, x1: x + 0.07, z0: 0.55, z1: 2.9, out1: 0.1, hex: HOP.white })),
-      // number 20: the cornice, then the wooden front: leaded top lights, a big pane either side of the double door
-      { x0: HOP_M + 0.05, x1: HOP_L, z0: 9.45, z1: 10.35, out1: 0.14, hex: HOP.white },
-      { x0: HOP_M, x1: HOP_L, z0: 10.35, z1: 10.62, out1: 0.5, hex: HOP.white },
-      { x0: HOP_M + 0.05, x1: HOP_L, z0: 0, z1: 3.4, out1: 0.06, hex: HOP.wood },
-      ...[[5.6, 6.75], [8.35, 9.5]].flatMap(([x0, x1]) => [{ x0, x1, z0: 0.75, z1: 2.1, out0: 0.06, out1: 0.08, hex: HOP.glass }, { x0, x1, z0: 2.25, z1: 3, out0: 0.06, out1: 0.08, hex: HOP.lead }]),
-      { x0: 7.05, x1: 8.05, z0: 2.25, z1: 3, out0: 0.06, out1: 0.08, hex: HOP.dark },
-      ...[[7.1, 7.52], [7.58, 8]].map(([x0, x1]) => ({ x0, x1, z0: 0.7, z1: 2.05, out0: 0.06, out1: 0.08, hex: HOP.glass })),
-      ...[5.42, 6.9, 8.2, 9.68].map((x) => ({ x0: x - 0.09, x1: x + 0.09, z0: 0, z1: 3.4, out1: 0.14, hex: HOP.wood }))
+      ...lettering(0.3, 4.6, 10, 10.6, 0.25, HOP.green, 9),
+      ...lettering(0.8, 3.7, 5.1, 5.7, 0.25, HOP.red, 6),
+      { x0: 0, x1: HOP_L, z0: 3.5, z1: 4.9, out1: 0.35, hex: HOP.cream },
+      { x0: 0.2, x1: HOP_L - 0.2, z0: 3.7, z1: 4.3, out0: 0.35, out1: 0.38, hex: HOP.glass },
+      ...stripedAwning(0, HOP_L, 3.4, 1.4, HOP.red, HOP.white, 0.35),
+      { x0: 0.3, x1: 3.6, z0: 0.4, z1: 2.9, out0: -0.05, out1: 0.04, hex: HOP.glass },
+      { x0: 3.8, x1: 4.6, z0: 0, z1: 2.9, out0: -0.1, out1: -0.05, hex: "#20262a" }
     ],
-    extrusions: [hopAwning(0, HOP_M, 3.62), hopAwning(HOP_M + 0.1, HOP_L, 3.72)],
-    tris: [
-      ...words("CAFE", 0.95, 10.3, 0.42, 1.1, 0.06, HOP.green),
-      ...words("HOPPE", 3.3, 10.3, 0.55, 3, 0.06, HOP.green),
-      ...words("AMSTEL BIER", 2.65, 5.4, 0.34, 2.9, 0.06, HOP.red),
-      ...words("CAFE HOPPE", 1.5, 2.97, 0.17, 1.7, 1.45, HOP.white),
-      ...words("CAFE HOPPE", 7.3, 3.07, 0.17, 1.7, 1.45, HOP.white),
-      ...words("HOPPE", 7.55, 3.98, 0.42, 2.2, 0.06, HOP.green),
-      ...words("AMSTEL BIER", 7.55, 6.85, 0.3, 2.6, 0.06, HOP.red)
-    ],
-    windows: [
-      { xs: [0.93, 2.65, 4.37], rows: [[8.2, 9.75], [5.95, 7.5]], w: 1.1, hex: HOP.glass, frameHex: HOP.white },
-      { xs: [2.65], rows: [[10.95, 12.1]], w: 0.95, hex: HOP.glass, frameHex: HOP.white },
-      { xs: [6.2, 7.55, 8.9], rows: [[7.4, 8.95], [4.55, 6.35]], w: 0.95, hex: HOP.glass, frameHex: HOP.white }
-    ]
+    windows: [{ xs: [0.64, 2.2, 3.8], rows: [[8.3, 9.9], [5.9, 7.5]], w: 1.1, hex: HOP.glass, frameHex: HOP.white }]
   };
   var MAS = { black: "#1c1d1f", white: "#f2f0ea", green: "#5a9a3a", cream: "#efe9d6", glass: "#3a4048" };
   function transoms(g0, g1) {
@@ -23593,16 +23474,17 @@ ${HIGHLIGHT_GLSL}`
       outline: [[x0, 3.7], [x1, 3.7]],
       boxes: [
         { x0, x1, z0: 0, z1: 3.7, out1: 0.12, hex: MAS.black },
+        ...lettering(x0 + w * 0.18, x1 - w * 0.18, 3.18, 3.45, 0.12, MAS.white, 13),
         // The transom row of small panes, then the big window and the door.
         ...transoms(g0, g1),
         { x0: g0, x1: g1, z0: 0.45, z1: 2.52, out0: 0.12, out1: 0.14, hex: MAS.glass },
+        ...lettering(g0 + (g1 - g0) * 0.36, g1 - (g1 - g0) * 0.36, 1.7, 1.85, 0.14, MAS.white, 4),
         { x0: d0, x1: d0 + 0.9, z0: 0, z1: 2.5, out0: 0.12, out1: 0.13, hex: "#101112" },
         // The round green sign on its bracket, sticking out from the frame.
         { x0: signAt - 0.03, x1: signAt + 0.03, z0: 3.05, z1: 3.1, out0: 0.12, out1: 0.75, hex: MAS.black },
         { x0: signAt - 0.06, x1: signAt + 0.06, z0: 2.55, z1: 3.05, out0: 0.25, out1: 0.75, hex: MAS.green },
         { x0: signAt - 0.07, x1: signAt + 0.07, z0: 2.72, z1: 2.88, out0: 0.33, out1: 0.67, hex: MAS.cream }
       ],
-      tris: [...words("MASSIMO GELATO", x0 + w / 2, 3.32, 0.28, w * 0.64, 0.12, MAS.white), ...words("GELATO", (g0 + g1) / 2, 1.78, 0.16, (g1 - g0) * 0.28, 0.14, MAS.white)],
       windows: []
     };
   }
