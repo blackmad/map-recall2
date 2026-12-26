@@ -545,6 +545,17 @@
      ]
     },
     {
+     "label": "Van Baerlestraat 97-103",
+     "lat": 52.35364132,
+     "lng": 4.88208202,
+     "view": "chase",
+     "at": [
+      4.882221,
+      52.353119,
+      351
+     ]
+    },
+    {
      "label": "Balthasar Floriszstraat 26 to 20 (4 houses)",
      "lat": 52.353189787346096,
      "lng": 4.885389971573355,
@@ -779,36 +790,36 @@
    "name": "Helmersbuurt",
    "shots": [
     {
-     "label": "Hotel Mosaic and Mentrum (former Jan Swammerdam Instituut)",
-     "lat": 52.36485265,
-     "lng": 4.87329617,
+     "label": "Eerste Constantijn Huygensstraat 1",
+     "lat": 52.3653709,
+     "lng": 4.87377735,
      "view": "chase",
      "at": [
-      4.872968,
-      52.365815,
-      168
+      4.873722,
+      52.365009,
+      5
      ]
     },
     {
-     "label": "LAB111 / Pathological Anatomical Laboratory",
-     "lat": 52.36364506,
-     "lng": 4.86736409,
+     "label": "Eerste Constantijn Huygensstraat 31-43",
+     "lat": 52.3643481,
+     "lng": 4.87452501,
      "view": "chase",
      "at": [
-      4.868336,
-      52.363283,
-      301
+      4.874471,
+      52.363786,
+      3
      ]
     },
     {
-     "label": "Oud-West",
-     "lat": 52.363948,
-     "lng": 4.87397271,
+     "label": "Eerste Constantijn Huygensstraat 59-69",
+     "lat": 52.3633937,
+     "lng": 4.87518285,
      "view": "chase",
      "at": [
-      4.873254,
-      52.364456,
-      139
+      4.875055,
+      52.362933,
+      10
      ]
     },
     {

@@ -105,7 +105,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 108,
+  "buildings": 143,
   "kits": 0,
   "facts": 42,
   "origins": 94,
@@ -127,13 +127,13 @@
  },
  {
   "slug": "duivelseiland",
-  "buildings": 4,
+  "buildings": 5,
   "kits": 0,
   "facts": 3,
   "origins": 4,
   "bridges": 0,
   "shots": 2,
-  "plan": 3,
+  "plan": 4,
   "lacks": [
    "bridges"
   ]
@@ -202,7 +202,7 @@
  },
  {
   "slug": "helmersbuurt",
-  "buildings": 44,
+  "buildings": 52,
   "kits": 0,
   "facts": 11,
   "origins": 26,
@@ -421,7 +421,7 @@
  },
  {
   "slug": "museumkwartier",
-  "buildings": 71,
+  "buildings": 91,
   "kits": 0,
   "facts": 64,
   "origins": 84,
@@ -446,7 +446,7 @@
  },
  {
   "slug": "nieuwe-pijp",
-  "buildings": 30,
+  "buildings": 50,
   "kits": 0,
   "facts": 18,
   "origins": 36,
@@ -459,7 +459,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 144,
+  "buildings": 145,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -527,7 +527,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 138,
+  "buildings": 158,
   "kits": 0,
   "facts": 153,
   "origins": 286,
@@ -538,7 +538,7 @@
  },
  {
   "slug": "oude-pijp",
-  "buildings": 54,
+  "buildings": 69,
   "kits": 0,
   "facts": 30,
   "origins": 33,
@@ -633,7 +633,7 @@
  },
  {
   "slug": "rivierenbuurt",
-  "buildings": 31,
+  "buildings": 32,
   "kits": 0,
   "facts": 22,
   "origins": 93,
@@ -646,7 +646,7 @@
  },
  {
   "slug": "scheldebuurt",
-  "buildings": 16,
+  "buildings": 17,
   "kits": 0,
   "facts": 15,
   "origins": 60,
@@ -783,7 +783,7 @@
  },
  {
   "slug": "uilenburg",
-  "buildings": 5,
+  "buildings": 6,
   "kits": 0,
   "facts": 25,
   "origins": 21,
@@ -847,7 +847,7 @@
  },
  {
   "slug": "vondelparkbuurt",
-  "buildings": 28,
+  "buildings": 31,
   "kits": 0,
   "facts": 16,
   "origins": 14,
