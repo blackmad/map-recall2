@@ -1,0 +1,27 @@
+4c61b3270 fails 32 (799: 30, f4c394f7a: 35)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -1_5 shard: 74, ceiling 71
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL -5_2 mismatch: 4493, ceiling 4483
+FAIL 1_2 gap: 21, ceiling 17
+FAIL 1_3 shard: 53, ceiling 47
+FAIL 2_-4 steep: 4715, ceiling 4712
+FAIL 2_3 gap: 38, ceiling 35
+FAIL 4_-6 hanging: 13, ceiling 6
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 5_-7 mismatch: 662, ceiling 659
+799 fails now passing: -10_-3 cut:,-1_-4 shard:,-1_5 hanging:,-4_0 gap:,-5_2 gap:,-6_2 gap:,0_3 shard:,2_-8 steep:,2_2 shard:,3_-1 cut:,4_-6 cut:,
+
+Changed vs f4c394f7a:
+4d3
+< FAIL -13_6 gap: 4, ceiling 0
+7,8d5
+< FAIL -1_6 gap: 12, ceiling 4
+< FAIL -1_6 hanging: 5, ceiling 1
+35c32
+< FAIL 8_-5 steep: 3111, ceiling 2128
+---
+> FAIL 8_-5 steep: 3112, ceiling 2128
