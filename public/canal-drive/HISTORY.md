@@ -9,7 +9,7 @@
 - `check:deck-joints`, in the gate, reads the level across every joint: 172 of 172 dropped before, none may now.
 - **Only where one piece carries on from another** (`joinedEnds`). An end that meets nothing gives its line to the ground: street polygons have corners on it, and with them on the
   deck the IJdoornlaan (52.4002,4.93808) lost 19 m2 of road and a bridge end on the Johan van Hasseltweg grew by 30 cm. Two ways that part at one point are no joint either.
-- City's cliffs (`check:deck-cliffs`): 268 to 258.
+- City's cliffs (`check:deck-cliffs`): 268 to 257.
 - **The wedge in a sharp bend.** Two pieces that meet at an angle leave an open wedge on the outside of the bend. At the Vertrekpassage (52.308137, 4.7634; 21 degrees) that was a
   hole of 10 m2 in the pavement. Each piece now draws its half of the wedge and holds its level there (`joinTurns`). -10_-7: `shard` 38 before, 35 now.
 
