@@ -58,6 +58,11 @@ Eight leaves stand for 1,600 species names (`leafOf`); the next worth drawing ar
 The widest level of the city's beds is still our own shape; so would be palms, firs, weeping, pruned and trained trees with the grown ones on.
 The "sill of flowers" of Keizersgracht 468 is still a plain stone panel. Pots at shop doors stand on their building's own level, so beside a bridge slope they hang a little above the pavement (Oudezijds Voorburgwal, 52.371754,4.895966 heading 128).
 
+## Fronts by the Bloemgracht bridge (P2, 2026-12-26)
+
+From 52.374404,4.879192 heading 89 the 2025 photo shows a business with a lettered cream ground floor and one with awnings right of the canal; the game draws homes.
+Two fronts on the left have their windows off centre, one with a darker strip. Reading: `scripts/whats-new/picture-reads/2026-12-26-bloemgracht-railing-after.json`.
+
 ## Hand-read shop fronts still drawn as a relief (P2, 2026-12-25) — HISTORY "Hand-read shop fronts draw as live fronts"
 
 59 of 291, listed with their reasons at the end of `storefrontLive.generated.ts`. About 22 hang on a name: the reading and the shop data name different businesses (Mamas & Tapas against
@@ -279,12 +284,15 @@ Free for Antigravity:
 - **`test:baked-fabric`** needs a real graphics card, so the `rest` part cannot pass on a cloud machine.
 
 ### P1 bridges
-- **Bridge ends, what the two bridge passes of 2026-12-25 leave** (counts: `node --import tsx scripts/own-ground/bridge-join-faults.ts`, reasons in HISTORY):
-  - A step in the railing is left at 56 of 949 bridges, mostly short footbridges whose path is wider on the bank than on the bridge (BRU2268, 1518, 1520, 2091), and the Halvemaansbrug BRU0221.
+- **Bridge ends, what the three bridge passes of 25 and 26 December leave** (counts: `node --import tsx scripts/own-ground/bridge-join-faults.ts`, reasons in HISTORY):
+  - A step in the railing is left at 10 of 949 bridges: BRU0247 (1.9 m, real corners in the survey), 2522 (1.4 m), 0186, 0190 and six short footbridges (2268, 1189, 1190, 1753, 1345, 2357).
+  - One sees in behind a wall at 22 places at 18 bridges, all slits under 1 m2 at a corner but BRU0767 (cell -8_-2: 4.7 and 1.4 m2, where the canal narrows).
+  - 63 bridges still span further than the survey's ground beside them: most are small park bridges without a deck polygon of their own, so nothing says where the head starts.
+  - Atlas Maiorbrug BRU0120 (52.37454,4.87933): the last metre of coping folds back on itself.
+  - Diemerzeedijk (52.360588,4.969729 heading 270): a solid wall under the deck where the photo is open between piers.
   - Bullebakssluis BRU0119 (note d569ddf6, 52.37386,4.87686): beside the railing's end the pavement drops about 70 cm in half a metre and sticks out over the water.
   - Eenhoornsluis path (note 76b10d46, 52.38233,4.8898): the wooden bridge under the Haarlemmer Houttuinen ends about 40 cm below the quay, whose coping runs across the path.
   - Reguliersgracht at the Keizersgracht BRU0039 (note 8aaf01b7): two stubs of quay stand before the south arch, their coping in lumps.
-  - Atlas Maiorbrug BRU0120 (52.37454,4.87933): the last metre of coping beside the bridge folds back on itself. It did so before the bridge change too.
 - **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)

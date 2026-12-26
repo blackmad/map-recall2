@@ -62,6 +62,26 @@ export function waterZAt(geos: readonly WaterGeometry[], x: number, y: number, f
   return fallback;
 }
 
+/** How far off its polygon a shore's water is looked for, m. */
+const BESIDE_M = [0.5, 1, 2, 4] as const;
+/**
+ * The level of the water at or beside a point of a wall. The walls at a bridge stand on the water's edge or a little inland of
+ * it, where `waterZAt` finds no polygon: in the polders they were then built down to the canals' level, up to 3 m over their
+ * own water, or not at all, and one saw in under the land (11 of the 29 bridges with a gap, 2026-12-26).
+ */
+export function waterBesideZ(geos: readonly WaterGeometry[], fallback: number): (x: number, y: number) => number {
+  const known = new Map<string, number>();
+  return (x, y) => {
+    const key = `${Math.round(x * 4)},${Math.round(y * 4)}`, had = known.get(key);
+    if (had !== undefined) return had;
+    let z = waterZAt(geos, x, y, NaN);
+    for (const r of BESIDE_M) for (let k = 0; k < 8 && Number.isNaN(z); k++) z = waterZAt(geos, x + r * Math.cos(k * Math.PI / 4), y + r * Math.sin(k * Math.PI / 4), NaN);
+    if (Number.isNaN(z)) z = fallback;
+    known.set(key, z);
+    return z;
+  };
+}
+
 type PolygonTest = { box: readonly [number, number, number, number]; inside?: (x: number, y: number) => boolean };
 const POLYGON_TESTS = new WeakMap<readonly (readonly (readonly Vec2[])[])[], PolygonTest[]>();
 function polygonTests(polygons: readonly (readonly (readonly Vec2[])[])[]): PolygonTest[] {
@@ -286,8 +306,10 @@ const UNDER_STREET_M = 0.03;
  * without a coping; it drew a pale line across the road at both ends of a bridge (Lijnbaansgracht 52.37525,4.87778, feedback 70271a7e).
  * `kept(x, y, nx, ny)`: drawn although `skip` holds (the bank a beam bridge lands on, decks.ts bankUnderDeck).
  * `base(x, y)`: the height of what is drawn along the bank (quayCap.ts copingBase): the coping lies on that, not only on the relief.
+ * `wing`: beside a bridge the coping comes down from the bridge's own stone edge (bridgeWings.ts wingLift), and every piece drawn is told.
  */
-export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number, nx: number, ny: number) => boolean | 'under', crossed?: (x: number, y: number, nx: number, ny: number) => boolean, kept?: (x: number, y: number, nx: number, ny: number) => boolean, base?: CopingBase, deckTop: HeightFn = relief): MeshArrays {
+export interface QuayWing { lift(x: number, y: number, z: number): number; drawn(piece: { a: [number, number, number]; b: [number, number, number]; in: Vec2 }): void }
+export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number, nx: number, ny: number) => boolean | 'under', crossed?: (x: number, y: number, nx: number, ny: number) => boolean, kept?: (x: number, y: number, nx: number, ny: number) => boolean, base?: CopingBase, deckTop: HeightFn = relief, wing?: QuayWing): MeshArrays {
   const m = emptyMesh(true);
   // Neighbouring pieces ask for the same points; a height of the relief is dear (a third of a far cell's build, 2026-12-25).
   const known = new Map<number, Map<number, number>>();
@@ -330,7 +352,7 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), n = Math.ceil(len / 0.5);
       if (len <= 0.6) continue;
       const nx = dy / len, ny = -dx / len, z: number[] = [];
-      for (let k = 0; k <= n; k++) { const p: Vec2 = [a[0] + dx * k / n, a[1] + dy * k / n]; z.push(baseAt(p, nx, ny, topAt(p, nx, ny))); }
+      for (let k = 0; k <= n; k++) { const p: Vec2 = [a[0] + dx * k / n, a[1] + dy * k / n]; const t = baseAt(p, nx, ny, topAt(p, nx, ny)); z.push(wing ? wing.lift(p[0], p[1], t) : t); }
       for (const k of bends(z)) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
     }
     // Neighbouring pieces share their corners: each took its own inland direction, and a hairline of pavement showed at every bend.
@@ -342,7 +364,7 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       const last = pts.length - 1, ring = (i === 0 || i === last) && Math.hypot(pts[0][0] - pts[last][0], pts[0][1] - pts[last][1]) < 1e-6;
       for (const k of ring ? [last - 1, 0] : [i - 1, i]) if (k >= 0 && k + 1 < pts.length) { const dx = pts[k + 1][0] - pts[k][0], dy = pts[k + 1][1] - pts[k][1], len = Math.hypot(dx, dy); if (len >= 1e-3) ways.push([dy / len, -dx / len]); }
       ways.forEach(([x, y], k) => { if (!ways.slice(0, k).some(w => Math.hypot(w[0] - x, w[1] - y) < 0.05)) z = Math.max(z, baseAt(p, x, y, topAt(p, x, y))); });
-      return z;
+      return wing ? wing.lift(p[0], p[1], z) : z;
     };
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
@@ -373,6 +395,7 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
         const gia = lies(ia, ma), gib = lies(ib, mb);
         const sunk = !!base && !ditch && [a, b].every((p, e) => COPING_ACROSS.every(o => { const m = e ? mb : ma; return base.green(p[0] + m[0] * capM * o, p[1] + m[1] * capM * o); }));
         const za = sunk ? ta - COPING_SUNK_M : Math.max(ta, gia) + 0.012, zb = sunk ? tb - COPING_SUNK_M : Math.max(tb, gib) + 0.012;
+        if (wing && base && !ditch && !sunk) wing.drawn({ a: [a[0], a[1], ta + 0.012], b: [b[0], b[1], tb + 0.012], in: [nx, ny] });
         const c0 = vertex(m, a[0], a[1], ta + 0.012, cap), c1 = vertex(m, b[0], b[1], tb + 0.012, cap);
         const c2 = vertex(m, ib[0], ib[1], zb, cap), c3 = vertex(m, ia[0], ia[1], za, cap);
         // Facing up: land (and the cap) lies right of a→b, so a, b, ib, ia runs clockwise from above.
@@ -383,8 +406,8 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
           const ba = Math.min(gia, ta) - 0.15, bb = Math.min(gib, tb) - 0.15;
           const s0 = vertex(m, ia[0], ia[1], za, cap), s1 = vertex(m, ib[0], ib[1], zb, cap);
           const s2 = vertex(m, ib[0], ib[1], bb, cap), s3 = vertex(m, ia[0], ia[1], ba, cap);
-          // Facing inland (right of a→b).
-          m.indices.push(s0, s1, s2, s0, s2, s3);
+          // Facing inland (right of a→b). It faced the canal until 2026-12-26: from the pavement one saw under the stone to the water (Atlas Maiorbrug, f13db3ca).
+          m.indices.push(s0, s2, s1, s0, s3, s2);
         }
       }
       const ra = rows(ta + (capM > 0 && !below ? 0.012 : 0)), rb = rows(tb + (capM > 0 && !below ? 0.012 : 0)), colours = ditch ? [DITCH.grass, DITCH.earth, DITCH.timber] : [QUAY.coping, QUAY.brick, QUAY.algae];
