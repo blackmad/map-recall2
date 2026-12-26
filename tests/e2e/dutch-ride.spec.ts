@@ -46,7 +46,7 @@ const ENGLISH_FEEDBACK = /\b(Correct|Not quite|This is|Passed|pts|new name bonus
 test('Dutch ride C: answer feedback and place names', async ({ page }) => {
   test.setTimeout(300_000);
   await seed(page);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
   await page.waitForTimeout(1500);
   const surfaces: Record<string, string> = {};
 

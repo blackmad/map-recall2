@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Teach first is the normal ride (2026-12-26)
+
+- **Why:** David, 2026-12-26, on turning on the rides that teach first: "sure try it". Built 2026-12-22 behind switches (entries below); this flips them.
+- **On for everyone:** `TEACH_FIRST_DEFAULT` and `JUNCTION_CALLS_DEFAULT`. `?teach=0` puts the old questions back for the tab, `?calls=0` only the cards at Medium. The boat follows the same rules:
+  ten routes by bike and ten by boat, ridden exactly, gave 17 and 11 calls and no false wrong turn (`junction-calls.spec.ts`).
+- **At Medium no card asks for a street any more**, only the turn does; Easy and Hard keep the card, at most one a minute. Bridges, waters and landmarks are asked on a card once met.
+- **"Start a ride" on the homepage** links to `/ride?ride=go`. "Ride" in the header still opens route setup, where a new rider now also starts on the bike (David's choice of 2026-12-22, in place of the boat of #306).
+- **"The mystery street" is gone** (`reviewStop` in routeSelection, game-route, game and the HUD). A due street no route passes waits for a ride that does; a stored run leg to one is dealt afresh.
+- **Tests:** `metBefore` in `tests/e2e/helpers.ts` gives a rider who has met everything, for specs about the cards. Failing before this change as well as after, in the cloud: `crossing-quiz` (3), `landmark-question` (3),
+  `landmark-question-reveal`, `dutch-ride` C, `chained-run` R2-1, `run-card-share`, `run-points`, `share-route` (Share on arrival), `tours-stamps` (chosen destination), `stamps-dutch` (run card).
+
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.

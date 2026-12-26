@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Learn a street first, then steer into it",
+      "text": "A street you have never ridden now shows you its sign as you turn into it. Once you have met it, the ride asks for it at the turn: the blue line stops at the corner, street signs stand on the side streets, and you answer by steering into the right one. A wrong turn costs nothing, and the bike never stops for it. Your first ride asks nothing at all. Start a ride on the homepage now puts you straight on the bike, and every ride goes to a place with a name. On Easy and Hard a met street is still asked on a card, at most once a minute.",
+      "where": [
+        4.88804,
+        52.36165
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-steer-to-answer-before.jpg",
+          "alt": "The bike stopped in the Weteringstraat with a card that asks which street this is",
+          "caption": "A street you did not know — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-steer-to-answer-after.jpg",
+          "alt": "The bike in the Weteringstraat; the line stops at the corner and signs for Prinsengracht and Eerste Weteringdwarsstraat stand on the side streets",
+          "caption": "The next turn, on a street you have met — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
       "where": [

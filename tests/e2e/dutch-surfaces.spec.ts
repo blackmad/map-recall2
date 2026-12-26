@@ -47,7 +47,7 @@ export const ENGLISH = /\b(RIBBON|Recall \d|Unaided|Efficiency|personal best|ARR
 test('Dutch: HUD, pause, landmark question, arrival', async ({ page }) => {
   test.setTimeout(300_000);
   await seed(page);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
   await page.waitForTimeout(1500);
   const hud = await drawnText(page);
   report('HUD', hud);

@@ -128,8 +128,9 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
   test.setTimeout(300_000);
   const phone = test.info().project.name !== 'desktop';
   await seed(page, { [LANGUAGE]: 'nl', ...SEEDS.spec.overrides });
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1&teach=0' });
 
+  // Teach first off: its arrival card shows no points, and this one checks how the Dutch card words them.
   // A landmark question at the Anne Frank Huis: every other landmark already asked.
   const question = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;

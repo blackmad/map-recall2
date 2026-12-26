@@ -292,9 +292,8 @@ test('a reload during a dealt leg of a run begun from Route setup resumes the le
   await nextStopThenReload(page, 'setup');
 });
 
-// #306 (user, 2026-11-09: "boat is more fun somehow"): a first-time guest's first ride is the boat.
-// R2-9 (#302) proposed a bike start; it is dropped for good.
-test('a fresh profile\'s first ride is by boat (#306)', async ({ page }) => {
+// A first-time guest's first ride is by bike (David, 2026-12-22), in place of the boat of #306.
+test('a fresh profile\'s first ride is by bike', async ({ page }) => {
   test.setTimeout(240_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
   await useBundlesDir(page);
@@ -308,7 +307,7 @@ test('a fresh profile\'s first ride is by boat (#306)', async ({ page }) => {
   });
   console.log(JSON.stringify({ project: test.info().project.name, ride }));
   await page.waitForTimeout(2500);
-  await page.screenshot({ path: shot('fresh-first-ride-boat') });
-  expect(ride.travel).toBe('boat');
-  expect(ride.stored === null || ride.stored === 'boat').toBe(true);
+  await page.screenshot({ path: shot('fresh-first-ride-bike') });
+  expect(ride.travel).toBe('car');
+  expect(ride.stored === null || ride.stored === 'car').toBe(true);
 });
