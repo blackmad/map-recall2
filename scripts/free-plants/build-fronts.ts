@@ -12,7 +12,7 @@ import { parseArgs } from 'node:util';
 import sharp from 'sharp';
 import { greenModel, type GreenModelId } from '../../src/canalRecall/frontGreens/models.ts';
 import { TUFTS, TUFT_R, tuftModel } from '../../src/canalRecall/frontGreens/tuft.ts';
-import { plantMesh } from '../../src/canalRecall/planting/plantingModels.ts';
+import { blade, PLANT_MODELS, plantMesh } from '../../src/canalRecall/planting/plantingModels.ts';
 import { bedLeaves, SPRIGS, type Sprig } from './bed-leaves.ts';
 import { encodePack, FREE_PLANTS_EXTRACT, type IndexedMesh } from '../../src/canalRecall/freePlants/pack.ts';
 
@@ -113,17 +113,6 @@ class Bed {
     }
     return this;
   }
-  /** Our own mound's flower faces: they take the bed's colour, which the kit's painted flowers cannot. */
-  faces(lod: 'near' | 'mid'): this {
-    const g = plantMesh('flower', lod);
-    for (let i = 0; i < g.bark.length; i += 3) {
-      if (g.bark[i] > 0.5) continue;
-      const at = (a: Float32Array) => [0, 3, 6].map(o => [a[3 * i + o], a[3 * i + o + 1], a[3 * i + o + 2]] as V3), first = this.m.bark.length;
-      this.put(at(g.positions).map(p => [p[0] * 1.14, p[1] * 1.14, p[2] * 1.12] as V3), at(g.normals), at(g.colours), [[WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV], [WHITE_UV, WHITE_UV]], [0, 1, 2]);
-      this.m.bark.fill(0, first);
-    }
-    return this;
-  }
   /** One card. `own`: how far it keeps its own colour instead of its instance's. */
   card(p: V3[], n: V3, c: V3, uv: [number, number][], own: number): this {
     const first = this.m.bark.length; this.put(p, p.map(() => n), p.map(() => c), uv, [0, 1, 2, 0, 2, 3]); this.m.bark.fill(own, first); return this;
@@ -172,6 +161,62 @@ class Bed {
       const tone = (0.36 + 0.8 * off / deep + 0.16 * z) * (0.85 + 0.3 * rnd()), warm = 0.94 + 0.12 * rnd();
       const corner = (p: number, w: number): V3 => { const c = p * Math.cos(spin) - w * Math.sin(spin), d = p * Math.sin(spin) + w * Math.cos(spin); return [at[0] + x * r + s * (u[0] * c + v[0] * d), Math.max(0.02, at[1] + off + s * (u[1] * c + v[1] * d)), Math.max(foot, at[2] + z * r + s * (u[2] * c + v[2] * d))]; };
       this.card([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], unit([out[0], out[1], out[2] + 0.35]), [tint[0] * tone * warm, tint[1] * tone, tint[2] * tone * (2 - warm)], sprigUv(kinds[i % kinds.length]), 1);
+    }
+    return this;
+  }
+  /**
+   * Ground cover, 1 wide and `flat` high: leaves on stems that stand up and lean every way, the rim lowest and ragged, the top
+   * uneven. Cards are laid out in the plant's real proportions and only then stretched to 1 high, so an instance puts them
+   * back as they were; a dome would be pressed into a rug. `size`: half a sprig's width; `fans`: sprigs seen from the side that stand out of the top;
+   * `share`: the part of the plant's height that is leaves, below its flowers.
+   */
+  cover(kinds: readonly Sprig[], count: number, size: number, flat: number, fans: number, own = 0, tint: V3 = [1, 1, 1], share = 1): this {
+    let seed = 83; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    const edge = (a: number) => 0.86 + 0.1 * Math.sin(3 * a + 1) + 0.08 * Math.sin(5 * a), top = (q: number) => flat * (1 - 0.32 * q ** 3), lay = (p: V3[], n: V3, c: V3, uv: [number, number][]) => this.card(p.map(([x, y, z]): V3 => [x, y, Math.max(0.02, (z / flat) * share)]), n, c, uv, own);
+    for (let i = 0; i < count; i++) {
+      const q = Math.sqrt((i + 0.5) / count), a = i * 2.39996 + rnd() * 0.5, r = 0.5 * q * edge(a), low = q > 0.72 ? 0.14 : 0.4, lift = low + (1 - low) * rnd(), z = top(q) * lift, turn = a + (rnd() - 0.5) * (3.6 - 2.4 * q), tip = 0.3 + 0.55 * rnd() + 0.45 * q ** 2;
+      const out: V3 = unit([Math.cos(turn) * tip, Math.sin(turn) * tip, 0.8]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], s = size * (0.7 + 0.6 * rnd()), spin = rnd() * 6.28, tone = (0.35 + 1.15 * lift) * (0.85 + 0.3 * rnd()), warm = 0.94 + 0.12 * rnd();
+      const corner = (p: number, w: number): V3 => { const c = p * Math.cos(spin) - w * Math.sin(spin), d = p * Math.sin(spin) + w * Math.cos(spin); return [Math.cos(a) * r + s * (u[0] * c + v[0] * d), Math.sin(a) * r + s * (u[1] * c + v[1] * d), z + s * (u[2] * c + v[2] * d)]; };
+      lay([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], unit([out[0] * 0.8, out[1] * 0.8, out[2] + 0.2]), [tint[0] * tone * warm, tint[1] * tone, tint[2] * tone * (2 - warm)], sprigUv(kinds[i % kinds.length]));
+    }
+    for (let i = 0; i < fans; i++) {
+      const q = Math.sqrt((i + 0.5) / fans), a = i * 2.39996 + 1, r = 0.46 * q * edge(a), turn = a + (rnd() - 0.5) * 1.8, back = 0.3 + 0.35 * rnd(), high = Math.min(0.3, flat * (0.62 + 0.36 * rnd())), s = high * 0.52, z = top(q) * (0.85 + 0.6 * rnd()) - high * 0.6, side: V3 = [-Math.sin(turn), Math.cos(turn), 0], tone = 1.05 + 0.4 * rnd();
+      const at = (k: number, h: number): V3 => [Math.cos(a) * r + side[0] * k * s - Math.cos(turn) * h * back * high, Math.sin(a) * r + side[1] * k * s - Math.sin(turn) * h * back * high, z + h * high];
+      const n = unit([Math.cos(turn), Math.sin(turn), 0.55]), lit = (k: number): V3 => [tint[0] * k, tint[1] * k, tint[2] * k];
+      const first = this.m.bark.length; this.put([at(-1, 0), at(1, 0), at(1, 1), at(-1, 1)].map(([x, y, w]): V3 => [x, y, Math.max(0.02, (w / flat) * share)]), Array(4).fill(n), [lit(tone * 0.6), lit(tone * 0.6), lit(tone * 1.1), lit(tone * 1.1)], sprigUv(kinds[(i + 1) % kinds.length]), [0, 1, 2, 0, 2, 3]); this.m.bark.fill(own, first);
+    }
+    return this;
+  }
+  /** Flower spikes standing out of the leaves, each a card seen from both sides. */
+  spikes(count: number, half: number): this {
+    let seed = 19; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < count; i++) {
+      const a = i * 2.39996, r = 0.42 * Math.sqrt((i + 0.5) / count), t = rnd() * 6.28, z0 = 0.35, z1 = 0.88 + 0.22 * rnd() - 0.25 * r, l = 0.08 * r / 0.42, x = Math.cos(a), y = Math.sin(a), wx = Math.cos(t) * half, wy = Math.sin(t) * half, tone = 0.85 + 0.35 * rnd(), first = this.m.bark.length;
+      this.put([[x * r - wx, y * r - wy, z0], [x * r + wx, y * r + wy, z0], [x * (r + l) + wx, y * (r + l) + wy, z1], [x * (r + l) - wx, y * (r + l) - wy, z1]], Array(4).fill([x * 0.5, y * 0.5, 1]), [0.85, 0.85, 1.1, 1.1].map(k => [tone * k, tone * k, tone * k] as V3), sprigUv('spike'), [0, 1, 2, 0, 2, 3], true); this.m.bark.fill(0, first);
+    }
+    return this;
+  }
+  /** Heads of small flowers just over the leaves. */
+  heads(count: number, size: number, top: number): this {
+    let seed = 43; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < count; i++) {
+      const h = 0.25 + 0.72 * ((i * 0.618 + 0.3) % 1), w = Math.sqrt(1 - h * h), a = i * 2.39996 + rnd(), at: V3 = [Math.cos(a) * w * 0.53, Math.sin(a) * w * 0.53, top * (0.62 + 0.5 * h)], out = unit([Math.cos(a) * w * 0.8, Math.sin(a) * w * 0.8, h + 0.5]), u = unit([out[1], -out[0], 0]), v: V3 = [out[1] * u[2] - out[2] * u[1], out[2] * u[0] - out[0] * u[2], out[0] * u[1] - out[1] * u[0]], s = size * (0.7 + 0.6 * rnd()), spin = rnd() * 6.28, tone = 0.95 + 0.25 * rnd();
+      const corner = (p: number, q: number): V3 => { const c = p * Math.cos(spin) - q * Math.sin(spin), d = p * Math.sin(spin) + q * Math.cos(spin); return [0, 1, 2].map(k => at[k] + s * (u[k] * c + v[k] * d)) as V3; };
+      this.card([corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], out, [tone, tone, tone], sprigUv(i % 3 ? 'blossom' : 'single'), 0);
+    }
+    return this;
+  }
+  /** A tussock: long blades arching out from one foot, pale to the tip. */
+  tussock(tufts: number, count: number, wide: number, parts: number): this {
+    let seed = 71; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let i = 0; i < tufts; i++) {
+      // Whole tufts, some upright through the middle, some leaning out.
+      const a = i * 2.39996, c = Math.cos(a), q = Math.sin(a), lean = i % 3 ? 0.35 + 0.25 * rnd() : 0, high = (1.02 - 0.25 * lean) * (0.85 + 0.2 * rnd()), half = 0.34 + 0.08 * rnd(), at = (k: number, h: number): V3 => [-q * k * half + c * (0.06 + h * lean * 0.75), c * k * half + q * (0.06 + h * lean * 0.75), h * high];
+      this.put([at(-1, 0), at(1, 0), at(1, 1), at(-1, 1)], Array(4).fill([c * 0.4, q * 0.4, 1]), [0.7, 0.7, 1.3, 1.3].map(k => [k * SUNLIT[0], k * SUNLIT[1], k * SUNLIT[2]] as V3), sprigUv('blades'), [0, 1, 2, 0, 2, 3], true);
+    }
+    for (let i = 0; i < count; i++) {
+      const a = i * 2.39996 + rnd() * 0.7, k = Math.sqrt((i + 0.5) / count), tone = 0.8 + 0.6 * rnd(), p = blade([Math.cos(a) * 0.2 * k, Math.sin(a) * 0.2 * k, 0], a, 0.1 + 0.38 * k, 1.36 - 0.4 * k * (0.7 + 0.6 * rnd()), wide, 0.2 + 0.34 * k, parts);
+      this.put(p, p.map(() => [Math.cos(a) * 0.5, Math.sin(a) * 0.5, 1]), p.map(q => { const l = tone * (0.4 + 0.85 * Math.min(1, q[2])); return [l * SUNLIT[0], l * SUNLIT[1], l * SUNLIT[2]]; }), p.map(() => [WHITE_UV, WHITE_UV]), p.map((_, i) => i));
     }
     return this;
   }
@@ -296,15 +341,31 @@ TUFTS.forEach((id, i) => { for (const lo of [false, true]) {
   meshes.set(`${id}/${lo ? 'far' : 'near'}`, b.m); line(`${id}/${lo ? 'far' : 'near'}`, b.m.index.length / 3, tuftModel(id, lo).triangles);
 } });
 
-// The city's own beds and hedges (planting/plantingModels.ts): 1 wide and 1 high, tinted by the bed. The widest level stays ours.
-for (const id of ['bush0', 'bush1', 'mound', 'flower', 'hedge'] as const) for (const lod of ['near', 'mid'] as const) {
-  // The leaves of a flowering mound are always green: its colour is the flowers'.
-  const b = new Bed(id === 'flower' ? 1 : 0), far = lod === 'mid', t = id === 'bush1' ? 2 : id === 'mound' || id === 'flower' ? 4 : 0;
+// The city's own beds and hedges (planting/plantingModels.ts, species.ts): 1 wide and 1 high, tinted by the species. The widest level stays ours.
+for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
+  // The leaves of a flowering plant are always green: its colour is the flowers'.
+  const flowers = id === 'bloom' || id === 'spike', b = new Bed(flowers ? 1 : 0), far = lod === 'mid', sides = far ? 5 : 8, leaf = lin(id === 'spike' ? '#7f9a74' : '#7f9c5e').map((v, k) => v * SUNLIT[k]) as V3;
   // A piece is 1 m of a hedge, about 0.6 m deep and 0.85 m high, and stands a quarter into the next: its ends are hardly seen.
   if (id === 'hedge') b.hedge(0.5, 0.48, 0.98, [1, 0.6, 0.85], { ...(far ? { every: 0.09, size: 0.15, leaf: 0.45 } : { every: 0.016, size: 0.082 }), ends: 0.3, own: 0.5 });
-  else b.core([0, 0, 0.45], [0.34, 0.34, 0.4], GREEN.mid, 0.34, far ? 5 : 8).grow(BUSH, [0, 0, 0.5], [0.52, 0.52, 0.52], GREEN.mid, { keep: far ? 9 : 4, card: far ? 2.2 : 1.55, turn: t });
-  if (id === 'flower') b.faces(lod);
+  else if (id === 'tussock') b.tussock(far ? 5 : 11, far ? 8 : 40, far ? 0.02 : 0.008, far ? 2 : 3);
+  else {
+    const top = id === 'spike' ? 0.5 : id === 'bloom' ? 0.94 : 1, big = id === 'bush0' || id === 'bush1', kinds: Sprig[] = id === 'bush1' ? ['broad'] : id === 'bloom' ? ['lobed'] : ['small'];
+    // How high the plant is for its width: species.ts and PLANT_SPEC have leaves at a third, flowers and shrubs at about half.
+    const flat = id === 'leafy' ? 0.33 : id === 'bloom' || id === 'spike' ? 0.45 : 0.6;
+    b.core([0, 0, 0.3 * top], [0.4, 0.4, 0.4 * top], id === 'spike' ? '#8ea67c' : '#86a95a', 0.6, sides, kinds[0]);
+    if (big) b.cover(kinds, far ? 22 : 92, far ? 0.18 : 0.1, flat, far ? 7 : 26, 0, SUNLIT);
+    else b.cover(kinds, far ? 14 : 40, far ? 0.2 : 0.135, flat * top, far ? 7 : 20, flowers ? 1 : 0, flowers ? leaf : SUNLIT, top);
+    if (id === 'spike') b.spikes(far ? 16 : 46, far ? 0.036 : 0.02);
+    if (id === 'bloom') b.heads(far ? 9 : 22, far ? 0.06 : 0.042, top);
+  }
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
+}
+// Plants in pots (freePlants/housePlants.ts, modelPlants.ts).
+for (const id of ['mound', 'flower'] as const) for (const lod of id === 'mound' ? (['near', 'mid'] as const) : (['near'] as const)) {
+  const flower = id === 'flower', b = new Bed(flower ? 1 : 0), far = lod === 'mid', leaf = lin('#7f9c5e').map((v, k) => v * SUNLIT[k]) as V3;
+  b.core([0, 0, 0.36], [0.36, 0.36, 0.42], GREEN.mid, 0.46, far ? 5 : 8, 'small').cover(['small', 'lobed'], far ? 14 : 44, far ? 0.27 : 0.17, 0.9, far ? 3 : 10, flower ? 1 : 0, flower ? leaf : SUNLIT);
+  if (flower) b.heads(26, 0.07, 1);
+  meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, 0);
 }
 
 // The hedge of a café planter (engine/terraceLayer.ts), 0.95 x 0.45 x 0.46 m, seen from close by.

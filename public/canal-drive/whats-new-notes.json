@@ -1153,6 +1153,64 @@
     },
     {
       "date": "2026-12-26",
+      "title": "Climbing plants cover their wall again",
+      "text": "Ivy, wisteria and other plants on house walls are one mass of small leaves. Since yesterday they showed as level rows of little bushes with bare wall in between, on about 42,000 stretches of wall across the city.",
+      "where": [
+        4.9042,
+        52.37288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-climbers-before.jpg",
+          "alt": "A corner house with level rows of separate small bushes on its wall",
+          "caption": "Oude Waal — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.33,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-climbers-after.jpg",
+          "alt": "The same corner house with one closed mass of dark green leaves around its yellow windows",
+          "caption": "Oude Waal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Beds hold the plants Amsterdam really uses",
+      "text": "The city's 33,886 planting beds are filled from Amsterdam's own plant lists: cranesbill, lady's mantle, lavender, catmint, grasses and daylilies in patches, with snowberry, cotoneaster and laurel among the shrubs. Flowers are fewer and softer in colour. The city's register names the kind of bed but not the plants, so which one stands where is our pick, in the proportions that 177 beds show on street photos. The soil of every bed is one dark surface, hedges lean with their slope, and lawns show blades of grass up close.",
+      "where": [
+        4.94507,
+        52.35266
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-planted-beds-before.jpg",
+          "alt": "Flat five-cornered flowers over leaves on blurred green squares",
+          "caption": "Archimedesplantsoen — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.55,
+              0.9,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planted-beds-after.jpg",
+          "alt": "Closed low plants with small leaves, tufts of woodrush and a row of violet flower spikes before a clipped hedge",
+          "caption": "Archimedesplantsoen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
       "where": [
