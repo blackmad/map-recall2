@@ -12,6 +12,9 @@
 - City's cliffs (`check:deck-cliffs`): 268 to 257.
 - **The wedge in a sharp bend.** Two pieces that meet at an angle leave an open wedge on the outside of the bend. At the Vertrekpassage (52.308137, 4.7634; 21 degrees) that was a
   hole of 10 m2 in the pavement. Each piece now draws its half of the wedge and holds its level there (`joinTurns`). -10_-7: `shard` 38 before, 35 now.
+- **Sky through the slab.** From below there was a slot 1 m wide right across the road at every joint: the kit asks for stations strictly inside an opening, so each slab lost its
+  underside over its last 0.5 m. The old guessed pier hid the one over the Basisweg (52.3917, 4.8184, looking north) until the real pillars came. The opening now runs a centimetre
+  past both ends (`SLAB_PAST_M`), the underside draws its half of the wedge too (`joinWedge`), and `check:deck-joints` looks up at every joint: 172 with sky before, none now.
 
 ## 2026-12-26: Viaducts stand on their pillars
 

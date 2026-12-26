@@ -1,11 +1,11 @@
 // Decks at their measured levels for bridge ways that crossed a street without one (stackDecks.ts, stage-stack-decks.ts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { measuredDeckTop } from './decks.js';
+import { measuredDeckBody, measuredDeckTop } from './decks.js';
 import { STACK_DECKS, STACK_FLOORS, placeStackDecks, stackDeckProfile, HELD_END_M } from './stackDecks.js';
 import { GroundSurface, type Vec2 } from './surface.js';
 import { toLocal } from './gameFrame.js';
-import { dropAt, jointsOf } from '../../../scripts/own-ground/check-deck-joints.js';
+import { dropAt, jointsOf, reachAt, skyAt } from '../../../scripts/own-ground/check-deck-joints.js';
 import { pathLevel, robustAt, runsOf, simplify } from '../../../scripts/own-ground/stage-stack-decks.js';
 
 const place = (p: number[][], datum = 0) => placeStackDecks({ decks: [{ id: '1-0', p }] }, q => q as unknown as Vec2, datum)[0];
@@ -87,6 +87,8 @@ test('two pieces of a deck that meet hold the level on the line between them, an
     for (const d of placeStackDecks({ decks: STACK_DECKS.decks.filter(q => q.id === j.a || q.id === j.b) }, p => toLocal(p[0], p[1]) as Vec2, 0)) { const p = stackDeckProfile(d, flat)!; p.halfWidth.fill(8); p.bbox = [p.bbox[0] - 8, p.bbox[1] - 8, p.bbox[2] + 8, p.bbox[3] + 8]; s.addDeck(p, flat); }
     assert.equal(s.decks.length, 2, id);
     assert.deepEqual(dropAt(j, s.height, flat), { wide: 0, deep: 0 }, id);
+    // The Vertrekpassage's bend and the straight joints alike: a rider below looks up at a slab, not at a slot of sky (2026-12-26).
+    assert.equal(skyAt(j, s.decks.map(d => measuredDeckBody(d, flat, () => false, -0.4, s.height)), reachAt(j, s.decks)), 0, `${id}: the slab's underside`);
     const on = s.height(j.at[0], j.at[1]), near = s.height(j.at[0] - j.along[0], j.at[1] - j.along[1]);
     assert.ok(Math.abs(on - near) < 0.12, `${id}: ${on} on the line, ${near} a metre before it`);
     assert.equal(s.gridWeight(j.at[0], j.at[1]), 1, 'the drawn ground takes the deck there too');
