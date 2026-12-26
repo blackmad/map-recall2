@@ -1,14 +1,15 @@
 # Canal Recall — what is built
 
-## Eight building faults from the picture check, and dark boards for arched windows in 57 rows (2026-12-26)
+## Eight building faults from the picture check, and dark boards for arched windows in 53 old rows (2026-12-26)
 
 - **Dark board where the photo has arched glass:** the old Overtoom, Admiraal de Ruijterweg, Sarphatistraat and Spaarndammerstraat rows drew the light over a door as a flat slate half disc on the wall. `arches` (`amsterdam-1910-row.ts`)
-  and `fan` (`overtoom-200-builder.ts`) now cut a real arched hole and put glass with bars in it (`archedLight`); a `Piece` can hand its holes to the wall (`opens`). A hole that meets the door's own hole breaks the wall, so the glass starts 6 cm above it.
+  and `fan` (`overtoom-200-builder.ts`) now cut a real arched hole and put glass with bars in it (`archedLight`); a `Piece` can hand its holes to the wall (`opens`). A hole that meets the door's own hole breaks the wall, so the glass starts 6 cm above it. A light higher than the ground storey is cut into the wall above it.
 - **Windows hung on the brick behind a white bay:** the front of a boarded bay in the `white` colour counts as a window, so its panes were measured against the brick behind it. Those bays use `blue` (off-white there) with slot `stucco`. Boards beside the glass: `side` in `bay()`.
 - **Zaandijkstraat school:** glass bays to the ground, doors at both ends, and the 7.7 m garden wall in the 4 m gap beside the old school; that school's red is softer.
 - **Cafe Hoppe** was a flat drawn front and is a model now (`cafe-hoppe`). **Letters on drawn fronts** (`landmarkFronts.ts`) were blocks; they are drawn with `pixelFont.ts`.
 - **Eosstraat gate:** a door in `photo-doors.ts` can be `boarded` (red to the top of the arch, no glass) and can say which colour of gate it replaces (`drawnAs`).
-- **Also:** real windows above the doors of Overtoom 213, and the flicker in seventeen or more of these rows is resolved in the model (`resolve-models.ts`). The stair windows on Lauernessestraat belong to the post-war lane.
+- **Also:** real windows above the doors of Overtoom 213, and the flicker in 31 of these rows is resolved in the model (`resolve-models.ts`). The stair windows on Lauernessestraat belong to the post-war lane.
+
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
 - **Taibah mosque:** the 57 tall narrow windows on its towers were glass boxes standing 10 cm out of the shafts. The lower shafts are now eight flat walls with real openings, the glass 10 cm back
