@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The blue route line stays on the street",
+      "text": "On many streets the blue line that shows your route ran beside the road: on the Prinsengracht over the pavement and the doorsteps, on the Quellijnstraat along the flower beds. It followed a map whose middle line is not always in the middle. Now it keeps to the middle of the street as the city measured it, everywhere in Amsterdam.",
+      "where": [
+        4.8934,
+        52.36178
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-route-line-prins-before.jpg",
+          "alt": "The blue route line lies on the pavement, over the doorsteps of the canal houses",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.65,
+              0.5,
+              0.3,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-route-line-prins-after.jpg",
+          "alt": "The blue route line runs down the middle of the brick street along the canal",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [

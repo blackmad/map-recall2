@@ -66,6 +66,7 @@ import { cellTileGrid, type CellTile } from './cellTiles.js';
 import { inTouchRing, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM } from '../engine/worldStreamer.js';
 import { farBlockCells, farBlocksWithin, farRadiusM, horizonReachM, FAR_KEEP_M, FAR_STEP_M, type BuiltFar } from './farRing.js';
 import { LIFT, routeRibbon } from './streets.js';
+import { RouteCentre } from '../routing/routeCentre.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
 import { finishedGroundFlag } from './finishedGround.js';
@@ -618,6 +619,8 @@ export class OwnGround {
   private clipFromLocal: Float64Array | null = null;
   private overlays: { route: any; casing: any; highlight: any; destination: any } = { route: null, casing: null, highlight: null, destination: null };
   private routeLine: Vec2[] | null = null;
+  /** Moves the drawn line to the middle of the surveyed street (routing/routeCentre.ts); `load` gives it the extract. */
+  private routeCentre = new RouteCentre();
   private highlightLines: Vec2[][] | null = null;
   private destination: Vec2 | null = null;
   private overlayRevision = -1;
@@ -698,7 +701,8 @@ export class OwnGround {
     const early = groundEarlyWorkersFlag();
     const count = groundWorkersFlag(this.opts.workers || defaultGroundWorkers(this.opts.detail, repeatedLoad()));
     this.store = new GroundStore(httpFetchBytes(root), storeOptions);
-    const gen = this.gen;
+    const gen = this.gen, fetchBytes = httpFetchBytes(root);
+    this.routeCentre = new RouteCentre(async path => JSON.parse(new TextDecoder().decode(await fetchBytes(path))) as unknown, () => { this.overlayDirty = true; this.host.repaint(); });
     if (early) this.startWorkers(root, true, count);
     await this.store.init();
     if (gen !== this.gen) return;
@@ -2181,7 +2185,7 @@ export class OwnGround {
     this.overlayDirty = false;
     this.overlayRevision = this.surfaceRevision;
     const H = this.store.surface.height;
-    const routeNear = this.routeLine ? this.clipToResident(this.routeLine) : [];
+    const routeNear = this.routeLine ? this.clipToResident(this.routeLine).map(l => this.routeCentre.line(l)) : [];
     this.setOverlay('casing', merge(routeNear.map(l => routeRibbon(l, H, 2.6, LIFT.route - 0.01))), this.base.routeCasing, 3);
     this.setOverlay('route', merge(routeNear.map(l => routeRibbon(l, H, 1.6, LIFT.route))), this.base.route, 4);
     const lights = this.highlightLines ? this.highlightLines.flatMap(l => this.clipToResident(l)) : [];
