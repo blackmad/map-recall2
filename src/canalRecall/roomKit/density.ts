@@ -4,7 +4,9 @@
  * the floor that hold goods; the rest is bare wall, a picture, a plant or one short shelf, and open floor (layout.ts). A
  * toko or an ironmonger is packed, a grocer full, a boutique airy, a waiting room nearly empty.
  */
+import type { Trade } from './common.js';
 import type { Kind } from './plans.js';
+import type { PosterName } from './shopArt.js';
 
 export const FILL: Readonly<Record<Kind, number>> = {
   dental: 0.3, practice: 0.35, tanning: 0.45, massage: 0.45, vacant: 1, redLight: 1, laundry: 0.7, office: 0.5, telecom: 0.5, hotel: 0.55,
@@ -24,4 +26,12 @@ export function filled(i: number, n: number, fill: number, from: number): boolea
 const WAIT = ['any-rest-picture', 'any-rest-bare', 'any-rest-hills', 'any-rest-plant', 'any-rest-print'], SHOP = ['any-rest-shelf', 'any-rest-print', 'any-rest-bare', 'any-rest-hills'], STORE = ['any-rest-shelf', 'any-rest-bare'];
 const WAITING = new Set<Kind>(['dental', 'practice', 'tanning', 'massage', 'office', 'telecom', 'hotel', 'gallery', 'cafe', 'coffeeBar', 'coffeeshop', 'takeaway', 'doner', 'snackWall', 'iceCream', 'warung', 'hairdresser', 'beautySalon', 'tattoo', 'gym', 'pianos', 'daycare', 'laundry', 'jeweller', 'furniture', 'bedroom']);
 const PLAIN = new Set<Kind>(['albertHeijn', 'supermarket', 'discounter', 'organicShop', 'grocery', 'toko', 'greengrocer', 'hardware', 'discount', 'department', 'drugstore', 'butcher', 'fishmonger', 'bikes', 'garage']);
-export const restsOf = (kind: Kind): readonly string[] => (WAITING.has(kind) ? WAIT : PLAIN.has(kind) ? STORE : SHOP);
+/** Trades with something to put on the wall: a poster of their own takes every other open place (shopArt.ts; all invented). */
+const POSTERED: Partial<Record<Kind, readonly [PosterName, PosterName]>> = {
+  hairdresser: ['barber', 'jazz'], bikes: ['cyclist', 'alps'], gym: ['swimmer', 'cyclist'], cheeseShop: ['kaas', 'wijn'], wineShop: ['wijn', 'jazz'], florist: ['bloemen', 'sea'], iceCream: ['ijs', 'sea'],
+  coffeeBar: ['koffie', 'city'], roastery: ['koffie', 'alps'], hotel: ['alps', 'city'], records: ['vinyl', 'jazz'], guitars: ['guitar', 'jazz'], instruments: ['jazz', 'theater'], books: ['theater', 'cinema'], cards: ['bloemen', 'city'], tattoo: ['guitar', 'vinyl'],
+};
+/** The poster file a trade also loads. */
+export const posterPacks = (kind: Kind): readonly Trade[] => (POSTERED[kind] ? ['posters'] : []);
+const baseRests = (kind: Kind): readonly string[] => (WAITING.has(kind) ? WAIT : PLAIN.has(kind) ? STORE : SHOP);
+export const restsOf = (kind: Kind): readonly string[] => { const base = baseRests(kind), own = POSTERED[kind]; return own ? [`posters-${own[0]}`, base[0], `posters-${own[1]}`, 'any-rest-bare'] : base; };

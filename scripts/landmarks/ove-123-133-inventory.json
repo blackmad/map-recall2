@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-123-133",
+ "pand": "0363100012160306",
+ "brief": "scripts/landmarks/overtoom-109-builder.ts",
+ "signature": [
+  "scrolled-gables",
+  "white-corner-bay",
+  "white-courses",
+  "hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 339,
+   "lengthM": 31.9,
+   "centre": [
+    4.8733865,
+    52.3621078
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01667",
+   "capturedAt": "2025-07-31T07:44:57Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "scrolled-gables",
+     "kind": "other",
+     "where": "scrolled gables with a round window over white bands in red brick",
+     "approxSizeM": [
+      3.4,
+      3
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01667",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-corner-bay",
+     "kind": "other",
+     "where": "narrow white front at the cut-off corner",
+     "approxSizeM": [
+      1.2,
+      10
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01667",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white stone courses between the windows",
+     "approxSizeM": [
+      6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01667",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01667",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01667",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

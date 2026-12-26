@@ -1,0 +1,38 @@
+{
+ "id": "laurenskerk-weesp",
+ "name": "Grote of Sint-Laurenskerk, Nieuwstraat 31, Weesp",
+ "heightMetres": 43.6,
+ "galleryView": {
+  "yawDeg": 285,
+  "pitchDeg": 10
+ },
+ "bagYear": 1462,
+ "surveyedSource": "BAG pand 0457100000054845 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0457100000054845 Laurenskerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#84645a",
+  "greyBrick": "#6b5f5a",
+  "stone": "#a59c8c",
+  "white": "#d9d3b8",
+  "glass": "#5a666c",
+  "dark": "#25282b",
+  "slate": "#5b5f66",
+  "concrete": "#74777a",
+  "red": "#8f5a45",
+  "gold": "#c39a3f",
+  "blue": "#26303f",
+  "bronze": "#2b3030"
+ },
+ "attribution": {
+  "title": "Grote of Sint-Laurenskerk, Nieuwstraat 31, Weesp",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  5.04211,
+  52.307252
+ ]
+}
