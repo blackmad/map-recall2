@@ -22807,8 +22807,18 @@
       "dateSource": "asset-update"
     },
     "augustinuskerk-amstelveenseweg": {
-      "updatedAt": "2026-12-26T02:12:28.673Z",
-      "version": "85f54130bd34461c",
+      "updatedAt": "2026-12-26T02:56:51.609Z",
+      "version": "c38822632e653455",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-amstelveenseweg.lod1": {
+      "updatedAt": "2026-12-26T02:15:51.645Z",
+      "version": "95aa4f96a9c9239c",
+      "dateSource": "asset-update"
+    },
+    "augustinuskerk-amstelveenseweg.lod2": {
+      "updatedAt": "2026-12-26T02:15:55.893Z",
+      "version": "4d23cee4bfa3577d",
       "dateSource": "asset-update"
     },
     "augustinuskerk-nieuwendam": {
@@ -22921,6 +22931,16 @@
       "version": "aa544bf4613869d2",
       "dateSource": "asset-update"
     },
+    "evangelisch-centrum-oost.lod1": {
+      "updatedAt": "2026-12-26T02:15:51.401Z",
+      "version": "68b5c10a75952ac6",
+      "dateSource": "asset-update"
+    },
+    "evangelisch-centrum-oost.lod2": {
+      "updatedAt": "2026-12-26T02:15:55.065Z",
+      "version": "cc1fd60ea6c2bddf",
+      "dateSource": "asset-update"
+    },
     "fons-vitae-lyceum": {
       "updatedAt": "2026-12-25T18:51:12.208Z",
       "version": "fe1ed2b1f1a40cda",
@@ -22997,8 +23017,18 @@
       "dateSource": "asset-update"
     },
     "maranathakerk": {
-      "updatedAt": "2026-12-26T01:56:58.013Z",
-      "version": "cb0a45fea9212072",
+      "updatedAt": "2026-12-26T02:56:33.629Z",
+      "version": "639fa99d317da8e9",
+      "dateSource": "asset-update"
+    },
+    "maranathakerk.lod1": {
+      "updatedAt": "2026-12-26T02:15:51.533Z",
+      "version": "cd255a9d0ab8ffb8",
+      "dateSource": "asset-update"
+    },
+    "maranathakerk.lod2": {
+      "updatedAt": "2026-12-26T02:15:55.421Z",
+      "version": "1c1ebf43a55f2f74",
       "dateSource": "asset-update"
     },
     "metis-montessori-mauritskade": {
@@ -23199,6 +23229,11 @@
     "weteringkerk": {
       "updatedAt": "2026-12-26T02:13:29.729Z",
       "version": "8a72c0a086d4511a",
+      "dateSource": "asset-update"
+    },
+    "weteringkerk.lod2": {
+      "updatedAt": "2026-12-26T02:15:56.185Z",
+      "version": "916e103c46abbe70",
       "dateSource": "asset-update"
     },
     "zunderdorp-church": {
