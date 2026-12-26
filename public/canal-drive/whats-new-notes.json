@@ -2,35 +2,6 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
-      "date": "2026-12-25",
-      "title": "Buildings no longer hang in the air while a place loads",
-      "text": "Hand-made buildings waited until a whole square kilometre around them was finished before they came down to their street. The fire station of Driemond hung 2.6 metres up for more than a minute in a slow test. They now stand in place as soon as the height of their own street is known.",
-      "where": [
-        5.019412,
-        52.307
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-models-stand-early-before.jpg",
-          "alt": "The fire station of Driemond hanging above the bank with daylight under it",
-          "caption": "Fire station, Driemond — Before",
-          "guard": {
-            "target": [
-              0.18,
-              0.2,
-              0.65,
-              0.45
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-models-stand-early-after.jpg",
-          "alt": "The same fire station standing on the bank",
-          "caption": "Fire station, Driemond — After"
-        }
-      ]
-    },
-    {
       "date": "2026-12-26",
       "title": "The sheds round the Minervahaven get their own walls",
       "text": "The older halls of the Danzigerbocht, Rigakade and Archangelkade were plain boxes with the same windows. Each is now built from street photos: painted gables, ribbed sheet, orange and yellow gates, dark window boxes. With the offices of this morning, every building round the Minervahaven has its own model.",
@@ -1251,6 +1222,35 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Buildings no longer hang in the air while a place loads",
+      "text": "Hand-made buildings waited until a whole square kilometre around them was finished before they came down to their street. The fire station of Driemond hung 2.6 metres up for more than a minute in a slow test. They now stand in place as soon as the height of their own street is known.",
+      "where": [
+        5.019412,
+        52.307
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-models-stand-early-before.jpg",
+          "alt": "The fire station of Driemond hanging above the bank with daylight under it",
+          "caption": "Fire station, Driemond — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.2,
+              0.65,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-models-stand-early-after.jpg",
+          "alt": "The same fire station standing on the bank",
+          "caption": "Fire station, Driemond — After"
         }
       ]
     },
