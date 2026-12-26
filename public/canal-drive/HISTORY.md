@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## The blue route line keeps to the middle of the street (2026-12-26)
+
+- **Fault:** on the Quellijnstraat (52.35690, 4.88768) the edge of the route line went under the kerb and into the planted beds. Found on a ride by another session.
+- **Cause:** the line was drawn along OpenStreetMap's middle line of the street. That lies up to a few metres beside the middle of the street as surveyed, which is what the ground draws. The Quellijnstraat is
+  3.5 m wide between its beds, the line with its edge 2.6 m, so a metre is too much. On the Prinsengracht (52.36170, 4.8938) it lay 3.3 m off, among the parked cars, and on a wide road it can lie on the island.
+- **Repair** (`src/canalRecall/routing/routeCentre.ts`, `npm run build:route-centre`): every 4 m along all streets that are ridden, the builder looks across the surveyed street and says how far the line must step
+  aside to have 1.75 m of room on both sides, or to lie in the middle where there is less. It settles a whole street at once, so that the line does not swing back at each crossing or hop between two lanes; at most 4 m,
+  and never off a cycle path onto a wider road beside it. The game moves the drawn line by that (`gameGround.ts`), with files per square kilometre of about 2 KB. Riding, steering and the choice of route are unchanged.
+- **Citywide:** 1,366 of 3,882 km of street get a step, 250 km of them of more than a metre.
+- `npm run check:route-centre` is in the gate: it fails when more than ten squares no longer agree with the survey. Run the builder after a change to roads-v1.
+
 ## A door opens at every delivery (2026-12-26)
 
 - **Why:** David, 26 Dec, on a better ending for deliveries (someone opens the door, takes the oliebollen and says one line about their street): "sure try it". Before, a figure far off waved and said one of
