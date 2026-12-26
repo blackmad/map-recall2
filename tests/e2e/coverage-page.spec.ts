@@ -31,6 +31,8 @@ test('coverage map: buurt panels list faces, types, designs, or say there is not
   await expect(panel.locator('#sec-models')).not.toContainText('chunk-face-bilder-081118-155417');
   // Placed models: per-house recipes link to their street-survey entry; any shipped photo decodes.
   await expect(panel.locator('#sec-models a[href="street-surveys.html#ordinary-0363100012081118"]')).toHaveCount(1);
+  await expect(panel.locator('#sec-models .ph')).toHaveCount(0);
+  await expect(panel.locator('#sec-models .cell').first()).toHaveCSS('background-image', /coverage-v1\/models\/.+\.webp/);
   const modelImgs = panel.locator('#sec-models img');
   for (const img of await modelImgs.all()) await img.scrollIntoViewIfNeeded(), await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(50);
   expect(await overflow(page)).toBeLessThanOrEqual(0);
@@ -48,21 +50,21 @@ test('coverage map: buurt panels list faces, types, designs, or say there is not
   if (SHOTS) await shots(page, info.project.name, 'tuindorp-amstelstation');
 
   // A buurt with nothing says so and names the next generator candidate; search by name reaches it.
-  await page.locator('#search').fill('Paramariboplein e.o. (ER02)');
+  await page.locator('#search').fill('Westlandgrachtbuurt (KA01)');
   await page.locator('#search').dispatchEvent('change');
-  await expect(panel.locator('h2')).toHaveText('Paramariboplein e.o.');
+  await expect(panel.locator('h2')).toHaveText('Westlandgrachtbuurt');
   await expect(panel.locator('.empty')).toContainText('Nothing yet');
   await expect(panel.locator('.empty .cand')).toContainText(/Next suggested repeat group: \d+–\d+ m wide × \d+–\d+ m high, built \d{4}–\d{4}: \d+ buildings/);
   expect(await overflow(page)).toBeLessThanOrEqual(0);
-  if (SHOTS) await shots(page, info.project.name, 'paramariboplein');
+  if (SHOTS) await shots(page, info.project.name, 'westlandgracht');
 
-  // Clicking (or tapping, on the phone) the map selects the buurt under the pointer: the city centre, not Paramariboplein e.o.
+  // Clicking (or tapping, on the phone) the map selects the buurt under the pointer: the city centre, not the Westlandgracht
   const map = page.locator('#map');
   await map.scrollIntoViewIfNeeded();
   const box = (await map.boundingBox())!;
   const at = { x: box.width / 2, y: box.height / 2 };
   if (info.project.name === 'iphone') await map.tap({ position: at }); else await map.click({ position: at });
-  await expect.poll(() => page.evaluate(() => (window as any).coveragePage.selected)).not.toBe('ER02');
+  await expect.poll(() => page.evaluate(() => (window as any).coveragePage.selected)).not.toBe('KA01');
 });
 
 // User 2026-10-16: "are there any buurts that have their own look/style? could we highlight those and see some examples
