@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Three buildings by the Dam get their live shops (2026-12-26)
+
+- Radisson Blu (0363100012171180), The Sting's (0363100012165128) and Hotel de l'Europe (0363100012168170) had been held back from the live shop fronts, because `check:bare-fronts` then counts
+  63 `stepWalls` on tile 8414/5384 where 58 were allowed. David said yes to 63 on a card (2026-12-25). None of the five is a new fault, see "Coffeeshop Rusland back on its own side of the street".
+- In the same tile the fronts in short steps go from 10 to 6, and that ceiling comes down with them. The list of held fronts in `scripts/storefronts/build-live.ts` is gone.
 ## Gaps and flicker measured from the bike (2026-12-25)
 
 - **Why:** David wants the gap, cut-in and flicker complaints to end for good. The checks we had look from above or at three tiles, and passed while riders saw faults.
