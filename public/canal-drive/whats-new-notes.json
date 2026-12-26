@@ -3,6 +3,162 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Shop doors stand on their step",
+      "text": "The door of many shops hung a little above the street, with a strip of the shop's floor showing in front of it. The door now stands on a doorstep as high as the floor inside, and the step reaches down to the street.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-door-step-before.jpg",
+          "alt": "A yoga studio's door with a loose strip of wooden floor before its foot and a dark gap under it",
+          "caption": "Yoga studio — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.7,
+              0.3,
+              0.17
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-door-step-after.jpg",
+          "alt": "The same door on a closed doorstep",
+          "caption": "Yoga studio — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more made-up white blocks beside windows",
+      "text": "About 4,900 older houses had a ladder of small white blocks up both sides of every window. The game had guessed them; street photos of a sample of those houses show no such blocks. They are gone across the city, and the plain stone above and below the windows stays.",
+      "where": [
+        4.88805,
+        52.37721
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-window-blocks-before.jpg",
+          "alt": "A brick house with small white blocks up both sides of each window",
+          "caption": "Keizersgracht near the Herenstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.05,
+              0.16,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-window-blocks-after.jpg",
+          "alt": "The same house with plain brick beside the windows",
+          "caption": "Keizersgracht near the Herenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A glass stairwell on the Haarlemmerdijk",
+      "text": "The narrow strip between two houses at Haarlemmerdijk 51-53 is a stairwell of glass. It was drawn as a dark wall with a grid on it and now has its panes. The stair strips of the old court building at Parnassusweg 220 had the same fault and are glass too.",
+      "where": [
+        4.88787,
+        52.38222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-glass-stair-before.jpg",
+          "alt": "A dark strip with a grey grid between a red and a black house",
+          "caption": "Haarlemmerdijk 51-53 — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.02,
+              0.4,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-glass-stair-after.jpg",
+          "alt": "The same strip with a glass pane on every floor",
+          "caption": "Haarlemmerdijk 51-53 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more gaps between houses",
+      "text": "On the Kinkerstraat you could look straight through a crack between two houses. The short side wall was missing where one front steps back. All 1,632 hand-made models were checked for this, and 46 cracks on 26 of them are closed. The rest follow once other work on those buildings is done.",
+      "where": [
+        4.866309,
+        52.365773
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-slit-vlietstraat-before.jpg",
+          "alt": "A brick block with an open crack from top to bottom",
+          "caption": "Vlietstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-vlietstraat-after.jpg",
+          "alt": "The same block with the crack closed",
+          "caption": "Vlietstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-kinkerstraat-before.jpg",
+          "alt": "Light between a grey and a brown house",
+          "caption": "Kinkerstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-kinkerstraat-after.jpg",
+          "alt": "The grey house closed against the brown one",
+          "caption": "Kinkerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The W139 sign can be read",
+      "text": "The red letters above the door of the art space on the Warmoesstraat ran into each other. They are now four clear box letters, drawn from the street photo.",
+      "where": [
+        4.89591,
+        52.37367
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-w139-sign-before.jpg",
+          "alt": "Red shapes above a door that run into each other",
+          "caption": "W139, Warmoesstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-w139-sign-after.jpg",
+          "alt": "W139 in clear red letters with white sides",
+          "caption": "W139, Warmoesstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Fewer names floating over the street",
+      "text": "About 820 names of little-known places no longer float over the street: daycares, playgrounds, gyms, community centres and small studios. You can still find places with the search, and shops keep the signs on their fronts.",
+      "where": [
+        4.887622,
+        52.383602
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-quiet-street-before.jpg",
+          "alt": "The name of a sculpture school floating over the street",
+          "caption": "Haarlemmer Houttuinen — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-quiet-street-after.jpg",
+          "alt": "The same street without the name",
+          "caption": "Haarlemmer Houttuinen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Hedges and geraniums that look planted",
       "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
       "where": [

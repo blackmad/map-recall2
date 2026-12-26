@@ -121,7 +121,8 @@ export function buildParnassusweg220(_w: number, _d: number, b: BuildingTools) {
       if (f.L > 2.5) {
         // slot back: the dark glazed stair strip; the entrance door at the foot of the east north slot
         const entry = s === 'E' && centreB(f) > 20;
-        const ops: Op[] = [{t0: f.L / 2 - 0.4, t1: f.L / 2 + 0.4, y0: entry ? 3.6 : 0.9, y1: TOP - 0.8, depth: 0.25, back: 'dark', rev: 'dark'}];
+        // the strip is glass on the photos of 2024 and 2025, not a black slit (ride note 9faef792)
+        const ops: Op[] = [{t0: f.L / 2 - 0.4, t1: f.L / 2 + 0.4, y0: entry ? 3.6 : 0.9, y1: TOP - 0.8, depth: DEPTH, ...W}];
         if (entry) ops.push({t0: 0.3, t1: f.L - 0.3, y0: 0.15, y1: 2.8, depth: 0.6, back: 'dark', rev: 'dark'});
         return {wall: 'concrete', ops, extra: entry ? (a, ff, k) => { entrance(a, ff); mullions(a, ff, k); } : undefined};
       }

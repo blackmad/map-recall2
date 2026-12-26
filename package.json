@@ -64,6 +64,7 @@
     "audit:landmark-filler": "node --max-old-space-size=8192 --import tsx scripts/audit-landmark-filler.ts --check",
     "test:geometry-audit": "node --import tsx --test src/canalRecall/landmarks/geometryAudit.test.ts",
     "test:face-resolver": "node --import tsx --test src/canalRecall/landmarks/faceResolver.test.ts scripts/landmarks/resolve-file.test.ts",
+    "check:model-slits": "node --import tsx scripts/landmarks/model-slits.ts",
     "check:model-flicker": "node --import tsx scripts/landmarks/check-model-flicker.ts",
     "test:prism-pick": "node --import tsx --test src/canalRecall/prismPick.test.ts src/canalRecall/game/buildingFactsRequest.test.ts src/canalRecall/feedbackWindowsFacadesLabels.test.ts src/canalRecall/houthavensCommercial.test.ts src/canalRecall/facadeBandsAndSwatches.test.ts",
     "test:machine-load": "node --import tsx --test scripts/perf/machineLoad.test.ts scripts/perf/quickBudget.test.ts",

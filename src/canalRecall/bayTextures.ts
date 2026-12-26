@@ -328,13 +328,8 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     p.fill('ink', '#c4bfb5'); p.rr(sx, sy, sw, sh, 1); ctx.fill();
     sillShade(p, sx, sy, sw, sh, 14, 0.5);
   }
-  // Alternating pale masonry blocks sit outside the rectangular glazing, not in it.
-  if (v.paleAccents && !v.entranceAssembly) {
-    p.fill('ink', '#eee9de');
-    for (let by = y + 8; by < y + h; by += restrained ? 70 : 42) {
-      ctx.fillRect(x - (restrained ? 10 : 18), by, restrained ? 10 : 18, restrained ? 12 : 18); ctx.fillRect(x + w, by, restrained ? 10 : 18, restrained ? 12 : 18);
-    }
-  }
+  // No pale blocks up the jambs (ride note 9007ec63): `paleAccents` is a share drawn per house or a stated lintel, never a
+  // reading of blocks; it was painted on 4,941 houses. Blocks that a photo shows are geometry (buildingRecipe/jambBlocks.ts).
   // Frame and glass.
   if (v.openingGroup) {
     p.fill('accent', '#ffffff');

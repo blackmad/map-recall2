@@ -49,7 +49,14 @@ export function buildW139(_width:number,_depth:number,{add}:BuildingTools,decal:
   const line=(u1:number,y1:number,u2:number,y2:number,r:number,c:Colour,o=.2)=>{const p=at(u1,o),q=at(u2,o),A=new T.Vector3(p.x,y1,p.y),B=new T.Vector3(q.x,y2,q.y),delta=B.clone().sub(A);const g=new T.CylinderGeometry(r,r,delta.length(),6);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),delta.normalize()));const m=A.clone().add(B).multiplyScalar(.5);add(g,c,m.x,m.y,m.z);};
   // Exact-colour solid (door leaves, red sign letters); rz tilts a stroke about the wall normal.
   const deco=(u:number,y:number,w:number,h:number,d:number,hex:string,o=.09,rz=0)=>{const p=at(u,o);const g=new T.BoxGeometry(w,h,d);g.rotateZ(rz);g.rotateY(yaw);g.translate(p.x,y+h/2,p.y);decal(g,hex);};
-  return {length,panel,block,pane,line,deco};
+  /** A box letter: `side` round its edge from `o` to `o+d` before the wall, `face` on its front; `u`/`y` its lower left corner, `k` metres per unit. */
+  const letter=(u:number,y:number,shape:T.Shape,k:number,o:number,d:number,side:string,face:string)=>{
+   const put=(g:T.BufferGeometry,out:number,hex:string)=>{const p=at(u,out);g.scale(k,k,1).rotateY(yaw).translate(p.x,y,p.y);decal(g,hex);};
+   const box=new T.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false,curveSegments:14}),edge=new T.BufferGeometry(),run=box.groups.find(g=>g.materialIndex===1)!;
+   for(const n of ['position','normal','uv']){const a=box.getAttribute(n);edge.setAttribute(n,new T.BufferAttribute((a.array as Float32Array).slice(run.start*a.itemSize,(run.start+run.count)*a.itemSize),a.itemSize));}
+   put(edge,o,side);put(new T.ShapeGeometry(shape,14),o+d,face);
+  };
+  return {length,panel,block,pane,line,deco,letter};
  }
  const main=facade(v(source.frontEdges.main[0]),v(source.frontEdges.main[1])),W=main.length;
  main.panel(W/2,0,W,19.94,'white',.045);main.block(W/2,0,W,.35,.12,'frame');
@@ -75,18 +82,20 @@ export function buildW139(_width:number,_depth:number,{add}:BuildingTools,decal:
  }
  main.deco(W/2,.46,.06,3.26,.08,DOOR,.40);
  main.pane(W/2,3.84,dw,1.04,3,1);main.deco(W/2,3.74,dw+.34,.12,.30,'#6d2214',.30);
- // Red W139 sign on the transom (source-defining signage): chunky sans, 3D letters.
+ // Red W139 sign on the transom (source-defining signage): fat round sans, red faces on white boxes, as wide as the door frame (2025 street photo;
+ // ride note 886ea946: the old strokes of loose bars ran into each other).
  {
-  const sd=main.deco;
-  const k=.80,H=1.0*k,st=.23*k,dep=.20,y0=3.95;
-  const glyphs:{w:number;draw:(x:number)=>void}[]=[
-   {w:.98*k,draw:x=>{const pts=[[0,H],[.245*k,0],[.49*k,.62*H],[.735*k,0],[.98*k,H]];for(let i=0;i<4;i++){const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)+st*.3;sd(x+(a[0]+b[0])/2,y0+(a[1]+b[1])/2-st*.5+0,len,st,dep,SIGN,.30,Math.atan2(dy,dx));}}},
-   {w:.50*k,draw:x=>{sd(x+.30*k,y0,st,H,dep,SIGN,.30);sd(x+.10*k,y0+H*.80,.36*k,st*.9,dep,SIGN,.30,.55);}},
-   {w:.72*k,draw:x=>{for(const f of [0,.5,1])sd(x+.36*k,y0+f*(H-st),.72*k,st,dep,SIGN,.30);sd(x+.72*k-st/2,y0,st,H,dep,SIGN,.30);}},
-   {w:.72*k,draw:x=>{for(const f of [0,.5,1])sd(x+.36*k,y0+f*(H-st),.72*k,st,dep,SIGN,.30);sd(x+.72*k-st/2,y0,st,H,dep,SIGN,.30);sd(x+st/2,y0+H/2,st,H/2,dep,SIGN,.30);}}
+  const arc=(cx:number,cy:number,r:number,t:number,from:number,to:number)=>{const s=new T.Shape(),n=14,p=(R:number,i:number)=>{const a=(from+(to-from)*i/n)*Math.PI/180;return [cx+Math.cos(a)*R,cy+Math.sin(a)*R] as const;};
+   for(let i=0;i<=n;i++)i?s.lineTo(...p(r+t/2,i)):s.moveTo(...p(r+t/2,i));for(let i=n;i>=0;i--)s.lineTo(...p(r-t/2,i));s.closePath();return s;};
+  const poly=(pts:[number,number][])=>new T.Shape(pts.map(p=>new T.Vector2(...p))),ring=new T.Shape().absarc(.32,.67,.33,0,Math.PI*2,false) as T.Shape;ring.holes.push(new T.Path().absarc(.32,.67,.11,0,Math.PI*2,true) as T.Path);
+  const glyphs:{w:number;shapes:T.Shape[]}[]=[
+   {w:1.25,shapes:[poly([[0,1],[.23,0],[.47,0],[.625,.6],[.78,0],[1.02,0],[1.25,1],[1,1],[.89,.38],[.73,1],[.52,1],[.36,.38],[.25,1]])]},
+   {w:.44,shapes:[poly([[0,.62],[.18,.70],[.18,0],[.44,0],[.44,1],[.22,1],[0,.80]])]},
+   {w:.62,shapes:[arc(.31,.73,.165,.21,165,-90),arc(.31,.31,.205,.21,90,-165)]},
+   {w:.65,shapes:[ring,poly([[.14,0],[.40,0],[.65,.62],[.36,.40]])]},
   ];
-  const gap=.14*k,total=glyphs.reduce((a,g)=>a+g.w,0)+gap*3;let x=W/2-total/2;
-  for(const g of glyphs){g.draw(x-W/2+W/2);x+=g.w+gap;}
+  const gap=.09,k=(dw+.12)/(glyphs.reduce((n,g)=>n+g.w,0)+gap*3);let x=-(dw+.12)/2;
+  for(const g of glyphs){for(const s of g.shapes)main.letter(W/2+x,3.93,s,k,.36,.18,'#f1efe9',SIGN);x+=(g.w+gap)*k;}
  }
  for(let i=0;i<4;i++){
   const u=i===0?.19:i===3?W-.19:i*W/3;

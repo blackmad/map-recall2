@@ -1,5 +1,47 @@
 # Canal Recall — what is built
 
+## Shop doors that hung over the pavement (2026-12-26)
+
+- **Fault** (ride note 08727ce5, "Is there something weird about the door? Is it floating?"): the floor of a shop's room stands up to 0.16 m over the pavement behind the window's riser and runs on through the
+  porch to the wall. The doorstep and the door's foot stood at 0.02 m, so that floor showed as a loose strip before the foot of the door, with a dark gap under it. Every shop with a room, a recessed door and a riser of
+  more than about 0.1 m had it.
+- **Fix:** one height for both, `kitStep` (roomKit/shopSlot.ts). The doorstep, the door leaf and the aisle seen through the door stand on it, and the step's face goes down to the pavement. Automatic doors get a step too
+  where the floor is raised.
+
+## No guessed white blocks beside windows (2026-12-26)
+
+- **David (note 9007ec63):** "The white brick detail on the sides of those windows still looks off to me", Keizersgracht near the Herenstraat. The bay presets with `paleAccents` painted alternating pale blocks up
+  both jambs of every window. A house got such a preset from a chance draw on its buurt's white-trim share, or from a stated lintel; no reading ever says blocks.
+- **Measured:** 4,941 of the 350,796 buildings in the tiles (4,281 generic, 428 with a spec, 232 kit). Of 21 picked at random, none shows the pattern on the 2024-2025 panoramas (a few of those photos show mainly the
+  ground floor), nor do Keizersgracht 97-103.
+- **Now:** the paint is gone from `bayTextures.ts`; lintel, sill and frame stay. Blocks that a photo shows are geometry, stated per front (`buildingRecipe/jambBlocks.ts`).
+
+## Glass stairwells drawn as dark walls (2026-12-26)
+
+- **David (note 9faef792):** "Is that column of squares right? What is it?" It is the glass stair between Haarlemmerdijk 51 and 53, drawn as a dark wall under a grid of bars. It is one tall sheet of glass behind the bars now, and glass taller than a storey (4.5 m) no longer gets curtains on any model (`modelPanes.ts`).
+- **Elsewhere:** every inventory item that names stair, shaft or lift glass was listed, and the 13 models whose description did not clearly say glass were drawn. Parnassusweg 220 had the same fault (0.8 m strips at the
+  back of its slots) and is fixed. A stairwell that no inventory names would be missed.
+
+## The W139 sign (2026-12-26)
+
+- **Note 886ea946, "sign needs help":** the red letters were loose bars turned about their own middles, so the W, 1, 3 and 9 ran into each other. They are drawn as four shapes now, red faces on white sides, as wide as
+  the door frame, from the January 2025 street photo.
+
+## Fewer names of little-known places over the street (2026-12-26)
+
+- **David (note d9aac962):** "why am I still seeing a floating text label (just text, no border) for a very low reputation business (apotheek?)". The pharmacies went earlier; the same case was left in other
+  kinds. 824 more names go: daycares, playgrounds, gyms and padel halls, community centres and arts studios without a Wikidata entry (`MINOR_BELOW` in `labels/labelPlan.ts`).
+- Schools, parks, stadiums, police stations, theatres, museums, churches and markets keep their names. `?shopLabels=1` still brings everything back.
+
+## Slits between houses in the hand-made models (2026-12-26)
+
+- **Kinkerstraat 206-242 (note db01db2e):** light showed between two houses. One front steps back 37 cm there, and the short side of the step was never built. `check:house-slits` judges only the houses
+  the city mesher draws, so no check saw it.
+- **`check:model-slits`** looks at all 1,620 hand-made models: it cuts each one level at up to five heights and looks in at every outside wall, straight and at 50 degrees to either side. Two walls that
+  simply stop with nothing behind them are a slit. It found 83 places on 45 models.
+- **Closed: 46 places on 26 models** (the last on Elandsgracht 13, new on main today), each looked at first. `close-slits.ts` adds the missing piece of wall from `closed-slits.json` when a model is built, up to the lower of the two walls and in its paint.
+- **Left, in `model-slits.known.json` (38 places on 21 models):** 27 on models that open pull requests change; three open loggias, which are no fault; and eight that need a photo or a moved window first.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look

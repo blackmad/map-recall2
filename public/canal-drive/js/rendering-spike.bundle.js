@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // node_modules/three/build/three.core.js
+  // ../../map-recall2/node_modules/three/build/three.core.js
   var REVISION = "185";
   var CullFaceNone = 0;
   var CullFaceBack = 1;
@@ -15919,7 +15919,7 @@
     }
   }
 
-  // node_modules/three/build/three.module.js
+  // ../../map-recall2/node_modules/three/build/three.module.js
   function WebGLAnimation() {
     let context = null;
     let isAnimating = false;
@@ -29294,13 +29294,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       p.rr(sx, sy, sw, sh, 1);
       ctx.fill();
       sillShade(p, sx, sy, sw, sh, 14, 0.5);
-    }
-    if (v.paleAccents && !v.entranceAssembly) {
-      p.fill("ink", "#eee9de");
-      for (let by = y + 8; by < y + h; by += restrained ? 70 : 42) {
-        ctx.fillRect(x - (restrained ? 10 : 18), by, restrained ? 10 : 18, restrained ? 12 : 18);
-        ctx.fillRect(x + w, by, restrained ? 10 : 18, restrained ? 12 : 18);
-      }
     }
     if (v.openingGroup) {
       p.fill("accent", "#ffffff");
