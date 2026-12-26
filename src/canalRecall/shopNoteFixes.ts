@@ -396,7 +396,7 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'turkishBakery', word: 'BAKKERIJ BOS EN LOMMERPLEIN', s: [4.84529, 52.378268, 4.84526, 52.378325] },
       { template: 'kruidvat', word: '', s: [4.845253, 52.378338, 4.845223, 52.378395] },
       { template: 'kruidvat', word: '', s: [4.845217, 52.378408, 4.845187, 52.378465] },
-      { template: 'boutique', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
+      { template: 'stationery', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
       { template: 'febo', word: '', s: [4.845696, 52.378087, 4.84577, 52.378102] },
       { template: 'febo', word: '', s: [4.845772, 52.378122, 4.845751, 52.378163] },
       { template: 'boutique', word: 'MANZARAM', s: [4.84525, 52.377998, 4.845303, 52.378009] },
