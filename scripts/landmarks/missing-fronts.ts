@@ -4,7 +4,8 @@
  * A model takes every building of its list off the map. Along each of those buildings' registered outlines this looks for
  * pieces of 3 m or more where neither that model nor another stands (src/canalRecall/landmarks/missingFronts.ts), and
  * counts the ones a rider sees: at least SEEN_MIN metres of street look at them over the roofs between, and no neighbour stands against
- * them (blank-walls.ts `seen`, the same rule). The known list holds the metres per model and may only shrink.
+ * them (blank-walls.ts `seen`, the same rule). The known list holds the metres per model and may only shrink. Parts that
+ * photos show were taken down are no hole: missing-fronts.gone.json names each spot with its evidence (goneFronts.ts).
  *
  *   npm run check:missing-fronts                    # every model against missing-fronts.known.json
  *   npm run check:missing-fronts -- --id=a,b        # some models, with every place
@@ -14,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {goneFront, type GoneFront} from '../../src/canalRecall/landmarks/goneFronts';
 import {cellReader, lowCells, openRuns, type LowCells, type OpenRun} from '../../src/canalRecall/landmarks/missingFronts';
 import {pointInRing} from '../../src/canalRecall/landmarks/signaturePlacement';
 import {codeKey, Derived, fileKey} from '../gate/derived';
@@ -21,7 +23,7 @@ import {allSpecs, buildingsIn, readJson, ROOT, touching} from '../lib/placedFoot
 import {ratchet} from '../lib/ratchet';
 import {placedSoup, SEEN_MIN, seen, type SeenPatch} from './blank-walls';
 
-const KNOWN = path.join(import.meta.dirname, 'missing-fronts.known.json'), SLACK_M = 0.5, KY = 110_574, kx = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
+const KNOWN = path.join(import.meta.dirname, 'missing-fronts.known.json'), GONE_LIST = path.join(import.meta.dirname, 'missing-fronts.gone.json'), SLACK_M = 0.5, KY = 110_574, kx = (lat: number) => 111_320 * Math.cos(lat * Math.PI / 180);
 const CODE = {files: ['scripts/landmarks/blank-walls.ts'], closures: ['src/canalRecall/landmarks/missingFronts.ts', 'src/canalRecall/landmarks/signaturePlacement.ts', 'scripts/landmarks/material-soup.ts']};
 type LngLat = readonly [number, number];
 export interface MissingFront extends SeenPatch {pand: string}
@@ -37,7 +39,7 @@ export async function missingFronts(ids?: readonly string[]): Promise<{models: n
     const {anchor, cells: c} = await memo.through([s, fileKey(path.relative(ROOT, file))], async () => { const {soup, anchor} = await placedSoup(s, file); return {anchor, cells: lowCells(soup.positions, soup.indices)}; }, s.id);
     all.push({id: s.id, anchor, box: [c.x0 / 2 - 5, c.z0 / 2 - 5, (c.x0 + c.w) / 2 + 5, (c.z0 + c.h) / 2 + 5], at: cellReader(c)});
   }
-  const byId = new Map(specs.map(s => [s.id, s])), places: MissingFront[] = [];
+  const byId = new Map(specs.map(s => [s.id, s])), places: MissingFront[] = [], gone = readJson(GONE_LIST) as GoneFront[];
   for (const m of all) {
     if (ids && !ids.includes(m.id)) continue;
     const spec = byId.get(m.id)!, own = new Set([...(spec.suppressOsmIds ?? []), ...(covers[m.id]?.p ?? []).map(p => p.startsWith('NL.') ? p : `NL.IMBAG.Pand.${p}`)]), K = kx(m.anchor[1]);
@@ -51,7 +53,7 @@ export async function missingFronts(ids?: readonly string[]): Promise<{models: n
     const found = around.filter(b => own.has(b.id)).flatMap(b => b.rings.flatMap(r => openRuns(r.map(p => [(p[0] - m.anchor[0]) * K, (m.anchor[1] - p[1]) * KY] as const), built)).filter(run => !joined(b.id, run)).map(run => ({b, run})));
     if (!found.length) continue;
     const patches = found.map(({run: {a, b, out, widthM}}) => ({bearingDeg: +((Math.atan2(out[0], -out[1]) * 180 / Math.PI + 360) % 360).toFixed(1), widthM, heightM: 3, areaM2: widthM * 3, bottomM: 0, centre: [(a[0] + b[0]) / 2, 2, (a[1] + b[1]) / 2] as [number, number, number]}));
-    seen(spec, m.anchor, patches, true).forEach((p, i) => { if (!p.party && !p.far && p.seenM >= SEEN_MIN) places.push({...p, pand: found[i].b.id}); });
+    seen(spec, m.anchor, patches, true).forEach((p, i) => { const place = {...p, pand: found[i].b.id}; if (!p.party && !p.far && p.seenM >= SEEN_MIN && !goneFront(place, gone)) places.push(place); });
   }
   return {models: all.length, places: places.sort((a, b) => b.seenM * b.widthM - a.seenM * a.widthM)};
 }
