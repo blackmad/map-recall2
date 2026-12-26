@@ -20,8 +20,8 @@ test('admitted cornice fronts keep closed native masonry and a light projecting 
   assert.ok(Math.abs(Math.max(...points.map(p=>p[2]))-top)<1e-7,'native crown envelope is unchanged');
   assert.ok(Math.abs(Math.max(...points.map(p=>p[2]))-Math.min(...points.map(p=>p[2]))-.25)<1e-7,'ledge face is 25cm high');
   const frieze=triangles.filter(t=>t.sourceCrownShape==='cornice'&&t.part==='decal'&&
-    Math.min(...t.p.map(p=>p[2]))>h0+1);
-  assert.equal(frieze.length,2,'one quiet continuous frieze');
+    Math.min(...t.p.map(p=>p[2]))>h0);
+  assert.equal(frieze.length,2,'one quiet continuous frieze, nothing down the corners');
   assert.ok(Math.abs(Math.max(...frieze.flatMap(t=>t.p.map(p=>p[2])))-Math.min(...frieze.flatMap(t=>t.p.map(p=>p[2])))-.10)<1e-7);
   const masonry=triangles.filter(t=>t.sourceCrownShape==='cornice'&&t.part==='plate'&&t.n[0]<-.99);
   assert.ok(masonry.length&&masonry.every(t=>t.p.every(p=>Math.abs(p[0])<1e-7)),'street masonry stays on the actual wall');

@@ -35,6 +35,31 @@ export function wallsOf(outline: readonly P[]): Array<Omit<StreetWall, 'end'>> {
   });
 }
 
+/** A front drawn in several pieces counts as one wall while its joints stand this close to the line between its ends. */
+const WHOLE_WALL_OFF_M = 0.1;
+
+/**
+ * The outline's edges, and in place of the pieces of a front that bends slightly the whole front from corner to corner: a
+ * gable fitted to its longest piece alone stood beside the wall (Prinsengracht 0363100012172427, 0.7 m short on one side).
+ */
+export function wholeWalls(ring: readonly P[]): Array<[P, P]> {
+  const same = (p: P, q: P) => p[0] === q[0] && p[1] === q[1], index = (p: P) => ring.findIndex(q => same(p, q)), n = ring.length;
+  let area = 0;
+  ring.forEach((p, i) => { const q = ring[(i + 1) % n]; area += p[0] * q[1] - q[0] * p[1]; });
+  const step = area < 0 ? -1 : 1, joined = new Set<number>(), whole: Array<[P, P]> = [];
+  for (const w of wallsOf(ring)) {
+    const from = index(w.a), to = index(w.b), edges: number[] = [];
+    let straight = true;
+    for (let i = from; i !== to; i = (i + step + n) % n) {
+      edges.push(step > 0 ? i : (i + n - 1) % n);
+      straight &&= Math.abs((ring[i][0] - w.a[0]) * w.nx + (ring[i][1] - w.a[1]) * w.ny) <= WHOLE_WALL_OFF_M;
+    }
+    if (edges.length < 2 || !straight) continue;
+    whole.push(step > 0 ? [w.a, w.b] : [w.b, w.a]); edges.forEach(i => joined.add(i));
+  }
+  return [...ring.flatMap((p, i): Array<[P, P]> => joined.has(i) ? [] : [[p, ring[(i + 1) % n]]]), ...whole];
+}
+
 /** The street walls the ridge of `rect` runs to within 45 degrees, the longest first, and the longest street wall beside the ridge. */
 export function streetWalls(outline: readonly P[], rect: Rect, facing: StreetFacing): { ahead: StreetWall[]; besideM: number } {
   const ahead: StreetWall[] = [];

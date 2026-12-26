@@ -33,7 +33,7 @@ import { carveGable, carvingOf, type GableCarvingKind } from './gableCarving.js'
 import { cutTrimOn, frontChord, onChord, wallTopSegments, type FrontChord } from './roofs/cutEdges.js';
 import { repeatedTerraceRoofTriangles, type RepeatedTerraceRoof } from './repeatedTerraceRoof.js';
 import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
-import { saddleOnWall, seatedOn, streetWalls } from './roofs/frontSaddle.js';
+import { saddleOnWall, seatedOn, streetWalls, wholeWalls } from './roofs/frontSaddle.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
@@ -474,8 +474,13 @@ function finishFlat(id: string, style: string, heightM: number, pts: readonly Ve
   return null;
 }
 
-/** Height of the flat top of a cornice front (lijstgevel) above the eaves. */
-export const corniceHeight = (roofRiseM: number) => roofRiseM * 0.5 + 0.3;
+/**
+ * Height of the flat top of a cornice front (lijstgevel) above the eaves. The cornice and its frieze close the wall right
+ * above the top windows, as on all 48 street fronts looked at: half the roof's rise put up to 2 m of bare brick between
+ * them (Prinsengracht by the Westermarkt, note 3c9dfe51).
+ */
+export const CORNICE_TOP_M = 0.6;
+export const corniceHeight = (roofRiseM: number) => Math.min(CORNICE_TOP_M, roofRiseM * 0.5 + 0.3);
 
 /** The raised neck gable's claw arcs (left, then right), for the white claw pieces. */
 function raisedNeckDims(widthM: number, R: number) {
@@ -979,9 +984,10 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
   if (plan.kind === 'sawtooth') { buildSawtooth(s, plan, L, W, R); return s.out; }
   if (plan.kind === 'parapet') return s.out;
 
-  const ov = 0.3, drop = ov * (R / (W / 2));
-  const surfV = (v: number) => R * (1 - Math.abs(v) / (W / 2));
   const cornice = plan.kind === 'gable' && plan.gable === 'cornice' && !plan.rowCrown;
+  // Behind a cornice the roof ends at the party walls: a 0.3 m eave hung as a loose white line beside the lower house next door.
+  const ov = cornice ? 0.1 : 0.3, drop = ov * (R / (W / 2));
+  const surfV = (v: number) => R * (1 - Math.abs(v) / (W / 2));
   if (plan.kind === 'halfHipped' || cornice) {
     const zc = cornice ? corniceHeight(R) : R * 0.55, vc = (W / 2) * (1 - zc / R);
     halfHipSlopes(s, L, W, R, zc, ov);
@@ -1228,18 +1234,19 @@ function gablePieceOnNativeWalls(triangles:RoofTri[],rect:Rect,outline:Vec2[],pl
   const ring=openRing(outline),ccw=signedArea(ring)>0;
   const corners=(e:number):[Vec2,Vec2]=>[-1,1].map(v=>[rect.cx+rect.ux*e*rect.len/2-rect.uy*v*rect.wid/2,rect.cy+rect.uy*e*rect.len/2+rect.ux*v*rect.wid/2] as Vec2) as [Vec2,Vec2];
   const ends:[Vec2,Vec2][]=seated??[corners(-1),corners(1)];let recovered=!!seated;
+  const fronts=wholeWalls(ring);
   if(!seated)for(const e of [-1,1]){
     if(plan.gableEnds?.[e<0?0:1]===false)continue;
     const cx=rect.cx+rect.ux*e*rect.len/2,cy=rect.cy+rect.uy*e*rect.len/2;let nearest=1.05;
-    for(let i=0;i<ring.length;i++){
-      const a=ring[i],b=ring[(i+1)%ring.length],dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+    for(const [a,b] of fronts){
+      const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
       if(length<rect.wid*.6||length>rect.wid*1.5)continue;
       const nx=(ccw?dy:-dy)/length,ny=(ccw?-dx:dx)/length;
       if((nx*rect.ux+ny*rect.uy)*e<.9)continue;
       const distance=Math.hypot((a[0]+b[0])/2-cx,(a[1]+b[1])/2-cy);
       if(distance>=nearest)continue;nearest=distance;
       const av=-a[0]*rect.uy+a[1]*rect.ux,bv=-b[0]*rect.uy+b[1]*rect.ux;
-      ends[e<0?0:1]=av<bv?[a,b]:[b,a];recovered=true;
+      ends[e<0?0:1]=(av<bv?[a,b]:[b,a]) as [Vec2,Vec2];recovered=true;
     }
   }
   if(!recovered)return triangles;
@@ -1362,7 +1369,6 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
           [f+.012,v0,z0],[f+.012,v1,z0],[f+.012,v1,z1],[f+.012,v0,z1],
           [0,0],[0,0],[0,0],[0,0],'decal',[1,0,0],trim);
         band(-half,half,top-.34,top-.24);
-        for(const side of [-1,1])band(side<0?-half:half-.16,side<0?-half+.16:half,-1.6,top-.24);
       } else gableAccents(sink,{shape:front.shape,prof,f,e:1,W:width,R:plan.riseM,trimHex:plan.trimHex??TRIM_WHITE,shutterHex:'',shutters:false,claws:front.shape==='raisedNeck'?clawArcs(width,plan.riseM):undefined,crownBase:crownBaseOf(front.shape,width,plan.riseM)});
       if(plan.carving)carveGable(sink,{shape:front.shape,prof,f,e:1,hex:plan.trimHex??TRIM_WHITE,kind:plan.carving});
     }
