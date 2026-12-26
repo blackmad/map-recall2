@@ -1,0 +1,18 @@
+{
+ "pair": "wn-ready-made-ground",
+ "sheet": "three-panel sheet: the same view from the game once fully loaded as the reference (not a photo: the note is about how soon the ground is there), then the two published frames shuffled; the reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "in frame 2 the far ground is missing its paving, grass and cycle paths, with only crude flat road strips on blank beige, while frame 1 shows full detail to the horizon like the reference",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "c53da929a026cb3c25086919f8b0f4da149689a1",
+   "after": "267772c925e4c08c1c45df7bc3faf8dd5f42430f"
+  }
+ ],
+ "answer": "1 1 broken: 2"
+}

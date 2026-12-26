@@ -308,15 +308,17 @@ const PLAN_LIST = {
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },
     { palette: P('#e2efe8', '#c49a68', '#2f8a7a', '#f0a04a', '#d2c4a8', ['#2f8a7a', '#f0a04a', '#d84a4a', '#f7f2e4', '#4a78b0', '#e8cc5a', '#a85a8a', '#4a4a50'], '#eef5f0'), floor: 'tiles', wall: 'plain' },
   ] },
-  books: { packs: ['gifts'], back: ['gifts-books'], sides: ['gifts-books'], wallH: 2.3, floor: [['gifts-book-table', 1.5, 0.85]], window: baskets('gifts-window-books'), lamp: { id: 'any-pendant', each: 1.5 }, looks: [
+  books: { packs: ['gifts'], back: ['gifts-books'], sides: ['gifts-books'], wallH: 2.3, floor: [['gifts-book-table', 1.5, 0.85]], window: { ...baskets('gifts-window-books'), ids: ['gifts-window-books', 'gifts-window-books-b'] }, lamp: { id: 'any-pendant', each: 1.5 }, looks: [
     { palette: P('#f4e4cc', '#9a6a42', '#b5523a', '#4f8a7a', '#b98d62', ['#b5523a', '#e8b850', '#4f8a7a', '#f5ecd8', '#35566f', '#d88a5a', '#8a5a7a', '#7a8a4a'], '#f6ebd8'), floor: 'planks', wall: 'panels' },
     { palette: P('#e0e9dc', '#a87a4c', '#3f6f5a', '#e0905a', '#bf9f74', ['#3f6f5a', '#e0905a', '#f0e6d0', '#b84a3a', '#6f94a8', '#e8c260', '#8a6a8a', '#5a4a3a'], '#ebf0e4'), floor: 'planks', wall: 'plain' },
+    { palette: P('#f6d98f', '#f4efe2', '#8a3a5a', '#2f7f94', '#c49b70', ['#8a3a5a', '#2f7f94', '#e8643c', '#f7efdc', '#5f9a5a', '#f2b83a', '#3f4a7a', '#c23a4a'], '#fbf4e0'), floor: 'planks', wall: 'plain' },
+    { palette: P('#f1cfc4', '#5a4034', '#2f6f5c', '#e8b23c', '#a9795a', ['#c8452c', '#e8b23c', '#2f6f5c', '#f5e9d6', '#7a4a8a', '#4f8fb0', '#e88a5a', '#4a3a34'], '#f7e2d8'), floor: 'board', wall: 'panels' },
   ] },
-  cards: { packs: ['gifts'], back: ['gifts-books', 'gifts-toys'], sides: ['gifts-books', 'gifts-shirts'], wallH: 2.3, floor: [['gifts-spinner', 0.6, 0.6], ['gifts-book-table', 1.5, 0.85]], window: baskets('gifts-window-books'), lamp: { id: 'any-track', each: 1.9 }, looks: [
+  cards: { packs: ['gifts'], back: ['gifts-books', 'gifts-toys'], sides: ['gifts-books', 'gifts-shirts'], wallH: 2.3, floor: [['gifts-spinner', 0.6, 0.6], ['gifts-book-table', 1.5, 0.85]], window: { ...baskets('gifts-window-books'), ids: ['gifts-window-books', 'gifts-window-books-b'] }, lamp: { id: 'any-track', each: 1.9 }, looks: [
     { palette: P('#e2efe8', '#c49a68', '#2f8a7a', '#f0a04a', '#d2c4a8', ['#2f8a7a', '#f0a04a', '#d84a4a', '#f7f2e4', '#4a78b0', '#e8cc5a', '#a85a8a', '#4a4a50'], '#eef5f0'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },
   ] },
-  records: { packs: ['gifts'], back: ['gifts-records'], sides: ['gifts-records', 'gifts-books'], wallH: 2.3, floor: [['gifts-spinner', 0.6, 0.6]], window: baskets('gifts-window-books'), lamp: { id: 'any-track', each: 1.9 }, looks: [
+  records: { packs: ['gifts'], back: ['gifts-records'], sides: ['gifts-records'], wallH: 2.3, floor: [['gifts-spinner', 0.6, 0.6]], window: baskets('gifts-window-records'), lamp: { id: 'any-track', each: 1.9 }, looks: [
     { palette: P('#f4e4cc', '#9a6a42', '#b5523a', '#4f8a7a', '#b98d62', ['#b5523a', '#e8b850', '#4f8a7a', '#f5ecd8', '#35566f', '#d88a5a', '#8a5a7a', '#7a8a4a'], '#f6ebd8'), floor: 'planks', wall: 'panels' },
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },
   ] },

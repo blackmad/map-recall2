@@ -473,8 +473,11 @@ export function zFightArea(a: Tri[], b: Tri[], planeTolM = 0.01, log?: (s: Tri, 
   const seen = (t: Tri) => !(t.n[1] < -0.9 && Math.max(...t.p.map(v => v[1])) <= 0.05);
   for (const s of a.filter(seen)) for (const t of b.filter(seen)) {
     if (s.n[0] * t.n[0] + s.n[1] * t.n[1] + s.n[2] * t.n[2] < 0.999) continue;
-    const d = s.n[0] * (t.p[0][0] - s.p[0][0]) + s.n[1] * (t.p[0][1] - s.p[0][1]) + s.n[2] * (t.p[0][2] - s.p[0][2]);
-    if (Math.abs(d) > planeTolM) continue;
+    // Coplanar means one triangle lies wholly within the tolerance of the other's plane, not one vertex: two walls a degree
+    // apart (dot 0.9998) touch at one end and stand 16 cm apart at the other (Bilderdijkstraat 169-171's shop lining beside
+    // 153782's slanting party wall, tile 16/33655/21538: 10 m2 "z-fight" from a vertex 1 cm off the lining's plane).
+    const off = (a: Tri, b: Tri) => Math.max(...b.p.map(v => Math.abs(a.n[0] * (v[0] - a.p[0][0]) + a.n[1] * (v[1] - a.p[0][1]) + a.n[2] * (v[2] - a.p[0][2]))));
+    if (Math.min(off(s, t), off(t, s)) > planeTolM) continue;
     // Project onto the plane's two largest axes.
     const ax = Math.abs(s.n[0]) > Math.abs(s.n[1]) && Math.abs(s.n[0]) > Math.abs(s.n[2]) ? [1, 2] : Math.abs(s.n[1]) > Math.abs(s.n[2]) ? [0, 2] : [0, 1];
     const pa = s.p.map(v => [v[ax[0]], v[ax[1]]]), pb = t.p.map(v => [v[ax[0]], v[ax[1]]]);
