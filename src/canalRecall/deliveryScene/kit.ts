@@ -83,6 +83,7 @@ function personBody(s: Soup, p: PersonLook, x = 0, y = 0, z = 0): void {
   if (!p.apron) ball(s, x, y - 0.006, z + 1.9, 0.04, p.scarf, 6);
   for (const side of [-1, 1]) s.box(x + side * 0.05 - 0.012, y + 0.12, z + 1.635, x + side * 0.05 + 0.012, y + 0.14, z + 1.665, DARK, true, true);
   s.box(x - 0.035, y + 0.115, z + 1.585, x + 0.035, y + 0.135, z + 1.597, '#7c2f26', true, true);
+  for (const side of [-1, 1]) s.box(x + side * 0.041 - 0.009, y + 0.11, z + 1.592, x + side * 0.041 + 0.009, y + 0.133, z + 1.61, '#7c2f26', true, true);
   // The left arm is at rest.
   limb(s, at([-0.23, 0, 1.36]), at([-0.28, 0.05, 1.06]), 0.06, 0.055, p.coat);
   limb(s, at([-0.28, 0.05, 1.06]), at([-0.24, 0.16, 0.86]), 0.055, 0.045, p.coat);
