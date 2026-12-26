@@ -11,6 +11,7 @@
  *  - the rider stays where put: the road guard pulls an off-street rider onto the nearest street and turns the view;
  *  - the loader may re-centre under a jump, which moves the rider's game coordinates: placed again until it holds.
  */
+import { PREFERENCES_STORAGE_KEY } from '../../src/canalRecall/game/preferences.ts';
 import fs from 'node:fs';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import sharp from 'sharp';
@@ -80,7 +81,7 @@ export function changedShare(a: Uint8Array, b: Uint8Array, tolerance = 14): numb
 }
 
 export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null; /** Sky showing below the horizon (holes.ts); null when the view has no sky to mark. */ holes: Holes | null }
-export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; tap: Options['tap']; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
+export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; prefs?: Options['prefs']; hud: boolean; tap: Options['tap']; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
 
 export class Ride {
   private readonly errors: string[] = [];
@@ -93,6 +94,9 @@ export class Ride {
     // tsx (esbuild keepNames) wraps the functions sent to the page in a helper the page does not have.
     await context.addInitScript('globalThis.__name = f => f');
     await context.addInitScript(preparePage, { clock: CLOCK_MS, ratio: LOADING_PIXEL_RATIO });
+    if (o.prefs && Object.keys(o.prefs).length) {
+      await context.addInitScript(({ key, prefs }) => localStorage.setItem(key, JSON.stringify({ ...JSON.parse(localStorage.getItem(key) ?? '{}'), ...prefs })), { key: PREFERENCES_STORAGE_KEY, prefs: o.prefs });
+    }
     const page = await context.newPage();
     const ride = new Ride(context, page, o);
     page.on('pageerror', e => ride.errors.push(e.message.split('\n')[0].slice(0, 160)));

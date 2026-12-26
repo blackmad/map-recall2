@@ -7,6 +7,7 @@
  * load only when first needed; the page itself is this bundle plus MapLibre.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { tappedPin } from './pins';
 import { canalPageLinks } from '../../siteLinks';
 import { FootprintLookup } from './pandLookup';
 import {
@@ -278,8 +279,12 @@ class Explorer {
   }
 
   private mapClick(e: any): void {
-    const hit = this.map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['pins'] })[0];
-    if (hit) { void this.open(hit.properties.id, { fly: false }); return; }
+    const hits = this.map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['pins'] });
+    const hit = tappedPin(e.point, hits.map((f: any) => {
+      const { x, y } = this.map.project(this.byId.get(f.properties.id)?.lngLat ?? f.geometry.coordinates);
+      return { id: f.properties.id, x, y };
+    }));
+    if (hit) { void this.open(hit.id, { fly: false }); return; }
     void this.offerRequest([e.lngLat.lng, e.lngLat.lat]);
   }
 

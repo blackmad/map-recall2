@@ -27,10 +27,19 @@ test('street chunks demo page draws individual vs chunk views with stats and a g
   }));
   expect(painted.every(n => n > 500)).toBe(true);
 
-  // Stats come from the build report.
-  const rows = await cards.first().locator('[data-stats] tr').allTextContents();
-  expect(rows.join('|')).toMatch(/Triangles.*Draw calls.*GLB requests.*Bytes/);
-  await expect(cards.first().locator('details[data-gates]')).toHaveAttribute('data-gates', 'pass');
+  // Stats and fidelity gates come from the build report, for every chunk that has one. A block face (all of today's list) is
+  // authored as one unit and has no per-house report: its card says so instead of showing empty numbers.
+  const shown = await cards.evaluateAll(all => all.map(card => ({
+    id: (card as HTMLElement).dataset.chunk!.replace(/^chunk-/, ''), note: /no per-house build report/.test(card.textContent ?? ''),
+    rows: [...card.querySelectorAll('[data-stats] tr')].map(row => row.textContent).join('|'), gates: card.querySelector<HTMLElement>('details[data-gates]')?.dataset.gates ?? null,
+  })));
+  const reported = new Set(((await (await page.request.get('/canal-drive/ordinary-buildings-data/chunks-report.json')).json()).chunks as { name: string }[]).map(c => c.name));
+  for (const card of shown) {
+    expect(card.note, `${card.id}: a card without a report says so`).toBe(!reported.has(card.id));
+    if (!reported.has(card.id)) { expect(card.rows, card.id).toBe(''); continue; }
+    expect(card.rows, card.id).toMatch(/Triangles.*Draw calls.*GLB requests.*Bytes/);
+    expect(card.gates, card.id).toBe('pass');
+  }
 
   const href = await cards.first().locator('a[data-link="game"]').getAttribute('href');
   // Chunks are retired from the default (2026-10-13): the game link asks for them, "without" for the per-house models.

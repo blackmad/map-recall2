@@ -74,7 +74,8 @@ async function boardAt(page: Page, id: string, freeRide: boolean, pose?: { lat: 
     for (let i = 0; i < 40 && !shore; i++) { await new Promise(r => setTimeout(r, 300)); shore = F.nearestWater(t, isWater); }
     p.angle = shore?.angle ?? Math.atan2(t.y - t.land.y, t.x - t.land.x);
     p.speed = 20; p.vx = Math.cos(p.angle) * 20; p.vy = Math.sin(p.angle) * 20;
-    for (let i = 0; i < 60 && !p.ferryOrigin; i++) await new Promise(r => setTimeout(r, 50));
+    for (let i = 0; i < 300 && !p.ferryOrigin; i++) // a few frames of riding, however slowly this machine draws them
+      await new Promise(r => setTimeout(r, 50));
     const boarded = !!p.ferryOrigin;
     if (boarded && pose) {
       const l = g.osmLoader, mLat = 111320, mLng = 111320 * Math.cos(l._lastCenterLat * Math.PI / 180);

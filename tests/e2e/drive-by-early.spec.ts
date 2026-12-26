@@ -11,14 +11,18 @@ test('a drive-by card opens seconds before the landmark, even over a street card
   await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
   const result = await page.evaluate(() => {
     const game = (window as any).canalRecallGame;
-    const landmark = game.landmarks.find((l: any) => (l.detail || l.longDetail) && l.imageUrl) || game.landmarks[0];
+    const landmark = game.landmarks.find((l: any) => (l.detail || l.longDetail) && l.imageUrl && l.footprint?.length);
     const others = game.landmarks.filter((l: any) => l !== landmark);
     for (const l of others) game._seenLandmarks.add(l.id);
     game._seenLandmarks.delete(landmark.id);
     const route = game.routePath;
     game.routePath = null;
     game.quizFeedback = null;
-    Object.assign(game.player, { x: landmark.x - 700, y: landmark.y + 100, angle: 0, speed: 260 });
+    // Down the street in front of it: a card opens only for a building with a front within FRONTAGE_M of the path
+    // (landmarkFrontage.ts), so the line runs 8 m off the outline. The nearest wall is 200 m ahead, over two seconds.
+    const outline = landmark.footprint.flat();
+    const west = Math.min(...outline.map((p: any) => p.x)), south = Math.max(...outline.map((p: any) => p.y));
+    Object.assign(game.player, { x: west - 600, y: south + 24, angle: 0, speed: 260 });
     // A street card that has been up for six seconds (PREEMPT_AFTER_SECONDS).
     game._showLandmarkNotice({ id: 'street:test', name: 'Teststraat', detail: 'A street.' }, { kind: 'timed', seconds: 8 }, 'street');
     game._landmarkNoticeState.elapsed = 6;

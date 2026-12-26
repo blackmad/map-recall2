@@ -26,7 +26,7 @@ const MAX_METRES_INTO_STREET = 12;
 for (const { bridge: BRIDGE, street: STREET_BEYOND, from: FROM, to: TO } of CASES) test(`across the ${BRIDGE} the route question asks the ${STREET_BEYOND} a few metres in, never the bridge`, async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== 'desktop', 'pure simulation; one project is enough');
   test.setTimeout(180_000);
-  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000 });
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000, metBefore: true });
   const result = await page.evaluate(({ fromLatLng, toLatLng, bridge, street }) => {
     const game = (window as any).canalRecallGame;
     const loader = game.osmLoader;

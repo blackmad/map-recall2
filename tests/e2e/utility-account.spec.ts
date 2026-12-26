@@ -15,34 +15,37 @@ test('utility controls stay separate and Settings reflects account changes', asy
       game._utilityRevealUntil = performance.now() + 60_000;
       document.getElementById('utility-buttons')!.classList.remove('tucked');
     });
-    const selectors = ['.cf-launch', '#open-settings', '#open-help', '#build-stamp'];
-    const boxes = [];
-    for (const selector of selectors) {
-      await expect(page.locator(selector)).toBeVisible();
-      boxes.push((await page.locator(selector).boundingBox())!);
-    }
-    for (let i = 0; i < boxes.length; i++) {
-      const a = boxes[i];
-      expect(a.x).toBeGreaterThanOrEqual(0);
-      expect(a.y).toBeGreaterThanOrEqual(0);
-      expect(a.x + a.width).toBeLessThanOrEqual(viewport.width);
-      expect(a.y + a.height).toBeLessThanOrEqual(viewport.height);
-      for (const b of boxes.slice(i + 1)) {
-        expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
+    // The layout follows a resize over the next frames; it must come to rest with nothing overlapping.
+    await expect(async () => {
+      const selectors = ['.cf-launch', '#open-settings', '#open-help', '#build-stamp'];
+      const boxes = [];
+      for (const selector of selectors) {
+        await expect(page.locator(selector)).toBeVisible({ timeout: 1000 });
+        boxes.push((await page.locator(selector).boundingBox())!);
       }
-    }
-    const pad = await page.evaluate(() => {
-      const game = (window as any).canalRecallGame;
-      const bounds = game.input.dpad?.bounds;
-      if (!bounds) return null;
-      const canvas = game.canvas.getBoundingClientRect();
-      const sx = canvas.width / game.viewport.width, sy = canvas.height / game.viewport.height;
-      return { x: canvas.left + bounds.x * sx, y: canvas.top + bounds.y * sy, width: bounds.width * sx, height: bounds.height * sy };
-    });
-    if (pad) for (const button of boxes.slice(0, 3)) {
-      expect(button.x + button.width <= pad.x || pad.x + pad.width <= button.x || button.y + button.height <= pad.y || pad.y + pad.height <= button.y,
-        'utility buttons must stay clear of the steering pad').toBe(true);
-    }
+      for (let i = 0; i < boxes.length; i++) {
+        const a = boxes[i];
+        expect(a.x).toBeGreaterThanOrEqual(0);
+        expect(a.y).toBeGreaterThanOrEqual(0);
+        expect(a.x + a.width).toBeLessThanOrEqual(viewport.width);
+        expect(a.y + a.height).toBeLessThanOrEqual(viewport.height);
+        for (const b of boxes.slice(i + 1)) {
+          expect(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y).toBe(true);
+        }
+      }
+      const pad = await page.evaluate(() => {
+        const game = (window as any).canalRecallGame;
+        const bounds = game.input.dpad?.bounds;
+        if (!bounds) return null;
+        const canvas = game.canvas.getBoundingClientRect();
+        const sx = canvas.width / game.viewport.width, sy = canvas.height / game.viewport.height;
+        return { x: canvas.left + bounds.x * sx, y: canvas.top + bounds.y * sy, width: bounds.width * sx, height: bounds.height * sy };
+      });
+      if (pad) for (const button of boxes.slice(0, 3)) {
+        expect(button.x + button.width <= pad.x || pad.x + pad.width <= button.x || button.y + button.height <= pad.y || pad.y + pad.height <= button.y,
+          'utility buttons must stay clear of the steering pad').toBe(true);
+      }
+    }).toPass({ timeout: 10_000 });
     await page.screenshot({ path: `artifacts/utility-account/controls-${viewport.width}-${test.info().project.name}.png` });
   }
   await page.setViewportSize({ width: 390, height: 844 });

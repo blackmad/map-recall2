@@ -742,6 +742,7 @@ export const en = {
   'shareCard.byTransit': 'By tram and metro',
   'shareCard.saved': 'Picture saved',
   'shareCard.savedAndCopied': 'Picture saved · link copied',
+  'shareCard.savedPublicStart': 'Picture saved · the copied link starts at a nearby landmark, not your own start',
   'shareCard.runStop': 'Stop {n}',
   'shareCard.runEarlier': '+{count} earlier',
   'ride.startExploring': 'Start exploring',

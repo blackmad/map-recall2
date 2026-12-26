@@ -744,6 +744,7 @@ export const nl: Record<MessageKey, string> = {
   'shareCard.byTransit': 'Per tram en metro',
   'shareCard.saved': 'Afbeelding opgeslagen',
   'shareCard.savedAndCopied': 'Afbeelding opgeslagen · link gekopieerd',
+  'shareCard.savedPublicStart': 'Afbeelding opgeslagen · de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt',
   'shareCard.runStop': 'Stop {n}',
   'shareCard.runEarlier': '+{count} eerder',
   'ride.startExploring': 'Begin met verkennen',

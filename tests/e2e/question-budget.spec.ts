@@ -92,7 +92,13 @@ async function ride(page: Page, budget: number): Promise<Ride> {
         if (d < nearestDistance) { nearestDistance = d; index = i; }
       }
       let lookahead = 0, targetIndex = index;
-      while (targetIndex < path.length - 1 && lookahead < 120) {
+      // Look 40 m ahead, but not across a corner: over the Museumplein the route follows a park path that zigzags, and
+      // aiming past the bend holds the bike against the path's edge for good.
+      const cutsCorner = (to: { x: number; y: number }) => path.slice(index, targetIndex + 1).some((p: { x: number; y: number }) => {
+        const dx = to.x - player.x, dy = to.y - player.y, t = Math.max(0, Math.min(1, ((p.x - player.x) * dx + (p.y - player.y) * dy) / (dx * dx + dy * dy || 1)));
+        return Math.hypot(player.x + dx * t - p.x, player.y + dy * t - p.y) > 12;
+      });
+      while (targetIndex < path.length - 1 && lookahead < 120 && !(lookahead > 24 && cutsCorner(path[targetIndex + 1]))) {
         lookahead += Math.hypot(path[targetIndex + 1].x - path[targetIndex].x, path[targetIndex + 1].y - path[targetIndex].y);
         targetIndex++;
       }

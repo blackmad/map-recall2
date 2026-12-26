@@ -11,6 +11,8 @@ import { openRoute } from './helpers';
 // whole sequence: question answered → drive-by card → neighbourhood postcard.
 
 const SHOTS = process.env.ONE_CARD_SHOTS || '';
+/** NEIGHBORHOOD_NOTICE_GRACE (js/constants.js): no postcard in a ride's first seconds. */
+const GRACE_S = 1.5;
 
 /** Count active bottom cards on every animation frame from now on. */
 async function startSampler(page: Page) {
@@ -53,13 +55,17 @@ test('one bottom card at every frame: landmark answer, its card, then the postca
   const phone = testInfo.project.name !== 'desktop';
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(String(error)));
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
 
-  // In the Jordaan, 110 m west of the Westerkerk, facing it, nothing open.
+  // In the Jordaan, 15 m west of the Westerkerk (a question opens within FRONTAGE_M of the outline), facing it, nothing open.
   const setup = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     const landmark = g.landmarks.find((l: any) => l.name === 'Westerkerk');
     if (!landmark) return { error: 'no Westerkerk' };
+    // The game's own entry into this neighbourhood settles first (three seconds of ride clock, which an open question
+    // stops): later it would replace the postcard set below with its verdict on the teleport.
+    Object.assign(g.player, { x: landmark.x - 15 * 3, y: landmark.y, angle: 0, speed: 0, vx: 0, vy: 0 });
+    for (let i = 0; i < 30; i++) g._updateLandmarks(0.1);
     g.routeOptions.answerMode = 'multiple';
     g.routePath = null;
     g.routeTo = { id: 'lm-elsewhere', name: 'Elsewhere' };
@@ -68,7 +74,8 @@ test('one bottom card at every frame: landmark answer, its card, then the postca
     g._silentPass = null;
     g._questionBudget = { asks: [] };
     g._landmarkAsked = new Set();
-    g._seenLandmarks = new Set();
+    // Only the church is new to this rider: its tower, a landmark of its own, would take the slot after the church's card.
+    g._seenLandmarks = new Set(g.landmarks.filter((l: any) => l !== landmark).map((l: any) => l.id));
     g._landmarkSightingsCache = {};
     try { localStorage.removeItem('canalRecall.landmarkSightings.v1'); } catch { /* */ }
     g._clearLandmarkNotice();
@@ -79,14 +86,15 @@ test('one bottom card at every frame: landmark answer, its card, then the postca
     g.quizPromptKind = 'route';
     Object.assign(g.player, { x: landmark.x - 15 * 3, y: landmark.y, angle: 0, speed: 0, vx: 0, vy: 0 });
     g._updateLandmarks(1 / 60);
-    return { kind: g.quizPromptKind, asked: g.quizPromptName };
+    return { kind: g.quizPromptKind, asked: g.quizPromptName, hood: g.currentNeighborhood };
   });
   expect(setup.error).toBeUndefined();
+  expect(setup.hood, 'the church stands in a neighbourhood').toBeTruthy();
   await startSampler(page);
 
   if (setup.kind === 'landmark') {
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/1-question-${testInfo.project.name}.png` });
-    // The rider crosses into the Jordaan while the question is open: a postcard is due.
+    // The rider crosses into a neighbourhood while the question is open: a postcard is due.
     await page.evaluate(() => { const g = (window as any).canalRecallGame; g._postcardPending = g.currentNeighborhood; });
     await page.locator('#canal-choices button[data-name="Westerkerk"]').click();
   } else {
@@ -107,6 +115,8 @@ test('one bottom card at every frame: landmark answer, its card, then the postca
   // Closing the card frees the slot: the postcard that waited comes up (desktop; the phone shows none).
   await page.evaluate(() => (window as any).canalRecallGame._clearLandmarkNotice());
   if (!phone) {
+    // Postcards start once the ride clock has passed its opening seconds; without a graphics card that clock lags the wall's.
+    await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.raceTime), { timeout: 30_000 }).toBeGreaterThan(GRACE_S);
     await expect.poll(() => state(page).then(s => s.postcard), { timeout: 10_000 }).toBeTruthy();
     if (SHOTS) await page.screenshot({ path: `${SHOTS}/3-postcard-${testInfo.project.name}.png` });
     // A drive-by card while the postcard is up takes the slot in the same frame.

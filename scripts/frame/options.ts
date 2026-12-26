@@ -19,6 +19,8 @@ export interface Options {
   tap: [lat: number, lng: number, heightM: number] | null;
   /** Extra page query (`roofDepth=0&tier=low`). */
   query: string;
+  /** Player settings (`game/preferences.ts`), for a switch that has no page flag. */
+  prefs: Record<string, unknown>;
   out: string;
   boat: boolean;
   timeoutS: number;
@@ -51,6 +53,7 @@ export const USAGE = `npm run frame -- --at lat,lng,heading [options]
   --hud                   keep the game's own cards and buttons (default hidden)
   --tap lat,lng,height    click that point (metres above the street) and shoot the card it opens; turns --hud on
   --query 'flag=0&x=1'    extra page flags, on both sides
+  --prefs '{"distanceHaze":false}'  player settings, on both sides
   --out dir               default artifacts/frames/<first name>
   --boat                  ride the boat (default always the bike)
   --timeout seconds       how long to wait for one view to finish drawing (default 420)
@@ -109,7 +112,7 @@ export function uniqueNames(poses: Pose[]): Pose[] {
 }
 
 export function parseArgs(argv: string[], readJson: (file: string) => unknown): Options {
-  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, tap: null, query: '', out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json', random: 0, seed: 0, known: '', update: false };
+  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, tap: null, query: '', prefs: {}, out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json', random: 0, seed: 0, known: '', update: false };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = (): string => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value`); return v; };
@@ -134,6 +137,11 @@ export function parseArgs(argv: string[], readJson: (file: string) => unknown): 
         o.tap = t as [number, number, number]; o.hud = true; break;
       }
       case '--query': o.query = value().replace(/^[?&]+/, ''); break;
+      case '--prefs': {
+        const prefs: unknown = JSON.parse(value());
+        if (!prefs || typeof prefs !== 'object' || Array.isArray(prefs)) throw new Error('--prefs: expected a JSON object');
+        o.prefs = prefs as Record<string, unknown>; break;
+      }
       case '--out': o.out = value(); break;
       case '--boat': o.boat = true; break;
       case '--timeout': o.timeoutS = number(); break;
