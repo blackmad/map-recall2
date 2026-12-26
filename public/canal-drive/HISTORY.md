@@ -5,6 +5,7 @@
 - **Why:** graphics memory. In the iPhone simulator the page's own memory peaked 270 MB lower with the cuts below (1,467 to 1,199 MB, three rides each), but the graphics part stayed at about 500 MB.
 - **Now** `overviewArrays.ts` `forUpload` leaves out the height that was always 0 and sends the line direction and corner as 16-bit numbers. The span tiles are cut first, from the full arrays (`uploadWithTiles`).
 - **Measured:** the overview 34.3 to 23.3 MB of graphics memory on a phone-sized ride, on every device. Drawn both ways over 0.8, 5 and 24 km, 5, 3 and 1 of 640,000 pixels differ.
+- The cycle-track, transit and neighbourhood lines (`overlays/flatLines.ts`) use the same form: the cycle tracks 7.2 to 4.6 MB.
 
 ## On touch the page drops the streets its bridges were planned from (2026-12-26)
 
