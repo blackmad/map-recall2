@@ -9667,18 +9667,18 @@
       "bytes": 117160,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "033cd06508a29ab8",
+        "sourceHash": "f0d8d20123dce3ae",
         "buildVersion": 2,
         "bytes": 42172,
         "triangles": 1846,
-        "lod1SourceHash": "7ab03cac33bd2c35"
+        "lod1SourceHash": "f63aa8c2bf8e1e67"
       },
       "lod2": {
-        "sourceHash": "033cd06508a29ab8",
+        "sourceHash": "f0d8d20123dce3ae",
         "buildVersion": 6,
         "bytes": 7492,
         "triangles": 149,
-        "lod1SourceHash": "7ab03cac33bd2c35"
+        "lod1SourceHash": "f63aa8c2bf8e1e67"
       }
     },
     "agnietenkapel": {
@@ -17958,7 +17958,7 @@
       "bounds": {
         "min": [
           -13.988957405090332,
-          -1.335144048653092e-7,
+          -1.335144048653092e-07,
           -14.615974426269531
         ],
         "max": [
@@ -17972,7 +17972,7 @@
           4.8590257886306105,
           52.382092992601216
         ],
-        "altitudeMetres": -1.335144048653092e-7,
+        "altitudeMetres": -1.335144048653092e-07,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -17983,15 +17983,15 @@
         "depthMetres": 179.38709259033203,
         "depthCoverage": 4.271121252150762
       },
-      "triangles": 33117,
-      "bytes": 472812,
+      "triangles": 33480,
+      "bytes": 479048,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a01423eb8538c4c8",
+        "sourceHash": "50d1c158cb006559",
         "buildVersion": 2,
         "bytes": 110888,
         "triangles": 6453,
-        "lod1SourceHash": "b0bb279a186790a1"
+        "lod1SourceHash": "fe836cad6853523f"
       }
     },
     "klimmuur-centraal": {
@@ -43323,14 +43323,14 @@
       "bytes": 371536,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2090af4dc1ee9884",
+        "sourceHash": "f8090900f3389ac0",
         "buildVersion": 3,
-        "bytes": 216616,
+        "bytes": 216620,
         "triangles": 14004,
         "far": true
       },
       "lod2": {
-        "sourceHash": "2090af4dc1ee9884",
+        "sourceHash": "f8090900f3389ac0",
         "buildVersion": 6,
         "bytes": 14076,
         "triangles": 490

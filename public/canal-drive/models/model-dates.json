@@ -1667,8 +1667,8 @@
       "dateSource": "asset-update"
     },
     "beest-boulders": {
-      "updatedAt": "2026-12-25T19:03:18.608Z",
-      "version": "a01423eb8538c4c8",
+      "updatedAt": "2026-12-26T04:13:15.360Z",
+      "version": "50d1c158cb006559",
       "dateSource": "asset-update"
     },
     "beest-boulders.lod1": {
@@ -15652,13 +15652,13 @@
       "dateSource": "asset-update"
     },
     "ons-lieve-heer-op-solder": {
-      "updatedAt": "2026-12-25T19:01:58.432Z",
-      "version": "033cd06508a29ab8",
+      "updatedAt": "2026-12-26T04:04:21.924Z",
+      "version": "f0d8d20123dce3ae",
       "dateSource": "asset-update"
     },
     "ons-lieve-heer-op-solder.lod1": {
       "updatedAt": "2026-12-25T19:34:30.000Z",
-      "version": "509e71485a3d1713",
+      "version": "643dd25f13c68b7a",
       "dateSource": "asset-update"
     },
     "ons-lieve-heer-op-solder.lod2": {
@@ -22247,13 +22247,13 @@
       "dateSource": "asset-update"
     },
     "voc-kade-600": {
-      "updatedAt": "2026-12-25T19:05:08.176Z",
-      "version": "2090af4dc1ee9884",
+      "updatedAt": "2026-12-26T04:06:22.892Z",
+      "version": "f8090900f3389ac0",
       "dateSource": "asset-update"
     },
     "voc-kade-600.lod1": {
       "updatedAt": "2026-12-25T19:36:00.120Z",
-      "version": "48a68df3cb7fdbb0",
+      "version": "cbeb06b5134379aa",
       "dateSource": "asset-update"
     },
     "voc-kade-600.lod2": {

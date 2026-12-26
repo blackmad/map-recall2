@@ -1364,17 +1364,17 @@
   }
  },
  "ons-lieve-heer-op-solder": {
-  "sourceHash": "033cd06508a29ab8",
+  "sourceHash": "f0d8d20123dce3ae",
   "buildVersion": 2,
   "bytes": 42172,
   "triangles": 1846,
-  "lod1SourceHash": "7ab03cac33bd2c35",
+  "lod1SourceHash": "f63aa8c2bf8e1e67",
   "lod2": {
-   "sourceHash": "033cd06508a29ab8",
+   "sourceHash": "f0d8d20123dce3ae",
    "buildVersion": 6,
    "bytes": 7492,
    "triangles": 149,
-   "lod1SourceHash": "7ab03cac33bd2c35"
+   "lod1SourceHash": "f63aa8c2bf8e1e67"
   }
  },
  "agnietenkapel": {
@@ -2446,11 +2446,11 @@
   }
  },
  "beest-boulders": {
-  "sourceHash": "a01423eb8538c4c8",
+  "sourceHash": "50d1c158cb006559",
   "buildVersion": 2,
   "bytes": 110888,
   "triangles": 6453,
-  "lod1SourceHash": "b0bb279a186790a1"
+  "lod1SourceHash": "fe836cad6853523f"
  },
  "klimmuur-centraal": {
   "lod2": {
@@ -3999,13 +3999,13 @@
   }
  },
  "voc-kade-600": {
-  "sourceHash": "2090af4dc1ee9884",
+  "sourceHash": "f8090900f3389ac0",
   "buildVersion": 3,
-  "bytes": 216616,
+  "bytes": 216620,
   "triangles": 14004,
   "far": true,
   "lod2": {
-   "sourceHash": "2090af4dc1ee9884",
+   "sourceHash": "f8090900f3389ac0",
    "buildVersion": 6,
    "bytes": 14076,
    "triangles": 490
