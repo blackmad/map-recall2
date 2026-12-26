@@ -1,0 +1,28 @@
+0c8e53875 fails 28 (799: 30, 42a2bd85e: 34)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -1_-4 deckless: 687, ceiling 683
+FAIL -4_-4 shard: 191, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_2 deckless: 1156, ceiling 1153
+FAIL 1_2 steep: 3447, ceiling 3388
+FAIL 1_3 shard: 50, ceiling 47
+FAIL 2_-4 steep: 4715, ceiling 4712
+FAIL 4_-6 red: 5, ceiling 0
+799 fails now passing: -10_-3 cut:,-1_-4 shard:,-1_5 hanging:,-4_0 gap:,-5_2 gap:,-6_2 gap:,0_3 shard:,2_-8 steep:,2_2 shard:,3_-1 cut:,4_-6 cut:,
+
+Changed vs 42a2bd85e:
+5d4
+< FAIL -1_5 gap: 11, ceiling 8
+9d7
+< FAIL -5_-3 steep: 3096, ceiling 3084
+11,13d8
+< FAIL -5_2 steep: 2666, ceiling 2589
+< FAIL -5_2 hole: 7, ceiling 3
+< FAIL -5_2 raised: 6, ceiling 0
+21c16
+< FAIL 1_2 steep: 3510, ceiling 3388
+---
+> FAIL 1_2 steep: 3447, ceiling 3388
+27d21
+< FAIL 4_-7 steep: 5116, ceiling 5087
