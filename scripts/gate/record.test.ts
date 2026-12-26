@@ -90,4 +90,11 @@ test('a machine that never saw a pass does not wipe it from the shared folder', 
   assert.equal(await syncResults(one, shared), 1, 'what the merge added travels back');
   for (const dir of [shared, one]) assert.deepEqual(states(readFileSync(join(dir, 'u.json'), 'utf8')), ['two', 'one', 'only here']);
   assert.equal(await syncResults(one, shared), 0);
+  // Dated ahead of this machine's clock, as another machine's file may be.
+  const ahead = Date.now() / 1000 + 3600;
+  put(shared, stored(pass('2026-12-26T05:00', 'ahead')), ahead);
+  put(one, stored(pass('2026-12-26T02:00', 'only here')), 2000);
+  assert.equal(await syncResults(shared, one), 1);
+  assert.equal(await syncResults(one, shared), 1, 'also when the shared file is dated ahead');
+  assert.deepEqual(states(readFileSync(join(shared, 'u.json'), 'utf8')), ['ahead', 'only here']);
 });
