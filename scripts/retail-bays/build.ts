@@ -79,7 +79,7 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
       const bay: RetailBay = { ...placed, ...(floorM !== undefined ? { floorM } : {}), ...(clearM !== undefined ? { clearM } : {}) };
       const p = bayProblems(bay);
       if (p.length) { problems.push(...p); continue; }
-      (out.bays[bay.pandId] ??= []).push(bay);
+      (out.bays[allow.models[sc.model]?.drawnAs?.[bay.pandId] ?? bay.pandId] ??= []).push(bay);
       out.models[sc.model] = v.mode;
     }
   }
