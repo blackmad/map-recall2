@@ -80,6 +80,7 @@ import { bridgeSurface, CANAL_WATER, canalLookOn, canalSeconds, quaySurface, wat
 import { copiesFrame, LIVELY_WATER, livelyWaterOn, livelyWaterSurface, rippleTexture } from './livelyWater.js';
 import { CanalSeen, SEEN_EVERY } from './canalSeen.js';
 import { QUAY } from './water.js';
+import { GRASS_M, GRASS_MEAN, grassPixels } from './grassTexture.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN, keepsLift, litGain } from './groundLight.js';
 import { lightLookFrom } from '../rendererShared/livelyLight.js';
@@ -1396,6 +1397,7 @@ export class OwnGround {
     };
     const std = (o: Record<string, unknown>) => new THREE.MeshStandardMaterial({ roughness: 0.95, metalness: 0, ...o });
     // Lawn: faint mowing stripes, 1.25 m wide (half the 5 m tile at 256 px).
+    const gardenGreen = levelsFlag() || trialOn(groundTrialFlags(), 'groundSettle') ? gardenTone(G.lawn, MEADOW_TONE.grey, MEADOW_TONE.darker) : gardenTone(G.lawn);
     const stripes = (g: CanvasRenderingContext2D, s: number) => { g.fillStyle = 'rgba(255,255,255,0.05)'; for (let x = 0; x < s; x += s / 4) g.fillRect(x, 0, s / 8, s); };
     // Leaf dabs: `n` round clumps of `rgb`, radius rMin..rMax px, a little darker or lighter each.
     const dabs = (g: CanvasRenderingContext2D, s: number, rgb: readonly number[], n: number, rMin: number, rMax: number) => {
@@ -1484,7 +1486,7 @@ export class OwnGround {
       lawn: std({ map: this.canvasTexture(256, 5, (g, s) => { noise(g, s, G.lawn, 18, 2); stripes(g, s); }), roughness: 1 }),
       // Courtyard green (groundCell COURTYARD_ROAD_M): the muted garden tone, no mowing stripes.
       // With ?levels=1 or ?groundSettle=1: open-ground meadows lose the grey-green cast (groundLook MEADOW_TONE).
-      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, levelsFlag() || trialOn(groundTrialFlags(), 'groundSettle') ? gardenTone(G.lawn, MEADOW_TONE.grey, MEADOW_TONE.darker) : gardenTone(G.lawn), 18, 2)), roughness: 1 }),
+      garden: std({ map: this.canvasTexture(256, 5, (g, s) => noise(g, s, gardenGreen, 18, 2)), roughness: 1 }),
       bed: std({ map: this.canvasTexture(256, 3, (g, s) => { noise(g, s, G.bed.soil, 24, 2); dabs(g, s, G.bed.leaf, 260, 3, 7); }), roughness: 1 }),
       shrub: std({ map: this.canvasTexture(256, 6, (g, s) => { noise(g, s, G.shrub.base, 22, 3); dabs(g, s, G.shrub.leaf, 160, 6, 14); }), roughness: 1 }),
       bark: std({ map: this.canvasTexture(256, 2, (g, s) => noise(g, s, G.bark, 40, 3)), roughness: 1 }),
@@ -1520,6 +1522,13 @@ export class OwnGround {
       };
       for (const [layer, map] of [['klinkerRun', run], ['pavingTile', drawn(tileScan(), TILE_SCAN)], ['pavingSett', drawn(settScan(), SETT_SCAN)], ['pavingSlab', drawn(slabScan(), SLAB_SCAN)]] as const) M[layer] = std({ map, color: `rgb(${lookTones.pavement.map(Math.round).join(',')})` });
       for (const layer of ['klinker', 'brick']) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
+    }
+    // Grass (grassTexture.ts): one picture of blades, each kind in its own tone. After the table, as the scans.
+    {
+      const px = globalThis.matchMedia?.('(pointer: coarse)')?.matches ? 512 : 1024, map = new THREE.DataTexture(grassPixels(px), px, px, THREE.RGBAFormat);
+      Object.assign(map, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, colorSpace: THREE.SRGBColorSpace, anisotropy: pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, needsUpdate: true });
+      map.repeat.setScalar(1 / GRASS_M);
+      for (const [layer, tone] of Object.entries({ lawn: G.lawn, park: G.park, wood: G.wood, garden: gardenGreen })) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${tone.map(Math.round).join(',')})`).multiplyScalar(1 / GRASS_MEAN); }
     }
     for (const [layer, k] of Object.entries({ ...(redDedupeFlag() ? RED_OFFSET : OFFSET), ...(railOffsetFlag() ? RAIL_OFFSET : {}) })) Object.assign(M[layer], { polygonOffset: true, polygonOffsetFactor: -k!, polygonOffsetUnits: -2 * k! });
     // Level sunlit ground draws its palette luminance (groundLight.ts); objects standing on it keep the rig's light as the buildings do.
@@ -1605,6 +1614,9 @@ export class OwnGround {
       mesh.castShadow = layer === 'deckBody' || layer === 'hedge' || layer === 'furniture';
       group.add(mesh);
     }
+    // The route band and the street highlight are laid mid-ride; the four overlays share two programs (fog or none).
+    const bare = new THREE.BufferGeometry().setAttribute('position', plain.getAttribute('position'));
+    for (const name of ['route', 'highlight']) if (this.base[name]) group.add(new THREE.Mesh(bare, this.base[name]));
     group.updateMatrixWorld(true);
     this.canalSeen?.compile(object => this.frame.compile(object));
     const budget = this.opts.precompilePerFrame ?? Infinity;

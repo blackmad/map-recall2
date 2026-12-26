@@ -18,11 +18,11 @@ export function bag(m: KitMesh, x: number, y: number, z: number, c: Paint, s = 1
   m.box(x - 0.132 * s, x + 0.132 * s, y - 0.057 * s, y + 0.06 * s, z + 0.11 * s, z + 0.193 * s, c, { r: 0.022 * s }); m.box(x - 0.018 * s, x + 0.018 * s, y + 0.058 * s, y + 0.068 * s, z + 0.09 * s, z + 0.125 * s, BRASS);
   m.tube([-1, -0.6, 0, 0.6, 1].map(t => [x + t * 0.075 * s, y, z + (0.19 + 0.12 * Math.sqrt(1 - t * t)) * s] as [number, number, number]), 0.007 * s, c, { seg: 4 });
 }
-function rail(kind: 'dress' | 'mixed', seed: number) {
+function rail(kind: 'dress' | 'mixed' | 'men', seed: number) {
   return (lod: Lod): KitMesh => {
     const m = new KitMesh(lod), roll = dice(seed); backPanel(m, 1.2, 2.24, SOFT); m.tube([[-0.58, 0.27, 1.72], [0.58, 0.27, 1.72]], 0.013, BRASS, { seg: 6 }); for (const x of [-0.56, 0.56]) m.tube([[x, 0.02, 1.72], [x, 0.27, 1.72]], 0.011, BRASS, { seg: 5 });
     const n = 11, base = Math.floor(roll() * 8), cache = new Map<string, KitMesh>();
-    for (let i = 0; i < n; i++) { const c = (base + Math.floor(i / 2.4)) % 8, long = kind === 'dress' || i > 6, key = `${c}${long}`; if (!cache.has(key)) cache.set(key, long ? dress(lod, g(c), kind === 'dress' ? 1.05 : 0.92) : hung(lod, g(c), { sleeve: 'long', len: 0.64 })); m.add(cache.get(key)!, { at: [-0.5 + i * 1.0 / (n - 1), 0.27, 1.72], yaw: Math.PI / 2 - 0.42 + (roll() - 0.5) * 0.1 }); }
+    for (let i = 0; i < n; i++) { const c = (base + Math.floor(i / 2.4)) % 8, long = kind === 'dress' || i > 6, key = `${c}${long}`; if (!cache.has(key)) cache.set(key, long && kind === 'men' ? trousers(lod, g(c)) : long ? dress(lod, g(c), kind === 'dress' ? 1.05 : 0.92) : hung(lod, g(c), { sleeve: 'long', len: 0.64 })); m.add(cache.get(key)!, { at: [-0.5 + i * 1.0 / (n - 1), 0.27, 1.72], yaw: Math.PI / 2 - 0.42 + (roll() - 0.5) * 0.1 }); }
     board(m, -0.59, 0.59, 0.02, 0.36, 1.98, FIX, GLOW); for (let i = 0; i < 3; i++) if (i === 1) bag(m, -0.02, 0.19, 1.98, ACC, 0.95); else stack(m, -0.39 + i * 0.39, 0.19, 1.98, 4, ALL, roll, 0.29, 0.28);
     m.box(-0.59, 0.59, 0.02, 0.36, 0.08, 0.34, FIX, { r: 0.01, skip: '-y-z' }); m.box(-0.56, 0.56, 0.02, 0.3, 0, 0.08, DARK, { skip: '-y-z+z' }); bag(m, -0.36, 0.2, 0.34, g(5)); bag(m, 0.02, 0.2, 0.34, g(1), 0.85); stack(m, 0.38, 0.19, 0.34, 3, ALL, roll, 0.29, 0.28); return m;
   };
@@ -35,7 +35,7 @@ const figure = (v: 'a' | 'b' | 'c' | 'd', i: number): Module => mod(`figure-${v}
 });
 
 export const FASHION: Module[] = [
-  mod('rail', 'wall', 1.2, 0.5, 2.24, rail('mixed', 21)), mod('dresses', 'wall', 1.2, 0.5, 2.24, rail('dress', 34)),
+  mod('rail', 'wall', 1.2, 0.5, 2.24, rail('mixed', 21)), mod('dresses', 'wall', 1.2, 0.5, 2.24, rail('dress', 34)), mod('men', 'wall', 1.2, 0.5, 2.24, rail('men', 27)),
   mod('shelves', 'wall', 1.2, 0.36, 2.24, lod => {
     const m = new KitMesh(lod), roll = dice(9); backPanel(m, 1.2, 2.24, SOFT); for (const x of [-0.585, -0.2, 0.2, 0.585]) m.box(x - 0.012, x + 0.012, 0.012, 0.34, 0.05, 2.2, FIX, { skip: '-y' });
     for (let r = 0; r < 6; r++) { const z = 0.08 + r * 0.42; board(m, -0.59, 0.59, 0.012, 0.35, z, FIX, GLOW); if (r < 5) for (let i = 0; i < 3; i++) { const x = -0.39 + i * 0.39; if ((i + r) % 4 === 1) bag(m, x, 0.18, z, g(i + r)); else stack(m, x, 0.18, z, 4 + Math.floor(roll() * 3), ALL, roll, 0.3, 0.28); } } return m;
