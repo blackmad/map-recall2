@@ -1113,9 +1113,9 @@ Design: "Rethinking gameplay, UI and building consistency", https://claude.ai/ar
 (memory note design-rethink). The shared polish pieces and delivery round v0 are done (HISTORY "Enamel signs, a
 closer camera and the arrival card in the overlay", "Delivery round v0", "Delivery: one continuous shift"). Left, in order:
 
-- **Delivery shift, after David rides it** (`?delivery=1`, HISTORY "Delivery: one continuous shift"). It stays behind the switch until he has. Not
-  built: streets ridden on the way are not filed as seen; a reload starts a new shift; the customer says one of
-  four fixed lines and does not walk up to take the bag; no sound at the hand-over; no landmark addresses ("Prinsengracht, by the Westerkerk") and no
+- **Delivery shift, after David rides it** (`?delivery=1`, HISTORY "Delivery: one continuous shift", "A door opens at every delivery"). It stays behind the switch until he has. Not
+  built: streets ridden on the way are not filed as seen; a reload starts a new shift; at a shop
+  corner or an open square nobody has a door (they walk up from the pavement); 283 of the 812 streets have no line of their own (a plain thank-you there); no landmark addresses ("Prinsengracht, by the Westerkerk") and no
   boat rounds. Watch whether 15 m/s feels right (`?deliverySpeed=`), and whether
   people read the corner signs in time.
 - **Teach first, what is left** (on for everyone since 2026-12-26, HISTORY "Teach first is the normal ride"): bend the route to bring a taught street back before the end; decide whether a right turn

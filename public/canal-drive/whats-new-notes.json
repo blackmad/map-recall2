@@ -3,6 +3,31 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Monsters take the oliebollen (?delivery=1)",
+      "text": "The end of a delivery is a meeting now. As you ride up, a front door opens and a monster comes out, walks up to your bike and takes the bag. There are four of them, made for this game after things of the city: the canal, a tulip, a stepped gable and the night. A fifth, white with powdered sugar, bakes at the stall. Then they tell you one thing about their street: where its name comes from, or what stood there. It is on the ticket for as long as it takes to read, or until you press Next bag. 529 streets have a line of their own, all from the city's own register of street names. The bike slows down by itself for the last few metres. At a shop corner or on a square there is no front door to open, so they come up from the pavement. Add ?delivery=1 to the ride's address to try it.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-delivery-door-before.jpg",
+          "alt": "Someone waves from far off beside the recycling bins; the ticket says a general thank-you",
+          "caption": "Before",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-delivery-door-after.jpg",
+          "alt": "A brick-red furry monster with a stepped gable on its head holds a bag of oliebollen at the bike, an open door with a stair behind it, and tells about the stream the Wetering",
+          "caption": "Eerste Weteringplantsoen, after",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Two theatres, a church and a community hall look like themselves",
       "text": "The Bijlmerparktheater was a blind oval and is now the grey steel theatre with its wooden fins, windows and name. Pathé Noord has its white window boxes, dark brick corner and glass bays. The Sacramentskerk and the community hall De Rietwijker in Noord are real buildings too, measured from street photos.",
       "where": [
