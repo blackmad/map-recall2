@@ -21747,5 +21747,53 @@
    "triangles": 277,
    "cap": 400
   }
+ },
+ "pathe-noord": {
+  "sourceHash": "ade43ad00649b440",
+  "buildVersion": 2,
+  "bytes": 45464,
+  "triangles": 1713,
+  "lod2": {
+   "sourceHash": "ade43ad00649b440",
+   "buildVersion": 6,
+   "bytes": 14212,
+   "triangles": 464,
+   "cap": 500
+  }
+ },
+ "bijlmerparktheater": {
+  "sourceHash": "b0048f1ca6c16bda",
+  "buildVersion": 2,
+  "bytes": 70152,
+  "triangles": 3726,
+  "lod2": {
+   "sourceHash": "b0048f1ca6c16bda",
+   "buildVersion": 6,
+   "bytes": 13000,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "sacramentskerk": {
+  "sourceHash": "2f22b7a3bcb50b4d",
+  "buildVersion": 2,
+  "bytes": 37156,
+  "triangles": 1382,
+  "lod2": {
+   "sourceHash": "2f22b7a3bcb50b4d",
+   "buildVersion": 6,
+   "bytes": 13992,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "de-rietwijker": {
+  "lod2": {
+   "sourceHash": "55cc11b02062c2f8",
+   "buildVersion": 6,
+   "bytes": 14460,
+   "triangles": 399,
+   "cap": 400
+  }
  }
 }
