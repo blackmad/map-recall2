@@ -213,13 +213,15 @@ const riseFor = (kind: RoofKind, wid: number): number =>
  * building's facade style (canal, c19, school, postwar...), which sets the odds;
  * `tag` an OSM roof shape to honour (gabled, hipped, quadruple_saltbox...).
  */
+/** The narrowest house a described gable stands on: the canal belt has them from 3.1 m, and they were drawn with a flat lid. */
+const NAMED_GABLE_MIN_M = 3;
 /**
  * `own` (`?runDesign=1`, look/runDesign.ts): the pand's own seed when `id` is its run's. The run draws the roof kind, rise,
  * dormers, material, tone and trim (one roofline); each house keeps its own gable shape, warehouse spout, shutters,
  * street-ridge crowns and plan seed (chimneys), so a long gabled run is not one gable repeated. Default `id`: unchanged.
  */
 export function planRoof(id: string, style: string, heightM: number, minHeightM: number, rect: Rect | null, tag?: string, year?: number | null, measured?: GableShape | null, own: string = id): RoofPlan | null {
-  if (!rect || minHeightM > 0.5 || heightM < 6.5 || rect.wid < 3.6 || rect.len < 4.5 || rect.coverage < 0.88 || rect.maxDev > 1.0) return null;
+  if (!rect || minHeightM > 0.5 || heightM < 6.5 || rect.wid < (measured && measured !== 'cornice' ? NAMED_GABLE_MIN_M : 3.6) || rect.len < 4.5 || rect.coverage < 0.88 || rect.maxDev > 1.0) return null;
   // A gable the monuments register names (monumentGables.ts) outranks the style's odds and any OSM tag.
   if (measured) { tag = undefined; if (style !== 'canal' && style !== 'c19' && style !== 'school') style = 'canal'; }
   if (style === 'modern' || style === 'tower') return null;
