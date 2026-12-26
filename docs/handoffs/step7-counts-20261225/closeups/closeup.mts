@@ -24,7 +24,7 @@ for (const [la, ln, forced] of spots) {
     for (const nk of keys) {
       const nc = cells.get(nk) ?? buildCell(await store.cellInput(nk, 0)); cells.set(nk, nc);
       const nd = drawnRaster(nc, r);
-      for (let k = 0; k < d.z.length; k++) if (nd.z[k] === nd.z[k] && !(d.z[k] >= nd.z[k] - 0.02)) { d.z[k] = nd.z[k]; d.layer[k] = nd.layer[k]; }
+      for (let k = 0; k < d.z.length; k++) if (nd.z[k] === nd.z[k] && !(d.z[k] >= nd.z[k])) { d.z[k] = nd.z[k]; d.layer[k] = nd.layer[k]; }
     }
   }
   let lo = Infinity, hi = -Infinity; for (const v of d.z) if (v === v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
