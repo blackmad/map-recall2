@@ -10,7 +10,9 @@
 - **Cheap window grid:** the cube has 1,900 windows. Its builder stands brick piers and bands before one glass wall (45 boxes a side) instead of cutting each window; use `lattice` in `kattenburgerstraat-kubus-builder.ts` for the next one.
 - **A trap:** `frontOf` gives a wall to the first front within 1.2 m of its plane. Two set-back floors 0.8 m apart became one front and their mouldings landed inside the wall. Keep steps 1.3 m apart or list the nearest front first.
 - **Not shops:** Raamgracht 4-6 and Sarphatistraat 370 and 410 were listed as service shops; their photos show closed doors and windows (`notShops.ts`).
-- **Guessed:** court sides (no photo), the back of the villa behind trees, the hotel's stone figure is left out.
+- **After the game pictures:** Sarphatistraat 370 got grey joints in its white corners (`rusticated` takes a joint colour) and lost its heavy white arches; the hotel's end
+  on the Vondelstraat got its wide windows. San George in the hotel's glass corner became Shakerato (city catering licence of 2025-12-19).
+- **Guessed:** court sides (Sarphatistraat 370's west court is on a photo), the back of the villa behind trees, the hotel's stone figure is left out.
 
 ## Three faults settled before merge group 16 landed (2026-12-26)
 
