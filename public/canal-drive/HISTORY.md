@@ -1,5 +1,45 @@
 # Canal Recall — what is built
 
+## Ground squares arrive finished (2026-12-25)
+
+- **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
+  David chose it for the whole city on a card, knowing the download: about 34 MB more in a fast 50-second ride.
+- **David's Mac, four rides of 50 s, 100 Mbit/s and 243 ms, empty cache (today / finished):** all ground around 8.8 and 10.7 s after the start / 0.2 and 0.2 s; nearby ground missing 18 and 26 % / none;
+  the ride can start after 14.4 and 14.5 s / 11.6 and 11.6 s; whole download 111 to 115 MB / 146 to 148 MB. Long frames were rare in both.
+- **The file** (`ownGround/finishedCell.ts`): each place once on the world's 1/256 m grid, guessed from its neighbours; normals only where they differ from the triangle's own. A near square of the
+  centre is 2.6 MB on average over 25 squares, a far one 0.7 MB. The same squares with ordinary vertices, packed with the same codec, were 5.6 to 10.9 MB. Brotli would take 15 % more off.
+- **Where:** a Cloudflare Pages project of its own (`rideamsterdam-ground`), not git and not the site's 20,000 files. `.github/workflows/finished-ground.yml` runs after every push to main: it does
+  nothing when the ground is the same, else ten runners build all squares with the game's own ground worker in Node (`scripts/own-ground/build-finished-ground.ts`), check every triangle of every file
+  against the square as built, and publish.
+- **Never old ground:** the deploy writes what its ground is made of (`finishedSource.ts`: the worker's bundle and the data folders it reads, as git has them). A page takes files only when they were
+  built from the same, with the same settings. Otherwise, for a missing file, no answer in 20 s, a slow connection or a data saver, it builds the square as before. The builder stops on a read
+  outside the listed folders.
+- **Phones too:** their own coarser squares are built beside the full ones (the rider's own square is always the full one). The reason is memory: iOS closes a page at 2 GB, and David's iPhone did
+  so on all four rides of the speed test. In WebKit on Linux as a phone with 2 GB, uploads left out, 55 s near the Westerkerk (built here / finished): the page process peaks at 2,726 / 2,309 MB, the
+  ground worker at 666 / 110 MB after its start. Not measured on a real phone; the page itself still needs cutting.
+- **Not covered:** the raw heights, roads and OSM files are still fetched, because the page plans the decks and heights the
+  rider stands on from them.
+- `?finishedGround=0` builds everything as before; `=1` on another host reads a local build, `=site` the live files. `_ownGround.startup.finishedGround` says `on`, or why not.
+## Coffeeshop Rusland back on its own side of the street (2026-12-25)
+
+- Found while looking at the narrow walls that `check:bare-fronts` counts since the hand-read fronts became live ones: a house with such a front was drawn at one height, now at its real ones, so its steps count.
+  Five pieces more, none a new fault: Radisson Blu (0363100012171180) has that strip of wall on the street photo; The Sting's (0363100012165128) is an inner wall that was counted as an empty column before;
+  Hotel de l'Europe (0363100012168170) is drawn by its own model, and its frame is the same to the pixel.
+- On the Radisson the live front showed RUSLAND over the hotel's garage. The coffeeshop is at no. 16, over the road; its map point had fallen on the wrong building (`shopNoteFixes.ts`, `rusland-20261225`).
+- The ceiling of that check only goes up with David's yes, so the three buildings keep their hand-read fronts for now (`HELD` in `scripts/storefronts/build-live.ts`).
+
+## 2026-12-25: The phone test sends its own results
+
+- David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):
+  the figures or the crash, the system, the screen size and the site's version. A ride that crashed is sent when the page opens again, one that found no connection too. The page says so before the start;
+  a test begun when it still said "nothing is sent" stays on the phone. Only the live site sends.
+- The page has no sign-in, so `firestore.rules` lets anyone add one (David's yes on a card): only new documents of that shape, under today's day number and a number below 1,000, so at most 1,000 a day.
+  Nobody can read or change one through it. The rules are deployed by hand: `npx firebase-tools@15 deploy --only firestore:rules --project map-recall2-blackmad`. `npx firebase-tools@15 emulators:exec --only firestore --project demo-canal-feedback --config firebase.feedback.json 'node scripts/phone-test/rules.test.mjs'` checks them.
+- **Every ride gets a browser process of its own** (`Cross-Origin-Opener-Policy` on `/phone-test`, pages-rules.json). David's iPhone closes a page at 2 GB, and in one tab the next
+  ride began with the last one's memory: in WebKit on Linux 2.7-3.0 GB within 10 s, against 2.1-2.4 at the highest with the header. A first ride is as heavy as before.
+- "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
+- `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
+
 ## Shop windows that stayed flat, and tall bays with a black gap (2026-12-25)
 
 - **Why:** David on Thaise Afhaal Dong Son: "can we get rid of these flat blurry ones entirely?". With the shared-goods rooms on, 617 shop windows in 508 buildings still fell back to the flat picture; 73 do now. Counted by meshing
@@ -54,7 +94,8 @@
   nearest street sees (`roofs/streetSide.ts`, right on the 10 of 20 photos that show it), never the mean of the two.
 - **After:** fronts more than 1 m too low 3,300 to 25, too high 1,200 to 360, slopes too steep 1,100 to 94. Slopes too flat went from 1,400 to 1,700: the price of two equal sides.
   4,250 houses in the city are drawn more than 1 m higher (Watergraafsmeer 1924, 52.3407,4.9450).
-- **Two floors on low new-build walls:** the new-build ground floor is 3.8 m, so a wall of 5.5 m was one floor with a door of 4 m. From 4.6 m it has two even floors (`TWO_FLOORS_M`).
+- **Two floors on low new-build walls:** the new-build ground floor is 3.8 m, so a wall of 5.5 m was one floor with a door of 4 m. From 4.6 m it has two even floors (`TWO_FLOORS_M`),
+  on plans up to 200 m2 (`HOME_MAX_M2`): a hall of 6 m stays one floor (pand 0363100012186090 lost a window column to it).
 - **Chimneys:** 62 % of these roofs drew a brick stack, whatever the age. The raster shows one on 62 % of the 1950s, 49 % of the 1960s, 29 % of the 1970s, 17 % of the 1980s and 11 % since
   (14,500 roofs, `chimneyShare`).
 - **Wall colours:** a blind second look at 98 read post-war complexes gave another colour for 31, mostly neighbours on the scale (tan or yellow); 7 were plainly wrong and are corrected, with
@@ -98,7 +139,9 @@ Three causes, counted over all 291 cells (4,400 km of kerb) with `kerbContact.ts
 | air under the stone | 20 km | 18 km |
 | kerb triangles | 5.41 million | 4.26 million |
 
-- **The kerb was simplified to 0.2 m, the pavement's edge was not.** `KERB_SIMPLIFY_M` is 0.05 now. The far ring on touch devices keeps its 1 m.
+- **The kerb was simplified to 0.2 m, the pavement's edge was not.** `KERB_SIMPLIFY_M` is 0.05 now. The far ring on touch devices keeps its 1 m. What a run is (its sides, on a bridge or under it) is still
+  read along the 0.2 m line (`KERB_READ_M`), and only the stone follows the finer one: read along the finer line, the middle of a 264 m run fell on the
+  Hoogoorddreef's bridge and its kerb lay across the footway below. `withoutJumps` now also sees a step between two points that lie far apart.
 - **The shade was a ribbon on the road** (`KERB_GUTTER`), 2 to 4 cm over it because the road's own drawing offset hides anything laid flat on it. It is a grey on the
   kerb's face now, from the stone's colour at the top to 42 % at the street. It cannot hang loose and costs no triangles. The idea is the ground thread's (c3aebc87c8).
 - **Every raised tram stop and refuge was inside out:** `ringArea` in `stopIslands.ts` had the wrong sign. The slab's kerb faced inwards, so it hung in the air from the road; the

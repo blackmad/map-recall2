@@ -1426,7 +1426,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  if(snap&&DRESSED_DOORS[id]){
   const own=parts.filter(p=>!p.label).map(p=>{const hex=p.hex??spec.materialOverrides?.[p.c]??palette[p.c],tag=slotTagFor(id,p.c);return {g:p.g,hex,name:p.named??p.c,unlit:p.unlit,slot:p.named==='door'?'door':p.hex?undefined:(tag?tagExtras(inferredSlotExtras(p.c,hex),tag):inferredSlotExtras(p.c,hex)).materialSlot};});
   const dressed=dressFlatDoors(id,own);
-  for(const d of dressed)parts.push(d.kind==='glass'?{g:d.g,c:'glass'}:{g:d.g,c:'dark',hex:d.kind==='metal'?'#b7b2a4':d.kind==='rail'?'#5d6467':d.kind==='bar'?d.leaf:panelHex(d.leaf)}); // plain paint: a panel is part of its leaf, not an opening of its own in a wall
+  for(const d of dressed)parts.push(d.kind==='glass'?{g:d.g,c:'glass'}:{g:d.g,c:'dark',hex:d.kind==='metal'?'#b7b2a4':d.kind==='rail'?'#5d6467':d.kind==='bar'?d.leaf:panelHex(d.leaf),named:'leafpaint'}); // plain paint: a panel is part of its leaf, not an opening of its own in a wall, nor lettering (`decal-`, check:shop-signs)
   console.log(id,'dressed doors',dressed.length,'pieces');
  }
  for(const [name,hex]of Object.entries(spec.materialOverrides??{})){
