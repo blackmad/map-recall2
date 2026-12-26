@@ -435,6 +435,8 @@ import {buildSpuistraat242} from './spuistraat-242-250-builder';
 import {buildHerengracht149} from './herengracht-149-builder';
 import {buildKloveniersburgwal17} from './kloveniersburgwal-17-builder';
 import {buildKloveniersburgwal21} from './kloveniersburgwal-21-builder';
+import {buildLouiseWent230} from './louise-wentstraat-230-builder';
+import {buildVanBeuningen48} from './van-beuningenstraat-48-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2949,6 +2951,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='herengracht-149')buildHerengracht149(w,d,helpers);
     else if(id==='kloveniersburgwal-17')buildKloveniersburgwal17(w,d,helpers);
     else if(id==='kloveniersburgwal-21')buildKloveniersburgwal21(w,d,helpers);
+    else if(id==='louise-wentstraat-230')buildLouiseWent230(w,d,helpers);
+    else if(id==='van-beuningenstraat-48')buildVanBeuningen48(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

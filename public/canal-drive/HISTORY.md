@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Louise Wentstraat 230 and Van Beuningenstraat 48 rebuilt from photos (2026-12-26)
+
+- **Models:** `louise-wentstraat-230` (39,600 triangles) and `van-beuningenstraat-48` (20,000). They replace installed recipe models that drew every side as the same flat front; those are on hold (`held.json`, batch
+  `corner-houses-3`). All street sides and the canal side measured on panoramas laid flat, heights on the national height scan.
+- **Louise Wentstraat 230** is one register number with seven parts round a raised garden: two striped wings with glass stair towers, a low row, three towers of different design and two low rows between them on the canal.
+  The middle tower has a white steel frame with glazed and open balconies and a barrel roof.
+- **Van Beuningenstraat 48** is two blocks with one pattern: a rain pipe with a window on either side every 18 m, and between them a balcony half set into the wall. One function (`side`) draws every street wall from its list
+  of pipes, windows and balconies, and gives the outline of the roof back with the notches.
+- **Two heights from two photos:** a front seen from 9 m and one from 20 m over the water disagree by up to a tenth. The roof heights of the height scan decide, and a set-back wall needs its own scale.
+- **The openings check compares glass with the wall behind it:** an all-glass corner or porch has too little wall to be judged by. Draw it as small panes in a grid of ironwork, or as one closed glass skin.
+- **Assumed:** the garden sides are on no photo; they have plain rows of windows. The painted scene on the west end wall of Van Beuningenstraat 48 is not drawn.
+
 ## Spuistraat 242-250, Herengracht 149 and Kloveniersburgwal 17 and 21 rebuilt from photos (2026-12-26)
 
 - **Models:** `spuistraat-242-250` (8,900 triangles), `herengracht-149` (2,400), `kloveniersburgwal-17` and `kloveniersburgwal-21` (2,000 each). They replace installed models whose doors, gables and windows did not match the

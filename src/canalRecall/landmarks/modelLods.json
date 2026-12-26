@@ -22003,5 +22003,33 @@
    "triangles": 275,
    "cap": 350
   }
+ },
+ "louise-wentstraat-230": {
+  "sourceHash": "a24bc61612fd0684",
+  "buildVersion": 3,
+  "bytes": 353724,
+  "triangles": 23164,
+  "far": true,
+  "lod2": {
+   "sourceHash": "a24bc61612fd0684",
+   "buildVersion": 6,
+   "bytes": 34360,
+   "triangles": 1301,
+   "cap": 800
+  }
+ },
+ "van-beuningenstraat-48": {
+  "sourceHash": "969928901fbea8e9",
+  "buildVersion": 3,
+  "bytes": 194692,
+  "triangles": 12137,
+  "far": true,
+  "lod2": {
+   "sourceHash": "969928901fbea8e9",
+   "buildVersion": 6,
+   "bytes": 13892,
+   "triangles": 495,
+   "cap": 500
+  }
  }
 }

@@ -23,6 +23,12 @@
       "heldAt": "2026-12-25",
       "batch": "kits-to-models-3"
     },
+    "ordinary-0363100012093853": {
+      "reason": "replaced by a hand-made landmark model (louise-wentstraat-230, van-beuningenstraat-48)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-3",
+      "by": "landmarks"
+    },
     "ordinary-0363100012097106": {
       "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
       "heldAt": "2026-12-25",
@@ -57,6 +63,12 @@
         "review"
       ],
       "batch": "belt-20261113"
+    },
+    "ordinary-0363100012165821": {
+      "reason": "replaced by a hand-made landmark model (louise-wentstraat-230, van-beuningenstraat-48)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-3",
+      "by": "landmarks"
     },
     "ordinary-0363100012167709": {
       "heldAt": "2026-11-13",

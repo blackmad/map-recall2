@@ -152,6 +152,7 @@ export const LOD2_MAX_TRIANGLES = 1500;
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'cec-amsterdam-poeldijkstraat': 500, 'looiersgracht-70': 400,
+  'louise-wentstraat-230': 800, 'van-beuningenstraat-48': 500,
   'nieuwmarkt-14': 400, 'herengracht-245a': 350, 'keizersgracht-248': 350,
   'spuistraat-242-250': 500, 'herengracht-149': 350, 'kloveniersburgwal-17': 350, 'kloveniersburgwal-21': 350,
   // Het Zandkasteel, 2026-12-26: two city blocks of towers up to 60 m, seen from far: more than a hall, but still by outline and roofs.
