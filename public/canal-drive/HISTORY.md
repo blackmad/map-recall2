@@ -17,10 +17,9 @@
   metre of the path under the Karspeldreef to the bridge's level (4_-7, 52.311478,4.965833). Read on the levels, not counted yet.
 - A raised piece of the survey over a street needs the deck as measured to be drawn, not the stretch to its line: paving beside a bridge's
   end came to lie on the street (52.338185, 4.841257). Near a line the road never lies a few centimetres under the land grid.
-- The stretch to a line is not the measured deck. Whether the survey's road covers a deck is asked of its measured part only: counted over
-  the longer deck, seven covered decks in 22 cells showed their bare top (five at the Europaboulevard, 52.33904, 4.8908). And a deck with a
-  declared end under a road piece is that piece's own: 80 m² of the IJdoornlaan (52.39999, 4.9386) fell 3.5 m into the underpass, because
-  its deck is measured over 11 m of a viaduct of some 75 m. The rest of that viaduct has no deck yet and still hangs in the hole.
+- A deck with a declared end under a road piece is that piece's own: 80 m² of the IJdoornlaan (52.39999, 4.9386) fell 3.5 m into the
+  underpass, because its deck is measured over 11 m of a viaduct of some 75 m. The rest of that viaduct has no deck yet and still hangs in
+  the hole. Tried and taken back, no counter moved: asking only the measured part of a deck whether road covers it.
 - The carry to a line, lane by lane: a lane at the road's edge crossed a verge on the new stretch and gave up, and the road fell up to 3.8 m
   there (52.351578, 4.767777). It walks on to the measured end now, stops short only over a street or path below, not over a verge
   (52.405859, 4.922171), and where the road ends beside the deck it keeps the deck's level up to there. The cut under a raised road runs on
