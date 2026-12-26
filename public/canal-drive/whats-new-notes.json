@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "Het Zandkasteel stands in the Bijlmer",
+      "text": "The former bank office of 1987 beside Bijlmerplein was drawn as seventy loose parts, as if it were a cinema. Now its ten leaning brick towers stand there, with copper roofs, blue windows, the roof garden, the tall chimney and the bridge over the street. The white flats over the shops and the Frame Building next to it are new too. Measured from the height scan and street photos.",
+      "where": [
+        4.95193,
+        52.31393
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-before.jpg",
+          "alt": "A yellow block of loose parts with ordinary office windows",
+          "caption": "Het Zandkasteel from Bijlmerplein — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.0,
+              0.45,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-after.jpg",
+          "alt": "The brick tower with its leaning piers, arched blue entrance and copper roofs, the Frame Building behind it",
+          "caption": "Het Zandkasteel from Bijlmerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-before.jpg",
+          "alt": "A brown wall beside a red box and a glass front",
+          "caption": "The school on the square — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.0,
+              0.62,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-after.jpg",
+          "alt": "The brick tower with small blue windows, a large window over an arched entrance and arched doors along the side",
+          "caption": "The school on the square — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-before.jpg",
+          "alt": "A yellow brick wall with house windows and a bridge",
+          "caption": "The street under the bridge — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-after.jpg",
+          "alt": "The low brick wall with red doors and slatted windows, and the office bridge over the street",
+          "caption": "The street under the bridge — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Two theatres, a church and a community hall look like themselves",
       "text": "The Bijlmerparktheater was a blind oval and is now the grey steel theatre with its wooden fins, windows and name. Pathé Noord has its white window boxes, dark brick corner and glass bays. The Sacramentskerk and the community hall De Rietwijker in Noord are real buildings too, measured from street photos.",
       "where": [
