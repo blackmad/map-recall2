@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Straight roofs, whole fronts, no gable by lot (2026-12-26)
+
+- **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look
+  way too flat" (pointed tops where the photos show cornices).
+- **Lopsided roofs:** the saddle lies over the box fitted round the whole plan, and on a wedge or a skewed plot the street wall cuts it beside its ridge. `roofs/frontSaddle.ts` starts the ridge over
+  the middle of the front and fans the slopes out behind it. Inner city (46,500 roofs in 25 tiles): 1,080 lopsided street fronts, 611 after. About half of the rest is built after 1915, most others are corners.
+- **Squashed fronts:** the register counts the steps to the front door as house, so the front bent round a piece of 1.1 by 1.6 m and the windows were squeezed beside a blank strip. `frontSteps.ts` leaves
+  that piece out on houses built before 1870 (270 houses; 13 of 13 looked at are flat on their photo). Later pieces of this size are often real bays, and stay.
+- **No gable by lot:** 3,413 houses nobody described drew a stepped, neck or bell gable by chance. Of 60 looked at beside their photo about 8 have a gable across the front. They wear a straight cornice now,
+  with a hoist dormer on the 19th-century ones; about 5,000 more showed a bare brick point on the street and have the cornice too. A gable that is really there goes into `scripts/look/gables-seen.json`
+  (`plain` is new: a plain pointed one).
+- **Carving left hanging in the air:** the cut at the walls kept crumbs of the scrolls of a gable standing before its wall. The crown of a saddle seated on its front is outside the cut.
+- A window on a narrow bent piece of wall was dropped when a cornice came down over it; the band is now its own piece of wall.
+- `check:bare-fronts` builds each house with its streets, as the ride does. The new ceilings are not comparable with the old ones; on the same measure nothing went up.
+
 ## The gable the photo shows (2026-12-26)
 
 - **Fault:** of 2,745 old canal houses read from street photos, 319 wore another top in the game: 140 real neck and bell gables stood as a plain roof or a cornice, 124 straight cornices wore a

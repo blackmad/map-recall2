@@ -2824,6 +2824,7 @@
       for (const sd of [-1, 1]) for (let i = 0; i < n; i++) dormer(s2, { axis: "v", side: sd, c: -(L / 2 - k) + (i + 0.5) * (L - 2 * k) / n, pf: W3 / 2 - k * 0.35, dw: 1.2, hd: 1.2, surf: surfV }, plan);
     }
   }
+  var HOIST_DORMER = [{ a: 0.5, kind: "pediment", hoist: true }];
   var ROW_DORMER_TRIS = /* @__PURE__ */ new WeakSet();
   function rowDormersOnEnds(s2, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
@@ -2952,7 +2953,8 @@
       }
       const d = vc;
       chimney(s2, plan, L, W3, R, (u, v) => Math.min(surfV(v), Math.abs(u) > L / 2 - d ? zc + (R - zc) * (L / 2 - Math.abs(u)) / d : R));
-      if (plan.rowDormers && plan.dormers) rowDormersOnEnds(s2, plan, L, W3, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
+      const dormers = plan.rowDormers ? plan.dormers && plan.rowDormers : plan.hoistDormer && plan.streetEnds && W3 >= 4.5 && HOIST_DORMER;
+      if (dormers) rowDormersOnEnds(s2, { ...plan, rowDormers: dormers }, L, W3, (a) => a >= L / 2 - d ? zc + (R - zc) * (L / 2 - a) / d : R, L / 2 - d * 0.6);
       if (accents) for (const sv of [-1, 1]) fascia(s2, [-L / 2, sv * (W3 / 2 + ov), -drop], [L / 2, sv * (W3 / 2 + ov), -drop], [0, sv, 0], trim);
       return s2.out;
     }

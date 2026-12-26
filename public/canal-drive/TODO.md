@@ -82,7 +82,8 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 
 - Gables looked at beside their photo are in `scripts/look/gables-seen.json` (319 shapes, crests, carved attics). Left out because the photo was unclear, cut off or taken from
   the side: 161 of the 480 houses where the reading and the game disagree, plus the 235 whose top the photo cuts off. A photo from further away settles them.
-- Old houses outside the canal belt and the Jordaan were never read: without a line in the monuments register their gable is still a draw.
+- Old houses outside the canal belt and the Jordaan were never read: without a line in the monuments register they wear a straight cornice, and about one in eight has a real gable.
+- About 611 street fronts in the inner city still have a lopsided roof: half built after 1915, the rest mostly corner houses.
 - 260 old houses have no usable street view and 67 have a doubtful pane count; windows of 16 panes and more are drawn with twelve.
 - Per-house models whose windows say `sash-small-panes` still draw 7 to 10 cm bars. Count their panes on the photo, put `panes` on the front and reinstall
   (41 done). Not reinstalled: Geldersekade 90 (over the triangle budget), Nieuwmarkt 20-22 (a reinstall would open its ground floor as a live shop).
