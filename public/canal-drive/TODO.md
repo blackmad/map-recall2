@@ -731,6 +731,13 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
   `scale` in `-oost-builder.ts`, `mansard`, `crown` in `-dorp-builder.ts`, `zaan`, `low1888` in `-begin-builder.ts`.
 - **Demolished buildings still drawn (citywide, not counted yet):** five on the Zeeburgerpad are gone from the BAG but still in our extract (HISTORY "Zeeburgerpad"). Compare
   every pand of the extract with the BAG's current list and drop the ones that are gone.
+- **Eerste Helmersbuurt to 100 % (P2, David 27 December: "put it on the backlog"; the official Helmersbuurt-Oost, scripts/twins/README.md):** 297 of 393 buildings have no model of their own. 288 fronts were seen and
+  sorted by eye: 133 have a true twin, 89 a near twin, 66 stand alone. The sorted sets, with each house's place among the most seen (`mostSeen`), are in the project's `twins/helmersbuurt-families.json`. No usable photo: 8; one is an
+  electricity hut.
+  1. Start with the 100 most-seen houses, about 60 designs: they bring the share of what riders see there from 58 % to 95 %.
+  2. For the near twins, try one base design with parts to swap: gable or dormer, bay window, balconies, stone bands. All houses need about 145 designs (204 if only true twins share); if every near twin fits, 114.
+     Check a set on large photos before drawing it: 8 of 9 twin pairs held, but only 5 of 8 near pairs.
+  3. 18 of the true twins match a finished house in the neighbourhood: reuse that model first. Live shops in these rows need David's yes.
 - **The kit cannot say yet:** corrugated sheets (drawn as flat colour with seams), painted murals (flat shapes), hedges and gardens in front of the timber rows.
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
