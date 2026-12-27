@@ -375,7 +375,7 @@ export function* surveyDeckEdgesSteps(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'ha
  * HOLE_CARRY_CROSS_M short of it, so the survey drawing that street continuous with the approach no longer lifts it.
  */
 export const HOLE_CARRY_GAP_M = 1, HOLE_CARRY_CROSS_M = 5, HOLE_CARRY_CROSS_ANGLE = 0.5;
-export interface HoleCarry { cols: Float64Array; lo: Float64Array; hi: Float64Array; /** Lanes that end on the surveyed deck's own edge (endCarry): between two of them the end follows that edge, however slanted. */ edgeLo?: Uint8Array; edgeHi?: Uint8Array }
+export interface HoleCarry { cols: Float64Array; lo: Float64Array; hi: Float64Array; /** Lanes that end on the surveyed deck's own edge (endCarry): between two of them the end follows that edge, however slanted. */ edgeLo?: Uint8Array; edgeHi?: Uint8Array; /** How much of a lane goes with the one beside it, metres from that one's middle; the sign says which: + the next, - the one before. */ partLo?: Float64Array; partHi?: Float64Array }
 export const END_CARRY_M = 20, END_CARRY_GAP = 2, END_CARRY_LANES = 4, /** Shorter, and the lifted road is a fin at the deck's end. */ END_CARRY_MIN_M = 1.5;
 /** Past the surveyed deck a measured deck kept only its narrow core, with railings of its own: it keeps the width it has where the survey's deck carries its line, out to its end. */
 export function squareEnds(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'landing'>, e: { left: Float64Array; right: Float64Array }, onDeck: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
@@ -392,6 +392,8 @@ export function squareEnds(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'landing'>, e:
 }
 /** The carried road reaches this far onto the surveyed deck, and over a strip this wide before it, metres. */
 const EDGE_IN_M = 0.1, STRIP_MAX_M = 1.25;
+/** The road's own edge is looked for over the last metres before it meets the deck. */
+const EDGE_PART_M = 2.5;
 /**
  * A measured deck (stackDecks.ts) is cut off square at its ends, the surveyed deck under it often at a slant: between the two the survey still
  * draws the road as ground level (`road`), and it stayed on the slope under the deck. Per lane column, from each end in, that road is
@@ -453,9 +455,21 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
     if (c > 0 && b < v.length && b - c <= END_CARRY_LANES) v.fill(less(v[c - 1], v[b]), c, b);
     c = b;
   }
+  // The road's edge may lie in a lane whose middle has no road: that part goes with the lane beside it, or a corner of the road fell to the street (52.398421, 4.947848).
+  const partLo = new Float64Array(cols.length), partHi = new Float64Array(cols.length);
+  for (const [v, none, part, dir] of [[lo, -Infinity, partLo, 1], [hi, Infinity, partHi, -1]] as const) for (let c = 0; c < cols.length; c++) for (const to of [1, -1]) {
+    const from = c + to; if (v[c] !== none || !(from >= 0 && from < cols.length) || v[from] === none) continue;
+    const end = v[from] + dir * HOLE_CARRY_PAD_M; let wide = 0;
+    for (let i = 0; i < n; i++) {
+      if ((end - p.s[i]) * dir < 0 || (end - p.s[i]) * dir > EDGE_PART_M) continue;
+      const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
+      for (let o = 0.9; o > wide; o -= 0.1) { const q = cols[from] - to * o; if (road(p.x[i] - dy / l * q, p.y[i] + dx / l * q, i)) wide = o; }
+    }
+    if (wide) part[c] = to * Math.min(1, wide + 0.1);
+  }
   // A lane that never met the deck keeps the deck's level up to where its road ends.
   for (let c = 0; c < cols.length; c++) { if (lo[c] === -Infinity) lo[c] = endLo[c]; if (hi[c] === Infinity) hi[c] = endHi[c]; }
-  return { cols, lo, hi, edgeLo, edgeHi };
+  return { cols, lo, hi, edgeLo, edgeHi, partLo, partHi };
 }
 /** Nobody walks under a deck this low, metres. A footway that is up at the deck's level at its line, within LEVEL_AT_LINE_M, does not pass below either, down to LEVEL_DOWN_M. */
 export const WALK_UNDER_M = 2, LEVEL_AT_LINE_M = 0.5, LEVEL_DOWN_M = 3.5;

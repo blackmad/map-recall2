@@ -217,3 +217,11 @@ test('two slabs that share a side line reach it; one that ends well short of it,
   const side = (d: number, met: number) => ({ d: Float64Array.of(d), z: Float64Array.of(0), met: Uint8Array.of(met) }), at = (d: number, met: number, w: number) => toSeam({ leans: { left: side(d, met), right: side(1, 0) } }, 0, 'left', w);
   assert.ok(Math.abs(at(2.99, 1, 2.75) - 3.04) < 1e-9); assert.equal(at(2.99, 0, 2.75), 2.75); assert.equal(at(5, 1, 2.75), 2.75); assert.equal(at(2.99, 1, 3.5), 3.5); assert.equal(toSeam({}, 0, 'left', 2), 2);
 });
+
+test('a road whose edge lies partway into a lane keeps that edge up to the deck; the street beside it stays below', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i), p = { x: s, y: new Float64Array(n), s, halfWidth: new Float64Array(n).fill(5), under: [[8, 40]] as [number, number][], landing: [0, 6] as [number, number] };
+  // The road reaches from -2.55 m to 3 m beside the line and meets the surveyed deck at 30 m.
+  const c = endCarry(p, (x, y) => x > 30 && y > -2.55 && y < 3, (x, y) => x <= 30 && y > -2.55 && y < 3, (_, y) => y > -2.55 && y < 3)!;
+  const deck = { profile: { ...p, underCarry: c } } as never, up = (x: number, y: number) => !GroundSurface.inUnderStreets(deck, x, x, y);
+  assert.ok(up(30.2, -2) && up(30.2, -2.54), 'the road to its edge'); assert.ok(!up(30.2, -2.9), 'not beyond');
+});

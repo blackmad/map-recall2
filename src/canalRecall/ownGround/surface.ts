@@ -776,11 +776,12 @@ export class GroundSurface {
     const t = (dx * (y - p.y[lo]) - dy * (x - p.x[lo])) / l, m = (c.cols.length - 1) >> 1;
     const lane = t / HOLE_CARRY_COL_M + m, k = Math.max(0, Math.min(c.cols.length - 1, Math.round(lane)));
     // On a slanted end a lane stepped a metre at a time: one side of it stood over the footway below (52.379472, 4.844330), the other fell short.
-    const at = (v: Float64Array, edge?: Uint8Array) => {
+    const at = (v: Float64Array, edge?: Uint8Array, part?: Float64Array) => {
+      const w = part?.[k] ?? 0; if (w && Math.abs(lane - (k + Math.sign(w))) <= Math.abs(w)) return v[k + Math.sign(w)];
       const a = Math.floor(lane), b = a + 1;
       return edge && a >= 0 && b < v.length && edge[a] && edge[b] && Math.abs(v[b] - v[a]) < CARRY_SLANT_M ? v[a] + (v[b] - v[a]) * (lane - a) : v[k];
     };
-    return !(s <= at(c.lo, c.edgeLo) + HOLE_CARRY_PAD_M || s >= at(c.hi, c.edgeHi) - HOLE_CARRY_PAD_M);
+    return !(s <= at(c.lo, c.edgeLo, c.partLo) + HOLE_CARRY_PAD_M || s >= at(c.hi, c.edgeHi, c.partHi) - HOLE_CARRY_PAD_M);
   }
 
   /** Riding-surface z less the decks over the rider's head (riderLevel.ts); `along`: the covered passage he rides in. */
