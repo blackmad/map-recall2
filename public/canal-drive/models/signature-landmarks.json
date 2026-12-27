@@ -74828,13 +74828,17 @@
       "heightMetres": 12.5,
       "bagYear": 1657,
       "materialOverrides": {
-        "brick": "#6b4537",
-        "greyBrick": "#523a31",
-        "stone": "#d3c08c",
-        "white": "#e6dcc2",
-        "slate": "#43464b",
-        "glass": "#2f383d",
-        "frame": "#262a2a",
+        "brick": "#7e6657",
+        "greyBrick": "#8b7664",
+        "red": "#8a6652",
+        "stone": "#d6c9a3",
+        "white": "#b9bdba",
+        "slate": "#4b4e50",
+        "copper": "#777d82",
+        "glass": "#46565f",
+        "frame": "#2b302f",
+        "green": "#33483f",
+        "blue": "#3c4854",
         "dark": "#24282a",
         "concrete": "#8e8a7f"
       },
@@ -74987,14 +74991,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -76.00299835205078,
-          -2.3841858265427618e-8,
-          -65.19100189208984
+          -77.76879119873047,
+          -0.30000001192092896,
+          -65.26529693603516
         ],
         "max": [
-          81.09300231933594,
-          12.460000038146973,
-          48.43141555786133
+          81.1917953491211,
+          12.350000381469727,
+          48.5802001953125
         ]
       },
       "placement": {
@@ -75002,19 +75006,19 @@
           4.91664191,
           52.37203972
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.30000001192092896,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 332.6,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 157.09600067138672,
-        "heightMetres": 12.460000061988831,
-        "depthMetres": 113.62241744995117,
-        "depthCoverage": 2.9133953192295174
+        "widthMetres": 158.96058654785156,
+        "heightMetres": 12.650000393390656,
+        "depthMetres": 113.84549713134766,
+        "depthCoverage": 2.9191153110601964
       },
-      "triangles": 26224,
-      "bytes": 353052,
+      "triangles": 21708,
+      "bytes": 263764,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "e776cce0235357e5",

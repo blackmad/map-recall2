@@ -1,5 +1,5 @@
 {
-  "toolchain": "2f8b6df23e14c87fe4ce78bef02e9b5e8d33233f0498d697d23aef3e1e27851c",
+  "toolchain": "baaf910046d11417bbcb9fa2dc99385b4266f8c1de7ad56af3148935a5700ed4",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -851,7 +851,7 @@
     "mar-46-56": "e6256bebf75baa67d052ad662ef34233041f1b22d741f40050e7b2f7cf1a25f2",
     "mar-78-82": "a262ff9cc5ccb84473b8cec5abbd19e6bdf466df9130a936abfa5b1909f74a51",
     "maranathakerk": "9c18f9dfc879338937f01475ee227f46c14dbb1ad2b1dfc74f44d8b33772c80f",
-    "marinekazerne-kattenburgerstraat": "f32b598892cbed062b4b3967d485cd3dc83f9a4498691b38e5f57802b9f4a4f9",
+    "marinekazerne-kattenburgerstraat": "c8f3267f35a88c7c6be8b70a134f03c9e33c9726a1560446a3c5e9eda90ce89e",
     "marnixbad": "d6d863bae01ef1682ff8fd60ef0cebd283de76efca738a7e92d1fa3bb37e18ae",
     "marnixstraat-1980": "06237a5df43ad08960f3877ecc42bbb8be1f322865cf64a4414663a8ee76caa0",
     "marnixstraat-1994-noord": "78d3db15c29509f4ec23116435d8432b205e82deab6fbb7008b638c50c4c815e",
