@@ -191,7 +191,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 190,
+  "buildings": 191,
   "kits": 0,
   "facts": 220,
   "origins": 91,
@@ -421,7 +421,7 @@
  },
  {
   "slug": "museumkwartier",
-  "buildings": 124,
+  "buildings": 127,
   "kits": 7,
   "facts": 83,
   "origins": 84,
@@ -527,7 +527,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 192,
+  "buildings": 195,
   "kits": 7,
   "facts": 197,
   "origins": 286,
@@ -573,7 +573,7 @@
  },
  {
   "slug": "plantage",
-  "buildings": 23,
+  "buildings": 31,
   "kits": 0,
   "facts": 63,
   "origins": 18,
@@ -873,7 +873,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 60,
+  "buildings": 77,
   "kits": 0,
   "facts": 82,
   "origins": 42,
