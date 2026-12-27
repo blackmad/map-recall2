@@ -60,7 +60,7 @@ export type TemplateRow = readonly [number, number, number, ...unknown[]];
 export type FrontSpecStamp = [number, number, number, number, number, number, string];
 
 const STOP = new Set(['DE', 'HET', 'THE', 'LE', 'LA', 'LES', 'EL', 'AL', 'IL', 'CAFE', 'BAR', 'RESTAURANT', 'EETCAFE', 'AND', 'EN']);
-const tokens = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().split(/[^A-Z0-9]+/).filter(t => t.length >= 3 && !STOP.has(t));
+const tokens = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().split(/[^A-Z0-9]+/).filter(t => t.length >= 3 && !STOP.has(t));
 /**
  * A unit's word names the spec's business: a shared significant word (TORADO, AARDIGE) with its name or its reference
  * slug. A spec re-read on a newer panorama carries the new tenant's name (Golden Chopsticks) under the slug of the

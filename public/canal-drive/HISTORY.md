@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The game's largest scripts take one byte a character (2026-12-27)
+
+A browser keeps a script's text while the page lives, at one byte a character, or two for the whole script once one
+character lies past U+00FF. Accent ranges typed into regular expressions (the characters themselves, not `\u0300-\u036f`)
+did that to three-buildings (4.7 MB) and engine (1.2 MB): about 6 MB of an iPhone's 2 GB page. They are written as
+escapes now, and `rendererShared/narrowBundles.test.ts` holds the ride's large scripts to it. `signature-placement`
+(8.4 MB of tables as text) is the next one: it could be fetched and dropped instead of staying as script text.
+
 ## Safari makes no copies of the houses' index lists (2026-12-27)
 
 - **Why:** the ordinary saddle ride crashed on David's iPhone by the Leidseplein. The phone's log: the page was closed at iOS's limit of 2,048 MB, and the ride before it, which finished, had reached 1,822 MB.
