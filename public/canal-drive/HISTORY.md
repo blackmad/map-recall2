@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Plantage Middenlaan 1-40 and the last of Sarphatistraat 4-11 and 546-594 (2026-12-27)
+
+- **What:** thirty buildings on the Plantage Middenlaan in eight models (`plm-1-9` to `plm-36-40`, `plantage-middenlaan-builder.ts` and `-even-builder.ts`) and twelve on the Sarphatistraat in three (`sar-4-14`, `sar-7-11`, `sar-546-594`,
+  `sarphatistraat-4-builder.ts`), on the plaster kit. Among them the Desmet theatre with its name on the roof, the corner of the Plantage Kerklaan with its white tower and painted wall, and café Koosje.
+- **New in the kit:** `plot` takes ends that stand free, a side front and the depth of its yard; `corner` lays a house round a corner, each front a list like any other.
+- **Read off:** rectified panoramas of June 2025 and of the winters since 2021 (the trees hide half the street in summer), heights off the 3DBAG. Guessed: the backs. The scrolls of the painted wall are plain rings.
+- **Shops:** live fronts at nos. 22 (Eik en Linde), 30 (Happy Corner), 30A (Box Sociaal), 32 (Zirve) and 37 (Koosje); plain windows at 28 and 40. The project coordinator's choice, not David's; to undo, take `plm-20-22`,
+  `plm-26-34` and `plm-35-37` out of `scripts/retail-bays/allow.json`.
+- **Hidden shops, 529 -> 498:** 35 of the offices, practices and schools that the plan of 25 December calls no shops leave the count (`data/retail-ground/not-a-shop.json`), which makes it 494. The Plantage Middenlaan then adds four with a plain
+  front in the photos or by choice: three hotels in town houses and the window of no. 28.
+- **Awnings:** a live name board hangs at 3.5 m; an awning that starts lower than 3.8 m hides it (`check:shop-signs`).
+
 ## Sarphatistraat 43-125, forty-five loose town houses (2026-12-27)
 
 - **What:** nos. 43, 45, 54, 57-63, 70-100 and 75-125 (103 had its own model) in fourteen models, `sar-43-45` to `sar-121-125`, one line per house in `sarphatistraat-43-builder.ts` on the kit of nos. 16-36. A line names the
