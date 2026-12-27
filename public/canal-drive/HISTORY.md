@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The phone's flat map is always north up (2026-12-27)
+
+- **Why:** David: "I think phone top down should be north up".
+- **What:** a phone (`isPhoneScreen`) reads the view "Heading up", saved or new, as "North up" (`viewModeOnScreen`, game/preferences.ts), and the View row leaves that choice out (`rideViewsOn`). Computers and tablets keep both. The 3D views still turn with the rider.
+- **Checked** on a phone-sized page with "Heading up" saved: at three headings the map stays at 0 degrees and the bike turns; before, the map turned with it.
+
 ## The phone's view behind the bike rides at first-floor height (2026-12-26)
 
 - **Why:** David: "play with the iPhone camera to show off more of the architecture". Seven cameras were compared at iPhone size on a canal, a shopping street and two squares; David picked this one from the best three on a card.

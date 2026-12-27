@@ -7,6 +7,11 @@ import { camViewAtStart, CAM_VIEWS, isPhoneScreen, type CamView } from '../engin
 export const RIDE_VIEWS = ['north', 'heading', 'chase', 'close', 'fps'] as const;
 export type RideView = typeof RIDE_VIEWS[number];
 
+/** The choices this screen offers: a phone's flat map is always north up (preferences.ts viewModeOnScreen). */
+export function rideViewsOn(phone = isPhoneScreen()): readonly RideView[] {
+  return phone ? RIDE_VIEWS.filter(view => view !== 'heading') : RIDE_VIEWS;
+}
+
 interface CamHost {
   canalRecallGame?: { vectorMap?: { camViewNow?(): CamView; setCamView?(view: CamView): void } };
   localStorage?: Pick<Storage, 'getItem' | 'setItem'>;

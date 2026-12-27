@@ -2,6 +2,27 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-27",
+      "title": "North stays up on the phone's flat map",
+      "text": "On a phone the map seen from above now always keeps north at the top. The bike turns instead of the whole map, so a street lies the same way every time you see it. The choice \"Heading up\" is gone from phones; computers and tablets keep it.",
+      "where": [
+        4.878561,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-before.jpg",
+          "alt": "The flat map at the Elandsgracht turned with the bike, north at the bottom",
+          "caption": "Elandsgracht, riding south-east — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-after.jpg",
+          "alt": "The same place with north at the top and the bike pointing south-east",
+          "caption": "Elandsgracht, riding south-east — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "The phone view rides at first-floor height",
       "text": "The view behind the bike on phones now stands higher, 5.5 metres up, and sees wider. You see more of the gables, shop fronts and water on both sides, and the road ahead stays clear. Choose it under View in the ride settings: Close behind.",
