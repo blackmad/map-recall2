@@ -1,0 +1,76 @@
+<!-- claude-projects-attribution: {"github_login":"blackmad"} -->
+_Requested by **David Blackman** · [project thread](https://claude.ai/code/project/chan_01QnazvPXzYRZqAWcYYcbL5A?thread=cmsg_01QnazvPXzYRZqAWcYYcbL5AWQaiJ2tLqn2xVCS8ocA62b)_
+
+## What this repairs
+
+Behind many bridges the street fell into the hole that the height data has under a bridge, and climbed out again. Now a measured bridge that comes down to a street has a declared end: a line where the ground is sound again. The deck runs on to that line, and street and deck have the same height there.
+
+- **Bridge ends:** 511 declared ends and 197 lines shared by two bridges side by side, in `deckEnds.json`. The road follows the surveyed edge of the bridge, also where that edge is slanted. The street below stays clear.
+- **Bridges side by side:** no slot and no sky between two decks that share a line.
+- **Ramps side by side:** the ramp behind one bridge no longer lies over the road of the next. It made a ridge of up to 28 cm at 52.335800, 4.941470.
+- **Weesp:** the road and both cycle paths under the Stationsweg are clear, and a rider coming out of the cycle tunnel is no longer lifted onto the bridge.
+- **Car park by the Johan van Hasseltweg:** the car park on its bank and its ramp are drawn on the ground.
+
+This also holds the one commit of `claude/deck-edges-20261225`: a square loads the decks under all of its own raised roads.
+
+## Counted
+
+Commit 70ef02269, against PR 799 (2527e2c11), on the 80 squares that both counts have. The commits after it change bundles and text only.
+
+| Fault | Total on PR 799 | Less | More |
+|---|---|---|---|
+| Drawn surface does not match the survey, m² | 123,478 | 3,996 | 6 |
+| Layers cutting through each other, m² | 55,972 | 2,603 | 165 |
+| Too steep, m² | 155,427 | 2,340 | 8 |
+| Bridge without a deck, m² | 81,460 | 663 | 12 |
+| Loose fragments, m² | 7,204 | 513 | 21 |
+| Gaps, m | 1,136 | 168 | 10 |
+| Hanging edges, m | 389 | 58 | 5 |
+| Holes, m² | 509 | 16 | 3 |
+| Something across the rider | 39 | 4 | 0 |
+| Red in the wrong place, m² | 153 | 0 | 5 |
+
+"Less" and "More" add up the squares that improved and the squares that got worse. The largest rises are layers cutting through each other in 5_-1 (79 m²), -4_0 (53 m²) and 0_2 (29 m²).
+
+**Counters over their limit: 23, from 30.** No limit is raised. Eleven that failed on PR 799 pass now. Four are new:
+
+- -10_-3 deckless 580 (limit 576), -5_-4 deckless 862 (857), -4_-4 loose fragments 190 (179) and 4_-6 red 5 (0).
+- PRs 907 and 935 change how the counter judges these four. They have to reach `main` first, or this PR fails on them.
+
+## Rules added
+
+- A road goes onto its bridge along the bridge's surveyed edge. A street or path takes its part of a one-metre lane with it, a bank does not.
+- A bridge's own footway goes on over up to 2.5 m that nobody mapped, up to its bridge.
+- Between two ramps side by side the ground slopes evenly from one road to the other. A ramp meets its own bridge. One that starts more than 0.6 m below it, or has no bridge end within 5 m to check it by, does not count for its neighbour.
+- Two tunnel cuts stay apart where a road lies more than 0.8 m lower between them.
+- Under a bridge, the ground for a rider is the street below, also right beside a tunnel's mouth.
+
+## Not good yet
+
+- 19 counters stay over their limits, as on PR 799.
+- Still visible, and on `main` too: deck pieces through the road at 52.389771, 4.844047 and at the Heemstedestraat (52.351567, 4.84517), and a strip of paving across the road at 52.391885, 4.912725.
+- A ragged edge of land on the pavement at the bridge's end near 52.335800, 4.941470.
+- Of the 406 ramps, 11 are slightly rougher than before the ramp change and 91 are smoother.
+- Older faults under bridges, such as Ringweg-West at the Overschiestraat, are in `TODO.md` under "Next after the bridge ends".
+- Bridges that have no deck at all are not in here.
+
+## Tests
+
+On 70ef02269:
+
+- Lint is green, and the ground, embankment and rider tests pass (178 of 178).
+- The 16 related test files pass, with new tests for the rules above on edges, footways, ramps and riders.
+- `check:deck-joints`: 172 joints, none with a drop or with sky.
+- `check:stack-ends`: 1,066 ends, none outside the 24 known ones.
+- `check-under-decks` on 14 ways this branch touches: none blocked, none lifted.
+
+Bundles are rebuilt and `bundles-fresh` is green (dcd11177b).
+
+**To fill in before opening:**
+
+- [ ] `check-under-decks` on the whole city
+- [ ] `check:viaducts --registered-only`
+- [ ] Load time of 4_-1, 4_-2, -4_2, -4_3, -5_2, -6_2, -7_2 and 2_3
+- [ ] Pictures before and after, and the What's New note
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -137,6 +137,10 @@ Rules for every packet:
 - **Amstelveenseweg** (way 207001194; 52.33877, 4.85741): asphalt and deck top across 2.5 to 3.5 of 5 m. Record `amstelveenseweg-ring-decks`. Cause not looked into.
 - **Lange Stammerdijk** (way 741044820; 52.317477, 4.997112): the rider goes over the side of OSM409282361, a bridge over water drawn 33 m wide, and drops
   2.7 m to the street within a metre. Look up how wide that bridge is first.
+- **The A10 over the Heemstedestraat** (52.351567, 4.84517; -4_-3): pieces of deck and land and a white strip lie across the road. Main has the same.
+  Four bridge ends there stand 0.8 to 1 m over the road past them (`check-stack-ends.known.json`), and the ramps were measured in a dip.
+- **Pieces of deck through the road** at 52.389771, 4.844047 (-4_2), a bit larger than on main.
+- **A strip of paving across the road, and bits of land**, at 52.391885, 4.912725 (0_2). Main is the same or slightly worse.
 - **The check takes a bridge's own road for a road below it**: ways 1566811032 (52.31789, 4.95999), 984726151 (52.38113, 4.96995) and the Zuiderzeeweg
   984726155 (52.38112, 4.97002) run along their own deck, level with it, and are reported as lifted. A way like that should be left out.
 
