@@ -818,7 +818,8 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
 - **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
 - **Rule-made kits to real models** (P2, 2026-12-25): thirty-four of 392 are done and twelve were never a church, cinema or hall (HISTORY); 346 left, 268 of the 392 are schools. Next: down the ranking
   (`building-triage/rule-made-only.json` in the project files). New models need `build-covers` and a world compile before they show in the default world.
-- **Weak-model pass, rounds 1 to 10** (P2, 2026-12-23): seventy-eight models are done (HISTORY); the rest of the ranking is not. Known gaps: `de-bazel` has 7
+- **Weak-model pass, rounds 1 to 11** (P2, 2026-12-27): a hundred and two models are done (HISTORY); the rest of the ranking is not. Look in the game first: of the 40 most seen, 17 were plainly wrong. Seen on the new pictures, not done: Keizersgracht 104 (Euro Business Center beside the Rode Hoed) wears a shop front where the photo has a carved door,
+  the wide dark front on its other side is two houses with a neck gable, and the hotel left of Carré has no bay window. Known gaps: `de-bazel` has 7
   plain patches nobody has checked on a photo; `pentagon` has close-lying faces (2-8 cm) in its frame; `arcam` lod2 is crude round its window; Melkweg's gable has a wall anchor across its name;
   the west end wall and garden side of `artis-library` need a photo; `huize-lydia` and `vondelstraat-39` keep about a quarter of their panes flush with the wall.
   `industrieele-groote-club` has a blank side wall on its Dam 21 house; the synagogue's south-east front, H'ART's courtyard and both court fronts are inferred.

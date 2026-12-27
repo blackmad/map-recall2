@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Twenty-four weak models rebuilt from photos (2026-12-27)
+
+- **Why:** the triage of every custom building called these poor or silly: one described front with blank or painted sides, ragged roofs, brick too red. They were finished on 23 December and paused for the landing queue.
+- **What:** Carré, Rode Hoed, Bitterzoet, Begijnhof chapel, Diamond Museum, OT301, Treehouse, the Telegraaf building, Zevenlandenhuizen, Harmoniehof west, Gratama at the Mozartkade, Nieuwe Herengracht 93-143,
+  Zaandammerplein block C, two Noorlander blocks and nine rows on the Kinkerstraat (2-30, 31-49, 49-63, 56-84, 65-87, 109, 112-116, 142-178, 315-359). Each has its own builder on the shared kits.
+- **Checked:** all 24 in the game from the bike beside their street photo, and through the shape checks (missing fronts, flicker, hovering, openings, blank walls, hidden shops, far models).
+- The live shops on the Kinkerstraat were live before; the bays are cut anew into the new fronts.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look

@@ -1,0 +1,14 @@
+{
+  "pic": "2026-12-27-carre-after",
+  "sha": "6159185540e9fcf9",
+  "at": "52.362215,4.903339,68",
+  "photo": "2021, 0 m away",
+  "faults": [
+    {
+      "kind": "off centre",
+      "where": "red-tall (16-26 % from the left)",
+      "what": "6 % of the front is wall left of the windows, 17 % right; the photo has them centred",
+      "answer": "known: a neighbouring house this change does not touch; listed in TODO, weak-model pass"
+    }
+  ]
+}
