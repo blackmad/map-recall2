@@ -397,11 +397,23 @@
   var SIDE_TURN = 40 * Math.PI / 180;
   var STEP_SECONDS = 0.05;
   var MAX_STEPS = 150;
-  var EASE = 260;
   var STANDS = 4;
   var ROLL = 30;
-  function opensAside(probe, x, y, heading) {
-    const contacts = probe(x, y);
+  function bikeSpeed(speed, wanted, brake, dt) {
+    const drag = 24e-4 * speed * speed;
+    if (brake > 0) return Math.max(0, speed - (412 * brake + drag) * dt);
+    if (wanted <= 0) return Math.max(0, speed - (6.5 * speed + drag) * dt);
+    return speed < wanted ? Math.min(wanted, speed + 168 * dt) : Math.max(wanted, speed - drag * dt);
+  }
+  var offRoad = (contacts) => contacts.every((contact) => contact.dist > contact.width);
+  function keptOnRoad(contacts, x, y) {
+    if (!contacts.length || !offRoad(contacts)) return { x, y };
+    const way = contacts.reduce((best, contact) => contact.dist - contact.width < best.dist - best.width ? contact : best);
+    if (way.x == null || way.y == null) return { x, y };
+    const back = (way.dist - way.width) / way.dist;
+    return { x: x + (way.x - x) * back, y: y + (way.y - y) * back };
+  }
+  function opensAside(contacts, heading) {
     let segIdx, name = "", nearest = Infinity;
     for (const contact of contacts) if (contact.dist < nearest) {
       nearest = contact.dist;
@@ -419,17 +431,18 @@
     let { x, y, heading } = rider;
     let speed = Math.max(Math.abs(rider.speed), rider.maxSpeed * CORNER_FRACTION);
     const points = [{ x, y }];
-    let crossing = null, turned = false, travelled = 0, end = Infinity, stopping = false, chooses = false;
-    let leaving = opensAside(probe, x, y, heading);
+    let turned = start.turning != null, crossing = turned ? 0 : null, travelled = 0, end = Infinity, stopping = false, chooses = false, atEdge = false;
+    let contacts = probe(x, y), leaving = opensAside(contacts, heading);
     for (let i = 0; i < MAX_STEPS && (travelled < end || stopping); i++) {
-      const contacts = probe(x, y);
       const wasTurning = state.turning != null;
-      const step = stepStreetFollow(state, { left: false, right: false, back: false }, { heading, speed, contacts, dt: STEP_SECONDS, probe });
+      const step = stepStreetFollow(state, { left: false, right: false, back: false }, { heading, speed, contacts, dt: STEP_SECONDS });
       state = step.state;
       const { targetHeading, speedFraction, awaitingChoice, brake } = step.command;
       stopping = awaitingChoice || speedFraction === 0 && targetHeading == null;
+      const held = chooses && atEdge;
+      stopping ||= held;
       chooses = stopping && (chooses || awaitingChoice);
-      if (stopping && speed < STANDS) {
+      if (stopping && (speed < STANDS || held)) {
         const waits = chooses && !turned;
         return { points, crossing: waits && (crossing == null || travelled - end > ROLL) ? points.length - 1 : crossing, turned, waits };
       }
@@ -439,8 +452,7 @@
         end = Infinity;
       }
       const align = targetHeading == null ? 1 : alignmentSpeedScale(targetHeading - heading);
-      const wanted = rider.maxSpeed * speedFraction * align, most = (brake > 0 ? 2 : 1) * EASE * STEP_SECONDS;
-      speed += Math.max(-most, Math.min(most, wanted - speed));
+      speed = bikeSpeed(speed, rider.maxSpeed * speedFraction * align, brake, STEP_SECONDS);
       if (targetHeading != null) {
         const turn = normalizeAngle(targetHeading - heading), limit = STREET_TURN_RATE * STEP_SECONDS;
         heading = normalizeAngle(heading + Math.max(-limit, Math.min(limit, turn)));
@@ -449,8 +461,14 @@
       x += Math.cos(heading) * move;
       y += Math.sin(heading) * move;
       travelled += move;
+      contacts = probe(x, y);
+      atEdge = offRoad(contacts);
+      if (atEdge) {
+        ({ x, y } = keptOnRoad(contacts, x, y));
+        contacts = probe(x, y);
+      }
       points.push({ x, y });
-      const aside = opensAside(probe, x, y, heading);
+      const aside = opensAside(contacts, heading);
       if (leaving && !aside) leaving = false;
       else if (!leaving && aside && crossing == null) {
         crossing = points.length - 1;
@@ -526,6 +544,7 @@
     opacity = 0;
     wait = 0;
     side = 0;
+    turning = false;
     version = 0;
     shown = [];
     step(rider, follow, probe, dt) {
@@ -534,10 +553,12 @@
       if (this.plan && this.lines.some((line2) => riddenOver(line2, rider))) {
         this.clear();
       }
-      if (this.wait <= 0 || side !== this.side) {
-        const { plan } = this, pressed = side !== this.side && side !== 0;
+      const turning = follow?.turning != null, corner = turning && !this.turning;
+      this.turning = turning;
+      if (this.wait <= 0 || side !== this.side || corner) {
+        const { plan } = this, pressed = corner || side !== this.side && side !== 0;
         const onIt = !!plan && Math.hypot(plan.crossing.x - rider.x, plan.crossing.y - rider.y) < ON_IT;
-        if (!plan || follow?.turning == null && (!onIt || pressed)) this.take(planRoadArrow(rider, follow, probe));
+        if (!plan || corner || !turning && (!onIt || pressed)) this.take(planRoadArrow(rider, follow, probe));
         this.wait = REPLAN_SECONDS;
         this.side = side;
       }

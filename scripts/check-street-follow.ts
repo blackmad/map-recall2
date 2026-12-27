@@ -13,7 +13,7 @@ import {
   STREET_TURN_RATE, type FollowContact, type StreetFollowButtons,
 } from '../src/canalRecall/streetFollow';
 import { stepCameraYaw, CAMERA_YAW_DEFAULT } from '../src/canalRecall/cameraYaw';
-import { RoadArrow, type ArrowPoint } from '../src/canalRecall/roadArrow';
+import { bikeSpeed, keptOnRoad, offRoad, planRoadArrow, RoadArrow, type ArrowPoint } from '../src/canalRecall/roadArrow';
 import { alignmentSpeedScale, normalizeAngle, turnToward, dpadLayout, isInsideDpad, streetPadButtonAt, CARD_STRIP } from '../src/canalRecall/touchControls';
 import { buildRoadSpatialIndex, contactsAt, roadsNear } from '../src/canalRecall/routing/roadSurface';
 import { buildRoadSegments, projectToWorld, type OsmWay } from '../src/canalRecall/osm/roadProjection';
@@ -379,7 +379,7 @@ function ride(w: ReturnType<typeof world>, from: [number, number], toward: [numb
  */
 function arrowsKept(w: ReturnType<typeof world>, from: { x: number; y: number }, heading: number, seconds: number, turns: boolean): { kept: number; broken: string[]; ms: number; plans: number } {
   let { x, y } = from, state = riding(), speed = 160, press = 0, pressSide = 1, n = 0, ms = 0, plans = 0;
-  const arrow = new RoadArrow(), dt = 1 / 60, maxSpeed = 260;
+  const arrow = new RoadArrow(), dt = 1 / 60, maxSpeed = 351;
   let promise: { x: number; y: number; at: ArrowPoint; best: number } | null = null;
   const out = { kept: 0, broken: [] as string[] };
   const settle = () => { if (promise) { if (promise.best < 14) out.kept++; else out.broken.push(`from ${promise.x.toFixed(0)},${promise.y.toFixed(0)} to ${promise.at.x.toFixed(0)},${promise.at.y.toFixed(0)}: missed by ${promise.best.toFixed(0)} px`); promise = null; } };
@@ -405,10 +405,11 @@ function arrowsKept(w: ReturnType<typeof world>, from: { x: number; y: number },
     }
     if (c.awaitingChoice && Math.abs(speed) < 1 && press < -0.5) { press = 0.2; pressSide = -pressSide; promise = null; }
     else if (c.speedFraction === 0 && Math.abs(speed) < 1) break;
-    let cruise = c.brake > 0 ? 0 : c.speedFraction;
+    let cruise = c.speedFraction;
     if (c.targetHeading != null) { cruise *= alignmentSpeedScale(c.targetHeading - heading); heading = turnToward(heading, c.targetHeading, STREET_TURN_RATE * dt); }
-    speed += (maxSpeed * cruise - speed) * Math.min(1, dt * 4);
+    speed = c.awaitingChoice && offRoad(w.contacts(x, y)) ? 0 : bikeSpeed(speed, maxSpeed * cruise, c.brake, dt);
     x += Math.cos(heading) * speed * dt; y += Math.sin(heading) * speed * dt;
+    ({ x, y } = keptOnRoad(w.contacts(x, y), x, y));
   }
   return { ...out, ms, plans };
 }
@@ -539,6 +540,16 @@ const report = (label: string, r: Ride) => summary.push(`${label}: on ${r.finalN
   const hold = ride(w, spawn, north, { right: true }, 4, 1.2, '', opts);
   report('Polonceaukade spawn, right held 1.2 s', hold);
   assert.ok(hold.moved > 150 && hold.finalName === 'Polonceau-kade', `holding right still goes (${hold.moved.toFixed(0)} px)`);
+}
+
+{
+  // Reguliersgracht at the Keizersgracht, at a phone's own speed: the quay ends there, so the arrow points both ways. It ran
+  // straight on over the water (first film of the arrow, 27 Dec 2026), because the bike was thought to roll on past the cross street.
+  const spot: [number, number] = [52.36302, 4.89581], w = world(spot), at = w.toWorld(spot[0], spot[1]);
+  for (const ridden of [0, 20, 40]) {
+    const plan = planRoadArrow({ x: at.x, y: at.y - ridden, heading: -Math.PI / 2, speed: 206, maxSpeed: 332 }, riding(), w.contacts);
+    assert.equal(plan?.paths.length, 2, `both ways on the Reguliersgracht, ${ridden} px on`);
+  }
 }
 
 {

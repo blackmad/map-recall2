@@ -10,7 +10,7 @@
 import { alignmentSpeedScale, normalizeAngle } from './touchControls.ts';
 import {
   CORNER_FRACTION, initialStreetFollowState, stepStreetFollow, STRAIGHT_TOLERANCE, STREET_TURN_RATE, turnAhead,
-  type FollowProbe, type StreetFollowState,
+  type FollowContact, type FollowProbe, type StreetFollowState,
 } from './streetFollow.ts';
 
 /** `?roadArrow=0`: no arrow, as before. */
@@ -43,8 +43,6 @@ const ON_CROSSING = 7;
 const SIDE_TURN = (40 * Math.PI) / 180;
 const STEP_SECONDS = 0.05;
 const MAX_STEPS = 150;
-/** px/s²: how the bike comes down to a corner's speed; braking for a stop takes twice that. */
-const EASE = 260;
 /** px/s: slower than this the bike stands. */
 const STANDS = 4;
 /** px a stopping bike may roll on past the far end of a straight arrow and still be stopping for that crossing. */
@@ -52,11 +50,33 @@ const ROLL = 30;
 
 export type ArrowRider = Readonly<{ x: number; y: number; heading: number; speed: number; maxSpeed: number }>;
 
+/**
+ * The bike's own way of getting up to speed and down again, as car.js and constants.js have it (CAR_ACCEL, CAR_BRAKE_FORCE and CAR_DRAG with
+ * their PLAYER_CAR factors): it brakes hard, but with a turn queued it only lets the wind slow it down.
+ */
+export function bikeSpeed(speed: number, wanted: number, brake: number, dt: number): number {
+  const drag = 0.0024 * speed * speed;
+  if (brake > 0) return Math.max(0, speed - (412 * brake + drag) * dt);
+  if (wanted <= 0) return Math.max(0, speed - (6.5 * speed + drag) * dt);
+  return speed < wanted ? Math.min(wanted, speed + 168 * dt) : Math.max(wanted, speed - drag * dt);
+}
+
+/** Off every way's paving: the road guard holds the bike there (carRoadGuard.ts). */
+export const offRoad = (contacts: readonly FollowContact[]): boolean => contacts.every(contact => contact.dist > contact.width);
+
+/** What the road guard leaves of a step off the paving: back on the edge of the way it is least far from. */
+export function keptOnRoad(contacts: readonly FollowContact[], x: number, y: number): ArrowPoint {
+  if (!contacts.length || !offRoad(contacts)) return { x, y };
+  const way = contacts.reduce((best, contact) => (contact.dist - contact.width < best.dist - best.width ? contact : best));
+  if (way.x == null || way.y == null) return { x, y };
+  const back = (way.dist - way.width) / way.dist;
+  return { x: x + (way.x - x) * back, y: y + (way.y - y) * back };
+}
+
 type Run = { points: ArrowPoint[]; crossing: number | null; turned: boolean; waits: boolean };
 
 /** The nearest way out to either side that is a street of its own; null in the middle of a block. */
-function opensAside(probe: FollowProbe, x: number, y: number, heading: number): boolean {
-  const contacts = probe(x, y);
+function opensAside(contacts: readonly FollowContact[], heading: number): boolean {
   let segIdx: number | undefined, name = '', nearest = Infinity;
   for (const contact of contacts) if (contact.dist < nearest) { nearest = contact.dist; segIdx = contact.segIdx; name = contact.name ?? ''; }
   for (const side of [-1, 1]) {
@@ -72,19 +92,22 @@ function rideOn(rider: ArrowRider, start: StreetFollowState, probe: FollowProbe)
   let { x, y, heading } = rider;
   let speed = Math.max(Math.abs(rider.speed), rider.maxSpeed * CORNER_FRACTION);
   const points: ArrowPoint[] = [{ x, y }];
-  let crossing: number | null = null, turned = false, travelled = 0, end = Infinity, stopping = false, chooses = false;
+  // Round the corner already: that corner is the crossing.
+  let turned = start.turning != null, crossing: number | null = turned ? 0 : null, travelled = 0, end = Infinity, stopping = false, chooses = false, atEdge = false;
   // On a crossing already: that one is behind the rider's decision, unless a turn is still to come on it.
-  let leaving = opensAside(probe, x, y, heading);
+  let contacts = probe(x, y), leaving = opensAside(contacts, heading);
   for (let i = 0; i < MAX_STEPS && (travelled < end || stopping); i++) {
-    const contacts = probe(x, y);
     const wasTurning = state.turning != null;
-    const step = stepStreetFollow(state, { left: false, right: false, back: false }, { heading, speed, contacts, dt: STEP_SECONDS, probe });
+    const step = stepStreetFollow(state, { left: false, right: false, back: false }, { heading, speed, contacts, dt: STEP_SECONDS });
     state = step.state;
     const { targetHeading, speedFraction, awaitingChoice, brake } = step.command;
     // It rolls to its stop as the bike does: a short gap between two ways reads as "waiting" for a moment and is ridden over.
     stopping = awaitingChoice || (speedFraction === 0 && targetHeading == null);
+    // Held at the edge of the paving while stopping for a choice, it stands there.
+    const held: boolean = chooses && atEdge;
+    stopping ||= held;
     chooses = stopping && (chooses || awaitingChoice);
-    if (stopping && speed < STANDS) {
+    if (stopping && (speed < STANDS || held)) {
       // Stopped for a choice within a stop's roll of the cross street: that street is the crossing.
       const waits = chooses && !turned;
       return { points, crossing: waits && (crossing == null || travelled - end > ROLL) ? points.length - 1 : crossing, turned, waits };
@@ -95,16 +118,18 @@ function rideOn(rider: ArrowRider, start: StreetFollowState, probe: FollowProbe)
       end = Infinity;
     }
     const align = targetHeading == null ? 1 : alignmentSpeedScale(targetHeading - heading);
-    const wanted = rider.maxSpeed * speedFraction * align, most = (brake > 0 ? 2 : 1) * EASE * STEP_SECONDS;
-    speed += Math.max(-most, Math.min(most, wanted - speed));
+    speed = bikeSpeed(speed, rider.maxSpeed * speedFraction * align, brake, STEP_SECONDS);
     if (targetHeading != null) {
       const turn = normalizeAngle(targetHeading - heading), limit = STREET_TURN_RATE * STEP_SECONDS;
       heading = normalizeAngle(heading + Math.max(-limit, Math.min(limit, turn)));
     }
     const move = speed * STEP_SECONDS;
     x += Math.cos(heading) * move; y += Math.sin(heading) * move; travelled += move;
+    contacts = probe(x, y);
+    atEdge = offRoad(contacts);
+    if (atEdge) { ({ x, y } = keptOnRoad(contacts, x, y)); contacts = probe(x, y); }
     points.push({ x, y });
-    const aside = opensAside(probe, x, y, heading);
+    const aside = opensAside(contacts, heading);
     if (leaving && !aside) leaving = false;
     else if (!leaving && aside && crossing == null) { crossing = points.length - 1; if (!state.queuedTurn) end = travelled + ARROW_PAST; }
     if (turned && state.turning == null && end === Infinity) end = travelled + ARROW_PAST;
@@ -205,6 +230,7 @@ export class RoadArrow {
   private opacity = 0;
   private wait = 0;
   private side = 0;
+  private turning = false;
   private version = 0;
   private shown: ArrowPoint[][] = [];
 
@@ -212,11 +238,14 @@ export class RoadArrow {
     this.wait -= dt;
     const side = follow?.queuedTurn ?? 0;
     if (this.plan && this.lines.some(line => riddenOver(line, rider))) { this.clear(); }
-    if (this.wait <= 0 || side !== this.side) {
-      // On the crossing, and on its way round the corner, the bike follows the arrow that is there.
-      const { plan } = this, pressed = side !== this.side && side !== 0;
+    const turning = follow?.turning != null, corner = turning && !this.turning;
+    this.turning = turning;
+    if (this.wait <= 0 || side !== this.side || corner) {
+      // On the crossing, and on its way round the corner, the bike follows the arrow that is there; a press at the last
+      // moment can still take it elsewhere, which shows as it begins to turn.
+      const { plan } = this, pressed = corner || (side !== this.side && side !== 0);
       const onIt = !!plan && Math.hypot(plan.crossing.x - rider.x, plan.crossing.y - rider.y) < ON_IT;
-      if (!plan || (follow?.turning == null && (!onIt || pressed))) this.take(planRoadArrow(rider, follow, probe));
+      if (!plan || corner || (!turning && (!onIt || pressed))) this.take(planRoadArrow(rider, follow, probe));
       this.wait = REPLAN_SECONDS; this.side = side;
     }
     if (!this.plan) return null;

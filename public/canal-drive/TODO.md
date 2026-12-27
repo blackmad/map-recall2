@@ -17,8 +17,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## The riding screen: what is left (P1, 2026-12-27) — HISTORY "The riding screen looks like the street"
 
-- **The painted arrow** (HISTORY "An arrow on the road shows which way you go"): it is for the turn buttons only. Riding with the stick or the keys has none, nor has the boat. In `test:street-follow` about 2 in 100 arrows
-  are not kept, all where several short ways of a junction lie within a few metres (Sloterkade by the Tweede Schinkelstraat, Wibautstraat by the Mauritskade).
+- **The painted arrow** (HISTORY "An arrow on the road shows which way you go"): it is for the turn buttons only. Riding with the stick or the keys has none, nor has the boat. In `test:street-follow` 1 arrow in 166
+  is not kept, where short ways of a junction lie within a few metres (Stadhouderskade, 52.3578, 4.8893).
 - **Place pictures:** bridges, canals, streets, squares and parks (about 1,360) show their photo until their picture is drawn. `node --import tsx scripts/place-pictures/build.ts --kind=bridge,water,street,park,square --part=1/2` (19 s each, it goes on where it stopped), look at them, then `--publish`.
 
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
