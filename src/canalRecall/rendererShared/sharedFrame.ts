@@ -44,6 +44,7 @@ import { chooseTileDraws } from './tiledGeometry.js';
 import { updateDrawnWorld, type WorldNode } from './drawnWorld.js';
 import { coverPauseFlag, MapCoverWatch, RESUME_DEFERRED_COMPILE_MS, RESUME_WARMUP_HOLD_MS } from './mapCover.js';
 import { PRECOMPILE_STEP_MS } from './compileBudget.js';
+import { LateParts } from './lateParts.js';
 import { disposeShadowPrimer, shadowPrimer } from './shadowPrimer.js';
 import { installDepthIgnoresInstanceColor } from './depthInstanceColor.js';
 
@@ -106,6 +107,8 @@ export interface FrameParticipant {
   mercatorFromLocal?(ctx: FrameContext): Mat4 | null | undefined;
   /** Per-frame update; return false to skip this participant this pass. */
   beforeRender?(ctx: FrameContext): boolean | void;
+  /** What may join the picture mid-ride: a mesh under it is drawn once its shader is ready (lateParts.ts). */
+  lateRoot?(): any | null;
   /** Changes whenever something that casts changes without adding/removing root children (e.g. suppressed walls). */
   revision?(): number | string;
   /** Overlay only: drawn first with this override, then normally (the vehicle x-ray). */
@@ -166,6 +169,10 @@ export class SharedFrame {
   readonly camera: any;
   readonly rig: LightRig;
   readonly registry = new LayerRegistry<Handle>();
+  /** `?lateParts=0`: a new mesh's shader is built inside the frame that first draws it, as before 2026-12-27. */
+  readonly late = /[?&]lateParts=0\b/.test(typeof location === 'undefined' ? '' : location.search) ? null
+    // The shadows are drawn again with what came back.
+    : new LateParts(mesh => this.compileAsync(mesh), () => { this.shadowKey = ''; this.map.triggerRepaint?.(); });
   readonly mainLayer: any;
   readonly overlayLayer: any;
   renderer: any = null;
@@ -304,6 +311,7 @@ export class SharedFrame {
     this.contextEvents.lost++;
     const old = this.renderer;
     this.renderer = null;
+    this.late?.reset();
     this.restorePending = true;
     this.removedLayers = 0;
     this.shadowKey = '';
@@ -907,6 +915,8 @@ export class SharedFrame {
       this.checkView(view, `after ${entry.id}`);
       handle.wrapper.visible = ok;
       if (!ok) continue;
+      const late = this.late && handle.participant.lateRoot?.();
+      if (late) this.late!.hold(late);
       const local = handle.participant.mercatorFromLocal?.(ctx);
       handle.wrapper.matrix.copy(this.worldFromMercatorM);
       if (local) handle.wrapper.matrix.multiply(this.tmp.fromArray(local));

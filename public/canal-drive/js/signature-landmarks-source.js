@@ -39,7 +39,7 @@ import { DissolveWarmth, LevelDissolves, NO_LEVEL, landmarkArriveFlag, landmarkD
 import { freezeStaticMatrices } from '../../../src/canalRecall/landmarks/staticMatrices.ts';
 import { hasReleasedVertexData, releaseGeometryOnUpload, releaseVertexDataOnUpload } from '../../../src/canalRecall/landmarks/releaseVertexData.ts';
 import { SHADOW_STAND_IN_PENDING, disposeShadowStandIn, pageStandInCache, shadowStandInFor } from '../../../src/canalRecall/rendererShared/shadowStandIns.ts';
-import { ensureBounds, pageFastBounds } from '../../../src/canalRecall/rendererShared/fastBounds.ts';
+import { ensureBounds, ensureGeometryBounds, pageFastBounds } from '../../../src/canalRecall/rendererShared/fastBounds.ts';
 import { levelDwellMs, levelSwapDue } from '../../../src/canalRecall/landmarks/levelDwell.ts';
 // The page's worker pool (engine/workerPool.ts; started by the building and ground layers) welds the shadow stand-ins off the main thread (#129).
 import { existingWorkerPool } from '../../../src/canalRecall/engine/workerPool.ts';
@@ -49,6 +49,8 @@ import { canSkipWalk, outsideSlack } from '../../../src/canalRecall/engine/viewS
 import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../../src/canalRecall/look/highlight.ts';
 // Landmarks from the air (lane R4-B #244): lod2 stand-ins and one batched draw for them.
 import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
+import { pageFrameBudget } from '../../../src/canalRecall/ownGround/frameBudget.ts';
+import { inTurns } from '../../../src/canalRecall/landmarks/arrivalTurns.ts';
 import { drapeFoot, prepareFoot, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
 import { preparePanes } from '../../../src/canalRecall/landmarks/modelPanes.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
@@ -1023,10 +1025,8 @@ export class SignatureLandmarks {
         };
         // Compile its programs before it joins the scene (off the frame where the driver allows): a landmark
         // that streams in mid-ride no longer links its shaders inside a draw.
-        this._fadeOptOut(spec, gltf.scene);
-        if (level === 'lod2' && gltf.scene) this._prepareLod2(gltf.scene);
-        else if (gltf.scene) { this._mergeShared(spec, gltf.scene); if (!spec.sharedModel) { prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene); } }
-        (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene)).then(() => {
+        this._inTurns(spec, [() => this._fadeOptOut(spec, gltf.scene), ...this._levelSteps(spec, gltf.scene, level, !spec.sharedModel)], reveal)
+          .then(() => (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene))).then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
           if (reveal || !this._installQueue) { place(); return; }
@@ -1042,7 +1042,7 @@ export class SignatureLandmarks {
             place();
           } });
           this.map.triggerRepaint();
-        });
+        }).catch(onError);
       };
       // The flight recorder (hitchRecorder.ts): the main-thread work after the GLB arrives (dress, shade, merge, LOD
       // prep) as one `landmark-parse` mark. GLTFLoader's own parse runs in its promise chain before this and is not in it.
@@ -1060,7 +1060,7 @@ export class SignatureLandmarks {
         // Shared mesh: decode once, then clone per instance (geometry and materials stay shared).
         this._sharedAssets.acquire(url, () => loader.loadAsync(url).then(gltf => this._dress(gltf, spec) ?? gltf).then(gltf => this._mergeSharedMaster(this._shade(gltf))))
           .then(gltf => onLoadedTimed({ scene: gltf.scene.clone(true) }), onError);
-      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => onLoadedTimed(this._shade(dressed, spec)), onError); else onLoaded(this._shade(gltf, spec)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
+      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => this._inTurns(spec, [() => this._shade(dressed, spec)], reveal).then(() => onLoadedTimed(dressed)), onError).catch(onError); else onLoaded(this._shade(gltf, spec)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
     }
   }
 
@@ -1236,10 +1236,10 @@ export class SignatureLandmarks {
     }
     // The rooms are furnished a slice at a time (a frame back between rooms); the chunk changes once they are all ready.
     const dressed = bespoke
-      ? Promise.all([ready, this._bespokeRoomsReady]).then(([look]) => dressBespokeRooms(THREE, gltf.scene, spec.chunkPands, window.CanalRecallThreeBuildings?.bespokeRoomLocalTris, () => new Promise(resolve => setTimeout(resolve, 0)))
+      ? Promise.all([ready, this._bespokeRoomsReady]).then(([look]) => dressBespokeRooms(THREE, gltf.scene, spec.chunkPands, window.CanalRecallThreeBuildings?.bespokeRoomLocalTris, () => this._turn())
         .then(report => { gltf.scene.userData.bespokeRooms = report; return look; }))
       : ready;
-    return dressed.then(look => {
+    return dressed.then(look => this._turn().then(() => look)).then(look => {
       // `?softGlare=0` off (glassGlare.ts): a baked room's two opaque glare bars become a thin glint at the pane's top.
       if (spec?.chunkPands) {
         gltf.scene.userData.softGlare = softenBakedGlare(THREE, gltf.scene);
@@ -1459,8 +1459,8 @@ export class SignatureLandmarks {
         }
         m.geometry.attributes.position.array.set(lifted);
         m.geometry.attributes.position.needsUpdate = true;
-        m.geometry.computeBoundingSphere();
-        m.geometry.computeBoundingBox();
+        m.geometry.boundingSphere = m.geometry.boundingBox = null;
+        if (!pageFastBounds() || !ensureGeometryBounds(THREE, m.geometry)) { m.geometry.computeBoundingSphere(); m.geometry.computeBoundingBox(); }
       }
       entry.pandBases = Object.fromEntries(bases);
       entry.pickBox = null;
@@ -1480,6 +1480,38 @@ export class SignatureLandmarks {
     return changed;
   }
 
+  /** Gives every pand of a chunk mesh its own vertices, once; { source, owner } per separated vertex, null for a mesh without pands. */
+  _separateChunkMesh(object, api) {
+    const g = object.isMesh ? object.geometry : null, ranges = g?.userData?.pandRanges;
+    if (!ranges || !g.index) return null;
+    if (g.userData.separated) return g.userData.separated;
+    const sep = api.separatePands(g.index.array, g.attributes.position.count, ranges);
+    // Position through the accessors as plain floats (the lift writes floats into it; glTF positions may be
+    // interleaved or quantized). Every other attribute keeps its stored type and normalized flag when the
+    // bundle has the strided remap (compactIndex ships with it): a Uint8 tint widened to float was 4x the
+    // bytes, 16 MB of CPU copies on a 60 s desktop ride (heap gate, #130). Same values through the accessors.
+    const getters = ['getX', 'getY', 'getZ', 'getW'], typed = typeof api.compactIndex === 'function';
+    for (const name of Object.keys(g.attributes)) {
+      const a = g.attributes[name], size = a.itemSize;
+      if (typed && name !== 'position') {
+        const array = a.isInterleavedBufferAttribute ? a.data.array : a.array;
+        const out = api.remapAttribute(array, size, sep.source, a.isInterleavedBufferAttribute ? a.data.stride : size, a.isInterleavedBufferAttribute ? a.offset : 0);
+        g.setAttribute(name, new THREE.BufferAttribute(out, size, a.normalized));
+        continue;
+      }
+      // Plain floats (every chunk so far): the array itself, without three calls a vertex.
+      const plain = typed && a.array instanceof Float32Array && !a.isInterleavedBufferAttribute;
+      const out = plain ? api.remapAttribute(a.array, size, sep.source) : new Float32Array(sep.source.length * size);
+      if (!plain) for (let v = 0; v < sep.source.length; v++) for (let c = 0; c < size; c++) out[v * size + c] = a[getters[c]](sep.source[v]);
+      g.setAttribute(name, new THREE.BufferAttribute(out, size, false));
+    }
+    remapFoot(g, sep.source);
+    g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
+    // The split attributes are final now: free their CPU copies once uploaded (position stays for the lift).
+    if (this._releaseOn()) releaseGeometryOnUpload(g);
+    return g.userData.separated = { source: sep.source, owner: sep.owner };
+  }
+
   /**
    * A chunk level's meshes with pand ranges, each as { geometry, owner, base, toMercator, dir }. `separate`: give every
    * pand its own vertices in the geometry (the full level, lifted per pand); otherwise only measure (geometry null).
@@ -1491,7 +1523,7 @@ export class SignatureLandmarks {
     entry.group.traverse(object => {
       const ranges = object.isMesh && object.geometry?.userData?.pandRanges;
       if (!ranges || !object.geometry.index) return;
-      const g = object.geometry, sep = api.separatePands(g.index.array, g.attributes.position.count, ranges);
+      const g = object.geometry, sep = separate ? this._separateChunkMesh(object, api) : api.separatePands(g.index.array, g.attributes.position.count, ranges);
       if (!separate) {
         // Measure only (a lod2, lane R4-C #245): the unlifted positions per separated vertex, the geometry untouched.
         const p = g.attributes.position, base = new Float32Array(sep.source.length * 3);
@@ -1501,29 +1533,6 @@ export class SignatureLandmarks {
         meshes.push({ geometry: null, owner: sep.owner, base, toMercator, dir: [up.x, up.y, up.z], liftOnly: !!g.userData?.liftOnly });
         return;
       }
-      // Position through the accessors as plain floats (the lift writes floats into it; glTF positions may be
-      // interleaved or quantized). Every other attribute keeps its stored type and normalized flag when the
-      // bundle has the strided remap (compactIndex ships with it): a Uint8 tint widened to float was 4x the
-      // bytes, 16 MB of CPU copies on a 60 s desktop ride (heap gate, #130). Same values through the accessors.
-      const getters = ['getX', 'getY', 'getZ', 'getW'], typed = typeof api.compactIndex === 'function';
-      for (const name of Object.keys(g.attributes)) {
-        const a = g.attributes[name], size = a.itemSize;
-        if (typed && name !== 'position') {
-          const array = a.isInterleavedBufferAttribute ? a.data.array : a.array;
-          const out = api.remapAttribute(array, size, sep.source, a.isInterleavedBufferAttribute ? a.data.stride : size, a.isInterleavedBufferAttribute ? a.offset : 0);
-          g.setAttribute(name, new THREE.BufferAttribute(out, size, a.normalized));
-          continue;
-        }
-        // Plain floats (every chunk so far): the array itself, without three calls a vertex.
-        const plain = typed && a.array instanceof Float32Array && !a.isInterleavedBufferAttribute;
-        const out = plain ? api.remapAttribute(a.array, size, sep.source) : new Float32Array(sep.source.length * size);
-        if (!plain) for (let v = 0; v < sep.source.length; v++) for (let c = 0; c < size; c++) out[v * size + c] = a[getters[c]](sep.source[v]);
-        g.setAttribute(name, new THREE.BufferAttribute(out, size, false));
-      }
-      remapFoot(g, sep.source);
-      g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
-      // The split attributes are final now: free their CPU copies once uploaded (position stays for the lift).
-      if (this._releaseOn()) releaseGeometryOnUpload(g);
       // mesh-local → Mercator (holder space = Mercator; the holder's own lift stays 0 for chunks).
       const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
       const up = new THREE.Vector3(0, 0, entry.units).applyMatrix4(new THREE.Matrix4().copy(toMercator).invert().setPosition(0, 0, 0));
@@ -2089,26 +2098,56 @@ export class SignatureLandmarks {
     this._lodLoads = (this._lodLoads || 0) + 1;
     const generation = this._generation, spec = entry.spec, url = levelUrl(spec, level);
     const done = () => { if (generation === this._generation) { entry.levelLoading = false; this._lodLoads--; } };
+    const failed = error => {
+      // Keep what is drawn; never retry a level that will not load.
+      entry.lodFailed = true; done();
+      console.warn(`LOD ${level} for ${spec.name} unavailable; keeping ${entry.level}.`, error);
+    };
     this._loader.load(url, gltf => {
       if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(gltf.scene); done(); return; }
-      const scene = this._shade(this._dressLevel(gltf, spec), spec).scene;
-      if (level === 'lod1') this._mergeLevel(scene);
-      this._fadeOptOut(spec, scene);
-      if (level === 'lod2') this._prepareLod2(scene);
-      else { this._mergeShared(spec, scene); prepareFoot(THREE, scene); preparePanes(THREE, scene); }
+      const scene = gltf.scene;
+      this._inTurns(spec, [
+        () => this._dressLevel(gltf, spec), () => this._shade(gltf, spec),
+        () => { if (level === 'lod1') this._mergeLevel(scene); this._fadeOptOut(spec, scene); },
+        ...this._levelSteps(spec, scene, level, true),
       // As for a first load: its programs compile before the swap, not inside the frame that shows it.
-      this._precompile(scene).then(() => {
+      ]).then(() => this._precompile(scene)).then(() => {
         if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }
         this._swapLevel(entry, scene, level);
         done();
         this._updateLevels();
-      });
-    }, undefined, error => {
-      // Keep what is drawn; never retry a level that will not load.
-      entry.lodFailed = true; done();
-      console.warn(`LOD ${level} for ${spec.name} unavailable; keeping ${entry.level}.`, error);
-    });
+      }).catch(failed);
+    }, undefined, failed);
   }
+
+  /** What a decoded level still needs before it is compiled and drawn, one piece of work each (see `_inTurns`). */
+  _levelSteps(spec, scene, level, own) {
+    if (!scene) return [];
+    if (level === 'lod2') return [() => this._prepareLod2(scene)];
+    const steps = [() => this._mergeShared(spec, scene)];
+    if (own) steps.push(() => prepareFoot(THREE, scene), () => preparePanes(THREE, scene));
+    const api = window.CanalRecallOwnGround;
+    // Every pand its own vertices: done here, not inside the frame that adds the chunk.
+    if (spec.chunkPands && this._groundBase && api?.separatePands) steps.push(() => {
+      const parts = [];
+      scene.traverse(object => { if (object.isMesh) parts.push(() => { this._separateChunkMesh(object, api); }); });
+      return parts;
+    });
+    return steps;
+  }
+
+  /**
+   * A model that arrives while someone rides is made ready a piece at a time, within the page's work budget for a frame
+   * (ownGround/frameBudget.ts); all at once a model held a frame for up to 50 ms (Singel at phone size, 2026-12-27). Behind the
+   * loading screen nothing waits.
+   */
+  _inTurns(spec, steps, reveal = null) {
+    const marked = step => () => { hitchBegin(); try { const parts = step(); return Array.isArray(parts) ? parts.map(marked) : undefined; } finally { hitchEnd('landmark-parse', 0, spec.id); } };
+    return inTurns(steps.map(marked), this._turnBudget(reveal));
+  }
+  _turnBudget(reveal = null) { return reveal || this._suspended || (globalThis.__canalUploadCoordinator?.hurried?.() ?? true) ? null : pageFrameBudget(); }
+  /** The frame back between two pieces of work. */
+  _turn() { const budget = this._turnBudget(); return budget ? budget.yield(performance.now(), 'landmark') : Promise.resolve(); }
 
   /** Puts `incoming` (already loaded) in place of the drawn level in one step, aligned with it. */
   _swapLevel(entry, incoming, level) {

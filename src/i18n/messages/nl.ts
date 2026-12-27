@@ -37,6 +37,8 @@ export const nl: Record<MessageKey, string> = {
   'setup.view.headingHint': 'Platte kaart, draait met je mee',
   'setup.view.chase': 'Volgcam',
   'setup.view.chaseHint': '3D, hoog achter je',
+  'setup.view.above': 'Van boven',
+  'setup.view.aboveHint': '3D, schuin, laat de gevels zien',
   'setup.view.close': 'Vlak achter je',
   'setup.view.closeHint': '3D, laag achter je',
   'setup.view.saddle': 'Eerste persoon',

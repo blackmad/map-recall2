@@ -42,6 +42,8 @@
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
     "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
     "setup.view.close": "Close behind",
     "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
@@ -953,6 +955,8 @@
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
     "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
     "setup.view.close": "Vlak achter je",
     "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
@@ -2226,6 +2230,10 @@
 
   // src/canalRecall/routing/cycleTrack.ts
   var CYCLE_TRACK_ANSWER_MULTIPLIER = 1.1;
+
+  // src/canalRecall/ownMap/frame.ts
+  var ORIGIN = { lng: 4.9, lat: 52.37 };
+  var KX = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
 
   // src/canalRecall/game/cities.ts
   var AMSTERDAM_POIS = [

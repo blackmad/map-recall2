@@ -92,8 +92,8 @@ export const BESPOKE_ROOM = {
   growM: 1.5,
   /** A wider opening is furnished in parts about this wide (bespokeRoomFurnish.ts). */
   segmentM: 4,
-  /** The runtime dress yields (its `pace`) once furnishing has held the main thread this long. */
-  sliceMs: 12,
+  /** The runtime dress yields (its `pace`) once it has held the main thread this long. */
+  sliceMs: 4,
 } as const;
 
 export type P2 = [number, number];
