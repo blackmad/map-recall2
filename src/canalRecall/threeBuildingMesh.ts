@@ -2576,6 +2576,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         // read as invention (coordinator, 2026-11-19); a measured set still draws above.
         else if (!b.onlyExtras && !b.designSlice && rect && rect.coverage > 0.75 && rect.len > 4 && rect.wid > 4) roofExtras({ id: sid, style: b.style, rect, z: b.heightM, wallHex: b.wallHex, ...(b.notHome ? { notHome: true } : {}) }, extraSink);
       }
+      extraSink.drawSides();
       // Stone accents (`?stoneAccents=1`, look/stoneAccents.ts): the unstated cream and sandstone dressings draw in stone
       // white and light grey; a stated stone front keeps sandstone, a stated recipe colour is never touched. Off: not visited.
       if (stoneAccentsOn() || stoneAccentProbe.sink) {
