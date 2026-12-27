@@ -34,13 +34,18 @@ test('the window table carries every painted front door and the painted windows 
   for (const r of rows) assert.ok(data[r.layer * WINDOW_TABLE_WIDTH * 4 + 3] > 0 && data[r.layer * WINDOW_TABLE_WIDTH * 4 + 3] <= 1);
 });
 
-test("a railing's sides reach from its front to the wall and cost the house no other part", () => {
-  const f = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 5 } as WallFrame, s = new ExtraSink(10);
-  const room = s.room();
-  assert.ok(s.railSides(f, 1, 2, 0.34, 3, 3.9, '#222222'));
-  assert.equal(s.tris.length, 24);
-  assert.equal(s.room(), room);
-  const ys = s.tris.flatMap(t => t.p.map(p => p[1])), xs = new Set(s.tris.flatMap(t => t.p.map(p => p[0])));
+test("a railing's sides reach from its front to the wall, take no room and go with a railing taken out", () => {
+  const f = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 5 } as WallFrame, s = new ExtraSink(100);
+  const rail = () => { s.strip(f, 1, 2, 0.34, 3.8, 3.9, '#222222', 0.04); s.railSides(f, 1, 2, 0.34, 3, 3.9, '#222222'); };
+  rail();
+  assert.equal(s.tris.length, 4, 'only the front counts');
+  assert.equal(s.room(), 96);
+  const [tris, boxes, contact] = [s.tris.length, s.boxes, s.contactMark()];
+  rail();
+  s.rollback(tris, boxes, contact);
+  s.drawSides();
+  assert.equal(s.tris.length, 4 + 24, 'the sides of the railing that stayed, once');
+  const sides = s.tris.slice(4), ys = sides.flatMap(t => t.p.map(p => p[1])), xs = new Set(sides.flatMap(t => t.p.map(p => p[0])));
   assert.equal(Math.min(...ys), -0.34);
   assert.ok(Math.abs(Math.max(...ys)) < 1e-9);
   assert.deepEqual([...xs].sort(), [1, 2]);
