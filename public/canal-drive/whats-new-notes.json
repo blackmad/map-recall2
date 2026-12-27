@@ -3,6 +3,31 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "A thousand more stories, many about bridges",
+      "text": "The Dutch Punch and Judy may have been a real couple from the Anjeliersstraat, and a bridge railing on the Javakade spells a word in an invented alphabet. About 1,000 new stories for 468 streets, canals, bridges and parks, 242 of which had none, bring the total to about 8,700, in English and Dutch.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-unread-stories-before.jpg",
+          "alt": "The card of the Anjeliersstraat only says that the anjelier, or carnation, is a flower of the pink family",
+          "caption": "Anjeliersstraat, second time past — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.06,
+              0.94,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-unread-stories-after.jpg",
+          "alt": "The same card says that a man called Jan Klaassen lived in this street when he married Katrijn Pieters in 1686, and begins to tell about the Dutch Punch and Judy",
+          "caption": "Anjeliersstraat, second time past — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Who was that street named after?",
       "text": "About 1,000 streets and bridges that only had a dry line about their name now tell a story about the person behind it: the poet who made up verses on the spot, the photographer who hid a camera in his hat. Another 445 busy places have more to say, and the Dam, the Leidseplein, the Vondelpark and 29 other squares and parks finally tell theirs. That makes some 7,700 stories, in English and Dutch, each read twice against its source.",
       "images": [

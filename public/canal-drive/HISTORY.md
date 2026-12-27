@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Stories from articles about Amsterdam places that nobody had read (2026-12-27)
+
+- **Why:** David: "5000 facts sounds low given how many POIs we have", and "can't individual places have multiple?". Dutch Wikipedia's category lists of Amsterdam's streets, bridges, parks, squares and canals name 1,573 articles that our extracts did not know.
+- **Matched:** an article about a place goes to that place. A bridge the extract does not have, often known only by a number, goes to the card of the street or canal it is in, at most four a place.
+- **Read:** 796 articles. 1,009 new stories for 468 places; 242 had none, 176 already had two or more. 8,681 facts in all; 195 more streets have a story and 142 more have at least two.
+- **Read again:** a second reader compared every story with its passage and corrected 207 (1 in 5).
+- **Ids:** 49 of the matched streets and canals had an extract id that the ride's card does not use; their stories carry the card's id. 15 stories are left out: the ride has no card for the Afwateringstocht, Osdorpervaart, Ringwater and the two Molenweteringen.
+- **When:** a street without a story about its namesake explains its name the first time and tells a story the next.
+- **Stopped here** to keep budget for gameplay. The rest is on the board.
+- **Cost:** `ride-facts.en.json` is 632 kB compressed (560 before), the Dutch one 1,192 kB (1,060).
+
 ## Streets tell who they are named after, and busy places have more to say (2026-12-27)
 
 - **Why:** David: "5000 facts sounds low given how many POIs we have", and "can't individual places have multiple?". Counted: 5,102 facts for about 7,460 places, and 4,157 of 4,902 streets had nothing but a line that explains the name.
