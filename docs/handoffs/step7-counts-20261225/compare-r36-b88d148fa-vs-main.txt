@@ -1,0 +1,27 @@
+a63fdbbcd (bundles b88d148fa) fails 31; main dd357fe6e 42 (82 cells)
+
+Fail on branch, not on main:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -4_-4 shard: 184, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 4_-6 red: 5, ceiling 0
+
+Fail on main, pass on branch:
+-1_-4 shard: -1_5 hanging: -4_0 gap: -5_2 gap: -6_2 gap: 0_1 steep: 0_3 shard: 10_-5 shard: 3_-1 cut: 3_-8 steep: 3_3 steep: 4_-6 cut: 4_1 steep: 5_-9 gap: 9_-7 steep: 
+Changed vs r35:
+3c3
+< FAIL -10_-3 cut: 336, ceiling 331
+---
+> FAIL -10_-3 cut: 335, ceiling 331
+5a6
+> FAIL -4_-4 shard: 184, ceiling 179
+15c16
+< FAIL 10_-5 steep: 3696, ceiling 3179
+---
+> FAIL 10_-5 steep: 3695, ceiling 3179
+19d19
+< FAIL 2_-4 steep: 4716, ceiling 4712
+32d31
+< FAIL 8_-8 steep: 890, ceiling 887
+
+counter sums, branch minus main: {'mismatch': -3368, 'deckless': -1454, 'steep': -2819, 'cut': -2518, 'blocked': -4, 'hole': -13, 'gap': -158, 'hanging': -53, 'shard': -559, 'raised': -3, 'red': 5}
