@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## The colour of walls riders pass, read off each building's own photo (2026-12-27)
+
+- **Why:** David: "Wow half poor or silly????", then yes to shared faults first, with a measure of what looks right in place of the coverage percentage.
+- **The measure** (`npm run check:look-sample`, brief in `scripts/coverage/look-sample.md`): 120 random buildings, picked in proportion to how much riders see of them, drawn beside their street photo and judged
+  right, off, wrong or unseen. First score, before this change (`data/look-sample/2026-12-27.json`): **29 % right, 33 % plainly wrong**, 9 points either way. Rule-drawn buildings: 16 % right, 41 % wrong; our own models 54 % and 17 %.
+  Of 75 that missed, 50 had the wrong wall colour and 44 the wrong windows; then roofs 29, ground floors 23. Most miss on several at once, so no single fix moves the score far.
+- **Two causes for the colour:** a house nobody read takes the nearest read house's brick, right two times in three; and the readings of 1870-1944 rows know brick only, so white, cream and black fronts stood in brown brick.
+- **What:** the 4,000 rule-drawn buildings riders see most were read one by one (`scripts/look/front-walls.ts`, `src/canalRecall/look/frontWalls.ts`, `?frontWalls=0` for the walls without). 3,140 are used, 2,043 of them change family:
+  15 % of all the building front riders see. A wall somebody described or measured for that house keeps its colour, and so does a brick row read before.
+- **How far to trust it:** walls that are not plain brick were read twice, the second time blind; the two that disagreed by more than a shade are left as they were. The first round photographed narrow houses at a slant, and some readings were
+  the house next door: 2,357 were photographed again from right in front (`front-photos.ts --straight`).
+- **Plaster is smooth:** the readings kept the house's brick cells at first, and a cream front on the Sarphatistraat came out as yellow brick in a game picture. White, cream, grey and green walls of before 1906 take the smooth cells now
+  (one plain window style), and cream is nearer white than the concrete of the estates. Fronts of 1906-1944 have no smooth cells and stay painted brick.
+- **Offices** already read keep their windows, but a panel or plaster colour read twice wins, and such a wall is no longer drawn as a curtain of glass.
+- **Also:** drawing the game without a browser (`node-frame.ts`) had stopped working when pictures on phones began to be let go: its stand-in for the ground lacked `pixels`.
 ## Beds that flash less from a distance (2026-12-26)
 
 - **Fault:** the photographed leaves (PR 809, 917) have strong light and dark inside them. From about 10 m on that is finer than a pixel, so beds, wall plants and pots flashed while riding.

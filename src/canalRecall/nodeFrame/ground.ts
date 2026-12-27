@@ -145,8 +145,9 @@ export type GroundLook = Record<string, { spec: SurfaceSpec; offset: number; cas
 export async function groundLook(search = ''): Promise<GroundLook> {
   const THREE = await import('three');
   const gg = await import('../ownGround/gameGround.ts') as Record<string, unknown>;
+  const { PixelRelease } = await import('../rendererShared/pixelRelease.ts');
   const cls = Object.values(gg).find(v => typeof v === 'function' && (v as { prototype?: { makeMaterials?: unknown } }).prototype?.makeMaterials) as { prototype: { makeMaterials(this: unknown): void; canvasTexture: unknown } };
-  const fake: Record<string, unknown> & { base: Record<string, any> } = { THREE, opts: { groundLook: 'default' }, railStripes: { stripes: !/[?&]railStripes=0/.test(search), minPx: 1 }, base: {}, blendMaterial() {} };
+  const fake: Record<string, unknown> & { base: Record<string, any> } = { THREE, opts: { groundLook: 'default' }, railStripes: { stripes: !/[?&]railStripes=0/.test(search), minPx: 1 }, base: {}, blendMaterial() {}, pixels: new PixelRelease(false) };
   fake.canvasTexture = (cls.prototype.canvasTexture as (...a: unknown[]) => unknown).bind(fake);
   cls.prototype.makeMaterials.call(fake);
   const maps = new Map<unknown, Texture2D>();

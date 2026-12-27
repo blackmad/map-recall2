@@ -725,6 +725,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
+- **Share that looks right** (HISTORY "The colour of walls riders pass"): 29 % on 27 December before the wall colours. Repeat with `npm run check:look-sample` and another seed after a large change. Next shared faults of rule-drawn
+  buildings: windows (count and rhythm; 44 of 75 misses), roofs and dormers (29), ground floors (23), and modern offices of glass or metal drawn as white blocks with punched windows.
+- **Wall colours not read:** 860 of the 4,000 most-seen buildings (behind trees or scaffolding, or two readings that disagree), and the 24,800 less-seen ones.
 - **Row templates by district** (`docs/handoffs/buurt-generators-20261115.md`, round 10): Bos en Lommer and the measured De Baarsjes are staged and need David's yes on the look, then
   `publish.ts` and a world recompile. Next in the template: bay windows, balconies, stair strips, wide and narrow windows, paired doors. Next area: Museumkwartier and Willemspark, front by front (3,255
   fronts, readings in the project's `coverage/reads/museumkwartier`).

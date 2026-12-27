@@ -1482,6 +1482,35 @@
       ]
     },
     {
+      "date": "2026-12-27",
+      "title": "2,000 buildings in their own colour",
+      "text": "The 4,000 rule-drawn buildings you pass most were compared with their street photos, one by one. About 2,000 stood in the wrong colour: white and cream fronts were drawn in brown brick, brown ones in red. They have their own now, and plastered fronts are smooth.",
+      "where": [
+        4.90654,
+        52.36066
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-wall-colours-before.jpg",
+          "alt": "A row of houses on the Sarphatistraat in brown and red brick, before",
+          "caption": "Sarphatistraat — Before",
+          "guard": {
+            "target": [
+              0.52,
+              0.02,
+              0.46,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-wall-colours-after.jpg",
+          "alt": "The same row in smooth cream plaster, as on the street, after",
+          "caption": "Sarphatistraat — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "No more holes beside the bridges",
       "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
