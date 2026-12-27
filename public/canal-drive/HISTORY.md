@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## Cheerful example places (2026-12-26)
+
+- **Why:** David, ride note 084e4236, on the picture of steering into a street: its ride went to the war and genocide institute. "Please stop using this as our example poi, it's depressing. Remember that."
+- The picture pair and the ride in `tests/e2e/junction-calls.spec.ts` now go to the Houseboat Museum. Pick a cheerful destination for every picture, demo link and test ride; the junction (Weteringstraat to Prinsengracht) is the same.
 ## Eight more kinds of room, and a cat on the sill (2026-12-26)
 
 - **David,** 26 Dec, on the grand rooms: "these are super fun, feel free to build some more componrents". Ordinary homes get a playroom, a painter's room, a room full of plants and a bike workshop
