@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
+import { writeFileSync } from 'node:fs';
 import jpeg from 'jpeg-js';
-import { openRoute, waitForCity } from './helpers';
+import { openRoute, withoutPainting } from './helpers';
 
 // White flashes while riding (issue #64, 2026-10-25). The render governor took its pixel-ratio steps inside the
 // map's `render` event, after the frame was drawn: resizing the canvas cleared it and the browser composited the
@@ -23,18 +24,21 @@ test('render-governor pixel-ratio steps never put an empty (white) canvas on scr
   // The own engine starts at its quality tier's pixel-ratio cap (renderGovernor.ts TIER_SETTINGS; headless desktop
   // probes as mid, 1.5); `?tier=high` pins the uncapped tier so the governor's own 2 -> 1.5 -> 1.13 steps are what
   // this spec exercises, as under MapLibre (#129 hand-back 18).
+  // `?frameBudget=0`: since the frame budget (detailGovernor.ts) detail goes before pixels, and a slow listener alone never
+  // reaches the pixel steps. Both governors resize the canvas the same way, between frames with a redraw; that is judged here.
   // A small window: what is on screen at a step does not depend on its size, and a machine that draws in software makes
   // one frame a second or fewer at 2880 x 1800, which the governor reads as pauses and never judges.
   await page.setViewportSize({ width: 640, height: 400 });
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false, enterRacing: false, playerTimeoutMs: 180_000, query: '?tier=high' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false, enterRacing: false, playerTimeoutMs: 180_000, query: '?tier=high&frameBudget=0' });
   await page.waitForFunction(() => (window as any).canalRecallGame.state === 4, null, { timeout: 180_000 });
   expect(await page.evaluate(() => ((window as any).canalRecallGame.vectorMap.map ?? (window as any).canalRecallGame.vectorMap.cameraMap).getPixelRatio())).toBe(2);
-  // Loading takes whole seconds between frames there too: pauses again.
-  await waitForCity(page);
+  // Only the canvas counts, over plain white, and under a sky darker than the game's, which is itself nearly as light as the paper.
+  await page.evaluate(() => { (window as any).canalRecallGame.vectorMap.host.options.clearColor = 0x406080; });
+  await page.addStyleTag({ content: 'html, body, #vector-map { background: #fff !important; } body * { visibility: hidden !important; } canvas.engine-canvas { visibility: visible !important; }' });
   const cdp = await page.context().newCDPSession(page);
-  const frames: Array<{ t: number; luma: number }> = [];
+  const frames: Array<{ t: number; luma: number; jpeg: string }> = [];
   cdp.on('Page.screencastFrame', (f: any) => {
-    frames.push({ t: f.metadata.timestamp * 1000, luma: meanLuma(f.data) });
+    frames.push({ t: f.metadata.timestamp * 1000, luma: meanLuma(f.data), jpeg: f.data });
     cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
   });
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 30, maxWidth: 320, maxHeight: 200, everyNthFrame: 1 });
@@ -57,21 +61,28 @@ test('render-governor pixel-ratio steps never put an empty (white) canvas on scr
       if (own) requestAnimationFrame(() => w.canalRecallGame.vectorMap.host.triggerRepaint());
     });
   });
-  await page.keyboard.down('ArrowUp');
-  await expect.poll(() => page.evaluate(() => (window as any).__steps.length), { timeout: 90_000, intervals: [1000] }).toBeGreaterThanOrEqual(2);
-  await page.waitForTimeout(1000);
-  await page.keyboard.up('ArrowUp');
-  await cdp.send('Page.stopScreencast');
+  // The subject is a canvas left empty by its new size. A frame clears it to the sky's blue first, so a machine without a
+  // graphics card, which needs over a second to paint the city, may leave the city out: an empty canvas still shows the white page.
+  await withoutPainting(page, async () => {
+    await page.keyboard.down('ArrowUp');
+    await expect.poll(() => page.evaluate(() => (window as any).__steps.length), { timeout: 90_000, intervals: [1000] }).toBeGreaterThanOrEqual(2);
+    await page.waitForTimeout(1000);
+    await page.keyboard.up('ArrowUp');
+    await cdp.send('Page.stopScreencast');
+  });
   const steps: Array<{ t: number; r: number }> = await page.evaluate(() => (window as any).__steps);
   // The ladder from 2: a machine slower still may take a third step before the cast stops, and that one is judged too.
   expect(steps.slice(0, 2).map(s => s.r)).toEqual([1.5, 1.13]);
   const sorted = frames.map(f => f.luma).sort((a, b) => a - b);
   const median = sorted[Math.floor(sorted.length / 2)];
   for (const step of steps) {
-    const around = frames.filter(f => f.t > step.t - 500 && f.t < step.t + 500);
+    // And the nearest two before it and three after it, where fewer than that come in a second.
+    const next = frames.findIndex(f => f.t >= step.t), from = next < 0 ? frames.length : next;
+    const around = frames.filter((f, i) => (f.t > step.t - 500 && f.t < step.t + 500) || (i >= from - 2 && i < from + 3));
     expect(around.length, 'screencast frames around the step').toBeGreaterThan(3);
     const worst = Math.max(...around.map(f => f.luma));
     console.log(JSON.stringify({ step: step.r, frames: around.length, median: +median.toFixed(3), worst: +worst.toFixed(3) }));
+    if (worst >= Math.min(0.85, median + 0.2)) writeFileSync(info.outputPath(`step-${step.r}.jpg`), Buffer.from(around.find(f => f.luma === worst)!.jpeg, 'base64'));
     expect(worst, `a near-white frame within 500 ms of the step to ${step.r}x`).toBeLessThan(Math.min(0.85, median + 0.2));
   }
 });

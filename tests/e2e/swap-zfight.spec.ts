@@ -463,14 +463,14 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
     }, [pose, target!.near] as const);
     await expect.poll(() => page.evaluate((key) => (window as any).canalRecallGame.vectorMap._threeBuildings.fading.has(key), target!.near), { timeout: 60_000, intervals: [16] }).toBe(true);
     // Pause the dissolve at 0.5 for the capture (the clock is re-set right before it, and the capture is one frame).
-    await page.evaluate((key) => {
+    await page.evaluate(([key, fadeMs]) => {
       const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, f = tb.fading.get(key);
       const now = performance.now.bind(performance), t0 = now();
-      f.start = t0 - 350; (window as any).__zfNow = now;
+      f.start = t0 - fadeMs / 2; (window as any).__zfNow = now;
       performance.now = () => t0 + (now() - t0) * 0; // the fade clock stands still until restored
-      for (const ff of tb.fading.values()) ff.start = t0 - 350;
+      for (const ff of tb.fading.values()) ff.start = t0 - fadeMs / 2;
       f.mesh.visible = false;
-    }, target!.near);
+    }, [target!.near, FADE_MS] as const);
     const shot = await rgba(await grab());
     await page.evaluate((key) => { const tb = (window as any).canalRecallGame.vectorMap._threeBuildings; performance.now = (window as any).__zfNow; tb.chunks.get(key).mesh.visible = true; }, target!.near);
     let open = 0;
