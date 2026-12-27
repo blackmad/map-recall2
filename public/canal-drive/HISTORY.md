@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Safari makes no copies of the houses' index lists (2026-12-27)
+
+- **Why:** the ordinary saddle ride crashed on David's iPhone by the Leidseplein. The phone's log: the page was closed at iOS's limit of 2,048 MB, and the ride before it, which finished, had reached 1,822 MB.
+- **Cause looked for elsewhere:** other projects crashed on iOS 27 the same way (swf2es 885, volya-engine 443). A shader value that is `flat` comes from a triangle's last corner in WebGL and from its first in Metal, so Safari writes a reordered copy of the index list of every such draw, up to four a list, and charges them to the page. The house and model shaders have five such values: about 22 MB of lists in one copy at that spot, 22,500 draws in 19 seconds.
+- **What:** `rendererShared/provokingVertex.ts` asks for the first corner where the browser offers it (Safari does; Chromium on Linux does not). Every flat value is the same in all three corners, so the picture stays: read back from the buffers of a lab ride, 80 of 3.5 million triangles differ. `?firstVertex=0` for the old order; contact shade and door recesses, both off, keep it.
+- **Not yet known:** what it saves on the phone.
+
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.
