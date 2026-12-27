@@ -1,0 +1,31 @@
+ff1865095 fails 24 (799: 30 on 80; d782fa661: 27)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -4_-4 shard: 190, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 8_-8 steep: 893, ceiling 887
+
+Changed vs d782fa661:
+5c5
+< FAIL -4_-4 shard: 191, ceiling 179
+---
+> FAIL -4_-4 shard: 190, ceiling 179
+11c11
+< FAIL 0_2 shard: 5, ceiling 1
+---
+> FAIL 0_2 shard: 7, ceiling 1
+13,15c13
+< FAIL 1_-3 shard: 55, ceiling 35
+< FAIL 1_3 shard: 50, ceiling 47
+< FAIL 2_-4 steep: 4715, ceiling 4712
+---
+> FAIL 1_-3 shard: 43, ceiling 35
+18d15
+< FAIL 3_3 shard: 48, ceiling 45
+27c24
+< FAIL 9_-7 blocked: 2, ceiling 0
+---
+> FAIL 8_-8 steep: 893, ceiling 887
+spot totals vs d782fa661: {'mismatch': -9, 'steep': -3, 'gap': -4.9, 'shard': -7.7, 'cut': 3, 'blocked': -16.5}
+counter changes >=5: [(-12, '1_-3', 'shard'), (-12, '9_-7', 'steep'), (-8, '5_-8', 'mismatch'), (6, '-1_4', 'steep'), (-6, '5_-7', 'mismatch'), (-5, '-1_4', 'mismatch'), (5, '-4_3', 'shard'), (-5, '3_3', 'shard'), (5, '8_-8', 'steep')]
