@@ -25,6 +25,7 @@ import { ContactAo } from './contactAo.js';
 import { softEdgesOn } from '../look/brickFoot.js';
 import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } from './livelyLight.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
+import { shadowHalfSizeForZoom } from './shadowFit.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
 import { TIME } from '../look/timeOfDay.js';
 import { StreetLights } from './streetLights.js';
@@ -123,6 +124,9 @@ export interface FrameParticipant {
   onContextRestored?(frame: SharedFrame): void;
 }
 
+/** A held shadow box may lag this far behind the view, metres (`shadowGapMs`): the box reaches 100 m or more. */
+const SHADOW_GAP_REACH_M = 24;
+
 export type SharedFrameOptions = {
   shadows?: boolean;
   shadowMapSize?: number;
@@ -207,6 +211,14 @@ export class SharedFrame {
    * map was drawn (the focus and zoom of that redraw), so the map and its matrix always agree.
    */
   shadowEvery = 1;
+  /**
+   * Redraw the shadow map at most once in this many ms while riding (phones 500, ownWorldView.ts; 0: whenever the box or
+   * the casters change). Every arriving part, also one that casts nothing, asked for a redraw: 416 of 585 frames of a
+   * phone-size ride, 412,000 triangles each, 82 of them because the rider had moved (2026-12-27).
+   */
+  shadowGapMs = 0;
+  private shadowAt = -Infinity;
+  private shadowTimer: ReturnType<typeof setTimeout> | null = null;
   private shadowHeld: { focus: Vec3; zoom: number } | null = null;
   private shadowSince = 0;
   /** The tier's shadow-map size (the rig's at attach), restored by `setShadowMapSize(null)`. */
@@ -647,6 +659,16 @@ export class SharedFrame {
   /** Landmark shadow stand-ins (shadowStandIns.ts); the quality tier turns them off where shadows are off anyway. */
   shadowStandIns = true;
 
+  /** Too soon after the last redraw (`shadowGapMs`), and the view still where that map reaches. Books one frame for the end of the wait. */
+  private inShadowGap(focus: Vec3, zoom: number): boolean {
+    const h = this.shadowHeld, left = this.shadowAt + this.shadowGapMs - performance.now();
+    if (!h || !this.shadowKey || left <= 0) return false;
+    // A jump or another zoom is not a ride: the held box would not cover the view.
+    if (shadowHalfSizeForZoom(zoom) !== shadowHalfSizeForZoom(h.zoom) || Math.hypot(focus[0] - h.focus[0], focus[1] - h.focus[1]) > SHADOW_GAP_REACH_M) return false;
+    this.shadowTimer ??= setTimeout(() => { this.shadowTimer = null; this.map.triggerRepaint?.(); }, left + 1);
+    return true;
+  }
+
   /** Force the shadow map to be redrawn next frame. */
   invalidateShadows(): void { this.shadowKey = ''; this.map.triggerRepaint?.(); }
 
@@ -953,7 +975,8 @@ export class SharedFrame {
         const c = view.center();
         let focus = this.absOf(mercatorOfLngLat(c.lng, c.lat, 0)), zoom = ctx.zoom;
         // Held (shadowEvery > 1): the box of the last redraw, until the n-th pass since it.
-        const held = this.shadowEvery > 1 && this.shadowHeld && this.shadowSince + 1 < this.shadowEvery ? this.shadowHeld : null;
+        const every = this.shadowEvery > 1 && this.shadowHeld && this.shadowSince + 1 < this.shadowEvery;
+        const held = every || this.inShadowGap(focus, zoom) ? this.shadowHeld : null;
         if (held) { focus = held.focus; zoom = held.zoom; }
         const fit = this.rig.follow(focus, zoom, abs => worldOfMercator(fm, this.mercatorOfAbs(abs)), this.options.shadowSnapM ?? 16);
         // The scene is static and the box moves in coarse steps, so the map is
@@ -961,7 +984,7 @@ export class SharedFrame {
         // redraws only the shadow matrix follows the moving (eye-relative) world.
         const key = `${fit.targetAbs.map(v => v.toFixed(3)).join(',')}|${fit.right}|${this.casterSignature(drawn)}`;
         redraw = !held && (key !== this.shadowKey || ++this.shadowAge >= (this.options.shadowRefreshFrames ?? 120));
-        if (redraw) { this.shadowKey = key; this.shadowAge = 0; this.shadowRedraws++; this.shadowHeld = { focus, zoom }; this.shadowSince = 0; }
+        if (redraw) { this.shadowKey = key; this.shadowAge = 0; this.shadowRedraws++; this.shadowHeld = { focus, zoom }; this.shadowSince = 0; this.shadowAt = performance.now(); }
         else {
           this.shadowSince++;
           this.rig.sun.updateMatrixWorld();
