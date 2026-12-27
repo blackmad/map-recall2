@@ -13,3 +13,7 @@ test('an end set by a unit edge, a wall cut or a corner stays', () => {
   assert.deepEqual(frontToRunEnds(0.9, 6.1, 7), [0.9, 6.1]);
   assert.deepEqual(frontToRunEnds(0, 7, 7), [0, 7]);
 });
+test('two neighbouring fronts leave no slit, and neither reads as a front that turns the corner', () => {
+  const [a] = frontToRunEnds(0.3, 5.7, 6);
+  assert.ok(a > 0 && 2 * a < 0.01);
+});
