@@ -358,6 +358,10 @@ const rowTags = (id: string): Readonly<Record<string, SlotTag>> => {
 };
 /** Beethovenstraat 11-119: the white plastered bays and set-back stair houses are walls. */
 const plasterTags = (id: string): Readonly<Record<string, SlotTag>> => { const own = rowTags(id); return {...own, sandstone: {...own.sandstone, slot: 'stucco', why: 'white plaster of the bays and the set-back houses'}}; };
+/** Sarphatistraat 7 and 9: whole fronts of red and of pale sandstone. */
+const stoneTags = (id: string): Readonly<Record<string, SlotTag>> => { const own = rowTags(id); return {...own, blue: {...own.blue, slot: 'stone', why: 'red sandstone'}, gold: {...own.gold, slot: 'stone', why: 'pale sandstone'}}; };
+/** Plantage Middenlaan: town houses, some of them painted cream. */
+const creamTags = (id: string): Readonly<Record<string, SlotTag>> => { const own = rowTags(id); return {...own, gold: {...own.gold, slot: 'stucco', why: 'cream plaster'}, blue: {...own.blue, slot: 'paint', why: 'purple paint'}}; };
 /** De Clercqstraat 29-41 (1901, clercq-odd-builder.ts). Set by eye beside the south side's rows on the panoramas of 2021 to 2025. */
 const CLERCQ_29_TAGS: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#7d6757', why: 'the brown fronts'},
@@ -8775,6 +8779,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'clercq-59-77': CLERCQ_59_TAGS,
   'clercq-29-41': CLERCQ_29_TAGS,
   'adr-99-109': rowTags('adr-99-109'),
+  'plm-35-37': creamTags('plm-35-37'),
+  'plm-36-40': creamTags('plm-36-40'),
+  'plm-26-34': creamTags('plm-26-34'),
+  'plm-20-22': creamTags('plm-20-22'),
+  'plm-4-12': creamTags('plm-4-12'),
+  'plm-1-9': creamTags('plm-1-9'),
+  'plm-11-17': creamTags('plm-11-17'),
+  'plm-21-25': creamTags('plm-21-25'),
+  'sar-546-594': rowTags('sar-546-594'),
+  'sar-7-11': stoneTags('sar-7-11'),
+  'sar-4-14': rowTags('sar-4-14'),
   'sar-43-45': rowTags('sar-43-45'),
   'sar-54': rowTags('sar-54'),
   'sar-57-63': rowTags('sar-57-63'),

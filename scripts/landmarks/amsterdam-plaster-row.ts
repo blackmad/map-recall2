@@ -97,18 +97,19 @@ export function tallWindow(p: Pen, holes: Pt[][], k: Look, {t, w, sill, head, ri
 }
 
 /* The ground storey. Its openings are drawn here, not by the row kit, for their own frames, heights and arches. */
-export interface Low {t: number; w?: number; y0?: number; y1?: number; /** how far its arch rises, 0 for a square one */ rise?: number; /** a door of this colour */ leaf?: Col; /** no white band round it */ plain?: boolean; k?: Look}
+export interface Low {t: number; w?: number; y0?: number; y1?: number; /** how far its arch rises, 0 for a square one */ rise?: number; /** a door of this colour */ leaf?: Col; /** no white band round it */ plain?: boolean; k?: Look; /** the steps up to its door lie within the opening, not before it */ inside?: boolean}
 /** Windows and doors under shallow arches: hand `open` on as the ground storey's `open`, `draw` as one of the pieces. */
 export function lowOpenings(list: Low[], k: Look = PLASTER, wall: Col = k.wall): {open: Pt[][]; draw: Piece; gaps: Gap[]} {
   const open: Pt[][] = [], gaps = list.map(({t, w = 1.15, y0 = 2.0, y1 = 4.5}): Gap => [t, w + 0.36, y0 - 0.14, y1 + 0.3]);
-  return {open, gaps, draw: p => { for (const {t, w = 1.15, y0 = 2.0, y1 = 4.5, rise = 0.17, leaf, plain, k: own = k} of list) {
+  return {open, gaps, draw: p => { for (const {t, w = 1.15, y0 = 2.0, y1 = 4.5, rise = 0.17, leaf, plain, inside, k: own = k} of list) {
     const a = t - w / 2, z = t + w / 2, spring = y1 - rise, tr = y0 + (y1 - y0) * 0.76;
     if (leaf) { const light = (in_: number): Pt[] => rise ? holeRing({t, w: w - in_ * 2, sill: tr + 0.06 + in_, spring, crown: y1 - in_}) : rect(a + in_, z - in_, tr + 0.06 + in_, y1 - in_);
       p.slab(light(0), -0.22, -0.12, own.frame, [light(0.07)], {rim: false}); p.face(light(0.05), [], -0.19, own.glass); // one pane over the door, to its arch
       open.push([[a, 0], [z, 0], ...light(0).slice(2)]);
       p.slab(rect(a, z, y0, tr), -0.24, -0.12, own.frame, [rect(a + 0.07, z - 0.07, y0 + 0.02, tr - 0.06)], {rim: false}); p.face(rect(a + 0.06, z - 0.06, y0, tr - 0.05), [], -0.2, leaf);
       const m = (y0 + tr) / 2; for (const [u, v] of [[y0 + 0.22, m - 0.12], [m + 0.05, tr - 0.22]]) for (const s of w > 0.95 ? [[a + 0.16, t - 0.06], [t + 0.06, z - 0.16]] : [[a + 0.16, z - 0.16]]) p.slab(rect(s[0], s[1], u, v), -0.2, -0.165, leaf, [rect(s[0] + 0.07, s[1] - 0.07, u + 0.07, v - 0.07)]);
-      p.box(a, z, tr - 0.06, tr + 0.06, -0.24, -0.06, TRIM); for (let y = y0; y > 0.05; y -= 0.2) p.box(a, z, 0, y, -0.24, 0.02 + (y0 - y) * 1.3, STONE);
+      p.box(a, z, tr - 0.06, tr + 0.06, -0.24, -0.06, TRIM); const n = Math.max(1, Math.round(y0 / 0.2));
+      if (inside) for (let i = 0; i < n; i++) p.box(a, z, y0 * i / n, y0 * (i + 1) / n, -0.24, -0.01 - 0.2 * i / n, STONE); else for (let y = y0; y > 0.05; y -= 0.2) p.box(a, z, 0, y, -0.24, 0.02 + (y0 - y) * 1.3, STONE);
     } else { tallWindow(p, open, own, {t, w, sill: y0, head: spring, rise}); }
     reveal(p, open[open.length - 1], 0.24, wall);
     if (plain) continue;

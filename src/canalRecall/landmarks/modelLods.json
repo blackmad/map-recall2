@@ -22291,15 +22291,15 @@
   }
  },
  "sar-86-90": {
-  "sourceHash": "1097e7e6b5ea649b",
+  "sourceHash": "3309a64b85702981",
   "buildVersion": 2,
-  "bytes": 66964,
-  "triangles": 3234,
+  "bytes": 66072,
+  "triangles": 3168,
   "lod2": {
-   "sourceHash": "1097e7e6b5ea649b",
+   "sourceHash": "3309a64b85702981",
    "buildVersion": 6,
-   "bytes": 11844,
-   "triangles": 313,
+   "bytes": 11712,
+   "triangles": 307,
    "cap": 320
   }
  },
@@ -22339,6 +22339,151 @@
    "buildVersion": 6,
    "bytes": 10328,
    "triangles": 306,
+   "cap": 320
+  }
+ },
+ "sar-546-594": {
+  "sourceHash": "2b988d9792104b58",
+  "buildVersion": 3,
+  "bytes": 117536,
+  "triangles": 6472,
+  "far": true,
+  "lod2": {
+   "sourceHash": "2b988d9792104b58",
+   "buildVersion": 6,
+   "bytes": 12504,
+   "triangles": 309,
+   "cap": 320
+  }
+ },
+ "sar-7-11": {
+  "sourceHash": "1333b0fb4201ef89",
+  "buildVersion": 2,
+  "bytes": 68508,
+  "triangles": 3148,
+  "lod2": {
+   "sourceHash": "1333b0fb4201ef89",
+   "buildVersion": 6,
+   "bytes": 12660,
+   "triangles": 302,
+   "cap": 320
+  }
+ },
+ "sar-4-14": {
+  "sourceHash": "f8f751a36143b95d",
+  "buildVersion": 2,
+  "bytes": 84952,
+  "triangles": 4515,
+  "lod2": {
+   "sourceHash": "f8f751a36143b95d",
+   "buildVersion": 6,
+   "bytes": 14088,
+   "triangles": 357,
+   "cap": 320
+  }
+ },
+ "plm-1-9": {
+  "sourceHash": "2a9d2b1282efda31",
+  "buildVersion": 2,
+  "bytes": 82872,
+  "triangles": 4262,
+  "lod2": {
+   "sourceHash": "2a9d2b1282efda31",
+   "buildVersion": 6,
+   "bytes": 11524,
+   "triangles": 312,
+   "cap": 320
+  }
+ },
+ "plm-4-12": {
+  "sourceHash": "80a21af0d0accfa7",
+  "buildVersion": 2,
+  "bytes": 83368,
+  "triangles": 4176,
+  "lod2": {
+   "sourceHash": "80a21af0d0accfa7",
+   "buildVersion": 6,
+   "bytes": 11936,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "plm-35-37": {
+  "sourceHash": "b774480bbc0bf6f9",
+  "buildVersion": 2,
+  "bytes": 64208,
+  "triangles": 2833,
+  "lod2": {
+   "sourceHash": "b774480bbc0bf6f9",
+   "buildVersion": 6,
+   "bytes": 11728,
+   "triangles": 253,
+   "cap": 320
+  }
+ },
+ "plm-11-17": {
+  "sourceHash": "df34bc5fcf42626a",
+  "buildVersion": 2,
+  "bytes": 59540,
+  "triangles": 2717,
+  "lod2": {
+   "sourceHash": "df34bc5fcf42626a",
+   "buildVersion": 6,
+   "bytes": 12032,
+   "triangles": 297,
+   "cap": 320
+  }
+ },
+ "plm-21-25": {
+  "sourceHash": "e911686996d7c599",
+  "buildVersion": 2,
+  "bytes": 56396,
+  "triangles": 2847,
+  "lod2": {
+   "sourceHash": "e911686996d7c599",
+   "buildVersion": 6,
+   "bytes": 11276,
+   "triangles": 314,
+   "cap": 320
+  }
+ },
+ "plm-20-22": {
+  "sourceHash": "71c3ad1acecd182e",
+  "buildVersion": 2,
+  "bytes": 65036,
+  "triangles": 2888,
+  "lod2": {
+   "sourceHash": "71c3ad1acecd182e",
+   "buildVersion": 6,
+   "bytes": 12376,
+   "triangles": 294,
+   "cap": 320
+  }
+ },
+ "plm-26-34": {
+  "sourceHash": "ed94f64837107540",
+  "buildVersion": 3,
+  "bytes": 129356,
+  "triangles": 7169,
+  "far": true,
+  "lod2": {
+   "sourceHash": "ed94f64837107540",
+   "buildVersion": 6,
+   "bytes": 16832,
+   "triangles": 455,
+   "cap": 320
+  }
+ },
+ "plm-36-40": {
+  "sourceHash": "fc000b565b4ed885",
+  "buildVersion": 2,
+  "bytes": 54468,
+  "triangles": 2193,
+  "lod2": {
+   "sourceHash": "fc000b565b4ed885",
+   "buildVersion": 6,
+   "bytes": 12304,
+   "triangles": 310,
    "cap": 320
   }
  }

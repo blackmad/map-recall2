@@ -97,3 +97,10 @@ test('results sort by model, then by pand', () => {
   const hidden = hiddenShops(buildings, ['famGoods'], models, new Set());
   assert.deepEqual(hidden.map(h => `${h.model}/${h.pand.slice(-6)}`), ['a-model/000001', 'a-model/000003', 'b-model/000002']);
 });
+
+test('an office on record as a shop hides nothing', () => {
+  const buildings = { [pand('000001')]: [0, 0, 0, 'KANTOOR'], [pand('000002')]: [0, 0, 0, 'SHOP'] };
+  const models = [{ id: 'a-model', suppressOsmIds: [pand('000001'), pand('000002')] }];
+  const hidden = hiddenShops(buildings, ['famServices'], models, new Set(), new Set(), new Set([pand('000001').slice('NL.IMBAG.Pand.'.length)]));
+  assert.deepEqual(hidden.map(h => h.word), ['SHOP']);
+});

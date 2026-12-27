@@ -16,17 +16,17 @@ import {blind, blocks, crown, footings, framed, hoistDormer, plasterFront, plotB
 
 const BROWN: Col = 'brick', REDDISH: Col = 'sandstone', BLACK: Col = 'greyBrick', GREY: Col = 'concrete', DOOR: Col = 'green', OAK: Col = 'bronze', WHITE: Col = TRIM;
 type S = {sill: number; head: number};
-const YARD = 1.3; // how far the foundations go down: the yards behind lie lower than the street
+export const YARD = 1.3; // how far the foundations go down: the yards behind lie lower than the street
 
 /** A back wall towards the yards: brick, white windows on every floor up to the gutter. */
-function rear(b: BuildingTools, a: P2, z: P2, slope: Slope) {
+export function rear(b: BuildingTools, a: P2, z: P2, slope: Slope) {
   const L = Math.hypot(z[0] - a[0], z[1] - a[1]), n = Math.max(0, Math.floor((slope.eaves - 4.2) / 3.4)), h = n ? (slope.eaves - 4.6) / n : 0, S = storeys(Array.from({length: n}, (_, i) => 5.1 + i * h), Array.from({length: n}, (_, i) => 5.1 + i * h + Math.min(2.1, h - 0.9)));
-  const ts = L < 2 ? [L / 2] : L < 5 ? [L * 0.3, L * 0.7] : [L * 0.2, L * 0.5, L * 0.8], w = Math.min(1.1, L * 0.4);
+  const ts = L < 3 ? [L / 2] : L < 5 ? [L * 0.3, L * 0.7] : [L * 0.2, L * 0.5, L * 0.8], w = Math.min(1.1, L * 0.4);
   plasterFront(b, a, z, {k: {...PLASTER, wall: 'brick', arch: 'brick', frame: TRIM, sash: TRIM}, S, foot: 4.4, slope, bays: ts.map(t => ({t, w})), low: ts.map((t): Low => ({t, w, y0: 1.1, y1: 3.3, rise: 0, plain: true})), pieces: course([slope.eaves - 0.3], TRIM, 0.28, 0.14)});
 }
 
 /** One house, from the viewer's left. */
-interface House {
+export interface House {
   /** its cornice: the roof edge, the depth of the white board, brackets, small blocks, the part that steps forward */
   e: number; cr: number; at?: number[]; teeth?: number; mid?: Pt;
   /** the middles of its windows, their width, the storeys above the ground floor */
@@ -40,12 +40,12 @@ interface House {
 }
 const lift = (t: number, w: number): Pt => [t - w / 2, t + w / 2];
 /** The white timber frame a window's sashes stand in. */
-const casing = (ts: number[], w: number, s: S, out = 0.03): Piece => p => { for (const t of ts) p.slab(rect(t - w / 2 - 0.06, t + w / 2 + 0.06, s.sill, s.head + 0.06), 0, out, TRIM, [rect(t - w / 2, t + w / 2, s.sill, s.head)]); };
+export const casing = (ts: number[], w: number, s: S, out = 0.03): Piece => p => { for (const t of ts) p.slab(rect(t - w / 2 - 0.06, t + w / 2 + 0.06, s.sill, s.head + 0.06), 0, out, TRIM, [rect(t - w / 2, t + w / 2, s.sill, s.head)]); };
 const keystones = (ts: number[], y: number): Piece => p => { for (const t of ts) p.box(t - 0.1, t + 0.1, y + 0.1, y + 0.46, 0, 0.09, TRIM); };
-const iron = (t: number, w: number, y: number, stone: Col = STONE): Piece => p => { balcony(p, {...BRICK, sill: stone}, {t, w, top: y, corbel: 'bracket', gap: 0.17}); };
+export const iron = (t: number, w: number, y: number, stone: Col = STONE): Piece => p => { balcony(p, {...BRICK, sill: stone}, {t, w, top: y, corbel: 'bracket', gap: 0.17}); };
 const pale = (t: number, w: number, y: number): Piece => p => { balcony(p, {...BRICK, sill: TRIM, iron: TRIM}, {t, w, top: y, corbel: 'bracket', gap: 0.2}); };
 
-function line(b: BuildingTools, a: P2, z: P2, h: House) {
+export function line(b: BuildingTools, a: P2, z: P2, h: House) {
   const L = Math.hypot(z[0] - a[0], z[1] - a[1]), w = h.w ?? 1.15, wall = h.wall ?? BROWN, lw = h.lw ?? w, slope: Slope = {eaves: h.e, roof: h.roof ?? h.e + 0.35, lean: h.lean ?? 1.3};
   const k: Look = {...PLASTER, wall, arch: wall, ...(h.dark ? {} : wall === TRIM ? {frame: 'white', sash: 'white'} : {frame: TRIM, sash: TRIM})}, d = h.door, half = d.w / 2, leaf = d.leaf ?? DOOR;
   const door: Low[] = d.pair ? [-1, 1].map((s): Low => ({t: d.t + s * (half / 2 + 0.03), w: half - 0.06, y0: d.y0, y1: d.y1, rise: 0, leaf, plain: true})) : [{t: d.t, w: d.w, y0: d.y0, y1: d.y1, rise: 0, leaf, plain: true}];
