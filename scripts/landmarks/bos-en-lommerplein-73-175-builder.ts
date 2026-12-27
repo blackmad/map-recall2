@@ -87,7 +87,7 @@ export function buildBosEnLommerplein73(b: BuildingTools) {
     front('blu', line(P(7.5, -2.9), P(98.7, -2.9)), [[99, C.brick]], BAYS.flatMap(([a, z]) => run(5, (z - a) / 10, (z - a) / 5).flatMap(s => [23.0, 25.95].map(y => wide(a - 7.5 + s, 2.0, y, 2.1, 2)))), () => {}),
     front('bls', line(P(0, -17), Es), [[99, C.brick]], run(6, 1.6, 2.75).flatMap(s => eastRows.map(y => wide(s, 1.65, y, 1.95, 2))), (t, F) => teeth(t, F, 0, F.len, TERRACE, 1.67, 1.9)),
     front('bln', N, [[99, C.brick]], northWin(mid, 4.25), teethN), ...bend,
-    front('blne', line(Q(0, -10), NE), [[99, C.brick]], northRows.map(y => wide(5, 3.6, y, 2.1, 3)), (t, F) => balconies(t, F, [2.8, 7.2], northRows.slice(0, 5).map(y => y - 0.2), [SOFFIT, NORTH - 1], 1.5)),
+    front('blne', line(Q(0, -10), NE), [[99, C.brick]], northRows.map(y => wide(5, 3.6, y, 2.1, 3)), (t, F) => balconies(t, F, [2.8, 7.2], northRows.map(y => y - 0.2), [SOFFIT, NORTH - 1], 1.5, C.deck)),
     front('blnc', courtN, [[99, C.brick]], run(7, 2.68, cn / 7).flatMap(s => northRows.map(y => wide(s, 4.3, y - 0.35, 2.3, 4))), (t, F) => { balconies(t, F, run(8, 0.28, (cn - 0.56) / 7), northRows.map(y => y - 0.2), [SOFFIT, COURT], 1.4); longBand(t, F, 0, F.len, COURT - 0.25, COURT + 0.35, 1.4, C.white); }),
     front('blnl', loft, [[99, C.brick]], run(7, 2.68, cn / 7).map(s => wide(s, 2.6, 28.75, 2.1, 3)), () => {}),
     front('blt', line(P(106.2, 0), P(106.2, -10)), [[99, C.brick]], run(6, 11.15, 3.04).map(y => wide(2.2, 1.5, y, 1.9, 1)), () => {}),

@@ -2812,8 +2812,8 @@
       "dateSource": "asset-update"
     },
     "bos-en-lommerplein-73-175": {
-      "updatedAt": "2026-12-27T00:28:12.262Z",
-      "version": "2ac48e480eba096f",
+      "updatedAt": "2026-12-27T00:29:55.230Z",
+      "version": "6c3bfec97332573b",
       "dateSource": "asset-update"
     },
     "bos-en-lommerplein-kantoor": {
@@ -20884,6 +20884,11 @@
     "sportstraat-gratama-west.lod2": {
       "updatedAt": "2026-12-25T21:21:18.381Z",
       "version": "42bd7aba54b3a472",
+      "dateSource": "asset-update"
+    },
+    "spuistraat-165119": {
+      "updatedAt": "2026-12-27T00:32:48.026Z",
+      "version": "b90ed3d28af70caa",
       "dateSource": "asset-update"
     },
     "spuistraat-172": {

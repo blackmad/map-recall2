@@ -482693,5 +482693,130 @@
     ]
    ]
   }
+ },
+ {
+  "id": "spuistraat-165119",
+  "name": "Concrete and glass office block, Spuistraat",
+  "modelUrl": "./models/spuistraat-165119.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012165119"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88934716,
+    52.37301383
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 33.9,
+   "widthMetres": 30.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88934716,
+    52.37301383
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012165119 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1975,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#e9e5da",
+   "bronze": "#4a4a4b",
+   "slate": "#77756f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "concrete": "#a39a8b",
+   "frame": "#33363a",
+   "dark": "#24272a"
+  },
+  "attribution": {
+   "title": "Concrete and glass office block, Spuistraat",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8894937,
+      52.3730968
+     ],
+     [
+      4.8894849,
+      52.3731166
+     ],
+     [
+      4.8894776,
+      52.373117
+     ],
+     [
+      4.8894774,
+      52.3731181
+     ],
+     [
+      4.889216,
+      52.3731303
+     ],
+     [
+      4.8891808,
+      52.3731126
+     ],
+     [
+      4.8891702,
+      52.3730852
+     ],
+     [
+      4.8890696,
+      52.3728256
+     ],
+     [
+      4.8890694,
+      52.3728254
+     ],
+     [
+      4.8891991,
+      52.3728511
+     ],
+     [
+      4.8892875,
+      52.3728687
+     ],
+     [
+      4.8894595,
+      52.3729032
+     ],
+     [
+      4.8894596,
+      52.3729037
+     ],
+     [
+      4.8895114,
+      52.3730769
+     ],
+     [
+      4.889503,
+      52.3730957
+     ],
+     [
+      4.8894949,
+      52.3730943
+     ],
+     [
+      4.8894937,
+      52.3730968
+     ]
+    ]
+   ]
+  }
  }
 ]
