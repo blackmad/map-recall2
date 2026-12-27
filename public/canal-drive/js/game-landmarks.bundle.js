@@ -2588,9 +2588,9 @@
       out = next;
     }
     if (out || !parts.length) return out;
-    const cut = parts[0].slice(0, max - 1);
-    const space = cut.lastIndexOf(" ");
-    return `${(space > max / 2 ? cut.slice(0, space) : cut).trimEnd()}\u2026`;
+    const cut2 = parts[0].slice(0, max - 1);
+    const space = cut2.lastIndexOf(" ");
+    return `${(space > max / 2 ? cut2.slice(0, space) : cut2).trimEnd()}\u2026`;
   }
   function splitDetail(text) {
     const parts = sentences((text || "").trim()).filter(Boolean);
@@ -3440,8 +3440,8 @@ Map source: ${osmUrl(places[i][0])}`);
       if (isSentenceEnd(match.index)) boundary = match.index + 1;
     }
     if (boundary > maxChars * 0.5) return window2.slice(0, boundary).trim();
-    const cut = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
-    return `${(cut > maxChars * 0.5 ? window2.slice(0, cut) : window2).trim()}\u2026`;
+    const cut2 = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
+    return `${(cut2 > maxChars * 0.5 ? window2.slice(0, cut2) : window2).trim()}\u2026`;
   }
   function composeFactWithOpening(factText2, opening) {
     const lead = openingSentence(opening);
@@ -3512,6 +3512,51 @@ Map source: ${osmUrl(places[i][0])}`);
     return hit.poi && hit.pand ? hit.pand.id : hit.id;
   }
 
+  // src/canalRecall/game/landmarkKind.ts
+  var MEMORIAL_CLASSES = /* @__PURE__ */ new Set([
+    "Q179700",
+    // statue
+    "Q860861",
+    // sculpture
+    "Q575759",
+    // memorial / war memorial
+    "Q5003624",
+    // memorial
+    "Q4989906",
+    // monument
+    "Q20011797"
+    // memorial (names)
+  ]);
+  var BUILDING_CLASSES = /* @__PURE__ */ new Set([
+    "Q33506",
+    "Q207694",
+    "Q2087181",
+    "Q16970",
+    "Q108325",
+    "Q34627",
+    "Q24354",
+    "Q41253",
+    "Q3947",
+    "Q41176",
+    "Q12518",
+    "Q82117",
+    "Q31855",
+    "Q28564",
+    "Q811979",
+    "Q1060829",
+    "Q2772772",
+    "Q1329623"
+  ]);
+  var MEMORIAL_NAME = /\b(monument|memorial|statue|standbeeld|bust|beeld)\b|monument\b/i;
+  function landmarkKind(landmark) {
+    const classes = landmark.wikidataInstanceOf ?? [];
+    if (classes.some((id) => BUILDING_CLASSES.has(id))) return "building";
+    if (classes.some((id) => MEMORIAL_CLASSES.has(id))) return "memorial";
+    if (landmark.type && landmark.type !== "landmark") return "building";
+    return MEMORIAL_NAME.test(landmark.name) ? "memorial" : "building";
+  }
+  var isBuildingLandmark = (landmark) => landmarkKind(landmark) === "building";
+
   // src/canalRecall/bridgeRegister.ts
   function describeRegisteredBridge(fact) {
     const kind = [fact.movable ? "movable" : "", fact.material].filter(Boolean).join(" ");
@@ -3565,8 +3610,12 @@ Map source: ${osmUrl(places[i][0])}`);
       const type = origin.kind;
       const key = `${type}:${normalise(origin.name)}`;
       const existing = index.get(key);
-      const dutch = origin.nl ? { nameOriginNl: origin.nl } : {};
-      index.set(key, existing ? { ...existing, nameOrigin: origin.en, ...dutch } : { name: origin.name, type, nameOrigin: origin.en, ...dutch });
+      const more = {
+        ...origin.nl ? { nameOriginNl: origin.nl } : {},
+        ...origin.line ? { nameLine: origin.line } : {},
+        ...origin.lineNl ? { nameLineNl: origin.lineNl } : {}
+      };
+      index.set(key, existing ? { ...existing, nameOrigin: origin.en, ...more } : { name: origin.name, type, nameOrigin: origin.en, ...more });
     }
     for (const [name, fact] of Object.entries(bridgeRegister)) {
       const structureFact = describeRegisteredBridge(fact);
@@ -3647,6 +3696,42 @@ Map source: ${osmUrl(places[i][0])}`);
     if (input.quizOpen) return false;
     if (input.landmarkCardOpen && !input.replaceOpenCard) return false;
     return true;
+  }
+  function beyondOrigin(index, name, type, normalise, hasStories = () => false) {
+    const types = type === "bridge" ? ["bridge"] : type === "street" ? ["street", "water"] : ["water", "street"];
+    const key = normalise(name);
+    for (const kind of types) {
+      const known = index.get(`${kind}:${key}`), id = routeCardId(known, kind, key);
+      if (known && (known.wikipediaExtract || known.structureFact || hasStories(id))) return { ...known, id, nameOrigin: void 0, nameOriginNl: void 0 };
+    }
+    return void 0;
+  }
+
+  // src/canalRecall/game/streetStory.ts
+  var STORY_CHARS = 110;
+  var THIN_CHARS = 30;
+  var DECISION = /\s*\([^()]*\b(?:council|raadsbesluit|decision|besluit)[^()]*\)/gi;
+  var ASIDE = /\s*\([^()]*\)/g;
+  var tidy = (text) => text.replace(/\s+/g, " ").trim();
+  function cut(sentence, max) {
+    const room = sentence.slice(0, max - 1);
+    const pause = Math.max(room.lastIndexOf("; "), room.lastIndexOf(", "), room.lastIndexOf(": "));
+    const at = pause >= max / 2 ? pause : room.lastIndexOf(" ");
+    return `${room.slice(0, at > 0 ? at : room.length).replace(/[\s,;:(–-]+$/, "")}\u2026`;
+  }
+  function shortOrigin(origin, max = STORY_CHARS) {
+    const sentences2 = ledeSentences(tidy(origin.replace(DECISION, ""))).map(tidy).filter(Boolean);
+    if (!sentences2.length) return "";
+    const [first, second] = sentences2;
+    if (first.length < THIN_CHARS && second && first.length + 1 + second.length <= max) return `${first} ${second}`;
+    if (first.length <= max) return first;
+    const plain2 = tidy(first.replace(ASIDE, "").replace(/[;,]\s*,/g, ","));
+    return plain2.length <= max ? plain2 : cut(plain2, max);
+  }
+  function streetStoryLine(entry) {
+    if (!entry) return "";
+    if (language() === "nl" && (entry.nameLineNl || entry.nameOriginNl)) return entry.nameLineNl || shortOrigin(entry.nameOriginNl);
+    return entry.nameLine || shortOrigin(entry.nameOrigin || "");
   }
 
   // src/canalRecall/game/teachingSurface.ts
@@ -3747,7 +3832,14 @@ ${register}` : article.e,
   var rideFactsName = (language2) => `ride-facts.${language2}.json`;
   var rideNamesName = (language2) => `ride-names.${language2}.json`;
   function originsOfRideNames(file) {
-    return (file?.names ?? []).map(([kind, name, text]) => ({ kind, name, en: text, ...file.language === "nl" ? { nl: text } : {} }));
+    const dutch = file?.language === "nl";
+    return (file?.names ?? []).map(([kind, name, text, line]) => ({
+      kind,
+      name,
+      en: text,
+      ...dutch ? { nl: text } : {},
+      ...line ? { [dutch ? "lineNl" : "line"]: line } : {}
+    }));
   }
 
   // src/canalRecall/facts/articleFacts.ts
@@ -4407,6 +4499,114 @@ ${register}` : detail,
     return sinceEvent(now, lastShownAt) >= DRIVE_BY_MIN_GAP_SECONDS;
   }
 
+  // src/canalRecall/game/offView.ts
+  var cached = null;
+  function hidesOffView(p, search2) {
+    if (!p?.offView) return false;
+    if (search2 !== void 0) return new URLSearchParams(search2).get("offViewPins") !== "0";
+    if (cached === null) {
+      try {
+        cached = new URLSearchParams(globalThis.location?.search ?? "").get("offViewPins") !== "0";
+      } catch {
+        cached = true;
+      }
+    }
+    return cached;
+  }
+
+  // src/canalRecall/game/landmarkSight.ts
+  var BUILDING_SIGHT_M = 70;
+  var SMALL_SIGHT_M = 35;
+  var SIGHT_SECONDS = 0.4;
+  var EDGE = 0.06;
+  var OUT_M = [1.5, 4];
+  var WALL_STEP_M = 4;
+  var WALL_POINTS = 40;
+  var SIGHTLINES = 6;
+  function nearestOn(p, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    const t2 = len2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+    return { x: a.x + dx * t2, y: a.y + dy * t2 };
+  }
+  var away = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  var ownPoint2 = (l) => Number.isFinite(l.ownX) ? { x: l.ownX, y: l.ownY } : { x: l.x, y: l.y };
+  function nearestPoint(rider, landmark) {
+    let best = { ...ownPoint2(landmark), dx: 0, dy: 0 }, distance = Infinity;
+    for (const ring of landmark.footprint ?? []) {
+      for (let i = 0; i + 1 < ring.length; i++) {
+        const at = nearestOn(rider, ring[i], ring[i + 1]), d = away(rider, at);
+        if (d < distance) {
+          best = { ...at, dx: ring[i + 1].x - ring[i].x, dy: ring[i + 1].y - ring[i].y };
+          distance = d;
+        }
+      }
+    }
+    return best;
+  }
+  function landmarkInSight(rider, landmark, view) {
+    const onScreen = (p) => {
+      const at = view.toScreen(p);
+      return !hidesOffView(at) && at.x > view.width * EDGE && at.x < view.width * (1 - EDGE) && at.y > view.height * EDGE && at.y < view.height * (1 - EDGE);
+    };
+    let waiting = false;
+    const seen = (key, p) => {
+      if (!onScreen(p)) return false;
+      const blocked = view.blocked(key, p);
+      if (blocked === null) waiting = true;
+      return blocked === false;
+    };
+    const walls = [];
+    const edges = (landmark.footprint ?? []).flatMap((ring) => ring.slice(1).map((b, i) => ({ a: ring[i], b, length: away(ring[i], b) })));
+    const step = Math.max(WALL_STEP_M * view.pxPerMetre, edges.reduce((sum, edge) => sum + edge.length, 0) / WALL_POINTS);
+    for (const { a, b, length } of edges) {
+      const n = Math.max(1, Math.round(length / step));
+      for (let k = 0; k < n; k++) {
+        const t2 = (k + 0.5) / n;
+        walls.push({ x: a.x + (b.x - a.x) * t2, y: a.y + (b.y - a.y) * t2, dx: b.x - a.x, dy: b.y - a.y });
+      }
+    }
+    const shown = walls.filter(onScreen).sort((a, b) => away(rider, a) - away(rider, b));
+    let tried = 0;
+    for (const wall of shown) {
+      if (tried >= SIGHTLINES) break;
+      const length = Math.hypot(wall.dx, wall.dy) || 1;
+      const side = Math.sign(-wall.dy * (rider.x - wall.x) + wall.dx * (rider.y - wall.y)) || 1;
+      const p = OUT_M.map((m) => m * view.pxPerMetre * side / length).map((out) => ({ x: wall.x - wall.dy * out, y: wall.y + wall.dx * out })).find((at) => !view.built(at));
+      if (!p) continue;
+      if (seen(`${landmark.id}:${tried++}`, p)) return true;
+    }
+    if (!tried && seen(landmark.id, ownPoint2(landmark))) return true;
+    return waiting ? null : false;
+  }
+  var SightWatch = class {
+    since = /* @__PURE__ */ new Map();
+    /**
+     * The nearest building in view, else the nearest small thing: the plaque on the Dam is not what you look at there.
+     * `null` for nothing in view; undefined while it is not known yet what hides what.
+     */
+    pick(rider, candidates, now, isBuilding, view) {
+      const still = /* @__PURE__ */ new Map();
+      let chosen = null, best = Infinity, unknown = false;
+      for (const landmark of candidates) {
+        const distance = away(rider, nearestPoint(rider, landmark));
+        const building = isBuilding(landmark);
+        if (distance > (building ? BUILDING_SIGHT_M : SMALL_SIGHT_M) * view.pxPerMetre) continue;
+        const sight = landmarkInSight(rider, landmark, view);
+        if (sight === null) unknown = true;
+        if (!sight) continue;
+        const since = Math.min(this.since.get(landmark.id) ?? now, now);
+        still.set(landmark.id, since);
+        const rank = building ? distance : distance + 1e6;
+        if (now - since >= SIGHT_SECONDS && rank < best) {
+          chosen = landmark;
+          best = rank;
+        }
+      }
+      this.since = still;
+      return chosen ?? (unknown ? void 0 : null);
+    }
+  };
+
   // src/canalRecall/game/landmarkNamesNl.ts
   var LANDMARK_NAMES_NL = Object.freeze({
     "Anne Frank House": "Anne Frank Huis",
@@ -4501,51 +4701,6 @@ ${register}` : detail,
       return shown === place.name ? place : { ...place, name: shown, sourceName: place.name };
     });
   }
-
-  // src/canalRecall/game/landmarkKind.ts
-  var MEMORIAL_CLASSES = /* @__PURE__ */ new Set([
-    "Q179700",
-    // statue
-    "Q860861",
-    // sculpture
-    "Q575759",
-    // memorial / war memorial
-    "Q5003624",
-    // memorial
-    "Q4989906",
-    // monument
-    "Q20011797"
-    // memorial (names)
-  ]);
-  var BUILDING_CLASSES = /* @__PURE__ */ new Set([
-    "Q33506",
-    "Q207694",
-    "Q2087181",
-    "Q16970",
-    "Q108325",
-    "Q34627",
-    "Q24354",
-    "Q41253",
-    "Q3947",
-    "Q41176",
-    "Q12518",
-    "Q82117",
-    "Q31855",
-    "Q28564",
-    "Q811979",
-    "Q1060829",
-    "Q2772772",
-    "Q1329623"
-  ]);
-  var MEMORIAL_NAME = /\b(monument|memorial|statue|standbeeld|bust|beeld)\b|monument\b/i;
-  function landmarkKind(landmark) {
-    const classes = landmark.wikidataInstanceOf ?? [];
-    if (classes.some((id) => BUILDING_CLASSES.has(id))) return "building";
-    if (classes.some((id) => MEMORIAL_CLASSES.has(id))) return "memorial";
-    if (landmark.type && landmark.type !== "landmark") return "building";
-    return MEMORIAL_NAME.test(landmark.name) ? "memorial" : "building";
-  }
-  var isBuildingLandmark = (landmark) => landmarkKind(landmark) === "building";
 
   // src/canalRecall/recallExposure.ts
   var EXPOSURE_FIRST_INTERVAL_MS = 30 * 60 * 1e3;
@@ -5645,6 +5800,11 @@ ${register}` : detail,
       return fallback;
     }
   }
+  function worthOpening(id, facts) {
+    const known = facts?.get(id)?.facts;
+    return !known?.length || known.some((fact) => (fact.interest ?? 2) >= 2);
+  }
+  var SIGHT_EVERY_SECONDS = 0.2;
   var START_EXTRACTS = [
     "landmarks.json",
     "boundaries.json",
@@ -5757,7 +5917,7 @@ ${register}` : detail,
       const open = this._landmarkNotice;
       if (waiting && performance.now() - waiting.at < WAITING_CARD_MS && !this.quizPromptName && (!open || open.id === waiting.id)) {
         this._seenStreetKnowledge?.delete(waiting.id);
-        this._showStreetKnowledge(waiting.name, waiting.type, true);
+        this._showStreetKnowledge(waiting.name, waiting.type, true, waiting.originTold);
       } else if (open && !open.shop && !open.factKind && this._landmarkNoticeSource !== "street") {
         const told = this._withRotatedFact(open);
         if (told !== open) this._landmarkNotice = told;
@@ -5913,23 +6073,24 @@ ${register}` : detail,
      * game must not fetch Wikipedia at runtime (that path shipped Dutch ledes
      * with an NL badge).
      */
-    _showStreetKnowledge(name, type = "street", replaceOpenCard = false) {
+    _showStreetKnowledge(name, type = "street", replaceOpenCard = false, originTold = false) {
       if (type === "line") return;
       const key = this._normaliseCanalName(name);
-      const entry = routeKnowledgeFor(
+      const known = routeKnowledgeFor(
         this.streetKnowledge,
         name,
         type,
         (value) => this._normaliseCanalName(value)
       );
       if (this._rideTextReady === false) {
-        this._waitingKnowledge = { name, type, id: routeCardId(entry, type, key), at: performance.now() };
+        this._waitingKnowledge = { name, type, id: routeCardId(known, type, key), at: performance.now(), originTold };
       }
+      const entry = originTold && streetStoryLine(known) ? beyondOrigin(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value), (id) => !!this._facts?.has(id)) : known;
       if (!entry) return;
       const noticeId = routeCardId(entry, type, key);
       this._seenStreetKnowledge = this._seenStreetKnowledge || /* @__PURE__ */ new Set();
       if (!shouldOfferStreetKnowledge({
-        hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact),
+        hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact) || !!this._facts?.has(noticeId),
         alreadyShownThisDrive: this._seenStreetKnowledge.has(noticeId),
         quizOpen: !!this.quizPromptName,
         landmarkCardOpen: !!this._landmarkNotice,
@@ -6224,6 +6385,7 @@ ${register}` : detail,
       const player = this.player;
       const ahead = pathAhead(player, routePath);
       const reach = ahead.reduce((sum, point, i) => i ? sum + Math.hypot(point.x - ahead[i - 1].x, point.y - ahead[i - 1].y) : 0, 0) + DRIVE_BY_RADIUS;
+      const sightReach = Math.max(reach, BUILDING_SIGHT_M * 3 * PIXELS_PER_METER);
       for (const landmark of this.landmarks) {
         const distance = Math.min(
           Math.hypot(landmark.x - this.player.x, landmark.y - this.player.y),
@@ -6231,8 +6393,8 @@ ${register}` : detail,
         );
         if (distance < LANDMARK_IMAGE_PREFETCH_RADIUS) this._ensureLandmarkImage(landmark);
         if (this._seenLandmarks.has(landmark.id)) continue;
-        if (!isWorthACard(landmark)) continue;
-        if (distance > reach) continue;
+        if (!isWorthACard(landmark) || !worthOpening(landmark.id, this._facts)) continue;
+        if (distance > sightReach) continue;
         if (isTransit(this.travelMode) && routePath && routePath.length >= 2) {
           if (distanceToPath(routePath, landmark.x, landmark.y) > landmarkRouteRadiusPx) continue;
         }
@@ -6247,10 +6409,14 @@ ${register}` : detail,
         this._landmarkNoticeHold,
         this._landmarkNoticeState.elapsed
       )) return;
+      if (this.viewport?.mode === "compact" && this._streetStoryCue?.pending) return;
       const approached = this._landmarkApproach?.landmark.id;
       const withheld = cardWithheldNames(this);
       const open = candidates.filter((landmark) => landmark.id !== approached && !cardTitleSpoils(landmark, withheld));
-      const nearest = pickDriveBy(open, ahead, (landmark) => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
+      if (this.raceTime >= (this._sightAt ?? 0) && this.raceTime - (this._sightAt ?? -1) < SIGHT_EVERY_SECONDS) return;
+      this._sightAt = this.raceTime;
+      const inView = isTransit(this.travelMode) ? void 0 : this._landmarkInView(open);
+      const nearest = inView !== void 0 ? inView : pickDriveBy(open, ahead, (landmark) => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
       if (nearest && nearest.id !== this._landmarkNotice?.id) {
         this._seenLandmarks.add(nearest.id);
         this._seenLandmarkNames.add(nearest.name);
@@ -6258,6 +6424,23 @@ ${register}` : detail,
         this._lastDriveByAt = this.raceTime;
         this.vectorMap.setActiveLandmark(nearest);
       } else if (free) this._freeRideStreetOrigin?.();
+    }
+    _sightWatch;
+    _sightAt;
+    /** The nearest landmark in view; undefined when the engine cannot tell (yet). */
+    _landmarkInView(candidates) {
+      const map = this.vectorMap, loader = this.osmLoader;
+      if (!map?.pinSightBlocked || !loader || !this.player) return void 0;
+      const now = this.raceTime;
+      const view = {
+        width: CANVAS_W,
+        height: CANVAS_H,
+        pxPerMetre: PIXELS_PER_METER,
+        toScreen: (point) => this.camera.worldToScreen(point.x, point.y),
+        blocked: (key, point) => map.pinSightBlocked(`card:${key}`, point.x, point.y, loader),
+        built: (point) => !!map.isFootprint?.(point.x, point.y, loader)
+      };
+      return (this._sightWatch ||= new SightWatch()).pick(this.player, candidates, now, isBuildingLandmark, view);
     }
     _neighborhoodAt(x, y) {
       return neighborhoodAt(this.neighborhoods, x, y);
