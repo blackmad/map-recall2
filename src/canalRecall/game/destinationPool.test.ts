@@ -9,6 +9,7 @@ import test from 'node:test';
 import { CANAL_CITIES } from './cities';
 import { mergeManualPoiFeatures } from './manualPoiCatalog';
 import { buildRouteDestinationPool } from './routeDestinationPool';
+import { isSadPlace, placesForRide } from './firstRidePlaces';
 import { dedupeDestinations, isComplexPart, namesAlike, type DedupeFeature } from './destinationDedupe';
 import { admitLandmarkCandidate } from './landmarkSelection';
 import { addStop, judgeResumedLeg, loadRun, pauseRun, pickNextStop, resumeLeg, saveRun, withNextLeg, type RunLeg } from './chainedRun';
@@ -225,4 +226,26 @@ test('a stand-in for a destination that did not snap prefers a famous place unle
   const ranked = rankRetargetCandidates([at(famous, 0.5), at(church, 0.3)], { x: -1e6, y: 0 }, { x: 0, y: 0 }, world, 1);
   assert.deepEqual(ranked.map(entry => entry.poi.id), ['f', 't']);
   assert.equal(TAIL_STAND_IN_STRETCH, 2);
+});
+
+test('the game never sends a new rider to a sad place on the first ride; later rides and own choices keep them', () => {
+  const city = CANAL_CITIES.amsterdam;
+  const merged = mergeManualPoiFeatures(JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/landmarks.json', 'utf8')), 'amsterdam');
+  const { pois } = buildRouteDestinationPool(merged, city.curatedPois.map(poi => ({ ...poi })), { center: city.center, cityId: 'amsterdam' });
+  const named = (list: readonly RoutePoi[], text: string) => list.some(poi => poi.name.includes(text));
+  const first = placesForRide(pois, true);
+  for (const sad of ['NIOD Institute', 'Anne Frank House', 'National Monument', 'Hollandsche Schouwburg', 'Homomonument', 'De Dokwerker',
+    'Namenmonument', 'Auschwitz Memorial', 'Slavernijverleden', 'Torture Museum', 'De Schreeuw']) {
+    assert.ok(named(pois, sad), `${sad} is a destination`);
+    assert.ok(!named(first, sad), `${sad} is not on a first ride`);
+  }
+  for (const cheerful of ['Rijksmuseum', 'Westerkerk', 'Royal Palace', 'Houseboat Museum', 'Vondelmonument', 'Sarphatimonument', 'Jewish Museum', 'Tuschinski']) {
+    assert.ok(named(first, cheerful), `${cheerful} stays`);
+  }
+  assert.ok(pois.length - first.length < pois.length / 8, `${pois.length - first.length} of ${pois.length} left out`);
+  assert.equal(placesForRide(pois, false), pois);
+  for (let i = 0; i < 500; i += 1) {
+    const from = pickSurpriseStart(first)!;
+    assert.ok(!isSadPlace(from) && !isSadPlace(pickDestinationNear(first, from)!));
+  }
 });

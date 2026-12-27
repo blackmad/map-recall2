@@ -7,6 +7,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { rideMore, rideMoreName } from '../src/canalRecall/facts/rideMore.ts';
 import { RIDE_LANGUAGES, rideFacts, rideFactsName, rideNames, rideNamesName } from '../src/canalRecall/facts/rideText.ts';
 
 const check = process.argv.includes('--check');
@@ -23,7 +24,10 @@ for (const city of readdirSync(extracts).sort()) {
   };
   const facts = path.join(directory, 'facts.json'), names = path.join(directory, 'street-name-origins.json');
   for (const language of RIDE_LANGUAGES) {
-    if (existsSync(facts)) put(rideFactsName(language), rideFacts(read(facts), language));
+    if (existsSync(facts)) {
+      put(rideFactsName(language), rideFacts(read(facts), language));
+      put(rideMoreName(language), rideMore(read(facts), language));
+    }
     if (existsSync(names)) put(rideNamesName(language), rideNames(read(names).origins, language));
   }
 }

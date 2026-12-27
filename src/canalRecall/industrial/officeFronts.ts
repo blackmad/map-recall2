@@ -9,6 +9,7 @@
  * `office-fronts.json` holds one two-letter code per building: a wall (WALLS) and a window kind (WINDOWS).
  * `?officeFronts=0` draws by chance again. Pure, no DOM.
  */
+import { frontWall } from '../look/frontWalls.js';
 import SET from './office-fronts.json' with { type: 'json' };
 import type { ModernStyle } from '../modernFacades.js';
 
@@ -57,6 +58,10 @@ export function frontOf(code: string): OfficeFront | null {
 const FRONTS = (SET as { fronts: Record<string, string> }).fronts;
 /** The read front of a building, or null. Accepts a full `NL.IMBAG.Pand.` id or its 16 digits. */
 export function officeFront(id: string): OfficeFront | null {
-  const code = FRONTS[id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id];
-  return code && officeFrontsOn() ? frontOf(code) : null;
+  const code = FRONTS[id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id], front = code && officeFrontsOn() ? frontOf(code) : null;
+  // A second look (look/frontWalls.ts, read twice when it is not brick) settles a panel's or plaster's colour, and that a wall
+  // with a colour of its own is no curtain of glass.
+  const seen = front && !front.brick ? frontWall(id) : null;
+  if (!front || !seen?.painted) return front;
+  return { ...front, wall: seen.hex, ...(front.accent ? { accent: seen.hex } : {}), ...(front.style === 'curtain' ? { style: 'ribbon' as const } : {}) };
 }

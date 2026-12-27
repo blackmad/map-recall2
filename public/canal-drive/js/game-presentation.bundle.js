@@ -1,5 +1,11 @@
 "use strict";
 (() => {
+  // src/canalRecall/engine/worldViewApi.ts
+  function hasWorldCamera(view) {
+    const c = view?.camera;
+    return !!c && typeof c.project === "function" && typeof c.center === "function";
+  }
+
   // src/canalRecall/game/loadProgress.ts
   var HOLD_FROM = 0.5;
   var HOLD_TO = 0.94;
@@ -966,6 +972,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -1050,7 +1057,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -1878,6 +1885,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -1962,7 +1970,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -3441,6 +3449,67 @@
     }
   };
 
+  // src/canalRecall/facts/factRotation.ts
+  var interestOf = (fact) => fact.interest ?? 2;
+  var RECENT_KIND_MEMORY = 3;
+  function factKey(featureId, fact) {
+    const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    let hash = 2166136261;
+    for (let index2 = 0; index2 < normalised.length; index2++) {
+      hash ^= normalised.charCodeAt(index2);
+      hash = Math.imul(hash, 16777619);
+    }
+    return `${featureId}:${(hash >>> 0).toString(36)}`;
+  }
+  var KIND_APPEAL = {
+    surprise: 5,
+    naming: 4,
+    culture: 3,
+    people: 3,
+    history: 2,
+    design: 1
+  };
+  function chooseFact(featureId, facts, state) {
+    if (!facts.length) return null;
+    const scored = facts.map((fact) => {
+      const key = factKey(featureId, fact);
+      const lastShown = state.history[key];
+      const seen = lastShown !== void 0;
+      const recency = state.recentKinds.indexOf(fact.kind);
+      const kindPenalty = recency < 0 ? 0 : (RECENT_KIND_MEMORY - recency) * 2;
+      return {
+        fact,
+        key,
+        seen,
+        lastShown: lastShown ?? -1,
+        score: (seen ? 0 : 100) + KIND_APPEAL[fact.kind] - kindPenalty
+      };
+    });
+    scored.sort((a, b) => (
+      // Unseen first; then among seen, the one shown longest ago; then appeal.
+      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
+    ));
+    const best = scored[0];
+    return { fact: best.fact, key: best.key, repeat: best.seen };
+  }
+  function recordShown(state, choice) {
+    const shown = state.shown + 1;
+    return {
+      history: { ...state.history, [choice.key]: shown },
+      shown,
+      recentKinds: [choice.fact.kind, ...state.recentKinds].slice(0, RECENT_KIND_MEMORY)
+    };
+  }
+  function expandedFacts(facts, shownText, limit = 3) {
+    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
+  }
+  function pruneHistory(state, maxEntries = 4e3) {
+    const entries = Object.entries(state.history);
+    if (entries.length <= maxEntries) return state;
+    const kept = entries.sort((a, b) => b[1] - a[1]).slice(0, maxEntries);
+    return { ...state, history: Object.fromEntries(kept) };
+  }
+
   // src/canalRecall/game/routeKnowledge.ts
   function routeKnowledgeFor(index2, name, type, normalise2) {
     const key = normalise2(name);
@@ -4012,11 +4081,19 @@
     terracotta: enamelTheme.copper,
     ochre: enamelTheme.rivet
   };
+  var plateTheme = {
+    /** The round direction signs, a lighter blue than the street-name plates, as on the street. */
+    blue: "#0a4da2",
+    /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
+    red: "#b23a3a",
+    yellow: "#ffe27a",
+    black: "#111111"
+  };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",
@@ -8360,67 +8437,6 @@
     return names && names.get(name) || name;
   }
 
-  // src/canalRecall/facts/factRotation.ts
-  var interestOf = (fact) => fact.interest ?? 2;
-  var RECENT_KIND_MEMORY = 3;
-  function factKey(featureId, fact) {
-    const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-    let hash = 2166136261;
-    for (let index2 = 0; index2 < normalised.length; index2++) {
-      hash ^= normalised.charCodeAt(index2);
-      hash = Math.imul(hash, 16777619);
-    }
-    return `${featureId}:${(hash >>> 0).toString(36)}`;
-  }
-  var KIND_APPEAL = {
-    surprise: 5,
-    naming: 4,
-    culture: 3,
-    people: 3,
-    history: 2,
-    design: 1
-  };
-  function chooseFact(featureId, facts, state) {
-    if (!facts.length) return null;
-    const scored = facts.map((fact) => {
-      const key = factKey(featureId, fact);
-      const lastShown = state.history[key];
-      const seen = lastShown !== void 0;
-      const recency = state.recentKinds.indexOf(fact.kind);
-      const kindPenalty = recency < 0 ? 0 : (RECENT_KIND_MEMORY - recency) * 2;
-      return {
-        fact,
-        key,
-        seen,
-        lastShown: lastShown ?? -1,
-        score: (seen ? 0 : 100) + KIND_APPEAL[fact.kind] - kindPenalty
-      };
-    });
-    scored.sort((a, b) => (
-      // Unseen first; then among seen, the one shown longest ago; then appeal.
-      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
-    ));
-    const best = scored[0];
-    return { fact: best.fact, key: best.key, repeat: best.seen };
-  }
-  function recordShown(state, choice) {
-    const shown = state.shown + 1;
-    return {
-      history: { ...state.history, [choice.key]: shown },
-      shown,
-      recentKinds: [choice.fact.kind, ...state.recentKinds].slice(0, RECENT_KIND_MEMORY)
-    };
-  }
-  function expandedFacts(facts, shownText, limit = 3) {
-    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
-  }
-  function pruneHistory(state, maxEntries = 4e3) {
-    const entries = Object.entries(state.history);
-    if (entries.length <= maxEntries) return state;
-    const kept = entries.sort((a, b) => b[1] - a[1]).slice(0, maxEntries);
-    return { ...state, history: Object.fromEntries(kept) };
-  }
-
   // src/canalRecall/facts/factQuality.ts
   var CATEGORY_WORDS = "bridge|street|canal|park|square|church|museum|building|monument|neighbourhood|neighborhood|district|area|tower|gate|house|hotel|theatre|theater|station|market|island|quay|harbour|harbor|cemetery|garden|school|university|synagogue|mosque|windmill|lock|sluice|library|hall|palace|mill|club|stadium|arena|prison|hospital|brewery|factory|chapel|gallery|zoo|dock|street|lane|road|avenue|tunnel|fountain|statue";
   var LEDE_RESTATEMENT = new RegExp(
@@ -9241,11 +9257,11 @@
     const c = Math.cos(rotation), s = Math.sin(rotation);
     return [(dx * c + dyS * s) * pxPerMetre, (-dx * s + dyS * c) * pxPerMetre];
   }
-  function clampToRim(offset, rimPx) {
-    const len = Math.hypot(offset[0], offset[1]);
+  function clampToEdge(offset, halfPx) {
     const angle = Math.atan2(offset[1], offset[0]);
-    if (len <= rimPx) return { at: offset, clamped: false, angle };
-    return { at: [Math.cos(angle) * rimPx, Math.sin(angle) * rimPx], clamped: true, angle };
+    const reach = Math.max(Math.abs(offset[0]), Math.abs(offset[1]));
+    if (reach <= halfPx) return { at: offset, clamped: false, angle };
+    return { at: [offset[0] * halfPx / reach, offset[1] * halfPx / reach], clamped: true, angle };
   }
   function tileRange(at, r, tile = RADAR_TILE_M) {
     return {
@@ -9278,19 +9294,18 @@
   var mix = (a, b, t2) => a.map((v, i) => Math.round(v + (b[i] - v) * t2));
   var BRIGHT = GROUND_LOOK_TONES.bright;
   var RADAR_COLORS = {
-    land: rgb(mix(BRIGHT.land, [251, 248, 242], 0.12)),
+    land: "#e9ecef",
     park: rgb(mix(GROUND_TONES.park, BRIGHT.land, 0.3)),
     water: rgb(BRIGHT.water),
     street: "#ffffff",
-    streetCasing: rgb(BRIGHT.asphalt),
+    streetCasing: "#b9c0c9",
     major: "#fff1c9",
     cycle: rgb(BRIGHT.cycle),
     route: "#38BDF8",
     routeCasing: "rgba(3,18,28,0.78)",
     routePassed: "rgba(56,189,248,0.38)",
-    rim: "rgba(251,248,242,0.97)",
-    rimLine: "rgba(31,28,23,0.28)",
-    rider: "#1f1c17",
+    rim: "#ffffff",
+    rider: enamelTheme.enamel,
     /** Free Ride's unopened places: the HUD copper (hudTheme daylight accent). */
     place: "#b4682c",
     /** Over everything outside a lit area. */
@@ -9561,28 +9576,27 @@
       const diameter = Math.min(rect.width, rect.height);
       const R = diameter / 2;
       const cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2;
-      const inner = R - 3;
+      const inner = R - 1.5;
       const scale = inner / view.radiusM;
       this.ensureScale(inner / minRadiusM, dpr);
       ctx.save();
+      const plate = (half, corner) => {
+        ctx.beginPath();
+        ctx.roundRect(cx - half, cy - half, half * 2, half * 2, corner);
+      };
       ctx.shadowColor = "rgba(31,28,23,0.22)";
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 3;
       ctx.fillStyle = RADAR_COLORS.rim;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      plate(R, 4);
       ctx.fill();
       ctx.shadowColor = "transparent";
-      ctx.strokeStyle = RADAR_COLORS.rimLine;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+      plate(inner, 2);
       ctx.clip();
       ctx.fillStyle = RADAR_COLORS.land;
       ctx.fillRect(cx - inner, cy - inner, inner * 2, inner * 2);
       if (this.data) {
-        const range = tileRange(view.at, view.radiusM + 4);
+        const range = tileRange(view.at, view.radiusM * Math.SQRT2 + 4);
         const before = this.tiles.size;
         const complete = this.ensureTiles(range, view.at);
         this.ensureSheet(range, complete, this.tiles.size !== before);
@@ -9642,7 +9656,7 @@
         const o = radarOffset([view.area.at[0] - view.at[0], view.area.at[1] - view.at[1]], view.rotation, scale);
         const ringPx = view.area.radiusM * scale;
         ctx.beginPath();
-        ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+        ctx.rect(cx - inner, cy - inner, inner * 2, inner * 2);
         ctx.moveTo(cx + o[0] + ringPx, cy + o[1]);
         ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
         ctx.fillStyle = RADAR_COLORS.areaShade;
@@ -9657,7 +9671,7 @@
         const ringR = diameter < 120 ? 3 : 3.5;
         for (const place of view.places) {
           const o = radarOffset([place[0] - view.at[0], place[1] - view.at[1]], view.rotation, scale);
-          const placed = clampToRim(o, inner - ringR - 2);
+          const placed = clampToEdge(o, inner - ringR - 2);
           ctx.globalAlpha = placed.clamped ? 0.6 : 1;
           ctx.beginPath();
           ctx.arc(cx + placed.at[0], cy + placed.at[1], ringR, 0, Math.PI * 2);
@@ -9672,23 +9686,22 @@
       ctx.restore();
       ctx.save();
       const north = radarOffset([0, 1], view.rotation, 1);
-      ctx.fillStyle = "rgba(31,28,23,0.72)";
       ctx.font = `700 ${diameter < 120 ? 8 : 9}px system-ui, -apple-system, "Segoe UI", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const nr = R - (diameter < 120 ? 7 : 8);
+      const [nx, ny] = clampToEdge([north[0] * R * 2, north[1] * R * 2], R - (diameter < 120 ? 8 : 9)).at;
       ctx.fillStyle = RADAR_COLORS.rim;
       ctx.beginPath();
-      ctx.arc(cx + north[0] * nr, cy + north[1] * nr, diameter < 120 ? 6 : 7, 0, Math.PI * 2);
+      ctx.arc(cx + nx, cy + ny, diameter < 120 ? 6 : 7, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "rgba(31,28,23,0.8)";
-      ctx.fillText("N", cx + north[0] * nr, cy + north[1] * nr + 0.5);
+      ctx.fillStyle = RADAR_COLORS.rider;
+      ctx.fillText("N", cx + nx, cy + ny + 0.5);
       if (view.destination) {
         const o = radarOffset([view.destination[0] - view.at[0], view.destination[1] - view.at[1]], view.rotation, scale);
         const pinRim = inner - 9;
-        const placed = clampToRim(o, pinRim);
+        const placed = clampToEdge(o, pinRim);
         ctx.translate(cx + placed.at[0], cy + placed.at[1]);
-        ctx.fillStyle = HIGHLIGHT_CORAL;
+        ctx.fillStyle = plateTheme.red;
         ctx.strokeStyle = "#fbf8f2";
         ctx.lineWidth = 2;
         if (placed.clamped) {
@@ -9992,6 +10005,7 @@
     };
     const here = rectOf(".ride-here > *");
     const goal = rectOf(".ride-goal");
+    if (here && goal && goal.y > here.y && goal.y + goal.height < here.y + here.height) here.height -= goal.height + 8 * sy;
     return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
   }
 
@@ -10963,7 +10977,7 @@
         }
         return hit;
       };
-      const tilted = occlusionWanted(pitched, this.vectorMap?.map?.getPitch?.());
+      const tilted = occlusionWanted(pitched, hasWorldCamera(this.vectorMap) ? this.vectorMap.camera.pitch() : null);
       const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
       const placement = this._streetLabelPlacement ||= new StreetLabelPlacement();
       placement.maxTiltDeg = pitched ? steepCap() : null;

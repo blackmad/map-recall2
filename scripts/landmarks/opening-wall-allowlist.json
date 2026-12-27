@@ -143,7 +143,7 @@
   "english-reformed-church": {
    "float": 4,
    "poke": 5,
-   "outside": 5
+   "outside": 4
   },
   "faralda-crane-hotel": {
    "poke": 5,
@@ -233,18 +233,11 @@
   "haparandaweg-57": {
    "poke": 1
   },
-  "haparandaweg-788-868": {
-   "outside": 1
-  },
   "haparandaweg-8-338": {
    "outside": 71
   },
   "haparandaweg-870-900": {
-   "poke": 13,
-   "outside": 3
-  },
-  "haparandaweg-902-950": {
-   "outside": 2
+   "outside": 1
   },
   "hemp-gallery": {
    "poke": 1,
@@ -271,7 +264,7 @@
    "outside": 1
   },
   "hotel-jakarta": {
-   "poke": 3
+   "poke": 1
   },
   "huize-frankendael": {
    "outside": 4
@@ -433,7 +426,7 @@
    "outside": 6
   },
   "pathe-de-munt": {
-   "poke": 5
+   "poke": 3
   },
   "petrus-en-paulus-kerk": {
    "outside": 4
@@ -464,8 +457,7 @@
    "outside": 1
   },
   "ronde-lutherse-kerk": {
-   "poke": 4,
-   "outside": 1
+   "poke": 4
   },
   "scheepvaartmuseum": {
    "outside": 11
@@ -492,7 +484,7 @@
    "outside": 1
   },
   "studiok": {
-   "float": 3,
+   "float": 2,
    "poke": 5,
    "outside": 2
   },
@@ -505,8 +497,7 @@
    "outside": 8
   },
   "this-is-holland": {
-   "poke": 1,
-   "outside": 40
+   "poke": 1
   },
   "thomaskerk": {
    "poke": 1,

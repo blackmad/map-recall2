@@ -92,6 +92,15 @@ export function drawLimitFogRange(gentle: { near: number; far: number }, limitM:
   return { near, far: packFogFar(limitM, ratio) };
 }
 
+/**
+ * The range with the player's "Distance haze" switch off: no gentle fade, only the horizon. The fade starts where the
+ * opaque ramp is already complete, so nothing of it shows. It must not pass through `drawLimitFogRange`: that starts
+ * the fade at 500 m on the street, and with it the switch only stretched the haze (500-2,000 m in place of 500-1,400).
+ */
+export function drawLimitClearRange(limitM: number): { near: number; far: number } {
+  return { near: limitM, far: packFogFar(limitM, 1.01) };
+}
+
 /** fogFar = limit (integer metres) + (ratio - 1) / RATIO_SPAN in [0, 1). */
 export function packFogFar(limitM: number, ratio: number): number {
   const frac = Math.max(0, Math.min(0.999, (ratio - 1) / DRAW_LIMIT_RATIO_SPAN));

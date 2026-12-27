@@ -1,3 +1,4 @@
+// no-draw: it reads what the ground has built, not the picture; RAIL_BEDS_SHOTS saves frames for a person, with drawing on.
 import { test, expect, type Page } from '@playwright/test';
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { openRoute } from './helpers';
@@ -100,9 +101,12 @@ async function read(page: Page, spot: Spot) {
   }, spot.center);
 }
 
+// A hundred loads in one file: shared out over the nightly jobs one by one, not as one lump that no job finishes.
+test.describe.configure({ mode: 'parallel' });
+
 for (const mode of MODES) for (const spot of SPOTS) for (let i = 0; i < LOADS; i++) {
   test(`rail beds: ${mode} ${spot.name} load ${i + 1}`, async ({ page }, info) => {
-    test.setTimeout(240_000);
+    test.setTimeout(330_000);
     mkdirSync(OUT, { recursive: true });
     const touch = info.project.name === 'iphone';
     const chasePitch = spot.pitch ?? 60;
@@ -122,6 +126,8 @@ for (const mode of MODES) for (const spot of SPOTS) for (let i = 0; i < LOADS; i
       await panTo(page, spot.center, spot.bearing);
     }
     const settled = await settle(page);
+    // A slow machine is still working on the centre's square then: wait for that one. A square nobody has asked for is not waited for.
+    await expect.poll(async () => (await read(page, spot)).centre.pending, { timeout: 90_000, intervals: [1000] }).toBeNull();
     const row = { project: info.project.name, mode, spot: spot.name, load: i + 1, touch, settled, settleS: Math.round((Date.now() - t0) / 100) / 10, query: QUERY, ...(await read(page, spot)) };
     const ok = !row.centre.hasRails || (row.centre.resident && row.centre.ballast > 0 && (row.centre.lod === 1 || row.centre.track > 0));
     appendFileSync(`${OUT}/${info.project.name}-${LABEL}.jsonl`, JSON.stringify({ ...row, ok }) + '\n');
