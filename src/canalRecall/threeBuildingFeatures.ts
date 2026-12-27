@@ -1,5 +1,7 @@
 import { withRoofParts } from './roofPartsMesh.js';
 import { roofPartsOn } from './roofParts.js';
+import { lowJutsOf, withLowJuts } from './lowJuts/draw.js';
+import { cutLowJuts } from './lowJuts/table.js';
 import { towersOnWalls } from './towerPodium.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
@@ -364,7 +366,7 @@ type UnitChain = NonNullable<NonNullable<NonNullable<MeshBuilding['retailFront']
  * another of `pool` (the chunk's features and its context) stands on.
  */
 export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = [], streets: SegmentGrid | null = null): number[][][][] {
-  const p = feature.properties, filed = asPolygons(feature.geometry);
+  const p = feature.properties, whole = asPolygons(feature.geometry), filed = cutLowJuts(whole, lowJutsOf(p, whole));
   if (p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
   if (profiles.some(s => s.buildingIds?.includes(String(p.id)) || s.frontages?.some(front => front.buildingId === p.id))) return filed;
   let near: number[][][][][] | undefined;
@@ -375,8 +377,33 @@ export function drawnOutline(feature: Feature, pool: readonly Feature[], profile
   const straight = straightenJoggedPolygons(house, neighbours, isOldHouse(p));
   return p.houseSpec ? straight : smoothJaggedPolygons(straight, neighbours);
 }
+/**
+ * Front steps taken off a building with parts of different height (roofParts.ts), whose pieces are drawn as they were cut:
+ * drawnOutline does it for the others. Prinsengracht 309 kept its steps as a blind brick tower (David, 27 December 2026).
+ */
+export function withoutPieceSteps(pieces: MeshBuilding[], feature: Feature, pool: readonly Feature[], streets: SegmentGrid | null): MeshBuilding[] {
+  const p = feature.properties, year = Number(p.constructionYear);
+  if (pieces.length < 2 || !streets || !(year > 0 && year < STEPS_BUILT_BEFORE)) return pieces;
+  let near: number[][][][][] | undefined;
+  return pieces.map((b, i) => {
+    // The building's other pieces are neighbours too: a step between two of them is no flight in the street.
+    const others = () => [...(near ??= neighboursOf(asPolygons(feature.geometry), p.id, pool)), ...pieces.filter((_, k) => k !== i).map(o => o.polygons)];
+    const polygons = cutFrontStepsPolygons(b.polygons, (from, to) => wallSeesStreet(from, to, streets), (from, to) => !builtAgainst(from, to, others()));
+    return polygons === b.polygons ? b : { ...b, polygons: polygons.map(([ring, ...holes], k) => [ring === b.polygons[k]?.[0] ? ring : joinedFront(ring, others()), ...holes]) };
+  });
+}
+/** Corners the steps leave within 5 cm of a straight front, taken out: each short stretch between two is too narrow for a window. A corner another outline stands on stays. */
+function joinedFront(ring: number[][], others: readonly number[][][][][]): number[][] {
+  const held = new Set(others.flat(3).map(String)), out = ring.slice(0, -1);
+  for (let i = 0; i < out.length && out.length > 3;) {
+    const [a, c, b] = [out[(i + out.length - 1) % out.length], out[i], out[(i + 1) % out.length]];
+    const ux = (b[0] - a[0]) * KX_ORIGIN, uy = (b[1] - a[1]) * KY_ORIGIN, vx = (c[0] - a[0]) * KX_ORIGIN, vy = (c[1] - a[1]) * KY_ORIGIN, len = Math.hypot(ux, uy) || 1, along = (ux * vx + uy * vy) / len;
+    if (!held.has(String(c)) && along > 0 && along < len && Math.abs(ux * vy - uy * vx) / len < 0.05) out.splice(i, 1); else i++;
+  }
+  return [...out, out[0]];
+}
 /** Whether another building stands within 0.3 m of the middle of the wall from a to b (degrees, the house on its left). */
-function builtAgainst(a: number[], b: number[], others: readonly number[][][][][]): boolean {
+export function builtAgainst(a: number[], b: number[], others: readonly number[][][][][]): boolean {
   const dx = (b[0] - a[0]) * KX_ORIGIN, dy = (b[1] - a[1]) * KY_ORIGIN, len = Math.hypot(dx, dy) || 1;
   const x = (a[0] + b[0]) / 2 + dy / len * 0.3 / KX_ORIGIN, y = (a[1] + b[1]) / 2 - dx / len * 0.3 / KY_ORIGIN;
   return others.some(polygons => polygons.some(([ring]) => {
@@ -386,14 +413,14 @@ function builtAgainst(a: number[], b: number[], others: readonly number[][][][][
   }));
 }
 /** Whether the wall from a to b (degrees, the house on its left) looks at a street close by. */
-function wallSeesStreet(a: number[], b: number[], streets: SegmentGrid): boolean {
+export function wallSeesStreet(a: number[], b: number[], streets: SegmentGrid): boolean {
   const [[x0, y0], [x1, y1]] = [a, b].map(([lng, lat]) => [(lng - ORIGIN.lng) * KX_ORIGIN, (lat - ORIGIN.lat) * KY_ORIGIN]), len = Math.hypot(x1 - x0, y1 - y0);
   return len > 0 && streetDistance({ x0, y0, x1, y1, nx: (y1 - y0) / len, ny: (x0 - x1) / len, len }, streets, null, -1, STEPS_STREET_M) < Infinity;
 }
 /** Built before the brick styles that really step a house front (joggedFronts.ts). An unknown year is not old. */
 export const isOldHouse = (p: { constructionYear?: unknown }): boolean => Number(p.constructionYear) > 0 && Number(p.constructionYear) < STEP_BUILT_BEFORE;
 /** The outlines of `pool` (not `id`'s own) whose box touches that of `filed`, in the pool's order. */
-function neighboursOf(filed: number[][][][], id: unknown, pool: readonly Feature[]): number[][][][][] {
+export function neighboursOf(filed: number[][][][], id: unknown, pool: readonly Feature[]): number[][][][][] {
   const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5, boxes = poolBoxes(pool), out: number[][][][][] = [];
   for (let i = 0, at = 0; i < pool.length; i++, at += 4) {
     if (boxes[at] <= x1 + pad && boxes[at + 2] >= x0 - pad && boxes[at + 1] <= y1 + pad && boxes[at + 3] >= y0 - pad && pool[i].properties.id !== id) out.push(asPolygons(pool[i].geometry));
@@ -1186,7 +1213,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   // `shopHost` (groundFloor/unitClear.ts): a unit naming the business a pand nearby draws as its own row is that pand's.
   const built = shopHostOn() && !hostPuiOn() && builtLevel.some(b => (b.retailFront?.units?.length ?? 0) > 1) ? withoutRowedUnits(builtLevel, [...marked, ...contextFeatures]) : builtLevel;
   const layoutOnly = new Set(mode === 'rooms' || mode === 'cellRooms' ? features.filter(f => f.properties[ROOM_LAYOUT_ONLY] === true).map(f => String(f.properties.id)) : []);
-  const chunk = buildChunk(built.flatMap(b => withRoofParts(b, featureById.get(b.id)?.properties)).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.flatMap(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b?withRoofParts(b,f.properties):[];}), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile || layoutOnly.size ? { ...(chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {}), ...(layoutOnly.size ? { layoutOnly } : {}) } : {});
+  const chunk = buildChunk(built.flatMap(b => { const f = featureById.get(b.id); return f ? withLowJuts(withoutPieceSteps(withRoofParts(b, f.properties), f, outlinePool, shedStreets), f.properties, asPolygons(f.geometry)) : [b]; }).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.flatMap(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b?withLowJuts(withRoofParts(b,f.properties),f.properties,asPolygons(f.geometry)):[];}), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile || layoutOnly.size ? { ...(chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {}), ...(layoutOnly.size ? { layoutOnly } : {}) } : {});
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).
   if (!garden.length || mode === 'extras' || mode === 'rooms' || mode === 'cellRooms' || chunk.record) return chunk;
   const flatLayer = (BAY_LAYER_COUNT) + 3;

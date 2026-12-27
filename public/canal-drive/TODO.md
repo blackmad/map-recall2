@@ -88,6 +88,15 @@ Left: red cycle asphalt is far duller in the city (redness 0.12 beside asphalt o
 Read from photos and registers so far (HISTORY 2026-12-23): plants, bollards and bins within 5 km of the Dam; containers, hanging lamps and covers everywhere. Next: the same beyond 5 km, red and white posts on cycle paths (`fietspaaltjes`), utility cabinets (BGT `kasten`), wall lamps, and a frame timing with all of it on a real phone.
 Parked cars are built but off: David said "don't put cars in the city yet" (2026-12-22). Before any later yes is carried out, time a frame with them on a real phone.
 
+## Low porches: what is left (P3, 2026-12-27) — HISTORY "Low steps and porches no longer rise to the roof"
+
+- **57 buildings still raise a low jut to the roof** (`scripts/low-juts/check-low-juts.known.json`): 18 with a kit of their own, 7 described rows, 1 large recipe, the rest unsorted.
+- **0363100012253832** has a low corner too, left at full height by hand (`LEFT_ALONE` in `build-low-juts.ts`): cut off, 1.1 m of blank wall stays beside a height step.
+- **One 13 cm seam** beside 0363100012178988 opened when its neighbour's steps went.
+- **Juts with 10 to 60 % low laser cells** are left at full height: photos show real bays among them, so each needs a photo.
+- **Porches with doors and a tiled roof** (52.389497,4.909065, Noord) are drawn as a flat-topped box with windows.
+- **A shed in front of ground-floor windows** can cut a window in two at its edge (0363100012076205).
+
 ## Building heights: what is left (P2, 2026-12-22) — HISTORY "Buildings with more than one height"
 
 - **World recompile** (`npm run world:compile -- --shell --against=none --install`): the default mode draws the baked cells, so the separate heights

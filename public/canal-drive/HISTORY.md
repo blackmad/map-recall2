@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Low steps and porches no longer rise to the roof (2026-12-27)
+
+David on a screenshot: "what's this brick wall?" It was the front steps of Prinsengracht 309 (pand 0363100012174217). The register's outline counts the steps as house, and the game raises an outline to the roof.
+- **Why the older fix missed it:** `frontSteps.ts` cut such steps off only where a house has one roof height. Houses with `roofParts` draw their pieces instead, and those kept the steps. `withoutPieceSteps` cuts them there too (29 houses).
+- **The wider fault:** any low thing in the outline (porch, entrance, shed, steps) stood as high as the house. `scripts/low-juts/` measures every street-side jut against the laser heights (AHN, 0.5 m) into `low-juts.json`;
+  `src/canalRecall/lowJuts/` cuts it off the outline and draws it at its own height with a flat lid, or leaves it off (steps, or nothing there). `?lowJuts=0` turns it off.
+- **Counted:** 3,888 juts measured low and taken up. 3,635 buildings raised one to the roof (3,350 in Amsterdam itself); 57 still do. `check:low-juts` holds that number, which may only fall.
+- **What counts as low:** at least 60 % of the laser cells under 3.4 m and under half the wall behind (95 % for juts of 0.5 to 0.8 m). Read on street photos: above 60 % nearly all were porches, sheds or steps; between 30 and 60 % about a third
+  were real bays or towers, so those are left alone.
+- **Counters:** `check:bare-fronts` fell from 92 to 86 and from 35 to 34 empty columns. Steps taken off a piece left corners a few centimetres off the front line, each cutting it into strips too narrow for a window;
+  `joinedFront` takes them out. `open-seam-census.ts` now expects the outline without the juts (it reported 46 false gaps); one 13 cm seam is new (0363100012178988).
+- **Not said yet:** a low piece has windows but no door of its own, and a flat lid where the real porch may have a tiled one.
+
 ## Shorter frames on phones (2026-12-27)
 
 David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
