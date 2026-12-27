@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { WINDOW_INSET_CM_DEFAULT, windowInsetCm, windowInsetGlsl, windowSdfGlsl } from './windowSdf.ts';
+import { WINDOW_INSET_CM_DEFAULT, windowInsetCm, windowInsetGlsl, windowInsetMix, windowSdfGlsl } from './windowSdf.ts';
 import { WINDOW_TABLE_WIDTH, lookWindowLayers, windowTableData } from './windowTable.ts';
 import { ExtraSink, type WallFrame } from '../facadeExtraCore.ts';
 
@@ -44,4 +44,12 @@ test("a railing's sides reach from its front to the wall and cost the house no o
   assert.equal(Math.min(...ys), -0.34);
   assert.ok(Math.abs(Math.max(...ys)) < 1e-9);
   assert.deepEqual([...xs].sort(), [1, 2]);
+});
+
+test('the phone test holds the very uniform the materials use, also when a second bundle carries this file', async () => {
+  const switches = (globalThis as { __canalPhoneTestSwitches?: Record<string, unknown> }).__canalPhoneTestSwitches;
+  assert.equal(switches?.inset, windowInsetMix);
+  const again = await import(`./windowSdf.ts?${'second-bundle'}`) as typeof import('./windowSdf.ts');
+  assert.equal(again.windowInsetMix, windowInsetMix);
+  assert.equal(switches?.inset, windowInsetMix);
 });

@@ -298,11 +298,9 @@ export const windowInsetOn = (): boolean => WINDOW_INSET_CM > 0;
 /** How light the opening's sides are against the wall: the jamb at the left of the opening, at its right, its top and its sill. */
 const INSET_SHADE = { near: 0.74, far: 0.86, soffit: 0.5, sill: 1.05 };
 /** One uniform for every material: 1 the inset, 0 the old look with none of its reads. The phone test (`/phone-test`) flips it to time the inset in one view. */
-export const windowInsetMix = { value: 1 };
-if (WINDOW_INSET_CM > 0 && typeof window !== 'undefined') {
-  const page = window as unknown as { __canalPhoneTestSwitches?: Record<string, { value: number }> };
-  (page.__canalPhoneTestSwitches ??= {}).inset = windowInsetMix;
-}
+// This file sits in several bundles (buildings, landmarks, engine): the first one loaded makes the uniform, the others take it.
+const phoneTest = globalThis as { __canalPhoneTestSwitches?: Record<string, { value: number }> };
+export const windowInsetMix: { value: number } = (phoneTest.__canalPhoneTestSwitches ??= {}).inset ??= { value: 1 };
 /** The steepest look into an opening, as shift over depth: beyond it a door down the street would be all jamb and no leaf. */
 const INSET_MAX_SLOPE = 3;
 /**

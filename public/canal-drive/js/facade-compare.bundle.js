@@ -9396,11 +9396,8 @@ vec3 cellDebugColour(float layer) {
   }
   var WINDOW_INSET_CM = windowInsetCm();
   var INSET_SHADE = { near: 0.74, far: 0.86, soffit: 0.5, sill: 1.05 };
-  var windowInsetMix = { value: 1 };
-  if (WINDOW_INSET_CM > 0 && typeof window !== "undefined") {
-    const page = window;
-    (page.__canalPhoneTestSwitches ??= {}).inset = windowInsetMix;
-  }
+  var phoneTest = globalThis;
+  var windowInsetMix = (phoneTest.__canalPhoneTestSwitches ??= {}).inset ??= { value: 1 };
   var DOOR_INSET_CM = 20;
   var CELL_INSET_GLSL = WINDOW_INSET_CM > 0 ? (
     /* glsl */
