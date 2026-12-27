@@ -95,7 +95,8 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
   await useEngine(page);
   const [lng, lat] = SPOT.rider;
-  const startUrl = `/canal-drive/?engine=own&travel=car&governor=0${QS}#race=${lat},${lng},${lat},${lng},${SPOT.face[1]},${SPOT.face[0]}`;
+  // canalLook=0: the canals' water smears the frame before it, so two pictures of one view differ there.
+  const startUrl = `/canal-drive/?engine=own&travel=car&governor=0&canalLook=0${QS}#race=${lat},${lng},${lat},${lng},${SPOT.face[1]},${SPOT.face[0]}`;
   await page.goto(startUrl);
   await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame?.player?.x)), { timeout: 120_000 }).toBe(true);
   await page.evaluate(() => { const g = (window as any).canalRecallGame; g.state = 4; g._quizFreezesRide = () => false; g.player.handleInput = () => {}; g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; }; });
@@ -587,8 +588,10 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
   console.log('swap-zfight', JSON.stringify({ spot: SPOT.name, qs: QS, maskPx, shellYield: +yieldShare.toFixed(3), still: report.still.total, aliasPx: alias?.aliasPx ?? null, swap: report.swap.total, excess: sum(report.excess), excessMax: Math.max(...report.excess), fadingSteps: swap.fadingSteps }));
   expect(errors, 'page errors').toEqual([]);
   if (!process.env.ZFIGHT_REPORT_ONLY) expect(swap.fadingSteps, 'the swap was dissolving through the steps').toBeGreaterThan(STEPS * 0.8);
-  // Complementary (the default): the shell yields the detail's share of the slab at mid-swap (0.5 ± 0.1).
-  if (!process.env.ZFIGHT_REPORT_ONLY && !FRAME_MASK && !process.env.ZFIGHT_ALIAS_ONLY && !/chunkFade=0/.test(QS)) expect(Math.abs(yieldShare - 0.5), `shell yield ${yieldShare.toFixed(3)} at t = 0.5`).toBeLessThan(0.1);
+  // The shell under the dissolving detail: solid since 2026-12-13 (yielding made window glass flicker on camera turns). With
+  // ZFIGHT_QS='&detailSwapComplement=1' it yields the detail's share of the slab at mid-swap (0.5 ± 0.1).
+  const yields = /detailSwapComplement=1/.test(QS) ? 0.5 : 0;
+  if (!process.env.ZFIGHT_REPORT_ONLY && !FRAME_MASK && !process.env.ZFIGHT_ALIAS_ONLY && !/chunkFade=0/.test(QS)) expect(Math.abs(yieldShare - yields), `shell yield ${yieldShare.toFixed(3)} at t = 0.5, ${yields} expected`).toBeLessThan(0.1);
   // Excess ceiling (2026-11-28): the round-1 fix took the S3 z-fight from 292 px to 0, and later look rounds drifted it
   // to 77-98 px on main (at most 11 px a step on a ~42,000 px slab, in both directions around the still pan: not the
   // stripes). 150 sits between today's runs and the bug, so a return of the z-fight still fails. ZFIGHT_MAX_EXCESS overrides.

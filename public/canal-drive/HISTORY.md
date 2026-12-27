@@ -11,7 +11,7 @@
 - **The city arrives a piece or two per frame**, and a frame takes seconds without a graphics card: over 200 s of waiting. `withoutPainting` (`tests/e2e/helpers.ts`) leaves out only the draws to the screen while a test waits, then draws the
   whole picture once more: 26 s. With a graphics card it does nothing. `waitForCity`, `settleWorld` and `settleForShot` use it.
 - **Tests that asked for something that is no longer so:** buildings ready-made in the compiled world's cells (`plot-true`, `poi-thin-label-building`, `street-art-landmark-cards`, `nemo-lines`, `stoop-owner`); shop names now on the shop front
-  (`label-occlusion`, `?shopLabels=1`); the detail dissolving in 360 ms, not 700 (`swap-zfight`, whose "half-way" was the very end); houses built since in front of the Brakke Grond (`landmark-question-reveal`); a light beam over the destination, standing in the sky
+  (`label-occlusion`, `?shopLabels=1`); the detail dissolving in 360 ms, not 700, over blocks that stay solid since 13 December (`swap-zfight`, now with still water: the ripples smear the frame before and counted as building); houses built since in front of the Brakke Grond (`landmark-question-reveal`); a light beam over the destination, standing in the sky
   (`sky-flicker`); the deleted map engine's variants (`sky-flicker`, `thin-focal`).
 - **`sky-flicker` rides on the Uitdammerdijk now.** Between houses the camera rises over the roofs behind the rider and looks down past the sky, so the strip it reads held houses. `render-on-change` compares two pictures of one moment: with the
   canals' ripples (`__canalRecallStillWater`) and the clocks held, and no landmark card coming up in between.
