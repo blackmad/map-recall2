@@ -10,7 +10,7 @@ import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty, type CruiseMooring, type Lettering, type MooringPart } from '../streetIcons/cruiseMooring';
 import { CITY_LETTERS, cityLetters } from '../streetIcons/cityLetters';
 import { FISH_STALLS, signRect, stallModel, type FishStall } from '../streetIcons/fishStalls';
-import { LIZARD_BED, lizardGarden } from '../streetIcons/lizards';
+import { LIZARD_BED, lizardGardenSteps } from '../streetIcons/lizards';
 import { HARBOUR_CRANES, craneAt, craneModel, type CraneMotion } from '../streetIcons/harbourCranes';
 import { PLAY_PLACES } from '../playPlaces';
 import { SLOOP_SPOTS, sloopFleet } from '../streetIcons/rentalSloops';
@@ -22,6 +22,8 @@ import { urlParams } from '../urlParams';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
+/** What a frame may give to a model made in steps. */
+const STEP_MS = 3;
 export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MOORING_RANGE_M = 700, LETTERS_RANGE_M = 900, SLOOPS_RANGE_M = 450, DOCK_RANGE_M = 500, PLAY_RANGE_M = 320, LIZARD_RANGE_M = 300, MIN_ZOOM = 13;
 /** How often what is near reads its ground again, s. */
 const STAND_EVERY_S = 0.25;
@@ -52,7 +54,7 @@ export function mooringPoint(m: CruiseMooring, along: number, starboard: number)
 
 type GroundBase = (p: [number, number]) => number | null | undefined;
 interface Built { group: any; moving: any; motion: CraneMotion | null; triangles: number }
-interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; /** Lies on the water, not the ground. */ afloat?: boolean; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
+interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; /** Lies on the water, not the ground. */ afloat?: boolean; /** A model too large for one frame, made a few milliseconds at a time in place of `build`. */ steps?: Generator<void, IconArrays>; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
 
 export class StreetIconLayer {
   readonly debug = { icons: 0, built: 0, drawn: 0, triangles: 0 };
@@ -93,7 +95,7 @@ export class StreetIconLayer {
     if (cruiseMooringsOn()) for (const d of CRUISE_DOCKS) { const at: [number, number] = [d.at[0], d.at[1]], [e, n] = d.boats[0].bow, near = offsetFrom(at[1], at[0], e, n); this.icons.push({ id: d.id, at, foot: near, yaw: 0, range: DOCK_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.dock(d) }); }
     if (rentalSloopsOn()) for (const s of SLOOP_SPOTS) this.icons.push({ id: s.id, at: s.at, foot: s.at, yaw: 0, range: SLOOPS_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.assemble(s.id, sloopFleet(s), null, null) });
     if (cityLettersOn()) this.icons.push({ id: CITY_LETTERS.id, at: CITY_LETTERS.at, foot: CITY_LETTERS.at, yaw: yawOf(CITY_LETTERS.bearing), range: LETTERS_RANGE_M, phase: 0, built: null, build: () => this.assemble(CITY_LETTERS.id, cityLetters(), null, null) });
-    if (lizardsOn()) this.icons.push({ id: LIZARD_BED.id, at: LIZARD_BED.at, foot: LIZARD_BED.at, yaw: 0, range: LIZARD_RANGE_M, phase: 0, built: null, build: () => this.assemble(LIZARD_BED.id, lizardGarden(), null, null) });
+    if (lizardsOn()) this.icons.push({ id: LIZARD_BED.id, at: LIZARD_BED.at, foot: LIZARD_BED.at, yaw: 0, range: LIZARD_RANGE_M, phase: 0, built: null, steps: lizardGardenSteps(), build: () => { throw Error('built in steps'); } });
     if (playPlacesOn()) for (const p of PLAY_PLACES) for (const part of p.parts) {
       const at = offsetFrom(p.origin[0], p.origin[1], ...part.foot), id = `${p.id}/${part.id}`;
       this.icons.push({ id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null, build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); } });
@@ -128,7 +130,7 @@ export class StreetIconLayer {
     if (restand) this.stoodAt = seconds;
     for (const i of this.icons) {
       const near = !!v && Math.hypot((i.at[0] - v[0]) * 111320 * Math.cos(i.at[1] * Math.PI / 180), (i.at[1] - v[1]) * 111250) <= i.range;
-      if (near && !i.built && !building) { building = true; i.built = i.build(); this.scene.add(i.built.group); this.place(i); this.debug.built++; }
+      if (near && !i.built && !building) { building = true; i.built = this.make(i); if (i.built) { this.scene.add(i.built.group); this.place(i); this.debug.built++; } }
       if (!i.built) continue;
       if (near && restand) this.stand(i);
       // Nothing is shown at a guessed height while its ground is still loading (rendererShared/knownGround.ts).
@@ -140,6 +142,15 @@ export class StreetIconLayer {
     if (building) this.cameraMap.triggerRepaint?.();
     Object.assign(this.debug, { drawn, triangles });
     return drawn;
+  }
+  /** The model, or null while a stepped one still has parts to make. */
+  private make(i: Icon): Built | null {
+    if (!i.steps) return i.build();
+    for (const until = performance.now() + STEP_MS; ;) {
+      const r = i.steps.next();
+      if (r.done) return this.assemble(i.id, r.value, null, null);
+      if (performance.now() >= until) return null;
+    }
   }
   private place(i: Icon): void {
     const p = this.mercator.MercatorCoordinate.fromLngLat(i.at, 0), g = i.built!.group;

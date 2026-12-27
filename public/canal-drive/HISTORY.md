@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Ramps, tunnels and deck edges come planned with the ready-made ground (2026-12-26)
+
+- **Why:** planning a cell's ramps and tunnels, and reading the edges of its bridge decks from the road survey, were the longest jobs of a ride on the page (0.6-1.0 s and 0.5 s of 25 s at phone size), although they come out the same every time.
+- **What:** the builder of the ready-made ground also writes `<cell>.plan.all` (`cellPlan.ts`; 0.1 to 40 KB). The page reads it (`GroundStore.plansFrom`, `FinishedGround.plan`) under the same rules as the surfaces: built from this ground code and data, with these settings. Missing or refused: planned here as before.
+- **Checked:** seven cells in the centre prepared with and without the files: 209 decks and 52 ramps and tunnels equal in every number. In the same lab ride both jobs are gone, and most of the relief they read.
+- **Next of the same kind:** the decks of OSM bridges (`waydecks-*`) and the openings under them (`openings-*`), together about 1 s of that ride; harder, because one cell's plan reads what the last one placed.
+
+## Fewer long frames while the city arrives (2026-12-26)
+
+- **Why:** the same report ("very stuttery"). The recorder's list of a 25 s ride at phone size from the Singel to the Leidseplein, after the per-frame work was cut.
+- **Lizards on the Leidseplein:** the model was made in one frame, 0.3 s. It is made one lizard at a time, 3 ms a frame (`lizardGardenSteps`, `steps` of a street icon); the shapes and shading are the same to the last bit. Every other street object takes 31 ms or less in one go.
+- **Tunnel and ramp planning** (`tunnels.ts` `scanSide`): the cheap height test comes before the search for a neighbouring road, and that search asks a segment's box first. 1.0 s down to 0.6-0.7 s of the ride, same cuts (300 random scans compared). It was still the largest single item: see above.
+- **Openings in walls behind models:** whether a model may show is asked every frame; the ids of each list of buildings are now read once (`idsIn`).
+
+## The phone test says why it stutters (2026-12-26)
+
+- **Why:** David, on build 7772706: "iPhone ride is very stuttery". No simulator and no cloud browser has the iPhone's graphics chip, and Safari gives a page no profiler.
+- **What:** `phone-test` has "It stutters: find out why": four rides of 25 s at a rider's speed: from above as it is, with plain leaf edges, with one pixel a point, and from the saddle (`STUTTER` in `phoneTest/model.ts`).
+- **Reading it:** every finished ride now sends `why` (`phoneTest/why.ts`), from the game's own hitch recorder: our work per frame (half of the frames / 95 in 100), the slow frames by class, the costliest causes, what arrived. Smooth only with the coarse picture: the graphics chip is the limit. `node scripts/phone-test/results.mjs` prints it.
+- **Lab rides:** use the speed of a rider, 218 px/s (0.62 of the top speed, 60 m/s on the map), not a cyclist's: earlier rides at 20 px/s hid most of what arrives.
+
 ## Less work in every frame of a ride (2026-12-26)
 
 - **Why:** David, on the iPhone: "game still hitches a bit". A recorded ride at phone size showed no single culprit: many small jobs, and the clearing up of short-lived data.
