@@ -22,7 +22,13 @@ const index = { stepM: 1, tileSizeM: 4, samples: 4, predictor: 'dx' } as unknown
 
 // new Uint8Array(bytes) copies (Buffer.slice would share zlib's pool buffer, junk after the data).
 const okResponse = (bytes: Uint8Array) => ({ ok: true, status: 200, arrayBuffer: async () => new Uint8Array(bytes).buffer });
-const flush = async (n = 100) => { for (let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); };
+const flush = async (n: number) => { for (let i = 0; i < n; i++) await new Promise(r => setImmediate(r)); };
+/** Waits for the first reply, however slow the machine (gunzip runs on another thread), then a little for a second one. */
+const answered = async (replies: readonly unknown[]) => {
+  const until = Date.now() + 10_000;
+  while (!replies.length && Date.now() < until) await new Promise(r => setTimeout(r, 1));
+  await flush(5);
+};
 const withFetch = async (impl: unknown, fn: () => Promise<void>) => {
   const g = globalThis as { fetch?: unknown }, saved = g.fetch;
   g.fetch = impl;
@@ -33,7 +39,7 @@ test('answerRelief: a plain tile decodes to the hand-worked heights and posts th
   const replies: ReliefReply[] = [], transfers: Transferable[][] = [];
   await withFetch(async () => okResponse(PLAIN), async () => {
     answerRelief({ type: 'relief', id: 42, url: 'tiles/0_0.bin', index, entry: [0, 0, 1] }, (r, t) => { replies.push(r); transfers.push(t); });
-    await flush();
+    await answered(replies);
   });
   assert.equal(replies.length, 1);
   assert.equal(replies[0].type, 'relief');
@@ -51,7 +57,7 @@ test('answerRelief: a gzipped tile is gunzipped first and decodes to the same he
   assert.equal(gz[0], 0x1f); assert.equal(gz[1], 0x8b); // gzip magic, so gunzipMaybe takes the stream path
   await withFetch(async () => okResponse(gz), async () => {
     answerRelief({ type: 'relief', id: 7, url: 'tiles/0_0.bin.gz', index, entry: [0, 0, 1] }, r => { replies.push(r); });
-    await flush();
+    await answered(replies);
   });
   assert.equal(replies.length, 1);
   assert.deepEqual([...replies[0].heights!].map(v => v.toFixed(2)), EXPECTED);
@@ -64,7 +70,7 @@ test('answerRelief: only the 1f 8b pair is gzip magic; 00 8b is decoded as a pla
   const replies: ReliefReply[] = [];
   await withFetch(async () => okResponse(odd), async () => {
     answerRelief({ type: 'relief', id: 11, url: 'tiles/0_0.bin', index, entry: [0, 0, 1] }, r => { replies.push(r); });
-    await flush();
+    await answered(replies);
   });
   assert.equal(replies.length, 1);
   assert.equal(replies[0].error, undefined);
@@ -75,7 +81,7 @@ test('answerRelief: an !ok response becomes an error reply with no heights', asy
   const replies: ReliefReply[] = [];
   await withFetch(async () => ({ ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(0) }), async () => {
     answerRelief({ type: 'relief', id: 8, url: 'tiles/9_9.bin', index, entry: [9, 9, 1] }, r => { replies.push(r); });
-    await flush();
+    await answered(replies);
   });
   assert.equal(replies.length, 1);
   assert.equal(replies[0].heights, undefined);
@@ -86,7 +92,7 @@ test('answerRelief: a network throw becomes an error reply carrying the message'
   const replies: ReliefReply[] = [];
   await withFetch(async () => { throw new Error('dns'); }, async () => {
     answerRelief({ type: 'relief', id: 9, url: 'tiles/0_0.bin', index, entry: [0, 0, 1] }, r => { replies.push(r); });
-    await flush();
+    await answered(replies);
   });
   assert.equal(replies.length, 1);
   assert.equal(replies[0].error, 'dns');
@@ -260,7 +266,7 @@ test('answerRelief: gzip magic with broken data after it gives one error reply w
   const replies: ReliefReply[] = [];
   await withFetch(async () => okResponse(broken), async () => {
     answerRelief({ type: 'relief', id: 77, url: 'tiles/x.bin.gz', index, entry: [0, 0, 1] }, r => { replies.push(r); });
-    await flush();
+    await answered(replies);
   });
   assert.equal(replies.length, 1);
   assert.equal(replies[0].id, 77);
