@@ -137,7 +137,7 @@ export class Sculptures {
 
   /** The participant to register in the shared frame. Order after the landmarks (20) so hiding the hand model wins. */
   participant(): FrameParticipant {
-    return { root: this.root, beforeRender: ctx => this.beforeRender(ctx) };
+    return { root: this.root, lateRoot: () => this.root, beforeRender: ctx => this.beforeRender(ctx) };
   }
 
   attach(frame: any, order = 25): void {

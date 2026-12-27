@@ -202,7 +202,7 @@ export class TerraceLayer {
     this.clipFromLocal = new THREE.Matrix4(); this.frustum = new THREE.Frustum();
     this.rebuilds = new RebuildCoalescer(() => this.rebuild(), undefined, extrasRebuildSync());
     this.unregister = opts.sharedFrame?.register('terraces', {
-      root: this.scene,
+      root: this.scene, lateRoot: () => this.scene,
       mercatorFromLocal: () => this.transform.elements,
       beforeRender: (ctx: any) => {
         const on = this.debug.ready && !this.suspended && ctx.zoom >= MIN_ZOOM;

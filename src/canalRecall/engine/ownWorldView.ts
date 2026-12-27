@@ -533,6 +533,8 @@ export class OwnWorldView implements WorldViewOracles {
     // Once the cold-start hold is armed (holdRidePose), and until the loading screen goes, it owns the ground question: settle.ts's 300 m box, judged at
     // the racing pose, held 5/5 cold desktop starts to the 6 s cap with no ground cell built (R5-B2 #261).
     for (const [name, busy] of settleChecks(this)) this.cameraMap.addIdleCheck(name, name === 'ownGround' ? () => (this.startHoldOwnsGround() ? false : busy()) : busy);
+    // Something new waits for its shader (rendererShared/lateParts.ts): the picture is not whole yet.
+    this.cameraMap.addIdleCheck('lateParts', () => !!this._sharedFrame?.late?.held);
     // ?startSettle=0 registers nothing here: the hold is today's settleChecks alone (startSettle.ts).
     if (this.startSettleOn) this.cameraMap.addIdleCheck('startSettle', () => this.startSettleBusy());
     // Lane S1 (#313): under the loading screen, no stand-in (far prisms where a baked cell is still coming, a runtime
