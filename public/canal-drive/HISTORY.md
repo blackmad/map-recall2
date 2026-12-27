@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## An arrow on the road shows which way you go (2026-12-27)
+
+- **Why:** David: "it's not clear that you're going straight unless you hit a turn button", and "I don't love the idea of pausing at every intersection". Of three drawn ways (painted arrow, a straight-on button, a sign of the crossing) he picked the arrow.
+- **What:** with the turn buttons, a white arrow lies on the road before each crossing. It points straight on, bends into the side street as soon as a turn is pressed, and points both ways where the street ends and the bike waits. The bike never stops for it.
+- **How:** `roadArrow.ts` rides ahead with the street-following controller itself (`streetFollow.ts`), nothing pressed, so the arrow cannot name another way than the bike takes; `check-street-follow.ts` holds it to that on rides at twelve places.
+  It is paint: laid once per crossing and ridden over, built again only when it bends. `ownGround/roadArrowMesh.ts` drapes it over the road and bridges. From above it shows through the trees; close behind the bike it does not.
+- **What the first films showed:** on the Reguliersgracht the point of the arrow lay behind the hump of the quay, so a straight arrow ends on the crest; and it ran straight on over the water where the quay ends, because
+  the bike was thought to roll further than it does. It now brakes and speeds up as `car.js` does.
+- **Beside it:** a goal of one long word (Rembrandtmonument) made the goal sign grow over the map; its type now gets smaller (`GoalPlate.tsx`).
+- It carries no street name, because the street ahead may be the question. `?roadArrow=0` turns it off.
+
 ## Shop doors that hung over the pavement (2026-12-26)
 
 - **Fault** (ride note 08727ce5, "Is there something weird about the door? Is it floating?"): the floor of a shop's room stands up to 0.16 m over the pavement behind the window's riser and runs on through the

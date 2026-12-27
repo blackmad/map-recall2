@@ -51,6 +51,9 @@ export interface Vehicle extends WorldPoint {
   /** Street following's queued turn and junction wait, for the HUD pad;
    *  null outside 'street' control. */
   readonly streetFollowView?: Omit<import('./collaborators').StreetPadView, 'buttons'> | null;
+  /** Street following itself, for the painted arrow ahead (roadArrow.ts). */
+  readonly streetFollowState?: import('../streetFollow').StreetFollowState | null;
+  maxSpeed?: number;
 }
 
 /** Construction, canvas and per-frame state that every subsystem uses. */

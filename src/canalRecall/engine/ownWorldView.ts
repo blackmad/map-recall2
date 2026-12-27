@@ -38,6 +38,7 @@ import { censusGrid, coveredFrameMs, startHoldEnabled, startHoldFramesEnabled, s
 import { cellBounds, cellKeyOf, cellOf, parseCellKey } from '../world/cellGrid';
 import { isTouchPointer, START_SETTLE_GROUND_RADIUS_M, START_SETTLE_LEGACY_CAP_MS, StartSettleHold, startSettleCoveredFrameMs, startSettleGates, startSettleCapMs, startSettleEnabled, type StartSettleStep } from './startSettle';
 import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercatorY, lngOfMercatorX, latOfMercatorY } from './cameraMap';
+import type { RoadArrowView } from '../roadArrow';
 import { GameCameraSolver, lngLatToWorld, worldToLngLat, type GameCamera, type LoaderFrame } from './gameCamera';
 import { BIKE_REAL_SCALE, bikeViewDistanceScale } from '../game/vehicleZoomScale';
 import { clearCamera, sightlineBlocker, clearanceResidents, residentIndex } from './cameraClearance';
@@ -187,6 +188,9 @@ export const UNIMPLEMENTED = [
 ] as const;
 
 type Vehicle = any;
+
+/** How much of the painted arrow shows through the trees over it, seen from above. */
+const ROAD_ARROW_GHOST = 0.45;
 
 export class OwnWorldView implements WorldViewOracles {
   readonly engine = 'own' as const;
@@ -2375,6 +2379,17 @@ export class OwnWorldView implements WorldViewOracles {
     this.groundRoute(routePath.map(p => worldToLngLat(p.x, p.y, loader)));
   }
   private groundRoute(coords: [number, number][] | null): void { this.ownGroundState.route = coords; this._ownGround?.setRoute(coords); }
+  /** The painted arrow before the next crossing (roadArrow.ts): a new shape only when its version changes. */
+  setRoadArrow(view: RoadArrowView | null, loader: LoaderFrame): void {
+    if (!loader || loader._lastCenterLat == null || !this._ownGround?.setRoadArrow) return;
+    if (!view) { if (this.roadArrowVersion >= 0) { this.roadArrowVersion = -1; this._ownGround.setRoadArrow(null); } return; }
+    if (view.version !== this.roadArrowVersion) {
+      this.roadArrowVersion = view.version;
+      this._ownGround.setRoadArrow(view.paths.map(path => path.map(p => worldToLngLat(p.x, p.y, loader))));
+    }
+    this._ownGround.fadeRoadArrow(view.opacity, this.camView === 'chase' ? ROAD_ARROW_GHOST : 0);
+  }
+  private roadArrowVersion = -1;
   private buildingsRouteRef: unknown = null;
   private buildingsRoute: [number, number][] | null = null;
 

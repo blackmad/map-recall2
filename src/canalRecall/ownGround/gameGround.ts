@@ -69,6 +69,7 @@ import { inTouchRing, inViewSector, residentRadius, TOUCH_SECTOR_KEEP_DEG, TOUCH
 import { anyPiece, piecesCover, piecesFor, piecesSpare, pieceTileGrid, PIECES_LOAD, PIECES_NEED, PIECES_SEEN, type Pieces } from './cellPieces.js';
 import { farBlockCells, farBlocksWithin, farRadiusM, horizonReachM, FAR_KEEP_M, FAR_STEP_M, type BuiltFar } from './farRing.js';
 import { LIFT, routeRibbon } from './streets.js';
+import { ROAD_ARROW, roadArrowMesh } from './roadArrowMesh.js';
 import { RouteCentre } from '../routing/routeCentre.js';
 import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
@@ -477,6 +478,8 @@ const NO_CELLS: ReadonlySet<string> = new Set();
 /** A phone's page keeps every square of heights whose middle is this near, metres. */
 const TOUCH_RELIEF_KEEP_M = 1500;
 const RADIUS_M = 1400;
+const ROAD_ARROW_OPACITY = 0.94;
+const ROAD_ARROW_RIM_OPACITY = 0.5;
 /** Cell tiles per side (OwnGroundOptions.tiles), and the smallest layer worth cutting (fewer draw calls for the rest). */
 const CELL_TILES = 3;
 const TILE_MIN_TRIANGLES = 4000;
@@ -628,8 +631,9 @@ export class OwnGround {
   private basemapHidden = false;
   /** clip ← local of the last main pass (for lifting canvas overlays onto the surface). */
   private clipFromLocal: Float64Array | null = null;
-  private overlays: { route: any; casing: any; highlight: any; destination: any } = { route: null, casing: null, highlight: null, destination: null };
+  private overlays: { route: any; casing: any; highlight: any; destination: any; arrow: any; arrowRim: any; arrowGhost: any } = { route: null, casing: null, highlight: null, destination: null, arrow: null, arrowRim: null, arrowGhost: null };
   private routeLine: Vec2[] | null = null;
+  private arrowLines: Vec2[][] | null = null;
   /** Moves the drawn line to the middle of the surveyed street (routing/routeCentre.ts); `load` gives it the extract. */
   private routeCentre = new RouteCentre();
   private highlightLines: Vec2[][] | null = null;
@@ -1667,6 +1671,10 @@ export class OwnGround {
     M.route = overlay('#38BDF8', 6, { transparent: true, opacity: 0.9, depthWrite: false, fog: false });
     M.highlight = overlay('#38BDF8', 7, { transparent: true, opacity: 0.96, depthWrite: false });
     M.destination = overlay('#f97316', 7, { transparent: true, opacity: 0.85, depthWrite: false });
+    // The painted arrow before a crossing: road paint, but clear of haze and night, because the rider steers by it.
+    M.roadArrowRim = overlay('#10181d', 7, { transparent: true, opacity: ROAD_ARROW_RIM_OPACITY, depthWrite: false, fog: false });
+    M.roadArrow = overlay('#ffffff', 8, { transparent: true, opacity: ROAD_ARROW_OPACITY, depthWrite: false, fog: false });
+    M.roadArrowGhost = overlay('#ffffff', 8, { transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false, visible: false });
     Object.assign(this.base, M);
   }
 
@@ -1742,7 +1750,7 @@ export class OwnGround {
     if (on === this.groundTransparent) return;
     this.groundTransparent = on;
     const all = new Set<any>();
-    for (const [layer, m] of Object.entries(this.base)) if (!['routeCasing', 'route', 'highlight', 'destination'].includes(layer)) all.add(m);
+    for (const [layer, m] of Object.entries(this.base)) if (!['routeCasing', 'route', 'highlight', 'destination', 'roadArrow', 'roadArrowRim', 'roadArrowGhost'].includes(layer)) all.add(m);
     for (const r of [...this.resident.values(), ...this.patches.values()]) {
       for (const m of r.materials) all.add(m);
       for (const f of r.fade?.meshes ?? []) all.add(f.clone);
@@ -2272,6 +2280,33 @@ export class OwnGround {
     this.overlayDirty = true; this.host.repaint();
   }
 
+  /** The painted arrow before the next crossing (roadArrow.ts), one line or two (lng/lat), or null. Its own mesh: it bends often. */
+  setRoadArrow(lines: readonly (readonly LngLat[])[] | null): void {
+    this.arrowLines = lines?.length ? lines.map(l => l.map(p => toLocal(p[0], p[1]))) : null;
+    if (this.ready) this.rebuildRoadArrow();
+    this.host.repaint();
+  }
+
+  /** `ghost`: 0..1, how much of it shows through the trees over it (the view from above, where they hide the road). */
+  fadeRoadArrow(opacity: number, ghost = 0): void {
+    const { roadArrow, roadArrowRim, roadArrowGhost } = this.base;
+    if (!roadArrow || (roadArrow.userData.shown === opacity && roadArrow.userData.ghost === ghost)) return;
+    Object.assign(roadArrow.userData, { shown: opacity, ghost });
+    roadArrowGhost.opacity = ghost * opacity;
+    roadArrowGhost.visible = ghost > 0;
+    roadArrow.opacity = ROAD_ARROW_OPACITY * opacity;
+    roadArrowRim.opacity = ROAD_ARROW_RIM_OPACITY * opacity;
+    this.host.repaint();
+  }
+
+  private rebuildRoadArrow(): void {
+    const lines = this.arrowLines ?? [], H = this.store.surface.height;
+    this.setOverlay('arrowRim', roadArrowMesh(lines, H, LIFT.route + 0.015, ROAD_ARROW.casing), this.base.roadArrowRim, 7);
+    const paint = roadArrowMesh(lines, H, LIFT.route + 0.025);
+    this.setOverlay('arrow', paint, this.base.roadArrow, 8);
+    this.setOverlay('arrowGhost', paint, this.base.roadArrowGhost, 9);
+  }
+
   private rebuildOverlays(): void {
     this.overlayDirty = false;
     this.overlayRevision = this.surfaceRevision;
@@ -2288,6 +2323,7 @@ export class OwnGround {
       ring = m;
     }
     this.setOverlay('destination', ring, this.base.destination, 6);
+    this.rebuildRoadArrow();
   }
 
   /** Polyline pieces within the resident radius (the rest is drawn when we get there). */

@@ -13,6 +13,7 @@ import {
   STREET_TURN_RATE, type FollowContact, type StreetFollowButtons,
 } from '../src/canalRecall/streetFollow';
 import { stepCameraYaw, CAMERA_YAW_DEFAULT } from '../src/canalRecall/cameraYaw';
+import { bikeSpeed, keptOnRoad, offRoad, planRoadArrow, RoadArrow, type ArrowPoint } from '../src/canalRecall/roadArrow';
 import { alignmentSpeedScale, normalizeAngle, turnToward, dpadLayout, isInsideDpad, streetPadButtonAt, CARD_STRIP } from '../src/canalRecall/touchControls';
 import { buildRoadSpatialIndex, contactsAt, roadsNear } from '../src/canalRecall/routing/roadSurface';
 import { buildRoadSegments, projectToWorld, type OsmWay } from '../src/canalRecall/osm/roadProjection';
@@ -372,6 +373,47 @@ function ride(w: ReturnType<typeof world>, from: [number, number], toward: [numb
   return { finalName: w.nameAt(x, y, heading), maxExcess, seconds, headingReversals: reversals, maxCameraRate, cameraTravel, moved: Math.hypot(x - a.x, y - a.y), waitedBeforePress };
 }
 
+/**
+ * The painted arrow (roadArrow.ts) against the ride itself: ride on from a spot and hold every arrow to its word, i.e. the
+ * bike passes over the arrow's far end. With `turns` a side is pressed at every other arrow. Returns the arrows kept and broken.
+ */
+function arrowsKept(w: ReturnType<typeof world>, from: { x: number; y: number }, heading: number, seconds: number, turns: boolean): { kept: number; broken: string[]; ms: number; plans: number } {
+  let { x, y } = from, state = riding(), speed = 160, press = 0, pressSide = 1, n = 0, ms = 0, plans = 0;
+  const arrow = new RoadArrow(), dt = 1 / 60, maxSpeed = 351;
+  let promise: { x: number; y: number; at: ArrowPoint; best: number } | null = null;
+  const out = { kept: 0, broken: [] as string[] };
+  const settle = () => { if (promise) { if (promise.best < 14) out.kept++; else out.broken.push(`from ${promise.x.toFixed(0)},${promise.y.toFixed(0)} to ${promise.at.x.toFixed(0)},${promise.at.y.toFixed(0)}: missed by ${promise.best.toFixed(0)} px`); promise = null; } };
+  for (let t = 0; t < seconds; t += dt) {
+    const buttons = { ...none, left: press > 0 && pressSide < 0, right: press > 0 && pressSide > 0 };
+    press -= dt;
+    const step = stepStreetFollow(state, buttons, { heading, speed, contacts: w.contacts(x, y), dt, probe: w.contacts });
+    state = step.state;
+    const c = step.command;
+    const t0 = performance.now();
+    const view = arrow.step({ x, y, heading, speed, maxSpeed }, state, w.contacts, dt);
+    ms += performance.now() - t0; plans++;
+    // The first sight of an arrow is its promise; one that the rider changes by pressing is a new one.
+    const end = view && view.paths.length === 1 && view.opacity > 0.9 ? view.paths[0][view.paths[0].length - 1] : null;
+    if (end && !promise) {
+      n++;
+      if (turns && n % 2 && !state.queuedTurn && state.turning == null) { press = 0.2; pressSide = -pressSide; }
+      else if (press < -0.5) promise = { x, y, at: end, best: Infinity };
+    }
+    if (promise) {
+      promise.best = Math.min(promise.best, Math.hypot(x - promise.at.x, y - promise.at.y));
+      if (promise.best < 14 || Math.hypot(x - promise.x, y - promise.y) > 300) settle();
+    }
+    if (c.awaitingChoice && Math.abs(speed) < 1 && press < -0.5) { press = 0.2; pressSide = -pressSide; promise = null; }
+    else if (c.speedFraction === 0 && Math.abs(speed) < 1) break;
+    let cruise = c.speedFraction;
+    if (c.targetHeading != null) { cruise *= alignmentSpeedScale(c.targetHeading - heading); heading = turnToward(heading, c.targetHeading, STREET_TURN_RATE * dt); }
+    speed = c.awaitingChoice && offRoad(w.contacts(x, y)) ? 0 : bikeSpeed(speed, maxSpeed * cruise, c.brake, dt);
+    x += Math.cos(heading) * speed * dt; y += Math.sin(heading) * speed * dt;
+    ({ x, y } = keptOnRoad(w.contacts(x, y), x, y));
+  }
+  return { ...out, ms, plans };
+}
+
 const summary: string[] = [];
 const report = (label: string, r: Ride) => summary.push(`${label}: on ${r.finalName}, max excess ${r.maxExcess.toFixed(1)} px, camera ≤${(r.maxCameraRate * 180 / Math.PI).toFixed(0)}°/s travel ${(r.cameraTravel * 180 / Math.PI).toFixed(0)}°, heading reversals ${r.headingReversals}`);
 
@@ -498,6 +540,41 @@ const report = (label: string, r: Ride) => summary.push(`${label}: on ${r.finalN
   const hold = ride(w, spawn, north, { right: true }, 4, 1.2, '', opts);
   report('Polonceaukade spawn, right held 1.2 s', hold);
   assert.ok(hold.moved > 150 && hold.finalName === 'Polonceau-kade', `holding right still goes (${hold.moved.toFixed(0)} px)`);
+}
+
+{
+  // Reguliersgracht at the Keizersgracht, at a phone's own speed: the quay ends there, so the arrow points both ways. It ran
+  // straight on over the water (first film of the arrow, 27 Dec 2026), because the bike was thought to roll on past the cross street.
+  const spot: [number, number] = [52.36302, 4.89581], w = world(spot), at = w.toWorld(spot[0], spot[1]);
+  for (const ridden of [0, 20, 40]) {
+    const plan = planRoadArrow({ x: at.x, y: at.y - ridden, heading: -Math.PI / 2, speed: 206, maxSpeed: 332 }, riding(), w.contacts);
+    assert.equal(plan?.paths.length, 2, `both ways on the Reguliersgracht, ${ridden} px on`);
+  }
+}
+
+{
+  // The painted arrow keeps its word: rides on from spots all over the city, nothing pressed and with turns pressed.
+  const spots: [number, number][] = [[52.37368, 4.88333], [52.36640, 4.88830], [52.35780, 4.88930], [52.36130, 4.90780], [52.37900, 4.88300],
+    [52.36800, 4.86500], [52.35400, 4.85300], [52.38800, 4.87300], [52.36300, 4.93200], [52.33900, 4.89000], [52.38100, 4.63000 + 0.21], [52.31500, 4.95500]];
+  let kept = 0, plans = 0, ms = 0;
+  const broken: string[] = [];
+  for (const spot of spots) {
+    const w = world(spot, 500), at = w.toWorld(spot[0], spot[1]);
+    for (let k = 0; k < 6; k++) {
+      const x = at.x + Math.cos(k * 2.1) * (k * 90), y = at.y + Math.sin(k * 2.1) * (k * 90);
+      const under = w.contacts(x, y).sort((p, q) => p.dist - q.dist)[0];
+      if (!under || under.dist > under.width) continue;
+      for (const turns of [false, true]) {
+        const r = arrowsKept(w, { x, y }, under.angle + (k % 2 ? Math.PI : 0), 25, turns);
+        kept += r.kept; plans += r.plans; ms += r.ms;
+        broken.push(...r.broken.map(b => `${spot.join(',')} spot ${k}${turns ? ' with turns' : ''}: ${b}`));
+      }
+    }
+  }
+  summary.push(`painted arrow: ${kept} kept, ${broken.length} broken, ${(ms / plans).toFixed(3)} ms a frame`);
+  if (process.env.SF_ARROWS) console.log(broken.join('\n'));
+  assert.ok(kept > 150, `enough arrows ridden (${kept})`);
+  assert.ok(broken.length <= 0.03 * kept, `arrows not kept: ${broken.length} of ${kept + broken.length}\n${broken.join('\n')}`);
 }
 
 console.log(summary.join('\n'));

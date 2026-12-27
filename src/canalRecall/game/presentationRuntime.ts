@@ -13,6 +13,7 @@ import { holdProgress } from './loadProgress';
 import { clearCanvas2d } from '../clearCanvas2d';
 import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
 import { hidesOffView } from './offView';
+import { RoadArrow, roadArrowOn, type RoadArrowView } from '../roadArrow';
 import {
   computeRouteRibbon,
   idealRouteLength,
@@ -900,6 +901,24 @@ export class GamePresentationRuntime {
 
   _sightline?: SightlineView;
   _sightlineAt?: number;
+
+  /** The painted arrow before the next crossing: which way the bike goes unless a turn is pressed (roadArrow.ts). `?roadArrow=0`: none. */
+  _layRoadArrow(player: Vehicle, riding: boolean): void {
+    if (!this.vectorMap.setRoadArrow) return;
+    const now = performance.now(), dt = Math.min(0.1, (now - (this._roadArrowAt ?? now)) / 1000);
+    this._roadArrowAt = now;
+    const { track } = this, follow = riding && this.controlMode === 'street' && this.state === GameState.RACING && roadArrowOn() ? player.streetFollowState : null;
+    const arrow = this._roadArrow ??= new RoadArrow();
+    if (!follow || !track?.getRoadContacts) { arrow.clear(); this._roadArrowView = null; }
+    else {
+      this._roadArrowView = arrow.step({ x: player.x, y: player.y, heading: player.angle, speed: player.speed, maxSpeed: player.maxSpeed ?? 260 },
+        follow, (x, y) => track.getRoadContacts!(x, y), dt);
+    }
+    this.vectorMap.setRoadArrow(this._roadArrowView, this.osmLoader);
+  }
+  _roadArrow?: RoadArrow;
+  _roadArrowView?: RoadArrowView | null;
+  _roadArrowAt?: number;
   // deliveryRuntime.ts (installDelivery)
   _delivery?: DeliveryRound | null;
   declare _deliveryTick: () => void;
@@ -1065,6 +1084,7 @@ export class GamePresentationRuntime {
     // Free Ride has no route: its finish point is plumbing (freeRide.ts).
     const free = !!this.freeRide;
     this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
+    this._layRoadArrow(player, pitched && showBike);
     // While a question is open this is the feature being asked about; for the
     // answer hold it is the feature just answered, so a miss shows where the
     // right one runs.
@@ -1333,7 +1353,8 @@ export class GamePresentationRuntime {
       if (this.controlMode === 'street') {
         const follow = this.player?.streetFollowView ?? null;
         const marker = follow?.turnMarker;
-        if (marker) {
+        // The painted arrow already bends into the street to be taken.
+        if (marker && !this._roadArrowView) {
           // Pointing down the street to be taken, in screen terms (the map may
           // be turned and tilted). No label: the street may be the question.
           const at = this.camera.worldToScreen(marker.x, marker.y);
