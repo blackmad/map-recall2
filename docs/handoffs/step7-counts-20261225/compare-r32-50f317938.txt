@@ -1,0 +1,39 @@
+50f317938 fails 25 (799: 30 on 80; c19b127a4: 25)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -4_-3 deckless: 1457, ceiling 1452
+FAIL -4_-4 shard: 190, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 8_-8 steep: 890, ceiling 887
+
+799 fails now passing:
+-10_-3 cut: -1_-4 shard: -1_5 hanging: -4_0 gap: -5_2 gap: -6_2 gap: 0_3 shard: 2_-8 steep: 2_2 shard: 3_-1 cut: 4_-6 cut: 
+Changed vs c19b127a4:
+3c3,4
+< FAIL -13_6 cut: 592, ceiling 540
+---
+> FAIL -13_6 cut: 591, ceiling 540
+> FAIL -4_-3 deckless: 1457, ceiling 1452
+11c12
+< FAIL 0_2 shard: 7, ceiling 1
+---
+> FAIL 0_2 shard: 15, ceiling 1
+13,15c14
+< FAIL 1_-3 shard: 43, ceiling 35
+< FAIL 1_3 shard: 50, ceiling 47
+< FAIL 2_-4 steep: 4715, ceiling 4712
+---
+> FAIL 1_-3 shard: 44, ceiling 35
+20c19
+< FAIL 4_-9 steep: 2993, ceiling 2850
+---
+> FAIL 4_-9 steep: 2996, ceiling 2850
+22c21
+< FAIL 5_-1 steep: 3443, ceiling 3317
+---
+> FAIL 5_-1 steep: 3441, ceiling 3317
+25a25
+> FAIL 8_-8 steep: 890, ceiling 887
+counter sums vs c19b127a4: {'mismatch': -2, 'deckless': -28, 'steep': -21, 'cut': -88, 'hole': -3, 'gap': -7, 'hanging': 1, 'shard': -13}
+biggest moves: [(-28, '-1_-4', 'steep'), (-24, '-4_2', 'deckless'), (-14, '-1_-4', 'cut'), (-13, '1_-5', 'cut'), (11, '-4_-3', 'deckless'), (11, '0_2', 'cut'), (-11, '1_2', 'cut')]
