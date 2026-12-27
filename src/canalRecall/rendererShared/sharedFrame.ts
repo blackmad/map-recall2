@@ -46,6 +46,7 @@ import { updateDrawnWorld, type WorldNode } from './drawnWorld.js';
 import { coverPauseFlag, MapCoverWatch, RESUME_DEFERRED_COMPILE_MS, RESUME_WARMUP_HOLD_MS } from './mapCover.js';
 import { PRECOMPILE_STEP_MS } from './compileBudget.js';
 import { LateParts } from './lateParts.js';
+import { firstVertexProvokes } from './provokingVertex.js';
 import { disposeShadowPrimer, shadowPrimer } from './shadowPrimer.js';
 import { installDepthIgnoresInstanceColor } from './depthInstanceColor.js';
 
@@ -343,6 +344,9 @@ export class SharedFrame {
     else this.map.on?.('style.load', reattach);
   }
 
+  /** Whether the first corner gives a triangle its flat values (provokingVertex.ts); Safari then copies no index lists. */
+  firstVertex = false;
+
   /** The renderer exists: attach new participants, or after a restore let every participant rebuild. */
   private rendererReady(): void {
     const g = globalThis as { __canalPerf?: Record<string, unknown> };
@@ -352,6 +356,8 @@ export class SharedFrame {
       shaderErrors: () => this.shaderErrors(),
       rendererInfo: () => { const m = this.renderer?.info?.memory; return m ? { geometries: m.geometries, textures: m.textures } : null; },
     });
+    const gl = this.renderer.getContext?.();
+    this.firstVertex = !!gl && firstVertexProvokes(gl);
     const debug = this.renderer.debug;
     if (debug && !debug.onShaderError?.__counted) {
       // Replaces three's report (which also prints source context) with the info logs, counted.

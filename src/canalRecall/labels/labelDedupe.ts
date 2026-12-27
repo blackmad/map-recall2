@@ -49,8 +49,8 @@ const PLACE_WORDS = new Set([
 
 /** Lower-case words without accents, punctuation or the possessive 's. */
 export function nameWords(name: string): string[] {
-  return name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-    .replace(/['’]s\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  return name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/['\u2019]s\b/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 }
 
 /** The name normalised whole, for same-name tests. */

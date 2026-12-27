@@ -150,7 +150,7 @@
   var LANDMARK_CHOICE_COUNT = 4;
   var FILLER_MAX_M = 900;
   function nameKey(name) {
-    return name.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
   function inViewCone(rider, point, radiusPx, halfCone = LANDMARK_QUESTION_HALF_CONE) {
     const dx = point.x - rider.x, dy = point.y - rider.y;
@@ -2430,7 +2430,7 @@
     "hof"
   ];
   function normaliseSpoilerName(name) {
-    return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
   function buildSpoilerIndex(names) {
     const index = /* @__PURE__ */ new Set();
