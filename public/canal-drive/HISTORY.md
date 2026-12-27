@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The riding screen looks like the street (2026-12-27)
+
+- **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.
+- **What:** the rules are in DESIGN.md, "The riding screen". Signs, goal, map, question, answers, notices, pause, arrival and help follow them.
+- **The pictures** are drawn in advance from the game's own city by `scripts/place-pictures/build.ts` (Node, no browser; `--publish` lays them on sheets of twelve, because the host takes 20,000 files). A building stands alone, turned to the street it is named after; bridges, canals, streets, squares and parks keep a square of ground. The drawer is `nodeFrame/scene.ts` with a `part`: which houses, which models, how far the ground goes.
+- **More** is on every card that has more to tell. It opens the card upwards: the told fact first, then the rest, then the link. Pull down or tap to close.
+- **Tried and dropped:** sentences straight on the picture without a plate (the street behind is never dark enough everywhere), coloured toy buttons, houses on a slab of their street (David: "why is it drawing it with the ground?").
+
 ## The phone test compares the views (2026-12-26)
 
 - **Why:** a low camera behind the bike is to become the start on phones, but only if it rides no worse than the high one (rule agreed before measuring: share of slow frames and longest stall).

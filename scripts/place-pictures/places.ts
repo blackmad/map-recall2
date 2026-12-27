@@ -63,6 +63,15 @@ export function listPlaces(root: string): { places: Place[]; without: { id: stri
     const [, lang, title] = /^https:\/\/(\w+)\.wikipedia\.org\/wiki\/(.+)$/.exec(article.url) ?? [];
     if (title) byArticle.set(`building_${lang}_${slug(decodeURIComponent(title))}`, article);
   }
+  // A street known only by its article has no line of its own: it is found by its name among the roads.
+  const plain = (name: string) => slug(name).replace(/-/g, '');
+  const roads = new Map((read('streets-routing.json') as { name: string; path?: [number, number][]; paths?: [number, number][][] }[]).map(road => [plain(road.name), road]));
+  for (const { id, name } of read('street-knowledge.json') as { id?: string; name: string }[]) {
+    const road = roads.get(plain(name));
+    if (!id?.startsWith('article_streets_') || !road) continue;
+    const middle = middleOf((road.paths ?? [road.path ?? []]).map(line => line.map(swap)));
+    if (middle) features.set(id, { kind: 'street', feature: { id, name, center: swap(middle.at) as [number, number], path: road.path, paths: road.paths } });
+  }
   const places: Place[] = [], without: { id: string; why: string }[] = [];
   for (const { id } of told) {
     const article = byArticle.get(id);

@@ -118,8 +118,22 @@
 .compact .street-sign.medium { --sign-type: 19px; }
 .street-sign.small { --sign-type: 15px; padding: 5px 10px 4px; border-radius: 3px; font-weight: 500; }
 .compact .street-sign.small { --sign-type: 15px; }
-/* A name you do not know yet: the plate's place, on paper. */
-.street-sign.blank { background: var(--day-paper-raised); color: var(--day-ink-muted); box-shadow: inset 0 0 0 1.5px var(--day-line-strong), 0 2px 8px rgba(31, 28, 23, .2); }
+/* A name you do not know yet: a white plate with nothing on it yet. */
+.street-sign.blank { background: var(--plate-white); color: #4d545c; box-shadow: inset 0 0 0 1.5px var(--day-line-strong), 0 2px 8px rgba(31, 28, 23, .2); }
+
+/* ---- On the ride: plates ----
+   What opens over a ride is a white plate with blue for the next step, as the signs around it are. */
+.pause-scrim, .arrival-scrim, #help-panel {
+  --day-paper-raised: var(--plate-white); --day-paper-sunk: #e9ecef; --day-ink: var(--plate-black); --day-ink-muted: #4d545c;
+  --day-accent-ink: var(--plate-blue-ink); --font-plaque: var(--font-sign);
+}
+#pause-card.pause-card, #arrival-card.arrival-card, .arrival-scrim .arrival-card, #help-panel .utility-card.enamel-panel.enamel-plaque { border-radius: 4px; box-shadow: var(--plate-shadow); font-family: var(--font-sign); }
+.pause-scrim .ui-button, .arrival-scrim .arrival-action.arrival-action, #help-panel .enamel-start.enamel-start.enamel-start { border-radius: 4px; font-family: var(--font-sign); }
+.pause-scrim .ui-button.primary, .arrival-scrim .arrival-action.primary.enamel-start, #help-panel .enamel-start.enamel-start.enamel-start { background: var(--enamel); color: #fff; }
+.pause-scrim .ui-button.primary kbd, .arrival-scrim .arrival-action.primary kbd { background: rgba(255, 255, 255, .22); color: #fff; }
+@media (hover: hover) {
+  .pause-scrim .ui-button.primary:hover, .arrival-scrim .arrival-action.primary.enamel-start:hover, #help-panel .enamel-start.enamel-start.enamel-start:hover { background: var(--plate-blue-ink); }
+}
 
 /* ---- Pause ---- */
 .pause-scrim {
@@ -143,6 +157,9 @@
 }
 .notice-card.landmark { padding-right: 52px; }
 .notice-card.opens { cursor: pointer; }
+/* A phone on its side has no height to spare. */
+@media (max-height: 520px) and (orientation: landscape) { #canal-prompt#canal-prompt { align-items: flex-end; } }
+@media (max-height: 520px) { .notice-card.notice-card { min-height: 0; padding-top: 12px; border-radius: 4px; } }
 .notice-card.neighbourhood { background: var(--plate-white); width: 100%; }
 @media (min-width: 761px) { .notice-card.notice-card { border-radius: 4px 4px 0 0; } .notice-card.neighbourhood { width: max-content; } }
 /* A tower stands taller than the card, as a toy would; the black line round it is in the picture. */
@@ -218,7 +235,7 @@
 }
 /* "You made a turn" says what the rider just did. */
 #canal-prompt #canal-card h2 + p { display: none; }
-#canal-prompt #canal-feedback { margin: 0 0 7px; padding: 8px 14px; border-radius: 4px; background: var(--plate-yellow); color: var(--plate-black); font: 600 16px/1.25 var(--font-sign); text-align: center; }
+#canal-prompt #canal-feedback { margin: 0 0 7px; padding: 8px 14px; border-radius: 4px; background: var(--plate-yellow); color: var(--plate-black) !important; /* the answer sets its own colour inline */ font: 600 16px/1.25 var(--font-sign); text-align: center; }
 #canal-prompt #canal-choices { gap: 7px; margin-bottom: 7px; }
 #canal-prompt .canal-choice, #canal-prompt #canal-no-idea, #canal-prompt #canal-submit {
   min-height: 48px; border: 0; border-radius: 4px; background: var(--plate-white); color: var(--enamel); box-shadow: var(--plate-shadow);

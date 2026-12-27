@@ -282,7 +282,7 @@ export function hudLayout({
     }, left);
     const compass = {
       x: destination.x + destination.width - COMPASS_SIZE_COMPACT,
-      y: destination.y + destination.height + GAP,
+      y: destination.y + destination.height + GAP + (radar && minimapVisible ? RADAR_LANDSCAPE + GAP : 0),
       width: COMPASS_SIZE_COMPACT,
       height: COMPASS_SIZE_COMPACT,
     };
@@ -297,7 +297,8 @@ export function hudLayout({
       width: cardWidth, height: cardHeight,
     }, left);
     const minimap = offsetRect({
-      x: width - MARGIN - mapW, y: landmark.y - GAP - mapH,
+      // The card's own height is only known on the page, so the map holds on to the goal above it.
+      x: width - MARGIN - mapW, y: radar ? destination.y + destination.height + GAP : landmark.y - GAP - mapH,
       width: mapW, height: mapH,
     }, left);
     const postcardH = clampHeight(postcardHeight, height - viewport.safeBottom - MARGIN - cardTop);

@@ -25,7 +25,7 @@ import { chunkMaterial, type ChunkLook } from './chunkMaterial.ts';
 import { riderPose as surfaceRiderPose } from '../ownGround/surface.ts';
 import { geoFrame, chunkToWorld, lngLatOfWorld, transformPositions, worldOfLngLat, type GeoFrame } from './frame.ts';
 import { fogFor, type FogSetup } from './fog.ts';
-import { groundDraws, groundLook, loadGround } from './ground.ts';
+import { groundDraws, groundLook, loadGround, type GroundKeep } from './ground.ts';
 import { sceneLight } from './light.ts';
 import { furnitureDraws, furnitureInstances } from './furniture.ts';
 import { liftChunkPands, separateChunkPands } from './models.ts';
@@ -76,6 +76,9 @@ export type ViewPart = {
   /** false: everything stands on level nothing; the ground is not built, which is what takes the time. */
   ground: boolean;
 };
+
+/** The ground read for the parts drawn before this one. */
+const PART_GROUND: GroundKeep = { cells: new Map() };
 
 /** The ground of a part without one: level, and nowhere surveyed. */
 const NO_GROUND = {
@@ -158,7 +161,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   };
   const part = view.part;
   const ground = part && !part.ground ? NO_GROUND as unknown as Awaited<ReturnType<typeof loadGround>>
-    : await loadGround(root, opts.cacheDir, [cxl, cyl], view.aerial ? null : fwd2, { log, seen, ...(part ? { radiusM: part.radiusM } : {}) });
+    : await loadGround(root, opts.cacheDir, [cxl, cyl], view.aerial ? null : fwd2, { log, seen, ...(part ? { radiusM: part.radiusM, keep: PART_GROUND } : {}) });
   // A part is looked at from afar: what stands near it counts, not what is near the camera.
   const reachOf = (wx: number, wy: number) => (part ? Math.hypot(wx, wy) : Math.hypot(wx - eye[0], wy - eye[1]));
   const modelReach = part ? part.radiusM : view.aerial ? 2000 : MODEL_RADIUS_M;
@@ -343,7 +346,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   t = performance.now();
   if (opts.ground !== false && ground.cells.length) {
     const gl = await groundLook(view.search ?? '');
-    const gd = groundDraws(ground, gl, p => transformPositions(p, toWorld), env, worldToLocal);
+    const gd = groundDraws(ground, gl, p => transformPositions(p, toWorld), env, worldToLocal, part ? { at: [cxl, cyl], radiusM: part.radiusM } : undefined);
     for (const d of gd) { draws.push(d); if (/\/(deckBody|hedge|furniture)$/.test(d.name ?? '')) casters.push(d); }
     N.groundDraws = gd.length;
   }
