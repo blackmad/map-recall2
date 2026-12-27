@@ -18,9 +18,10 @@ import {DA_COSTAKADE} from './da-costakade-builder';
 import {MARNIXSTRAAT} from './marnixstraat-builder';
 import {MARNIXSTRAAT_2} from './marnixstraat-2-builder';
 import {SARPHATISTRAAT} from './sarphatistraat-builder';
+import {SARPHATISTRAAT_16} from './sarphatistraat-16-builder';
 import {SPAARNDAMMERSTRAAT} from './spaarndammerstraat-builder';
 import {WETERINGSCHANS} from './weteringschans-builder';
 import {WETERINGSCHANS_2} from './weteringschans-2-builder';
 import {ZEEBURGERDIJK} from './zeeburgerdijk-builder';
 
-export const ROWS_1910: Record<string, (w: number, d: number, b: BuildingTools) => void> = {...ADMIRAAL, ...ZEEBURGERDIJK, ...DA_COSTAKADE, ...WETERINGSCHANS, ...MARNIXSTRAAT, ...SARPHATISTRAAT, ...WETERINGSCHANS_2, ...MARNIXSTRAAT_2, ...SPAARNDAMMERSTRAAT, ...BEETHOVENSTRAAT, ...FERDINAND_BOLSTRAAT, ...OVERTOOM, ...OVERTOOM_306, ...OVERTOOM_200, ...OVERTOOM_10, ...OVERTOOM_5, ...OVERTOOM_109, ...OVERTOOM_219, ...OVERTOOM_337, ...OVERTOOM_391, ...OVERTOOM_429, ...OVERTOOM_471};
+export const ROWS_1910: Record<string, (w: number, d: number, b: BuildingTools) => void> = {...ADMIRAAL, ...ZEEBURGERDIJK, ...DA_COSTAKADE, ...WETERINGSCHANS, ...MARNIXSTRAAT, ...SARPHATISTRAAT, ...SARPHATISTRAAT_16, ...WETERINGSCHANS_2, ...MARNIXSTRAAT_2, ...SPAARNDAMMERSTRAAT, ...BEETHOVENSTRAAT, ...FERDINAND_BOLSTRAAT, ...OVERTOOM, ...OVERTOOM_306, ...OVERTOOM_200, ...OVERTOOM_10, ...OVERTOOM_5, ...OVERTOOM_109, ...OVERTOOM_219, ...OVERTOOM_337, ...OVERTOOM_391, ...OVERTOOM_429, ...OVERTOOM_471};
