@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ABOVE_VIEW, aboveInSight, abovePitch, aboveStart, aboveZoom, chooseAside, offWay, stepAboveTurn } from './aboveView.ts';
+import { ABOVE_VIEW, aboveInSight, abovePinch, abovePitch, aboveStart, aboveZoom, chooseAside, offWay, stepAboveTurn } from './aboveView.ts';
 
 const open = () => true;
 /** Clear only within `deg` of the way ahead: a narrow street. */
@@ -55,4 +55,11 @@ test('a house beside the street hides it from aside, not from behind', () => {
 test('the zoom puts the asked width of street on the screen', () => {
   const zoom = aboveZoom(52.37, 390), mpp = 40075016.686 * Math.cos(52.37 * Math.PI / 180) / 512 / 2 ** zoom;
   assert.ok(Math.abs(mpp * 390 - ABOVE_VIEW.acrossM) < 1e-6);
+});
+
+test('a ride opens at the asked width whatever zoom was saved; only pinching during it counts', () => {
+  assert.equal(abovePinch(0.65, null), 0);
+  for (const saved of [0.2, 0.65, 1.5]) assert.equal(abovePinch(saved, saved), 0);
+  assert.equal(abovePinch(0.4, 0.2), 1);
+  assert.equal(abovePinch(0.1, 1.5), -1.5);
 });

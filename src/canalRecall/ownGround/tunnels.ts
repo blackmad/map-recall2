@@ -333,7 +333,7 @@ export function scanSide(g: (t: number) => number, floor: number, half: number, 
       // Past the reach with no neighbouring road to meet: any rise from here has its foot too far off (exact exit).
       if (!shared && foot > half + wallReach) return skipped ? rescanSide(g, floor, half, shared, minRise, wallReach, spanScale) : null;
     }
-    if (t > 1 && shared && shared(t) && Math.abs(z - floor) < 0.5) return skipped ? rescanSide(g, floor, half, shared, minRise, wallReach, spanScale) : { reach: t, wall: false, rim: z, depth: 0 };
+    if (t > 1 && shared && Math.abs(z - floor) < 0.5 && shared(t)) return skipped ? rescanSide(g, floor, half, shared, minRise, wallReach, spanScale) : { reach: t, wall: false, rim: z, depth: 0 };
     if (!(z - floor >= minRise)) continue;
     if (foot > half + wallReach) return skipped ? rescanSide(g, floor, half, shared, minRise, wallReach, spanScale) : null;
     // The plateau: keep climbing while the relief still rises.
@@ -395,7 +395,7 @@ export function scanWay(way: CutWay, ground: HeightFn, others: readonly CutWay[]
  * every SCAN_STEP_STATIONS stations it scanned, so the page's pacer can end the task inside a long way. One way's scan
  * was one `cuts-plan` slice of up to 18-20 ms at David's pose. The same scan in the same order: the result is identical.
  */
-export const SCAN_STEP_STATIONS = 8;
+export const SCAN_STEP_STATIONS = 2;
 // eslint-disable-next-line require-yield
 function* scanWayAll(...a: Parameters<typeof scanWay>): Generator<void, Cut[], void> { return scanWay(...a); }
 export function* scanWaySteps(way: CutWay, ground: HeightFn, others: readonly CutWay[], motor: boolean, box?: readonly [number, number, number, number], reach?: (p: Vec2) => boolean, opts?: ScanWayOptions): Generator<void, Cut[], void> {
@@ -414,7 +414,14 @@ export function* scanWaySteps(way: CutWay, ground: HeightFn, others: readonly Cu
   const scanAt = (i: number, minRise: number, spanScale = 1): [SideScan | null, SideScan | null] => {
     const [cx, cy] = st.p[i], [tx, ty] = st.t[i], nx = -ty, ny = tx, f = floor[i];
     const local = segs.filter(([ax, ay, bx, by]) => Math.max(ax, bx) > cx - R && Math.min(ax, bx) < cx + R && Math.max(ay, by) > cy - R && Math.min(ay, by) < cy + R);
-    const onNeighbour = (x: number, y: number) => local.some(([ax, ay, bx, by]) => polylineDistance([[ax, ay], [bx, by]], x, y) < 0.75);
+    // Most samples lie nowhere near a segment: its box says so, and no pair of points is made to ask.
+    const onNeighbour = (x: number, y: number) => {
+      for (const q of local) {
+        if ((x < q[0] - 0.76 && x < q[2] - 0.76) || (x > q[0] + 0.76 && x > q[2] + 0.76) || (y < q[1] - 0.76 && y < q[3] - 0.76) || (y > q[1] + 0.76 && y > q[3] + 0.76)) continue;
+        if (polylineDistance([[q[0], q[1]], [q[2], q[3]]], x, y) < 0.75) return true;
+      }
+      return false;
+    };
     const side = (sg: 1 | -1) => scanSide(t => ground(cx + nx * sg * t, cy + ny * sg * t), f, way.half, local.length ? t => onNeighbour(cx + nx * sg * t, cy + ny * sg * t) : null, minRise, motor ? WALL_REACH_MOTOR_M : WALL_REACH_M, true, spanScale);
     return [side(1), side(-1)];
   };

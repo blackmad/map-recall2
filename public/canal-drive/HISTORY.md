@@ -7,6 +7,7 @@
 - **Turning:** it keeps its side while that is clear and picks the next one with the least turning of the picture; at most 40 degrees a second. camera.js asks the engine for its rotation (`turnView`), so the small map, the names and the arrows turn with it. Its check on houses runs four times a second (median 0, 95 % under 0.4 ms a frame in the cloud).
 - **A fixed angle** hid the rider behind houses in 180 of 306 frames on that ride (Keizersgracht, Wolvenstraat, Herengracht), this one in 4. Street trees can still stand before the bike; its yellow outline shows through.
 - **Cost** at phone size against the old high chase, five settled spots: 57-70 % fewer triangles, 53-65 % fewer draws, 27-40 % less graphics memory. Counts, not times.
+- **Zoom:** a ride set up on the route screen starts at the saved map zoom (0.65 by default), one opened by a link at the window's own (0.2 on a phone). The view counts only pinching during the ride (`abovePinch`); before that, rides from the route screen opened over 20 m of street instead of 46.
 - `?above=0` brings the old high chase back. Computers and tablets are unchanged. The boat is drawn near its own size there. The IJ ferry, tram and metro: the ferry is not looked at, tram and metro keep the high view.
 
 ## The phone's flat map is always north up (2026-12-27)
@@ -32,6 +33,72 @@
 - **Walls:** the eye never passes one. It steps up to 1 m aside towards the road (`followSide`), then moves in and down onto the rider. On 110 spots along the streets west of the Westerkerk the bike stayed in view at 109, at full distance at 93.
 - **Switch:** the View row (route setup and ride settings) lists all five views (`overlay/rideViews.ts`); tilt and spin show only where they do something.
 - **Not the default yet** (`PHONE_CAM_DEFAULT`): the game still runs out of memory on that iPhone, so the view is measured there first. `?phoneCam=close` opens in it.
+
+## Shorter frames on phones (2026-12-27)
+
+David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
+- **Free Ride sorted every street name of the city in every frame.** `_freeRideLabelCandidates` made a new empty map each time, which `StreetLabelCandidates` read as changed knowledge. Now one map for good (`freeRideLabels.test.ts`).
+- **Names on the map:** the canvas is measured once a frame, not once a name; the address is read once; a point more than a screen outside the view asks no ground height. With the fix above the names cost about a third of what they did a frame (Chromium, 22 s ride).
+- **One sharpness for the ride on phones:** one pixel a point, never stepped. Before, 1.25 fell to 0.75 within 20 s, with a pause at each step (up to 319 ms on the iPhone), and the coarser picture was no faster. Shadows may still be switched off, which rebuilds nothing.
+- **The lizards at the Leidseplein** find their shared corners by number instead of by text (a third of their build time saved, same mesh), and street objects off the screen are no longer drawn (the lizards alone are 55,000 triangles).
+- **The phone test** ("It stutters: find out why") now stands still twice and draws the view without each part in turn (`phoneTest/parts.ts`), because most of the iPhone's time had no name: Safari has no timer for the graphics chip.
+- **Found on the way:** `check:bundles-fresh` skipped the four bundles built by `esbuild-ride-bundle.mjs`, so a stale `game-presentation.bundle.js` passed. It covers them now.
+
+## The pavement reaches the quay beside a bridge (2026-12-26)
+
+David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, BRU0038; also visible at the Bloemgracht): a pale wedge between the pavement and the quay's stone edge at a bridge's foot.
+- **Cause:** the survey's pavement ends at the back of the quay wall and the map's shore lies up to 3 m off it, so a strip of bare land lies between. On a level quay it passes for the wall's top; beside a bridge the
+  pavement climbs and the land does not, and the strip became a hole up to half a metre deep.
+- **Fix:** `cornerPaving.ts` lays the strip within 14 m of every bridge corner in the surface it lies against, from the stone edge to the pavement as drawn. Not where the survey has grass. Reaching the canal's
+  water further past the bridge's face was tried first and changed nothing: the wall follows the map's shore.
+- **Counted:** more than 2,000 bridge corners (2,125 counted in 124 of the 158 bridge cells, the rest not counted). The land beside ordinary quays is left as it is.
+- **Not paved:** a bank deeper than 70 cm (52.33466,4.93633), and the strip beside a cycle path is pavement, not red.
+- **Quay heads and the shore:** the heads are put into the land after it is cut to the shore (shoreMask.ts), so their edges spilled up to half a metre past the walls beside them; the land is cut once more, but for the heads. `past` in cell 0_0 went from 7 to 2 m.
+- **Second look (note 01e0bffd, Prinsengracht BRU0069):** the hole there showed only from the rider's own view, not from the note's point. The first strip left a tear and pale triangles: it met the pavement where the survey has its edge, not where it is drawn (up to 10 cm higher), and skipped corners between two feet. It now walks the drawn edge (`pavedTop`). A second tear was the deck's own side, kept at the deck's level on land past the parapet's end; it follows the street now (`onStreet`, decks.ts), pinned in `bridgeAndLaneSeams20261213.test.ts`. The Wismarbrug pin there now tells a slope from a step by looking every 5 cm where two points half a metre apart differ by 20 cm.
+- **Found on the way:** a surveyed pillar (viaduct-pillars-v1) stood in viaduct concrete before the arches of BRU0038; an arch bridge draws its own piers and gets none of those.
+
+## Bridges rest on their own quays (2026-12-26)
+
+David's notes: Leidsegracht 896f1a2c "parts are still not continuous", Muntsluis 660d6049 "is this too small the opening?", Bloemgracht f13db3ca "gap in railing",
+Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and the cause fixed everywhere.
+- **Quay heads** (`wetGround.ts` HEAD_CLEAR_M, option `quayHeads`): a bridge often rests on two brick heads that stand out from the quay. The survey has them as ground beside its
+  deck polygon, the OpenStreetMap water runs on over them. They were drawn only where the land lies 2 m over the water, so 148 of 1,627 bridges crossed the whole canal.
+  The city's bridge register (`doorvaartbreedte`) settles it: over the 62 listed ones ours was 9.0 m too wide on average, 4.4 m with the heads. Hennetjesbrug 20.9 to 10.5 m, register 9.8.
+  **When OSM water and the BGT survey disagree beside a bridge, the survey is right.** Opening the canal to the OSM shore at the Muntsluis was tried and was wrong.
+- **What stood in the passage:** a guessed pier for every 12 m of water where the survey has no pillar (221 beam bridges of 1,723; boat photos show none at 11 of 13 up to 35 m, and
+  real ones at all five looked at over 35 m, so `CLEAR_SPAN_M` 35), an end wall across a canal that goes on behind it (`onLand`), and land lifted under a surveyed bridge polygon.
+  The Muntsluis's passage is 6.5 m wide; the register says 5.5.
+- **The stone edge and the railing go on along the quay** (`bridgeWings.ts`): down in one slope of 1 in 10, the railing with it for 3 to 12 m (its corner may lie 1.1 m off the coping), as on the photos from the water.
+- **A stone edge without a back:** where the coping stands over its pavement it has a face on the street's side, but that face was wound to the canal, so one saw under the stone to the
+  water, everywhere in the city (`water.ts` "Facing inland").
+- **Railings that stepped:** past its own end the edge now goes straight on (`STRAIGHT_ON_M`), and a sideways jump of up to 1.5 m in the survey's outline is laid as a slant (`easeJumps`).
+- **Gaps:** walls that stood a little inland of their water found no level there and were built for the canals' (`waterBesideZ`), so in the polders they hung over their own water;
+  and the land's edge was checked only 10 m from a bridge's faces, now 16.
+- **Kept clear:** `check:footbridge-ends` against main showed a longer railing and a raised stone edge lying across paths; the railing stops where a path's own middle passes through it (`wingFree`) and the
+  stone stays low there (`PATH_FREE_M`). A deck with a road under it keeps its own ends (Ringweg-Noord).
+- **Counted on 949 bridges:** stepped railings 56 to 10, places to see in behind a wall 38 to 22 (from 29 bridges to 18; from up to 7 m2 to slits under 1 m2, one bridge aside), railing
+  24.7 to 25.2 km on the bridges themselves. `bridge-join-faults.ts` cuts walls at 0.6 m over the bridge's own water.
+
+## Ramps, tunnels and deck edges come planned with the ready-made ground (2026-12-26)
+
+- **Why:** planning a cell's ramps and tunnels, and reading the edges of its bridge decks from the road survey, were the longest jobs of a ride on the page (0.6-1.0 s and 0.5 s of 25 s at phone size), although they come out the same every time.
+- **What:** the builder of the ready-made ground also writes `<cell>.plan.all` (`cellPlan.ts`; 0.1 to 40 KB). The page reads it (`GroundStore.plansFrom`, `FinishedGround.plan`) under the same rules as the surfaces: built from this ground code and data, with these settings. Missing or refused: planned here as before.
+- **Checked:** seven cells in the centre prepared with and without the files: 209 decks and 52 ramps and tunnels equal in every number. In the same lab ride both jobs are gone, and most of the relief they read.
+- **Next of the same kind:** the decks of OSM bridges (`waydecks-*`) and the openings under them (`openings-*`), together about 1 s of that ride; harder, because one cell's plan reads what the last one placed.
+
+## Fewer long frames while the city arrives (2026-12-26)
+
+- **Why:** the same report ("very stuttery"). The recorder's list of a 25 s ride at phone size from the Singel to the Leidseplein, after the per-frame work was cut.
+- **Lizards on the Leidseplein:** the model was made in one frame, 0.3 s. It is made one lizard at a time, 3 ms a frame (`lizardGardenSteps`, `steps` of a street icon); the shapes and shading are the same to the last bit. Every other street object takes 31 ms or less in one go.
+- **Tunnel and ramp planning** (`tunnels.ts` `scanSide`): the cheap height test comes before the search for a neighbouring road, and that search asks a segment's box first. 1.0 s down to 0.6-0.7 s of the ride, same cuts (300 random scans compared). It was still the largest single item: see above.
+- **Openings in walls behind models:** whether a model may show is asked every frame; the ids of each list of buildings are now read once (`idsIn`).
+
+## The phone test says why it stutters (2026-12-26)
+
+- **Why:** David, on build 7772706: "iPhone ride is very stuttery". No simulator and no cloud browser has the iPhone's graphics chip, and Safari gives a page no profiler.
+- **What:** `phone-test` has "It stutters: find out why": four rides of 25 s at a rider's speed: from above as it is, with plain leaf edges, with one pixel a point, and from the saddle (`STUTTER` in `phoneTest/model.ts`).
+- **Reading it:** every finished ride now sends `why` (`phoneTest/why.ts`), from the game's own hitch recorder: our work per frame (half of the frames / 95 in 100), the slow frames by class, the costliest causes, what arrived. Smooth only with the coarse picture: the graphics chip is the limit. `node scripts/phone-test/results.mjs` prints it.
+- **Lab rides:** use the speed of a rider, 218 px/s (0.62 of the top speed, 60 m/s on the map), not a cyclist's: earlier rides at 20 px/s hid most of what arrives.
 
 ## Less work in every frame of a ride (2026-12-26)
 

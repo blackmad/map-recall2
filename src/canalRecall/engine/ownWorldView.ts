@@ -89,7 +89,7 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { ABOVE_BIKE_SCALE, ABOVE_BOAT_SCALE, aboveCentre, abovePitch, aboveFromQuery, aboveInSight, aboveStart, aboveZoom, chooseAside, offWay, stepAboveTurn, type AboveTurn } from './aboveView';
+import { ABOVE_BIKE_SCALE, ABOVE_BOAT_SCALE, aboveCentre, abovePitch, aboveFromQuery, aboveInSight, abovePinch, aboveStart, aboveZoom, chooseAside, offWay, stepAboveTurn, type AboveTurn } from './aboveView';
 import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, turnFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewAtStart, followBackM, followSide, stepToward, FOLLOW_SIDE_M_S, followEyeHeightM, followFromQuery, followLens, isPhoneScreen, FOLLOW_HIDE_RIDER_M, FOLLOW_OUT_M_S, FOLLOW_YAW_TAU_S, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
@@ -406,12 +406,14 @@ export class OwnWorldView implements WorldViewOracles {
     const three = W().CanalRecallThree;
     if (!three?.THREE) throw new Error('OwnWorldView needs window.CanalRecallThree');
     const THREE = three.THREE;
-    // MSAA unless the device reports ≤ 3 GB (vector-map.js canalRecallAntialias); phones cap at 1.25× (PHONE_PIXEL_RATIO).
+    // MSAA unless the device reports ≤ 3 GB (vector-map.js canalRecallAntialias); phones draw one pixel a point and keep it:
+    // on David's iPhone (27 Dec 2026) 1.25x stepped down to 0.75x within 20 s, each step a pause of up to 0.3 s, and rode at
+    // 23 frames a second; a steady 1x rode at 31.
     const memory = Number(W().navigator?.deviceMemory);
     const antialias = flag('msaa', '__canalRecallMsaa', !(Number.isFinite(memory) && memory > 0 && memory <= 3));
     const smaa = smaaFlag(), water = copiesFrame();
     const dpr = W().devicePixelRatio || 1;
-    let cap = coarse() ? 1.25 : dpr;
+    let cap = coarse() ? 1 : dpr;
     const askedDpr = Number(new URLSearchParams(W().location?.search ?? '').get('dpr'));
     if (Number.isFinite(askedDpr) && askedDpr > 0) cap = askedDpr;
     const sky = mapLibreSky() as Record<string, unknown> | null;
@@ -552,7 +554,7 @@ export class OwnWorldView implements WorldViewOracles {
     const budgetOn = frameBudgetFlag(), governorOn = flag('governor', '__canalRecallGovernor', true);
     const guards = guardFrameHost(this.host, {
       governor: governorOn && !budgetOn,
-      fixedPixelRatio: new URLSearchParams(W().location?.search ?? '').has('dpr'),
+      fixedPixelRatio: coarse() || new URLSearchParams(W().location?.search ?? '').has('dpr'),
       // A paced aerial flight (aerialPower.ts) is not a slow machine: its frames are not judged.
       active: () => !!W().canalRecallGame && W().canalRecallGame.state === 4 && !this.aerialFlying(),
       setShadows: shadows ? on => this._sharedFrame.setShadows(on) : undefined,
@@ -564,7 +566,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (budgetOn) {
       const maxPixelRatio = explicitDpr ? undefined : Math.min(dpr, cap, settings.dprCap);
       this.installFrameBudget(governorOn, {
-        fixedPixelRatio: new URLSearchParams(W().location?.search ?? '').has('dpr'), maxPixelRatio,
+        fixedPixelRatio: coarse() || new URLSearchParams(W().location?.search ?? '').has('dpr'), maxPixelRatio,
         setShadows: shadows ? (on: boolean) => this._sharedFrame.setShadows(on) : undefined,
       });
     }
@@ -1698,9 +1700,11 @@ export class OwnWorldView implements WorldViewOracles {
     const phases = framePhases();
     let pt = phases ? performance.now() : 0;
     const lap = (name: string) => { if (!phases) return; const t = performance.now(); phases.add(`sync: ${name}`, t - pt); pt = t; };
+    // One reading of the page's layout a frame: the projector below runs for every street name.
+    const canvasRect = canvas.getBoundingClientRect();
     const view = this.solver.request(camera, loader, {
       pitchForViewMode: m => this.pitchForViewMode(m), zoomOffsetForViewMode: m => this.zoomOffsetForViewMode(m),
-      landmarkView: this.landmarkView, displayScale: canvas.getBoundingClientRect().width / CANVAS_W, now: performance.now(),
+      landmarkView: this.landmarkView, displayScale: canvasRect.width / CANVAS_W, now: performance.now(),
     });
     camera.turnView = this.above ? this.aboveRotation : null;
     camera.viewZoomScale = 1;
@@ -1797,7 +1801,7 @@ export class OwnWorldView implements WorldViewOracles {
       city.followCamera?.();
     }
     lap('city follow');
-    camera.projector = pitch > 0 || view.introFlat > 0 ? (x: number, y: number) => this.projectWorld(x, y, loader, canvas) : null;
+    camera.projector = pitch > 0 || view.introFlat > 0 ? (x: number, y: number) => this.projectWorld(x, y, loader, canvas, canvasRect) : null;
     if (rec) { this.recordMotion(rec, view.zoom, pitch, view.lngLat[1]); rec.close(PH.sync); }
   }
 
@@ -1885,11 +1889,14 @@ export class OwnWorldView implements WorldViewOracles {
     return this.aboveTurn.bearingDeg * Math.PI / 180;
   };
   private aboveOffDeg = 0;
+  /** The map zoom this ride began with: a saved zoom was set for another view, so only pinching during the ride counts. */
+  private aboveRideZoom: number | null = null;
   /** Framed in metres of street, not in screen widths; pinching still moves in and out from there. */
   private frameAbove(camera: GameCamera, view: { zoom: number; lngLat: [number, number]; subject: [number, number]; bearing: number }): void {
-    const vp = this.host.viewport(), usual = W().canalRecallGame?._defaultZoom;
-    const pinch = usual > 0 && camera.zoom > 0 ? Math.max(-1.5, Math.min(1.2, Math.log2(camera.zoom / usual))) : 0;
-    const zoom = aboveZoom(view.subject[1], Math.min(vp.width, vp.height)) + pinch;
+    const vp = this.host.viewport(), game = W().canalRecallGame;
+    if (game?.state === LOADING_STATE || game?._intro) this.aboveRideZoom = null;
+    else this.aboveRideZoom ??= camera.zoom;
+    const zoom = aboveZoom(view.subject[1], Math.min(vp.width, vp.height)) + abovePinch(camera.zoom, this.aboveRideZoom);
     camera.viewZoomScale = 2 ** (zoom - view.zoom); // a drag moves the map with the finger (camera.js pan)
     view.zoom = zoom;
     if (!camera.detached) view.lngLat = aboveCentre(view.subject, view.bearing);
@@ -2168,14 +2175,15 @@ export class OwnWorldView implements WorldViewOracles {
     return coverAheadPoints({ rider, route: this.coverRouteCoords, road: onRoad && loader ? { lngLat: worldToLngLat(onRoad.x, onRoad.y, loader), angle: onRoad.angle } : null, riderAngle: this.riderAngle });
   }
 
-  projectWorld(worldX: number, worldY: number, loader: LoaderFrame, canvas: HTMLCanvasElement): ScreenPoint {
+  projectWorld(worldX: number, worldY: number, loader: LoaderFrame, canvas: HTMLCanvasElement, rect: { width: number; height: number } = canvas.getBoundingClientRect()): ScreenPoint {
     const lngLat = worldToLngLat(worldX, worldY, loader);
     // The engine's own camera (WorldCamera), not the MapLibre-shaped shim: the same projection (P5 B6, ~1,600 calls/s).
     const p = this.cameraMap.camera.project(lngLat);
     // Pins stand on the relief/deck there (own ground), not at z = 0.
-    const lift = this._ownGround?.ready ? this._ownGround.screenLift(lngLat) : null;
-    if (lift) { const vp = this.host.viewport(); p.x += lift[0] / 2 * vp.width; p.y -= lift[1] / 2 * vp.height; }
-    const rect = canvas.getBoundingClientRect();
+    // A point a whole screen outside the view stays outside it, whatever its ground's height: most street names in reach.
+    const vp = this.host.viewport(), far = p.x < -vp.width || p.x > 2 * vp.width || p.y < -vp.height || p.y > 2 * vp.height;
+    const lift = !far && this._ownGround?.ready ? this._ownGround.screenLift(lngLat) : null;
+    if (lift) { p.x += lift[0] / 2 * vp.width; p.y -= lift[1] / 2 * vp.height; }
     const out: ScreenPoint = { x: p.x * CANVAS_W / rect.width, y: p.y * CANVAS_H / rect.height };
     // Behind the camera the point projects mirrored into the sky (the START tag, d18eca): screen labels skip it.
     if (!anchorInView(p.depth, this.cameraMap.camera.depthRange())) out.offView = true;

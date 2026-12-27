@@ -97,3 +97,8 @@ export function stepAboveTurn(turn: AboveTurn, headingDeg: number, asideDeg: num
 export function aboveZoom(lat: number, widthPx: number, view: AboveView = ABOVE_VIEW): number {
   return Math.log2(40075016.686 * Math.cos(lat * Math.PI / 180) / 512 * widthPx / view.acrossM);
 }
+
+/** Zoom levels the rider has pinched in (+) or out (-) since the ride began at map zoom `began`; null while it has not. */
+export function abovePinch(zoom: number, began: number | null): number {
+  return began != null && began > 0 && zoom > 0 ? Math.max(-1.5, Math.min(1.2, Math.log2(zoom / began))) : 0;
+}

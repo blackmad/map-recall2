@@ -50,9 +50,9 @@
 
   // src/canalRecall/urlParams.ts
   var parsedFrom = null;
-  var parsed = new URLSearchParams();
+  var parsed = null;
   function urlParams(search) {
-    if (search !== parsedFrom) {
+    if (parsed === null || search !== parsedFrom) {
       parsed = new URLSearchParams(search);
       parsedFrom = search;
     }
@@ -268,8 +268,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -1177,8 +1180,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -2719,6 +2725,7 @@
   var ferryZoomScale = boatZoomScale;
   var transitZoomScale = boatZoomScale;
   var BIKE_BASE_LENGTH_M = 2.15 * 4.5;
+  var BIKE_REAL_SCALE = 1 / 4.5;
   var BIKE_VIEW_MIN_SCALE = 1.5 / 4.5;
   var BIKE_VIEW_MAX_SCALE = 12 / 4.5;
 
@@ -4166,6 +4173,7 @@
   // src/canalRecall/game/freeRideRuntime.ts
   var WAY_TAP_SLOP_PX = 15;
   var BRIDGE_COLOUR = "#2f6f9f";
+  var NO_PLACES = /* @__PURE__ */ new Map();
   var COLLECT_FLIP_MS = 600;
   var CHECKLIST_COPY = {
     count: (opened, total) => t("freeRide.checklist", { opened, total }),
@@ -4243,7 +4251,7 @@
           index: new StreetLabelCandidates()
         };
       }
-      const knowledge = { mapLabelNames: cache.names, knownPlaces: /* @__PURE__ */ new Map() };
+      const knowledge = { mapLabelNames: cache.names, knownPlaces: NO_PLACES };
       const index2 = cache.index;
       const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
       return (anchors, cx, cy, reach) => index2.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
@@ -11125,6 +11133,7 @@
     }
     _rideCards;
     _rideHudKey;
+    _rideHudWords;
     _rideMeasureAt;
     /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
     _syncRideHud(view) {
@@ -11161,7 +11170,11 @@
       if (key !== this._rideHudKey) {
         this._rideHudKey = key;
         store.setRide(model);
-        this._rideMeasureAt = 0;
+        const words2 = JSON.stringify(model, (name, value) => name === "distance" ? String(value).length : name === "needleDeg" ? 0 : value);
+        if (words2 !== this._rideHudWords) {
+          this._rideHudWords = words2;
+          this._rideMeasureAt = 0;
+        }
       }
       const now = performance.now();
       if (now >= (this._rideMeasureAt ?? 0)) {
@@ -11173,7 +11186,7 @@
     _clearRideHud() {
       this._syncNotice(null);
       if (!this._rideHudKey) return;
-      this._rideHudKey = "";
+      this._rideHudKey = this._rideHudWords = "";
       this._rideCards = null;
       this._overlay?.store.setRide?.(null);
     }
