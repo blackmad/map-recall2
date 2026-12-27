@@ -81,6 +81,7 @@ import { fpsPinCullOn, fpsPinShown, PinSightCache, type PinSightTest } from './f
 /** A tap within this many world px of a way's edge names it (~5 m). */
 const WAY_TAP_SLOP_PX = 15;
 const BRIDGE_COLOUR = '#2f6f9f';
+const NO_PLACES: ReadonlyMap<string, unknown> = new Map();
 
 export interface FreeRideHost extends LandmarkHost {
   state: number;
@@ -231,7 +232,8 @@ export class GameFreeRideRuntime {
         index: new StreetLabelCandidates<StreetLabelAnchor>(),
       };
     }
-    const knowledge = { mapLabelNames: cache.names, knownPlaces: new Map<string, unknown>() };
+    // One map for every frame: a new one read as changed knowledge, and the whole city's names were sorted again.
+    const knowledge = { mapLabelNames: cache.names, knownPlaces: NO_PLACES };
     const index = cache.index;
     const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
     return (anchors, cx, cy, reach) => index.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));

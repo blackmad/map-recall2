@@ -4166,6 +4166,7 @@
   // src/canalRecall/game/freeRideRuntime.ts
   var WAY_TAP_SLOP_PX = 15;
   var BRIDGE_COLOUR = "#2f6f9f";
+  var NO_PLACES = /* @__PURE__ */ new Map();
   var COLLECT_FLIP_MS = 600;
   var CHECKLIST_COPY = {
     count: (opened, total) => t("freeRide.checklist", { opened, total }),
@@ -4243,7 +4244,7 @@
           index: new StreetLabelCandidates()
         };
       }
-      const knowledge = { mapLabelNames: cache.names, knownPlaces: /* @__PURE__ */ new Map() };
+      const knowledge = { mapLabelNames: cache.names, knownPlaces: NO_PLACES };
       const index2 = cache.index;
       const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
       return (anchors, cx, cy, reach) => index2.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
