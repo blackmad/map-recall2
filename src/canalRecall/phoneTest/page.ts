@@ -17,7 +17,7 @@ async function start(kind: TestState['kind']): Promise<void> {
   const buttons = [...document.querySelectorAll('button')];
   for (const b of buttons) b.disabled = true;
   let engine = '';
-  if (kind === 'compare') {
+  if (kind === 'compare' || kind === 'stutter') {
     $('status').textContent = 'Looking which parts this site has…';
     try { engine = (await Promise.all(['js/engine.bundle.js', 'js/three-buildings.bundle.js'].map(async u => (await fetch(u)).text()))).join('\n'); } catch { /* then only the plain ride */ }
   }
@@ -86,6 +86,7 @@ async function show(s: TestState): Promise<void> {
 $('quick').addEventListener('click', () => void start('quick'));
 $('compare').addEventListener('click', () => void start('compare'));
 $('stutter').addEventListener('click', () => void start('stutter'));
+$('views').addEventListener('click', () => void start('views'));
 $('search').addEventListener('click', () => void start('search'));
 $('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });
 

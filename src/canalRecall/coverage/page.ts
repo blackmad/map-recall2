@@ -798,7 +798,7 @@ function ownLook(p: Props, items: ContentItems): HTMLElement {
   }
   for (const [face, n] of l.faces) {
     const f = items.faces[face];
-    const model = f?.thumbs.find(t => t.label === 'Model'), photo = f?.thumbs.find(t => t.label !== 'Model');
+    const model = f?.thumbs.find(t => t.label === 'Model') ?? (f?.chunk ? items.models[f.chunk]?.thumb : undefined), photo = f?.thumbs.find(t => t.label !== 'Model');
     cards.push(h('article', { class: 'card look-card' },
       h('header', {}, h('h4', {}, f?.title ?? face), h('span', { class: 'mut small' }, `house measurements on one row of houses · ${plural(n, 'building')} drawn here`)),
       pair(model, photo, 'No model picture'),
@@ -822,6 +822,12 @@ function head(p: Props, onInspect?: (code: string) => void): HTMLElement {
 
 const linkEls = (links: Link[]) => links.length ? h('p', { class: 'links' }, ...links.map(l => h('a', { href: l.href, ...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}) }, l.label))) : null;
 function img(t: Thumb, cls = 'thumb'): HTMLElement {
+  if (t.cell) {
+    const [column, row, columns, rows] = t.cell, at = (i: number, n: number) => n > 1 ? `${100 * i / (n - 1)}%` : '0';
+    const el = h('div', { class: `${cls} cell`, role: 'img', 'aria-label': t.label, title: t.label });
+    Object.assign(el.style, { backgroundImage: `url("${t.src}")`, backgroundSize: `${columns * 100}% ${rows * 100}%`, backgroundPosition: `${at(column, columns)} ${at(row, rows)}` });
+    return el;
+  }
   const el = h('img', { src: t.src, alt: t.label, title: t.label, loading: 'lazy', decoding: 'async', class: cls });
   el.addEventListener('error', () => el.remove());
   return el;
@@ -930,7 +936,7 @@ function render(p: Props, items: ContentItems, onInspect?: (code: string) => voi
         h('div', { class: 'tiles' }, ...byTier.get(t.id)!.map(([id]) => {
           const m = items.models[id];
           return h('article', { class: 'tile' }, m.thumb ? img(m.thumb) : h('div', { class: 'ph' }, 'no photo'),
-            h('div', {}, h('b', { title: m.name }, m.name), h('p', { class: 'mut small' }, id), linkEls(m.links)));
+            h('div', {}, h('b', { title: m.name }, m.name), m.about ? h('p', { class: 'small about', title: m.about }, m.about) : null, h('p', { class: 'mut small id' }, id), linkEls(m.links)));
         }))))));
   }
 

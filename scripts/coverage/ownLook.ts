@@ -16,6 +16,7 @@ import type { LookItems, LookThumb } from '../../src/canalRecall/coverage/conten
 
 export type Chunk = {
   id: string; modelUrl: string; instance: { anchor: [number, number]; northOffsetDegrees: number }; bounds: { min: number[]; max: number[] };
+  suppress?: string[];
   pands: { pandId: string; frontage?: { x0: number; x1: number }; bounds?: { min: number[]; max: number[] } }[];
 };
 
@@ -72,8 +73,8 @@ export function buildOwnLook({ sources, rows, tierOf, unitBuurt, pands, instance
     const face = sources.chunkFace.get(c.id)!;
     const ride = chunkRide(c.instance.anchor, c.instance.northOffsetDegrees, c.bounds.min[0], c.bounds.max[0]);
     const perBuurt = new Map<string, Map<string, number>>();
-    for (const p of c.pands) {
-      const id = fullPandId(p.pandId);
+    // A row can also stand on a small pand it has no house for (ceintuurbaan-93-101): `suppress` names every one it draws.
+    for (const id of new Set([...c.pands.map(p => p.pandId), ...(c.suppress ?? []).map(s => s.replace(/^NL\.IMBAG\.Pand\./, ''))].map(fullPandId))) {
       if (tierOf.get(id) !== 'chunk') continue;
       const code = unitBuurt.get(id);
       if (!code) continue;

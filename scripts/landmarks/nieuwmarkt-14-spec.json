@@ -1,0 +1,39 @@
+{
+  "partyWallBearings": [15],
+ "id": "nieuwmarkt-14",
+ "name": "Nieuwmarkt 14",
+ "heightMetres": 14.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012182848 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012182848 Nieuwmarkt 14 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#66524a",
+  "concrete": "#d5d7d3",
+  "stone": "#dddbd2",
+  "white": "#e6e5de",
+  "glass": "#4b555a",
+  "bronze": "#262b2d",
+  "blue": "#2b2d2f",
+  "slate": "#4d4c4d",
+  "green": "#2f9a63",
+  "greyBrick": "#705a50"
+ },
+ "attribution": {
+  "title": "Nieuwmarkt 14",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "belowGroundMetres": -0.95,
+ "belowGroundEvidence": "The Nieuwmarkt lies at 1.65 m, the Monnikendwarsstraat behind the house at 1.0 m (national height scan); the walls run down to the lower street.",
+ "zeroAt": [
+  4.899908,
+  52.372808
+ ]
+}
