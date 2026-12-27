@@ -1988,14 +1988,14 @@
   "buildVersion": 3,
   "bytes": 150944,
   "triangles": 11103,
+  "far": true,
   "lod2": {
    "sourceHash": "c528c829b519ab7e",
    "buildVersion": 6,
    "bytes": 17432,
    "triangles": 696,
    "cap": 700
-  },
-  "far": true
+  }
  },
  "sint-nicolaas": {
   "sourceHash": "fb0b9d11c398df1c",
@@ -5332,16 +5332,16 @@
   }
  },
  "marinekazerne-kattenburgerstraat": {
-  "sourceHash": "fd1b848f291aacf9",
+  "sourceHash": "782a9d7949b567a3",
   "buildVersion": 3,
-  "bytes": 169956,
-  "triangles": 10506,
+  "bytes": 172884,
+  "triangles": 10546,
   "far": true,
   "lod2": {
-   "sourceHash": "fd1b848f291aacf9",
+   "sourceHash": "782a9d7949b567a3",
    "buildVersion": 6,
-   "bytes": 19964,
-   "triangles": 710,
+   "bytes": 19952,
+   "triangles": 708,
    "cap": 380
   }
  },
@@ -8394,14 +8394,14 @@
   "buildVersion": 3,
   "bytes": 138968,
   "triangles": 8880,
+  "far": true,
   "lod2": {
    "sourceHash": "a35eb1b7a46348ff",
    "buildVersion": 6,
    "bytes": 14552,
    "triangles": 378,
    "cap": 380
-  },
-  "far": true
+  }
  },
  "openbaar-ministerie-ijdok": {
   "sourceHash": "86822bcb805952d6",
@@ -9580,14 +9580,14 @@
   "buildVersion": 3,
   "bytes": 144416,
   "triangles": 9459,
+  "far": true,
   "lod2": {
    "sourceHash": "4839e76f8ef6d641",
    "buildVersion": 6,
    "bytes": 13580,
    "triangles": 402,
    "cap": 420
-  },
-  "far": true
+  }
  },
  "vorkink-burenstraat": {
   "sourceHash": "18a1092461cff8bc",
@@ -10188,15 +10188,15 @@
   }
  },
  "nieuwe-herengracht-93-143": {
-  "sourceHash": "57169cb5153464e5",
+  "sourceHash": "42e202ade1b69eae",
   "buildVersion": 2,
-  "bytes": 124124,
-  "triangles": 6529,
+  "bytes": 127504,
+  "triangles": 6609,
   "lod2": {
-   "sourceHash": "57169cb5153464e5",
+   "sourceHash": "42e202ade1b69eae",
    "buildVersion": 6,
-   "bytes": 14636,
-   "triangles": 445,
+   "bytes": 14660,
+   "triangles": 444,
    "cap": 450
   }
  },
@@ -11953,14 +11953,14 @@
   "buildVersion": 3,
   "bytes": 176136,
   "triangles": 11462,
+  "far": true,
   "lod2": {
    "sourceHash": "c5862ba17eed074d",
    "buildVersion": 6,
    "bytes": 24364,
    "triangles": 934,
    "cap": 330
-  },
-  "far": true
+  }
  },
  "kinkerstraat-173": {
   "sourceHash": "ffa1a8eeb9a7d863",
@@ -11980,42 +11980,42 @@
   "buildVersion": 3,
   "bytes": 188108,
   "triangles": 10997,
+  "far": true,
   "lod2": {
    "sourceHash": "b418bb6fee570d5e",
    "buildVersion": 6,
    "bytes": 21200,
    "triangles": 641,
    "cap": 260
-  },
-  "far": true
+  }
  },
  "kinkerstraat-65-87": {
   "sourceHash": "6123b2e32187588e",
   "buildVersion": 3,
   "bytes": 238688,
   "triangles": 14029,
+  "far": true,
   "lod2": {
    "sourceHash": "6123b2e32187588e",
    "buildVersion": 6,
    "bytes": 20656,
    "triangles": 560,
    "cap": 260
-  },
-  "far": true
+  }
  },
  "kinkerstraat-31-49": {
   "sourceHash": "3774265b03469434",
   "buildVersion": 3,
   "bytes": 139152,
   "triangles": 8152,
+  "far": true,
   "lod2": {
    "sourceHash": "3774265b03469434",
    "buildVersion": 6,
    "bytes": 16624,
    "triangles": 388,
    "cap": 260
-  },
-  "far": true
+  }
  },
  "kinkerstraat-315-359": {
   "sourceHash": "776b73382564c5bf",
@@ -12036,14 +12036,14 @@
   "buildVersion": 3,
   "bytes": 156516,
   "triangles": 9283,
+  "far": true,
   "lod2": {
    "sourceHash": "ba6a481dfa61cd75",
    "buildVersion": 6,
    "bytes": 21168,
    "triangles": 643,
    "cap": 300
-  },
-  "far": true
+  }
  },
  "kinkerstraat-334-374": {
   "sourceHash": "ae66ecd431b75198",
@@ -12182,28 +12182,28 @@
   "buildVersion": 3,
   "bytes": 187432,
   "triangles": 11626,
+  "far": true,
   "lod2": {
    "sourceHash": "31f890af8d9f80e5",
    "buildVersion": 6,
    "bytes": 20612,
    "triangles": 640,
    "cap": 260
-  },
-  "far": true
+  }
  },
  "kinkerstraat-56-84": {
   "sourceHash": "5981f17a48f9f936",
   "buildVersion": 3,
   "bytes": 188632,
   "triangles": 11790,
+  "far": true,
   "lod2": {
    "sourceHash": "5981f17a48f9f936",
    "buildVersion": 6,
    "bytes": 19092,
    "triangles": 593,
    "cap": 260
-  },
-  "far": true
+  }
  },
  "kinkerstraat-86-110": {
   "sourceHash": "49e06afa08d95b8a",
@@ -12219,17 +12219,17 @@
   }
  },
  "kinkerstraat-112-116": {
+  "sourceHash": "a7ca2f8f4d8dfaf4",
+  "buildVersion": 2,
+  "bytes": 78776,
+  "triangles": 3423,
   "lod2": {
    "sourceHash": "a7ca2f8f4d8dfaf4",
    "buildVersion": 6,
    "bytes": 10708,
    "triangles": 224,
    "cap": 240
-  },
-  "sourceHash": "a7ca2f8f4d8dfaf4",
-  "buildVersion": 2,
-  "bytes": 78776,
-  "triangles": 3423
+  }
  },
  "kinkerstraat-206-242": {
   "sourceHash": "3c8418b268bfc421",
@@ -20515,15 +20515,15 @@
   }
  },
  "nieuwe-spiegelstraat-46-52": {
-  "sourceHash": "ae070d37dac04d09",
+  "sourceHash": "0e6f953bd3a3380c",
   "buildVersion": 2,
-  "bytes": 67276,
-  "triangles": 2542,
+  "bytes": 69584,
+  "triangles": 2696,
   "lod2": {
-   "sourceHash": "ae070d37dac04d09",
+   "sourceHash": "0e6f953bd3a3380c",
    "buildVersion": 6,
-   "bytes": 12280,
-   "triangles": 299,
+   "bytes": 11848,
+   "triangles": 300,
    "cap": 300
   }
  },
