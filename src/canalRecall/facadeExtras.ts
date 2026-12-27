@@ -498,7 +498,7 @@ export const ROOF_COMPONENTS: readonly RoofComponent[] = [
  */
 /** `stoopWall`: what a spec stoop's street wall (K-stoep #360) may spend past `wall`, still inside `building`: a double
  *  flight is 15 tread/landing boxes (120 triangles) before its iron, 188 with plain rails, 212 with bars. */
-export const EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600, /** Balcony doors and railings that read from across the street (postwarKit/fronts.ts STACK). */ balconyStacks: 500 } as const;
+export const EXTRA_BUDGET = { wall: 180, sideWall: 30, bandWall: 60, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600, /** Balcony doors and railings that read from across the street (postwarKit/fronts.ts STACK). */ balconyStacks: 500 } as const;
 
 /** Everything a wall can get: the architecture first (it is what reads from down the street), then the furniture. */
 // The budget runs out in this order, so the parts that read from down the street come first:
@@ -775,7 +775,12 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   // A terrace's bands likewise, on every street wall: a house of two street walls spent its allowance on the first one's
   // balconies and its other front broke the terrace's line (scripts/look/check-band-steps.ts).
   const bandWalls = ordered.filter(({ c }) => c.bandRun && !c.seriesId && isStreetWall(c));
+  // A house with three street walls or more gets room for the bands on each: cut round its windows they spent the
+  // allowance before the last front (0363100012113152).
+  const beforeBands = sink.budget;
+  if (bandWalls.length > 2) sink.budget = beforeBands + (bandWalls.length - 2) * EXTRA_BUDGET.bandWall;
   if (bandWalls.length > 1) for (const { c, state, replay } of bandWalls) dressWall(c, sink, state, 'bands', replay);
+  sink.budget = Math.max(sink.tris.length, beforeBands);
   for (const { c, state, replay } of ordered) dressWall(c, sink, state, 'optional', replay);
   sink.budget = original;
   for (const { c, state } of ordered) extraUsage.record?.(c, state.used, state.spent);
