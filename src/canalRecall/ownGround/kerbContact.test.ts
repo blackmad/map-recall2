@@ -27,6 +27,18 @@ test('the pavement sticking out in front of the stone, and air under it', () => 
   assert.ok(Math.abs(scene(0, 0.06, undefined, 0.3).faceGapM - 20) < 0.01);
 });
 
+test('the pavement against the back of the stone is no fault, in front of its face it is', () => {
+  const stone = (edge: number) => {
+    const kerb: MeshArrays = { ...emptyMesh(), colors: [] };
+    edgeWall(kerb, line, 0, () => 0, 0.17, -0.06, -1, { colour: white });
+    edgeWall(kerb, line.map(([x]): Vec2 => [x, 0.25]), 0, () => 0, 0.17, -0.06, 1, { colour: white });
+    return kerbContact({ asphalt: slab(-5, -8, 25, edge, 0.03), paving: slab(-5, edge, 25, 4, 0.14), kerb });
+  };
+  assert.ok(Math.abs(stone(0).faceM - 40) < 0.01);
+  assert.equal(stone(0).behindM, 0);
+  assert.ok(Math.abs(stone(-0.15).behindM - 20) < 0.01);
+});
+
 test('a dark strip hangs over the street, lies on it or is hidden by it', () => {
   assert.ok(scene(0, -0.06, 0.066).shadeFloatM > 19);
   assert.ok(scene(0, -0.06, 0.034).shadeOnM > 19);

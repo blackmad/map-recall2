@@ -10,6 +10,28 @@
   cycle signs' own red (David: "red is too stark"; now a brick red that reads as well).
 - **Left out by eye** (`BARE` in `scripts/place-pictures/places.ts`): places where the game has only a bare block or a plain shed, so the picture would show nothing of what the card tells.
 
+## The kerb check no longer counts the back of a stone (2026-12-27)
+
+- **Found:** `check:kerb-contact` rose from 433 to 440 m in square 2_-3 when pavements got rounder pieces. One kerb of 7 m: the pavement behind it lies 1.5 cm nearer the stone's top than before, which is right.
+- **Cause:** a stone has two upright sides. "Pavement in front of the stone" was asked of both, and a pavement belongs against the back.
+- **Repair** (`kerbContact.ts` `lowest`): a side with the street on the other side of the stone is the back and is not asked. Known counts: 2_-3 433 to 283 m, -5_1 987 to 288 m. By the same rule the ground before the
+  rounder pieces has 283 and 297 m, and the ground before the kerbs were put on the pavement's edge still shows 6.8 km of pavement in front of the stone.
+
+## Pavements are drawn in rounder pieces (2026-12-27)
+
+- **Found:** `check:ground-spots`, Ten Katestraat (52.36733, 4.86653): 208 m2 of torn ground (limit 205) once the strip along the fronts, 61 m by half a metre, was paved.
+- **Cause:** ear clipping cuts a long narrow surface into fans of needles tens of metres long. Taking the strip into the pavement's own outline made it worse (236 m2): the needles are the pavement's.
+- **Repair** (`roadSurfaces.ts` `PAVED_ROUND`): every pavement, pedestrian street and square gets its diagonals turned (`flipThin.ts`), as the streets at canal bridges already did. The place goes to 131 m2, under what it
+  was before the strips (181), and the square's paving takes 82,600 triangles where it took 93,700.
+## Windows and doors sit back in the wall (2026-12-27)
+
+David (27 Dec): "is the issue that the windows aren't inset enough? also it maybe looks like the balconies/grates are 100% flat?", then "doors & entryways also have depth". Both true, on every device: an ordinary house's openings were painted on the wall.
+- **How:** `look/windowSdf.ts` moves the window against the view by its depth (one ray step in the shader, `insetPerM`), so the far jamb, the head or the sill shows in brick and the window shifts in its opening as you pass. No triangles, no
+  world recompile. Computers do it in the analytic windows; phones, with painted windows, read the painted cell again at the shifted point (`cellInset`, two texture reads inside an opening, none outside). Painted front doors get it everywhere.
+- **Depths, estimated, not measured:** 15 cm; 19th century 11 cm; canal houses 7.5 cm (`windowTable.ts` INSET_SHARE); doors 20 cm (deeper hid the leaf, wallShadeGrid.ts DOOR_RECESS). `?windowInset=0` is the old look, `?windowInset=25` deeper.
+- **French balconies** (`railSides`): the railing had only a front, 34 to 42 cm before the wall. It has sides now, 24 triangles a balcony, added after the house is dressed so no other part loses its room..
+- **Not covered:** windows of hand-made models, large recipes and slot meshes (they have, or lack, their own depth), and buildings beyond the size where an opening is under 9 pixels.
+
 ## Hand-made buildings keep their colours on phones (2026-12-27)
 
 David (27 Dec): "the buildings look flatter on iphone than on desktop for some reason?" Compared at the same camera in a phone-sized page, one difference at a time (Van Ostadestraat, Da Costakade).
