@@ -168,7 +168,7 @@ export class StreetIconLayer {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(a.positions, 3)); g.setAttribute('color', new THREE.BufferAttribute(a.colours, 3));
       if (a.normals) g.setAttribute('normal', new THREE.BufferAttribute(a.normals, 3)); else g.computeVertexNormals();
-      const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.frustumCulled = false; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
+      const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
       return m;
     };
     const group = new THREE.Group(); group.name = id; group.add(mesh(still, id));

@@ -137,10 +137,10 @@ test('what is sent, and the id: the day and a number under 1,000', () => {
   assert.equal(documentId(86_400_000 * 20000 + 5, 0.9999), '20000-999');
 });
 
-test('the stutter test rides from above three ways and once from the saddle, and its reason fits in a sent result', () => {
-  assert.deepEqual(planRides('stutter', ''), ['above', 'above-leaves', 'above-coarse', 'saddle']);
+test('the stutter test rides from above and from the saddle, then measures both views part by part, and its reason fits in a sent result', () => {
+  assert.deepEqual(planRides('stutter', ''), ['above', 'saddle', 'above-parts', 'saddle-parts']);
   assert.match(rideQuery('above'), /view=north/);
-  for (const id of ['above', 'above-leaves', 'above-coarse']) assert.doesNotMatch(rideQuery(id), /cam=/);
+  for (const id of ['above', 'above-parts']) assert.doesNotMatch(rideQuery(id), /cam=/);
   assert.match(rideQuery('saddle'), /cam=fps/);
   const cause = (n: number) => ({ cause: `arrival landmark-parse ${n}`.repeat(4), n, totalMs: 1234, maxMs: 567 });
   const why = whyText({ byClass: [{ class: 'arrival', n: 3, ms: 900.4, maxMs: 400 }], causes: [1, 2, 3, 4, 5, 6].map(cause), byKindAll: { upload: 0.4, 'landmark-parse': 812 } }, [{ cpu: 9, flags: 1 }, { cpu: 21, flags: 1 }, { cpu: 0, flags: 2 }]);

@@ -16,7 +16,12 @@
 const SURFACE = window.CanalRecallRoadSurface;
 const GRAPH = window.CanalRecallRoadGraph;
 // `?offViewPins=0`: names behind the eye are drawn (mirrored) as before (game/offView.ts, feedback 6297869b).
-const offViewPinsOn = () => { try { return new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { return false; } };
+// Read once: it is asked for every name of every frame.
+let offViewPins = null;
+const offViewPinsOn = () => {
+  if (offViewPins === null) { try { offViewPins = new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { offViewPins = false; } }
+  return offViewPins;
+};
 if (!SURFACE || !GRAPH) {
   throw new Error('road-network.js needs road-surface.bundle.js and road-graph.bundle.js');
 }
