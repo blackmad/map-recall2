@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## 2026-12-26: The ground count reads the neighbour's road at a cell's edge
+
+- **Fault:** a street polygon is drawn whole by one cell, so at an edge the neighbour's road can lie over this cell's ground. The `shard` count did not see it and named what lies under it ("footway drawn as
+  garden" at 52.338135, 4.841253, where a rider sees asphalt).
+- **Repair:** where a neighbour's street polygon reaches a loose patch, that neighbour is built too and the patch is judged by what lies on top (`underNeighbours`, `groundSurvey.ts`).
+- **Whole city, before and after:** 24 of 291 cells change, 22,756 to 22,722 m², and no cell rises. Eight patches are gone or clearly smaller; the others keep their size and get the right name. So this was
+  never a large part of the count: the patch above still counts, as a footway the survey puts one level up (under the railway) and nobody draws.
+- Only `shard` is read this way. `mismatch` and `hole` still see one cell at a time.
+
 ## 2026-12-26: No window runs through its own roof, and the landing checks look for it
 
 - **Fault:** `check:glb-openings` failed on main for two hand-made buildings, and nobody saw it: only its unit test was in the gate. The glass of the Reinwardt Academie's two small dormers started below
