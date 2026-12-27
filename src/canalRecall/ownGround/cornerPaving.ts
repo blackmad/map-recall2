@@ -29,6 +29,8 @@ const OFF_LINE_M = 0.04, FEET_MIN_M = 0.05;
 const LAP_M = 0.06, OVER_M = 0.015;
 /** The long pieces: feet this far apart, closer where the pavement's edge leaves their line by more than OFF_FAR_M, and this far in under the pavement, m. */
 const ALONG_FAR_M = 3, OFF_FAR_M = 0.2, FEET_FAR_M = 0.5, LAP_FAR_M = 0.2, FAR_STRETCH_M = 10, UNDER_FAR_M = 0.008;
+/** The long pieces lie this far under the stone's top, m: any lower and they flickered with land as high as the stone. */
+const STONE_FAR_M = 0.01;
 /** A strip away from the bridges with nothing to go on from is a crumb when shorter than this, m. */
 const CRUMB_M = 2;
 
@@ -43,9 +45,10 @@ type Foot = { at: Vec2; z: number; in: Vec2; far?: boolean };
 /**
  * `corners`: where the bridges' faces end; `paving(x, y)`: what the survey has there, null where nothing; `height`: what is ridden there; `capM`: the stone's width.
  * `green(x, y)`: a lawn or a bed is drawn there; along a quay away from the bridges it stays, the strip only lay under it.
+ * `pavement(x, y)`: pavement is what is seen there, over a carriageway's asphalt or bricks: away from the bridges the strip that goes in under it is pavement too (A10 south).
  * Per surface, the strips between the stone and it.
  */
-export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly Vec2[], capM: number, paving: (x: number, y: number) => RoadMesh | null, height: HeightFn, green?: (x: number, y: number) => boolean): Partial<Record<RoadMesh, MeshArrays>> {
+export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly Vec2[], capM: number, paving: (x: number, y: number) => RoadMesh | null, height: HeightFn, green?: (x: number, y: number) => boolean, pavement?: (x: number, y: number) => boolean): Partial<Record<RoadMesh, MeshArrays>> {
   const out: Partial<Record<RoadMesh, MeshArrays>> = {}, key = (p: ArrayLike<number>) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
   const close = new Set(pieces.filter(c => corners.some(e => Math.min(Math.hypot(c.a[0] - e[0], c.a[1] - e[1]), Math.hypot(c.b[0] - e[0], c.b[1] - e[1])) < CORNER_REACH_M)));
   // At a corner both pieces look the same way inland, or a wedge stayed open between them.
@@ -60,7 +63,8 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
       let out = Math.max(capM, d - LOOK_STEP_M), on = d;
       while (on - out > 0.01) { const m = (on + out) / 2; if (paving(f.at[0] + f.in[0] * m, f.at[1] + f.in[1] * m)) on = m; else out = m; }
       const to = on + (f.far ? LAP_FAR_M : LAP_M);
-      return { at: [f.at[0] + f.in[0] * to, f.at[1] + f.in[1] * to], of, d: on };
+      const at: Vec2 = [f.at[0] + f.in[0] * to, f.at[1] + f.in[1] * to];
+      return { at, of: f.far && of !== 'grass' && pavement?.(...at) ? 'paving' : of, d: on };
     }
     return null;
   };
@@ -121,7 +125,7 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
     // Beside a cycle path it is pavement: the red stops at the path's own edge.
     const m = (out[p.of === 'cycle' ? 'paving' : p.of] ??= emptyMesh()), row = (f: Foot, to: Hit) => {
       // Two triangles, each with a corner on the pavement: from there they take its colour and bond (paving/applyLooks.ts).
-      return [vertex(m, f.at[0] + f.in[0] * (capM - LAP_M), f.at[1] + f.in[1] * (capM - LAP_M), f.z - OVER_M), vertex(m, to.at[0], to.at[1], height(to.at[0], to.at[1]) + (f.far ? -UNDER_FAR_M : OVER_M))];
+      return [vertex(m, f.at[0] + f.in[0] * (capM - LAP_M), f.at[1] + f.in[1] * (capM - LAP_M), f.z - (f.far ? STONE_FAR_M : OVER_M)), vertex(m, to.at[0], to.at[1], height(to.at[0], to.at[1]) + (f.far ? -UNDER_FAR_M : OVER_M))];
     };
     const a = row(g, p), b = row(h, q);
     tri(m, a[0], b[0], b[1]);

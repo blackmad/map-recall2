@@ -60,6 +60,8 @@ test('along a quay away from the bridges a lawn and a wide gap stay as they are'
   assert.ok(Math.max(...xs(2.5)) < CORNER_REACH_M + 2, 'a gap of 2.5 m is paved beside the bridge only');
   const lawn = xs(1, x => x > 20);
   assert.ok(Math.max(...lawn) > CORNER_REACH_M + 2 && Math.max(...lawn) < 23, 'the strip lay under the lawn, its edges coming through');
+  const bricks = (seen: boolean) => Object.keys(cornerPaving(quay.slice(16), [[0, 0]], CAP, (_x, y) => (y <= -1 ? 'klinker' : null), () => 0.9, undefined, () => seen));
+  assert.deepEqual([bricks(true), bricks(false)], [['paving'], ['klinker']], 'pavement where pavement is what is seen');
 });
 
 test('no crumbs of paving away from the bridges, where one short piece is all there is', () => {
