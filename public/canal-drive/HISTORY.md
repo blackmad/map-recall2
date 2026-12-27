@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## The phone's view behind the bike rides at first-floor height (2026-12-26)
+
+- **Why:** David: "play with the iPhone camera to show off more of the architecture". Seven cameras were compared at iPhone size on a canal, a shopping street and two squares; David picked this one from the best three on a card.
+- **The view:** upright, on the bike: 5.5 m up, 10 m behind, an 80 degree lens, 5 degrees down (was 3.4, 7, 65 and 8). The boat, the ferry and a phone on its side are unchanged. `?follow=<height>,<back>,<lens>,<down>[,<turn>]` tries another one.
+- **Why not higher:** 9 m shows still more of the fronts, but it rides in the tree crowns: blocked at 4 of 8 street spots, against 1 at 5.5 m and none at 3.4 m.
+- **Walls:** on 110 spots in the Jordaan the bike is in view at all of them, at full distance at 81; the nearest was 4.7 m, in the narrow cross streets.
+- **Cost** at phone size, against the high view, at settled spots: 34-42 % fewer triangles, 38-47 % fewer draws, 10-23 % less graphics memory, also after 300 m of riding. Counts, not times: a real iPhone decides the default.
+
+## A low view behind the bike on phones (2026-12-26)
+
+- **Why:** David rode on an iPhone and found the overhead view a poor way to show the game ("either FPS or 3rd person"). A phone opened in the same `chase` view as a computer, but that view measures its
+  distance in screen widths: on a 390 px screen it hangs about four times as high. `close` was the same, still over the roofs. And the only switch was the V key.
+- **The view:** on a phone `close` is placed in metres (`followLens`, engine/fpsCamera.ts): 3.4 m up and 7 m behind a real-size bike, 5.2 and 13 m for the boat, 13 and 34 m for the IJ ferry, with a 65 degree lens
+  upright. It reuses the first-person solve, its label limits and its speed cap. Tram and metro keep the high view, since they go underground. Computers and tablets keep their own `close`.
+- **Walls:** the eye never passes one. It steps up to 1 m aside towards the road (`followSide`), then moves in and down onto the rider. On 110 spots along the streets west of the Westerkerk the bike stayed in view at 109, at full distance at 93.
+- **Switch:** the View row (route setup and ride settings) lists all five views (`overlay/rideViews.ts`); tilt and spin show only where they do something.
+- **Not the default yet** (`PHONE_CAM_DEFAULT`): the game still runs out of memory on that iPhone, so the view is measured there first. `?phoneCam=close` opens in it.
 ## The pavement reaches the quay beside a bridge (2026-12-26)
 
 David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, BRU0038; also visible at the Bloemgracht): a pale wedge between the pavement and the quay's stone edge at a bridge's foot.

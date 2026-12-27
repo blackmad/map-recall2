@@ -3,6 +3,68 @@
   "notes": [
     {
       "date": "2026-12-26",
+      "title": "The phone view rides at first-floor height",
+      "text": "The view behind the bike on phones now stands higher, 5.5 metres up, and sees wider. You see more of the gables, shop fronts and water on both sides, and the road ahead stays clear. Choose it under View in the ride settings: Close behind.",
+      "where": [
+        4.888017,
+        52.362893
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-prinsengracht-before.jpg",
+          "alt": "The Prinsengracht from low behind the bike on a phone",
+          "caption": "Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-prinsengracht-after.jpg",
+          "alt": "The Prinsengracht from first-floor height behind the bike, with more house fronts and the canal",
+          "caption": "Prinsengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-zeedijk-before.jpg",
+          "alt": "The Zeedijk towards the Waag from low behind the bike on a phone",
+          "caption": "Zeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-zeedijk-after.jpg",
+          "alt": "The Zeedijk towards the Waag from first-floor height, with more shop fronts on both sides",
+          "caption": "Zeedijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A low view behind the bike on phones",
+      "text": "On a phone the 3D view used to hang high over the roofs. There is now a view low behind the bike, down in the street between the houses, and one low behind the boat. Choose it under View in the ride settings: Close behind. First person is in the same row, so you no longer need a keyboard to change the view. Phones still open in the high view until the new one has been tested for speed.",
+      "where": [
+        4.878561,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-elandsgracht-before.jpg",
+          "alt": "Elandsgracht from high above the roofs on a phone",
+          "caption": "Elandsgracht, Chase — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-elandsgracht-after.jpg",
+          "alt": "Elandsgracht from just behind the bike on a phone",
+          "caption": "Elandsgracht, Close behind — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-prinsengracht-before.jpg",
+          "alt": "Prinsengracht from high above the roofs on a phone",
+          "caption": "Prinsengracht, Chase — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-prinsengracht-after.jpg",
+          "alt": "Prinsengracht from just behind the bike on a phone",
+          "caption": "Prinsengracht, Close behind — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "No more holes beside the bridges",
       "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
       "where": [

@@ -15,6 +15,15 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
+
+Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once `/phone-test` on a real iPhone has ridden `chase`, `close`, `fps` and `chase` again (after PRs 941 and 944 are live), and the low view has no more slow frames, no longer stalls and no lower final sharpness than `chase`. David picked the view itself (first-floor height) on 26 Dec. Riders who chose a view keep it. Also
+left: look at the IJ ferry in it (its distance is worked out, not seen), and the `applyAerialPower` line under the Bright light below, which holds for this view too.
+
+## House fronts on the Prinsengracht near the Amstelveld (P3, 2026-12-26)
+
+At 52.362893,4.888017 heading 317, read against the 2025 street photo: the dark house with the high steps has a flat black hole for a door and a plain white cornice (the photo shows hoist beams), and the orange house beside it has a nearly blank white ground floor. Also check which house carries the white bay window. No one has these yet.
+
 ## Golden hour and night: what is left (P3, 2026-12-26) — HISTORY "Golden hour and night"
 
 Phones and tablets stay on the Bright day until their crash is understood (`look/timeOfDay.ts` `touch`). Lamps baked into the ground (parks), floodlit churches and bridges, boats and the bike's own lamp give no light yet.
