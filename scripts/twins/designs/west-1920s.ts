@@ -1,10 +1,10 @@
 /** Blocks of flats of 1922 to 1928 in West, De Baarsjes and Zuid, each a front that was repeated down a whole street. */
-import {FLAT, FRAME, IRON, LEAF, PLINTH, rect, SILL, WALL, WHITE, type Design, type House, type Pt} from '../house.ts';
+import {FLAT, FRAME, IRON, LEAF, PLINTH, rect, SILL, WALL, WHITE, type Col, type Design, type House, type Pt} from '../house.ts';
 
 const three = (a: number, z: number): number[] => [a + (z - a) / 3, a + (z - a) * 2 / 3];
 /** Front doors side by side under one lintel, set back in the wall. */
-const doors = (h: House, at: Pt[], foot: number, top: number, leaf: 'bronze' | 'red' = LEAF, light = 0.55) => { for (const [a, z] of at) h.door(a, z, foot, top, {light, leaf, frame: FRAME}); };
-const foot = (h: House, y: number, gaps: Pt[], c: 'concrete' | 'greyBrick' = PLINTH) => { let a = h.l; for (const [l, r] of [...gaps, [h.r, h.r] as Pt]) { if (l - a > 0.05) h.box(a, l, 0, y, 0.04, c); a = r; } };
+const doors = (h: House, at: Pt[], foot: number, top: number, leaf: Col = LEAF, light = 0.55) => { for (const [a, z] of at) h.door(a, z, foot, top, {light, leaf, frame: FRAME}); };
+const foot = (h: House, y: number, gaps: Pt[], c: Col = PLINTH) => { let a = h.l; for (const [l, r] of [...gaps, [h.r, h.r] as Pt]) { if (l - a > 0.05) h.box(a, l, 0, y, 0.04, c); a = r; } };
 
 /** 1925: red brick, a canted white bay over three floors beside a window in three parts, small attic lights. */
 const redRow = (id: string, from: string, bay: boolean): Design => ({
@@ -24,7 +24,7 @@ const redRow = (id: string, from: string, bay: boolean): Design => ({
 
 /** 1922-1923: yellow-brown brick, three windows and an open balcony behind a pointed arch on every floor. */
 const loggia = (id: string, from: string, round: boolean): Design => ({
-  id, from, W: 10.05, base: 0.8, e: 13.55, deep: 10.5, roof: [0.1, 0.5], tints: {brick: '#756455', greyBrick: '#4a4039', sandstone: '#b9b3a4', bronze: '#5b3a28'},
+  id, from, W: 10.05, base: 0.8, e: 13.55, deep: 10.5, roof: [0.1, 0.5], tints: {brick: '#756455', greyBrick: '#4a4039', bronze: '#5b3a28'},
   draw: h => {
     for (const [a, z] of [[4.55, 6.55], [7.65, 9.65], [10.7, 12.65]]) {
       if (!round) { h.casement(0.38, 1.46, a, z, {bar: z - 0.65}); h.casement(1.86, 2.95, a, z, {bar: z - 0.65}); }

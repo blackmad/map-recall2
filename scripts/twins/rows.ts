@@ -1,4 +1,4 @@
-/** Which houses take which design: one row per street side, so that a row shares its ground height (`area`; place.ts cuts long ones up). */
+/** Which houses take which design: one row per street side, drawn together (`area`; place.ts cuts long ones up). */
 import type {Twin} from './house.ts';
 
 export interface Row {area: string; design: string; twins: Twin[]}
