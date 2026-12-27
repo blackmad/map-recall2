@@ -16,6 +16,7 @@ import {
   pruneHistory,
   recordShown,
   type FactChoice,
+  type ToldSentence,
   type RotationState,
 } from './factRotation';
 import { similarity } from './factQuality';
@@ -223,7 +224,7 @@ export function keepDutchLede(fact: Pick<Fact, 'textNl'>, ledeLang: string | und
 export function commitShownFact(
   storage: FactStorage | null | undefined,
   state: RotationState,
-  choice: FactChoice,
+  choice: ToldSentence,
 ): RotationState {
   const next = recordShown(state, choice);
   saveRotationState(storage, next);
