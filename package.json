@@ -717,7 +717,7 @@
     "build:tool-page": "esbuild src/canalRecall/toolPages/page.ts --bundle --format=iife --outfile=public/canal-drive/js/tool-page.bundle.js --minify",
     "build:room-shuffler": "node --import tsx scripts/home-rooms/build.ts --site",
     "build:devlog-page": "esbuild src/canalRecall/devlog/page.ts --bundle --format=iife --outfile=public/canal-drive/js/devlog.bundle.js --minify",
-    "check:devlog": "node --import tsx scripts/build-devlog.ts --check && node --import tsx --test src/canalRecall/devlog/devlog.test.ts src/canalRecall/toolPages/toolPages.test.ts",
+    "check:devlog": "node --import tsx scripts/build-devlog.ts --check && node --import tsx --test src/canalRecall/devlog/devlog.test.ts src/canalRecall/toolPages/toolPages.test.ts src/canalRecall/toolPages/nearView.test.ts",
     "test:browser-queue": "bash scripts/browser-queue/test.sh",
     "install:browser-queue": "bash scripts/browser-queue/install.sh",
     "house:critic": "node --import tsx scripts/house-line/critic.ts",

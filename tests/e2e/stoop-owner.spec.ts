@@ -7,6 +7,7 @@
  *   OWNER_POSES=dice-keizersgracht-175658 OWNER_PANDS=0363100012175658,0363100012175645 OWNER_FLAGS=stoops=1 \
  *     PW_PORT=4747 bash /tmp/canal-pw.sh npx playwright test tests/e2e/stoop-owner.spec.ts --project=desktop --workers=1
  *
+ * OWNER_POSES=all takes every pose; a plain run (the nightly checks) the two Brederodestraat ones.
  * Writes artifacts/stoop-owner/<OWNER_OUT|run>/<pose>.json.
  */
 import { test, type Page } from '@playwright/test';
@@ -19,7 +20,7 @@ const OUT = join('artifacts', 'stoop-owner', process.env.OWNER_OUT || 'run');
 const FLAGS = (process.env.OWNER_FLAGS || '').replace(/^[?&]/, '');
 const ONLY = (process.env.OWNER_POSES || '').split(',').filter(Boolean);
 const PANDS = (process.env.OWNER_PANDS || '').split(',').filter(Boolean);
-const POSES = ONLY.length ? DEPTH_POSES.filter(p => ONLY.includes(p.name)) : DEPTH_POSES;
+const POSES = ONLY.includes('all') ? DEPTH_POSES : DEPTH_POSES.filter(p => ONLY.length ? ONLY.includes(p.name) : p.name.startsWith('brederode-'));
 
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
 
@@ -53,15 +54,17 @@ test('stoop owner: which tier draws each pand', async ({ page }, info) => {
     const report = await page.evaluate((pands: string[]) => {
       const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings;
       const out: any = { search: location.search, layers: Object.keys(vm).filter(k => /^_[a-z]/i.test(k) && vm[k] && typeof vm[k] === 'object').slice(0, 80), pands: {} };
+      // Meshed here, and ready-made in the compiled world's cells.
+      const drawn: Array<[string, any]> = [...tb.chunks, ...[...tb.bakedEntries].map(([key, e]: [string, any]) => [`baked:${key}`, e] as [string, any])];
       const chunkSummary: any[] = [];
-      for (const [key, entry] of tb.chunks as Map<string, any>) {
+      for (const [key, entry] of drawn) {
         if (!entry?.mesh) continue;
         chunkSummary.push({ key, sample: [...(entry.ranges?.keys?.() ?? [])].slice(0, 6), ranges: entry.ranges?.size ?? 0, coarse: !!entry.mesh.userData.coarse, bakedCoarse: !!entry.mesh.userData.bakedCoarse, visible: entry.mesh.visible });
       }
       out.chunks = chunkSummary;
       for (const id of pands) {
         const hits: any[] = [];
-        for (const [key, entry] of tb.chunks as Map<string, any>) {
+        for (const [key, entry] of drawn) {
           if (!entry?.mesh || !entry.ranges) continue;
           const hidden = entry.mesh.geometry.getAttribute('hidden');
           for (const [rid, r] of entry.ranges as Map<string, { start: number; count: number }>) {

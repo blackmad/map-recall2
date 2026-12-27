@@ -206,6 +206,13 @@ test('Van Galenbuurt shows its photo postcard and name meaning while folded', as
   await page.goto('/?city=amsterdam&mode=pinpoint&category=neighborhoods&radius=4500&rounds=1');
   await expect(page.locator('#target-feature-name')).toHaveText('Van Galenbuurt');
   await page.getByRole('button', { name: 'No idea' }).click();
+  // Docked beside the map the answer opens at once (22 December); fold it there to see the folded card.
+  const details = page.getByTestId('answer-details');
+  await expect(details).toBeVisible();
+  if (await details.getAttribute('data-expanded') === 'yes') {
+    await expect(page.getByTestId('answer-name-origin')).toContainText('Jan van Galen');
+    await page.getByRole('button', { name: /Less/ }).click();
+  }
   await expect(page.getByTestId('answer-name-origin-summary')).toContainText('Jan van Galen');
   // Phones fold to a one-line strip that opens the full postcard (review 2026-10-13).
   await expect(page.locator('[data-testid="answer-postcard"], [data-testid="answer-postcard-strip"]').first()).toBeVisible();

@@ -1,10 +1,12 @@
 import { test, expect, type Page } from '@playwright/test';
-import { openRoute } from './helpers';
+import { openRoute, waitForCity } from './helpers';
 
 // POI labels behind buildings under ?engine=own (#129, user report 2026-10-31): on Eerste Constantijn Huygensstraat
 // looking north from the Overtoom crossing (chase view), "Anmol" and "Snackbar Miriam" floated over the roofs of
 // the blocks whose far side holds the shop. engine/labelOcclusion.ts hides a POI label whose shopfront faces away
 // from the camera or whose sightline a nearer building blocks; the street-frontage shops stay labelled.
+// Shops have carried their name on the front instead of a label since note f1a5483f; `?shopLabels=1` brings the labels
+// back, and with them this street's many names to hide (what is labelled by default is hidden by the same code).
 //
 //   PW_PORT=4523 npx playwright test label-occlusion --project=desktop
 //   LABEL_OCCLUSION_OUT=artifacts/label-occlusion also saves the before (occlusion off) and after frames.
@@ -33,15 +35,15 @@ async function teleport(page: Page, p: typeof STAND): Promise<void> {
 const throughBuildings = (page: Page): Promise<string[]> => page.evaluate(() => {
   const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, L = vm._labels, T = vm._sharedFrame.THREE;
   const { width: W, height: H } = vm.host.viewport();
-  const chunk = [...tb.chunks.values()].find((c: any) => c.mesh);
-  const M = chunk.mesh.matrixWorld, upm = new T.Vector3().setFromMatrixColumn(M, 0).length();
+  // The group every building cell hangs in, meshed here or ready-made.
+  const M = [...tb.chunks.values(), ...tb.bakedEntries.values()].find((c: any) => c.mesh).mesh.parent.matrixWorld, upm = new T.Vector3().setFromMatrixColumn(M, 0).length();
   const inv = tb.camera.projectionMatrix.clone().invert();
   const pois = new Map<string, any>((L.pois ?? []).map((p: any) => [p.id, p]));
   const out: string[] = [];
   for (const l of L.placed) {
     const p = pois.get(l.id);
     if (l.kind !== 'poi' || !p) continue;
-    const at = L.drawAt?.get(l.id) ?? (() => { const c = [...L.buckets.values()].flat().find((c: any) => c.id === l.id); return c?.at; })();
+    const at = L.drawAt?.get(l.id) ?? (() => { return [...L.poiBuckets.values()].flat().find((e: any) => e.c.id === l.id)?.c.at; })();
     const hit = at && tb.inspectAtScreen(l.x, l.y, W, H);
     if (!hit) continue;
     const host = vm.labelOcclusion.at(p.lngLat);
@@ -64,12 +66,12 @@ const placedPois = (page: Page, occlusion: boolean): Promise<string[]> => page.e
 test('a POI label behind a nearer building is not drawn; the street-frontage labels still are', async ({ page }) => {
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 1800, height: 1100 });
-  await openRoute(page, { query: '?engine=own', viewMode: 'chase' });
+  await openRoute(page, { query: '?shopLabels=1', viewMode: 'chase' });
   expect(await page.evaluate(() => (window as any).canalRecallGame.vectorMap.engine)).toBe('own');
   await teleport(page, STAND);
   await page.waitForTimeout(2500);
   await teleport(page, STAND); // the game re-routes after the first jump; pin the spot again
-  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork().length), { timeout: 120_000, intervals: [500] }).toBe(0);
+  await waitForCity(page);
   await page.waitForTimeout(3000);
 
   const out = process.env.LABEL_OCCLUSION_OUT;
@@ -79,16 +81,16 @@ test('a POI label behind a nearer building is not drawn; the street-frontage lab
   if (out) await page.screenshot({ path: `${out}/after-occlusion.png` });
   console.log(JSON.stringify({ off, on }));
 
-  // Every drawn POI the city hides, counted at the same pose (lane materials 2026-10-31): with the test off most of
-  // the street's POIs are printed across a nearer block; with it on, at most the one corner case left (Cafe Kompleet:
-  // the line from its frontage passes the corner of the row house in front, which the pick sees and the walk does not).
+  // Every drawn POI the city hides, counted at the same pose by the facades' own pick, which knows nothing of the walk
+  // (lane materials 2026-10-31): with the test off a name is printed across a nearer block, with it on none is.
+  // Six names compete at this pose now, and one of them is printed that way.
   await placedPois(page, false);
   const throughOff = await throughBuildings(page);
   await placedPois(page, true);
   const throughOn = await throughBuildings(page);
   console.log(JSON.stringify({ throughOff, throughOn }));
-  expect(throughOff.length, 'the pose shows the bug without the test').toBeGreaterThanOrEqual(4);
-  expect(throughOn.length, `POI labels printed across a nearer building: ${throughOn.join(', ')}`).toBeLessThanOrEqual(1);
+  expect(throughOff.length, 'the pose shows the bug without the test').toBeGreaterThanOrEqual(1);
+  expect(throughOn, 'POI labels printed across a nearer building').toEqual([]);
 
   for (const name of HIDDEN) {
     expect(off, `${name} competes at this pose with occlusion off (the user's report)`).toContain(name);
@@ -102,11 +104,11 @@ test('a POI label behind a nearer building is not drawn; the street-frontage lab
 test('riding: between full placements no street or water name stays drawn behind a building, at a bounded cost', async ({ page }) => {
   test.setTimeout(240_000);
   await page.setViewportSize({ width: 1800, height: 1100 });
-  await openRoute(page, { query: '?engine=own', viewMode: 'chase' });
+  await openRoute(page, { query: '?shopLabels=1', viewMode: 'chase' });
   await teleport(page, STAND);
   await page.waitForTimeout(2500);
   await teleport(page, STAND);
-  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork().length), { timeout: 120_000, intervals: [500] }).toBe(0);
+  await waitForCity(page);
   // A player who has learned every street and canal name, with the street-labels toggle (D) on: they may all be named.
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame, d = g.vectorMap._labels.data;

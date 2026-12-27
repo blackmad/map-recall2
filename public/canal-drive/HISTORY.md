@@ -1,5 +1,51 @@
 # Canal Recall — what is built
 
+## The night's browser tests, second round (2026-12-26)
+
+- **Why:** about 20 tests of the night of 26 December were left after the first round (below). Nearly all of them wait for the city to stand still, on machines that draw in software.
+- **The Landmarks and buildings galleries loaded every model at once.** 1,496 landmarks: the page passed 4 GB before it had half of them, enough to end the tab on a phone, and the test waited over two minutes. A card's model is now loaded
+  when it comes within a screen of the view, and the farthest of more than 48 are let go (`toolPages/nearView.ts`). First six models after 2.6 s; the phone test 6 s instead of 72. A page opened with `?only=` loads all it names, as before.
+- **On a slow device, houses that had become plain blocks came back late.** At the last step of the frame budget (`frameBudget.ts`, notch 4) a compiled square 600 m from the eye is given to the far blocks. The way back was 600 m too, made for the
+  3 km release from the air, so by distance a released square was due back at 0 m. What brought it back was the detail tier drawing a house in it (`nearInCell`): on a ride from the Jordaan south to the Vondelpark (4.8815 E) at 260 to 320 m, and not at all for a
+  square the detail tier had nothing to draw in. The way back is now at most a quarter of the release distance (`releasedCells`): 450 m. Found by `poi-thin-label-building`, whose fifth building stood in such a square.
+- **The city arrives a piece or two per frame**, and a frame takes seconds without a graphics card: over 200 s of waiting. `withoutPainting` (`tests/e2e/helpers.ts`) leaves out only the draws to the screen while a test waits, then draws the
+  whole picture once more: 26 s. With a graphics card it does nothing. `waitForCity`, `settleWorld` and `settleForShot` use it.
+- **Tests that asked for something that is no longer so:** buildings ready-made in the compiled world's cells (`plot-true`, `poi-thin-label-building`, `street-art-landmark-cards`, `nemo-lines`, `stoop-owner`); shop names now on the shop front
+  (`label-occlusion`, `?shopLabels=1`); the detail dissolving in 360 ms, not 700, over blocks that stay solid since 13 December (`swap-zfight`, now with still water: the ripples smear the frame before and counted as building); houses built since in front of the Brakke Grond (`landmark-question-reveal`); a light beam over the destination, standing in the sky
+  (`sky-flicker`); the deleted map engine's variants (`sky-flicker`, `thin-focal`).
+- **`sky-flicker` rides on the Uitdammerdijk now.** Between houses the camera rises over the roofs behind the rider and looks down past the sky, so the strip it reads held houses. `render-on-change` compares two pictures of one moment: with the
+  canals' ripples (`__canalRecallStillWater`) and the clocks held, and no landmark card coming up in between.
+- **`governor-no-flash` asks for the old order.** Since the frame budget the game lowers detail before sharpness, so a slow machine no longer reached the sharpness steps the test waits for: `?frameBudget=0`. A machine without a graphics card
+  leaves the city out of the pictures and keeps a dark sky over a white page. With the old fault put back (the canvas resized after the frame was drawn) the test reads a white frame, 1.0 against 0.36.
+- **`plot-true` measures the house, not its awnings.** Its first line failed on a house that is part of a hand-made block now, and hid that 2,321 houses had something more than 35 cm outside their plot: awnings, hanging signs, steps, bays.
+  It now asks where the plot's corners are from the nearest wall, in the city's own flat frame, and fails when they are over 20 cm bare with their walls gone one way. It also moves every house by the old fault's 1.58 m, to see that it would
+  notice (over 99 % at every spot). A bulge in the middle of a wall is no longer its business.
+- **Four of the sixteen night jobs never finished:** `demo-shots` (141 pictures, checks nothing) and `rail-beds` (100 real loads) each sat in one job. `demo-shots`, `street-depth` and `stoop-owner` make a few pictures in the plain run and all of
+  them with `DEMO_SPOTS=all`, `DEPTH_POSES=all`, `OWNER_POSES=all`; the 100 loads are spread over the jobs.
+
+## The night's browser tests, first round (2026-12-26)
+
+- **Why:** the first nightly run that finished (26 December) had 88 failing browser tests. Most asked for screens that had changed since; eight were right, and the game was wrong.
+- **Foot-only bridges are walked again.** `park-paths-v1.json` had the ways over nine of the 90 walked bridges as rideable, so the bike crossed them at full speed. `withoutWalkedBridges` (parkPaths.ts) takes them out
+  of the staged extract: 13 of 3,690 ways.
+- **"You made a turn" and "The street name changed" were judged on the bike's wobble.** A right angle could read as a name change. Both headings are now measured on the street's own line (`headingAlongRoad`, recallRules.ts).
+- **A tap on the buildings map opened the topmost pin, not the nearest.** Tapping every pin at its own centre: on the whole-city view 1,059 of 1,473 opened another building (the Anne Frank House gave Prinsengracht 134), on the
+  Grachtengordel 221 of 600. Now 81 and 4, all pins that lie on top of each other. `tappedPin`, explorer/pins.ts.
+- **"Distance haze" off still left a trace of haze from 500 m** (3 of 255 at 1.2 km, hardly visible). Without haze the draw limit is a clear edge now (`drawLimitClearRange`, engine/drawLimit.ts).
+- **After a lost graphics context the shop lettering and the walls of hand-made buildings had no texture.** Two arrays had freed their bytes after the first upload and were sent again: the 512 px lettering was cached per page (now per
+  renderer), and the city look kept the lost atlas until the new one was painted (now its own small one).
+- **From above, street names were painted over the buildings in front of them.** North-up and heading-up asked the deleted MapLibre map for its tilt, got none, and never hid a name behind a building. They ask the world's
+  camera now (`presentationRuntime.ts`); it was the last place in the game that read that map.
+- **The Dutch "Reeks beëindigen" button** on a phone had 7 px beside its words, now 9 (css/ui.css).
+- **The note that a shared link hides your home** went missing when sharing became a picture. The link itself was always safe.
+- **Tests brought up to date, none loosened.** Main kinds: text read off the canvas that is a page element since 17 December; standing 20 m from a landmark, too far since `FRONTAGE_M`; waits in frames or milliseconds that a machine without a
+  graphics card cannot keep, now in ride time; files of other sites (map tiles, glyphs), now stood in for. `look-parity` authors its street block wall the way the block-face loop does, `street-chunks-page` accepts block faces, which
+  have no per-house report, and `own-ground-default` asks that `?ownGround=0` still rides on a ground: the map it uncovered is deleted.
+- **A label pops** only when it changes by more than its fade could in that frame; the pills are read from the fade itself.
+- `npm run frame -- --cam heading --free` takes a picture of the view from above, street names included.
+- `npm run frame -- --prefs '{"distanceHaze":false}'` takes a picture with a rider's settings.
+- **Traps for the next one:** `DEV_NO_WATCH=1` on the dev server, or every saved file reloads the page under a running test. More than two browsers at once here and tests fail on time alone.
+
 ## The colour of walls riders pass, read off each building's own photo (2026-12-27)
 
 - **Why:** David: "Wow half poor or silly????", then yes to shared faults first, with a measure of what looks right in place of the coverage percentage.

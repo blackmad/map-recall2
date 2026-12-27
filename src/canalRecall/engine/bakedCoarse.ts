@@ -115,13 +115,16 @@ export function bakedReleaseM(search: string = typeof location !== 'undefined' ?
 /**
  * Which covered cells are released (pure): from the air only, those at least `releaseM` from the eye (nearest edge),
  * or still `releaseM - backM` for a cell already released, and only where `farReady` (the far tier draws them instead).
+ * The way back is at most a quarter of the release distance: at the street release's 600 m the full 600 m left it no
+ * distance to come back at, so it waited until the detail tier drew in it, about 300 m from the rider (2026-12-26).
  */
 export function releasedCells(covered: Iterable<string>, eye: [number, number] | null, aerial: boolean, releaseM: number | null, previous: ReadonlySet<string>, farReady: (key: string) => boolean, backM = BAKED_RELEASE_BACK_M): Set<string> {
   const out = new Set<string>();
   if (!eye || !aerial || releaseM == null) return out;
+  const back = Math.min(backM, releaseM / 4);
   for (const key of covered) {
     const d = cellDistanceM(key, eye[0], eye[1]);
-    if ((d >= releaseM || (previous.has(key) && d >= releaseM - backM)) && farReady(key)) out.add(key);
+    if ((d >= releaseM || (previous.has(key) && d >= releaseM - back)) && farReady(key)) out.add(key);
   }
   return out;
 }

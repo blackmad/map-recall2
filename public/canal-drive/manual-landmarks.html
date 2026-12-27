@@ -198,11 +198,20 @@ function build(spec) {
     frame(entry);
   }, { passive: false });
 
+}
+
+// Called for a card that comes near the screen (js/tool-page.bundle.js, src/canalRecall/toolPages/nearView.ts).
+function load(entry) {
+  const { spec, scene, view } = entry;
+  if (entry.failed) return;
+  entry.wanted = true;
   const modelUrl = new URL(spec.modelUrl, location.href);
   const version = window.CanalRecallSignatureLandmarks.MODEL_ASSET_VERSIONS?.[spec.id];
   if (version) modelUrl.searchParams.set('asset', version);
   loader.load(modelUrl.href, (gltf) => {
     const model = gltf.scene;
+    if (!entry.wanted || entry.model) { release(model); return; }
+    entry.model = model;
     // The ride paints windows on a large recipe's unphotographed walls (`windowGrid`); so does this page (feedback 13fa7f).
     window.CanalRecallSignatureLandmarks?.applyWindowGrids?.(model);
     scene.add(model);
@@ -214,15 +223,15 @@ function build(spec) {
     const halfVerticalFov = entry.camera.fov * Math.PI / 360;
     const aspect = Math.max(1, view.clientWidth) / Math.max(1, view.clientHeight);
     const halfFov = Math.min(halfVerticalFov, Math.atan(Math.tan(halfVerticalFov) * aspect));
-    entry.distance = Math.max(size.length() * .5 / Math.sin(halfFov) * 1.05, 1);
-    entry.camera.near = Math.max(entry.distance / 1000, 0.05);
-    entry.camera.far = entry.distance * 50;
+    // A card that comes back keeps the distance it was left at.
+    if (!entry.seen) entry.distance = Math.max(size.length() * .5 / Math.sin(halfFov) * 1.05, 1);
+    if (!entry.seen) { entry.camera.near = Math.max(entry.distance / 1000, 0.05); entry.camera.far = entry.distance * 50; }
     entry.camera.updateProjectionMatrix();
     entry.ready = true;
     frame(entry);
-    window.review.loaded.push(spec.id);
-    settle();
+    if (!entry.seen) { entry.seen = true; window.review.loaded.push(spec.id); settle(); }
   }, undefined, (error) => {
+    entry.failed = true;
     const box = document.createElement('div');
     box.className = 'error';
     box.innerHTML = `Model not available<br><small></small>`;
@@ -231,6 +240,27 @@ function build(spec) {
     window.review.errors.push({ id: spec.id, error: String(error && error.message || error) });
     settle();
   });
+}
+
+function release(model) {
+  model.traverse(part => {
+    part.geometry?.dispose();
+    for (const material of [part.material].flat()) if (material) {
+      for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+      material.dispose();
+    }
+  });
+}
+
+// Far behind the reader: the model and its picture go, the card keeps its place.
+function drop(entry) {
+  entry.wanted = false;
+  entry.ready = false;
+  entry.canvas.width = entry.canvas.height = 1;
+  if (!entry.model) return;
+  entry.scene.remove(entry.model);
+  release(entry.model);
+  entry.model = null;
 }
 
 for (const spec of MODELS) build(spec);
@@ -251,7 +281,9 @@ fetch('./models/model-dates.json').then(response => {
     } else entry.updated.textContent = 'Model update date unavailable';
   }
   sortModels();
-}).catch(() => { document.querySelector('#date-status').textContent = 'Update dates unavailable'; });
+}).catch(() => { document.querySelector('#date-status').textContent = 'Update dates unavailable'; })
+  // Once the dates have set the order, so the first cards on screen load first.
+  .finally(() => window.CanalNearView(entries, load, drop));
 
 let resizeTimer = 0;
 addEventListener('resize', () => {

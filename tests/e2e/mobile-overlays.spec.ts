@@ -173,13 +173,14 @@ test('a recall question hides the stick and leaves the vehicle visible', async (
 
 test('the arrival card offers tappable actions, not keys a phone does not have', async ({ page }) => {
   await drive(page);
-  const buttons = await page.evaluate(() => {
+  await page.evaluate(() => {
     const game = window.canalRecallGame;
     game._shareUrl = 'https://example.test/route';
     game.state = 5; // FINISHED
-    game._render();
-    return game._finishButtonBounds ?? [];
   });
+  // The card is a page element since 2026-12-17: its buttons are measured once it is on the page.
+  await page.waitForFunction(() => (window.canalRecallGame._finishButtonBounds ?? []).length >= 3, null, { timeout: 10_000 });
+  const buttons = await page.evaluate(() => window.canalRecallGame._finishButtonBounds ?? []);
   // In a run (G1, chained-run.spec.ts) End run shares the primary row.
   expect(buttons.map(button => button.id).filter(id => id !== 'end')).toEqual(['again', 'route', 'copy']);
   const viewport = await page.evaluate(() => window.canalRecallGame.viewport);
