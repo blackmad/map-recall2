@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## An arrow on the road shows which way you go (2026-12-27)
+
+- **Why:** David: "it's not clear that you're going straight unless you hit a turn button", and "I don't love the idea of pausing at every intersection". Of three drawn ways (painted arrow, a straight-on button, a sign of the crossing) he picked the arrow.
+- **What:** with the turn buttons, a white arrow lies on the road before each crossing. It points straight on, bends into the side street as soon as a turn is pressed, and points both ways where the street ends and the bike waits. The bike never stops for it.
+- **How:** `roadArrow.ts` rides ahead with the street-following controller itself (`streetFollow.ts`), nothing pressed, so the arrow cannot name another way than the bike takes; `check-street-follow.ts` holds it to that on rides at twelve places.
+  It is paint: laid once per crossing and ridden over, built again only when it bends. `ownGround/roadArrowMesh.ts` drapes it over the road and bridges. From above it shows through the trees; close behind the bike it does not.
+- It carries no street name, because the street ahead may be the question. `?roadArrow=0` turns it off.
+
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.

@@ -91,6 +91,504 @@
     return cached;
   }
 
+  // src/canalRecall/touchControls.ts
+  var ROAD_ASSIST_TOLERANCE = 55 * Math.PI / 180;
+  var TURN_AROUND_MAX_SPEED = 30;
+  function alignmentSpeedScale(headingError) {
+    const error = Math.abs(normalizeAngle(headingError));
+    const from = 45 * Math.PI / 180;
+    const to = 100 * Math.PI / 180;
+    if (error <= from) return 1;
+    if (error >= to) return 0.15;
+    return 1 - 0.85 * ((error - from) / (to - from));
+  }
+  function normalizeAngle(angle) {
+    return Math.atan2(Math.sin(angle), Math.cos(angle));
+  }
+
+  // src/canalRecall/streetFollow.ts
+  var STREET_CRUISE_FRACTION = 0.62;
+  var STREET_TURN_RATE = 2.6;
+  var QUEUE_HOLD_SECONDS = 4;
+  var BACK_TAP_SECONDS = 0.25;
+  var STRAIGHT_TOLERANCE = 50 * Math.PI / 180;
+  var MIN_TURN = 25 * Math.PI / 180;
+  var QUEUE_MIN_TURN = 40 * Math.PI / 180;
+  var FORK_SPLIT = 15 * Math.PI / 180;
+  var MAX_TURN = 150 * Math.PI / 180;
+  var BACKTRACK_TURN = 110 * Math.PI / 180;
+  var CANDIDATE_SLACK = 4;
+  var TURN_DONE = 6 * Math.PI / 180;
+  var SPAN_END_LEAD = 6;
+  var COMMIT_MIN = 4;
+  var APPROACH_REACH = 60;
+  var CORNER_FRACTION = 0.28;
+  var STUCK_PIVOT_SECONDS = 0.6;
+  var LOOK_AHEAD = 75;
+  var LOOK_STEP = 15;
+  var LOOK_MAX_BEND = 50 * Math.PI / 180;
+  var LOOK_CHORD_FRACTION = 0.5;
+  var LOOK_MAX_CORRECTION = 30 * Math.PI / 180;
+  var LOOK_MIN_CORRECTION = 0.25 * Math.PI / 180;
+  var AIM_SECONDS = 0.2;
+  function lookAheadHeading(probe, from) {
+    const walked = [];
+    let x = from.x, y = from.y, direction = from.heading, way = from.segIdx;
+    let best = null;
+    for (let travelled = LOOK_STEP; travelled <= LOOK_AHEAD + 0.5; travelled += LOOK_STEP) {
+      const qx = x + Math.cos(direction) * LOOK_STEP;
+      const qy = y + Math.sin(direction) * LOOK_STEP;
+      let pick2 = null;
+      for (const contact of probe(qx, qy)) {
+        if (contact.x == null || contact.y == null || contact.dist > contact.width) continue;
+        if ((contact.x - x) * Math.cos(direction) + (contact.y - y) * Math.sin(direction) < LOOK_STEP / 2) continue;
+        const along = Math.abs(normalizeAngle(contact.angle - direction)) <= Math.PI / 2 ? contact.angle : contact.angle + Math.PI;
+        const bend = Math.abs(normalizeAngle(along - direction));
+        if (bend > LOOK_MAX_BEND) continue;
+        const score = contact.dist + bend * 20 + (from.name && contact.name !== from.name ? 40 : 0) + (sameWay(contact.segIdx, way) ? 0 : 15);
+        if (!pick2 || score < pick2.score) pick2 = { contact, heading: along, score };
+      }
+      if (!pick2) break;
+      const point = { x: pick2.contact.x, y: pick2.contact.y, width: pick2.contact.width };
+      const cx = point.x - from.x, cy = point.y - from.y;
+      const chord = Math.hypot(cx, cy);
+      if (chord < 1) break;
+      const strays = walked.some((p) => Math.abs((p.x - from.x) * cy - (p.y - from.y) * cx) / chord > p.width * LOOK_CHORD_FRACTION);
+      if (strays) break;
+      walked.push(point);
+      best = point;
+      x = point.x;
+      y = point.y;
+      direction = normalizeAngle(pick2.heading);
+      way = pick2.contact.segIdx;
+    }
+    if (!best) return null;
+    const chordHeading = Math.atan2(best.y - from.y, best.x - from.x);
+    const correction = Math.abs(normalizeAngle(chordHeading - from.heading));
+    if (correction > LOOK_MAX_CORRECTION || correction < LOOK_MIN_CORRECTION) return null;
+    return chordHeading;
+  }
+  function initialStreetFollowState() {
+    return { queuedTurn: 0, queueAge: 0, backHeld: -1, uTurnPending: false, turning: null, stuckHeld: 0, spentSide: 0, parked: true, aim: null };
+  }
+  function streetChoices(contacts, heading, reach = CANDIDATE_SLACK) {
+    const choices = [];
+    for (const contact of contacts) {
+      if (!(contact.dist <= contact.width + reach)) continue;
+      const known = contact.length != null && contact.along != null;
+      const ahead = known ? contact.length - contact.along : Infinity;
+      const behind = known ? contact.along : Infinity;
+      for (const [direction, room] of [[contact.angle, ahead], [contact.angle + Math.PI, behind]]) {
+        if (room < SPAN_END_LEAD) continue;
+        const turn = normalizeAngle(direction - heading);
+        if (Math.abs(turn) > MAX_TURN) continue;
+        choices.push({ heading: normalizeAngle(direction), turn, dist: contact.dist, width: contact.width, segIdx: contact.segIdx, name: contact.name, x: contact.x, y: contact.y });
+      }
+    }
+    return choices;
+  }
+  function sameWay(a, b) {
+    return a != null && a === b;
+  }
+  function backtracks(choice, currentName) {
+    return !!currentName && choice.name === currentName && Math.abs(choice.turn) > BACKTRACK_TURN;
+  }
+  function straightest(choices) {
+    let best = null;
+    for (const choice of choices) if (!best || Math.abs(choice.turn) < Math.abs(best.turn)) best = choice;
+    return best;
+  }
+  function queuedTurnChoice(choices, side, speed = 0, currentSeg, currentName = "", atStop = false) {
+    const radius = Math.abs(speed) / STREET_TURN_RATE;
+    let best = null;
+    for (const choice of choices) {
+      if (Math.sign(choice.turn) !== side || Math.abs(choice.turn) < MIN_TURN) continue;
+      if (backtracks(choice, currentName)) continue;
+      if (!atStop && sameWay(choice.segIdx, currentSeg)) continue;
+      if (Math.abs(choice.turn) < QUEUE_MIN_TURN && !choices.some((other) => Math.abs(other.turn) <= STRAIGHT_TOLERANCE && !sameWay(other.segIdx, choice.segIdx) && !(choice.name && choice.name === other.name) && (choice.turn - other.turn) * side > FORK_SPLIT)) continue;
+      const commitAt = atStop ? Infinity : Math.max(COMMIT_MIN, radius * Math.sin(Math.min(Math.PI / 2, Math.abs(choice.turn))));
+      if (choice.dist > commitAt) continue;
+      const score = Math.abs(Math.abs(choice.turn) - Math.PI / 2);
+      if (!best || score < Math.abs(Math.abs(best.turn) - Math.PI / 2)) best = choice;
+    }
+    return best;
+  }
+  function turnAhead(contacts, heading, side, currentSeg, currentName = "") {
+    if (!side) return null;
+    let best = null;
+    for (const choice of streetChoices(contacts, heading, APPROACH_REACH)) {
+      if (Math.sign(choice.turn) !== side || Math.abs(choice.turn) < MIN_TURN || sameWay(choice.segIdx, currentSeg) || backtracks(choice, currentName)) continue;
+      if (!best || choice.dist < best.dist) best = choice;
+    }
+    return best;
+  }
+  function updateButtons(state, buttons, dt) {
+    const next = { ...state };
+    if (buttons.left || buttons.right || buttons.back || buttons.forward) next.parked = false;
+    const side = (buttons.right ? 1 : 0) - (buttons.left ? 1 : 0);
+    if (side !== next.spentSide) next.spentSide = 0;
+    if (side && side !== next.spentSide) {
+      next.queuedTurn = side;
+      next.queueAge = 0;
+    } else if (next.queuedTurn) {
+      next.queueAge += dt;
+      if (next.queueAge > QUEUE_HOLD_SECONDS) next.queuedTurn = 0;
+    }
+    if (buttons.back) {
+      next.backHeld = next.backHeld < 0 ? 0 : next.backHeld + dt;
+    } else {
+      if (next.backHeld >= 0 && next.backHeld < BACK_TAP_SECONDS) {
+        next.uTurnPending = true;
+        next.queuedTurn = 0;
+        next.turning = null;
+      }
+      next.backHeld = -1;
+    }
+    return next;
+  }
+  function stepStreetFollow(previous, buttons, context) {
+    const state = updateButtons(previous, buttons, context.dt);
+    const previousAim = state.aim ?? null;
+    state.aim = null;
+    const { heading, speed } = context;
+    const command = {
+      targetHeading: null,
+      speedFraction: STREET_CRUISE_FRACTION,
+      brake: 0,
+      turnAround: false,
+      steer: 0,
+      pivot: 0,
+      awaitingChoice: false,
+      turnMarker: null
+    };
+    const slow = Math.abs(speed) < TURN_AROUND_MAX_SPEED;
+    if (state.parked) {
+      command.speedFraction = 0;
+      return { state, command };
+    }
+    if (state.uTurnPending) {
+      command.speedFraction = 0;
+      if (slow) {
+        command.turnAround = true;
+        state.uTurnPending = false;
+      } else {
+        command.brake = 1;
+      }
+      return { state, command };
+    }
+    if (state.backHeld >= BACK_TAP_SECONDS) {
+      command.speedFraction = 0;
+      command.brake = 1;
+      return { state, command };
+    }
+    const choices = streetChoices(context.contacts, heading);
+    let currentSeg;
+    let currentName = "";
+    let nearestDist = Infinity;
+    for (const contact of context.contacts) {
+      if (contact.dist < nearestDist) {
+        nearestDist = contact.dist;
+        currentSeg = contact.segIdx;
+        currentName = contact.name ?? "";
+      }
+    }
+    const held = (buttons.right ? 1 : 0) - (buttons.left ? 1 : 0);
+    if (!choices.length) {
+      state.turning = null;
+      const onStreet = context.contacts.some((contact) => contact.dist <= contact.width + CANDIDATE_SLACK);
+      if (onStreet) {
+        command.speedFraction = 0;
+        command.brake = slow ? 0 : 0.6;
+        if (held && slow) {
+          state.stuckHeld += context.dt;
+          if (state.stuckHeld > STUCK_PIVOT_SECONDS) command.pivot = held;
+        } else {
+          state.stuckHeld = 0;
+        }
+        return { state, command };
+      }
+      command.steer = held * 0.7;
+      return { state, command };
+    }
+    if (state.turning != null) {
+      let snapped = state.turning;
+      let bestDelta = Infinity;
+      for (const choice of choices) {
+        const delta = Math.abs(normalizeAngle(choice.heading - state.turning));
+        if (delta < bestDelta && delta < MIN_TURN) {
+          bestDelta = delta;
+          snapped = choice.heading;
+        }
+      }
+      state.turning = snapped;
+      if (Math.abs(normalizeAngle(snapped - heading)) < TURN_DONE) state.turning = null;
+      command.targetHeading = snapped;
+      command.speedFraction = CORNER_FRACTION;
+      state.stuckHeld = 0;
+      return { state, command };
+    }
+    const straightOn = choices.some((choice) => Math.abs(choice.turn) <= STRAIGHT_TOLERANCE);
+    const atStop = slow && !straightOn;
+    if (state.queuedTurn) {
+      const turn = queuedTurnChoice(choices, state.queuedTurn, speed, currentSeg, currentName) ?? (atStop ? queuedTurnChoice(choices, state.queuedTurn, speed, currentSeg, currentName, true) : null);
+      if (turn) {
+        state.turning = turn.heading;
+        if (held === state.queuedTurn) state.spentSide = held;
+        state.queuedTurn = 0;
+        state.queueAge = 0;
+        state.stuckHeld = 0;
+        command.targetHeading = turn.heading;
+        command.speedFraction = CORNER_FRACTION;
+        return { state, command };
+      }
+      const opening = turnAhead(context.contacts, heading, state.queuedTurn, currentSeg, currentName);
+      if (opening) {
+        command.speedFraction = CORNER_FRACTION;
+        if (opening.x != null && opening.y != null) {
+          command.turnMarker = { x: opening.x, y: opening.y, heading: opening.heading, side: state.queuedTurn };
+        }
+      }
+    }
+    const ahead = straightest(choices);
+    const smoothed = (choice) => {
+      if (!context.probe) return choice.heading;
+      const underfoot = choices.find((other) => sameWay(other.segIdx, currentSeg) && Math.abs(normalizeAngle(other.heading - choice.heading)) < MIN_TURN);
+      const start = underfoot ?? choice;
+      if (start.x == null || start.y == null) return choice.heading;
+      const chord = lookAheadHeading(context.probe, { x: start.x, y: start.y, heading: start.heading, name: start.name, segIdx: start.segIdx });
+      return chord ?? choice.heading;
+    };
+    const aimAlong = (choice) => {
+      const target = smoothed(choice);
+      state.aim = previousAim != null && Math.abs(normalizeAngle(target - previousAim)) < MIN_TURN ? normalizeAngle(previousAim + normalizeAngle(target - previousAim) * (1 - Math.exp(-context.dt / AIM_SECONDS))) : target;
+      return state.aim;
+    };
+    if (ahead && Math.abs(ahead.turn) <= STRAIGHT_TOLERANCE) {
+      command.targetHeading = aimAlong(ahead);
+    } else {
+      const sides = new Set(choices.filter((choice) => Math.abs(choice.turn) >= MIN_TURN).map((choice) => Math.sign(choice.turn)));
+      if (sides.size === 1 && ahead) {
+        command.targetHeading = aimAlong(ahead);
+      } else {
+        command.speedFraction = 0;
+        command.brake = slow ? 0 : 0.6;
+        command.awaitingChoice = !state.queuedTurn;
+      }
+    }
+    if (held && slow && !queuedTurnChoice(choices, held, speed, currentSeg, currentName)) {
+      state.stuckHeld += context.dt;
+      if (state.stuckHeld > STUCK_PIVOT_SECONDS && command.speedFraction === 0) command.pivot = held;
+    } else {
+      state.stuckHeld = 0;
+    }
+    return { state, command };
+  }
+
+  // src/canalRecall/roadArrow.ts
+  function roadArrowOn(search = typeof location === "undefined" ? "" : location.search) {
+    return new URLSearchParams(search).get("roadArrow") !== "0";
+  }
+  var ARROW_SIGHT = 135;
+  var ARROW_TURN_SIGHT = 210;
+  var ARROW_BEFORE = 48;
+  var ARROW_PAST = 24;
+  var ARROW_CLEAR = 10;
+  var ON_CROSSING = 7;
+  var SIDE_TURN = 40 * Math.PI / 180;
+  var STEP_SECONDS = 0.05;
+  var MAX_STEPS = 150;
+  var EASE = 260;
+  var STANDS = 4;
+  var ROLL = 30;
+  function opensAside(probe, x, y, heading) {
+    const contacts = probe(x, y);
+    let segIdx, name = "", nearest = Infinity;
+    for (const contact of contacts) if (contact.dist < nearest) {
+      nearest = contact.dist;
+      segIdx = contact.segIdx;
+      name = contact.name ?? "";
+    }
+    for (const side of [-1, 1]) {
+      const way = turnAhead(contacts, heading, side, segIdx, name);
+      if (way && way.dist <= ON_CROSSING && Math.abs(way.turn) >= SIDE_TURN) return true;
+    }
+    return false;
+  }
+  function rideOn(rider, start, probe) {
+    let state = { ...start, parked: false, backHeld: -1, uTurnPending: false, spentSide: 0 };
+    let { x, y, heading } = rider;
+    let speed = Math.max(Math.abs(rider.speed), rider.maxSpeed * CORNER_FRACTION);
+    const points = [{ x, y }];
+    let crossing = null, turned = false, travelled = 0, end = Infinity, stopping = false, chooses = false;
+    let leaving = opensAside(probe, x, y, heading);
+    for (let i = 0; i < MAX_STEPS && (travelled < end || stopping); i++) {
+      const contacts = probe(x, y);
+      const wasTurning = state.turning != null;
+      const step = stepStreetFollow(state, { left: false, right: false, back: false }, { heading, speed, contacts, dt: STEP_SECONDS, probe });
+      state = step.state;
+      const { targetHeading, speedFraction, awaitingChoice, brake } = step.command;
+      stopping = awaitingChoice || speedFraction === 0 && targetHeading == null;
+      chooses = stopping && (chooses || awaitingChoice);
+      if (stopping && speed < STANDS) {
+        const waits = chooses && !turned;
+        return { points, crossing: waits && (crossing == null || travelled - end > ROLL) ? points.length - 1 : crossing, turned, waits };
+      }
+      if (!wasTurning && state.turning != null && Math.abs(normalizeAngle(state.turning - heading)) >= SIDE_TURN) {
+        turned = true;
+        crossing = points.length - 1;
+        end = Infinity;
+      }
+      const align = targetHeading == null ? 1 : alignmentSpeedScale(targetHeading - heading);
+      const wanted = rider.maxSpeed * speedFraction * align, most = (brake > 0 ? 2 : 1) * EASE * STEP_SECONDS;
+      speed += Math.max(-most, Math.min(most, wanted - speed));
+      if (targetHeading != null) {
+        const turn = normalizeAngle(targetHeading - heading), limit = STREET_TURN_RATE * STEP_SECONDS;
+        heading = normalizeAngle(heading + Math.max(-limit, Math.min(limit, turn)));
+      }
+      const move = speed * STEP_SECONDS;
+      x += Math.cos(heading) * move;
+      y += Math.sin(heading) * move;
+      travelled += move;
+      points.push({ x, y });
+      const aside = opensAside(probe, x, y, heading);
+      if (leaving && !aside) leaving = false;
+      else if (!leaving && aside && crossing == null) {
+        crossing = points.length - 1;
+        if (!state.queuedTurn) end = travelled + ARROW_PAST;
+      }
+      if (turned && state.turning == null && end === Infinity) end = travelled + ARROW_PAST;
+      if (travelled > (state.queuedTurn || turned ? ARROW_TURN_SIGHT : ARROW_SIGHT) + ARROW_PAST) break;
+    }
+    return { points, crossing, turned, waits: false };
+  }
+  function lengths(points) {
+    const out = [0];
+    for (let i = 1; i < points.length; i++) out.push(out[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+    return out;
+  }
+  function sliceLine(points, from, to) {
+    const at = lengths(points), total = at[at.length - 1];
+    const place = (d) => {
+      let i = 1;
+      while (i < at.length - 1 && at[i] < d) i++;
+      const span = at[i] - at[i - 1] || 1, t2 = (d - at[i - 1]) / span;
+      return { x: points[i - 1].x + (points[i].x - points[i - 1].x) * t2, y: points[i - 1].y + (points[i].y - points[i - 1].y) * t2 };
+    };
+    const a = Math.max(0, Math.min(total, from)), b = Math.max(a, Math.min(total, to));
+    return [place(a), ...points.filter((_, i) => at[i] > a && at[i] < b), place(b)];
+  }
+  function evenLine(points, count) {
+    const at = lengths(points), total = at[at.length - 1], out = [];
+    let i = 1;
+    for (let k = 0; k < count; k++) {
+      const d = total * k / (count - 1);
+      while (i < at.length - 1 && at[i] < d) i++;
+      const t2 = (d - at[i - 1]) / (at[i] - at[i - 1] || 1);
+      out.push({ x: points[i - 1].x + (points[i].x - points[i - 1].x) * t2, y: points[i - 1].y + (points[i].y - points[i - 1].y) * t2 });
+    }
+    return out;
+  }
+  function planRoadArrow(rider, follow, probe) {
+    const state = follow ?? initialStreetFollowState();
+    const main = rideOn(rider, state, probe);
+    let runs = [main];
+    if (main.waits) {
+      const to = main.points.slice(0, main.crossing + 1), stop = to[to.length - 1], before = to[Math.max(0, to.length - 2)];
+      const heading = to.length > 1 ? Math.atan2(stop.y - before.y, stop.x - before.x) : rider.heading;
+      runs = [-1, 1].map((side) => {
+        const run = rideOn({ ...rider, ...stop, heading, speed: 0 }, { ...initialStreetFollowState(), queuedTurn: side }, probe);
+        return { ...run, points: [...to, ...run.points.slice(1)], crossing: to.length - 1 };
+      }).filter((run) => run.turned);
+      if (!runs.length) return null;
+    }
+    const { crossing } = runs[0];
+    if (crossing == null) return null;
+    const at = lengths(runs[0].points)[crossing];
+    if (at > (main.turned ? ARROW_TURN_SIGHT : ARROW_SIGHT)) return null;
+    const paths = runs.map((run) => {
+      const along = lengths(run.points), total = along[along.length - 1];
+      return sliceLine(run.points, Math.max(ARROW_CLEAR, at - ARROW_BEFORE), total);
+    }).filter((path) => lengths(path)[path.length - 1] > ARROW_CLEAR);
+    return paths.length ? { paths, crossing: runs[0].points[crossing], distance: at } : null;
+  }
+  var ARROW_POINTS = 26;
+  var ARROW_BEND_SECONDS = 0.22;
+  var ARROW_FADE_SECONDS = 0.25;
+  var REPLAN_SECONDS = 0.3;
+  var SAME_CROSSING = 30;
+  var ON_IT = 28;
+  var BESIDE = 40;
+  var RoadArrow = class {
+    plan = null;
+    lines = [];
+    from = [];
+    bend = 1;
+    opacity = 0;
+    wait = 0;
+    side = 0;
+    version = 0;
+    shown = [];
+    step(rider, follow, probe, dt) {
+      this.wait -= dt;
+      const side = follow?.queuedTurn ?? 0;
+      if (this.plan && this.lines.some((line2) => riddenOver(line2, rider))) {
+        this.clear();
+      }
+      if (this.wait <= 0 || side !== this.side) {
+        const { plan } = this, pressed = side !== this.side && side !== 0;
+        const onIt = !!plan && Math.hypot(plan.crossing.x - rider.x, plan.crossing.y - rider.y) < ON_IT;
+        if (!plan || follow?.turning == null && (!onIt || pressed)) this.take(planRoadArrow(rider, follow, probe));
+        this.wait = REPLAN_SECONDS;
+        this.side = side;
+      }
+      if (!this.plan) return null;
+      this.opacity = Math.min(1, this.opacity + dt / ARROW_FADE_SECONDS);
+      if (this.bend < 1) {
+        this.bend = Math.min(1, this.bend + dt / ARROW_BEND_SECONDS);
+        const t2 = this.bend * this.bend * (3 - 2 * this.bend);
+        this.shown = this.lines.map((line2, k) => {
+          const old = this.from[Math.min(k, this.from.length - 1)];
+          return line2.map((p, i) => ({ x: old[i].x + (p.x - old[i].x) * t2, y: old[i].y + (p.y - old[i].y) * t2 }));
+        });
+        this.version++;
+      }
+      return { paths: this.shown, opacity: this.opacity, version: this.version };
+    }
+    take(plan) {
+      const old = this.plan;
+      const same = !!plan && !!old && Math.hypot(plan.crossing.x - old.crossing.x, plan.crossing.y - old.crossing.y) < SAME_CROSSING;
+      if (same && sameWay2(plan, old)) return;
+      this.plan = plan;
+      if (!plan) return;
+      this.lines = plan.paths.map((path) => evenLine(path, ARROW_POINTS));
+      this.from = this.shown;
+      this.bend = same ? 0 : 1;
+      if (!same) {
+        this.shown = this.lines;
+        this.version++;
+      }
+      if (!same) this.opacity = 0;
+    }
+    /** Off the road, e.g. while a turn-round is under way. */
+    clear() {
+      this.plan = null;
+      this.lines = [];
+      this.opacity = 0;
+      this.wait = 0;
+    }
+  };
+  function sameWay2(a, b) {
+    return a.paths.length === b.paths.length && a.paths.every((path, i) => {
+      const p = path[path.length - 1], q = b.paths[i][b.paths[i].length - 1];
+      return Math.hypot(p.x - q.x, p.y - q.y) < 15;
+    });
+  }
+  function riddenOver(line2, rider) {
+    const end = line2[line2.length - 1], before = line2[line2.length - 3], length = Math.hypot(end.x - before.x, end.y - before.y) || 1;
+    const ux = (end.x - before.x) / length, uy = (end.y - before.y) / length, dx = rider.x - end.x, dy = rider.y - end.y;
+    return dx * ux + dy * uy > -ARROW_CLEAR && Math.abs(dy * ux - dx * uy) < BESIDE && Math.cos(rider.heading) * ux + Math.sin(rider.heading) * uy > 0.5;
+  }
+
   // src/canalRecall/game/routeRibbon.ts
   var RIBBON_AID_COST = { line: 0.5, arrow: 0.25, minimap: 0.25 };
   var ROUTE_RIBBON_TIERS = [
@@ -6164,7 +6662,7 @@
     }
     return out;
   }
-  var STANDS = [
+  var STANDS2 = [
     { id: "stand-noordermarkt", name: "Noordermarkt", lat: 52.37906, lng: 4.8862 },
     { id: "stand-westermarkt", name: "Westermarkt", lat: 52.3744, lng: 4.8839 },
     { id: "stand-nieuwmarkt", name: "Nieuwmarkt", lat: 52.3726, lng: 4.9004 },
@@ -6364,9 +6862,9 @@
   }
   function pickStand(near, rand) {
     if (near) {
-      return [...STANDS].sort((x, y) => metresBetween(x, near) - metresBetween(y, near))[0];
+      return [...STANDS2].sort((x, y) => metresBetween(x, near) - metresBetween(y, near))[0];
     }
-    return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
+    return STANDS2[Math.floor(rand() * STANDS2.length) % STANDS2.length];
   }
   function signPosts(corners, here, reachM) {
     const posts = /* @__PURE__ */ new Map();
@@ -6795,7 +7293,7 @@
   var CUSTOMER_OUT_M = 110;
   var STALL_AHEAD_M = [13, 17, 22, 28];
   var CUSTOMER_AHEAD_M = [6, 7, 5, 8.5, 10, 12, 15];
-  var BESIDE = 0.8;
+  var BESIDE2 = 0.8;
   var IN_VIEW = 0.3;
   var DOOR_OPENS_M = 28;
   var ROLLS_S = 0.4;
@@ -6974,7 +7472,7 @@
       if (this._deliveryFrontDoor(from, heading)) return;
       const lane = { roadM: -3, wallM: 0.2 };
       const stop = { x: from.x + Math.cos(heading) * STOPPING_M * PIXELS_PER_METER, y: from.y + Math.sin(heading) * STOPPING_M * PIXELS_PER_METER };
-      const spot = this._deliveryInView(stop, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane], BESIDE) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: stop });
+      const spot = this._deliveryInView(stop, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane], BESIDE2) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: stop });
       round.atDoor = !!spot;
       const world = spot && this.osmLoader?.latLngToWorld?.(spot.lat, spot.lng);
       const walk = world && this._deliveryMeet(stop, world, null);
@@ -8066,10 +8564,10 @@
     }
     for (const gram of held.grams) if (index2.names.has(gram)) return true;
     if (index2.full && index2.full.size) {
-      let lengths = fullLengths.get(index2.full);
-      if (!lengths) fullLengths.set(index2.full, lengths = [...new Set([...index2.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
+      let lengths2 = fullLengths.get(index2.full);
+      if (!lengths2) fullLengths.set(index2.full, lengths2 = [...new Set([...index2.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
       for (const word of held.words) {
-        for (const n of lengths) {
+        for (const n of lengths2) {
           if (n >= word.length) break;
           if (index2.full.has(word.slice(0, n))) return true;
         }
@@ -8668,7 +9166,7 @@
   var BIKE_DOCK_MAX_PX = 260 * PIXELS_PER_METER3;
   var BIKE_DOCK_CLOSE_PX = 50 * PIXELS_PER_METER3;
   var MAX_HORIZON_BEACONS = 5;
-  function normalizeAngle(a) {
+  function normalizeAngle2(a) {
     return Math.atan2(Math.sin(a), Math.cos(a));
   }
   function clusterAnchor(cluster) {
@@ -8746,7 +9244,7 @@
     const offscreenTarget = (!beacons.length ? candidates[0] : candidates.find((c) => c.primary && !c.inView)) ?? null;
     if (offscreenTarget && !offscreenTarget.inView) {
       const bearing = Math.atan2(offscreenTarget.y - player.y, offscreenTarget.x - player.x);
-      const delta = normalizeAngle(bearing - player.angle);
+      const delta = normalizeAngle2(bearing - player.angle);
       edgeHint = {
         side: delta >= 0 ? "right" : "left",
         name: offscreenTarget.name,
@@ -10777,6 +11275,29 @@
     }
     _sightline;
     _sightlineAt;
+    /** The painted arrow before the next crossing: which way the bike goes unless a turn is pressed (roadArrow.ts). `?roadArrow=0`: none. */
+    _layRoadArrow(player, riding) {
+      if (!this.vectorMap.setRoadArrow) return;
+      const now = performance.now(), dt = Math.min(0.1, (now - (this._roadArrowAt ?? now)) / 1e3);
+      this._roadArrowAt = now;
+      const { track } = this, follow = riding && this.controlMode === "street" && this.state === GameState.RACING && roadArrowOn() ? player.streetFollowState : null;
+      const arrow = this._roadArrow ??= new RoadArrow();
+      if (!follow || !track?.getRoadContacts) {
+        arrow.clear();
+        this._roadArrowView = null;
+      } else {
+        this._roadArrowView = arrow.step(
+          { x: player.x, y: player.y, heading: player.angle, speed: player.speed, maxSpeed: player.maxSpeed ?? 260 },
+          follow,
+          (x, y) => track.getRoadContacts(x, y),
+          dt
+        );
+      }
+      this.vectorMap.setRoadArrow(this._roadArrowView, this.osmLoader);
+    }
+    _roadArrow;
+    _roadArrowView;
+    _roadArrowAt;
     // deliveryRuntime.ts (installDelivery)
     _delivery;
     _sightlineEngaged;
@@ -10890,6 +11411,7 @@
       }
       const free = !!this.freeRide;
       this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
+      this._layRoadArrow(player, pitched && showBike);
       const reveal = this.quizPromptName ? null : this._answerReveal;
       const litName = this.quizPromptName || reveal?.name || "";
       const litSegment = this.quizPromptName ? this.quizPromptSegmentIndex : reveal?.segmentIndex ?? -1;
@@ -11123,7 +11645,7 @@
         if (this.controlMode === "street") {
           const follow = this.player?.streetFollowView ?? null;
           const marker = follow?.turnMarker;
-          if (marker) {
+          if (marker && !this._roadArrowView) {
             const at = this.camera.worldToScreen(marker.x, marker.y);
             const ahead = this.camera.worldToScreen(marker.x + Math.cos(marker.heading) * 30, marker.y + Math.sin(marker.heading) * 30);
             if (at && ahead && !hidesOffView(at)) this.hud.drawTurnMarker(ctx, at, Math.atan2(ahead.y - at.y, ahead.x - at.x));
