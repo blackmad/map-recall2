@@ -292,8 +292,9 @@ function cornersInland(pts: readonly Vec2[]): Vec2[] {
 }
 
 /** Where the coping asks what lies under it: along the shore (m) and across its width (a share of it). */
-/** Along the shore as far as the next point that is asked (half a metre): with a quarter, a paving that stood highest between two points lay over the stone (52.377, 4.901). */
-const COPING_ALONG_M = [-0.5, -0.25, 0, 0.25, 0.5], COPING_ACROSS = [0.1, 0.5, 1];
+const COPING_ALONG_M = [-0.25, 0, 0.25], COPING_ACROSS = [0.1, 0.5, 1];
+/** Between two of the coping's points the pavement is asked for every this far, m. */
+const OVER_STONE_STEP_M = 0.125;
 /** How far (m) the coping's inland edge goes down under a green that lies on it: the stone draws over what is level with it (gameGround.ts OFFSET), so a level one would show through the grass from some metres off. */
 const COPING_SUNK_M = 0.15;
 /** Two pieces of coping meet in one mitred corner up to this turn (the cosine of half of it). */
@@ -374,6 +375,26 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       ways.forEach(([x, y], k) => { if (!ways.slice(0, k).some(w => Math.hypot(w[0] - x, w[1] - y) < 0.05)) z = Math.max(z, baseAt(p, x, y, topAt(p, x, y))); });
       return wing ? wing.lift(p[0], p[1], z) : z;
     };
+    const crests: number[] = [], over: number[] = [], last = pts.length - 1;
+    const closed = last > 0 && Math.hypot(pts[0][0] - pts[last][0], pts[0][1] - pts[last][1]) < 1e-6;
+    const crestAt = (i: number): number => (crests[i] ??= crest(i));
+    /** How far what is drawn stands over the straight stone from point i to the next: a paving highest between two points lay over it (52.37710, 4.90126). */
+    const overStone = (i: number): number => {
+      if (over[i] !== undefined) return over[i];
+      const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      if (!base || len < 1e-3) return (over[i] = 0);
+      const nx = dy / len, ny = -dx / len, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      if (skip?.(mx, my, nx, ny) || crossed?.(mx, my, nx, ny)) return (over[i] = 0);
+      const n = Math.max(2, Math.ceil(len / OVER_STONE_STEP_M)), za = crestAt(i), zb = crestAt(i + 1);
+      let most = 0;
+      for (let k = 1; k < n; k++) {
+        const t = k / n, z = za + (zb - za) * t;
+        most = Math.max(most, base.highest(COPING_ACROSS.map((o): Vec2 => [a[0] + dx * t + nx * capM * o, a[1] + dy * t + ny * capM * o]), z) - z);
+      }
+      return (over[i] = most);
+    };
+    /** The stone's height at a point: raised as far as the pieces on both sides of it need, and no further, so on a slope it follows the bank. */
+    const stoneAt = (i: number): number => crestAt(i) + Math.max(i > 0 ? overStone(i - 1) : closed ? overStone(last - 1) : 0, i < last ? overStone(i) : closed ? overStone(0) : 0);
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
       if (len < 1e-3) continue;
@@ -386,7 +407,7 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
       const cap = ditch ? DITCH.grass : QUAY.coping;
-      if (base && !under && !below && !ditch) { ta = crest(i); tb = crest(i + 1); }
+      if (base && !under && !below && !ditch) { ta = stoneAt(i); tb = stoneAt(i + 1); }
       const rows = (t: number) => {
         const coping = Math.max(t - 0.25, waterZ + 0.36), algae = waterZ + 0.35;
         return [t, Math.min(t, coping), Math.min(t, algae), waterZ - 0.25];

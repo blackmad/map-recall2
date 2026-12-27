@@ -18,9 +18,10 @@ David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a se
 ## Quay stones lie on top of the pavement beside a peak too (2026-12-27)
 
 - **Found:** `check:quay-coping`, square 0_0: 12 m of stone edge under the pavement (limit 10), among others below the railway bridge near Centraal (52.37710, 4.90126).
-- **Cause:** at each point the stone took the highest pavement within a quarter of a metre along the shore, while the points that are asked stand half a metre apart. A pavement that is highest between two of them, or
+- **Cause:** at each point the stone took the highest pavement within a quarter of a metre along the shore, while the points it is drawn between stand half a metre to two metres apart. A pavement that is highest between two of them, or
   just past the last one, lay up to a few centimetres over the stone.
-- **Repair** (`water.ts` `COPING_ALONG_M`): it looks half a metre to both sides. Square 0_0 goes from 12 m to 4 m. Pavement strips along house fronts also stop 60 cm short of a quay (`frontStrips.ts` `QUAY_M`).
+- **Repair** (`water.ts` `overStone`): between two points the pavement is asked for every 12 cm, and the stone is raised at both ends by what stands over the straight line between them, no more. Looking half a metre to both
+  sides at every point (the first version) also lifted the stone off a sloping bank: 15 cm and more at the Geert Geertsenbrug. Square 0_0 goes from 12 m to 7 m; what is left is a step near the 40 cm a stone may rise at most, and paving a few centimetres over the stone in single spots. Pavement strips along house fronts also stop 60 cm short of a quay (`frontStrips.ts` `QUAY_M`).
 
 ## Every model in the building list has a picture (2026-12-26)
 
