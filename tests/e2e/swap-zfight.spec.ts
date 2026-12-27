@@ -249,6 +249,17 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
   }
   // Steps: the camera pans PAN_PX CSS px per step across the view (about the slab, at its distance); `fade` holds the
   // swap's dissolve at t = step / STEPS. Run once with the detail solid (the still floor), once through the swap.
+  // Every chunk that starts to dissolve is held at `__zfAt` of it, from its first moment: where a frame takes longer than the
+  // whole dissolve, it was over before the test could take hold of it.
+  await page.evaluate((fadeMs) => {
+    const w = window as any, fading = w.canalRecallGame.vectorMap._threeBuildings.fading, set = fading.set.bind(fading);
+    w.__zfAt = null;
+    fading.set = (key: string, f: any) => {
+      let start = f.start;
+      Object.defineProperty(f, 'start', { configurable: true, enumerable: true, get: () => w.__zfAt === null ? start : performance.now() - fadeMs * w.__zfAt, set: (v: number) => { start = v; } });
+      return set(key, f);
+    };
+  }, FADE_MS);
   const run = async (swap: boolean, capture: () => Promise<string> = grab) => {
     await page.evaluate(([pose, key]) => {
       const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, g = vm._ownGround;
@@ -260,7 +271,7 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
       // Evict the detail chunk (the shells show its buildings again) and let it re-arrive: it dissolves in over them.
       await page.evaluate((key) => {
         const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, e = tb.chunks.get(key);
-        (window as any).__zf.source = e.source;
+        (window as any).__zf.source = e.source; (window as any).__zfAt = 0;
         tb.dropChunk(key);
         tb.pending.push(key, () => tb.rebuild(key, e.source));
         tb.pump();
@@ -269,19 +280,17 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
     }
     const frames: { data: Buffer }[] = [], areas: number[] = [], under: number[] = [];
     for (let step = 0; step <= STEPS; step++) {
-      await page.evaluate(([pose, step, panPx, steps, swap, fadeMs]) => {
+      await page.evaluate(([pose, step, panPx, steps, swap]) => {
         const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, g = vm._ownGround;
-        // Hold every fading chunk at t = step / STEPS of its dissolve (FADE_MS), whatever the wall clock. A
-        // getter, not a value (lane cell-hidden-skip 2026-11-27): a value set here aged with every frame drawn before the
-        // capture and the `fading` read after it (100-200 ms on a loaded machine), so the late steps' fades ended early
-        // ("the swap was dissolving through the steps": 18-21 of 25 on cdeead2e12, in both cellSkip arms).
-        if (swap) for (const f of tb.fading.values()) { const x = Math.min(0.999, step / steps); Object.defineProperty(f, 'start', { configurable: true, enumerable: true, get: () => performance.now() - fadeMs * x, set: () => {} }); }
+        // Hold every fading chunk at t = step / STEPS of its dissolve, whatever the wall clock: also after the capture, when
+        // `fading` is read (the late steps' fades ended early on a loaded machine, 2026-11-27).
+        if (swap) (window as any).__zfAt = Math.min(0.999, step / steps);
         const mPerPx = 156543.03 * Math.cos(pose.center[1] * Math.PI / 180) / 2 ** pose.zoom;
         const along = step * panPx * mPerPx, b = pose.bearing * Math.PI / 180;
         const dLng = along * Math.cos(b) / (111320 * Math.cos(pose.center[1] * Math.PI / 180)), dLat = -along * Math.sin(b) / 110540;
         const center = [pose.center[0] + dLng, pose.center[1] + dLat];
         vm.jumpToLngLat({ ...pose, center, elevation: g?.ready ? g.heightAt(pose.center) : 0 });
-      }, [pose, step, PAN_PX, STEPS, swap, FADE_MS] as const);
+      }, [pose, step, PAN_PX, STEPS, swap] as const);
       const shot = await rgba(await capture());
       under.push(await page.evaluate(() => { const tb = (window as any).canalRecallGame.vectorMap._threeBuildings; return tb.fading.size; }));
       if (frames.length) areas.push(deltaArea(frames[frames.length - 1].data, shot.data, inner));
@@ -457,23 +466,15 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
     await page.evaluate(([pose, key]) => {
       const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, g = vm._ownGround, e = tb.chunks.get(key);
       vm.jumpToLngLat({ ...pose, elevation: g?.ready ? g.heightAt(pose.center) : 0 });
-      (window as any).__zfSource = e.source;
+      (window as any).__zfSource = e.source; (window as any).__zfAt = 0.5;
       tb.dropChunk(key);
       tb.pending.push(key, () => tb.rebuild(key, e.source));
       tb.pump();
     }, [pose, target!.near] as const);
     await expect.poll(() => page.evaluate((key) => (window as any).canalRecallGame.vectorMap._threeBuildings.fading.has(key), target!.near), { timeout: 60_000, intervals: [16] }).toBe(true);
-    // Pause the dissolve at 0.5 for the capture (the clock is re-set right before it, and the capture is one frame).
-    await page.evaluate(([key, fadeMs]) => {
-      const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, f = tb.fading.get(key);
-      const now = performance.now.bind(performance), t0 = now();
-      f.start = t0 - fadeMs / 2; (window as any).__zfNow = now;
-      performance.now = () => t0 + (now() - t0) * 0; // the fade clock stands still until restored
-      for (const ff of tb.fading.values()) ff.start = t0 - fadeMs / 2;
-      f.mesh.visible = false;
-    }, [target!.near, FADE_MS] as const);
+    await page.evaluate((key) => { (window as any).canalRecallGame.vectorMap._threeBuildings.fading.get(key).mesh.visible = false; }, target!.near);
     const shot = await rgba(await grab());
-    await page.evaluate((key) => { const tb = (window as any).canalRecallGame.vectorMap._threeBuildings; performance.now = (window as any).__zfNow; tb.chunks.get(key).mesh.visible = true; }, target!.near);
+    await page.evaluate((key) => { const tb = (window as any).canalRecallGame.vectorMap._threeBuildings; (window as any).__zfAt = null; tb.chunks.get(key).mesh.visible = true; }, target!.near);
     let open = 0;
     for (let i = 0; i < inner.length; i++) {
       if (!inner[i]) continue;
