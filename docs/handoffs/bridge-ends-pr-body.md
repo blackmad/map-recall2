@@ -15,27 +15,27 @@ This also holds the one commit of `claude/deck-edges-20261225`: a square loads t
 
 ## Counted
 
-Commit 70ef02269, against PR 799 (2527e2c11), on the 80 squares that both counts have. The commits after it change bundles and text only.
+`main` (dd357fe6e) against this branch with `main` merged in (452e62961), on the same 82 squares.
 
-| Fault | Total on PR 799 | Less | More |
+| Fault | Total on `main` | Less | More |
 |---|---|---|---|
-| Drawn surface does not match the survey, m² | 123,478 | 3,996 | 6 |
-| Layers cutting through each other, m² | 55,972 | 2,603 | 165 |
-| Too steep, m² | 155,427 | 2,340 | 8 |
-| Bridge without a deck, m² | 81,460 | 663 | 12 |
-| Loose fragments, m² | 7,204 | 513 | 21 |
-| Gaps, m | 1,136 | 168 | 10 |
-| Hanging edges, m | 389 | 58 | 5 |
-| Holes, m² | 509 | 16 | 3 |
+| Drawn surface does not match the survey, m² | 123,985 | 3,343 | 8 |
+| Bridge without a deck, m² | 82,603 | 1,467 | 12 |
+| Too steep, m² | 157,467 | 2,836 | 7 |
+| Layers cutting through each other, m² | 57,096 | 2,656 | 135 |
+| Loose fragments, m² | 7,112 | 510 | 20 |
+| Gaps, m | 1,224 | 169 | 11 |
+| Hanging edges, m | 402 | 58 | 5 |
+| Holes, m² | 507 | 16 | 3 |
 | Something across the rider | 39 | 4 | 0 |
-| Red in the wrong place, m² | 153 | 0 | 5 |
+| Red in the wrong place, m² | 156 | 0 | 5 |
 
-"Less" and "More" add up the squares that improved and the squares that got worse. The largest rises are layers cutting through each other in 5_-1 (79 m²), -4_0 (53 m²) and 0_2 (29 m²).
+"Less" and "More" add up the squares that improved and the squares that got worse. The largest rises are layers cutting through each other in 5_-1 (79 m²) and -4_0 (53 m²), and loose fragments in -4_-4 (11 m²).
 
-**Counters over their limit: 23, from 30.** No limit is raised. Eleven that failed on PR 799 pass now. Four are new:
+**Counters over their limit: 32, against 42 on `main`.** No limit is raised. Fifteen that fail on `main` pass here. Five fail here and not on `main`:
 
-- -10_-3 deckless 580 (limit 576), -5_-4 deckless 862 (857), -4_-4 loose fragments 190 (179) and 4_-6 red 5 (0).
-- PRs 907 and 935 change how the counter judges these four. They have to reach `main` first, or this PR fails on them.
+- -10_-3 deckless 580 (limit 576), -5_-4 deckless 862 (857), -4_-4 loose fragments 185 (179) and 4_-6 red 5 (0). PRs 907 and 935 change how the counter judges these four. They have to reach `main` first, or this PR fails on them.
+- -10_-3 loose fragments 51 (46). Repaired after this count: 3 m² of footway beside a bridge's end was dropped with the steep piece behind it (52.350662, 4.766659). Counted on eight squares with and without the repair, it goes from 51 to 48, as on `main`. Loose fragments also fall in 3_-8 (77 to 69), 5_-8 (15 to 7), 10_-5 (58 to 55) and -4_-4 (by 5). "Too steep" rises by 1 to 3 m² in five of them.
 
 ## Rules added
 
@@ -43,11 +43,12 @@ Commit 70ef02269, against PR 799 (2527e2c11), on the 80 squares that both counts
 - A bridge's own footway goes on over up to 2.5 m that nobody mapped, up to its bridge.
 - Between two ramps side by side the ground slopes evenly from one road to the other. A ramp meets its own bridge. One that starts more than 0.6 m below it, or has no bridge end within 5 m to check it by, does not count for its neighbour.
 - Two tunnel cuts stay apart where a road lies more than 0.8 m lower between them.
+- Where a steep piece of street between a deck and the ground is dropped, its small remains go too, except what lies on the ground.
 - Under a bridge, the ground for a rider is the street below, also right beside a tunnel's mouth.
 
 ## Not good yet
 
-- 19 counters stay over their limits, as on PR 799.
+- 27 of the 32 counters over their limit are over it on `main` too.
 - Still visible, and on `main` too: deck pieces through the road at 52.389771, 4.844047 and at the Heemstedestraat (52.351567, 4.84517), and a strip of paving across the road at 52.391885, 4.912725.
 - A ragged edge of land on the pavement at the bridge's end near 52.335800, 4.941470.
 - Of the 406 ramps, 11 are slightly rougher than before the ramp change and 91 are smoother.
@@ -56,7 +57,7 @@ Commit 70ef02269, against PR 799 (2527e2c11), on the 80 squares that both counts
 
 ## Tests
 
-On 70ef02269:
+On 70ef02269, before `main` was merged in, unless a line says otherwise:
 
 - Lint is green, and the ground, embankment and rider tests pass (178 of 178).
 - The 16 related test files pass, with new tests for the rules above on edges, footways, ramps and riders.

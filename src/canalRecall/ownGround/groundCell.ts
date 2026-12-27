@@ -1645,7 +1645,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const clearUnder = (x: number, y: number) => !(surface.deckWeight(x, y) > 0) || surface.height(x, y) - surface.ground(x, y) >= FOOT_CLEAR_M;
   // With tracing the per-triangle sources follow the undropped lists; the level model settles its own street pieces.
   const sealDecks = !input.settle && underDeckQuads.size > 0, onDeck = (x: number, y: number) => surface.deckWeight(x, y) > 0;
-  if (sealDecks && !tracing) { dropCliffs(built, noted, lowUnderDeck); dropSlots(built, noted, (x, y, z) => clearUnder(x, y) && lowUnderDeck(x, y, z), onDeck); }
+  if (sealDecks && !tracing) { dropCliffs(built, noted, lowUnderDeck, surface.ground); dropSlots(built, noted, (x, y, z) => clearUnder(x, y) && lowUnderDeck(x, y, z), onDeck); }
   dropCoveredLand(built, underDeckQuads, lowUnderDeck);
   // The pieces a street only partly covers come back under its edge, or the sky shows along it (underDeckSeal.ts).
   if (underDeckQuads.size > 0) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);

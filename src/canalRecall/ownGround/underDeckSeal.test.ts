@@ -33,6 +33,15 @@ test('a cliff goes whole, with the short steep pieces joined to it', () => {
   assert.equal(dropCliffs(built, () => true), 2);
 });
 
+test('what a cliff leaves goes when it hangs in the air, and stays where it lies on the ground', () => {
+  // A cliff at x 0 to 0.5 from 4 m down to the street, with a metre of footway at its foot and one at its top.
+  const paving = () => ({ paving: flat([0, 0, 4, 0.5, 0, 0, 0, 1, 4, 1.5, 0, 0, 0.5, 1, 0, -1, 0, 4, -1, 1, 4], [0, 1, 2, 1, 3, 4, 5, 0, 2]) }) as Record<string, MeshArrays | undefined>;
+  const before = paving(); dropCliffs(before, () => true);
+  assert.equal(before.paving!.indices.length, 0, 'without the ground everything went');
+  const now = paving(); assert.equal(dropCliffs(now, () => true, undefined, () => 0), 2);
+  assert.deepEqual(Array.from(now.paving!.indices), [1, 3, 4]);
+});
+
 test('the Westerdokskade path is red and whole from the Westerdok to the Korte Prinsengracht', { timeout: 240_000 }, async () => {
   const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
   const store = new GroundStore(read, { parks: true, roads: true, rails: true });
