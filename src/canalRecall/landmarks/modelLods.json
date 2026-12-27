@@ -20438,11 +20438,16 @@
   }
  },
  "rustenburgerstraat-246": {
+  "sourceHash": "260abf47bc092606",
+  "buildVersion": 3,
+  "bytes": 125148,
+  "triangles": 6748,
+  "far": true,
   "lod2": {
-   "sourceHash": "b42dfb6d80b0f812",
+   "sourceHash": "260abf47bc092606",
    "buildVersion": 6,
-   "bytes": 2216,
-   "triangles": 10
+   "bytes": 49308,
+   "triangles": 2514
   }
  },
  "robert-scottstraat-28": {

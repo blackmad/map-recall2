@@ -1,5 +1,5 @@
 {
-  "toolchain": "2ce54c75b52906641062e3e3272c624dafbae1f5c661cd6c6efa4764d771fbe8",
+  "toolchain": "7ecb1dcac0d9a6a8c9aff159cf4b865162cc5423c6266a97252f769ce78af270",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1197,7 +1197,7 @@
     "room-mate-aitana": "0443de7857f874daf9fce41c24d2d420f0138a62506fbc2a7fd1c9434d5c7701",
     "royal-theater-carre": "e96f51a55828ed46741f41c6fdff073a17a60887812c612f57e4bc0d8bc0a701",
     "rozengracht-133": "a158f87d7c3dfaa3d5a7f77313ae0a32ede270a80b1670f39f391ec446401493",
-    "rustenburgerstraat-246": "99d03a91b344d3f783caea8f9d1b397fde07fa161ae28f6b1e47f63ff92a6134",
+    "rustenburgerstraat-246": "ca830e45c184d478d1072afbc2969546faaebbd7cd35e125f66ccc501f01b79d",
     "sameplace": "add0d581053da34dccc3425bcf9544be40ffea2c776a392f0c636605e5ce1be7",
     "sar-167-181": "903a0c12bacdb9b3cfc92e67d6b2be87423e3e1023168e60e7286cf1a2b5eb98",
     "sar-183-197": "74552a5b08d103d38986fc4bb70da31fe29a040b46206cf9cac65c7837474caf",

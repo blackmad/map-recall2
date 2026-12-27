@@ -520071,10 +520071,10 @@
         "pitchDeg": 18
       },
       "materialOverrides": {
-        "brick": "#83493d",
+        "brick": "#7c4c42",
         "white": "#ddd6bd",
         "stone": "#8e8980",
-        "red": "#9a3b2a",
+        "red": "#944434",
         "blue": "#2b4a86",
         "gold": "#d9a92c",
         "copper": "#6f8490",
@@ -520085,14 +520085,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -14.928389549255371,
-          0,
-          0.7163995504379272
+          -18.288700103759766,
+          -0.48000001907348633,
+          -14.318617820739746
         ],
         "max": [
-          18.030025482177734,
-          5,
-          14.18179988861084
+          18.04421043395996,
+          20.579999923706055,
+          14.229226112365723
         ]
       },
       "placement": {
@@ -520100,25 +520100,32 @@
           4.89771,
           52.352503
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.48000001907348633,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 74.69999999999999,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 32.958415031433105,
-        "heightMetres": 5,
-        "depthMetres": 13.465400338172913,
-        "depthCoverage": 0.5139465777928592
+        "widthMetres": 36.33291053771973,
+        "heightMetres": 21.05999994277954,
+        "depthMetres": 28.54784393310547,
+        "depthCoverage": 1.0896123638589874
       },
-      "triangles": 10,
-      "bytes": 2320,
+      "triangles": 28193,
+      "bytes": 389028,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "260abf47bc092606",
+        "buildVersion": 3,
+        "bytes": 125148,
+        "triangles": 6748,
+        "far": true
+      },
       "lod2": {
-        "sourceHash": "b42dfb6d80b0f812",
+        "sourceHash": "260abf47bc092606",
         "buildVersion": 6,
-        "bytes": 2216,
-        "triangles": 10
+        "bytes": 49308,
+        "triangles": 2514
       }
     },
     "robert-scottstraat-28": {

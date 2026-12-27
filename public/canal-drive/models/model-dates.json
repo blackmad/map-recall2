@@ -17452,13 +17452,18 @@
       "dateSource": "asset-update"
     },
     "rustenburgerstraat-246": {
-      "updatedAt": "2026-12-27T07:11:05.804Z",
-      "version": "b42dfb6d80b0f812",
+      "updatedAt": "2026-12-27T17:19:03.328Z",
+      "version": "260abf47bc092606",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod1": {
+      "updatedAt": "2026-12-27T17:17:51.632Z",
+      "version": "41c9aeff17ac6098",
       "dateSource": "asset-update"
     },
     "rustenburgerstraat-246.lod2": {
-      "updatedAt": "2026-12-27T07:11:37.004Z",
-      "version": "b3c8d7b5524be322",
+      "updatedAt": "2026-12-27T17:17:12.040Z",
+      "version": "9ee22992e1c59799",
       "dateSource": "asset-update"
     },
     "sameplace": {
@@ -20207,13 +20212,13 @@
       "dateSource": "asset-update"
     },
     "tweede-boerhaavestraat-22.lod1": {
-      "updatedAt": "2026-12-27T16:39:26.822Z",
-      "version": "f3760d628ad73141",
+      "updatedAt": "2026-12-27T16:40:21.946Z",
+      "version": "030e4c43cff01cee",
       "dateSource": "asset-update"
     },
     "tweede-boerhaavestraat-22.lod2": {
-      "updatedAt": "2026-12-27T16:39:29.542Z",
-      "version": "7bf8c76c8647364c",
+      "updatedAt": "2026-12-27T16:40:24.910Z",
+      "version": "432ea75c2ab40ac8",
       "dateSource": "asset-update"
     },
     "tweede-boerhaavestraat-51": {
