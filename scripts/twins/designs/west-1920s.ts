@@ -8,7 +8,7 @@ const foot = (h: House, y: number, gaps: Pt[], c: Col = PLINTH) => { let a = h.l
 
 /** 1925: red brick, a canted white bay over three floors beside a window in three parts, small attic lights. */
 const redRow = (id: string, from: string, bay: boolean): Design => ({
-  id, from, W: 8.05, base: 0.75, e: 15.75, deep: 10, roof: [0.15, 0.6], tints: {brick: '#77594e', greyBrick: '#643f38', bronze: '#6a3a28', slate: '#5a5a58'},
+  id, from, W: 8.05, base: 0.75, e: 15.75, deep: 10, roof: [0.15, 0.6], tints: {brick: '#775d57', greyBrick: '#64423f', bronze: '#6a3a28', slate: '#5a5a58'},
   draw: h => {
     const S = [[4.45, 6.05], [7.42, 9.05], [10.5, 12.1]];
     for (const [a, z] of S) h.casement(5.15, 7.25, a, z, {posts: three(5.15, 7.25), bar: z - 0.5, small: 2});
@@ -24,7 +24,7 @@ const redRow = (id: string, from: string, bay: boolean): Design => ({
 
 /** 1922-1923: yellow-brown brick, three windows and an open balcony behind a pointed arch on every floor. */
 const loggia = (id: string, from: string, round: boolean): Design => ({
-  id, from, W: 10.05, base: 0.8, e: 13.55, deep: 10.5, roof: [0.1, 0.5], tints: {brick: '#756455', greyBrick: '#4a4039', bronze: '#5b3a28'},
+  id, from, W: 10.05, base: 0.8, e: 13.55, deep: 10.5, roof: [0.1, 0.5], tints: {brick: '#75685f', greyBrick: '#4a4340', bronze: '#5b3a28'},
   draw: h => {
     for (const [a, z] of [[4.55, 6.55], [7.65, 9.65], [10.7, 12.65]]) {
       if (!round) { h.casement(0.38, 1.46, a, z, {bar: z - 0.65}); h.casement(1.86, 2.95, a, z, {bar: z - 0.65}); }
@@ -45,7 +45,7 @@ const loggia = (id: string, from: string, round: boolean): Design => ({
 
 /** 1926: orange-red brick, a small window and a broad one in three parts, a row of tiny crossed lights under the edge. */
 const broad: Design = {
-  id: 'orange-broad-window', from: '0363100012123814', W: 6.92, left: -0.42, base: 0.8, e: 16.1, deep: 10, roof: [0.1, 0.5], tints: {brick: '#7c5147', greyBrick: '#653f36', bronze: '#4a2f26'},
+  id: 'orange-broad-window', from: '0363100012123814', W: 6.92, left: -0.42, base: 0.8, e: 16.1, deep: 10, roof: [0.1, 0.5], tints: {brick: '#7c5450', greyBrick: '#65423c', bronze: '#4a2f26'},
   draw: h => {
     for (const [a, z] of [[4.75, 6.5], [7.72, 9.45], [10.72, 12.45]]) { h.casement(-0.1, 1.14, a, z, {bar: z - 0.6, small: 4}); h.casement(3.08, 6.08, a, z, {posts: [3.78, 5.38], bar: z - 0.6, small: 4}); h.box(3.0, 6.16, a - 0.24, a - 0.09, 0.04, 'greyBrick'); h.box(-0.18, 1.22, a - 0.24, a - 0.09, 0.04, 'greyBrick'); }
     for (const t of [3.07, 4.45, 5.82]) { h.casement(t - 0.42, t + 0.42, 14.05, 14.85, {f: 0.13}); for (const s of [-1, 1]) h.p.quad([t - s * 0.28 - 0.03, 14.2, -0.14], [t - s * 0.28 + 0.03, 14.2, -0.14], [t + s * 0.28 + 0.03, 14.7, -0.14], [t + s * 0.28 - 0.03, 14.7, -0.14], FRAME); }
@@ -56,7 +56,7 @@ const broad: Design = {
 
 /** 1928: dark red brick under tiles; two tall strips of stair glass, a window, and a white bay that meets the next house's. */
 const strips: Design = {
-  id: 'stair-strips', from: '0363100012061272', W: 9.5, left: -0.2, base: 0.6, e: 11.75, deep: 9.5, roof: [2.9, 3.2], slots: {slate: 'roofTile'}, tints: {brick: '#6f473f', greyBrick: '#5e3c36', slate: '#5b5650', bronze: '#8a5730'},
+  id: 'stair-strips', from: '0363100012061272', W: 9.5, left: -0.2, base: 0.6, e: 11.75, deep: 9.5, roof: [2.9, 3.2], slots: {slate: 'roofTile'}, tints: {brick: '#6f4a47', greyBrick: '#5e3e3c', slate: '#5b5650', bronze: '#8a5730'},
   draw: h => {
     const S = [[4.35, 5.88], [7.05, 8.65], [9.8, 11.35]];
     h.casement(0.42, 1.02, 5.15, 11.45, {bar: 9.95, sill: FRAME}); for (const y of [6.0, 8.75]) h.box(0.42, 1.02, y, y + 0.72, 0, FRAME, -0.12); for (const y of [5.6, 7.3, 8.0, 10.8]) h.box(0.45, 0.99, y, y + 0.05, -0.08, FRAME, -0.14);
@@ -72,7 +72,7 @@ const strips: Design = {
 
 /** 1925: plain brown brick with three windows on every floor and three small square ones under the gutter. */
 const squares: Design = {
-  id: 'three-and-squares', from: '0363100012084431', W: 6.9, base: 0.8, e: 15.85, deep: 10, roof: [0.15, 0.5], tints: {brick: '#745c50', greyBrick: '#5f4a42', bronze: '#4a2c25'},
+  id: 'three-and-squares', from: '0363100012084431', W: 6.9, base: 0.8, e: 15.85, deep: 10, roof: [0.15, 0.5], tints: {brick: '#74605a', greyBrick: '#5f4d4a', bronze: '#4a2c25'},
   draw: h => {
     for (const [a, z] of [[4.8, 6.55], [7.75, 9.5], [10.85, 12.6]]) for (const [l, r] of [[0.72, 2.18], [3.02, 4.36], [5.15, 6.5]]) h.casement(l, r, a, z, {bar: z - 0.6, low: [(l + r) / 2]});
     for (const t of [1.42, 3.7, 5.85]) h.casement(t - 0.36, t + 0.36, 14.3, 14.95, {}); h.course(15.6, 0.22, 0.06, 'greyBrick'); h.course(15.8, 0.1, 0.2, FLAT); h.p.box(3.75, 3.85, 15.2, 15.32, 0, 1.0, IRON);
@@ -82,7 +82,7 @@ const squares: Design = {
 
 /** 1922: smooth brown brick, two broad windows on every floor and two low ones in the attic. */
 const pairs: Design = {
-  id: 'two-broad-windows', from: '0363100012099328', W: 8.63, left: 0.1, base: 0.7, e: 14.95, deep: 10, roof: [0.1, 0.5], tints: {brick: '#6c5c55', greyBrick: '#5a4d48', bronze: '#2f2a2c'},
+  id: 'two-broad-windows', from: '0363100012099328', W: 8.63, left: 0.1, base: 0.7, e: 14.95, deep: 10, roof: [0.1, 0.5], tints: {brick: '#6c605f', greyBrick: '#5a5051', bronze: '#2f2a2c'},
   draw: h => {
     for (const [a, z] of [[4.35, 6.05], [7.35, 9.05], [10.3, 12.0]]) { h.casement(2.42, 4.62, a, z, {posts: three(2.42, 4.62), bar: z - 0.6}); h.casement(5.65, 7.82, a, z, {posts: [6.35, 7.15]}); }
     h.casement(3.52, 4.62, 13.35, 14.1, {}); h.casement(5.66, 6.75, 13.35, 14.1, {}); h.box(h.l, h.r, 14.72, 14.95, 0.3, FRAME); h.course(12.92, 0.1, 0.03, 'greyBrick'); h.box(8.55, 8.64, 1.0, 14.7, 0.12, 'pink');
