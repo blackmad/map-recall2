@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-59-71",
+ "pand": "0363100012152346",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "white-stripes",
+  "white-cornices",
+  "street-gables",
+  "white-porches",
+  "white-wooden-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 336,
+   "lengthM": 45.8,
+   "centre": [
+    4.8753487,
+    52.3571797
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_10-47-04_00312",
+   "capturedAt": "2025-07-30T10:55:14Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00312",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00312",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "gables with shoulders and a high square head",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00312",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-porches",
+     "kind": "other",
+     "where": "white stone frames with a pediment round the front doors",
+     "approxSizeM": [
+      1.4,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00312",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays over the shops",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00312",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00312",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

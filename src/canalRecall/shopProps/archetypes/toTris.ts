@@ -168,6 +168,7 @@ export function recordToTris(root: GroupNode, z0: number, o: TrisOpts = {}): Pro
     if (mat.opacity !== undefined && mat.opacity < 0.5) return;
     const lit = mat.emissive !== undefined && mat.emissive !== 0 && (mat.ei ?? 1) >= 0.5;
     const base = hexStr(flatHex(mat));
+    let up = '', side = '', plain = ''; // each made for the first face that takes it
     for (const t of localTris(n)) {
       // gallery (x, y, z) -> game (x, z, y - z0)
       const g = t.p.map((q) => { const w = apply(m, q); return [w[0], w[2], Math.max(0, w[1] - z0)] as V3; }) as [V3, V3, V3];
@@ -181,7 +182,7 @@ export function recordToTris(root: GroupNode, z0: number, o: TrisOpts = {}): Pro
       const cx = (g[0][0] + g[1][0] + g[2][0]) / 3 - ig[0], cy = (g[0][1] + g[1][1] + g[2][1]) / 3 - ig[1], cz = (g[0][2] + g[1][2] + g[2][2]) / 3 - ig[2];
       if (nx * cx + ny * cy + nz * cz < 0) { nx = -nx; ny = -ny; nz = -nz; p = [g[0], g[2], g[1]]; }
       if (!o.all && (ny < STREET_MIN || nz < DOWN_MAX || (nz > UP_MIN && Math.min(p[0][2], p[1][2], p[2][2]) > EYE_Z))) continue;
-      const hex = lit ? base : shade(base, nz > 0.5 ? 1.06 : Math.abs(nx) > 0.6 ? 0.88 : 1);
+      const hex = lit ? base : nz > 0.5 ? up ||= shade(base, 1.06) : Math.abs(nx) > 0.6 ? side ||= shade(base, 0.88) : plain ||= shade(base, 1);
       const tri: PropTri = { p, n: [nx, ny, nz], hex };
       if (lit) tri.lit = true;
       out.push(tri);

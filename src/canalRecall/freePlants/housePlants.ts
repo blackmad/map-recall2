@@ -57,9 +57,9 @@ export function findBushes(positions: Float32Array, tints: Uint8Array): HousePla
 }
 /** The potted trees at shop doors, each told by its stem: two triangles of one brown and two of another, then the crown. */
 const POTTED = [
-  { stem: STOREFRONT_PLANTER_STEM, crown: 3 * STOREFRONT_PLANTER_CROWN_TRIS, below: 0.12, model: 'plant-mound/near' as PlantModel },
-  // A third of a metre wide and up to 2,700 in a z14 tile: 106 triangles each, not 348.
-  { stem: PLANTER_BOX_STEM, crown: 3 * PLANTER_BOX_CROWN_TRIS, below: 0.03, model: 'plant-mound/mid' as PlantModel },
+  { stem: STOREFRONT_PLANTER_STEM, crown: 3 * STOREFRONT_PLANTER_CROWN_TRIS, below: 0.06, wide: 1, model: 'plant-mound/near' as PlantModel },
+  // A third of a metre wide and up to 2,700 in a z14 tile, so the cheaper ball. It sits on the pot's rim, over the stem: a ball on a stick this small looked like a toy.
+  { stem: PLANTER_BOX_STEM, crown: 3 * PLANTER_BOX_CROWN_TRIS, below: 0.1, wide: 1.3, model: 'plant-mound/mid' as PlantModel },
 ].map(k => ({ ...k, stem: k.stem.map(rgb) }));
 /**
  * Those trees' crowns in a chunk of walls or of kits (storefrontPlanter.ts, shopProps/props.ts `planterBox`). Pot and stem stay.
@@ -79,7 +79,7 @@ export function findPottedTrees(positions: Float32Array, tints: Uint8Array, indi
     const width = Math.max(hi[0] - lo[0], hi[1] - lo[1]), z = lo[2] - kind.below, turn = lo[0] * 7 + lo[1] * 11;
     // The crown's own corners stand together and are no wider than a small tree's.
     if (width < 0.2 || width > 1.6 || end - at >= kind.crown) continue;
-    out.push({ model: kind.model, at, corners: end - at + 1, low: positions[3 * at + 2] - z, x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z, width, deep: width, high: hi[2] - z, nx: Math.sin(turn), ny: Math.cos(turn), colour: colour.map(Math.round) as [number, number, number] });
+    out.push({ model: kind.model, at, corners: end - at + 1, low: positions[3 * at + 2] - z, x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z, width: width * kind.wide, deep: width * kind.wide, high: hi[2] - z, nx: Math.sin(turn), ny: Math.cos(turn), colour: colour.map(Math.round) as [number, number, number] });
     i = from + kind.crown - 3;
   }
   return out;

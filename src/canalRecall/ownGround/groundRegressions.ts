@@ -97,7 +97,7 @@ export const FEEDBACK_GROUND_SPOTS: readonly FeedbackGroundSpot[] = [
   { id: 'westerpark-rail-uncovering', what: 'rails west of the Westerpark: the track bed uncovers and covers as the rider passes', lng: 4.84144, lat: 52.3862, r: 80, kind: 'rails', notes: ['0664edc9'], shardM2: 1812 },
   // Other open ground notes of the queue.
   { id: 'spaarndammerstraat-mound', what: 'Spaarndammerstraat by the rail embankment: a grey and green mound of torn ground', lng: 4.88115, lat: 52.38683, r: 60, kind: 'ground', notes: ['1bf42726'], shardM2: 1817 },
-  { id: 'ten-katestraat-sunken-slab', what: 'Ten Katestraat: a dark sunken slab in the pavement, black lines cutting through the market street', lng: 4.86653, lat: 52.36733, r: 50, kind: 'road', notes: ['a631e11d', '5ac45027'], shardM2: 195 },
+  { id: 'ten-katestraat-sunken-slab', what: 'Ten Katestraat: a dark sunken slab in the pavement, black lines cutting through the market street', lng: 4.86653, lat: 52.36733, r: 50, kind: 'road', notes: ['a631e11d', '5ac45027'], shardM2: 131 },
   { id: 'bilderdijkstraat-black-slabs', what: 'Bilderdijkstraat: black slabs on the pavement', lng: 4.87212, lat: 52.36776, r: 40, kind: 'pavement', notes: ['33667bc3'], shardM2: 393 },
   { id: 'nicolaas-beetsstraat-lines', what: 'Nicolaas Beetsstraat: dark lines across the street surface', lng: 4.86544, lat: 52.36569, r: 40, kind: 'road', notes: ['17b8da22'], shardM2: 380 },
   { id: 'rembrandtplein-green-patches', what: 'Rembrandtplein: wiggly green patches across the square', lng: 4.89628, lat: 52.36622, r: 60, kind: 'ground', notes: ['53b04137'], shardM2: 1550 },

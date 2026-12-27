@@ -60,7 +60,8 @@ async function measure(browser: Browser, pose: FramePose, device: string) {
   page.on('response', r => { const k = path.extname(new URL(r.url()).pathname) || 'other'; bytes[k] = (bytes[k] ?? 0) + Number(r.headers()['content-length'] ?? 0); });
   await page.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname) && /^http/.test(u.protocol), r => r.abort());
   const { port } = server.address() as { port: number }, [lng, lat] = pose.rider, stamp = (s: string) => log.push(`${s} ${((Date.now() - t0) / 1000).toFixed(1)}`);
-  await page.goto(`http://127.0.0.1:${port}/ride?travel=car&governor=0&glCounters=1${phone ? '' : '&tier=high'}#race=${lat},${lng},${lat},${lng},${pose.face[1]},${pose.face[0]}`);
+  // The pinned chase poses are the old high view: a phone's own chase frames itself (engine/aboveView.ts).
+  await page.goto(`http://127.0.0.1:${port}/ride?travel=car&governor=0&glCounters=1${phone ? '&above=0' : '&tier=high'}#race=${lat},${lng},${lat},${lng},${pose.face[1]},${pose.face[0]}`);
   await page.waitForFunction(() => (window as any).canalRecallGame?.player?.x); stamp('player');
   await page.evaluate(() => { const g = (window as any).canalRecallGame; g.state = 4; g._quizFreezesRide = () => false; g.player.handleInput = () => {}; g.player.update = function () { this.speed = this.vx = this.vy = 0; }; });
   await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._threeBuildings?.ready); stamp('buildings');

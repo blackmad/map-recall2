@@ -309,7 +309,7 @@ export class HighlightMarker {
     if (!this.recipe.ring && !this.recipe.beacon) return;
     if (options.sharedFrame) {
       this.unregister = options.sharedFrame.register('highlight-marker', {
-        root: this.root,
+        root: this.root, lateRoot: () => this.root,
         mercatorFromLocal: () => this.local,
         beforeRender: () => !!this.anchor && !!this.root.children.length,
       }, { order: 25 });
