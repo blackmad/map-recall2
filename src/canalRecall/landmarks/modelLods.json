@@ -20425,11 +20425,16 @@
   }
  },
  "tweede-boerhaavestraat-22": {
+  "sourceHash": "6e645c7965369a3d",
+  "buildVersion": 3,
+  "bytes": 82860,
+  "triangles": 4639,
+  "far": true,
   "lod2": {
-   "sourceHash": "87926fe79b8192e1",
+   "sourceHash": "6e645c7965369a3d",
    "buildVersion": 6,
-   "bytes": 2220,
-   "triangles": 10
+   "bytes": 25852,
+   "triangles": 1347
   }
  },
  "rustenburgerstraat-246": {

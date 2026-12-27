@@ -1,0 +1,10 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of tweede-boerhaavestraat-22 would be refused:
+FAIL inventory tweede-boerhaavestraat-22: required (first exported 2026-12-27), no inventory
+   FAIL : no scripts/landmarks/tweede-boerhaavestraat-22-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=tweede-boerhaavestraat-22 and fill it before geometry
+prune: Removed types... Accessor (27)
+prune: Removed types... Accessor (18)
+tweede-boerhaavestraat-22 23901 323644 {
+  min: [ -22.1884765625, -0.47999998927116394, -12.891115188598633 ],
+  max: [ 22.17759132385254, 12.5, 12.898003578186035 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 10.4 s

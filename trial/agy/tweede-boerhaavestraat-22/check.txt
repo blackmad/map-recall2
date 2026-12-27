@@ -1,0 +1,13 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of tweede-boerhaavestraat-22 would be refused:
+tweede-boerhaavestraat-22 23901 323644 {
+FAIL tweede-boerhaavestraat-22 (23901 tris, score 6.5, slots 100.0%, 5196 ms)
+   warn holes: 36 small open boundary loops (largest 11.08 m)
+   warn below-ground: 350 vertices below ground, lowest y -0.48
+   warn zfight: 0.3 m2 coplanar overlap in 3 patches (34 triangle pairs); worst 0.2 m2 wall greyBrick/red at (-2.1, 1.2, -5.7)
+   warn zfight-near: 136.7 m2 of same-facing faces 2-8 cm apart (309 patches, 2504 triangle pairs; may z-fight at long range); worst 34.6 m2 wall greyBrick/greyBrick 6 cm apart at (14.3, 6.5, -11.5)
+   warn window-rhythm: wall facing 341: 28 openings in 5 rows; 20 off-size/off-level (71%), 0 predicted missing, 0 off-axis (inferred facade)
+   FAIL signature-inventory: no scripts/landmarks/tweede-boerhaavestraat-22-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=tweede-boerhaavestraat-22 and fill it before geometry
+   FAIL inventory tweede-boerhaavestraat-22: required (first exported 2026-12-27), no inventory
+      FAIL : no scripts/landmarks/tweede-boerhaavestraat-22-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=tweede-boerhaavestraat-22 and fill it before geometry
+tweede-boerhaavestraat-22: float 0 poke 0 outside 0 (worst float gap 0.00 m, 88 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

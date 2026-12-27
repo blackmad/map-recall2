@@ -7370,10 +7370,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     copper: {slot: 'paint', measured: '#8f9496', why: 'palette name only: grey rainwater pipes'},
   },
   'tweede-boerhaavestraat-22': {
-    brick: {slot: 'brick', measured: '#7a6a58', why: 'the brown-yellow brick'},
-    greyBrick: {slot: 'brick', measured: '#565450', why: 'the blue-grey brick of the foot and the top band'},
+    brick: {slot: 'brick', measured: '#857462', why: 'the brown-yellow brick'},
+    greyBrick: {slot: 'brick', measured: '#6a6865', why: 'the blue-grey brick of the foot and the top band'},
     stone: {slot: 'stone', measured: '#8f8a7c', why: 'the grey stone bay, posts and caps'},
-    red: {slot: 'paint', measured: '#6b1f22', why: 'the dark red doors'},
+    red: {slot: 'paint', measured: '#7a2a2a', why: 'the dark red doors'},
     copper: {slot: 'paint', measured: '#9fb0ad', why: 'palette name only: the pale grey-green strip of glass tiles along the roof edge'},
   },
   'rustenburgerstraat-246': {

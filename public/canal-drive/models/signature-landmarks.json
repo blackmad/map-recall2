@@ -519972,11 +519972,11 @@
         "pitchDeg": 16
       },
       "materialOverrides": {
-        "brick": "#7a6a58",
-        "greyBrick": "#565450",
+        "brick": "#857462",
+        "greyBrick": "#6a6865",
         "white": "#e6e6df",
         "stone": "#8f8a7c",
-        "red": "#6b1f22",
+        "red": "#7a2a2a",
         "copper": "#9fb0ad",
         "slate": "#5b5a57",
         "dark": "#25282a",
@@ -519985,14 +519985,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -22.31435775756836,
-          0,
-          -13.254799842834473
+          -22.1884765625,
+          -0.47999998927116394,
+          -12.891115188598633
         ],
         "max": [
-          19.536375045776367,
-          5,
-          5.576005458831787
+          22.17759132385254,
+          12.5,
+          12.898003578186035
         ]
       },
       "placement": {
@@ -520000,25 +520000,32 @@
           4.911251,
           52.358873
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.47999998927116394,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 250.70000000000005,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 41.85073280334473,
-        "heightMetres": 5,
-        "depthMetres": 18.83080530166626,
-        "depthCoverage": 1.316839531585053
+        "widthMetres": 44.36606788635254,
+        "heightMetres": 12.979999989271164,
+        "depthMetres": 25.789118766784668,
+        "depthCoverage": 1.8034348787961305
       },
-      "triangles": 10,
-      "bytes": 2328,
+      "triangles": 24777,
+      "bytes": 333384,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "6e645c7965369a3d",
+        "buildVersion": 3,
+        "bytes": 82860,
+        "triangles": 4639,
+        "far": true
+      },
       "lod2": {
-        "sourceHash": "87926fe79b8192e1",
+        "sourceHash": "6e645c7965369a3d",
         "buildVersion": 6,
-        "bytes": 2220,
-        "triangles": 10
+        "bytes": 25852,
+        "triangles": 1347
       }
     },
     "rustenburgerstraat-246": {

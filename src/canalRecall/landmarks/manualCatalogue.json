@@ -448673,11 +448673,11 @@
       "pitchDeg": 16
     },
     "materialOverrides": {
-      "brick": "#7a6a58",
-      "greyBrick": "#565450",
+      "brick": "#857462",
+      "greyBrick": "#6a6865",
       "white": "#e6e6df",
       "stone": "#8f8a7c",
-      "red": "#6b1f22",
+      "red": "#7a2a2a",
       "copper": "#9fb0ad",
       "slate": "#5b5a57",
       "dark": "#25282a",

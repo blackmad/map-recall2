@@ -17191,6 +17191,11 @@
       "version": "f476657582fb8dcb",
       "dateSource": "asset-update"
     },
+    "robert-scottstraat-28.lod2": {
+      "updatedAt": "2026-12-27T07:11:37.844Z",
+      "version": "cf0b9ce6771c1e9c",
+      "dateSource": "asset-update"
+    },
     "rode-hoed": {
       "updatedAt": "2026-12-13T21:29:57.401Z",
       "version": "aad40b55bc5a3e2d",
@@ -17449,6 +17454,11 @@
     "rustenburgerstraat-246": {
       "updatedAt": "2026-12-27T07:11:05.804Z",
       "version": "b42dfb6d80b0f812",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod2": {
+      "updatedAt": "2026-12-27T07:11:37.004Z",
+      "version": "b3c8d7b5524be322",
       "dateSource": "asset-update"
     },
     "sameplace": {
@@ -20192,8 +20202,18 @@
       "dateSource": "asset-update"
     },
     "tweede-boerhaavestraat-22": {
-      "updatedAt": "2026-12-27T07:11:05.796Z",
-      "version": "87926fe79b8192e1",
+      "updatedAt": "2026-12-27T16:40:10.526Z",
+      "version": "6e645c7965369a3d",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod1": {
+      "updatedAt": "2026-12-27T16:39:26.822Z",
+      "version": "f3760d628ad73141",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod2": {
+      "updatedAt": "2026-12-27T16:39:29.542Z",
+      "version": "7bf8c76c8647364c",
       "dateSource": "asset-update"
     },
     "tweede-boerhaavestraat-51": {
