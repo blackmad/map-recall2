@@ -167,9 +167,14 @@ function cloth(b: Builder, h: number, z: number, corners: boolean): void {
     for (const t of [[p, pl, p1], [ql, q, q1]] as const) { b.tri(t[0], t[1], t[2], TONE.clothFold); b.tri(t[0], t[2], t[1], TONE.clothFold); }
   }
 }
-/** Something small on the table: a flower in a pot or a candle in a glass. */
+/** The middle of the flower pot's rim on a set's table (metres in the unit's frame), null where a candle stands: what the photographed geranium stands on (engine/terraceLayer.ts). */
+export function flowerSpot(id: TableSetId, look: number): [x: number, y: number, z: number] | null {
+  if (id === 'set-wall') return [0.03, 0.3, WALL_TABLE_Z + 0.045];
+  return look % 2 === 1 ? [0.03, 0.02, LAYOUT[id].z + 0.045] : null;
+}
+/** Something small on the table: a flower in a pot (small enough to stay inside the geranium that is drawn over it) or a candle in a glass. */
 function onTable(b: Builder, z: number, flower: boolean): void {
-  if (flower) { b.prism(0.03, 0.02, z, z + 0.07, 0.03, 0.042, 5, TONE.pot, false); b.prism(0.03, 0.02, z + 0.06, z + 0.16, 0.06, 0.025, 5, TONE.leaf); }
+  if (flower) { b.prism(0.03, 0.02, z, z + 0.07, 0.03, 0.042, 5, TONE.pot, false); b.prism(0.03, 0.02, z + 0.06, z + 0.12, 0.036, 0.02, 5, TONE.leaf); }
   else { b.prism(0.03, 0.02, z, z + 0.08, 0.035, 0.04, 5, TONE.glass, false); b.prism(0.03, 0.02, z + 0.02, z + 0.1, 0.018, 0.004, 3, TONE.candle, false); }
 }
 function table(b: Builder, kind: TableKind, h: number, z: number, top: string, level: SetLevel): void {
@@ -197,9 +202,10 @@ function table(b: Builder, kind: TableKind, h: number, z: number, top: string, l
   else for (const [u, v] of [[-i, -i], [i, -i], [i, i], [-i, i]] as const) stripLeg(b, u, v, z - 0.05, 1, legHex);
 }
 
+const WALL_TABLE_Z = 0.74;
 /** A slatted bench against the wall (at -y) with a small table before it. */
 function wallSet(b: Builder, level: SetLevel): void {
-  const seat = 0.45, topZ = 0.74;
+  const seat = 0.45, topZ = WALL_TABLE_Z;
   if (level === 'far') {
     b.quad([-0.7, -0.3, seat], [0.7, -0.3, seat], [0.7, 0.08, seat], [-0.7, 0.08, seat], SLOT);
     b.quad2([-0.7, -0.28, 0.55], [0.7, -0.28, 0.55], [0.7, -0.3, 0.82], [-0.7, -0.3, 0.82], SLOT);
