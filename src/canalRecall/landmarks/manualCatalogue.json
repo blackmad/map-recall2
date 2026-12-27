@@ -120607,10 +120607,10 @@
     },
     "bagYear": 1872,
     "materialOverrides": {
-      "brick": "#7e4b3b",
+      "brick": "#6b4a40",
       "sandstone": "#e6e2d6",
-      "blue": "#2e3032",
-      "greyBrick": "#3d3f41",
+      "blue": "#4a4c4d",
+      "greyBrick": "#4d4642",
       "stone": "#d8d0bd",
       "concrete": "#cdc7b8",
       "dark": "#2b2d2f",
