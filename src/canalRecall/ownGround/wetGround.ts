@@ -16,6 +16,13 @@
 // same plein (a fietspad, a kerb strip: too narrow for the inset) join where they lie over the water at street height
 // within WET_NEAR_M of a deck found so (WET_NEAR_SAMPLES samples on a 1 m grid): the Muntplein's cycle path stayed cut.
 
+//
+// Quay heads (David 2026-12-26 on the Hennetjesbrug: "bridge looks all wrong"). A bridge often rests on two brick heads
+// that stand out from the quays; the survey has them as ground beside its deck polygon, the mapped water runs on over them
+// to the straight quay. The rule above missed them where the quay lies less than 2 m over the water: 148 of the 1,627
+// bridges looked at spanned the whole canal, twice too far by the city's own passage widths (62 of them listed: 9.0 m off
+// on average, 4.4 m with the heads drawn). A ground polygon against a deck polygon needs only HEAD_CLEAR_M.
+
 import { decodeRoadLine, type RoadSurface } from './roadCells.js';
 import type { Vec2 } from './surface.js';
 
@@ -26,6 +33,12 @@ export const WET_MIN_SAMPLES = 3;
 export const WET_NEAR_M = 3;
 export const WET_NEAR_SAMPLES = 2;
 export const WET_NEAR_ROUNDS = 4;
+/** A quay head's relief stands at least this far over the water: more than open water's own noise, less than a polder's low bank. */
+export const HEAD_CLEAR_M = 0.4;
+/** A quay head's polygon comes this near to the deck polygon it carries, m (they share an edge, drawn twice). */
+export const HEAD_JOIN_M = 0.5;
+/** The relief is read this far round where they meet, m. */
+const HEAD_REACH_M = 15;
 
 /**
  * The even-odd point-in-ring test for one ring asked at many points of a grid: its crossings with a line of constant y
@@ -68,6 +81,8 @@ export interface WetGroundInput {
    * Doelensluis (4c1344ce) kept a water notch at its east abutment the same way. Absent: as before.
    */
   decks?: readonly (readonly Vec2[])[];
+  /** Ground that carries a deck polygon's end is a quay head from HEAD_CLEAR_M over the water (see the header). Absent: as before 2026-12-26. */
+  heads?: boolean;
 }
 
 /** Outer rings of the ground polygons (h = 0) that stand over water as a deck (see the header). */
@@ -109,6 +124,20 @@ export function wetGroundRings(surfaces: readonly RoadSurface[], input: WetGroun
   const nearDeck = (x: number, y: number) => decks.some(({ r, box }) => x >= box[0] - WET_NEAR_M && x <= box[2] + WET_NEAR_M && y >= box[1] - WET_NEAR_M && y <= box[3] + WET_NEAR_M
     && [[0, 0], [WET_NEAR_M, 0], [-WET_NEAR_M, 0], [0, WET_NEAR_M], [0, -WET_NEAR_M]].some(([dx, dy]) => within(r, x + dx, y + dy)));
   const rest = surfaces.filter(s => s.h === 0 && s.r.length).map(s => s.r.map(decodeRoadLine)).filter(rings => rings[0].length >= 3 && !out.some(f => f.length === rings[0].length && f[0][0] === rings[0][0][0] && f[0][1] === rings[0][0][1]));
+  const surveyed = seeds.map(r => ({ r, box: boxOf(r) })), joins = (x: number, y: number) => surveyed.some(({ r, box }) => x >= box[0] - HEAD_JOIN_M && x <= box[2] + HEAD_JOIN_M && y >= box[1] - HEAD_JOIN_M && y <= box[3] + HEAD_JOIN_M
+    && r.some((a, i) => { const b = r[(i + 1) % r.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) <= HEAD_JOIN_M; }));
+  /** Two corners or more against a deck polygon, over the mapped water, and land there by the relief. */
+  const isHead = (rings: readonly (readonly Vec2[])[]) => {
+    const o = rings[0], at = o.filter(([x, y]) => input.wet(x, y) && joins(x, y));
+    if (at.length < 2) return false;
+    const [x0, y0, x1, y1] = boxOf(o);
+    let n = 0, dry = 0;
+    for (let x = Math.ceil(x0); x <= x1; x++) for (let y = Math.ceil(y0); y <= y1; y++) {
+      if (!at.some(p => Math.abs(p[0] - x) < HEAD_REACH_M && Math.abs(p[1] - y) < HEAD_REACH_M) || !within(o, x, y) || rings.some((h, k) => k > 0 && within(h, x, y)) || !input.wet(x, y)) continue;
+      n++; if (input.ground(x, y) - input.waterZ(x, y) >= HEAD_CLEAR_M) dry++;
+    }
+    return n >= WET_NEAR_SAMPLES && dry * 2 >= n;
+  };
   for (let round = 0; round < WET_NEAR_ROUNDS; round++) {
     let grew = false;
     for (let i = rest.length - 1; i >= 0; i--) {
@@ -119,7 +148,7 @@ export function wetGroundRings(surfaces: readonly RoadSurface[], input: WetGroun
         if (!within(o, x, y) || rings.some((h, k) => k > 0 && within(h, x, y)) || !input.wet(x, y)) continue;
         if (input.ground(x, y) - input.waterZ(x, y) >= clear && nearDeck(x, y)) n++;
       }
-      if (n < WET_NEAR_SAMPLES) continue;
+      if (n < WET_NEAR_SAMPLES && !(input.heads && isHead(rings))) continue;
       out.push(o); decks.push({ r: o, box: boxOf(o) }); rest.splice(i, 1); grew = true;
     }
     if (!grew) break;
