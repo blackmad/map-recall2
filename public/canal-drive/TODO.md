@@ -129,6 +129,17 @@ Rules for every packet:
 - **Squares outside the panel are over their ceilings too**: seven squares measured, six over on `steep` (up to 517 m², 3_-8), four slightly on `deckless`
   or `mismatch`. Same two causes as the eleven David accepted (24 Dec). Not measured citywide; the `--all` run fails until they are looked at.
 
+### Next after the bridge ends (P1, 2026-12-27, Claude; a fresh branch, once `claude/bridge-ends-20261225` is with the merge)
+
+`scripts/own-ground/check-under-decks.ts` on the whole city (before the last ramp fix): 57 of 2,388 ways have something across the rider. These are older than that branch: main has them too.
+- **Ringweg-West at the Overschiestraat underpass** (ways 7381785, 7381788, 7381783, 7381798, 1539432831; 52.34335, 4.84088): land, paving and the
+  deck's body stand across the motorway over 2 to 2.5 m. From the bridge record `overschiestraat-underpass`. Cause not looked into.
+- **Amstelveenseweg** (way 207001194; 52.33877, 4.85741): asphalt and deck top across 2.5 to 3.5 of 5 m. Record `amstelveenseweg-ring-decks`. Cause not looked into.
+- **Lange Stammerdijk** (way 741044820; 52.317477, 4.997112): the rider goes over the side of OSM409282361, a bridge over water drawn 33 m wide, and drops
+  2.7 m to the street within a metre. Look up how wide that bridge is first.
+- **The check takes a bridge's own road for a road below it**: ways 1566811032 (52.31789, 4.95999), 984726151 (52.38113, 4.96995) and the Zuiderzeeweg
+  984726155 (52.38112, 4.97002) run along their own deck, level with it, and are reported as lifted. A way like that should be left out.
+
 ### Kerbs after 2026-12-25 (P2) — HISTORY "Kerbs meet the street"
 
 - 76 km of kerb still has pavement in front of the stone and 18 km has air under it (`check:kerb-contact -- --all`, 45 minutes). The gate holds two cells.
