@@ -1,5 +1,5 @@
 {
-  "toolchain": "d8512d9d6835884b57c13c06a48f26b6fdb2da453e374d2b66f3c6e6cd17a6de",
+  "toolchain": "d64032d7151b80db0fb6133fae8ea9fc1ec687cc66956d06288e9ce960964121",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1704,7 +1704,7 @@
     "leidsestraat-2": "ccbaef73a57593d03684e6af0023333072978ad462f6b7edc8d37d191a8c7ec0",
     "nieuwendijk-1": "c3ee5cab3c55a62d9ef91a26a29866356f47b1a36b48f746ff152fe48ebb45ce",
     "utrechtsestraat-54-60": "58334302392420dd229ec54a46b0ea2b77142ea2dc5014ea975928334af07979",
-    "vijzelstraat-103": "3ade7eb1cc931af8cc99d673aeecc0bb62d071670bfb740e0f18c8e4e8e8e7f8",
+    "vijzelstraat-103": "8a4f8b9c42bc890a28aa10dca8f1491d2baf1b0b65707c0da638f805631ca3e1",
     "vijzelstraat-49": "0ba2889220eff22b0a85a24016e03e255dd94e2f6f357a1d0ae8da6dc87da507"
   }
 }

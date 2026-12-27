@@ -22097,15 +22097,15 @@
   }
  },
  "vijzelstraat-103": {
-  "sourceHash": "8408b5b6c14dac9b",
+  "sourceHash": "dbb98bdc52e0211d",
   "buildVersion": 2,
-  "bytes": 63032,
-  "triangles": 2867,
+  "bytes": 62800,
+  "triangles": 2878,
   "lod2": {
-   "sourceHash": "8408b5b6c14dac9b",
+   "sourceHash": "dbb98bdc52e0211d",
    "buildVersion": 6,
-   "bytes": 23304,
-   "triangles": 852
+   "bytes": 23444,
+   "triangles": 859
   }
  },
  "utrechtsestraat-54-60": {

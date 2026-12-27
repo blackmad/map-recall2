@@ -3,6 +3,35 @@
   "notes": [
 {
  "date": "2026-12-27",
+ "title": "The green corner turret on the Vijzelstraat",
+ "text": "Seven busy corners look like themselves now, modelled from street photos with their shops still open: the turret at Vijzelstraat 105-111, Hotel Albus, Leidsestraat 2, record shop Concerto, both corners at the Singel lock (Nieuwendijk 1 and Haarlemmerstraat 1) and the row at Haarlemmerdijk 95-113.",
+ "where": [
+  4.89206,
+  52.36284
+ ],
+ "images": [
+  {
+   "src": "whats-new/2026-12-27-vijzelstraat-corner-before.jpg",
+   "alt": "The corner of the Vijzelstraat as a plain grey house, before",
+   "caption": "Vijzelstraat 105-111 — Before",
+   "guard": {
+    "target": [
+     0.39,
+     0.0,
+     0.59,
+     0.49
+    ]
+   }
+  },
+  {
+   "src": "whats-new/2026-12-27-vijzelstraat-corner-after.jpg",
+   "alt": "The corner of the Vijzelstraat with its green wooden turret and yellow-brown brick",
+   "caption": "Vijzelstraat 105-111 — After"
+  }
+ ]
+},
+{
+ "date": "2026-12-27",
  "title": "The Groote Museum gets its real front",
  "text": "Nine more buildings that looked wrong are rebuilt from street photos. The Groote Museum at Artis has its stone entrance, small windows and ivy. The navy yard's barracks curve without a blank patch. Also new: the glass corner on the Spuistraat, the blocks on Bos en Lommerplein and the balcony flats on the Kattenburgerstraat.",
  "where": [

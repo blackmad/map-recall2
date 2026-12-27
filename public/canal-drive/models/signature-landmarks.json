@@ -562228,7 +562228,7 @@
         "greyBrick": "#5d4c44",
         "red": "#7f4a3c",
         "pink": "#52292a",
-        "green": "#33453f",
+        "green": "#2f4347",
         "sandstone": "#8a7a66",
         "frame": "#e6e2d6",
         "dark": "#23262a"
@@ -562325,20 +562325,20 @@
         "depthMetres": 24.36540699005127,
         "depthCoverage": 0.9668812297639393
       },
-      "triangles": 10675,
-      "bytes": 170200,
+      "triangles": 10765,
+      "bytes": 171584,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8408b5b6c14dac9b",
+        "sourceHash": "dbb98bdc52e0211d",
         "buildVersion": 2,
-        "bytes": 63032,
-        "triangles": 2867
+        "bytes": 62800,
+        "triangles": 2878
       },
       "lod2": {
-        "sourceHash": "8408b5b6c14dac9b",
+        "sourceHash": "dbb98bdc52e0211d",
         "buildVersion": 6,
-        "bytes": 23304,
-        "triangles": 852
+        "bytes": 23444,
+        "triangles": 859
       }
     },
     "utrechtsestraat-54-60": {
