@@ -30,7 +30,11 @@
    "retailSlot": {
     "paint": "#5a1a1a",
     "evidence": "red awning over the restaurant, 2025-01-08"
-   }
+   },
+   "panes": [
+    2,
+    2
+   ]
   }
  ],
  "roof": {

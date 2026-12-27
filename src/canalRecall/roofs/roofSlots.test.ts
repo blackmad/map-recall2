@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { classifyRoof, decodeRoofFactTile, encodeRoofFactTile, FLAT_ROOF_LIT_TOP, roofSlotHex, slotForFamily, type RoofFact } from './roofSlots.ts';
 import { applyRoofFact, composeEnrichers, roofFactsEnricher } from './roofFacts.ts';
-import { measuredRoofFurniture, UNIT_TRIANGLES } from './roofFurniture.ts';
+import { furnitureOnOutline, measuredRoofFurniture, UNIT_TRIANGLES } from './roofFurniture.ts';
 import { ExtraSink } from '../facadeExtraCore.ts';
 import { meshBuildingFor, buildFeatureChunk, type Feature } from '../threeBuildingFeatures.ts';
 import { FLAT_ROOF_GREYS, ROOF_SLOT_TONES, hexToRgb, lumaOf } from '../look/palette.ts';
@@ -146,4 +146,16 @@ test('#179 Da Costakade (pand 0363100012143235): a measured white membrane is ca
   // Unmeasured membranes keep the slot base; a membrane measured below the cap keeps its reading.
   assert.equal(roofSlotHex('white-membrane'), ROOF_SLOT_TONES['white-membrane'].hex);
   assert.ok(lumaOf(hexToRgb(roofSlotHex('white-membrane', [200, 200, 196]))) < FLAT_ROOF_LIT_TOP - 4);
+});
+
+test('roof items land on the outline the house is drawn with; a reading of another outline is not drawn', () => {
+  const at = (e: number, n: number): [number, number] => [4.885553 + e / (111_320 * Math.cos(52.377925 * Math.PI / 180)), 52.377925 + n / 111_320];
+  const square = [at(0, 0), at(0, -10), at(10, -10), at(10, 0), at(0, 0)], box = (e: number, n: number) => ({ kind: 'hvac' as const, e, n, w: 1, l: 2, yawDeg: 0 });
+  // On the roof, and a reading a few decimetres over the edge: kept as read.
+  assert.deepEqual(furnitureOnOutline([box(5, -5), box(10.3, -5)], square[0], [[square]]).length, 2);
+  // The same house drawn from another corner: the item stays where it was read.
+  const turned = [square[2], square[3], square[0], square[1], square[2]], [moved] = furnitureOnOutline([box(2, -3)], square[0], [[turned]]);
+  assert.ok(Math.abs(moved.e - (2 - 10)) < 0.01 && Math.abs(moved.n - (-3 + 10)) < 0.01);
+  // Brouwersgracht, pand 0363100012253897: read on the merged outline, drawn on a part of it. Nothing of it can be placed.
+  assert.deepEqual(furnitureOnOutline([box(5, -5), box(8.4, -14), box(9.7, -19.5)], square[0], [[square]]), []);
 });

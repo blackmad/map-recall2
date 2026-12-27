@@ -20,6 +20,7 @@ import { fullSignWord } from '../../src/canalRecall/shopTrades.ts';
 import { PAINTED_TEMPLATE } from '../../src/canalRecall/paintedShops.ts';
 import { paintedFront } from '../../src/canalRecall/paintedNames.ts';
 import { CHAIN_ROOMS } from '../../src/canalRecall/roomKit/chainRooms.ts';
+import { TRADE_FIXES, worldsApart } from '../../src/canalRecall/roomKit/tradeFixes.ts';
 import { listedRoom } from '../../src/canalRecall/roomKit/listedRooms.ts';
 import { decodeCell, decodeGlobalStrings } from '../../src/canalRecall/world/cellFormat.ts';
 import { NOTE_PINS } from '../../src/canalRecall/shopExtractPins.ts';
@@ -60,10 +61,16 @@ const rooms: Record<string, Record<string, string>> = {}, clash = new Set<string
 const fronts: Array<() => void> = [];
 const index = (t: string): number => { const i = ext.templates.indexOf(t); return i < 0 ? ext.templates.push(t) - 1 : i; };
 let listed = 0, seen = 0;
+const fixes = new Map(TRADE_FIXES.map(f => [`${f.pand.replace(/^0/, 'NL.IMBAG.Pand.0')} ${plain(f.name)}`, f])), fixed = new Set<string>(), apart: string[] = [];
 const settle = (pand: string, template: string, x: number, y: number, words: string[], set: (t: string) => void): void => {
   const name = words[0]; if (!name || name.startsWith('@')) return; seen++;
+  // A front read by hand (tradeFixes.ts) comes first, and its room is looked up as that trade's.
+  const fixKey = words.map(w => `${pand} ${plain(w)}`).find(k => fixes.has(k)), fx = fixKey && fixes.get(fixKey);
+  if (fx) { fixed.add(fixKey); if (template !== fx.template) { counts[`${template} > ${fx.template}`] = (counts[`${template} > ${fx.template}`] ?? 0) + 1; receipts[`${pand} ${name}`] = `${template} > ${fx.template} (front); ${fx.why}`; fronts.push(() => set(fx.template)); template = fx.template; } }
   const near = find(fsq, x, y, name), f = near && near.seen >= FSQ_FROM ? near : undefined, o = find(osm, x, y, name); if (f || o) listed++;
   const v = listedRoom(template, { name, fsq: f?.labels.map(l => l.split(' > ').pop()!) ?? [], osm: o?.tags ?? {} });
+  const now = v && 'template' in v ? v.template : template, tagged = o && templateForTags({ ...o.tags, name: 'x' });
+  if (!fx && worldsApart(now, tagged ?? null)) apart.push(`${pand.split('.').pop()} ${name}: ${now}, osm ${tagged}`);
   if (!v) words.forEach(w => { const k = `${template}/${slug(w)}`; stays.set(k, (stays.get(k) ?? 0) + 1); });
   if (!v || words.some(w => CHAIN_ROOMS[slug(w)]?.kind)) return;
   const to = 'kind' in v ? v.kind : v.template; counts[`${template} > ${to}`] = (counts[`${template} > ${to}`] ?? 0) + 1;
@@ -77,6 +84,8 @@ for (const [p, us] of Object.entries(ext.units ?? {})) for (const u of us) settl
 for (const [k, n] of stays) if ((moves.get(k) ?? Infinity) <= n) clash.add(k);
 for (const c of clash) { const [t, w] = c.split('/'); delete rooms[t][w]; }
 fronts.forEach(f => f());
+for (const k of fixes.keys()) if (!fixed.has(k)) console.log('no such shop any more:', k);
+console.log(`${apart.length} fronts share nothing with their OSM tag`);
 
 // ---- 2. the fronts without a name
 const inflate = (f: string): Uint8Array => { const b = fs.readFileSync(f); return new Uint8Array(b[0] === 0x1f ? zlib.gunzipSync(b) : b); };
@@ -112,5 +121,5 @@ if (write) {
   fs.writeFileSync(GEN, `/** Written by scripts/retail-ground/settle-trades.ts: the room each listed shop takes, by front template, then kind. */\nimport type { Kind } from './plans.js';\n\nexport const LISTED_ROOMS: Readonly<Record<string, Partial<Record<Kind, string>>>> = {\n${lines}};\n`);
   // What an earlier run settled is in the extract now and no longer asks: its receipts stay.
   const before = fs.existsSync(RECEIPTS) ? read<{ receipts: Record<string, string> }>(RECEIPTS).receipts : {};
-  fs.writeFileSync(EXTRACT, JSON.stringify(ext)); fs.writeFileSync(RECEIPTS, `${JSON.stringify({ foursquare: fsqFile, counts, signs, receipts: sorted({ ...before, ...receipts }) }, null, 1)}\n`);
+  fs.writeFileSync(EXTRACT, JSON.stringify(ext)); fs.writeFileSync(RECEIPTS, `${JSON.stringify({ foursquare: fsqFile, counts, signs, apart: apart.sort(), receipts: sorted({ ...before, ...receipts }) }, null, 1)}\n`);
 }

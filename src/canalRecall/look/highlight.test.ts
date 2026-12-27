@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {
   DESATURATE_RADIUS_M, HIDDEN, HIGHLIGHT_GLSL, HIGHLIGHT_RECIPES, accentSeparation, applyMeshHighlight, attachHighlightPasses, baseMaterialOf,
-  detachHighlightPasses, featureCentre, highlightAccent, highlightDefines, highlightFeature, highlightMaterialFor, highlightStyle, metresBetween,
+  detachHighlightPasses, warmHighlightPasses, featureCentre, highlightAccent, highlightDefines, highlightFeature, highlightMaterialFor, highlightStyle, metresBetween,
   OUTLINE_FAR_PX, OUTLINE_PX, outlineWidthPx, withinDesaturation,
   HIGHLIGHT_BOOST_GLOBAL, LANDMARK_WORLD_UP, ROOF_WASH_ALPHA, SMALL_TARGET_FADE_SHARE, SMALL_TARGET_SHARE, footprintShare, smallTargetBoost,
   EXTENT_FRESH_MS, SMALL_TARGET_UNLATCH_SHARE, clippedArea, convexHull, extentRegistry, modelScreenShare, smallTargetBoostLatched,
@@ -438,4 +438,18 @@ test('marker: the same landmark set again (a new but equal focus object) keeps i
   marker.set(null);
   assert.equal(marker.root.children.length, 0);
   marker.dispose();
+});
+
+test('warmed passes are the ones a ride then draws: chunk (merged, no normals) and landmark (whole, normals)', () => {
+  const warmed: any[] = [];
+  warmHighlightPasses(THREE, pass => warmed.push(pass), 'a');
+  assert.deepEqual(warmed.map(p => [p.material.name, !!p.geometry.getAttribute('normal')]), [
+    ['highlight/outline/merged', false], ['highlight/roof/merged', false], ['highlight/outline', true], ['highlight/roof', true]]);
+  const chunk = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1));
+  const passes = attachHighlightPasses(THREE, chunk, { merged: true, style: 'a' });
+  assert.deepEqual(passes.map(p => p.material), warmed.slice(0, 2).map(p => p.material), 'the pool hands the warmed materials out');
+  detachHighlightPasses(chunk);
+  const none: any[] = [];
+  warmHighlightPasses(THREE, pass => none.push(pass), 'yellow');
+  assert.equal(none.length, 0);
 });

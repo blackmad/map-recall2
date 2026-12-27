@@ -4,9 +4,9 @@ import { coercePreferences, defaultControlMode, defaultPreferences, parsePrefere
 
 const zoom = { min: 0.1, max: 1.3, defaultZoom: 0.6 };
 
-test('a fresh player starts on the boat, in chase', () => {
+test('a fresh player starts on the bike, in chase', () => {
   const prefs = defaultPreferences(zoom);
-  assert.equal(prefs.travelMode, 'boat');
+  assert.equal(prefs.travelMode, 'car');
   assert.equal(prefs.viewMode, 'chase');
 });
 

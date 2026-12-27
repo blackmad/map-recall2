@@ -8,7 +8,7 @@ const STEEL = paint('#b9bec0', { gloss: true }), CHINA = paint('#f7f4ec', { glos
 
 function tiles(m: KitMesh, z0: number, z1: number, c: Paint): void { m.rect([0.6, 0.014, z0], [-1.2, 0, 0], [0, 0, z1 - z0], c, 0.3); if (m.lod === 0) for (let z = z0, r = 0; z < z1 - 0.05; z += 0.1, r++) for (let i = 0; i < 6; i++) { const a = 0.6 - i * 0.2 - (r % 2) * 0.1, b = Math.max(-0.6, a - 0.192); m.rect([a, 0.0165, z + 0.004], [b - a, 0, 0], [0, 0, 0.092], (r + i) % 5 ? c : ACC2, 9); } }
 /** A painted dish: a disc plate with food seen from the front, for the boards. */
-function dish(m: KitMesh, x: number, y: number, z: number, i: number): void {
+export function dish(m: KitMesh, x: number, y: number, z: number, i: number): void {
   if (i % 3 === 0) { m.box(x - 0.09, x + 0.09, y, y + 0.012, z - 0.05, z - 0.015, BUN, { r: 0.01 }); m.box(x - 0.1, x + 0.1, y, y + 0.014, z - 0.015, z + 0.002, LEAF); m.box(x - 0.092, x + 0.092, y, y + 0.013, z + 0.002, z + 0.024, paint('#7a4028')); m.ball(x, y + 0.004, z + 0.026, 0.09, BUN, { sy: 0.1, sz: 0.55 }); return; }
   if (i % 3 === 1) { for (let k = 0; k < 6; k++) m.box(x - 0.062 + k * 0.021, x - 0.048 + k * 0.021, y, y + 0.01, z - 0.02, z + 0.05 + (k * 7 % 4) * 0.012, FRY); m.box(x - 0.07, x + 0.07, y + 0.004, y + 0.016, z - 0.07, z + 0.01, RED); return; }
   m.ball(x, y, z - 0.01, 0.09, CHINA, { sy: 0.08, sz: 0.7 }); m.ball(x - 0.02, y + 0.006, z, 0.045, BUN, { sy: 0.2 }); m.ball(x + 0.035, y + 0.006, z - 0.01, 0.035, LEAF, { sy: 0.2 }); m.ball(x + 0.01, y + 0.008, z + 0.03, 0.025, RED, { sy: 0.2 });

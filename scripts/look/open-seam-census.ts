@@ -12,6 +12,7 @@ import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PreviewSession } from '../house-preview/preview.ts';
+import { SegmentGrid } from '../../src/canalRecall/streetFronts.ts';
 import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import { EXTRACT, type Feature } from '../world/pipeline.ts';
 import { buildFeatureChunk, asPolygons, drawnOutline, ORIGIN } from '../../src/canalRecall/threeBuildingFeatures.ts';
@@ -26,14 +27,16 @@ const short = (id: unknown) => String(id).replace(/^.*\./, '');
 export const boxOf = (f: Feature) => { const b = [Infinity, Infinity, -Infinity, -Infinity] as [number, number, number, number]; for (const [x, y] of asPolygons(f.geometry).flat(2)) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b; };
 const KX = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), KY = 110_540;
 
-/** The outlines a feature draws with (round corners as arcs, `pool` its neighbours) in chunk metres, one SeamFootprint per polygon. */
-export function seamFootprints(f: Feature, pool: readonly Feature[]): SeamFootprint[] {
+const grids = new WeakMap<Float32Array, SegmentGrid>();
+const gridOf = (streets: Float32Array) => { let g = grids.get(streets); if (!g) grids.set(streets, g = new SegmentGrid(streets)); return g; };
+/** The outlines a feature draws with (round corners as arcs, front steps cut off, `pool` its neighbours, `streets` those of its chunk) in chunk metres, one SeamFootprint per polygon. */
+export function seamFootprints(f: Feature, pool: readonly Feature[], streets?: Float32Array): SeamFootprint[] {
   const p = f.properties as Record<string, unknown>;
   const minM = Number(p.minHeight ?? 0) || 0, topM = Number(p.height ?? 0) || 0, eaves = p.roofPlanned ? Number(p.roofEavesHeightM) : 0;
   // A building with separate roof parts is one volume per part: a wall over a lower part starts at that part's roof.
   // The main part keeps its pitched roof, with the eaves as far under its own top (roofPartsMesh.ts withRoofParts).
   const pieces = takesRoofParts(p) ? unpackRoofParts(p.roofParts, asPolygons(f.geometry as never)[0]?.[0]?.[0]) : null;
-  const volumes = pieces ? pieces.flatMap((q, i) => q.polygons.map(poly => ({ poly, top: q.heightM ?? topM, eaves: i ? 0 : eaves && eaves + (q.heightM ?? topM) - topM }))) : drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT)).map(poly => ({ poly, top: topM, eaves }));
+  const volumes = pieces ? pieces.flatMap((q, i) => q.polygons.map(poly => ({ poly, top: q.heightM ?? topM, eaves: i ? 0 : eaves && eaves + (q.heightM ?? topM) - topM }))) : drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT), streets?.length ? gridOf(streets) : null).map(poly => ({ poly, top: topM, eaves }));
   return volumes.map(({ poly, top, eaves: from }) => ({ id: String(p.id), minM, topM: top, ...(from > minM ? { eavesM: from } : {}), rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
 }
 /** Landmark-covered pand and OSM part ids (covers.json `p`, `o`): their model draws them. */
@@ -47,9 +50,10 @@ export async function tileSeams(session: PreviewSession, tile: string, covered =
   const rows = await session.rows(tile), styled = rows.map(r => r.styled as Feature).filter(f => f?.geometry);
   const ctx = new BuildingContextIndex(styled, boxOf);
   const context = ctx.neighbors(styled, () => false);
-  const ch = buildFeatureChunk(styled as never, 'photo', 'walls', shellStreets(REPO_ROOT, styled as never), shellProfiles(REPO_ROOT), context as never);
+  const streets = shellStreets(REPO_ROOT, styled as never);
+  const ch = buildFeatureChunk(styled as never, 'photo', 'walls', streets, shellProfiles(REPO_ROOT), context as never);
   const drawn = new Set(ch.ranges.filter(r => r.count > 0).map(r => String(r.id)));
-  const seams = openSeams(ch, styled.flatMap(f => seamFootprints(f, styled)), f => drawn.has(f.id) && !covered.has(short(f.id)));
+  const seams = openSeams(ch, styled.flatMap(f => seamFootprints(f, styled, streets)), f => drawn.has(f.id) && !covered.has(short(f.id)));
   return { seams, pands: drawn.size, ms: Date.now() - t0 };
 }
 

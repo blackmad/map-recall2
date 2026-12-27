@@ -2,7 +2,8 @@
  * Fails when a committed browser bundle no longer matches its sources (coordinator note 2026-12-17: building-tiles and
  * own-ground bundles carried a stale workerPool.ts flag list, so `?windowRecess=0` never reached the mesher).
  *
- * Rebuilds, into a temp dir, every package.json script that is a single `esbuild … --outfile=<path>` command plus the
+ * Rebuilds, into a temp dir, every package.json script that is a single `esbuild … --outfile=<path>` command
+ * (or `node scripts/esbuild-data.mjs …`, the same with large tables as data) plus the
  * 3D bundles (scripts/build-3d-bundles.mjs --outdir) and the engine bundle (scripts/build-canal-engine.mjs --outdir), and compares the .js bytes with the committed files.
  *
  *   node --import tsx scripts/check-bundles-fresh.ts            exit 1 and list the stale bundles with their npm script
@@ -18,19 +19,22 @@ const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'bundles-fresh-'));
 const esbuild = path.join(ROOT, 'node_modules/.bin/esbuild');
 
-type Job = {script: string; out: string; args: string[]};
+const ESBUILD = /^(esbuild|node scripts\/esbuild-data\.mjs)\s/;
+
+type Job = {script: string; out: string; data: boolean; args: string[]};
 const jobs: Job[] = [];
 // A script may chain esbuild commands with && (build:canal-three-buildings builds the page bundle and its mesh worker);
 // each part is checked. Anything else in a chain (;, |, a non-esbuild step) skips the script.
 for (const [script, whole] of Object.entries(pkg.scripts)) for (const cmd of whole.split(/\s*&&\s*/)) {
-  if (!/^esbuild\s/.test(whole) || /[;|]/.test(whole) || whole.split(/\s*&&\s*/).some(c => !/^esbuild\s/.test(c))) continue;
-  const args = cmd.split(/\s+/).slice(1);
+  if (/[;|]/.test(whole) || whole.split(/\s*&&\s*/).some(c => !ESBUILD.test(c))) continue;
+  const data = cmd.startsWith('node ');
+  const args = cmd.split(/\s+/).slice(data ? 2 : 1);
   const at = args.findIndex(a => a.startsWith('--outfile='));
   if (at < 0) continue;
   const out = args[at].slice('--outfile='.length);
   if (!out.endsWith('.js') || !fs.existsSync(path.join(ROOT, out))) continue;
   args[at] = `--outfile=${path.join(tmp, script.replace(/[^a-z0-9-]/gi, '_'), path.basename(out))}`;
-  jobs.push({script, out, args});
+  jobs.push({script, out, data, args});
 }
 if (process.argv.includes('--list')) { for (const j of jobs) console.log(`${j.script}\t${j.out}`); console.log('build-3d-bundles.mjs (all targets)'); console.log('build-canal-engine.mjs\tpublic/canal-drive/js/engine.bundle.js'); process.exit(0); }
 
@@ -40,7 +44,8 @@ const norm = (b: Buffer) => b.toString('utf8').replace(/^(\s*\/\/ )(?:\.\.\/)*(?
 const same = (a: string, b: string) => norm(fs.readFileSync(a)) === norm(fs.readFileSync(b));
 const stale: string[] = [];
 for (const j of jobs) {
-  execFileSync(esbuild, j.args.map(a => a.replace(/^'(.*)'$/, '$1')), {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
+  const args = j.args.map(a => a.replace(/^'(.*)'$/, '$1'));
+  execFileSync(j.data ? process.execPath : esbuild, j.data ? ['scripts/esbuild-data.mjs', ...args] : args, {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
   const built = j.args.find(a => a.startsWith('--outfile='))!.slice('--outfile='.length);
   if (!same(built, path.join(ROOT, j.out))) stale.push(`${j.out} (npm run ${j.script})`);
 }

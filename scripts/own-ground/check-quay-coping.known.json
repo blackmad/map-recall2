@@ -1,8 +1,9 @@
 {
- "note": "Metres of quay per cell whose coping lies under the pavement or land beside it (check-quay-coping.ts). May only fall.",
+ "note": "Metres of quay per cell whose coping lies under the pavement or land beside it, and (\"past\") where the land runs on past the wall (check-quay-coping.ts). May only fall.",
  "cells": {
   "-1_-2": 13,
-  "-2_1": 15,
-  "0_0": 10
+  "-2_1": 14,
+  "0_0": 10,
+  "0_0 past": 7
  }
 }

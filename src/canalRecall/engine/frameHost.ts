@@ -24,6 +24,7 @@ import { FrameCap } from './frameCap';
 import { framePhases } from './framePhases';
 import { hitchRecorder, HR_FLAG, PH } from './hitchRecorder';
 import { uploadCoordinator } from './uploadCoordinator';
+import { solidCanvas } from '../look/leafEdges';
 
 export type FrameListener = (event?: unknown) => void;
 
@@ -374,6 +375,7 @@ export class FrameHost {
     const phases = framePhases();
     if (phases) phases.add('clear', (this.options.now ?? (() => performance.now()))() - now);
     this.hooks.render(this.alpha, now);
+    solidCanvas(renderer);
     const rec = hitchRecorder();
     if (rec) rec.open(PH.post);
     if (this.hooks.post) this.hooks.post(renderer, this.canvas.width, this.canvas.height);

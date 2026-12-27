@@ -104,6 +104,9 @@ export type ExtraContext = {
   /** A house in no wall run that shares a party wall: a row of single designs. Its own dice put no pale floor bands on it
    *  (LONE_BAND_IDS): they stop at both party walls, and no neighbour has them (Edmond Halleylaan, 2026-12-22). */
   loneInRow?: true;
+  /** A house of this wall's run is described and draws only the bands its record states: the dice put none (RUN_BAND_IDS)
+   *  on its neighbours, where they would stop at the party wall (Jan van Galenstraat, 2026-12-26). */
+  runStated?: true;
   /** Design units (`?designUnits=1`): a segment member's street wall; it takes the row budget so a wide plot dresses every
    *  window as its narrow neighbours do (one design per segment). */
   designMember?: true;
