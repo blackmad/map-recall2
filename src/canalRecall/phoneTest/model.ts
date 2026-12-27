@@ -56,6 +56,8 @@ export const STUTTER: readonly Variant[] = [
   // David 2026-12-27: buildings look flatter on the phone. What the two things it leaves out there would cost.
   { id: 'saddle-windows', name: 'With real windows', flags: { cam: 'fps', windowSdf: '1', farWindows: '1', homeRooms: '0' }, rideS: ABOVE_S },
   { id: 'saddle-shadows', name: 'With shadows all the way', flags: { cam: 'fps', governor: '0' }, rideS: ABOVE_S },
+  // What the windows' depth costs, a shading of the wall alone; in the part by part ride it is switched off and on as well (parts.ts).
+  { id: 'saddle-no-inset', name: 'Without window depth', flags: { cam: 'fps', windowInset: '0' }, needs: 'windowInset', rideS: ABOVE_S },
   { id: 'above-parts', name: 'From above, part by part', flags: { view: 'north' }, rideS: 12, parts: true },
   { id: 'saddle-parts', name: 'From the saddle, part by part', flags: { cam: 'fps' }, rideS: 12, parts: true },
 ];
@@ -65,7 +67,7 @@ export type TestKind = 'quick' | 'compare' | 'search' | 'stutter';
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
 export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'search') return SEARCH.map(v => v.id);
-  if (kind === 'stutter') return STUTTER.map(v => v.id);
+  if (kind === 'stutter') return STUTTER.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];
