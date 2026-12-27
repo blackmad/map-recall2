@@ -54,7 +54,7 @@ import type { ToldSentence } from '../facts/factRotation';
 import type { LandmarkHost } from './host';
 import type { BuildingHit, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
 import { factsIdOf } from '../engine/labelPand';
-import { buildRouteKnowledgeIndex, originTurn, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardLedByStory, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
+import { buildRouteKnowledgeIndex, originTurn, routeCardId, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardLedByStory, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
 import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
 import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
@@ -469,10 +469,10 @@ export class GameLandmarkRuntime {
       (value) => this._normaliseCanalName(value));
     // Asked before the names have arrived: told as soon as they do (`_tellWaitingCard`).
     if (this._rideTextReady === false) {
-      this._waitingKnowledge = { name, type, id: entry?.id || `${type}-knowledge:${key}`, at: performance.now() };
+      this._waitingKnowledge = { name, type, id: routeCardId(entry, type, key), at: performance.now() };
     }
     if (!entry) return;
-    const noticeId = entry.id || `${type}-knowledge:${key}`;
+    const noticeId = routeCardId(entry, type, key);
     this._seenStreetKnowledge = this._seenStreetKnowledge || new Set();
     if (!shouldOfferStreetKnowledge({
       hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact),

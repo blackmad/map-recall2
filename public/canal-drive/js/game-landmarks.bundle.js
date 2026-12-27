@@ -1035,6 +1035,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -1947,6 +1948,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -3537,6 +3539,7 @@ Map source: ${osmUrl(places[i][0])}`);
 
   // src/canalRecall/game/routeKnowledge.ts
   var eligible = (entry) => entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.nameOriginNl;
+  var routeCardId = (entry, type, key) => entry?.id || `${type}-knowledge:${key}`;
   function buildRouteKnowledgeIndex(legacy, streets, waters, normalise, origins = [], bridgeRegister = {}, bridges = []) {
     const index = /* @__PURE__ */ new Map();
     const add = (entry, type) => {
@@ -3610,7 +3613,7 @@ Map source: ${osmUrl(places[i][0])}`);
     if (!text) return null;
     const key = factKey(noticeId, { text });
     const toldAt = rotation.history[key];
-    const due = toldAt === void 0 || story.repeat && toldAt < rotation.history[story.key];
+    const due = toldAt === void 0 ? !story.fact.namesake || story.repeat : story.repeat && toldAt < rotation.history[story.key];
     return due ? { key, fact: { kind: "naming" } } : null;
   }
   function streetCardLedByStory(entry, story, rotated) {
@@ -5920,10 +5923,10 @@ ${register}` : detail,
         (value) => this._normaliseCanalName(value)
       );
       if (this._rideTextReady === false) {
-        this._waitingKnowledge = { name, type, id: entry?.id || `${type}-knowledge:${key}`, at: performance.now() };
+        this._waitingKnowledge = { name, type, id: routeCardId(entry, type, key), at: performance.now() };
       }
       if (!entry) return;
-      const noticeId = entry.id || `${type}-knowledge:${key}`;
+      const noticeId = routeCardId(entry, type, key);
       this._seenStreetKnowledge = this._seenStreetKnowledge || /* @__PURE__ */ new Set();
       if (!shouldOfferStreetKnowledge({
         hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact),

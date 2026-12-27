@@ -185,6 +185,12 @@ exact sentences it rests on and the article version (`sourceRevision`).
 the quote word for word, write the sentence in your own words, let someone else
 compare the two.
 
+**Facts about the person a street is named after** are in the same file. The
+feature's `id` is the id of the street's card: its extract id, else
+`street-knowledge:<normalised name>` (`routeCardId`). Match the person by birth
+and death year, not by name alone. Such a feature has no `opening`: the card
+already has the name line. `namesake: true` lets the story go before that line.
+
 **Facts for buildings.** Features of collection `buildings` in the same file
 (`building_<language>_<title>`) belong to an article, not to one building: a
 tapped building finds them by the article on its card (`articleFacts.ts`).

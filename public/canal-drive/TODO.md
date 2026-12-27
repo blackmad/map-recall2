@@ -85,7 +85,9 @@ file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of
 
 - Hand-made models take 126 of 354 draws at the Westerkerk (80 on 21 December): only the far ones are drawn together. The full-detail ones share a few materials, so they could be too.
 - 39 programs are still built inside a frame on desktop, nearly all behind the loading screen; the late ones are shadow variants and the landmark batch.
-- The first full nightly run in 16 jobs will show failures nobody has seen, because the old run never got that far. Sort them: broken test or broken game.
+- The nightly browser tests (HISTORY "The night's browser tests, second round"): look at the first night after both rounds have landed; every one of the 16 jobs should finish. Red on purpose until David decides: two time limits a cloud machine does not
+  reach (`knowledge-map` 100 ms, `street-label-occlusion` 0.5 ms a frame), `keyboard-ride`, which wants 15 frames a second and which the driving job already runs, and
+  `streaming-gaps` #46: after a lost graphics context the ground is not back within 20 s there, because it lets its arrays go and the workers compute every square again. Ready-made ground (`finishedGround`) may cure that one.
 - No real phone has been measured.
 
 ## Free plant models: what is left (P2, 2026-12-25)
@@ -605,8 +607,11 @@ Free for Antigravity:
 - The closed card on a phone, or on a window under about 1,000 pixels, shows three or four lines, and the opening line (what the place is) takes most of them, so the story is cut off. The card that grows upwards ("Make the UI consistent") must show it whole; else put the story first.
 - The "more" button for the 189 longer stories (`rideMore.ts`, `rideMoreLoader`) is not on the card yet; same work.
 - The Dutch opening lines (`openingNl`) are still the articles' own first sentences.
-- 482 Amsterdam places still have one story; their Wikipedia articles have no more to give (HISTORY "Second and third stories"). They need another source, see above. Most passed: Waalseilandgracht, Spiegelgracht, Huiszittenbrug, Sarphatipark.
-- The 90 parks and squares with facts are known by ids of `all.json`, which no card uses, so their facts seem to show only on the neighbourhood pages. Check, then join them to the park and square cards.
+- About 2,920 of 4,902 streets still have only their name line. About 390 are named after a person without an article found by birth and death year; the rest after places, ships, birds, plants and trades, whose articles could be read the same way (HISTORY "Streets tell who they are named after").
+- Paused to save budget: 798 titles from Dutch Wikipedia's lists of Amsterdam streets, bridges and parks are left: 137 belong to a place that already got its share, 509 were fetched but no place of ours matches their title, 152 were not fetched. List, longest streets first: `/mnt/project-files/trivia/unread-articles-20261227/still-to-read.json`; the briefs and scripts are beside it.
+- 1,040 streets and waters that got their first story on 27 Dec have a place for a card picture but no picture yet: `scripts/place-pictures/build.ts` draws what is missing (about 40 s each, `--part` splits it), then `--publish`.
+- The ride has no card for five waters with an article (Afwateringstocht, Osdorpervaart, Ringwater, Molenwetering, Tweede Molenwetering).
+- About 55 parks, markets and squares with facts are not the name of a street (Amsterdamse Bos, Beatrixpark, Museumplein, Bloemenmarkt, Albert Cuypmarkt), so no card of the ride asks for them: they need a card of their own.
 - Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
@@ -745,6 +750,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
+- **Share that looks right** (HISTORY "The colour of walls riders pass"): 29 % on 27 December before the wall colours. Repeat with `npm run check:look-sample` and another seed after a large change. Next shared faults of rule-drawn
+  buildings: windows (count and rhythm; 44 of 75 misses), roofs and dormers (29), ground floors (23), and modern offices of glass or metal drawn as white blocks with punched windows.
+- **Wall colours not read:** 860 of the 4,000 most-seen buildings (behind trees or scaffolding, or two readings that disagree), and the 24,800 less-seen ones.
 - **Row templates by district** (`docs/handoffs/buurt-generators-20261115.md`, round 10): Bos en Lommer and the measured De Baarsjes are staged and need David's yes on the look, then
   `publish.ts` and a world recompile. Next in the template: bay windows, balconies, stair strips, wide and narrow windows, paired doors. Next area: Museumkwartier and Willemspark, front by front (3,255
   fronts, readings in the project's `coverage/reads/museumkwartier`).
@@ -798,8 +806,8 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 
 - **Homepage:** put four silent loops (`npm run film -- shops boat rijksmuseum question --seconds 6.7`, then `npm run teaser:loops`) on the media server
   and name them in `LOOPS` in `landing.html`; retake "My progress" (`knowledge.webp`).
-- **Teasers:** both kinds were cut wide and upright on 2026-12-23 (`/mnt/project-files/homepage/final/`), before the new water, trees and street signs.
-  Film and cut them again once the look settles and David has remarked on the cuts.
+- **Teasers and the What's New trailer** (2026-12-26, first cuts in `/mnt/project-files/homepage/final-1227/` and `whats-new-trailer/`): wait for David's remarks, then a place on the site.
+  The trailer can take in the bridges (PR 925) and the new planting beds. Upright versions of the trailer are not filmed.
 
 ## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
 

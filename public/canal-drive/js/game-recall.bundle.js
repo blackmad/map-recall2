@@ -739,6 +739,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -1651,6 +1652,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -2142,6 +2144,10 @@
       Math.cos(input.heading - input.corridorHeading)
     ));
     return change > ROUTE_QUIZ_TURN_RADIANS ? t("ride.context.turn") : t("ride.context.nameChanged");
+  }
+  function headingAlongRoad(heading, roadAngle) {
+    if (roadAngle == null) return heading;
+    return Math.cos(heading - roadAngle) >= 0 ? roadAngle : roadAngle + Math.PI;
   }
   function headingOffRoad(playerAngle, roadAngle) {
     let difference = Math.abs(playerAngle - roadAngle) % Math.PI;
@@ -4140,7 +4146,9 @@ Learned names, exploration collection, personal bests, route settings and the ho
       }
       const heading = this.player.angle;
       const name = this._routeQuestionRoadName(heading);
-      if (name && name === this.quizCurrentName) this._quizCorridorHeading = heading;
+      if (name && name === this.quizCurrentName) {
+        this._quizCorridorHeading = headingAlongRoad(heading, this.track.getNearestRoad(this.player.x, this.player.y, heading)?.angle);
+      }
       if (name && name !== this.quizCurrentName) this._armSecondChance(name);
       const interesting = !!name && name !== this.quizCurrentName;
       const nearestRoad = interesting ? this.track.getNearestRoad(this.player.x, this.player.y, heading) : null;
@@ -4249,7 +4257,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
           transit: isTransit(this.travelMode),
           hadCorridor: !!this.quizCurrentName,
           corridorHeading: this._quizCorridorHeading ?? null,
-          heading: this.player.angle
+          heading: headingAlongRoad(heading, nearestRoad?.angle)
         }),
         choices: routeBridge && bridgeAlternatives.length >= 2 ? [decision.name, ...bridgeAlternatives] : lineChoices,
         segmentIndex: quizRoad ? quizRoad.segIdx : -1,

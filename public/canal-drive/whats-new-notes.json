@@ -3,27 +3,6 @@
   "notes": [
     {
       "date": "2026-12-27",
-      "title": "Windows and doors sit back in the wall",
-      "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
-      "where": [
-        4.8967,
-        52.35289
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-27-windows-set-back-before.jpg",
-          "alt": "A brick apartment block whose windows lie flat on the wall",
-          "caption": "Van Ostadestraat, on a computer — Before"
-        },
-        {
-          "src": "whats-new/2026-12-27-windows-set-back-after.jpg",
-          "alt": "The same block with its windows set back and brick showing at their sides",
-          "caption": "Van Ostadestraat, on a computer — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-27",
       "title": "The riding screen looks like the street",
       "text": "The signs on your screen are now the city's own: blue plates for street names, a white cycle sign for where you are going. Stories come on a yellow card along the bottom, with a picture of the building as it stands in the game. A story is never cut off, and More opens the rest. The pause, the arrival and the help match.",
       "images": [
@@ -49,71 +28,188 @@
         }
       ]
     },
-{
- "date": "2026-12-27",
- "title": "The Groote Museum gets its real front",
- "text": "Nine more buildings that looked wrong are rebuilt from street photos. The Groote Museum at Artis has its stone entrance, small windows and ivy. The navy yard's barracks curve without a blank patch. Also new: the glass corner on the Spuistraat, the blocks on Bos en Lommerplein and the balcony flats on the Kattenburgerstraat.",
- "where": [
-  4.912947,
-  52.365969
- ],
- "images": [
-  {
-   "src": "whats-new/2026-12-27-groote-museum-before.jpg",
-   "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, before",
-   "caption": "Groote Museum, Artis — Before",
-   "guard": {
-    "target": [
-     0.0,
-     0.0,
-     1.0,
-     0.5
-    ]
-   }
-  },
-  {
-   "src": "whats-new/2026-12-27-groote-museum-after.jpg",
-   "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, rebuilt",
-   "caption": "Groote Museum, Artis — After"
-  },
-  {
-   "src": "whats-new/2026-12-27-marine-barracks-before.jpg",
-   "alt": "The curved brick barracks of the old navy yard, before",
-   "caption": "Marine barracks, Kattenburg — Before",
-   "guard": {
-    "target": [
-     0.0,
-     0.0,
-     1.0,
-     0.51
-    ]
-   }
-  },
-  {
-   "src": "whats-new/2026-12-27-marine-barracks-after.jpg",
-   "alt": "The curved brick barracks of the old navy yard, rebuilt",
-   "caption": "Marine barracks, Kattenburg — After"
-  },
-  {
-   "src": "whats-new/2026-12-27-spuistraat-corner-before.jpg",
-   "alt": "The glass and concrete corner building on the Spuistraat, before",
-   "caption": "Spuistraat corner — Before",
-   "guard": {
-    "target": [
-     0.28,
-     0.0,
-     0.44,
-     0.5
-    ]
-   }
-  },
-  {
-   "src": "whats-new/2026-12-27-spuistraat-corner-after.jpg",
-   "alt": "The glass and concrete corner building on the Spuistraat, rebuilt",
-   "caption": "Spuistraat corner — After"
-  }
- ]
-},
+    {
+      "date": "2026-12-27",
+      "title": "A thousand more stories, many about bridges",
+      "text": "The Dutch Punch and Judy may have been a real couple from the Anjeliersstraat, and a bridge railing on the Javakade spells a word in an invented alphabet. About 1,000 new stories for 468 streets, canals, bridges and parks, 242 of which had none, bring the total to about 8,700, in English and Dutch.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-unread-stories-before.jpg",
+          "alt": "The card of the Anjeliersstraat only says that the anjelier, or carnation, is a flower of the pink family",
+          "caption": "Anjeliersstraat, second time past — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.06,
+              0.94,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-unread-stories-after.jpg",
+          "alt": "The same card says that a man called Jan Klaassen lived in this street when he married Katrijn Pieters in 1686, and begins to tell about the Dutch Punch and Judy",
+          "caption": "Anjeliersstraat, second time past — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Who was that street named after?",
+      "text": "About 1,000 streets and bridges that only had a dry line about their name now tell a story about the person behind it: the poet who made up verses on the spot, the photographer who hid a camera in his hat. Another 445 busy places have more to say, and the Dam, the Leidseplein, the Vondelpark and 29 other squares and parks finally tell theirs. That makes some 7,700 stories, in English and Dutch, each read twice against its source.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-namesake-stories-before.jpg",
+          "alt": "The card of De Clercqstraat says that Willem de Clercq was a man of letters and one of the leading figures of the Réveil",
+          "caption": "De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.36,
+              0.85,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-namesake-stories-after.jpg",
+          "alt": "The same card says that Willem de Clercq began taking notes as a small boy and left a diary of 36,000 closely written pages",
+          "caption": "De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Windows and doors sit back in the wall",
+      "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
+      "where": [
+        4.8967,
+        52.35289
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-before.jpg",
+          "alt": "A brick apartment block whose windows lie flat on the wall",
+          "caption": "Van Ostadestraat, on a computer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-after.jpg",
+          "alt": "The same block with its windows set back and brick showing at their sides",
+          "caption": "Van Ostadestraat, on a computer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "No more flat blue buildings on phones",
+      "text": "On phones some hand-made buildings lost their colours while you rode towards them and turned into one flat blue shape, like the Oranjekerk seen from the Van Ostadestraat. They now keep their bricks, slates and windows.",
+      "where": [
+        4.8967,
+        52.35289
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-oranjekerk-phone-before.jpg",
+          "alt": "The church at the end of the street is one flat pale blue shape",
+          "caption": "Van Ostadestraat, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-oranjekerk-phone-after.jpg",
+          "alt": "The same church in dark red brick with a slate spire",
+          "caption": "Van Ostadestraat, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Stories you can follow",
+      "text": "Every story in the city was read again with one question: would a visitor understand it without the article behind it? About 1,550 were rewritten in plain words, with the main point first and people and old words explained, and about 400 dull details are gone. In Dutch, every story is now properly written.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-clear-stories-before.jpg",
+          "alt": "The card of Leidsegracht 106 says that the corner acts as a bookend and that number 104 was hung from it",
+          "caption": "Leidsegracht 106 — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.695,
+              0.385,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-clear-stories-after.jpg",
+          "alt": "The same card says that number 104 next door was sinking too and was fastened to this house to hold it up",
+          "caption": "Leidsegracht 106 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The Groote Museum gets its real front",
+      "text": "Nine more buildings that looked wrong are rebuilt from street photos. The Groote Museum at Artis has its stone entrance, small windows and ivy. The navy yard's barracks curve without a blank patch. Also new: the glass corner on the Spuistraat, the blocks on Bos en Lommerplein and the balcony flats on the Kattenburgerstraat.",
+      "where": [
+        4.912947,
+        52.365969
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-groote-museum-before.jpg",
+          "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, before",
+          "caption": "Groote Museum, Artis — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-groote-museum-after.jpg",
+          "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, rebuilt",
+          "caption": "Groote Museum, Artis — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-marine-barracks-before.jpg",
+          "alt": "The curved brick barracks of the old navy yard, before",
+          "caption": "Marine barracks, Kattenburg — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-marine-barracks-after.jpg",
+          "alt": "The curved brick barracks of the old navy yard, rebuilt",
+          "caption": "Marine barracks, Kattenburg — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-spuistraat-corner-before.jpg",
+          "alt": "The glass and concrete corner building on the Spuistraat, before",
+          "caption": "Spuistraat corner — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.44,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-spuistraat-corner-after.jpg",
+          "alt": "The glass and concrete corner building on the Spuistraat, rebuilt",
+          "caption": "Spuistraat corner — After"
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "title": "Carré, the Rode Hoed and Kinkerstraat look like themselves",
@@ -205,6 +301,87 @@
           "src": "whats-new/2026-12-27-street-fronts-stair-after.jpg",
           "alt": "The same flats with stair glass over a door with glass on both sides, and long balconies on either side",
           "caption": "Bos en Lommer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "2,000 buildings in their own colour",
+      "text": "The 4,000 rule-drawn buildings you pass most were compared with their street photos, one by one. About 2,000 stood in the wrong colour: white and cream fronts were drawn in brown brick, brown ones in red. They have their own now, and plastered fronts are smooth.",
+      "where": [
+        4.90654,
+        52.36066
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-wall-colours-before.jpg",
+          "alt": "A row of houses on the Sarphatistraat in brown and red brick, before",
+          "caption": "Sarphatistraat — Before",
+          "guard": {
+            "target": [
+              0.52,
+              0.02,
+              0.46,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-wall-colours-after.jpg",
+          "alt": "The same row in smooth cream plaster, as on the street, after",
+          "caption": "Sarphatistraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Phones see the house fronts from above",
+      "text": "The view from above on phones now hangs low over your street and looks at it from aside, so you see gables, shop fronts and quays instead of roofs far below. It turns partly with you: well aside along a canal or a square, nearly behind you in a narrow street, so houses rarely hide you. It also draws less than half as much. Phones open in it; you can change it under View in the ride settings.",
+      "where": [
+        4.884368,
+        52.3701
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-before.jpg",
+          "alt": "The Keizersgracht from high above the roofs on a phone",
+          "caption": "Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-after.jpg",
+          "alt": "The Keizersgracht from aside, with a row of gabled house fronts along the quay",
+          "caption": "Keizersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-before.jpg",
+          "alt": "The Raadhuisstraat from high above the roofs on a phone",
+          "caption": "Raadhuisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-after.jpg",
+          "alt": "The Raadhuisstraat from low above, with the curved gallery and tall fronts",
+          "caption": "Raadhuisstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "North stays up on the phone's flat map",
+      "text": "On a phone the map seen from above now always keeps north at the top. The bike turns instead of the whole map, so a street lies the same way every time you see it. The choice \"Heading up\" is gone from phones; computers and tablets keep it.",
+      "where": [
+        4.878561,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-before.jpg",
+          "alt": "The flat map at the Elandsgracht turned with the bike, north at the bottom",
+          "caption": "Elandsgracht, riding south-east — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-after.jpg",
+          "alt": "The same place with north at the top and the bike pointing south-east",
+          "caption": "Elandsgracht, riding south-east — After"
         }
       ]
     },
@@ -1447,58 +1624,6 @@
       ]
     },
     {
-      "date": "2026-12-27",
-      "title": "Phones see the house fronts from above",
-      "text": "The view from above on phones now hangs low over your street and looks at it from aside, so you see gables, shop fronts and quays instead of roofs far below. It turns partly with you: well aside along a canal or a square, nearly behind you in a narrow street, so houses rarely hide you. It also draws less than half as much. Phones open in it; you can change it under View in the ride settings.",
-      "where": [
-        4.884368,
-        52.3701
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-before.jpg",
-          "alt": "The Keizersgracht from high above the roofs on a phone",
-          "caption": "Keizersgracht — Before"
-        },
-        {
-          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-after.jpg",
-          "alt": "The Keizersgracht from aside, with a row of gabled house fronts along the quay",
-          "caption": "Keizersgracht — After"
-        },
-        {
-          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-before.jpg",
-          "alt": "The Raadhuisstraat from high above the roofs on a phone",
-          "caption": "Raadhuisstraat — Before"
-        },
-        {
-          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-after.jpg",
-          "alt": "The Raadhuisstraat from low above, with the curved gallery and tall fronts",
-          "caption": "Raadhuisstraat — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-27",
-      "title": "North stays up on the phone's flat map",
-      "text": "On a phone the map seen from above now always keeps north at the top. The bike turns instead of the whole map, so a street lies the same way every time you see it. The choice \"Heading up\" is gone from phones; computers and tablets keep it.",
-      "where": [
-        4.878561,
-        52.36885
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-before.jpg",
-          "alt": "The flat map at the Elandsgracht turned with the bike, north at the bottom",
-          "caption": "Elandsgracht, riding south-east — Before"
-        },
-        {
-          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-after.jpg",
-          "alt": "The same place with north at the top and the bike pointing south-east",
-          "caption": "Elandsgracht, riding south-east — After"
-        }
-      ]
-    },
-    {
       "date": "2026-12-26",
       "title": "The phone view rides at first-floor height",
       "text": "The view behind the bike on phones now stands higher, 5.5 metres up, and sees wider. You see more of the gables, shop fronts and water on both sides, and the road ahead stays clear. Choose it under View in the ride settings: Close behind.",
@@ -1561,73 +1686,23 @@
       ]
     },
     {
-      "date": "2026-12-27",
-      "title": "Stories you can follow",
-      "text": "Every story in the city was read again with one question: would a visitor understand it without the article behind it? About 1,550 were rewritten in plain words, with the main point first and people and old words explained, and about 400 dull details are gone. In Dutch, every story is now properly written.",
-      "images": [
-        {
-          "src": "whats-new/2026-12-27-clear-stories-before.jpg",
-          "alt": "The card of Leidsegracht 106 says that the corner acts as a bookend and that number 104 was hung from it",
-          "caption": "Leidsegracht 106 — Before",
-          "guard": {
-            "target": [
-              0.37,
-              0.695,
-              0.385,
-              0.13
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-27-clear-stories-after.jpg",
-          "alt": "The same card says that number 104 next door was sinking too and was fastened to this house to hold it up",
-          "caption": "Leidsegracht 106 — After"
-        }
-      ]
-    },
-    {
       "date": "2026-12-26",
-      "title": "The same place, another story",
-      "text": "Streets, bridges and buildings now have more to say when you come back. 752 new stories were written for places that had only one, and each was checked against its source. A street or bridge used to explain its name every time you saw its card; now it does that first, and tells a different story on each later visit.",
-      "images": [
-        {
-          "src": "whats-new/2026-12-26-second-stories-before.jpg",
-          "alt": "The Berlagebrug's card explaining again who Berlage was",
-          "caption": "Berlagebrug on a second visit — Before",
-          "guard": {
-            "target": [
-              0.07,
-              0.24,
-              0.79,
-              0.66
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-26-second-stories-after.jpg",
-          "alt": "The same card telling that German troops entered Amsterdam over this bridge in 1940 and Canadian liberators in 1945",
-          "caption": "Berlagebrug on a second visit — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-27",
-      "title": "No more flat blue buildings on phones",
-      "text": "On phones some hand-made buildings lost their colours while you rode towards them and turned into one flat blue shape, like the Oranjekerk seen from the Van Ostadestraat. They now keep their bricks, slates and windows.",
+      "title": "Flower beds flash less while you ride",
+      "text": "The plants in beds, on walls and in pots flashed as you rode towards them, most of all from 10 to 40 metres away. The light and dark inside a small leaf is calmer now, and its shape is the same. In the lower pictures each red dot is a spot that flashed within 60 centimetres of riding.",
       "where": [
-        4.8967,
-        52.35289
+        4.837294,
+        52.369681
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-27-oranjekerk-phone-before.jpg",
-          "alt": "The church at the end of the street is one flat pale blue shape",
-          "caption": "Van Ostadestraat, on a phone — Before"
+          "src": "whats-new/2026-12-26-calm-beds-before.jpg",
+          "alt": "A planted bed beside a red cycle path, and below it the same view with most of the bed covered in red dots",
+          "caption": "Junction at the OLVG hospital in West — Before"
         },
         {
-          "src": "whats-new/2026-12-27-oranjekerk-phone-after.jpg",
-          "alt": "The same church in dark red brick with a slate spire",
-          "caption": "Van Ostadestraat, on a phone — After"
+          "src": "whats-new/2026-12-26-calm-beds-after.jpg",
+          "alt": "The same planted bed, and below it the same view with far fewer red dots",
+          "caption": "Junction at the OLVG hospital in West — After"
         }
       ]
     },
@@ -2020,6 +2095,81 @@
           "src": "whats-new/2026-12-26-building-list-after.jpg",
           "alt": "The same list with a picture of each building",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Street names stay off the roofs",
+      "text": "In the view from above, a street name could lie across a tower that stands in front of the street, as if the roof were called Mahlerlaan. Names behind a building are left out now, as they already were in the views behind the bike.",
+      "where": [
+        4.87235,
+        52.33745
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-names-from-above-before.jpg",
+          "alt": "A corner of the Zuidas from above; Mahlerlaan is written on the roof of a tower and George Gershwinlaan across another building",
+          "caption": "Mahlerlaan on a tower's roof, George Gershwinlaan across a building — Before",
+          "guard": {
+            "target": [
+              0.88,
+              0.4,
+              0.08,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-names-from-above-after.jpg",
+          "alt": "The same view; the names on the roofs are gone",
+          "caption": "Names only where the street is in sight — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The buildings map opens the building you tap",
+      "text": "On the buildings map, a tap opened whichever pin was drawn on top, not the one under your finger. On the view of the whole city, seven in ten pins opened a different building: a tap on the Anne Frank House showed Prinsengracht 134. Now the nearest pin opens. Zoom in where pins lie right on top of each other.",
+      "where": [
+        4.88398,
+        52.37522
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-map-tap-before.jpg",
+          "alt": "The buildings map after a tap on the pin of the Anne Frank House, marked with a red ring; the card shows Prinsengracht 134",
+          "caption": "A tap on the Anne Frank House (red ring; streets left out of this picture) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-map-tap-after.jpg",
+          "alt": "The same tap; the card shows the Anne Frank House",
+          "caption": "The same tap — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The same place, another story",
+      "text": "Streets, bridges and buildings now have more to say when you come back. 752 new stories were written for places that had only one, and each was checked against its source. A street or bridge used to explain its name every time you saw its card; now it does that first, and tells a different story on each later visit.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-second-stories-before.jpg",
+          "alt": "The Berlagebrug's card explaining again who Berlage was",
+          "caption": "Berlagebrug on a second visit — Before",
+          "guard": {
+            "target": [
+              0.07,
+              0.24,
+              0.79,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-second-stories-after.jpg",
+          "alt": "The same card telling that German troops entered Amsterdam over this bridge in 1940 and Canadian liberators in 1945",
+          "caption": "Berlagebrug on a second visit — After"
         }
       ]
     },
@@ -2610,6 +2760,32 @@
     },
     {
       "date": "2026-12-26",
+      "title": "More rooms to peek into, and a cat on the window sill",
+      "text": "Eight new kinds of room stand behind the street windows. Ordinary homes can have a playroom with a tent, a painter's room, a room full of plants or a bike workshop. Grand homes can have a winter garden with a fountain, a billiard room, a sculpture gallery or a bar. Look for the small things too: a dog in its basket, an aquarium, a wood stove, a guitar, and now and then a cat, tulips or a row of little canal houses on the sill. On computers for now.",
+      "where": [
+        4.886563,
+        52.369535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-more-rooms-close-before.jpg",
+          "alt": "Tall windows on the Herengracht with a dining room, a red couch and an armchair behind them",
+          "caption": "Herengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-more-rooms-close-after.jpg",
+          "alt": "The same windows, two of them now showing a winter garden with palms and a small fountain",
+          "caption": "Herengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-more-rooms-eight.jpg",
+          "alt": "Eight made-up rooms: a playroom, a painter's room, a plant room, a bike workshop, a winter garden, a billiard room, a sculpture gallery and a bar",
+          "caption": "The eight new kinds of room"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Six buildings on busy routes now look like themselves",
       "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
       "where": [
@@ -2925,19 +3101,19 @@
     {
       "date": "2026-12-26",
       "title": "Learn a street first, then steer into it",
-      "text": "A street you have never ridden now shows you its sign as you turn into it. Once you have met it, the ride asks for it at the turn: the blue line stops at the corner, street signs stand on the side streets, and you answer by steering into the right one. A wrong turn costs nothing, and the bike never stops for it. Your first ride asks nothing at all. Start a ride on the homepage now puts you straight on the bike, and every ride goes to a place with a name. On Easy and Hard a met street is still asked on a card, at most once a minute.",
+      "text": "A street you have never ridden now shows you its sign as you turn into it. Once you have met it, the ride asks for it at the turn: the blue line stops at the corner, street signs stand on the side streets, and you answer by steering into the right one. A wrong turn costs nothing, and the bike never stops for it. Your first ride asks nothing at all and goes to a cheerful place. Start a ride on the homepage now puts you straight on the bike, and every ride goes to a place with a name. On Easy and Hard a met street is still asked on a card, at most once a minute.",
       "where": [
         4.88804,
         52.36165
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-26-steer-to-answer-before.jpg",
+          "src": "whats-new/2026-12-26-steer-houseboat-before.jpg",
           "alt": "The bike stopped in the Weteringstraat with a card that asks which street this is",
           "caption": "A street you did not know — Before"
         },
         {
-          "src": "whats-new/2026-12-26-steer-to-answer-after.jpg",
+          "src": "whats-new/2026-12-26-steer-houseboat-after.jpg",
           "alt": "The bike in the Weteringstraat; the line stops at the corner and signs for Prinsengracht and Eerste Weteringdwarsstraat stand on the side streets",
           "caption": "The next turn, on a street you have met — After"
         }

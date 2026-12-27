@@ -103,6 +103,8 @@ export interface Fact {
   textNlVerification?: 'grounded';
   kind: FactKind;
   interest?: FactInterest;
+  /** About the person the street or bridge is named after, so it explains the name as well as the register's line does. */
+  namesake?: true;
   /** Article heading the source passage came from; `''` for the lede. */
   section: string;
   /** Exact Wikipedia passage that supports the locally written fact. */

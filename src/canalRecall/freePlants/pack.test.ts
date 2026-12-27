@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as THREE from 'three';
-import { decodePack, encodePack, KEEP_NORMAL, FREE_PLANTS_EXTRACT, freePlantsOn } from './pack.ts';
+import { calmFar, decodePack, encodePack, KEEP_NORMAL, FREE_PLANTS_EXTRACT, freePlantsOn } from './pack.ts';
 import { GREEN_MODEL_IDS } from '../frontGreens/models.ts';
 import { TUFTS } from '../frontGreens/tuft.ts';
 import { PLANT_MODELS, POT_MODELS } from '../planting/plantingModels.ts';
@@ -55,6 +55,15 @@ test('the grown trees: 1 high, as wide as our own model, with its bark, and the 
     }
   }
   assert.equal(grownTree('tree-palm-0', 'near'), null); assert.equal(grownTree('tree-elm-0', 'speck'), null);
+});
+test('far leaves take a calmer colour but keep their outline, in every material that draws from it', () => {
+  const standard = THREE.ShaderLib.standard.fragmentShader, calm = calmFar(standard);
+  assert.notEqual(calm, standard, 'three.js still has the line we replace');
+  assert.ok(calm.includes('vec4(mix(leafTexel.rgb, leafCalm, leafShare), leafTexel.a)'), 'the outline is never read from the coarser level');
+  for (const file of ['housePlants.ts', '../engine/plantingLayer.ts', '../engine/streetLifeLayer.ts']) {
+    const source = fs.readFileSync(new URL(file, import.meta.url), 'utf8');
+    assert.ok(source.includes('packTexture(') && source.includes('calmFar('), file);
+  }
 });
 test('three.js still turns back faces with the line we take out', () => assert.notEqual(KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin), THREE.ShaderChunk.normal_fragment_begin));
 test('a grown crown fills no more pixels than our own model of its kind: its cards seen from the side, back faces too', () => {

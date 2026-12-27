@@ -33,10 +33,13 @@ async function seed(page: Page) {
   });
 }
 
+/** The lines of text the page elements show now: the street sign, the cards and the arrival are elements, not canvas. */
+const shownLines = (page: Page) => page.evaluate(() => document.body.innerText.split('\n').map(line => line.trim()).filter(Boolean));
+
 async function drawnText(page: Page): Promise<string[]> {
   await page.evaluate(() => { (window as any).__drawn.length = 0; });
   await page.waitForTimeout(700);
-  return page.evaluate(() => [...new Set((window as any).__drawn as string[])]);
+  return [...new Set([...await page.evaluate(() => (window as any).__drawn as string[]), ...await shownLines(page)])];
 }
 
 // Ride C's English labels, any case: none may be drawn in the Dutch game.
@@ -91,7 +94,7 @@ test('Dutch ride C: answer feedback and place names', async ({ page }) => {
   // Everything drawn from the answer on: a neighbour's card (Pathé de Munt) may follow on desktop.
   await page.waitForFunction(() => !!(window as any).canalRecallGame._landmarkNotice, null, { timeout: 15_000 });
   await page.waitForTimeout(900);
-  const card = await page.evaluate(() => [...new Set((window as any).__drawn as string[])]);
+  const card = [...new Set([...await page.evaluate(() => (window as any).__drawn as string[]), ...await shownLines(page)])];
   surfaces.card = card.filter(text => /munttoren|mint tower/i.test(text)).join(' / ') || '(none)';
   await shot(page, 'r2b-04-after');
 
