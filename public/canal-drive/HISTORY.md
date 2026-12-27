@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Dormers stay inside the walls (2026-12-26)
+
+- **Fault:** a planned roof stands on a box and is cut where the box reaches past the walls. A dormer on the part that goes was cut in half, or left up to 65 cm out in the air (Brouwersgracht
+  0363100012173389, a grey bar in the sky). All 295 tiles: 3,658 of 40,707 dormers on 2,901 houses.
+- **Fix:** `roofs/dormersInside.ts`, run in `outlineRoof` just before the cut. A dormer outside the walls is drawn again further up its slope (at most 1.2 m, 3 m when a record states it), else
+  moved along the slope (at most 2.4 m), never onto another dormer; a dormer band is shortened. The cut then leaves dormers alone. Every triangle of a dormer carries the same `DormerMark`.
+- After it: none outside or cut. 894 invented dormers fit nowhere and are left out; every stated one stands. It takes under 1 % of the time a tile takes.
+  Counted again with group 19's hoist dormers (37,829 dormers): none outside or cut; 29 hoist dormers, 0.4 to 23 m outside their house, are left out.
+- A roof that is not cut (its box at most 0.6 m past the walls) is unchanged: 519 dormers there stand over the wall line on a slope that does so too.
+
 ## Nine much-seen buildings against their photos (2026-12-27)
 
 - **Why:** a recount of the triage looked at the 40 most-seen poor or silly models in the game; 17 were plainly wrong beside their photo (David, 26 December: put the effort where a building visibly looks wrong).
