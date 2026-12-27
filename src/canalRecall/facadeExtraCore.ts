@@ -324,6 +324,18 @@ export class ExtraSink {
     this.face([a, b, c, d], n, hex);
     return true;
   }
+  /**
+   * The two sides of a railing that stands `out` metres before the wall, back to the wall: a top rail, a foot rail and one
+   * middle bar each, flat and seen from both sides. 24 triangles on top of the wall's budget, so the house keeps every other part it had.
+   */
+  railSides(f: WallFrame, a0: number, a1: number, out: number, z0: number, z1: number, hex: string): boolean {
+    if (this.mark?.failed) return false;
+    this.budget += 24;
+    const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z], mid = out / 2;
+    for (const a of [a0, a1]) for (const [o0, o1, lo, hi] of [[0, out, z1 - 0.06, z1], [0, out, z0 + 0.08, z0 + 0.12], [mid - 0.02, mid + 0.02, z0, z1 - 0.06]])
+      for (const s of [1, -1]) this.quad(P(a, o0, lo), P(a, o1, lo), P(a, o1, hi), P(a, o0, hi), [f.ux * s, f.uy * s, 0], hex);
+    return true;
+  }
   /** A sloped quad (a hood or a canopy): from (a0..a1, o0, zWall) at the wall to (o1, zOut) outside. */
   slope(f: WallFrame, a0: number, a1: number, o0: number, o1: number, zWall: number, zOut: number, hex: string): boolean {
     if (this.mark?.failed || !this.fits(2)) return false;

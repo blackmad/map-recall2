@@ -132,6 +132,8 @@ function julietAt(c: ExtraContext, s: ExtraSink, x: number, hw: number, z: numbe
   s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE, true);
   s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
   for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
+  // The sides back to the wall (David, 2026-12-27: "the balconies/grates are 100% flat?").
+  s.railSides(c.f, x - hw, x + hw, 0.34, z + 0.06, z + 0.94, IRON);
 }
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);

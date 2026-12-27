@@ -22,8 +22,8 @@ David (27 Dec): buildings look flatter on the iPhone than on a computer. In orde
 - **Sun shadows:** at the iPhone's 32 to 38 frames a second the detail governor's rule switches them off about 14 s into a ride, for good, because shadows are the only step left since phones keep one pixel a point
   (worked out by replaying those rates, not seen on the phone). "With shadows all the way" in `/phone-test` measures what keeping them costs.
 - **Sharpness:** one pixel a point; left alone, it was the fix for stutter.
-- **Window depth (every device):** an ordinary house's windows are painted on the wall, 0 cm deep, so nothing moves as you pass (David, 27 Dec: "the windows aren't inset enough?"). In work.
-- **French balconies (every device):** one flat railing 34 cm before the wall with no sides (`facadeExtras.ts` `julietAt`; David, 27 Dec: "100% flat?"). In work.
+- **Window and door depth** is built (HISTORY "Windows and doors sit back in the wall"); left: time it on the iPhone (`?windowInset=0` against the default), and measure the real depths per period.
+- **Van Ostadestraat, the red block at 52.3528,4.8963:** the photo has a zinc top storey with dormers and wide windows beside narrow ones; we draw a flat top and equal windows.
 - **Thin gable ornaments and hoist beams** break into loose dots at one pixel a point (Van Ostadestraat, `look/thinFade.ts`).
 
 ## Golden hour and night: what is left (P3, 2026-12-26) — HISTORY "Golden hour and night"

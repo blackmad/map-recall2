@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "Windows and doors sit back in the wall",
+      "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
+      "where": [
+        4.8967,
+        52.35289
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-before.jpg",
+          "alt": "A brick apartment block whose windows lie flat on the wall",
+          "caption": "Van Ostadestraat, on a computer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-after.jpg",
+          "alt": "The same block with its windows set back and brick showing at their sides",
+          "caption": "Van Ostadestraat, on a computer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "No more flat blue buildings on phones",
       "text": "On phones some hand-made buildings lost their colours while you rode towards them and turned into one flat blue shape, like the Oranjekerk seen from the Van Ostadestraat. They now keep their bricks, slates and windows.",
       "where": [
