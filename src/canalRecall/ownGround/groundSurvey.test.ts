@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawnRaster, fillRings, judge, nearLines, pavedOnGrass, rasterOf, surveyRaster, worstSpots } from './groundSurvey';
+import { drawnRaster, fillRings, judge, nearLines, pavedOnGrass, rasterOf, surveyRaster, underNeighbours, worstSpots } from './groundSurvey';
 import { encodeLine } from './parks';
 import { judgeCounters, shardOf, type Counters } from '../../../scripts/own-ground/ground-survey';
 
@@ -8,6 +8,7 @@ type V = [number, number];
 const box = (x0: number, y0: number, x1: number, y1: number): V[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 /** A quad over a box, its height given at the west and the east side. */
 const quad = (b: V[], w: number, e = w) => ({ positions: new Float32Array(b.flatMap((p, i) => [p[0], p[1], i === 0 || i === 3 ? w : e])), indices: new Uint32Array([0, 1, 2, 0, 2, 3]) });
+const join = (parts: ReturnType<typeof quad>[]) => ({ positions: new Float32Array(parts.flatMap(p => [...p.positions])), indices: new Uint32Array(parts.flatMap((p, i) => [...p.indices].map(k => k + 4 * i))) });
 const r = rasterOf([0, 0, 40, 40]);
 const survey = (surfaces: { c: string; k: string; h?: number; b: V[] }[], key = '0_0', water: V[][] = []) => surveyRaster({
   key: '0_0', waterAround: water.length ? [{ polygons: water.map(b => [b]), shores: [] }] : [],
@@ -55,6 +56,17 @@ test('a raised road over a street needs its deck; a raised car park with nothing
   assert.equal(judge(r, s, drawn({ asphalt: quad(all, 4) }), flat).m2.deckless, 0, 'the road stands over the relief');
   const q = judge(r, survey([{ c: 'parking', k: 'asphalt', h: 1, b: all }]), drawn({ land: quad(all, 0) }), flat);
   assert.equal(q.roofs, 1600); assert.equal(q.m2.mismatch, 0);
+});
+
+test('the end of a bridge on a deck that stands has its deck; pressed flat, cut off from it, or with none under it, the road is deckless', () => {
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }, { c: 'carriage', k: 'asphalt', h: 1, b: box(0, 10, 40, 20) }]), street = quad(all, 0);
+  const high = box(0, 10, 30, 20), end = box(30, 10, 40, 20), judged = (paving: ReturnType<typeof quad>[], decks: ReturnType<typeof quad>[]) => judge(r, s, drawn({ asphalt: street, klinker: join(paving), deckTop: join(decks) }), flat).m2.deckless;
+  assert.equal(judged([quad(high, 5), quad(end, 1)], [quad(high, 4.85), quad(end, 0.85)]), 0, 'it comes down at its end');
+  assert.equal(judged([quad(high, 5), quad(end, 1)], [quad(high, 4.85)]), 100, 'no deck under the end');
+  assert.equal(judged([quad(high, 5), quad(end, 1)], [quad(high, 4.85), quad(end, 0.4)]), 100, 'the deck lies too far under it to be its own');
+  assert.equal(judged([quad(high, 1), quad(end, 1)], [quad(high, 0.85), quad(end, 0.85)]), 400, 'the whole bridge pressed flat, deck and all');
+  assert.equal(judged([quad(box(0, 10, 28, 20), 5), quad(end, 1)], [quad(box(0, 10, 28, 20), 4.85), quad(end, 0.85)]), 120, 'a flat piece beside a standing bridge, not of it');
+  assert.equal(judge(r, s, drawn({ asphalt: street }), flat).m2.deckless, 400, 'no bridge at all');
 });
 
 test('steep: paving on a sustained slope, not a kerb, not grass, not steps', () => {
@@ -136,6 +148,19 @@ test('a bridge the neighbour cell draws hides the slope under it; level with the
   assert.ok(open.steep > 1000); assert.ok(under.steep <= open.steep - 300 && under.steep >= open.steep - 500, `${open.steep} -> ${under.steep}`);
   assert.equal(under.mismatch, 0, 'the street under it is still drawn');
   assert.deepEqual(judged([quad(box(0, 10, 40, 20), 0, 12)]), open);
+});
+
+test('a patch is judged by the neighbour\'s ground where that lies over it, and only there', () => {
+  // The survey has a street; this cell draws grass, the neighbour its asphalt over one strip and, further on, under the grass.
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }]), d = drawn({ lawn: quad(all, 1) }), q = judge(r, s, d, flat);
+  const near = rasterOf([10, 10, 20, 20], r.res), over = (l: string, z: number) => underNeighbours(r, s, d, q.drawn, q.fault.mismatch, [{ r: near, d: drawnRaster({ layers: { [l]: quad(all, z) }, mask: null } as never, near) }]);
+  const wrong = (m: Uint8Array) => m.reduce((n, v) => n + v, 0) * r.res * r.res;
+  assert.equal(wrong(q.fault.mismatch) - wrong(over('asphalt', 1.2).wrong), 100, 'the road lies over the grass inside its window');
+  assert.equal(wrong(over('asphalt', 0.5).wrong), wrong(q.fault.mismatch), 'a road under the grass is not seen');
+  const paved = over('paving', 1.2);
+  assert.equal(wrong(paved.wrong), wrong(q.fault.mismatch), 'the wrong surface from next door stays a fault');
+  assert.notDeepEqual(paved.d.layer, d.layer, 'and is named by what is seen');
+  assert.deepEqual(q.drawn, judge(r, s, d, flat).drawn, 'the cell\'s own reading is left as it was');
 });
 
 test('the shards of a city run hold every cell once', () => {

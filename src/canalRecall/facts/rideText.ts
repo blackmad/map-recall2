@@ -31,11 +31,11 @@ export function rideFacts(file: FactsFile, language: RideLanguage): Pick<FactsFi
         ...(opening === undefined ? {} : { opening }),
         ...(dutch && openingNl ? { openingNl } : {}),
         ...(alsoFor ? { alsoFor } : {}),
-        facts: facts.map(({ text, textNl, kind, interest, sourceUrl }) => {
+        facts: facts.map(({ text, textNl, kind, interest, namesake, sourceUrl }) => {
           // A building finds its facts by their article (articleFacts.ts); once per place is enough.
           const newArticle = !!sourceUrl && !articles.has(sourceUrl);
           if (newArticle) articles.add(sourceUrl);
-          return { text, ...(dutch && textNl ? { textNl } : {}), kind, ...(interest === undefined ? {} : { interest }), ...(newArticle ? { sourceUrl } : {}) } as Fact;
+          return { text, ...(dutch && textNl ? { textNl } : {}), kind, ...(interest === undefined ? {} : { interest }), ...(namesake ? { namesake } : {}), ...(newArticle ? { sourceUrl } : {}) } as Fact;
         }),
       };
     }) as FactsFile['features'],

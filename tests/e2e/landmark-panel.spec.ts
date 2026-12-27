@@ -107,9 +107,11 @@ test('the panel fits a phone-width viewport, and scrolls inside it', async ({ pa
   await driving(page);
   await page.evaluate(() => (window as any).canalRecallGame._expandLandmarkNotice());
 
-  const fit = await page.evaluate(() => {
+  const fit = await page.evaluate(async () => {
     const panel = document.getElementById('landmark-panel') as HTMLElement;
     const card = panel.querySelector('.utility-card') as HTMLElement;
+    // It slides up from the bottom edge: measure where it comes to rest.
+    await Promise.all(card.getAnimations().map(animation => animation.finished));
     const scroll = document.getElementById('landmark-panel-scroll') as HTMLElement;
     const box = card.getBoundingClientRect();
     return {

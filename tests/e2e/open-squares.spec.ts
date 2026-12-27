@@ -26,11 +26,12 @@ test('open squares are rideable in the running game, park squares are not', asyn
       dam: at(52.3729, 4.8925),
       // Feedback 3e7f0aa4: the paving to the Brug 228 landing by the Odebrug (pavedLinks.ts).
       odebrug: at(52.3772221, 4.9032256),
-      frederiksplein: at(52.360156, 4.899909),
+      // The lawn, 27 m from the nearest path (park paths are rideable since 2026-12-12, the grass is not).
+      frederiksplein: at(52.36085, 4.9005),
       // User report 2026-10-30: the physics read the Nieuwmarkt as grass and a
       // stopped bike could only reverse; squares are paving to getSurface too.
       nieuwmarktSurface: surface(52.37235, 4.90030),
-      frederikspleinSurface: surface(52.360156, 4.899909),
+      frederikspleinSurface: surface(52.36085, 4.9005),
     };
   });
   expect(result.plazas).toBeGreaterThan(50);

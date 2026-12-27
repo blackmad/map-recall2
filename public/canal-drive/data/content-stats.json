@@ -8,8 +8,8 @@
     "kitBuildings": "13,000+",
     "buildings3d": "340,000+",
     "placesToVisit": "430+",
-    "factsToDiscover": "10,000+",
-    "triviaFacts": "4,700+",
+    "factsToDiscover": "14,000+",
+    "triviaFacts": "8,600+",
     "nameOrigins": "5,400+",
     "bridgeRegister": "340+",
     "streetsAndCanals": "5,500+",
@@ -58,8 +58,8 @@
       ]
     },
     "factsToDiscover": {
-      "count": 10538,
-      "note": "Cards and facts the ride and quiz can show: 4752 trivia facts, 5427 street/canal/bridge name origins, 156 neighbourhood story facts and 203 landmark descriptions.",
+      "count": 14467,
+      "note": "Cards and facts the ride and quiz can show: 8681 trivia facts, 5427 street/canal/bridge name origins, 156 neighbourhood story facts and 203 landmark descriptions.",
       "sources": [
         "public/data/extracts/amsterdam/facts.json",
         "public/data/extracts/amsterdam/street-name-origins.json",
@@ -68,7 +68,7 @@
       ]
     },
     "triviaFacts": {
-      "count": 4752,
+      "count": 8681,
       "note": "Trivia facts on streets, canals, bridges, squares, parks and landmarks.",
       "sources": [
         "public/data/extracts/amsterdam/facts.json"

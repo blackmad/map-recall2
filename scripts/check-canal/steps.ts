@@ -205,7 +205,7 @@ export const REST_CHECKS = [
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'check:building-coverage', 'test:building-types',
   'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'check:home-doors', 'test:landmark-abutters',
-  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:shop-signs', 'check:floating-parts', 'check:hovering-models', 'check:model-flicker', 'check:landmark-lods',
+  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:shop-signs', 'check:floating-parts', 'check:hovering-models', 'check:model-flicker', 'check:glb-openings', 'check:landmark-lods',
   'check:blank-walls', 'check:missing-fronts', 'test:blank-walls', 'check:flat-doors',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
@@ -222,7 +222,7 @@ export const REST_CHECKS = [
   'test:facade-eval-crop', 'test:machine-load',
   'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
-  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
+  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame', 'test:sign-reading',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
   'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
   'check:terrace-doors',

@@ -40,6 +40,12 @@ test('a raised pavement without a face is a step; with its face it is not', () =
   assert.ok(sum(measureView(view, draw(view, [low, high, far]), FACTS).step) > 200);
   assert.equal(sum(measureView(view, draw(view, [low, high, far, face]), FACTS).step), 0);
 });
+test('a slope across the road is steep; a crease a hand wide beside a kerb is not', () => {
+  const lean = (x0: number, x1: number, rise: number): Drawable => ({ ...quad(1, x0, 1, x1, 12, 0), positions: [x0, 1, 0, x1, 1, rise, x1, 12, rise, x0, 12, 0] });
+  const steep = (d: Drawable): number => sum(measureView(view, draw(view, [d]), FACTS).steep);
+  assert.ok(steep(lean(0.5, 1.3, 0.24)) > 500, 'a slope 80 cm wide');
+  assert.ok(draw(view, [lean(0.5, 0.65, 0.045)]).code.filter(c => c === 1).length > 200, 'the crease is in the picture'); assert.equal(steep(lean(0.5, 0.65, 0.045)), 0);
+});
 test('marks are gathered into pieces and counted round a click', () => {
   const m = new Uint8Array(100); m[0] = m[1] = m[11] = 1; m[77] = 1;
   assert.deepEqual(blobs(m, 10, 10, 2), [{ px: 3, x: 0, y: 0, w: 0.2, h: 0.2 }]);

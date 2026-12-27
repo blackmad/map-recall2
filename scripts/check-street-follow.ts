@@ -13,7 +13,7 @@ import {
   STREET_TURN_RATE, type FollowContact, type StreetFollowButtons,
 } from '../src/canalRecall/streetFollow';
 import { stepCameraYaw, CAMERA_YAW_DEFAULT } from '../src/canalRecall/cameraYaw';
-import { alignmentSpeedScale, normalizeAngle, turnToward, dpadLayout, isInsideDpad, streetPadButtonAt } from '../src/canalRecall/touchControls';
+import { alignmentSpeedScale, normalizeAngle, turnToward, dpadLayout, isInsideDpad, streetPadButtonAt, CARD_STRIP } from '../src/canalRecall/touchControls';
 import { buildRoadSpatialIndex, contactsAt, roadsNear } from '../src/canalRecall/routing/roadSurface';
 import { buildRoadSegments, projectToWorld, type OsmWay } from '../src/canalRecall/osm/roadProjection';
 
@@ -194,7 +194,10 @@ const street = (angle: number, dist = 0, width = 18, length?: number, along?: nu
     assert.equal(streetPadButtonAt(middle(back), layout), 'back');
     assert.equal(streetPadButtonAt({ x: right.x + right.width + 200, y: right.y }, layout), 'right', 'a wandering thumb keeps the nearest button');
     if (orientation === 'portrait') {
-      assert.ok(b.y > height * 0.8, 'the road over the buttons stays free');
+      // The place card lies along the bottom edge (CARD_STRIP), so the buttons stand above it, in the corners: the bike
+      // and its road keep the middle.
+      assert.ok(left.y + left.height <= height - CARD_STRIP && right.y + right.height <= height - CARD_STRIP, 'the buttons clear the card');
+      assert.ok(left.x + left.width < width * 0.32 && Math.min(right.x, back.x) > width * 0.68, 'the road between the buttons stays free');
       assert.ok(!isInsideDpad({ x: (left.x + left.width + back.x) / 2, y: left.y + 5 }, layout), 'between the buttons the map can be tapped');
     }
   }
