@@ -113,7 +113,11 @@
   does not: that stood up in steps (52.302739, 5.020342). Low edges 56 to 54 m.
 - A footway bridge's own paving ended 0.8 m before the bridge, over a hole in the measured ground, and the bare ground showed between them
   (52.405857, 4.922163). It goes on over up to 2.5 m now, only for the footway that comes over the bridge's end. Two more bridges had the same
-  at their sides (52.394410, 4.934000 and 52.313740, 4.947850). Low edges 54 to 51 m. Not counted on the drawn cells yet.
+  at their sides (52.394410, 4.934000 and 52.313740, 4.947850). Low edges 54 to 51 m.
+- Two bridges side by side: the ramp behind the one was wide enough to lie over the other's road as well, and the higher one won. It made a ridge
+  of up to 28 cm across the A10 (52.335800, 4.941470), and about 65 ramps lay more than 10 cm over a neighbour's road. Each road keeps its own
+  height now, with an even slope between them, and the grooves on the outside of a ramp's bends are filled. Steps of over 15 cm on the roads round
+  the ramps: 100,643 to 98,293 (0.5 m grid); 91 ramps better, 15 a little worse. Not counted on the drawn cells yet.
 - Two bridges side by side: each slab stopped up to 25 cm short of the line they share, and the sky showed between them from below (52.309934, 4.762210).
   They reach it now; `check:deck-joints` finds none in 172 joints. Counted on 82 cells: 27 counters over their limits before the last fix, 24 after; 30 where this began.
 

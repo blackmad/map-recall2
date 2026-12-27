@@ -23,6 +23,8 @@ export const BANK_MAX_M = 8;
  *  down under the bridge would come up through its road. More than PASS_EXTEND_M (wayDecks.ts) even on a sloping bridge whose
  *  chord lies below the embankment top (Hasseltweg OSM474659915): with less room the paving is laid on the deck. The deck's own end stands on the strip 6 m back, past UNDER_MAX_M. */
 export const UNDER_SINK_M = 1.1, UNDER_EDGE_M = 0.3, UNDER_MAX_M = 5.5;
+/** Two strips run beside each other when their lines go the same way (cosine) and lie this far apart, metres. Behind its last point a strip still marks its road for this far, at its last level. */
+const SAME_WAY = 0.87, BESIDE_M = 2, BEHIND_M = 16;
 const BUCKET = 64, key = (i: number, j: number) => i * 65536 + j;
 
 export function embankmentRelief(relief: (x: number, y: number) => number, datumNAP: number, strips: readonly Embankment[] = STRIPS as unknown as Embankment[]): (x: number, y: number) => number {
@@ -35,19 +37,44 @@ export function embankmentRelief(relief: (x: number, y: number) => number, datum
   return (x, y) => {
     const z0 = relief(x, y), list = buckets.get(key(Math.floor(x / BUCKET), Math.floor(y / BUCKET)));
     if (!list) return z0;
-    let z = z0;
+    const hits: { side: number; wide: number; out: number; level: number; sink: number; ux: number; uy: number; raise: boolean }[] = [];
     for (const f of list) for (let i = 0; i + 1 < f.pts.length; i++) {
-      const [ax, ay] = f.pts[i], bx = f.pts[i + 1][0] - ax, by = f.pts[i + 1][1] - ay, l2 = bx * bx + by * by, t = ((x - ax) * bx + (y - ay) * by) / (l2 || 1e-9);
+      const [ax, ay] = f.pts[i], bx = f.pts[i + 1][0] - ax, by = f.pts[i + 1][1] - ay, l2 = bx * bx + by * by, last = i + 2 === f.pts.length;
       // Two points on one spot have no direction: the piece would raise ground far to its side.
       if (l2 < 0.04) continue;
+      const len = Math.sqrt(l2);
+      let t = ((x - ax) * bx + (y - ay) * by) / l2, side = (bx * (y - ay) - by * (x - ax)) / len;
+      // On the outside of a bend neither piece reaches the wedge between them: a groove across the road beside it. It takes the corner's level.
+      if (t < 0 && i > 0) { const [px, py] = f.pts[i - 1], qx = ax - px, qy = ay - py; if ((x - px) * qx + (y - py) * qy <= qx * qx + qy * qy) continue; side = Math.sign(side) * Math.hypot(x - ax, y - ay); t = 0; }
       // Nothing behind its last point (the survey is level there already), nothing under the bridge in front of it.
-      if ((t < 0 && i > 0) || t > 1) continue;
-      const side = (bx * (y - ay) - by * (x - ax)) / Math.sqrt(l2), out = Math.abs(side) - (side >= 0 ? f.l : f.r);
-      if (out > (side >= 0 ? f.bl : f.br)) continue;
+      if (t > 1 && (!last || (t - 1) * len > BEHIND_M)) continue;
+      const w = side >= 0 ? f.l : f.r, out = Math.abs(side) - w, reach = w + (side >= 0 ? f.bl : f.br);
+      if (Math.abs(side) > reach) continue;
       const ux = f.pts[1][0] - f.pts[0][0], uy = f.pts[1][1] - f.pts[0][1], ul = Math.hypot(ux, uy) || 1, dx = x - f.pts[0][0], dy = y - f.pts[0][1], across = (ux * dy - uy * dx) / ul;
       const along = (ux * dx + uy * dy) / ul, aside = Math.max(-f.r, Math.min(f.l, across));
       if (along < f.f[0] + f.f[1] * aside) continue;
-      const v = f.z[i] + (f.z[i + 1] - f.z[i]) * Math.max(0, t) - Math.max(0, out) / BANK_RUN - (along < Math.min(UNDER_MAX_M, f.e[0] + f.e[1] * aside - UNDER_EDGE_M) ? UNDER_SINK_M : 0);
+      hits.push({ side, wide: w, out, level: f.z[i] + (f.z[i + 1] - f.z[i]) * Math.max(0, Math.min(1, t)), sink: along < Math.min(UNDER_MAX_M, f.e[0] + f.e[1] * aside - UNDER_EDGE_M) ? UNDER_SINK_M : 0, ux: bx / len, uy: by / len, raise: t <= 1 });
+    }
+    const own = (a: (typeof hits)[number]) => a.level - Math.max(0, a.out) / BANK_RUN;
+    let z = z0, most = -Infinity;
+    if (hits.length > 1) for (const a of hits) if (a.raise) most = Math.max(most, own(a) - a.sink);
+    for (const a of hits) {
+      if (!a.raise) continue;
+      let v = own(a), sink = a.sink, past: typeof a | undefined, next: typeof a | undefined;
+      // Beside another road's strip: the higher one lay over the lower road (28 cm at 52.335800, 4.941470; 1.1 m at 52.391880, 4.912800).
+      // Past that road's line it stands no higher than that road; between the two lines the ground goes evenly from the one to the other.
+      for (const b of hits) {
+        if (b === a || a.ux * b.ux + a.uy * b.uy < SAME_WAY || Math.abs(a.side - b.side) < BESIDE_M) continue;
+        if (a.side >= 0 === b.side >= 0) { if (Math.abs(b.side) < Math.abs(a.side) && (!past || Math.abs(b.side) < Math.abs(past.side))) past = b; } else if (!next || Math.abs(b.side) < Math.abs(next.side)) next = b;
+      }
+      if (past) { v = Math.min(v, past.level); sink = Math.max(sink, past.sink); }
+      else if (next && a.out <= 0 && next.out <= 0) {
+        // Evenly over the part both strips cover, so that it meets each strip's own level where the other one ends.
+        const at = Math.abs(a.side), gap = at + Math.abs(next.side), from = Math.max(0, gap - next.wide), to = Math.min(gap, a.wide), t = to - from < 1e-6 ? 0.5 : Math.max(0, Math.min(1, (at - from) / (to - from)));
+        v = a.level + (next.level - a.level) * t; sink = a.sink + (next.sink - a.sink) * t;
+      }
+      // It evens out what the strips raise, and raises nothing more itself.
+      if (hits.length > 1) v = Math.min(v - sink, most); else v -= sink;
       if (v > z) z = v;
     }
     return z;
