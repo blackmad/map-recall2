@@ -1,0 +1,18 @@
+{
+ "pair": "wn-shops-on-pavement",
+ "sheet": "sheet: street photos b_20250108_1041_Track18_Sphere_00031 and TMX7316010203-002541_pano_0001_000119, then the two published pictures shuffled; reviewer (Opus, not the builder) saw only the sheet",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "doors reach the pavement and sills are low as in the photos, while drawing 2 has doors hanging above the pavement on blank panels and a chest-high shop base",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "2f80dd83144f8ba38050cfe69fe8f44ec2a6d302",
+   "after": "572d3d7a4231a1ea2f8a7ca5d2fcffcd88fec7d7"
+  }
+ ],
+ "answer": "01 1 broken: 2 doors reach the pavement and sills are low as in the photos, while drawing 2 has doors hanging above the pavement on blank panels and a chest-high shop base"
+}

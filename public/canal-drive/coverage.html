@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buurt coverage</title>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What is modelled where · Ride Amsterdam</title>
 <link rel="icon" href="data:,">
 <meta name="description" content="Canal Recall: per buurt inside the A10 ring, what is modelled and which kits, block faces, building types, models and landmark kits reach it.">
 <style>
@@ -135,6 +135,8 @@ details.more{margin-top:8px}details.more summary{cursor:pointer;color:var(--link
 .sb-scope button.on{background:var(--card);color:var(--ink);font-weight:600}
 .sb-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--empty);margin:6px 0 10px}
 .sb-bar i{display:block;height:100%;min-width:0}
+.now{display:grid;gap:6px 28px}@media (min-width:640px){.now{grid-template-columns:1fr 1fr}}.now h2{margin:0;font-size:15px}.now p{margin:2px 0}.now .now-main b{font-size:26px;color:var(--accent);font-variant-numeric:tabular-nums}.now .note{grid-column:1/-1}
+.now i.cov{background:var(--accent)}.now .tpl{background:var(--l3)}.now .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .sb-modes{display:flex;flex-wrap:wrap;gap:5px 8px}
 button.mode-pill{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums}
 button.mode-pill:hover{border-color:var(--hi)}
@@ -163,10 +165,18 @@ details.how-drawn summary{cursor:pointer;color:var(--link);font-weight:600}
 button.inspect-fp{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
 button.inspect-fp:hover{border-color:var(--accent);color:var(--accent)}
 @media (max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.row .cnt{text-align:left;order:-1}h1{font-size:22px}.bar input{width:100%}.bar label{width:100%}.bar label select,.bar label input{flex:1}.how-row{grid-template-columns:14px minmax(0,1fr)}.how-row .cnt{grid-column:2;text-align:left}}
-</style></head><body>
-<header class="top"><h1>Buurt &amp; building coverage</h1>
-<p>Every buurt inside the A10 ring and its BAG pand footprints, coloured by how Canal Recall draws it at gametime. Toggle <b>Footprints</b> (or zoom into any buurt) to inspect individual buildings, or click a buurt to see its kits, block faces, building types, models and described houses. Not linked from the game.</p>
-<nav><a href="street-surveys.html">Street surveys</a><a href="street-chunks.html">Street chunks</a><a href="landmark-gallery.html">Landmark kits</a><a href="building-gallery.html">Building assets</a><a href="manual-ordinary-buildings.html">Ordinary models</a></nav>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool .bar .fp-btn.on{background:var(--day-accent-soft);border-color:var(--day-accent);color:var(--day-accent-ink)}html.tool :is(.scoreboard,.mapbox,#panel){border-radius:10px}html.tool header.top,html.tool main{max-width:1440px}
+</style>
+</head><body>
+<script src="js/tool-page.bundle.js"></script>
+<header class="top tool-head"><h1>What is modelled where</h1>
+<p class="tool-lede">Every neighbourhood inside the A10 ring, coloured by how its houses are drawn. Click a neighbourhood to see what stands there, or zoom in to look at single buildings.</p>
+<section id="now" class="scoreboard now" aria-label="Buildings covered today" hidden></section>
 <section id="scoreboard" class="scoreboard" aria-label="Building coverage inside the A10 ring" hidden></section>
 <div class="bar">
   <button id="fp-toggle" type="button" class="fp-btn" aria-pressed="false">Footprints</button>
@@ -180,7 +190,7 @@ button.inspect-fp:hover{border-color:var(--accent);color:var(--accent)}
 </div>
 <p id="summary" role="status">Loading…</p>
 </header>
-<main class="layout">
+<main class="tool-main" class="layout">
   <div class="mapbox">
     <div class="mapwrap">
       <canvas id="map" aria-label="Map of the buurten inside the A10 ring and their BAG footprints; click one to open its panel"></canvas>

@@ -23,7 +23,9 @@ export type ReadFront = { b: number[] | null; d: boolean | null; e?: boolean; /*
 export interface ReadRows { bays: string; balconies: string; both: string; bare: string }
 export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows;
   /** Packed ids of houses whose gable carries carving: `rich` a crest and vases (the monuments register names it), `crest` a carved attic over a cornice (seen on a photo). */
-  carving?: { rich: string; crest: string } }
+  carving?: { rich: string; crest: string };
+  /** Free end walls of post-war rows and flats by 16-digit pand: windows and doors as a photo shows them (postwarKit/endWalls.ts parseReadEnd). */
+  ends?: Record<string, string> }
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -68,6 +70,8 @@ export function applyReadFronts(features: Feature[], table: ReadFrontsTable): nu
   for (const f of features) {
     const id = String(f.properties?.id ?? ''), carving = table.carving && carvingRead(table.carving, id);
     if (carving) f.properties.readCarving = carving;
+    const end = table.ends?.[id.slice(-16)];
+    if (end) f.properties.readEnd = end;
     const own = table.ids[id], row = table.rows && rowFront(table.rows, id);
     if (!own && !row) continue;
     // A house's own reading beats its row's; only the row reading says anything of bay windows.

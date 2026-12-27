@@ -573,6 +573,19 @@ async function main() {
   state.setFootprints = on => setFootprints(on);
   fpToggle.addEventListener('click', () => setFootprints(!fpOn));
 
+  // ---- the count of today: inside the ring and the whole city (scripts/coverage/evidence.ts --update writes it) ----
+  type Count = { city: number; covered: number; templates: number };
+  void fetch('./data/building-count.json').then(r => { if (!r.ok) throw new Error(`building-count.json: ${r.status}`); return r.json(); }).then((c: Count & { ring: Count }) => {
+    const area = (name: string, a: Count) => h('div', { class: 'now-area' },
+      h('h2', {}, name),
+      h('p', { class: 'now-main' }, h('b', {}, pct(a.covered / a.city)), ` covered: ${fmt(a.covered)} of ${fmt(a.city)}`),
+      h('div', { class: 'sb-bar', 'aria-hidden': 'true' }, h('i', { class: 'cov', style: `width:${(100 * a.covered / a.city).toFixed(2)}%` }), h('i', { class: 'tpl', style: `width:${(100 * a.templates / a.city).toFixed(2)}%` })),
+      h('p', { class: 'mut small' }, h('span', { class: 'sw tpl' }), `${pct(a.templates / a.city)} more on a row template: ${fmt(a.templates)} buildings`));
+    $('now').replaceChildren(area('Inside the A10', c.ring), area('Whole city', c),
+      h('p', { class: 'note' }, 'Covered: a model of its own, a repeated design surveyed on that estate, or a front read from its own photo. Row template: drawn as its district\u2019s measured rows look, not checked house by house. The rest is drawn from plan, height and year. Sheds are left out.'));
+    $('now').hidden = false;
+  }).catch(e => state.errors.push(String(e)));
+
   // ---- scoreboard & "how buildings are drawn" explainer ----
   function renderScoreboard() {
     const box = $('scoreboard');
@@ -613,9 +626,10 @@ async function main() {
       h('p', { class: 'how-exp' }, h('b', {}, 'Flag-gated / experimental (off by default): '),
         ...EXPERIMENTAL_MODES.map((e, i) => [i ? ' · ' : '', h('code', {}, e.flag), ` ${e.label} — ${e.note}`]).flat()));
     box.replaceChildren(
+      h('p', { class: 'note' }, `How each building inside the A10 is drawn, with register text counted as a description. Map and figures from here down: ${(data as { generatedAt?: string }).generatedAt?.slice(0, 10) ?? 'date unknown'}.`),
       h('div', { class: 'sb-top' },
         h('div', { class: 'sb-kpis' },
-          h('div', { class: 'sb-kpi primary' }, h('b', {}, pct(sb.coveredShare)), h('span', {}, `Covered (${fmt(sb.covered)} / ${fmt(sb.total)})`)),
+          h('div', { class: 'sb-kpi primary' }, h('b', {}, pct(sb.coveredShare)), h('span', {}, `Any model or description (${fmt(sb.covered)} / ${fmt(sb.total)})`)),
           h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.modelledShare)), h('span', {}, `3D modelled (${fmt(sb.modelled)})`)),
           h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.describedShare)), h('span', {}, `Described / register (${fmt(sb.described)})`)),
           h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.genericShare)), h('span', {}, `Generic extrusion (${fmt(sb.generic)})`))),

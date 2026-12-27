@@ -1,0 +1,39 @@
+{
+ "id": "majellakerk",
+ "name": "Gerardus Majellakerk",
+ "heightMetres": 43.6,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1926,
+ "surveyedSource": "BAG pand 0363100012136492 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012136492 Gerardus Majellakerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#4b3d39",
+  "concrete": "#b5b0a1",
+  "white": "#aaa79c",
+  "glass": "#434c54",
+  "slate": "#4b4e52",
+  "green": "#3f4246",
+  "bronze": "#20293f",
+  "gold": "#c79a3a",
+  "dark": "#262829",
+  "ochre": "#6c6f72"
+ },
+ "attribution": {
+  "title": "Gerardus Majellakerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.93795,
+  52.35973
+ ],
+ "extraSuppressOsmIds": [
+  "tower:NL.IMBAG.Pand.0363100012136492"
+ ]
+}

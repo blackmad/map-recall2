@@ -1,0 +1,37 @@
+{
+ "id": "heilige-familiekerk",
+ "name": "Heilige Familiekerk",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1952,
+ "surveyedSource": "BAG pand 0363100012137751 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012137751 Heilige Familiekerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#83624f",
+  "greyBrick": "#75543f",
+  "stone": "#a8a093",
+  "concrete": "#7a746b",
+  "slate": "#5f5d59",
+  "pink": "#77756f",
+  "bronze": "#7d3f1f",
+  "copper": "#2c3834",
+  "white": "#e8e6df",
+  "glass": "#59666b",
+  "ochre": "#4a4b49"
+ },
+ "attribution": {
+  "title": "Heilige Familiekerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.939285,
+  52.339835
+ ]
+}

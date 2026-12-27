@@ -1,0 +1,23 @@
+{
+ "pair": "wn-park-centraal-path",
+ "sheet": "three-panel sheet, two places: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer at both places",
+ "reason": "in the before the red path stops at the garage entrance and the kerb turns back towards the building; in the after path and kerb run on, as in the photo",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "path",
+   "before": "e5b2083732a00c23c04727c0adb74cef69fe42ce",
+   "after": "876d84cc70ea7569f85d2c859a95cb5bb34f0672"
+  },
+  {
+   "row": "pavement",
+   "before": "c3174d7cb726b67eb480d6f99a850b8592fd70e5",
+   "after": "5ba6f0a63a992cc6e9a07c4d02b1f9965a053708"
+  }
+ ],
+ "answer": "winner: 2, 2"
+}

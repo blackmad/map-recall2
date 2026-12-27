@@ -132,12 +132,16 @@ test('scoreboard, gametime summary, and interactive BAG footprints mode', async 
   await ready(page);
   expect(await page.evaluate(() => (window as any).coveragePage.errors)).toEqual([]);
 
+  // Today's count, inside the ring and for the whole city.
+  await expect(page.locator('#now h2')).toHaveText(['Inside the A10', 'Whole city']);
+  await expect(page.locator('#now .now-main').first()).toHaveText(/^\d+(\.\d)?% covered: [\d,]+ of [\d,]+$/);
+
   // Scoreboard shows headline coverage numbers, denominator toggle, and collapsible gametime explainer.
   const sb = page.locator('#scoreboard');
   await expect(sb).toBeVisible();
   await expect(sb.locator('.sb-kpi.primary b')).toContainText('%');
   await sb.getByRole('button', { name: 'All BAG pands' }).click();
-  await expect(sb.locator('.sb-kpi.primary span')).toHaveText(/^Covered \([\d,]+ \/ 1\d\d,\d{3}\)$/);
+  await expect(sb.locator('.sb-kpi.primary span')).toHaveText(/^Any model or description \([\d,]+ \/ 1\d\d,\d{3}\)$/);
   await sb.getByRole('button', { name: 'Non-minor buildings' }).click();
   await sb.locator('details.how-drawn summary').click();
   await expect(sb.locator('.how-row')).toHaveCount(9);

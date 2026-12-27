@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-8",
+ "pand": "0363100012145238",
+ "brief": "scripts/landmarks/danzigerkade-8-brief.md",
+ "signature": [
+  "dk8-rows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-255",
+   "bearing": 255,
+   "lengthM": 32.9,
+   "centre": [
+    4.87751,
+    52.3975475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "dk8-rows",
+     "kind": "other",
+     "where": "two rows of sixteen white windows",
+     "approxSizeM": [
+      32.6,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-09_07-28-34_00737",
+     "how": "windows()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-75",
+   "bearing": 75,
+   "lengthM": 25.4,
+   "centre": [
+    4.877652,
+    52.397606
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00658",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-345",
+   "bearing": 345,
+   "lengthM": 11.1,
+   "centre": [
+    4.8775245,
+    52.397703
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_001199",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

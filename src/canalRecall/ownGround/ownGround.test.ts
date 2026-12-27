@@ -1040,6 +1040,12 @@ test('front bases (lane F4): the street wall level over the yards, capped; feet 
   // An embankment beside a low house: never more than FRONT_MAX_RAISE_M over the lowest relief.
   const dike = (x: number, y: number) => (y < 0 ? 8 : 0);
   assert.equal(frontBase(ring, dike).base, FRONT_MAX_RAISE_M);
+  // A small building on a bank stands on the level ground, a large one and a small one on a street keep the street.
+  const bank = (x: number, y: number) => Math.max(0, 0.5 * -y), cabin: Vec2[] = [[0, -2], [4, -2], [4, 3], [0, 3]];
+  assert.ok(frontBase(cabin, bank).base < 0.3, 'the slope of a dike does not lift a cabin (Uitdammerdijk)');
+  assert.ok(frontBase([[0, -2], [40, -2], [40, 3], [0, 3]], bank).base > 1, 'a large footprint keeps the old rule');
+  const terrace = (x: number, y: number) => (y < -2 ? 1 : 0);
+  assert.equal(frontBase(cabin, terrace).base, 1, 'level ground over the yard is a street: the front follows it');
   // Feet: the yard wall's foot drops to the yard (less the sink), the street wall's stays at the base, the rest moves.
   assert.ok(Math.abs(drapeFoot(3, 10, 1, street) - (-1.5 - DRAPE_SINK_M)) < 1e-9);
   assert.equal(drapeFoot(3, 0, 1, () => 1.04), 1, 'a foot on the street stays at the base');

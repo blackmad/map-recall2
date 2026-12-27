@@ -1,0 +1,37 @@
+{
+ "id": "islamitisch-centrum-quba",
+ "name": "Islamitisch Centrum Quba",
+ "heightMetres": 7.4,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1990,
+ "surveyedSource": "BAG pand 0363100012128901 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012128901 Islamitisch Centrum Quba (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8b949b",
+  "brick": "#6a4f47",
+  "white": "#c9cccd",
+  "dark": "#5d666d",
+  "glass": "#7d8f8e",
+  "slate": "#45484b",
+  "ochre": "#a39a7f",
+  "green": "#59636a",
+  "stone": "#8e9aa3",
+  "blue": "#2b6f9e",
+  "red": "#8c2f3a"
+ },
+ "attribution": {
+  "title": "Islamitisch Centrum Quba",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.923065,
+  52.385764
+ ]
+}

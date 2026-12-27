@@ -240,7 +240,9 @@ export class SharedFrame {
     // `?depthFade=1`: aerial perspective toward the horizon haze (look/depthFade.ts), ranged per frame by the
     // eye-to-centre distance.
     if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(hazeV2Flag() ? SKY.haze : SKY.horizon, 1e7, 2e7); }
-    this.skyGradient = hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
+    // Only for a host, whose canvas is this frame's alone: on a MapLibre map the gradient fills the screen and hid the
+    // map under it (the Parks page was trees on plain blue, 2026-12-25). There `attach` sets the map's own sky.
+    this.skyGradient = options.host && hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
     if (this.skyGradient) this.scene.add(this.skyGradient.mesh);
     // World matrices are refreshed right before each render for what can draw (drawnWorld.ts: three's
     // updateMatrixWorld without the invisible subtrees, #129); the camera's own matrices stay identity (the view
@@ -275,6 +277,8 @@ export class SharedFrame {
   /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
   lively: LivelyLight | null = null;
   private contactAo: ContactAo | null = null;
+  /** `?wallRelief=0`: the contact shade takes fine ribs for corners again (contactAo.ts RELIEF_M). */
+  private readonly wallRelief = !/[?&]wallRelief=0/.test(typeof location === 'undefined' ? '' : location.search);
   /** `?edges=0` off (look/brickFoot.ts): the shade line where walls meet the street and the light on proud corners. */
   private softEdges = softEdgesOn();
   private readonly skyGradient: SkyGradientHandle | null = null;
@@ -955,7 +959,7 @@ export class SharedFrame {
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
       if (this.lively && this.contactAo && ctx.zoom >= CONTACT_AO_MIN_ZOOM) {
-        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
+        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, relief: this.wallRelief, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
         renderer.resetState();
       }
     } else {

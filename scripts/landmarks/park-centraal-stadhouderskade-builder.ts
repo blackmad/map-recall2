@@ -70,14 +70,17 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
     // passage to the yard, open for 5 m to a paler wall with a door (panorama 2025; feedback c0c2f0d0 "what's this black?")
     {
       const DEEP = GIN + 5, x0 = 4.45, x1 = 8.05, mid = (x0 + x1) / 2;
+      // The model stands 0.28 m under the pavement here: the floor lies just over it, or the street's paving covers half of it
+      // and stops in the middle of the passage (David, 2026-12-25).
+      const FLOOR = 0.37, OUT = 0.7; // and reaches out to where the pavement ends
       slab(b, f, x0 / 2 + 0.1, 0, x0 - 0.1, 3.85, 0.05, 'bronze', -GIN - 0.05);
       for (let y = 0.3; y < 3; y += 0.3) slab(b, f, 2.3, y, 3.3, 0.05, 0.04, 'dark', -GIN);
       slab(b, f, 2.3, 3.05, 3.5, 0.12, 0.08, 'dark', -GIN);
       for (const t of [x0, x1 + 0.1]) slab(b, f, t, 0, 0.2, 3.85, DEEP - GIN, 'bronze', -DEEP);
       slab(b, f, mid, 0, x1 - x0, 3.85, 0.05, 'concrete', -DEEP - 0.05);
-      slab(b, f, mid + 0.6, 0, 1.1, 2.3, 0.06, 'frame', -DEEP);
+      slab(b, f, mid + 0.6, FLOOR, 1.1, 2.1, 0.06, 'frame', -DEEP);
       slab(b, f, mid, 3.6, x1 - x0, 0.25, DEEP - GIN, 'concrete', -DEEP);
-      slab(b, f, mid, 0, x1 - x0, 0.04, DEEP - GIN, 'concrete', -DEEP);
+      slab(b, f, mid, 0, x1 - x0, FLOOR, DEEP - GIN + OUT, 'concrete', -DEEP);
       for (const t of [1.7, 4.2, 6.7]) slab(b, f, t, 3.81, 0.22, 0.05, 0.22, 'white', -1.2);
       slab(b, f, x1 + 0.22, 0, 0.12, 3.85, 0.12, 'sandstone', -GIN);
     }
@@ -255,23 +258,28 @@ export function buildParkCentraalStadhouderskade(_w: number, _d: number, b: Buil
       slab(b, f, (p + q) / 2, 0, q - p, 1.1, 0.12, 'stone');
       slab(b, f, (p + q) / 2, 1.1, q - p, 0.3, 0.09, 'sandstone');
     }
-    slab(b, f, c, 1.4, w, 4.2, 0.05, 'brick');
-    if (g !== null && !door) {
-      slab(b, f, c, 1.4, 1.16, 1.85, 0.07, 'white');
-      slab(b, f, c, 1.5, 0.94, 1.65, 0.1, 'glass');
-      awning(b, f, c, 3.3, 1.2);
+    if (g === null) slab(b, f, c, 1.4, w, 4.2, 0.05, 'brick');
+    else {
+      // The window lies back in the brick: brick round the opening, a white frame a little behind it and the glass behind that.
+      const l = c - 0.58, r = c + 0.58, y0 = door ? 0.72 : 1.4, y1 = door ? 3.22 : 3.25, sill = door ? 1.75 : 1.5, GLASS = 0.07, FRAME = 0.12, BRICK = 0.16, m = door ? 0.15 : 0.11;
+      slab(b, f, (a + l) / 2, 1.4, l - a, 4.2, BRICK, 'brick');
+      slab(b, f, (r + z) / 2, 1.4, z - r, 4.2, BRICK, 'brick');
+      slab(b, f, c, y1, r - l, 5.6 - y1, BRICK, 'brick');
+      for (const s of [-1, 1]) slab(b, f, c + s * (0.58 - m / 2), y0, m, y1 - y0, FRAME, 'white');
+      slab(b, f, c, y0, r - l - 2 * m, sill - y0, FRAME, 'white');
+      slab(b, f, c, y1 - 0.1, r - l - 2 * m, 0.1, FRAME, 'white');
+      slab(b, f, c, sill, r - l - 2 * m, y1 - 0.1 - sill, GLASS, 'glass');
+      if (!door) awning(b, f, c, 3.3, 1.2);
     }
     if (door) {
-      slab(b, f, c, 0.72, 1.16, 2.5, 0.07, 'white');
-      slab(b, f, c, 1.75, 0.86, 1.35, 0.1, 'glass');
-      slab(b, f, c, 1.75, 0.05, 1.35, 0.13, 'white');
-      slab(b, f, c, 2.4, 0.86, 0.05, 0.13, 'white');
+      slab(b, f, c, 1.75, 0.05, 1.35, 0.12, 'white');
+      slab(b, f, c, 2.4, 0.86, 0.05, 0.12, 'white');
       for (let k = 0; k < 4; k++) slab(b, f, c, 0, 1.3 + 0.12 * k, 0.72 - 0.18 * k, 0.45 + 0.27 * k, 'sandstone');
       awning(b, f, c, 3.3, 1.2);
       canopy(b, f, c, 3.55);
     }
     // the white stones at the springing of each flat brick arch
-    if (g !== null) for (const s of [-1, 1]) slab(b, f, c + s * 0.67, 3.15, 0.14, 0.45, 0.09, 'sandstone');
+    if (g !== null) for (const s of [-1, 1]) slab(b, f, c + s * 0.67, 3.15, 0.14, 0.45, 0.19, 'sandstone');
     slab(b, f, c, 5.6, w, 0.75, 0.3, 'sandstone');
     slab(b, f, uc, 11.45, uw, 0.5, 0.14, 'sandstone');
     if (win !== null) {

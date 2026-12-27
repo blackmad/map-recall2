@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {disc, poly, ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand} from './hand-block-kit';
-import {front, line, windowKinds} from './canal-monument-row-kit';
+import {front, line, SLIM, windowKinds} from './canal-monument-row-kit';
 import {gableSeat, scrollNeckGable, type V2} from './canal-gables';
 import {at, dormer, entablature, fan, quayRow, raiseRow, ribbon, surround, urn, wallAnchors, type RowSource} from './quay-row-kit';
 import source from './brouwersgracht-82-86-footprints.json';
@@ -16,7 +16,7 @@ import source from './brouwersgracht-82-86-footprints.json';
  * Rear walls are inferred; the climbing plants and the street sign before the porch are left out.
  */
 const C = {black: 'pink', cream: 'ochre', plaster: 'sandstone', foot: 'blue', sky: 'gold', leaf: 'green', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
-const {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark);
+const {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark, SLIM);
 
 export function buildBrouwersgracht8286(_w: number, _d: number, b: BuildingTools) {
   const raw = source as unknown as RowSource, q = quayRow({...raw, nativeRings: []}, [1.24, 4.331], [9.816, 7.464]);

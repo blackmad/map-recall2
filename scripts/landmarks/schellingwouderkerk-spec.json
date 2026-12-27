@@ -1,0 +1,37 @@
+{
+ "id": "schellingwouderkerk",
+ "name": "Church of Schellingwoude",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1866,
+ "surveyedSource": "BAG pand 0363100012097194 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012097194 Schellingwouderkerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#e6e3d9",
+  "greyBrick": "#8d8b87",
+  "slate": "#6a625a",
+  "pink": "#e9e6dd",
+  "white": "#ecebe5",
+  "concrete": "#7d848a",
+  "glass": "#4f5a5e",
+  "dark": "#232426",
+  "bronze": "#22293f",
+  "ochre": "#c9a04a",
+  "brick": "#8a5f4c"
+ },
+ "attribution": {
+  "title": "Church of Schellingwoude",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.965248,
+  52.383534
+ ]
+}

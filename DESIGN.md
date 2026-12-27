@@ -111,6 +111,9 @@ The pieces are `.ui-card`, `.ui-title`, `.ui-label`, `.ui-button` (`.primary` fo
   Tailwind `hidden`). Canvas values come from `hudTheme.ts` (`enamelTheme`;
   `paperTheme` / `paperCssVariables` are historical aliases).
 
+- **Tool pages** (listed under Tools on What's New): `css/tool-page.css` after the page's own styles and `js/tool-page.bundle.js` first in the body. Heading
+  in sentence case, one or two plain sentences under it (`tool-lede`), then the thing itself. The choice that is on is copper.
+
 ## Constraints that stay true
 
 - Never reveal the street/canal under question in the HUD before the answer.

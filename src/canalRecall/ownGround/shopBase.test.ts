@@ -38,8 +38,8 @@ test('the ring may run either way round', () => {
 test('with a front on both streets the building stays with the higher one', () => {
   assert.equal(shopFrontBase(HOUSE, [[5, 1], [5, 9]], 0.45, slope(0.45)), 0.45);
 });
-test('the fronts: every shop of the pand, else the street walls stamped on a house', () => {
-  assert.deepEqual(frontPointsOf({ shopTemplate: ['eatery', 4, 52], shopUnits: [['bar', 4, 52, 6, 54, 'LA VIE']], frontAt: [[1, 1]] }), [[4, 52], [5, 53]]);
+test('the fronts: every shop of the pand, and the street walls stamped on a building held up by its yard', () => {
+  assert.deepEqual(frontPointsOf({ shopTemplate: ['eatery', 4, 52], shopUnits: [['bar', 4, 52, 6, 54, 'LA VIE']], frontAt: [[1, 1]] })!.slice(), [[4, 52], [5, 53], [1, 1]], 'a shop held up by its yard alone counts its street walls too');
   const house = frontPointsOf({ frontAt: [[1, 2]] })!;
   assert.deepEqual([...house], [[1, 2]]);
   assert.equal(house.buryM, YARD_BURY_M, 'a house may bury its yard deeper than a shop its other walls');

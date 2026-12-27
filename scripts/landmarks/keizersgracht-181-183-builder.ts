@@ -7,6 +7,7 @@ import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {frontOnLine} from './herengracht-174-184-builder';
 import {steppedGable} from '../../src/canalRecall/landmarks/steppedGable';
 import source from './keizersgracht-181-183-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Keizersgracht 181-183 (2 BAG panden, Rijksmonumenten 2272 and 2273; anchored at BAG 0363100012169574, no. 183), the east
@@ -43,7 +44,7 @@ type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
-const SASH = (cols = 2, rows = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows});
+const SASH = (cols = 2, rows = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (back: Col = C.door): OpenOpts => ({depth: 0.26, edge: 0.07, bar: 0.05, frame: C.frame, back});
 const cells = (ss: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => ss.map(s => ({s, w, y, o})));
 

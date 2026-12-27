@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopfronts</title>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopfronts · Ride Amsterdam</title>
 <style>
 :root{--bg:#f4f1e8;--ink:#2b2622;--mut:#6d655b;--card:#fffdf8;--line:#ddd5c4;--accent:#9a4a2e;--chip:#ece5d3}
 @media (prefers-color-scheme:dark){:root{--bg:#1f1c18;--ink:#eee8da;--mut:#a39a8a;--card:#2a2621;--line:#3b362e;--accent:#e08a62;--chip:#352f27}}
@@ -57,11 +57,18 @@ main{padding-bottom:96px}
 #mcanvas{display:block;width:100%;height:380px;cursor:grab;touch-action:none;background:#8ba8c0}
 #mcanvas:active{cursor:grabbing}
 .mhint{font-size:12px;color:var(--mut);padding:8px 16px 12px}
-</style></head><body>
-<header>
-  <nav><a href="whats-new.html">What's new</a><a href="index.html">Play the game</a></nav>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool .bar input[type=search],html.tool .preview-btn,html.tool .mclose,html.tool .mshapes button,html.tool #savebar button{border-radius:6px}html.tool .mshapes button[aria-pressed=true]{background:var(--day-accent-soft);color:var(--day-accent-ink)}html.tool #savebar #saveall{background:var(--enamel-copper-mid);border-color:transparent;color:var(--day-ink);font-weight:700}html.tool .tag.ok{background:var(--chip);color:var(--ink)}
+</style>
+</head><body>
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head">
   <h1>Shopfronts</h1>
-  <p id="intro">Every shopfront the game draws on a ground floor: the generic ones (brown cafe, bakery, bike shop and so on) and the chains with their own colours, logos and signs. Each picture is an example building made by the game's own code, so a front here looks as it does on a ride. In the city the width, the door and the house differ from shop to shop. The counts are the buildings in Amsterdam that use each front.</p>
+  <p id="intro" class="tool-lede">Every shopfront the game draws: the chains in their own colours, and the ordinary kinds such as a brown cafe, a bakery or a bike shop. In the city the width, the door and the house differ from shop to shop.</p>
   <div class="bar">
     <div class="seg" role="group" aria-label="Kind"><button type="button" data-tab="chain" aria-pressed="true">Chains</button><button type="button" data-tab="template" aria-pressed="false">Generic</button></div>
     <input id="q" type="search" placeholder="Search by name" aria-label="Search by name" autocomplete="off">
@@ -69,7 +76,7 @@ main{padding-bottom:96px}
     <span id="count" role="status"></span>
   </div>
 </header>
-<main><div class="grid" id="grid"></div></main>
+<main class="tool-main"><div class="grid" id="grid"></div></main>
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="mcard"><div class="mhead"><h3 id="mtitle">3D preview</h3><button type="button" class="mclose" id="mclose">Close</button></div><div class="mshapes" role="group" aria-label="Width of the building"><button type="button" data-width="4.5" aria-pressed="false">Narrow house</button><button type="button" data-width="7" aria-pressed="true">Ordinary house</button><button type="button" data-width="14" aria-pressed="false">Wide building</button><button type="button" id="mother">Another building</button></div><canvas id="mcanvas"></canvas><div class="mhint">Drag to look around, scroll or pinch to come closer.</div></div></div>
 <div id="savebar"><span id="ready" role="status" aria-live="polite">0 notes ready</span><button type="button" id="saveall" disabled>Save all</button><button type="button" id="signin" hidden>Sign in with Google</button><span id="who"></span><span id="bar-msg" role="status" aria-live="polite"></span></div>
 <script src="js/feedback/browser.js"></script>

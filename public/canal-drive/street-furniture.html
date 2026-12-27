@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Street furniture</title>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Street furniture · Ride Amsterdam</title>
 <style>
 :root{--bg:#f4f1e8;--ink:#2b2622;--mut:#6d655b;--card:#fffdf8;--line:#ddd5c4;--accent:#9a4a2e}
 @media (prefers-color-scheme:dark){:root{--bg:#1f1c18;--ink:#eee8da;--mut:#a39a8a;--card:#2a2621;--line:#3b362e;--accent:#e08a62}}
@@ -23,13 +23,17 @@ h3{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)
 ul{margin:0;padding-left:18px;font-size:13.5px}
 .src{font-size:12px;color:var(--mut);margin-top:10px;overflow-wrap:anywhere}
 .src a{color:var(--accent)}
-</style></head><body>
-<header>
-  <nav><a href="whats-new.html">What's new</a><a href="index.html">Play the game</a></nav>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+</head><body>
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head">
   <h1>Street furniture</h1>
-  <p id="intro">Objects the city registers on its streets (underground waste containers, lamp posts, tram shelters, advertising columns, bike hoops, the green krul urinals), modelled once each from measured street panoramas and placed in the ride wherever the open registers put them. Drag a model to turn it; the photo is the Gemeente Amsterdam panorama it was measured from.</p>
+  <p id="intro" class="tool-lede">Containers, lamp posts, tram shelters, advertising columns, bike hoops and the green urinals. Each is modelled once from street photos and stands in the ride wherever the city has one on record. Drag a model to turn it.</p>
 </header>
-<main><div class="grid" id="grid" aria-live="polite"></div></main>
+<main class="tool-main"><div class="grid" id="grid" aria-live="polite"></div></main>
 <script src="./js/three.bundle.js"></script>
 <script>
 const { THREE: T, GLTFLoader } = window.CanalRecallThree;

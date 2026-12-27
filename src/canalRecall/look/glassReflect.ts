@@ -20,7 +20,7 @@
  * Flag off, or a material without the extra: no variant, define, program key or shader text changes (cityLook.ts
  * `reflect` is never set). GLBs without the tag are byte-identical (scripts/landmarks/glass-finish-tags.ts).
  */
-import { CLEAR_GLASS, CLEAR_WINDOWS } from './clearWindows.ts';
+import { CLEAR_GLASS, CLEAR_WINDOWS, SOFT_GLASS } from './clearWindows.ts';
 import { HOME_BLIND_UP, HOME_ROOMS, HOME_ROOM_DECLS, HOME_ROOM_GLSL, homeRoomView } from './homeRooms.ts';
 import { SKY } from './sunny.ts';
 import { SUN_DIRECTION } from '../rendererShared/lightRig.ts';
@@ -636,7 +636,8 @@ export const glassViewCoherentInto = (n0: readonly number[], v: readonly number[
  * Kalverstraat: "what's with the very blurry building on the right?"). Metres; `minNv` fades the detail at grazing views;
  * `stepM` shifts the storeys from house to house, so a wide pane does not read as a punched sheet (Madame Tussauds).
  */
-export const GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
+/** With the lighter glass (clearWindows.ts) the row stands further off (most of these models line a quay), so upper windows show sky above its roofs. */
+export const GLASS_ROW = { streetM: SOFT_GLASS ? 18 : 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
 const rowHash = (k: number) => fract(Math.sin(k * 12.9898) * 43758.5453);
 /** The reflected row (linear): `r` the reflected direction, `n` the pane's normal, `at` the pixel (metres, z up), `dist` its distance from the eye. */
 export function glassRowInto(r: readonly number[], n: readonly number[], at: readonly number[], dist: number, out: number[], P: GlassViewParams = GLASS_VIEW_COHERENT): void {

@@ -1,5 +1,5 @@
 import { reachPieces } from './shopFit.js';
-import { markNoHome } from './look/homeRooms.js';
+import { markGrand, markNoHome } from './look/homeRooms.js';
 import { BOARDS_ACCENT, boardingGreen } from './look/boards.js';
 import { balconyStoreys } from './houseLine/readFronts.js';
 import { CURVE_EXTRAS, curvedRunEdges } from './postwarKit/curve.js';
@@ -37,7 +37,7 @@ import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PRO
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { eraColumns, eraWindowsOn } from './look/eraWindows.js';
-import { END_EXTRAS, NEIGHBOUR_SHARE, endLook, endWallEdges, postwarEndsOn, type EndLook } from './postwarKit/endWalls.js';
+import { END_EXTRAS, NEIGHBOUR_SHARE, endLook, endWallEdges, openingsOnRun, postwarEndsOn, type EndLook, type EndOpening, type ReadEnd } from './postwarKit/endWalls.js';
 import { postwarColumns, postwarStoreys, type PostwarGrid } from './look/postwarWindows.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
 import { CROWN_STYLES, eavesBandM, extendTopQuads, resolveEavesBandM } from './eavesClearance.js';
@@ -52,8 +52,8 @@ const liftPlainV = (q: { v0?: number; v1: number; v1Left?: number; v1Right?: num
 };
 /** The eaves band never squeezes a storey under this, metres (then the grid stays as it was). */
 const EAVES_MIN_STOREY_M = 2.5;
-import { boxPlacementFor, groundOpeningRect } from './houseLine/boxCells.js';
-import { cellOnBox, groundSpans } from './houseLine/boxPlacement.js';
+import { boxPlacementFor, cellUnit, groundOpeningRect, nearestCellUnit } from './houseLine/boxCells.js';
+import { cellOnBox, groundSpans, placeOnBoxes, type Placement, type WindowBox, type WindowUnit } from './houseLine/boxPlacement.js';
 import { runTakesSteps, runTakesTrace } from './houseLine/rowFront.js';
 import type { RowCrown } from './houseLine/crownProfile.js';
 import type { ArchitecturalRecipe } from './streetAppearance.js';
@@ -135,6 +135,10 @@ import { narrowerUpperCells } from './narrowFacetCells.js';
 import { SeamIndex, partyShare, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
 import { entranceBay, entranceRun, officeEntranceOn } from './officeEntrance.js';
 import { computeWarehouseOpenings, type WarehouseOpening } from './warehouseBayLayout.js';
+/** `target.push(...items)` without passing each item as an argument: a long list overflowed the worker's call stack (CANAL-RECALL-Y). */
+export function appendTo<T>(target: T[], items: readonly T[]): void {
+  for (const item of items) target.push(item);
+}
 /** Door walls this much further from the street than the nearest still count as on the nearest road (stoop wall choice). */
 const STOOP_ROAD_SLACK_M = 4;
 
@@ -151,6 +155,8 @@ export type MeshBuilding = {
   structurePrior?: { year: number; lng: number; lat: number };
   /** Generated housing of 1945-1984 (look/postwarWindows.ts): its block's window pitch. */
   postwarGrid?: PostwarGrid;
+  /** What a photo shows on its free end wall (postwarKit/endWalls.ts). */
+  readEnd?: ReadEnd;
   /** Exact opening positions of the active texture, shared with 3D entrance details. */
   openings?: Openings;
   id: string;
@@ -184,6 +190,8 @@ export type MeshBuilding = {
   notHome?: boolean;
   /** No living room behind its street windows (look/homeRooms.ts): `notHome`, and the old school blocks. */
   noRooms?: boolean;
+  /** A home whose street rooms are grand ones (look/grandHomes.ts). */
+  grandRooms?: boolean;
   /** House rows (lane R): the series this building draws (its extras' dice are the series'), and the series' stated
    *  wall dressing (heads per front span, cornice): the extras' `row-heads` and `row-cornice` draw it on the street run. */
   rowSeries?: string;
@@ -478,7 +486,7 @@ export const stoneAccentProbe: { sink?: (id: string, tris: number, changed: numb
 export const frontGroundProbe: { sink?: (id: string, mode: string, got: { storeM: number; cellsM: number; decals: number; extras: number }) => void; wrap?: (id: string, filledAsIs: boolean, chamferM: number) => void; /** shopCellRooms.ts cellCutPanes census: per ground quad, whole panes, panes drawn, metres of glass the cut panes add. */ cells?: (id: string, whole: number, drawn: number, addedM: number) => void } = {};
 /** Lane storefront-20261217 audit hook (scripts/storefronts/front-fit-audit.ts): each front a pand draws, with the run
  *  frame it was built on, its stretch [s0, s1] of the run (run length L), the face it must cover (z0..z1) and its tris. */
-export type FrontProbeRec = { /** homeDoors.ts: the homes' doors the data holds, those on this wall, and the bays drawn (scripts/retail-ground/home-door-fit.ts). */ home?: { want: number; here: number; bays: Array<[number, number]>; wall: Array<[number, number]>; /** Drawn in a wall without a front. */ alone?: number; wrapOk: boolean; corner: boolean }; id: string; path: 'template' | 'groundFloor'; template?: string; /** Window bays with a 3D room. */ rooms?: number; /** The near-room tier it was built for. */ tier?: 'walls' | 'rooms'; e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }; L: number; s0: number; s1: number; z0: number; z1: number; tris: readonly SignTri[]; /** The wall cut behind it, in the run's metres. */ cuts: Array<{ a0: number; a1: number; z0: number; z1: number }>; /** The run's pieces: metres along it and how far each stands back of the front line. */ parts: Array<{ t0: number; t1: number; backM: number }>; /** Jogs of a stepped room bay cut away with it. */ jogsCut?: number; /** A span member's ends joined to the next member's front (its board runs on). */ joins?: [boolean, boolean] };
+export type FrontProbeRec = { /** The shop's door and its kind; without one, why (scripts/shop-doors/census.ts). */ door?: { a0: number; a1: number; kind: string }; door0?: string; name?: string; /** homeDoors.ts: the homes' doors the data holds, those on this wall, and the bays drawn (scripts/retail-ground/home-door-fit.ts). */ home?: { want: number; here: number; bays: Array<[number, number]>; wall: Array<[number, number]>; /** Drawn in a wall without a front. */ alone?: number; wrapOk: boolean; corner: boolean }; id: string; path: 'template' | 'groundFloor'; template?: string; /** Window bays with a 3D room. */ rooms?: number; /** The near-room tier it was built for. */ tier?: 'walls' | 'rooms'; e: { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number }; L: number; s0: number; s1: number; z0: number; z1: number; tris: readonly SignTri[]; /** The wall cut behind it, in the run's metres. */ cuts: Array<{ a0: number; a1: number; z0: number; z1: number }>; /** The run's pieces: metres along it and how far each stands back of the front line. */ parts: Array<{ t0: number; t1: number; backM: number }>; /** Jogs of a stepped room bay cut away with it. */ jogsCut?: number; /** A span member's ends joined to the next member's front (its board runs on). */ joins?: [boolean, boolean] };
 function probeCuts(parts: ReadonlyArray<{ e: Edge; t0: number }>, cuts: ReadonlyArray<{ e: Edge; cut: { a0: number; a1: number; z0: number; z1: number } }>): FrontProbeRec['cuts'] {
   return cuts.flatMap(({ e, cut }) => { const p = parts.find(q => q.e === e); return p ? [{ a0: p.t0 + cut.a0 * e.len, a1: p.t0 + cut.a1 * e.len, z0: cut.z0, z1: cut.z1 }] : []; });
 }
@@ -487,7 +495,7 @@ export const shopRunProbe: { sink?: (id: string, keep: readonly boolean[], runs:
 export const layoutProbe: { sink?: (id: string, run: LayoutProbeRun) => void } = {};
 /** Census hook (lane F): each wall facet that draws plain wall because it cannot hold a window (windowlessFacet). */
 /** Reports every end wall drawn (postwarKit/endWalls.ts), for the census. */
-export const endWallProbe: { sink?: (id: string, lenM: number, look: EndLook, nx: number, ny: number) => void } = {};
+export const endWallProbe: { sink?: (id: string, lenM: number, look: EndLook, wall: { /** The wall's ends as seen from outside, left first (chunk metres). */ left: [number, number]; right: [number, number]; topM: number }) => void } = {};
 export const windowlessProbe: { sink?: (id: string, lenM: number, street: boolean, info?: { startM: number; bayM: number; row: OpeningRow; layer: number }) => void } = {};
 /** Census hook (`?curvedFronts`, on by default): a narrow facet of a curve that keeps the run's grid instead of plain wall, with the
  *  windows of the upper row that land on it. */
@@ -1103,7 +1111,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     pieces.forEach(([q, a, z], k) => { if (q.backM < h.depthM) roomCuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0: base - 1, z1: h.z1, other: `${b.id}:home-door${i}${k ? `-${k}` : ''}` } }); });
   }
   const homeProbe: FrontProbeRec['home'] = front.homeDoors ? { want: front.homeDoors.length, here: homesHere, bays: homeBays.map(h => [h.a0, h.a1] as [number, number]), wall: wallDoors.map(h => [h.a0, h.a1] as [number, number]), wrapOk, corner: !!meetWrap } : undefined;
-  if (frontProbe.sink) frontProbe.sink({ id: b.id, path: 'template', template: front.template, ...(homeProbe ? { home: homeProbe } : {}), rooms: rooms.length, ...(roomTier ? { tier: roomTier } : {}), ...(spanRun?.joinStart || spanRun?.joinEnd ? { joins: [!!spanRun.joinStart, !!spanRun.joinEnd] as [boolean, boolean] } : {}), e, L, s0, s1, z0: base, z1: frontFaceTop(input, base, groundM), tris, parts: fparts.map(p => ({ t0: p.t0, t1: p.t1, backM: p.backM })), jogsCut: new Set(roomCuts.filter(c => /-jog\d+-\d+$/.test(c.cut.other ?? '')).map(c => c.cut.other!.replace(/-\d+$/, ''))).size, cuts: probeCuts(fparts, [...roomCuts, ...(opening && part ? [{ e: part.e, cut: { a0: (opening.a0 - part.t0) / part.e.len, a1: (opening.a1 - part.t0) / part.e.len, z0: base - 1, z1: doorHead(base, groundM) } }] : [])]) });
+  if (frontProbe.sink) frontProbe.sink({ id: b.id, path: 'template', template: front.template, name: front.word ?? front.chain?.word ?? '', ...(opening ? { door: { a0: opening.a0, a1: opening.a1, kind: opening.depthM < 0.2 ? 'sliding' : 'porch' } } : { door0: input.host ? 'host' : front.signOnly ? 'sign' : input.windowOnly ? 'windowOnly' : front.template === 'redLight' ? 'redLight' : `none${front.unitOwn ? ' unit' : ''}${wrapOk ? '' : ' wrap'}${s1 - s0 < 2.6 ? ' narrow' : ''}` }), ...(homeProbe ? { home: homeProbe } : {}), rooms: rooms.length, ...(roomTier ? { tier: roomTier } : {}), ...(spanRun?.joinStart || spanRun?.joinEnd ? { joins: [!!spanRun.joinStart, !!spanRun.joinEnd] as [boolean, boolean] } : {}), e, L, s0, s1, z0: base, z1: frontFaceTop(input, base, groundM), tris, parts: fparts.map(p => ({ t0: p.t0, t1: p.t1, backM: p.backM })), jogsCut: new Set(roomCuts.filter(c => /-jog\d+-\d+$/.test(c.cut.other ?? '')).map(c => c.cut.other!.replace(/-\d+$/, ''))).size, cuts: probeCuts(fparts, [...roomCuts, ...(opening && part ? [{ e: part.e, cut: { a0: (opening.a0 - part.t0) / part.e.len, a1: (opening.a1 - part.t0) / part.e.len, z0: base - 1, z1: doorHead(base, groundM) } }] : [])]) });
   if (doorProbe.sink && !roomTier) for (const c of roomCuts) if (/:(retail|span|home)-door\d*$/.test(c.cut.other ?? '')) probeDoor(b.id, c.e, c.cut.a0, c.cut.a1);
   const roomed = roomCuts.length ? { cuts: roomCuts } : {};
   // Lane shop-interiors-20261211 (shopCornerWrap.ts, `?shopCornerWrap=0` off; note 816c73b2, HEMA Kinkerstraat 313): a
@@ -1426,6 +1434,29 @@ function archRoomFrame(row: ArchUnitRow, origin: { lng: number; lat: number }) {
   return { u, n, half, head: archRoomHead(r), mid, backAt: r.a[0] * n[0] + r.a[1] * n[1] - ARCH_UNIT.backM };
 }
 
+/** The openings read on an end wall, each on the cell whose window is nearest its shape; a strip whose openings overlap stays plain. */
+function endPlacement(read: readonly EndOpening[], b: MeshBuilding, lengthM: number, base: number, top: number): Placement | null {
+  const own = b.layers && cellUnit(b.layers.upper), rect = b.layers && groundOpeningRect(b.layers.door, 'door', b.openings);
+  if (!own) return null;
+  const door: WindowUnit | null = !rect ? null : { layer: b.layers!.door, aspect: 0.45, margin: { l: 0, r: 0, t: 0, b: 0 }, uv: rect };
+  const boxes: WindowBox[] = read.filter(o => !o.door || door).map(o => ({ a0: o.a0, a1: o.a1, sillM: o.sillM + base, headM: o.headM + base, ...(o.door ? { kind: 'door' } : {}) }));
+  // One strip of wall per column: beside one another, windows of an end wall seldom share a row.
+  const columns: { a0: number; a1: number; boxes: WindowBox[] }[] = [];
+  for (const box of boxes.sort((p, q) => p.a0 - q.a0)) {
+    const last = columns.at(-1);
+    if (last && box.a0 < last.a1 + 0.1) { last.a1 = Math.max(last.a1, box.a1); last.boxes.push(box); } else columns.push({ a0: box.a0, a1: box.a1, boxes: [box] });
+  }
+  const out: Placement = { windows: [], walls: [] };
+  columns.forEach((column, i) => {
+    const s0 = i ? (columns[i - 1].a1 + column.a0) / 2 : 0, s1 = i + 1 < columns.length ? (column.a1 + columns[i + 1].a0) / 2 : lengthM;
+    const shift = <T extends { a0: number; a1: number }>(p: T, d: number): T => ({ ...p, a0: p.a0 + d, a1: p.a1 + d });
+    const placed = placeOnBoxes(column.boxes.map(b => shift(b, -s0)), box => box.kind === 'door' ? door : nearestCellUnit(box, own), { lengthM: s1 - s0, z0: base, z1: top }, Infinity);
+    out.walls.push(...(placed ? placed.walls.map(w => shift(w, s0)) : [{ a0: s0, a1: s1, z0: base, z1: top }]));
+    if (placed) out.windows.push(...placed.windows.map(w => shift(w, s0)));
+  });
+  return out;
+}
+
 /** A unit's fronts under the viaduct in chunk metres, with the glass their room shows through. */
 const viaductFrontsIn = (fronts: readonly ViaductFront[], origin: Origin) => fronts.map(f => {
   const at = ([lng, lat]: readonly [number, number]): [number, number] => [(lng - origin.lng) * mPerDegLng(origin.lat), (lat - origin.lat) * M_PER_DEG_LAT], front = { ...f, a: at(f.a), b: at(f.b) };
@@ -1721,10 +1752,16 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       if (shopKeep && !shopKeep[runList.indexOf(run)] && !b.recipe) b = quietShopRun(b);
       // The wall beside a passage: brick, not windows looking into it (passageFloors.ts).
       if (wholeWindowsOn() && !b.recipe && b.plainLayer !== undefined && run.every(({ e }) => underDeck(wallCuts.get(e), base))) b = { ...b, plainWalls: true };
-      let end: EndLook | null = null;
+      let end: EndLook | null = null, endRead: EndOpening[] | null = null;
       if (ends.size && run.every(({ e }) => ends.has(e))) {
-        end = endLook(runLen(run), postwarStoreys(top - base), b.postwarGrid!.seed);
-        endWallProbe.sink?.(b.id, runLen(run), end, first.nx, first.ny);
+        const read = b.readEnd ? openingsOnRun(b.readEnd, runLen(run), top - base, seenLeftToRight(first)) : null;
+        // A read wall draws what the photo shows; a jog beside it, not read, stays plain.
+        end = read ? { at: [], cellM: 0 } : endLook(runLen(run), postwarStoreys(top - base), b.postwarGrid!.seed);
+        if (read && read !== 'other') endRead = read;
+        if (endWallProbe.sink) {
+          const last = run[run.length - 1].e, from: [number, number] = [first.x0, first.y0], to: [number, number] = [last.x1, last.y1], ltr = seenLeftToRight(first);
+          endWallProbe.sink(b.id, runLen(run), end, { left: ltr ? from : to, right: ltr ? to : from, topM: top - base });
+        }
         b = { ...b, plainWalls: true };
       }
       // Note 228f57ec (HEMA, Jan Pieter Heijestraat 0363100012093995): a block's long street run is not the front's shop; its
@@ -2022,6 +2059,17 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if (end) {
           // Brick from the foot to the roof, with a strip of window cells at each column; a wall with none is one quad.
           const wall = (a0: number, a1: number, z0: number, z1: number) => { if (a1 - a0 > 1e-4 && z1 - z0 > 1e-4) quads.push({ kind: 'upper-wall', e, u0: a0 / 5, u1: a1 / 5, v0: z0 / 3, v1: z1 / 3, layer: b.plainLayer!, accent, z0, z1, tint, along0: (a0 - s) / e.len, along1: (a1 - s) / e.len }); };
+          const placedEnd = endRead?.length ? endPlacement(endRead, b, layout.lengthM, base, top) : null;
+          if (placedEnd) {
+            const span = (p: { a0: number; a1: number }): [number, number] | null => { const a0 = Math.max(s, p.a0), a1 = Math.min(s + e.len, p.a1); return a1 - a0 > 1e-4 ? [a0, a1] : null; };
+            for (const w of placedEnd.walls) { const at = span(w); if (at) wall(at[0], at[1], w.z0, w.z1); }
+            for (const w of placedEnd.windows) {
+              const at = span(w); if (!at) continue;
+              const u = (a: number) => w.u0 + (w.u1 - w.u0) * (a - w.a0) / (w.a1 - w.a0), door = w.box.kind === 'door';
+              quads.push({ kind: door ? 'door' : 'upper', e, u0: u(at[0]), u1: u(at[1]), v0: w.v0, v1: w.v1, layer: w.unit.layer ?? b.layers!.upper, accent, z0: w.z0, z1: w.z1, tint, along0: (at[0] - s) / e.len, along1: (at[1] - s) / e.len, ...(doorsOn && door ? { doorFlat: 'traced' as const } : {}) });
+            }
+            return;
+          }
           const axes = b.openings?.upper?.axes.length ?? 1, z1 = end.groundOnly ? groundTop : facadeTop;
           let from = s;
           for (const at of end.at) {
@@ -2428,8 +2476,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const e = [...doorAllowed].find(w => !w.hole);
       if (e) sign.push(...annexDoorTris(b.id, annexDoorKind(e.len, depthBehind(e, edges.filter(w => !w.hole).map(w => [w.x0, w.y0] as [number, number])), b.heightM - b.minHeightM), e, b.minHeightM, b.heightM));
     }
-    if (retail && mode !== 'extras') sign.push(...retail.tris, ...cellTris);
-    if (specTris.length) sign.push(...specTris);
+    if (retail && mode !== 'extras') { appendTo(sign, retail.tris); appendTo(sign, cellTris); }
+    appendTo(sign, specTris);
     // Live retail in custom buildings (`?retailBays=1`, retailBays/mesh.ts): the covering model leaves open bays; the live
     // front (or the neutral vacant front) draws into each, into `<id>:bay` (shown only while the model hides the pand).
     if (mode === 'walls' && b.retailBays?.length && b.lid) {
@@ -2527,7 +2575,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         stoneAccentProbe.sink?.(b.id, extraSink.tris.length, changed, warm);
       }
       extraTris = extraSink.tris.length;
-      sign.push(...extraSink.tris);
+      appendTo(sign, extraSink.tris);
     }
     if (walled && lid && b.flatRoof) {
       // A real flat roof's surface (lane R5-E, roofs/flatRoofSurface.ts): the measured furniture (from the air too, so in
@@ -2639,6 +2687,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // raised by whole repeats so the drape never takes it under 0 (no visible change: the layer repeats every 1 in v).
     if (mode === 'walls' && !recordMode && b.plainLayer !== undefined) for (const q of visibleQuads) if (q.layer === b.plainLayer && q.z0 <= PLAIN_FOOT_Z_M) liftPlainV(q);
     if (b.noRooms) for (const q of visibleQuads) q.accent = markNoHome(q.accent);
+    else if (b.grandRooms) for (const q of visibleQuads) q.accent = markGrand(q.accent);
     quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, ...(under ? { under } : {}), sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
     quadTotal += visibleQuads.length; wallTotal += walls; roofTotal += roof.length;
     if (lid) { lidVerts += lid.xy.length / 2; lidIndices += lid.index.length; }

@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "zunderdorp-church",
+ "pand": "0363100012161733",
+ "brief": "scripts/landmarks/zunderdorp-church-brief.md",
+ "signature": [
+  "zd-tower",
+  "zd-portal",
+  "zd-clock"
+ ],
+ "walls": [
+  {
+   "tag": "w01-96",
+   "bearing": 96,
+   "lengthM": 19.3,
+   "centre": [
+    4.967079,
+    52.4068955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-274",
+   "bearing": 274,
+   "lengthM": 9.3,
+   "centre": [
+    4.967002,
+    52.4068545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_10-54-47_01159",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "zd-tower",
+     "kind": "tower",
+     "where": "brick tower in three stages with pairs of pointed blind arches, a parapet and a slate spire",
+     "approxSizeM": [
+      6.7,
+      33
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_10-54-47_01126",
+     "how": "West end"
+    },
+    {
+     "id": "zd-portal",
+     "kind": "window-shape",
+     "where": "tall pointed niche with a door under a stone arch and a three-light window",
+     "approxSizeM": [
+      3.2,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_10-54-47_01126",
+     "how": "West front"
+    },
+    {
+     "id": "zd-clock",
+     "kind": "other",
+     "where": "open clock faces of white stone blocks with gilded hands",
+     "approxSizeM": [
+      2,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_10-54-47_01126",
+     "how": "Each side of the tower"
+    }
+   ]
+  },
+  {
+   "tag": "w03-277",
+   "bearing": 277,
+   "lengthM": 6.7,
+   "centre": [
+    4.9667185,
+    52.406953
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 6.6,
+   "centre": [
+    4.9667725,
+    52.4069805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-187",
+   "bearing": 187,
+   "lengthM": 6.6,
+   "centre": [
+    4.966761,
+    52.4069195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-186",
+   "bearing": 186,
+   "lengthM": 4.6,
+   "centre": [
+    4.9670315,
+    52.406811
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-5",
+   "bearing": 5,
+   "lengthM": 4.1,
+   "centre": [
+    4.967056,
+    52.4069775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-5",
+   "bearing": 5,
+   "lengthM": 4.1,
+   "centre": [
+    4.966925,
+    52.4069845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-5",
+   "bearing": 5,
+   "lengthM": 4.1,
+   "centre": [
+    4.966859,
+    52.4069875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-7",
+   "bearing": 7,
+   "lengthM": 4,
+   "centre": [
+    4.9669905,
+    52.406981
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-185",
+   "bearing": 185,
+   "lengthM": 4,
+   "centre": [
+    4.9668445,
+    52.4069025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-184",
+   "bearing": 184,
+   "lengthM": 4,
+   "centre": [
+    4.9669765,
+    52.406897
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-184",
+   "bearing": 184,
+   "lengthM": 4,
+   "centre": [
+    4.9669105,
+    52.4069
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

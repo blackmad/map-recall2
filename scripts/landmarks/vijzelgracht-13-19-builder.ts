@@ -1,5 +1,5 @@
 import type {BuildingTools} from './cultural-builders';
-import {poly, slab} from './nearbar-kit';
+import {letters, poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {faceWindow, front, line, windowKinds} from './canal-monument-row-kit';
@@ -7,6 +7,9 @@ import type {V2} from './canal-gables';
 import {at, doorLeaf, dormer, fan, quayRow, ribbon, shopBay, stoop, surround, wallAnchors, type RowSource} from './quay-row-kit';
 import {dormerBars, eaves, hipBoxes, lump, raiseBoxes, type HipBox} from './hip-block-kit';
 import {stripedAwningOn} from './striped-awning-kit';
+import type {Look} from './amsterdam-1900/pieces';
+import {loose, storeys} from './amsterdam-1870-row';
+import {win} from './amsterdam-1910-row';
 import source from './vijzelgracht-13-19-footprints.json';
 
 /**
@@ -21,6 +24,7 @@ import source from './vijzelgracht-13-19-footprints.json';
  */
 const C = {h13: 'ochre', h15: 'red', h17: 'bronze', h19: 'brick', wood: 'gold', awn: 'sandstone', sign: 'green', stoop: 'greyBrick', tile: 'copper', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
 const {SASH} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD} = windowKinds(C.dark, C.dark), X = [0, 4.7, 9.5, 15.05, 19.95], TRIM = {trim: C.white, frame: C.frame, dark: C.dark};
+const SIDE: Look = {wall: C.h19, arch: C.h19, frame: C.frame, sash: C.frame, sill: C.white, iron: C.iron, trim: C.white, roof: C.slate, glass: 'glass'};
 
 export function buildVijzelgracht1319(_w: number, _d: number, b: BuildingTools) {
   const raw = source as unknown as RowSource, {P} = quayRow({...raw, nativeRings: []}, [-11.518, -4.825], [-15.718, 14.675]), z: [number, number, number, number] = [0, 0, 0, 0];
@@ -92,4 +96,12 @@ export function buildVijzelgracht1319(_w: number, _d: number, b: BuildingTools) 
   });
   const N0 = L(0).N;
   raiseBoxes(b, raw, hipBoxes(P, boxes), [f13, f15, f17, f19, side], {wall: C.h13, roof: C.slate, ledge: C.white, frame: C.frame, walls: [C.h13, C.h15, C.h17, C.h19], roofs: [C.slate, C.slate, C.slate, C.tile]}, w => w.n[0] * N0[0] + w.n[1] * N0[1] > -0.9);
+  const [sx, sz] = [10.65 / Math.hypot(10.65, 2.39), 2.39 / Math.hypot(10.65, 2.39)];
+  letters(b, {origin: [-0.34, 17.43], tangent: [sx, sz], n: [-sz, sx]}, 'JAMES PLACE', 5.45, 3.62, 0.06, 0.085, 0.02, C.dark);
+  // the house belongs to no. 13 but looks out on the Noorderstraat: brown brick, a painted board over the ground floor, broad white windows
+  loose(b, 'Noorderstraat', [[[-0.34, 17.43], [10.31, 19.82]]], [
+    {k: SIDE, S: storeys([4.7, 7.9, 11.0], [6.6, 9.8, 12.6]), e: 13.5, slope: {eaves: 13.5, roof: 14.8, lean: 1.2}, foot: 4.4, heads: ['flat', 'flat', 'flat'], gutter: 'coping', deep: 11, bays: [{t: 0.95, w: 1.1}, {t: 2.75, w: 1.3}, {t: 5.45, w: 3.2}, {t: 8.15, w: 1.3}, {t: 9.95, w: 1.1}],
+      more: (p, W) => { p.box(0.1, W - 0.1, 3.5, 4.3, 0, 0.06, C.white); for (const [t0, t1] of [[0, 4.05], [5.4, 9.3], [10.3, W]]) for (const y of [0.35, 1.0]) p.box(t0, t1, y, y + 0.28, 0, 0.03, C.hard); p.box(-0.05, W + 0.05, 13.1, 13.5, 0, 0.35, C.white); },
+      g: {windows: [win(0.95, 1.1, 1.35, 3.1), win(2.75, 1.2, 1.35, 3.1), win(6.6, 1.2, 1.35, 3.1), win(8.25, 1.2, 1.35, 3.1)], doors: [{t0: 4.15, t1: 5.3, leaf: C.wood}, {t0: 9.4, t1: 10.2, leaf: C.hard}]}, doorTop: 3.0},
+  ]);
 }

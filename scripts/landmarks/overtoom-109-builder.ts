@@ -49,7 +49,7 @@ export function buildOve123Row(_w: number, _d: number, b: BuildingTools) {
   const crown = (m: number, r = 1.45): NonNullable<Line['tops']>[number] => ({m, half: [[r + 0.55, 13.75], [r + 0.5, 14.3], [r + 0.05, 14.8], [r, 15.6], [r, 16.3]], w: 0.9, at: m - 0.55, also: [[m + 0.55, 0.9]], round: true, y: [13.75, 15.6], hoist: false, coping: TRIM});
   cornerBody(b, [[3.8, 4.5], [0.73, -3.19], [-0.43, -3.83], [-7.25, -1.23]], 6, slope, RED);
   const tiled = {...BROWN, roof: TERRA}, s1 = storeys([4.2], [6.1]);
-  loose(b, STREET, [[[3.8, 4.5], [0.73, -3.19]], [[0.73, -3.19], [-0.43, -3.83]], [[-0.43, -3.83], [-7.25, -1.23]], [[-7.25, -1.23], [-12.22, 0.82]], [[-12.22, 0.82], [-17.14, 2.88]], [[-17.14, 2.88], [-22.00, 4.90]], [[-22.00, 4.90], [-27.11, 7.03]], [[-27.07, 7.14], [-29.91, 8.35]]], [
+  loose(b, STREET, [[[3.8, 4.5], [0.73, -3.19]], [[0.73, -3.19], [-0.43, -3.83]], [[-0.43, -3.83], [-7.25, -1.23]], [[-7.25, -1.23], [-12.22, 0.82]], [[-12.22, 0.82], [-17.14, 2.88]], [[-17.14, 2.88], [-22.00, 4.90]], [[-22.00, 4.90], [-27.11, 7.03]], [[-27.07, 7.14], [-29.91, 8.35]], [[7.21, 12.63], [3.82, 4.47]]], [
     // no. 123 (1898), round the cut-off corner: white bands in red brick, scrolled gables
     {...rest, S, e, ends: [0, 0.6], bays: [{t: 0.95, w: 0.8}, {t: 2.75, w: 1.2}, {t: 4.45, w: 1.2}], tops: [crown(3.55)], more: all(cornice(e, 0.6, 0.5), stripes([0.95, 2.75, 4.45], [7.3, 8.6, 10.5, 11.9], 1.35), p => { p.slab([[6.9, 6.9], [7.25, 7.9], [7.2, 9.4], [7.5, 10.4], [7.2, 11.4], [6.9, 11.9], [6.6, 11.4], [6.3, 10.4], [6.6, 9.4], [6.55, 7.9]], 0, 0.1, TRIM); }, fan(6.8, 1.8, 3.3, 4.0, 5.1)), g: {street: SIDE, paint: [[5.4, 8.28]], col: TRIM, shops: [shop(5.8, 7.9, TRIM, 0.5, 3.2, 0.1)], windows: [win(2.75, 1.2, 3.4, 5.4), win(4.45, 1.2, 3.4, 5.4)], doors: dk(0.5, 1, 0.9)}} as Line,
     {...rest, k: WHITE, S, e, ends: [0.6, 0.6], bays: [{t: 0.66, w: 0.8}], more: cornice(e, 0.6, 0.5), g: base(1.32, TRIM, {})} as Line,
@@ -59,6 +59,8 @@ export function buildOve123Row(_w: number, _d: number, b: BuildingTools) {
     low(tiled, 5.26, [0.9, 2.65, 4.4], s1, 7.5, 2.1, [2.65], base(5.26, TRIM, {shops: [shop(1.3, 4.8, TRIM, 0.5, 2.9, 0.6)], doors: dk(0.25, 1, 0.85)})),
     low(tiled, 5.54, [1.1, 2.8, 4.55], s1, 7.5, 2.1, [2.8], base(5.54, TRIM, {shops: [shop(0.5, 4.1, TRIM, 0.5, 2.9, 0.6)], doors: dk(4.35, 1, 0.85)})),
     {k: tiled, S: storeys([5.2], [7.1]), e: 8.0, slope: roof(8, 2.0, 1.4), foot: 4.5, heads: FLAT, bays: at([0.9, 2.2], 0.95), more: all(cornice(8.0, 0.3, 0), roundHoist(1.55, 8.0, 1.3, 0.8)), g: base(3.08, 'dark', {shops: [shop(0.35, 2.7, 'dark', 0.5, 2.9, 0.9)]})},
+    // the rest of the block on the side street: three arches over a restaurant, a white bay above them, the stair door at the right
+    {k: RED, S, e, slope, foot: 3.2, heads: FLAT, bays: at([1.35, 5.5, 7.65], 1.25), more: all(cornice(e, 0.6, 0.5), stripes([1.35, 5.5, 7.65], [7.3, 8.6, 10.5, 11.9], 1.35), course([6.3], TRIM, 0.3, 0.2), bay(b, WHITE, [[2.25, 0], [2.7, 0.65], [4.2, 0.65], [4.65, 0]], S.map(q => [q.sill, q.head] as [number, number]), 6.5, 12.7, {lid: 0.2}), fan(1.35, 1.5, 3.6, 4.7, 5.6), fan(3.45, 1.5, 3.6, 4.7, 5.6), fan(5.5, 1.5, 3.6, 4.7, 5.6)), g: {street: SIDE, paint: [[0, 6.6]], col: TRIM, windows: [win(1.35, 1.3, 0.8, 2.6), win(3.45, 1.3, 0.8, 2.6), win(5.5, 1.3, 0.8, 2.6)], doors: dk(7.2, 1, 0.95)}} as Line,
   ]);
 }
 

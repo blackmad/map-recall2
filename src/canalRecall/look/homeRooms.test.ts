@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { GLASS_VIEW_COHERENT_GLSL, glassViewGlsl } from './glassReflect.ts';
 import { HOME_ART, homeArtOn, homeArtUniforms } from './homeArt.ts';
-import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_TASTE, homeRoomsOn, marksNoHome, markNoHome } from './homeRooms.ts';
+import { HOME_KIND_SHARE, HOME_ROOM_GLSL, HOME_TASTE, homeRoomsOn, markGrand, marksGrand, marksNoHome, markNoHome } from './homeRooms.ts';
+import { GRAND_TASTE } from './homeGrand.ts';
+import { grandAreaAt, isGrandHome } from './grandHomes.ts';
 import { canvasWindows } from './windowTable.ts';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.ts';
 
@@ -62,4 +64,24 @@ test('the sheet of pictures holds what the shader picks from, is on disk, and st
   assert.equal(homeArtOn(''), true); assert.equal(homeArtOn('?homeArt=0'), false);
   // No page, no fetch: the rooms draw their own shapes until the sheet is there.
   assert.equal(homeArtUniforms({}, true).homeArtReady.value, 0);
+});
+
+test('a grand home carries its own mark, never the one of an office', () => {
+  for (const c of [[0, 0, 0], [255, 255, 255], [120, 87, 33]] as [number, number, number][]) {
+    const m = markGrand(c);
+    assert.ok(marksGrand(m)); assert.ok(!marksNoHome(m)); assert.ok(!marksGrand(markNoHome(c)));
+    assert.ok(m.every((v, i) => v >= 0 && v <= 255 && Math.abs(v - c[i]) <= 3));
+  }
+});
+
+test('grand rooms are named like the ordinary ones, so one hash picks either', () => {
+  for (const k of Object.keys(HOME_TASTE) as (keyof typeof HOME_TASTE)[]) assert.equal(GRAND_TASTE[k].length, HOME_TASTE[k].length, k);
+});
+
+test('grand homes stand in the costly neighbourhoods only, and not every home there is one', () => {
+  const share = (lng: number, lat: number) => Array.from({ length: 2000 }, (_, i) => isGrandHome(`03631000${12100000 + i}`, lng, lat)).filter(Boolean).length / 2000;
+  assert.equal(grandAreaAt(4.8745, 52.3535)?.share, 0.9, 'Cornelis Schuytstraat');
+  assert.ok(Math.abs(share(4.8745, 52.3535) - 0.9) < 0.03);
+  const herengracht = grandAreaAt(4.8885, 52.3664); assert.ok(herengracht && herengracht.share > 0.4 && herengracht.share < 0.95, JSON.stringify(herengracht?.name));
+  assert.equal(share(4.8050, 52.3790), 0, 'Geuzenveld'); assert.equal(share(4.9800, 52.3160), 0, 'Zuidoost');
 });

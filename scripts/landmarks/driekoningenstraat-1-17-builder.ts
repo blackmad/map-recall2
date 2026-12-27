@@ -7,6 +7,7 @@ import {neckGable} from './neck-gable';
 import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './driekoningenstraat-1-17-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Driekoningenstraat 1-17 with Singel 210-214 (monument ensembles, lane mon-driekoningen2-20261209): the south side of the
@@ -61,7 +62,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const WHITE = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows});
+const WHITE = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 const DARKW = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.dark, cols, rows});
 const DOOR = (transom?: number, frame: Col = C.frame): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: C.dark});

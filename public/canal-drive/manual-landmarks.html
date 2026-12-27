@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amsterdam landmark models</title>
+<title>Landmarks · Ride Amsterdam</title>
 <style>
   :root{--bg:#ebe7dd;--ink:#303b43;--mut:#6d6a63;--line:#d4cfc3;--card:#f7f4ec;--link:#2f5d8a}
   *{box-sizing:border-box}
@@ -27,18 +27,24 @@
   select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
   a{color:var(--link);text-underline-offset:3px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool main{padding:18px var(--tool-side) 48px;max-width:1280px;margin:0 auto;box-sizing:border-box}
+</style>
 </head>
 <body>
-<header>
-  <h1>Amsterdam landmark models</h1>
-  <p><a href="whats-new.html"><strong>What's new</strong></a> &middot; <a href="landmark-queue.html">Building queue</a> &middot; <a href="manual-ordinary-buildings.html">Ordinary building models</a> &middot; <a href="street-surveys.html">Street surveys</a> &middot; <a href="park-landscape.html">Park views</a> &middot; <a href="tree-models.html">Tree models</a> &middot; <a href="model-reuse-review.html">Reusable model review</a></p>
-  <p>The curated landmark list, read live from <code>SIGNATURE_MODELS</code> — the surveyed 3D Warehouse batch and the original flat-colour reconstructions. Only these become destinations, cards and quiz items. Large one-off buildings are under <a href="manual-ordinary-buildings.html">Ordinary building models</a>; repetitive canal-house and block-face work under <a href="street-surveys.html">Street surveys</a>. Drag to orbit &middot; scroll to zoom. Screenshot contract: <code>window.review</code>.</p>
-  <div class="sort-controls"><label for="model-sort">Sort models</label><select id="model-sort">
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head">
+  <h1>Landmarks</h1>
+  <p class="tool-lede">The famous buildings of the city, each modelled by hand. These are the ones a ride can send you to. Drag a model to turn it, scroll or pinch to come closer.</p>
+  <div class="sort-controls"><label for="model-sort">Sort</label><select id="model-sort">
     <option value="default">Catalogue order</option><option value="newest" selected>Newest updated</option>
     <option value="oldest">Oldest updated</option><option value="name">Name</option>
   </select><span id="date-status" role="status"></span></div>
 </header>
-<main></main>
+<main class="tool-main"></main>
 <script src="./js/feedback/browser.js"></script>
 <script src="./js/three.bundle.js"></script>
 <script src="./js/signature-placement.bundle.js"></script>

@@ -43,6 +43,7 @@ import { introFrame, introOverview, introPlan, playerZoom } from './introFlight'
 import { loadQuipAlpha, loadQuipKey, loadQuipOffset } from './loadQuips';
 import { introHoldCapMs, revealDissolveAlpha, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
 import { boatZoomScale, ferryZoomScale, transitZoomScale, vehicleZoomScale } from './vehicleZoomScale';
+import { drawVehicleGlyph, glyphLengthPx, glyphTransform } from './vehicleGlyph';
 import { glyphBox, StartTagLatch, startTagCentreY, type ScreenBox } from './vehicleScreenBox';
 import { COLD_OPEN_ENABLED } from './coldOpenReview';
 import { isCar, isBoat, isTransit, isPitchedView } from './modes';
@@ -1105,14 +1106,16 @@ export class GamePresentationRuntime {
           ? (typeof this.vectorMap.isPlayerTransitReady === 'function' && this.vectorMap.isPlayerTransitReady())
           : this.vectorMap.isPlayerBikeReady()
     );
+    const kind = byFerry ? 'ferry' : byBoat ? 'boat' : byTransit ? 'transit' : 'bike';
+    const glyphPx = glyphLengthPx(kind, this.camera.zoom, pitched, (player as { length?: number }).length);
     if (!meshReady && !fpsHidesRiderFx) {
-      if (byFerry) this.renderer.drawFerry?.(player, this.camera);
-      else if (byBoat) this.renderer.drawCar(player, this.camera);
-      else this.renderer.drawPlayerCar(player, this.camera);
+      const cos = Math.cos(player.angle), sin = Math.sin(player.angle), sample = 24;
+      const on = (dx: number, dy: number) => this.camera.worldToScreen(player.x + dx * sample, player.y + dy * sample);
+      drawVehicleGlyph(this.ctx, kind, glyphTransform(this.camera.worldToScreen(player.x, player.y), on(cos, sin), on(-sin, cos),
+        glyphPx));
     }
     if (!fpsHidesRiderFx) this.renderer.drawParticles(this.particles, this.camera);
     // The START tag keeps off the vehicle at every zoom: the mesh's own screen box, or the canvas glyph's.
-    const kind = byFerry ? 'ferry' : byBoat ? 'boat' : byTransit ? 'transit' : 'bike';
     let vehicleBox: ScreenBox | null = null;
     const meshBox = meshReady ? this.vectorMap.playerScreenBox?.(kind) ?? null : null;
     const rect = meshBox ? this.canvas.getBoundingClientRect() : null;
@@ -1123,8 +1126,7 @@ export class GamePresentationRuntime {
     }
     if (!vehicleBox) {
       const at = this.camera.worldToScreen(player.x, player.y);
-      const p = player as { length?: number; width?: number };
-      vehicleBox = glyphBox(at.x, at.y, (Math.max(p.length || 30, p.width || 12) / 2 * 1.35 + 3) * (this.camera.zoom || 1));
+      vehicleBox = glyphBox(at.x, at.y, glyphPx / 2 + 3);
     }
     this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
     // The tag marks where the ride begins; once under way it only floats (d18eca).

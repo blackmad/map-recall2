@@ -12,7 +12,7 @@ export type PatchScene = {
  */
 export type FlatDark = {kind: 'door' | 'basement'; x: number; y: number; z: number; w: number; h: number; bearing: number; /** outward, in the model's ground plane */ n: [number, number]};
 type V3 = [number, number, number];
-type Tri = {p: [V3, V3, V3]; n: V3; dark: boolean};
+type Tri = {p: [V3, V3, V3]; n: V3; dark: boolean; /** black to the eye, whatever its slot */ black: boolean};
 
 const CELL = 0.06, TOP = 8;
 /** Linear luminance under which a face reads as black in the game's light (#3a2f2a is 0.03, #46524d is 0.08). */
@@ -24,7 +24,8 @@ function triangles(scene: PatchScene, paint: boolean): Tri[] {
   const out: Tri[] = [];
   for (const g of scene.primitives) {
     const m = scene.materials[g.material], c = m?.baseColor ?? [1, 1, 1, 1], slot = String(m?.extras?.materialSlot ?? '');
-    const dark = !!m && !m.baseColorTexture && !m.unlit && c[3] > 0.9 && slot !== 'glass' && !/glass/i.test(m.name) && (paint || slot !== 'paint' && slot !== 'brick') && 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < DARK_LUMINANCE;
+    const black = !m || 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < DARK_LUMINANCE;
+    const dark = !!m && !m.baseColorTexture && !m.unlit && c[3] > 0.9 && slot !== 'glass' && !/glass/i.test(m.name) && (paint || slot !== 'paint' && slot !== 'brick') && black;
     const P = (i: number): V3 => [g.positions[3 * i], g.positions[3 * i + 1], g.positions[3 * i + 2]];
     for (let i = 0; i < g.indices.length; i += 3) {
       const a = P(g.indices[i]), b = P(g.indices[i + 1]), d = P(g.indices[i + 2]);
@@ -32,7 +33,7 @@ function triangles(scene: PatchScene, paint: boolean): Tri[] {
       const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
       const n: V3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n);
       if (l < 1e-6) continue;
-      out.push({p: [a, b, d], n: [n[0] / l, n[1] / l, n[2] / l], dark});
+      out.push({p: [a, b, d], n: [n[0] / l, n[1] / l, n[2] / l], dark, black});
     }
   }
   return out;
@@ -88,15 +89,19 @@ export function flatDarkPatches(scene: PatchScene, paint = false): FlatDark[] {
     for (const [k, t] of tris.entries()) { const d = Math.max(...offset(t)); fill(t, tx, tz, t0, y0, W, H, i => { depth[i] = base[i] ? Math.max(depth[i], d) : d; base[i] = 1; face[i] = k; }); }
     let filled = 0; for (const v of base) filled += v;
     if (filled * CELL * CELL < 0.12) continue;
+    // Offsets count from the group's first face. In a long row whose fronts turn half a degree, a leaf 20 m along then lies 17 cm "behind" and
+    // was missed, whatever was drawn on it. Such a piece is measured from the patch it stands on, and counts only when it is not black itself.
+    let back = Infinity, fore = -Infinity; for (const [i, on] of base.entries()) if (on) { back = Math.min(back, depth[i]); fore = Math.max(fore, depth[i]); }
     // what stands in front: up to 0.6 m off it is detail or a wall over the opening; up to 3 m off, facing either way, it hides the patch
     for (const t of all) {
       if (Math.abs(t.n[0] * nx + t.n[2] * nz) < 0.2) continue;
       const d = offset(t), far = Math.max(...d), near = Math.min(...d);
-      if (far < -0.03 || near > 3) continue;
+      const usual = far >= -0.03 && near <= 3;
+      if (!usual && (t.black || far < back || near > fore + 0.6)) continue;
       const s = t.p.map(p => p[0] * tx + p[2] * tz);
       if (Math.max(...s) < t0 || Math.min(...s) > t1) continue;
       const facing = t.n[0] * nx + t.n[2] * nz > 0;
-      fill(t, tx, tz, t0, y0, W, H, i => { if (far < depth[i] + 0.008) return; if (facing && near < 0.6) front[i] = 1; else hidden[i] = 1; });
+      fill(t, tx, tz, t0, y0, W, H, i => { if (far < depth[i] + 0.008) return; if (facing && (usual && near < 0.6 || !t.black && near < depth[i] + 0.6)) front[i] = 1; else if (usual) hidden[i] = 1; });
     }
     // connected pieces of the patch, detail included, so a rail does not cut a door in two
     const seen = new Uint8Array(W * H);
