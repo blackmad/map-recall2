@@ -851,7 +851,7 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - `check:band-steps`: 293 steps left on the four gate tiles, mostly a described house beside generic ones. The whole city has not been counted yet (`--all`).
 - `check:empty-bays`: 0363100012233580 (Kinkerstraat 86, claimed by two models) is in no cell; kinkerstraat-86-110 draws baked glass there, and a drainpipe
   stands in front of it. The three filled houses need tenants: Javastraat 99 is La Fucina (`unit-tenants.json` "missing").
-- `scripts/retail-ground/seethrough-bay-census.ts` (rooms behind cut glass) takes over five minutes for one busy tile: too slow for a gate.
+- `scripts/retail-ground/seethrough-bay-census.ts` (rooms behind cut glass) is slow: 34 and 69 s on David's Mac for the two tiles timed on 27 Dec (47 and 93 s before it remembered its sines); an earlier note had over five minutes for one busy tile. Nearly all of the rest is building the tile itself. Still too slow for a gate.
 - `check:hidden-houses`: 22 pands a model hides with ground nobody draws. Seen from above: whole small buildings at the Westerkerk tower's foot
   (0363100012174220, …174222) and De Mirandabad (…208430); wings at the Nationaal Holocaustmuseum (rear half), W139, Radion's yard and Pulitzer. The rest are
   models a few metres off their outline (ING House, EYE, Koivistokade 24, Klapmutsenveem 30). Add the part to the model, or stop hiding the pand.
