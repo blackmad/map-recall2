@@ -1,71 +1,96 @@
 {
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
-{
- "date": "2026-12-27",
- "title": "The Groote Museum gets its real front",
- "text": "Nine more buildings that looked wrong are rebuilt from street photos. The Groote Museum at Artis has its stone entrance, small windows and ivy. The navy yard's barracks curve without a blank patch. Also new: the glass corner on the Spuistraat, the blocks on Bos en Lommerplein and the balcony flats on the Kattenburgerstraat.",
- "where": [
-  4.912947,
-  52.365969
- ],
- "images": [
-  {
-   "src": "whats-new/2026-12-27-groote-museum-before.jpg",
-   "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, before",
-   "caption": "Groote Museum, Artis — Before",
-   "guard": {
-    "target": [
-     0.0,
-     0.0,
-     1.0,
-     0.5
-    ]
-   }
-  },
-  {
-   "src": "whats-new/2026-12-27-groote-museum-after.jpg",
-   "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, rebuilt",
-   "caption": "Groote Museum, Artis — After"
-  },
-  {
-   "src": "whats-new/2026-12-27-marine-barracks-before.jpg",
-   "alt": "The curved brick barracks of the old navy yard, before",
-   "caption": "Marine barracks, Kattenburg — Before",
-   "guard": {
-    "target": [
-     0.0,
-     0.0,
-     1.0,
-     0.51
-    ]
-   }
-  },
-  {
-   "src": "whats-new/2026-12-27-marine-barracks-after.jpg",
-   "alt": "The curved brick barracks of the old navy yard, rebuilt",
-   "caption": "Marine barracks, Kattenburg — After"
-  },
-  {
-   "src": "whats-new/2026-12-27-spuistraat-corner-before.jpg",
-   "alt": "The glass and concrete corner building on the Spuistraat, before",
-   "caption": "Spuistraat corner — Before",
-   "guard": {
-    "target": [
-     0.28,
-     0.0,
-     0.44,
-     0.5
-    ]
-   }
-  },
-  {
-   "src": "whats-new/2026-12-27-spuistraat-corner-after.jpg",
-   "alt": "The glass and concrete corner building on the Spuistraat, rebuilt",
-   "caption": "Spuistraat corner — After"
-  }
- ]
-},
+    {
+      "date": "2026-12-27",
+      "title": "Stories you can follow",
+      "text": "Every story in the city was read again with one question: would a visitor understand it without the article behind it? About 1,550 were rewritten in plain words, with the main point first and people and old words explained, and about 400 dull details are gone. In Dutch, every story is now properly written.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-clear-stories-before.jpg",
+          "alt": "The card of Leidsegracht 106 says that the corner acts as a bookend and that number 104 was hung from it",
+          "caption": "Leidsegracht 106 — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.695,
+              0.385,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-clear-stories-after.jpg",
+          "alt": "The same card says that number 104 next door was sinking too and was fastened to this house to hold it up",
+          "caption": "Leidsegracht 106 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The Groote Museum gets its real front",
+      "text": "Nine more buildings that looked wrong are rebuilt from street photos. The Groote Museum at Artis has its stone entrance, small windows and ivy. The navy yard's barracks curve without a blank patch. Also new: the glass corner on the Spuistraat, the blocks on Bos en Lommerplein and the balcony flats on the Kattenburgerstraat.",
+      "where": [
+        4.912947,
+        52.365969
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-groote-museum-before.jpg",
+          "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, before",
+          "caption": "Groote Museum, Artis — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-groote-museum-after.jpg",
+          "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, rebuilt",
+          "caption": "Groote Museum, Artis — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-marine-barracks-before.jpg",
+          "alt": "The curved brick barracks of the old navy yard, before",
+          "caption": "Marine barracks, Kattenburg — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-marine-barracks-after.jpg",
+          "alt": "The curved brick barracks of the old navy yard, rebuilt",
+          "caption": "Marine barracks, Kattenburg — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-spuistraat-corner-before.jpg",
+          "alt": "The glass and concrete corner building on the Spuistraat, before",
+          "caption": "Spuistraat corner — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.44,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-spuistraat-corner-after.jpg",
+          "alt": "The glass and concrete corner building on the Spuistraat, rebuilt",
+          "caption": "Spuistraat corner — After"
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "title": "Carré, the Rode Hoed and Kinkerstraat look like themselves",
@@ -157,6 +182,35 @@
           "src": "whats-new/2026-12-27-street-fronts-stair-after.jpg",
           "alt": "The same flats with stair glass over a door with glass on both sides, and long balconies on either side",
           "caption": "Bos en Lommer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "2,000 buildings in their own colour",
+      "text": "The 4,000 rule-drawn buildings you pass most were compared with their street photos, one by one. About 2,000 stood in the wrong colour: white and cream fronts were drawn in brown brick, brown ones in red. They have their own now, and plastered fronts are smooth.",
+      "where": [
+        4.90654,
+        52.36066
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-wall-colours-before.jpg",
+          "alt": "A row of houses on the Sarphatistraat in brown and red brick, before",
+          "caption": "Sarphatistraat — Before",
+          "guard": {
+            "target": [
+              0.52,
+              0.02,
+              0.46,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-wall-colours-after.jpg",
+          "alt": "The same row in smooth cream plaster, as on the street, after",
+          "caption": "Sarphatistraat — After"
         }
       ]
     },
@@ -1478,35 +1532,6 @@
           "src": "whats-new/2026-12-26-calm-beds-after.jpg",
           "alt": "The same planted bed, and below it the same view with far fewer red dots",
           "caption": "Junction at the OLVG hospital in West — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-27",
-      "title": "2,000 buildings in their own colour",
-      "text": "The 4,000 rule-drawn buildings you pass most were compared with their street photos, one by one. About 2,000 stood in the wrong colour: white and cream fronts were drawn in brown brick, brown ones in red. They have their own now, and plastered fronts are smooth.",
-      "where": [
-        4.90654,
-        52.36066
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-27-wall-colours-before.jpg",
-          "alt": "A row of houses on the Sarphatistraat in brown and red brick, before",
-          "caption": "Sarphatistraat — Before",
-          "guard": {
-            "target": [
-              0.52,
-              0.02,
-              0.46,
-              0.56
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-27-wall-colours-after.jpg",
-          "alt": "The same row in smooth cream plaster, as on the street, after",
-          "caption": "Sarphatistraat — After"
         }
       ]
     },
