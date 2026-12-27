@@ -10,6 +10,24 @@ export function onKnownGround<T extends { lng: number; lat: number }>(things: re
 }
 
 /**
+ * The ground's height under each of a layer's things, asked once: a layer that rebuilds every 15 m asked three times a
+ * thing a rebuild, a third of all its work in a ride (2026-12-27). Only a known height is kept. The layer calls `reset`
+ * when the ground says that it changed (refreshGroundBases), as a thing that stands still would keep its height until then.
+ */
+export class GroundHeights {
+  private held = new WeakMap<object, number>();
+  reset(): void { this.held = new WeakMap(); }
+  at(thing: { lng: number; lat: number }, base: GroundBase): number | undefined {
+    const known = this.held.get(thing);
+    if (known !== undefined) return known;
+    const h = base?.([thing.lng, thing.lat]) ?? NaN;
+    if (!Number.isFinite(h)) return undefined;
+    this.held.set(thing, h);
+    return h;
+  }
+}
+
+/**
  * Asks again for the things a layer left out. The arriving ground does not always ask for a rebuild: on a phone the last
  * relief lands after the last `refreshGroundBases`, and the Van Houweningenstraat stayed without one car (2026-12-22).
  * `check` after every rebuild with the things that should have been drawn; `again` runs once some left-out one has a height.
