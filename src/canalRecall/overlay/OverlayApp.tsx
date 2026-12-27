@@ -28,7 +28,8 @@ import {
   TRAVEL_ICONS,
   VIEW_ICONS,
 } from './enamelIcons.tsx';
-import { chooseRideView, rideViewNow, viewTilts, type RideView } from './rideViews.ts';
+import { isPhoneScreen } from '../engine/fpsCamera.ts';
+import { chooseRideView, rideViewNow, rideViewsOn, viewTilts, type RideView } from './rideViews.ts';
 import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
@@ -294,10 +295,11 @@ const travelChoices = (t: Translate): Choice<CanalPreferences['travelMode']>[] =
   { value: 'transit', title: t('setup.travel.transit') },
 ];
 
-const viewChoices = (t: Translate): Choice<RideView>[] => [
+const viewChoices = (t: Translate, phone = isPhoneScreen()): Choice<RideView>[] => [
   { value: 'north', title: t('setup.view.north'), hint: t('setup.view.northHint') },
   { value: 'heading', title: t('setup.view.heading'), hint: t('setup.view.headingHint') },
-  { value: 'chase', title: t('setup.view.chase'), hint: t('setup.view.chaseHint') },
+  // A phone's chase looks down from aside (engine/aboveView.ts).
+  phone ? { value: 'chase', title: t('setup.view.above'), hint: t('setup.view.aboveHint') } : { value: 'chase', title: t('setup.view.chase'), hint: t('setup.view.chaseHint') },
   { value: 'close', title: t('setup.view.close'), hint: t('setup.view.closeHint') },
   { value: 'fps', title: t('setup.view.saddle'), hint: t('setup.view.saddleHint') },
 ];
@@ -305,7 +307,7 @@ const viewChoices = (t: Translate): Choice<RideView>[] => [
 /** The view, in route setup and in the ride's settings: the flat maps and every rider camera (rideViews.ts). */
 function ViewRow({ name, prefs, onChange }: { name: string; prefs: CanalPreferences; onChange: (viewMode: CanalPreferences['viewMode']) => void }) {
   const t = useT();
-  const options = viewChoices(t);
+  const offered = rideViewsOn(), options = viewChoices(t).filter(option => offered.includes(option.value));
   const value = rideViewNow(prefs.viewMode);
   return (
     <ChoiceRow

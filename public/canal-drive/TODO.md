@@ -17,12 +17,23 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
 
-Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once `/phone-test` on a real iPhone has ridden `chase`, `close`, `fps` and `chase` again (after PRs 941 and 944 are live), and the low view has no more slow frames, no longer stalls and no lower final sharpness than `chase`. David picked the view itself (first-floor height) on 26 Dec. Riders who chose a view keep it. Also
+Since 27 Dec the phone's `chase` is the tilted view from above (HISTORY "The phone's view from above shows the fronts"), which draws less than half of the old one: ask David which of the two should open first before changing it. Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once `/phone-test` on a real iPhone has ridden `chase`, `close`, `fps` and `chase` again (after PRs 941 and 944 are live), and the low view has no more slow frames, no longer stalls and no lower final sharpness than `chase`. David picked the view itself (first-floor height) on 26 Dec. Riders who chose a view keep it. Also
 left: look at the IJ ferry in it (its distance is worked out, not seen), and the `applyAerialPower` line under the Bright light below, which holds for this view too.
 
 ## House fronts on the Prinsengracht near the Amstelveld (P3, 2026-12-26)
 
 At 52.362893,4.888017 heading 317, read against the 2025 street photo: the dark house with the high steps has a flat black hole for a door and a plain white cornice (the photo shows hoist beams), and the orange house beside it has a nearly blank white ground floor. Also check which house carries the white bay window. No one has these yet.
+
+## Buildings look flat on phones: what is left (P1, 2026-12-27) — HISTORY "Hand-made buildings keep their colours on phones"
+
+David (27 Dec): buildings look flatter on the iPhone than on a computer. In order of how much they show, at the same camera:
+- **Window glass:** phones paint it dark; `?windowSdf=1&farWindows=1&homeRooms=0` draws glass with the sky in it. Off until timed on the iPhone ("With real windows" in `/phone-test`, thread "Keep the game fast and responsive").
+- **Sun shadows:** at the iPhone's 32 to 38 frames a second the detail governor's rule switches them off about 14 s into a ride, for good, because shadows are the only step left since phones keep one pixel a point
+  (worked out by replaying those rates, not seen on the phone). "With shadows all the way" in `/phone-test` measures what keeping them costs.
+- **Sharpness:** one pixel a point; left alone, it was the fix for stutter.
+- **Window depth (every device):** an ordinary house's windows are painted on the wall, 0 cm deep, so nothing moves as you pass (David, 27 Dec: "the windows aren't inset enough?"). In work.
+- **French balconies (every device):** one flat railing 34 cm before the wall with no sides (`facadeExtras.ts` `julietAt`; David, 27 Dec: "100% flat?"). In work.
+- **Thin gable ornaments and hoist beams** break into loose dots at one pixel a point (Van Ostadestraat, `look/thinFade.ts`).
 
 ## Golden hour and night: what is left (P3, 2026-12-26) — HISTORY "Golden hour and night"
 

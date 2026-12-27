@@ -8,6 +8,58 @@
 - **More** is on every card that has more to tell. It opens the card upwards: the told fact first, then the rest, then the link. Pull down or tap to close.
 - **Tried and dropped:** sentences straight on the picture without a plate (the street behind is never dark enough everywhere), coloured toy buttons, houses on a slab of their street (David: "why is it drawing it with the ground?").
 
+## Hand-made buildings keep their colours on phones (2026-12-27)
+
+David (27 Dec): "the buildings look flatter on iphone than on desktop for some reason?" Compared at the same camera in a phone-sized page, one difference at a time (Van Ostadestraat, Da Costakade).
+- **A bug, fixed here:** since 26 Dec phones free a model's level when it is left (`_giveBackSpare`). A model that went back to the level still dissolving out had that level freed by the end of its own dissolve, and its
+  colours, normals and materials were already gone from the page's memory, so the graphics chip got empty lists and the building drew as one flat blue shape. The Oranjekerk did in nearly every load. `_swapLevelNow` now takes the
+  level out of the spare's place first (`levelSwapBack.test.ts`). Costs nothing: the level it leaves is freed as before.
+  Counted at eight places in a phone-sized page: 2 of 232 models on show were empty before (Oranjekerk, Afrikahuis), 0 of 238 after.
+- **Left, in TODO:** windows are painted dark on phones (`?windowSdf=1` draws real glass), and the governor drops the sun shadows for good in a slow ride. Both wait for a timed ride on the iPhone.
+- **Hardly shows:** the contact shade in corners (`?contactAo=1`).
+## Rooms, far houses and pavement things cost a ride less (2026-12-27)
+
+What still held up a frame in the lab's phone-size saddle ride of 22 s, once models came in steps and no shader was built late: 258 blocks over 16 ms, 66 over 33.
+- **Rooms behind hand-made shop glass** (`blockFace/shopRoomTris.ts`, `shopProps/coplanar.ts`, `kitRetail/bespokeRoomsThree.ts`): furnishing one part took up to 80 ms, most of it looking for faces in one plane. The same tests now run on plain numbers, a pass only asks about faces that moved, a colour is toned once, and the frame is handed back every 4 ms instead of 12. All 27 street chunks with such rooms (166 openings, 108,000 triangles) come out the same to the bit, in half the time; the longest slice went from 103 to 41 ms.
+- **Far houses on phones are split by world cell** (`coarseSplit.ts`, on for desktops since November). Eight houses arriving made the page hand 6,800 to the worker again, 61 ms each time; now 9 to 22. The parts off the screen are neither uploaded nor drawn: at the two phone views of `perf:quick` 14 and 21 MB less graphics memory, 4 and 7 % fewer triangles, 8 and 9 more draws. `?coarseSplit=0` goes back.
+- **Greens, posts, bins, lights and terraces** are rebuilt every 15 m. Each asked the ground's height three times a thing and worked out its place again; `GroundHeights` keeps a known height until the ground says that it changed. 0.9 s of work a ride became 0.35. The merged terraces take their normals from the model instead of working them out per rebuild.
+- **The farthest tree models** and the shadows' are made while the game loads, not at the first tree that needs one (up to 27 ms).
+- **After:** 233 blocks over 16 ms, 53 over 33. Garbage collection is still the longest single stop in Chromium (Safari's differs); `planWayDecks` (70 ms once) and the garden of lizards come next.
+- **The phone test** rides two more stretches from the saddle: with real windows (`windowSdf=1&farWindows=1`) and with shadows held on (`governor=0`), because David asked why buildings look flatter there. A layer may also hand it a shading to switch off and on in the same view (`__canalPhoneTestSwitches`, `phoneTest/parts.ts`): a cost of one ms shows there, not between two rides.
+
+## No shader is built inside a frame any more (2026-12-27)
+
+A ride at phone size built seven or eight shaders inside a frame, each at the first sight of something: a bike rack, a far bike, a hedge, a bed's soil, a market's roof and signs, the cruise boat's booth and glass, a road stand-in, the ring and beam of a lit landmark. Together with the first upload one of them held the picture for 0.12 s.
+- **Fix** (`rendererShared/lateParts.ts`, `?lateParts=0` off): a layer names the root under which things may appear mid-ride (`lateRoot`). A mesh there whose shader is not built yet stays out of the picture until it is, then comes back and the shadows are drawn again. A mesh that has been drawn is never taken out. `whenIdle` waits for held meshes, so test pictures are whole.
+- **Counted:** 8 and 7 in-frame shader builds in two rides before, 0 and 0 after.
+- **The planting's leaf picture** (0.08 s, `leafAtlas`) is drawn while the game loads, not at the first bed.
+- **A new layer** that adds meshes during a ride only needs `lateRoot`.
+
+## Hand-made buildings arrive in small steps (2026-12-27)
+
+David's second ride of the stutter test on his iPhone: 39 and 32 frames a second (23 before), 11 and 38 pauses. From the saddle the costliest named cause was a hand-made building that arrives: 1.4 s to make ready and 0.8 s to add in a 25 s ride.
+- **A piece at a time.** Between the download and the picture a model gets its look, its foot, its panes and one mesh per material; a street chunk also its rooms and its own vertices per house. That ran as one block. While someone rides it is now cut into steps within the page's work budget for a frame (`landmarks/arrivalTurns.ts`, `_inTurns`; the budget is the ground's, `frameBudget.ts`). Behind the loading screen nothing waits.
+- **Giving each house of a chunk its own vertices** moved out of the frame that adds the chunk.
+- **Less work, same result to the bit** (154 models and 108 furnished rooms compared with the version before): vertices are read straight from their arrays instead of through three's accessors (`landmarks/vertexRead.ts`), pane corners are matched by number instead of by text, and `separateRoomFaces` looks only at faces on nearly the same plane.
+- **Measured** (saddle ride at phone size, Chromium, no picture drawn): blocks over 16 ms 79 -> 31, the longest single add 90 -> 32 ms. The models arrive as early as before (middle one 281 -> 256 ms after it is asked for).
+- **The phone test names what its unnamed slow frames are made of** (`rest` in `phoneTest/why.ts`: our work, the thread held by something unmarked, plain waiting, how many in a row). The parts ride averages the middle half of 15 rounds, because Safari's clock gives whole ms.
+- **Found on the way:** at 60 Hz every ordinary frame counted as a long one of the 25 ms class (16.67 is exactly 25 minus half a period), `countsAt` in `hitchClassify.ts`.
+## The phone's view from above shows the fronts (2026-12-27)
+
+- **Why:** David: "Be more 3/4 Diablo view to show off the buildings?", "Maybe turn with you some? Idk something to show off the geometry we are fighting to load". He picked "Turns partly" from three clips of one ride.
+- **The view** (`engine/aboveView.ts`): a phone's `chase` hangs over 46 m of street instead of over the district, tilted 52 degrees, and looks up to 45 degrees aside of the way ahead. The first metres and the street 22 m ahead must stay clear of houses, so in a narrow street it looks nearly along it, tilted 64.
+- **Turning:** it keeps its side while that is clear and picks the next one with the least turning of the picture; at most 40 degrees a second. camera.js asks the engine for its rotation (`turnView`), so the small map, the names and the arrows turn with it. Its check on houses runs four times a second (median 0, 95 % under 0.4 ms a frame in the cloud).
+- **A fixed angle** hid the rider behind houses in 180 of 306 frames on that ride (Keizersgracht, Wolvenstraat, Herengracht), this one in 4. Street trees can still stand before the bike; its yellow outline shows through.
+- **Cost** at phone size against the old high chase, five settled spots: 57-70 % fewer triangles, 53-65 % fewer draws, 27-40 % less graphics memory. Counts, not times.
+- **Zoom:** a ride set up on the route screen starts at the saved map zoom (0.65 by default), one opened by a link at the window's own (0.2 on a phone). The view counts only pinching during the ride (`abovePinch`); before that, rides from the route screen opened over 20 m of street instead of 46.
+- `?above=0` brings the old high chase back. Computers and tablets are unchanged. The boat is drawn near its own size there. The IJ ferry, tram and metro: the ferry is not looked at, tram and metro keep the high view.
+
+## The phone's flat map is always north up (2026-12-27)
+
+- **Why:** David: "I think phone top down should be north up".
+- **What:** a phone (`isPhoneScreen`) reads the view "Heading up", saved or new, as "North up" (`viewModeOnScreen`, game/preferences.ts), and the View row leaves that choice out (`rideViewsOn`). Computers and tablets keep both. The 3D views still turn with the rider.
+- **Checked** on a phone-sized page with "Heading up" saved: at three headings the map stays at 0 degrees and the bike turns; before, the map turned with it.
+
 ## The phone test compares the views (2026-12-26)
 
 - **Why:** a low camera behind the bike is to become the start on phones, but only if it rides no worse than the high one (rule agreed before measuring: share of slow frames and longest stall).
@@ -334,6 +386,17 @@ David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a se
 - **Walls:** the eye never passes one. It steps up to 1 m aside towards the road (`followSide`), then moves in and down onto the rider. On 110 spots along the streets west of the Westerkerk the bike stayed in view at 109, at full distance at 93.
 - **Switch:** the View row (route setup and ride settings) lists all five views (`overlay/rideViews.ts`); tilt and spin show only where they do something.
 - **Not the default yet** (`PHONE_CAM_DEFAULT`): the game still runs out of memory on that iPhone, so the view is measured there first. `?phoneCam=close` opens in it.
+
+## Shorter frames on phones (2026-12-27)
+
+David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
+- **Free Ride sorted every street name of the city in every frame.** `_freeRideLabelCandidates` made a new empty map each time, which `StreetLabelCandidates` read as changed knowledge. Now one map for good (`freeRideLabels.test.ts`).
+- **Names on the map:** the canvas is measured once a frame, not once a name; the address is read once; a point more than a screen outside the view asks no ground height. With the fix above the names cost about a third of what they did a frame (Chromium, 22 s ride).
+- **One sharpness for the ride on phones:** one pixel a point, never stepped. Before, 1.25 fell to 0.75 within 20 s, with a pause at each step (up to 319 ms on the iPhone), and the coarser picture was no faster. Shadows may still be switched off, which rebuilds nothing.
+- **The lizards at the Leidseplein** find their shared corners by number instead of by text (a third of their build time saved, same mesh), and street objects off the screen are no longer drawn (the lizards alone are 55,000 triangles).
+- **The phone test** ("It stutters: find out why") now stands still twice and draws the view without each part in turn (`phoneTest/parts.ts`), because most of the iPhone's time had no name: Safari has no timer for the graphics chip.
+- **Found on the way:** `check:bundles-fresh` skipped the four bundles built by `esbuild-ride-bundle.mjs`, so a stale `game-presentation.bundle.js` passed. It covers them now.
+
 ## The pavement reaches the quay beside a bridge (2026-12-26)
 
 David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, BRU0038; also visible at the Bloemgracht): a pale wedge between the pavement and the quay's stone edge at a bridge's foot.

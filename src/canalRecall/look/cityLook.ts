@@ -1321,8 +1321,10 @@ export function setSlotAttributes(THREE: any, geometry: any, slot: MaterialSlot,
     return same;
   }
   geometry.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array(n).fill(layer), 1, false));
-  const tints = new Uint8Array(n * 4);
-  for (let i = 0; i < n; i++) tints.set(tint, i * 4);
+  // One vertex's four bytes as one number: a call a vertex cost a tenth of an arriving model.
+  const tints = new Uint8Array(n * 4), one = new Uint8Array(4);
+  one.set(tint);
+  new Uint32Array(tints.buffer).fill(new Uint32Array(one.buffer)[0]);
   geometry.setAttribute('tint', new THREE.BufferAttribute(tints, 4, true));
   return true;
 }
