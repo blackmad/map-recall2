@@ -19,12 +19,15 @@ import {rows} from './rows.ts';
 
 const OUT = 'public/canal-drive/building-types', publish = process.argv.includes('--publish'), STRETCH = 0.12, OURS = 'twins-';
 const list = JSON.parse(fs.readFileSync(path.join(OUT, 'instances.json'), 'utf8')) as RuntimeInstance[], others = list.filter(i => !i.area?.startsWith(OURS)), taken = new Set(others.map(i => i.pand));
+// a building type has no live shop: a house with one keeps its own front
+const shops = new Set((JSON.stringify(JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-anchors.json', 'utf8'))).match(/0363100\d{9}/g)) ?? []);
 const all = rows.flatMap(r => r.twins.map(t => ({...t, row: r}))), found = await findPands(all.map(t => normId(t.pand)));
 const units = new Map<string, () => ReturnType<typeof unitOf>>(), placed: RuntimeInstance[] = [], wrong: string[] = [];
 for (const t of all) {
   const d = designs.find(x => x.id === t.row.design), fp = found.get(normId(t.pand)), name = `${t.row.design} ${t.no ?? t.pand}`;
   if (!d) throw new Error(`no design ${t.row.design}`);
   if (!fp) { wrong.push(`${name}: not in the building tiles`); continue; }
+  if (shops.has(t.pand)) { wrong.push(`${name}: holds a live shop`); continue; }
   if (taken.has(t.pand)) { wrong.push(`${name}: placed already`); continue; }
   taken.add(t.pand);
   const mid = {x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length};
@@ -45,6 +48,12 @@ for (const t of all) {
   const unit = ['twin', d.id, ground, ...(t.tint ? [t.tint.slice(1)] : []), ...(t.mirror ? ['mirror'] : [])].join('__');
   units.set(unit, () => unitOf(d, ground, t.mirror, t.tint));
   placed.push({pand: t.pand, unit, anchor: [+at[0].toFixed(8), +at[1].toFixed(8)], northOffsetDegrees: +((bearing + 180) % 360).toFixed(3), scale: [+sx.toFixed(4), 1, 1], variant: 'brick', groundAltitudeMetres: 0, area: t.row.area});
+}
+// one ground height serves one area, so a long street becomes several
+for (const area of new Set(placed.map(i => i.area))) {
+  const list = placed.filter(i => i.area === area), far = (p: RuntimeInstance, q: RuntimeInstance) => Math.hypot((p.anchor[0] - q.anchor[0]) * 67900, (p.anchor[1] - q.anchor[1]) * 111300);
+  const end = list.reduce((m, i) => far(i, list[0]) > far(m, list[0]) ? i : m, list[0]), AREA_M = 70;
+  for (const i of list) i.area = `${area}-${Math.floor(far(i, end) / AREA_M) + 1}`;
 }
 let bytes = 0;
 const old = fs.readdirSync(OUT).filter(x => x.startsWith('twin__'));

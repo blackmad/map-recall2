@@ -1,8 +1,11 @@
-/** Which houses take which design: one row per street side, so that a row shares one ground height (`area`). */
+/** Which houses take which design: one row per street side, so that a row shares its ground height (`area`; place.ts cuts long ones up). */
 import type {Twin} from './house.ts';
 
 export interface Row {area: string; design: string; twins: Twin[]}
 const row = (area: string, design: string, ...twins: Twin[]): Row => ({area, design, twins});
+
+/** Houses by the last six digits of their number in the register, an m behind the mirrored ones. */
+const sisters = (area: string, design: string, ground: string, list: string): Row => row(area, design, ...list.split(' ').map(q => ({pand: `0363100012${q.slice(0, 6)}`, ground, mirror: q.endsWith('m')})));
 
 export const rows: Row[] = [
   row('twins-blasiusstraat-4', 'iron-middle',
@@ -17,7 +20,15 @@ export const rows: Row[] = [
   row('twins-blasiusstraat-48', 'timber-gable', {no: '48', pand: '0363100012160005', ground: 'home', mirror: true}, {no: '50', pand: '0363100012152636', ground: 'home'}, {no: '52', pand: '0363100012155923', ground: 'home', mirror: true}),
   row('twins-blasiusstraat-48', 'narrow-courses', {no: '54', pand: '0363100012156541', ground: 'stone', mirror: true}, {no: '56', pand: '0363100012079691', ground: 'stone'}),
   row('twins-blasiusstraat-48', 'plain-key',
-    {no: '58', pand: '0363100012157057', ground: 'pui'}, {no: '60', pand: '0363100012159983', ground: 'home'}, {no: '62', pand: '0363100012158872', ground: 'pui'}, {no: '64', pand: '0363100012164233', ground: 'home', mirror: true}, {no: '66', pand: '0363100012166470', ground: 'pui'}),
+    {no: '58', pand: '0363100012157057', ground: 'pui'}, {no: '60', pand: '0363100012159983', ground: 'home'}, {no: '64', pand: '0363100012164233', ground: 'home', mirror: true}),
   row('twins-huidekoperstraat', 'white-bay-pointed', {no: '4', pand: '0363100012177798'}, {no: '6', pand: '0363100012177799'}, {no: '8', pand: '0363100012177807'}, {no: '14', pand: '0363100012177804'}, {no: '16', pand: '0363100012177803'}, {no: '18', pand: '0363100012171231'}),
   row('twins-huidekoperstraat', 'white-bay-round', {no: '10', pand: '0363100012177806'}, {no: '12', pand: '0363100012177805'}),
+  sisters('twins-west-1', 'red-canted-bay', 'home', '061605 104585 092136 088468m 130362 120147m 083685m 080040m 074189m'),
+  sisters('twins-west-1', 'red-flat-windows', 'home', '116589'),
+  sisters('twins-west-2', 'two-broad-windows', 'home', '145046m 097019m 138456m 091667m 099328 114413'),
+  sisters('twins-west-3', 'pointed-loggia', 'home', '148864 118806 090746 128123 093179 070395 110215 124138 095308 118854 153966 144890 140948'),
+  sisters('twins-west-3', 'round-bay', 'home', '108809 139316 112286'),
+  sisters('twins-west-4', 'orange-broad-window', 'home', '123814 154605 146298 086919 135157 113125m 111963m 065162m 151402 075241m 110363m'),
+  sisters('twins-zuid-1', 'stair-strips', 'porch', '109503 071213 104356 116068 106569 088374m 144435 086366m 117514m 094633m 122195 108474m 061272 102907 153948 074575'),
+  sisters('twins-west-7', 'three-and-squares', 'home', '132925 065552 072723 078140 067737 105427 084431 076190 078900 114087'),
 ];

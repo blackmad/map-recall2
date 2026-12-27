@@ -8,7 +8,9 @@ design once.
 1. `photos.ts <ids.json> <photo dir> [--shard=0/4]`: a straight photo of each front, 40 px a metre, the pavement at the foot.
    Four processes do 2 to 3 houses a second. Run it again to go on.
 2. `features.py <photo dir> <feature dir>`: what a free picture model sees in every 0.4 m of wall (EfficientNetV2-S, 7 a second).
-3. `search.py <facts.json> <feature dir> <pairs.json>`: the pairs that look alike, with a score, also mirrored.
+3. `search.py <facts.json> <feature dir> <pairs.json>`: the pairs that look alike, with a score, also mirrored. Neighbours within
+   60 m are always compared.
+4. `groups.py <facts.json> <pairs.json> <groups.json>`: the pairs joined into groups by the table below, with who is mirrored.
 
 What a score is worth, looked at by eye on 27 December 2026:
 

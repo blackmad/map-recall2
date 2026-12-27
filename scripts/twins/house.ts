@@ -23,7 +23,7 @@ export interface Design {
   id: string; /** where it was first drawn from */ from: string;
   /** width of the house, and its left edge and the pavement on the photo */
   W: number; left?: number; base?: number; /** the roof edge on the photo */ e: number; /** how far the house runs back */ deep?: number; /** roof: how much it rises and leans */ roof?: Pt;
-  tints?: Partial<Record<Col, string>>;
+  tints?: Partial<Record<Col, string>>; /** another material behind a colour, such as tiles for `slate` */ slots?: Partial<Record<Col, Slot>>;
   draw: (h: House) => void;
   /** the pavement storey, by name; a house picks one */
   grounds: Record<string, (h: House) => void>;
@@ -54,8 +54,8 @@ export class House {
     }
   }
   /** Curtains against the glass, another way from window to window: drawn aside, half drawn, or none. */
-  private curtains(t: number, w: number, sill: number, head: number) {
-    const kind = Math.abs(Math.round(t * 7 + sill * 3)) % 5, a = t - w / 2 + 0.13, z = t + w / 2 - 0.13, y0 = sill + 0.14, y1 = head - 0.13, o = -0.208, d = (z - a) * (kind === 1 ? 0.42 : 0.2);
+  private curtains(t: number, w: number, sill: number, head: number, o = -0.208) {
+    const kind = Math.abs(Math.round(t * 7 + sill * 3)) % 5, a = t - w / 2 + 0.13, z = t + w / 2 - 0.13, y0 = sill + 0.14, y1 = head - 0.13, d = (z - a) * (kind === 1 ? 0.42 : 0.2);
     if (kind > 2) return;
     if (kind < 2) { this.p.face(rect(a, a + d, y0, y1), [], o, CURTAIN); this.p.face(rect(z - (kind === 1 ? d / 2 : d), z, y0, y1), [], o, CURTAIN); }
     else this.p.face(rect(a, z, y1 - (y1 - y0) * 0.24, y1), [], o, CURTAIN);
@@ -95,11 +95,47 @@ export class House {
     if (o.bar) p.box(t0, t1, bar - f / 2, bar + f / 2, -0.19, -0.08, fr);
     for (const [n, a, z] of [[o.cols ?? 1, y0, bar], [o.tops ?? 1, bar, y1 - (o.arch ? o.arch * 0.35 : 0)]]) for (let i = 1; i < n; i++) { const x = t0 + (t1 - t0) * i / n; p.box(x - 0.03, x + 0.03, a, z, -0.19, -0.1, fr); }
   }
+  /** A white timber window of the 1920s, nearly flush: uprights at `posts`, a bar at `bar`, and `small` lights over it in every part. */
+  casement(t0: number, t1: number, y0: number, y1: number, o: {posts?: number[]; bar?: number; /** uprights that stop at the bar */ low?: number[]; small?: number; frame?: Col; sill?: Col; f?: number} = {}) {
+    const {p} = this, fr = o.frame ?? FRAME, f = o.f ?? 0.09, D = -0.06, B = -0.16, cuts = [t0, ...(o.posts ?? []), t1], top = o.bar ?? y1;
+    this.holes.push(rect(t0, t1, y0, y1));
+    p.face(rect(t0, t1, y0, y1), [], B, 'glass');
+    const lights: Pt[][] = [];
+    for (let i = 0; i + 1 < cuts.length; i++) {
+      const a = cuts[i] + (i ? f / 2 : f), z = cuts[i + 1] - (i + 2 < cuts.length ? f / 2 : f), low = [a - f / 2, ...(o.low ?? []).filter(t => t > a && t < z), z + f / 2];
+      for (let k = 0; k + 1 < low.length; k++) lights.push(rect(low[k] + f / 2, low[k + 1] - f / 2, y0 + f, o.bar ? top - f / 2 : y1 - f));
+      if (o.bar) { lights.push(rect(a, z, top + f / 2, y1 - f)); for (let k = 1; k < (o.small ?? 1); k++) { const t = a + (z - a) * k / o.small!; p.box(t - 0.018, t + 0.018, top, y1 - f, B, D - 0.03, fr); } }
+    }
+    p.slab(rect(t0, t1, y0, y1), B, D, fr, lights, {rim: false});
+    p.box(t0 - 0.05, t1 + 0.05, y0 - 0.09, y0, -0.1, 0.06, o.sill ?? SILL);
+    this.curtains((t0 + t1) / 2, t1 - t0, y0, o.bar ?? y1, B + 0.01);
+  }
+  /** A bay on canted sides: its plan as [along, out] from left to right, white boards below each window. */
+  bay(plan: Pt[], floors: {sill: number; head: number; bar?: number}[], o: {foot: number; top: number; boards?: Col; wall?: Col; between?: Col; posts?: number}) {
+    const {p} = this, boards = o.boards ?? FRAME;
+    const strip = (y0: number, y1: number, c: Col, d = 0) => { for (let i = 0; i + 1 < plan.length; i++) p.quad([plan[i][0], y0, plan[i][1] - d], [plan[i + 1][0], y0, plan[i + 1][1] - d], [plan[i + 1][0], y1, plan[i + 1][1] - d], [plan[i][0], y1, plan[i][1] - d], c); };
+    const cap = (y: number, up: boolean, c: Col, d = 0) => { for (let i = 1; i + 1 < plan.length; i++) { const q = [plan[0], plan[i], plan[i + 1]].map(([t, u]): [number, number, number] => [t, y, u + d]); p.tris(up ? q : [q[0], q[2], q[1]], c); } };
+    let y = o.foot;
+    for (const v of floors) {
+      if (v.sill - y > 0.02) strip(y, v.sill, y === o.foot ? boards : o.between ?? o.wall ?? boards);
+      strip(v.sill, v.head, 'glass', 0.05);
+      for (let i = 0; i + 1 < plan.length; i++) {
+        const [a, b] = [plan[i], plan[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = l > 1.4 ? o.posts ?? 3 : 1, at = (u: number): Pt => [a[0] + (b[0] - a[0]) * u / l, a[1] + (b[1] - a[1]) * u / l];
+        const bar = (u0: number, u1: number, y0: number, y1: number) => { const [q, r] = [at(u0), at(u1)]; p.quad([q[0], y0, q[1]], [r[0], y0, r[1]], [r[0], y1, r[1]], [q[0], y1, q[1]], boards); };
+        for (let k = 0; k <= n; k++) bar(Math.max(0, l * k / n - 0.06), Math.min(l, l * k / n + 0.06), v.sill, v.head);
+        for (const h of [v.sill, v.head - 0.1, ...(v.bar ? [v.bar] : [])]) bar(0, l, h, h + 0.1);
+      }
+      y = v.head;
+    }
+    strip(y, o.top, o.wall ?? boards); cap(o.top, true, FLAT); cap(o.foot, false, boards);
+  }
   /** An opening's sides, facing into it (building types draw one side of a triangle only). */
   private cheeks(ring: Pt[], from: number, to: number, c: Col) {
     const turn = ring.reduce((v, q, i) => { const n = ring[(i + 1) % ring.length]; return v + q[0] * n[1] - n[0] * q[1]; }, 0) > 0;
     ring.forEach((u, i) => { const v = ring[(i + 1) % ring.length], [q, n] = turn ? [v, u] : [u, v]; if (Math.hypot(q[0] - n[0], q[1] - n[1]) > 1e-3) this.p.quad([q[0], q[1], -from], [q[0], q[1], -to], [n[0], n[1], -to], [n[0], n[1], -from], c); });
   }
+  /** A deep hole with a back wall, such as an open balcony. */
+  recess(ring: Pt[], depth: number, c: Col) { this.holes.push(ring); this.cheeks(ring, 0.2, depth, c); this.p.face(ring, [], -depth, c); }
   /** Something the design cuts and fills itself. */
   hole(ring: Pt[]) { this.holes.push(ring); }
   box(t0: number, t1: number, y0: number, y1: number, out: number, c: Col = WHITE, from = 0) { this.p.box(t0, t1, y0, y1, from, out, c); }
@@ -153,7 +189,7 @@ export function unitOf(d: Design, ground: string, mirror = false, tint?: string)
   const D = d.deep ?? 11, l = d.left ?? 0, r = l + d.W, base = d.base ?? 0, mesh = new MeshBuilder(), v = new T.Vector3(), s = mirror ? -1 : 1;
   const colour = (c: Col) => (c === WALL && tint) || d.tints?.[c] || TINTS[c];
   const add = (g0: T.BufferGeometry, c: Col) => {
-    const g = g0.index ? g0.toNonIndexed() : g0, at = g.getAttribute('position'), slot = SLOTS[c], hex = colour(c);
+    const g = g0.index ? g0.toNonIndexed() : g0, at = g.getAttribute('position'), slot = d.slots?.[c] ?? SLOTS[c], hex = colour(c);
     if (!slot || !hex) throw new Error(`${d.id}: no material for ${c}`);
     const pt = (i: number): V3 => { v.fromBufferAttribute(at, i); return [s * (v.x - (l + r) / 2), v.y - base, v.z + D / 2]; };
     for (let i = 0; i < at.count; i += 3) { const [a, b, q] = [pt(i), pt(i + 1), pt(i + 2)]; if (mirror) mesh.tri({slot, tint: hex, measured: true}, a, q, b); else mesh.tri({slot, tint: hex, measured: true}, a, b, q); }

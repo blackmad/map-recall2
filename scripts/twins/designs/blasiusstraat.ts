@@ -35,14 +35,14 @@ const gate = (h: House) => {
 };
 const T38 = [0.98, 2.6, 4.27];
 const gated: Design = {
-  id: 'plaster-gate', from: 'Blasiusstraat 38', W: 5.2, base: 0.48, e: 14.0, deep: 14, tints: {brick: '#62544d', greyBrick: '#4f423f'},
+  id: 'plaster-gate', from: 'Blasiusstraat 38', W: 5.2, base: 0.48, e: 14.0, deep: 14, tints: {brick: '#62544d', greyBrick: '#574942'},
   draw: h => {
-    for (const [sill, head] of [[7.15, 9.02], [10.15, 11.98]]) h.win(T38, 0.96, sill, head, {rise: 0.14, th: 0.2, rail: true});
-    h.win(T38.slice(1), 0.96, 4.15, 6.05, {rise: 0.14, th: 0.2, rail: true});
+    for (const [sill, head] of [[7.15, 9.02], [10.15, 11.98]]) h.win(T38, 0.96, sill, head, {rise: 0.1, th: 0.18, rail: true});
+    h.win(T38.slice(1), 0.96, 4.15, 6.05, {rise: 0.1, th: 0.18, rail: true});
     h.p.slab(rect(1.98, 3.22, 7.0, 12.8), 0, 0.07, WALL, [[7.0, 9.2], [10.0, 12.16]].map(([a, z]) => rect(2.1, 3.1, a + 0.02, z)));
     h.cornice(12.78, {out: 0.45}); h.cornice(12.86, {out: 0.62, l: 1.85, r: 3.35, e: 14.12}); h.dormer(2.45, 1.15, 15.0);
   },
-  grounds: {gate: h => { gate(h); h.win(T38.slice(1), 0.96, 1.35, 2.92, {rise: 0.14, th: 0.2}); plinth(h, 0, 0.85, [[0, 1.8]]); }},
+  grounds: {gate: h => { gate(h); h.win(T38.slice(1), 0.96, 1.35, 2.92, {rise: 0.1, th: 0.18}); plinth(h, 0, 0.85, [[0, 1.8]]); }},
 };
 
 /** 48 to 52: red brick with a broad timber gable. */
