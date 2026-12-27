@@ -41,8 +41,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -950,8 +953,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -2219,6 +2225,10 @@
   // src/canalRecall/routing/cycleTrack.ts
   var CYCLE_TRACK_ANSWER_MULTIPLIER = 1.1;
 
+  // src/canalRecall/ownMap/frame.ts
+  var ORIGIN = { lng: 4.9, lat: 52.37 };
+  var KX = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
+
   // src/canalRecall/game/cities.ts
   var AMSTERDAM_POIS = [
     { id: "central", name: "Central Station", lat: 52.3784943, lng: 4.899843 },
@@ -2640,7 +2650,7 @@
       const points = index.segments[segIdx].points;
       span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
     } else {
-      const connector = index.connectors[-1 - code];
+      const connector = index.connectors.at(-1 - code);
       span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
     }
     index.spanCache[id] = span;

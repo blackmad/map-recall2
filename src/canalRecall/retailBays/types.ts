@@ -50,6 +50,9 @@ export interface RetailBay {
   /** The pavement before this bay, metres over the model's zero: the streets round one building can lie at different heights
    *  (the Jodenbreestraat side of Waterlooplein 131 is 1.5 m above the square). Absent: 0. */
   pavementM?: number;
+  /** The drawn ground before this bay over its model's floor, measured when the bays are published (pavement.ts): where the
+   *  shop's pots, racks and boards stand. It moves nothing of the front itself, as `pavementM` does. */
+  pavedM?: number;
   /** How the photo divides this bay's glass, where the live front's own bars would stand elsewhere (or cut through a name
    *  the building letters on that glass). */
   glass?: BayGlass;
@@ -127,6 +130,9 @@ export interface RetailBaysAllowList {
     approved?: string;
     /** Aperture mode: the model carries the shops' own photographed name boards, so no live name is drawn on the glass. */
     hostSigns?: boolean;
+    /** Pands the building tiles draw under an OpenStreetMap outline instead (pand id -> `w…`): the outline carries the shop's name and is
+     *  the only house in the world cells, so its bays go under that id (Javastraat 100, check:empty-bays). */
+    drawnAs?: Record<string, string>;
     /** David cleared this one model although its name matches a protected word (an architecture style, a street): his words and the date. */
     nameCleared?: string;
     /** Aperture mode: every eligible ground glass of the model is a candidate opening, not only builder-tagged shop glass

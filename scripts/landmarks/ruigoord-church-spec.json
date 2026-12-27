@@ -1,0 +1,40 @@
+{
+ "id": "ruigoord-church",
+ "name": "Kerk van Ruigoord (Sint-Gertrudiskerk)",
+ "heightMetres": 24.4,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1894,
+ "surveyedSource": "BAG pand 0363100012161518 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012161518 Kerk van Ruigoord (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#544840",
+  "greyBrick": "#463c37",
+  "sandstone": "#4f4038",
+  "stone": "#77736a",
+  "concrete": "#c9c7be",
+  "glass": "#38424b",
+  "dark": "#3b3a3a",
+  "slate": "#4c4d52",
+  "pink": "#8f9395",
+  "bronze": "#574233",
+  "red": "#7a302d",
+  "green": "#a3a8a2",
+  "gold": "#c9a23f",
+  "white": "#8f897d"
+ },
+ "attribution": {
+  "title": "Kerk van Ruigoord (Sint-Gertrudiskerk)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.748858,
+  52.41013
+ ]
+}

@@ -38,6 +38,8 @@ const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; f
  * no door. Bays from 0.35-0.6 m drew right and are unchanged.
  */
 export const RAISED_BAY_SILL_M = 0.75;
+/** A bay's foot less than this over the pavement is on it. */
+const STEP_M = 0.02;
 /** A bay piece draws its front down to this width (m): the template front's 1.2 m floor left 17 bays under it bare voids
  *  (Oude Hoogstraat 6's 1.18 m sign bay, Kinkerstraat's 0.6-1.2 m bays); a narrow one gets posts, riser and glass, no door. */
 export const BAY_MIN_SPAN_M = 0.5;
@@ -147,7 +149,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   for (const { bay, k, pieces } of plan) {
     // A raised bay: drawn from the pavement before it (pavementM, else 0; the storey to the lintel) on its sill.
     const foot = bay.pavementM ?? 0, raised = bay.y0 - foot >= RAISED_BAY_SILL_M;
-    const y0 = raised ? foot : Math.max(bay.y0, bay.floorM ?? bay.y0), sill = raised ? { sillM: bay.y0 - foot } : {};
+    const y0 = raised ? foot : Math.max(bay.y0, bay.floorM ?? bay.y0), dropM = y0 - (bay.pavedM ?? foot), sill = { ...(raised ? { sillM: bay.y0 - foot } : {}), ...(Math.abs(dropM) > STEP_M ? { paveDropM: dropM } : {}) };
     const groundM = bay.y1 - y0, mid = (s0: number, s1: number) => pointOnBay(bay, (s0 + s1) / 2);
     const paint = bay.paint ? { paint: bay.paint } : {};
     // The bay's sign slots, over the piece's own base; a piece whose sign hangs on another one keeps only its plain head.

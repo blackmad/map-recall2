@@ -6,25 +6,29 @@
  */
 import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG } from '../look/cityLook.js';
 import { PANE_MAX_M, SOFT_GLASS } from '../look/clearWindows.js';
+import { firstComponents, PointIds, verticesThrough } from './vertexRead.js';
 
 const MIN_M = 0.15;
 
 /** `pane` values (x, y in -1..1 across and up the pane, width / PANE_MAX_M, hash), signed bytes; zero width where there is no pane. */
 export function paneValues(position: ArrayLike<number>, index: ArrayLike<number>): Int8Array {
-  const n = position.length / 3, out = new Int8Array(n * 4), root = new Map<string, number>(), parent: number[] = [];
+  const n = position.length / 3, out = new Int8Array(n * 4), root = new Map<number, number>(), parent: number[] = [];
   const find = (a: number): number => { while (parent[a] !== a) a = parent[a] = parent[parent[a]]; return a; };
-  const keyOf = (v: number): string => `${Math.round(position[v * 3] * 1000)},${Math.round(position[v * 3 + 1] * 1000)},${Math.round(position[v * 3 + 2] * 1000)}`;
+  // A vertex's place to the millimetre, as a number; worked out the first time a triangle asks.
+  const places = new PointIds(n), placeOf = new Int32Array(n).fill(-1), mm = (value: number): number => Math.round(value * 1000);
+  const place = (v: number): number => (placeOf[v] < 0 ? placeOf[v] = places.of(mm(position[v * 3]), mm(position[v * 3 + 1]), mm(position[v * 3 + 2])) : placeOf[v]);
   // Pieces join only where they share a place and a facing: glass that turns a corner is two panes.
   const faces: { v: [number, number, number]; id: number; n: [number, number] }[] = [];
   for (let t = 0; t + 2 < index.length; t += 3) {
-    const v: [number, number, number] = [index[t], index[t + 1], index[t + 2]], p = v.map(i => [position[i * 3], position[i * 3 + 1], position[i * 3 + 2]]);
-    const a = [0, 1, 2].map(k => p[1][k] - p[0][k]), b = [0, 1, 2].map(k => p[2][k] - p[0][k]);
-    const nx = a[1] * b[2] - a[2] * b[1], ny = a[2] * b[0] - a[0] * b[2], nz = a[0] * b[1] - a[1] * b[0], l = Math.hypot(nx, ny, nz);
+    const v: [number, number, number] = [index[t], index[t + 1], index[t + 2]], p = v[0] * 3, q = v[1] * 3, r = v[2] * 3;
+    const ax = position[q] - position[p], ay = position[q + 1] - position[p + 1], az = position[q + 2] - position[p + 2];
+    const bx = position[r] - position[p], by = position[r + 1] - position[p + 1], bz = position[r + 2] - position[p + 2];
+    const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = Math.hypot(nx, ny, nz);
     if (l < 1e-8 || Math.abs(ny) / l > 0.2) continue;
-    const h = Math.hypot(nx, nz), dir = `${Math.round(nx / h * 20)},${Math.round(nz / h * 20)}`;
+    const h = Math.hypot(nx, nz), dir = (Math.round(nx / h * 20) + 20) * 41 + Math.round(nz / h * 20) + 20;
     let id = -1;
     for (const i of v) {
-      const key = `${keyOf(i)}|${dir}`, was = root.get(key);
+      const key = place(i) * 1681 + dir, was = root.get(key);
       if (was === undefined) { if (id < 0) { id = parent.length; parent.push(id); } root.set(key, id); }
       else if (id < 0) id = find(was);
       else parent[find(was)] = find(id);
@@ -59,20 +63,20 @@ export function paneValues(position: ArrayLike<number>, index: ArrayLike<number>
 export function preparePanes(THREE: any, root: any): number {
   if (!SOFT_GLASS || !root.userData.recipeLook) return 0;
   root.updateWorldMatrix(true, true);
-  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), rel = new THREE.Matrix4(), v = new THREE.Vector3();
+  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), rel = new THREE.Matrix4();
   let meshes = 0;
   root.traverse((o: any) => {
     const position = o.isMesh && o.geometry?.getAttribute('position'), layer = o.isMesh && o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
     if (!position || !layer || o.isInstancedMesh || o.geometry.getAttribute('pane')) return;
-    const ix = o.geometry.getIndex()?.array, m = ix ? ix.length : position.count, glass: number[] = [];
+    const ix = o.geometry.getIndex()?.array, m = ix ? ix.length : position.count, glass: number[] = [], slots = firstComponents(layer);
     for (let t = 0; t + 2 < m; t += 3) {
-      const a = ix ? ix[t] : t, ordinal = layer.getX(a), cell = ordinal >= 128 ? null : SLOT_LAYERS[ordinal % WINDOW_GRID_LAYER_FLAG]?.cell;
+      const a = ix ? ix[t] : t, ordinal = slots[a], cell = ordinal >= 128 ? null : SLOT_LAYERS[ordinal % WINDOW_GRID_LAYER_FLAG]?.cell;
       if (cell === 'glass' || cell === 'glassTint') glass.push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
     }
     if (!glass.length) return;
     rel.copy(inverse).multiply(o.matrixWorld);
-    const xyz = new Float32Array(position.count * 3);
-    for (const i of glass) { v.fromBufferAttribute(position, i).applyMatrix4(rel); xyz[i * 3] = v.x; xyz[i * 3 + 1] = v.y; xyz[i * 3 + 2] = v.z; }
+    const xyz = new Float32Array(position.count * 3), at = verticesThrough(position, rel.elements);
+    for (const i of glass) { xyz[i * 3] = at[i * 3]; xyz[i * 3 + 1] = at[i * 3 + 1]; xyz[i * 3 + 2] = at[i * 3 + 2]; }
     o.geometry.setAttribute('pane', new THREE.BufferAttribute(paneValues(xyz, glass), 4, true));
     meshes++;
   });

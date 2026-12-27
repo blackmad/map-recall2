@@ -146,7 +146,6 @@ function harness(cellsWithShell: string[]) {
     fadeMaterial: v => { const c = { uniforms: { cityFade: { value: v } }, disposed: false, dispose() { this.disposed = true; } }; clones.push(c); return c; },
     attach: e => { attached.set(e.key, e); e.mesh.geometry.getAttribute('hidden').array.fill(1, 0, 3); },
     detach: e => { attached.delete(e.key); },
-    swapSlots: () => true,
     fetchShell: async key => { fetched.push(key); return data(key); },
     available: () => avail(cellsWithShell),
     coverageChanged: () => { regroups++; },
@@ -171,7 +170,7 @@ test('BakedCoarse: covers the planned cells at once, installs one mesh per cell 
   assert.deepEqual([m.position.x, m.position.y], bakedCellOrigin('0_0'));
   assert.equal(m.userData.coarse, true);
   assert.equal(m.castShadow, false);
-  assert.ok(m.geometry.attrs.has('swapSlot'));
+  assert.ok(!m.geometry.attrs.has('swapSlot'), 'made at the first swap that touches the cell');
   assert.deepEqual([...m.geometry.getAttribute('hidden').array.subarray(0, 4)], [1, 1, 1, 0], 'the host filled the per-building state');
   assert.ok(h.attached.has('0_0'));
   assert.equal(baked.drawn('0_0'), false, 'dissolving');

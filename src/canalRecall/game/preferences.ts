@@ -29,6 +29,7 @@ export {
   type TravelMode,
   type ViewMode,
 } from './modes.ts';
+import { isPhoneScreen } from '../engine/fpsCamera.ts';
 import {
   ANSWER_MODES,
   CONTROL_MODES,
@@ -352,6 +353,14 @@ function parseZoom(raw: Record<string, unknown>, zoom: ZoomClamp): number {
   return clampZoom(migrated, zoom);
 }
 
+/**
+ * The view this screen rides with. A phone's flat map keeps north at the top (David 2026-12-27): turning with the bike, it
+ * swings the whole small screen round at every corner. So a phone reads "Heading up", saved or linked, as "North up".
+ */
+export function viewModeOnScreen(mode: ViewMode, phone = isPhoneScreen()): ViewMode {
+  return phone && mode === 'heading' ? 'north' : mode;
+}
+
 function fillPreferences(
   source: Record<string, unknown>,
   base: CanalPreferences,
@@ -363,7 +372,7 @@ function fillPreferences(
     answerMode: parseMode(ANSWER_MODES, source.answerMode, base.answerMode),
     travelMode: parseMode(TRAVEL_MODES, source.travelMode, base.travelMode),
     controlMode: parseMode(CONTROL_MODES, source.controlMode, base.controlMode),
-    viewMode: parseMode(VIEW_MODES, source.viewMode, base.viewMode),
+    viewMode: viewModeOnScreen(parseMode(VIEW_MODES, source.viewMode, base.viewMode)),
     // Map style, Detailed 3D and Photoreal were retired from settings
     // (2026-09-28); a value stored before then is ignored.
     themeMode: base.themeMode,

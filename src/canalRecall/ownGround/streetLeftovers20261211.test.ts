@@ -107,7 +107,7 @@ test('3802ecd9 Brederodestraat: BGT surveys the carriageway as open paving (klin
 
 test('fd835ca9 Hennetjesbrug (BRU0179): classicSpan spans its water in one, no bay piers; off: the two piers as before', async () => {
   const piers = async (trials: { classicSpan: boolean }) => {
-    const store = new GroundStore(read, { roads: true, trials });
+    const store = new GroundStore(read, { roads: true, trials, quayHeads: false });
     await store.init();
     const [x, y] = at(4.866720, 52.363774);
     let key: string | undefined;
@@ -116,7 +116,8 @@ test('fd835ca9 Hennetjesbrug (BRU0179): classicSpan spans its water in one, no b
       if (store.decks(k).some(d => d.profile.id === 'BRU0179')) { key = k; break; }
     }
     assert.ok(key, 'BRU0179 placed in a cell');
-    const built = buildCell(await store.cellInput(key, 0));
+    // As before 2026-12-26: since then no beam bridge gets a pier the survey does not have (surveyedPiers), and this one spans 10.5 m between its quay heads.
+    const built = buildCell({ ...await store.cellInput(key, 0), surveyedPiers: false });
     const d = built.stats.bridges.decks?.find(b => b.id === 'BRU0179');
     assert.ok(d, 'BRU0179 built in its cell');
     return d;

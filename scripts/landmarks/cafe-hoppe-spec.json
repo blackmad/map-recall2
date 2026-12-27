@@ -1,0 +1,37 @@
+{
+ "id": "cafe-hoppe",
+ "name": "Café Hoppe",
+ "heightMetres": 14,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1748,
+ "surveyedSource": "BAG pand 0363100012177199 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012177199 Café Hoppe (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "greyBrick": "#2f3033",
+  "concrete": "#a5a199",
+  "pink": "#a8a497",
+  "white": "#b4b3ab",
+  "glass": "#3d4650",
+  "ochre": "#5b4231",
+  "red": "#b3261e",
+  "bronze": "#7c1f27",
+  "green": "#2f9a5c",
+  "copper": "#7d4a37",
+  "dark": "#26282a"
+ },
+ "attribution": {
+  "title": "Café Hoppe",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.888703,
+  52.36883
+ ]
+}

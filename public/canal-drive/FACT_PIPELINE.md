@@ -181,6 +181,12 @@ tapped building finds them by the article on its card (`articleFacts.ts`).
 that is not about the building goes into `wrong-building-articles.json`;
 `npm run drop:wrong-building-articles` takes it off the tiles.
 
+**What the ride loads.** Not `facts.json` or `street-name-origins.json`: those are
+the record, with quotes, versions and both languages. `npm run build:ride-text`
+makes `ride-facts.<language>.json` and `ride-names.<language>.json` from them
+(`rideText.ts`), with only what a card shows. Run it after `facts:edit` or
+`add:street-name-lines`; `test:facts-edit` fails when they are old.
+
 **Street names.** `street-name-origins.json` has `line` and `lineNl` (one
 sentence, at most 90 characters, for under the street sign) and `interest`,
 from `scripts/data/street-name-lines-amsterdam.json` by

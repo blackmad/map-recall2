@@ -12,7 +12,8 @@
   --line:#ddd5c4; --accent:#9a4a2e; --link:#2f5d8a; --code:#ece7db;
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#1f1c18; --panel:#2a2621; --ink:#eee8da; --muted:#a39a8a;
+  /* The bar's script sets data-theme="light" on this page, so the dark palette stays off while it is shown. */
+  :root:not([data-theme="light"]){ --bg:#1f1c18; --panel:#2a2621; --ink:#eee8da; --muted:#a39a8a;
     --line:#3b362e; --accent:#e09a78; --link:#8fb8e3; --code:#332e28; }
 }
 *{box-sizing:border-box}
@@ -39,8 +40,11 @@ footer a{margin-right:12px}
   body{font-size:15px}
 }
 </style>
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
 </head>
 <body>
+<script src="js/tool-page.bundle.js" data-bar></script>
 <main>
 <h1>Privacy</h1>
 <p class="lede">Ride Amsterdam is a prototype, and it collects as little as it can. You can play the whole game without an account. This page says plainly what is stored and how to get rid of it.</p>

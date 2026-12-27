@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "ech-59-69",
+ "pand": "0363100012126847",
+ "brief": "scripts/landmarks/constantijn-builder.ts",
+ "signature": [
+  "white-attic",
+  "red-frames",
+  "iron-balconies",
+  "street-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 247,
+   "lengthM": 34.9,
+   "centre": [
+    4.8751913,
+    52.3632332
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241129_0829_Track24_Sphere_00011",
+   "capturedAt": "2024-11-29T09:31:18Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-attic",
+     "kind": "other",
+     "where": "white attic storey with a row of windows",
+     "approxSizeM": [
+      4.6,
+      1.7
+     ],
+     "seenIn": "b_20241129_0829_Track24_Sphere_00011",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "red-frames",
+     "kind": "other",
+     "where": "red window frames and balcony doors in threes",
+     "approxSizeM": [
+      2.2,
+      2.4
+     ],
+     "seenIn": "b_20241129_0829_Track24_Sphere_00011",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "b_20241129_0829_Track24_Sphere_00011",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "curved gable beside broad dormers",
+     "approxSizeM": [
+      2.4,
+      4
+     ],
+     "seenIn": "b_20241129_0829_Track24_Sphere_00011",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "b_20241129_0829_Track24_Sphere_00011",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

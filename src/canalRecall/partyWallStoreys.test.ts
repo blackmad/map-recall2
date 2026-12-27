@@ -80,3 +80,12 @@ test('wholeColumnPieces: the end of the wall is no cut (Rozengracht, windowless 
   const over = { kind: 'upper', layer: 3, z0: 3.5, z1: 15, v0: 0, v1: 4, u0: 0.6, u1: 1.7, along0: 0, along1: 1 };
   assert.equal(wholeColumnPieces([over], 9, 5.3, [0, 5.3])[0], over);
 });
+
+test('a window at its own place that a neighbour cuts goes whole; the probe sees a cut one and passes a cropped texture', async () => {
+  const { placedCutSides, wholePlaced } = await import('./partyWallStoreys.ts');
+  const w: CellPiece = { kind: 'upper', layer: 7, z0: 4, z1: 5.6, v0: 0.3, v1: 0.8, u0: 0.2, u1: 0.8, along0: 0.2, along1: 0.4 }, cut = { ...w, z0: 4.5 };
+  assert.deepEqual(wholePlaced(w, [w], 1, 10), [w]);
+  assert.deepEqual(placedCutSides(w, w), []);
+  assert.deepEqual(placedCutSides(cut, w), ['bottom']);
+  assert.ok(wholePlaced(w, [cut], 1, 10).every(p => p.layer === 1 && p.kind === 'upper-wall'));
+});

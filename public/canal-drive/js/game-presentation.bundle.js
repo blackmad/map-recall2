@@ -48,6 +48,17 @@
     ];
   }
 
+  // src/canalRecall/urlParams.ts
+  var parsedFrom = null;
+  var parsed = null;
+  function urlParams(search) {
+    if (parsed === null || search !== parsedFrom) {
+      parsed = new URLSearchParams(search);
+      parsedFrom = search;
+    }
+    return parsed;
+  }
+
   // src/canalRecall/engine/fpsCamera.ts
   function boundedParam(v, lo, hi) {
     if (v == null || v.trim() === "") return null;
@@ -136,8 +147,8 @@
     try {
       const raw = store.getItem(key);
       if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      return parsed ?? fallback;
+      const parsed2 = JSON.parse(raw);
+      return parsed2 ?? fallback;
     } catch {
       return fallback;
     }
@@ -257,8 +268,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -1166,8 +1180,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -2148,8 +2165,8 @@
     try {
       const raw = store.getItem(PLACE_STREAK_STORAGE_KEY);
       if (!raw) return emptyPlaceStreak();
-      const parsed = JSON.parse(raw);
-      return recompute(Array.isArray(parsed.days) ? parsed.days.map(String) : [], now);
+      const parsed2 = JSON.parse(raw);
+      return recompute(Array.isArray(parsed2.days) ? parsed2.days.map(String) : [], now);
     } catch {
       return emptyPlaceStreak();
     }
@@ -2185,13 +2202,13 @@
     try {
       const raw = store.getItem(PASSPORT_STORAGE_KEY);
       if (!raw) return emptyPassport();
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       const dates = {};
-      if (parsed.dates && typeof parsed.dates === "object") {
-        for (const [hood, at] of Object.entries(parsed.dates)) if (typeof at === "string") dates[hood] = at;
+      if (parsed2.dates && typeof parsed2.dates === "object") {
+        for (const [hood, at] of Object.entries(parsed2.dates)) if (typeof at === "string") dates[hood] = at;
       }
       return {
-        stamped: Array.isArray(parsed.stamped) ? parsed.stamped.map(String) : [],
+        stamped: Array.isArray(parsed2.stamped) ? parsed2.stamped.map(String) : [],
         ...Object.keys(dates).length ? { dates } : {}
       };
     } catch {
@@ -2708,6 +2725,7 @@
   var ferryZoomScale = boatZoomScale;
   var transitZoomScale = boatZoomScale;
   var BIKE_BASE_LENGTH_M = 2.15 * 4.5;
+  var BIKE_REAL_SCALE = 1 / 4.5;
   var BIKE_VIEW_MIN_SCALE = 1.5 / 4.5;
   var BIKE_VIEW_MAX_SCALE = 12 / 4.5;
 
@@ -3738,10 +3756,10 @@
     try {
       const raw = store?.getItem(COLLECTION_STORAGE_KEY);
       if (!raw) return emptyCollection();
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       return {
-        opened: Array.isArray(parsed.opened) ? parsed.opened.map(String) : [],
-        stamps: Array.isArray(parsed.stamps) ? parsed.stamps.filter((s) => s && typeof s.hood === "string").map((s) => ({ hood: s.hood, at: String(s.at || "") })) : []
+        opened: Array.isArray(parsed2.opened) ? parsed2.opened.map(String) : [],
+        stamps: Array.isArray(parsed2.stamps) ? parsed2.stamps.filter((s) => s && typeof s.hood === "string").map((s) => ({ hood: s.hood, at: String(s.at || "") })) : []
       };
     } catch {
       return emptyCollection();
@@ -4155,6 +4173,7 @@
   // src/canalRecall/game/freeRideRuntime.ts
   var WAY_TAP_SLOP_PX = 15;
   var BRIDGE_COLOUR = "#2f6f9f";
+  var NO_PLACES = /* @__PURE__ */ new Map();
   var COLLECT_FLIP_MS = 600;
   var CHECKLIST_COPY = {
     count: (opened, total) => t("freeRide.checklist", { opened, total }),
@@ -4232,7 +4251,7 @@
           index: new StreetLabelCandidates()
         };
       }
-      const knowledge = { mapLabelNames: cache.names, knownPlaces: /* @__PURE__ */ new Map() };
+      const knowledge = { mapLabelNames: cache.names, knownPlaces: NO_PLACES };
       const index2 = cache.index;
       const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
       return (anchors, cx, cy, reach) => index2.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
@@ -4684,6 +4703,7 @@
     }
     /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
     _freeRideStreetOrigin() {
+      if (this._rideTextReady === false) return;
       const cue = this._freeRideOriginCue ||= new StreetOriginCue();
       const name = cue.due(this._lastPlaqueName || "", this.raceTime);
       if (!name) return;
@@ -5379,7 +5399,7 @@
   }
   function runsEnabled(search) {
     try {
-      return new URLSearchParams(search).get("run") !== "0";
+      return urlParams(search).get("run") !== "0";
     } catch {
       return true;
     }
@@ -7892,9 +7912,9 @@
     try {
       const raw = store?.getItem(LANDMARK_SIGHTINGS_KEY);
       if (!raw) return {};
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       const out = {};
-      for (const [id, value] of Object.entries(parsed || {})) {
+      for (const [id, value] of Object.entries(parsed2 || {})) {
         if (!value || value.how !== "noticed" && value.how !== "named") continue;
         out[id] = { hood: String(value.hood || ""), how: value.how, at: Number(value.at) || 0 };
       }
@@ -8199,7 +8219,7 @@
       const points = index2.segments[segIdx].points;
       span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
     } else {
-      const connector = index2.connectors[-1 - code];
+      const connector = index2.connectors.at(-1 - code);
       span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
     }
     index2.spanCache[id] = span;
@@ -10011,28 +10031,28 @@
   var chaseCloseOn;
   function arrivalCardOnCanvas() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("arrivalCard") === "canvas";
+      return urlParams(globalThis.location?.search ?? "").get("arrivalCard") === "canvas";
     } catch {
       return false;
     }
   }
   function fpsZoomOn() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsZoom") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsZoom") !== "0";
     } catch {
       return true;
     }
   }
   function fpsRiderFxHidden() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsRiderFx") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsRiderFx") !== "0";
     } catch {
       return true;
     }
   }
   function fpsDragOn() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsDrag") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsDrag") !== "0";
     } catch {
       return true;
     }
@@ -10146,7 +10166,7 @@
      */
     async _startHoldWait(kind) {
       if (!this._waitForMapSettle) return;
-      const search = new URLSearchParams(window.location.search);
+      const search = urlParams(window.location.search);
       const w = window;
       if (!startHoldEnabled(w.__canalRecallStartHold ?? search.get("startHold"))) {
         await this._waitForMapSettle(kind === "ride" ? 4e3 : 1800);
@@ -11113,6 +11133,7 @@
     }
     _rideCards;
     _rideHudKey;
+    _rideHudWords;
     _rideMeasureAt;
     /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
     _syncRideHud(view) {
@@ -11149,7 +11170,11 @@
       if (key !== this._rideHudKey) {
         this._rideHudKey = key;
         store.setRide(model);
-        this._rideMeasureAt = 0;
+        const words2 = JSON.stringify(model, (name, value) => name === "distance" ? String(value).length : name === "needleDeg" ? 0 : value);
+        if (words2 !== this._rideHudWords) {
+          this._rideHudWords = words2;
+          this._rideMeasureAt = 0;
+        }
       }
       const now = performance.now();
       if (now >= (this._rideMeasureAt ?? 0)) {
@@ -11161,7 +11186,7 @@
     _clearRideHud() {
       this._syncNotice(null);
       if (!this._rideHudKey) return;
-      this._rideHudKey = "";
+      this._rideHudKey = this._rideHudWords = "";
       this._rideCards = null;
       this._overlay?.store.setRide?.(null);
     }

@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "looiersgracht-70",
+ "pand": "0363100012167890",
+ "brief": "scripts/landmarks/looiersgracht-70-brief.md",
+ "signature": [
+  "lg-gable",
+  "lg-window"
+ ],
+ "walls": [
+  {
+   "tag": "w01-243",
+   "bearing": 243,
+   "lengthM": 19.4,
+   "centre": [
+    4.880256,
+    52.3683725
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-154",
+   "bearing": 154,
+   "lengthM": 17.1,
+   "centre": [
+    4.8804335,
+    52.368329
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-00-02_00091",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "lg-gable",
+     "kind": "other",
+     "where": "pointed gable with a white line under it between pilasters of dark brick",
+     "approxSizeM": [
+      11.2,
+      10.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001672_pano_0000_000216",
+     "how": "chapel front in the builder"
+    },
+    {
+     "id": "lg-window",
+     "kind": "other",
+     "where": "tall round-arched window with white bars and a round light in its head",
+     "approxSizeM": [
+      1.9,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001672_pano_0000_000216",
+     "how": "big in the builder"
+    },
+    {
+     "id": "lg-house",
+     "kind": "other",
+     "where": "low house with a tiled roof, a dormer and a garage door",
+     "approxSizeM": [
+      19.4,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001672_pano_0000_000216",
+     "how": "the house in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w03-334",
+   "bearing": 334,
+   "lengthM": 10.1,
+   "centre": [
+    4.8803545,
+    52.3684905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-62",
+   "bearing": 62,
+   "lengthM": 4.4,
+   "centre": [
+    4.8804365,
+    52.3684935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

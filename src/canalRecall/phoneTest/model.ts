@@ -18,6 +18,8 @@ export interface Variant {
   needs?: string;
   /** How long to ride, seconds (RIDE_S). */
   rideS?: number;
+  /** Then stand still and measure what each part of the picture costs (parts.ts). */
+  parts?: true;
 }
 export const VARIANTS: readonly Variant[] = [
   { id: 'now', name: 'As phones get it now', flags: {} },
@@ -41,12 +43,44 @@ export const SEARCH: readonly Variant[] = [
   { id: 'add-early', name: 'Early loading back', flags: LOW, rideS: 15 },
   { id: 'short', name: 'Normal quality back, as phones get it now', flags: {}, rideS: 15 },
 ];
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id);
-export type TestKind = 'quick' | 'compare' | 'search';
+const ABOVE_S = 25;
+/**
+ * David's iPhone, 2026-12-26: "very stuttery", riding with the map from above. The first answers (27 Dec): 23 frames a
+ * second, half of a frame our own work, plain leaf edges no help, one pixel a point 31 frames (phones draw that now). So
+ * the same stretch from above and from the saddle, then each view again standing still to measure every part of the
+ * picture. `view` is for the ride page (ride.ts), not for the game.
+ */
+export const STUTTER: readonly Variant[] = [
+  { id: 'above', name: 'From above, as phones get it now', flags: { view: 'north' }, rideS: ABOVE_S },
+  { id: 'saddle', name: 'From the saddle', flags: { cam: 'fps' }, rideS: ABOVE_S },
+  // David 2026-12-27: buildings look flatter on the phone. What the two things it leaves out there would cost.
+  { id: 'saddle-windows', name: 'With real windows', flags: { cam: 'fps', windowSdf: '1', farWindows: '1', homeRooms: '0' }, rideS: ABOVE_S },
+  { id: 'saddle-shadows', name: 'With shadows all the way', flags: { cam: 'fps', governor: '0' }, rideS: ABOVE_S },
+  // What the windows' depth costs, a shading of the wall alone; in the part by part ride it is switched off and on as well (parts.ts).
+  { id: 'saddle-no-inset', name: 'Without window depth', flags: { cam: 'fps', windowInset: '0' }, needs: 'windowInset', rideS: ABOVE_S },
+  { id: 'above-parts', name: 'From above, part by part', flags: { view: 'north' }, rideS: 12, parts: true },
+  { id: 'saddle-parts', name: 'From the saddle, part by part', flags: { cam: 'fps' }, rideS: 12, parts: true },
+];
+/**
+ * Which view a phone starts in (David, 2026-12-26: a low camera, so that more of the architecture shows): the view of
+ * today, the low one behind the bike, through the rider's eyes, and today's again, because a warm phone slows down. The
+ * low one may become the standard only when its slow frames and longest stall are no worse than today's.
+ */
+export const VIEWS: readonly Variant[] = [
+  { id: 'view-high', name: 'High behind the bike, as phones start now', flags: { cam: 'chase' }, rideS: ABOVE_S },
+  { id: 'view-low', name: 'Low behind the bike', flags: { cam: 'close' }, rideS: ABOVE_S },
+  { id: 'view-eyes', name: "Through the rider's eyes", flags: { cam: 'fps', fpsFov: '82' }, rideS: ABOVE_S },
+];
+/** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
+export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id);
+export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views';
 
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
 export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'search') return SEARCH.map(v => v.id);
+  if (kind === 'stutter') return STUTTER.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
+  if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];
@@ -56,7 +90,7 @@ export function rideQuery(variantId: string): string {
   const v = variantOf(variantId) ?? VARIANTS[0];
   // Through the rider's eyes, as the game is meant to be seen (David 2026-12-26: "either FPS or 3rd person, not overhead").
   // The search for a crash keeps the view that the phone crashed in.
-  const view: Record<string, string> = SEARCH.includes(v) ? {} : { cam: 'fps' };
+  const view: Record<string, string> = SEARCH.includes(v) || STUTTER.includes(v) ? {} : { cam: 'fps' };
   return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...view, ...v.flags }).toString();
 }
 
@@ -87,6 +121,8 @@ export interface Figures {
   dprStart: number | null;
   dprEnd: number | null;
   tier: string | null;
+  /** What the slow frames spent their time on (why.ts). */
+  why?: string;
 }
 export type Outcome = { variant: string } & (
   | { kind: 'done'; figures: Figures }

@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "haci-bayram-mosque",
+ "pand": "0363100012097989",
+ "brief": "scripts/landmarks/haci-bayram-mosque-brief.md",
+ "signature": [
+  "hb-roofs",
+  "hb-arches",
+  "hb-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 31.8,
+   "centre": [
+    4.789425,
+    52.358619
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-252",
+   "bearing": 252,
+   "lengthM": 24.1,
+   "centre": [
+    4.789258,
+    52.358472
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-162",
+   "bearing": 162,
+   "lengthM": 14.7,
+   "centre": [
+    4.7894815,
+    52.3585145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-02_08-42-20_02814",
+   "capturedAt": "2025-07-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "hb-roofs",
+     "kind": "other",
+     "where": "two hipped roofs at right angles with white gutters",
+     "approxSizeM": [
+      25.3,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_08-42-20_02814",
+     "how": "Both wings"
+    },
+    {
+     "id": "hb-arches",
+     "kind": "window-shape",
+     "where": "round-headed doors with white panels and glass above",
+     "approxSizeM": [
+      1.7,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_08-42-20_02814",
+     "how": "Courtyard side"
+    },
+    {
+     "id": "hb-dormers",
+     "kind": "other",
+     "where": "row of five dormers over the courtyard",
+     "approxSizeM": [
+      14.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-02_08-42-20_02814",
+     "how": "North wing"
+    }
+   ]
+  },
+  {
+   "tag": "w04-72",
+   "bearing": 72,
+   "lengthM": 12.2,
+   "centre": [
+    4.789675,
+    52.358611
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-253",
+   "bearing": 253,
+   "lengthM": 12.2,
+   "centre": [
+    4.7896115,
+    52.358483
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-73",
+   "bearing": 73,
+   "lengthM": 12.1,
+   "centre": [
+    4.789697,
+    52.3585
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-73",
+   "bearing": 73,
+   "lengthM": 11.7,
+   "centre": [
+    4.789405,
+    52.358444
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-161",
+   "bearing": 161,
+   "lengthM": 8.5,
+   "centre": [
+    4.789372,
+    52.3583815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-162",
+   "bearing": 162,
+   "lengthM": 6.1,
+   "centre": [
+    4.7896815,
+    52.3584395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

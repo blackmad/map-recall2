@@ -13,7 +13,10 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
   // getLayer/getSource threw (Sentry CANAL-RECALL-A/-8/-4/-B, Android 10).
   const styleless: string[] = [];
   const styleError = /reading '(getLayer|getSource|layers)'|this\.style\.getLayer/;
-  page.on('pageerror', error => { if (styleError.test(error.message)) styleless.push(error.message); });
+  // A mesh whose arrays were freed after upload and that nobody dropped threw in the first frame after the restore, and the
+  // whole city stayed empty (phones, 2026-12-26: the far shells).
+  const freed: string[] = [];
+  page.on('pageerror', error => { if (styleError.test(error.message)) styleless.push(error.message); if (/byteLength|ArrayBufferView/.test(error.message)) freed.push(error.message); });
   page.on('console', message => { if (styleError.test(message.text())) styleless.push(message.text()); });
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', playerTimeoutMs: 120_000 });
   await page.waitForFunction(() => (window as any).canalRecallGame?.state === 4, null, { timeout: 120_000 });
@@ -82,6 +85,7 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
     const vm = (window as any).canalRecallGame.vectorMap;
     return [vm._suppressionStale, vm._detailedLayersStale, vm._modelShownStale].some(Boolean);
   }), { timeout: 10_000 }).toBe(false);
+  expect(freed).toEqual([]);
   console.log(JSON.stringify({ project: test.info().project.name, drawnMs, groundCells: after.groundCells, landmarks: [before.landmarks, after.landmarks], releasedBefore }));
 });
 
