@@ -17,6 +17,8 @@ import { prepareWays } from './streets.js';
 import { GroundStore, toLocal } from './groundStore.js';
 import { buildCell } from './groundCell.js';
 import { HitIndex, topClass } from './bridgeGaps.js';
+import type { MeshArrays } from './drape.js';
+import { PAVED, pavedTop } from './quayCap.js';
 
 const ROOT = 'public/data/extracts/amsterdam';
 const read = async (path: string) => {
@@ -159,6 +161,19 @@ test('laneStrips rejects diagonal mouth sweeps between laterally offset parallel
   }
 });
 
+/** The largest step between two points, looked at every tenth of the way: a cliff keeps its height, a slope is a tenth of it. */
+const largestStep = (z: (t: number) => number | undefined): number => {
+  let most = 0, last = z(0);
+  for (let k = 1; k <= 10; k++) { const next = z(k / 10); if (next === undefined) continue; if (last !== undefined) most = Math.max(most, Math.abs(next - last)); last = next; }
+  return most;
+};
+
+test('a cliff of 0.21 m is still a step of that height however closely it is looked at; a slope is not', () => {
+  assert.ok(largestStep(t => (t < 0.43 ? 0.21 : 0)) >= 0.20);
+  assert.ok(largestStep(t => (t < 0.43 ? 0.21 : t < 0.6 ? undefined : 0)) >= 0.20, 'a gap between the two hides nothing');
+  assert.ok(largestStep(t => 0.25 * t) < 0.03);
+});
+
 test('ab2f0285 Wismarbrug (BRU2423) pinned on published extract: no paving-to-paving abutment cliff > 0.20 m', async () => {
   const store = new GroundStore(read, { parks: true, roads: true, rails: true });
   await store.init();
@@ -172,13 +187,17 @@ test('ab2f0285 Wismarbrug (BRU2423) pinned on published extract: no paving-to-pa
     return top && topClass(top.layer) === 'road' ? { z: top.z, layer: top.layer } : null;
   };
   let maxSameLayerJump = 0;
+  const stepIn = (p: Vec2, q: Vec2) => largestStep(t => zAt(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)?.z);
   for (let dx = -18; dx < 18; dx += 0.5) {
     for (let dy = -18; dy < 18; dy += 0.5) {
       const a = zAt(dx, dy);
       if (!a || a.layer !== 'paving') continue;
       for (const [nx, ny] of [[dx + 0.5, dy], [dx, dy + 0.5]]) {
         const b = zAt(nx, ny);
-        if (b && b.layer === 'paving') maxSameLayerJump = Math.max(maxSameLayerJump, Math.abs(a.z - b.z));
+        if (!b || b.layer !== 'paving') continue;
+        const jump = Math.abs(a.z - b.z);
+        // A step stands within a hand; the pavement that slopes down to the quay's stone beside the bridge (cornerPaving.ts) does not.
+        maxSameLayerJump = Math.max(maxSameLayerJump, jump < 0.20 ? jump : stepIn([dx, dy], [nx, ny]));
       }
     }
   }
@@ -203,4 +222,18 @@ test('39bfc01a Vondelpark footbridge (BRU2557) pinned on published extract: apro
   }
   // Was 186 bareDeck samples before flatDeckAprons covered the extended approach!
   assert.ok(bareDeckOnSurvey < 25, `bareDeckOnSurvey=${bareDeckOnSurvey} (expected < 25)`);
+});
+
+test('01e0bffd Prinsengracht bridge (BRU0069) pinned on published extract: the deck\'s side stays under the pavement that slopes away beside it', async () => {
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const [x, y] = toLocal(4.88803, 52.3626), at: Vec2 = [x - 1.8, y - 2.6], { layers } = buildCell(await store.cellInput(store.cellAt(x, y), 0));
+  const top = pavedTop(PAVED.flatMap(l => layers[l] ?? []) as unknown as MeshArrays[], [[at, [at[0] + 0.1, at[1]]]]), P = layers.deckBody!.positions;
+  let seen = 0;
+  for (let i = 0; i < P.length; i += 3) {
+    if (Math.hypot(P[i] - at[0], P[i + 1] - at[1]) > 0.8) continue;
+    seen++;
+    assert.ok(P[i + 2] <= top(P[i], P[i + 1]) + 0.02, `the deck's side stands ${(P[i + 2] - top(P[i], P[i + 1])).toFixed(2)} m out of the pavement`);
+  }
+  assert.ok(seen > 0, 'the deck still ends there');
 });

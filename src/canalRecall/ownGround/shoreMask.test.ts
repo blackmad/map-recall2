@@ -29,3 +29,11 @@ test('the count sees the splinter and not the stone', () => {
   const of = (m: typeof raw) => landPastWall([SHORE], () => 0, quay, (x, y) => maskDistance(m, x, y) >= 0).m;
   assert.ok(of(raw) > 0.8); assert.ok(of(mask) < 0.2);
 });
+test('a quay head outside the shore keeps its land, and what spills beside it goes', () => {
+  // A head of 4 by 3 m on the lower quay, put into the raster as land; its edges round off along the shore beside it.
+  const head = (x: number, y: number) => x > 18 && x < 22 && y > 10 && y < 14, lifted = { ...mask, sdf: Float32Array.from(mask.sdf, (v, k) => { const x = raw.x0 + ((k % raw.width) + 0.5) * raw.res, y = raw.y0 + (Math.floor(k / raw.width) + 0.5) * raw.res; return head(x, y) ? 1 : v; }) };
+  const cut = { ...lifted, sdf: trueToShores(lifted, [SHORE], [0, 0, 40, 36], head) }, beside = (m: typeof raw) => { let n = 0; for (let x = 16.5; x < 23.5; x += 0.05) { const y = 10.2 + (x - 10.3) * 1.9 / 20.1 + OUTSIDE_M + 0.01; if (!head(x, y) && maskDistance(m, x, y) >= 0) n++; } return n; };
+  assert.ok(beside(lifted) > 3, `the head spills: ${beside(lifted)}`);
+  assert.ok(beside(cut) < beside(lifted) / 2, `${beside(cut)} of ${beside(lifted)} left`);
+  assert.ok(maskDistance(cut, 20, 12.5) > 0, 'the head itself stands');
+});
