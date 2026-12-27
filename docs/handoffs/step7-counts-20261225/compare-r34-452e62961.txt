@@ -1,0 +1,43 @@
+452e62961 (bridge ends + main dd357fe6e) fails 32
+Changed vs 70ef02269:
+2c2,4
+< FAIL -10_-3 steep: 3043, ceiling 3033
+---
+> FAIL -10_-3 steep: 3044, ceiling 3033
+> FAIL -10_-3 cut: 335, ceiling 331
+> FAIL -10_-3 shard: 51, ceiling 46
+4,5c6,7
+< FAIL -4_-4 mismatch: 1736, ceiling 1729
+< FAIL -4_-4 shard: 190, ceiling 179
+---
+> FAIL -4_-4 gap: 20, ceiling 14
+> FAIL -4_-4 shard: 185, ceiling 179
+10c12
+< FAIL -9_1 cut: 256, ceiling 242
+---
+> FAIL -9_1 cut: 258, ceiling 242
+12c14,18
+< FAIL 10_-5 steep: 3696, ceiling 3179
+---
+> FAIL 0_4 mismatch: 97, ceiling 91
+> FAIL 0_4 gap: 6, ceiling 1
+> FAIL 0_4 shard: 71, ceiling 56
+> FAIL 10_-5 steep: 3695, ceiling 3179
+> FAIL 10_-5 gap: 23, ceiling 18
+14c20,21
+< FAIL 2_-8 red: 5, ceiling 2
+---
+> FAIL 1_4 gap: 14, ceiling 10
+> FAIL 3_-8 gap: 39, ceiling 28
+18c25
+< FAIL 4_-9 steep: 2997, ceiling 2850
+---
+> FAIL 4_-9 steep: 2998, ceiling 2850
+21,22c28,31
+< FAIL 5_-2 steep: 590, ceiling 535
+< FAIL 5_-7 steep: 5686, ceiling 5382
+---
+> FAIL 5_-2 steep: 591, ceiling 535
+> FAIL 5_-7 steep: 5697, ceiling 5382
+> FAIL 5_-8 gap: 31, ceiling 13
+> FAIL 5_-8 hanging: 6, ceiling 0

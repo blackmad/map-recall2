@@ -1,0 +1,14 @@
+main dd357fe6e fails 42; branch merged 452e62961 fails 32 (82 cells)
+
+Fail on branch, not on main:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -10_-3 shard: 51, ceiling 46
+FAIL -4_-4 shard: 185, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 4_-6 red: 5, ceiling 0
+
+Fail on main, pass on branch:
+-1_-4 shard: -1_5 hanging: -4_0 gap: -5_2 gap: -6_2 gap: 0_1 steep: 0_3 shard: 10_-5 shard: 3_-1 cut: 3_-8 steep: 3_3 steep: 4_-6 cut: 4_1 steep: 5_-9 gap: 9_-7 steep: 
+
+counter sums, branch minus main: {'mismatch': -3335, 'deckless': -1455, 'steep': -2829, 'cut': -2521, 'blocked': -4, 'hole': -13, 'gap': -158, 'hanging': -53, 'shard': -490, 'raised': -5, 'red': 5}
+largest rises over main: [(79, '5_-1', 'cut'), (53, '-4_0', 'cut'), (11, '-4_-4', 'shard'), (5, '4_-6', 'red'), (5, '-5_-4', 'deckless'), (4, '4_-7', 'gap'), (4, '-4_2', 'steep'), (4, '-10_-3', 'deckless'), (3, '-10_-3', 'shard'), (2, '5_-9', 'cut'), (2, '2_2', 'hole'), (2, '2_-4', 'steep'), (2, '0_4', 'hanging'), (2, '-6_2', 'shard'), (2, '-5_-3', 'hanging')]
