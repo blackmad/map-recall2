@@ -371,6 +371,10 @@ Free for Antigravity:
     widths and other builders), each from the photo reading of shop glass and stair doors
     (/mnt/project-files/retail-bays/narrow-fronts-20261225/). Make the measure a gate whose count may only fall.
 
+11f. **Shop names from street photos: what is left** (HISTORY "Shop names read from the street photos"): 22 held back until the game's name has
+    a date (`heldBack` in names-to-change.json), the listing-backed entries added at 09:10 UTC, 43 photo-only changes and 35 photo-only names (need David's yes on photo-only), and a check for one name
+    lettered on two neighbouring pands.
+
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
     whether the shop has another front), 3 whose only units run over 40 m (Haarlemmerweg 325, Da Costakade 146, Spinozastraat 51:
