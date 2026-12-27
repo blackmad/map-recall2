@@ -18,6 +18,8 @@ export interface Variant {
   needs?: string;
   /** How long to ride, seconds (RIDE_S). */
   rideS?: number;
+  /** Then stand still and measure what each part of the picture costs (parts.ts). */
+  parts?: true;
 }
 export const VARIANTS: readonly Variant[] = [
   { id: 'now', name: 'As phones get it now', flags: {} },
@@ -43,15 +45,16 @@ export const SEARCH: readonly Variant[] = [
 ];
 const ABOVE_S = 25;
 /**
- * David's iPhone, 2026-12-26: "very stuttery", riding with the map from above. The same stretch each time: as it is, with
- * the hard leaf edges of before that day, and with one pixel a point. Smooth only with the last: the graphics chip is the
- * limit. Smooth with none: our own work is. `view` is for the ride page (ride.ts), not for the game.
+ * David's iPhone, 2026-12-26: "very stuttery", riding with the map from above. The first answers (27 Dec): 23 frames a
+ * second, half of a frame our own work, plain leaf edges no help, one pixel a point 31 frames (phones draw that now). So
+ * the same stretch from above and from the saddle, then each view again standing still to measure every part of the
+ * picture. `view` is for the ride page (ride.ts), not for the game.
  */
 export const STUTTER: readonly Variant[] = [
   { id: 'above', name: 'From above, as phones get it now', flags: { view: 'north' }, rideS: ABOVE_S },
-  { id: 'above-leaves', name: 'From above, plain leaf edges', flags: { view: 'north', leafEdges: '0' }, rideS: ABOVE_S },
-  { id: 'above-coarse', name: 'From above, coarse picture', flags: { view: 'north', dpr: '1' }, rideS: ABOVE_S },
   { id: 'saddle', name: 'From the saddle', flags: { cam: 'fps' }, rideS: ABOVE_S },
+  { id: 'above-parts', name: 'From above, part by part', flags: { view: 'north' }, rideS: 12, parts: true },
+  { id: 'saddle-parts', name: 'From the saddle, part by part', flags: { cam: 'fps' }, rideS: 12, parts: true },
 ];
 /**
  * Which view a phone starts in (David, 2026-12-26: a low camera, so that more of the architecture shows): the view of

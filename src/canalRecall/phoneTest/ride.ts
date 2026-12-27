@@ -5,7 +5,8 @@
  */
 import { metresPerDegreeLng } from '../osm/roadProjection.ts';
 import { STREET_CRUISE_FRACTION } from '../streetFollow.ts';
-import { whyStalled } from './why.ts';
+import { type FrameLike, type HostLike, measureParts } from './parts.ts';
+import { WHY_MAX, whyStalled } from './why.ts';
 import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
@@ -24,7 +25,7 @@ interface GameLike {
   track: { findRoute(a: XY, b: XY): XY[] };
   hud?: { drawStreetPad?: unknown; drawStick?: unknown; drawTouchHint?: unknown };
   _quizFreezesRide(): boolean;
-  vectorMap?: { host?: { on(event: string, fn: () => void): void }; setDetailedBuildingsVisible?(on: boolean): void; _threeBuildings?: { chunks?: Map<string, unknown> }; _ownGround?: { startup?: { finishedGround?: string } } };
+  vectorMap?: { host?: HostLike & { on(event: string, fn: () => void): void }; _sharedFrame?: FrameLike; setDetailedBuildingsVisible?(on: boolean): void; _threeBuildings?: { chunks?: Map<string, unknown> }; _ownGround?: { startup?: { finishedGround?: string } } };
 }
 declare const Game: { prototype: Record<string, unknown> };
 type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null }; rendererInfo?(): { geometries: number; textures: number } | null }; __canalRecallLoadSteps?: Array<[string, number]> };
@@ -96,7 +97,7 @@ function run(state: TestState, variant: string): void {
     const line = path.map(degrees);
     let built = '', r = rail(path);
     const v = (p.maxSpeed || 260) * (atRiderSpeed(variant) ? STREET_CRUISE_FRACTION : 1);
-    let along = 0, last = 0;
+    let along = 0, last = 0, measuring = false;
     g._quizFreezesRide = () => false;
     p.handleInput = () => {};
     // It steers itself, so the steering buttons would only cover the street.
@@ -105,12 +106,12 @@ function run(state: TestState, variant: string): void {
       const now = clock(), key = frame().join();
       if (key !== built) { r = rail(line.map(([lat, lng]) => l.latLngToWorld(lat, lng))); built = key; }
       // By the clock, not by the game's step (it holds back after a slow frame): every ride passes the same places in the same time.
-      if (now >= setOff) along += v * Math.min(0.5, last ? (now - last) / 1000 : 0);
+      if (now >= setOff && !measuring) along += v * Math.min(0.5, last ? (now - last) / 1000 : 0);
       last = now;
       const at = railAt(r, along);
       let d = at.angle - this.angle; d = Math.atan2(Math.sin(d), Math.cos(d));
       this.x = at.x; this.y = at.y; this.angle += d * 0.1;
-      const moving = now >= setOff && !at.done ? v : 0;
+      const moving = now >= setOff && !at.done && !measuring ? v : 0;
       this.speed = moving; this.vx = Math.cos(this.angle) * moving; this.vy = Math.sin(this.angle) * moving;
       if (at.done) end();
     };
@@ -120,7 +121,7 @@ function run(state: TestState, variant: string): void {
     const first = snap();
     const drawn = () => {
       const now = clock();
-      if (now < setOff) return;
+      if (now < setOff || measuring) return;
       if (prev) intervals.push(now - prev);
       prev = now;
       if (now - setOff > (variantOf(variant)?.rideS ?? RIDE_S) * 1000) end();
@@ -131,8 +132,14 @@ function run(state: TestState, variant: string): void {
     const end = () => {
       if (over) return;
       if (hidden) { finish({ variant, kind: 'interrupted' }); return; }
-      const s = snap(), why = whyStalled(Math.max(1, (clock() - setOff) / 1000));
-      finish({ variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null, ...(why && { why }) } });
+      const s = snap(), seconds = Math.max(1, (clock() - setOff) / 1000);
+      const done = (why?: string) => finish(hidden ? { variant, kind: 'interrupted' } : { variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null, ...(why && { why }) } });
+      const world = g.vectorMap;
+      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { done(whyStalled(seconds)); return; }
+      if (measuring) return;
+      measuring = true;
+      say('Speed test: standing still to measure');
+      measureParts(world.host, world._sharedFrame).then(t => done(t.slice(0, WHY_MAX)), e => done(`not measured: ${String(e).slice(0, 120)}`));
     };
   }
 }
