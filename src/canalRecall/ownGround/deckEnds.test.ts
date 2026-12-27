@@ -228,3 +228,10 @@ test('a road whose edge lies partway into a lane keeps that edge up to the deck;
   const bank = endCarry(p, (x, y) => x > 30 && y > -2.55 && y < 3, (x, y) => x <= 30 && y > -2.55 && y < 3, (_, y) => y > -2.55 && y < 3, (_, y) => y > -2.45)!;
   assert.ok(GroundSurface.inUnderStreets({ profile: { ...p, underCarry: bank } } as never, 30.2, 30.2, -2.54));
 });
+
+test("a bridge's own footway goes on over two metres nobody mapped as its road; another path does not", () => {
+  const n = 81, s = Float64Array.from({ length: n }, (_, i) => i / 2), p = { x: s, y: new Float64Array(n), s, halfWidth: new Float64Array(n).fill(2), under: [[8, 40]] as [number, number][], landing: [6, 0] as [number, number] };
+  // The approach is known as road up to 12 m, the surveyed deck starts at 14.3 m; stations are half a metre apart, as on the built decks.
+  const at = (own: boolean) => { const c = endCarry(p, x => x <= 12, x => x >= 14.3, () => false, () => true, x => own && x > 12 && x < 14.3)!; return c?.lo[c.cols.indexOf(0)] ?? -Infinity; };
+  assert.ok(at(true) > 13, `${at(true)}`); assert.ok(at(false) < 13, `${at(false)}`);
+});

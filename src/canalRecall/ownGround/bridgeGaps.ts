@@ -391,7 +391,7 @@ export function squareEnds(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'landing'>, e:
   return { left, right };
 }
 /** The carried road reaches this far onto the surveyed deck, and over a strip this wide before it, metres. */
-const EDGE_IN_M = 0.1, STRIP_MAX_M = 1.25;
+const EDGE_IN_M = 0.1, STRIP_MAX_M = 1.25, /** The same for the bridge's own footway, the one that comes over its end line. */ OWN_STRIP_M = 2.5;
 /** The road's own edge is looked for over the last metres before it meets the deck. */
 const EDGE_PART_M = 2.5;
 /**
@@ -401,7 +401,7 @@ const EDGE_PART_M = 2.5;
  * `below`: a surveyed street or path clear under the deck there (a verge is no reason to stop: it left a ragged metre at slanted ends, 52.405859, 4.922171). At a declared end (DeckProfile.landing) the carry stops right before it, without the
  * pad: that lifted the first metre of the path under the Karspeldreef to the bridge's level (52.311478,4.965833).
  */
-export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'under' | 'landing'>, road: (x: number, y: number, station: number) => boolean, onDeck: (x: number, y: number) => boolean, below?: (x: number, y: number, station: number) => boolean, /** A street or path, no bank: the part of a lane it reaches into goes with it. */ paved: (x: number, y: number) => boolean = () => true): HoleCarry | undefined {
+export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'under' | 'landing'>, road: (x: number, y: number, station: number) => boolean, onDeck: (x: number, y: number) => boolean, below?: (x: number, y: number, station: number) => boolean, /** A street or path, no bank: the part of a lane it reaches into goes with it. */ paved: (x: number, y: number) => boolean = () => true, /** On a footway that comes over the line of this end (footwaysAtEnd). */ ownFoot?: (x: number, y: number, end: 0 | 1) => boolean): HoleCarry | undefined {
   if (!p.under?.length) return undefined;
   const n = p.s.length;
   let reach = 0, any = false, gap = 0;
@@ -414,7 +414,8 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
     const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1, x = p.x[i] - dy / l * cols[c], y = p.y[i] + dx / l * cols[c];
     const stop = i !== e && !!p.landing?.[e ? 1 : 0] && !!below?.(x, y, i), edge = (p.s[i] + p.s[i === e ? i : i - dir]) / 2;
     // A strip this narrow before the surveyed deck is the road's own, no path below: the road stopped a metre short of its bridge (52.409314, 4.915388).
-    const strip = () => { for (let j = i + dir; j >= 0 && j < n && Math.abs(p.s[j] - p.s[i]) <= STRIP_MAX_M; j += dir) if (onDeck(p.x[j] - dy / l * cols[c], p.y[j] + dx / l * cols[c])) return true; return false; };
+    // The footway bridge at 52.405857, 4.922163: its own paving ended 0.8 m before it, over the hole AHN has there.
+    const strip = () => { const most = ownFoot?.(x, y, e ? 1 : 0) ? OWN_STRIP_M : STRIP_MAX_M; for (let j = i + dir; j >= 0 && j < n && Math.abs(p.s[j] - p.s[i]) <= most; j += dir) if (onDeck(p.x[j] - dy / l * cols[c], p.y[j] + dx / l * cols[c])) return true; return false; };
     const exact = () => {
       const px = p.x[i - dir] - dy / l * cols[c], py = p.y[i - dir] + dx / l * cols[c], on = (t: number) => onDeck(px + (x - px) * t, py + (y - py) * t);
       let out = 0, inn = 1;
@@ -444,7 +445,7 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
         if (dir > 0) lo[c] = at - HOLE_CARRY_PAD_M; else hi[c] = at + HOLE_CARRY_PAD_M;
       } break; }
     // On the stretch to a declared line nothing ends the walk: the road's edge lanes cross a verge there, and gave up before the deck (52.351578, 4.767777).
-    if (road(x, y, i) || Math.abs(p.s[i] - p.s[e]) < (p.landing?.[e ? 1 : 0] ?? 0)) gap = 0;
+    if (road(x, y, i) || Math.abs(p.s[i] - p.s[e]) < (p.landing?.[e ? 1 : 0] ?? 0) || (ownFoot?.(x, y, e ? 1 : 0) && strip())) gap = 0;
     else if (++gap > END_CARRY_GAP) { if (p.landing?.[e ? 1 : 0]) (dir > 0 ? endLo : endHi)[c] = p.s[i - dir * gap]; break; }
   }
   if (!any) return undefined;
