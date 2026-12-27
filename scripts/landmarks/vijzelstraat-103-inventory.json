@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-103",
+ "pand": "0363100012165079",
+ "brief": "scripts/landmarks/vijzelstraat-103-builder.ts",
+ "signature": [
+  "turret",
+  "painted-bay",
+  "brick-gable",
+  "stone-tablet",
+  "consoles",
+  "bell-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 283,
+   "lengthM": 17.4,
+   "centre": [
+    4.8922354,
+    52.3630526
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "turret",
+     "kind": "other",
+     "where": "green wooden corner turret with a spike",
+     "approxSizeM": [
+      2.1,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front vzc"
+    },
+    {
+     "id": "painted-bay",
+     "kind": "other",
+     "where": "dark red painted bay on the narrow house",
+     "approxSizeM": [
+      2.4,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front vz2"
+    },
+    {
+     "id": "brick-gable",
+     "kind": "other",
+     "where": "brick gable over the corner house",
+     "approxSizeM": [
+      2.5,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front vz4"
+    },
+    {
+     "id": "stone-tablet",
+     "kind": "other",
+     "where": "carved tablet on the side wall",
+     "approxSizeM": [
+      1.7,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "framed field"
+    },
+    {
+     "id": "consoles",
+     "kind": "other",
+     "where": "long white consoles under the red house's cornice",
+     "approxSizeM": [
+      0.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front vzr"
+    },
+    {
+     "id": "bell-gable",
+     "kind": "other",
+     "where": "small bell gable on the side street",
+     "approxSizeM": [
+      3.2,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "halfGable"
+    }
+   ]
+  }
+ ]
+}

@@ -114,7 +114,9 @@ test('discovery and strip helpers', () => {
 
 test('Utrechtsestraat 48-76: 4-front pand, photo-trusted twin gables, front slits closed', async () => {
   const dir = 'scripts/block-face/faces/utrechtse-48-76';
-  const face = validateBlockFace(JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/utrechtse-48-76.json', 'utf8')), JSON.parse(fs.readFileSync(path.join(dir, 'discovery.json'), 'utf8')).members);
+  // The fixture still has 178875 (Concerto), which left the installed face for a model of its own on 27 December 2026.
+  const fixture = JSON.parse(fs.readFileSync('src/canalRecall/blockFace/fixtures/shopfront-intents/utrechtse-48-76.json', 'utf8')) as {houses: {pandId: string}[]};
+  const face = validateBlockFace(fixture, fixture.houses.map(h => h.pandId));
   const f = new Map(face.houses.map(h => [h.pandId, JSON.parse(fs.readFileSync(path.join(dir, 'pands', h.pandId, 'facts.json'), 'utf8')) as BuildingFacts]));
   const r = await compileBlockFace(face, f);
   // The pre-migration fixture bakes its tenants on purpose: the baked-tenant gate (tenantStrip.ts) refuses it; nothing else may fail.

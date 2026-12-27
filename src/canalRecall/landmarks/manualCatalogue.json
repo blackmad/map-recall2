@@ -484272,5 +484272,1060 @@
     ]
    ]
   }
+ },
+ {
+  "id": "leidsestraat-2",
+  "name": "Leidsestraat 2, corner of the Herengracht",
+  "modelUrl": "./models/leidsestraat-2.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012171667"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88776622,
+    52.36672587
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 13.7,
+   "widthMetres": 13.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.88776622,
+    52.36672587
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012171667 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1917,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#8d8374",
+   "bronze": "#2b2d31",
+   "slate": "#494341",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454c56",
+   "white": "#e3dfd4",
+   "frame": "#e6e2d6",
+   "dark": "#23262a"
+  },
+  "attribution": {
+   "title": "Leidsestraat 2, corner of the Herengracht",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.887747,
+      52.3667852
+     ],
+     [
+      4.8876774,
+      52.366754
+     ],
+     [
+      4.8877015,
+      52.3667347
+     ],
+     [
+      4.8877061,
+      52.3667311
+     ],
+     [
+      4.8877925,
+      52.3666622
+     ],
+     [
+      4.8878687,
+      52.3666977
+     ],
+     [
+      4.8878704,
+      52.3667163
+     ],
+     [
+      4.887747,
+      52.3667852
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "nieuwendijk-1",
+  "name": "Nieuwendijk 1, corner house at the Singel lock",
+  "modelUrl": "./models/nieuwendijk-1.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012179080"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89478489,
+    52.37890832
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 8.7,
+   "widthMetres": 11.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89478489,
+    52.37890832
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012179080 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1650,
+  "materialOverrides": {
+   "brick": "#74594c",
+   "stone": "#e9e5da",
+   "bronze": "#3d3a42",
+   "slate": "#4a4746",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "sandstone": "#d9cfb8",
+   "iron": "#2c2e30",
+   "green": "#26332c",
+   "frame": "#e6e2d6",
+   "dark": "#23262a"
+  },
+  "attribution": {
+   "title": "Nieuwendijk 1, corner house at the Singel lock",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8948569,
+      52.3789384
+     ],
+     [
+      4.8948566,
+      52.3789388
+     ],
+     [
+      4.8948266,
+      52.3789296
+     ],
+     [
+      4.8947861,
+      52.3789173
+     ],
+     [
+      4.8947722,
+      52.378913
+     ],
+     [
+      4.8947605,
+      52.3789094
+     ],
+     [
+      4.8947515,
+      52.3789067
+     ],
+     [
+      4.8947518,
+      52.3789063
+     ],
+     [
+      4.8947252,
+      52.3788989
+     ],
+     [
+      4.8947256,
+      52.3788984
+     ],
+     [
+      4.8947305,
+      52.3788932
+     ],
+     [
+      4.8947701,
+      52.3788601
+     ],
+     [
+      4.8948899,
+      52.378898
+     ],
+     [
+      4.8948569,
+      52.3789384
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "haarlemmerstraat-1",
+  "name": "Haarlemmerstraat 1, corner of the Singel",
+  "modelUrl": "./models/haarlemmerstraat-1.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012179422"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89402232,
+    52.37921072
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 13.1,
+   "widthMetres": 11.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89402232,
+    52.37921072
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012179422 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1650,
+  "materialOverrides": {
+   "brick": "#8c6c57",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4b4743",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "white": "#e4dfd2",
+   "iron": "#4a4a49",
+   "green": "#26332c",
+   "frame": "#e6e2d6",
+   "dark": "#23262a"
+  },
+  "attribution": {
+   "title": "Haarlemmerstraat 1, corner of the Singel",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8940442,
+      52.3792184
+     ],
+     [
+      4.8940486,
+      52.3792225
+     ],
+     [
+      4.8940494,
+      52.3792224
+     ],
+     [
+      4.8940536,
+      52.3792259
+     ],
+     [
+      4.8940585,
+      52.3792299
+     ],
+     [
+      4.8940651,
+      52.3792353
+     ],
+     [
+      4.894057,
+      52.37924
+     ],
+     [
+      4.8939996,
+      52.3792726
+     ],
+     [
+      4.893999,
+      52.3792721
+     ],
+     [
+      4.8939019,
+      52.3791822
+     ],
+     [
+      4.893981,
+      52.3791609
+     ],
+     [
+      4.8939815,
+      52.3791602
+     ],
+     [
+      4.8939817,
+      52.3791604
+     ],
+     [
+      4.8939962,
+      52.379155
+     ],
+     [
+      4.8940458,
+      52.3792005
+     ],
+     [
+      4.8940575,
+      52.3792111
+     ],
+     [
+      4.8940589,
+      52.3792124
+     ],
+     [
+      4.8940442,
+      52.3792184
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vijzelstraat-49",
+  "name": "Hotel Albus, Vijzelstraat 49",
+  "modelUrl": "./models/vijzelstraat-49.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012168046"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89332977,
+    52.36579501
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 17.9,
+   "widthMetres": 25.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89332977,
+    52.36579501
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012168046 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1928,
+  "materialOverrides": {
+   "brick": "#6a5f58",
+   "stone": "#e9e5da",
+   "bronze": "#2b2c2d",
+   "slate": "#6a615c",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "sandstone": "#cfc5b1",
+   "frame": "#dcdad0",
+   "dark": "#23262a"
+  },
+  "attribution": {
+   "title": "Hotel Albus, Vijzelstraat 49",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8935412,
+      52.3658113
+     ],
+     [
+      4.8935075,
+      52.3658162
+     ],
+     [
+      4.8935059,
+      52.3658118
+     ],
+     [
+      4.8934344,
+      52.3658221
+     ],
+     [
+      4.8932096,
+      52.3658545
+     ],
+     [
+      4.8932087,
+      52.3658521
+     ],
+     [
+      4.8932102,
+      52.3658519
+     ],
+     [
+      4.8932,
+      52.365823
+     ],
+     [
+      4.8931991,
+      52.3658231
+     ],
+     [
+      4.8931803,
+      52.3657711
+     ],
+     [
+      4.8931819,
+      52.3657709
+     ],
+     [
+      4.8931715,
+      52.365742
+     ],
+     [
+      4.8933714,
+      52.3657132
+     ],
+     [
+      4.8934994,
+      52.3656947
+     ],
+     [
+      4.8935254,
+      52.3657673
+     ],
+     [
+      4.8935412,
+      52.3658113
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "vijzelstraat-103",
+  "name": "Vijzelstraat 105-111 with the corner turret",
+  "modelUrl": "./models/vijzelstraat-103.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012165079"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89238364,
+    52.36301428
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 23.1,
+   "widthMetres": 25.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89238364,
+    52.36301428
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012165079 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1890,
+  "materialOverrides": {
+   "brick": "#837562",
+   "stone": "#d8cfbb",
+   "bronze": "#322f32",
+   "slate": "#4a4748",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#5d4c44",
+   "red": "#7f4a3c",
+   "pink": "#52292a",
+   "green": "#33453f",
+   "sandstone": "#8a7a66",
+   "frame": "#e6e2d6",
+   "dark": "#23262a"
+  },
+  "attribution": {
+   "title": "Vijzelstraat 105-111 with the corner turret",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8925759,
+      52.3630866
+     ],
+     [
+      4.8924892,
+      52.3630982
+     ],
+     [
+      4.8922635,
+      52.3631283
+     ],
+     [
+      4.8922321,
+      52.363041
+     ],
+     [
+      4.8922194,
+      52.363009
+     ],
+     [
+      4.8922072,
+      52.3629756
+     ],
+     [
+      4.8922216,
+      52.3629619
+     ],
+     [
+      4.8923375,
+      52.3629471
+     ],
+     [
+      4.8923947,
+      52.3629407
+     ],
+     [
+      4.8925342,
+      52.3629223
+     ],
+     [
+      4.8925723,
+      52.3630292
+     ],
+     [
+      4.8925562,
+      52.3630314
+     ],
+     [
+      4.8925759,
+      52.3630866
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "utrechtsestraat-54-60",
+  "name": "Concerto, Utrechtsestraat 54-60",
+  "modelUrl": "./models/utrechtsestraat-54-60.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012178875"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89825199,
+    52.36333743
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 24.7,
+   "widthMetres": 24.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.89825199,
+    52.36333743
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012178875 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1690,
+  "materialOverrides": {
+   "brick": "#6d564a",
+   "stone": "#e9e5da",
+   "bronze": "#2f2d30",
+   "slate": "#544a47",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#675449",
+   "ochre": "#87786b",
+   "white": "#e2ded2",
+   "sandstone": "#c9bda6",
+   "pink": "#5b2529",
+   "concrete": "#dfdace",
+   "blue": "#7f93a3",
+   "frame": "#e6e2d6",
+   "dark": "#23262a"
+  },
+  "attribution": {
+   "title": "Concerto, Utrechtsestraat 54-60",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8983656,
+      52.3634338
+     ],
+     [
+      4.8982026,
+      52.36341
+     ],
+     [
+      4.8980765,
+      52.363392
+     ],
+     [
+      4.8980881,
+      52.3633607
+     ],
+     [
+      4.8981212,
+      52.3632714
+     ],
+     [
+      4.8981295,
+      52.3632487
+     ],
+     [
+      4.8981543,
+      52.3632522
+     ],
+     [
+      4.8981715,
+      52.3632109
+     ],
+     [
+      4.8984361,
+      52.3632494
+     ],
+     [
+      4.8983991,
+      52.3633449
+     ],
+     [
+      4.8983829,
+      52.3633893
+     ],
+     [
+      4.8983819,
+      52.3633892
+     ],
+     [
+      4.8983666,
+      52.363434
+     ],
+     [
+      4.8983656,
+      52.3634338
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "haarlemmerdijk-95-113",
+  "name": "Haarlemmerdijk 95-113",
+  "modelUrl": "./models/haarlemmerdijk-95-113.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176699",
+   "NL.IMBAG.Pand.0363100012165106",
+   "NL.IMBAG.Pand.0363100012176579",
+   "NL.IMBAG.Pand.0363100012176578",
+   "NL.IMBAG.Pand.0363100012176702",
+   "NL.IMBAG.Pand.0363100100093890"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88637029,
+    52.38290451
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 50.7,
+   "widthMetres": 42.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.88637029,
+    52.38290451
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012176699 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1910,
+  "materialOverrides": {
+   "brick": "#6c5d55",
+   "stone": "#e9e5da",
+   "bronze": "#313136",
+   "slate": "#4b4644",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#574c48",
+   "red": "#864d40",
+   "white": "#e2ded3",
+   "sandstone": "#d2c7b0",
+   "pink": "#4a2523",
+   "concrete": "#8a959a",
+   "ochre": "#dfdacf",
+   "frame": "#e6e2d6",
+   "dark": "#23262a"
+  },
+  "attribution": {
+   "title": "Haarlemmerdijk 95-113",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8865054,
+       52.3829814
+      ],
+      [
+       4.88644,
+       52.3830167
+      ],
+      [
+       4.8862623,
+       52.3828976
+      ],
+      [
+       4.88633,
+       52.3828598
+      ],
+      [
+       4.8863457,
+       52.3828703
+      ],
+      [
+       4.8863591,
+       52.3828627
+      ],
+      [
+       4.8863684,
+       52.382869
+      ],
+      [
+       4.8863514,
+       52.3828786
+      ],
+      [
+       4.8865054,
+       52.3829814
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.88644,
+       52.3830167
+      ],
+      [
+       4.8863774,
+       52.3830512
+      ],
+      [
+       4.8862719,
+       52.3831096
+      ],
+      [
+       4.8861911,
+       52.383154
+      ],
+      [
+       4.8861899,
+       52.3831547
+      ],
+      [
+       4.8860423,
+       52.3830558
+      ],
+      [
+       4.8859695,
+       52.383007
+      ],
+      [
+       4.8859686,
+       52.3830075
+      ],
+      [
+       4.8859679,
+       52.383007
+      ],
+      [
+       4.8859667,
+       52.3830059
+      ],
+      [
+       4.8860484,
+       52.3829613
+      ],
+      [
+       4.8860507,
+       52.3829629
+      ],
+      [
+       4.8860689,
+       52.3829754
+      ],
+      [
+       4.8861587,
+       52.3829265
+      ],
+      [
+       4.8861383,
+       52.3829124
+      ],
+      [
+       4.8862242,
+       52.3828656
+      ],
+      [
+       4.8862345,
+       52.3828727
+      ],
+      [
+       4.8862695,
+       52.3828536
+      ],
+      [
+       4.886311,
+       52.3828309
+      ],
+      [
+       4.8863237,
+       52.3828398
+      ],
+      [
+       4.8863847,
+       52.3828069
+      ],
+      [
+       4.8864272,
+       52.3828359
+      ],
+      [
+       4.8864261,
+       52.3828367
+      ],
+      [
+       4.8863684,
+       52.382869
+      ],
+      [
+       4.8863591,
+       52.3828627
+      ],
+      [
+       4.8863457,
+       52.3828703
+      ],
+      [
+       4.88633,
+       52.3828598
+      ],
+      [
+       4.8862623,
+       52.3828976
+      ],
+      [
+       4.88644,
+       52.3830167
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.886012,
+       52.3830728
+      ],
+      [
+       4.8860423,
+       52.3830558
+      ],
+      [
+       4.8861161,
+       52.3831052
+      ],
+      [
+       4.8861899,
+       52.3831547
+      ],
+      [
+       4.886189,
+       52.3831552
+      ],
+      [
+       4.8861906,
+       52.3831562
+      ],
+      [
+       4.8861434,
+       52.3831831
+      ],
+      [
+       4.8860912,
+       52.3831483
+      ],
+      [
+       4.8860391,
+       52.3831135
+      ],
+      [
+       4.8860573,
+       52.383103
+      ],
+      [
+       4.886012,
+       52.3830728
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.886096,
+       52.38321
+      ],
+      [
+       4.8860498,
+       52.3832353
+      ],
+      [
+       4.8859357,
+       52.3831573
+      ],
+      [
+       4.8858815,
+       52.3831202
+      ],
+      [
+       4.8859247,
+       52.3830956
+      ],
+      [
+       4.8859471,
+       52.3831106
+      ],
+      [
+       4.886096,
+       52.38321
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8860138,
+       52.383255
+      ],
+      [
+       4.886003,
+       52.3832609
+      ],
+      [
+       4.8859934,
+       52.3832546
+      ],
+      [
+       4.8858871,
+       52.3831845
+      ],
+      [
+       4.8859357,
+       52.3831573
+      ],
+      [
+       4.8860498,
+       52.3832353
+      ],
+      [
+       4.8860138,
+       52.383255
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8859472,
+       52.3831106
+      ],
+      [
+       4.8859761,
+       52.3830941
+      ],
+      [
+       4.8860207,
+       52.3831239
+      ],
+      [
+       4.8860391,
+       52.3831135
+      ],
+      [
+       4.8861433,
+       52.383183
+      ],
+      [
+       4.886096,
+       52.38321
+      ],
+      [
+       4.8859472,
+       52.3831106
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

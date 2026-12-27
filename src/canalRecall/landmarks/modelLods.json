@@ -22042,5 +22042,82 @@
    "triangles": 749,
    "cap": 340
   }
+ },
+ "leidsestraat-2": {
+  "lod2": {
+   "sourceHash": "02adb600b6f5588d",
+   "buildVersion": 6,
+   "bytes": 9964,
+   "triangles": 255
+  }
+ },
+ "nieuwendijk-1": {
+  "sourceHash": "ab48910c94e41a35",
+  "buildVersion": 2,
+  "bytes": 26128,
+  "triangles": 836,
+  "lod2": {
+   "sourceHash": "ab48910c94e41a35",
+   "buildVersion": 6,
+   "bytes": 9100,
+   "triangles": 230
+  }
+ },
+ "haarlemmerstraat-1": {
+  "lod2": {
+   "sourceHash": "f6699c173ed79062",
+   "buildVersion": 6,
+   "bytes": 7816,
+   "triangles": 162
+  }
+ },
+ "vijzelstraat-49": {
+  "sourceHash": "d8a3eb1c93033e63",
+  "buildVersion": 2,
+  "bytes": 28772,
+  "triangles": 1174,
+  "lod2": {
+   "sourceHash": "d8a3eb1c93033e63",
+   "buildVersion": 6,
+   "bytes": 12704,
+   "triangles": 458
+  }
+ },
+ "haarlemmerdijk-95-113": {
+  "sourceHash": "57d5f9b2f1abb164",
+  "buildVersion": 2,
+  "bytes": 67344,
+  "triangles": 3348,
+  "lod2": {
+   "sourceHash": "57d5f9b2f1abb164",
+   "buildVersion": 6,
+   "bytes": 17412,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "vijzelstraat-103": {
+  "sourceHash": "8408b5b6c14dac9b",
+  "buildVersion": 2,
+  "bytes": 63032,
+  "triangles": 2867,
+  "lod2": {
+   "sourceHash": "8408b5b6c14dac9b",
+   "buildVersion": 6,
+   "bytes": 23304,
+   "triangles": 852
+  }
+ },
+ "utrechtsestraat-54-60": {
+  "sourceHash": "4228db73e4280c19",
+  "buildVersion": 2,
+  "bytes": 41180,
+  "triangles": 1434,
+  "lod2": {
+   "sourceHash": "4228db73e4280c19",
+   "buildVersion": 6,
+   "bytes": 14920,
+   "triangles": 457
+  }
  }
 }

@@ -51,6 +51,13 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   // y = 0 is the floor of the car park, in the drive its anchor lies in: level with it, whatever the garden above does
   'rode-kruisstraat-2': { lift: 0, gx: 0, gy: 0 },
   'raamgracht-4-6': { lift: 0.5, gx: -0.0125, gy: 0.0022 },
+  'leidsestraat-2': { lift: 0.02, gx: 0.0267, gy: -0.01 },
+  'nieuwendijk-1': { lift: 0.14, gx: -0.0064, gy: -0.0014 },
+  'haarlemmerstraat-1': { lift: 0.06, gx: 0.0171, gy: 0.0126 },
+  'vijzelstraat-49': { lift: 0.19, gx: -0.0016, gy: -0.0073 },
+  'vijzelstraat-103': { lift: 0.13, gx: -0.0004, gy: -0.0092 },
+  'utrechtsestraat-54-60': { lift: 0.34, gx: 0.0001, gy: -0.0005 },
+  'haarlemmerdijk-95-113': { lift: 1.52, gx: 0.002, gy: -0.0018 },
   'weteringschans-24': { lift: 0.14, gx: 0.0054, gy: -0.0042 },
   'stadhouderskade-7': { lift: 0.06, gx: 0.0018, gy: 0.0106 },
   'ove-5-35': { lift: 0.06, gx: 0, gy: 0 },

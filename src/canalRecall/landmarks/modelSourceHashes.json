@@ -1,5 +1,5 @@
 {
-  "toolchain": "66ed9a0b871ea01fbf2cdcabe66f7ef7383b22376d30ef3db490ab1e9768bd3a",
+  "toolchain": "d8512d9d6835884b57c13c06a48f26b6fdb2da453e374d2b66f3c6e6cd17a6de",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1698,6 +1698,13 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "haarlemmerdijk-95-113": "25fb330ad4951ad31ae645e3d4e0fa12b8f64535ab6bdf3377b3aab664973513",
+    "haarlemmerstraat-1": "9d5a7ccd10c42cead3812b17423fdceac11726c3a2ab11ef1367a25db4a397a1",
+    "leidsestraat-2": "ccbaef73a57593d03684e6af0023333072978ad462f6b7edc8d37d191a8c7ec0",
+    "nieuwendijk-1": "c3ee5cab3c55a62d9ef91a26a29866356f47b1a36b48f746ff152fe48ebb45ce",
+    "utrechtsestraat-54-60": "58334302392420dd229ec54a46b0ea2b77142ea2dc5014ea975928334af07979",
+    "vijzelstraat-103": "3ade7eb1cc931af8cc99d673aeecc0bb62d071670bfb740e0f18c8e4e8e8e7f8",
+    "vijzelstraat-49": "0ba2889220eff22b0a85a24016e03e255dd94e2f6f357a1d0ae8da6dc87da507"
   }
 }
