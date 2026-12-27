@@ -22135,15 +22135,15 @@
   }
  },
  "sar-16-22": {
-  "sourceHash": "641d1863c318d347",
+  "sourceHash": "9a8b5173d830a767",
   "buildVersion": 2,
-  "bytes": 82332,
-  "triangles": 4009,
+  "bytes": 96256,
+  "triangles": 4929,
   "lod2": {
-   "sourceHash": "641d1863c318d347",
+   "sourceHash": "9a8b5173d830a767",
    "buildVersion": 6,
-   "bytes": 13596,
-   "triangles": 318,
+   "bytes": 13324,
+   "triangles": 297,
    "cap": 320
   }
  },
