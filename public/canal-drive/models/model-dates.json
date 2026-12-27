@@ -1267,8 +1267,8 @@
       "dateSource": "asset-update"
     },
     "augustanakerk": {
-      "updatedAt": "2026-12-26T16:53:23.667Z",
-      "version": "4aa2756c20f2ebad",
+      "updatedAt": "2026-12-27T21:38:37.107Z",
+      "version": "c39efd47380bbfa5",
       "dateSource": "asset-update"
     },
     "augustanakerk.lod1": {
@@ -8947,13 +8947,13 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-west.lod1": {
-      "updatedAt": "2026-12-26T12:24:26.910Z",
-      "version": "a553471996a34006",
+      "updatedAt": "2026-12-27T19:06:24.171Z",
+      "version": "8c744da179487784",
       "dateSource": "asset-update"
     },
     "harmoniehof-west.lod2": {
-      "updatedAt": "2026-12-26T12:24:34.817Z",
-      "version": "fa9da066f349c51e",
+      "updatedAt": "2026-12-27T19:06:26.015Z",
+      "version": "030f9a3b7049afb3",
       "dateSource": "asset-update"
     },
     "harmoniehof-zuid": {
@@ -20306,6 +20306,21 @@
       "version": "74ed5fa9181db3a8",
       "dateSource": "asset-update"
     },
+    "robert-scottstraat-28": {
+      "updatedAt": "2026-12-27T17:48:20.010Z",
+      "version": "db997a15440aaaed",
+      "dateSource": "asset-update"
+    },
+    "robert-scottstraat-28.lod1": {
+      "updatedAt": "2026-12-27T17:48:31.246Z",
+      "version": "e5fe104430b2704f",
+      "dateSource": "asset-update"
+    },
+    "robert-scottstraat-28.lod2": {
+      "updatedAt": "2026-12-27T17:38:42.634Z",
+      "version": "d217a71e4f6a87a9",
+      "dateSource": "asset-update"
+    },
     "rode-hoed": {
       "updatedAt": "2026-12-26T23:29:00.013Z",
       "version": "7333a7446cce4828",
@@ -20589,6 +20604,21 @@
     "ruigoord-church.lod2": {
       "updatedAt": "2026-12-26T05:19:12.313Z",
       "version": "7cd1e810006efadf",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246": {
+      "updatedAt": "2026-12-27T18:21:51.018Z",
+      "version": "89cc51453ce70adc",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod1": {
+      "updatedAt": "2026-12-27T19:06:43.803Z",
+      "version": "4e8e0828dd85e977",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod2": {
+      "updatedAt": "2026-12-27T19:06:43.803Z",
+      "version": "06a501e36d969ab8",
       "dateSource": "asset-update"
     },
     "sacramentskerk": {
@@ -23529,6 +23559,21 @@
     "tweede-atjehstraat-2.lod2": {
       "updatedAt": "2026-11-22T15:06:27.962Z",
       "version": "eb884e6f2bcdccbd",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22": {
+      "updatedAt": "2026-12-27T17:37:46.042Z",
+      "version": "fc4edab78d478d8a",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod1": {
+      "updatedAt": "2026-12-27T17:38:31.718Z",
+      "version": "cc54e443bfa13974",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod2": {
+      "updatedAt": "2026-12-27T17:38:34.754Z",
+      "version": "0cf5e6df17ef4255",
       "dateSource": "asset-update"
     },
     "tweede-boerhaavestraat-51": {
@@ -27269,51 +27314,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
-      "dateSource": "asset-update"
-    },
-    "robert-scottstraat-28": {
-      "updatedAt": "2026-12-27T17:48:20.010Z",
-      "version": "db997a15440aaaed",
-      "dateSource": "asset-update"
-    },
-    "robert-scottstraat-28.lod1": {
-      "updatedAt": "2026-12-27T17:48:31.246Z",
-      "version": "e5fe104430b2704f",
-      "dateSource": "asset-update"
-    },
-    "robert-scottstraat-28.lod2": {
-      "updatedAt": "2026-12-27T17:38:42.634Z",
-      "version": "d217a71e4f6a87a9",
-      "dateSource": "asset-update"
-    },
-    "rustenburgerstraat-246": {
-      "updatedAt": "2026-12-27T18:21:51.018Z",
-      "version": "89cc51453ce70adc",
-      "dateSource": "asset-update"
-    },
-    "rustenburgerstraat-246.lod1": {
-      "updatedAt": "2026-12-27T17:48:27.930Z",
-      "version": "bebf766fd17519df",
-      "dateSource": "asset-update"
-    },
-    "rustenburgerstraat-246.lod2": {
-      "updatedAt": "2026-12-27T17:48:30.350Z",
-      "version": "b233b71604b9c63d",
-      "dateSource": "asset-update"
-    },
-    "tweede-boerhaavestraat-22": {
-      "updatedAt": "2026-12-27T17:37:46.042Z",
-      "version": "fc4edab78d478d8a",
-      "dateSource": "asset-update"
-    },
-    "tweede-boerhaavestraat-22.lod1": {
-      "updatedAt": "2026-12-27T17:38:31.718Z",
-      "version": "cc54e443bfa13974",
-      "dateSource": "asset-update"
-    },
-    "tweede-boerhaavestraat-22.lod2": {
-      "updatedAt": "2026-12-27T17:38:34.754Z",
-      "version": "0cf5e6df17ef4255",
       "dateSource": "asset-update"
     }
   }

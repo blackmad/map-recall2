@@ -1,5 +1,5 @@
 {
-  "toolchain": "40de2f0a16fea47bb53e034dade9ab23140145a3566aa0085c2498fc7072cf9e",
+  "toolchain": "5eafa94c5c562a255a193bfc525e1244fcb54f80135d64857680a1d89f67eb4b",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -87,7 +87,7 @@
     "athenaeum": "91b423527d099386d84fb9e94a188163324d2d2ecc34d9d37ead82c03aae6786",
     "atlanta-stadhouderskade": "983849facca3ac4b49e8106c8452bdc05b7883042fb0157127933857c0a97c9b",
     "atrium-zuidas": "908735c15238567ad46f1bd36faaa6bbdb0135f7de9c2d6164e7bf7f5385ab08",
-    "augustanakerk": "f33d3e1b794d2ae436ae8730ecdaaf4b27ba15d9be26fd666031b8e3ba0c4056",
+    "augustanakerk": "bf096ab0d585dfe04dda52c1b52b34cce930ec19b9bdb78213d34f64d9d67a1e",
     "augustinuskerk-amstelveenseweg": "a741733ceb72cba2f47cda8f932f8dbb8455d59ed1ef75baa778bd372fd5757b",
     "augustinuskerk-nieuwendam": "55a19ed106d4e978c59f9de9d5f39d699271a1f7d6f2aea661f5d03e6250539f",
     "aurora-overtoom": "be864f20cd3478eefa62067a39949246ef395ca79c9075768f82512ba03d38d2",
@@ -1394,6 +1394,7 @@
     "rijksmuseum": "c5a289af6218b17c76be8ecea56c44a5e798b1704b477a9e53ab08a9365b760d",
     "rinus-michelslaan-1": "420662b322b4157b420d7df7ea4dca74454936ad5ff8b3c0e01dd5456fe92adf",
     "rioolgemaal-zeeburgerdijk": "b66e3a83161f6390029deca5a1fb6c3a595a6382cdc8d2f9740b3db22d013d1f",
+    "robert-scottstraat-28": "29f34fefe8e29b60912635714d003a30366f093771e388db1e45a173c28761ee",
     "rode-hoed": "eeeee28fda4cc25ba4fa8658d4670434993f908b900652e2a2ba44d7dafd59f2",
     "rode-kruisstraat-2": "e70d6cc9fb1921ca0297d0c5a4de6489d139321f1ea469103bae353527d3c478",
     "rode-kruisstraat-8": "2d0702d35079fe0bd4f73289e4898e2a023c79bb6d20780c009856415270f54d",
@@ -1413,6 +1414,7 @@
     "royal-theater-carre": "7d51d57c4b57a32523e547881db18c3421b012691686a94db5624eaa507325b2",
     "rozengracht-133": "a158f87d7c3dfaa3d5a7f77313ae0a32ede270a80b1670f39f391ec446401493",
     "ruigoord-church": "6ae5bf1a1665b590746901c52185a44ae347f9abd4f5d18eaebf5dd523fb75d1",
+    "rustenburgerstraat-246": "31531dff52cbd9e5c091e304014f5070b58578c4a0ef131648d4bf15c9284db0",
     "sacramentskerk": "ca92e46c40df27053f8ccaf9e53160e96fad9e0cb2b8df8d755788b73b4c2bde",
     "sameplace": "add0d581053da34dccc3425bcf9544be40ffea2c776a392f0c636605e5ce1be7",
     "sar-167-181": "c719820f8bda73000933e0d52e0f69c627a2b6d85aec678cd7ed29fd743526ad",
@@ -1616,6 +1618,7 @@
     "tugelahuis-tugelaweg": "e1967fcb8d53beb4e01995e673169f18d555cf0aede9fc3c4c569991a0e25932",
     "tuschinski": "5f207dfd11c08116ca5d50fefd54e16def46f0d1b2416c383a2e1eec79648709",
     "tweede-atjehstraat-2": "8d2c33b44cd12b7fb94da26297e0ab6f85ce8d94474e8170566d29f12b9070fa",
+    "tweede-boerhaavestraat-22": "b1a4c18ebe699ac59681794e0e12fbd0f38b1bbebf8aae850bc7dbdbc4e3d15d",
     "tweede-boerhaavestraat-51": "8c7b8b3b28fd5c63f5e97e8ec74d4fe0a94083fee77c6cfc4a4658ce287ab7a2",
     "tweede-hugo-de-grootstraat-43": "5f08fd1e9911d57ddffe485294081be68e02775edf54909e13ea00638823c932",
     "tweede-nassaustraat-23": "9e5a528a9ed59364873113e5e1668a05be99057ca849ae5a77979742c65e85be",
@@ -1872,9 +1875,6 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
-    "robert-scottstraat-28": "29f34fefe8e29b60912635714d003a30366f093771e388db1e45a173c28761ee",
-    "rustenburgerstraat-246": "31531dff52cbd9e5c091e304014f5070b58578c4a0ef131648d4bf15c9284db0",
-    "tweede-boerhaavestraat-22": "b1a4c18ebe699ac59681794e0e12fbd0f38b1bbebf8aae850bc7dbdbc4e3d15d"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
   }
 }

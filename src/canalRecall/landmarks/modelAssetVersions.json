@@ -85,7 +85,7 @@
   "athenaeum": "87f39ce460072c3e",
   "atlanta-stadhouderskade": "71e0a14ab60dd9fa",
   "atrium-zuidas": "7b1bfa84ee31f1b8",
-  "augustanakerk": "4aa2756c20f2ebad",
+  "augustanakerk": "c39efd47380bbfa5",
   "augustinuskerk-amstelveenseweg": "c38822632e653455",
   "augustinuskerk-nieuwendam": "bdd4454f7efb5cb6",
   "aurora-overtoom": "90efb3b70833b313",
@@ -1393,6 +1393,7 @@
   "rijksmuseum": "e69de3f0be3fce22",
   "rinus-michelslaan-1": "ccc79ce77f4e2aa4",
   "rioolgemaal-zeeburgerdijk": "268ab2bca6f44cc5",
+  "robert-scottstraat-28": "db997a15440aaaed",
   "rode-hoed": "7333a7446cce4828",
   "rode-kruisstraat-2": "485c9ae6eb2adc0a",
   "rode-kruisstraat-8": "3d7dc72efafcd8fc",
@@ -1412,6 +1413,7 @@
   "royal-theater-carre": "c528c829b519ab7e",
   "rozengracht-133": "fe4e89ceeacf65f3",
   "ruigoord-church": "3d42fdfe38742b3c",
+  "rustenburgerstraat-246": "89cc51453ce70adc",
   "sacramentskerk": "2f22b7a3bcb50b4d",
   "sameplace": "170636bcda131f11",
   "sar-167-181": "8d77abf1774ad6f4",
@@ -1615,6 +1617,7 @@
   "tugelahuis-tugelaweg": "b7a9c0a69f6df679",
   "tuschinski": "75e513aac172d93a",
   "tweede-atjehstraat-2": "415fafdca0bd9621",
+  "tweede-boerhaavestraat-22": "fc4edab78d478d8a",
   "tweede-boerhaavestraat-51": "3888acdd06873d1c",
   "tweede-hugo-de-grootstraat-43": "9a8aaa7f47c88bdc",
   "tweede-nassaustraat-23": "7c7d74c0d7ed2f0b",
@@ -1871,8 +1874,5 @@
   "zuiderkerk": "5b5ce246b856805e",
   "zuiveringshal-west": "55c7e7c50ff6c745",
   "zunderdorp-church": "309c9bc25f2ba1c6",
-  "zwembad-bijlmer": "b45f6c4f9b3a263f",
-  "robert-scottstraat-28": "db997a15440aaaed",
-  "rustenburgerstraat-246": "89cc51453ce70adc",
-  "tweede-boerhaavestraat-22": "fc4edab78d478d8a"
+  "zwembad-bijlmer": "b45f6c4f9b3a263f"
 }
