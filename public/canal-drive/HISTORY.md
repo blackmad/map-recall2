@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The phone's view from above shows the fronts (2026-12-27)
+
+- **Why:** David: "Be more 3/4 Diablo view to show off the buildings?", "Maybe turn with you some? Idk something to show off the geometry we are fighting to load". He picked "Turns partly" from three clips of one ride.
+- **The view** (`engine/aboveView.ts`): a phone's `chase` hangs over 46 m of street instead of over the district, tilted 52 degrees, and looks up to 45 degrees aside of the way ahead. The first metres and the street 22 m ahead must stay clear of houses, so in a narrow street it looks nearly along it, tilted 64.
+- **Turning:** it keeps its side while that is clear and picks the next one with the least turning of the picture; at most 40 degrees a second. camera.js asks the engine for its rotation (`turnView`), so the small map, the names and the arrows turn with it. Its check on houses runs four times a second (median 0, 95 % under 0.4 ms a frame in the cloud).
+- **A fixed angle** hid the rider behind houses in 180 of 306 frames on that ride (Keizersgracht, Wolvenstraat, Herengracht), this one in 4. Street trees can still stand before the bike; its yellow outline shows through.
+- **Cost** at phone size against the old high chase, five settled spots: 57-70 % fewer triangles, 53-65 % fewer draws, 27-40 % less graphics memory. Counts, not times.
+- `?above=0` brings the old high chase back. Computers and tablets are unchanged. The boat is drawn near its own size there. The IJ ferry, tram and metro: the ferry is not looked at, tram and metro keep the high view.
+
 ## The phone's flat map is always north up (2026-12-27)
 
 - **Why:** David: "I think phone top down should be north up".

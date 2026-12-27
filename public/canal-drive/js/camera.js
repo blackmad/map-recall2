@@ -196,8 +196,9 @@ class Camera {
       this.anchorX = this.x;
       this.anchorY = this.y;
     }
-    this.anchorX += (dx * cos - dy * sin) / this.zoom;
-    this.anchorY += (dx * sin + dy * cos) / this.zoom;
+    const zoom = this.zoom * (this.viewZoomScale || 1);
+    this.anchorX += (dx * cos - dy * sin) / zoom;
+    this.anchorY += (dx * sin + dy * cos) / zoom;
   }
   resetPan() {
     this.detached = false;

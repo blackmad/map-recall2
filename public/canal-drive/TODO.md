@@ -17,7 +17,7 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
 
-Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once `/phone-test` on a real iPhone has ridden `chase`, `close`, `fps` and `chase` again (after PRs 941 and 944 are live), and the low view has no more slow frames, no longer stalls and no lower final sharpness than `chase`. David picked the view itself (first-floor height) on 26 Dec. Riders who chose a view keep it. Also
+Since 27 Dec the phone's `chase` is the tilted view from above (HISTORY "The phone's view from above shows the fronts"), which draws less than half of the old one: ask David which of the two should open first before changing it. Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once `/phone-test` on a real iPhone has ridden `chase`, `close`, `fps` and `chase` again (after PRs 941 and 944 are live), and the low view has no more slow frames, no longer stalls and no lower final sharpness than `chase`. David picked the view itself (first-floor height) on 26 Dec. Riders who chose a view keep it. Also
 left: look at the IJ ferry in it (its distance is worked out, not seen), and the `applyAerialPower` line under the Bright light below, which holds for this view too.
 
 ## House fronts on the Prinsengracht near the Amstelveld (P3, 2026-12-26)

@@ -1672,6 +1672,7 @@ export class OwnWorldView implements WorldViewOracles {
       pitchForViewMode: m => this.pitchForViewMode(m), zoomOffsetForViewMode: m => this.zoomOffsetForViewMode(m),
       landmarkView: this.landmarkView, displayScale: scale, now: performance.now(),
     }, this.solver.pitchSmoothed);
+    if (this.above && game.camera.viewMode === 'chase') this.frameAbove(game.camera, pose);
     const budget = revealSwapBudget(new URLSearchParams(W().location?.search ?? '').get('revealSwapN'), revealLandmarkBudget(isTouchPointer(W())));
     this.revealHandover = { lngLat: pose.lngLat, zoom: pose.zoom, bearing: pose.bearing, pitch: pose.pitch, budget };
     signature.setRevealPose(poseCamera(() => this.host.viewport(), pose, 0, this.cameraMap.camera.maxPitch), budget);
@@ -1702,14 +1703,9 @@ export class OwnWorldView implements WorldViewOracles {
       landmarkView: this.landmarkView, displayScale: canvas.getBoundingClientRect().width / CANVAS_W, now: performance.now(),
     });
     camera.turnView = this.above ? this.aboveRotation : null;
+    camera.viewZoomScale = 1;
     if (!this.above || view.introFlat > 0) this.aboveTurn = null;
-    else if (camera.viewMode === 'chase' && !view.detached) {
-      // Framed in metres of street, not in screen widths; pinching still moves in and out from there.
-      const vp = this.host.viewport(), usual = W().canalRecallGame?._defaultZoom;
-      const pinch = usual > 0 && camera.zoom > 0 ? Math.max(-1.5, Math.min(1.2, Math.log2(camera.zoom / usual))) : 0;
-      view.zoom = aboveZoom(view.subject[1], Math.min(vp.width, vp.height)) + pinch;
-      view.lngLat = aboveCentre(view.subject, view.bearing);
-    }
+    else if (camera.viewMode === 'chase') this.frameAbove(camera, view);
     const surface = this.riderSurface();
     // The first sync after the loading screen lifts draws the camera at the rider's ground height, not at 0 easing
     // down over ~8 frames (revealSurface.ts, #267). `?revealLight=0`: today's reveal.
@@ -1889,6 +1885,15 @@ export class OwnWorldView implements WorldViewOracles {
     return this.aboveTurn.bearingDeg * Math.PI / 180;
   };
   private aboveOffDeg = 0;
+  /** Framed in metres of street, not in screen widths; pinching still moves in and out from there. */
+  private frameAbove(camera: GameCamera, view: { zoom: number; lngLat: [number, number]; subject: [number, number]; bearing: number }): void {
+    const vp = this.host.viewport(), usual = W().canalRecallGame?._defaultZoom;
+    const pinch = usual > 0 && camera.zoom > 0 ? Math.max(-1.5, Math.min(1.2, Math.log2(camera.zoom / usual))) : 0;
+    const zoom = aboveZoom(view.subject[1], Math.min(vp.width, vp.height)) + pinch;
+    camera.viewZoomScale = 2 ** (zoom - view.zoom); // a drag moves the map with the finger (camera.js pan)
+    view.zoom = zoom;
+    if (!camera.detached) view.lngLat = aboveCentre(view.subject, view.bearing);
+  }
   /** Riding tram or metro: it runs under the ground too, so it keeps the high chase. */
   private transitShow = false;
   /** `?follow=`: another stand to try (fpsCamera.ts followFromQuery). */
