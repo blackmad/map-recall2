@@ -6428,6 +6428,9 @@ ${lm.researchDetail}` : originalBody;
         if (picture) Object.assign(drawn.style, pictureStyle(picture, { width: 168, height: 190 }));
       }
       const image = panel.querySelector("#landmark-panel-image");
+      image.onerror = () => {
+        image.hidden = true;
+      };
       if (lm.imageUrl && !picture) {
         image.src = lm.imageUrl;
         image.alt = placeName(lm.name || "");

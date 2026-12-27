@@ -1063,6 +1063,8 @@ export class GameLandmarkRuntime {
     }
 
     const image = panel.querySelector('#landmark-panel-image') as HTMLImageElement;
+    // A photo that does not come is no photo, not the browser's mark for one.
+    image.onerror = () => { image.hidden = true; };
     if (lm.imageUrl && !picture) {
       image.src = lm.imageUrl;
       image.alt = placeName(lm.name || '');
