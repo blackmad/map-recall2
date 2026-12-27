@@ -1462,6 +1462,27 @@
     },
     {
       "date": "2026-12-26",
+      "title": "Flower beds flash less while you ride",
+      "text": "The plants in beds, on walls and in pots flashed as you rode towards them, most of all from 10 to 40 metres away. The light and dark inside a small leaf is calmer now, and its shape is the same. In the lower pictures each red dot is a spot that flashed within 60 centimetres of riding.",
+      "where": [
+        4.837294,
+        52.369681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-calm-beds-before.jpg",
+          "alt": "A planted bed beside a red cycle path, and below it the same view with most of the bed covered in red dots",
+          "caption": "Junction at the OLVG hospital in West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-calm-beds-after.jpg",
+          "alt": "The same planted bed, and below it the same view with far fewer red dots",
+          "caption": "Junction at the OLVG hospital in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "No more holes beside the bridges",
       "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
       "where": [

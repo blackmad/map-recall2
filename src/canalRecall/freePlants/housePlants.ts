@@ -11,7 +11,7 @@ import { PLANTER_BOX_CROWN_TRIS, PLANTER_BOX_STEM } from '../shopProps/props';
 import { STOREFRONT_PLANTER_CROWN_TRIS, STOREFRONT_PLANTER_STEM } from '../storefrontPlanter';
 import { HIDDEN } from '../look/highlight';
 import { softLeafEdges } from '../look/leafEdges';
-import { freePlantsOn, KEEP_NORMAL, loadPack, packTexture, type PlantPack } from './pack';
+import { calmFar, freePlantsOn, KEEP_NORMAL, loadPack, packTexture, type PlantPack } from './pack';
 
 /** What a chunk draws: a box is eight triangles in a row, a bush eighteen; three corners each. */
 const BOX_CORNERS = 3 * (4 + BLOSSOMS), BUSH_CORNERS = 3 * 18;
@@ -108,7 +108,7 @@ export class PlantParts {
     const { THREE } = this, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, vertexColors: true, map: packTexture(THREE, this.pack!), alphaTest: 0.4 });
     m.onBeforeCompile = (shader: any) => {
       shader.vertexShader = 'attribute float bark;\n' + shader.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
+      shader.fragmentShader = calmFar(shader.fragmentShader).replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
     };
     m.customProgramCacheKey = () => 'canal-house-plants';
     return (this.material = softLeafEdges(m));
