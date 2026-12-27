@@ -7,7 +7,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archRing, blockBody, brickFront, downpipe, hip, mansard, Pen, rect, reveal, sashWindow, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archRing, blockBody, brickFront, downpipe, hip, holeRing, mansard, Pen, rect, reveal, sashWindow, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import type {Floor} from './clercq-84-builder';
 import {ground, type Ground} from './clercq-95-builder';
 import {STONE, TRIM} from './amsterdam-1910-row';
@@ -92,9 +92,11 @@ export interface Low {t: number; w?: number; y0?: number; y1?: number; /** how f
 export function lowOpenings(list: Low[], k: Look = PLASTER, wall: Col = k.wall): {open: Pt[][]; draw: Piece; gaps: Gap[]} {
   const open: Pt[][] = [], gaps = list.map(({t, w = 1.15, y0 = 2.0, y1 = 4.5}): Gap => [t, w + 0.36, y0 - 0.14, y1 + 0.3]);
   return {open, gaps, draw: p => { for (const {t, w = 1.15, y0 = 2.0, y1 = 4.5, rise = 0.17, leaf, plain, k: base = k} of list) {
-    const own: Look = {...base, arch: base.frame, wall: base.frame}; // the head under the arch belongs to the window
+    const own: Look = {...base, wall: base.frame}; // the head under the arch belongs to the window
     const a = t - w / 2, z = t + w / 2, spring = y1 - rise, tr = y0 + (y1 - y0) * 0.76;
-    if (leaf) { const ring: Pt[] = []; const hole: Pt[][] = []; sashWindow(p, hole, own, {t, w, sill: tr + 0.06, head: spring - 0.04, rise, ring: {th: 0.01}}); ring.push([a, y0], [z, y0], ...hole[0].slice(2)); open.push([[a, 0], [z, 0], ...ring.slice(2)]);
+    if (leaf) { const light = (in_: number): Pt[] => rise ? holeRing({t, w: w - in_ * 2, sill: tr + 0.06 + in_, spring, crown: y1 - in_}) : rect(a + in_, z - in_, tr + 0.06 + in_, y1 - in_);
+      p.slab(light(0), -0.22, -0.12, own.frame, [light(0.07)], {rim: false}); p.face(light(0.05), [], -0.19, own.glass); // one pane over the door, to its arch
+      open.push([[a, 0], [z, 0], ...light(0).slice(2)]);
       p.slab(rect(a, z, y0, tr), -0.24, -0.12, own.frame, [rect(a + 0.07, z - 0.07, y0 + 0.02, tr - 0.06)], {rim: false}); p.face(rect(a + 0.06, z - 0.06, y0, tr - 0.05), [], -0.2, leaf);
       const m = (y0 + tr) / 2; for (const [u, v] of [[y0 + 0.22, m - 0.12], [m + 0.05, tr - 0.22]]) for (const s of w > 0.95 ? [[a + 0.16, t - 0.06], [t + 0.06, z - 0.16]] : [[a + 0.16, z - 0.16]]) p.slab(rect(s[0], s[1], u, v), -0.2, -0.165, leaf, [rect(s[0] + 0.07, s[1] - 0.07, u + 0.07, v - 0.07)]);
       p.box(a, z, tr - 0.06, tr + 0.06, -0.24, -0.06, TRIM); for (let y = y0; y > 0.05; y -= 0.2) p.box(a, z, 0, y, -0.24, 0.02 + (y0 - y) * 1.3, STONE);
