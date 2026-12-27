@@ -21,6 +21,10 @@ export const ABOVE_VIEW: AboveView = { pitchDeg: 52, alongPitchDeg: 64, acrossM:
 /** The way ahead that has to stay in sight, metres before the rider. */
 export const ABOVE_SEEN_M = [0, 10, 22] as const;
 
+/** The bike drawn a little larger than elsewhere, to be found at a glance; the boat near its own size, or it fills the canal. */
+export const ABOVE_BIKE_SCALE = 1.4;
+export const ABOVE_BOAT_SCALE = 1.25;
+
 /** `?above=0` keeps a phone's old high chase, to compare. */
 export function aboveFromQuery(search: string): boolean { return urlParams(search).get('above') !== '0'; }
 

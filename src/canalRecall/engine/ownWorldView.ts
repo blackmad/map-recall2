@@ -89,7 +89,7 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { aboveCentre, abovePitch, aboveFromQuery, aboveInSight, aboveStart, aboveZoom, chooseAside, offWay, stepAboveTurn, type AboveTurn } from './aboveView';
+import { ABOVE_BIKE_SCALE, ABOVE_BOAT_SCALE, aboveCentre, abovePitch, aboveFromQuery, aboveInSight, aboveStart, aboveZoom, chooseAside, offWay, stepAboveTurn, type AboveTurn } from './aboveView';
 import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, turnFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewAtStart, followBackM, followSide, stepToward, FOLLOW_SIDE_M_S, followEyeHeightM, followFromQuery, followLens, isPhoneScreen, FOLLOW_HIDE_RIDER_M, FOLLOW_OUT_M_S, FOLLOW_YAW_TAU_S, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
@@ -2287,7 +2287,7 @@ export class OwnWorldView implements WorldViewOracles {
       bikePos[1] - frame.eye[1],
       bikePos[2] - frame.eye[2],
     );
-    bike.zoomScale = this.followBack != null ? BIKE_REAL_SCALE : bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale);
+    bike.zoomScale = this.followBack != null ? BIKE_REAL_SCALE : bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale) * (this.above ? ABOVE_BIKE_SCALE : 1);
     bike.update(lngLat, player.angle, visible && !this.riderHidden, player.steerInput || 0, player.distancePx || 0);
   }
   /** The rider's own vehicle is not drawn: the eye is on it (first person, or a wall has pushed the follow view that close). */
@@ -2296,7 +2296,7 @@ export class OwnWorldView implements WorldViewOracles {
     this.boatHudShow = visible;
     const boat = this._playerBoat;
     if (!boat || !player || !loader) return;
-    boat.zoomScale = this.followBack != null ? 1 : zoomScale;
+    boat.zoomScale = this.followBack != null ? 1 : this.above ? ABOVE_BOAT_SCALE : zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
     if (surface && visible && boat.setAltitude) boat.setAltitude(this.easeRiderSurface(surface.waterLevelAt ? surface.waterLevelAt(lngLat) : surface.waterLevelM()) + 0.22);
@@ -2306,7 +2306,7 @@ export class OwnWorldView implements WorldViewOracles {
   setPlayerFerry(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
     const ferry = this._playerFerry;
     if (!ferry || !player || !loader) return;
-    ferry.zoomScale = this.followBack != null ? 1 : zoomScale;
+    ferry.zoomScale = this.followBack != null || this.above ? 1 : zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
     // Only while drawn: the water test ran every frame of every ride for a hidden ferry (#129); `update` below shows it.
