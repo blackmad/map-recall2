@@ -69,7 +69,7 @@ export class StreetIconLayer {
     this.origin = mercator.MercatorCoordinate.fromLngLat([4.9, 52.37], 0); this.scale = this.origin.meterInMercatorCoordinateUnits();
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.unregister = opts.sharedFrame?.register('street-icons', {
-      root: this.scene, mercatorFromLocal: () => this.transform.elements,
+      root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
       beforeRender: (ctx: any) => !this.suspended && ctx.zoom >= MIN_ZOOM && this.update(performance.now() / 1000) > 0,
     }, { order: 35 }) ?? null;
   }

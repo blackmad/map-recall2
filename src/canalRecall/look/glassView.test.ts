@@ -53,7 +53,7 @@ test('default: the unset flag draws the view (the same programs as the flag on)'
   for (const v of VARIANTS) assert.deepEqual(withFlag(undefined, () => describe(v)), withFlag(true, () => describe(v)), variantKey(v));
   withFlag(undefined, () => {
     assert.equal(cityProgramKey({ lit: true, kind: 'slot' }), 'city-look-v4|lit|slot|gview');
-    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|fwin|gview');
+    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|inset|fwin|gview');
     // Where the view does not apply (unlit, no analytic windows, records, tagged reflective glass), the shipped key.
     assert.equal(cityProgramKey({ lit: true, kind: 'chunk' }), 'city-look-v4|lit|chunk');
   });
@@ -72,7 +72,7 @@ test('flag off (global false): shader text, program keys, defines and uniforms a
     }
     // Shipped key pins (the same as glassReflect.test.ts and cityLook.test.ts hold).
     assert.equal(cityProgramKey({ lit: true, kind: 'slot' }), 'city-look-v4|lit|slot');
-    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|fwin');
+    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|inset|fwin');
   });
 });
 
@@ -103,7 +103,7 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
 test('flagged variant pins: the chunk program draws black glass and keeps its share; the slot program picks the stock glass layer', () => {
   withFlag(true, () => {
     const chunk = describe({ lit: true, kind: 'chunk', windows: true });
-    assert.equal(chunk.key, 'city-look-v4|lit|chunk|wsdf2|gview');
+    assert.equal(chunk.key, 'city-look-v4|lit|chunk|wsdf2|inset|gview');
     assert.match(chunk.fs, /vec3 gc = vec3\(0\.0\);/);
     // The view's share of the glass; the window recess (look/windowRecess.ts) shades it at the head, jambs and bars.
     assert.match(chunk.fs, /cityGlassK = mix\(cityGlassK, (1\.0|recessShade), glass \* wk\);/);

@@ -57,6 +57,9 @@ export class UploadCoordinator {
     this.covered = covered;
   }
 
+  /** Nobody is riding yet: behind the loading screen, or before the first frame. Work need not be spread over frames. */
+  hurried(): boolean { return this.covered || this.frames === 0; }
+
   setLimitBytes(bytes: number): void {
     if (Number.isFinite(bytes) && bytes > 0) this.limitBytes = bytes;
   }

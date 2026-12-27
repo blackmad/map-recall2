@@ -155,7 +155,9 @@ against their quotes: 296). So a stronger model reads every sentence beside its
 source, and the answer is kept in `scripts/data/fact-edits-amsterdam.json`,
 keyed by feature and sentence:
 
-- `text`: the sentence as it should read (at most 175 characters, own words, nothing the quote does not say);
+- `text`: how the fact should read (one to three short sentences, at most 250 characters, own words, nothing the quote does not say), and `textNl`, the same in written Dutch;
+- `sourceQuote`: the passage it rests on, when it needs another than the generator chose;
+- `more`, `moreNl`, `moreQuote`: two or three sentences of background, where there is some worth reading on for;
 - `interest`: 3 worth repeating to someone, 2 good, 1 a plain record. The game tells 3 before 2 before 1, and opens a card by itself only for 2 and 3. A fact without a grade counts as 2;
 - `drop`: why the sentence does not ship.
 
@@ -167,12 +169,27 @@ takes away articles about a namesake (`scripts/data/wrong-articles-amsterdam.jso
 `npm run test:facts-edit` fails when the published files differ from what the
 edits make of them. The other three cities have not had this pass.
 
+**Would a visitor understand it without the article?** That is the test for every
+fact (David, 2026-12-27, about "This corner acts as a bookend"). The main point
+stands in the first sentence. Say who a person was, explain a technical word or
+avoid it, name what "it" is, and leave out an image that needs explaining.
+Clear comes before short. A bare detail nobody would retell (a tender, tonnes of
+iron, one more designer's name) is dropped, not explained. A cheap model marks
+the unclear ones, a stronger one rewrites with the article beside it, and
+another reader compares the result with the passage.
+
 **Facts from whole articles.** `scripts/data/added-facts-amsterdam.json` holds
 facts written straight from the full current article, graded, each with the
 exact sentences it rests on and the article version (`sourceRevision`).
 `facts:edit` puts them in after the edits. To add a place: read its article, copy
 the quote word for word, write the sentence in your own words, let someone else
 compare the two.
+
+**Facts about the person a street is named after** are in the same file. The
+feature's `id` is the id of the street's card: its extract id, else
+`street-knowledge:<normalised name>` (`routeCardId`). Match the person by birth
+and death year, not by name alone. Such a feature has no `opening`: the card
+already has the name line. `namesake: true` lets the story go before that line.
 
 **Facts for buildings.** Features of collection `buildings` in the same file
 (`building_<language>_<title>`) belong to an article, not to one building: a
@@ -184,7 +201,8 @@ that is not about the building goes into `wrong-building-articles.json`;
 **What the ride loads.** Not `facts.json` or `street-name-origins.json`: those are
 the record, with quotes, versions and both languages. `npm run build:ride-text`
 makes `ride-facts.<language>.json` and `ride-names.<language>.json` from them
-(`rideText.ts`), with only what a card shows. Run it after `facts:edit` or
+(`rideText.ts`), with only what a card shows. The longer stories are in
+`ride-more.<language>.json` (`rideMore.ts`), fetched on the first tap of "more". Run it after `facts:edit` or
 `add:street-name-lines`; `test:facts-edit` fails when they are old.
 
 **Street names.** `street-name-origins.json` has `line` and `lineNl` (one
@@ -211,11 +229,10 @@ every street the register calls just "De heester." shared one shrub.
 ## Dutch display
 
 The interface has an English and a Dutch mode. A fact carries `text` (the
-written English sentence) and, when its evidence is Dutch, `textNl`: the source
-article's own sentence, cut like any card text
-(`npm run add:dutch-facts`, checked by `npm run test:dutch-facts`). The Dutch
-column is a quote from the evidence, never a machine translation of the English
-summary, and a feature whose article is Dutch also gets `openingNl` from that
+written English sentence) and `textNl`. In Amsterdam that is Dutch written for
+the card since 2026-12-27, for every fact. In the other cities it exists where the evidence is
+Dutch and is the source article's own sentence, cut like any card text
+(`npm run add:dutch-facts`, checked by `npm run test:dutch-facts`). There a feature whose article is Dutch also gets `openingNl` from that
 article's lede. Cards pick at render time (`factText`), so switching language
 re-reads a card that is already open; a Dutch fact without a Dutch opening is
 shown without the framing line rather than in two languages.

@@ -17,9 +17,11 @@ test('the picture is as it was after the measurement', async () => {
   class Host { renderer = { getContext: () => gl }; _render(): void { draws++; for (const l of layers) l.participant.participant.beforeRender(); } getPixelRatio(): number { return ratio; } setPixelRatio(r: number): void { ratio = r; } }
   const host: HostLike = new Host(), scene = { overrideMaterial: null as unknown };
   const frame: FrameLike = { registry: { all: () => layers }, scene, THREE: { MeshBasicMaterial: class { dispose(): void {} } } };
-  let clock = 0;
-  const text = await measureParts(host, frame, async () => clock += 16);
-  assert.match(text, /^all \d+, submit \d+, still 16, page 16 \|/);
+  let clock = 0, off = 0;
+  const inset = { get value() { return this.now; }, set value(v: number) { if (!v) off++; this.now = v; }, now: 1 };
+  const text = await measureParts(host, frame, async () => clock += 16, { inset });
+  assert.match(text, /^all \d+, submit \d+, still 16, page 16 \| flat -?[\d.]+, half -?[\d.]+, inset -?[\d.]+ \|/, 'a switched shading is always told, however little it costs');
+  assert.ok(off >= 10); assert.equal(inset.value, 1);
   assert.ok(draws > 100);
   assert.equal(ratio, 1); assert.equal(scene.overrideMaterial, null);
   shown.length = 0; host._render();

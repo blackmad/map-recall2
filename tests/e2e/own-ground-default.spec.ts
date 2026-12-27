@@ -1,33 +1,21 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { openRoute } from './helpers';
 
-// Own ground is on by default since 2026-10-14 (user). `?ownGround=0` (or
-// window.__canalRecallOwnGround = false) opts out and `?ownGround=1` still works.
-// The shared frame it draws through is unconditional (2026-10-30).
-async function flags(page: Page, query: string) {
-  await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
-  await page.goto(`/canal-drive/${query}`);
-  await page.waitForFunction(() => !!(window as any).canalRecallGame?.vectorMap);
-  return page.evaluate(() => {
-    const vm = (window as any).canalRecallGame.vectorMap;
-    return { ownGround: !!vm._ownGroundEnabled, status: vm.ownGroundStatus().enabled };
-  });
-}
-
-const cases: Array<[string, { ownGround: boolean }]> = [
-  ['', { ownGround: true }],
-  ['?ownGround=1', { ownGround: true }],
-  ['?ownGround=0', { ownGround: false }],
+// The own ground is the ground (default since 2026-10-14, user). Its switches, `?ownGround=0` and
+// `window.__canalRecallOwnGround = false`, uncovered the MapLibre map underneath, and that map was deleted on
+// 2026-11-27 (b3a1ca88a7): an old link that carries either must still ride on a ground, not on nothing.
+const cases: Array<{ name: string; query: string; global?: boolean }> = [
+  { name: '(default)', query: '' },
+  { name: '?ownGround=0 with the window global off', query: '?ownGround=0', global: true },
 ];
-for (const [query, want] of cases) {
-  test(`own ground flags for "${query || '(default)'}"`, async ({ page }) => {
-    const got = await flags(page, query);
-    expect({ ownGround: got.ownGround }).toEqual(want);
-    expect(got.status).toBe(want.ownGround);
+for (const { name, query, global } of cases) {
+  test(`the own ground is drawn for "${name}"`, async ({ page }) => {
+    test.setTimeout(180_000);
+    if (global) await page.addInitScript(() => { (window as any).__canalRecallOwnGround = false; });
+    await openRoute(page, { query, travelMode: 'car', viewMode: 'chase' });
+    await expect.poll(() => page.evaluate(() => {
+      const status = (window as any).canalRecallGame.vectorMap.ownGroundStatus();
+      return { enabled: status.enabled, ready: status.ready, visible: status.visible, drawn: status.triangles > 0 };
+    }), { timeout: 120_000 }).toEqual({ enabled: true, ready: true, visible: true, drawn: true });
   });
 }
-
-test('the window global still overrides the URL default', async ({ page }) => {
-  await page.addInitScript(() => { (window as any).__canalRecallOwnGround = false; });
-  const got = await flags(page, '');
-  expect(got.ownGround).toBe(false);
-});

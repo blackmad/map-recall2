@@ -157,12 +157,56 @@ export async function metBefore(page: Page): Promise<void> {
 }
 
 /**
+ * Do `work` (waiting for the city) without painting the screen, on a machine that draws in software. The city arrives a piece
+ * or two per frame, and there a frame of it takes seconds: the wait at the start of a ride was over 200 s, and is 26 s like
+ * this (2026-12-26). Only draws to the canvas are left out: what the game draws for itself (shadows, textures) is made as
+ * always, and the whole picture is drawn once more before this returns. With a graphics card nothing changes.
+ */
+export async function withoutPainting<T>(page: Page, work: () => Promise<T>): Promise<T> {
+  await page.evaluate(() => {
+    const w = window as any;
+    if (w.__unpainted === undefined) {
+      const P = WebGL2RenderingContext.prototype as any, offScreen = new WeakSet<object>(), bind = P.bindFramebuffer;
+      const probe = document.createElement('canvas').getContext('webgl2'), info = probe?.getExtension('WEBGL_debug_renderer_info');
+      const software = !!info && /swiftshader|llvmpipe|software/i.test(String(probe!.getParameter(info.UNMASKED_RENDERER_WEBGL)));
+      probe?.getExtension('WEBGL_lose_context')?.loseContext();
+      w.__unpainted = 0;
+      if (software && !w.__noDraw) {
+        const live = w.canalRecallGame?.vectorMap?.host?.renderer?.getContext?.();
+        if (live?.getParameter(live.FRAMEBUFFER_BINDING)) offScreen.add(live);
+        P.bindFramebuffer = function (target: number, buffer: unknown) {
+          if (target !== this.READ_FRAMEBUFFER) { if (buffer) offScreen.add(this); else offScreen.delete(this); }
+          return bind.call(this, target, buffer);
+        };
+        for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+          const draw = P[name];
+          P[name] = function (...args: unknown[]) { if (!w.__unpainted || offScreen.has(this)) return draw.apply(this, args); };
+        }
+      }
+    }
+    w.__unpainted++;
+  });
+  try { return await work(); } finally {
+    await page.evaluate(() => { const w = window as any; if (--w.__unpainted === 0) w.canalRecallGame?.vectorMap?.host?.redraw?.(); }).catch(() => {});
+  }
+}
+
+/** Wait until nothing the camera sees is still loading (engine/settle.ts). */
+export async function waitForCity(page: Page, timeoutMs = 240_000): Promise<void> {
+  await withoutPainting(page, () => expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork().join(', ')),
+    { timeout: timeoutMs, intervals: [500], message: 'still loading' }).toBe(''));
+}
+
+/**
  * Wait until the own engine's world has landed for a held camera (2026-11-07, user: "screenshot logic needs to wait
  * for pop-in"). Specs that hold the camera by stubbing `vectorMap.sync` also stop the far and baked coarse tiers and
  * the ground's dissolves, which only advance from `sync`; this drives them with `settleTick()` and polls
  * `worldSettled()` (engine/ownWorldView.ts) until two polls in a row agree. Returns the last status; warns on timeout.
  */
 export async function settleWorld(page: Page, where = 'settle', timeoutMs = 90_000): Promise<unknown> {
+  return withoutPainting(page, () => settleTiers(page, where, timeoutMs));
+}
+async function settleTiers(page: Page, where: string, timeoutMs: number): Promise<unknown> {
   let previous = '', stable = 0, last: unknown = null;
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -192,6 +236,9 @@ export type ShotWorld = { settled: boolean; pending: string[]; buildings: number
  * can record it and refuse the frame (ShotWorld.settled false) instead of publishing a half-loaded world.
  */
 export async function settleForShot(page: Page, where = 'shot', timeoutMs = 120_000): Promise<ShotWorld> {
+  return withoutPainting(page, () => settleShot(page, where, timeoutMs));
+}
+async function settleShot(page: Page, where: string, timeoutMs: number): Promise<ShotWorld> {
   const start = Date.now();
   const tiers = await settleWorld(page, where, timeoutMs);
   let previous = '', stable = 0, polls = 0;

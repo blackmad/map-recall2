@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
+import {buildGrooteMuseum} from './groote-museum-builder';
 import data from './artis-heritage-footprints.json';
 type Colour=Parameters<BuildingTools['add']>[1];
 /** Two independent ARTIS monuments: exact outlines, permanent architecture only. */
@@ -26,18 +27,7 @@ export function buildArtisHeritageLandmark(id:string,_w:number,_d:number,b:Build
  }
  function pediment(x:number,y:number,z:number,w:number,h:number,angle=0){const sh=new T.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,h);sh.closePath();add(new T.ShapeGeometry(sh),'brick',x,y,z,angle);const rim=new T.Shape();rim.moveTo(-w/2-.2,0);rim.lineTo(0,h+.2);rim.lineTo(w/2+.2,0);rim.lineTo(w/2-.12,0);rim.lineTo(0,h-.12);rim.lineTo(-w/2+.12,0);rim.closePath();add(new T.ShapeGeometry(rim),'stone',x,y,z+.02*Math.cos(angle),angle);box(x,y,z,w+.35,.2,.34,'stone',angle);}
  function band(r:T.Vector2[],y:number,h:number,c:Colour,depth=.25){for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],delta=q.clone().sub(p),len=delta.length(),mid=p.clone().add(q).multiplyScalar(.5),angle=-Math.atan2(delta.y,delta.x);box(mid.x,y,mid.y,len,h,depth,c,angle);}}
- if(id==='groote-museum'){
-  const r=poly[0];shell(r,16.8,'brick');roof(clip(r,4.42,true,'y'),16.8,3.6);const bowCap=new T.ShapeGeometry(new T.Shape(clip(r,4.42,false,'y')));bowCap.rotateX(Math.PI/2);add(bowCap,'slate',0,16.83,0);for(const [y,h] of [[.05,.55],[6.9,.35],[7.5,.25],[14.1,.22],[16.2,.32],[16.65,.25]])band(r,y,h,'stone',y>16?.55:.3);
-  // Both long elevations retain their window rhythm. The Artisplein side
-  // has the measured semicircular bay rather than an invented rectangular porch.
-  for(const side of [1,-1]){const angle=side===1?0:Math.PI,z=side===1?4.43:-9.00;for(const x of [-32.9,-27.9,-22.9,-17.9,-12.9,-8.25,7.7,12.7,17.7,22.7,27.7,32.7]){arch(x,.7,z+side*.12,3.35,5.3,angle);pane(x,9.1,z+side*.14,2.65,4.5,angle);box(x,8.82,z+side*.22,3.1,.32,.38,'white',angle);box(x,13.8,z+side*.2,3.15,.30,.35,'white',angle);box(x,7.95,z+side*.11,1.7,.52,.08,'stone',angle);}
-   for(const x of [-35.2,35.15])box(x,.6,z+side*.18,1.2,15.5,.42,'stone',angle);
-  }
-  // Three curved central openings. Their local normals follow the actual bow.
-  const cx=-.57,cz=4.33,radius=5.55;for(const theta of [-.60,0,.60]){const x=cx+Math.sin(theta)*radius,z=cz+Math.cos(theta)*radius;arch(x,.7,z+.04,2.7,5.3,theta);pane(x,9.1,z+.07,2.35,4.5,theta);box(x,13.8,z+.12,2.8,.3,.38,'stone',theta);}
-  // The shorter canal-side ends have three upper bays under the hipped roof.
-  for(const side of [-1,1])for(const z of [-6.5,-2.1,2.2]){const x=side*35.99,angle=side*Math.PI/2;arch(x+side*.12,.7,z,2.55,5.3,angle);pane(x+side*.15,9.1,z,2.3,4.5,angle);}
- }else{
+ if(id==='groote-museum')buildGrooteMuseum(b);else{
   const r=poly[0],pavilions=[[-40.1,-34.74],[-15.1,-9.8],[-2.2,2.2],[9.85,15.15],[34.8,40.1]];
   // The five projecting bays are real mapped facade offsets. Higher bays
   // interrupt three low connecting ranges, preserving the permanent roof.

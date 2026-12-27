@@ -121,7 +121,7 @@ import { worldCameraOf } from './engine/worldCameraOf.js';
 import type { WorldCamera } from './engine/worldViewApi.js';
 import { packMask } from './look/maskPacking.js';
 import { BaseRefreshSlicer, lngLatDistanceM, type SliceItem } from './rendererShared/baseRefreshBudget.js';
-import { cellDebugMode, farWindowsEnabled, windowSdfBandEnabled, windowSdfEnabled, WINDOW_SDF_LOD_BIAS } from './look/windowSdf.js';
+import { cellDebugMode, farWindowsEnabled, windowSdfBandEnabled, windowInsetOn, windowSdfEnabled, WINDOW_SDF_LOD_BIAS } from './look/windowSdf.js';
 import { arrayMips, arrayRolloffMips, cellLodBiasFlag, cellTierBandFlag, cellTierFromBand, cellMipOptions, cellMipsEnabled, cellRolloffEnabled, cellRolloffOptions, debugLevels, layerDigitRgb, LEVEL_DEBUG_RGB, type CellRolloffOptions, type RolloffArrayLevels } from './look/cellMips.js';
 import { canCompress, compressPair, compressWorkerUrl, texCompressEnabled } from './look/atlasCompress.js';
 import { uploadArrayMips, type ArrayMipUploadResult } from './look/arrayMipUpload.js';
@@ -463,9 +463,13 @@ const plannedTiles = new WeakMap<Chunk, { n: number; plan: PlannedTile[] | null 
 const KIT_HIDE_SET: ReadonlySet<string> = new Set(KIT_HIDE_IDS);
 
 
-/** `?crispLetters` (look/crispLetters.ts): the page's one set of 512 px lettering arrays (undefined: not painted yet). */
+/**
+ * `?crispLetters` (look/crispLetters.ts): one set of 512 px lettering arrays per renderer (undefined: not painted yet).
+ * Per renderer, not per page: their CPU copy goes after the upload, so the renderer a lost context leaves behind takes
+ * them with it, and the next one paints its own.
+ */
 type CrispLetterTextures = { colour: any; mask: any; map: readonly number[] };
-const crispLetters: { textures?: CrispLetterTextures | null; pending?: Promise<void> } = {};
+const crispLettersOf = new WeakMap<object, { textures?: CrispLetterTextures | null; pending?: Promise<void> }>();
 
 /** What stays after upload: counts only, never the typed arrays. */
 type ChunkInfo = { buildingCount: number; wallCount: number; quadCount: number; vertexCount: number; bytes: number };
@@ -745,10 +749,12 @@ export class ThreeBuildings {
 
   /** `?crispLetters=1|2`: paint the lettering pages at 512 px once (crispLetters.ts) and bind them to every chunk material. */
   private bindCrispLetters(): void {
-    const level = crispLettersLevel();
-    if (!level) return;
+    const level = crispLettersLevel(), renderer = this.renderer;
+    if (!level || !renderer) return;
+    const crispLetters = crispLettersOf.get(renderer) ?? {};
+    crispLettersOf.set(renderer, crispLetters);
     const bind = (t: CrispLetterTextures | null) => {
-      if (!t) return;
+      if (!t || this.renderer !== renderer) return;
       for (const m of this.materials.values()) if (m?.uniforms?.letterCells) { m.uniforms.letterCells.value = t.colour; m.uniforms.letterMasks.value = t.mask; m.uniforms.letterMap.value = [...t.map]; }
     };
     if (crispLetters.textures !== undefined) { bind(crispLetters.textures); return; }
@@ -760,7 +766,7 @@ export class ThreeBuildings {
       // What it costs (GPU, full mips): read by the memory A/B (`__canalRecallCrispLetterMB`).
       (globalThis as Record<string, unknown>).__canalRecallCrispLetterMB = crispLetterBytes(crispPageCount(map), a.size, 1) / 1048576;
       bind(crispLetters.textures); this.map.triggerRepaint();
-      if (texCompressEnabled() && canCompress(this.renderer)) void compressPair(THREE, COMPRESS_WORKER_URL, t, twins => {
+      if (texCompressEnabled() && canCompress(renderer)) void compressPair(THREE, COMPRESS_WORKER_URL, t, twins => {
         crispLetters.textures = { ...twins, map };
         bind(crispLetters.textures); t.colour.dispose(); t.mask.dispose(); this.map.triggerRepaint();
       });
@@ -3017,6 +3023,9 @@ export class ThreeBuildings {
     this.ready = false;
     this.restoring = true;
     this.textureSets.clear();
+    // Landmarks and house models sample this atlas too; its bytes went with the old context, so they take the city look's
+    // own small one (which keeps them) until the new atlas is painted.
+    if (this.cityLook && this.sharedFrame && this.THREE) getCityLook(this.THREE).bindAtlas(null);
     for (const key of [...this.chunks.keys()]) this.dropChunk(key);
     this.dropLeaving();
     this.bakedGate?.contextLost?.();
@@ -3143,8 +3152,8 @@ export class ThreeBuildings {
   }
 
   /** The window table texture of a look's atlas (look/windowTable.ts), once per cell set; null when off or empty. */
-  private windowTableFor(cells: Look): any {
-    if (!this.windowSdf) return null;
+  private windowTableFor(cells: Look, painted = false): any {
+    if (!this.windowSdf && !painted) return null;
     if (!this.windowTables.has(cells)) {
       const data = windowTableData(cells);
       this.windowTables.set(cells, data.windows ? createWindowTableTexture(this.THREE, cells) : null);
@@ -3183,13 +3192,15 @@ export class ThreeBuildings {
       // Analytic windows (look/windowSdf.ts, lane R2-A #228): only for a look whose table has windows; the define,
       // the program key suffix and the table upload are all absent with `?windowSdf=0`.
       const windowTable = this.windowTableFor(this.look);
+      // Painted windows (phones) take the table too, to be set back into the wall (look/windowSdf.ts cellInset).
+      const insetTable = windowTable ?? (windowInsetOn() ? this.windowTableFor(this.look, true) : null);
       const lodBias = this.lodBiasFor(!!windowTable), aniso = this.anisoFor();
       const anisoUniform = aniso != null ? facadeTierAnisoUniform(aniso) : null;
       const taps = this.tapsFor();
-      return createCityLookMaterial(THREE, { lit: this.lit, kind: 'chunk', side: THREE.FrontSide, ...(SWAP_COMPLEMENT ? { swap: true } : {}), ...(cellDebug ? { cellDebug } : {}), ...(windowTable ? { windows: true } : {}), ...(this.farWindows ? { farWindows: true } : {}), ...(lodBias != null ? { lodBias: true } : {}), ...(anisoUniform ? { aniso: true } : {}), ...(taps ? { taps: true } : {}) }, createCityUniforms(THREE, {
+      return createCityLookMaterial(THREE, { lit: this.lit, kind: 'chunk', side: THREE.FrontSide, ...(SWAP_COMPLEMENT ? { swap: true } : {}), ...(cellDebug ? { cellDebug } : {}), ...(windowTable ? { windows: true } : insetTable ? { inset: true } : {}), ...(this.farWindows ? { farWindows: true } : {}), ...(lodBias != null ? { lodBias: true } : {}), ...(anisoUniform ? { aniso: true } : {}), ...(taps ? { taps: true } : {}) }, createCityUniforms(THREE, {
         ...(SWAP_COMPLEMENT ? { citySwapUnder: this.swapUnder } : {}),
         ...(anisoUniform ? { cellAniso: { value: anisoUniform.cellAniso }, cellAnisoRule: { value: anisoUniform.cellAnisoRule } } : {}),
-        ...(windowTable ? { windowTable: { value: windowTable } } : {}),
+        ...(insetTable ? { windowTable: { value: insetTable } } : {}),
         ...(lodBias != null ? { cellLodBias: { value: lodBias } } : {}),
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },

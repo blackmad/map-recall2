@@ -32,7 +32,7 @@ const EXPLICIT_COMPONENTS: Partial<Record<string, NonNullable<ExtraContext['reci
 };
 // Components the dice never pick (p 0): drawn only when a register or a spec forces them (registerForce; houseSpec/routeAFields.ts), still built and checked here.
 // row-cornice, row-heads: house rows (lane R), drawn only when a row series states them (rowDress); never rolled.
-const FORCED_ONLY = new Set(['read-bay', 'vertical-fins', 'rusticated-plinth', 'scaffolding', 'climbing-ivy', 'eared-surrounds', 'speklagen', 'row-cornice', 'row-heads', 'row-rustication', 'row-balcony', 'row-porch', 'row-stoop', 'row-glazing', 'row-shopfront', 'row-erker', 'row-floors', 'row-ground-wall', 'row-basement', 'row-sash', 'row-doorcase',
+const FORCED_ONLY = new Set(['postwar-read-front', 'read-bay', 'vertical-fins', 'rusticated-plinth', 'scaffolding', 'climbing-ivy', 'eared-surrounds', 'speklagen', 'row-cornice', 'row-heads', 'row-rustication', 'row-balcony', 'row-porch', 'row-stoop', 'row-glazing', 'row-shopfront', 'row-erker', 'row-floors', 'row-ground-wall', 'row-basement', 'row-sash', 'row-doorcase',
   // A converted pakhuis' loading-door bays (Prinseneiland, #516): stated by a row's design, never rolled.
   'row-warehouse-bay',
   // Generated housing of 1945-1984 (2026-12-22): the block's own draw in postwarKit/fronts.ts, never generic probability.
@@ -64,7 +64,13 @@ const rowDressFor = (c: ExtraContext): ExtraContext => {
     { x0: L / 2, x1: L, shape: 'round', dressing: 'arch-ring', storeys: [2] },
   ], warehouseBays: [{ x0: L * 0.3, x1: L * 0.7, shutterHex: '#2f4a3a', quoins: true, hoist: true, sideBays: 1 }], stoop: { end: 'start' }, balcony: { storeys: [1], axis: 'centre' }, erker: { storeys: [2], kind: 'canted', roofBalcony: true, side: 'right' }, floorsM: [3.4, 6.4], groundWalls: [{ x0: 0, x1: L, hex: '#e8e4da', top: 'scrolled' }], basements: [{ x0: 0, x1: L, hex: '#5a5a58', head: 'segmental', doors: [[0.5, 1.4]] }], glazing: { kind: 'sash', frameM: 0.08, barM: 0.03, panes: 8 }, doorcase: { material: 'stone', top: 'entablature', fanlight: true }, windowShare: 0.75, shopFront: { frameHex: '#2c2824', doorEnd: 'start' } } } as ExtraContext;
 };
-const STATED_FRONT: Readonly<Record<string, PostwarFront>> = { 'postwar-balcony-stacks': { balcony: 'framed', front: 'panel', frontHex: '#e4e2da' }, 'postwar-floor-bands': { bands: true }, 'postwar-window-panels': { panelHex: '#c3c8c8' }, 'postwar-closed-ground': { ground: 'garages', groundHex: '#2f5f93' } };
+const STATED_FRONT: Readonly<Record<string, PostwarFront>> = {
+  // A front as a photo shows it (postwarKit/readStreet.ts): stair glass over the door, a balcony either side, a garage.
+  'postwar-read-front': { read: {
+    openings: [{ a0: 7, a1: 8, sillM: 0, headM: 2.2, door: true }], stairs: [{ a0: 7, a1: 8, footM: 3, headM: 8 }], garages: [{ a0: 11, a1: 13.5, headM: 2.1, hex: '#384e5f' }],
+    balconies: [{ a0: 1, a1: 4, deckM: 3.2, front: 'bars', hex: '#4c8f5c', door: { a0: 2, a1: 3, headM: 5.3 } }, { a0: 11, a1: 14, deckM: 3.2, front: 'panel', framed: true, hex: '#e4e2da' }],
+  } },
+  'postwar-balcony-stacks': { balcony: 'framed', front: 'panel', frontHex: '#e4e2da' }, 'postwar-floor-bands': { bands: true }, 'postwar-window-panels': { panelHex: '#c3c8c8' }, 'postwar-closed-ground': { ground: 'garages', groundHex: '#2f5f93' } };
 const componentWall = (id: string, style: FacadeStyle): ExtraContext => {
   const recipe = EXPLICIT_COMPONENTS[id];
   // Shutters need the shuttered design's piers (look/eraWindows.ts): the fixture is a house that draws it.

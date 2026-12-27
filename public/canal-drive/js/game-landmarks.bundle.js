@@ -13,6 +13,47 @@
   }
   var cachedOn = null;
 
+  // src/canalRecall/game/placePictures.ts
+  var PLACE_PICTURES = "place-pictures-v1/";
+  var PlacePictures = class {
+    constructor(base, load = fetchIndex) {
+      this.base = base;
+      this.load = load;
+    }
+    index = null;
+    asked = false;
+    /** The picture, or null while the index is on its way and for a place without one. */
+    of(id) {
+      if (!this.asked) {
+        this.asked = true;
+        this.load(`${this.base}index.json`).then((index) => {
+          this.index = index;
+        }, () => {
+        });
+      }
+      const place = id ? this.index?.places[id] : void 0;
+      const sheet = place && this.index.sheets[place[0]];
+      if (!place || !sheet) return null;
+      const [, x, y, width, height] = place;
+      return { url: `${this.base}${sheet.file}`, sheet: { width: sheet.width, height: sheet.height }, x, y, width, height };
+    }
+  };
+  async function fetchIndex(url) {
+    const response = await fetch(url);
+    return response.ok ? await response.json() : null;
+  }
+  function pictureStyle(picture, box) {
+    const k = Math.min(box.width / picture.width, box.height / picture.height);
+    const px = (n) => `${Math.round(n * k * 100) / 100}px`;
+    return {
+      width: px(picture.width),
+      height: px(picture.height),
+      backgroundImage: `url("${picture.url}")`,
+      backgroundSize: `${px(picture.sheet.width)} ${px(picture.sheet.height)}`,
+      backgroundPosition: `${px(-picture.x)} ${px(-picture.y)}`
+    };
+  }
+
   // src/canalRecall/game/noticeCard.ts
   var PRONUNCIATION = /\s*\((?=[^()]*(?:\[[^\]]*[^\x00-\x7f][^\]]*\]|\bpronounced\b|\bpronunciation\b|\buitspraak\b|\/[^/()]*[ˈˌːəɛɔɑɪʊ][^/()]*\/))[^()]*\)/g;
   function withoutPronunciation(text) {
@@ -296,8 +337,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -991,6 +1035,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -1075,7 +1120,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -1205,8 +1250,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -1900,6 +1948,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -1984,7 +2033,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -2329,9 +2378,9 @@
   };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",
@@ -2506,7 +2555,7 @@
   function screenCardText(card, names) {
     if (!names.length) return card;
     const mask = (text, fallback) => text && textSpoils(text, names) ? maskSpoiledName(text, names, fallback) : text;
-    const name = mask(card.name, "\u2026");
+    const name = mask(card.name, "? ? ?");
     const detail = mask(card.detail, "");
     const longDetail = mask(card.longDetail, "");
     if (name === card.name && detail === card.detail && longDetail === card.longDetail) return card;
@@ -3535,6 +3584,7 @@ Map source: ${osmUrl(places[i][0])}`);
 
   // src/canalRecall/game/routeKnowledge.ts
   var eligible = (entry) => entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.nameOriginNl;
+  var routeCardId = (entry, type, key) => entry?.id || `${type}-knowledge:${key}`;
   function buildRouteKnowledgeIndex(legacy, streets, waters, normalise, origins = [], bridgeRegister = {}, bridges = []) {
     const index = /* @__PURE__ */ new Map();
     const add = (entry, type) => {
@@ -3607,6 +3657,24 @@ Map source: ${osmUrl(places[i][0])}`);
       factKind: rotated.factKind
     };
   }
+  function originTurn(noticeId, entry, rotation, story) {
+    const text = (entry.nameOrigin || "").trim();
+    if (!text) return null;
+    const key = factKey(noticeId, { text });
+    const toldAt = rotation.history[key];
+    const due = toldAt === void 0 ? !story.fact.namesake || story.repeat : story.repeat && toldAt < rotation.history[story.key];
+    return due ? { key, fact: { kind: "naming" } } : null;
+  }
+  function streetCardLedByStory(entry, story, rotated) {
+    const origin = (originOf(entry) || "").trim();
+    const fact = (entry.structureFact || "").trim();
+    return {
+      detail: story,
+      longDetail: [story, fact].filter(Boolean).join(" "),
+      factTexts: [story, ...rotated.factTexts.filter((text) => text !== story), origin, fact].filter(Boolean),
+      factKind: rotated.factKind
+    };
+  }
   function structureLessCardText(entry) {
     const origin = sentencesOf(originOf(entry) || "");
     const extract = sentencesOf(entry.wikipediaExtract || "");
@@ -3631,8 +3699,12 @@ Map source: ${osmUrl(places[i][0])}`);
   }
   function beyondOrigin(index, name, type, normalise, hasStories = () => false) {
     const types = type === "bridge" ? ["bridge"] : type === "street" ? ["street", "water"] : ["water", "street"];
-    const entry = types.map((kind) => index.get(`${kind}:${normalise(name)}`)).find((known) => known?.wikipediaExtract || known?.structureFact || !!known?.id && hasStories(known.id));
-    return entry && { ...entry, nameOrigin: void 0, nameOriginNl: void 0 };
+    const key = normalise(name);
+    for (const kind of types) {
+      const known = index.get(`${kind}:${key}`), id = routeCardId(known, kind, key);
+      if (known && (known.wikipediaExtract || known.structureFact || hasStories(id))) return { ...known, id, nameOrigin: void 0, nameOriginNl: void 0 };
+    }
+    return void 0;
   }
 
   // src/canalRecall/game/streetStory.ts
@@ -3732,6 +3804,27 @@ ${register}` : article.e,
       imageUrl: article.i ?? "",
       extractLang: article.l ?? "en",
       ...article.q ? { wikidata: article.q } : {}
+    };
+  }
+
+  // src/canalRecall/facts/rideMore.ts
+  var rideMoreName = (language2) => `ride-more.${language2}.json`;
+  function moreOfFact(file, featureId, fact) {
+    return file?.more[factKey(featureId, fact)] ?? "";
+  }
+  function rideMoreLoader(read) {
+    const files = /* @__PURE__ */ new Map();
+    return (language2) => {
+      const known = files.get(language2);
+      if (known) return known;
+      const none = { language: language2, more: {} };
+      const file = read(rideMoreName(language2)).catch(() => null).then((value) => {
+        if (value) return value;
+        files.delete(language2);
+        return none;
+      });
+      files.set(language2, file);
+      return file;
     };
   }
 
@@ -5777,7 +5870,8 @@ ${register}` : detail,
       this._landmarkNoticeSource = source;
       this._landmarkNoticeState = openNotice();
       if (source !== "arrival") this._lastTriviaAt = this.raceTime;
-      if (source === "drive-by" && notice.name) noteCardShown(sharedLedger(window), notice.name, performance.now());
+      if ((source === "drive-by" || source === "click") && notice.name) noteCardShown(sharedLedger(window), notice.name, performance.now());
+      if (source === "click") this._releaseLandmarkApproach();
       if (source === "click") this._landmarkNoticeState.elapsed = DEFAULT_NOTICE_CONFIG.fadeSeconds;
       this._landmarkNoticeAlpha = source === "click" ? 1 : 0;
       this._ensureLandmarkImage(this._landmarkNotice);
@@ -5793,7 +5887,7 @@ ${register}` : detail,
      */
     _withRotatedFact(notice, streetEntry) {
       if (!this._facts || !this._facts.size) return notice;
-      const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
+      const articleFacts = streetEntry ? "" : this._articleFactId(notice);
       const chosen = factCardText(
         articleFacts || notice.id,
         this._facts,
@@ -5802,13 +5896,19 @@ ${register}` : detail,
       );
       if (!chosen) return notice;
       if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
-      this._commitFact(chosen.choice);
-      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : "en" };
+      const origin = streetEntry ? originTurn(notice.id, streetEntry, this._factRotation, chosen.choice) : null;
+      this._commitFact(origin ?? chosen.choice);
+      const toldFact = origin ? void 0 : { featureId: articleFacts || notice.id, text: chosen.choice.fact.text };
+      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), toldFact, extractLang: chosen.choice.fact.textNl ? language() : "en" };
       if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
-        return { ...notice, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
+        return { ...notice, toldFact, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
       }
-      const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
-      return { ...notice, ...text };
+      if (!streetEntry) return { ...notice, toldFact, ...chosen.text };
+      return { ...notice, toldFact, ...origin || !streetEntry.nameOrigin ? streetCardWithRotatedFact(streetEntry, chosen.text) : streetCardLedByStory(streetEntry, factText(chosen.choice.fact), chosen.text) };
+    }
+    /** A clicked building is known by its register number; its facts, by the article they were read from. */
+    _articleFactId(notice) {
+      return this._facts && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
     }
     /** The stories have arrived: a card that opened before them gets its own now. */
     _tellWaitingCard() {
@@ -5950,8 +6050,8 @@ ${register}` : detail,
         const open = this._landmarkNotice;
         if (!plain2 || !open || !cardIds.has(open.id) || open.factKind) return;
         const card = this._facts ? this._withRotatedFact(plain2) : plain2;
-        const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
+        const { name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata };
         this._ensureLandmarkImage(this._landmarkNotice);
       }).finally(() => inFlight.delete(plainId));
     }
@@ -5983,11 +6083,11 @@ ${register}` : detail,
         (value) => this._normaliseCanalName(value)
       );
       if (this._rideTextReady === false) {
-        this._waitingKnowledge = { name, type, id: known?.id || `${type}-knowledge:${key}`, at: performance.now(), originTold };
+        this._waitingKnowledge = { name, type, id: routeCardId(known, type, key), at: performance.now(), originTold };
       }
       const entry = originTold && streetStoryLine(known) ? beyondOrigin(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value), (id) => !!this._facts?.has(id)) : known;
       if (!entry) return;
-      const noticeId = entry.id || `${type}-knowledge:${key}`;
+      const noticeId = routeCardId(entry, type, key);
       this._seenStreetKnowledge = this._seenStreetKnowledge || /* @__PURE__ */ new Set();
       if (!shouldOfferStreetKnowledge({
         hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact) || !!this._facts?.has(noticeId),
@@ -6035,6 +6135,7 @@ ${register}` : detail,
         const base = window.location.href;
         const url = (name) => new URL(`${city.extractPath}/${name}`, base);
         const factBase = new URL(`${city.extractPath}/`, base).href;
+        this._placePictures = new PlacePictures(`${factBase}${PLACE_PICTURES}`);
         this._clickPoiInfo = null;
         this._streetArt = null;
         if (this._buildingFacts) this._buildingFacts.setBase(factBase);
@@ -6113,6 +6214,7 @@ ${register}` : detail,
           }
         });
         this._rideTextReady = false;
+        this._rideMore = rideMoreLoader((name) => deferredJson(name));
         const takeRideText = async (languageNow) => {
           const [names, facts] = await Promise.all([
             deferredJson(rideNamesName(languageNow)),
@@ -6375,7 +6477,7 @@ ${register}` : detail,
     }
     // ---- Cards ----
     _renderLandmarkNotice() {
-      const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, cardWithheldNames(this));
+      const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, this._namesOffCard());
       this._landmarkCardBounds = null;
       this._landmarkCloseBounds = null;
       this._landmarkActionBounds = null;
@@ -6395,20 +6497,21 @@ ${register}` : detail,
       if (rideHudOn()) {
         const action2 = this._landmarkCardAction();
         const full = withoutPronunciation(lm.longDetail || lm.detail || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || "");
-        const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+        const body = withoutPronunciation(foldedCardLine(lm)) || full;
         const foreign = lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : "";
         const compact = this.viewport.mode === "compact";
-        const lines = collapsed ? FOLDED_BODY_LINES : compact ? action2 ? 2 : 3 : hasImage ? 4 : 3;
+        const lines = 0;
         this._noticeModel = {
           kind: "landmark",
-          label: [lm.type ? kindLabel(lm.type) : "", foreign].filter(Boolean).join("  \xB7  "),
+          label: foreign,
           name: placeName(lm.name || ""),
           body,
           lines,
           photoUrl: hasImage && img ? img.currentSrc || img.src : "",
-          more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? t("card.more") : "",
+          picture: this._placePictures?.of(this._articleFactId(lm) || lm.id),
+          more: lm.wikipediaUrl || lm.sourceUrl || lm.researchDetail || (lm.factTexts?.length ?? 0) > 1 || full.length > body.length + 20 ? t("card.more") : "",
           action: action2,
-          inline: shortPhone,
+          inline: false,
           stamped: false,
           opacity: noticeOpacity(alpha),
           place: this._noticePlace()
@@ -6491,15 +6594,30 @@ ${lm.researchDetail}` : originalBody;
         badges.appendChild(chip);
       };
       if (lm.typeLabel) pushBadge(lm.typeLabel, "category");
-      else if (lm.type) pushBadge(kindLabel(lm.type), "category");
+      else if (lm.type && lm.type !== "landmark") pushBadge(kindLabel(lm.type), "category");
       if (lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language()) {
         pushBadge(t("card.notTranslated", { lang: lm.extractLang.toUpperCase() }), "lang");
       }
-      const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, cardWithheldNames(this));
+      const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, this._namesOffCard());
       panel.querySelector("#landmark-panel-title").textContent = placeName(screened.name || "");
-      panel.querySelector("#landmark-panel-body").textContent = screened.detail || "";
+      const story = panel.querySelector("#landmark-panel-body");
+      story.textContent = "";
+      const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, this._namesOffCard())) : "";
+      const paragraphs = (screened.detail || "").split(/\n\s*\n/).filter(Boolean);
+      if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
+      for (const text of paragraphs) story.appendChild(document.createElement("p")).textContent = text;
+      this._tellLongerStory(lm, story);
+      const drawn = panel.querySelector("#landmark-panel-picture");
+      const picture = drawn && this._placePictures?.of(this._articleFactId(lm) || lm.id);
+      if (drawn) {
+        drawn.hidden = !picture;
+        if (picture) Object.assign(drawn.style, pictureStyle(picture, { width: 168, height: 190 }));
+      }
       const image = panel.querySelector("#landmark-panel-image");
-      if (lm.imageUrl) {
+      image.onerror = () => {
+        image.hidden = true;
+      };
+      if (lm.imageUrl && !picture) {
         image.src = lm.imageUrl;
         image.alt = placeName(lm.name || "");
         image.hidden = false;
@@ -6530,12 +6648,42 @@ ${lm.researchDetail}` : originalBody;
       if (researchUrl) research.href = researchUrl;
       else research.removeAttribute("href");
       research.textContent = t("ride.researchSource");
+      const grip = panel.querySelector("#landmark-panel-grip");
+      if (grip && !grip.onpointerdown) {
+        let from = null;
+        grip.onpointerdown = (event) => {
+          from = event.clientY;
+          grip.setPointerCapture?.(event.pointerId);
+        };
+        grip.onpointerup = grip.onpointercancel = () => {
+          from = null;
+        };
+        grip.onpointermove = (event) => {
+          if (from === null || event.clientY - from < 40) return;
+          from = null;
+          panel.querySelector(".utility-close")?.click();
+        };
+      }
       panel.querySelector("#landmark-panel-scroll").scrollTop = 0;
       this._toggleUtilityPanel(panel);
       return true;
     }
+    /** The rest of the told story, under it, once its file is here: few riders ask, so it is fetched on the first More. */
+    _tellLongerStory(notice, story) {
+      const told = notice.toldFact, first = story.firstElementChild;
+      if (!told || !first) return;
+      void this._rideMore?.(language()).then((file) => {
+        const text = screenCardText({ name: "", detail: moreOfFact(file, told.featureId, told) }, this._namesOffCard()).detail;
+        if (!text || first.parentElement !== story) return;
+        const rest = document.createElement("p");
+        rest.textContent = text;
+        first.insertAdjacentElement("afterend", rest);
+      });
+    }
+    _rideMore;
     _noticeModel;
     _noticeKey;
+    _placePictures;
     _noticeMeasureAt;
     _noticeRect;
     /** One place for both cards, whichever is up. */
@@ -6562,6 +6710,7 @@ ${lm.researchDetail}` : originalBody;
       }
       if (!model) {
         this._noticeRect = null;
+        this._liftTurnButtons(0);
         return;
       }
       if (now >= (this._noticeMeasureAt ?? 0)) {
@@ -6570,9 +6719,20 @@ ${lm.researchDetail}` : originalBody;
         const canvas = this.canvas.getBoundingClientRect();
         const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
         this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+        this._liftTurnButtons(card && model.kind === "landmark" ? Math.round((canvas.bottom - card.top) * ky) : 0);
       }
       this._landmarkCardBounds = this._noticeRect ?? null;
       if (this._noticeRect) this.hud.noteCard?.(this._noticeRect);
+    }
+    /** The names a card may not say. One the rider tapped keeps quiet only about a question that is up or about to be. */
+    _namesOffCard() {
+      return cardWithheldNames(this._landmarkNoticeSource === "click" && !this.quizPromptName ? { quizCandidateName: this.quizCandidateName, _silentPass: this._silentPass } : this);
+    }
+    /** A card higher than its strip would lie over the turn buttons: they go up with it. */
+    _liftTurnButtons(cardHeight) {
+      if ((this.viewport.cardHeight ?? 0) === cardHeight) return;
+      this.viewport.cardHeight = cardHeight;
+      this.input?.layoutPad?.();
     }
     _renderNeighborhoodNotice() {
       if (!rideHudOn()) {

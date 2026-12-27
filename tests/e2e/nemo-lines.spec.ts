@@ -28,7 +28,11 @@ test('NEMO (ffe14c15): every kit vertex is in a range, and the shown model hides
     vm.jumpToLngLat({ center: c.center, zoom: c.zoom, pitch: c.pitch, bearing, elevation: g?.ready ? g.heightAt(c.center) : 0 });
   }, { c: POSE.camera, bearing: POSE.bearing });
   await jump();
-  await page.waitForFunction(() => { const vm = (window as any).canalRecallGame.vectorMap; return vm._signatureLandmarks?.shown?.has?.('nemo') && vm._threeBuildings?.chunks?.get('__kit')?.mesh; }, null, { timeout: 120_000 });
+  // The kit parts are drawn per building tile since (`kit:<tile>`), or in the one `__kit` chunk; NEMO stands on one of them.
+  await page.waitForFunction(parts => {
+    const vm = (window as any).canalRecallGame.vectorMap;
+    return vm._signatureLandmarks?.shown?.has?.('nemo') && [...(vm._threeBuildings?.chunks ?? [])].some(([key, e]: [string, any]) => /^(__kit$|kit:)/.test(key) && e.mesh && parts.some(id => e.ranges.has(id)));
+  }, NEMO_PARTS, { timeout: 240_000 });
   await settleWorld(page, 'nemo held');
   await jump();
   await page.waitForTimeout(1500);
@@ -36,12 +40,13 @@ test('NEMO (ffe14c15): every kit vertex is in a range, and the shown model hides
   if (process.env.NL_OUT) { mkdirSync(process.env.NL_OUT, { recursive: true }); await page.screenshot({ path: `${process.env.NL_OUT}/${info.project.name}-nemo-above.png` }); }
 
   const state = await page.evaluate((parts) => {
-    const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, kit = tb.chunks.get('__kit');
-    let covered = 0;
-    for (const r of kit.ranges.values()) covered += r.count;
+    const tb = (window as any).canalRecallGame.vectorMap._threeBuildings;
+    const kits = ([...tb.chunks] as Array<[string, any]>).filter(([key, e]) => /^(__kit$|kit:)/.test(key) && e.mesh && parts.some(id => e.ranges.has(id))).map(([, e]) => e);
+    let covered = 0, vertices = 0;
+    for (const kit of kits) { vertices += kit.info.vertexCount; for (const r of kit.ranges.values()) covered += r.count; }
     // Every resident chunk range of a NEMO part, and whether its vertices are flagged hidden (HIDDEN.hide = 1).
     const unhidden: string[] = [];
-    for (const [key, e] of tb.chunks as Map<string, any>) {
+    for (const [key, e] of [...tb.chunks, ...tb.bakedEntries] as Array<[string, any]>) {
       const hid = e.mesh?.geometry?.getAttribute('hidden');
       for (const id of parts) {
         const r = e.ranges?.get(id);
@@ -49,7 +54,7 @@ test('NEMO (ffe14c15): every kit vertex is in a range, and the shown model hides
         for (let i = r.start; i < r.start + r.count; i++) if (hid.array[i] !== 1) { unhidden.push(`${key}:${id}`); break; }
       }
     }
-    return { vertices: kit.info.vertexCount, covered, kitIds: parts.filter(id => kit.ranges.has(id)), unhidden };
+    return { vertices, covered, kitIds: parts.filter(id => kits.some(kit => kit.ranges.has(id))), unhidden };
   }, NEMO_PARTS);
   console.log(JSON.stringify(state));
   // The deck parts draw in the kit chunk, so the check is about NEMO.

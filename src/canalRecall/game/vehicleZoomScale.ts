@@ -50,6 +50,8 @@ export const BIKE_BASE_LENGTH_M = 2.15 * 4.5;
 export const BIKE_VIEW_REF_MPP = 0.35;
 export const BIKE_VIEW_REF_LENGTH_M = 7.5;
 export const BIKE_VIEW_EXPONENT = 0.7;
+/** Drawn as large as a real bike: the view that stands behind it at street level (fpsCamera.ts followLens). */
+export const BIKE_REAL_SCALE = 1 / 4.5;
 /** Never shrink below 1.5× real size (3.225 m) or grow beyond 12× real size (25.8 m). */
 export const BIKE_VIEW_MIN_SCALE = 1.5 / 4.5;
 export const BIKE_VIEW_MAX_SCALE = 12 / 4.5;

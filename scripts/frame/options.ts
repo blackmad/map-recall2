@@ -4,7 +4,8 @@
 import { PIXELS_PER_METER } from '../../src/canalRecall/osm/roadProjection.ts';
 
 export type Device = 'desktop' | 'phone';
-export type Cam = 'fps' | 'chase' | 'close';
+/** `heading`: the view from above that turns with the bike. */
+export type Cam = 'fps' | 'chase' | 'close' | 'heading';
 /** Where the rider stands (WGS84) and looks (degrees clockwise from north). */
 export interface Pose { name: string; lat: number; lng: number; heading: number; /** Names the pose came with keep their own camera. */ cam?: Cam }
 export interface Options {
@@ -15,10 +16,14 @@ export interface Options {
   before: string | null;
   photo: boolean;
   hud: boolean;
+  /** Free Ride's map: every street carries its name. Implies `hud`. */
+  free: boolean;
   /** Click this point before the picture is taken (WGS84, metres above the street); shows the card, so it implies `hud`. */
   tap: [lat: number, lng: number, heightM: number] | null;
   /** Extra page query (`roofDepth=0&tier=low`). */
   query: string;
+  /** Player settings (`game/preferences.ts`), for a switch that has no page flag. */
+  prefs: Record<string, unknown>;
   out: string;
   boat: boolean;
   timeoutS: number;
@@ -47,17 +52,20 @@ export const USAGE = `npm run frame -- --at lat,lng,heading [options]
   --before [ref]          also shoot the same view before this branch (default: where it left origin/main), side by side
   --no-photo              leave out the street panorama
   --device desktop|phone  one device only (default both)
-  --cam fps|chase|close   camera (default fps, the rider's eye; a note keeps its own)
+  --cam fps|chase|close|heading   camera (default fps, the rider's eye; heading is the view from above; a note keeps its own)
+                          Street names are drawn with the cards, in Free Ride: --free shows them
   --hud                   keep the game's own cards and buttons (default hidden)
+  --free                  as in Free Ride: every street carries its name; turns --hud on
   --tap lat,lng,height    click that point (metres above the street) and shoot the card it opens; turns --hud on
   --query 'flag=0&x=1'    extra page flags, on both sides
+  --prefs '{"distanceHaze":false}'  player settings, on both sides
   --out dir               default artifacts/frames/<first name>
   --boat                  ride the boat (default always the bike)
   --timeout seconds       how long to wait for one view to finish drawing (default 420)
   --jobs n                pages open at once (default 2)
   --allow-stale           shoot although a bundle does not match its source`;
 
-const CAMS: readonly string[] = ['fps', 'chase', 'close'];
+const CAMS: readonly string[] = ['fps', 'chase', 'close', 'heading'];
 /** Amsterdam and what the extract holds around it: catches a swapped lat,lng before a page is loaded. */
 const inCity = (lat: number, lng: number): boolean => lat > 52.2 && lat < 52.5 && lng > 4.6 && lng < 5.2;
 
@@ -109,7 +117,7 @@ export function uniqueNames(poses: Pose[]): Pose[] {
 }
 
 export function parseArgs(argv: string[], readJson: (file: string) => unknown): Options {
-  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, tap: null, query: '', out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json', random: 0, seed: 0, known: '', update: false };
+  const o: Options = { poses: [], devices: ['desktop', 'phone'], cam: 'fps', before: null, photo: true, hud: false, free: false, tap: null, query: '', prefs: {}, out: '', boat: false, timeoutS: 420, jobs: 2, allowStale: false, notes: [], queue: '.cache/canal-feedback/queue-open.json', random: 0, seed: 0, known: '', update: false };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = (): string => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw new Error(`${flag} needs a value`); return v; };
@@ -128,12 +136,18 @@ export function parseArgs(argv: string[], readJson: (file: string) => unknown): 
       case '--device': { const d = value(); if (d !== 'desktop' && d !== 'phone') throw new Error('--device: desktop or phone'); o.devices = [d]; break; }
       case '--cam': { const c = value(); if (!CAMS.includes(c)) throw new Error(`--cam: ${CAMS.join(', ')}`); o.cam = c as Cam; break; }
       case '--hud': o.hud = true; break;
+      case '--free': o.free = o.hud = true; break;
       case '--tap': {
         const t = value().split(',').map(Number);
         if (t.length !== 3 || !t.every(Number.isFinite) || !inCity(t[0], t[1])) throw new Error('--tap: expected lat,lng,height');
         o.tap = t as [number, number, number]; o.hud = true; break;
       }
       case '--query': o.query = value().replace(/^[?&]+/, ''); break;
+      case '--prefs': {
+        const prefs: unknown = JSON.parse(value());
+        if (!prefs || typeof prefs !== 'object' || Array.isArray(prefs)) throw new Error('--prefs: expected a JSON object');
+        o.prefs = prefs as Record<string, unknown>; break;
+      }
       case '--out': o.out = value(); break;
       case '--boat': o.boat = true; break;
       case '--timeout': o.timeoutS = number(); break;

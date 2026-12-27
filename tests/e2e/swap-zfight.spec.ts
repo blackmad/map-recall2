@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
-import { useEngine } from './helpers';
+import { useEngine, withoutPainting } from './helpers';
 import { SWAP_SPOTS } from '../../scripts/world/abSpots';
 import { CELL_DEBUG_CLASSES, CELL_DEBUG_FACADE_CLASSES, cellDebugClass } from '../../src/canalRecall/look/windowSdf';
 import { debugLevelOf, layerDigitOf } from '../../src/canalRecall/look/cellMips';
@@ -29,6 +29,8 @@ const UNIFORM_VARIANTS = (process.env.ZFIGHT_VARIANTS ?? '').split(';').filter(B
   for (const e of v.slice(v.indexOf('=') + 1).split('|').filter(Boolean)) { const [k, list] = e.split(':'); const n = list.split(',').map(Number); set[k] = n.length === 1 ? n[0] : n; }
   return { name, set };
 });
+/** How long a chunk dissolves in: CHUNK_FADE_MS in threeBuildingsBrowser.ts (700 when this test was written). */
+const FADE_MS = 360;
 const STEPS = Number(process.env.ZFIGHT_STEPS ?? 24);
 const PAN_PX = Number(process.env.ZFIGHT_PAN_PX ?? 0.35);
 const OUT = 'artifacts/swap-zfight';
@@ -46,7 +48,8 @@ if (Number(process.env.ZFIGHT_DPR) > 0) test.use({ deviceScaleFactor: Number(pro
 if (SPOT.viewport && !process.env.ZFIGHT_NO_VIEWPORT) test.use({ viewport: { width: SPOT.viewport[0], height: SPOT.viewport[1] } });
 const FRAME_MASK = !SPOT.pand || process.env.ZFIGHT_MASK === 'frame';
 
-async function settle(page: Page) {
+const settle = (page: Page) => withoutPainting(page, () => landed(page));
+async function landed(page: Page) {
   let last = '';
   await expect.poll(async () => {
     const now = await page.evaluate(() => {
@@ -85,14 +88,15 @@ function deltaArea(a: Buffer, b: Buffer, mask: Uint8Array): number {
 }
 
 test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail dissolves in over the shell', async ({ page }, info) => {
-  test.setTimeout(900_000);
+  test.setTimeout(1_200_000);
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(String(e.stack || e.message).split('\n').slice(0, 6).join(' | ')));
   await page.addInitScript(() => { let seed = 0x5eed1234; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; }; });
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
   await useEngine(page);
   const [lng, lat] = SPOT.rider;
-  const startUrl = `/canal-drive/?engine=own&travel=car&governor=0${QS}#race=${lat},${lng},${lat},${lng},${SPOT.face[1]},${SPOT.face[0]}`;
+  // canalLook=0: the canals' water smears the frame before it, so two pictures of one view differ there.
+  const startUrl = `/canal-drive/?engine=own&travel=car&governor=0&canalLook=0${QS}#race=${lat},${lng},${lat},${lng},${SPOT.face[1]},${SPOT.face[0]}`;
   await page.goto(startUrl);
   await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame?.player?.x)), { timeout: 120_000 }).toBe(true);
   await page.evaluate(() => { const g = (window as any).canalRecallGame; g.state = 4; g._quizFreezesRide = () => false; g.player.handleInput = () => {}; g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; }; });
@@ -245,6 +249,17 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
   }
   // Steps: the camera pans PAN_PX CSS px per step across the view (about the slab, at its distance); `fade` holds the
   // swap's dissolve at t = step / STEPS. Run once with the detail solid (the still floor), once through the swap.
+  // Every chunk that starts to dissolve is held at `__zfAt` of it, from its first moment: where a frame takes longer than the
+  // whole dissolve, it was over before the test could take hold of it.
+  await page.evaluate((fadeMs) => {
+    const w = window as any, fading = w.canalRecallGame.vectorMap._threeBuildings.fading, set = fading.set.bind(fading);
+    w.__zfAt = null;
+    fading.set = (key: string, f: any) => {
+      let start = f.start;
+      Object.defineProperty(f, 'start', { configurable: true, enumerable: true, get: () => w.__zfAt === null ? start : performance.now() - fadeMs * w.__zfAt, set: (v: number) => { start = v; } });
+      return set(key, f);
+    };
+  }, FADE_MS);
   const run = async (swap: boolean, capture: () => Promise<string> = grab) => {
     await page.evaluate(([pose, key]) => {
       const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, g = vm._ownGround;
@@ -256,7 +271,7 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
       // Evict the detail chunk (the shells show its buildings again) and let it re-arrive: it dissolves in over them.
       await page.evaluate((key) => {
         const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, e = tb.chunks.get(key);
-        (window as any).__zf.source = e.source;
+        (window as any).__zf.source = e.source; (window as any).__zfAt = 0;
         tb.dropChunk(key);
         tb.pending.push(key, () => tb.rebuild(key, e.source));
         tb.pump();
@@ -267,11 +282,9 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
     for (let step = 0; step <= STEPS; step++) {
       await page.evaluate(([pose, step, panPx, steps, swap]) => {
         const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, g = vm._ownGround;
-        // Hold every fading chunk at t = step / STEPS of its dissolve (CHUNK_FADE_MS 700), whatever the wall clock. A
-        // getter, not a value (lane cell-hidden-skip 2026-11-27): a value set here aged with every frame drawn before the
-        // capture and the `fading` read after it (100-200 ms on a loaded machine), so the late steps' fades ended early
-        // ("the swap was dissolving through the steps": 18-21 of 25 on cdeead2e12, in both cellSkip arms).
-        if (swap) for (const f of tb.fading.values()) { const x = Math.min(0.999, step / steps); Object.defineProperty(f, 'start', { configurable: true, enumerable: true, get: () => performance.now() - 700 * x, set: () => {} }); }
+        // Hold every fading chunk at t = step / STEPS of its dissolve, whatever the wall clock: also after the capture, when
+        // `fading` is read (the late steps' fades ended early on a loaded machine, 2026-11-27).
+        if (swap) (window as any).__zfAt = Math.min(0.999, step / steps);
         const mPerPx = 156543.03 * Math.cos(pose.center[1] * Math.PI / 180) / 2 ** pose.zoom;
         const along = step * panPx * mPerPx, b = pose.bearing * Math.PI / 180;
         const dLng = along * Math.cos(b) / (111320 * Math.cos(pose.center[1] * Math.PI / 180)), dLat = -along * Math.sin(b) / 110540;
@@ -453,23 +466,15 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
     await page.evaluate(([pose, key]) => {
       const vm = (window as any).canalRecallGame.vectorMap, tb = vm._threeBuildings, g = vm._ownGround, e = tb.chunks.get(key);
       vm.jumpToLngLat({ ...pose, elevation: g?.ready ? g.heightAt(pose.center) : 0 });
-      (window as any).__zfSource = e.source;
+      (window as any).__zfSource = e.source; (window as any).__zfAt = 0.5;
       tb.dropChunk(key);
       tb.pending.push(key, () => tb.rebuild(key, e.source));
       tb.pump();
     }, [pose, target!.near] as const);
     await expect.poll(() => page.evaluate((key) => (window as any).canalRecallGame.vectorMap._threeBuildings.fading.has(key), target!.near), { timeout: 60_000, intervals: [16] }).toBe(true);
-    // Pause the dissolve at 0.5 for the capture (the clock is re-set right before it, and the capture is one frame).
-    await page.evaluate((key) => {
-      const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, f = tb.fading.get(key);
-      const now = performance.now.bind(performance), t0 = now();
-      f.start = t0 - 350; (window as any).__zfNow = now;
-      performance.now = () => t0 + (now() - t0) * 0; // the fade clock stands still until restored
-      for (const ff of tb.fading.values()) ff.start = t0 - 350;
-      f.mesh.visible = false;
-    }, target!.near);
+    await page.evaluate((key) => { (window as any).canalRecallGame.vectorMap._threeBuildings.fading.get(key).mesh.visible = false; }, target!.near);
     const shot = await rgba(await grab());
-    await page.evaluate((key) => { const tb = (window as any).canalRecallGame.vectorMap._threeBuildings; performance.now = (window as any).__zfNow; tb.chunks.get(key).mesh.visible = true; }, target!.near);
+    await page.evaluate((key) => { const tb = (window as any).canalRecallGame.vectorMap._threeBuildings; (window as any).__zfAt = null; tb.chunks.get(key).mesh.visible = true; }, target!.near);
     let open = 0;
     for (let i = 0; i < inner.length; i++) {
       if (!inner[i]) continue;
@@ -584,8 +589,10 @@ test('swap z-fight: no moving stripes on the Weesperstraat slab while its detail
   console.log('swap-zfight', JSON.stringify({ spot: SPOT.name, qs: QS, maskPx, shellYield: +yieldShare.toFixed(3), still: report.still.total, aliasPx: alias?.aliasPx ?? null, swap: report.swap.total, excess: sum(report.excess), excessMax: Math.max(...report.excess), fadingSteps: swap.fadingSteps }));
   expect(errors, 'page errors').toEqual([]);
   if (!process.env.ZFIGHT_REPORT_ONLY) expect(swap.fadingSteps, 'the swap was dissolving through the steps').toBeGreaterThan(STEPS * 0.8);
-  // Complementary (the default): the shell yields the detail's share of the slab at mid-swap (0.5 ± 0.1).
-  if (!process.env.ZFIGHT_REPORT_ONLY && !FRAME_MASK && !process.env.ZFIGHT_ALIAS_ONLY && !/chunkFade=0/.test(QS)) expect(Math.abs(yieldShare - 0.5), `shell yield ${yieldShare.toFixed(3)} at t = 0.5`).toBeLessThan(0.1);
+  // The shell under the dissolving detail: solid since 2026-12-13 (yielding made window glass flicker on camera turns). With
+  // ZFIGHT_QS='&detailSwapComplement=1' it yields the detail's share of the slab at mid-swap (0.5 ± 0.1).
+  const yields = /detailSwapComplement=1/.test(QS) ? 0.5 : 0;
+  if (!process.env.ZFIGHT_REPORT_ONLY && !FRAME_MASK && !process.env.ZFIGHT_ALIAS_ONLY && !/chunkFade=0/.test(QS)) expect(Math.abs(yieldShare - yields), `shell yield ${yieldShare.toFixed(3)} at t = 0.5, ${yields} expected`).toBeLessThan(0.1);
   // Excess ceiling (2026-11-28): the round-1 fix took the S3 z-fight from 292 px to 0, and later look rounds drifted it
   // to 77-98 px on main (at most 11 px a step on a ~42,000 px slab, in both directions around the still pan: not the
   // stripes). 150 sits between today's runs and the bug, so a return of the z-fight still fails. ZFIGHT_MAX_EXCESS overrides.

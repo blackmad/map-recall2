@@ -1,0 +1,290 @@
+{
+ "schemaVersion": 1,
+ "id": "louise-wentstraat-230",
+ "pand": "0363100012165821",
+ "brief": "scripts/landmarks/louise-wentstraat-230-brief.md",
+ "signature": [
+  "lw-frame",
+  "lw-barrel",
+  "lw-niche"
+ ],
+ "walls": [
+  {
+   "tag": "w01-315",
+   "bearing": 315,
+   "lengthM": 88.1,
+   "centre": [
+    4.9235828,
+    52.3655831
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00571",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "lw-frame",
+     "kind": "other",
+     "where": "white steel frame with glazed and open balconies on the middle tower",
+     "approxSizeM": [
+      16.9,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000199",
+     "how": "middle tower in the builder"
+    },
+    {
+     "id": "lw-barrel",
+     "kind": "other",
+     "where": "barrel roof of the middle tower",
+     "approxSizeM": [
+      15.2,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000199",
+     "how": "middle tower in the builder"
+    },
+    {
+     "id": "lw-niche",
+     "kind": "other",
+     "where": "white niche with a round balcony stack and a yellow window frame on the south tower",
+     "approxSizeM": [
+      4.8,
+      16.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000199",
+     "how": "south tower in the builder"
+    },
+    {
+     "id": "lw-wings",
+     "kind": "other",
+     "where": "striped brick wings with glass stair towers and deep glazed niches",
+     "approxSizeM": [
+      90,
+      11.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000199",
+     "how": "wings in the builder"
+    },
+    {
+     "id": "lw-prism",
+     "kind": "other",
+     "where": "pointed glass bay on the pink end wall",
+     "approxSizeM": [
+      1.8,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000199",
+     "how": "south-west end in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w02-45",
+   "bearing": 45,
+   "lengthM": 44.6,
+   "centre": [
+    4.9243043,
+    52.3657285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-225",
+   "bearing": 225,
+   "lengthM": 22.3,
+   "centre": [
+    4.9233995,
+    52.3651313
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-135",
+   "bearing": 135,
+   "lengthM": 16.8,
+   "centre": [
+    4.9245131,
+    52.3654331
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-135",
+   "bearing": 135,
+   "lengthM": 16.1,
+   "centre": [
+    4.9239588,
+    52.365114
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-135",
+   "bearing": 135,
+   "lengthM": 16.1,
+   "centre": [
+    4.9243021,
+    52.3653252
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-225",
+   "bearing": 225,
+   "lengthM": 13.3,
+   "centre": [
+    4.9231961,
+    52.3652603
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-45",
+   "bearing": 45,
+   "lengthM": 10.9,
+   "centre": [
+    4.9245435,
+    52.365521
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-135",
+   "bearing": 135,
+   "lengthM": 10.6,
+   "centre": [
+    4.9241452,
+    52.3652106
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-229",
+   "bearing": 229,
+   "lengthM": 9.1,
+   "centre": [
+    4.9236342,
+    52.3649721
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-132",
+   "bearing": 132,
+   "lengthM": 5.7,
+   "centre": [
+    4.9238362,
+    52.3650187
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-228",
+   "bearing": 228,
+   "lengthM": 5.7,
+   "centre": [
+    4.9235561,
+    52.3650183
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-134",
+   "bearing": 134,
+   "lengthM": 4.9,
+   "centre": [
+    4.9245119,
+    52.3655713
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-135",
+   "bearing": 135,
+   "lengthM": 4.8,
+   "centre": [
+    4.9237745,
+    52.3649898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

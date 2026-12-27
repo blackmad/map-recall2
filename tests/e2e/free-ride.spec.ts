@@ -168,6 +168,8 @@ test('free ride tells the street\'s name and the place ahead by itself, and lets
     Object.assign(g.player, { x: road.x, y: road.y, speed: 0, angle, _headingTarget: angle });
   });
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._lastPlaqueName)).toBe('Prinsengracht');
+  // The names arrive once the ride has begun (rideText.ts).
+  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._rideTextReady), { timeout: 60_000 }).toBe(true);
   // Why it is called that stands under the sign, and leaves the card to the buildings (David, 2026-12-26).
   const phone = test.info().project.name === 'iphone';
   // The church is in view from here, and would have the card first.
@@ -184,7 +186,7 @@ test('free ride tells the street\'s name and the place ahead by itself, and lets
   await expect(card).toBeVisible();
   await expect(card, 'the origin is told once').not.toContainText('Princes of Orange');
   await expect(card.locator('[data-notice-action]')).toHaveCount(0);
-  if (phone) expect((await card.boundingBox())!.height, 'a strip, clear of the bike').toBeLessThan(110);
+  if (phone) expect((await card.boundingBox())!.height, 'a strip under the turn buttons, clear of the bike').toBeLessThan(190);
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     Object.assign(g.player, { x: g.player.x + Math.cos(g.player.angle) * 60, y: g.player.y + Math.sin(g.player.angle) * 60 });

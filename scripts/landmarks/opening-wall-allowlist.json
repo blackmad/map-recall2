@@ -64,10 +64,6 @@
   "beest-het-lab": {
    "outside": 4
   },
-  "begijnhofkapel": {
-   "poke": 13,
-   "outside": 1
-  },
   "booking-hq": {
    "poke": 1
   },
@@ -147,7 +143,7 @@
   "english-reformed-church": {
    "float": 4,
    "poke": 5,
-   "outside": 5
+   "outside": 4
   },
   "faralda-crane-hotel": {
    "poke": 5,
@@ -221,9 +217,6 @@
    "poke": 1,
    "outside": 10
   },
-  "groote-museum": {
-   "float": 5
-  },
   "haarlemmermeerstation": {
    "float": 4,
    "poke": 1,
@@ -240,18 +233,11 @@
   "haparandaweg-57": {
    "poke": 1
   },
-  "haparandaweg-788-868": {
-   "outside": 1
-  },
   "haparandaweg-8-338": {
    "outside": 71
   },
   "haparandaweg-870-900": {
-   "poke": 13,
-   "outside": 3
-  },
-  "haparandaweg-902-950": {
-   "outside": 2
+   "outside": 1
   },
   "hemp-gallery": {
    "poke": 1,
@@ -278,7 +264,7 @@
    "outside": 1
   },
   "hotel-jakarta": {
-   "poke": 3
+   "poke": 1
   },
   "huize-frankendael": {
    "outside": 4
@@ -428,9 +414,6 @@
    "float": 2,
    "outside": 18
   },
-  "ot301": {
-   "outside": 5
-  },
   "oude-kerk": {
    "poke": 1,
    "outside": 3
@@ -443,7 +426,7 @@
    "outside": 6
   },
   "pathe-de-munt": {
-   "poke": 5
+   "poke": 3
   },
   "petrus-en-paulus-kerk": {
    "outside": 4
@@ -473,17 +456,8 @@
    "poke": 2,
    "outside": 1
   },
-  "rode-hoed": {
-   "outside": 1
-  },
   "ronde-lutherse-kerk": {
-   "poke": 4,
-   "outside": 1
-  },
-  "royal-theater-carre": {
-   "float": 7,
-   "poke": 1,
-   "outside": 1
+   "poke": 4
   },
   "scheepvaartmuseum": {
    "outside": 11
@@ -510,7 +484,7 @@
    "outside": 1
   },
   "studiok": {
-   "float": 3,
+   "float": 2,
    "poke": 5,
    "outside": 2
   },
@@ -523,8 +497,7 @@
    "outside": 8
   },
   "this-is-holland": {
-   "poke": 1,
-   "outside": 40
+   "poke": 1
   },
   "thomaskerk": {
    "poke": 1,
@@ -535,10 +508,6 @@
   },
   "torture-museum": {
    "outside": 4
-  },
-  "treehouse-ndsm": {
-   "float": 3,
-   "poke": 1
   },
   "tropenmuseum": {
    "outside": 1
@@ -601,10 +570,6 @@
   },
   "wtc-amsterdam": {
    "poke": 34
-  },
-  "zevenlandenhuizen": {
-   "poke": 8,
-   "outside": 18
   }
  }
 }

@@ -7,6 +7,7 @@
  */
 import SET from './modern-pand-walls.json' with { type: 'json' };
 import { pandDigits } from '../look/packedIds.js';
+import { frontWall } from '../look/frontWalls.js';
 import { postwarWall } from '../look/postwarWalls.js';
 import CORRECTIONS from './modern-pand-wall-corrections.json' with { type: 'json' };
 
@@ -37,13 +38,16 @@ export function validate(set: ModernPandWallSet): ModernPandWallSet {
   return set;
 }
 
+/** The wall read off the building's own photo (look/frontWalls.ts). */
+const ownPhoto = (key: string): OwnWall | null => { const seen = frontWall(key); return seen && { hex: seen.hex, painted: seen.painted }; };
+
 /**
- * The building's own wall, or null: a hand correction, else the colour read by eye off its complex (1945-84 housing,
+ * The building's own wall, or null: a hand correction, else the one read off its own photo, else the colour read by eye off its complex (1945-84 housing,
  * look/postwarWalls.ts), else the measured one. Accepts a full `NL.IMBAG.Pand.` id, a drawn piece of it
  * (`passage:…:1`) or its 16 digits.
  */
 export function modernPandWall(id: string): OwnWall | null {
-  const key = pandDigits(id), corrected = CORRECTED[key], read = corrected ? null : postwarWall(key);
+  const key = pandDigits(id), corrected = CORRECTED[key], read = corrected ? null : ownPhoto(key) ?? postwarWall(key);
   if (read) return read;
   const code = corrected ?? walls[key];
   return code ? { hex: `#${code.slice(1)}`, painted: code[0] === 'p' } : null;

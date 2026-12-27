@@ -69,6 +69,15 @@ export function endWallEdges<E extends EndEdge>(edges: readonly E[], party: (e: 
 /** The parts that turn the corner with the front: its floor bands and the pale edge of a flat roof. */
 export const END_EXTRAS: readonly string[] = ['postwar-floor-bands', 'white-fascia'];
 
+/** A home window wider than this many times its height is drawn as lights side by side: the one cell that wide is an office's dark band. */
+const LIGHT_ASPECT = 1.62, POST_M = 0.08;
+export function inLights<T extends EndOpening>(o: T): T[] {
+  const wide = o.a1 - o.a0, high = o.headM - o.sillM;
+  if (o.door || wide <= LIGHT_ASPECT * high) return [o];
+  const n = Math.max(2, Math.round(wide / high / 1.35)), light = (wide - (n - 1) * POST_M) / n;
+  return Array.from({ length: n }, (_, i) => ({ ...o, a0: o.a0 + i * (light + POST_M), a1: o.a0 + i * (light + POST_M) + light }));
+}
+
 /** What an end wall shows: window columns `at` (m from the wall's left end, their centres), and on which storeys. */
 export type EndLook = { /** Centres of the window columns along the wall (m). */ at: number[]; /** Width of the cell round one window (m). */ cellM: number; /** One window on the ground storey only. */ groundOnly?: true };
 /** Under this many storeys a building is a house of a row, from it a flat. */
@@ -114,8 +123,8 @@ const SAME_WALL_M = 0.7;
  * The read openings on a run of `lenM` and `topM`, along the run (`ltr`: it runs left to right as seen). `other` when it is
  * another piece of the building's end wall, which stays plain.
  */
-export function openingsOnRun(read: ReadEnd, lenM: number, topM: number, ltr: boolean): EndOpening[] | 'other' {
-  if (Math.abs(read.lenM - lenM) > SAME_WALL_M) return 'other';
+export function openingsOnRun(read: ReadEnd, lenM: number, topM: number, ltr: boolean, sameM: number = SAME_WALL_M): EndOpening[] | 'other' {
+  if (Math.abs(read.lenM - lenM) > sameM) return 'other';
   const k = lenM / read.lenM;
   return read.openings.flatMap(o => {
     const a0 = Math.max(0.05, o.a0 * k), a1 = Math.min(lenM - 0.05, o.a1 * k), sillM = Math.max(0, o.sillM), headM = Math.min(topM - 0.1, o.headM);

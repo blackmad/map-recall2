@@ -13,6 +13,9 @@ import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { applyFactEdits, mergeAddedFacts, withoutAddedFacts, type AddedFacts, type FactEditsFile } from '../src/canalRecall/facts/factEdits.ts';
+import { joinPlacesToStreets } from '../src/canalRecall/facts/streetPlaces.ts';
+import { normaliseAnswer } from '../src/canalRecall/answerPath.ts';
+import { buildRouteKnowledgeIndex, type StreetNameOrigin } from '../src/canalRecall/game/routeKnowledge.ts';
 import type { FactsFile } from '../src/canalRecall/facts/factTypes.ts';
 
 const city = process.argv.find((value) => value.startsWith('--city='))?.slice(7) ?? 'amsterdam';
@@ -27,7 +30,14 @@ const edits = await json<FactEditsFile>(path.resolve(`scripts/data/fact-edits-${
 const addedPath = path.resolve(`scripts/data/added-facts-${city}.json`);
 const added = existsSync(addedPath) ? await json<AddedFacts>(addedPath) : { cityId: city, features: [] };
 const { file: edited, unread, dropped, rewritten } = applyFactEdits(withoutAddedFacts(JSON.parse(before) as FactsFile, added), edits);
-const file = mergeAddedFacts(edited, added);
+const extract = async <T>(name: string): Promise<T[]> => {
+  const place = path.join(directory, name);
+  return existsSync(place) ? json<T[]>(place) : [];
+};
+const originsPath = path.join(directory, 'street-name-origins.json');
+const origins = existsSync(originsPath) ? (await json<{ origins: StreetNameOrigin[] }>(originsPath)).origins : [];
+const cards = buildRouteKnowledgeIndex(await extract('street-knowledge.json'), await extract('streets.json'), await extract('water.json'), normaliseAnswer, origins);
+const file = joinPlacesToStreets(mergeAddedFacts(edited, added), cards, normaliseAnswer);
 const after = JSON.stringify(file);
 const count = file.features.reduce((sum, feature) => sum + feature.facts.length, 0);
 console.log(`${city}: ${file.features.length} places, ${count} facts (${rewritten} rewritten, ${dropped} dropped, ${unread.length} unread)`);

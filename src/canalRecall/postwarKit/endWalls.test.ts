@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { endLook, endWallEdges, formatReadEnd, openingsOnRun, parseReadEnd, postwarEndsOn, type EndEdge } from './endWalls.ts';
+import { endLook, endWallEdges, formatReadEnd, inLights, openingsOnRun, parseReadEnd, postwarEndsOn, type EndEdge } from './endWalls.ts';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.ts';
 import { endWallProbe, layoutProbe } from '../threeBuildingMesh.ts';
 
@@ -86,4 +86,12 @@ test('mesh: a read end wall draws its windows where the photo has them, and a wa
   };
   const blank = at('90'), column = at('90 60.75.10.25 60.75.38.53');
   assert.ok(column.size > blank.size + 4, `${blank.size} ${column.size}`);
+});
+
+test('a wide home window becomes lights side by side, a door and an ordinary window stay one', () => {
+  const lights = inLights({ a0: 1, a1: 5, sillM: 1, headM: 2.4 });
+  assert.equal(lights.length, 2);
+  assert.ok(lights[0].a0 === 1 && Math.abs(lights[1].a1 - 5) < 1e-9 && lights[0].a1 < lights[1].a0);
+  assert.equal(inLights({ a0: 1, a1: 3, sillM: 1, headM: 2.4 }).length, 1);
+  assert.equal(inLights({ a0: 1, a1: 6, sillM: 0, headM: 2.2, door: true }).length, 1);
 });
