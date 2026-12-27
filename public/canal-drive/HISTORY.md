@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Street fronts from photos for 8,331 post-war flats (2026-12-27)
+
+- **What:** the second batch: 3,134 more photos, one flat of each design and place, the most common designs first (`street-photos.ts`, `streetDesigns.ts`). Nine of its 21 sets are read, 1,350 photos: 8,331 of the 14,687
+  flats of three storeys and more now have a photographed front (was 2,824), 3,677 with balconies, 936 with stair glass, 1,260 with garages.
+- **The street storey is read too** (`readGround`): doors and garages take the place of the windows found there. A door behind a hedge or a fence shows only its upper part and still reaches the ground; a
+  door is only made up where something hides the street storey and none was read.
+- **A hedge no longer rejects a front:** "ground floor behind bushes" counted as "behind trees". 51 fronts came back, one of which serves 144 flats.
+- **Tried and narrowed:** "a slab over the entrance is a canopy" dropped 18 fronts' real balconies; it now needs balconies over it that are much narrower.
+- **Stair glass** was drawn in the balcony doors' near-black; it has the medians of 73 photographed strips, paler higher up.
+- **Checked:** about 110 fronts beside their photo, the 60 most copied among them; six measured by eye (`street-fronts.json`), two dropped. Two photographed flats of one design agree on 58 % of their openings.
+- **Left:** the open entrance with its outside stair between two flats (Bos en Lommer) is plain wall; the other twelve sets; 368 photos behind trees, 97 walls under 5 m, 92 with storeys missing, 82 without a window found, 44 covered.
+
 ## Street fronts from photos for 2,824 post-war flats (2026-12-27)
 
 - **What:** after Lauernessestraat, the same for the city: 453 street fronts read from 1,215 straightened photos and given to every flat of the same design close by (year within 1, length and height
