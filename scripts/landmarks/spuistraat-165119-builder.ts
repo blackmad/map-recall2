@@ -21,6 +21,9 @@ const BEVEL = line([-8.845, -13.02], [-11.255, -11.071]), NE1 = line([11.235, -6
 const on = (L: Line) => (s: number, d: number): P2 => [L.A[0] + L.U[0] * s + L.N[0] * d, L.A[1] + L.U[1] * s + L.N[1] * d], w = on(W), n = on(N), e = on(E);
 const ROWS: V2[] = [[4.2, 8.35], [9.15, 12.75], [13.35, 17.0], [17.65, 19.95]], LOW = 17.75, CORNER = 21.75, MID = 20.9, EAST = 21.4;
 
+/** Behind the roof terrace on the Spuistraat side the corner block's glass and dark cap curve back: metres along the front, and in from it. */
+const CURVE: V2[] = [[9.8, -1.9], [13.2, -4.2], [18, -6.2]];
+
 /** One window between two ribs at `s0` and `s1`: a dark frame, a wide and a narrow light under a row of small panes. */
 const pane = (s0: number, s1: number, [y0, y1]: V2): Win => at((s0 + s1) / 2, s1 - s0 - 0.22, [y0, y1], SASH(s1 - s0 > 1.6 ? 2 : 1, 1, {edge: 0.1, bar: 0.09, sill: false, depth: 0.12, bars: y1 - y0 > 3 ? [0.22, 0.73] : [0.2]}));
 /** Windows on every storey up to `top` between neighbouring ribs, but not in the stretches that `blank` names. */
@@ -37,8 +40,8 @@ function cap(b: BuildingTools, F: FR, s0: number, s1: number) {
 export function buildSpuistraat165119(b: BuildingTools) {
   const outline: P2[] = [N.A, BEVEL.A, W.A, [-19.061, 20.838], E.A, NE1.A, [10.677, -9.032], [10.046, -9.168], [9.461, -11.365]];
   const shell = prisms([
-    {ring: outline, y: LOW}, {ring: [n(7, 0), BEVEL.A, W.A, w(8.4, 0), w(8.4, -5), n(7, -9)], y: CORNER}, {ring: [w(17.1, 0), w(28.3, 0), w(28.3, -5), w(17.1, -5)], y: MID},
-    {ring: [e(8.2, 0), e(19.6, 0), [10.677, -9.032], e(20.6, -4), e(8.2, -4)], y: EAST}, {ring: [n(8, -3), w(4, -2.8), w(30, -2.8), e(1.5, -2), e(18, -2), n(7.4, -3)], y: 22.1}, {ring: [[2.8, -7.2], [2.8, -0.8], [8.4, -1.6], [6.6, -7.2]], y: 24.9},
+    {ring: outline, y: LOW}, {ring: [n(7, 0), BEVEL.A, W.A, w(8.4, 0), ...CURVE.map(([a, d]) => w(a, d)), n(7, -9)], y: CORNER}, {ring: [w(17.1, 0), w(28.3, 0), w(28.3, -5), w(17.1, -5)], y: MID},
+    {ring: [e(8.2, 0), e(19.6, 0), [10.677, -9.032], e(20.6, -4), e(8.2, -4)], y: EAST}, {ring: [n(8, -3), w(4, -2.8), w(9.6, -4.2), w(13, -6.2), w(18, -8), w(21.5, -6), w(23, -2.8), w(30, -2.8), e(1.5, -2), e(18, -2), n(7.4, -3)], y: 22.1}, {ring: [[2.8, -7.2], [2.8, -0.8], [8.4, -1.6], [6.6, -7.2]], y: 24.9},
   ]);
   const nRibs = [0.12, 0.75, 2.7, 4.7], nMain = [7.1, 8.85, 10, 11.95, 13.9, 15.85, 17.8], wCorner = [0.1, 1.75, 4.05, 6.3, 8.3], wLow = [10.1, 12.6, 14.9, 17.2], wMid = [17.2, 19.5, 21.8, 24.2], eRibs = [2.3, 4.35, 6.4, 8.4, 10.4, 12.7, 15, 17.3, 19.5];
   const shop = (s0: number, s1: number): Win => at((s0 + s1) / 2, s1 - s0, [0.62, 3.3], SHOP(Math.max(1, Math.round((s1 - s0) / 1.05))));
@@ -54,6 +57,8 @@ export function buildSpuistraat165119(b: BuildingTools) {
       panels(t, F, [[0.3, 1.8], [22.2, 23.8], [28.6, 29.8], [31.3, 32.2]]); feet(t, F, [2, 6.5, 12.8, 17.4, 21.9, 24.3]);
     }),
     front('spe', E, [[99, C.wall]], [...glazing(eRibs, 3), ...glazing(eRibs.slice(3), 4).filter(v => v.y[0] > 17)], (t, F) => { dress(t, F, eRibs.slice(0, 4), LOW); dress(t, F, eRibs.slice(3), EAST); panels(t, F, [[2.4, 6.2], [6.6, 10.3], [10.7, 14.8], [15.2, 19.2]]); feet(t, F, [2.2, 10.5, 19]); }),
+    ...CURVE.map(([a, d], k) => { const G = line(w(...(CURVE[k - 1] ?? [8.4, 0])), w(a, d)), c = Math.max(1, Math.round(G.L / 2)), step = G.L / c;
+      return front(`spk${k}`, G, [[99, C.wall]], Array.from({length: c}, (_, i) => pane(i * step + 0.05, (i + 1) * step - 0.05, [18.55, 19.95])), (t, F) => cap(t, F, 0, F.len)); }),
     one(NE1, 'spc', 4, EAST), one(NE2, 'spd', 3, LOW),
   ];
   raiseBoxes(b, source, joinShells(shell), fronts, {wall: C.wall, roof: C.roof, ledge: C.wall, frame: C.frame}, () => true);
