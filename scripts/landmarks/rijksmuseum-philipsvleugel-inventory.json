@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "rijksmuseum-philipsvleugel",
+ "pand": "0363100012235882",
+ "brief": "scripts/landmarks/rijksmuseum-philipsvleugel-builder.ts",
+ "signature": [
+  "skylights",
+  "diamond-arches",
+  "striped-piers",
+  "garlands",
+  "pinnacles"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 130,
+   "lengthM": 46.0,
+   "centre": [
+    4.884322,
+    52.359572
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002455_pano_0001_000463",
+   "capturedAt": "2022-03-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "skylights",
+     "kind": "other",
+     "where": "long green skylights on the slate hips",
+     "approxSizeM": [
+      7.7,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002455_pano_0001_000463",
+     "how": "skylight"
+    },
+    {
+     "id": "diamond-arches",
+     "kind": "other",
+     "where": "white windows with shutters under arches of diamond tiles",
+     "approxSizeM": [
+      2.7,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002455_pano_0001_000463",
+     "how": "windowBay; fewer and larger diamonds than the real pattern"
+    },
+    {
+     "id": "striped-piers",
+     "kind": "other",
+     "where": "brick piers with white stones and bronze heads",
+     "approxSizeM": [
+      0.7,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002455_pano_0001_000463",
+     "how": "pier"
+    },
+    {
+     "id": "garlands",
+     "kind": "other",
+     "where": "carved garlands under the string course",
+     "approxSizeM": [
+      1.6,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002455_pano_0001_000463",
+     "how": "garland; plain lumps"
+    },
+    {
+     "id": "pinnacles",
+     "kind": "other",
+     "where": "stone pinnacles on the ends of the ridges",
+     "approxSizeM": [
+      0.5,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002455_pano_0001_000463",
+     "how": "pinnacle"
+    }
+   ]
+  }
+ ]
+}
