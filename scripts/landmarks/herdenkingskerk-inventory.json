@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "herdenkingskerk",
+ "pand": "0363100012102877",
+ "brief": "scripts/landmarks/herdenkingskerk-brief.md",
+ "signature": [
+  "hk-grid",
+  "hk-roof",
+  "hk-strip"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 30.6,
+   "centre": [
+    4.8360705,
+    52.3645835
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-89",
+   "bearing": 89,
+   "lengthM": 24.6,
+   "centre": [
+    4.8362985,
+    52.3644755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 22,
+   "centre": [
+    4.8361405,
+    52.364363
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_10_15_00025",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "hk-grid",
+     "kind": "window-shape",
+     "where": "south wall of ninety small windows in white concrete frames, six rows high",
+     "approxSizeM": [
+      2.6,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_10_15_00030",
+     "how": "South side"
+    },
+    {
+     "id": "hk-roof",
+     "kind": "tower",
+     "where": "roof that dips towards the north and rises again",
+     "approxSizeM": [
+      2.9,
+      9.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_10_15_00030",
+     "how": "Church hall"
+    },
+    {
+     "id": "hk-strip",
+     "kind": "window-shape",
+     "where": "row of eleven wide windows in white frames",
+     "approxSizeM": [
+      13.7,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_10_15_00030",
+     "how": "Jan Tooropstraat"
+    }
+   ]
+  },
+  {
+   "tag": "w04-269",
+   "bearing": 269,
+   "lengthM": 20.3,
+   "centre": [
+    4.835976,
+    52.364452
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-179",
+   "bearing": 179,
+   "lengthM": 8.6,
+   "centre": [
+    4.83591,
+    52.364542
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-270",
+   "bearing": 270,
+   "lengthM": 4.5,
+   "centre": [
+    4.8358465,
+    52.364561
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -35,9 +35,9 @@
       4.6,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_08_29_07_00981"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00981",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes",
@@ -48,8 +48,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_08_29_07_00981"
+     "seenIn": "2025_09_29_08_29_07_00981",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "octagonal-lights",
@@ -60,8 +60,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
-     "how": "2025_09_29_08_29_07_00981"
+     "seenIn": "2025_09_29_08_29_07_00981",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring, glass 0.2 m back"
     }
    ]
   },
@@ -86,9 +86,9 @@
       12.7,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_08_29_07_00978"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_08_29_07_00978",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-nw01",
@@ -99,8 +99,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_08_29_07_00978"
+     "seenIn": "2025_09_29_08_29_07_00978",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "round-lights",
@@ -111,8 +111,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts mask",
-     "how": "2025_09_29_08_29_07_00978"
+     "seenIn": "2025_09_29_08_29_07_00978",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring"
     }
    ]
   },
@@ -137,9 +137,9 @@
       17.5,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_07_20_07_00635"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00635",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w09",
@@ -150,8 +150,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_07_20_07_00635"
+     "seenIn": "2025_09_29_07_20_07_00635",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "cream-eaves",
@@ -174,8 +174,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
-     "how": "2025_09_29_07_20_07_00635"
+     "seenIn": "2025_09_29_07_20_07_00635",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring, glass 0.2 m back"
     },
     {
      "id": "hipped-roof-dormers",
@@ -225,9 +225,9 @@
       5.6,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_07_20_07_00633"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00633",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w25",
@@ -238,8 +238,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_07_20_07_00633"
+     "seenIn": "2025_09_29_07_20_07_00633",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "octagonal-lights-w25",
@@ -250,8 +250,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
-     "how": "2025_09_29_07_20_07_00633"
+     "seenIn": "2025_09_29_07_20_07_00633",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring, glass 0.2 m back"
     }
    ],
    "note": "2025 crop behind a tree; read from the 2024 alternative crop"
@@ -277,9 +277,9 @@
       9.2,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_07_20_07_00631"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00631",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w10",
@@ -290,8 +290,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_07_20_07_00631"
+     "seenIn": "2025_09_29_07_20_07_00631",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "octagonal-lights-w10",
@@ -302,8 +302,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
-     "how": "2025_09_29_07_20_07_00631"
+     "seenIn": "2025_09_29_07_20_07_00631",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring, glass 0.2 m back"
     },
     {
      "id": "box-windows",
@@ -313,9 +313,9 @@
       2.0,
       1.6
      ],
-     "plan": "simplified",
-     "seenIn": "3DBAG bay with the window in its front",
-     "how": "2025_09_29_07_20_07_00631"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00631",
+     "how": "canted bays 0.42 m deep from the pavement into the cream band, glazed in front and on both cheeks"
     }
    ]
   },
@@ -340,9 +340,9 @@
       9,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_07_20_07_00628"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00628",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w12",
@@ -353,8 +353,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_07_20_07_00628"
+     "seenIn": "2025_09_29_07_20_07_00628",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "hipped-roof-dormers-w12",
@@ -391,9 +391,9 @@
       22.8,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_07_20_07_00624"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00624",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w06",
@@ -404,8 +404,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_07_20_07_00624"
+     "seenIn": "2025_09_29_07_20_07_00624",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "box-windows-w06",
@@ -415,9 +415,9 @@
       2.3,
       1.6
      ],
-     "plan": "simplified",
-     "seenIn": "the bays are in the BAG outline, so the 3DBAG shell carries them; the three-light window is set into the bay front, the narrow glazed cheeks stay brick",
-     "how": "2025_09_29_07_20_07_00624"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00624",
+     "how": "canted bays 0.42 m deep from the pavement into the cream band, glazed in front and on both cheeks"
     },
     {
      "id": "dike-gateway",
@@ -464,8 +464,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
-     "how": "2025_09_29_07_20_07_00624"
+     "seenIn": "2025_09_29_07_20_07_00624",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring, glass 0.2 m back"
     }
    ]
   },
@@ -490,9 +490,9 @@
       9,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "recording_2025-07-03_03-29-47_01818"
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47_01818",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w13",
@@ -503,8 +503,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "recording_2025-07-03_03-29-47_01818"
+     "seenIn": "recording_2025-07-03_03-29-47_01818",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "hipped-roof-dormers-w13",
@@ -542,9 +542,9 @@
       19.4,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_07_20_07_00616"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00616",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w07",
@@ -555,8 +555,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_07_20_07_00616"
+     "seenIn": "2025_09_29_07_20_07_00616",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "box-windows-w07",
@@ -566,9 +566,9 @@
       2.2,
       1.6
      ],
-     "plan": "simplified",
-     "seenIn": "3DBAG bay with the window in its front; glazed cheeks plain",
-     "how": "2025_09_29_07_20_07_00616"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00616",
+     "how": "canted bays 0.42 m deep from the pavement into the cream band, glazed in front and on both cheeks"
     },
     {
      "id": "octagonal-lights-w07",
@@ -579,8 +579,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
-     "how": "2025_09_29_07_20_07_00616"
+     "seenIn": "2025_09_29_07_20_07_00616",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring, glass 0.2 m back"
     },
     {
      "id": "hipped-roof-dormers-w07",
@@ -629,9 +629,9 @@
       25.3,
       3.4
      ],
-     "plan": "simplified",
-     "seenIn": "plinth band face with the footing and dark courses as proud ledge strips broken at doors and gateways (de-bazel-block-kit bazelDetails), lifted with the storeys",
-     "how": "2025_09_29_07_20_07_00612"
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00612",
+     "how": "dark foot 0.8 m over the pavement, run down to the court level; eight dark courses 0.24 m apart through the ground storey, broken at openings, and a header course at 3 m"
     },
     {
      "id": "window-axes-w05",
@@ -642,8 +642,8 @@
       11
      ],
      "plan": "modelled",
-     "seenIn": "bay list read off the crop (zaandammerplein-blok-c-builder.ts), openings set in 0.2 m with frame, mullions and transom",
-     "how": "2025_09_29_07_20_07_00612"
+     "seenIn": "2025_09_29_07_20_07_00612",
+     "how": "three-, two- and one-light windows cut in 0.18 m with white frames and dark sills, each at its place on the panorama; small-paned stair windows in a strip set back 0.1 m; doors at the pavement"
     },
     {
      "id": "cream-eaves-w05",
@@ -690,8 +690,8 @@
       0.55
      ],
      "plan": "modelled",
-     "seenIn": "roundLight.ts octagon mask round a set-in hole with its reveal and frame ring",
-     "how": "2025_09_29_07_20_07_00612"
+     "seenIn": "2025_09_29_07_20_07_00612",
+     "how": "octagonal holes 0.62 x 0.88 m with a white ring, glass 0.2 m back"
     }
    ]
   }

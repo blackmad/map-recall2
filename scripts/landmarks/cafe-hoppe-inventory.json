@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "cafe-hoppe",
+ "pand": "0363100012177199",
+ "brief": "scripts/landmarks/cafe-hoppe-brief.md",
+ "signature": [
+  "ho-gable",
+  "ho-letters",
+  "ho-terrace"
+ ],
+ "walls": [
+  {
+   "tag": "w01-152",
+   "bearing": 152,
+   "lengthM": 9.9,
+   "centre": [
+    4.888625,
+    52.368732
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-349",
+   "bearing": 349,
+   "lengthM": 9.4,
+   "centre": [
+    4.8885515,
+    52.3688215
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-61",
+   "bearing": 61,
+   "lengthM": 5.3,
+   "centre": [
+    4.88867,
+    52.368774
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01349",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ho-gable",
+     "kind": "other",
+     "where": "black bell gable with white rim",
+     "approxSizeM": [
+      2.7,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track05_Sphere_00235",
+     "how": "Spui side"
+    },
+    {
+     "id": "ho-letters",
+     "kind": "lettering",
+     "where": "green Cafe Hoppe, red Amstel Bier",
+     "approxSizeM": [
+      2.8,
+      10.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track05_Sphere_00235",
+     "how": "Spui side"
+    },
+    {
+     "id": "ho-terrace",
+     "kind": "other",
+     "where": "cream glass terrace with a red awning",
+     "approxSizeM": [
+      2.8,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250109_1300_Track05_Sphere_00235",
+     "how": "Spui side"
+    }
+   ]
+  },
+  {
+   "tag": "w04-61",
+   "bearing": 61,
+   "lengthM": 4.5,
+   "centre": [
+    4.888635,
+    52.3688125
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

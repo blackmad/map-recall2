@@ -1,0 +1,40 @@
+{
+ "id": "looiersgracht-70",
+ "name": "Simon de Looier (Looiersgracht 70)",
+ "heightMetres": 10.4,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1894,
+ "surveyedSource": "BAG pand 0363100012167890 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012167890 Simon de Looier (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#a4624a",
+  "greyBrick": "#75615b",
+  "sandstone": "#4c4a4d",
+  "white": "#e4e2d8",
+  "stone": "#d9d7cd",
+  "glass": "#4b555a",
+  "bronze": "#2f3435",
+  "green": "#33503f",
+  "red": "#9a4f3a",
+  "slate": "#5c5b59"
+ },
+ "attribution": {
+  "title": "Simon de Looier (Looiersgracht 70)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "extraSuppressOsmIds": [
+  "w266659840",
+  "tower:NL.IMBAG.Pand.0363100012167890"
+ ],
+ "zeroAt": [
+  4.880517,
+  52.368332
+ ]
+}

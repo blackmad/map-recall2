@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "id": "emilie-knappertstraat-49",
+ "pand": "0363100012124248",
+ "brief": "scripts/landmarks/emilie-knappertstraat-49-brief.md",
+ "signature": [
+  "ek-strip",
+  "ek-roof",
+  "ek-shutter"
+ ],
+ "walls": [
+  {
+   "tag": "w01-89",
+   "bearing": 89,
+   "lengthM": 19,
+   "centre": [
+    4.8293545,
+    52.3493955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-269",
+   "bearing": 269,
+   "lengthM": 14,
+   "centre": [
+    4.82917,
+    52.349425
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-17_11-47-20_02079",
+   "capturedAt": "2025-07-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "ek-strip",
+     "kind": "window-shape",
+     "where": "strip of curtained windows in cream frames between the brick wall and the roof",
+     "approxSizeM": [
+      13.8,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001031_pano_0011_001272",
+     "how": "Emilie Knappertstraat"
+    },
+    {
+     "id": "ek-roof",
+     "kind": "tower",
+     "where": "deep dark green roof edge round the higher hall",
+     "approxSizeM": [
+      14.1,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001031_pano_0011_001272",
+     "how": "All round"
+    },
+    {
+     "id": "ek-shutter",
+     "kind": "window-shape",
+     "where": "eleven glass-block windows under a half-closed steel shutter",
+     "approxSizeM": [
+      6.8,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001031_pano_0011_001272",
+     "how": "South side"
+    }
+   ]
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 12.5,
+   "centre": [
+    4.829265,
+    52.349309
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-0",
+   "bearing": 0,
+   "lengthM": 10.2,
+   "centre": [
+    4.829243,
+    52.3494885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-269",
+   "bearing": 269,
+   "lengthM": 4,
+   "centre": [
+    4.8291725,
+    52.349326
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -47,19 +47,33 @@ function overlap2(): boolean {
 
 /** Index pairs [i, j] (i < j) of differently coloured triangles facing the same way in one plane and overlapping. */
 export function coplanarPairs(tris: readonly CoTri[], eps = COPLANAR_EPS_M): Array<[number, number]> {
-  const preps = tris.map(prep), out: Array<[number, number]> = [];
-  // Bucket by quantised normal so the pair loop only meets candidates.
-  const buckets = new Map<string, number[]>();
-  preps.forEach((p, i) => { if (!p) return; const k = p.n.map(x => Math.round(x * 50)).join(','); (buckets.get(k) ?? buckets.set(k, []).get(k)!).push(i); });
+  return pairsOf(tris.map(prep), eps);
+}
+/** `moved`: the triangles that moved since the list was last asked; two that both stood still can't have become a pair. */
+function pairsOf(preps: readonly (Prep | null)[], eps = COPLANAR_EPS_M, moved?: ReadonlySet<number>): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  // Bucket by quantised normal (each part -50 to 50) so the pair loop only meets candidates.
+  const buckets = new Map<number, number[]>();
+  preps.forEach((p, i) => {
+    if (!p) return;
+    const k = (Math.round(p.n[0] * 50) + 50) * 10201 + (Math.round(p.n[1] * 50) + 50) * 101 + Math.round(p.n[2] * 50) + 50, here = buckets.get(k);
+    if (here) here.push(i); else buckets.set(k, [i]);
+  });
   for (const idx of buckets.values()) {
     idx.sort((i, j) => preps[i]!.d - preps[j]!.d);
     for (let a = 0; a < idx.length; a++) {
       const P = preps[idx[a]]!;
+      const still = moved !== undefined && !moved.has(idx[a]);
+      let u0 = NaN, u1 = NaN;
       for (let b = a + 1; b < idx.length; b++) {
         const Q = preps[idx[b]]!;
         if (Q.d - P.d > eps) break;
+        if (still && !moved!.has(idx[b])) continue;
         if (P.t.hex === Q.t.hex || dot(P.n, Q.n) < 0.9995) continue;
-        projShrunk(P, P.t, A2); projShrunk(P, Q.t, B2);
+        if (u0 !== u0) { projShrunk(P, P.t, A2); u0 = Math.min(A2[0], A2[2], A2[4]); u1 = Math.max(A2[0], A2[2], A2[4]); }
+        projShrunk(P, Q.t, B2);
+        // Beside each other along the plane: no need to ask the six edges.
+        if (Math.min(B2[0], B2[2], B2[4]) > u1 || Math.max(B2[0], B2[2], B2[4]) < u0) continue;
         if (overlap2()) out.push(idx[a] < idx[b] ? [idx[a], idx[b]] : [idx[b], idx[a]]);
       }
     }
@@ -71,16 +85,18 @@ export function coplanarPairs(tris: readonly CoTri[], eps = COPLANAR_EPS_M): Arr
  *  `pushM` along its normal, pass by pass (a label on a panel on a shelf takes two steps) up to `passes`. A pair-free
  *  list comes back unchanged (the same array), so rooms without overlaps stay byte-identical. */
 export function separateCoplanar<T extends CoTri>(tris: T[], pushM = COPLANAR_PUSH_M, passes = 4): T[] {
-  let cur = tris;
+  let cur = tris, preps = tris.map(prep), moved: Set<number> | undefined;
   for (let k = 0; k < passes; k++) {
-    const pairs = coplanarPairs(cur);
+    const pairs = pairsOf(preps, COPLANAR_EPS_M, moved);
     if (!pairs.length) break;
-    const moved = new Set<number>(pairs.map(([, j]) => j));
+    const out = moved = new Set<number>(pairs.map(([, j]) => j));
     cur = cur.map((t, i) => {
-      if (!moved.has(i)) return t;
-      const p = prep(t)!, o: V3 = [p.n[0] * pushM, p.n[1] * pushM, p.n[2] * pushM];
+      if (!out.has(i)) return t;
+      const p = preps[i]!, o: V3 = [p.n[0] * pushM, p.n[1] * pushM, p.n[2] * pushM];
       return { ...t, p: t.p.map(q => [q[0] + o[0], q[1] + o[1], q[2] + o[2]] as V3) };
     });
+    const next = cur;
+    preps = preps.map((p, i) => (out.has(i) ? prep(next[i]) : p));
   }
   return cur;
 }

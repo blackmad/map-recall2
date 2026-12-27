@@ -69,7 +69,7 @@ export class StreetIconLayer {
     this.origin = mercator.MercatorCoordinate.fromLngLat([4.9, 52.37], 0); this.scale = this.origin.meterInMercatorCoordinateUnits();
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.unregister = opts.sharedFrame?.register('street-icons', {
-      root: this.scene, mercatorFromLocal: () => this.transform.elements,
+      root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
       beforeRender: (ctx: any) => !this.suspended && ctx.zoom >= MIN_ZOOM && this.update(performance.now() / 1000) > 0,
     }, { order: 35 }) ?? null;
   }
@@ -168,7 +168,7 @@ export class StreetIconLayer {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(a.positions, 3)); g.setAttribute('color', new THREE.BufferAttribute(a.colours, 3));
       if (a.normals) g.setAttribute('normal', new THREE.BufferAttribute(a.normals, 3)); else g.computeVertexNormals();
-      const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.frustumCulled = false; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
+      const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
       return m;
     };
     const group = new THREE.Group(); group.name = id; group.add(mesh(still, id));
