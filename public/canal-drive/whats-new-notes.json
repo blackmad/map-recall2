@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
 {
+  "date": "2026-12-27",
+  "title": "The Sarphatistraat's town houses, one by one",
+  "text": "Forty-five more town houses on the Sarphatistraat, from number 43 to 125, are modelled from street photos: brown brick and black paint, white balconies, bowed window hoods, twin front doors and hoisting beams, each house with its own windows. The bakery at number 61 is open.",
+  "where": [
+    4.9081,
+    52.3613
+  ],
+  "images": [
+    {
+      "src": "whats-new/2026-12-27-sarphatistraat-45-houses-before.jpg",
+      "alt": "The corner house at Sarphatistraat 75 and its row in red brick, five floors high, before",
+      "caption": "Sarphatistraat 75 — Before",
+      "guard": {
+        "target": [
+          0.46,
+          0.0,
+          0.36,
+          0.5
+        ]
+      }
+    },
+    {
+      "src": "whats-new/2026-12-27-sarphatistraat-45-houses-after.jpg",
+      "alt": "The corner house with white piers and bowed window frames on brown brick, its row and balconies behind it",
+      "caption": "Sarphatistraat 75 — After"
+    }
+  ]
+},
+{
  "date": "2026-12-27",
  "title": "White houses with stone balconies on the Sarphatistraat",
  "text": "Eleven town houses at Sarphatistraat 16 to 36 are modelled from street photos: white plaster with panels of brick, stone balconies on carved brackets, tall arched doors and windows, and hoisting beams over the cornice. The shops at 18 and 32 are open.",

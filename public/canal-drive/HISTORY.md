@@ -5,7 +5,7 @@
 - **What:** nos. 43, 45, 54, 57-63, 70-100 and 75-125 (103 had its own model) in fourteen models, `sar-43-45` to `sar-121-125`, one line per house in `sarphatistraat-43-builder.ts` on the kit of nos. 16-36. A line names the
   windows, the door, the plinth, the cornice and what is special: stone or iron balconies, bowed hoods, keystones, a brick gable, a plaster parapet.
 - **Read off:** rectified panoramas of June 2025, heights of the bodies and of what stands behind them off the 3DBAG roofs. Hidden by a tree or a tram and copied from a neighbour of the same design: no. 74, the upper windows of 78, 82
-  and 88, the lower half of 75 and 77.
+  and 88, the windows of 75 and 77 (their balconies, one of stone and one of iron, are off the corner's photo; the picture reader caught them).
 - **Guessed:** the backs, plain brick with three windows a floor, except where the Valckenierstraat shows them.
 - **Yards:** every house stands on `footings` 1.3 m down (1.6 m at nos. 43-45); without them ten of the fourteen hovered.
 - **Shop:** a live bay for the bakery Bakhuys at no. 61, the project coordinator's choice, not David's; to undo, take `sar-57-63` out of `scripts/retail-bays/allow.json`. Hotel Allure at no. 117 is a hotel without a shop front and has none.

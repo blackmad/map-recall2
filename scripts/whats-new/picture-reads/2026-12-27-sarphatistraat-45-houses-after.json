@@ -1,0 +1,20 @@
+{
+ "pic": "2026-12-27-sarphatistraat-45-houses-after",
+ "sha": "4fe6e6e8fbba5339",
+ "at": "52.361281,4.908118,33",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "red-school-right-face (36-47 % from the left)",
+   "what": "rows of windows where the photo shows a blank brick side wall",
+   "answer": "known: the red school behind the metro entrance is another building, drawn by rule, not part of this change"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner-house-side (71-75 % from the left)",
+   "what": "23 % of the front is wall left of the windows, 6 % right; the photo has them centred",
+   "answer": "not a fault: the windows stand where the straightened photo has them (1.55, 3.95 and 6.45 m of 8.4); the steep view widens the corner pier"
+  }
+ ]
+}
