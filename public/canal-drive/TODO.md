@@ -32,6 +32,7 @@ At 52.362893,4.888017 heading 317, read against the 2025 street photo: the dark 
 ## Buildings look flat on phones: what is left (P1, 2026-12-27) — HISTORY "Hand-made buildings keep their colours on phones"
 
 David (27 Dec): buildings look flatter on the iPhone than on a computer. In order of how much they show, at the same camera:
+- **Shadows on phones:** the governor switches them off for good in a slow ride. Redrawing them is about seven times rarer now (`shadowGapMs`); time "With shadows all the way" on the iPhone again, then decide whether phones keep them.
 - **Window glass:** phones paint it dark; `?windowSdf=1&farWindows=1&homeRooms=0` draws glass with the sky in it. Off until timed on the iPhone ("With real windows" in `/phone-test`, thread "Keep the game fast and responsive").
 - **Sun shadows:** at the iPhone's 32 to 38 frames a second the detail governor's rule switches them off about 14 s into a ride, for good, because shadows are the only step left since phones keep one pixel a point
   (worked out by replaying those rates, not seen on the phone). "With shadows all the way" in `/phone-test` measures what keeping them costs.

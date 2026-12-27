@@ -408,6 +408,26 @@ test('shared frame: shadowEvery holds the map for n-1 passes; setShadowMapSize r
   assert.equal(frame.rig.sun.shadow.mapSize.x, 2048, 'null: the tier size again');
 });
 
+test('shared frame: shadowGapMs waits between redraws, except for a jump, and draws once more when the wait is over', async () => {
+  const map = fakeMap(); let repaints = 0; map.triggerRepaint = () => { repaints++; };
+  const frame = new SharedFrame(THREE, map, { shadowMapSize: 1024 });
+  frame.attach(); frame.renderer = fakeRenderer([], frame);
+  frame.register('facades', { root: new THREE.Group() }, { order: 0 });
+  const { clip } = amsterdamClip(), gl = { drawingBufferWidth: 800, drawingBufferHeight: 600 } as any;
+  const pass = () => { frame.scene.getObjectByName('shared-frame/facades')!.children[0].add(new THREE.Mesh()); frame.mainLayer.render(gl, { defaultProjectionData: { mainMatrix: clip } }); };
+  frame.shadowGapMs = 60;
+  for (let i = 0; i < 8; i++) pass();
+  assert.equal(frame.shadowRedraws, 1, 'arrivals wait');
+  repaints = 0; await new Promise(r => setTimeout(r, 90));
+  assert.equal(repaints, 1, 'one frame is asked for when the wait is over');
+  pass(); assert.equal(frame.shadowRedraws, 2);
+  (frame as any).shadowHeld.focus[0] += 100;
+  pass(); assert.equal(frame.shadowRedraws, 3, 'a jump does not wait');
+  frame.invalidateShadows();
+  pass(); assert.equal(frame.shadowRedraws, 4, 'nor does a forced redraw');
+  await new Promise(r => setTimeout(r, 90));
+});
+
 test('shared frame: a context lost mid-compile drops the frame instead of throwing (CANAL-RECALL-5)', () => {
   const live = { isContextLost: () => false } as any;
   const scene = {}, camera = {};

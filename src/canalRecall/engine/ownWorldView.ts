@@ -97,6 +97,7 @@ import type { FacadeRecordSet } from '../world/facadeStreams';
 import { activeViewPriority, publishViewPriority, viewPriorityMode, viewRank, viewSamples, wantsViewPriority, type ViewPriority } from './viewPriority';
 import { LANDMARK_BASE_HALF_M } from '../retailBays/types';
 import { withLooks } from '../houseboatLook';
+import { urlParams } from '../urlParams';
 
 declare const CANVAS_W: number;
 declare const CANVAS_H: number;
@@ -549,6 +550,9 @@ export class OwnWorldView implements WorldViewOracles {
       shadowRamp: flag('transition', '__canalRecallTransition', true) && three.blendAtZoom ? (z: number) => three.blendAtZoom(z) : undefined,
     });
     this._sharedFrame.shadowStandIns = settings.standIns;
+    // Phones redraw the sun's shadows at most twice a second (`?shadowGap=<ms>`, 0: at every arrival, as before).
+    const gap = urlParams(W().location?.search ?? '').get('shadowGap');
+    this._sharedFrame.shadowGapMs = gap !== null && Number(gap) >= 0 ? Number(gap) : coarse() ? 500 : 0;
     (this.cameraMap as any)._canalSharedFrame = this._sharedFrame;
     this._sharedFrame.attach();
     // Frame budget (engine/frameBudget.ts, perf end-game lane 2): the detail governor (engine/detailGovernor.ts) replaces

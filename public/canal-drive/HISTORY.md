@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Phones redraw the sun's shadows at most twice a second (2026-12-27)
+
+- **Why:** David: "buildings look flatter on iphone". On the iPhone, shadows all the way gave 33 frames a second and 22 pauses (27 Dec), so they could not stay on.
+- **Cause:** every part that arrived in the world, also one that casts no shadow, had the whole shadow picture drawn again. Phone-size ride of 30 s (Chromium, `tier=mid`, governor off): 416 redraws in 585 frames, about 412,000 triangles each; 82 of them because the rider had moved.
+- **Fix** (`shadowGapMs` in `rendererShared/sharedFrame.ts`, 500 on touch screens, 0 on computers; `?shadowGap=<ms>`): the shadow box stays where it was drawn until the wait is over. Same ride: 60 redraws in 721 frames. A jump, another zoom or a forced redraw does not wait.
+- **Seen:** an arriving house gets its shadow up to half a second later. Settled pictures are the same.
+- **Not changed:** the governor may still switch shadows off in a slow ride. Keeping them needs a new iPhone ride ("With shadows all the way" in `/phone-test`).
+
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.
