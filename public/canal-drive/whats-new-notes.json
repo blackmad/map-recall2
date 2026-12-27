@@ -1513,6 +1513,27 @@
       ]
     },
     {
+      "date": "2026-12-27",
+      "title": "No more flat blue buildings on phones",
+      "text": "On phones some hand-made buildings lost their colours while you rode towards them and turned into one flat blue shape, like the Oranjekerk seen from the Van Ostadestraat. They now keep their bricks, slates and windows.",
+      "where": [
+        4.8967,
+        52.35289
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-oranjekerk-phone-before.jpg",
+          "alt": "The church at the end of the street is one flat pale blue shape",
+          "caption": "Van Ostadestraat, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-oranjekerk-phone-after.jpg",
+          "alt": "The same church in dark red brick with a slate spire",
+          "caption": "Van Ostadestraat, on a phone — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "No more holes beside the bridges",
       "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
