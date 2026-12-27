@@ -4,7 +4,9 @@
  * itself through the centre for a minute, then goes back to phone-test.html with the figures.
  */
 import { metresPerDegreeLng } from '../osm/roadProjection.ts';
-import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
+import { STREET_CRUISE_FRACTION } from '../streetFollow.ts';
+import { whyStalled } from './why.ts';
+import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, STUTTER, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
@@ -78,7 +80,9 @@ function run(state: TestState, variant: string): void {
     // A phone that never opened the game started on the boat, and the canals say nothing about the shopping streets (2026-12-25).
     if (g.travelMode !== 'car') { finish({ variant, kind: 'failed', why: `started on the ${g.travelMode ?? 'wrong vehicle'}, not the bike` }); return; }
     // The rider's eyes need the 3D view; a player who rides with the flat map keeps that choice.
-    if (new URLSearchParams(location.search).has('cam') && g.camera && g.viewMode !== 'chase') { g.viewMode = g.camera.viewMode = 'chase'; g.camera.northUp = false; g.vectorMap?.setDetailedBuildingsVisible?.(true); }
+    const flags = new URLSearchParams(location.search);
+    if (flags.get('view') === 'north' && g.camera) { g.viewMode = g.camera.viewMode = 'north'; g.camera.northUp = true; }
+    if (flags.has('cam') && g.camera && g.viewMode !== 'chase') { g.viewMode = g.camera.viewMode = 'chase'; g.camera.northUp = false; g.vectorMap?.setDetailedBuildingsVisible?.(true); }
     phase = 'riding'; startedAt = clock();
     const loadS = Math.round((startedAt) / 100) / 10;
     setOff = startedAt + STAND_STILL_S * 1000;
@@ -91,7 +95,8 @@ function run(state: TestState, variant: string): void {
     for (let i = 0; i + 1 < ends.length; i++) { const leg = g.track.findRoute(ends[i], ends[i + 1]); path.push(...(leg.length > 1 ? leg : [ends[i], ends[i + 1]])); }
     const line = path.map(degrees);
     let built = '', r = rail(path);
-    const v = p.maxSpeed || 260;
+    // Finding the stutter: at the speed a rider has. The other rides keep the top speed, to compare with earlier results.
+    const v = (p.maxSpeed || 260) * (STUTTER.some(x => x.id === variant) ? STREET_CRUISE_FRACTION : 1);
     let along = 0, last = 0;
     g._quizFreezesRide = () => false;
     p.handleInput = () => {};
@@ -127,8 +132,8 @@ function run(state: TestState, variant: string): void {
     const end = () => {
       if (over) return;
       if (hidden) { finish({ variant, kind: 'interrupted' }); return; }
-      const s = snap();
-      finish({ variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null } });
+      const s = snap(), why = whyStalled(Math.max(1, (clock() - setOff) / 1000));
+      finish({ variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null, ...(why && { why }) } });
     };
   }
 }
