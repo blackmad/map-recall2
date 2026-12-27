@@ -761,7 +761,7 @@
     "check:viaduct-pillars": "node --import tsx scripts/own-ground/check-viaduct-pillars.ts",
     "check:deck-joints": "node --max-old-space-size=4000 --import tsx scripts/own-ground/check-deck-joints.ts",
     "build:front-strips": "node --import tsx scripts/own-ground/build-front-strips.ts",
-    "check:front-strips": "node --import tsx scripts/own-ground/build-front-strips.ts --check"
+    "check:front-strips": "node --import tsx scripts/own-ground/build-front-strips.ts --check",
     "build:route-centre": "node --import tsx scripts/own-ground/build-route-centre.ts",
     "check:route-centre": "node --import tsx scripts/own-ground/build-route-centre.ts --check"
   },
