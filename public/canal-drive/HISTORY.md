@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## The quay runs straight up to the bridge (2026-12-27)
+
+David on the pictures of the day before: note 2b3657f8 ("Still has a hole?", Reguliersgracht BRU0038), and 8aaf01b7 from its own view (BRU0039, 52.363572,4.895955 heading 119.8), which PR 925 had not cured.
+- **Cause, one for both:** the map draws the way under a bridge narrower than the bridge's arches, and lets the bank turn in to it a metre or two before the bridge's face. So a head of land lay before the arch, with the
+  map's wall, the join to the face, a street's own edge over the water and the land's edge criss-cross over it: loose stones at four heights. And beside BRU0038 the map has land next to the deck's edge over the open
+  arch: no water there, so the railing stopped at 12.7 of 19 m, and with it went the slope of the stone edge down to the quay (`bridgeWings.ts` starts where a railing ends).
+- **Fix:** `bridgeMouths` (bridgeFeet.ts) lets the quay run from where the map's bank turns in straight to the end of the face, and makes water of what lay before the opening; the deck's top is cut there too. Street and
+  water photos of the two bridges show the quays like that. `overOpenings` (railingRuns.ts) counts the deck's edge over the body's own openings as at the water, unless a street runs on outside it. A railing along the quay
+  now also reaches the next bridge's railing where that ends along the quay.
+- **Railings without kinks:** past the bridge the rails followed every step of the stone below them, up to 1.2 m a metre (42 of the 89 railings in the centre's cell had a step steeper than 1 in 4). `railHeights`
+  (bridgeWings.ts) evens them out over 1.5 m to either side, at most 30 cm above and 15 cm below the stone's own line; the posts take up the difference.
+- **The dark slit at the lower left** was the end of `cornerPaving.ts`, 14 m from the bridge: beyond it bare land lay 10 cm under the stone. The strip now runs along the whole quay in the cells with bridges; further than 14 m in
+  long pieces that go in under the pavement (the close way took seven times the triangles). It stays off lawns and
+  beds (`GREEN`, quayCap.ts) and gaps wider than 1.5 m: under a lawn it came through at the edges, 280 m² in cell 2_-4 alone. A kerb's tip no longer leaves a tongue of pavement between two parking bays.
+- **Left as the map has it:** a quay that comes in at a slant (BRU0060, 0180), a wall more than 2.5 m before the face (BRU0241), where pavement lies on past the new bank,
+  and where a landing or jetty lies before the wall (Prins Hendrikkade, 52.375126,4.903169). The first version changed those and made them worse.
+- **Counted:** 100 bridge corners in 16 cells get the straight quay; 23 railings became longer (up to 7 m), none shorter, in 197 of the 235 cells with bridges compared with the build before. About 0.6 % more ground triangles in those 16 cells.
+- **Pinned** in `bridgeAndLaneSeams20261213.test.ts`: no quay stones before the arch of BRU0039, the east railing of BRU0038 longer than 17 m, no bare land beside the stone at the parking bays; all three fail on the build before.
 ## Seven much-seen corners against their photos (2026-12-27)
 
 - **Why:** the last seven of the 17 models a recount found plainly wrong in the game. All hold live shops; David kept them open on a card (27 December, these seven only).
