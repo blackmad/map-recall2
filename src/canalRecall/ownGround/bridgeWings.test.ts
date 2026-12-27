@@ -6,7 +6,7 @@ import { buildKit, type KitRow } from './bridgeKit';
 import { easeJumps, JUMP_M } from './deckLine';
 import { quayWallMesh, waterBesideZ, type WaterGeometry } from './water';
 import { wetGroundRings } from './wetGround';
-import { WING_LIFT_M, WING_SLOPE, wingLength, wingLift, wingFree, wingLine, wingRails, type CopingPiece, type WingEnd } from './bridgeWings';
+import { railHeights, WING_LIFT_M, WING_SLOPE, wingLength, wingLift, wingFree, wingLine, wingRails, type CopingPiece, type WingEnd } from './bridgeWings';
 
 /** A bridge's corner at the origin, its stone at 1 m; the quay runs on along +x, water on its left (+y), its coping at 0.6 m. */
 const end: WingEnd = { at: [0, 0], z: 1, away: [1, 0], rail: { p: [0, -0.15, 1], inset: 0.15, post: 0.04, half: 0.02, levels: [0.9, 0.5], colour: [0, 0, 0] } };
@@ -128,4 +128,15 @@ test('it runs on to where the next bridge\'s own railing ends along the quay, wh
   assert.ok(Math.abs(wingLength(wingLine(end, quay)!, end, [end, stop]) - 7) < 1e-9);
   assert.equal(wingLift([end, stop])(7, 0, 0.6), lift(7, 0, 0.6));
   assert.equal(wingRails([stop], quay, () => true).posts, 0, 'no railing starts there');
+});
+
+test('a step or a dip in the stone is no kink in the rails over it', () => {
+  // The stone of BRU0039 falls 80 cm within a metre where the bridge stands high over its quay.
+  const s = [0, 0.46, 0.87, 1.29, 1.7, 2.1, 2.6, 3.1, 3.6, 4.1, 5, 6], step = s.map((x, i): [number, number, number] => [x, 0, i < 4 ? 1.9 : i === 4 ? 1.54 : 1.05]), rails = railHeights(step);
+  const steep = (z: number[]) => Math.max(...z.slice(1).map((v, i) => Math.abs(v - z[i]) / (s[i + 1] - s[i])));
+  assert.ok(steep(step.map(p => p[2])) > 1.1 && steep(rails) < 0.7, `${steep(rails)} m a metre`);
+  assert.deepEqual([rails[0], rails[rails.length - 1]], [1.9, 1.05], 'the ends keep their height: another railing begins there');
+  assert.ok(rails.every((z, i) => z - step[i][2] <= 0.3001 && step[i][2] - z <= 0.1501), 'never far from the stone');
+  const even = s.map((x): [number, number, number] => [x, 0, 2 - x * 0.1]);
+  railHeights(even).forEach((z, i) => assert.ok(Math.abs(z - even[i][2]) < 1e-9, 'an even slope stays as it is'));
 });

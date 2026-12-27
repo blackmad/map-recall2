@@ -17,6 +17,8 @@ const RAIL_MIN_M = 3, RAIL_MAX_M = 12, RAIL_PAST_M = 1.5, RAIL_LEAST_M = 0.6;
 /** Two pieces of coping are one line when their ends lie this near, m; a bridge's corner is on it from this near. */
 const SAME_M = 0.08, CORNER_M = 1.1;
 const POST_STEP_M = 1.9;
+/** The rails' line is evened out over this far to either side, m, and lies at most so much nearer to the stone, or higher over it. */
+const RAIL_SMOOTH_M = 1.5, RAIL_DOWN_M = 0.15, RAIL_UP_M = 0.3;
 /** Within this of a path's middle the stone stays level with the path, m; from there it rises by this much a metre at most. */
 const PATH_FREE_M = 0.8, PATH_SLOPE = 0.4;
 
@@ -132,19 +134,30 @@ export function wingRails(ends: readonly WingEnd[], pieces: readonly CopingPiece
     }
     if (put.length < 2) continue;
     // Posts evenly along it, the rails from knot to knot: corners, bends of the stone and ends.
-    const knots = put.filter((p, i) => i === 0 || i === put.length - 1 || bent(put[i - 1], p, put[i + 1]));
+    const top = railHeights(put), rails = put.map((p, i): V3 => [p[0], p[1], top[i]]);
+    const knots = rails.filter((p, i) => i === 0 || i === rails.length - 1 || bent(rails[i - 1], p, rails[i + 1]));
     for (let i = 0; i + 1 < knots.length; i++) for (const h of rail.levels) beam(mesh, [knots[i][0], knots[i][1], knots[i][2] + h], [knots[i + 1][0], knots[i + 1][1], knots[i + 1][2] + h], h === rail.levels[0] ? rail.half * 1.4 : rail.half, rail.colour, true);
     const whole = put.reduce((s, p, i) => s + (i ? flat(p, put[i - 1]) : 0), 0), count = Math.max(1, Math.round(whole / POST_STEP_M));
     for (let k = 1; k <= count; k++) {
       let s = whole * k / count, i = 1;
       while (i < put.length - 1 && s > flat(put[i], put[i - 1])) { s -= flat(put[i], put[i - 1]); i++; }
       const a = put[i - 1], b = put[i], l = flat(a, b) || 1, t = Math.min(1, s / l), last = k === count;
-      box(mesh, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], [(b[0] - a[0]) / l, (b[1] - a[1]) / l], rail.post, rail.post, a[2] + (b[2] - a[2]) * t - 0.02, a[2] + (b[2] - a[2]) * t + rail.levels[0] + (last ? 0.12 : 0.02), rail.colour, last);
+      box(mesh, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], [(b[0] - a[0]) / l, (b[1] - a[1]) / l], rail.post, rail.post, a[2] + (b[2] - a[2]) * t - 0.02, top[i - 1] + (top[i] - top[i - 1]) * t + rail.levels[0] + (last ? 0.12 : 0.02), rail.colour, last);
       posts++;
     }
     metres += whole;
   }
   return { mesh, posts, metres };
+}
+
+/** The rails' height along a line of points on the stone: the mean over RAIL_SMOOTH_M to either side (less towards the ends, which keep theirs), so a step in the stone is no kink in the rails; the posts take up the difference. */
+export function railHeights(line: readonly V3[]): number[] {
+  const at = [0];
+  for (let i = 1; i < line.length; i++) at.push(at[i - 1] + flat(line[i], line[i - 1]));
+  const end = at[at.length - 1];
+  // The area under the stone's line up to `s`.
+  const under = (s: number) => { let sum = 0; for (let i = 1; i < line.length && at[i - 1] < s; i++) { const l = at[i] - at[i - 1], t = Math.min(l, s - at[i - 1]), z0 = line[i - 1][2]; if (l > 0) sum += t * (z0 + (line[i][2] - z0) * t / l / 2); } return sum; };
+  return line.map((p, i) => { const w = Math.min(RAIL_SMOOTH_M, at[i], end - at[i]); return w < 0.05 ? p[2] : Math.max(p[2] - RAIL_DOWN_M, Math.min(p[2] + RAIL_UP_M, (under(at[i] + w) - under(at[i] - w)) / (2 * w))); });
 }
 
 function bent(a: V3, b: V3, c: V3): boolean {

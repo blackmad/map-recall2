@@ -111,6 +111,9 @@ test('the railing runs on over the bridge\'s own openings where the map\'s bank 
   assert.deepEqual(railRuns(overOpenings(rows, openings), 9, 21, 1), railRuns(rows, 9, 21, 1), 'the other side as it was');
   // A street that runs on outside the edge keeps it open; so does a deck nobody asked the water of.
   assert.deepEqual(railRuns(overOpenings(rows.map(r => ({ ...r, sR: !r.oR })), openings), 9, 21, -1), [[9, 15.5 + RAIL_PAST_WATER_M]]);
+  // A side that meets no water of its own keeps following the water across the deck (BRU0117: 2 m were left of 15).
+  const none = rows.map(r => ({ ...r, oR: false }));
+  assert.deepEqual(railRuns(overOpenings(none, openings), 0, 30, -1), railRuns(none, 0, 30, -1));
   const plain = deck();
   assert.ok(overOpenings(plain, openings).every((r, k) => r === plain[k]));
 });

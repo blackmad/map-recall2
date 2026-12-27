@@ -66,10 +66,12 @@ export function waterOutside(L: Vec2, R: Vec2, n: Vec2, overWater: (x: number, y
 /**
  * The rows with the edges over the body's own openings (`openings`: station ranges, left and right) at the water. The map
  * often draws the way under a bridge narrower than its arches: its bank then stood beside the edge, over the open arch, and
- * the railing stopped halfway the bridge (BRU0038, Reguliersgracht). Not where a street runs on outside the edge.
+ * the railing stopped halfway the bridge (BRU0038, Reguliersgracht). Not where a street runs on outside the edge,
+ * nor on a side that meets no water at all: its railing follows the water across the deck (railRuns; BRU0117 lost 13 of 15 m).
  */
 export function overOpenings<T extends RunRow>(rows: readonly T[], openings: readonly (readonly [number, number])[]): readonly T[] {
-  const over = (r: RunRow, k: 0 | 1) => r.s >= openings[k][0] && r.s <= openings[k][1] && !(k ? r.sR : r.sL);
+  const meets = [rows.some(r => r.oL), rows.some(r => r.oR)];
+  const over = (r: RunRow, k: 0 | 1) => meets[k] && r.s >= openings[k][0] && r.s <= openings[k][1] && !(k ? r.sR : r.sL);
   return rows.map(r => (r.oL === undefined || r.oR === undefined || ((r.oL || !over(r, 0)) && (r.oR || !over(r, 1))) ? r : { ...r, oL: r.oL || over(r, 0), oR: r.oR || over(r, 1) }));
 }
 

@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-27",
+      "title": "Quays run straight up to the bridges",
+      "text": "Where a canal bridge meets the quay, loose stones and slabs could lie before the arch, and the railing stopped short of the corner, as at the Reguliersgracht and the Keizersgracht. The stone edge of the quay now runs in one line up to the bridge, and the railing bends smoothly from the bridge on to the quay.",
+      "where": [
+        4.895955,
+        52.363572
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-keizersgracht-quay-before.jpg",
+          "alt": "Loose slabs of stone lie over the water beside the bridge, and the railing has a gap",
+          "caption": "Keizersgracht at the Reguliersgracht — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.62,
+              0.28,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-keizersgracht-quay-after.jpg",
+          "alt": "The quay runs straight up to the bridge and the railing goes on over it",
+          "caption": "Keizersgracht at the Reguliersgracht — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "No more holes beside the bridges",
       "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
@@ -24,8 +53,8 @@
           }
         },
         {
-          "src": "whats-new/2026-12-26-reguliersgracht-corner-after.jpg",
-          "alt": "The pavement runs on to the stone edge up to the bridge",
+          "src": "whats-new/2026-12-27-reguliersgracht-quay-after.jpg",
+          "alt": "The pavement runs on to one straight stone edge up to the bridge, with the railing along it",
           "caption": "Reguliersgracht — After"
         },
         {
