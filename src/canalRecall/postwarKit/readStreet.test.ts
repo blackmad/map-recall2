@@ -37,3 +37,9 @@ test('a balcony read up to the end of the front stays inside the wall, also seen
   const read = parseReadStreet('130@90 20.40.10.25 bO0.22.15#9aa39e bO88.130.15#9aa39e')!;
   for (const ltr of [true, false]) for (const b of streetOnRun(read, { lenM: 12.95, topM: 14, nx: 1, ny: 0, ltr })!.balconies) assert.ok(b.a0 >= 0.05 && b.a1 <= 12.9 && b.a1 - b.a0 > 2);
 });
+
+test('a balcony with nothing behind it gets a door, one with a window behind it does not', () => {
+  const read = parseReadStreet('130@90 20.40.40.55 bO15.45.30#9aa39e bO80.110.30#9aa39e')!, [window, bare] = streetOnRun(read, { lenM: 13, topM: 14, nx: 1, ny: 0, ltr: true })!.balconies;
+  assert.equal(window.door, undefined);
+  assert.ok(Math.abs(bare.door!.a0 - 9.05) < 1e-6 && Math.abs(bare.door!.headM - 5.2) < 1e-6);
+});

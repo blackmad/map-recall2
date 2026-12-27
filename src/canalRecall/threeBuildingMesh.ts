@@ -29,7 +29,7 @@ import { planRepeatedTerraceFrontage, type RepeatedTerraceFrontagePlan } from '.
 // Positions are metres east / north / up from a caller-supplied origin.
 
 import { applyHostWallOpenings, type ChunkHostOpeningConfig } from './hostWallOpenings.js';
-import { cutColumnsOn, cutSides, cutWindowProbe, wholeCellPieces, wholeColumnPieces, wholeWindowsOn } from './partyWallStoreys.js';
+import { type CellRect, cutColumnsOn, cutSides, cutWindowProbe, placedCutSides, wholeCellPieces, wholeColumnPieces, wholePlaced, wholeWindowsOn } from './partyWallStoreys.js';
 import { deckLayout, isPassageDeck, underDeck } from './passageFloors.js';
 import { BUSINESS_JOIN_M, businessRoomProbe, businessRoomsOn, businessShell, cornerKey, internalWalls, type BusinessRoom } from './businessRooms.js';
 import { sharedWallCuts, subtractWallCuts, subtractConvex, polygonArea, type Point2, type WallCut, NEAR_COPLANAR_M } from './coplanarSurfaces.js';
@@ -1628,6 +1628,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number;
     /** `?wallOpenings=doors`: the painted door's rectangle (edge metres from e's start, heights): drawn as a recess. */
     doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread';
+    /** A window or door at its own place, read off a photo: the cell stands on it alone, so cut by a neighbour it goes whole. Its full
+     *  size, for the cut-window check: its texture is cropped to the glass, so where that starts says nothing about a cut. */
+    placed?: CellRect;
     /** Stated 3D warehouse bay openings cut directly into `warehousePlain` brick walls. */
     warehouseOpenings?: WarehouseOpening[] };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
@@ -2093,7 +2096,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
             for (const w of placedEnd.windows) {
               const at = span(w); if (!at) continue;
               const u = (a: number) => w.u0 + (w.u1 - w.u0) * (a - w.a0) / (w.a1 - w.a0), door = w.box.kind === 'door';
-              quads.push({ kind: door ? 'door' : 'upper', e, u0: u(at[0]), u1: u(at[1]), v0: w.v0, v1: w.v1, layer: w.unit.layer ?? b.layers!.upper, accent, z0: w.z0, z1: w.z1, tint, along0: (at[0] - s) / e.len, along1: (at[1] - s) / e.len, ...(doorsOn && door ? { doorFlat: 'traced' as const } : {}) });
+              quads.push({ kind: door ? 'door' : 'upper', e, u0: u(at[0]), u1: u(at[1]), v0: w.v0, v1: w.v1, layer: w.unit.layer ?? b.layers!.upper, accent, z0: w.z0, z1: w.z1, tint, along0: (at[0] - s) / e.len, along1: (at[1] - s) / e.len, placed: { along0: (at[0] - s) / e.len, along1: (at[1] - s) / e.len, z0: w.z0, z1: w.z1 }, ...(doorsOn && door ? { doorFlat: 'traced' as const } : {}) });
             }
             return;
           }
@@ -2433,7 +2436,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     // Clip conflicting wall rectangles while retaining their original UV grid.
     // A window row cut part-way by a lower neighbour's box keeps only whole rows (partyWallStoreys.ts, feedback 18a9d3).
-    const visibleQuads = quads.flatMap(q => wholeCellPieces(q, subtractWallCuts(q, cutsFor(q.e), (p, r) => {
+    const visibleQuads = quads.flatMap(q => (q.placed && wholeWindowsOn() ? wholePlaced : wholeCellPieces)(q, subtractWallCuts(q, cutsFor(q.e), (p, r) => {
       const u = (a: number) => p.u0 + (p.u1 - p.u0) * (a - p.along0) / (p.along1 - p.along0);
       const v = (z: number) => (p.v0 ?? 0) + (p.v1 - (p.v0 ?? 0)) * (z - p.z0) / (p.z1 - p.z0);
       return { ...p, ...r, u0: u(r.along0), u1: u(r.along1), v0: v(r.z0), v1: v(r.z1) };
@@ -2443,11 +2446,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     const boxEnds = (e: Edge) => (wallCuts.get(e) ?? []).flatMap(c => [c.a0 * e.len, c.a1 * e.len]);
     if (wholeWindowsOn() && !b.surveyedEnvelope) for (let i = visibleQuads.length - 1; i >= 0; i--) {
       const q = visibleQuads[i], ends = boxEnds(q.e);
-      if (!ends.length) continue;
+      if (!ends.length || q.placed) continue;
       const pieces = wholeColumnPieces([q], b.plainLayer, q.e.len, ends, perCell);
       if (pieces.length !== 1 || pieces[0] !== q) visibleQuads.splice(i, 1, ...pieces);
     }
-    if (cutWindowProbe.sink && !b.plainWalls && !b.recipe) for (const q of visibleQuads) if (q.layer !== b.plainLayer) for (const side of wallCuts.get(q.e)?.length ? cutSides(q, q.e.len, boxEnds(q.e), perCell) : []) cutWindowProbe.sink(b.id, side);
+    if (cutWindowProbe.sink && !b.plainWalls && !b.recipe) for (const q of visibleQuads) if (q.layer !== b.plainLayer) for (const side of !wallCuts.get(q.e)?.length ? [] : q.placed ? placedCutSides(q, q.placed) : cutSides(q, q.e.len, boxEnds(q.e), perCell)) cutWindowProbe.sink(b.id, side);
     // A house window the shopfront's end lands in is drawn as plain wall, not half a window (partyWallStoreys.ts cutColumns).
     if (cutColumnsOn() && retail && (retail.cut || retail.cuts?.length || retail.spans?.length)) {
       // The front's ends on each edge: its cuts' ends and the ends of the wall pieces drawn behind it (ground-under/-wall).
