@@ -1,5 +1,5 @@
 {
-  "toolchain": "d2ef0a3e33f04ce9d0e1f0a14710662c905a95d7bf941f7e806bf02cc0e20aa0",
+  "toolchain": "5d16e8a8d7d78d10122dddbb47d375f45000cc335439919ac343e2f2cb76ab2d",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1238,7 +1238,7 @@
     "q-factory": "697dc46ebdeb2e9c9bd4051e43e761f838d1842d355a0034dbba106226a29eb3",
     "raadhuis-nieuwer-amstel": "e7373ca83baad54c5e76a5912ef11805c4591911f428ab6def40439c36557575",
     "raadhuisstraat-38-50": "6ac15eefa86aaf46dc4574b0332d6a31a3c0e2d65639cbd62ba5d0756157f2ef",
-    "raadhuisstraat-52": "d58ba0221e5fd1c708b1b8c455bca599f67989efbbfc20db602d2b1f4ca5ece7",
+    "raadhuisstraat-52": "ad2c39dfa21fe141f3442f8f053f4c289038232fabbba419667f913b52612389",
     "raadhuisstraat-galerij": "29197ff5930a553e55f8c71684e979c324569a342b124204e6d3c40383cf76ca",
     "radion": "426a0e696765a9b9e73f82feac0ec80c0687c3e0e3ba1b34308034991941e97c",
     "rai-amsterdam": "c1b8871647b34640ba62471c3ab7be6f5333f673c55d10850880bbc8d82c7dda",
@@ -1253,7 +1253,7 @@
     "rechtbank-amsterdam": "42215d3cbdccdad1796ab5c80476f05619f6a73b60ad91838c7dd79c46505894",
     "rechthuis-watergraafsmeer": "06e5b0d194b40e1a43002aef84ff25e0b91150f2d15b70a86a143a94e3b2fd3a",
     "red-light-secrets": "1c0bb9f68ccdaadb26a2574611e5a7a823c7c7a5ec1d679f6cdbb7c8eee872a7",
-    "reinwardt-academie": "cb8730bb9f3164149e417c55685735502e10d89774cc065a187ee058da6ba22c",
+    "reinwardt-academie": "0e61b3b427f5de050601ccdec6860e2bf545f5966567a19f7a48729daaa8140f",
     "rem-eiland": "6999f72e1d775e604e3104f3a539ba9ea45fa31310aade1e032718acc4702aab",
     "rembrandt-house": "3234471896431365a70714cf443939a584c1f1bcf9b49c2a7e5e6c910fe1d2a3",
     "rembrandt-tower": "bc729d407c606d8defa5791d71c9864042d43c76d2e5e0c894fcb67488b3d2d0",
