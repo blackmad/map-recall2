@@ -151,13 +151,31 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  'cec-amsterdam-poeldijkstraat': 500, 'looiersgracht-70': 400,
+  'louise-wentstraat-230': 800, 'van-beuningenstraat-48': 500,
+  'nieuwmarkt-14': 400, 'herengracht-245a': 350, 'keizersgracht-248': 350,
+  'spuistraat-242-250': 500, 'herengracht-149': 350, 'kloveniersburgwal-17': 350, 'kloveniersburgwal-21': 350,
+  // Het Zandkasteel, 2026-12-26: two city blocks of towers up to 60 m, seen from far: more than a hall, but still by outline and roofs.
+  'zandkasteel-oost': 900, 'zandkasteel-west': 900,
+  // Three low buildings in Noord, read by their roof line.
+  'koninkrijkszaal-breedveld': 300, 'al-houda-moskee': 400, 'emir-sultan-moskee': 500,
+  'calvariekerk': 700, 'augustanakerk': 800, 'kerkgebouw-de-nieuwe-stad': 600, 'koninkrijkszaal-ganzenhoef': 500,
+  // Kits to models, 2026-12-26: two broad halls, an oval without small parts and a low church, read by their outline.
+  'pathe-noord': 500, 'bijlmerparktheater': 500, 'sacramentskerk': 500, 'de-rietwijker': 400,
   // Kits to models, 2026-12-25: broad low blocks beside a slim tower; 800 to 1,000 triangles keep tower, roofs and ribs and leave the set room.
-  'bunk-stephanuskerk': 1000, 'christus-koningkerk': 1000, 'haarlemmerweg-63-89': 1000, 'haarlemmerweg-91-109': 1000,
+  'bunk-stephanuskerk': 850, 'christus-koningkerk': 1000, 'haarlemmerweg-63-89': 700, 'haarlemmerweg-91-109': 700,
   'majellakerk': 1000, 'koninkrijkszaal-simon-stevinstraat': 800, 'islamitisch-centrum-quba': 500, 'koninkrijkszaal-voorburgstraat': 400, 'augustinuskerk-amstelveenseweg': 800, 'weteringkerk': 800, 'maranathakerk': 800, 'evangelisch-centrum-oost': 800, 'sint-josephkerk': 800, 'de-bron': 800, 'taibah-mosque': 800, 'heilige-familiekerk': 800, 'mor-sharbil-church': 800, 'nieuwe-augustinus': 800, 'el-hijra-mosque': 800,
   // The Nieuwe Spiegelstraat is 10 m wide between closed rows: nobody sees these from far off but over the roofs, so half the usual cap
   'nieuwe-spiegelstraat-20-22': 300, 'nieuwe-spiegelstraat-23-35': 300, 'nieuwe-spiegelstraat-26-32': 300, 'nieuwe-spiegelstraat-34-44': 300, 'nieuwe-spiegelstraat-37-45': 300, 'nieuwe-spiegelstraat-46-52': 300, 'nieuwe-spiegelstraat-47-55': 300, 'nieuwe-spiegelstraat-54-58': 300, 'nieuwe-spiegelstraat-57-67': 300, 'nieuwe-spiegelstraat-70-74': 300,
+  'cafe-hoppe': 350,
+  // Rebuilt rows and blocks in closed streets (2026-12-27): only roofs show from afar.
+  'ot301': 300, 'noorlander-bellamystraat': 420, 'zaandammerplein-blok-c-dijk': 420, 'gratama-mozartkade': 420, 'kinkerstraat-89': 450, 'kinkerstraat-32': 450, 'westerdoksdijk-215': 450, 'treehouse-ndsm': 450, 'telegraaf-gebouw': 420, 'noorlander-hasebroekstraat': 420,
+  'groote-museum': 420, 'rode-kruisstraat-2': 380, 'marinekazerne-kattenburgerstraat': 380, 'bos-en-lommerplein-73-175': 420, 'spuistraat-165119': 360, 'kattenburgerstraat-206-266': 500, 'tilanusstraat-23': 340,
   // Much-seen blocks in closed streets (2026-12-26): masses and roofs read at 500, which leaves the set room.
   'raamgracht-4-6': 500, 'sarphatistraat-370': 500, 'sarphatistraat-410': 500, 'stadhouderskade-7': 700, 'kattenburgerstraat-kubus': 300,
+  'dorpskerk-durgerdam': 350, 'witte-kerk-holysloot': 300, 'wi-eegi-kerki': 300, 'sint-pancratiuskerk-sloten': 500, 'kerk-jacques-perkstraat': 500, 'herdenkingskerk': 500,
+  'de-bron-geuzenveld': 450, 'kraaiennest-120': 600, 'weerenkapel': 300, 'emilie-knappertstraat-49': 350, 'lucaskerk-osdorp': 400, 'el-ouma-mosque': 500,
+  'joods-cultureel-centrum': 350, 'moadon-synagogue': 220, 'haci-bayram-mosque': 350,
   // The west side of the Houthavens (2026-12-25): boxes of glass and concrete, read by their outline from afar.
   'danzigerbocht-39': 420, 'danzigerbocht-41': 420, 'danzigerbocht-45': 560, 'rigakade-20': 420, 'koivistokade-60': 420, 'archangelkade-20': 700,
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
@@ -183,7 +201,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'felix-meritis': 850, 'tuschinski': 700, 'he-hua-temple': 700, 'rembrandt-house': 340, 'singelkerk': 340, 'haarlemmerpoort': 300, 'de-kroon-rembrandtplein': 850, 'muntplein-1': 270, 'huis-de-pinto': 260, 'willet-holthuysen': 300, 'scheltema': 220, 'de-gooyer': 600, 'van-gogh-museum': 400, 'sint-olofskapel': 380,
   'nieuwe-doelenstraat-12': 500, 'ndsm-warehouse-complex': 1200, 'rijksakademie': 900, 'amstel-hotel': 1000, 'conservatorium': 1000, 'hotel-jakarta': 700, 'fatih-moskee': 800, 'social-history': 700, 'bloemgracht-121-129': 700, 'hoofdbureau-elandsgracht': 900,
   // Plain blocks at the 1,500 cap (2026-12-23): 32 KB each for fronts that read the same from the air at 780; they pay for the set's average.
-  'rapenburgerstraat-220': 780, 'rapenburgerstraat-4': 780, 'stadhouderskade-105-114': 780,
+  'rapenburgerstraat-220': 780, 'rapenburgerstraat-4': 780, 'stadhouderskade-105-114': 380,
   'bos-en-lommerweg-357': 450, 'bos-en-lommerweg-369': 450, 'bos-en-lommerplein-2': 500, 'bos-en-lommerplein-146': 500, 'bos-en-lommerplein-250': 500, 'meeuwenlaan-128': 500, 'wibautstraat-80': 500, 'elandsgracht-13': 500, 'ferdinand-bolstraat-93': 500,
   'mercatorplein-10': 500,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
@@ -191,6 +209,29 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'adr-111-125': 320, 'adr-118-132': 320, 'adr-127-137': 320, 'adr-134-146': 320, 'adr-139-149': 320, 'adr-151-161': 320,
   'adr-167-177': 320, 'adr-168-178': 320, 'adr-179-189': 320, 'adr-29-43': 320, 'adr-45-55': 320, 'adr-57-63': 320,
   'adr-62-72': 320, 'adr-65-71': 320, 'adr-73-77': 320, 'adr-74-82': 320, 'adr-98-116': 320, 'adr-99-109': 320,
+  'wpw-103-117': 320, 'wpw-11': 320, 'wpw-116-130': 320, 'wpw-119-133': 320, 'wpw-12-28': 320, 'wpw-13-27': 320,
+  'wpw-132-148': 320, 'wpw-135-149': 320, 'wpw-150-158': 320, 'wpw-151-163': 320, 'wpw-160-168': 320, 'wpw-165': 320,
+  'wpw-170-184': 320, 'wpw-171-177': 320, 'wpw-179-193': 320, 'wpw-186-200': 320, 'wpw-195-209': 320, 'wpw-202-220': 320,
+  'wpw-211-223': 320, 'wpw-29-41': 320, 'wpw-3-9': 320, 'wpw-30-44': 320, 'wpw-43-57': 320, 'wpw-46-58': 320,
+  'wpw-59-71': 320, 'wpw-60-74': 320, 'wpw-73-75': 320, 'wpw-77': 320, 'wpw-78-80': 320, 'wpw-81-85': 320,
+  'wpw-82-96': 320, 'wpw-87-101': 320, 'wpw-98-114': 320,
+  'cei-1-9': 320, 'cei-103-109': 320, 'cei-11-21': 320, 'cei-141-155': 320, 'cei-157-171': 320, 'cei-173-191': 320,
+  'cei-186-198': 320, 'cei-193-205': 320, 'cei-200-210': 320, 'cei-207-215': 320, 'cei-212-226': 320, 'cei-219-233': 320,
+  'cei-228-238': 320, 'cei-23-35': 320, 'cei-235-249': 320, 'cei-240-254': 320, 'cei-256-262': 320, 'cei-257-263': 320,
+  'cei-264-276': 320, 'cei-280': 320, 'cei-286-294': 320, 'cei-296-306': 320, 'cei-308-322': 320, 'cei-324-328': 320,
+  'cei-330-334': 320, 'cei-342-354': 320, 'cei-356-374': 320, 'cei-37-53': 320, 'cei-376-392': 320, 'cei-394-400': 320,
+  'cei-402-414': 320, 'cei-416-430': 320, 'cei-432-446': 320, 'cei-55-69': 320, 'cei-71-91': 320,
+  'vba-2-12': 320, 'vba-20': 320, 'vba-52-54': 320, 'vba-90': 320, 'vba-102-110': 320, 'vba-112-118': 320,
+  'vba-120-134': 320, 'vba-136-146': 320, 'vba-148-162': 320, 'vba-164-172': 320, 'vba-1': 320, 'vba-3-13': 320,
+  'vba-15': 320, 'vba-19': 320, 'vba-35-47': 320, 'vba-49-59': 320, 'vba-61-67': 320, 'vba-69-79': 320,
+  'vba-81-95': 320, 'vba-97-103': 320,
+  'ech-1': 320, 'ech-3-13': 320,
+  'ech-68-80': 320, 'ech-82-96': 320, 'ech-108-118': 320, 'ech-15-29': 320, 'ech-31-43': 320,
+  'ech-45-57': 320, 'ech-59-69': 320, 'ech-103': 320, 'ech-109-115': 320,
+  'jav-1': 320, 'jav-11-35': 320, 'jav-111': 320, 'jav-116-128': 320, 'jav-119-137': 320, 'jav-134-156': 320,
+  'jav-139-151': 320, 'jav-155-173': 320, 'jav-158-172': 320, 'jav-174-196': 320, 'jav-28-46': 320, 'jav-3-9': 320,
+  'jav-37-55': 320, 'jav-4-24': 320, 'jav-48-66': 320, 'jav-57-75': 320, 'jav-68-86': 320, 'jav-77-89': 320,
+  'jav-88': 320, 'jav-91': 320, 'jav-93': 320, 'jav-94-96': 320, 'jav-95': 320, 'jav-98-114': 320,
   'ove-5-35': 320, 'ove-47-55': 320, 'ove-89-91': 320, 'ove-109-121': 320, 'ove-123-133': 320, 'ove-135-149': 320,
   'ove-207-217': 320, 'ove-219-227': 320, 'ove-237-261': 320, 'ove-305-325': 320, 'ove-337-355': 320, 'ove-367-387': 320,
   'ove-391-395': 320, 'ove-401-411': 320, 'ove-415-427': 320, 'ove-429-439': 320, 'ove-441-447': 320, 'ove-451-467': 320,
@@ -199,7 +240,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'ove-306-318': 320, 'ove-320-332': 320, 'ove-334-344': 320, 'ove-346-356': 320, 'ove-200-210': 320, 'ove-212-222': 320,
   'ove-224-248': 320, 'ove-250-262': 320, 'ove-264-276': 320, 'ove-278-298': 320,
   'ove-390-398': 320, 'ove-400-412': 320, 'ove-414-426': 320, 'ove-428-442': 320, 'ove-444-458': 320, 'ove-460-474': 320,
-  'ove-476-486': 320, 'ove-488-494': 320, 'ove-496-498': 320, 'ove-500-522': 320, 'ove-524-546': 320, 'ove-548-556': 320,
+  // Overtoom 476-486 (2026-12-26): at 320 the silhouette guard baked it again without a cap, 47 KB; 700 keeps the outline for 19 KB.
+  'ove-476-486': 700,
+  'ove-488-494': 320, 'ove-496-498': 320, 'ove-500-522': 320, 'ove-524-546': 320, 'ove-548-556': 320,
   'ove-558-576': 320,
   'bol-2-8': 320, 'bol-16-18': 320, 'bol-28-38': 320, 'bol-46-48': 320, 'bol-58-60': 320, 'bol-7-9': 320,
   'bol-13-19': 320, 'bol-23-29': 320, 'bol-33-43': 320, 'bol-47-49': 320, 'bol-98-102': 320, 'bol-106-108': 320,
@@ -294,6 +337,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // round 9 (2026-12-23)
   'de-balie': 600, ketelhuis: 450, 'madame-tussauds': 750, 'fire-station-willem': 600, muiderkerk: 1200, 'roeterseiland-rec-a': 700,
   'nfta-markenplein': 550, 'sint-nicolaaslyceum': 600, 'westerdok-4': 700,
+  // round 11 (2026-12-23)
+  'begijnhofkapel': 380, 'rode-hoed': 500, 'royal-theater-carre': 700, 'zevenlandenhuizen': 420, 'bitterzoet': 300, 'diamant-museum': 380,
+  'nieuwe-herengracht-93-143': 450,
   // round 10 (2026-12-23)
   'atrium-zuidas': 800, 'oude-turfmarkt-139': 800, 'binnengasthuis-kloveniersburgwal': 750, 'krakeling-passeerdersstraat': 700,
   'herengracht-155-165': 400,
@@ -359,12 +405,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'wg-bastiaansestraat-2-10': 350,
   'wg-pesthuislaan-2-88': 350,
   // Kinkerstraat custom blocks (lane kinkerstraat-custom-20261213): wide multi-pand street rows and 1980s arcades capped with the fleet
-  'kinkerstraat-265': 400, 'kinkerstraat-227': 400, 'kinkerstraat-109': 400, 'kinkerstraat-173': 400,
-  'kinkerstraat-49-63': 400, 'kinkerstraat-65-87': 400, 'kinkerstraat-31-49': 400, 'kinkerstraat-315-359': 400,
-  'kinkerstraat-142-178': 400, 'kinkerstraat-334-374': 400, 'kinkerstraat-288-332': 400, 'kinkerstraat-244-286': 400,
+  'kinkerstraat-265': 400, 'kinkerstraat-227': 400, 'kinkerstraat-109': 330, 'kinkerstraat-173': 400,
+  'kinkerstraat-49-63': 260, 'kinkerstraat-65-87': 260, 'kinkerstraat-31-49': 260, 'kinkerstraat-315-359': 360,
+  'kinkerstraat-142-178': 300, 'kinkerstraat-334-374': 400, 'kinkerstraat-288-332': 400, 'kinkerstraat-244-286': 400,
   'kinkerstraat-363-371': 400, 'kinkerstraat-120-138': 400, 'kinkerstraat-186-202': 400, 'kinkerstraat-386-392': 400,
-  'kinkerstraat-1-29': 400, 'kinkerstraat-2-30': 400, 'kinkerstraat-56-84': 400, 'kinkerstraat-86-110': 400,
-  'kinkerstraat-112-116': 400, 'kinkerstraat-206-242': 400, 'kinkerstraat-376-380': 400,
+  'kinkerstraat-1-29': 400, 'kinkerstraat-2-30': 260, 'kinkerstraat-56-84': 260, 'kinkerstraat-86-110': 400,
+  'kinkerstraat-112-116': 240, 'kinkerstraat-206-242': 400, 'kinkerstraat-376-380': 400,
   // Low-poly upgrade (2026-12-17): the Antigravity models rebuilt to 7-36k triangles hit the 1,500 cap at 17-30 KB and
   // lifted the set's average over its 14 KB budget; from the air their slabs, podia and courts read at 450-500.
   // (Antoni van Leeuwenhoek's 1,823 is the cap bound's floor for ~30 separate roof levels: no cap gets it lower.)
@@ -440,10 +486,11 @@ export const LOD2_MIN_ALPHA = 0.5;
  * singel-184-208 (2026-12-12): 1,701 triangles, 38 KB uncapped (6.7 % "lost", the stoop flights and rails of a
  * canal row; capped 16 KB). prinsengracht-791-807 (8.0 % "lost", its stoop) and driekoningenstraat-1-17 (its bars and
  * porches), 2026-12-22: 35 and 39 KB uncapped, 15 and 14 KB capped.
+ * spuistraat-165119 (2026-12-27): 55 KB uncapped (4.2 % "lost", its roof rails); capped 13 KB.
  * binnengasthuis-kloveniersburgwal (2026-12-25): 2,923 triangles, 55 KB uncapped (8.5-10 % "lost", its door leaves and
  * rails); capped 19 KB.
  */
-export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'binnengasthuis-kloveniersburgwal', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
+export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['spuistraat-165119', 'ot301', 'treehouse-ndsm', 'kinkerstraat-89', 'kinkerstraat-32', 'westerdoksdijk-215', 'molenwerf-2-10', 'binnengasthuis-kloveniersburgwal', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
   'prinsengracht-791-807', 'driekoningenstraat-1-17',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',

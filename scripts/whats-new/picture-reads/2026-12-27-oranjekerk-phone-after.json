@@ -1,0 +1,20 @@
+{
+ "pic": "2026-12-27-oranjekerk-phone-after",
+ "sha": "90fa88fbf05545a1",
+ "at": "52.35289,4.89670,255",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "small white pieces above the left roofline appear to hang in the air next to the hoist beams",
+   "answer": "known: thin gable ornaments break up at one pixel a point, unchanged by this pull request; in TODO \"Buildings look flat on phones\""
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "small dark hoist-beam bits far along the left roofline look detached, floating against the sky",
+   "answer": "known: the same, hoist beams; in TODO \"Buildings look flat on phones\""
+  }
+ ]
+}

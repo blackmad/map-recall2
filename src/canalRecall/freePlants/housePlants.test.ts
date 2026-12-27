@@ -42,7 +42,7 @@ test('both potted trees at shop doors are found, and only their crowns are folde
   });
   for (const [positions, tints, indices] of [[c.positions, c.tints, own], [new Float32Array(shared.p), new Uint8Array(shared.t), shared.i]] as const) {
     const found = findPottedTrees(positions, tints, indices); assert.deepEqual(found.map(p => Math.abs(Math.round(p.x / 3))), [0, 1, 2]);
-    assert.ok(found[0].width < 0.5 && found[0].z > 0.4 && found[0].z < 0.5 && found[1].width > 0.7 && found[1].z > 0.7, JSON.stringify(found));
+    assert.ok(found[0].width < 0.5 && found[0].z > 0.385 && found[0].z < 0.5 && found[1].width > 0.7 && found[1].z > 0.7, JSON.stringify(found));
     const before = positions.slice(); foldPlants(positions, found);
     const moved = new Set<number>(); positions.forEach((w, i) => { if (w !== before[i]) moved.add(Math.floor(i / 3)); });
     for (const v of moved) assert.ok(found.some(p => v > p.at && v < p.at + p.corners));

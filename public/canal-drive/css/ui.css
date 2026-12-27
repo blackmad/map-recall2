@@ -93,8 +93,10 @@
    capitals of a regular weight, a long name on two lines from the left, and the neighbourhood small at the lower right. */
 .street-sign {
   --sign-type: 27px;
-  /* In a narrow place the type shrinks until the longest word fits (at most .61em a capital, and 36px of plate). */
-  --sign-size: clamp(12px, calc((100cqw - 36px) / (var(--sign-word, 1) * .61)), var(--sign-type));
+  /* In a narrow place the type shrinks until the longest word fits (at most .61em a capital), so what holds a sign is a
+     size container. --sign-room: what the plate, and anything beside it, takes of the container's width. */
+  --sign-room: 36px;
+  --sign-size: clamp(12px, calc((100cqw - var(--sign-room)) / (var(--sign-word, 1) * .61)), var(--sign-type));
   display: inline-flex; flex-direction: column; box-sizing: border-box; max-width: 100%;
   padding: 9px 18px 8px 16px; border-radius: 8px;
   background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, 0) 60%), var(--enamel);
@@ -119,7 +121,7 @@
   background: var(--day-scrim); pointer-events: none;
 }
 .pause-card { pointer-events: auto; width: min(360px, 100%); padding: 22px 24px 18px; }
-.pause-goal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 16px; }
+.pause-goal { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 16px; }
 .pause-actions { display: grid; gap: 8px; }
 .pause-actions .ui-button { width: 100%; }
 .pause-card .ui-numbers { margin: 14px 0 0; color: var(--day-ink-muted); }

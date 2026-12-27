@@ -1491,12 +1491,12 @@
     rectDecal(s2, f8, e, -w / 2, -0.025, y0, y0 + h, shutterHex, PROUD_HI);
     rectDecal(s2, f8, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
   }
+  var FRIEZE_M = 0.12;
   function corniceFront(s2, g3, top) {
     const { f: f8, e, W: W3, trimHex } = g3, depth = 0.42, h = 0.48, over = 0.08;
     const u0 = Math.min(f8, f8 + e * depth), u1 = Math.max(f8, f8 + e * depth);
     s2.box(u0, u1, -W3 / 2 - over, W3 / 2 + over, top - h, top + 0.05, "trim", trimHex);
-    rectDecal(s2, f8, e, -W3 / 2, W3 / 2, top - h - 0.34, top - h - 0.06, trimHex);
-    for (const side2 of [-1, 1]) rectDecal(s2, f8, e, side2 < 0 ? -W3 / 2 : W3 / 2 - 0.3, side2 < 0 ? -W3 / 2 + 0.3 : W3 / 2, -1.6, top - h - 0.06, trimHex);
+    s2.box(Math.min(f8, f8 + e * FRIEZE_M), Math.max(f8, f8 + e * FRIEZE_M), -W3 / 2, W3 / 2, top - h - 0.34, top - h, "trim", trimHex);
   }
   function vergeBoards(s2, f8, e, edges, hex, bw = 0.22) {
     for (const [a, b] of edges) outlineBand(s2, [a, b], f8, e, bw, hex);
@@ -2517,7 +2517,8 @@
     }
     return { cx: cu * ux - cv * uy, cy: cu * uy + cv * ux, ux, uy, len, wid, coverage: polyArea / (len * wid), maxDev };
   }
-  var corniceHeight = (roofRiseM) => roofRiseM * 0.5 + 0.3;
+  var CORNICE_TOP_M = 0.6;
+  var corniceHeight = (roofRiseM) => Math.min(CORNICE_TOP_M, roofRiseM * 0.5 + 0.3);
   function raisedNeckDims(widthM, R) {
     const half = widthM / 2, neck = half * 0.4, s0 = Math.max(0.9, R * 0.6 + 0.2), topN = R * 1.45 + 0.9, top = topN + neck * 0.6;
     let rc = Math.min(half - neck - 0.12, (topN - s0) * 0.45);
@@ -2656,6 +2657,20 @@
     }
   }
   function dormer(s2, d, plan) {
+    const from = s2.out.length, stands = drawDormer(s2, d, plan), way = s2.dir(d.axis === "v" ? [-d.c, 0, 0] : [0, -d.c, 0]);
+    const mark = {
+      stated: !!d.standing,
+      ...d.band ? { bandRepeats: Math.max(1, Math.round(d.dw / 1.5)) } : {},
+      toMiddle: [way[0], way[1]],
+      back: (by) => {
+        const at = new RoofSink(s2.rect, s2.h0, s2.dims);
+        return drawDormer(at, { ...d, pf: d.pf - by }, plan) ? at.out : [];
+      }
+    };
+    for (let i = from; i < s2.out.length; i++) s2.out[i].dormer = mark;
+    return stands;
+  }
+  function drawDormer(s2, d, plan) {
     const P2 = (a, b, z) => d.axis === "v" ? [b, d.side * a, z] : [d.side * a, b, z];
     const n = d.axis === "v" ? [0, d.side, 0] : [d.side, 0, 0];
     const tan = (sg) => d.axis === "v" ? [sg, 0, 0] : [0, sg, 0];
@@ -2836,17 +2851,15 @@
     }
   }
   var HOIST_DORMER = [{ a: 0.5, kind: "pediment", hoist: true }];
-  var ROW_DORMER_TRIS = /* @__PURE__ */ new WeakSet();
   function rowDormersOnEnds(s2, plan, L, W3, surf, pf) {
     const ds = plan.rowDormers ?? [];
     if (!ds.length) return;
     const ends2 = plan.streetEnds ? [-1, 1].filter((_, i) => plan.streetEnds[i]) : [-1];
     const dw = Math.max(0.7, Math.min(1, W3 / ds.length - 1.1));
     for (const e of ends2) for (const dm2 of ds) {
-      const ornate = dm2.kind === "ornate-pinnacle", from = s2.out.length;
+      const ornate = dm2.kind === "ornate-pinnacle";
       const kd = plan.buurtKit?.dormer;
       dormer(s2, { axis: "u", side: e, c: e * (dm2.a - 0.5) * W3, pf: pf - (plan.rowDormerBackM ?? 0), dw: kd ? Math.min(kd.widthM, W3 / ds.length - 0.6) : ornate ? Math.min(1.25, dw + 0.25) : dw, hd: kd ? kd.heightM : ornate ? 1.45 : 1.15, surf, kind: dm2.kind, hoist: dm2.hoist, standing: true, ...plan.buurtKit ? { kitHoist: true } : {} }, plan);
-      for (let i = from; i < s2.out.length; i++) ROW_DORMER_TRIS.add(s2.out[i]);
     }
   }
   function buildRowPitched(s2, plan, L, W3, R) {
@@ -2944,9 +2957,9 @@
       return s2.out;
     }
     if (plan.kind === "parapet") return s2.out;
-    const ov = 0.3, drop = ov * (R / (W3 / 2));
-    const surfV = (v) => R * (1 - Math.abs(v) / (W3 / 2));
     const cornice = plan.kind === "gable" && plan.gable === "cornice" && !plan.rowCrown;
+    const ov = cornice ? 0.1 : 0.3, drop = ov * (R / (W3 / 2));
+    const surfV = (v) => R * (1 - Math.abs(v) / (W3 / 2));
     if (plan.kind === "halfHipped" || cornice) {
       const zc = cornice ? corniceHeight(R) : R * 0.55, vc = W3 / 2 * (1 - zc / R);
       halfHipSlopes(s2, L, W3, R, zc, ov);
@@ -4009,9 +4022,12 @@
     // 2026-12-25: every worship and film kit without a model of its own beside its street photos (71 in the city); BAG uses of the same day.
     [`${OVR}0363100012097084`]: "Javastraat 116-120: 1914 housing row (10 live VBOs, 66% living area) with a church hall behind the doors; street photos show a four-storey brick front with white windows",
     [`${OVR}0363100012176840`]: "Beulingstraat 11: 1907 house front in a narrow canal street, meeting rooms inside; street photos show an ordinary house row with a shopfront",
+    [`${OVR}0363100012167890`]: "Looiersgracht 70: 1894 building inside the block, registered as a shop, 7 m high; the fronts before it on the street photos are ordinary houses, no church or tower",
     [`${OVR}0363100012080392`]: "Waterschapstraat 1: mosque in a 1965 school-type building; street photos show two flat-roofed storeys of brick with window bands",
     [`${OVR}0363100012126000`]: "Krimpertplein / Kloekhorststraat: 1985 housing block (11 live VBOs, 59% living area); street photo shows four storeys with balconies",
-    [`${OVR}0363100012153991`]: "Kamerpalmhof 24 / Dadelpalmstraat 8: 2003 housing (71% living area); street photos show a brick house row"
+    [`${OVR}0363100012153991`]: "Kamerpalmhof 24 / Dadelpalmstraat 8: 2003 housing (71% living area); street photos show a brick house row",
+    // 2026-12-26: a ship, not a building; it is drawn with the houseboats (houseboats.json).
+    w276686506: "Avontuur, Surinamekade 5B: a coaster at a registered mooring (BAG ligplaats 0363020001988793); photos from the water show a black hull, wheelhouse and two masts"
   };
   var NOT_PUBLIC_FORM = {
     [`${OVR}0363100012090063`]: "SOB school tag on a 1976 housing block (39 live VBOs, 63% living area); review row 284 photo a housing/shop front with balconies",
@@ -9312,6 +9328,9 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     return [{ x0, x1, z0, z1: split, hex: pane }, { x0, x1, z0: split, z1, hex: light2 }];
   }
 
+  // src/canalRecall/look/maskPacking.ts
+  var accentGlsl = (m, c2) => `(${m}.g + 1.0 - ${c2}.a)`;
+
   // src/canalRecall/look/windowSdf.ts
   var CELL_DEBUG_CLASSES = [
     { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
@@ -9366,21 +9385,98 @@ vec3 cellDebugColour(float layer) {
 }
 #endif`
   );
+  function pageParam(param2) {
+    try {
+      return typeof URLSearchParams === "function" ? new URLSearchParams(globalThis.location?.search ?? "").get(param2) : null;
+    } catch {
+      return null;
+    }
+  }
   var WINDOW_SDF_FOOTPRINT = 1.25;
   var WINDOW_SDF_FADE_PX = [2.5, 5];
   var GLASS_STOPS = glassStops();
   var hexV3 = (hex) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
+  var WINDOW_INSET_CM_DEFAULT = 15;
+  function windowInsetCm(search) {
+    const asked = search === void 0 ? pageParam("windowInset") : new URLSearchParams(search).get("windowInset");
+    const cm = asked === null || asked === "" ? WINDOW_INSET_CM_DEFAULT : Number(asked);
+    return Number.isFinite(cm) ? Math.min(60, Math.max(0, cm)) : WINDOW_INSET_CM_DEFAULT;
+  }
+  var WINDOW_INSET_CM = windowInsetCm();
+  var INSET_SHADE = { near: 0.74, far: 0.86, soffit: 0.5, sill: 1.05 };
+  var phoneTest = globalThis;
+  var windowInsetMix = (phoneTest.__canalPhoneTestSwitches ??= {}).inset ??= { value: 1 };
+  var DOOR_INSET_CM = 20;
+  var CELL_INSET_GLSL = WINDOW_INSET_CM > 0 ? (
+    /* glsl */
+    `
+#ifdef CITY_CELL_INSET
+uniform highp sampler2D windowTable;
+uniform float windowInsetMix;
+// Facade uv a point moves by per metre behind the wall, set in main (windowInsetGlsl).
+vec2 insetPerM = vec2(0.0);
+float insetSide(vec2 p, vec2 q, vec4 r) {
+  vec2 sh = q - p, over = max(max(r.xz - q, q - r.yw), vec2(0.0)) / max(abs(sh), vec2(1e-5));
+  float deep = 1.0 - clamp(max(over.x, over.y), 0.0, 1.0);
+  float lit = over.x > over.y ? (q.x < p.x ? ${INSET_SHADE.near.toFixed(2)} : ${INSET_SHADE.far.toFixed(2)}) : (q.y > p.y ? ${INSET_SHADE.soffit.toFixed(2)} : ${INSET_SHADE.sill.toFixed(2)});
+  return lit * mix(1.0, 0.82, deep);
+}
+void cellInset(vec2 uv, float layer, inout vec3 c, inout vec2 m) {
+  if (windowInsetMix < 0.5) return;
+  vec2 gx = dFdx(uv), gy = dFdy(uv), p = fract(uv), fw = max(abs(gx) + abs(gy), vec2(1e-5));
+  // A hair past the rect: the frame's own blurred edge would stay behind on the wall as a dark or white line.
+  vec4 rim = vec4(-1.0, 1.0, -1.0, 1.0) * (0.6 * min(fw, vec2(0.012)).xxyy + 0.003);
+  int row = int(layer + 0.5);
+  vec4 r = texelFetch(windowTable, ivec2(13, row), 0);
+  bool door = r.y > 0.0;
+  r += rim;
+  float depth = ${(DOOR_INSET_CM / 100).toFixed(3)};
+  if (!door || p.x < r.x || p.x > r.y || p.y < r.z || p.y > r.w) {
+    vec4 head = texelFetch(windowTable, ivec2(0, row), 0);
+    depth = ${(WINDOW_INSET_CM / 100).toFixed(3)} * head.w;
+    int count = int(head.x + 0.5);
+    bool hit = false;
+#ifdef CITY_WINDOW_SDF
+    int n = count > 0 ? 0 : 2;
+#else
+    int n = count > 0 ? count : 2;
+#endif
+    for (int i = 0; i < ${WINDOW_MAX_GLSL}; i++) {
+      if (i >= n) break;
+      r = texelFetch(windowTable, ivec2(count > 0 ? 1 + 4 * i : 14 + i, row), 0);
+      if (r.y <= 0.0) break;
+      r += rim;
+      if (p.x > r.x && p.x < r.y && p.y > r.z && p.y < r.w) { hit = true; break; }
+    }
+    if (!hit) return;
+  }
+  // Gone before the opening is a few pixels wide, as the analytic windows are.
+  float w = smoothstep(4.0, 9.0, min((r.y - r.x) / fw.x, (r.w - r.z) / fw.y));
+  if (w <= 0.0) return;
+  vec2 q = p + insetPerM * depth;
+  vec2 in2 = clamp(min(q - r.xz, r.yw - q) / fw + 0.5, 0.0, 1.0);
+  float open = in2.x * in2.y;
+  vec3 at = vec3(clamp(q, r.xz, r.yw), layer);
+  vec4 cc = textureGrad(cells, at, gx, gy); vec2 mm = textureGrad(masks, at, gx, gy).rg;
+  vec3 jamb = vec3(insetSide(p, q, r) * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)});
+  c = mix(c, mix(jamb, cc.rgb, open), w);
+  m = mix(m, mix(vec2(1.0, 0.0), vec2(mm.r, ${accentGlsl("mm", "cc")}), open), w);
+}
+#endif`
+  ) : "";
   var WINDOW_RECESS = windowRecessOn();
   var fl = (n) => n.toFixed(1);
   var B = { bar: fl(BAR_HALF.bar), bar2: fl(2 * BAR_HALF.bar), rail: fl(BAR_HALF.rail), rail2: fl(2 * BAR_HALF.rail), pane: fl(BAR_HALF.pane), pane4: fl(4 * BAR_HALF.pane) };
   var WINDOW_SDF_GLSL = windowSdfGlsl(false);
-  function windowSdfGlsl(glassView, recess = WINDOW_RECESS) {
+  function windowSdfGlsl(glassView, recess = WINDOW_RECESS, insetCm = WINDOW_INSET_CM) {
     const fc = recess ? "fc" : "frame.rgb";
     return (
       /* glsl */
       `
 #ifdef CITY_WINDOW_SDF
+#ifndef CITY_CELL_INSET
 uniform highp sampler2D windowTable;
+#endif
 // 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
 uniform float windowSdfMix;
 // Band-limited windows (lane R3-B #231): [on, footprint, fade from px, fade to px], [frame min px, bar fade from px, to px, tent].
@@ -9451,7 +9547,18 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float wk = weight * smoothstep(fade.x, fade.y, sizePx);
     if (wk <= 0.0) continue;
     float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
-    if (outer <= 0.0) continue;${recess ? `
+    if (outer <= 0.0) continue;${insetCm > 0 ? `
+    // Window inset: the ray goes on to the frame's plane; where it meets the opening's side first, that side is drawn, the
+    // brick darker the deeper it is. Everything below is drawn at the shifted point, so frame, bars and glass move together.
+    vec2 q = p + ${(insetCm / 100).toFixed(3)} * head.w * insetPerM * cell;
+    float inner = wsOpening(q, fw, r.x, r.y, r.z, r.w, shape, rise);
+    float side = max(outer - inner, 0.0);
+    if (side > 0.0) {
+      c = mix(c, vec3(insetSide(p / cell, q / cell, r / vec4(cell.x, cell.x, cell.y, cell.y)) * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), side * wk); m = mix(m, vec2(1.0, 0.0), side * wk);
+    }
+    p = q;
+    outer = min(outer, inner);
+    if (outer <= 0.0) continue;` : recess ? `
     // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
     // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
     float rvx = min(${fl(REVEAL.maxX)}, ${REVEAL.shareX.toFixed(2)} * (r.y - r.x)), rvy = min(${fl(REVEAL.maxY)}, ${REVEAL.shareY.toFixed(2)} * (r.w - r.z));
@@ -16325,6 +16432,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           s2.strip(c2.f, x - bar, x + bar, 0.4, z, z + 0.9, IRON, 0.03);
         }
       }
+      for (const k of rows) for (const w of spans(k)) s2.railSides(c2.f, w.x - w.hw - 0.12, w.x + w.hw + 0.12, 0.4, w.z0 - 0.02, w.z0 + 0.9, IRON);
     } },
     // --- Windows ---------------------------------------------------------------------------------
     { id: "window-sills", styles: ["canal", "c19", "school"], p: { canal: 0.6, c19: 0.5, school: 0.35 }, wide: true, build: (c2, s2, r) => {
@@ -17589,9 +17697,6 @@ if (vThinM > 0.0) {
 #endif
 `
   );
-
-  // src/canalRecall/look/maskPacking.ts
-  var accentGlsl = (m, c2) => `(${m}.g + 1.0 - ${c2}.a)`;
 
   // src/canalRecall/engine/drawLimit.ts
   var DRAW_LIMIT_DEFAULT = true;
@@ -19248,7 +19353,7 @@ uniform float cityFade;
 uniform float wallGain;
 ${ROOF_TIER_GLSL}
 ${FACADE_TIER_GLSL}
-${CELL_DEBUG_GLSL}
+${CELL_DEBUG_GLSL}${CELL_INSET_GLSL}
 ${windowSdf}
 ${WINDOW_GRID_GLSL}
 ${WINDOW_GRID_BOX_GLSL}
@@ -19330,6 +19435,9 @@ cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl("cityMM", "cityCC")});
 if (vGrid > 0.5) cityWindowGridBox(vFacUv / vSlot.x, cityC, cityM);
 #else
 cellTierSample(cityP, vFacDist, cityC, cityM);
+#ifdef CITY_CELL_INSET
+cellInset(vFacUv, vLayer, cityC, cityM);
+#endif
 #ifdef CITY_WINDOW_SDF
 windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslFloat2(CITY_LIT_LEVEL * PHOTO_WALL_CELL_MEAN / 255)})), cityC, cityM);
 #endif
@@ -21127,6 +21235,7 @@ ${HIGHLIGHT_GLSL}`
     s2.strip(c2.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON2, 0.04);
     s2.strip(c2.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON2, 0.03);
     for (const dx of bars) s2.strip(c2.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON2, 0.03);
+    s2.railSides(c2.f, x - hw, x + hw, 0.34, z + 0.06, z + 0.94, IRON2);
   }
   function windowXs(c2) {
     const xs = windowSpans(c2, 0).map((w) => w.x);
@@ -21624,6 +21733,7 @@ ${HIGHLIGHT_GLSL}`
   var EXTRA_BUDGET = {
     wall: 180,
     sideWall: 30,
+    bandWall: 60,
     building: 230,
     streetReserve: 160,
     stoopWall: 60,

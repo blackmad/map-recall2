@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-211-223",
+ "pand": "0363100012160086",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "timber-gables",
+  "white-wooden-bays",
+  "white-block",
+  "yellow-fields",
+  "blue-corner",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 336,
+   "lengthM": 42.5,
+   "centre": [
+    4.8686236,
+    52.3553547
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00322",
+   "capturedAt": "2025-07-30T12:12:34Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "timber-gables",
+     "kind": "other",
+     "where": "two timbered gables side by side",
+     "approxSizeM": [
+      5.5,
+      4
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00322",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays over the shops",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00322",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-block",
+     "kind": "other",
+     "where": "tall whitewashed house with a roof railing",
+     "approxSizeM": [
+      6.8,
+      16.2
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00322",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "yellow-fields",
+     "kind": "other",
+     "where": "round fields of yellow brick over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00322",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "blue-corner",
+     "kind": "other",
+     "where": "dark blue corner house with round windows",
+     "approxSizeM": [
+      5,
+      10
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00322",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00322",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00322",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

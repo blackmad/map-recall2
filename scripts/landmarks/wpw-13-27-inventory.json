@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-13-27",
+ "pand": "0363100012161081",
+ "brief": "scripts/landmarks/willemspark-odd-builder.ts",
+ "signature": [
+  "tall-shops",
+  "street-gables",
+  "yellow-fields",
+  "iron-balconies",
+  "white-tower",
+  "grey-fronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 336,
+   "lengthM": 52.6,
+   "centre": [
+    4.8773862,
+    52.3577356
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_10-47-04_00282",
+   "capturedAt": "2025-07-30T10:54:54Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall-shops",
+     "kind": "other",
+     "where": "painted shop fronts two storeys high with a row of small windows on top",
+     "approxSizeM": [
+      6,
+      5.2
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00282",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped gables, each its own shape",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00282",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "yellow-fields",
+     "kind": "other",
+     "where": "round fields of yellow brick over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00282",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00282",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-tower",
+     "kind": "other",
+     "where": "white timber tower with a slate spire",
+     "approxSizeM": [
+      2.9,
+      10.4
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00282",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "grey-fronts",
+     "kind": "other",
+     "where": "two fronts painted grey",
+     "approxSizeM": [
+      7,
+      12
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00282",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "basement-homes",
+     "kind": "other",
+     "where": "homes a few steps up, with small dark basement windows under them",
+     "approxSizeM": [
+      5.6,
+      1.6
+     ],
+     "seenIn": "recording_2025-07-30_10-47-04_00282",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

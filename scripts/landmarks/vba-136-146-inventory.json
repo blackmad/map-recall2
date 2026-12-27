@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "vba-136-146",
+ "pand": "0363100012233691",
+ "brief": "scripts/landmarks/baerle-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-wooden-bays",
+  "brick-bands",
+  "iron-balconies",
+  "office-ribs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 69,
+   "lengthM": 40.3,
+   "centre": [
+    4.8809021,
+    52.3545034
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-09-11_00031",
+   "capturedAt": "2025-07-30T09:10:16Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "timber gables on brackets with dark and white edges",
+     "approxSizeM": [
+      3.8,
+      4
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00031",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays over the shops",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00031",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "brick-bands",
+     "kind": "other",
+     "where": "thin bands of yellow brick or white stone between the windows",
+     "approxSizeM": [
+      5.4,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00031",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00031",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "office-ribs",
+     "kind": "other",
+     "where": "low red office wing with white ribs between the windows",
+     "approxSizeM": [
+      8,
+      9.6
+     ],
+     "seenIn": "recording_2025-07-30_09-09-11_00031",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}
