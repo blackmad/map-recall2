@@ -1,12 +1,12 @@
 {
  "views": {
   "desktop westerkerk": {
-   "triangles": 3440296,
-   "draws": 338,
-   "programs": 94,
+   "triangles": 3412632,
+   "draws": 337,
+   "programs": 98,
    "linksInFrame": 46,
-   "gpuMB": 642.8,
-   "loadMB": 246.2
+   "gpuMB": 624.5,
+   "loadMB": 247.7
   },
   "phone westerkerk": {
    "triangles": 1064382,
@@ -183,6 +183,20 @@
      "linksInFrame": 30,
      "gpuMB": 230.5,
      "loadMB": 174
+    }
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "why": "Sister houses placed as building types (scripts/twins) now stand in the centre: four shader programs, the same four for every twin, built ahead of the frame",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3412632,
+     "draws": 337,
+     "programs": 98,
+     "linksInFrame": 46,
+     "gpuMB": 624.5,
+     "loadMB": 247.7
     }
    }
   }

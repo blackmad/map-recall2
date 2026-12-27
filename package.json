@@ -134,7 +134,7 @@
     "check:building-coverage": "node --import tsx scripts/coverage/evidence.ts",
     "check:look-sample": "node --import tsx scripts/coverage/look-sample.ts",
     "build:coverage-page": "esbuild src/canalRecall/coverage/page.ts --bundle --format=iife --outfile=public/canal-drive/js/coverage.bundle.js --sourcemap=external --minify",
-    "test:building-types": "node --import tsx --test src/canalRecall/buildingTypes/buildingTypes.test.ts src/canalRecall/buildingTypes/runtime.test.ts src/canalRecall/industrial/*.test.ts",
+    "test:building-types": "node --import tsx --test src/canalRecall/buildingTypes/buildingTypes.test.ts src/canalRecall/buildingTypes/runtime.test.ts src/canalRecall/industrial/*.test.ts scripts/twins/designs.test.ts",
     "check:hovering-models": "node --import tsx scripts/own-ground/check-hovering-models.ts",
     "check:floating-parts": "node --import tsx scripts/landmarks/check-floating-parts.ts",
     "check:osm-under-models": "node --import tsx scripts/check-osm-under-models.ts",

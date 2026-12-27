@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "Rows of sister houses look like themselves",
+      "text": "Amsterdam's builders often put up the same house many times over. We now compare photos of the fronts to find those sisters, draw each design once and put it on all of them. The first 249 houses, in 38 designs, have their real windows, stoops, balconies and gables, on the Marnixstraat, the Hobbemakade, the Admiraal de Ruijterweg, the Hoofdweg, the Churchill-laan, the Blasiusstraat and other streets.",
+      "where": [
+        4.881099,
+        52.381525
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-sister-houses-marnixstraat-before.jpg",
+          "alt": "Houses with made-up windows and green and red front doors at street level",
+          "caption": "Marnixstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-sister-houses-marnixstraat-after.jpg",
+          "alt": "The same row with arched windows, basement lights and stone stoops in deep porches",
+          "caption": "Marnixstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-sister-houses-hobbemakade-before.jpg",
+          "alt": "Dark brown houses with pale bands and doors at street level",
+          "caption": "Hobbemakade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-sister-houses-hobbemakade-after.jpg",
+          "alt": "The same row in lighter brick, with iron balconies in the middle and high stoops",
+          "caption": "Hobbemakade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Front steps and porches no longer rise to the roof",
       "text": "At Prinsengracht 309 a blind brick tower stood on the pavement: the city's register counts the front steps as part of the house, so the game built them up to the roof. More than 3,300 buildings in Amsterdam had something low in front, such as steps, a porch or an entrance, drawn at full height. Laser measurements now decide: what is low in the street is low in the game, or left off, and the front behind it has its windows back.",
       "where": [
