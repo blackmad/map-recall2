@@ -47,7 +47,7 @@ for (const set of fs.readdirSync(flats).filter(f => fs.existsSync(path.join(flat
 const photos = new Map<string, Cut[]>();
 for (const cut of json<Cut[]>(path.join(flats, 'cuts.json'))) photos.set(cut.of, [...(photos.get(cut.of) ?? []), cut]);
 /** Looked at by eye: next to nothing of the front shows, or the photo looks along a wall that is not the drawn one. */
-const UNUSABLE = new Map([['0363100012105902', 'behind trees'], ['0363100012110533', 'behind trees'], ['0363100012111237', 'a wall seen aslant']]);
+const UNUSABLE = new Map([['0363100012105902', 'behind trees'], ['0363100012110533', 'behind trees'], ['0363100012140255', 'behind trees'], ['0363100012111237', 'a wall seen aslant']]);
 /** The photographed wall is the drawn one when their middles are this close (m). */
 const SAME_PLACE_M = 1.5, FRONT_MIN_M = 5;
 const facts = json<Record<string, { block: string; year: number; heightM: number }>>(path.join(flats, 'blocks.json'));

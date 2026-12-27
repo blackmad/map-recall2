@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, readGround, stairEntrance, squeeze, squeezed, withoutCanopies, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { fillRows, streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, readGround, stairEntrance, squeeze, squeezed, withoutCanopies, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import type { FoundBox } from './endReads.ts';
 
 /** Two photos of a 14 m front, 17 m high, 60 pixels a metre, that share the metres 6 to 8. */
@@ -80,4 +80,10 @@ test('a door behind a hedge shows only its upper part and still reaches the grou
   const answer = (hidden: string | null) => new Map([['k', { key: 'k', balconies: [], stairs: [], storeys: 3, hidden, side: 'front' as const, garages: [], doors: [{ x: pair(40, 50), y: pair(y(1.8), y(2.6)) }] } as unknown as CutAnswer]]);
   assert.equal(readGround([], [cut], answer('lower part behind a hedge'))!.openings[0].sillM, 0);
   assert.equal(readGround([], [cut], answer(null))!.openings.length, 0);
+});
+
+test('a column the storeys below have is not carried on into a gable', () => {
+  const at = (a0: number, sillM: number) => ({ a0, a1: a0 + 1.2, sillM, headM: sillM + 1.6 }), below = [4, 7, 10].flatMap(z => [1, 3, 5].map(x => at(x, z)));
+  assert.equal(fillRows([...below, at(3, 13)]).length, 10);
+  assert.equal(fillRows([...below, at(3, 13), at(1, 13)]).length, 12);
 });

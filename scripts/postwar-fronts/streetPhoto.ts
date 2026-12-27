@@ -56,8 +56,8 @@ export function balconyDoors(openings: readonly EndOpening[], balconies: readonl
 
 /** `JOIN_M`: a lamp post in front splits one balcony in two this far apart. */
 const SLAB_M = 0.18, SURE = 40, JOIN_M = 0.35;
-/** Looked at by eye and no balcony: a canopy over the entrance, fences on a landing, a low rail, corner balconies called a gallery. */
-const NO_BALCONY = new Set(['0363100012113962-2', '0363100012109844', '0363100012116076-1', '0363100012116076-2', '0363100012140949-2']);
+/** Looked at by eye and no balcony: a canopy over the entrance, fences on a landing, a low rail, corner balconies called a gallery, flower boxes. */
+const NO_BALCONY = new Set(['0363100012176624', '0363100012113962-2', '0363100012109844', '0363100012116076-1', '0363100012116076-2', '0363100012140949-2']);
 /** No stair window but a balcony behind a tree. */
 const NO_STAIR = '0363100012091595';
 /** The balconies of all photos of a front: neighbours that touch are one, those of a column and a row line up. */
@@ -189,7 +189,8 @@ export function fillRows(openings: readonly EndOpening[]): EndOpening[] {
     const has = rows.map(row => row.find(q => alike(q, o)));
     if (has.filter(Boolean).length < Math.max(2, COLUMN_SHARE * rows.length)) continue;
     rows.forEach((row, i) => {
-      if (has[i]) return;
+      // A gable or a dormer: the top storey has fewer windows than those under it.
+      if (has[i] || (i === rows.length - 1 && row.length < 0.5 * median(rows.slice(0, -1).map(r => r.length)))) return;
       const lift = median(row.map(q => q.headM)), from = has.find(Boolean)!, high = from.headM - from.sillM, own = rows[has.indexOf(from)];
       // As far under the storey's usual window head as on the storey it was seen on.
       const headM = lift - (median(own.map(q => q.headM)) - from.headM);
