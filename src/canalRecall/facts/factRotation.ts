@@ -128,8 +128,14 @@ export function chooseFact(
   return { fact: best.fact, key: best.key, repeat: best.seen };
 }
 
+/** What the rotation needs to know of a sentence that was told: a fact, or a name origin on its turn. */
+export interface ToldSentence {
+  key: string;
+  fact: Pick<Fact, 'kind'>;
+}
+
 /** Commit a shown fact to the rotation state, returning a new state. */
-export function recordShown(state: RotationState, choice: FactChoice): RotationState {
+export function recordShown(state: RotationState, choice: ToldSentence): RotationState {
   const shown = state.shown + 1;
   return {
     history: { ...state.history, [choice.key]: shown },

@@ -314,7 +314,8 @@ test('a wrong answer marks the right choice and puts readable feedback under the
   });
   expect(layout.text).toContain('Prinsengracht');
   expect(layout.afterHeading && layout.beforeChoices, 'feedback sits between the question and the choices').toBe(true);
-  expect(layout.colour, 'feedback is the dark copper ink, not the old amber').toBe('rgb(138, 74, 24)');
+  const [red, green, blue] = layout.colour.match(/\d+/g)!.map(Number);
+  expect((red + green + blue) / 3, `feedback is dark ink on the white plate, not the old amber (${layout.colour})`).toBeLessThan(60);
 });
 
 // Named regression (UI review 2026-09-26): the phone HUD could latch the

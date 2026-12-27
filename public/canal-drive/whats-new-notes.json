@@ -1,6 +1,54 @@
 {
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
+    {
+      "date": "2026-12-27",
+      "title": "Windows and doors sit back in the wall",
+      "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
+      "where": [
+        4.8967,
+        52.35289
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-before.jpg",
+          "alt": "A brick apartment block whose windows lie flat on the wall",
+          "caption": "Van Ostadestraat, on a computer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-after.jpg",
+          "alt": "The same block with its windows set back and brick showing at their sides",
+          "caption": "Van Ostadestraat, on a computer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The riding screen looks like the street",
+      "text": "The signs on your screen are now the city's own: blue plates for street names, a white cycle sign for where you are going. Stories come on a yellow card along the bottom, with a picture of the building as it stands in the game. A story is never cut off, and More opens the rest. The pause, the arrival and the help match.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-screen-westerkerk-before.jpg",
+          "alt": "The old riding screen: cream rounded cards over the Westermarkt",
+          "caption": "Westerkerk, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-westerkerk-after.jpg",
+          "alt": "The new riding screen: a blue street plate, a white cycle sign and a yellow card with the Westerkerk",
+          "caption": "Westerkerk, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-leidsegracht-before.jpg",
+          "alt": "The old riding screen: a cream card with a story that is cut short",
+          "caption": "Leidsegracht 106, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-leidsegracht-after.jpg",
+          "alt": "The new riding screen: a yellow card with the whole story and the house as it stands in the game",
+          "caption": "Leidsegracht 106, on a phone — After"
+        }
+      ]
+    },
 {
  "date": "2026-12-27",
  "title": "The Groote Museum gets its real front",
@@ -1514,22 +1562,51 @@
     },
     {
       "date": "2026-12-27",
-      "title": "Windows and doors sit back in the wall",
-      "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
-      "where": [
-        4.8967,
-        52.35289
-      ],
+      "title": "Stories you can follow",
+      "text": "Every story in the city was read again with one question: would a visitor understand it without the article behind it? About 1,550 were rewritten in plain words, with the main point first and people and old words explained, and about 400 dull details are gone. In Dutch, every story is now properly written.",
       "images": [
         {
-          "src": "whats-new/2026-12-27-windows-set-back-before.jpg",
-          "alt": "A brick apartment block whose windows lie flat on the wall",
-          "caption": "Van Ostadestraat, on a computer — Before"
+          "src": "whats-new/2026-12-27-clear-stories-before.jpg",
+          "alt": "The card of Leidsegracht 106 says that the corner acts as a bookend and that number 104 was hung from it",
+          "caption": "Leidsegracht 106 — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.695,
+              0.385,
+              0.13
+            ]
+          }
         },
         {
-          "src": "whats-new/2026-12-27-windows-set-back-after.jpg",
-          "alt": "The same block with its windows set back and brick showing at their sides",
-          "caption": "Van Ostadestraat, on a computer — After"
+          "src": "whats-new/2026-12-27-clear-stories-after.jpg",
+          "alt": "The same card says that number 104 next door was sinking too and was fastened to this house to hold it up",
+          "caption": "Leidsegracht 106 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The same place, another story",
+      "text": "Streets, bridges and buildings now have more to say when you come back. 752 new stories were written for places that had only one, and each was checked against its source. A street or bridge used to explain its name every time you saw its card; now it does that first, and tells a different story on each later visit.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-second-stories-before.jpg",
+          "alt": "The Berlagebrug's card explaining again who Berlage was",
+          "caption": "Berlagebrug on a second visit — Before",
+          "guard": {
+            "target": [
+              0.07,
+              0.24,
+              0.79,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-second-stories-after.jpg",
+          "alt": "The same card telling that German troops entered Amsterdam over this bridge in 1940 and Canadian liberators in 1945",
+          "caption": "Berlagebrug on a second visit — After"
         }
       ]
     },

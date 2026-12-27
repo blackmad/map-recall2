@@ -45,7 +45,7 @@ test('a clicked building tells its fact once its article arrives, and keeps that
     },
     _ensureLandmarkImage: () => {},
   };
-  for (const name of ['_cardForClickedBuilding', '_requestBuildingFacts', '_withRotatedFact', '_commitFact'] as const) {
+  for (const name of ['_cardForClickedBuilding', '_requestBuildingFacts', '_withRotatedFact', '_articleFactId', '_commitFact'] as const) {
     host[name] = (GameLandmarkRuntime.prototype as any)[name];
   }
   const building = { id: 'P1', name: '', lngLat: [4.89, 52.36] as [number, number] };

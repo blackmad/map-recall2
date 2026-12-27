@@ -15,6 +15,11 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## The riding screen: what is left (P1, 2026-12-27) — HISTORY "The riding screen looks like the street"
+
+- **Straight on unless you press** (David, 27 Dec): on a phone nothing says that the bike goes straight on when no turn is pressed, and he does not love stopping at every crossing. Show him two or three drawn ways before building one.
+- **Place pictures:** bridges, canals, streets, squares and parks (about 1,360) show their photo until their picture is drawn. `node --import tsx scripts/place-pictures/build.ts --kind=bridge,water,street,park,square --part=1/2` (19 s each, it goes on where it stopped), look at them, then `--publish`.
+
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
 
 Since 27 Dec the phone's `chase` is the tilted view from above (HISTORY "The phone's view from above shows the fronts"), which draws less than half of the old one: ask David which of the two should open first before changing it. Set `PHONE_CAM_DEFAULT` (engine/fpsCamera.ts) to `'close'` once `/phone-test` on a real iPhone has ridden `chase`, `close`, `fps` and `chase` again (after PRs 941 and 944 are live), and the low view has no more slow frames, no longer stalls and no lower final sharpness than `chase`. David picked the view itself (first-floor height) on 26 Dec. Riders who chose a view keep it. Also
@@ -597,7 +602,11 @@ Free for Antigravity:
 
 - The building story on a shop's card (`_shopBuildingStory`) still shows the article's first lines, not the building's facts.
 - Other sources than Wikipedia for the places it does not cover (Commons, the monuments register, the city's own street histories); licence first.
-- In the Dutch game a street's or canal's new fact is the first sentence of its Dutch quote, which can miss the point when the quote is longer. A written Dutch sentence per fact (`textNlWriter`) would fix it.
+- The closed card on a phone, or on a window under about 1,000 pixels, shows three or four lines, and the opening line (what the place is) takes most of them, so the story is cut off. The card that grows upwards ("Make the UI consistent") must show it whole; else put the story first.
+- The "more" button for the 189 longer stories (`rideMore.ts`, `rideMoreLoader`) is not on the card yet; same work.
+- The Dutch opening lines (`openingNl`) are still the articles' own first sentences.
+- 482 Amsterdam places still have one story; their Wikipedia articles have no more to give (HISTORY "Second and third stories"). They need another source, see above. Most passed: Waalseilandgracht, Spiegelgracht, Huiszittenbrug, Sarphatipark.
+- The 90 parks and squares with facts are known by ids of `all.json`, which no card uses, so their facts seem to show only on the neighbourhood pages. Check, then join them to the park and square cards.
 - Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
