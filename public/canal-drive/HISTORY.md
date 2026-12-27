@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## No shader is built inside a frame any more (2026-12-27)
+
+A ride at phone size built seven or eight shaders inside a frame, each at the first sight of something: a bike rack, a far bike, a hedge, a bed's soil, a market's roof and signs, the cruise boat's booth and glass, a road stand-in, the ring and beam of a lit landmark. Together with the first upload one of them held the picture for 0.12 s.
+- **Fix** (`rendererShared/lateParts.ts`, `?lateParts=0` off): a layer names the root under which things may appear mid-ride (`lateRoot`). A mesh there whose shader is not built yet stays out of the picture until it is, then comes back and the shadows are drawn again. A mesh that has been drawn is never taken out. `whenIdle` waits for held meshes, so test pictures are whole.
+- **Counted:** 8 and 7 in-frame shader builds in two rides before, 0 and 0 after.
+- **The planting's leaf picture** (0.08 s, `leafAtlas`) is drawn while the game loads, not at the first bed.
+- **A new layer** that adds meshes during a ride only needs `lateRoot`.
+
 ## Hand-made buildings arrive in small steps (2026-12-27)
 
 David's second ride of the stutter test on his iPhone: 39 and 32 frames a second (23 before), 11 and 38 pauses. From the saddle the costliest named cause was a hand-made building that arrives: 1.4 s to make ready and 0.8 s to add in a 25 s ride.

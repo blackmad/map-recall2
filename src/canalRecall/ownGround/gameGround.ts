@@ -736,6 +736,7 @@ export class OwnGround {
     if (!this.unregister) {
       this.unregister = this.frame.register('own-ground', groundParticipant(this.root, {
         visible: (zoom: number) => this.beforeRender(zoom),
+        lateRoot: () => this.standInGroup, // the cells' own shaders are built ahead (precompile)
         onMainPass: (clip: Float64Array) => { this.clipFromLocal = clip; },
         onContextRestored: () => this.contextRestored(),
       }), { order: GROUND_ORDER });

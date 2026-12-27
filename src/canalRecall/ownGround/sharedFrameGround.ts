@@ -32,10 +32,11 @@ export function groundMercatorFromLocal(): number[] {
  * the ground meshes (as built by ownGround/main.ts); `visible` lets the game
  * hide it (e.g. overview zoom, where MapLibre's flat cartography stays).
  */
-export function groundParticipant(root: any, opts: { visible?: (zoom: number) => boolean; onMainPass?: (clipFromLocal: Float64Array) => void; onContextRestored?: () => void } = {}): FrameParticipant {
+export function groundParticipant(root: any, opts: { visible?: (zoom: number) => boolean; lateRoot?: () => any; onMainPass?: (clipFromLocal: Float64Array) => void; onContextRestored?: () => void } = {}): FrameParticipant {
   const m: Mat4 = groundMercatorFromLocal();
   return {
     root,
+    lateRoot: opts.lateRoot,
     onContextRestored: opts.onContextRestored ? () => opts.onContextRestored!() : undefined,
     mercatorFromLocal: () => m,
     beforeRender: ctx => {
