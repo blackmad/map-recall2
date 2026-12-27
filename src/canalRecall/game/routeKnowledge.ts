@@ -32,6 +32,10 @@ export interface StreetNameOrigin {
 }
 
 /** Join answer names to exact extract identities without merging street/water homonyms. */
+/** What the card of a street, water or bridge is known by, also to its facts: a name alone has no extract id. */
+export const routeCardId = (entry: { id?: string } | undefined, type: RouteKnowledgeType, key: string): string =>
+  entry?.id || `${type}-knowledge:${key}`;
+
 export function buildRouteKnowledgeIndex(
   legacy: readonly StreetKnowledgeEntry[],
   streets: readonly StreetKnowledgeEntry[],
