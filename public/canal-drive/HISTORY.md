@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## More shop names read from the street photos (2026-12-27)
+
+- 42 fronts more (`shopNoteFixesPhotoNames2.ts`): 25 changes and 17 missing names from the two listing-backed lists of
+  `/mnt/project-files/sign-reading/answers/names-to-change-2.json` (compared against main dd357fe). A change needs the game's name dated before the
+  photo, a newer listing with the new name and no other newer name at the address; a missing name needs a photo and a listing that agree.
+- Left out: 8 whose trade the name doesn't tell (TRAVELLERS, BRANIE, ABBEY, Meneer de wit, DORUS, ANGELINA MARTIN, WhenNatureCalls, Frissebips.nl);
+  photo-only (194), held back (168) and look-again (12) entries. Nine of the 42 pands sit under hand-made models with no live bay (Cheese & More,
+  Kalverstraat 105, among them): their names wait for those shops to open (`check:hidden-shops`).
+
 ## Shop names read from the street photos (2026-12-26)
 
 - **What:** 77 fronts take the name on their 2025 sign (`shopNoteFixesPhotoNames.ts`, spread into `NOTE_FIXES`): 34 where the game had another name

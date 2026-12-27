@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "42 more shop names from the street photos",
+      "text": "42 more shops carry the name on their sign in the 2025 street photos: 25 had an old tenant's name and 17 had none. A name changes only where the game's name is dated before the photo, a newer listing has the new name, and no other newer business is listed at the address.",
+      "where": [
+        4.89228,
+        52.370058
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-photo-names-2-before.jpg",
+          "alt": "A front lettered SNZ LUXURY, a tenant that has left",
+          "caption": "The Rubber Duck Store — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.3,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-photo-names-2-after.jpg",
+          "alt": "The same front lettered THE RUBBER DUCK STORE",
+          "caption": "The Rubber Duck Store — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Rows of sister houses look like themselves",
       "text": "Amsterdam's builders often put up the same house many times over. We now compare photos of the fronts to find those sisters, draw each design once and put it on all of them. The first 249 houses, in 38 designs, have their real windows, stoops, balconies and gables, on the Marnixstraat, the Hobbemakade, the Admiraal de Ruijterweg, the Hoofdweg, the Churchill-laan, the Blasiusstraat and other streets.",
       "where": [

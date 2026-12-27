@@ -6,6 +6,7 @@
 import { FIVE_STREETS_FIXES } from './shopNoteFixesFiveStreets.js';
 import { SOUVENIR_FIXES } from './shopNoteFixesSouvenir.js';
 import { PHOTO_NAME_FIXES } from './shopNoteFixesPhotoNames.js';
+import { PHOTO_NAME_FIXES_2 } from './shopNoteFixesPhotoNames2.js';
 
 export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
 export type NoteFix = {
@@ -629,4 +630,5 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   ...SOUVENIR_FIXES,
   // Lane photo-names (2026-12-26): names read from street photos that a newer listing backs.
   ...PHOTO_NAME_FIXES,
+  ...PHOTO_NAME_FIXES_2,
 ];
