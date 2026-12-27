@@ -22,11 +22,20 @@ import ENDS from './deckEnds.json' with { type: 'json' };
 /** The streets under these decks on their own level, not on AHN's climb between the banks (stage-under-rail.ts --stack). */
 export const STACK_FLOORS = FLOORS as unknown as readonly UnderRailFloor[];
 
-/** Where AHN slopes down before one of these decks and the road's embankment does not (stage-embankments.ts --stack). */
-export const STACK_RAMPS = RAMPS as unknown as readonly Embankment[];
-
 export interface StackDeckFile { /** Way decks laid at the banks' level under a bridge that stands metres higher: these pieces take their place. */ drop?: string[]; decks: { /** The OSM way and the piece's number along it. */ id: string; name?: string; p: number[][] }[] }
 export const STACK_DECKS = DATA as StackDeckFile;
+/** Where AHN slopes down before one of these decks and the road's embankment does not (stage-embankments.ts --stack). */
+/** Each ramp with the level of its own bridge's end, when that lies within RAMP_AT_DECK_M of the ramp's start. */
+const RAMP_AT_DECK_M = 5;
+export const STACK_RAMPS: readonly Embankment[] = (() => {
+  const ends = new Map<string, [number, number, number][]>(), kx = 111_320 * Math.cos(52.35 * Math.PI / 180);
+  for (const d of STACK_DECKS.decks) { const way = d.id.replace(/-\d+$/, ''), list = ends.get(way) ?? []; list.push(d.p[0] as [number, number, number], d.p[d.p.length - 1] as [number, number, number]); ends.set(way, list); }
+  return (RAMPS as unknown as readonly Embankment[]).map(r => {
+    let near = RAMP_AT_DECK_M, deck: number | undefined;
+    for (const e of ends.get(r.id.slice(1).split('@')[0]) ?? []) { const d = Math.hypot((e[0] - r.pts[0][0]) * kx, (e[1] - r.pts[0][1]) * 111_320); if (d < near) { near = d; deck = e[2]; } }
+    return deck === undefined ? { ...r, unsure: true } : { ...r, deck };
+  });
+})();
 /**
  * A deck's declared end (step 7; stage-deck-ends.ts): the line where the deck's level and the ground's meet. AHN has no ground under a
  * bridge, and its hole runs on 1 to 12 m past the measured deck: the road fell into it behind the bridge. `p` goes on from the piece's

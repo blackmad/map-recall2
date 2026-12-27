@@ -117,7 +117,9 @@
 - Two bridges side by side: the ramp behind the one was wide enough to lie over the other's road as well, and the higher one won. It made a ridge
   of up to 28 cm across the A10 (52.335800, 4.941470), and about 65 ramps lay more than 10 cm over a neighbour's road. Each road keeps its own
   height now, with an even slope between them, and the grooves on the outside of a ramp's bends are filled. Steps of over 15 cm on the roads round
-  the ramps: 100,643 to 98,293 (0.5 m grid); 91 ramps better, 15 a little worse. Not counted on the drawn cells yet.
+  the ramps: 100,643 to 98,184 (0.5 m grid); 91 ramps better, 11 a little worse. The first count of it was 25 counters over their limits (30 where
+  this began) and showed that some ramps were measured in a dip, up to 1.2 m under their own bridge: the road beside them fell too (52.391880,
+  4.912743). A ramp now meets its own bridge, and one that starts over 0.6 m below it, or too far from it to tell, no longer counts for its neighbour.
 - Two bridges side by side: each slab stopped up to 25 cm short of the line they share, and the sky showed between them from below (52.309934, 4.762210).
   They reach it now; `check:deck-joints` finds none in 172 joints. Counted on 82 cells: 27 counters over their limits before the last fix, 24 after; 30 where this began.
 

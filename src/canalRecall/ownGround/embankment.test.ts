@@ -26,3 +26,14 @@ test('two ramps side by side: each road keeps its own height, with an even slope
   const bend = embankmentRelief(() => 0, 0, [{ id: 'bend', pts: [at(0, 0), at(10, 0), at(18.7, 5)], nap: [2, 2, 2], l: 8, r: 8 }]);
   for (let a = -90; a <= -60; a += 5) { const r = a * Math.PI / 180; assert.ok(Math.abs(bend(ox + 10 + 6 * Math.cos(r), oy + 6 * Math.sin(r)) - 2) < 0.01, `the wedge at ${a}`); }
 });
+
+test('a ramp measured too low does not pull the road beside it down, and meets its own bridge where the ground stood that high', () => {
+  const [ox, oy] = toLocal(4.9, 52.35), at = (x: number, y: number): [number, number] => { const p = fromLocal(ox + x, oy + y); return [p[0], p[1]]; };
+  const high: Embankment = { id: 'high', pts: [at(0, 6), at(20, 6)], nap: [4, 4], l: 5, r: 16 }, low: Embankment = { id: 'low', pts: [at(0, 0), at(20, 0)], nap: [3, 3], l: 8, r: 5 };
+  const z = (b: Partial<Embankment>, x: number, y: number) => embankmentRelief(() => 0, 0, [{ ...low, ...b }, high])(ox + x, oy + y);
+  assert.ok(Math.abs(z({}, 1, 0) - 3) < 0.03, 'sure of its height, it keeps it');
+  assert.ok(Math.abs(z({ deck: 4.9 }, 1, 0) - 4) < 0.03, 'its bridge ends 1.9 m higher: a dip'); assert.ok(Math.abs(z({ unsure: true }, 1, 0) - 4) < 0.03, 'nothing to check it by');
+  assert.ok(Math.abs(z({ deck: 3.4 }, 0.5, 0) - 3.39) < 0.03, 'up to its own bridge'); assert.ok(Math.abs(z({ deck: 3.4 }, 19.5, 0) - 3.01) < 0.03, 'and its own level at the far end');
+  // Alone it is as it was planned.
+  assert.ok(Math.abs(embankmentRelief(() => 0, 0, [{ ...low, deck: 3.4 }])(ox + 0.5, oy) - 3) < 0.01);
+});
