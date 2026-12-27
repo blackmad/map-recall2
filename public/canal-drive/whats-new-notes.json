@@ -2,6 +2,64 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-27",
+      "title": "2,800 post-war flats have the front their photo shows",
+      "text": "Flats from Bos en Lommer to Osdorp now have the street front that photos of them or of the same design next door show: stair glass over the entrance, balconies where they really hang, garages, and windows of the right size in the right place. Before, they shared one even grid of windows.",
+      "where": [
+        4.853192,
+        52.38291
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-fronts-stair-before.jpg",
+          "alt": "A brown brick row of flats with an even line of windows over the entrance",
+          "caption": "Bos en Lommer — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.3,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-street-fronts-stair-after.jpg",
+          "alt": "The same flats with stair glass over a door with glass on both sides, and long balconies on either side",
+          "caption": "Bos en Lommer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Stair windows over the doors of the Lauernessestraat flats",
+      "text": "The 40 flats on and beside Lauernessestraat now have the front that street photos show: a tall strip of glass over each entrance, green balconies on either side, and every window in its own place. Before, windows and balconies ran straight over the doors.",
+      "where": [
+        4.84162,
+        52.38243
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-stair-strips-lauernessestraat-before.jpg",
+          "alt": "A brick row of flats with pale panels and windows straight over the entrances",
+          "caption": "Lauernessestraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.6,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-stair-strips-lauernessestraat-after.jpg",
+          "alt": "The same row with a tall strip of glass over each entrance and green balconies on either side",
+          "caption": "Lauernessestraat — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Louise Wentstraat 230 and Van Beuningenstraat 48, rebuilt from photos",
       "text": "Both were plain blocks without a single front door. Louise Wentstraat 230 now has its glass corner, its stair towers of glass, its three tall towers with balconies and the brick terrace wall along the water. Van Beuningenstraat 48 gets its corner balconies, white bands, dark red pipes and green doors. The painted scene on its west end wall is not drawn yet.",
