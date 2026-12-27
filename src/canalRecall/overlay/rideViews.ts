@@ -34,7 +34,7 @@ export function chooseRideView(view: RideView, host: CamHost = globalThis as nev
   return 'chase';
 }
 
-/** Whether the tilt and spin sliders move this view: not a flat map, nor a camera that stands on the street (first person, a phone's close view). */
+/** Whether the tilt and spin sliders move this view: not a flat map, nor a camera on the street, nor a phone's views, which frame the street themselves. */
 export function viewTilts(view: RideView, phone = isPhoneScreen()): boolean {
-  return view === 'chase' || (view === 'close' && !phone);
+  return !phone && (view === 'chase' || view === 'close');
 }

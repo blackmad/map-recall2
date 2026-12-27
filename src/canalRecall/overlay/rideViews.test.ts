@@ -25,8 +25,8 @@ test('in a ride the engine is asked and told', () => {
 });
 
 test('the tilt and spin sliders show only where they move something', () => {
-  assert.deepEqual((['north', 'heading', 'chase', 'close', 'fps'] as const).map(v => viewTilts(v, true)), [false, false, true, false, false]);
-  assert.equal(viewTilts('close', false), true);
+  assert.deepEqual((['north', 'heading', 'chase', 'close', 'fps'] as const).map(v => viewTilts(v, true)), [false, false, false, false, false]);
+  assert.deepEqual((['chase', 'close', 'fps'] as const).map(v => viewTilts(v, false)), [true, true, false]);
 });
 
 test('a phone rides its flat map north up, whatever was saved; a computer keeps both', () => {
