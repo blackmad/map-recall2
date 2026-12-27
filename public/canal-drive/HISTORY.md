@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Rooms, far houses and pavement things cost a ride less (2026-12-27)
+
+What still held up a frame in the lab's phone-size saddle ride of 22 s, once models came in steps and no shader was built late: 258 blocks over 16 ms, 66 over 33.
+- **Rooms behind hand-made shop glass** (`blockFace/shopRoomTris.ts`, `shopProps/coplanar.ts`, `kitRetail/bespokeRoomsThree.ts`): furnishing one part took up to 80 ms, most of it looking for faces in one plane. The same tests now run on plain numbers, a pass only asks about faces that moved, a colour is toned once, and the frame is handed back every 4 ms instead of 12. All 27 street chunks with such rooms (166 openings, 108,000 triangles) come out the same to the bit, in half the time; the longest slice went from 103 to 41 ms.
+- **Far houses on phones are split by world cell** (`coarseSplit.ts`, on for desktops since November). Eight houses arriving made the page hand 6,800 to the worker again, 61 ms each time; now 9 to 22. The parts off the screen are neither uploaded nor drawn: at the two phone views of `perf:quick` 14 and 21 MB less graphics memory, 4 and 7 % fewer triangles, 8 and 9 more draws. `?coarseSplit=0` goes back.
+- **Greens, posts, bins, lights and terraces** are rebuilt every 15 m. Each asked the ground's height three times a thing and worked out its place again; `GroundHeights` keeps a known height until the ground says that it changed. 0.9 s of work a ride became 0.35. The merged terraces take their normals from the model instead of working them out per rebuild.
+- **The farthest tree models** and the shadows' are made while the game loads, not at the first tree that needs one (up to 27 ms).
+- **After:** 233 blocks over 16 ms, 53 over 33. Garbage collection is still the longest single stop in Chromium (Safari's differs); `planWayDecks` (70 ms once) and the garden of lizards come next.
+- **The phone test** rides two more stretches from the saddle: with real windows (`windowSdf=1&farWindows=1`) and with shadows held on (`governor=0`), because David asked why buildings look flatter there.
+
 ## No shader is built inside a frame any more (2026-12-27)
 
 A ride at phone size built seven or eight shaders inside a frame, each at the first sight of something: a bike rack, a far bike, a hedge, a bed's soil, a market's roof and signs, the cruise boat's booth and glass, a road stand-in, the ring and beam of a lit landmark. Together with the first upload one of them held the picture for 0.12 s.

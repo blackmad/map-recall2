@@ -13,7 +13,8 @@
 import { PlantParts } from '../freePlants/housePlants';
 import { freePlantsOn } from '../freePlants/pack';
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
-import { onKnownGround } from '../rendererShared/knownGround';
+import { GroundHeights } from '../rendererShared/knownGround';
+import { ensureGeometryBounds } from '../rendererShared/fastBounds.ts';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { radiusCentre } from '../rendererShared/riderViewBox';
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
@@ -104,29 +105,44 @@ export function terraceMergeOn(): boolean {
 /** One unit to merge: its model (non-indexed triangles, vertex colours), local position, yaw and slot colour (linear RGB). */
 export interface MergeUnit { model: { positions: Float32Array; colours: Float32Array }; x: number; y: number; z: number; yaw: number; slot: readonly [number, number, number] }
 
+const normalsOf = new WeakMap<Float32Array, Float32Array>();
+/** Every triangle's own normal at its three corners, worked out once a model (three's computeVertexNormals on loose triangles). */
+function faceNormals(P: Float32Array): Float32Array {
+  let N = normalsOf.get(P);
+  if (N) return N;
+  normalsOf.set(P, N = new Float32Array(P.length));
+  for (let i = 0; i < P.length; i += 9) {
+    const ux = P[i + 6] - P[i + 3], uy = P[i + 7] - P[i + 4], uz = P[i + 8] - P[i + 5], vx = P[i] - P[i + 3], vy = P[i + 1] - P[i + 4], vz = P[i + 2] - P[i + 5];
+    const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = Math.hypot(x, y, z) || 1;
+    for (let k = i; k < i + 9; k += 3) { N[k] = x / l; N[k + 1] = y / l; N[k + 2] = z / l; }
+  }
+  return N;
+}
+
 /**
  * Every selected unit in one geometry (one draw): each model's triangles turned by the yaw and moved to the unit, its
  * slot colour (the kit's magenta, terraceMaterial's tSlot test) replaced by the unit's, and the unit's position per
  * vertex (`anchor`) for the distance fade. Before this a terrace pose drew one InstancedMesh per model and level:
  * 5-15 draws for a few thousand triangles (frame counts 2026-12-11).
  */
-export function mergeTerraceUnits(units: readonly MergeUnit[]): { positions: Float32Array; colours: Float32Array; anchors: Float32Array; triangles: number } {
+export function mergeTerraceUnits(units: readonly MergeUnit[]): { positions: Float32Array; colours: Float32Array; anchors: Float32Array; normals: Float32Array; triangles: number } {
   let n = 0;
   for (const u of units) n += u.model.positions.length / 3;
-  const positions = new Float32Array(n * 3), colours = new Float32Array(n * 3), anchors = new Float32Array(n * 2);
+  const positions = new Float32Array(n * 3), colours = new Float32Array(n * 3), anchors = new Float32Array(n * 2), normals = new Float32Array(n * 3);
   let v = 0;
   for (const u of units) {
-    const c = Math.cos(u.yaw), sn = Math.sin(u.yaw), P = u.model.positions, C = u.model.colours, k = P.length / 3;
+    const c = Math.cos(u.yaw), sn = Math.sin(u.yaw), P = u.model.positions, C = u.model.colours, N = faceNormals(P), k = P.length / 3;
     for (let i = 0; i < k; i++) {
       const a = (v + i) * 3, b = i * 3, x = P[b], y = P[b + 1];
       positions[a] = u.x + x * c - y * sn; positions[a + 1] = u.y + x * sn + y * c; positions[a + 2] = u.z + P[b + 2];
+      normals[a] = N[b] * c - N[b + 1] * sn; normals[a + 1] = N[b] * sn + N[b + 1] * c; normals[a + 2] = N[b + 2];
       const slot = C[b] >= 0.98 && C[b + 1] <= 0.02 && C[b + 2] >= 0.98;
       colours[a] = slot ? u.slot[0] : C[b]; colours[a + 1] = slot ? u.slot[1] : C[b + 1]; colours[a + 2] = slot ? u.slot[2] : C[b + 2];
       anchors[(v + i) * 2] = u.x; anchors[(v + i) * 2 + 1] = u.y;
     }
     v += k;
   }
-  return { positions, colours, anchors, triangles: n / 3 };
+  return { positions, colours, anchors, normals, triangles: n / 3 };
 }
 
 /** What to draw for a unit: its mesh at the level for its distance, and its slot colour (sRGB hex; undefined: white). */
@@ -242,7 +258,8 @@ export class TerraceLayer {
   }
   private colours: string[] = []; private root = ''; private plants: PlantParts | null = null; private plantsAsked = false;
   setGroundBase(fn: ((p: [number, number]) => number | undefined) | null): void { this.groundBase = fn; this.refreshGroundBases(); }
-  refreshGroundBases(): void { if (this.debug.ready) { this.builtAt = null; this.rebuilds.request(); } }
+  private readonly heights = new GroundHeights();
+  refreshGroundBases(): void { this.heights.reset(); if (this.debug.ready) { this.builtAt = null; this.rebuilds.request(); } }
   /**
    * Only waking from a suspension rebuilds: the world view calls this every frame (cityExtras.setSuspended from the
    * game's sync), and a request on each call rebuilt the terraces ~8 times a second at a standing pose, each rebuild
@@ -276,7 +293,7 @@ export class TerraceLayer {
     for (const { i, level: band } of this.levels(near, far, at)) {
       const u = this.units[i], { id, look, level, colour, key } = unitDrawing(u, band, this.colours);
       byModel[key] = (byModel[key] ?? 0) + 1;
-      const z = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
+      const z = this.groundBase ? (this.heights.at(u, this.groundBase) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
       const slot = colour ? col.set(colour) : col.setRGB(1, 1, 1);
       list.push({ model: terraceModel(id, level, look), x: this.pos[2 * i], y: this.pos[2 * i + 1], z, yaw: u.yaw, slot: [slot.r, slot.g, slot.b] });
     }
@@ -285,7 +302,8 @@ export class TerraceLayer {
       geometry.setAttribute('position', new THREE.BufferAttribute(m.positions, 3));
       geometry.setAttribute('color', new THREE.BufferAttribute(m.colours, 3));
       geometry.setAttribute('terraceAnchor', new THREE.BufferAttribute(m.anchors, 2));
-      geometry.computeVertexNormals(); geometry.computeBoundingSphere(); geometry.userData.triangles = m.triangles;
+      geometry.setAttribute('normal', new THREE.BufferAttribute(m.normals, 3));
+      ensureGeometryBounds(THREE, geometry); geometry.userData.triangles = m.triangles;
       const mesh = new THREE.Mesh(geometry, this.material);
       mesh.name = 'terraces/merged'; mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame;
       mesh.userData.merged = true;
@@ -303,7 +321,7 @@ export class TerraceLayer {
     const leaves = Object.assign(this.plants.leaves(), { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 });
     const mesh = new THREE.InstancedMesh(this.plants.shape('cafe-hedge/near'), leaves, some.length), m = new THREE.Matrix4();
     some.forEach((i, j) => {
-      const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
+      const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.heights.at(u, this.groundBase) ?? 0) + unitLiftM(u.level) : 0;
       mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1));
     });
     mesh.name = 'terraces/hedges'; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.computeBoundingSphere();
@@ -320,7 +338,7 @@ export class TerraceLayer {
     const merge = terraceMergeOn();
     this.material ??= terraceMaterial(THREE, this.riderUniform, merge);
     const picked = selectUnits(this.pos, this.buckets, c[0], c[1]);
-    const known = (ids: number[]) => ids.filter(i => onKnownGround([this.units[i]], this.groundBase).length > 0);
+    const known = (ids: number[]) => !this.groundBase ? ids : ids.filter(i => this.heights.at(this.units[i], this.groundBase) !== undefined);
     const near = known(picked.near), far = known(picked.far);
     if (freePlantsOn('beds')) this.plantHedges(THREE, near);
     if (merge) { this.rebuildMerged(THREE, near, far, c, t0); return; }
@@ -335,7 +353,7 @@ export class TerraceLayer {
       const geometry = this.geometry(g.id, g.level, g.look), mesh = new THREE.InstancedMesh(geometry, this.material, g.items.length);
       mesh.name = `terraces/${key}`;
       g.items.forEach(({ i, colour }, j) => {
-        const u = this.units[i], base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
+        const u = this.units[i], base = this.groundBase ? (this.heights.at(u, this.groundBase) ?? 0) + (u.deckM ?? unitLiftM(u.level)) : 0;
         pos.set(this.pos[2 * i], this.pos[2 * i + 1], base); q.setFromAxisAngle(z, u.yaw);
         m4.compose(pos, q, one); mesh.setMatrixAt(j, m4);
         mesh.setColorAt(j, colour ? col.set(colour) : white);

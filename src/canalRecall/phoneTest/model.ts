@@ -53,6 +53,9 @@ const ABOVE_S = 25;
 export const STUTTER: readonly Variant[] = [
   { id: 'above', name: 'From above, as phones get it now', flags: { view: 'north' }, rideS: ABOVE_S },
   { id: 'saddle', name: 'From the saddle', flags: { cam: 'fps' }, rideS: ABOVE_S },
+  // David 2026-12-27: buildings look flatter on the phone. What the two things it leaves out there would cost.
+  { id: 'saddle-windows', name: 'With real windows', flags: { cam: 'fps', windowSdf: '1', farWindows: '1', homeRooms: '0' }, rideS: ABOVE_S },
+  { id: 'saddle-shadows', name: 'With shadows all the way', flags: { cam: 'fps', governor: '0' }, rideS: ABOVE_S },
   { id: 'above-parts', name: 'From above, part by part', flags: { view: 'north' }, rideS: 12, parts: true },
   { id: 'saddle-parts', name: 'From the saddle, part by part', flags: { cam: 'fps' }, rideS: 12, parts: true },
 ];

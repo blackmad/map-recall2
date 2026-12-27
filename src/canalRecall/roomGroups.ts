@@ -15,6 +15,7 @@ const sameItems = (a: readonly unknown[], b: readonly unknown[]): boolean => a.l
 
 export class RoomGrouper {
   private readonly held = new WeakMap<readonly Feature[], HeldList>();
+  private readonly shops = new WeakMap<readonly Feature[], { of: number; specs: boolean; shops: Feature[] }>();
   /** Neighbour searches made (tests and diagnostics). */
   searches = 0;
 
@@ -31,10 +32,7 @@ export class RoomGrouper {
         const l = lists.get(list);
         if (l) l.push(f); else lists.set(list, [f]);
       };
-      for (const f of list) {
-        // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
-        const specGlass = !!f.properties.frontGlass && specs;
-        if (!f.properties.shopTemplate && !specGlass) continue;
+      for (const f of this.shopsOf(list, specs)) {
         if (waits && !waits.has(String(f.properties.id ?? ''))) continue; // the shared kit furnished every bay of it
         const rk = f.properties.shopTemplate ? roomTileOfFeature(f) : null;
         if (rk && tiles.has(rk)) add(ROOMS_PREFIX + rk, f);
@@ -55,6 +53,14 @@ export class RoomGrouper {
       out.set(k, stores);
     }
     return out;
+  }
+
+  /** The stores of a `near:` list: a few dozen of its hundreds of houses, and all that a regroup has to ask about. */
+  private shopsOf(list: readonly Feature[], specs: boolean): readonly Feature[] {
+    let held = this.shops.get(list);
+    // Lane 2d-f (specRooms.ts): a storefront spec's open windows have cell rooms only (no template room).
+    if (!held || held.of !== list.length || held.specs !== specs) this.shops.set(list, held = { of: list.length, specs, shops: list.filter(f => f.properties.shopTemplate || (specs && f.properties.frontGlass)) });
+    return held.shops;
   }
 
   private neighbours(key: string, list: Feature[], members: Feature[], facing: boolean): Feature[] {
