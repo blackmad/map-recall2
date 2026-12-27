@@ -179,6 +179,7 @@ export function streetCardWithRotatedFact(
  * A story about the person the street is named after explains the name too, and
  * better than the register's record of offices ("man of letters, one of the
  * leading figures of the 'Réveil'"): those come first, the origin after them.
+ * So does any story its editor found better than the name's line (`beforeName`).
  */
 export function originTurn(
   noticeId: string,
@@ -190,7 +191,9 @@ export function originTurn(
   if (!text) return null;
   const key = factKey(noticeId, { text });
   const toldAt = rotation.history[key];
-  const due = toldAt === undefined ? !story.fact.namesake || story.repeat : (story.repeat && toldAt < rotation.history[story.key]);
+  // A ranked story was compared with the name's line; for the others, one about the namesake goes first.
+  const first = story.fact.rank === undefined ? story.fact.namesake : story.fact.beforeName;
+  const due = toldAt === undefined ? !first || story.repeat : (story.repeat && toldAt < rotation.history[story.key]);
   return due ? { key, fact: { kind: 'naming' } } : null;
 }
 

@@ -3,6 +3,31 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "The best story comes first",
+      "text": "The Westerkerk used to open with its missing organ or a yearly concert. Now it tells that Rembrandt was buried there as a poor man and that nobody knows where. The stories of 3,425 places were compared with each other, and 1,155 places now start with a better one. Streets tell a good story before they explain their name. The Night Watch, Anne Frank's canal and the floating flower market got the stories they lacked.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-best-story-first-before.jpg",
+          "alt": "The Westerkerk's card says that the church opened without an organ because strict Protestants thought music unholy",
+          "caption": "Westerkerk, first story — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.2,
+              0.68,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-best-story-first-after.jpg",
+          "alt": "The same card says that Rembrandt was buried in this church in 1669 as a poor man and that nobody knows where",
+          "caption": "Westerkerk, first story — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "The riding screen looks like the street",
       "text": "The signs on your screen are now the city's own: blue plates for street names, a white cycle sign for where you are going. Stories come on a yellow card along the bottom, with a picture of the building as it stands in the game. A story is never cut off, and More opens the rest. The pause, the arrival and the help match.",
       "images": [

@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## The best story of a place comes first (2026-12-27)
+
+- **Why:** David: "rembrant's brithday being celebrated yearly at westerkerk seems far from the most interesting fact about it, to show first".
+- **Cause:** every story had a grade of 1 to 3, given alone. In 1,579 of 2,668 places with several stories two or more shared the top grade, and then the kind of story decided, less the kinds told just before. And the best story was sometimes missing: nothing said that Rembrandt was buried there.
+- **Repair** (`factOrder.ts`, `scripts/data/fact-order-amsterdam.json`): the stories of a place are compared with each other, and with the line that explains a street's name. `Fact.rank` goes before grade, kind and variety. The grades are dealt out again in that order, because cards open by themselves on the grade.
+- **Counted:** 3,425 places ranked by small models (Sonnet for well-known places, bridges and long streets, Haiku for the rest; on one shared sheet they agreed on the first story in 130 of 176). 90 places read by hand. 1,155 of 2,725 places open with another story than before.
+- **Streets:** on 1,267 more streets, waters and bridges the story comes before the name's explanation, which follows at its own place in the order. 94 still explain the name first, because that is the better story.
+- **Written by hand:** 12 stories for places that lacked what they are known for: Westerkerk (Rembrandt's grave, Anne Frank and the bells), Rijksmuseum (the Night Watch, twice), Van Gogh Museum, Tuschinski (twice), Nieuwe Kerk, Singel, Prinsengracht, Oudezijds Achterburgwal, Prof. Tulpplein.
+- **Found on the way:** stories added under a street name earlier that day had hidden the ones of the park or square with that name (15 places; the Vondelpark told one story instead of six). The card now tells both, the same story once (`buildFactIndex`).
+- **New stories** need a place in the order, else they come last: `scripts/rank-facts.ts`.
+
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.

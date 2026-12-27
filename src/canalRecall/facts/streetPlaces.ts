@@ -8,9 +8,9 @@ import type { FactsFile } from './factTypes.ts';
 
 const PLACES: ReadonlySet<string> = new Set(['squares', 'parks']);
 
-/** Give each square and park the id of the street card with its name, unless that card has stories of its own. */
+/** Give each square and park the id of the street card with its name; the card adds its stories to its own (`buildFactIndex`). */
 export function joinPlacesToStreets(file: FactsFile, index: RouteKnowledgeIndex, normalise: (name: string) => string): FactsFile {
-  const taken = new Set(file.features.map((feature) => feature.id));
+  const taken = new Set<string>();
   return {
     ...file,
     features: file.features.map((feature) => {

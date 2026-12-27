@@ -11,8 +11,10 @@
 //
 //   1. Something you have not been told beats something you have. A repeat
 //      teaches nothing and reads as a bug.
-//   2. The better story first (`Fact.interest`). Most places are passed once or
-//      twice, so a tale kept behind an architect's name is a tale never told.
+//   2. The better story first: `Fact.rank`, where the stories of a place were
+//      compared with each other, else its grade (`Fact.interest`). Most places
+//      are passed once or twice, so a tale kept behind an architect's name is a
+//      tale never told.
 //   3. Vary the kind. Three construction dates in a row down one canal is
 //      technically four facts and feels like one; a naming story, then a
 //      person, then an oddity, is the same information and stays awake.
@@ -43,6 +45,10 @@ export function emptyRotationState(): RotationState {
 
 /** What the editor made of a fact; one nobody graded sits in the middle. */
 const interestOf = (fact: Pick<Fact, 'interest'>): number => fact.interest ?? 2;
+
+/** Below zero when `a` is the better story. A story nobody compared comes after those that were. */
+const byWorth = (a: Pick<Fact, 'rank' | 'interest'>, b: Pick<Fact, 'rank' | 'interest'>): number =>
+  (a.rank ?? 99) - (b.rank ?? 99) || interestOf(b) - interestOf(a);
 
 /** How many recent kinds the variety rule looks back over. Two is enough to
  *  break a run without starving a feature that only has `history` facts. */
@@ -121,7 +127,7 @@ export function chooseFact(
   scored.sort((a, b) =>
     // Unseen first; then among seen, the one shown longest ago; then appeal.
     Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen)
-    || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact))
+    || (a.seen || b.seen ? 0 : byWorth(a.fact, b.fact))
     || (a.seen && b.seen ? a.lastShown - b.lastShown : 0)
     || b.score - a.score);
   const best = scored[0];
@@ -157,7 +163,7 @@ export function expandedFacts(
   return facts
     .filter((fact) => fact.text !== shownText)
     .slice()
-    .sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind])
+    .sort((a, b) => byWorth(a, b) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind])
     .slice(0, limit);
 }
 

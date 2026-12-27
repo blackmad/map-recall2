@@ -105,6 +105,10 @@ export interface Fact {
   interest?: FactInterest;
   /** About the person the street or bridge is named after, so it explains the name as well as the register's line does. */
   namesake?: true;
+  /** Its place among the stories of this place, 1 the best: compared with each other (`factOrder.ts`), where `interest` is a grade given alone. */
+  rank?: number;
+  /** A better story than the register's line about the name, so it is told before that line. */
+  beforeName?: true;
   /** Article heading the source passage came from; `''` for the lede. */
   section: string;
   /** Exact Wikipedia passage that supports the locally written fact. */
