@@ -1,0 +1,406 @@
+{
+ "schemaVersion": 1,
+ "id": "floraweg-170",
+ "pand": "0363100012117753",
+ "brief": "scripts/landmarks/floraweg-170-brief.md",
+ "signature": [
+  "painted-panels",
+  "cut-out-flowers",
+  "brick-piers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-87",
+   "bearing": 87,
+   "lengthM": 46.2,
+   "centre": [
+    4.91304,
+    52.400312
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000307_pano_0000_001057",
+   "capturedAt": "2017-05-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "cut-out-flowers",
+     "kind": "other",
+     "where": "big flowers cut out of sheet that hang over the brick piers and the roof edge",
+     "approxSizeM": [
+      2.3,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002335_pano_0002_000138",
+     "how": "three layered scalloped plates"
+    },
+    {
+     "id": "school-mark",
+     "kind": "lettering",
+     "where": "blue mark high on the brick corner pier",
+     "approxSizeM": [
+      1.6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002335_pano_0002_000138",
+     "how": "plain raised blue shape, not the exact logo"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 31.7,
+   "centre": [
+    4.9126545,
+    52.400089
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_06-27-54_00995",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "painted-panels",
+     "kind": "other",
+     "where": "sheets painted in washes of blue, green and white with flowers drawn in ink, above and below the windows",
+     "approxSizeM": [
+      6.2,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002335_pano_0002_000143",
+     "how": "sheets in uneven colour patches with ink lines on them; the drawing is simplified"
+    },
+    {
+     "id": "brick-piers",
+     "kind": "other",
+     "where": "brown brick piers standing forward between the window bays",
+     "approxSizeM": [
+      2.3,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002335_pano_0002_000148",
+     "how": "solid piers a third of a metre in front of the bays"
+    }
+   ]
+  },
+  {
+   "tag": "w03-357",
+   "bearing": 357,
+   "lengthM": 25.8,
+   "centre": [
+    4.912684,
+    52.4004845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 25,
+   "centre": [
+    4.912292,
+    52.4006625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_06-27-54_01164",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-267",
+   "bearing": 267,
+   "lengthM": 19.8,
+   "centre": [
+    4.9122235,
+    52.400269
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-177",
+   "bearing": 177,
+   "lengthM": 13.3,
+   "centre": [
+    4.9123305,
+    52.400184
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-87",
+   "bearing": 87,
+   "lengthM": 11.8,
+   "centre": [
+    4.9125485,
+    52.400574
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-266",
+   "bearing": 266,
+   "lengthM": 11.7,
+   "centre": [
+    4.912056,
+    52.4005545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-357",
+   "bearing": 357,
+   "lengthM": 10,
+   "centre": [
+    4.9129445,
+    52.400516
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-267",
+   "bearing": 267,
+   "lengthM": 7.8,
+   "centre": [
+    4.912416,
+    52.400115
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-177",
+   "bearing": 177,
+   "lengthM": 7.8,
+   "centre": [
+    4.913005,
+    52.400103
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_06-27-54_01000",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w12-267",
+   "bearing": 267,
+   "lengthM": 7.7,
+   "centre": [
+    4.9122065,
+    52.4004295
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-87",
+   "bearing": 87,
+   "lengthM": 5.1,
+   "centre": [
+    4.912477,
+    52.400647
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-267",
+   "bearing": 267,
+   "lengthM": 5,
+   "centre": [
+    4.912111,
+    52.4006325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w15-177",
+   "bearing": 177,
+   "lengthM": 5,
+   "centre": [
+    4.9121665,
+    52.4004625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w16-266",
+   "bearing": 266,
+   "lengthM": 4.9,
+   "centre": [
+    4.9121275,
+    52.400483
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w17-87",
+   "bearing": 87,
+   "lengthM": 4.7,
+   "centre": [
+    4.912493,
+    52.400498
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w18-356",
+   "bearing": 356,
+   "lengthM": 4.4,
+   "centre": [
+    4.912511,
+    52.4006255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w19-176",
+   "bearing": 176,
+   "lengthM": 4.3,
+   "centre": [
+    4.9120935,
+    52.4005035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w20-356",
+   "bearing": 356,
+   "lengthM": 4.3,
+   "centre": [
+    4.9120815,
+    52.4006085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w21-177",
+   "bearing": 177,
+   "lengthM": 4.3,
+   "centre": [
+    4.9125225,
+    52.40052
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w22-267",
+   "bearing": 267,
+   "lengthM": 4.2,
+   "centre": [
+    4.912226,
+    52.400377
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w23-177",
+   "bearing": 177,
+   "lengthM": 4.2,
+   "centre": [
+    4.912916,
+    52.400111
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_06-27-54_00999",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w24-267",
+   "bearing": 267,
+   "lengthM": 4.1,
+   "centre": [
+    4.91243,
+    52.4001695
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

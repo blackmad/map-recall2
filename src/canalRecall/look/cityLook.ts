@@ -68,6 +68,7 @@ import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DEC
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { CLEAR_WINDOWS, PANE_MAX_M, SOFT_GLASS } from './clearWindows.js';
 import { HOME_ROOMS, HOME_ROOM_SET } from './homeRooms.js';
+import { TIME } from './timeOfDay.js';
 import { homeArtUniforms, type HomeArtUniforms } from './homeArt.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
@@ -538,7 +539,7 @@ export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
-const SKY_TINT = 'vec3(0.035, 0.05, 0.07)';
+const SKY_TINT = TIME ? `vec3(${[0.035, 0.05, 0.07].map(v => (v * TIME!.ambient).toFixed(4)).join(', ')})` : 'vec3(0.035, 0.05, 0.07)';
 /**
  * CITY_GLASS_REFLECT (look/glassReflect.ts): in place of the constant sky tint, the analytic sky reflected with a
  * Fresnel term; the albedo the lights then see keeps (1 - F)(1 - metalness). `normal` and `vViewPosition` are view
@@ -1240,7 +1241,7 @@ if (HL_PAINT(vHighlight)) totalEmissiveRadiance += ${HIGHLIGHT_LINEAR} * ${glslF
 ${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} * vSlot.w${view ? ' * (1.0 - cityGlassK)' : ''};`}
 #else
 // Storefronts 2.0 parallax room emissive lamps + bay glazing constant sky tint.
-else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * shopRoomEmissive;
+else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * ${TIME ? `(shopRoomEmissive + vec3(${TIME.shop.map(glslFloat).join(', ')}))` : 'shopRoomEmissive'};
 else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r)${view ? ' * (1.0 - cityGlassK)' : ''};
 #endif${view ? (coherent ? GLASS_VIEW_COHERENT_EMISSIVE : GLASS_VIEW_EMISSIVE) : ''}`);
       if ('CITY_CONTACT_SHADE' in contact) injectContactShade(shader);

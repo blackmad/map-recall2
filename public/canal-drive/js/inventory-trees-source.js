@@ -15,6 +15,7 @@ setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
 import {ViewResidency,GridResidency} from '../../../src/canalRecall/viewResidency.ts';
 import {foliageDisplayHex} from '../../../src/canalRecall/look/palette.ts';
+import {softLeafEdges} from '../../../src/canalRecall/look/leafEdges.ts';
 import {calmFoliage,treeCalmFlag} from '../../../src/canalRecall/look/calmTones.ts';
 // `?realLook=trees` (look/realLook.ts, default off): crowns in the sampled species colour with a per-tree spread, smooth-shaded.
 import {realLookOn,realFoliageHex} from '../../../src/canalRecall/look/realLook.ts';
@@ -734,7 +735,9 @@ export class InventoryTrees {
       if(!this.materials.has(name)){
         const mat=grown?this.grownMaterial(lod):new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(leaves?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});
         barkColours(mat,!!grown,foot);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
-        this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);
+        const faded=this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat;
+        // The shadow's own material keeps its plain cut: three would cast a softened leaf with a bar of 0.5, thinner than the tree.
+        this.materials.set(name,lod==='shadow'?faded:softLeafEdges(faded));
       }
       return {wood:false,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};
     }

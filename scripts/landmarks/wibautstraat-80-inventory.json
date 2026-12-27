@@ -1,0 +1,409 @@
+{
+ "schemaVersion": 1,
+ "id": "wibautstraat-80",
+ "pand": "0363100012129127",
+ "brief": "scripts/landmarks/wibautstraat-80-brief.md",
+ "signature": [
+  "bands",
+  "ribbon",
+  "crown",
+  "forks",
+  "mesh",
+  "balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-70",
+   "bearing": 70,
+   "lengthM": 76.95,
+   "centre": [
+    4.91082,
+    52.35576
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_00375",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "bands",
+     "kind": "other",
+     "where": "five floors of white brick bands",
+     "approxSizeM": [
+      76.9,
+      1.37
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00375",
+     "how": "front()"
+    },
+    {
+     "id": "ribbon",
+     "kind": "window-shape",
+     "where": "dark windows in bays of four panes between grey piers",
+     "approxSizeM": [
+      4.99,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00375",
+     "how": "front()"
+    },
+    {
+     "id": "crown",
+     "kind": "other",
+     "where": "crown of two floors in a staggered grid of taupe posts that stands out over an open dark floor",
+     "approxSizeM": [
+      78,
+      6.35
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002910_pano_0007_000075",
+     "how": "crown(), grid()"
+    },
+    {
+     "id": "boxes",
+     "kind": "other",
+     "where": "two dark shop boxes that stand out of the front",
+     "approxSizeM": [
+      17.5,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00375",
+     "how": "shops()"
+    },
+    {
+     "id": "forks",
+     "kind": "other",
+     "where": "two concrete columns that widen upwards beside the shop entrance",
+     "approxSizeM": [
+      2.9,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00375",
+     "how": "fork()"
+    },
+    {
+     "id": "ah-letters",
+     "kind": "lettering",
+     "where": "Albert Heijn in blue letters on the canopy",
+     "approxSizeM": [
+      3.3,
+      0.52
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00375",
+     "how": "boardSign() albert-heijn"
+    },
+    {
+     "id": "gg",
+     "kind": "lettering",
+     "where": "Gall & Gall in white letters",
+     "approxSizeM": [
+      1.75,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00375",
+     "how": "solidWord(), a stock sans"
+    },
+    {
+     "id": "floor",
+     "kind": "lettering",
+     "where": "FLOOR in thin round letters over the letter boxes",
+     "approxSizeM": [
+      4.2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00375",
+     "how": "floorName()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-340",
+   "bearing": 340,
+   "lengthM": 41.25,
+   "centre": [
+    4.91035,
+    52.35602
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_12-01-53_00962",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "bands-n",
+     "kind": "other",
+     "where": "the same bands and windows, eight bays",
+     "approxSizeM": [
+      41.25,
+      17.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_12-01-53_00962",
+     "how": "front()"
+    },
+    {
+     "id": "crown-n",
+     "kind": "other",
+     "where": "the crown runs on as an open frame over a roof terrace at the west end",
+     "approxSizeM": [
+      42.2,
+      6.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_12-01-53_00962",
+     "how": "crown()"
+    },
+    {
+     "id": "etos",
+     "kind": "lettering",
+     "where": "Etos in pale letters on the glass",
+     "approxSizeM": [
+      1.3,
+      1.04
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00367",
+     "how": "boardSign() etos"
+    },
+    {
+     "id": "rapidd",
+     "kind": "lettering",
+     "where": "rapidd studioo in pale letters on the glass",
+     "approxSizeM": [
+      1.1,
+      0.68
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_12-01-53_00962",
+     "how": "solidWord(), a stock sans"
+    },
+    {
+     "id": "arcade",
+     "kind": "other",
+     "where": "open corner on concrete columns with a raised platform",
+     "approxSizeM": [
+      5,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_00367",
+     "how": "shops()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-249",
+   "bearing": 249,
+   "lengthM": 16.53,
+   "centre": [
+    4.91011,
+    52.35589
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01241",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-w",
+     "kind": "window-shape",
+     "where": "brick end with a window round the corner, one in the middle and a slit, on five floors",
+     "approxSizeM": [
+      20.2,
+      17.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01241",
+     "how": "end()"
+    },
+    {
+     "id": "panels-w",
+     "kind": "other",
+     "where": "pale panels and a few windows behind the frame of the crown",
+     "approxSizeM": [
+      17.5,
+      6.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01241",
+     "how": "crown()"
+    },
+    {
+     "id": "ground-w",
+     "kind": "window-shape",
+     "where": "three wide windows between concrete columns",
+     "approxSizeM": [
+      4.3,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01241",
+     "how": "shops()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-250",
+   "bearing": 250,
+   "lengthM": 62.73,
+   "centre": [
+    4.9103,
+    52.35555
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01246",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "mesh",
+     "kind": "other",
+     "where": "panels of expanded metal between concrete posts along the whole hall",
+     "approxSizeM": [
+      2.47,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01246",
+     "how": "mesh()"
+    },
+    {
+     "id": "hall-doors",
+     "kind": "other",
+     "where": "two pairs of glass doors",
+     "approxSizeM": [
+      1.9,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01298",
+     "how": "hall()"
+    },
+    {
+     "id": "big-window",
+     "kind": "window-shape",
+     "where": "one long dark window in a frame that stands out",
+     "approxSizeM": [
+      9.6,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01298",
+     "how": "hall()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "over the hall: balconies with boxes of white brick, dark rails and posts",
+     "approxSizeM": [
+      4.97,
+      3.17
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01246",
+     "how": "yard()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-160",
+   "bearing": 160,
+   "lengthM": 22.21,
+   "centre": [
+    4.91061,
+    52.35532
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01311",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "mesh-s",
+     "kind": "other",
+     "where": "the same metal panels on the south end of the hall",
+     "approxSizeM": [
+      2.47,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01311",
+     "how": "mesh()"
+    }
+   ]
+  },
+  {
+   "tag": "w06-160",
+   "bearing": 160,
+   "lengthM": 14.64,
+   "centre": [
+    4.91088,
+    52.35536
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01311",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "yard-wall",
+     "kind": "other",
+     "where": "low wall of metal panels round the yard",
+     "approxSizeM": [
+      14.6,
+      3.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01311",
+     "how": "mesh()"
+    }
+   ]
+  },
+  {
+   "tag": "w07-113",
+   "bearing": 113,
+   "lengthM": 6.13,
+   "centre": [
+    4.911,
+    52.35541
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01311",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-s",
+     "kind": "window-shape",
+     "where": "brick end with the windows of the west end mirrored",
+     "approxSizeM": [
+      20.2,
+      17.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01311",
+     "how": "end()"
+    },
+    {
+     "id": "panels-s",
+     "kind": "other",
+     "where": "pale panels behind the frame of the crown",
+     "approxSizeM": [
+      17.5,
+      6.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01311",
+     "how": "crown()"
+    }
+   ]
+  }
+ ]
+}

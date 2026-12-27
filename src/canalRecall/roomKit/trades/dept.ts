@@ -52,9 +52,9 @@ function low(m: KitMesh, w: number, h: number, rows: number, f: (r: number, side
   const s = new KitMesh(m.lod), dz = (h - 0.1) / rows; for (let r = 0; r < rows; r++) { const z = 0.1 + r * dz, l = f(r, 0), sw = (w - 0.06) / l.length; if (r) board(s, -w / 2 + 0.02, w / 2 - 0.02, 0, 0.34, z, FIX); l.forEach(([k, c, c2], i) => line(s, k, -w / 2 + 0.03 + i * sw, -w / 2 + 0.03 + (i + 1) * sw - 0.03, 0.31, z, dz - 0.03, c, c2)); }
   m.add(s, { at: [0, 0.385, 0] }); if (m.lod < 2) m.add(s, { at: [0, 0.365, 0], yaw: Math.PI });
 }
-function card(m: KitMesh, x: number, y: number, z: number, c: Paint, w = 0.15, h = 0.21): void { m.box(x - w / 2, x + w / 2, y - 0.006, y + 0.006, z + 0.1, z + 0.1 + h, c, { r: 0.004 }); m.tube([[x, y, z], [x, y, z + 0.1]], 0.006, CHROME, { seg: 4 }); if (m.lod === 0) { m.rect([x + w * 0.3, y + 0.0065, z + 0.1 + h * 0.3], [-w * 0.6, 0, 0], [0, 0, h * 0.34], PAPER, 9); } }
-/** The offer sign over a table: a big red card in a frame on a pole. */
-function offer(m: KitMesh, x: number, y: number, z: number, c: Paint): void { m.tube([[x, y, z], [x, y, z + 0.34]], 0.011, STEEL, { seg: 5 }); m.box(x - 0.17, x + 0.17, y - 0.012, y + 0.012, z + 0.34, z + 0.74, STEEL, { r: 0.006 }); for (const s of [-1, 1]) if (m.lod < 2 || s > 0) { m.rect([x + s * 0.152, y + s * 0.0125, z + 0.36], [-s * 0.304, 0, 0], [0, 0, 0.36], c, 9); m.rect([x + s * 0.09, y + s * 0.0135, z + 0.47], [-s * 0.18, 0, 0], [0, 0, 0.11], PAPER, 9); } }
+function card(m: KitMesh, x: number, y: number, z: number, c: Paint, w = 0.15, h = 0.21): void { m.box(x - w / 2, x + w / 2, y - 0.006, y + 0.006, z + 0.1, z + 0.1 + h, c, { r: 0.004 }); m.tube([[x, y, z], [x, y, z + 0.1]], 0.006, CHROME, { seg: 4 }); if (m.lod === 0) { m.rect([x + w * 0.3, y + 0.0065, z + 0.1 + h * 0.3], [-w * 0.6, 0, 0], [0, 0, h * 0.34], c === PAPER ? ACC : PAPER, 9); } }
+/** The offer sign over a table: a white card with its price in the shop's colour, in a frame on a pole. */
+function offer(m: KitMesh, x: number, y: number, z: number, c: Paint): void { m.tube([[x, y, z], [x, y, z + 0.34]], 0.011, STEEL, { seg: 5 }); m.box(x - 0.17, x + 0.17, y - 0.012, y + 0.012, z + 0.34, z + 0.74, STEEL, { r: 0.006 }); for (const s of [-1, 1]) if (m.lod < 2 || s > 0) { m.rect([x + s * 0.152, y + s * 0.0125, z + 0.36], [-s * 0.304, 0, 0], [0, 0, 0.36], c, 9); m.rect([x + s * 0.09, y + s * 0.0135, z + 0.47], [-s * 0.18, 0, 0], [0, 0, 0.11], c === PAPER ? ACC : PAPER, 9); } }
 /** A pan and its lid; `y` its middle. */
 function pan(m: KitMesh, x: number, y: number, z: number, r: number, h: number, c: Paint): void { m.lathe(x, y, [[r * 0.94, z], [r, z + 0.012], [r, z + h]], c); if (m.lod === 2) return; m.lathe(x, y, [[r * 1.03, z + h], [r * 0.6, z + h + 0.022], [0.001, z + h + 0.03]], STEEL, { cap0: false }); m.ball(x, y, z + h + 0.042, 0.014, BLACK); for (const s of [-1, 1]) m.tube([[x + s * r * 0.98, y - 0.03, z + h * 0.75], [x + s * (r + 0.035), y, z + h * 0.78], [x + s * r * 0.98, y + 0.03, z + h * 0.75]], 0.007, BLACK, { seg: 4 }); }
 
@@ -80,8 +80,8 @@ export const DEPT: Module[] = [
     // Bread on the wall behind and the menu over it.
     for (const z of [1.5, 1.74]) { board(m, -0.58, 0.58, 0.012, 0.26, z, WICKER); for (let i = 0; i < [6, 4, 2][lod]; i++) { const c = [6, 4, 2][lod], x = -0.5 + i * 1 / (c - 1); m.ball(x, 0.14, z + 0.05, 0.075, i % 2 ? PASTRY : paint('#b9732f'), { sx: 1.1 + roll() * 0.2, sz: 0.75 }); } } m.box(-0.6, 0.6, 0.012, 0.3, 2.04, 2.28, ACC, { r: 0.008, skip: '-y' }); return m;
   }),
-  mod('row', 'floor', 1.7, 0.75, 1.85, lod => { const m = new KitMesh(lod); low(m, 1.7, 1.06, 3, r => ([[['folded', g(5), PAPER], ['folded', g(3), PAPER], ['boxes', g(0), PAPER]], [['mugs', gl(1), PAPER], ['bowls', gl(0), PAPER], ['candles', g(4), PAPER]], [['bottles', gl(2), PAPER], ['bottles', gl(1), PAPER], ['tins', g(3), PAPER]]] as [Line, Paint, Paint][][])[r]); line(m, 'candles', -0.7, -0.2, 0.62, 1.09, 0.2, g(1)); if (lod < 2) m.add(plant(lod, 0.3, g(0), dice(8)), { at: [0.5, 0.45, 1.09] }); offer(m, 0.1, 0.38, 1.09, ACC); return m; }),
-  mod('row-home', 'floor', 1.7, 0.75, 1.25, lod => { const m = new KitMesh(lod); low(m, 1.7, 1.06, 3, r => ([[['baskets', g(0), PAPER], ['towels', g(1), PAPER], ['towels', g(5), PAPER]], [['books', g(3), PAPER], ['books', g(4), PAPER], ['tins', g(6), PAPER]], [['candles', g(0), PAPER], ['jugs', gl(2), PAPER], ['bottles', gl(6), PAPER]]] as [Line, Paint, Paint][][])[r]); line(m, 'folded', 0.1, 0.72, 0.64, 1.09, 0.18, g(1)); card(m, -0.4, 0.6, 1.09, ACC); return m; }),
+  mod('row', 'floor', 1.7, 0.75, 1.85, lod => { const m = new KitMesh(lod); low(m, 1.7, 1.06, 3, r => ([[['folded', g(5), PAPER], ['folded', g(3), PAPER], ['boxes', g(0), PAPER]], [['mugs', gl(1), PAPER], ['bowls', gl(0), PAPER], ['candles', g(4), PAPER]], [['bottles', gl(2), PAPER], ['bottles', gl(1), PAPER], ['tins', g(3), PAPER]]] as [Line, Paint, Paint][][])[r]); line(m, 'candles', -0.7, -0.2, 0.62, 1.09, 0.2, g(1)); if (lod < 2) m.add(plant(lod, 0.3, g(0), dice(8)), { at: [0.5, 0.45, 1.09] }); offer(m, 0.1, 0.38, 1.09, PAPER); return m; }),
+  mod('row-home', 'floor', 1.7, 0.75, 1.25, lod => { const m = new KitMesh(lod); low(m, 1.7, 1.06, 3, r => ([[['baskets', g(0), PAPER], ['towels', g(1), PAPER], ['towels', g(5), PAPER]], [['books', g(3), PAPER], ['books', g(4), PAPER], ['tins', g(6), PAPER]], [['candles', g(0), PAPER], ['jugs', gl(2), PAPER], ['bottles', gl(6), PAPER]]] as [Line, Paint, Paint][][])[r]); line(m, 'folded', 0.1, 0.72, 0.64, 1.09, 0.18, g(1)); card(m, -0.4, 0.6, 1.09, PAPER, 0.13, 0.1); return m; }),
   mod('trays', 'floor', 1.6, 0.8, 1.6, lod => {
     // A steel table with two deep trays of folded things in their bags, sorted, a little untidy.
     const m = new KitMesh(lod), roll = dice(17); for (const x of [-0.77, 0.77]) for (const y of [0.03, 0.77]) m.box(x - 0.018, x + 0.018, y - 0.018, y + 0.018, 0, 0.84, STEEL, { skip: '-z' });
@@ -90,7 +90,7 @@ export const DEPT: Module[] = [
       const w = 1.52 / n; for (let i = 0; i < n; i++) { const x0 = -0.76 + i * w, c = g(i * 2 + (z > 0.5 ? 1 : 4)); if (lod === 2) { m.box(x0 + 0.01, x0 + w - 0.01, 0.05, 0.75, z, z + 0.13, c, { skip: '-z' }); continue; }
         for (let k = 0; k < (lod ? 3 : 7); k++) { const y = 0.1 + (k % 4) * 0.17, h = z + Math.floor(k / 4) * 0.05 + roll() * 0.012; m.box(x0 + 0.02 + roll() * 0.02, x0 + w - 0.02 - roll() * 0.02, y - 0.06, y + 0.1, h, h + 0.05, k % 5 === 4 ? PAPER : c, { r: 0.014 }); } }
     }
-    offer(m, 0, 0.4, 0.78, ACC); return m;
+    offer(m, 0, 0.4, 0.78, PAPER); return m;
   }),
   mod('clothes', 'wall', 1.2, 0.5, 2.3, lod => {
     // Children's things: small tops on the wall, a rail of the same below, folded piles at the foot.
@@ -101,12 +101,12 @@ export const DEPT: Module[] = [
   mod('window', 'window', 1.6, 0.6, 1.2, lod => {
     // Few things, well apart: white steps with a lamp, a stack of plates, mugs, cushions.
     const m = new KitMesh(lod); for (const [x, w, h] of [[-0.52, 0.5, 0.22], [0, 0.5, 0.46], [0.52, 0.5, 0.12]] as const) m.box(x - w / 2, x + w / 2, 0.1, 0.5, 0, h, FIX, { r: 0.01, skip: '-z', step: 0.25 });
-    for (const [i, x] of [-0.62, -0.42].entries()) m.box(x - 0.17, x + 0.17, 0.2 + i * 0.08, 0.34 + i * 0.08, 0.22, 0.55 - i * 0.05, g(i ? 1 : 5), { r: 0.06 }); line(m, 'plates', -0.2, 0.04, 0.42, 0.46, 0.2, gl(0)); line(m, 'mugs', 0.05, 0.24, 0.42, 0.46, 0.2, gl(3)); card(m, -0.08, 0.17, 0.46, ACC, 0.2, 0.28);
+    for (const [i, x] of [-0.62, -0.42].entries()) m.box(x - 0.17, x + 0.17, 0.2 + i * 0.08, 0.34 + i * 0.08, 0.22, 0.55 - i * 0.05, g(i ? 1 : 5), { r: 0.06 }); line(m, 'plates', -0.2, 0.04, 0.42, 0.46, 0.2, gl(0)); line(m, 'mugs', 0.05, 0.24, 0.42, 0.46, 0.2, gl(3)); card(m, -0.08, 0.17, 0.46, PAPER, 0.13, 0.1);
     m.lathe(0.42, 0.28, [[0.075, 0.12], [0.07, 0.14], [0.012, 0.16], [0.012, 0.5]], WHITE); m.lathe(0.42, 0.28, [[0.14, 0.46], [0.09, 0.66]], paint('#fff0d0', { glow: true }), { cap0: false, cap1: false }); line(m, 'towels', 0.52, 0.76, 0.44, 0.12, 0.24, g(1)); return m;
   }),
   mod('window-b', 'window', 1.6, 0.6, 1.2, lod => {
     const m = new KitMesh(lod); for (const [x, w, h] of [[-0.5, 0.52, 0.42], [0.1, 0.62, 0.16], [0.6, 0.36, 0.56]] as const) m.box(x - w / 2, x + w / 2, 0.1, 0.5, 0, h, FIX, { r: 0.01, skip: '-z', step: 0.25 });
-    line(m, 'jugs', -0.74, -0.42, 0.42, 0.42, 0.3, gl(2)); line(m, 'bowls', -0.4, -0.25, 0.42, 0.42, 0.24, gl(3)); line(m, 'baskets', -0.2, 0.12, 0.46, 0.16, 0.3, g(0)); line(m, 'books', 0.15, 0.4, 0.42, 0.16, 0.28, g(1), g(3)); line(m, 'candles', 0.46, 0.74, 0.42, 0.56, 0.24, g(4)); card(m, 0.02, 0.17, 0.16, ACC, 0.2, 0.34); if (lod < 2) m.add(plant(lod, 0.42, g(5), dice(12)), { at: [0.32, 0.22, 0.16] }); return m;
+    line(m, 'jugs', -0.74, -0.42, 0.42, 0.42, 0.3, gl(2)); line(m, 'bowls', -0.4, -0.25, 0.42, 0.42, 0.24, gl(3)); line(m, 'baskets', -0.2, 0.12, 0.46, 0.16, 0.3, g(0)); line(m, 'books', 0.15, 0.4, 0.42, 0.16, 0.28, g(1), g(3)); line(m, 'candles', 0.46, 0.74, 0.42, 0.56, 0.24, g(4)); card(m, 0.02, 0.17, 0.16, PAPER, 0.13, 0.1); if (lod < 2) m.add(plant(lod, 0.42, g(5), dice(12)), { at: [0.32, 0.22, 0.16] }); return m;
   }),
   // ---- The cheap end: open cartons on the shelf, bins and pallets on the floor ---------------------------------------
   mod('cartons', 'wall', 1.2, 0.4, 2.3, lod => unit(lod, [0.12, 0.46, 0.8, 1.12, 1.44, 1.76], (m, z, h, r) => stock(m, -0.57, 0.57, 0.33, z + 0.012, h, CHEAP[r]), ACC)),

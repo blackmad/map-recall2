@@ -85,7 +85,7 @@ export function viaductFrontTris(f: ViaductFront, tenant?: ViaductTenant): ArchT
   /** The name on the glass over [a, b]; `down` letters it from the top of the pane to its foot, as the sport studio's is. */
   const name = (a: number, b: number, foot: number, down = 0) => {
     if (!tenant?.word || tenant.letters === undefined) return;
-    const lines = nameLines(tenant.word).map(glyphLayout).filter(l => l.quads.length); if (!lines.length) return;
+    const lines = nameLines(tenant.word).map(l => glyphLayout(l)).filter(l => l.quads.length); if (!lines.length) return;
     const along = down || b - a - 0.2, across = down ? b - a - 0.2 : Infinity, h = Math.min(down ? 0.34 : V.nameM, along / Math.max(...lines.map(l => l.width)), across / lines.length); if (h < 0.07) return;
     const ink = wordColours(H.name, H.glass);
     lines.forEach((l, k) => {
@@ -95,7 +95,7 @@ export function viaductFrontTris(f: ViaductFront, tenant?: ViaductTenant): ArchT
         const [m0, m1] = q.z ?? [0, 1], [u0, v0, u1, v1] = q.rect, o = O + (q.z ? 0.015 : 0.012), first = out.length;
         const at: V3[] = [Q(from + q.a0 * h, o, z0 + m0 * h), Q(from + q.a1 * h, o, z0 + m0 * h), Q(from + q.a1 * h, o, z0 + m1 * h), Q(from + q.a0 * h, o, z0 + m1 * h)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
         quad(at, N(0, 1, 0), ink.hex);
-        for (const t of out.slice(first)) { t.layer = tenant.letters; t.accentHex = ink.accentHex; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
+        for (const t of out.slice(first)) { t.layer = tenant.letters! + q.page; t.accentHex = ink.accentHex; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
       }
     });
   };

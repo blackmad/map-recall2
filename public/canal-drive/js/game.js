@@ -576,13 +576,7 @@ class Game {
         this.player.finished = false;
         return;
       }
-      if (this._reviewStopHoldsArrival(dt)) {
-        this.player.finished = false;
-        return;
-      }
-      // A review stop's name was held back for the ride; arrival reveals it.
-      if (this.routeTo && this.routeTo.reviewStop) this.routeTo = { ...this.routeTo, name: this.routeTo.reviewStop };
-      // So was a tour stop's whose name answers a street question.
+      // A tour stop's name that answers a street question was held back for the ride; arrival reveals it.
       if (this.routeTo && this.routeTo.tourRevealName) this.routeTo = { ...this.routeTo, name: this.routeTo.tourRevealName, tourRevealName: undefined };
       this.state = GameState.FINISHED;
       this.sound.silence();
@@ -608,7 +602,6 @@ class Game {
       if (window.CanalRecallAnalytics) window.CanalRecallAnalytics.rideFinish(this);
     } else {
       this.player.finished = false;
-      this._reviewStopWait = 0;
     }
   }
 
