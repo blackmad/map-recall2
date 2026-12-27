@@ -1,0 +1,36 @@
+{
+ "id": "rode-kruisstraat-2",
+ "name": "Philarood care home, Rode Kruisstraat 2",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2019,
+ "surveyedSource": "BAG pand 0363100012251336 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012251336 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8b5f50",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4a4d52",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "concrete": "#a8a69e",
+  "green": "#6f8152",
+  "red": "#c23a45",
+  "white": "#dfe6e6",
+  "frame": "#dfe2de",
+  "dark": "#2a2d30"
+ },
+ "attribution": {
+  "title": "Philarood care home, Rode Kruisstraat 2",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "street side and garden ends read from municipal panoramas of 2019 to 2025; roofs, floor levels and the garden over the parking floor from the national height scan; window places on the long east side are evened out"
+}

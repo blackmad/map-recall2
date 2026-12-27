@@ -11002,14 +11002,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -36.39500045776367,
-          7.629394644936838e-7,
-          -10.156338691711426
+          -35.724308013916016,
+          -6.556510889765832e-9,
+          -8.703470230102539
         ],
         "max": [
-          36.39500045776367,
-          20.399999618530273,
-          10.204999923706055
+          36.86369323730469,
+          20.5,
+          12.323856353759766
         ]
       },
       "placement": {
@@ -11017,19 +11017,19 @@
           4.913127461904327,
           52.366173715262796
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -6.556510889765832e-9,
         "modelRotationDegrees": 299.9,
         "facadeBearingDegrees": 299.9,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 72.79000091552734,
-        "heightMetres": 20.39999885559081,
-        "depthMetres": 20.36133861541748,
-        "depthCoverage": 1.0261301345090266
+        "widthMetres": 72.5880012512207,
+        "heightMetres": 20.500000006556512,
+        "depthMetres": 21.027326583862305,
+        "depthCoverage": 1.059693267883972
       },
-      "triangles": 11646,
-      "bytes": 129336,
+      "triangles": 14953,
+      "bytes": 192020,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "a9e6b70e1fbd40b6",
@@ -125303,20 +125303,20 @@
       },
       "bagYear": 2008,
       "materialOverrides": {
-        "brick": "#6a6152",
-        "ochre": "#5e4538",
-        "dark": "#2b302e",
-        "concrete": "#6b6d69",
-        "red": "#8e6f60",
-        "sandstone": "#d3c5a3",
-        "greyBrick": "#8a7f72",
-        "blue": "#62574f",
-        "bronze": "#585b5f",
-        "gold": "#cbc1aa",
-        "copper": "#9b3a30",
-        "pink": "#4a3a30",
-        "green": "#33362f",
-        "stone": "#d9d6cc",
+        "brick": "#80756a",
+        "ochre": "#776b62",
+        "dark": "#2b2e31",
+        "concrete": "#9a9a96",
+        "red": "#74675d",
+        "sandstone": "#b0a898",
+        "greyBrick": "#877d73",
+        "blue": "#5d544e",
+        "bronze": "#8e867c",
+        "gold": "#b3ab9a",
+        "copper": "#7d4439",
+        "pink": "#6a5e56",
+        "green": "#3d3e3d",
+        "stone": "#dcd8cd",
         "frame": "#dcdcd6",
         "glass": "#404b52",
         "slate": "#4a4a48"
@@ -125559,7 +125559,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -38.38645553588867,
+          -38.717594146728516,
           -3.0517577442878974e-7,
           -55.293731689453125
         ],
@@ -125582,11 +125582,11 @@
       "extent": {
         "widthMetres": 120.2044677734375,
         "heightMetres": 38.96300155639648,
-        "depthMetres": 99.11145401000977,
-        "depthCoverage": 1.0134095502045988
+        "depthMetres": 99.44259262084961,
+        "depthCoverage": 1.0167954255710594
       },
-      "triangles": 38271,
-      "bytes": 496952,
+      "triangles": 39691,
+      "bytes": 511764,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "d8b9883dccac44a0",
@@ -558942,6 +558942,178 @@
         "triangles": 739,
         "lod1SourceHash": "9a060f932def1c02"
       }
+    },
+    "rode-kruisstraat-2": {
+      "id": "rode-kruisstraat-2",
+      "name": "Philarood care home, Rode Kruisstraat 2",
+      "modelUrl": "./models/rode-kruisstraat-2.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012251336"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.93442266,
+          52.3937352
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 59.5,
+        "widthMetres": 44.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.93442266,
+          52.3937352
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012251336 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2019,
+      "materialOverrides": {
+        "brick": "#8b5f50",
+        "stone": "#e9e5da",
+        "bronze": "#2b2d31",
+        "slate": "#4a4d52",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#6c6f6e",
+        "concrete": "#a8a69e",
+        "green": "#6f8152",
+        "red": "#c23a45",
+        "white": "#dfe6e6",
+        "frame": "#dfe2de",
+        "dark": "#2a2d30"
+      },
+      "attribution": {
+        "title": "Philarood care home, Rode Kruisstraat 2",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.93433,
+              52.3939312
+            ],
+            [
+              4.9343193,
+              52.3939299
+            ],
+            [
+              4.9343226,
+              52.3939183
+            ],
+            [
+              4.9342158,
+              52.3939083
+            ],
+            [
+              4.9342171,
+              52.3939032
+            ],
+            [
+              4.934271,
+              52.3936923
+            ],
+            [
+              4.9342628,
+              52.3936915
+            ],
+            [
+              4.9342808,
+              52.3936213
+            ],
+            [
+              4.9342888,
+              52.3936221
+            ],
+            [
+              4.9343415,
+              52.393415
+            ],
+            [
+              4.9343429,
+              52.3934096
+            ],
+            [
+              4.9343483,
+              52.3934101
+            ],
+            [
+              4.9348712,
+              52.3934749
+            ],
+            [
+              4.9348692,
+              52.39348
+            ],
+            [
+              4.9347074,
+              52.3939128
+            ],
+            [
+              4.9345725,
+              52.3938941
+            ],
+            [
+              4.9345656,
+              52.3939122
+            ],
+            [
+              4.9344605,
+              52.3938976
+            ],
+            [
+              4.934443,
+              52.3939445
+            ],
+            [
+              4.93433,
+              52.3939312
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.118287086486816,
+          -0.44999998807907104,
+          -23.271142959594727
+        ],
+        "max": [
+          30.467138290405273,
+          9.899999618530273,
+          36.30876922607422
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.93442266,
+          52.3937352
+        ],
+        "altitudeMetres": -0.44999998807907104,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 59.579912185668945,
+        "heightMetres": 10.349999606609344,
+        "depthMetres": 44.58542537689209,
+        "depthCoverage": 1.0064430107650586
+      },
+      "triangles": 8364,
+      "bytes": 142080,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

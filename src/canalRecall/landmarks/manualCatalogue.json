@@ -104466,20 +104466,20 @@
     },
     "bagYear": 2008,
     "materialOverrides": {
-      "brick": "#6a6152",
-      "ochre": "#5e4538",
-      "dark": "#2b302e",
-      "concrete": "#6b6d69",
-      "red": "#8e6f60",
-      "sandstone": "#d3c5a3",
-      "greyBrick": "#8a7f72",
-      "blue": "#62574f",
-      "bronze": "#585b5f",
-      "gold": "#cbc1aa",
-      "copper": "#9b3a30",
-      "pink": "#4a3a30",
-      "green": "#33362f",
-      "stone": "#d9d6cc",
+      "brick": "#80756a",
+      "ochre": "#776b62",
+      "dark": "#2b2e31",
+      "concrete": "#9a9a96",
+      "red": "#74675d",
+      "sandstone": "#b0a898",
+      "greyBrick": "#877d73",
+      "blue": "#5d544e",
+      "bronze": "#8e867c",
+      "gold": "#b3ab9a",
+      "copper": "#7d4439",
+      "pink": "#6a5e56",
+      "green": "#3d3e3d",
+      "stone": "#dcd8cd",
       "frame": "#dcdcd6",
       "glass": "#404b52",
       "slate": "#4a4a48"
@@ -482295,5 +482295,145 @@
         ]
       ]
     }
+  },
+ {
+  "id": "rode-kruisstraat-2",
+  "name": "Philarood care home, Rode Kruisstraat 2",
+  "modelUrl": "./models/rode-kruisstraat-2.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012251336"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93442266,
+    52.3937352
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 59.5,
+   "widthMetres": 44.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.93442266,
+    52.3937352
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012251336 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2019,
+  "materialOverrides": {
+   "brick": "#8b5f50",
+   "stone": "#e9e5da",
+   "bronze": "#2b2d31",
+   "slate": "#4a4d52",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6c6f6e",
+   "concrete": "#a8a69e",
+   "green": "#6f8152",
+   "red": "#c23a45",
+   "white": "#dfe6e6",
+   "frame": "#dfe2de",
+   "dark": "#2a2d30"
+  },
+  "attribution": {
+   "title": "Philarood care home, Rode Kruisstraat 2",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.93433,
+      52.3939312
+     ],
+     [
+      4.9343193,
+      52.3939299
+     ],
+     [
+      4.9343226,
+      52.3939183
+     ],
+     [
+      4.9342158,
+      52.3939083
+     ],
+     [
+      4.9342171,
+      52.3939032
+     ],
+     [
+      4.934271,
+      52.3936923
+     ],
+     [
+      4.9342628,
+      52.3936915
+     ],
+     [
+      4.9342808,
+      52.3936213
+     ],
+     [
+      4.9342888,
+      52.3936221
+     ],
+     [
+      4.9343415,
+      52.393415
+     ],
+     [
+      4.9343429,
+      52.3934096
+     ],
+     [
+      4.9343483,
+      52.3934101
+     ],
+     [
+      4.9348712,
+      52.3934749
+     ],
+     [
+      4.9348692,
+      52.39348
+     ],
+     [
+      4.9347074,
+      52.3939128
+     ],
+     [
+      4.9345725,
+      52.3938941
+     ],
+     [
+      4.9345656,
+      52.3939122
+     ],
+     [
+      4.9344605,
+      52.3938976
+     ],
+     [
+      4.934443,
+      52.3939445
+     ],
+     [
+      4.93433,
+      52.3939312
+     ]
+    ]
+   ]
   }
+ }
 ]
