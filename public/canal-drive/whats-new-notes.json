@@ -3,6 +3,93 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "Plantage Middenlaan, house by house",
+      "text": "Thirty buildings beside the zoo, from number 1 to 40, are modelled from street photos: the Desmet theatre with its name on the roof, white town houses with balconies, and the corner with the white tower and the painted wall. Five cafés and shops on the row are open. Twelve more houses on the Sarphatistraat are done too.",
+      "where": [
+        4.9118,
+        52.3664
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-plantage-middenlaan-before.jpg",
+          "alt": "The corner of the Plantage Kerklaan as plain brown brick blocks, before",
+          "caption": "Corner of the Plantage Kerklaan — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.0,
+              0.42,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-plantage-middenlaan-after.jpg",
+          "alt": "The same corner with a white tower of windows, brick in white bands, gables and a painted wall",
+          "caption": "Corner of the Plantage Kerklaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The Sarphatistraat's town houses, one by one",
+      "text": "Forty-five more town houses on the Sarphatistraat, from number 43 to 125, are modelled from street photos: brown brick and black paint, white balconies, bowed window hoods, twin front doors and hoisting beams, each house with its own windows. The bakery at number 61 is open.",
+      "where": [
+        4.9081,
+        52.3613
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-sarphatistraat-45-houses-before.jpg",
+          "alt": "The corner house at Sarphatistraat 75 and its row in red brick, five floors high, before",
+          "caption": "Sarphatistraat 75 — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.0,
+              0.36,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-sarphatistraat-45-houses-after.jpg",
+          "alt": "The corner house with white piers and bowed window frames on brown brick, its row and balconies behind it",
+          "caption": "Sarphatistraat 75 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "White houses with stone balconies on the Sarphatistraat",
+      "text": "Eleven town houses at Sarphatistraat 16 to 36 are modelled from street photos: white plaster with panels of brick, stone balconies on carved brackets, tall arched doors and windows, and hoisting beams over the cornice. The shops at 18 and 32 are open.",
+      "where": [
+        4.9063,
+        52.3607
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-sarphatistraat-white-before.jpg",
+          "alt": "The corner of the Sarphatistraat and the Spinozastraat as brick houses, before",
+          "caption": "Sarphatistraat 32 — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.0,
+              0.7,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-sarphatistraat-white-after.jpg",
+          "alt": "The corner house and its row in white plaster with brick panels and dark window frames",
+          "caption": "Sarphatistraat 32 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "An arrow on the road shows which way you go",
       "text": "On a phone your bike rides straight on unless you press a turn. Now you can see that: a white arrow lies on the road before every crossing. It bends as soon as you press left or right, and where a street ends it points both ways until you choose. You never have to stop for it.",
       "where": [
@@ -682,6 +769,89 @@
           "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-after.jpg",
           "alt": "The same place with north at the top and the bike pointing south-east",
           "caption": "Elandsgracht, riding south-east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Eight more buildings on busy routes look like themselves",
+      "text": "Eight more buildings that riders pass often are now modelled from street photos: the block at Muntplein 2-4 with its glass front, the two dark canal palaces at Herengracht 498-500, the glass-skinned hotel on the Leidseplein, the Philips wing of the Rijksmuseum, Weteringschans 79 with its round corner, the flats on the Joh. M. Coenenstraat, the office at Honthorststraat 19 and the three-sided tower on the Pierre Lallementstraat. The shops behind the glass at Muntplein, Weteringschans and Leidseplein are lit and carry their names.",
+      "where": [
+        4.893076,
+        52.367553
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-muntplein-before.jpg",
+          "alt": "A wide brown brick block with rows of equal windows",
+          "caption": "Muntplein 2-4 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-muntplein-after.jpg",
+          "alt": "A brick palace beside a tall glass store front with a grey foot",
+          "caption": "Muntplein 2-4 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-herengracht-before.jpg",
+          "alt": "A red brick block with a shop floor on the canal",
+          "caption": "Herengracht 498-500 — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.55,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-herengracht-after.jpg",
+          "alt": "Two dark canal palaces with cream stone centres and cornices",
+          "caption": "Herengracht 498-500 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-leidseplein-before.jpg",
+          "alt": "A low cream building with a brown block behind it",
+          "caption": "Leidseplein 19-21 — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0,
+              0.58,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-leidseplein-after.jpg",
+          "alt": "A hotel with a patterned glass skin over a row of white columns",
+          "caption": "Leidseplein 19-21 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-philips-before.jpg",
+          "alt": "A red block of offices with shop windows",
+          "caption": "Rijksmuseum, Philips wing — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.08,
+              0.94,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-philips-after.jpg",
+          "alt": "Low brown brick pavilions with stone corners and green roof lights",
+          "caption": "Rijksmuseum, Philips wing — After"
         }
       ]
     },

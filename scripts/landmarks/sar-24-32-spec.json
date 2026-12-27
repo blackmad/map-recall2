@@ -1,0 +1,39 @@
+{
+ "id": "sar-24-32",
+ "name": "Sarphatistraat 24-32",
+ "heightMetres": 17.5,
+ "bagYear": 1813,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#6f5d56",
+  "greyBrick": "#4d4a49",
+  "sandstone": "#6f5d56",
+  "red": "#6f2f2a",
+  "slate": "#5a5c5d",
+  "ochre": "#f2f6fe",
+  "white": "#e4e1d6",
+  "frame": "#2e302f",
+  "green": "#23292a",
+  "bronze": "#5a3424",
+  "copper": "#55565a",
+  "stone": "#8f918f",
+  "concrete": "#85898c",
+  "dark": "#1f2422",
+  "pink": "#8d847d",
+  "gold": "#b39c70",
+  "glass": "#3b4448",
+  "blue": "#454c4c"
+ },
+ "attribution": {
+  "title": "Sarphatistraat 24-32 (1813)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

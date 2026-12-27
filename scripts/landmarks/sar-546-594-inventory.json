@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-546-594",
+ "pand": "0363100012180677",
+ "brief": "scripts/landmarks/sarphatistraat-4-builder.ts",
+ "signature": [
+  "white-house",
+  "steep-gables",
+  "stair-arches",
+  "wooden-bays",
+  "white-courses",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 328,
+   "lengthM": 37.4,
+   "centre": [
+    4.9207767,
+    52.3643781
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_10-17-35_00468",
+   "capturedAt": "2025-06-19T10:33:17Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-house",
+     "kind": "other",
+     "where": "white plastered house over a black shop front",
+     "approxSizeM": [
+      6.8,
+      14
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00468",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "steep-gables",
+     "kind": "other",
+     "where": "two steep brick gables that mirror each other",
+     "approxSizeM": [
+      2,
+      2.2
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00468",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stair-arches",
+     "kind": "other",
+     "where": "arched porches with a stair inside",
+     "approxSizeM": [
+      1.2,
+      6.1
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00468",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays with a railing on top",
+     "approxSizeM": [
+      1.95,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00468",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white courses and keystones in the brick",
+     "approxSizeM": [
+      6.3,
+      0.22
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00468",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "iron balconies over the width of two windows",
+     "approxSizeM": [
+      3.5,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_10-17-35_00468",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

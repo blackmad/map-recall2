@@ -356,12 +356,12 @@ Free for Antigravity:
   brown timber with a mural of a VW bus.
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
-11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 530 on 2026-12-25 with merge group 13, may only fall; David said yes to
+11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 498 on 2026-12-27, may only fall; David said yes to
     cutting them all and approved the plan, 2026-12-25 14:44 UTC). Done: group A, 72 ordinary shop floors (allGlass); group B batch 1, 4 rows (HISTORY). Left:
     60 per-house (10 canal houses with no shop in the intent, 33 large models already read in 11b, 14 with no intent), 26 block
     faces, 447 in hand-made models: group B row by row with photo pairs (8 held from batch 1, reasons in HISTORY), group D own
     rooms (Stedelijk pilot branch claude/stedelijk-rooms-179820375831881 waits for David), group C name on the building's card,
-    42 records that are not shops to drop (groups in /mnt/project-files/retail-bays/tenants-20261225/handmade-groups.json).
+    7 records that may be no shops, to verify; the other 35 left the count on 2026-12-27 (groups in /mnt/project-files/retail-bays/tenants-20261225/handmade-groups.json).
     Group A models that matched no tenant: byzantium, europarking-marnixstraat, haarlemmerdijk-139, haarlemmerplein-2,
     oba-reigersbos, republica, sameplace, snackbar-constantijn, tweede-atjehstraat-2, tweede-hugo-de-grootstraat-43,
     voc-kade-600, wet-91-99, xavier-zuidas (check on photos where the shop's glass is). Refused for open mode (needs a
@@ -469,7 +469,7 @@ Free for Antigravity:
   underground garages and canopies. Vriesseveem 9 lacks its glass bridge and gate on the Piet Heinkade.
 - **Rows of repeated houses, next (HISTORY "Ten streets of repeated houses", "The Willemsparkweg"):** no street is
   chosen yet. On the Ceintuurbaan no. 282 (the old cinema, Coffee & Coconuts) still needs a model. Left out so far: Eerste Constantijn Huygensstraat 4-64 (large blocks of 2006-2012); Weteringschans 24,
-  140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 16-30, 45, 57-63, 75-90, 370, 410; Admiraal de Ruijterweg 23-27,
+  140, 189-211, 231, 233, 257, 261, 275; Marnixstraat 48, 72, 114, 117; Sarphatistraat 370, 410; Admiraal de Ruijterweg 23-27,
   52-58, 79-96, 164-166, 212-226, 235-249, 273, 393-410; Da Costakade 2-8, 15-49, 56-72, 97-134; Zeeburgerdijk 1-25, 70, 84, 88-110.
 - **De Clercqstraat 2-22:** rebuild with `clercq-odd-builder.ts` `house()` and retire `chunk-face-clercq-236681`.
 
@@ -774,8 +774,8 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - **Row templates by district** (`docs/handoffs/buurt-generators-20261115.md`, round 10): Bos en Lommer and the measured De Baarsjes are staged and need David's yes on the look, then
   `publish.ts` and a world recompile. Next in the template: bay windows, balconies, stair strips, wide and narrow windows, paired doors. Next area: Museumkwartier and Willemspark, front by front (3,255
   fronts, readings in the project's `coverage/reads/museumkwartier`).
-- **Most-seen buildings that look plainly wrong beside their photo** (HISTORY "Six much-seen buildings"). Left: Weteringschans 79 (172715), Herengracht 498-500 (167974), Muntplein 2-4 (165110), 093138, 235882, the tower 242039
-  and the glass pavilion 255075. Ferdinand Bolstraat 82-86 (236454) too, but it holds Etos and De Stadsfiets, whose live rooms a model would hide until David answers on live shops in rebuilt fronts.
+- **Most-seen buildings that look plainly wrong beside their photo** (HISTORY "Eight more much-seen buildings"). Left, last six digits of the pand: 222388, 128727, 182986, 092333, 079455, 098026.
+  Ferdinand Bolstraat 82-86 (236454) too, but it holds Etos and De Stadsfiets, whose live rooms a model would hide until David answers on live shops in rebuilt fronts.
 - **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
 - **Sarphatistraat and Weteringschans:** after-1950 buildings are done (HISTORY). Left: 181046, 180766, 170467, 570341 and Weteringschans 171974, 172644, 193147, 184747, 167511, 175092.
 - **Sint Antoniesbreestraat:** main blocks done; neighbours left: panden 171628 (Pentagon), 182986-182988, 183056, 182579, 182578, 182320, 182329-182331, 182909, 185844, 171311.
@@ -888,7 +888,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
 - **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
 - **Rule-made kits to real models** (P2, 2026-12-25): sixty-four of 392 are done and fourteen were never a church, cinema or hall (HISTORY); 314 left (counted with PRs 847, 848, 852, 863, 891, 908, 910 and 921), 268 of the 392 are schools. Next: down the ranking
   (`building-triage/rule-made-only.json` in the project files). New models need `build-covers` and a world compile before they show in the default world.
-- **Weak-model pass, rounds 1 to 12** (P2, 2026-12-27): a hundred and eighteen models are done (HISTORY); the rest of the ranking is not. Look in the game first: of the 40 most seen, 17 were plainly wrong and all 17 are done. Next: the most-passed rule-drawn buildings that look wrong, starting with the old white plaster houses on the Sarphatistraat (David, 27 December: a kit laid house by house from photos). Also the 1940 Albert Heijn block on the Vijzelstraat (pand 180192, now an old brick house) and the neck gable beside it (180191).
+- **Weak-model pass, rounds 1 to 12** (P2, 2026-12-27): a hundred and eighteen models are done (HISTORY); the rest of the ranking is not. Look in the game first: of the 40 most seen, 17 were plainly wrong and all 17 are done. Next: the most-passed rule-drawn buildings that look wrong, with the kit `amsterdam-plaster-row.ts` (Sarphatistraat 4-125 and 546-594 and Plantage Middenlaan 1-40 are done, HISTORY): paused on 2026-12-27 to save budget; next Plantage Middenlaan 46-60 (four corner houses, their fronts still to be found), then Amsteldijk and Stadhouderskade. The black plinth of Plantage Middenlaan 30 stands about a third too high; sorted list in the project's `coverage/sarphatistraat/houses-near-by-kind.json`. Also the 1940 Albert Heijn block on the Vijzelstraat (pand 180192, now an old brick house) and the neck gable beside it (180191).
   Three gallery flats joined to Kattenburgerstraat 206-266 (panden 0363100012164931, 170404, 180592) still draw as plain blocks. The Spuistraat corner has closed windows where Filling Pieces is (live shop: David's yes first). Seen on the new pictures, not done: the house beside the Rode Hoed (Euro Business Center) wears a shop front where the photo has a carved door,
   the wide dark front on its other side is two houses with a neck gable, and the hotel left of Carré has no bay window. Known gaps: `de-bazel` has 7
   plain patches nobody has checked on a photo; `pentagon` has close-lying faces (2-8 cm) in its frame; `arcam` lod2 is crude round its window; Melkweg's gable has a wall anchor across its name;

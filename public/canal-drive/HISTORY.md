@@ -1,5 +1,38 @@
 # Canal Recall — what is built
 
+## Plantage Middenlaan 1-40 and the last of Sarphatistraat 4-11 and 546-594 (2026-12-27)
+
+- **What:** thirty buildings on the Plantage Middenlaan in eight models (`plm-1-9` to `plm-36-40`, `plantage-middenlaan-builder.ts` and `-even-builder.ts`) and twelve on the Sarphatistraat in three (`sar-4-14`, `sar-7-11`, `sar-546-594`,
+  `sarphatistraat-4-builder.ts`), on the plaster kit. Among them the Desmet theatre with its name on the roof, the corner of the Plantage Kerklaan with its white tower and painted wall, and café Koosje.
+- **New in the kit:** `plot` takes ends that stand free, a side front and the depth of its yard; `corner` lays a house round a corner, each front a list like any other.
+- **Read off:** rectified panoramas of June 2025 and of the winters since 2021 (the trees hide half the street in summer), heights off the 3DBAG. Guessed: the backs. The scrolls of the painted wall are plain rings.
+- **Shops:** live fronts at nos. 22 (Eik en Linde), 30 (Happy Corner), 30A (Box Sociaal), 32 (Zirve) and 37 (Koosje); plain windows at 28 and 40. The project coordinator's choice, not David's; to undo, take `plm-20-22`,
+  `plm-26-34` and `plm-35-37` out of `scripts/retail-bays/allow.json`.
+- **Hidden shops, 529 -> 501:** 35 of the offices, practices and schools that the plan of 25 December calls no shops leave the count (`data/retail-ground/not-a-shop.json`), which makes it 494.
+  Seven town houses keep the plain front of their photo: three hotels and the window of no. 28 on the Plantage Middenlaan; Hotel Allure, Les Visages (no. 16) and a foundation (nos. 24-30) on the Sarphatistraat.
+- **Awnings:** a live name board hangs at 3.5 m; an awning that starts lower than 3.8 m hides it (`check:shop-signs`).
+
+## Sarphatistraat 43-125, forty-five loose town houses (2026-12-27)
+
+- **What:** nos. 43, 45, 54, 57-63, 70-100 and 75-125 (103 had its own model) in fourteen models, `sar-43-45` to `sar-121-125`, one line per house in `sarphatistraat-43-builder.ts` on the kit of nos. 16-36. A line names the
+  windows, the door, the plinth, the cornice and what is special: stone or iron balconies, bowed hoods, keystones, a brick gable, a plaster parapet.
+- **Read off:** rectified panoramas of June 2025, heights of the bodies and of what stands behind them off the 3DBAG roofs. Hidden by a tree or a tram and copied from a neighbour of the same design: no. 74, the upper windows of 78, 82
+  and 88, the windows of 75 and 77 (their balconies, one of stone and one of iron, are off the corner's photo; the picture reader caught them).
+- **Guessed:** the backs, plain brick with three windows a floor, except where the Valckenierstraat shows them.
+- **Yards:** every house stands on `footings` 1.3 m down (1.6 m at nos. 43-45); without them ten of the fourteen hovered.
+- **Shop:** a live bay for the bakery Bakhuys at no. 61, the project coordinator's choice, not David's; to undo, take `sar-57-63` out of `scripts/retail-bays/allow.json`. Hotel Allure at no. 117 is a hotel without a shop front and has none.
+
+## Sarphatistraat 16-36, plastered town houses from a kit (2026-12-27)
+
+- **Why:** David, 27 December, on a picture with only the wall colour changed: "what would it take to get these houses modeled right? does this neighborhood need looks/kits or custom modeling?"
+- **Kit:** `amsterdam-plaster-row.ts`: stone balcony on carved brackets, panels of brick in the plaster, courses of blocks, moulded window frames with hoods, a cornice that steps forward, hoist dormers, windows and doors under
+  shallow arches, `footings` for a yard lower than the street. `sarphatistraat-16-builder.ts` lists what each house has: models `sar-16-22`, `sar-24-32`, `sar-34-36`.
+- **Windows:** the first pictures drew "windows too small, color too cream" (David). The openings were right within 0.1 m; `sashWindow`'s frames took a quarter of the width. `tallWindow` has frames of 5.5 cm and a middle bar.
+- **Colour:** plaster draws about 0.87 / 0.84 / 0.78 (red, green, blue) of its measured colour in the game's light, so white plaster is written as `#f2f6fe`. A brown or cream number read off a photo comes out cream.
+- **Guessed:** no photo shows the backs of nos. 16-32 or the west side of no. 16 beyond 16 m.
+- **Shops:** live bays at nos. 18 and 32, the project coordinator's choice, told to David; to undo, take both ids out of `scripts/retail-bays/allow.json`. No. 16 (Les Visages) has ordinary windows, no bay.
+- **Next:** 1,006 photos of old houses without a model in 45 streets nearby were sorted: 112 plastered and roughly 230 brick ones with white mouldings fit this kit.
+
 ## An arrow on the road shows which way you go (2026-12-27)
 
 - **Why:** David: "it's not clear that you're going straight unless you hit a turn button", and "I don't love the idea of pausing at every intersection". Of three drawn ways (painted arrow, a straight-on button, a sign of the crossing) he picked the arrow.
@@ -143,6 +176,7 @@ David on the pictures of the day before: note 2b3657f8 ("Still has a hole?", Reg
 - **Haarlemmerdijk is a dike:** the court behind lies 1.5 m under the street, so the model has a foot below 0 (`belowGroundMetres`) and its low rear parts are measured from the street.
 - **Trap:** the export merges two slots of the same colour into one, and `white` or `dark` parts count as windows in the openings check. A dormer or attic in another slot needs a colour of its own, one shade off.
 - **Colour:** five brick colours were set again from game pictures beside the photo; the photo-measured ones drew too orange.
+
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.
@@ -161,6 +195,19 @@ David on the pictures of the day before: note 2b3657f8 ("Still has a hole?", Reg
 - **Tried and dropped:** reading the whole texel, outline too, from a coarser level flashes no less at full sharpness and closes the gaps between leaves: bushes looked like cabbages at low sharpness.
   Half way to the average colour (1,037) made far bushes pale and smooth. What is left comes from the leaves' outlines and their shading.
 - Measure at the screen's own sharpness: at half of it the flashing and the lumps both look worse than they are.
+
+## Eight more much-seen buildings (2026-12-26)
+
+- **Built:** Muntplein 2-4, Herengracht 498-500, Leidseplein 19-21 (hotel The Diamond, 2024), the Philips wing of the Rijksmuseum, Weteringschans 79, Joh. M. Coenenstraat 32-64, Honthorststraat 19 and the three-sided tower at Pierre
+  Lallementstraat 622. The next plainly wrong ones on the ride list after "Six much-seen buildings", each picked beside its photo. 9,000 to 32,000 triangles, far versions of 500 to 2,900.
+- **How:** as the six before: bodies from the national height scan (`hip-block-kit`), fronts measured on straightened panoramas. The tower and the flats stand on sloping ground and carry their walls below the street (`founded`, `belowGroundMetres`).
+- **Who is in the shops:** Muntplein 2-4 is Zeekr, Oogwereld, The English Bookshop and Geldmaat (street photos of 2025), Leidseplein 19 the Heineken Hoek (catering licence). Herengracht 498-500 left the shop list: a consulate and
+  offices behind house windows, and Hanro is in the next building, where it is listed too.
+- **Live shops** (David on a card, "Yes, in all three"): Muntplein 2-4 and the Leidseplein are cut as open bays (`retailBay`), Weteringschans 79 keeps its own windows (aperture mode) because its cream shop floor is the architecture. In
+  aperture mode Zeekr, the bookshop and the Heineken Hoek stayed dark glass with a name; open bays gave them the full front. An arched shop window is an open bay to 3.5 m with the arch's glass over it.
+- **Two bodies side by side** 2 cm apart showed the brick side wall as a red line through a cream shop floor (Weteringschans 79): put a thin strip in the front's own material over the joint.
+- **Hidden shops:** the restaurant RIJKS in the Philips wing keeps the museum's plain windows, so it counts as hidden. The 35 offices, practices and schools of the approved plan leave the count (`not-a-shop.json`): 529 becomes 495.
+- **Guessed:** court sides nobody can photograph, and the roof edge of the tower.
 
 ## The kerb check no longer counts the back of a stone (2026-12-27)
 

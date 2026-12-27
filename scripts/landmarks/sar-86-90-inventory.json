@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-86-90",
+ "pand": "0363100012170700",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "arched-portal",
+  "framed-side-bay",
+  "iron-balconies",
+  "deep-cornice",
+  "keystones"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 341,
+   "lengthM": 23.0,
+   "centre": [
+    4.9103351,
+    52.361514
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03125",
+   "capturedAt": "2025-06-19T05:47:12Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-portal",
+     "kind": "other",
+     "where": "wide white frame round two brown doors",
+     "approxSizeM": [
+      2.6,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03125",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "framed-side-bay",
+     "kind": "other",
+     "where": "white frames round the windows over the door",
+     "approxSizeM": [
+      1.8,
+      3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03125",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "iron balconies on brackets before the middle window",
+     "approxSizeM": [
+      2.2,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03125",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "deep-cornice",
+     "kind": "other",
+     "where": "deep white cornice on carved brackets",
+     "approxSizeM": [
+      6.8,
+      1.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03125",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "keystones",
+     "kind": "other",
+     "where": "white keystones over the windows",
+     "approxSizeM": [
+      0.2,
+      0.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03125",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

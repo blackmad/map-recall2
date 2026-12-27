@@ -1,0 +1,39 @@
+{
+ "id": "plm-36-40",
+ "name": "Plantage Middenlaan 36-40",
+ "heightMetres": 18.0,
+ "bagYear": 1848,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#6a564f",
+  "greyBrick": "#34363a",
+  "sandstone": "#7a4a40",
+  "red": "#5a2a2c",
+  "slate": "#5a5c5d",
+  "ochre": "#f2f6fe",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#8a5a34",
+  "copper": "#55565a",
+  "stone": "#a9aaa6",
+  "concrete": "#767a7c",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#b9b3a2",
+  "glass": "#3b4448",
+  "blue": "#454c4c"
+ },
+ "attribution": {
+  "title": "Plantage Middenlaan 36-40 (1848)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

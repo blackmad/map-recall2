@@ -24273,5 +24273,477 @@
    "bytes": 20932,
    "triangles": 971
   }
+ },
+ "sar-24-32": {
+  "sourceHash": "4742eb7e59aef211",
+  "buildVersion": 3,
+  "bytes": 93208,
+  "triangles": 5022,
+  "far": true,
+  "lod2": {
+   "sourceHash": "4742eb7e59aef211",
+   "buildVersion": 6,
+   "bytes": 11988,
+   "triangles": 317,
+   "cap": 320
+  }
+ },
+ "sar-16-22": {
+  "sourceHash": "9f6a99de9ff9a948",
+  "buildVersion": 2,
+  "bytes": 83724,
+  "triangles": 4287,
+  "lod2": {
+   "sourceHash": "9f6a99de9ff9a948",
+   "buildVersion": 6,
+   "bytes": 13356,
+   "triangles": 299,
+   "cap": 320
+  }
+ },
+ "sar-34-36": {
+  "sourceHash": "de0aaa393d0dae24",
+  "buildVersion": 2,
+  "bytes": 35248,
+  "triangles": 1233,
+  "lod2": {
+   "sourceHash": "de0aaa393d0dae24",
+   "buildVersion": 6,
+   "bytes": 10040,
+   "triangles": 312,
+   "cap": 320
+  }
+ },
+ "sar-70-76": {
+  "sourceHash": "9411a853b3e05813",
+  "buildVersion": 2,
+  "bytes": 82280,
+  "triangles": 4295,
+  "lod2": {
+   "sourceHash": "9411a853b3e05813",
+   "buildVersion": 6,
+   "bytes": 11500,
+   "triangles": 289,
+   "cap": 320
+  }
+ },
+ "sar-75-79": {
+  "sourceHash": "9e8ce101f3a31c68",
+  "buildVersion": 2,
+  "bytes": 82360,
+  "triangles": 4125,
+  "lod2": {
+   "sourceHash": "9e8ce101f3a31c68",
+   "buildVersion": 6,
+   "bytes": 10224,
+   "triangles": 223,
+   "cap": 320
+  }
+ },
+ "sar-89-95": {
+  "sourceHash": "39f284573684d601",
+  "buildVersion": 2,
+  "bytes": 74396,
+  "triangles": 3749,
+  "lod2": {
+   "sourceHash": "39f284573684d601",
+   "buildVersion": 6,
+   "bytes": 12156,
+   "triangles": 299,
+   "cap": 320
+  }
+ },
+ "sar-113-119": {
+  "sourceHash": "04d7b396640bccc0",
+  "buildVersion": 2,
+  "bytes": 65200,
+  "triangles": 3011,
+  "lod2": {
+   "sourceHash": "04d7b396640bccc0",
+   "buildVersion": 6,
+   "bytes": 11188,
+   "triangles": 299,
+   "cap": 320
+  }
+ },
+ "sar-97-101": {
+  "sourceHash": "9efbc9bb4761aa4a",
+  "buildVersion": 2,
+  "bytes": 69656,
+  "triangles": 3364,
+  "lod2": {
+   "sourceHash": "9efbc9bb4761aa4a",
+   "buildVersion": 6,
+   "bytes": 11296,
+   "triangles": 293,
+   "cap": 320
+  }
+ },
+ "sar-43-45": {
+  "sourceHash": "f55364661f1d9fae",
+  "buildVersion": 2,
+  "bytes": 48056,
+  "triangles": 2041,
+  "lod2": {
+   "sourceHash": "f55364661f1d9fae",
+   "buildVersion": 6,
+   "bytes": 10356,
+   "triangles": 303,
+   "cap": 320
+  }
+ },
+ "sar-54": {
+  "sourceHash": "89d31f0a19ac536b",
+  "buildVersion": 2,
+  "bytes": 30672,
+  "triangles": 1053,
+  "lod2": {
+   "sourceHash": "89d31f0a19ac536b",
+   "buildVersion": 6,
+   "bytes": 8964,
+   "triangles": 310,
+   "cap": 320
+  }
+ },
+ "sar-57-63": {
+  "sourceHash": "14cfa8f2dd6d8722",
+  "buildVersion": 2,
+  "bytes": 60132,
+  "triangles": 2467,
+  "lod2": {
+   "sourceHash": "14cfa8f2dd6d8722",
+   "buildVersion": 6,
+   "bytes": 12176,
+   "triangles": 290,
+   "cap": 320
+  }
+ },
+ "sar-78-84": {
+  "sourceHash": "cea77d70c96b3352",
+  "buildVersion": 2,
+  "bytes": 74640,
+  "triangles": 3910,
+  "lod2": {
+   "sourceHash": "cea77d70c96b3352",
+   "buildVersion": 6,
+   "bytes": 12384,
+   "triangles": 321,
+   "cap": 320
+  }
+ },
+ "sar-81-87": {
+  "sourceHash": "a8e440a71f142067",
+  "buildVersion": 2,
+  "bytes": 73488,
+  "triangles": 3579,
+  "lod2": {
+   "sourceHash": "a8e440a71f142067",
+   "buildVersion": 6,
+   "bytes": 11528,
+   "triangles": 292,
+   "cap": 320
+  }
+ },
+ "sar-86-90": {
+  "sourceHash": "3309a64b85702981",
+  "buildVersion": 2,
+  "bytes": 66072,
+  "triangles": 3168,
+  "lod2": {
+   "sourceHash": "3309a64b85702981",
+   "buildVersion": 6,
+   "bytes": 11712,
+   "triangles": 307,
+   "cap": 320
+  }
+ },
+ "sar-92-100": {
+  "sourceHash": "f74533cd9ef896f1",
+  "buildVersion": 2,
+  "bytes": 74128,
+  "triangles": 3769,
+  "lod2": {
+   "sourceHash": "f74533cd9ef896f1",
+   "buildVersion": 6,
+   "bytes": 11872,
+   "triangles": 282,
+   "cap": 320
+  }
+ },
+ "sar-105-111": {
+  "sourceHash": "d544ba0c1557740a",
+  "buildVersion": 2,
+  "bytes": 76436,
+  "triangles": 3829,
+  "lod2": {
+   "sourceHash": "d544ba0c1557740a",
+   "buildVersion": 6,
+   "bytes": 10096,
+   "triangles": 239,
+   "cap": 320
+  }
+ },
+ "sar-121-125": {
+  "sourceHash": "719ac832d5b5cee4",
+  "buildVersion": 2,
+  "bytes": 48604,
+  "triangles": 2171,
+  "lod2": {
+   "sourceHash": "719ac832d5b5cee4",
+   "buildVersion": 6,
+   "bytes": 10328,
+   "triangles": 306,
+   "cap": 320
+  }
+ },
+ "sar-546-594": {
+  "sourceHash": "2b988d9792104b58",
+  "buildVersion": 3,
+  "bytes": 117536,
+  "triangles": 6472,
+  "far": true,
+  "lod2": {
+   "sourceHash": "2b988d9792104b58",
+   "buildVersion": 6,
+   "bytes": 12504,
+   "triangles": 309,
+   "cap": 320
+  }
+ },
+ "sar-7-11": {
+  "sourceHash": "1333b0fb4201ef89",
+  "buildVersion": 2,
+  "bytes": 68508,
+  "triangles": 3148,
+  "lod2": {
+   "sourceHash": "1333b0fb4201ef89",
+   "buildVersion": 6,
+   "bytes": 12660,
+   "triangles": 302,
+   "cap": 320
+  }
+ },
+ "sar-4-14": {
+  "sourceHash": "f8f751a36143b95d",
+  "buildVersion": 2,
+  "bytes": 84952,
+  "triangles": 4515,
+  "lod2": {
+   "sourceHash": "f8f751a36143b95d",
+   "buildVersion": 6,
+   "bytes": 14088,
+   "triangles": 357,
+   "cap": 320
+  }
+ },
+ "plm-1-9": {
+  "sourceHash": "2a9d2b1282efda31",
+  "buildVersion": 2,
+  "bytes": 82872,
+  "triangles": 4262,
+  "lod2": {
+   "sourceHash": "2a9d2b1282efda31",
+   "buildVersion": 6,
+   "bytes": 11524,
+   "triangles": 312,
+   "cap": 320
+  }
+ },
+ "plm-4-12": {
+  "sourceHash": "80a21af0d0accfa7",
+  "buildVersion": 2,
+  "bytes": 83368,
+  "triangles": 4176,
+  "lod2": {
+   "sourceHash": "80a21af0d0accfa7",
+   "buildVersion": 6,
+   "bytes": 11936,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "plm-35-37": {
+  "sourceHash": "b774480bbc0bf6f9",
+  "buildVersion": 2,
+  "bytes": 64208,
+  "triangles": 2833,
+  "lod2": {
+   "sourceHash": "b774480bbc0bf6f9",
+   "buildVersion": 6,
+   "bytes": 11728,
+   "triangles": 253,
+   "cap": 320
+  }
+ },
+ "plm-11-17": {
+  "sourceHash": "df34bc5fcf42626a",
+  "buildVersion": 2,
+  "bytes": 59540,
+  "triangles": 2717,
+  "lod2": {
+   "sourceHash": "df34bc5fcf42626a",
+   "buildVersion": 6,
+   "bytes": 12032,
+   "triangles": 297,
+   "cap": 320
+  }
+ },
+ "plm-21-25": {
+  "sourceHash": "e911686996d7c599",
+  "buildVersion": 2,
+  "bytes": 56396,
+  "triangles": 2847,
+  "lod2": {
+   "sourceHash": "e911686996d7c599",
+   "buildVersion": 6,
+   "bytes": 11276,
+   "triangles": 314,
+   "cap": 320
+  }
+ },
+ "plm-20-22": {
+  "sourceHash": "71c3ad1acecd182e",
+  "buildVersion": 2,
+  "bytes": 65036,
+  "triangles": 2888,
+  "lod2": {
+   "sourceHash": "71c3ad1acecd182e",
+   "buildVersion": 6,
+   "bytes": 12376,
+   "triangles": 294,
+   "cap": 320
+  }
+ },
+ "plm-26-34": {
+  "sourceHash": "ed94f64837107540",
+  "buildVersion": 3,
+  "bytes": 129356,
+  "triangles": 7169,
+  "far": true,
+  "lod2": {
+   "sourceHash": "ed94f64837107540",
+   "buildVersion": 6,
+   "bytes": 16832,
+   "triangles": 455,
+   "cap": 320
+  }
+ },
+ "plm-36-40": {
+  "sourceHash": "fc000b565b4ed885",
+  "buildVersion": 2,
+  "bytes": 54468,
+  "triangles": 2193,
+  "lod2": {
+   "sourceHash": "fc000b565b4ed885",
+   "buildVersion": 6,
+   "bytes": 12304,
+   "triangles": 310,
+   "cap": 320
+  }
+ },
+ "leidseplein-19-21": {
+  "sourceHash": "633f3aa9419a4c17",
+  "buildVersion": 2,
+  "bytes": 67944,
+  "triangles": 3836,
+  "lod2": {
+   "sourceHash": "633f3aa9419a4c17",
+   "buildVersion": 6,
+   "bytes": 11980,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "pierre-lallementstraat-622": {
+  "sourceHash": "562ff9a307c907cb",
+  "buildVersion": 2,
+  "bytes": 50644,
+  "triangles": 2621,
+  "lod2": {
+   "sourceHash": "562ff9a307c907cb",
+   "buildVersion": 6,
+   "bytes": 46540,
+   "triangles": 2499,
+   "cap": 500
+  }
+ },
+ "herengracht-498-500": {
+  "sourceHash": "e12b165c6a350b48",
+  "buildVersion": 2,
+  "bytes": 86568,
+  "triangles": 5149,
+  "lod2": {
+   "sourceHash": "e12b165c6a350b48",
+   "buildVersion": 6,
+   "bytes": 12080,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "weteringschans-79": {
+  "sourceHash": "7703dcc02dc35b79",
+  "buildVersion": 2,
+  "bytes": 45316,
+  "triangles": 2021,
+  "lod2": {
+   "sourceHash": "7703dcc02dc35b79",
+   "buildVersion": 6,
+   "bytes": 15216,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "rijksmuseum-philipsvleugel": {
+  "sourceHash": "247f2f9bec507804",
+  "buildVersion": 2,
+  "bytes": 50856,
+  "triangles": 2170,
+  "lod2": {
+   "sourceHash": "247f2f9bec507804",
+   "buildVersion": 6,
+   "bytes": 11332,
+   "triangles": 335,
+   "cap": 700
+  }
+ },
+ "joh-m-coenenstraat-32-64": {
+  "sourceHash": "fd7e28c133795e70",
+  "buildVersion": 2,
+  "bytes": 99064,
+  "triangles": 5946,
+  "lod2": {
+   "sourceHash": "fd7e28c133795e70",
+   "buildVersion": 6,
+   "bytes": 12640,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "honthorststraat-19": {
+  "sourceHash": "404f19d4adeac03a",
+  "buildVersion": 2,
+  "bytes": 68604,
+  "triangles": 3872,
+  "lod2": {
+   "sourceHash": "404f19d4adeac03a",
+   "buildVersion": 6,
+   "bytes": 14508,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "muntplein-2-4": {
+  "sourceHash": "b26dc3e59e8ec51e",
+  "buildVersion": 3,
+  "bytes": 130532,
+  "triangles": 7414,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b26dc3e59e8ec51e",
+   "buildVersion": 6,
+   "bytes": 18312,
+   "triangles": 700,
+   "cap": 700
+  }
  }
 }
