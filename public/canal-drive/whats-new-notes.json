@@ -1399,6 +1399,58 @@
       ]
     },
     {
+      "date": "2026-12-27",
+      "title": "Phones see the house fronts from above",
+      "text": "The view from above on phones now hangs low over your street and looks at it from aside, so you see gables, shop fronts and quays instead of roofs far below. It turns partly with you: well aside along a canal or a square, nearly behind you in a narrow street, so houses rarely hide you. It also draws less than half as much. Phones open in it; you can change it under View in the ride settings.",
+      "where": [
+        4.884368,
+        52.3701
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-before.jpg",
+          "alt": "The Keizersgracht from high above the roofs on a phone",
+          "caption": "Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-after.jpg",
+          "alt": "The Keizersgracht from aside, with a row of gabled house fronts along the quay",
+          "caption": "Keizersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-before.jpg",
+          "alt": "The Raadhuisstraat from high above the roofs on a phone",
+          "caption": "Raadhuisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-after.jpg",
+          "alt": "The Raadhuisstraat from low above, with the curved gallery and tall fronts",
+          "caption": "Raadhuisstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "North stays up on the phone's flat map",
+      "text": "On a phone the map seen from above now always keeps north at the top. The bike turns instead of the whole map, so a street lies the same way every time you see it. The choice \"Heading up\" is gone from phones; computers and tablets keep it.",
+      "where": [
+        4.878561,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-before.jpg",
+          "alt": "The flat map at the Elandsgracht turned with the bike, north at the bottom",
+          "caption": "Elandsgracht, riding south-east — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-after.jpg",
+          "alt": "The same place with north at the top and the bike pointing south-east",
+          "caption": "Elandsgracht, riding south-east — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "The phone view rides at first-floor height",
       "text": "The view behind the bike on phones now stands higher, 5.5 metres up, and sees wider. You see more of the gables, shop fronts and water on both sides, and the road ahead stays clear. Choose it under View in the ride settings: Close behind.",

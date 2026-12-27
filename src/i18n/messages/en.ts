@@ -35,6 +35,8 @@ export const en = {
   'setup.view.headingHint': 'Flat map, turns with you',
   'setup.view.chase': 'Chase',
   'setup.view.chaseHint': '3D, high behind you',
+  'setup.view.above': 'From above',
+  'setup.view.aboveHint': '3D, tilted, shows the house fronts',
   'setup.view.close': 'Close behind',
   'setup.view.closeHint': '3D, low behind you',
   'setup.view.saddle': 'First person',

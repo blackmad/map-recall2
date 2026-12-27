@@ -145,6 +145,9 @@ class Camera {
     this.panY = this.detached ? this.y - target.y : 0;
   }
   _updateRotation(target, seconds, ease) {
+    // A phone's view from above turns by its own rule (engine/aboveView.ts).
+    const turned = this.turnView && !this.detached && this.viewMode === 'chase' ? this.turnView(target.angle, seconds) : null;
+    if (Number.isFinite(turned)) { this.rotation = normalizeAngle(turned); this._yawApplied = NaN; return; }
     // A panned map holds still: rotating it under the vehicle's heading while
     // the player is looking somewhere else is disorienting.
     const wantedRotation = this.detached
@@ -193,8 +196,9 @@ class Camera {
       this.anchorX = this.x;
       this.anchorY = this.y;
     }
-    this.anchorX += (dx * cos - dy * sin) / this.zoom;
-    this.anchorY += (dx * sin + dy * cos) / this.zoom;
+    const zoom = this.zoom * (this.viewZoomScale || 1);
+    this.anchorX += (dx * cos - dy * sin) / zoom;
+    this.anchorY += (dx * sin + dy * cos) / zoom;
   }
   resetPan() {
     this.detached = false;

@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## The phone's view from above shows the fronts (2026-12-27)
+
+- **Why:** David: "Be more 3/4 Diablo view to show off the buildings?", "Maybe turn with you some? Idk something to show off the geometry we are fighting to load". He picked "Turns partly" from three clips of one ride.
+- **The view** (`engine/aboveView.ts`): a phone's `chase` hangs over 46 m of street instead of over the district, tilted 52 degrees, and looks up to 45 degrees aside of the way ahead. The first metres and the street 22 m ahead must stay clear of houses, so in a narrow street it looks nearly along it, tilted 64.
+- **Turning:** it keeps its side while that is clear and picks the next one with the least turning of the picture; at most 40 degrees a second. camera.js asks the engine for its rotation (`turnView`), so the small map, the names and the arrows turn with it. Its check on houses runs four times a second (median 0, 95 % under 0.4 ms a frame in the cloud).
+- **A fixed angle** hid the rider behind houses in 180 of 306 frames on that ride (Keizersgracht, Wolvenstraat, Herengracht), this one in 4. Street trees can still stand before the bike; its yellow outline shows through.
+- **Cost** at phone size against the old high chase, five settled spots: 57-70 % fewer triangles, 53-65 % fewer draws, 27-40 % less graphics memory. Counts, not times.
+- **Zoom:** a ride set up on the route screen starts at the saved map zoom (0.65 by default), one opened by a link at the window's own (0.2 on a phone). The view counts only pinching during the ride (`abovePinch`); before that, rides from the route screen opened over 20 m of street instead of 46.
+- `?above=0` brings the old high chase back. Computers and tablets are unchanged. The boat is drawn near its own size there. The IJ ferry, tram and metro: the ferry is not looked at, tram and metro keep the high view.
+
+## The phone's flat map is always north up (2026-12-27)
+
+- **Why:** David: "I think phone top down should be north up".
+- **What:** a phone (`isPhoneScreen`) reads the view "Heading up", saved or new, as "North up" (`viewModeOnScreen`, game/preferences.ts), and the View row leaves that choice out (`rideViewsOn`). Computers and tablets keep both. The 3D views still turn with the rider.
+- **Checked** on a phone-sized page with "Heading up" saved: at three headings the map stays at 0 degrees and the bike turns; before, the map turned with it.
+
 ## The phone test compares the views (2026-12-26)
 
 - **Why:** a low camera behind the bike is to become the start on phones, but only if it rides no worse than the high one (rule agreed before measuring: share of slow frames and longest stall).
@@ -316,6 +332,17 @@ David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a se
 - **Walls:** the eye never passes one. It steps up to 1 m aside towards the road (`followSide`), then moves in and down onto the rider. On 110 spots along the streets west of the Westerkerk the bike stayed in view at 109, at full distance at 93.
 - **Switch:** the View row (route setup and ride settings) lists all five views (`overlay/rideViews.ts`); tilt and spin show only where they do something.
 - **Not the default yet** (`PHONE_CAM_DEFAULT`): the game still runs out of memory on that iPhone, so the view is measured there first. `?phoneCam=close` opens in it.
+
+## Shorter frames on phones (2026-12-27)
+
+David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
+- **Free Ride sorted every street name of the city in every frame.** `_freeRideLabelCandidates` made a new empty map each time, which `StreetLabelCandidates` read as changed knowledge. Now one map for good (`freeRideLabels.test.ts`).
+- **Names on the map:** the canvas is measured once a frame, not once a name; the address is read once; a point more than a screen outside the view asks no ground height. With the fix above the names cost about a third of what they did a frame (Chromium, 22 s ride).
+- **One sharpness for the ride on phones:** one pixel a point, never stepped. Before, 1.25 fell to 0.75 within 20 s, with a pause at each step (up to 319 ms on the iPhone), and the coarser picture was no faster. Shadows may still be switched off, which rebuilds nothing.
+- **The lizards at the Leidseplein** find their shared corners by number instead of by text (a third of their build time saved, same mesh), and street objects off the screen are no longer drawn (the lizards alone are 55,000 triangles).
+- **The phone test** ("It stutters: find out why") now stands still twice and draws the view without each part in turn (`phoneTest/parts.ts`), because most of the iPhone's time had no name: Safari has no timer for the graphics chip.
+- **Found on the way:** `check:bundles-fresh` skipped the four bundles built by `esbuild-ride-bundle.mjs`, so a stale `game-presentation.bundle.js` passed. It covers them now.
+
 ## The pavement reaches the quay beside a bridge (2026-12-26)
 
 David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, BRU0038; also visible at the Bloemgracht): a pale wedge between the pavement and the quay's stone edge at a bridge's foot.
