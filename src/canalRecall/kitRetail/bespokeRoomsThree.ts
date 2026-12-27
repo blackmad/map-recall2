@@ -6,6 +6,7 @@
  * per-pand ground lift moves them with their house). The kit dress that runs after it finds the dropped glass degenerate
  * and leaves it alone. Returns a report; changes nothing when no pand of the chunk has a record.
  */
+import { positionsOf } from '../rendererShared/fastBounds.ts';
 import { shopFacings, type PandRange } from './kitDress.ts';
 import {
   BESPOKE_ROOM, bakedRoomBehind, bespokeRoomOf, dropTriangles, cutWallTriangle, facadeColourToLocal, facadeTri, glassStreaks, leafShare, logoBackings,
@@ -21,9 +22,9 @@ function flat(mesh: any, root: any): Float32Array {
   const attr = mesh.geometry.getAttribute('position');
   root.updateMatrixWorld(true);
   const m = mesh.matrixWorld.clone().premultiply(root.matrixWorld.clone().invert()), e = m.elements;
-  const out = new Float32Array(attr.count * 3);
+  const out = new Float32Array(attr.count * 3), p = positionsOf(attr);
   for (let i = 0; i < attr.count; i++) {
-    const x = attr.getX(i), y = attr.getY(i), z = attr.getZ(i);
+    const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
     out[i * 3] = e[0] * x + e[4] * y + e[8] * z + e[12];
     out[i * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
     out[i * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
@@ -122,6 +123,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
   });
   const glass = prims.filter(p => p.slot === 'glass'), shop = prims.filter(p => p.surface === 'shop');
   if (!glass.length) return report;
+  if (pace) await pace();
   const facings = shopFacings(shop.map(p => ({ positions: p.pos, index: p.index, ranges: p.ranges })));
   // Each bespoke pand's centre (mean of its triangles' corners, x/z): the side the house stands on.
   const centres = new Map<number, [number, number, number]>();
@@ -136,6 +138,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
   }
   const centre = (pand: number) => { const c = centres.get(pand); return c?.[2] ? [c[0] / c[2], c[1] / c[2]] as const : null; };
   const all = planBespokeOpenings(glass.map(p => ({ positions: p.pos, index: p.index, ranges: p.ranges })), p => shops.has(p), facings, centre);
+  if (pace) await pace();
   // Every triangle of a pand in the opening's frame, per primitive kind.
   const trisOf = (o: BespokeOpening, kinds: (p: Prim) => boolean) => {
     const out: { prim: Prim; t: number; f: FacadeTri }[] = [];
@@ -186,6 +189,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     put(o.pand, placeRoom(o, 0, facadeColourToLocal(glassStreaks(o, seed, glassHex, backings))));
     report.openings++; done.add(o.pand);
   }
+  if (pace) await pace();
   // Only now change the chunk: every room is ready.
   // Cut the walls: per primitive, every candidate triangle less every outline of its pand's openings.
   const cutsBy = new Map<Prim, Map<number, V3[][]>>();
@@ -198,6 +202,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     if (pieces) m.set(w.t, pieces);
   }
   for (const [prim, cuts] of cutsBy) if (cuts.size) { cutPrim(THREE, prim, cuts); report.wallTris += cuts.size; }
+  if (pace) await pace();
   // Drop the glass (the kit dress then finds no run there).
   const glassDrop = new Map<Prim, Set<number>>();
   for (const { o } of openings) {
@@ -209,6 +214,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
   }
   for (const [p, d] of glassDrop) dropTris(THREE, p, d);
   report.pands = done.size;
+  slice = performance.now();
   for (const [hex, m] of [...byHex.entries()].sort(([a], [b]) => a.localeCompare(b))) {
     const pos: number[] = [], nrm: number[] = [], ranges: [number, number, number][] = [];
     for (const [pand, e] of [...m.entries()].sort(([a], [b]) => a - b)) {
@@ -229,6 +235,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     mesh.name = `bespoke-room ${hex}`;
     scene.add(mesh);
     report.roomTris += pos.length / 9;
+    if (pace && performance.now() - slice > BESPOKE_ROOM.sliceMs) { await pace(); slice = performance.now(); }
   }
   return report;
 }

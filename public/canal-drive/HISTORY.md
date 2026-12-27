@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Hand-made buildings arrive in small steps (2026-12-27)
+
+David's second ride of the stutter test on his iPhone: 39 and 32 frames a second (23 before), 11 and 38 pauses. From the saddle the costliest named cause was a hand-made building that arrives: 1.4 s to make ready and 0.8 s to add in a 25 s ride.
+- **A piece at a time.** Between the download and the picture a model gets its look, its foot, its panes and one mesh per material; a street chunk also its rooms and its own vertices per house. That ran as one block. While someone rides it is now cut into steps within the page's work budget for a frame (`landmarks/arrivalTurns.ts`, `_inTurns`; the budget is the ground's, `frameBudget.ts`). Behind the loading screen nothing waits.
+- **Giving each house of a chunk its own vertices** moved out of the frame that adds the chunk.
+- **Less work, same result to the bit** (154 models and 108 furnished rooms compared with the version before): vertices are read straight from their arrays instead of through three's accessors (`landmarks/vertexRead.ts`), pane corners are matched by number instead of by text, and `separateRoomFaces` looks only at faces on nearly the same plane.
+- **Measured** (saddle ride at phone size, Chromium, no picture drawn): blocks over 16 ms 79 -> 31, the longest single add 90 -> 32 ms. The models arrive as early as before (middle one 281 -> 256 ms after it is asked for).
+- **The phone test names what its unnamed slow frames are made of** (`rest` in `phoneTest/why.ts`: our work, the thread held by something unmarked, plain waiting, how many in a row). The parts ride averages the middle half of 15 rounds, because Safari's clock gives whole ms.
+- **Found on the way:** at 60 Hz every ordinary frame counted as a long one of the 25 ms class (16.67 is exactly 25 minus half a period), `countsAt` in `hitchClassify.ts`.
+
 ## Shorter frames on phones (2026-12-27)
 
 David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.

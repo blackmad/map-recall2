@@ -7,12 +7,17 @@
 
 import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG } from '../look/cityLook.js';
 import { FOOT_M, footKind, footValue, measureFoot, softEdgesOn, type FootMeasure, type FootPart } from '../look/brickFoot.js';
+import { firstComponents, verticesThrough } from './vertexRead.js';
 
 /** Vertices of brick triangles reaching below this are measured against the ground; the rest cannot show a foot. */
 const LOW_M = FOOT_M + 1;
 
 /** Kept on `geometry.userData.foot`: the vertices to measure, and what a few of them stood at when all were last measured. */
 export interface FootData { low: Uint32Array; seen?: string }
+
+/** What each `layer` value is to the foot (cityLook SLOT_LAYERS); no layer at all counts as a base. */
+let layerKinds: FootPart['kind'][] | undefined;
+const kindOfLayer = (ordinal: number): FootPart['kind'] => footKind(ordinal >= 128 ? 'glass' : SLOT_LAYERS[ordinal % WINDOW_GRID_LAYER_FLAG]?.cell ?? null);
 
 /** Vertices asked first on a new pass: relief can arrive, or sharpen, without the model moving. */
 const PROBES = 12;
@@ -24,7 +29,7 @@ const PROBES = 12;
 export function prepareFoot(THREE: any, root: any): FootMeasure | null {
   if (!softEdgesOn() || !root.userData.recipeLook) return null;
   root.updateWorldMatrix(true, true);
-  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), v = new THREE.Vector3(), rel = new THREE.Matrix4();
+  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), rel = new THREE.Matrix4();
   const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: number[] }[] = [];
   let floor = Infinity;
   root.traverse((o: any) => {
@@ -33,13 +38,14 @@ export function prepareFoot(THREE: any, root: any): FootMeasure | null {
     const layer = o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
     const n = position.count, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
     rel.copy(inverse).multiply(o.matrixWorld);
-    for (let i = 0; i < n; i++) { v.fromBufferAttribute(position, i).applyMatrix4(rel); x[i] = v.x; y[i] = v.y; z[i] = v.z; if (v.y < floor) floor = v.y; }
+    const at = verticesThrough(position, rel.elements);
+    for (let i = 0, k = 0; i < n; i++, k += 3) { x[i] = at[k]; y[i] = at[k + 1]; z[i] = at[k + 2]; if (at[k + 1] < floor) floor = at[k + 1]; }
     // Merged siblings mix slots in one mesh: sort its triangles by what they are made of.
     const by: Record<FootPart['kind'], number[]> = { brick: [], base: [], other: [] }, ix = o.geometry.getIndex()?.array, m = ix ? ix.length : n;
+    const slots = layer && firstComponents(layer), kinds = layerKinds ??= Array.from({ length: 256 }, (_, i) => kindOfLayer(i));
     for (let t = 0; t + 2 < m; t += 3) {
-      const a = ix ? ix[t] : t, ordinal = layer ? layer.getX(a) : -1;
-      const cell = ordinal < 0 ? null : ordinal >= 128 ? 'glass' : SLOT_LAYERS[ordinal % WINDOW_GRID_LAYER_FLAG]?.cell ?? null;
-      by[footKind(cell)].push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
+      const a = ix ? ix[t] : t;
+      by[slots ? kinds[slots[a]] : 'base'].push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
     }
     for (const kind of ['brick', 'base'] as const) if (by[kind].length) parts.push({ kind, x, y, z, index: by[kind] });
     if (by.brick.length) brick.push({ mesh: o, y, index: by.brick });

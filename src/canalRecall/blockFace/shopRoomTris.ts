@@ -106,7 +106,9 @@ export function shopRoomTris(arch: string, c0: number, c1: number, floor: number
  */
 export function separateRoomFaces(tris: readonly PropTri[], gapM = SHOP_ROOM.separateM): PropTri[] {
   type Placed = {t: PropTri; n: V3; d: number; min: V3; max: V3};
-  const placed: Placed[] = [];
+  // The faces so far by how far their plane stands from the origin, `gapM` a bin: only the bins beside a face can hold one
+  // that close to it. Asking every face so far made a furnished room of 1,000 triangles take 40 ms (2026-12-27).
+  const placed = new Map<number, (Placed & {i: number})[]>();
   const unitN = (t: PropTri): V3 => { const [a, b, c] = t.p, u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     const n: V3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n) || 1; return [n[0] / l, n[1] / l, n[2] / l]; };
   const box = (p: readonly V3[]) => ({min: [0, 1, 2].map(k => Math.min(...p.map(q => q[k]))) as V3, max: [0, 1, 2].map(k => Math.max(...p.map(q => q[k]))) as V3});
@@ -128,14 +130,21 @@ export function separateRoomFaces(tris: readonly PropTri[], gapM = SHOP_ROOM.sep
     const n = unitN(t);
     for (let pass = 0; pass < 4; pass++) {
       const d = n[0] * t.p[0][0] + n[1] * t.p[0][1] + n[2] * t.p[0][2], b = box(t.p);
-      const hit = placed.find(q => q.t.hex !== t.hex && q.n[0] * n[0] + q.n[1] * n[1] + q.n[2] * n[2] > 0.995 && Math.abs(q.d - d) < gapM - 1e-4
-        && [0, 1, 2].every(k => b.max[k] > q.min[k] - gapM && b.min[k] < q.max[k] + gapM) && overlap(t.p, q.t.p, n));
+      const inWay = (q: Placed) => q.t.hex !== t.hex && q.n[0] * n[0] + q.n[1] * n[1] + q.n[2] * n[2] > 0.995 && Math.abs(q.d - d) < gapM - 1e-4
+        && [0, 1, 2].every(k => b.max[k] > q.min[k] - gapM && b.min[k] < q.max[k] + gapM) && overlap(t.p, q.t.p, n);
+      // The first one placed, whichever bin it is in.
+      let hit: (Placed & {i: number}) | undefined;
+      for (let bin = Math.floor(d / gapM) - 1, last = bin + 2; bin <= last; bin++) {
+        const q = placed.get(bin)?.find(inWay);
+        if (q && (!hit || q.i < hit.i)) hit = q;
+      }
       if (!hit) break;
       const shift = hit.d + gapM - d;
       t = {...t, p: t.p.map(q => [q[0] + n[0] * shift, q[1] + n[1] * shift, q[2] + n[2] * shift]) as [V3, V3, V3]};
     }
     const d = n[0] * t.p[0][0] + n[1] * t.p[0][1] + n[2] * t.p[0][2];
-    placed.push({t, n, d, ...box(t.p)});
+    const bin = Math.floor(d / gapM), here = placed.get(bin), face = {t, n, d, i: out.length, ...box(t.p)};
+    if (here) here.push(face); else placed.set(bin, [face]);
     out.push(t);
   }
   return out;
