@@ -92,6 +92,8 @@ export function streetFrontText(table: StreetFronts, pand: string): string | und
 const SAME_WAY_DEG = 30;
 /** Flats of one design may differ this much in length (m): the front is stretched to fit. */
 const SAME_FRONT_M = 1.3;
+/** Bare wall (m) at either end of a front beside its balconies, garages and stair glass. */
+const END_GAP_M = 0.06;
 /** What stands on a run of a building's wall, along the run (`ltr`: it runs left to right as seen); null when the photo shows another wall. */
 export function streetOnRun(read: ReadStreet, wall: { lenM: number; topM: number; nx: number; ny: number; ltr: boolean }): StreetParts | null {
   const at = read.bearingDeg * Math.PI / 180;
@@ -99,7 +101,9 @@ export function streetOnRun(read: ReadStreet, wall: { lenM: number; topM: number
   const openings = openingsOnRun(read, wall.lenM, wall.topM, wall.ltr, SAME_FRONT_M);
   if (openings === 'other') return null;
   const k = wall.lenM / read.lenM;
-  const along = <T extends { a0: number; a1: number }>(o: T): T => { const a0 = o.a0 * k, a1 = o.a1 * k; return { ...o, a0: wall.ltr ? a0 : wall.lenM - a1, a1: wall.ltr ? a1 : wall.lenM - a0 }; };
+  // Measured to a decimetre, a part at the end of a front can reach past the wall.
+  const inside = (a: number) => Math.min(wall.lenM - END_GAP_M, Math.max(END_GAP_M, a));
+  const along = <T extends { a0: number; a1: number }>(o: T): T => { const a0 = o.a0 * k, a1 = o.a1 * k; return { ...o, a0: inside(wall.ltr ? a0 : wall.lenM - a1), a1: inside(wall.ltr ? a1 : wall.lenM - a0) }; };
   return { openings, garages: read.garages.map(along), stairs: read.stairs.map(along).map(s => ({ ...s, headM: Math.min(s.headM, wall.topM - 0.15) })).filter(s => s.headM - s.footM > 1.5),
     balconies: read.balconies.map(b => ({ ...along(b), ...(b.door ? { door: along(b.door) } : {}) })).filter(b => b.deckM + 1.2 < wall.topM) };
 }

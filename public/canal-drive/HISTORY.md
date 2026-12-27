@@ -9,6 +9,7 @@
 - **End walls that face the street** (31) keep what is read, get no invented door and are given to no other flat: a flat like it elsewhere may have its front there.
 - **A wide opening under stair glass is the entrance:** a door with the glass beside it. A home window more than 1.6 times as wide as high is drawn as lights side by side (`inLights`, end walls
   too); the one cell of that shape is an office's dark band.
+- **Parts at the end of a front:** measured to a decimetre they could reach past the wall, and 432 balconies on 139 flats were not drawn; they now stop 6 cm short of it.
 - **Checked:** about 80 fronts beside their photo, the 30 most copied among them; three of those corrected by eye (`street-fronts.json`). Two photographed flats of one design agree on 59 % of their
   openings, so a copied front is right in kind, not in every window. Band steps on the four test tiles: 173, was 208.
 - **Left:** some 11,900 flats of three storeys and more keep the drawn front. For 5,088 no flat of that year near has a photo; 1,654 only have photos behind trees; stepped fronts are not drawn across their jogs.

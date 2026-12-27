@@ -32,3 +32,8 @@ test('a front stands on the wall it was read on, not on the back or a shorter wa
   // A lower building keeps the parts that fit under its top.
   assert.equal(streetOnRun(read, { ...wall, topM: 5 })!.balconies.length, 1);
 });
+
+test('a balcony read up to the end of the front stays inside the wall, also seen the other way', () => {
+  const read = parseReadStreet('130@90 20.40.10.25 bO0.22.15#9aa39e bO88.130.15#9aa39e')!;
+  for (const ltr of [true, false]) for (const b of streetOnRun(read, { lenM: 12.95, topM: 14, nx: 1, ny: 0, ltr })!.balconies) assert.ok(b.a0 >= 0.05 && b.a1 <= 12.9 && b.a1 - b.a0 > 2);
+});
