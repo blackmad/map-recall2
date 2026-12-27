@@ -103,7 +103,7 @@ function stadhouderskade(): Front {
       longBand(b, F, 0.02, 29.4, 5.1, 5.55, 0.12, WHITE);
       longBand(b, F, 0.02, 29.4, 9.75, 10.0, 0.08, WHITE);
       cornice(b, F, 0.02, 29.4, 13.0, 14.45, WHITE);
-      for (const s of A_WINS.slice(0, 9)) for (const [y0, y1] of [A_F1, A_F2]) { for (const sd of [-1, 1]) slab(b, f, s + sd * 0.76, y0 - 0.1, 0.2, y1 - y0 + 0.12, 0.07, WHITE); slab(b, f, s, y0 - 0.62, 1.5, 0.5, 0.07, WHITE); }
+      for (const s of A_WINS.slice(0, 9)) for (const [y0, y1] of [A_F1, A_F2]) { if (s < 8) for (const sd of [-1, 1]) slab(b, f, s + sd * 0.83, y0 - 0.1, 0.14, y1 - y0 + 0.12, 0.07, WHITE); slab(b, f, s, y0 - 0.66, 1.5, 0.44, 0.07, WHITE); }
       for (const s of A_WINS) for (const [, y1] of [A_F1, A_F2]) poly(b, f, s, y1, archRingOutline(1.3, 0.22, 0.14, 6), 0.06, WHITE);
       for (const s of A_WINS.slice(9)) for (const [y0, y1] of [A_F1, A_F2]) for (const sd of [-1, 1]) slab(b, f, s + sd * 0.78, y0 - 0.1, 0.16, y1 - y0 + 0.1, 0.07, WHITE);   // the east bay's stucco surrounds
       for (const [t0, w] of [[0.3, 4.6], [23.2, 3.6]] as Array<[number, number]>) {

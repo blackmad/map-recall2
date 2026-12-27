@@ -71,8 +71,9 @@ export function buildTilanusstraat23(b: BuildingTools) {
       {s: [0, TOWER - 0.15], bands: [[99, C.metal]], wins: [...floors.map(y => at(2.1, 3.2, y, SASH(3, 1, {edge: 0.05, bar: 0.05, sill: false}))), glass(0.6, 10.2, [0.9, 5.6]), glass(10.6, 20.6, [0.9, 5.6])]},
       {s: [TOWER - 0.15, S.L], bands: [[99, C.brick]], wins: wing('x', S, sFrom, S.L, narrow(columns(sFrom + 0.2, S.L - 0.2), ROWS)).segs[0].wins}],
       extra: (t: BuildingTools, F: FR) => { wrap(t, F, 0, TOWER, 9.35); for (const y of floors) louvres(t, F, 3.9, TOWER, y[0], y[1]); louvres(t, F, 0, TOWER, 5.8, 9.3); wing('x', S, sFrom, S.L, [], doorS).extra!(t, F); }},
-    wing('tln', N, 0, nEnd, [...narrow(columns(0.2, nEnd - 0.2), upper), ...narrow(columns(0.2, 21), ROWS.slice(0, 2)), ...[24, 29.5, 35, 40.5, 46].map(s => glass(s - 2.4, s + 2.4, [0.9, 5.6]))]),
+    // before the wing's front: the two stand in one line, and the tower's wall runs a metre past the join
     front('tlt', TN, [[99, C.metal]], [...floors.map(y => at(TN.L - 2.1, 3.2, y, SASH(3, 1, {edge: 0.05, bar: 0.05, sill: false}))), glass(0.6, 10, [0.9, 5.6]), glass(10.4, 19.8, [0.9, 5.6])], (t, F) => { wrap(t, F, 0, F.len, 9.35); for (const y of floors) louvres(t, F, 0, F.len - 3.9, y[0], y[1]); louvres(t, F, 0, F.len, 5.8, 9.3); }),
+    wing('tln', N, 0, nEnd, [...narrow(columns(0.2, nEnd - 0.2), upper), ...narrow(columns(0.2, 21), ROWS.slice(0, 2)), ...[24, 29.5, 35, 40.5, 46].map(s => glass(s - 2.4, s + 2.4, [0.9, 5.6]))]),
     front('tlb', back, [[99, C.metal]], [], (t, F) => { louvres(t, F, 0, F.len, 19, TOP); }),
     front('tle', eastS, [[99, C.brick]], narrow([2.2, 3.5, 6, 7.3], ROWS), () => {}), front('tlf', eastN, [[99, C.brick]], narrow([2, 3.3, 7, 8.3, 12, 13.3], ROWS), () => {}),
     front('tlc', courtS, [[99, C.brick]], narrow(columns(0.4, courtS.L - 0.4).filter((_, k) => k % 4 < 2), upper), () => {}), front('tld', courtN, [[99, C.brick]], narrow(columns(0.4, courtN.L - 0.4).filter((_, k) => k % 4 < 2), upper), () => {}),

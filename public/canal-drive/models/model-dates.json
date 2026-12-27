@@ -2812,8 +2812,8 @@
       "dateSource": "asset-update"
     },
     "bos-en-lommerplein-73-175": {
-      "updatedAt": "2026-12-27T00:29:55.230Z",
-      "version": "6c3bfec97332573b",
+      "updatedAt": "2026-12-27T01:40:48.378Z",
+      "version": "fa0d4a9943f47136",
       "dateSource": "asset-update"
     },
     "bos-en-lommerplein-kantoor": {
@@ -6627,18 +6627,18 @@
       "dateSource": "asset-update"
     },
     "groote-museum": {
-      "updatedAt": "2026-12-26T23:59:09.493Z",
-      "version": "464ab4e6aac166f5",
+      "updatedAt": "2026-12-27T01:22:37.358Z",
+      "version": "e2e97ebbbbdf90d5",
       "dateSource": "asset-update"
     },
     "groote-museum.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.362Z",
-      "version": "916ea308971d811f",
+      "updatedAt": "2026-12-27T01:26:49.274Z",
+      "version": "b786a3d4db8b6f3f",
       "dateSource": "asset-update"
     },
     "groote-museum.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.153Z",
-      "version": "344d8660b596c5ec",
+      "updatedAt": "2026-12-27T01:26:50.958Z",
+      "version": "940a202e56c4e74b",
       "dateSource": "asset-update"
     },
     "gulden-aurikel-noord": {
@@ -9882,8 +9882,8 @@
       "dateSource": "asset-update"
     },
     "kattenburgerstraat-206-266": {
-      "updatedAt": "2026-12-27T00:48:49.050Z",
-      "version": "fbd5219816a608ca",
+      "updatedAt": "2026-12-27T01:47:23.702Z",
+      "version": "4e3a40af68cbca0d",
       "dateSource": "asset-update"
     },
     "kattenburgerstraat-kubus": {
@@ -12392,13 +12392,13 @@
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.600Z",
-      "version": "432a133b4f302daf",
+      "updatedAt": "2026-12-27T01:11:23.242Z",
+      "version": "d273a487aa332d5e",
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.169Z",
-      "version": "50ecc22c864f1f1b",
+      "updatedAt": "2026-12-27T01:26:55.818Z",
+      "version": "58b02ec74e12b836",
       "dateSource": "asset-update"
     },
     "marnixbad": {
@@ -18787,8 +18787,8 @@
       "dateSource": "asset-update"
     },
     "rode-kruisstraat-2": {
-      "updatedAt": "2026-12-27T00:10:29.626Z",
-      "version": "0e1f5fabf66f3877",
+      "updatedAt": "2026-12-27T01:48:34.398Z",
+      "version": "c318f1a85f2a6fb4",
       "dateSource": "asset-update"
     },
     "rode-kruisstraat-8": {
@@ -21032,18 +21032,18 @@
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114": {
-      "updatedAt": "2026-12-27T01:03:17.194Z",
-      "version": "5e5b5633a6062736",
+      "updatedAt": "2026-12-27T01:26:04.950Z",
+      "version": "a35eb1b7a46348ff",
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114.lod1": {
-      "updatedAt": "2026-12-25T17:57:23.228Z",
-      "version": "d14cd1e1c3fd8153",
+      "updatedAt": "2026-12-27T01:26:49.714Z",
+      "version": "ddff638aa3233b10",
       "dateSource": "asset-update"
     },
     "stadhouderskade-105-114.lod2": {
-      "updatedAt": "2026-12-25T17:57:57.672Z",
-      "version": "759af7c1c41152b3",
+      "updatedAt": "2026-12-27T01:26:57.990Z",
+      "version": "1cbe5457943ebdc0",
       "dateSource": "asset-update"
     },
     "stadhouderskade-7": {
@@ -21707,8 +21707,8 @@
       "dateSource": "asset-update"
     },
     "tilanusstraat-23": {
-      "updatedAt": "2026-12-27T00:53:00.274Z",
-      "version": "c411ffcf50b39f16",
+      "updatedAt": "2026-12-27T01:35:02.602Z",
+      "version": "3ec87f1050392427",
       "dateSource": "asset-update"
     },
     "tobacco-theater": {
@@ -23112,18 +23112,18 @@
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215": {
-      "updatedAt": "2026-12-27T00:14:22.934Z",
-      "version": "9bd6d2c61eec5170",
+      "updatedAt": "2026-12-27T01:32:25.002Z",
+      "version": "19f4fb5f00355179",
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod1": {
-      "updatedAt": "2026-12-25T17:57:22.536Z",
-      "version": "5f011f0f8438f2cf",
+      "updatedAt": "2026-12-27T01:37:38.458Z",
+      "version": "e1ebf9a15adf31c5",
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod2": {
-      "updatedAt": "2026-12-26T23:56:37.793Z",
-      "version": "87d99796e5244390",
+      "updatedAt": "2026-12-27T01:37:46.006Z",
+      "version": "3551c0598a6f7dbc",
       "dateSource": "asset-update"
     },
     "westereindflat": {
@@ -24729,6 +24729,56 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-73-175.lod1": {
+      "updatedAt": "2026-12-27T01:43:14.726Z",
+      "version": "f27e94f488cdce47",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-73-175.lod2": {
+      "updatedAt": "2026-12-27T01:43:16.142Z",
+      "version": "cb9ba9603268944f",
+      "dateSource": "asset-update"
+    },
+    "kattenburgerstraat-206-266.lod1": {
+      "updatedAt": "2026-12-27T01:26:50.174Z",
+      "version": "0cbd708e424555d6",
+      "dateSource": "asset-update"
+    },
+    "kattenburgerstraat-206-266.lod2": {
+      "updatedAt": "2026-12-27T01:27:08.574Z",
+      "version": "672e069fdf66b5cd",
+      "dateSource": "asset-update"
+    },
+    "rode-kruisstraat-2.lod1": {
+      "updatedAt": "2026-12-27T01:43:14.522Z",
+      "version": "f7fda6cb5a84e6c2",
+      "dateSource": "asset-update"
+    },
+    "rode-kruisstraat-2.lod2": {
+      "updatedAt": "2026-12-27T01:43:15.266Z",
+      "version": "24022630c06d7ce9",
+      "dateSource": "asset-update"
+    },
+    "spuistraat-165119.lod1": {
+      "updatedAt": "2026-12-27T01:11:24.218Z",
+      "version": "6755b26f36c8eb34",
+      "dateSource": "asset-update"
+    },
+    "spuistraat-165119.lod2": {
+      "updatedAt": "2026-12-27T01:28:07.870Z",
+      "version": "3294b353c861ff05",
+      "dateSource": "asset-update"
+    },
+    "tilanusstraat-23.lod1": {
+      "updatedAt": "2026-12-27T01:37:38.866Z",
+      "version": "990347a339aeaa0e",
+      "dateSource": "asset-update"
+    },
+    "tilanusstraat-23.lod2": {
+      "updatedAt": "2026-12-27T01:37:58.178Z",
+      "version": "cfda7063a63e2caa",
       "dateSource": "asset-update"
     }
   }

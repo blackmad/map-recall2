@@ -94,8 +94,8 @@ export function buildGrooteMuseum(b: BuildingTools) {
   }));
   // both ends: one upper window, on the Artisplein side also a doorway, between plaster corners
   const ends: [string, P2, P2, number, boolean][] = [['gme', left[3], left[0], 5.75, false], ['gmw', right[1], right[2], 5.6, true]];
-  for (const [tag, p, q, s, door] of ends) fronts.push(front(tag, line(p, q), [[99, C.brick]], [at(s, 1.7, [8.9, 12.1], SASH(2, 3)), ...(door ? [at(s, 1.75, [1.3, 4.6], SASH(2, 3))] : [])], (t, F) => {
-    courses(t, F, 0.35); surround(t, F, s, [8.9, 12.1], 1.7); if (door) surround(t, F, s, [1.3, 4.6], 1.75); strip(t, F, 0.7, 1.4); strip(t, F, F.len - 0.7, 1.4);
+  for (const [tag, p, q, s, door] of ends) fronts.push(front(tag, line(p, q), [[99, C.brick]], [at(s, 1.7, [8.9, 12.1], SASH(2, 3)), door ? at(s, 1.75, [1.3, 4.6], SASH(2, 3)) : at(s, 1.9, [0.45, 4.6], SASH(2, 2, {sill: false}))], (t, F) => {
+    courses(t, F, 0.35); surround(t, F, s, [8.9, 12.1], 1.7); if (door) surround(t, F, s, [1.3, 4.6], 1.75); else surround(t, F, s, [0.45, 4.6], 1.9); strip(t, F, 0.7, 1.4); strip(t, F, F.len - 0.7, 1.4);
   }));
   // the round bay on the garden, one facet for each mapped edge
   RING.slice(0, -1).forEach((p, k) => { const G = line(p as P2, RING[k + 1] as P2), open = k % 2 === 0; fronts.unshift(front(`gmb${k}`, G, [[99, C.brick]], open ? [at(G.L / 2, 1.3, LOW, SASH(2, 4)), at(G.L / 2, 1.3, HIGH, SASH(2, 3))] : [], (t, F) => { courses(t, F, 0.15); if (open) for (const y of [LOW, HIGH]) surround(t, F, G.L / 2, y, 1.3); })); });

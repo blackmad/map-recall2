@@ -1524,15 +1524,16 @@
   }
  },
  "groote-museum": {
-  "sourceHash": "a9e6b70e1fbd40b6",
+  "sourceHash": "e2e97ebbbbdf90d5",
   "buildVersion": 2,
-  "bytes": 36740,
-  "triangles": 1780,
+  "bytes": 56728,
+  "triangles": 2964,
   "lod2": {
-   "sourceHash": "a9e6b70e1fbd40b6",
+   "sourceHash": "e2e97ebbbbdf90d5",
    "buildVersion": 6,
-   "bytes": 6752,
-   "triangles": 246
+   "bytes": 11420,
+   "triangles": 420,
+   "cap": 420
   }
  },
  "artis-library": {
@@ -5331,16 +5332,17 @@
   }
  },
  "marinekazerne-kattenburgerstraat": {
-  "sourceHash": "e776cce0235357e5",
+  "sourceHash": "372151fb937cb1b2",
   "buildVersion": 3,
-  "bytes": 139136,
-  "triangles": 8383,
+  "bytes": 169296,
+  "triangles": 10465,
   "far": true,
   "lod2": {
-   "sourceHash": "e776cce0235357e5",
+   "sourceHash": "372151fb937cb1b2",
    "buildVersion": 6,
-   "bytes": 12740,
-   "triangles": 511
+   "bytes": 19832,
+   "triangles": 707,
+   "cap": 380
   }
  },
  "kraanspoor": {
@@ -7209,17 +7211,17 @@
   }
  },
  "westerdoksdijk-215": {
-  "sourceHash": "d8b9883dccac44a0",
+  "sourceHash": "19f4fb5f00355179",
   "buildVersion": 3,
-  "bytes": 379704,
-  "triangles": 27842,
+  "bytes": 384368,
+  "triangles": 28291,
   "far": true,
   "lod2": {
-   "sourceHash": "d8b9883dccac44a0",
+   "sourceHash": "19f4fb5f00355179",
    "buildVersion": 6,
-   "bytes": 29128,
-   "triangles": 1138,
-   "cap": 700
+   "bytes": 29632,
+   "triangles": 1122,
+   "cap": 450
   }
  },
  "sumatrakade-1101": {
@@ -8388,17 +8390,18 @@
   }
  },
  "stadhouderskade-105-114": {
-  "sourceHash": "008c6e21fc51ab45",
-  "buildVersion": 2,
-  "bytes": 102296,
-  "triangles": 6301,
+  "sourceHash": "a35eb1b7a46348ff",
+  "buildVersion": 3,
+  "bytes": 138968,
+  "triangles": 8880,
   "lod2": {
-   "sourceHash": "008c6e21fc51ab45",
+   "sourceHash": "a35eb1b7a46348ff",
    "buildVersion": 6,
-   "bytes": 19756,
-   "triangles": 777,
-   "cap": 780
-  }
+   "bytes": 14552,
+   "triangles": 378,
+   "cap": 380
+  },
+  "far": true
  },
  "openbaar-ministerie-ijdok": {
   "sourceHash": "86822bcb805952d6",
@@ -21970,6 +21973,74 @@
    "bytes": 17604,
    "triangles": 739,
    "lod1SourceHash": "9a060f932def1c02"
+  }
+ },
+ "rode-kruisstraat-2": {
+  "sourceHash": "c318f1a85f2a6fb4",
+  "buildVersion": 2,
+  "bytes": 62256,
+  "triangles": 2372,
+  "lod2": {
+   "sourceHash": "c318f1a85f2a6fb4",
+   "buildVersion": 6,
+   "bytes": 11392,
+   "triangles": 379,
+   "cap": 380
+  }
+ },
+ "bos-en-lommerplein-73-175": {
+  "sourceHash": "fa0d4a9943f47136",
+  "buildVersion": 3,
+  "bytes": 210336,
+  "triangles": 16208,
+  "far": true,
+  "lod2": {
+   "sourceHash": "fa0d4a9943f47136",
+   "buildVersion": 6,
+   "bytes": 13452,
+   "triangles": 518,
+   "cap": 420
+  }
+ },
+ "spuistraat-165119": {
+  "sourceHash": "b90ed3d28af70caa",
+  "buildVersion": 2,
+  "bytes": 66592,
+  "triangles": 6254,
+  "lod2": {
+   "sourceHash": "b90ed3d28af70caa",
+   "buildVersion": 6,
+   "bytes": 8188,
+   "triangles": 242,
+   "cap": 360
+  }
+ },
+ "kattenburgerstraat-206-266": {
+  "sourceHash": "4e3a40af68cbca0d",
+  "buildVersion": 3,
+  "bytes": 245460,
+  "triangles": 18730,
+  "far": true,
+  "lod2": {
+   "sourceHash": "4e3a40af68cbca0d",
+   "buildVersion": 6,
+   "bytes": 13116,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "tilanusstraat-23": {
+  "sourceHash": "3ec87f1050392427",
+  "buildVersion": 3,
+  "bytes": 234068,
+  "triangles": 21695,
+  "far": true,
+  "lod2": {
+   "sourceHash": "3ec87f1050392427",
+   "buildVersion": 6,
+   "bytes": 18008,
+   "triangles": 749,
+   "cap": 340
   }
  }
 }

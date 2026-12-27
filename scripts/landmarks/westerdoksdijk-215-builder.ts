@@ -44,7 +44,7 @@ const INSIDE: Col = 'green', LIGHT: Col = 'stone', GLASS: Col = 'glass';
 /** Deep railed loggia: dark (or light) back wall, a rail bar 1 m over the floor. */
 const LOGGIA = (back: Col = INSIDE): OpenOpts => ({depth: 1.3, back, frame: 'frame', edge: 0, bars: [1.0]});
 /** Perforated brick lattice: a shallow dark field crossed by brick bars (bars 6 cm wide, 5 cm deep). */
-const LATTICE: OpenOpts = {depth: 0.08, back: DARK, frame: GREYB, cols: 3, rows: 3, edge: 0.08};
+const LATTICE: OpenOpts = {depth: 0.08, back: DARK, frame: GREYB, cols: 2, rows: 2, edge: 0.08};
 /** Frameless glazed hole: the many minor windows (towers, slits, short walls) stay under the 40k triangle budget. */
 const PLAIN: OpenOpts = {edge: 0, depth: 0.2};
 
@@ -82,7 +82,7 @@ const W01: Front = {
   segs: [
     {s: [0, 19.0], bands: [[99, REDB]], wins: balconyBlock(0.6, 18.6, 2.57)},
     {s: [19.0, 31.6], bands: [[99, REDB]], wins: [
-      ...grid([20.3, 23.0, 25.7, 30.5], 1.8, [[4.5, 6.8], [7.4, 9.7]], {cols: 2}),
+      ...grid([20.3, 23.0, 25.7, 30.5], 1.8, [[4.5, 6.8], [7.4, 9.7]]),
       door(20.3, 1.2, DARK, 2.6), ...grid([23.0, 25.7], 1.8, [[0.5, 2.9]]), door(30.5, 1.4, DARK, 2.8),
     ]},
     // the terrace block's core: glazed plinth, a glazed storey behind every terrace
@@ -150,7 +150,7 @@ const W02: Front = {
       ...grid([1.5, 4.0, 6.5, 9.0], 1.4, [[0.4, 2.8]]),
     ]},
     {s: [10.5, 33.6], bands: [[99, GREYB]], wins: [
-      ...TOWER_SILLS.flatMap((y, k) => grid(k % 2 ? [12.9, 15.5, 17.0, 20.8, 23.7, 25.1, 27.0, 31.0] : [11.8, 13.2, 16.4, 19.9, 21.3, 24.6, 28.2, 29.6, 32.6], 1.1, [[y, y + 1.6]], {cols: 2})),
+      ...TOWER_SILLS.flatMap((y, k) => grid(k % 2 ? [12.9, 15.5, 17.0, 20.8, 23.7, 25.1, 27.0, 31.0] : [11.8, 13.2, 16.4, 19.9, 21.3, 24.6, 28.2, 29.6, 32.6], 1.1, [[y, y + 1.6]])),
       ...latticeRows(10.6, 33.6), ...plinthDoors(10.6, 33.6),
     ]},
     {s: [33.6, 60.6], bands: [[99, GREYB]], wins: [...latticeRows(33.6, 60.6), ...plinthDoors(33.7, 60.6)]},
@@ -171,7 +171,7 @@ const W02: Front = {
 // ---- the south street (w03-185) -------------------------------------------------------------------------------------
 const W03_NARROW: [number, number][] = [[4.2, 6.4], [7.2, 9.4], [10.1, 12.3], [13.1, 15.3]];
 const lowRow = (big: number[], bigW: number, slits: number[]): Win[] => [
-  ...grid(big, bigW, [[3.9, 5.8]], {cols: 3}), ...grid(slits, 0.5, [[6.6, 8.6]], PLAIN),
+  ...grid(big, bigW, [[3.9, 5.8]], {cols: 2}), ...grid(slits, 0.5, [[6.6, 8.6]], PLAIN),
 ];
 const TOWER_ROWS: [number, number][] = [[3.8, 5.9], [6.6, 8.6], ...Array.from({length: 9}, (_, k) => [9.2 + 2.71 * k, 11.2 + 2.71 * k] as [number, number])];
 const W03_COLS = Array.from({length: 12}, (_, k) => 1.2 + 1.45 * k);
@@ -187,8 +187,8 @@ const W03: Front = {
     ]},
     {s: [36.3, 54.5], bands: [[99, PALE]], wins: [
       door(38.0, 2.0, GLASS, 3.0), door(47.3, 2.8, GLASS, 3.0),
-      ...grid([38.0], 3.0, TOWER_ROWS, {cols: 3}), ...grid([47.3], 2.8, TOWER_ROWS, {cols: 3}),
-      ...grid([40.97, 42.2, 43.5, 44.7, 49.8, 51.1, 52.3, 53.6], 0.65, [[0.4, 3.0], ...TOWER_ROWS]),
+      ...grid([38.0], 3.0, TOWER_ROWS, {cols: 2}), ...grid([47.3], 2.8, TOWER_ROWS, {cols: 2}),
+      ...grid([40.97, 42.2, 43.5, 44.7, 49.8, 51.1, 52.3, 53.6], 0.65, [[0.4, 3.0], ...TOWER_ROWS], PLAIN),
     ]},
     {s: [54.5, 67.7], bands: [[99, SBRICK]], wins: [
       ...lowRow([56.05, 60.5, 65.2], 2.6, [55.2, 56.5, 57.9, 59.2, 60.6, 61.9, 63.3, 64.6, 66.0]),
@@ -211,21 +211,21 @@ const W04: Front = {
     {s: [0, 35.8], bands: [[99, RED]], wins: [
       {s: 33.75, w: 3.4, y: [0.3, 5.6], o: {cols: 2, rows: 2, depth: 0.3}},
       ...Array.from({length: 8}, (_, k) => [
-        ...grid([1.27 + 4.47 * k], 1.4, pairRows, {frame: RFRAME, bars: [1.0]}),
+        ...grid([1.27 + 4.47 * k], 1.4, pairRows, {frame: RFRAME}),
         ...grid([3.22 + 4.47 * k], 1.9, pairRows),
       ]).flat(),
       ...Array.from({length: 16}, (_, j) => grid([1.25 + 2.24 * j], 1.4, singleRows, {frame: j % 2 ? RFRAME : 'frame'})).flat(),
       ...grid(Array.from({length: 15}, (_, j) => 1.25 + 2.24 * j), 0.6, [[1.2, 2.6]], PLAIN),
     ]},
     {s: [35.8, 54.9], bands: [[99, SAND]], wins: [
-      ...grid([39.25], 5.2, [[0.4, 2.7], ...R6], {cols: 3}),
-      ...grid([52.2], 4.6, [[0.4, 2.7], ...R6], {cols: 3}),
+      ...grid([39.25], 5.2, [[0.4, 2.7], ...R6], {cols: 2}),
+      ...grid([52.2], 4.6, [[0.4, 2.7], ...R6], {cols: 2}),
       ...grid([43.85, 47.05], 2.4, R6.slice(2), LOGGIA(LIGHT)),
-      ...grid([43.85, 47.05], 2.4, [[0.4, 2.7], ...R6.slice(0, 2)], {cols: 2}),
+      ...grid([43.85, 47.05], 2.4, [[0.4, 2.7], ...R6.slice(0, 2)]),
     ]},
     {s: [54.9, 64.64], bands: [[99, RED]], wins: [
       door(56.9, 1.8, GLASS, 3.0),
-      ...grid([56.9, 63.3], 1.6, R6, {cols: 2, depth: 0.3}), ...grid([59.0, 61.2], 1.2, R6, {depth: 0.3}),
+      ...grid([56.9, 63.3], 1.6, R6, {depth: 0.3}), ...grid([59.0, 61.2], 1.2, R6, {depth: 0.3}),
       ...grid([59.0, 61.2, 63.3], 1.2, [[0.6, 2.8]]),
     ]},
   ],

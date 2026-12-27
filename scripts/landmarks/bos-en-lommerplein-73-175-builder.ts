@@ -62,7 +62,7 @@ export function buildBosEnLommerplein73(b: BuildingTools) {
     box(P, [98.7, 106.2], [0, -18.4], NORTH), // corner tower
     box(P, [7.5, 98.7], [-2.9, -15.4], EAST), box(P, [0, 7.5], [0, -17], TERRACE), box(P, [7.5, 98.7], [0, -2.9], TERRACE),
     ...TOWERS.map(t => box(P, t, [0, -6.5], 29.8)),
-    box(P, [7.5, 98.7], [-15.4, -16.9], TERRACE), ...[[7.5, 12.3], ...BAYS].map(t => box(P, t as V2, [-15.4, -16.9], 25.5)), box(P, [7.5, 98.7], [-16.9, -18], 19.6),
+    ...TOWERS.map(t => box(P, t, [-15.4, -16.7], TERRACE)), ...[[7.5, 12.3], ...BAYS].map(t => box(P, t as V2, [-15.4, -16.7], 25.5)), box(P, [7.5, 98.7], [-16.7, -18], 19.6),
     box(P, [0, 98.7], [-17, -24.2], PODIUM), box(R, [14, 53], [-5.6, -17.7], 25.55),
     // glazed rooms under the north wing, set back behind the columns, with the way through between them
     box(Q, [0.4, 14.5], [-2.8, -13], SOFFIT), {ring: [Q(41, -2.8), [-21.6, -13.6], [-28.4, -14.6], [-31.2, -4.4], [-21.5, -2.6], Q(41, -12.6)], y: SOFFIT},
@@ -75,17 +75,27 @@ export function buildBosEnLommerplein73(b: BuildingTools) {
   const northWin = (ss: number[], w: number): Win[] => ss.flatMap(s => [...northRows.map(y => wide(s, w, y, 2.05, 4)), ...[-0.33, 0, 0.33].map(k => wide(s + k * (w + 1.05), 0.72, 29.75, 1.3, 1))]);
   const bend = BEND.slice(1).map((q, k): Front => { const G = line(BEND[k], q); return {...front(`bln${k}`, G, [[99, C.brick]], northWin([G.L / 2], 3.3), teethN), facing: 0.995}; });
   const courtN = line(Q(STRIP[1], -15.6), Q(STRIP[0], -15.6)), cn = courtN.L, loft = line(Q(STRIP[1], -12.8), Q(STRIP[0], -12.8));
-  const west = line(P(98.7, -18), P(7.5, -18)), upper = line(P(98.7, -16.9), P(7.5, -16.9)), pod = line(P(98.7, -24.2), P(0, -24.2)), flat = run(18, west.L / 36, west.L / 18);
+  const west = line(P(98.7, -18), P(7.5, -18)), upper = line(P(98.7, -16.7), P(7.5, -16.7)), pod = line(P(98.7, -24.2), P(0, -24.2)), flat = run(18, west.L / 36, west.L / 18);
   const ww = line(R(53, -17.7), R(14, -17.7)), wo = line(R(14, -5.6), R(53, -5.6)), we = line(R(53, -5.6), R(53, -17.7)), wRows = run(6, 8.35, 2.95);
   const roomN = line(Q(0.4, -2.8), Q(14.5, -2.8)), roomS = line(Q(14.5, -13), Q(0.4, -13)), roomW = line(Q(41, -2.8), [-21.6, -13.6]), thru = line(Q(14.5, -2.8), Q(14.5, -13)), bendIn = line([-21.6, -13.6], [-28.4, -14.6]), roomC = line([-21.5, -2.6], Q(41, -12.6));
   const glass = (G: Line, y0: number): Win[] => { const n = Math.max(1, Math.round(G.L / 3.2)); return run(n, G.L / n / 2, G.L / n).map(s => wide(s, G.L / n - 0.35, y0, 8.6 - y0, 2)); };
   const fronts: Front[] = [
+    // first: the rooms behind the columns stand under the lofts' line and would take its front
+    ...([[roomN, 5.1], [roomS, 4.8], [roomW, 5.9], [thru, 4.9], [bendIn, 6], [roomC, 5.4]] as [Line, number][]).map(([G, y], k) => front(`blg${k}`, G, [[99, C.dark]], glass(G, y), () => {})),
     front('ble', line(Es, En), [[99, C.brick]], [...eastWin, ...towerWin, ...shops], (t, F) => {
       for (const [a, z] of [[0, 12.3], ...BAYS]) { teeth(t, F, a, z, TERRACE, 1.67, 1.9); longBand(t, F, a + 0.1, z - 0.1, 6.55, 6.95, 0.9, C.white); }
       for (const s of [...TOWERS.map(v => v[1] - 1.1), 105.1]) slab(t, F.f, s, shopFloor(s) - 0.05, 1.2, 2.4, 0.05, C.dark, 0.01);
     }),
     front('blu', line(P(7.5, -2.9), P(98.7, -2.9)), [[99, C.brick]], BAYS.flatMap(([a, z]) => run(5, (z - a) / 10, (z - a) / 5).flatMap(s => [23.0, 25.95].map(y => wide(a - 7.5 + s, 2.0, y, 2.1, 2)))), () => {}),
-    front('bls', line(P(0, -17), Es), [[99, C.brick]], run(6, 1.6, 2.75).flatMap(s => eastRows.map(y => wide(s, 1.65, y, 1.95, 2))), (t, F) => teeth(t, F, 0, F.len, TERRACE, 1.67, 1.9)),
+// the south end: one slim window a floor, white bands, a stack of deep balconies and a pale shop storey
+    front('bls', line(P(0, -17), Es), [[99, C.brick]], [...eastRows.flatMap(y => [wide(3.9, 1.3, y - 0.45, 2.45, 1), wide(9.4, 2.6, y - 0.2, 2.2, 2), wide(12.9, 2.6, y - 0.2, 2.2, 2)]), ...[[4.5, 5.2], [11.2, 4.6], [15.6, 2.2]].map(([s, w]) => wide(s, w, 4.0, 2.4, 2))], (t, F) => {
+      teeth(t, F, 0, F.len, TERRACE, 1.67, 1.9); longBand(t, F, 0, F.len, 6.5, 7.1, 0.06, C.deck); longBand(t, F, 0, F.len, 3.4, 3.95, 0.05, C.deck);
+      for (const y of eastRows.slice(1)) longBand(t, F, 0.1, 7.3, y - 1.05, y - 0.6, 0.05, C.white);
+      for (const s of [7.6, 15.3]) slab(t, F.f, s, 7.1, 0.4, TERRACE - 7.3, 0.35, C.brick, 0);
+      for (const y of eastRows) { slab(t, F.f, 11.45, y - 0.5, 7.9, 0.24, 1.5, C.deck, 0); slab(t, F.f, 11.45, y - 0.5, 7.9, y < 9 ? 1.2 : 0.55, 0.12, y < 9 ? C.brick : C.white, 1.5); }
+    }),
+    // its court side: a row of four lights a floor over the garden wall
+    front('blsw', line(P(7.5, -17), P(0, -17)), [[99, C.brick]], eastRows.map(y => wide(3.1, 3.9, y - 0.1, 2.1, 4)), (t, F) => { for (const y of eastRows.slice(1)) longBand(t, F, 0.1, F.len - 0.1, y - 0.95, y - 0.5, 0.05, C.white); }),
     front('bln', N, [[99, C.brick]], northWin(mid, 4.25), teethN), ...bend,
     front('blne', line(Q(0, -10), NE), [[99, C.brick]], northRows.map(y => wide(5, 3.6, y, 2.1, 3)), (t, F) => balconies(t, F, [2.8, 7.2], northRows.map(y => y - 0.2), [SOFFIT, NORTH - 1], 1.5, C.deck)),
     front('blnc', courtN, [[99, C.brick]], run(7, 2.68, cn / 7).flatMap(s => northRows.map(y => wide(s, 4.3, y - 0.35, 2.3, 4))), (t, F) => { balconies(t, F, run(8, 0.28, (cn - 0.56) / 7), northRows.map(y => y - 0.2), [SOFFIT, COURT], 1.4); longBand(t, F, 0, F.len, COURT - 0.25, COURT + 0.35, 1.4, C.white); }),
@@ -98,9 +108,10 @@ export function buildBosEnLommerplein73(b: BuildingTools) {
       longBand(t, F, 0, F.len, 10.1, 10.5, 0.02, C.brick); for (const s of run(20, 0.4, (F.len - 0.8) / 19)) slab(t, F.f, s, PODIUM, 0.75, 2.45, 0.42, C.brick, -0.4); longBand(t, F, 0, F.len, PODIUM, 8.3, 0.02, C.brick);
     }),
     front('blwc', ww, [[99, C.brick]], run(10, ww.L / 20, ww.L / 10).flatMap(s => [5.4, ...wRows].map(y => wide(s, 3.25, y, 2.2, 3))), (t, F) => { for (const y of [5.4, ...wRows, 25.9]) longBand(t, F, 0, F.len, y - 0.65, y - 0.1, 0.5, C.white); for (const s of run(11, 0.25, (F.len - 0.5) / 10)) slab(t, F.f, s, 5, 0.42, 20.5, 0.42, C.brick, 0); }),
+    // the bend's court side, beside and over the west wing's roof: no photo shows it, so it repeats the court's windows
+    front('blwj', line([-33.4, -3.1], [-21.0, -0.7]), [[99, C.brick]], [...northRows.map(y => wide(2.4, 2.8, y - 0.35, 2.3, 3)), ...[6.4, 10.2].map(s => wide(s, 2.8, 28.1, 2.1, 3))], () => {}),
     front('blwo', wo, [[99, C.brick]], run(7, wo.L / 14, wo.L / 7).flatMap(s => wRows.map(y => wide(s, 3.6, y, 2.0, 4))), () => {}),
-    front('blwe', we, [[99, C.brick]], [...wRows.map(y => wide(9.6, 0.75, y, 1.9, 1)), ...wRows.map(y => wide(3.6, 3.6, y - 0.2, 2.25, 3))], (t, F) => balconies(t, F, [1.5, 5.7], wRows.map(y => y - 0.2), [4.9, 25.4], 1.6, C.deck)),
-    ...([[roomN, 5.1], [roomS, 4.8], [roomW, 5.9], [thru, 4.9], [bendIn, 6], [roomC, 5.4]] as [Line, number][]).map(([G, y], k) => front(`blg${k}`, G, [[99, C.dark]], glass(G, y), () => {})),
+    front('blwe', we, [[99, C.brick]], [...wRows.map(y => wide(9.6, 0.75, y, 1.9, 1)), ...wRows.map(y => wide(3.6, 3.6, y - 0.2, 2.25, 3)), ...[2.2, 5.9, 9.6].map(s => wide(s, 2.9, 2.5, 1.6, 3))], (t, F) => { balconies(t, F, [1.5, 5.7], wRows.map(y => y - 0.2), [4.9, 25.4], 1.6, C.deck); longBand(t, F, 0, F.len, 4.3, 4.85, 0.06, C.deck); }),
   ];
   raiseBoxes(b, source, joinShells(bodies(roofs)), fronts, {wall: C.brick, roof: C.roof, ledge: C.deck, frame: C.frame}, () => true);
   // columns and ceiling of the colonnade
