@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "Front steps and porches no longer rise to the roof",
+      "text": "At Prinsengracht 309 a blind brick tower stood on the pavement: the city's register counts the front steps as part of the house, so the game built them up to the roof. More than 3,300 buildings in Amsterdam had something low in front, such as steps, a porch or an entrance, drawn at full height. Laser measurements now decide: what is low in the street is low in the game, or left off, and the front behind it has its windows back.",
+      "where": [
+        4.88329,
+        52.37325
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-prinsengracht-309-steps-before.jpg",
+          "alt": "A blind brick tower as high as the houses stands on the pavement",
+          "caption": "Prinsengracht 309 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.02,
+              0.09,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-prinsengracht-309-steps-after.jpg",
+          "alt": "The pavement is open and the row of windows runs on",
+          "caption": "Prinsengracht 309 — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-low-entrance-before.jpg",
+          "alt": "A brick shaft with the entrance in it rises the full height of the flats",
+          "caption": "A low entrance in West — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0.02,
+              0.18,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-low-entrance-after.jpg",
+          "alt": "The entrance is one floor high and the wall above it is flat",
+          "caption": "A low entrance in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Quays run straight up to the bridges",
       "text": "Where a canal bridge meets the quay, loose stones and slabs could lie before the arch, and the railing stopped short of the corner, as at the Reguliersgracht and the Keizersgracht. The stone edge of the quay now runs in one line up to the bridge, and the railing bends smoothly from the bridge on to the quay.",
       "where": [

@@ -15,10 +15,12 @@ import { PreviewSession } from '../house-preview/preview.ts';
 import { SegmentGrid } from '../../src/canalRecall/streetFronts.ts';
 import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import { EXTRACT, type Feature } from '../world/pipeline.ts';
-import { buildFeatureChunk, asPolygons, drawnOutline, ORIGIN } from '../../src/canalRecall/threeBuildingFeatures.ts';
+import { buildFeatureChunk, asPolygons, drawnOutline, withoutPieceSteps, ORIGIN } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
 import { unpackRoofParts } from '../../src/canalRecall/roofParts.ts';
 import { takesRoofParts } from '../../src/canalRecall/roofPartsMesh.ts';
+import { cutLowJuts } from '../../src/canalRecall/lowJuts/table.ts';
+import { lowJutsOf } from '../../src/canalRecall/lowJuts/draw.ts';
 import { openSeams, type SeamFootprint, type OpenSeam } from '../../src/canalRecall/partySeams.ts';
 
 const REPO_ROOT = new URL('../../', import.meta.url).pathname;
@@ -35,8 +37,11 @@ export function seamFootprints(f: Feature, pool: readonly Feature[], streets?: F
   const minM = Number(p.minHeight ?? 0) || 0, topM = Number(p.height ?? 0) || 0, eaves = p.roofPlanned ? Number(p.roofEavesHeightM) : 0;
   // A building with separate roof parts is one volume per part: a wall over a lower part starts at that part's roof.
   // The main part keeps its pitched roof, with the eaves as far under its own top (roofPartsMesh.ts withRoofParts).
-  const pieces = takesRoofParts(p) ? unpackRoofParts(p.roofParts, asPolygons(f.geometry as never)[0]?.[0]?.[0]) : null;
-  const volumes = pieces ? pieces.flatMap((q, i) => q.polygons.map(poly => ({ poly, top: q.heightM ?? topM, eaves: i ? 0 : eaves && eaves + (q.heightM ?? topM) - topM }))) : drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT), streets?.length ? gridOf(streets) : null).map(poly => ({ poly, top: topM, eaves }));
+  const filed = asPolygons(f.geometry as never), parts = takesRoofParts(p) ? unpackRoofParts(p.roofParts, filed[0]?.[0]?.[0]) : null, grid = streets?.length ? gridOf(streets) : null;
+  // Low juts and front steps come off the pieces as they do in the game; what stands low before the front needs no wall at its full height.
+  const juts = parts ? lowJutsOf(p, filed) : [];
+  const pieces = parts && withoutPieceSteps(parts.map(q => ({ ...q, polygons: cutLowJuts(q.polygons, juts) })) as never, f as never, pool as never, grid) as unknown as typeof parts;
+  const volumes = pieces ? pieces.flatMap((q, i) => q.polygons.map(poly => ({ poly, top: q.heightM ?? topM, eaves: i ? 0 : eaves && eaves + (q.heightM ?? topM) - topM }))) : drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT), grid).map(poly => ({ poly, top: topM, eaves }));
   return volumes.map(({ poly, top, eaves: from }) => ({ id: String(p.id), minM, topM: top, ...(from > minM ? { eavesM: from } : {}), rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
 }
 /** Landmark-covered pand and OSM part ids (covers.json `p`, `o`): their model draws them. */
