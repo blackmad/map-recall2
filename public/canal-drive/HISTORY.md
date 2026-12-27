@@ -106,6 +106,7 @@
 - **Fix** (`frontEnds.ts`, `?frontEnds=0` off): an end that stopped at that inset runs to 0.02 m of the run's end, the gap the photo-read ground floors already
   keep. It runs after the corner wrap, corner meet, set-back trim and wall cuts, so an end they set stays; spans, red-light fronts, sign-only and corner-meet
   fronts are left alone.
+- **Found by the landing checks:** at 0.02 m two neighbouring shops left a 4 cm slit between their posts (22 on two tiles); the front now stops 4 mm short.
 - **Measured** on the 2,704 photo-read fronts (`shops.json`; 1,802 matched on the template path; scripts in `/tmp/strips`, copies under
   `/mnt/project-files/retail-bays/brick-strips-20261226/`): ends with 0.25-0.35 m of house wall 2,902 → 129; ends where the photo has glass within 0.15 m
   of the end but the game draws 0.25 m or more of wall 436 (401 fronts, 250 m of glass) → 68 (63 fronts, 162 m). What is left are mostly unit splits and
@@ -139,11 +140,12 @@ David on a screenshot: "what's this brick wall?" It was the front steps of Prins
 - **Why the older fix missed it:** `frontSteps.ts` cut such steps off only where a house has one roof height. Houses with `roofParts` draw their pieces instead, and those kept the steps. `withoutPieceSteps` cuts them there too (29 houses).
 - **The wider fault:** any low thing in the outline (porch, entrance, shed, steps) stood as high as the house. `scripts/low-juts/` measures every street-side jut against the laser heights (AHN, 0.5 m) into `low-juts.json`;
   `src/canalRecall/lowJuts/` cuts it off the outline and draws it at its own height with a flat lid, or leaves it off (steps, or nothing there). `?lowJuts=0` turns it off.
-- **Counted:** 3,888 juts measured low and taken up. 3,635 buildings raised one to the roof (3,350 in Amsterdam itself); 57 still do. `check:low-juts` holds that number, which may only fall.
+- **Counted:** 3,888 juts measured low and taken up. 3,635 buildings raised one to the roof (3,350 in Amsterdam itself); 55 still do. `check:low-juts` holds that number, which may only fall.
 - **What counts as low:** at least 60 % of the laser cells under 3.4 m and under half the wall behind (95 % for juts of 0.5 to 0.8 m). Read on street photos: above 60 % nearly all were porches, sheds or steps; between 30 and 60 % about a third
   were real bays or towers, so those are left alone.
 - **Counters:** `check:bare-fronts` fell from 92 to 86 and from 35 to 34 empty columns. Steps taken off a piece left corners a few centimetres off the front line, each cutting it into strips too narrow for a window;
-  `joinedFront` takes them out. `open-seam-census.ts` now expects the outline without the juts (it reported 46 false gaps); one 13 cm seam is new (0363100012178988).
+  `joinedFront` takes them out. `open-seam-census.ts` now expects the outline without the juts (it reported 46 false gaps).
+- **A stub at the corner:** a jut that began 13 cm past its house's corner left a spike in the outline, and the neighbour's wall beside it was not drawn (0363100012178988 | 178989). `withoutSpikes` takes it out.
 - **Not said yet:** a low piece has windows but no door of its own, and a flat lid where the real porch may have a tiled one.
 ## Street fronts from photos for 9,163 post-war flats (2026-12-27)
 

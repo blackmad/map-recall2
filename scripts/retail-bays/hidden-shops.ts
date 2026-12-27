@@ -14,8 +14,9 @@ import { hiddenShops } from '../../src/canalRecall/retailBays/hiddenShops.ts';
  * 2026-12-27: 502. The 35 offices, practices and schools the plan called no shops leave the count (data/retail-ground/not-a-shop.json), which
  * makes 529 into 494; seven town houses keep the plain front of their photo: on the Plantage Middenlaan three hotels and the window of
  * no. 28, on the Sarphatistraat Hotel Allure, Les Visages at no. 16 and a foundation in nos. 24-30.
- * The Rijksmuseum's Philips wing adds the restaurant RIJKS behind plain museum windows. */
-export const HIDDEN_SHOPS_CEILING = 502;
+ * The Rijksmuseum's Philips wing adds the restaurant RIJKS behind plain museum windows.
+ * Group 22 (27 Dec): +1, USC Body & Mind in tweede-boerhaavestraat-51 under a school model of PR 869, recorded on David's card. */
+export const HIDDEN_SHOPS_CEILING = 503;
 
 const ROOT = process.cwd();
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));

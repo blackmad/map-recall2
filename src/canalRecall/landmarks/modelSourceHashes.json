@@ -1,5 +1,5 @@
 {
-  "toolchain": "b245c25fa557249c1460a272efa622397f7c2fc5bf8d56f579edcb40d124fdec",
+  "toolchain": "5eafa94c5c562a255a193bfc525e1244fcb54f80135d64857680a1d89f67eb4b",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -87,7 +87,7 @@
     "athenaeum": "91b423527d099386d84fb9e94a188163324d2d2ecc34d9d37ead82c03aae6786",
     "atlanta-stadhouderskade": "983849facca3ac4b49e8106c8452bdc05b7883042fb0157127933857c0a97c9b",
     "atrium-zuidas": "908735c15238567ad46f1bd36faaa6bbdb0135f7de9c2d6164e7bf7f5385ab08",
-    "augustanakerk": "f33d3e1b794d2ae436ae8730ecdaaf4b27ba15d9be26fd666031b8e3ba0c4056",
+    "augustanakerk": "bf096ab0d585dfe04dda52c1b52b34cce930ec19b9bdb78213d34f64d9d67a1e",
     "augustinuskerk-amstelveenseweg": "a741733ceb72cba2f47cda8f932f8dbb8455d59ed1ef75baa778bd372fd5757b",
     "augustinuskerk-nieuwendam": "55a19ed106d4e978c59f9de9d5f39d699271a1f7d6f2aea661f5d03e6250539f",
     "aurora-overtoom": "be864f20cd3478eefa62067a39949246ef395ca79c9075768f82512ba03d38d2",

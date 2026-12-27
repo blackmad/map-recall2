@@ -4,10 +4,14 @@
 // every generated shop front (2,902 of 3,598 ends on the 1,799 photo-read fronts), and a 0.6 m brick pier between two
 // neighbouring shops. The 2025 street photos show the shop's own surround there (stone, the frame, glass): 436 ends
 // on 401 fronts have glass within 0.15 m of the end. With the rule on, an end that stopped at that 0.3 m inset runs
-// to the run's end less FRONT_END_GAP_M, the gap the photo-read ground floors already keep (groundFloorFrontOn).
+// to the run's end less FRONT_END_GAP_M.
 
-/** What a front keeps off its run's end with the rule on (m). */
-export const FRONT_END_GAP_M = 0.02;
+/**
+ * What a front keeps off its run's end with the rule on (m): a hairline. At 0.02 m two neighbouring shops' posts left a slit
+ * of 4 cm between them, as the sliver of wall behind is too thin to be drawn (check:house-slits, 22 on two tiles). Not 0: a
+ * front that starts at 0 is one that turns the corner (threeBuildingMesh.ts retailFrontOn).
+ */
+export const FRONT_END_GAP_M = 0.004;
 /** The template path's old inset at each end of a run (m). */
 export const FRONT_END_INSET_M = 0.3;
 /** An end within this of the old inset stopped there, not at a unit edge or a wall cut (m). */
