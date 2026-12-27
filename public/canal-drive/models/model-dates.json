@@ -13822,13 +13822,13 @@
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod1": {
-      "updatedAt": "2026-12-27T03:04:36.214Z",
-      "version": "c3ada881f43c7ec0",
+      "updatedAt": "2026-12-27T17:37:04.022Z",
+      "version": "239a32ea1c976bb8",
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod2": {
-      "updatedAt": "2026-12-27T03:04:42.634Z",
-      "version": "be4d2e44a5ce6ea8",
+      "updatedAt": "2026-12-27T17:37:04.022Z",
+      "version": "e942e6864c94fecf",
       "dateSource": "asset-update"
     },
     "marnixbad": {
@@ -16012,13 +16012,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod1": {
-      "updatedAt": "2026-12-26T23:56:35.121Z",
-      "version": "e21af27a287dfab1",
+      "updatedAt": "2026-12-27T17:37:04.026Z",
+      "version": "138ed8aa21e491ae",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod2": {
-      "updatedAt": "2026-12-26T23:56:35.121Z",
-      "version": "f53985291fa291ff",
+      "updatedAt": "2026-12-27T17:37:04.026Z",
+      "version": "9dcf5046b423e79e",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13": {
@@ -16202,13 +16202,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-46-52.lod1": {
-      "updatedAt": "2026-12-26T22:11:02.439Z",
-      "version": "9a6be6218e103623",
+      "updatedAt": "2026-12-27T17:37:04.030Z",
+      "version": "e0f398c318cabc4f",
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-46-52.lod2": {
-      "updatedAt": "2026-12-26T21:21:23.311Z",
-      "version": "5d628bb73554ed2e",
+      "updatedAt": "2026-12-27T17:37:04.030Z",
+      "version": "3f6d7b3de08f6aeb",
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-47-55": {
@@ -20241,6 +20241,21 @@
       "version": "74ed5fa9181db3a8",
       "dateSource": "asset-update"
     },
+    "robert-scottstraat-28": {
+      "updatedAt": "2026-12-27T17:48:20.010Z",
+      "version": "db997a15440aaaed",
+      "dateSource": "asset-update"
+    },
+    "robert-scottstraat-28.lod1": {
+      "updatedAt": "2026-12-27T17:38:38.934Z",
+      "version": "af37600f33e5a0cd",
+      "dateSource": "asset-update"
+    },
+    "robert-scottstraat-28.lod2": {
+      "updatedAt": "2026-12-27T17:38:42.634Z",
+      "version": "d217a71e4f6a87a9",
+      "dateSource": "asset-update"
+    },
     "rode-hoed": {
       "updatedAt": "2026-12-26T23:29:00.013Z",
       "version": "7333a7446cce4828",
@@ -20524,6 +20539,21 @@
     "ruigoord-church.lod2": {
       "updatedAt": "2026-12-26T05:19:12.313Z",
       "version": "7cd1e810006efadf",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246": {
+      "updatedAt": "2026-12-27T17:48:19.830Z",
+      "version": "34ecc7cedc93b7b7",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod1": {
+      "updatedAt": "2026-12-27T17:38:35.662Z",
+      "version": "3e8e47d1239947d3",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod2": {
+      "updatedAt": "2026-12-27T17:38:38.046Z",
+      "version": "118e51e850766529",
       "dateSource": "asset-update"
     },
     "sacramentskerk": {
@@ -23464,6 +23494,21 @@
     "tweede-atjehstraat-2.lod2": {
       "updatedAt": "2026-11-22T15:06:27.962Z",
       "version": "eb884e6f2bcdccbd",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22": {
+      "updatedAt": "2026-12-27T17:37:46.042Z",
+      "version": "fc4edab78d478d8a",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod1": {
+      "updatedAt": "2026-12-27T17:38:31.718Z",
+      "version": "cc54e443bfa13974",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod2": {
+      "updatedAt": "2026-12-27T17:38:34.754Z",
+      "version": "0cf5e6df17ef4255",
       "dateSource": "asset-update"
     },
     "tweede-hugo-de-grootstraat-43": {

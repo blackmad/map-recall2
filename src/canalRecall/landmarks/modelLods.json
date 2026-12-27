@@ -24119,5 +24119,44 @@
    "triangles": 749,
    "cap": 340
   }
+ },
+ "tweede-boerhaavestraat-22": {
+  "sourceHash": "fc4edab78d478d8a",
+  "buildVersion": 3,
+  "bytes": 82340,
+  "triangles": 4607,
+  "far": true,
+  "lod2": {
+   "sourceHash": "fc4edab78d478d8a",
+   "buildVersion": 6,
+   "bytes": 26036,
+   "triangles": 1357
+  }
+ },
+ "rustenburgerstraat-246": {
+  "sourceHash": "34ecc7cedc93b7b7",
+  "buildVersion": 3,
+  "bytes": 166876,
+  "triangles": 9499,
+  "far": true,
+  "lod2": {
+   "sourceHash": "34ecc7cedc93b7b7",
+   "buildVersion": 6,
+   "bytes": 26956,
+   "triangles": 1270
+  }
+ },
+ "robert-scottstraat-28": {
+  "sourceHash": "db997a15440aaaed",
+  "buildVersion": 3,
+  "bytes": 83104,
+  "triangles": 4396,
+  "far": true,
+  "lod2": {
+   "sourceHash": "db997a15440aaaed",
+   "buildVersion": 6,
+   "bytes": 20932,
+   "triangles": 971
+  }
  }
 }

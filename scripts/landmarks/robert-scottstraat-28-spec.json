@@ -1,0 +1,32 @@
+{
+ "id": "robert-scottstraat-28",
+ "name": "Robert Scottstraat 28, primary school El Kadisia",
+ "heightMetres": 12.1,
+ "bagYear": 1957,
+ "galleryView": {
+  "yawDeg": 80,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012097934 (CC0, built 1957) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2024 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#5f5442",
+  "white": "#d8d8cf",
+  "stone": "#d6d8d4",
+  "blue": "#7cc0c0",
+  "gold": "#d9ac22",
+  "green": "#7fae4a",
+  "red": "#c8483a",
+  "slate": "#5b5a57",
+  "copper": "#a9adad",
+  "dark": "#25282a",
+  "glass": "#4a5a66"
+ },
+ "attribution": {
+  "title": "Robert Scottstraat 28, primary school El Kadisia, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/b_20241206_1245_Track24_Sphere_00110/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012097934 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}
