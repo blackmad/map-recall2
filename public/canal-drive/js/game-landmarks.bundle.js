@@ -3601,6 +3601,24 @@ Map source: ${osmUrl(places[i][0])}`);
       factKind: rotated.factKind
     };
   }
+  function originTurn(noticeId, entry, rotation, story) {
+    const text = (entry.nameOrigin || "").trim();
+    if (!text) return null;
+    const key = factKey(noticeId, { text });
+    const toldAt = rotation.history[key];
+    const due = toldAt === void 0 || story.repeat && toldAt < rotation.history[story.key];
+    return due ? { key, fact: { kind: "naming" } } : null;
+  }
+  function streetCardLedByStory(entry, story, rotated) {
+    const origin = (originOf(entry) || "").trim();
+    const fact = (entry.structureFact || "").trim();
+    return {
+      detail: story,
+      longDetail: [story, fact].filter(Boolean).join(" "),
+      factTexts: [story, ...rotated.factTexts.filter((text) => text !== story), origin, fact].filter(Boolean),
+      factKind: rotated.factKind
+    };
+  }
   function structureLessCardText(entry) {
     const origin = sentencesOf(originOf(entry) || "");
     const extract = sentencesOf(entry.wikipediaExtract || "");
@@ -3694,6 +3712,27 @@ ${register}` : article.e,
       imageUrl: article.i ?? "",
       extractLang: article.l ?? "en",
       ...article.q ? { wikidata: article.q } : {}
+    };
+  }
+
+  // src/canalRecall/facts/rideMore.ts
+  var rideMoreName = (language2) => `ride-more.${language2}.json`;
+  function moreOfFact(file, featureId, fact) {
+    return file?.more[factKey(featureId, fact)] ?? "";
+  }
+  function rideMoreLoader(read) {
+    const files = /* @__PURE__ */ new Map();
+    return (language2) => {
+      const known = files.get(language2);
+      if (known) return known;
+      const none = { language: language2, more: {} };
+      const file = read(rideMoreName(language2)).catch(() => null).then((value) => {
+        if (value) return value;
+        files.delete(language2);
+        return none;
+      });
+      files.set(language2, file);
+      return file;
     };
   }
 
@@ -5689,13 +5728,15 @@ ${register}` : detail,
       );
       if (!chosen) return notice;
       if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
-      this._commitFact(chosen.choice);
-      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : "en" };
+      const origin = streetEntry ? originTurn(notice.id, streetEntry, this._factRotation, chosen.choice) : null;
+      this._commitFact(origin ?? chosen.choice);
+      const toldFact = origin ? void 0 : { featureId: articleFacts || notice.id, text: chosen.choice.fact.text };
+      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), toldFact, extractLang: chosen.choice.fact.textNl ? language() : "en" };
       if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
-        return { ...notice, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
+        return { ...notice, toldFact, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
       }
-      const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
-      return { ...notice, ...text };
+      if (!streetEntry) return { ...notice, toldFact, ...chosen.text };
+      return { ...notice, toldFact, ...origin || !streetEntry.nameOrigin ? streetCardWithRotatedFact(streetEntry, chosen.text) : streetCardLedByStory(streetEntry, factText(chosen.choice.fact), chosen.text) };
     }
     /** A clicked building is known by its register number; its facts, by the article they were read from. */
     _articleFactId(notice) {
@@ -5841,8 +5882,8 @@ ${register}` : detail,
         const open = this._landmarkNotice;
         if (!plain2 || !open || !cardIds.has(open.id) || open.factKind) return;
         const card = this._facts ? this._withRotatedFact(plain2) : plain2;
-        const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
+        const { name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata };
         this._ensureLandmarkImage(this._landmarkNotice);
       }).finally(() => inFlight.delete(plainId));
     }
@@ -6004,6 +6045,7 @@ ${register}` : detail,
           }
         });
         this._rideTextReady = false;
+        this._rideMore = rideMoreLoader((name) => deferredJson(name));
         const takeRideText = async (languageNow) => {
           const [names, facts] = await Promise.all([
             deferredJson(rideNamesName(languageNow)),
@@ -6373,6 +6415,7 @@ ${lm.researchDetail}` : originalBody;
       const paragraphs = (screened.detail || "").split(/\n\s*\n/).filter(Boolean);
       if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
       for (const text of paragraphs) story.appendChild(document.createElement("p")).textContent = text;
+      this._tellLongerStory(lm, story);
       const drawn = panel.querySelector("#landmark-panel-picture");
       const picture = drawn && this._placePictures?.of(this._articleFactId(lm) || lm.id);
       if (drawn) {
@@ -6431,6 +6474,19 @@ ${lm.researchDetail}` : originalBody;
       this._toggleUtilityPanel(panel);
       return true;
     }
+    /** The rest of the told story, under it, once its file is here: few riders ask, so it is fetched on the first More. */
+    _tellLongerStory(notice, story) {
+      const told = notice.toldFact, first = story.firstElementChild;
+      if (!told || !first) return;
+      void this._rideMore?.(language()).then((file) => {
+        const text = screenCardText({ name: "", detail: moreOfFact(file, told.featureId, told) }, cardWithheldNames(this)).detail;
+        if (!text || first.parentElement !== story) return;
+        const rest = document.createElement("p");
+        rest.textContent = text;
+        first.insertAdjacentElement("afterend", rest);
+      });
+    }
+    _rideMore;
     _noticeModel;
     _noticeKey;
     _placePictures;

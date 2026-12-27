@@ -49,18 +49,19 @@ import {
   keepDutchLede,
   loadRotationState,
 } from '../facts/factStore';
-import type { FactsFile } from '../facts/factTypes';
-import type { FactChoice } from '../facts/factRotation';
+import { factText, type FactsFile } from '../facts/factTypes';
+import type { ToldSentence } from '../facts/factRotation';
 import type { LandmarkHost } from './host';
 import type { BuildingHit, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
 import { factsIdOf } from '../engine/labelPand';
-import { buildRouteKnowledgeIndex, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
+import { buildRouteKnowledgeIndex, originTurn, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardLedByStory, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
 import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
 import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
 import { isTransit } from './modes';
 import { BuildingFactStore, describeBuilding, saysNothingKnown } from '../buildingFacts';
 import { articleCard, type BuildingArticle } from '../buildingArticles';
+import { moreOfFact, rideMoreLoader, type RideMore } from '../facts/rideMore';
 import { originsOfRideNames, rideFactsName, rideNamesName, type RideLanguage, type RideNames } from '../facts/rideText';
 import { factIdForArticle, withArticleFacts, withOwnDescription } from '../facts/articleFacts';
 import { StreetArtIndex, streetArtCard, streetArtKindPhrase, type StreetArtFile } from '../streetArt';
@@ -227,15 +228,19 @@ export class GameLandmarkRuntime {
     if (!chosen) return notice;
     // The Dutch game keeps a Dutch lede over a fact with no Dutch text (#307).
     if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
-    this._commitFact(chosen.choice);
-    if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : 'en' };
+    // A street's name origin takes its turn among the stories; on that turn no story is spent.
+    const origin = streetEntry ? originTurn(notice.id, streetEntry, this._factRotation, chosen.choice) : null;
+    this._commitFact(origin ?? chosen.choice);
+    // Which story the card tells, for its longer version behind More; a name's origin has none.
+    const toldFact = origin ? undefined : { featureId: articleFacts || notice.id, text: chosen.choice.fact.text };
+    if (articleFacts) return { ...withArticleFacts(notice, chosen.text), toldFact, extractLang: chosen.choice.fact.textNl ? language() : 'en' };
     // The description is English, so the Dutch game shows the facts alone.
     if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
-      return { ...notice, ...(language() === 'en' ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text) };
+      return { ...notice, toldFact, ...(language() === 'en' ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text) };
     }
-    // A street/bridge card keeps its name origin first and its register line.
-    const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
-    return { ...notice, ...text };
+    if (!streetEntry) return { ...notice, toldFact, ...chosen.text };
+    return { ...notice, toldFact, ...(origin || !streetEntry.nameOrigin
+      ? streetCardWithRotatedFact(streetEntry, chosen.text) : streetCardLedByStory(streetEntry, factText(chosen.choice.fact), chosen.text)) };
   }
 
   /** A clicked building is known by its register number; its facts, by the article they were read from. */
@@ -258,7 +263,7 @@ export class GameLandmarkRuntime {
     }
   }
 
-  _commitFact(choice: FactChoice): void {
+  _commitFact(choice: ToldSentence): void {
     this._factRotation = commitShownFact(
       typeof localStorage === 'undefined' ? null : localStorage,
       this._factRotation,
@@ -428,8 +433,8 @@ export class GameLandmarkRuntime {
       if (!plain || !open || !cardIds.has(open.id) || open.factKind) return;
       const card = this._facts ? this._withRotatedFact(plain) : plain;
       // The article's name, lede, link and photo land with the tile too.
-      const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-      this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
+      const { name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+      this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata };
       this._ensureLandmarkImage(this._landmarkNotice);
     }).finally(() => inFlight.delete(plainId));
   }
@@ -599,6 +604,7 @@ export class GameLandmarkRuntime {
       // The stories and the reasons behind the names wait until the ride has
       // begun, so that they never compete with the first view (rideText.ts).
       this._rideTextReady = false;
+      this._rideMore = rideMoreLoader(name => deferredJson(name));
       const takeRideText = async (languageNow: RideLanguage) => {
         const [names, facts] = await Promise.all([
           deferredJson<RideNames>(rideNamesName(languageNow)), deferredJson<FactsFile>(rideFactsName(languageNow)),
@@ -1045,6 +1051,7 @@ export class GameLandmarkRuntime {
     const paragraphs = (screened.detail || '').split(/\n\s*\n/).filter(Boolean);
     if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
     for (const text of paragraphs) story.appendChild(document.createElement('p')).textContent = text;
+    this._tellLongerStory(lm, story);
 
     const drawn = panel.querySelector('#landmark-panel-picture') as HTMLElement | null;
     const picture = drawn && this._placePictures?.of(this._articleFactId(lm) || lm.id);
@@ -1106,6 +1113,21 @@ export class GameLandmarkRuntime {
     return true;
   }
 
+  /** The rest of the told story, under it, once its file is here: few riders ask, so it is fetched on the first More. */
+  _tellLongerStory(notice: LandmarkNotice, story: HTMLElement): void {
+    const told = notice.toldFact, first = story.firstElementChild;
+    if (!told || !first) return;
+    void this._rideMore?.(language()).then(file => {
+      const text = screenCardText({ name: '', detail: moreOfFact(file, told.featureId, told) }, cardWithheldNames(this)).detail;
+      // Another card may have opened in the meantime: then this paragraph is no longer in the panel.
+      if (!text || first.parentElement !== story) return;
+      const rest = document.createElement('p');
+      rest.textContent = text;
+      first.insertAdjacentElement('afterend', rest);
+    });
+  }
+
+  _rideMore?: (language: RideLanguage) => Promise<RideMore>;
   _noticeModel?: NoticeCardModel | null;
   _noticeKey?: string;
   _placePictures?: PlacePictures;

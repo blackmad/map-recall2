@@ -13,6 +13,16 @@
 - **Why:** a low camera behind the bike is to become the start on phones, but only if it rides no worse than the high one (rule agreed before measuring: share of slow frames and longest stall).
 - **What:** "Compare the views" in `phone-test`: high, low, through the rider's eyes, high again, 25 s each at a rider's speed (`VIEWS` in `phoneTest/model.ts`). The second high ride shows how much a warm phone slows down. Compare `dprEnd` too: a picture made coarser to keep pace is a loss.
 
+## Every trivia fact makes sense without its article (2026-12-27)
+
+- **Why:** David asked "what does this mean?" about Leidsegracht 106: "This corner acts as a bookend: during rebuilding, the equally shaky house at number 104 was hung from it". The checks so far asked if a fact was true, never if a visitor could follow it.
+- **Read:** all 5,504 Amsterdam facts. A first reader marked 1,956: an unexplained word or person (583), "it" or "this" pointing at nothing (461), a detail without a point (464), clumsy (231), too much in one sentence (176), an unexplained image (41).
+- **Rewritten:** 1,551, in English and Dutch, with the article beside them, main point first, one to three short sentences. The 175 character limit went to 250: clear comes before short. A second reader compared each with its passage and corrected 167.
+- **Dropped:** 402 bare details (tenders, tonnes of iron, designers' names). No place lost its last story. 5,102 facts remain.
+- **Dutch:** all facts have written Dutch now. Before, 2,075 showed a stiff sentence cut from the article, or English.
+- **More to read:** 189 facts carry `more`, `moreNl` and their passage, in `ride-more.<language>.json`, about 35 kB a language. `rideMoreLoader` fetches a language on the first ask. The button comes with the card that grows.
+- **Guards:** `test:facts-edit` checks length, Dutch for every fact, the years of the longer stories, and that the bookend stays gone.
+
 ## Shorter frames on phones (2026-12-27)
 
 David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
@@ -440,6 +450,18 @@ Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and 
 - **Measured** in the simulator, three rides each: 494 MB without, 521 with. There are fewer Metal buffers (about 1,060 extra ones to 610) and less address space (806 to 664 MB), but the copies are hardly counted as used memory there, and the padding is. So it stays off until a real iPhone shows that it counts the copies.
 - **Kept:** the all-zero `swapSlot` bytes of the house shells are made only when a swap first marks a building there. On phones the culled tiles get them too.
 - **Also copied:** the index of anything drawn with `flat` shader values (Metal takes the first vertex of a triangle, WebGL the last), about 11 MB.
+
+## Second and third stories, and a name explanation that takes its turn (2026-12-26)
+
+- **Why:** a ride note (a1d279d8) asked whether facts rotate and whether the game remembers what a rider has seen. It does (`factRotation.ts`), but 1,091 of the 2,562 places with stories had one, so those repeated.
+- **Stories:** the articles of all 1,044 of them with more than about 800 characters were read again, and only for things not told yet: 752 new facts for 609 places, each with English, Dutch and the exact sentences it rests on, in
+  `scripts/data/added-facts-amsterdam.json`. Places with one story: 1,091 to 482, and on 3,000 simulated rides about a third as many passes of a one-story place. 5,504 facts in all.
+- **How:** Sonnet wrote, a script checked quotes and years, a second Sonnet compared each with its source (39 dropped, 64 English and 54 Dutch sentences corrected), and all were read once more. About 385 articles had nothing else worth
+  telling; a second fact that is dull is worse than the first one again. The other-language Wikipedia is no way out: the Dutch-only places have no English article.
+- **The bigger fault, found while taking the picture:** a street, water or bridge with a name explanation led with it on every card, and the story followed only in the long text, if it still fitted. That was 1,140 of the 1,273 with stories, about
+  2,500 facts, and each was counted as told. Now the explanation takes a turn (`routeKnowledge.originTurn`): first of all, because it makes the name stick, then each story, then the explanation again. On its turn no story is spent.
+- On a story's turn the story comes before the article's opening line, which pushed it behind "Read more"; opening and origin wait in the opened card.
+
 ## Straight roofs, whole fronts, no gable by lot (2026-12-26)
 
 - **Report (David, 26 December):** Brouwersgracht 0363100012173304, "asymmetric roof seems wrong"; the Singel, "stretched and squashed looking fronts". Note 3b59f783, Beursstraat: "these tops look

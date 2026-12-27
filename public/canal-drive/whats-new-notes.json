@@ -1461,6 +1461,56 @@
       ]
     },
     {
+      "date": "2026-12-27",
+      "title": "Stories you can follow",
+      "text": "Every story in the city was read again with one question: would a visitor understand it without the article behind it? About 1,550 were rewritten in plain words, with the main point first and people and old words explained, and about 400 dull details are gone. In Dutch, every story is now properly written.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-clear-stories-before.jpg",
+          "alt": "The card of Leidsegracht 106 says that the corner acts as a bookend and that number 104 was hung from it",
+          "caption": "Leidsegracht 106 — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.695,
+              0.385,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-clear-stories-after.jpg",
+          "alt": "The same card says that number 104 next door was sinking too and was fastened to this house to hold it up",
+          "caption": "Leidsegracht 106 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The same place, another story",
+      "text": "Streets, bridges and buildings now have more to say when you come back. 752 new stories were written for places that had only one, and each was checked against its source. A street or bridge used to explain its name every time you saw its card; now it does that first, and tells a different story on each later visit.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-second-stories-before.jpg",
+          "alt": "The Berlagebrug's card explaining again who Berlage was",
+          "caption": "Berlagebrug on a second visit — Before",
+          "guard": {
+            "target": [
+              0.07,
+              0.24,
+              0.79,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-second-stories-after.jpg",
+          "alt": "The same card telling that German troops entered Amsterdam over this bridge in 1940 and Canadian liberators in 1945",
+          "caption": "Berlagebrug on a second visit — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "No more holes beside the bridges",
       "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
