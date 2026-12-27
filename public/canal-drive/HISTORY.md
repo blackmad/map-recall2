@@ -39,6 +39,7 @@
 - **Read:** 796 articles. 1,009 new stories for 468 places; 242 had none, 176 already had two or more. 8,681 facts in all; 195 more streets have a story and 142 more have at least two.
 - **Read again:** a second reader compared every story with its passage and corrected 207 (1 in 5).
 - **Ids:** 49 of the matched streets and canals had an extract id that the ride's card does not use; their stories carry the card's id. 15 stories are left out: the ride has no card for the Afwateringstocht, Osdorpervaart, Ringwater and the two Molenweteringen.
+- **Card pictures:** `scripts/place-pictures/places.ts` finds a street or water without an extract entry by its name among the roads and waters; all 1,040 have a place. Their cards go without a picture until those are drawn.
 - **When:** a street without a story about its namesake explains its name the first time and tells a story the next.
 - **Stopped here** to keep budget for gameplay. The rest is on the board.
 - **Cost:** `ride-facts.en.json` is 632 kB compressed (560 before), the Dutch one 1,192 kB (1,060).

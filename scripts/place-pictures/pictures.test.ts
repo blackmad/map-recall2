@@ -9,6 +9,9 @@ test('a building stands alone; a bridge, canal, street, square or park keeps its
   assert.ok(places.length > 2500, String(places.length));
   for (const place of places) assert.equal(place.shows, place.kind === 'building' || place.kind === 'landmark' ? 'alone' : 'tile', place.id);
   assert.deepEqual(places.find(p => p.id === 'building_nl_leidsegracht-106')?.buildings, ['NL.IMBAG.Pand.0363100012168778']);
+  // A street known only by its name, and a water: they stand in the middle of the pieces of that name.
+  const street = places.find(p => p.id === 'street-knowledge:karel van het revebrug'), water = places.find(p => p.id === 'water-knowledge:wismargracht');
+  assert.ok(street?.kind === 'street' && street.line && water?.kind === 'water' && water.line);
   assert.ok(without.length < 10 + BARE.size && without.every(w => w.why));
   assert.equal(new Set(places.map(p => p.id)).size, places.length);
 });
