@@ -374,6 +374,10 @@ Free for Antigravity:
 11f. **Shop names from street photos: what is left** (HISTORY "Shop names read from the street photos"): 22 held back until the game's name has
     a date (`heldBack` in names-to-change.json), the listing-backed entries added at 09:10 UTC, 43 photo-only changes and 35 photo-only names (need David's yes on photo-only), and a check for one name
     lettered on two neighbouring pands.
+11e. **Shop fronts on ordinary houses: what the end fix left** (HISTORY "Shop fronts run to their house's ends"): 68 ends on 63
+    photo-read fronts still hide photo glass behind 1 m or more of house wall (unit splits and trade width caps; census scripts
+    in /mnt/project-files/retail-bays/brick-strips-20261226/scripts/). Cartier (block face hooft-114-142): white stone frame,
+    two brick piers and dark upper glass with sign panels, after the hooft faces can be recompiled.
 
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
