@@ -1,5 +1,5 @@
 {
-  "toolchain": "bb2cf2442f93e75eafbd0fcc1a890d28c589f0ce30a0e1b5c4b66cbac85cf26b",
+  "toolchain": "9171872ec4117abfcaa455b68c513dd2ae1c8f33a8180f574445fc9f93caf4bc",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -678,6 +678,7 @@
     "karlskrona-hof": "b3e4ca8856d15ec363c3d84b132889f4bc885e24085a0d4c23ed0ba2f2628304",
     "kattenburgergracht-11-17": "9cb28032b3c1ca661e287e42a86337271025d65d1d4dfcc13fbcc8e713105bcd",
     "kattenburgergracht-3-9": "4ab9f9d1404cd823512a7b85c7c1d0135b9fce980dac9a20dd57b853e4b03b80",
+    "kattenburgerstraat-206-266": "2b72ba3bc429e65b7e10fc5d6c35271a257b4259e1b3cfe1beafd96c2b193aff",
     "kattenburgerstraat-kubus": "0cd634f20ec5522e493c48a65db3f0c9bc5eb398b9daf7e00efffeb4ad22b630",
     "kattenkabinet": "ae3c6110ef247ccfe46c7305a69bce80b6b4a8317dce8c65b89c95a0595f0c0a",
     "keith-haring-mural": "ad15e0000f4ddd81d3c98bb893976a8c3a82118843871a278946712c1bbba5c1",

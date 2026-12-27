@@ -1,0 +1,36 @@
+{
+ "id": "kattenburgerstraat-206-266",
+ "name": "Gallery flats, Kattenburgerstraat 206-266",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1976,
+ "surveyedSource": "BAG pand 0363100012164930 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012164930 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6a5d50",
+  "stone": "#e9e5da",
+  "bronze": "#35373a",
+  "slate": "#83817b",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "red": "#6f4a40",
+  "concrete": "#8f8b83",
+  "white": "#d9d6cc",
+  "frame": "#cfd0cb",
+  "green": "#4c7a35",
+  "dark": "#262a2e"
+ },
+ "attribution": {
+  "title": "Gallery flats, Kattenburgerstraat 206-266",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "street sides read from municipal panoramas of 2020 and 2021, heights, gardens and gaps from the national height scan; the court sides repeat the street sides"
+}
