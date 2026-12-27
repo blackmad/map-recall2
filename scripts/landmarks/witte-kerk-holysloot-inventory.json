@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "witte-kerk-holysloot",
+ "pand": "0363100012167089",
+ "brief": "scripts/landmarks/witte-kerk-holysloot-brief.md",
+ "signature": [
+  "hs-tower",
+  "hs-windows",
+  "hs-porch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 11.9,
+   "centre": [
+    5.02467,
+    52.4130915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_08-57-50_04599",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "hs-tower",
+     "kind": "tower",
+     "where": "square white tower with louvred pointed openings and a slate spire",
+     "approxSizeM": [
+      13,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001509_pano_0000_000317",
+     "how": "West end"
+    },
+    {
+     "id": "hs-windows",
+     "kind": "window-shape",
+     "where": "three pointed leaded windows",
+     "approxSizeM": [
+      6.4,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001509_pano_0000_000317",
+     "how": "North side"
+    },
+    {
+     "id": "hs-porch",
+     "kind": "other",
+     "where": "low vestry with the entrance porch",
+     "approxSizeM": [
+      1.5,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001509_pano_0000_000317",
+     "how": "East end"
+    }
+   ]
+  },
+  {
+   "tag": "w02-187",
+   "bearing": 187,
+   "lengthM": 11.8,
+   "centre": [
+    5.024654,
+    52.4130125
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 5.6,
+   "centre": [
+    5.024575,
+    52.4130715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-97",
+   "bearing": 97,
+   "lengthM": 4.5,
+   "centre": [
+    5.024803,
+    52.413042
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
