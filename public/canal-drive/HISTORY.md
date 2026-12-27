@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Nine much-seen buildings against their photos (2026-12-27)
+
+- **Why:** a recount of the triage looked at the 40 most-seen poor or silly models in the game; 17 were plainly wrong beside their photo (David, 26 December: put the effort where a building visibly looks wrong).
+- **What:** Groote Museum, the care home at Rode Kruisstraat 2, Westerdoksdijk 215, the marine barracks, Bos en Lommerplein 73-175, the glass corner at Spuistraat (pand 165119), the gallery flats at
+  Kattenburgerstraat 206-266, Tilanusstraat 23 and Stadhouderskade 105-114. Outlines from the register, heights from the raw height scan (`dsm_05m`), windows from straightened panoramas.
+- **Ground:** Bos en Lommerplein is measured from its court and stands 4.59 m under its anchor on the raised square; the care home stands on its car park, whose floor is the drive the anchor lies in (`SET` in `stage-model-bases.ts`).
+- **Plain walls:** 32 were laid beside a street photo. That found real faults, now fixed: a missing glazed stairwell and two white stair towers on the Kattenburgerstraat, a door on the museum's end, the south end and
+  the court's upper storeys at Bos en Lommerplein, louvres on the tower's north side at the Tilanusstraat. The rest are in `blank-walls-confirmed.json`.
+- **Trap:** `frontOf` gives a wall to the first front within 1.2 m of its plane, also when that front stands in the same line and only overlaps a metre. List the shorter or the inner front first.
+- **Shops:** Bos en Lommerplein and Stadhouderskade keep the live shops they had; the Spuistraat corner has closed windows.
+- **Left:** see TODO, weak-model pass (three neighbours on the Kattenburgerstraat, four shop corners, three shop rows).
+
 ## Twenty-four weak models rebuilt from photos (2026-12-27)
 
 - **Why:** the triage of every custom building called these poor or silly: one described front with blank or painted sides, ragged roofs, brick too red. They were finished on 23 December and paused for the landing queue.
