@@ -18,6 +18,8 @@ import type { HeightFn, Vec2 } from './surface.js';
 export const CORNER_REACH_M = 14;
 /** The pavement is looked for this far inland of the stone, m: the map's shore is no further off. */
 const STRIP_MAX_M = 3.5;
+/** Away from the bridges a gap wider than this is a bank or a landing of its own. */
+const STRIP_FAR_M = 1.5;
 /** The stones are looked up by squares of this size, m. */
 const STONE_CELL_M = 2;
 const LOOK_STEP_M = 0.1, ALONG_M = 0.5;
@@ -27,6 +29,8 @@ const OFF_LINE_M = 0.04, FEET_MIN_M = 0.05;
 const LAP_M = 0.06, OVER_M = 0.015;
 /** The long pieces: feet this far apart, closer where the pavement's edge leaves their line by more than OFF_FAR_M, and this far in under the pavement, m. */
 const ALONG_FAR_M = 3, OFF_FAR_M = 0.2, FEET_FAR_M = 0.5, LAP_FAR_M = 0.2, FAR_STRETCH_M = 10, UNDER_FAR_M = 0.008;
+/** A strip away from the bridges with nothing to go on from is a crumb when shorter than this, m. */
+const CRUMB_M = 2;
 
 /** A surface seen for less than this along the stone, m, is a tongue of it. */
 const TONGUE_M = 0.4;
@@ -38,9 +42,10 @@ type Foot = { at: Vec2; z: number; in: Vec2; far?: boolean };
 
 /**
  * `corners`: where the bridges' faces end; `paving(x, y)`: what the survey has there, null where nothing; `height`: what is ridden there; `capM`: the stone's width.
+ * `green(x, y)`: a lawn or a bed is drawn there; along a quay away from the bridges it stays, the strip only lay under it.
  * Per surface, the strips between the stone and it.
  */
-export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly Vec2[], capM: number, paving: (x: number, y: number) => RoadMesh | null, height: HeightFn): Partial<Record<RoadMesh, MeshArrays>> {
+export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly Vec2[], capM: number, paving: (x: number, y: number) => RoadMesh | null, height: HeightFn, green?: (x: number, y: number) => boolean): Partial<Record<RoadMesh, MeshArrays>> {
   const out: Partial<Record<RoadMesh, MeshArrays>> = {}, key = (p: ArrayLike<number>) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`;
   const close = new Set(pieces.filter(c => corners.some(e => Math.min(Math.hypot(c.a[0] - e[0], c.a[1] - e[1]), Math.hypot(c.b[0] - e[0], c.b[1] - e[1])) < CORNER_REACH_M)));
   // At a corner both pieces look the same way inland, or a wedge stayed open between them.
@@ -49,7 +54,7 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
   const inland = (p: ArrayLike<number>, own: Vec2): Vec2 => { const w = ways.get(key(p))!, l = Math.hypot(w[0], w[1]); return l < 0.5 ? own : [w[0] / l, w[1] / l]; };
   /** Where the pavement begins, looking inland from the stone; null when it lies against it already, or there is none. */
   const hit = (f: Foot): { at: Vec2; of: RoadMesh; d: number } | null => {
-    for (let d = capM; d <= STRIP_MAX_M; d += LOOK_STEP_M) {
+    for (let d = capM; d <= (f.far ? STRIP_FAR_M : STRIP_MAX_M); d += LOOK_STEP_M) {
       const x = f.at[0] + f.in[0] * d, y = f.at[1] + f.in[1] * d, of = paving(x, y);
       if (!of) continue;
       let out = Math.max(capM, d - LOOK_STEP_M), on = d;
@@ -70,7 +75,7 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
   });
   type Hit = NonNullable<ReturnType<typeof hit>>;
   /** Stretches of strip without a break in them: a stretch that is a bank anywhere is one all along; along a quay away from the bridges each FAR_STRETCH_M for itself. */
-  const stretches: { bank: boolean; far: boolean; long: number; end: string; parts: [Foot, Hit, Foot, Hit][] }[] = [];
+  const stretches: { bank: boolean; far: boolean; long: number; /** The unbroken strip it is part of. */ run: { long: number }; end: string; parts: [Foot, Hit, Foot, Hit][] }[] = [];
   for (const c of pieces) {
     const l = Math.hypot(c.b[0] - c.a[0], c.b[1] - c.a[1]), far = !close.has(c), n = Math.max(1, Math.ceil(l / (far ? ALONG_FAR_M : ALONG_M))), ia = inland(c.a, c.in), ib = inland(c.b, c.in);
     const foot = (t: number): Foot => {
@@ -106,12 +111,13 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
       if (!p || !q || p.of === 'grass' || Math.max(p.d, q.d) < capM + 0.02) continue;
       const g = feet[k], h = feet[k + 1], d = (p.d + q.d) / 2;
       if ([0.25, 0.5, 0.75, 1].some(t => [g, h, null].some(f => { const at = f ?? { at: mid(g.at, h.at), in: mid(g.in, h.in) }, s = capM + (d - capM) * t; return onStone(at.at[0] + at.in[0] * s, at.at[1] + at.in[1] * s); }))) continue;
+      if (far && green) { const at = mid(g.at, h.at), w = mid(g.in, h.in), s = (capM + d) / 2; if (green(at[0] + w[0] * s, at[1] + w[1] * s)) continue; }
       const bank = [[g, p], [h, q]].some(([f, to]) => Math.abs((f as Foot).z - height((to as Hit).at[0], (to as Hit).at[1])) > BANK_M), open = stretches[stretches.length - 1];
       const part = Math.hypot(h.at[0] - g.at[0], h.at[1] - g.at[1]);
-      if (open?.end === key(g.at) && open.far === far && !(far && open.long > FAR_STRETCH_M)) { open.long += part; open.parts.push([g, p, h, q]); open.end = key(h.at); open.bank ||= bank; } else stretches.push({ bank, far, long: part, end: key(h.at), parts: [[g, p, h, q]] });
+      if (open?.end === key(g.at) && open.far === far && !(far && open.long > FAR_STRETCH_M)) { open.long += part; open.run.long += part; open.parts.push([g, p, h, q]); open.end = key(h.at); open.bank ||= bank; } else { const run = open?.end === key(g.at) ? open.run : { long: 0 }; run.long += part; stretches.push({ bank, far, long: part, run, end: key(h.at), parts: [[g, p, h, q]] }); }
     }
   }
-  for (const { bank, parts } of stretches) if (!bank) for (const [g, p, h, q] of parts) {
+  for (const { bank, far, run, parts } of stretches) if (!bank && !(far && run.long < CRUMB_M)) for (const [g, p, h, q] of parts) {
     // Beside a cycle path it is pavement: the red stops at the path's own edge.
     const m = (out[p.of === 'cycle' ? 'paving' : p.of] ??= emptyMesh()), row = (f: Foot, to: Hit) => {
       // Two triangles, each with a corner on the pavement: from there they take its colour and bond (paving/applyLooks.ts).

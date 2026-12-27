@@ -140,6 +140,7 @@ test('no mouth where the bank meets the face, a street lies on the head, or the 
   assert.equal(bridgeMouths([wide], [[[0, 30], [0, 4.1], [5, 4.1], [5, -4.1], [0, -4.1], [0, -30]]]).length, 0);
   assert.equal(bridgeMouths([wide], [narrow], () => true).length, 0);
   assert.equal(bridgeMouths([{ ...feet, open: null }], [narrow]).length, 0);
+  assert.equal(bridgeMouths([wide], [narrow], undefined, (_x, y) => y > 5.5).length, 1, 'a landing lies before the north face');
   assert.equal(bridgeMouths([wide], [[...narrow].reverse()]).length, 0, 'land and water the other way round');
   assert.equal(bridgeMouths([wide], [[[-5, 14], [0.8, 3.9], [5, 3.9], [5, -3.9], [0.8, -3.9], [-5, -14]]]).length, 0, 'a quay that comes in at a slant');
   assert.equal(bridgeMouths([wide], [[[-5, 14], [-1, 8], [19, 8], [22, 14]]]).length, 0, 'a wall further off along the whole face');

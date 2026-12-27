@@ -182,7 +182,7 @@ export interface BridgeMouth { ring: Vec2[]; bank: [Vec2, Vec2]; outM: number }
  * 8aaf01b7). Photos show the quay running straight on to the face. So the quay goes from where the map's bank turns in to
  * the end of the face, and what lay before the opening is water.
  */
-export function bridgeMouths(feet: readonly KitFeet[], shores: readonly (readonly Vec2[])[], street?: (x: number, y: number) => boolean): BridgeMouth[] {
+export function bridgeMouths(feet: readonly KitFeet[], shores: readonly (readonly Vec2[])[], street?: (x: number, y: number) => boolean, landing?: (x: number, y: number) => boolean): BridgeMouth[] {
   const out: BridgeMouth[] = [];
   for (const { face, open } of feet) if (open) for (const side of [0, 1] as const) for (const end of [0, 1] as const) {
     // The face can run on a few metres past the opening, along the bank.
@@ -222,6 +222,8 @@ export function bridgeMouths(feet: readonly KitFeet[], shores: readonly (readonl
       const share = (as: readonly number[]) => as.flatMap(a => [0.35, 0.75].map(t => (street(...world(a, o * t)) ? 1 : 0) as number)).reduce((p, q) => p + q, 0) / (as.length * 2);
       if (share([1, 2, 3, 4].map(k => -l / 2 * k / 5)) > MOUTH_STREET || [0.25, 0.5, 0.75].filter(t => street(...world(v[0] * t - 0.3, v[1] * t))).length > 1) continue;
     }
+    // A landing or a jetty before the wall: nothing is under the bridge there but the wall it lies against (Prins Hendrikkade, 52.375126, 4.903169).
+    if (landing && [1, 2, 3, 4].some(k => landing(...world(-l / 2 * k / 5, reach + 0.3)))) continue;
     const b = world(v[0], v[1]);
     // A little past the middle: on the seam between two mouths a post of the old bank stayed.
     out.push({ ring: [at, world(-l / 2 - 0.5, 0), world(-l / 2 - 0.5, reach), world(v[0], reach), b], bank: side === end ? [b, at] : [at, b], outM: o });

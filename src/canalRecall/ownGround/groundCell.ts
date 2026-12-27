@@ -103,7 +103,7 @@ import { splitGreenStrips } from './greenStrips.js';
 import { darkLanes } from './darkLanes.js';
 import { cornerPaving } from './cornerPaving.js';
 import { wingLift, wingRails, type CopingPiece } from './bridgeWings.js';
-import { COPING_ON, COPING_UNDER, copingBase, PAVED, pavedTop } from './quayCap.js';
+import { COPING_ON, COPING_UNDER, copingBase, GREEN, PAVED, pavedTop } from './quayCap.js';
 import { trueToShores } from './shoreMask.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
@@ -1254,7 +1254,7 @@ export function buildCell(input: CellInput): BuiltCell {
       const levelAt = input.bridgeWings === false ? (x: number, y: number) => waterZAt(input.waterAround, x, y, CANAL_WATER_Z) : waterBesideZ(input.waterAround, CANAL_WATER_Z);
       const feet = carry && input.bridgeFeet !== false ? [...bridges.decks, ...feetAround].flatMap(d => (d.feet ? [d.feet] : [])) : [], streetAt = roadIndex ? (x: number, y: number) => roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0) : undefined, opened = openingRings(feet, streetAt), atFoot = nearFeet(feet);
       // The quay runs straight on to the bridge's face; the map's own way in to the bridge, before its opening, is water.
-      const mouths = input.bridgeMouths === false ? [] : bridgeMouths(feet, mapShores, streetAt);
+      const mouths = input.bridgeMouths === false ? [] : bridgeMouths(feet, mapShores, streetAt, input.piers?.length ? insideRings(input.piers.map(p => p.ring)) : undefined);
       for (const { ring, bank } of mouths) { opened.rings.push(ring); opened.banks.push(bank); }
       const inOpening = inOpenings(opened.rings), besideBank = besideBanks(mouths.map(q => q.bank));
       if (mouths.length && parts.deckTop) parts.deckTop = parts.deckTop.map(m => offHeap(withoutInside(m, mouths.map(q => q.ring))));
@@ -1320,8 +1320,8 @@ export function buildCell(input: CellInput): BuiltCell {
         if (rails.posts) { add('deckBody', rails.mesh, 'deck'); bridges.wingRailM = rails.metres; }
         if (roadIndex && copingLaid.length && input.cornerPaving !== false) {
           // Against the pavement as it is drawn, edge and height: its edge can lie a hand off the survey's and up to 25 cm over the ridden height, and its side showed as a dark tear.
-          const laid = copingLaid.filter(c => inCell((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2)), top = pavedTop(drawnAs(PAVED), laid.map((c): Vec2[] => [[c.a[0], c.a[1]], [c.b[0], c.b[1]]]));
-          const corners = feet.flatMap(f => f.face.flat()), paved = cornerPaving(laid, corners, QUAY_CAP_M, (x, y) => (Math.abs(top(x, y) - surface.height(x, y)) < 0.5 ? roadIndex.meshAt(x, y) : null), top);
+          const laid = copingLaid.filter(c => inCell((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2)), along = laid.map((c): Vec2[] => [[c.a[0], c.a[1]], [c.b[0], c.b[1]]]), top = pavedTop(drawnAs(PAVED), along), green = pavedTop(drawnAs(GREEN), along);
+          const corners = feet.flatMap(f => f.face.flat()), paved = cornerPaving(laid, corners, QUAY_CAP_M, (x, y) => (Math.abs(top(x, y) - surface.height(x, y)) < 0.5 ? roadIndex.meshAt(x, y) : null), top, (x, y) => green(x, y) > -Infinity);
           bridges.cornersPaved = corners.filter(c => inCell(c[0], c[1]) && Object.values(paved).some(m => m.positions.some((v, i, P) => i % 3 === 0 && Math.hypot(v - c[0], P[i + 1] - c[1]) < 4))).length;
           addAll(paved, 'deck');
         }
