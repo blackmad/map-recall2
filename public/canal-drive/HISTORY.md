@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Windows and doors sit back in the wall (2026-12-27)
+
+David (27 Dec): "is the issue that the windows aren't inset enough? also it maybe looks like the balconies/grates are 100% flat?", then "doors & entryways also have depth". Both true, on every device: an ordinary house's openings were painted on the wall.
+- **How:** `look/windowSdf.ts` moves the window against the view by its depth (one ray step in the shader, `insetPerM`), so the far jamb, the head or the sill shows in brick and the window shifts in its opening as you pass. No triangles, no
+  world recompile. Computers do it in the analytic windows; phones, with painted windows, read the painted cell again at the shifted point (`cellInset`, two texture reads inside an opening, none outside). Painted front doors get it everywhere.
+- **Depths, estimated, not measured:** 15 cm; 19th century 11 cm; canal houses 7.5 cm (`windowTable.ts` INSET_SHARE); doors 20 cm (deeper hid the leaf, wallShadeGrid.ts DOOR_RECESS). `?windowInset=0` is the old look, `?windowInset=25` deeper.
+- **French balconies** (`railSides`): the railing had only a front, 34 to 42 cm before the wall. It has sides now, 24 triangles a balcony over the wall's budget..
+- **Not covered:** windows of hand-made models, large recipes and slot meshes (they have, or lack, their own depth), and buildings beyond the size where an opening is under 9 pixels.
+
+## Hand-made buildings keep their colours on phones (2026-12-27)
+
+David (27 Dec): "the buildings look flatter on iphone than on desktop for some reason?" Compared at the same camera in a phone-sized page, one difference at a time (Van Ostadestraat, Da Costakade).
+- **A bug, fixed here:** since 26 Dec phones free a model's level when it is left (`_giveBackSpare`). A model that went back to the level still dissolving out had that level freed by the end of its own dissolve, and its
+  colours, normals and materials were already gone from the page's memory, so the graphics chip got empty lists and the building drew as one flat blue shape. The Oranjekerk did in nearly every load. `_swapLevelNow` now takes the
+  level out of the spare's place first (`levelSwapBack.test.ts`). Costs nothing: the level it leaves is freed as before.
+  Counted at eight places in a phone-sized page: 2 of 232 models on show were empty before (Oranjekerk, Afrikahuis), 0 of 238 after.
+- **Left, in TODO:** windows are painted dark on phones (`?windowSdf=1` draws real glass), and the governor drops the sun shadows for good in a slow ride. Both wait for a timed ride on the iPhone.
+- **Hardly shows:** the contact shade in corners (`?contactAo=1`).
 ## Every trivia fact makes sense without its article (2026-12-27)
 ## The phone test compares the views (2026-12-26)
 

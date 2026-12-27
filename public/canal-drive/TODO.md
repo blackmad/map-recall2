@@ -24,6 +24,17 @@ left: look at the IJ ferry in it (its distance is worked out, not seen), and the
 
 At 52.362893,4.888017 heading 317, read against the 2025 street photo: the dark house with the high steps has a flat black hole for a door and a plain white cornice (the photo shows hoist beams), and the orange house beside it has a nearly blank white ground floor. Also check which house carries the white bay window. No one has these yet.
 
+## Buildings look flat on phones: what is left (P1, 2026-12-27) — HISTORY "Hand-made buildings keep their colours on phones"
+
+David (27 Dec): buildings look flatter on the iPhone than on a computer. In order of how much they show, at the same camera:
+- **Window glass:** phones paint it dark; `?windowSdf=1&farWindows=1&homeRooms=0` draws glass with the sky in it. Off until timed on the iPhone ("With real windows" in `/phone-test`, thread "Keep the game fast and responsive").
+- **Sun shadows:** at the iPhone's 32 to 38 frames a second the detail governor's rule switches them off about 14 s into a ride, for good, because shadows are the only step left since phones keep one pixel a point
+  (worked out by replaying those rates, not seen on the phone). "With shadows all the way" in `/phone-test` measures what keeping them costs.
+- **Sharpness:** one pixel a point; left alone, it was the fix for stutter.
+- **Window and door depth** is built (HISTORY "Windows and doors sit back in the wall"); left: time it on the iPhone (`?windowInset=0` against the default), and measure the real depths per period.
+- **Van Ostadestraat, the red block at 52.3528,4.8963:** the photo has a zinc top storey with dormers and wide windows beside narrow ones; we draw a flat top and equal windows.
+- **Thin gable ornaments and hoist beams** break into loose dots at one pixel a point (Van Ostadestraat, `look/thinFade.ts`).
+
 ## Golden hour and night: what is left (P3, 2026-12-26) — HISTORY "Golden hour and night"
 
 Phones and tablets stay on the Bright day until their crash is understood (`look/timeOfDay.ts` `touch`). Lamps baked into the ground (parks), floodlit churches and bridges, boats and the bike's own lamp give no light yet.

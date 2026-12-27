@@ -121,7 +121,7 @@ import { worldCameraOf } from './engine/worldCameraOf.js';
 import type { WorldCamera } from './engine/worldViewApi.js';
 import { packMask } from './look/maskPacking.js';
 import { BaseRefreshSlicer, lngLatDistanceM, type SliceItem } from './rendererShared/baseRefreshBudget.js';
-import { cellDebugMode, farWindowsEnabled, windowSdfBandEnabled, windowSdfEnabled, WINDOW_SDF_LOD_BIAS } from './look/windowSdf.js';
+import { cellDebugMode, farWindowsEnabled, windowSdfBandEnabled, windowInsetOn, windowSdfEnabled, WINDOW_SDF_LOD_BIAS } from './look/windowSdf.js';
 import { arrayMips, arrayRolloffMips, cellLodBiasFlag, cellTierBandFlag, cellTierFromBand, cellMipOptions, cellMipsEnabled, cellRolloffEnabled, cellRolloffOptions, debugLevels, layerDigitRgb, LEVEL_DEBUG_RGB, type CellRolloffOptions, type RolloffArrayLevels } from './look/cellMips.js';
 import { canCompress, compressPair, compressWorkerUrl, texCompressEnabled } from './look/atlasCompress.js';
 import { uploadArrayMips, type ArrayMipUploadResult } from './look/arrayMipUpload.js';
@@ -3152,8 +3152,8 @@ export class ThreeBuildings {
   }
 
   /** The window table texture of a look's atlas (look/windowTable.ts), once per cell set; null when off or empty. */
-  private windowTableFor(cells: Look): any {
-    if (!this.windowSdf) return null;
+  private windowTableFor(cells: Look, painted = false): any {
+    if (!this.windowSdf && !painted) return null;
     if (!this.windowTables.has(cells)) {
       const data = windowTableData(cells);
       this.windowTables.set(cells, data.windows ? createWindowTableTexture(this.THREE, cells) : null);
@@ -3192,13 +3192,15 @@ export class ThreeBuildings {
       // Analytic windows (look/windowSdf.ts, lane R2-A #228): only for a look whose table has windows; the define,
       // the program key suffix and the table upload are all absent with `?windowSdf=0`.
       const windowTable = this.windowTableFor(this.look);
+      // Painted windows (phones) take the table too, to be set back into the wall (look/windowSdf.ts cellInset).
+      const insetTable = windowTable ?? (windowInsetOn() ? this.windowTableFor(this.look, true) : null);
       const lodBias = this.lodBiasFor(!!windowTable), aniso = this.anisoFor();
       const anisoUniform = aniso != null ? facadeTierAnisoUniform(aniso) : null;
       const taps = this.tapsFor();
-      return createCityLookMaterial(THREE, { lit: this.lit, kind: 'chunk', side: THREE.FrontSide, ...(SWAP_COMPLEMENT ? { swap: true } : {}), ...(cellDebug ? { cellDebug } : {}), ...(windowTable ? { windows: true } : {}), ...(this.farWindows ? { farWindows: true } : {}), ...(lodBias != null ? { lodBias: true } : {}), ...(anisoUniform ? { aniso: true } : {}), ...(taps ? { taps: true } : {}) }, createCityUniforms(THREE, {
+      return createCityLookMaterial(THREE, { lit: this.lit, kind: 'chunk', side: THREE.FrontSide, ...(SWAP_COMPLEMENT ? { swap: true } : {}), ...(cellDebug ? { cellDebug } : {}), ...(windowTable ? { windows: true } : insetTable ? { inset: true } : {}), ...(this.farWindows ? { farWindows: true } : {}), ...(lodBias != null ? { lodBias: true } : {}), ...(anisoUniform ? { aniso: true } : {}), ...(taps ? { taps: true } : {}) }, createCityUniforms(THREE, {
         ...(SWAP_COMPLEMENT ? { citySwapUnder: this.swapUnder } : {}),
         ...(anisoUniform ? { cellAniso: { value: anisoUniform.cellAniso }, cellAnisoRule: { value: anisoUniform.cellAnisoRule } } : {}),
-        ...(windowTable ? { windowTable: { value: windowTable } } : {}),
+        ...(insetTable ? { windowTable: { value: insetTable } } : {}),
         ...(lodBias != null ? { cellLodBias: { value: lodBias } } : {}),
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },

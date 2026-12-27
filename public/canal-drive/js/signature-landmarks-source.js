@@ -2117,6 +2117,9 @@ export class SignatureLandmarks {
   }
 
   _swapLevelNow(entry, incoming, level) {
+    // Coming back to the level still dissolving out: it is no spare any more, or the end of that dissolve frees it on
+    // touch (_giveBackSpare). Its arrays went after the first upload, so it then drew from empty buffers: one flat blue shape.
+    if (entry.spare === incoming) { entry.spare = null; entry.spareLevel = null; }
     // A dissolve still running on this model ends first (its outgoing level leaves now).
     this._levelFades?.finish(entry);
     const outgoing = entry.imported;
