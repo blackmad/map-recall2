@@ -10,6 +10,7 @@
 // instance. The interface merged into the class below is what types it.
 
 import { rideHudOn } from './rideHud';
+import { PLACE_PICTURES, pictureStyle, PlacePictures } from './placePictures';
 import { noticeOpacity, noticePlace, withoutPronunciation, type NoticeCardModel } from './noticeCard';
 import { noteCardShown, sharedLedger } from './labelDrawLedger';
 import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers';
@@ -216,9 +217,7 @@ export class GameLandmarkRuntime {
     if (!this._facts || !this._facts.size) return notice;
     // Prefer the catalog opening; fall back to the encyclopedia lede already
     // on this notice before rotation overwrites `detail`.
-    // A clicked building is known by its register number; its facts, by the article they were read from.
-    const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith('clicked-')
-      ? factIdForArticle(this._facts, notice.wikipediaUrl) : '';
+    const articleFacts = streetEntry ? '' : this._articleFactId(notice);
     const chosen = factCardText(
       articleFacts || notice.id,
       this._facts,
@@ -237,6 +236,12 @@ export class GameLandmarkRuntime {
     // A street/bridge card keeps its name origin first and its register line.
     const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
     return { ...notice, ...text };
+  }
+
+  /** A clicked building is known by its register number; its facts, by the article they were read from. */
+  _articleFactId(notice: LandmarkNotice): string {
+    return this._facts && !this._facts.has(notice.id) && notice.id.startsWith('clicked-')
+      ? factIdForArticle(this._facts, notice.wikipediaUrl) : '';
   }
 
   /** The stories have arrived: a card that opened before them gets its own now. */
@@ -517,6 +522,7 @@ export class GameLandmarkRuntime {
       const base = window.location.href;
       const url = (name: string) => new URL(`${city.extractPath}/${name}`, base);
       const factBase = new URL(`${city.extractPath}/`, base).href;
+      this._placePictures = new PlacePictures(`${factBase}${PLACE_PICTURES}`);
       this._clickPoiInfo = null;
       this._streetArt = null;
       if (this._buildingFacts) this._buildingFacts.setBase(factBase);
@@ -916,17 +922,19 @@ export class GameLandmarkRuntime {
       const action = this._landmarkCardAction();
       const full = withoutPronunciation(lm.longDetail || lm.detail
         || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || '');
-      const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+      const body = withoutPronunciation(foldedCardLine(lm)) || full;
       const foreign = lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : '';
       const compact = this.viewport.mode === 'compact';
-      const lines = collapsed ? FOLDED_BODY_LINES : compact ? (action ? 2 : 3) : hasImage ? 4 : 3;
+      // The fact, whole: it is written short enough for the card. The rest of the story is behind the tap.
+      const lines = 0;
       this._noticeModel = {
         kind: 'landmark',
-        label: [lm.type ? kindLabel(lm.type) : '', foreign].filter(Boolean).join('  ·  '),
+        label: foreign,
         name: placeName(lm.name || ''), body, lines,
         photoUrl: hasImage && img ? img.currentSrc || img.src : '',
-        more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? tr('card.more') : '',
-        action, inline: shortPhone, stamped: false, opacity: noticeOpacity(alpha),
+        picture: this._placePictures?.of(this._articleFactId(lm) || lm.id),
+        more: lm.wikipediaUrl || lm.sourceUrl || lm.researchDetail || (lm.factTexts?.length ?? 0) > 1 || full.length > body.length + 20 ? tr('card.more') : '',
+        action, inline: false, stamped: false, opacity: noticeOpacity(alpha),
         place: this._noticePlace(),
       };
       return;
@@ -1019,8 +1027,9 @@ export class GameLandmarkRuntime {
       chip.textContent = label;
       badges.appendChild(chip);
     };
+    // "Landmark" over a drawn landmark says nothing; a kind of its own ("Museum") does.
     if (lm.typeLabel) pushBadge(lm.typeLabel, 'category');
-    else if (lm.type) pushBadge(kindLabel(lm.type), 'category');
+    else if (lm.type && lm.type !== 'landmark') pushBadge(kindLabel(lm.type), 'category');
     if (lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language()) {
       // Say plainly that this is not the English article rather than leaving
       // the reader to work out why the text is Dutch.
@@ -1029,10 +1038,23 @@ export class GameLandmarkRuntime {
 
     const screened = screenCardText({ name: lm.name || '', detail: withoutPronunciation(body) }, cardWithheldNames(this));
     (panel.querySelector('#landmark-panel-title') as HTMLElement).textContent = placeName(screened.name || '');
-    (panel.querySelector('#landmark-panel-body') as HTMLElement).textContent = screened.detail || '';
+    const story = panel.querySelector('#landmark-panel-body') as HTMLElement;
+    story.textContent = '';
+    // The fact the card told comes first, so the card seems to grow.
+    const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, cardWithheldNames(this))) : '';
+    const paragraphs = (screened.detail || '').split(/\n\s*\n/).filter(Boolean);
+    if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
+    for (const text of paragraphs) story.appendChild(document.createElement('p')).textContent = text;
+
+    const drawn = panel.querySelector('#landmark-panel-picture') as HTMLElement | null;
+    const picture = drawn && this._placePictures?.of(this._articleFactId(lm) || lm.id);
+    if (drawn) {
+      drawn.hidden = !picture;
+      if (picture) Object.assign(drawn.style, pictureStyle(picture, { width: 168, height: 190 }));
+    }
 
     const image = panel.querySelector('#landmark-panel-image') as HTMLImageElement;
-    if (lm.imageUrl) {
+    if (lm.imageUrl && !picture) {
       image.src = lm.imageUrl;
       image.alt = placeName(lm.name || '');
       image.hidden = false;
@@ -1066,6 +1088,19 @@ export class GameLandmarkRuntime {
     else research.removeAttribute('href');
     research.textContent = tr('ride.researchSource');
 
+    // Pulled down again by its grip, the card closes as it opened.
+    const grip = panel.querySelector('#landmark-panel-grip') as HTMLElement | null;
+    if (grip && !grip.onpointerdown) {
+      let from: number | null = null;
+      grip.onpointerdown = event => { from = event.clientY; grip.setPointerCapture?.(event.pointerId); };
+      grip.onpointerup = grip.onpointercancel = () => { from = null; };
+      grip.onpointermove = event => {
+        if (from === null || event.clientY - from < 40) return;
+        from = null;
+        (panel.querySelector('.utility-close') as HTMLElement | null)?.click();
+      };
+    }
+
     (panel.querySelector('#landmark-panel-scroll') as HTMLElement).scrollTop = 0;
     this._toggleUtilityPanel(panel);
     return true;
@@ -1073,6 +1108,7 @@ export class GameLandmarkRuntime {
 
   _noticeModel?: NoticeCardModel | null;
   _noticeKey?: string;
+  _placePictures?: PlacePictures;
   _noticeMeasureAt?: number;
   _noticeRect?: { x: number; y: number; w: number; h: number } | null;
 

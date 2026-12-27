@@ -46,6 +46,8 @@ const PAD_MARGIN = 16;
 export const TURN_BUTTON = 76;
 export const BACK_BUTTON = 52;
 const BUTTON_GAP = 10;
+/** The strip along the bottom of an upright phone where the fact card and the question stand; the thumbs rest above it. */
+export const CARD_STRIP = 168;
 /** A press this far outside a button still counts. */
 const BUTTON_SLOP = 10;
 
@@ -85,17 +87,17 @@ export function dpadLayout(viewport: Viewport, band: Band = chromeBand(viewport)
 }
 
 /**
- * The turn buttons. Upright, one in each lower corner, where two thumbs rest, with turning round small between them, so
- * the road ahead and the bike stay in view: they used to be three grey slabs in the middle of the picture (David,
- * 2026-12-26, "that UI looks awful"). On its side the phone has cards along the right, so the three sit together at the
+ * The turn buttons. Upright, one at each side of the bike, just above the strip where the fact card and the question
+ * stand (CARD_STRIP), so that a thumb never lands on a card and nothing moves when one comes up; turning round is small,
+ * above the right one. On its side the phone has cards along the right, so the three sit together at the
  * left hand.
  */
 function turnButtonLayout(viewport: Viewport, band: Band): DpadLayout {
-  const bottom = band.height - viewport.safeBottom - PAD_MARGIN;
-  const x = Math.round(band.x + PAD_MARGIN);
   const upright = viewport.orientation === 'portrait';
+  const bottom = band.height - viewport.safeBottom - (upright ? CARD_STRIP + BUTTON_GAP : PAD_MARGIN);
+  const x = Math.round(band.x + PAD_MARGIN);
   const width = upright ? Math.round(band.width - PAD_MARGIN * 2) : TURN_BUTTON * 2 + BUTTON_GAP;
-  const height = upright ? TURN_BUTTON : TURN_BUTTON + BUTTON_GAP + BACK_BUTTON;
+  const height = TURN_BUTTON + BUTTON_GAP + BACK_BUTTON;
   const y = Math.round(bottom - height);
   const turnY = Math.round(bottom - TURN_BUTTON);
   const cx = x + width / 2;
@@ -107,7 +109,7 @@ function turnButtonLayout(viewport: Viewport, band: Band): DpadLayout {
     buttons: {
       left: { x, y: turnY, width: TURN_BUTTON, height: TURN_BUTTON },
       right: { x: x + width - TURN_BUTTON, y: turnY, width: TURN_BUTTON, height: TURN_BUTTON },
-      back: { x: cx - BACK_BUTTON / 2, y: upright ? bottom - BACK_BUTTON : y, width: BACK_BUTTON, height: BACK_BUTTON },
+      back: { x: upright ? x + width - (TURN_BUTTON + BACK_BUTTON) / 2 : cx - BACK_BUTTON / 2, y, width: BACK_BUTTON, height: BACK_BUTTON },
     },
   };
 }

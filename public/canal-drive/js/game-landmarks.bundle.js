@@ -13,6 +13,47 @@
   }
   var cachedOn = null;
 
+  // src/canalRecall/game/placePictures.ts
+  var PLACE_PICTURES = "place-pictures-v1/";
+  var PlacePictures = class {
+    constructor(base, load = fetchIndex) {
+      this.base = base;
+      this.load = load;
+    }
+    index = null;
+    asked = false;
+    /** The picture, or null while the index is on its way and for a place without one. */
+    of(id) {
+      if (!this.asked) {
+        this.asked = true;
+        this.load(`${this.base}index.json`).then((index) => {
+          this.index = index;
+        }, () => {
+        });
+      }
+      const place = id ? this.index?.places[id] : void 0;
+      const sheet = place && this.index.sheets[place[0]];
+      if (!place || !sheet) return null;
+      const [, x, y, width, height] = place;
+      return { url: `${this.base}${sheet.file}`, sheet: { width: sheet.width, height: sheet.height }, x, y, width, height };
+    }
+  };
+  async function fetchIndex(url) {
+    const response = await fetch(url);
+    return response.ok ? await response.json() : null;
+  }
+  function pictureStyle(picture, box) {
+    const k = Math.min(box.width / picture.width, box.height / picture.height);
+    const px = (n) => `${Math.round(n * k * 100) / 100}px`;
+    return {
+      width: px(picture.width),
+      height: px(picture.height),
+      backgroundImage: `url("${picture.url}")`,
+      backgroundSize: `${px(picture.sheet.width)} ${px(picture.sheet.height)}`,
+      backgroundPosition: `${px(-picture.x)} ${px(-picture.y)}`
+    };
+  }
+
   // src/canalRecall/game/noticeCard.ts
   var PRONUNCIATION = /\s*\((?=[^()]*(?:\[[^\]]*[^\x00-\x7f][^\]]*\]|\bpronounced\b|\bpronunciation\b|\buitspraak\b|\/[^/()]*[ˈˌːəɛɔɑɪʊ][^/()]*\/))[^()]*\)/g;
   function withoutPronunciation(text) {
@@ -1076,7 +1117,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -1986,7 +2027,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -2331,9 +2372,9 @@
   };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",
@@ -5639,7 +5680,7 @@ ${register}` : detail,
      */
     _withRotatedFact(notice, streetEntry) {
       if (!this._facts || !this._facts.size) return notice;
-      const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
+      const articleFacts = streetEntry ? "" : this._articleFactId(notice);
       const chosen = factCardText(
         articleFacts || notice.id,
         this._facts,
@@ -5655,6 +5696,10 @@ ${register}` : detail,
       }
       const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
       return { ...notice, ...text };
+    }
+    /** A clicked building is known by its register number; its facts, by the article they were read from. */
+    _articleFactId(notice) {
+      return this._facts && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
     }
     /** The stories have arrived: a card that opened before them gets its own now. */
     _tellWaitingCard() {
@@ -5880,6 +5925,7 @@ ${register}` : detail,
         const base = window.location.href;
         const url = (name) => new URL(`${city.extractPath}/${name}`, base);
         const factBase = new URL(`${city.extractPath}/`, base).href;
+        this._placePictures = new PlacePictures(`${factBase}${PLACE_PICTURES}`);
         this._clickPoiInfo = null;
         this._streetArt = null;
         if (this._buildingFacts) this._buildingFacts.setBase(factBase);
@@ -6218,20 +6264,21 @@ ${register}` : detail,
       if (rideHudOn()) {
         const action2 = this._landmarkCardAction();
         const full = withoutPronunciation(lm.longDetail || lm.detail || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || "");
-        const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+        const body = withoutPronunciation(foldedCardLine(lm)) || full;
         const foreign = lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : "";
         const compact = this.viewport.mode === "compact";
-        const lines = collapsed ? FOLDED_BODY_LINES : compact ? action2 ? 2 : 3 : hasImage ? 4 : 3;
+        const lines = 0;
         this._noticeModel = {
           kind: "landmark",
-          label: [lm.type ? kindLabel(lm.type) : "", foreign].filter(Boolean).join("  \xB7  "),
+          label: foreign,
           name: placeName(lm.name || ""),
           body,
           lines,
           photoUrl: hasImage && img ? img.currentSrc || img.src : "",
-          more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? t("card.more") : "",
+          picture: this._placePictures?.of(this._articleFactId(lm) || lm.id),
+          more: lm.wikipediaUrl || lm.sourceUrl || lm.researchDetail || (lm.factTexts?.length ?? 0) > 1 || full.length > body.length + 20 ? t("card.more") : "",
           action: action2,
-          inline: shortPhone,
+          inline: false,
           stamped: false,
           opacity: noticeOpacity(alpha),
           place: this._noticePlace()
@@ -6314,15 +6361,26 @@ ${lm.researchDetail}` : originalBody;
         badges.appendChild(chip);
       };
       if (lm.typeLabel) pushBadge(lm.typeLabel, "category");
-      else if (lm.type) pushBadge(kindLabel(lm.type), "category");
+      else if (lm.type && lm.type !== "landmark") pushBadge(kindLabel(lm.type), "category");
       if (lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language()) {
         pushBadge(t("card.notTranslated", { lang: lm.extractLang.toUpperCase() }), "lang");
       }
       const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, cardWithheldNames(this));
       panel.querySelector("#landmark-panel-title").textContent = placeName(screened.name || "");
-      panel.querySelector("#landmark-panel-body").textContent = screened.detail || "";
+      const story = panel.querySelector("#landmark-panel-body");
+      story.textContent = "";
+      const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, cardWithheldNames(this))) : "";
+      const paragraphs = (screened.detail || "").split(/\n\s*\n/).filter(Boolean);
+      if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
+      for (const text of paragraphs) story.appendChild(document.createElement("p")).textContent = text;
+      const drawn = panel.querySelector("#landmark-panel-picture");
+      const picture = drawn && this._placePictures?.of(this._articleFactId(lm) || lm.id);
+      if (drawn) {
+        drawn.hidden = !picture;
+        if (picture) Object.assign(drawn.style, pictureStyle(picture, { width: 168, height: 190 }));
+      }
       const image = panel.querySelector("#landmark-panel-image");
-      if (lm.imageUrl) {
+      if (lm.imageUrl && !picture) {
         image.src = lm.imageUrl;
         image.alt = placeName(lm.name || "");
         image.hidden = false;
@@ -6353,12 +6411,29 @@ ${lm.researchDetail}` : originalBody;
       if (researchUrl) research.href = researchUrl;
       else research.removeAttribute("href");
       research.textContent = t("ride.researchSource");
+      const grip = panel.querySelector("#landmark-panel-grip");
+      if (grip && !grip.onpointerdown) {
+        let from = null;
+        grip.onpointerdown = (event) => {
+          from = event.clientY;
+          grip.setPointerCapture?.(event.pointerId);
+        };
+        grip.onpointerup = grip.onpointercancel = () => {
+          from = null;
+        };
+        grip.onpointermove = (event) => {
+          if (from === null || event.clientY - from < 40) return;
+          from = null;
+          panel.querySelector(".utility-close")?.click();
+        };
+      }
       panel.querySelector("#landmark-panel-scroll").scrollTop = 0;
       this._toggleUtilityPanel(panel);
       return true;
     }
     _noticeModel;
     _noticeKey;
+    _placePictures;
     _noticeMeasureAt;
     _noticeRect;
     /** One place for both cards, whichever is up. */

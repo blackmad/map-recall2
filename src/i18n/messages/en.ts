@@ -837,7 +837,7 @@ export const en = {
   'hud.destination': 'Destination',
   'card.wikipedia': 'W  Wikipedia',
   'card.source': 'W  Source',
-  'card.more': 'Read more',
+  'card.more': 'More',
   'card.notTranslated': '{lang}, not translated yet',
   'postcard.stamp': 'Passport stamp',
   'postcard.enteringNeighborhood': 'Entering neighbourhood',

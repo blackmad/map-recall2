@@ -58,6 +58,29 @@ export type NodeView = {
   window?: { top: number; height: number };
   /** URL-style flags (the light rig's `?look=` etc.). */
   search?: string;
+  /** Only part of the city, on nothing: the pictures of single places (scripts/place-pictures). */
+  part?: ViewPart;
+};
+
+export type ViewPart = {
+  /** Only these buildings of the generated city. */
+  pands?: ReadonlySet<string>;
+  /** Only the installed models this accepts, by id. */
+  models?: (id: string) => boolean;
+  /** Only the draws this accepts, by name (detail, model/<id>, type/<pand>, ground/…). */
+  draws?: (name: string) => boolean;
+  /** Drops a draw's samples by world position (metres about lngLat). */
+  cut?: (name: string, x: number, y: number) => boolean;
+  /** How far out the city is read, metres. */
+  radiusM: number;
+  /** false: everything stands on level nothing; the ground is not built, which is what takes the time. */
+  ground: boolean;
+};
+
+/** The ground of a part without one: level, and nowhere surveyed. */
+const NO_GROUND = {
+  cells: [], ms: { built: 0 },
+  store: { surface: { ground: () => 0, height: () => 0 }, hasRelief: () => false, reliefCovered: () => false },
 };
 
 export type NodeFrameOptions = { root: string; cacheDir: string; log?: (s: string) => void; shadows?: boolean; models?: boolean; ground?: boolean; shells?: boolean; furniture?: boolean;
@@ -68,6 +91,8 @@ export type NodeFrameResult = {
   image: WorldImage; timings: Record<string, number>; counts: Record<string, number>;
   /** What is drawn at an output pixel: the draw's name (detail, shell/<cell>, model/<id>, type/<pand>, ground…) or null for sky. */
   probe(x: number, y: number): string | null;
+  /** Only the name, by the pixel's place in the image: cheap enough to ask for every pixel. */
+  drawnAt(pixel: number): string | null;
 };
 
 const ms = (t: number) => Math.round(performance.now() - t);
@@ -131,7 +156,12 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) { toWorld(rect[0] + (rect[2] - rect[0]) * i / 4, rect[1] + (rect[3] - rect[1]) * j / 4, 0, p, 0); if (inView(p[0], p[1], 40)) return true; }
     return false;
   };
-  const ground = await loadGround(root, opts.cacheDir, [cxl, cyl], view.aerial ? null : fwd2, { log, seen });
+  const part = view.part;
+  const ground = part && !part.ground ? NO_GROUND as unknown as Awaited<ReturnType<typeof loadGround>>
+    : await loadGround(root, opts.cacheDir, [cxl, cyl], view.aerial ? null : fwd2, { log, seen, ...(part ? { radiusM: part.radiusM } : {}) });
+  // A part is looked at from afar: what stands near it counts, not what is near the camera.
+  const reachOf = (wx: number, wy: number) => (part ? Math.hypot(wx, wy) : Math.hypot(wx - eye[0], wy - eye[1]));
+  const modelReach = part ? part.radiusM : view.aerial ? 2000 : MODEL_RADIUS_M;
   T.ground = ms(t); N.groundCells = ground.cells.length; N.groundBuilt = ground.ms.built;
   const height = ground.store.surface.ground.bind(ground.store.surface);
   const relief = (x: number, y: number) => (ground.store.hasRelief(x, y) ? height(x, y) : NaN);
@@ -166,7 +196,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     const corners = [[w, s], [e, s], [w, n], [e, n]].map(([lng, lat]) => worldOfLngLat(gf, lng, lat));
     const cx = Math.max(Math.min(...corners.map(c => c[0])), Math.min(0, Math.max(...corners.map(c => c[0])))), cy = Math.max(Math.min(...corners.map(c => c[1])), Math.min(0, Math.max(...corners.map(c => c[1]))));
     const d = Math.hypot(cx, cy);
-    if (d > SHELL_RADIUS_M) continue;
+    if (d > (part ? part.radiusM : SHELL_RADIUS_M)) continue;
     if (d > 60 && !corners.some(c => ahead(c[0], c[1], 0.2 * Math.hypot(c[0], c[1])))) continue;
     near.push({ key: `${i}_${j}`, d });
   }
@@ -197,7 +227,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     for (const ox of [-3, 0, 3]) for (const oy of [-3, 0, 3]) { const h = relief(lx + ox, ly + oy); if (Number.isFinite(h)) b = Math.min(b, h); }
     return Number.isFinite(b) ? b : 0;
   };
-  const types = opts.models !== false && fs.existsSync(typeFile) ? typeInstanceMatrices(gf, JSON.parse(fs.readFileSync(typeFile, 'utf8')), pointBase, (wx, wy) => Math.hypot(wx - eye[0], wy - eye[1]) < (view.aerial ? 1500 : 700) && inView(wx, wy, 40)) : [];
+  const types = opts.models !== false && fs.existsSync(typeFile) ? typeInstanceMatrices(gf, JSON.parse(fs.readFileSync(typeFile, 'utf8')), pointBase, (wx, wy) => reachOf(wx, wy) < (part ? part.radiusM : view.aerial ? 1500 : 700) && inView(wx, wy, 40)) : [];
   for (const ti of types) for (const h of ti.hides) hidden.add(h);
   // Installed models suppress their pands at load (the landmark layer's setHidden), not only through the cells' HIDE
   // table: a model installed after the world compile (universiteitstheater at Nieuwe Doelenstraat) is in no HIDE yet.
@@ -207,7 +237,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     const anchor = (spec.surveyed?.anchor ?? (spec as any).instance?.anchor ?? spec.footprint?.centre) as [number, number] | undefined;
     if (!anchor || !spec.suppressOsmIds?.length) continue;
     const [wx, wy] = worldOfLngLat(gf, anchor[0], anchor[1]);
-    if (Math.hypot(wx - eye[0], wy - eye[1]) > (view.aerial ? 2000 : MODEL_RADIUS_M)) continue;
+    if (reachOf(wx, wy) > modelReach) continue;
     for (const id of spec.suppressOsmIds) hidden.add(String(id));
   }
   T.cells = ms(t); N.cells = cells.size; N.hidden = hidden.size; N.typeInstances = types.length;
@@ -223,7 +253,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   const { FRONT_PART_IDS } = await import('../landmarkFrontData.ts');
   const kitHide = new Set(KIT_HIDE_IDS);
   for (const c of cells.values()) for (const b of c.buildings) {
-    if (hidden.has(b.id)) continue;
+    if (hidden.has(b.id) || (part?.pands && !part.pands.has(b.id))) continue;
     if (KIT_PART_IDS.has(b.id) || FRONT_PART_IDS.has(b.id)) {
       const r = ringOf(b.geometry as never);
       if (view.aerial || r.some(p => { const w = worldOfLngLat(gf, p[0], p[1]); return inView(w[0], w[1], 60); })) kitParts.push(styledFeature(b, rawFeature(b)));
@@ -311,7 +341,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
 
   // ---- ground draws -------------------------------------------------------------------------------------------
   t = performance.now();
-  if (opts.ground !== false) {
+  if (opts.ground !== false && ground.cells.length) {
     const gl = await groundLook(view.search ?? '');
     const gd = groundDraws(ground, gl, p => transformPositions(p, toWorld), env, worldToLocal);
     for (const d of gd) { draws.push(d); if (/\/(deckBody|hedge|furniture)$/.test(d.name ?? '')) casters.push(d); }
@@ -347,8 +377,9 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
       const anchor = (spec.surveyed?.anchor ?? (spec as any).instance?.anchor ?? spec.footprint?.centre) as [number, number] | undefined;
       if (!anchor) continue;
       const [wx, wy] = worldOfLngLat(gf, anchor[0], anchor[1]);
-      const d = Math.hypot(wx - eye[0], wy - eye[1]);
-      if (d > (view.aerial ? 2000 : MODEL_RADIUS_M) || (d > 80 && !ahead(wx, wy, 0.3 * d + 60))) continue;
+      const d = reachOf(wx, wy);
+      if (part?.models && !part.models(spec.id)) continue;
+      if (d > modelReach || (d > 80 && !ahead(wx, wy, 0.3 * d + 60))) continue;
       let file = modelFile(root, spec.modelUrl);
       const lod1 = file.replace(/\.glb$/, '.lod1.glb');
       if (d > LOD1_M && fs.existsSync(lod1)) file = lod1;
@@ -417,6 +448,11 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   }
   T.models = ms(t);
 
+  if (part) {
+    if (part.draws) for (const list of [draws, casters]) list.splice(0, list.length, ...list.filter(d => part.draws!(d.name ?? '')));
+    if (part.cut) for (const d of draws) { const own = d.cut, name = d.name ?? '', cut = part.cut; d.cut = own ? (x, y, z) => own(x, y, z) || cut(name, x, y) : (x, y) => cut(name, x, y); }
+  }
+
   // ---- shadow + raster ------------------------------------------------------------------------------------------
   t = performance.now();
   if (opts.shadows !== false && light.shadowIntensity > 0) {
@@ -441,7 +477,8 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     const P = d.positions, corner = (k: number) => { const i = d.indices[tri * 3 + k]; return `${P[i * 3].toFixed(2)},${P[i * 3 + 1].toFixed(2)},${P[i * 3 + 2].toFixed(2)}`; };
     return `${hit ? `${d.name}/${hit.id}` : d.name ?? '?'} [${corner(0)} | ${corner(1)} | ${corner(2)}] eye z ${eye[2].toFixed(2)}`;
   };
-  return { image, timings: T, counts: N, probe };
+  const drawnAt = (pixel: number) => (image.ids[pixel] < 0 ? null : draws[image.locate(image.ids[pixel])[0]]?.name ?? null);
+  return { image, timings: T, counts: N, probe, drawnAt };
 }
 
 /** The chunk builder's street inputs: routing ways (roads-v2) and the street appearance catalogue, near the view. */
