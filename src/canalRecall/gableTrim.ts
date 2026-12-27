@@ -129,16 +129,18 @@ function spoutShutters(s: RoofSink, prof: readonly V2[], f: number, e: number, h
   rectDecal(s, f, e, 0.025, w / 2, y0, y0 + h, shutterHex, PROUD_HI);
 }
 
+/** How far the frieze board stands off the wall. */
+const FRIEZE_M = 0.12;
 /**
  * The lijstgevel's cornice: a deep closed white box along the top of the
- * flat-topped front, a white frieze under it and white corner pilasters.
+ * flat-topped front and a white frieze under it. Nothing runs down the corners of the wall.
  */
 function corniceFront(s: RoofSink, g: GableTrimInput, top: number): void {
   const { f, e, W, trimHex } = g, depth = 0.42, h = 0.48, over = 0.08;
   const u0 = Math.min(f, f + e * depth), u1 = Math.max(f, f + e * depth);
   s.box(u0, u1, -W / 2 - over, W / 2 + over, top - h, top + 0.05, 'trim', trimHex);
-  rectDecal(s, f, e, -W / 2, W / 2, top - h - 0.34, top - h - 0.06, trimHex);
-  for (const side of [-1, 1]) rectDecal(s, f, e, side < 0 ? -W / 2 : W / 2 - 0.3, side < 0 ? -W / 2 + 0.3 : W / 2, -1.6, top - h - 0.06, trimHex);
+  // A board, not paint: a front filed in two pieces stands up to 0.1 m before the line between its corners, and showed through.
+  s.box(Math.min(f, f + e * FRIEZE_M), Math.max(f, f + e * FRIEZE_M), -W / 2, W / 2, top - h - 0.34, top - h, 'trim', trimHex);
 }
 
 /** White barge boards along the sloped edges of a plain triangular or trapezoid gable end. */

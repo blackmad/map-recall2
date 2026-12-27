@@ -138,6 +138,8 @@ export interface HitchParts {
 export interface Hitch {
   /** Seconds since t0 (end of the slow interval). */
   atS: number;
+  /** The same moment, page ms (`atS` is rounded to a tenth of a second). */
+  endT: number;
   /** Raw drawn-to-drawn interval. */
   ms: number;
   /** Snapped hold, h = round(dt / P) × P. */
@@ -208,7 +210,8 @@ const GC_RE = /GC|Scavenge|MarkCompact/i;
 export const snapHold = (dt: number, P: number) => Math.max(1, Math.round(dt / P)) * P;
 /** The §5 count thresholds (33.3 for "34"). */
 export const HOLD_THRESHOLDS = { h25: 25, h34: 100 / 3, h50: 50, h100: 100 } as const;
-export const countsAt = (hold: number, threshold: number, P: number) => hold >= threshold - P / 2;
+/** A little over half a period: at 60 Hz an ordinary frame lies exactly there (16.67 = 25 - 8.33) and every one counted as long. */
+export const countsAt = (hold: number, threshold: number, P: number) => hold > threshold - P / 2 + 0.1;
 
 const isDrawn = (r: RafRow) => r.flags == null || (r.flags & HR_FLAG.drawn) !== 0;
 const isRiding = (r: RafRow) => r.flags == null || (r.flags & HR_FLAG.riding) !== 0;
@@ -370,7 +373,7 @@ export function classifyHitches(ev: HitchEvidence, { hitchMs = 25 }: ClassifyOpt
     };
     const lastStep = [...steps].reverse().find(m => m.t < s && s - m.t <= 1500);
     const base = {
-      atS: r1((e - ev.t0) / 1000), ms: r1(I), holdMs: r1(hold), parts,
+      atS: r1((e - ev.t0) / 1000), endT: r1(e), ms: r1(I), holdMs: r1(hold), parts,
       ...(lastStep ? { afterStepMs: Math.round(s - lastStep.t) } : {}),
       ...(namedKeys.length ? { phases: Object.fromEntries(Object.entries(named).sort((x, y) => y[1] - x[1]).slice(0, 5).map(([k, x]) => [k, r1(x)])) } : {}),
       ...(markList.length ? { marks: markList.slice(0, 6).map(({ kind, ms, id }) => ({ kind, ms, ...(id ? { id } : {}) })) } : {}),

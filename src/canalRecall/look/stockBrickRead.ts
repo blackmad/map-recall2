@@ -30,7 +30,7 @@ export const STOCK_BRICK_TONES = {
 const READ: Partial<Record<keyof typeof STOCK_BRICK_TONES, readonly string[]>> = {
   B: [
     'amsta-de-poort amsterdam-tulip-museum artis-library athenaeum begijnhofkapel buiksloterkerk cinecenter de-dolphijn de-hallen de-krakeling',
-    'dutch-resistance-museum english-reformed-church foam gashouder groote-museum hart-museum heineken-experience-amsterdam jewish-museum kinkerstraat-1-29',
+    'dutch-resistance-museum english-reformed-church foam gashouder hart-museum heineken-experience-amsterdam jewish-museum kinkerstraat-1-29',
     'kinkerstraat-112-116 kinkerstraat-120-138 kinkerstraat-140 kinkerstraat-186-202 kinkerstraat-2-30 kinkerstraat-206-242 kinkerstraat-363-371',
     'kinkerstraat-376-380 kinkerstraat-382 kinkerstraat-56-84 kinkerstraat-86-110 midwest montelbaanstoren-amsterdam multatuli national-holocaust-museum',
     'nikolaas-myrakerk olvg-oost orgelpark oude-kerk portuguese-synagogue pulitzer-amsterdam royal-theater-carre scheltema schreierstoren sint-jorishof',

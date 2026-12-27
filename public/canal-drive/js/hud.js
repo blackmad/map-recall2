@@ -782,14 +782,14 @@ class HUD {
   }
 
   // The street-follow buttons (streetFollow.ts, laid out in touchControls.ts):
-  // paper rounds like the minimap, a turn arrow in each lower corner and a
-  // small one for turning round. A queued turn stays copper until it is taken,
-  // so the player can see the bike "remembers" the choice; parked, or at a
-  // junction with no way straight on, a copper ring asks for a press.
+  // the round blue direction signs of a Dutch street, one at each side of the
+  // bike and a small one for turning round. A queued turn stays yellow until it
+  // is taken, so the player can see the bike "remembers" the choice; parked, or
+  // at a junction with no way straight on, a yellow ring asks for a press.
   drawStreetPad(ctx, view) {
     const rects = this.layout?.dpad?.buttons;
     if (!rects) return;
-    const surface = window.CanalRecallUi.hudSurface;
+    const { hudSurface: surface, plateTheme: plate } = window.CanalRecallUi;
     const held = view?.buttons || { left: false, right: false, back: false };
     const queued = view?.queuedTurn || 0;
     const waiting = !!view?.awaitingChoice || !!view?.parked;
@@ -803,9 +803,9 @@ class HUD {
       const disc = radius => { ctx.beginPath(); ctx.arc(0, 0, radius, 0, Math.PI * 2); };
       if (name !== 'back' && waiting && !lit) {
         ctx.globalAlpha = 0.35 + 0.65 * pulse;
-        ctx.strokeStyle = surface.controlPressed;
-        ctx.lineWidth = 3;
-        disc(r + 1.5);
+        ctx.strokeStyle = plate.yellow;
+        ctx.lineWidth = 5;
+        disc(r + 2.5);
         ctx.stroke();
         ctx.globalAlpha = 1;
       }
@@ -813,15 +813,14 @@ class HUD {
       ctx.shadowColor = surface.shadow;
       ctx.shadowBlur = 10;
       ctx.shadowOffsetY = 2;
-      ctx.fillStyle = lit ? surface.controlPressed : surface.cardSolid;
+      ctx.fillStyle = '#ffffff';
       disc(r);
       ctx.fill();
       ctx.restore();
-      ctx.strokeStyle = surface.border;
-      ctx.lineWidth = 1;
-      disc(r - 0.5);
-      ctx.stroke();
-      ctx.strokeStyle = ctx.fillStyle = lit ? surface.cardSolid : surface.ink;
+      ctx.fillStyle = lit ? plate.yellow : plate.blue;
+      disc(r - Math.max(2, r * 0.07));
+      ctx.fill();
+      ctx.strokeStyle = ctx.fillStyle = lit ? plate.black : '#ffffff';
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
       ctx.scale(r / 38, r / 38);
@@ -830,7 +829,7 @@ class HUD {
     };
     // Road-sign arrows, drawn for a button of radius 38: up the street, then off to the side.
     const turn = side => () => {
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 6.5;
       ctx.beginPath();
       ctx.moveTo(-side * 10, 16);
       ctx.lineTo(-side * 10, 2);
@@ -844,7 +843,7 @@ class HUD {
     draw('left', turn(-1));
     draw('right', turn(1));
     draw('back', () => {
-      ctx.lineWidth = 5;
+      ctx.lineWidth = 6.5;
       ctx.beginPath();
       ctx.moveTo(12, 16);
       ctx.lineTo(12, -4);

@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "vba-52-54",
+ "pand": "0363100012236776",
+ "brief": "scripts/landmarks/baerle-builder.ts",
+ "signature": [
+  "white-stripes",
+  "white-cornices",
+  "white-hoist-dormers",
+  "awnings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 67,
+   "lengthM": 19.1,
+   "centre": [
+    4.8784882,
+    52.3579221
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_11-08-35_00324",
+   "capturedAt": "2025-07-30T11:15:43Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "a red awning over a red shop front",
+     "approxSizeM": [
+      6.6,
+      0.7
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00324",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

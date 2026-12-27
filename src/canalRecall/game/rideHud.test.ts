@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { CARD_STRIP, dpadLayout } from '../touchControls.ts';
 import test from 'node:test';
 import { hudLayout } from '../hudLayout.ts';
 import { resolveViewport } from '../viewport.ts';
@@ -34,12 +35,23 @@ test('the needle points up for straight ahead and turns in steps', () => {
   assert.equal(needleDegrees(-Math.PI / 2 + 0.01), needleDegrees(-Math.PI / 2 + 0.02));
 });
 
-test('on a portrait phone the minimap sits under the cards, however tall they are', () => {
+test('on a portrait phone the minimap stands beside the signs, top right, and nothing opens over it', () => {
   const viewport = resolveViewport({ windowWidth: 390, windowHeight: 844, touch: true });
   for (const rideCards of [{ here: 60, goal: 103 }, { here: 44, goal: 0 }, { here: 90, goal: 160 }]) {
     const layout = hudLayout({ viewport, tripWidth: 180, rideCards });
-    assert.ok(layout.minimap.y >= layout.recall.y + rideCards.here + rideCards.goal, JSON.stringify(rideCards));
+    assert.equal(layout.minimap.y, layout.recall.y);
+    assert.equal(layout.minimap.x + layout.minimap.width, layout.recall.x + layout.recall.width);
+    assert.ok(layout.compass.y >= layout.minimap.y + layout.minimap.height, JSON.stringify(rideCards));
+    assert.ok(layout.compass.y >= layout.recall.y + rideCards.here + rideCards.goal, JSON.stringify(rideCards));
   }
+});
+
+test('the turn buttons stand above the card strip, and only a card higher than the strip lifts them', () => {
+  const viewport = { ...resolveViewport({ windowWidth: 402, windowHeight: 712, touch: true }), streetPad: true };
+  const bottomOf = (cardHeight?: number) => { const { left } = dpadLayout({ ...viewport, cardHeight })!.buttons!; return left.y + left.height; };
+  assert.equal(bottomOf(), bottomOf(CARD_STRIP));
+  assert.equal(bottomOf(), bottomOf(120));
+  assert.ok(bottomOf(230) <= viewport.height - 230);
 });
 
 test('the turn to find is said above the sign, and never over a withheld name', () => {
@@ -56,7 +68,8 @@ test('a street named like its neighbourhood is said once; a real neighbourhood s
 
 test('a sign sizes its type by the longest word, not the whole name', () => {
   assert.equal(longestWord('Utrechtsestraat'), 15);
-  assert.equal(longestWord('Eerste Weteringdwarsstraat'), 19);
+  assert.equal(longestWord('Eerste Weteringdwarsstraat'), 19.8, 'a W is wider');
+  assert.equal(longestWord('Homomonument'), 13.2, 'an M is wider');
   assert.equal(longestWord('Narva-eiland'), 6);
   assert.equal(longestWord(''), 1);
 });

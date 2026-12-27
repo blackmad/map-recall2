@@ -63,7 +63,7 @@ import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
 import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
-import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
+import { CELL_DEBUG_GLSL, CELL_INSET_GLSL, WINDOW_SDF_GLSL, windowInsetGlsl, windowInsetMix, windowInsetOn, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { CLEAR_WINDOWS, PANE_MAX_M, SOFT_GLASS } from './clearWindows.js';
@@ -428,6 +428,8 @@ export type CityVariant = {
   swap?: boolean;
   /** Facade chunks: `?cellDebug=rho` paints the facade tier's texels per pixel as flat classes (look/windowSdf.ts). */
   cellDebug?: CellDebug;
+  /** Facade chunks with the window table but painted windows (phones): painted windows and doors set back into the wall. */
+  inset?: boolean;
   /** Facade chunks: analytic window frames, glass and muntins from the layer's window table (look/windowSdf.ts, `?windowSdf=0`). */
   windows?: boolean;
   /** Facade chunks: windows outlast the depth fade's detail blend (FAR_WINDOWS, look/windowSdf.ts `?farWindows=0`): the analytic ones with `windows`, else the painted cell. */
@@ -471,7 +473,7 @@ export type CityVariant = {
   grid?: WindowGridLook;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${variantDefines(v).CITY_SCAN === '' ? '|scan' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${insetOn(v) ? '|inset' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${variantDefines(v).CITY_SCAN === '' ? '|scan' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
@@ -487,6 +489,8 @@ const glassViewText = (v: CityVariant): boolean => glassViewOn(v) || (glassDebug
 export const glassCoherentOn = (v: CityVariant): boolean => glassViewText(v) && (v.glassCoherent ?? glassCoherentEnabled());
 const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassViewText(v) && !glassCoherentOn(v) ? '|gcoh0' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
 
+/** Openings set back into the wall (look/windowSdf.ts cellInset): facade chunks that were given the window table. */
+const insetOn = (v: CityVariant): boolean => windowInsetOn() && v.kind === 'chunk' && v.lit && !recordsOn(v) && !!(v.windows || v.inset);
 /** Shader defines for a variant (also what the program cache key is built from). */
 export function variantDefines(v: CityVariant): Record<string, string> {
   const d: Record<string, string> = { CITY_SLOT_COUNT: String(SLOT_LAYER_COUNT) };
@@ -495,6 +499,7 @@ export function variantDefines(v: CityVariant): Record<string, string> {
   if (v.swap) d.CITY_SWAP = '';
   if (v.cellDebug && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CELL_DEBUG_RHO = ''; if (v.cellDebug === 'under') d.CELL_DEBUG_UNDER = ''; }
   if (v.windows && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CITY_WINDOW_SDF = ''; }
+  if (insetOn(v)) d.CITY_CELL_INSET = '';
   if (v.farWindows && v.kind === 'chunk') d.FAR_WINDOWS = '';
   if (v.lodBias && v.kind === 'chunk') d.CELL_LOD_BIAS = '';
   if (v.aniso && v.kind === 'chunk') d.CELL_TIER_ANISO = '';
@@ -536,7 +541,7 @@ export function cityGridUniforms(grid?: WindowGridLook): CityGridUniforms {
 }
 
 /** The program key of a variant: lit variants differ only in uniforms beyond their kind; side is a material parameter. */
-export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
+export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${insetOn(v) ? '|inset' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
@@ -872,7 +877,7 @@ uniform float cityFade;
 uniform float wallGain;
 ${ROOF_TIER_GLSL}
 ${FACADE_TIER_GLSL}
-${CELL_DEBUG_GLSL}
+${CELL_DEBUG_GLSL}${CELL_INSET_GLSL}
 ${windowSdf}
 ${WINDOW_GRID_GLSL}
 ${WINDOW_GRID_BOX_GLSL}
@@ -951,6 +956,9 @@ cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl('cityMM', 'cityCC')});
 if (vGrid > 0.5) cityWindowGridBox(vFacUv / vSlot.x, cityC, cityM);
 #else
 cellTierSample(cityP, vFacDist, cityC, cityM);
+#ifdef CITY_CELL_INSET
+cellInset(vFacUv, vLayer, cityC, cityM);
+#endif
 #ifdef CITY_WINDOW_SDF
 windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslFloat(CITY_LIT_LEVEL * PHOTO_WALL_CELL_MEAN / 255)})), cityC, cityM);
 #endif
@@ -1138,6 +1146,7 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     citySwapUnder: init.citySwapUnder ?? { value: new Float32Array(SWAP_SLOTS) },
     cityUnder: init.cityUnder ?? { value: 0 },
     windowTable: init.windowTable ?? { value: null },
+    ...(windowInsetOn() ? { windowInsetMix } : {}),
     windowSdfMix: init.windowSdfMix ?? { value: 1 },
     cellLodBias: init.cellLodBias ?? { value: 0 },
     cellAniso: init.cellAniso ?? { value: facadeTierAnisoUniform(HIGH_ANISOTROPY).cellAniso },
@@ -1196,7 +1205,7 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
     const own = records ? { ...cityVariantUniforms(variant), ...createFacadeRecordUniforms() } : cityVariantUniforms(variant);
     if (records) recordUniforms = own as unknown as FacadeRecordUniforms;
     const vDecls = records ? RECORD_VERTEX_DECLS : VERTEX_DECLS, vBody = records ? RECORD_VERTEX_BODY : VERTEX_BODY;
-    const fCell = records ? RECORD_FRAGMENT_CELL : FRAGMENT_CELL;
+    const fCell = records ? RECORD_FRAGMENT_CELL : windowInsetGlsl() + FRAGMENT_CELL;
     material.onBeforeCompile = (shader: any) => {
       const v = now(), reflect = reflectOn(v), view = glassViewText(v), debug = glassDebugOn(v), coherent = glassCoherentOn(v);
       const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? (coherent ? GLASS_VIEW_COHERENT_FRAGMENT_DECLS : GLASS_VIEW_FRAGMENT_DECLS) : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : '');
@@ -1321,8 +1330,10 @@ export function setSlotAttributes(THREE: any, geometry: any, slot: MaterialSlot,
     return same;
   }
   geometry.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array(n).fill(layer), 1, false));
-  const tints = new Uint8Array(n * 4);
-  for (let i = 0; i < n; i++) tints.set(tint, i * 4);
+  // One vertex's four bytes as one number: a call a vertex cost a tenth of an arriving model.
+  const tints = new Uint8Array(n * 4), one = new Uint8Array(4);
+  one.set(tint);
+  new Uint32Array(tints.buffer).fill(new Uint32Array(one.buffer)[0]);
   geometry.setAttribute('tint', new THREE.BufferAttribute(tints, 4, true));
   return true;
 }

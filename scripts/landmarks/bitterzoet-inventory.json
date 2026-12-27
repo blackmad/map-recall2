@@ -33,7 +33,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_03-46-32_01091",
-     "how": "cream dormer boxes with glazed fronts in white borders and dark caps"
+     "how": "cream dormers with green sashes cut in"
     },
     {
      "id": "b-doorcase",
@@ -45,7 +45,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_03-46-32_01091",
-     "how": "cream jamb slabs and lintel"
+     "how": "cream surround with a cornice, glazed double doors in it"
     },
     {
      "id": "b-poster",
@@ -55,9 +55,12 @@
       1.4,
       2.8
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "recording_2025-06-16_03-46-32_01091",
-     "how": "black case with a poster panel; poster content changes"
+     "skip": {
+      "reason": "temporary",
+      "note": "a cloth banner hung over the window in 2025; the 2020 and 2022 panoramas show the window itself, which is drawn"
+     }
     }
    ]
   },
@@ -84,7 +87,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002537_pano_0001_001204",
-     "how": "nearbar GL 5x7 runs via venue-kit lettering, black, on the canopy front"
+     "how": "stroke letters, black, standing on the canopy edge"
     },
     {
      "id": "b-canopy",
@@ -108,7 +111,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002537_pano_0001_001204",
-     "how": "black slab with two cream strokes"
+     "how": "black cut-out plaque with three holes"
     },
     {
      "id": "b-arches",
@@ -120,19 +123,19 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002537_pano_0001_001204",
-     "how": "street-front-kit archHead, cream ring, orange tympanum fill (the chequer read as one tone)"
+     "how": "segment-headed openings, five cream wedge stones each, yellow tiled field with red diamonds; the brick ring is not drawn"
     },
     {
      "id": "b-speklagen",
      "kind": "other",
-     "where": "cream speklagen bands every 0.6 m across the red brick upper storeys, broken by the windows",
+     "where": "cream speklagen bands every 0.6 m across the grey-brown brick upper storeys, broken by the windows",
      "approxSizeM": [
       11.6,
       0.1
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002537_pano_0001_001204",
-     "how": "cream slabs 3 cm proud, full width between window zones, in the piers beside the windows"
+     "how": "cream bands 5 cm proud at the eight measured heights"
     },
     {
      "id": "b-cartouche",
@@ -144,7 +147,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002537_pano_0001_001204",
-     "how": "cream slab with a cap"
+     "how": "plain cream shield with a boss"
     },
     {
      "id": "b-pilasters",
@@ -156,7 +159,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002537_pano_0001_001204",
-     "how": "cream slabs and the chamfer face in cream"
+     "how": "banded brick strips and corner, cream on the ground floor"
     },
     {
      "id": "b-cornice",
@@ -209,7 +212,7 @@
    "capturedAt": "2018-05-14",
    "checked": true,
    "items": [],
-   "note": "north-west back on the alley: brick with industrial windows; kept as the 3DBAG shell."
+   "note": "north-west back on the alley: brick with industrial windows; drawn: loading doors, steel door, two rows of lights over them, six wide and four narrow windows."
   },
   {
    "tag": "w04-51",

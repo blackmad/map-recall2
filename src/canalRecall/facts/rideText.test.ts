@@ -44,9 +44,9 @@ function host(extra: Record<string, unknown> = {}): any {
   const self: any = {
     streetKnowledge: new Map(), _facts: buildFactIndex(null), _factRotation: { history: {}, shown: 0, recentKinds: [] },
     _landmarkNotice: null, _normaliseCanalName: (name: string) => name, _rideTextReady: false, vectorMap: {}, raceTime: 5,
-    _ensureLandmarkImage: () => {}, ...extra,
+    _ensureLandmarkImage: () => {}, _releaseLandmarkApproach: () => {}, ...extra,
   };
-  for (const name of ['_showStreetKnowledge', '_showLandmarkNotice', '_withRotatedFact', '_commitFact', '_tellWaitingCard'] as const) {
+  for (const name of ['_showStreetKnowledge', '_showLandmarkNotice', '_withRotatedFact', '_articleFactId', '_commitFact', '_tellWaitingCard'] as const) {
     self[name] = (GameLandmarkRuntime.prototype as any)[name];
   }
   return self;

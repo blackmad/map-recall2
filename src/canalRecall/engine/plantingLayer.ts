@@ -100,7 +100,7 @@ export class PlantingLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.clipFromLocal = new THREE.Matrix4(); this.frustum = new THREE.Frustum(); this.sphere = new THREE.Sphere(); this.tint = new THREE.Color(); this.part.value = new THREE.Vector3(1e9, 1e9, 0);
     this.unregister = opts.sharedFrame?.register('planting', {
-      root: this.scene,
+      root: this.scene, lateRoot: () => this.scene,
       mercatorFromLocal: () => this.transform.elements,
       beforeRender: (ctx: any) => {
         if (!this.index || this.suspended || ctx.zoom < MIN_ZOOM) { this.debug.draws = 0; return false; }
@@ -119,6 +119,8 @@ export class PlantingLayer {
       if (!index) return;
       if (index.version !== 1 || !Array.isArray(index.cells)) throw new Error('Invalid planting index');
       this.index = new Set(index.cells); this.debug.ready = true;
+      // Drawn here, while the game loads: the first bed of a ride held the picture for 0.1 s.
+      leafAtlas();
       this.cameraMap.triggerRepaint?.();
     } catch (error) { console.warn('Planting unavailable.', error); }
   }
