@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Every trivia fact makes sense without its article (2026-12-27)
+
+- **Why:** David asked "what does this mean?" about Leidsegracht 106: "This corner acts as a bookend: during rebuilding, the equally shaky house at number 104 was hung from it". The checks so far asked if a fact was true, never if a visitor could follow it.
+- **Read:** all 5,504 Amsterdam facts. A first reader marked 1,956: an unexplained word or person (583), "it" or "this" pointing at nothing (461), a detail without a point (464), clumsy (231), too much in one sentence (176), an unexplained image (41).
+- **Rewritten:** 1,551, in English and Dutch, with the article beside them, main point first, one to three short sentences. The 175 character limit went to 250: clear comes before short. A second reader compared each with its passage and corrected 167.
+- **Dropped:** 402 bare details (tenders, tonnes of iron, designers' names). No place lost its last story. 5,102 facts remain.
+- **Dutch:** all facts have written Dutch now. Before, 2,075 showed a stiff sentence cut from the article, or English.
+- **More to read:** 189 facts carry `more`, `moreNl` and their passage, in `ride-more.<language>.json`, about 35 kB a language. `rideMoreLoader` fetches a language on the first ask. The button comes with the card that grows.
+- **Guards:** `test:facts-edit` checks length, Dutch for every fact, the years of the longer stories, and that the bookend stays gone.
+
 ## Shorter frames on phones (2026-12-27)
 
 David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.

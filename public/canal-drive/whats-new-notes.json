@@ -2,6 +2,31 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-27",
+      "title": "Stories you can follow",
+      "text": "Every story in the city was read again with one question: would a visitor understand it without the article behind it? About 1,550 were rewritten in plain words, with the main point first and people and old words explained, and about 400 dull details are gone. In Dutch, every story is now properly written.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-clear-stories-before.jpg",
+          "alt": "The card of Leidsegracht 106 says that the corner acts as a bookend and that number 104 was hung from it",
+          "caption": "Leidsegracht 106 — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.695,
+              0.385,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-clear-stories-after.jpg",
+          "alt": "The same card says that number 104 next door was sinking too and was fastened to this house to hold it up",
+          "caption": "Leidsegracht 106 — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "The same place, another story",
       "text": "Streets, bridges and buildings now have more to say when you come back. 752 new stories were written for places that had only one, and each was checked against its source. A street or bridge used to explain its name every time you saw its card; now it does that first, and tells a different story on each later visit.",

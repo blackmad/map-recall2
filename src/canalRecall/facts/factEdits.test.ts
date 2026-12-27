@@ -86,7 +86,7 @@ test('published: every fact is graded, fits a card and has its years from its qu
     assert.ok(!/[ˈˌːɣɑ]|…$|\blit\.$|transl\.$/.test(feature.opening ?? ''), `${feature.name}: pronunciation or a cut sentence: ${feature.opening}`);
     for (const entry of feature.facts) {
       assert.ok(entry.interest, `${feature.name}: not graded: ${entry.text}`);
-      assert.ok(entry.text.length <= 175, `${feature.name}: too long: ${entry.text}`);
+      assert.ok(entry.text.length <= 250, `${feature.name}: too long: ${entry.text}`);
       for (const [year] of entry.text.matchAll(/\b(?:1[0-9]|20)\d\d\b(?!s)/g)) {
         assert.ok(entry.sourceQuote.includes(year) || YEAR_ELSEWHERE.has(`${year} ${feature.name}`), `${feature.name}: ${year} is not in the quote: ${entry.text}`);
       }
@@ -105,6 +105,17 @@ test('published, named regressions: sentences that said something else than thei
     if (!/barberry/.test(origin.en)) continue;
     assert.match(origin.name, /Berberis/, `${origin.name} is not named after the barberry`);
   }
+});
+
+test('published: every fact has written Dutch, and a sentence nobody could follow stays gone', () => {
+  for (const feature of published.features) for (const entry of feature.facts) {
+    assert.ok(entry.textNl, `${feature.name}: no Dutch: ${entry.text}`);
+    assert.ok(entry.textNl.length <= 280, `${feature.name}: Dutch too long: ${entry.textNl}`);
+  }
+  // David on the card of Leidsegracht 106, 27 Dec 2026: "what does this mean?"
+  const texts = published.features.filter((feature) => feature.id === 'building_nl_leidsegracht-106').flatMap((feature) => feature.facts.map((entry) => entry.text));
+  assert.ok(texts.some((text) => text.startsWith('Number 104 next door was sinking too.')));
+  assert.ok(!texts.some((text) => /bookend/.test(text)));
 });
 
 test('published: a street or canal with facts is one whose card asks for them', () => {
