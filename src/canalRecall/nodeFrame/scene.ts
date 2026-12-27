@@ -69,7 +69,7 @@ export type ViewPart = {
   models?: (id: string) => boolean;
   /** Only the draws this accepts, by name (detail, model/<id>, type/<pand>, ground/…). */
   draws?: (name: string) => boolean;
-  /** Drops a draw's samples by world position (metres about lngLat). */
+  /** Drops a draw's samples by world position (metres about lngLat). Where it slices a house, its walls show from inside (`sliced`). */
   cut?: (name: string, x: number, y: number) => boolean;
   /** How far out the city is read, metres. */
   radiusM: number;
@@ -96,6 +96,8 @@ export type NodeFrameResult = {
   probe(x: number, y: number): string | null;
   /** Only the name, by the pixel's place in the image: cheap enough to ask for every pixel. */
   drawnAt(pixel: number): string | null;
+  /** True where a part's cut has opened a house: the back of a wall or roof is seen. */
+  sliced(pixel: number): boolean;
 };
 
 const ms = (t: number) => Math.round(performance.now() - t);
@@ -451,9 +453,11 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   }
   T.models = ms(t);
 
+  const opened = new Set<WorldDraw>();
   if (part) {
     if (part.draws) for (const list of [draws, casters]) list.splice(0, list.length, ...list.filter(d => part.draws!(d.name ?? '')));
     if (part.cut) for (const d of draws) { const own = d.cut, name = d.name ?? '', cut = part.cut; d.cut = own ? (x, y, z) => own(x, y, z) || cut(name, x, y) : (x, y) => cut(name, x, y); }
+    if (part.cut) for (const d of draws) if (d.cull === 'back' && !/^ground\//.test(d.name ?? '')) { d.cull = 'none'; opened.add(d); }
   }
 
   // ---- shadow + raster ------------------------------------------------------------------------------------------
@@ -481,7 +485,15 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
     return `${hit ? `${d.name}/${hit.id}` : d.name ?? '?'} [${corner(0)} | ${corner(1)} | ${corner(2)}] eye z ${eye[2].toFixed(2)}`;
   };
   const drawnAt = (pixel: number) => (image.ids[pixel] < 0 ? null : draws[image.locate(image.ids[pixel])[0]]?.name ?? null);
-  return { image, timings: T, counts: N, probe, drawnAt };
+  const sliced = (pixel: number) => {
+    if (image.ids[pixel] < 0) return false;
+    const [di, tri] = image.locate(image.ids[pixel]), d = draws[di];
+    if (!opened.has(d)) return false;
+    const P = d.positions, [a, b, c] = [0, 1, 2].map(k => d.indices[tri * 3 + k] * 3);
+    const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+    return (uy * vz - uz * vy) * (eye[0] - P[a]) + (uz * vx - ux * vz) * (eye[1] - P[a + 1]) + (ux * vy - uy * vx) * (eye[2] - P[a + 2]) < 0;
+  };
+  return { image, timings: T, counts: N, probe, drawnAt, sliced };
 }
 
 /** The chunk builder's street inputs: routing ways (roads-v2) and the street appearance catalogue, near the view. */

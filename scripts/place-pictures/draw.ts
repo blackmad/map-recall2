@@ -16,6 +16,8 @@ const anchorOf = (m: Model): LngLat | undefined => m.surveyed?.anchor ?? m.insta
 
 interface Road { name?: string; highway?: string; path?: [number, number][]; paths?: [number, number][][] }
 
+/** A sliced house: between the two shades of a tile's sides (sheet.ts). */
+const SLICE = [150, 80, 55];
 const WATER = /water/i, WATER_BLUE = [62, 128, 190];
 
 /** Half a tile's side, metres. */
@@ -109,6 +111,8 @@ export async function placeDrawer(root: string) {
     for (let i = 0; i < ids.length; i++) {
       const k = i * 4;
       if (ids[i] < 0) data[k + 3] = 0;
+      // A house the tile's edge goes through is solid, in the brick of the tile's own sides.
+      else if (part.ground && result.sliced(i)) SLICE.forEach((v, c) => { data[k + c] = v; });
       // Seen from this high the game's canals are nearly black; on a picture this small water has to read as water.
       else if (WATER.test(result.drawnAt(i) ?? '')) WATER_BLUE.forEach((v, c) => { data[k + c] = Math.min(255, v + (data[k + c] - 40) * 0.5); });
     }
@@ -139,7 +143,7 @@ export async function placeDrawer(root: string) {
     };
     // The camera stands on the street and looks at the front, a little from the side. Too far out is drawn again closer.
     let radius = Math.hypot(reach, tall), raise = tall * 0.42, shot = await shoot(at, (front + 180 + TURN) % 360, radius, raise, part);
-    for (let tries = 0; tries < 5; tries++) {
+    for (let tries = 0; tries < 9; tries++) {
       const box = boxOf(shot.data, shot.width, shot.height);
       if (!box) return 'drawn empty';
       const clipped = box.x0 === 0 || box.y0 === 0 || box.x1 === shot.width - 1 || box.y1 === shot.height - 1;

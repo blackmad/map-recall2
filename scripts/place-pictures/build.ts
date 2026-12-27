@@ -47,6 +47,7 @@ async function drawAll() {
       }
     } catch (error) { why = `failed: ${(error as Error).message}`; }
     if (why) { none++; fs.writeFileSync(`${fileOf(place.id)}.none`, why); console.log(`  ${place.id} (${place.name}): ${why}`); }
+    if (process.env.EACH) console.log(`${place.name} ${Date.now() - start} ms, ${Math.round(process.memoryUsage().rss / 1e6)} MB`);
     if (++done % 25 === 0) console.log(`${done}/${mine.length}, ${Math.round((Date.now() - start) / done)} ms each, ${none} without`);
   }
   console.log(`drawn ${done - none} of ${mine.length}`);
