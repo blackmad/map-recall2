@@ -14,7 +14,7 @@ import path from 'node:path';
 import { READ_FRONTS_FILE, isReadFrontsTable } from '../../src/canalRecall/houseLine/readFronts.ts';
 import { formatReadStreet, mirrorStreet, parseReadStreet, type StreetFronts } from '../../src/canalRecall/postwarKit/readStreet.ts';
 import { agreement, type FoundBox } from './endReads.ts';
-import { doubt, fillRows, groundParts, isEndWall, squeeze, squeezed, stairEntrance, streetBalconies, streetFront, streetOpenings, streetStairs, withStreetDoor, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { doubt, fillRows, groundParts, isEndWall, readGround, squeeze, squeezed, stairEntrance, streetBalconies, streetFront, streetOpenings, streetStairs, withStreetDoor, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import { postwarStoreys } from '../../src/canalRecall/look/postwarWindows.ts';
 import { frontWall, isMirrored, streetTwin } from './streetTwins.ts';
 import type { StreetWall } from './street-walls-list.ts';
@@ -41,7 +41,7 @@ for (const { pand, front } of json<{ fronts: { pand: string; front: string }[] }
 
 type Cut = StreetCut & { of: string; a: { x: number; y: number }; b: { x: number; y: number } };
 const flats = path.join(OUT, 'flats'), ground = json<{ garages: { pand: string; at: number; hex: string }[]; entrances: { pand: string; at: number }[] }>(path.join(import.meta.dirname, 'street-ground.json'));
-const boxes = new Map(lines<{ id: string; boxes: FoundBox[] }>(/^street-photos-boxes-\d+\.jsonl$/).map(b => [b.id, b.boxes])), answers = new Map<string, CutAnswer>();
+const boxes = new Map(lines<{ id: string; boxes: FoundBox[] }>(/^street-photos(-\d+)?-boxes-\d+\.jsonl$/).map(b => [b.id, b.boxes])), answers = new Map<string, CutAnswer>();
 for (const set of fs.readdirSync(flats).filter(f => fs.existsSync(path.join(flats, f, 'answers-agy.json')))) for (const [key, a] of Object.entries(json<Record<string, CutAnswer>>(path.join(flats, set, 'answers-agy.json')))) answers.set(key, a);
 const photos = new Map<string, Cut[]>();
 for (const cut of json<Cut[]>(path.join(flats, 'cuts.json'))) photos.set(cut.of, [...(photos.get(cut.of) ?? []), cut]);
@@ -63,15 +63,17 @@ for (const [pand, cuts] of photos) {
   const seen = streetOpenings(cuts, key => boxes.get(key));
   if (typeof seen === 'string') { doubtful(pand, seen); continue; }
   const stairs = streetStairs(cuts, answers), mine = (l: { pand: string }) => l.pand === pand;
-  const parts = groundParts(fillRows(seen), { garages: ground.garages.filter(mine), entrances: ground.entrances.filter(mine) });
+  const sides = cuts.map(c => answers.get(c.key)!.side);
+  if (sides.includes('covered')) { doubtful(pand, 'covered'); continue; }
+  const low = readGround(fillRows(seen), cuts, answers), parts = low ?? groundParts(fillRows(seen), { garages: ground.garages.filter(mine), entrances: ground.entrances.filter(mine) });
   const why = doubt(parts.openings, wall.topM, cuts.flatMap(c => answers.get(c.key)!.hidden ?? []));
   if (why) { doubtful(pand, why); continue; }
   const k = squeeze(parts.openings, wall.topM);
   if (k === null) { doubtful(pand, 'lower in the game'); continue; }
-  const balconies = streetBalconies(cuts, answers), end = isEndWall(parts.openings, balconies, lenM);
+  const balconies = streetBalconies(cuts, answers), end = sides.some(q => q === 'end' || q === 'back') || isEndWall(parts.openings, balconies, lenM);
   // Homes on both sides of a stair have more than this.
-  if (end && stairs.length) { doubtful(pand, 'windows missed'); continue; }
-  const read = streetFront(lenM, end ? parts.openings : withStreetDoor(stairEntrance(parts.openings, stairs), stairs, lenM, parts.garages), balconies, stairs, parts.garages);
+  if (stairs.length && isEndWall(parts.openings, balconies, lenM)) { doubtful(pand, 'windows missed'); continue; }
+  const read = streetFront(lenM, end || low ? parts.openings : withStreetDoor(stairEntrance(parts.openings, stairs), stairs, lenM, parts.garages), balconies, stairs, parts.garages);
   const text = formatReadStreet(squeezed(read, k));
   if (!parseReadStreet(text)) { doubtful(pand, 'nothing that can be drawn'); continue; }
   fronts.set(pand, { wall, text: text.replace('@0', ''), end });
@@ -80,7 +82,7 @@ console.log(`${fronts.size} fronts read, ${[...fronts.values()].filter(f => f.en
 
 const table: StreetFronts = { designs: [], pands: {} }, designs = new Map<string, number>(), counts = { stairs: 0, balconies: 0 };
 const design = (text: string) => designs.get(text) ?? (designs.set(text, table.designs.push(text) - 1), designs.get(text)!);
-// An end wall is one flat's own: a flat like it elsewhere may have its front there.
+// An end wall or a garden side is one flat's own: a flat like it elsewhere may have its front there.
 const same: number[] = [], reads = [...fronts.values()].filter(f => !f.end).map(f => f.wall), all = [...pands.values()].flat();
 const hand = (read: StreetWall, wall: StreetWall) => { const near = all.filter(w => Math.hypot(w.left.x - wall.left.x, w.left.y - wall.left.y) < 80 || Math.hypot(w.left.x - read.left.x, w.left.y - read.left.y) < 80); return isMirrored(read, wall, near); };
 const parsed = (id: string) => parseReadStreet(fronts.get(id)!.text.replace(' ', '@0 '))!;

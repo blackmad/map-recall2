@@ -9,7 +9,9 @@ export type StreetCut = { key: string; s0: number; s1: number; front: number; to
 const RULER_PX = 34;
 const heightAt = (cut: StreetCut, y: number) => Math.max(0, (y / 100 * (cut.top * cut.px + RULER_PX) - RULER_PX) / cut.px);
 /** What the balcony reader says of one photo: places in hundredths of its width and height. */
-export type CutAnswer = { key: string; balconies: { kind: 'out' | 'in' | 'both' | 'gallery' | 'rail'; x: [number, number]; y: [number, number]; front: string; colour: string; sure: number }[]; stairs: { x: [number, number]; y: [number, number] }[]; storeys: number; hidden: string | null };
+export type CutAnswer = { key: string; balconies: { kind: 'out' | 'in' | 'both' | 'gallery' | 'rail'; x: [number, number]; y: [number, number]; front: string; colour: string; sure: number }[]; stairs: { x: [number, number]; y: [number, number] }[]; storeys: number; hidden: string | null;
+  /** Read from the second batch of photos on: what the wall is, its street doors, and its garage and storage doors. */
+  side?: 'front' | 'back' | 'end' | 'covered'; doors?: { x: [number, number]; y: [number, number] }[]; garages?: { x: [number, number]; y: [number, number]; colour: string }[] };
 
 const median = (v: number[]) => { const s = [...v].sort((p, q) => p - q); return s[s.length >> 1]; };
 const overlap = (p: { a0: number; a1: number }, q: { a0: number; a1: number }) => Math.min(p.a1, q.a1) - Math.max(p.a0, q.a0);
@@ -103,6 +105,37 @@ export function groundParts(openings: readonly EndOpening[], read: GroundRead): 
     else out.push(o);
   }
   return { openings: out, garages };
+}
+
+/** Narrower solid doors are storage doors: a door, not a garage (m). Doors are drawn this wide and high at most. */
+const GARAGE_MIN_M = 1.5, DOOR_WIDE_M = 1.3, DOOR_HIGH_M = 2.6, GARAGE_HIGH_M = 3.2;
+/** The street storey as the second reader saw it: its doors and garages take the place of the windows found there; null when no photo was read for them. */
+export function readGround(openings: readonly EndOpening[], cuts: readonly StreetCut[], answers: ReadonlyMap<string, CutAnswer>): { openings: EndOpening[]; garages: GarageDoor[] } | null {
+  if (!cuts.every(c => answers.get(c.key)?.doors)) return null;
+  const front = cuts[0].front, garages: GarageDoor[] = [], doors: EndOpening[] = [];
+  const spans = <T extends { x: [number, number]; y: [number, number] }>(cut: StreetCut, list: readonly T[]) => list.flatMap(o => {
+    // Cut by the photo's own edge: the next photo has it whole.
+    if ((o.x[0] < 1 && cut.s0 > 0) || (o.x[1] > 99 && cut.s1 < front)) return [];
+    const at = (x: number) => cut.s0 + x / 100 * (cut.s1 - cut.s0), a0 = Math.max(0.06, at(o.x[0])), a1 = Math.min(front - 0.06, at(o.x[1]));
+    return at((o.x[0] + o.x[1]) / 2) > 0 && at((o.x[0] + o.x[1]) / 2) < front && a1 - a0 > 0.5 && heightAt(cut, o.y[0]) < 1.6 ? [{ o, a0, a1, headM: heightAt(cut, o.y[1]) }] : [];
+  });
+  const free = (q: { a0: number; a1: number }) => [...garages, ...doors].every(p => overlap(p, q) < 0.3 * Math.min(p.a1 - p.a0, q.a1 - q.a0));
+  for (const cut of cuts) for (const { o, a0, a1, headM } of spans(cut, answers.get(cut.key)!.garages ?? [])) {
+    if (a1 - a0 < GARAGE_MIN_M || headM < 1.7 || !free({ a0, a1 })) continue;
+    garages.push({ a0, a1, headM: Math.min(GARAGE_HIGH_M, headM), hex: /^#[0-9a-f]{6}$/i.test(o.colour) ? o.colour.toLowerCase() : '#6b7074' });
+  }
+  for (const cut of cuts) for (const { a0, a1, headM } of [...spans(cut, answers.get(cut.key)!.doors!), ...spans(cut, (answers.get(cut.key)!.garages ?? []).filter(g => (g.x[1] - g.x[0]) / 100 * (cut.s1 - cut.s0) < GARAGE_MIN_M))]) {
+    const at = (a0 + a1) / 2, half = Math.min(DOOR_WIDE_M, a1 - a0) / 2, door: EndOpening = { a0: at - half, a1: at + half, sillM: 0, headM: Math.min(DOOR_HIGH_M, Math.max(2, headM)), door: true };
+    if (headM > 1.6 && free(door)) doors.push(door);
+  }
+  const parts = [...garages, ...doors];
+  // What is left of a window beside a door: the side light of an entrance.
+  const left = openings.filter(o => !(o.door && o.sillM < 0.3)).flatMap(o => {
+    let rest: EndOpening[] = [o];
+    for (const p of parts) if (o.sillM < p.headM - 0.3) rest = rest.flatMap(r => overlap(p, r) <= 0.05 ? [r] : [{ ...r, a1: p.a0 - 0.05 }, { ...r, a0: p.a1 + 0.05 }].filter(q => q.a1 - q.a0 > 0.35));
+    return rest;
+  });
+  return { openings: [...left, ...doors], garages };
 }
 
 /** One front from its windows, balconies and stair strips: nothing stands behind the glass of a stair. */

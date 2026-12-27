@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, stairEntrance, squeeze, squeezed, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, readGround, stairEntrance, squeeze, squeezed, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import type { FoundBox } from './endReads.ts';
 
 /** Two photos of a 14 m front, 17 m high, 60 pixels a metre, that share the metres 6 to 8. */
@@ -55,4 +55,15 @@ test('the wide opening under the stair glass is the entrance, a window beside it
   assert.equal(out.filter(o => o.door).length, 1);
   near(out[0].a0, 6); near(out[0].a1, 7);
   assert.equal(out.length, 4);
+});
+
+test('read doors and garages take the place of the windows found there', () => {
+  const cut = { key: 'k', s0: -1, s1: 11, front: 10, top: 14, px: 60 }, x = (m: number) => (m + 1) / 12 * 100;
+  const answer = { key: 'k', balconies: [], stairs: [], storeys: 4, hidden: null, side: 'front' as const, doors: [{ x: [x(4), x(5)] as [number, number], y: [4, 19] as [number, number] }],
+    garages: [{ x: [x(6), x(8.5)] as [number, number], y: [4, 19] as [number, number], colour: '#2F4A38' }, { x: [x(9), x(9.9)] as [number, number], y: [4, 19] as [number, number], colour: '#2f4a38' }] };
+  const windows = [{ a0: 6, a1: 8.5, sillM: 0.1, headM: 2.3 }, { a0: 3, a1: 5, sillM: 0.1, headM: 2.4 }, { a0: 1, a1: 3, sillM: 4, headM: 5.5 }], out = readGround(windows, [cut], new Map([['k', answer]]))!;
+  assert.deepEqual(out.garages.map(g => g.hex), ['#2f4a38']);
+  assert.equal(out.openings.filter(o => o.door).length, 2);
+  assert.deepEqual(out.openings.filter(o => !o.door).map(o => +(o.a1 - o.a0).toFixed(2)), [0.95, 2]);
+  assert.equal(readGround(windows, [cut], new Map([['k', { ...answer, doors: undefined }]])), null);
 });
