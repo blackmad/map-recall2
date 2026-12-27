@@ -1,0 +1,65 @@
+969 decks, 2388 pieces, 110 cells
+streets and paths under a deck with something across the rider: 57 of 2388 | rail 35 of 1227, road 22 of 1161 | inside the ring 32 of 960 | street 13 of 829, cycleway 6 of 727, foot 24 of 552, motorway 14 of 280
+lifted over 2 m onto the deck above: 4
+  lift 3.4 m footway  w1566811032@4.95999,52.31789 measured-457960767-0
+  lift 3.1 m cycleway  w984726151@4.96995,52.38113 measured-31907396-0
+  lift 3.3 m secondary Zuiderzeeweg w984726155@4.97002,52.38112 measured-7040622-2
+  lift 2.7 m unclassified Lange Stammerdijk w741044820@4.99709,52.31751 measured-455563529-1
+  ring road motorway Westrandweg w221381761@4.84681,52.39909 measured-130106320-0: deckBody from 0.4 over 98.5 of 115 m, deckTop from 0.4 over 94.5 of 115 m
+  ring rail busway  w143073718@4.90370,52.37776 L0004.d47879cf7539485bb42b56e01a936903: deckBody from 1.3 over 40.5 of 71 m
+  ring rail pedestrian Tussen de Bogen w165287170@4.88653,52.38436 L0004.94e58b74a0f3488288dc439671a77e17: deckBody from 0.4 over 35.5 of 265 m
+  ring rail busway Carrascoplein w191467396@4.83893,52.38763 G0363.9f45132ddc0b4714b37acd84db067eb7: cycle from 2.2 over 6.5 of 21 m, paving from 1.3 over 11.0 of 21 m, deckBody from 1.1 over 14.0 of 21 m, deckTop from 0.4 over 14.5 of 21 m
+  ring rail pedestrian Tussen de Bogen w165287170@4.88827,52.38338 L0004.aa685ce66b275021e05332a1e90aa57e: deckBody from 0.4 over 11.5 of 58 m
+  ring rail busway Carrascoplein w138353908@4.83893,52.38773 G0363.9f45132ddc0b4714b37acd84db067eb7: paving from 1.3 over 3.0 of 20 m, deckBody from 1.1 over 5.5 of 20 m, deckTop from 0.4 over 6.0 of 20 m
+  ring rail footway  w800477430@4.86907,52.33862 L0004.2b997879f27943f0a846a79616f443f9: deckBody from 2.3 over 6.0 of 9 m
+  ring rail footway  w222388937@4.93055,52.36053 L0004.7531d10d6104415982dfd756c5789e11: paving from 0.4 over 2.0 of 15 m, deckBody from 0.4 over 6.0 of 15 m
+  ring road secondary Europaboulevard w1240855530@4.89132,52.33722 europaboulevard-ring-decks: deckTop from 0.4 over 5.5 of 19 m
+  ring road path  w1322358847@4.93300,52.40277 measured-7042880-0: land from 0.4 over 0.5 of 7 m, paving from 0.4 over 4.5 of 7 m
+  ring rail footway  w184282701@4.85706,52.33837 L0004.f6c44fdd72da4bf79a0a6cea2bdf8da5: deckBody from 0.4 over 4.0 of 4 m
+  ring rail footway  w475561914@4.85714,52.33839 L0004.f6c44fdd72da4bf79a0a6cea2bdf8da5: deckBody from 0.4 over 4.0 of 9 m
+  ring road secondary Zuiderzeeweg w984726155@4.97002,52.38112 measured-7040622-2: land from 0.4 over 1.5 of 5 m, asphalt from 1.2 over 4.0 of 5 m, deckBody from 0.9 over 4.0 of 5 m, deckTop from 1.0 over 4.0 of 5 m
+  ring rail busway Carrascoplein w138353894@4.83892,52.38784 G0363.9f45132ddc0b4714b37acd84db067eb7: paving from 0.4 over 2.5 of 22 m, deckBody from 1.1 over 3.5 of 22 m, deckTop from 1.4 over 2.5 of 22 m
+  ring road secondary Amstelveenseweg w207001194@4.85741,52.33877 amstelveenseweg-ring-decks: asphalt from 0.4 over 2.5 of 5 m, deckTop from 0.4 over 3.5 of 5 m
+  ring rail pedestrian Tussen de Bogen w165287369@4.88540,52.38481 L0004.94e58b74a0f3488288dc439671a77e17: deckBody from 0.4 over 3.0 of 54 m
+  ring rail service  w1389653794@4.92893,52.37369 L0004.27e512412a941c4ce0630b29a8c0be77: deckBody from 0.4 over 2.5 of 11 m, ballast from 0.4 over 2.0 of 11 m, track from 0.4 over 3.0 of 11 m
+  ring rail footway  w184282711@4.85705,52.33839 L0004.f6c44fdd72da4bf79a0a6cea2bdf8da5: deckBody from 0.4 over 3.0 of 3 m
+  ring road motorway_link Ringweg-West w1539432831@4.84056,52.34332 overschiestraat-underpass: land from 0.4 over 2.5 of 26 m, paving from 0.4 over 2.0 of 26 m, deckBody from 0.4 over 2.0 of 26 m
+  ring road motorway Ringweg-West w7381785@4.84088,52.34335 overschiestraat-underpass: land from 0.4 over 2.5 of 33 m, asphalt from 0.4 over 1.0 of 33 m, paving from 0.4 over 1.5 of 33 m, deckBody from 0.4 over 2.0 of 33 m
+  ring road motorway_link Ringweg-West w7381788@4.84066,52.34331 overschiestraat-underpass: land from 0.4 over 2.5 of 27 m, asphalt from 0.4 over 0.5 of 27 m, paving from 0.4 over 2.0 of 27 m, deckBody from 0.4 over 2.5 of 27 m
+  ring rail footway  w184282702@4.85706,52.33839 L0004.f6c44fdd72da4bf79a0a6cea2bdf8da5: deckBody from 0.4 over 2.5 of 2 m
+  ring road motorway_link Ringweg-West w7381783@4.84107,52.34335 overschiestraat-underpass: land from 0.4 over 2.0 of 32 m, paving from 1.4 over 2.0 of 32 m, deckBody from 0.4 over 2.0 of 32 m
+  ring road motorway Ringweg-West w7381798@4.84126,52.34336 overschiestraat-underpass: land from 0.4 over 2.0 of 33 m, asphalt from 0.4 over 0.5 of 33 m, paving from 0.4 over 2.0 of 33 m, deckBody from 0.4 over 2.0 of 33 m
+  ring road motorway_link Ringweg-West w39502706@4.84145,52.34338 overschiestraat-underpass: land from 0.4 over 1.5 of 29 m, paving from 0.4 over 1.5 of 29 m, deckBody from 0.4 over 2.0 of 29 m
+  ring road cycleway  w984726151@4.96995,52.38113 measured-31907396-0: cycle from 1.5 over 1.5 of 5 m, deckBody from 1.1 over 2.0 of 5 m, deckTop from 1.3 over 2.0 of 5 m
+  ring road motorway_link Ringweg-West w293658316@4.84964,52.40146 measured-221381760-0: asphalt from 2.4 over 0.5 of 2 m, deckBody from 2.1 over 1.5 of 2 m, deckTop from 2.3 over 1.0 of 2 m
+  ring rail footway  w183553923@4.89054,52.33687 L0004.da73e428ba184598a61c8e977076c26e: paving from 0.4 over 1.0 of 32 m, kerb from 0.4 over 1.0 of 32 m, paint from 0.4 over 1.0 of 32 m
+  ring rail footway  w441081328@4.85808,52.33844 L0004.f6c44fdd72da4bf79a0a6cea2bdf8da5: paving from 0.4 over 1.0 of 11 m
+  ring road secondary Amstelveenseweg w738588253@4.85744,52.33776 amstelveenseweg-ring-decks: deckTop from 2.4 over 1.0 of 16 m
+  ring road cycleway  w1279692698@4.96838,52.37968 measured-31907396-1: deckTop from 0.4 over 1.0 of 6 m
+  ring road path  w1087506441@4.96971,52.38084 measured-31907396-0: quay from 0.4 over 0.5 of 8 m
+  out  rail motorway_link  w7047888@4.92831,52.33179 L0004.b8581bb554214dca90cbdb510f2528f9: deckBody from 0.9 over 38.5 of 60 m, ballast from 2.2 over 19.0 of 60 m, track from 2.3 over 10.0 of 60 m
+  out  rail motorway_link  w761458301@4.92773,52.33239 L0004.b8581bb554214dca90cbdb510f2528f9: deckBody from 1.3 over 35.5 of 64 m
+  out  road footway  w1387877850@4.95707,52.32371 auto-gooiseweg-3878-5124: asphalt from 2.3 over 6.5 of 20 m, paving from 0.4 over 1.5 of 20 m, deckBody from 1.7 over 11.5 of 20 m, deckTop from 2.2 over 7.5 of 20 m
+  out  rail motorway  w243556323@5.00893,52.32792 L0004.1b25c0c00585715ae0630b29a8c06f74: deckBody from 2.1 over 10.0 of 36 m
+  out  rail footway  w677481964@4.86885,52.32926 G0363.0c2614334053432c9f0f67422e4d8b2f: paving from 0.4 over 7.0 of 9 m, gravel from 1.0 over 9.0 of 9 m, deckBody from 0.4 over 9.0 of 9 m, ballast from 1.6 over 8.5 of 9 m, track from 2.0 over 3.0 of 9 m
+  out  rail footway  w677481966@4.86886,52.32902 G0363.0c2614334053432c9f0f67422e4d8b2f: deckBody from 0.4 over 1.0 of 9 m, ballast from 0.4 over 9.0 of 9 m, track from 0.7 over 2.5 of 9 m
+  out  rail footway  w182187733@4.98757,52.29632 G0363.977450ffb831431aa8190ab01c01e8ad: deckBody from 0.4 over 8.5 of 15 m
+  out  rail footway  w777304341@4.95497,52.33012 L0004.89986015faa74138825213569d6b6ada: deckBody from 1.5 over 8.5 of 11 m
+  out  rail path  w222387684@4.94580,52.32659 G0363.94a9a8a990484a38a1eac24a5df74888: deckBody from 0.6 over 8.0 of 19 m
+  out  road unclassified Lange Stammerdijk w741044820@4.99709,52.31751 measured-455563529-1: deckTop from 0.4 over 2.0 of 8 m, deckBody from 2.1 over 8.0 of 8 m
+  out  rail motorway_link  w7047888@4.92816,52.33179 G0363.c6e06bca2da84ce9860a9975c8b691b5: deckBody from 0.9 over 7.5 of 7 m, ballast from 2.2 over 7.0 of 7 m, track from 2.3 over 4.5 of 7 m
+  out  rail motorway_link  w761458301@4.92760,52.33227 G0363.c6e06bca2da84ce9860a9975c8b691b5: deckBody from 2.1 over 6.0 of 6 m
+  out  rail motorway_link  w7047888@4.92851,52.33178 G0363.b28da15abab44b1eba0094a4456718e8: deckBody from 1.8 over 5.5 of 7 m
+  out  rail unclassified Oeverlandenweg w35952604@4.82164,52.33853 L0004.b3ba9574d7784f88885b3d8bd56f7be1: paving from 2.3 over 5.5 of 28 m, deckBody from 1.6 over 5.5 of 28 m, deckTop from 1.9 over 5.5 of 28 m
+  out  road unclassified Oeverlandenweg w35952604@4.82164,52.33861 auto-nieuwe-haagseweg-5326-3466: paving from 2.3 over 5.5 of 12 m, deckBody from 1.6 over 5.5 of 12 m, deckTop from 1.9 over 5.5 of 12 m
+  out  rail footway  w1180017313@4.95486,52.33007 L0004.89986015faa74138825213569d6b6ada: deckBody from 2.1 over 5.0 of 21 m
+  out  rail footway  w1180017312@4.95501,52.33008 L0004.89986015faa74138825213569d6b6ada: deckBody from 1.5 over 4.5 of 5 m
+  out  rail footway  w1322944000@4.83403,52.35685 L0004.b02312f03f9140fb8747244e17cfad8c: furniture from 0.4 over 2.5 of 24 m
+  out  rail cycleway Nieuwe Meerpad w48798133@4.82843,52.33875 L0004.6f1643ecd33e4046958a273ac1032fd7: deckBody from 2.3 over 2.0 of 6 m
+  out  rail cycleway  w181919393@4.98191,52.29631 G0363.7f312eaa22c34469915c70811f456d1b: deckBody from 2.3 over 1.0 of 9 m
+  out  rail path  w439866038@4.98215,52.29632 G0363.7f312eaa22c34469915c70811f456d1b: deckBody from 2.4 over 1.0 of 10 m
+  out  rail footway  w1549622332@4.98185,52.29631 G0363.7f312eaa22c34469915c70811f456d1b: deckBody from 2.4 over 1.0 of 9 m
+  out  road cycleway  w188034636@4.71943,52.43133 measured-188034624-0: paving from 0.4 over 1.0 of 8 m
+  out  road cycleway Holterbergweg w180473869@4.93599,52.31236 auto-burgemeester-stramanweg-2451-6379: quay from 0.4 over 0.5 of 31 m
+  out  road primary Holterbergweg w477892523@4.93617,52.31241 auto-burgemeester-stramanweg-2451-6379: quay from 0.4 over 0.5 of 31 m
+done
