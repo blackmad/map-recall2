@@ -7,7 +7,8 @@ import { gunzipSync } from 'node:zlib';
 import type { MeshArrays } from './drape.js';
 import { buildCell, layersAt } from './groundCell.js';
 import { GroundStore, toLocal } from './groundStore.js';
-import { dropCliffs, sealUnderDeck, SINK_M } from './underDeckSeal.js';
+import { STEEP_DEG } from './groundSurvey.js';
+import { CRUMB_DEG, dropCliffs, sealUnderDeck, SINK_M } from './underDeckSeal.js';
 
 const flat = (pos: number[], idx: number[]): MeshArrays => ({ positions: pos, uvs: new Array(pos.length / 3 * 2).fill(0), indices: idx });
 
@@ -40,6 +41,9 @@ test('what a cliff leaves goes when it hangs in the air, and stays where it lies
   assert.equal(before.paving!.indices.length, 0, 'without the ground everything went');
   const now = paving(); assert.equal(dropCliffs(now, () => true, undefined, () => 0), 2);
   assert.deepEqual(Array.from(now.paving!.indices), [1, 3, 4]);
+  // On a bank it is the cliff's own foot, though it lies on the ground: it goes.
+  const bank = paving(); assert.equal(dropCliffs({ paving: { ...bank.paving!, positions: Array.from(bank.paving!.positions, (v, i) => i === 11 ? -0.3 : v) } }, () => true, undefined, x => x > 1 ? -0.3 : 0), 3);
+  assert.equal(CRUMB_DEG, STEEP_DEG);
 });
 
 test('the Westerdokskade path is red and whole from the Westerdok to the Korte Prinsengracht', { timeout: 240_000 }, async () => {

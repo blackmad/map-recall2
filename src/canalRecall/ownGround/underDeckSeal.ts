@@ -117,9 +117,10 @@ function triHeight(s: readonly number[], x: number, y: number): number {
   return u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6 ? NaN : s[2] * u + s[5] * v + s[8] * (1 - u - v);
 }
 
-/** What a dropped cliff leaves of its edge goes with it up to this area (plan), m2; not what lies on the ground, within CRUMB_LIES_M of it. */
+/** What a dropped cliff leaves of its edge goes with it up to this area (plan), m2; not what lies on the ground, within CRUMB_LIES_M of it,
+ * and is flat: steeper than CRUMB_DEG (the survey's own limit for a street, groundSurvey.ts STEEP_DEG) it is the cliff's own foot. */
 const CRUMB_M2 = 4;
-export const CRUMB_LIES_M = 0.3;
+export const CRUMB_LIES_M = 0.3, CRUMB_DEG = 12;
 /** A street triangle rising more than this, metres, and steeper than CLIFF_NZ (its normal's vertical part: 60 degrees) is no street. */
 export const CLIFF_M = 1.2, CLIFF_NZ = 0.5;
 /** A kerb face no taller than this, metres, up on a deck is that deck's kerb, also where its line runs on down a cliff. */
@@ -159,7 +160,8 @@ export function dropCliffs(built: Record<string, MeshArrays | undefined>, noted:
           for (let k = 0; k < 3; k++) for (const o of all.get(corner(ix[t * 3 + k]))!) if (!seen[o]) { seen[o] = 1; part.push(o); }
         }
         // 3 m2 of footway beside a bridge's end lay on the street and went with the cliff behind it (52.350662, 4.766659).
-        const lies = (t: number) => !!ground && [0, 1, 2].every(k => { const q = ix[t * 3 + k] * 3; return Math.abs(p[q + 2] - ground(p[q], p[q + 1])) <= CRUMB_LIES_M; });
+        const flat = (t: number) => { const [a, b, c] = [ix[t * 3] * 3, ix[t * 3 + 1] * 3, ix[t * 3 + 2] * 3], ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2], vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2]; return Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz) < Math.tan(CRUMB_DEG * Math.PI / 180) * Math.abs(ux * vy - uy * vx); };
+        const lies = (t: number) => !!ground && flat(t) && [0, 1, 2].every(k => { const q = ix[t * 3 + k] * 3; return Math.abs(p[q + 2] - ground(p[q], p[q + 1])) <= CRUMB_LIES_M; });
         if (area < CRUMB_M2) for (const t of part) if (!lies(t)) steep[t] = 2;
       }
     }

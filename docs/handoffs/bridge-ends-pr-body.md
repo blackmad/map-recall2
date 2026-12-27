@@ -35,7 +35,7 @@ This also holds the one commit of `claude/deck-edges-20261225`: a square loads t
 **Counters over their limit: 32, against 42 on `main`.** No limit is raised. Fifteen that fail on `main` pass here. Five fail here and not on `main`:
 
 - -10_-3 deckless 580 (limit 576), -5_-4 deckless 862 (857), -4_-4 loose fragments 185 (179) and 4_-6 red 5 (0). PRs 907 and 935 change how the counter judges these four. They have to reach `main` first, or this PR fails on them.
-- -10_-3 loose fragments 51 (46). Repaired after this count: 3 m² of footway beside a bridge's end was dropped with the steep piece behind it (52.350662, 4.766659). Counted on eight squares with and without the repair, it goes from 51 to 48, as on `main`. Loose fragments also fall in 3_-8 (77 to 69), 5_-8 (15 to 7), 10_-5 (58 to 55) and -4_-4 (by 5). "Too steep" rises by 1 to 3 m² in five of them.
+- -10_-3 loose fragments 51 (46). Repaired after this count: 3 m² of footway beside a bridge's end was dropped with the steep piece behind it (52.350662, 4.766659). Counted on eight squares, it goes from 51 to 48, as on `main`. Loose fragments also fall in 1_-3 (44 to 38), 5_-8 (15 to 11), 3_-8 (77 to 74) and 2_-4 (84 to 82).
 
 ## Rules added
 
@@ -43,7 +43,7 @@ This also holds the one commit of `claude/deck-edges-20261225`: a square loads t
 - A bridge's own footway goes on over up to 2.5 m that nobody mapped, up to its bridge.
 - Between two ramps side by side the ground slopes evenly from one road to the other. A ramp meets its own bridge. One that starts more than 0.6 m below it, or has no bridge end within 5 m to check it by, does not count for its neighbour.
 - Two tunnel cuts stay apart where a road lies more than 0.8 m lower between them.
-- Where a steep piece of street between a deck and the ground is dropped, its small remains go too, except what lies on the ground.
+- Where a steep piece of street between a deck and the ground is dropped, its small remains go too, except what lies on the ground and slopes less than 12°.
 - Under a bridge, the ground for a rider is the street below, also right beside a tunnel's mouth.
 
 ## Not good yet
@@ -72,6 +72,7 @@ Bundles are rebuilt and `bundles-fresh` is green (dcd11177b).
 ## Before merging
 
 - [ ] PRs 907 and 935 on `main`, `main` merged in, the bundles rebuilt, and -10_-3, -5_-4, -4_-4 and 4_-6 counted again.
+- [ ] `check:viaducts --registered-only` run again after `main` is merged in (the edge limits were lowered on this branch).
 - [ ] The two What's New pictures on `main` of the screenshots repository. They are on its branch `claude/bridge-ends-20261225`; without them the note shows no pictures.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
