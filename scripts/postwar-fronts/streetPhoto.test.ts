@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, readGround, stairEntrance, squeeze, squeezed, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, readGround, stairEntrance, squeeze, squeezed, withoutCanopies, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import type { FoundBox } from './endReads.ts';
 
 /** Two photos of a 14 m front, 17 m high, 60 pixels a metre, that share the metres 6 to 8. */
@@ -66,4 +66,18 @@ test('read doors and garages take the place of the windows found there', () => {
   assert.equal(out.openings.filter(o => o.door).length, 2);
   assert.deepEqual(out.openings.filter(o => !o.door).map(o => +(o.a1 - o.a0).toFixed(2)), [0.95, 2]);
   assert.equal(readGround(windows, [cut], new Map([['k', { ...answer, doors: undefined }]])), null);
+});
+
+test('a low slab wider than the balconies over it is a canopy, a lone balcony over the door stays', () => {
+  const door = { a0: 4, a1: 5, sillM: 0, headM: 2.3, door: true }, slab = { a0: 1, a1: 9, deckM: 2.8, front: 'panel' as const, hex: '#ffffff' }, over = { ...slab, a0: 3, a1: 6, deckM: 5.8 };
+  assert.deepEqual(withoutCanopies([slab, over], [door]), [over]);
+  assert.deepEqual(withoutCanopies([slab], [door]), [slab]);
+  assert.deepEqual(withoutCanopies([slab, over], []), [slab, over]);
+});
+
+test('a door behind a hedge shows only its upper part and still reaches the ground', () => {
+  const cut = { key: 'k', s0: -1, s1: 9, front: 8, top: 11, px: 60 }, y = (m: number) => (m * 60 + 34) / (11 * 60 + 34) * 100, pair = (a: number, b: number) => [a, b] as [number, number];
+  const answer = (hidden: string | null) => new Map([['k', { key: 'k', balconies: [], stairs: [], storeys: 3, hidden, side: 'front' as const, garages: [], doors: [{ x: pair(40, 50), y: pair(y(1.8), y(2.6)) }] } as unknown as CutAnswer]]);
+  assert.equal(readGround([], [cut], answer('lower part behind a hedge'))!.openings[0].sillM, 0);
+  assert.equal(readGround([], [cut], answer(null))!.openings.length, 0);
 });

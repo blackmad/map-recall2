@@ -79,6 +79,17 @@ export function streetBalconies(cuts: readonly StreetCut[], answers: ReadonlyMap
   });
 }
 
+/** A canopy's slab hangs this close over the door's head (m), and is this much wider than the balconies over it. */
+const CANOPY = { overM: 1.1, wider: 1.4 } as const;
+/** Without the slab over the entrance that the reader took for the lowest balcony; one with no balcony over it is a balcony. */
+export function withoutCanopies(balconies: readonly ReadBalcony[], openings: readonly EndOpening[]): ReadBalcony[] {
+  return balconies.filter(b => {
+    if (!openings.some(o => o.door && o.sillM < 0.3 && overlap(o, b) > 0.4 && b.deckM > o.headM - 0.3 && b.deckM < o.headM + CANOPY.overM)) return true;
+    const above = balconies.filter(q => q.deckM > b.deckM + 1.5 && overlap(q, b) > 0.3);
+    return !above.length || b.a1 - b.a0 < CANOPY.wider * Math.max(...above.map(q => q.a1 - q.a0));
+  });
+}
+
 /** A strip of stair glass is this wide and at least this high (m). */
 const STRIP = { minM: 0.4, maxM: 3.2, highM: 2.2 } as const;
 export function streetStairs(cuts: readonly StreetCut[], answers: ReadonlyMap<string, CutAnswer>): StairStrip[] {
@@ -107,17 +118,21 @@ export function groundParts(openings: readonly EndOpening[], read: GroundRead): 
   return { openings: out, garages };
 }
 
+/** Is something standing before the street storey, as the balcony reader put it? */
+export const footHidden = (hidden: readonly string[]) => hidden.some(h => /ground|lower|bottom|fence|hedge|bush/i.test(h));
 /** Narrower solid doors are storage doors: a door, not a garage (m). Doors are drawn this wide and high at most. */
-const GARAGE_MIN_M = 1.5, DOOR_WIDE_M = 1.3, DOOR_HIGH_M = 2.6, GARAGE_HIGH_M = 3.2;
+const GARAGE_MIN_M = 1.5, DOOR_WIDE_M = 1.3, DOOR_HIGH_M = 2.6, DOOR_SEEN_M = 3.3, GARAGE_HIGH_M = 3.2;
 /** The street storey as the second reader saw it: its doors and garages take the place of the windows found there; null when no photo was read for them. */
 export function readGround(openings: readonly EndOpening[], cuts: readonly StreetCut[], answers: ReadonlyMap<string, CutAnswer>): { openings: EndOpening[]; garages: GarageDoor[] } | null {
   if (!cuts.every(c => answers.get(c.key)?.doors)) return null;
+  // Behind a hedge or a fence only the upper part of a door shows.
+  const behind = (cut: StreetCut) => footHidden([answers.get(cut.key)?.hidden ?? []].flat());
   const front = cuts[0].front, garages: GarageDoor[] = [], doors: EndOpening[] = [];
   const spans = <T extends { x: [number, number]; y: [number, number] }>(cut: StreetCut, list: readonly T[]) => list.flatMap(o => {
     // Cut by the photo's own edge: the next photo has it whole.
     if ((o.x[0] < 1 && cut.s0 > 0) || (o.x[1] > 99 && cut.s1 < front)) return [];
     const at = (x: number) => cut.s0 + x / 100 * (cut.s1 - cut.s0), a0 = Math.max(0.06, at(o.x[0])), a1 = Math.min(front - 0.06, at(o.x[1]));
-    return at((o.x[0] + o.x[1]) / 2) > 0 && at((o.x[0] + o.x[1]) / 2) < front && a1 - a0 > 0.5 && heightAt(cut, o.y[0]) < 1.6 ? [{ o, a0, a1, headM: heightAt(cut, o.y[1]) }] : [];
+    return at((o.x[0] + o.x[1]) / 2) > 0 && at((o.x[0] + o.x[1]) / 2) < front && a1 - a0 > 0.5 && (heightAt(cut, o.y[0]) < 1.6 || (behind(cut) && heightAt(cut, o.y[1]) < DOOR_SEEN_M)) ? [{ o, a0, a1, headM: heightAt(cut, o.y[1]) }] : [];
   });
   const free = (q: { a0: number; a1: number }) => [...garages, ...doors].every(p => overlap(p, q) < 0.3 * Math.min(p.a1 - p.a0, q.a1 - q.a0));
   for (const cut of cuts) for (const { o, a0, a1, headM } of spans(cut, answers.get(cut.key)!.garages ?? [])) {
@@ -190,7 +205,9 @@ export function doubt(openings: readonly EndOpening[], topM: number, hidden: rea
   if (hidden.some(h => /scaffold/i.test(h))) return 'scaffolding';
   const rows = windowRows(openings), counts = rows.map(r => r.length), storeys = Math.max(1, Math.round((topM - 2.8) / 2.9));
   if (!rows.length) return 'no windows';
-  if (hidden.some(h => /tree|foliage|leaves|branch|bush|glare/i.test(h)) && !(rows.length >= storeys - 1 && Math.min(...counts) >= 0.7 * Math.max(...counts))) return 'behind trees';
+  // A hedge before the street storey says nothing of those over it.
+  const above = hidden.filter(h => !(footHidden([h]) && !/upper|top|middle|first|second|third|floors|storeys|most|left|right|half|side/i.test(h)));
+  if (above.some(h => /tree|foliage|leaves|branch|bush|glare/i.test(h)) && !(rows.length >= storeys - 1 && Math.min(...counts) >= 0.7 * Math.max(...counts))) return 'behind trees';
   if (rows.length < storeys - 1) return 'storeys missing';
   return null;
 }
