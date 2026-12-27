@@ -39,6 +39,13 @@ test('a cut leaves the flat front, and only where the corners are the outline\'s
   assert.deepEqual(unpackLowJuts('1,2', ring[0]), []);
 });
 
+test('0363100012178989: a jut that begins past the house\'s corner leaves no stub beside the neighbour', () => {
+  const ring = deg([[0, 0], [-7.75, 4.75], [-7.68, 4.86], [-8.63, 5.31], [-9.58, 3.54], [-8.77, 3.1], [-10.53, -0.11], [-1.97, -5.31]]), c = ring[2];
+  const cut = cutJut(ring, [[c[0] - 1e-6, c[1]], ring[3], ring[4], ring[5]])!;
+  assert.ok(cut && !cut.some(q => q[0] === c[0] && q[1] === c[1]));
+  assert.ok(cut.some(q => q[0] === ring[1][0] && q[1] === ring[1][1]), 'the corner itself stays');
+});
+
 const highest = (ring: number[][], properties: Record<string, unknown>, at: number[]) => {
   const { positions: o } = buildFeatureChunk([{ type: 'Feature', properties: { id: 'NL.IMBAG.Pand.0363100012069285', height: 8, constructionYear: 1925, ...properties }, geometry: { type: 'Polygon', coordinates: [ring] } }] as never, 'photo', 'walls');
   const [x, y] = chunkMetres(at[0], at[1]);

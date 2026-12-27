@@ -118,9 +118,8 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 
 ## Low porches: what is left (P3, 2026-12-27) — HISTORY "Low steps and porches no longer rise to the roof"
 
-- **57 buildings still raise a low jut to the roof** (`scripts/low-juts/check-low-juts.known.json`): 18 with a kit of their own, 7 described rows, 1 large recipe, the rest unsorted.
+- **55 buildings still raise a low jut to the roof** (`scripts/low-juts/check-low-juts.known.json`): counted at 57: 18 with a kit of their own, 7 described rows, 1 large recipe, the rest unsorted.
 - **0363100012253832** has a low corner too, left at full height by hand (`LEFT_ALONE` in `build-low-juts.ts`): cut off, 1.1 m of blank wall stays beside a height step.
-- **One 13 cm seam** beside 0363100012178988 opened when its neighbour's steps went.
 - **Juts with 10 to 60 % low laser cells** are left at full height: photos show real bays among them, so each needs a photo.
 - **Porches with doors and a tiled roof** (52.389497,4.909065, Noord) are drawn as a flat-topped box with windows.
 - **A shed in front of ground-floor windows** can cut a window in two at its edge (0363100012076205).

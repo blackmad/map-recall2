@@ -40,6 +40,19 @@ const same = (a: readonly number[], b: readonly number[]) => unit(a[0]) === unit
 /** A corner this near the wall's end point is that end point. */
 const NEAR_M = 0.15, LAT_M = 111_320;
 
+/**
+ * Without the corners the ring goes out to and straight back from: a jut that began a few centimetres past the house's corner
+ * leaves one, and its neighbour took that stub for a party wall and drew none (0363100012178989, a 13 cm slit).
+ */
+function withoutSpikes(open: number[][], kx: number): number[][] {
+  const out = [...open];
+  for (let i = 0; i < out.length && out.length > 3;) {
+    const a = out[(i + out.length - 1) % out.length], c = out[i], b = out[(i + 1) % out.length];
+    const ax = (a[0] - c[0]) * kx, ay = (a[1] - c[1]) * LAT_M, bx = (b[0] - c[0]) * kx, by = (b[1] - c[1]) * LAT_M, long = Math.max(Math.hypot(ax, ay), Math.hypot(bx, by));
+    if (ax * bx + ay * by > 0 && Math.abs(ax * by - ay * bx) / (long || 1) < 0.03) out.splice(i, 1); else i++;
+  }
+  return out;
+}
 /** A closed ring without the jut, or null when its corners are not on it one after the other. */
 export function cutJut(ring: readonly number[][], outline: readonly number[][]): number[][] | null {
   const open = ring.slice(0, -1), n = open.length, corners = outline.slice(1, -1), kx = LAT_M * Math.cos(outline[0][1] * Math.PI / 180);
@@ -51,7 +64,8 @@ export function cutJut(ring: readonly number[][], outline: readonly number[][]):
     const ends = way === corners ? [outline[0], outline[outline.length - 1]] : [outline[outline.length - 1], outline[0]];
     // The rest runs from after the jut round to before it: its first corner meets the jut's far end.
     const out = [...(near(rest[0], ends[1]) ? [] : [ends[1]]), ...rest, ...(near(rest[rest.length - 1], ends[0]) ? [] : [ends[0]])];
-    return out.length >= 3 ? [...out, out[0]] : null;
+    const flat = withoutSpikes(out, kx);
+    return flat.length >= 3 ? [...flat, flat[0]] : null;
   }
   return null;
 }
