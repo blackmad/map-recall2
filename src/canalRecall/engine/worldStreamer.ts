@@ -245,8 +245,58 @@ export function inTouchRing(d: number, cos: number, radiusM: number, aheadM: num
   return d <= radiusM + aheadM * Math.max(0, cos);
 }
 
+// Phones hold the ground the camera looks at, not the whole disc of its reach (phone memory, 2026-12-26): a pitched view on a
+// tall screen reaches 1.2 km ahead and shows nothing beside or behind past a few hundred metres, yet the disc held ten
+// squares of 1 km, five of them out of the picture (~25 MB each).
+
+/** Degrees past the screen's top corners, either side, in which a square loads, and in which one already held stays. */
+export const TOUCH_SECTOR_LOAD_DEG = 20, TOUCH_SECTOR_KEEP_DEG = 45;
+/** The ground re-plans once the heading has turned this far, degrees. */
+export const TOUCH_SECTOR_STEP_DEG = 10;
+
+/** Degrees either side of straight ahead at which the screen's top corners stand, seen from the point under its centre. */
+export function viewHalfAngleDeg(zoom: number, pitchDeg: number, latDeg: number, widthPx: number, heightPx: number): number {
+  const { ahead, halfWidth } = viewCorner(zoom, pitchDeg, latDeg, widthPx, heightPx);
+  return Math.atan2(halfWidth, ahead) * 180 / Math.PI;
+}
+
+/** Whether any of `rect` (x0, y0, x1, y1) lies within `radiusM` of `at` and `halfDeg` of the unit `direction`; samples every 100 m at most. */
+export function inViewSector(rect: readonly [number, number, number, number], at: readonly [number, number], direction: readonly [number, number], halfDeg: number, radiusM: number): boolean {
+  if (halfDeg >= 180) return true;
+  const min = Math.cos(halfDeg * Math.PI / 180), [x0, y0, x1, y1] = rect;
+  const nx = Math.max(1, Math.ceil((x1 - x0) / 100)), ny = Math.max(1, Math.ceil((y1 - y0) / 100));
+  for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) {
+    const dx = x0 + (x1 - x0) * i / nx - at[0], dy = y0 + (y1 - y0) * j / ny - at[1], d = Math.hypot(dx, dy);
+    if (d <= radiusM && (d < 1e-6 || (dx * direction[0] + dy * direction[1]) / d >= min)) return true;
+  }
+  return false;
+}
+
 /** Metres from the rider (under the screen centre) to the ground at the screen's top corners, for a `widthPx`×`heightPx` view. */
 export function viewCornerReachM(zoom: number, pitchDeg: number, latDeg: number, widthPx: number, heightPx: number): number {
+  const { ahead, halfWidth } = viewCorner(zoom, pitchDeg, latDeg, widthPx, heightPx);
+  return Math.hypot(ahead, halfWidth);
+}
+
+/** Where the eye is over the ground: metres behind the point under the screen's centre, and up. */
+export function eyeOver(zoom: number, pitchDeg: number, latDeg: number, heightPx: number): { back: number; up: number } {
+  const distance = CENTRE_DISTANCE_VIEWPORTS * heightPx * 40075016.686 * Math.cos(latDeg * Math.PI / 180) / (512 * 2 ** zoom), pitch = Math.min(pitchDeg, 85) * Math.PI / 180;
+  return { back: distance * Math.sin(pitch), up: distance * Math.cos(pitch) };
+}
+
+/** The screen's outline on the ground: metres behind and ahead of the point under its centre, and half its width at each end. */
+export interface ViewFootprint { back: number; backHalf: number; ahead: number; aheadHalf: number }
+
+export function viewFootprint(zoom: number, pitchDeg: number, latDeg: number, widthPx: number, heightPx: number): ViewFootprint {
+  const { ahead, halfWidth } = viewCorner(zoom, pitchDeg, latDeg, widthPx, heightPx);
+  const mpp = 40075016.686 * Math.cos(latDeg * Math.PI / 180) / (512 * 2 ** zoom), distance = CENTRE_DISTANCE_VIEWPORTS * heightPx * mpp;
+  const pitch = Math.min(pitchDeg, 85) * Math.PI / 180, height = distance * Math.cos(pitch), bottomEdge = pitch - FOV / 2;
+  const back = Math.max(0, distance * Math.sin(pitch) - height * Math.tan(bottomEdge));
+  return { back, backHalf: height / Math.cos(bottomEdge) * Math.sin(FOV / 2) * widthPx / Math.max(1, heightPx), ahead, aheadHalf: halfWidth };
+}
+
+/** A top corner of the screen on the ground: metres ahead of the point under the centre, and to the side. */
+function viewCorner(zoom: number, pitchDeg: number, latDeg: number, widthPx: number, heightPx: number): { ahead: number; halfWidth: number } {
   const mpp = 40075016.686 * Math.cos(latDeg * Math.PI / 180) / (512 * 2 ** zoom);
   const distance = CENTRE_DISTANCE_VIEWPORTS * heightPx * mpp;
   const pitch = Math.min(pitchDeg, 85) * Math.PI / 180;
@@ -256,7 +306,7 @@ export function viewCornerReachM(zoom: number, pitchDeg: number, latDeg: number,
   // The top ray's depth along the view axis, times the horizontal half-angle's tangent (aspect × tan(fov / 2)).
   const depth = height / Math.cos(topEdge) * Math.cos(FOV / 2);
   const halfWidth = depth * Math.tan(FOV / 2) * widthPx / Math.max(1, heightPx);
-  return Math.hypot(ahead, halfWidth);
+  return { ahead, halfWidth };
 }
 
 /** Touch resident radius: the visible reach plus the margin, in 100 m steps, at least `baseM`, at most `maxM`. */

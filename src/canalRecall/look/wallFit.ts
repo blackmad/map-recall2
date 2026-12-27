@@ -17,6 +17,7 @@
 
 import { labToRgb, rgbToLab } from './brickTone.js';
 import type { ReadBrick } from './stockBrickRead.ts';
+import { urlParams } from '../urlParams.ts';
 
 type FlagGlobals = { __canalRecallWallFit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
@@ -26,7 +27,7 @@ export function wallFitOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals;
     const q = search ?? g.location?.search;
-    if (q) { const v = new URLSearchParams(q).get('wallFit'); if (v !== null && v !== '') return v !== '0'; }
+    if (q) { const v = urlParams(q).get('wallFit'); if (v !== null && v !== '') return v !== '0'; }
     if (search === undefined && typeof g.__canalRecallWallFit === 'boolean') return g.__canalRecallWallFit;
     const e = search === undefined ? g.process?.env?.WALL_FIT : undefined;
     return e === undefined || e === '' ? WALL_FIT_DEFAULT : e !== '0';
