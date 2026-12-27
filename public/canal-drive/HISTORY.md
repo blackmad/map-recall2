@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Pavements are drawn in rounder pieces (2026-12-27)
+
+- **Found:** `check:ground-spots`, Ten Katestraat (52.36733, 4.86653): 208 m2 of torn ground (limit 205) once the strip along the fronts, 61 m by half a metre, was paved.
+- **Cause:** ear clipping cuts a long narrow surface into fans of needles tens of metres long. Taking the strip into the pavement's own outline made it worse (236 m2): the needles are the pavement's.
+- **Repair** (`roadSurfaces.ts` `PAVED_ROUND`): every pavement, pedestrian street and square gets its diagonals turned (`flipThin.ts`), as the streets at canal bridges already did. The place goes to 131 m2, under what it
+  was before the strips (181), and the square's paving takes 82,600 triangles where it took 93,700.
+
 ## The phone test compares the views (2026-12-26)
 
 - **Why:** a low camera behind the bike is to become the start on phones, but only if it rides no worse than the high one (rule agreed before measuring: share of slow frames and longest stall).
