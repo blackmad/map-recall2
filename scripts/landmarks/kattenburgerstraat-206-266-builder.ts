@@ -9,7 +9,7 @@ import {prisms, raiseBoxes} from './hip-block-kit';
 import source from './kattenburgerstraat-206-266-footprints.json';
 
 /**
- * Gallery flats on the Kattenburgerstraat (1976): long bars of brown gravel concrete, the top storey standing out over open galleries with
+ * Gallery flats on the Kattenburgerstraat (1976): long bars of brown gravel concrete with arched balcony undersides, the top storey standing out over open galleries with
  * dark rails, white round-ended stair towers between the bars, a glazed stairwell at the north-east end, raised gardens behind, and one taller bar with a street running under it.
  * Outline from the register, heights and gardens from the national height scan, the galleries from straightened municipal panoramas of
  * 2020 and 2021. The court sides are drawn like the street sides; the way through under the tall bar is seen from the street.
@@ -39,6 +39,19 @@ function bodies(list: Body[]) {
 /** Windows two bays at a time: a wide light, a door and a wide light again, cut as one opening. */
 const lights = (len: number, y: V2): Win[] => { const n = Math.max(1, Math.round(len / BAY / 2)), w = len / n; return Array.from({length: n}, (_, k) => at((k + 0.5) * w, w - 0.9, y, SASH(4, 1, {edge: 0.09, bar: 0.16, sill: false}))); };
 const frameOf = (L: Line): FR => ({f: {origin: L.A, tangent: L.U, n: L.N}, len: L.L}) as unknown as FR;
+/** The arched underside of a balcony band: every bay hangs lowest at its supports. */
+function scallops(t: BuildingTools, f: FR['f'], a: number, z: number, y: number) {
+  const n = Math.max(1, Math.round((z - a) / BAY)), w = (z - a) / n, drop = 0.42, steps = 6, deep = 0.3, pos: number[] = [], uv: number[] = [];
+  const tri = (...q: number[][]) => { for (const v of q) { pos.push(...v); uv.push(v[0], v[1] + v[2]); } };
+  const arch = Array.from({length: steps + 1}, (_, k) => [(k / steps - 0.5) * w, -drop + (drop - 0.05) * Math.sin(Math.PI * k / steps), deep]);
+  const [A, B, Ab, Bb] = [[-w / 2, 0.02, deep], [w / 2, 0.02, deep], [-w / 2, 0.02, 0], [w / 2, 0.02, 0]], mid = steps / 2;
+  for (let k = 0; k < steps; k++) { tri(arch[k], arch[k + 1], k < mid ? A : B); tri(arch[k + 1], arch[k], k < mid ? Ab : Bb); }
+  tri(A, arch[mid], B); tri(Bb, arch[mid], Ab); tri(A, B, Bb); tri(A, Bb, Ab); tri(A, Ab, arch[0]); tri(B, arch[steps], Bb); // face, underside, top and ends
+  for (let k = 0; k < n; k++) {
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
+    put(t, f, g, a + (k + 0.5) * w, y, IN - 0.33, C.gravel);
+  }
+}
 /** Both long sides of a bar: the walls behind the galleries and the storey that stands out above them. */
 function sidesOf({L, deep, kind, tag, open}: Bar): Front[] {
   const top = kind.rows[kind.rows.length - 1], inner = kind.rows.slice(0, -1), out: Front[] = [];
@@ -49,6 +62,7 @@ function sidesOf({L, deep, kind, tag, open}: Bar): Front[] {
       const runs: V2[] = hole ? [[0, hole[0]], [hole[1], F.len]] : [[0, F.len]];
       kind.bands.forEach(([y0, y1], k) => { for (const [a, z] of y1 < SOFFIT ? runs : [[0, F.len] as V2]) {
         longBand(t, F, a, z, y0, y1, IN, C.gravel);
+        if (k > 0 && k % 2 === 0 && side === 'f') scallops(t, F.f, a, z, y0);
         if (k % 2 === 0) { longBand(t, F, a, z, y1 + 0.12, y1 + 0.45, IN - 0.02, C.rail); longBand(t, F, a, z, y1 + 0.58, y1 + 0.82, IN - 0.02, C.rail); }
       } });
       for (const [y0, y1] of inner.filter((_, k) => k % 2 === 0)) for (let s = 0.8; s < F.len; s += BAY) if (!hole || y0 > SOFFIT || s < hole[0] || s > hole[1]) slab(t, F.f, s, y0 - 0.06, 0.4, y1 - y0 + 0.12, 0.1, C.white, -0.05);

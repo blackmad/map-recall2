@@ -125309,13 +125309,13 @@
       },
       "bagYear": 2008,
       "materialOverrides": {
-        "brick": "#80756a",
-        "ochre": "#776b62",
+        "brick": "#838079",
+        "ochre": "#7c7873",
         "dark": "#2b2e31",
         "concrete": "#9a9a96",
-        "red": "#74675d",
-        "sandstone": "#b0a898",
-        "greyBrick": "#877d73",
+        "red": "#7a7671",
+        "sandstone": "#b3b0a9",
+        "greyBrick": "#88847e",
         "blue": "#5d544e",
         "bronze": "#8e867c",
         "gold": "#b3ab9a",
@@ -125595,14 +125595,14 @@
       "bytes": 499472,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "19f4fb5f00355179",
+        "sourceHash": "0f855321994f1468",
         "buildVersion": 3,
         "bytes": 384368,
         "triangles": 28291,
         "far": true
       },
       "lod2": {
-        "sourceHash": "19f4fb5f00355179",
+        "sourceHash": "0f855321994f1468",
         "buildVersion": 6,
         "bytes": 29632,
         "triangles": 1122,
@@ -558984,7 +558984,7 @@
       },
       "bagYear": 2019,
       "materialOverrides": {
-        "brick": "#8b5f50",
+        "brick": "#87695e",
         "stone": "#e9e5da",
         "bronze": "#2b2d31",
         "slate": "#4a4d52",
@@ -559122,13 +559122,13 @@
       "bytes": 147124,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c318f1a85f2a6fb4",
+        "sourceHash": "485c9ae6eb2adc0a",
         "buildVersion": 2,
         "bytes": 62256,
         "triangles": 2372
       },
       "lod2": {
-        "sourceHash": "c318f1a85f2a6fb4",
+        "sourceHash": "485c9ae6eb2adc0a",
         "buildVersion": 6,
         "bytes": 11392,
         "triangles": 379,
@@ -559476,7 +559476,7 @@
         "glass": "#647a84",
         "copper": "#94513b",
         "greyBrick": "#6c6f6e",
-        "concrete": "#a39a8b",
+        "concrete": "#adb2b4",
         "frame": "#33363a",
         "dark": "#24272a"
       },
@@ -559592,13 +559592,13 @@
       "bytes": 120672,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b90ed3d28af70caa",
+        "sourceHash": "2f08fcf343b8d1ac",
         "buildVersion": 2,
         "bytes": 66592,
         "triangles": 6254
       },
       "lod2": {
-        "sourceHash": "b90ed3d28af70caa",
+        "sourceHash": "2f08fcf343b8d1ac",
         "buildVersion": 6,
         "bytes": 8188,
         "triangles": 242,
@@ -559639,7 +559639,7 @@
       },
       "bagYear": 1976,
       "materialOverrides": {
-        "brick": "#6a5d50",
+        "brick": "#93887a",
         "stone": "#e9e5da",
         "bronze": "#35373a",
         "slate": "#83817b",
@@ -560937,20 +560937,20 @@
         "depthMetres": 293.0356903076172,
         "depthCoverage": 0.921206193988108
       },
-      "triangles": 37259,
-      "bytes": 471104,
+      "triangles": 39059,
+      "bytes": 496384,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4e3a40af68cbca0d",
+        "sourceHash": "75c752ad5c9eac1d",
         "buildVersion": 3,
-        "bytes": 245460,
-        "triangles": 18730,
+        "bytes": 248684,
+        "triangles": 18956,
         "far": true
       },
       "lod2": {
-        "sourceHash": "4e3a40af68cbca0d",
+        "sourceHash": "75c752ad5c9eac1d",
         "buildVersion": 6,
-        "bytes": 13116,
+        "bytes": 13168,
         "triangles": 500,
         "cap": 500
       }
@@ -560996,7 +560996,7 @@
         "glass": "#647a84",
         "copper": "#94513b",
         "greyBrick": "#6c6f6e",
-        "concrete": "#85827b",
+        "concrete": "#a3a8aa",
         "white": "#c9c5ba",
         "frame": "#9b8f80",
         "dark": "#24272a"
@@ -561137,14 +561137,14 @@
       "bytes": 376620,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3ec87f1050392427",
+        "sourceHash": "00117b587ca9dc0b",
         "buildVersion": 3,
         "bytes": 234068,
         "triangles": 21695,
         "far": true
       },
       "lod2": {
-        "sourceHash": "3ec87f1050392427",
+        "sourceHash": "00117b587ca9dc0b",
         "buildVersion": 6,
         "bytes": 18008,
         "triangles": 749,

@@ -13,7 +13,7 @@
   "monuments": "none"
  },
  "materialOverrides": {
-  "brick": "#8b5f50",
+  "brick": "#87695e",
   "stone": "#e9e5da",
   "bronze": "#2b2d31",
   "slate": "#4a4d52",

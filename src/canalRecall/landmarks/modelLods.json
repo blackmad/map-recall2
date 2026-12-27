@@ -7211,13 +7211,13 @@
   }
  },
  "westerdoksdijk-215": {
-  "sourceHash": "19f4fb5f00355179",
+  "sourceHash": "0f855321994f1468",
   "buildVersion": 3,
   "bytes": 384368,
   "triangles": 28291,
   "far": true,
   "lod2": {
-   "sourceHash": "19f4fb5f00355179",
+   "sourceHash": "0f855321994f1468",
    "buildVersion": 6,
    "bytes": 29632,
    "triangles": 1122,
@@ -21976,12 +21976,12 @@
   }
  },
  "rode-kruisstraat-2": {
-  "sourceHash": "c318f1a85f2a6fb4",
+  "sourceHash": "485c9ae6eb2adc0a",
   "buildVersion": 2,
   "bytes": 62256,
   "triangles": 2372,
   "lod2": {
-   "sourceHash": "c318f1a85f2a6fb4",
+   "sourceHash": "485c9ae6eb2adc0a",
    "buildVersion": 6,
    "bytes": 11392,
    "triangles": 379,
@@ -22003,12 +22003,12 @@
   }
  },
  "spuistraat-165119": {
-  "sourceHash": "b90ed3d28af70caa",
+  "sourceHash": "2f08fcf343b8d1ac",
   "buildVersion": 2,
   "bytes": 66592,
   "triangles": 6254,
   "lod2": {
-   "sourceHash": "b90ed3d28af70caa",
+   "sourceHash": "2f08fcf343b8d1ac",
    "buildVersion": 6,
    "bytes": 8188,
    "triangles": 242,
@@ -22016,27 +22016,27 @@
   }
  },
  "kattenburgerstraat-206-266": {
-  "sourceHash": "4e3a40af68cbca0d",
+  "sourceHash": "75c752ad5c9eac1d",
   "buildVersion": 3,
-  "bytes": 245460,
-  "triangles": 18730,
+  "bytes": 248684,
+  "triangles": 18956,
   "far": true,
   "lod2": {
-   "sourceHash": "4e3a40af68cbca0d",
+   "sourceHash": "75c752ad5c9eac1d",
    "buildVersion": 6,
-   "bytes": 13116,
+   "bytes": 13168,
    "triangles": 500,
    "cap": 500
   }
  },
  "tilanusstraat-23": {
-  "sourceHash": "3ec87f1050392427",
+  "sourceHash": "00117b587ca9dc0b",
   "buildVersion": 3,
   "bytes": 234068,
   "triangles": 21695,
   "far": true,
   "lod2": {
-   "sourceHash": "3ec87f1050392427",
+   "sourceHash": "00117b587ca9dc0b",
    "buildVersion": 6,
    "bytes": 18008,
    "triangles": 749,
