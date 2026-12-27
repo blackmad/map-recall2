@@ -94,6 +94,7 @@ import { arrivalActions, domToCanvasBounds, inkMap, numbersLine, signStrip, type
 import { drawMapTag } from './mapMarker';
 import { measureRideCards, needleDegrees, rideHudModel, rideHudOn, type RideCards, type RideHudGoal } from './rideHud';
 import { pauseStatsText, type PauseAction, type PauseCardModel } from './pauseCard';
+import { urlParams } from '../urlParams';
 
 let steepCapCache: { cap: number | null } | null = null;
 /** `?labelSteep` once per page (labels/labelSteep.ts). */
@@ -141,19 +142,19 @@ let chaseCloseOn: boolean | undefined;
 
 /** `?arrivalCard=canvas` keeps the old canvas-drawn arrival card (design rethink 2026-12-17 moved it to the overlay). */
 function arrivalCardOnCanvas(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('arrivalCard') === 'canvas'; } catch { return false; }
+  try { return urlParams(globalThis.location?.search ?? '').get('arrivalCard') === 'canvas'; } catch { return false; }
 }
 
 function fpsZoomOn(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsZoom') !== '0'; } catch { return true; }
+  try { return urlParams(globalThis.location?.search ?? '').get('fpsZoom') !== '0'; } catch { return true; }
 }
 /** `?fpsRiderFx=0`: the rider's canvas puffs, skid marks and glyph are drawn in first person too, as before. */
 function fpsRiderFxHidden(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsRiderFx') !== '0'; } catch { return true; }
+  try { return urlParams(globalThis.location?.search ?? '').get('fpsRiderFx') !== '0'; } catch { return true; }
 }
 /** `?fpsDrag=0`: a drag in first person pans the camera off the rider (leaving first person), as before. */
 function fpsDragOn(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsDrag') !== '0'; } catch { return true; }
+  try { return urlParams(globalThis.location?.search ?? '').get('fpsDrag') !== '0'; } catch { return true; }
 }
 let hudLabelCaps: FpsLabelCaps | null | undefined;
 /** The first-person label caps for the canvas street names (read once; `?fpsLabels=0`: none). */
@@ -270,7 +271,7 @@ export class GamePresentationRuntime {
    */
   async _startHoldWait(kind: 'ride' | 'intro'): Promise<void> {
     if (!this._waitForMapSettle) return;
-    const search = new URLSearchParams(window.location.search);
+    const search = urlParams(window.location.search);
     const w = window as unknown as { __canalRecallStartHold?: unknown };
     if (!startHoldEnabled(w.__canalRecallStartHold ?? search.get('startHold'))) { await this._waitForMapSettle(kind === 'ride' ? 4000 : 1800); return; }
     if (kind === 'ride' || !this._startHold) this._startHold = { spentMs: 0, capped: false, holds: [] };
@@ -1350,6 +1351,7 @@ export class GamePresentationRuntime {
 
   _rideCards?: RideCards | null;
   _rideHudKey?: string;
+  _rideHudWords?: string;
   _rideMeasureAt?: number;
 
   /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
@@ -1385,7 +1387,9 @@ export class GamePresentationRuntime {
     if (key !== this._rideHudKey) {
       this._rideHudKey = key;
       store.setRide(model);
-      this._rideMeasureAt = 0;
+      // The metres and the needle change several times a second and move no card by more than a figure.
+      const words = JSON.stringify(model, (name, value) => (name === 'distance' ? String(value).length : name === 'needleDeg' ? 0 : value));
+      if (words !== this._rideHudWords) { this._rideHudWords = words; this._rideMeasureAt = 0; }
     }
     // Reading the page's layout costs a reflow: when the words change, and twice a second for a late font or a resize.
     const now = performance.now();
@@ -1400,7 +1404,7 @@ export class GamePresentationRuntime {
   _clearRideHud(): void {
     this._syncNotice(null);
     if (!this._rideHudKey) return;
-    this._rideHudKey = '';
+    this._rideHudKey = this._rideHudWords = '';
     this._rideCards = null;
     this._overlay?.store.setRide?.(null);
   }

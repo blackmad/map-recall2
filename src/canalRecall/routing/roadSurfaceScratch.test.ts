@@ -7,8 +7,9 @@ import assert from 'node:assert/strict';
 import {
   buildRoadSpatialIndex, contactsAt, copyContact, filletedExcess, headingDifference, nearbyContacts, pickGuardContact,
   pickRoadContact, roadsNear, roadsNearInto, contactsInto, RoadQueryScratch, ALIGNMENT_DISTANCE_SLACK, ALIGNMENT_WIDTH_SLACK,
-  CORNER_FILLET_RADIUS, GUARD_CROSS_ANGLE, type RoadContact, type RoadPoint,
+  CORNER_FILLET_RADIUS, FOLLOW_REACH_PX, GUARD_CROSS_ANGLE, contactsWithin, type RoadContact, type RoadPoint,
 } from './roadSurface';
+import { APPROACH_REACH, initialStreetFollowState, stepStreetFollow } from '../streetFollow';
 import { buildRoadSegments, type OsmWay } from '../osm/roadProjection';
 import { loadRoutingFeatures } from '../../../scripts/lib/routingFeatures';
 
@@ -179,4 +180,20 @@ test('a warmed contactsInto allocates (almost) nothing per span (desktop-perf 20
   // roadsNearInto is part of the loop (its share is the same before and after); the bar is far under the old ~90.
   const perSpan = ((v8.getHeapStatistics() as unknown as { total_allocated_bytes: number }).total_allocated_bytes - before) / (3 * spans);
   assert.ok(perSpan < 20, `${perSpan.toFixed(1)} bytes a span`);
+});
+
+test('street following gives the same command from the near contacts as from the whole ring', async () => {
+  const { segments, index } = await network([52.3745, 4.8840]);
+  assert.ok(FOLLOW_REACH_PX >= APPROACH_REACH);
+  const scratch = new RoadQueryScratch();
+  const near = (x: number, y: number) => contactsWithin(scratch.contacts, nearbyContacts(index, x, y, 2, scratch), FOLLOW_REACH_PX);
+  const all = (x: number, y: number) => contactsAt(roadsNear(index, x, y, 2), x, y);
+  let kept = 0, whole = 0, i = 0;
+  for (const { x, y, angle } of probes(segments, 5000)) {
+    const state = { ...initialStreetFollowState(), parked: false, queuedTurn: i++ % 3 - 1 };
+    const step = (read: typeof all) => stepStreetFollow(state, { left: false, right: false, forward: true, back: false }, { heading: angle ?? 0, speed: 40, contacts: read(x, y), dt: 1 / 60, probe: read });
+    assert.deepStrictEqual(step(near), step(all));
+    kept += near(x, y).length; whole += all(x, y).length;
+  }
+  assert.ok(kept < whole / 2, `${kept} of ${whole} contacts copied`);
 });

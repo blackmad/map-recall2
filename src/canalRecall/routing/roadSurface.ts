@@ -69,7 +69,8 @@ export interface RoadSpatialIndex {
   /** Each way's half-width when the index was built. */
   widths: Float64Array;
   segments: readonly RoadSegmentLike[];
-  connectors: ReadonlyArray<Readonly<{ a: RoadPoint; b: RoadPoint; segmentIndex: number }>>;
+  /** An array, or a reader over the packed record's numbers (roadWorldCache.ts). */
+  connectors: { at(k: number): Readonly<{ a: RoadPoint; b: RoadPoint; segmentIndex: number }> | undefined };
   /** Span objects made so far (sparse). */
   spanCache: (RoadSpan | undefined)[];
 }
@@ -217,7 +218,7 @@ function spanOf(index: RoadSpatialIndex, id: number): RoadSpan {
     const points = index.segments[segIdx].points;
     span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
   } else {
-    const connector = index.connectors[-1 - code];
+    const connector = index.connectors.at(-1 - code)!;
     span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
   }
   index.spanCache[id] = span;
@@ -426,6 +427,22 @@ export function nearbyContacts(index: RoadSpatialIndex, x: number, y: number, ri
 /** A contact that outlives the scratch it came from (a fresh object with the same fields); null stays null. */
 export function copyContact(contact: RoadContact | null): RoadContact | null {
   return contact ? { ...contact } : contact;
+}
+
+/** px outside its corridor at which a street still matters to street following (streetFollow.ts APPROACH_REACH). */
+export const FOLLOW_REACH_PX = 60;
+
+/**
+ * Copies of the first `count` contacts that street following can use, in their order: those within `reach` px of their
+ * corridor, and the nearest one whatever its distance (it names the street underfoot). The rest of the 5x5 ring is
+ * hundreds of spans that every reader skips, several times a frame.
+ */
+export function contactsWithin(contacts: readonly RoadContact[], count: number, reach: number): RoadContact[] {
+  let nearest = -1;
+  for (let i = 0; i < count; i++) if (nearest < 0 || contacts[i].dist < contacts[nearest].dist) nearest = i;
+  const out: RoadContact[] = [];
+  for (let i = 0; i < count; i++) if (i === nearest || contacts[i].dist <= contacts[i].width + reach) out.push({ ...contacts[i] });
+  return out;
 }
 
 /** px — how much further than the nearest road a contact may be and still be
