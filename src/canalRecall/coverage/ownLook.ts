@@ -81,7 +81,7 @@ export function lookBin(look: Pick<OwnLook, 'status' | 'share'>): number {
   for (let i = 1; i < LOOK_BINS.length; i++) if (look.share >= LOOK_BINS[i]) b = i + 2;
   return Math.min(b, 6);
 }
-export const LOOK_LEGEND = ['no own look', 'authored, not drawn', '< 2%', '2–5%', '5–15%', '15–30%', '≥ 30%'];
+export const LOOK_LEGEND = ['no own style', 'prepared, not drawn', '< 2%', '2–5%', '5–15%', '15–30%', '≥ 30%'];
 
 const M_PER_DEG = 111_320;
 const round6 = (v: number) => Math.round(v * 1e6) / 1e6;

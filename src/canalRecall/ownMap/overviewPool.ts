@@ -1,12 +1,12 @@
 // The overview's geometry built in the worker pool (#129: the own engine's boot built it on the main thread, 184 ms
-// of boot -> submit). The main thread fetches overview.json.gz once and hands the pool a copy of the bytes; the worker
-// decodes them and builds every geometry (overviewArrays.ts buildOverview) while the main thread decodes its own copy
-// for the water index and the labels. The geometry comes back as transferred buffers.
-import { decodeOverview, type OverviewFile } from './overviewFormat';
+// of boot -> submit). The main thread fetches overview.json.gz once and hands the pool the bytes; the worker parses them,
+// packs the data for the water index and the labels (overviewFormat.ts packOverview) and builds every geometry
+// (overviewArrays.ts buildOverview). Both come back as transferred buffers, so the page never holds the parsed file.
+import { openOverview, packOverview, type OverviewFile, type PackedLines, type PackedOverview, type PackedPolygons } from './overviewFormat';
 import { buildOverview, overviewTransferables, type BuiltOverviewGeometry } from './overviewArrays';
 
 export type OverviewRequest = { type: 'overview'; id: number; bytes: ArrayBuffer; tiles: number; tileMin: number };
-export type OverviewReply = { type: 'overview'; id: number; built?: BuiltOverviewGeometry[]; error?: string };
+export type OverviewReply = { type: 'overview'; id: number; built?: BuiltOverviewGeometry[]; packed?: PackedOverview; error?: string };
 
 export const isOverviewRequest = (m: unknown): m is OverviewRequest => (m as { type?: string } | null)?.type === 'overview' && (m as { bytes?: unknown }).bytes instanceof ArrayBuffer;
 
@@ -17,12 +17,22 @@ export async function overviewText(b: Uint8Array): Promise<string> {
     : new TextDecoder().decode(b);
 }
 
-/** Worker side: decode the bytes, build every geometry, reply with the buffers transferred. */
+function packedTransferables(packed: PackedOverview): ArrayBuffer[] {
+  const out: ArrayBuffer[] = [];
+  const add = (v: unknown): void => {
+    if (ArrayBuffer.isView(v)) out.push(v.buffer as ArrayBuffer);
+    else if (v && typeof v === 'object' && !Array.isArray(v)) for (const inner of Object.values(v as PackedLines | PackedPolygons)) add(inner);
+  };
+  for (const v of Object.values(packed)) add(v);
+  return out;
+}
+
+/** Worker side: pack the data, build every geometry, reply with the buffers transferred. */
 export async function answerOverview(msg: OverviewRequest, post: (reply: OverviewReply, transfer: Transferable[]) => void): Promise<void> {
   try {
-    const data = decodeOverview(JSON.parse(await overviewText(new Uint8Array(msg.bytes))) as OverviewFile);
-    const built = buildOverview(data, msg.tiles, msg.tileMin);
-    post({ type: 'overview', id: msg.id, built }, overviewTransferables(built));
+    const packed = packOverview(JSON.parse(await overviewText(new Uint8Array(msg.bytes))) as OverviewFile);
+    const built = buildOverview(openOverview(packed), msg.tiles, msg.tileMin);
+    post({ type: 'overview', id: msg.id, built, packed }, [...overviewTransferables(built), ...packedTransferables(packed)]);
   } catch (error) {
     post({ type: 'overview', id: msg.id, error: String((error as Error)?.message ?? error) }, []);
   }
@@ -32,10 +42,10 @@ type PoolLike = { size: number; alive(worker: number): boolean; post(worker: num
 
 let nextId = 1;
 /**
- * Main side: the geometry built by one pool worker from a copy of `bytes`, or null (no live worker, the worker failed
+ * Main side: the packed data and the geometry made by one pool worker from a copy of `bytes`, or null (no live worker, the worker failed
  * or answered with an error: the caller builds on the main thread as before).
  */
-export function overviewFromPool(pool: PoolLike | null, bytes: Uint8Array, tiles: number, tileMin: number): Promise<BuiltOverviewGeometry[] | null> {
+export function overviewFromPool(pool: PoolLike | null, bytes: Uint8Array, tiles: number, tileMin: number): Promise<{ packed: PackedOverview; built: BuiltOverviewGeometry[] } | null> {
   if (!pool) return Promise.resolve(null);
   let worker = -1;
   for (let w = 0; w < pool.size && worker < 0; w++) if (pool.alive(w)) worker = w;
@@ -45,7 +55,7 @@ export function overviewFromPool(pool: PoolLike | null, bytes: Uint8Array, tiles
     const off = pool.subscribe((data, w) => {
       const r = data as OverviewReply;
       if (r?.type !== 'overview' || r.id !== id) return false;
-      off(); resolve(r.built ?? null);
+      off(); resolve(r.built && r.packed ? { built: r.built, packed: r.packed } : null);
       return true;
     }, w => { if (w === worker) { off(); resolve(null); } });
     let posted = false;

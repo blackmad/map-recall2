@@ -89,7 +89,7 @@ export const LOGGIA_LOOK = { parapetM: 1.0, headM: 0.25, sideM: 0.35, minM: 1.5,
 export const friezeOf = (kit: BuurtRoofKit): number => kit.eaves && kit.chequer ? kit.chequer.heightM : kit.eaves && kit.eaves.frieze !== false ? EAVES_LOOK.friezeM : 0;
 /** The chequer frieze's dressings: the attic lights' glass, frame and sill (the attic band's, ATTIC_LOOK), the white cap
  *  over a band with no eaves, and how far the pattern stands proud of the band's brick plate. */
-export const CHEQUER_LOOK = { frameM: 0.06, sillM: 0.08, sillOutM: 0.05, capM: 0.12, cellO: 0.005, clearM: 0.08 } as const;
+export const CHEQUER_LOOK = { frameM: 0.06, sillM: 0.08, sillOutM: 0.05, capM: 0.12, cellO: 0.005, clearM: 0.08, /** The painted cornice band under the line (genericFacades FACADE_CORNICE_M) and its edge. */ bandM: 0.47 } as const;
 /** The attic band (round 13, lane R; Stadionkade 2025-07-30 at 26 px/m, Europaplein 2025-07-14 at 35 px/m): the top
  *  storey under the eaves slab is a white band 1.3 m tall up to the line (Europaplein about 1.0, Stadionkade about 1.6),
  *  a white sill ledge 0.12 m at its foot, brick under it; in it pairs of small lights 0.32 x 0.6 m with a 0.1 m white
@@ -792,7 +792,15 @@ export function drawEaves(s: RoofSink, kit: BuurtRoofKit, L: number, W: number, 
  */
 export function drawChequer(s: RoofSink, kit: BuurtRoofKit, L: number, W: number, e: number): void {
   const C = kit.chequer!, K = CHEQUER_LOOK, wh = ERKER_LOOK.white, q = frontQuad(s, L, e), h = C.heightM;
-  q(-W / 2, W / 2, 0, h, PLATE_O, 'plate');
+  q(-W / 2, W / 2, C.flush ? -K.bandM : 0, h, PLATE_O, 'plate');
+  if (C.flush) {
+    // The attic is a storey, not a board on the roof edge: its other three walls and its flat lid over the whole box.
+    const u0 = -L / 2, u1 = L / 2 + 0.001, v = W / 2, uv = (x: number, z: number) => s.wallUv(x, z);
+    const wall = (a: V3, b: V3, w: number, n: V3) => s.quad(a, b, [b[0], b[1], h], [a[0], a[1], h], uv(0, 0), uv(w, 0), uv(w, h), uv(0, h), 'plate', n);
+    wall([-e * L / 2, -v, 0], [-e * L / 2, v, 0], W, [-e, 0, 0]);
+    for (const sv of [-1, 1]) wall([u0, sv * v, 0], [u1, sv * v, 0], L, [0, sv, 0]);
+    s.slopePoly([[u0, -v, h], [u1, -v, h], [u1, v, h], [u0, v, h]], [0, 0, 1]);
+  }
   // The lights' columns: across the member at the pitch, or one group centred on it.
   const spans: Array<[number, number]> = [];
   const lt = C.lights;

@@ -1,0 +1,351 @@
+{
+ "schemaVersion": 1,
+ "id": "bos-en-lommerplein-250",
+ "pand": "0363100012118358",
+ "brief": "scripts/landmarks/bos-en-lommerplein-250-brief.md",
+ "signature": [
+  "red-floors",
+  "desk",
+  "tower",
+  "glass-wall",
+  "balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 47.04,
+   "centre": [
+    4.84545,
+    52.37804
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002066_pano_0000_000147",
+   "capturedAt": "2021-03-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "desk",
+     "kind": "other",
+     "where": "tall glass door in smooth dark brick with white letters Stadsloket",
+     "approxSizeM": [
+      4.85,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002066_pano_0000_000150",
+     "how": "south()"
+    },
+    {
+     "id": "balconies",
+     "kind": "balcony-ironwork",
+     "where": "a balcony along every floor of the homes",
+     "approxSizeM": [
+      20.5,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002066_pano_0000_000148",
+     "how": "balcony()"
+    },
+    {
+     "id": "tower",
+     "kind": "other",
+     "where": "tower that stands out over the street, rows of white windows beside sunk balconies",
+     "approxSizeM": [
+      17,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002066_pano_0000_000145",
+     "how": "south()"
+    },
+    {
+     "id": "crosses",
+     "kind": "other",
+     "where": "three crosses on the wall beside the door",
+     "approxSizeM": [
+      1,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002066_pano_0000_000149",
+     "how": "letters()"
+    },
+    {
+     "id": "boards",
+     "kind": "other",
+     "where": "pale timber boards over the shops",
+     "approxSizeM": [
+      6.8,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002066_pano_0000_000147",
+     "how": "south()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-73",
+   "bearing": 73,
+   "lengthM": 13.44,
+   "centre": [
+    4.84575,
+    52.37816
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00107",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-boxes",
+     "kind": "window-shape",
+     "where": "boxed window at the corner on every floor beside a plain one",
+     "approxSizeM": [
+      3.3,
+      1.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00107",
+     "how": "boxWindow()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-73",
+   "bearing": 73,
+   "lengthM": 56.69,
+   "centre": [
+    4.84523,
+    52.37838
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00109",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-wall",
+     "kind": "window-shape",
+     "where": "glass wall of narrow panes between red-brown posts",
+     "approxSizeM": [
+      55,
+      6.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00109",
+     "how": "glassWall()"
+    },
+    {
+     "id": "slats",
+     "kind": "other",
+     "where": "roof edge of steel slats that stands out from the wall",
+     "approxSizeM": [
+      56,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00109",
+     "how": "slatEdge()"
+    },
+    {
+     "id": "kruidvat",
+     "kind": "lettering",
+     "where": "red Kruidvat sign on the timber board",
+     "approxSizeM": [
+      2.2,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00110",
+     "how": "boardSign()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 32.95,
+   "centre": [
+    4.84536,
+    52.37873
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00119",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "adl",
+     "kind": "other",
+     "where": "three shop bays of the supermarket ADL Markt under the glass wall",
+     "approxSizeM": [
+      23,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00119",
+     "how": "shopLine()"
+    },
+    {
+     "id": "library",
+     "kind": "other",
+     "where": "tall glazed door of the library in the corner",
+     "approxSizeM": [
+      5.4,
+      8.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00119",
+     "how": "square()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-358",
+   "bearing": 358,
+   "lengthM": 14.29,
+   "centre": [
+    4.84531,
+    52.37932
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00048",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-floors",
+     "kind": "other",
+     "where": "four floors of purple panels between red posts, dark ledges, screens before some windows",
+     "approxSizeM": [
+      14.3,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00048",
+     "how": "redWall()"
+    },
+    {
+     "id": "garage",
+     "kind": "other",
+     "where": "way into the car park in a black tiled foot under the offices",
+     "approxSizeM": [
+      14,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "MS_26112024_845_Track29_Sphere_00005",
+     "how": "garage()"
+    }
+   ]
+  },
+  {
+   "tag": "w06-285",
+   "bearing": 285,
+   "lengthM": 122.39,
+   "centre": [
+    4.84496,
+    52.37878
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002492_pano_0005_002404",
+   "capturedAt": "2022-10-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "long-red",
+     "kind": "other",
+     "where": "the same red floors for 122 m along the ring road",
+     "approxSizeM": [
+      122,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002492_pano_0005_002404",
+     "how": "redWall()"
+    },
+    {
+     "id": "ring-hall",
+     "kind": "window-shape",
+     "where": "hall of glass from the foot to the second floor on the ring road side",
+     "approxSizeM": [
+      14.3,
+      12.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002819_pano_0001_002689",
+     "how": "redWall() zones"
+    },
+    {
+     "id": "ring-strips",
+     "kind": "window-shape",
+     "where": "two rooms of glass on the first floor and a field of louvres on the top floor",
+     "approxSizeM": [
+      18,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002819_pano_0001_002688",
+     "how": "redWall() zones"
+    }
+   ]
+  },
+  {
+   "tag": "w08-285",
+   "bearing": 285,
+   "lengthM": 12.75,
+   "centre": [
+    4.84475,
+    52.37819
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002492_pano_0005_002380",
+   "capturedAt": "2022-03-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "hall-glass",
+     "kind": "window-shape",
+     "where": "glass wall of the hall under a row of pale panels",
+     "approxSizeM": [
+      12,
+      10.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002492_pano_0005_002380",
+     "how": "hall()"
+    }
+   ]
+  },
+  {
+   "tag": "w07-87",
+   "bearing": 87,
+   "lengthM": 29.75,
+   "centre": [
+    4.84542,
+    52.37919
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002850_pano_0003_000002",
+   "capturedAt": "2022-12-12",
+   "checked": true,
+   "items": [
+    {
+     "id": "black-foot",
+     "kind": "other",
+     "where": "black tiles with louvres along the way to the station",
+     "approxSizeM": [
+      19.5,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002850_pano_0003_000002",
+     "how": "redOffice()"
+    }
+   ]
+  }
+ ]
+}

@@ -9,6 +9,7 @@
 // Only for bundles index.html loads after signature-placement.bundle.js.
 import { build } from 'esbuild';
 import path from 'node:path';
+import { jsonAsData } from './lib/json-as-data.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const manualModels = path.join(root, 'src/canalRecall/landmarks/manualModels.ts');
@@ -44,7 +45,7 @@ const result = await build({
   // upload; the workflow deletes them before the site is assembled.
   sourcemap: 'external',
   globalName,
-  plugins: [sharedManualModels],
+  plugins: [sharedManualModels, jsonAsData],
   logLevel: 'info',
   metafile: true,
 });

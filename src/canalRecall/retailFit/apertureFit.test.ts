@@ -215,3 +215,21 @@ test('Hidden shops: a pand point tenant fills only the panes near its point, not
   const items = matchLiveTenants(ops, ['NL.IMBAG.Pand.0363100012130580'], (x, z) => [x, z], table);
   assert.deepEqual(items.map(i => i.op.id), ['p0', 'p4', 'p8']);
 });
+
+test('a shop name hangs before the glazing bars of the model, on a board (Mister B, note 5c36d8ac)', async () => {
+  const { barsInFront } = await import('./barsInFront.js');
+  const op = baseOp('flat');
+  // one upright bar, 6 cm wide, its face 9 cm before the glass, and the wall round the window, which is no bar
+  const bar = { positions: [-0.03, 0.4, 0.09, 0.03, 0.4, 0.09, 0.03, 3.2, 0.09, -0.03, 0.4, 0.09, 0.03, 3.2, 0.09, -0.03, 3.2, 0.09] };
+  const wall = { positions: [-3, 0, 0.2, -1.2, 0, 0.2, -1.2, 4, 0.2] };
+  assert.ok(Math.abs(barsInFront(op, [bar, wall]) - 0.09) < 1e-6);
+  assert.equal(barsInFront(op, [wall]), 0);
+  const names = buildApertureGeometry([{ op: { ...op, barOutM: 0.09 }, template: 'boutique', sign: { name: 'MISTER B', isPrimary: true } }], 251, undefined, 4);
+  const bare = buildApertureGeometry([{ op, template: 'boutique', sign: { name: 'MISTER B', isPrimary: true } }], 251, undefined, 4);
+  const front = (g: typeof names) => Math.max(...Array.from(g.positions).filter((_, i) => i % 3 === 2));
+  assert.ok(front(names) > 0.11 && front(names) < 0.13, `letters at ${front(names)}`);
+  assert.ok(front(bare) < 0.04);
+  const small = { ...op, crownM: 2.4, barOutM: 0.09 };
+  assert.equal(chooseApertureSign(small, { name: 'AMIGO', isPrimary: true }).kind, 'interior-hung');
+  assert.equal(chooseApertureSign({ ...small, barOutM: undefined }, { name: 'AMIGO', isPrimary: true }).kind, 'glass-letters');
+});

@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What is modelled where · Ride Amsterdam</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Canal Recall: per buurt inside the A10 ring, what is modelled and which kits, block faces, building types, models and landmark kits reach it.">
+<meta name="description" content="Canal Recall: per neighbourhood inside the A10 ring, what is drawn and which building sets, rows of houses, building types, models and landmark building sets reach it.">
 <style>
 :root{--bg:#f4f1e8;--ink:#2b2622;--mut:#6d655b;--card:#fffdf8;--line:#ddd5c4;--accent:#9a4a2e;--link:#2f5d8a;
   --ok:#2f6b46;--ok-bg:#dcebdf;--held:#8a5a12;--held-bg:#f3e4c4;--staged:#5d5a73;--staged-bg:#e3e1ec;--bad:#9a3a2a;
@@ -177,29 +177,29 @@ html.tool .bar .fp-btn.on{background:var(--day-accent-soft);border-color:var(--d
 <header class="top tool-head"><h1>What is modelled where</h1>
 <p class="tool-lede">Every neighbourhood inside the A10 ring, coloured by how its houses are drawn. Click a neighbourhood to see what stands there, or zoom in to look at single buildings.</p>
 <section id="now" class="scoreboard now" aria-label="Buildings covered today" hidden></section>
-<section id="scoreboard" class="scoreboard" aria-label="Building coverage inside the A10 ring" hidden></section>
+<section id="scoreboard" class="scoreboard" aria-label="Share of buildings drawn inside the A10 ring" hidden></section>
 <div class="bar">
-  <button id="fp-toggle" type="button" class="fp-btn" aria-pressed="false">Footprints</button>
-  <label>Buurt <input id="search" type="search" list="names" placeholder="Search a buurt by name" autocomplete="off" aria-label="Search a buurt by name"></label>
+  <button id="fp-toggle" type="button" class="fp-btn" aria-pressed="false">Outlines</button>
+  <label>Neighbourhood <input id="search" type="search" list="names" placeholder="Search a neighbourhood by name" autocomplete="off" aria-label="Search a neighbourhood by name"></label>
   <datalist id="names"></datalist>
   <label>Colour by <select id="metric" aria-label="Colour the map by"></select></label>
-  <label class="check"><input id="own-mark" type="checkbox" checked> Outline own look</label>
-  <label class="check"><input id="own-only" type="checkbox"> Only buurten with their own look</label>
-  <label class="check desc" id="desc-mark-l" style="display:none"><input id="desc-mark" type="checkbox" checked> Outline described houses</label>
-  <label class="check desc" id="desc-staged-l" style="display:none"><input id="desc-staged" type="checkbox"> Include staged preview (not live)</label>
+  <label class="check"><input id="own-mark" type="checkbox" checked> Outline own style</label>
+  <label class="check"><input id="own-only" type="checkbox"> Only neighbourhoods with their own style</label>
+  <label class="check desc" id="desc-mark-l" style="display:none"><input id="desc-mark" type="checkbox" checked> Outline houses with recorded details</label>
+  <label class="check desc" id="desc-staged-l" style="display:none"><input id="desc-staged" type="checkbox"> Include preview: ready but not in the game yet</label>
 </div>
 <p id="summary" role="status">Loading…</p>
 </header>
-<main class="tool-main" class="layout">
+<main class="tool-main layout">
   <div class="mapbox">
     <div class="mapwrap">
-      <canvas id="map" aria-label="Map of the buurten inside the A10 ring and their BAG footprints; click one to open its panel"></canvas>
+      <canvas id="map" aria-label="Map of the neighbourhoods inside the A10 ring and their building outlines (BAG register); click one to open its panel"></canvas>
       <div id="fp-status" hidden></div>
       <div class="zoom"><button id="zin" type="button" aria-label="Zoom in">+</button><button id="zout" type="button" aria-label="Zoom out">−</button><button id="zreset" type="button" aria-label="Reset view">⟲</button></div>
       <div id="tip" hidden></div>
     </div>
     <div class="legend" id="legend"></div>
-    <section id="own-list" aria-label="Buurten with their own look"></section>
+    <section id="own-list" aria-label="Neighbourhoods with their own style"></section>
   </div>
   <aside id="panel" aria-live="polite"><p class="hint">Loading the map…</p></aside>
 </main>

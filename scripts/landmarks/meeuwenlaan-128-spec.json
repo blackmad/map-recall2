@@ -1,0 +1,41 @@
+{
+  "id": "meeuwenlaan-128",
+  "pand": "0363100012095789",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Meeuwenlaan 128, one shop of 1,998 m2 in the BAG",
+    "bouwjaar": 1952,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "26 December 2026: Van Vloten, lettered on the roof edge, the hall and the flags on 2025-09-04; its Volvo signs were gone by then"
+  },
+  "streetNAP": 0.95,
+  "belowGroundMetres": -0.35,
+  "partyWallBearings": [
+    213
+  ],
+  "partyWallNote": "The south-west side stands against the lower shops of Meeuwenlaan 126; only its cladding shows.",
+  "zeroAt": [
+    4.92389,
+    52.38711
+  ],
+  "detachedStructures": [
+    {
+      "box": [
+        11.2,
+        -23,
+        12.9,
+        -21.7
+      ],
+      "evidence": "Flagpole with a tall Van Vloten banner in the garden before the showroom, placed by sight lines of recording_2025-09-04_07-46-10_00493, 00498 and 00571."
+    },
+    {
+      "box": [
+        14.7,
+        -20.3,
+        16.4,
+        -18.9
+      ],
+      "evidence": "Flagpole with a tall Van Vloten banner in the garden before the showroom, placed by sight lines of recording_2025-09-04_07-46-10_00493, 00498 and 00571."
+    }
+  ]
+}

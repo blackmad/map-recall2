@@ -1,20 +1,12 @@
 import { expect, test, type Page, type Request } from '@playwright/test';
-import { CANAL_CITIES } from '../../src/canalRecall/game/cities';
-import { dailyPoolPair, dailyRideDateKey, dailyRideRouteId } from '../../src/canalRecall/game/dailyRide';
+import { dailyPoolPair } from '../../src/canalRecall/game/dailyRide';
 import { landingFixtureEntries, type LandingScenario } from '../../src/canalRecall/landing/landingFixtures';
-import { DAILY_RIDE_ON_LANDING } from '../../src/canalRecall/featureFlags';
 
-// G2 (#272): the landing page for a returning player — Continue (names due)
-// and Free Ride — drawn from localStorage alone; Continue starts a review ride.
-// Today's ride is off on the landing since 2026-11-09 (user: "no daily ride";
-// DAILY_RIDE_ON_LANDING, F1 #311): its landing cases skip while the flag is
-// off and come back with it; `?ride=daily` still starts the ride (below).
-// Needs js/landing.bundle.js and the rebuilt route-selection bundle.
-const DAILY_OFF = 'Today’s ride is off on the landing (DAILY_RIDE_ON_LANDING, F1 #311)';
-
+// The homepage for a returning rider, drawn from localStorage alone: their own words over the same first picture,
+// one leading button (a review ride) and Free ride as a link. Today's ride has no place on it (user 2026-11-09,
+// "no daily ride"); `?ride=daily` still starts it (below).
 const LANDING = '/canal-drive/landing.html';
 const shots = process.env.G2_SHOTS || 'artifacts/g2-landing';
-const pois = CANAL_CITIES.amsterdam.curatedPois.map(poi => ({ ...poi }));
 /** Hosts the static page itself loads (fonts, video loops); anything else is a network read. */
 const STATIC_HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com', 'media.rideamsterdam.nl']);
 
@@ -41,72 +33,38 @@ function networkReads(page: Page): Request[] {
 test('a first-time visitor keeps the static landing', async ({ page }) => {
   await page.goto(LANDING);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Learn Amsterdam');
-  await expect(page.locator('#landing-returning-slot')).toBeHidden();
-  await expect(page.locator('[data-landing-card]')).toHaveCount(0);
+  await expect(page.locator('#try')).toBeVisible();
+  await expect(page.locator('[data-landing-go]')).toHaveCount(0);
 });
 
-test('a returning player gets Continue and Free Ride from localStorage alone, no network', async ({ page }, info) => {
-  const now = Date.now();
-  await seed(page, 'returning', now);
+test('a returning rider gets one leading button over the same picture, from localStorage alone', async ({ page }, info) => {
+  await seed(page, 'returning');
   const reads = networkReads(page);
   await page.goto(LANDING);
-  const slot = page.locator('#landing-returning-slot');
-  await expect(slot).toBeVisible();
-  await expect(page.locator('[data-landing-card]')).toHaveCount(DAILY_RIDE_ON_LANDING ? 3 : 2);
-  await expect(page.locator('[data-landing-card="review"] .landing-card-title')).toHaveText('7 names due · 12 min');
-  await expect(page.locator('[data-landing-card="free"]')).toBeVisible();
-  await expect(page.locator('[data-landing-stats]')).toContainText('Streak · 3 days');
-  await expect(page.locator('[data-landing-stats]')).toContainText('Passport · 4 stamps');
-  if (DAILY_RIDE_ON_LANDING) {
-    await expect(page.locator('.landing-board li')).toHaveCount(3);
-    const route = await page.locator('.landing-returning').getAttribute('data-daily-route');
-    expect(route).toBe(dailyRideRouteId(dailyRideDateKey(now), pois));
-  } else {
-    await expect(page.locator('[data-landing-card="daily"], [data-landing-go="daily"], .landing-board')).toHaveCount(0);
-    expect(await page.locator('.landing-returning').getAttribute('data-daily-route')).toBeNull();
-    // The two cards share the row: neither is wider than half of it, both on one line on desktop and phone.
-    const boxes = await page.locator('[data-landing-card]').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { y: Math.round(r.y), w: Math.round(r.width) }; }));
-    expect(boxes[0].y).toBe(boxes[1].y);
-    expect(Math.abs(boxes[0].w - boxes[1].w)).toBeLessThanOrEqual(2);
-  }
-  // The static hero still follows.
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Learn Amsterdam');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome back');
+  await expect(page.locator('.hero .stamp')).toHaveCount(1);
+  await expect(page.locator('[data-landing-go="free"]')).toBeVisible();
+  await expect(page.locator('[data-landing-progress]')).toHaveText('3 days in a row · 4 stamps');
+  await expect(page.locator('#try')).toBeHidden();
+  const m = await page.evaluate(() => {
+    const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+    return { top: box('.top').bottom, hero: box('.hero-view').top, button: box('.hero .stamp').bottom, vh: innerHeight, vw: innerWidth, scroll: document.documentElement.scrollWidth };
+  });
+  expect(m.hero - m.top, 'nothing between the menu and the picture').toBeLessThanOrEqual(1);
+  expect(m.button, 'the button is on the first screen').toBeLessThanOrEqual(m.vh);
+  expect(m.scroll).toBeLessThanOrEqual(m.vw);
   await page.waitForLoadState('networkidle');
-  // The What's New toast (G7, whats-new-toast.bundle.js) reads the notes, their landing times and the deployment stamp on
-  // every landing load; the returning player's cards themselves come from localStorage alone.
-  const toastReads = /\/(whats-new-notes|whats-new-landed|deployment)\.json(\?|$)/;
-  expect(reads.filter(r => !toastReads.test(r.url())).map(r => `${r.resourceType()} ${r.url()}`)).toEqual([]);
+  // The What's New line reads the notes and the deployment stamp on every load; the rider's words come from localStorage alone.
+  const newsReads = /\/(whats-new-notes|whats-new-landed|deployment)\.json(\?|$)/;
+  expect(reads.filter(r => !newsReads.test(r.url())).map(r => `${r.resourceType()} ${r.url()}`)).toEqual([]);
   await page.screenshot({ path: `${shots}/landing-returning-${info.project.name}.png` });
-  await page.locator('#landing-returning-slot').screenshot({ path: `${shots}/landing-cards-${info.project.name}.png` });
 });
 
 test('?landing=0 keeps the static landing for a returning player', async ({ page }) => {
   await seed(page, 'returning');
   await page.goto(`${LANDING}?landing=0`);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Learn Amsterdam');
-  await expect(page.locator('[data-landing-card]')).toHaveCount(0);
-});
-
-test('today’s route is identical in two browsers on the same date', async ({ browser }) => {
-  test.skip(!DAILY_RIDE_ON_LANDING, DAILY_OFF);
-  // 23:30 UTC on 11 Nov is 12 Nov in Amsterdam: the ride follows Amsterdam's date, not the browser's.
-  // (A buurt-pool day, after DAILY_POOL_CUTOVER.)
-  const at = Date.UTC(2026, 10, 11, 23, 30);
-  const ids: Array<string | null> = [];
-  for (const timezoneId of ['Europe/Amsterdam', 'America/Los_Angeles']) {
-    const context = await browser.newContext({ timezoneId });
-    const page = await context.newPage();
-    await page.clock.setFixedTime(at);
-    await seed(page, 'returning', at);
-    await page.goto(LANDING);
-    await expect(page.locator('.landing-returning')).toBeVisible();
-    ids.push(await page.locator('.landing-returning').getAttribute('data-daily-route'));
-    await context.close();
-  }
-  expect(ids[0]).toBeTruthy();
-  expect(ids[1]).toBe(ids[0]);
-  expect(ids[0]).toBe(dailyRideRouteId('2026-11-12', pois));
-  expect(ids[0]).toMatch(/^2026-11-12:(buurt|tour)-/);
+  await expect(page.locator('[data-landing-go]')).toHaveCount(0);
 });
 
 type RideGame = {
@@ -135,7 +93,7 @@ const rideState = (page: Page) => page.evaluate(() => {
   } : null;
 });
 
-test('Continue starts a review ride past the names due', async ({ page }) => {
+test('Continue riding starts a review ride past the names due', async ({ page }) => {
   test.setTimeout(150_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
   await seed(page, 'returning');
@@ -146,22 +104,6 @@ test('Continue starts a review ride past the names due', async ({ page }) => {
   await expect.poll(async () => (await rideState(page))?.review?.length ?? 0, { timeout: 90_000 }).toBeGreaterThan(0);
   const ride = await rideState(page);
   expect(ride?.pattern).toBe('surprise');
-});
-
-test('Today’s ride launches the pair the landing named', async ({ page }) => {
-  test.skip(!DAILY_RIDE_ON_LANDING, DAILY_OFF);
-  test.setTimeout(150_000);
-  await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
-  const now = Date.now();
-  await seed(page, 'returning', now);
-  await page.goto(LANDING);
-  const id = await page.locator('.landing-returning').getAttribute('data-daily-route');
-  await page.locator('[data-landing-go="daily"]').click();
-  await expect(page).toHaveURL(/\?ride=daily/);
-  await expect.poll(async () => (await rideState(page))?.chosen, { timeout: 60_000 }).toBe('daily');
-  const ride = await rideState(page);
-  expect(ride?.hasDaily).toBe(true);
-  expect(`${dailyRideDateKey(now)}:${ride?.from}>${ride?.to}`).toBe(id);
 });
 
 // The buurt pool (#279): a real ride for three dates starts on the pair the
@@ -207,9 +149,9 @@ for (const date of ['2026-11-10', '2026-11-12', '2026-12-24', '2027-03-01']) {
   });
 }
 
-// R2-11 (#304): the What's New toast on a phone wraps instead of truncating, its link is a 44 px target,
-// and it covers neither the landing heading nor the returning cards.
-test('the What’s New toast fits a 390x664 phone: wrapped text, 44 px link, covers nothing', async ({ page }, info) => {
+// R2-11 (#304): the What's New line on a phone wraps instead of truncating, its link is a 44 px target,
+// and it covers neither the heading nor the buttons.
+test('the What’s New line fits a 390x664 phone: wrapped text, 44 px link, covers nothing', async ({ page }, info) => {
   test.skip(info.project.name !== 'iphone', 'the phone layout');
   await page.setViewportSize({ width: 390, height: 664 });
   await seed(page, 'returning');
@@ -225,7 +167,7 @@ test('the What’s New toast fits a 390x664 phone: wrapped text, 44 px link, cov
     return {
       toast: r(document.querySelector('#whats-new-toast')), link: r(document.querySelector('.whats-new-toast a')), close: r(document.querySelector('.whats-new-toast button')),
       textClipped: text.scrollWidth > text.clientWidth + 1 || text.scrollHeight > text.clientHeight + 1,
-      overH1: hits('h1'), overCards: hits('#landing-returning-slot'), vw: innerWidth, vh: innerHeight, scrollX: document.documentElement.scrollWidth,
+      overH1: hits('h1'), overButtons: hits('.hero .ctas'), vw: innerWidth, vh: innerHeight, scrollX: document.documentElement.scrollWidth,
     };
   });
   console.log('R2-11 toast', JSON.stringify(m));
@@ -234,6 +176,6 @@ test('the What’s New toast fits a 390x664 phone: wrapped text, 44 px link, cov
   expect(m.close!.h, 'close height').toBeGreaterThanOrEqual(44);
   expect(m.textClipped, 'title not clipped').toBe(false);
   expect(m.overH1, 'covers the heading').toBe(false);
-  expect(m.overCards, 'covers the returning cards').toBe(false);
+  expect(m.overButtons, 'covers the buttons').toBe(false);
   expect(m.scrollX).toBeLessThanOrEqual(m.vw);
 });

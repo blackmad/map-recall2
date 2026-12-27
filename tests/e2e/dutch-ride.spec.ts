@@ -46,7 +46,7 @@ const ENGLISH_FEEDBACK = /\b(Correct|Not quite|This is|Passed|pts|new name bonus
 test('Dutch ride C: answer feedback and place names', async ({ page }) => {
   test.setTimeout(300_000);
   await seed(page);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
   await page.waitForTimeout(1500);
   const surfaces: Record<string, string> = {};
 
@@ -100,7 +100,7 @@ test('Dutch ride C: answer feedback and place names', async ({ page }) => {
     const g = (window as any).canalRecallGame;
     g._landmarkNotice = null;
     g.routeFrom = { ...g.routeFrom, name: 'Torture Museum' };
-    g.routeTo = { ...g.routeTo, name: 'Pathé Tuschinski Cinema', reviewStop: undefined };
+    g.routeTo = { ...g.routeTo, name: 'Pathé Tuschinski Cinema' };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 150, quizBestStreak: 2 });
     g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;
   });
@@ -166,7 +166,7 @@ test('Dutch ride C: map labels and the arrival paragraph speak Dutch (#307)', as
       const g = (window as any).canalRecallGame;
       const lm = g.landmarks.find((l: any) => l.id === landmarkId);
       g._landmarkNotice = null;
-      g.routeTo = { ...g.routeTo, landmarkId: lm.id, name: lm.name, reviewStop: undefined };
+      g.routeTo = { ...g.routeTo, landmarkId: lm.id, name: lm.name };
       g._finishBlurb = null;
       g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;
     }, id);

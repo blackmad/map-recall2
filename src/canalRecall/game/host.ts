@@ -174,11 +174,22 @@ export interface LandmarkHost extends GameCoreHost {
   _seenLandmarkNames: Set<string>;
   /** Encyclopedia cards already shown this drive, keyed like landmark ids. */
   _seenStreetKnowledge: Set<string>;
+  /** `GameState`: the ride's texts wait for the loading screen to go. */
+  state: number;
+  /** This load of the city's files; a newer one makes the older's late files void. */
+  _landmarkLoad?: object;
+  /** False while the ride's stories and name origins (facts/rideText.ts) are still on their way. */
+  _rideTextReady?: boolean;
+  /** Stops listening for a change of language, which fetches the other language's texts. */
+  _rideTextLanguage?: (() => void) | null;
+  /** The street card asked for before those texts arrived. */
+  _waitingKnowledge?: { name: string; type: 'street' | 'water' | 'bridge'; id: string; at: number } | null;
+  _tellWaitingCard(): void;
   /** City whose start files were prefetched on the setup screen. */
   _prefetchedCityId?: string;
 
-  /** Generated trivia by feature id, from the published `facts.json`. Empty
-   *  when the file is absent, in which case cards fall back to the lede. */
+  /** Generated trivia by feature id, from the ride's copy of `facts.json`
+   *  (facts/rideText.ts). Empty until it arrives; then cards fall back to the lede. */
   _facts: FactIndex;
   /** What the player has already been told, carried between sessions. */
   _factRotation: RotationState;
@@ -277,7 +288,7 @@ export interface RecallHost extends GameCoreHost {
   _factRotation: RotationState;
 
   routeFrom: { id: string; name: string };
-  routeTo: { id: string; name: string; reviewStop?: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
+  routeTo: { id: string; name: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
   routeOptions: { answerMode: AnswerMode };
   routeDifficulty: RouteDifficulty;
   gameyFeatures: boolean;
@@ -489,7 +500,7 @@ export interface PresentationHost extends GameCoreHost {
   routeOptions: { answerMode: AnswerMode; line: boolean; arrow: boolean; minimap: boolean };
 
   routeFrom: { id: string; name: string };
-  routeTo: { id: string; name: string; reviewStop?: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
+  routeTo: { id: string; name: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
   routePath: WorldPoint[] | null;
   _liveRoutePath: WorldPoint[] | null;
   /** routeRemaining.ts suffix sums for the destination readout, per routePath. */

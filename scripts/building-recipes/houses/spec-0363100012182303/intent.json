@@ -35,7 +35,11 @@
    "retailSlot": {
     "paint": "#e6e2d8",
     "evidence": "white timber pui with an entresol of lights (glare on the crop), 2022-04-26"
-   }
+   },
+   "panes": [
+    2,
+    2
+   ]
   }
  ],
  "roof": {

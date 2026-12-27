@@ -26,15 +26,20 @@ export const VARIANTS: readonly Variant[] = [
   { id: 'birds', name: 'With birds', flags: { cityLife: 'birds' }, needs: 'city-life-v1' },
 ];
 
-/** Every load crashed on David's iPhone (2026-12-25), and no simulator does that: the same ride with parts off, the barest first. */
+/**
+ * Every load crashed on David's iPhone (2026-12-25), and no simulator does that. The barest ride finished there and the
+ * ordinary one did not (26 Dec), so each ride here puts one group of parts back, up to the ordinary one, and the test ends
+ * at the first crash: what that ride added is what tips it over. A second crash would make Safari give up on the tab.
+ */
 // Not texCompress=0: in the iPhone simulator that takes the page from 1.4 to 2.5 GB.
-const PICTURES_LATE = { earlyLoad: '0', atlasWorker: '0' };
+const LOW = { tier: 'low' }, LATE = { earlyLoad: '0', atlasWorker: '0', startHold: '0' };
+const NO_LOOK = { cityLook: '0' }, NO_THINGS = { freePlants: '0', markets: '0', parkedBikes: '0', terraces: '0' };
 export const SEARCH: readonly Variant[] = [
-  { id: 'bare', name: 'Almost everything off', flags: { ...PICTURES_LATE, tier: 'low', cityLook: '0', freePlants: '0', markets: '0', parkedBikes: '0', terraces: '0', startHold: '0' }, rideS: 15 },
-  { id: 'plain-walls', name: 'Walls without pictures', flags: { cityLook: '0' }, rideS: 15 },
-  { id: 'pictures-late', name: 'Wall pictures painted later', flags: PICTURES_LATE, rideS: 15 },
-  { id: 'low', name: 'Low quality', flags: { tier: 'low' }, rideS: 15 },
-  { id: 'short', name: 'As phones get it now, short', flags: {}, rideS: 15 },
+  { id: 'bare', name: 'Almost everything off', flags: { ...LOW, ...LATE, ...NO_LOOK, ...NO_THINGS }, rideS: 15 },
+  { id: 'add-look', name: 'Wall pictures back', flags: { ...LOW, ...LATE, ...NO_THINGS }, rideS: 15 },
+  { id: 'add-things', name: 'Plants, stalls, bikes and terraces back', flags: { ...LOW, ...LATE }, rideS: 15 },
+  { id: 'add-early', name: 'Early loading back', flags: LOW, rideS: 15 },
+  { id: 'short', name: 'Normal quality back, as phones get it now', flags: {}, rideS: 15 },
 ];
 export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id);
 export type TestKind = 'quick' | 'compare' | 'search';
@@ -49,10 +54,24 @@ export function planRides(kind: TestKind, engineText: string): string[] {
 
 export function rideQuery(variantId: string): string {
   const v = variantOf(variantId) ?? VARIANTS[0];
-  return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...v.flags }).toString();
+  // Through the rider's eyes, as the game is meant to be seen (David 2026-12-26: "either FPS or 3rd person, not overhead").
+  // The search for a crash keeps the view that the phone crashed in.
+  const view: Record<string, string> = SEARCH.includes(v) ? {} : { cam: 'fps' };
+  return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...view, ...v.flags }).toString();
 }
 
-export interface Beat { at: number; phase: 'loading' | 'riding'; step?: string; s: number }
+export interface Beat { at: number; phase: 'loading' | 'riding'; step?: string; s: number; trail?: string }
+
+/** What the page held at one beat: seconds since it opened, blocks of houses, three.js shapes and pictures. */
+export interface Held { s: number; blocks?: number; shapes?: number; pictures?: number }
+/** A ride's result is sent as at most 600 characters (firestore.rules), its other fields included. */
+export const TRAIL_MAX = 380;
+/** The way to a crash in one line: where the ground came from, the last load steps with their second, then what the page held in its last seconds. */
+export function trailText(ground: string | undefined, steps: ReadonlyArray<readonly [string, number]>, held: readonly Held[]): string {
+  const n = (v?: number) => v ?? '-';
+  return [`ground ${ground ?? '-'}`, steps.slice(-6).map(([name, ms]) => `${name} ${(ms / 1000).toFixed(1)}`).join(', '),
+    held.slice(-12).map(h => `${h.s}:${n(h.blocks)}/${n(h.shapes)}/${n(h.pictures)}`).join(' ')].join(' | ').slice(0, TRAIL_MAX);
+}
 export interface Figures {
   /** Seconds from opening the page until the ride could start. */
   loadS: number;
@@ -71,7 +90,7 @@ export interface Figures {
 }
 export type Outcome = { variant: string } & (
   | { kind: 'done'; figures: Figures }
-  | { kind: 'crashed'; phase: Beat['phase']; s: number; step?: string }
+  | { kind: 'crashed'; phase: Beat['phase']; s: number; step?: string; trail?: string }
   | { kind: 'interrupted' }
   | { kind: 'failed'; why: string });
 
@@ -94,7 +113,8 @@ export interface TestState {
 }
 
 export const newTest = (kind: TestState['kind'], plan: string[], now: number): TestState => ({ v: 1, kind, plan, results: [], startedAt: now, tells: true });
-export const nextRide = (s: TestState): string | null => s.plan[s.results.length] ?? null;
+/** Looking for a crash ends at the first one. */
+export const nextRide = (s: TestState): string | null => s.kind === 'search' && s.results.some(r => r.kind === 'crashed') ? null : s.plan[s.results.length] ?? null;
 
 export function parseState(raw: string | null): TestState | null {
   try {
@@ -115,9 +135,16 @@ export function withOutcome(s: TestState, o: Outcome): TestState {
 export function settleUnfinished(s: TestState): TestState {
   const variant = nextRide(s);
   if (!s.beat || !variant) return s;
-  if (!s.left) return withOutcome(s, { variant, kind: 'crashed', phase: s.beat.phase, s: s.beat.s, step: s.beat.step });
+  if (!s.left) return withOutcome(s, { variant, kind: 'crashed', phase: s.beat.phase, s: s.beat.s, step: s.beat.step, ...(s.beat.trail && { trail: s.beat.trail }) });
   if ((s.retries ?? 0) >= 1) return withOutcome(s, { variant, kind: 'interrupted' });
   return { ...s, beat: undefined, left: undefined, retries: (s.retries ?? 0) + 1 };
+}
+
+/** What a finished search says. */
+export function searchVerdict(s: TestState): string {
+  const last = s.results.at(-1), name = last && (variantOf(last.variant)?.name ?? last.variant);
+  if (last?.kind !== 'crashed') return s.results.every(r => r.kind === 'done') ? 'No ride crashed.' : 'No crash, but not every ride was measured.';
+  return s.results.length === 1 ? 'It crashes even with almost everything off.' : `It crashed at: ${name}.`;
 }
 
 /** A frame that took this long is a pause the rider sees. */

@@ -1,0 +1,120 @@
+{
+  "note": "Articles hung on an Amsterdam place of the same or a neighbouring name. facts:edit removes them; the check fails when an enrichment brings one back.",
+  "articles": [
+    {
+      "name": "Jaargetijden",
+      "article": "nl:Brug Driemond",
+      "reason": "a drawbridge in Driemond"
+    },
+    {
+      "name": "Texelweg",
+      "article": "nl:Texel (eiland)",
+      "reason": "the island, not the road"
+    },
+    {
+      "name": "Koninginneweg",
+      "article": "nl:Zeilstraat",
+      "reason": "the street it runs into"
+    },
+    {
+      "name": "Prins Hendrikkade",
+      "article": "nl:Kattenburgerplein",
+      "reason": "the square at its end"
+    },
+    {
+      "name": "IJburglaan",
+      "article": "nl:Enneüs Heermabrug",
+      "reason": "the bridge it crosses, which has its own card"
+    },
+    {
+      "name": "Provinciale weg",
+      "article": "en:Transport in the Netherlands",
+      "reason": "all roads of the country"
+    },
+    {
+      "name": "Voorboezem",
+      "article": "nl:Voorboezem",
+      "reason": "a watercourse on Wieringen"
+    },
+    {
+      "name": "Afwateringstocht",
+      "article": "nl:Hoofdwatergang",
+      "reason": "main watercourses in general"
+    },
+    {
+      "name": "Oostertocht",
+      "article": "nl:Oostertocht",
+      "reason": "a district of Heerhugowaard"
+    },
+    {
+      "name": "Colakreek",
+      "article": "en:Cola Creek",
+      "reason": "a creek in Suriname"
+    },
+    {
+      "name": "Grote Haven",
+      "article": "nl:Grand Harbour",
+      "reason": "the harbour of Valletta, Malta"
+    },
+    {
+      "name": "Marinehaven",
+      "article": "nl:Marinehaven",
+      "reason": "naval harbours in general"
+    },
+    {
+      "name": "Barnegat",
+      "article": "en:Barnegat",
+      "reason": "a list of places called Barnegat"
+    },
+    {
+      "name": "Syphonsluis",
+      "article": "nl:Sifon van het Merwedekanaal",
+      "reason": "a siphon near Utrecht"
+    },
+    {
+      "name": "Schutsluis",
+      "article": "nl:Schutsluis",
+      "reason": "locks in general"
+    },
+    {
+      "name": "Groote Braak",
+      "article": "en:St. Peter's flood",
+      "reason": "the flood of 1717 and an earlier one"
+    },
+    {
+      "name": "Weteringschans",
+      "article": "en:Amsterdam-Centrum",
+      "reason": "the whole city centre"
+    },
+    {
+      "name": "Brug 361",
+      "article": "nl:Brug 244",
+      "reason": "the bridge designed with it, further along the Nieuwe Hemweg"
+    },
+    {
+      "name": "Brug 388",
+      "article": "nl:Brug 275",
+      "reason": "a railway bridge"
+    },
+    {
+      "name": "HvA",
+      "article": "nl:Hogeschool voor Economische Studies (Amsterdam)",
+      "reason": "a former business school"
+    },
+    {
+      "name": "Monument van voetbalclub BPC",
+      "article": "nl:Lijst van oorlogsmonumenten in Amsterdam",
+      "reason": "a list of all war memorials"
+    },
+    {
+      "name": "Binnen Dommersstraat",
+      "article": "nl:Brug 148",
+      "reason": "the bridge at the end of the street"
+    },
+    {
+      "name": "Ringweg-West",
+      "article": "nl:Tweede Coentunnel",
+      "reason": "the tunnel, not the road"
+    }
+  ]
+}

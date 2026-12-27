@@ -39,7 +39,6 @@ async function rideToFinish(page: Page): Promise<void> {
   await page.evaluate(() => { (window as any).canalRecallGame.maxAsksPerMinute = 0; });
   await page.evaluate(async () => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 200, quizBestStreak: 2 });
     const path: Pt[] = [...g.routePath, g.track.finishPoint];
     const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
