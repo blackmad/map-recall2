@@ -10,6 +10,7 @@ import { BUSH_LEAF, BUSH_PLAIN } from '../houseboatVolumes';
 import { PLANTER_BOX_CROWN_TRIS, PLANTER_BOX_STEM } from '../shopProps/props';
 import { STOREFRONT_PLANTER_CROWN_TRIS, STOREFRONT_PLANTER_STEM } from '../storefrontPlanter';
 import { HIDDEN } from '../look/highlight';
+import { softLeafEdges } from '../look/leafEdges';
 import { freePlantsOn, KEEP_NORMAL, loadPack, packTexture, type PlantPack } from './pack';
 
 /** What a chunk draws: a box is eight triangles in a row, a bush eighteen; three corners each. */
@@ -110,7 +111,7 @@ export class PlantParts {
       shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
     };
     m.customProgramCacheKey = () => 'canal-house-plants';
-    return (this.material = m);
+    return (this.material = softLeafEdges(m));
   }
 }
 

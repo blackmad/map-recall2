@@ -4684,6 +4684,7 @@
     }
     /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
     _freeRideStreetOrigin() {
+      if (this._rideTextReady === false) return;
       const cue = this._freeRideOriginCue ||= new StreetOriginCue();
       const name = cue.due(this._lastPlaqueName || "", this.raceTime);
       if (!name) return;

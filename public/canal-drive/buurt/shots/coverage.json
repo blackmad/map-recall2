@@ -459,7 +459,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 144,
+  "buildings": 145,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -633,7 +633,7 @@
  },
  {
   "slug": "rivierenbuurt",
-  "buildings": 31,
+  "buildings": 32,
   "kits": 0,
   "facts": 22,
   "origins": 93,
@@ -646,7 +646,7 @@
  },
  {
   "slug": "scheldebuurt",
-  "buildings": 16,
+  "buildings": 17,
   "kits": 0,
   "facts": 15,
   "origins": 60,
@@ -783,7 +783,7 @@
  },
  {
   "slug": "uilenburg",
-  "buildings": 5,
+  "buildings": 6,
   "kits": 0,
   "facts": 25,
   "origins": 21,

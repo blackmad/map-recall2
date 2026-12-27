@@ -42,6 +42,7 @@ export function applyNoteFixes(ext: Ext, fixes: readonly NoteFix[]): string[] {
       if (ex.stale?.[p]) { delete ex.stale[p]; ex.staleSure = ex.staleSure?.filter(x => x !== p); ex.gapSure = ex.gapSure?.filter(x => x !== p); }
     }
     if (f.refine) (ext.refine ??= {})[p] = f.refine;
+    if (f.board) (ext.boards ??= {})[p] = f.board;
     if (f.paint) { (ext.paint ??= {})[p] = f.paint; if (ext.dark) ext.dark = ext.dark.filter(d => d !== p); }
     log.push(`${f.note} ${f.place}: ${JSON.stringify(ext.buildings[p])} refine=${ext.refine?.[p] ?? '-'} units=${JSON.stringify(ext.units?.[p]?.map(u => [ext.templates[u[0]], u[5] ?? '']) ?? null)}`);
   }

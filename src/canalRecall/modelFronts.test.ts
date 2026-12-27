@@ -1,6 +1,7 @@
 // Lane shop-interiors-20261211 (modelFronts.ts, `?modelFronts=1`). Regression: note c7d09365 ("why no logo/name (giant)"),
 // Giant, Overtoom 197 (pand 0363100012236683): the bespoke model overtoom-197 covers the pand, so the template front
 // never drew. The board's foot (3.74 m) is model-fronts.json's, from the model's ground-storey openings.
+import { SANS_PAGE } from './retailLogos.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildChunk } from './threeBuildingMesh.js';
@@ -41,7 +42,7 @@ test('Giant (note c7d09365): the board alone, at the model\'s ground-storey top,
   for (let i = r!.start; i < r!.start + r!.count; i++) {
     const z = on.positions[i * 3 + 2];
     zMin = Math.min(zMin, z); zMax = Math.max(zMax, z);
-    if (on.layers[i] === 200) lettered++;
+    if (on.layers[i] === 200 + SANS_PAGE) lettered++;
   }
   assert.ok(Math.abs(zMin - FOOT) < 0.2, `board foot ${zMin.toFixed(2)} m`);
   assert.ok(zMax < FOOT + 1.1, `board top ${zMax.toFixed(2)} m`);
