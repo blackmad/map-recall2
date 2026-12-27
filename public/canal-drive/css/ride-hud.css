@@ -24,7 +24,7 @@
 .stacked .ride-here-lead + .ride-here-sign { margin-right: auto; }
 
 .ride-goal {
-  flex: none; box-sizing: border-box; width: 320px; margin-left: auto; padding: 12px 14px 14px; border-radius: 10px;
+  container-type: inline-size; flex: none; box-sizing: border-box; width: 320px; margin-left: auto; padding: 12px 14px 14px; border-radius: 10px;
   background: var(--day-paper-raised); box-shadow: 0 2px 8px rgba(31, 28, 23, .2);
 }
 .ride-goal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 7px; min-height: 20px; }
@@ -46,7 +46,9 @@
 .stacked .ride-goal { width: auto; margin-left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 12px; }
 .stacked .ride-goal-top { display: contents; }
 /* The street you are on is the large sign; where you go is a small one, broken only where it would push the distance off its line. */
-.stacked .ride-goal > .street-sign { order: 1; max-width: calc(100% - 168px); --sign-type: 16px; padding: 6px 11px 5px 10px; border-radius: 6px; }
+.stacked .ride-goal > .street-sign { order: 1; --sign-type: 16px; --sign-room: 196px; max-width: calc(100% - 168px);
+  /* A word too long for that even in the smallest type gets the line to itself, unbroken. */
+  min-width: min(100%, calc(var(--sign-word, 1) * 7.7px + 22px)); padding: 6px 11px 5px 10px; border-radius: 6px; }
 .stacked .ride-goal > .street-sign .street-sign-line { display: inline; }
 .stacked .ride-goal-distance { order: 2; margin-left: auto; }
 .stacked .ride-goal > .ride-goal-line { order: 3; flex: 1 1 55%; margin: 0; }
