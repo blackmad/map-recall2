@@ -57,12 +57,14 @@ export const STUTTER: readonly Variant[] = [
   { id: 'saddle-parts', name: 'From the saddle, part by part', flags: { cam: 'fps' }, rideS: 12, parts: true },
 ];
 /**
- * Which view a phone starts in (David, 2026-12-26: a low camera, so that more of the architecture shows): the view of
- * today, the low one behind the bike, through the rider's eyes, and today's again, because a warm phone slows down. The
- * low one may become the standard only when its slow frames and longest stall are no worse than today's.
+ * Which view a phone starts in (David, 2026-12-26: a low camera, so that more of the architecture shows; on
+ * 2026-12-27 David picked a tilted view of the house fronts, `chase` on phones since PR 973): that one, the old high view (`above=0`),
+ * the low one behind the bike, through the rider's eyes, and the first again, because a warm phone slows down. A view may
+ * become the standard only when its slow frames and longest stall are no worse than those of the old one.
  */
 export const VIEWS: readonly Variant[] = [
-  { id: 'view-high', name: 'High behind the bike, as phones start now', flags: { cam: 'chase' }, rideS: ABOVE_S },
+  { id: 'view-fronts', name: 'Tilted, on the house fronts', flags: { cam: 'chase' }, rideS: ABOVE_S },
+  { id: 'view-high', name: 'High behind the bike, as it was', flags: { cam: 'chase', above: '0' }, rideS: ABOVE_S },
   { id: 'view-low', name: 'Low behind the bike', flags: { cam: 'close' }, rideS: ABOVE_S },
   { id: 'view-eyes', name: "Through the rider's eyes", flags: { cam: 'fps', fpsFov: '82' }, rideS: ABOVE_S },
 ];
