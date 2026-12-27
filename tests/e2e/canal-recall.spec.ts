@@ -59,10 +59,10 @@ declare global {
   }
 }
 
-async function openCarRoute(page: Page): Promise<void> {
+async function openCarRoute(page: Page, metBefore = false): Promise<void> {
   // Submit through the form so the driving harness is independent of mobile
   // scroll/zoom hit-testing; mobile setup tap targets have separate UI tests.
-  await openRoute(page, { travelMode: 'car', viewMode: 'north' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', metBefore });
 }
 
 test('boots and starts a route from the setup form', async ({ page }) => {
@@ -80,8 +80,8 @@ test('typed road guard bundle is loaded by Canal Recall', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => typeof window.CanalRecallCar?.constrainCarToRoad)).toBe('function');
 });
 
-test('HUD hides a new street before the delayed question opens', async ({ page }) => {
-  await openCarRoute(page);
+test('HUD hides a street met before until its question opens', async ({ page }) => {
+  await openCarRoute(page, true);
   const hudCall = await page.evaluate(() => {
     const game = window.canalRecallGame;
     game.quizCurrentName = 'Previous Street';
@@ -105,7 +105,7 @@ test('HUD hides a new street before the delayed question opens', async ({ page }
 // premise, and on the iPhone profile it is a nameless cycle path beside the
 // Amstel (Amsteldijk), where there is no street name to withhold.
 test('HUD withholds an unanswered street even when the bike is turned across it', async ({ page }) => {
-  await openCarRoute(page);
+  await openCarRoute(page, true);
   const hudCall = await page.evaluate(() => {
     const game = window.canalRecallGame as any;
     const spans = (game.track.segments as Array<{ name?: string; points: Array<{ x: number; y: number }> }>)
@@ -116,7 +116,6 @@ test('HUD withholds an unanswered street even when the bike is turned across it'
     if (!span) return null;
     const pts = span.points, i = Math.floor((pts.length - 1) / 2);
     const at = game.track.getNearestRoad((pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
-    game.maxAsksPerMinute = 0;
     Object.assign(game.player, { x: at.x, y: at.y, vx: 0, vy: 0, speed: 0, angle: at.angle });
     const road = game.track.getRoadName(game.player.x, game.player.y, game.player.angle);
     game.player.angle = at.angle + Math.PI / 2; // turned across the street
@@ -357,10 +356,12 @@ test('a learned street can open its encyclopedia card and article', async ({ pag
 
 test('a named bridge card says what the city bridge register records (Blauwbrug, Magere Brug)', async ({ page }) => {
   await openCarRoute(page);
-  // The register arrives after the ride starts, with the street-name origins.
+  // The register arrives during the start, the name origins once the ride has begun (facts/rideText.ts). The card
+  // below is read at once, so both have to be in; in the game a card opened earlier takes its text when they arrive.
   await expect.poll(() => page.evaluate(() => {
     const game = window.canalRecallGame;
-    return Boolean(game.streetKnowledge.get(`bridge:${game._normaliseCanalName('Blauwbrug')}`)?.structureFact);
+    const entry = (name: string) => game.streetKnowledge.get(`bridge:${game._normaliseCanalName(name)}`);
+    return Boolean(entry('Blauwbrug')?.structureFact && entry('Magere Brug')?.nameOrigin);
   }), { timeout: 20_000 }).toBe(true);
   const cards = await page.evaluate(() => {
     const game = window.canalRecallGame;

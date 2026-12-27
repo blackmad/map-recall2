@@ -17,7 +17,7 @@ type OverlayGame = {
   viewport: { width: number; height: number; mode: string };
   routeOptions: { answerMode: string };
   hud: { drawStick: (...args: unknown[]) => void; drawStreetPad: (...args: unknown[]) => void };
-  input: { dpad: { cx: number; cy: number } | null };
+  input: { dpad: { cx: number; cy: number; buttons: Record<'left' | 'right' | 'back', { x: number; y: number; width: number; height: number }> | null } | null };
   canvas: HTMLCanvasElement;
   camera: { rotation: number };
   _finishButtonBounds?: Array<{ x: number; y: number; w: number; h: number; id: string }>;
@@ -92,8 +92,7 @@ test('street pad: parked until pressed, then rides on, queues a turn, and back t
     const game = window.canalRecallGame;
     const rect = game.canvas.getBoundingClientRect();
     const scale = rect.width / CANVAS_W;
-    const ui = (window as unknown as { CanalRecallUi: { streetPadRects: (p: unknown) => Record<string, { x: number; y: number; width: number; height: number }> } }).CanalRecallUi;
-    const rects = ui.streetPadRects(game.input.dpad);
+    const rects = game.input.dpad!.buttons!;
     const centre = (r: { x: number; y: number; width: number; height: number }) => ({ x: rect.left + (r.x + r.width / 2) * scale, y: rect.top + (r.y + r.height / 2) * scale });
     return { left: centre(rects.left), right: centre(rects.right), back: centre(rects.back) };
   });

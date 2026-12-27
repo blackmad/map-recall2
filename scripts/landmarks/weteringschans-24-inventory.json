@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-24",
+ "pand": "0363100012172643",
+ "brief": "scripts/landmarks/weteringschans-24-builder.ts",
+ "signature": [
+  "corner-tower",
+  "bay-window",
+  "window-hoods",
+  "round-dormers",
+  "medallions"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 38,
+   "lengthM": 13.3,
+   "centre": [
+    4.8861799,
+    52.3612267
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001542_pano_0001_000116",
+   "capturedAt": "2020-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-tower",
+     "kind": "other",
+     "where": "eight-sided brick tower with a slate spire on the canal side",
+     "approxSizeM": [
+      5.5,
+      26
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001542_pano_0001_000116",
+     "how": "oct prisms and spire"
+    },
+    {
+     "id": "bay-window",
+     "kind": "other",
+     "where": "white canted bay under a balustrade",
+     "approxSizeM": [
+      4,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001542_pano_0001_000116",
+     "how": "bay"
+    },
+    {
+     "id": "window-hoods",
+     "kind": "other",
+     "where": "white surrounds with segmental hoods and keystones",
+     "approxSizeM": [
+      1.9,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001542_pano_0001_000116",
+     "how": "hood"
+    },
+    {
+     "id": "round-dormers",
+     "kind": "other",
+     "where": "round-headed dormers with scrolled cheeks in the mansard",
+     "approxSizeM": [
+      1.4,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001542_pano_0001_000116",
+     "how": "roundDormer"
+    },
+    {
+     "id": "medallions",
+     "kind": "other",
+     "where": "two medallions with heads over the stair window",
+     "approxSizeM": [
+      0.84,
+      0.84
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001542_pano_0001_000116",
+     "how": "disc and lump; the heads are plain"
+    }
+   ]
+  }
+ ]
+}

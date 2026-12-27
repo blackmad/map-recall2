@@ -1,3 +1,4 @@
+import { SANS_PAGE } from './retailLogos.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ARCH_UNIT, ARCH_UNIT_HEX, archUnitIds, archUnitOf, archUnitRing, archUnitShape, archUnitTris, nameLines, type ArchUnitRow } from './archUnits.ts';
@@ -42,14 +43,14 @@ test('arch unit: the shop\'s name stands small on the side pane inside the arch'
   assert.deepEqual(nameLines('ZANGSTUDIO ROEL BAKKUM'), ['ZANGSTUDIO', 'ROEL BAKKUM']);
   assert.deepEqual([nameLines('KEEN FOLK'), nameLines('AMSTELHOVENIERS'), nameLines(' ')], [['KEEN FOLK'], ['AMSTELHOVENIERS'], []]);
   for (const [id, r] of rows) for (const name of ['RCLM', 'AMSTELHOVENIERS', 'ZANGSTUDIO ROEL BAKKUM', 'VERY GOODS STUDIO']) {
-    const { len, half, chord } = archUnitShape(r), tris = archUnitTris({ ...r, name, letters: 7 }), letters = tris.filter(t => t.layer === 7).flatMap(t => t.p.map(p => [along(r, p) - len / 2, p[2]]));
+    const { len, half, chord } = archUnitShape(r), tris = archUnitTris({ ...r, name, letters: 7 }), letters = tris.filter(t => t.layer === 7 + SANS_PAGE).flatMap(t => t.p.map(p => [along(r, p) - len / 2, p[2]]));
     assert.ok(letters.length, `${id}: ${name} is drawn`);
     const z0 = Math.min(...letters.map(p => p[1])), z1 = Math.max(...letters.map(p => p[1]));
     // Small on the side pane, as the shops letter their glass: no name board across the arch.
     assert.ok(z0 > ARCH_UNIT.barAtM && z1 - z0 <= 2 * ARCH_UNIT.nameM + 1e-6, `${id}: ${name} ${z0.toFixed(2)} to ${z1.toFixed(2)} m`);
     for (const [x, z] of letters) assert.ok(x > ARCH_UNIT.doorHalfM && x < chord(z), `${id}: ${name} on the side pane`);
     // Each letter's texture stands upright and reads left to right.
-    for (const t of tris) if (t.layer === 7) for (const i of [0, 1, 2]) for (const j of [0, 1, 2]) { const dx = along(r, t.p[j]) - along(r, t.p[i]), dz = t.p[j][2] - t.p[i][2]; if (dx > 0.01) assert.ok(t.uv![j][0] > t.uv![i][0], `${id}: mirrored`); if (dz > 0.01) assert.ok(t.uv![j][1] > t.uv![i][1], `${id}: upside down`); }
+    for (const t of tris) if (t.layer === 7 + SANS_PAGE) for (const i of [0, 1, 2]) for (const j of [0, 1, 2]) { const dx = along(r, t.p[j]) - along(r, t.p[i]), dz = t.p[j][2] - t.p[i][2]; if (dx > 0.01) assert.ok(t.uv![j][0] > t.uv![i][0], `${id}: mirrored`); if (dz > 0.01) assert.ok(t.uv![j][1] > t.uv![i][1], `${id}: upside down`); }
     // No mullion behind the letters.
     const ink = Math.min(...letters.map(p => p[0]));
     for (const t of tris) if (t.hex === ARCH_UNIT_HEX.frame) { const p = t.p.map(q => [along(r, q) - len / 2, q[2]]), x1 = Math.max(...p.map(q => q[0])), x0 = Math.min(...p.map(q => q[0])); if (x1 - x0 < 0.1 && x0 > 0 && x1 < half * 0.8) assert.ok(x1 < ink, `${id}: a bar crosses ${name}`); }

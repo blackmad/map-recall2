@@ -32,7 +32,7 @@ declare global {
 }
 
 async function openCarRoute(page: Page): Promise<void> {
-  await openRoute(page, { travelMode: 'car', playerTimeoutMs: 60_000 });
+  await openRoute(page, { travelMode: 'car', playerTimeoutMs: 60_000, metBefore: true });
 }
 
 /** Drive the vehicle through one crossing of a named bridge and report the question asked. */

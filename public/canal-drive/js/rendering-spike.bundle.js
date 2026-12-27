@@ -28754,6 +28754,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 9.5) {
+      // Counted panes (look/smallPanes.ts): three equal rows, 10 two across, 11 three across.
+      float nv = muntin < 10.5 ? 1.0 : 2.0, step3 = (px1 - px0) / (nv + 1.0);
+      if (band) { bh = wsBarFade(${B.pane}, fpx.y); bv = wsBarFade(${B.pane}, fpx.x); barMean = (1.0 - bh) * ${B.pane4} / hp + (1.0 - bv) * nv * 0.5 * ${B.pane4} / wp; }
+      bars = max(bh * max(wsBarH(p, fw, px0, px1, top - h / 3.0, ${B.pane}), wsBarH(p, fw, px0, px1, top - 2.0 * h / 3.0, ${B.pane})),
+        bv * max(wsBarV(p, fw, py0, py1, px0 + step3, ${B.pane}), wsBarV(p, fw, py0, py1, px1 - step3, ${B.pane})));
     } else if (muntin > 6.5) {
       // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
       // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
@@ -29396,6 +29402,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       ctx.fillRect(right ? xb : x + m, y + h * CASEMENT_TOPLIGHT - 3, right ? x + w - m - xb : xb - x - m, 6);
     } else if (v.sash === "two-lights") {
       ctx.fillRect(x + w / 2 - CASEMENT_POST_PX / 2, y + m, CASEMENT_POST_PX, h - 2 * m);
+    } else if (v.sash === "six-panes" || v.sash === "nine-panes") {
+      const { pane } = BAR_HALF, across = v.sash === "six-panes" ? 2 : 3;
+      for (let r = 1; r < 3; r++) ctx.fillRect(x + m, y + h * r / 3 - pane, w - 2 * m, 2 * pane);
+      for (let c = 1; c < across; c++) ctx.fillRect(x + m + (w - 2 * m) * c / across - pane, y + m, 2 * pane, h - 2 * m);
     } else if (v.sash === "mullions") {
       for (let c = 1; c < 4; c++) ctx.fillRect(x + m + (w - 2 * m) * c / 4 - 1.5, y + m, 3, h - 2 * m);
     } else if (v.sash === "plain") {

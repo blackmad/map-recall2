@@ -38,6 +38,8 @@ export type Viewport = {
   touch: boolean;
   safeTop: number;
   safeBottom: number;
+  /** Street following is on: the touch controls are turn buttons, not the stick. Set by InputManager (js/input.js). */
+  streetPad?: boolean;
 };
 
 /** The proven desktop density. Exact 16:9 windows still resolve to this size. */

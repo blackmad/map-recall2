@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, settleUnfinished, variantOf, verdict, withOutcome } from './model.ts';
+import { whyText } from './why.ts';
+import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -9,7 +10,9 @@ test('a comparison rides what this site has, and the plain ride again at the end
   assert.deepEqual(planRides('quick', 'roomKit homeRooms'), ['now']);
   assert.deepEqual(planRides('compare', 'x roomKit y'), ['now', 'shops', 'now']);
   assert.deepEqual(planRides('compare', 'roomKit homeRooms city-life-v1'), ['now', 'shops', 'homes', 'birds', 'now']);
-  assert.match(rideQuery('shops'), /ride=free.*phoneTest=shops&roomKit=1/);
+  assert.match(rideQuery('shops'), /ride=free.*phoneTest=shops.*roomKit=1/);
+  for (const id of ['now', 'shops']) assert.match(rideQuery(id), /cam=fps/, 'through the rider\'s eyes');
+  assert.doesNotMatch(rideQuery('short'), /cam=/, 'the view it crashed in');
   assert.doesNotMatch(rideQuery('now'), /roomKit/);
 });
 
@@ -21,6 +24,29 @@ test('looking for a crash: the barest ride first, the ordinary one last, each id
   for (const id of plan) assert.doesNotMatch(rideQuery(id), /texCompress/);
   assert.match(rideQuery('bare'), /phoneTest=bare.*tier=low/);
   assert.doesNotMatch(rideQuery('short'), /tier/);
+});
+
+test('looking for a crash: every ride only puts parts back, and the first crash ends it', () => {
+  const flags = planRides('search', '').map(id => variantOf(id)!.flags);
+  for (let i = 1; i < flags.length; i++) {
+    assert.ok(Object.keys(flags[i]).length < Object.keys(flags[i - 1]).length);
+    for (const [k, v] of Object.entries(flags[i])) assert.equal(flags[i - 1][k], v);
+  }
+  const s = withOutcome(newTest('search', planRides('search', ''), 0), { variant: 'bare', kind: 'done', figures: figures() });
+  assert.equal(nextRide(s), 'add-look');
+  const died = settleUnfinished({ ...s, beat: { at: 1, phase: 'loading', s: 9, trail: 'ground on' } });
+  assert.equal(nextRide(died), null);
+  assert.deepEqual(died.results[1], { variant: 'add-look', kind: 'crashed', phase: 'loading', s: 9, step: undefined, trail: 'ground on' });
+  assert.match(searchVerdict(died), /crashed at: Wall pictures back/);
+  assert.equal(searchVerdict(s), 'No ride crashed.');
+});
+
+test('the way to a crash fits in what may be sent, whatever the page held', () => {
+  assert.equal(trailText('on', [['own:booted', 3120]], [{ s: 3 }, { s: 4, blocks: 12, shapes: 340, pictures: 80 }]), 'ground on | own:booted 3.1 | 3:-/-/- 4:12/340/80');
+  const long = trailText('on', Array(40).fill(['a-long-name-of-a-step', 99_999]), Array.from({ length: 200 }, (_, s) => ({ s, blocks: 1234, shapes: 123456, pictures: 12345 })));
+  assert.ok(long.length <= TRAIL_MAX);
+  const s = withOutcome(newTest('search', ['bare'], 0), { variant: 'bare', kind: 'crashed', phase: 'loading', s: 180, step: 'a-long-name-of-a-step', trail: long });
+  assert.equal(JSON.parse((rideFields(s, 0, '', '').result as { stringValue: string }).stringValue).trail, long);
 });
 
 test('a page that died without a goodbye is a crash, with where it was', () => {
@@ -109,4 +135,16 @@ test('what is sent, and the id: the day and a number under 1,000', () => {
     result: { stringValue: '{"kind":"crashed","phase":"riding","s":31}' }, device: { stringValue: 'iOS' }, version: { stringValue: 'abc' },
   });
   assert.equal(documentId(86_400_000 * 20000 + 5, 0.9999), '20000-999');
+});
+
+test('the stutter test rides from above three ways and once from the saddle, and its reason fits in a sent result', () => {
+  assert.deepEqual(planRides('stutter', ''), ['above', 'above-leaves', 'above-coarse', 'saddle']);
+  assert.match(rideQuery('above'), /view=north/);
+  for (const id of ['above', 'above-leaves', 'above-coarse']) assert.doesNotMatch(rideQuery(id), /cam=/);
+  assert.match(rideQuery('saddle'), /cam=fps/);
+  const cause = (n: number) => ({ cause: `arrival landmark-parse ${n}`.repeat(4), n, totalMs: 1234, maxMs: 567 });
+  const why = whyText({ byClass: [{ class: 'arrival', n: 3, ms: 900.4, maxMs: 400 }], causes: [1, 2, 3, 4, 5, 6].map(cause), byKindAll: { upload: 0.4, 'landmark-parse': 812 } }, [{ cpu: 9, flags: 1 }, { cpu: 21, flags: 1 }, { cpu: 0, flags: 2 }]);
+  assert.match(why, /^own 21\/21 \| arrival 900 \| /);
+  const figuresNow = { ...figures(), loadS: 100.5, rodeS: 25.1, fps: 59.9, medianMs: 16.7, p95Ms: 133.3, pauses: 100, longestMs: 12345, dprStart: 1.5, dprEnd: 1.25, tier: 'high', why };
+  assert.ok(JSON.stringify({ kind: 'done', figures: figuresNow }).length <= 600);
 });

@@ -1,10 +1,12 @@
 /**
  * The older warehouses and workshops round the Minervahaven (1958-2009): flat halls in ribbed metal sheet, a few with pitched roofs, on the
  * Danzigerkade, Danzigerbocht, Minervahavenweg and Rigakade. Read from straightened Gemeente Amsterdam panoramas of 2021-2025 (CC BY 4.0) with 3DBAG
- * heights, BAG outlines and the PDOK aerial photo for the rooflights. Tenants' names and signs are left out.
+ * heights, BAG outlines and the PDOK aerial photo for the rooflights. Tenants' names and signs are left out, but for the deli's round one.
  */
 import type {BuildingTools} from './cultural-builders';
-import {beginParts, box, buildMass, endParts, front, offset, placer, plot, slab} from './newbuild-kit';
+import {beginParts, box, buildMass, endParts, front, offset, placer, plot, ribs, slab, type Item} from './newbuild-kit';
+import {wallLetters} from './houthavens-shell';
+import {disc} from './nearbar-kit';
 import {panel, sheet, spread, strip} from './glass-office-parts';
 import {along, bay, door, flare, gables, roller, rooflight, shed, windows} from './shed-parts';
 import type {P2} from './modern-front-kit';
@@ -42,6 +44,8 @@ export function buildDanzigerkade25(_w: number, _d: number, b: BuildingTools) {
   shed(b, at, {ring: [[-611.8, 682.6], A, B, C, [-620.1, 711.6]], top: 7.9, c: 'greyBrick', rib: 1.1, ribC: 'concrete', all: {base: [0.3, 'dark'], copingBack: true, coping: [0.25, 0.06, 'concrete']}, walls: {
     1: {items: [...glass(4.2, 11.4), ...glass(11.8, 17.3), ...glass(17.6, 22.6)], rib: 0}, 2: {items: glass(0.3, 6.7), rib: 0}, 3: {items: [...strip(0.4, 3.8, 1.4, 4, 0.9), ...strip(0.4, 3.8, 4.1, 6.9, 0.9), door(7, 'concrete', 0.9, 2.2)]}, 4: {items: [roller(16, 3.6, 4.2, 'concrete')]}}});
   const F = front(at, A, B), G = front(at, B, C); for (const [t0, t1, c] of [[0, 10, 'green'], [10, 18, 'stone'], [18, F.len, 'red']] as [number, number, 'green' | 'stone' | 'red'][]) box(b, F, t0, t1, 6.6, 8.6, 0, 1.3, c);
+  // the deli's round sign with its name band, on the plain sheet beside the glass (panorama of 2025)
+  disc(b, F.f, 2.1, 3.6, 0.95, 0.05, 'green'); disc(b, F.f, 2.1, 3.6, 0.82, 0.07, 'stone'); box(b, F, 0.9, 3.3, 3.3, 3.9, 0, 0.09, 'stone'); wallLetters(b, F.f, 'BUON GUSTO DELI', 2.1, 3.48, 0.24, 2.2, 'green', 0.09, 0.02);
   box(b, G, 0.02, G.len, 6.6, 8.6, 0, 1.3, 'red'); for (const t of [11.6, 17.45, 22.7]) box(b, F, t - 0.09, t + 0.09, 0.02, 6.6, 0.95, 1.15, 'concrete');
   endParts(b);
 }
@@ -140,12 +144,19 @@ export function buildDanzigerbocht53(_w: number, _d: number, b: BuildingTools) {
     4: {items: [roller(2.6, 3, 3.2, 'concrete'), door(5.4, 'dark'), roller(9.5, 4.2, 4, 'concrete'), ...windows([6], 2, 6.4, 7.6, 2)]}, 5: {items: [...strip(1, 7, 6.2, 7.6, 1.4), ...strip(1, 5, 1, 2.6, 1.3), door(8, 'dark', 1.2, 2.5)]}}});
   const Q = plot([-597.9, 200.5], [-591.8, 212.7]), T = 13.64, V = 48.3;
   const N = sheet('brick', [...[[5.4, 8.1], [10, 14.2], [18, 24], [25, 30], [31.2, 35.2], [36.2, 41.2]].flatMap(([a, z]) => strip(a, z, 4.55, 6.2, 1)), ...windows([3.6], 1.7, 1, 3, 2), ...windows([16.2], 1.6, 1, 2.6, 1), ...windows([33.4], 2.6, 1.2, 2.6, 2), ...windows([44], 1.6, 1, 2.6, 1), door(10.6, 'concrete', 1.1, 2.4)], {zones: [[4.4, 9.1, 'greyBrick']], copingBack: true, coping: [0.2, 0.12, 'slate']});
-  const S = sheet('brick', [...[[1, 5], [6, 9.4], [10.4, 14], [15, 22], [23, 30], [31, 38], [39, 47]].flatMap(([a, z]) => strip(a, z, 4.55, 6.2, 1)), ...windows([3.4, 11, 21, 33.6, 44], 1.7, 1, 2.6, 2)], {zones: [[4.4, 9.1, 'greyBrick']], copingBack: true, coping: [0.2, 0.12, 'slate']}), end = sheet('brick', [], {zones: [[4.4, 9.1, 'greyBrick']]});
+  const S = sheet('brick', [...[[1, 5], [6, 9.4], [10.4, 14], [15, 22], [23, 30], [31, 38], [39, 47]].flatMap(([a, z]) => strip(a, z, 4.55, 6.2, 1)), ...windows([3.4, 11, 21, 33.6, 44], 1.7, 1, 2.6, 2)], {zones: [[4.4, 9.1, 'greyBrick']], copingBack: true, coping: [0.2, 0.12, 'slate']}), STRIPS: Item[] = [{t: 3.9, w: 0.85, y: [2.15, 3.75], c: 'glass'}, {t: 3.9, w: 0.85, y: [0.08, 2.1], kind: 'door', c: 'gold'}, {t: 9.9, w: 0.85, y: [0.15, 3.75], rows: 3, c: 'glass'}];
+  // the ends: upright brown boards, a tall window either side of the drive, the yellow door (panorama of 2019 at the Danzigerbocht end; no photo of the other, built alike)
+  const end = sheet('bronze', STRIPS, {zones: [[4.4, 9.1, 'greyBrick']]});
   // OSM maps the drive as a passage right through the hall, end to end (way 848812240)
-  buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: 9.1, c: 'brick', walls: [end, N, end, S], passage: {i: 0, t: [4.7, 9.1], j: 2, s: [T - 9.1, T - 4.7], h: 4, side: 'concrete', ceiling: 'concrete'}}); gables(b, at, Q, 0, T, 0, V, 9.1, 11.35, 'greyBrick', 'slate', 'slate');
+  buildMass(b, at, {ring: slab(Q, 0, T, 0, V), top: 9.1, c: 'brick', walls: [end, N, end, S], passage: {i: 0, t: [4.7, 9.1], j: 2, s: [T - 9.1, T - 4.7], h: 4, side: 'concrete', ceiling: 'concrete'}});
+  for (const [p, q, no] of [[slab(Q, 0, T, 0, V)[0], slab(Q, 0, T, 0, V)[1], true], [slab(Q, 0, T, 0, V)[2], slab(Q, 0, T, 0, V)[3], false]] as [P2, P2, boolean][]) {
+    const E = front(at, p, q); ribs(b, E, 0.2, T - 0.2, 0.05, 4.35, 0.3, 0.05, 0.03, 'pink', [[4.65, 9.15, 0, 4.1], [3.4, 4.4, 0, 3.85], [9.4, 10.4, 0, 3.85], ...(no ? [[10.95, 12.45, 2.4, 3.5] as [number, number, number, number]] : [])]);
+    box(b, E, 5.6, 8.2, 4.12, 4.36, 0, 0.06, 'stone'); if (no) wallLetters(b, E.f, '55', 11.7, 2.5, 0.9, 1.4, 'gold');
+  }
+  gables(b, at, Q, 0, T, 0, V, 9.1, 11.35, 'greyBrick', 'slate', 'slate');
   const H = plot([-626.2, 195.6], [-621.3, 205.4]), t = 10.95, v = 20; shed(b, at, {ring: slab(H, 0, t, 0, v), top: 4.2, c: 'concrete', rib: 0.9, ribC: 'stone', walls: {0: {items: [roller(5.5, 4, 3.6, 'greyBrick')]}}}); gables(b, at, H, 0, t, 0, v, 4.2, 5.95, 'concrete', 'stone', 'concrete');
   const A: P2 = [-549.6, 163.9], B: P2 = [-540.3, 182.7], C: P2 = [-561.3, 193.1], D: P2 = [-570.6, 174.3];
-  shed(b, at, {ring: [D, A, along(A, B, 18), along(B, C, 3), C], top: 7.1, c: 'blue', rib: 0.7, ribC: 'concrete', all: {base: [0.4, 'greyBrick'], copingBack: true, coping: [0.25, 0.08, 'slate']}, walls: {3: {items: [...[[5.7, 8.3], [9, 11.8], [13, 16.2]].flatMap(([a, z]) => strip(a, z, 4.6, 5.9, 1.2)), ...windows([18.8], 1, 4.6, 5.9, 1), ...strip(5.7, 8.3, 1, 2.6, 1.2), door(12.4, 'dark', 1.8, 2.5), ...strip(14, 17, 0.8, 2.6, 1.3)], boxes: [[11, 14, 2.85, 3.15, 1.2, 'dark']]}}});
+  shed(b, at, {ring: [D, A, along(A, B, 18), along(B, C, 3), C], top: 7.1, c: 'blue', rib: 0.7, ribC: 'concrete', all: {base: [0.4, 'greyBrick'], copingBack: true, coping: [0.25, 0.08, 'slate']}, walls: {3: {items: [...[[5.7, 8.3], [9, 11.8], [13, 16.2]].flatMap(([a, z]) => strip(a, z, 4.6, 5.9, 1.2)), ...windows([18.8], 1, 4.6, 5.9, 1), ...windows([2.25, 4.3], 0.7, 1.55, 2.5, 1), ...strip(5.7, 10.9, 1, 2.6, 0.87), door(12.4, 'dark', 1.8, 2.5), ...strip(14, 17, 0.8, 2.6, 1.3)], boxes: [[11, 14, 2.85, 3.15, 1.2, 'dark']]}}});
   rooflight(b, at, slab(plot(D, A), 8, 10.5, 6, 15), 7.1, 0.6);
   endParts(b);
 }

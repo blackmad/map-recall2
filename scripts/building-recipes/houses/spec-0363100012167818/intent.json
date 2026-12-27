@@ -61,7 +61,11 @@
    "retailSlot": {
     "paint": "#242122",
     "evidence": "auto-place: osm-only (winkelfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 3437-3588"
-   }
+   },
+   "panes": [
+    3,
+    3
+   ]
   }
  ],
  "roof": {

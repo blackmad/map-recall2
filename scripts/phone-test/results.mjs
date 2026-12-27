@@ -31,7 +31,7 @@ const all = [...rides.values()].sort((a, b) => b.test - a.test || a.ride - b.rid
 if (process.argv.includes('--json')) console.log(JSON.stringify(all, null, 1));
 else for (const r of all) {
   const f = r.result?.figures;
-  const said = f ? `${f.fps} frames/s, slowest 5 % ${f.p95Ms} ms, ${f.pauses} pauses (longest ${f.longestMs} ms), loading ${f.loadS} s, sharpness ${f.dprStart} to ${f.dprEnd}` : JSON.stringify(r.result);
+  const said = f ? `${f.fps} frames/s, slowest 5 % ${f.p95Ms} ms, ${f.pauses} pauses (longest ${f.longestMs} ms), loading ${f.loadS} s, sharpness ${f.dprStart} to ${f.dprEnd}${f.why ? `; ${f.why}` : ''}` : JSON.stringify(r.result);
   console.log(`${r.received.slice(0, 16)}  ${r.device}  version ${r.version}  ride ${r.ride + 1}/${r.of} ${r.variant}: ${said}`.replace(/\p{Cc}/gu, ' '));
 }
 if (!all.length) console.log('No phone has sent a ride yet.');

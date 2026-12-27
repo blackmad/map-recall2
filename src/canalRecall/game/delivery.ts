@@ -430,3 +430,26 @@ export function signPosts(corners: readonly Corner[], here: { lat: number; lng: 
   }
   return [...posts.values()].sort((x, y) => metresBetween(x, here) - metresBetween(y, here));
 }
+
+/** The bag can be handed over this close to the door, metres: the ordinary finish ring (26 m) is across the street from it. */
+export const HAND_OVER_M = 12;
+/** The bike comes to stand this far before the door's place on the road, whatever its speed. */
+export const STANDS_AT_M = 5;
+/** How hard the bike slows for the door, metres a second squared: firm, not a skid (15 m/s takes its last 21 m). */
+const BRAKE_MPS2 = 7;
+/** What it still rolls after the hand-over begins, and the speed it rolls up at. */
+const ROLL_M = 0.9, ROLL_UP_MPS = 2;
+
+/** The bike follows a falling limit this much late (player.js eases to it, fpsCamera.ts FPS_SPEED_EASE_S). */
+const LAG_S = 0.45;
+
+/** The speed limit on the way to the door: the ride's own, easing off so that the bike comes to stand at STANDS_AT_M. */
+export function approachSpeed(distanceM: number, topMps: number, speedMps: number): number {
+  return Math.min(topMps, Math.max(ROLL_UP_MPS, Math.sqrt(2 * BRAKE_MPS2 * Math.max(0, distanceM - STANDS_AT_M - speedMps * LAG_S))));
+}
+
+/** Whether the bag changes hands now: there, or at once for a rider who stops short or rides past. `nearestM`: the closest they have been. */
+export function handOverNow(distanceM: number, speedMps: number, nearestM: number): boolean {
+  if (distanceM > HAND_OVER_M) return false;
+  return distanceM <= STANDS_AT_M + ROLL_M || Math.abs(speedMps) < 0.5 || distanceM > nearestM + 0.5;
+}

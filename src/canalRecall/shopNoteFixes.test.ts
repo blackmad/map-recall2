@@ -1,4 +1,5 @@
 // The ride notes of 2026-12-18 (shopNoteFixes.ts) as named regressions on the published shop-templates extract.
+import { SANS_PAGE } from './retailLogos.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -137,7 +138,7 @@ test('Mr Meat / Bank Hotel (1c43a774): glass names fit one pane or split cleanly
       { template: 'eatery', seed: 'NL.IMBAG.Pand.0363100012167540', word: 'MR MEAT', letters: 50 },
       e, 0, 9, 0, 3.5,
     );
-    const letterTris = tris.filter(t => t.layer === 50);
+    const letterTris = tris.filter(t => t.layer === 50 + SANS_PAGE);
     assert.ok(letterTris.length > 0, 'MR MEAT should render glass letters');
     const bay0 = 1.28, bay1 = 8.78, pw = (bay1 - bay0) / 4;
     const mullions = [1, 2, 3].map(k => bay0 + k * pw);
@@ -153,7 +154,7 @@ test('Mr Meat / Bank Hotel (1c43a774): glass names fit one pane or split cleanly
       { template: 'eatery', seed: 'NL.IMBAG.Pand.0363100012167540', word: 'BANK HOTEL', letters: 50 },
       e, 0, 9, 0, 3.5,
     );
-    const longLetters = longTris.filter(t => t.layer === 50);
+    const longLetters = longTris.filter(t => t.layer === 50 + SANS_PAGE);
     assert.ok(longLetters.length > 0, 'long multi-word glass name should render');
     for (const t of longLetters) {
       const xs = t.p.map(p => p[0]);

@@ -1,6 +1,7 @@
 // Round 7 (lane retail-real, David 2026-11-16 "FEBO still bad", Korte Niezel): the measured brand table, the kit parts
 // it drives (letters on the wall, a blade's glyph, plate glass), the postcard racks and chalkboards, and byte-identity
 // with `?retailBrand` off. `node --import tsx --test src/canalRecall/retailBrandStyles.test.ts`
+import { SANS_PAGE } from './retailLogos.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ACCEPTED_BRANDS, BRAND_MIN_CONF, BRAND_STYLES, brandAccepted, brandLook, type BrandStyle } from './retailBrandStyles.js';
@@ -75,7 +76,7 @@ test('FEBO on: red letters on the white board, a blade glyph on both faces, plat
     assert.ok(!tris.some(t => t.hex === '#f6d300' || t.hex === calibrateFasciaHex('#f6d300')));
   }
   // The blade's F: a quad on each face across the wall (normal along u), reading the right way round on both.
-  const side = on.filter(t => t.layer === 9 && Math.abs(t.n[0]) > 0.9);
+  const side = on.filter(t => t.layer === 9 + SANS_PAGE && Math.abs(t.n[0]) > 0.9);
   assert.equal(side.length, 4);
   assert.deepEqual(new Set(side.map(t => Math.sign(t.n[0]))), new Set([1, -1]));
   for (const s of [1, -1]) {
@@ -84,7 +85,7 @@ test('FEBO on: red letters on the white board, a blade glyph on both faces, plat
     const near = pts.reduce((a, b) => (b[0][1] < a[0][1] ? b : a)), far = pts.reduce((a, b) => (b[0][1] > a[0][1] ? b : a));
     assert.equal(Math.sign(far[1][0] - near[1][0]), s);
   }
-  assert.equal(on.filter(t => t.layer !== undefined && t.layer >= 20).length, 0);
+  assert.equal(on.filter(t => t.layer !== undefined && t.layer >= 20 && t.layer !== 9 + SANS_PAGE).length, 0);
   // Plate glass: the dark #20272c pane, or since ?cellPaneGoods went on by default (46d2984fb, 2026-12-12) the unlit glass
   // over the opaque room backing #1c1a18 (afbe03178). Either way no goods.
   assert.ok(on.some(t => t.hex === '#20272c' || t.hex === '#1c1a18'));
