@@ -94,6 +94,13 @@ const SAME_WAY_DEG = 30;
 const SAME_FRONT_M = 1.3;
 /** Bare wall (m) at either end of a front beside its balconies, garages and stair glass. */
 const END_GAP_M = 0.06;
+/** Nobody steps onto a balcony through a wall: where the photo shows neither door nor window behind the railing, a door in its middle. */
+const DOOR_HALF_M = 0.45, DOOR_HIGH_M = 2.2;
+function withDoor(b: ReadBalcony, openings: readonly EndOpening[], topM: number): ReadBalcony {
+  const at = (b.a0 + b.a1) / 2, headM = Math.min(b.deckM + DOOR_HIGH_M, topM - 0.2);
+  if (b.door || b.a1 - b.a0 < 2 * DOOR_HALF_M + 0.2 || headM < b.deckM + 1.8 || openings.some(o => o.sillM < b.deckM + 1.8 && o.headM > b.deckM + 0.5 && Math.min(o.a1, b.a1) - Math.max(o.a0, b.a0) > 0.3)) return b;
+  return { ...b, door: { a0: at - DOOR_HALF_M, a1: at + DOOR_HALF_M, headM } };
+}
 /** What stands on a run of a building's wall, along the run (`ltr`: it runs left to right as seen); null when the photo shows another wall. */
 export function streetOnRun(read: ReadStreet, wall: { lenM: number; topM: number; nx: number; ny: number; ltr: boolean }): StreetParts | null {
   const at = read.bearingDeg * Math.PI / 180;
@@ -105,5 +112,5 @@ export function streetOnRun(read: ReadStreet, wall: { lenM: number; topM: number
   const inside = (a: number) => Math.min(wall.lenM - END_GAP_M, Math.max(END_GAP_M, a));
   const along = <T extends { a0: number; a1: number }>(o: T): T => { const a0 = o.a0 * k, a1 = o.a1 * k; return { ...o, a0: inside(wall.ltr ? a0 : wall.lenM - a1), a1: inside(wall.ltr ? a1 : wall.lenM - a0) }; };
   return { openings, garages: read.garages.map(along), stairs: read.stairs.map(along).map(s => ({ ...s, headM: Math.min(s.headM, wall.topM - 0.15) })).filter(s => s.headM - s.footM > 1.5),
-    balconies: read.balconies.map(b => ({ ...along(b), ...(b.door ? { door: along(b.door) } : {}) })).filter(b => b.deckM + 1.2 < wall.topM) };
+    balconies: read.balconies.map(b => ({ ...along(b), ...(b.door ? { door: along(b.door) } : {}) })).filter(b => b.deckM + 1.2 < wall.topM).map(b => withDoor(b, openings, wall.topM)) };
 }
