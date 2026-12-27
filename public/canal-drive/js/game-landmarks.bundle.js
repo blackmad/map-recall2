@@ -3261,6 +3261,7 @@ Map source: ${osmUrl(places[i][0])}`);
     return { history: {}, shown: 0, recentKinds: [] };
   }
   var interestOf = (fact) => fact.interest ?? 2;
+  var byWorth = (a, b) => (a.rank ?? 99) - (b.rank ?? 99) || interestOf(b) - interestOf(a);
   var RECENT_KIND_MEMORY = 3;
   function factKey(featureId, fact) {
     const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -3297,7 +3298,7 @@ Map source: ${osmUrl(places[i][0])}`);
     });
     scored.sort((a, b) => (
       // Unseen first; then among seen, the one shown longest ago; then appeal.
-      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
+      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : byWorth(a.fact, b.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
     ));
     const best = scored[0];
     return { fact: best.fact, key: best.key, repeat: best.seen };
@@ -3311,7 +3312,7 @@ Map source: ${osmUrl(places[i][0])}`);
     };
   }
   function expandedFacts(facts, shownText, limit = 3) {
-    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
+    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => byWorth(a, b) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
   }
   function pruneHistory(state, maxEntries = 4e3) {
     const entries = Object.entries(state.history);
@@ -3367,6 +3368,7 @@ Map source: ${osmUrl(places[i][0])}`);
   }
 
   // src/canalRecall/facts/factStore.ts
+  var SAME_STORY = 0.6;
   function buildFactIndex(file) {
     const index = /* @__PURE__ */ new Map();
     for (const feature of file?.features || []) {
@@ -3378,7 +3380,13 @@ Map source: ${osmUrl(places[i][0])}`);
           openingNl: feature.openingNl?.trim() || void 0
         };
         index.set(feature.id, entry);
-        for (const id of feature.alsoFor ?? []) if (!index.has(id)) index.set(id, { ...entry, ownDescription: true });
+      }
+    }
+    for (const feature of file?.features || []) {
+      const entry = feature?.alsoFor && index.get(feature.id);
+      if (entry) for (const id of feature.alsoFor) {
+        const own = index.get(id);
+        index.set(id, own ? { ...own, facts: [...own.facts, ...entry.facts.filter((fact) => own.facts.every((known) => similarity(fact.text, known.text) < SAME_STORY))] } : { ...entry, ownDescription: true });
       }
     }
     return index;
@@ -3662,7 +3670,8 @@ Map source: ${osmUrl(places[i][0])}`);
     if (!text) return null;
     const key = factKey(noticeId, { text });
     const toldAt = rotation.history[key];
-    const due = toldAt === void 0 ? !story.fact.namesake || story.repeat : story.repeat && toldAt < rotation.history[story.key];
+    const first = story.fact.rank === void 0 ? story.fact.namesake : story.fact.beforeName;
+    const due = toldAt === void 0 ? !first || story.repeat : story.repeat && toldAt < rotation.history[story.key];
     return due ? { key, fact: { kind: "naming" } } : null;
   }
   function streetCardLedByStory(entry, story, rotated) {
@@ -3874,9 +3883,9 @@ ${register}` : article.e,
     const factTexts = card.factTexts?.length ? [...facts.factTexts, ...card.factTexts.filter((text) => text !== lede)] : [...facts.factTexts, ...rest ? [rest] : []];
     return { ...card, ...facts, longDetail: [facts.longDetail, rest].filter(Boolean).join("\n\n"), factTexts };
   }
-  var SAME_STORY = 0.6;
+  var SAME_STORY2 = 0.6;
   function withOwnDescription(facts, description) {
-    const adds = ledeSentences(description ?? "").some((sentence) => !facts.factTexts.some((told) => similarity(told, sentence) >= SAME_STORY));
+    const adds = ledeSentences(description ?? "").some((sentence) => !facts.factTexts.some((told) => similarity(told, sentence) >= SAME_STORY2));
     if (!adds || !description) return facts;
     return { ...facts, longDetail: `${facts.longDetail}
 

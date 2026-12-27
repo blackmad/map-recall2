@@ -3,6 +3,31 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "The best story comes first",
+      "text": "The Westerkerk used to open with its missing organ or a yearly concert. Now it tells that Rembrandt was buried there as a poor man and that nobody knows where. The stories of 3,425 places were compared with each other, and 1,155 places now start with a better one. Streets tell a good story before they explain their name. The Night Watch, Anne Frank's canal and the floating flower market got the stories they lacked.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-best-story-first-before.jpg",
+          "alt": "The Westerkerk's card says that the church opened without an organ because strict Protestants thought music unholy",
+          "caption": "Westerkerk, first story — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.2,
+              0.68,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-best-story-first-after.jpg",
+          "alt": "The same card says that Rembrandt was buried in this church in 1669 as a poor man and that nobody knows where",
+          "caption": "Westerkerk, first story — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Why is it called that?",
       "text": "Turn into a street and one line under its sign says where the name comes from. It is there on every ride, free ride included, for more than nine in ten streets, and it goes away by itself. A street you are being asked about never gives itself away.",
       "where": [
