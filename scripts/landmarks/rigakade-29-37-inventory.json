@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "rigakade-29-37",
+ "pand": "0363100012146169",
+ "brief": "scripts/landmarks/rigakade-29-37-brief.md",
+ "signature": [
+  "rk37-line"
+ ],
+ "walls": [
+  {
+   "tag": "w01-228",
+   "bearing": 228,
+   "lengthM": 84.1,
+   "centre": [
+    4.8727355,
+    52.395468
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002497_pano_0006_000403",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "rk37-line",
+     "kind": "other",
+     "where": "orange line under a dark fascia",
+     "approxSizeM": [
+      84,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00207",
+     "how": "boxes"
+    }
+   ]
+  },
+  {
+   "tag": "w02-48",
+   "bearing": 48,
+   "lengthM": 84.1,
+   "centre": [
+    4.8731185,
+    52.395678
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00232",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-319",
+   "bearing": 319,
+   "lengthM": 35,
+   "centre": [
+    4.8725135,
+    52.395854
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00419",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

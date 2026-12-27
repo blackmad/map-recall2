@@ -38,7 +38,11 @@
    "retailSlot": {
     "paint": "#3a2f28",
     "evidence": "cafe front behind a terrace, 2025-01-08"
-   }
+   },
+   "panes": [
+    1,
+    2
+   ]
   },
   {
    "atticWindows": 1,

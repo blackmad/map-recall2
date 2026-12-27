@@ -20,7 +20,9 @@ const COS = Math.cos(2 * Math.PI / 180);
 const MIN_AREA_M2 = 0.05;
 
 type Tri = { id: string; n: [number, number]; p: number[][]; box: [number, number, number, number] };
-export type NearHit = { ids: [string, string]; areaM2: number; maxOffsetM: number };
+export type NearHit = { ids: [string, string]; areaM2: number; maxOffsetM: number; /** m² by how far apart the planes are at most, metres (OFFSET_BANDS_M). */ byOffset: number[] };
+/** Upper ends of the offset bands. What the rider's depth buffer separates at 200 m is about 1.5 cm. */
+export const OFFSET_BANDS_M = [0.002, 0.015, 0.05, TOL_M];
 
 export function auditNearCoplanar(chunk: Chunk): NearHit[] {
   const owner = new Array<string>(chunk.vertexCount);
@@ -67,8 +69,8 @@ export function auditNearCoplanar(chunk: Chunk): NearHit[] {
     const overlap = polygonArea(pa) - subtractConvex(pa, pb).reduce((s, p) => s + polygonArea(p), 0);
     if (overlap < MIN_AREA_M2) continue;
     const ids = [A.id, B.id].sort() as [string, string], pk = ids.join('|');
-    const hit = hits.get(pk) ?? { ids, areaM2: 0, maxOffsetM: 0 };
-    hit.areaM2 += overlap; hit.maxOffsetM = Math.max(hit.maxOffsetM, off); hits.set(pk, hit);
+    const hit = hits.get(pk) ?? { ids, areaM2: 0, maxOffsetM: 0, byOffset: OFFSET_BANDS_M.map(() => 0) };
+    hit.areaM2 += overlap; hit.maxOffsetM = Math.max(hit.maxOffsetM, off); hit.byOffset[OFFSET_BANDS_M.findIndex(b => off <= b)] += overlap; hits.set(pk, hit);
   }
   return [...hits.values()].filter(h => h.areaM2 >= 1).sort((a, b) => b.areaM2 - a.areaM2);
 }

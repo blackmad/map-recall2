@@ -21,6 +21,11 @@ export function buildMarnixstraat78Row(_w: number, _d: number, b: BuildingTools)
     {S: storeys([3.75, 6.4, 9.15], [5.5, 8.2, 10.9]), e: 12.7, slope: roof(12.7, 1.0, 1.6), foot: 3.45, gutter: 'arcade', bays: [1.55, 3.3, 5.0, 7.2, 9.0, 10.7].map((t, i): Bay => i % 3 === 1 ? {t, w: 1.1, door: 0} : {t, w: 1.15}), tops: [3.3, 9.0].map(m => ({m, half: [[0.98, 13.7], [0.55, 13.75], [0.55, 14.15]], w: 1.1, y: [11.85, 13.3]})),
       g: {shops: [shop(2.1, 5.3, PAINT, 0.6, 2.7, 0.35), shop(8.2, 11.6, PAINT, 0.6, 2.7, 0.35)], doors: [...doors(0.7, 1, 'dark', 0.95), ...doors(6.2, 1, PAINT, 0.95)]}, doorTop: 2.7},
   ]);
+  // the end of the same front: one more shop, its house door and a third gable
+  loose(b, STREET, [[[8.47, 0.33], [10.69, -5.35]]], [
+    {S: storeys([3.75, 6.4, 9.15], [5.5, 8.2, 10.9]), e: 12.7, slope: roof(12.7, 1.0, 1.6), foot: 3.45, gutter: 'arcade', bays: [{t: 1.3, w: 1.15}, {t: 3.05, w: 1.1, door: 0}, {t: 4.8, w: 1.15}], tops: [{m: 3.05, half: [[0.98, 13.7], [0.55, 13.75], [0.55, 14.15]], w: 1.1, y: [11.85, 13.3]}],
+      g: {shops: [shop(0.4, 3.5, PAINT, 0.6, 2.7, 0.35)], doors: doors(4.1, 1, 'dark', 0.95)}, doorTop: 2.7},
+  ]);
 }
 /** Nos. 117 and 119. */
 const plainThree: Line = {k: RED, S: storeys([3.8, 6.6, 9.4], [5.6, 8.4, 11.2]), e: 13.4, slope: roof(13.4, 0.9, 1.3), foot: 3.5, bays: at([1.5, 3.1, 4.75], 1.12), lucarnes: [{t: 3.1, w: 1.35}], more: all(cornice(13.4, 0.85, 0), piers([0.2, 5.75], 0.3, 12.5, 0.36, 0.08), course([0.3], STONE, 0.75, 0.05, [0.4, 4.1])), g: {windows: [win(1.5, 1.12, 1.15, 2.95), win(3.1, 1.12, 1.15, 2.95)], doors: doors(4.2, 1, 'dark', 1.1)}, doorTop: 2.95};

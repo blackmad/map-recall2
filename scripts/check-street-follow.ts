@@ -9,11 +9,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import {
-  initialStreetFollowState, lookAheadHeading, queuedTurnChoice, stepStreetFollow, streetPadButtonAt, streetPadRects,
+  initialStreetFollowState, lookAheadHeading, queuedTurnChoice, stepStreetFollow,
   STREET_TURN_RATE, type FollowContact, type StreetFollowButtons,
 } from '../src/canalRecall/streetFollow';
 import { stepCameraYaw, CAMERA_YAW_DEFAULT } from '../src/canalRecall/cameraYaw';
-import { alignmentSpeedScale, normalizeAngle, turnToward, dpadLayout } from '../src/canalRecall/touchControls';
+import { alignmentSpeedScale, normalizeAngle, turnToward, dpadLayout, isInsideDpad, streetPadButtonAt } from '../src/canalRecall/touchControls';
 import { buildRoadSpatialIndex, contactsAt, roadsNear } from '../src/canalRecall/routing/roadSurface';
 import { buildRoadSegments, projectToWorld, type OsmWay } from '../src/canalRecall/osm/roadProjection';
 
@@ -175,17 +175,32 @@ const street = (angle: number, dist = 0, width = 18, length?: number, along?: nu
   assert.ok(command.steer < 0 && command.targetHeading == null, 'free steer off the network');
 }
 {
-  // Pad geometry: two turn buttons over a back bar, inside the stick's zone.
-  const layout = dpadLayout({ width: 390, height: 844, mode: 'compact', orientation: 'portrait', touch: true, safeBottom: 20 } as never)!;
-  const rects = streetPadRects(layout);
-  const b = layout.bounds;
-  for (const rect of Object.values(rects)) {
-    assert.ok(rect.x >= b.x - 0.01 && rect.y >= b.y - 0.01 && rect.x + rect.width <= b.x + b.width + 0.01 && rect.y + rect.height <= b.y + b.height + 0.01, 'pad buttons stay in the zone');
+  // The turn buttons, upright and on its side: inside their box and the screen, apart from each other, a thumb's size, and
+  // upright clear of the middle of the screen, where the bike and the road are.
+  for (const [width, height, orientation] of [[390, 844, 'portrait'], [402, 681, 'portrait'], [320, 568, 'portrait'], [844, 390, 'landscape']] as const) {
+    const layout = dpadLayout({ width, height, mode: 'compact', orientation, touch: true, safeBottom: 20, streetPad: true } as never)!;
+    const { left, right, back } = layout.buttons!;
+    const b = layout.bounds;
+    const middle = (r: typeof left) => ({ x: r.x + r.width / 2, y: r.y + r.height / 2 });
+    for (const rect of [left, right, back]) {
+      assert.ok(rect.x >= b.x - 0.01 && rect.y >= b.y - 0.01 && rect.x + rect.width <= b.x + b.width + 0.01 && rect.y + rect.height <= b.y + b.height + 0.01, 'the buttons stay in their box');
+      assert.ok(rect.width >= 44 && rect.y + rect.height <= height - 20, 'a thumb fits, above the home bar');
+    }
+    for (const [one, two] of [[left, right], [left, back], [right, back]]) {
+      assert.ok(Math.hypot(middle(one).x - middle(two).x, middle(one).y - middle(two).y) >= (one.width + two.width) / 2 + 4, 'the buttons stand apart');
+    }
+    assert.equal(streetPadButtonAt(middle(left), layout), 'left');
+    assert.equal(streetPadButtonAt(middle(right), layout), 'right');
+    assert.equal(streetPadButtonAt(middle(back), layout), 'back');
+    assert.equal(streetPadButtonAt({ x: right.x + right.width + 200, y: right.y }, layout), 'right', 'a wandering thumb keeps the nearest button');
+    if (orientation === 'portrait') {
+      assert.ok(b.y > height * 0.8, 'the road over the buttons stays free');
+      assert.ok(!isInsideDpad({ x: (left.x + left.width + back.x) / 2, y: left.y + 5 }, layout), 'between the buttons the map can be tapped');
+    }
   }
-  assert.equal(streetPadButtonAt({ x: b.x + 5, y: b.y + 5 }, layout), 'left');
-  assert.equal(streetPadButtonAt({ x: b.x + b.width - 5, y: b.y + 5 }, layout), 'right');
-  assert.equal(streetPadButtonAt({ x: layout.cx, y: b.y + b.height - 5 }, layout), 'back');
-  assert.equal(streetPadButtonAt({ x: b.x + b.width + 200, y: b.y - 200 }, layout), 'right', 'a wandering thumb keeps the nearest button');
+  const stick = dpadLayout({ width: 390, height: 844, mode: 'compact', orientation: 'portrait', touch: true, safeBottom: 20 } as never)!;
+  assert.equal(stick.buttons, null);
+  assert.equal(streetPadButtonAt({ x: 10, y: 10 }, stick), null);
 }
 {
   // Camera: small heading wobble does not yaw the view at all; a turn-around

@@ -1,0 +1,42 @@
+{
+  "id": "mercatorplein-10",
+  "pand": "0363100012085815",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Mercatorplein 6 to 13 (the supermarket), shops on the Jan Evertsenstraat and homes; 91 verblijfsobjecten in the BAG",
+    "bouwjaar": 1927,
+    "architect": "H.P. Berlage (the Mercatorplein's street walls)",
+    "tenantsChecked": "23 December 2026: Dirk van den Broek, Mercatorplein 6-13 (openingstijden.nl); the shops on the Jan Evertsenstraat as lettered on 26 September 2025"
+  },
+  "streetNAP": 0.38,
+  "partyWallBearings": [
+    75,
+    165,
+    255,
+    345
+  ],
+  "throughPassages": [
+    {
+      "axisBearing": 345,
+      "corridor": [
+        [
+          5.094,
+          -30.588
+        ],
+        [
+          2.696,
+          -39.366
+        ],
+        [
+          -2.706,
+          -37.89
+        ],
+        [
+          -0.308,
+          -29.112
+        ]
+      ],
+      "evidence": "Panoramas 2025_09_26_08_31_34_00860 (2025-09-26) and TMX7316010203-002638_pano_0007_000008 (2022-06-28), CC BY 4.0: the gate for walkers under the homes, open from the Jan Evertsenstraat to the car-free street."
+    }
+  ]
+}

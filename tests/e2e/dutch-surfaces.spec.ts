@@ -47,7 +47,7 @@ export const ENGLISH = /\b(RIBBON|Recall \d|Unaided|Efficiency|personal best|ARR
 test('Dutch: HUD, pause, landmark question, arrival', async ({ page }) => {
   test.setTimeout(300_000);
   await seed(page);
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1', metBefore: true });
   await page.waitForTimeout(1500);
   const hud = await drawnText(page);
   report('HUD', hud);
@@ -80,7 +80,6 @@ test('Dutch: HUD, pause, landmark question, arrival', async ({ page }) => {
 
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 150, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
     g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;

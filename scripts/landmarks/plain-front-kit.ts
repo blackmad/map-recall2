@@ -43,8 +43,8 @@ export function sunk(b: BuildingTools, d: number, floor = 0): BuildingTools {
 /** The same tools with walls running on `d` metres into the ground, for a row whose yard lies far below its street: the game's own foot
  *  goes down 0.6 m only (modelFoot.ts) and leaves daylight under the back walls. Every part that starts at the floor, or as
  *  low over it as a shop's sill, goes down with them. */
-export function founded(b: BuildingTools, d: number): BuildingTools {
-  const low = (y: number) => y > -0.03 && y < 0.3;
+export function founded(b: BuildingTools, d: number, under = 0.3): BuildingTools {
+  const low = (y: number) => y > -0.03 && y < under;
   return {...b,
     add: (g, c, x, y, z, angle) => {
       const p = g.getAttribute('position'), n = g.getAttribute('normal'), at = y ?? 0;

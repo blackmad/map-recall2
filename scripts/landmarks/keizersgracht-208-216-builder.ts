@@ -7,6 +7,7 @@ import {bellGable, corniceRun, gableSeat, scrollNeckGable} from './canal-gables'
 import {stoop} from './canal-front-kit';
 import {bellCrestOutline, gableWall} from './shell-gable-fit';
 import source from './keizersgracht-208-216-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Keizersgracht 208-216 canal row (five canal houses on five BAG pands, Rijksmonumenten 2530-2534; anchored at RM 2530,
@@ -66,7 +67,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows});
+const SASH = (cols = 2, rows = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows, ...slimSash(cols, rows)});
 /** a door; `bars` are transom heights over its foot */
 const DOOR = (bars: number[] = [], back: Col = C.dark, frame: Col = C.frame): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame, bars, back});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

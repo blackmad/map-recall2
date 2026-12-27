@@ -3,7 +3,7 @@
 //
 //   npm run film -- start question shops boat rijksmuseum mill munt centraal phone again --size 1536x864
 //   npm run teaser:edit -- h --no-music
-//   (upright: film the same shots with --size 992x1580 --out artifacts/film-upright, then teaser:edit -- v)
+//   (upright: film the same shots with --size 1080x1920 --out artifacts/film-upright, then teaser:edit -- v)
 //
 //   npm run teaser:edit -- [h|v ...] [--no-music|--music-only] [--no-boot|--boot-only] [--no-crt|--crt-only]
 //
@@ -40,7 +40,7 @@ mkdirSync(OUT, { recursive: true });
 
 const LAYOUT = {
   h: { W: 1920, H: 1080, win: { x: 188, y: 14, w: 1544, h: 926 }, footage: { x: 192, y: 72, w: 1536, h: 864 }, cap: { x: 188, y: 948, w: 1544, h: 124 }, phone: { x: 761, y: 44, w: 398, h: 862 } },
-  v: { W: 1080, H: 1920, win: { x: 40, y: 262, w: 1000, h: 1642 }, footage: { x: 44, y: 320, w: 992, h: 1580 }, cap: { x: 24, y: 30, w: 1032, h: 210 } },
+  v: { W: 1080, H: 1920, win: { x: 92, y: 262, w: 896, h: 1640 }, footage: { x: 96, y: 320, w: 888, h: 1578 }, cap: { x: 24, y: 30, w: 1032, h: 210 } },
 };
 
 // The shot list. `film` names one filmed shot, or several cut hard one after the other in equal parts.

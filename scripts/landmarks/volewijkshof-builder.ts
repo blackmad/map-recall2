@@ -9,6 +9,8 @@
  *    bar railings and pale ceilings;
  *  - one shop floor of glass between thin dark mullions; the supermarket stands forward at the east end under a brick band with a terrace on it;
  *  - an open passage with a timber ceiling: two escalators and a stair up to the parking deck, a rounded brick corner on its right;
+ *  - the shop floor under the car park: a glass front on the square under a deep brick band (_10-32-24_00386 and _00389), the exit ramp's outer
+ *    wall on the Wingerdweg with its slatted doors (_07-34-08_00492, recording_2024-10-21_11-57-59_02312), a wall round the cars;
  *  - the brick tower at the north-west corner, leaning out over the square from 12.6 m up, with three oval holes.
  * Plan and heights: BAG outline and 3DBAG LoD2.2 (volewijkshof-footprints.json), the 3DBAG chords straightened to one line per front.
  *
@@ -91,7 +93,7 @@ const B3_ROWS: Row[] = [
 ];
 const B4_ROWS: Row[] = [
   {two: [2.1, 8.6, 12.9, 18.4, 26.5, 34.3], one: [0.5, 6.6, 16.0, 22.4, 30.2]},
-  {two: [2.1, 6.5, 8.6, 12.9, 18.4, 26.5, 35.6], one: [0.5, 15.2, 16.8, 21.8, 24.9, 30.2, 32.8]},
+  {two: [2.1, 6.45, 8.6, 12.9, 18.4, 26.5, 35.6], one: [0.5, 15.2, 16.8, 21.8, 24.9, 30.2, 32.8]},
 ];
 
 const W_SHOPS: Shop[] = [
@@ -348,6 +350,49 @@ export function buildVolewijkshof(_w: number, _d: number, b: BuildingTools) {
   back(S2, G, B1_ROWS, LOW, 1); back(G, H, B2_ROWS, HIGH, 2); back(I, J, B3_ROWS, HIGH, 3); back(J, K, B4_ROWS, LOW, 4);
   const span = new Front(b, H, I), door = span.len - LEFT - 1.04, sp = housing(span, [{two: [1.4, 7.9], one: [4.4, 6.0]}], 1);
   brick(span, [[0, 0], [door, 0], [door, SOFFIT], [span.len, SOFFIT], [span.len, LOW], [0, LOW]], sp); coping(span, 0, span.len, LOW);
+
+  // --- the shop floor under the car park: its glass front on the square, the ramp's outer wall, the wall round the deck ------------------------
+  /** Tops: the shops' glass, the brick band over it (0.9 m over the cars), the ramp's wall on the Wingerdweg. */
+  const GLASS = 3.75, RIM = 5.6, RAMP = 5.4, LOW_WALL = 5.05, N: P2 = [-76.3, -59.7];
+  /** A thin brick wall between two heights that shows both sides, capped. */
+  const rim = (f: Front, y0: number, y1: number, t0 = 0, t1 = f.len) => {
+    f.face(rect(t0, t1, y0, y1), [], 0, 'brick'); coping(f, t0, t1, y1);
+    f.quad([t1, DECK - 1, -0.24], [t0, DECK - 1, -0.24], [t0, y1 - 0.03, -0.24], [t1, y1 - 0.03, -0.24], 'brick');
+  };
+  const plaza = new Front(b, N, [-89.05, -34.85]), pl = plaza.len, cafe: P2 = [17.7, 18.75];
+  rim(plaza, GLASS, RIM);
+  {
+    const z = -0.35, y0 = 0.12, n = 25, W = pl - 2.1, at = (i: number) => 0.3 + (W - 0.3) * i / n;
+    plaza.face(rect(0, pl, 0, GLASS), [rect(0.3, W, y0, GLASS)], 0, 'bronze'); plaza.rim(rect(0.3, W, y0, GLASS), z, 0, 'bronze', true); plaza.face(rect(0.3, W, y0, GLASS), [], z, 'glass');
+    for (let i = 0; i <= n; i++) plaza.box(at(i) - 0.035, at(i) + 0.035, y0, GLASS, z, z + 0.12, 'frame');
+    plaza.box(0.3, W, 2.95, 3.03, z, z + 0.08, 'frame');
+    for (const t of cafe) plaza.box(t - 0.07, t + 0.07, y0, 2.6, z, z + 0.16, 'frame'); plaza.box(cafe[0], cafe[1], 2.5, 2.62, z, z + 0.16, 'frame'); plaza.box(cafe[0] + 0.12, cafe[0] + 0.17, 0.95, 1.45, z, z + 0.18, 'stone');
+    plaza.disc(20.2, 1.95, 1.42, z + 0.15, 'red', 22); label(plaza, 'PIZZA', 20.2, 1.9, z + 0.19, 0.72, 'pink', 2.3);
+    label(plaza, 'PIZZA BROTHERS', 24.5, 3.38, z + 0.15, 0.26, 'pink', 2.5);
+    for (const y of [RIM + 0.35, RIM + 0.6]) plaza.box(0, pl, y, y + 0.04, -0.3, -0.26, 'bronze');
+    for (let t = 0.1; t < pl; t += 2.17) plaza.box(t - 0.02, t + 0.02, RIM, RIM + 0.62, -0.3, -0.26, 'bronze');
+  }
+  /** The wall outside the exit ramp stands 3.7 m before the building's own end. */
+  const E0: P2 = [88.9, 54.5], own = new Front(b, S2, E0), ramp = new Front(b, own.at(-0.6, 3.7), own.at(own.len + 0.4, 3.7)), rt = (t: number) => t + 0.6;
+  {
+    const slats: P2[] = [[rt(10.15), 0.05], [rt(20.95), 0.05], [rt(20.95), 2.98], [rt(16.6), 2.98], [rt(10.15), 2.28]], band: P2[] = [[rt(0.5), 1.45], [rt(7.55), 2.2], [rt(7.55), 3.6], [rt(0.5), 3.6]];
+    ramp.face(rect(0, ramp.len, 0, RAMP), [slats, band], 0, 'brick'); coping(ramp, 0, ramp.len, RAMP); ramp.quad([ramp.len, DECK - 1, -0.24], [0, DECK - 1, -0.24], [0, RAMP - 0.03, -0.24], [ramp.len, RAMP - 0.03, -0.24], 'brick');
+    for (const h of [slats, band]) { ramp.rim(h, -0.3, 0, 'brick', true); ramp.face(h, [], -0.3, 'slate'); }
+    const top = (t: number) => Math.min(2.98, 2.28 + (t - rt(10.15)) * 0.7 / 6.45), foot = (t: number) => 1.45 + (t - rt(0.5)) * 0.75 / 7.05;
+    for (let y = 0.2; y < 2.9; y += 0.19) { const t0 = Math.max(rt(10.15), rt(10.15) + (y + 0.1 - 2.28) * 6.45 / 0.7); ramp.box(t0, rt(20.95), y, y + 0.07, -0.3, -0.2, 'bronze'); }
+    for (let i = 0; i <= 6; i++) { const t = rt(10.2) + 10.7 * i / 6; ramp.box(t - 0.03, t + 0.03, 0.05, top(t), -0.3, -0.17, 'frame'); }
+    for (let i = 0; i < 6; i++) { const t = rt(0.55) + 6.95 * i / 6; ramp.box(t - 0.05, t + 0.05, foot(t), 3.6, -0.3, -0.14, 'frame'); }
+    const door = new Front(b, ramp.at(rt(21.05), 0), ramp.at(ramp.len, 0)); door.box(0.05, Math.min(1.05, door.len - 0.05), 0.05, 2.3, 0, 0.05, 'bronze');
+    for (const [p, q] of [[own.at(-0.6, 0), ramp.at(0)], [ramp.at(ramp.len), own.at(own.len + 0.4, 0)]] as [P2, P2][]) { const f = new Front(b, p, q); f.face(rect(0, f.len, 0, RAMP), [], 0, 'brick'); coping(f, 0, f.len, RAMP); }
+  }
+  // the deck where the ground under it falls away to the square and the Wingerdweg
+  const slabs: P2[][] = [[N, plaza.at(0, -6.5), plaza.at(pl - 5.5, -6.5), [-83.9, -33.4], plaza.at(pl - 1.6)], [own.at(-0.6, 3.7), own.at(-0.6, 0), own.at(0.1, 0), own.at(0.9, -6.5), own.at(own.len, -6.5), own.at(own.len + 0.4, 3.7)]];
+  for (const p of slabs) plane(p, DECK + 0.32, 'concrete');
+  // the brick wall between the cars and the Johan van Hasseltweg, from the ramps to the square; the way in has the name on its wall
+  const LOT: P2[] = [[70.5, 30.4], [60.4, 24.6], [40.4, 13.8], [20.4, 1.0], [8.3, -7.4]], LOT2: P2[] = [[-0.6, -12.6], [-19.6, -23.4], [-39.6, -37], [-59.6, -50.9], N];
+  for (const line of [LOT, LOT2]) line.slice(1).forEach((q, i) => rim(new Front(b, line[i], q), 0, LOW_WALL));
+  for (const [p, q] of [[[8.3, -7.4], [5.4, -4.6]], [[73.6, 40.6], [70.5, 30.4]]] as [P2, P2][]) rim(new Front(b, p, q), 0, RIM);
+  { const f = new Front(b, LOT[3], LOT[4]), r = f.len; f.box(r - 8.6, r, 0, RIM, -0.42, 0.14, 'brick'); f.box(r - 8.66, r + 0.04, RIM, RIM + 0.1, -0.48, 0.2, 'bronze'); f.box(r - 1.75, r - 0.35, 4.02, 5.42, 0.14, 0.22, 'blue'); label(f, 'P', r - 1.05, 4.72, 0.27, 0.95, 'pink', 1.1); label(f, 'MOSVELD', r - 5.1, 4.72, 0.19, 0.85, 'stone', 5.6); }
 
   // --- the square front and the tower --------------------------------------------------------------------------------------------------------------
   const corner: Hole = {t: 8.1, w: 2.0, y0: 4.68, y1: 7.05}, vis: Shop = {t0: 1.3, t1: square.len - 0.6, film: 'green'}, KNEE = 12.6, TOP = 18.7, LEAN = 1.5;

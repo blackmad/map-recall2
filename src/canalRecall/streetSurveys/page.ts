@@ -36,12 +36,12 @@ function houseRow(house: SurveyHouse): El {
       shop ? h('span', { class: 'shop' }, shop) : null,
       house.defects?.length ? badge(`${house.defects.length} defect${house.defects.length === 1 ? '' : 's'}`, 'defect') : null),
     h('dl', {},
-      h('dt', {}, 'BAG pand'), h('dd', {}, house.pandId),
+      h('dt', {}, 'Building (BAG register)'), h('dd', {}, house.pandId),
       house.shop?.agreement ? h('dt', {}, 'Shop evidence') : null, house.shop?.agreement ? h('dd', {}, house.shop.agreement) : null,
       h('dt', {}, 'Rear'), h('dd', {}, house.rear ?? 'not recorded'),
     ),
-    house.defects?.length ? h('p', { class: 'lbl' }, 'Render vs photo') : null, list(house.defects, 'defects'),
-    house.limits.length ? h('p', { class: 'lbl' }, 'Recorded schema limits') : null, list(house.limits, 'limits'),
+    house.defects?.length ? h('p', { class: 'lbl' }, 'Model vs photo') : null, list(house.defects, 'defects'),
+    house.limits.length ? h('p', { class: 'lbl' }, 'Limits of the record') : null, list(house.limits, 'limits'),
   );
   return details;
 }
@@ -53,13 +53,13 @@ function faceCard(face: SurveyFace): El {
       h('h3', {}, face.title),
       // Installed faces were retired from the game on RETIRED_SINCE (ordinaryChunks.ts streetSurveyMode).
       face.status === 'installed' ? badge('Retired', 'retired') : badge(STATUS_LABEL[face.status], face.status)),
-    face.status === 'installed' ? h('p', { class: 'reason' }, `Retired from the game on ${RETIRED_SINCE}: the generic city mesh draws these pands; `, h('code', {}, '?streetChunks=1'), ' draws this face again for comparison. The face intent stays as recipe-tile input.') : null,
+    face.status === 'installed' ? h('p', { class: 'reason' }, `Taken out of the game on ${RETIRED_SINCE}: the plain city shape draws these buildings; `, h('code', {}, '?streetChunks=1'), ' draws this row of houses again for comparison. The row plan stays as input for pattern tiles.') : null,
     h('p', { class: 'reason' }, face.status === 'installed' ? face.statusReason.replace(/^Drawn in game as/, 'Was drawn in game as') : face.statusReason),
     h('p', { class: 'meta' }, [face.id, face.photoDate ? `photo ${face.photoDate}` : '', face.triangles ? `${face.triangles.toLocaleString('en')} triangles` : '', `${face.houses.length} house${face.houses.length === 1 ? '' : 's'}`].filter(Boolean).join(' · ')),
     h('div', { class: 'body' },
       h('div', { class: 'pair' },
-        figure(face.photo, 'No photo strip staged for this face', `Photo strip of ${face.title}`),
-        figure(face.model, face.status === 'staged' ? 'No model yet (intake only)' : 'Model render unavailable', `Model render of ${face.title}`)),
+        figure(face.photo, 'No photo strip ready for this row of houses', `Photo strip of ${face.title}`),
+        figure(face.model, face.status === 'staged' ? 'No model yet (just listed)' : 'Model picture unavailable', `Model picture of ${face.title}`)),
       h('div', { class: 'side' },
         face.review?.length ? h('div', { class: 'review' }, h('p', { class: 'lbl' }, 'Review (photo vs model)'), list(face.review, 'notes')) : null,
         h('div', { class: 'houses' }, ...face.houses.map(houseRow)))),
@@ -76,11 +76,11 @@ function recipeCard(house: SurveyRecipeHouse): El {
     h('header', {}, h('h3', {}, house.address), badge(statusText, superseded ? house.status : `retired ${house.status}`)),
     h('p', { class: 'meta', title: house.name }, `${house.id} · ${house.name.replace(/^[^(]*\(|\)$/g, '')}`),
     superseded && house.drawnBy
-      ? h('p', { class: 'reason' }, 'Not drawn in game: block face ', h('a', { href: `#${house.drawnBy}` }, house.drawnBy.replace(/^chunk-face-/, '')), ' draws this pand. The per-house model is kept only as recipe history.')
+      ? h('p', { class: 'reason' }, 'Not drawn in the game: row of houses ', h('a', { href: `#${house.drawnBy}` }, house.drawnBy.replace(/^chunk-face-/, '')), ' draws this building. The per-house model is kept only as history.')
       : h('div', { class: 'pair narrow' },
-        figure(house.photo, 'No reference photo staged', `Reference photo of ${house.address}`),
-        figure(house.model, 'Model render unavailable', `Model render of ${house.address}`)),
-    !superseded ? h('p', { class: 'reason' }, `Retired from the game on ${RETIRED_SINCE} (was ${house.status === 'chunk' ? `drawn as part of ${house.drawnBy}` : `drawn as this per-house model, ${house.reviewState ?? 'review state unknown'}`}); ?streetChunks=0 still draws it.`) : null,
+        figure(house.photo, 'No reference photo ready', `Reference photo of ${house.address}`),
+        figure(house.model, 'Model picture unavailable', `Model picture of ${house.address}`)),
+    !superseded ? h('p', { class: 'reason' }, `Taken out of the game on ${RETIRED_SINCE} (was ${house.status === 'chunk' ? `drawn as part of ${house.drawnBy}` : `drawn as this per-house model, ${house.reviewState ?? 'review state unknown'}`}); ?streetChunks=0 still draws it.`) : null,
     !superseded && house.defects?.length ? h('div', { class: 'review' }, h('p', { class: 'lbl' }, 'Review (photo vs model)'), list(house.defects, 'notes')) : null,
   );
 }
@@ -96,15 +96,15 @@ function pandTable(survey: StreetSurvey): El | null {
   const rows = t.rows.map(r => h('tr', { class: `live-${r.live}` },
     td('Address', r.label),
     td('Built', r.buildYear ? String(r.buildYear) : '–'),
-    td('In game', badge(inGameNow(r.live).label, inGameNow(r.live).kind), r.pendingFace ? h('small', { class: 'pending' }, 'held face: ', h('a', { href: `#${r.pendingFace}` }, r.pendingFace)) : null),
+    td('In game', badge(inGameNow(r.live).label, inGameNow(r.live).kind), r.pendingFace ? h('small', { class: 'pending' }, 'kept-back row of houses: ', h('a', { href: `#${r.pendingFace}` }, r.pendingFace)) : null),
     td('Was drawn by', r.drawnBy ? h('a', { href: `#${r.drawnBy}` }, r.drawnBy) : '–'),
-    td('Notes', r.note ?? '', list(r.defects, 'defects'), h('small', { class: 'pid' }, `pand ${shortId(r.pandId)}`)),
+    td('Notes', r.note ?? '', list(r.defects, 'defects'), h('small', { class: 'pid' }, `building ${shortId(r.pandId)}`)),
   ));
   return h('section', { class: 'pands', id: `${slug(survey.street)}-pands` },
-    h('h3', {}, `Every pand on ${survey.street}`),
-    h('p', { class: 'meta' }, `${t.rows.length} BAG pands with a current ${survey.street} address (${t.source}, fetched ${t.fetchedAt}) · `,
+    h('h3', {}, `Every building on ${survey.street}`),
+    h('p', { class: 'meta' }, `${t.rows.length} buildings (BAG register) with a current ${survey.street} address (${t.source}, fetched ${t.fetchedAt}) · `,
       [...counts].map(([k, n]) => `${n} ${LIVE_LABEL[k as keyof typeof LIVE_LABEL].toLowerCase()}`).join(' · '),
-      retired ? ` · all ${retired} surveyed pands draw as the generic city mesh since ${RETIRED_SINCE}` : ''),
+      retired ? ` · all ${retired} surveyed buildings draw as the plain city shape since ${RETIRED_SINCE}` : ''),
     h('div', { class: 'table-wrap' }, h('table', {},
       h('thead', {}, h('tr', {}, ...['Address', 'Built', 'In game', 'Was drawn by', 'Notes / defects'].map(c => h('th', { scope: 'col' }, c)))),
       h('tbody', {}, ...rows))));
@@ -115,9 +115,9 @@ function streetSection(survey: StreetSurvey): El {
   const n = (s: string) => survey.faces.filter(f => f.status === s).length;
   return h('section', { class: 'street', id: slug(survey.street) },
     h('h2', {}, survey.street),
-    h('p', { class: 'meta' }, `${survey.faces.length} block face${survey.faces.length === 1 ? '' : 's'} (${n('installed')} retired, ${n('held')} held, ${n('staged')} staged) · ${live.length} per-house model${live.length === 1 ? '' : 's'} retired · ${old.length} superseded`),
+    h('p', { class: 'meta' }, `${survey.faces.length} row${survey.faces.length === 1 ? '' : 's'} of houses (${n('installed')} taken out of the game, ${n('held')} kept back, ${n('staged')} ready but not in the game yet) · ${live.length} per-house model${live.length === 1 ? '' : 's'} taken out of the game · ${old.length} replaced`),
     h('div', { class: 'faces' }, ...survey.faces.map(faceCard)),
-    survey.recipeHouses.length ? h('h3', { class: 'sub' }, 'Per-house recipe models') : null,
+    survey.recipeHouses.length ? h('h3', { class: 'sub' }, 'Per-house template models') : null,
     survey.recipeHouses.length ? h('div', { class: 'recipes' }, ...live.map(recipeCard), ...old.map(recipeCard)) : null,
     pandTable(survey));
 }
@@ -131,7 +131,7 @@ export async function mount(root: El, url = './street-surveys-data/surveys.json'
     if (!res.ok) throw new Error(`surveys.json ${res.status}`);
     render(root, await res.json() as StreetSurveyData);
   } catch (e) {
-    root.replaceChildren(h('p', { class: 'empty' }, `Could not load the street-survey catalogue: ${(e as Error).message}`));
+    root.replaceChildren(h('p', { class: 'empty' }, `Could not load the house rows: ${(e as Error).message}`));
     window.streetSurveys.errors.push(String(e));
   }
   window.streetSurveys.ready = true;
@@ -139,8 +139,7 @@ export async function mount(root: El, url = './street-surveys-data/surveys.json'
 
 export function render(root: El, data: StreetSurveyData): void {
   const nav = h('nav', { class: 'streets', 'aria-label': 'Streets' }, ...data.streets.map(s => h('a', { href: `#${slug(s.street)}` }, s.street)));
-  const notice = h('p', { class: 'retired-note', role: 'note' }, `Retired from the game on ${RETIRED_SINCE}: the installed block faces and per-house models rendered as dark masses beside the generic extrusions, and recipe tiles (?recipeTiles=1) replace them. Every surveyed pand now draws as the generic city mesh. `,
-    h('code', {}, '?streetChunks=1'), ' draws the block faces again for comparison; ', h('code', {}, '?streetChunks=0'), ' the per-house models. The face intents stay as the recipe tiles\' input.');
+  const notice = h('p', { class: 'retired-note', role: 'note' }, `Since ${RETIRED_SINCE} the ride draws these houses in another way. Add `, h('code', {}, '?streetChunks=1'), ' to the address of the ride to see these rows in the street again.');
   root.replaceChildren(notice, nav, ...data.streets.map(streetSection));
   window.streetSurveys.faces = data.streets.reduce((s, x) => s + x.faces.length, 0);
   window.streetSurveys.houses = data.streets.reduce((s, x) => s + x.faces.reduce((t, f) => t + f.houses.length, 0), 0);

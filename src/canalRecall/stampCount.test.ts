@@ -49,7 +49,7 @@ for (const [seed, { entries, earned }] of Object.entries(STAMP_SEEDS)) {
     const count = stampCount(store);
     assert.deepEqual(count, { earned, total: 89 });
     assert.equal(stampList(store).earned, earned);
-    assert.equal(buildLandingModel(store, now).header.stamps, earned);
+    assert.equal(buildLandingModel(store, now).stamps, earned);
   });
 }
 

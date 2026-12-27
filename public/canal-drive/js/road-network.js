@@ -16,7 +16,12 @@
 const SURFACE = window.CanalRecallRoadSurface;
 const GRAPH = window.CanalRecallRoadGraph;
 // `?offViewPins=0`: names behind the eye are drawn (mirrored) as before (game/offView.ts, feedback 6297869b).
-const offViewPinsOn = () => { try { return new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { return false; } };
+// Read once: it is asked for every name of every frame.
+let offViewPins = null;
+const offViewPinsOn = () => {
+  if (offViewPins === null) { try { offViewPins = new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { offViewPins = false; } }
+  return offViewPins;
+};
 if (!SURFACE || !GRAPH) {
   throw new Error('road-network.js needs road-surface.bundle.js and road-graph.bundle.js');
 }
@@ -127,7 +132,7 @@ class RoadNetwork {
 
   constructor(segments, startPoint, finishPoint, tiles, routingGraph = null, surfaceIndex = null) {
     this.isOpenTrack = true;
-    this.segments = segments; // [{points, width, type, bounds}]
+    this.segments = segments; // [{points, width, type}]
     this.tiles = tiles || []; // [{img, gameX, gameY, gameW, gameH}]
     this.startPoint = { ...startPoint };
     this.finishPoint = { ...finishPoint };
@@ -141,7 +146,6 @@ class RoadNetwork {
     this._homeBias = null;
     this._preferredCorridorName = null;
 
-    this._computeSegmentGeometry();
     if (!surfaceIndex) this._buildGrid();
     this._computeBounds();
     this._buildLabels();
@@ -171,21 +175,11 @@ class RoadNetwork {
     this._computeEndpointAngles();
   }
 
-  // Only the per-segment box stays resident. The per-point normals and edge
+  // Nothing per segment stays resident. The per-point normals and edge
   // polylines (three {x,y} objects per OSM point, ~47 MB of heap on a phone
   // at ride start, 2026-10-23) were read only by preRender, which the ride
   // never calls (the network is an open track); it derives them on demand.
-  _computeSegmentGeometry() {
-    for (const seg of this.segments) {
-      seg.bounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
-      for (const p of seg.points) {
-        seg.bounds.minX = Math.min(seg.bounds.minX, p.x - seg.width);
-        seg.bounds.minY = Math.min(seg.bounds.minY, p.y - seg.width);
-        seg.bounds.maxX = Math.max(seg.bounds.maxX, p.x + seg.width);
-        seg.bounds.maxY = Math.max(seg.bounds.maxY, p.y + seg.width);
-      }
-    }
-  }
+  // The boxes (5.6 MB) had no reader at all (2026-12-26).
 
   /** Per-point unit normals and the two edge polylines of one segment (for preRender). */
   _segmentEdges(seg) {
@@ -309,9 +303,12 @@ class RoadNetwork {
 
   /** Every corridor around a point, for street following (streetFollow.ts):
    *  the same 5x5 ring as getNearestRoad, so the cross street at a junction
-   *  is among them. */
+   *  is among them. Only those near enough to follow (FOLLOW_REACH_PX). */
   getRoadContacts(x, y) {
-    const contacts = this._levelContacts(x, y, 2);
+    const scratch = this._roadScratch;
+    const contacts = scratch
+      ? SURFACE.contactsWithin(scratch.contacts, this._onLevel(scratch.contacts, x, y, SURFACE.nearbyContacts(this.roadIndex, x, y, 2, scratch)), SURFACE.FOLLOW_REACH_PX)
+      : this._levelContacts(x, y, 2);
     // Named, so a gentle split between two ways of one street is not a fork.
     for (const contact of contacts) contact.name = (this.segments[contact.segIdx] && this.segments[contact.segIdx].name) || '';
     return contacts;

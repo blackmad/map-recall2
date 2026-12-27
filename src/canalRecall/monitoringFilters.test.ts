@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isIgnoredErrorMessage } from './monitoringFilters';
+import { isIgnoredErrorMessage, isTestRide } from './monitoringFilters';
 
 test('drops the Microsoft link-scanner rejection (CANAL-RECALL-G/-F)', () => {
   // The message Sentry builds for a non-Error unhandled rejection, and the bare string.
@@ -24,4 +24,14 @@ test('keeps our own errors', () => {
     'Error: reCAPTCHA Timeout (b)',
     'Object Not Found',
   ]) assert.equal(isIgnoredErrorMessage(message), false, message);
+});
+
+test('our own test rides are told from riders', () => {
+  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko)';
+  // The user agent of a CANAL-RECALL-7 event of 2026-12-22, from Claude's desktop browser.
+  assert.ok(isTestRide({ webdriver: false, userAgent: `${mac} Claude/19.39161.7 Chrome/156.0.8078.129 Safari/537.36` }));
+  assert.ok(isTestRide({ webdriver: true, userAgent: `${mac} Chrome/159.0.0.0 Safari/537.36` }));
+  assert.ok(isTestRide({ userAgent: `${mac} HeadlessChrome/159.0.0.0 Safari/537.36` }));
+  assert.equal(isTestRide({ webdriver: false, userAgent: `${mac} Chrome/159.0.0.0 Safari/537.36` }), false);
+  assert.equal(isTestRide({}), false);
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { straightenJoggedPolygons, straightenJoggedRing } from './joggedFronts.ts';
+import { isSteppedHouseFront, straightenJoggedPolygons, straightenJoggedRing } from './joggedFronts.ts';
 import { fitRect, planOnOutline, roofTrianglesForOutline, type RoofPlan } from './roofMesh.ts';
 
 type P = [number, number];
@@ -49,4 +49,39 @@ test('the roof stays on the house whichever point of the front the outline start
     const xs = roofTrianglesForOutline(drawn[0][0], origin, planOnOutline(plan, filed[0][0][0], drawn[0][0][0]), 10, dims, kx).flatMap(t => t.p.map(q => q[1]));
     assert.ok(xs.length && Math.min(...xs) < 0.2 && Math.max(...xs) > 11.8, `start ${s}: the roof runs from ${Math.min(...xs)} to ${Math.max(...xs)}`);
   }
+});
+
+/** RD minus (120700, 487900). Prinsengracht 122 and 120: three even windows a floor in the street, one small step in the outline. */
+const P122: P[] = [[27.69, -179.57], [26.05, -180.89], [22.42, -183.43], [38.83, -192.78], [39.18, -192.11], [38.97, -192.00], [41.53, -187.56], [27.69, -179.57]];
+const P120: P[] = [[32.16, -172.92], [26.15, -175.11], [27.69, -179.57], [41.53, -187.56], [43.59, -184.02], [43.39, -183.91], [44.15, -182.58], [44.49, -182.80], [44.76, -182.36], [33.10, -175.60], [32.16, -172.92]];
+
+test('an old house front with one small step and a narrow piece is one wall from corner to corner', () => {
+  for (const [ring, a, b] of [[P122, [38.83, -192.78], [41.53, -187.56]], [P120, [41.53, -187.56], [44.76, -182.36]]] as [P[], P, P][]) {
+    const open = ring.slice(0, -1);
+    for (let s = 0; s < open.length; s++) {
+      const turned = [...open.slice(s), ...open.slice(0, s)], out = straightenJoggedRing([...turned, turned[0]], undefined, true).slice(0, -1);
+      const i = out.findIndex(p => p[0] === a[0] && p[1] === a[1]);
+      assert.deepEqual(out[(i + 1) % out.length], b, `start ${s}`);
+    }
+  }
+});
+
+test('a later house keeps its step: a porch or a stair stands there', () => {
+  assert.equal(straightenJoggedRing(P122), P122);
+});
+
+test('a step between two wide pieces, a deep one, one at the corner and a wide front stay on an old house too', () => {
+  const front = (...pts: P[]) => isSteppedHouseFront(pts, [[pts[0][0], 12], pts[0]], [pts[pts.length - 1], [pts[pts.length - 1][0], 12]]);
+  assert.ok(front([0, 0], [0.8, 0], [0.8, -0.24], [5.9, -0.24]));
+  assert.ok(!front([0, 0], [3, 0], [3, -0.24], [5.9, -0.24]), 'two wide pieces');
+  assert.ok(!front([0, 0], [0.8, 0], [0.8, -0.6], [5.9, -0.6]), 'a deep step');
+  assert.ok(!front([0, 0], [0, -0.24], [0.8, -0.24], [5.9, -0.24]), 'at the corner');
+  assert.ok(!front([0, 0], [0.8, 0], [0.8, -0.24], [10, -0.24]), 'a wide front');
+});
+
+test('a front that steps on past the narrow piece is not cut in two; a notch at the party wall does not matter', () => {
+  const wide: P[] = [[0, 0], [0.8, 0], [0.8, -0.24], [5.9, -0.24], [5.9, 0], [9.5, 0], [9.5, 12], [0, 12], [0, 0]];
+  assert.equal(straightenJoggedRing(wide, undefined, true), wide);
+  const notched: P[] = [[0, 0], [0.8, 0], [0.8, -0.24], [5.9, -0.24], [5.9, 0], [6.1, 12], [0, 12], [0, 0]];
+  assert.equal(straightenJoggedRing(notched, undefined, true).length, notched.length - 2);
 });

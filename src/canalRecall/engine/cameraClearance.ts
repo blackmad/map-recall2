@@ -111,15 +111,28 @@ export function sightlineBlocker<T extends FootprintFeature>(from: LngLat, cente
     for (const k of [...seen].sort((a, b) => a - b)) if (hits(resident[k])) candidates.push(resident[k]);
   } else for (const f of resident) if (hits(f)) candidates.push(f);
   if (!candidates.length) return null;
-  for (let travelled = 1; travelled < distance - 2; travelled += 1) {
-    const t = travelled / distance;
-    const point: LngLat = [from[0] + east * t / mLng, from[1] + north * t / mLat];
-    const here = candidates.filter(f => { const b = featureBox(f)!; return point[0] >= b[0] && point[0] <= b[2] && point[1] >= b[1] && point[1] <= b[3]; });
-    if (!here.length) continue;
-    const blocker = blockingFeature(point, altitude * (1 - t), here);
-    if (blocker) return blocker;
+  // The first metre that is blocked, by the first such building in the list. Each building is asked only about the metres
+  // over its box where the line has come down to its top: from high behind the bike that is the last few of 600.
+  let blocker: T | null = null, first = Infinity;
+  for (const f of candidates) {
+    const b = featureBox(f)!, p = f.properties || {}, top = Number(p.roofEavesHeightM ?? p.height ?? 5);
+    if (!Number.isFinite(top)) continue;
+    let t0 = altitude > 0 ? 1 - (top + 0.75) / altitude : 0, t1 = 1;
+    for (const [at, step, lo, hi] of [[from[0], center[0] - from[0], b[0], b[2]], [from[1], center[1] - from[1], b[1], b[3]]]) {
+      if (step === 0) continue; // the line's box touches this one
+      const a = (lo - at) / step, z = (hi - at) / step;
+      t0 = Math.max(t0, Math.min(a, z)); t1 = Math.min(t1, Math.max(a, z));
+    }
+    // A metre of slack each side: the tests below decide.
+    const end = Math.min(first, Math.ceil(t1 * distance) + 2);
+    for (let travelled = Math.max(1, Math.floor(t0 * distance) - 1); travelled < end && travelled < distance - 2; travelled++) {
+      const t = travelled / distance;
+      const point: LngLat = [from[0] + east * t / mLng, from[1] + north * t / mLat];
+      if (point[0] < b[0] || point[0] > b[2] || point[1] < b[1] || point[1] > b[3]) continue;
+      if (altitude * (1 - t) < top + 0.75 && footprintContains(f.geometry, point)) { blocker = f; first = travelled; break; }
+    }
   }
-  return null;
+  return blocker;
 }
 
 /**

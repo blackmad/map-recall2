@@ -172,6 +172,7 @@ export interface SubFrontRecord { a0: number; a1: number; wallHex?: string; eave
 
 export { ROW_FRONT_DEFAULT, rowFrontEnabled } from './rowFrontFlag.js';
 import { rowFrontEnabled } from './rowFrontFlag.js';
+import { offerStatedHouses } from './statedHouses.js';
 /**
  * Step e, subtract before adding: the only wall extras a front record's house draws unless a register or spec states
  * more. Gone: flower boxes, iron and Juliet balconies, corner pilasters and pale masonry quoins, cornice vases (the roof
@@ -316,6 +317,7 @@ export function rowFrontsFromFile(json: { records?: unknown[] }, interim: readon
 
 const records = new Map<string, RowFrontRecord>();
 const key = (id: string) => String(id).replace(/^NL\.IMBAG\.Pand\./, '').slice(-16);
+offerStatedHouses(id => rowFrontOn() && records.has(key(id)));
 /** Install the block's records (Node: scripts/world/pipeline.ts from ROW_FRONT_RECORDS; tests directly). */
 export function setRowFrontRecords(list: readonly RowFrontRecord[]): void { records.clear(); added.clear(); for (const r of list) records.set(key(r.pandId), r); }
 /** Add records under the ones installed: a pand that already has a record keeps it (the centrum look, centrumLook/flag.ts). */
@@ -351,9 +353,14 @@ export function loadRowFrontRecords(base = '', fetchFn: typeof fetch | undefined
 /** House rows: the wall dressing a series states (the mesher hands it to the extras as `rowDress`). */
 /** A single shopfront's frame when the record states no ground colour. */
 export const ROW_SHOP_FRAME = '#e6e1d6';
+/** The widths the casement cells paint themselves (bayLook.ts PLAN_ZUID_CASEMENT's openingOccupancy). */
+const CASEMENT_CELL_SHARE = 0.71;
+/** A front whose cells already paint its casements at the stated width, set in the wall with their own glass: flat panes over them (row-glazing) would only hide that. */
+export const cellGlazed = (s: Pick<RowSeriesDraw, 'look' | 'windowShare'>): boolean =>
+  (s.look?.sash === 'transom' || s.look?.sash === 'paired-transom') && s.windowShare !== undefined && Math.abs(s.windowShare - CASEMENT_CELL_SHARE) < 0.02;
 export function rowDressOf(series: RowSeriesDraw): { omitExtras?: string[]; cornice?: string; corniceDress?: RowSeriesDraw['corniceDress']; heads?: RowHeadsDraw[]; extras?: string[]; stoop?: RowSeriesDraw['stoop']; door?: RowSeriesDraw['door']; balcony?: RowSeriesDraw['balcony']; erker?: RowSeriesDraw['erker']; windowShare?: number; glazing?: RowGlazingDraw; floorsM?: number[]; groundWalls?: RowGroundWallDraw[]; basements?: RowBasementDraw[]; warehouseBays?: RowWarehouseBayDraw[]; shopFront?: { frameHex: string; side: 'left' | 'right' | 'centre' } } {
   const single = series.shop === true && series.shopUnits === 1;
-  const extras = [...(series.extras ?? []), ...(series.stoop ? ['row-stoop'] : []), ...(series.door?.doorcase && !series.stoop ? ['row-doorcase'] : []), ...(series.windowShare ? ['row-glazing'] : []), ...(series.glazing ? ['row-sash'] : []), ...(series.floorsM?.length ? ['row-floors'] : []), ...(series.groundWalls?.length ? ['row-ground-wall'] : []), ...(single ? ['row-shopfront'] : []), ...(series.basements?.length ? ['row-basement'] : []), ...(series.warehouseBays?.length ? ['row-warehouse-bay'] : [])];
+  const extras = [...(series.extras ?? []), ...(series.stoop ? ['row-stoop'] : []), ...(series.door?.doorcase && !series.stoop ? ['row-doorcase'] : []), ...(series.windowShare && !cellGlazed(series) ? ['row-glazing'] : []), ...(series.glazing ? ['row-sash'] : []), ...(series.floorsM?.length ? ['row-floors'] : []), ...(series.groundWalls?.length ? ['row-ground-wall'] : []), ...(single ? ['row-shopfront'] : []), ...(series.basements?.length ? ['row-basement'] : []), ...(series.warehouseBays?.length ? ['row-warehouse-bay'] : [])];
   return { ...(series.omitExtras?.length ? { omitExtras: series.omitExtras } : {}), ...(series.cornice && series.cornice !== 'none' ? { cornice: series.cornice } : {}), ...(series.corniceDress ? { corniceDress: series.corniceDress } : {}), ...(series.heads?.length ? { heads: series.heads } : {}), ...(extras.length ? { extras } : {}), ...(series.stoop ? { stoop: series.stoop } : {}), ...(series.door ? { door: series.door } : {}), ...(series.balcony ? { balcony: series.balcony } : {}), ...(series.erker ? { erker: series.erker } : {}), ...(series.windowShare ? { windowShare: series.windowShare } : {}), ...(series.glazing ? { glazing: series.glazing } : {}), ...(series.floorsM?.length ? { floorsM: series.floorsM } : {}), ...(series.groundWalls?.length ? { groundWalls: series.groundWalls } : {}), ...(series.basements?.length ? { basements: series.basements } : {}), ...(series.warehouseBays?.length ? { warehouseBays: series.warehouseBays } : {}), ...(single ? { shopFront: { frameHex: series.groundHex ?? ROW_SHOP_FRAME, side: series.door?.side ?? 'left' } } : {}) };
 }
 

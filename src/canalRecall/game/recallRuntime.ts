@@ -307,7 +307,7 @@ export class GameRecallRuntime {
    * A street the rider has never met anywhere in the city (no shown, passed,
    * asked or answered record) is taught, not asked: its sign shows on the plaque
    * and it is filed as exposure. It is asked from the second meeting on, once
-   * the exposure's first interval has passed. Behind `?teach=1` (teachFirst.ts).
+   * the exposure's first interval has passed. `?teach=0` turns it off (teachFirst.ts).
    * Not in a delivery round, which asks nothing, nor without a review store.
    */
   _teachesFirstMeeting(name: string): boolean {
@@ -328,11 +328,6 @@ export class GameRecallRuntime {
     let met = memo.get(name);
     if (met === undefined) memo.set(name, met = !!this.recall?.hasMet?.(name, this.cityId || 'amsterdam'));
     return met;
-  }
-
-  /** Whether the teach-first rules are on for this page (game-route.js reads it when it picks a ride). */
-  _teachFirstOn(): boolean {
-    return teachOn();
   }
 
   /**
@@ -433,10 +428,9 @@ export class GameRecallRuntime {
     return true;
   }
 
-  /** The destination as the comeback line names it; a held-back review stop is "the end of the ride". */
+  /** The destination as the comeback line names it, or "the end of the ride" when it has no name. */
   _secondChancePlace(): string {
-    const to = this.routeTo as { name?: string; reviewStop?: string } | null;
-    return to?.name && !to.reviewStop ? to.name : t('ride.secondChance.end');
+    return this.routeTo?.name || t('ride.secondChance.end');
   }
 
   /** On the planned route past the second meeting's start, on the missed street: ask it again. */

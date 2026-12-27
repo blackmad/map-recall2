@@ -41,6 +41,8 @@ function relief(s: RoofSink, f: number, e: number, rim: readonly V2[], d: number
   for (let i = 0; i < n; i++) {
     const p = rim[i], q = rim[(i + 1) % n];
     if (star) face([mx, my], p, q); else if (i && i + 1 < n) face(rim[0], p, q);
+    // What stands up behind the wall's face is closed there too: from the street behind, the sky showed inside it.
+    if (from < 0 && i && i + 1 < n) s.tri([u0, ...rim[0]], [u0, ...p], [u0, ...q], [0, 0], [0, 0], [0, 0], 'trim', [-e, 0, 0], hex);
     side(s, u0, u1, p, q, [(p[0] + q[0]) / 2 - mx, (p[1] + q[1]) / 2 - my], hex);
   }
 }
@@ -136,7 +138,7 @@ function crestFront(s: RoofSink, g: CarvingInput, half: number, y: number): void
 export function carveGable(s: RoofSink, g: CarvingInput): void {
   const { shape, prof, f, e, hex, kind } = g;
   const top = Math.max(...prof.map(p => p[1])), half = Math.max(...prof.map(p => Math.abs(p[0])));
-  if (half < 1.6 || top < 1.2) return;
+  if (half < 1.5 || (shape !== 'cornice' && top < 1.2)) return;
   if (shape === 'cornice') { if (kind === 'crest') crestFront(s, g, half, top + 0.05); return; }
   if (shape !== 'neck' && shape !== 'bell' && shape !== 'raisedNeck') return;
   const rich = kind === 'rich', dark = g.dark ?? '#2c3338';

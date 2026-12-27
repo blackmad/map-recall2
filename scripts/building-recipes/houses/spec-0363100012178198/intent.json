@@ -41,7 +41,11 @@
    "windows": "sash-small-panes",
    "retailSlot": {
     "paint": "#e8e5de"
-   }
+   },
+   "panes": [
+    3,
+    3
+   ]
   }
  ],
  "roof": {

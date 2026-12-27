@@ -24,6 +24,35 @@ import { buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.t
 import { cellRoomTilesOfFeature } from '../../src/canalRecall/shopCellRooms.ts';
 import { specRoomsOn } from '../../src/canalRecall/specRooms.ts';
 
+// Memo for the browser-math sin/cos installed above: about a quarter of the runtime is these two functions
+// recomputing the same angles over and over, and a Map keyed by the input double hands back the identical double
+// (SameValueZero), so results stay bit-for-bit the same; x === 0 bypasses the memo because 0 and -0 share a key.
+// The rest of the time is inside buildFeatureChunk itself.
+const sinMemo = new Map<number, number>();
+const cosMemo = new Map<number, number>();
+const rawSin = Math.sin;
+const rawCos = Math.cos;
+Math.sin = (x: number): number => {
+  if (x === 0) return rawSin(x);
+  let v = sinMemo.get(x);
+  if (v === undefined) {
+    v = rawSin(x);
+    sinMemo.set(x, v);
+    if (sinMemo.size > 1_000_000) sinMemo.clear();
+  }
+  return v;
+};
+Math.cos = (x: number): number => {
+  if (x === 0) return rawCos(x);
+  let v = cosMemo.get(x);
+  if (v === undefined) {
+    v = rawCos(x);
+    cosMemo.set(x, v);
+    if (cosMemo.size > 1_000_000) cosMemo.clear();
+  }
+  return v;
+};
+
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const DEFAULT_TILES = ['8414/5383', '8414/5384', '8413/5384', '8415/5384', '8414/5385', '8413/5385', '8415/5383', '8415/5385'];
 const tiles = arg('tiles')?.split(',').filter(Boolean) ?? DEFAULT_TILES;
@@ -38,6 +67,8 @@ let totalPanePands = 0;
 let totalBayPands = 0;
 
 for (const tile of tiles) {
+  sinMemo.clear();
+  cosMemo.clear();
   const rows = await loadTile(tile, chain);
   const features = rows.map(r => r.styled) as Feature[];
   const streets = shellStreets(ROOT, features);

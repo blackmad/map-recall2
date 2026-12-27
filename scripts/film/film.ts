@@ -5,7 +5,7 @@
  *
  *   npm run film -- --list
  *   npm run film -- boat question --size 1920x1080 --fps 30
- *   npm run film -- question --size 992x1580           upright: drawn as a narrow window, so the cards stay readable
+ *   npm run film -- question --size 1080x1920          upright: drawn as a narrow window, so the cards stay readable
  *   npm run film -- boat --seconds 1 --size 960x540      a quick look
  *
  * Writes artifacts/film/<shot>/f00000.jpg ... and artifacts/film/<shot>.mp4, with a .json of what happened when.

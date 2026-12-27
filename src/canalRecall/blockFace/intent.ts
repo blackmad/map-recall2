@@ -323,6 +323,12 @@ export interface BlockFaceIntent {
      * its own piece (pandRanges). Absent = every canopy on its own, byte-identical. `evidence`: what on the strip shows it.
      */
     canopy?: {pands: string[]; evidence: string}[];
+    /**
+     * A pand of this row that a hand-made model of its own draws whole (Mercatorplein 10 in the Jan Evertsenstraat): it
+     * is no member of the face, and the two members on either side of it (`between`, street order) may stand that far
+     * apart. Every other pair must meet within 5 cm. `model` is the landmark's id. Absent = byte-identical.
+     */
+    ownModels?: {pand: string; model: string; between: [string, string]}[];
     /** Houses that stand on one level although the ground beside them climbs (ownGround/rowLevels.ts), where no canopy
      * group says so already: `evidence` = the survey heights or what on the strip shows it. Not read by fit/compile. */
     level?: {pands: string[]; evidence: string}[];
@@ -400,6 +406,19 @@ function canopyProblems(face: BlockFaceIntent, intents: CanalHouseIntent[]): str
     });
   });
   return p;
+}
+
+/** Is the open joint between two members the place of a pand with a model of its own (`continuity.ownModels`)? */
+export const ownModelBetween = (face: BlockFaceIntent, left: string, right: string): boolean => (face.continuity.ownModels ?? []).some(o => o.between[0] === left && o.between[1] === right);
+
+/** Problems with `continuity.ownModels`: a pand off the face, between two members that follow each other. */
+function ownModelProblems(face: BlockFaceIntent): string[] {
+  const order = (face?.houses ?? []).map(h => h.pandId);
+  return (face?.continuity?.ownModels ?? []).flatMap((o, k) => {
+    const at = `continuity.ownModels[${k}]`, i = order.indexOf(o?.between?.[0]);
+    return [...(!o?.pand || !o.model ? [`${at}: needs the pand and the id of its model`] : []), ...(order.includes(o?.pand) ? [`${at}: ${o.pand.slice(-6)} is still a member of this face`] : []),
+      ...(i < 0 || order[i + 1] !== o.between[1] ? [`${at}: between must name two members that follow each other in street order`] : [])];
+  });
 }
 
 /** The face's types with library ids resolved to inline types (what the compiler and the recipe hash see). */
@@ -527,7 +546,7 @@ export function validateBlockFace(input: unknown, order?: string[], load: TypeLo
   if (we !== undefined && !(we && typeof we === 'object' && we.reference === 'palette' && typeof we.evidence === 'string' && we.evidence.length > 0 && Object.keys(we).every(k => k === 'reference' || k === 'evidence'))) problems.push('continuity.wallExposure: {reference: "palette", evidence} (the captures the palette was measured on)');
   const rc = face?.continuity?.rowCoherence;
   if (rc !== undefined && rc !== false && !(rc && typeof rc === 'object' && typeof rc.thresholdM === 'number' && rc.thresholdM >= 0.2 && rc.thresholdM <= 3)) problems.push('continuity.rowCoherence: false, or {thresholdM} between 0.2 and 3 m');
-  problems.push(...canopyProblems(face, intents));
+  problems.push(...canopyProblems(face, intents), ...ownModelProblems(face));
   if (problems.length) throw Error(`Invalid block face ${face?.id ?? '?'}:\n - ${problems.join('\n - ')}`);
   return face;
 }

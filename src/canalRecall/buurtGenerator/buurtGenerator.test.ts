@@ -325,3 +325,30 @@ test('#398: frontEavesM reads a hidden pitch at the line as pitched; kneeM count
   assert.match(pitchGate({ ...fe, measured: { roofs: roofs(0.5) }, streetNotes: { Teststraat: { chequer: band, evidence: 'test' } } }, s)!, /attic band/);
   assert.equal(pitchGate({ ...base, measured: { roofs: roofs(0.5) }, streetNotes: { Teststraat: { chequer: band, evidence: 'test' } } }, s), 'AHN4 measures a flat top at the front', 'absent: the band does not gate');
 });
+
+test('an attic storey read from the heights is a brick band over the line, not a storey more (Bos en Lommer)', () => {
+  const pands = [0, 1, 2].map(i => pand(i, 1938, 12.5)), num = (p: GenPand) => p.id.replace(/^NL\.IMBAG\.Pand\./, '');
+  const roofs = Object.fromEntries(pands.map(p => [num(p), { form: 'flat' as const, frontRiseM: 0, eavesM: 14.8, why: 'test' }]));
+  const attic = { minM: 1.5, maxM: 3, heightM: 2.3, evidence: 'test', band: { pattern: 'plain', cellM: 0.14, lightHex: '#c9b37f', lights: { widthM: 0.75, heightM: 0.75, pitchM: 2.4 } } };
+  const kitOf = (l: DistrictLibrary) => { const r = generateDistrict(l, pands, streets, new Set(), 'test'); return { rec: r.records[0] as unknown as { storeys: number; eavesM: number; series: { cornice?: string }; buurtKit: Record<string, any> }, rowId: r.rows[0].id.replace(/-\d{6}$/, '') }; };
+  const base: DistrictLibrary = { ...lib, rowNotes: {}, streetNotes: {}, measured: { roofs } };
+  assert.equal(kitOf(base).rec.storeys, 5, 'without the rule AHN lifts the line by a storey');
+  const read = { ...base, atticBand: attic, flatEaves: { eavesM: 0.9, frieze: false as const, evidence: 'test', fromYear: 1934 } }, a = kitOf(read);
+  assert.equal(a.rec.storeys, 4); assert.equal(a.rec.eavesM, 12.5); assert.equal(a.rec.series.cornice, 'none');
+  assert.equal(a.rec.buurtKit.chequer.heightM, 2.3); assert.equal(a.rec.buurtKit.chequer.flush, true); assert.equal(a.rec.buurtKit.eaves.overhangM, 0.9);
+  assert.equal(kitOf({ ...read, flatEaves: { ...read.flatEaves, fromYear: 1940 } }).rec.buurtKit.eaves, undefined, 'no slab before its year');
+  // The row's photo wins: its lights are counted, and a parapet or a tiled strip is neither an attic nor a storey more.
+  const noted = kitOf({ ...read, rowNotes: { [a.rowId]: { top: 'attic', atticLights: 7, evidence: 'test' } } }).rec;
+  assert.equal(noted.buurtKit.chequer.lights.pitchM, 1); assert.equal(noted.buurtKit.eaves, undefined, 'the photo states no slab');
+  const bare = kitOf({ ...read, rowNotes: { [a.rowId]: { top: 'parapet', evidence: 'test' } } }).rec;
+  assert.equal(bare.storeys, 4); assert.equal(bare.buurtKit.chequer, undefined);
+  assert.ok(kitOf({ ...read, rowNotes: { [a.rowId]: { top: 'tile', evidence: 'test' } } }).rec.buurtKit.roof.riseM > 0);
+});
+
+test('casement cells at the stated width keep their own set-in glass: no flat panes over them; a wider or other window still gets them', async () => {
+  const { rowDressOf } = await import('../houseLine/rowFront.ts');
+  const extras = (sash: 'transom' | 'plain', windowShare: number) => rowDressOf({ id: 's', windowShare, look: { bays: 2, year: 1930, heightM: 13, sash } } as never).extras ?? [];
+  assert.ok(!extras('transom', 0.71).includes('row-glazing'));
+  assert.ok(extras('transom', 0.75).includes('row-glazing'));
+  assert.ok(extras('plain', 0.71).includes('row-glazing'));
+});

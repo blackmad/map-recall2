@@ -45,14 +45,16 @@ const kx = 111_320 * Math.cos(O.lat * Math.PI / 180), segs = new Float32Array(ra
 const streets = new SegmentGrid(segs as any, 200), ws: number[] = [], own: number[] = [];
 buildings.forEach((b, bi) => b.ring.forEach((a, k) => { const c = b.ring[(k + 1) % b.ring.length]; ws.push(a[0], a[1], c[0], c[1]); own.push(bi); }));
 const walls = new SegmentGrid(ws, 25, own);
-await store.ensureRelief([all[0], all[1], all[2], all[3]]); const g = store.surface.ground, rows: any[] = []; let n = 0, shopN = 0, shopDown = 0;
+await store.ensureRelief([all[0], all[1], all[2], all[3]]); const g = store.surface.ground, rows: any[] = [], shopRows: any[] = []; let n = 0, shopN = 0, shopDown = 0;
 for (const [bi, b] of buildings.entries()) {
   const row = shops.buildings['NL.IMBAG.Pand.' + b.id], units = shops.units?.['NL.IMBAG.Pand.' + b.id];
+  let shop: Vec2[] | null = null, shopBase = 0;
   if (row) {
     if (!store.hasRelief(b.ring[0][0], b.ring[0][1])) continue;
     const at = frontPointsOf({ shopTemplate: row, ...(units ? { shopUnits: units } : {}) })!, base = frontBase(b.ring, g).base;
-    shopN++; if (base - shopFrontBase(b.ring, at.map(p => toLocal(p[0], p[1]) as Vec2), base, g) > DROP_MIN_M) shopDown++;
-    continue;
+    shop = at.map(p => toLocal(p[0], p[1]) as Vec2); shopBase = shopFrontBase(b.ring, shop, base, g, undefined, at.level);
+    shopN++; if (base - shopBase > DROP_MIN_M) shopDown++;
+    if (at.level) continue;
   }
   // A piece of a building (`part:`, `passage:`) keeps the level of its other pieces.
   if (b.height < 5 || !/^\d{16}$/.test(b.id)) continue; if (!b.ring.every(p => store.reliefCovered(p[0], p[1]) && store.hasRelief(p[0], p[1]))) continue;
@@ -64,6 +66,12 @@ for (const [bi, b] of buildings.entries()) {
     const nx = (c[1] - a[1]) / L * out, ny = -(c[0] - a[0]) / L * out, d = streetDistance({ x0: a[0], y0: a[1], x1: c[0], y1: c[1], nx, ny } as any, streets, walls, bi);
     if (d < STREET_MAX_M) fronts.push({ d, p: [(a[0] + c[0]) / 2, (a[1] + c[1]) / 2] });
   });
+  if (shop) {
+    // A shop held up by its yard alone: with every street wall kept above its pavement, the yard walls may go under as a house's do.
+    const drop = shopBase - shopFrontBase(b.ring, [...shop, ...fronts.map(f => f.p)], frontBase(b.ring, g).base, g, YARD_BURY_M);
+    if (fronts.length && drop > DROP_MIN_M) { shopRows.push({ id: b.id, drop, at: fronts.flatMap(f => fromLocal(f.p[0], f.p[1]).map(v => +v.toFixed(6))) }); }
+    continue;
+  }
   if (!fronts.length) continue;
   n++;
   const base = frontBase(b.ring, g).base, drop = base - shopFrontBase(b.ring, fronts.map(f => f.p), base, g, YARD_BURY_M);
@@ -71,7 +79,10 @@ for (const [bi, b] of buildings.entries()) {
 }
 console.log(shopN, 'shops; set down more than 0.15 m:', shopDown);
 console.log(n, 'houses with a street wall; set down more than 0.15 m:', rows.length); for (const t of [.25, .35, .5, 1]) console.log(t, rows.filter(r => r.drop > t).length);
+console.log('shops held up by a yard:', shopRows.length); for (const t of [.25, .35, .5, .8]) console.log(t, shopRows.filter(r => r.drop > t).length);
+if (process.argv.includes('--list')) for (const r of shopRows.sort((a, b) => b.drop - a.drop)) console.log(r.id, r.drop.toFixed(2));
 if (process.argv.includes('--write')) {
+  rows.push(...shopRows);
   rows.sort((a, b) => (a.id < b.id ? -1 : 1));
   writeFileSync(join(ROOT, HOUSE_FRONTS_FILE), JSON.stringify({ version: 1, buildings: Object.fromEntries(rows.map(r => [r.id, r.at])) }) + '\n');
 }

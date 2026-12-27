@@ -39,7 +39,11 @@
    "windows": "sash",
    "retailSlot": {
     "paint": "#e8e4da"
-   }
+   },
+   "panes": [
+    2,
+    2
+   ]
   }
  ],
  "roof": {

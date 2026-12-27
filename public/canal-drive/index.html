@@ -5,6 +5,7 @@
 <script src="js/runtime-config.js"></script>
 <script src="js/i18n.bundle.js?v=20261025-free-ride"></script>
 <script>if(location.hash.indexOf('#race=')===0)document.documentElement.classList.add('direct-start');</script>
+<script>/* The light a rider chose (look/timeOfDay.ts), before anything is drawn. */try{var l=JSON.parse(localStorage.getItem('canalRecall.preferences.v1')||'{}').light;if(l==='golden'||l==='night')window.__canalRecallTime=l;}catch(e){}</script>
 <script>/* Language before paint: Dutch browsers open in Dutch, and `lang` matches. */if(window.CanalI18n)CanalI18n.applyDocumentLanguage();</script>
 <script>/* Sentry loads only once a DSN is configured, off the critical path. */(function(){var c=window.CANAL_RUNTIME_CONFIG;if(!c||!c.sentryDsn)return;var s=document.createElement("script");s.src="js/monitoring.bundle.js";s.async=true;document.head.appendChild(s);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1178,12 +1179,15 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   .canal-choice { min-height: 46px; }
   #canal-answer { font-size: 16px; }
   #canal-submit, #canal-no-idea { min-height: 46px; }
-  /* The d-pad owns the bottom centre, so these sit beside it on the right. */
   #utility-buttons { right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(12px + var(--safe-bottom)); grid-template-columns: 46px 46px; }
   #utility-buttons button { width: 46px; height: 46px; }
   #utility-buttons .cf-launch { grid-column: 1 / -1; justify-self: end; }
   #utility-buttons #open-settings { grid-column: 1; grid-row: 2; }
   #utility-buttons #open-help { grid-column: 2; grid-row: 2; }
+  /* On a ride the lower corners hold the turn buttons (touchControls.ts), so these open under the top cards. */
+  #utility-buttons.beside-map { top: var(--ride-top); bottom: auto; }
+  #utility-buttons.beside-map .cf-launch { grid-row: 2; }
+  #utility-buttons.beside-map #open-settings, #utility-buttons.beside-map #open-help { grid-row: 1; }
   #map-attribution { display: none; }
   .utility-panel { padding: 12px; align-items: flex-end; }
   /* Card already flex-scrolls on every viewport; phone only nudges padding and
@@ -1266,7 +1270,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
       <h4 data-i18n="help.answerSection">Answer</h4>
       <table>
         <tr><td>1 – 4</td><td data-i18n="help.multipleChoice">Multiple-choice answer</td></tr>
-        <tr><td>0</td><td data-i18n="help.noIdeaTellMe">No idea — tell me</td></tr>
+        <tr><td>0</td><td data-i18n="help.noIdeaTellMe">No idea, tell me</td></tr>
         <tr><td>E</td><td data-i18n="help.wikipediaLandmark">Wikipedia for the on-screen landmark</td></tr>
         <tr><td>Click card</td><td data-i18n="help.fullArticle">Full landmark article</td></tr>
       </table>
@@ -1318,7 +1322,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
     <input id="canal-answer" autocomplete="off" autocapitalize="words" aria-label="Waterway name">
     <div id="canal-choices"></div>
     <button id="canal-submit" type="submit" data-i18n="prompt.submit">Submit answer</button>
-    <button id="canal-no-idea" type="button"><span data-i18n="prompt.noIdea">No idea — tell me</span> <span class="canal-choice-key">0</span></button>
+    <button id="canal-no-idea" type="button"><span data-i18n="prompt.noIdea">No idea, tell me</span> <span class="canal-choice-key">0</span></button>
     <div id="canal-riding-on" aria-hidden="true"><span data-i18n="prompt.ridingOn">Riding on</span><i></i></div>
   </form>
 </div>

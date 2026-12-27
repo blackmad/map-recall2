@@ -28530,6 +28530,40 @@ void main() {
   var frameColour = (v, on = CLEAR_WINDOWS) => v.frameHex ?? (v.openingGroup || v.frameTone === "dark" ? "#2c302f" : v.paintedFrames ? "#ffffff" : on ? "#fdfdfb" : "#f1ede2");
   var BAR_HALF = CLEAR_WINDOWS ? { bar: 3.5, rail: 4, pane: 2 } : { bar: 2, rail: 3, pane: 1.5 };
   var REVEAL = CLEAR_WINDOWS ? { shareX: 0.05, maxX: 5, shareY: 0.05, maxY: 7, near: 0.7, far: 0.88, soffit: 0.55 } : { shareX: 0.1, maxX: 10, shareY: 0.1, maxY: 14, near: 0.58, far: 0.82, soffit: 0.4 };
+  function softGlassOn(search) {
+    try {
+      const q2 = search ?? globalThis.location?.search;
+      return clearWindowsOn(search) && (q2 ? new URLSearchParams(q2).get("softGlass") : null) !== "0";
+    } catch {
+      return true;
+    }
+  }
+  var SOFT_GLASS = softGlassOn();
+  var SOFT_VIEW = { interior: "#2a3037", rowTone: "#767d85", reflMin: 0.42, lift: 0.33, coveredUpper: 0.4, coveredGround: 0.4 };
+  var CLEAR_GLASS = {
+    interior: "#1d2126",
+    rowTone: "#5a5e63",
+    reflMin: 0.36,
+    reflVar: 0.1,
+    lift: 0.36,
+    liftJitter: 0.06,
+    skyBlend: 0.16,
+    rowAmp: 0.55,
+    curtain: "#bdb9b1",
+    roller: "#c0bcb4",
+    net: "#c4c1ba",
+    netCover: 0.58,
+    depart: 0.2,
+    fullVenetian: 0.1,
+    fullRoller: 0,
+    parted: 1,
+    kindsPlain: [0.5, 0.62],
+    kindsMuntin: [0.35, 0.5],
+    foldDepth: [0.12, 0.26],
+    ...SOFT_GLASS ? SOFT_VIEW : {}
+  };
+  var ROW_PANES = SOFT_GLASS ? { pane: ["#465059", "#4e5964", "#58646f"], light: ["#66737f", "#73818e", "#82919f"] } : { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"] };
+  var ROW_CLEAR = { ...ROW_PANES, cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
 
   // src/canalRecall/look/windowSdf.ts
   var CELL_DEBUG_CLASSES = [
@@ -28720,6 +28754,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 9.5) {
+      // Counted panes (look/smallPanes.ts): three equal rows, 10 two across, 11 three across.
+      float nv = muntin < 10.5 ? 1.0 : 2.0, step3 = (px1 - px0) / (nv + 1.0);
+      if (band) { bh = wsBarFade(${B.pane}, fpx.y); bv = wsBarFade(${B.pane}, fpx.x); barMean = (1.0 - bh) * ${B.pane4} / hp + (1.0 - bv) * nv * 0.5 * ${B.pane4} / wp; }
+      bars = max(bh * max(wsBarH(p, fw, px0, px1, top - h / 3.0, ${B.pane}), wsBarH(p, fw, px0, px1, top - 2.0 * h / 3.0, ${B.pane})),
+        bv * max(wsBarV(p, fw, py0, py1, px0 + step3, ${B.pane}), wsBarV(p, fw, py0, py1, px1 - step3, ${B.pane})));
     } else if (muntin > 6.5) {
       // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
       // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
@@ -29362,6 +29402,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       ctx.fillRect(right ? xb : x + m, y + h * CASEMENT_TOPLIGHT - 3, right ? x + w - m - xb : xb - x - m, 6);
     } else if (v.sash === "two-lights") {
       ctx.fillRect(x + w / 2 - CASEMENT_POST_PX / 2, y + m, CASEMENT_POST_PX, h - 2 * m);
+    } else if (v.sash === "six-panes" || v.sash === "nine-panes") {
+      const { pane } = BAR_HALF, across = v.sash === "six-panes" ? 2 : 3;
+      for (let r = 1; r < 3; r++) ctx.fillRect(x + m, y + h * r / 3 - pane, w - 2 * m, 2 * pane);
+      for (let c = 1; c < across; c++) ctx.fillRect(x + m + (w - 2 * m) * c / across - pane, y + m, 2 * pane, h - 2 * m);
     } else if (v.sash === "mullions") {
       for (let c = 1; c < 4; c++) ctx.fillRect(x + m + (w - 2 * m) * c / 4 - 1.5, y + m, 3, h - 2 * m);
     } else if (v.sash === "plain") {

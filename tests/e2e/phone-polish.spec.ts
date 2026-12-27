@@ -96,7 +96,6 @@ for (const size of SIZES) {
         await page.waitForFunction(() => typeof (window as any).canalRecallGame._raceKey === 'string', null, { timeout: 30_000 });
         await page.evaluate(() => {
           const g = (window as any).canalRecallGame;
-          if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
           Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 200, quizBestStreak: 2 });
           g._rideNamedNames = [`Street ${g.routeTo.id}`];
           // A stored best slower than this ride, so every case draws the personal-best item.
@@ -188,7 +187,7 @@ test.describe('R2-5 phone 390x664, Dutch run arrival and plaque', () => {
     // The plaque: a long destination and a buurt, in the HUD's second row.
     await page.evaluate(() => {
       const g = (window as any).canalRecallGame;
-      g.routeTo = { ...g.routeTo, name: 'Pathé Tuschinski Cinema', reviewStop: undefined };
+      g.routeTo = { ...g.routeTo, name: 'Pathé Tuschinski Cinema' };
       g.currentNeighborhood = 'Centrum';
     });
     await page.waitForTimeout(1500);

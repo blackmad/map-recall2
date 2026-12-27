@@ -86,15 +86,15 @@ const merc = ([lng, lat]: number[]): [number, number] => [lng, Math.log(Math.tan
 const kitTypeBespoke = (p: Props) => p.pands ? (p.tiers.bespoke + p.tiers.chunk + p.tiers.buildingType) / p.pands : 0;
 const kinds = (p: Props) => CONTENT_KINDS.filter(k => p.content[k].length).length;
 const METRICS: Record<string, { label: string; value: (p: Props) => number; bins: number[]; unit?: boolean; legend?: string[]; palette?: string }> = {
-  both: { label: 'Own look + described houses', value: p => lookBin(p.look), bins: [0, 1, 2, 3, 4, 5, 6], legend: LOOK_LEGEND, palette: 'l' },
-  described: { label: 'Described houses (HouseSpec share)', value: () => 0, bins: [0, 1, 2, 3, 4, 5, 6], legend: DESCRIBED_LEGEND, palette: 'd' },
-  look: { label: 'Own look (district kit share)', value: p => lookBin(p.look), bins: [0, 1, 2, 3, 4, 5, 6], legend: LOOK_LEGEND, palette: 'l' },
-  content: { label: 'What we have (kinds of kit content)', value: kinds, bins: [0, 1, 2, 3, 4, 5], legend: ['nothing', '1 kind', '2 kinds', '3 kinds', '4 kinds', '5 kinds'] },
-  share: { label: 'Modelled share (all tiers, flags on)', value: p => p.share, bins: [0, 0.005, 0.02, 0.05, 0.15, 0.4] },
-  shareDefault: { label: 'Modelled share (default game)', value: p => p.shareDefault, bins: [0, 0.005, 0.02, 0.05, 0.15, 0.4] },
-  kitTypeBespoke: { label: 'Kit + type + bespoke share', value: kitTypeBespoke, bins: [0, 0.005, 0.02, 0.05, 0.15, 0.4] },
+  both: { label: 'Own style + houses with recorded details', value: p => lookBin(p.look), bins: [0, 1, 2, 3, 4, 5, 6], legend: LOOK_LEGEND, palette: 'l' },
+  described: { label: 'Houses with recorded details (share of all buildings)', value: () => 0, bins: [0, 1, 2, 3, 4, 5, 6], legend: DESCRIBED_LEGEND, palette: 'd' },
+  look: { label: 'Own style (share drawn by the district building set)', value: p => lookBin(p.look), bins: [0, 1, 2, 3, 4, 5, 6], legend: LOOK_LEGEND, palette: 'l' },
+  content: { label: 'What we have (kinds of content)', value: kinds, bins: [0, 1, 2, 3, 4, 5], legend: ['nothing', '1 kind', '2 kinds', '3 kinds', '4 kinds', '5 kinds'] },
+  share: { label: 'Drawn by a model or building set (all drawing types, toggles on)', value: p => p.share, bins: [0, 0.005, 0.02, 0.05, 0.15, 0.4] },
+  shareDefault: { label: 'Drawn by a model or building set (the game by default)', value: p => p.shareDefault, bins: [0, 0.005, 0.02, 0.05, 0.15, 0.4] },
+  kitTypeBespoke: { label: 'Building-set, type and hand-made share', value: kitTypeBespoke, bins: [0, 0.005, 0.02, 0.05, 0.15, 0.4] },
   repetition: { label: 'Repetition score', value: p => p.repetition, bins: [0, 0.2, 0.35, 0.5, 0.65, 0.8], unit: true },
-  priority: { label: 'Generator priority', value: p => p.priority, bins: [0, 0.2, 0.35, 0.5, 0.65, 0.8], unit: true },
+  priority: { label: 'Build priority', value: p => p.priority, bins: [0, 0.2, 0.35, 0.5, 0.65, 0.8], unit: true },
 };
 function binOf(v: number, bins: number[], exact: boolean): number {
   if (exact) return Math.max(0, Math.min(6, Math.round(v)));
@@ -121,10 +121,10 @@ async function main() {
 
   // ---- totals ----
   const withContent = feats.filter(f => kinds(f.properties) > 0);
-  $('summary').textContent = `${feats.length} buurten · ${withContent.length} with some kit content · ` +
-    `${feats.filter(f => f.properties.content.faces.length || f.properties.content.types.length).length} with block-face work · ` +
+  $('summary').textContent = `${feats.length} neighbourhoods · ${withContent.length} with some content · ` +
+    `${feats.filter(f => f.properties.content.faces.length || f.properties.content.types.length).length} with row-of-houses work · ` +
     `${feats.filter(f => f.properties.content.designs.length).length} with building-type designs · ` +
-    `${feats.filter(f => f.properties.look.status === 'drawn').length} with their own look` + (feats.some(f => f.properties.described) ? ` · ${feats.filter(f => f.properties.described?.live.pands).length} with described houses (${fmt(feats.reduce((a, f) => a + (f.properties.described?.live.pands ?? 0), 0))} pands)` : '') + `. Generated ${data.generatedAt.slice(0, 10)}.`;
+    `${feats.filter(f => f.properties.look.status === 'drawn').length} with their own style` + (feats.some(f => f.properties.described) ? ` · ${feats.filter(f => f.properties.described?.live.pands).length} with recorded details (${fmt(feats.reduce((a, f) => a + (f.properties.described?.live.pands ?? 0), 0))} buildings)` : '') + `. Generated ${data.generatedAt.slice(0, 10)}.`;
 
   // ---- controls ----
   const metric = $<HTMLSelectElement>('metric');
@@ -257,11 +257,11 @@ async function main() {
     fpStatus.hidden = false;
     const filterNote = fpFilter ? ` · filter: ${RENDER_MODE_BY_ID[fpFilter].shortLabel}` : '';
     if (zoom < FP_VECTOR_ZOOM) {
-      fpStatus.textContent = `Footprint overview · zoom in for individual BAG pands${filterNote}`;
+      fpStatus.textContent = `Outline overview · zoom in for single buildings (BAG register)${filterNote}`;
     } else if (loadingTiles > 0) {
-      fpStatus.textContent = `Loading BAG footprints (${loadedTiles}/${loadedTiles + loadingTiles} tiles)…${filterNote}`;
+      fpStatus.textContent = `Loading building outlines (${loadedTiles} of ${loadedTiles + loadingTiles} map pieces)…${filterNote}`;
     } else {
-      fpStatus.textContent = `BAG footprints · ${fmt(pandCount)} pands in view${filterNote}`;
+      fpStatus.textContent = `Building outlines (BAG register) · ${fmt(pandCount)} buildings in view${filterNote}`;
     }
   }
 
@@ -409,7 +409,7 @@ async function main() {
   function legend() {
     if (fpOn) {
       $('legend').replaceChildren(
-        ...RENDER_MODES.map(m => h('span', {}, h('span', { class: 'sw', style: `background:${modeColor(m.id)}` }), m.shortLabel, m.defaultOn ? '' : ' (flag)')),
+        ...RENDER_MODES.map(m => h('span', {}, h('span', { class: 'sw', style: `background:${modeColor(m.id)}` }), m.shortLabel, m.defaultOn ? '' : ' (off by default)')),
       );
       return;
     }
@@ -419,12 +419,12 @@ async function main() {
     const swatches = (pal: string, labels: string[]) => labels.map((l, i) => h('span', {}, h('span', { class: 'sw', style: `background:var(--${pal}${i})` }), l));
     const grouped = metric.value === 'both';
     $('legend').replaceChildren(
-      ...(grouped ? [h('span', { class: 'grp' }, 'Own look (orange): share of pands drawn by district kit')] : []),
+      ...(grouped ? [h('span', { class: 'grp' }, 'Own style (orange): share of buildings drawn by the district building set')] : []),
       ...Array.from({ length: n }, (_, i) => h('span', {}, h('span', { class: 'sw', style: `background:var(--${m.palette ?? 's'}${i})` }), lab(i))),
-      ...(grouped ? [h('span', { class: 'grp' }, 'Described (teal): generic houses drawn from a HouseSpec, where no own look draws'), ...swatches('d', DESCRIBED_LEGEND).slice(1)] : []),
-      h('span', {}, h('span', { class: 'sw', style: 'background:var(--empty);outline:1px dashed var(--mut)' }), 'no pands'),
-      ...(ownMark.checked ? [h('span', {}, h('span', { class: 'sw own' }), 'own look drawn'), h('span', {}, h('span', { class: 'sw own authored' }), 'own look authored')] : []),
-      ...(descMark.checked && hasDesc ? [h('span', {}, h('span', { class: 'sw desc' }), 'described (live)'), ...(descStaged.checked ? [h('span', {}, h('span', { class: 'sw desc staged' }), 'staged only, not live')] : [])] : []));
+      ...(grouped ? [h('span', { class: 'grp' }, 'Recorded details (teal): plain-shape houses drawn from a written house description, where no own style draws'), ...swatches('d', DESCRIBED_LEGEND).slice(1)] : []),
+      h('span', {}, h('span', { class: 'sw', style: 'background:var(--empty);outline:1px dashed var(--mut)' }), 'no buildings'),
+      ...(ownMark.checked ? [h('span', {}, h('span', { class: 'sw own' }), 'own style drawn'), h('span', {}, h('span', { class: 'sw own authored' }), 'own style prepared')] : []),
+      ...(descMark.checked && hasDesc ? [h('span', {}, h('span', { class: 'sw desc' }), 'recorded details (in the game)'), ...(descStaged.checked ? [h('span', {}, h('span', { class: 'sw desc staged' }), 'ready but not in the game yet')] : [])] : []));
   }
   function inRing(x: number, y: number, ring: [number, number][]) { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
   function hit(cx: number, cy: number): Feature | null {
@@ -452,7 +452,7 @@ async function main() {
     tip.replaceChildren(
       h('b', {}, m.label),
       ...(p.source ? [h('span', {}, ` · ${p.source}`)] : []),
-      h('span', { class: 'mut' }, ` · pand …${p.shortId.slice(-6)}${meta ? ` (${meta})` : ''}`),
+      h('span', { class: 'mut' }, ` · building …${p.shortId.slice(-6)}${meta ? ` (${meta})` : ''}`),
     );
     tip.hidden = false;
     tip.style.left = `${Math.min(canvas.clientWidth - tip.offsetWidth - 6, cx + 12)}px`;
@@ -461,10 +461,10 @@ async function main() {
   function showTip(f: Feature | null, cx = 0, cy = 0) {
     if (!f) { tip.hidden = true; return; }
     const p = f.properties, k = kinds(p);
-    const own = p.look.status === 'drawn' ? ` · own look ${pct(p.look.share)}` : p.look.status === 'authored' ? ' · own look authored' : '';
+    const own = p.look.status === 'drawn' ? ` · own style ${pct(p.look.share)}` : p.look.status === 'authored' ? ' · own style prepared' : '';
     const dsc = p.described, dShare = describedShown(dsc, descStaged.checked);
-    const desc = dsc && dShare ? ` · described ${pct(dsc.live.share)}${descStaged.checked && dsc.staged?.pands ? ` (+${pct(dsc.staged.share)} staged)` : ''}` : '';
-    tip.replaceChildren(h('b', {}, p.name), h('span', {}, ` ${p.code} · ${k ? `${k} kind${k === 1 ? '' : 's'} of kit content` : 'nothing yet'}${own}${desc}`));
+    const desc = dsc && dShare ? ` · recorded details ${pct(dsc.live.share)}${descStaged.checked && dsc.staged?.pands ? ` (+${pct(dsc.staged.share)} ready but not in the game yet)` : ''}` : '';
+    tip.replaceChildren(h('b', {}, p.name), h('span', {}, ` ${p.code} · ${k ? `${k} kind${k === 1 ? '' : 's'} of content` : 'nothing yet'}${own}${desc}`));
     tip.hidden = false;
     tip.style.left = `${Math.min(canvas.clientWidth - tip.offsetWidth - 6, cx + 12)}px`;
     tip.style.top = `${Math.max(6, cy - tip.offsetHeight - 8)}px`;
@@ -573,6 +573,19 @@ async function main() {
   state.setFootprints = on => setFootprints(on);
   fpToggle.addEventListener('click', () => setFootprints(!fpOn));
 
+  // ---- the count of today: inside the ring and the whole city (scripts/coverage/evidence.ts --update writes it) ----
+  type Count = { city: number; covered: number; templates: number };
+  void fetch('./data/building-count.json').then(r => { if (!r.ok) throw new Error(`building-count.json: ${r.status}`); return r.json(); }).then((c: Count & { ring: Count }) => {
+    const area = (name: string, a: Count) => h('div', { class: 'now-area' },
+      h('h2', {}, name),
+      h('p', { class: 'now-main' }, h('b', {}, pct(a.covered / a.city)), ` covered: ${fmt(a.covered)} of ${fmt(a.city)}`),
+      h('div', { class: 'sb-bar', 'aria-hidden': 'true' }, h('i', { class: 'cov', style: `width:${(100 * a.covered / a.city).toFixed(2)}%` }), h('i', { class: 'tpl', style: `width:${(100 * a.templates / a.city).toFixed(2)}%` })),
+      h('p', { class: 'mut small' }, h('span', { class: 'sw tpl' }), `${pct(a.templates / a.city)} more on a row template: ${fmt(a.templates)} buildings`));
+    $('now').replaceChildren(area('Inside the A10', c.ring), area('Whole city', c),
+      h('p', { class: 'note' }, 'Covered: a model of its own, a repeated design surveyed on that estate, or a front read from its own photo. Row template: drawn as its district\u2019s measured rows look, not checked house by house. The rest is drawn from plan, height and year. Sheds are left out.'));
+    $('now').hidden = false;
+  }).catch(e => state.errors.push(String(e)));
+
   // ---- scoreboard & "how buildings are drawn" explainer ----
   function renderScoreboard() {
     const box = $('scoreboard');
@@ -591,7 +604,7 @@ async function main() {
       const b = h('button', {
         type: 'button',
         class: `mode-pill${fpFilter === m.id ? ' active' : ''}${m.defaultOn ? '' : ' off'}`,
-        title: `${m.label}: ${fmt(n)} pands (${pct(share)}). Click to highlight on footprint map.`,
+        title: `${m.label}: ${fmt(n)} buildings (${pct(share)}). Click to highlight on the outline map.`,
       }, h('span', { class: 'sw', style: `background:${modeColor(m.id)}` }), m.shortLabel, h('span', { class: 'mut' }, ` ${fmt(n)} (${pct(share)})`));
       b.addEventListener('click', () => {
         if (!fpOn) { fpFilter = m.id; setFootprints(true); }
@@ -601,8 +614,8 @@ async function main() {
     });
     const howOpen = box.querySelector('details.how-drawn')?.hasAttribute('open') ?? false;
     const how = h('details', { class: 'how-drawn', ...(howOpen ? { open: '' } : {}) },
-      h('summary', {}, 'How buildings are drawn at gametime (9 tiers in precedence order + 4 flag-gated)'),
-      h('p', { class: 'note', style: 'margin-top:6px' }, 'Every BAG pand is drawn by the first tier below that claims it. Placed 3D GLB models suppress the streamed BAG extrusion underneath; everything else goes through the streamed extrusion mesher (optionally upgraded by landmark kits, HouseSpecs, or the Rijksmonumenten register).'),
+      h('summary', {}, 'How buildings are drawn in the game (9 drawing types in order, plus 4 behind a toggle)'),
+      h('p', { class: 'note', style: 'margin-top:6px' }, 'Every building from the BAG register is drawn by the first drawing type below that claims it. Placed 3D models replace the plain shape underneath; everything else is a plain shape (optionally upgraded by landmark building sets, written house descriptions, or the national monument register, Rijksmonumenten).'),
       h('div', { class: 'how-grid' }, ...RENDER_MODES.map((m, idx) => {
         const n = sb.counts[m.id] ?? 0;
         return h('div', { class: 'how-row' },
@@ -610,18 +623,19 @@ async function main() {
           h('div', {}, h('b', {}, `${idx + 1}. ${m.label}`), m.defaultOn ? null : h('span', { class: 'mut small' }, ' (off by default)'), h('p', {}, m.summary)),
           h('div', { class: 'cnt' }, h('b', {}, fmt(n)), h('div', { class: 'mut small' }, pct(n / Math.max(1, sb.total)))));
       })),
-      h('p', { class: 'how-exp' }, h('b', {}, 'Flag-gated / experimental (off by default): '),
-        ...EXPERIMENTAL_MODES.map((e, i) => [i ? ' · ' : '', h('code', {}, e.flag), ` ${e.label} — ${e.note}`]).flat()));
+      h('p', { class: 'how-exp' }, h('b', {}, 'Behind a toggle, off by default: '),
+        ...EXPERIMENTAL_MODES.map((e, i) => [i ? ' · ' : '', h('code', {}, e.flag), ` ${e.label}: ${e.note}`]).flat()));
     box.replaceChildren(
+      h('p', { class: 'note' }, `How each building inside the A10 is drawn, with register text counted as recorded details. Map and figures from here down: ${(data as { generatedAt?: string }).generatedAt?.slice(0, 10) ?? 'date unknown'}.`),
       h('div', { class: 'sb-top' },
         h('div', { class: 'sb-kpis' },
-          h('div', { class: 'sb-kpi primary' }, h('b', {}, pct(sb.coveredShare)), h('span', {}, `Covered (${fmt(sb.covered)} / ${fmt(sb.total)})`)),
-          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.modelledShare)), h('span', {}, `3D modelled (${fmt(sb.modelled)})`)),
-          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.describedShare)), h('span', {}, `Described / register (${fmt(sb.described)})`)),
-          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.genericShare)), h('span', {}, `Generic extrusion (${fmt(sb.generic)})`))),
-        h('div', { class: 'sb-scope', role: 'group', 'aria-label': 'Coverage denominator' },
-          scopeBtn('Non-minor buildings', true),
-          scopeBtn('All BAG pands', false))),
+          h('div', { class: 'sb-kpi primary' }, h('b', {}, pct(sb.coveredShare)), h('span', {}, `A model or recorded details (${fmt(sb.covered)} / ${fmt(sb.total)})`)),
+          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.modelledShare)), h('span', {}, `Drawn by a model or building set (${fmt(sb.modelled)})`)),
+          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.describedShare)), h('span', {}, `Recorded details / register (${fmt(sb.described)})`)),
+          h('div', { class: 'sb-kpi' }, h('b', {}, pct(sb.genericShare)), h('span', {}, `Plain shapes (${fmt(sb.generic)})`))),
+        h('div', { class: 'sb-scope', role: 'group', 'aria-label': 'Which buildings are counted' },
+          scopeBtn('Main buildings', true),
+          scopeBtn('All buildings (BAG register)', false))),
       h('div', { class: 'sb-bar', 'aria-hidden': 'true' }, ...RENDER_MODES.map(m => {
         const w = (100 * (sb.counts[m.id] ?? 0)) / Math.max(1, sb.total);
         return w > 0 ? h('i', { style: `width:${w.toFixed(3)}%;background:${modeColor(m.id)}`, title: `${m.label}: ${fmt(sb.counts[m.id] ?? 0)}` }) : null;
@@ -640,10 +654,10 @@ async function main() {
     return h('section', { class: 'pand-card', id: 'pand-card', style: `border-left-color:${modeColor(p.mode)}` },
       h('header', {}, h('h3', {}, m.label), close),
       h('dl', {},
-        h('dt', {}, 'BAG pand'), h('dd', {}, p.shortId),
+        h('dt', {}, 'Building (BAG register)'), h('dd', {}, p.shortId),
         p.source ? h('dt', {}, 'Source') : null, p.source ? h('dd', {}, p.source) : null,
         p.year ? h('dt', {}, 'Build year') : null, p.year ? h('dd', {}, String(p.year)) : null,
-        p.height ? h('dt', {}, '3DBAG height') : null, p.height ? h('dd', {}, `${p.height.toFixed(1)} m`) : null),
+        p.height ? h('dt', {}, '3DBAG register height') : null, p.height ? h('dd', {}, `${p.height.toFixed(1)} m`) : null),
       h('p', { class: 'links' }, h('a', { href: ride }, 'Ride here in game')));
   }
   function mountPandCard() {
@@ -667,10 +681,10 @@ async function main() {
     search.value = `${f.properties.name} (${code})`;
     const url = new URL(location.href); url.searchParams.set('buurt', code); history.replaceState(null, '', url);
     const mine = ++token;
-    panel.replaceChildren(head(f.properties, onInspectBuurt), h('p', { class: 'mut' }, 'Loading the catalogue…'));
+    panel.replaceChildren(head(f.properties, onInspectBuurt), h('p', { class: 'mut' }, 'Loading the contents…'));
     mountPandCard();
     let items: ContentItems;
-    try { items = await loadContents(); } catch (err) { state.errors.push(String(err)); panel.append(h('p', { class: 'err' }, `Could not load contents.json: ${err}`)); return; }
+    try { items = await loadContents(); } catch (err) { state.errors.push(String(err)); panel.append(h('p', { class: 'err' }, `Could not load the contents list: ${err}`)); return; }
     if (mine !== token) return;
     panel.replaceChildren(...render(f.properties, items, onInspectBuurt));
     mountPandCard();
@@ -697,17 +711,17 @@ async function main() {
     const l = f.properties.look, p = f.properties;
     const b = h('button', { type: 'button', class: 'own-row', 'data-code': p.code },
       h('span', { class: 'own-name' }, h('b', {}, p.name), h('span', { class: 'mut small' }, ` ${p.code}${p.wijk ? ` · ${p.wijk}` : ''}`)),
-      h('span', { class: 'own-what small' }, l.districts.join(', ') || (l.status === 'authored' ? 'type library or faces authored, nothing drawn yet' : '')),
+      h('span', { class: 'own-what small' }, l.districts.join(', ') || (l.status === 'authored' ? 'type library or rows of houses prepared, nothing drawn yet' : '')),
       h('span', { class: 'own-n' }, l.status === 'drawn' ? `${fmt(l.pands)} / ${fmt(p.pands)}` : '–', h('i', { class: 'own-bar', style: `width:${Math.min(100, l.share * 100 / 0.5)}%` })));
     b.addEventListener('click', () => { void select(p.code, true); });
     return b;
   };
   const drawn = ownFeats.filter(f => f.properties.look.status === 'drawn'), authoredOnly = ownFeats.filter(f => f.properties.look.status === 'authored');
   $('own-list').replaceChildren(
-    h('h2', {}, 'Buurten with their own look', h('span', { class: 'count' }, String(drawn.length))),
-    h('p', { class: 'note' }, 'Drawn from kit made for that district (measured house types and block faces, Nieuw-West building types) instead of the city-wide generic extrusion. Pands drawn by that kit / all pands.'),
+    h('h2', {}, 'Neighbourhoods with their own style', h('span', { class: 'count' }, String(drawn.length))),
+    h('p', { class: 'note' }, 'Drawn from a building set made for that district (measured house types and rows of houses, Nieuw-West building types) instead of the city-wide plain shape. Buildings drawn by that set / all buildings.'),
     h('div', { class: 'own-rows' }, ...drawn.map(ownItem)),
-    ...(authoredOnly.length ? [h('details', {}, h('summary', {}, `${plural(authoredOnly.length, 'buurt')} with type libraries or faces authored but nothing drawn yet`), h('div', { class: 'own-rows' }, ...authoredOnly.map(ownItem)))] : []));
+    ...(authoredOnly.length ? [h('details', {}, h('summary', {}, `${plural(authoredOnly.length, 'neighbourhood')} with type libraries or rows of houses prepared but nothing drawn yet`), h('div', { class: 'own-rows' }, ...authoredOnly.map(ownItem)))] : []));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { renderScoreboard(); legend(); draw(); });
   new ResizeObserver(() => { fit(); draw(); }).observe(canvas);
   fpToggle.classList.toggle('on', fpOn);
@@ -716,16 +730,16 @@ async function main() {
   fit(); renderScoreboard(); legend(); draw();
   const initial = params.get('buurt');
   if (initial && feats.some(f => f.properties.code === initial)) await select(initial);
-  else panel.replaceChildren(h('p', { class: 'hint' }, 'Click a buurt on the map, or search for one by name, to see the type libraries, block faces, building-type designs, models and kits we have for it.'));
+  else panel.replaceChildren(h('p', { class: 'hint' }, 'Click a neighbourhood on the map, or search for one by name, to see the type libraries, rows of houses, building-type designs, models and building sets we have for it.'));
   state.ready = true;
 }
 
 // ---- panel rendering ------------------------------------------------------------------------------------
 /** Examples shown before the rest fold away (Da Costabuurt-Noord has twenty). */
 const SHOWN_LOOK = 6;
-const STATUS_LOOK: Record<string, string> = { drawn: 'Own look', authored: 'Own look authored', none: 'No own look' };
+const STATUS_LOOK: Record<string, string> = { drawn: 'Own style', authored: 'Own style prepared', none: 'No own style' };
 
-/** Kit render beside its photo crop; a missing image is said, not left as a gap. */
+/** Building-set render beside its photo crop; a missing image is said, not left as a gap. */
 function pair(render: LookThumb | undefined, photo: LookThumb | undefined, renderMissing: string): HTMLElement {
   const fig = (t: LookThumb | undefined, caption: string, missing: string) => {
     if (!t) return h('figure', {}, h('div', { class: 'ph look' }, missing), h('figcaption', {}, caption));
@@ -733,7 +747,7 @@ function pair(render: LookThumb | undefined, photo: LookThumb | undefined, rende
     el.addEventListener('error', () => el.replaceWith(h('div', { class: 'ph look' }, 'Image unavailable')));
     return h('figure', {}, el, h('figcaption', {}, caption, t.credit ? h('span', { class: 'credit' }, ` · ${t.credit}`) : null));
   };
-  return h('div', { class: 'pair' }, fig(render, 'Kit render', renderMissing), fig(photo, 'Photo', 'No photo crop archived'));
+  return h('div', { class: 'pair' }, fig(render, 'Building-set render', renderMissing), fig(photo, 'Photo', 'No photo kept for this'));
 }
 const rideLink = (r: OwnLook['rides'][string] | undefined) => r ? { label: 'Ride past it', href: rideHref(r) } : undefined;
 
@@ -745,28 +759,28 @@ function describedSection(p: Props): HTMLElement | null {
   const live = d.live, staged = d.staged;
   if (!live.pands && !staged?.pands) return null;
   return h('section', { class: 'sec', id: 'sec-described' },
-    h('h3', {}, 'Described houses', live.pands ? h('span', { class: 'badge desc' }, `${pct(live.share)} live`) : null, staged?.pands ? h('span', { class: 'badge desc staged' }, `+${pct(staged.share)} staged`) : null),
-    h('p', { class: 'note' }, 'Still the generic mesher, but each house carries a HouseSpec: the fields below are drawn from it instead of the era default. Models, block-face chunks and building types are counted under their own tiers, not here.'),
-    live.pands ? h('p', { class: 'dl-desc' }, `${plural(live.pands, 'pand')} of ${fmt(p.pands)} live; ${fmt(live.photo)} read from the front, the rest register text.`) : null,
+    h('h3', {}, 'Houses with recorded details', live.pands ? h('span', { class: 'badge desc' }, `${pct(live.share)} in the game`) : null, staged?.pands ? h('span', { class: 'badge desc staged' }, `+${pct(staged.share)} ready but not in the game yet`) : null),
+    h('p', { class: 'note' }, 'Still the plain city shape, but each house carries a written description: the details below are drawn from it instead of the period default. Models, row-of-houses sets and building types are counted under their own drawing types, not here.'),
+    live.pands ? h('p', { class: 'dl-desc' }, `${plural(live.pands, 'building')} of ${fmt(p.pands)} in the game; ${fmt(live.photo)} read from the front, the rest register text.`) : null,
     live.pands ? chips(live) : null,
-    staged?.pands ? h('p', { class: 'dl-desc' }, h('b', {}, 'Staged, not live: '), `${plural(staged.pands, 'more pand')} would be described by the staged sets once published.`) : null,
+    staged?.pands ? h('p', { class: 'dl-desc' }, h('b', {}, 'Ready but not in the game yet: '), `${plural(staged.pands, 'more building')} would get recorded details from the sets once published.`) : null,
     staged?.pands ? chips(staged) : null);
 }
 
 function ownLook(p: Props, items: ContentItems): HTMLElement {
   const l = p.look, look = items.look, c = p.content;
-  const head3 = (extra: Kid) => h('h3', {}, 'Own look', h('span', { class: `badge own ${l.status}` }, STATUS_LOOK[l.status]), extra);
+  const head3 = (extra: Kid) => h('h3', {}, 'Own style', h('span', { class: `badge own ${l.status}` }, STATUS_LOOK[l.status]), extra);
   if (l.status === 'none') {
     return h('section', { class: 'sec', id: 'sec-look' }, head3(null),
-      h('p', { class: 'small' }, 'No kit made for this district draws here: the buildings are generic extrusions with the era facade grammar, plus any landmark models and kits listed below. ',
-        h('a', { href: '#own-list' }, 'Buurten that have their own look'), '.'));
+      h('p', { class: 'small' }, 'No building set made for this district draws here: the buildings are plain shapes with period facade details, plus any landmark models and building sets listed below. ',
+        h('a', { href: '#own-list' }, 'Neighbourhoods that have their own style'), '.'));
   }
   const cards: HTMLElement[] = [];
   for (const [id, n] of l.types) {
     const t = items.types[id], lt = look?.types[id];
     cards.push(h('article', { class: 'card look-card' },
-      h('header', {}, h('h4', {}, id), h('span', { class: 'mut small' }, `${t ? `${t.district} house type` : 'house type of one block face'} · ${plural(n, 'pand')} drawn here`)),
-      pair(lt?.render, lt?.photo, 'No installed chunk renders it'),
+      h('header', {}, h('h4', {}, id), h('span', { class: 'mut small' }, `${t ? `${t.district} house type` : 'house type of one row of houses'} · ${plural(n, 'building')} drawn here`)),
+      pair(lt?.render, lt?.photo, 'No building set draws it'),
       t?.description ? h('p', { class: 'desc' }, t.description) : null,
       linkEls([...(lt?.links ?? []), rideLink(l.rides[`type:${id}`])].filter((x): x is Link => !!x))));
   }
@@ -777,8 +791,8 @@ function ownLook(p: Props, items: ContentItems): HTMLElement {
     const variant = unit?.split('__').slice(0, 2).join('__') ?? '';
     const render = look?.designs[variant]?.render, photo = look?.families[family]?.photo;
     cards.push(h('article', { class: 'card look-card' },
-      h('header', {}, h('h4', {}, family), h('span', { class: 'mut small' }, `Nieuw-West building type${units.length > 1 ? ` · ${units.length} variants` : d ? ` · ${d.variant}` : ''} · ${plural(n, 'pand')} drawn here`)),
-      pair(render, photo, 'No render of this design'),
+      h('header', {}, h('h4', {}, family), h('span', { class: 'mut small' }, `Nieuw-West building type${units.length > 1 ? ` · ${units.length} variants` : d ? ` · ${d.variant}` : ''} · ${plural(n, 'building')} drawn here`)),
+      pair(render, photo, 'No picture of this design'),
       d?.label ? h('p', { class: 'desc' }, d.label) : null,
       linkEls([...(d?.links ?? []), rideLink(l.rides[`design:${family}`])].filter((x): x is Link => !!x))));
   }
@@ -786,20 +800,20 @@ function ownLook(p: Props, items: ContentItems): HTMLElement {
     const f = items.faces[face];
     const model = f?.thumbs.find(t => t.label === 'Model'), photo = f?.thumbs.find(t => t.label !== 'Model');
     cards.push(h('article', { class: 'card look-card' },
-      h('header', {}, h('h4', {}, f?.title ?? face), h('span', { class: 'mut small' }, `measured houses on one block face · ${plural(n, 'pand')} drawn here`)),
-      pair(model, photo, 'No model thumbnail'),
+      h('header', {}, h('h4', {}, f?.title ?? face), h('span', { class: 'mut small' }, `house measurements on one row of houses · ${plural(n, 'building')} drawn here`)),
+      pair(model, photo, 'No model picture'),
       linkEls([...(f?.links ?? []), rideLink(l.rides[`face:${face}`])].filter((x): x is Link => !!x))));
   }
   const summary = l.status === 'drawn'
-    ? h('p', { class: 'small' }, h('b', {}, `${fmt(l.pands)} of ${plural(p.pands, 'pand')} (${pct(l.share)})`), ` are drawn from ${l.districts.join(', ')}.`)
-    : h('p', { class: 'small' }, 'House types or block faces are authored for this buurt, but no installed chunk or building-type design draws a pand here yet. Their entries are listed below.');
+    ? h('p', { class: 'small' }, h('b', {}, `${fmt(l.pands)} of ${plural(p.pands, 'building')} (${pct(l.share)})`), ` are drawn from ${l.districts.join(', ')}.`)
+    : h('p', { class: 'small' }, 'House types or rows of houses are prepared for this neighbourhood, but no building set or building-type design draws a building here yet. Their entries are listed below.');
   return h('section', { class: 'sec', id: 'sec-look' }, head3(h('span', { class: 'count' }, cards.length ? String(cards.length) : '')), summary,
     cards.length ? h('div', { class: 'look-cards' }, ...cards.slice(0, SHOWN_LOOK)) : null,
     cards.length > SHOWN_LOOK ? h('details', { class: 'more' }, h('summary', {}, `${plural(cards.length - SHOWN_LOOK, 'more example')}`), h('div', { class: 'look-cards' }, ...cards.slice(SHOWN_LOOK))) : null);
 }
 
 function head(p: Props, onInspect?: (code: string) => void): HTMLElement {
-  const btn = onInspect && p.pands ? h('button', { type: 'button', class: 'inspect-fp' }, 'Inspect footprints') : null;
+  const btn = onInspect && p.pands ? h('button', { type: 'button', class: 'inspect-fp' }, 'Inspect outlines') : null;
   if (btn && onInspect) btn.addEventListener('click', () => onInspect(p.code));
   return h('header', { class: 'phead' },
     h('div', { class: 'phead-row' }, h('h2', {}, p.name), btn),
@@ -814,7 +828,7 @@ function img(t: Thumb, cls = 'thumb'): HTMLElement {
 }
 const section = (id: string, title: string, count: number | string, ...kids: Kid[]) => h('section', { class: 'sec', id: `sec-${id}` }, h('h3', {}, title, h('span', { class: 'count' }, String(count))), ...kids);
 const chip = (text: string, cls = 'chip') => h('span', { class: cls }, text);
-const STATUS_TEXT: Record<string, string> = { installed: 'Installed', held: 'Held', staged: 'Staged', authored: 'Authored', discovery: 'Discovery only' };
+const STATUS_TEXT: Record<string, string> = { installed: 'In the game', held: 'Kept back', staged: 'Ready but not in the game yet', authored: 'Prepared', discovery: 'Discovery only' };
 
 function render(p: Props, items: ContentItems, onInspect?: (code: string) => void): HTMLElement[] {
   const c = p.content;
@@ -823,14 +837,14 @@ function render(p: Props, items: ContentItems, onInspect?: (code: string) => voi
   const max = Math.max(1, ...TIERS.map(t => p.tiers[t.id]));
   out.push(h('div', { class: 'nums' },
     h('dl', {},
-      h('dt', {}, 'Pands'), h('dd', {}, `${fmt(p.pands)} `, h('span', { class: 'mut' }, `(${fmt(p.minor)} sheds/annexes)`)),
-      h('dt', {}, 'Modelled'), h('dd', {}, `${pct(p.share)} `, h('span', { class: 'mut' }, `· ${pct(p.shareDefault)} in the default game`)),
+      h('dt', {}, 'Buildings'), h('dd', {}, `${fmt(p.pands)} `, h('span', { class: 'mut' }, `(${fmt(p.minor)} sheds/annexes)`)),
+      h('dt', {}, 'Model or building set'), h('dd', {}, `${pct(p.share)} `, h('span', { class: 'mut' }, `· ${pct(p.shareDefault)} in the default game`)),
       h('dt', {}, 'Repetition'), h('dd', {}, p.repetition.toFixed(2), h('span', { class: 'mut' }, ` · priority ${p.priority.toFixed(2)}`)),
-      h('dt', {}, 'Uncovered repeats'), h('dd', {}, `${fmt(p.repetitiveGeneric)} generic pands in the top clusters`),
-      h('dt', {}, 'Top clusters'), h('dd', {}, p.clusters.map(k => `${k.key} (${k.n})`).join(', ') || '–'),
+      h('dt', {}, 'Repeats still plain'), h('dd', {}, `${fmt(p.repetitiveGeneric)} plain-shape buildings in the top repeat groups`),
+      h('dt', {}, 'Top repeat groups'), h('dd', {}, p.clusters.map(k => `${k.key} (${k.n})`).join(', ') || '–'),
       h('dt', {}, 'Decade'), h('dd', {}, p.decade ? `${p.decade}s ` : '–', p.decade ? h('span', { class: 'mut' }, pct(p.decadeShare)) : null)),
     h('table', { class: 'tiers' }, h('tbody', {}, ...TIERS.map(t => h('tr', { class: t.defaultOn ? '' : 'off' },
-      h('td', {}, t.label, t.defaultOn ? '' : ' (flag)'), h('td', { class: 'n' }, fmt(p.tiers[t.id])),
+      h('td', {}, t.label, t.defaultOn ? '' : ' (off by default)'), h('td', { class: 'n' }, fmt(p.tiers[t.id])),
       h('td', { class: 'bar' }, h('i', { style: `width:${p.tiers[t.id] ? Math.max(2, 100 * p.tiers[t.id] / max) : 0}%` }))))))));
 
   out.push(ownLook(p, items));
@@ -840,55 +854,55 @@ function render(p: Props, items: ContentItems, onInspect?: (code: string) => voi
   const models = c.models.filter(([id]) => { const m = items.models[id]; return !(m?.tier === 'chunk' && facesHere.has(id.replace(/^chunk-face-/, ''))); });
   const anything = CONTENT_KINDS.some(k => c[k].length) || p.survey.streets.length;
   const cand = p.clusters[0] && parseClusterKey(p.clusters[0].key);
-  const candidate = cand ? h('p', { class: 'cand' }, h('b', {}, 'Next generator candidate: '),
-    `${cand.widthM}–${cand.widthM + 1} m wide × ${cand.heightM}–${cand.heightM + 3} m high, built ${cand.year}–${cand.year + 4}: ${plural(p.clusters[0].n, 'pand')} in this buurt's largest repeat cluster`,
-    p.repetitiveGeneric ? ` (${fmt(p.repetitiveGeneric)} generic pands across its top three clusters).` : '.') : null;
+  const candidate = cand ? h('p', { class: 'cand' }, h('b', {}, 'Next suggested repeat group: '),
+    `${cand.widthM}–${cand.widthM + 1} m wide × ${cand.heightM}–${cand.heightM + 3} m high, built ${cand.year}–${cand.year + 4}: ${plural(p.clusters[0].n, 'building')} in this neighbourhood's largest repeat group`,
+    p.repetitiveGeneric ? ` (${fmt(p.repetitiveGeneric)} plain-shape buildings across its top three groups).` : '.') : null;
 
   if (!anything) {
     out.push(h('div', { class: 'empty' },
-      h('p', {}, h('b', {}, 'Nothing yet. '), p.pands ? `Every one of the ${fmt(p.pands)} pands here is drawn as a generic extrusion: no type library, block face, building-type design, model or landmark kit reaches this buurt.` : 'This buurt has no BAG pands in the base tiles.'),
-      candidate ?? (p.pands ? h('p', { class: 'mut' }, 'No repeat cluster: the pands here lack heights or build years.') : null)));
+      h('p', {}, h('b', {}, 'Nothing yet. '), p.pands ? `Every one of the ${fmt(p.pands)} buildings here is drawn as a plain shape: no type library, row of houses, building-type design, model or landmark building set reaches this neighbourhood.` : 'This neighbourhood has no buildings in the BAG register map pieces.'),
+      candidate ?? (p.pands ? h('p', { class: 'mut' }, 'No repeat group: the buildings here lack heights or build years.') : null)));
     return out;
   }
   out.push(h('nav', { class: 'jump' }, ...[
-    ['look', 'Own look', p.look.types.length + p.look.designs.length + p.look.faces.length],
-    ['types', 'Type libraries', c.types.length], ['faces', 'Block faces', c.faces.length], ['designs', 'Building types', c.designs.length],
-    ['models', 'Models', models.length], ['kits', 'Landmark kits', c.kits.length], ['surveys', 'Surveys', p.survey.streets.length],
+    ['look', 'Own style', p.look.types.length + p.look.designs.length + p.look.faces.length],
+    ['types', 'Type libraries', c.types.length], ['faces', 'Rows of houses', c.faces.length], ['designs', 'Building types', c.designs.length],
+    ['models', 'Models', models.length], ['kits', 'Landmark building sets', c.kits.length], ['surveys', 'Street surveys', p.survey.streets.length],
   ].filter(([, , n]) => n).map(([id, label, n]) => h('a', { href: `#sec-${id}` }, `${label} ${n}`))));
 
-  if (c.types.length) out.push(section('types', 'Block-face type libraries', c.types.length,
-    h('p', { class: 'note' }, 'House types measured from photo strips; a type is listed when one of its evidence pands stands in this buurt.'),
+  if (c.types.length) out.push(section('types', 'Type libraries for rows of houses', c.types.length,
+    h('p', { class: 'note' }, 'House types measured from photo strips; a type is listed when one of its example buildings stands in this neighbourhood.'),
     ...c.types.map(([id, n]) => {
       const t = items.types[id];
       if (!t) return null;
       const here = t.exemplars.filter(e => e.buurt === p.code);
       const shown = (here.length ? here : t.exemplars).slice(0, 6);
       return h('article', { class: 'card' },
-        h('header', {}, h('h4', {}, id), h('span', { class: 'mut' }, `${t.district}${t.era ? ` · ${t.era[0] === t.era[1] ? t.era[0] : `${t.era[0]}–${t.era[1]}`}` : ''} · ${plural(n, 'evidence pand')} here`)),
+        h('header', {}, h('h4', {}, id), h('span', { class: 'mut' }, `${t.district}${t.era ? ` · ${t.era[0] === t.era[1] ? t.era[0] : `${t.era[0]}–${t.era[1]}`}` : ''} · ${plural(n, 'example building')} here`)),
         h('p', { class: 'desc' }, t.description),
         t.swatches.length ? h('div', { class: 'swatches' }, ...t.swatches.map(s => h('div', { class: 'pal', title: s.name }, h('span', { class: 'pname' }, s.name),
           ...s.colors.map(([role, col]) => h('span', { class: 'sw', style: `background:${col}`, title: `${role} ${col}` }))))) : null,
         t.kitKeys.length ? h('div', { class: 'chips' }, ...t.kitKeys.map(k => chip(k))) : null,
-        h('div', { class: 'ex' }, h('span', { class: 'lbl' }, here.length ? 'Exemplars here' : 'Exemplars (elsewhere)'),
-          ...shown.map(e => e.thumb ? h('figure', {}, img(e.thumb), h('figcaption', {}, `…${e.pand.slice(-6)}`)) : chip(`pand …${e.pand.slice(-6)}`, 'chip pand')),
-          shown.some(e => e.thumb) ? null : h('span', { class: 'mut small' }, 'No photo crop shipped for these pands yet.')),
-        t.faces.length ? h('p', { class: 'small' }, 'From faces: ', ...t.faces.map((fid, i) => [i ? ', ' : '', facesHere.has(fid) ? h('a', { href: `#face-${fid}` }, fid) : fid]).flat()) : null);
+        h('div', { class: 'ex' }, h('span', { class: 'lbl' }, here.length ? 'Examples here' : 'Examples (elsewhere)'),
+          ...shown.map(e => e.thumb ? h('figure', {}, img(e.thumb), h('figcaption', {}, `…${e.pand.slice(-6)}`)) : chip(`building …${e.pand.slice(-6)}`, 'chip pand')),
+          shown.some(e => e.thumb) ? null : h('span', { class: 'mut small' }, 'No photo kept for these buildings yet.')),
+        t.faces.length ? h('p', { class: 'small' }, 'From rows of houses: ', ...t.faces.map((fid, i) => [i ? ', ' : '', facesHere.has(fid) ? h('a', { href: `#face-${fid}` }, fid) : fid]).flat()) : null);
     })));
 
-  if (c.faces.length) out.push(section('faces', 'Block faces', c.faces.length,
+  if (c.faces.length) out.push(section('faces', 'Rows of houses', c.faces.length,
     ...c.faces.map(([id, n]) => {
       const f = items.faces[id];
       if (!f) return null;
       return h('article', { class: 'card', id: `face-${id}` },
         h('header', {}, h('h4', {}, f.title), h('span', { class: `badge ${f.status}` }, STATUS_TEXT[f.status] ?? f.status)),
-        h('p', { class: 'mut small' }, `${id} · ${n} of ${plural(f.pands, 'pand')} here`),
+        h('p', { class: 'mut small' }, `${id} · ${n} of ${plural(f.pands, 'building')} here`),
         h('p', { class: 'small' }, f.note),
         f.thumbs.length ? h('div', { class: 'strip' }, ...f.thumbs.map(t => h('figure', {}, img(t, 'wide'), h('figcaption', {}, t.label)))) : null,
         linkEls(f.links));
     })));
 
   if (c.designs.length) out.push(section('designs', 'Building-type designs', c.designs.length,
-    h('p', { class: 'note' }, 'Parametric post-war types instanced on BAG pands (drawn by default since 2026-10-16).'),
+    h('p', { class: 'note' }, 'Pattern-based post-war building types placed on BAG building outlines (drawn by default since 2026-10-16).'),
     h('div', { class: 'rows' }, ...c.designs.map(([unit, n]) => {
       const d = items.designs[unit];
       if (!d) return null;
@@ -912,7 +926,7 @@ function render(p: Props, items: ContentItems, onInspect?: (code: string) => voi
     const byTier = new Map<string, [string, number][]>();
     for (const m of models) { const t = items.models[m[0]]?.tier ?? 'bespoke'; byTier.set(t, [...(byTier.get(t) ?? []), m]); }
     out.push(section('models', 'Placed models', models.length,
-      ...TIERS.filter(t => byTier.has(t.id)).map(t => h('div', { class: 'grp' }, h('h5', {}, t.label, t.defaultOn ? '' : ' (behind a flag)'),
+      ...TIERS.filter(t => byTier.has(t.id)).map(t => h('div', { class: 'grp' }, h('h5', {}, t.label, t.defaultOn ? '' : ' (off by default)'),
         h('div', { class: 'tiles' }, ...byTier.get(t.id)!.map(([id]) => {
           const m = items.models[id];
           return h('article', { class: 'tile' }, m.thumb ? img(m.thumb) : h('div', { class: 'ph' }, 'no photo'),
@@ -920,25 +934,25 @@ function render(p: Props, items: ContentItems, onInspect?: (code: string) => voi
         }))))));
   }
 
-  if (c.kits.length) out.push(section('kits', 'Landmark kits', c.kits.length,
+  if (c.kits.length) out.push(section('kits', 'Landmark building sets', c.kits.length,
     h('ul', { class: 'plain' }, ...c.kits.map(([name, n]) => {
       const k = items.kits[name];
-      return h('li', {}, h('b', {}, name), h('span', { class: 'mut small' }, ` · ${plural(n, 'pand')} · ${k?.hand ? 'individually modelled kit' : 'generic kit (no gallery page)'}`), ' ', ...(k?.links ?? []).map(l => h('a', { href: l.href }, l.label)));
+      return h('li', {}, h('b', {}, name), h('span', { class: 'mut small' }, ` · ${plural(n, 'building')} · ${k?.hand ? 'individually modelled building set' : 'standard building set (no gallery page)'}`), ' ', ...(k?.links ?? []).map(l => h('a', { href: l.href }, l.label)));
     }))));
 
   if (p.survey.streets.length) out.push(section('surveys', 'Street surveys', p.survey.streets.length,
-    h('p', { class: 'small' }, `${plural(p.survey.pands, 'pand')} here appear in a street survey; ${plural(p.types.pands, 'pand')} are type evidence; ${plural(p.faces, 'pand')} sit on a block face.`),
+    h('p', { class: 'small' }, `${plural(p.survey.pands, 'building')} here appear in a street survey; ${plural(p.types.pands, 'building')} are type examples; ${plural(p.faces, 'building')} in a row of houses.`),
     h('ul', { class: 'plain' }, ...p.survey.streets.map(s => {
       const links = items.surveys[s]?.links ?? [];
-      return h('li', {}, links.length ? h('a', { href: links[0].href }, s) : s, links.length ? '' : h('span', { class: 'mut small' }, ' (survey data only; not on the street-surveys page yet)'));
+      return h('li', {}, links.length ? h('a', { href: links[0].href }, s) : s, links.length ? '' : h('span', { class: 'mut small' }, ' (survey data only; not on the House rows page yet)'));
     }))));
 
-  if (candidate) out.push(section('next', 'Next generator candidate', '', candidate));
+  if (candidate) out.push(section('next', 'Next suggested repeat group', '', candidate));
   return out;
 }
 
 main().catch(err => {
   state.errors.push(String(err));
   const el = document.getElementById('panel');
-  if (el) el.replaceChildren(h('p', { class: 'err' }, `Could not load the coverage map: ${err}`));
+  if (el) el.replaceChildren(h('p', { class: 'err' }, `Could not load the map: ${err}`));
 });

@@ -12,7 +12,9 @@
  *   two columns                 5              8
  *   a front door                2              2
  *
- * A block draws one of these for all its ends (the block's seed), so the two ends of a row match.
+ * Where a city panorama shows the wall, its own windows and doors are drawn instead (`readEnd`, scripts/postwar-fronts/
+ * end-wall-photos.ts); the shares above are for the walls no photo shows. A block draws one of these for all its ends
+ * (the block's seed), so the two ends of a row match.
  */
 import { hash01 } from '../facadeExtraCore.js';
 import { hashSeed } from '../wallBays.js';
@@ -86,4 +88,38 @@ export function endLook(lenM: number, storeys: number, blockSeed: string): EndLo
   if (kind < blank + single) return { at: [first], cellM, groundOnly: true };
   if (kind < blank + single + column || lenM < 2 * inset + cellM) return { at: [first], cellM };
   return { at: [inset, lenM - inset], cellM };
+}
+
+/** An opening read off a photo: metres from the wall's left end as seen from outside, and above the pavement. */
+export type EndOpening = { a0: number; a1: number; sillM: number; headM: number; door?: true };
+/** An end wall as read: its length, so another piece of the building does not take its windows, and what is on it. */
+export type ReadEnd = { lenM: number; openings: EndOpening[] };
+/** `116 89.103.23.36 d12.21.0.21`: the length and each opening's left, right, foot and head, in decimetres; `d` a door. */
+export function parseReadEnd(text: string): ReadEnd | null {
+  const [len, ...rest] = text.split(' '), lenM = Number(len) / 10;
+  if (!(lenM > 0)) return null;
+  const openings = rest.map(part => {
+    const [a0, a1, sillM, headM] = part.replace(/^d/, '').split('.').map(n => Number(n) / 10);
+    return { a0, a1, sillM, headM, ...(part.startsWith('d') ? { door: true as const } : {}) };
+  });
+  return openings.every(o => o.a1 > o.a0 && o.headM > o.sillM) ? { lenM, openings } : null;
+}
+export const formatReadEnd = (r: ReadEnd): string => {
+  const dm = (m: number) => Math.round(m * 10);
+  return [dm(r.lenM), ...r.openings.map(o => `${o.door ? 'd' : ''}${[o.a0, o.a1, o.sillM, o.headM].map(dm).join('.')}`)].join(' ');
+};
+/** The read wall and the drawn one may differ this much in length (m). */
+const SAME_WALL_M = 0.7;
+/**
+ * The read openings on a run of `lenM` and `topM`, along the run (`ltr`: it runs left to right as seen). `other` when it is
+ * another piece of the building's end wall, which stays plain.
+ */
+export function openingsOnRun(read: ReadEnd, lenM: number, topM: number, ltr: boolean): EndOpening[] | 'other' {
+  if (Math.abs(read.lenM - lenM) > SAME_WALL_M) return 'other';
+  const k = lenM / read.lenM;
+  return read.openings.flatMap(o => {
+    const a0 = Math.max(0.05, o.a0 * k), a1 = Math.min(lenM - 0.05, o.a1 * k), sillM = Math.max(0, o.sillM), headM = Math.min(topM - 0.1, o.headM);
+    if (a1 - a0 < 0.3 || headM - sillM < 0.3) return [];
+    return [{ ...o, a0: ltr ? a0 : lenM - a1, a1: ltr ? a1 : lenM - a0, sillM, headM }];
+  });
 }
