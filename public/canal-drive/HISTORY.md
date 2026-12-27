@@ -19,6 +19,16 @@ David on the pictures of the day before: note 2b3657f8 ("Still has a hole?", Reg
 - **Counted:** 100 bridge corners in 16 cells get the straight quay; 23 railings became longer (up to 7 m), none shorter, in 197 of the 235 cells with bridges compared with the build before. About 0.6 % more ground triangles in those 16 cells.
 - **Pinned** in `bridgeAndLaneSeams20261213.test.ts`: no quay stones before the arch of BRU0039, the east railing of BRU0038 longer than 17 m, no bare land beside the stone at the parking bays; all three fail on the build before.
 
+## Shorter frames on phones (2026-12-27)
+
+David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
+- **Free Ride sorted every street name of the city in every frame.** `_freeRideLabelCandidates` made a new empty map each time, which `StreetLabelCandidates` read as changed knowledge. Now one map for good (`freeRideLabels.test.ts`).
+- **Names on the map:** the canvas is measured once a frame, not once a name; the address is read once; a point more than a screen outside the view asks no ground height. With the fix above the names cost about a third of what they did a frame (Chromium, 22 s ride).
+- **One sharpness for the ride on phones:** one pixel a point, never stepped. Before, 1.25 fell to 0.75 within 20 s, with a pause at each step (up to 319 ms on the iPhone), and the coarser picture was no faster. Shadows may still be switched off, which rebuilds nothing.
+- **The lizards at the Leidseplein** find their shared corners by number instead of by text (a third of their build time saved, same mesh), and street objects off the screen are no longer drawn (the lizards alone are 55,000 triangles).
+- **The phone test** ("It stutters: find out why") now stands still twice and draws the view without each part in turn (`phoneTest/parts.ts`), because most of the iPhone's time had no name: Safari has no timer for the graphics chip.
+- **Found on the way:** `check:bundles-fresh` skipped the four bundles built by `esbuild-ride-bundle.mjs`, so a stale `game-presentation.bundle.js` passed. It covers them now.
+
 ## The pavement reaches the quay beside a bridge (2026-12-26)
 
 David's note 8aaf01b7 ("broken pavement", Reguliersgracht at the Keizersgracht, BRU0038; also visible at the Bloemgracht): a pale wedge between the pavement and the quay's stone edge at a bridge's foot.
