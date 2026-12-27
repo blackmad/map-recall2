@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, stairEntrance, squeeze, squeezed, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { fillRows, streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, readGround, stairEntrance, squeeze, squeezed, withoutCanopies, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import type { FoundBox } from './endReads.ts';
 
 /** Two photos of a 14 m front, 17 m high, 60 pixels a metre, that share the metres 6 to 8. */
@@ -55,4 +55,35 @@ test('the wide opening under the stair glass is the entrance, a window beside it
   assert.equal(out.filter(o => o.door).length, 1);
   near(out[0].a0, 6); near(out[0].a1, 7);
   assert.equal(out.length, 4);
+});
+
+test('read doors and garages take the place of the windows found there', () => {
+  const cut = { key: 'k', s0: -1, s1: 11, front: 10, top: 14, px: 60 }, x = (m: number) => (m + 1) / 12 * 100;
+  const answer = { key: 'k', balconies: [], stairs: [], storeys: 4, hidden: null, side: 'front' as const, doors: [{ x: [x(4), x(5)] as [number, number], y: [4, 19] as [number, number] }],
+    garages: [{ x: [x(6), x(8.5)] as [number, number], y: [4, 19] as [number, number], colour: '#2F4A38' }, { x: [x(9), x(9.9)] as [number, number], y: [4, 19] as [number, number], colour: '#2f4a38' }] };
+  const windows = [{ a0: 6, a1: 8.5, sillM: 0.1, headM: 2.3 }, { a0: 3, a1: 5, sillM: 0.1, headM: 2.4 }, { a0: 1, a1: 3, sillM: 4, headM: 5.5 }], out = readGround(windows, [cut], new Map([['k', answer]]))!;
+  assert.deepEqual(out.garages.map(g => g.hex), ['#2f4a38']);
+  assert.equal(out.openings.filter(o => o.door).length, 2);
+  assert.deepEqual(out.openings.filter(o => !o.door).map(o => +(o.a1 - o.a0).toFixed(2)), [0.95, 2]);
+  assert.equal(readGround(windows, [cut], new Map([['k', { ...answer, doors: undefined }]])), null);
+});
+
+test('a low slab wider than the balconies over it is a canopy, a lone balcony over the door stays', () => {
+  const door = { a0: 4, a1: 5, sillM: 0, headM: 2.3, door: true }, slab = { a0: 1, a1: 9, deckM: 2.8, front: 'panel' as const, hex: '#ffffff' }, over = { ...slab, a0: 3, a1: 6, deckM: 5.8 };
+  assert.deepEqual(withoutCanopies([slab, over], [door]), [over]);
+  assert.deepEqual(withoutCanopies([slab], [door]), [slab]);
+  assert.deepEqual(withoutCanopies([slab, over], []), [slab, over]);
+});
+
+test('a door behind a hedge shows only its upper part and still reaches the ground', () => {
+  const cut = { key: 'k', s0: -1, s1: 9, front: 8, top: 11, px: 60 }, y = (m: number) => (m * 60 + 34) / (11 * 60 + 34) * 100, pair = (a: number, b: number) => [a, b] as [number, number];
+  const answer = (hidden: string | null) => new Map([['k', { key: 'k', balconies: [], stairs: [], storeys: 3, hidden, side: 'front' as const, garages: [], doors: [{ x: pair(40, 50), y: pair(y(1.8), y(2.6)) }] } as unknown as CutAnswer]]);
+  assert.equal(readGround([], [cut], answer('lower part behind a hedge'))!.openings[0].sillM, 0);
+  assert.equal(readGround([], [cut], answer(null))!.openings.length, 0);
+});
+
+test('a column the storeys below have is not carried on into a gable', () => {
+  const at = (a0: number, sillM: number) => ({ a0, a1: a0 + 1.2, sillM, headM: sillM + 1.6 }), below = [4, 7, 10].flatMap(z => [1, 3, 5].map(x => at(x, z)));
+  assert.equal(fillRows([...below, at(3, 13)]).length, 10);
+  assert.equal(fillRows([...below, at(3, 13), at(1, 13)]).length, 12);
 });

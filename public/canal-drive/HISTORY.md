@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Street fronts from photos for 9,163 post-war flats (2026-12-27)
+
+- **What:** the second batch: 3,134 more photos, one flat of each design and place, the most common designs first (`street-photos.ts`, `streetDesigns.ts`). 9,163 of the 14,687
+  flats of three storeys and more now have a photographed front (was 2,824), 4,040 with balconies, 982 with stair glass, 1,319 with garages. The last 1,784 photos, of rarer designs, gave 832 of them.
+- **The street storey is read too** (`readGround`): doors and garages take the place of the windows found there. A door behind a hedge or a fence shows only its upper part and still reaches the ground; a
+  door is only made up where something hides the street storey and none was read.
+- **A hedge no longer rejects a front:** "ground floor behind bushes" counted as "behind trees". 51 fronts came back, one of which serves 144 flats.
+- **Gables:** a window column that most storeys have is no longer carried on into a top storey with less than half their windows.
+- **Tried and narrowed:** "a slab over the entrance is a canopy" dropped 18 fronts' real balconies; it now needs balconies over it that are much narrower.
+- **Found by the landing checks on the first batch:** a balcony whose photo shows nothing behind it gets a door, and a photographed window that a neighbour's box cuts is left out whole (`wholePlaced`).
+  `check:cut-house-windows` compares such a window with its placed size; it had read the crop of its texture as a cut.
+- **Stair glass** was drawn in the balcony doors' near-black; it has the medians of 73 photographed strips, paler higher up.
+- **Checked:** about 165 fronts beside their photo, the 90 most copied among them, and nine places in the game; six measured by eye (`street-fronts.json`), three dropped. Two photographed flats of one design agree on 56 % of their openings.
+- **Left:** the open entrance with its outside stair between two flats (Bos en Lommer) is plain wall; 5,500 flats have no photo of their
+  design that can be used: 621 photographed fronts are behind trees, 203 have storeys missing, 151 no window found, 97 are under 5 m wide, 87 covered. A front in steps is not drawn across its jogs.
 ## The quay runs straight up to the bridge (2026-12-27)
 
 David on the pictures of the day before: note 2b3657f8 ("Still has a hole?", Reguliersgracht BRU0038), and 8aaf01b7 from its own view (BRU0039, 52.363572,4.895955 heading 119.8), which PR 925 had not cured.

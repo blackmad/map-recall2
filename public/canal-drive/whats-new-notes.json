@@ -335,6 +335,35 @@
     },
     {
       "date": "2026-12-27",
+      "title": "6,300 more post-war flats have their real front",
+      "text": "In all, 9,200 post-war flats now have the street front that a photo of them or of the same design close by shows, 4,000 of them with their balconies. Doors, garages and small storage windows on the street floor stand where they are, and the glass over a stair is a light blue-grey instead of nearly black.",
+      "where": [
+        4.85216,
+        52.378377
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-fronts-balconies-before.jpg",
+          "alt": "Red brick flats with rows of equal windows and no balconies",
+          "caption": "Bos en Lommer — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0,
+              0.95,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-street-fronts-balconies-after.jpg",
+          "alt": "The same flats with a balcony on every floor, wide windows beside them and small storage windows below",
+          "caption": "Bos en Lommer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "2,800 post-war flats have the front their photo shows",
       "text": "Flats from Bos en Lommer to Osdorp now have the street front that photos of them or of the same design next door show: stair glass over the entrance, balconies where they really hang, garages, and windows of the right size in the right place. Before, they shared one even grid of windows.",
       "where": [

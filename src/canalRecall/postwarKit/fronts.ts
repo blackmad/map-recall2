@@ -231,6 +231,8 @@ function balconyStacks(c: ExtraContext, s: ExtraSink): void {
 
 /** The glass over a stair (m), measured on Lauernessestraat 13-15: three panes a storey between slim pale frames. */
 const STAIR_STRIP = { out: 0.05, frame: 0.07, paneM: 0.95 } as const;
+/** Its glass shows the sky, the more so higher up: medians of 73 photographed strips (the middle one #5d7988), foot to head. */
+const STAIR_GLASS = ['#577281', '#5d7988', '#69848d', '#7c99a2'] as const;
 /** The slab over a street door (m). */
 const CANOPY = { side: 0.45, out: 0.7, thick: 0.14, over: 0.12, maxHeadM: 3.4 } as const;
 /** A photographed front's balconies, stair strips and door canopies (readStreet.ts), those that stand whole on this edge. */
@@ -244,7 +246,7 @@ function readFront(c: ExtraContext, s: ExtraSink): void {
     s.begin();
     s.strip(c.f, b.a0, b.a1, out, z0, z1, FRAME_HEX, out);
     const panes = Math.max(1, Math.round((z1 - z0) / STAIR_STRIP.paneM)), high = (z1 - z0) / panes;
-    for (let i = 0; i < panes; i++) s.strip(c.f, b.a0 + fr, b.a1 - fr, out + 0.008, z0 + i * high + fr / 2, z0 + (i + 1) * high - fr / 2, GLASS_HEX, 0.004);
+    for (let i = 0; i < panes; i++) s.strip(c.f, b.a0 + fr, b.a1 - fr, out + 0.008, z0 + i * high + fr / 2, z0 + (i + 1) * high - fr / 2, STAIR_GLASS[Math.floor(i * STAIR_GLASS.length / panes)], 0.004);
     s.commit();
   }
   for (const o of read.openings) {
