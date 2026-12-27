@@ -1,6 +1,71 @@
 {
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
+{
+ "date": "2026-12-27",
+ "title": "The Groote Museum gets its real front",
+ "text": "Nine more buildings that looked wrong are rebuilt from street photos. The Groote Museum at Artis has its stone entrance, small windows and ivy. The navy yard's barracks curve without a blank patch. Also new: the glass corner on the Spuistraat, the blocks on Bos en Lommerplein and the balcony flats on the Kattenburgerstraat.",
+ "where": [
+  4.912947,
+  52.365969
+ ],
+ "images": [
+  {
+   "src": "whats-new/2026-12-27-groote-museum-before.jpg",
+   "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, before",
+   "caption": "Groote Museum, Artis — Before",
+   "guard": {
+    "target": [
+     0.0,
+     0.0,
+     1.0,
+     0.5
+    ]
+   }
+  },
+  {
+   "src": "whats-new/2026-12-27-groote-museum-after.jpg",
+   "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, rebuilt",
+   "caption": "Groote Museum, Artis — After"
+  },
+  {
+   "src": "whats-new/2026-12-27-marine-barracks-before.jpg",
+   "alt": "The curved brick barracks of the old navy yard, before",
+   "caption": "Marine barracks, Kattenburg — Before",
+   "guard": {
+    "target": [
+     0.0,
+     0.0,
+     1.0,
+     0.51
+    ]
+   }
+  },
+  {
+   "src": "whats-new/2026-12-27-marine-barracks-after.jpg",
+   "alt": "The curved brick barracks of the old navy yard, rebuilt",
+   "caption": "Marine barracks, Kattenburg — After"
+  },
+  {
+   "src": "whats-new/2026-12-27-spuistraat-corner-before.jpg",
+   "alt": "The glass and concrete corner building on the Spuistraat, before",
+   "caption": "Spuistraat corner — Before",
+   "guard": {
+    "target": [
+     0.28,
+     0.0,
+     0.73,
+     0.5
+    ]
+   }
+  },
+  {
+   "src": "whats-new/2026-12-27-spuistraat-corner-after.jpg",
+   "alt": "The glass and concrete corner building on the Spuistraat, rebuilt",
+   "caption": "Spuistraat corner — After"
+  }
+ ]
+},
     {
       "date": "2026-12-27",
       "title": "Carré, the Rode Hoed and Kinkerstraat look like themselves",

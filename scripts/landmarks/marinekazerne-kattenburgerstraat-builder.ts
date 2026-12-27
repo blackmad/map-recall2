@@ -218,19 +218,19 @@ function yard(b: BuildingTools) {
   // north range: thirty bays, four doors
   {
     const f = new Side(b, YN, R[12]), d0 = Math.hypot(YN[0] - R[11][0], YN[1] - R[11][1]), n = 30;
-    // read from the block's yard corner; the wall itself starts d0 further in, inside the block
-    const ts = Array.from({length: n}, (_, i) => 1.35 + i * 1.915), doors = [3, 10, 16, 23];
+    // read from the block's yard corner; the wall itself starts d0 further along, at the block
+    const ts = Array.from({length: n}, (_, i) => i > 26 ? 53.4 + (i - 27) * 2.2 : 1.35 + i * 1.898), doors = [3, 10, 16, 23];
     for (const [i, r] of ts.entries()) {
-      const t = r + d0; if (t > f.len - 0.7) continue;
-      const up: [number, number] = i > 26 ? [4.0, 5.9] : UP_ROW;
+      const t = r - d0; if (t < 0.7 || t > f.len - 0.7) continue;
+      const up: [number, number] = i > 26 ? [4.0, 6.15] : UP_ROW, low: [number, number] = i > 26 ? [0.4, 2.55] : LOW_ROW;
       f.win(t, 1.12, up[0], up[1], {bars: [0.33, 0.67]});
-      if (doors.includes(i)) f.door(t, 1.05, 2.85, 0.65); else f.win(t, 1.12, LOW_ROW[0], LOW_ROW[1], {bars: [0.33, 0.67]});
+      if (doors.includes(i)) f.door(t, 1.05, 2.85, 0.65); else f.win(t, 1.12, low[0], low[1], {bars: [0.33, 0.67]});
     }
     f.build();
-    for (const t of [26.0, 35.3, 48.5]) f.pipe(t + d0);
-    for (const t of [5.5, 9.3, 19.1, 22.9, 30.6, 34.3, 43.7, 47.4, 54.7]) f.dormer(t + d0 > f.len - 0.8 ? f.len - 0.8 : t + d0, {w: 1.05});
+    for (const t of [26.0, 35.3, 47.8]) f.pipe(t - d0);
+    for (const t of [5.5, 9.3, 19.1, 22.9, 30.6, 34.3, 43.7, 47.4, 54.7]) if (t - d0 > 0.8) f.dormer(Math.min(t - d0, f.len - 0.8), {w: 1.05});
     // the lead verge over the old party wall
-    const p = (o: number) => v(f.at(48.9 + d0, o), roofY(o) + 0.02); lead(b, p(0.3), p(-HALF), 0.36);
+    const p = (o: number) => v(f.at(51.0 - d0, o), roofY(o) + 0.02); lead(b, p(0.3), p(-HALF), 0.36);
     const s = new Front(b, NORTH[0], BS), q = (o: number) => v(s.at(13.2, o), roofY(o) + 0.02); lead(b, q(0.3), q(-HALF), 0.36);
   }
   // the short piece across the bend: two bays as on either side of it

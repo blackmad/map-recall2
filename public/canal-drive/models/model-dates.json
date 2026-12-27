@@ -6627,8 +6627,8 @@
       "dateSource": "asset-update"
     },
     "groote-museum": {
-      "updatedAt": "2026-12-27T01:22:37.358Z",
-      "version": "e2e97ebbbbdf90d5",
+      "updatedAt": "2026-12-27T02:59:13.518Z",
+      "version": "758be8188044afff",
       "dateSource": "asset-update"
     },
     "groote-museum.lod1": {
@@ -12387,8 +12387,8 @@
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat": {
-      "updatedAt": "2026-12-27T00:19:40.026Z",
-      "version": "372151fb937cb1b2",
+      "updatedAt": "2026-12-27T02:57:51.082Z",
+      "version": "fd1b848f291aacf9",
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod1": {
@@ -20892,8 +20892,8 @@
       "dateSource": "asset-update"
     },
     "spuistraat-165119": {
-      "updatedAt": "2026-12-27T02:36:57.730Z",
-      "version": "2f08fcf343b8d1ac",
+      "updatedAt": "2026-12-27T02:58:35.202Z",
+      "version": "435848939dca1d9c",
       "dateSource": "asset-update"
     },
     "spuistraat-172": {
@@ -23117,13 +23117,13 @@
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod1": {
-      "updatedAt": "2026-12-27T01:37:38.458Z",
-      "version": "e1ebf9a15adf31c5",
+      "updatedAt": "2026-12-27T02:40:53.822Z",
+      "version": "8aa7eae59df2c560",
       "dateSource": "asset-update"
     },
     "westerdoksdijk-215.lod2": {
-      "updatedAt": "2026-12-27T01:37:46.006Z",
-      "version": "3551c0598a6f7dbc",
+      "updatedAt": "2026-12-27T02:40:56.170Z",
+      "version": "f80179eed14c9800",
       "dateSource": "asset-update"
     },
     "westereindflat": {
@@ -24742,43 +24742,43 @@
       "dateSource": "asset-update"
     },
     "kattenburgerstraat-206-266.lod1": {
-      "updatedAt": "2026-12-27T01:49:05.174Z",
-      "version": "e50386ef58a47d3e",
+      "updatedAt": "2026-12-27T02:40:54.454Z",
+      "version": "43a670020387c8af",
       "dateSource": "asset-update"
     },
     "kattenburgerstraat-206-266.lod2": {
-      "updatedAt": "2026-12-27T01:49:13.170Z",
-      "version": "35a62988c4b3f962",
+      "updatedAt": "2026-12-27T02:41:06.738Z",
+      "version": "62ea172bb963164d",
       "dateSource": "asset-update"
     },
     "rode-kruisstraat-2.lod1": {
-      "updatedAt": "2026-12-27T01:49:04.878Z",
-      "version": "4b8a5e92ef8070f8",
+      "updatedAt": "2026-12-27T02:40:54.066Z",
+      "version": "1846e11a5b313d74",
       "dateSource": "asset-update"
     },
     "rode-kruisstraat-2.lod2": {
-      "updatedAt": "2026-12-27T01:49:05.758Z",
-      "version": "1d342b36085cf1ec",
+      "updatedAt": "2026-12-27T02:40:56.662Z",
+      "version": "894f995c647197f4",
       "dateSource": "asset-update"
     },
     "spuistraat-165119.lod1": {
-      "updatedAt": "2026-12-27T01:11:24.218Z",
-      "version": "6755b26f36c8eb34",
+      "updatedAt": "2026-12-27T02:40:54.238Z",
+      "version": "4c6007463b79e811",
       "dateSource": "asset-update"
     },
     "spuistraat-165119.lod2": {
-      "updatedAt": "2026-12-27T01:28:07.870Z",
-      "version": "3294b353c861ff05",
+      "updatedAt": "2026-12-27T02:40:57.046Z",
+      "version": "28fcb0a86294df25",
       "dateSource": "asset-update"
     },
     "tilanusstraat-23.lod1": {
-      "updatedAt": "2026-12-27T01:37:38.866Z",
-      "version": "990347a339aeaa0e",
+      "updatedAt": "2026-12-27T02:40:54.698Z",
+      "version": "91ab4c90ca2e320d",
       "dateSource": "asset-update"
     },
     "tilanusstraat-23.lod2": {
-      "updatedAt": "2026-12-27T01:37:58.178Z",
-      "version": "cfda7063a63e2caa",
+      "updatedAt": "2026-12-27T02:41:09.406Z",
+      "version": "03a789ce45f6ae87",
       "dateSource": "asset-update"
     }
   }

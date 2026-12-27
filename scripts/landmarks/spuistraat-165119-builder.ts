@@ -41,17 +41,17 @@ export function buildSpuistraat165119(b: BuildingTools) {
     {ring: [e(8.2, 0), e(19.6, 0), [10.677, -9.032], e(20.6, -4), e(8.2, -4)], y: EAST}, {ring: [n(8, -3), w(4, -2.8), w(30, -2.8), e(1.5, -2), e(18, -2), n(7.4, -3)], y: 22.1}, {ring: [[2.8, -7.2], [2.8, -0.8], [8.4, -1.6], [6.6, -7.2]], y: 24.9},
   ]);
   const nRibs = [0.12, 0.75, 2.7, 4.7], nMain = [7.1, 8.85, 10, 11.95, 13.9, 15.85, 17.8], wCorner = [0.1, 1.75, 4.05, 6.3, 8.3], wLow = [10.1, 12.6, 14.9, 17.2], wMid = [17.2, 19.5, 21.8, 24.2], eRibs = [2.3, 4.35, 6.4, 8.4, 10.4, 12.7, 15, 17.3, 19.5];
-  const shop = (s0: number, s1: number): Win => at((s0 + s1) / 2, s1 - s0, [1.25, 3.3], SHOP(Math.max(1, Math.round((s1 - s0) / 1.05))));
+  const shop = (s0: number, s1: number): Win => at((s0 + s1) / 2, s1 - s0, [0.62, 3.3], SHOP(Math.max(1, Math.round((s1 - s0) / 1.05))));
   const panels = (t: BuildingTools, F: FR, list: V2[]) => { for (const [a, z] of list) slab(t, F.f, (a + z) / 2, 0.9, z - a, 2.4, 0.05, C.cap, 0.01); };
   const feet = (t: BuildingTools, F: FR, ss: number[]) => { for (const s of ss) slab(t, F.f, s, 0, 0.9, 1.15, 0.3, C.wall, 0); };
-  const one = (G: Line, tag: string, storeys: number, top: number, capped = false): Front => ({...front(tag, G, [[99, C.wall]], ROWS.slice(0, storeys).map(y => pane(0.1, G.L - 0.1, y)), (t, F) => { dress(t, F, [0.1, F.len - 0.1], top); if (capped) cap(t, F, 0, F.len); }), facing: 0.99});
+  const one = (G: Line, tag: string, storeys: number, top: number, capped = false, entrance: Win[] = []): Front => ({...front(tag, G, [[99, C.wall]], [...ROWS.slice(0, storeys).map(y => pane(0.1, G.L - 0.1, y)), ...entrance], (t, F) => { dress(t, F, [0.1, F.len - 0.1], top); if (capped) cap(t, F, 0, F.len); }), facing: 0.99});
   const fronts: Front[] = [
     front('spn', N, [[99, C.wall]], [...glazing(nRibs, 3), ...glazing(nMain, 4), shop(0.9, 4.6), shop(5.1, 9.2), shop(10.1, 13.7), shop(14.1, 17.4)], (t, F) => { dress(t, F, nRibs, LOW); dress(t, F, nMain, 20.05); cap(t, F, 7, F.len); feet(t, F, [0.7, 4.85, 9.65, 13.9, 17.4]); }),
-    one(BEVEL, 'spb', 4, 20.05, true),
+    one(BEVEL, 'spb', 4, 20.05, true, [at(0.42, 0.5, [0.62, 3.3], SHOP(1)), at(BEVEL.L / 2, 1.35, [0.12, 3.3], SHOP(1)), at(BEVEL.L - 0.42, 0.5, [0.62, 3.3], SHOP(1))]),
     front('spw', W, [[99, C.wall]], [...glazing(wCorner, 4), ...glazing(wLow, 3), ...glazing(wMid, 4), ...glazing([24.2, 26.2, 28.2], 3), ...ROWS.slice(0, 3).map(([y0, y1]) => at(29.2, 1.25, [y0, y1 - 0.4], {depth: 0.7, edge: 0, cols: 1, back: C.dark, sill: false})), ...ROWS.slice(0, 3).map(y => pane(31.2, 32.3, y)),
-      at(26.9, 1.5, [18.0, 20.2], {depth: 0.7, edge: 0, cols: 1, back: C.dark, sill: false}), shop(2.2, 6.2)], (t, F) => {
+      at(26.9, 1.5, [18.0, 20.2], {depth: 0.7, edge: 0, cols: 1, back: C.dark, sill: false}), shop(2.2, 6.2), ...[[6.7, 9.4], [9.7, 12.4], [13.2, 16.6], [18, 21.3], [24.7, 27.8]].map(([a, z]) => shop(a, z))], (t, F) => {
       dress(t, F, wCorner, 20.05); dress(t, F, wLow, LOW); dress(t, F, wMid, MID); dress(t, F, [26.2, 28.2, 31.2], LOW); cap(t, F, 0, 8.4);
-      panels(t, F, [[0.3, 1.8], [6.7, 9.4], [9.7, 12.4], [13.2, 16.6], [18, 21.3], [22.2, 23.8], [24.7, 27.8], [28.6, 29.8], [31.3, 32.2]]); feet(t, F, [2, 6.5, 12.8, 17.4, 21.9, 24.3]);
+      panels(t, F, [[0.3, 1.8], [22.2, 23.8], [28.6, 29.8], [31.3, 32.2]]); feet(t, F, [2, 6.5, 12.8, 17.4, 21.9, 24.3]);
     }),
     front('spe', E, [[99, C.wall]], [...glazing(eRibs, 3), ...glazing(eRibs.slice(3), 4).filter(v => v.y[0] > 17)], (t, F) => { dress(t, F, eRibs.slice(0, 4), LOW); dress(t, F, eRibs.slice(3), EAST); panels(t, F, [[2.4, 6.2], [6.6, 10.3], [10.7, 14.8], [15.2, 19.2]]); feet(t, F, [2.2, 10.5, 19]); }),
     one(NE1, 'spc', 4, EAST), one(NE2, 'spd', 3, LOW),

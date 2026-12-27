@@ -79,7 +79,7 @@ export function buildGrooteMuseum(b: BuildingTools) {
   const right0 = end - BAY[1], fromLeft = (s: number) => s, fromRight = (s: number) => right0 - s * right0 / LEN;
   const bay = line(mid[0], mid[1]), c = bay.L / 2, R = 2.75;
   const fronts: Front[] = [wing('gml', line(left[0], left[1]), fromLeft, true), wing('gmr', line(right[0], right[1]), fromRight, true), wing('gmgr', line(left[2], left[3]), fromRight, false), wing('gmgl', line(right[2], right[3]), fromLeft, false)];
-  const leaf = (s: number, w: number, cols: number): Win => at(s, w, [0.12, 5.45], {depth: 0.5, back: C.dark, frame: C.dark, cols, rows: 5, edge: 0.09, bar: 0.05, sill: false});
+  const leaf = (s: number, w: number, cols: number): Win => at(s, w, [0.12, 5.45], {depth: 0.5, frame: C.dark, cols, rows: 5, edge: 0.09, bar: 0.05, sill: false});
   fronts.push(front('gmc', bay, [[99, C.white]], [leaf(c - 2.3, 1.12, 1), leaf(c, 2.35, 2), leaf(c + 2.3, 1.12, 1), at(c, 2 * R, [8.36, 8.36 + R], {depth: 0.3, edge: 0.04, bar: 0.07, cols: 4, rows: 1, frame: C.frame, sill: false}, {head: {spring: 8.38, segmental: true, seg: 10, sash: {c: C.frame, w: 0.1, fan: 5}}} as Partial<Win>)], (t, F) => {
     courses(t, F, 0.45, MID); archBand(t, F, c, 8.36, 2 * R, R, C.white, 0.42, 0.16);
     for (const g of [-1, 1]) {

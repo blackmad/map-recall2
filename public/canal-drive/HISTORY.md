@@ -8,6 +8,8 @@
 - **Ground:** Bos en Lommerplein is measured from its court and stands 4.59 m under its anchor on the raised square; the care home stands on its car park, whose floor is the drive the anchor lies in (`SET` in `stage-model-bases.ts`).
 - **Plain walls:** 32 were laid beside a street photo. That found real faults, now fixed: a missing glazed stairwell and two white stair towers on the Kattenburgerstraat, a door on the museum's end, the south end and
   the court's upper storeys at Bos en Lommerplein, louvres on the tower's north side at the Tilanusstraat. The rest are in `blank-walls-confirmed.json`.
+- **Beside the photo:** the picture reader found the barracks' yard windows wrong: the wall starts 2.3 m past the corner they were measured from, and the builder added that distance instead of taking it off, so
+  everything stood 4.6 m along and two window columns were missing at the bend. Colours of five models were set again from game pictures: `stone` and `brick` slots draw warmer than their measured colour.
 - **Trap:** `frontOf` gives a wall to the first front within 1.2 m of its plane, also when that front stands in the same line and only overlaps a metre. List the shorter or the inner front first.
 - **Shops:** Bos en Lommerplein and Stadhouderskade keep the live shops they had; the Spuistraat corner has closed windows.
 - **Left:** see TODO, weak-model pass (three neighbours on the Kattenburgerstraat, four shop corners, three shop rows).

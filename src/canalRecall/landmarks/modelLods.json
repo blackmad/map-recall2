@@ -1524,12 +1524,12 @@
   }
  },
  "groote-museum": {
-  "sourceHash": "e2e97ebbbbdf90d5",
+  "sourceHash": "758be8188044afff",
   "buildVersion": 2,
-  "bytes": 56728,
-  "triangles": 2964,
+  "bytes": 56736,
+  "triangles": 2969,
   "lod2": {
-   "sourceHash": "e2e97ebbbbdf90d5",
+   "sourceHash": "758be8188044afff",
    "buildVersion": 6,
    "bytes": 11420,
    "triangles": 420,
@@ -5332,16 +5332,16 @@
   }
  },
  "marinekazerne-kattenburgerstraat": {
-  "sourceHash": "372151fb937cb1b2",
+  "sourceHash": "fd1b848f291aacf9",
   "buildVersion": 3,
-  "bytes": 169296,
-  "triangles": 10465,
+  "bytes": 169956,
+  "triangles": 10506,
   "far": true,
   "lod2": {
-   "sourceHash": "372151fb937cb1b2",
+   "sourceHash": "fd1b848f291aacf9",
    "buildVersion": 6,
-   "bytes": 19832,
-   "triangles": 707,
+   "bytes": 19964,
+   "triangles": 710,
    "cap": 380
   }
  },
@@ -22003,15 +22003,15 @@
   }
  },
  "spuistraat-165119": {
-  "sourceHash": "2f08fcf343b8d1ac",
+  "sourceHash": "435848939dca1d9c",
   "buildVersion": 2,
-  "bytes": 66592,
-  "triangles": 6254,
+  "bytes": 69660,
+  "triangles": 6608,
   "lod2": {
-   "sourceHash": "2f08fcf343b8d1ac",
+   "sourceHash": "435848939dca1d9c",
    "buildVersion": 6,
-   "bytes": 8188,
-   "triangles": 242,
+   "bytes": 8820,
+   "triangles": 252,
    "cap": 360
   }
  },

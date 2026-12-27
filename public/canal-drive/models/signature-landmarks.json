@@ -11029,16 +11029,16 @@
         "depthCoverage": 1.059693267883972
       },
       "triangles": 15045,
-      "bytes": 193228,
+      "bytes": 193216,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e2e97ebbbbdf90d5",
+        "sourceHash": "758be8188044afff",
         "buildVersion": 2,
-        "bytes": 56728,
-        "triangles": 2964
+        "bytes": 56736,
+        "triangles": 2969
       },
       "lod2": {
-        "sourceHash": "e2e97ebbbbdf90d5",
+        "sourceHash": "758be8188044afff",
         "buildVersion": 6,
         "bytes": 11420,
         "triangles": 420,
@@ -75018,21 +75018,21 @@
         "depthMetres": 113.84549713134766,
         "depthCoverage": 2.9191153110601964
       },
-      "triangles": 21708,
-      "bytes": 263764,
+      "triangles": 21823,
+      "bytes": 265164,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "372151fb937cb1b2",
+        "sourceHash": "fd1b848f291aacf9",
         "buildVersion": 3,
-        "bytes": 169296,
-        "triangles": 10465,
+        "bytes": 169956,
+        "triangles": 10506,
         "far": true
       },
       "lod2": {
-        "sourceHash": "372151fb937cb1b2",
+        "sourceHash": "fd1b848f291aacf9",
         "buildVersion": 6,
-        "bytes": 19832,
-        "triangles": 707,
+        "bytes": 19964,
+        "triangles": 710,
         "cap": 380
       }
     },
@@ -559588,20 +559588,20 @@
         "depthMetres": 30.747958183288574,
         "depthCoverage": 1.0147840984583687
       },
-      "triangles": 9756,
-      "bytes": 120672,
+      "triangles": 10160,
+      "bytes": 125224,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2f08fcf343b8d1ac",
+        "sourceHash": "435848939dca1d9c",
         "buildVersion": 2,
-        "bytes": 66592,
-        "triangles": 6254
+        "bytes": 69660,
+        "triangles": 6608
       },
       "lod2": {
-        "sourceHash": "2f08fcf343b8d1ac",
+        "sourceHash": "435848939dca1d9c",
         "buildVersion": 6,
-        "bytes": 8188,
-        "triangles": 242,
+        "bytes": 8820,
+        "triangles": 252,
         "cap": 360
       }
     },
