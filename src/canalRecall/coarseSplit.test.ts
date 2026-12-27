@@ -31,10 +31,10 @@ test('box: a split key covers its tile cut to its cell', () => {
   assert.deepEqual(coarseBoxOf('coarse:8414/5383~bad'), tile, 'a malformed cell falls back to the tile');
 });
 
-test('flag: desktop on, touch off, ?coarseSplit=0 off, ?coarseSplit=1 on', () => {
+test('flag: on, on phones as well, ?coarseSplit=0 off, ?coarseSplit=1 on', () => {
   const touch = { matchMedia: () => ({ matches: true }) }, desk = { matchMedia: () => ({ matches: false }) };
   assert.equal(coarseSplitEnabled('', desk), true);
-  assert.equal(coarseSplitEnabled('', touch), false);
+  assert.equal(coarseSplitEnabled('', touch), true);
   assert.equal(coarseSplitEnabled('?coarseSplit=0', desk), false);
   assert.equal(coarseSplitEnabled('?coarseSplit=1', touch), true);
   assert.equal(coarseSplitEnabled('', { ...desk, __canalRecallCoarseSplit: false }), false);

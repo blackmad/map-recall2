@@ -15,6 +15,7 @@ import {
   eraOf, paletteSwatches, parseDesignUnit, shortLabel, typeKitKeys,
   type ContentItems, type DesignItem, type FaceItem, type FaceStatus, type Link, type ModelItem, type Thumb, type TypeItem,
 } from '../../src/canalRecall/coverage/contents';
+import { rowName, splitModelName } from '../../src/canalRecall/coverage/modelName';
 
 const REPO_BLOB = 'https://github.com/blackmad/map-recall2/blob/main/';
 
@@ -26,9 +27,11 @@ type Input = {
   kitUnits: ReadonlyMap<string, string[]>;
   instances: readonly { pand: string; unit: string }[];
   survey: ReadonlyMap<string, readonly string[]>;
+  /** A picture of each placed model (modelPictures.ts). */
+  pictures: ReadonlyMap<string, Thumb>;
 };
 
-export function buildContents({ ROOT, pands, unitBuurt, modelUnits, kitUnits, instances, survey }: Input) {
+export function buildContents({ ROOT, pands, unitBuurt, modelUnits, kitUnits, instances, survey, pictures }: Input) {
   const PAGE = path.join(ROOT, 'public/canal-drive');
   const readJson = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
   const dropped: string[] = [];
@@ -169,9 +172,10 @@ export function buildContents({ ROOT, pands, unitBuurt, modelUnits, kitUnits, in
     const surveyChunk = [...surveyFaces.values()].find(f => f.chunkId === id);
     const house = recipeHouses.get(id);
     const shown = (ref ? thumb(ref, 'Municipal reference photo') : undefined) ?? (house?.photo ? thumb(house.photo.src, 'Photo crop') : undefined)
-      ?? (landmarkFacade ? thumb(landmarkFacade, 'Facade photo') : undefined);
+      ?? (landmarkFacade ? thumb(landmarkFacade, 'Facade photo') : undefined) ?? pictures.get(id);
+    const faceId = id.replace(/^chunk-(face-)?/, ''), face = m.tier === 'chunk' ? faces[faceId] : undefined;
     models[id] = {
-      name: m.name, tier: m.tier,
+      ...(face ? { name: rowName(face.street, face.title, faceId) } : splitModelName(m.name)), tier: m.tier,
       links: defined([
         m.tier === 'chunk' ? link('View the chunk', `street-chunks.html?only=${encodeURIComponent(id)}`, chunks.has(id)) : undefined,
         m.tier === 'chunk' && surveyChunk ? link('Street survey entry', `street-surveys.html#${encodeURIComponent(id)}`) : undefined,

@@ -243,13 +243,13 @@ class Bed {
     for (let r = 0; r + 1 < rows.length; r++) for (let k = 0; k < 8; k++) {
       const lo = ring(...rows[r]), hi = ring(...rows[r + 1]), j = (k + 1) % 8, long = Math.hypot((lo[j][0] - lo[k][0]) * m[0], (lo[j][1] - lo[k][1]) * m[1]), across = Math.max(1, Math.round(long / LEAF_M)), part = Math.min(1, long / across / LEAF_M);
       const out = k % 2 ? [0, 1].map(q => (lo[k][q] + lo[j][q]) / 2 * m[q]) : [[0, -1], [1, 0], [0, 1], [-1, 0]][k / 2], n = unit([out[0], out[1], r === 2 ? 1 : 0.25]), at = (a: V3, b: V3, t: number) => a.map((v, i) => v + (b[i] - v) * t) as V3, u = 0.5 * (1 - part);
-      for (let q = 0; q < across; q++) wall([at(lo[k], lo[j], q / across), at(lo[k], lo[j], (q + 1) / across), at(hi[k], hi[j], (q + 1) / across), at(hi[k], hi[j], q / across)], n, v => LIGHT * (0.42 + 0.42 * v[2] / hz), photoUv('mass', u, 1 - u, ...strip(r)));
+      for (let q = 0; q < across; q++) wall([at(lo[k], lo[j], q / across), at(lo[k], lo[j], (q + 1) / across), at(hi[k], hi[j], (q + 1) / across), at(hi[k], hi[j], q / across)], n, v => LIGHT * (0.6 + 0.24 * v[2] / hz), photoUv('mass', u, 1 - u, ...strip(r)));
     }
     const nx = Math.max(1, Math.round(2 * hx * m[0] / LEAF_M)), ny = Math.max(1, Math.round(2 * hy * m[1] / LEAF_M)), ex = hx - BEVEL_M * 0.8 / m[0], ey = hy - BEVEL_M * 0.8 / m[1];
     for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) { const c = (a: number, b: number): V3 => [ex * (2 * a / nx - 1), ey * (2 * b / ny - 1), hz]; wall([c(i, j), c(i + 1, j), c(i + 1, j + 1), c(i, j + 1)], [0, 0, 1], () => LIGHT * 0.95, photoUv('mass')); }
     const X = 2 * hx * m[0], Y = 2 * hy * m[1], Z = hz * m[2], ends = o.ends ?? 1, low = o.hangs ? 0.02 : 1.61 * o.size - 0.045, clump = () => o.size * (0.86 + 0.28 * rnd()), card = (at: V3, out: V3, up: V3, light: number, warm: number, normal: V3) => this.pic('tuft', at, out, up, clump(), clump(), light, own, m, warm, normal, tint);
     for (const f of [{ n: [0, 1, 0], u: [1, 0, 0], at: [0, hy, 0], w: X, many: 1 }, { n: [0, -1, 0], u: [1, 0, 0], at: [0, -hy, 0], w: X, many: 1 }, { n: [1, 0, 0], u: [0, 1, 0], at: [hx, 0, 0], w: Y, many: ends }, { n: [-1, 0, 0], u: [0, 1, 0], at: [-hx, 0, 0], w: Y, many: ends }]) for (let i = 0, n = Math.round(f.w * Z * f.many / o.every); i < n; i++) {
-      const a = ((i + 0.5) / n - 0.5) * f.w * 0.98, h = low + ((i * 0.618) % 1) * (Z * 0.96 + 0.02 - low), t = h / Z, at = [0, 1, 2].map(k => f.at[k] + (f.u[k] * a + f.n[k] * 0.015) / m[k] + (k === 2 ? h / m[2] : 0)) as V3, light = LIGHT * (0.55 + 0.45 * t) * (0.85 + 0.3 * rnd()), warm = 0.94 + 0.12 * rnd(), lean = (rnd() - 0.5) * 0.9;
+      const a = ((i + 0.5) / n - 0.5) * f.w * 0.98, h = low + ((i * 0.618) % 1) ** 1.25 * (Z * 0.96 + 0.02 - low), t = h / Z, at = [0, 1, 2].map(k => f.at[k] + (f.u[k] * a + f.n[k] * 0.015) / m[k] + (k === 2 ? h / m[2] : 0)) as V3, light = LIGHT * (0.65 + 0.35 * t) * (0.85 + 0.3 * rnd()), warm = 0.94 + 0.12 * rnd(), lean = (rnd() - 0.5) * 0.9;
       card(at, [f.n[0] + f.u[0] * lean, f.n[1] + f.u[1] * lean, 0.1 + 0.5 * rnd()], [rnd() - 0.5, rnd() - 0.5, rnd() - 0.3], light, warm, [f.n[0], f.n[1], 0.35 + 0.5 * t]);
     }
     for (let i = 0, n = Math.round(X * Y / (o.every * 1.4)); i < n; i++) {
@@ -258,13 +258,58 @@ class Bed {
     }
     return this;
   }
-  /** A round clump of geraniums, middle `at`, half sizes `r` in metres: leaves all round, heads on their stems over the upper half. No `heads`: a small-leaved shrub. */
-  geraniums(at: V3, r: V3, leaves: number, heads: number, head: number, colour: string): this {
-    let seed = 17 + Math.round(at[0] * 100); const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; }, one: V3 = [1, 1, 1], tint = lin(colour);
+  /** A round clump of geraniums, middle `at`, half sizes `r` in metres: leaves all round, heads on their stems over the upper half, in `colour` or, without one, in the plant's own. No `heads`: a small-leaved shrub. */
+  geraniums(at: V3, r: V3, leaves: number, heads: number, head: number, colour: string | null): this {
+    let seed = 17 + Math.round(at[0] * 100); const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; }, one: V3 = [1, 1, 1], tint = colour ? lin(colour) : one;
     const ball = (i: number, n: number, low: number): V3 => { const h = Math.max(low, Math.min(0.97, low + (0.97 - low) * (i + 0.5) / n + 0.14 * (rnd() - 0.5))), a = i * 2.39996 + 0.7 * (rnd() - 0.5), w = Math.sqrt(1 - h * h); return [Math.cos(a) * w, Math.sin(a) * w, h]; }, place = (d: V3, k: number, low = 0) => [0, 1, 2].map(q => Math.max(q === 2 ? low : -Infinity, at[q] + d[q] * r[q] * k)) as V3;
     const leaf = 1.5 * Math.sqrt(r[0] * r[1] * 3 / leaves);
     for (let i = 0; i < leaves; i++) { const d = ball(i, leaves, -0.55); this.pic(heads ? 'geran' : 'tuft', place(d, heads ? 0.86 : 0.8 + 0.25 * rnd(), leaf * 1.5), [d[0], d[1], d[2] + 0.35], [rnd() - 0.5, rnd() - 0.5, 1], leaf * (0.85 + 0.3 * rnd()), leaf * (0.85 + 0.3 * rnd()), (heads ? 0.72 : 1.25) * (0.72 + 0.4 * d[2]), 1, one, 1, [d[0], d[1], d[2] + 0.5]); }
-    for (let i = 0; i < heads; i++) { const d = ball(i, heads, -0.05), s = head * (0.8 + 0.45 * rnd()); this.pic(i % 2 ? 'head' : 'head2', place(d, 1.02 + 0.14 * rnd()), [d[0], d[1], d[2] * 0.5 + 0.2], [(rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5, 1], s, s * 0.9, 1.15 + 0.3 * rnd(), 1, one, 1, [d[0], d[1], d[2] + 0.7], tint); }
+    for (let i = 0; i < heads; i++) { const d = ball(i, heads, -0.05), s = head * (0.8 + 0.45 * rnd()); this.pic(i % 2 ? 'head' : 'head2', place(d, 1.02 + 0.14 * rnd()), [d[0], d[1], d[2] * 0.5 + 0.2], [(rnd() - 0.5) * 0.5, (rnd() - 0.5) * 0.5, 1], s, s * 0.9, 1.15 + 0.3 * rnd(), colour ? 1 : 0, one, 1, [d[0], d[1], d[2] + 0.7], tint); }
+    return this;
+  }
+  /**
+   * A clipped ball of the hedge's photographed leaves, half sizes `r` metres round `at`, `m` metres a unit: closed all round, with loose
+   * clumps over it so that its outline is leaves. `leaf`: metres a picture covers on the body. `own` under 1: part of the tint comes through.
+   */
+  ball(at: V3, r: V3, m: V3, o: { sides: number; clumps: number; size: number; leaf: number; own: number }): this {
+    let seed = 37; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    const LIGHT = 1.45, tint = HEDGE_MEAN.map(v => 1 / (o.own + (1 - o.own) * v)) as V3, place = (d: V3, k: number) => d.map((v, q) => (at[q] + v * r[q] * k) / m[q]) as V3;
+    const lit = (h: number) => LIGHT * (0.78 + 0.34 * h), rings = [-0.92, -0.45, 0.1, 0.62, 1], turn = (k: number, h: number): V3 => { const a = k / o.sides * Math.PI * 2, w = Math.sqrt(1 - h * h); return [Math.cos(a) * w, Math.sin(a) * w, h]; };
+    const part = Math.min(1, 2 * Math.PI * r[0] / o.sides / o.leaf);
+    for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k < o.sides; k++) {
+      const d = [turn(k, rings[i]), turn(k + 1, rings[i]), turn(k + 1, rings[i + 1]), turn(k, rings[i + 1])], u = rnd() * (1 - part), v = rnd() * (1 - part), first = this.m.bark.length;
+      this.put(d.map(q => place(q, 0.93)), d.map(q => [q[0], q[1], q[2] + 0.35] as V3), d.map(q => tint.map(t => t * lit(q[2]) * 0.82) as V3), photoUv('mass', u, u + part, v, v + part), i + 2 === rings.length ? [0, 1, 2] : [0, 1, 2, 0, 2, 3]); this.m.bark.fill(o.own, first);
+    }
+    for (let i = 0; i < o.clumps; i++) {
+      const h = Math.max(-0.8, Math.min(0.97, -0.8 + 1.77 * (i + 0.5) / o.clumps + 0.1 * (rnd() - 0.5))), d = turn((i * 0.618034 + 0.05 * rnd()) * o.sides, h), size = o.size * (0.85 + 0.3 * rnd()), tilt = () => 0.5 * (rnd() - 0.5);
+      this.pic('tuft', place(d, 0.93 + 0.05 * rnd()), [d[0] + tilt(), d[1] + tilt(), d[2] + 0.2 + tilt()], [rnd() - 0.5, rnd() - 0.5, rnd() - 0.2], size, size, lit(h) * (0.9 + 0.3 * rnd()), o.own, m, 0.95 + 0.14 * rnd(), [d[0], d[1], d[2] + 0.4], tint);
+    }
+    return this;
+  }
+  /**
+   * What grows in a café's trough besides a clipped hedge, metres round the middle of its rim: feather grass with olive sprigs at its foot (`grass`),
+   * or a loose row of small olives and bays (`olive`). As at Jack Dish, Slotermeer, and on the corner of the Eerste Oosterparkstraat, photos of 2025.
+   */
+  trough(kind: 'grass' | 'olive'): this {
+    let seed = 53; const rnd = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    const straw = lin('#9ba274'), greens = ['#7d9070', '#6d8a52', '#8a9a78'].map(lin), leafy = (at: V3, out: V3, size: number, light: number, g: V3) => {
+      const n = unit(out), u = unit([n[1], -n[0], 0.001]), v: V3 = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]], t = rnd() * 6.28;
+      const c = (a: number, b: number): V3 => { const p = a * Math.cos(t) - b * Math.sin(t), q = a * Math.sin(t) + b * Math.cos(t); return [0, 1, 2].map(k => at[k] + size * (u[k] * p + v[k] * q)) as V3; };
+      this.card([c(-1, -1), c(1, -1), c(1, 1), c(-1, 1)], unit([n[0], n[1], n[2] + 0.45]), g.map((w, k) => w * COVER[k] * light) as V3, sprigUv('small'), 1);
+    };
+    // Loose round bushes side by side, each on a dark body so that no gap shows the street behind.
+    const bush = (x: number, r: number, high: number, count: number, size: number, g: V3) => {
+      this.core([x, 0, high * 0.35], [r * 0.8, r * 0.7, high * 0.5], '#4d6238', 0.5, 6, 'small');
+      for (let i = 0; i < count; i++) { const h = -0.35 + 1.32 * (i + 0.5) / count, a = i * 2.39996 + x * 9, w = Math.sqrt(1 - h * h), d: V3 = [Math.cos(a) * w, Math.sin(a) * w, h], k = 0.82 + 0.22 * rnd(); leafy([x + d[0] * r * k, d[1] * r * 0.85 * k, Math.max(0.01, high * (0.42 + 0.5 * h * k))], [d[0], d[1], d[2] + 0.25], size * (0.8 + 0.4 * rnd()), 0.75 + 0.4 * h, g); }
+    };
+    if (kind === 'olive') { [[-0.36, 0.17, 0.36], [-0.12, 0.2, 0.5], [0.14, 0.18, 0.38], [0.36, 0.17, 0.46]].forEach(([x, r, h], i) => (i % 2 ? bush(x, r, h, 30, 0.085, greens[i % 3]) : this.ball([x, 0, h * 0.42], [r, r * 0.85, h * 0.56], [1, 1, 1], { sides: 6, clumps: 34, size: 0.07, leaf: 0.17, own: 1 }))); return this; }
+    [-0.4, -0.15, 0.15, 0.4].forEach((x, i) => bush(x, 0.14, 0.17, 10, 0.075, greens[i % 3]));
+    for (let i = 0; i < 27; i++) {
+      // Three tussocks a trough, each blades leaning out all round.
+      const x0 = -0.3 + 0.3 * (i % 3), a = i * 2.39996, r = 0.05 * rnd(), lean = 0.16 + 0.2 * rnd(), high = 0.4 + 0.14 * rnd(), half = 0.15, c = Math.cos(a), q = Math.sin(a), k0 = 0.75 + 0.4 * rnd();
+      const at = (k: number, h: number): V3 => [x0 + c * (r + lean * h) - q * k * half, q * 0.7 * (r + lean * h) + c * k * half, 0.01 + h * high];
+      const first = this.m.bark.length; this.put([at(-1, 0), at(1, 0), at(1, 1), at(-1, 1)], Array(4).fill([c * 0.4, q * 0.4, 1]), [0.7, 0.7, 1.25, 1.25].map(k => straw.map((w, j) => w * COVER[j] * k * k0) as V3), sprigUv('blades'), [0, 1, 2, 0, 2, 3], true); this.m.bark.fill(1, first);
+    }
     return this;
   }
   /** Grass in its own colours, foot on z. */
@@ -289,7 +334,9 @@ const BUILD: Partial<Record<GreenModelId, (b: Bed, lo: boolean) => void>> = {
   'shrub-tall': (b, lo) => { b.hard('shrub-tall', lo); [[-0.12, 0.42, 0.28], [0.16, 0.72, 0.32], [-0.16, 1.05, 0.34], [0.14, 1.36, 0.3]].forEach(([x, z, r], i) => b.core([x, 0.22, z], [r * 0.9, 0.16, r * 0.9], WALL_GREENS[i % 2], 0.55, lo ? 5 : 7, 'lobed').wall([x, 0.22, z], r, 0.26, WALL_GREENS[i % 2], lo ? 3 : 12, lo ? 0.28 : 0.18, i, 0.06)); },
   'shrub-big': (b, lo) => { for (const [x, y, z, r, g] of [[-0.5, 0.05, 0.62, 0.74, GREEN.lime], [0.45, -0.1, 0.72, 0.8, GREEN.mid]] as const) b.core([x, y, z * 0.95], [r * 0.7, r * 0.65, r * 0.65], g).grow(BUSH, [x, y, z], [r, r * 0.92, r * 0.88], g, { keep: lo ? 9 : 1, card: lo ? 2.2 : 1, turn: x }); },
   'pot-flowers': (b, lo) => { b.hard('pot-flowers', lo).core([0, 0.24, 0.38], [0.17, 0.15, 0.14], GREEN.deep).geraniums([0, 0.25, 0.44], [0.25, 0.22, 0.2], lo ? 8 : 26, lo ? 12 : 46, lo ? 0.085 : 0.046, '#c4283a'); },
-  'pot-tree': (b, lo) => { b.hard('pot-tree', lo).core([0.02, 0.32, 1.6], [0.3, 0.22, 0.42], GREEN.deep).grow(BUSH, [0.02, 0.33, 1.62], [0.48, 0.36, 0.64], GREEN.deep, { keep: lo ? 8 : 1, card: lo ? 2 : 1 }); },
+  // An olive or bay on a stem, and a clipped cone, at shop doors: the hedge's leaves, as every plant in a pot (`ball`).
+  'pot-tree': (b, lo) => { b.hard('pot-tree', lo).ball([0.02, 0.33, 1.6], [0.42, 0.33, 0.56], [1, 1, 1], lo ? { sides: 5, clumps: 18, size: 0.17, leaf: 0.5, own: 1 } : { sides: 8, clumps: 110, size: 0.085, leaf: 0.2, own: 1 }); },
+  'pot-conifer': (b, lo) => { b.hard('pot-conifer', lo); for (let i = 0; i < 3; i++) b.ball([0, 0.29, 0.62 + i * 0.27], [0.25 - i * 0.07, 0.22 - i * 0.06, 0.24], [1, 1, 1], lo ? { sides: 5, clumps: 7, size: 0.12, leaf: 0.4, own: 1 } : { sides: 7, clumps: 34, size: 0.065, leaf: 0.18, own: 1 }); },
   'pot-bamboo': (b, lo) => { b.hard('pot-bamboo', lo).blades(BLADES, [0, 0.29, 0.38], 0.34, 1.25, lo ? 2 : 1).grow(BUSH, [0, 0.3, 1.05], [0.36, 0.28, 0.6], GREEN.lime, { keep: lo ? 14 : 4, card: lo ? 2 : 1.1 }); },
   'grass-plume': (b, lo) => { b.blades(GRASS, [0, 0.35, 0], 0.5, 1.2, lo ? 3 : 1); },
   'climber-up': (b, lo) => climb(b, lo, false), 'climber-rose': (b, lo) => climb(b, lo, true),
@@ -362,16 +409,21 @@ for (const id of PLANT_MODELS) for (const lod of ['near', 'mid'] as const) {
   }
   meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, plantMesh(id, lod).triangles);
 }
-// Plants in pots (freePlants/housePlants.ts, modelPlants.ts).
-for (const id of ['mound', 'flower'] as const) for (const lod of id === 'mound' ? (['near', 'mid'] as const) : (['near'] as const)) {
-  const flower = id === 'flower', b = new Bed(flower ? 1 : 0), far = lod === 'mid', leaf = lin('#7f9c5e').map((v, k) => v * COVER[k]) as V3;
-  b.core([0, 0, 0.36], [0.36, 0.36, 0.42], GREEN.mid, 0.46, far ? 5 : 8, 'small').cover(['small', 'lobed'], far ? 14 : 44, far ? 0.27 : 0.17, 0.9, far ? 3 : 10, flower ? 1 : 0, flower ? leaf : COVER);
-  if (flower) b.heads(26, 0.07, 1);
-  meshes.set(`plant-${id}/${lod}`, b.m); line(`plant-${id}/${lod}`, b.m.index.length / 3, 0);
+// Plants in pots (freePlants/housePlants.ts, modelPlants.ts), 1 wide and 1 high: a clipped ball of box or bay, or a round clump of geraniums. Drawn for a
+// pot half a metre wide; `mid` for the many small ones at shop doors.
+const POT: V3 = [0.5, 0.5, 0.5];
+for (const lod of ['near', 'mid'] as const) {
+  const far = lod === 'mid', b = new Bed().ball([0, 0, 0.24], [0.235, 0.235, 0.245], POT, far ? { sides: 7, clumps: 40, size: 0.058, leaf: 0.14, own: 0.6 } : { sides: 8, clumps: 80, size: 0.05, leaf: 0.13, own: 0.6 });
+  meshes.set(`plant-mound/${lod}`, b.m); line(`plant-mound/${lod}`, b.m.index.length / 3, 0);
+}
+for (const [id, leaves, heads, size, low] of [['plant-flower/near', 26, 40, 0.085, 0.42], ['table-flower/near', 14, 26, 0.1, 0.42]] as const) {
+  const b = new Bed().core([0, 0, low], [0.3, 0.3, 0.32], GREEN.deep, 0.3, 5).geraniums([0, 0, low + 0.04], [0.46, 0.46, 0.46], leaves, heads, size, null);
+  meshes.set(id, b.m); line(id, b.m.index.length / 3, 0);
 }
 
 // The hedge of a café planter (engine/terraceLayer.ts), 0.95 x 0.45 x 0.46 m, seen from close by.
 { const b = new Bed().hedge(0.5, 0.48, 0.98, [0.95, 0.45, 0.46], { every: 0.0085, size: 0.072, hangs: true }); meshes.set('cafe-hedge/near', b.m); line('cafe-hedge/near', b.m.index.length / 3, 12); }
+for (const kind of ['grass', 'olive'] as const) { const b = new Bed().trough(kind); meshes.set(`cafe-${kind}/near`, b.m); line(`cafe-${kind}/near`, b.m.index.length / 3, 12); }
 
 const W = 1024, H = W / 2, px = Buffer.alloc(W * W * 4);
 for (const [name, [cx, cy]] of Object.entries(CELLS)) {

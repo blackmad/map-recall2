@@ -1,5 +1,5 @@
 /**
- * Pieces of a registered outline that aerial photos show were taken down, or never stood in any photo: no model should draw a wall there, so
+ * Pieces of a registered outline that aerial or street photos show were taken down, or never stood in any photo: no model should draw a wall there, so
  * check:missing-fronts leaves out exactly that piece. Each has its dates and evidence, and covers one spot: another hole
  * in the same building, or a longer one, still fails. Pure: the check and the tests read it.
  */

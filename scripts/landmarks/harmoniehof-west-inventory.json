@@ -30,7 +30,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_08-09-56_00252",
-     "how": "columns() on each outer front; white casements with shallow top lights (transom at 0.83) and 9 cm bars in an 11 cm frame, cut into the shell walls with 16 cm reveals"
+     "how": "white two-, three- and four-light casements in cut openings, each front laid out from its own rectified panorama of July 2025"
     },
     {
      "id": "attic-hexagons",
@@ -40,9 +40,9 @@
       0.8,
       0.8
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-09-29_08-09-56_00252",
-     "how": "a small set-in window beside every column, every other one with a white six-sided surround (polyRing)"
+     "how": "squares beside six-sided windows cut through the wall in white six-sided surrounds"
     },
     {
      "id": "stair-lights",
@@ -54,7 +54,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_08-09-56_00252",
-     "how": "an 8-pane opening from 0.25 to 0.8 of the eaves in every third column, white diamonds at both ends"
+     "how": "white strip with three stacks of small panes between pointed ends, from the first floor to the attic"
     },
     {
      "id": "paired-doors",
@@ -66,7 +66,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_08-09-56_00252",
-     "how": "paired dark doors in a 12 cm white frame with a broad white middle bar under each stair light, from 0.2 m (clear of the plinth band); the door bay slides up to 1 m to clear a 3DBAG seam (doorNudge); a brick step"
+     "how": "paired black doors in a white frame, single ones where the photos show one"
     },
     {
      "id": "hoist-beams",
@@ -78,7 +78,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_08-09-56_00252",
-     "how": "a grey beam 70 cm proud over every door bay"
+     "how": "grey beams over the attic windows"
     },
     {
      "id": "roof-edge",
@@ -90,7 +90,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_08-09-56_00252",
-     "how": "two bands: brick 8 cm and grey coping 14 cm proud"
+     "how": "thin grey projecting edge on small brick consoles"
     },
     {
      "id": "dark-plinth",
@@ -102,7 +102,19 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-09-29_08-09-56_00252",
-     "how": "a dark band 8 cm proud to 0.6 m, broken at the doors"
+     "how": "darker brick foot, 0.42 m"
+    },
+    {
+     "id": "outside-stairs",
+     "kind": "other",
+     "where": "Daniel de Langestraat: set-back parts with outside stairs to arched porches, ground-floor blocks with brick balconies",
+     "approxSizeM": [
+      11,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-30_09-27-21_00027",
+     "how": "perrons, flights with stone copings, arches, balconies with brick balusters"
     }
    ]
   },
@@ -123,9 +135,9 @@
       3,
       15
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-30_09-27-21_00029",
-     "how": "the 3DBAG outline facets carry it; no extra rounding"
+     "how": "the canted corners and bays of the BAG outline, bays with their own windows"
     },
     {
      "id": "ivy",
