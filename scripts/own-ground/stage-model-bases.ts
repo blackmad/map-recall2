@@ -169,6 +169,10 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'jav-94-96': { lift: -0.09, gx: 0.0114, gy: 0 },
   'jav-95': { lift: 0.32, gx: -0.0048, gy: 0 },
   'jav-98-114': { lift: 0.1, gx: 0.0004, gy: 0 },
+  // y = 0 is 0.83 m under NAP, on the court; the anchor lies on the raised square over the car park
+  'bos-en-lommerplein-73-175': { lift: -4.59, gx: 0, gy: 0 },
+  // y = 0 is the floor of the car park, in the drive its anchor lies in: level with it, whatever the garden above does
+  'rode-kruisstraat-2': { lift: 0, gx: 0, gy: 0 },
   'raamgracht-4-6': { lift: 0.5, gx: -0.0125, gy: 0.0022 },
   'weteringschans-24': { lift: 0.14, gx: 0.0054, gy: -0.0042 },
   'stadhouderskade-7': { lift: 0.06, gx: 0.0018, gy: 0.0106 },

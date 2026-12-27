@@ -1,0 +1,26 @@
+{
+  "pic": "2026-12-27-rode-hoed-after",
+  "sha": "ac2d8c6b450802d0",
+  "at": "52.377238,4.887634,297",
+  "photo": "2021, 0 m away",
+  "faults": [
+    {
+      "kind": "off centre",
+      "where": "grey-brown-tall (9-21 % from the left)",
+      "what": "2 % of the front is wall left of the windows, 17 % right; the photo has them centred",
+      "answer": "known: a neighbouring house this change does not touch; listed in TODO, weak-model pass"
+    },
+    {
+      "kind": "window count",
+      "where": "euro-business-center (21-30 % from the left)",
+      "what": "3 windows side by side, the photo has 2",
+      "answer": "known: a neighbouring house this change does not touch; listed in TODO, weak-model pass"
+    },
+    {
+      "kind": "wrong use",
+      "where": "euro-business-center (21-30 % from the left)",
+      "what": "game: shelves and framed pictures (office/shop) (\"EURO BUSINESS CENTER\"); photo: home",
+      "answer": "known: a neighbouring house this change does not touch; listed in TODO, weak-model pass"
+    }
+  ]
+}
