@@ -3,6 +3,35 @@
   "notes": [
 {
  "date": "2026-12-27",
+ "title": "White houses with stone balconies on the Sarphatistraat",
+ "text": "Eleven town houses at Sarphatistraat 16 to 36 are modelled from street photos: white plaster with panels of brick, stone balconies on carved brackets, tall arched doors and windows, and hoisting beams over the cornice. The shops at 18 and 32 are open.",
+ "where": [
+  4.9063,
+  52.3607
+ ],
+ "images": [
+  {
+   "src": "whats-new/2026-12-27-sarphatistraat-white-before.jpg",
+   "alt": "The corner of the Sarphatistraat and the Spinozastraat as brick houses, before",
+   "caption": "Sarphatistraat 32 — Before",
+   "guard": {
+    "target": [
+     0.17,
+     0.0,
+     0.7,
+     0.46
+    ]
+   }
+  },
+  {
+   "src": "whats-new/2026-12-27-sarphatistraat-white-after.jpg",
+   "alt": "The corner house and its row in white plaster with brick panels and dark window frames",
+   "caption": "Sarphatistraat 32 — After"
+  }
+ ]
+},
+{
+ "date": "2026-12-27",
  "title": "The green corner turret on the Vijzelstraat",
  "text": "Seven busy corners look like themselves now, modelled from street photos with their shops still open: the turret at Vijzelstraat 105-111, Hotel Albus, Leidsestraat 2, record shop Concerto, both corners at the Singel lock (Nieuwendijk 1 and Haarlemmerstraat 1) and the row at Haarlemmerdijk 95-113.",
  "where": [

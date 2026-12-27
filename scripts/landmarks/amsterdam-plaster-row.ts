@@ -7,7 +7,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
-import {archRing, blockBody, brickFront, downpipe, hip, holeRing, mansard, Pen, rect, reveal, sashWindow, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archRing, blockBody, brickFront, downpipe, hip, holeRing, mansard, Pen, rect, reveal, type Col, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import type {Floor} from './clercq-84-builder';
 import {ground, type Ground} from './clercq-95-builder';
 import {STONE, TRIM} from './amsterdam-1910-row';
@@ -86,13 +86,22 @@ export const hoistDormer = (t: number, w: number, y0: number, y1: number, top: '
   if (beam) p.box(t - 0.07, t + 0.07, y1 + rise - 0.24, y1 + rise - 0.06, 0, 0.95, TRIM);
 };
 
+/** A tall window as these houses have it: thin frames round large panes, a transom under the top light, two casements below it. Adds its hole. */
+export function tallWindow(p: Pen, holes: Pt[][], k: Look, {t, w, sill, head, rise = 0}: {t: number; w: number; sill: number; head: number; rise?: number}) {
+  const D = 0.09, a = t - w / 2, z = t + w / 2, tr = head - (head - sill) * 0.29;
+  const edge = (i: number): Pt[] => rise ? holeRing({t, w: w - i * 2, sill: sill + i, spring: head, crown: head + rise - i}) : rect(a + i, z - i, sill + i, head - i);
+  holes.push(edge(0)); p.slab(edge(0), -D - 0.07, -D, k.frame, [edge(0.055)], {rim: false}); p.face(edge(0.045), [], -D - 0.05, k.glass);
+  p.box(a + 0.05, z - 0.05, tr - 0.035, tr + 0.035, -D - 0.06, -D + 0.015, k.frame);
+  if (head - sill > 1.4) p.box(t - 0.028, t + 0.028, sill + 0.05, tr - 0.035, -D - 0.06, -D, k.frame);
+  p.box(a - 0.06, z + 0.06, sill - 0.13, sill, -D, 0.07, k.sill);
+}
+
 /* The ground storey. Its openings are drawn here, not by the row kit, for their own frames, heights and arches. */
 export interface Low {t: number; w?: number; y0?: number; y1?: number; /** how far its arch rises, 0 for a square one */ rise?: number; /** a door of this colour */ leaf?: Col; /** no white band round it */ plain?: boolean; k?: Look}
 /** Windows and doors under shallow arches: hand `open` on as the ground storey's `open`, `draw` as one of the pieces. */
 export function lowOpenings(list: Low[], k: Look = PLASTER, wall: Col = k.wall): {open: Pt[][]; draw: Piece; gaps: Gap[]} {
   const open: Pt[][] = [], gaps = list.map(({t, w = 1.15, y0 = 2.0, y1 = 4.5}): Gap => [t, w + 0.36, y0 - 0.14, y1 + 0.3]);
-  return {open, gaps, draw: p => { for (const {t, w = 1.15, y0 = 2.0, y1 = 4.5, rise = 0.17, leaf, plain, k: base = k} of list) {
-    const own: Look = {...base, wall: base.frame}; // the head under the arch belongs to the window
+  return {open, gaps, draw: p => { for (const {t, w = 1.15, y0 = 2.0, y1 = 4.5, rise = 0.17, leaf, plain, k: own = k} of list) {
     const a = t - w / 2, z = t + w / 2, spring = y1 - rise, tr = y0 + (y1 - y0) * 0.76;
     if (leaf) { const light = (in_: number): Pt[] => rise ? holeRing({t, w: w - in_ * 2, sill: tr + 0.06 + in_, spring, crown: y1 - in_}) : rect(a + in_, z - in_, tr + 0.06 + in_, y1 - in_);
       p.slab(light(0), -0.22, -0.12, own.frame, [light(0.07)], {rim: false}); p.face(light(0.05), [], -0.19, own.glass); // one pane over the door, to its arch
@@ -100,7 +109,7 @@ export function lowOpenings(list: Low[], k: Look = PLASTER, wall: Col = k.wall):
       p.slab(rect(a, z, y0, tr), -0.24, -0.12, own.frame, [rect(a + 0.07, z - 0.07, y0 + 0.02, tr - 0.06)], {rim: false}); p.face(rect(a + 0.06, z - 0.06, y0, tr - 0.05), [], -0.2, leaf);
       const m = (y0 + tr) / 2; for (const [u, v] of [[y0 + 0.22, m - 0.12], [m + 0.05, tr - 0.22]]) for (const s of w > 0.95 ? [[a + 0.16, t - 0.06], [t + 0.06, z - 0.16]] : [[a + 0.16, z - 0.16]]) p.slab(rect(s[0], s[1], u, v), -0.2, -0.165, leaf, [rect(s[0] + 0.07, s[1] - 0.07, u + 0.07, v - 0.07)]);
       p.box(a, z, tr - 0.06, tr + 0.06, -0.24, -0.06, TRIM); for (let y = y0; y > 0.05; y -= 0.2) p.box(a, z, 0, y, -0.24, 0.02 + (y0 - y) * 1.3, STONE);
-    } else { sashWindow(p, open, own, {t, w, sill: y0, head: spring - 0.04, rise, ring: {th: 0.01}}); }
+    } else { tallWindow(p, open, own, {t, w, sill: y0, head: spring, rise}); }
     reveal(p, open[open.length - 1], 0.24, wall);
     if (plain) continue;
     const foot = leaf ? y0 : y0 + 0.001; for (const s of [a - 0.16, z]) p.box(s, s + 0.16, foot, spring, 0, 0.06, TRIM);
@@ -121,7 +130,7 @@ export const archHead = (ts: Pt[], spring: number, crownAt: number): Piece => p 
 export interface PlasterFront {k?: Look; S: Floor[]; /** the middles of its windows, their width, and the floors they stand on */ bays: {t: number; w: number; floors?: number[]}[]; foot: number; slope: Slope; low: Low[]; /** the wall of the ground storey */ wall?: Col; /** live shop fronts, exactly as wide as given */ shops?: Ground['shops']; street?: string; pieces: Piece; pipe?: number; ends?: Pt}
 export function plasterFront(b: BuildingTools, a: P2, z: P2, o: PlasterFront) {
   const p = new Pen(b, {a, b: z}), W = Math.hypot(z[0] - a[0], z[1] - a[1]), k = o.k ?? PLASTER, wall = o.wall ?? k.wall, holes: Pt[][] = [], low = lowOpenings(o.low, k, wall), e = o.slope.eaves, [e0, e1] = o.ends ?? [0, 0];
-  for (const c of o.bays) for (const [i, s] of o.S.entries()) if (!c.floors || c.floors.includes(i)) sashWindow(p, holes, k, {t: c.t, w: c.w, sill: s.sill, head: s.head, rise: 0, gap: 0});
+  for (const c of o.bays) for (const [i, s] of o.S.entries()) if (!c.floors || c.floors.includes(i)) tallWindow(p, holes, k, {t: c.t, w: c.w, sill: s.sill, head: s.head});
   brickFront(p, k, rect(0, W, o.foot, e), holes);
   low.draw(p, W); o.pieces(p, W);
   ground(p, W, {open: low.open, wall, foot: o.foot, ...(o.shops ? {shops: o.shops, street: o.street, piers: true} : {})});

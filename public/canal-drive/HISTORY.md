@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Sarphatistraat 16-36, plastered town houses from a kit (2026-12-27)
+
+- **Why:** David, 27 December, on a picture with only the wall colour changed: "what would it take to get these houses modeled right? does this neighborhood need looks/kits or custom modeling?"
+- **Kit:** `amsterdam-plaster-row.ts`: stone balcony on carved brackets, panels of brick in the plaster, courses of blocks, moulded window frames with hoods, a cornice that steps forward, hoist dormers, windows and doors under
+  shallow arches, `footings` for a yard lower than the street. `sarphatistraat-16-builder.ts` lists what each house has: models `sar-16-22`, `sar-24-32`, `sar-34-36`.
+- **Windows:** the first pictures drew "windows too small, color too cream" (David). The openings were right within 0.1 m; `sashWindow`'s frames took a quarter of the width. `tallWindow` has frames of 5.5 cm and a middle bar.
+- **Colour:** plaster draws about 0.87 / 0.84 / 0.78 (red, green, blue) of its measured colour in the game's light, so white plaster is written as `#f2f6fe`. A brown or cream number read off a photo comes out cream.
+- **Guessed:** no photo shows the backs of nos. 16-32 or the west side of no. 16 beyond 16 m.
+- **Shops:** live bays at nos. 18 and 32, the project coordinator's choice, told to David; to undo, take both ids out of `scripts/retail-bays/allow.json`. No. 16 (Les Visages) has ordinary windows, no bay.
+- **Next:** 1,006 photos of old houses without a model in 45 streets nearby were sorted: 112 plastered and roughly 230 brick ones with white mouldings fit this kit.
+
 ## Seven much-seen corners against their photos (2026-12-27)
 
 - **Why:** the last seven of the 17 models a recount found plainly wrong in the game. All hold live shops; David kept them open on a card (27 December, these seven only).
