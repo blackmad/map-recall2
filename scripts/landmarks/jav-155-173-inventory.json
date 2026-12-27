@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "jav-155-173",
+ "pand": "0363100012099338",
+ "brief": "scripts/landmarks/java-2-builder.ts",
+ "signature": [
+  "street-gables",
+  "slim-pairs",
+  "wide-balcony-doors",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 193,
+   "lengthM": 55.7,
+   "centre": [
+    4.9408254,
+    52.3637818
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_01220",
+   "capturedAt": "2025-09-26T07:59:38Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "small pointed and square brick gables",
+     "approxSizeM": [
+      2.2,
+      2.8
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01220",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "slim-pairs",
+     "kind": "other",
+     "where": "pairs of slim windows beside balcony doors under yellow brick arches",
+     "approxSizeM": [
+      1.5,
+      1.8
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01220",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "wide-balcony-doors",
+     "kind": "other",
+     "where": "wide balcony doors in three lights beside one window",
+     "approxSizeM": [
+      2.1,
+      2
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01220",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01220",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-09-26_07-29-39_01220",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}
