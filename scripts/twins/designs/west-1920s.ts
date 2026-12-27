@@ -8,7 +8,7 @@ const foot = (h: House, y: number, gaps: Pt[], c: 'concrete' | 'greyBrick' = PLI
 
 /** 1925: red brick, a canted white bay over three floors beside a window in three parts, small attic lights. */
 const redRow = (id: string, from: string, bay: boolean): Design => ({
-  id, from, W: 8.05, base: 0.75, e: 15.75, deep: 10, roof: [0.15, 0.6], tints: {brick: '#744f47', greyBrick: '#643f38', bronze: '#6a3a28', slate: '#5a5a58'},
+  id, from, W: 8.05, base: 0.75, e: 15.75, deep: 10, roof: [0.15, 0.6], tints: {brick: '#77594e', greyBrick: '#643f38', bronze: '#6a3a28', slate: '#5a5a58'},
   draw: h => {
     const S = [[4.45, 6.05], [7.42, 9.05], [10.5, 12.1]];
     for (const [a, z] of S) h.casement(5.15, 7.25, a, z, {posts: three(5.15, 7.25), bar: z - 0.5, small: 2});
