@@ -1,6 +1,7 @@
 /** Which places get a picture on their fact card, and what of the city each picture shows. */
 import fs from 'node:fs';
 import path from 'node:path';
+import { normaliseAnswer } from '../../src/canalRecall/answerPath.ts';
 
 export type LngLat = [number, number];
 
@@ -96,6 +97,22 @@ export function listPlaces(root: string): { places: Place[]; without: { id: stri
     if (!id?.startsWith('article_streets_') || !road) continue;
     const middle = middleOf((road.paths ?? [road.path ?? []]).map(line => line.map(swap)));
     if (middle) features.set(id, { kind: 'street', feature: { id, name, center: swap(middle.at) as [number, number], path: road.path, paths: road.paths } });
+  }
+  // A street or water the extract has no entry for is known by its name (`routeCardId`): the pieces of that name are its line.
+  const pieces = new Map<string, { name: string; kind: Place['kind']; paths: [number, number][][] }>();
+  const byName = (kind: Place['kind'], rows: { name: string; path?: [number, number][]; paths?: [number, number][][] }[]) => {
+    for (const row of rows) {
+      const key = `${kind}:${normaliseAnswer(row.name)}`, known = pieces.get(key) ?? { name: row.name, kind, paths: [] };
+      known.paths.push(...(row.paths ?? [row.path ?? []]));
+      pieces.set(key, known);
+    }
+  };
+  byName('street', read('streets-routing.json'));
+  byName('water', read('water.json'));
+  for (const { id } of told) {
+    const found = pieces.get(id.replace('-knowledge:', ':'));
+    const middle = found && middleOf(found.paths.map(line => line.map(swap)));
+    if (middle) features.set(id, { kind: found.kind, feature: { id, name: found.name, center: swap(middle.at) as [number, number], paths: found.paths } });
   }
   const places: Place[] = [], without: { id: string; why: string }[] = [];
   for (const { id } of told) {

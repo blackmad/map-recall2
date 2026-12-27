@@ -626,6 +626,7 @@ Free for Antigravity:
 - The Dutch opening lines (`openingNl`) are still the articles' own first sentences.
 - About 2,920 of 4,902 streets still have only their name line. About 390 are named after a person without an article found by birth and death year; the rest after places, ships, birds, plants and trades, whose articles could be read the same way (HISTORY "Streets tell who they are named after").
 - Paused to save budget: 798 titles from Dutch Wikipedia's lists of Amsterdam streets, bridges and parks are left: 137 belong to a place that already got its share, 509 were fetched but no place of ours matches their title, 152 were not fetched. List, longest streets first: `/mnt/project-files/trivia/unread-articles-20261227/still-to-read.json`; the briefs and scripts are beside it.
+- 1,040 streets and waters that got their first story on 27 Dec have a place for a card picture but no picture yet: `scripts/place-pictures/build.ts` draws what is missing (about 40 s each, `--part` splits it), then `--publish`.
 - The ride has no card for five waters with an article (Afwateringstocht, Osdorpervaart, Ringwater, Molenwetering, Tweede Molenwetering).
 - About 55 parks, markets and squares with facts are not the name of a street (Amsterdamse Bos, Beatrixpark, Museumplein, Bloemenmarkt, Albert Cuypmarkt), so no card of the ride asks for them: they need a card of their own.
 - Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
