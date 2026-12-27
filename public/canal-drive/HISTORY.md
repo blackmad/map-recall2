@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Pavements are drawn in rounder pieces (2026-12-27)
+
+- **Found:** `check:ground-spots`, Ten Katestraat (52.36733, 4.86653): 208 m2 of torn ground (limit 205) once the strip along the fronts, 61 m by half a metre, was paved.
+- **Cause:** ear clipping cuts a long narrow surface into fans of needles tens of metres long. Taking the strip into the pavement's own outline made it worse (236 m2): the needles are the pavement's.
+- **Repair** (`roadSurfaces.ts` `PAVED_ROUND`): every pavement, pedestrian street and square gets its diagonals turned (`flipThin.ts`), as the streets at canal bridges already did. The place goes to 131 m2, under what it
+  was before the strips (181), and the square's paving takes 82,600 triangles where it took 93,700.
 ## Windows and doors sit back in the wall (2026-12-27)
 
 David (27 Dec): "is the issue that the windows aren't inset enough? also it maybe looks like the balconies/grates are 100% flat?", then "doors & entryways also have depth". Both true, on every device: an ordinary house's openings were painted on the wall.

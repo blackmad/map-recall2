@@ -44,6 +44,8 @@ import earcut from 'earcut';
 import { flatten } from './parks.js';
 import { ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
 
+/** Pavements are long and narrow: ear clipping alone draws them, and the strips along the fronts, as needles tens of metres long (Ten Katestraat 52.36733, 4.86653). */
+const PAVED_ROUND: ReadonlySet<RoadClass> = new Set<RoadClass>(['foot', 'pedestrian', 'square']);
 /** The trace source of a polygon by class (sourceTrace.ts; a red rijbaan section is 'fietsstraat'). */
 const BGT_SOURCE: Record<RoadClass, GroundSource> = { carriage: 'bgtCarriage', parking: 'bgtParking', foot: 'bgtFoot', pedestrian: 'bgtPedestrian', cycle: 'bgtCycle', driveway: 'bgtDriveway', island: 'bgtIsland', berm: 'bgtBerm', verge: 'bgtVerge', square: 'bgtSquare' };
 
@@ -1214,7 +1216,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
     // The street under a canal bridge and the ground beside it (rounderNear).
-    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && (atBridge(flat) || underRailway(flat)) ? flipThin(c, q, height) : q);
+    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && (PAVED_ROUND.has(rec.c) || atBridge(flat) || underRailway(flat)) ? flipThin(c, q, height) : q);
     // Under a path up on a railway bridge the street keeps the pieces that path used to cut it into: whole, ear clipping spans it with long thin triangles.
     if (rec.h === 0 && underRailway(flat)) {
       const b = boxOfFlat(flat), over = railwayPathsOn.filter(({ box: o }) => o[0] < b[2] && o[2] > b[0] && o[1] < b[3] && o[3] > b[1]).map(l => index.ringsOf(l.k));
