@@ -3494,6 +3494,7 @@ Map source: ${osmUrl(places[i][0])}`);
 
   // src/canalRecall/game/routeKnowledge.ts
   var eligible = (entry) => entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.nameOriginNl;
+  var routeCardId = (entry, type, key) => entry?.id || `${type}-knowledge:${key}`;
   function buildRouteKnowledgeIndex(legacy, streets, waters, normalise, origins = [], bridgeRegister = {}, bridges = []) {
     const index = /* @__PURE__ */ new Map();
     const add = (entry, type) => {
@@ -3567,7 +3568,7 @@ Map source: ${osmUrl(places[i][0])}`);
     if (!text) return null;
     const key = factKey(noticeId, { text });
     const toldAt = rotation.history[key];
-    const due = toldAt === void 0 || story.repeat && toldAt < rotation.history[story.key];
+    const due = toldAt === void 0 ? !story.fact.namesake || story.repeat : story.repeat && toldAt < rotation.history[story.key];
     return due ? { key, fact: { kind: "naming" } } : null;
   }
   function streetCardLedByStory(entry, story, rotated) {
@@ -5850,10 +5851,10 @@ ${register}` : detail,
         (value) => this._normaliseCanalName(value)
       );
       if (this._rideTextReady === false) {
-        this._waitingKnowledge = { name, type, id: entry?.id || `${type}-knowledge:${key}`, at: performance.now() };
+        this._waitingKnowledge = { name, type, id: routeCardId(entry, type, key), at: performance.now() };
       }
       if (!entry) return;
-      const noticeId = entry.id || `${type}-knowledge:${key}`;
+      const noticeId = routeCardId(entry, type, key);
       this._seenStreetKnowledge = this._seenStreetKnowledge || /* @__PURE__ */ new Set();
       if (!shouldOfferStreetKnowledge({
         hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact),

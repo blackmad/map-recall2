@@ -5,7 +5,8 @@ import { applyFactEdits, mergeAddedFacts, withoutAddedFacts, type FactEditsFile 
 import { chooseFact, emptyRotationState, expandedFacts, factKey, recordShown } from './factRotation.ts';
 import { buildFactIndex, factCardText } from './factStore.ts';
 import type { Fact, FactsFile } from './factTypes.ts';
-import { buildRouteKnowledgeIndex } from '../game/routeKnowledge.ts';
+import { normaliseAnswer } from '../answerPath.ts';
+import { buildRouteKnowledgeIndex, routeCardId, type RouteKnowledgeType } from '../game/routeKnowledge.ts';
 import { triviaForRound } from '../../mapRecall/localFacts.ts';
 
 const fact = (text: string, extra: Partial<Fact> = {}): Fact => ({
@@ -120,8 +121,9 @@ test('published: every fact has written Dutch, and a sentence nobody could follo
 
 test('published: a street or canal with facts is one whose card asks for them', () => {
   const read = (name: string) => JSON.parse(readFileSync(`public/data/extracts/amsterdam/${name}.json`, 'utf8'));
-  const normalise = (name: string) => name.toLowerCase();
-  const cards = new Set([...buildRouteKnowledgeIndex(read('street-knowledge'), read('streets'), read('water'), normalise).values()].map((entry) => entry.id));
-  const silent = published.features.filter((feature) => ['streets', 'water'].includes(feature.collection) && !cards.has(feature.id));
+  // A street with only a name explanation has no extract id: its card is known by the name.
+  const index = buildRouteKnowledgeIndex(read('street-knowledge'), read('streets'), read('water'), normaliseAnswer, read('street-name-origins').origins);
+  const cards = new Set([...index].map(([key, entry]) => routeCardId(entry, key.slice(0, key.indexOf(':')) as RouteKnowledgeType, key.slice(key.indexOf(':') + 1))));
+  const silent = published.features.filter((feature) => (['streets', 'water'].includes(feature.collection) || /^\w+-knowledge:/.test(feature.id)) && !cards.has(feature.id));
   assert.deepEqual(silent.map((feature) => `${feature.name} ${feature.id}`), []);
 });

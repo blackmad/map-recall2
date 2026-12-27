@@ -3,6 +3,31 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "Who was that street named after?",
+      "text": "About 1,000 streets and bridges that only had a dry line about their name now tell a story about the person behind it: the poet who made up verses on the spot, the photographer who hid a camera in his hat. Another 445 busy places have more to say, and the Dam, the Leidseplein, the Vondelpark and 29 other squares and parks finally tell theirs. That makes some 7,700 stories, in English and Dutch, each read twice against its source.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-namesake-stories-before.jpg",
+          "alt": "The card of De Clercqstraat says that Willem de Clercq was a man of letters and one of the leading figures of the Réveil",
+          "caption": "De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.36,
+              0.85,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-namesake-stories-after.jpg",
+          "alt": "The same card says that Willem de Clercq began taking notes as a small boy and left a diary of 36,000 closely written pages",
+          "caption": "De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Windows and doors sit back in the wall",
       "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
       "where": [
