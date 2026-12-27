@@ -99,6 +99,15 @@
   decks to the side line they share (the Gooiseweg, 52.318672, 4.961664, keeps a 20 cm dip between them).
 - **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving
   touches, both now lean evenly to the mean height halfway between them: 195 lines, 9.1 km (Zuiderzeeweg, 52.366974, 4.961463).
+- Under the Stationsplein in Weesp (52.311041, 5.045494) the road lies 1.8 m below the cycle paths on both its sides. One floor for the street had
+  laid the paths at the road's level. All three have a floor of their own now, read from AHN's 0.5 m ground before and after the deck. Past the bridge
+  the road was filled up to the paths, because two cycle tunnels with a gap between them counted as one trench: a road over 0.8 m lower between them
+  keeps them apart. A tunnel's floor starts at the level of a street let down at its mouth. Of the city's 185 cuts only those two changed.
+- At a slanted end the road went onto the bridge a metre at a time, so one side of each metre hung over the footway below (Leeuwendalersweg,
+  52.379472, 4.844330). It follows the surveyed edge now. Street and path lifted onto a deck, at all 510 declared ends: 1,627 to 1,438 m2;
+  low road edges stay at 56 m.
+- Two bridges side by side: each slab stopped up to 25 cm short of the line they share, and the sky showed between them from below (52.309934, 4.762210).
+  They reach it now; `check:deck-joints` finds none in 172 joints. None of these three is counted on the drawn cells yet.
 
 ## 2026-12-25: The A10 no longer falls off its own bridge at the Diemerzeedijk
 

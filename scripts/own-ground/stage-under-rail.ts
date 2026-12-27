@@ -38,7 +38,9 @@ const PANORAMA = new Map([
   // Not 38751333 (Van der Madeweg) nor 909763528 (Isolatorweg): the photos show the stations' own rooms set back, no wall at the bank.
 ]);
 /** Streets a floor does not help, drawn as today, each with its reason. */
-const AS_TODAY = new Map([[408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);
+const AS_TODAY = new Map([
+  [7037658, 'the cycle paths and the pavement of the underpass lie 1 to 2 m over the road: a floor laid them all at its level (52.311041, 5.045494); STACK_BESIDE has the three'],
+  [408640599, 'the cycle path climbs from -2.6 to 3.3 m NAP, the deck, just past the floor: a fault of the path, the floor changes nothing (lost the blind review of 2026-12-19)']]);
 /**
  * A bank is made as wide as 45 degrees asks, up to BANK_MAX_M. Where the ground beside it still leaves more than 1 m2 over
  * BANK_CLIFF (60 degrees) the street cannot close without a wall and is drawn as today (BACK, with the reason). The blind
@@ -170,6 +172,15 @@ for (const f of list) {
  * AHN's fill stood up to 3 m over it (panorama TMX7316010203-002924_pano_0001_000041 shows it level through both). No rail bridge lies over it.
  */
 const BESIDE: UnderRailFloor[] = [{id: 'w7376066@4.8903,52.3821', pts: [[4.890477, 52.382251], [4.890428, 52.382206], [4.89037, 52.382152], [4.89031, 52.382095], [4.89024, 52.38203], [4.890193, 52.382008]], nap: [0.73, 0.8, 0.95, 1.1, 1.3, 1.42], half: 3.5, l: [6, 6, 6, 6, 6, 6], r: [6, 6, 6, 6, 6, 6], bl: [2, 2, 2, 2, 2, 2], br: [2, 2, 2, 2, 2, 2]}];
+/**
+ * The same for `--stack`: under the Stationsplein in Weesp the road lies 1.8 m below the cycle paths on both its sides, all three level across
+ * (AHN 0.5 m ground just before and after the deck). One floor for the street laid the paths at its level, and the 2 m relief has walls smeared over them.
+ */
+const STACK_BESIDE: UnderRailFloor[] = [
+  {"id":"w1142940876@5.0455,52.3110","pts":[[5.045279,52.310898],[5.04534,52.310937],[5.045401,52.310976],[5.045442,52.311003],[5.045523,52.311055],[5.045564,52.311081],[5.045605,52.311107]],"nap":[-2.45,-2.65,-2.87,-2.97,-3.17,-3.23,-3.23],"half":3.45,"l":[4,4,4,4,4,4,4],"r":[4,4,4,4,4,4,4],"bl":[0.5,0.5,0.5,0.5,0.5,0.5,0.5],"br":[0.5,0.5,0.5,0.5,0.5,0.5,0.5]},
+  {"id":"w1142940874@5.0455,52.3110","pts":[[5.045338,52.310863],[5.045399,52.310902],[5.04546,52.310941],[5.045501,52.310967],[5.045583,52.31102],[5.045623,52.311046],[5.045664,52.311072]],"nap":[-0.68,-0.89,-1.11,-1.24,-1.32,-1.34,-1.34],"half":1.6,"l":[1.4,1.4,1.4,1.4,1.4,1.4,1.4],"r":[1.5,1.5,1.5,1.5,1.5,1.5,1.5],"bl":[0.5,0.5,0.5,0.5,0.5,0.5,0.5],"br":[0.5,0.5,0.5,0.5,0.5,0.5,0.5]},
+  {"id":"w1142940871@5.0454,52.3111","pts":[[5.045201,52.310944],[5.045262,52.310983],[5.045323,52.311022],[5.045364,52.311048],[5.045446,52.3111],[5.045486,52.311127],[5.045527,52.311153]],"nap":[-0.63,-0.87,-1.11,-1.28,-1.31,-1.34,-1.34],"half":1.45,"l":[2.6,2.6,2.6,2.6,2.6,2.6,2.6],"r":[2.6,2.6,2.6,2.6,2.6,2.6,2.6],"bl":[0.5,0.5,0.5,0.5,0.5,0.5,0.5],"br":[0.5,0.5,0.5,0.5,0.5,0.5,0.5]}
+];
 const strip = ({ hump: _h, line: _l, z: _z, runOn: _r, ...f }: (typeof list)[number]): UnderRailFloor => f;
 for (let again = true; again;) {
   again = false;
@@ -195,5 +206,5 @@ if (STACK) {
   const have = (JSON.parse(readFileSync(OUT, 'utf8')) as UnderRailFloor[]).map(f => f.pts.map(p => toLocal(p[0], p[1]) as V)), under = [...stackRings.values()];
   const mine = all.filter(f => f.line.some((p, i) => { const q = f.line[i + 1] ?? p; for (let k = 0; k < 6; k++) { const x = p[0] + (q[0] - p[0]) * k / 6, y = p[1] + (q[1] - p[1]) * k / 6; if (under.some(d => inDeck(d, x, y))) return true; } return false; }) && !have.some(h => f.line.every(p => near([h], p, 3))));
   console.log(`${mine.length} of them under a measured deck and new`);
-  if (!process.argv.includes('--dry')) writeFileSync(`${TO}/stackDeckFloors.json`, `[\n${mine.map(f => `  ${JSON.stringify(strip(f))}`).join(',\n')}\n]\n`);
+  if (!process.argv.includes('--dry')) writeFileSync(`${TO}/stackDeckFloors.json`, `[\n${[...mine.map(strip), ...STACK_BESIDE].sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`);
 } else if (!process.argv.includes('--dry')) writeFileSync(OUT, `[\n${joinFloorEnds([...all.map(strip), ...BESIDE]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f)}`).join(',\n')}\n]\n`), writeFileSync(BACK, `{\n${list.filter(f => back[f.id]).sort((a, b) => (a.id < b.id ? -1 : 1)).map(f => `  ${JSON.stringify(f.id)}: ${JSON.stringify({ why: back[f.id], pts: f.pts, nap: f.nap, half: f.half })}`).join(',\n')}\n}\n`);

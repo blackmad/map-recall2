@@ -164,6 +164,19 @@ test('mergeNeighbours: two carriageways with a median between are one trench, th
   }
 });
 
+test('mergeNeighbours: a road that lies lower between two cycle tunnels stays down, with no wall at the paths\' own level', () => {
+  const mk = (id: string, x: number): Cut => {
+    const n = 11, ys = Array.from({ length: n }, (_, i) => i * 2), on = (v: number) => ys.map(() => v);
+    return { id, way: 1, kind: 'slot', motor: false, x: on(x), y: ys, s: ys, floor: on(0), left: on(2), right: on(2), wallL: on(1), wallR: on(1), rimL: on(0), rimR: on(0), portals: [], bbox: [x - 3, 0, x + 3, 20] };
+  };
+  const a = mk('a', 0), b = mk('b', 12), relief = (x: number) => (x > 2 && x < 10 ? -1.8 : 0);
+  mergeNeighbours([a, b], relief);
+  assert.ok(a.gapR!.every(g => g === 0) && a.wallR.every(w => !w) && b.wallL.every(w => !w), 'not merged, no wall over the road');
+  const surface = new GroundSurface(field((x, y) => relief(x) + 0 * y), IDENTITY, 0);
+  surface.addCut(a); surface.addCut(b);
+  for (const x of [4, 6, 8]) assert.ok(Math.abs(surface.ground(x, 10) + 1.8) < 0.1, `the road at x = ${x}: ${surface.ground(x, 10)}`);
+});
+
 test('scanWay carries a deep ramp on through its shallow taper, and starts no cut from a shallow dip', () => {
   // The ramp sinks 0 → −5 m over y 0..100 between walls at ±6; the first 20 m are under 0.45 m deep.
   const surface = new GroundSurface(field(rampRelief), IDENTITY, 0);
@@ -184,6 +197,10 @@ test('a slot under a high embankment gets open lintels at the tunnel ends, and t
   assert.ok(slot.portals.every(p => p.open && Math.abs(Math.abs(slot.x[p.at]) - 20) < 2.1), 'at the tunnel ends, open');
   assert.equal(cutMeshes(slot, () => true).portals, 2);
   // A low embankment (2 m): no lintel.
+  // A street let down under a bridge comes to its first portal: the floor starts from that street, and the relief alone still decides whether there is a slot.
+  const down = slotCut(run, x => relief(x), { cover: [], median: true, floored: x => relief(x) - (x < 0 ? 0.7 : 0) })!, raw = slotCut(run, x => relief(x), { cover: [], median: true })!;
+  assert.ok(Math.abs(down.floor[0] - raw.floor[0] + 0.7) < 0.01 && Math.abs(down.floor[down.floor.length - 1] - raw.floor[raw.floor.length - 1]) < 0.01, `${down.floor[0]} ${raw.floor[0]}`);
+  assert.equal(slotCut(run, () => 0, { cover: [], median: true, floored: x => (x < 0 ? -3 : 0) }), null);
   const low = slotCut(run, x => 2 * (1 - smooth((Math.abs(x) - 15) / 5)))!;
   assert.equal(low.portals.length, 0);
 });

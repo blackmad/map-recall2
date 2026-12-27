@@ -83,7 +83,7 @@ export interface DeckProfile {
    * deck's own carriageway and verges, which keep the deck's lift under holeStreets (ownGround/bridgeGaps.ts holeCarry,
    * lane f1b-jagged 2026-11-14). Stations <= lo and >= hi of the nearest column are carried.
    */
-  underCarry?: { cols: Float64Array; lo: Float64Array; hi: Float64Array };
+  underCarry?: { cols: Float64Array; lo: Float64Array; hi: Float64Array; edgeLo?: Uint8Array; edgeHi?: Uint8Array };
   /**
    * Way decks only (ownGround/wayDecks.ts BANK_CLIMB_MAX_M, lane crossing-grade 2026-11-14): station ranges where the deck
    * runs on over land up the bank's climb to its top. The surface beside them falls to the relief as an embankment's side

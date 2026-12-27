@@ -39,6 +39,8 @@ const MEASURED_PAST_M = 2.75;
 export const BANK_SIDE_GRADE = 0.5, BANK_SIDE_MAX_M = 8;
 /** holeCarry's lateral column spacing and the carried stretch's padding along the deck, metres (bridgeGaps.ts holeCarry). */
 export const HOLE_CARRY_COL_M = 1, HOLE_CARRY_PAD_M = 1;
+/** Two lanes beside each other whose ends lie farther apart than this, metres, are no one slanted edge. */
+const CARRY_SLANT_M = 4;
 /** Longitudinal ease from the relief onto the deck at each deck end, metres. */
 export const DECK_EASE_M = 2.5;
 /**
@@ -772,8 +774,13 @@ export class GroundSurface {
     const a = Math.max(0, lo - 1), b = Math.min(n - 1, lo + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
     // Signed lateral (left positive, as holeCarry's columns).
     const t = (dx * (y - p.y[lo]) - dy * (x - p.x[lo])) / l, m = (c.cols.length - 1) >> 1;
-    const k = Math.max(0, Math.min(c.cols.length - 1, Math.round(t / HOLE_CARRY_COL_M) + m));
-    return !(s <= c.lo[k] + HOLE_CARRY_PAD_M || s >= c.hi[k] - HOLE_CARRY_PAD_M);
+    const lane = t / HOLE_CARRY_COL_M + m, k = Math.max(0, Math.min(c.cols.length - 1, Math.round(lane)));
+    // On a slanted end a lane stepped a metre at a time: one side of it stood over the footway below (52.379472, 4.844330), the other fell short.
+    const at = (v: Float64Array, edge?: Uint8Array) => {
+      const a = Math.floor(lane), b = a + 1;
+      return edge && a >= 0 && b < v.length && edge[a] && edge[b] && Math.abs(v[b] - v[a]) < CARRY_SLANT_M ? v[a] + (v[b] - v[a]) * (lane - a) : v[k];
+    };
+    return !(s <= at(c.lo, c.edgeLo) + HOLE_CARRY_PAD_M || s >= at(c.hi, c.edgeHi) - HOLE_CARRY_PAD_M);
   }
 
   /** Riding-surface z less the decks over the rider's head (riderLevel.ts); `along`: the covered passage he rides in. */
@@ -806,13 +813,15 @@ export class GroundSurface {
   }
 
   private lifted(x: number, y: number, skipUnder: boolean, heading?: Vec2, over?: ReadonlySet<DeckSurface>): number {
-    const g = this.ground(x, y);
+    let g = this.ground(x, y);
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     // In a tunnel cut's strip the floor, unless a deck crosses over it (a street bridged over a ramp keeps its deck).
     if (this.cutBuckets.size && !(list && this.deckWeight(x, y) > 0)) { const floor = heading ? this.passageFloor(x, y, heading) : this.cutFloor(x, y); if (floor === floor) return floor; }
     // Under a deck (the street over a covered passage drawn as a way deck: Cornelis Lelylaan, IJdoornlaan) a rider
     // heading along a covered passage still rides its floor (lane covered-passages 2026-12-18); across, the deck.
     else if (this.cutBuckets.size && heading) { const floor = this.passageFloor(x, y, heading, true); if (floor === floor) return floor; }
+    // Right beside a deck the street below still runs on the tunnel's floor, not on the rim beside it (52.311025, 5.045589).
+    else if (this.cutBuckets.size && skipUnder) { const floor = this.cutFloor(x, y); if (floor === floor && floor < g && list?.every(d => { const at = GroundSurface.locate(d, x, y); return at.d >= at.halfWidth && (at.d - at.halfWidth >= DECK_BLEND_M || GroundSurface.inUnderStreets(d, at.s, x, y)); })) g = floor; }
     if (!list) return g;
     let z = g;
     for (const deck of list) {

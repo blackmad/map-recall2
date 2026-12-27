@@ -984,7 +984,7 @@ export class GroundStore {
           // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
           const skip = this.det ? new Set<number>() : this.cutScanned;
           const fine = loadSliceOn('ground') && pageFrameBudget() !== null;
-          const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, over: () => bridgeRoads(osms.flatMap(o => o?.ways ?? []), q => toLocal(q[0], q[1])), ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
+          const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { ...(this.surface.floorDrop ? { floored: this.surface.relief } : {}), portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, over: () => bridgeRoads(osms.flatMap(o => o?.ways ?? []), q => toLocal(q[0], q[1])), ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) {

@@ -375,7 +375,7 @@ export function* surveyDeckEdgesSteps(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'ha
  * HOLE_CARRY_CROSS_M short of it, so the survey drawing that street continuous with the approach no longer lifts it.
  */
 export const HOLE_CARRY_GAP_M = 1, HOLE_CARRY_CROSS_M = 5, HOLE_CARRY_CROSS_ANGLE = 0.5;
-export interface HoleCarry { cols: Float64Array; lo: Float64Array; hi: Float64Array }
+export interface HoleCarry { cols: Float64Array; lo: Float64Array; hi: Float64Array; /** Lanes that end on the surveyed deck's own edge (endCarry): between two of them the end follows that edge, however slanted. */ edgeLo?: Uint8Array; edgeHi?: Uint8Array }
 export const END_CARRY_M = 20, END_CARRY_GAP = 2, END_CARRY_LANES = 4, /** Shorter, and the lifted road is a fin at the deck's end. */ END_CARRY_MIN_M = 1.5;
 /** Past the surveyed deck a measured deck kept only its narrow core, with railings of its own: it keeps the width it has where the survey's deck carries its line, out to its end. */
 export function squareEnds(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'landing'>, e: { left: Float64Array; right: Float64Array }, onDeck: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
@@ -406,32 +406,39 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
   for (let i = 0; i < n; i++) reach = Math.max(reach, p.halfWidth[i], p.edges ? Math.max(p.edges.left[i], p.edges.right[i]) : 0);
   const m = Math.floor(reach / HOLE_CARRY_COL_M), cols = Float64Array.from({ length: 2 * m + 1 }, (_, c) => (c - m) * HOLE_CARRY_COL_M), lo = new Float64Array(2 * m + 1).fill(-Infinity), hi = new Float64Array(2 * m + 1).fill(Infinity);
   // Where a lane's road ends beside the deck, at a declared end.
-  const endLo = lo.slice(), endHi = hi.slice();
+  const endLo = lo.slice(), endHi = hi.slice(), edgeLo = new Uint8Array(2 * m + 1), edgeHi = new Uint8Array(2 * m + 1);
   for (const [e, dir] of [[0, 1], [n - 1, -1]] as const) for (let c = 0; c < cols.length; c++) for (let i = e; i >= 0 && i < n && Math.abs(p.s[i] - p.s[e]) <= END_CARRY_M + (p.landing?.[e ? 1 : 0] ?? 0); i += dir) {
     if (i === e) gap = 0;
     const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1, x = p.x[i] - dy / l * cols[c], y = p.y[i] + dx / l * cols[c];
     const stop = i !== e && !!p.landing?.[e ? 1 : 0] && !!below?.(x, y, i), edge = (p.s[i] + p.s[i === e ? i : i - dir]) / 2;
-    // A lane is a metre wide: on a slanted end it is over the path below once both its sides are on the deck (52.405859, 4.922171).
-    const side = (o: number) => onDeck(x - dy / l * o, y + dx / l * o);
     // A strip this narrow before the surveyed deck is the road's own, no path below: the road stopped a metre short of its bridge (52.409314, 4.915388).
     const strip = () => { for (let j = i + dir; j >= 0 && j < n && Math.abs(p.s[j] - p.s[i]) <= STRIP_MAX_M; j += dir) if (onDeck(p.x[j] - dy / l * cols[c], p.y[j] + dx / l * cols[c])) return true; return false; };
-    if (stop && (onDeck(x, y) ? side(0.5) && side(-0.5) : !road(x, y, i) && !strip())) {
+    const exact = () => {
+      const px = p.x[i - dir] - dy / l * cols[c], py = p.y[i - dir] + dx / l * cols[c], on = (t: number) => onDeck(px + (x - px) * t, py + (y - py) * t);
+      let out = 0, inn = 1;
+      if (on(0)) inn = 0; else for (let k = 0; k < 6; k++) { const t = (out + inn) / 2; if (on(t)) inn = t; else out = t; }
+      return p.s[i - dir] + (p.s[i] - p.s[i - dir]) * inn + dir * EDGE_IN_M;
+    };
+    if (stop && (onDeck(x, y) || (!road(x, y, i) && !strip()))) {
       // The surveyed deck's own edge, between this station and the last: halfway, the road's corners on that edge fell to the street (52.390579, 4.916088).
       let at = edge;
-      if (onDeck(x, y) && i !== e) {
-        const px = p.x[i - dir] - dy / l * cols[c], py = p.y[i - dir] + dx / l * cols[c], on = (t: number) => [0, 0.5, -0.5].every(o => onDeck(px + (x - px) * t - dy / l * o, py + (y - py) * t + dx / l * o));
-        let out = 0, inn = 1;
-        if (on(0)) inn = 0; else for (let k = 0; k < 6; k++) { const t = (out + inn) / 2; if (on(t)) inn = t; else out = t; }
-        at = p.s[i - dir] + (p.s[i] - p.s[i - dir]) * inn + dir * EDGE_IN_M;
+      if (onDeck(x, y)) {
+        at = exact();
+        (dir > 0 ? edgeLo : edgeHi)[c] = 1;
       }
       any = true; if (dir > 0) lo[c] = at - HOLE_CARRY_PAD_M; else hi[c] = at + HOLE_CARRY_PAD_M; break;
     }
-    if (stop && onDeck(x, y)) { gap = 0; continue; }
     if (onDeck(x, y)) { if (Math.abs(p.s[i] - p.s[e]) > END_CARRY_MIN_M) {
         any = true;
         // The pad stops where a street below begins: the bridge's end stood 45 cm over the edge of the Oeverlandenweg (52.338720, 4.821674).
         let at = p.s[i] + dir * HOLE_CARRY_PAD_M;
-        if (p.landing?.[e ? 1 : 0] && below) for (let j = i + dir; j >= 0 && j < n && Math.abs(p.s[j] - p.s[i]) <= HOLE_CARRY_PAD_M + 0.5; j += dir) if (below(p.x[j] - dy / l * cols[c], p.y[j] + dx / l * cols[c], j)) { const q = p.s[j - dir]; at = dir > 0 ? Math.min(at, q) : Math.max(at, q); break; }
+        if (i !== e && p.landing?.[e ? 1 : 0] && below) for (let j = i + dir; j >= 0 && j < n && Math.abs(p.s[j] - p.s[i]) <= HOLE_CARRY_PAD_M + 0.5; j += dir) {
+          const u = p.x[j] - dy / l * cols[c], v = p.y[j] + dx / l * cols[c];
+          if (!below(u, v, j)) continue;
+          // Under the deck it is a path of its own, right behind the edge; beside it the bridge's own road, low on the measured ground.
+          if (onDeck(u, v)) { at = exact(); (dir > 0 ? edgeLo : edgeHi)[c] = 1; } else at = dir > 0 ? Math.min(at, p.s[j - dir]) : Math.max(at, p.s[j - dir]);
+          break;
+        }
         if (dir > 0) lo[c] = at - HOLE_CARRY_PAD_M; else hi[c] = at + HOLE_CARRY_PAD_M;
       } break; }
     // On the stretch to a declared line nothing ends the walk: the road's edge lanes cross a verge there, and gave up before the deck (52.351578, 4.767777).
@@ -448,7 +455,7 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
   }
   // A lane that never met the deck keeps the deck's level up to where its road ends.
   for (let c = 0; c < cols.length; c++) { if (lo[c] === -Infinity) lo[c] = endLo[c]; if (hi[c] === Infinity) hi[c] = endHi[c]; }
-  return { cols, lo, hi };
+  return { cols, lo, hi, edgeLo, edgeHi };
 }
 /** Nobody walks under a deck this low, metres. A footway that is up at the deck's level at its line, within LEVEL_AT_LINE_M, does not pass below either, down to LEVEL_DOWN_M. */
 export const WALK_UNDER_M = 2, LEVEL_AT_LINE_M = 0.5, LEVEL_DOWN_M = 3.5;

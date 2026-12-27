@@ -191,7 +191,7 @@ export interface CutPortal {
 }
 
 /** Planner options. `portalEnds` (#269, default off here; the stores turn it on, `?portalEnds=0` off): a mouth's top is the street's plateau within COVER_LID_MAX_M and its lid runs on to it. */
-export interface PlanOptions { /** The roads on bridges around, asked for only by a passage with a foot side (slotCut). */ over?: () => readonly BridgeRoad[]; /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean; /** Railway track polylines in the neighbourhood: non-tunnel roads crossing under a rail embankment get a slot cut. */ rails?: readonly (readonly Vec2[])[] }
+export interface PlanOptions { /** The ground with the streets under decks let down (underRail.ts): a slot's floor starts from a street let down at its mouth. */ floored?: HeightFn; /** The roads on bridges around, asked for only by a passage with a foot side (slotCut). */ over?: () => readonly BridgeRoad[]; /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean; /** Railway track polylines in the neighbourhood: non-tunnel roads crossing under a rail embankment get a slot cut. */ rails?: readonly (readonly Vec2[])[] }
 
 /**
  * Portal sanity (lane G1 of the Ground v2 plan, issue #376). G0's audit found closed mouths with no tunnel way within
@@ -748,11 +748,13 @@ export function tunnelRuns(ways: readonly CutWay[]): { ways: CutWay[]; points: V
 
 const lengthOf = (pts: readonly Vec2[]) => pts.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
 
+/** A street let down this much at a portal, metres, is a floor of its own there. */
+const LET_DOWN_M = 0.15;
 /**
  * A slot through a rideable tunnel run (both ends portals, at most SLOT_MAX_M): the floor is the line between the
  * relief just outside its two portals, and it opens where the relief over the run rises SLOT_MIN_EXCESS_M over it.
  */
-export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, boolean] }, ground: HeightFn, sanity?: { cover: readonly { ways: CutWay[]; points: Vec2[] }[]; median: boolean; /** The roads on bridges around: no foot side's bore runs on under one. */ over?: () => readonly BridgeRoad[] }): Cut | null {
+export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, boolean] }, ground: HeightFn, sanity?: { cover: readonly { ways: CutWay[]; points: Vec2[] }[]; median: boolean; /** PlanOptions.floored. */ floored?: HeightFn; /** The roads on bridges around: no foot side's bore runs on under one. */ over?: () => readonly BridgeRoad[] }): Cut | null {
   if (!run.ends[0] || !run.ends[1] || !run.ways.every(w => rideableTags(w.tags) || UNDERPASS_CUT_WAYS.has(w.id))) return null;
   const L = lengthOf(run.points);
   if (L > SLOT_MAX_M || L < 4) return null;
@@ -784,12 +786,19 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
   const a: Vec2 = [p0[0] + (p0[0] - p1[0]) / l0 * xa, p0[1] + (p0[1] - p1[1]) / l0 * xa], b: Vec2 = [q0[0] + (q0[0] - q1[0]) / l1 * xb, q0[1] + (q0[1] - q1[1]) / l1 * xb];
   const st = stationsAlong([a, ...run.points, b], STATION_M), n = st.p.length, Lx = st.s[n - 1];
   // Portal levels: the lowest relief at the portal and 3, 6, 9 m outside it, along the run's axis.
-  const level = (p: Vec2, d: Vec2) => { const z = [0, 3, 6, 9].map(m => ground(p[0] + d[0] * m, p[1] + d[1] * m)); return sanity?.median ? lowerMedian(z) : Math.min(...z); };
+  const levelOn = (g: HeightFn, p: Vec2, d: Vec2) => { const z = [0, 3, 6, 9].map(m => g(p[0] + d[0] * m, p[1] + d[1] * m)); return sanity?.median ? lowerMedian(z) : Math.min(...z); };
+  const plain = (p: Vec2, q: Vec2, l: number) => levelOn(ground, p, [(p[0] - q[0]) / l, (p[1] - q[1]) / l]);
+  // Where a street let down under a deck comes to the portal, its own level: a step of 0.7 m stood across the cycle path there (52.311025, 5.045585).
+  const level = (p: Vec2, d: Vec2) => {
+    const z = levelOn(ground, p, d), f = sanity?.floored;
+    return f && ground(p[0], p[1]) - f(p[0], p[1]) > LET_DOWN_M ? Math.min(z, levelOn(f, p, d)) : z;
+  };
   const za = level(p0, [(p0[0] - p1[0]) / l0, (p0[1] - p1[1]) / l0]), zb = level(q0, [(q0[0] - q1[0]) / l1, (q0[1] - q1[1]) / l1]);
   const e0 = foot.length ? ground(a[0], a[1]) : za, e1 = foot.length ? ground(b[0], b[1]) : zb;
   const floor = st.s.map(s => s < xa ? za + (e0 - za) * (xa - s) / xa : s > xa + L ? zb + (e1 - zb) * Math.min(1, (s - xa - L) / xb) : za + (zb - za) * Math.max(0, Math.min(1, (s - xa) / (L || 1))));
   void Lx;
-  const excess = Math.max(...st.p.map((p, i) => ground(p[0], p[1]) - floor[i]));
+  // Deep enough for a slot by the relief alone: a lower street at its mouth makes none.
+  const down = Math.max(plain(p0, p1, l0) - za, plain(q0, q1, l1) - zb, 0), excess = Math.max(...st.p.map((p, i) => ground(p[0], p[1]) - floor[i])) - down;
   if (excess < SLOT_MIN_EXCESS_M) return null;
   // Portal sanity: the parallel runs merged into this slot lie inside it (their farthest point off the axis plus their half).
   const coverHalf = cover.length ? Math.max(...cover.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) : 0;
@@ -1074,7 +1083,7 @@ export function* planCutsSteps(ways: readonly CutWay[], ground: HeightFn, within
   const runs = tunnelRuns(ways), groups = opts?.portalSanity ? parallelRuns(runs) : runs.map(r => ({ run: r, others: [] as typeof runs }));
   for (const { run, others } of groups) {
     if ([run, ...others].some(r => r.ways.some(w => skip.has(-w.id))) || ![run, ...others].some(r => r.points.some(within))) continue;
-    const slot = slotCut(run, ground, opts?.portalSanity ? { cover: others, median: true, ...(opts.over ? { over: opts.over } : {}) } : undefined);
+    const slot = slotCut(run, ground, opts?.portalSanity ? { cover: others, median: true, ...(opts.floored ? { floored: opts.floored } : {}), ...(opts.over ? { over: opts.over } : {}) } : undefined);
     for (const r of [run, ...others]) for (const w of r.ways) skip.add(-w.id);
     if (slot) cuts.push(slot);
     yield;
@@ -1110,6 +1119,8 @@ export function rampContinues(cuts: readonly Cut[], c: Cut, at: number, d: Vec2)
   });
 }
 
+/** Ground between two cuts this far below both their floors, metres, is a road of its own. */
+const MERGE_DIP_M = 0.8, LOW_RIM_M = 0.5;
 /**
  * Cuts side by side (two carriageways of one ramp, a road tunnel beside its cycle tunnel) are one trench: across each
  * side, the nearest other strip within MERGE_GAP_M whose floor agrees within MERGE_FLOOR_M, over relief standing at
@@ -1126,7 +1137,7 @@ export function mergeNeighbours(cuts: readonly Cut[], ground?: HeightFn): number
     c.medL = new Array(n).fill(0); c.medR = new Array(n).fill(0);
     if (!others.length) continue;
     for (const sg of [1, -1] as const) {
-      const gap = sg > 0 ? c.gapL : c.gapR, nf = sg > 0 ? c.nfL : c.nfR, med = sg > 0 ? c.medL : c.medR;
+      const gap = sg > 0 ? c.gapL : c.gapR, nf = sg > 0 ? c.nfL : c.nfR, med = sg > 0 ? c.medL : c.medR, lower = new Uint8Array(n);
       for (let i = 0; i < n; i++) {
         const [nx, ny] = normalAt(c, i), r = sg > 0 ? c.left[i] : c.right[i];
         for (let d = 0.25; d <= MERGE_WIDE_GAP_M; d += 0.5) {
@@ -1141,6 +1152,10 @@ export function mergeNeighbours(cuts: readonly Cut[], ground?: HeightFn): number
           if (Math.abs(hit.floor - c.floor[i]) > MERGE_FLOOR_M) break;
           let rise = 0;
           if (ground) for (let e = 0.5; e < d; e += 1) rise = Math.max(rise, ground(c.x[i] + nx * sg * (r + e), c.y[i] + ny * sg * (r + e)) - Math.max(hit.floor, c.floor[i]));
+          // A road between the two that lies deeper: no one trench. It was filled up to the cycle paths on both its sides (52.311088, 5.045567).
+          let dip = 0;
+          if (ground) for (let e = 0.5; e < d; e += 1) dip = Math.max(dip, Math.min(hit.floor, c.floor[i]) - ground(c.x[i] + nx * sg * (r + e), c.y[i] + ny * sg * (r + e)));
+          if (dip > MERGE_DIP_M) { lower[i] = 1; break; }
           if (rise > (d > MERGE_GAP_M ? MERGE_FLAT_M : MERGE_BERM_M)) { if (d <= MERGE_GAP_M) med[i] = d; break; }
           gap[i] = Math.max(d, 0.01); nf[i] = hit.floor;
           break;
@@ -1151,8 +1166,10 @@ export function mergeNeighbours(cuts: readonly Cut[], ground?: HeightFn): number
         if (!gap[i] && gap[i - 1] && gap[i + 1]) { gap[i] = (gap[i - 1] + gap[i + 1]) / 2; nf[i] = (nf[i - 1] + nf[i + 1]) / 2; }
         else if (gap[i] && !gap[i - 1] && !gap[i + 1]) gap[i] = 0;
       }
-      const wall = sg > 0 ? c.wallL : c.wallR;
+      const wall = sg > 0 ? c.wallL : c.wallR, rim = sg > 0 ? c.rimL : c.rimR;
       for (let i = 0; i < n; i++) if (gap[i]) { wall[i] = 0; merged++; }
+      // No wall stands towards the lower road either, where its top is the path itself: it held the road up as well. A station beside one goes with it.
+      for (let i = 0; i < n; i++) if (!gap[i] && (lower[i] || lower[i - 1] || lower[i + 1]) && rim[i] - c.floor[i] < LOW_RIM_M) wall[i] = 0;
     }
     c.bbox = cutBox(c);
   }

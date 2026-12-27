@@ -372,6 +372,14 @@ export function besideDecks(deck: DeckSurface, others: readonly DeckSurface[]): 
   };
 }
 
+/** Two decks that share a side line meet there, a touch past it: each slab stopped up to this far short and the sky showed between them from below (52.309934, 4.762210). */
+const SEAM_SHORT_M = 0.6, SEAM_PAST_M = 0.05;
+/** The slab's width on one side at station `i`: out to a declared side line right beside it (DeckProfile.leans). */
+export function toSeam(p: Pick<DeckProfile, 'leans'>, i: number, side: 'left' | 'right', w: number): number {
+  const q = p.leans?.[side], d = q?.d[i] ?? 0;
+  return q?.met?.[i] && w < d + SEAM_PAST_M && d - w < SEAM_SHORT_M ? d + SEAM_PAST_M : w;
+}
+
 /**
  * One measured deck. `ground` is the relief without decks (for burying the
  * abutment walls), `waterZ` the canal level, `height` the riding surface (the
@@ -385,7 +393,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   if (idx.length < 2) return emptyMesh(true);
   const rows: KitRow[] = idx.map(i => {
     const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
-    const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], [hl, hr] = widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i);
+    const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], [hl, hr] = (widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i)).map((w, k) => toSeam(p, i, k ? 'right' : 'left', w));
     const L: Vec2 = [p.x[i] + n[0] * hl, p.y[i] + n[1] * hl], R: Vec2 = [p.x[i] - n[0] * hr, p.y[i] - n[1] * hr];
     const z = deck.z[i];
     // A line laid inside the walk's edge (deckLine.ts) is no nearer to the bank: the water is asked for from the wider of the

@@ -6,6 +6,7 @@ import { endCarry, footwaysAtEnd } from './bridgeGaps.js';
 import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
+import { toSeam } from './decks.js';
 import { landedRings, liftToGrid, overGridBy, streetBelow } from './groundCell.js';
 import type { RoadCell } from './roadCells.js';
 import { landingAt, levelsTo, sideLines, soundAcross, stripedShare, unevenShare } from '../../../scripts/own-ground/stage-deck-ends.js';
@@ -202,4 +203,17 @@ test('the lift at a deck\'s end stops where a street below begins', () => {
   const up = (street: number) => endCarry(p, x => x > 30, x => x <= 30, x => x <= street)!.hi[5] - HOLE_CARRY_PAD_M;
   assert.ok(up(29.5) > 29.5 && up(29.5) <= 30, `${up(29.5)}`);
   assert.equal(up(20), 29, 'a metre onto the deck as before');
+});
+
+test('on a slanted end the road stops along the surveyed edge, not a metre at a time', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i), p = { x: s, y: new Float64Array(n), s, halfWidth: new Float64Array(n).fill(5), under: [[8, 40]] as [number, number][], landing: [0, 10] as [number, number] };
+  // The surveyed deck ends at 30 m on the line, 0.6 m farther for every metre to the left; the footway below lies right under it.
+  const edge = (y: number) => 30 + 0.6 * y, c = endCarry(p, (x, y) => x > edge(y), (x, y) => x <= edge(y), () => true)!;
+  const deck = { profile: { ...p, underCarry: c } } as never, up = (x: number, y: number) => !GroundSurface.inUnderStreets(deck, x, x, y);
+  for (let y = -3.75; y <= 3.75; y += 0.25) { assert.ok(up(edge(y) + 0.05, y), `the road at ${y}`); assert.ok(!up(edge(y) - 0.25, y), `the footway at ${y}`); }
+});
+
+test('two slabs that share a side line reach it; one that ends well short of it, or away from it, keeps its width', () => {
+  const side = (d: number, met: number) => ({ d: Float64Array.of(d), z: Float64Array.of(0), met: Uint8Array.of(met) }), at = (d: number, met: number, w: number) => toSeam({ leans: { left: side(d, met), right: side(1, 0) } }, 0, 'left', w);
+  assert.ok(Math.abs(at(2.99, 1, 2.75) - 3.04) < 1e-9); assert.equal(at(2.99, 0, 2.75), 2.75); assert.equal(at(5, 1, 2.75), 2.75); assert.equal(at(2.99, 1, 3.5), 3.5); assert.equal(toSeam({}, 0, 'left', 2), 2);
 });
