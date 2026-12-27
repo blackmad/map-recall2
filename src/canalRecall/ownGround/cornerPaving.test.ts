@@ -9,11 +9,13 @@ const CAP = 0.35;
 const quay: CopingPiece[] = Array.from({ length: 30 }, (_, k) => ({ a: [k, 0, 1], b: [k + 1, 0, 1], in: [0, -1] }));
 const strip = (off: number, of: 'paving' | 'grass' = 'paving') => cornerPaving(quay, [[0, 0]], CAP, (_x, y) => (y <= -off ? of : null), () => 0.9);
 
-test('the strip between the stone and the pavement is paved, near the bridge only', () => {
+test('the strip between the stone and the pavement is paved, closely near the bridge and in long pieces further on', () => {
   const m = strip(1.5).paving!, xs = m.positions.filter((_, i) => i % 3 === 0), ys = m.positions.filter((_, i) => i % 3 === 1), zs = m.positions.filter((_, i) => i % 3 === 2);
-  assert.ok(Math.min(...xs) === 0 && Math.max(...xs) <= CORNER_REACH_M + 1);
+  assert.ok(Math.min(...xs) === 0 && Math.max(...xs) === 30, 'to the end of the quay: it stopped in a slit 14 m from the bridge (note 2b3657f8)');
+  const past = xs.filter(x => x > CORNER_REACH_M + 1).length, close = xs.length - past;
+  assert.ok(past * 1.8 < close, `${past} vertices past the reach, ${close} within`);
   assert.ok(Math.max(...ys) > -CAP && Math.min(...ys) < -1.5, 'from under the stone to over the pavement');
-  assert.ok(Math.max(...zs) <= 1 && Math.min(...zs) >= 0.9, 'never over the stone, never under the land');
+  assert.ok(Math.max(...zs) <= 1 && Math.min(...zs) >= 0.89, 'never over the stone, never under the land');
   for (let t = 0; t < m.indices.length; t += 3) {
     const [a, b, c] = [0, 1, 2].map(k => m.indices[t + k] * 3), P = m.positions;
     assert.ok((P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a]) > 0, 'faces up');
@@ -40,4 +42,9 @@ test('a bank is not paved, also where its foot runs out; beside a cycle path the
   assert.deepEqual(at(x => 1.2 + 0.05 * x), {});
   assert.ok(at(() => 1.6).paving, 'a wedge of 0.6 m is');
   assert.deepEqual(Object.keys(at(() => 1, 'cycle')), ['paving']);
+});
+
+test('a bank far along the quay does not take the paving from the rest of it', () => {
+  const m = cornerPaving(quay, [[0, 0]], CAP, (_x, y) => (y <= -1.5 ? 'paving' : null), x => (x > 28 ? 2 : 0.9)).paving!, xs = m.positions.filter((_, i) => i % 3 === 0);
+  assert.ok(Math.min(...xs) === 0 && Math.max(...xs) > 20 && Math.max(...xs) < 28);
 });

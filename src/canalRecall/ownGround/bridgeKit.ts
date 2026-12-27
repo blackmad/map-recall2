@@ -33,7 +33,7 @@ import { BRIDGE_CODES, BRIDGE_FACTS, FLAT_HINTS } from './bridgeHints.js';
 import { cityTint } from '../look/palette.js';
 import type { Vec2 } from './surface.js';
 import { QUAY } from './water.js';
-import { railRuns, type CrossingTest } from './railingRuns.js';
+import { overOpenings, railRuns, type CrossingTest } from './railingRuns.js';
 
 export type RGB = [number, number, number];
 export type V3 = [number, number, number];
@@ -250,7 +250,7 @@ export function beam(m: MeshArrays, a: V3, b: V3, half: number, col: RGB, open =
 
 /** One station across the bridge: centre, left unit normal, edges, riding-surface z there, water under the centre/edges, relief at the edges. */
 /** `oL`/`oR`: water just outside the edge (RAIL_WATER_PROBE_M; the water polygon stops at the bridge faces): the railing's water side (railingRuns.ts railRuns). */
-export interface KitRow { s: number; c: Vec2; n: Vec2; L: Vec2; R: Vec2; z: number; zL: number; zR: number; water: boolean; wL: boolean; wR: boolean; gL: number; gR: number; oL?: boolean; oR?: boolean; pL?: boolean; pR?: boolean }
+export interface KitRow { s: number; c: Vec2; n: Vec2; L: Vec2; R: Vec2; z: number; zL: number; zR: number; water: boolean; wL: boolean; wR: boolean; gL: number; gR: number; oL?: boolean; oR?: boolean; pL?: boolean; pR?: boolean; sL?: boolean; sR?: boolean }
 
 export interface KitInput {
   /** A dry overpass (dryOverpasses.ts): one flat deck over its streets and the water between, on the column rows `columns` (distance along it at the left and the right edge). */
@@ -852,7 +852,7 @@ function buildAt(input: KitInput, lv: Level, level: number, sideSpans?: [[number
 
   const tEnds = m.indices.length / 3;
   // Parapet and railings over the deck span.
-  if (lv.railings || lv.inner) parapet(m, arches.length > 1 ? { ...input, lampsAt: arches.slice(1).map((a, j) => (arches[j].s1 + a.s0) / 2) } : input, lv, st, info, fascia, input.wings && info.feet ? wetAt : undefined);
+  if (lv.railings || lv.inner) parapet(m, arches.length > 1 ? { ...input, lampsAt: arches.slice(1).map((a, j) => (arches[j].s1 + a.s0) / 2) } : input, lv, st, info, fascia, input.wings && info.feet ? wetAt : undefined, input.wings && info.feet?.open ? [archesL, archesR].map(l => [Math.min(...l.map(a => a.s0)), Math.max(...l.map(a => a.s1))] as const) : undefined);
   // The far ring keeps a shaped truss as its silhouette: the top chord along each side and the two end posts.
   if (input.lod === 1 && TRUSS_SHAPE[input.id] && TRUSS_PARAPET.has(input.id)) trussSilhouette(m, input, fascia);
   info.triangles = m.indices.length / 3;
@@ -894,10 +894,11 @@ function onLand(A: Vec2, B: Vec2, u: readonly number[], water?: (x: number, y: n
 }
 
 /** Parapet (plinth, coping or edge upstand), posts, rails and lamps on both edges of the deck span. */
-function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[], info: KitInfo, fascia: RGB, faceAt?: readonly (readonly [number, number])[]): void {
+function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[], info: KitInfo, fascia: RGB, faceAt?: readonly (readonly [number, number])[], openings?: readonly (readonly [number, number])[]): void {
   const { rows, kind } = input, C = KIT_COLOURS;
   const [g0, g1] = [Math.max(rows[0].s, input.parapet[0]), Math.min(rows[rows.length - 1].s, input.parapet[1])];
   if (g1 - g0 < 1) return;
+  const atWater = openings && !input.dry ? overOpenings(rows, openings) : rows;
   // The parapet follows the deck edge's height alone (within the 3-4 cm its outer face reaches down over the face below); rails a little coarser.
   // `st`: the stations of the faces under it. On stations of its own the coping cut across the brick's corners, and the brick came through it.
   const railStations = spineStations(rows, 0.02, [], false, input.lateralTol);
@@ -938,7 +939,7 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
     const run = input.parapetSides?.[side > 0 ? 0 : 1], r0 = run ? Math.max(g0, run[0]) : g0, r1 = run ? Math.min(g1, run[1]) : g1;
     if (r1 - r0 < 1) continue;
     // Within it, each side over its water-side edge only, onto the abutments (railingRuns.ts railRuns): never across the street.
-    const runs: [number, number][] = railRuns(rows, r0, r1, side, input.crossing);
+    const runs: [number, number][] = railRuns(atWater, r0, r1, side, input.crossing);
     // A swing bridge's shaped truss stands over its turning leaf only (the Oosterdoksdraaibrug's arch over the fixed
     // approaches drew 2.5x too long): the runs split at the leaf ends, a railing on the fixed parts.
     const trussSpan = trussSpanOf(input, g0, g1);

@@ -44,7 +44,7 @@ export function parapetCrossings(line: readonly ParapetPoint[], traffic: (x: num
  * RAIL_PLEIN_DEEP_M out: a bridge's own footway outside a railing drawn at the cycle path's edge (OSM 942202252, 3 m
  * wide over open water) is no plein.
  */
-export interface RunRow { s: number; c: Vec2; n: Vec2; L: Vec2; R: Vec2; water: boolean; wL: boolean; wR: boolean; oL?: boolean; oR?: boolean; pL?: boolean; pR?: boolean }
+export interface RunRow { s: number; c: Vec2; n: Vec2; L: Vec2; R: Vec2; water: boolean; wL: boolean; wR: boolean; oL?: boolean; oR?: boolean; pL?: boolean; pR?: boolean; /** A dry edge with a street or plein outside it that runs on. */ sL?: boolean; sR?: boolean }
 
 /** Water this far outside a deck edge makes it a water-side edge (the water polygon stops at the bridge faces). */
 export const RAIL_WATER_PROBE_M = 1.0;
@@ -54,13 +54,23 @@ export const RAIL_PLEIN_DEEP_M = 6;
  * The `oL`/`oR` flags of a row, before cleanWater fills the water spans across the deck: water at each edge or
  * RAIL_WATER_PROBE_M outside it (n points to L).
  */
-export function waterOutside(L: Vec2, R: Vec2, n: Vec2, overWater: (x: number, y: number) => boolean, plein?: (x: number, y: number) => boolean): { oL: boolean; oR: boolean; pL?: boolean; pR?: boolean } {
+export function waterOutside(L: Vec2, R: Vec2, n: Vec2, overWater: (x: number, y: number) => boolean, plein?: (x: number, y: number) => boolean): Pick<RunRow, 'pL' | 'pR' | 'sL' | 'sR'> & { oL: boolean; oR: boolean } {
   const d = RAIL_WATER_PROBE_M, lx = L[0] + n[0] * d, ly = L[1] + n[1] * d, rx = R[0] - n[0] * d, ry = R[1] - n[1] * d;
   const out = { oL: overWater(L[0], L[1]) || overWater(lx, ly), oR: overWater(R[0], R[1]) || overWater(rx, ry) };
   if (!plein) return out;
   const e = RAIL_PLEIN_DEEP_M;
-  const pL = out.oL && plein(lx, ly) && plein(L[0] + n[0] * e, L[1] + n[1] * e), pR = out.oR && plein(rx, ry) && plein(R[0] - n[0] * e, R[1] - n[1] * e);
-  return pL || pR ? { ...out, ...(pL ? { pL } : {}), ...(pR ? { pR } : {}) } : out;
+  const L6 = plein(lx, ly) && plein(L[0] + n[0] * e, L[1] + n[1] * e), R6 = plein(rx, ry) && plein(R[0] - n[0] * e, R[1] - n[1] * e);
+  return { ...out, ...(L6 ? (out.oL ? { pL: true } : { sL: true }) : {}), ...(R6 ? (out.oR ? { pR: true } : { sR: true }) : {}) };
+}
+
+/**
+ * The rows with the edges over the body's own openings (`openings`: station ranges, left and right) at the water. The map
+ * often draws the way under a bridge narrower than its arches: its bank then stood beside the edge, over the open arch, and
+ * the railing stopped halfway the bridge (BRU0038, Reguliersgracht). Not where a street runs on outside the edge.
+ */
+export function overOpenings<T extends RunRow>(rows: readonly T[], openings: readonly (readonly [number, number])[]): readonly T[] {
+  const over = (r: RunRow, k: 0 | 1) => r.s >= openings[k][0] && r.s <= openings[k][1] && !(k ? r.sR : r.sL);
+  return rows.map(r => (r.oL === undefined || r.oR === undefined || ((r.oL || !over(r, 0)) && (r.oR || !over(r, 1))) ? r : { ...r, oL: r.oL || over(r, 0), oR: r.oR || over(r, 1) }));
 }
 
 /**

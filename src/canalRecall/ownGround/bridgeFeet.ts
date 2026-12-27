@@ -6,6 +6,7 @@
  * With the body's own feet (bridgeKit.ts KitFeet) the quay runs on to the face, and the canal is as wide as the openings.
  */
 import type { KitFeet } from './bridgeKit.js';
+import type { MeshArrays } from './drape.js';
 import type { Vec2 } from './surface.js';
 
 /** A quay's end is looked for this far from the bridge's face, m; nearer than JOIN_MIN_M they meet. */
@@ -160,4 +161,110 @@ export function shoreBreaks(shores: readonly (readonly Vec2[])[], near: (x: numb
     if (overWater(mx - nx * 0.6, my - ny * 0.6) && !overWater(mx + nx * 0.6, my + ny * 0.6)) out.push([e, s]);
   }
   return out;
+}
+
+/** How far before a bridge's face, m, and how far beside its end the map's bank may turn in to the bridge. */
+const MOUTH_M = 2.5, MOUTH_ASIDE_M = 2.5;
+/** The bank turns in to the bridge where it runs this near to along the face (m out a metre along); a quay that comes in at a slant ends there as the map has it (BRU0060, 0180). */
+const MOUTH_TURN = 0.58;
+/** Nearer to the face than this the bank meets it, m; and the water of a mouth reaches this far past the old bank. */
+const MOUTH_MIN_M = 0.3, MOUTH_PAST_M = 0.4;
+/** At more than this share of the old bank a street lies behind it: the face is what is off, not the bank. */
+const MOUTH_STREET = 0.5;
+/** A street's own edge this near a mouth's bank would double it, m. */
+const BESIDE_BANK_M = 0.6;
+
+/** The land the map leaves before a bridge's opening at one end of its face: `ring` is water, `bank` the quay instead of it. */
+export interface BridgeMouth { ring: Vec2[]; bank: [Vec2, Vec2]; outM: number }
+/**
+ * The map often draws the way under a bridge narrower than its opening and begins it a metre or two before the face: a head
+ * of land before the arch, with walls, stone edge and a street's own edge criss-cross over it (Reguliersgracht, ride note
+ * 8aaf01b7). Photos show the quay running straight on to the face. So the quay goes from where the map's bank turns in to
+ * the end of the face, and what lay before the opening is water.
+ */
+export function bridgeMouths(feet: readonly KitFeet[], shores: readonly (readonly Vec2[])[], street?: (x: number, y: number) => boolean): BridgeMouth[] {
+  const out: BridgeMouth[] = [];
+  for (const { face, open } of feet) if (open) for (const side of [0, 1] as const) for (const end of [0, 1] as const) {
+    // The face can run on a few metres past the opening, along the bank.
+    const o0 = open[side][end], past = Math.hypot(o0[0] - face[side][end][0], o0[1] - face[side][end][1]) > 1;
+    const at = past ? o0 : face[side][end], other = open[side][1 - end], far = face[1 - side], l = Math.hypot(at[0] - other[0], at[1] - other[1]);
+    if (l < 1) continue;
+    const ux = (at[0] - other[0]) / l, uy = (at[1] - other[1]) / l, back = (far[0][0] - at[0]) * -uy + (far[0][1] - at[1]) * ux > 0 ? 1 : -1, ox = uy * back, oy = -ux * back;
+    /** Along the face away from the opening, and out from the face. */
+    const local = (p: Vec2): Vec2 => [(p[0] - at[0]) * ux + (p[1] - at[1]) * uy, (p[0] - at[0]) * ox + (p[1] - at[1]) * oy];
+    const world = (a: number, o: number): Vec2 => [at[0] + ux * a + ox * o, at[1] + uy * a + oy * o];
+    let best: { v: Vec2; o: number } | null = null;
+    for (const line of shores) for (let i = 0; i + 1 < line.length; i++) {
+      const p = local(line[i]), q = local(line[i + 1]);
+      if (p[0] > 0 === q[0] > 0) continue;
+      const o = p[1] + (q[1] - p[1]) * p[0] / (p[0] - q[0]);
+      // The land (right of the walk) must lie towards the face.
+      const dx = line[i + 1][0] - line[i][0], dy = line[i + 1][1] - line[i][1];
+      if (o < MOUTH_MIN_M || o > MOUTH_M || Math.abs(q[1] - p[1]) > MOUTH_TURN * Math.abs(q[0] - p[0]) || o >= (best?.o ?? Infinity) || dy * ox - dx * oy >= 0) continue;
+      const step = p[0] > 0 ? -1 : 1;
+      // Back along the bank to where it turned in.
+      let v: Vec2 = [0, o];
+      for (let k = p[0] > 0 ? i : i + 1; k >= 0 && k < line.length; k += step) {
+        const w = local(line[k]);
+        if (w[0] > MOUTH_ASIDE_M || w[0] < v[0] || Math.abs(w[1] - v[1]) > 0.5 * (w[0] - v[0])) break;
+        v = w;
+      }
+      best = { v, o };
+    }
+    if (!best) continue;
+    const { v, o } = best, reach = Math.max(v[1], o) + MOUTH_PAST_M;
+    if (street) {
+      let on = 0;
+      for (let k = 1; k <= 4; k++) for (const t of [0.35, 0.75]) if (street(...world(-l / 2 * k / 5, o * t))) on++;
+      if (on / 8 > MOUTH_STREET) continue;
+    }
+    const b = world(v[0], v[1]);
+    out.push({ ring: [at, world(-l / 2, 0), world(-l / 2, reach), world(v[0], reach), b], bank: side === end ? [b, at] : [at, b], outM: o });
+  }
+  return out;
+}
+
+/** The mesh without what lies inside these outlines (each convex): a deck's top ran on over the water before a bridge's opening. */
+export function withoutInside(m: MeshArrays, rings: readonly (readonly Vec2[])[]): MeshArrays {
+  const turned = rings.map(r => (area(r) < 0 ? [...r].reverse() : r)), boxes = turned.map(r => [Math.min(...r.map(p => p[0])), Math.min(...r.map(p => p[1])), Math.max(...r.map(p => p[0])), Math.max(...r.map(p => p[1]))]);
+  const out: MeshArrays = { positions: Array.from(m.positions), uvs: Array.from(m.uvs), indices: [], ...(m.colors ? { colors: Array.from(m.colors) } : {}) }, P = out.positions, stride = { positions: 3, uvs: 2, colors: 3 };
+  /** A new vertex between two of the mesh. */
+  const between = (a: number, b: number, t: number): number => {
+    for (const [k, n] of Object.entries(stride) as [keyof typeof stride, number][]) { const q = out[k]; if (q) for (let i = 0; i < n; i++) q.push(q[a * n + i] + (q[b * n + i] - q[a * n + i]) * t); }
+    return P.length / 3 - 1;
+  };
+  for (let t = 0; t < m.indices.length; t += 3) {
+    const own = [m.indices[t], m.indices[t + 1], m.indices[t + 2]], xs = own.map(i => P[i * 3]), ys = own.map(i => P[i * 3 + 1]);
+    let pieces = [own];
+    turned.forEach((r, k) => {
+      const [x0, y0, x1, y1] = boxes[k];
+      if (Math.max(...xs) <= x0 || Math.min(...xs) >= x1 || Math.max(...ys) <= y0 || Math.min(...ys) >= y1) return;
+      pieces = pieces.flatMap(piece => {
+        const kept: number[][] = [];
+        let rest = piece;
+        for (let e = 0; e < r.length && rest.length > 2; e++) {
+          const [ax, ay] = r[e], [bx, by] = r[(e + 1) % r.length], side = (i: number) => (bx - ax) * (P[i * 3 + 1] - ay) - (by - ay) * (P[i * 3] - ax);
+          const inside: number[] = [], outside: number[] = [];
+          rest.forEach((i, n) => {
+            const j = rest[(n + 1) % rest.length], a = side(i), b = side(j);
+            if (a >= 0) inside.push(i);
+            if (a <= 0) outside.push(i);
+            if (a * b < 0) { const c = between(i, j, a / (a - b)); inside.push(c); outside.push(c); }
+          });
+          if (outside.length > 2 && outside.some(i => side(i) < 0)) kept.push(outside);
+          rest = inside.some(i => side(i) > 0) ? inside : [];
+        }
+        return rest.length > 2 ? kept : [piece];
+      });
+    });
+    for (const p of pieces) for (let i = 1; i + 1 < p.length; i++) out.indices.push(p[0], p[i], p[i + 1]);
+  }
+  return out;
+}
+
+const area = (r: readonly Vec2[]): number => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
+
+/** On or beside one of these banks. */
+export function besideBanks(banks: readonly (readonly [Vec2, Vec2])[]): (x: number, y: number) => boolean {
+  return (x, y) => nearestOn(banks, [x, y], BESIDE_BANK_M) !== null;
 }
