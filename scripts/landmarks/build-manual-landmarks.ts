@@ -200,6 +200,7 @@ import {buildRodeKruisstraat2} from './rode-kruisstraat-2-builder';
 import {buildBosEnLommerplein73} from './bos-en-lommerplein-73-175-builder';
 import {buildSpuistraat165119} from './spuistraat-165119-builder';
 import {buildKattenburgerstraat206} from './kattenburgerstraat-206-266-builder';
+import {buildTilanusstraat23} from './tilanusstraat-23-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -2716,6 +2717,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='bos-en-lommerplein-73-175')buildBosEnLommerplein73(helpers);
     else if(id==='spuistraat-165119')buildSpuistraat165119(helpers);
     else if(id==='kattenburgerstraat-206-266')buildKattenburgerstraat206(helpers);
+    else if(id==='tilanusstraat-23')buildTilanusstraat23(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);

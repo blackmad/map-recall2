@@ -560897,6 +560897,188 @@
       "triangles": 35338,
       "bytes": 449956,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "tilanusstraat-23": {
+      "id": "tilanusstraat-23",
+      "name": "Louvred tower and brick wings, Tilanusstraat 23",
+      "modelUrl": "./models/tilanusstraat-23.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012240319"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91075224,
+          52.35863783
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 71.5,
+        "widthMetres": 89.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.91075224,
+          52.35863783
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012240319 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2013,
+      "materialOverrides": {
+        "brick": "#694238",
+        "stone": "#e9e5da",
+        "bronze": "#4a4a48",
+        "slate": "#7b7a75",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#6c6f6e",
+        "concrete": "#85827b",
+        "white": "#c9c5ba",
+        "frame": "#9b8f80",
+        "dark": "#24272a"
+      },
+      "attribution": {
+        "title": "Louvred tower and brick wings, Tilanusstraat 23",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9099092,
+              52.3586315
+            ],
+            [
+              4.9099994,
+              52.3584815
+            ],
+            [
+              4.910154,
+              52.3582244
+            ],
+            [
+              4.9104635,
+              52.3582943
+            ],
+            [
+              4.9112248,
+              52.3584659
+            ],
+            [
+              4.9112243,
+              52.3584667
+            ],
+            [
+              4.9112255,
+              52.358467
+            ],
+            [
+              4.9111766,
+              52.3585458
+            ],
+            [
+              4.9111762,
+              52.3585464
+            ],
+            [
+              4.9111345,
+              52.358537
+            ],
+            [
+              4.9111004,
+              52.3585936
+            ],
+            [
+              4.9110894,
+              52.3585911
+            ],
+            [
+              4.9109889,
+              52.3587579
+            ],
+            [
+              4.9109269,
+              52.3588608
+            ],
+            [
+              4.9109262,
+              52.3588607
+            ],
+            [
+              4.9109263,
+              52.3588604
+            ],
+            [
+              4.9109246,
+              52.35886
+            ],
+            [
+              4.9109241,
+              52.3588609
+            ],
+            [
+              4.9104107,
+              52.3587449
+            ],
+            [
+              4.9103366,
+              52.3588679
+            ],
+            [
+              4.9101167,
+              52.3588183
+            ],
+            [
+              4.9101908,
+              52.3586952
+            ],
+            [
+              4.9099092,
+              52.3586315
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -57.90235137939453,
+          0,
+          -24.802631378173828
+        ],
+        "max": [
+          32.09141159057617,
+          33.45000076293945,
+          46.201011657714844
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91075224,
+          52.35863783
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 89.9937629699707,
+        "heightMetres": 33.45000076293945,
+        "depthMetres": 71.00364303588867,
+        "depthCoverage": 0.7933367936970801
+      },
+      "triangles": 34464,
+      "bytes": 367248,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

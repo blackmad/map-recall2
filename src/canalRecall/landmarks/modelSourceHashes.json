@@ -1,5 +1,5 @@
 {
-  "toolchain": "9171872ec4117abfcaa455b68c513dd2ae1c8f33a8180f574445fc9f93caf4bc",
+  "toolchain": "a7fa05f64dc11df6f5699c444436ce44b04f8fed4e9aad0423a6e38e5ecbc5e8",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1492,6 +1492,7 @@
     "this-is-holland": "2efd0586664e6386e2fe955499427bdc8feb2cb0246b552faf68b6985bc302b4",
     "thomaskerk": "7ae56e3c7da964a788ca5b56e15d020b6416df8ef17c6e3be301cbacd7e1c80f",
     "thorbecke-standbeeld": "f1f06087e6a491fbab1fabe7b3d685245f944ce81a86212c169fbe25ccb6c12e",
+    "tilanusstraat-23": "48f35e46c9353b7ba24a817c9ef76c5e1af76f0ea2cf0c711720701d28c53727",
     "tobacco-theater": "6a9f142db4dc1c4516a6f381f37d1949e7fd179b1071c5e144f8cc8b399910d7",
     "toekomstmuziek": "22a96ca2f665610ac1737309647fcecaa8d5e064dfbd4ef9c02c923176bab957",
     "tolhuis-paviljoen": "b2830da42908ddefc4b58d2fb76d63798ac103069a73f0b16a038b082a7fc43a",
