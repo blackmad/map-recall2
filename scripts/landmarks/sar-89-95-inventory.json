@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-89-95",
+ "pand": "0363100012181702",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "brick-middle-step",
+  "black-front",
+  "plaster-arches",
+  "iron-balconies",
+  "twin-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 27.8,
+   "centre": [
+    4.9093188,
+    52.3615879
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02770",
+   "capturedAt": "2025-06-19T05:38:31Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-middle-step",
+     "kind": "other",
+     "where": "the middle bay a brick forward under a stepped gutter",
+     "approxSizeM": [
+      2.4,
+      14
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02770",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "black-front",
+     "kind": "other",
+     "where": "no. 93 in black paint with white balconies",
+     "approxSizeM": [
+      6.9,
+      17
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02770",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "plaster-arches",
+     "kind": "other",
+     "where": "shallow plaster arches over the windows of no. 95",
+     "approxSizeM": [
+      1.8,
+      0.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02770",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "iron balconies on brackets before the middle window",
+     "approxSizeM": [
+      2.2,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02770",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "twin-doors",
+     "kind": "other",
+     "where": "two house doors side by side under one light, up a few steps",
+     "approxSizeM": [
+      1.8,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02770",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

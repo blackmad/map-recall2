@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-97-101",
+ "pand": "0363100012181078",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "high-ground-floor",
+  "bowed-frames",
+  "white-piers",
+  "iron-balconies",
+  "hoist-dormers",
+  "plaster-arches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 20.0,
+   "centre": [
+    4.9096503,
+    52.3616565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02765",
+   "capturedAt": "2025-06-19T05:38:26Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "high-ground-floor",
+     "kind": "other",
+     "where": "low grey ground floor with a tall main floor on it",
+     "approxSizeM": [
+      6.5,
+      3.3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02765",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "bowed-frames",
+     "kind": "other",
+     "where": "white bowed frames on the main floor",
+     "approxSizeM": [
+      1.6,
+      3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02765",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "white-piers",
+     "kind": "other",
+     "where": "white piers of blocks between the houses",
+     "approxSizeM": [
+      0.6,
+      13
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02765",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "iron balconies on brackets before the middle window",
+     "approxSizeM": [
+      2.2,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02765",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white dormers with a hoist beam over the cornice",
+     "approxSizeM": [
+      1.5,
+      1.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02765",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "plaster-arches",
+     "kind": "other",
+     "where": "shallow plaster arches over the windows of no. 97",
+     "approxSizeM": [
+      1.8,
+      0.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02765",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

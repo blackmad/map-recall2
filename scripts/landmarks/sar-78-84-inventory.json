@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-78-84",
+ "pand": "0363100012170290",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "stone-ground-floor",
+  "bowed-hoods",
+  "deep-cornice",
+  "iron-balconies",
+  "twin-doors",
+  "basement-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 342,
+   "lengthM": 29.0,
+   "centre": [
+    4.9099742,
+    52.3614386
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03119",
+   "capturedAt": "2025-06-19T05:47:08Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-ground-floor",
+     "kind": "other",
+     "where": "grey stone ground floor in grooved blocks at no. 78",
+     "approxSizeM": [
+      7.9,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "bowed-hoods",
+     "kind": "other",
+     "where": "bowed hoods over the first-floor windows of no. 78",
+     "approxSizeM": [
+      2,
+      0.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "deep-cornice",
+     "kind": "other",
+     "where": "deep white cornice on carved brackets",
+     "approxSizeM": [
+      6.8,
+      1.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "iron balconies on brackets before the middle window",
+     "approxSizeM": [
+      2.2,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "twin-doors",
+     "kind": "other",
+     "where": "two house doors side by side under one light, up a few steps",
+     "approxSizeM": [
+      1.8,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "barred basement windows in a grey stone plinth",
+     "approxSizeM": [
+      1.05,
+      0.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03119",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}
