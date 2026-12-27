@@ -140,7 +140,7 @@ import {deck, Front, opening, outline, rect, ringWalls, type Hole, type P2} from
 import {P} from './rustenburgerstraat-246-frame';
 import {slabWall, solid} from './shell-front-kit';
 
-type AllowedCol = 'brick' | 'white' | 'stone' | 'red' | 'blue' | 'gold' | 'copper' | 'slate' | 'dark' | 'glass';
+type AllowedCol = 'brick' | 'white' | 'stone' | 'red' | 'blue' | 'gold' | 'green' | 'copper' | 'slate' | 'dark' | 'glass';
 type P3 = [number, number, number];
 
 const BRICK: AllowedCol = 'brick';
@@ -149,6 +149,8 @@ const STONE: AllowedCol = 'stone';
 const RED: AllowedCol = 'red';
 const BLUE: AllowedCol = 'blue';
 const GOLD: AllowedCol = 'gold';
+/** Painted red of the M: `red` is drawn as brick. */
+const ENAMEL_RED: AllowedCol = 'green';
 const COPPER: AllowedCol = 'copper';
 const SLATE: AllowedCol = 'slate';
 const DARK: AllowedCol = 'dark';
@@ -778,8 +780,8 @@ function buildSouthEntranceBay(b: BuildingTools) {
   f.slab(outline(goldField), -0.18, -0.125, GOLD);
 
   // Geometric red M-emblem (two vertical red bars + central red V-chevron) and blue top diamond (`photos/entrance.jpg`)
-  f.slab(rect(mid - 0.36, mid - 0.19, 3.40, 3.82), -0.125, -0.07, RED);
-  f.slab(rect(mid + 0.19, mid + 0.36, 3.40, 3.82), -0.125, -0.07, RED);
+  f.slab(rect(mid - 0.36, mid - 0.19, 3.40, 3.82), -0.125, -0.07, ENAMEL_RED);
+  f.slab(rect(mid + 0.19, mid + 0.36, 3.40, 3.82), -0.125, -0.07, ENAMEL_RED);
   f.slab(
     [
       [mid - 0.19, 3.64],
@@ -791,7 +793,7 @@ function buildSouthEntranceBay(b: BuildingTools) {
     ],
     -0.125,
     -0.07,
-    RED,
+    ENAMEL_RED,
   );
   f.slab(
     [

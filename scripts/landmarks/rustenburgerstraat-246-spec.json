@@ -3,18 +3,20 @@
  "name": "Rustenburgerstraat 246, primary school",
  "heightMetres": 20.2,
  "bagYear": 1903,
+ "zeroAt": [4.89775, 52.352401],
  "galleryView": {
   "yawDeg": 200,
   "pitchDeg": 18
  },
  "surveyedSource": "BAG pand 0363100012164850 (CC0, built 1903) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2024 and 2025 (CC BY 4.0)",
  "materialOverrides": {
-  "brick": "#7c4c42",
+  "brick": "#70473f",
   "white": "#ddd6bd",
   "stone": "#8e8980",
-  "red": "#944434",
+  "red": "#8a4236",
   "blue": "#2b4a86",
   "gold": "#d9a92c",
+  "green": "#b3262a",
   "copper": "#6f8490",
   "slate": "#4a4a4b",
   "dark": "#25282a",

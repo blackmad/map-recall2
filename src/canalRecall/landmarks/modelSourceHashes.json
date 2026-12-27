@@ -1,5 +1,5 @@
 {
-  "toolchain": "383462f674d2fd1f3baa5e066001c689be91a3bf2373e583402c8fbd6035df95",
+  "toolchain": "51b8ab9eb1ef83aa4b4842c247875b31af7992ddb2d651aa0281cbce2e9ae7b8",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1389,7 +1389,7 @@
     "rijksmuseum": "c5a289af6218b17c76be8ecea56c44a5e798b1704b477a9e53ab08a9365b760d",
     "rinus-michelslaan-1": "420662b322b4157b420d7df7ea4dca74454936ad5ff8b3c0e01dd5456fe92adf",
     "rioolgemaal-zeeburgerdijk": "b66e3a83161f6390029deca5a1fb6c3a595a6382cdc8d2f9740b3db22d013d1f",
-    "robert-scottstraat-28": "72ca2fa063bce581c6cbf00fff34d896eb8722139f1aaa21ece99f4bd191f35c",
+    "robert-scottstraat-28": "29f34fefe8e29b60912635714d003a30366f093771e388db1e45a173c28761ee",
     "rode-hoed": "eeeee28fda4cc25ba4fa8658d4670434993f908b900652e2a2ba44d7dafd59f2",
     "rode-kruisstraat-2": "e70d6cc9fb1921ca0297d0c5a4de6489d139321f1ea469103bae353527d3c478",
     "rode-kruisstraat-8": "2d0702d35079fe0bd4f73289e4898e2a023c79bb6d20780c009856415270f54d",
@@ -1409,7 +1409,7 @@
     "royal-theater-carre": "7d51d57c4b57a32523e547881db18c3421b012691686a94db5624eaa507325b2",
     "rozengracht-133": "a158f87d7c3dfaa3d5a7f77313ae0a32ede270a80b1670f39f391ec446401493",
     "ruigoord-church": "6ae5bf1a1665b590746901c52185a44ae347f9abd4f5d18eaebf5dd523fb75d1",
-    "rustenburgerstraat-246": "4a96f119bb96d22f87d9390eeab071a9d7107aa48c12507beb73869c5068ec4d",
+    "rustenburgerstraat-246": "31531dff52cbd9e5c091e304014f5070b58578c4a0ef131648d4bf15c9284db0",
     "sacramentskerk": "ca92e46c40df27053f8ccaf9e53160e96fad9e0cb2b8df8d755788b73b4c2bde",
     "sameplace": "add0d581053da34dccc3425bcf9544be40ffea2c776a392f0c636605e5ce1be7",
     "sar-167-181": "c719820f8bda73000933e0d52e0f69c627a2b6d85aec678cd7ed29fd743526ad",
@@ -1613,7 +1613,7 @@
     "tugelahuis-tugelaweg": "e1967fcb8d53beb4e01995e673169f18d555cf0aede9fc3c4c569991a0e25932",
     "tuschinski": "5f207dfd11c08116ca5d50fefd54e16def46f0d1b2416c383a2e1eec79648709",
     "tweede-atjehstraat-2": "8d2c33b44cd12b7fb94da26297e0ab6f85ce8d94474e8170566d29f12b9070fa",
-    "tweede-boerhaavestraat-22": "9fd71a79338ab5d31e88eef697e6f5cafb9c56210e65f5f402dea7e473adcf87",
+    "tweede-boerhaavestraat-22": "b1a4c18ebe699ac59681794e0e12fbd0f38b1bbebf8aae850bc7dbdbc4e3d15d",
     "tweede-hugo-de-grootstraat-43": "5f08fd1e9911d57ddffe485294081be68e02775edf54909e13ea00638823c932",
     "tweede-nassaustraat-23": "9e5a528a9ed59364873113e5e1668a05be99057ca849ae5a77979742c65e85be",
     "uilenburger-synagoge": "ac6c96456b61c6ad2f9f4bb581e1f783b3dcab8a67849c21f93a8b2b104cf394",

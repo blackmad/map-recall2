@@ -3,6 +3,7 @@
  "name": "Robert Scottstraat 28, primary school El Kadisia",
  "heightMetres": 12.1,
  "bagYear": 1957,
+ "zeroAt": [4.846191, 52.373986],
  "galleryView": {
   "yawDeg": 80,
   "pitchDeg": 16

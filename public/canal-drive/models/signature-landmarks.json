@@ -612217,12 +612217,13 @@
         "pitchDeg": 18
       },
       "materialOverrides": {
-        "brick": "#7c4c42",
+        "brick": "#70473f",
         "white": "#ddd6bd",
         "stone": "#8e8980",
-        "red": "#944434",
+        "red": "#8a4236",
         "blue": "#2b4a86",
         "gold": "#d9a92c",
+        "green": "#b3262a",
         "copper": "#6f8490",
         "slate": "#4a4a4b",
         "dark": "#25282a",
@@ -612258,19 +612259,19 @@
         "depthCoverage": 1.0896123638589874
       },
       "triangles": 31184,
-      "bytes": 407384,
+      "bytes": 408612,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "34ecc7cedc93b7b7",
+        "sourceHash": "89cc51453ce70adc",
         "buildVersion": 3,
-        "bytes": 166876,
-        "triangles": 9499,
+        "bytes": 168180,
+        "triangles": 9503,
         "far": true
       },
       "lod2": {
-        "sourceHash": "34ecc7cedc93b7b7",
+        "sourceHash": "89cc51453ce70adc",
         "buildVersion": 6,
-        "bytes": 26956,
+        "bytes": 27356,
         "triangles": 1270
       }
     },

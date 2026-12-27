@@ -477195,12 +477195,13 @@
       "pitchDeg": 18
     },
     "materialOverrides": {
-      "brick": "#7c4c42",
+      "brick": "#70473f",
       "white": "#ddd6bd",
       "stone": "#8e8980",
-      "red": "#944434",
+      "red": "#8a4236",
       "blue": "#2b4a86",
       "gold": "#d9a92c",
+      "green": "#b3262a",
       "copper": "#6f8490",
       "slate": "#4a4a4b",
       "dark": "#25282a",

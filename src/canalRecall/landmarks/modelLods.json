@@ -24134,15 +24134,15 @@
   }
  },
  "rustenburgerstraat-246": {
-  "sourceHash": "34ecc7cedc93b7b7",
+  "sourceHash": "89cc51453ce70adc",
   "buildVersion": 3,
-  "bytes": 166876,
-  "triangles": 9499,
+  "bytes": 168180,
+  "triangles": 9503,
   "far": true,
   "lod2": {
-   "sourceHash": "34ecc7cedc93b7b7",
+   "sourceHash": "89cc51453ce70adc",
    "buildVersion": 6,
-   "bytes": 26956,
+   "bytes": 27356,
    "triangles": 1270
   }
  },

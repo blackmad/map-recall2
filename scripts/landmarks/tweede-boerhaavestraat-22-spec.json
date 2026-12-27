@@ -3,6 +3,7 @@
  "name": "Tweede Boerhaavestraat 22, school",
  "heightMetres": 10.7,
  "bagYear": 1917,
+ "zeroAt": [4.911212, 52.35894],
  "galleryView": {
   "yawDeg": 160,
   "pitchDeg": 16
