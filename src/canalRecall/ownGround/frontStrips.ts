@@ -21,6 +21,8 @@ const UNDER_M = 0.3;
 const ALLEY_M = 3, SHORT_M = 1;
 /** Points along the edge at most this far apart (m), and how far the far side may be simplified (dm). */
 const STEP_M = 0.75, SIMPLIFY_DM = 1;
+/** A quay keeps its stone edge: no strip comes nearer to the water than this (m). */
+const QUAY_M = 0.6;
 /** A corner sharper than this (radians). */
 const SHARP = 0.5;
 /** Where the ground rises or falls more than this between pavement and front (rise over run), the yard is a bank and keeps its own surface. */
@@ -97,12 +99,12 @@ const crossesItself = (r: readonly P[]): boolean => {
 
 /**
  * The strips of the first of `cells`; the others are what lies round it. `buildings`: footprints that stand on the ground, `other`: everything else that is
- * drawn there (greens, courtyards, water), `ground`: the height of
- * the land in metres. Rings and points in decimetres, outer rings first.
+ * drawn there (greens, courtyards), `ground`: the height of
+ * the land in metres, `water`: the canals. Rings and points in decimetres, outer rings first.
  */
-export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][][], other: readonly P[][][], ground: (x: number, y: number) => number = () => 0): FrontStrip[] {
+export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][][], other: readonly P[][][], ground: (x: number, y: number) => number = () => 0, water: readonly P[][][] = []): FrontStrip[] {
   interface Edge { a: P; b: P; cell: number; i: number }
-  const once = new Map<string, Edge | null>(), edges = new Edges(), built = new Inside(), taken = new Inside(), raised = new Inside();
+  const once = new Map<string, Edge | null>(), edges = new Edges(), built = new Inside(), taken = new Inside(), raised = new Inside(), shores = new Edges();
   const ring = (r: readonly P[], wall: boolean) => { for (let i = 0, j = r.length - 1; i < r.length; j = i++) edges.add(r[j], r[i], wall); };
   cells.forEach((cell, c) => cell.surfaces.forEach((s, i) => {
     const rings = s.r.map(decode);
@@ -116,7 +118,8 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
     taken.add(rings);
   }));
   for (const b of buildings) { for (const r of b) ring(r, true); built.add(b); }
-  for (const o of other) { for (const r of o) ring(r, false); taken.add(o); }
+  for (const w of water) for (const r of w) for (let i = 0, j = r.length - 1; i < r.length; j = i++) shores.add(r[j], r[i], false);
+  for (const o of [...other, ...water]) { for (const r of o) ring(r, false); taken.add(o); }
 
   // The free edges of one pavement, end to end.
   const next = new Map<string, Edge>();
@@ -133,6 +136,19 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
   const underDeck = (r: P[]) => {
     const own = new Inside(), xs = r.map(p => p[0]), ys = r.map(p => p[1]); own.add([r]);
     for (let x = Math.min(...xs) + 1; x < Math.max(...xs); x += 4) for (let y = Math.min(...ys) + 1; y < Math.max(...ys); y += 4) if (raised.has(x, y) && own.has(x, y)) return true;
+    return false;
+  };
+  const nearWater = (x: number, y: number, m = QUAY_M) => { for (let a = 0; a < 8; a++) if (shores.first(x, y, Math.cos(a * Math.PI / 4), Math.sin(a * Math.PI / 4), 0, m * 10)) return true; return false; };
+  /** Does its outline come near the water? A house on the quay wall has the stone there, not a pavement. */
+  const atQuay = (r: P[]) => {
+    if (!water.length) return false;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+      const l = Math.hypot(r[i][0] - r[j][0], r[i][1] - r[j][1]), n = Math.max(1, Math.ceil(l / 5));
+      for (let k = 0; k < n; k++) {
+        const x = r[j][0] + (r[i][0] - r[j][0]) * k / n, y = r[j][1] + (r[i][1] - r[j][1]) * k / n;
+        if (nearWater(x, y)) return true;
+      }
+    }
     return false;
   };
   const steep = (q: { x: number; y: number; u: number; v: number }, d: number) => {
@@ -170,6 +186,8 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
       if (j < pts.length && pts[j].d > 0 && pts[j].m - pts[i - 1].m <= ALLEY_M) for (let k = i; k < j; k++) pts[k].d = Math.max(pts[i - 1].d, pts[j].d);
       i = j;
     }
+    // It ends short of a quay, a point's distance further off than the last test below allows.
+    if (water.length) for (const q of pts) if (q.d > 0 && [0, 0.5, 1].some(f => nearWater(q.x + q.u * (q.d + UNDER_M * 10) * f, q.y + q.v * (q.d + UNDER_M * 10) * f, QUAY_M + 0.1))) q.d = -1;
     // Round a corner and past an alley the strip covers ground that no ray looked at: nothing else may lie there.
     for (const q of pts) if (q.d > 0 && [0.25, 0.5, 0.75].some(f => taken.has(q.x + q.u * q.d * f, q.y + q.v * q.d * f))) q.d = -1;
     for (let i = 0; i < pts.length; i++) {
@@ -183,7 +201,7 @@ export function frontStrips(cells: readonly RoadCell[], buildings: readonly P[][
       if (r.length < 3) continue;
       if (signed(r) < 0) r.reverse();
       const m2 = signed(r) / 100;
-      if (m2 < 0.25 || crossesItself(r) || underDeck(r)) continue;
+      if (m2 < 0.25 || crossesItself(r) || underDeck(r) || atQuay(r)) continue;
       out.push({ ring: r, m2, cell: first.cell, like: first.i, metres: run[run.length - 1].m - run[0].m });
     }
   };
