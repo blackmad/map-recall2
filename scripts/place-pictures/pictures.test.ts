@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxOf, insideOf } from './draw.ts';
-import { listPlaces, middleOf } from './places.ts';
+import { BARE, listPlaces, middleOf } from './places.ts';
 import { layOut, nearbyOrder, outlined } from './sheet.ts';
 
 test('a building stands alone; a bridge, canal, street, square or park keeps its piece of ground', () => {
   const { places, without } = listPlaces(process.cwd());
-  assert.ok(places.length > 1900, String(places.length));
+  assert.ok(places.length > 2500, String(places.length));
   for (const place of places) assert.equal(place.shows, place.kind === 'building' || place.kind === 'landmark' ? 'alone' : 'tile', place.id);
   assert.deepEqual(places.find(p => p.id === 'building_nl_leidsegracht-106')?.buildings, ['NL.IMBAG.Pand.0363100012168778']);
-  assert.ok(without.every(w => w.why));
+  assert.ok(without.length < 10 + BARE.size && without.every(w => w.why));
   assert.equal(new Set(places.map(p => p.id)).size, places.length);
 });
 

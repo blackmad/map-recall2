@@ -76,5 +76,5 @@ async function publish() {
   const have = new Set(drawn.map(p => p.id));
   for (const p of places) { const row = kinds.get(p.kind) ?? [0, 0]; row[1]++; if (have.has(p.id)) row[0]++; kinds.set(p.kind, row); }
   for (const [kind, [has, all]] of kinds) console.log(`${kind}: ${has} of ${all}`);
-  console.log(`${placed.length} pictures on ${sheets.length} sheets, ${(bytes / 1e6).toFixed(1)} MB; ${without.length} places with facts have no place to draw`);
+  console.log(`${placed.length} pictures on ${sheets.length} sheets, ${(bytes / 1e6).toFixed(1)} MB; ${without.length} places with facts are left out`);
 }

@@ -41,6 +41,31 @@ export function middleOf(paths: LngLat[][]): { at: LngLat; line: LngLat[] } | nu
   return { at: line[line.length - 1], line };
 }
 
+/**
+ * Drawn, looked at and left out: the game has only a bare block or a plain shed here, and the card would tell of an
+ * artwork or a front that its picture does not show. Take a place off this list once its model is built.
+ */
+export const BARE = new Set([
+  'extract_landmarks_1021577957',
+  'building_nl_achtergracht-11f',
+  'building_nl_zonder-titel-per-kirkeby',
+  'building_nl_lijnbaansgracht-259-260',
+  'building_nl_transformatorhuisje-halfweg',
+  'building_nl_luchtmeetstation-nieuwendammerdijk',
+  'extract_landmarks_258085794',
+  'building_nl_knooppunt-schiphol-noord',
+  'building_nl_meetstation-jan-van-galenstraat-amsterdam',
+  'building_nl_rapenburgerplein-100',
+  'building_nl_politiebureau-sloten',
+  'extract_landmarks_1336248768',
+  'building_nl_hemkade',
+  'building_nl_justitieel-complex-schiphol',
+  'building_nl_portrettenhuisje',
+  'building_en_royal-floraholland',
+  'building_nl_hemonystraat-4',
+  'building_nl_corned-beef-feldbrugge',
+]);
+
 const KINDS = { landmarks: 'landmark', bridges: 'bridge', streets: 'street', water: 'water', parks: 'park', squares: 'square' } as const;
 
 export function listPlaces(root: string): { places: Place[]; without: { id: string; why: string }[] } {
@@ -74,6 +99,7 @@ export function listPlaces(root: string): { places: Place[]; without: { id: stri
   }
   const places: Place[] = [], without: { id: string; why: string }[] = [];
   for (const { id } of told) {
+    if (BARE.has(id)) { without.push({ id, why: 'only a bare block stands in the game' }); continue; }
     const article = byArticle.get(id);
     if (article) {
       if (article.pands.length) places.push({ id, name: article.title, shows: 'alone', buildings: article.pands, at: [article.lng, article.lat], kind: 'building' });
