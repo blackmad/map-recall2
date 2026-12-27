@@ -31,6 +31,7 @@ import path from 'node:path';
 import { loadGlb } from '../../src/canalRecall/glbRaster/load.ts';
 import { glassOpenings, OPENING_FIND } from '../../src/canalRecall/retailFit/openings.ts';
 import { isShopApertureEligible, matchLiveTenants, type ApertureShopTemplateTable } from '../../src/canalRecall/retailFit/three.ts';
+import { barsInFront } from '../../src/canalRecall/retailFit/barsInFront.ts';
 import type { ShopAperture } from '../../src/canalRecall/retailFit/types.ts';
 import { modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
 import type { RetailBaysAllowList } from '../../src/canalRecall/retailBays/types.ts';
@@ -86,6 +87,8 @@ function loadOptInModels(catalogPath: string): Set<string> {
   return out;
 }
 
+const barsField = (m: number) => m > 0 ? { barOutM: r4(m) } : {};
+
 async function extractModelApertures(glbPath: string, allowAllGlass: boolean): Promise<ShopAperture[]> {
   const buf = new Uint8Array(fs.readFileSync(glbPath));
   const g = await loadGlb(buf);
@@ -130,6 +133,7 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
     if (!ops.length) return [];
   }
 
+  const solid = g.primitives.filter(p => !glass.includes(p));
   return ops.map(o => ({
     ...o,
     base: o.base.map(r4) as [number, number, number],
@@ -142,6 +146,7 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
     bearing: r4(o.bearing),
     areaM2: r4(o.areaM2),
     hasHostMullions: true,
+    ...barsField(barsInFront(o, solid)),
     // tagged by the builder, or opted in by the allow list (allGlass): tenant glass at runtime either way
     isShopGlass: true,
   }));

@@ -16,7 +16,7 @@ test('street surveys: faces with photo vs model, superseded per-house models, th
   // The 122–134 face was installed (now retired) and still shows its strip and model thumbnails.
   const face = page.locator('article.face#bilder-081118-155417');
   await expect(face.locator('.badge.retired')).toHaveText('Retired');
-  await expect(face.locator('.reason').first()).toContainText('generic city mesh');
+  await expect(face.locator('.reason').first()).toContainText('plain city shape');
   await expect(face.locator('figure.shot img')).toHaveCount(2);
   // Thumbnails are lazy: bring each into view before checking it decoded.
   for (const img of await face.locator('figure.shot img').all()) await img.scrollIntoViewIfNeeded(), await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(100);

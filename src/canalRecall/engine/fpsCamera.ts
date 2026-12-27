@@ -231,6 +231,15 @@ export function releaseFpsLook(look: FpsLook, dtS: number, tau = FPS_LOOK_RETURN
   return { yawDeg: snap(look.yawDeg), downDeg: snap(look.downDeg) };
 }
 
+/** One frame of the head turning to something beside the road, `turnDeg` off the heading: the short way round, within what a drag allows. */
+export function turnFpsLook(look: FpsLook, turnDeg: number, dtS: number, tau = FPS_LOOK_RETURN_TAU_S): FpsLook {
+  if (!(dtS > 0)) return look;
+  const short = ((turnDeg + 180) % 360 + 360) % 360 - 180;
+  const to = Math.max(-FPS_LOOK_MAX_YAW_DEG, Math.min(FPS_LOOK_MAX_YAW_DEG, short));
+  const k = Math.exp(-Math.min(dtS, 0.25) / tau);
+  return { yawDeg: to + (look.yawDeg - to) * k, downDeg: look.downDeg * k };
+}
+
 /**
  * Labels at eye level (lane fps-view-20261128, the user on Valkenburgerstraat: "the street names in the distance are
  * super distracting"). Street and water names only within `lineDepthM` of the eye (the cross street you are about to

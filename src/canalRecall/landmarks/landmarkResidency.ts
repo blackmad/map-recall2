@@ -180,6 +180,12 @@ export function landmarkReachM(search: string, coarsePointer: boolean): number {
   return 1000;
 }
 
+/** Whether a model keeps the detail level it just left, for the way back: desktops only (`?landmarkSpares=0|1`). */
+export function keepSpareLevels(search: string, coarsePointer: boolean): boolean {
+  const asked = /[?&]landmarkSpares=([01])/.exec(search)?.[1];
+  return asked ? asked === '1' : !coarsePointer;
+}
+
 /** Ground metres between an anchor and the view centre ([lng, lat] each), the equirectangular approximation. */
 export function anchorDistanceM(anchor: readonly [number, number], centre: { lng: number; lat: number }): number {
   const cos = Math.cos((centre.lat * Math.PI) / 180);

@@ -1,26 +1,26 @@
 {
- "note": "Ceilings of check-bare-fronts.ts: lowered by --update, never raised.",
+ "note": "Ceilings of check-bare-fronts.ts: lowered by --update, never raised. Counted with the streets since 26 December 2026, as the ride builds a house; before that a house stood without any, so these are not the older counts (the same code gave 96/97/9, 26/12/4 and 37/26/2 that day).",
  "tiles": {
   "8414/5384": {
-   "emptyColumns": 46,
-   "stepWalls": 63,
-   "bareRoofs": 9,
+   "emptyColumns": 92,
+   "stepWalls": 97,
+   "bareRoofs": 5,
    "steppedFronts": 6,
    "pushedFronts": 15,
    "lostRoofs": 0
   },
   "8413/5384": {
-   "emptyColumns": 18,
-   "stepWalls": 9,
-   "bareRoofs": 1,
+   "emptyColumns": 26,
+   "stepWalls": 12,
+   "bareRoofs": 4,
    "steppedFronts": 5,
    "pushedFronts": 5,
    "lostRoofs": 0
   },
   "8414/5383": {
-   "emptyColumns": 23,
-   "stepWalls": 22,
-   "bareRoofs": 2,
+   "emptyColumns": 35,
+   "stepWalls": 26,
+   "bareRoofs": 1,
    "steppedFronts": 0,
    "pushedFronts": 5,
    "lostRoofs": 0

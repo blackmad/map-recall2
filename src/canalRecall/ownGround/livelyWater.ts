@@ -12,6 +12,7 @@
  */
 import { CANAL_WATER } from './canalSurfaces.js';
 import type { SurfaceEdit, Uniform } from './groundMaterial.js';
+import { TIME } from '../look/timeOfDay.js';
 
 export function livelyWaterOn(search?: string): boolean {
   const g = globalThis as { __canalRecallWater?: unknown; location?: { search?: string } };
@@ -43,6 +44,8 @@ export const LIVELY_WATER: LivelyWater = {
   bank: [0.085, 0.082, 0.045], horizon: [0.44, 0.52, 0.5], zenith: [0.22, 0.34, 0.42],
   foot: [0.03, 0.026, 0.016], footM: 3.4,
   ripple: 0.26, drift: 1, acrossM: 26, smear: 0.85,
+  // Evening and night (look/timeOfDay.ts): what the ripples pick up follows the sky.
+  ...TIME?.water,
 };
 
 /** Pixels of the ripple tile, and the steepest slope a byte holds. */

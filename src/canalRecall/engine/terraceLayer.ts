@@ -27,8 +27,8 @@ export const terraceLayerFlag = terracesFlag;
 export const MIN_ZOOM = 16;
 export const RADIUS_M = 150;
 export const NEAR_M = 60;
-/** The box hedge's leaves (about 1.3 x 1.3 x 1.1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
-const HEDGE = [0.84, 0.44, 0.47] as const, HEDGE_FOOT_M = 0.41, HEDGE_GREENS = ['#6c9c4a', '#5c8d47', '#4f8246'];
+/** The box hedge's leaves (about 1 x 1 x 1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
+const HEDGE = [0.95, 0.45, 0.46] as const, HEDGE_FOOT_M = 0.452;
 export const FADE_FROM_M = 110;
 export const REBUILD_M = 20;
 export const BUCKET_M = 50;
@@ -299,10 +299,12 @@ export class TerraceLayer {
     const some = near.filter(i => TERRACE_MODEL_IDS[this.units[i].m] === 'planter'); if (!some.length) return;
     this.plants ??= new PlantParts(THREE, this.root);
     if (!this.plants.here) { if (!this.plantsAsked) { this.plantsAsked = true; void this.plants.ready().then(ok => { if (ok) { this.builtAt = null; this.rebuilds.request(); this.cameraMap.triggerRepaint?.(); } }); } return; }
-    const mesh = new THREE.InstancedMesh(this.plants.shape('plant-hedge/near'), this.plants.leaves(), some.length), m = new THREE.Matrix4(), green = new THREE.Color();
+    // The furniture's own polygonOffset pulls the green block towards the eye, through leaves 4 cm before it; they take the same.
+    const leaves = Object.assign(this.plants.leaves(), { polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -12 });
+    const mesh = new THREE.InstancedMesh(this.plants.shape('cafe-hedge/near'), leaves, some.length), m = new THREE.Matrix4();
     some.forEach((i, j) => {
       const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
-      mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1)); mesh.setColorAt(j, green.set(HEDGE_GREENS[i % HEDGE_GREENS.length]));
+      mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1));
     });
     mesh.name = 'terraces/hedges'; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.computeBoundingSphere();
     this.scene.add(mesh); this.meshes.push(mesh);
