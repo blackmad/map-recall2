@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The kerb check no longer counts the back of a stone (2026-12-27)
+
+- **Found:** `check:kerb-contact` rose from 433 to 440 m in square 2_-3 when pavements got rounder pieces. One kerb of 7 m: the pavement behind it lies 1.5 cm nearer the stone's top than before, which is right.
+- **Cause:** a stone has two upright sides. "Pavement in front of the stone" was asked of both, and a pavement belongs against the back.
+- **Repair** (`kerbContact.ts` `lowest`): a side with the street on the other side of the stone is the back and is not asked. Known counts: 2_-3 433 to 283 m, -5_1 987 to 288 m. By the same rule the ground before the
+  rounder pieces has 283 and 297 m, and the ground before the kerbs were put on the pavement's edge still shows 6.8 km of pavement in front of the stone.
+
 ## Pavements are drawn in rounder pieces (2026-12-27)
 
 - **Found:** `check:ground-spots`, Ten Katestraat (52.36733, 4.86653): 208 m2 of torn ground (limit 205) once the strip along the fronts, 61 m by half a metre, was paved.
