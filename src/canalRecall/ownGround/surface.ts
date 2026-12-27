@@ -812,6 +812,20 @@ export class GroundSurface {
     return dir[0] * (dx / l) + dir[1] * (dy / l);
   }
 
+  /**
+   * The ground right beside a deck for the street that passes under it: on the tunnel's floor where one's mouth lies there, not on its rim
+   * (the cycle tunnel at 52.311025, 5.045589). `over`: the decks over a rider's head; under those the floor counts wherever it lies.
+   */
+  groundBeside(x: number, y: number, g = this.ground(x, y), over?: ReadonlySet<DeckSurface>): number {
+    const floor = this.cutFloor(x, y); if (!(floor < g)) return g;
+    for (const d of this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M))) ?? []) {
+      const at = GroundSurface.locate(d, x, y);
+      if (at.d - at.halfWidth >= DECK_BLEND_M) continue;
+      if (over ? !over.has(d) : at.d < at.halfWidth || !GroundSurface.inUnderStreets(d, at.s, x, y)) return g;
+    }
+    return floor;
+  }
+
   private lifted(x: number, y: number, skipUnder: boolean, heading?: Vec2, over?: ReadonlySet<DeckSurface>): number {
     let g = this.ground(x, y);
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
@@ -820,8 +834,7 @@ export class GroundSurface {
     // Under a deck (the street over a covered passage drawn as a way deck: Cornelis Lelylaan, IJdoornlaan) a rider
     // heading along a covered passage still rides its floor (lane covered-passages 2026-12-18); across, the deck.
     else if (this.cutBuckets.size && heading) { const floor = this.passageFloor(x, y, heading, true); if (floor === floor) return floor; }
-    // Right beside a deck the street below still runs on the tunnel's floor, not on the rim beside it (52.311025, 5.045589).
-    else if (this.cutBuckets.size && skipUnder) { const floor = this.cutFloor(x, y); if (floor === floor && floor < g && list?.every(d => { const at = GroundSurface.locate(d, x, y); return at.d >= at.halfWidth && (at.d - at.halfWidth >= DECK_BLEND_M || GroundSurface.inUnderStreets(d, at.s, x, y)); })) g = floor; }
+    else if (skipUnder || over) g = this.groundBeside(x, y, g, over);
     if (!list) return g;
     let z = g;
     for (const deck of list) {
