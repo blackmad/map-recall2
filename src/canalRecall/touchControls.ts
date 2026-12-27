@@ -88,13 +88,13 @@ export function dpadLayout(viewport: Viewport, band: Band = chromeBand(viewport)
 
 /**
  * The turn buttons. Upright, one at each side of the bike, just above the strip where the fact card and the question
- * stand (CARD_STRIP), so that a thumb never lands on a card and nothing moves when one comes up; turning round is small,
- * above the right one. On its side the phone has cards along the right, so the three sit together at the
+ * stand (CARD_STRIP), so that a thumb never lands on a card and nothing moves when one comes up. Only a long story, whose card
+ * is higher than the strip, lifts them. Turning round is small, above the right one. On its side the phone has cards along the right, so the three sit together at the
  * left hand.
  */
 function turnButtonLayout(viewport: Viewport, band: Band): DpadLayout {
   const upright = viewport.orientation === 'portrait';
-  const bottom = band.height - viewport.safeBottom - (upright ? CARD_STRIP + BUTTON_GAP : PAD_MARGIN);
+  const bottom = band.height - viewport.safeBottom - (upright ? Math.max(CARD_STRIP, (viewport.cardHeight ?? 0) - viewport.safeBottom) + BUTTON_GAP : PAD_MARGIN);
   const x = Math.round(band.x + PAD_MARGIN);
   const width = upright ? Math.round(band.width - PAD_MARGIN * 2) : TURN_BUTTON * 2 + BUTTON_GAP;
   const height = TURN_BUTTON + BUTTON_GAP + BACK_BUTTON;

@@ -12,8 +12,8 @@ import { useT } from '../../i18n/useT.ts';
 const SEAL = 72;
 /** This far up, in pixels, and a finger is pulling the card open. */
 const PULL = 26;
-/** The picture may stand this high: a tower rises above the card, a tile stays in it. */
-const PICTURE = { width: 172, height: 196 };
+/** The picture may stand this high: a tower rises above the card, but on a phone the turn button stands there. */
+const PICTURE = { width: 172, height: 196 }, PICTURE_PHONE = { width: 172, height: 160 };
 
 function Seal() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -33,8 +33,8 @@ export function NoticeCard({ model, onOpen, onClose, onAction }: {
 }) {
   const t = useT();
   const opens = model.kind === 'landmark';
-  const picture = model.picture ? pictureStyle(model.picture, PICTURE) : null;
   const { left, bottom, maxWidth } = model.place;
+  const picture = model.picture ? pictureStyle(model.picture, maxWidth < 480 ? PICTURE_PHONE : PICTURE) : null;
   // Pulled up, the card opens as it does for More; the click that ends the pull must not open it again.
   const pull = useRef<number | null>(null);
   const canOpen = opens && !!model.more;

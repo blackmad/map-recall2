@@ -13,7 +13,7 @@ import { rideHudOn } from './rideHud';
 import { PLACE_PICTURES, pictureStyle, PlacePictures } from './placePictures';
 import { noticeOpacity, noticePlace, withoutPronunciation, type NoticeCardModel } from './noticeCard';
 import { noteCardShown, sharedLedger } from './labelDrawLedger';
-import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers';
+import { cardTitleSpoils, cardWithheldNames, screenCardText, type CardSpoilerSource } from './cardSpoilers';
 import {
   buildBridges,
   type WaterLineFeature,
@@ -194,7 +194,9 @@ export class GameLandmarkRuntime {
     this._landmarkNoticeState = openNotice();
     if (source !== 'arrival') this._lastTriviaAt = this.raceTime;
     // A card that names a landmark keeps it out of the landmark question for a minute (#281).
-    if (source === 'drive-by' && notice.name) noteCardShown(sharedLedger(window as never), notice.name, performance.now());
+    // Tapped, it is the rider who asks: a question that was coming about it is dropped, and its card says the name.
+    if ((source === 'drive-by' || source === 'click') && notice.name) noteCardShown(sharedLedger(window as never), notice.name, performance.now());
+    if (source === 'click') this._releaseLandmarkApproach();
     // A deliberate request must be readable immediately, even when slow
     // rendering advances the capped simulation clock only a little per frame.
     // Automatic cards retain their normal fade-in.
@@ -894,7 +896,7 @@ export class GameLandmarkRuntime {
 
   _renderLandmarkNotice(): void {
     // A card already up when its street becomes the question keeps showing, with that name masked.
-    const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, cardWithheldNames(this));
+    const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, this._namesOffCard());
     // The card is its own hit target, so the bounds only exist for as long as
     // it is actually on screen. A stale rectangle would keep swallowing clicks
     // over open map after the card faded out.
@@ -1042,12 +1044,12 @@ export class GameLandmarkRuntime {
       pushBadge(tr('card.notTranslated', { lang: lm.extractLang.toUpperCase() }), 'lang');
     }
 
-    const screened = screenCardText({ name: lm.name || '', detail: withoutPronunciation(body) }, cardWithheldNames(this));
+    const screened = screenCardText({ name: lm.name || '', detail: withoutPronunciation(body) }, this._namesOffCard());
     (panel.querySelector('#landmark-panel-title') as HTMLElement).textContent = placeName(screened.name || '');
     const story = panel.querySelector('#landmark-panel-body') as HTMLElement;
     story.textContent = '';
     // The fact the card told comes first, so the card seems to grow.
-    const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, cardWithheldNames(this))) : '';
+    const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, this._namesOffCard())) : '';
     const paragraphs = (screened.detail || '').split(/\n\s*\n/).filter(Boolean);
     if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
     for (const text of paragraphs) story.appendChild(document.createElement('p')).textContent = text;
@@ -1118,7 +1120,7 @@ export class GameLandmarkRuntime {
     const told = notice.toldFact, first = story.firstElementChild;
     if (!told || !first) return;
     void this._rideMore?.(language()).then(file => {
-      const text = screenCardText({ name: '', detail: moreOfFact(file, told.featureId, told) }, cardWithheldNames(this)).detail;
+      const text = screenCardText({ name: '', detail: moreOfFact(file, told.featureId, told) }, this._namesOffCard()).detail;
       // Another card may have opened in the meantime: then this paragraph is no longer in the panel.
       if (!text || first.parentElement !== story) return;
       const rest = document.createElement('p');
@@ -1155,16 +1157,30 @@ export class GameLandmarkRuntime {
       this._overlay?.store?.setNotice?.(model);
       this._noticeMeasureAt = 0;
     }
-    if (!model) { this._noticeRect = null; return; }
+    if (!model) { this._noticeRect = null; this._liftTurnButtons(0); return; }
     if (now >= (this._noticeMeasureAt ?? 0)) {
       this._noticeMeasureAt = this._noticeMeasureAt === 0 ? now + 60 : now + 500;
       const card = document.getElementById('notice-card')?.getBoundingClientRect();
       const canvas = this.canvas.getBoundingClientRect();
       const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
       this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+      this._liftTurnButtons(card && model.kind === 'landmark' ? Math.round((canvas.bottom - card.top) * ky) : 0);
     }
     this._landmarkCardBounds = this._noticeRect ?? null;
     if (this._noticeRect) (this as unknown as { hud: { noteCard?(rect: object): void } }).hud.noteCard?.(this._noticeRect);
+  }
+
+  /** The names a card may not say. One the rider tapped keeps quiet only about a question that is up or about to be. */
+  _namesOffCard(): string[] {
+    return cardWithheldNames(this._landmarkNoticeSource === 'click' && !this.quizPromptName
+      ? { quizCandidateName: this.quizCandidateName, _silentPass: (this as CardSpoilerSource)._silentPass } : this);
+  }
+
+  /** A card higher than its strip would lie over the turn buttons: they go up with it. */
+  _liftTurnButtons(cardHeight: number): void {
+    if ((this.viewport.cardHeight ?? 0) === cardHeight) return;
+    this.viewport.cardHeight = cardHeight;
+    this.input?.layoutPad?.();
   }
 
   _renderNeighborhoodNotice(): void {

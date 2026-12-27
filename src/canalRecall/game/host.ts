@@ -146,6 +146,8 @@ export interface LandmarkHost extends GameCoreHost {
    *  around the rider (`buildingFacts.ts`). */
   /** The drawn pictures on the place cards (placePictures.ts). */
   _placePictures?: import('./placePictures').PlacePictures;
+  /** The longer stories behind More, per language, fetched on the first ask. */
+  _rideMore?: (language: import('../facts/rideText').RideLanguage) => Promise<import('../facts/rideMore').RideMore>;
   _buildingFacts?: import('../buildingFacts').BuildingFactStore;
   /** The businesses near the player, fetched on the first click on a shopfront (shopRuntime.ts). */
   _shopTiles?: import('../shopDirectory/tiles').ShopTiles | null;

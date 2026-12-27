@@ -2553,7 +2553,7 @@
   function screenCardText(card, names) {
     if (!names.length) return card;
     const mask = (text, fallback) => text && textSpoils(text, names) ? maskSpoiledName(text, names, fallback) : text;
-    const name = mask(card.name, "\u2026");
+    const name = mask(card.name, "? ? ?");
     const detail = mask(card.detail, "");
     const longDetail = mask(card.longDetail, "");
     if (name === card.name && detail === card.detail && longDetail === card.longDetail) return card;
@@ -5707,7 +5707,8 @@ ${register}` : detail,
       this._landmarkNoticeSource = source;
       this._landmarkNoticeState = openNotice();
       if (source !== "arrival") this._lastTriviaAt = this.raceTime;
-      if (source === "drive-by" && notice.name) noteCardShown(sharedLedger(window), notice.name, performance.now());
+      if ((source === "drive-by" || source === "click") && notice.name) noteCardShown(sharedLedger(window), notice.name, performance.now());
+      if (source === "click") this._releaseLandmarkApproach();
       if (source === "click") this._landmarkNoticeState.elapsed = DEFAULT_NOTICE_CONFIG.fadeSeconds;
       this._landmarkNoticeAlpha = source === "click" ? 1 : 0;
       this._ensureLandmarkImage(this._landmarkNotice);
@@ -6290,7 +6291,7 @@ ${register}` : detail,
     }
     // ---- Cards ----
     _renderLandmarkNotice() {
-      const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, cardWithheldNames(this));
+      const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, this._namesOffCard());
       this._landmarkCardBounds = null;
       this._landmarkCloseBounds = null;
       this._landmarkActionBounds = null;
@@ -6411,11 +6412,11 @@ ${lm.researchDetail}` : originalBody;
       if (lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language()) {
         pushBadge(t("card.notTranslated", { lang: lm.extractLang.toUpperCase() }), "lang");
       }
-      const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, cardWithheldNames(this));
+      const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, this._namesOffCard());
       panel.querySelector("#landmark-panel-title").textContent = placeName(screened.name || "");
       const story = panel.querySelector("#landmark-panel-body");
       story.textContent = "";
-      const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, cardWithheldNames(this))) : "";
+      const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, this._namesOffCard())) : "";
       const paragraphs = (screened.detail || "").split(/\n\s*\n/).filter(Boolean);
       if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
       for (const text of paragraphs) story.appendChild(document.createElement("p")).textContent = text;
@@ -6483,7 +6484,7 @@ ${lm.researchDetail}` : originalBody;
       const told = notice.toldFact, first = story.firstElementChild;
       if (!told || !first) return;
       void this._rideMore?.(language()).then((file) => {
-        const text = screenCardText({ name: "", detail: moreOfFact(file, told.featureId, told) }, cardWithheldNames(this)).detail;
+        const text = screenCardText({ name: "", detail: moreOfFact(file, told.featureId, told) }, this._namesOffCard()).detail;
         if (!text || first.parentElement !== story) return;
         const rest = document.createElement("p");
         rest.textContent = text;
@@ -6520,6 +6521,7 @@ ${lm.researchDetail}` : originalBody;
       }
       if (!model) {
         this._noticeRect = null;
+        this._liftTurnButtons(0);
         return;
       }
       if (now >= (this._noticeMeasureAt ?? 0)) {
@@ -6528,9 +6530,20 @@ ${lm.researchDetail}` : originalBody;
         const canvas = this.canvas.getBoundingClientRect();
         const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
         this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+        this._liftTurnButtons(card && model.kind === "landmark" ? Math.round((canvas.bottom - card.top) * ky) : 0);
       }
       this._landmarkCardBounds = this._noticeRect ?? null;
       if (this._noticeRect) this.hud.noteCard?.(this._noticeRect);
+    }
+    /** The names a card may not say. One the rider tapped keeps quiet only about a question that is up or about to be. */
+    _namesOffCard() {
+      return cardWithheldNames(this._landmarkNoticeSource === "click" && !this.quizPromptName ? { quizCandidateName: this.quizCandidateName, _silentPass: this._silentPass } : this);
+    }
+    /** A card higher than its strip would lie over the turn buttons: they go up with it. */
+    _liftTurnButtons(cardHeight) {
+      if ((this.viewport.cardHeight ?? 0) === cardHeight) return;
+      this.viewport.cardHeight = cardHeight;
+      this.input?.layoutPad?.();
     }
     _renderNeighborhoodNotice() {
       if (!rideHudOn()) {
