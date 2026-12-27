@@ -401,7 +401,7 @@ const EDGE_PART_M = 2.5;
  * `below`: a surveyed street or path clear under the deck there (a verge is no reason to stop: it left a ragged metre at slanted ends, 52.405859, 4.922171). At a declared end (DeckProfile.landing) the carry stops right before it, without the
  * pad: that lifted the first metre of the path under the Karspeldreef to the bridge's level (52.311478,4.965833).
  */
-export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'under' | 'landing'>, road: (x: number, y: number, station: number) => boolean, onDeck: (x: number, y: number) => boolean, below?: (x: number, y: number, station: number) => boolean): HoleCarry | undefined {
+export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'under' | 'landing'>, road: (x: number, y: number, station: number) => boolean, onDeck: (x: number, y: number) => boolean, below?: (x: number, y: number, station: number) => boolean, /** A street or path, no bank: the part of a lane it reaches into goes with it. */ paved: (x: number, y: number) => boolean = () => true): HoleCarry | undefined {
   if (!p.under?.length) return undefined;
   const n = p.s.length;
   let reach = 0, any = false, gap = 0;
@@ -463,7 +463,7 @@ export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'e
     for (let i = 0; i < n; i++) {
       if ((end - p.s[i]) * dir < 0 || (end - p.s[i]) * dir > EDGE_PART_M) continue;
       const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
-      for (let o = 0.9; o > wide; o -= 0.1) { const q = cols[from] - to * o; if (road(p.x[i] - dy / l * q, p.y[i] + dx / l * q, i)) wide = o; }
+      for (let o = 0.9; o > wide; o -= 0.1) { const q = cols[from] - to * o; const x = p.x[i] - dy / l * q, y = p.y[i] + dx / l * q; if (road(x, y, i) && paved(x, y)) wide = o; }
     }
     if (wide) part[c] = to * Math.min(1, wide + 0.1);
   }

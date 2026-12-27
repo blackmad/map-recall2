@@ -109,10 +109,10 @@
   52.379472, 4.844330). It follows the surveyed edge now. Street and path lifted onto a deck, at all 510 declared ends: 1,627 to 1,438 m2;
   low road edges stay at 56 m.
 - A road's edge lies anywhere within such a metre. Where the middle of that metre had no road, one corner of it fell 2.4 m and took a triangle of
-  5 m2 under the park with it (52.398421, 4.947848). The road's part goes with the metre beside it now: low edges 56 to 52 m, 11 m2 more of the
-  paving at the foot of the banks lifted, at most 1 m2 an end.
+  5 m2 under the park with it (52.398421, 4.947848). The road's part goes with the metre beside it now, a bank's
+  does not: that stood up in steps (52.302739, 5.020342). Low edges 56 to 54 m.
 - Two bridges side by side: each slab stopped up to 25 cm short of the line they share, and the sky showed between them from below (52.309934, 4.762210).
-  They reach it now; `check:deck-joints` finds none in 172 joints. None of these three is counted on the drawn cells yet.
+  They reach it now; `check:deck-joints` finds none in 172 joints. Counted on 82 cells: 27 counters over their limits before the last fix, 24 after; 30 where this began.
 
 ## 2026-12-25: The A10 no longer falls off its own bridge at the Diemerzeedijk
 

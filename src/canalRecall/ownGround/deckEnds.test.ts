@@ -224,4 +224,7 @@ test('a road whose edge lies partway into a lane keeps that edge up to the deck;
   const c = endCarry(p, (x, y) => x > 30 && y > -2.55 && y < 3, (x, y) => x <= 30 && y > -2.55 && y < 3, (_, y) => y > -2.55 && y < 3)!;
   const deck = { profile: { ...p, underCarry: c } } as never, up = (x: number, y: number) => !GroundSurface.inUnderStreets(deck, x, x, y);
   assert.ok(up(30.2, -2) && up(30.2, -2.54), 'the road to its edge'); assert.ok(!up(30.2, -2.9), 'not beyond');
+  // A bank beside the road is none of it.
+  const bank = endCarry(p, (x, y) => x > 30 && y > -2.55 && y < 3, (x, y) => x <= 30 && y > -2.55 && y < 3, (_, y) => y > -2.55 && y < 3, (_, y) => y > -2.45)!;
+  assert.ok(GroundSurface.inUnderStreets({ profile: { ...p, underCarry: bank } } as never, 30.2, 30.2, -2.54));
 });
