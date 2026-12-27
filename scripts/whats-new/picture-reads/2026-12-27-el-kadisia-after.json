@@ -1,0 +1,14 @@
+{
+ "pic": "2026-12-27-el-kadisia-after",
+ "sha": "d956934586803094",
+ "at": "52.37331,4.846324,23",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "gable-house-at-street-end (15-21 % from the left)",
+   "what": "12 % of the front is wall left of the windows, 60 % right",
+   "answer": "known: the generated house at the end of the street, not touched by this change"
+  }
+ ]
+}

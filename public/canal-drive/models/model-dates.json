@@ -13872,12 +13872,12 @@
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod1": {
-      "updatedAt": "2026-12-27T16:31:45.917Z",
+      "updatedAt": "2026-12-27T17:37:04.022Z",
       "version": "239a32ea1c976bb8",
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod2": {
-      "updatedAt": "2026-12-27T16:31:45.921Z",
+      "updatedAt": "2026-12-27T17:37:04.022Z",
       "version": "e942e6864c94fecf",
       "dateSource": "asset-update"
     },
@@ -16062,12 +16062,12 @@
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod1": {
-      "updatedAt": "2026-12-27T16:31:45.933Z",
+      "updatedAt": "2026-12-27T17:37:04.026Z",
       "version": "138ed8aa21e491ae",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod2": {
-      "updatedAt": "2026-12-27T16:31:45.933Z",
+      "updatedAt": "2026-12-27T17:37:04.026Z",
       "version": "9dcf5046b423e79e",
       "dateSource": "asset-update"
     },
@@ -16252,12 +16252,12 @@
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-46-52.lod1": {
-      "updatedAt": "2026-12-27T16:31:45.941Z",
+      "updatedAt": "2026-12-27T17:37:04.030Z",
       "version": "e0f398c318cabc4f",
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-46-52.lod2": {
-      "updatedAt": "2026-12-27T16:31:45.941Z",
+      "updatedAt": "2026-12-27T17:37:04.030Z",
       "version": "3f6d7b3de08f6aeb",
       "dateSource": "asset-update"
     },
@@ -27269,6 +27269,51 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-23T06:54:13.682Z",
       "version": "c831f0fc7b75b1f5",
+      "dateSource": "asset-update"
+    },
+    "robert-scottstraat-28": {
+      "updatedAt": "2026-12-27T17:48:20.010Z",
+      "version": "db997a15440aaaed",
+      "dateSource": "asset-update"
+    },
+    "robert-scottstraat-28.lod1": {
+      "updatedAt": "2026-12-27T17:48:31.246Z",
+      "version": "e5fe104430b2704f",
+      "dateSource": "asset-update"
+    },
+    "robert-scottstraat-28.lod2": {
+      "updatedAt": "2026-12-27T17:38:42.634Z",
+      "version": "d217a71e4f6a87a9",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246": {
+      "updatedAt": "2026-12-27T18:21:51.018Z",
+      "version": "89cc51453ce70adc",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod1": {
+      "updatedAt": "2026-12-27T17:48:27.930Z",
+      "version": "bebf766fd17519df",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246.lod2": {
+      "updatedAt": "2026-12-27T17:48:30.350Z",
+      "version": "b233b71604b9c63d",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22": {
+      "updatedAt": "2026-12-27T17:37:46.042Z",
+      "version": "fc4edab78d478d8a",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod1": {
+      "updatedAt": "2026-12-27T17:38:31.718Z",
+      "version": "cc54e443bfa13974",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-22.lod2": {
+      "updatedAt": "2026-12-27T17:38:34.754Z",
+      "version": "0cf5e6df17ef4255",
       "dateSource": "asset-update"
     }
   }

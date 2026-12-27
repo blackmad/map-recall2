@@ -1,5 +1,5 @@
 {
-  "toolchain": "c8f743efc6d9f39c967061558c4779515298a522d469914cbb44e1aed3b580da",
+  "toolchain": "51b8ab9eb1ef83aa4b4842c247875b31af7992ddb2d651aa0281cbce2e9ae7b8",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1872,6 +1872,9 @@
     "zuiderkerk": "1dfc5ad01243f593e7c41c3b3df5425e2b5327baa3b152cac8b4305905f59619",
     "zuiveringshal-west": "48df6c7a4f8f6548583ab5e480aac1996ce5ecb98679e1dadb2e8169025e6dbc",
     "zunderdorp-church": "27f20311abcab1f67c0fc052b89e36a48a34a325e81d00aac81b991c9d9db0ac",
-    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1"
+    "zwembad-bijlmer": "0dfa0051df9de14d482872a36d0e2a2a146e289ae1e1e328e78803f0440204b1",
+    "robert-scottstraat-28": "29f34fefe8e29b60912635714d003a30366f093771e388db1e45a173c28761ee",
+    "rustenburgerstraat-246": "31531dff52cbd9e5c091e304014f5070b58578c4a0ef131648d4bf15c9284db0",
+    "tweede-boerhaavestraat-22": "b1a4c18ebe699ac59681794e0e12fbd0f38b1bbebf8aae850bc7dbdbc4e3d15d"
   }
 }
