@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 
 export const EXTRACT_ROOT = 'public/data/extracts/amsterdam';
 /** Folders (and two files) of the extract the worker may read for a cell. The builder fails on a read outside them. */
-export const GROUND_FOLDERS = ['bay-lines-v1', 'courtyards-v1', 'elevation-v1', 'ground-extras-v1', 'ground-height-v1', 'houseboats.json', 'levels-v1', 'open-ground-v1', 'open-ground-v2', 'own-ground-osm-v1', 'parks-v1', 'paving-v1', 'piers-v1', 'rail-v1', 'road-marks-v1', 'roads-v1', 'street-dips-v1', 'tram-platforms-v1.json.gz'] as const;
+export const GROUND_FOLDERS = ['bay-lines-v1', 'courtyards-v1', 'elevation-v1', 'ground-extras-v1', 'ground-height-v1', 'houseboats.json', 'levels-v1', 'open-ground-v1', 'open-ground-v2', 'own-ground-osm-v1', 'parks-v1', 'paving-v1', 'piers-v1', 'rail-v1', 'road-marks-v1', 'roads-v1', 'street-dips-v1', 'tram-platforms-v1.json.gz', 'viaduct-pillars-v1'] as const;
 /** The worker's code (its bundle holds the crossing records and other built-in data too) and what builds and packs a cell. */
 const CODE = ['public/canal-drive/js/own-ground-worker.bundle.js', 'scripts/own-ground/build-finished-ground.ts', 'src/canalRecall/ownGround/finishedCell.ts'];
 

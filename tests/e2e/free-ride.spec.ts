@@ -196,7 +196,8 @@ test('free ride tells the street\'s name and the place ahead by itself, and lets
     return g.vectorMap.pinSightBlocked('test', church.ownX, church.ownY, g.osmLoader);
   }), { timeout: 60_000 }).not.toBeNull();
   const place = await pass(20);
-  expect(place.seen).toContain('drive-by:Westerkerk');
+  // Its tower is a landmark of its own, and stands nearer the street.
+  expect(place.seen.join()).toMatch(/drive-by:Wester(kerk|toren)/);
   expect(place.quiz).toBe('');
   // Standing there keeps it; riding away closes it, and the next street has its turn.
   await page.evaluate(() => { const g = (window as any).canalRecallGame; for (const l of g.landmarks) g._seenLandmarks.add(l.id); });

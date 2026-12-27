@@ -1,0 +1,36 @@
+{
+ "id": "koninkrijkszaal-simon-stevinstraat",
+ "name": "Koninkrijkszaal Simon Stevinstraat",
+ "heightMetres": 11,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1899,
+ "surveyedSource": "BAG pand 0363100012235970 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012235970 Koninkrijkszaal van Jehova's Getuigen (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#59403a",
+  "concrete": "#b9b6a2",
+  "stone": "#b3ab97",
+  "white": "#c3c4c0",
+  "dark": "#2a3037",
+  "glass": "#465562",
+  "slate": "#3d4348",
+  "copper": "#7d4f2a",
+  "ochre": "#6d6f6e",
+  "greyBrick": "#8b959a"
+ },
+ "attribution": {
+  "title": "Koninkrijkszaal Simon Stevinstraat",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.928155,
+  52.353944
+ ]
+}

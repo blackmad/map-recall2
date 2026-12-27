@@ -98,6 +98,16 @@ export function buildOve224Row(_w: number, _d: number, b: BuildingTools) {
       g: {paint: [[0, 10.31]], col: 'dark', shops: [shop(1.9, 4.6, 'dark', 0.6, 2.7, 0.5), shop(6.9, 9.4, 'dark', 0.6, 2.7, 0.5)], doors: [...dk(0.5, 1, 0.9), ...dk(5.0, 1, 0.8), ...doors(5.95, 1, PAINT, 0.8)]}},
     {k: BROWN, S: storeys([4.1], [6.15]), e: 7.2, slope: roof(7.2, 1.7, 1.5), foot: 3.6, heads: ['arch'], gutter: 'coping', bays: at([1.25, 3.3], 1.2), tops: [{m: 2.3, half: [[1.95, 8.4], [1.45, 8.4], [1.45, 9.1], [0.95, 9.1], [0.95, 9.8], [0.38, 9.8], [0.38, 10.6]], w: 0.8, y: [6.95, 8.45], coping: STONE}], g: {windows: [win(1.25, 1.2, 0.75, 2.7), win(3.3, 1.2, 0.75, 2.7)]}},
   ]);
+  // no. 248, the rest of the old farmhouse: its middle with the gate under a tiled roof between stepped gables, and the lower wing with the porch
+  const tiles: Look = {...BROWN, roof: TERRA};
+  loose(b, STREET, [[[1.30, 12.02], [5.37, 10.30]], [[4.45, 7.21], [8.22, 5.80]]], [
+    {k: tiles, S: storeys([4.3], [6.35]), e: 7.4, slope: roof(7.4, 2.6, 2.6), foot: 3.6, heads: ['arch'], gutter: 'coping', deep: 5.5, bays: [{t: 1.0, w: 0.9}, {t: 2.85, w: 1.3}], lucarnes: [{t: 2.3, w: 0.8, h: 1.1}],
+      more: all(cornice(7.4, 0.35, 0), p => { for (const [y0, y1, a, z] of [[0, 8.5, -5.4, 0.08], [8.5, 9.5, -4.4, -1.0], [9.5, 10.5, -3.6, -1.8], [10.5, 11.0, -3.0, -2.4]]) p.box(4.2, 4.52, y0, y1, a, z, 'brick'); p.box(4.15, 4.57, 11.0, 11.12, -3.05, -2.35, STONE); archRing(p, {t: 1.95, w: 2.0, sill: 0.1, spring: 2.5, crown: 3.1}, STONE, {th: 0.16}); }),
+      g: {doors: doors(0.98, 2, 'green', 0.94)}, doorTop: 2.6},
+    {k: tiles, S: storeys([3.95], [6.0]), e: 7.0, slope: roof(7.0, 2.4, 2.4), foot: 3.5, heads: ['arch'], gutter: 'coping', deep: 9, bays: at([1.35, 2.95], 1.15),
+      more: all(cornice(7.0, 0.35, 0), p => { p.box(0.02, 1.0, 0, 2.6, 0, 1.5, 'brick'); p.quad([-0.05, 2.6, 1.65], [1.15, 2.6, 1.65], [1.0, 3.7, 0], [-0.05, 3.7, 0], TERRA); p.tris([[1.15, 2.6, 1.65], [1.15, 2.6, 0], [1.0, 3.7, 0]], TERRA); }),
+      g: {windows: [win(2.95, 1.15, 0.8, 2.9), win(1.65, 1.1, 0.8, 2.9)]}},
+  ]);
 }
 
 /* Nos. 252-256 (1904): a black shop front under one wide glazed arch, two floors of red brick over it. */

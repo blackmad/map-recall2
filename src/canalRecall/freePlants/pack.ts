@@ -23,7 +23,7 @@ export interface IndexedMesh { positions: number[]; normals: number[]; colours: 
 interface Entry { name: string; vertices: number; indices: number; scale: number }
 
 /** Vertex colours run to this, so a sunlit leaf can be lighter than its tint. */
-const COLOUR_MAX = 2;
+const COLOUR_MAX = 4;
 const STRIDE = 6 + 3 + 4 + 4, clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, Math.round(v)));
 
 /** 17 bytes a corner: place 16 bit, normal 8, colour and bark 8, picture 16; then 16-bit indices. */

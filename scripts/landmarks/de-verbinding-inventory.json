@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "de-verbinding",
+ "pand": "0363100012078085",
+ "brief": "scripts/landmarks/de-verbinding-brief.md",
+ "signature": [
+  "dv-vaults",
+  "dv-birds",
+  "dv-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-105",
+   "bearing": 105,
+   "lengthM": 33.6,
+   "centre": [
+    4.824261,
+    52.376094
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-284",
+   "bearing": 284,
+   "lengthM": 33.6,
+   "centre": [
+    4.823992,
+    52.3761355
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-15",
+   "bearing": 15,
+   "lengthM": 19.2,
+   "centre": [
+    4.8241875,
+    52.376261
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_12-13-00_00383",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "dv-vaults",
+     "kind": "other",
+     "where": "three round vaults side by side, brick panels between white ribs",
+     "approxSizeM": [
+      18.6,
+      16.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002395_pano_0005_000006",
+     "how": "Roof and both ends"
+    },
+    {
+     "id": "dv-birds",
+     "kind": "other",
+     "where": "relief of two birds in orange lines on the white box over the entrance",
+     "approxSizeM": [
+      7.1,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002395_pano_0005_000006",
+     "how": "Entrance"
+    },
+    {
+     "id": "dv-glass",
+     "kind": "window-shape",
+     "where": "glass wall of four by four panes on the street side",
+     "approxSizeM": [
+      5.5,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002395_pano_0005_000006",
+     "how": "Street side"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

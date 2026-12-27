@@ -1,0 +1,35 @@
+{
+ "id": "danzigerkade-25",
+ "name": "Danzigerkade 25-27, grey hall with a green, white and red fascia",
+ "heightMetres": 8.6,
+ "galleryView": {
+  "yawDeg": 250,
+  "pitchDeg": 14
+ },
+ "bagYear": 2007,
+ "surveyedSource": "BAG pand 0363100012132481 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-09_07-28-34_00850 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012132481 hall (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#566b76",
+  "dark": "#35383b",
+  "slate": "#4b4c4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "greyBrick": "#77797a",
+  "concrete": "#8d8f8f",
+  "stone": "#dfe1df",
+  "green": "#4c7a4f",
+  "red": "#a5504e"
+ },
+ "attribution": {
+  "title": "Danzigerkade 25-27, grey hall with a green, white and red fascia",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-09_07-28-34_00850/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

@@ -58,14 +58,15 @@ export function encodeFronts(fronts: readonly { a: P2; b: P2; tufts: readonly Tu
   return out;
 }
 /** The drawn wall stands up to 0.2 m proud of its footprint. */
-const PROUD_M = 0.16;
+const PROUD_M = 0.16, OFF_GRID_M = 0.18;
 export function decodeLeaves(key: string, tile: LeafTile): LeafItem[] {
   const [ox, oy] = tileOrigin(key), out: LeafItem[] = [];
   for (const [x, y, deg, text] of tile.fronts) {
     // A tuft has +y off the wall, so its +x runs against the front: the street is on the front's right.
     const t = deg * Math.PI / 1800, dx = Math.cos(t), dy = Math.sin(t), bytes = atob(text);
     for (let i = 0; i + 2 < bytes.length; i += 3) {
-      const u = bytes.charCodeAt(i) * UNIT_M, z = bytes.charCodeAt(i + 1) * UNIT_M, last = bytes.charCodeAt(i + 2), off = PROUD_M + (last >> 4) * OUT_M, scale = SIZES[(last >> 2) & 3] * (0.94 + 0.02 * ((bytes.charCodeAt(i) * 7 + bytes.charCodeAt(i + 1) * 3) % 7));
+      // A little off the grid the photo was read on, or a whole wall of them shows its squares.
+      const h = Math.imul(bytes.charCodeAt(i) * 257 + bytes.charCodeAt(i + 1) + x, 2654435761) >>> 0, u = bytes.charCodeAt(i) * UNIT_M + ((h & 255) / 255 - 0.5) * OFF_GRID_M, z = bytes.charCodeAt(i + 1) * UNIT_M + (((h >>> 8) & 255) / 255 - 0.5) * OFF_GRID_M, last = bytes.charCodeAt(i + 2), off = PROUD_M + (last >> 4) * OUT_M, scale = SIZES[(last >> 2) & 3] * (0.94 + 0.02 * ((bytes.charCodeAt(i) * 7 + bytes.charCodeAt(i + 1) * 3) % 7));
       const [lng, lat] = fromLocal(ox + x / 100 + dx * u + dy * off, oy + y / 100 + dy * u - dx * off);
       out.push({ model: TUFTS[(last & 3) * 2 + ((bytes.charCodeAt(i) >> 2) + (bytes.charCodeAt(i + 1) >> 2)) % 2], paint: 'black', lng, lat, yaw: t + Math.PI, scale, z });
     }

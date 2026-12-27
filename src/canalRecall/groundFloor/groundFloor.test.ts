@@ -135,6 +135,8 @@ test('renderer: no record leaves the template front byte-identical', () => {
   // bike re-taken 2026-12-25: one or two bikes outside, on rounder wheels (shopProps/layout.ts); only bike moved.
   // kruidvat and books re-taken 2026-12-25 (PR 765, retailFront.ts): Kruidvat has its own sliding doors in the middle, and the
   // book table outside stands beside the door instead of before it (standsClearOf); only those two moved.
+  // All but one template re-taken 2026-12-26: every shop door is drawn to be told from the panes beside it (PR 830, doorUnit). Compared
+  // with the front before it, no triangle outside the door's own opening moved.
   // febo re-taken 2026-12-11 (a44fd07810, David's ruling): the FEBO template itself moved from the yellow board to red
   // letters on a white board (retailTemplates.ts LOOKS_N, BRAND_RULINGS); only febo moved.
   // Lane shop-interiors-20261211: the golden is the template path; the Storefronts 2.0 props (`?shop3dInteriors`,

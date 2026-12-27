@@ -33,9 +33,6 @@ export const NameWithheld: Story = { args: { here: { name: '', hidden: true, sub
 const turn = { lead: 'Your next turn', here: { name: 'Prinsengracht' }, notes: [{ id: 'feedback' as const, text: 'Which way to Prinsengracht?' }] };
 export const TurnToFind: Story = { args: turn };
 export const PhoneTurnToFind: Story = { args: { ...turn, compact: true, stacked: true }, parameters: phone };
-export const DueStreet: Story = {
-  args: { goal: { kind: 'ride', label: 'Ride to a street you have met', sign: { name: '', hidden: true }, distance: '6.8 km', needleDeg: 300, line: 'You will be asked its name when you get there.' } },
-};
 export const Delivery: Story = { args: { goal: order } };
 export const DeliveryWithNeedle: Story = { args: { goal: { ...order, line: 'Follow the needle.', needleDeg: 20 } } };
 export const DeliveryAtTheDoor: Story = { args: { goal: atDoor } };

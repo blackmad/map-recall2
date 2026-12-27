@@ -3,6 +3,8 @@
  *
  *   NODE_USE_ENV_PROXY=1 npx tsx scripts/planting/build-planting.ts [--csv file] [--out dir]
  *
+ *   … --kinds   keeps every bed of the extract as it is (its measured hedges too) and only reads its kind again.
+ *
  * Source: the city's register of green objects (objectenopenbareruimte/groenobjecten, open data, 176 MB as CSV; kept in
  * .cache/planting). Grass is left out: the ground draws it. Where the register has nothing (Amstelveen, Diemen, parks
  * others keep), the BGT shrubs, beds and hedges of parks-v1 are used, as plain shrub.
@@ -24,13 +26,13 @@ const ROOT = 'public/data/extracts/amsterdam', csv = arg('csv') ?? '.cache/plant
 const SIMPLIFY_M = 0.12;
 
 /** The register's kind as ours; null: not a planted bed (grass, reed) or not known. */
-function kindOf(type: string, plus: string): PlantKind | null {
+function kindOf(type: string, plus: string, plus2: string): PlantKind | null {
   switch (type) {
     case 'Bosplantsoen': return 'wood';
     case 'Haag': return 'hedge';
     case 'Bodembedekkers': return /rozen/.test(plus) ? 'rose' : 'cover';
     case 'Struikrozen': return 'rose';
-    case 'Planten': return plus === 'Wisselperken' ? 'annual' : 'perennial';
+    case 'Planten': return plus === 'Wisselperken' ? 'annual' : plus2 === 'Siergras' ? 'grass' : plus2 === 'Prairiebeplanting' ? 'prairie' : plus2 === 'Bodembedekkende vaste planten' ? 'mat' : 'perennial';
     case 'Gemengde beplanting': return 'shrub';
     case 'Heesters': return /rozen/i.test(plus) ? 'rose' : plus === 'Grove sierheester' ? 'tall' : 'shrub';
   }
@@ -106,7 +108,7 @@ let head: string[] | null = null, newest = '';
 for await (const r of records(csv)) {
   if (!head) { head = r; continue; }
   const v = (k: string) => r[head!.indexOf(k)] ?? '';
-  const kind = kindOf(v('typeObject'), v('typeObjectPlus'));
+  const kind = kindOf(v('typeObject'), v('typeObjectPlus'), v('typeObjectPlus2'));
   if (!kind || !v('geometrie') || v('objectEindtijd') || v('verwijderdatum') || !['0', ''].includes(v('relatieveHoogteligging'))) continue;
   if (v('mutatiedatum') > newest) newest = v('mutatiedatum');
   const h = Number(v('hoogte')) || 0, height = h || (/^1 tot/.test(v('hoogteklasseHaag')) ? 1.6 : 0);
@@ -121,6 +123,17 @@ for (const f of readdirSync(parks).sort()) {
   for (const h of cell.hedges) fill('hedge', h.map(e => decodeLine(e) as Pt[]));
 }
 
+if (process.argv.includes('--kinds')) {
+  const now = new Map<string, number>(); let beds = 0, changed = 0, gone = 0;
+  for (const list of cells.values()) for (const [kind, , ...rings] of list) now.set(JSON.stringify(rings), kind);
+  for (const f of readdirSync(join(out, 'cells'))) {
+    const file = join(out, 'cells', f), cell = JSON.parse(gunzipSync(readFileSync(file)).toString()) as { areas: EncodedArea[] }, was = changed;
+    for (const a of cell.areas) { beds++; const kind = now.get(JSON.stringify(a.slice(2))); if (kind === undefined) gone++; else if (kind !== a[0]) { changed++; a[0] = kind; } }
+    if (changed > was) writeFileSync(file, gzipSync(JSON.stringify(cell), { level: 9 }));
+  }
+  console.log(`${beds} beds, ${changed} of another kind now, ${gone} no longer in the register (kept)`);
+  process.exit(0);
+}
 rmSync(join(out, 'cells'), { recursive: true, force: true }); mkdirSync(join(out, 'cells'), { recursive: true });
 let bytes = 0;
 for (const [key, areas] of cells) { const z = gzipSync(JSON.stringify({ version: 1, key, areas }), { level: 9 }); bytes += z.length; writeFileSync(join(out, 'cells', `${key}.json.gz`), z); }

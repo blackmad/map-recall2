@@ -229,10 +229,10 @@ async function main(): Promise<void> {
         blanked += maskWater(r, sx, sy + SRC, rings);
         // Building sites paved since AHN flew (staleRelief.ts): holes, filled from today's level around them.
         // A ring with `levelNAP` is set to today's measured street level instead (a site beside water: a hole there
-        // would fill from the water side). Water pixels stay blank either way.
+        // would fill from the water side). Pixels the survey left out (water, buildings) stay blank, unless the ring is `covered`.
         for (const s of STALE_RELIEF) {
           const stale = ringRaster([s.rd], sx, sy + SRC, r.width, r.height, PX), level = s.levelNAP ?? NaN;
-          for (let k = 0; k < stale.length; k++) if (stale[k] && r.data[k] === r.data[k]) { r.data[k] = level; staleBlanked++; }
+          for (let k = 0; k < stale.length; k++) if (stale[k] && (s.covered || r.data[k] === r.data[k])) { r.data[k] = level; staleBlanked++; }
         }
         const small = downsample(r, factor);
         const ox = (sx - x0) / STEP, oy = (sy - y0) / STEP;

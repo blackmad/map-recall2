@@ -238,5 +238,7 @@ export async function runLookParity(options: ParityOptions = {}): Promise<Parity
     }
   }
   renderer.dispose();
+  // dispose() leaves the browser's drawing context alive until its next clean-up: 24 of them took 8 GB in the shadow test.
+  renderer.forceContextLoss();
   return out;
 }

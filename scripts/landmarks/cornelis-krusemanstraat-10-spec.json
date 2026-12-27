@@ -1,0 +1,31 @@
+{
+ "id": "cornelis-krusemanstraat-10",
+ "name": "De Kleine Nicolaas, Cornelis Krusemanstraat 10",
+ "heightMetres": 19,
+ "bagYear": 1922,
+ "galleryView": {
+  "yawDeg": 200,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012102419 (CC0, built 1922) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022, 2023 and 2024 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#6d6053",
+  "greyBrick": "#55504a",
+  "white": "#ebe8de",
+  "stone": "#d6d0c2",
+  "bronze": "#6b3f25",
+  "red": "#cf6a3c",
+  "copper": "#7f8482",
+  "slate": "#5b5a57",
+  "dark": "#25282a",
+  "glass": "#4a5a66"
+ },
+ "attribution": {
+  "title": "De Kleine Nicolaas, Cornelis Krusemanstraat 10, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002920_pano_0002_000001/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012102419 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

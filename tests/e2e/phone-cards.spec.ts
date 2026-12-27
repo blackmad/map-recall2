@@ -47,7 +47,7 @@ async function driveByCard(page: Page) {
       const css = (b: any): Box | null => b ? { x: rect.left + b.x * kx, y: rect.top + b.y * ky, w: (b.w ?? b.width) * kx, h: (b.h ?? b.height) * ky } : null;
       const dom = (selector: string): Box | null => { const r = document.querySelector(selector)?.getBoundingClientRect(); return r ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; };
       const pad = g.hud.layout?.dpad;
-      const padRects = pad ? Object.values(window.CanalRecallUi.streetPadRects(pad)).map(css) : [];
+      const padRects = Object.values(pad?.buttons ?? {}).map(css);
       const hint = g.hud._touchHintDrawn && performance.now() - g.hud._touchHintDrawn.at < 200 ? css(g.hud._touchHintDrawn) : null;
       const chips = [...document.querySelectorAll('#utility-buttons > *')]
         .filter(el => (el as HTMLElement).checkVisibility({ opacityProperty: true, visibilityProperty: true }))
@@ -98,7 +98,6 @@ test('arrival keycaps are drawn ≥ 44 CSS px on the phone', async ({ page }, te
   await openRoute(page, { travelMode: 'car', viewMode: 'chase' });
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 200, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
     g.player.x = g.track.finishPoint.x; g.player.y = g.track.finishPoint.y; g.player.speed = 0;

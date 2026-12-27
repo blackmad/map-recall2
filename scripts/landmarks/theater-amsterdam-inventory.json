@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "theater-amsterdam",
+ "pand": "0363100012242100",
+ "brief": "scripts/landmarks/theater-amsterdam-brief.md",
+ "signature": [
+  "ta-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 70.4,
+   "centre": [
+    4.8766266,
+    52.3969373
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-344",
+   "bearing": 344,
+   "lengthM": 60.6,
+   "centre": [
+    4.8769083,
+    52.3973175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 45.9,
+   "centre": [
+    4.8773026,
+    52.3967286
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00095",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 25.1,
+   "centre": [
+    4.8773873,
+    52.3972858
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "ta-roof",
+     "kind": "other",
+     "where": "thin roof on slender columns round the glass foyer",
+     "approxSizeM": [
+      53,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00673",
+     "how": "deck() and posts()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-162",
+   "bearing": 162,
+   "lengthM": 14.7,
+   "centre": [
+    4.8768747,
+    52.396654
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

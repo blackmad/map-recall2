@@ -1,0 +1,311 @@
+{
+ "schemaVersion": 1,
+ "id": "andrieskerk",
+ "pand": "0363100012120748",
+ "brief": "scripts/landmarks/andrieskerk-brief.md",
+ "signature": [
+  "ak-hall",
+  "ak-name",
+  "ak-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-271",
+   "bearing": 271,
+   "lengthM": 13.5,
+   "centre": [
+    4.867885,
+    52.3318605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-180",
+   "bearing": 180,
+   "lengthM": 13.3,
+   "centre": [
+    4.8681135,
+    52.3317155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 9.3,
+   "centre": [
+    4.867951,
+    52.331703
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-34",
+   "bearing": 34,
+   "lengthM": 8.3,
+   "centre": [
+    4.8683225,
+    52.3318905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-146",
+   "bearing": 146,
+   "lengthM": 8,
+   "centre": [
+    4.868325,
+    52.3317845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-301",
+   "bearing": 301,
+   "lengthM": 7.8,
+   "centre": [
+    4.8678545,
+    52.33177
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-26",
+   "bearing": 26,
+   "lengthM": 7.1,
+   "centre": [
+    4.867931,
+    52.3319435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-233",
+   "bearing": 233,
+   "lengthM": 6.9,
+   "centre": [
+    4.8678555,
+    52.3317155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-0",
+   "bearing": 0,
+   "lengthM": 4.9,
+   "centre": [
+    4.868236,
+    52.331911
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-64",
+   "bearing": 64,
+   "lengthM": 4.7,
+   "centre": [
+    4.8680565,
+    52.331938
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-28",
+   "bearing": 28,
+   "lengthM": 4.6,
+   "centre": [
+    4.868089,
+    52.3318955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-297",
+   "bearing": 297,
+   "lengthM": 3.4,
+   "centre": [
+    4.867989,
+    52.3319435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-334",
+   "bearing": 334,
+   "lengthM": 3.3,
+   "centre": [
+    4.8681785,
+    52.3319045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-152",
+   "bearing": 152,
+   "lengthM": 3.3,
+   "centre": [
+    4.868295,
+    52.331698
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w15-190",
+   "bearing": 190,
+   "lengthM": 3.2,
+   "centre": [
+    4.868251,
+    52.3316935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w16-90",
+   "bearing": 90,
+   "lengthM": 3,
+   "centre": [
+    4.868316,
+    52.3317185
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-13-06_00083",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "ak-hall",
+     "kind": "other",
+     "where": "many-sided brick hall with blank corner facets",
+     "approxSizeM": [
+      3.65,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-28_13-40-42_01170",
+     "how": "East front"
+    },
+    {
+     "id": "ak-name",
+     "kind": "lettering",
+     "where": "the name Andrieskerk in dark letters",
+     "approxSizeM": [
+      3.45,
+      7.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-28_13-40-42_01170",
+     "how": "East front"
+    },
+    {
+     "id": "ak-roof",
+     "kind": "other",
+     "where": "folded zinc roof with standing seams",
+     "approxSizeM": [
+      3.65,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-28_13-40-42_01170",
+     "how": "On the hall"
+    }
+   ]
+  },
+  {
+   "tag": "w17-239",
+   "bearing": 239,
+   "lengthM": 3,
+   "centre": [
+    4.8678745,
+    52.3319325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

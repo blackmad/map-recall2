@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
-  dealOrder, decodeCorners, gradeFor, metresBetween, nextHelp, pathFromRider, pickStand, routeWay, sayFromHere, sayWay, seededRandom,
-  SHIFT_DOORS, shiftSummary, signPosts, STANDS, streetWeights, warmthOf, wayTrouble,
+  approachSpeed, dealOrder, decodeCorners, gradeFor, HAND_OVER_M, handOverNow, metresBetween, nextHelp, pathFromRider, pickStand, routeWay, sayFromHere, sayWay, seededRandom,
+  SHIFT_DOORS, shiftSummary, signPosts, STANDS, STANDS_AT_M, streetWeights, warmthOf, wayTrouble,
   type DeliveryCornersFile, type Order, type RouteSample, type StreetKnowledge, type WaySay,
 } from './delivery.ts';
 
@@ -161,4 +161,20 @@ test('three streets that meet share one sign post, with every name on it', () =>
   assert.ok(posts[0].names.includes('Tweede Boomdwarsstraat') && posts[0].names.includes('Lindenstraat'));
   assert.equal(new Set(posts.map(p => `${p.lat},${p.lng}`)).size, posts.length);
   for (const post of posts) assert.equal(new Set(post.names).size, post.names.length);
+});
+
+test('the bike eases off and stands at the same place whatever its speed', () => {
+  for (const top of [1.5, 3, 6, 15]) {
+    let distance = 60, speed = top, hardest = 0;
+    // The limit is followed half a second late, as the bike does.
+    while (!handOverNow(distance, speed, distance)) { const next = speed + (approachSpeed(distance, top, speed) - speed) * (1 - Math.exp(-1 / 30)); hardest = Math.max(hardest, (speed - next) * 60); speed = next; distance -= speed / 60; }
+    assert.ok(Math.abs(distance - STANDS_AT_M) < 1, `${top} m/s hands over at ${distance}`);
+    assert.ok(speed < 4, `${top} m/s still rolls at ${speed}`);
+    assert.ok(hardest < 9, `${top} m/s brakes at ${hardest}`);
+  }
+});
+
+test('a rider who stops short or passes by is served too, but not from across the street', () => {
+  assert.ok(handOverNow(9, 0, 9)); assert.ok(!handOverNow(HAND_OVER_M + 1, 0, HAND_OVER_M + 1));
+  assert.ok(handOverNow(8.6, 3, 8)); assert.ok(!handOverNow(8, 3, 8));
 });

@@ -82,6 +82,7 @@ import { fpsPinCullOn, fpsPinShown, PinSightCache, type PinSightTest } from './f
 /** A tap within this many world px of a way's edge names it (~5 m). */
 const WAY_TAP_SLOP_PX = 15;
 const BRIDGE_COLOUR = '#2f6f9f';
+const NO_PLACES: ReadonlyMap<string, unknown> = new Map();
 
 export interface FreeRideHost extends LandmarkHost {
   state: number;
@@ -105,6 +106,7 @@ export interface FreeRideHost extends LandmarkHost {
   _freeRideOriginCue?: StreetOriginCue | null;
   /** What the street sign says (presentationRuntime.ts). */
   _lastPlaqueName?: string;
+  _rideTextReady?: boolean;
   _freeRideRestore?: { labels: boolean } | null;
   _freeRideLabels?: { labels: unknown; names: Set<string>; index: StreetLabelCandidates<StreetLabelAnchor> } | null;
   /** The collection (freeRideCollection.ts); null unless `?collection=1` (off by default, F1 #311). */
@@ -231,7 +233,8 @@ export class GameFreeRideRuntime {
         index: new StreetLabelCandidates<StreetLabelAnchor>(),
       };
     }
-    const knowledge = { mapLabelNames: cache.names, knownPlaces: new Map<string, unknown>() };
+    // One map for every frame: a new one read as changed knowledge, and the whole city's names were sorted again.
+    const knowledge = { mapLabelNames: cache.names, knownPlaces: NO_PLACES };
     const index = cache.index;
     const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
     return (anchors, cx, cy, reach) => index.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
@@ -712,6 +715,8 @@ export class GameFreeRideRuntime {
 
   /** What is known of the street on the sign besides its name's origin, which stands under the sign, when no place in view has the card (freeRideTrivia.ts). */
   _freeRideStreetOrigin(): void {
+    // The reasons behind the names are still on their way: the cue keeps the name.
+    if (this._rideTextReady === false) return;
     const cue = (this._freeRideOriginCue ||= new StreetOriginCue());
     const name = cue.due(this._lastPlaqueName || '', this.raceTime);
     if (!name) return;

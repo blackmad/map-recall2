@@ -228,8 +228,9 @@ export function beyondOrigin(
   name: string,
   type: RouteKnowledgeType,
   normalise: (name: string) => string,
+  hasStories: (id: string) => boolean = () => false,
 ): StreetKnowledgeEntry | undefined {
   const types: RouteKnowledgeType[] = type === 'bridge' ? ['bridge'] : type === 'street' ? ['street', 'water'] : ['water', 'street'];
-  const entry = types.map(kind => index.get(`${kind}:${normalise(name)}`)).find(known => known?.wikipediaExtract || known?.structureFact);
+  const entry = types.map(kind => index.get(`${kind}:${normalise(name)}`)).find(known => known?.wikipediaExtract || known?.structureFact || !!known?.id && hasStories(known.id));
   return entry && { ...entry, nameOrigin: undefined, nameOriginNl: undefined };
 }

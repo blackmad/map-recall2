@@ -1,0 +1,35 @@
+{
+ "id": "archangelkade-9-21",
+ "name": "Archangelkade 9 to 21, warehouse row, south end",
+ "heightMetres": 9.5,
+ "galleryView": {
+  "yawDeg": 50,
+  "pitchDeg": 14
+ },
+ "bagYear": 1976,
+ "surveyedSource": "BAG pand 0363100012068941 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_00480 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012068941 warehouse; 0363100012140981 warehouse (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#566b76",
+  "dark": "#35383b",
+  "slate": "#4b4c4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "greyBrick": "#4d5256",
+  "concrete": "#9fa2a4",
+  "stone": "#b4b8ba",
+  "brick": "#4b4341",
+  "blue": "#474f86"
+ },
+ "attribution": {
+  "title": "Archangelkade 9 to 21, warehouse row, south end",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_00480/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

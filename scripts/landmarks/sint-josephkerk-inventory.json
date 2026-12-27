@@ -1,0 +1,296 @@
+{
+ "schemaVersion": 1,
+ "id": "sint-josephkerk",
+ "pand": "0363100012129592",
+ "brief": "scripts/landmarks/sint-josephkerk-brief.md",
+ "signature": [
+  "jk-tower",
+  "jk-gallery",
+  "jk-porch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-87",
+   "bearing": 87,
+   "lengthM": 17.6,
+   "centre": [
+    4.845788,
+    52.373077
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 12.7,
+   "centre": [
+    4.845703,
+    52.3729945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 12.3,
+   "centre": [
+    4.845604,
+    52.373046
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_03_55_00328",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "jk-tower",
+     "kind": "tower",
+     "where": "bell tower on four concrete legs with raised corners",
+     "approxSizeM": [
+      6.1,
+      21.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00347",
+     "how": "On the west block"
+    },
+    {
+     "id": "jk-gallery",
+     "kind": "other",
+     "where": "open concrete gallery with slatted ends",
+     "approxSizeM": [
+      6.1,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00347",
+     "how": "Top of the west front"
+    },
+    {
+     "id": "jk-porch",
+     "kind": "other",
+     "where": "wide recessed porch with red doors under a long canopy",
+     "approxSizeM": [
+      6.1,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_08_03_55_00347",
+     "how": "West front"
+    }
+   ]
+  },
+  {
+   "tag": "w04-267",
+   "bearing": 267,
+   "lengthM": 11.9,
+   "centre": [
+    4.8450565,
+    52.3731855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-179",
+   "bearing": 179,
+   "lengthM": 11.5,
+   "centre": [
+    4.8451785,
+    52.3730865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-176",
+   "bearing": 176,
+   "lengthM": 9.2,
+   "centre": [
+    4.8453765,
+    52.373092
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-356",
+   "bearing": 356,
+   "lengthM": 9.2,
+   "centre": [
+    4.8453535,
+    52.373303
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-357",
+   "bearing": 357,
+   "lengthM": 9.2,
+   "centre": [
+    4.8455345,
+    52.3733105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-357",
+   "bearing": 357,
+   "lengthM": 7.9,
+   "centre": [
+    4.845705,
+    52.373317
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-177",
+   "bearing": 177,
+   "lengthM": 7.4,
+   "centre": [
+    4.8455435,
+    52.373099
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-87",
+   "bearing": 87,
+   "lengthM": 6.7,
+   "centre": [
+    4.845899,
+    52.373219
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-357",
+   "bearing": 357,
+   "lengthM": 6.1,
+   "centre": [
+    4.8451965,
+    52.3732965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-267",
+   "bearing": 267,
+   "lengthM": 5.4,
+   "centre": [
+    4.8450915,
+    52.373109
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-357",
+   "bearing": 357,
+   "lengthM": 5.2,
+   "centre": [
+    4.845821,
+    52.3732675
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w15-87",
+   "bearing": 87,
+   "lengthM": 5.1,
+   "centre": [
+    4.8457655,
+    52.373296
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w16-177",
+   "bearing": 177,
+   "lengthM": 5.1,
+   "centre": [
+    4.845831,
+    52.3731655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

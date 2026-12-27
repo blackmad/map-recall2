@@ -48,11 +48,23 @@ test('planRoof marks only pre-1940 street saddles as turnable', () => {
       const plan = planRoof(`p${i}`, style, 14, 0, rect, undefined, 1880);
       const turnable = (style === 'canal' || style === 'c19') && !!plan && ['pitched', 'mansard', 'gable'].includes(plan.kind);
       assert.equal(!!plan?.streetRidge, turnable, `${style} ${plan?.kind}`);
-      if (plan?.streetRidge) assert.ok(plan.streetRidge.gables.length === 3 && !plan.streetRidge.gables.includes('spout'));
+      if (plan?.streetRidge) assert.deepEqual([plan.undescribed, ...plan.streetRidge.gables], [true, 'cornice'], 'split saddles wear cornices, no gable by lot');
     }
     assert.ok(!planRoof(`p${i}`, 'canal', 14, 0, rect, 'hipped', 1880)?.streetRidge, 'a mapped hipped roof stays');
     assert.ok(!planRoof(`p${i}`, 'canal', 14, 0, rect, 'saltbox', 1880)?.streetRidge, 'a mapped saltbox stays');
     assert.ok(!planRoof(`p${i}`, 'canal', 14, 0, rect, undefined, 1880, 'step')?.streetRidge, 'a register gable stays');
+  }
+});
+
+test('an undescribed saddle with its end on the street wears a straight cornice, with a hoist dormer on a 19th-century house', () => {
+  const { outer, local } = box(6, 12), facing = facingFor(outer);
+  for (const style of ['c19', 'canal'] as const) for (const kind of ['pitched', 'gable', 'mansard'] as const) {
+    const { plan } = planOf(style, local, kind, kind === 'mansard' ? undefined : 'gabled');
+    const [piece] = roofPiecesForOutline(outer, origin, plan, KX, facing);
+    assert.deepEqual([piece.plan.kind, piece.plan.gable, !!piece.plan.hoistDormer], ['gable', 'cornice', style === 'c19'], `${style} ${kind}`);
+    const h0 = 14 - plan.riseM, tris = (p: RoofPlan) => roofTrianglesForOutline(outer, origin, p, h0, dims, KX, facing).length;
+    const bare = tris({ ...plan, hoistDormer: undefined, pieces: plan.pieces?.map(q => ({ ...q, plan: { ...q.plan, hoistDormer: undefined } })) });
+    if (style === 'c19') assert.ok(tris(plan) > bare && tris(plan) - bare < 90, `${kind}: the dormer adds ${tris(plan) - bare} triangles`);
   }
 });
 

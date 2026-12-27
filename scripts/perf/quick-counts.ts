@@ -7,6 +7,7 @@
 import { chromium, devices, type Browser } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { FRAME_POSES, type FramePose } from './framePoses';
 import { judge, record, table, type Counts, type Recorded } from './quickBudget';
@@ -84,8 +85,26 @@ async function measure(browser: Browser, pose: FramePose, device: string) {
     stamp(`${what} TIMEOUT ${last.slice(0, 400)}`); return false;
   };
   await hold(); await settle('first');
+  // House cells just outside the view's own set stay when they are there already, so two runs that streamed in another order
+  // drew another set (3.62 and 3.81 M triangles at belt-36s, 26 Dec). Counted is the set this view asks for.
+  await page.evaluate(() => { const b = (window as any).canalRecallGame.vectorMap._bakedCoarse; if (b) { b.keepM = -Infinity; if (b.replan()) b.host.coverageChanged(); } });
   await page.evaluate(() => { const g = (window as any).canalRecallGame.vectorMap._ownGround; if (g?.ready) { g.residencyAt = null; g.updateResidency(); } });
   await hold(); const settled = await settle('second');
+  // Settled says that nothing is on its way that the game counts. A gate once measured 7 % more triangles than the same tree gave right after,
+  // so the count itself has to hold still too: the same steady frame twice, two seconds apart.
+  let before = '', steady = false;
+  for (let k = 0; k < 15 && !steady; k++) {
+    if (k) await page.waitForTimeout(2000);
+    const now = await page.evaluate(async () => {
+      const vm = (window as any).canalRecallGame.vectorMap, gl = (window as any).__canalPerf.gl, seen: number[][] = [];
+      for (let i = 0; i < 5; i++) { const a = gl.report().total; await new Promise<void>(r => { vm.host.once('render', () => r()); vm.host.triggerRepaint(); }); const b = gl.report().total; seen.push([b.triangles - a.triangles, b.draws - a.draws]); }
+      return String(seen.sort((a, b) => a[0] - b[0])[0]);
+    });
+    steady = now === before;
+    if (before && !steady) stamp(`changed ${before} to ${now}`);
+    before = now;
+  }
+  stamp(steady ? 'steady' : 'NEVER STEADY');
   const m = await page.evaluate(async (probe: string) => {
     const vm = (window as any).canalRecallGame.vectorMap, gl = (window as any).__canalPerf.gl, sf = vm._sharedFrame;
     const frame = async () => { const a = gl.report().total; await new Promise<void>(r => { vm.host.once('render', () => r()); vm.host.triggerRepaint(); }); const b = gl.report().total; return [b.triangles - a.triangles, b.draws - a.draws]; };
@@ -93,10 +112,10 @@ async function measure(browser: Browser, pose: FramePose, device: string) {
     const frames: number[][] = []; for (let k = 0; k < 5; k++) frames.push(await frame());
     frames.sort((a, b) => a[0] - b[0]); // the lowest is the steady frame: another one may redraw the shadow map as well
     const rep = gl.report(), progs = (vm.host.renderer.info.programs ?? []).map((p: any) => ({ name: p.name, used: p.usedTimes, key: p.cacheKey, late: (window as any).__links.late.get(p.program) ?? 0 }));
-    return { frames, rep, progs, heapMB: Math.round(((performance as any).memory?.usedJSHeapSize ?? 0) / 1e6), long: (window as any).__long, links: { ahead: (window as any).__links.ahead, inFrame: (window as any).__links.inFrame }, probe: probe ? (0, eval)(probe) : undefined };
+    return { frames, rep, progs, cells: [...(vm._bakedCoarse?.residents?.keys() ?? [])].sort().join(' '), heapMB: Math.round(((performance as any).memory?.usedJSHeapSize ?? 0) / 1e6), long: (window as any).__long, links: { ahead: (window as any).__links.ahead, inFrame: (window as any).__links.inFrame }, probe: probe ? (0, eval)(probe) : undefined };
   }, probe);
   await ctx.close();
-  return { pose: pose.name, device, settled, triangles: m.frames[0][0], draws: m.frames[0][1], frames: m.frames, programs: m.progs.length, linksInFrame: m.links.inFrame, linksAhead: m.links.ahead, gpuMB: m.rep.resident.totalDecodedMB, gateMB: m.rep.resident.totalMB, loadMB: Math.round(Object.values(bytes).reduce((a, b) => a + b, 0) / 1e5) / 10, bytes, heapMB: m.heapMB, longMs: m.long.reduce((s: number, e: number[]) => s + e[1], 0), owners: m.rep.byOwner, resident: m.rep.resident.byOwner, progs: m.progs, probe: m.probe, errors, log, secs: Math.round((Date.now() - t0) / 1000) };
+  return { pose: pose.name, device, settled: settled && steady, triangles: m.frames[0][0], draws: m.frames[0][1], frames: m.frames, programs: m.progs.length, linksInFrame: m.links.inFrame, linksAhead: m.links.ahead, gpuMB: m.rep.resident.totalDecodedMB, gateMB: m.rep.resident.totalMB, loadMB: Math.round(Object.values(bytes).reduce((a, b) => a + b, 0) / 1e5) / 10, bytes, heapMB: m.heapMB, longMs: m.long.reduce((s: number, e: number[]) => s + e[1], 0), owners: m.rep.byOwner, resident: m.rep.resident.byOwner, progs: m.progs, probe: m.probe, cells: m.cells, errors, log, secs: Math.round((Date.now() - t0) / 1000) };
 }
 
 await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
@@ -129,6 +148,10 @@ if (why) {
   const v = judge(recorded ?? { views: {}, history: [] }, counts);
   console.log(table(v.rows));
   for (const view of v.missing) console.log(`FAIL ${view}: ${counts[view] ? 'never recorded' : 'not measured'}`);
-  if (!v.ok) console.log('A view got heavier than recorded. Look with --out <file> (owners, resident, progs). Worth it? npm run perf:quick -- --record "<why>"');
+  if (!v.ok) {
+    const detail = out || path.join(os.tmpdir(), `quick-counts-${process.pid}.json`);
+    if (!out) fs.writeFileSync(detail, JSON.stringify(rows, null, 1));
+    console.log(`A view got heavier than recorded. What it drew: ${detail} (owners, resident, progs). Worth it? npm run perf:quick -- --record "<why>"`);
+  }
   process.exitCode = v.ok ? 0 : 1;
 }

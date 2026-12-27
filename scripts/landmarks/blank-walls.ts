@@ -81,13 +81,14 @@ export interface SeenPatch extends BlankPatch {id: string; at: LngLat; seenM: nu
   /** seen only from farther than REACH_M */ far?: true}
 
 /** Which patches of a placed model are seen, from how much street, and whether a neighbour stands against them. */
-export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[]): SeenPatch[] {
-  const near = look(spec, anchor, patches, REACH_M), wide = near.map((p, i) => ({p, i})).filter(({p}) => !p.party && p.seenM < SEEN_MIN && p.areaM2 >= FAR_MIN_M2);
-  look(spec, anchor, wide.map(({i}) => patches[i]), FAR_REACH_M).forEach((q, k) => { if (q.seenM >= FAR_SEEN_MIN) near[wide[k].i] = {...q, far: true}; });
+/** `selfHides`: the patch lies on the registered outline, so its own house hides it too (missing-fronts.ts). */
+export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[], selfHides = false): SeenPatch[] {
+  const near = look(spec, anchor, patches, REACH_M, selfHides), wide = near.map((p, i) => ({p, i})).filter(({p}) => !p.party && p.seenM < SEEN_MIN && p.areaM2 >= FAR_MIN_M2);
+  look(spec, anchor, wide.map(({i}) => patches[i]), FAR_REACH_M, selfHides).forEach((q, k) => { if (q.seenM >= FAR_SEEN_MIN) near[wide[k].i] = {...q, far: true}; });
   return near;
 }
 
-function look(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[], reach: number): SeenPatch[] {
+function look(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[], reach: number, selfHides: boolean): SeenPatch[] {
   const own = new Set(spec.suppressOsmIds ?? []), m = kx(anchor[1]), [ax, ay] = xy(anchor);
   if (!patches.length) return [];
   // The neighbours of the whole model once, in metres; each patch then keeps those within reach.
@@ -106,7 +107,7 @@ function look(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[], r
     const party = along.filter(([x, y]) => blocks.some(b => !b.own && inside(x + nx * 0.8, y + ny * 0.8, b))).length >= 2;
     // A block's own houses hide its back walls. The house the wall stands on does not: its outline reaches past a set-back wall, and its one
     // height is that of its tallest part, so it would hide every wall above its own annex.
-    const blockers = blocks.filter(b => !b.own || !along.some(([x, y]) => inside(x + nx * 0.4, y + ny * 0.4, b) || inside(x - nx * 0.8, y - ny * 0.8, b)));
+    const blockers = blocks.filter(b => !b.own || selfHides || !along.some(([x, y]) => inside(x + nx * 0.4, y + ny * 0.4, b) || inside(x - nx * 0.8, y - ny * 0.8, b)));
     let seenN = 0; const names = new Map<string, number>(), R = Math.ceil((reach + 10) / 50), gx = Math.floor(cx / 50), gy = Math.floor(cy / 50);
     for (let i = gx - R; i <= gx + R; i++) for (let j = gy - R; j <= gy + R; j++) for (const q of streets().get(`${i},${j}`) ?? []) {
       const dx = q.x - cx, dy = q.y - cy, d = Math.hypot(dx, dy), front = dx * nx + dy * ny;

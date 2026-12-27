@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "moermanskkade-301",
+ "pand": "0363100012244865",
+ "brief": "scripts/landmarks/moermanskkade-301-brief.md",
+ "signature": [
+  "mk301-slabs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-251",
+   "bearing": 251,
+   "lengthM": 42.9,
+   "centre": [
+    4.8712245,
+    52.39977
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-71",
+   "bearing": 71,
+   "lengthM": 42.8,
+   "centre": [
+    4.871519,
+    52.3998325
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00517",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "mk301-slabs",
+     "kind": "other",
+     "where": "deep dark slabs right round with light edges",
+     "approxSizeM": [
+      42.8,
+      22.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00509",
+     "how": "deck() on an offset ring"
+    }
+   ]
+  },
+  {
+   "tag": "w03-161",
+   "bearing": 161,
+   "lengthM": 21.2,
+   "centre": [
+    4.871475,
+    52.3996195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-22_06-34-31_01564",
+   "capturedAt": "2024-10-22",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-342",
+   "bearing": 342,
+   "lengthM": 9.2,
+   "centre": [
+    4.871352,
+    52.400001
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00525",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-341",
+   "bearing": 341,
+   "lengthM": 9.2,
+   "centre": [
+    4.8711845,
+    52.3999655
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00528",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

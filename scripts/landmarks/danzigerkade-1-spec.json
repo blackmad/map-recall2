@@ -1,0 +1,38 @@
+{
+ "id": "danzigerkade-1",
+ "name": "Danzigerkade 1, beige hall with dark posts",
+ "heightMetres": 7,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 1981,
+ "surveyedSource": "BAG pand 0363100012140253 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_11_11_01_00082 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012140253 hall (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#566b76",
+  "dark": "#373a39",
+  "slate": "#4b4c4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "ochre": "#a59b86",
+  "stone": "#b8b09e",
+  "green": "#4c6a62",
+  "brick": "#5c4c44",
+  "blue": "#3f587c"
+ },
+ "attribution": {
+  "title": "Danzigerkade 1, beige hall with dark posts",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_11_11_01_00082/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  344
+ ]
+}

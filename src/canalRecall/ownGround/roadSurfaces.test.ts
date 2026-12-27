@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { encodeLine } from './parks';
 import { densifyOnRelief, emptyMesh, type MeshArrays } from './drape';
-import { buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing } from './roadSurfaces';
+import { buildRoadSurfaces, coveredShare, drapeAdaptive, DRAPE_CALM_WALK_EDGE_M, kerbEdges, kerbShadowEnds, kerbShadowTint, KERB_LINE_M, KERB_SHADOW_M, ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, ROAD_LIFT, SIDEWALK_TOP, simplifyLine, simplifyRing, deckStretches } from './roadSurfaces';
 import { buildStreets, carriageGrid, crossCuts, discOnSurvey, junctionGeometry, prepareWays, LIFT, PAINT_ON_SURVEY, ROAD_MARK_LIFT, type LocalWay } from './streets';
 import { stations } from './drape';
 import { cycleThrough } from './cycleThrough';
@@ -427,4 +427,11 @@ test('at a deck over dry land the ground is cut less fine: roads at its end, pav
   drapeAdaptive(walk, coords, [0, 1, 2], bend, 0, 24, 0.05, 24, 0.05, 0, Infinity, undefined, undefined, 0.75, zones.walk, DRAPE_CALM_WALK_EDGE_M);
   assert.ok(road.indices.length > 3, 'the road is cut');
   assert.equal(walk.indices.length, 3, 'the pavement is not');
+});
+
+test('a kerb that goes on to a viaduct and off it again is cut there, not for a station or two', () => {
+  assert.deepEqual(deckStretches(10, [4, 5, 6]), [[0, 3], [3, 6], [6, 10]]);
+  assert.deepEqual(deckStretches(5, [1, 2, 3]), [[0, 3], [3, 5]]);
+  assert.deepEqual(deckStretches(10, [4, 5]), [[0, 10]]);
+  assert.deepEqual(deckStretches(4, []), [[0, 4]]);
 });

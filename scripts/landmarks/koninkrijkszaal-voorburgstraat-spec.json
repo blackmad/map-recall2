@@ -1,0 +1,36 @@
+{
+ "id": "koninkrijkszaal-voorburgstraat",
+ "name": "Koninkrijkszaal Voorburgstraat",
+ "heightMetres": 4.2,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1985,
+ "surveyedSource": "BAG pand 0363100012100328 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012100328 Koninkrijkszaal van Jehova's Getuigen Slotervaart (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#a8a69b",
+  "concrete": "#4b5056",
+  "white": "#b9bbb8",
+  "dark": "#24282c",
+  "glass": "#3f4a50",
+  "slate": "#4a4b4a",
+  "bronze": "#3b444c",
+  "ochre": "#6e7376",
+  "stone": "#1d2023",
+  "greyBrick": "#d2d3d0"
+ },
+ "attribution": {
+  "title": "Koninkrijkszaal Voorburgstraat",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.844173,
+  52.348793
+ ]
+}

@@ -108,7 +108,14 @@ class InputManager {
   /** Called by Game._resize: the pad's geometry follows the logical canvas. */
   setViewport(viewport) {
     this._viewport = viewport;
-    this._dpad = window.CanalRecallUi.dpadLayout(viewport);
+    this._layoutPad();
+  }
+
+  /** The HUD lays its cards out round the same controls, so the choice of controls travels on the viewport they share. */
+  _layoutPad() {
+    if (!this._viewport) return;
+    this._viewport.streetPad = this._padMode === 'street';
+    this._dpad = window.CanalRecallUi.dpadLayout(this._viewport);
   }
 
   /** The stick's activation zone, for the renderer and for the camera-pan
@@ -211,6 +218,7 @@ class InputManager {
     this._padMode = next;
     this._padTouches.clear();
     this._stickTouch = null;
+    this._layoutPad();
   }
 
   get padMode() { return this._padMode; }
