@@ -12,6 +12,8 @@
 - **Parts at the end of a front:** measured to a decimetre they could reach past the wall, and 432 balconies on 139 flats were not drawn; they now stop 6 cm short of it.
 - **Checked:** about 80 fronts beside their photo, the 30 most copied among them; three of those corrected by eye (`street-fronts.json`). Two photographed flats of one design agree on 59 % of their
   openings, so a copied front is right in kind, not in every window. Band steps on the four test tiles: 173, was 208.
+- **Found by the landing checks:** a balcony whose photo shows nothing behind it gets a door, and a photographed window that a neighbour's box cuts is left out whole (`wholePlaced`). `check:cut-house-windows`
+  compares such a window with its placed size; it had read the crop of its texture as a cut.
 - **Left:** some 11,900 flats of three storeys and more keep the drawn front. For 5,088 no flat of that year near has a photo; 1,654 only have photos behind trees; stepped fronts are not drawn across their jogs.
 
 ## The street front of a post-war flat as its photo shows it: Lauernessestraat first (2026-12-26)
@@ -24,6 +26,16 @@
   block's 44 flats; the four head buildings by the cross streets have fronts of their own and keep the drawn one.
 - `street-walls-list.ts` lists the walls of all 19,294 post-war flats; `street-reads.ts` gives a front to the flats of the same block and size. The front is the wall nearest its street: right for 552 of
   590 photographed flats. A flat that ends its row at the other side gets it mirrored (checked on photos of three corner flats).
+
+## Shorter frames on phones (2026-12-27)
+
+David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
+- **Free Ride sorted every street name of the city in every frame.** `_freeRideLabelCandidates` made a new empty map each time, which `StreetLabelCandidates` read as changed knowledge. Now one map for good (`freeRideLabels.test.ts`).
+- **Names on the map:** the canvas is measured once a frame, not once a name; the address is read once; a point more than a screen outside the view asks no ground height. With the fix above the names cost about a third of what they did a frame (Chromium, 22 s ride).
+- **One sharpness for the ride on phones:** one pixel a point, never stepped. Before, 1.25 fell to 0.75 within 20 s, with a pause at each step (up to 319 ms on the iPhone), and the coarser picture was no faster. Shadows may still be switched off, which rebuilds nothing.
+- **The lizards at the Leidseplein** find their shared corners by number instead of by text (a third of their build time saved, same mesh), and street objects off the screen are no longer drawn (the lizards alone are 55,000 triangles).
+- **The phone test** ("It stutters: find out why") now stands still twice and draws the view without each part in turn (`phoneTest/parts.ts`), because most of the iPhone's time had no name: Safari has no timer for the graphics chip.
+- **Found on the way:** `check:bundles-fresh` skipped the four bundles built by `esbuild-ride-bundle.mjs`, so a stale `game-presentation.bundle.js` passed. It covers them now.
 
 ## The pavement reaches the quay beside a bridge (2026-12-26)
 
