@@ -26,12 +26,11 @@ export interface UploadArrays {
  * direction as normalised shorts and the corner (1 or -1) as plain shorts. A line's vertex is 16 bytes, not 28. The
  * direction is off by at most 1/65534, under a millimetre at the end of the widest line's half width.
  */
-export function forUpload(a: GeometryArrays): UploadArrays {
+export function forUpload<T extends Pick<GeometryArrays, 'attributes'>>(a: T): Omit<T, 'attributes'> & Pick<UploadArrays, 'attributes'> {
   const { position: p, aDir, aCorner } = a.attributes, n = p.length / 3, xy = new Float32Array(n * 2);
   for (let i = 0; i < n; i++) { xy[i * 2] = p[i * 3]; xy[i * 2 + 1] = p[i * 3 + 1]; }
   return {
-    attributes: { position: xy, ...(aDir ? { aDir: Int16Array.from(aDir, v => Math.round(v * 32767)) } : {}), ...(aCorner ? { aCorner: Int16Array.from(aCorner) } : {}) },
-    index: a.index, sphere: a.sphere,
+    ...a, attributes: { position: xy, ...(aDir ? { aDir: Int16Array.from(aDir, v => Math.round(v * 32767)) } : {}), ...(aCorner ? { aCorner: Int16Array.from(aCorner) } : {}) },
   };
 }
 

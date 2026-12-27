@@ -10,6 +10,7 @@
 // near-plane and far-plane options it needs.
 
 import { DEFAULT_FOV_DEG, EARTH_RADIUS, MAX_PITCH_DEG } from '../ownMap/mapCamera';
+import { urlParams } from '../urlParams';
 
 /** The first lane's eye (issue #171: a pedestrian's 1.6 m) and lens (72 deg); `?fpsEye=1.6&fpsFov=72` brings them back. */
 export const FPS_EYE_HEIGHT_LEGACY_M = 1.6;
@@ -166,7 +167,7 @@ export function fpsRequested(search: string, stored: string | null): boolean {
 export const CAM_VIEWS = ['chase', 'close', 'fps'] as const;
 export type CamView = typeof CAM_VIEWS[number];
 export function camViewRequested(search: string, stored: string | null): CamView {
-  const q = new URLSearchParams(search).get('cam');
+  const q = urlParams(search).get('cam');
   const ok = (v: string | null): v is CamView => !!v && (CAM_VIEWS as readonly string[]).includes(v);
   return ok(q) ? q : ok(stored) ? stored : 'chase';
 }

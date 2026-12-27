@@ -8,6 +8,7 @@
 
 import * as THREE from 'three';
 import { lineGeometry, lineMaterial } from '../../ownMap/layers';
+import { forUpload } from '../../ownMap/overviewArrays';
 import { interpolateStops, type Stops } from '../../ownMap/style';
 import { toLocal, ORIGIN, type Vec2 } from '../../ownMap/frame';
 import { metresPerPixel } from '../../ownMap/mapCamera';
@@ -39,14 +40,20 @@ export class FlatLines implements FrameParticipant {
       const local: Vec2[][] = lines.filter(l => l.length > 1).map(l => l.map(([lng, lat]) => toLocal(lng, lat)));
       if (!local.length) continue;
       const geo = lineGeometry(local);
-      for (const a of [...Object.values(geo.attributes), geo.index]) (a as THREE.BufferAttribute | null)?.onUpload(releaseArray);
       const z = style.z ?? 0.15;
       const fill = new THREE.Mesh(geo, lineMaterial(style.color, z)); fill.frustumCulled = false; fill.renderOrder = 51;
       let casing: THREE.Mesh | null = null;
       if (style.casing) { casing = new THREE.Mesh(geo, lineMaterial(style.casing.color, z)); casing.frustumCulled = false; casing.renderOrder = 50; this.root.add(casing); }
       for (const m of [fill, casing]) if (m) { (m.material as THREE.ShaderMaterial).depthTest = true; (m.material as THREE.ShaderMaterial).uniforms.uNear = { value: 0 }; }
       this.root.add(fill);
-      this.meshes.push({ fill, casing, style, spans: this.cut(fill, casing) });
+      const spans = this.cut(fill, casing);
+      // After the cut, which reads xyz: the uploaded form (overviewArrays.ts forUpload), 16 bytes a vertex, not 28.
+      const small = forUpload({ attributes: { position: geo.getAttribute('position').array as Float32Array, aDir: geo.getAttribute('aDir').array as Float32Array, aCorner: geo.getAttribute('aCorner').array as Float32Array } }).attributes;
+      geo.setAttribute('position', new THREE.BufferAttribute(small.position, 2));
+      geo.setAttribute('aDir', new THREE.BufferAttribute(small.aDir!, 2, true));
+      geo.setAttribute('aCorner', new THREE.BufferAttribute(small.aCorner!, 2));
+      for (const a of [...Object.values(geo.attributes), geo.index]) (a as THREE.BufferAttribute | null)?.onUpload(releaseArray);
+      this.meshes.push({ fill, casing, style, spans });
     }
   }
 

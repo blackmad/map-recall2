@@ -96,7 +96,8 @@ import { FacadeRecordTexture } from './look/facadeRecordTexture.js';
 import { shaderFacadesEnabled } from './look/facadeShader.js';
 import type { FacadeRecordSet } from './world/facadeStreams.js';
 import { boundingSphereOf, computeBoundingSphereFast, fastBoundsFlag } from './geometryBounds.js';
-import { cutMesh, disposeTiles, growTileSpheres } from './rendererShared/tiledGeometry.js';
+import { alignedAttribute } from './rendererShared/alignedAttribute.js';
+import { cutMesh, disposeTiles, growTileSpheres, tileDrawFlag } from './rendererShared/tiledGeometry.js';
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
@@ -135,6 +136,7 @@ function pageFlag(name: string): string | null {
 }
 /** `?keepVerts=1`: chunk vertex arrays stay on the CPU after upload (tests/e2e/plot-true.spec.ts reads them). */
 const KEEP_VERTS = pageFlag('keepVerts') === '1';
+const KEEP_WHOLE_INDEX = pageFlag('wholeIndex') === '1';
 import { createWindowTableTexture, layerWindowRects, windowTableData } from './look/windowTable.js';
 
 type BuildOptions = { surveyedEnvelopeData: EnvelopeTransport["envelopes"]; surveyedEnvelopeRevision: string; look: BuildingLook; streets?: Float32Array; profiles: readonly StreetAppearanceProfile[]; contextFeatures?: readonly Feature[]; appearanceRevision: string; hostOpenings: readonly ChunkHostOpeningConfig[]; hostOpeningRevision: string };
@@ -441,7 +443,7 @@ export type FarShellHostView = { THREE: any; scene: any; material: any; look: st
  */
 export interface BakedCoarseGate { plan(cells: ReadonlySet<string>): void; covers(cell: string): boolean; /** What plan(cells) would cover, planning nothing (BakedCoarse.previewCovers). */ previewCovers?(cells: ReadonlySet<string>): (cell: string) => boolean; drawn(cell: string): boolean; /** Covered, not drawn, release on (BakedCoarse.holdsFar, lane R4-K). */ holdsFar?(cell: string): boolean; /** The GL context was lost: the meshes' CPU arrays are gone, fetch again. */ contextLost?(): void }
 /** What the baked coarse tier reads off the facade layer (ThreeBuildings.bakedCoarseHost). */
-export type BakedCoarseHostView = { THREE: any; scene: any; material: any; look: string; layerHash: string; fadeMaterial(value: number, source?: any): any | null; /** F1 (#380): a cell's record material (BakedCoarseHost.recordMaterial). */ recordMaterial(key: string, records: FacadeRecordSet, wallUnit: number): any | null; freeRecords(key: string): void; swapSlots(): boolean; attach(entry: BakedEntry & { applied?: Map<string, number> }): void; detach(entry: BakedEntry): void; groundBase(id: string): number | null | undefined; /** Lane F4: the relief the wall feet drape to, or null. */ groundFoot(): HeightFn | null; /** Changes when a groundBase that was undefined may become known: the feature list's identity. */ baseToken(): unknown; regroup(): void; setGate(gate: BakedCoarseGate | null): void; /** Per drawn frame (the dissolves), from the render, not the game's sync. */ setFrame(fn: (() => void) | null): void };
+export type BakedCoarseHostView = { THREE: any; scene: any; material: any; look: string; layerHash: string; fadeMaterial(value: number, source?: any): any | null; /** F1 (#380): a cell's record material (BakedCoarseHost.recordMaterial). */ recordMaterial(key: string, records: FacadeRecordSet, wallUnit: number): any | null; freeRecords(key: string): void; attach(entry: BakedEntry & { applied?: Map<string, number> }): void; detach(entry: BakedEntry): void; groundBase(id: string): number | null | undefined; /** Lane F4: the relief the wall feet drape to, or null. */ groundFoot(): HeightFn | null; /** Changes when a groundBase that was undefined may become known: the feature list's identity. */ baseToken(): unknown; regroup(): void; setGate(gate: BakedCoarseGate | null): void; /** Per drawn frame (the dissolves), from the render, not the game's sync. */ setFrame(fn: (() => void) | null): void };
 const BOAT_PREFIX = 'boats:';
 /** A near-tier boat chunk (houseboatTiers.ts) is a boat chunk too: water level, no ground lift, no context. */
 const isNearBoatKey = (key: string): boolean => key.startsWith(BOAT_NEAR_PREFIX);
@@ -1573,17 +1575,14 @@ export class ThreeBuildings {
       fadeMaterial: (value: number, source?: any) => fadeClone(source ?? material, value),
       recordMaterial: (key: string, records: FacadeRecordSet, wallUnit: number) => this.recordMaterialFor(key, records, wallUnit),
       freeRecords: (key: string) => this.facadeRecords?.free(key),
-      swapSlots: () => this.complement,
       attach: entry => {
         this.bakedEntries.set(entry.key, entry);
         entry.mesh.visible = this.visible;
         if (this.lit) { entry.mesh.receiveShadow = true; entry.mesh.customDepthMaterial = this.depthMaterial; }
         this.applyHidden(entry, null);
-        const slots = entry.mesh.geometry.getAttribute('swapSlot');
-        if (slots?.array) {
-          let touched = false;
-          for (const [slot, ids] of this.swapSlots.active()) if (paintSlot(slots.array, entry.ranges, ids, slot)) { touched = true; if (this.swapSlots.isEverywhere(slot)) this.noteYieldPaint(slot, slots, entry.ranges); }
-          if (touched) slots.needsUpdate = true;
+        if (this.complement) for (const [slot, ids] of this.swapSlots.active()) {
+          const slots = this.paintSwap(entry, ids, slot);
+          if (slots && this.swapSlots.isEverywhere(slot)) this.noteYieldPaint(slot, slots, entry.ranges);
         }
         if (this.firstShellTime === null) this.firstShellTime = performance.now();
         this.map.triggerRepaint();
@@ -1681,7 +1680,7 @@ export class ThreeBuildings {
       if (!this.hostWallOpenings.some(c => c.hostIdentity === config.hostIdentity)) return false;
       let resident = false;
       for (const [key, source] of this.sourceGroups) {
-        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key) || !source.some(f => String(f.properties.id) === config.hostIdentity)) continue;
+        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key) || !this.idsIn(source).has(config.hostIdentity)) continue;
         resident = true;
         const entry = this.chunks.get(key);
         if (!entry?.mesh || entry.mesh.userData.hostOpeningRevision !== this.openingRevision(key, source)
@@ -1692,9 +1691,16 @@ export class ThreeBuildings {
     return true;
   }
 
+  /** The building ids of a chunk's list, read once a list: whether a model may show is asked every frame. */
+  private readonly sourceIds = new WeakMap<readonly Feature[], Set<string>>();
+  private idsIn(source: readonly Feature[]): Set<string> {
+    let ids = this.sourceIds.get(source);
+    if (!ids) this.sourceIds.set(source, ids = new Set(source.map(f => String(f.properties.id))));
+    return ids;
+  }
   private openingsFor(key: string, source: readonly Feature[], configs = this.hostWallOpenings): readonly ChunkHostOpeningConfig[] {
     if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key)) return [];
-    const ids = new Set(source.map(f => String(f.properties.id)));
+    const ids = this.idsIn(source);
     // Reveals belong to this chunk's atlas: the layer comes from the kit layers, never from the declarative config.
     const revealLayer = this.kitLayers().flat;
     return configs.filter(c => ids.has(c.hostIdentity)).map(c => ({ ...c, revealLayer }))
@@ -2611,39 +2617,21 @@ export class ThreeBuildings {
     const recordKey = record ? `${key}#${++this.recordSerial}` : '';
     const recordMaterial = record ? this.recordMaterialFor(recordKey, record.records, 1) : null;
     if (record && recordMaterial) {
-      geometry.setAttribute('wall', release(new THREE.BufferAttribute(record.walls, 3, false)));
-      geometry.setAttribute('rec', release(new THREE.BufferAttribute(record.recs, 1, false)));
-      geometry.setAttribute('wallKind', release(new THREE.BufferAttribute(record.wallKinds, 1, false)));
+      geometry.setAttribute('wall', alignedAttribute(THREE, record.walls, 3, false, !KEEP_VERTS));
+      geometry.setAttribute('rec', alignedAttribute(THREE, record.recs, 1, false, !KEEP_VERTS));
+      geometry.setAttribute('wallKind', alignedAttribute(THREE, record.wallKinds, 1, false, !KEEP_VERTS));
     } else {
       // A building still waiting for its relief keeps its uv copy with its positions: its feet's v follows the drape.
       const uvAttribute = new THREE.BufferAttribute(chunk.uvs, 2);
       geometry.setAttribute('uv', lift?.pending.size ? uvAttribute : release(uvAttribute));
-      geometry.setAttribute('layer', release(new THREE.BufferAttribute(chunk.layers, 1, false)));
+      geometry.setAttribute('layer', alignedAttribute(THREE, chunk.layers, 1, false, !KEEP_VERTS));
       geometry.setAttribute('tint', release(new THREE.BufferAttribute(chunk.tints, 4, true)));
       geometry.setAttribute('accent', release(new THREE.BufferAttribute(chunk.accents, 4, true)));
     }
     geometry.setAttribute('hidden', new THREE.BufferAttribute(new Uint8Array(chunk.vertexCount), 1, false));
     // Thin-element fade and owner class (look/thinFade.ts, lane R3-A #230): only when it matches this chunk's vertices
     // (a host-opening rebuild re-lays the arrays without it).
-    if (!recordMaterial && chunk.thin && chunk.thin.length === chunk.vertexCount * 2) geometry.setAttribute('thin', release(new THREE.BufferAttribute(chunk.thin, 2, false)));
-    // SWAP_COMPLEMENT: the shells' per-building swap slot (kept on the CPU like `hidden`), marked for swaps under way.
-    if (this.complement && key.startsWith(COARSE_PREFIX)) {
-      const slots = new Uint8Array(chunk.vertexCount), ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
-      const attribute = new THREE.BufferAttribute(slots, 1, false), yields: number[] = [];
-      for (const [slot, ids] of this.swapSlots.active()) if (paintSlot(slots, ranges, ids, slot) && this.swapSlots.isEverywhere(slot)) yields.push(slot);
-      geometry.setAttribute('swapSlot', attribute);
-      for (const slot of yields) this.noteYieldPaint(slot, attribute, ranges);
-    } else if (this.complement && this.swapSlots.used) {
-      // landmarkYield: a chunk built while a landmark it holds is arriving yields where that landmark draws.
-      const slots = new Uint8Array(chunk.vertexCount), ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
-      const yields: number[] = [];
-      for (const [slot, ids] of this.swapSlots.activeEverywhere()) if (paintSlot(slots, ranges, ids, slot)) yields.push(slot);
-      if (yields.length) {
-        const attribute = new THREE.BufferAttribute(slots, 1, false);
-        geometry.setAttribute('swapSlot', attribute);
-        for (const slot of yields) this.noteYieldPaint(slot, attribute, ranges);
-      }
-    }
+    if (!recordMaterial && chunk.thin && chunk.thin.length === chunk.vertexCount * 2) geometry.setAttribute('thin', alignedAttribute(THREE, chunk.thin, 2, false, !KEEP_VERTS));
     geometry.setIndex(release(new THREE.BufferAttribute(chunk.indices, 1)));
     // three.js uploads a new mesh, then computes its bounding sphere to sort it.
     // With `position` already freed that throws inside MapLibre's frame and the
@@ -2659,7 +2647,10 @@ export class ThreeBuildings {
     // Culled tiles over the same buffers (FACADE_TILES), measured while the CPU arrays still exist; a building stays in one tile.
     // A worker-built chunk brings its tiles' partition (x/y only); the heights are read here, after the ground lift.
     const planned = plannedTiles.get(chunk);
-    cutMesh(THREE, mesh, this.facadeTiles, FACADE_TILE_MIN_TRIANGLES, { groups: chunk.ranges, release: true, tiles: planned && planned.n === this.facadeTiles ? planned.plan && finishTiles(chunk.positions, planned.plan) : undefined });
+    // A phone draws them through the tiles only and keeps no second index for the whole mesh (`?wholeIndex=1` keeps it).
+    const tilesOnly = this.detail === 'touch' && tileDrawFlag() === 'tiles' && !KEEP_WHOLE_INDEX;
+    const cut = cutMesh(THREE, mesh, this.facadeTiles, FACADE_TILE_MIN_TRIANGLES, { groups: chunk.ranges, release: true, tilesOnly, tiles: planned && planned.n === this.facadeTiles ? planned.plan && finishTiles(chunk.positions, planned.plan) : undefined });
+    if (cut && tilesOnly && mesh.userData.tiles?.length) geometry.setIndex(null);
     mesh.userData ??= {};
     mesh.userData.installedSurveyedEnvelopeData = options?.surveyedEnvelopeData;
     mesh.userData.boundParentIds = boundParentIds;
@@ -2685,6 +2676,11 @@ export class ThreeBuildings {
     if (plants.length) (this.housePlants ??= new HousePlants(THREE, (globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam', () => { this.hiddenRevision++; this.map.triggerRepaint(); })).plant(mesh, plants);
     const entry = { source, mesh, info: infoOf(chunk), ranges: new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }])), lift };
     this.chunks.set(key, entry);
+    // SWAP_COMPLEMENT: a chunk that arrives during a swap yields at once; a detail chunk only to a landmark (landmarkYield).
+    if (this.complement && this.swapSlots.used) for (const [slot, ids] of key.startsWith(COARSE_PREFIX) ? this.swapSlots.active() : this.swapSlots.activeEverywhere()) {
+      const slots = this.paintSwap(entry, ids, slot);
+      if (slots && this.swapSlots.isEverywhere(slot)) this.noteYieldPaint(slot, slots, entry.ranges);
+    }
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.scene.add(mesh);
     if (chunk.kitRooms) this.roomKit?.setChunk(key, chunk.kitRooms);
@@ -2791,36 +2787,48 @@ export class ThreeBuildings {
   }
 
   /**
+   * Mark `ids`' vertices of one chunk with `slot`; the attribute when it holds any of them, else null. The per-building
+   * `swapSlot` bytes (kept on the CPU like `hidden`) are made at a chunk's first mark: they are zero for as long as nothing
+   * swaps there, which is what the shader reads without them (cityLook.ts DEFAULT_ATTRIBUTES), and they cost 6 bytes a
+   * vertex on the iPhone. Culled tiles carry their own attribute list over the same buffers, so they get it too.
+   */
+  private paintSwap(entry: { mesh: any; ranges: ReadonlyMap<string, { start: number; count: number }> }, ids: ReadonlySet<string>, slot: number): any {
+    if (!entry.mesh) return null;
+    let holds = false;
+    for (const id of ids) if (entry.ranges.has(id)) { holds = true; break; }
+    if (!holds) return null;
+    const geometry = entry.mesh.geometry;
+    let attribute = geometry.getAttribute('swapSlot');
+    if (!attribute) {
+      const count = geometry.getAttribute('position')?.count ?? 0;
+      if (!count) return null;
+      attribute = new this.THREE.BufferAttribute(new Uint8Array(count), 1, false);
+      for (const g of [geometry, ...(entry.mesh.userData?.tiles ?? []).map((t: any) => t.geometry)]) g.setAttribute('swapSlot', attribute);
+    }
+    if (!attribute.array || !paintSlot(attribute.array, entry.ranges, ids, slot)) return null;
+    attribute.needsUpdate = true;
+    return attribute;
+  }
+
+  /**
    * Mark (or clear) `slot` on `ids`' vertices in the coarse shells, or with `everywhere` (landmarkYield) in every chunk
-   * that draws them: a chunk without a `swapSlot` array (detail, kit, extras) gets one when it first draws one of them.
+   * that draws them.
    */
   private paintShells(ids: ReadonlySet<string>, slot: number, on: boolean, everywhere = false): void {
     if (!everywhere) {
       for (const entry of this.coarseEntries()) {
+        if (on) { this.paintSwap(entry, ids, slot); continue; }
         const attribute = entry.mesh?.geometry.getAttribute('swapSlot');
-        if (attribute?.array && (on ? paintSlot(attribute.array, entry.ranges, ids, slot) : clearSlot(attribute.array, entry.ranges, ids, slot))) attribute.needsUpdate = true;
+        if (attribute?.array && clearSlot(attribute.array, entry.ranges, ids, slot)) attribute.needsUpdate = true;
       }
       return;
     }
     const painted = new Set<{ attribute: any; ranges: ReadonlyMap<string, { start: number; count: number }> }>();
     this.yieldPainted.set(slot, painted);
-    const paint = (entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }) => {
-      if (!entry.mesh) return;
-      let holds = false;
-      for (const id of ids) if (entry.ranges.has(id)) { holds = true; break; }
-      if (!holds) return;
-      let attribute = entry.mesh.geometry.getAttribute('swapSlot');
-      if (!attribute?.array) {
-        if (attribute) return;
-        const count = entry.mesh.geometry.getAttribute('position')?.count ?? 0;
-        if (!count) return;
-        attribute = new this.THREE.BufferAttribute(new Uint8Array(count), 1, false);
-        entry.mesh.geometry.setAttribute('swapSlot', attribute);
-      }
-      if (paintSlot(attribute.array, entry.ranges, ids, slot)) { attribute.needsUpdate = true; painted.add({ attribute, ranges: entry.ranges }); }
-    };
-    for (const entry of this.chunks.values()) paint(entry);
-    for (const entry of this.bakedEntries.values()) paint(entry);
+    for (const entries of [this.chunks, this.bakedEntries]) for (const entry of entries.values()) {
+      const attribute = this.paintSwap(entry, ids, slot);
+      if (attribute) painted.add({ attribute, ranges: entry.ranges });
+    }
   }
 
   /**
@@ -3003,6 +3011,8 @@ export class ThreeBuildings {
   /** The next texture build is a context restore's (RESTORE_TEXTURE_SLICE_MS). */
   private restoring = false;
 
+  /** A lost context came back: whoever draws with this layer's materials drops the meshes whose arrays it let go (the far shells; not through the baked gate, which phones do not have). */
+  onRebuilt: (() => void) | null = null;
   private rebuildAfterContextLoss(): void {
     this.ready = false;
     this.restoring = true;
@@ -3010,6 +3020,7 @@ export class ThreeBuildings {
     for (const key of [...this.chunks.keys()]) this.dropChunk(key);
     this.dropLeaving();
     this.bakedGate?.contextLost?.();
+    this.onRebuilt?.();
     for (const material of this.materials.values()) material.dispose();
     this.materials.clear();
     this.material.uniforms.cells.value = null;
