@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <link href="../css/enamel.css" rel="stylesheet">
+<link href="../css/tool-page.css" rel="stylesheet">
 <style>
 :root{--page:var(--day-paper);--raised:var(--day-paper-raised);--sunk:var(--day-paper-sunk);--ink:var(--day-ink);--muted:var(--day-ink-muted);--line:var(--day-line);--line-strong:var(--day-line-strong);--copper:var(--day-accent);--copper-ink:var(--day-accent-ink);--gutter:clamp(16px,4.5vw,56px);--body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--display:var(--font-plaque);color-scheme:light}
 *,*::before,*::after{box-sizing:border-box}
@@ -31,14 +32,15 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--copper-ink);outline-offset:3px;border-radius:4px}
 .wrap{width:min(1180px,100%);margin:0 auto;padding:0 var(--gutter)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:max(16px,env(safe-area-inset-top));padding-bottom:8px}
-.wordmark{display:inline-flex;align-items:center;padding:10px 16px 11px;font:800 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none;white-space:nowrap}
 .top nav{display:flex;gap:clamp(10px,2.4vw,24px)}
 .top nav a{font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:10px 2px}
 .top nav a:hover{color:var(--copper-ink)}
-h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
-h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
-h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
+/* The bar's sheet (tool-page.css, linked above this block) restyles headings and fields under html.tool;
+   these pages keep their own look, so the clashing selectors are repeated with html.tool and win by order. */
+h1,html.tool h1,h2,html.tool h2,h3,html.tool h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1,html.tool h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);line-height:.92;letter-spacing:-.01em}
+h2,html.tool h2{font-weight:800;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:.95}
+h3,html.tool h3{font-weight:700;font-size:1.25rem;line-height:1.05;letter-spacing:.01em}
 .kicker{font:700 15px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--copper-ink);margin:0 0 12px}
 .kicker a{color:inherit}
 .lede{margin:18px 0 0;max-width:36rem;color:var(--muted);font-size:clamp(17px,1.5vw,19px);text-wrap:pretty}
@@ -97,7 +99,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-bet
 footer p{margin:0;max-width:46rem}
 footer p a{color:var(--muted)}
 .filter{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:26px 0 0}
-.filter input{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
+.filter input,html.tool .filter input[type=search]{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--line-strong);border-radius:6px;background:var(--raised);color:var(--ink);width:min(100%,360px)}
 .filter span{color:var(--muted);font-size:15px}
 .hoods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px;list-style:none;margin:0;padding:0}
 .hoods a{display:flex;flex-direction:column;height:100%;text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -122,8 +124,8 @@ footer p a{color:var(--muted)}
 </style>
 </head>
 <body>
+<script src="../js/tool-page.bundle.js" data-bar></script>
 <header class="wrap top">
-  <a class="wordmark enamel-plaque enamel-framed" href="../landing.html" aria-label="Ride Amsterdam home">Ride Amsterdam</a>
   <nav aria-label="Site">
     <a href="index.html">Neighbourhoods</a>
     <a class="hide-sm" href="../explore.html">Buildings</a>
@@ -138,7 +140,7 @@ footer p a{color:var(--muted)}
     <h1>Betondorp</h1>
     <p class="lede">Betondorp (Concrete Village) is a neighbourhood of Amsterdam, Netherlands. It was built in the 1920s as an experiment in building affordable housing with new, cheap building materials, chiefly concrete. The houses are built in a sober, minimalist form of Art Deco. Betondorp is located in the Watergraafsmeer neighbourhood. Footballer Johan Cruyff was born and raised in Betondorp. <a class="src" href="https://en.wikipedia.org/wiki/Betondorp" rel="noopener">en.wikipedia.org</a></p>
     
-    <div class="ctas"><a class="stamp" href="../index.html?travel=car#race=52.3403,4.9428,52.3403,4.9428,52.3443,4.9428">Ride Betondorp</a><span class="facts-line">1 modelled building · 6 facts · 27 name stories</span></div>
+    <div class="ctas"><a class="stamp" href="../index.html?travel=car#race=52.3403,4.9428,52.3403,4.9428,52.3443,4.9428">Ride Betondorp</a><span class="facts-line">1 modelled building · 5 facts · 27 name stories</span></div>
   </div>
   <figure class="postcard"><div class="img"><div class="blank" aria-hidden="true">Betondorp</div><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Oogststraat_Betondorp_Amsterdam_NL_1.jpg/500px-Oogststraat_Betondorp_Amsterdam_NL_1.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="Betondorp, Amsterdam" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='shots/betondorp-3.jpg';this.closest('figure').querySelector('figcaption').textContent='In the game: Betondorp from above'" style="position:relative"></div><figcaption><a href="https://commons.wikimedia.org/wiki/File:Oogststraat_Betondorp_Amsterdam_NL_1.jpg" rel="noopener">Oogststraat Betondorp Amsterdam NL 1.jpg</a>, via Wikimedia Commons</figcaption></figure>
 </div>
@@ -153,7 +155,7 @@ footer p a{color:var(--muted)}
 </div></section>
 <section aria-labelledby="facts-title"><div class="wrap">
   <div class="sec-head"><h2 id="facts-title">Did you know</h2><p>Trivia the ride can show you here.</p></div>
-  <ul class="facts"><li>Ajax&#39;s De Meer stadium opened opposite Betondorp in 1934. <a class="src" href="https://nl.wikipedia.org/wiki/Betondorp" rel="noopener">Wikipedia (translated from Dutch)</a></li><li>The writer Gerard Reve grew up here too, in the Ploegstraat, with his brother Karel van het Reve. <a class="src" href="https://en.wikipedia.org/wiki/Betondorp" rel="noopener">Wikipedia</a></li><li>Ajax started out in 1907 on a new pitch along the Middenweg. <a class="src" href="https://nl.wikipedia.org/wiki/Middenweg_(Amsterdam)" rel="noopener">Wikipedia (translated from Dutch)</a></li><li><span class="who">Fré Cohenbrug</span>The span sits so low above the water that no passage is possible. <a class="src" href="https://nl.wikipedia.org/wiki/Fr%C3%A9_Cohenbrug" rel="noopener">nl.wikipedia.org</a></li><li><span class="who">Middenweg</span>In 1907, AFC Ajax began play on a field along this road before moving to De Meer stadium in 1934. <a class="src" href="https://nl.wikipedia.org/wiki/Middenweg_(Amsterdam)" rel="noopener">nl.wikipedia.org</a></li><li><span class="who">Middenweg</span>Middenweg 460a stands as a municipal monument representing war architecture at the southern end. <a class="src" href="https://nl.wikipedia.org/wiki/Middenweg_(Amsterdam)" rel="noopener">nl.wikipedia.org</a></li></ul>
+  <ul class="facts"><li>Ajax&#39;s De Meer stadium opened opposite Betondorp in 1934. <a class="src" href="https://nl.wikipedia.org/wiki/Betondorp" rel="noopener">Wikipedia (translated from Dutch)</a></li><li>The writer Gerard Reve grew up here too, in the Ploegstraat, with his brother Karel van het Reve. <a class="src" href="https://en.wikipedia.org/wiki/Betondorp" rel="noopener">Wikipedia</a></li><li>Ajax started out in 1907 on a new pitch along the Middenweg. <a class="src" href="https://nl.wikipedia.org/wiki/Middenweg_(Amsterdam)" rel="noopener">Wikipedia (translated from Dutch)</a></li><li><span class="who">Fré Cohenbrug</span>The deck sits so low over the water that no boat can get through at all. <a class="src" href="https://nl.wikipedia.org/wiki/Fr%C3%A9_Cohenbrug" rel="noopener">nl.wikipedia.org</a></li><li><span class="who">Middenweg</span>Middenweg 460a, at the southern end, is a municipal monument of wartime architecture. <a class="src" href="https://nl.wikipedia.org/wiki/Middenweg_(Amsterdam)" rel="noopener">nl.wikipedia.org</a></li></ul>
 </div></section>
 <section aria-labelledby="names-title"><div class="wrap">
   <div class="sec-head"><h2 id="names-title">Names on the map</h2><p>Where the canal, bridge and street names come from.</p></div>

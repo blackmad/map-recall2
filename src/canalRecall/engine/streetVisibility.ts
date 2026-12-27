@@ -82,6 +82,20 @@ export function eyeInsideBuilding<T extends FootprintFeature>(eye: Eye, resident
   return null;
 }
 
+export type LngLatPair = [number, number];
+
+/** Every straight piece of the footprints' outer rings that reach the ground. */
+export function outerWalls(footprints: readonly FootprintFeature[]): Array<[LngLatPair, LngLatPair]> {
+  const out: Array<[LngLatPair, LngLatPair]> = [];
+  for (const { geometry, properties } of footprints) {
+    const base = Number(properties?.min_height ?? properties?.render_min_height ?? 0);
+    if (!geometry || base > 0.5) continue;
+    const polygons = (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.type === 'MultiPolygon' ? geometry.coordinates : []) as ReadonlyArray<ReadonlyArray<ReadonlyArray<readonly number[]>>>;
+    for (const [ring] of polygons) for (let i = 1; i < (ring?.length ?? 0); i++) out.push([[ring[i - 1][0], ring[i - 1][1]], [ring[i][0], ring[i][1]]]);
+  }
+  return out;
+}
+
 /** The near plane's half-diagonal in metres (perspective `near`, vertical `fovDeg`, `aspect` width/height). */
 export function nearPlaneReachM(nearM: number, fovDeg: number, aspect: number): number {
   const halfH = nearM * Math.tan(fovDeg * Math.PI / 360);

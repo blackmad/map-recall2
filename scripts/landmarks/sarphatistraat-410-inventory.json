@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphatistraat-410",
+ "pand": "0363100012171254",
+ "brief": "scripts/landmarks/sarphatistraat-410-builder.ts",
+ "signature": [
+  "scrolled-gables",
+  "paired-windows",
+  "wooden-cornice",
+  "courtyard"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 340,
+   "lengthM": 17.1,
+   "centre": [
+    4.9168519,
+    52.3628362
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002541_pano_0004_000840",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "scrolled-gables",
+     "kind": "other",
+     "where": "brick gable with scrolls and a heavy block over the middle of each front",
+     "approxSizeM": [
+      4.5,
+      4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002541_pano_0004_000840",
+     "how": "gable; the scrolls are plain lumps"
+    },
+    {
+     "id": "paired-windows",
+     "kind": "other",
+     "where": "paired windows under round, segmental and flat heads",
+     "approxSizeM": [
+      2.8,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002541_pano_0004_000840",
+     "how": "column"
+    },
+    {
+     "id": "wooden-cornice",
+     "kind": "other",
+     "where": "cream wooden cornice on small blocks over a brick frieze",
+     "approxSizeM": [
+      14.4,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002541_pano_0004_000840",
+     "how": "entablature with dentils"
+    },
+    {
+     "id": "courtyard",
+     "kind": "other",
+     "where": "court between the two pavilions closed by lower ranges",
+     "approxSizeM": [
+      16,
+      24
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002541_pano_0004_000840",
+     "how": "range"
+    }
+   ]
+  }
+ ]
+}

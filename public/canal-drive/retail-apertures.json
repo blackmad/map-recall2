@@ -25,7 +25,8 @@
     "bearing": 32.271,
     "areaM2": 10.9874,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0932
    },
    {
     "id": "32:-5.4",
@@ -50,7 +51,8 @@
     "bearing": 32.3128,
     "areaM2": 10.9747,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0919
    },
    {
     "id": "32:2.4",
@@ -75,7 +77,8 @@
     "bearing": 32.3592,
     "areaM2": 10.9981,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0892
    },
    {
     "id": "32:79.3",
@@ -100,7 +103,8 @@
     "bearing": 32.4394,
     "areaM2": 8.9676,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0952
    },
    {
     "id": "32:42.0",
@@ -125,7 +129,8 @@
     "bearing": 32.4416,
     "areaM2": 8.9204,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0932
    },
    {
     "id": "32:45.2",
@@ -150,7 +155,8 @@
     "bearing": 32.4416,
     "areaM2": 8.9204,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0897
    },
    {
     "id": "32:51.7",
@@ -175,7 +181,8 @@
     "bearing": 32.4416,
     "areaM2": 8.9204,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0897
    },
    {
     "id": "32:58.6",
@@ -200,7 +207,8 @@
     "bearing": 32.4556,
     "areaM2": 9.9243,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0887
    },
    {
     "id": "32:72.8",
@@ -225,7 +233,8 @@
     "bearing": 32.4639,
     "areaM2": 8.9522,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0892
    },
    {
     "id": "32:65.7",
@@ -250,7 +259,8 @@
     "bearing": 32.4712,
     "areaM2": 9.9201,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0905
    },
    {
     "id": "32:20.9",
@@ -275,7 +285,8 @@
     "bearing": 32.4712,
     "areaM2": 8.3537,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0946
    },
    {
     "id": "33:48.5",
@@ -300,7 +311,8 @@
     "bearing": 32.5107,
     "areaM2": 8.9035,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0915
    },
    {
     "id": "33:14.9",
@@ -325,7 +337,8 @@
     "bearing": 32.5451,
     "areaM2": 8.3368,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0888
    },
    {
     "id": "33:55.1",
@@ -350,7 +363,8 @@
     "bearing": 32.5578,
     "areaM2": 9.9059,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0881
    },
    {
     "id": "33:5.7",
@@ -375,7 +389,8 @@
     "bearing": 32.636,
     "areaM2": 6.9425,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0898
    },
    {
     "id": "33:-18.5",
@@ -400,7 +415,8 @@
     "bearing": 32.7252,
     "areaM2": 10.3052,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0881
    },
    {
     "id": "33:8.3",
@@ -425,7 +441,8 @@
     "bearing": 32.7253,
     "areaM2": 6.9257,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0915
    },
    {
     "id": "33:24.2",
@@ -450,7 +467,8 @@
     "bearing": 33.1066,
     "areaM2": 8.7243,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0908
    },
    {
     "id": "33:33.7",
@@ -475,7 +493,8 @@
     "bearing": 33.1066,
     "areaM2": 8.7243,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0889
    },
    {
     "id": "33:30.5",
@@ -500,7 +519,8 @@
     "bearing": 33.1341,
     "areaM2": 8.7271,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0914
    },
    {
     "id": "122:-12.0",
@@ -525,7 +545,8 @@
     "bearing": 122.3633,
     "areaM2": 9.1734,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0921
    },
    {
     "id": "122:11.2",
@@ -550,7 +571,8 @@
     "bearing": 122.4019,
     "areaM2": 9.201,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0925
    },
    {
     "id": "122:-5.3",
@@ -575,7 +597,8 @@
     "bearing": 122.4257,
     "areaM2": 9.1856,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0889
    },
    {
     "id": "122:-15.3",
@@ -600,7 +623,8 @@
     "bearing": 122.4424,
     "areaM2": 9.1814,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0887
    },
    {
     "id": "122:1.3",
@@ -625,7 +649,8 @@
     "bearing": 122.4424,
     "areaM2": 9.1814,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0942
    },
    {
     "id": "122:4.6",
@@ -650,7 +675,8 @@
     "bearing": 122.4424,
     "areaM2": 9.1814,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0887
    },
    {
     "id": "122:-18.6",
@@ -675,7 +701,8 @@
     "bearing": 122.4424,
     "areaM2": 9.1814,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0942
    },
    {
     "id": "122:-8.7",
@@ -700,7 +727,8 @@
     "bearing": 122.4425,
     "areaM2": 9.1814,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0942
    },
    {
     "id": "123:10.5",
@@ -725,7 +753,8 @@
     "bearing": 122.5025,
     "areaM2": 11.253,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.087
    },
    {
     "id": "123:-3.2",
@@ -750,7 +779,8 @@
     "bearing": 122.5448,
     "areaM2": 9.8629,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0919
    },
    {
     "id": "123:-6.7",
@@ -775,7 +805,8 @@
     "bearing": 122.5604,
     "areaM2": 9.8586,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0915
    },
    {
     "id": "212:-51.9",
@@ -800,7 +831,8 @@
     "bearing": 212.4533,
     "areaM2": 8.619,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.091
    },
    {
     "id": "212:-45.6",
@@ -825,7 +857,8 @@
     "bearing": 212.4712,
     "areaM2": 8.6148,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0915
    },
    {
     "id": "213:-48.7",
@@ -850,7 +883,8 @@
     "bearing": 212.5428,
     "areaM2": 8.5979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0919
    },
    {
     "id": "213:-42.5",
@@ -875,7 +909,8 @@
     "bearing": 212.5428,
     "areaM2": 8.5979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0919
    },
    {
     "id": "213:-72.8",
@@ -900,7 +935,8 @@
     "bearing": 212.6968,
     "areaM2": 8.9696,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0942
    },
    {
     "id": "213:-76.0",
@@ -925,7 +961,8 @@
     "bearing": 212.6969,
     "areaM2": 8.9696,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0888
    },
    {
     "id": "213:-82.5",
@@ -950,7 +987,8 @@
     "bearing": 212.7238,
     "areaM2": 8.9723,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0936
    },
    {
     "id": "213:-34.4",
@@ -975,7 +1013,8 @@
     "bearing": 213.1158,
     "areaM2": 9.4185,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0876
    },
    {
     "id": "213:-27.7",
@@ -1000,7 +1039,8 @@
     "bearing": 213.1158,
     "areaM2": 9.4185,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0918
    },
    {
     "id": "213:-24.3",
@@ -1025,7 +1065,8 @@
     "bearing": 213.1158,
     "areaM2": 9.4185,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0933
    },
    {
     "id": "213:-31.0",
@@ -1050,7 +1091,8 @@
     "bearing": 213.1412,
     "areaM2": 9.4212,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.094
    },
    {
     "id": "213:-11.3",
@@ -1075,7 +1117,8 @@
     "bearing": 213.1536,
     "areaM2": 8.8964,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0933
    },
    {
     "id": "213:-14.5",
@@ -1100,7 +1143,8 @@
     "bearing": 213.1536,
     "areaM2": 8.8964,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0898
    },
    {
     "id": "213:-37.8",
@@ -1125,7 +1169,8 @@
     "bearing": 213.201,
     "areaM2": 9.4336,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0911
    },
    {
     "id": "213:19.0",
@@ -1150,7 +1195,8 @@
     "bearing": 213.2205,
     "areaM2": 8.8075,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0844
    },
    {
     "id": "213:15.8",
@@ -1175,7 +1221,8 @@
     "bearing": 213.2477,
     "areaM2": 8.8102,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0873
    },
    {
     "id": "302:10.3",
@@ -1200,7 +1247,8 @@
     "bearing": 302.4325,
     "areaM2": 9.1092,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.087
    },
    {
     "id": "303:7.1",
@@ -1225,7 +1273,8 @@
     "bearing": 302.5386,
     "areaM2": 9.12,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0932
    },
    {
     "id": "303:13.8",
@@ -1250,7 +1299,8 @@
     "bearing": 302.6065,
     "areaM2": 9.1031,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0915
    },
    {
     "id": "303:11.7",
@@ -1275,7 +1325,8 @@
     "bearing": 302.6557,
     "areaM2": 9.5362,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0861
    },
    {
     "id": "303:1.5",
@@ -1300,7 +1351,8 @@
     "bearing": 302.7045,
     "areaM2": 9.5236,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "303:-1.9",
@@ -1325,7 +1377,8 @@
     "bearing": 302.7207,
     "areaM2": 9.5193,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0878
    },
    {
     "id": "303:15.2",
@@ -1350,7 +1403,8 @@
     "bearing": 302.7207,
     "areaM2": 9.5193,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0898
    }
   ],
   "antonies-balkons": [
@@ -1378,7 +1432,8 @@
     "areaM2": 2.6318,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0917
    },
    {
     "id": "85:-18.5",
@@ -1403,7 +1458,8 @@
     "bearing": 84.7923,
     "areaM2": 2.6318,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0895
    },
    {
     "id": "85:-11.6",
@@ -1429,7 +1485,8 @@
     "areaM2": 2.6318,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "85:9.3",
@@ -1455,7 +1512,8 @@
     "areaM2": 2.6327,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "85:-8.1",
@@ -1481,7 +1539,8 @@
     "areaM2": 2.6327,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "85:-1.1",
@@ -1507,7 +1566,8 @@
     "areaM2": 2.6352,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0917
    },
    {
     "id": "85:-15.0",
@@ -1533,7 +1593,8 @@
     "areaM2": 2.6352,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "85:2.4",
@@ -1559,7 +1620,8 @@
     "areaM2": 2.6315,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "85:5.8",
@@ -1585,7 +1647,8 @@
     "areaM2": 2.6323,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "265:-12.5",
@@ -1611,7 +1674,8 @@
     "areaM2": 6.8982,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "265:13.4",
@@ -1637,7 +1701,8 @@
     "areaM2": 12.0032,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "265:-1.2",
@@ -1663,7 +1728,8 @@
     "areaM2": 11.1014,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "265:4.5",
@@ -1689,7 +1755,8 @@
     "areaM2": 16.8017,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "265:-5.8",
@@ -1715,7 +1782,8 @@
     "areaM2": 11.9977,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "265:-9.7",
@@ -1741,7 +1809,8 @@
     "areaM2": 6.0013,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "265:9.3",
@@ -1767,7 +1836,8 @@
     "areaM2": 6.9043,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "355:-3.9",
@@ -1793,7 +1863,8 @@
     "areaM2": 4.3208,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0917
    },
    {
     "id": "355:4.0",
@@ -1819,7 +1890,8 @@
     "areaM2": 9.2423,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    }
   ],
   "antonies-blauw": [
@@ -1847,7 +1919,8 @@
     "areaM2": 6.5788,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "85:25.0",
@@ -1873,7 +1946,8 @@
     "areaM2": 7.1497,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "85:30.0",
@@ -1899,7 +1973,8 @@
     "areaM2": 7.2878,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "85:0.7",
@@ -1925,7 +2000,8 @@
     "areaM2": 6.6305,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "85:12.7",
@@ -1951,7 +2027,8 @@
     "areaM2": 6.3685,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "85:5.4",
@@ -1977,7 +2054,8 @@
     "areaM2": 6.4488,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "86:-9.8",
@@ -2003,7 +2081,8 @@
     "areaM2": 4.0861,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "201:13.6",
@@ -2029,7 +2108,8 @@
     "areaM2": 2.8912,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "204:-8.4",
@@ -2055,7 +2135,8 @@
     "areaM2": 6.68,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "204:0.9",
@@ -2081,7 +2162,8 @@
     "areaM2": 4.3192,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "204:-3.7",
@@ -2107,7 +2189,8 @@
     "areaM2": 9.4368,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "204:-13.4",
@@ -2133,7 +2216,8 @@
     "areaM2": 10.1482,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    }
   ],
   "antonies-noord": [
@@ -2161,7 +2245,8 @@
     "areaM2": 8.5506,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "86:13.6",
@@ -2187,7 +2272,8 @@
     "areaM2": 4.5783,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "86:1.5",
@@ -2213,7 +2299,8 @@
     "areaM2": 5.6073,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "86:9.5",
@@ -2239,7 +2326,8 @@
     "areaM2": 4.3058,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    }
   ],
   "antonies-roze": [
@@ -2267,7 +2355,8 @@
     "areaM2": 5.7087,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0887
    },
    {
     "id": "81:2.9",
@@ -2293,7 +2382,8 @@
     "areaM2": 10.8985,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "81:-0.9",
@@ -2319,7 +2409,8 @@
     "areaM2": 9.5252,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0918
    },
    {
     "id": "81:-15.3",
@@ -2345,7 +2436,8 @@
     "areaM2": 8.0627,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "81:-4.4",
@@ -2371,7 +2463,8 @@
     "areaM2": 8.3377,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0889
    },
    {
     "id": "81:-9.8",
@@ -2397,7 +2490,8 @@
     "areaM2": 22.646,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "81:-18.2",
@@ -2423,7 +2517,8 @@
     "areaM2": 6.8353,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "81:-20.8",
@@ -2449,7 +2544,8 @@
     "areaM2": 6.4114,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "84:30.3",
@@ -2475,7 +2571,8 @@
     "areaM2": 2.7021,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0403
    },
    {
     "id": "84:32.5",
@@ -2501,7 +2598,8 @@
     "areaM2": 2.7021,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0415
    },
    {
     "id": "174:-6.4",
@@ -2527,7 +2625,8 @@
     "areaM2": 22.9206,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "175:2.0",
@@ -2553,7 +2652,8 @@
     "areaM2": 9.9905,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "175:-1.5",
@@ -2579,7 +2679,8 @@
     "areaM2": 8.4024,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0917
    },
    {
     "id": "175:13.0",
@@ -2605,7 +2706,8 @@
     "areaM2": 19.3693,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.092
    },
    {
     "id": "175:8.5",
@@ -2631,7 +2733,8 @@
     "areaM2": 7.1428,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "175:5.1",
@@ -2657,7 +2760,8 @@
     "areaM2": 9.9891,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "264:-15.0",
@@ -2683,7 +2787,8 @@
     "areaM2": 7.8264,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "264:-6.8",
@@ -2709,7 +2814,8 @@
     "areaM2": 9.106,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "264:-11.0",
@@ -2735,7 +2841,8 @@
     "areaM2": 15.7389,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "264:14.1",
@@ -2761,7 +2868,8 @@
     "areaM2": 10.5715,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0921
    },
    {
     "id": "264:-21.7",
@@ -2787,7 +2895,8 @@
     "areaM2": 13.6584,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "264:-0.2",
@@ -2813,7 +2922,8 @@
     "areaM2": 8.1697,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "264:19.2",
@@ -2839,7 +2949,8 @@
     "areaM2": 8.1697,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0921
    },
    {
     "id": "264:-30.3",
@@ -2865,7 +2976,8 @@
     "areaM2": 6.6732,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0921
    },
    {
     "id": "264:3.5",
@@ -2891,7 +3003,8 @@
     "areaM2": 13.8783,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0917
    },
    {
     "id": "264:8.6",
@@ -2917,7 +3030,8 @@
     "areaM2": 14.578,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.092
    },
    {
     "id": "264:-36.4",
@@ -2943,7 +3057,8 @@
     "areaM2": 4.6198,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "264:22.9",
@@ -2969,7 +3084,8 @@
     "areaM2": 10.5552,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0933
    },
    {
     "id": "265:-26.1",
@@ -2995,7 +3111,8 @@
     "areaM2": 13.6606,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0922
    },
    {
     "id": "265:-17.9",
@@ -3021,7 +3138,8 @@
     "areaM2": 7.8251,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "265:-3.4",
@@ -3047,7 +3165,8 @@
     "areaM2": 8.1649,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    }
   ],
   "antonies-wit": [
@@ -3075,7 +3194,8 @@
     "areaM2": 13.9489,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "30:11.4",
@@ -3101,7 +3221,8 @@
     "areaM2": 13.9468,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "86:-20.5",
@@ -3127,7 +3248,8 @@
     "areaM2": 8.0892,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "86:9.2",
@@ -3153,7 +3275,8 @@
     "areaM2": 8.5555,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "86:15.2",
@@ -3179,7 +3302,8 @@
     "areaM2": 6.5398,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "86:-8.8",
@@ -3205,7 +3329,8 @@
     "areaM2": 7.9366,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "86:1.8",
@@ -3231,7 +3356,8 @@
     "areaM2": 16.3065,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "86:-13.1",
@@ -3257,7 +3383,8 @@
     "areaM2": 16.1495,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "86:12.4",
@@ -3283,7 +3410,8 @@
     "areaM2": 8.246,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "86:-17.4",
@@ -3309,7 +3437,8 @@
     "areaM2": 8.0891,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "86:-2.7",
@@ -3335,7 +3464,8 @@
     "areaM2": 8.5554,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "86:6.1",
@@ -3361,7 +3491,8 @@
     "areaM2": 7.9343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "86:-5.8",
@@ -3387,7 +3518,8 @@
     "areaM2": 7.9343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "176:4.0",
@@ -3413,7 +3545,8 @@
     "areaM2": 9.7713,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.12
    }
   ],
   "beethovenstraat-west-geperforeerd": [
@@ -3441,7 +3574,8 @@
     "areaM2": 2.6103,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "87:-0.3",
@@ -3467,7 +3601,8 @@
     "areaM2": 8.7001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "357:-28.4",
@@ -3493,7 +3628,8 @@
     "areaM2": 5.2208,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    }
   ],
   "blankenstraat-15": [
@@ -4823,7 +4959,8 @@
     "areaM2": 21.0743,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0931
    },
    {
     "id": "129:19.0",
@@ -4849,7 +4986,8 @@
     "areaM2": 21.0743,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "129:26.9",
@@ -4875,7 +5013,8 @@
     "areaM2": 21.0734,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "129:-4.3",
@@ -4901,7 +5040,8 @@
     "areaM2": 21.103,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "129:11.1",
@@ -4927,7 +5067,8 @@
     "areaM2": 21.0866,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "305:12.8",
@@ -4953,7 +5094,8 @@
     "areaM2": 21.7482,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0937
    },
    {
     "id": "305:4.8",
@@ -4979,7 +5121,8 @@
     "areaM2": 21.7511,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.094
    },
    {
     "id": "309:-1.5",
@@ -5005,7 +5148,8 @@
     "areaM2": 21.7373,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0921
    },
    {
     "id": "312:-16.4",
@@ -5031,7 +5175,8 @@
     "areaM2": 21.7351,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0922
    },
    {
     "id": "312:-8.3",
@@ -5057,7 +5202,8 @@
     "areaM2": 21.7332,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    }
   ],
   "ceramiquelaan-437": [
@@ -5084,7 +5230,8 @@
     "bearing": 163.2975,
     "areaM2": 7.0397,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0298
    }
   ],
   "de-makroon": [
@@ -5136,7 +5283,8 @@
     "bearing": 67.2666,
     "areaM2": 21.7606,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1562
    },
    {
     "id": "67:-8.9",
@@ -5286,7 +5434,8 @@
     "bearing": 67.3204,
     "areaM2": 15.7341,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0649
    },
    {
     "id": "67:-21.1",
@@ -5361,7 +5510,8 @@
     "bearing": 154.7449,
     "areaM2": 10.8267,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0643
    },
    {
     "id": "155:32.9",
@@ -5561,7 +5711,8 @@
     "bearing": 154.7989,
     "areaM2": 10.7984,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0659
    },
    {
     "id": "155:43.0",
@@ -5586,7 +5737,8 @@
     "bearing": 154.8018,
     "areaM2": 24.4265,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1215
    },
    {
     "id": "155:21.9",
@@ -6061,7 +6213,8 @@
     "bearing": 244.771,
     "areaM2": 7.9574,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0689
    },
    {
     "id": "245:-21.9",
@@ -6136,7 +6289,8 @@
     "bearing": 244.8075,
     "areaM2": 7.955,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0728
    },
    {
     "id": "245:35.9",
@@ -6186,7 +6340,8 @@
     "bearing": 327.8582,
     "areaM2": 7.5435,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.066
    },
    {
     "id": "335:-40.7",
@@ -6211,7 +6366,8 @@
     "bearing": 335.4849,
     "areaM2": 7.538,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0645
    },
    {
     "id": "335:-28.7",
@@ -6236,7 +6392,8 @@
     "bearing": 335.4849,
     "areaM2": 7.538,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0645
    },
    {
     "id": "335:-36.7",
@@ -6261,7 +6418,8 @@
     "bearing": 335.4849,
     "areaM2": 7.538,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0654
    },
    {
     "id": "336:-32.7",
@@ -6286,7 +6444,8 @@
     "bearing": 335.5442,
     "areaM2": 7.5551,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0658
    },
    {
     "id": "336:-44.7",
@@ -6311,7 +6470,8 @@
     "bearing": 335.559,
     "areaM2": 7.5594,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0659
    }
   ],
   "de-valerius": [
@@ -6339,7 +6499,8 @@
     "areaM2": 8.0329,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    },
    {
     "id": "66:13.1",
@@ -6365,7 +6526,8 @@
     "areaM2": 8.0329,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0883
    },
    {
     "id": "66:41.5",
@@ -6391,7 +6553,8 @@
     "areaM2": 8.417,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "66:38.1",
@@ -6417,7 +6580,8 @@
     "areaM2": 8.417,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "66:-3.8",
@@ -6443,7 +6607,8 @@
     "areaM2": 9.4429,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0881
    },
    {
     "id": "66:23.9",
@@ -6469,7 +6634,8 @@
     "areaM2": 9.3187,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "66:-18.4",
@@ -6495,7 +6661,8 @@
     "areaM2": 8.3419,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "66:27.6",
@@ -6521,7 +6688,8 @@
     "areaM2": 9.3132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0876
    },
    {
     "id": "66:-0.1",
@@ -6547,7 +6715,8 @@
     "areaM2": 9.4412,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "66:-11.2",
@@ -6573,7 +6742,8 @@
     "areaM2": 9.4412,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "66:-14.9",
@@ -6599,7 +6769,8 @@
     "areaM2": 9.4412,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "67:44.9",
@@ -6625,7 +6796,8 @@
     "areaM2": 8.4324,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0891
    },
    {
     "id": "67:34.8",
@@ -6651,7 +6823,8 @@
     "areaM2": 8.4362,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "67:20.3",
@@ -6677,7 +6850,8 @@
     "areaM2": 9.3286,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0922
    },
    {
     "id": "67:16.6",
@@ -6703,7 +6877,8 @@
     "areaM2": 9.3286,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0887
    },
    {
     "id": "67:31.3",
@@ -6729,7 +6904,8 @@
     "areaM2": 9.3286,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0936
    },
    {
     "id": "67:-7.4",
@@ -6755,7 +6931,8 @@
     "areaM2": 9.4566,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "67:9.9",
@@ -6781,7 +6958,8 @@
     "areaM2": 8.03,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "67:6.7",
@@ -6807,7 +6985,8 @@
     "areaM2": 8.0416,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "156:7.5",
@@ -6989,7 +7168,8 @@
     "areaM2": 8.1763,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "156:17.7",
@@ -7015,7 +7195,8 @@
     "areaM2": 8.1763,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "156:21.0",
@@ -7041,7 +7222,8 @@
     "areaM2": 8.1763,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "157:14.4",
@@ -7067,7 +7249,8 @@
     "areaM2": 8.1802,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "157:24.3",
@@ -7093,7 +7276,8 @@
     "areaM2": 8.1917,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "157:-1.1",
@@ -7665,7 +7849,8 @@
     "areaM2": 8.1763,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "336:-24.3",
@@ -7691,7 +7876,8 @@
     "areaM2": 8.1763,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0877
    },
    {
     "id": "336:-1.9",
@@ -7743,7 +7929,8 @@
     "areaM2": 8.1917,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "337:-17.7",
@@ -7769,7 +7956,8 @@
     "areaM2": 8.1917,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0887
    },
    {
     "id": "337:11.5",
@@ -7821,7 +8009,8 @@
     "areaM2": 8.1956,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.089
    },
    {
     "id": "337:-7.5",
@@ -7901,7 +8090,8 @@
     "areaM2": 2.636,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0891
    },
    {
     "id": "103:2.5",
@@ -7927,7 +8117,8 @@
     "areaM2": 2.636,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "103:9.5",
@@ -7953,7 +8144,8 @@
     "areaM2": 2.6353,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0893
    },
    {
     "id": "103:-8.0",
@@ -7979,7 +8171,8 @@
     "areaM2": 2.6353,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0893
    },
    {
     "id": "103:16.5",
@@ -8005,7 +8198,8 @@
     "areaM2": 2.6353,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "103:6.0",
@@ -8031,7 +8225,8 @@
     "areaM2": 2.6389,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "103:13.0",
@@ -8057,7 +8252,8 @@
     "areaM2": 2.6391,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "103:-4.5",
@@ -8083,7 +8279,8 @@
     "areaM2": 2.6361,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "193:4.0",
@@ -8109,7 +8306,8 @@
     "areaM2": 20.3967,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "193:-2.4",
@@ -8135,7 +8333,8 @@
     "areaM2": 15.9778,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0918
    },
    {
     "id": "283:4.1",
@@ -8161,7 +8360,8 @@
     "areaM2": 14.7548,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "283:-16.2",
@@ -8187,7 +8387,8 @@
     "areaM2": 13.5016,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "283:-6.2",
@@ -8213,7 +8414,8 @@
     "areaM2": 18.0004,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "283:-11.5",
@@ -8239,7 +8441,8 @@
     "areaM2": 14.9359,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "283:-0.8",
@@ -8265,7 +8468,8 @@
     "areaM2": 15.836,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    }
   ],
   "fronts-wijttenbachstraat": [
@@ -8293,7 +8497,8 @@
     "areaM2": 7.8289,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "158:-6.3",
@@ -8319,7 +8524,8 @@
     "areaM2": 9.5205,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "158:-17.1",
@@ -8345,7 +8551,8 @@
     "areaM2": 10.7997,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "248:-11.4",
@@ -8371,7 +8578,8 @@
     "areaM2": 11.493,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "248:7.2",
@@ -8397,7 +8605,8 @@
     "areaM2": 11.493,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "248:-6.8",
@@ -8423,7 +8632,8 @@
     "areaM2": 11.493,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "248:2.5",
@@ -8449,7 +8659,8 @@
     "areaM2": 11.493,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "248:-16.1",
@@ -8475,7 +8686,8 @@
     "areaM2": 11.4963,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "248:-2.1",
@@ -8501,7 +8713,8 @@
     "areaM2": 11.4963,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "248:11.8",
@@ -8527,7 +8740,8 @@
     "areaM2": 11.495,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "338:13.8",
@@ -8553,7 +8767,8 @@
     "areaM2": 3.4508,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0404
    },
    {
     "id": "338:18.9",
@@ -8579,7 +8794,8 @@
     "areaM2": 3.4508,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0399
    },
    {
     "id": "338:7.4",
@@ -8605,7 +8821,8 @@
     "areaM2": 3.4508,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0399
    }
   ],
   "haarlemmerweg-333": [
@@ -8632,7 +8849,8 @@
     "bearing": 88.4817,
     "areaM2": 15.1856,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "88:-23.7",
@@ -8657,7 +8875,8 @@
     "bearing": 88.4838,
     "areaM2": 16.4072,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0906
    },
    {
     "id": "89:5.2",
@@ -8682,7 +8901,8 @@
     "bearing": 88.6001,
     "areaM2": 16.5132,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "89:-12.9",
@@ -8707,7 +8927,8 @@
     "bearing": 88.6092,
     "areaM2": 9.8816,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "89:-1.2",
@@ -8732,7 +8953,8 @@
     "bearing": 88.6185,
     "areaM2": 15.3952,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "89:-18.0",
@@ -8757,7 +8979,8 @@
     "bearing": 88.6193,
     "areaM2": 7.4705,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0903
    },
    {
     "id": "89:-6.1",
@@ -8782,7 +9005,8 @@
     "bearing": 88.6236,
     "areaM2": 7.5584,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0903
    },
    {
     "id": "89:20.5",
@@ -8807,7 +9031,8 @@
     "bearing": 88.6287,
     "areaM2": 14.0398,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "89:12.2",
@@ -8832,7 +9057,8 @@
     "bearing": 88.6455,
     "areaM2": 6.6226,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.091
    },
    {
     "id": "89:15.4",
@@ -8882,7 +9108,8 @@
     "bearing": 178.475,
     "areaM2": 6.2385,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "178:-18.6",
@@ -8907,7 +9134,8 @@
     "bearing": 178.475,
     "areaM2": 6.2385,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "178:-6.1",
@@ -8932,7 +9160,8 @@
     "bearing": 178.475,
     "areaM2": 6.2385,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "179:-10.3",
@@ -8957,7 +9186,8 @@
     "bearing": 178.5068,
     "areaM2": 6.2384,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0894
    },
    {
     "id": "179:-43.5",
@@ -8982,7 +9212,8 @@
     "bearing": 178.5068,
     "areaM2": 6.2384,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0894
    },
    {
     "id": "179:-47.7",
@@ -9007,7 +9238,8 @@
     "bearing": 178.5068,
     "areaM2": 6.2384,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0903
    },
    {
     "id": "179:-22.8",
@@ -9032,7 +9264,8 @@
     "bearing": 178.5068,
     "areaM2": 6.2384,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0894
    },
    {
     "id": "179:-35.2",
@@ -9057,7 +9290,8 @@
     "bearing": 178.5068,
     "areaM2": 6.2384,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0894
    },
    {
     "id": "179:-39.4",
@@ -9082,7 +9316,8 @@
     "bearing": 178.5076,
     "areaM2": 6.2419,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0908
    },
    {
     "id": "179:-14.5",
@@ -9107,7 +9342,8 @@
     "bearing": 178.5076,
     "areaM2": 6.2419,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0908
    },
    {
     "id": "179:-26.9",
@@ -9132,7 +9368,8 @@
     "bearing": 178.5076,
     "areaM2": 6.2419,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0908
    },
    {
     "id": "179:-2.0",
@@ -9157,7 +9394,8 @@
     "bearing": 178.5076,
     "areaM2": 6.2419,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0894
    },
    {
     "id": "179:9.4",
@@ -9182,7 +9420,8 @@
     "bearing": 178.5981,
     "areaM2": 14.5705,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0906
    },
    {
     "id": "179:38.1",
@@ -9207,7 +9446,8 @@
     "bearing": 178.6022,
     "areaM2": 15.9156,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0896
    },
    {
     "id": "179:16.4",
@@ -9232,7 +9472,8 @@
     "bearing": 178.6044,
     "areaM2": 15.7955,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0899
    },
    {
     "id": "179:30.8",
@@ -9257,7 +9498,8 @@
     "bearing": 178.6063,
     "areaM2": 15.6719,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "179:23.6",
@@ -9282,7 +9524,8 @@
     "bearing": 178.6063,
     "areaM2": 15.6719,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "268:-7.6",
@@ -9307,7 +9550,8 @@
     "bearing": 268.473,
     "areaM2": 5.0016,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0894
    },
    {
     "id": "269:-4.4",
@@ -9332,7 +9576,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "269:-1.2",
@@ -9357,7 +9602,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "269:11.6",
@@ -9382,7 +9628,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "269:14.8",
@@ -9407,7 +9654,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "269:18.0",
@@ -9432,7 +9680,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "269:2.0",
@@ -9457,7 +9706,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "269:5.2",
@@ -9482,7 +9732,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "269:8.4",
@@ -9507,7 +9758,8 @@
     "bearing": 268.5132,
     "areaM2": 4.9979,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "358:31.9",
@@ -9532,7 +9784,8 @@
     "bearing": 358.3345,
     "areaM2": 18.9053,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2502
    },
    {
     "id": "358:10.5",
@@ -9557,7 +9810,8 @@
     "bearing": 358.335,
     "areaM2": 19.5165,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0906
    },
    {
     "id": "358:45.9",
@@ -9582,7 +9836,8 @@
     "bearing": 358.3481,
     "areaM2": 19.213,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "358:24.9",
@@ -9607,7 +9862,8 @@
     "bearing": 358.3481,
     "areaM2": 19.2129,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0903
    },
    {
     "id": "358:17.7",
@@ -9632,7 +9888,8 @@
     "bearing": 358.3483,
     "areaM2": 19.5208,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2509
    },
    {
     "id": "358:38.9",
@@ -9657,7 +9914,8 @@
     "bearing": 358.3483,
     "areaM2": 18.6061,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2504
    },
    {
     "id": "358:-37.2",
@@ -9682,7 +9940,8 @@
     "bearing": 358.4459,
     "areaM2": 17.8797,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0906
    },
    {
     "id": "358:-23.5",
@@ -9707,7 +9966,8 @@
     "bearing": 358.4462,
     "areaM2": 15.6299,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0906
    },
    {
     "id": "358:4.4",
@@ -9757,7 +10017,8 @@
     "bearing": 358.4585,
     "areaM2": 24.524,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0896
    },
    {
     "id": "358:-9.8",
@@ -9782,7 +10043,8 @@
     "bearing": 358.4592,
     "areaM2": 17.7497,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0899
    },
    {
     "id": "358:-16.8",
@@ -9807,7 +10069,8 @@
     "bearing": 358.4618,
     "areaM2": 15.3624,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "358:-30.1",
@@ -9832,7 +10095,8 @@
     "bearing": 358.4622,
     "areaM2": 15.3662,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "358:-3.4",
@@ -9857,7 +10121,8 @@
     "bearing": 358.4656,
     "areaM2": 11.5463,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    }
   ],
   "haparandadam-2": [
@@ -10134,7 +10399,8 @@
     "bearing": 320.1687,
     "areaM2": 13.5708,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0536
    },
    {
     "id": "320:10.2",
@@ -10345,7 +10611,8 @@
     "areaM2": 10.07,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1924
    },
    {
     "id": "6:6.3",
@@ -10371,7 +10638,8 @@
     "areaM2": 5.9854,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "6:-4.6",
@@ -10397,7 +10665,8 @@
     "areaM2": 5.968,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0914
    },
    {
     "id": "6:2.8",
@@ -10423,7 +10692,8 @@
     "areaM2": 5.968,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0914
    },
    {
     "id": "6:-0.7",
@@ -10449,7 +10719,8 @@
     "areaM2": 5.968,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0914
    },
    {
     "id": "6:-8.8",
@@ -10579,7 +10850,8 @@
     "areaM2": 16.2361,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0918
    },
    {
     "id": "96:-14.2",
@@ -10683,7 +10955,8 @@
     "areaM2": 16.949,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "96:34.1",
@@ -10709,7 +10982,8 @@
     "areaM2": 10.7314,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "96:21.0",
@@ -10735,7 +11009,8 @@
     "areaM2": 17.0597,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "96:-32.2",
@@ -10761,7 +11036,8 @@
     "areaM2": 16.434,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0928
    },
    {
     "id": "96:-46.3",
@@ -10787,7 +11063,8 @@
     "areaM2": 16.434,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "96:-8.0",
@@ -10813,7 +11090,8 @@
     "areaM2": 13.5096,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0931
    },
    {
     "id": "96:42.0",
@@ -10891,7 +11169,8 @@
     "areaM2": 4.7372,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0621
    },
    {
     "id": "96:-57.8",
@@ -10917,7 +11196,8 @@
     "areaM2": 5.2869,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0926
    },
    {
     "id": "276:-12.7",
@@ -10970,7 +11250,8 @@
     "bearing": 18.8676,
     "areaM2": 6.4838,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0703
    },
    {
     "id": "19:-13.9",
@@ -11020,7 +11301,8 @@
     "bearing": 18.8711,
     "areaM2": 10.8236,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0706
    },
    {
     "id": "19:7.4",
@@ -11045,7 +11327,8 @@
     "bearing": 18.8738,
     "areaM2": 8.3966,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0699
    },
    {
     "id": "19:-5.2",
@@ -11070,7 +11353,8 @@
     "bearing": 18.8995,
     "areaM2": 13.532,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0702
    },
    {
     "id": "19:4.2",
@@ -11095,7 +11379,8 @@
     "bearing": 18.9032,
     "areaM2": 7.0389,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0706
    },
    {
     "id": "19:-21.1",
@@ -11120,7 +11405,8 @@
     "bearing": 18.9081,
     "areaM2": 17.4371,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2522
    },
    {
     "id": "19:-0.5",
@@ -11145,7 +11431,8 @@
     "bearing": 18.9132,
     "areaM2": 11.4446,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1196
    },
    {
     "id": "127:-9.9",
@@ -11170,7 +11457,8 @@
     "bearing": 127.4349,
     "areaM2": 8.9162,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0699
    },
    {
     "id": "190:-6.4",
@@ -11195,7 +11483,8 @@
     "bearing": 190.4981,
     "areaM2": 12.1909,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0694
    },
    {
     "id": "191:4.2",
@@ -11220,7 +11509,8 @@
     "bearing": 190.5035,
     "areaM2": 12.1764,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.071
    },
    {
     "id": "280:-7.5",
@@ -11245,7 +11535,8 @@
     "bearing": 280.2291,
     "areaM2": 13.5807,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0716
    },
    {
     "id": "280:8.1",
@@ -11270,7 +11561,8 @@
     "bearing": 280.2358,
     "areaM2": 15.4464,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0716
    },
    {
     "id": "280:0.3",
@@ -11295,7 +11587,8 @@
     "bearing": 280.2366,
     "areaM2": 8.6459,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1196
    },
    {
     "id": "281:14.5",
@@ -11320,7 +11613,8 @@
     "bearing": 280.502,
     "areaM2": 9.9403,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0704
    },
    {
     "id": "289:-11.3",
@@ -11345,7 +11639,8 @@
     "bearing": 288.8652,
     "areaM2": 6.9345,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0709
    }
   ],
   "jodenbreestraat-11": [
@@ -11372,7 +11667,8 @@
     "bearing": 34.2293,
     "areaM2": 8.5757,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0896
    },
    {
     "id": "34:-7.0",
@@ -11397,7 +11693,8 @@
     "bearing": 34.2459,
     "areaM2": 8.5721,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0896
    },
    {
     "id": "148:1.5",
@@ -11422,7 +11719,8 @@
     "bearing": 148.259,
     "areaM2": 26.9257,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.16
    },
    {
     "id": "148:16.5",
@@ -11447,7 +11745,8 @@
     "bearing": 148.2591,
     "areaM2": 26.674,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1606
    },
    {
     "id": "148:24.1",
@@ -11472,7 +11771,8 @@
     "bearing": 148.2591,
     "areaM2": 26.674,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1595
    },
    {
     "id": "148:31.7",
@@ -11497,7 +11797,8 @@
     "bearing": 148.2591,
     "areaM2": 26.674,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1595
    },
    {
     "id": "148:9.1",
@@ -11522,7 +11823,8 @@
     "bearing": 148.2591,
     "areaM2": 26.674,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1595
    },
    {
     "id": "214:-69.8",
@@ -11547,7 +11849,8 @@
     "bearing": 214.2021,
     "areaM2": 14.0068,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2204
    },
    {
     "id": "214:-56.3",
@@ -12522,7 +12825,8 @@
     "bearing": 214.2253,
     "areaM2": 12.0388,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0914
    },
    {
     "id": "214:2.9",
@@ -12772,7 +13076,8 @@
     "bearing": 214.2776,
     "areaM2": 7.8878,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0804
    },
    {
     "id": "304:-4.1",
@@ -12797,7 +13102,8 @@
     "bearing": 304.2071,
     "areaM2": 11.4,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "304:0.9",
@@ -12822,7 +13128,8 @@
     "bearing": 304.2314,
     "areaM2": 11.3928,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0912
    },
    {
     "id": "304:12.3",
@@ -12847,7 +13154,8 @@
     "bearing": 304.2314,
     "areaM2": 11.3928,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0912
    },
    {
     "id": "304:4.2",
@@ -12872,7 +13180,8 @@
     "bearing": 304.2314,
     "areaM2": 11.3928,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "304:-7.4",
@@ -12897,7 +13206,8 @@
     "bearing": 304.2315,
     "areaM2": 11.3928,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0903
    },
    {
     "id": "304:8.9",
@@ -12922,7 +13232,8 @@
     "bearing": 304.2315,
     "areaM2": 11.3928,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0896
    },
    {
     "id": "304:-17.8",
@@ -12947,7 +13258,8 @@
     "bearing": 304.2519,
     "areaM2": 7.5531,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0906
    },
    {
     "id": "304:17.1",
@@ -12972,7 +13284,8 @@
     "bearing": 304.2673,
     "areaM2": 11.3977,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0911
    }
   ],
   "kesbeke-shop": [
@@ -13026,7 +13339,8 @@
     "areaM2": 9.1993,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0405
    },
    {
     "id": "179:-5.6",
@@ -13052,7 +13366,8 @@
     "areaM2": 3.5992,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0399
    }
   ],
   "marnixstraat-1994-noord": [
@@ -13079,7 +13394,8 @@
     "bearing": 111.491,
     "areaM2": 6.9715,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0902
    },
    {
     "id": "291:16.7",
@@ -13105,7 +13421,8 @@
     "areaM2": 6.9134,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0904
    },
    {
     "id": "291:23.7",
@@ -13131,7 +13448,8 @@
     "areaM2": 8.4795,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.092
    },
    {
     "id": "291:41.9",
@@ -13157,7 +13475,8 @@
     "areaM2": 10.4023,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0906
    },
    {
     "id": "291:30.8",
@@ -13183,7 +13502,8 @@
     "areaM2": 8.1073,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0909
    },
    {
     "id": "292:2.1",
@@ -13209,7 +13529,8 @@
     "areaM2": 11.1733,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "292:27.8",
@@ -13235,7 +13556,8 @@
     "areaM2": 9.6258,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0898
    },
    {
     "id": "292:9.8",
@@ -13261,7 +13583,8 @@
     "areaM2": 13.8705,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0908
    },
    {
     "id": "292:5.6",
@@ -13287,7 +13610,8 @@
     "areaM2": 13.0926,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "292:20.0",
@@ -13313,7 +13637,8 @@
     "areaM2": 13.0926,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0893
    },
    {
     "id": "292:34.5",
@@ -13339,7 +13664,8 @@
     "areaM2": 14.6449,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0924
    },
    {
     "id": "292:38.7",
@@ -13365,7 +13691,8 @@
     "areaM2": 8.8695,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0905
    },
    {
     "id": "292:45.1",
@@ -13391,7 +13718,8 @@
     "areaM2": 8.4113,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0895
    },
    {
     "id": "292:13.6",
@@ -13417,7 +13745,8 @@
     "areaM2": 8.8555,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0903
    }
   ],
   "marnixstraat-1996-noord": [
@@ -13445,7 +13774,8 @@
     "areaM2": 15.7887,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0891
    },
    {
     "id": "22:7.6",
@@ -13471,7 +13801,8 @@
     "areaM2": 12.3217,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0891
    },
    {
     "id": "22:4.5",
@@ -13497,7 +13828,8 @@
     "areaM2": 7.3142,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0884
    },
    {
     "id": "111:-17.0",
@@ -13523,7 +13855,8 @@
     "areaM2": 4.2904,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.089
    },
    {
     "id": "111:3.6",
@@ -13549,7 +13882,8 @@
     "areaM2": 9.2362,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "112:-34.8",
@@ -13575,7 +13909,8 @@
     "areaM2": 4.1943,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0903
    },
    {
     "id": "112:-29.4",
@@ -13601,7 +13936,8 @@
     "areaM2": 4.2941,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.09
    },
    {
     "id": "112:-19.8",
@@ -13627,7 +13963,8 @@
     "areaM2": 4.1928,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0904
    },
    {
     "id": "112:-25.3",
@@ -13653,7 +13990,8 @@
     "areaM2": 4.4786,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0907
    },
    {
     "id": "112:-40.4",
@@ -13679,7 +14017,8 @@
     "areaM2": 4.4786,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.089
    },
    {
     "id": "112:-14.3",
@@ -13705,7 +14044,8 @@
     "areaM2": 4.2927,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0905
    },
    {
     "id": "112:-32.1",
@@ -13731,7 +14071,8 @@
     "areaM2": 4.2927,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0905
    },
    {
     "id": "112:0.6",
@@ -13757,7 +14098,8 @@
     "areaM2": 9.2435,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0921
    },
    {
     "id": "112:-22.6",
@@ -13783,7 +14125,8 @@
     "areaM2": 4.2884,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0896
    },
    {
     "id": "112:-37.7",
@@ -13809,7 +14152,8 @@
     "areaM2": 4.2869,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0904
    },
    {
     "id": "291:10.7",
@@ -13835,7 +14179,8 @@
     "areaM2": 10.4038,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0891
    },
    {
     "id": "291:-0.4",
@@ -13861,7 +14206,8 @@
     "areaM2": 11.1683,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "292:25.7",
@@ -13887,7 +14233,8 @@
     "areaM2": 7.4481,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.1605
    },
    {
     "id": "292:30.2",
@@ -13913,7 +14260,8 @@
     "areaM2": 7.9001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.1595
    },
    {
     "id": "292:40.7",
@@ -13939,7 +14287,8 @@
     "areaM2": 7.4389,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.1603
    },
    {
     "id": "292:-3.7",
@@ -13965,7 +14314,8 @@
     "areaM2": 8.8621,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "292:15.1",
@@ -13991,7 +14341,8 @@
     "areaM2": 7.9046,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.1595
    }
   ],
   "marnixstraat-1996-zuid": [
@@ -14019,7 +14370,8 @@
     "areaM2": 4.1972,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0925
    },
    {
     "id": "111:-14.9",
@@ -14045,7 +14397,8 @@
     "areaM2": 4.1955,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0918
    },
    {
     "id": "112:5.6",
@@ -14071,7 +14424,8 @@
     "areaM2": 4.2918,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "112:-2.7",
@@ -14097,7 +14451,8 @@
     "areaM2": 4.2918,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "112:-12.2",
@@ -14123,7 +14478,8 @@
     "areaM2": 4.2918,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0907
    },
    {
     "id": "112:-27.3",
@@ -14149,7 +14505,8 @@
     "areaM2": 4.2918,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0904
    },
    {
     "id": "112:-24.6",
@@ -14175,7 +14532,8 @@
     "areaM2": 4.2901,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.09
    },
    {
     "id": "112:-32.9",
@@ -14201,7 +14559,8 @@
     "areaM2": 4.2901,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0906
    },
    {
     "id": "112:-17.8",
@@ -14227,7 +14586,8 @@
     "areaM2": 4.2901,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0906
    },
    {
     "id": "112:2.9",
@@ -14253,7 +14613,8 @@
     "areaM2": 4.2901,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "112:-9.5",
@@ -14279,7 +14640,8 @@
     "areaM2": 4.2901,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.09
    },
    {
     "id": "112:-39.7",
@@ -14305,7 +14667,8 @@
     "areaM2": 4.6189,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0906
    },
    {
     "id": "112:-48.0",
@@ -14331,7 +14694,8 @@
     "areaM2": 4.6189,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0906
    },
    {
     "id": "112:0.1",
@@ -14357,7 +14721,8 @@
     "areaM2": 4.1887,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.089
    },
    {
     "id": "112:-30.0",
@@ -14383,7 +14748,8 @@
     "areaM2": 4.1887,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0924
    },
    {
     "id": "112:-5.4",
@@ -14409,7 +14775,8 @@
     "areaM2": 4.4862,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "112:-42.4",
@@ -14435,7 +14802,8 @@
     "areaM2": 4.6116,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0907
    },
    {
     "id": "112:-35.5",
@@ -14461,7 +14829,8 @@
     "areaM2": 4.4812,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0893
    },
    {
     "id": "112:-50.6",
@@ -14487,7 +14856,8 @@
     "areaM2": 4.8227,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.09
    },
    {
     "id": "112:-20.4",
@@ -14513,7 +14883,8 @@
     "areaM2": 4.4801,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0902
    },
    {
     "id": "292:40.2",
@@ -14539,7 +14910,8 @@
     "areaM2": 10.3847,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0903
    },
    {
     "id": "292:50.9",
@@ -14565,7 +14937,8 @@
     "areaM2": 9.6294,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0897
    }
   ],
   "marnixstraat-1998-hoek": [
@@ -14593,7 +14966,8 @@
     "areaM2": 24.3544,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "112:0.7",
@@ -14619,7 +14993,8 @@
     "areaM2": 5.7486,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "112:21.3",
@@ -14645,7 +15020,8 @@
     "areaM2": 18.887,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "112:-13.1",
@@ -14671,7 +15047,8 @@
     "areaM2": 23.5127,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "112:-5.7",
@@ -14697,7 +15074,8 @@
     "areaM2": 23.5127,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "112:-28.1",
@@ -14723,7 +15101,8 @@
     "areaM2": 23.9441,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "112:14.3",
@@ -14749,7 +15128,8 @@
     "areaM2": 24.346,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0919
    },
    {
     "id": "112:-20.5",
@@ -14775,7 +15155,8 @@
     "areaM2": 24.3426,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "291:14.7",
@@ -14801,7 +15182,8 @@
     "areaM2": 12.202,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "291:-15.9",
@@ -14827,7 +15209,8 @@
     "areaM2": 12.9449,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0921
    },
    {
     "id": "292:7.4",
@@ -14853,7 +15236,8 @@
     "areaM2": 12.2001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "292:29.0",
@@ -14879,7 +15263,8 @@
     "areaM2": 12.571,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0923
    },
    {
     "id": "292:21.9",
@@ -14905,7 +15290,8 @@
     "areaM2": 12.2068,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "292:-8.1",
@@ -14931,7 +15317,8 @@
     "areaM2": 12.2037,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0922
    },
    {
     "id": "292:-23.4",
@@ -14957,7 +15344,8 @@
     "areaM2": 10.3549,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    }
   ],
   "modern-bolstraat-131": [
@@ -14985,7 +15373,8 @@
     "areaM2": 8.1198,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "272:-0.8",
@@ -15011,7 +15400,8 @@
     "areaM2": 8.1198,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "272:9.2",
@@ -15037,7 +15427,8 @@
     "areaM2": 8.9587,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "272:12.6",
@@ -15063,7 +15454,8 @@
     "areaM2": 11.4763,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "272:-6.6",
@@ -15089,7 +15481,8 @@
     "areaM2": 6.7191,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "272:5.7",
@@ -15115,7 +15508,8 @@
     "areaM2": 8.6778,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "272:-3.9",
@@ -15141,7 +15535,8 @@
     "areaM2": 6.9987,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    }
   ],
   "modern-bolstraat-146": [
@@ -15169,7 +15564,8 @@
     "areaM2": 8.3988,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "77:5.0",
@@ -15195,7 +15591,8 @@
     "areaM2": 8.4004,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "77:22.2",
@@ -15221,7 +15618,8 @@
     "areaM2": 8.1192,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "77:25.4",
@@ -15247,7 +15645,8 @@
     "areaM2": 8.1173,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "77:-1.8",
@@ -15273,7 +15672,8 @@
     "areaM2": 8.1173,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "77:1.2",
@@ -15299,7 +15699,8 @@
     "areaM2": 7.8361,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "77:15.6",
@@ -15325,7 +15726,8 @@
     "areaM2": 8.3974,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.089
    },
    {
     "id": "77:8.3",
@@ -15351,7 +15753,8 @@
     "areaM2": 8.3974,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "167:6.9",
@@ -15377,7 +15780,8 @@
     "areaM2": 7.2561,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "167:0.1",
@@ -15403,7 +15807,8 @@
     "areaM2": 6.503,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "167:-3.2",
@@ -15429,7 +15834,8 @@
     "areaM2": 6.7532,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "167:3.8",
@@ -15455,7 +15861,8 @@
     "areaM2": 6.5032,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    }
   ],
   "modern-dapperstraat-271": [
@@ -15483,7 +15890,8 @@
     "areaM2": 7.8209,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "158:-21.8",
@@ -15509,7 +15917,8 @@
     "areaM2": 7.8233,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0918
    },
    {
     "id": "159:-8.5",
@@ -15535,7 +15944,8 @@
     "areaM2": 4.8576,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "159:-5.8",
@@ -15561,7 +15971,8 @@
     "areaM2": 2.7923,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    },
    {
     "id": "159:0.4",
@@ -15587,7 +15998,8 @@
     "areaM2": 3.8791,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "159:-12.0",
@@ -15613,7 +16025,8 @@
     "areaM2": 3.5969,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "159:-14.6",
@@ -15639,7 +16052,8 @@
     "areaM2": 5.0384,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0893
    },
    {
     "id": "248:9.1",
@@ -15665,7 +16079,8 @@
     "areaM2": 10.1388,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "248:-2.9",
@@ -15691,7 +16106,8 @@
     "areaM2": 10.1388,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "248:13.1",
@@ -15717,7 +16133,8 @@
     "areaM2": 10.1388,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0924
    },
    {
     "id": "248:1.1",
@@ -15743,7 +16160,8 @@
     "areaM2": 10.1414,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "248:5.1",
@@ -15769,7 +16187,8 @@
     "areaM2": 10.1502,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0915
    },
    {
     "id": "248:-6.9",
@@ -15795,7 +16214,8 @@
     "areaM2": 10.1492,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "248:17.1",
@@ -15821,7 +16241,8 @@
     "areaM2": 10.1492,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0924
    },
    {
     "id": "248:-10.9",
@@ -15847,7 +16268,8 @@
     "areaM2": 10.1492,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "248:21.1",
@@ -15873,7 +16295,8 @@
     "areaM2": 10.1518,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    },
    {
     "id": "338:21.8",
@@ -15899,7 +16322,8 @@
     "areaM2": 8.9873,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0885
    },
    {
     "id": "338:10.4",
@@ -15925,7 +16349,8 @@
     "areaM2": 13.9069,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "338:18.6",
@@ -15951,7 +16376,8 @@
     "areaM2": 7.2426,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "338:15.1",
@@ -15977,7 +16403,8 @@
     "areaM2": 10.4369,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "339:-22.3",
@@ -16003,7 +16430,8 @@
     "areaM2": 1.5567,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0915
    },
    {
     "id": "339:-27.6",
@@ -16029,7 +16457,8 @@
     "areaM2": 1.5568,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0915
    },
    {
     "id": "339:4.3",
@@ -16055,7 +16484,8 @@
     "areaM2": 11.5966,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "339:-33.1",
@@ -16081,7 +16511,8 @@
     "areaM2": 1.5589,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.089
    },
    {
     "id": "339:-16.8",
@@ -16107,7 +16538,8 @@
     "areaM2": 1.5595,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0914
    },
    {
     "id": "339:-11.6",
@@ -16133,7 +16565,8 @@
     "areaM2": 1.5559,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "339:-6.0",
@@ -16159,7 +16592,8 @@
     "areaM2": 1.5581,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    }
   ],
   "modern-hogendorp": [
@@ -16187,7 +16621,8 @@
     "areaM2": 9.1478,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "44:-3.4",
@@ -16213,7 +16648,8 @@
     "areaM2": 9.1492,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "44:3.4",
@@ -16239,7 +16675,8 @@
     "areaM2": 9.1492,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0894
    },
    {
     "id": "45:-0.0",
@@ -16265,7 +16702,8 @@
     "areaM2": 9.1436,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "45:-17.0",
@@ -16291,7 +16729,8 @@
     "areaM2": 9.1436,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0915
    },
    {
     "id": "45:6.8",
@@ -16317,7 +16756,8 @@
     "areaM2": 9.1422,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "45:-10.2",
@@ -16343,7 +16783,8 @@
     "areaM2": 9.1422,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "45:-6.8",
@@ -16369,7 +16810,8 @@
     "areaM2": 9.1534,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "45:-20.4",
@@ -16395,7 +16837,8 @@
     "areaM2": 9.1534,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "134:-4.0",
@@ -16421,7 +16864,8 @@
     "areaM2": 6.3421,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "134:-7.1",
@@ -16447,7 +16891,8 @@
     "areaM2": 5.1304,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "136:8.0",
@@ -16473,7 +16918,8 @@
     "areaM2": 8.997,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "349:-0.8",
@@ -16499,7 +16945,8 @@
     "areaM2": 8.9898,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "349:8.0",
@@ -16525,7 +16972,8 @@
     "areaM2": 7.5404,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "349:-4.0",
@@ -16551,7 +16999,8 @@
     "areaM2": 6.0819,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "349:4.9",
@@ -16577,7 +17026,8 @@
     "areaM2": 7.5371,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    }
   ],
   "modern-huygensstraat": [
@@ -16605,7 +17055,8 @@
     "areaM2": 9.8609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "67:-8.2",
@@ -16631,7 +17082,8 @@
     "areaM2": 9.8609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "67:22.9",
@@ -16657,7 +17109,8 @@
     "areaM2": 9.8609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "67:7.4",
@@ -16683,7 +17136,8 @@
     "areaM2": 9.8609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "67:-12.0",
@@ -16709,7 +17163,8 @@
     "areaM2": 9.8609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "67:19.0",
@@ -16735,7 +17190,8 @@
     "areaM2": 9.8599,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "67:11.2",
@@ -16761,7 +17217,8 @@
     "areaM2": 9.8599,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "67:3.5",
@@ -16787,7 +17244,8 @@
     "areaM2": 9.8599,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "67:-4.3",
@@ -16813,7 +17271,8 @@
     "areaM2": 9.8599,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "67:15.1",
@@ -16839,7 +17298,8 @@
     "areaM2": 9.8622,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "67:30.6",
@@ -16865,7 +17325,8 @@
     "areaM2": 9.8622,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "67:-0.4",
@@ -16891,7 +17352,8 @@
     "areaM2": 9.8622,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "155:4.0",
@@ -16917,7 +17379,8 @@
     "areaM2": 10.7294,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "157:13.0",
@@ -16943,7 +17406,8 @@
     "areaM2": 8.7014,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "157:9.4",
@@ -16969,7 +17433,8 @@
     "areaM2": 8.7004,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "247:-23.4",
@@ -16995,7 +17460,8 @@
     "areaM2": 2.6342,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "247:-12.4",
@@ -17021,7 +17487,8 @@
     "areaM2": 2.6342,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "247:-27.1",
@@ -17047,7 +17514,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "247:-19.7",
@@ -17073,7 +17541,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "247:-16.1",
@@ -17099,7 +17568,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "247:-30.7",
@@ -17125,7 +17595,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    }
   ],
   "modern-jodenbreestraat": [
@@ -17153,7 +17624,8 @@
     "areaM2": 3.4376,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0893
    },
    {
     "id": "34:-5.7",
@@ -17179,7 +17651,8 @@
     "areaM2": 3.4402,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "34:-3.3",
@@ -17205,7 +17678,8 @@
     "areaM2": 3.654,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "34:-0.6",
@@ -17231,7 +17705,8 @@
     "areaM2": 3.6544,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "215:-2.5",
@@ -17257,7 +17732,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "215:1.8",
@@ -17283,7 +17759,8 @@
     "areaM2": 2.6352,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "215:6.2",
@@ -17309,7 +17786,8 @@
     "areaM2": 2.6352,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    }
   ],
   "modern-kadijk-1990": [
@@ -17337,7 +17815,8 @@
     "areaM2": 2.6368,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "30:-0.9",
@@ -17363,7 +17842,8 @@
     "areaM2": 2.6371,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "30:7.8",
@@ -17389,7 +17869,8 @@
     "areaM2": 2.635,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "154:3.6",
@@ -17415,7 +17896,8 @@
     "areaM2": 4.7486,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "210:1.0",
@@ -17441,7 +17923,8 @@
     "areaM2": 5.9994,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "210:3.9",
@@ -17467,7 +17950,8 @@
     "areaM2": 6.9999,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "210:-8.8",
@@ -17493,7 +17977,8 @@
     "areaM2": 8.1555,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    }
   ],
   "modern-kadijksplein": [
@@ -17521,7 +18006,8 @@
     "areaM2": 3.8996,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:17.8",
@@ -17547,7 +18033,8 @@
     "areaM2": 3.8996,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:7.7",
@@ -17573,7 +18060,8 @@
     "areaM2": 3.8996,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0894
    },
    {
     "id": "45:-2.8",
@@ -17599,7 +18087,8 @@
     "areaM2": 3.8996,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:-17.8",
@@ -17625,7 +18114,8 @@
     "areaM2": 2.7537,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "135:-2.1",
@@ -17651,7 +18141,8 @@
     "areaM2": 4.0609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "135:-6.1",
@@ -17677,7 +18168,8 @@
     "areaM2": 4.0609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "135:2.4",
@@ -17703,7 +18195,8 @@
     "areaM2": 4.0609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "135:6.9",
@@ -17729,7 +18222,8 @@
     "areaM2": 4.0609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "141:-18.6",
@@ -17755,7 +18249,8 @@
     "areaM2": 2.8507,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "225:-16.0",
@@ -17781,7 +18276,8 @@
     "areaM2": 2.6343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "225:-2.4",
@@ -17807,7 +18303,8 @@
     "areaM2": 2.6343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "225:-26.3",
@@ -17833,7 +18330,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "225:1.0",
@@ -17859,7 +18357,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "225:-12.6",
@@ -17885,7 +18384,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "225:-29.7",
@@ -17911,7 +18411,8 @@
     "areaM2": 2.6354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "225:-33.1",
@@ -17937,7 +18438,8 @@
     "areaM2": 2.6332,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "225:-5.8",
@@ -17963,7 +18465,8 @@
     "areaM2": 2.6332,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "225:-19.5",
@@ -17989,7 +18492,8 @@
     "areaM2": 2.6332,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "225:-22.9",
@@ -18015,7 +18519,8 @@
     "areaM2": 2.6343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "225:4.5",
@@ -18041,7 +18546,8 @@
     "areaM2": 2.6343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "225:-9.2",
@@ -18067,7 +18573,8 @@
     "areaM2": 2.6343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    }
   ],
   "modern-kattenburgerplein": [
@@ -18095,7 +18602,8 @@
     "areaM2": 4.6535,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "243:3.2",
@@ -18121,7 +18629,8 @@
     "areaM2": 5.1731,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "243:6.1",
@@ -18147,7 +18656,8 @@
     "areaM2": 5.0591,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    }
   ],
   "modern-singel-munt": [
@@ -18175,7 +18685,8 @@
     "areaM2": 16.042,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "37:6.3",
@@ -18201,7 +18712,8 @@
     "areaM2": 17.5397,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "37:-3.0",
@@ -18227,7 +18739,8 @@
     "areaM2": 18.4501,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "37:-7.2",
@@ -18253,7 +18766,8 @@
     "areaM2": 16.027,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    },
    {
     "id": "182:-20.2",
@@ -18279,7 +18793,8 @@
     "areaM2": 10.2559,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "182:-15.7",
@@ -18305,7 +18820,8 @@
     "areaM2": 10.0086,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "182:-27.4",
@@ -18331,7 +18847,8 @@
     "areaM2": 9.0118,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "182:-11.1",
@@ -18357,7 +18874,8 @@
     "areaM2": 10.0069,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "182:-6.6",
@@ -18383,7 +18901,8 @@
     "areaM2": 10.2542,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0915
    },
    {
     "id": "182:-0.7",
@@ -18409,7 +18928,8 @@
     "areaM2": 11.4101,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    }
   ],
   "modern-waterlooplein": [
@@ -18437,7 +18957,8 @@
     "areaM2": 17.5992,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "41:1.3",
@@ -18463,7 +18984,8 @@
     "areaM2": 2.7213,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0398
    },
    {
     "id": "41:3.7",
@@ -18489,7 +19011,8 @@
     "areaM2": 3.6014,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.04
    },
    {
     "id": "41:-1.2",
@@ -18515,7 +19038,8 @@
     "areaM2": 2.7203,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0404
    },
    {
     "id": "56:2.4",
@@ -18541,7 +19065,8 @@
     "areaM2": 7.2007,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "143:-5.0",
@@ -18567,7 +19092,8 @@
     "areaM2": 4.3697,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0402
    },
    {
     "id": "307:8.4",
@@ -18593,7 +19119,8 @@
     "areaM2": 10.0013,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0403
    },
    {
     "id": "308:-12.1",
@@ -18619,7 +19146,8 @@
     "areaM2": 6.0009,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "308:-29.6",
@@ -18645,7 +19173,8 @@
     "areaM2": 8.0021,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "308:-23.6",
@@ -18671,7 +19200,8 @@
     "areaM2": 8.7501,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "308:-17.3",
@@ -18697,7 +19227,8 @@
     "areaM2": 9.0032,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    }
   ],
   "modern-wibautstraat-198": [
@@ -18725,7 +19256,8 @@
     "areaM2": 23.5154,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "70:-2.5",
@@ -18751,7 +19283,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "70:-19.5",
@@ -18777,7 +19310,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "70:3.4",
@@ -18803,7 +19337,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "70:14.5",
@@ -18829,7 +19364,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "70:8.9",
@@ -18855,7 +19391,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "70:20.1",
@@ -18881,7 +19418,8 @@
     "areaM2": 23.5131,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "70:25.6",
@@ -18907,7 +19445,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "70:36.9",
@@ -18933,7 +19472,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "70:-13.9",
@@ -18959,7 +19499,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "70:-24.9",
@@ -18985,7 +19526,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "70:31.4",
@@ -19011,7 +19553,8 @@
     "areaM2": 23.5132,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "149:-14.5",
@@ -19037,7 +19580,8 @@
     "areaM2": 16.9217,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "149:-3.1",
@@ -19063,7 +19607,8 @@
     "areaM2": 16.9217,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "149:-25.9",
@@ -19089,7 +19634,8 @@
     "areaM2": 16.9192,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "160:14.8",
@@ -19115,7 +19661,8 @@
     "areaM2": 20.683,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "330:-18.9",
@@ -19141,7 +19688,8 @@
     "areaM2": 11.5007,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "331:-15.6",
@@ -19167,7 +19715,8 @@
     "areaM2": 11.4977,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "340:-16.1",
@@ -19193,7 +19742,8 @@
     "areaM2": 11.496,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    }
   ],
   "modern-wibautstraat-31": [
@@ -19221,7 +19771,8 @@
     "areaM2": 2.4067,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "158:12.8",
@@ -19247,7 +19798,8 @@
     "areaM2": 2.4063,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "158:15.0",
@@ -19273,7 +19825,8 @@
     "areaM2": 2.4074,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0919
    },
    {
     "id": "158:10.6",
@@ -19299,7 +19852,8 @@
     "areaM2": 2.4109,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "158:-3.9",
@@ -19325,7 +19879,8 @@
     "areaM2": 12.1987,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "158:-9.2",
@@ -19351,7 +19906,8 @@
     "areaM2": 5.209,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "158:0.5",
@@ -19377,7 +19933,8 @@
     "areaM2": 12.2118,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0921
    },
    {
     "id": "248:-3.6",
@@ -19403,7 +19960,8 @@
     "areaM2": 2.4063,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "248:-20.6",
@@ -19429,7 +19987,8 @@
     "areaM2": 12.2039,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.092
    },
    {
     "id": "248:10.8",
@@ -19455,7 +20014,8 @@
     "areaM2": 12.2029,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "248:15.1",
@@ -19481,7 +20041,8 @@
     "areaM2": 12.2029,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0889
    },
    {
     "id": "248:6.5",
@@ -19507,7 +20068,8 @@
     "areaM2": 12.2055,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "248:-11.9",
@@ -19533,7 +20095,8 @@
     "areaM2": 11.8725,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "248:-8.1",
@@ -19559,7 +20122,8 @@
     "areaM2": 2.4044,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "248:-1.4",
@@ -19585,7 +20149,8 @@
     "areaM2": 2.4056,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "248:-16.2",
@@ -19611,7 +20176,8 @@
     "areaM2": 12.2013,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "248:0.9",
@@ -19637,7 +20203,8 @@
     "areaM2": 2.409,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "248:-5.9",
@@ -19663,7 +20230,8 @@
     "areaM2": 2.409,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "338:-8.6",
@@ -19689,7 +20257,8 @@
     "areaM2": 2.4063,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0917
    },
    {
     "id": "338:-10.8",
@@ -19715,7 +20284,8 @@
     "areaM2": 2.4063,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.089
    },
    {
     "id": "338:3.7",
@@ -19741,7 +20311,8 @@
     "areaM2": 12.2098,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0924
    },
    {
     "id": "338:-0.6",
@@ -19767,7 +20338,8 @@
     "areaM2": 12.2039,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0924
    },
    {
     "id": "338:8.0",
@@ -19793,7 +20365,8 @@
     "areaM2": 12.2029,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "338:-15.3",
@@ -19819,7 +20392,8 @@
     "areaM2": 2.4044,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0889
    },
    {
     "id": "338:-13.0",
@@ -19845,7 +20419,8 @@
     "areaM2": 2.409,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    }
   ],
   "modern-wibautstraat-87": [
@@ -19873,7 +20448,8 @@
     "areaM2": 19.6024,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "250:4.2",
@@ -19899,7 +20475,8 @@
     "areaM2": 14.8531,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "250:-13.1",
@@ -19925,7 +20502,8 @@
     "areaM2": 19.9848,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "250:-3.7",
@@ -19951,7 +20529,8 @@
     "areaM2": 19.9869,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "250:18.7",
@@ -19977,7 +20556,8 @@
     "areaM2": 11.9619,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "338:-19.1",
@@ -20003,7 +20583,8 @@
     "areaM2": 12.421,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "338:-23.8",
@@ -20029,7 +20610,8 @@
     "areaM2": 9.9905,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "338:-14.4",
@@ -20055,7 +20637,8 @@
     "areaM2": 10.5304,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "338:-5.4",
@@ -20081,7 +20664,8 @@
     "areaM2": 4.8581,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "338:-9.8",
@@ -20107,7 +20691,8 @@
     "areaM2": 10.7989,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "340:5.0",
@@ -20133,7 +20718,8 @@
     "areaM2": 13.919,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    }
   ],
   "modern-wibautstraat-noord": [
@@ -20161,7 +20747,8 @@
     "areaM2": 7.8138,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "158:-0.2",
@@ -20187,7 +20774,8 @@
     "areaM2": 8.7496,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "158:-8.8",
@@ -20213,7 +20801,8 @@
     "areaM2": 7.8084,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "158:72.0",
@@ -20239,7 +20828,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "158:63.9",
@@ -20265,7 +20855,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "158:47.9",
@@ -20291,7 +20882,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "158:11.8",
@@ -20317,7 +20909,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "158:55.9",
@@ -20343,7 +20936,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "158:-4.2",
@@ -20369,7 +20963,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.091
    },
    {
     "id": "158:3.8",
@@ -20395,7 +20990,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "158:39.9",
@@ -20421,7 +21017,8 @@
     "areaM2": 8.7442,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "158:23.8",
@@ -20447,7 +21044,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "158:67.9",
@@ -20473,7 +21071,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "158:7.8",
@@ -20499,7 +21098,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "158:35.9",
@@ -20525,7 +21125,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "158:31.9",
@@ -20551,7 +21152,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "158:43.9",
@@ -20577,7 +21179,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "158:15.8",
@@ -20603,7 +21206,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "158:19.8",
@@ -20629,7 +21233,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "158:27.8",
@@ -20655,7 +21260,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "158:51.9",
@@ -20681,7 +21287,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0911
    },
    {
     "id": "158:59.9",
@@ -20707,7 +21314,8 @@
     "areaM2": 8.748,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "158:-19.7",
@@ -20733,7 +21341,8 @@
     "areaM2": 7.8123,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "158:-23.3",
@@ -20759,7 +21368,8 @@
     "areaM2": 7.8123,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "158:-30.6",
@@ -20785,7 +21395,8 @@
     "areaM2": 7.8123,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "158:-12.4",
@@ -20811,7 +21422,8 @@
     "areaM2": 7.8123,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "158:-16.1",
@@ -20837,7 +21449,8 @@
     "areaM2": 7.8123,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "248:-14.8",
@@ -20863,7 +21476,8 @@
     "areaM2": 7.4466,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "248:-0.9",
@@ -20889,7 +21503,8 @@
     "areaM2": 7.4466,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "248:-7.8",
@@ -20915,7 +21530,8 @@
     "areaM2": 7.4451,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "248:-11.3",
@@ -20941,7 +21557,8 @@
     "areaM2": 7.4489,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "248:-4.4",
@@ -20967,7 +21584,8 @@
     "areaM2": 7.449,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    }
   ],
   "modern-witten-1973": [
@@ -20995,7 +21613,8 @@
     "areaM2": 8.5062,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "45:14.8",
@@ -21021,7 +21640,8 @@
     "areaM2": 6.9987,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "45:18.0",
@@ -21047,7 +21667,8 @@
     "areaM2": 6.9987,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "45:-2.7",
@@ -21073,7 +21694,8 @@
     "areaM2": 8.5047,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:-6.5",
@@ -21099,7 +21721,8 @@
     "areaM2": 8.5047,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:-10.3",
@@ -21125,7 +21748,8 @@
     "areaM2": 8.5047,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:-14.1",
@@ -21151,7 +21775,8 @@
     "areaM2": 8.5077,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:5.2",
@@ -21177,7 +21802,8 @@
     "areaM2": 7.0001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:11.6",
@@ -21203,7 +21829,8 @@
     "areaM2": 7.0001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "45:8.4",
@@ -21229,7 +21856,8 @@
     "areaM2": 7.0001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "133:-15.8",
@@ -21255,7 +21883,8 @@
     "areaM2": 6.6702,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "133:-4.7",
@@ -21281,7 +21910,8 @@
     "areaM2": 7.8312,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "133:-8.5",
@@ -21307,7 +21937,8 @@
     "areaM2": 5.7497,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "133:2.2",
@@ -21333,7 +21964,8 @@
     "areaM2": 8.1003,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "133:-1.4",
@@ -21359,7 +21991,8 @@
     "areaM2": 7.5606,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "315:0.5",
@@ -21385,7 +22018,8 @@
     "areaM2": 9.1207,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "315:15.6",
@@ -21411,7 +22045,8 @@
     "areaM2": 5.9984,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "315:23.8",
@@ -21437,7 +22072,8 @@
     "areaM2": 6.3005,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "315:19.9",
@@ -21463,7 +22099,8 @@
     "areaM2": 6.6686,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "315:7.1",
@@ -21489,7 +22126,8 @@
     "areaM2": 6.5993,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    }
   ],
   "modern-wittenburg-slager": [
@@ -21517,7 +22155,8 @@
     "areaM2": 5.4592,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "210:-4.2",
@@ -21543,7 +22182,8 @@
     "areaM2": 5.654,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "210:0.6",
@@ -21569,7 +22209,8 @@
     "areaM2": 5.4595,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "314:-6.5",
@@ -21595,7 +22236,8 @@
     "areaM2": 9.45,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "314:5.4",
@@ -21621,7 +22263,8 @@
     "areaM2": 6.4344,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    }
   ],
   "nieuw-dakota": [
@@ -21648,7 +22291,8 @@
     "bearing": 282.1299,
     "areaM2": 8.6933,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0909
    },
    {
     "id": "283:-4.8",
@@ -21673,7 +22317,8 @@
     "bearing": 282.5422,
     "areaM2": 7.2894,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0907
    }
   ],
   "noma-house": [
@@ -22052,7 +22697,8 @@
     "bearing": 209.256,
     "areaM2": 4.7334,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0385
    },
    {
     "id": "210:6.8",
@@ -22077,7 +22723,8 @@
     "bearing": 209.6768,
     "areaM2": 7.7271,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0493
    },
    {
     "id": "211:41.1",
@@ -22152,7 +22799,8 @@
     "bearing": 244.5268,
     "areaM2": 5.2081,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0405
    },
    {
     "id": "248:-17.7",
@@ -22177,7 +22825,8 @@
     "bearing": 247.9373,
     "areaM2": 8.6085,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0412
    },
    {
     "id": "262:-11.4",
@@ -22202,7 +22851,8 @@
     "bearing": 261.5103,
     "areaM2": 8.7296,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0408
    },
    {
     "id": "281:5.6",
@@ -22227,7 +22877,8 @@
     "bearing": 280.5688,
     "areaM2": 5.3678,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0406
    }
   ],
   "oostenburgergracht-1984": [
@@ -22255,7 +22906,8 @@
     "areaM2": 2.4076,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "29:-33.0",
@@ -22281,7 +22933,8 @@
     "areaM2": 2.4066,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0902
    },
    {
     "id": "29:-21.3",
@@ -22307,7 +22960,8 @@
     "areaM2": 2.4066,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0902
    },
    {
     "id": "29:-10.5",
@@ -22333,7 +22987,8 @@
     "areaM2": 2.4035,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0911
    },
    {
     "id": "29:-24.1",
@@ -22359,7 +23014,8 @@
     "areaM2": 2.4035,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0911
    },
    {
     "id": "209:36.4",
@@ -22385,7 +23041,8 @@
     "areaM2": 5.9169,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.1294
    }
   ],
   "oostenburgergracht-1986": [
@@ -22413,7 +23070,8 @@
     "areaM2": 6.5012,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "135:7.5",
@@ -22439,7 +23097,8 @@
     "areaM2": 6.5001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "180:-12.7",
@@ -22465,7 +23124,8 @@
     "areaM2": 7.8941,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "180:-3.9",
@@ -22491,7 +23151,8 @@
     "areaM2": 10.7508,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "180:0.6",
@@ -22517,7 +23178,8 @@
     "areaM2": 9.2509,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "180:9.5",
@@ -22543,7 +23205,8 @@
     "areaM2": 7.201,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    }
   ],
   "overtoom-197": [
@@ -22570,7 +23233,8 @@
     "bearing": 336.6876,
     "areaM2": 10.3281,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0597
    },
    {
     "id": "337:-4.7",
@@ -22595,7 +23259,8 @@
     "bearing": 336.6884,
     "areaM2": 13.4587,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0382
    },
    {
     "id": "337:17.8",
@@ -22620,7 +23285,8 @@
     "bearing": 336.6898,
     "areaM2": 14.6007,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0604
    },
    {
     "id": "337:-17.5",
@@ -22670,7 +23336,8 @@
     "bearing": 336.6967,
     "areaM2": 23.9126,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1
    },
    {
     "id": "337:7.3",
@@ -22695,7 +23362,8 @@
     "bearing": 336.7037,
     "areaM2": 13.6751,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0601
    },
    {
     "id": "337:12.2",
@@ -22720,7 +23388,8 @@
     "bearing": 336.7044,
     "areaM2": 10.4699,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0604
    }
   ],
   "passage-central": [
@@ -22747,7 +23416,8 @@
     "bearing": 41.3802,
     "areaM2": 33.7927,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.1612
    },
    {
     "id": "163:-35.8",
@@ -22900,7 +23570,8 @@
     "areaM2": 8.3196,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1612
    },
    {
     "id": "36:27.0",
@@ -22926,7 +23597,8 @@
     "areaM2": 5.4014,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0899
    },
    {
     "id": "36:23.8",
@@ -22952,7 +23624,8 @@
     "areaM2": 5.4099,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0894
    },
    {
     "id": "36:20.7",
@@ -22978,7 +23651,8 @@
     "areaM2": 5.2527,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.09
    },
    {
     "id": "36:30.1",
@@ -23004,7 +23678,8 @@
     "areaM2": 5.2537,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0913
    },
    {
     "id": "53:-12.6",
@@ -23030,7 +23705,8 @@
     "areaM2": 7.169,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1611
    },
    {
     "id": "66:-7.6",
@@ -23056,7 +23732,8 @@
     "areaM2": 6.7354,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1619
    },
    {
     "id": "66:-16.8",
@@ -23082,7 +23759,8 @@
     "areaM2": 6.2014,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1576
    },
    {
     "id": "67:20.6",
@@ -23108,7 +23786,8 @@
     "areaM2": 9.1049,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1605
    },
    {
     "id": "71:6.8",
@@ -23134,7 +23813,8 @@
     "areaM2": 11.8189,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1612
    },
    {
     "id": "71:11.7",
@@ -23160,7 +23840,8 @@
     "areaM2": 12.4385,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1624
    },
    {
     "id": "71:1.9",
@@ -23186,7 +23867,8 @@
     "areaM2": 12.4483,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1616
    },
    {
     "id": "76:26.2",
@@ -23212,7 +23894,8 @@
     "areaM2": 9.3421,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1607
    },
    {
     "id": "76:-11.5",
@@ -23238,7 +23921,8 @@
     "areaM2": 9.1357,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.162
    },
    {
     "id": "84:19.1",
@@ -23264,7 +23948,8 @@
     "areaM2": 13.6384,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1612
    },
    {
     "id": "128:-4.2",
@@ -23290,7 +23975,8 @@
     "areaM2": 13.4315,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1593
    },
    {
     "id": "133:-24.6",
@@ -23316,7 +24002,8 @@
     "areaM2": 2.8972,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "135:-20.9",
@@ -23342,7 +24029,8 @@
     "areaM2": 2.6699,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "135:-12.0",
@@ -23368,7 +24056,8 @@
     "areaM2": 2.4603,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "135:-5.4",
@@ -23394,7 +24083,8 @@
     "areaM2": 2.8637,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "135:-14.9",
@@ -23420,7 +24110,8 @@
     "areaM2": 2.9527,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "135:-18.9",
@@ -23446,7 +24137,8 @@
     "areaM2": 2.6699,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "135:-9.7",
@@ -23472,7 +24164,8 @@
     "areaM2": 3.7497,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    },
    {
     "id": "138:3.5",
@@ -23498,7 +24191,8 @@
     "areaM2": 5.6826,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.1613
    },
    {
     "id": "161:1.7",
@@ -23550,7 +24244,8 @@
     "areaM2": 3.7916,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "178:-9.7",
@@ -23576,7 +24271,8 @@
     "areaM2": 2.4801,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    },
    {
     "id": "178:-7.8",
@@ -23602,7 +24298,8 @@
     "areaM2": 2.5975,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "216:-32.3",
@@ -23628,7 +24325,8 @@
     "areaM2": 2.8242,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0906
    },
    {
     "id": "220:4.9",
@@ -23654,7 +24352,8 @@
     "areaM2": 2.9343,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0896
    },
    {
     "id": "220:-14.2",
@@ -23680,7 +24379,8 @@
     "areaM2": 2.9311,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0886
    },
    {
     "id": "220:8.0",
@@ -23706,7 +24406,8 @@
     "areaM2": 2.66,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "220:0.6",
@@ -23732,7 +24433,8 @@
     "areaM2": 3.6773,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0922
    },
    {
     "id": "220:-23.6",
@@ -23758,7 +24460,8 @@
     "areaM2": 4.9962,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0912
    },
    {
     "id": "220:-8.9",
@@ -23784,7 +24487,8 @@
     "areaM2": 3.7516,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0905
    },
    {
     "id": "220:-11.2",
@@ -23810,7 +24514,8 @@
     "areaM2": 2.4574,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0907
    },
    {
     "id": "220:-5.7",
@@ -23836,7 +24541,8 @@
     "areaM2": 2.37,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0896
    },
    {
     "id": "220:10.0",
@@ -23862,7 +24568,8 @@
     "areaM2": 2.6558,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0893
    },
    {
     "id": "220:-18.0",
@@ -23888,7 +24595,8 @@
     "areaM2": 2.5247,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0917
    },
    {
     "id": "223:14.5",
@@ -23914,7 +24622,8 @@
     "areaM2": 2.9446,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0893
    },
    {
     "id": "262:-0.6",
@@ -23940,7 +24649,8 @@
     "areaM2": 2.8005,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0901
    },
    {
     "id": "295:-11.0",
@@ -23966,7 +24676,8 @@
     "areaM2": 7.2768,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "300:-12.1",
@@ -23992,7 +24703,8 @@
     "areaM2": 2.3777,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "300:-10.3",
@@ -24018,7 +24730,8 @@
     "areaM2": 2.3741,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "306:20.2",
@@ -24044,7 +24757,8 @@
     "areaM2": 2.5959,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0897
    },
    {
     "id": "306:15.2",
@@ -24070,7 +24784,8 @@
     "areaM2": 3.1363,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0909
    },
    {
     "id": "306:18.3",
@@ -24096,7 +24811,8 @@
     "areaM2": 2.5914,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.186
    },
    {
     "id": "306:8.6",
@@ -24122,7 +24838,8 @@
     "areaM2": 2.3911,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0883
    },
    {
     "id": "306:25.3",
@@ -24148,7 +24865,8 @@
     "areaM2": 3.7886,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0908
    },
    {
     "id": "306:10.8",
@@ -24174,7 +24892,8 @@
     "areaM2": 3.6453,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.1858
    },
    {
     "id": "306:5.7",
@@ -24200,7 +24919,8 @@
     "areaM2": 3.1116,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0902
    },
    {
     "id": "306:1.1",
@@ -24226,7 +24946,8 @@
     "areaM2": 2.1113,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0915
    },
    {
     "id": "318:-7.9",
@@ -24252,7 +24973,8 @@
     "areaM2": 2.3721,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "318:-6.1",
@@ -24278,7 +25000,8 @@
     "areaM2": 2.3762,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0893
    },
    {
     "id": "318:-4.0",
@@ -24304,7 +25027,8 @@
     "areaM2": 2.702,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0891
    },
    {
     "id": "336:-1.5",
@@ -24330,7 +25054,8 @@
     "areaM2": 2.3718,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    },
    {
     "id": "336:-3.3",
@@ -24356,7 +25081,8 @@
     "areaM2": 2.3718,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "336:0.6",
@@ -24382,7 +25108,8 @@
     "areaM2": 2.7001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "354:2.6",
@@ -24408,7 +25135,8 @@
     "areaM2": 2.3717,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0888
    },
    {
     "id": "354:0.9",
@@ -24434,7 +25162,8 @@
     "areaM2": 2.3787,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "355:4.8",
@@ -24460,7 +25189,8 @@
     "areaM2": 2.7029,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0914
    }
   ],
   "plein-muiderstraat": [
@@ -24488,7 +25218,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "29:-1.1",
@@ -24514,7 +25245,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "29:-8.2",
@@ -24540,7 +25272,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "29:16.6",
@@ -24566,7 +25299,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "29:2.4",
@@ -24592,7 +25326,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "29:20.1",
@@ -24618,7 +25353,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "29:27.2",
@@ -24644,7 +25380,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "29:9.5",
@@ -24670,7 +25407,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "29:34.2",
@@ -24696,7 +25434,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "29:37.8",
@@ -24722,7 +25461,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "29:44.8",
@@ -24748,7 +25488,8 @@
     "areaM2": 2.634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "30:13.0",
@@ -24774,7 +25515,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "30:30.7",
@@ -24800,7 +25542,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "30:-4.6",
@@ -24826,7 +25569,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "30:23.6",
@@ -24852,7 +25596,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "30:6.0",
@@ -24878,7 +25623,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "30:41.3",
@@ -24904,7 +25650,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0899
    },
    {
     "id": "30:48.4",
@@ -24930,7 +25677,8 @@
     "areaM2": 2.6348,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "134:13.8",
@@ -24956,7 +25704,8 @@
     "areaM2": 9.6206,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "134:8.7",
@@ -24982,7 +25731,8 @@
     "areaM2": 5.7357,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "134:4.9",
@@ -25008,7 +25758,8 @@
     "areaM2": 6.1048,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "209:-15.3",
@@ -25034,7 +25785,8 @@
     "areaM2": 3.978,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "209:-23.3",
@@ -25060,7 +25812,8 @@
     "areaM2": 3.978,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "209:-31.2",
@@ -25086,7 +25839,8 @@
     "areaM2": 3.978,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "209:8.6",
@@ -25112,7 +25866,8 @@
     "areaM2": 3.978,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "209:0.6",
@@ -25138,7 +25893,8 @@
     "areaM2": 3.978,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "209:-39.2",
@@ -25164,7 +25920,8 @@
     "areaM2": 3.978,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "209:-43.5",
@@ -25190,7 +25947,8 @@
     "areaM2": 6.6606,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "209:-3.8",
@@ -25216,7 +25974,8 @@
     "areaM2": 6.6606,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "209:-27.6",
@@ -25242,7 +26001,8 @@
     "areaM2": 6.6606,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "210:-51.5",
@@ -25268,7 +26028,8 @@
     "areaM2": 6.6589,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "210:-11.7",
@@ -25294,7 +26055,8 @@
     "areaM2": 6.6589,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "210:-35.6",
@@ -25320,7 +26082,8 @@
     "areaM2": 6.6589,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "210:4.2",
@@ -25346,7 +26109,8 @@
     "areaM2": 6.6589,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "210:12.6",
@@ -25372,7 +26136,8 @@
     "areaM2": 8.3254,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "210:-47.1",
@@ -25398,7 +26163,8 @@
     "areaM2": 3.9762,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "210:-7.3",
@@ -25424,7 +26190,8 @@
     "areaM2": 3.9762,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "210:-19.7",
@@ -25450,7 +26217,8 @@
     "areaM2": 6.6616,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    }
   ],
   "plein-willemspoort": [
@@ -25478,7 +26246,8 @@
     "areaM2": 15.9972,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "43:-51.3",
@@ -25504,7 +26273,8 @@
     "areaM2": 14.0788,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    },
    {
     "id": "43:-5.0",
@@ -25530,7 +26300,8 @@
     "areaM2": 10.7967,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "43:-37.7",
@@ -25634,7 +26405,8 @@
     "areaM2": 14.0765,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "223:10.2",
@@ -25660,7 +26432,8 @@
     "areaM2": 16.3844,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "223:29.3",
@@ -25686,7 +26459,8 @@
     "areaM2": 26.5228,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "223:42.6",
@@ -25712,7 +26486,8 @@
     "areaM2": 10.1439,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "223:-3.4",
@@ -25738,7 +26513,8 @@
     "areaM2": 14.8208,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "223:36.6",
@@ -25764,7 +26540,8 @@
     "areaM2": 14.8208,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "223:46.4",
@@ -25790,7 +26567,8 @@
     "areaM2": 14.8208,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "223:15.6",
@@ -25816,7 +26594,8 @@
     "areaM2": 19.5032,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "223:4.6",
@@ -25842,7 +26621,8 @@
     "areaM2": 19.5032,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "223:51.6",
@@ -25868,7 +26648,8 @@
     "areaM2": 19.5032,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "223:0.4",
@@ -25894,7 +26675,8 @@
     "areaM2": 8.5803,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "223:21.6",
@@ -25920,7 +26702,8 @@
     "areaM2": 21.064,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    },
    {
     "id": "293:15.0",
@@ -25946,7 +26729,8 @@
     "areaM2": 18.7216,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "293:6.0",
@@ -25972,7 +26756,8 @@
     "areaM2": 13.2634,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "293:10.1",
@@ -25998,7 +26783,8 @@
     "areaM2": 14.0411,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0904
    },
    {
     "id": "305:4.5",
@@ -26024,7 +26810,8 @@
     "areaM2": 6.2499,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0397
    },
    {
     "id": "306:2.0",
@@ -26050,7 +26837,8 @@
     "areaM2": 6.2472,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0402
    },
    {
     "id": "338:3.3",
@@ -26076,7 +26864,8 @@
     "areaM2": 18.5549,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    }
   ],
   "rinus-michelslaan-1": [
@@ -26103,7 +26892,8 @@
     "bearing": 190.8151,
     "areaM2": 16.6565,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0883
    },
    {
     "id": "195:31.9",
@@ -26178,7 +26968,8 @@
     "bearing": 194.8206,
     "areaM2": 28.6762,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0891
    },
    {
     "id": "195:18.4",
@@ -26203,7 +26994,8 @@
     "bearing": 194.8484,
     "areaM2": 21.281,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0939
    },
    {
     "id": "195:10.9",
@@ -26228,7 +27020,8 @@
     "bearing": 194.9936,
     "areaM2": 20.8332,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0935
    },
    {
     "id": "195:3.4",
@@ -26253,7 +27046,8 @@
     "bearing": 195.0886,
     "areaM2": 20.2149,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0889
    },
    {
     "id": "195:54.7",
@@ -26381,7 +27175,8 @@
     "areaM2": 13.8478,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    }
   ],
   "sarphati-hoek": [
@@ -26409,7 +27204,8 @@
     "areaM2": 20.1636,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0915
    },
    {
     "id": "162:-4.1",
@@ -26435,7 +27231,8 @@
     "areaM2": 19.6015,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "252:17.3",
@@ -26461,7 +27258,8 @@
     "areaM2": 19.7929,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0897
    },
    {
     "id": "252:3.6",
@@ -26487,7 +27285,8 @@
     "areaM2": 34.7882,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0916
    }
   ],
   "sarphati-roeterhoek": [
@@ -26515,7 +27314,8 @@
     "areaM2": 10.44,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "72:6.0",
@@ -26541,7 +27341,8 @@
     "areaM2": 10.1502,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "72:10.6",
@@ -26567,7 +27368,8 @@
     "areaM2": 11.8905,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "72:15.3",
@@ -26593,7 +27395,8 @@
     "areaM2": 12.7607,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "151:1.0",
@@ -26619,7 +27422,8 @@
     "areaM2": 8.6995,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "162:-2.6",
@@ -26645,7 +27449,8 @@
     "areaM2": 8.9596,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "252:-13.0",
@@ -26671,7 +27476,8 @@
     "areaM2": 20.8005,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "342:12.3",
@@ -26697,7 +27503,8 @@
     "areaM2": 5.6993,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0402
    },
    {
     "id": "342:10.3",
@@ -26723,7 +27530,8 @@
     "areaM2": 5.7,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0398
    }
   ],
   "sarphati-toren": [
@@ -26751,7 +27559,8 @@
     "areaM2": 13.4983,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0903
    },
    {
     "id": "73:37.0",
@@ -26777,7 +27586,8 @@
     "areaM2": 4.3721,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0377
    },
    {
     "id": "73:0.8",
@@ -26803,7 +27613,8 @@
     "areaM2": 7.7969,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    },
    {
     "id": "162:9.9",
@@ -26829,7 +27640,8 @@
     "areaM2": 11.9609,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "162:30.5",
@@ -26855,7 +27667,8 @@
     "areaM2": 23.4055,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "162:-10.4",
@@ -26881,7 +27694,8 @@
     "areaM2": 20.5491,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0909
    }
   ],
   "spaarndammerbuurt-1975": [
@@ -26909,7 +27723,8 @@
     "areaM2": 17.6888,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "244:7.8",
@@ -26935,7 +27750,8 @@
     "areaM2": 17.6879,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0903
    }
   ],
   "spaarndammerbuurt-1988-west-1": [
@@ -26963,7 +27779,8 @@
     "areaM2": 11.8949,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 4
+    "pand": 4,
+    "barOutM": 0.0914
    },
    {
     "id": "154:13.0",
@@ -26989,7 +27806,8 @@
     "areaM2": 12.5001,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 4
+    "pand": 4,
+    "barOutM": 0.0914
    },
    {
     "id": "192:24.0",
@@ -27015,7 +27833,8 @@
     "areaM2": 12.1912,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 4
+    "pand": 4,
+    "barOutM": 0.0906
    },
    {
     "id": "192:12.1",
@@ -27041,7 +27860,8 @@
     "areaM2": 9.1448,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0918
    },
    {
     "id": "192:16.1",
@@ -27067,7 +27887,8 @@
     "areaM2": 10.6827,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0919
    },
    {
     "id": "192:19.9",
@@ -27093,7 +27914,8 @@
     "areaM2": 8.846,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 4
+    "pand": 4,
+    "barOutM": 0.0901
    },
    {
     "id": "244:-19.4",
@@ -27119,7 +27941,8 @@
     "areaM2": 11.5629,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0915
    },
    {
     "id": "244:-31.5",
@@ -27145,7 +27968,8 @@
     "areaM2": 9.3538,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0914
    },
    {
     "id": "244:-26.6",
@@ -27171,7 +27995,8 @@
     "areaM2": 11.1969,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0913
    },
    {
     "id": "244:4.6",
@@ -27197,7 +28022,8 @@
     "areaM2": 12.7691,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.092
    },
    {
     "id": "244:-9.8",
@@ -27223,7 +28049,8 @@
     "areaM2": 12.7677,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0898
    },
    {
     "id": "244:-0.2",
@@ -27249,7 +28076,8 @@
     "areaM2": 12.7705,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0913
    },
    {
     "id": "244:15.3",
@@ -27275,7 +28103,8 @@
     "areaM2": 7.3161,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 3
+    "pand": 3,
+    "barOutM": 0.0892
    },
    {
     "id": "244:-5.0",
@@ -27301,7 +28130,8 @@
     "areaM2": 12.7787,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "244:-14.6",
@@ -27327,7 +28157,8 @@
     "areaM2": 12.7638,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0924
    }
   ],
   "volewijkshof": [
@@ -27354,7 +28185,8 @@
     "bearing": 210.3212,
     "areaM2": 26.7147,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2703
    },
    {
     "id": "210:-28.7",
@@ -27379,7 +28211,8 @@
     "bearing": 210.3894,
     "areaM2": 17.3362,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.222
    },
    {
     "id": "210:-34.0",
@@ -27404,7 +28237,8 @@
     "bearing": 210.3912,
     "areaM2": 16.0403,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2743
    },
    {
     "id": "210:-23.2",
@@ -27429,7 +28263,8 @@
     "bearing": 210.3961,
     "areaM2": 17.5399,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2744
    },
    {
     "id": "210:-17.7",
@@ -27479,7 +28314,8 @@
     "bearing": 215.24,
     "areaM2": 17.1975,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0705
    },
    {
     "id": "216:27.6",
@@ -27529,7 +28365,8 @@
     "bearing": 215.9934,
     "areaM2": 17.3602,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.218
    },
    {
     "id": "216:62.5",
@@ -27554,7 +28391,8 @@
     "bearing": 215.9965,
     "areaM2": 33.3506,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2761
    },
    {
     "id": "216:54.7",
@@ -27579,7 +28417,8 @@
     "bearing": 216.0015,
     "areaM2": 17.0597,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2227
    },
    {
     "id": "216:20.4",
@@ -27604,7 +28443,8 @@
     "bearing": 216.0177,
     "areaM2": 30.541,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.271
    },
    {
     "id": "216:32.8",
@@ -27629,7 +28469,8 @@
     "bearing": 216.0454,
     "areaM2": 16.3886,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2199
    },
    {
     "id": "216:38.2",
@@ -27654,7 +28495,8 @@
     "bearing": 216.0867,
     "areaM2": 17.3808,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.217
    },
    {
     "id": "216:43.7",
@@ -27679,7 +28521,8 @@
     "bearing": 216.1002,
     "areaM2": 17.6865,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.2228
    },
    {
     "id": "297:15.2",
@@ -27756,7 +28599,8 @@
     "bearing": 71.9641,
     "areaM2": 5.1706,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0808
    },
    {
     "id": "73:-9.0",
@@ -27781,7 +28625,8 @@
     "bearing": 73.356,
     "areaM2": 4.2415,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0909
    },
    {
     "id": "73:-11.5",
@@ -27806,7 +28651,8 @@
     "bearing": 73.3575,
     "areaM2": 4.2379,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0896
    },
    {
     "id": "73:-6.5",
@@ -27831,7 +28677,8 @@
     "bearing": 73.3706,
     "areaM2": 4.2411,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.09
    },
    {
     "id": "73:-14.0",
@@ -27856,7 +28703,8 @@
     "bearing": 73.3706,
     "areaM2": 4.2411,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0915
    },
    {
     "id": "73:-4.0",
@@ -27881,7 +28729,8 @@
     "bearing": 73.3706,
     "areaM2": 4.2411,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0909
    },
    {
     "id": "73:4.0",
@@ -27906,7 +28755,8 @@
     "bearing": 73.3723,
     "areaM2": 3.6038,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0901
    },
    {
     "id": "73:-1.4",
@@ -27931,7 +28781,8 @@
     "bearing": 73.4291,
     "areaM2": 4.591,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0898
    },
    {
     "id": "150:-7.4",
@@ -27956,7 +28807,8 @@
     "bearing": 150.1294,
     "areaM2": 3.1976,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.09
    },
    {
     "id": "150:1.8",
@@ -27981,7 +28833,8 @@
     "bearing": 150.1384,
     "areaM2": 3.1984,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0898
    },
    {
     "id": "150:-12.0",
@@ -28006,7 +28859,8 @@
     "bearing": 150.1654,
     "areaM2": 3.2011,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0906
    },
    {
     "id": "150:-2.8",
@@ -28031,7 +28885,8 @@
     "bearing": 150.2012,
     "areaM2": 3.1964,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0905
    },
    {
     "id": "343:-4.9",
@@ -28056,7 +28911,8 @@
     "bearing": 343.2355,
     "areaM2": 2.8903,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0912
    },
    {
     "id": "343:-2.5",
@@ -28081,7 +28937,8 @@
     "bearing": 343.2355,
     "areaM2": 2.8903,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0912
    }
   ],
   "westerdok-748": [
@@ -28811,7 +29668,8 @@
     "areaM2": 9.8556,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    },
    {
     "id": "96:-1.5",
@@ -28837,7 +29695,8 @@
     "areaM2": 5.5083,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0912
    },
    {
     "id": "141:-4.6",
@@ -28863,7 +29722,8 @@
     "areaM2": 6.6676,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0917
    },
    {
     "id": "141:-1.3",
@@ -28889,7 +29749,8 @@
     "areaM2": 7.8256,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    }
   ],
   "winkelcentrum-plein-40-45": [
@@ -29515,7 +30376,8 @@
     "areaM2": 39.0618,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2043
    },
    {
     "id": "285:28.0",
@@ -29541,7 +30403,8 @@
     "areaM2": 39.052,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2045
    },
    {
     "id": "285:50.8",
@@ -29567,7 +30430,8 @@
     "areaM2": 39.052,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2045
    },
    {
     "id": "285:5.2",
@@ -29593,7 +30457,8 @@
     "areaM2": 39.0546,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2052
    },
    {
     "id": "285:-6.2",
@@ -29619,7 +30484,8 @@
     "areaM2": 39.0721,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2059
    },
    {
     "id": "285:106.9",
@@ -29671,7 +30537,8 @@
     "areaM2": 39.0624,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2057
    },
    {
     "id": "285:16.6",
@@ -29697,7 +30564,8 @@
     "areaM2": 39.0331,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2992
    },
    {
     "id": "285:62.2",
@@ -29723,7 +30591,8 @@
     "areaM2": 39.0233,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2079
    },
    {
     "id": "285:39.4",
@@ -29749,7 +30618,8 @@
     "areaM2": 39.0233,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.2079
    }
   ],
   "zeeburgerdijk-106205": [
@@ -29777,7 +30647,8 @@
     "areaM2": 2.2411,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.09
    },
    {
     "id": "3:-3.1",
@@ -29803,7 +30674,8 @@
     "areaM2": 2.2404,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0901
    },
    {
     "id": "3:-6.1",
@@ -29829,7 +30701,8 @@
     "areaM2": 2.2406,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0892
    },
    {
     "id": "183:-18.2",
@@ -29855,7 +30728,8 @@
     "areaM2": 6.1663,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0907
    },
    {
     "id": "183:0.7",
@@ -29881,7 +30755,8 @@
     "areaM2": 12.9705,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0907
    },
    {
     "id": "183:-11.3",
@@ -29906,7 +30781,8 @@
     "bearing": 183.4605,
     "areaM2": 3.7839,
     "hasHostMullions": true,
-    "isShopGlass": true
+    "isShopGlass": true,
+    "barOutM": 0.0904
    },
    {
     "id": "273:2.8",
@@ -29932,7 +30808,8 @@
     "areaM2": 2.2413,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0902
    },
    {
     "id": "273:-0.7",
@@ -29958,7 +30835,8 @@
     "areaM2": 2.2413,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0902
    },
    {
     "id": "273:6.3",
@@ -29984,7 +30862,8 @@
     "areaM2": 2.2413,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0902
    }
   ],
   "zeeburgerdijk-1889": [
@@ -30012,7 +30891,8 @@
     "areaM2": 3.7993,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "177:2.9",
@@ -30038,7 +30918,8 @@
     "areaM2": 3.6056,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "266:-2.9",
@@ -30064,7 +30945,8 @@
     "areaM2": 4.4034,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "267:0.2",
@@ -30090,7 +30972,8 @@
     "areaM2": 6.5984,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0902
    },
    {
     "id": "267:3.9",
@@ -30116,7 +30999,8 @@
     "areaM2": 6.7997,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0908
    }
   ],
   "zeeburgerdijk-blauwehuis": [
@@ -30145,7 +31029,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 1,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0902
    },
    {
     "id": "180:18.7",
@@ -30172,7 +31057,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 1,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.092
    },
    {
     "id": "180:8.7",
@@ -30199,7 +31085,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 0,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0914
    }
   ],
   "zeeburgerpad-midden": [
@@ -30228,7 +31115,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 2,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0892
    },
    {
     "id": "180:-33.7",
@@ -30255,7 +31143,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 1,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0896
    },
    {
     "id": "180:-43.3",
@@ -30282,7 +31171,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 1,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0899
    }
   ],
   "zeeburgerpad-oost": [
@@ -30311,7 +31201,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0951
    },
    {
     "id": "179:62.5",
@@ -30338,7 +31229,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0951
    },
    {
     "id": "179:67.2",
@@ -30365,7 +31257,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0974
    },
    {
     "id": "179:72.5",
@@ -30392,7 +31285,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0949
    },
    {
     "id": "179:93.4",
@@ -30419,7 +31313,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0906
    },
    {
     "id": "179:88.3",
@@ -30446,7 +31341,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0974
    },
    {
     "id": "179:78.8",
@@ -30473,7 +31369,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0999
    },
    {
     "id": "179:83.9",
@@ -30500,7 +31397,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0915
    },
    {
     "id": "180:81.6",
@@ -30527,7 +31425,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0958
    }
   ],
   "zeeburgerpad-rij": [
@@ -30556,7 +31455,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 6,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0938
    },
    {
     "id": "180:19.8",
@@ -30610,7 +31510,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0911
    },
    {
     "id": "180:16.9",
@@ -30637,7 +31538,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0887
    }
   ],
   "zeeburgerpad-studios": [
@@ -30666,7 +31568,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 5,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0903
    },
    {
     "id": "179:-56.6",
@@ -30693,7 +31596,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0914
    },
    {
     "id": "179:-53.3",
@@ -30720,7 +31624,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0903
    },
    {
     "id": "179:0.3",
@@ -30747,7 +31652,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 0,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0909
    },
    {
     "id": "179:3.7",
@@ -30774,7 +31680,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 0,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0901
    },
    {
     "id": "179:6.8",
@@ -30828,7 +31735,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 6,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0905
    },
    {
     "id": "181:96.6",
@@ -30882,7 +31790,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 6,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.09
    }
   ],
   "zeeburgerpad-west": [
@@ -30965,7 +31874,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 0,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0903
    },
    {
     "id": "179:-32.4",
@@ -30992,7 +31902,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 0,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0903
    },
    {
     "id": "179:-10.2",
@@ -31019,7 +31930,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 0,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0902
    },
    {
     "id": "179:-13.9",
@@ -31100,7 +32012,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 0,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0915
    },
    {
     "id": "180:-108.0",
@@ -31127,7 +32040,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0907
    },
    {
     "id": "180:-111.8",
@@ -31154,7 +32068,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0915
    },
    {
     "id": "180:-115.9",
@@ -31181,7 +32096,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.091
    },
    {
     "id": "180:-118.9",
@@ -31208,7 +32124,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.091
    },
    {
     "id": "180:-104.4",
@@ -31235,7 +32152,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0892
    },
    {
     "id": "180:-131.1",
@@ -31262,7 +32180,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0902
    },
    {
     "id": "180:-129.0",
@@ -31289,7 +32208,8 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 3,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0904
    }
   ],
   "keizersgracht-431-453": [
@@ -31317,7 +32237,8 @@
     "areaM2": 12.7558,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.0909
    },
    {
     "id": "224:-3.1",
@@ -31423,7 +32344,8 @@
     "areaM2": 14.8256,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 2
+    "pand": 2,
+    "barOutM": 0.2009
    },
    {
     "id": "44:15.6",
@@ -31475,7 +32397,8 @@
     "areaM2": 4.8743,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0905
    }
   ],
   "prinsengracht-186-192": [
@@ -31502,6 +32425,7 @@
     "bearing": 92.1572,
     "areaM2": 7.5341,
     "hasHostMullions": true,
+    "barOutM": 0.0905,
     "isShopGlass": true,
     "pand": 2
    },
@@ -31535,7 +32459,7 @@
     "id": "93:-8.4",
     "base": [
      7.5229,
-     0.2494,
+     0.0498,
      8.8843
     ],
     "n": [
@@ -31547,13 +32471,14 @@
      -0.9983
     ],
     "widthM": 2.899,
-    "sillM": 0.2494,
+    "sillM": 0.0498,
     "springM": 2.9497,
     "crownM": 2.9497,
     "head": "flat",
     "bearing": 93.3344,
-    "areaM2": 7.8282,
+    "areaM2": 8.4069,
     "hasHostMullions": true,
+    "barOutM": 0.0905,
     "isShopGlass": true,
     "pand": 3
    },
@@ -31580,6 +32505,7 @@
     "bearing": 338.204,
     "areaM2": 2.6633,
     "hasHostMullions": true,
+    "barOutM": 0.0907,
     "isShopGlass": true,
     "pand": 1
    },
@@ -31606,6 +32532,7 @@
     "bearing": 338.8529,
     "areaM2": 5.202,
     "hasHostMullions": true,
+    "barOutM": 0.0898,
     "isShopGlass": true,
     "pand": 2
    },
@@ -31632,6 +32559,7 @@
     "bearing": 338.871,
     "areaM2": 4.4022,
     "hasHostMullions": true,
+    "barOutM": 0.0899,
     "isShopGlass": true,
     "pand": 2
    }
@@ -31661,7 +32589,8 @@
     "areaM2": 3.9677,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 1
+    "pand": 1,
+    "barOutM": 0.0896
    },
    {
     "id": "18:23.0",
@@ -31687,7 +32616,8 @@
     "areaM2": 6.9673,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 5
+    "pand": 5,
+    "barOutM": 0.0914
    },
    {
     "id": "31:36.2",
@@ -31713,7 +32643,8 @@
     "areaM2": 4.5308,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 7
+    "pand": 7,
+    "barOutM": 0.091
    },
    {
     "id": "31:30.4",
@@ -31739,7 +32670,8 @@
     "areaM2": 4.4483,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 6
+    "pand": 6,
+    "barOutM": 0.2208
    },
    {
     "id": "31:48.0",
@@ -31765,7 +32697,8 @@
     "areaM2": 4.737,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 9
+    "pand": 9,
+    "barOutM": 0.0925
    },
    {
     "id": "212:-46.6",
@@ -31791,7 +32724,8 @@
     "areaM2": 6.5072,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 9
+    "pand": 9,
+    "barOutM": 0.092
    }
   ],
   "gunters-meuser": [
@@ -31819,7 +32753,8 @@
     "areaM2": 4.1333,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0895
    },
    {
     "id": "162:2.4",
@@ -31845,7 +32780,8 @@
     "areaM2": 4.1338,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0906
    },
    {
     "id": "162:0.1",
@@ -31871,7 +32807,8 @@
     "areaM2": 3.5969,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.14
    }
   ],
   "eden-hotel": [
@@ -31951,7 +32888,8 @@
     "areaM2": 6.5876,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0639
    },
    {
     "id": "184:-1.7",
@@ -31977,7 +32915,8 @@
     "areaM2": 6.5843,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0684
    },
    {
     "id": "184:-4.7",
@@ -32003,7 +32942,8 @@
     "areaM2": 6.5843,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0663
    },
    {
     "id": "185:-22.4",
@@ -32029,7 +32969,8 @@
     "areaM2": 7.0782,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.1593
    },
    {
     "id": "185:-12.5",
@@ -32055,7 +32996,8 @@
     "areaM2": 7.0652,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.1593
    },
    {
     "id": "185:-19.1",
@@ -32081,7 +33023,8 @@
     "areaM2": 7.0652,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.1593
    },
    {
     "id": "185:-15.7",
@@ -32107,7 +33050,8 @@
     "areaM2": 7.0663,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.1623
    },
    {
     "id": "234:10.0",
@@ -32133,7 +33077,8 @@
     "areaM2": 3.2507,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.0697
    },
    {
     "id": "281:34.8",
@@ -32159,7 +33104,8 @@
     "areaM2": 7.0608,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.1576
    },
    {
     "id": "281:30.9",
@@ -32185,7 +33131,8 @@
     "areaM2": 9.2365,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.1604
    },
    {
     "id": "282:21.4",
@@ -32211,7 +33158,8 @@
     "areaM2": 10.3473,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.1618
    },
    {
     "id": "282:26.0",
@@ -32237,7 +33185,8 @@
     "areaM2": 10.3362,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "hostSign": true
+    "hostSign": true,
+    "barOutM": 0.161
    }
   ],
   "danzigerkade-4": [
@@ -32501,7 +33450,8 @@
     "areaM2": 3.3186,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0493
    },
    {
     "id": "75:21.1",
@@ -32527,7 +33477,8 @@
     "areaM2": 3.3186,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0501
    },
    {
     "id": "75:10.9",
@@ -32553,7 +33504,8 @@
     "areaM2": 3.3186,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0517
    },
    {
     "id": "75:17.0",
@@ -32579,7 +33531,8 @@
     "areaM2": 3.3198,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.051
    },
    {
     "id": "75:4.8",
@@ -32605,7 +33558,8 @@
     "areaM2": 3.3235,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.051
    },
    {
     "id": "75:2.8",
@@ -32631,7 +33585,8 @@
     "areaM2": 3.3173,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0508
    },
    {
     "id": "75:13.0",
@@ -32657,7 +33612,8 @@
     "areaM2": 3.3173,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.051
    },
    {
     "id": "75:19.1",
@@ -32683,7 +33639,8 @@
     "areaM2": 3.3173,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0508
    },
    {
     "id": "75:6.9",
@@ -32709,7 +33666,8 @@
     "areaM2": 3.3185,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0507
    },
    {
     "id": "75:8.9",
@@ -32735,7 +33693,8 @@
     "areaM2": 3.3222,
     "hasHostMullions": true,
     "isShopGlass": true,
-    "pand": 0
+    "pand": 0,
+    "barOutM": 0.0514
    }
   ],
   "danzigerkade-25": [
@@ -32762,6 +33721,7 @@
     "bearing": 53.818,
     "areaM2": 11.6445,
     "hasHostMullions": true,
+    "barOutM": 0.1401,
     "isShopGlass": true,
     "pand": 0
    },
@@ -32922,6 +33882,317 @@
     "hasHostMullions": true,
     "isShopGlass": true,
     "pand": 1
+   }
+  ],
+  "stadhouderskade-7": [
+   {
+    "id": "7:-14.7",
+    "base": [
+     16.1495,
+     0.3493,
+     -11.1911
+    ],
+    "n": [
+     0.1205,
+     -0.9927
+    ],
+    "t": [
+     -0.9927,
+     -0.1205
+    ],
+    "widthM": 2.2652,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 6.9226,
+    "areaM2": 6.6792,
+    "hasHostMullions": true,
+    "isShopGlass": true
+   },
+   {
+    "id": "25:-12.3",
+    "base": [
+     18.4056,
+     0.3493,
+     -10.5532
+    ],
+    "n": [
+     0.4207,
+     -0.9072
+    ],
+    "t": [
+     -0.9072,
+     -0.4207
+    ],
+    "widthM": 2.2654,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 24.8804,
+    "areaM2": 6.6797,
+    "hasHostMullions": true,
+    "isShopGlass": true
+   },
+   {
+    "id": "43:-8.6",
+    "base": [
+     20.3515,
+     0.3493,
+     -9.2427
+    ],
+    "n": [
+     0.6803,
+     -0.7329
+    ],
+    "t": [
+     -0.7329,
+     -0.6803
+    ],
+    "widthM": 2.2621,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 42.8657,
+    "areaM2": 6.67,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "61:-4.1",
+    "base": [
+     21.796,
+     0.3493,
+     -7.398
+    ],
+    "n": [
+     0.874,
+     -0.486
+    ],
+    "t": [
+     -0.486,
+     -0.874
+    ],
+    "widthM": 2.2677,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 60.924,
+    "areaM2": 6.6865,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "79:0.7",
+    "base": [
+     22.6051,
+     0.3493,
+     -5.1958
+    ],
+    "n": [
+     0.9812,
+     -0.1927
+    ],
+    "t": [
+     -0.1927,
+     -0.9812
+    ],
+    "widthM": 2.2664,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 78.887,
+    "areaM2": 6.6827,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "97:5.5",
+    "base": [
+     22.6895,
+     0.3493,
+     -2.8553
+    ],
+    "n": [
+     0.993,
+     0.1184
+    ],
+    "t": [
+     0.1184,
+     -0.993
+    ],
+    "widthM": 2.2646,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 96.7978,
+    "areaM2": 6.6775,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "115:9.8",
+    "base": [
+     22.0492,
+     0.3493,
+     -0.5991
+    ],
+    "n": [
+     0.9072,
+     0.4207
+    ],
+    "t": [
+     0.4207,
+     -0.9072
+    ],
+    "widthM": 2.2653,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 114.8804,
+    "areaM2": 6.6797,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "133:13.1",
+    "base": [
+     20.7412,
+     0.3493,
+     1.3467
+    ],
+    "n": [
+     0.7319,
+     0.6815
+    ],
+    "t": [
+     0.6815,
+     -0.7319
+    ],
+    "widthM": 2.2654,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 132.9578,
+    "areaM2": 6.6799,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "151:15.1",
+    "base": [
+     18.897,
+     0.3493,
+     2.7969
+    ],
+    "n": [
+     0.4876,
+     0.8731
+    ],
+    "t": [
+     0.8731,
+     -0.4876
+    ],
+    "widthM": 2.2628,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 150.8203,
+    "areaM2": 6.6723,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "169:15.7",
+    "base": [
+     16.6955,
+     0.3493,
+     3.6016
+    ],
+    "n": [
+     0.1932,
+     0.9812
+    ],
+    "t": [
+     0.9812,
+     -0.1932
+    ],
+    "widthM": 2.2615,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 168.8627,
+    "areaM2": 6.6683,
+    "hasHostMullions": true,
+    "isShopGlass": true
+   },
+   {
+    "id": "187:14.7",
+    "base": [
+     14.3519,
+     0.3493,
+     3.6885
+    ],
+    "n": [
+     -0.1205,
+     0.9927
+    ],
+    "t": [
+     0.9927,
+     0.1205
+    ],
+    "widthM": 2.2664,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 186.9188,
+    "areaM2": 6.6829,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "205:12.3",
+    "base": [
+     12.0951,
+     0.3493,
+     3.0457
+    ],
+    "n": [
+     -0.4207,
+     0.9072
+    ],
+    "t": [
+     0.9072,
+     0.4207
+    ],
+    "widthM": 2.2653,
+    "sillM": 0.3493,
+    "springM": 3.2979,
+    "crownM": 3.2979,
+    "head": "flat",
+    "bearing": 204.8804,
+    "areaM2": 6.6797,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
    }
   ]
  }

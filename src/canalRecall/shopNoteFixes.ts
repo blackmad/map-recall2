@@ -16,6 +16,8 @@ export type NoteFix = {
   units?: 'drop' | Record<number, NoteUnit>;
   /** The pand's whole unit list, re-laid from street photos: each unit's template, word and stretch [lng0, lat0, lng1, lat1]. */
   layout?: ReadonlyArray<NoteUnit & { s: readonly [number, number, number, number] }>;
+  /** The board read off a photo: "#board/#letters" (retailShopBoard.ts; `crayons` for a colour a letter). */
+  board?: string;
   /** Pui paint (#rrggbb). */
   paint?: string;
 };
@@ -297,7 +299,8 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'overtoom-rows', place: 'Overtoom, row 135-149 (Reclamemakers)', pand: P('012237106'), why: 'panorama 2025-07: full colour prints', row: { template: 'copyShop', word: 'RECLAMEMAKERS', at: [4.8726503, 52.3619165] }, refine: 'copyShop' },
   { note: 'overtoom-rows', place: 'Overtoom, row 148-176 (Huisartsen)', pand: P('012073850'), why: 'panorama 2025-07', row: { template: 'practice', word: 'HUISARTSEN', at: [4.8724929, 52.3621855] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 148-176 (Huisartsen)', pand: P('012116218'), why: 'panorama 2025-07', row: { template: 'practice', word: 'HUISARTSEN', at: [4.8725685, 52.3622061] } },
-  { note: 'overtoom-rows', place: 'Overtoom, row 207-217 (Fantasieland)', pand: P('012237246'), why: 'panorama 2025-07', row: { template: 'daycare', word: 'FANTASIELAND', at: [4.8696713, 52.3611462] } },
+  { note: 'overtoom-rows', place: 'Overtoom, row 207-217 (Fantasieland)', pand: P('012237246'), why: 'panorama 2025-07', row: { template: 'daycare', word: 'FANTASIELAND', at: [4.8696713, 52.3611462] }, board: '#f6f5f1/crayons' },
+  { note: 'david-20261226', place: 'Overtoom 431 (MIDI Amsterdam)', pand: P('012161494'), why: 'panorama 2025-06: MIDI AMSTERDAM in dark brown on a wide white board; synthesizers, modular and studio gear, no guitars', row: { template: 'recordShop', word: 'MIDI AMSTERDAM', at: [4.860519, 52.358903] }, board: '#f3f2ee/#33221c' },
   { note: 'overtoom-rows', place: 'Overtoom, row 337-355 (La Souris)', pand: P('012159099'), why: 'panorama 2025-06: scooters, no minimarket', row: { template: 'bike', word: 'LA SOURIS', at: [4.8641384, 52.3598273] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 401-411 (Bariq)', pand: P('012161465'), why: 'panorama 2025-06: still Bariq on the glass', row: { template: 'coffeeBar', word: 'BARIQ', at: [4.8613328, 52.3591361] } },
   { note: 'overtoom-rows', place: 'Overtoom, row 429-439 (Bycs)', pand: P('012156731'), why: 'panorama 2025-06', row: { template: 'office', word: 'BYCS', at: [4.8603260, 52.3588692] }, refine: 'office' },
@@ -349,6 +352,27 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'restaurant', word: 'ATILLA TURKISH CUISINE', s: [4.840795, 52.378196, 4.840676, 52.378214] },
       { template: 'travelAgency', word: 'TAOUFIK REIZEN', s: [4.840673, 52.378215, 4.840562, 52.378232] },
     ] },
+  { note: 'big-stores-20261226w', place: 'Wibautstraat 62-84', pand: P('012129127'), why: 'Gall & Gall, Albert Heijn and Etos are lettered on the Wibautstraat on the panoramas of 2025-06-20, Etos also round the corner; openingstijden.nl and ah.nl list all three in December 2026. The points are the measured windows',
+    row: { template: 'ah', word: '', at: [4.910856, 52.355695] },
+    layout: [
+      { template: 'ah', word: '', s: [4.910831, 52.355767, 4.910793, 52.355832] },
+      { template: 'ah', word: '', s: [4.910961, 52.35555, 4.910919, 52.355619] },
+      { template: 'ah', word: '', s: [4.910787, 52.355841, 4.910749, 52.355906] },
+      { template: 'ah', word: '', s: [4.910871, 52.355669, 4.91084, 52.35572] },
+      { template: 'etos', word: '@etos', s: [4.910617, 52.355977, 4.910593, 52.356018] },
+      { template: 'etos', word: '@etos', s: [4.91054, 52.356054, 4.910449, 52.356033] },
+      { template: 'etos', word: '@etos', s: [4.910436, 52.356031, 4.91034, 52.356009] },
+      { template: 'gallgall', word: '@gallgall', s: [4.911001, 52.355481, 4.910966, 52.355541] },
+    ] },
+  { note: 'big-stores-20261226e', place: 'Elandsgracht 7-13', pand: P('012173863'), why: 'Albert Heijn is lettered over the entrance on the panorama of 2024-12-16 and shows through every window on both streets (2025-06-16, 2025-07-03). The points are the measured windows',
+    row: { template: 'ah', word: '', at: [4.881884, 52.369875] },
+    layout: [
+      { template: 'ah', word: '', s: [4.881791, 52.369844, 4.881754, 52.369832] },
+      { template: 'ah', word: '', s: [4.882362, 52.369827, 4.882365, 52.369863] },
+      { template: 'ah', word: '', s: [4.881959, 52.369899, 4.881926, 52.369889] },
+      { template: 'ah', word: '', s: [4.881902, 52.369881, 4.881866, 52.369869] },
+      { template: 'ah', word: '', s: [4.881833, 52.369858, 4.881803, 52.369849] },
+    ] },
   { note: 'big-stores-20261225-2', place: 'Bos en Lommerplein 2', pand: P('012097332'), why: "the shopping centre's own list (bosenlommerplein.com/winkels) and the panoramas of 2025-09-25: KFC, Albert Heijn and TrainMore on the streets, Petit Kaddour, Droppie, HEMA and Holland & Barrett on the square, Coffee Company in the tower",
     row: { template: 'fastFood', word: '@kfc', at: [4.846987, 52.378402] },
     layout: [
@@ -393,7 +417,7 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'turkishBakery', word: 'BAKKERIJ BOS EN LOMMERPLEIN', s: [4.84529, 52.378268, 4.84526, 52.378325] },
       { template: 'kruidvat', word: '', s: [4.845253, 52.378338, 4.845223, 52.378395] },
       { template: 'kruidvat', word: '', s: [4.845217, 52.378408, 4.845187, 52.378465] },
-      { template: 'boutique', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
+      { template: 'stationery', word: 'DILARA', s: [4.84518, 52.378477, 4.845151, 52.378534] },
       { template: 'febo', word: '', s: [4.845696, 52.378087, 4.84577, 52.378102] },
       { template: 'febo', word: '', s: [4.845772, 52.378122, 4.845751, 52.378163] },
       { template: 'boutique', word: 'MANZARAM', s: [4.84525, 52.377998, 4.845303, 52.378009] },
@@ -579,6 +603,12 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'eatery', word: "LOMBARDO'S" } },
   { note: 'pch99-20261225', place: 'P.C. Hooftstraat 99 (Balenciaga)', pand: P('012158770'), why: 'street photos 2024-12-11 and 2025 read BALENCIAGA on the band (block face hooft-67-99 intent); Balenciaga opened its first Amsterdam store here (frameweb.com); OSM still says Cucinelli',
     row: { template: 'boutique', word: 'BALENCIAGA' } },
+  { note: 'nh-corner-20261226', place: 'Stadhouderskade 7 (Shakerato)', pand: P('012233619'), why: 'catering licence for Shakerato at this address from 2025-12-19; its name covers the round glass on street photos of 2024-11 and 2025-07; San George is gone',
+    row: { template: 'cocktailBar', word: 'SHAKERATO' },
+    layout: [
+      { template: 'cocktailBar', word: 'SHAKERATO', s: [4.879705, 52.362943, 4.879705, 52.362812] },
+      { template: 'hotel', word: 'HOTEL NH', s: [4.879593, 52.363015, 4.879468, 52.363116] },
+    ] },
   { note: 'minervahaven-20261226', place: 'Archangelkade 9', pand: P('012140981'), why: 'street photo 2025-09-29 reads SLAGERIJ, WORSTMAKERIJ and BRANDT & LEVIE at the glass corner; the row was a nameless butcher in the middle of the yard side',
     row: { template: 'butcher', word: 'BRANDT & LEVIE', at: [4.871073, 52.396605] } },
   { note: 'minervahaven-20261226', place: 'Danzigerkade 25-27', pand: P('012132481'), why: 'street photo 2025-10-02: the deli fills the whole glass front, with its sign on three panes; the point row lit only its north half',
