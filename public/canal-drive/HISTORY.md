@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## The pavement runs on to the house fronts (2026-12-26)
+
+- **Why:** along the canals a low strip lay between the pavement and the houses (David's older note dc7836ba, 52.373299,4.897913).
+- **Cause:** the survey files the ground in front of a house, under a stoop or along a shop window, as a yard. A yard that the aerial photo shows green is drawn as grass; a paved one was left as bare
+  land, 8 to 12 cm under the pavement.
+- **Fix** (`frontStrips.ts`, `npm run build:front-strips`): from every pavement edge that borders on nothing surveyed it looks outwards; where a building stands within 4 m with nothing in between, the
+  pavement runs on to it and 30 cm under the wall. The strip shares the pavement's own edge points, so no seam opens, and it drapes on the ground, so a front that lies lower stays lower.
+- **Citywide:** 47,946 strips in 249 squares, 365 km of fronts, 59 ha; 1 MB more road data. A yard wider than 4 m stays a yard, and so does a bank (more than 12 cm of
+  height per metre). Nothing is laid over water or under a viaduct.
+- **Order after new survey data:** build:pavement-gaps, build:front-strips, build:flush-verges, build:road-tips, build:paths-through, build:overhangs. `check:front-strips` fails when strips are open again.
+- `writeRoadPieces` looked every new piece up in the whole list of paving looks; with 48,000 pieces that took minutes, so it goes by key now.
+
 ## Car parks, squares and yard roads from the open map stop at the survey (2026-12-26)
 
 - **Why:** asphalt patches and paving slabs came up through the brick quay at the Oosterdok (52.3723,4.910186), and dark strips lay in the paving of a yard (David's older note 9b6ab131,
