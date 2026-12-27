@@ -24875,6 +24875,51 @@
       "updatedAt": "2026-12-27T08:12:03.057Z",
       "version": "aed241400c9962b5",
       "dateSource": "asset-update"
+    },
+    "sar-16-22": {
+      "updatedAt": "2026-12-27T10:07:48.798Z",
+      "version": "641d1863c318d347",
+      "dateSource": "asset-update"
+    },
+    "sar-16-22.lod1": {
+      "updatedAt": "2026-12-27T10:03:16.690Z",
+      "version": "596bde5193d99da8",
+      "dateSource": "asset-update"
+    },
+    "sar-16-22.lod2": {
+      "updatedAt": "2026-12-27T10:03:18.318Z",
+      "version": "18c48d8271a666b9",
+      "dateSource": "asset-update"
+    },
+    "sar-24-32": {
+      "updatedAt": "2026-12-27T10:00:38.334Z",
+      "version": "e50fde77135e578b",
+      "dateSource": "asset-update"
+    },
+    "sar-24-32.lod1": {
+      "updatedAt": "2026-12-27T10:03:16.506Z",
+      "version": "735266307d9cd815",
+      "dateSource": "asset-update"
+    },
+    "sar-24-32.lod2": {
+      "updatedAt": "2026-12-27T10:03:17.726Z",
+      "version": "c6d8b18b59b2d5ae",
+      "dateSource": "asset-update"
+    },
+    "sar-34-36": {
+      "updatedAt": "2026-12-27T10:03:11.422Z",
+      "version": "ddec207c2fe38bcf",
+      "dateSource": "asset-update"
+    },
+    "sar-34-36.lod1": {
+      "updatedAt": "2026-12-27T10:03:16.862Z",
+      "version": "b72d01685e737de6",
+      "dateSource": "asset-update"
+    },
+    "sar-34-36.lod2": {
+      "updatedAt": "2026-12-27T10:03:18.706Z",
+      "version": "28185775cabc9e3a",
+      "dateSource": "asset-update"
     }
   }
 }

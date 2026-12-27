@@ -46,6 +46,9 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'adr-74-82': { lift: 1.3, gx: -0.0012, gy: -0.0001 },
   'adr-98-116': { lift: 0.35, gx: -0.0035, gy: -0.0011 },
   'adr-99-109': { lift: 0.55, gx: -0.0006, gy: 0.0001 },
+  'sar-16-22': { lift: 0.41, gx: -0.0194, gy: -0.0053 },
+  'sar-24-32': { lift: 0.05, gx: -0.0088, gy: 0.0019 },
+  'sar-34-36': { lift: 0.79, gx: -0.0055, gy: 0.0019 },
   // y = 0 is 0.83 m under NAP, on the court; the anchor lies on the raised square over the car park
   'bos-en-lommerplein-73-175': { lift: -4.59, gx: 0, gy: 0 },
   // y = 0 is the floor of the car park, in the drive its anchor lies in: level with it, whatever the garden above does

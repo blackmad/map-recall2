@@ -22119,5 +22119,45 @@
    "bytes": 14920,
    "triangles": 457
   }
+ },
+ "sar-24-32": {
+  "sourceHash": "e50fde77135e578b",
+  "buildVersion": 3,
+  "bytes": 115188,
+  "triangles": 6444,
+  "far": true,
+  "lod2": {
+   "sourceHash": "e50fde77135e578b",
+   "buildVersion": 6,
+   "bytes": 11880,
+   "triangles": 305,
+   "cap": 320
+  }
+ },
+ "sar-16-22": {
+  "sourceHash": "641d1863c318d347",
+  "buildVersion": 2,
+  "bytes": 82332,
+  "triangles": 4009,
+  "lod2": {
+   "sourceHash": "641d1863c318d347",
+   "buildVersion": 6,
+   "bytes": 13596,
+   "triangles": 318,
+   "cap": 320
+  }
+ },
+ "sar-34-36": {
+  "sourceHash": "ddec207c2fe38bcf",
+  "buildVersion": 2,
+  "bytes": 42488,
+  "triangles": 1691,
+  "lod2": {
+   "sourceHash": "ddec207c2fe38bcf",
+   "buildVersion": 6,
+   "bytes": 9716,
+   "triangles": 312,
+   "cap": 320
+  }
  }
 }
