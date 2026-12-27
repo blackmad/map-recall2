@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "Stories about bridges, canals and streets get a drawn picture",
+      "text": "The yellow story card showed the game's own building beside a story, but a photo for everything else. Now 1,400 bridges, canals, streets, squares and parks have a little block of the city on their card, drawn from the game. A street whose story is new keeps its photo, if it has one, until it is drawn too.",
+      "where": [
+        4.90165,
+        52.36352
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-place-tiles-before.jpg",
+          "alt": "The story card of the Magere Brug with a small photo of the bridge",
+          "caption": "Magere Brug, on a phone — Before",
+          "guard": {
+            "target": [
+              0,
+              0.79,
+              1,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-place-tiles-after.jpg",
+          "alt": "The same card with a drawn block of the Amstel and the white drawbridge",
+          "caption": "Magere Brug, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "The riding screen looks like the street",
       "text": "The signs on your screen are now the city's own: blue plates for street names, a white cycle sign for where you are going. Stories come on a yellow card along the bottom, with a picture of the building as it stands in the game. A story is never cut off, and More opens the rest. The pause, the arrival and the help match.",
       "images": [

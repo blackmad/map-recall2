@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Drawn pictures for bridges, canals, squares, parks and 740 streets (2026-12-27)
+
+- **What:** the second run of `scripts/place-pictures/build.ts`, for everything that keeps a square of ground. Looked over on contact sheets; no picture was left out by eye.
+- **Left out:** the IJmeer comes out empty (open water, no edge in reach). Streets that got a story after the run began keep their photo; see TODO.
+
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.
