@@ -122,3 +122,10 @@ test('a stone edge that stands over its pavement has a back one can see from the
   }
   assert.ok(back >= 2, `${back} triangles`);
 });
+
+test('it runs on to where the next bridge\'s own railing ends along the quay, whose end lifts no stone (BRU0039 to BRU0038)', () => {
+  const stop: WingEnd = { at: [7, 0], z: 2, away: [-1, 0], stop: true };
+  assert.ok(Math.abs(wingLength(wingLine(end, quay)!, end, [end, stop]) - 7) < 1e-9);
+  assert.equal(wingLift([end, stop])(7, 0, 0.6), lift(7, 0, 0.6));
+  assert.equal(wingRails([stop], quay, () => true).posts, 0, 'no railing starts there');
+});

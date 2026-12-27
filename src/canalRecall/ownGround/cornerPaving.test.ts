@@ -48,3 +48,9 @@ test('a bank far along the quay does not take the paving from the rest of it', (
   const m = cornerPaving(quay, [[0, 0]], CAP, (_x, y) => (y <= -1.5 ? 'paving' : null), x => (x > 28 ? 2 : 0.9)).paving!, xs = m.positions.filter((_, i) => i % 3 === 0);
   assert.ok(Math.min(...xs) === 0 && Math.max(...xs) > 20 && Math.max(...xs) < 28);
 });
+
+test('the tip of a kerb between two parking bays leaves no tongue of pavement in the bricks (Reguliersgracht, note 2b3657f8)', () => {
+  const at = (w: number) => Object.keys(cornerPaving([{ a: [0, 0, 1], b: [3, 0, 1], in: [0, -1] }], [[0, 0]], CAP, (x, y) => (y > -1.5 ? null : x > 1.3 && x < 1.3 + w ? 'paving' : 'klinker'), () => 0.9));
+  assert.deepEqual(at(0.2), ['klinker']);
+  assert.deepEqual(at(0.8).sort(), ['klinker', 'paving']);
+});

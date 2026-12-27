@@ -212,14 +212,19 @@ export function bridgeMouths(feet: readonly KitFeet[], shores: readonly (readonl
       best = { v, o };
     }
     if (!best) continue;
-    const { v, o } = best, reach = Math.max(v[1], o) + MOUTH_PAST_M;
+    const { v, o } = best;
+    // As far as the old bank bulges before this half of the opening, or a knob of it stayed in the middle (BRU0074).
+    let reach = Math.max(v[1], o);
+    for (const line of shores) for (let i = 0; i + 1 < line.length; i++) for (const t of [0, 0.5]) { const w = local([line[i][0] + (line[i + 1][0] - line[i][0]) * t, line[i][1] + (line[i + 1][1] - line[i][1]) * t]); if (w[0] < 0.5 && w[0] > -l / 2 - 1 && w[1] > reach && w[1] < reach + 1) reach = w[1]; }
+    reach += MOUTH_PAST_M;
     if (street) {
-      let on = 0;
-      for (let k = 1; k <= 4; k++) for (const t of [0.35, 0.75]) if (street(...world(-l / 2 * k / 5, o * t))) on++;
-      if (on / 8 > MOUTH_STREET) continue;
+      // Over the whole head, or on past the new bank: the pavement would hang over the water there without a stone (BRU0060).
+      const share = (as: readonly number[]) => as.flatMap(a => [0.35, 0.75].map(t => (street(...world(a, o * t)) ? 1 : 0) as number)).reduce((p, q) => p + q, 0) / (as.length * 2);
+      if (share([1, 2, 3, 4].map(k => -l / 2 * k / 5)) > MOUTH_STREET || [0.25, 0.5, 0.75].filter(t => street(...world(v[0] * t - 0.3, v[1] * t))).length > 1) continue;
     }
     const b = world(v[0], v[1]);
-    out.push({ ring: [at, world(-l / 2, 0), world(-l / 2, reach), world(v[0], reach), b], bank: side === end ? [b, at] : [at, b], outM: o });
+    // A little past the middle: on the seam between two mouths a post of the old bank stayed.
+    out.push({ ring: [at, world(-l / 2 - 0.5, 0), world(-l / 2 - 0.5, reach), world(v[0], reach), b], bank: side === end ? [b, at] : [at, b], outM: o });
   }
   return out;
 }

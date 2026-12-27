@@ -28,6 +28,9 @@ const LAP_M = 0.06, OVER_M = 0.015;
 /** The long pieces: feet this far apart, closer where the pavement's edge leaves their line by more than OFF_FAR_M, and this far in under the pavement, m. */
 const ALONG_FAR_M = 3, OFF_FAR_M = 0.2, FEET_FAR_M = 0.5, LAP_FAR_M = 0.2, FAR_STRETCH_M = 10, UNDER_FAR_M = 0.008;
 
+/** A surface seen for less than this along the stone, m, is a tongue of it. */
+const TONGUE_M = 0.4;
+
 /** Where the pavement stands more than this over the stone, m, a bank lies between them and not a gap in the paving (52.33466, 4.93633, a road bridge over a ditch). */
 const BANK_M = 0.7;
 
@@ -90,6 +93,14 @@ export function cornerPaving(pieces: readonly CopingPiece[], corners: readonly V
       feet.push(f); hits.push(q);
     };
     for (let k = 0; k < n; k++) { const f = foot((k + 1) / n); walk(k / n, hits[hits.length - 1], (k + 1) / n, f, hit(f)); }
+    // A tongue of another surface between two of the same (the tip of a kerb) goes with them.
+    for (let k = 1; k < feet.length; k++) {
+      const was = hits[k - 1]?.of, now = hits[k]?.of;
+      if (!was || !now || now === was) continue;
+      let e = k;
+      while (e < feet.length && hits[e]?.of === now) e++;
+      if (hits[e]?.of === was && Math.hypot(feet[e].at[0] - feet[k].at[0], feet[e].at[1] - feet[k].at[1]) < TONGUE_M) for (let i = k; i < e; i++) hits[i] = { ...hits[i]!, of: was };
+    }
     for (let k = 0; k + 1 < feet.length; k++) {
       const p = hits[k], q = hits[k + 1];
       if (!p || !q || p.of === 'grass' || Math.max(p.d, q.d) < capM + 0.02) continue;

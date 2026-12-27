@@ -324,12 +324,14 @@ export interface KitInfo { kind: BridgeKind; triangles: number; level: number; r
 export interface KitFeet {
   face: [[Vec2, Vec2], [Vec2, Vec2]]; open: [[Vec2, Vec2], [Vec2, Vec2]] | null;
   /** The ends of the stone edge at the quays (`at` the outer corner, `z` its top, `away` from the bridge along it) and of the railing on it, for bridgeWings.ts. `levels`: the rails over the stone. */
-  wings?: { at: Vec2; z: number; away: Vec2; rail?: { p: [number, number, number]; inset: number; post: number; half: number; levels: number[]; colour: RGB } }[];
+  wings?: { at: Vec2; z: number; away: Vec2; /** No corner: the bridge's own railing ends here, past its face along the quay, and another's may come up to it. */ stop?: true; rail?: { p: [number, number, number]; inset: number; post: number; half: number; levels: number[]; colour: RGB } }[];
 }
 
 const BURY = 0.4;
 /** The parapet runs on to the end of the face over the water when that lies this near its own end, m. */
 const WING_REACH_M = 3;
+/** A railing that runs further than that past the face, but not this far, ends along the quay, m. */
+const RAIL_OVER_M = 8;
 /** Stone coping band on an arch face, metres under the deck edge: as deep as the quay's (water.ts quayWallMesh), which it runs on into. */
 export const COPE_M = 0.25;
 /** Arch ring (voussoir band) depth, metres. */
@@ -1045,10 +1047,12 @@ function parapet(m: MeshArrays, input: KitInput, lv: Level, st: readonly number[
       beam(m, [a.c[0], a.c[1], a.z + h], [b.c[0], b.c[1], b.z + h], h >= RAILING.height - 0.1 ? style.rail * 1.4 : style.rail, style.railCol, true);
     }
     if (info.feet) corner.forEach((on, k) => {
-      if (!on) return;
+      // Past the face the railing stands along the quay already: the next bridge's comes up to it (BRU0039 to BRU0038).
+      const over = winged && piece === (k ? runs.length - 1 : 0) ? (k ? p1 - wet![1] : wet![0] - p0) : 0, stop = !on && over >= WING_REACH_M && over < RAIL_OVER_M;
+      if (!on && !stop) return;
       const s = k ? p1 : p0, q = rowAt(rows, s), n = rowAt(rows, k ? s - 0.5 : s + 0.5), e = edge(q), i = edge(n), l = Math.hypot(e[0] - i[0], e[1] - i[1]) || 1, cap = Math.min(style.plinth, 0.06);
       const c = inward(q, style.width / 2);
-      (info.feet!.wings ??= []).push({ at: e, z: zt(q) + cap, away: [(e[0] - i[0]) / l, (e[1] - i[1]) / l], ...(cls === 'iron-rail' || !cls ? { rail: { p: [c[0], c[1], zt(q) + cap], inset: style.width / 2, post: style.post, half: style.rail, levels: levels.map(h => h - cap), colour: style.railCol } } : {}) });
+      (info.feet!.wings ??= []).push({ at: e, z: zt(q) + cap, away: [(e[0] - i[0]) / l, (e[1] - i[1]) / l], ...(stop ? { stop } : cls === 'iron-rail' || !cls ? { rail: { p: [c[0], c[1], zt(q) + cap], inset: style.width / 2, post: style.post, half: style.rail, levels: levels.map(h => h - cap), colour: style.railCol } } : {}) });
     });
     // Balusters (stone balustrade, named tier, full detail): a flat stone baluster every 0.45 m between the plinth and the rail, outer face only.
     if (cls === 'stone-balustrade' && facts?.named && lv.postStep <= 1.5) {

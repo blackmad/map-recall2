@@ -1312,8 +1312,8 @@ export function buildCell(input: CellInput): BuiltCell {
           const rawCut = cutLand(false);
           const seen = (x: number, y: number) => near(x, y) || !!underDecks?.(x, y), edges = rawCut ? landEdge(rawCut, seen) : [];
           const drawn = (['quay', 'deckBody'] as const).flatMap(l => (parts[l] ?? []).flatMap(m => wallsAt(m, (x, y) => levelAt(x, y) + LOOK_IN_M, seen)));
-          const open = openEdges(edges, drawn).filter(l => { const m = l[l.length >> 1]; return inCell(m[0], m[1]) && !onPlatform(m[0], m[1]) && !(mouths.length && besideBank(m[0], m[1])); });
-          if (open.length) add('quay', quayWallMesh({ polygons: [], shores: open, shoreLevels: open.map(l => levelAt(l[0][0], l[0][1])) }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => (underDecks?.(x, y) ? 'under' : false), underStreet, undefined, coping(open), underTop, wing), 'quay');
+          const open = openEdges(edges, drawn).filter(l => { const m = l[l.length >> 1]; return inCell(m[0], m[1]) && !onPlatform(m[0], m[1]); });
+          if (open.length) add('quay', quayWallMesh({ polygons: [], shores: open, shoreLevels: open.map(l => levelAt(l[0][0], l[0][1])) }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => (underDecks?.(x, y) ? 'under' : mouths.length > 0 && besideBank(x, y)), underStreet, undefined, coping(open), underTop, wing), 'quay');
           bridges.landEdges = open.length;
         }
         const rails = wingRails(wingEnds, copingLaid, inCell, wingWays);

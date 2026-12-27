@@ -32,6 +32,7 @@ export function wingLift(ends: readonly WingEnd[], ways: readonly WingWay[] = []
   return (x, y, z) => {
     let over = 0;
     for (const e of ends) {
+      if (e.stop) continue;
       const d = Math.hypot(e.at[0] - x, e.at[1] - y), r = e.z - WING_SLOPE * d - z;
       // Too high a step fades out rather than ending in a tooth.
       if (r > over) over = Math.max(over, r <= WING_LIFT_M ? r : Math.max(0, 2 * WING_LIFT_M - r));
