@@ -181,6 +181,17 @@ export function squeezed(read: ReadStreet, k: number): ReadStreet {
   return { ...read, openings: read.openings.map(low), stairs: read.stairs.map(low), garages: read.garages.map(low), balconies: read.balconies.map(b => ({ ...b, deckM: b.deckM * k, ...(b.door ? { door: low(b.door) } : {}) })) };
 }
 
+/** A wide low opening right under the stair glass is the entrance: a door below the stair with the glass beside it. */
+export function stairEntrance(openings: readonly EndOpening[], stairs: readonly StairStrip[]): EndOpening[] {
+  return openings.flatMap(o => {
+    const stair = o.door || o.sillM > 0.9 ? undefined : stairs.find(s => s.footM > o.headM - 0.6 && middle(s) > o.a0 && middle(s) < o.a1);
+    if (!stair) return [o];
+    const wide = o.a1 - o.a0, half = Math.min(0.5, wide / 2), at = Math.min(o.a1 - half, Math.max(o.a0 + half, middle(stair)));
+    const door: EndOpening = { a0: at - half, a1: at + half, sillM: 0, headM: Math.min(2.5, Math.max(2, o.headM)), door: true };
+    return [door, { ...o, a1: door.a0 - 0.05 }, { ...o, a0: door.a1 + 0.05 }].filter(p => p.a1 - p.a0 > 0.35);
+  });
+}
+
 /** A front of flats has a street door: where the photo shows none, in the widest free place, nearest the stair or the middle. */
 export function withStreetDoor(openings: readonly EndOpening[], stairs: readonly StairStrip[], lenM: number, garages: readonly GarageDoor[] = []): EndOpening[] {
   const half = 0.5, low = [...openings.filter(o => o.sillM < 2.3), ...garages], aim = stairs.length ? middle(stairs[0]) : lenM / 2;

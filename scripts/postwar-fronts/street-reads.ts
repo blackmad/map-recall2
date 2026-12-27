@@ -14,7 +14,7 @@ import path from 'node:path';
 import { READ_FRONTS_FILE, isReadFrontsTable } from '../../src/canalRecall/houseLine/readFronts.ts';
 import { formatReadStreet, mirrorStreet, parseReadStreet, type StreetFronts } from '../../src/canalRecall/postwarKit/readStreet.ts';
 import { agreement, type FoundBox } from './endReads.ts';
-import { doubt, fillRows, groundParts, isEndWall, squeeze, squeezed, streetBalconies, streetFront, streetOpenings, streetStairs, withStreetDoor, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { doubt, fillRows, groundParts, isEndWall, squeeze, squeezed, stairEntrance, streetBalconies, streetFront, streetOpenings, streetStairs, withStreetDoor, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import { postwarStoreys } from '../../src/canalRecall/look/postwarWindows.ts';
 import { frontWall, isMirrored, streetTwin } from './streetTwins.ts';
 import type { StreetWall } from './street-walls-list.ts';
@@ -71,7 +71,7 @@ for (const [pand, cuts] of photos) {
   const balconies = streetBalconies(cuts, answers), end = isEndWall(parts.openings, balconies, lenM);
   // Homes on both sides of a stair have more than this.
   if (end && stairs.length) { doubtful(pand, 'windows missed'); continue; }
-  const read = streetFront(lenM, end ? parts.openings : withStreetDoor(parts.openings, stairs, lenM, parts.garages), balconies, stairs, parts.garages);
+  const read = streetFront(lenM, end ? parts.openings : withStreetDoor(stairEntrance(parts.openings, stairs), stairs, lenM, parts.garages), balconies, stairs, parts.garages);
   const text = formatReadStreet(squeezed(read, k));
   if (!parseReadStreet(text)) { doubtful(pand, 'nothing that can be drawn'); continue; }
   fronts.set(pand, { wall, text: text.replace('@0', ''), end });

@@ -69,6 +69,15 @@ export function endWallEdges<E extends EndEdge>(edges: readonly E[], party: (e: 
 /** The parts that turn the corner with the front: its floor bands and the pale edge of a flat roof. */
 export const END_EXTRAS: readonly string[] = ['postwar-floor-bands', 'white-fascia'];
 
+/** A home window wider than this many times its height is drawn as lights side by side: the one cell that wide is an office's dark band. */
+const LIGHT_ASPECT = 1.62, POST_M = 0.08;
+export function inLights<T extends EndOpening>(o: T): T[] {
+  const wide = o.a1 - o.a0, high = o.headM - o.sillM;
+  if (o.door || wide <= LIGHT_ASPECT * high) return [o];
+  const n = Math.max(2, Math.round(wide / high / 1.35)), light = (wide - (n - 1) * POST_M) / n;
+  return Array.from({ length: n }, (_, i) => ({ ...o, a0: o.a0 + i * (light + POST_M), a1: o.a0 + i * (light + POST_M) + light }));
+}
+
 /** What an end wall shows: window columns `at` (m from the wall's left end, their centres), and on which storeys. */
 export type EndLook = { /** Centres of the window columns along the wall (m). */ at: number[]; /** Width of the cell round one window (m). */ cellM: number; /** One window on the ground storey only. */ groundOnly?: true };
 /** Under this many storeys a building is a house of a row, from it a flat. */

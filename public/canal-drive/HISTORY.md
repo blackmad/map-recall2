@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Street fronts from photos for 2,824 post-war flats (2026-12-27)
+
+- **What:** after Lauernessestraat, the same for the city: 453 street fronts read from 1,215 straightened photos and given to every flat of the same design close by (year within 1, length and height
+  within 1.2 m, 250 m): 2,824 of Amsterdam's 14,687 flats of three storeys and more, 1,655 with their balconies and 446 with stair glass. `scripts/postwar-fronts/street-reads.ts --publish`.
+- **Two readers joined** (`streetPhoto.ts`): the free window model gives windows and doors, Antigravity the balconies and stair glass; garages and entrances of several leaves were told from windows by eye
+  (`street-ground.json`). Not used: 205 fronts behind trees, 97 walls under 5 m, 41 without a window found, 28 with storeys missing, 12 in scaffolding, 11 a storey lower in the game, 5 with windows missed.
+- **End walls that face the street** (31) keep what is read, get no invented door and are given to no other flat: a flat like it elsewhere may have its front there.
+- **A wide opening under stair glass is the entrance:** a door with the glass beside it. A home window more than 1.6 times as wide as high is drawn as lights side by side (`inLights`, end walls
+  too); the one cell of that shape is an office's dark band.
+- **Checked:** about 80 fronts beside their photo, the 30 most copied among them; three of those corrected by eye (`street-fronts.json`). Two photographed flats of one design agree on 59 % of their
+  openings, so a copied front is right in kind, not in every window. Band steps on the four test tiles: 173, was 208.
+- **Left:** some 11,900 flats of three storeys and more keep the drawn front. For 5,088 no flat of that year near has a photo; 1,654 only have photos behind trees; stepped fronts are not drawn across their jogs.
+
 ## The street front of a post-war flat as its photo shows it: Lauernessestraat first (2026-12-26)
 
 - **Reported:** on the Lauernessestraat flats (52.38241, 4.8416) windows and balconies ran on over the entrances; the photo has a tall strip of stair glass there. The drawn front

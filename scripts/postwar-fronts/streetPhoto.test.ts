@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, squeeze, squeezed, type CutAnswer, type StreetCut } from './streetPhoto.ts';
+import { streetBalconies, streetFront, streetOpenings, streetStairs, isEndWall, stairEntrance, squeeze, squeezed, type CutAnswer, type StreetCut } from './streetPhoto.ts';
 import type { FoundBox } from './endReads.ts';
 
 /** Two photos of a 14 m front, 17 m high, 60 pixels a metre, that share the metres 6 to 8. */
@@ -48,4 +48,11 @@ test('one column of windows on a wide wall is an end wall, a normal front or one
   assert.equal(isEndWall(column, [], 12), true);
   assert.equal(isEndWall([...column, ...more], [], 12), false);
   assert.equal(isEndWall(column, [{ a0: 1, a1: 4, deckM: 3, front: 'bars', hex: '#ffffff' }], 12), false);
+});
+
+test('the wide opening under the stair glass is the entrance, a window beside it stays a window', () => {
+  const stair = { a0: 6, a1: 7, footM: 3, headM: 12 }, out = stairEntrance([{ a0: 5, a1: 8, sillM: 0.4, headM: 2.6 }, { a0: 1, a1: 3, sillM: 0.4, headM: 2.6 }], [stair]);
+  assert.equal(out.filter(o => o.door).length, 1);
+  near(out[0].a0, 6); near(out[0].a1, 7);
+  assert.equal(out.length, 4);
 });

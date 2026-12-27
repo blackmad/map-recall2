@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-27",
+      "title": "2,800 post-war flats have the front their photo shows",
+      "text": "Flats from Bos en Lommer to Osdorp now have the street front that photos of them or of the same design next door show: stair glass over the entrance, balconies where they really hang, garages, and windows of the right size in the right place. Before, they shared one even grid of windows.",
+      "where": [
+        4.853192,
+        52.38291
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-fronts-stair-before.jpg",
+          "alt": "A brown brick row of flats with an even line of windows over the entrance",
+          "caption": "Bos en Lommer — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.3,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-street-fronts-stair-after.jpg",
+          "alt": "The same flats with stair glass over a door with glass on both sides, and framed balconies",
+          "caption": "Bos en Lommer — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-fronts-garage-before.jpg",
+          "alt": "A red brick row with ordinary doors and windows on the street",
+          "caption": "Osdorp — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.35,
+              0.6,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-street-fronts-garage-after.jpg",
+          "alt": "The same row with a green garage, a door and a small window for each home",
+          "caption": "Osdorp — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-26",
       "title": "Stair windows over the doors of the Lauernessestraat flats",
       "text": "The 40 flats on and beside Lauernessestraat now have the front that street photos show: a tall strip of glass over each entrance, green balconies on either side, and every window in its own place. Before, windows and balconies ran straight over the doors.",

@@ -38,7 +38,7 @@ import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PRO
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
 import { structureGuess, structurePriorStoreys } from './houseSpec/structurePrior.js';
 import { eraColumns, eraWindowsOn } from './look/eraWindows.js';
-import { END_EXTRAS, NEIGHBOUR_SHARE, endLook, endWallEdges, openingsOnRun, postwarEndsOn, type EndLook, type EndOpening, type ReadEnd } from './postwarKit/endWalls.js';
+import { END_EXTRAS, NEIGHBOUR_SHARE, endLook, endWallEdges, inLights, openingsOnRun, postwarEndsOn, type EndLook, type EndOpening, type ReadEnd } from './postwarKit/endWalls.js';
 import { streetOnRun, type ReadStreet, type StreetParts } from './postwarKit/readStreet.js';
 import { READ_FRONT_EXTRAS, postwarFrontIds, type PostwarFront } from './postwarKit/fronts.js';
 import { postwarColumns, postwarStoreys, type PostwarGrid } from './look/postwarWindows.js';
@@ -1450,7 +1450,7 @@ function endPlacement(read: readonly EndOpening[], b: MeshBuilding, lengthM: num
   const own = b.layers && cellUnit(b.layers.upper), rect = b.layers && groundOpeningRect(b.layers.door, 'door', b.openings);
   if (!own) return null;
   const door: WindowUnit | null = !rect ? null : { layer: b.layers!.door, aspect: 0.45, margin: { l: 0, r: 0, t: 0, b: 0 }, uv: rect };
-  const boxes: WindowBox[] = read.filter(o => !o.door || door).map(o => ({ a0: o.a0, a1: o.a1, sillM: o.sillM + base, headM: o.headM + base, ...(o.door ? { kind: 'door' } : {}) }));
+  const boxes: WindowBox[] = read.filter(o => !o.door || door).flatMap(inLights).map(o => ({ a0: o.a0, a1: o.a1, sillM: o.sillM + base, headM: o.headM + base, ...(o.door ? { kind: 'door' } : {}) }));
   // One strip of wall per column: beside one another, windows of an end wall seldom share a row.
   const columns: { a0: number; a1: number; boxes: WindowBox[] }[] = [];
   for (const box of boxes.sort((p, q) => p.a0 - q.a0)) {
