@@ -153,6 +153,10 @@ export interface BuiltCell {
   detail: CellDetail;
   rect: Rect;
   layers: Partial<Record<GroundLayer, PackedMesh>>;
+  /** The squares it was cut to (cellPieces.ts); undefined: the whole cell. */
+  pieces?: string;
+  /** Read from its finished file, not built (finishedGround.ts). */
+  finished?: boolean;
   mask: GroundMask | null;
   /** Per layer, its culled tiles (cellTiles.ts layerTiles), when the worker was asked to cut them (init `tiles`); null: kept whole. */
   tiles?: Partial<Record<GroundLayer, import('./cellTiles.js').CellTile[] | null>>;

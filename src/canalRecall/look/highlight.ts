@@ -31,6 +31,7 @@
  */
 import { HIGHLIGHT_CORAL, HIGHLIGHT_YELLOW, HUD_ACCENT, hexToRgb, type RGB } from './palette.ts';
 import { COVERED_BUILDING_OPACITY } from '../coveredPassage.ts';
+import { urlParams } from '../urlParams.ts';
 
 export type HighlightStyle = 'yellow' | 'a' | 'b' | 'c';
 export const HIGHLIGHT_PARAM = 'highlight';
@@ -242,7 +243,7 @@ export function highlightStyle(search?: string): HighlightStyle {
       const forced = parseStyle(g[HIGHLIGHT_GLOBAL]);
       if (forced) return forced;
     }
-    return parseStyle(new URLSearchParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_PARAM)) ?? DEFAULT_HIGHLIGHT_STYLE;
+    return parseStyle(urlParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_PARAM)) ?? DEFAULT_HIGHLIGHT_STYLE;
   } catch { return DEFAULT_HIGHLIGHT_STYLE; }
 }
 
@@ -253,7 +254,7 @@ export function highlightAccent(style: HighlightStyle = highlightStyle(), search
   if (style === 'yellow') return HIGHLIGHT_YELLOW;
   try {
     const g = globalThis as any;
-    const raw = (search === undefined ? g[HIGHLIGHT_ACCENT_GLOBAL] : undefined) ?? new URLSearchParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_ACCENT_PARAM);
+    const raw = (search === undefined ? g[HIGHLIGHT_ACCENT_GLOBAL] : undefined) ?? urlParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_ACCENT_PARAM);
     if (raw === 'hud') return HUD_ACCENT;
     if (typeof raw === 'string' && /^#?[0-9a-f]{6}$/i.test(raw)) return raw.startsWith('#') ? raw : `#${raw}`;
   } catch { /* no window */ }

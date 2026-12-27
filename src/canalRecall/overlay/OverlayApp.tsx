@@ -773,6 +773,23 @@ function revealOpenedSection(section: HTMLElement): void {
   requestAnimationFrame(() => section.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }));
 }
 
+/** The cards over the ride. On their own, so that a metre ridden redraws the goal card and not the hidden setup screen. */
+function RidingScreen({ store, callbacks }: { store: OverlayStore; callbacks: OverlayCallbacks }) {
+  const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
+  if (state.arrival || state.setupOpen || state.knowledgeOpen || state.settingsOpen) return null;
+  return (
+    <>
+      {state.ride ? <RideHud hud={state.ride} onHelp={() => callbacks.onDeliveryHelp?.()} /> : null}
+      {state.notice ? (
+        <NoticeCard model={state.notice} onOpen={() => callbacks.onNotice?.('open')} onClose={() => callbacks.onNotice?.('close')}
+          onAction={() => callbacks.onNotice?.('action')} />
+      ) : null}
+      {state.pause ? <PauseCard model={state.pause} onAction={id => callbacks.onPauseAction?.(id)} /> : null}
+      {state.shop ? <ShopCard model={state.shop.model} box={state.shop.box} onClose={() => callbacks.onShopClose?.()} /> : null}
+    </>
+  );
+}
+
 export function OverlayApp({
   store,
   callbacks,
@@ -780,7 +797,7 @@ export function OverlayApp({
   store: OverlayStore;
   callbacks: OverlayCallbacks;
 }) {
-  const state = useSyncExternalStore(store.subscribe, store.getState, store.getState);
+  const state = useSyncExternalStore(store.subscribe, store.getPage, store.getPage);
   const t = useT();
   const accountSignedIn = state.account.signedIn === true;
   // Account labels that arrive as `#key` are catalog messages (they outlive a
@@ -1105,19 +1122,7 @@ export function OverlayApp({
         </div>
         <div className="enamel-setup-vista" aria-hidden="true" />
       </div>
-      {state.ride && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
-        <RideHud hud={state.ride} onHelp={() => callbacks.onDeliveryHelp?.()} />
-      ) : null}
-      {state.notice && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
-        <NoticeCard model={state.notice} onOpen={() => callbacks.onNotice?.('open')} onClose={() => callbacks.onNotice?.('close')}
-          onAction={() => callbacks.onNotice?.('action')} />
-      ) : null}
-      {state.pause && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
-        <PauseCard model={state.pause} onAction={id => callbacks.onPauseAction?.(id)} />
-      ) : null}
-      {state.shop && !state.setupOpen && !state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
-        <ShopCard model={state.shop.model} box={state.shop.box} onClose={() => callbacks.onShopClose?.()} />
-      ) : null}
+      <RidingScreen store={store} callbacks={callbacks} />
       {state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
         <ArrivalCard model={state.arrival} compact={state.arrivalCompact} onAction={id => callbacks.onArrivalAction(id)} />
       ) : null}

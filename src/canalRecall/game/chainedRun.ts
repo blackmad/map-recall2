@@ -25,6 +25,7 @@ import {
 } from './routeSelection';
 import { t } from '../../i18n/index.ts';
 import { placeName } from './landmarkNamesNl.ts';
+import { urlParams } from '../urlParams';
 
 export const RUN_STORAGE_KEY = 'canalRecall.openRun.v1';
 export const LAST_RUN_STORAGE_KEY = 'canalRecall.lastRun.v1';
@@ -403,7 +404,7 @@ export function endRun(storage: RunStorage | null, run: OpenRun): void {
 
 /** Whether `?run=0` turned chained stops off. */
 export function runsEnabled(search: string): boolean {
-  try { return new URLSearchParams(search).get('run') !== '0'; } catch { return true; }
+  try { return urlParams(search).get('run') !== '0'; } catch { return true; }
 }
 
 /**

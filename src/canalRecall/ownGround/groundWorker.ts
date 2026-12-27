@@ -46,6 +46,7 @@ import { groundPalette, isRoadLookId, type GroundLook } from './groundLook.js';
 import type { LightLook } from '../rendererShared/livelyLight.js';
 import { kerbEndTones, setKerbShadowRoadLook } from './roadSurfaces.js';
 import { GroundBuildQueue, type RoadsJob } from './buildQueue.js';
+import { cutCell, pieceTileGrid } from './cellPieces.js';
 import { cellTileGrid, layerTiles, tileTransferables } from './cellTiles.js';
 import { decodeRoadCell, type RoadCell } from './roadCells.js';
 import { applyLooks } from '../paving/applyLooks.js';
@@ -58,7 +59,7 @@ type In =
   | { type: 'share-host'; root: string; ports: MessagePort[]; capMB?: number }
   /** The page's rail manifest for an init sent with `railManifestFollows` (gameGround.ts groundEarlyWorkersFlag); null: fetch it. */
   | { type: 'rail-manifest'; keys: string[] | null }
-  | { type: 'build'; key: string; lod: 0 | 1; gen: number; detail?: CellDetail; /** Build and post this part of the cell first (groundPatch.ts). */ patch?: [number, number, number, number] }
+  | { type: 'build'; key: string; lod: 0 | 1; gen: number; detail?: CellDetail; /** Send only these squares, when it comes from a finished file (cellPieces.ts). */ pieces?: string; /** Build and post this part of the cell first (groundPatch.ts). */ patch?: [number, number, number, number] }
   | { type: 'far'; key: string; gen: number }
   | { type: 'roads'; key: string; gen: number }
   | { type: 'evict'; x: number; y: number; keepM: number; keep: string[] }
@@ -198,17 +199,17 @@ async function buildPatch(input: CellInput, rect: [number, number, number, numbe
 }
 
 /** Sends a cell from its finished file. False: there is none, or it did not read, and the cell is built. */
-async function sendFinished(files: FinishedGround, job: { key: string; lod: 0 | 1; gen: number; detail?: CellDetail }, t0: number, queued: number): Promise<boolean> {
+async function sendFinished(files: FinishedGround, job: { key: string; lod: 0 | 1; gen: number; detail?: CellDetail; pieces?: string }, t0: number, queued: number): Promise<boolean> {
   const name = finishedName(job.key, job.lod, job.detail ?? detail);
   if (!compact || !files.ask(name)) return false;
   let cell: BuiltCell;
-  try { await MeshoptDecoder.ready; cell = await files.take(name, MeshoptDecoder); } catch (error) {
+  try { await MeshoptDecoder.ready; cell = await files.take(name, MeshoptDecoder); if (job.pieces) cell = cutCell(cell, job.pieces); } catch (error) {
     ctx.postMessage({ type: 'error', message: `finished ${name}: ${String((error as Error)?.message ?? error)}` });
     return false;
   }
   patchFirst.delete(job.key);
   const t2 = performance.now(), asked = askedAt.get(job.key);
-  if (tiles > 1) cell.tiles = layerTiles(cell.layers, cellTileGrid(tiles, nearTiles, cell.lod, cell.detail), tileMin);
+  if (tiles > 1) cell.tiles = layerTiles(cell.layers, pieceTileGrid(cellTileGrid(tiles, nearTiles, cell.lod, cell.detail), cell.pieces), tileMin);
   const t3 = performance.now();
   trace.job({ kind: 'cell', key: job.key, start: t0 + clockOffset, inputEnd: t2 + clockOffset, end: t3 + clockOffset });
   const timing = { finished: true, waitMs: asked == null ? null : Math.round(t0 - asked), inputMs: Math.round(t2 - t0), buildMs: 0, tileMs: Math.round(t3 - t2), worker: index, queuedBehind: queued, askedAt: asked == null ? null : Math.round(asked + clockOffset), startAt: Math.round(t0 + clockOffset) };
@@ -351,7 +352,7 @@ ctx.onmessage = event => {
   }
   if (!store || !ready) return;
   const s = store;
-  if (msg.type === 'build') { finished?.ask(finishedName(msg.key, msg.lod, msg.detail ?? detail)); askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail); void pump(s); return; }
+  if (msg.type === 'build') { finished?.ask(finishedName(msg.key, msg.lod, msg.detail ?? detail)); askedAt.set(msg.key, performance.now()); if (msg.patch) patchFirst.set(msg.key, msg.patch); else patchFirst.delete(msg.key); queue.build(msg.key, msg.lod, msg.gen, msg.detail ?? detail, msg.pieces); void pump(s); return; }
   if (msg.type === 'far') { queue.requestFar(msg.key, msg.gen); void pump(s); return; }
   if (msg.type === 'roads') { queue.requestRoads(msg.key, msg.gen); void pumpRoads(s); return; }
   if (msg.type === 'order') { queue.order(msg.keys); return; }

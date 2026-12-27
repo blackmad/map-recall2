@@ -211,25 +211,24 @@ export function unpackRoadWorld<TMetadata>(
       need(code >= 0 ? code < surfaceSegments[seg].points.length - 1 : -1 - code < connectorCount, `span ${i} point`);
     }
 
-    const connectors: RoadGraphConnector[] = new Array(connectorCount);
-    for (let k = 0; k < connectorCount; k++) {
-      const e = g.connectorEnds;
-      const shared = g.connectorAPoint[k];
-      const a = shared >= 0 ? surfaceSegments[g.connectorSeg[k]].points[shared] : { x: e[4 * k], y: e[4 * k + 1] };
-      connectors[k] = { a, b: { x: e[4 * k + 2], y: e[4 * k + 3] }, segmentIndex: g.connectorSeg[k] };
-    }
+    // The links stay numbers: 5.8 MB as objects for the whole city, and a ride touches those it passes.
+    const e = g.connectorEnds, aPoint = g.connectorAPoint, segOf = g.connectorSeg;
+    const connector = (k: number): RoadGraphConnector => ({
+      a: aPoint[k] >= 0 ? surfaceSegments[segOf[k]].points[aPoint[k]] : { x: e[4 * k], y: e[4 * k + 1] },
+      b: { x: e[4 * k + 2], y: e[4 * k + 3] }, segmentIndex: segOf[k],
+    });
     const storage: Omit<RoadGraphStorage<TMetadata>, 'views' | 'keyTable'> = {
       mergeSize: g.mergeSize, nodeCount: n, x: g.x, y: g.y, keyKind: g.keyKind, extraKeys: g.extraKeys,
       offsets: g.offsets, targets: g.targets, edgeLink: g.edgeLink, linkDistance: g.linkDistance, linkKind: g.linkKind,
       linkSegOffsets: g.linkSegOffsets, linkSegIndexes: g.linkSegIndexes, metadata,
       linkMetadata: g.linkMetadata as Map<number, TMetadata | undefined>,
     };
-    const graph = roadGraphFromStorage(storage, connectors);
+    const graph = roadGraphFromStorage(storage, () => Array.from({ length: connectorCount }, (_, k) => connector(k)));
     const widths = new Float64Array(segs);
     for (let i = 0; i < segs; i++) widths[i] = surfaceSegments[i].width;
     const surface: RoadSpatialIndex = {
       cellSize: s.cellSize, keys: s.keys, offsets: s.offsets, ids: s.ids, stringCells: s.stringCells,
-      spanSeg: s.spanSeg, spanPt: s.spanPt, widths, segments: surfaceSegments, connectors,
+      spanSeg: s.spanSeg, spanPt: s.spanPt, widths, segments: surfaceSegments, connectors: { at: connector },
       spanCache: new Array(spans),
     };
     refusal = '';

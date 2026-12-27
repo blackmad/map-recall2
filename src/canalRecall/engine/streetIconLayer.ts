@@ -18,6 +18,7 @@ import { IconSoup, offsetFrom, yawOf, type IconArrays, type V } from '../streetI
 import { paintMooringSigns, signUv } from './mooringSigns';
 import { dockSignUv, paintDockSigns } from './dockSigns';
 import { CRUISE_DOCKS, dockModel, type CruiseDock } from '../streetIcons/cruiseDocks';
+import { urlParams } from '../urlParams';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
@@ -27,7 +28,7 @@ const STAND_EVERY_S = 0.25;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 const on = (flag: string, env: string): boolean => {
   const g = globalThis as G;
-  return new URLSearchParams(g.location?.search ?? '').get(flag) !== '0' && g.process?.env?.[env] !== '0';
+  return urlParams(g.location?.search ?? '').get(flag) !== '0' && g.process?.env?.[env] !== '0';
 };
 export const harbourCranesOn = (): boolean => on('harbourCranes', 'HARBOUR_CRANES');
 export const fishStallsOn = (): boolean => on('fishStalls', 'FISH_STALLS');
