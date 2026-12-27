@@ -3,6 +3,39 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "An arrow on the road shows which way you go",
+      "text": "On a phone your bike rides straight on unless you press a turn. Now you can see that: a white arrow lies on the road before every crossing. It bends as soon as you press left or right, and where a street ends it points both ways until you choose. You never have to stop for it.",
+      "where": [
+        4.88429,
+        52.37565
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-road-arrow-turn-before.jpg",
+          "alt": "The Prinsengracht at the Leliegracht seen from above, with a right turn pressed and nothing on the road",
+          "caption": "Prinsengracht, right pressed, on a phone — Before",
+          "guard": { "target": [0.2, 0.35, 0.22, 0.2] }
+        },
+        {
+          "src": "whats-new/2026-12-27-road-arrow-turn-after.jpg",
+          "alt": "The same crossing with a white arrow on the road that bends right onto the Leliegracht",
+          "caption": "Prinsengracht, right pressed, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-road-arrow-end-before.jpg",
+          "alt": "The end of the Reguliersgracht from close behind the bike, with an empty road",
+          "caption": "Reguliersgracht, where the street ends — Before",
+          "guard": { "target": [0.36, 0.38, 0.18, 0.28] }
+        },
+        {
+          "src": "whats-new/2026-12-27-road-arrow-end-after.jpg",
+          "alt": "The same place with a white arrow on the road that points both ways",
+          "caption": "Reguliersgracht, where the street ends — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Windows and doors sit back in the wall",
       "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
       "where": [
