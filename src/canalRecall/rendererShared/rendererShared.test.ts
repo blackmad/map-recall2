@@ -525,7 +525,7 @@ test('shared frame, host driver: no custom layers, drive() draws both passes, a 
   const log: string[] = [];
   let current: any = null;
   const frame = new SharedFrame(THREE, map, { host: { renderer: () => current } });
-  const gl = { isContextLost: () => false, drawingBufferWidth: 800, drawingBufferHeight: 600 };
+  const gl = { isContextLost: () => false, getExtension: () => null, drawingBufferWidth: 800, drawingBufferHeight: 600 };
   current = { ...fakeRenderer(log, frame), getContext: () => gl };
   frame.attach();
   assert.equal(map.layers.length, 0, 'the host driver adds no MapLibre layer');
@@ -555,7 +555,7 @@ test('shared frame, host driver: one camera read per frame, shared by both passe
   const log: string[] = [];
   let current: any = null;
   const frame = new SharedFrame(THREE, map, { host: { renderer: () => current } });
-  const gl = { isContextLost: () => false, drawingBufferWidth: 800, drawingBufferHeight: 600 };
+  const gl = { isContextLost: () => false, getExtension: () => null, drawingBufferWidth: 800, drawingBufferHeight: 600 };
   current = { ...fakeRenderer(log, frame), getContext: () => gl };
   frame.attach();
   const seen: { pass: string; zoom: number; bounds: unknown }[] = [];
