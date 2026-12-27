@@ -842,7 +842,7 @@ export const nl: Record<MessageKey, string> = {
   'hud.destination': 'Bestemming',
   'card.wikipedia': 'W  Wikipedia',
   'card.source': 'W  Bron',
-  'card.more': 'Lees meer',
+  'card.more': 'Meer',
   'card.notTranslated': '{lang}, nog niet vertaald',
   'postcard.stamp': 'Paspoortstempel',
   'postcard.enteringNeighborhood': 'Je betreedt de buurt',

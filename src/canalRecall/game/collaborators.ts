@@ -66,6 +66,8 @@ export interface InputManager {
    *  level, so holding `1` does not answer every question in a row. */
   wasPressed(code: string): boolean;
   setViewport(viewport: import('../viewport.ts').Viewport): void;
+  /** Lays the pad out again: something it stands clear of has changed (`viewport.cardHeight`). */
+  layoutPad(): void;
   /** A tap on the map restarts a finished route; while driving it must not. */
   setTapRestartEnabled(enabled: boolean): void;
   /** Any key edge, a touch on the canvas, or a held stick this frame. */

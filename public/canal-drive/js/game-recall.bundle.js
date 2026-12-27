@@ -824,7 +824,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -1737,7 +1737,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -3200,9 +3200,9 @@
   };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",

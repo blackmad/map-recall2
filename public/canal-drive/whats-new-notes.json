@@ -3,6 +3,33 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "The riding screen looks like the street",
+      "text": "The signs on your screen are now the city's own: blue plates for street names, a white cycle sign for where you are going. Stories come on a yellow card along the bottom, with a picture of the building as it stands in the game. A story is never cut off, and More opens the rest. The pause, the arrival and the help match.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-screen-westerkerk-before.jpg",
+          "alt": "The old riding screen: cream rounded cards over the Westermarkt",
+          "caption": "Westerkerk, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-westerkerk-after.jpg",
+          "alt": "The new riding screen: a blue street plate, a white cycle sign and a yellow card with the Westerkerk",
+          "caption": "Westerkerk, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-leidsegracht-before.jpg",
+          "alt": "The old riding screen: a cream card with a story that is cut short",
+          "caption": "Leidsegracht 106, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-leidsegracht-after.jpg",
+          "alt": "The new riding screen: a yellow card with the whole story and the house as it stands in the game",
+          "caption": "Leidsegracht 106, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "A thousand more stories, many about bridges",
       "text": "The Dutch Punch and Judy may have been a real couple from the Anjeliersstraat, and a bridge railing on the Javakade spells a word in an invented alphabet. About 1,000 new stories for 468 streets, canals, bridges and parks, 242 of which had none, bring the total to about 8,700, in English and Dutch.",
       "images": [

@@ -114,6 +114,8 @@ export function measureRideCards(canvas: HTMLCanvasElement | null | undefined, c
   };
   const here = rectOf('.ride-here > *');
   const goal = rectOf('.ride-goal');
+  // On an upright phone the notes hang under the goal, so what is above and below it is `here`'s and the rest is not.
+  if (here && goal && goal.y > here.y && goal.y + goal.height < here.y + here.height) here.height -= goal.height + 8 * sy;
   return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r): r is Rect => !!r) };
 }
 
