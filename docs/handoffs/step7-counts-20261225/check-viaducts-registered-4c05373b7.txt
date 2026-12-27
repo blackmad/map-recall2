@@ -1,0 +1,325 @@
+209 reviewed records with a dry deck
+registered piet-kranenbergpad-ring-decks: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 406.8 m2 (poke 60.5, z-fight 58.5, crack 0, float > 0.3 m 7.5, thin 280.3)
+registered piet-kranenbergpad-a10-south-abutment: pass | deck ends: teeth 2 m, joint 0.5 m (max 1.7 m) | edges 141.9 m2 (poke 11, z-fight 12.8, crack 0.3, float > 0.3 m 10, thin 107.9)
+registered amstelveenseweg-ring-decks: pass | deck ends: teeth 1 m, joint 0 m (max 0 m) | edges 1520.6 m2 (poke 82, z-fight 38, crack 35.5, float > 0.3 m 54.8, thin 1310.3)
+registered overschiestraat-underpass: pass | deck ends: teeth 1 m, joint 1.5 m (max 0.35 m) | edges 457.3 m2 (poke 8.8, z-fight 4.3, crack 321.5, float > 0.3 m 19.5, thin 103.3)
+registered vlaardingenlaan-a10-underpass: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 310.8 m2 (poke 28, z-fight 11.8, crack 26.3, float > 0.3 m 17.3, thin 227.5)
+registered delflandlaan-under-cornelis-lelylaan: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 383.8 m2 (poke 4.5, z-fight 8.8, crack 25.8, float > 0.3 m 6.5, thin 338.3)
+registered sloterdijk-carrascoplein: clearance none drawn m < 2.5 at 1 of 87 crossings; deck-end step 4.28 m > 0.05 | deck ends: teeth 70 m, joint 2 m (max 0.2 m) | edges 1525.5 m2 (poke 45, z-fight 88.5, crack 74.3, float > 0.3 m 71.5, thin 1246.3)
+registered sloterdijk-radarweg-orlyplein-over-rail: clearance 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26 m < 2.5 at 16 of 23 crossings; deck-end step 0.08, 0.15, 0.24, 0.24, 0.10, 0.09, 0.13, 0.12, 0.12 m > 0.05; 17 deck-level road samples drawn at ground level | deck ends: teeth 115.5 m, joint 22 m (max 1.33 m) | edges 795.1 m2 (poke 84.8, z-fight 36.3, crack 0.5, float > 0.3 m 44.3, thin 629.3)
+registered jan-van-galenstraat-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 496.2 m2 (poke 22.3, z-fight 23, crack 0, float > 0.3 m 21.3, thin 429.7)
+registered jan-evertsenstraat-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 262.4 m2 (poke 24.8, z-fight 27.3, crack 39, float > 0.3 m 4.5, thin 166.9)
+registered robert-fruinlaan-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 246.8 m2 (poke 7, z-fight 14.5, crack 0, float > 0.3 m 22.5, thin 202.8)
+registered hemsterhuisstraat-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 231 m2 (poke 21, z-fight 39.8, crack 6, float > 0.3 m 26.3, thin 138)
+registered cornelis-lelyplein-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 2009.3 m2 (poke 39, z-fight 90.3, crack 0, float > 0.3 m 0, thin 1880)
+registered plesmanlaan-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 380.1 m2 (poke 29, z-fight 12, crack 3.8, float > 0.3 m 11, thin 324.4)
+registered ringweg-west-fly-over: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 376.7 m2 (poke 34, z-fight 14.8, crack 21.3, float > 0.3 m 126.3, thin 180.4)
+registered parnassusweg-ring-decks: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 1131.2 m2 (poke 69, z-fight 41.5, crack 36.3, float > 0.3 m 62.3, thin 922.2)
+registered beethovenstraat-ring-decks: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 1254 m2 (poke 27, z-fight 47.8, crack 0, float > 0.3 m 57.5, thin 1121.8)
+registered europaboulevard-ring-decks: pass | deck ends: teeth 0 m, joint 0.5 m (max 0.19 m) | edges 1718.9 m2 (poke 196.5, z-fight 58.5, crack 62.5, float > 0.3 m 84.5, thin 1316.9)
+registered bos-en-lommerweg-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 290.9 m2 (poke 12, z-fight 20.5, crack 35.8, float > 0.3 m 15.8, thin 206.9)
+registered wiltzanghlaan-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 131 m2 (poke 5.8, z-fight 11.8, crack 0, float > 0.3 m 0, thin 113.5)
+registered henk-sneevlietweg-a10-junction: pass | deck ends: teeth 193.5 m, joint 7 m (max 5.1 m) | edges 606.6 m2 (poke 40.3, z-fight 24, crack 1.3, float > 0.3 m 34.3, thin 506.8)
+registered henk-sneevlietweg-naaldwijkstraat-north: pass | deck ends: teeth 60.5 m, joint 0 m (max 0 m) | edges 69.3 m2 (poke 0, z-fight 0, crack 0, float > 0.3 m 10.3, thin 59.1)
+registered vlaardingenlaan-a10-west-slip: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 146.8 m2 (poke 21.5, z-fight 4, crack 0, float > 0.3 m 2.3, thin 119)
+registered a10-coen-junction-over-rail: no heights.streetUnder: the saddle cannot be measured (the record needs a street level) | deck ends: teeth 0 m, joint 2 m (max 0.72 m) | edges 308.1 m2 (poke 68.3, z-fight 19, crack 0, float > 0.3 m 26.8, thin 194.1)
+registered a10-basisweg: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 272.6 m2 (poke 4, z-fight 2.3, crack 0, float > 0.3 m 4, thin 262.4)
+registered a10-changiweg-over-rail: 2 deck-level road samples drawn at ground level | deck ends: teeth 6 m, joint 4 m (max 0.42 m) | edges 358.2 m2 (poke 29, z-fight 12, crack 11.8, float > 0.3 m 37.8, thin 267.7)
+registered kabelweg-ring-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 169.5 m2 (poke 7.3, z-fight 22.3, crack 0, float > 0.3 m 0, thin 140)
+registered solitudolaan-rail: no heights.streetUnder: the saddle cannot be measured (the record needs a street level) | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 94.7 m2 (poke 1, z-fight 2.8, crack 0, float > 0.3 m 0, thin 90.9)
+registered kruislaan-under-gooilijn: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 446.3 m2 (poke 49.8, z-fight 26.8, crack 154.3, float > 0.3 m 34.5, thin 181)
+registered bickers-passage-under-rail-viaduct: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 324.8 m2 (poke 13, z-fight 13.5, crack 0, float > 0.3 m 0, thin 298.3)
+registered tussen-de-bogen-under-rail-viaduct: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 794 m2 (poke 8.3, z-fight 3, crack 183, float > 0.3 m 0, thin 599.7)
+registered planciusstraat-under-rail-viaduct: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 237.5 m2 (poke 0, z-fight 2.3, crack 0, float > 0.3 m 0, thin 235.3)
+registered houtmankade-under-rail: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 136.5 m2 (poke 26.8, z-fight 0.8, crack 0.3, float > 0.3 m 0, thin 108.7)
+registered auto-rail-238-835: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 172 m2 (poke 6, z-fight 6, crack 0, float > 0.3 m 0, thin 160)
+registered auto-rail-289-823: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 194.3 m2 (poke 0, z-fight 0.3, crack 0, float > 0.3 m 11.3, thin 182.8)
+registered auto-rail-267-885: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 66.9 m2 (poke 1.5, z-fight 2.5, crack 0, float > 0.3 m 0, thin 62.9)
+registered auto-rail-308-855: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 96.4 m2 (poke 10.5, z-fight 0.5, crack 0, float > 0.3 m 0, thin 85.4)
+registered auto-rail-1258-1837: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 339.2 m2 (poke 6, z-fight 10.8, crack 0, float > 0.3 m 3, thin 319.5)
+registered auto-rail-1466-658: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 88.4 m2 (poke 1.8, z-fight 1.5, crack 6.3, float > 0.3 m 0.3, thin 78.6)
+registered auto-rail-2197-222: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 108.9 m2 (poke 9.8, z-fight 9.3, crack 0, float > 0.3 m 5.8, thin 84.1)
+registered auto-rail-2236-260: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 197.7 m2 (poke 9.5, z-fight 11, crack 10.5, float > 0.3 m 15.5, thin 151.2)
+registered auto-rail-2248-53: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 176.3 m2 (poke 2.8, z-fight 4, crack 11.8, float > 0.3 m 2.5, thin 155.3)
+registered auto-rail-2190-346: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 62.2 m2 (poke 0, z-fight 0, crack 0, float > 0.3 m 0, thin 62.2)
+registered auto-rail-2096-734: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 184.5 m2 (poke 8, z-fight 9.3, crack 0, float > 0.3 m 7.3, thin 160)
+registered auto-hederabrug-1496-2394: pass | deck ends: teeth 55.5 m, joint 1.5 m (max 2.37 m) | edges 241 m2 (poke 10.3, z-fight 44, crack 0, float > 0.3 m 4.8, thin 182)
+registered auto-rail-1803-1345: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 132.5 m2 (poke 2.8, z-fight 4.5, crack 0, float > 0.3 m 0, thin 125.3)
+registered auto-rail-2069-1037: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 74 m2 (poke 0, z-fight 0.5, crack 1, float > 0.3 m 0.5, thin 72)
+registered auto-rail-2088-977: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 219.4 m2 (poke 8.3, z-fight 7.5, crack 66, float > 0.3 m 5.3, thin 132.4)
+registered auto-rail-2133-978: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 163.7 m2 (poke 2.5, z-fight 3, crack 7, float > 0.3 m 6.8, thin 144.5)
+registered auto-rail-2079-1063: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 49.3 m2 (poke 4.8, z-fight 3, crack 0, float > 0.3 m 0, thin 41.5)
+registered auto-rail-2158-978: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 235.4 m2 (poke 4.3, z-fight 3.8, crack 8.8, float > 0.3 m 1.3, thin 217.4)
+registered auto-rail-2177-979: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 227.2 m2 (poke 5.5, z-fight 5.8, crack 22.8, float > 0.3 m 1.3, thin 191.9)
+registered auto-klimopbrug-1560-2553: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 294 m2 (poke 48.3, z-fight 59.8, crack 0, float > 0.3 m 7, thin 179)
+registered auto-cycleway-layer-2-1624-2709: pass | deck ends: teeth 7.5 m, joint 0 m (max 0 m) | edges 444.4 m2 (poke 21.5, z-fight 35.5, crack 0, float > 0.3 m 3.5, thin 383.9)
+registered auto-subway-1136-2455: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 225.6 m2 (poke 3.8, z-fight 3.8, crack 0, float > 0.3 m 4, thin 214.1)
+registered auto-rail-1116-2460: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 199.7 m2 (poke 3.5, z-fight 6.3, crack 0, float > 0.3 m 2.8, thin 187.2)
+registered auto-rail-3344-2095: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 236.1 m2 (poke 6.3, z-fight 9.8, crack 0, float > 0.3 m 0, thin 220.1)
+registered auto-jan-van-galenstraat-3959-226: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 514.3 m2 (poke 205.3, z-fight 8.3, crack 10.3, float > 0.3 m 3.3, thin 287.3)
+registered auto-ringweg-west-3917-460: pass | deck ends: teeth 4.5 m, joint 0 m (max 0 m) | edges 54.6 m2 (poke 3.5, z-fight 2.8, crack 0, float > 0.3 m 1.5, thin 46.9)
+registered auto-ringweg-west-3761-1677: pass | deck ends: teeth 22.5 m, joint 0 m (max 0 m) | edges 24.5 m2 (poke 0, z-fight 0, crack 0, float > 0.3 m 0, thin 24.5)
+registered auto-ringweg-west-3760-1642: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 179.6 m2 (poke 0.8, z-fight 0.8, crack 0, float > 0.3 m 0, thin 178.1)
+registered auto-subway-1787-3007: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 97.9 m2 (poke 9.5, z-fight 3.3, crack 21.8, float > 0.3 m 2.3, thin 61.2)
+registered auto-ringweg-west-3928-671: pass | deck ends: teeth 1.5 m, joint 0 m (max 0 m) | edges 198.7 m2 (poke 1.5, z-fight 6.5, crack 0, float > 0.3 m 5, thin 185.7)
+registered auto-rail-3046-2816: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 107.2 m2 (poke 16, z-fight 9.8, crack 0, float > 0.3 m 0, thin 81.4)
+registered auto-ringweg-west-3926-767: pass | deck ends: teeth 5 m, joint 0 m (max 0 m) | edges 72.7 m2 (poke 6, z-fight 3.8, crack 0, float > 0.3 m 0, thin 63)
+registered auto-subway-1294-2906: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 564 m2 (poke 92.8, z-fight 103, crack 39, float > 0.3 m 0, thin 329.3)
+registered auto-motorway-link-bridge-viaduct-layer-1-3880-1177: pass | deck ends: teeth 0 m, joint 1.5 m (max 1.75 m) | edges 287.3 m2 (poke 5.8, z-fight 9.8, crack 0.5, float > 0.3 m 6.8, thin 264.6)
+registered auto-ringweg-west-3904-1177: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 469.9 m2 (poke 8, z-fight 10.3, crack 0.5, float > 0.3 m 9.3, thin 441.9)
+registered auto-motorway-link-bridge-viaduct-layer-1-3943-1177: pass | deck ends: teeth 2.5 m, joint 0 m (max 0 m) | edges 314.9 m2 (poke 11.8, z-fight 8.8, crack 0, float > 0.3 m 10.3, thin 284.1)
+registered auto-cornelis-lelylaan-3884-1301: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 256 m2 (poke 25.3, z-fight 3.5, crack 0, float > 0.3 m 1.8, thin 225.5)
+registered auto-cornelis-lelylaan-3915-1359: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 145.8 m2 (poke 24.3, z-fight 5, crack 0, float > 0.3 m 0.3, thin 116.3)
+registered auto-motorway-link-layer-1-3877-1517: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 150.7 m2 (poke 6.3, z-fight 6.8, crack 0, float > 0.3 m 10, thin 127.7)
+registered auto-motorway-link-layer-1-3931-1556: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 346.3 m2 (poke 31.8, z-fight 2.5, crack 0, float > 0.3 m 283.5, thin 28.5)
+registered auto-subway-4106-1646: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 92.8 m2 (poke 10.8, z-fight 5, crack 0.3, float > 0.3 m 0, thin 76.8)
+registered auto-ringweg-zuid-2015-3497: pass | deck ends: teeth 1.5 m, joint 2.5 m (max 0.2 m) | edges 227.7 m2 (poke 16.8, z-fight 10.5, crack 48.8, float > 0.3 m 7.5, thin 144.2)
+registered auto-ringweg-west-3912-2032: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 387.5 m2 (poke 7.3, z-fight 5.3, crack 0, float > 0.3 m 12.3, thin 362.8)
+registered auto-ringweg-west-3482-3313: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 221.2 m2 (poke 52, z-fight 8.8, crack 0, float > 0.3 m 4, thin 156.5)
+registered auto-ringweg-west-3425-3389: pass | deck ends: teeth 12.5 m, joint 0.5 m (max 0.21 m) | edges 72 m2 (poke 35.3, z-fight 2.8, crack 0, float > 0.3 m 0, thin 34)
+registered auto-ringweg-west-3399-3424: pass | deck ends: teeth 43 m, joint 0 m (max 0 m) | edges 91.3 m2 (poke 18.5, z-fight 11.8, crack 0, float > 0.3 m 3, thin 58)
+registered auto-ringweg-west-3933-2219: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 123.7 m2 (poke 5.3, z-fight 1.8, crack 0, float > 0.3 m 0, thin 116.7)
+registered auto-ringweg-west-3945-2203: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 85.5 m2 (poke 2, z-fight 1.3, crack 0, float > 0.3 m 0, thin 82.3)
+registered auto-ringweg-west-3538-3356: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 195.9 m2 (poke 12.8, z-fight 7, crack 0, float > 0.3 m 6.8, thin 169.4)
+registered auto-rail-service-4289-2368: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 462.2 m2 (poke 32.8, z-fight 44.8, crack 0, float > 0.3 m 0, thin 384.7)
+registered auto-ringweg-zuid-133-4020: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 77.7 m2 (poke 3, z-fight 4.8, crack 41.3, float > 0.3 m 1.3, thin 27.5)
+registered auto-ringweg-zuid-99-4050: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 29.3 m2 (poke 1, z-fight 0.3, crack 0, float > 0.3 m 0, thin 28.1)
+registered auto-ringweg-zuid-5-4131: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 136.5 m2 (poke 16.8, z-fight 12.3, crack 55.3, float > 0.3 m 1.3, thin 51)
+registered auto-rail-service-4484-2208: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 96.2 m2 (poke 3, z-fight 5.5, crack 25, float > 0.3 m 0, thin 62.7)
+registered auto-ringweg-zuid-186-4086: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 87.9 m2 (poke 3.3, z-fight 8.5, crack 0, float > 0.3 m 0.5, thin 75.6)
+registered auto-ringweg-zuid-150-4115: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 60.9 m2 (poke 3.5, z-fight 8, crack 0, float > 0.3 m 0, thin 49.4)
+registered auto-ringweg-zuid-40-4202: pass | deck ends: teeth 3 m, joint 0 m (max 0 m) | edges 176.2 m2 (poke 22.8, z-fight 10.8, crack 17.5, float > 0.3 m 0, thin 125.2)
+registered auto-gooiseweg-2615-3406: pass | deck ends: teeth 6.5 m, joint 0 m (max 0 m) | edges 67.9 m2 (poke 4.8, z-fight 4, crack 0, float > 0.3 m 10.8, thin 48.4)
+registered auto-ringweg-noord-1968-4561: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 48.5 m2 (poke 7.8, z-fight 5.3, crack 0, float > 0.3 m 1.5, thin 34)
+registered auto-ringweg-noord-2035-4506: pass | deck ends: teeth 0 m, joint 2 m (max 0.37 m) | edges 150.2 m2 (poke 4, z-fight 2.5, crack 0, float > 0.3 m 26.8, thin 117)
+registered auto-subway-4469-2548: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 264.4 m2 (poke 4.5, z-fight 6.3, crack 0, float > 0.3 m 0, thin 253.6)
+registered auto-subway-4460-2547: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 231.6 m2 (poke 10.3, z-fight 8.8, crack 0, float > 0.3 m 0, thin 212.6)
+registered auto-nieuwe-leeuwarderweg-2658-4141: pass | deck ends: teeth 6.5 m, joint 1.5 m (max 0.73 m) | edges 383 m2 (poke 24.5, z-fight 45.5, crack 0, float > 0.3 m 0.8, thin 312.3)
+registered auto-motorway-link-layer-1-876-4408: pass | deck ends: teeth 3 m, joint 0 m (max 0 m) | edges 105.6 m2 (poke 18.3, z-fight 6.8, crack 0, float > 0.3 m 2.3, thin 78.3)
+registered auto-rail-4467-2680: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 230.2 m2 (poke 4.3, z-fight 6.8, crack 15, float > 0.3 m 0, thin 204.2)
+registered auto-rail-4458-2680: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 225.1 m2 (poke 4.5, z-fight 6.5, crack 14.3, float > 0.3 m 0.5, thin 199.4)
+registered auto-rail-4445-2679: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 194.9 m2 (poke 7.5, z-fight 12.5, crack 0, float > 0.3 m 0.5, thin 174.4)
+registered auto-motorway-link-layer-1-884-4488: pass | deck ends: teeth 8.5 m, joint 1.5 m (max 0.33 m) | edges 142.2 m2 (poke 13.8, z-fight 5.8, crack 0, float > 0.3 m 2.3, thin 120.5)
+registered auto-coentunnelcircuit-1666-5256: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 122.7 m2 (poke 39.5, z-fight 22, crack 0, float > 0.3 m 0.5, thin 60.7)
+registered auto-ringweg-zuid-3636-3628: pass | deck ends: teeth 4 m, joint 0 m (max 0 m) | edges 71.1 m2 (poke 4, z-fight 3, crack 0, float > 0.3 m 0, thin 64.1)
+registered auto-ringweg-zuid-3585-3624: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 15.2 m2 (poke 0, z-fight 0, crack 0, float > 0.3 m 0, thin 15.2)
+registered auto-ringweg-zuid-721-4566: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 85.1 m2 (poke 16.3, z-fight 8.8, crack 0, float > 0.3 m 16.5, thin 43.6)
+registered auto-ringweg-zuid-709-4589: pass | deck ends: teeth 5 m, joint 0.5 m (max 0.79 m) | edges 124.3 m2 (poke 22.3, z-fight 10.8, crack 0, float > 0.3 m 15.3, thin 76)
+registered auto-johannes-blookerweg-2085-4079: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 194.4 m2 (poke 15.8, z-fight 5.3, crack 7, float > 0.3 m 2.8, thin 163.6)
+registered auto-tram-5331-1356: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 171.4 m2 (poke 9, z-fight 13, crack 0, float > 0.3 m 5.8, thin 143.6)
+registered auto-motorway-link-layer-1-1068-4517: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 341.1 m2 (poke 19.3, z-fight 8.5, crack 55, float > 0.3 m 5.8, thin 252.6)
+registered auto-ringweg-zuid-930-4607: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 277.1 m2 (poke 4, z-fight 8.8, crack 0, float > 0.3 m 6.8, thin 257.6)
+registered auto-motorway-layer-1-1736-4294: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 452.2 m2 (poke 2.5, z-fight 2.8, crack 0, float > 0.3 m 6.8, thin 440.2)
+registered auto-motorway-link-layer-1-1109-4553: pass | deck ends: teeth 29.5 m, joint 2 m (max 1.52 m) | edges 388.3 m2 (poke 18.8, z-fight 13, crack 6, float > 0.3 m 9, thin 341.6)
+registered auto-ringweg-noord-935-5303: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 97.4 m2 (poke 11.8, z-fight 2.5, crack 0, float > 0.3 m 0.5, thin 82.6)
+registered auto-ringweg-noord-967-5284: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 61.3 m2 (poke 4.5, z-fight 0, crack 24.8, float > 0.3 m 0, thin 32.1)
+registered auto-ringweg-noord-940-5321: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 120.2 m2 (poke 21.3, z-fight 4, crack 0, float > 0.3 m 0.8, thin 94.2)
+registered auto-ringweg-noord-970-5303: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 72.4 m2 (poke 0.3, z-fight 0, crack 28.3, float > 0.3 m 0, thin 43.9)
+registered auto-subway-4009-3539: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 85.8 m2 (poke 7, z-fight 13, crack 7, float > 0.3 m 0, thin 58.8)
+registered auto-motorway-link-layer-1-1144-4617: pass | deck ends: teeth 0.5 m, joint 0 m (max 0 m) | edges 302 m2 (poke 16, z-fight 8.5, crack 0, float > 0.3 m 3.5, thin 274)
+registered auto-rail-4046-3575: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 278.8 m2 (poke 25.3, z-fight 36.5, crack 75.3, float > 0.3 m 0, thin 141.8)
+registered auto-rail-4026-3558: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 235.7 m2 (poke 19.3, z-fight 33.5, crack 24.3, float > 0.3 m 0, thin 158.7)
+registered auto-nieuwe-leeuwarderweg-2801-4405: pass | deck ends: teeth 11 m, joint 1 m (max 0.36 m) | edges 122.1 m2 (poke 29.5, z-fight 7, crack 0, float > 0.3 m 5.3, thin 80.3)
+registered auto-nieuwe-leeuwarderweg-2827-4392: pass | deck ends: teeth 3 m, joint 0 m (max 0 m) | edges 101.7 m2 (poke 24, z-fight 4, crack 0, float > 0.3 m 1.5, thin 72.2)
+registered auto-ringweg-noord-3730-3429: pass | deck ends: teeth 4 m, joint 1.5 m (max 1.17 m) | edges 185.6 m2 (poke 1, z-fight 5, crack 0, float > 0.3 m 0.5, thin 179.1)
+registered auto-ringweg-noord-3748-3411: pass | deck ends: teeth 0.5 m, joint 1.5 m (max 0.58 m) | edges 55.5 m2 (poke 2.5, z-fight 9, crack 0, float > 0.3 m 3.3, thin 40.7)
+registered auto-rail-5501-2082: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 199.6 m2 (poke 14.5, z-fight 42, crack 1.3, float > 0.3 m 0, thin 141.8)
+registered auto-subway-4240-3419: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 384.9 m2 (poke 22, z-fight 21.8, crack 0, float > 0.3 m 0, thin 341.1)
+registered auto-subway-4230-3447: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 313 m2 (poke 22.8, z-fight 25.3, crack 0.3, float > 0.3 m 0, thin 264.7)
+registered auto-rail-5501-2163: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 294.1 m2 (poke 24, z-fight 21, crack 0, float > 0.3 m 0, thin 249.1)
+registered auto-zuiderzeeweg-4534-2213: pass | deck ends: teeth 27 m, joint 4 m (max 1.9 m) | edges 218.7 m2 (poke 10.8, z-fight 6.8, crack 0, float > 0.3 m 19.8, thin 181.4)
+registered auto-motorway-link-layer-1-4219-2260: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 648.2 m2 (poke 35.5, z-fight 11.5, crack 0, float > 0.3 m 42.8, thin 558.4)
+registered auto-motorway-link-layer-1-3532-3244: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 210.5 m2 (poke 10, z-fight 7.8, crack 0, float > 0.3 m 6.3, thin 186.5)
+registered auto-footway-layer-1-5903-202: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 557.3 m2 (poke 26.5, z-fight 175.5, crack 0, float > 0.3 m 1, thin 354.3)
+registered auto-ringweg-oost-3560-3267: pass | deck ends: teeth 2.5 m, joint 0 m (max 0 m) | edges 226.5 m2 (poke 18.8, z-fight 10.3, crack 0, float > 0.3 m 1.8, thin 195.7)
+registered auto-ringweg-oost-4914-289: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 169.6 m2 (poke 17.8, z-fight 10.5, crack 3.5, float > 0.3 m 3.5, thin 134.3)
+registered auto-subway-2090-4508: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 507 m2 (poke 28.8, z-fight 31.3, crack 18.8, float > 0.3 m 35, thin 393.2)
+registered auto-subway-2102-4495: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 324.3 m2 (poke 21.8, z-fight 22.8, crack 0.5, float > 0.3 m 1.3, thin 278)
+registered auto-ringweg-noord-4895-1427: pass | deck ends: teeth 15 m, joint 0 m (max 0 m) | edges 46.7 m2 (poke 3.5, z-fight 4.3, crack 0, float > 0.3 m 1, thin 38)
+registered auto-ringweg-noord-1779-5729: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 116.9 m2 (poke 19, z-fight 9.5, crack 0, float > 0.3 m 19.5, thin 68.9)
+registered auto-van-der-madeweg-2347-4436: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 134.6 m2 (poke 9.8, z-fight 5.8, crack 0, float > 0.3 m 3.3, thin 115.8)
+registered auto-coentunnelweg-1753-5815: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 279.8 m2 (poke 41.3, z-fight 21, crack 0.3, float > 0.3 m 12.5, thin 204.8)
+registered auto-ringweg-noord-1805-5788: pass | deck ends: teeth 2 m, joint 0 m (max 0 m) | edges 122.4 m2 (poke 21, z-fight 8.5, crack 0, float > 0.3 m 4.5, thin 88.4)
+registered auto-coentunnelweg-1812-5816: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 129.7 m2 (poke 24.5, z-fight 9.8, crack 24.3, float > 0.3 m 2.5, thin 68.7)
+registered auto-ringweg-noord-1582-5884: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 445.5 m2 (poke 38.3, z-fight 28.5, crack 0, float > 0.3 m 1.5, thin 377.2)
+registered auto-ringweg-noord-1488-5922: pass | deck ends: teeth 3 m, joint 0 m (max 0 m) | edges 873.5 m2 (poke 51.8, z-fight 58, crack 262.3, float > 0.3 m 48, thin 453.5)
+registered auto-ringweg-noord-1187-5995: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 122.5 m2 (poke 6.3, z-fight 2.3, crack 0.8, float > 0.3 m 5, thin 108.2)
+registered auto-van-der-madeweg-2522-4469: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 28.4 m2 (poke 4, z-fight 0.8, crack 0, float > 0.3 m 2.3, thin 21.4)
+registered auto-van-der-madeweg-2545-4473: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 61.7 m2 (poke 15.8, z-fight 5.8, crack 0, float > 0.3 m 1, thin 39.2)
+registered auto-footway-layer-1-6187-297: pass | deck ends: teeth 29.5 m, joint 0 m (max 0 m) | edges 333.7 m2 (poke 14.8, z-fight 39.5, crack 0.3, float > 0.3 m 3, thin 276.2)
+registered auto-ringweg-noord-1191-6017: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 227.7 m2 (poke 16, z-fight 7, crack 0, float > 0.3 m 13.5, thin 191.2)
+registered auto-ringweg-noord-1197-6050: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 205.4 m2 (poke 15.8, z-fight 4.8, crack 0, float > 0.3 m 10.3, thin 174.6)
+registered auto-van-der-madeweg-2717-4506: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 134.1 m2 (poke 4.5, z-fight 4, crack 0, float > 0.3 m 17.5, thin 108.1)
+registered auto-rail-2293-4860: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 152.9 m2 (poke 6, z-fight 4.8, crack 2.8, float > 0.3 m 0.5, thin 138.9)
+registered auto-subway-2311-4850: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 92.4 m2 (poke 4.5, z-fight 8.5, crack 0.3, float > 0.3 m 0, thin 79.2)
+registered auto-ringweg-noord-1629-6161: pass | deck ends: teeth 5.5 m, joint 2 m (max 1.2 m) | edges 267.7 m2 (poke 12.8, z-fight 12, crack 0.8, float > 0.3 m 1.5, thin 240.7)
+registered auto-van-der-madeweg-3225-4281: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 79.7 m2 (poke 4.3, z-fight 3.5, crack 0, float > 0.3 m 5.8, thin 66.2)
+registered auto-gooiseweg-3375-4211: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 129.8 m2 (poke 22.5, z-fight 10.5, crack 0.5, float > 0.3 m 8.8, thin 87.5)
+registered auto-rail-service-4789-2450: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 51 m2 (poke 0, z-fight 0.3, crack 0, float > 0.3 m 0, thin 50.7)
+registered auto-nieuwe-haagseweg-5326-3451: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 120.4 m2 (poke 9.8, z-fight 7.8, crack 0, float > 0.3 m 27, thin 75.9)
+registered auto-nieuwe-haagseweg-5326-3466: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 144 m2 (poke 9.5, z-fight 7, crack 0, float > 0.3 m 26, thin 101.5)
+registered auto-rail-5326-3477: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 202.8 m2 (poke 24.5, z-fight 8.3, crack 0, float > 0.3 m 32.5, thin 137.5)
+registered auto-nieuwe-haagseweg-5326-3505: pass | deck ends: teeth 1 m, joint 0 m (max 0 m) | edges 87.9 m2 (poke 19.5, z-fight 5, crack 0, float > 0.3 m 6.8, thin 56.6)
+registered auto-rail-3094-4786: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 142.4 m2 (poke 5, z-fight 6.3, crack 8.8, float > 0.3 m 0, thin 122.4)
+registered auto-rail-3096-4800: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 103.4 m2 (poke 13.5, z-fight 9, crack 14.5, float > 0.3 m 4.8, thin 61.6)
+registered auto-rail-2590-5155: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 69.1 m2 (poke 13, z-fight 3.8, crack 0, float > 0.3 m 0, thin 52.3)
+registered auto-rail-2648-5070: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 118.2 m2 (poke 5.8, z-fight 11.8, crack 0.5, float > 0.3 m 0, thin 100.2)
+registered auto-rail-service-6385-2701: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 300.8 m2 (poke 14.3, z-fight 16, crack 9.8, float > 0.3 m 0, thin 260.8)
+registered auto-rail-2755-5052: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 89.8 m2 (poke 5.3, z-fight 4.3, crack 0.5, float > 0.3 m 0, thin 79.8)
+registered auto-subway-3408-4591: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 124.5 m2 (poke 8.8, z-fight 8, crack 0.8, float > 0.3 m 0, thin 107)
+registered auto-subway-3419-4613: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 230.7 m2 (poke 8.5, z-fight 8.8, crack 0, float > 0.3 m 2.3, thin 211.2)
+registered auto-footway-bridge-viaduct-layer-1-3522-4534: pass | deck ends: teeth 0.5 m, joint 0 m (max 0 m) | edges 315.8 m2 (poke 7.3, z-fight 6, crack 0, float > 0.3 m 0.8, thin 301.8)
+registered auto-subway-3519-4528: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 267.7 m2 (poke 10.8, z-fight 10, crack 0, float > 0.3 m 0.8, thin 246.2)
+registered auto-subway-3533-4554: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 485.5 m2 (poke 12.8, z-fight 15.5, crack 0, float > 0.3 m 24, thin 433.3)
+registered auto-rail-3730-4441: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 254.9 m2 (poke 38.5, z-fight 24.3, crack 0, float > 0.3 m 9, thin 183.2)
+registered auto-rail-3736-4451: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 93.6 m2 (poke 14, z-fight 22.5, crack 0, float > 0.3 m 0, thin 57.1)
+registered auto-rail-2702-5181: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 113.8 m2 (poke 13.8, z-fight 7, crack 0.3, float > 0.3 m 0, thin 92.8)
+registered auto-dalsteindreef-3559-4599: pass | deck ends: teeth 22.5 m, joint 0 m (max 0 m) | edges 123.5 m2 (poke 31, z-fight 7.8, crack 0, float > 0.3 m 9, thin 75.7)
+registered auto-rail-service-5018-2934: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 144.8 m2 (poke 4.3, z-fight 10.3, crack 63.5, float > 0.3 m 2.3, thin 64.6)
+registered auto-nieuwe-haagseweg-5917-3519: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 172.5 m2 (poke 16.3, z-fight 12, crack 2.5, float > 0.3 m 0, thin 141.7)
+registered auto-nieuwe-haagseweg-5885-3508: pass | deck ends: teeth 10.5 m, joint 0 m (max 0 m) | edges 119.7 m2 (poke 14.5, z-fight 9.3, crack 0, float > 0.3 m 1.8, thin 94.2)
+registered auto-rail-5912-3534: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 314.7 m2 (poke 44.8, z-fight 30.3, crack 2.5, float > 0.3 m 1.8, thin 235.5)
+registered auto-nieuwe-haagseweg-5900-3564: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 97.8 m2 (poke 12.5, z-fight 8, crack 0, float > 0.3 m 0, thin 77.3)
+registered auto-nieuwe-haagseweg-5867-3553: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 109.8 m2 (poke 20.8, z-fight 10.5, crack 0, float > 0.3 m 0.3, thin 78.3)
+registered auto-coentunnelweg-2170-6881: pass | deck ends: teeth 20 m, joint 0 m (max 0 m) | edges 359.2 m2 (poke 12.5, z-fight 44, crack 9.8, float > 0.3 m 2.5, thin 290.4)
+registered auto-coentunnelweg-2191-6831: pass | deck ends: teeth 7 m, joint 0 m (max 0 m) | edges 449.2 m2 (poke 13.8, z-fight 45.5, crack 0, float > 0.3 m 1.8, thin 388.2)
+registered auto-rail-2798-5711: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 79 m2 (poke 1.5, z-fight 5.3, crack 0, float > 0.3 m 0, thin 72.2)
+registered auto-subway-2812-5703: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 203.5 m2 (poke 15, z-fight 8.3, crack 0, float > 0.3 m 12.5, thin 167.7)
+registered auto-subway-4487-4534: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 51.7 m2 (poke 2.8, z-fight 16.3, crack 0, float > 0.3 m 0, thin 32.7)
+registered auto-rail-2789-5831: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 71.2 m2 (poke 7.5, z-fight 11.3, crack 0, float > 0.3 m 0, thin 52.5)
+registered auto-gooiseweg-3878-5124: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 184.5 m2 (poke 14.5, z-fight 3.3, crack 0, float > 0.3 m 6.8, thin 160)
+registered auto-westrandweg-7132-2582: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 121.5 m2 (poke 6, z-fight 7.3, crack 3.3, float > 0.3 m 2.3, thin 102.7)
+registered auto-gooiseweg-3942-5238: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 79.5 m2 (poke 16.5, z-fight 5.3, crack 0, float > 0.3 m 6.5, thin 51.3)
+registered auto-dolingadreef-3369-5743: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 117.2 m2 (poke 7.8, z-fight 37.8, crack 0, float > 0.3 m 7, thin 64.7)
+registered auto-tram-service-5127-4218: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 240.6 m2 (poke 137.5, z-fight 0.3, crack 0, float > 0.3 m 3.5, thin 99.4)
+registered auto-burgemeester-stramanweg-2451-6379: pass | deck ends: teeth 0 m, joint 2 m (max 0.2 m) | edges 386.7 m2 (poke 26.3, z-fight 11.5, crack 0, float > 0.3 m 24.8, thin 324.2)
+registered auto-subway-4804-4855: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 322.5 m2 (poke 41.5, z-fight 146, crack 4, float > 0.3 m 0, thin 131)
+registered auto-subway-4848-4920: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 241.3 m2 (poke 0.3, z-fight 88.8, crack 1.5, float > 0.3 m 0, thin 150.8)
+registered auto-subway-4864-4950: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 163.3 m2 (poke 3.3, z-fight 32.3, crack 14, float > 0.3 m 0, thin 113.8)
+registered auto-burgemeester-stramanweg-1893-6769: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 358.5 m2 (poke 11.8, z-fight 6.3, crack 0, float > 0.3 m 2.8, thin 337.7)
+registered auto-burgemeester-stramanweg-1884-6797: pass | deck ends: teeth 25.5 m, joint 2 m (max 1.44 m) | edges 526.7 m2 (poke 18.5, z-fight 10.8, crack 17.8, float > 0.3 m 5.3, thin 474.5)
+registered auto-nieuwe-haagseweg-6589-4119: pass | deck ends: teeth 15 m, joint 1 m (max 1.6 m) | edges 190 m2 (poke 27.5, z-fight 4.5, crack 0, float > 0.3 m 2.8, thin 155.2)
+registered auto-nieuwe-haagseweg-6537-4068: pass | deck ends: teeth 12 m, joint 0 m (max 0 m) | edges 104.7 m2 (poke 15.8, z-fight 3, crack 0.3, float > 0.3 m 1.5, thin 84.2)
+registered auto-nieuwe-haagseweg-6627-4093: pass | deck ends: teeth 3.5 m, joint 0 m (max 0 m) | edges 153.6 m2 (poke 12.5, z-fight 4.8, crack 0, float > 0.3 m 2.5, thin 133.9)
+registered auto-nieuwe-haagseweg-6578-4043: pass | deck ends: teeth 4 m, joint 3 m (max 0.92 m) | edges 132.1 m2 (poke 4.5, z-fight 6.5, crack 0, float > 0.3 m 0, thin 121.1)
+registered auto-rail-6616-4101: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 375.2 m2 (poke 23.5, z-fight 7.5, crack 0, float > 0.3 m 4.3, thin 340)
+registered auto-rail-6566-4050: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 301 m2 (poke 10.8, z-fight 6.5, crack 0.3, float > 0.3 m 0, thin 283.5)
+registered auto-foppingadreef-3378-6319: pass | deck ends: teeth 7 m, joint 0 m (max 0 m) | edges 167.4 m2 (poke 18.5, z-fight 0.3, crack 0, float > 0.3 m 0, thin 148.6)
+registered auto-hoogoorddreef-3562-6365: pass | deck ends: teeth 12.5 m, joint 0 m (max 0 m) | edges 155.1 m2 (poke 20.5, z-fight 13.5, crack 0, float > 0.3 m 7, thin 114.1)
+registered auto-gooiseweg-4307-5889: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 233.5 m2 (poke 3.3, z-fight 10, crack 1, float > 0.3 m 2.5, thin 216.7)
+registered auto-gooiseweg-4342-5925: pass | deck ends: teeth 0 m, joint 0 m (max 0 m) | edges 153.7 m2 (poke 1, z-fight 2.8, crack 42.8, float > 0.3 m 0.3, thin 106.9)
+edges piet-kranenbergpad-ring-decks: 406.8 m2, 20 % under its ceiling 615.5: lower it in check-viaducts.edges.json
+edges piet-kranenbergpad-a10-south-abutment: 141.9 m2, 20 % under its ceiling 239.4: lower it in check-viaducts.edges.json
+edges vlaardingenlaan-a10-underpass: 310.8 m2, 20 % under its ceiling 493: lower it in check-viaducts.edges.json
+edges henk-sneevlietweg-a10-junction: 606.6 m2, 20 % under its ceiling 861.7: lower it in check-viaducts.edges.json
+edges vlaardingenlaan-a10-west-slip: 146.8 m2, 20 % under its ceiling 254.6: lower it in check-viaducts.edges.json
+edges a10-basisweg: 272.6 m2, 20 % under its ceiling 357.3: lower it in check-viaducts.edges.json
+edges a10-changiweg-over-rail: 358.2 m2, 20 % under its ceiling 459.1: lower it in check-viaducts.edges.json
+edges kabelweg-ring-rail: 169.5 m2, 20 % under its ceiling 304.7: lower it in check-viaducts.edges.json
+edges auto-rail-238-835: 172 m2, 20 % under its ceiling 245.5: lower it in check-viaducts.edges.json
+edges auto-rail-267-885: 66.9 m2, 20 % under its ceiling 87.5: lower it in check-viaducts.edges.json
+edges auto-rail-2197-222: 108.9 m2, 20 % under its ceiling 155.1: lower it in check-viaducts.edges.json
+edges auto-rail-2248-53: 176.3 m2, 20 % under its ceiling 222.7: lower it in check-viaducts.edges.json
+edges auto-rail-2069-1037: 74 m2, 20 % under its ceiling 101.7: lower it in check-viaducts.edges.json
+edges auto-rail-2133-978: 163.7 m2, 20 % under its ceiling 208.8: lower it in check-viaducts.edges.json
+edges auto-rail-2079-1063: 49.3 m2, 20 % under its ceiling 86.6: lower it in check-viaducts.edges.json
+edges auto-klimopbrug-1560-2553: 294 m2, 20 % under its ceiling 374.3: lower it in check-viaducts.edges.json
+edges auto-rail-3344-2095: 236.1 m2, 20 % under its ceiling 301.2: lower it in check-viaducts.edges.json
+edges auto-ringweg-west-3917-460: 54.6 m2, 20 % under its ceiling 105.7: lower it in check-viaducts.edges.json
+edges auto-ringweg-west-3761-1677: 24.5 m2, 20 % under its ceiling 35.1: lower it in check-viaducts.edges.json
+edges auto-subway-1787-3007: 97.9 m2, 20 % under its ceiling 193: lower it in check-viaducts.edges.json
+edges auto-rail-3046-2816: 107.2 m2, 20 % under its ceiling 141.3: lower it in check-viaducts.edges.json
+edges auto-ringweg-west-3926-767: 72.7 m2, 20 % under its ceiling 119.2: lower it in check-viaducts.edges.json
+edges auto-motorway-link-layer-1-3877-1517: 150.7 m2, 20 % under its ceiling 202.1: lower it in check-viaducts.edges.json
+edges auto-ringweg-west-3399-3424: 91.3 m2, 20 % under its ceiling 148.7: lower it in check-viaducts.edges.json
+edges auto-ringweg-west-3945-2203: 85.5 m2, 20 % under its ceiling 121.5: lower it in check-viaducts.edges.json
+edges auto-ringweg-west-3538-3356: 195.9 m2, 20 % under its ceiling 259.6: lower it in check-viaducts.edges.json
+edges auto-rail-service-4289-2368: 462.2 m2, 20 % under its ceiling 606.1: lower it in check-viaducts.edges.json
+edges auto-ringweg-zuid-5-4131: 136.5 m2, 20 % under its ceiling 199.3: lower it in check-viaducts.edges.json
+edges auto-rail-service-4484-2208: 96.2 m2, 20 % under its ceiling 125.5: lower it in check-viaducts.edges.json
+edges auto-ringweg-zuid-186-4086: 87.9 m2, 20 % under its ceiling 128.1: lower it in check-viaducts.edges.json
+edges auto-ringweg-zuid-150-4115: 60.9 m2, 20 % under its ceiling 87.3: lower it in check-viaducts.edges.json
+edges auto-gooiseweg-2615-3406: 67.9 m2, 20 % under its ceiling 125.8: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-1968-4561: 48.5 m2, 20 % under its ceiling 99.2: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-2035-4506: 150.2 m2, 20 % under its ceiling 238.6: lower it in check-viaducts.edges.json
+edges auto-subway-4460-2547: 231.6 m2, 20 % under its ceiling 314.5: lower it in check-viaducts.edges.json
+edges auto-nieuwe-leeuwarderweg-2658-4141: 383 m2, 20 % under its ceiling 528.2: lower it in check-viaducts.edges.json
+edges auto-motorway-link-layer-1-876-4408: 105.6 m2, 20 % under its ceiling 195.1: lower it in check-viaducts.edges.json
+edges auto-rail-4467-2680: 230.2 m2, 20 % under its ceiling 297.4: lower it in check-viaducts.edges.json
+edges auto-rail-4458-2680: 225.1 m2, 20 % under its ceiling 286.6: lower it in check-viaducts.edges.json
+edges auto-motorway-link-layer-1-884-4488: 142.2 m2, 20 % under its ceiling 220.6: lower it in check-viaducts.edges.json
+edges auto-ringweg-zuid-3636-3628: 71.1 m2, 20 % under its ceiling 93: lower it in check-viaducts.edges.json
+edges auto-ringweg-zuid-721-4566: 85.1 m2, 20 % under its ceiling 155.5: lower it in check-viaducts.edges.json
+edges auto-ringweg-zuid-709-4589: 124.3 m2, 20 % under its ceiling 176.6: lower it in check-viaducts.edges.json
+edges auto-johannes-blookerweg-2085-4079: 194.4 m2, 20 % under its ceiling 259.2: lower it in check-viaducts.edges.json
+edges auto-tram-5331-1356: 171.4 m2, 20 % under its ceiling 399.2: lower it in check-viaducts.edges.json
+edges auto-ringweg-zuid-930-4607: 277.1 m2, 20 % under its ceiling 456.2: lower it in check-viaducts.edges.json
+edges auto-motorway-link-layer-1-1109-4553: 388.3 m2, 20 % under its ceiling 559.1: lower it in check-viaducts.edges.json
+edges auto-subway-4009-3539: 85.8 m2, 20 % under its ceiling 137.2: lower it in check-viaducts.edges.json
+edges auto-motorway-link-layer-1-1144-4617: 302 m2, 20 % under its ceiling 397.1: lower it in check-viaducts.edges.json
+edges auto-rail-4046-3575: 278.8 m2, 20 % under its ceiling 437.4: lower it in check-viaducts.edges.json
+edges auto-rail-4026-3558: 235.7 m2, 20 % under its ceiling 363.1: lower it in check-viaducts.edges.json
+edges auto-nieuwe-leeuwarderweg-2801-4405: 122.1 m2, 20 % under its ceiling 186.4: lower it in check-viaducts.edges.json
+edges auto-nieuwe-leeuwarderweg-2827-4392: 101.7 m2, 20 % under its ceiling 173.7: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-3748-3411: 55.5 m2, 20 % under its ceiling 85.1: lower it in check-viaducts.edges.json
+edges auto-subway-4230-3447: 313 m2, 20 % under its ceiling 435.8: lower it in check-viaducts.edges.json
+edges auto-zuiderzeeweg-4534-2213: 218.7 m2, 20 % under its ceiling 300.2: lower it in check-viaducts.edges.json
+edges auto-motorway-link-layer-1-3532-3244: 210.5 m2, 20 % under its ceiling 366.9: lower it in check-viaducts.edges.json
+edges auto-ringweg-oost-3560-3267: 226.5 m2, 20 % under its ceiling 313.9: lower it in check-viaducts.edges.json
+edges auto-ringweg-oost-4914-289: 169.6 m2, 20 % under its ceiling 226.3: lower it in check-viaducts.edges.json
+edges auto-subway-2090-4508: 507 m2, 20 % under its ceiling 924.5: lower it in check-viaducts.edges.json
+edges auto-subway-2102-4495: 324.3 m2, 20 % under its ceiling 580.8: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-1779-5729: 116.9 m2, 20 % under its ceiling 208.4: lower it in check-viaducts.edges.json
+edges auto-van-der-madeweg-2347-4436: 134.6 m2, 20 % under its ceiling 184.8: lower it in check-viaducts.edges.json
+edges auto-coentunnelweg-1753-5815: 279.8 m2, 20 % under its ceiling 491.8: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-1805-5788: 122.4 m2, 20 % under its ceiling 236.7: lower it in check-viaducts.edges.json
+edges auto-coentunnelweg-1812-5816: 129.7 m2, 20 % under its ceiling 245.6: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-1488-5922: 873.5 m2, 20 % under its ceiling 1194.2: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-1187-5995: 122.5 m2, 20 % under its ceiling 187.5: lower it in check-viaducts.edges.json
+edges auto-van-der-madeweg-2522-4469: 28.4 m2, 20 % under its ceiling 39.9: lower it in check-viaducts.edges.json
+edges auto-van-der-madeweg-2545-4473: 61.7 m2, 20 % under its ceiling 94.3: lower it in check-viaducts.edges.json
+edges auto-footway-layer-1-6187-297: 333.7 m2, 20 % under its ceiling 450.7: lower it in check-viaducts.edges.json
+edges auto-ringweg-noord-1197-6050: 205.4 m2, 20 % under its ceiling 264.3: lower it in check-viaducts.edges.json
+edges auto-van-der-madeweg-2717-4506: 134.1 m2, 20 % under its ceiling 186.4: lower it in check-viaducts.edges.json
+edges auto-rail-2293-4860: 152.9 m2, 20 % under its ceiling 325.1: lower it in check-viaducts.edges.json
+edges auto-subway-2311-4850: 92.4 m2, 20 % under its ceiling 246.1: lower it in check-viaducts.edges.json
+edges auto-van-der-madeweg-3225-4281: 79.7 m2, 20 % under its ceiling 108.1: lower it in check-viaducts.edges.json
+edges auto-gooiseweg-3375-4211: 129.8 m2, 20 % under its ceiling 227.5: lower it in check-viaducts.edges.json
+edges auto-rail-service-4789-2450: 51 m2, 20 % under its ceiling 145: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-5326-3451: 120.4 m2, 20 % under its ceiling 153.4: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-5326-3466: 144 m2, 20 % under its ceiling 190.7: lower it in check-viaducts.edges.json
+edges auto-rail-5326-3477: 202.8 m2, 20 % under its ceiling 273.8: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-5326-3505: 87.9 m2, 20 % under its ceiling 126.3: lower it in check-viaducts.edges.json
+edges auto-rail-3094-4786: 142.4 m2, 20 % under its ceiling 213.7: lower it in check-viaducts.edges.json
+edges auto-rail-3096-4800: 103.4 m2, 20 % under its ceiling 158.4: lower it in check-viaducts.edges.json
+edges auto-rail-2648-5070: 118.2 m2, 20 % under its ceiling 148.7: lower it in check-viaducts.edges.json
+edges auto-subway-3408-4591: 124.5 m2, 20 % under its ceiling 158.9: lower it in check-viaducts.edges.json
+edges auto-subway-3419-4613: 230.7 m2, 20 % under its ceiling 293: lower it in check-viaducts.edges.json
+edges auto-subway-3533-4554: 485.5 m2, 20 % under its ceiling 620.8: lower it in check-viaducts.edges.json
+edges auto-rail-3730-4441: 254.9 m2, 20 % under its ceiling 350: lower it in check-viaducts.edges.json
+edges auto-rail-3736-4451: 93.6 m2, 20 % under its ceiling 122.3: lower it in check-viaducts.edges.json
+edges auto-rail-service-5018-2934: 144.8 m2, 20 % under its ceiling 230: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-5917-3519: 172.5 m2, 20 % under its ceiling 219.1: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-5885-3508: 119.7 m2, 20 % under its ceiling 154.6: lower it in check-viaducts.edges.json
+edges auto-rail-5912-3534: 314.7 m2, 20 % under its ceiling 457.9: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-5900-3564: 97.8 m2, 20 % under its ceiling 139.4: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-5867-3553: 109.8 m2, 20 % under its ceiling 150.4: lower it in check-viaducts.edges.json
+edges auto-rail-2798-5711: 79 m2, 20 % under its ceiling 129: lower it in check-viaducts.edges.json
+edges auto-subway-2812-5703: 203.5 m2, 20 % under its ceiling 308.5: lower it in check-viaducts.edges.json
+edges auto-rail-2789-5831: 71.2 m2, 20 % under its ceiling 120.2: lower it in check-viaducts.edges.json
+edges auto-westrandweg-7132-2582: 121.5 m2, 20 % under its ceiling 189.8: lower it in check-viaducts.edges.json
+edges auto-gooiseweg-3942-5238: 79.5 m2, 20 % under its ceiling 110.4: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-6589-4119: 190 m2, 20 % under its ceiling 246.9: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-6537-4068: 104.7 m2, 20 % under its ceiling 155.2: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-6627-4093: 153.6 m2, 20 % under its ceiling 208.8: lower it in check-viaducts.edges.json
+edges auto-nieuwe-haagseweg-6578-4043: 132.1 m2, 20 % under its ceiling 196.7: lower it in check-viaducts.edges.json
+edges auto-rail-6566-4050: 301 m2, 20 % under its ceiling 385.9: lower it in check-viaducts.edges.json
+named Overschiestraat under the A10 (4.84109,52.34334): pass; edges 457.3 m2 (ceiling 494.3)
+named Changiweg ramps over the rail (4.84428,52.38927): fails, known: 2 deck-level road samples drawn at ground level; edges 358.2 m2 (ceiling 459.1)
+named Jan van Galenstraat edges (4.83341,52.37313; David ride 2026-12-17 Jan van Galenstraat edges): pass; edges 496.2 m2 (ceiling 503.1)
+deck ends henk-sneevlietweg-a10-junction (a): teeth 193.5 m, joint 7 m (max 5.1 m), worst 4.84068,52.345686,5.21: pass
+deck ends europaboulevard-ring-decks (e): teeth 0 m, joint 0.5 m (max 0.19 m): pass
+
+204 of 209 records pass with dryWayDecks=registered; artifacts/viaducts/check-viaducts.json
+check:viaducts: ok
+done
