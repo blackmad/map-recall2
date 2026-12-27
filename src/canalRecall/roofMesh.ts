@@ -928,6 +928,8 @@ function buildTurret(s: RoofSink, tu: number, tv: number, r: number, R: number, 
 const CUT_BOARD_M = 0.18, CUT_BOARD_PROUD_M = 0.06;
 const triAreaM2 = (p: RoofTri['p']) => { const a = p[1].map((v, i) => v - p[0][i]), b = p[2].map((v, i) => v - p[0][i]); return Math.hypot(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]) / 2; };
 const trimAreaM2 = (tris: readonly RoofTri[]) => tris.reduce((sum, t) => sum + (t.part === 'trim' || t.part === 'decal' ? triAreaM2(t.p) : 0), 0);
+/** The trim of the edges alone: a dormer stands inside the walls before the cut (dormersInside), and its cheeks kept a bare edge bare (0363100012170966). */
+const edgeTrimM2 = (tris: readonly RoofTri[]) => trimAreaM2(tris.filter(t => !t.dormer));
 /**
  * Puts back what the cut at the walls took off (roofs/cutEdges.ts): a street gable whose crown was cut is built again on the
  * wall it stands on, and every other bare roof edge gets the thin board an uncut roof has. A roof that kept its trim is
@@ -935,7 +937,7 @@ const trimAreaM2 = (tris: readonly RoofTri[]) => tris.reduce((sum, t) => sum + (
  */
 function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], pieces: readonly { rect: Rect; plan: RoofPlan }[], h0: number, dims: RoofDims, front: readonly RoofTri[] = []): RoofTri[] {
   const trimmed = pieces.find(p => p.plan.accents);
-  if (!trimmed || trimmed.plan.buurtKit?.chequer?.flush || trimAreaM2(cut) >= 0.6 * trimAreaM2(before)) return cut;
+  if (!trimmed || trimmed.plan.buurtKit?.chequer?.flush || edgeTrimM2(cut) >= 0.6 * edgeTrimM2(before)) return cut;
   let out = [...cut]; const crowned: FrontChord[] = [];
   for (const { rect, plan } of pieces) {
     if (plan.kind !== 'gable' || !plan.accents || plan.rowCrown || plan.gable === 'plain') continue;
