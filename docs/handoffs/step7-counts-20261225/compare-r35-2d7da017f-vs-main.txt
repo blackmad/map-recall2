@@ -1,0 +1,35 @@
+ce353a7f5/2d7da017f fails 32; main dd357fe6e 42 (82 cells)
+
+Fail on branch, not on main:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 2_-4 steep: 4716, ceiling 4712
+FAIL 4_-6 red: 5, ceiling 0
+FAIL 8_-8 steep: 890, ceiling 887
+
+Fail on main, pass on branch:
+-1_-4 shard: -1_5 hanging: -4_0 gap: -5_2 gap: -6_2 gap: 0_1 steep: 0_3 shard: 10_-5 shard: 3_-1 cut: 3_-8 steep: 3_3 steep: 4_-6 cut: 4_1 steep: 5_-9 gap: 9_-7 steep: 
+Changed vs r34:
+2,4c2,3
+< FAIL -10_-3 steep: 3044, ceiling 3033
+< FAIL -10_-3 cut: 335, ceiling 331
+< FAIL -10_-3 shard: 51, ceiling 46
+---
+> FAIL -10_-3 steep: 3045, ceiling 3033
+> FAIL -10_-3 cut: 336, ceiling 331
+7d5
+< FAIL -4_-4 shard: 185, ceiling 179
+17c15
+< FAIL 10_-5 steep: 3695, ceiling 3179
+---
+> FAIL 10_-5 steep: 3696, ceiling 3179
+19c17
+< FAIL 1_-3 shard: 44, ceiling 35
+---
+> FAIL 1_-3 shard: 38, ceiling 35
+20a19
+> FAIL 2_-4 steep: 4716, ceiling 4712
+32a32
+> FAIL 8_-8 steep: 890, ceiling 887
+
+counter sums, branch minus main: {'mismatch': -3424, 'deckless': -1454, 'steep': -2761, 'cut': -2510, 'blocked': -4, 'hole': -14, 'gap': -158, 'hanging': -53, 'shard': -650, 'raised': -3, 'red': 5}
