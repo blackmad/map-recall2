@@ -441,7 +441,7 @@ export async function pandHoles(readExtract: Read, ring: readonly [number, numbe
   return n;
 }
 /** The canal bridge look of 2026-12-25: deck edges on the survey's line, quays run on to the bridge, land cut under it. */
-const BRIDGE_LOOK = ['deckLines', 'bridgeFeet', 'cutUnderBridges', 'closeLandEdge', 'deckLevel'] as const;
+const BRIDGE_LOOK = ['deckLines', 'bridgeFeet', 'cutUnderBridges', 'closeLandEdge', 'deckLevel', 'bridgeWings', 'surveyedPiers', 'quayHeads'] as const;
 /** Those switches are the cell's own (groundCell.ts CellInput), not the store's. */
 const bridgeLookOff = (opts: Record<string, boolean>) => Object.fromEntries(BRIDGE_LOOK.filter(k => opts[k] === false).map(k => [k, false]));
 export async function topLayerCount(readExtract: Read, opts: Record<string, boolean>, spot: (typeof TOP_LAYER_SPOTS)[number]): Promise<number> {
