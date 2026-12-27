@@ -1,0 +1,18 @@
+c19b127a4 fails 25 (799: 30 on 80; ff1865095: 24)
+NEW vs 799:
+FAIL -10_-3 deckless: 580, ceiling 576
+FAIL -4_-4 shard: 190, ceiling 179
+FAIL -5_-4 deckless: 862, ceiling 857
+FAIL 1_3 shard: 50, ceiling 47
+FAIL 2_-4 steep: 4715, ceiling 4712
+FAIL 4_-6 red: 5, ceiling 0
+
+799 fails now passing:
+-10_-3 cut: -1_-4 shard: -1_5 hanging: -4_0 gap: -5_2 gap: -6_2 gap: 0_3 shard: 2_-8 steep: 2_2 shard: 3_-1 cut: 4_-6 cut: 
+Changed vs ff1865095:
+13a14,15
+> FAIL 1_3 shard: 50, ceiling 47
+> FAIL 2_-4 steep: 4715, ceiling 4712
+24d25
+< FAIL 8_-8 steep: 893, ceiling 887
+spot totals vs ff1865095: {'mismatch': 1, 'steep': -11, 'cut': -3, 'shard': -5.5}
