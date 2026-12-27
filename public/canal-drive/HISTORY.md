@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Seven much-seen corners against their photos (2026-12-27)
+
+- **Why:** the last seven of the 17 models a recount found plainly wrong in the game. All hold live shops; David kept them open on a card (27 December, these seven only).
+- **What:** Leidsestraat 2, Nieuwendijk 1, Haarlemmerstraat 1, Hotel Albus (Vijzelstraat 49), Vijzelstraat 105-111 (model id `vijzelstraat-103`), Concerto (Utrechtsestraat 54-60) and Haarlemmerdijk 95-113.
+  Shared pieces are in `corner-house-kit.ts`: stepped eaves, half gables with a rim, rows of windows, the wooden shop floor round live bays, the hoisting beam.
+- **Out of their faces:** six were members of a block face (`scripts/block-face/faces`). Each left `discovery.json` (to `rejected`, "drawn whole by its own model") and `intent.json`; a member from the middle also gets
+  `continuity.ownModels`. Then `compile.ts --face=X --install`, `build:landmark-lods -- --chunks --only=chunk-face-X`, `block-face:shards -- --import`. The face Haarlemmerdijk 93-113 is gone whole.
+- **Haarlemmerdijk is a dike:** the court behind lies 1.5 m under the street, so the model has a foot below 0 (`belowGroundMetres`) and its low rear parts are measured from the street.
+- **Trap:** the export merges two slots of the same colour into one, and `white` or `dark` parts count as windows in the openings check. A dormer or attic in another slot needs a colour of its own, one shade off.
+- **Colour:** five brick colours were set again from game pictures beside the photo; the photo-measured ones drew too orange.
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.

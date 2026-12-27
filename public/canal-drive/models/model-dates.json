@@ -12272,13 +12272,13 @@
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod1": {
-      "updatedAt": "2026-12-27T03:04:36.214Z",
-      "version": "c3ada881f43c7ec0",
+      "updatedAt": "2026-12-27T16:31:45.917Z",
+      "version": "239a32ea1c976bb8",
       "dateSource": "asset-update"
     },
     "marinekazerne-kattenburgerstraat.lod2": {
-      "updatedAt": "2026-12-27T03:04:42.634Z",
-      "version": "be4d2e44a5ce6ea8",
+      "updatedAt": "2026-12-27T16:31:45.921Z",
+      "version": "e942e6864c94fecf",
       "dateSource": "asset-update"
     },
     "marnixbad": {
@@ -14437,13 +14437,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod1": {
-      "updatedAt": "2026-12-26T23:56:35.121Z",
-      "version": "e21af27a287dfab1",
+      "updatedAt": "2026-12-27T16:31:45.933Z",
+      "version": "138ed8aa21e491ae",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod2": {
-      "updatedAt": "2026-12-26T23:56:35.121Z",
-      "version": "f53985291fa291ff",
+      "updatedAt": "2026-12-27T16:31:45.933Z",
+      "version": "9dcf5046b423e79e",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13": {
@@ -14627,13 +14627,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-46-52.lod1": {
-      "updatedAt": "2026-12-26T22:11:02.439Z",
-      "version": "9a6be6218e103623",
+      "updatedAt": "2026-12-27T16:31:45.941Z",
+      "version": "e0f398c318cabc4f",
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-46-52.lod2": {
-      "updatedAt": "2026-12-26T21:21:23.311Z",
-      "version": "5d628bb73554ed2e",
+      "updatedAt": "2026-12-27T16:31:45.941Z",
+      "version": "3f6d7b3de08f6aeb",
       "dateSource": "asset-update"
     },
     "nieuwe-spiegelstraat-47-55": {
@@ -27129,6 +27129,101 @@
     "tilanusstraat-23.lod2": {
       "updatedAt": "2026-12-27T02:41:09.406Z",
       "version": "03a789ce45f6ae87",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerdijk-95-113": {
+      "updatedAt": "2026-12-27T08:08:48.053Z",
+      "version": "57d5f9b2f1abb164",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerdijk-95-113.lod1": {
+      "updatedAt": "2026-12-27T08:12:01.789Z",
+      "version": "f92e794b54228651",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerdijk-95-113.lod2": {
+      "updatedAt": "2026-12-27T08:12:03.937Z",
+      "version": "8ed886529346feb5",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerstraat-1": {
+      "updatedAt": "2026-12-27T08:10:31.589Z",
+      "version": "f6699c173ed79062",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerstraat-1.lod2": {
+      "updatedAt": "2026-12-27T08:12:02.585Z",
+      "version": "a4110ad955ddd967",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-2": {
+      "updatedAt": "2026-12-27T07:39:22.753Z",
+      "version": "02adb600b6f5588d",
+      "dateSource": "asset-update"
+    },
+    "leidsestraat-2.lod2": {
+      "updatedAt": "2026-12-27T07:50:36.657Z",
+      "version": "a40a77a73f2d5955",
+      "dateSource": "asset-update"
+    },
+    "nieuwendijk-1": {
+      "updatedAt": "2026-12-27T07:38:20.081Z",
+      "version": "ab48910c94e41a35",
+      "dateSource": "asset-update"
+    },
+    "nieuwendijk-1.lod1": {
+      "updatedAt": "2026-12-27T07:50:35.501Z",
+      "version": "1f277552b4efab8a",
+      "dateSource": "asset-update"
+    },
+    "nieuwendijk-1.lod2": {
+      "updatedAt": "2026-12-27T07:50:37.017Z",
+      "version": "d71518e30ec185b7",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-54-60": {
+      "updatedAt": "2026-12-27T08:09:15.109Z",
+      "version": "4228db73e4280c19",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-54-60.lod1": {
+      "updatedAt": "2026-12-27T08:12:02.145Z",
+      "version": "0a62b9fe17eee3f8",
+      "dateSource": "asset-update"
+    },
+    "utrechtsestraat-54-60.lod2": {
+      "updatedAt": "2026-12-27T08:12:05.125Z",
+      "version": "e221898e1e47dcf3",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-103": {
+      "updatedAt": "2026-12-27T08:46:11.262Z",
+      "version": "dbb98bdc52e0211d",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-103.lod1": {
+      "updatedAt": "2026-12-27T08:46:24.350Z",
+      "version": "c0947a669d94ae18",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-103.lod2": {
+      "updatedAt": "2026-12-27T08:46:25.090Z",
+      "version": "e029f4963fb10a3a",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-49": {
+      "updatedAt": "2026-12-27T08:10:07.677Z",
+      "version": "d8a3eb1c93033e63",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-49.lod1": {
+      "updatedAt": "2026-12-27T08:12:01.585Z",
+      "version": "a97790bac9e03def",
+      "dateSource": "asset-update"
+    },
+    "vijzelstraat-49.lod2": {
+      "updatedAt": "2026-12-27T08:12:03.057Z",
+      "version": "aed241400c9962b5",
       "dateSource": "asset-update"
     }
   }

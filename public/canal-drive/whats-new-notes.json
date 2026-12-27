@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-27",
+      "title": "The green corner turret on the Vijzelstraat",
+      "text": "Seven busy corners look like themselves now, modelled from street photos with their shops still open: the turret at Vijzelstraat 105-111, Hotel Albus, Leidsestraat 2, record shop Concerto, both corners at the Singel lock (Nieuwendijk 1 and Haarlemmerstraat 1) and the row at Haarlemmerdijk 95-113.",
+      "where": [
+        4.89206,
+        52.36284
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-vijzelstraat-corner-before.jpg",
+          "alt": "The corner of the Vijzelstraat as a plain grey house, before",
+          "caption": "Vijzelstraat 105-111 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.0,
+              0.59,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-vijzelstraat-corner-after.jpg",
+          "alt": "The corner of the Vijzelstraat with its green wooden turret and yellow-brown brick",
+          "caption": "Vijzelstraat 105-111 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "The riding screen looks like the street",
       "text": "The signs on your screen are now the city's own: blue plates for street names, a white cycle sign for where you are going. Stories come on a yellow card along the bottom, with a picture of the building as it stands in the game. A story is never cut off, and More opens the rest. The pause, the arrival and the help match.",
       "images": [

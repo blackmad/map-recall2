@@ -1,5 +1,5 @@
 {
-  "toolchain": "4739b3a8401b04d395a85497dd5dd90bd2221faad2b8b9244b4d4920f1f51720",
+  "toolchain": "e6128c104abd007aba67530172702cc8c465dc68e1506bf9d294daa00568f44a",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1862,6 +1862,13 @@
     "kattenburgerstraat-206-266": "7e62747b4d32d3fe0362bdcb974a12fea73bf3d1d144497a4db8e88866e8a37d",
     "rode-kruisstraat-2": "e70d6cc9fb1921ca0297d0c5a4de6489d139321f1ea469103bae353527d3c478",
     "spuistraat-165119": "4ab7613c1c3e00d253dbc8309dba84e0c26e3dd962a7d06e2abc06aa95dff606",
-    "tilanusstraat-23": "8557b8e39007f624c95cfb4f204f85667b60d6539307181e17aa4da906e173da"
+    "tilanusstraat-23": "8557b8e39007f624c95cfb4f204f85667b60d6539307181e17aa4da906e173da",
+    "haarlemmerdijk-95-113": "d3cbfa0b866234f434fb80f7c2037c37e5fb814afe62f0126fbab3d83376b650",
+    "haarlemmerstraat-1": "4f5b24a32e4f37350e943c4bb28096131974aaaeec8f5ca2d3879e7858a344bc",
+    "leidsestraat-2": "d7d2b9e8891cdf51cbcae28de99b16e44bd7662968894ad86b23c0bc15089512",
+    "nieuwendijk-1": "70d375cfbe412df97e3482d83a4d792f102d6826c00543e8cce96a71e144dd82",
+    "utrechtsestraat-54-60": "d31c05edc1ecbe470ee51846581b070b43f7342fec3304f73e176f1ef05bb6f6",
+    "vijzelstraat-103": "b3a18e1552dad01f833d630eff78bb67494e9e688b1591cd47dd2b69a772d826",
+    "vijzelstraat-49": "d26576c57b754b537ce56f89d7780fc89889190980519896f7018495bb8aabc4"
   }
 }
