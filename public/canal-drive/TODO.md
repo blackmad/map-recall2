@@ -131,7 +131,7 @@ Rules for every packet:
 
 ### Next after the bridge ends (P1, 2026-12-27, Claude; a fresh branch, once `claude/bridge-ends-20261225` is with the merge)
 
-`scripts/own-ground/check-under-decks.ts` on the whole city (before the last ramp fix): 57 of 2,388 ways have something across the rider. These are older than that branch: main has them too.
+`scripts/own-ground/check-under-decks.ts` on the whole city: 57 of 2,388 places under a bridge have something across the rider, on 52 ways. Main has all of them too, and 7 more.
 - **Ringweg-West at the Overschiestraat underpass** (ways 7381785, 7381788, 7381783, 7381798, 1539432831; 52.34335, 4.84088): land, paving and the
   deck's body stand across the motorway over 2 to 2.5 m. From the bridge record `overschiestraat-underpass`. Cause not looked into.
 - **Amstelveenseweg** (way 207001194; 52.33877, 4.85741): asphalt and deck top across 2.5 to 3.5 of 5 m. Record `amstelveenseweg-ring-decks`. Cause not looked into.
