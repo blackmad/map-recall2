@@ -1,0 +1,19 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of nieuwe-uilenburgerstraat-96 would be refused:
+FAIL inventory nieuwe-uilenburgerstraat-96: required (first exported never)
+   FAIL walls[0](w01-56).checked: photographed wall not yet checked for ornaments
+   FAIL walls[1](w02-237).checked: photographed wall not yet checked for ornaments
+   FAIL walls[2](w03-326).checked: photographed wall not yet checked for ornaments
+   FAIL walls[3](w04-145).checked: photographed wall not yet checked for ornaments
+   FAIL walls[4](w05-146).checked: photographed wall not yet checked for ornaments
+   FAIL walls[5](w06-236).checked: photographed wall not yet checked for ornaments
+   FAIL walls[7](w08-146).checked: photographed wall not yet checked for ornaments
+   FAIL walls[8](w09-328).checked: photographed wall not yet checked for ornaments
+   FAIL signature: empty: what makes this building recognisable?
+   items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+prune: Removed types... Accessor (27)
+prune: Removed types... Accessor (18)
+nieuwe-uilenburgerstraat-96 25688 346808 {
+  min: [ -23.74525260925293, -0.48000019788742065, -26.558528900146484 ],
+  max: [ 23.7196102142334, 15.600000381469727, 26.445772171020508 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 10.5 s

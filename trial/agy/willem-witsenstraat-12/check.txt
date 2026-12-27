@@ -1,0 +1,52 @@
+BUILD FAILED
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of willem-witsenstraat-12 would be refused:
+FAIL inventory willem-witsenstraat-12: required (first exported never)
+   FAIL walls[0](w01-267).checked: photographed wall not yet checked for ornaments
+   FAIL walls[2](w03-177).checked: photographed wall not yet checked for ornaments
+   FAIL signature: empty: what makes this building recognisable?
+   items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+prune: Removed types... Accessor (30)
+prune: Removed types... Accessor (20)
+willem-witsenstraat-12 15991 208788 {
+  min: [ -10.23103141784668, -0.4800001084804535, -12.360072135925293 ],
+  max: [ 10.931659698486328, 14.27770709991455, 13.018671035766602 ]
+}
+OPENINGS GATE FAIL willem-witsenstraat-12: poke 1 > allowed 0; outside 4 > allowed 0  [scripts/landmarks/willem-witsenstraat-12-builder.ts]
+     poke 0.06 m glass+white at (-8, 1.57, 3.3): 39% hidden behind the wall
+     outside white at (9.58, 8.67, 10.01): 0.403 m2 past the wall silhouette
+     outside white at (-8.3, 6.8, 0.22): 0.127 m2 past the wall silhouette
+     outside white at (-8.92, 10.84, -2.53): 0.01 m2 past the wall silhouette, pierces a roof
+     outside glass at (-8.92, 11.27, -2.55): 0.003 m2 past the wall silhouette, pierces a roof
+build-manual-landmarks: built 1, skipped 0, external 0, 8.0 s
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of willem-witsenstraat-12 would be refused:
+willem-witsenstraat-12 15991 208788 {
+FAIL willem-witsenstraat-12 (15988 tris, score 4.8, slots 100.0%, 3327 ms)
+   warn degenerate: 3 degenerate triangles
+   warn detached-minor: 1 small/near detached part(s), worst 0.6 m2 gap 0.05 m
+   warn below-ground: 446 vertices below ground, lowest y -0.48
+   warn opening-buried: 1 opening/trim assemblies sunk behind the solid wall surface (worst 39% hidden); e.g. glass+white at (-8.0, 1.6, 3.3)
+   FAIL opening-outside: 4 of 424 opening parts reach past their wall's silhouette or through a roof plane (0.559 m2 in all; worst 0.403 m2 white at (9.6, 8.7, 10.0))
+   warn zfight-near: 18.8 m2 of same-facing faces 2-8 cm apart (104 patches, 543 triangle pairs; may z-fight at long range); worst 1.4 m2 wall brick/white 6 cm apart at (-8.3, 6.2, 0.6)
+   warn window-rhythm: wall facing 266: 13 openings in 6 rows; 7 off-size/off-level (54%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 87: 8 openings in 3 rows; 3 off-size/off-level (38%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 357: 12 openings in 5 rows; 2 off-size/off-level (17%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 176: 8 openings in 4 rows; 2 off-size/off-level (25%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn normals: material green: 2.3% of 22 m2 faces point into the model (ray parity, 20 sampled), 0.0% of vertex normals disagree with their face by more than 90 degrees
+   FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: opening-buried 1 > baseline 0; opening-outside-parts 4 > baseline 0; opening-outside-m2 0.56 > baseline 0
+   FAIL signature-inventory: walls[0](w01-267).checked photographed wall not yet checked for ornaments; walls[2](w03-177).checked photographed wall not yet checked for ornaments; signature empty: what makes this building recognisable?
+   FAIL inventory willem-witsenstraat-12: required (first exported never)
+      FAIL walls[0](w01-267).checked: photographed wall not yet checked for ornaments
+      FAIL walls[2](w03-177).checked: photographed wall not yet checked for ornaments
+      FAIL signature: empty: what makes this building recognisable?
+      items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+willem-witsenstraat-12: float 0 poke 1 outside 4 (worst float gap 0.00 m, 78 assemblies)
+   poke 0.06 m glass+white at (-8, 1.57, 3.3): 39% hidden behind the wall
+   outside white at (9.58, 8.67, 10.01): 0.403 m2 past the wall silhouette
+   outside white at (-8.3, 6.8, 0.22): 0.127 m2 past the wall silhouette
+   outside white at (-8.92, 10.84, -2.53): 0.01 m2 past the wall silhouette, pierces a roof
+   outside glass at (-8.92, 11.27, -2.55): 0.003 m2 past the wall silhouette, pierces a roof
+FAIL willem-witsenstraat-12: poke 1 > allowed 0; outside 4 > allowed 0  [scripts/landmarks/willem-witsenstraat-12-builder.ts]
+     poke 0.06 m glass+white at (-8, 1.57, 3.3): 39% hidden behind the wall
+     outside white at (9.58, 8.67, 10.01): 0.403 m2 past the wall silhouette
+     outside white at (-8.3, 6.8, 0.22): 0.127 m2 past the wall silhouette
+1 models: 0 ok, 1 over the allow-list, 0 stale entries

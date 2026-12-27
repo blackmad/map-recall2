@@ -1,0 +1,22 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of floraweg-170 would be refused:
+FAIL inventory floraweg-170: required (first exported never)
+   FAIL walls[0](w01-87).checked: photographed wall not yet checked for ornaments
+   FAIL walls[1](w02-177).checked: photographed wall not yet checked for ornaments
+   FAIL walls[3](w04-357).checked: photographed wall not yet checked for ornaments
+   FAIL walls[6](w07-87).checked: photographed wall not yet checked for ornaments
+   FAIL walls[8](w09-357).checked: photographed wall not yet checked for ornaments
+   FAIL walls[10](w11-177).checked: photographed wall not yet checked for ornaments
+   FAIL walls[12](w13-87).checked: photographed wall not yet checked for ornaments
+   FAIL walls[13](w14-267).checked: photographed wall not yet checked for ornaments
+   FAIL walls[17](w18-356).checked: photographed wall not yet checked for ornaments
+   FAIL walls[19](w20-356).checked: photographed wall not yet checked for ornaments
+   FAIL walls[22](w23-177).checked: photographed wall not yet checked for ornaments
+   FAIL signature: empty: what makes this building recognisable?
+   items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+prune: Removed types... Accessor (45)
+prune: Removed types... Accessor (30)
+floraweg-170 21610 253684 {
+  min: [ -34.44313430786133, -0.4800001084804535, -32.94739532470703 ],
+  max: [ 34.424278259277344, 11.220000267028809, 32.924171447753906 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 9.6 s

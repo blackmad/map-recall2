@@ -1,0 +1,14 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of lastageweg-50 would be refused:
+lastageweg-50 33195 426104 {
+FAIL lastageweg-50 (33187 tris, score 7.2, slots 100.0%, 10569 ms)
+   warn degenerate: 8 degenerate triangles
+   warn below-ground: 1132 vertices below ground, lowest y -0.48
+   warn zfight: 0.3 m2 coplanar overlap in 4 patches (310 triangle pairs); worst 0.1 m2 wall concrete/copper at (10.5, 12.0, -8.4)
+   warn zfight-near: 82.4 m2 of same-facing faces 2-8 cm apart (364 patches, 1568 triangle pairs; may z-fight at long range); worst 7.3 m2 roof concrete/slate 4 cm apart at (7.8, 13.3, -7.7)
+   warn window-rhythm: wall facing 133: 43 openings in 5 rows; 19 off-size/off-level (44%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 223: 43 openings in 5 rows; 19 off-size/off-level (44%), 0 predicted missing, 0 off-axis (inferred facade)
+   FAIL signature-inventory: no scripts/landmarks/lastageweg-50-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=lastageweg-50 and fill it before geometry
+   FAIL inventory lastageweg-50: required (first exported never), no inventory
+      FAIL : no scripts/landmarks/lastageweg-50-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=lastageweg-50 and fill it before geometry
+lastageweg-50: float 0 poke 0 outside 0 (worst float gap 0.00 m, 334 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

@@ -3631,19 +3631,34 @@
       "version": "defc412bd8f6fee5",
       "dateSource": "asset-update"
     },
+    "corantijnstraat-2": {
+      "updatedAt": "2026-12-26T08:08:35.639Z",
+      "version": "d1fae83cb8a1d70b",
+      "dateSource": "asset-update"
+    },
+    "corantijnstraat-2.lod1": {
+      "updatedAt": "2026-12-26T08:17:08.371Z",
+      "version": "8ca0841e93d152ba",
+      "dateSource": "asset-update"
+    },
+    "corantijnstraat-2.lod2": {
+      "updatedAt": "2026-12-26T08:17:09.795Z",
+      "version": "eddf03be275af93b",
+      "dateSource": "asset-update"
+    },
     "cornelis-krusemanstraat-10": {
       "updatedAt": "2026-12-25T23:10:03.993Z",
       "version": "d74eaf9966c5eedd",
       "dateSource": "asset-update"
     },
     "cornelis-krusemanstraat-10.lod1": {
-      "updatedAt": "2026-12-25T22:58:04.369Z",
-      "version": "4c1ca5aaea68064d",
+      "updatedAt": "2026-12-25T23:10:12.921Z",
+      "version": "9b27b6943be62b2b",
       "dateSource": "asset-update"
     },
     "cornelis-krusemanstraat-10.lod2": {
-      "updatedAt": "2026-12-25T22:58:05.313Z",
-      "version": "fee2c3bfcf417aec",
+      "updatedAt": "2026-12-25T23:10:13.817Z",
+      "version": "1f4e1886b833d2ad",
       "dateSource": "asset-update"
     },
     "coymanshuis": {
@@ -4781,6 +4796,11 @@
       "version": "f20677e1e0c3a7b7",
       "dateSource": "asset-update"
     },
+    "dongestraat-8-dintelstraat-7": {
+      "updatedAt": "2026-12-26T14:16:31.076Z",
+      "version": "3361e7d0cd7cbb44",
+      "dateSource": "asset-update"
+    },
     "dorus-theus-brug": {
       "updatedAt": "2026-10-20T10:15:09.343Z",
       "version": "e0265562540b159e",
@@ -5694,6 +5714,11 @@
     "flevoparkweg-hout.lod2": {
       "updatedAt": "2026-12-22T17:49:15.297Z",
       "version": "88c77bcd166357a5",
+      "dateSource": "asset-update"
+    },
+    "floraweg-170": {
+      "updatedAt": "2026-12-26T13:23:48.488Z",
+      "version": "c1c714ff7d6f0981",
       "dateSource": "asset-update"
     },
     "foam": {
@@ -13721,6 +13746,11 @@
       "version": "32babb79544b9b0e",
       "dateSource": "asset-update"
     },
+    "nieuwe-uilenburgerstraat-96": {
+      "updatedAt": "2026-12-26T13:14:12.140Z",
+      "version": "7b39b89a26a7e7e0",
+      "dateSource": "asset-update"
+    },
     "nieuwe-waalse-kerk": {
       "updatedAt": "2026-12-17T23:05:42.054Z",
       "version": "9aabd93f40281ca5",
@@ -17156,6 +17186,11 @@
       "version": "74ed5fa9181db3a8",
       "dateSource": "asset-update"
     },
+    "robert-scottstraat-28": {
+      "updatedAt": "2026-12-27T07:11:05.808Z",
+      "version": "f476657582fb8dcb",
+      "dateSource": "asset-update"
+    },
     "rode-hoed": {
       "updatedAt": "2026-12-13T21:29:57.401Z",
       "version": "aad40b55bc5a3e2d",
@@ -17409,6 +17444,11 @@
     "rozengracht-133.lod2": {
       "updatedAt": "2026-12-20T19:45:46.842Z",
       "version": "f48608c4fb6af100",
+      "dateSource": "asset-update"
+    },
+    "rustenburgerstraat-246": {
+      "updatedAt": "2026-12-27T07:11:05.804Z",
+      "version": "b42dfb6d80b0f812",
       "dateSource": "asset-update"
     },
     "sameplace": {
@@ -20151,6 +20191,26 @@
       "version": "eb884e6f2bcdccbd",
       "dateSource": "asset-update"
     },
+    "tweede-boerhaavestraat-22": {
+      "updatedAt": "2026-12-27T07:11:05.796Z",
+      "version": "87926fe79b8192e1",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51": {
+      "updatedAt": "2026-12-26T08:15:54.175Z",
+      "version": "49322c992f60f58b",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51.lod1": {
+      "updatedAt": "2026-12-26T08:17:11.051Z",
+      "version": "c6cad367c718066e",
+      "dateSource": "asset-update"
+    },
+    "tweede-boerhaavestraat-51.lod2": {
+      "updatedAt": "2026-12-26T08:17:13.131Z",
+      "version": "98867d2d58e12669",
+      "dateSource": "asset-update"
+    },
     "tweede-hugo-de-grootstraat-43": {
       "updatedAt": "2026-12-22T19:07:39.152Z",
       "version": "9a8aaa7f47c88bdc",
@@ -21894,6 +21954,21 @@
     "willem-de-zwijgerlaan-350.lod2": {
       "updatedAt": "2026-11-07T14:08:58.200Z",
       "version": "714db2aa88070e63",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12": {
+      "updatedAt": "2026-12-26T08:03:45.747Z",
+      "version": "6e2e1c13ffd11f2e",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12.lod1": {
+      "updatedAt": "2026-12-26T08:03:53.327Z",
+      "version": "299603d31769ba31",
+      "dateSource": "asset-update"
+    },
+    "willem-witsenstraat-12.lod2": {
+      "updatedAt": "2026-12-26T08:03:53.779Z",
+      "version": "c56f03596de5ad6e",
       "dateSource": "asset-update"
     },
     "willem-witsenstraat-14": {

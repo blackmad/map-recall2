@@ -1,0 +1,10 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of lastageweg-50 would be refused:
+FAIL inventory lastageweg-50: required (first exported never), no inventory
+   FAIL : no scripts/landmarks/lastageweg-50-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=lastageweg-50 and fill it before geometry
+prune: Removed types... Accessor (24)
+prune: Removed types... Accessor (16)
+lastageweg-50 33195 426104 {
+  min: [ -20.93958854675293, -0.47999998927116394, -12.693546295166016 ],
+  max: [ 20.934799194335938, 13.420000076293945, 12.781522750854492 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 13.2 s

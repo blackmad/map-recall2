@@ -1,0 +1,23 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of nieuwe-uilenburgerstraat-96 would be refused:
+nieuwe-uilenburgerstraat-96 25688 346808 {
+FAIL nieuwe-uilenburgerstraat-96 (25688 tris, score 6.8, slots 100.0%, 5739 ms)
+   warn holes: 24 small open boundary loops (largest 15.52 m)
+   warn below-ground: 561 vertices below ground, lowest y -0.48
+   warn zfight-near: 134.5 m2 of same-facing faces 2-8 cm apart (454 patches, 3203 triangle pairs; may z-fight at long range); worst 24.7 m2 wall brick/brick 6 cm apart at (8.4, 9.8, -8.9)
+   warn window-rhythm: wall facing 56: 22 openings in 4 rows; 10 off-size/off-level (45%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 326: 40 openings in 4 rows; 12 off-size/off-level (30%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 145: 17 openings in 5 rows; 6 off-size/off-level (35%), 0 predicted missing, 0 off-axis (inferred facade)
+   FAIL signature-inventory: walls[0](w01-56).checked photographed wall not yet checked for ornaments; walls[1](w02-237).checked photographed wall not yet checked for ornaments; walls[2](w03-326).checked photographed wall not yet checked for ornaments
+   FAIL inventory nieuwe-uilenburgerstraat-96: required (first exported never)
+      FAIL walls[0](w01-56).checked: photographed wall not yet checked for ornaments
+      FAIL walls[1](w02-237).checked: photographed wall not yet checked for ornaments
+      FAIL walls[2](w03-326).checked: photographed wall not yet checked for ornaments
+      FAIL walls[3](w04-145).checked: photographed wall not yet checked for ornaments
+      FAIL walls[4](w05-146).checked: photographed wall not yet checked for ornaments
+      FAIL walls[5](w06-236).checked: photographed wall not yet checked for ornaments
+      FAIL walls[7](w08-146).checked: photographed wall not yet checked for ornaments
+      FAIL walls[8](w09-328).checked: photographed wall not yet checked for ornaments
+      FAIL signature: empty: what makes this building recognisable?
+      items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+nieuwe-uilenburgerstraat-96: float 0 poke 0 outside 0 (worst float gap 0.00 m, 146 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

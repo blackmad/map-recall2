@@ -1,0 +1,24 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of floraweg-170 would be refused:
+floraweg-170 21610 253684 {
+FAIL floraweg-170 (21610 tris, score 5.9, slots 100.0%, 5187 ms)
+   warn below-ground: 1002 vertices below ground, lowest y -0.48
+   warn zfight-near: 559.9 m2 of same-facing faces 2-8 cm apart (300 patches, 5963 triangle pairs; may z-fight at long range); worst 89.3 m2 wall brick/concrete 6 cm apart at (-17.1, 6.9, -10.5)
+   warn window-rhythm: wall facing 176: 9 openings in 2 rows; 4 off-size/off-level (44%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 86: 13 openings in 2 rows; 5 off-size/off-level (38%), 0 predicted missing, 0 off-axis (inferred facade)
+   FAIL signature-inventory: walls[0](w01-87).checked photographed wall not yet checked for ornaments; walls[1](w02-177).checked photographed wall not yet checked for ornaments; walls[3](w04-357).checked photographed wall not yet checked for ornaments
+   FAIL inventory floraweg-170: required (first exported never)
+      FAIL walls[0](w01-87).checked: photographed wall not yet checked for ornaments
+      FAIL walls[1](w02-177).checked: photographed wall not yet checked for ornaments
+      FAIL walls[3](w04-357).checked: photographed wall not yet checked for ornaments
+      FAIL walls[6](w07-87).checked: photographed wall not yet checked for ornaments
+      FAIL walls[8](w09-357).checked: photographed wall not yet checked for ornaments
+      FAIL walls[10](w11-177).checked: photographed wall not yet checked for ornaments
+      FAIL walls[12](w13-87).checked: photographed wall not yet checked for ornaments
+      FAIL walls[13](w14-267).checked: photographed wall not yet checked for ornaments
+      FAIL walls[17](w18-356).checked: photographed wall not yet checked for ornaments
+      FAIL walls[19](w20-356).checked: photographed wall not yet checked for ornaments
+      FAIL walls[22](w23-177).checked: photographed wall not yet checked for ornaments
+      FAIL signature: empty: what makes this building recognisable?
+      items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+floraweg-170: float 0 poke 0 outside 0 (worst float gap 0.00 m, 69 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

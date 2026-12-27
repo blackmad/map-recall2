@@ -1,0 +1,263 @@
+[
+ {
+  "name": "rect-front-left-2024",
+  "kind": "front",
+  "a": [
+   18.128,
+   -12.547
+  ],
+  "b": [
+   4.447,
+   -7.743
+  ],
+  "ppm": 75,
+  "v0": -0.3,
+  "v1": 12.6,
+  "pad": 0,
+  "photo": "rect/front-left-2024.jpg"
+ },
+ {
+  "name": "rect-front-middle-2024",
+  "kind": "front",
+  "a": [
+   4.447,
+   -7.743
+  ],
+  "b": [
+   -9.234,
+   -2.94
+  ],
+  "ppm": 75,
+  "v0": -0.3,
+  "v1": 12.6,
+  "pad": 0,
+  "photo": "rect/front-middle-2024.jpg"
+ },
+ {
+  "name": "rect-front-right-2024",
+  "kind": "front",
+  "a": [
+   -9.234,
+   -2.94
+  ],
+  "b": [
+   -22.066,
+   1.566
+  ],
+  "ppm": 75,
+  "v0": -0.3,
+  "v1": 12.6,
+  "pad": 0,
+  "photo": "rect/front-right-2024.jpg"
+ },
+ {
+  "name": "rect-front-left-2022",
+  "kind": "front",
+  "a": [
+   18.128,
+   -12.547
+  ],
+  "b": [
+   4.447,
+   -7.743
+  ],
+  "ppm": 75,
+  "v0": -0.3,
+  "v1": 12.6,
+  "pad": 0,
+  "photo": "rect/front-left-2022.jpg"
+ },
+ {
+  "name": "rect-front-middle-2022",
+  "kind": "front",
+  "a": [
+   4.447,
+   -7.743
+  ],
+  "b": [
+   -9.234,
+   -2.94
+  ],
+  "ppm": 75,
+  "v0": -0.3,
+  "v1": 12.6,
+  "pad": 0,
+  "photo": "rect/front-middle-2022.jpg"
+ },
+ {
+  "name": "rect-front-right-2022",
+  "kind": "front",
+  "a": [
+   -9.234,
+   -2.94
+  ],
+  "b": [
+   -22.066,
+   1.566
+  ],
+  "ppm": 75,
+  "v0": -0.3,
+  "v1": 12.6,
+  "pad": 0,
+  "photo": "rect/front-right-2022.jpg"
+ },
+ {
+  "name": "rect-front-whole-from-far-2022",
+  "kind": "front",
+  "a": [
+   11.524,
+   -10.228
+  ],
+  "b": [
+   -22.066,
+   1.566
+  ],
+  "ppm": 45,
+  "v0": -0.3,
+  "v1": 12.6,
+  "pad": 0,
+  "photo": "rect/front-whole-from-far-2022.jpg"
+ },
+ {
+  "name": "street-east-2024",
+  "kind": "street",
+  "x": 18.07,
+  "z": -21.71,
+  "h": 212,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/east-2024.jpg"
+ },
+ {
+  "name": "street-east-far-2022",
+  "kind": "street",
+  "x": 26.64,
+  "z": -25.83,
+  "h": 222,
+  "fov": 70,
+  "eye": 1.6,
+  "pitch": 10.0,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/east-far-2022.jpg"
+ },
+ {
+  "name": "street-front-1-2024",
+  "kind": "street",
+  "x": 8.49,
+  "z": -18.36,
+  "h": 178,
+  "fov": 110,
+  "eye": 1.6,
+  "pitch": 15.7,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/front-1-2024.jpg"
+ },
+ {
+  "name": "street-entrance-2024",
+  "kind": "street",
+  "x": -5.82,
+  "z": -13.05,
+  "h": 153,
+  "fov": 100,
+  "eye": 1.6,
+  "pitch": 14.3,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/entrance-2024.jpg"
+ },
+ {
+  "name": "street-entrance-2022",
+  "kind": "street",
+  "x": -1.57,
+  "z": -16.03,
+  "h": 182,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/entrance-2022.jpg"
+ },
+ {
+  "name": "street-front-2-2024",
+  "kind": "street",
+  "x": -15.49,
+  "z": -10.56,
+  "h": 164,
+  "fov": 110,
+  "eye": 1.6,
+  "pitch": 15.7,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/front-2-2024.jpg"
+ },
+ {
+  "name": "street-west-end-2022",
+  "kind": "street",
+  "x": -20.42,
+  "z": -12.85,
+  "h": 168,
+  "fov": 95,
+  "eye": 1.6,
+  "pitch": 13.6,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/west-end-2022.jpg"
+ },
+ {
+  "name": "street-from-the-side-street-2024",
+  "kind": "street",
+  "x": -24.0,
+  "z": -19.64,
+  "h": 141,
+  "fov": 85,
+  "eye": 1.6,
+  "pitch": 12.1,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/from-the-side-street-2024.jpg"
+ },
+ {
+  "name": "street-from-the-side-street-far-2022",
+  "kind": "street",
+  "x": -29.37,
+  "z": -34.97,
+  "h": 146,
+  "fov": 65,
+  "eye": 1.6,
+  "pitch": 9.3,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/from-the-side-street-far-2022.jpg"
+ },
+ {
+  "name": "street-roof-edge-2022",
+  "kind": "street",
+  "x": -10.96,
+  "z": -12.88,
+  "h": 108,
+  "fov": 85,
+  "eye": 1.6,
+  "pitch": 12.1,
+  "w": 1050,
+  "hgt": 750,
+  "photo": "photos/roof-edge-2022.jpg"
+ },
+ {
+  "name": "orbit-front",
+  "kind": "orbit",
+  "theta": 0.5,
+  "phi": 1.0
+ },
+ {
+  "name": "orbit-back",
+  "kind": "orbit",
+  "theta": 3.6,
+  "phi": 1.0
+ }
+]

@@ -1,0 +1,20 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of corantijnstraat-2 would be refused:
+corantijnstraat-2 20264 251964 {
+FAIL corantijnstraat-2 (20240 tris, score 8.4, slots 100.0%, 3712 ms)
+   warn degenerate: 24 degenerate triangles
+   warn holes: 4 small open boundary loops (largest 1.57 m)
+   warn below-ground: 806 vertices below ground, lowest y -0.48
+   warn zfight-near: 225.7 m2 of same-facing faces 2-8 cm apart (299 patches, 2241 triangle pairs; may z-fight at long range); worst 49.7 m2 wall brick/greyBrick 6 cm apart at (-0.1, 0.1, -5.3)
+   warn window-rhythm: wall facing 359: 44 openings in 3 rows; 6 off-size/off-level (14%), 4 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 179: 27 openings in 3 rows; 19 off-size/off-level (70%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 89: 7 openings in 4 rows; 1 off-size/off-level (14%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 269: 8 openings in 4 rows; 1 off-size/off-level (13%), 0 predicted missing, 0 off-axis (inferred facade)
+   FAIL signature-inventory: walls[2](w03-269).checked photographed wall not yet checked for ornaments; walls[3](w04-90).checked photographed wall not yet checked for ornaments; walls[5](w06-0).checked photographed wall not yet checked for ornaments
+   FAIL inventory corantijnstraat-2: required (first exported never)
+      FAIL walls[2](w03-269).checked: photographed wall not yet checked for ornaments
+      FAIL walls[3](w04-90).checked: photographed wall not yet checked for ornaments
+      FAIL walls[5](w06-0).checked: photographed wall not yet checked for ornaments
+      FAIL signature: empty: what makes this building recognisable?
+      items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+corantijnstraat-2: float 0 poke 0 outside 0 (worst float gap 0.00 m, 149 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

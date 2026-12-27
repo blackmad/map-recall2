@@ -448341,6 +448341,7 @@
       "brick": "#a08a55",
       "greyBrick": "#5a463c",
       "white": "#ebe8de",
+      "concrete": "#e3e0d5",
       "stone": "#57544e",
       "red": "#6b3a2c",
       "copper": "#8f9496",
@@ -448392,9 +448393,9 @@
       "pitchDeg": 16
     },
     "materialOverrides": {
-      "brick": "#a3947d",
-      "stone": "#c9c3b4",
-      "concrete": "#948874",
+      "brick": "#988d7d",
+      "stone": "#c2beb4",
+      "concrete": "#8a8276",
       "white": "#ecebe4",
       "dark": "#25282a",
       "glass": "#4a5a66",
@@ -448447,10 +448448,11 @@
       "pitchDeg": 16
     },
     "materialOverrides": {
-      "brick": "#7a4a3e",
-      "ochre": "#a89465",
-      "greyBrick": "#5a4440",
+      "brick": "#74503f",
+      "ochre": "#b39b70",
+      "greyBrick": "#5e4c46",
       "white": "#e9e5da",
+      "concrete": "#dcd6c8",
       "stone": "#8d8a83",
       "copper": "#9aa0a3",
       "green": "#2c3b36",
@@ -448565,7 +448567,12 @@
       "copper": "#b4bfbb",
       "slate": "#5b5a57",
       "dark": "#25282a",
-      "glass": "#4a5a66"
+      "glass": "#4a5a66",
+      "concrete": "#dfe3dc",
+      "pink": "#b3d0de",
+      "ochre": "#c3d592",
+      "gold": "#5f79a3",
+      "bronze": "#6d8638"
     }
   },
   {
@@ -448574,6 +448581,7 @@
     "modelUrl": "./models/dongestraat-8-dintelstraat-7.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012120896",
+      "NL.IMBAG.Pand.0363100012081973",
       "tower:0363100012120896"
     ],
     "spatialSuppression": false,
@@ -448611,14 +448619,179 @@
       "pitchDeg": 18
     },
     "materialOverrides": {
-      "brick": "#6b4f45",
-      "greyBrick": "#8b8780",
+      "brick": "#6f5b51",
       "white": "#ebe8de",
       "stone": "#b5b0a4",
-      "pink": "#a85a3a",
-      "red": "#5e2a22",
+      "pink": "#96583f",
+      "red": "#6a3526",
       "copper": "#8f9496",
       "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
+    "id": "tweede-boerhaavestraat-22",
+    "name": "Tweede Boerhaavestraat 22, school",
+    "modelUrl": "./models/tweede-boerhaavestraat-22.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012152781",
+      "tower:0363100012152781"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.91125323,
+        52.35886807
+      ],
+      "headingDegrees": 250.7,
+      "lengthMetres": 42.6,
+      "widthMetres": 14.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.911251,
+        52.358873
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012152781 (CC0, built 1920) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2024 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Tweede Boerhaavestraat 22, school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-02_08-12-25_03060/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012152781 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1920,
+    "heightMetres": 10.7,
+    "galleryView": {
+      "yawDeg": 160,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#7a6a58",
+      "greyBrick": "#565450",
+      "white": "#e6e6df",
+      "stone": "#8f8a7c",
+      "red": "#6b1f22",
+      "copper": "#9fb0ad",
+      "slate": "#5b5a57",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
+    "id": "rustenburgerstraat-246",
+    "name": "Rustenburgerstraat 246, primary school",
+    "modelUrl": "./models/rustenburgerstraat-246.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012164850",
+      "tower:0363100012164850"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.89769173,
+        52.35252795
+      ],
+      "headingDegrees": 74.7,
+      "lengthMetres": 32.8,
+      "widthMetres": 26.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.89771,
+        52.352503
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012164850 (CC0, built 1900) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2024 and 2025 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Rustenburgerstraat 246, primary school, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-12-20_09-04-31_00102/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012164850 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1900,
+    "heightMetres": 20.2,
+    "galleryView": {
+      "yawDeg": 200,
+      "pitchDeg": 18
+    },
+    "materialOverrides": {
+      "brick": "#83493d",
+      "white": "#ddd6bd",
+      "stone": "#8e8980",
+      "red": "#9a3b2a",
+      "blue": "#2b4a86",
+      "gold": "#d9a92c",
+      "copper": "#6f8490",
+      "slate": "#4a4a4b",
+      "dark": "#25282a",
+      "glass": "#4a5a66"
+    }
+  },
+  {
+    "id": "robert-scottstraat-28",
+    "name": "Robert Scottstraat 28, primary school El Kadisia",
+    "modelUrl": "./models/robert-scottstraat-28.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012097934",
+      "tower:0363100012097934",
+      "NL.IMBAG.Pand.0363100012183900",
+      "tower:0363100012183900"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.84638829,
+        52.3738347
+      ],
+      "headingDegrees": 168.4,
+      "lengthMetres": 92.4,
+      "widthMetres": 17.2
+    },
+    "surveyed": {
+      "anchor": [
+        4.8464,
+        52.373699
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG pand 0363100012097934 (CC0, built 1957) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2024 (CC BY 4.0)"
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "attribution": {
+      "title": "Robert Scottstraat 28, primary school El Kadisia, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/b_20241206_1245_Track24_Sphere_00110/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Texture-free geometry on the BAG pand 0363100012097934 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+    },
+    "bagYear": 1957,
+    "heightMetres": 12.1,
+    "galleryView": {
+      "yawDeg": 80,
+      "pitchDeg": 16
+    },
+    "materialOverrides": {
+      "brick": "#5f5442",
+      "white": "#d8d8cf",
+      "blue": "#7cc0c0",
+      "gold": "#d9ac22",
+      "green": "#7fae4a",
+      "red": "#c8483a",
+      "slate": "#5b5a57",
+      "copper": "#a9adad",
       "dark": "#25282a",
       "glass": "#4a5a66"
     }

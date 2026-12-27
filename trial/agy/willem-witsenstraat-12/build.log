@@ -1,0 +1,19 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of willem-witsenstraat-12 would be refused:
+FAIL inventory willem-witsenstraat-12: required (first exported never)
+   FAIL walls[0](w01-267).checked: photographed wall not yet checked for ornaments
+   FAIL walls[2](w03-177).checked: photographed wall not yet checked for ornaments
+   FAIL signature: empty: what makes this building recognisable?
+   items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+prune: Removed types... Accessor (30)
+prune: Removed types... Accessor (20)
+willem-witsenstraat-12 15991 208788 {
+  min: [ -10.23103141784668, -0.4800001084804535, -12.360072135925293 ],
+  max: [ 10.931659698486328, 14.27770709991455, 13.018671035766602 ]
+}
+OPENINGS GATE FAIL willem-witsenstraat-12: poke 1 > allowed 0; outside 4 > allowed 0  [scripts/landmarks/willem-witsenstraat-12-builder.ts]
+     poke 0.06 m glass+white at (-8, 1.57, 3.3): 39% hidden behind the wall
+     outside white at (9.58, 8.67, 10.01): 0.403 m2 past the wall silhouette
+     outside white at (-8.3, 6.8, 0.22): 0.127 m2 past the wall silhouette
+     outside white at (-8.92, 10.84, -2.53): 0.01 m2 past the wall silhouette, pierces a roof
+     outside glass at (-8.92, 11.27, -2.55): 0.003 m2 past the wall silhouette, pierces a roof
+build-manual-landmarks: built 1, skipped 0, external 0, 8.0 s

@@ -1,0 +1,20 @@
+dongestraat-8-dintelstraat-7 37855 465992 {
+PASS dongestraat-8-dintelstraat-7 (37855 tris, score 9.7, slots 100.0%, 10914 ms)
+   warn holes: 414 small open boundary loops (largest 15.90 m)
+   warn see-through: 1/219 street-height rays pass into the footprint
+   warn below-ground: 1155 vertices below ground, lowest y -0.48
+   warn blank-wall: blank wall facing 167 deg (S): 31 m2 (1.4 x 24.0 m), openings 1.7% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls)
+   warn blank-wall: blank wall facing 77 deg (E): 26 m2 (1.3 x 24.0 m), openings 0.0% - no windows, doors or recesses (pass blankWallExemptBearings for genuine party walls)
+   warn zfight-near: 272.1 m2 of same-facing faces 2-8 cm apart (1133 patches, 5939 triangle pairs; may z-fight at long range); worst 10.8 m2 wall brick/brick 6 cm apart at (36.3, 0.2, 19.0)
+   warn window-rhythm: wall facing 167: 68 openings in 4 rows; 14 off-size/off-level (21%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 6: 61 openings in 3 rows; 6 off-size/off-level (10%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 91: 25 openings in 6 rows; 6 off-size/off-level (24%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 75: 21 openings in 7 rows; 3 off-size/off-level (14%), 0 predicted missing, 0 off-axis (inferred facade)
+   PASS inventory dongestraat-8-dintelstraat-7: required (first exported never)
+      items: 4 (4 modelled, 0 simplified, 0 skipped, 0 open); signature white-window-band, curved-front, corner-towers, ribbed-gables
+      * w01-83   modelled   other            62x11.2   curved-front - thirteen straight wall pieces on a circle fitted to the outline
+      * w01-83   modelled   window-shape     62x1.9    white-window-band - band of openings with posts between them under a white gutter
+      * w16-257  modelled   other            1.8x12.4  ribbed-gables - ribs, toothed stone block and stone caps standing out from the gable
+      * w20-168  modelled   tower            6x23.5    corner-towers - tower shaft with cut windows, hipped roof and chimney
+dongestraat-8-dintelstraat-7: float 0 poke 0 outside 0 (worst float gap 0.00 m, 793 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

@@ -1,0 +1,13 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of cornelis-krusemanstraat-10 would be refused:
+cornelis-krusemanstraat-10 20536 280284 {
+FAIL cornelis-krusemanstraat-10 (20492 tris, score 7.8, slots 100.0%, 5335 ms)
+   warn degenerate: 44 degenerate triangles
+   warn holes: 5 small open boundary loops (largest 9.30 m)
+   warn below-ground: 680 vertices below ground, lowest y -0.48
+   warn zfight-near: 215.6 m2 of same-facing faces 2-8 cm apart (192 patches, 1520 triangle pairs; may z-fight at long range); worst 62.2 m2 wall brick/brick 6 cm apart at (6.9, 5.4, 7.1)
+   warn window-rhythm: wall facing 157: 14 openings in 2 rows; 3 off-size/off-level (21%), 0 predicted missing, 0 off-axis (inferred facade)
+   FAIL signature-inventory: no scripts/landmarks/cornelis-krusemanstraat-10-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=cornelis-krusemanstraat-10 and fill it before geometry
+   FAIL inventory cornelis-krusemanstraat-10: required (first exported never), no inventory
+      FAIL : no scripts/landmarks/cornelis-krusemanstraat-10-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=cornelis-krusemanstraat-10 and fill it before geometry
+cornelis-krusemanstraat-10: float 0 poke 0 outside 0 (worst float gap 0.00 m, 56 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

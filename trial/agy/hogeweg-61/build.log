@@ -1,0 +1,10 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of hogeweg-61 would be refused:
+FAIL inventory hogeweg-61: required (first exported never), no inventory
+   FAIL : no scripts/landmarks/hogeweg-61-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=hogeweg-61 and fill it before geometry
+prune: Removed types... Accessor (33)
+prune: Removed types... Accessor (22)
+hogeweg-61 23318 320340 {
+  min: [ -26.952632904052734, -0.47999998927116394, -26.76551628112793 ],
+  max: [ 26.91685676574707, 14.0600004196167, 26.720890045166016 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 10.8 s

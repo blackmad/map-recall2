@@ -18,7 +18,12 @@
   "copper": "#b4bfbb",
   "slate": "#5b5a57",
   "dark": "#25282a",
-  "glass": "#4a5a66"
+  "glass": "#4a5a66",
+  "concrete": "#dfe3dc",
+  "pink": "#b3d0de",
+  "ochre": "#c3d592",
+  "gold": "#5f79a3",
+  "bronze": "#6d8638"
  },
  "attribution": {
   "title": "Floraweg 170, secondary school, Amsterdam",

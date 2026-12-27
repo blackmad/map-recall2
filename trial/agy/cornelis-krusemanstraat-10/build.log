@@ -1,0 +1,10 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of cornelis-krusemanstraat-10 would be refused:
+FAIL inventory cornelis-krusemanstraat-10: required (first exported never), no inventory
+   FAIL : no scripts/landmarks/cornelis-krusemanstraat-10-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=cornelis-krusemanstraat-10 and fill it before geometry
+prune: Removed types... Accessor (30)
+prune: Removed types... Accessor (20)
+cornelis-krusemanstraat-10 20536 280284 {
+  min: [ -16.914751052856445, -0.48000001907348633, -10.738303184509277 ],
+  max: [ 16.877511978149414, 19, 10.734979629516602 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 10.9 s

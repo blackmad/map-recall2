@@ -1,0 +1,18 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of tweede-boerhaavestraat-51 would be refused:
+FAIL inventory tweede-boerhaavestraat-51: required (first exported never)
+   FAIL walls[0](w01-163).checked: photographed wall not yet checked for ornaments
+   FAIL walls[1](w02-161).checked: photographed wall not yet checked for ornaments
+   FAIL walls[2](w03-165).checked: photographed wall not yet checked for ornaments
+   FAIL walls[3](w04-253).checked: photographed wall not yet checked for ornaments
+   FAIL walls[4](w05-339).checked: photographed wall not yet checked for ornaments
+   FAIL walls[5](w06-72).checked: photographed wall not yet checked for ornaments
+   FAIL walls[6](w07-73).checked: photographed wall not yet checked for ornaments
+   FAIL signature: empty: what makes this building recognisable?
+   items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+prune: Removed types... Accessor (33)
+prune: Removed types... Accessor (22)
+tweede-boerhaavestraat-51 34128 461668 {
+  min: [ -33.406715393066406, -0.48000001907348633, -17.948326110839844 ],
+  max: [ 33.481292724609375, 21.6200008392334, 18.53413963317871 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 10.3 s

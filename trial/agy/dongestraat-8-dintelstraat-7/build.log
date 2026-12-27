@@ -1,0 +1,7 @@
+prune: Removed types... Accessor (27)
+prune: Removed types... Accessor (18)
+dongestraat-8-dintelstraat-7 37855 465992 {
+  min: [ -41.385223388671875, -0.47999998927116394, -50.039405822753906 ],
+  max: [ 41.788902282714844, 23.6200008392334, 52.30461883544922 ]
+}
+build-manual-landmarks: built 1, skipped 0, external 0, 13.7 s

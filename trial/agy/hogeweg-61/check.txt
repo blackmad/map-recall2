@@ -1,0 +1,16 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of hogeweg-61 would be refused:
+hogeweg-61 23318 320340 {
+FAIL hogeweg-61 (23309 tris, score 8.2, slots 100.0%, 6955 ms)
+   warn degenerate: 9 degenerate triangles
+   warn holes: 56 small open boundary loops (largest 14.34 m)
+   warn below-ground: 422 vertices below ground, lowest y -0.48
+   warn zfight: 0.4 m2 coplanar overlap in 3 patches (25 triangle pairs); worst 0.2 m2 wall concrete/stone at (5.5, 3.0, 11.7)
+   warn zfight-near: 407.2 m2 of same-facing faces 2-8 cm apart (403 patches, 4708 triangle pairs; may z-fight at long range); worst 77.9 m2 wall brick/greyBrick 6 cm apart at (7.6, 1.6, 9.1)
+   warn window-rhythm: wall facing 136: 62 openings in 4 rows; 18 off-size/off-level (29%), 7 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 316: 13 openings in 2 rows; 5 off-size/off-level (38%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 226: 14 openings in 2 rows; 0 off-size/off-level (0%), 4 predicted missing, 0 off-axis (inferred facade)
+   FAIL signature-inventory: no scripts/landmarks/hogeweg-61-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=hogeweg-61 and fill it before geometry
+   FAIL inventory hogeweg-61: required (first exported never), no inventory
+      FAIL : no scripts/landmarks/hogeweg-61-inventory.json: run scripts/landmarks/landmark-brief.ts --pand=<id> --id=hogeweg-61 and fill it before geometry
+hogeweg-61: float 0 poke 0 outside 0 (worst float gap 0.00 m, 181 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

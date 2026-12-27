@@ -1,0 +1,25 @@
+WARNING (LANDMARK_INVENTORY_GATE=warn) export of tweede-boerhaavestraat-51 would be refused:
+tweede-boerhaavestraat-51 34128 461668 {
+FAIL tweede-boerhaavestraat-51 (33999 tris, score 25.0, slots 100.0%, 7725 ms)
+   warn degenerate: 129 degenerate triangles
+   warn holes: 2 small open boundary loops (largest 2.45 m)
+   warn below-ground: 851 vertices below ground, lowest y -0.48
+   FAIL zfight: 65.3 m2 coplanar overlap in 16 patches (655 triangle pairs); worst 41.0 m2 wall brick/brick at (-15.8, 6.9, 1.6)
+   warn zfight-tight: 0.7 m2 of same-facing faces 2-3 cm apart in 6 patches (bleeds through at distance); worst 0.1 m2 roof stone/white 20 mm apart at (-28.1, 13.6, 17.7)
+   warn zfight-near: 211.5 m2 of same-facing faces 2-8 cm apart (725 patches, 4613 triangle pairs; may z-fight at long range); worst 18.7 m2 wall brick/greyBrick 6 cm apart at (3.2, 1.8, 8.4)
+   warn window-rhythm: wall facing 162: 75 openings in 4 rows; 19 off-size/off-level (25%), 0 predicted missing, 0 off-axis (inferred facade)
+   warn window-rhythm: wall facing 342: 42 openings in 4 rows; 2 off-size/off-level (5%), 4 predicted missing, 0 off-axis (inferred facade)
+   FAIL geometry-regression: geometry audit grew past scripts/landmarks/geometry-audit-baseline.json: coplanar overlap 66.1 m2 (under 2 cm 65.4 + 2-3 cm 0.7) > 0.5 m2 allowed for a new export
+   FAIL signature-inventory: walls[0](w01-163).checked photographed wall not yet checked for ornaments; walls[1](w02-161).checked photographed wall not yet checked for ornaments; walls[2](w03-165).checked photographed wall not yet checked for ornaments
+   FAIL inventory tweede-boerhaavestraat-51: required (first exported never)
+      FAIL walls[0](w01-163).checked: photographed wall not yet checked for ornaments
+      FAIL walls[1](w02-161).checked: photographed wall not yet checked for ornaments
+      FAIL walls[2](w03-165).checked: photographed wall not yet checked for ornaments
+      FAIL walls[3](w04-253).checked: photographed wall not yet checked for ornaments
+      FAIL walls[4](w05-339).checked: photographed wall not yet checked for ornaments
+      FAIL walls[5](w06-72).checked: photographed wall not yet checked for ornaments
+      FAIL walls[6](w07-73).checked: photographed wall not yet checked for ornaments
+      FAIL signature: empty: what makes this building recognisable?
+      items: 0 (0 modelled, 0 simplified, 0 skipped, 0 open); signature -
+tweede-boerhaavestraat-51: float 0 poke 0 outside 0 (worst float gap 0.00 m, 220 assemblies)
+1 models: 1 ok, 0 over the allow-list, 0 stale entries

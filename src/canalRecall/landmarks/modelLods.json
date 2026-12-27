@@ -20385,5 +20385,67 @@
    "bytes": 15832,
    "triangles": 561
   }
+ },
+ "corantijnstraat-2": {
+  "sourceHash": "d1fae83cb8a1d70b",
+  "buildVersion": 3,
+  "bytes": 98364,
+  "triangles": 5729,
+  "far": true,
+  "lod2": {
+   "sourceHash": "d1fae83cb8a1d70b",
+   "buildVersion": 6,
+   "bytes": 21580,
+   "triangles": 952
+  }
+ },
+ "willem-witsenstraat-12": {
+  "sourceHash": "6e2e1c13ffd11f2e",
+  "buildVersion": 2,
+  "bytes": 74816,
+  "triangles": 3683,
+  "lod2": {
+   "sourceHash": "6e2e1c13ffd11f2e",
+   "buildVersion": 6,
+   "bytes": 11904,
+   "triangles": 356
+  }
+ },
+ "tweede-boerhaavestraat-51": {
+  "sourceHash": "49322c992f60f58b",
+  "buildVersion": 3,
+  "bytes": 164084,
+  "triangles": 9395,
+  "far": true,
+  "lod2": {
+   "sourceHash": "49322c992f60f58b",
+   "buildVersion": 6,
+   "bytes": 24728,
+   "triangles": 1064
+  }
+ },
+ "tweede-boerhaavestraat-22": {
+  "lod2": {
+   "sourceHash": "87926fe79b8192e1",
+   "buildVersion": 6,
+   "bytes": 2220,
+   "triangles": 10
+  }
+ },
+ "rustenburgerstraat-246": {
+  "lod2": {
+   "sourceHash": "b42dfb6d80b0f812",
+   "buildVersion": 6,
+   "bytes": 2216,
+   "triangles": 10
+  }
+ },
+ "robert-scottstraat-28": {
+  "lod2": {
+   "sourceHash": "f476657582fb8dcb",
+   "buildVersion": 6,
+   "bytes": 2216,
+   "triangles": 10
+  }
  }
 }
