@@ -13,7 +13,15 @@
   {
    "src": "whats-new/2026-12-27-rustenburgerstraat-school-before.jpg",
    "alt": "A bare pink brick block on a street corner",
-   "caption": "Before"
+   "caption": "Before",
+   "guard": {
+    "target": [
+     0.1,
+     0.0,
+     0.68,
+     0.48
+    ]
+   }
   },
   {
    "src": "whats-new/2026-12-27-rustenburgerstraat-school-after.jpg",
