@@ -6,7 +6,9 @@
 - **What:** the rules are in DESIGN.md, "The riding screen". Signs, goal, map, question, answers, notices, pause, arrival and help follow them.
 - **The pictures** are drawn in advance from the game's own city by `scripts/place-pictures/build.ts` (Node, no browser; `--publish` lays them on sheets of twelve, because the host takes 20,000 files). A building stands alone, turned to the street it is named after; bridges, canals, streets, squares and parks keep a square of ground. The drawer is `nodeFrame/scene.ts` with a `part`: which houses, which models, how far the ground goes.
 - **More** is on every card that has more to tell. It opens the card upwards: the told fact first, then the rest, then the link. Pull down or tap to close.
-- **Tried and dropped:** sentences straight on the picture without a plate (the street behind is never dark enough everywhere), coloured toy buttons, houses on a slab of their street (David: "why is it drawing it with the ground?").
+- **Tried and dropped:** sentences straight on the picture without a plate (the street behind is never dark enough everywhere), coloured toy buttons, houses on a slab of their street (David: "why is it drawing it with the ground?"), the
+  cycle signs' own red (David: "red is too stark"; now a brick red that reads as well).
+- **Left out by eye** (`BARE` in `scripts/place-pictures/places.ts`): places where the game has only a bare block or a plain shed, so the picture would show nothing of what the card tells.
 
 ## Hand-made buildings keep their colours on phones (2026-12-27)
 

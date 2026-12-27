@@ -4076,8 +4076,8 @@
   var plateTheme = {
     /** The round direction signs, a lighter blue than the street-name plates, as on the street. */
     blue: "#0a4da2",
-    /** ANWB red on white: where you are going. */
-    red: "#c8102e",
+    /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
+    red: "#b23a3a",
     yellow: "#ffe27a",
     black: "#111111"
   };

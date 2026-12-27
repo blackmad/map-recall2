@@ -92,6 +92,7 @@ on a ride is now taken from the street itself, and these rules replace rules 2 t
 
 1. Everything is a flat plate with 4 px corners: blue for a place name, white for the rest, yellow (`#ffe27a`) for a fact and only a fact.
 2. Where you ride to is red on white with a bicycle, as on the Dutch cycle signs (`overlay/GoalPlate.tsx`), and the map's mark for it is the same red.
+   The red is brick, `#b23a3a`: the signs' own `#c8102e` was "too stark" (David). It is as readable on white, 5.9:1.
 3. One typeface, Cabin, the one of the street signs. No copper, no cream. The next step is a blue plate with white text; other steps are white plates.
 4. Signs that stand under each other are exactly as wide as each other. The map has a thin white edge and nothing else round it.
 5. No text without a plate under it: the street behind it is never the same twice.

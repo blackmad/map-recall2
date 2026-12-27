@@ -6,7 +6,7 @@
 
 /* ---- The riding screen's plates (hudTheme.ts plateTheme) ---- */
 :root {
-  --plate-white: #ffffff; --plate-red: #c8102e; --plate-yellow: #ffe27a; --plate-black: #111111; --plate-blue-ink: #0a3f8f;
+  --plate-white: #ffffff; --plate-red: #b23a3a; --plate-yellow: #ffe27a; --plate-black: #111111; --plate-blue-ink: #0a3f8f;
   --plate-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .34);
 }
 
