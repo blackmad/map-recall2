@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The wall-material lab page is gone (2026-12-26)
+
+- `material-demo.html` drew the game in a frame on the MapLibre world, which is deleted, so it never got ready and its browser test failed every night. Page, test, bundle and the script that photographed it are removed; the page
+  was never on the site. The coordinator's call, David may want it back: `git log -- public/canal-drive/material-demo.html`.
+- `public/data/wall-materials/assignments.json`, its test and `material-report.html` (the results) stay.
+
 ## The ground count sees the end of a bridge, and red beside its deck (2026-12-26)
 
 - **Why:** two of the nightly ground counts blamed good ground. The thread that repairs the ground asked about both; each rule was changed only as far as its false alarms go.
