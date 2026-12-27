@@ -204,6 +204,18 @@ test('named regression: a name origin takes its turn among the stories (Berlageb
   }
   assert.deepEqual(told, ['origin', facts[0].text, facts[1].text, 'origin', facts[0].text, facts[1].text]);
 
+  // A story about the person the name honours explains it better than the register: the origin follows it (De Clercqstraat).
+  const namesakes = facts.map(fact => ({ ...fact, namesake: true as const }));
+  state = emptyRotationState();
+  const second: string[] = [];
+  for (let visit = 0; visit < 5; visit++) {
+    const story = chooseFact('declercqstraat', namesakes, state)!;
+    const turn = originTurn('declercqstraat', { nameOrigin: origin }, state, story);
+    second.push(turn ? 'origin' : story.fact.text);
+    state = recordShown(state, turn ?? story);
+  }
+  assert.deepEqual(second, [facts[0].text, facts[1].text, 'origin', facts[0].text, facts[1].text]);
+
   // No origin: every turn is a story's.
   assert.equal(originTurn('x', {}, emptyRotationState(), chooseFact('x', facts, emptyRotationState())!), null);
 

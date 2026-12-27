@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Streets tell who they are named after, and busy places have more to say (2026-12-27)
+
+- **Why:** David: "5000 facts sounds low given how many POIs we have", and "can't individual places have multiple?". Counted: 5,102 facts for about 7,460 places, and 4,157 of 4,902 streets had nothing but a line that explains the name.
+- **The people behind the names:** 1,406 streets and bridges without a story have a name line with a birth or death year. 1,014 of those people have a Wikipedia article, matched by both years so that a namesake cannot slip in. One to three stories each, English and Dutch: 1,508 in all. Streets of one person share them out, so the Marnixstraat and its side streets differ where there is enough to tell.
+- **More for places that had a few:** 445 streets, bridges, waters, landmarks and buildings whose article is long for the stories it had: 1,025 more.
+- **The story first:** the card of a street used to open with the register's record of the person ("man of letters, one of the leading figures of the 'Réveil'"). A story about that person (`namesake`) explains the name as well, so it comes first; the record takes its turn after the stories (`originTurn`).
+- **Read again:** a second reader compared every story with its passage and corrected 462 (about 1 in 6): a mistranslation, a claim the source makes weaker, a sentence nobody could follow, a fact that is wrong in the article itself. Batches where a reader found few were read once more, and more turned up each time (2 became 9 in the first).
+- **Now:** 7,672 facts; 1,789 of 4,902 streets have a story (745 before), 1,145 have two or more.
+- **Squares and parks:** the Dam, Leidseplein, Spui, Rembrandtplein, Vondelpark and 27 others had stories under the square's own id, while the ride asks for the street of that name. `streetPlaces.ts` joins them (`alsoFor`); 80 stories came to light.
+- **Ids:** a street without an entry in the extract is known by its name (`routeCardId`, `street-knowledge:<name>`), and its facts carry that id. `test:facts-edit` fails for a street, water or bridge whose card would never ask for them.
+- **Corrected:** the Rembrandt statue does not sit on a chest; that was the sculptor's first design.
+- **Cost:** `ride-facts.en.json` is 560 kB compressed (367 before), the Dutch one 1,060 kB (687), loaded beside the ride.
+
 ## Every trivia fact makes sense without its article (2026-12-27)
 
 - **Why:** David asked "what does this mean?" about Leidsegracht 106: "This corner acts as a bookend: during rebuilding, the equally shaky house at number 104 was hung from it". The checks so far asked if a fact was true, never if a visitor could follow it.

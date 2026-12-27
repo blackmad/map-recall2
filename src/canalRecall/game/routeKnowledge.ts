@@ -175,6 +175,10 @@ export function streetCardWithRotatedFact(
  * 26 Dec 2026). The origin now takes a turn like any story: first of all,
  * because it makes the name stick, and again once every story has been told
  * more recently than the origin was.
+ *
+ * A story about the person the street is named after explains the name too, and
+ * better than the register's record of offices ("man of letters, one of the
+ * leading figures of the 'Réveil'"): those come first, the origin after them.
  */
 export function originTurn(
   noticeId: string,
@@ -186,7 +190,7 @@ export function originTurn(
   if (!text) return null;
   const key = factKey(noticeId, { text });
   const toldAt = rotation.history[key];
-  const due = toldAt === undefined || (story.repeat && toldAt < rotation.history[story.key]);
+  const due = toldAt === undefined ? !story.fact.namesake || story.repeat : (story.repeat && toldAt < rotation.history[story.key]);
   return due ? { key, fact: { kind: 'naming' } } : null;
 }
 

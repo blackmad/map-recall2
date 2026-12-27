@@ -577,8 +577,9 @@ Free for Antigravity:
 - The closed card on a phone, or on a window under about 1,000 pixels, shows three or four lines, and the opening line (what the place is) takes most of them, so the story is cut off. The card that grows upwards ("Make the UI consistent") must show it whole; else put the story first.
 - The "more" button for the 189 longer stories (`rideMore.ts`, `rideMoreLoader`) is not on the card yet; same work.
 - The Dutch opening lines (`openingNl`) are still the articles' own first sentences.
-- 482 Amsterdam places still have one story; their Wikipedia articles have no more to give (HISTORY "Second and third stories"). They need another source, see above. Most passed: Waalseilandgracht, Spiegelgracht, Huiszittenbrug, Sarphatipark.
-- The 90 parks and squares with facts are known by ids of `all.json`, which no card uses, so their facts seem to show only on the neighbourhood pages. Check, then join them to the park and square cards.
+- 3,113 of 4,902 streets still have only their name line. About 390 are named after a person without an article found by birth and death year; the rest after places, ships, birds, plants and trades, whose articles could be read the same way (HISTORY "Streets tell who they are named after").
+- Wikipedia's lists of Amsterdam streets, bridges and parks hold articles the extract does not know. Compare the lists with the facts and read the rest.
+- About 55 parks, markets and squares with facts are not the name of a street (Amsterdamse Bos, Beatrixpark, Museumplein, Bloemenmarkt, Albert Cuypmarkt), so no card of the ride asks for them: they need a card of their own.
 - Rotterdam, Den Haag and Utrecht facts come from the same writer and have not had the editor's pass.
 
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
