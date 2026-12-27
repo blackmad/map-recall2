@@ -200,8 +200,8 @@ export function readFrontWall(id: string, seen: FrontWall, seed: string, t: Wall
   const row = readPandWall(id, seed, t), list = seen.brick ? t.swatches[seen.brick] : undefined;
   if (row && row.family === seen.brick) return row;
   if (seen.brick && list?.length) return { hex: list[Math.floor(mixedHash01(seed, 'swatch:') * list.length)], family: seen.brick, painted: false, source: 'run-family' };
-  // `painted: false` keeps the house's own window cells: the smooth cells exist for one plain window only.
-  return { hex: seen.hex, family: wallFamilyOf(rgbOf(seen.hex)), painted: false, source: 'measured' };
+  // Plaster and stone take the smooth cells: on brick cells a cream front read as yellow brick (Sarphatistraat, 2026-12-27).
+  return { hex: seen.hex, family: wallFamilyOf(rgbOf(seen.hex)), painted: seen.painted, source: 'measured' };
 }
 /** A pand's own measured wall (16-digit BAG id, with or without the NL.IMBAG.Pand. prefix), or null. */
 export function measuredPandWall(id: string, t: WallFamilyTable = T): FamilyDraw | null {

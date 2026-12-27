@@ -11,6 +11,8 @@
   15 % of all the building front riders see. A wall somebody described or measured for that house keeps its colour, and so does a brick row read before.
 - **How far to trust it:** walls that are not plain brick were read twice, the second time blind; the two that disagreed by more than a shade are left as they were. The first round photographed narrow houses at a slant, and some readings were
   the house next door: 2,357 were photographed again from right in front (`front-photos.ts --straight`).
+- **Plaster is smooth:** the readings kept the house's brick cells at first, and a cream front on the Sarphatistraat came out as yellow brick in a game picture. White, cream, grey and green walls of before 1906 take the smooth cells now
+  (one plain window style), and cream is nearer white than the concrete of the estates. Fronts of 1906-1944 have no smooth cells and stay painted brick.
 - **Offices** already read keep their windows, but a panel or plaster colour read twice wins, and such a wall is no longer drawn as a curtain of glass.
 - **Also:** drawing the game without a browser (`node-frame.ts`) had stopped working when pictures on phones began to be let go: its stand-in for the ground lacked `pixels`.
 ## The pavement reaches the quay beside a bridge (2026-12-26)

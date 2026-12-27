@@ -461,6 +461,23 @@
     return parsed;
   }
 
+  // src/canalRecall/look/postwarWalls.ts
+  var POSTWAR_WALLS = {
+    B: { hex: "#7b6050", painted: false, what: "brown brick" },
+    R: { hex: "#945543", painted: false, what: "red or orange brick" },
+    Y: { hex: "#b39d7a", painted: false, what: "yellow or buff brick" },
+    D: { hex: "#574b46", painted: false, what: "dark or purple-brown brick" },
+    g: { hex: "#857a6c", painted: false, what: "grey-brown brick" },
+    P: { hex: "#e4e2dc", painted: true, what: "painted, rendered or white panel" },
+    C: { hex: "#cfc6b2", painted: true, what: "concrete or cream" },
+    K: { hex: "#54585c", painted: false, what: "anthracite brick or cladding" },
+    G: { hex: "#8fa58c", painted: true, what: "sage green render or boards" },
+    T: { hex: "#94714f", painted: true, what: "timber boards" }
+  };
+
+  // src/canalRecall/look/frontWalls.ts
+  var FRONT_WALLS = { ...POSTWAR_WALLS, C: { hex: "#d6d1c5", painted: true, what: "cream plaster, pale stone or concrete" }, S: { hex: "#9b9b97", painted: true, what: "grey render, stone or metal panel" } };
+
   // src/canalRecall/houseLine/statedHouses.ts
   var held = globalThis;
   function offerStatedHouses(lookup) {

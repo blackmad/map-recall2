@@ -20,8 +20,9 @@ export function frontWallsOn(): boolean {
   try { return (new URLSearchParams(g.location?.search ?? '').get('frontWalls') ?? g.process?.env?.FRONT_WALLS) !== '0'; } catch { return true; }
 }
 
-/** The post-war codes, and the grey ones that brick estates never needed: cement render, grey stone, bare metal panels. */
-export const FRONT_WALLS = { ...POSTWAR_WALLS, S: { hex: '#9b9b97', painted: true, what: 'grey render, stone or metal panel' } } as const;
+/** The post-war codes, with grey for cement render, grey stone and bare panels, which brick estates never needed, and a cream closer to
+ *  white: the concrete of the estates came out sand yellow on a plastered canal front (Sarphatistraat, 2026-12-27). */
+export const FRONT_WALLS = { ...POSTWAR_WALLS, C: { hex: '#d6d1c5', painted: true, what: 'cream plaster, pale stone or concrete' }, S: { hex: '#9b9b97', painted: true, what: 'grey render, stone or metal panel' } } as const;
 export type FrontCode = keyof typeof FRONT_WALLS;
 export const isFrontCode = (code: string): code is FrontCode => Object.prototype.hasOwnProperty.call(FRONT_WALLS, code);
 
