@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## The phone test compares the views (2026-12-26)
+
+- **Why:** a low camera behind the bike is to become the start on phones, but only if it rides no worse than the high one (rule agreed before measuring: share of slow frames and longest stall).
+- **What:** "Compare the views" in `phone-test`: high, low, through the rider's eyes, high again, 25 s each at a rider's speed (`VIEWS` in `phoneTest/model.ts`). The second high ride shows how much a warm phone slows down. Compare `dprEnd` too: a picture made coarser to keep pace is a loss.
+
+## Shorter frames on phones (2026-12-27)
+
+David rode the stutter test on his iPhone (27 Dec): no crash, but 23 frames a second and 31 to 38 pauses in 25 s; with one pixel a point 31 frames and 15 pauses. Our own work took 14 ms of a 30 ms frame.
+- **Free Ride sorted every street name of the city in every frame.** `_freeRideLabelCandidates` made a new empty map each time, which `StreetLabelCandidates` read as changed knowledge. Now one map for good (`freeRideLabels.test.ts`).
+- **Names on the map:** the canvas is measured once a frame, not once a name; the address is read once; a point more than a screen outside the view asks no ground height. With the fix above the names cost about a third of what they did a frame (Chromium, 22 s ride).
+- **One sharpness for the ride on phones:** one pixel a point, never stepped. Before, 1.25 fell to 0.75 within 20 s, with a pause at each step (up to 319 ms on the iPhone), and the coarser picture was no faster. Shadows may still be switched off, which rebuilds nothing.
+- **The lizards at the Leidseplein** find their shared corners by number instead of by text (a third of their build time saved, same mesh), and street objects off the screen are no longer drawn (the lizards alone are 55,000 triangles).
+- **The phone test** ("It stutters: find out why") now stands still twice and draws the view without each part in turn (`phoneTest/parts.ts`), because most of the iPhone's time had no name: Safari has no timer for the graphics chip.
+- **Found on the way:** `check:bundles-fresh` skipped the four bundles built by `esbuild-ride-bundle.mjs`, so a stale `game-presentation.bundle.js` passed. It covers them now.
+
+## Quay stones lie on top of the pavement beside a peak too (2026-12-27)
+
+- **Found:** `check:quay-coping`, square 0_0: 12 m of stone edge under the pavement (limit 10), among others below the railway bridge near Centraal (52.37710, 4.90126).
+- **Cause:** at each point the stone took the highest pavement within a quarter of a metre along the shore, while the points it is drawn between stand half a metre to two metres apart. A pavement that is highest between two of them, or
+  just past the last one, lay up to a few centimetres over the stone.
+- **Repair** (`water.ts` `overStone`): between two points the pavement is asked for every 12 cm, and the stone is raised at both ends by what stands over the straight line between them, no more. Looking half a metre to both
+  sides at every point (the first version) also lifted the stone off a sloping bank: 15 cm and more at the Geert Geertsenbrug. Square 0_0 goes from 12 m to 7 m; what is left is a step near the 40 cm a stone may rise at most, and paving a few centimetres over the stone in single spots. Pavement strips along house fronts also stop 60 cm short of a quay (`frontStrips.ts` `QUAY_M`).
 ## A What's New trailer, October against today (2026-12-26)
 
 - **Why:** David: "maybe we should make a whats new trailer that highlights changes since we cut the first trailer". First cut shown to David the same day; not on the site yet.
@@ -186,8 +208,8 @@
   land, 8 to 12 cm under the pavement.
 - **Fix** (`frontStrips.ts`, `npm run build:front-strips`): from every pavement edge that borders on nothing surveyed it looks outwards; where a building stands within 4 m with nothing in between, the
   pavement runs on to it and 30 cm under the wall. The strip shares the pavement's own edge points, so no seam opens, and it drapes on the ground, so a front that lies lower stays lower.
-- **Citywide:** 47,946 strips in 249 squares, 365 km of fronts, 59 ha; 1 MB more road data. A yard wider than 4 m stays a yard, and so does a bank (more than 12 cm of
-  height per metre). Nothing is laid over water or under a viaduct.
+- **Citywide:** 47,907 strips in 249 squares, 364 km of fronts, 59 ha; 1 MB more road data. A yard wider than 4 m stays a yard, and so does a bank (more than 12 cm of
+  height per metre). Nothing is laid over water, within 60 cm of a quay (its stone edge lies there: square 0_0, 52.37595, 4.90079) or under a viaduct.
 - **Order after new survey data:** build:pavement-gaps, build:front-strips, build:flush-verges, build:road-tips, build:paths-through, build:overhangs. `check:front-strips` fails when strips are open again.
 - `writeRoadPieces` looked every new piece up in the whole list of paving looks; with 48,000 pieces that took minutes, so it goes by key now.
 
@@ -1731,7 +1753,6 @@ paving left of the handlebar, and a thin crack crossed the edge.
 - **Cost:** no triangles, texture, download or worker job. On an M4 Pro 0.5-0.6 ms when rooms fill all of 1600 x 1000 pixels (the room code alone, blended so nothing is skipped); a street view
   gives them a few per cent of that. Not timed on a phone, which draws none. Rides through the centre on that Mac, first person: 54.2 frames a second with rooms, 53.6 without
   (18.2 ms median both); a repeat with rooms gave 51.9 and one 735 ms stall nobody traced. Three more rides overlapped other jobs. No crash in six.
-
 
 ## 2026-12-26: Every tool page on What's New, in one look
 

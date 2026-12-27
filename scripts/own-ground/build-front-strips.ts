@@ -36,18 +36,18 @@ for (const [extract, list] of [['parks-v1', 'surfaces'], ['courtyards-v1', 'area
   for (const a of readGz<Record<string, { r: number[][] }[]>>(`${ROOT}/${extract}/cells/${f}`)[list] ?? []) { const rings = usable(a.r.map(decode)); if (rings.length) other.push(rings); }
 }
 // The canals: a house that stands in the water has no yard.
-const WATER = `${ROOT}/elevation-v1`, frame = JSON.parse(readFileSync(`${WATER}/index.json`, 'utf8')) as { origin: P; metresPerDegree: P; cellSizeM: number; quantization: { xy: number } };
+const canals: P[][][] = [], WATER = `${ROOT}/elevation-v1`, frame = JSON.parse(readFileSync(`${WATER}/index.json`, 'utf8')) as { origin: P; metresPerDegree: P; cellSizeM: number; quantization: { xy: number } };
 for (const f of readdirSync(`${WATER}/cells`).filter(q => q.endsWith('.json'))) {
   const { cell, water } = JSON.parse(readFileSync(`${WATER}/cells/${f}`, 'utf8')) as { cell: P; water: number[][][] };
   const at = (r: number[]) => { const out: P[] = []; for (let i = 0; i + 1 < r.length; i += 2) out.push(dm(...[0, 1].map(k => frame.origin[k] + (cell[k] * frame.cellSizeM + r[i + k] * frame.quantization.xy) / frame.metresPerDegree[k]) as P)); return out; };
-  for (const w of water) { const rings = usable(w.map(at)); if (rings.length) other.push(rings); }
+  for (const w of water) { const rings = usable(w.map(at)); if (rings.length) canals.push(rings); }
 }
 const { files, cells: before } = readRoadCells(dir);
 // Square by square, with what lies round it: the whole city at once is mostly waiting for memory.
 type Box = [number, number, number, number];
 const NEAR_DM = 60, boxOf = (rings: readonly (readonly P[])[]): Box => { const b: Box = [Infinity, Infinity, -Infinity, -Infinity]; for (const [x, y] of rings[0]) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); } return b; };
 const over = (a: Box, b: Box) => a[0] - NEAR_DM < b[2] && a[2] + NEAR_DM > b[0] && a[1] - NEAR_DM < b[3] && a[3] + NEAR_DM > b[1];
-const boxed = (l: P[][][]) => l.map(rings => ({ rings, b: boxOf(rings) })), builtBoxes = boxed(buildings), otherBoxes = boxed(other);
+const boxed = (l: P[][][]) => l.map(rings => ({ rings, b: boxOf(rings) })), builtBoxes = boxed(buildings), otherBoxes = boxed(other), canalBoxes = boxed(canals);
 // The land's height round a square. A fresh store now and then: one keeps every height tile it has read.
 const read = async (f: string) => { const b = readFileSync(`${ROOT}/${f}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 let store: GroundStore | null = null;
@@ -64,7 +64,7 @@ async function lay(before: readonly RoadCell[]) {
     if (!cell.surfaces.length) continue;
     const near = before.flatMap((c, j) => (j !== i && over(all[i], all[j]) ? [{ ...c, surfaces: c.surfaces.filter((_, k) => over(all[i], roads[j][k])) }] : []));
     const of = (l: typeof builtBoxes) => l.filter(q => over(all[i], q.b)).map(q => q.rings), ground = await groundOf(i, all[i]);
-    strips.push(...frontStrips([cell, ...near], of(builtBoxes), of(otherBoxes), ground).map(s => ({ ...s, cell: i })));
+    strips.push(...frontStrips([cell, ...near], of(builtBoxes), of(otherBoxes), ground, of(canalBoxes)).map(s => ({ ...s, cell: i })));
   }
   return { strips, ...paveFronts(before, strips) };
 }

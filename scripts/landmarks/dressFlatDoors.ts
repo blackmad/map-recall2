@@ -34,6 +34,12 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'looiersgracht-70': {doors: 'panels', basements: 'leave', as: [{at: [7.31, 10], look: 'panels', leaves: 2}]},
   // steel and glass doors in the terrace fronts, the others are closed; the door in the glass corner is one dark pane between the bars drawn round it
   'louise-wentstraat-230': {doors: 'panels', basements: 'leave', as: [{at: [11.96, -68.74], look: 'leave'}, {at: [-36.38, 10.05], look: 'glass'}, {at: [3.43, 16.04], look: 'glass'}, {at: [29.34, -9.67], look: 'glass'}]},
+  // the board at the foot of the glazed green doors, two doors on the street and one behind (photos of 2025)
+  'bitterzoet': {doors: 'leave', basements: 'leave'},
+  // black doors and cellar doors that have their two panels a leaf; the double door up the steps of the white house is still bare
+  'nieuwe-herengracht-93-143': {doors: 'panels', basements: 'leave', as: [{at: [7.19, 11.41], look: 'panels'}]},
+  // black doors between white posts and the workshop's gates have their panels; two on the side fronts are bare
+  'marinekazerne-kattenburgerstraat': {doors: 'panels', basements: 'leave'},
   // the glazed shop door under the arched light on the corner
   'nieuwe-spiegelstraat-46-52': {doors: 'glass', basements: 'leave'},
   // the panelled door on the side street; barred cellar lights

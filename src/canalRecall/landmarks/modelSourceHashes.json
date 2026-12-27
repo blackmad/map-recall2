@@ -1,5 +1,5 @@
 {
-  "toolchain": "5d16e8a8d7d78d10122dddbb47d375f45000cc335439919ac343e2f2cb76ab2d",
+  "toolchain": "adfe48f8f62b4e62594f5d0b5a3c255a9a622ce1a850e7ce25e4f61e9aec2e89",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -844,7 +844,7 @@
     "mar-46-56": "e6256bebf75baa67d052ad662ef34233041f1b22d741f40050e7b2f7cf1a25f2",
     "mar-78-82": "a262ff9cc5ccb84473b8cec5abbd19e6bdf466df9130a936abfa5b1909f74a51",
     "maranathakerk": "9c18f9dfc879338937f01475ee227f46c14dbb1ad2b1dfc74f44d8b33772c80f",
-    "marinekazerne-kattenburgerstraat": "107d1dfd5c9e9fb58f3be6b585be1bc4440b58c88b5d864d722fc0e5e83e04ed",
+    "marinekazerne-kattenburgerstraat": "1f8018020eeac68441f1b2fcb0c1e859e6dd37e45273b8725c6ee50a0e23f10c",
     "marnixbad": "d6d863bae01ef1682ff8fd60ef0cebd283de76efca738a7e92d1fa3bb37e18ae",
     "marnixstraat-1980": "06237a5df43ad08960f3877ecc42bbb8be1f322865cf64a4414663a8ee76caa0",
     "marnixstraat-1994-noord": "78d3db15c29509f4ec23116435d8432b205e82deab6fbb7008b638c50c4c815e",
@@ -993,7 +993,7 @@
     "nieuwe-herengracht-18": "76e1c45877c52361fefe986947010ab81715e682d78ae06fa5c2b4eb5f3a471b",
     "nieuwe-herengracht-181-235": "e5dbb131346eeae848e39a68b576773af6376b6c5c2298420d359b813204caec",
     "nieuwe-herengracht-20": "e13c7d79cf93a964e55018f4b247a9507df958c7702f40017ab16cee78ebf967",
-    "nieuwe-herengracht-93-143": "9dfacf68f41c04c907681e7c74b8edd29e358a274e31dbdbd78961a6212285b7",
+    "nieuwe-herengracht-93-143": "30294dd8fe027007201f8b62ebb556ce692b942e62d099ad1c6d4c5bbc205a13",
     "nieuwe-hoogstraat-1-13": "528eb8044d97d3cfcb6f4318c874eceb171920ec4b351adc83df6f547c7b9598",
     "nieuwe-hoogstraat-15-23": "95f0647ca88ad5315c3542fcfb684fc8c4d089a6488d539df94a3096d66c6580",
     "nieuwe-hoogstraat-22-26": "d640b891360e168e4a3a326a3af07f43a59ed9a62dfa1acdc3f63701741c148b",
@@ -1006,7 +1006,7 @@
     "nieuwe-spiegelstraat-26-32": "1be791aaec2d8c655a25488dd0a4165ed6a9bfc2fb50b06d714e658593545914",
     "nieuwe-spiegelstraat-34-44": "2abacc565320425c9c15c249cd81dd2193c80cee5cf933d27897274ecf4eb05a",
     "nieuwe-spiegelstraat-37-45": "29086edc8f8f554e3845ffcb1f124e50b13ba8c45271bb47588d911b11c98988",
-    "nieuwe-spiegelstraat-46-52": "1aab6236e5cfe08c11ff962fd0a91783d9ce7a271de86e62f59dbf3df5468178",
+    "nieuwe-spiegelstraat-46-52": "a4c0698b94c77e692098dd951e97548e416ab2431d758fa6732a1b7546492ba2",
     "nieuwe-spiegelstraat-47-55": "b3d08d0b18d414a9d9563eaf865fc1c075b45dae70f57d370403b32b20266247",
     "nieuwe-spiegelstraat-54-58": "25ca80fad715eebe622cbd0335161fc3acf30d408a6eb7c78f92779a553df223",
     "nieuwe-spiegelstraat-57-67": "0bdfbc23fbb7fdf74d11fdb4bc775f71ee7b91d52317cbebbec7261915162282",
