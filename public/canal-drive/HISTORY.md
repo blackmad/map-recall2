@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## Drawn pictures for bridges, canals, squares, parks and 740 streets (2026-12-27)
+
+- **What:** the second run of `scripts/place-pictures/build.ts`, for everything that keeps a square of ground. Looked over on contact sheets; no picture was left out by eye.
+- **Left out:** the IJmeer comes out empty (open water, no edge in reach). Streets that got a story after the run began keep their photo; see TODO.
 ## Phones redraw the sun's shadows at most twice a second (2026-12-27)
 
 - **Why:** David: "buildings look flatter on iphone". On the iPhone, shadows all the way gave 33 frames a second and 22 pauses (27 Dec), so they could not stay on.

@@ -19,7 +19,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 - **The painted arrow** (HISTORY "An arrow on the road shows which way you go"): it is for the turn buttons only. Riding with the stick or the keys has none, nor has the boat. In `test:street-follow` 1 arrow in 166
   is not kept, where short ways of a junction lie within a few metres (Stadhouderskade, 52.3578, 4.8893).
-- **Place pictures:** bridges, canals, streets, squares and parks (about 1,360) show their photo until their picture is drawn. `node --import tsx scripts/place-pictures/build.ts --kind=bridge,water,street,park,square --part=1/2` (19 s each, it goes on where it stopped), look at them, then `--publish`.
+- **Straight on unless you press** (David, 27 Dec): on a phone nothing says that the bike goes straight on when no turn is pressed, and he does not love stopping at every crossing. Show him two or three drawn ways before building one.
+- **Place pictures:** about 1,150 streets whose story is newer than the last run show their photo, or no picture. `node --import tsx scripts/place-pictures/build.ts --kind=street --part=1/2` and `2/2` (9 s each, it goes on where it stopped), look at them, then `--publish`. New stories for new places need the same.
 
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
 
