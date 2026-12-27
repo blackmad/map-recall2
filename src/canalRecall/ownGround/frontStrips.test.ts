@@ -42,6 +42,12 @@ test('nothing over water or under a bridge behind the pavement, also past an all
   assert.equal(paved([], surface('carriage', box(50, 41, 70, 200), { h: 1 })), 0, 'a deck that starts just behind the front');
 });
 
+test('a strip ends short of a quay: the stone edge lies there', () => {
+  const house = [[box(0, 40, 200, 140)]], strips = (x: number) => frontStrips([street], house, [], () => 0, [[box(x, -100, x + 200, 200)]]).length;
+  assert.equal(strips(203), 1, 'it ends short of the quay');
+  assert.equal(strips(215), 1);
+});
+
 test('a second run adds nothing', () => {
   const houses = [[box(0, 40, 200, 140)]], { cells, made } = paveFronts([street], frontStrips([street], houses, []));
   assert.equal(made.length, 1);

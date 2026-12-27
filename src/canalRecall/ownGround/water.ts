@@ -292,7 +292,8 @@ function cornersInland(pts: readonly Vec2[]): Vec2[] {
 }
 
 /** Where the coping asks what lies under it: along the shore (m) and across its width (a share of it). */
-const COPING_ALONG_M = [-0.25, 0, 0.25], COPING_ACROSS = [0.1, 0.5, 1];
+/** Along the shore as far as the next point that is asked (half a metre): with a quarter, a paving that stood highest between two points lay over the stone (52.377, 4.901). */
+const COPING_ALONG_M = [-0.5, -0.25, 0, 0.25, 0.5], COPING_ACROSS = [0.1, 0.5, 1];
 /** How far (m) the coping's inland edge goes down under a green that lies on it: the stone draws over what is level with it (gameGround.ts OFFSET), so a level one would show through the grass from some metres off. */
 const COPING_SUNK_M = 0.15;
 /** Two pieces of coping meet in one mitred corner up to this turn (the cosine of half of it). */
