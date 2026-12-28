@@ -1,0 +1,20 @@
+{
+ "pic": "2026-12-28-middenweg-gables-after",
+ "sha": "12380692725bc13c",
+ "at": "52.35412,4.92980,15",
+ "photo": "2025, 5 m away",
+ "faults": [
+  {
+   "kind": "strip",
+   "where": "brick apartment block with balconies (Primera and garage) (48-82 % from the left)",
+   "what": "plain grey panel around the house door left of Primera",
+   "answer": "fixed: the shop of Primera takes the whole front, no door there"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "thin overhead wire ends in mid-air in front of the brick facades",
+   "answer": "not a fault: the span wire of the street lamp is fixed to the house wall"
+  }
+ ]
+}
