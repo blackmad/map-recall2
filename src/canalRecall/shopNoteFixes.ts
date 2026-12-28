@@ -5,6 +5,7 @@
 
 import { NO_ROW_FIXES } from './shopNoteFixesNoRow.js';
 import { FIVE_STREETS_FIXES } from './shopNoteFixesFiveStreets.js';
+import { MIDDENWEG_FIXES } from './shopNoteFixesMiddenweg.js';
 import { SOUVENIR_FIXES } from './shopNoteFixesSouvenir.js';
 import { PHOTO_NAME_FIXES } from './shopNoteFixesPhotoNames.js';
 import { PHOTO_NAME_FIXES_2 } from './shopNoteFixesPhotoNames2.js';
@@ -704,7 +705,7 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'picture-20261226', place: 'Haarlemmerdijk 31', pand: P('012167794'), why: 'Street photo July 2025: "Pure Ink, Tattoo & Art" on the board and the glass; Six and Sons is gone from OpenStreetMap, whose street was gone over in October 2026',
     row: { template: 'tattoo', word: 'PURE INK' } },
   ...NO_ROW_FIXES,
-  ...FIVE_STREETS_FIXES,
+  ...FIVE_STREETS_FIXES, ...MIDDENWEG_FIXES,
   ...SOUVENIR_FIXES,
   // Lane photo-names (2026-12-26): names read from street photos that a newer listing backs.
   ...PHOTO_NAME_FIXES,

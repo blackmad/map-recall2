@@ -602,18 +602,6 @@
       "approved": "2026-12-17",
       "note": "citywide flip (David approved the pilot 2026-12-17)"
     },
-    "chunk-face-middenweg-23-45": {
-      "mode": "open",
-      "kind": "shop-row",
-      "approved": "2026-12-17",
-      "note": "citywide flip (David approved the pilot 2026-12-17)"
-    },
-    "chunk-face-middenweg-32-38": {
-      "mode": "open",
-      "kind": "shop-row",
-      "approved": "2026-12-17",
-      "note": "citywide flip (David approved the pilot 2026-12-17)"
-    },
     "chunk-face-molukken-35-67-r1": {
       "mode": "open",
       "kind": "shop-row",
@@ -4153,6 +4141,51 @@
       "kind": "shop-row",
       "why": "Hand-built row Ceintuurbaan 235-249: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
       "approved": "2026-12-26"
+    },
+    "mid-14-30": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Middenweg 14 to 30: one open bay per shop. David's standing yes to live shop fronts where the tenant is known (2026-12-28).",
+      "approved": "2026-12-28"
+    },
+    "mid-32-42": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Middenweg 32 to 42: one open bay per shop. David's standing yes to live shop fronts where the tenant is known (2026-12-28).",
+      "approved": "2026-12-28"
+    },
+    "mid-44-54": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Middenweg 44 to 54: one open bay per shop. David's standing yes to live shop fronts where the tenant is known (2026-12-28).",
+      "approved": "2026-12-28"
+    },
+    "mid-3-17": {
+      "drawnAs": {
+        "0363100012237095": "w278611017"
+      },
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Middenweg 3 to 17: one open bay per shop. David's standing yes to live shop fronts where the tenant is known (2026-12-28).",
+      "approved": "2026-12-28"
+    },
+    "mid-19-31": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Middenweg 19 to 31: one open bay per shop. David's standing yes to live shop fronts where the tenant is known (2026-12-28).",
+      "approved": "2026-12-28"
+    },
+    "mid-33-51": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Middenweg 33 to 51: one open bay per shop. David's standing yes to live shop fronts where the tenant is known (2026-12-28).",
+      "approved": "2026-12-28"
+    },
+    "mid-53-57": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Middenweg 53 to 57: one open bay per shop. David's standing yes to live shop fronts where the tenant is known (2026-12-28).",
+      "approved": "2026-12-28"
     },
     "cei-240-254": {
       "mode": "open",

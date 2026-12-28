@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Low hand-made buildings load from 600 m, and the 338 canal houses ride level (2026-12-28)
+
+- **Why:** on David's Mac the 338 canal houses gave more frames over 25 ms than main in six of six pairs of rides (561 against 498 a minute). They were not heavy one by one: nearly every model arrived
+  between 500 and 1000 m, and the slow frames went up with the time spent reading arrivals.
+- **Tried, no gain:** `?landmarkScreen=1` on a desktop, the phone rule that leaves models beside the picture unloaded (three pairs).
+- **Now** a building up to 22 m high loads from 600 m (`modelReachM`, landmarkResidency.ts); towers, tall offices, models of unknown height and every view from the air keep the full reach.
+  `?landmarkLowReach=0` is the old way. Two long canal views with and without it show no difference.
+- **Measured,** three pairs on the Mac against main 14c2367bb: over 25 ms 395 against 407 a minute, over 34 ms 40 against 57, mean frame 16.91 against 17.17 ms. Main there did not have PR 893 yet.
+- **Phone-sized Chromium,** before the shorter reach: 3 MB more graphics, equal peaks.
+
 ## Hand-made buildings are one draw again (2026-12-25)
 
 Eight rides on David's Mac (Prinsengracht and Keizersgracht, 3.3 km) with and without the 338 new houses below: 984 against 634 frames a minute
@@ -73,6 +83,12 @@ Ride note 3b59f783 (David, Beursstraat): "these tops look way too flat". Beursst
 - The random bracket belt and gutter no longer cross a front the roof crowns (`roofs/crownOnWall.ts`).
 - Count: `npx tsx scripts/audit-rear-crowns.ts` prints the through-lots and the street fronts without a full crown. Pinned in
   `streetGableEnds.test.ts` with both houses' outlines.
+
+## Source archive: only what cannot be made again goes to GitHub (2026-12-26)
+
+- **Checked:** the copy of `map-recall2-source-data` on the SSD lacks 95,446 of 191,071 objects (71,125 current files, 10.2 GB, are only on GitHub), and the SSD has no backup. So the repository stays.
+- **David's choice:** no more bulky data that can be made again. Verdicts, labels, notes, manifests and web originals are pushed; panoramas, crops, strips and downloads stay on the SSD. The rule is in
+  `docs/landmark-building-recipe.md`, with pointers in `CLAUDE.md`, START-HERE, the lane rules, the house line and the buurt generator. The last 4.3 GB of ring-survey strips stay off GitHub.
 ## An arriving hand-made model costs less (2026-12-26)
 
 - **Why:** a ride past the 338 waiting canal houses (PR 776) gave 12 % more frames over 25 ms on David's Mac. The new models are not heavier than the old ones; there are more of them, and every arrival had a price.
@@ -82,6 +98,14 @@ Ride note 3b59f783 (David, Beursstraat): "these tops look way too flat". Beursst
 - **Reading** the arriving model faster was built here too; PR 972 brought its own version to main first, and that one is kept.
 - On David's Mac, three rides each of main and of the waiting houses with this change: frames over 25 ms a minute 520 and 513, over 34 ms 131 and 90, over 50 ms 42 and 30. Level, not proven faster: the rides
   vary a lot. Reading fell from 1,793 to 1,078 ms a ride with more models read. Phones not measured.
+## The Middenweg's shopping stretch, house by house (2026-12-28)
+
+- **What:** David asked whether the Middenweg was modelled as a shopping street. It was not: two block faces (23-45 and 32-38) and generated fronts for the rest. Now the 45 houses from the Ringdijk to the tram stop (3-57, and 14-52 with the corner house of 1969) are
+  seven hand-made rows (`mid-*`, `middenweg-builder.ts`), read from street photos, with live shops. The Rechthuis (6-12) had its model already. The two block faces are taken down; their intents stay as the record of what was read.
+- **Shops:** `shopNoteFixesMiddenweg.ts` corrects 13 tenants. Number 20 is drawn as an empty shop to let; number 5 is a bicycle shop whose name we don't know. **A guess:** the front of Dille & Kamille at 13-17, boarded up on the photo of June 2025.
+- **Round windows** drew white splinters across the glass in the game: a pane with a curved edge is cut into triangles there. `rounded` keeps the hole square and fills its upper corners with brick behind a white ring.
+- **Traps:** pand 236303 (no. 57) wraps the corner and needs its Hogeweg front; the yards lie lower than the street, so the foundations go to -2.1 m (`dug`); a white cottage gable counts as a window in the openings check, ochre plaster does not;
+  two rows that meet need the same end point, or a dark slit stays between them (9 and 11). Brown reads mustard in the game unless it is greyer than on the photo.
 
 ## Phones let go of painted signs, spare map sheets and the hand-made buildings' shapes (2026-12-28)
 

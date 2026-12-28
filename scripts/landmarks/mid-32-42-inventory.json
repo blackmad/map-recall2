@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "mid-32-42",
+ "pand": "0363100012162622",
+ "brief": "scripts/landmarks/middenweg-builder.ts",
+ "signature": [
+  "white-stripes",
+  "white-stone-blocks",
+  "corner-turret",
+  "street-gables",
+  "white-cottage",
+  "white-hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 48,
+   "lengthM": 36.0,
+   "centre": [
+    4.9295632,
+    52.3542345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_02496",
+   "capturedAt": "2025-06-20T08:41:46Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stone-blocks",
+     "kind": "other",
+     "where": "white key stones and corner blocks over the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "corner-turret",
+     "kind": "other",
+     "where": "slate roof with a round light on the cut-off corner",
+     "approxSizeM": [
+      2.1,
+      3.3
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "white-edged gable of the old pharmacy with two pinnacles",
+     "approxSizeM": [
+      5.8,
+      4
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-cottage",
+     "kind": "other",
+     "where": "low white house with a pointed gable and a strip of red tiles",
+     "approxSizeM": [
+      5.9,
+      10.5
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02496",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

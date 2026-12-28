@@ -13022,6 +13022,34 @@
     },
     {
       "at": [
+        4.929856,
+        52.35399
+      ],
+      "bearing": 316.9,
+      "bottom": 5.5,
+      "date": "2025-06-20",
+      "height": 7,
+      "id": "mid-44-54",
+      "photo": "recording_2025-06-20_08-09-45_03054",
+      "what": "the side wall of no. 44 beside the cut-off corner: plain brick with yellow bands over the hairdresser",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.929994,
+        52.353602
+      ],
+      "bearing": 226.9,
+      "bottom": 0,
+      "date": "2023-01-02",
+      "height": 13.3,
+      "id": "mid-44-54",
+      "photo": "TMX7316010203-002908_pano_0003_000011",
+      "what": "the end wall of the 1969 corner block on the Kamerlingh Onneslaan: plain pale brick over its full height",
+      "width": 7.3
+    },
+    {
+      "at": [
         4.889116,
         52.368214
       ],

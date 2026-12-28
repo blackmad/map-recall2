@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "mid-19-31",
+ "pand": "0363100012156682",
+ "brief": "scripts/landmarks/middenweg-builder.ts",
+ "signature": [
+  "white-bays",
+  "white-attics",
+  "white-stripes",
+  "white-hoist-dormers",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 227,
+   "lengthM": 37.6,
+   "centre": [
+    4.929254,
+    52.3547245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_02507",
+   "capturedAt": "2025-06-20T08:41:50Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-bays",
+     "kind": "other",
+     "where": "white wooden bays under a brick tower",
+     "approxSizeM": [
+      2.5,
+      6
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02507",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-attics",
+     "kind": "other",
+     "where": "top floor as one row of white windows",
+     "approxSizeM": [
+      4.6,
+      1.8
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02507",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02507",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02507",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02507",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02507",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

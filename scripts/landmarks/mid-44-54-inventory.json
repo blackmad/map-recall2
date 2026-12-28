@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "mid-44-54",
+ "pand": "0363100012156661",
+ "brief": "scripts/landmarks/middenweg-builder.ts",
+ "signature": [
+  "yellow-bands",
+  "patterned-arches",
+  "corner-spire",
+  "street-gables",
+  "long-windows",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 48,
+   "lengthM": 38.1,
+   "centre": [
+    4.9301008,
+    52.3538782
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_02485",
+   "capturedAt": "2025-06-20T08:41:39Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-bands",
+     "kind": "other",
+     "where": "yellow stone bands across the red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02485",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "patterned-arches",
+     "kind": "other",
+     "where": "arched fields over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02485",
+     "plan": "simplified",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "corner-spire",
+     "kind": "other",
+     "where": "pointed slate spire on the cut-off corner",
+     "approxSizeM": [
+      2,
+      4
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02485",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "white timbered gable over a broad window at no. 52",
+     "approxSizeM": [
+      3.7,
+      3.2
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02485",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "long-windows",
+     "kind": "other",
+     "where": "long windows in the pale brick of the 1969 corner",
+     "approxSizeM": [
+      5.2,
+      1.8
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02485",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02485",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-20_08-09-45_02485",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}
