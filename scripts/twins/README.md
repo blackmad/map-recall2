@@ -36,3 +36,10 @@ storey is left out of the comparison, because shops change; a gable or dormer ma
 - `designs.test.ts`: every house placed once, no front that can be looked through.
 
 Shops: a building type has no live shop, so a house with an open shop stays out of `rows.ts` until it can have one.
+
+## Houses as one line (trial, 28 December 2026; nothing placed)
+
+`line.ts` turns one line of the row kits (`scripts/landmarks/amsterdam-1890-row.ts` and the kits around it) into a building type,
+and adds the parts those kits lacked: `wedges`, `keys`, `archPorch`. `designs/trial.ts` holds five houses, each with the finished
+house it starts from. A line is about 450 characters; a design written out in full (`designs/`) about 1,500.
+`trial-sheet.ts` draws photo, start, sizes only and result side by side.
