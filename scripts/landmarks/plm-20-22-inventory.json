@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "plm-20-22",
+ "pand": "0363100012170481",
+ "brief": "scripts/landmarks/plantage-middenlaan-even-builder.ts",
+ "signature": [
+  "stone-middle",
+  "stone-quoins",
+  "arched-door",
+  "capitals",
+  "cafe-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 30,
+   "lengthM": 30.8,
+   "centre": [
+    4.9108476,
+    52.3665989
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01213",
+   "capturedAt": "2025-06-19T05:05:52Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-middle",
+     "kind": "other",
+     "where": "stone middle with a balustrade over the portico",
+     "approxSizeM": [
+      4,
+      10
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01213",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stone-quoins",
+     "kind": "other",
+     "where": "quoins at the corners of the brick front",
+     "approxSizeM": [
+      0.6,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01213",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "arched-door",
+     "kind": "other",
+     "where": "wide arched wine red doors in grey stone",
+     "approxSizeM": [
+      2,
+      3.2
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01213",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "capitals",
+     "kind": "other",
+     "where": "plaster pilasters with capitals",
+     "approxSizeM": [
+      0.5,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01213",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "cafe-front",
+     "kind": "other",
+     "where": "white cafe front with pilasters",
+     "approxSizeM": [
+      8.7,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01213",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

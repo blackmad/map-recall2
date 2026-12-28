@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inPolygon, permitRejection, rdMultiPolygonToLocal, simplifyRing, terraceHours, terraceOpenAt, terraceStyle, terracesEnabled, toLocal, fromLocal, polygonArea, type PermitRow, type Polygon, type Vec2 } from './extract.ts';
-import { TERRACE_LO_TRI_CAP, TERRACE_MODEL_IDS, TERRACE_TRI_CAP, TERRACE_TONES, UNIT_SIZE, terraceModel } from './kit.ts';
+import { TERRACE_LO_TRI_CAP, TERRACE_MODEL_IDS, TERRACE_TRI_CAP, UNIT_SIZE, terraceModel } from './kit.ts';
 import { EDGE_CLEAR_M, dominantAxis, hash01, placeTerrace, streetEdges, terraceDepth, type SurfaceProbe } from './placement.ts';
 import { decodeUnits, fadeAt, selectUnits, BUCKET_M } from '../engine/terraceLayer.ts';
 import { lngLatToRd } from '../rdCoordinates.ts';
@@ -78,18 +78,17 @@ test('geometry: local frame round trip, simplify keeps corners, RD polygon lands
   assert.equal(rdMultiPolygonToLocal([[[[x, y], [x + 0.5, y], [x, y + 0.5], [x, y]]]]).length, 0, 'sliver dropped');
 });
 
-test('kit: every model under its triangle cap, low twins lighter, brown café tones match the retail-ground palette', () => {
+test('kit: every model under its triangle cap, low twins lighter', () => {
   for (const id of TERRACE_MODEL_IDS) {
-    const hi = terraceModel(id), lo = terraceModel(id, true);
+    const hi = terraceModel(id), lo = terraceModel(id, 'far');
     assert.ok(hi.triangles <= TERRACE_TRI_CAP, `${id} ${hi.triangles}`);
-    assert.ok(lo.triangles <= TERRACE_LO_TRI_CAP && lo.triangles < hi.triangles, `${id}-lo ${lo.triangles}`);
+    assert.ok(lo.triangles <= TERRACE_LO_TRI_CAP && (id === 'planter' || lo.triangles < hi.triangles), // a near planter's plants are drawn over it
+      `${id}-lo ${lo.triangles}`);
     assert.equal(hi.positions.length, hi.triangles * 9);
     assert.equal(hi.colours.length, hi.positions.length);
     assert.ok(hi.positions.every(Number.isFinite));
     assert.ok(Math.min(...Array.from(hi.positions).filter((_, i) => i % 3 === 2)) >= 0, `${id} below ground`);
   }
-  assert.equal(TERRACE_TONES.brownWood, '#3a2519');
-  assert.equal(TERRACE_TONES.brownDark, '#2b1a12');
   for (const [id, s] of Object.entries(UNIT_SIZE)) assert.ok(terraceModel(id as never).radiusM <= Math.hypot(s.halfX, s.halfY) + 0.12, id);
   assert.ok(terraceModel('parasol').heightM > 2.2, 'parasol clears heads');
 });
@@ -226,4 +225,8 @@ test('units stand on what is drawn under them: paving, the carriageway plane or 
   assert.equal(beurs.units.filter((u: number[]) => u[5] === 2).length, 0, 'no sets before the Beurs entrance');
   assert.equal(beurs.units.length, 24, 'the other sets of the terrace stay');
   assert.ok(extract.terraces.some((t: { units: number[][] }) => t.units.some(u => u[5] === 2)), 'sets on bare ground elsewhere keep their level');
+});
+test('two permits over one café draw each table once; a parasol stands over its table', async () => {
+  const { oneAPlace } = await import('../engine/terraceLayer.ts'), at = (m: number, east: number) => ({ m, lng: 4.9 + east / 68_000, lat: 52.37, yaw: 0, c: -1, level: 0, seed: 1 }), set = (m: number) => m < 6;
+  assert.deepEqual(oneAPlace([at(0, 0), at(6, 0), at(1, 0.2), at(6, 0.1), at(0, 1.2)], set).map(u => u.m), [0, 6, 0]);
 });

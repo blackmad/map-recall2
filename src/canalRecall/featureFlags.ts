@@ -6,12 +6,6 @@
 // Ride's collection) stays in the repo and each comes back by flipping one
 // constant. Pure: no DOM; the browser passes `location.search`.
 
-/** Today's ride card on the returning landing (G2, #272; dailyRide.ts).
- *  Off: the landing shows Continue and Free Ride. The ride itself still
- *  starts from the hidden opt-in `?ride=daily` (game-route.js). The landing
- *  bundle drops the card's code while this is false (landingBrowser.ts). */
-export const DAILY_RIDE_ON_LANDING = false;
-
 /** Free Ride's collection (G4, #274; freeRideCollection.ts): the checklist
  *  line on the plaque, "N of 9 places" on the postcard, the discovery coin,
  *  the radar's unopened places and buurt stamps earned in Free Ride.

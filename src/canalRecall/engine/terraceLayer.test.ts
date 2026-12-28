@@ -37,4 +37,7 @@ test('mergeTerraceUnits: units turned and placed, the magenta slot takes the uni
   assert.deepEqual([...m.colours.slice(9, 12)], [1, 1, 1], 'no slot colour: white');
   assert.deepEqual([...m.anchors.slice(0, 2)], [10, 20]);
   assert.deepEqual([...m.anchors.slice(6, 8)], [-5, 0]);
+  const three = new THREE.BufferGeometry();
+  three.setAttribute('position', new THREE.BufferAttribute(m.positions, 3)); three.computeVertexNormals();
+  three.getAttribute('normal').array.forEach((v, i) => assert.ok(Math.abs(v - m.normals[i]) < 1e-5, 'the normals three works out'));
 });

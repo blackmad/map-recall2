@@ -10,7 +10,15 @@
       "columns": 4,
       "symmetric": true,
       "gables": 0,
-      "alongM": [1.43, 13.0]
+      "alongM": [1.43, 13.0],
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_03-46-32_01099 rectified at 60 px/m: a window on each outer axis (glass 1.2 m wide from 0.7 m up), two glazed double doors between them, each with a separate light above its transom",
+          "openings": [{"kind": "window", "w": 1.2}, {"kind": "door leaves", "w": 1.13}, {"kind": "door light", "w": 1.13}, {"kind": "door leaves", "w": 1.13}, {"kind": "door light", "w": 1.13}, {"kind": "window", "w": 1.2}]
+        }
+      ]
     },
     {
       "name": "north-east side",
@@ -20,7 +28,15 @@
       "columns": 6,
       "symmetric": false,
       "gables": 0,
-      "alongM": [0, 24.4]
+      "alongM": [0, 24.4],
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_03-46-32_01090 and _01093 rectified at 60 px/m: five windows and, at the right, glazed double doors with a separate light above the transom",
+          "openings": [{"kind": "window", "w": 1.3}, {"kind": "window", "w": 1.3}, {"kind": "window", "w": 1.3}, {"kind": "window", "w": 1.3}, {"kind": "window", "w": 1.3}, {"kind": "door leaves", "w": 1.13}, {"kind": "door light", "w": 1.13}]
+        }
+      ]
     }
   ]
 }

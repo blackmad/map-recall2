@@ -1,0 +1,79 @@
+{
+ "id": "weerenkapel",
+ "name": "Weerenkapel",
+ "heightMetres": 4.6,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1969,
+ "surveyedSource": "BAG pand 0363100012134386 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012134386 Weerenkapel (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#c4c5c0",
+  "concrete": "#a9aaa4",
+  "green": "#1d4a43",
+  "dark": "#1f2c2a",
+  "glass": "#48524f",
+  "pink": "#6d6660",
+  "slate": "#34383a"
+ },
+ "attribution": {
+  "title": "Weerenkapel",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.938927,
+  52.395384
+ ],
+ "throughPassages": [
+  {
+   "axisBearing": 33.5,
+   "corridor": [
+    [
+     3.56,
+     12.55
+    ],
+    [
+     5.48,
+     13.82
+    ],
+    [
+     16.74,
+     -3.19
+    ],
+    [
+     14.82,
+     -4.46
+    ]
+   ],
+   "evidence": "The roof stands 2.1 m out over the ground along the whole south-east wall; the strip under it is open from end to end (plan: the register's outline is the roof; the height scan shows its edge; north-east end on the panoramas of 2020 to 2025)."
+  },
+  {
+   "axisBearing": 123.5,
+   "corridor": [
+    [
+     -11.53,
+     2.56
+    ],
+    [
+     5.48,
+     13.82
+    ],
+    [
+     6.75,
+     11.9
+    ],
+    [
+     -10.26,
+     0.64
+    ]
+   ],
+   "evidence": "The same overhang along the back wall, 2.1 m deep and open from end to end (south-west end on the panoramas of 2020 to 2025)."
+  }
+ ]
+}

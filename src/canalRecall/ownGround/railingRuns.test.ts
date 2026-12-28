@@ -2,7 +2,7 @@
 // ownGround.test.ts so `npm run test:own-ground` runs them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { crossingWays, parapetCrossings, railRuns, waterOutside, CROSSING_INSET_M, RAIL_PAST_WATER_M, TURN_M, type ParapetPoint, type RunRow } from './railingRuns';
+import { crossingWays, overOpenings, parapetCrossings, railRuns, waterOutside, CROSSING_INSET_M, RAIL_PAST_WATER_M, TURN_M, type ParapetPoint, type RunRow } from './railingRuns';
 import { buildKit, parapetTrace, type KitRow } from './bridgeKit';
 
 /**
@@ -101,4 +101,19 @@ test('waterOutside plein / railRuns: no railing where the survey draws a surface
   // No plein test: byte-identical rows.
   const plain = deck(4, 4, () => true).map(r => ({ ...r, ...waterOutside(r.L, r.R, r.n, () => true) }));
   assert.ok(plain.every(r => !('pL' in r) && !('pR' in r)));
+});
+
+test('the railing runs on over the bridge\'s own openings where the map\'s bank stands before the arch (BRU0038, note 2b3657f8)', () => {
+  // The body's arches stand over stations 10 to 20; on the right the map has land beside the edge from station 16 on.
+  const rows = deck(4, 4).map(r => ({ ...r, oL: r.water, oR: r.s >= 10 && r.s < 16 })), openings = [[10, 20], [10, 20]] as const;
+  assert.deepEqual(railRuns(rows, 9, 21, -1), [[9, 15.5 + RAIL_PAST_WATER_M]], 'before: it stopped halfway');
+  assert.deepEqual(railRuns(overOpenings(rows, openings), 9, 21, -1), [[9, 21]]);
+  assert.deepEqual(railRuns(overOpenings(rows, openings), 9, 21, 1), railRuns(rows, 9, 21, 1), 'the other side as it was');
+  // A street that runs on outside the edge keeps it open; so does a deck nobody asked the water of.
+  assert.deepEqual(railRuns(overOpenings(rows.map(r => ({ ...r, sR: !r.oR })), openings), 9, 21, -1), [[9, 15.5 + RAIL_PAST_WATER_M]]);
+  // A side that meets no water of its own keeps following the water across the deck (BRU0117: 2 m were left of 15).
+  const none = rows.map(r => ({ ...r, oR: false }));
+  assert.deepEqual(railRuns(overOpenings(none, openings), 0, 30, -1), railRuns(none, 0, 30, -1));
+  const plain = deck();
+  assert.ok(overOpenings(plain, openings).every((r, k) => r === plain[k]));
 });

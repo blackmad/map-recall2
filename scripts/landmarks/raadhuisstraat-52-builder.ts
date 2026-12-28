@@ -271,7 +271,11 @@ function canalFront(b: BuildingTools) {
   // the top balcony door in its brick dormer on the wall head: the door leaf and its fanlight as two lights on a white transom
   // (its foot is set at the shell's 20.2 m wall head, about 0.5 m above the photo's, so the lights stand on the dormer front)
   roofBox(b, F, 2.35, 1.7, 19.5, 22.0, 'brick', 0.13);
+  // not sunk: a sunk frame runs back through the dormer front into the slates behind it
+  const sink = getSink();
+  setSink(0);
   timberWindow(b, F, 2.35, 20.25, 0.9, 1.6, {cols: 2, rows: 2, rowWeights: [2.2, 1], frame: 'frame', glass: 'glass', sill: null, out: 0.1});
+  setSink(sink, true);
   balconette(b, F, 2.35, 20.25, 1.3);
   // downpipe and the green courses through the brick
   slab(b, F, 5.8, 0.3, 0.1, 19.4, 0.1, 'concrete', 0.02);

@@ -8,13 +8,16 @@ export function pageName(pathname: string): string {
   return last.replace(/\.html$/, '') || 'index';
 }
 
-/** On the site the homepage is `/` and the ride `/ride`; in a checkout both are files beside this page. */
+/** On the site the homepage is `/` and the ride `/ride`; in a checkout both are files beside this page. The neighbourhood
+ * pages sit one folder deeper (`/buurt/x` on the site, `/canal-drive/buurt/x.html` in a checkout), so their links go up one level. */
 export function siteLinks(pathname: string): { home: string; ride: string; page: (name: string) => string } {
   const checkout = pathname.includes('/canal-drive/');
+  const deep = /\/buurt(\/|$)/.test(pathname);
+  const up = deep ? '../' : '';
   return {
-    home: checkout ? 'landing.html' : '/',
-    ride: checkout ? 'index.html' : '/ride',
-    page: (name) => `${name}.html`,
+    home: checkout ? `${up}landing.html` : '/',
+    ride: checkout ? `${up}index.html` : '/ride',
+    page: (name) => `${up}${name}.html`,
   };
 }
 

@@ -66,6 +66,8 @@ export interface InputManager {
    *  level, so holding `1` does not answer every question in a row. */
   wasPressed(code: string): boolean;
   setViewport(viewport: import('../viewport.ts').Viewport): void;
+  /** Lays the pad out again: something it stands clear of has changed (`viewport.cardHeight`). */
+  layoutPad(): void;
   /** A tap on the map restarts a finished route; while driving it must not. */
   setTapRestartEnabled(enabled: boolean): void;
   /** Any key edge, a touch on the canvas, or a held stick this frame. */
@@ -141,6 +143,8 @@ export interface Track {
   /** Street-name anchors along the network, in draw order. */
   labels?: StreetLabelAnchor[];
   segments: RoadSegment[];
+  /** Every way within street following's reach of a point, named. */
+  getRoadContacts?(x: number, y: number): import('../streetFollow').FollowContact[];
   /** The surface spatial index over `segments` (road-network.js). */
   roadIndex?: RoadSpatialIndex | null;
   startPoint: WorldPoint;
@@ -246,7 +250,7 @@ export interface Hud {
   cardRects?(): Array<{ x: number; y: number; width: number; height: number }>;
   beginFrame?(): void;
   noteCard?(rect: { x: number; y: number; width: number; height: number }): void;
-  drawTouchHint(ctx: CanvasRenderingContext2D, controlMode: string): void;
+  drawTouchHint(ctx: CanvasRenderingContext2D, controlMode: string, parked?: boolean): void;
   drawStick(ctx: CanvasRenderingContext2D, view: import('../touchControls.ts').StickView | null): void;
   drawStreetPad(ctx: CanvasRenderingContext2D, view: StreetPadView | null): void;
   /** A chevron on the map where a queued turn will be taken. */
@@ -305,6 +309,8 @@ export interface VectorMap {
   isPlayerBoatReady(): boolean;
   isPlayerTransitReady?(): boolean;
   setRoute(routePath: readonly WorldPoint[] | null, loader: OsmLoader, visible: boolean): void;
+  /** The painted arrow before the next crossing (roadArrow.ts), or null. */
+  setRoadArrow?(view: import('../roadArrow').RoadArrowView | null, loader: OsmLoader): void;
   setStreetHighlights(
     track: Track, loader: OsmLoader, learnedNames: Set<string>,
     activeName: string, activeSegmentIndex: number,

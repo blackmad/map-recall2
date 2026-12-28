@@ -17,6 +17,8 @@ import { stripStoopRead } from '../../src/canalRecall/stoopEvidence.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { lowJutsOf } from '../../src/canalRecall/lowJuts/draw.js';
+import { cutLowJuts } from '../../src/canalRecall/lowJuts/table.js';
 import { roofPartsOn, unpackRoofParts } from '../../src/canalRecall/roofParts.js';
 import { buildFeatureChunk, asPolygons, ORIGIN, type BuildingLook, type Feature } from '../../src/canalRecall/threeBuildingFeatures.js';
 import { FALLBACK_REACH_M, SegmentGrid, streetSegments } from '../../src/canalRecall/streetFronts.js';
@@ -184,7 +186,8 @@ export function bakeFar(shel: ShellMesh, features: readonly Feature[], origin: r
   features.forEach((f, b) => {
     if (!Number.isFinite(top[b]) || hidden.has(String(f.properties.id))) return;
     const whole = asPolygons(f.geometry), pieces = roofPartsOn() ? unpackRoofParts(f.properties.roofParts, whole[0]?.[0]?.[0]) : null;
-    for (const [polygon, heightM] of pieces ? pieces.flatMap(p => p.polygons.map(q => [q, p.heightM ?? (Number(f.properties.height) || null)] as const)) : whole.map(q => [q, null] as const)) {
+    const juts = lowJutsOf(f.properties, whole);
+    for (const [polygon, heightM] of pieces ? pieces.flatMap(p => cutLowJuts(p.polygons, juts).map(q => [q, p.heightM ?? (Number(f.properties.height) || null)] as const)) : cutLowJuts(whole, juts).map(q => [q, null] as const)) {
       const local = polygon.map(ring => { const pts = ring.map(([lng, lat]) => { const [x, y] = chunkMetres(lng, lat); return [x - origin[0], y - origin[1]]; }); if (pts.length > 1 && pts[0][0] === pts[pts.length - 1][0] && pts[0][1] === pts[pts.length - 1][1]) pts.pop(); return pts; }).filter(r => r.length >= 3);
       if (!local.length) continue;
       polys.push(local.map(r => simplifyRing(r, SHL1_SIMPLIFY_M))); owner.push(b); pieceTop.push(heightM);

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-498-500",
+ "pand": "0363100012167974",
+ "brief": "scripts/landmarks/herengracht-498-500-builder.ts",
+ "signature": [
+  "white-centre",
+  "balustrade",
+  "door-bay",
+  "parapet",
+  "blocked-corners"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 13,
+   "lengthM": 29.5,
+   "centre": [
+    4.8931118,
+    52.3649285
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002537_pano_0001_000166",
+   "capturedAt": "2022-04-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-centre",
+     "kind": "other",
+     "where": "white centre of three storeys with pilasters, a bent hood and two urns on number 498",
+     "approxSizeM": [
+      4.4,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0001_000166",
+     "how": "front h498"
+    },
+    {
+     "id": "balustrade",
+     "kind": "other",
+     "where": "balustrade with a double shield and crown over number 498",
+     "approxSizeM": [
+      15.7,
+      1.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0001_000166",
+     "how": "balustrade; the shields are plain discs"
+    },
+    {
+     "id": "door-bay",
+     "kind": "other",
+     "where": "carved door bay with a rounded pediment on number 500",
+     "approxSizeM": [
+      3.9,
+      14
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0001_000166",
+     "how": "front h500n; the carving is plain lumps"
+    },
+    {
+     "id": "parapet",
+     "kind": "other",
+     "where": "white parapet with sunk panels and a carved shield round the corner",
+     "approxSizeM": [
+      30,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002537_pano_0001_000166",
+     "how": "parapet"
+    },
+    {
+     "id": "blocked-corners",
+     "kind": "other",
+     "where": "corners of blocked brick",
+     "approxSizeM": [
+      0.8,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0001_000166",
+     "how": "rusticated"
+    }
+   ]
+  }
+ ]
+}

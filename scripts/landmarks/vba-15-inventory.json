@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "vba-15",
+ "pand": "0363100012166876",
+ "brief": "scripts/landmarks/baerle-builder.ts",
+ "signature": [
+  "lights-over-shops",
+  "white-cornices",
+  "white-hoist-dormers",
+  "railings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 247,
+   "lengthM": 7.6,
+   "centre": [
+    4.8776424,
+    52.3596273
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00244",
+   "capturedAt": "2025-07-31T08:52:20Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "lights-over-shops",
+     "kind": "other",
+     "where": "a row of small windows over the shop front",
+     "approxSizeM": [
+      5.4,
+      1.1
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00244",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00244",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00244",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "railings",
+     "kind": "other",
+     "where": "railings before the first-floor windows",
+     "approxSizeM": [
+      1.5,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00244",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00244",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "pair": "wn-front-steps",
+ "sheet": "the two published pictures, shuffled as A and B; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "In the before a tall, blank, windowless brick wall juts out across most of the pavement and hides the neighbouring facade; in the after the neighbouring house sits almost flush with the row, with its windows, stone bands and doorway visible and the pavement running on.",
+ "valid": true,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "525e7f72700b12fd31d6ee5debdefcb2221dbdbc",
+   "after": "8398bea00d378bd585fec2a551391443b9541cf9"
+  }
+ ],
+ "answer": "pick: A; broken: B"
+}

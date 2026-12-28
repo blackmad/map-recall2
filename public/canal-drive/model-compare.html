@@ -32,6 +32,14 @@ const params = new URLSearchParams(location.search);
 const models = [...params.entries()].filter(([k]) => k !== 'spin').map(([key, url]) => ({ key, url }));
 const spin = Number(params.get('spin') ?? 0.6);
 
+let typesBundle;
+/** The address of a copy of one building type, out of its pack. */
+const packed = url => (typesBundle ??= new Promise((resolve, reject) => {
+  const script = document.createElement('script');
+  script.src = './js/building-types.bundle.js'; script.onload = resolve; script.onerror = reject;
+  document.head.append(script);
+})).then(() => window.CanalRecallBuildingTypes.modelAddress(url));
+
 const row = document.getElementById('row');
 window.__panesReady = 0;
 // Every pane registers its own setter. A single `window.__setAngle` was only
@@ -66,7 +74,10 @@ for (const { key, url } of models) {
   const loader = new GLTFLoader();
   if (MeshoptDecoder) loader.setMeshoptDecoder(MeshoptDecoder);
   const started = performance.now();
-  loader.load(url, gltf => {
+  // Building types are served in packs (src/canalRecall/buildingTypes/packs.ts).
+  const address = /building-types\/[^/]+\.glb$/.test(url) ? packed(url) : Promise.resolve(url);
+  const failed = error => { label.textContent = key + ' — FAILED'; console.warn(url, error); };
+  address.then(at => loader.load(at, gltf => {
     const model = gltf.scene;
     // Frame every model identically: centre it and normalise its longest side,
     // so a size difference between panes is a real difference in the mesh and
@@ -88,7 +99,7 @@ for (const { key, url } of models) {
     });
     label.textContent = `${key} · ${Math.round(triangles).toLocaleString()} tris · ${drawCalls} meshes · ${Math.round(performance.now() - started)} ms`;
     window.__panesReady += 1;
-  }, undefined, error => { label.textContent = key + ' — FAILED'; console.warn(url, error); });
+  }, undefined, failed), failed);
 
   const resize = () => {
     const w = pane.clientWidth || 400;

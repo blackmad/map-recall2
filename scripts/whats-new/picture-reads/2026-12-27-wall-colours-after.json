@@ -1,0 +1,20 @@
+{
+ "pic": "2026-12-27-wall-colours-after",
+ "sha": "ea6503a6e287516c",
+ "at": "52.36072,4.90602,104",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "wrong use",
+   "where": "shop-dark-sign (36-40 % from the left)",
+   "what": "game: none (\"unreadable\"); photo: home",
+   "answer": "not a fault: the photo has black awnings over a shop front at that end of the row"
+  },
+  {
+   "kind": "wrong use",
+   "where": "shop-white-sign (40-45 % from the left)",
+   "what": "game: none (\"unreadable\"); photo: home",
+   "answer": "known: which houses here hold a shop comes from the shop list, not from this change"
+  }
+ ]
+}

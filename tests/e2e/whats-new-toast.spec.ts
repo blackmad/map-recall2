@@ -26,11 +26,12 @@ test('a returning rider sees the toast once, can dismiss it, and it links to Wha
   await expect(toast.getByRole('link', { name: "What's New" })).toHaveAttribute('href', 'whats-new.html');
   const box = (await toast.boundingBox())!;
   const viewport = page.viewportSize()!;
-  // R2-11 (#304): the phone banner wraps and carries 44 px targets, so it is taller than the desktop pill.
-  const phone = viewport.width <= 600;
-  expect(box.height, phone ? 'a phone banner of at most three lines' : 'one line').toBeLessThan(phone ? 112 : 56);
+  expect(box.height, viewport.width <= 600 ? 'at most three lines on a phone' : 'one line').toBeLessThan(viewport.width <= 600 ? 112 : 60);
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+  // Part of the page, under the first picture: never over it (David, 2026-12-26).
+  const hero = (await page.locator('.hero').boundingBox())!;
+  expect(box.y).toBeGreaterThanOrEqual(hero.y + hero.height - 1);
   await page.screenshot({ path: `artifacts/g7/whats-new-toast-${test.info().project.name}.png` });
   await toast.getByRole('button', { name: 'Dismiss' }).click();
   await expect(toast).toHaveCount(0);

@@ -39,7 +39,6 @@ async function rideToFinish(page: Page): Promise<void> {
   await page.evaluate(() => { (window as any).canalRecallGame.maxAsksPerMinute = 0; });
   await page.evaluate(async () => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 200, quizBestStreak: 2 });
     const path: Pt[] = [...g.routePath, g.track.finishPoint];
     const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
@@ -153,7 +152,7 @@ test('the run card shares one picture of the whole run, never a withheld name', 
 
   const picture = await page.evaluate(() => (window as any).canalRecallGame._shareCard as { texts: string[]; ms: number });
   const drawn = picture.texts.join(' | ');
-  expect(picture.texts).toContain('RUN');
+  expect(picture.texts).toContain('Run');
   expect(drawn).toMatch(/3 stops\s+·\s+\d+ names\s+·\s+[\d,]+ points/);
   expect(drawn).not.toMatch(/chain/);
   expect(picture.texts).toContain('Westerkerk');

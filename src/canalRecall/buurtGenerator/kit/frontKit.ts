@@ -96,6 +96,8 @@ export interface BuurtKitFront {
  * group of `group` centred on it. Drawn only when stated (a row or street note from the photo); absent, nothing changes.
  */
 export interface KitChequer { heightM: number; pattern: 'chequer' | 'stripes' | 'plain'; cellM: number; rows?: number; lightHex: string; darkHex?: string;
+  /** The masonry runs through the line (Bos en Lommer's attic storeys): the plate also covers the wall's painted cornice band under it. */
+  flush?: true;
   lights?: { widthM: number; heightM: number; pitchM: number; footM?: number; group?: number } }
 /** A stated chequer frieze, validated (null when absent or malformed); stated fields only, in a fixed order. */
 export function kitChequerOf(v: unknown): KitChequer | null {
@@ -106,7 +108,7 @@ export function kitChequerOf(v: unknown): KitChequer | null {
   const lights = l && typeof l === 'object' && lw >= 0.2 && lw <= 3 && lh >= 0.2 && lh < h && lp >= lw && lp <= 6
     ? { widthM: lw, heightM: lh, pitchM: lp, ...(lf >= 0 && lf + lh <= h ? { footM: lf } : {}), ...(Number.isInteger(lg) && lg >= 1 && lg <= 12 ? { group: lg } : {}) } : null;
   return { heightM: h, pattern: x.pattern, cellM: c, ...(Number.isInteger(rows) && rows >= 1 && rows <= 20 ? { rows } : {}), lightHex: x.lightHex,
-    ...(typeof x.darkHex === 'string' && HEX.test(x.darkHex) ? { darkHex: x.darkHex } : {}), ...(lights ? { lights } : {}) };
+    ...(typeof x.darkHex === 'string' && HEX.test(x.darkHex) ? { darkHex: x.darkHex } : {}), ...(x.flush === true ? { flush: true as const } : {}), ...(lights ? { lights } : {}) };
 }
 /** A De Wallen window front over [a0, a1] of the front (groundParts/redLightFront.ts), from the pavement. */
 export type KitWindowFront = { a0: number; a1: number } & RedLightFront;

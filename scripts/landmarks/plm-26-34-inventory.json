@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "plm-26-34",
+ "pand": "0363100012181310",
+ "brief": "scripts/landmarks/plantage-middenlaan-even-builder.ts",
+ "signature": [
+  "white-houses",
+  "white-courses",
+  "pointed-gables",
+  "corner-tower",
+  "painted-wall",
+  "stepped-top"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 30,
+   "lengthM": 42.0,
+   "centre": [
+    4.9117495,
+    52.3662855
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01532",
+   "capturedAt": "2025-06-19T05:10:38Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-houses",
+     "kind": "other",
+     "where": "two white town houses",
+     "approxSizeM": [
+      8,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01532",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "white-courses",
+     "kind": "other",
+     "where": "white courses and keystones in brown brick",
+     "approxSizeM": [
+      6.3,
+      0.22
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01532",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "pointed-gables",
+     "kind": "other",
+     "where": "brick gables with pale copings and attic windows",
+     "approxSizeM": [
+      5.9,
+      3.3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01532",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "corner-tower",
+     "kind": "other",
+     "where": "white tower of windows on the corner",
+     "approxSizeM": [
+      2,
+      13.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01532",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "painted-wall",
+     "kind": "other",
+     "where": "painted wall in purple with white scrolls",
+     "approxSizeM": [
+      2.4,
+      9
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01532",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stepped-top",
+     "kind": "other",
+     "where": "stepped top with a knob on the red brick front",
+     "approxSizeM": [
+      2.3,
+      2.7
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01532",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

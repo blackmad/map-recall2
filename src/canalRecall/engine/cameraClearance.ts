@@ -86,12 +86,15 @@ export function residentIndex(resident: readonly FootprintFeature[]): Map<number
   return index;
 }
 
+const eavesM = (f: FootprintFeature): number => { const p = f.properties || {}; return Number(p.roofEavesHeightM ?? p.height ?? 5); };
+
 /**
  * Walk the sightline from the camera (`from`, `altitude` metres) down to the rider (`center`, ground) one metre at a
  * time; the last 2 m are ignored so rounding at a kerb cannot make the camera oscillate. Only footprints whose box
  * touches the line's box are tested (point-in-polygon over 20 000 residents per metre was a phone frame's largest cost).
+ * `topM` is how high a building blocks: its eaves unless told otherwise.
  */
-export function sightlineBlocker<T extends FootprintFeature>(from: LngLat, center: LngLat, altitude: number, resident: readonly T[], indexMin = RESIDENT_INDEX_MIN): T | null {
+export function sightlineBlocker<T extends FootprintFeature>(from: LngLat, center: LngLat, altitude: number, resident: readonly T[], indexMin = RESIDENT_INDEX_MIN, topM: (f: T) => number = eavesM): T | null {
   const mLat = 111320, mLng = 111320 * Math.cos(center[1] * Math.PI / 180);
   const east = (center[0] - from[0]) * mLng, north = (center[1] - from[1]) * mLat;
   const distance = Math.hypot(east, north);
@@ -111,15 +114,28 @@ export function sightlineBlocker<T extends FootprintFeature>(from: LngLat, cente
     for (const k of [...seen].sort((a, b) => a - b)) if (hits(resident[k])) candidates.push(resident[k]);
   } else for (const f of resident) if (hits(f)) candidates.push(f);
   if (!candidates.length) return null;
-  for (let travelled = 1; travelled < distance - 2; travelled += 1) {
-    const t = travelled / distance;
-    const point: LngLat = [from[0] + east * t / mLng, from[1] + north * t / mLat];
-    const here = candidates.filter(f => { const b = featureBox(f)!; return point[0] >= b[0] && point[0] <= b[2] && point[1] >= b[1] && point[1] <= b[3]; });
-    if (!here.length) continue;
-    const blocker = blockingFeature(point, altitude * (1 - t), here);
-    if (blocker) return blocker;
+  // The first metre that is blocked, by the first such building in the list. Each building is asked only about the metres
+  // over its box where the line has come down to its top: from high behind the bike that is the last few of 600.
+  let blocker: T | null = null, first = Infinity;
+  for (const f of candidates) {
+    const b = featureBox(f)!, top = topM(f);
+    if (!Number.isFinite(top)) continue;
+    let t0 = altitude > 0 ? 1 - (top + 0.75) / altitude : 0, t1 = 1;
+    for (const [at, step, lo, hi] of [[from[0], center[0] - from[0], b[0], b[2]], [from[1], center[1] - from[1], b[1], b[3]]]) {
+      if (step === 0) continue; // the line's box touches this one
+      const a = (lo - at) / step, z = (hi - at) / step;
+      t0 = Math.max(t0, Math.min(a, z)); t1 = Math.min(t1, Math.max(a, z));
+    }
+    // A metre of slack each side: the tests below decide.
+    const end = Math.min(first, Math.ceil(t1 * distance) + 2);
+    for (let travelled = Math.max(1, Math.floor(t0 * distance) - 1); travelled < end && travelled < distance - 2; travelled++) {
+      const t = travelled / distance;
+      const point: LngLat = [from[0] + east * t / mLng, from[1] + north * t / mLat];
+      if (point[0] < b[0] || point[0] > b[2] || point[1] < b[1] || point[1] > b[3]) continue;
+      if (altitude * (1 - t) < top + 0.75 && footprintContains(f.geometry, point)) { blocker = f; first = travelled; break; }
+    }
   }
-  return null;
+  return blocker;
 }
 
 /**

@@ -1,0 +1,34 @@
+{
+ "id": "koninkrijkszaal-breedveld",
+ "name": "Koninkrijkszaal Breedveld",
+ "heightMetres": 5.4,
+ "galleryView": {
+  "yawDeg": 33,
+  "pitchDeg": 10
+ },
+ "bagYear": 2010,
+ "surveyedSource": "BAG pand 0363100012239394 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012239394 Koninkrijkszaal Breedveld (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#62484a",
+  "greyBrick": "#4a4446",
+  "dark": "#3b383a",
+  "sandstone": "#a5a39c",
+  "white": "#dcddd8",
+  "glass": "#48545c",
+  "slate": "#55575a",
+  "stone": "#8d9294"
+ },
+ "attribution": {
+  "title": "Koninkrijkszaal Breedveld",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.933725,
+  52.395933
+ ]
+}

@@ -29,7 +29,7 @@ import {measuredBoard} from '../../src/canalRecall/retailChainBoards.ts';
 import {indieTemplateForTags} from '../../src/canalRecall/retailIndependents.ts';
 import {CHAIN_TEMPLATES, templateForTags} from '../../src/canalRecall/retailTemplates.ts';
 import {applySideReads, bearingOf, parseSideFaceReads, readFor, type SideFaceRead, type SideFaceReads} from '../../src/canalRecall/kitRetail/sideFaceReads.ts';
-import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, SIDE_EVIDENCE, sideShopEvidence, sideShopExtent, sideStreetFaces, fillIntentSlots, hasRetailSlot, kitChainLook, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
+import {bakedNameOf, decidePand, liveShopOf, nameChainFromOsm, osmCheckDateOf, segDistance, SIDE_EVIDENCE, sideShopEvidence, sideCorner, sideShopExtent, sideStreetFaces, fillIntentSlots, hasRetailSlot, kitChainLook, type KitRetailInput, type KitRetailPand, type P2, type PandGroundUse, type Seg, type ShopTemplateTable, type SlotDecision} from '../../src/canalRecall/kitRetail/kitRetail.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const BASE = 'public/data/extracts/amsterdam', FACES = 'scripts/block-face/faces', HOUSES = 'scripts/building-recipes/houses';
@@ -98,7 +98,7 @@ interface Row {
   vetoed?: Vetoed[];
 }
 
-async function pandInput(facts: BuildingFacts, intent: CanalHouseIntent, use: PandGroundUse | undefined): Promise<KitRetailPand> {
+async function pandInput(facts: BuildingFacts, intent: CanalHouseIntent, use: PandGroundUse | undefined, slot = false): Promise<KitRetailPand> {
   const live = nameChainFromOsm(liveShopOf(table, intent.pandId, chainWord, osmCheckDateOf(use)), use, chainTemplateOf);
   const front = facts.fronts[0], c = front.endpointsRD[0], ll = rdToLngLat(c[0], c[1]);
   await ensureTiles(ll[0], ll[1]);
@@ -115,7 +115,9 @@ async function pandInput(facts: BuildingFacts, intent: CanalHouseIntent, use: Pa
     // Lane shopfront-feedback-20261212 (kitRetail.ts SIDE_EVIDENCE): an OSM shop reaches the sides within 6 m of it, a
     // BAG unit 9 m round the corner with the front; a side the panorama read as shop or partial keeps the old reach
     // (the read bounds it below, applySideReads).
-    .map(s => { const r = readFor(reads, intent.pandId, bearingOf(s.n)), seen = r?.v === 'shop' || r?.v === 'partial'; return {...s, seen, why: sideShopEvidence(s, frontSeg, front.street, evidence, frontIsShop, p => lngLatToRd(p[0], p[1]) as P2, seen ? null : SIDE_EVIDENCE)}; })
+    .map(s => { const r = readFor(reads, intent.pandId, bearingOf(s.n)), seen = r?.v === 'shop' || r?.v === 'partial'; return {...s, seen, why: sideShopEvidence(s, frontSeg, front.street, evidence, frontIsShop, p => lngLatToRd(p[0], p[1]) as P2, seen ? null : SIDE_EVIDENCE)
+      // A live shop may have no unit in the register and its point at the front (Gebrouwen, Jan Pieter Heijestraat 119D).
+      ?? (slot && live && sideCorner(s, frontSeg).m <= SIDE_EVIDENCE.cornerM ? 'live-shop-corner' as const : null)}; })
     .filter((s): s is typeof s & {why: NonNullable<typeof s.why>} => !!s.why)
     .flatMap(({seen, ...s}) => { const c = seen ? s : sideShopExtent(s, frontSeg, s.why); return c ? [c] : []; });
   const {kept: sides, vetoed, clipped} = applySideReads(intent.pandId, found, frontSeg, reads);
@@ -146,6 +148,12 @@ const rows: Row[] = [], faceInputs = new Map<string, KitRetailInput>(), faceInte
 // Lane shop-tenant-data-20261211: blank kit boards take the read or live name (kitRetail.ts letterBlank); `--no-letter-blank` stages without.
 const letterBlank = !process.argv.includes('--no-letter-blank');
 let faceHouses = 0, faceCount = 0, slotPands = 0;
+// `--slot-sides=<file>`: the street sides of the pands whose shop the live retail bays draw, for scripts/retail-bays/side-bays.ts.
+const slotSidesOut = arg('slot-sides'), slotSides: {pandId: string; source: string; address?: string; front: number[][]; sides: (KitRetailPand['sides'][number] & {bearingDeg: number; read?: SideFaceRead['v']})[]}[] = [];
+const addSlotSides = async (source: string, facts: BuildingFacts, intent: CanalHouseIntent, use: PandGroundUse | undefined) => {
+  const {live, sides} = await pandInput(facts, intent, use, true);
+  if (live && sides.length) slotSides.push({pandId: intent.pandId, source, address: intent.address, front: facts.fronts[0].endpointsRD, sides: sides.map(s => ({...s, bearingDeg: bearingOf(s.n), read: readFor(reads, intent.pandId, bearingOf(s.n))?.v}))});
+};
 for (const c of manifest.chunks) {
   const id = c.name.replace(/^face-/, ''), dir = path.join(FACES, id);
   if (!fs.existsSync(path.join(dir, 'intent.json'))) continue;
@@ -160,8 +168,8 @@ for (const c of manifest.chunks) {
     const f = path.join(dir, 'pands', intent.pandId, 'facts.json');
     if (!fs.existsSync(f)) continue;
     // A retail-slot pand (buildingRecipe/retailSlot.ts) is the live retail-bay layer's: no kit row, sign, dress or corner shop.
-    if (hasRetailSlot(intent)) { slotPands++; continue; }
     const use = uses?.pands?.find((p: any) => p.pandId === intent.pandId) as PandGroundUse | undefined;
+    if (hasRetailSlot(intent)) { slotPands++; if (slotSidesOut) await addSlotSides(`face-${id}`, readJson(f), intent, use); continue; }
     const input = await pandInput(readJson(f), intent, use);
     pands.set(intent.pandId, input);
     const row = rowFor('face', id, intent, face.houses[i].groundFloor, input);
@@ -183,7 +191,7 @@ for (const id of fs.readdirSync(HOUSES)) {
   try { intent = resolveIntent(loadHouse(id), loadHouse); } catch { continue; }
   if (intent.kind === 'large' || !catalogue.has(intent.pandId) || chunked.has(intent.pandId)) continue;
   recipeHouses++;
-  if (hasRetailSlot(intent)) { slotPands++; continue; }
+  if (hasRetailSlot(intent)) { slotPands++; if (slotSidesOut) await addSlotSides(`house-${id}`, readJson(factsFile), intent, undefined); continue; }
   const input = await pandInput(readJson(factsFile), intent, undefined);
   const row = rowFor('recipe', id, intent, null, input);
   if (row) rows.push(row);
@@ -223,6 +231,8 @@ fs.mkdirSync(path.dirname(out), {recursive: true});
 fs.writeFileSync(out, JSON.stringify({generatedFrom: {shopTemplates: table.source}, summary, rows}, null, 1) + '\n');
 console.log(JSON.stringify(summary, null, 1));
 console.log(`rows -> ${out}`);
+
+if (slotSidesOut) { fs.writeFileSync(slotSidesOut, JSON.stringify(slotSides, null, 1) + '\n'); console.log(`street sides of live retail bays: ${slotSides.length} pands -> ${slotSidesOut}`); }
 
 const stage = arg('stage');
 if (stage) {

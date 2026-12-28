@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwendijk-1",
+ "pand": "0363100012179080",
+ "brief": "scripts/landmarks/nieuwendijk-1-builder.ts",
+ "signature": [
+  "neck-gable",
+  "black-side",
+  "ovals",
+  "raised-door",
+  "dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 334,
+   "lengthM": 10.0,
+   "centre": [
+    4.8947912,
+    52.3789186
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "neck-gable",
+     "kind": "other",
+     "where": "brown neck gable with a cream rim and round head",
+     "approxSizeM": [
+      5.2,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "halfGable"
+    },
+    {
+     "id": "black-side",
+     "kind": "other",
+     "where": "near-black painted long side with a cream cornice",
+     "approxSizeM": [
+      10,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front ndz"
+    },
+    {
+     "id": "ovals",
+     "kind": "other",
+     "where": "two small oval lights",
+     "approxSizeM": [
+      0.5,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "oval"
+    },
+    {
+     "id": "raised-door",
+     "kind": "other",
+     "where": "raised door on a stone stair with a rail",
+     "approxSizeM": [
+      1.1,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front ndz"
+    },
+    {
+     "id": "dormer",
+     "kind": "other",
+     "where": "wide cream dormer with a pediment",
+     "approxSizeM": [
+      1.9,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "dormer"
+    }
+   ]
+  }
+ ]
+}

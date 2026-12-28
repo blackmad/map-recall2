@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "id": "lucaskerk-osdorp",
+ "pand": "0363100012124586",
+ "brief": "scripts/landmarks/lucaskerk-osdorp-brief.md",
+ "signature": [
+  "lk-tower",
+  "lk-ridge",
+  "lk-stripes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 43.5,
+   "centre": [
+    4.796002,
+    52.3614685
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-09_06-44-43_03639",
+   "capturedAt": "2025-09-09",
+   "checked": true,
+   "items": [
+    {
+     "id": "lk-tower",
+     "kind": "tower",
+     "where": "open bell tower of two concrete walls with bars and three bells between them",
+     "approxSizeM": [
+      2.4,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002092_pano_0000_000012",
+     "how": "Osdorper Ban"
+    },
+    {
+     "id": "lk-ridge",
+     "kind": "tower",
+     "where": "steep green copper ridge across the flat roof, with shingled ends",
+     "approxSizeM": [
+      8.6,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002092_pano_0000_000012",
+     "how": "Church hall"
+    },
+    {
+     "id": "lk-stripes",
+     "kind": "other",
+     "where": "long brick walls in twelve bands of two shades",
+     "approxSizeM": [
+      43.4,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002092_pano_0000_000012",
+     "how": "Osdorper Ban"
+    }
+   ]
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 27.2,
+   "centre": [
+    4.7958085,
+    52.3616775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 20.4,
+   "centre": [
+    4.795679,
+    52.361518
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-72",
+   "bearing": 72,
+   "lengthM": 20.4,
+   "centre": [
+    4.796213,
+    52.361627
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-252",
+   "bearing": 252,
+   "lengthM": 10.7,
+   "centre": [
+    4.7954445,
+    52.3616535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-343",
+   "bearing": 343,
+   "lengthM": 10.7,
+   "centre": [
+    4.7960315,
+    52.3618065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-72",
+   "bearing": 72,
+   "lengthM": 10.3,
+   "centre": [
+    4.7955955,
+    52.361683
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-252",
+   "bearing": 252,
+   "lengthM": 8.9,
+   "centre": [
+    4.7959775,
+    52.361754
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-73",
+   "bearing": 73,
+   "lengthM": 8.9,
+   "centre": [
+    4.796126,
+    52.361783
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-162",
+   "bearing": 162,
+   "lengthM": 6.7,
+   "centre": [
+    4.795585,
+    52.3615955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "schemaVersion": 1,
+ "id": "pierre-lallementstraat-622",
+ "pand": "0363100012242039",
+ "brief": "scripts/landmarks/pierre-lallementstraat-622-builder.ts",
+ "signature": [
+  "three-sides",
+  "slanted-windows",
+  "low-wedge"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 46,
+   "lengthM": 34.8,
+   "centre": [
+    4.9229848,
+    52.3492879
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001680_pano_0000_000025",
+   "capturedAt": "2020-04-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "three-sides",
+     "kind": "other",
+     "where": "tower on a three-sided plan, sixty metres high",
+     "approxSizeM": [
+      34.8,
+      61
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001680_pano_0000_000025",
+     "how": "prisms"
+    },
+    {
+     "id": "slanted-windows",
+     "kind": "other",
+     "where": "low windows, some cut to a triangle by a slanted panel",
+     "approxSizeM": [
+      2.4,
+      1.65
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001680_pano_0000_000025",
+     "how": "lattice; higher up the share is right, not the place of each one"
+    },
+    {
+     "id": "low-wedge",
+     "kind": "other",
+     "where": "two-storey wedge running to a point",
+     "approxSizeM": [
+      54,
+      7.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001680_pano_0000_000025",
+     "how": "prisms"
+    }
+   ]
+  }
+ ]
+}

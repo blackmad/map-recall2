@@ -1,0 +1,70 @@
+{
+  "id": "bos-en-lommerplein-250",
+  "pand": "0363100012118358",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "bouwjaar": 2003,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "25 December 2026: the shopping centre's own list (bosenlommerplein.com/winkels), openingstijden.nl",
+    "addresses": "Bos en Lommerplein 176-270: Stadsloket West, the library, Kruidvat, ADL Markt, FEBO, Q-Park and homes"
+  },
+  "streetNAP": 0.7,
+  "zeroAt": [
+    4.84537,
+    52.37939
+  ],
+  "partyWallBearings": [
+    87,
+    163,
+    195,
+    263,
+    285,
+    343
+  ],
+  "throughPassages": [
+    {
+      "axisBearing": 0,
+      "corridor": [
+        [
+          -4.2,
+          -90
+        ],
+        [
+          12.2,
+          -90
+        ],
+        [
+          12.4,
+          -78
+        ],
+        [
+          -5,
+          -84.5
+        ]
+      ],
+      "evidence": "Panorama 2025_09_25_11_23_59_00048 (2025-09-25), CC BY 4.0: the offices stand out over the way into the car park."
+    },
+    {
+      "axisBearing": 90,
+      "corridor": [
+        [
+          -4.2,
+          -90
+        ],
+        [
+          12.2,
+          -90
+        ],
+        [
+          12.4,
+          -78
+        ],
+        [
+          -5,
+          -84.5
+        ]
+      ],
+      "evidence": "Panorama 2025_09_25_11_23_59_00048 (2025-09-25), CC BY 4.0: the offices stand out over the way into the car park."
+    }
+  ]
+}

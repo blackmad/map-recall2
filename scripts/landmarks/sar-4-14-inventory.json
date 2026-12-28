@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-4-14",
+ "pand": "0363100012171532",
+ "brief": "scripts/landmarks/sarphatistraat-4-builder.ts",
+ "signature": [
+  "round-arches",
+  "pediments",
+  "plaster-frames",
+  "stone-ground-floor",
+  "cross-windows",
+  "roof-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 347,
+   "lengthM": 39.7,
+   "centre": [
+    4.9023584,
+    52.3598626
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03010",
+   "capturedAt": "2025-06-19T05:45:41Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-arches",
+     "kind": "other",
+     "where": "four round arched windows between white pilasters",
+     "approxSizeM": [
+      1.4,
+      2.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03010",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "pediments",
+     "kind": "other",
+     "where": "grey stone pediments over two arched doors",
+     "approxSizeM": [
+      2.9,
+      1.2
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03010",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "plaster-frames",
+     "kind": "other",
+     "where": "plaster window frames with pointed hoods in brick",
+     "approxSizeM": [
+      1.9,
+      3.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03010",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stone-ground-floor",
+     "kind": "other",
+     "where": "grey stone ground storey in courses",
+     "approxSizeM": [
+      27,
+      3.9
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03010",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "cross-windows",
+     "kind": "other",
+     "where": "white cross windows, five to a floor",
+     "approxSizeM": [
+      1.6,
+      3.2
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03010",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "roof-dormers",
+     "kind": "other",
+     "where": "white pointed dormers and round windows on slate roofs",
+     "approxSizeM": [
+      1.2,
+      1.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03010",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

@@ -4,6 +4,7 @@
 // facade chunks. THREE is injected; nothing is copied but the index.
 
 import { splitIntoTiles, type CellTile } from '../ownGround/cellTiles.js';
+import { urlParams } from '../urlParams.ts';
 
 /**
  * The tiles of `base` (an indexed BufferGeometry whose position is a plain or interleaved float attribute at offset 0),
@@ -50,7 +51,7 @@ export function tileGeometry(THREE: any, base: any, n: number, minTriangles: num
 export type TileDraw = 'spans' | 'tiles';
 export function tileDrawFlag(): TileDraw {
   const g = globalThis as { __canalRecallTileDraw?: string; matchMedia?: (query: string) => { matches: boolean }; location?: { search?: string } };
-  const asked = g.__canalRecallTileDraw ?? (g.location?.search ? new URLSearchParams(g.location.search).get('tileDraw') : null);
+  const asked = g.__canalRecallTileDraw ?? (g.location?.search ? urlParams(g.location.search).get('tileDraw') : null);
   if (asked === 'spans' || asked === 'tiles') return asked;
   return g.matchMedia?.('(pointer: coarse)')?.matches ? 'tiles' : 'spans';
 }
@@ -176,6 +177,10 @@ export function chooseTileDraws(THREE: any, clipFromWorld: any, wholeShare: numb
   return { tiled, whole };
 }
 
+/** The tiles' numbers in serpentine order over the grid cells they came from. */
+const serpentineOrder = (tiles: readonly CellTile[], n: number): number[] =>
+  tiles.map((_, i) => i).sort((a, b) => serpentine(tiles[a].cell, n) - serpentine(tiles[b].cell, n));
+
 /**
  * Draw `owner` in one call over only the span of its index that holds the tiles on screen (a desktop: bound by draw
  * calls, not triangles). The index is rewritten once, before upload, tile after tile in a serpentine order (rows
@@ -186,8 +191,9 @@ export function chooseTileDraws(THREE: any, clipFromWorld: any, wholeShare: numb
  */
 export function drawAsSpans(THREE: any, owner: any, tiles: readonly CellTile[], n: number): void {
   const geometry = owner.geometry, index = geometry.index;
-  // Serpentine order over the grid cells the tiles came from.
-  const order = tiles.map((_, i) => i).sort((a, b) => serpentine(tiles[a].cell, n) - serpentine(tiles[b].cell, n));
+  // The callbacks below live as long as the mesh: nothing in this function may capture `tiles` in a closure, or their
+  // index copies stay with it (10 MB of the city overview on a phone).
+  const order = serpentineOrder(tiles, n);
   const out = new (index.array.constructor as any)(index.array.length);
   const spans: { start: number; count: number; center: any; radius: number; radius0: number; beyond?: boolean }[] = [];
   let at = 0;

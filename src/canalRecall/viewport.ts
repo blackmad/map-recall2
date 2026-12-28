@@ -38,6 +38,10 @@ export type Viewport = {
   touch: boolean;
   safeTop: number;
   safeBottom: number;
+  /** Street following is on: the touch controls are turn buttons, not the stick. Set by InputManager (js/input.js). */
+  streetPad?: boolean;
+  /** How high the card along the bottom edge stands, when that is higher than its strip (touchControls.ts CARD_STRIP). */
+  cardHeight?: number;
 };
 
 /** The proven desktop density. Exact 16:9 windows still resolve to this size. */
