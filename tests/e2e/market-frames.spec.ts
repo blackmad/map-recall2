@@ -1,3 +1,4 @@
+// no-draw: the frames are for a person who runs it with drawing on; it checks that the stalls are built.
 /**
  * Market frames (lane markets-20261114): rule-10 likeness frames (first person, 72 deg vertical FOV, 1440x900 at DPR 2,
  * the eye where a market-day panorama was taken, looking where the photo cut looks) and as-played chase frames on the
@@ -45,7 +46,8 @@ const debugOf = (page: Page) => page.evaluate(() => { const d = (window as any).
 // ?markets=1&marketDay=…, written as that pose's markets.png; 'markets' skips those poses.
 for (const variant of ['today', 'markets', 'setup'] as const) {
   const day = MARKET_POSES.find(p => p.marketDay)?.marketDay;
-  test(`market likeness frames: ${variant}`, async ({ browser }) => {
+  test(`market likeness frames: ${variant}`, async ({ browser }, info) => {
+    test.skip(info.project.name !== 'desktop', 'it makes its own window, the same on both projects');
     test.setTimeout(900_000);
     const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
     const page = await ctx.newPage();
@@ -79,7 +81,8 @@ for (const variant of ['today', 'markets', 'setup'] as const) {
     await ctx.close();
   });
 
-  test(`market as-played chase frames: ${variant}`, async ({ browser }) => {
+  test(`market as-played chase frames: ${variant}`, async ({ browser }, info) => {
+    test.skip(info.project.name !== 'desktop', 'it makes its own window, the same on both projects');
     test.skip(variant === 'setup', 'chase frames are open-market only');
     test.setTimeout(600_000);
     const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });

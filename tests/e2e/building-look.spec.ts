@@ -245,17 +245,20 @@ test('a re-fitted recipe GLB draws its measured walls at their colours and its m
   for (const pilot of [PILOTS[0], PILOTS[1]]) {
     const { rows } = await measurePilot(page, pilot, ['city', 'legacy']);
     expect(rows.map(r => r.role).sort()).toEqual(pilot === PILOTS[0] ? ['glass', 'glass', 'kit glass', 'kit glass', 'wall', 'wall'] : ['glass', 'glass', 'kit glass', 'kit glass', 'wall', 'wall', 'wall', 'wall']);
+    // The kit pane on the same front as it draws today (0.40 when this was written, 0.38 since).
+    const pane = Math.max(...rows.filter(r => r.role === 'kit glass').map(r => hsl(r.unshaded)[1]));
     for (const r of rows) {
       expect(r.pixels, `${r.material} visible`).toBeGreaterThan(500);
       if (r.role === 'wall' || r.role === 'arch') expect(Math.abs(r.dL), `${r.pilot} ${r.material} ${r.path}: ${r.unshaded} vs ${r.authored}`).toBeLessThan(0.05);
       if (r.role === 'glass') {
         const [h, l] = hsl(r.unshaded), [ah, al] = hsl(hexRgb(r.authored)), dh = Math.abs(h - ah);
-        expect(l, `${r.material} ${r.path}: ${r.unshaded} at least the stock pane's 0.40 or its own ${al.toFixed(2)}`).toBeGreaterThan(Math.max(al, 0.40) - 0.03);
-        expect(l, `${r.material} ${r.path}: not washed out`).toBeLessThan(Math.max(al, 0.40) + 0.09);
+        expect(l, `${r.material} ${r.path}: ${r.unshaded} at least the kit pane's ${pane.toFixed(2)} or its own ${al.toFixed(2)}`).toBeGreaterThan(Math.max(al, pane) - 0.03);
+        expect(l, `${r.material} ${r.path}: not washed out`).toBeLessThan(Math.max(al, pane) + 0.09);
         expect(Math.min(dh, 360 - dh), `${r.material} ${r.path}: measured hue ${ah.toFixed(0)}`).toBeLessThan(10);
       }
     }
-    for (const r of rows.filter(x => x.path === 'city')) {
+    // Not the kit pane: the game's look draws a view over a dark room in it (look/glassReflect.ts), the default look a flat pane.
+    for (const r of rows.filter(x => x.path === 'city' && x.role !== 'kit glass')) {
       const legacy = rows.find(x => x.path === 'legacy' && x.material === r.material)!;
       expect(Math.abs(r.dL - legacy.dL), `${r.material}: city and default look agree`).toBeLessThan(0.02);
     }

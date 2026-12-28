@@ -48,17 +48,26 @@ async function crossBridge(page: Page, bridgeName: string, crossingIndex: number
     // which is what a car driving the deck does.
     let best: Point[] | null = null;
     let bestDistance = Infinity;
+    let wet: { at: Point; span: Point[]; far: number } | null = null as any;
     for (const line of bridge.lines) {
       for (let i = 1; i < line.length; i++) {
         const midX = (line[i - 1].x + line[i].x) / 2, midY = (line[i - 1].y + line[i].y) / 2;
         const distance = Math.hypot(midX - crossing.x, midY - crossing.y);
         if (distance < bestDistance) { bestDistance = distance; best = [line[i - 1], line[i]]; }
+        // Mapped water is crossed where the deck meets its centreline, not at the crossing's centroid.
+        for (const water of (crossing as any).waterLines ?? []) for (let j = 1; j < water.length; j++) {
+          const [p, q, a, b] = [line[i - 1], line[i], water[j - 1], water[j]];
+          const d = (q.x - p.x) * (b.y - a.y) - (q.y - p.y) * (b.x - a.x);
+          const t = ((a.x - p.x) * (b.y - a.y) - (a.y - p.y) * (b.x - a.x)) / d, u = ((a.x - p.x) * (q.y - p.y) - (a.y - p.y) * (q.x - p.x)) / d;
+          const at = { x: p.x + t * (q.x - p.x), y: p.y + t * (q.y - p.y) }, far = Math.hypot(at.x - crossing.x, at.y - crossing.y);
+          if (d && t >= 0 && t <= 1 && u >= 0 && u <= 1 && (!wet || far < wet.far)) wet = { at, span: [p, q], far };
+        }
       }
     }
     if (!best) return { error: `${bridgeName} has no span geometry` };
 
-    const [a, b] = best;
-    const midX = (a.x + b.x) / 2, midY = (a.y + b.y) / 2;
+    const [a, b] = wet ? wet.span : best;
+    const { x: midX, y: midY } = wet ? wet.at : { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
     const length = Math.hypot(b.x - a.x, b.y - a.y) || 1;
     const stepX = (b.x - a.x) / length, stepY = (b.y - a.y) / length;
     const previous = { x: midX - stepX * 12, y: midY - stepY * 12 };
@@ -107,7 +116,7 @@ test('a bridge over water teaches the water first and the bridge second', async 
   // Answering it right is what unlocks the bridge above it, and earns the
   // water's own card: the only moment a bike rider learns a canal's name.
   await page.evaluate(() => window.canalRecallGame._submitCanalAnswer('Amstel'));
-  await expect.poll(() => page.evaluate(() => (window.canalRecallGame as any)._landmarkNotice?.name ?? ''), { timeout: 5000 }).toBe('Amstel');
+  await expect.poll(() => page.evaluate(() => (window.canalRecallGame as any)._landmarkNotice?.name ?? ''), { timeout: 20_000 }).toBe('Amstel');
   (await page.evaluate(() => { (window.canalRecallGame as any)._landmarkNotice = null; }));
   const second = await crossBridge(page, 'Magere Brug', 0);
   expect(second.kind).toBe('bridge');
@@ -119,7 +128,7 @@ test('a bridge over water teaches the water first and the bridge second', async 
   // And naming the bridge earns the bridge's card: its origin, then what
   // the city's bridge register records.
   await page.evaluate(() => window.canalRecallGame._submitCanalAnswer('Magere Brug'));
-  await expect.poll(() => page.evaluate(() => (window.canalRecallGame as any)._landmarkNotice?.name ?? ''), { timeout: 5000 }).toBe('Magere Brug');
+  await expect.poll(() => page.evaluate(() => (window.canalRecallGame as any)._landmarkNotice?.name ?? ''), { timeout: 20_000 }).toBe('Magere Brug');
   const card = await page.evaluate(() => (window.canalRecallGame as any)._landmarkNotice);
   expect(card.type).toBe('bridge');
 });

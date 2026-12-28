@@ -148,6 +148,8 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
     const tick = () => {
       const g = w.canalRecallGame;
       if (g._landmarkNotice && g._neighborhoodNotice && g._neighborhoodNoticeTimer > 0) w.__g4TwoCards++;
+      // What the plaque counts while the stamp is fresh: seconds, which a slow machine has used up before the test looks.
+      if (g._freeRideCollection.stampMoment) w.__g4StampTally ??= g._freeRideTally();
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -210,7 +212,7 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
       collection: JSON.parse(localStorage.getItem('canalRecall.freeRideCollection.v1') || '{}'),
       session: (window as any).__canalRecallSession,
       progress: g._freeRideChecklistProgress(hood),
-      tally: g._freeRideTally(),
+      tally: (window as any).__g4StampTally,
       postcard: g._neighborhoodNotice,
     };
   }, list.hood);

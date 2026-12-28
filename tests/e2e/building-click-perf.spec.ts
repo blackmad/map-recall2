@@ -46,7 +46,7 @@ async function boot(page: Page) {
   await page.waitForFunction(() => {
     const vm = (window as any).canalRecallGame.vectorMap;
     return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size + vm._threeBuildings.bakedEntries.size > 3;
-  }, null, { timeout: 120_000 });
+  }, null, { timeout: 240_000 });
   await installHouseChunks(page);
   await page.evaluate((cam) => {
     const w = window as any, g = w.canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;

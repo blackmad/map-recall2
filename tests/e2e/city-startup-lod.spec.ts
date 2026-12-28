@@ -3,17 +3,18 @@ import { installHouseChunks, openRoute } from './helpers';
 import { budget } from './helpers/budget';
 
 test('mobile city shells remain until detailed buildings install', async ({ page }, testInfo) => {
+  test.setTimeout(600_000); // a machine without a graphics card paints the wall textures for minutes
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', msg => { if (msg.type() === 'error' && /shader|WebGLProgram/.test(msg.text())) errors.push(msg.text()); });
   await openRoute(page, { viewMode: 'chase' });
-  await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._threeBuildings?.chunks, null, { timeout: 90_000 });
+  await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._threeBuildings?.chunks, null, { timeout: 240_000 });
   await installHouseChunks(page);
   // The far shell of a house is a `coarse:` piece on a phone, a ready-made `baked:` cell on a computer.
   await expect.poll(() => page.evaluate(() => {
     const keys = (window as any).__houseChunks().map(([key]: [string]) => key);
     return keys.some((k: string) => k.startsWith('near:')) && keys.some((k: string) => /^(coarse|baked):/.test(k));
-  }), { timeout: 90_000 }).toBe(true);
+  }), { timeout: 240_000 }).toBe(true);
   // Then wait until a detailed building has installed over a built shell. Both chunks existing is not enough: the
   // near chunks can still be fading in (not installed yet), or a near chunk can install before its tile's shell is
   // built. Since the city world builds during the briefing (3f2dd8684) the ride starts sooner and the check above
@@ -25,7 +26,7 @@ test('mobile city shells remain until detailed buildings install', async ({ page
       for (const id of chunk.ranges.keys()) if (t.installedDetailIds.has(id)) return true;
     }
     return false;
-  }), { timeout: 90_000, message: 'a detailed building installs over a built shell' }).toBe(true);
+  }), { timeout: 240_000, message: 'a detailed building installs over a built shell' }).toBe(true);
   const status = await page.evaluate(() => {
     const vm = (window as any).canalRecallGame.vectorMap, t = vm._threeBuildings;
     let checked = 0;

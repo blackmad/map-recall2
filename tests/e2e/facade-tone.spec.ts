@@ -1,3 +1,4 @@
+// no-draw: the pictures and their tones are a record for a person who runs it with drawing on; it compares nothing.
 /**
  * Facade tone (issue #71): large-recipe and landmark GLBs beside the procedural rows, desktop frames at seven spots
  * (camera pinned since #73, so two runs frame alike), with the luma of each pipeline's pixels. Not part of check:canal: a before/after record for look changes.
