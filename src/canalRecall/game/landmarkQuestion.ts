@@ -54,7 +54,7 @@ export interface QuestionLandmark extends WorldPoint {
 
 /** Same normalisation spirit as answerPath: case, accents, punctuation. */
 export function nameKey(name: string): string {
-  return name.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
 /** Whether `point` is ahead of the rider within `radiusPx` and the cone. */

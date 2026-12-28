@@ -36,6 +36,8 @@ test('the ride files tell every fact and every name the record holds', () => {
   for (const [key, entry] of record) {
     assert.equal(english.get(key)?.nameOrigin, entry.nameOrigin);
     assert.equal(dutch.get(key)?.nameOriginNl, entry.nameOriginNl || entry.nameOrigin);
+    assert.equal(english.get(key)?.nameLine, entry.nameLine); // the line under the street sign
+    assert.equal(dutch.get(key)?.nameLineNl, entry.nameLineNl);
   }
 });
 
@@ -44,9 +46,9 @@ function host(extra: Record<string, unknown> = {}): any {
   const self: any = {
     streetKnowledge: new Map(), _facts: buildFactIndex(null), _factRotation: { history: {}, shown: 0, recentKinds: [] },
     _landmarkNotice: null, _normaliseCanalName: (name: string) => name, _rideTextReady: false, vectorMap: {}, raceTime: 5,
-    _ensureLandmarkImage: () => {}, ...extra,
+    _ensureLandmarkImage: () => {}, _releaseLandmarkApproach: () => {}, ...extra,
   };
-  for (const name of ['_showStreetKnowledge', '_showLandmarkNotice', '_withRotatedFact', '_commitFact', '_tellWaitingCard'] as const) {
+  for (const name of ['_showStreetKnowledge', '_showLandmarkNotice', '_withRotatedFact', '_articleFactId', '_commitFact', '_tellWaitingCard'] as const) {
     self[name] = (GameLandmarkRuntime.prototype as any)[name];
   }
   return self;

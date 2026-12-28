@@ -3,21 +3,39 @@
  * along a path (or the game's planned route) at a set speed. Nothing else about the ride is changed, except that
  * places of war and mourning never get a card in a cheerful film.
  */
-export interface RiderOptions { path: [number, number][] | null; speedKmh: number; boat: boolean; quiet: boolean; hud: boolean }
+export interface RiderOptions { path: [number, number][] | null; speedKmh: number; met: boolean; boat: boolean; quiet: boolean; hud: boolean }
 
 export function installRider(o: RiderOptions): void {
   const w = window as any, g = w.canalRecallGame, p = g.player, ppm = (0, eval)('PIXELS_PER_METER') as number;
   const SOMBRE = /holocaust|genocide|oorlog|\bwar\b|resistance|memorial|monument|gedenk|anne frank|joods|jewish|slavery|slavernij/i;
-  const world = ([lat, lng]: [number, number]): { x: number; y: number } => g.osmLoader.latLngToWorld(lat, lng);
+  const world = ([lat, lng]: [number, number]): { x: number; y: number } => {
+    const l = g.osmLoader;
+    if (l.latLngToWorld) return l.latLngToWorld(lat, lng);
+    // The versions of October had this sum in the page only (scripts/film/then.ts).
+    return { x: l._lastOffsetX + (lng - l._lastCenterLng) * 111320 * Math.cos((l._lastCenterLat * Math.PI) / 180) * ppm, y: l._lastOffsetY - (lat - l._lastCenterLat) * 111320 * ppm };
+  };
   const route = (): { x: number; y: number }[] => (o.path ? o.path.map(world) : g.routePath ?? []);
-  const rider = { on: false, held: false, index: 0, go() { this.on = true; }, state: () => ({ question: g.quizPromptName || '', choices: g._choiceOrder || [], kmh: (p.speed / ppm) * 3.6, state: g.state }) };
+  /** Metres to the first turn of the planned route. */
+  const turnM = (): number => { const t = g._junctionCall ?? g._junctionTurns?.turns[0]; return t ? Math.hypot(t.x - p.x, t.y - p.y) / ppm : Infinity; };
+  if (o.met) {
+    for (const name of new Set(g._routeNamesAhead(10).names as string[])) if (name) g.recall.expose(g._recallFeatureAt(name, p.x, p.y));
+    g._metMemo = null;
+    g._teachRide = { firstRide: false, metNames: [] };
+    g.revealedNames.clear();
+    g._beginJunctionCalls();
+  }
+  g.routeDifficulty = 'medium';
+  // Rides that call their turns always draw the route line; a shot of the city alone goes without it.
+  if (!o.hud && g._routeLineShown) g._routeLineShown = () => false;
+  const rider = { on: false, held: false, index: 0, go() { this.on = true; }, state: () => ({ question: g.quizPromptName || '', called: g._junctionAsked?.() || '', turnM: turnM(), choices: g._choiceOrder || [], kmh: (p.speed / ppm) * 3.6, state: g.state }) };
   w.__rider = rider;
 
   const wrap = (name: string): void => { const real = g[name]; if (typeof real === 'function') g[name] = function (...a: unknown[]) { if (rider.held) return undefined; return real.apply(this, a); }; };
   wrap('_update'); wrap('_tickFixed');
 
   // A film without cards still gets asked: answered at once, or the bike stands still behind a blue line nobody explains.
-  if (!o.hud) { const tick = g._tickFixed; g._tickFixed = function (...a: unknown[]) { const r = tick.apply(this, a); if (g.quizPromptName) g._submitCanalAnswer(g.quizPromptName); return r; }; }
+  const step = g._tickFixed ? '_tickFixed' : '_update';
+  if (!o.hud) { const tick = g[step]; g[step] = function (...a: unknown[]) { const r = tick.apply(this, a); if (g.quizPromptName) g._submitCanalAnswer(g.quizPromptName); return r; }; }
 
   if (o.path) {
     if (o.boat) g.travelMode = 'boat';

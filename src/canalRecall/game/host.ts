@@ -51,6 +51,9 @@ export interface Vehicle extends WorldPoint {
   /** Street following's queued turn and junction wait, for the HUD pad;
    *  null outside 'street' control. */
   readonly streetFollowView?: Omit<import('./collaborators').StreetPadView, 'buttons'> | null;
+  /** Street following itself, for the painted arrow ahead (roadArrow.ts). */
+  readonly streetFollowState?: import('../streetFollow').StreetFollowState | null;
+  maxSpeed?: number;
 }
 
 /** Construction, canvas and per-frame state that every subsystem uses. */
@@ -144,6 +147,10 @@ export interface LandmarkHost extends GameCoreHost {
   _landmarkNoticeHold: NoticeHold;
   /** Construction year, type and listing for clicked buildings, loaded
    *  around the rider (`buildingFacts.ts`). */
+  /** The drawn pictures on the place cards (placePictures.ts). */
+  _placePictures?: import('./placePictures').PlacePictures;
+  /** The longer stories behind More, per language, fetched on the first ask. */
+  _rideMore?: (language: import('../facts/rideText').RideLanguage) => Promise<import('../facts/rideMore').RideMore>;
   _buildingFacts?: import('../buildingFacts').BuildingFactStore;
   /** The businesses near the player, fetched on the first click on a shopfront (shopRuntime.ts). */
   _shopTiles?: import('../shopDirectory/tiles').ShopTiles | null;
@@ -183,7 +190,7 @@ export interface LandmarkHost extends GameCoreHost {
   /** Stops listening for a change of language, which fetches the other language's texts. */
   _rideTextLanguage?: (() => void) | null;
   /** The street card asked for before those texts arrived. */
-  _waitingKnowledge?: { name: string; type: 'street' | 'water' | 'bridge'; id: string; at: number } | null;
+  _waitingKnowledge?: { name: string; type: 'street' | 'water' | 'bridge'; id: string; at: number; originTold?: boolean } | null;
   _tellWaitingCard(): void;
   /** City whose start files were prefetched on the setup screen. */
   _prefetchedCityId?: string;
@@ -204,6 +211,9 @@ export interface LandmarkHost extends GameCoreHost {
   _freeRideCollectionOn?(): boolean;
   /** Opens the origin of the street name on the sign (freeRideTrivia.ts). */
   _freeRideStreetOrigin?(): void;
+  /** The line under the street sign this frame, or '' (streetStory.ts). */
+  _streetStoryLine?: string;
+  _streetStoryCue?: import('./streetStory').StreetStoryCue;
   /** Consumes a pending passport-stamp postcard for this neighbourhood. */
   _freeRideTakeStampPostcard?(hood: string): boolean;
   /** Whether this neighbourhood's stamped postcard waits: it shows on a phone too (#286). */
@@ -405,7 +415,7 @@ export interface RecallHost extends GameCoreHost {
   /** Owned by other subsystems. */
   _savePreferences(): void;
   _setRouteError(message: string): void;
-  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean): void;
+  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean, originTold?: boolean): void;
   _clearLandmarkNotice(): void;
   _neighborhoodNotice: { name: string; kind?: string; imageArea?: string; stamped?: boolean } | null;
   _neighborhoodNoticeTimer: number;

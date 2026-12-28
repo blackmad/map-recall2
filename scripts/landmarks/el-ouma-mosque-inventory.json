@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "id": "el-ouma-mosque",
+ "pand": "0363100012136224",
+ "brief": "scripts/landmarks/el-ouma-mosque-brief.md",
+ "signature": [
+  "eo-minaret",
+  "eo-domes",
+  "eo-portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-89",
+   "bearing": 89,
+   "lengthM": 32.2,
+   "centre": [
+    4.839364,
+    52.3635705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 28.3,
+   "centre": [
+    4.83915,
+    52.363797
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-269",
+   "bearing": 269,
+   "lengthM": 22.3,
+   "centre": [
+    4.838994,
+    52.363674
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-180",
+   "bearing": 180,
+   "lengthM": 17,
+   "centre": [
+    4.8391215,
+    52.363575
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002834_pano_0011_000066",
+   "capturedAt": "2022-12-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "eo-minaret",
+     "kind": "tower",
+     "where": "square pale brick minaret with an open gallery of posts and a small dark dome",
+     "approxSizeM": [
+      2.6,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002834_pano_0011_000056",
+     "how": "North side"
+    },
+    {
+     "id": "eo-domes",
+     "kind": "tower",
+     "where": "two dark lead domes, one on a drum with small arched windows",
+     "approxSizeM": [
+      5.9,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002834_pano_0011_000056",
+     "how": "Roof"
+    },
+    {
+     "id": "eo-portal",
+     "kind": "other",
+     "where": "tall cream portal with a pointed arch and a patterned screen door",
+     "approxSizeM": [
+      4.1,
+      9.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002834_pano_0011_000056",
+     "how": "South front"
+    }
+   ]
+  },
+  {
+   "tag": "w05-180",
+   "bearing": 180,
+   "lengthM": 9.9,
+   "centre": [
+    4.839297,
+    52.3633785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-87",
+   "bearing": 87,
+   "lengthM": 5.2,
+   "centre": [
+    4.839368,
+    52.3634025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-269",
+   "bearing": 269,
+   "lengthM": 4.9,
+   "centre": [
+    4.839247,
+    52.363554
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

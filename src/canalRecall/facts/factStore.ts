@@ -16,6 +16,7 @@ import {
   pruneHistory,
   recordShown,
   type FactChoice,
+  type ToldSentence,
   type RotationState,
 } from './factRotation';
 import { similarity } from './factQuality';
@@ -36,6 +37,9 @@ export interface FeatureFactEntry {
 /** Facts by feature id, as the runtime holds them. */
 export type FactIndex = Map<string, FeatureFactEntry>;
 
+/** Above this two records of one place tell the same story (Westerpark, Weesperplein: 0.65 and up; different stories stay under 0.6). */
+const SAME_STORY = 0.6;
+
 export function buildFactIndex(file: FactsFile | null | undefined): FactIndex {
   const index: FactIndex = new Map();
   for (const feature of file?.features || []) {
@@ -47,7 +51,16 @@ export function buildFactIndex(file: FactsFile | null | undefined): FactIndex {
         openingNl: feature.openingNl?.trim() || undefined,
       };
       index.set(feature.id, entry);
-      for (const id of feature.alsoFor ?? []) if (!index.has(id)) index.set(id, { ...entry, ownDescription: true });
+    }
+  }
+  for (const feature of file?.features || []) {
+    const entry = feature?.alsoFor && index.get(feature.id);
+    if (entry) for (const id of feature.alsoFor!) {
+      const own = index.get(id);
+      // The Vondelpark is a park and a street name: its card tells what is known under either, the same story once.
+      index.set(id, own
+        ? { ...own, facts: [...own.facts, ...entry.facts.filter((fact) => own.facts.every((known) => similarity(fact.text, known.text) < SAME_STORY))] }
+        : { ...entry, ownDescription: true });
     }
   }
   return index;
@@ -223,7 +236,7 @@ export function keepDutchLede(fact: Pick<Fact, 'textNl'>, ledeLang: string | und
 export function commitShownFact(
   storage: FactStorage | null | undefined,
   state: RotationState,
-  choice: FactChoice,
+  choice: ToldSentence,
 ): RotationState {
   const next = recordShown(state, choice);
   saveRotationState(storage, next);

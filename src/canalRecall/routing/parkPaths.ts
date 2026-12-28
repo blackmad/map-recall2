@@ -77,3 +77,15 @@ export function parkPathWays(extract: Pick<ParkPathsExtract, 'ways'> | null | un
   }
   return ways;
 }
+
+/**
+ * The park paths without the foot-only bridges the rider walks over (walkBridges.ts). A bridge at a park's edge is
+ * itself a park footway, and an ordinary path over it wins from the walk link (`walkLinkUnderfoot`): the Kleine Jan
+ * Wilsbrug (feedback bdbf1bf2) and eight more were ridden at full speed. The approaches stay park paths.
+ */
+export function withoutWalkedBridges<W extends Pick<ParkPathWay, 'osm'>>(
+  ways: readonly W[], walk: { links: ReadonlyArray<{ bridges: readonly string[] }> },
+): W[] {
+  const bridges = new Set(walk.links.flatMap((link) => link.bridges));
+  return ways.filter((way) => !bridges.has(way.osm));
+}

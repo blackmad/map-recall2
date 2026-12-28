@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-248",
+ "pand": "0363100012169387",
+ "brief": "scripts/landmarks/keizersgracht-248-brief.md",
+ "signature": [
+  "kg-arms",
+  "kg-stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-183",
+   "bearing": 183,
+   "lengthM": 12.5,
+   "centre": [
+    4.8839405,
+    52.371988
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-93",
+   "bearing": 93,
+   "lengthM": 5.8,
+   "centre": [
+    4.884482,
+    52.371996
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00716",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kg-arms",
+     "kind": "other",
+     "where": "two carved coats of arms in the frieze with MDCCX between them",
+     "approxSizeM": [
+      5.8,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000199",
+     "how": "frieze in the builder"
+    },
+    {
+     "id": "kg-stoop",
+     "kind": "other",
+     "where": "stone stoop with a railing to a double door",
+     "approxSizeM": [
+      3.5,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000199",
+     "how": "stoop in the builder"
+    },
+    {
+     "id": "kg-shop",
+     "kind": "other",
+     "where": "basement shop with a name board",
+     "approxSizeM": [
+      1.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000199",
+     "how": "front in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w03-94",
+   "bearing": 94,
+   "lengthM": 4.2,
+   "centre": [
+    4.884034,
+    52.372004
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

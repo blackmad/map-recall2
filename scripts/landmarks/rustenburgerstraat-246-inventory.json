@@ -1,0 +1,209 @@
+{
+ "schemaVersion": 1,
+ "id": "rustenburgerstraat-246",
+ "pand": "0363100012164850",
+ "brief": "scripts/landmarks/rustenburgerstraat-246-brief.md",
+ "signature": [
+  "stepped-gables",
+  "tile-sign",
+  "stair-gable",
+  "school-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-165",
+   "bearing": 165,
+   "lengthM": 32.7,
+   "centre": [
+    4.897747,
+    52.352417
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00226",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stepped-gables",
+     "kind": "other",
+     "where": "two brick gables with stone-edged slopes, a stepped top and a carved niche, at both ends of the street front",
+     "approxSizeM": [
+      7.3,
+      20.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-12-20_09-04-31_00102",
+     "how": "gable outline cut as one wall, stone edges, steps and niche standing out"
+    },
+    {
+     "id": "tile-sign",
+     "kind": "lettering",
+     "where": "arched panel of yellow and blue tiles with a red M over the front door",
+     "approxSizeM": [
+      1.8,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-12-20_09-04-31_00102",
+     "how": "set-back blue panel with a raised yellow field and a red M; the small name under it is left out"
+    },
+    {
+     "id": "school-windows",
+     "kind": "window-shape",
+     "where": "tall cream windows in threes and pairs, arched on the ground floor, straight with a stone beam above",
+     "approxSizeM": [
+      2.1,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-12-20_09-04-31_00102",
+     "how": "separate openings with frames, posts and slim bars"
+    }
+   ]
+  },
+  {
+   "tag": "w02-263",
+   "bearing": 263,
+   "lengthM": 20.6,
+   "centre": [
+    4.8974705,
+    52.3525195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-12-20_09-04-31_00120",
+   "capturedAt": "2024-12-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-gable",
+     "kind": "other",
+     "where": "stair wall that rises in steps, with nine small windows climbing along the stairs and round stone caps on top",
+     "approxSizeM": [
+      7,
+      19.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-12-20_09-04-31_00120",
+     "how": "stepped wall outline with nine cut windows, three blind niches and two round caps"
+    },
+    {
+     "id": "cream-gate",
+     "kind": "other",
+     "where": "tall cream wooden gate under an arched light",
+     "approxSizeM": [
+      2.1,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-12-20_09-04-31_00120",
+     "how": "two closed leaves set back in the opening, glass above"
+    }
+   ]
+  },
+  {
+   "tag": "w03-82",
+   "bearing": 82,
+   "lengthM": 14.9,
+   "centre": [
+    4.8976035,
+    52.3525665
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-75",
+   "bearing": 75,
+   "lengthM": 9.9,
+   "centre": [
+    4.8979585,
+    52.352499
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-12-20_08-23-50_01021",
+   "capturedAt": "2024-12-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-345",
+   "bearing": 345,
+   "lengthM": 5.8,
+   "centre": [
+    4.897898,
+    52.352535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-255",
+   "bearing": 255,
+   "lengthM": 5.8,
+   "centre": [
+    4.897505,
+    52.352403
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00239",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-345",
+   "bearing": 345,
+   "lengthM": 5,
+   "centre": [
+    4.8977615,
+    52.352512
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-345",
+   "bearing": 345,
+   "lengthM": 4.6,
+   "centre": [
+    4.8976815,
+    52.3525285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-345",
+   "bearing": 345,
+   "lengthM": 4.2,
+   "centre": [
+    4.897822,
+    52.352534
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "pic": "2026-12-27-kinkerstraat-after",
+  "sha": "5b395ef38012d310",
+  "at": "52.367378,4.872811,336",
+  "photo": "2025, 0 m away",
+  "faults": [
+    {
+      "kind": "wrong name",
+      "where": "room-66-and-doors (59-86 % from the left)",
+      "what": "game \"ROOM 66\", photo \"mooy\"",
+      "answer": "not a fault: the directory of August 2025 has ROOM 66 here; the word in the photo is read past a tram shelter, and this change does not touch names"
+    },
+    {
+      "kind": "wrong name",
+      "where": "go-nk (86-100 % from the left)",
+      "what": "game \"GO NK (cut off by the picture edge)\", photo \"WAXING\"",
+      "answer": "not a fault: GO NKD is the waxing salon in the photo"
+    }
+  ]
+}

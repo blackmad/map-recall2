@@ -255,7 +255,7 @@ const tileOfLngLat = (lng: number, lat: number) => {
 
 export class PreviewSession {
   readonly chain: Chain = gameChain();
-  private tiles = new Map<string, Row[]>();
+  tiles = new Map<string, Row[]>();
   private index: Record<string, string> | null = null;
   atlas: Awaited<ReturnType<typeof loadAtlas>> | null = null;
   /** The ride's lit city look (sunny rig) for this atlas look. */

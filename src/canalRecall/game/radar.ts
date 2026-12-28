@@ -20,7 +20,8 @@
 
 import { ORIGIN, KX, KY, type Vec2 } from '../ownMap/frame';
 import { GROUND_LOOK_TONES } from '../ownGround/groundLook';
-import { GROUND_TONES, HIGHLIGHT_CORAL } from '../look/palette';
+import { GROUND_TONES } from '../look/palette';
+import { enamelTheme, plateTheme } from '../hudTheme';
 
 // ---- Pure helpers (tested in radar.test.ts) ----------------------------------
 
@@ -50,12 +51,12 @@ export function radarOffset(d: Vec2, rotation: number, pxPerMetre: number): Vec2
   return [(dx * c + dyS * s) * pxPerMetre, (-dx * s + dyS * c) * pxPerMetre];
 }
 
-/** A marker inside the radar, or clamped to the rim (`clamped`) when it is off it. */
-export function clampToRim(offset: Vec2, rimPx: number): { at: Vec2; clamped: boolean; angle: number } {
-  const len = Math.hypot(offset[0], offset[1]);
+/** A marker on the plate, or (`clamped`) pushed out to its edge along the line from the centre when it is off it. */
+export function clampToEdge(offset: Vec2, halfPx: number): { at: Vec2; clamped: boolean; angle: number } {
   const angle = Math.atan2(offset[1], offset[0]);
-  if (len <= rimPx) return { at: offset, clamped: false, angle };
-  return { at: [Math.cos(angle) * rimPx, Math.sin(angle) * rimPx], clamped: true, angle };
+  const reach = Math.max(Math.abs(offset[0]), Math.abs(offset[1]));
+  if (reach <= halfPx) return { at: offset, clamped: false, angle };
+  return { at: [offset[0] * halfPx / reach, offset[1] * halfPx / reach], clamped: true, angle };
 }
 
 /** Tiles (inclusive index range) covering a square of half-size `r` around `at`. */
@@ -98,19 +99,18 @@ const BRIGHT = GROUND_LOOK_TONES.bright;
  *  they read against the land at a glance (the first pass, land lifted 35%
  *  towards paper, left cream streets on cream). */
 export const RADAR_COLORS = {
-  land: rgb(mix(BRIGHT.land!, [251, 248, 242], 0.12)),
+  land: '#e9ecef',
   park: rgb(mix(GROUND_TONES.park, BRIGHT.land!, 0.3)),
   water: rgb(BRIGHT.water),
   street: '#ffffff',
-  streetCasing: rgb(BRIGHT.asphalt),
+  streetCasing: '#b9c0c9',
   major: '#fff1c9',
   cycle: rgb(BRIGHT.cycle),
   route: '#38BDF8',
   routeCasing: 'rgba(3,18,28,0.78)',
   routePassed: 'rgba(56,189,248,0.38)',
-  rim: 'rgba(251,248,242,0.97)',
-  rimLine: 'rgba(31,28,23,0.28)',
-  rider: '#1f1c17',
+  rim: '#ffffff',
+  rider: enamelTheme.enamel,
   /** Free Ride's unopened places: the HUD copper (hudTheme daylight accent). */
   place: '#b4682c',
   /** Over everything outside a lit area. */
@@ -402,28 +402,28 @@ export class RadarMap {
     const diameter = Math.min(rect.width, rect.height);
     const R = diameter / 2;
     const cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2;
-    const inner = R - 3;
+    const inner = R - 1.5;
     const scale = inner / view.radiusM; // CSS px per metre now
     this.ensureScale(inner / minRadiusM, dpr);
 
     ctx.save();
-    // Card: paper rim with the HUD's shadow.
+    // A plate with a thin white edge, small corners and the HUD's shadow.
+    const plate = (half: number, corner: number) => { ctx.beginPath(); ctx.roundRect(cx - half, cy - half, half * 2, half * 2, corner); };
     ctx.shadowColor = 'rgba(31,28,23,0.22)';
     ctx.shadowBlur = 14;
     ctx.shadowOffsetY = 3;
     ctx.fillStyle = RADAR_COLORS.rim;
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    plate(R, 4); ctx.fill();
     ctx.shadowColor = 'transparent';
-    ctx.strokeStyle = RADAR_COLORS.rimLine; ctx.lineWidth = 1;
-    ctx.stroke();
 
-    ctx.beginPath(); ctx.arc(cx, cy, inner, 0, Math.PI * 2); ctx.clip();
+    plate(inner, 2); ctx.clip();
     ctx.fillStyle = RADAR_COLORS.land;
     ctx.fillRect(cx - inner, cy - inner, inner * 2, inner * 2);
 
     // Map sheet. Tiles cover the square circumscribing the rim at this radius.
     if (this.data) {
-      const range = tileRange(view.at, view.radiusM + 4);
+      // The corners of the square, whichever way the map is turned.
+      const range = tileRange(view.at, view.radiusM * Math.SQRT2 + 4);
       const before = this.tiles.size;
       const complete = this.ensureTiles(range, view.at);
       this.ensureSheet(range, complete, this.tiles.size !== before);
@@ -471,7 +471,7 @@ export class RadarMap {
       const o = radarOffset([view.area.at[0] - view.at[0], view.area.at[1] - view.at[1]], view.rotation, scale);
       const ringPx = view.area.radiusM * scale;
       ctx.beginPath();
-      ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+      ctx.rect(cx - inner, cy - inner, inner * 2, inner * 2);
       ctx.moveTo(cx + o[0] + ringPx, cy + o[1]);
       ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
       ctx.fillStyle = RADAR_COLORS.areaShade;
@@ -484,7 +484,7 @@ export class RadarMap {
       const ringR = diameter < 120 ? 3 : 3.5;
       for (const place of view.places) {
         const o = radarOffset([place[0] - view.at[0], place[1] - view.at[1]], view.rotation, scale);
-        const placed = clampToRim(o, inner - ringR - 2);
+        const placed = clampToEdge(o, inner - ringR - 2);
         ctx.globalAlpha = placed.clamped ? 0.6 : 1;
         ctx.beginPath(); ctx.arc(cx + placed.at[0], cy + placed.at[1], ringR, 0, Math.PI * 2);
         ctx.fillStyle = '#fbf8f2'; ctx.fill();
@@ -497,23 +497,23 @@ export class RadarMap {
     ctx.save();
     // North tick on the rim.
     const north = radarOffset([0, 1], view.rotation, 1);
-    ctx.fillStyle = 'rgba(31,28,23,0.72)';
     ctx.font = `700 ${diameter < 120 ? 8 : 9}px system-ui, -apple-system, "Segoe UI", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    const nr = R - (diameter < 120 ? 7 : 8);
+    const [nx, ny] = clampToEdge([north[0] * R * 2, north[1] * R * 2], R - (diameter < 120 ? 8 : 9)).at;
     ctx.fillStyle = RADAR_COLORS.rim;
-    ctx.beginPath(); ctx.arc(cx + north[0] * nr, cy + north[1] * nr, diameter < 120 ? 6 : 7, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(31,28,23,0.8)';
-    ctx.fillText('N', cx + north[0] * nr, cy + north[1] * nr + 0.5);
+    ctx.beginPath(); ctx.arc(cx + nx, cy + ny, diameter < 120 ? 6 : 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = RADAR_COLORS.rider;
+    ctx.fillText('N', cx + nx, cy + ny + 0.5);
 
     // Destination: a pin inside, an arrow on the rim when off the radar.
     if (view.destination) {
       const o = radarOffset([view.destination[0] - view.at[0], view.destination[1] - view.at[1]], view.rotation, scale);
       const pinRim = inner - 9;
-      const placed = clampToRim(o, pinRim);
+      const placed = clampToEdge(o, pinRim);
       ctx.translate(cx + placed.at[0], cy + placed.at[1]);
-      ctx.fillStyle = HIGHLIGHT_CORAL;
+      // The red of the cycle sign that names it.
+      ctx.fillStyle = plateTheme.red;
       ctx.strokeStyle = '#fbf8f2';
       ctx.lineWidth = 2;
       if (placed.clamped) {

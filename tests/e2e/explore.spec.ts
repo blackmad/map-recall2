@@ -8,10 +8,23 @@ import { expect, test, type Page } from '@playwright/test';
 // EXPLORE_SHOTS=<dir> saves desktop/phone screenshots of the list, panel and request states.
 const PATH = process.env.EXPLORE_PATH ?? '/canal-drive/explore.html';
 const SHOTS = process.env.EXPLORE_SHOTS;
+// EXPLORE_MAPLIBRE=<package>/dist serves the map library from disk, for a machine that cannot reach unpkg.com.
+const MAPLIBRE = process.env.EXPLORE_MAPLIBRE;
+
+const BLANK_TILE = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==', 'base64');
 
 async function boot(page: Page, query = '') {
   const threeRequests: string[] = [];
   page.on('request', r => { if (/three\.bundle\.js/.test(r.url())) threeRequests.push(r.url()); });
+  // The map's background is somebody else's server: a blank tile stands in, so these tests ask only about our page.
+  await page.route(/basemaps\.cartocdn\.com/, r => r.fulfill({ contentType: 'image/png', body: BLANK_TILE }));
+  // Its style too: a plain background without the streets, and glyph files without glyphs.
+  await page.route(/tiles\.openfreemap\.org/, r => {
+    const url = r.request().url();
+    if (/\/styles\//.test(url)) return r.fulfill({ json: { version: 8, name: 'blank', glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf', sources: {}, layers: [{ id: 'background', type: 'background', paint: { 'background-color': '#f2f0ea' } }] } });
+    return /\/fonts\//.test(url) ? r.fulfill({ contentType: 'application/x-protobuf', body: Buffer.alloc(0) }) : r.fulfill({ status: 204, body: '' });
+  });
+  if (MAPLIBRE) await page.route(/unpkg\.com\/maplibre-gl@/, r => r.fulfill({ path: `${MAPLIBRE}/${r.request().url().split('/').pop()}` }));
   await page.goto(`${PATH}${query}`);
   await expect(page.locator('body[data-ready="1"]')).toBeAttached({ timeout: 20_000 });
   return threeRequests;
@@ -52,7 +65,10 @@ test('loads without three.js, lists buildings and filters by neighbourhood', asy
   await expect(page.locator('#list-title')).toHaveText(/^\d+ in Grachtengordel$/);
   const rows = await page.locator('#list .row').count();
   expect(rows).toBeGreaterThan(5);
-  await expect(page.locator('#list .row-name', { hasText: 'Westerkerk' })).toBeVisible();
+  // The list shows 60 at a time; "Show more" brings the rest.
+  const westerkerk = page.locator('#list .row-name', { hasText: 'Westerkerk' }).first();
+  for (let i = 0; i < 10 && !(await westerkerk.isVisible()) && (await page.locator('#more').isVisible()); i++) await page.locator('#more').click();
+  await expect(westerkerk).toBeVisible();
   expect(new URL(page.url()).searchParams.get('buurt')).toBe('Grachtengordel');
 
   await page.locator('#search').fill('wester');

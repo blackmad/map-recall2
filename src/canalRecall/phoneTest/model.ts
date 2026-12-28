@@ -53,16 +53,36 @@ const ABOVE_S = 25;
 export const STUTTER: readonly Variant[] = [
   { id: 'above', name: 'From above, as phones get it now', flags: { view: 'north' }, rideS: ABOVE_S },
   { id: 'saddle', name: 'From the saddle', flags: { cam: 'fps' }, rideS: ABOVE_S },
+  // David 2026-12-27: buildings look flatter on the phone. What the two things it leaves out there would cost.
+  { id: 'saddle-windows', name: 'With real windows', flags: { cam: 'fps', windowSdf: '1', farWindows: '1', homeRooms: '0' }, rideS: ABOVE_S },
+  { id: 'saddle-shadows', name: 'With shadows all the way', flags: { cam: 'fps', governor: '0' }, rideS: ABOVE_S },
+  // What the windows' depth costs, a shading of the wall alone; in the part by part ride it is switched off and on as well (parts.ts).
+  { id: 'saddle-no-inset', name: 'Without window depth', flags: { cam: 'fps', windowInset: '0' }, needs: 'windowInset', rideS: ABOVE_S },
   { id: 'above-parts', name: 'From above, part by part', flags: { view: 'north' }, rideS: 12, parts: true },
   { id: 'saddle-parts', name: 'From the saddle, part by part', flags: { cam: 'fps' }, rideS: 12, parts: true },
 ];
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id);
-export type TestKind = 'quick' | 'compare' | 'search' | 'stutter';
+/**
+ * Which view a phone starts in (David, 2026-12-26: a low camera, so that more of the architecture shows; on
+ * 2026-12-27 David picked a tilted view of the house fronts, `chase` on phones since PR 973): that one, the old high view (`above=0`),
+ * the low one behind the bike, through the rider's eyes, and the first again, because a warm phone slows down. A view may
+ * become the standard only when its slow frames and longest stall are no worse than those of the old one.
+ */
+export const VIEWS: readonly Variant[] = [
+  { id: 'view-fronts', name: 'Tilted, on the house fronts', flags: { cam: 'chase' }, rideS: ABOVE_S },
+  { id: 'view-high', name: 'High behind the bike, as it was', flags: { cam: 'chase', above: '0' }, rideS: ABOVE_S },
+  { id: 'view-low', name: 'Low behind the bike', flags: { cam: 'close' }, rideS: ABOVE_S },
+  { id: 'view-eyes', name: "Through the rider's eyes", flags: { cam: 'fps', fpsFov: '82' }, rideS: ABOVE_S },
+];
+/** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
+export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id);
+export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views';
 
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
 export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'search') return SEARCH.map(v => v.id);
-  if (kind === 'stutter') return STUTTER.map(v => v.id);
+  if (kind === 'stutter') return STUTTER.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
+  if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];

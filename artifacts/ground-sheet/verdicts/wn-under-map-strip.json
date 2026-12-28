@@ -1,0 +1,17 @@
+{
+ "pair": "wn-under-map-strip",
+ "sheet": "the two published pictures, shuffled as A and B; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The grey paving is one continuous surface to the far building, while A has jagged brown herringbone shards across the left and centre of the lane, repeating into the distance.",
+ "valid": true,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "f038f44f370249a9f8339eae4b5077a606c36451",
+   "after": "0bb8be23cb8090ea900705ffb7799b501b5f1f38"
+  }
+ ],
+ "answer": "pair 2: B, clearly. The grey paving is one continuous surface to the far building, while A has jagged brown herringbone shards across the left and centre of the lane, repeating into the distance."
+}

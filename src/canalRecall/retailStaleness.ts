@@ -128,7 +128,7 @@ export function sameBagBay(row: Pick<StaleRow, 'pand' | 'unitKey'>, e: Pick<Evid
 
 const isGemeentebladActive = (e: Evidence) => e.source === 'gemeenteblad' && /^(Verleend|Aanvraag)$/i.test(e.status ?? '');
 
-const streetNorm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\b(eerste)\b/, '1e').replace(/\b(tweede)\b/, '2e').replace(/\b(derde)\b/, '3e').replace(/[^a-z0-9]/g, '');
+const streetNorm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\b(eerste)\b/, '1e').replace(/\b(tweede)\b/, '2e').replace(/\b(derde)\b/, '3e').replace(/[^a-z0-9]/g, '');
 export type GroundAddress = { street: string; nr: number; letter: string; upper: boolean };
 /** Parse "De Clercqstraat 24-H", "Jan Pieter Heijestraat 119A", "De Clercqstraat 34-3" (a floor). The H, hs, huis
  *  suffix is the ground floor; a number, I-IV or "1e"-style suffix an upper one. */
@@ -156,7 +156,7 @@ export function sameGroundAddress(a: GroundAddress | null, b: GroundAddress | nu
 
 // Trade words that say what a business is: two names sharing only these are not one business.
 const TRADE = new Set(['steak', 'steakhouse', 'house', 'food', 'foods', 'kitchen', 'pizza', 'pizzeria', 'sushi', 'grill', 'shop', 'store', 'coffee', 'wine', 'deli', 'bakery', 'bakkerij', 'bakker', 'kapper', 'kapsalon', 'hair', 'salon', 'studio', 'beauty', 'nails', 'fashion', 'market', 'markt', 'supermarkt', 'supermarket', 'snack', 'snackbar', 'lunch', 'lounge', 'kebab', 'shoarma', 'burger', 'burgers', 'noodle', 'noodles', 'thai', 'turkish', 'italian', 'indian', 'china', 'chinese', 'japanese', 'restaurant', 'eethuis', 'cafe', 'bar', 'amsterdam', 'west', 'oost', 'noord', 'zuid', 'centrum', 'firma', 'store', 'boutique', 'mode', 'optiek', 'fietsen', 'bikes', 'dental', 'tandarts', 'apotheek', 'drogist', 'slagerij', 'groente', 'fruit', 'bloemen', 'flowers', 'tattoo', 'barber', 'barbershop', 'nail', 'spa', 'yoga', 'gym', 'fitness', 'smoke', 'tabak', 'phone', 'repair', 'telecom', 'travel', 'reizen', 'makelaar', 'makelaardij', 'company', 'group', 'design', 'art', 'gallery', 'galerie', 'van', 'den', 'der', 'la', 'le', 'el', 'il']);
-const tokens = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’`´]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+const tokens = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['\u2019`´]/g, '').split(/[^a-z0-9]+/).filter(Boolean);
 function editWithin(a: string, b: string, k: number): boolean {
   if (Math.abs(a.length - b.length) > k) return false;
   let prev = Array.from({ length: b.length + 1 }, (_, j) => j);

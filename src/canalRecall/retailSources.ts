@@ -11,7 +11,7 @@ export const MATCH_M = 60;
 const GENERIC = new Set(['cafe', 'eetcafe', 'grandcafe', 'restaurant', 'bar', 'de', 'het', 't', 'the', 'en', 'and', 'bv', 'vof', 'amsterdam', 'coffeeshop', 'proeflokaal', 'bistro', 'brasserie', 'pizzeria', 'snackbar', 'cafetaria', 'lunchroom', 'hotel', 'b', 'v']);
 
 export function nameTokens(s: string | undefined): string[] {
-  return (s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’'`´]/g, '').replace(/&/g, ' en ')
+  return (s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019'`´]/g, '').replace(/&/g, ' en ')
     .split(/[^a-z0-9]+/).filter(t => t && !GENERIC.has(t));
 }
 

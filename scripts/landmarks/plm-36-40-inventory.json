@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "plm-36-40",
+ "pand": "0363100012170543",
+ "brief": "scripts/landmarks/plantage-middenlaan-even-builder.ts",
+ "signature": [
+  "grey-bands",
+  "stepped-gables",
+  "stone-oriel",
+  "curved-gable",
+  "butcher-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 28,
+   "lengthM": 24.0,
+   "centre": [
+    4.9123105,
+    52.3660952
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01236",
+   "capturedAt": "2025-06-19T05:06:07Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "grey-bands",
+     "kind": "other",
+     "where": "grey stone bands in brown brick",
+     "approxSizeM": [
+      8.5,
+      0.2
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01236",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stepped-gables",
+     "kind": "other",
+     "where": "stepped tops with an iron vane",
+     "approxSizeM": [
+      4.7,
+      2.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01236",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stone-oriel",
+     "kind": "other",
+     "where": "stone bay window over a pointed porch",
+     "approxSizeM": [
+      2.3,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01236",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "curved-gable",
+     "kind": "other",
+     "where": "curved red brick gable",
+     "approxSizeM": [
+      5.2,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01236",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "butcher-front",
+     "kind": "other",
+     "where": "pale stone shop front with a black name board",
+     "approxSizeM": [
+      5.7,
+      4.9
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01236",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { whyText } from './why.ts';
-import { type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
+import { restText, whyText } from './why.ts';
+import { classifyHitches } from '../engine/hitchClassify.ts';
+import { atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -137,8 +138,9 @@ test('what is sent, and the id: the day and a number under 1,000', () => {
   assert.equal(documentId(86_400_000 * 20000 + 5, 0.9999), '20000-999');
 });
 
-test('the stutter test rides from above and from the saddle, then measures both views part by part, and its reason fits in a sent result', () => {
-  assert.deepEqual(planRides('stutter', ''), ['above', 'saddle', 'above-parts', 'saddle-parts']);
+test('the stutter test rides from above and from the saddle, with what phones leave out, then measures both views part by part, and its reason fits in a sent result', () => {
+  assert.deepEqual(planRides('stutter', ''), ['above', 'saddle', 'saddle-windows', 'saddle-shadows', 'above-parts', 'saddle-parts']);
+  assert.deepEqual(planRides('stutter', 'windowInset').slice(3, 5), ['saddle-shadows', 'saddle-no-inset'], 'once this site draws the windows\' depth');
   assert.match(rideQuery('above'), /view=north/);
   for (const id of ['above', 'above-parts']) assert.doesNotMatch(rideQuery(id), /cam=/);
   assert.match(rideQuery('saddle'), /cam=fps/);
@@ -147,4 +149,25 @@ test('the stutter test rides from above and from the saddle, then measures both 
   assert.match(why, /^own 21\/21 \| arrival 900 \| /);
   const figuresNow = { ...figures(), loadS: 100.5, rodeS: 25.1, fps: 59.9, medianMs: 16.7, p95Ms: 133.3, pauses: 100, longestMs: 12345, dprStart: 1.5, dprEnd: 1.25, tier: 'high', why };
   assert.ok(JSON.stringify({ kind: 'done', figures: figuresNow }).length <= 600);
+});
+
+test('the view test rides four views at a rider\'s speed and ends with the first again', () => {
+  assert.deepEqual(planRides('views', ''), ['view-fronts', 'view-high', 'view-low', 'view-eyes', 'view-fronts']);
+  const cams = planRides('views', '').map(id => new URLSearchParams(rideQuery(id)).get('cam'));
+  assert.deepEqual(cams, ['chase', 'chase', 'close', 'fps', 'chase']);
+  assert.match(rideQuery('view-eyes'), /fpsFov=82/);
+  assert.match(rideQuery('view-high'), /above=0/); assert.doesNotMatch(rideQuery('view-fronts'), /above=/);
+  assert.deepEqual(['view-low', 'above', 'now'].map(atRiderSpeed), [true, true, false]);
+});
+
+test('slow frames without a cause: what the middle one was made of, how many follow another, how many had an upload', () => {
+  // 60 a second, then three of 50 ms in a row (work 12, held 3), then one more on its own with an upload.
+  const row = (t: number, slow = false, upKB = 0) => ({ t, cpu: slow ? 12 : 5, lag: slow ? 3 : 0.2, flags: 33, ph: [0, 0, 0, 0, 0, 0, 0, 0], upKB, dProg: 0 });
+  const rafs = []; let t = 1000;
+  for (let i = 0; i < 120; i++) { const slow = [50, 51, 52, 90].includes(i); rafs.push(row(t += slow ? 50 : 16.7, slow, i === 90 ? 900 : 0)); }
+  const { hitchList, byClass } = classifyHitches({ t0: 1000, period: 16.7, rafs, marks: [] } as unknown as Parameters<typeof classifyHitches>[0]);
+  assert.deepEqual(byClass.map(c => [c.class, c.n]), [['unknown', 4]]);
+  assert.match(restText(hitchList, rafs), /^rest 4x 50 = work \d+, busy \d+, wait \d+, runs 2, uploads 1$/);
+  assert.equal(restText([], rafs), '');
+  assert.match(whyText({ byClass, causes: [{ cause: 'unknown', n: 4, totalMs: 200, maxMs: 50 }], byKindAll: {} }, rafs, 'rest 4x'), /unknown 200 \| rest 4x$/);
 });

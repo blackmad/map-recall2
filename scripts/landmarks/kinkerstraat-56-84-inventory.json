@@ -12,29 +12,38 @@
       "tag": "w01-155",
       "bearing": 155,
       "lengthM": 57.1,
-      "centre": [4.87220, 52.36725],
+      "centre": [
+        4.8722,
+        52.36725
+      ],
       "evidence": "photo",
-      "panoId": "kinker-56-84-sheet",
-      "capturedAt": "2024-11-29",
+      "panoId": "recording_2025-06-30_05-16-46_00477",
+      "capturedAt": "2025-06-30",
       "checked": true,
       "items": [
         {
           "id": "xenos-horizontal-lintel-block-76-84",
           "kind": "window-shape",
           "where": "Kinkerstraat 76-84 (s 0..15.8 m)",
-          "approxSizeM": [15.8, 17.0],
-          "seenIn": "docs/images/kinkerstraat/kinker-56-84-sheet.jpg",
+          "approxSizeM": [
+            15.8,
+            17.0
+          ],
+          "seenIn": "recording_2025-06-30_05-16-46_00474",
           "plan": "modelled",
-          "how": "Post-war brown-brick block with continuous white concrete lintel bands, dark shopfront with white fascia, and two raised rooftop box pavilions"
+          "how": "1970s brown brick with wide and narrow white windows between white lintels, white panels under some, a stepped roof line with white copings, a cut corner and a grey-blue band over the shop"
         },
         {
           "id": "neo-renaissance-gable-parade-56-74",
           "kind": "other",
           "where": "Kinkerstraat 56-74 (s 15.8..57.1 m)",
-          "approxSizeM": [41.3, 18.5],
-          "seenIn": "docs/images/kinkerstraat/kinker-56-84-sheet.jpg",
+          "approxSizeM": [
+            41.3,
+            18.5
+          ],
+          "seenIn": "recording_2025-06-30_05-16-46_00480",
           "plan": "modelled",
-          "how": "Rhythmic sequence of stepped and pointed neo-renaissance brick gables with white stone copings, speklagen, and blocked window heads"
+          "how": "Nine narrow houses of dark brick striped with white stone: pointed, scrolled and stepped gables, a white dormer, two brick dormers, shell stones and rayed lintels, white shop fronts with black stair doors"
         }
       ]
     }

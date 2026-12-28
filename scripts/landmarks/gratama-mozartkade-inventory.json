@@ -37,7 +37,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00368",
-     "how": "a white box 0.55 m out, 0.32 m deep, on every brick wall reaching the eaves, the 3DBAG facets of the rounded corners each carrying their part"
+     "how": "white boxed eaves 0.9 m out on front and back, carried round the gable ends"
     },
     {
      "id": "m-row-dormer",
@@ -47,9 +47,9 @@
       12,
       1.2
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00368",
-     "how": "3DBAG's dormer walls drawn as white boarding with a row of small white-framed casements at a 0.95 m pitch and a white cap; the carved panels are left out"
+     "how": "low white dormers with a flat oversailing roof and rows of small lights, placed from the 2025 panoramas"
     },
     {
      "id": "m-row-windows",
@@ -61,7 +61,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00368",
-     "how": "zoned rows: upper 1.4 x 1.6 m two-light casements with a transom 0.45 m under the head, ground 2.9 x 1.95 m three-light windows with a transom and a white lintel slab, a continuous white sill course"
+     "how": "casements under a row of small top lights, four-light ground windows, light brick lines between the upper windows"
     },
     {
      "id": "m-row-mansard",
@@ -73,7 +73,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00368",
-     "how": "walls topping out between 7.4 and 10 m are cut at the eaves and the rest leans back at 72 deg as pantile roof"
+     "how": "bell profile: a steep red-tiled skirt from the eaves to 8.5 m, a flatter slope to the ridge"
     },
     {
      "id": "m-row-doors",
@@ -83,9 +83,9 @@
       1.0,
       2.3
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00368",
-     "how": "the ground storey keeps one regular rhythm of three-light windows under white lintels; the doors stand in that rhythm as windows"
+     "how": "black doors between side lights under long white canopies, placed from the 2025 panoramas"
     }
    ]
   },
@@ -224,7 +224,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00364",
-     "how": "garage pands draw dark doors 2.25 m wide at a 2.9 m pitch in white frames, a white diamond on each, a white fascia under the 3DBAG hipped roof"
+     "how": "black double doors with a white diamond on a post, tiled saddle roof between white verges"
     }
    ]
   },
@@ -419,7 +419,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00357",
-     "how": "every sloping top edge of a 3DBAG gable wall gets a white board 0.45 m deep, 0.12 m proud, closed at both edges; the eaves box runs across the gable at 6.4 m"
+     "how": "broad white bargeboard along the bell gable, its white soffit and the scalloped board under the peak"
     },
     {
      "id": "m-g-hexlight",
@@ -429,9 +429,9 @@
       1.9,
       0.6
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-15_12-19-22_00357",
-     "how": "a six-sided white frame (chevronOutline 1.9 x 0.62 m) round a dark light 2.6 m over the gable foot; its two glazing bars are left out"
+     "how": "small lights between white scrolled plates"
     }
    ]
   },

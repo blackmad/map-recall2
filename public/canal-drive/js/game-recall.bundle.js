@@ -41,8 +41,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -736,6 +739,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -820,7 +824,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -950,8 +954,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -1645,6 +1652,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -1729,7 +1737,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -2137,11 +2145,28 @@
     ));
     return change > ROUTE_QUIZ_TURN_RADIANS ? t("ride.context.turn") : t("ride.context.nameChanged");
   }
+  function headingAlongRoad(heading, roadAngle) {
+    if (roadAngle == null) return heading;
+    return Math.cos(heading - roadAngle) >= 0 ? roadAngle : roadAngle + Math.PI;
+  }
   function headingOffRoad(playerAngle, roadAngle) {
     let difference = Math.abs(playerAngle - roadAngle) % Math.PI;
     if (difference > Math.PI / 2) difference = Math.PI - difference;
     return difference;
   }
+
+  // src/canalRecall/game/rideHud.ts
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
 
   // src/canalRecall/game/modes.ts
   function isCar(mode) {
@@ -2218,6 +2243,10 @@
 
   // src/canalRecall/routing/cycleTrack.ts
   var CYCLE_TRACK_ANSWER_MULTIPLIER = 1.1;
+
+  // src/canalRecall/ownMap/frame.ts
+  var ORIGIN = { lng: 4.9, lat: 52.37 };
+  var KX = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
 
   // src/canalRecall/game/cities.ts
   var AMSTERDAM_POIS = [
@@ -3184,9 +3213,9 @@
   };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",
@@ -4130,7 +4159,9 @@ Learned names, exploration collection, personal bests, route settings and the ho
       }
       const heading = this.player.angle;
       const name = this._routeQuestionRoadName(heading);
-      if (name && name === this.quizCurrentName) this._quizCorridorHeading = heading;
+      if (name && name === this.quizCurrentName) {
+        this._quizCorridorHeading = headingAlongRoad(heading, this.track.getNearestRoad(this.player.x, this.player.y, heading)?.angle);
+      }
       if (name && name !== this.quizCurrentName) this._armSecondChance(name);
       const interesting = !!name && name !== this.quizCurrentName;
       const nearestRoad = interesting ? this.track.getNearestRoad(this.player.x, this.player.y, heading) : null;
@@ -4239,7 +4270,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
           transit: isTransit(this.travelMode),
           hadCorridor: !!this.quizCurrentName,
           corridorHeading: this._quizCorridorHeading ?? null,
-          heading: this.player.angle
+          heading: headingAlongRoad(heading, nearestRoad?.angle)
         }),
         choices: routeBridge && bridgeAlternatives.length >= 2 ? [decision.name, ...bridgeAlternatives] : lineChoices,
         segmentIndex: quizRoad ? quizRoad.segIdx : -1,
@@ -5062,7 +5093,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
         this.quizFeedback = "";
         if (typeof this._reclaimKeyboardFocus === "function") this._reclaimKeyboardFocus();
         else this.canvas.focus();
-        if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true);
+        if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true, rideHudOn());
         else if (learnedBridge) this._showStreetKnowledge(learnedBridge, "bridge", true);
         else if (learnedWater) this._showStreetKnowledge(learnedWater, "water", true);
       }, correct ? ANSWER_HOLD_CORRECT : ANSWER_HOLD_WRONG);

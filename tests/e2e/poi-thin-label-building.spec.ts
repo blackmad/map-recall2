@@ -4,7 +4,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { openRoute } from './helpers';
 
-const CAM = ['jumpTo', 'easeTo', 'flyTo', 'setCenter', 'setZoom', 'setBearing', 'setPitch'];
+const CAM = ['jumpTo', 'easeTo', 'flyTo', 'setCenter', 'setZoom', 'setBearing', 'setPitch', 'panTo'];
 /** Emerald Empire / Venetiëhof: BAG pand of the apartment ring (OSM relation 3679879). */
 const EMERALD = { id: 'NL.IMBAG.Pand.0363100012102098', center: [4.94757, 52.37717] as [number, number] };
 /** Gebouw Batavia, Prins Hendrikkade: an article joined by its Wikidata point (no OSM tag), Dutch-only, translated. */
@@ -35,8 +35,9 @@ async function lookAt(page: Page, center: [number, number], zoom = 17.2, pitch =
 async function resident(page: Page, id: string) {
   await expect.poll(() => page.evaluate((id) => {
     const tb = (window as any).canalRecallGame.vectorMap._threeBuildings;
-    return [...tb.chunks.values()].some((c: any) => c.mesh && c.ranges.has(id));
-  }, id), { timeout: 90_000 }).toBe(true);
+    // Meshed here, or ready-made in the compiled world's cells.
+    return [...tb.chunks.values(), ...tb.bakedEntries.values()].some((c: any) => c.mesh && c.ranges.has(id));
+  }, id), { timeout: 90_000, message: `${id} is drawn` }).toBe(true);
   await page.waitForTimeout(1500);
 }
 
@@ -44,7 +45,9 @@ async function roofPoint(page: Page, id: string) {
   return page.evaluate((id) => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, tb = vm._threeBuildings, T = w.CanalRecallThree.THREE;
     const canvas = vm.frameCanvas(), W = canvas.clientWidth, H = canvas.clientHeight;
-    for (const [key, chunk] of tb.chunks) {
+    // A ready-made cell stands at its own origin; its buildings are measured from the group it hangs in.
+    const baked = [...tb.bakedEntries].map(([key, e]: [string, any]) => [key, { mesh: e.mesh && e.mesh.parent, ranges: e.ranges, source: tb.bakedSources.get(key) ?? [], lift: e }]);
+    for (const [key, chunk] of [...tb.chunks, ...baked] as Array<[string, any]>) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
       const f = chunk.source.find((x: any) => String(x.properties.id) === id);
       if (!f || !chunk.ranges.has(id)) continue;

@@ -17,6 +17,12 @@ export interface FactEdit {
   text?: string;
   /** Dutch text to show instead of the source's own sentence, when that one claims too much. */
   textNl?: string;
+  /** The passage the new sentence rests on, when it needs another than the old one did. */
+  sourceQuote?: string;
+  /** The longer story behind the "more" link, see `Fact.more`. */
+  more?: string;
+  moreNl?: string;
+  moreQuote?: string;
   kind?: FactKind;
   /** Absent only on a dropped sentence. */
   interest?: FactInterest;
@@ -70,6 +76,8 @@ export function applyFactEdits(file: FactsFile, edits: FactEditsFile): FactEditR
       facts.push({
         ...fact, text, kind: edit.kind ?? fact.kind, interest: edit.interest,
         ...(edit.textNl ? { textNl: edit.textNl } : {}),
+        ...(edit.sourceQuote ? { sourceQuote: edit.sourceQuote } : {}),
+        ...(edit.more ? { more: edit.more, moreNl: edit.moreNl, moreQuote: edit.moreQuote } : {}),
         ...(edit.text ? { model: edits.editor, verifierModel: edits.checker } : {}),
       });
     }

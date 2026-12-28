@@ -1,0 +1,35 @@
+{
+ "id": "herdenkingskerk",
+ "name": "Herdenkingskerk",
+ "heightMetres": 10.4,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1964,
+ "surveyedSource": "BAG pand 0363100012102877 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012102877 Herdenkingskerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#694a3f",
+  "concrete": "#bab8ae",
+  "white": "#c6c6c0",
+  "dark": "#2b2f33",
+  "glass": "#46525a",
+  "red": "#6e2226",
+  "pink": "#6b6a64",
+  "slate": "#3f4347",
+  "ochre": "#84888a"
+ },
+ "attribution": {
+  "title": "Herdenkingskerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.836155,
+  52.3643
+ ]
+}

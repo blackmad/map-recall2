@@ -71,7 +71,8 @@ test('a ride that ends at its chosen destination stamps it, and My progress show
   test.setTimeout(300_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
   await page.goto('/canal-drive/');
-  await expect.poll(() => page.evaluate(() => (window.canalRecallGame?.routePois || []).some(p => p.name === 'Rijksmuseum'))).toBe(true);
+  // The curated list stands first, without landmark ids; the landmark extract fills them in when it lands.
+  await expect.poll(() => page.evaluate(() => Boolean((window.canalRecallGame?.routePois || []).find(p => p.name === 'Rijksmuseum')?.landmarkId)), { timeout: 60_000 }).toBe(true);
   const target = await page.evaluate(() => window.canalRecallGame.routePois.find(p => p.name === 'Rijksmuseum')!);
   expect(target.landmarkId).toBeTruthy();
   await page.selectOption('#poi-destination', target.id);

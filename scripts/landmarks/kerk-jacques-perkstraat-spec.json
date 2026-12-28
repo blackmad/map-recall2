@@ -1,0 +1,37 @@
+{
+ "id": "kerk-jacques-perkstraat",
+ "name": "Gunung Batu",
+ "heightMetres": 11.4,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1972,
+ "surveyedSource": "BAG pand 0363100012109328 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012109328 Gunung Batu (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#8b8272",
+  "greyBrick": "#453d38",
+  "concrete": "#574f4c",
+  "white": "#c4c5c0",
+  "dark": "#26282b",
+  "glass": "#3b444a",
+  "blue": "#a9b0b0",
+  "slate": "#76655f",
+  "pink": "#4d4d4a",
+  "bronze": "#4b4a4c",
+  "ochre": "#7b7d7c"
+ },
+ "attribution": {
+  "title": "Gunung Batu",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.817822,
+  52.377013
+ ]
+}

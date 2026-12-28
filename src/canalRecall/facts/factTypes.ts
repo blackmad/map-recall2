@@ -78,14 +78,19 @@ export function factSourceLabel(fact: Pick<Fact, 'textNl'>): string {
 }
 
 export interface Fact {
-  /** One self-contained sentence, display length, no markup (English). */
+  /** One to three short sentences a visitor follows without the article, the point first; no markup (English). */
   text: string;
   /**
-   * The same claim in the source article's own Dutch sentence, when the article
-   * was Dutch (`scripts/add-dutch-facts.ts`). Dutch mode prints this instead of
-   * `text`; it is a quote, not a translation of the English summary.
+   * The same claim in Dutch, which Dutch mode prints instead of `text`. Written
+   * for Amsterdam; elsewhere it may still be the Dutch article's own sentence
+   * (`scripts/add-dutch-facts.ts`).
    */
   textNl?: string;
+  /** Two or three sentences of background for a reader who asks for more. The ride fetches these apart (`rideMore.ts`). */
+  more?: string;
+  moreNl?: string;
+  /** The passage `more` rests on. */
+  moreQuote?: string;
   /** A second source that corrects `sourceQuote`; `text` follows this one where they differ. */
   correctedByUrl?: string;
   /** The exact Dutch evidence sentence `textNl` was written from. */
@@ -98,6 +103,12 @@ export interface Fact {
   textNlVerification?: 'grounded';
   kind: FactKind;
   interest?: FactInterest;
+  /** About the person the street or bridge is named after, so it explains the name as well as the register's line does. */
+  namesake?: true;
+  /** Its place among the stories of this place, 1 the best: compared with each other (`factOrder.ts`), where `interest` is a grade given alone. */
+  rank?: number;
+  /** A better story than the register's line about the name, so it is told before that line. */
+  beforeName?: true;
   /** Article heading the source passage came from; `''` for the lede. */
   section: string;
   /** Exact Wikipedia passage that supports the locally written fact. */

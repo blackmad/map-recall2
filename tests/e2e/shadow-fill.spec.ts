@@ -24,7 +24,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { openRoute } from './helpers';
+import { openRoute, withoutPainting } from './helpers';
 import { SHADOW_FILL } from '../../src/canalRecall/rendererShared/lightRig';
 
 const OUT = process.env.SHADOW_OUT || 'artifacts/shadow-fill';
@@ -55,7 +55,8 @@ const ahead = ([lng, lat]: number[], bearingDeg: number, metres: number): [numbe
   return [lng + Math.sin(r) * metres / (111320 * Math.cos(lat * Math.PI / 180)), lat + Math.cos(r) * metres / 111320];
 };
 
-async function settle(page: Page): Promise<void> {
+const settle = (page: Page) => withoutPainting(page, () => landed(page));
+async function landed(page: Page): Promise<void> {
   await page.evaluate(() => { (window as any).__sfIdle = 0; });
   await page.waitForFunction(() => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, t = vm._threeBuildings, l = vm._signatureLandmarks;

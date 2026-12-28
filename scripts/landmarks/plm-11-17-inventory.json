@@ -1,0 +1,64 @@
+{
+ "schemaVersion": 1,
+ "id": "plm-11-17",
+ "pand": "0363100012181374",
+ "brief": "scripts/landmarks/plantage-middenlaan-builder.ts",
+ "signature": [
+  "tall-sashes",
+  "front-doors",
+  "white-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 210,
+   "lengthM": 21.2,
+   "centre": [
+    4.9102412,
+    52.367097
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01023",
+   "capturedAt": "2025-06-19T05:03:27Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "tall-sashes",
+     "kind": "other",
+     "where": "tall sash windows in rows",
+     "approxSizeM": [
+      1.2,
+      2.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01023",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "front-doors",
+     "kind": "other",
+     "where": "front doors beside the ground floor windows",
+     "approxSizeM": [
+      1.2,
+      3.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01023",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "white-cornice",
+     "kind": "other",
+     "where": "white cornice on brackets along the row",
+     "approxSizeM": [
+      20,
+      1.1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01023",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

@@ -87,7 +87,7 @@ export class MarketLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.clipFromLocal = new THREE.Matrix4(); this.frustum = new THREE.Frustum();
     this.unregister = opts.sharedFrame?.register('markets', {
-      root: this.scene, mercatorFromLocal: () => this.transform.elements,
+      root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
       beforeRender: (ctx: any) => {
         const on = !this.suspended && ctx.zoom >= MARKET_MIN_ZOOM && this.meshes.length > 0;
         if (this.goods) this.goods.mesh.visible = on && this.goods.size > 0;

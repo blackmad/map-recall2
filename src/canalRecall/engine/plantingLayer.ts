@@ -17,7 +17,7 @@ import { radiusCentre } from '../rendererShared/riderViewBox';
 import { fromLocal, toLocal } from '../ownGround/gameFrame';
 import { LEAF_ALPHA_TEST, leafAtlas } from '../trees/leafAtlas';
 import { softLeafEdges } from '../look/leafEdges';
-import { KEEP_NORMAL, loadPack, packTexture, freePlantsOn, type PlantPack } from '../freePlants/pack';
+import { calmFar, KEEP_NORMAL, loadPack, packTexture, freePlantsOn, type PlantPack } from '../freePlants/pack';
 import { PLANTING_CELL_M, PLANTING_DIR, decodeArea, plantArea, type EncodedArea, type Plant, type PlantArea, type PlantingCell, type PlantingIndex } from '../planting/plantingData';
 import { PLANT_LODS, PLANT_MODELS, plantMesh, plantTone, type PlantLod, type PlantModel } from '../planting/plantingModels';
 import { SOIL_EDGE_GLSL, SOIL_PARS_GLSL, SOIL_QUAD, SOIL_VERTEX_GLSL } from '../planting/soil';
@@ -100,7 +100,7 @@ export class PlantingLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.clipFromLocal = new THREE.Matrix4(); this.frustum = new THREE.Frustum(); this.sphere = new THREE.Sphere(); this.tint = new THREE.Color(); this.part.value = new THREE.Vector3(1e9, 1e9, 0);
     this.unregister = opts.sharedFrame?.register('planting', {
-      root: this.scene,
+      root: this.scene, lateRoot: () => this.scene,
       mercatorFromLocal: () => this.transform.elements,
       beforeRender: (ctx: any) => {
         if (!this.index || this.suspended || ctx.zoom < MIN_ZOOM) { this.debug.draws = 0; return false; }
@@ -119,6 +119,8 @@ export class PlantingLayer {
       if (!index) return;
       if (index.version !== 1 || !Array.isArray(index.cells)) throw new Error('Invalid planting index');
       this.index = new Set(index.cells); this.debug.ready = true;
+      // Drawn here, while the game loads: the first bed of a ride held the picture for 0.1 s.
+      leafAtlas();
       this.cameraMap.triggerRepaint?.();
     } catch (error) { console.warn('Planting unavailable.', error); }
   }
@@ -371,7 +373,7 @@ export class PlantingLayer {
   }
   private leafMaterial(map: any, kit: boolean): any {
     const { THREE } = W().CanalRecallThree, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, vertexColors: true, map, alphaTest: kit ? 0.4 : LEAF_ALPHA_TEST });
-    m.onBeforeCompile = (shader: any) => { if (kit) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin)); shader.uniforms.uRider = this.part; shader.vertexShader = 'attribute float bark;\nuniform vec3 uRider;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n${PART_GLSL}`).replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);'); };
+    m.onBeforeCompile = (shader: any) => { if (kit) shader.fragmentShader = calmFar(shader.fragmentShader).replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin)); shader.uniforms.uRider = this.part; shader.vertexShader = 'attribute float bark;\nuniform vec3 uRider;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n${PART_GLSL}`).replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);'); };
     m.customProgramCacheKey = () => (kit ? 'canal-planting-kit' : 'canal-planting');
     return softLeafEdges(m);
   }

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "bos-en-lommerplein-73-175",
+ "pand": "0363100012080943",
+ "brief": "scripts/landmarks/bos-en-lommerplein-73-175-builder.ts",
+ "signature": [
+  "colonnade",
+  "toothed-parapet",
+  "towers",
+  "bend",
+  "balcony-bands",
+  "south-end"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 72,
+   "lengthM": 115.5,
+   "centre": [
+    4.8461656,
+    52.3772002
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2025-01-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "colonnade",
+     "kind": "other",
+     "where": "open colonnade under the north wing with a view through to the court",
+     "approxSizeM": [
+      43,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "soffit and columns"
+    },
+    {
+     "id": "toothed-parapet",
+     "kind": "other",
+     "where": "toothed brick parapet over the street fronts",
+     "approxSizeM": [
+      1.1,
+      1.35
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "teeth"
+    },
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "four blank brick towers with one window column and a taller one at the corner",
+     "approxSizeM": [
+      7.8,
+      29.8
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "towers"
+    },
+    {
+     "id": "bend",
+     "kind": "other",
+     "where": "west end bent round to the side street",
+     "approxSizeM": [
+      17,
+      31.5
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "four flat facets"
+    },
+    {
+     "id": "balcony-bands",
+     "kind": "other",
+     "where": "white balcony bands between brick piers on the court sides",
+     "approxSizeM": [
+      5.35,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "balconies"
+    },
+    {
+     "id": "south-end",
+     "kind": "other",
+     "where": "window grid of the south end and the outer west side",
+     "approxSizeM": [
+      17,
+      22.5
+     ],
+     "plan": "simplified",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "fronts bls and blwo"
+    }
+   ]
+  }
+ ]
+}
