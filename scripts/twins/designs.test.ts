@@ -6,9 +6,8 @@ import test from 'node:test';
 import {rasteriseModels} from '../../src/canalRecall/glbRaster/render.ts';
 import {writeTypeGlb} from '../../src/canalRecall/buildingTypes/glb.ts';
 import type {RuntimeInstance} from '../../src/canalRecall/buildingTypes/runtime.ts';
-import {designs} from './designs/index.ts';
+import {made} from './designs/index.ts';
 import {rows} from './rows.ts';
-import {unitOf} from './house.ts';
 
 const DIR = 'public/canal-drive/building-types', placed = (JSON.parse(fs.readFileSync(`${DIR}/instances.json`, 'utf8')) as RuntimeInstance[]).filter(i => i.area?.startsWith('twins-'));
 
@@ -22,9 +21,9 @@ test('every house of a row is placed once, with a model that exists', () => {
 
 test('no front can be looked through, from either side', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twins-'));
-  for (const d of designs) for (const ground of Object.keys(d.grounds)) {
-    const {mesh, nominal} = unitOf(d, ground), file = path.join(dir, `${d.id}-${ground}.glb`), z = nominal.W0 / 2;
-    assert.ok(mesh.triangles < 4500, `${d.id} ${ground}: ${mesh.triangles} triangles`);
+  for (const d of made) for (const ground of d.grounds) {
+    const {mesh, nominal} = d.unit(ground), file = path.join(dir, `${d.id}-${ground}.glb`), z = nominal.W0 / 2;
+    assert.ok(mesh.triangles < 1000 + 3500 * d.fronts, `${d.id} ${ground}: ${mesh.triangles} triangles`);
     fs.writeFileSync(file, (await writeTypeGlb(d.id, mesh, {nominal}, {compress: 'none'})).bytes);
     // from far off to one side, so that lines of sight are parallel: the wall's own rectangle must be filled
     for (const side of [-1, 1]) {
