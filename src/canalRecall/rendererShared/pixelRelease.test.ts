@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { PixelRelease } from './pixelRelease';
+import { paintedTexture, PixelRelease, releasesPixels } from './pixelRelease';
 
 const texture = (image: any) => ({ image, needsUpdate: false, onUpdate: null as ((t: any) => void) | null });
 
@@ -23,4 +23,20 @@ test('a canvas shrinks, and off nothing changes', () => {
   assert.deepEqual([canvas.width, canvas.height], [0, 0]);
   const kept = new PixelRelease(false).after(texture(canvas), () => assert.fail('never made again'));
   assert.equal(kept.onUpdate, null);
+});
+
+test('a painted sign goes once uploaded and is painted again after a lost context', () => {
+  const release = new PixelRelease(true), THREE = { CanvasTexture: class { needsUpdate = false; onUpdate = null; constructor(public image: any) {} } };
+  let painted = 0;
+  const t = paintedTexture(THREE, release, () => { painted++; return { width: 64, height: 32, getContext: () => null }; });
+  t.onUpdate(t);
+  assert.equal(t.image.width, 0);
+  release.restore();
+  assert.deepEqual([painted, t.image.width, t.needsUpdate], [2, 64, true]);
+  assert.equal(paintedTexture(THREE, release, () => null), null);
+});
+
+test('only touch screens let pictures go, and the switch keeps them', () => {
+  const page = (coarse: boolean, search = '') => ({ location: { search }, matchMedia: () => ({ matches: coarse }) });
+  assert.deepEqual([releasesPixels(page(true)), releasesPixels(page(false)), releasesPixels(page(true, '?texturePixels=1')), releasesPixels({})], [true, false, false, false]);
 });

@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
+import { withVertexData, readBacks } from '../rendererShared/vertexReadBack.ts';
+import { nearestVisibleHit, buildPickBvhs } from './pickBvh.ts';
+import { collectStandInParts } from '../rendererShared/shadowStandIns.ts';
 import { hasReleasedVertexData, releaseVertexDataOnUpload } from './releaseVertexData.ts';
 
 /** What three's WebGLAttributes does after creating a buffer. */
@@ -46,4 +49,44 @@ test('skipped geometries and interleaved attributes are left alone', () => {
   interleaved.setAttribute('uv', new THREE.InterleavedBufferAttribute(buffer, 2, 3));
   const root = new THREE.Group().add(skipped, new THREE.Mesh(interleaved));
   assert.equal(releaseVertexDataOnUpload(root, g => !!g.userData.pandRanges), 0);
+});
+
+/** A graphics card that remembers what was uploaded: enough of WebGL2 for a read back. */
+function card() {
+  const held = new Map<object, ArrayBufferView>(), bound: Record<number, object | null> = {};
+  let lost = false;
+  const gl = { ARRAY_BUFFER: 1, ELEMENT_ARRAY_BUFFER: 2, COPY_READ_BUFFER: 3, ARRAY_BUFFER_BINDING: 1, ELEMENT_ARRAY_BUFFER_BINDING: 2,
+    getParameter: (k: number) => bound[k] ?? null, bindBuffer: (k: number, b: object | null) => { bound[k] = b; }, isContextLost: () => lost,
+    getBufferSubData: (k: number, _at: number, into: any) => { into.set(held.get(bound[k]!) as any); } };
+  return { gl: gl as unknown as WebGL2RenderingContext, lose: () => { lost = true; }, upload(a: THREE.BufferAttribute, index = false) { const b = {}; bound[index ? 2 : 1] = b; held.set(b, a.array.slice()); upload(a); } };
+}
+
+test('on touch screens positions and index go too, and come back for picks, stand-ins and boxes', () => {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial()), g = mesh.geometry, c = card();
+  mesh.castShadow = true; mesh.updateMatrixWorld();
+  const before = collectStandInParts(THREE, mesh), was = g.attributes.position.array.slice();
+  releaseVertexDataOnUpload(mesh, undefined, () => c.gl);
+  for (const a of Object.values(g.attributes)) c.upload(a as THREE.BufferAttribute);
+  c.upload(g.index!, true);
+  assert.deepEqual([g.attributes.position.array.length, g.index!.array.length, g.index!.count], [0, 0, 36]);
+  assert.ok(g.boundingBox && g.boundingSphere, 'measured before they went');
+  assert.deepEqual(collectStandInParts(THREE, mesh), before);
+  const ray = () => new THREE.Raycaster(new THREE.Vector3(0.2, 0.1, 10), new THREE.Vector3(0, 0, -1)), unbuilt = { count: 0 };
+  assert.ok(Math.abs(nearestVisibleHit(mesh, ray(), unbuilt)!.distance - 9) < 1e-9, 'before its BVH');
+  assert.equal(unbuilt.count, 1);
+  assert.equal(buildPickBvhs(mesh, 1000), true);
+  const reads = readBacks.count;
+  assert.ok(Math.abs(nearestVisibleHit(mesh, ray())!.distance - 9) < 1e-9);
+  assert.equal(readBacks.count, reads, 'a built BVH reads nothing back');
+  withVertexData(g, () => assert.deepEqual(g.attributes.position.array, was));
+  assert.equal(g.attributes.position.array.length, 0, 'and gone again');
+  c.lose();
+  assert.equal(withVertexData(g, () => g.attributes.position.array.length), 0, 'a lost context gives nothing');
+});
+
+test('without a graphics context to read back from, the shape stays', () => {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial());
+  releaseVertexDataOnUpload(mesh, undefined, () => null);
+  upload(mesh.geometry.attributes.position as THREE.BufferAttribute); upload(mesh.geometry.index!);
+  assert.deepEqual([mesh.geometry.attributes.position.array.length, mesh.geometry.index!.array.length], [72, 36]);
 });

@@ -36,3 +36,16 @@ export class PixelRelease {
   /** After a lost context: every picture again. A frame may have gone by with none, so the storage made for that goes first. */
   restore(): void { for (const { texture, remake } of this.made) { texture.dispose?.(); remake(texture); } }
 }
+
+/** Whether this page lets painted pictures go: touch screens do, `?texturePixels=1` keeps them. */
+export function releasesPixels(w: { location?: { search?: string }; matchMedia?: (q: string) => { matches: boolean } } = globalThis as any): boolean {
+  if (/[?&]texturePixels=1\b/.test(w.location?.search ?? '')) return false;
+  try { return !!w.matchMedia?.('(pointer: coarse)')?.matches; } catch { return false; }
+}
+
+/** A texture of a painted canvas that is let go once uploaded and painted again after a lost context. Null: nothing to paint on. */
+export function paintedTexture(THREE: any, release: PixelRelease, paint: () => any): any {
+  const canvas = paint();
+  if (!canvas) return null;
+  return release.after(new THREE.CanvasTexture(canvas), (t: any) => { t.image = paint(); t.needsUpdate = true; });
+}

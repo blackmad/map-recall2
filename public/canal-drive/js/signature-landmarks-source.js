@@ -1674,7 +1674,9 @@ export class SignatureLandmarks {
   _releaseVertexData(spec, level) {
     // lod2 keeps its arrays: the batch copies them in whenever the model (re)joins it.
     if (!this._releaseOn() || spec.sharedModel || spec.sceneFactory || level?.userData?.landmarkLod2) return;
-    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges);
+    // Touch screens let positions and indices go too (`?landmarkShapes=1` keeps them; vertexReadBack.ts).
+    this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
+    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges, this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
   }
 
   /** Whether this spec has a lod1 sibling the loader may use. */

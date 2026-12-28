@@ -10091,6 +10091,10 @@
     c.height = h;
     return c;
   }
+  function freeCanvas(canvas) {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
   var TILE_CACHE = 96;
   var TILE_BUDGET_MS = 2;
   var RadarMap = class {
@@ -10181,7 +10185,9 @@
       if (Math.abs(ppm - this.ppm) / Math.max(ppm, 1e-6) < 0.01) return;
       this.ppm = ppm;
       this.cssPpm = cssPpm;
+      for (const tile of this.tiles.values()) freeCanvas(tile);
       this.tiles.clear();
+      if (this.sheet) freeCanvas(this.sheet.canvas);
       this.sheet = null;
     }
     /** Make the tiles in range; returns whether all of them exist. */
@@ -10206,7 +10212,11 @@
         this.tiles.set(`${tx},${ty}`, this.renderTile(tx, ty));
         if (performance.now() - started > TILE_BUDGET_MS) break;
       }
-      while (this.tiles.size > TILE_CACHE) this.tiles.delete(this.tiles.keys().next().value);
+      while (this.tiles.size > TILE_CACHE) {
+        const [oldest, tile] = this.tiles.entries().next().value;
+        this.tiles.delete(oldest);
+        freeCanvas(tile);
+      }
       return missing.every(([tx, ty]) => this.tiles.has(`${tx},${ty}`));
     }
     ensureSheet(range, complete, grew) {
@@ -10214,10 +10224,11 @@
       if (s && s.x0 === range.x0 && s.y0 === range.y0 && s.x1 === range.x1 && s.y1 === range.y1 && (s.complete || !grew)) return;
       const size = Math.ceil(RADAR_TILE_M * this.ppm);
       const w = (range.x1 - range.x0 + 1) * size, h = (range.y1 - range.y0 + 1) * size;
-      const canvas = s && s.canvas.width === w && s.canvas.height === h ? s.canvas : makeCanvas(w, h);
+      const canvas = s && s.canvas.width >= w && s.canvas.height >= h ? s.canvas : makeCanvas(Math.max(w, s?.canvas.width ?? 0), Math.max(h, s?.canvas.height ?? 0));
+      if (s && s.canvas !== canvas) freeCanvas(s.canvas);
       const ctx = canvas.getContext("2d");
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let ty = range.y0; ty <= range.y1; ty++) for (let tx = range.x0; tx <= range.x1; tx++) {
         const tile = this.tiles.get(`${tx},${ty}`);
         if (tile) ctx.drawImage(tile, (tx - range.x0) * size, (range.y1 - ty) * size);
