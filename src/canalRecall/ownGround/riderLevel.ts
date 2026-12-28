@@ -39,7 +39,7 @@ export class RiderLevel {
     const all: Vec2[] = [[x, y], ...points], here = new Set<DeckSurface>(), from = this.last?.z;
     for (const [px, py] of all) for (const { deck, top, crossed } of surface.decksOver(px, py, dir)) {
       here.add(deck);
-      const g = surface.ground(px, py);
+      const g = surface.streetUnder(deck, px, py) ? surface.groundBeside(px, py, undefined, new Set([...this.over, deck])) : surface.ground(px, py);
       if (this.over.has(deck)) { if (top - g < LEVEL_MERGE_M) this.over.delete(deck); continue; }
       if (this.on.has(deck)) continue;
       const above = from !== undefined ? top - from > LEVEL_STEP_M

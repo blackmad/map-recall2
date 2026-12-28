@@ -232,6 +232,9 @@ export interface DeckSideFine { minEdge: number; at: (x: number, y: number) => n
 /** deckSideFine's minimum edge, metres: the chord error on the steepest blend (0.6 m over DECK_BLEND_M) stays under 2 cm. */
 export const DECK_SIDE_MIN_EDGE_M = 0.15;
 
+/** What a bridge may carry, besides a carriageway, for a square below to be cut under it where it is carried up onto the deck: a metre of one lay
+ * across the cycle path of a bridge for cycles and walkers alone (52.404592, 4.925632). */
+const CARRIED_ON: ReadonlySet<string> = new Set(['cycle', 'foot', 'pedestrian', 'island']);
 /**
  * Under the finest split, or the coarse relief's area gate, a triangle is still halved, down to DRAPE_MISS_EDGE_M, but
  * only while it misses the surface by more than this (m): on a bend in a steep slope 3 m triangles cut the corner by 11 cm, and the red lane strip over them, one row a
@@ -705,7 +708,7 @@ export interface RoadBuildStats {
   carried?: number;
   groundCut?: number;
   groundUnder?: number;
-  kerbCut?: number;
+  /** Kerb runs drawn on bridges where the survey has none. */ kerbAdded?: number; kerbCut?: number;
   /** redDedupe: pavement-level polygons cut under a red fietspad of their own level. */
   redCut?: number;
   /** RoadBuildInput.covers: deck polygons drawn on a passage's roof, ground polygons drawn (in part) on a passage floor. */
@@ -791,10 +794,24 @@ export interface RoadBuildInput {
   covers?: { rings: readonly Vec2[][]; floor: (x: number, y: number, reach?: number) => number };
   /** 1 on a measured deck, 0 off every deck (GroundSurface.deckWeight). */
   deckWeight: (x: number, y: number) => number;
+  /** deckWeight without the stretches to declared ends (GroundSurface.measuredDeckWeight): what decides whether a raised piece is drawn. Absent: deckWeight. */
+  measuredDeckWeight?: (x: number, y: number) => number;
+  /** The cell's own raised polygons that lie on the climbing ground with no bridge there (climbingRoads.ts), each with its level. */
+  climbs?: ReadonlyMap<number, HeightFn>;
   /** On a measured deck standing over a street, and on no other measured deck (CarryInput.standing). */
   standingDeck?: (x: number, y: number) => boolean;
   /** The footprints of the decks standing over streets: beside them no raised paving is drawn over a road on the ground. */
   standingFeet?: readonly (readonly Vec2[])[];
+  /**
+   * The footprints of those decks' declared ends, as far as they lie on the ground (stackDecks.ts landedStretches). A raised road is one
+   * long polygon, high over most of what it crosses, so the rule for low decks (deckCarry.ts) never took it: at its end the pavement of
+   * the street below lay in the road at the same height. In these rings the ground polygons under it are cut as under a low deck.
+   */
+  landedEnds?: readonly (readonly Vec2[])[];
+  /** Rings further on from those where a raised carriageway, and nothing else raised, is the one surface (groundCell.ts landedRings). */
+  landedRoads?: readonly (readonly Vec2[])[];
+  /** The same, where only squares are cut under it, not the streets. */
+  landedCarried?: readonly (readonly Vec2[])[];
   /** deckSideFine (lane fb-bridges-20261119): is a measured deck near this box (GroundSurface.decksIn)? A ground polygon near one splits across the deck's lateral blend to DECK_SIDE_MIN_EDGE_M. Absent: as before (`?deckSideFine=0`). */
   decksNear?: (x0: number, y0: number, x1: number, y1: number) => boolean;
   overWater: (x: number, y: number) => boolean;
@@ -856,8 +873,8 @@ export interface RoadBuildInput {
  * the road's half-width GroundSurface.height falls back to the relief, which under a bridge is the canal; a
  * voetpad polygon at the parapet would drape into the water). The decks whose box meets `rect` ± `pad`.
  */
-export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height, /** Decks that do not count (ownDeck.ts). */ without?: ReadonlySet<DeckSurface>): HeightFn {
-  const decks = surface.decks.filter(d => { if (without?.has(d)) return false; const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad); });
+export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, number, number, number], pad = 60, /** 0725b9c62b: a point more than P off a deck's half-width never takes its level; false only for a regression's before. */ reachBound = true, /** Base riding surface off measured decks (groundCell passes `onLand` so flat-deck h≥1 polygons meet h=0 abutment paving flush on the land grid). */ baseHeight: HeightFn = surface.height, /** Decks that do not count (ownDeck.ts). */ without?: ReadonlySet<DeckSurface>, /** Decks past `pad` that count all the same: those under the cell's own raised road polygons (stackDecks.ts raisedPast). */ also: (d: DeckSurface) => boolean = () => false): HeightFn {
+  const decks = surface.decks.filter(d => { if (without?.has(d)) return false; const [x0, y0, x1, y1] = d.profile.bbox; return !(x1 < rect[0] - pad || x0 > rect[2] + pad || y1 < rect[1] - pad || y0 > rect[3] + pad) || also(d); });
   const P = 15;
   return (x, y) => {
     let z = baseHeight(x, y), inside = false, plain = -Infinity, banked = -Infinity, g = NaN;
@@ -922,6 +939,7 @@ const COMES_UP_STEP_M = 0.5;
 const RISE_MIN_M2 = 0.5;
 /** How near a `rounderNear` box a ground polygon's own box comes, metres. */
 const AT_BRIDGE_M = 10;
+const pointInFlat = (r: readonly Vec2[], x: number, y: number): boolean => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 const boxOfFlat = (f: ArrayLike<number>): [number, number, number, number] => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i < f.length; i += 2) { x0 = Math.min(x0, f[i]); y0 = Math.min(y0, f[i + 1]); x1 = Math.max(x1, f[i]); y1 = Math.max(y1, f[i + 1]); } return [x0, y0, x1, y1]; };
 
 export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadBuildInput): { layers: Partial<Record<RoadLayer, MeshArrays>>; stats: RoadBuildStats; skipped: Set<number>; /** bridgeCarry: a deck polygon of any cell of the index that is drawn low over the ground (the land under it may go). */ lowDeck?: (k: number) => boolean } {
@@ -966,21 +984,26 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     if (v === undefined) { const { flat, tris } = index.flatOf(k); railwayPaths.set(k, v = input.onRailway(flat, tris, hasDeck, input.overWater)); }
     return v;
   };
-  /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
   const groundAt = (x: number, y: number) => index.findAll(x, y).some(j => index.records[j].h === 0);
+  /**
+   * deckSurface by the decks as measured: whether a raised piece is drawn, and which of its triangles. Where the survey has nothing on the
+   * ground below, the stretch to a declared end carries it too: left out, 770 m2 of road and pavement in 3_-7 showed bare land.
+   */
+  const carrier = !input.measuredDeckWeight ? deckSurface : (p: Vec2 | null): HeightFn | null => (p && (input.measuredDeckWeight!(p[0], p[1]) > 0 || (input.deckWeight(p[0], p[1]) > 0 && !groundAt(p[0], p[1])) || input.overWater(p[0], p[1]) || !!input.onFlatDeck?.(p[0], p[1])) ? deckHeight : null);
+  /** The build without the carry for a deck polygon: drawn on what, with which triangles (null: skipped). */
   const deckBefore = (k: number): readonly number[] | null => {
     if (onRailway(k)) return null;
     const { flat, tris } = index.flatOf(k);
     const p = interiorPoint(index.ringsOf(k));
     // On a deck standing over a street only the part near it: the rest of the polygon has no deck to lie on.
-    if (deckSurface(p) && !(p && input.bridgeGaps && index.records[k].c !== 'carriage' && input.standingDeck?.(p[0], p[1]))) return tris;
-    return input.bridgeGaps ? deckShare(flat, tris, (x, y) => !!deckSurface([x, y]), groundAt) : null;
+    if (carrier(p) && !(p && input.bridgeGaps && index.records[k].c !== 'carriage' && input.standingDeck?.(p[0], p[1]))) return tris;
+    return input.bridgeGaps ? deckShare(flat, tris, (x, y) => !!carrier([x, y]), groundAt) : null;
   };
   // bridgeCarry (deckCarry.ts): one decision per deck polygon of the index, the same in every cell that sees it.
   const carry = input.bridgeCarry === true && !far;
   /** redDedupe: the fietspad's bounded float, the pavement cut under it. */
   const redOwn = input.redDedupe === true;
-  const carryIn: CarryInput = { land: input.carryLand ?? landHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!deckSurface([x, y]), ...(input.standingDeck ? { standing: (x: number, y: number) => input.standingDeck!(x, y) && !input.overWater(x, y) && !input.onFlatDeck?.(x, y) } : {}) };
+  const carryIn: CarryInput = { land: input.carryLand ?? landHeight, deck: deckHeight, overWater: input.overWater, carried: (x, y) => !!carrier([x, y]), ...(input.standingDeck ? { standing: (x: number, y: number) => input.standingDeck!(x, y) && !input.overWater(x, y) && !input.onFlatDeck?.(x, y) } : {}) };
   const decisions = new Map<number, { d: DeckDecision; before: readonly number[] | null }>();
   const decide = (k: number) => {
     let e = decisions.get(k);
@@ -1057,6 +1080,19 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   }
   let streets: { k: number; box: [number, number, number, number] }[] | undefined;
   const streetBoxes = () => (streets ??= index.records.flatMap((r, j) => (r.h === 0 && (r.c === 'carriage' || r.c === 'parking' || r.c === 'cycle') && index.ringsOf(j)[0]?.length > 2 ? [{ k: j, box: boxOfFlat(index.ringsOf(j)[0].flat()) }] : [])));
+  /** landedEnds: the parts of the drawn raised polygons in those rings, and which polygons have one. */
+  const landedParts: { k: number; rings: Vec2[][]; box: [number, number, number, number]; carried: boolean }[] = [], landedSet = new Set<number>();
+  const landedRings = !carry ? [] : [...(input.landedEnds ?? []).map(ring => ({ ring, road: false, carried: false })), ...(input.landedRoads ?? []).map(ring => ({ ring, road: true, carried: false })), ...(input.landedCarried ?? []).map(ring => ({ ring, road: true, carried: true }))].filter(r => r.ring.length > 2).map(r => ({ ...r, box: boxOfFlat(r.ring.flat()) }));
+  const inLanded = (x: number, y: number) => landedRings.some(r => !r.carried && x >= r.box[0] && x <= r.box[2] && y >= r.box[1] && y <= r.box[3] && pointInFlat(r.ring, x, y));
+  if (landedRings.length) for (const { k, box } of deckBoxes) {
+    if (lowDeckSet.has(k)) continue;
+    const near = landedRings.filter(r => (!r.road || index.records[k].c === 'carriage' || (r.carried && CARRIED_ON.has(index.records[k].c))) && r.box[0] < box[2] && r.box[2] > box[0] && r.box[1] < box[3] && r.box[3] > box[1]);
+    if (!near.length) continue;
+    // Only one that is drawn with all its triangles: under one left out over a ground polygon the cut would be a hole.
+    const { d, before } = decide(k);
+    if (!d.draw || (before && before.length !== index.flatOf(k).tris.length)) continue;
+    for (const carried of [false, true]) { const own = near.filter(r => r.carried === carried); if (own.length) for (const rings of clipToRings(index.ringsOf(k), own.map(r => [r.ring]))) { landedParts.push({ k, rings, box: boxOfFlat(rings[0].flat()), carried }); landedSet.add(k); } }
+  }
   /** carryGreen: the deck polygons the green under them is cut for: also those drawn that are low over that land alone. */
   const greenDecks = !carry || !input.carryGreen ? lowDecks : deckBoxes.filter(({ k }) => lowDeckSet.has(k) || (decide(k).d.draw && deckDecision(index, k, { ...carryIn, land: input.carryGreen! }, true).low));
   /** redDedupe: the fietspad polygons' boxes, red or grey, by level (own and neighbours'), shrunk by RED_OVERLAP_MIN_M. */
@@ -1080,7 +1116,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   /** Inside a low deck polygon by more than KERB_ON_DECK_EDGE_M from its rings (a ground kerb the deck covers). */
   /** kerbLevels: `deck` where a deck polygon lies under the point or within KERB_PROBE_M of it, `street` elsewhere. */
   const kerbLevel = (deck: HeightFn, street: HeightFn): HeightFn => (x, y) => (KERB_LEVEL_PROBES.some(([dx, dy]) => index.onDeck(x + dx, y + dy)) ? deck(x, y) : street(x, y));
-  const insideLowDeck = (x: number, y: number) => lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M);
+  const insideLowDeck = (x: number, y: number) => (lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M))
+    || (landedParts.length > 0 && inLanded(x, y) && index.findAll(x, y).some(j => landedSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M));
   // covers: the deck polygons (any cell's) over a passage's roof with no deck under them, drawn on the roof's top; the
   // ground polygons under them and inside the strips are cut there (`coverCutters`), the parts in the strips drawn on the floor.
   const covers = input.covers?.rings.length && !far ? input.covers : null;
@@ -1139,6 +1176,11 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       // A street over a passage's roof (no deck there): on the land, which lies on the roof's top.
       height = landHeight;
       stats.onCover = (stats.onCover ?? 0) + 1;
+    } else if (input.climbs?.has(k) && (!carry || !decide(k).d.draw)) {
+      // Not where a street runs below: there it does stand clear.
+      tris = tris0.filter((_, i) => { const t = i - i % 3, [a, b, c] = [tris0[t] * 2, tris0[t + 1] * 2, tris0[t + 2] * 2]; return !groundAt((flat[a] + flat[b] + flat[c]) / 3, (flat[a + 1] + flat[b + 1] + flat[c + 1]) / 3); });
+      if (!tris.length) { stats.skippedHigh++; skipped.add(k); continue; }
+      height = input.climbs.get(k)!;
     } else if (rec.h >= 1 && carry) {
       // bridgeCarry: drawn whole when low over the ground (the ground is cut under it), else as before; carried at a bridge.
       const { d, before } = decide(k);
@@ -1149,9 +1191,9 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       height = ownDeck(k) ?? deckHeight;
       stats.onDeck++;
     } else if (rec.h >= 1) {
-      let on = deckSurface(interiorPoint(index.ringsOf(k)));
+      let on = carrier(interiorPoint(index.ringsOf(k)));
       if (!on && input.bridgeGaps) {
-        const kept = deckShare(flat, tris, (x, y) => !!deckSurface([x, y]), (x, y) => index.findAll(x, y).some(j => index.records[j].h === 0));
+        const kept = deckShare(flat, tris, (x, y) => !!carrier([x, y]), (x, y) => index.findAll(x, y).some(j => index.records[j].h === 0));
         if (kept) { tris = kept; on = deckHeight; }
       }
       if (!on || onRailway(k)) { stats.skippedHigh++; skipped.add(k); continue; }
@@ -1187,7 +1229,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         pieces = cutters.length ? cutUnderDecks(index.ringsOf(k), cutters) : null;
       }
     }
-    if (rec.h === 0 && (lowDecks.length || redCutters.length || covers)) {
+    if (rec.h === 0 && (lowDecks.length || landedParts.length || redCutters.length || covers)) {
       // bridgeCarry: a ground polygon under a low deck polygon loses the part under it (a polygon difference).
       const rings = index.ringsOf(k), ring = rings[0];
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -1199,7 +1241,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const coverCutters = inStrips.length || coverDeckBoxes.some(c => hits(c.box)) ? [...inStrips, ...coverDeckBoxes.filter(c => hits(c.box)).map(c => index.ringsOf(c.k))] : [];
       if (inStrips.length) floorPieces = clipToRings(rings, inStrips);
       if (floorPieces.length) stats.coverFloor = (stats.coverFloor ?? 0) + 1;
-      const cutters = [...(SURVEYED_STREETS.has(rec.c) ? lowDecks : greenDecks).filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
+      const cutters = [...(SURVEYED_STREETS.has(rec.c) ? lowDecks : greenDecks).filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...landedParts.filter(l => hits(l.box) && (!l.carried || rec.c === 'square')).map(l => l.rings), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
       pieces = cutters.length ? cutUnderDecks(rings, cutters) : null;
       if (pieces && redCutters.length) stats.redCut = (stats.redCut ?? 0) + 1;
       if (pieces) {
@@ -1298,7 +1340,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_READ_M);
     finer = touch ? [] : finerPoints(decodeKerb(e, KERB_SIMPLIFY_M), run);
     let parts: Vec2[][];
-    if (!lowDecks.length || run.length < 2) parts = [run];
+    if ((!lowDecks.length && !landedParts.length) || run.length < 2) parts = [run];
     else {
       // bridgeCarry: a ground-level kerb inside a low deck polygon is not drawn (the ground it divides was cut away). A
       // kerb on a deck polygon's own edge (the deck's kerbs, or a ground kerb meeting the deck) lies on its ring: kept.
@@ -1416,6 +1458,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   for (const e of cell.kerbs) for (const run of kerbRuns(e)) drawKerb(run);
   // zonePlateaus.ts: a plateau's edges against road level get the kerb face the survey has no run for.
   for (const run of index.plateauKerbRuns()) drawKerb(run);
+  // A raised strip on a bridge against its road, where the survey has no kerb: it stood 10 cm over the road without a face (Gooiseweg, 52.318672, 4.961664).
+  if (input.bridgeGaps && !far) {
+    const deckPolys: { c: RoadClass; h: number; rings: readonly (readonly Vec2[])[] }[] = [];
+    for (let k = 0; k < index.own; k++) if (index.records[k].h >= 1 && (isLow(index.drawClass(k)) || index.raised(k))) deckPolys.push({ c: index.drawClass(k), h: index.records[k].h, rings: index.ringsOf(k) });
+    if (deckPolys.length > 1) for (const run of bareKerbRuns(kerbEdges(deckPolys, 0.05), cell.kerbs.map(e => decodeKerb(e, 0)))) { stats.kerbAdded = (stats.kerbAdded ?? 0) + 1; drawKerb(run); }
+  }
   for (const l of Object.keys(layers) as RoadLayer[]) if (!layers[l]!.indices.length) delete layers[l];
   stats.ms = Date.now() - t0;
   return { layers, stats, skipped, ...(carry ? { lowDeck: (k: number) => lowDeckSet.has(k) } : {}) };
@@ -1539,6 +1587,29 @@ export function kerbEdges(polys: readonly { c: RoadClass; h: number; rings: read
     extend(run, true); extend(run, false);
     out.push(run);
   });
+  return out;
+}
+
+/** A kerb of the survey this near an edge, metres, is that edge's own. */
+const KERB_THERE_M = 0.6;
+/** The parts of `runs` that no line of `kerbs` runs along, segment by segment (judged at the middle). */
+export function bareKerbRuns(runs: readonly (readonly Vec2[])[], kerbs: readonly (readonly Vec2[])[]): Vec2[][] {
+  if (!runs.length) return [];
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const r of runs) for (const p of r) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); }
+  const M = KERB_THERE_M, segs: [Vec2, Vec2][] = [];
+  for (const k of kerbs) for (let i = 1; i < k.length; i++) { const a = k[i - 1], b = k[i]; if (Math.max(a[0], b[0]) >= x0 - M && Math.min(a[0], b[0]) <= x1 + M && Math.max(a[1], b[1]) >= y0 - M && Math.min(a[1], b[1]) <= y1 + M) segs.push([a, b]); }
+  const there = (x: number, y: number) => segs.some(([a, b]) => { const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy, t = l2 ? Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l2)) : 0; return Math.hypot(a[0] + dx * t - x, a[1] + dy * t - y) < M; });
+  const out: Vec2[][] = [];
+  for (const r of runs) {
+    let cur: Vec2[] = [];
+    for (let i = 1; i < r.length; i++) {
+      if (there((r[i - 1][0] + r[i][0]) / 2, (r[i - 1][1] + r[i][1]) / 2)) { if (cur.length > 1) out.push(cur); cur = []; continue; }
+      if (!cur.length) cur.push(r[i - 1]);
+      cur.push(r[i]);
+    }
+    if (cur.length > 1) out.push(cur);
+  }
   return out;
 }
 

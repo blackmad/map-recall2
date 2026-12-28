@@ -21,6 +21,8 @@ export const OWN_DECK = {
   onMax: 0.5,
   /** How far beside a deck its level reaches, m (deckLevelHeight). */
   reachM: 15,
+  /** A polygon on a deck's width this near its measured end, m, where that end is declared (DeckProfile.landing), is the deck's own road. */
+  landM: 4,
 } as const;
 
 type Sample = { x: number; y: number };
@@ -54,6 +56,22 @@ function jumps(pts: ReadonlyMap<string, Sample>, height: HeightFn): boolean {
 }
 
 /**
+ * Does the polygon lie on this deck at a declared end? The deck comes down to the street there: nobody's bridge overhead. The IJdoornlaan
+ * viaduct is 75 m long and measured over its last 11 m; the rest hangs in the hole under it, so without the deck the whole piece lay
+ * smooth, 3.5 m down, and the deck counted as another bridge's (52.39999, 4.9386).
+ */
+function atDeclaredEnd(d: DeckSurface, flat: readonly number[]): boolean {
+  const p = d.profile, land = p.landing, last = p.s[p.s.length - 1];
+  if (!land) return false;
+  for (let i = 0; i < flat.length; i += 2) {
+    const at = GroundSurface.locate(d, flat[i], flat[i + 1]);
+    if (at.d === Infinity || at.lateral > at.halfWidth) continue;
+    if ((land[0] > 0 && at.s <= land[0] + OWN_DECK.landM) || (land[1] > 0 && at.s >= last - land[1] - OWN_DECK.landM)) return true;
+  }
+  return false;
+}
+
+/**
  * The decks near a deck polygon that are another bridge's; empty for nearly every polygon. `heightWithout(decks)`: the
  * polygon's height with those decks left out, and with none for the empty set.
  */
@@ -75,7 +93,7 @@ export function foreignDecks(decks: readonly DeckSurface[], flat: readonly numbe
   const others = partly.filter(d => {
     let on = 0;
     for (const p of pts.values()) { const at = GroundSurface.locate(d, p.x, p.y); if (at.d !== Infinity && at.lateral <= at.halfWidth) on++; }
-    return on < OWN_DECK.onMax * pts.size;
+    return on < OWN_DECK.onMax * pts.size && !atDeclaredEnd(d, flat);
   });
   if (!others.length || !jumps(pts, heightWithout(none))) return none;
   const all = heightWithout(none), points = [...pts.values()];
