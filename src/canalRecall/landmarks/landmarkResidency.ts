@@ -180,6 +180,24 @@ export function landmarkReachM(search: string, coarsePointer: boolean): number {
   return 1000;
 }
 
+/** Buildings up to this height are drawn hand-made only within LANDMARK_LOW_REACH_M; churches, towers and offices keep the full reach. */
+export const LANDMARK_LOW_M = 22;
+/**
+ * The reach of low hand-made buildings (2026-12-28). A house row is about 20 pixels high at 600 m and mostly behind other
+ * houses, yet nearly every model arrived between 500 and 1000 m, and on David's Mac the slow frames followed the time
+ * spent reading arrivals (the 338 canal houses of PR 776). Until then it is its plain generated building.
+ */
+export const LANDMARK_LOW_REACH_M = 600;
+
+/** The reach of one model: `?landmarkLowReach=<metres>` sets that of low buildings, 0 gives them the full reach. */
+export function modelReachM(heightM: number | undefined, reachM: number, lowReachM: number): number {
+  return Number.isFinite(reachM) && heightM !== undefined && heightM > 0 && heightM <= LANDMARK_LOW_M ? Math.min(reachM, lowReachM) : reachM;
+}
+export function landmarkLowReachM(search: string): number {
+  const m = /[?&]landmarkLowReach=(\d+)/.exec(search);
+  return m ? Number(m[1]) || Infinity : LANDMARK_LOW_REACH_M;
+}
+
 /** Whether a model keeps the detail level it just left, for the way back: desktops only (`?landmarkSpares=0|1`). */
 export function keepSpareLevels(search: string, coarsePointer: boolean): boolean {
   const asked = /[?&]landmarkSpares=([01])/.exec(search)?.[1];
