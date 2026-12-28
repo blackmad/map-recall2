@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Phones let go of painted signs, spare map sheets and the hand-made buildings' shapes (2026-12-28)
+
+- **Why:** an iPhone closes a page at 2 GB, and one ride in seven ended that way by the Leidseplein on 27 December.
+- **2D canvases** were never counted before: 75 MB in a phone-sized Chromium ride, 21 now. The radar made a new sheet each time its range changed between 4 x 5 and 5 x 4 tiles (25 sheets left for the browser to clear); it now keeps one that only grows, and empties dropped tiles. The painted signs of the markets, herring stalls, moorings and docks go once uploaded (`pixelRelease.ts` `paintedTexture`), and are painted again after a lost context. `?texturePixels=1` keeps them.
+- **Positions and indices of hand-made buildings** go after the upload on touch screens: 113 models by the Leidseplein held 76 MB on the page, now 39 for about as many. What is left is mostly street chunks, whose houses are lifted one by one, and models not drawn yet. Picks and shadow stand-ins read them back from the graphics card (`rendererShared/vertexReadBack.ts`), and none did in a 25 s ride; the brick foot keeps its own few points. `?landmarkShapes=1` keeps them.
+- **Not shown:** the page's total. On Safari's engine (WebKitGTK, two and three rides each) it stays within the 100 MB by which single rides differ.
+- Safari's graphics layer also keeps freed buffers for reuse, up to 64 MB, whatever the page does (ANGLE `mtl_buffer_manager`).
 ## Phones draw glass with the sky in it (2026-12-28)
 
 - **Why:** David: "buildings look flatter on iphone than on desktop". Of what phones leave out, the dark painted windows made the largest difference.
