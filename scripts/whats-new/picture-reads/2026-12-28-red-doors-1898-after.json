@@ -1,0 +1,26 @@
+{
+ "pic": "2026-12-28-red-doors-1898-after",
+ "sha": "8921c1e453687f8c",
+ "at": "52.375542,4.871455,173",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "strip",
+   "where": "house-grey-surround (0-25 % from the left)",
+   "what": "flat grey frame and piers around the ground-floor window and two red doors, with no brick arch above; neighbouring houses are brick with arches (photo does not show it)",
+   "answer": ""
+  },
+  {
+   "kind": "off centre",
+   "where": "house-two-doors-two-windows (25-46 % from the left)",
+   "what": "20 % of the front is wall left of the windows, 6 % right; the photo has them centred",
+   "answer": ""
+  },
+  {
+   "kind": "off centre",
+   "where": "house-middle (46-57 % from the left)",
+   "what": "5 % of the front is wall left of the windows, 16 % right; the photo has them centred",
+   "answer": ""
+  }
+ ]
+}
