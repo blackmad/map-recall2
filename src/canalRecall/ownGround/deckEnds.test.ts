@@ -142,10 +142,10 @@ test('the cut runs on under a deck too low to pass, and past the line over the f
   const xs = [...rings.ends, ...rings.roads].flat().map(q => q[0]);
   assert.equal(Math.min(...rings.ends.flat().map(q => q[0])), 45, 'a raised verge: the landed stretch alone');
   const carried = landedRings({ ground: () => 0, streetHeight: (x: number) => (x < 40 ? 0 : height(x)), height }, d);
-  assert.equal(Math.min(...carried.carried.flat().map(q => q[0])), 40, 'and for squares as far as the paving is carried up to the deck');
+  assert.equal(Math.min(...carried.carried.flat().map(q => q[0])), 39, 'and for squares as far as the paving is carried up to the deck, and past the wall where it falls to the street: the rest of the square hung down it (52.419354, 4.885717)');
   assert.equal(Math.min(...carried.roads.flat().map(q => q[0])), 42, 'not for the streets');
   const far = landedRings({ ground: () => 0, streetHeight: (x: number) => (x < 33 ? 0 : height(x)), height }, d);
-  assert.equal(Math.min(...far.carried.flat().map(q => q[0])), 33, 'also where that is more than 6 m in');
+  assert.equal(Math.min(...far.carried.flat().map(q => q[0])), 32, 'also where that is more than 6 m in');
   assert.equal(Math.min(...xs), 42); assert.equal(Math.max(...xs), 69);
 });
 

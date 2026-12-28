@@ -106,7 +106,7 @@ import { FLOORS_OFF, UNDER_RAIL_FLOORS, fillOnFloor, floorsOffRecords, underRail
 import { allFloorCaps, capZ, reliefCapIndex, taperedCapIndex, underFloorCap, type FloorCap } from './groundV2Caps.js';
 import { SURVEYED_STREETS } from './surveyedUnder.js';
 import { CARRIED_PROBE_M, carriedStretches, claimSpan, cutWaterDeckAt, DEFAULT_ROAD_DECK_RECORDS, decksOverFloors, ROAD_CARRIES, endLiftFor, END_LIFT_CLASSES, END_LIFT_REACH_M, endLiftEdges, registeredDeckAt, REGISTERED_WATER_MAX_M, waterDeckUnder, nearRegistered, registeredDeckProfile, registeredRoadDecks, slicePolyline, type RegisteredDeck } from './registeredDecks.js';
-import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, DECK_ENDS, DECK_SIDES, deckEndsNear, placeStackDecks, raisedPast, reachesPiece, seamEdges, stackDeckProfile, standingReaches, type DeckEnd, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
+import { STACK_DECKS, STACK_FLOORS, STACK_RAMPS, DECK_ENDS, DECK_SIDES, deckEndsNear, measuredStart, placeStackDecks, raisedPast, reachesPiece, seamEdges, stackDeckProfile, standingReaches, type DeckEnd, type PlacedStackDeck, type StackDeckFile } from './stackDecks.js';
 import { LIGHT_HIGHWAY, fitLightDeck, APPROACH_M, trackHoldStation, joinVoidEnds, deckLines, passesUnder, PASS_CLEAR_M, PASS_NO_EXTEND, OVER_FLAT_REACH_M, wayEndWindows, WAY_DECK_CLEAR_M, WAY_OPENING_REACH_M, bridgeWayBundles, capDeckSides, deckEdgeSides, setDeckSides, ROAD_EDGE_REACH_MAX_M, roadEdgeSides, joinChains, groupWayDecks, wayDeckCrossing, WAY_DECK_GROUP_M, dryWayDeckProfile, narrowDryDeck, isWayDeckFamily, crossesTrack, runOverEndHoles, wayDeckHighway, wayOpeningDeck, type WayDeckInput, bankPasses, narrowOnSurvey } from './wayDecks.js';
 import { RoadIndex } from './roadSurfaces.js';
 import { DRY_EDGE_M, edgesBox, footwaysAtEnd, holeCarry, holeCrossStations, LEVEL_AT_LINE_M, LEVEL_DOWN_M, WALK_UNDER_M, surveyDeckCaps, endCarry, HOLE_CARRY_CROSS_M, squareEnds, surveyDeckEdges, surveyDeckEdgesSteps, taperDeckEdges, approachSides } from './bridgeGaps.js';
@@ -1547,7 +1547,7 @@ export class GroundStore {
       }
     }
     for (const profile of profiles) {
-      const owner = this.cellAt(profile.x[0], profile.y[0]);
+      const first = measuredStart(profile), owner = this.cellAt(profile.x[first], profile.y[first]);
       (this.decksByCell.get(owner) ?? this.decksByCell.set(owner, []).get(owner)!).push(this.surface.addDeck(profile, this.deckGround));
       this.planTrace?.('deck', profile.id, key);
     }

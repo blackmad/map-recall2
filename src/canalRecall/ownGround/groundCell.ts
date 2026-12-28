@@ -507,6 +507,13 @@ export const LANDED_LOW_M = 1.5, LANDED_FLAT_M = 0.3;
 const LANDED_IN_M = 6, LANDED_OUT_M = 15, LANDED_LANE_M = 2;
 /** The same for a square carried up onto the deck, which can be longer: 8 m at 52.419359, 4.885668, and 3 m2 of it lay over the road. */
 const LANDED_CARRIED_M = 15;
+/** Where the street falls this far from one station to the next, metres, it is a wall: what is cut runs on past it, or the last of the square hung down
+ * it into the cycle tunnel (52.419354, 4.885717). */
+const LANDED_WALL_M = 1;
+/** A deck and the ground this near each other in height, metres, are no step the sky shows through: less than a kerb. */
+const LAND_STEP_M = 0.1;
+/** Ground that differs less than this over a square of the land grid, metres, holds no wall. */
+const LAND_FLAT_M = 1;
 /**
  * The rings where a raised road at a declared end is the one surface (RoadBuildInput.landedEnds): the landed stretch, and lane by lane on
  * from it where the deck is too low to pass under (a metre of pavement lay over the road at 52.421265, 4.885458) and past the line where
@@ -526,7 +533,7 @@ export function landedRings(surface: Pick<GroundSurface, 'height' | 'ground' | '
     const hl = p.edges ? Math.max(p.halfWidth[from], p.edges.left[from]) : p.halfWidth[from], hr = p.edges ? Math.max(p.halfWidth[from], p.edges.right[from]) : p.halfWidth[from];
     const k = Math.max(1, Math.ceil((hl + hr) / LANDED_LANE_M)), lanes = Array.from({ length: k + 1 }, (_, q) => hl - (hl + hr) * q / k);
     // Inward from the landed stretch while `low` holds, a lane at a time.
-    const inward = (low: (q: Vec2) => number, reach: number) => { const inner = lanes.map(c => { let i = from; while (i - out >= 0 && i - out < n && Math.abs(p.s[i - out] - p.s[from]) <= reach && low(at(i - out, c)) < LANDED_LOW_M) i -= out; return at(i, c); });
+    const inward = (low: (q: Vec2) => number, reach: number) => { const inner = lanes.map(c => { let i = from; while (i - out >= 0 && i - out < n && Math.abs(p.s[i - out] - p.s[from]) <= reach && low(at(i - out, c)) < LANDED_LOW_M) i -= out; if (over !== low && i - out >= 0 && i - out < n && low(at(i - out, c)) - low(at(i, c)) > LANDED_WALL_M) i -= out; return at(i, c); });
       return inner.some((q, c) => Math.hypot(q[0] - at(from, lanes[c])[0], q[1] - at(from, lanes[c])[1]) > 0.1) ? [[...lanes.map(c => at(from, c)), ...inner.reverse()]] : []; };
     roads.push(...inward(over, LANDED_IN_M)); carried.push(...inward(overStreet, LANDED_CARRIED_M));
     const l = Math.hypot(p.x[end] - p.x[j], p.y[end] - p.y[j]) || 1, ux = (p.x[end] - p.x[j]) / l, uy = (p.y[end] - p.y[j]) / l;
@@ -706,7 +713,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const zonePlateaus = roadIndex && trialOn(input.trials, 'zonePlateaus') ? roadIndex.zonePlateaus(ways.filter(w => (w.tags.embedded_rails ?? '').split(';').includes('tram')).map(w => w.points)) : 0;
   phase('roadIndex');
   let roads: BuiltCell['stats']['roads'] = null, stopIslandStats: StopIslandStats | null = null;
-  let roadCover: SurfaceRaster | null = null, roadSkipped: ReadonlySet<number> = new Set(), lowDeck: ((k: number) => boolean) | undefined;
+  let roadCover: SurfaceRaster | null = null, roadSkipped: ReadonlySet<number> = new Set(), lowDeck: ((k: number) => boolean) | undefined, landedCut: ((x: number, y: number) => boolean) | undefined;
   // The rows of bollards along a canal are a guess: where the street photos were read the real ones stand (street-posts-v1).
   const canalSide = fine && mask && !READ_POST_CELLS.has(`${Math.round(x0 / 1000)}_${Math.round(y0 / 1000)}`) ? (x: number, y: number) => { const d = maskDistance(mask, x, y); return d > 0 && d < MASK_RANGE_M - 0.2; } : undefined;
   // deckSideFine leaves the ground near a deck with hole ranges (a viaduct over streets) as it was: the streets under it
@@ -751,7 +758,7 @@ export function buildCell(input: CellInput): BuiltCell {
       add('paving', isl.paving, 'bgtFoot'); add('kerb', isl.kerb, 'bgtFoot'); add('paint', isl.paint, 'bgtFoot');
       stopIslandStats = isl.stats;
     }
-    roadSkipped = built.skipped; lowDeck = built.lowDeck;
+    roadSkipped = built.skipped; lowDeck = built.lowDeck; landedCut = built.landedCut;
     roads = { ...built.stats, landCulled: 0, coveredWays: input.coverWays?.length ?? 0, decksCovered: 0, parkingIslands, crossingStrips, greyFiets, ...(greyLanes ? { greyLanes } : {}), ...(zonePlateaus ? { zonePlateaus } : {}), markings: null };
   }
   // One raster serves the street pass's point lookups (RoadIndex.prepareFast) and the land culling under the own polygons.
@@ -778,7 +785,21 @@ export function buildCell(input: CellInput): BuiltCell {
   // So does the land round such a deck's edge and on a street's floor under a rail bridge: where street and land part by
   // more than a kerb there, the sky showed through the step (underDeckSeal.ts, lane viaduct-soffit-20261219).
   const floorDrop = input.settle ? undefined : surface.floorDrop;
-  const landAtStep = (x: number, y: number, h: number) => [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => (floorDrop && floorDrop(x + dx, y + dy) > 0.05) || (overpasses.length > 0 && overpasses.some(d => x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h) && surface.deckWeight(x + dx, y + dy) > 0));
+  // Not where a declared end lies on the street and flat, uncut streets of the ground cover the whole square: they hide the land there as elsewhere
+  // (52.338135, 4.841253). Where a street is cut under the bridge's own road, or falls down a wall, the land is all there is.
+  const coveredAtEnd = (d: DeckSurface, x: number, y: number, h: number): boolean => {
+    if (!d.profile.landing || !roadIndex) return false;
+    let lo = Infinity, hi = -Infinity;
+    for (let a = -h; a <= h + 1e-6; a += h / 5) for (let b = -h; b <= h + 1e-6; b += h / 5) {
+      const px = x + a, py = y + b, g = surface.ground(px, py);
+      lo = Math.min(lo, g); hi = Math.max(hi, g);
+      if (hi - lo > LAND_FLAT_M || (surface.deckWeight(px, py) > 0 && Math.abs(surface.height(px, py) - g) > LAND_STEP_M) || landedCut?.(px, py)) return false;
+      // The margin round the square is asked below, as for every other square.
+      if (Math.max(Math.abs(a), Math.abs(b)) <= step / 2 && !roadIndex.findAll(px, py).some(k => roadIndex!.records[k].h === 0 && (k >= roadIndex!.own || !roadSkipped.has(k)))) return false;
+    }
+    return true;
+  };
+  const landAtStep = (x: number, y: number, h: number) => [[0, 0], [-h, -h], [h, -h], [-h, h], [h, h]].some(([dx, dy]) => (floorDrop && floorDrop(x + dx, y + dy) > 0.05) || (overpasses.length > 0 && overpasses.some(d => x > d.profile.bbox[0] - h && x < d.profile.bbox[2] + h && y > d.profile.bbox[1] - h && y < d.profile.bbox[3] + h && surface.deckWeight(x + dx, y + dy) > 0 && !coveredAtEnd(d, x, y, h))));
   const underOwnSurface = (x: number, y: number) => {
     if (landUnderDeck(x, y, step / 2) || landAtStep(x, y, step / 2 + CULL_MARGIN_M)) { underDeckQuads.add(x, y); return false; }
     const h = step / 2 + CULL_MARGIN_M;

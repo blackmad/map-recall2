@@ -142,6 +142,15 @@ export function standingReaches(p: Pick<DeckProfile, 'x' | 'y'>, rect: Box, past
   return reachesPiece([Math.min(...p.x), Math.min(...p.y), Math.max(...p.x), Math.max(...p.y)], rect, past);
 }
 /**
+ * The station a deck was measured from, past the way to its declared end. The square it lies in draws the deck: a declared end 2 m over the
+ * border gave a bridge to the next square, away from its own road (52.312055, 4.958885).
+ */
+export function measuredStart(p: Pick<DeckProfile, 's' | 'landing'>): number {
+  const land = p.landing?.[0] ?? 0;
+  return land ? Math.max(0, p.s.findIndex(s => s >= land - 0.01)) : 0;
+}
+
+/**
  * The stretches at a deck's declared ends that lie on the ground or just over it, as stations: from the profile's end to where it stands
  * clear of a street below (DeckProfile.under). There one surface shows, the bridge's own road.
  */

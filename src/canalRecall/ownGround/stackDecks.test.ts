@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { measuredDeckBody, measuredDeckTop } from './decks.js';
-import { DECK_ENDS, STACK_DECKS, STACK_FLOORS, STACK_RAMPS, placeStackDecks, raisedPast, reachesPiece, stackDeckProfile, HELD_END_M, STACK_DECK_REACH_M } from './stackDecks.js';
+import { DECK_ENDS, STACK_DECKS, STACK_FLOORS, STACK_RAMPS, measuredStart, placeStackDecks, raisedPast, reachesPiece, stackDeckProfile, HELD_END_M, STACK_DECK_REACH_M } from './stackDecks.js';
 import { GroundSurface, type Vec2 } from './surface.js';
 import { toLocal } from './gameFrame.js';
 import { dropAt, jointsOf, reachAt, skyAt } from '../../../scripts/own-ground/check-deck-joints.js';
@@ -134,6 +134,12 @@ test('a cell loads the pieces under all of its own raised roads, however far the
   assert.ok(!reachesPiece([4800, -1251, 4840, -1143], rect, past), 'not one beside it');
   assert.deepEqual(raisedPast(cell(road(0, -1370), road(1, -993 - STACK_DECK_REACH_M + 1)), rect), [], 'ground streets are cut at the border; a short reach has its decks already');
   assert.deepEqual(raisedPast(null, rect), []);
+});
+
+test('a declared end does not move a bridge to another square', () => {
+  const s = Float64Array.from([0, 0.5, 1, 1.5, 2, 2.5]);
+  assert.equal(measuredStart({ s, landing: [1.5, 0.5] }), 3, 'the bridge starts where it was measured');
+  assert.equal(measuredStart({ s, landing: [0, 1] }), 0); assert.equal(measuredStart({ s }), 0);
 });
 
 test('the Johan van Hasseltweg stays level over the Wingerdweg (52.390606, 4.915985)', () => {
