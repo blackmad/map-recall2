@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The Middenweg's shopping stretch, house by house (2026-12-28)
+
+- **What:** David asked whether the Middenweg was modelled as a shopping street. It was not: two block faces (23-45 and 32-38) and generated fronts for the rest. Now the 45 houses from the Ringdijk to the tram stop (3-57, and 14-52 with the corner house of 1969) are
+  seven hand-made rows (`mid-*`, `middenweg-builder.ts`), read from street photos, with live shops. The Rechthuis (6-12) had its model already. The two block faces are taken down; their intents stay as the record of what was read.
+- **Shops:** `shopNoteFixesMiddenweg.ts` corrects 13 tenants. Number 20 is drawn as an empty shop to let; number 5 is a bicycle shop whose name we don't know. **A guess:** the front of Dille & Kamille at 13-17, boarded up on the photo of June 2025.
+- **Round windows** drew white splinters across the glass in the game: a pane with a curved edge is cut into triangles there. `rounded` keeps the hole square and fills its upper corners with brick behind a white ring.
+- **Traps:** pand 236303 (no. 57) wraps the corner and needs its Hogeweg front; the yards lie lower than the street, so the foundations go to -2.1 m (`dug`); a white cottage gable counts as a window in the openings check, ochre plaster does not;
+  two rows that meet need the same end point, or a dark slit stays between them (9 and 11). Brown reads mustard in the game unless it is greyer than on the photo.
+
 ## Phones let go of painted signs, spare map sheets and the hand-made buildings' shapes (2026-12-28)
 
 - **Why:** an iPhone closes a page at 2 GB, and one ride in seven ended that way by the Leidseplein on 27 December.

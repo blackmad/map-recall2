@@ -1272,13 +1272,13 @@
       "dateSource": "asset-update"
     },
     "augustanakerk.lod1": {
-      "updatedAt": "2026-12-26T16:53:29.363Z",
-      "version": "8ef57f24d876f203",
+      "updatedAt": "2026-12-28T16:06:23.175Z",
+      "version": "d63dbfdcfba3d630",
       "dateSource": "asset-update"
     },
     "augustanakerk.lod2": {
-      "updatedAt": "2026-12-26T16:53:30.539Z",
-      "version": "3af35ce69ae4c0a5",
+      "updatedAt": "2026-12-28T16:06:23.175Z",
+      "version": "5b2913d3b7b0a9b3",
       "dateSource": "asset-update"
     },
     "augustinuskerk-amstelveenseweg": {
@@ -27854,6 +27854,111 @@
     "weteringschans-79.lod2": {
       "updatedAt": "2026-12-26T13:09:24.532Z",
       "version": "24c0c8fdfc42165d",
+      "dateSource": "asset-update"
+    },
+    "mid-14-30": {
+      "updatedAt": "2026-12-28T16:42:36.295Z",
+      "version": "7cdb6432b067fb19",
+      "dateSource": "asset-update"
+    },
+    "mid-14-30.lod1": {
+      "updatedAt": "2026-12-28T16:43:55.175Z",
+      "version": "eac148c74323b195",
+      "dateSource": "asset-update"
+    },
+    "mid-14-30.lod2": {
+      "updatedAt": "2026-12-28T16:43:56.779Z",
+      "version": "f7ff9d45e15cab03",
+      "dateSource": "asset-update"
+    },
+    "mid-19-31": {
+      "updatedAt": "2026-12-28T17:03:23.767Z",
+      "version": "96f16615c0e51e8b",
+      "dateSource": "asset-update"
+    },
+    "mid-19-31.lod1": {
+      "updatedAt": "2026-12-28T17:04:49.335Z",
+      "version": "035aa292226749ae",
+      "dateSource": "asset-update"
+    },
+    "mid-19-31.lod2": {
+      "updatedAt": "2026-12-28T17:04:51.459Z",
+      "version": "d9c6ca932873b8ae",
+      "dateSource": "asset-update"
+    },
+    "mid-3-17": {
+      "updatedAt": "2026-12-28T17:24:39.527Z",
+      "version": "a5f2c43bc7d3d74e",
+      "dateSource": "asset-update"
+    },
+    "mid-3-17.lod1": {
+      "updatedAt": "2026-12-28T17:04:49.199Z",
+      "version": "c18eb8fa5ee13cbf",
+      "dateSource": "asset-update"
+    },
+    "mid-3-17.lod2": {
+      "updatedAt": "2026-12-28T17:04:51.023Z",
+      "version": "22049f7ef9d3965e",
+      "dateSource": "asset-update"
+    },
+    "mid-32-42": {
+      "updatedAt": "2026-12-28T17:03:20.283Z",
+      "version": "7a9f4c2ac535e910",
+      "dateSource": "asset-update"
+    },
+    "mid-32-42.lod1": {
+      "updatedAt": "2026-12-28T17:04:48.927Z",
+      "version": "226e5b0788f1c7cb",
+      "dateSource": "asset-update"
+    },
+    "mid-32-42.lod2": {
+      "updatedAt": "2026-12-28T17:04:50.031Z",
+      "version": "4b0d3da21b43bfea",
+      "dateSource": "asset-update"
+    },
+    "mid-33-51": {
+      "updatedAt": "2026-12-28T17:25:10.195Z",
+      "version": "7505a4b87f8974c0",
+      "dateSource": "asset-update"
+    },
+    "mid-33-51.lod1": {
+      "updatedAt": "2026-12-28T17:04:49.471Z",
+      "version": "95e3e5aec3ad87c0",
+      "dateSource": "asset-update"
+    },
+    "mid-33-51.lod2": {
+      "updatedAt": "2026-12-28T17:04:51.991Z",
+      "version": "35da6b9f94e6d3b2",
+      "dateSource": "asset-update"
+    },
+    "mid-44-54": {
+      "updatedAt": "2026-12-28T17:03:21.127Z",
+      "version": "4d76a5e3137406e3",
+      "dateSource": "asset-update"
+    },
+    "mid-44-54.lod1": {
+      "updatedAt": "2026-12-28T17:04:49.075Z",
+      "version": "c38b1637fc2e87d8",
+      "dateSource": "asset-update"
+    },
+    "mid-44-54.lod2": {
+      "updatedAt": "2026-12-28T17:04:50.651Z",
+      "version": "e86b195e656b7030",
+      "dateSource": "asset-update"
+    },
+    "mid-53-57": {
+      "updatedAt": "2026-12-28T16:43:42.611Z",
+      "version": "b435a60284e22bd3",
+      "dateSource": "asset-update"
+    },
+    "mid-53-57.lod1": {
+      "updatedAt": "2026-12-28T16:43:55.967Z",
+      "version": "73fd590ba667f5f6",
+      "dateSource": "asset-update"
+    },
+    "mid-53-57.lod2": {
+      "updatedAt": "2026-12-28T16:43:59.719Z",
+      "version": "e4e5e112baf7c7e7",
       "dateSource": "asset-update"
     }
   }
