@@ -138,7 +138,8 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
   await shot(page, 'gurdwara');
 
   // 2. A nameless house nearby with no POI: the first resident pand within ~200 m whose card is untitled.
-  const nameless = await page.evaluate((center) => {
+  // The label can be up before its houses are, so the house is waited for.
+  const findNameless = () => page.evaluate((center) => {
     const g = (window as any).canalRecallGame;
     for (const [key, chunk] of (window as any).__houseChunks()) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
@@ -154,7 +155,8 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
     }
     return null;
   }, GURDWARA.center);
-  expect(nameless).not.toBeNull();
+  let nameless: string | null = null;
+  await expect.poll(async () => (nameless = await findNameless()), { timeout: 90_000 }).not.toBeNull();
   await page.evaluate(() => (window as any).canalRecallGame._clearLandmarkNotice());
   const p2 = await roofPoint(page, nameless!);
   await clickFrame(page, p2!.x, p2!.y);
