@@ -15,6 +15,13 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## The rest of the Middenweg, house by house (P2, 2026-12-28) — HISTORY "The Middenweg's shopping stretch, house by house"
+
+- Done: the Ringdijk to the tram stop (3-57 and 14-54). David: "start with shopping stretch, put the rest on backlog".
+- Left, in this order: 56-64 and 59-75 at the tram stop, then the even side 72-168, then the odd side from 77 on and 324-564. Check `scripts/block-face/faces/*/install.json` and the catalogue first: some houses already have a model.
+- How: one line per house in `scripts/landmarks/middenweg-builder.ts`, its helpers (`helm`, `curled`, `edged`, `rounded`, `dug`, `strip`) fit the rest of the street too; tenants go in `shopNoteFixesMiddenweg.ts`.
+- To look at again: Dille & Kamille (13-17, boarded up on the photo of June 2025), the name of the bicycle shop at 5, and who moved into 20.
+
 ## The riding screen: what is left (P1, 2026-12-27) — HISTORY "The riding screen looks like the street"
 
 - **The painted arrow** (HISTORY "An arrow on the road shows which way you go"): it is for the turn buttons only. Riding with the stick or the keys has none, nor has the boat. In `test:street-follow` 1 arrow in 166
@@ -1758,7 +1765,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - Audit: only leliedwars-18-24 (plots 1, 2 and 4, all from cross streets) and hals-69-79 (one panorama) were affected; both were re-stripped.
     - leliedwars is now judge-held on plot 3 only; hals is still held by its 3DBAG gates.
     - Still missed: trees and cars, heights (a low shed counts as a full block), cameras inside an outline, far-bank panoramas across a canal.
-  - **Archive** the seven new strips to `map-recall2-source-data/block-face-strips`.
+  - **Keep** the seven new strips in `map-recall2-source-data/block-face-strips` on the SSD, uncommitted.
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
