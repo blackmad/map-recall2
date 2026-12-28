@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "plm-35-37",
+ "pand": "0363100012170539",
+ "brief": "scripts/landmarks/plantage-middenlaan-even-builder.ts",
+ "signature": [
+  "purple-frames",
+  "round-gable",
+  "red-awnings",
+  "corner-door",
+  "side-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 209,
+   "lengthM": 22.4,
+   "centre": [
+    4.9115346,
+    52.3666544
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01003",
+   "capturedAt": "2025-06-19T05:03:13Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "purple-frames",
+     "kind": "other",
+     "where": "white front with purple window frames",
+     "approxSizeM": [
+      8.8,
+      17
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01003",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "round-gable",
+     "kind": "other",
+     "where": "round plaster top over the cornice",
+     "approxSizeM": [
+      5.4,
+      2.2
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01003",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "red-awnings",
+     "kind": "other",
+     "where": "red awnings over the cafe windows",
+     "approxSizeM": [
+      3.8,
+      0.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01003",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "corner-door",
+     "kind": "other",
+     "where": "cafe door on the cut corner",
+     "approxSizeM": [
+      1.4,
+      3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01003",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "side-balconies",
+     "kind": "other",
+     "where": "iron balconies on the side front",
+     "approxSizeM": [
+      3.4,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01003",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

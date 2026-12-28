@@ -32,6 +32,10 @@ const fromWalls = ([x, y]: readonly number[], rings: readonly (readonly number[]
   return Math.hypot(a[0] + t * dx - x, a[1] + t * dy - y);
 })));
 
+/** A building under a hand-made model is not drawn from these outlines (public/canal-drive/models/covers.json). */
+const covers = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/canal-drive/models/covers.json'), 'utf8')) as { models: Record<string, { p: string[] }> };
+const covered = new Set(Object.values(covers.models).flatMap(m => m.p));
+
 const session = new PreviewSession('photo'), now: Record<string, number> = {};
 let measured = 0, stepped = 0, split = 0, raised = 0;
 for (const tile of tiles) {
@@ -39,6 +43,7 @@ for (const tile of tiles) {
   const rows = await session.rows(tile), pool = rows.map(r => r.styled);
   for (const row of rows) {
     const f = row.styled, p = f.properties as Record<string, unknown>, id = String(p.id).replace('NL.IMBAG.Pand.', ''), filed = asPolygons(f.geometry), year = Number(p.constructionYear);
+    if (covered.has(id)) continue;
     const juts = unpackLowJuts(table.buildings[id], filed[0]?.[0]?.[0]).map(j => ({ corners: j.outline.slice(1, -1), topM: j.heightM }));
     const streets = juts.length || year < STEPS_BUILT_BEFORE ? shellStreets(ROOT, [f] as never) : undefined;
     measured += juts.length;

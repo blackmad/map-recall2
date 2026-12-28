@@ -33,7 +33,7 @@ export interface RideHudModel {
   /** A portrait phone: the goal card under the sign, not across from it. */
   stacked: boolean;
   here: RideHudSign | null;
-  notes: Array<{ id: 'score' | 'rule' | 'feedback'; text: string }>;
+  notes: Array<{ id: 'story' | 'score' | 'rule' | 'feedback'; text: string }>;
   goal: RideHudGoal | null;
 }
 
@@ -45,6 +45,8 @@ export interface RideHudInput {
   neighborhood: string;
   lead?: string;
   reveal: boolean;
+  /** Why the street is called that (streetStory.ts), for the moments after turning into it. */
+  story?: string;
   /** Written by the caller in the rider's language; null when this ride has no score (Free Ride, a delivery). */
   score: string | null;
   attempts: number;
@@ -71,6 +73,7 @@ export function signSub(name: string, neighborhood: string): string | undefined 
 
 export function rideHudModel(input: RideHudInput): RideHudModel {
   const notes: RideHudModel['notes'] = [];
+  if (input.story && input.street && !input.hidden && !input.lead) notes.push({ id: 'story', text: input.story });
   if (input.rule) notes.push({ id: 'rule', text: input.rule });
   if (input.feedback) notes.push({ id: 'feedback', text: input.feedback });
   if (input.score && input.attempts > 0) notes.push({ id: 'score', text: input.score });

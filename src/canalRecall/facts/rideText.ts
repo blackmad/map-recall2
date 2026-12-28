@@ -15,8 +15,8 @@ export type RideLanguage = (typeof RIDE_LANGUAGES)[number];
 export const rideFactsName = (language: RideLanguage): string => `ride-facts.${language}.json`;
 export const rideNamesName = (language: RideLanguage): string => `ride-names.${language}.json`;
 
-/** One name: kind, name, and why it is called that. */
-type RideName = [kind: StreetNameOrigin['kind'], name: string, text: string];
+/** One name: kind, name, why it is called that, and the same as one line for under the street sign (streetStory.ts). */
+type RideName = [kind: StreetNameOrigin['kind'], name: string, text: string, line?: string];
 export interface RideNames { language: RideLanguage; names: RideName[] }
 
 /** The facts without their paper trail. The English sentence stays in the Dutch file: it is what a told fact is remembered by. */
@@ -31,11 +31,11 @@ export function rideFacts(file: FactsFile, language: RideLanguage): Pick<FactsFi
         ...(opening === undefined ? {} : { opening }),
         ...(dutch && openingNl ? { openingNl } : {}),
         ...(alsoFor ? { alsoFor } : {}),
-        facts: facts.map(({ text, textNl, kind, interest, namesake, sourceUrl }) => {
+        facts: facts.map(({ text, textNl, kind, interest, namesake, rank, beforeName, sourceUrl }) => {
           // A building finds its facts by their article (articleFacts.ts); once per place is enough.
           const newArticle = !!sourceUrl && !articles.has(sourceUrl);
           if (newArticle) articles.add(sourceUrl);
-          return { text, ...(dutch && textNl ? { textNl } : {}), kind, ...(interest === undefined ? {} : { interest }), ...(namesake ? { namesake } : {}), ...(newArticle ? { sourceUrl } : {}) } as Fact;
+          return { text, ...(dutch && textNl ? { textNl } : {}), kind, ...(interest === undefined ? {} : { interest }), ...(namesake ? { namesake } : {}), ...(rank ? { rank } : {}), ...(beforeName ? { beforeName } : {}), ...(newArticle ? { sourceUrl } : {}) } as Fact;
         }),
       };
     }) as FactsFile['features'],
@@ -47,11 +47,18 @@ export function rideNames(origins: readonly StreetNameOrigin[], language: RideLa
   return {
     language,
     names: origins.filter((origin) => origin.en)
-      .map((origin) => [origin.kind, origin.name, language === 'nl' && origin.nl ? origin.nl : origin.en]),
+      .map((origin): RideName => {
+        const line = language === 'nl' ? origin.lineNl : origin.line;
+        const text = language === 'nl' && origin.nl ? origin.nl : origin.en;
+        return line ? [origin.kind, origin.name, text, line] : [origin.kind, origin.name, text];
+      }),
   };
 }
 
 /** The names as `buildRouteKnowledgeIndex` takes them. */
 export function originsOfRideNames(file: RideNames | null | undefined): StreetNameOrigin[] {
-  return (file?.names ?? []).map(([kind, name, text]) => ({ kind, name, en: text, ...(file!.language === 'nl' ? { nl: text } : {}) }));
+  const dutch = file?.language === 'nl';
+  return (file?.names ?? []).map(([kind, name, text, line]) => ({
+    kind, name, en: text, ...(dutch ? { nl: text } : {}), ...(line ? { [dutch ? 'lineNl' : 'line']: line } : {}),
+  }));
 }

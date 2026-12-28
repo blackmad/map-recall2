@@ -47,6 +47,7 @@ import {
   commitShownFact,
   factCardText,
   keepDutchLede,
+  type FactIndex,
   loadRotationState,
 } from '../facts/factStore';
 import { factText, type FactsFile } from '../facts/factTypes';
@@ -54,7 +55,9 @@ import type { ToldSentence } from '../facts/factRotation';
 import type { LandmarkHost } from './host';
 import type { BuildingHit, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
 import { factsIdOf } from '../engine/labelPand';
-import { buildRouteKnowledgeIndex, originTurn, routeCardId, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardLedByStory, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
+import { isBuildingLandmark } from './landmarkKind';
+import { beyondOrigin, buildRouteKnowledgeIndex, originTurn, routeCardId, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardLedByStory, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
+import { streetStoryLine } from './streetStory';
 import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
 import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
@@ -74,6 +77,7 @@ import { drawCardAction } from '../noticeCards';
 import { loadEntryCounts, postcardForLull, postcardOnEntry, recordEntry } from './postcardPacing';
 import { footprintFromGeoJson } from './landmarkFrontage';
 import { landmarkApproachAlong } from './driveByTrigger';
+import { BUILDING_SIGHT_M, SightWatch, type SightView } from './landmarkSight';
 import { DRIVE_BY_RADIUS, driveByGapElapsed, mayReplaceNotice, pathAhead, pickDriveBy, type NoticeSource, type Rider } from './driveByTrigger';
 import { language, subscribe, t as tr } from '../../i18n/index.ts';
 import { localisedPlaces, placeName } from './landmarkNamesNl.ts';
@@ -103,6 +107,15 @@ async function readJson<T>(response: Response, fallback: T): Promise<T> {
 }
 
 export interface GameLandmarkRuntime extends LandmarkHost, GameLandmarkQuestionRuntime, GameShopRuntime {}
+
+/** Whether a card may open by itself: not when all that is known is a plain record (`interest` 1), kept for a tap. */
+function worthOpening(id: string, facts: FactIndex | null | undefined): boolean {
+  const known = facts?.get(id)?.facts;
+  return !known?.length || known.some(fact => ((fact as { interest?: number }).interest ?? 2) >= 2);
+}
+
+/** Walking the sightlines of a few landmarks is cheap, not free. */
+const SIGHT_EVERY_SECONDS = 0.2;
 
 /** Files the ride start waits for, in the order `_loadLandmarks` reads them. */
 export const START_EXTRACTS = [
@@ -258,7 +271,7 @@ export class GameLandmarkRuntime {
     const open = this._landmarkNotice;
     if (waiting && performance.now() - waiting.at < WAITING_CARD_MS && !this.quizPromptName && (!open || open.id === waiting.id)) {
       this._seenStreetKnowledge?.delete(waiting.id);
-      this._showStreetKnowledge(waiting.name, waiting.type, true);
+      this._showStreetKnowledge(waiting.name, waiting.type, true, waiting.originTold);
     } else if (open && !open.shop && !open.factKind && this._landmarkNoticeSource !== 'street') {
       const told = this._withRotatedFact(open);
       if (told !== open) this._landmarkNotice = told;
@@ -461,21 +474,24 @@ export class GameLandmarkRuntime {
    * game must not fetch Wikipedia at runtime (that path shipped Dutch ledes
    * with an NL badge).
    */
-  _showStreetKnowledge(name: string, type: 'street' | 'water' | 'bridge' | 'line' = 'street', replaceOpenCard = false): void {
+  _showStreetKnowledge(name: string, type: 'street' | 'water' | 'bridge' | 'line' = 'street', replaceOpenCard = false, originTold = false): void {
     // Transit lines/stops are not in the street/water encyclopedia extract yet.
     if (type === 'line') return;
     const key = this._normaliseCanalName(name);
-    const entry = routeKnowledgeFor(this.streetKnowledge, name, type,
+    const known = routeKnowledgeFor(this.streetKnowledge, name, type,
       (value) => this._normaliseCanalName(value));
     // Asked before the names have arrived: told as soon as they do (`_tellWaitingCard`).
     if (this._rideTextReady === false) {
-      this._waitingKnowledge = { name, type, id: routeCardId(entry, type, key), at: performance.now() };
+      this._waitingKnowledge = { name, type, id: routeCardId(known, type, key), at: performance.now(), originTold };
     }
+    // The line under the sign says why it is called that (streetStory.ts): the card has the rest, or does not open.
+    const entry = originTold && streetStoryLine(known)
+      ? beyondOrigin(this.streetKnowledge, name, type, value => this._normaliseCanalName(value), id => !!this._facts?.has(id)) : known;
     if (!entry) return;
     const noticeId = routeCardId(entry, type, key);
     this._seenStreetKnowledge = this._seenStreetKnowledge || new Set();
     if (!shouldOfferStreetKnowledge({
-      hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact),
+      hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact) || !!this._facts?.has(noticeId),
       alreadyShownThisDrive: this._seenStreetKnowledge.has(noticeId),
       quizOpen: !!this.quizPromptName,
       landmarkCardOpen: !!this._landmarkNotice,
@@ -811,6 +827,8 @@ export class GameLandmarkRuntime {
     const ahead = pathAhead(player, routePath);
     const reach = ahead.reduce((sum, point, i) => i ? sum + Math.hypot(point.x - ahead[i - 1].x, point.y - ahead[i - 1].y) : 0, 0)
       + DRIVE_BY_RADIUS;
+    // The outline may start this close while the centre of a large building is still far off.
+    const sightReach = Math.max(reach, BUILDING_SIGHT_M * 3 * PIXELS_PER_METER);
     for (const landmark of this.landmarks) {
       // The street point can be the next street over (the Krijtberg snaps to the Herengracht); the building counts too.
       const distance = Math.min(Math.hypot(landmark.x - this.player.x, landmark.y - this.player.y),
@@ -819,8 +837,8 @@ export class GameLandmarkRuntime {
       if (this._seenLandmarks.has(landmark.id)) continue;
       // A card with nothing but a name interrupts the driving corridor to teach
       // nothing. Clicking such a building still answers; driving past it does not.
-      if (!isWorthACard(landmark)) continue;
-      if (distance > reach) continue;
+      if (!isWorthACard(landmark) || !worthOpening(landmark.id, this._facts)) continue;
+      if (distance > sightReach) continue;
       if (isTransit(this.travelMode) && routePath && routePath.length >= 2) {
         if (distanceToPath(routePath, landmark.x, landmark.y) > landmarkRouteRadiusPx) continue;
       }
@@ -835,6 +853,8 @@ export class GameLandmarkRuntime {
     if (!driveByGapElapsed(this._lastDriveByAt, this.raceTime)) return;
     if (this._landmarkNotice && !mayReplaceNotice(
       this._landmarkNoticeSource ?? null, this._landmarkNoticeHold, this._landmarkNoticeState.elapsed)) return;
+    // A phone reads one thing at a time: the line under the sign first (streetStory.ts).
+    if (this.viewport?.mode === 'compact' && this._streetStoryCue?.pending) return;
     // Look ahead along where the rider is going, so the card is up before
     // they reach the landmark rather than as they pass it.
     // The landmark being approached for a question is not named by a card first (#281).
@@ -842,7 +862,12 @@ export class GameLandmarkRuntime {
     // Nor is a landmark whose title says the street under question (design review 2026-12-17, Spuistraat).
     const withheld = cardWithheldNames(this);
     const open = candidates.filter(landmark => landmark.id !== approached && !cardTitleSpoils(landmark, withheld));
-    const nearest = pickDriveBy(open, ahead, landmark => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
+    // What the rider can see now (landmarkSight.ts); by the path alone in transit, and while the city is still loading.
+    if (this.raceTime >= (this._sightAt ?? 0) && this.raceTime - (this._sightAt ?? -1) < SIGHT_EVERY_SECONDS) return;
+    this._sightAt = this.raceTime;
+    const inView = isTransit(this.travelMode) ? undefined : this._landmarkInView(open);
+    const nearest = inView !== undefined ? inView
+      : pickDriveBy(open, ahead, landmark => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
     if (nearest && nearest.id !== this._landmarkNotice?.id) {
       this._seenLandmarks.add(nearest.id);
       this._seenLandmarkNames.add(nearest.name);
@@ -853,6 +878,23 @@ export class GameLandmarkRuntime {
       this._lastDriveByAt = this.raceTime;
       this.vectorMap.setActiveLandmark(nearest);
     } else if (free) this._freeRideStreetOrigin?.();
+  }
+
+  _sightWatch?: SightWatch<Landmark>;
+  _sightAt?: number;
+
+  /** The nearest landmark in view; undefined when the engine cannot tell (yet). */
+  _landmarkInView(candidates: readonly Landmark[]): Landmark | null | undefined {
+    const map = this.vectorMap, loader = this.osmLoader;
+    if (!map?.pinSightBlocked || !loader || !this.player) return undefined;
+    const now = this.raceTime;
+    const view: SightView = {
+      width: CANVAS_W, height: CANVAS_H, pxPerMetre: PIXELS_PER_METER,
+      toScreen: point => this.camera.worldToScreen(point.x, point.y),
+      blocked: (key, point) => map.pinSightBlocked!(`card:${key}`, point.x, point.y, loader),
+      built: point => !!map.isFootprint?.(point.x, point.y, loader),
+    };
+    return (this._sightWatch ||= new SightWatch<Landmark>()).pick(this.player, candidates, now, isBuildingLandmark, view);
   }
 
   _neighborhoodAt(x: number, y: number): Neighborhood | null {

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-34-36",
+ "pand": "0363100012182919",
+ "brief": "scripts/landmarks/sarphatistraat-16-builder.ts",
+ "signature": [
+  "red-frames",
+  "iron-balconies",
+  "corner-piers",
+  "garage",
+  "basement-windows",
+  "dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 341,
+   "lengthM": 12.2,
+   "centre": [
+    4.9068056,
+    52.3607804
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03074",
+   "capturedAt": "2025-06-19T05:46:29Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-frames",
+     "kind": "other",
+     "where": "red-brown window frames and doors in cream plaster",
+     "approxSizeM": [
+      1.1,
+      2.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03074",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "red-brown iron balconies on plaster slabs",
+     "approxSizeM": [
+      3.7,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03074",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "corner-piers",
+     "kind": "other",
+     "where": "plaster corner piers with their own capitals on the side wall",
+     "approxSizeM": [
+      2,
+      12.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03074",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "garage",
+     "kind": "other",
+     "where": "low garage with rows of upright glass behind no. 34",
+     "approxSizeM": [
+      11.5,
+      4.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03074",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "low basement windows in a grey plinth",
+     "approxSizeM": [
+      1,
+      0.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03074",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "dormer",
+     "kind": "other",
+     "where": "white dormer over the cornice of no. 36",
+     "approxSizeM": [
+      1.5,
+      1.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03074",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

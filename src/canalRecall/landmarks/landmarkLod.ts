@@ -209,6 +209,13 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'adr-111-125': 320, 'adr-118-132': 320, 'adr-127-137': 320, 'adr-134-146': 320, 'adr-139-149': 320, 'adr-151-161': 320,
   'adr-167-177': 320, 'adr-168-178': 320, 'adr-179-189': 320, 'adr-29-43': 320, 'adr-45-55': 320, 'adr-57-63': 320,
   'adr-62-72': 320, 'adr-65-71': 320, 'adr-73-77': 320, 'adr-74-82': 320, 'adr-98-116': 320, 'adr-99-109': 320,
+  'plm-1-9': 320, 'plm-11-17': 320, 'plm-21-25': 320, 'plm-4-12': 320, 'plm-20-22': 320, 'plm-26-34': 320,
+  'plm-36-40': 320, 'plm-35-37': 320,
+  'sar-4-14': 320, 'sar-7-11': 320, 'sar-546-594': 320,
+  'sar-43-45': 320, 'sar-54': 320, 'sar-57-63': 320, 'sar-70-76': 320, 'sar-75-79': 320, 'sar-78-84': 320,
+  'sar-81-87': 320, 'sar-86-90': 320, 'sar-89-95': 320, 'sar-92-100': 320, 'sar-97-101': 320, 'sar-105-111': 320,
+  'sar-113-119': 320, 'sar-121-125': 320,
+  'sar-16-22': 320, 'sar-24-32': 320, 'sar-34-36': 320,
   'wpw-103-117': 320, 'wpw-11': 320, 'wpw-116-130': 320, 'wpw-119-133': 320, 'wpw-12-28': 320, 'wpw-13-27': 320,
   'wpw-132-148': 320, 'wpw-135-149': 320, 'wpw-150-158': 320, 'wpw-151-163': 320, 'wpw-160-168': 320, 'wpw-165': 320,
   'wpw-170-184': 320, 'wpw-171-177': 320, 'wpw-179-193': 320, 'wpw-186-200': 320, 'wpw-195-209': 320, 'wpw-202-220': 320,
@@ -441,6 +448,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
   'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
   'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
+  // eight much-seen buildings, 2026-12-26
+  'herengracht-498-500': 500, 'honthorststraat-19': 500, 'joh-m-coenenstraat-32-64': 500, 'leidseplein-19-21': 500,
+  'muntplein-2-4': 700, 'pierre-lallementstraat-622': 500, 'rijksmuseum-philipsvleugel': 700, 'weteringschans-79': 500,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

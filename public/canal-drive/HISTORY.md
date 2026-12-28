@@ -1,5 +1,85 @@
 # Canal Recall — what is built
 
+## The game's largest scripts take one byte a character (2026-12-27)
+
+A browser keeps a script's text while the page lives, at one byte a character, or two for the whole script once one
+character lies past U+00FF. Accent ranges typed into regular expressions (the characters themselves, not `\u0300-\u036f`)
+did that to three-buildings (4.7 MB) and engine (1.2 MB): about 6 MB of an iPhone's 2 GB page. They are written as
+escapes now, and `rendererShared/narrowBundles.test.ts` holds the ride's large scripts to it. `signature-placement`
+(8.4 MB of tables as text) is the next one: it could be fetched and dropped instead of staying as script text.
+
+## Safari makes no copies of the houses' index lists (2026-12-27)
+
+- **Why:** the ordinary saddle ride crashed on David's iPhone by the Leidseplein. The phone's log: the page was closed at iOS's limit of 2,048 MB, and the ride before it, which finished, had reached 1,822 MB.
+- **Cause looked for elsewhere:** other projects crashed on iOS 27 the same way (swf2es 885, volya-engine 443). A shader value that is `flat` comes from a triangle's last corner in WebGL and from its first in Metal, so Safari writes a reordered copy of the index list of every such draw, up to four a list, and charges them to the page. The house and model shaders have five such values: about 22 MB of lists in one copy at that spot, 22,500 draws in 19 seconds.
+- **What:** `rendererShared/provokingVertex.ts` asks for the first corner where the browser offers it (Safari does; Chromium on Linux does not). Every flat value is the same in all three corners, so the picture stays: read back from the buffers of a lab ride, 80 of 3.5 million triangles differ. `?firstVertex=0` for the old order; contact shade and door recesses, both off, keep it.
+- **Not yet known:** what it saves on the phone.
+## Drawn pictures for bridges, canals, squares, parks and 740 streets (2026-12-27)
+
+- **What:** the second run of `scripts/place-pictures/build.ts`, for everything that keeps a square of ground. Looked over on contact sheets; no picture was left out by eye.
+- **Left out:** the IJmeer comes out empty (open water, no edge in reach). Streets that got a story after the run began keep their photo; see TODO.
+## Phones redraw the sun's shadows at most twice a second (2026-12-27)
+
+- **Why:** David: "buildings look flatter on iphone". On the iPhone, shadows all the way gave 33 frames a second and 22 pauses (27 Dec), so they could not stay on.
+- **Cause:** every part that arrived in the world, also one that casts no shadow, had the whole shadow picture drawn again. Phone-size ride of 30 s (Chromium, `tier=mid`, governor off): 416 redraws in 585 frames, about 412,000 triangles each; 82 of them because the rider had moved.
+- **Fix** (`shadowGapMs` in `rendererShared/sharedFrame.ts`, 500 on touch screens, 0 on computers; `?shadowGap=<ms>`): the shadow box stays where it was drawn until the wait is over. Same ride: 60 redraws in 721 frames. A jump, another zoom or a forced redraw does not wait.
+- **Seen:** an arriving house gets its shadow up to half a second later. Settled pictures are the same.
+- **Not changed:** the governor may still switch shadows off in a slow ride. Keeping them needs a new iPhone ride ("With shadows all the way" in `/phone-test`).
+## The best story of a place comes first (2026-12-27)
+
+- **Why:** David: "rembrant's brithday being celebrated yearly at westerkerk seems far from the most interesting fact about it, to show first".
+- **Cause:** every story had a grade of 1 to 3, given alone. In 1,579 of 2,668 places with several stories two or more shared the top grade, and then the kind of story decided, less the kinds told just before. And the best story was sometimes missing: nothing said that Rembrandt was buried there.
+- **Repair** (`factOrder.ts`, `scripts/data/fact-order-amsterdam.json`): the stories of a place are compared with each other, and with the line that explains a street's name. `Fact.rank` goes before grade, kind and variety. The grades are dealt out again in that order, because cards open by themselves on the grade.
+- **Counted:** 3,425 places ranked by small models (Sonnet for well-known places, bridges and long streets, Haiku for the rest; on one shared sheet they agreed on the first story in 130 of 176). 90 places read by hand. 1,155 of 2,725 places open with another story than before.
+- **Streets:** on 1,267 more streets, waters and bridges the story comes before the name's explanation, which follows at its own place in the order. 94 still explain the name first, because that is the better story.
+- **Written by hand:** 12 stories for places that lacked what they are known for: Westerkerk (Rembrandt's grave, Anne Frank and the bells), Rijksmuseum (the Night Watch, twice), Van Gogh Museum, Tuschinski (twice), Nieuwe Kerk, Singel, Prinsengracht, Oudezijds Achterburgwal, Prof. Tulpplein.
+- **Found on the way:** stories added under a street name earlier that day had hidden the ones of the park or square with that name (15 places; the Vondelpark told one story instead of six). The card now tells both, the same story once (`buildFactIndex`).
+- **New stories** need a place in the order, else they come last: `scripts/rank-facts.ts`.
+## Why a street is called that, and cards for what you can see (2026-12-27)
+
+- **Why:** David, 2026-12-26: "Why it's called that. One line under the street sign when you turn into a street" and "Show the fact when the building is in view, not just nearby". The origins of 4,908 of the 5,454 named
+  ridable streets (93 % of their length) were in the game already, but showed only after a right answer, or in Free Ride when no building had the card.
+- **The line** (`game/streetStory.ts`): a plain paper note under the sign on every ride. It comes after 1.5 s on the street, stays 12 s of riding and is said once per street per ride. It reads only what the sign
+  prints and is dropped when it names a withheld street. On a phone it never stands together with a bottom card: whichever comes second waits. The card after a right answer, and Free Ride's street card, no longer repeat it.
+- **Length:** the written sentence of at most 90 characters (`line`/`lineNl` in `street-name-origins.json`), which `ride-names.<language>.json` now carries too (0.4 MB more a language before compression, fetched
+  after the ride has begun); else the origin's first sentence.
+- **In view** (`game/landmarkSight.ts`): a landmark's card opens by itself when part of its wall is on the screen, within 70 m (35 m for a statue or a plaque) and nothing built stands between, for 0.4 s. The
+  nearest building wins; small things come when no building is in view. In transit, and until the city around has loaded, the old rule (near the path ahead) still picks. Facts marked `interest` 1 wait for a tap.
+- **Measured:** driving past 23 landmarks, 22 got their card. De Duif did not: houses hide it from the street the test rode. (A landmark the game is about to ask about still gets none, on purpose.) The check costs 3 to 14 ms every 0.2 s on a machine without a graphics card.
+- **Not covered:** a building seen from further than 70 m, such as the Buiksloterkerk (76 m from its nearest street). Trees do not count as hiding a building.
+## Plantage Middenlaan 1-40 and the last of Sarphatistraat 4-11 and 546-594 (2026-12-27)
+
+- **What:** thirty buildings on the Plantage Middenlaan in eight models (`plm-1-9` to `plm-36-40`, `plantage-middenlaan-builder.ts` and `-even-builder.ts`) and twelve on the Sarphatistraat in three (`sar-4-14`, `sar-7-11`, `sar-546-594`,
+  `sarphatistraat-4-builder.ts`), on the plaster kit. Among them the Desmet theatre with its name on the roof, the corner of the Plantage Kerklaan with its white tower and painted wall, and café Koosje.
+- **New in the kit:** `plot` takes ends that stand free, a side front and the depth of its yard; `corner` lays a house round a corner, each front a list like any other.
+- **Read off:** rectified panoramas of June 2025 and of the winters since 2021 (the trees hide half the street in summer), heights off the 3DBAG. Guessed: the backs. The scrolls of the painted wall are plain rings.
+- **Shops:** live fronts at nos. 22 (Eik en Linde), 30 (Happy Corner), 30A (Box Sociaal), 32 (Zirve) and 37 (Koosje); plain windows at 28 and 40. The project coordinator's choice, not David's; to undo, take `plm-20-22`,
+  `plm-26-34` and `plm-35-37` out of `scripts/retail-bays/allow.json`.
+- **Hidden shops, 529 -> 501:** 35 of the offices, practices and schools that the plan of 25 December calls no shops leave the count (`data/retail-ground/not-a-shop.json`), which makes it 494.
+  Seven town houses keep the plain front of their photo: three hotels and the window of no. 28 on the Plantage Middenlaan; Hotel Allure, Les Visages (no. 16) and a foundation (nos. 24-30) on the Sarphatistraat.
+- **Awnings:** a live name board hangs at 3.5 m; an awning that starts lower than 3.8 m hides it (`check:shop-signs`).
+
+## Sarphatistraat 43-125, forty-five loose town houses (2026-12-27)
+
+- **What:** nos. 43, 45, 54, 57-63, 70-100 and 75-125 (103 had its own model) in fourteen models, `sar-43-45` to `sar-121-125`, one line per house in `sarphatistraat-43-builder.ts` on the kit of nos. 16-36. A line names the
+  windows, the door, the plinth, the cornice and what is special: stone or iron balconies, bowed hoods, keystones, a brick gable, a plaster parapet.
+- **Read off:** rectified panoramas of June 2025, heights of the bodies and of what stands behind them off the 3DBAG roofs. Hidden by a tree or a tram and copied from a neighbour of the same design: no. 74, the upper windows of 78, 82
+  and 88, the windows of 75 and 77 (their balconies, one of stone and one of iron, are off the corner's photo; the picture reader caught them).
+- **Guessed:** the backs, plain brick with three windows a floor, except where the Valckenierstraat shows them.
+- **Yards:** every house stands on `footings` 1.3 m down (1.6 m at nos. 43-45); without them ten of the fourteen hovered.
+- **Shop:** a live bay for the bakery Bakhuys at no. 61, the project coordinator's choice, not David's; to undo, take `sar-57-63` out of `scripts/retail-bays/allow.json`. Hotel Allure at no. 117 is a hotel without a shop front and has none.
+
+## Sarphatistraat 16-36, plastered town houses from a kit (2026-12-27)
+
+- **Why:** David, 27 December, on a picture with only the wall colour changed: "what would it take to get these houses modeled right? does this neighborhood need looks/kits or custom modeling?"
+- **Kit:** `amsterdam-plaster-row.ts`: stone balcony on carved brackets, panels of brick in the plaster, courses of blocks, moulded window frames with hoods, a cornice that steps forward, hoist dormers, windows and doors under
+  shallow arches, `footings` for a yard lower than the street. `sarphatistraat-16-builder.ts` lists what each house has: models `sar-16-22`, `sar-24-32`, `sar-34-36`.
+- **Windows:** the first pictures drew "windows too small, color too cream" (David). The openings were right within 0.1 m; `sashWindow`'s frames took a quarter of the width. `tallWindow` has frames of 5.5 cm and a middle bar.
+- **Colour:** plaster draws about 0.87 / 0.84 / 0.78 (red, green, blue) of its measured colour in the game's light, so white plaster is written as `#f2f6fe`. A brown or cream number read off a photo comes out cream.
+- **Guessed:** no photo shows the backs of nos. 16-32 or the west side of no. 16 beyond 16 m.
+- **Shops:** live bays at nos. 18 and 32, the project coordinator's choice, told to David; to undo, take both ids out of `scripts/retail-bays/allow.json`. No. 16 (Les Visages) has ordinary windows, no bay.
+- **Next:** 1,006 photos of old houses without a model in 45 streets nearby were sorted: 112 plastered and roughly 230 brick ones with white mouldings fit this kit.
+
 ## An arrow on the road shows which way you go (2026-12-27)
 
 - **Why:** David: "it's not clear that you're going straight unless you hit a turn button", and "I don't love the idea of pausing at every intersection". Of three drawn ways (painted arrow, a straight-on button, a sign of the crossing) he picked the arrow.
@@ -145,6 +225,7 @@ David on the pictures of the day before: note 2b3657f8 ("Still has a hole?", Reg
 - **Haarlemmerdijk is a dike:** the court behind lies 1.5 m under the street, so the model has a foot below 0 (`belowGroundMetres`) and its low rear parts are measured from the street.
 - **Trap:** the export merges two slots of the same colour into one, and `white` or `dark` parts count as windows in the openings check. A dormer or attic in another slot needs a colour of its own, one shade off.
 - **Colour:** five brick colours were set again from game pictures beside the photo; the photo-measured ones drew too orange.
+
 ## The riding screen looks like the street (2026-12-27)
 
 - **Why:** David, on the riding screen: "this still looks a little too claude-y and amateur". It was cream rounded cards with copper, three shapes, three typefaces, and facts cut off with "…". He picked from drawn looks: street plates for the signs and the question, a yellow card with a picture of the place for the facts.
@@ -163,6 +244,19 @@ David on the pictures of the day before: note 2b3657f8 ("Still has a hole?", Reg
 - **Tried and dropped:** reading the whole texel, outline too, from a coarser level flashes no less at full sharpness and closes the gaps between leaves: bushes looked like cabbages at low sharpness.
   Half way to the average colour (1,037) made far bushes pale and smooth. What is left comes from the leaves' outlines and their shading.
 - Measure at the screen's own sharpness: at half of it the flashing and the lumps both look worse than they are.
+
+## Eight more much-seen buildings (2026-12-26)
+
+- **Built:** Muntplein 2-4, Herengracht 498-500, Leidseplein 19-21 (hotel The Diamond, 2024), the Philips wing of the Rijksmuseum, Weteringschans 79, Joh. M. Coenenstraat 32-64, Honthorststraat 19 and the three-sided tower at Pierre
+  Lallementstraat 622. The next plainly wrong ones on the ride list after "Six much-seen buildings", each picked beside its photo. 9,000 to 32,000 triangles, far versions of 500 to 2,900.
+- **How:** as the six before: bodies from the national height scan (`hip-block-kit`), fronts measured on straightened panoramas. The tower and the flats stand on sloping ground and carry their walls below the street (`founded`, `belowGroundMetres`).
+- **Who is in the shops:** Muntplein 2-4 is Zeekr, Oogwereld, The English Bookshop and Geldmaat (street photos of 2025), Leidseplein 19 the Heineken Hoek (catering licence). Herengracht 498-500 left the shop list: a consulate and
+  offices behind house windows, and Hanro is in the next building, where it is listed too.
+- **Live shops** (David on a card, "Yes, in all three"): Muntplein 2-4 and the Leidseplein are cut as open bays (`retailBay`), Weteringschans 79 keeps its own windows (aperture mode) because its cream shop floor is the architecture. In
+  aperture mode Zeekr, the bookshop and the Heineken Hoek stayed dark glass with a name; open bays gave them the full front. An arched shop window is an open bay to 3.5 m with the arch's glass over it.
+- **Two bodies side by side** 2 cm apart showed the brick side wall as a red line through a cream shop floor (Weteringschans 79): put a thin strip in the front's own material over the joint.
+- **Hidden shops:** the restaurant RIJKS in the Philips wing keeps the museum's plain windows, so it counts as hidden. The 35 offices, practices and schools of the approved plan leave the count (`not-a-shop.json`): 529 becomes 495.
+- **Guessed:** court sides nobody can photograph, and the roof edge of the tower.
 
 ## The kerb check no longer counts the back of a stone (2026-12-27)
 

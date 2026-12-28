@@ -277,3 +277,12 @@ The implemented first slice uses `public/data/extracts/amsterdam/landmarks.json`
 and its sibling collections as the seed. The broader multi-source catalog above
 remains future work; it should extend the same staged, reviewed publication
 boundary rather than bypass it.
+
+## Which story comes first
+
+The stories of a place are compared with each other (`scripts/data/fact-order-amsterdam.json`, `src/canalRecall/facts/factOrder.ts`).
+After adding stories and running `facts:edit`:
+
+1. `npx tsx scripts/rank-facts.ts --sheets=<dir>` writes the places with a story nobody has compared.
+2. A small model orders each sheet by `scripts/data/fact-order-brief.md`. Read a sample; look at every `missing:` note.
+3. `npx tsx scripts/rank-facts.ts --take=<dir>`, then `npm run facts:edit` and `npm run build:ride-text`.

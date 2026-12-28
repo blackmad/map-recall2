@@ -43,7 +43,7 @@ export function liveLook(slug: string, s: StorefrontSpec): LiveLook {
 
 /** Same business: the names share a word of three letters or more, or one runs on in the other. */
 export function sameBusiness(spec: string, live: string): boolean {
-  const flat = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(), key = (t: string) => flat(t).replace(/[^a-z0-9]/g, '');
+  const flat = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), key = (t: string) => flat(t).replace(/[^a-z0-9]/g, '');
   const a = key(spec), b = key(live);
   if (!a || !b) return false;
   if (a === b || (Math.min(a.length, b.length) >= 4 && (a.includes(b) || b.includes(a)))) return true;

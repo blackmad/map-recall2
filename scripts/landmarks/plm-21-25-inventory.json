@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "plm-21-25",
+ "pand": "0363100012164950",
+ "brief": "scripts/landmarks/plantage-middenlaan-builder.ts",
+ "signature": [
+  "stone-quoins",
+  "curved-top",
+  "grey-ground-floor",
+  "paired-doors",
+  "oval-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 210,
+   "lengthM": 25.1,
+   "centre": [
+    4.9106514,
+    52.3669568
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01017",
+   "capturedAt": "2025-06-19T05:03:23Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-quoins",
+     "kind": "other",
+     "where": "white quoins on a brick front with a plaster middle",
+     "approxSizeM": [
+      0.6,
+      7.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01017",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "curved-top",
+     "kind": "other",
+     "where": "plaster top over the middle of the cornice",
+     "approxSizeM": [
+      3.5,
+      2
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01017",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "grey-ground-floor",
+     "kind": "other",
+     "where": "dark grey ground storey with a balcony over the door",
+     "approxSizeM": [
+      11.5,
+      4.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01017",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "paired-doors",
+     "kind": "other",
+     "where": "pairs of wine red doors with lights above",
+     "approxSizeM": [
+      1.7,
+      3.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01017",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "oval-windows",
+     "kind": "other",
+     "where": "oval windows in the frieze",
+     "approxSizeM": [
+      1.1,
+      0.45
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01017",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

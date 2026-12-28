@@ -104928,6 +104928,23 @@
      "verification": "grounded",
      "textNl": "Dokter Nicolaes Tulp schreef zijn medische boek in het Latijn, dat de meeste mensen niet konden lezen, zodat ze niet zelf met het boek hun ziekte zouden gaan behandelen.",
      "namesake": true
+    },
+    {
+     "text": "Doctor Tulp is the teacher in Rembrandt's painting The Anatomy Lesson. The dead man on the table is Aris Kindt, an armed robber who had been hanged that same day. The public could buy tickets to watch.",
+     "kind": "people",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "permitted only one public dissection a year, and the body would have to be that of an executed criminal. [...] the general public being permitted to attend on payment of an entrance fee [...] The corpse is that of the criminal Aris Kindt, who was convicted for armed robbery and sentenced to death by hanging. He was executed earlier on the same day of the scene.",
+     "sourceUrl": "https://en.wikipedia.org/wiki/The_Anatomy_Lesson_of_Dr._Nicolaes_Tulp",
+     "sourceRevision": 1386176458,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Dokter Tulp geeft les op Rembrandts schilderij De anatomische les. De dode op tafel is Aris Kindt, een gewapende rover die dezelfde dag was opgehangen. Het publiek kon een kaartje kopen om te kijken.",
+     "namesake": true
     }
    ]
   },
@@ -120950,6 +120967,38 @@
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-27",
      "verification": "grounded",
      "textNl": "Dit is een van de eerste kerken die speciaal voor protestanten zijn gebouwd. Oudere kerken, zoals de Oude Kerk, waren eerst katholiek."
+    },
+    {
+     "text": "Rembrandt was buried in this church in 1669, as a poor man. Nobody knows where: the number of his grave was lost, and after twenty years his remains were cleared away, as was usual for the poor.",
+     "kind": "people",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "Rembrandt van Rijn was buried somewhere under a tombstone in the Westerkerk on October 8, 1669. The exact location of the grave is unknown; the number of his grave was lost. [...] After twenty years, his remains were taken away and destroyed. That was customary with the remains of poor people at that time.",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Westerkerk",
+     "sourceRevision": 1381235887,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Rembrandt werd in 1669 in deze kerk begraven, als arme man. Niemand weet waar: het nummer van zijn graf is zoek, en na twintig jaar werden zijn resten geruimd, zoals dat bij armen ging."
+    },
+    {
+     "text": "Anne Frank could hear the bells of this church tower from her hiding place close by on the Prinsengracht. She wrote about them in her diary.",
+     "kind": "people",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "Anne Frank schrijft in haar dagboek hoe zij vanuit haar onderduikadres vlakbij aan de Prinsengracht 263 het carillon hoorde.",
+     "sourceUrl": "https://nl.wikipedia.org/wiki/Westertoren_(Amsterdam)",
+     "sourceRevision": 70726186,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "nl",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Anne Frank hoorde het klokkenspel van deze toren vanuit haar onderduikadres vlakbij, aan de Prinsengracht. Ze schreef erover in haar dagboek."
     }
    ]
   },
@@ -121488,6 +121537,22 @@
      "more": "The painting, Sunset at Montmajour, can be dated to the exact day: Vincent wrote to his brother Theo that he had painted it the day before, on 4 July 1888.",
      "moreNl": "Het schilderij, Zonsondergang bij Montmajour, is op de dag nauwkeurig te dateren: Vincent schreef zijn broer Theo dat hij het de vorige dag had geschilderd, op 4 juli 1888.",
      "moreQuote": "Sunset at Montmajour depicts trees, bushes and sky, painted with Van Gogh's familiar thick brush strokes. It can be dated to the exact day it was painted because he described it in a letter to his brother, Theo, and said he painted it the previous day 4 July 1888."
+    },
+    {
+     "text": "One of Vincent van Gogh's famous paintings of sunflowers hangs here. A strip of wood was added along the top, probably by Van Gogh himself.",
+     "kind": "surprise",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "In the Amsterdam version, a strip of wood was added at the top—probably by van Gogh himself. [...] The series is perhaps van Gogh's best known",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Sunflowers_(Van_Gogh_series)",
+     "sourceRevision": 1393155528,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Hier hangt een van de beroemde zonnebloemen van Vincent van Gogh. Aan de bovenkant zit een extra houten strook, waarschijnlijk door Van Gogh zelf toegevoegd."
     }
    ]
   },
@@ -121844,6 +121909,38 @@
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-27",
      "verification": "grounded",
      "textNl": "Een gebouw net ten zuidwesten van het museum is samengesteld uit stukken van gesloopte panden. Het laat zo de geschiedenis van de Nederlandse bouwkunst zien."
+    },
+    {
+     "text": "Rembrandt's Night Watch hangs here. When the Second World War began, the huge painting was taken off its frame and rolled up. It spent four years in a safe in the caves of Maastricht.",
+     "kind": "history",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "The painting was removed from the Rijksmuseum in September 1939, at the onset of World War II. The canvas was detached from its frame and rolled around a cylinder. The rolled painting was stored for four years in a special safe that was built to protect many works of art in the caves of Maastricht.",
+     "sourceUrl": "https://en.wikipedia.org/wiki/The_Night_Watch",
+     "sourceRevision": 1390018300,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Hier hangt de Nachtwacht van Rembrandt. Toen de Tweede Wereldoorlog begon, werd het enorme doek van zijn lijst gehaald en opgerold. Het lag vier jaar in een kluis in de grotten van Maastricht."
+    },
+    {
+     "text": "The Night Watch in this museum was once bigger. In 1715 all four sides were cut off to hang it in the town hall, probably between two columns. Two men on the left were lost, and the pieces were never found.",
+     "kind": "surprise",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "In 1715, the painting was moved to the Amsterdam Town Hall, for which it was trimmed on all four sides. This was done, presumably, to fit the painting between two columns [...] This alteration resulted in the loss of two characters on the left side of the painting [...] The missing portions have not been found",
+     "sourceUrl": "https://en.wikipedia.org/wiki/The_Night_Watch",
+     "sourceRevision": 1390018300,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "De Nachtwacht in dit museum was ooit groter. In 1715 zijn er vier randen afgesneden om hem in het stadhuis te hangen, waarschijnlijk tussen twee zuilen. Links verdwenen twee figuren, en de stukken zijn nooit teruggevonden."
     }
    ]
   },
@@ -124851,6 +124948,22 @@
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-27",
      "verification": "grounded",
      "textNl": "Aan deze gracht stond het Spinhuis, een vrouwengevangenis waar zwerfsters en bedelaarsters werden opgesloten."
+    },
+    {
+     "text": "This canal runs through the Red Light District. Sex workers rent the small rooms with red lights here and wait for customers behind the window.",
+     "kind": "culture",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "Prostitution takes place within this area in the following streets: [...] Oudezijds Achterburgwal [...] rented by prostitutes who offer their sexual services from behind a window or glass door, typically illuminated with red lights",
+     "sourceUrl": "https://en.wikipedia.org/wiki/De_Wallen",
+     "sourceRevision": 1388658558,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Deze gracht loopt door de Wallen. Sekswerkers huren hier de kamertjes met rode lampen en wachten achter het raam op klanten."
     }
    ]
   },
@@ -128947,6 +129060,22 @@
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-27",
      "verification": "grounded",
      "textNl": "De brug over de Bloemgracht is genoemd naar een jongen uit een boek: Kees de jongen. Zijn verhaal speelt zich in deze buurt af."
+    },
+    {
+     "text": "Anne Frank hid from the Nazis at number 263 on this canal, in rooms at the back, with her family and four others. She did not survive the war, but the diary she kept did.",
+     "kind": "people",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "The building is located on the Prinsengracht [...] Anne Frank hid from Nazi persecution with her family and four other people in hidden rooms, in the rear building, of the 17th-century canal house [...] She did not survive the war but her wartime diary was published in 1947. [...] Prinsengracht 263",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Anne_Frank_House",
+     "sourceRevision": 1386250842,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Op nummer 263 aan deze gracht zat Anne Frank ondergedoken, in kamers aan de achterkant, met haar familie en vier anderen. Zij overleefde de oorlog niet, haar dagboek wel."
     }
    ]
   },
@@ -132465,6 +132594,22 @@
      "more": "The lions stood for the fight between the national government and the city over where the station should go. Amsterdam did not want it in the middle of its harbour, but lost. Later extensions left no room for the lions, and they were sold.",
      "moreNl": "De leeuwen stonden voor de strijd tussen het rijk en de stad over de plek van het station. Amsterdam wilde het niet midden in de haven, maar het kwam er toch. Later was er geen plaats meer voor de leeuwen en werden ze verkocht.",
      "moreQuote": "Ze werden in 1875 met de hand gehakt en stonden symbool voor de strijd tussen het rijk en de stad over de plaats van het station. Amsterdam wilde niet dat het station in het hart van de haven kwam omdat de scheepvaart onbelemmerde toegang moest houden tot de stad maar het station kwam toch op die plaats. [...] Door latere uitbreiding was er geen plaats meer voor en werden ze verwijderd en verkocht."
+    },
+    {
+     "text": "Amsterdam's flower market floats on this canal. Between Koningsplein and Muntplein the stalls stand on flat barges in the water.",
+     "kind": "culture",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "Tussen Koningsplein en het Muntplein ligt de Bloemenmarkt. De bloemenstallen staan hier op in het water drijvende dekschuiten.",
+     "sourceUrl": "https://nl.wikipedia.org/wiki/Singel_(Amsterdam)",
+     "sourceRevision": 70750341,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "nl",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "De Amsterdamse bloemenmarkt drijft op deze gracht. Tussen het Koningsplein en het Muntplein staan de kramen op dekschuiten in het water."
     }
    ]
   },
@@ -139141,6 +139286,68 @@
      "verifierModel": "agent:claude-sonnet-facts-check-2026-12-27",
      "verification": "grounded",
      "textNl": "De grijs-blauwe brug over de Wilnisgracht bij dit plein combineert leuningen met zitbanken, op hun plek gehouden door bijna artistieke sculpturen."
+    }
+   ]
+  },
+  {
+   "id": "extract_landmarks_1697896624",
+   "name": "Pathé Tuschinski Cinema",
+   "collection": "landmarks",
+   "facts": [
+    {
+     "text": "Abraham Tuschinski, who founded this cinema, was a Polish Jew. In 1904 he set out to become a tailor in America, but he stayed in the Netherlands and opened cinemas. In 1942 he was murdered in Auschwitz.",
+     "kind": "people",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "Brzeziny, 14 mei 1886 – Auschwitz, 17 september 1942 [...] Hij besloot in 1904 samen met zijn vrouw te emigreren naar de Verenigde Staten om zich daar als kleermaker te vestigen. [...] Hij werd in Auschwitz vermoord.",
+     "sourceUrl": "https://nl.wikipedia.org/wiki/Abraham_Icek_Tuschinski",
+     "sourceRevision": 69471117,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "nl",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Abraham Tuschinski, de oprichter van deze bioscoop, was een Poolse Jood. In 1904 wilde hij kleermaker worden in Amerika, maar hij bleef in Nederland en opende bioscopen. In 1942 werd hij in Auschwitz vermoord."
+    },
+    {
+     "text": "On the Dutch queen's birthday in 1940, someone hung the Dutch and British flags on this cinema. The German occupiers used it as an excuse to seize the building and take the Jewish name Tuschinski off the front.",
+     "kind": "history",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "Op 31 augustus 1940, de verjaardag van koningin Wilhelmina, werd door een onbekend persoon de Nederlandse vlag en de Engelse of Britse vlag aan de gevel van het Tuschinski-theater uitgehangen. De Duitsers grepen dit voorval aan om het theater te vorderen. [...] Het vlaggenincident gaf de bezetters de kans om de joodse naam van de gevel te halen.",
+     "sourceUrl": "https://nl.wikipedia.org/wiki/Koninklijk_Theater_Tuschinski",
+     "sourceRevision": 71669445,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "nl",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Op de verjaardag van koningin Wilhelmina in 1940 hing iemand de Nederlandse en de Britse vlag aan deze bioscoop. De Duitsers grepen dat aan om het gebouw te vorderen en de joodse naam Tuschinski van de gevel te halen."
+    }
+   ]
+  },
+  {
+   "id": "extract_landmarks_239964759",
+   "name": "New Church",
+   "collection": "landmarks",
+   "facts": [
+    {
+     "text": "Dutch kings and queens are sworn in here. Willem-Alexander took his oath as king in this church in 2013, eleven years after he had married Máxima here.",
+     "kind": "history",
+     "interest": 3,
+     "section": "",
+     "sourceQuote": "The church is used for Dutch royal investiture ceremonies (as per Article 32 of the Dutch Constitution) most recently that of King Willem-Alexander in 2013, as well as royal weddings, most recently the wedding of Willem-Alexander to Máxima in 2002.",
+     "sourceUrl": "https://en.wikipedia.org/wiki/Nieuwe_Kerk,_Amsterdam",
+     "sourceRevision": 1370317603,
+     "license": "CC BY-SA 4.0",
+     "retrievedAt": "2026-12-27",
+     "sourceLanguage": "en",
+     "model": "agent:claude-opus-facts-write-2026-12-27",
+     "verifierModel": "agent:claude-opus-facts-check-2026-12-27",
+     "verification": "grounded",
+     "textNl": "Hier worden Nederlandse koningen en koninginnen ingehuldigd. Willem-Alexander legde in 2013 in deze kerk de eed af, elf jaar nadat hij er met Máxima was getrouwd."
     }
    ]
   }

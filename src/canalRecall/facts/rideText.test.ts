@@ -36,6 +36,8 @@ test('the ride files tell every fact and every name the record holds', () => {
   for (const [key, entry] of record) {
     assert.equal(english.get(key)?.nameOrigin, entry.nameOrigin);
     assert.equal(dutch.get(key)?.nameOriginNl, entry.nameOriginNl || entry.nameOrigin);
+    assert.equal(english.get(key)?.nameLine, entry.nameLine); // the line under the street sign
+    assert.equal(dutch.get(key)?.nameLineNl, entry.nameLineNl);
   }
 });
 
