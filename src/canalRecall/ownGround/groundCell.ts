@@ -1346,8 +1346,8 @@ export function buildCell(input: CellInput): BuiltCell {
         if (rails.posts) { add('deckBody', rails.mesh, 'deck'); bridges.wingRailM = rails.metres; }
         if (roadIndex && copingLaid.length && input.cornerPaving !== false) {
           // Against the pavement as it is drawn, edge and height: its edge can lie a hand off the survey's and up to 25 cm over the ridden height, and its side showed as a dark tear.
-          const laid = copingLaid.filter(c => inCell((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2)), along = laid.map((c): Vec2[] => [[c.a[0], c.a[1]], [c.b[0], c.b[1]]]), top = pavedTop(drawnAs(PAVED), along), green = pavedTop(drawnAs(GREEN), along);
-          const corners = feet.flatMap(f => f.face.flat()), paved = cornerPaving(laid, corners, QUAY_CAP_M, (x, y) => (Math.abs(top(x, y) - surface.height(x, y)) < 0.5 ? roadIndex.meshAt(x, y) : null), top, (x, y) => green(x, y) > -Infinity);
+          const laid = copingLaid.filter(c => inCell((c.a[0] + c.b[0]) / 2, (c.a[1] + c.b[1]) / 2)), along = laid.map((c): Vec2[] => [[c.a[0], c.a[1]], [c.b[0], c.b[1]]]), top = pavedTop(drawnAs(PAVED), along), green = pavedTop(drawnAs(GREEN), along), pave = pavedTop(drawnAs(['paving']), along);
+          const corners = feet.flatMap(f => f.face.flat()), paved = cornerPaving(laid, corners, QUAY_CAP_M, (x, y) => (Math.abs(top(x, y) - surface.height(x, y)) < 0.5 ? roadIndex.meshAt(x, y) : null), top, (x, y) => green(x, y) > -Infinity, (x, y) => { const z = pave(x, y); return z > -Infinity && z >= top(x, y) - 1e-3; });
           bridges.cornersPaved = corners.filter(c => inCell(c[0], c[1]) && Object.values(paved).some(m => m.positions.some((v, i, P) => i % 3 === 0 && Math.hypot(v - c[0], P[i + 1] - c[1]) < 4))).length;
           addAll(paved, 'deck');
         }
