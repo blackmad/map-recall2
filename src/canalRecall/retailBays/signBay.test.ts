@@ -2,6 +2,7 @@
 // building's own slot, and a shop set back in an arcade is still found from the pand's outline.
 //   node --import tsx --test src/canalRecall/retailBays/signBay.test.ts
 import test from 'node:test';
+import { shorterNames } from '../retailFront.js';
 import assert from 'node:assert/strict';
 import { retailFrontTris, type RetailFrontInput } from '../retailFront.js';
 import { luifelSignSlots } from '../buildingRecipe/luifel.js';
@@ -59,7 +60,7 @@ test('the low sign places of old houses (Damstraat, 2.5 m of shop, 0.47 m high) 
   const at = (len: number, word: string) => retailFrontTris({ template: 'boutique', at: [4.87, 52.36], seed: 's', word, letters: 3, faces: 5, signBay: { main: low } } as unknown as RetailFrontInput, { ...wall, x1: len, len } as never, 0, len, 0, 3.4);
   for (const [len, word] of [[2.5, 'FRITES'], [2.5, 'ARGENTINOS'], [3, 'BAVARIA'], [3.4, 'WOK TO WALK']] as const)
     assert.ok(at(len, word).some(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.5)), `${word} on ${len} m`);
-  assert.ok(!at(1.9, 'TER MARSCH & COMPANY').some(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.5)), 'no sign that only says TER');
+  assert.equal(at(1.9, 'TER MARSCH & COMPANY').filter(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.5)).length, 9 * 2, 'TER MARSCH in small print, never only TER');
 });
 
 const origin = { lng: 4.87, lat: 52.365 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
@@ -122,5 +123,13 @@ test('a long name over one old shop window goes on whole, in small print (Prinse
   const ts = at(2.49, 'DUIJN HORECAMAKELAARS');
   assert.equal(ts.length, 20 * 2, 'every letter');
   assert.ok(ts.every(t => t.p.every(p => p[0] > 0.08 && p[0] < 2.41)), 'inside the shop');
-  assert.equal(at(1.39, 'KAPSALON JEROEN BRUGGEMAN').length, 0, 'under 10 cm caps: no board');
+  assert.equal(at(1.39, 'KAPSALON JEROEN BRUGGEMAN').length, 6 * 2, 'under 10 cm caps: the name gets shorter instead');
+});
+
+test('a name too long for its board loses its last words, never down to a common word', () => {
+  assert.deepEqual(shorterNames('HOENSON VRIJETIJDSKLEDING'), ['HOENSON VRIJETIJDSKLEDING', 'HOENSON']);
+  assert.deepEqual(shorterNames('THE SUN OF LISBON'), ['THE SUN OF LISBON']);
+  assert.deepEqual(shorterNames('LA FUCINA'), ['LA FUCINA']);
+  assert.deepEqual(shorterNames('COFFEESHOP GREEN PLACE'), ['COFFEESHOP GREEN PLACE', 'GREEN PLACE', 'GREEN']);
+  assert.deepEqual(shorterNames('AMSTERDAM'), ['AMSTERDAM']);
 });

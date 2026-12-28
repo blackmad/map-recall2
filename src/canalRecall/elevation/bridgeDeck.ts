@@ -83,7 +83,7 @@ export interface DeckProfile {
    * deck's own carriageway and verges, which keep the deck's lift under holeStreets (ownGround/bridgeGaps.ts holeCarry,
    * lane f1b-jagged 2026-11-14). Stations <= lo and >= hi of the nearest column are carried.
    */
-  underCarry?: { cols: Float64Array; lo: Float64Array; hi: Float64Array };
+  underCarry?: { cols: Float64Array; lo: Float64Array; hi: Float64Array; edgeLo?: Uint8Array; edgeHi?: Uint8Array; partLo?: Float64Array; partHi?: Float64Array };
   /**
    * Way decks only (ownGround/wayDecks.ts BANK_CLIMB_MAX_M, lane crossing-grade 2026-11-14): station ranges where the deck
    * runs on over land up the bank's climb to its top. The surface beside them falls to the relief as an embankment's side
@@ -137,6 +137,20 @@ export interface DeckProfile {
   voidJoinZ?: number;
   /** The deck stays at its level at its first / last station: the next piece of the structure carries on there (stackDecks.ts). */
   heldEnds?: readonly [boolean, boolean];
+  /** Which of the held ends meet another measured piece: only there is the line of the end itself on the deck. */
+  joinedEnds?: readonly [boolean, boolean];
+  /**
+   * Declared ends (deckEnds.json, stackDecks.ts): how far the profile runs on past the measured deck at each end, metres, 0 without
+   * one. The deck keeps its level to the declared line, LANDING_TAIL_M before the profile's end, and over that tail the ground takes over.
+   */
+  landing?: readonly [number, number];
+  /**
+   * Declared side lines (deckEnds.json): where another deck lies against this one, the deck leans evenly from its own line to the
+   * height both take where they touch. Per station and side: `d` how far off the line that is, `z` how much higher (0: level across).
+   */
+  leans?: { left: { d: Float64Array; z: Float64Array; /** 1 where the line runs beside this station. */ met?: Uint8Array }; right: { d: Float64Array; z: Float64Array; met?: Uint8Array } };
+  /** How far a joined end runs on past its line, per metre beside the centreline on the outside of the bend there: the tangent of half the bend, positive where that is the left side along the piece (stackDecks.ts). */
+  joinTurns?: readonly [number, number];
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */

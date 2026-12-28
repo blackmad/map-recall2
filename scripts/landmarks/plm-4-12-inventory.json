@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "plm-4-12",
+ "pand": "0363100012170505",
+ "brief": "scripts/landmarks/plantage-middenlaan-even-builder.ts",
+ "signature": [
+  "desmet-front",
+  "desmet-canopy",
+  "desmet-globe",
+  "cream-pair",
+  "plaster-balconies",
+  "carriage-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 30,
+   "lengthM": 46.0,
+   "centre": [
+    4.9099279,
+    52.3669154
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_01199",
+   "capturedAt": "2025-06-19T05:05:44Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "desmet-front",
+     "kind": "other",
+     "where": "white cinema front with black lines and a stepped top",
+     "approxSizeM": [
+      13.2,
+      10
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01199",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "desmet-canopy",
+     "kind": "other",
+     "where": "flat canopy over the oak doors",
+     "approxSizeM": [
+      6.4,
+      0.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01199",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "desmet-globe",
+     "kind": "other",
+     "where": "globe on the low tower",
+     "approxSizeM": [
+      0.9,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01199",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "cream-pair",
+     "kind": "other",
+     "where": "cream plastered pair over a grey basement",
+     "approxSizeM": [
+      15.4,
+      16
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01199",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "plaster-balconies",
+     "kind": "other",
+     "where": "wide balconies on brackets",
+     "approxSizeM": [
+      4.3,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01199",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "carriage-door",
+     "kind": "other",
+     "where": "black carriage door with a light above",
+     "approxSizeM": [
+      1.65,
+      3.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_01199",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

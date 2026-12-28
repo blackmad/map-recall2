@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "id": "cei-330-334",
+ "pand": "0363100012112131",
+ "brief": "scripts/landmarks/ceintuur-even-builder.ts",
+ "signature": [
+  "grey-block",
+  "white-canopy"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 348,
+   "lengthM": 23.1,
+   "centre": [
+    4.8936763,
+    52.3529926
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_09-44-59_01925",
+   "capturedAt": "2025-07-15T10:36:28Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "grey-block",
+     "kind": "other",
+     "where": "grey block with windows in threes and dark strips between",
+     "approxSizeM": [
+      23,
+      16
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_01925",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-canopy",
+     "kind": "other",
+     "where": "white canopy over the ground storey",
+     "approxSizeM": [
+      9,
+      0.2
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_01925",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-15_09-44-59_01925",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

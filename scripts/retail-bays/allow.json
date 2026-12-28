@@ -434,12 +434,6 @@
       "approved": "2026-12-17",
       "note": "citywide flip (David approved the pilot 2026-12-17)"
     },
-    "chunk-face-haarlemmerdijk-93-113": {
-      "mode": "open",
-      "kind": "shop-row",
-      "approved": "2026-12-17",
-      "note": "citywide flip (David approved the pilot 2026-12-17)"
-    },
     "chunk-face-hasebroek-1-41-r1": {
       "mode": "open",
       "kind": "shop-row",
@@ -2137,12 +2131,6 @@
       "why": "Large recipe model vlaardingenlaan-158-440-253645: its shop ground was fixed glass, so the live shops never showed (lane large-bays 2026-12-22).",
       "approved": "2026-12-23"
     },
-    "ordinary-0363100012080943": {
-      "mode": "open",
-      "kind": "shop-row",
-      "why": "Large recipe model bos-en-lommerplein-73-175-080943: its shop ground was fixed glass, so the live shops never showed (lane large-bays 2026-12-22).",
-      "approved": "2026-12-23"
-    },
     "ordinary-0363100012111255": {
       "mode": "open",
       "kind": "shop-row",
@@ -2153,12 +2141,6 @@
       "mode": "open",
       "kind": "shop-row",
       "why": "Large recipe model haarlemmerweg-337-118325: its shop ground was fixed glass, so the live shops never showed (lane large-bays 2026-12-22).",
-      "approved": "2026-12-23"
-    },
-    "ordinary-0363100012129127": {
-      "mode": "open",
-      "kind": "shop-row",
-      "why": "Large recipe model wibautstraat-78-129127: its shop ground was fixed glass, so the live shops never showed (lane large-bays 2026-12-22).",
       "approved": "2026-12-23"
     },
     "ordinary-0363100012145730": {
@@ -3720,6 +3702,825 @@
       "kind": "mixed-block",
       "why": "Van Vloten, Meeuwenlaan 128 (2026-12-26): the car dealer's glass showroom; its thirteen windows between brick piers are open bays of one shop.",
       "approved": "2026-12-26"
+    },
+    "elandsgracht-13": {
+      "mode": "open",
+      "kind": "supermarket",
+      "why": "Elandsgracht 7-13 (2026-12-26): one Albert Heijn; the entrance, three windows on the Elandsgracht and the glazed doors on the Prinsengracht are open bays of one shop.",
+      "approved": "2026-12-26"
+    },
+    "wibautstraat-80": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Wibautstraat 62-84 (2026-12-26): Albert Heijn, Gall & Gall and Etos; all eight shopfronts with a known tenant are open bays.",
+      "approved": "2026-12-26"
+    },
+    "stadhouderskade-7": {
+      "mode": "aperture",
+      "kind": "mixed-block",
+      "allGlass": true,
+      "approved": "2026-12-26",
+      "nameCleared": "2026-12-26 David on a card: \"Yes, show the bar\" (Shakerato behind the round glass corner of the NH hotel; this one model)",
+      "why": "The round glass corner on the Stadhouderskade is Shakerato, a cocktail bar with its own city licence; the hotel's other glass stays as built.",
+      "skipApertures": {
+        "52:9.1": "the hotel's own glass: stays as built",
+        "52:5.4": "the hotel's own glass: stays as built",
+        "52:13.1": "the hotel's own glass: stays as built",
+        "52:17.1": "the hotel's own glass: stays as built",
+        "52:1.7": "the hotel's own glass: stays as built",
+        "52:21.5": "the hotel's own glass: stays as built",
+        "142:6.4": "the hotel's own glass: stays as built",
+        "186:-26.1": "the hotel's own glass: stays as built",
+        "186:4.1": "the hotel's own glass: stays as built",
+        "186:-17.1": "the hotel's own glass: stays as built",
+        "186:-20.1": "the hotel's own glass: stays as built",
+        "186:-29.1": "the hotel's own glass: stays as built",
+        "186:-23.1": "the hotel's own glass: stays as built",
+        "186:-11.0": "the hotel's own glass: stays as built",
+        "186:-8.0": "the hotel's own glass: stays as built",
+        "186:-2.0": "the hotel's own glass: stays as built",
+        "186:1.1": "the hotel's own glass: stays as built",
+        "186:-5.0": "the hotel's own glass: stays as built",
+        "186:-14.0": "the hotel's own glass: stays as built",
+        "240:-41.7": "the hotel's own glass: stays as built",
+        "240:-47.7": "the hotel's own glass: stays as built",
+        "240:-50.7": "the hotel's own glass: stays as built",
+        "240:-38.6": "the hotel's own glass: stays as built",
+        "240:-44.6": "the hotel's own glass: stays as built",
+        "240:-35.6": "the hotel's own glass: stays as built",
+        "243:-23.6": "the hotel's own glass: stays as built",
+        "243:-20.1": "the hotel's own glass: stays as built",
+        "243:-16.7": "the hotel's own glass: stays as built",
+        "244:-29.5": "the hotel's own glass: stays as built",
+        "244:-26.6": "the hotel's own glass: stays as built",
+        "248:-49.0": "the hotel's own glass: stays as built",
+        "248:-51.8": "the hotel's own glass: stays as built",
+        "322:27.9": "the hotel's own glass: stays as built",
+        "322:24.9": "the hotel's own glass: stays as built",
+        "322:25.0": "the hotel's own glass: stays as built",
+        "322:19.1": "the hotel's own glass: stays as built",
+        "322:22.2": "the hotel's own glass: stays as built",
+        "322:22.1": "the hotel's own glass: stays as built",
+        "322:-0.9": "the hotel's own glass: stays as built",
+        "322:5.2": "the hotel's own glass: stays as built",
+        "322:2.2": "the hotel's own glass: stays as built",
+        "322:-3.9": "the hotel's own glass: stays as built"
+      }
+    },
+    "jav-1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 1: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-11-35": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 11-35: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-111": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 111: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-119-137": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 119-137: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-134-156": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 134-156: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-139-151": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 139-151: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-28-46": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 28-46: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-3-9": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 3-9: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-37-55": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 37-55: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-4-24": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 4-24: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-48-66": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 48-66: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-57-75": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 57-75: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-68-86": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 68-86: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-77-89": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 77-89: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-88": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 88: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-91": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 91: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-93": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 93: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-94-96": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 94-96: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-95": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 95: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "jav-98-114": {
+      "drawnAs": {
+        "0363100012128046": "w278381854"
+      },
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Javastraat 98-114: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-68-80": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 68-80: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-82-96": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 82-96: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-108-118": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 108-118: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-15-29": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 15-29: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-31-43": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 31-43: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-45-57": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 45-57: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-103-117": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 103-117: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-11": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 11: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-12-28": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 12-28: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-13-27": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 13-27: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-132-148": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 132-148: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-150-158": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 150-158: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-151-163": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 151-163: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-160-168": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 160-168: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-165": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 165: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-170-184": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 170-184: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-171-177": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 171-177: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-179-193": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 179-193: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-202-220": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 202-220: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-211-223": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 211-223: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-29-41": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 29-41: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-3-9": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 3-9: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-30-44": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 30-44: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-59-71": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 59-71: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-60-74": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 60-74: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-73-75": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 73-75: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-77": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 77: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-81-85": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 81-85: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "wpw-87-101": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Willemsparkweg 87-101: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-1-9": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 1-9: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-103-109": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 103-109: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-11-21": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 11-21: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-141-155": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 141-155: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-157-171": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 157-171: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-173-191": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 173-191: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-186-198": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 186-198: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-193-205": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 193-205: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-200-210": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 200-210: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-207-215": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 207-215: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-212-226": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 212-226: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-219-233": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 219-233: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-228-238": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 228-238: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-23-35": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 23-35: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-235-249": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 235-249: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-240-254": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 240-254: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-256-262": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 256-262: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-257-263": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 257-263: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-264-276": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 264-276: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-286-294": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 286-294: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-296-306": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 296-306: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-308-322": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 308-322: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-324-328": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 324-328: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-330-334": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 330-334: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-342-354": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 342-354: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-356-374": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 356-374: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-37-53": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 37-53: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-376-392": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 376-392: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-394-400": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 394-400: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-402-414": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 402-414: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-416-430": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 416-430: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-432-446": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 432-446: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-55-69": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 55-69: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-71-91": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 71-91: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "cei-280": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Ceintuurbaan 280: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-2-12": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 2-12: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-20": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 20: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-52-54": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 52-54: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-90": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 90: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-102-110": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 102-110: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-112-118": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 112-118: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-120-134": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 120-134: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-148-162": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 148-162: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-164-172": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 164-172: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 1: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-3-13": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 3-13: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-15": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 15: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-19": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 19: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-35-47": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 35-47: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-49-59": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 49-59: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-61-67": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 61-67: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-81-95": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 81-95: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "vba-97-103": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Van Baerlestraat 97-103: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-59-69": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 59-69: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-109-115": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 109-115: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-1": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 1: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "ech-3-13": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row Eerste Constantijn Huygensstraat 3-13: one open bay per shop. David approved live shop fronts on all five streets, this one included, on 2026-12-26 (card).",
+      "approved": "2026-12-26"
+    },
+    "bos-en-lommerplein-73-175": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Large recipe model bos-en-lommerplein-73-175-080943: its shop ground was fixed glass, so the live shops never showed (lane large-bays 2026-12-22); rebuilt by hand 2026-12-27, the same shops.",
+      "approved": "2026-12-23"
+    },
+    "muntplein-2-4": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-26",
+      "nameCleared": "2026-12-26 David on a card: \"Yes, in all three\" (live shops in the rebuilt Muntplein 2-4, Weteringschans 79 and Leidseplein 19-21; these three models)",
+      "why": "Zeekr, Oogwereld, The English Bookshop and Geldmaat stand behind the ground-floor glass (street photos of 2025)."
+    },
+    "weteringschans-79": {
+      "mode": "aperture",
+      "kind": "mixed-block",
+      "approved": "2026-12-26",
+      "nameCleared": "2026-12-26 David on a card: \"Yes, in all three\" (live shops in the rebuilt Muntplein 2-4, Weteringschans 79 and Leidseplein 19-21; these three models)",
+      "why": "Bagelboy stands behind the cream shop floor (street photo of 2025)."
+    },
+    "leidseplein-19-21": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-26",
+      "nameCleared": "2026-12-26 David on a card: \"Yes, in all three\" (live shops in the rebuilt Muntplein 2-4, Weteringschans 79 and Leidseplein 19-21; these three models)",
+      "why": "The whole ground floor is the Heineken Hoek cafe, with its own city catering licence, under hotel The Diamond."
+    },
+    "leidsestraat-2": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Leidsestraat 2: David kept the live shops of the old drawing in this rebuild (card, 2026-12-27)"
+    },
+    "nieuwendijk-1": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Nieuwendijk 1: David kept the live shops of the old drawing in this rebuild (card, 2026-12-27)"
+    },
+    "haarlemmerstraat-1": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Haarlemmerstraat 1: David kept the live shops of the old drawing in this rebuild (card, 2026-12-27)"
+    },
+    "vijzelstraat-49": {
+      "mode": "open",
+      "nameCleared": "2026-12-27 David on a card (\"Yes, in all seven\"): the cafe and the salon on the street, not the hotel",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Hotel Albus, Vijzelstraat 49: the cafe and the salon: David kept the live shops of the old drawing in this rebuild (card, 2026-12-27)"
+    },
+    "vijzelstraat-103": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Vijzelstraat 105-111: David kept the live shops of the old drawing in this rebuild (card, 2026-12-27)"
+    },
+    "utrechtsestraat-54-60": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Concerto, Utrechtsestraat 54-60: David kept the live shops of the old drawing in this rebuild (card, 2026-12-27)"
+    },
+    "haarlemmerdijk-95-113": {
+      "drawnAs": {
+        "0363100100093890": "0363100012176579"
+      },
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Haarlemmerdijk 95-113: David kept the live shops of the old drawing in this rebuild (card, 2026-12-27)"
+    },
+    "sar-16-22": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Sarphatistraat 18: real shop fronts on the panoramas, the shop was drawn here before the rebuild. The project's coordinator chose this on 2026-12-27; David has been told and can still turn it off"
+    },
+    "sar-57-63": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Sarphatistraat 61, the bakery Bakhuys: real shop fronts on the panoramas, the shop was drawn here before the rebuild. The project's coordinator chose this on 2026-12-27; David has not been asked himself and can still turn it off"
+    },
+    "plm-20-22": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Plantage Middenlaan 22, café Eik en Linde: name on the front on the panoramas. The project's coordinator chose this on 2026-12-27; David has not been asked himself and can still turn it off"
+    },
+    "plm-26-34": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Plantage Middenlaan 30, 30A and 32, Happy Corner, Box Sociaal and Zirve: real shop fronts on the panoramas. The project's coordinator chose this on 2026-12-27; David has not been asked himself and can still turn it off"
+    },
+    "plm-35-37": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Plantage Middenlaan 37, café Koosje: name on the awnings on the panoramas. The project's coordinator chose this on 2026-12-27; David has not been asked himself and can still turn it off"
+    },
+    "sar-24-32": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "approved": "2026-12-27",
+      "note": "Sarphatistraat 32: real shop fronts on the panoramas, the shop was drawn here before the rebuild. The project's coordinator chose this on 2026-12-27; David has been told and can still turn it off"
+    },
+    "modern-bilderdijkstraat-1993": {
+      "mode": "aperture",
+      "kind": "shop-row",
+      "allGlass": true,
+      "approved": "2026-12-26",
+      "why": "Hidden shops plan (David 2026-12-25 \"Those need cuts\"): Odin and Pakkend behind the big panes of the pale shop floor (street photo 2025-07-31; note 31beeab4)."
     },
     "prinsengracht-290-294": {
       "mode": "open",

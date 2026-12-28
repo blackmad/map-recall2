@@ -213,6 +213,8 @@ export class ExtraSink {
    *  more above it gets its bottom face even when the component did not ask, whenever the budget has room: a rider
    *  looks up at every balcony, bay and canopy. null (Node audits, `?extraUndersides=0`): only asked-for bottoms. */
   undersideBase: number | null = null;
+  /** Railing sides waiting for `drawSides`, each with the triangle count its railing ended at. */
+  private readonly sides: Array<{ at: number; tris: FlatTri[] }> = [];
   /** `budget`: triangles. */
   constructor(public budget: number) {}
   private fits(n: number): boolean {
@@ -228,7 +230,7 @@ export class ExtraSink {
   commit(): boolean {
     const m = this.mark; this.mark = null;
     if (!m || !m.failed) return true;
-    this.tris.length = m.tris; this.boxes = m.boxes;
+    this.tris.length = m.tris; this.boxes = m.boxes; this.dropSides();
     if (this.contact) { this.contact.rects.length = m.rects; this.contact.faces.length = m.faces; }
     return false;
   }
@@ -236,7 +238,7 @@ export class ExtraSink {
   contactMark(): [number, number] { return [this.contact?.rects.length ?? 0, this.contact?.faces.length ?? 0]; }
   /** Take a drawn component out again: triangles, primitives and (contact shade) its registered parts and undersides. */
   rollback(tris: number, boxes: number, contact: [number, number]) {
-    this.tris.length = tris; this.boxes = boxes;
+    this.tris.length = tris; this.boxes = boxes; this.dropSides();
     if (this.contact) { this.contact.rects.length = contact[0]; this.contact.faces.length = contact[1]; }
   }
   /**
@@ -324,6 +326,24 @@ export class ExtraSink {
     this.face([a, b, c, d], n, hex);
     return true;
   }
+  /**
+   * The two sides of a railing that stands `out` metres before the wall, back to the wall: a top rail, a foot rail and one
+   * middle bar each, flat and seen from both sides. Held apart (24 triangles) until `drawSides`, after every part has had its room:
+   * counted in the budget they cost other fronts their floor bands (check:band-steps, 2026-12-27).
+   */
+  railSides(f: WallFrame, a0: number, a1: number, out: number, z0: number, z1: number, hex: string): boolean {
+    if (this.mark?.failed) return false;
+    const at = this.tris.length;
+    const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z], mid = out / 2;
+    for (const a of [a0, a1]) for (const [o0, o1, lo, hi] of [[0, out, z1 - 0.06, z1], [0, out, z0 + 0.08, z0 + 0.12], [mid - 0.02, mid + 0.02, z0, z1 - 0.06]])
+      for (const s of [1, -1]) this.face([P(a, o0, lo), P(a, o1, lo), P(a, o1, hi), P(a, o0, hi)], [f.ux * s, f.uy * s, 0], hex);
+    this.sides.push({ at, tris: this.tris.splice(at) });
+    return true;
+  }
+  /** The held railing sides, drawn over any budget. Once, when nothing else is to be added. */
+  drawSides() { for (const s of this.sides) this.tris.push(...s.tris); this.sides.length = 0; }
+  /** Sides whose railing was taken out again go with it. */
+  private dropSides() { while (this.sides.length && this.sides[this.sides.length - 1].at > this.tris.length) this.sides.pop(); }
   /** A sloped quad (a hood or a canopy): from (a0..a1, o0, zWall) at the wall to (o1, zOut) outside. */
   slope(f: WallFrame, a0: number, a1: number, o0: number, o1: number, zWall: number, zOut: number, hex: string): boolean {
     if (this.mark?.failed || !this.fits(2)) return false;

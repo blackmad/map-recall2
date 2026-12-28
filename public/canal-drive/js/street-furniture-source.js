@@ -11,7 +11,7 @@ import {worldCameraOf} from '../../../src/canalRecall/engine/worldCameraOf.ts';
 import {onKnownGround} from '../../../src/canalRecall/rendererShared/knownGround.ts';
 import {InstanceCull} from '../../../src/canalRecall/rendererShared/instanceCull.ts';
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
-import {RIDE_BASE_LIFT_M,rideModel} from '../../../src/canalRecall/streetFurniture/models.ts';
+import {RIDE_BASE_LIFT_M,lampHead,rideModel} from '../../../src/canalRecall/streetFurniture/models.ts';
 import {alignContainerRows,instancesOf} from '../../../src/canalRecall/streetFurniture/placement.ts';
 import {clearFurniture,furnitureClearOn} from '../../../src/canalRecall/streetFurniture/clearance.ts';
 import {TILE_SETS,TileBundleReader} from '../../../src/canalRecall/tileBundles.ts';
@@ -161,7 +161,7 @@ export class StreetFurniture {
     }
     this.material??=furnitureMaterial();this.smoothMaterial??=furnitureMaterial(true);
     const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),z=new THREE.Vector3(0,0,1),pos=new THREE.Vector3(),scl=new THREE.Vector3(),white=new THREE.Color(1,1,1),col=new THREE.Color();
-    let instances=0;const byModel={};
+    let instances=0;const byModel={},lamps=[];
     for(const [id,all] of groups){
       const items=onKnownGround(all,this.groundBase);if(!items.length)continue;
       if(!this.geometries.has(id))this.geometries.set(id,furnitureGeometry(id));
@@ -175,6 +175,8 @@ export class StreetFurniture {
         pos.set(x,north,z0);q.setFromAxisAngle(z,v.yaw);scl.set(v.scale,v.scale,v.scale);
         m4.compose(pos,q,scl);mesh.setMatrixAt(j,m4);
         mesh.setColorAt(j,v.slotHex?col.set(v.slotHex):white);
+        const head=lampHead(id,v.scale);
+        if(head)lamps.push({x:x-Math.sin(v.yaw)*head.out,y:north+Math.cos(v.yaw)*head.out,z:z0+head.up,ground:z0});
       });
       mesh.instanceMatrix.needsUpdate=true;mesh.instanceColor.needsUpdate=true;mesh.frustumCulled=false;
       mesh.castShadow=false;mesh.receiveShadow=!!this.sharedFrame;
@@ -182,6 +184,7 @@ export class StreetFurniture {
       if(this.sharedFrame)this.culls.push(new InstanceCull(THREE,mesh,{castShadow:false}));
       instances+=items.length;byModel[id]=items.length;
     }
+    this.sharedFrame?.streetLights?.set('street-furniture',lamps); // evening and night only
     this.debug.instances=instances;this.debug.byModel=byModel;this.debug.tiles=this.tiles.size;this.debug.meshes=this.meshes.length;
     this.map.triggerRepaint?.();
   }

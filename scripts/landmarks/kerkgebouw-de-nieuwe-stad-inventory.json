@@ -1,0 +1,250 @@
+{
+ "schemaVersion": 1,
+ "id": "kerkgebouw-de-nieuwe-stad",
+ "pand": "0363100012119597",
+ "brief": "scripts/landmarks/kerkgebouw-de-nieuwe-stad-brief.md",
+ "signature": [
+  "dns-fan",
+  "dns-bell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-251",
+   "bearing": 251,
+   "lengthM": 33.6,
+   "centre": [
+    4.9681547,
+    52.3189597
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 26.2,
+   "centre": [
+    4.9684275,
+    52.3188238
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-320",
+   "bearing": 320,
+   "lengthM": 9.8,
+   "centre": [
+    4.9681287,
+    52.3191305
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-177",
+   "bearing": 177,
+   "lengthM": 9.1,
+   "centre": [
+    4.9686508,
+    52.3189359
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-330",
+   "bearing": 330,
+   "lengthM": 5,
+   "centre": [
+    4.9682309,
+    52.3191649
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-24",
+   "bearing": 24,
+   "lengthM": 4.9,
+   "centre": [
+    4.9685477,
+    52.3191447
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-70",
+   "bearing": 70,
+   "lengthM": 4.9,
+   "centre": [
+    4.968719,
+    52.3189681
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-01_11-37-05_03652",
+   "capturedAt": "2025-09-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "dns-fan",
+     "kind": "other",
+     "where": "fan-shaped brick hall with strips of glass from foot to eave between nine straight pieces of wall",
+     "approxSizeM": [
+      45,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000837_pano_0000_001738",
+     "how": "PIECES in the builder"
+    },
+    {
+     "id": "dns-bell",
+     "kind": "other",
+     "where": "bell in an open steel frame with a hoop round the top",
+     "approxSizeM": [
+      3,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000837_pano_0000_001738",
+     "how": "the bell in its steel frame"
+    },
+    {
+     "id": "dns-glass",
+     "kind": "other",
+     "where": "glass wall in blue frames along the parking side",
+     "approxSizeM": [
+      20,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000837_pano_0000_001738",
+     "how": "parking side in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w08-52",
+   "bearing": 52,
+   "lengthM": 4.9,
+   "centre": [
+    4.968664,
+    52.3190673
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-8",
+   "bearing": 8,
+   "lengthM": 4.9,
+   "centre": [
+    4.9684715,
+    52.3191672
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-39",
+   "bearing": 39,
+   "lengthM": 4.9,
+   "centre": [
+    4.9686133,
+    52.3191105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-63",
+   "bearing": 63,
+   "lengthM": 4.9,
+   "centre": [
+    4.9686989,
+    52.3190186
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-354",
+   "bearing": 354,
+   "lengthM": 4.8,
+   "centre": [
+    4.9683909,
+    52.3191774
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-341",
+   "bearing": 341,
+   "lengthM": 4.8,
+   "centre": [
+    4.9683101,
+    52.3191761
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

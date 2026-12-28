@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "vba-49-59",
+ "pand": "0363100012159529",
+ "brief": "scripts/landmarks/baerle-builder.ts",
+ "signature": [
+  "street-gables",
+  "white-wooden-bays",
+  "lights-over-shops",
+  "blue-corner",
+  "raised-shop-arches",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 247,
+   "lengthM": 37.8,
+   "centre": [
+    4.8807601,
+    52.3553426
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-59-09_00913",
+   "capturedAt": "2025-07-30T10:23:41Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "tall pointed gable and a square one",
+     "approxSizeM": [
+      5.7,
+      4.9
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_00913",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-wooden-bays",
+     "kind": "other",
+     "where": "white wooden bays over the shops",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_00913",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "lights-over-shops",
+     "kind": "other",
+     "where": "a row of small windows over the shop front",
+     "approxSizeM": [
+      5.4,
+      1.1
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_00913",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "blue-corner",
+     "kind": "other",
+     "where": "blue-grey painted ground storey round the corner",
+     "approxSizeM": [
+      6.6,
+      4
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_00913",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "raised-shop-arches",
+     "kind": "other",
+     "where": "front doors under a round arch",
+     "approxSizeM": [
+      1.6,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_00913",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_00913",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_09-59-09_00913",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

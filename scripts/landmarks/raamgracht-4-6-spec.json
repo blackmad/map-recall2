@@ -1,0 +1,35 @@
+{
+ "id": "raamgracht-4-6",
+ "name": "Raamgracht 4-6, neck-gabled corner of the Kloveniersburgwal",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1914,
+ "surveyedSource": "BAG pand 0363100012178217 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012178217 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a5548",
+  "stone": "#e9e4d4",
+  "bronze": "#35322f",
+  "slate": "#9a5a41",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "sandstone": "#b9ab94",
+  "red": "#6d3a28",
+  "frame": "#e9e5da",
+  "iron": "#2b2f2d",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Raamgracht 4-6, neck-gabled corner of the Kloveniersburgwal",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "both street fronts, gables and roof measured on straightened municipal panoramas of 2020 and 2023; the court sides are on no photo"
+}

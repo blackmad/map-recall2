@@ -13,8 +13,8 @@
 //
 // The JS adapter (signature-landmarks-source.js) only calls add / remove / setMatrix / setVisible / setDepthBias.
 
-import { positionsOf } from '../rendererShared/fastBounds.js';
 import {concatPandRanges} from '../streetChunks/mergeRanges.ts';
+import {positionsOf} from '../rendererShared/fastBounds.ts';
 
 export interface BatchStats {
   batches: number;
@@ -498,12 +498,12 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
       let vo = 0;
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
-        if (mixed && src.normalized && size === 3) out.set(positionsOf(src), vo * size);
-        else if (mixed && src.normalized) for (let v = 0; v < n; v++) for (let c = 0; c < size; c++) out[(vo + v) * size + c] = src.getComponent(v, c);
+        // Only positions come in two kinds (exactLayoutOf), and those read as floats.
+        if (mixed) out.set(positionsOf(src), vo * size);
         else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
         else {
           const from = src.data.array, stride = src.data.stride;
-          for (let v = 0, i = src.offset, o = vo * size; v < n; v++, i += stride) for (let c = 0; c < size; c++) out[o++] = from[i + c];
+          for (let v = 0, i = src.offset, o = vo * size; v < n; v++, i += stride, o += size) for (let c = 0; c < size; c++) out[o + c] = from[i + c];
         }
         vo += n;
       }
@@ -513,8 +513,7 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
     let vo = 0, io = 0;
     for (const m of meshes) {
       const g = m.geometry, n = g.getAttribute('position').count, idx = g.getIndex();
-      if (idx && !idx.isInterleavedBufferAttribute) { const from = idx.array; for (let i = 0, k = idx.count; i < k; i++) index[io + i] = vo + from[i]; }
-      else if (idx) for (let i = 0; i < idx.count; i++) index[io + i] = vo + idx.getX(i);
+      if (idx) { const from = idx.array; for (let i = 0; i < idx.count; i++) index[io + i] = vo + from[i]; }
       else for (let i = 0; i < n; i++) index[io + i] = vo + i;
       io += idx ? idx.count : n; vo += n;
     }

@@ -12,6 +12,7 @@
  * thread only wraps transferred buffers. Cells arrive nearest first, at most FAR_SHELL_INFLIGHT at a time, and
  * dissolve in over FAR_SHELL_FADE_MS; the resident set is capped by cell count and triangles (farShellBudget).
  */
+import { alignedAttribute } from '../rendererShared/alignedAttribute.js';
 import { CELL_GRID, cellBounds, parseCellKey } from '../world/cellGrid.js';
 export { farPartHidden, nearTileCells, tileBounds } from './farHandover.js';
 import { shellOrigin } from '../world/shellMesh.js';
@@ -188,9 +189,11 @@ export class FarShells {
     if (!scene || !material || !data.indices.length) { this.knownTriangles.set(data.key, 0); return; }
     const [ox, oy] = this.host.origin(data.key), n = data.layers.length;
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(data.positions, 3, false));
-    g.setAttribute('layer', new THREE.BufferAttribute(data.layers, 1, false));
-    g.setAttribute('tint', new THREE.BufferAttribute(data.tints, 4, true));
+    // Released once uploaded (~1.2 MB a cell; nothing reads them again, a lost context fetches the cell anew: contextLost).
+    // `?alignVertices=1`: on 4-byte steps (rendererShared/alignedAttribute.ts).
+    g.setAttribute('position', alignedAttribute(THREE, data.positions, 3, false, true));
+    g.setAttribute('layer', alignedAttribute(THREE, data.layers, 1, false, true));
+    g.setAttribute('tint', alignedAttribute(THREE, data.tints, 4, true, true));
     // The chunk shader's other inputs: white accents, UV 0 (far cells sample each layer's mean: depth fade), drawn.
     // Constant per vertex: one shared pair for every far mesh (uploaded once, grown for a bigger cell).
     const shared = this.sharedAttributes(n);
@@ -198,7 +201,7 @@ export class FarShells {
     g.setAttribute('uv', shared.uv);
     const hidden = new Uint8Array(n);
     g.setAttribute('hidden', new THREE.BufferAttribute(hidden, 1, false));
-    g.setIndex(new THREE.BufferAttribute(data.indices, 1));
+    g.setIndex(alignedAttribute(THREE, data.indices, 1, false, true, false));
     computeBoundingSphereFast(THREE, g, this.fastBounds);
     const clone = this.host.fadeMaterial(0);
     const mesh = new THREE.Mesh(g, clone ?? material);
@@ -344,7 +347,9 @@ export class FarShells {
     this.at = null; this.radiusM = 0;
   }
 
-  /** A new renderer after a context loss: the meshes re-upload on their own; nothing to rebuild. */
+  /** The GL context was lost: every mesh goes (its arrays were released after upload) and the next update fetches them again. */
+  contextLost(): void { this.clear(); this.shared = null; this.host.repaint(); }
+
   stats(): { radiusM: number; cells: number; parts: number; partsShown: number; triangles: number; gpuMB: number; fetchedMB: number; pending: number; failed: number; planned: number } {
     let parts = 0, shown = 0, triangles = 0, bytes = 0;
     for (const r of this.residents.values()) { parts += r.parts.length; shown += r.parts.filter(p => !p.hidden).length; triangles += r.triangles; bytes += r.bytes; }

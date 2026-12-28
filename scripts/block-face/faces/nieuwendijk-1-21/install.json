@@ -3,39 +3,38 @@
  "face": "nieuwendijk-1-21",
  "chunks": [
   {
-   "seq": 205,
+   "seq": 248,
    "entry": {
     "id": "chunk-face-nieuwendijk-1-21",
     "category": "street-survey",
     "name": "face-nieuwendijk-1-21",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nieuwendijk-1-21.glb?asset=4c91953cfdf4aecf",
-    "sha256": "4c91953cfdf4aecfe76e1844881b222b6236cdafe6a308ef73b961531244aedd",
-    "bytes": 366292,
-    "triangles": 12660,
-    "primitives": 61,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nieuwendijk-1-21.glb?asset=9689b54f4cbf2d95",
+    "sha256": "9689b54f4cbf2d9519063b2130dd0aea9b3cd20f88e65c213f427db79f0e1db2",
+    "bytes": 329444,
+    "triangles": 11456,
+    "primitives": 54,
     "instance": {
      "anchor": [
-      4.894977908052914,
-      52.37868869479142
+      4.895003274388177,
+      52.37866773426574
      ],
-     "northOffsetDegrees": 52.3095,
+     "northOffsetDegrees": 52.1073,
      "mirror": false
     },
     "bounds": {
      "min": [
-      -28.91,
+      -26.662,
       0,
-      -23.754
+      -23.812
      ],
      "max": [
-      32.524,
-      14.737,
-      1.623
+      29.674,
+      14.747,
+      1.539
      ]
     },
-    "height": 14.737,
+    "height": 14.747,
     "suppress": [
-     "NL.IMBAG.Pand.0363100012179080",
      "NL.IMBAG.Pand.0363100012179081",
      "NL.IMBAG.Pand.0363100012179082",
      "NL.IMBAG.Pand.0363100012179620",
@@ -47,7 +46,6 @@
      "NL.IMBAG.Pand.0363100012179069"
     ],
     "replaces": [
-     "ordinary-0363100012179080",
      "ordinary-0363100012179081",
      "ordinary-0363100012179082",
      "ordinary-0363100012179620",
@@ -61,38 +59,6 @@
     "footprint": {
      "type": "MultiPolygon",
      "coordinates": [
-      [
-       [
-        [
-         4.8948566,
-         52.3789388
-        ],
-        [
-         4.8947515,
-         52.3789066
-        ],
-        [
-         4.8947518,
-         52.3789063
-        ],
-        [
-         4.8947252,
-         52.3788988
-        ],
-        [
-         4.8947305,
-         52.3788931
-        ],
-        [
-         4.8947701,
-         52.37886
-        ],
-        [
-         4.8948899,
-         52.378898
-        ]
-       ]
-      ],
       [
        [
         [
@@ -325,152 +291,76 @@
     },
     "pands": [
      {
-      "recipeId": "nieuwendijk-179080",
-      "pandId": "0363100012179080",
-      "buildingId": "NL.IMBAG.Pand.0363100012179080",
-      "address": "Nieuwendijk 1",
-      "frontage": {
-       "x0": -28.49,
-       "x1": -23.737,
-       "widthM": 4.753
-      },
-      "bounds": {
-       "min": [
-        -28.91,
-        0,
-        -10.509
-       ],
-       "max": [
-        -22.078,
-        14.004,
-        0.56
-       ]
-      },
-      "triangles": 1255,
-      "ranges": [
-       {
-        "primitive": 0,
-        "firstTriangle": 0,
-        "triangleCount": 60
-       },
-       {
-        "primitive": 1,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 8,
-        "firstTriangle": 0,
-        "triangleCount": 220
-       },
-       {
-        "primitive": 9,
-        "firstTriangle": 0,
-        "triangleCount": 8
-       },
-       {
-        "primitive": 24,
-        "firstTriangle": 0,
-        "triangleCount": 36
-       },
-       {
-        "primitive": 31,
-        "firstTriangle": 0,
-        "triangleCount": 772
-       },
-       {
-        "primitive": 35,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 46,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 55,
-        "firstTriangle": 0,
-        "triangleCount": 112
-       },
-       {
-        "primitive": 56,
-        "firstTriangle": 0,
-        "triangleCount": 8
-       },
-       {
-        "primitive": 57,
-        "firstTriangle": 0,
-        "triangleCount": 3
-       }
-      ]
-     },
-     {
       "recipeId": "nieuwendijk-179081",
       "pandId": "0363100012179081",
       "buildingId": "NL.IMBAG.Pand.0363100012179081",
       "address": "Nieuwendijk 3",
       "frontage": {
-       "x0": -23.737,
-       "x1": -16.493,
-       "widthM": 7.244
+       "x0": -26.636,
+       "x1": -19.394,
+       "widthM": 7.242
       },
       "bounds": {
        "min": [
-        -23.762,
+        -26.662,
         0,
-        -15.575
+        -15.715
        ],
        "max": [
-        -13.829,
-        14.133,
-        0.839
+        -16.679,
+        14.143,
+        0.695
        ]
       },
-      "triangles": 1864,
+      "triangles": 1868,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 60,
+        "firstTriangle": 0,
         "triangleCount": 60
        },
        {
-        "primitive": 7,
+        "primitive": 6,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 17,
+        "primitive": 14,
         "firstTriangle": 0,
-        "triangleCount": 83
+        "triangleCount": 84
        },
        {
-        "primitive": 23,
+        "primitive": 20,
         "firstTriangle": 0,
         "triangleCount": 432
        },
        {
-        "primitive": 40,
+        "primitive": 34,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 45,
+        "primitive": 39,
         "firstTriangle": 0,
         "triangleCount": 940
        },
        {
-        "primitive": 52,
+        "primitive": 45,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 55,
-        "firstTriangle": 112,
+        "primitive": 48,
+        "firstTriangle": 0,
         "triangleCount": 304
        },
        {
-        "primitive": 60,
+        "primitive": 51,
+        "firstTriangle": 0,
+        "triangleCount": 3
+       },
+       {
+        "primitive": 53,
         "firstTriangle": 0,
         "triangleCount": 9
        }
@@ -482,62 +372,62 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179082",
       "address": "Nieuwendijk 5A-5B",
       "frontage": {
-       "x0": -16.493,
-       "x1": -11.135,
-       "widthM": 5.358
+       "x0": -19.394,
+       "x1": -14.037,
+       "widthM": 5.357
       },
       "bounds": {
        "min": [
-        -16.498,
+        -19.399,
         0,
-        -14.5
+        -14.621
        ],
        "max": [
-        -8.633,
-        13.997,
-        1.212
+        -11.487,
+        14.012,
+        1.091
        ]
       },
       "triangles": 930,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 120,
+        "firstTriangle": 60,
         "triangleCount": 60
        },
        {
-        "primitive": 10,
+        "primitive": 7,
         "firstTriangle": 0,
         "triangleCount": 129
        },
        {
-        "primitive": 22,
+        "primitive": 19,
         "firstTriangle": 0,
         "triangleCount": 60
        },
        {
-        "primitive": 41,
+        "primitive": 35,
         "firstTriangle": 0,
         "triangleCount": 544
        },
        {
-        "primitive": 48,
+        "primitive": 41,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 55,
-        "firstTriangle": 416,
+        "primitive": 48,
+        "firstTriangle": 304,
         "triangleCount": 112
        },
        {
-        "primitive": 56,
-        "firstTriangle": 8,
+        "primitive": 49,
+        "firstTriangle": 0,
         "triangleCount": 6
        },
        {
-        "primitive": 57,
-        "firstTriangle": 3,
+        "primitive": 50,
+        "firstTriangle": 0,
         "triangleCount": 7
        }
       ]
@@ -548,72 +438,72 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179620",
       "address": "Nieuwendijk 7A-7C",
       "frontage": {
-       "x0": -11.135,
-       "x1": -6.2,
-       "widthM": 4.934
+       "x0": -14.037,
+       "x1": -9.103,
+       "widthM": 4.933
       },
       "bounds": {
        "min": [
-        -11.149,
+        -14.052,
         0,
-        -14.82
+        -14.922
        ],
        "max": [
-        -3.378,
-        12.159,
-        1.536
+        -6.23,
+        12.172,
+        1.433
        ]
       },
-      "triangles": 1529,
+      "triangles": 1531,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 180,
+        "firstTriangle": 120,
         "triangleCount": 60
        },
        {
-        "primitive": 2,
+        "primitive": 1,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 11,
+        "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 263
+        "triangleCount": 265
        },
        {
-        "primitive": 26,
+        "primitive": 22,
         "firstTriangle": 0,
         "triangleCount": 468
        },
        {
-        "primitive": 37,
+        "primitive": 31,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 42,
+        "primitive": 36,
         "firstTriangle": 0,
         "triangleCount": 588
        },
        {
-        "primitive": 53,
+        "primitive": 46,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 55,
-        "firstTriangle": 528,
+        "primitive": 48,
+        "firstTriangle": 416,
         "triangleCount": 94
        },
        {
-        "primitive": 56,
-        "firstTriangle": 14,
+        "primitive": 49,
+        "firstTriangle": 6,
         "triangleCount": 16
        },
        {
-        "primitive": 57,
-        "firstTriangle": 10,
+        "primitive": 50,
+        "firstTriangle": 7,
         "triangleCount": 4
        }
       ]
@@ -624,68 +514,73 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179078",
       "address": "Nieuwendijk 9A-9E",
       "frontage": {
-       "x0": -6.2,
-       "x1": -0.348,
-       "widthM": 5.852
+       "x0": -9.103,
+       "x1": -3.251,
+       "widthM": 5.853
       },
       "bounds": {
        "min": [
-        -6.2,
+        -9.103,
         0,
-        -19.544
+        -19.624
        ],
        "max": [
-        3.295,
-        14.737,
-        1.623
+        0.458,
+        14.747,
+        1.539
        ]
       },
-      "triangles": 659,
+      "triangles": 673,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 240,
+        "firstTriangle": 180,
         "triangleCount": 60
        },
        {
-        "primitive": 5,
+        "primitive": 4,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 14,
+        "primitive": 11,
         "firstTriangle": 0,
-        "triangleCount": 88
+        "triangleCount": 92
        },
        {
-        "primitive": 28,
+        "primitive": 24,
         "firstTriangle": 0,
         "triangleCount": 36
        },
        {
-        "primitive": 41,
+        "primitive": 35,
         "firstTriangle": 544,
         "triangleCount": 12
        },
        {
-        "primitive": 43,
+        "primitive": 37,
         "firstTriangle": 0,
         "triangleCount": 340
        },
        {
-        "primitive": 54,
+        "primitive": 47,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 55,
-        "firstTriangle": 622,
+        "primitive": 48,
+        "firstTriangle": 510,
         "triangleCount": 88
        },
        {
-        "primitive": 60,
+        "primitive": 51,
+        "firstTriangle": 3,
+        "triangleCount": 7
+       },
+       {
+        "primitive": 53,
         "firstTriangle": 9,
-        "triangleCount": 11
+        "triangleCount": 14
        }
       ]
      },
@@ -695,62 +590,62 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179077",
       "address": "Nieuwendijk 11",
       "frontage": {
-       "x0": -0.348,
-       "x1": 5.835,
-       "widthM": 6.183
+       "x0": -3.251,
+       "x1": 2.933,
+       "widthM": 6.184
       },
       "bounds": {
        "min": [
-        -0.374,
+        -3.276,
         0,
-        -23.754
+        -23.812
        ],
        "max": [
-        10.714,
-        12.91,
-        1.016
+        7.892,
+        12.924,
+        0.95
        ]
       },
-      "triangles": 1566,
+      "triangles": 1570,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 300,
+        "firstTriangle": 240,
         "triangleCount": 60
        },
        {
-        "primitive": 4,
+        "primitive": 3,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 13,
+        "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 195
+        "triangleCount": 194
        },
        {
-        "primitive": 27,
+        "primitive": 23,
         "firstTriangle": 0,
         "triangleCount": 36
        },
        {
-        "primitive": 39,
+        "primitive": 33,
         "firstTriangle": 0,
         "triangleCount": 1092
        },
        {
-        "primitive": 55,
-        "firstTriangle": 710,
+        "primitive": 48,
+        "firstTriangle": 598,
         "triangleCount": 150
        },
        {
-        "primitive": 56,
-        "firstTriangle": 30,
-        "triangleCount": 11
+        "primitive": 49,
+        "firstTriangle": 22,
+        "triangleCount": 16
        },
        {
-        "primitive": 57,
-        "firstTriangle": 14,
+        "primitive": 50,
+        "firstTriangle": 11,
         "triangleCount": 10
        }
       ]
@@ -761,72 +656,72 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179076",
       "address": "Nieuwendijk 13",
       "frontage": {
-       "x0": 5.835,
-       "x1": 11.466,
+       "x0": 2.933,
+       "x1": 8.564,
        "widthM": 5.631
       },
       "bounds": {
        "min": [
-        5.835,
+        2.933,
         0,
-        -17.553
+        -17.591
        ],
        "max": [
-        15.014,
-        13.555,
-        1.312
+        12.17,
+        13.565,
+        1.27
        ]
       },
-      "triangles": 1075,
+      "triangles": 1077,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 360,
+        "firstTriangle": 300,
         "triangleCount": 60
        },
        {
-        "primitive": 3,
+        "primitive": 2,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 12,
+        "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 84
+        "triangleCount": 85
        },
        {
-        "primitive": 25,
+        "primitive": 21,
         "firstTriangle": 0,
         "triangleCount": 396
        },
        {
-        "primitive": 36,
+        "primitive": 30,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 38,
+        "primitive": 32,
         "firstTriangle": 0,
         "triangleCount": 364
        },
        {
-        "primitive": 51,
+        "primitive": 44,
         "firstTriangle": 0,
         "triangleCount": 52
        },
        {
-        "primitive": 55,
-        "firstTriangle": 860,
+        "primitive": 48,
+        "firstTriangle": 748,
         "triangleCount": 76
        },
        {
-        "primitive": 58,
-        "firstTriangle": 0,
-        "triangleCount": 13
+        "primitive": 51,
+        "firstTriangle": 10,
+        "triangleCount": 14
        },
        {
-        "primitive": 60,
-        "firstTriangle": 20,
+        "primitive": 53,
+        "firstTriangle": 23,
         "triangleCount": 6
        }
       ]
@@ -837,66 +732,66 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179075",
       "address": "Nieuwendijk 15",
       "frontage": {
-       "x0": 11.466,
-       "x1": 17.346,
-       "widthM": 5.88
+       "x0": 8.564,
+       "x1": 14.445,
+       "widthM": 5.881
       },
       "bounds": {
        "min": [
-        11.466,
+        8.564,
         0,
-        -19.749
+        -19.766
        ],
        "max": [
-        21.324,
-        14.209,
-        0.401
+        18.488,
+        14.219,
+        0.369
        ]
       },
-      "triangles": 1342,
+      "triangles": 1354,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 420,
+        "firstTriangle": 360,
         "triangleCount": 60
        },
        {
-        "primitive": 6,
+        "primitive": 5,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 16,
+        "primitive": 13,
         "firstTriangle": 0,
         "triangleCount": 80
        },
        {
-        "primitive": 20,
+        "primitive": 17,
         "firstTriangle": 0,
         "triangleCount": 96
        },
        {
-        "primitive": 30,
+        "primitive": 26,
         "firstTriangle": 0,
         "triangleCount": 540
        },
        {
-        "primitive": 33,
+        "primitive": 28,
         "firstTriangle": 0,
         "triangleCount": 60
        },
        {
-        "primitive": 49,
+        "primitive": 42,
         "firstTriangle": 0,
-        "triangleCount": 296
+        "triangleCount": 308
        },
        {
-        "primitive": 55,
-        "firstTriangle": 936,
+        "primitive": 48,
+        "firstTriangle": 824,
         "triangleCount": 186
        },
        {
-        "primitive": 59,
+        "primitive": 52,
         "firstTriangle": 0,
         "triangleCount": 12
        }
@@ -908,56 +803,56 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179070",
       "address": "Nieuwendijk 17A-17E",
       "frontage": {
-       "x0": 17.346,
-       "x1": 23.133,
-       "widthM": 5.787
+       "x0": 14.445,
+       "x1": 20.233,
+       "widthM": 5.788
       },
       "bounds": {
        "min": [
-        17.346,
+        14.445,
         0,
-        -22.076
+        -22.07
        ],
        "max": [
-        28.095,
-        11.749,
-        0.044
+        25.267,
+        11.759,
+        0.034
        ]
       },
       "triangles": 809,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 480,
+        "firstTriangle": 420,
         "triangleCount": 60
        },
        {
-        "primitive": 15,
+        "primitive": 12,
         "firstTriangle": 0,
         "triangleCount": 155
        },
        {
-        "primitive": 29,
+        "primitive": 25,
         "firstTriangle": 0,
         "triangleCount": 36
        },
        {
-        "primitive": 44,
+        "primitive": 38,
         "firstTriangle": 0,
         "triangleCount": 316
        },
        {
-        "primitive": 50,
+        "primitive": 43,
         "firstTriangle": 0,
         "triangleCount": 120
        },
        {
-        "primitive": 55,
-        "firstTriangle": 1122,
+        "primitive": 48,
+        "firstTriangle": 1010,
         "triangleCount": 108
        },
        {
-        "primitive": 59,
+        "primitive": 52,
         "firstTriangle": 12,
         "triangleCount": 14
        }
@@ -969,77 +864,82 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179069",
       "address": "Nieuwendijk 19A-19C",
       "frontage": {
-       "x0": 23.133,
-       "x1": 28.754,
-       "widthM": 5.621
+       "x0": 20.233,
+       "x1": 25.855,
+       "widthM": 5.622
       },
       "bounds": {
        "min": [
-        23.133,
+        20.233,
         0,
-        -20.67
+        -20.644
        ],
        "max": [
-        32.524,
-        12.03,
-        -0.112
+        29.674,
+        12.04,
+        -0.103
        ]
       },
-      "triangles": 1631,
+      "triangles": 1644,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 540,
+        "firstTriangle": 480,
         "triangleCount": 60
        },
        {
-        "primitive": 18,
+        "primitive": 15,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 19,
+        "primitive": 16,
         "firstTriangle": 0,
-        "triangleCount": 111
+        "triangleCount": 115
        },
        {
-        "primitive": 21,
+        "primitive": 18,
         "firstTriangle": 0,
         "triangleCount": 588
        },
        {
-        "primitive": 32,
+        "primitive": 27,
         "firstTriangle": 0,
         "triangleCount": 532
        },
        {
-        "primitive": 34,
+        "primitive": 29,
         "firstTriangle": 0,
         "triangleCount": 60
        },
        {
-        "primitive": 47,
+        "primitive": 40,
         "firstTriangle": 0,
         "triangleCount": 40
        },
        {
-        "primitive": 55,
-        "firstTriangle": 1230,
+        "primitive": 48,
+        "firstTriangle": 1118,
         "triangleCount": 196
        },
        {
-        "primitive": 60,
-        "firstTriangle": 26,
+        "primitive": 51,
+        "firstTriangle": 24,
+        "triangleCount": 9
+       },
+       {
+        "primitive": 53,
+        "firstTriangle": 29,
         "triangleCount": 32
        }
       ]
      }
     ],
     "lod2": {
-     "sourceHash": "4c91953cfdf4aecf",
+     "sourceHash": "9689b54f4cbf2d95",
      "buildVersion": 4,
-     "bytes": 58016,
-     "triangles": 1497
+     "bytes": 54948,
+     "triangles": 1458
     }
    }
   }

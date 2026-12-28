@@ -41,8 +41,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -125,6 +128,12 @@
     "options.controls.steerHint": "Left and right turn the vehicle",
     "options.controls.point": "Point",
     "options.controls.pointHint": "Push the way you want to go",
+    "options.light": "Light",
+    "options.light.day": "Bright",
+    "options.light.golden": "Golden hour",
+    "options.light.night": "Night",
+    "options.lightGloss": "Golden hour has a low sun and warm rooms; at night the street lamps are lit",
+    "options.lightGlossLive": "Another light starts with your next ride",
     "options.answers": "Answers",
     "options.answers.choose": "Choose",
     "options.answers.chooseHint": "Pick from a few names",
@@ -251,8 +260,6 @@
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
     "hud.rideTo": "Ride to",
-    "hud.rideToDue": "Ride to a street you have met",
-    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "Lap {current} / {total}",
     "hud.complete": "{percent}% complete",
@@ -732,6 +739,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -816,7 +824,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -903,6 +911,12 @@
     "delivery.door.2": "\u201COliebollen! The kids have been at the window all morning.\u201D",
     "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
     "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
+    "delivery.nextBag": "Next bag",
+    "delivery.lastBag": "Finish the shift",
+    "delivery.hello.1": "Thank you!",
+    "delivery.hello.2": "Lovely, they smell good!",
+    "delivery.hello.3": "There they are!",
+    "delivery.hello.4": "Just in time!",
     "delivery.door.sign": "On your sign wall",
     "delivery.shift.header": "Basket empty",
     "delivery.shift.place": "Every bag delivered",
@@ -940,8 +954,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -1024,6 +1041,12 @@
     "options.controls.steerHint": "Links en rechts draaien het voertuig",
     "options.controls.point": "Richten",
     "options.controls.pointHint": "Duw naar waar je heen wilt",
+    "options.light": "Licht",
+    "options.light.day": "Helder",
+    "options.light.golden": "Gouden uur",
+    "options.light.night": "Nacht",
+    "options.lightGloss": "Gouden uur heeft een lage zon en warme kamers; \u2019s nachts branden de lantaarns",
+    "options.lightGlossLive": "Ander licht begint bij je volgende rit",
     "options.answers": "Antwoorden",
     "options.answers.choose": "Kiezen",
     "options.answers.chooseHint": "Kies uit een paar namen",
@@ -1150,8 +1173,6 @@
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
     "hud.rideTo": "Rijd naar",
-    "hud.rideToDue": "Rijd naar een straat die je al kent",
-    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "Ronde {current} / {total}",
     "hud.complete": "{percent}% voltooid",
@@ -1631,6 +1652,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -1715,7 +1737,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -1800,6 +1822,12 @@
     "delivery.door.2": "\u201COliebollen! De kinderen staan al de hele ochtend voor het raam.\u201D",
     "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
     "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
+    "delivery.nextBag": "Volgende zak",
+    "delivery.lastBag": "Klaar voor vandaag",
+    "delivery.hello.1": "Dank je wel!",
+    "delivery.hello.2": "Heerlijk, wat ruiken ze goed!",
+    "delivery.hello.3": "Daar zijn ze!",
+    "delivery.hello.4": "Precies op tijd!",
     "delivery.door.sign": "Aan je bordenmuur",
     "delivery.shift.header": "Mand leeg",
     "delivery.shift.place": "Alle zakken bezorgd",
@@ -2117,11 +2145,28 @@
     ));
     return change > ROUTE_QUIZ_TURN_RADIANS ? t("ride.context.turn") : t("ride.context.nameChanged");
   }
+  function headingAlongRoad(heading, roadAngle) {
+    if (roadAngle == null) return heading;
+    return Math.cos(heading - roadAngle) >= 0 ? roadAngle : roadAngle + Math.PI;
+  }
   function headingOffRoad(playerAngle, roadAngle) {
     let difference = Math.abs(playerAngle - roadAngle) % Math.PI;
     if (difference > Math.PI / 2) difference = Math.PI - difference;
     return difference;
   }
+
+  // src/canalRecall/game/rideHud.ts
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
 
   // src/canalRecall/game/modes.ts
   function isCar(mode) {
@@ -2198,6 +2243,10 @@
 
   // src/canalRecall/routing/cycleTrack.ts
   var CYCLE_TRACK_ANSWER_MULTIPLIER = 1.1;
+
+  // src/canalRecall/ownMap/frame.ts
+  var ORIGIN = { lng: 4.9, lat: 52.37 };
+  var KX = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
 
   // src/canalRecall/game/cities.ts
   var AMSTERDAM_POIS = [
@@ -2332,12 +2381,11 @@
       cityId: DEFAULT_CITY_ID,
       difficulty: "medium",
       ...DIFFICULTY_PRESETS.medium,
-      // Boat and Chase are the product start (2026-10-22, user's call; cockpit
-      // is retired and the setup View row offers the 2D and 3D views). Ride
-      // review R2-9 (#302) argued for a bike start; the user decided on
-      // 2026-11-09 (#306): "boat is more fun somehow". The boat stays the
-      // first ride; R2-9 is dropped for good.
-      travelMode: "boat",
+      // Chase is the product start (2026-10-22; cockpit is retired and the
+      // setup View row offers the 2D and 3D views). A new rider starts on the
+      // bike: David's choice of 2026-12-22 for the teach-first rides, in place
+      // of the boat he chose on 2026-11-09 (#306).
+      travelMode: "car",
       controlMode: defaultControlMode(),
       viewMode: "chase",
       themeMode: "clean",
@@ -2345,6 +2393,7 @@
       homeAddress: "",
       trees: true,
       distanceHaze: true,
+      light: "day",
       perfHud: false,
       fullFrameRate: false,
       landmarkQuiz: false,
@@ -2620,7 +2669,7 @@
       const points = index.segments[segIdx].points;
       span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
     } else {
-      const connector = index.connectors[-1 - code];
+      const connector = index.connectors.at(-1 - code);
       span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
     }
     index.spanCache[id] = span;
@@ -2979,7 +3028,7 @@
   }
 
   // src/canalRecall/game/teachFirst.ts
-  var TEACH_FIRST_DEFAULT = false;
+  var TEACH_FIRST_DEFAULT = true;
   var TEACH_FIRST_SESSION_KEY = "canalRecall.teachFirst";
   function teachFirstEnabled(search, tab = null) {
     let kept = null;
@@ -3164,9 +3213,9 @@
   };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",
@@ -3267,7 +3316,7 @@
   }
 
   // src/canalRecall/game/junctionCall.ts
-  var JUNCTION_CALLS_DEFAULT = false;
+  var JUNCTION_CALLS_DEFAULT = true;
   function junctionCallsEnabled(search) {
     return queryFlag(search, "calls", JUNCTION_CALLS_DEFAULT);
   }
@@ -3868,7 +3917,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
      * A street the rider has never met anywhere in the city (no shown, passed,
      * asked or answered record) is taught, not asked: its sign shows on the plaque
      * and it is filed as exposure. It is asked from the second meeting on, once
-     * the exposure's first interval has passed. Behind `?teach=1` (teachFirst.ts).
+     * the exposure's first interval has passed. `?teach=0` turns it off (teachFirst.ts).
      * Not in a delivery round, which asks nothing, nor without a review store.
      */
     _teachesFirstMeeting(name) {
@@ -3887,10 +3936,6 @@ Learned names, exploration collection, personal bests, route settings and the ho
       let met = memo.get(name);
       if (met === void 0) memo.set(name, met = !!this.recall?.hasMet?.(name, this.cityId || "amsterdam"));
       return met;
-    }
-    /** Whether the teach-first rules are on for this page (game-route.js reads it when it picks a ride). */
-    _teachFirstOn() {
-      return teachOn();
     }
     /**
      * Set up teach first for the ride about to start; the last question state `_setupRace` touches. Decides
@@ -3982,10 +4027,9 @@ Learned names, exploration collection, personal bests, route settings and the ho
       this._secondChance = { name, afterIndex: at[hit], path };
       return true;
     }
-    /** The destination as the comeback line names it; a held-back review stop is "the end of the ride". */
+    /** The destination as the comeback line names it, or "the end of the ride" when it has no name. */
     _secondChancePlace() {
-      const to = this.routeTo;
-      return to?.name && !to.reviewStop ? to.name : t("ride.secondChance.end");
+      return this.routeTo?.name || t("ride.secondChance.end");
     }
     /** On the planned route past the second meeting's start, on the missed street: ask it again. */
     _armSecondChance(name) {
@@ -4115,7 +4159,9 @@ Learned names, exploration collection, personal bests, route settings and the ho
       }
       const heading = this.player.angle;
       const name = this._routeQuestionRoadName(heading);
-      if (name && name === this.quizCurrentName) this._quizCorridorHeading = heading;
+      if (name && name === this.quizCurrentName) {
+        this._quizCorridorHeading = headingAlongRoad(heading, this.track.getNearestRoad(this.player.x, this.player.y, heading)?.angle);
+      }
       if (name && name !== this.quizCurrentName) this._armSecondChance(name);
       const interesting = !!name && name !== this.quizCurrentName;
       const nearestRoad = interesting ? this.track.getNearestRoad(this.player.x, this.player.y, heading) : null;
@@ -4224,7 +4270,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
           transit: isTransit(this.travelMode),
           hadCorridor: !!this.quizCurrentName,
           corridorHeading: this._quizCorridorHeading ?? null,
-          heading: this.player.angle
+          heading: headingAlongRoad(heading, nearestRoad?.angle)
         }),
         choices: routeBridge && bridgeAlternatives.length >= 2 ? [decision.name, ...bridgeAlternatives] : lineChoices,
         segmentIndex: quizRoad ? quizRoad.segIdx : -1,
@@ -5047,7 +5093,7 @@ Learned names, exploration collection, personal bests, route settings and the ho
         this.quizFeedback = "";
         if (typeof this._reclaimKeyboardFocus === "function") this._reclaimKeyboardFocus();
         else this.canvas.focus();
-        if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true);
+        if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true, rideHudOn());
         else if (learnedBridge) this._showStreetKnowledge(learnedBridge, "bridge", true);
         else if (learnedWater) this._showStreetKnowledge(learnedWater, "water", true);
       }, correct ? ANSWER_HOLD_CORRECT : ANSWER_HOLD_WRONG);

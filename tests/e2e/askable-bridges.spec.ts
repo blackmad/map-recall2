@@ -130,7 +130,7 @@ test('at hard the Noordsche Compagniebrug is asked as a bridge, on the deck, and
   test.skip(testInfo.project.name !== 'desktop', 'pure simulation; one project is enough');
   test.setTimeout(180_000);
   await serveStagedBridges(page);
-  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000 });
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', playerTimeoutMs: 90_000, metBefore: true });
   const askable = await page.evaluate(() => (window as any).canalRecallGame.bridges
     .some((bridge: { name: string }) => bridge.name === 'Noordsche Compagniebrug'));
   expect(askable, 'the Noordsche Compagniebrug is in the bridge set').toBe(true);

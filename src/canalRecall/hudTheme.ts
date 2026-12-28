@@ -99,11 +99,21 @@ export const paperTheme = {
  *  blue skin over a light map. Paper sits naturally on the CARTO basemap;
  *  copper is the single accent (distance, streak, selected), and the finish
  *  arrow stays copper so it reads as "go there". */
+/** The riding screen's plates (DESIGN.md, "The riding screen"): the city's own signs, and the yellow card of a fact. */
+export const plateTheme = {
+  /** The round direction signs, a lighter blue than the street-name plates, as on the street. */
+  blue: '#0a4da2',
+  /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
+  red: '#b23a3a',
+  yellow: '#ffe27a',
+  black: '#111111',
+} as const;
+
 export const hudSurface = {
   /** Always-on readouts sitting directly on the map. */
-  card: 'rgba(251,248,242,0.9)',
+  card: 'rgba(255,255,255,0.94)',
   /** Cards you stop and read: the trivia card, the postcard. */
-  cardSolid: 'rgba(251,248,242,0.97)',
+  cardSolid: '#ffffff',
   /** Hairline border. */
   border: 'rgba(31,28,23,0.14)',
   borderStrong: 'rgba(180,104,44,0.6)',

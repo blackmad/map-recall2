@@ -1,0 +1,36 @@
+{
+ "id": "emilie-knappertstraat-49",
+ "name": "Emilie Knappertstraat 49",
+ "heightMetres": 4.6,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1968,
+ "surveyedSource": "BAG pand 0363100012124248 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012124248 Emilie Knappertstraat 49 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#5b413b",
+  "stone": "#b3aea1",
+  "concrete": "#8b9296",
+  "green": "#1c3a33",
+  "white": "#cdc8bb",
+  "dark": "#4e5559",
+  "glass": "#7f8078",
+  "slate": "#6a6a64",
+  "pink": "#4b4742",
+  "blue": "#24376b"
+ },
+ "attribution": {
+  "title": "Emilie Knappertstraat 49",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.829129,
+  52.349405
+ ]
+}

@@ -1,0 +1,17 @@
+k112 k113 k116 k117 k118: 5 of 5 in 478 s {"input_tokens":20299,"output_tokens":45338,"thinking_tokens":43471,"cache_read_tokens":14212,"total_tokens":65637}
+k126-1 k14 k143 k144-1 k157: failed, Error: exit 3: s; returning partial output
+error: print timeout after 8m0s with the turn still in progress; the response is partial
+AGY_ERROR: {"short_error":"print timeout after 8m0s with the turn still in progress; the response is partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"p
+k184 k185 k189 k192-1 k208: 5 of 5 in 814 s {"input_tokens":24447,"output_tokens":27156,"thinking_tokens":25676,"cache_read_tokens":50833,"total_tokens":51603}
+k16 k161-1 k161-2 k180 k182: failed, Error: exit 3: s; returning partial output
+error: print timeout after 8m0s with the turn still in progress; the response is partial
+AGY_ERROR: {"short_error":"print timeout after 8m0s with the turn still in progress; the response is partial","status":"DEADLINE_EXCEEDED","retryable":false,"reason":"p
+k227 k244-1 k265-2 k265-3 k274: 5 of 5 in 288 s {"input_tokens":20304,"output_tokens":14658,"thinking_tokens":13443,"cache_read_tokens":14222,"total_tokens":34962}
+k284 k288 k293-1 k32-3 k32-4: 5 of 5 in 238 s {"input_tokens":20323,"output_tokens":22737,"thinking_tokens":21392,"cache_read_tokens":14217,"total_tokens":43060}
+k326b-1 k326b-2 k33 k335 k337: 5 of 5 in 275 s {"input_tokens":20337,"output_tokens":28026,"thinking_tokens":25632,"cache_read_tokens":14214,"total_tokens":48363}
+k339 k341 k354 k358 k362: 5 of 5 in 351 s {"input_tokens":20425,"output_tokens":31828,"thinking_tokens":30490,"cache_read_tokens":14219,"total_tokens":52253}
+k372 k45 k5 k51 k55: 5 of 5 in 241 s {"input_tokens":20309,"output_tokens":22583,"thinking_tokens":20628,"cache_read_tokens":14206,"total_tokens":42892}
+k56-2 k64 k65 k68 k69-2: 5 of 5 in 288 s {"input_tokens":20320,"output_tokens":27475,"thinking_tokens":25207,"cache_read_tokens":14209,"total_tokens":47795}
+k69b-1 k7-1 k7-2 k72 k79: 5 of 5 in 222 s {"input_tokens":8228,"output_tokens":21265,"thinking_tokens":19226,"cache_read_tokens":26365,"total_tokens":29493}
+k7b-1 k7b-3 k89-3 k90 k96: 5 of 5 in 230 s {"input_tokens":20390,"output_tokens":25879,"thinking_tokens":24385,"cache_read_tokens":14214,"total_tokens":46269}
+50 photos answered

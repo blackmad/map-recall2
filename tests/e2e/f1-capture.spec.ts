@@ -22,7 +22,7 @@ test('landing', async ({ page }, info) => {
 test('free ride plaque', async ({ page }, info) => {
   test.setTimeout(180_000);
   await page.route(/3dbag|cesium3dtiles/i, route => route.abort());
-  await page.goto('/canal-drive/?ride=free');
+  await page.goto('/canal-drive/?ride=free&travel=car');
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame?.state), { timeout: 120_000 }).toBe(4);
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;

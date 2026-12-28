@@ -45,6 +45,7 @@
         "firebase.json",
         "**/.*",
         "**/node_modules/**",
+        "building-types/*.glb",
         "data/extracts/amsterdam/bag-facts/**",
         "data/extracts/amsterdam/open-ground-v1/**",
         "data/extracts/amsterdam/street-furniture/tiles/**",

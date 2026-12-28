@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { packIds } from '../../src/canalRecall/look/packedIds.ts';
 import { PANE_CELLS, paneCellsOf, statedPanes } from '../../src/canalRecall/look/smallPanes.ts';
-import { READ_FRONTS_FILE, isReadFrontsTable, type ReadFront, type ReadFrontsTable } from '../../src/canalRecall/houseLine/readFronts.ts';
+import { READ_FRONTS_FILE, READ_GABLES, isReadFrontsTable, type ReadFront, type ReadFrontsTable } from '../../src/canalRecall/houseLine/readFronts.ts';
 
 const DIRS = ['answers-v43-crop', 'ring-20261114/answers'].map(d => path.join('artifacts/describer-d1', d));
 const PUBLISHED = path.join('public/data/extracts/amsterdam', READ_FRONTS_FILE);
@@ -45,11 +45,13 @@ for (const dir of SPEC_DIRS) for (const file of fs.readdirSync(dir).filter(f => 
 // Carving: houses with a neck or bell gable whose register text names it, and the attics seen on a photo.
 const facts = (JSON.parse(fs.readFileSync(path.join('public/data/extracts/amsterdam', 'monument-facts.json'), 'utf8')) as { buildings: Record<string, { gable?: string; elements?: Array<{ key: string }> }> }).buildings;
 const CARVED = new Set(['sculpture', 'claws', 'festoons', 'crownCornice']);
+const seen = JSON.parse(fs.readFileSync('scripts/look/gables-seen.json', 'utf8')) as { gables: Record<string, string>; rich: string[]; crest: string[] };
 /** Prinsengracht 126: David's photo of 25 December 2026. */
-const CREST_SEEN = ['0363100012174969'];
+const CREST_SEEN = ['0363100012174969', ...seen.crest];
 const rich = Object.entries(facts).filter(([, f]) => ['neck', 'bell', 'raisedNeck'].includes(f.gable ?? '') && f.elements?.some(e => CARVED.has(e.key))).map(([id]) => id.slice(-16)).filter(id => id.startsWith('0363'));
 /** Neck and bell gables whose crest a photo shows and the register leaves out: Prinsengracht 122. */
-const RICH_SEEN = ['0363100012174776'];
+const RICH_SEEN = ['0363100012174776', ...seen.rich];
+const gables = Object.fromEntries(READ_GABLES.map(shape => [shape, packIds(Object.keys(seen.gables).filter(id => seen.gables[id] === shape))]));
 const carving = { rich: packIds([...new Set([...rich, ...RICH_SEEN])]), crest: packIds(CREST_SEEN) };
 // Panes counted on a photo (pane-counts.json), by the cell that shows them.
 const counts = Object.entries((JSON.parse(fs.readFileSync('scripts/look/pane-counts.json', 'utf8')) as { panes: Record<string, number[]> }).panes);
@@ -63,7 +65,7 @@ console.log(`panes counted: ${Object.entries(counted).map(([c, l]) => `${c} ${l.
 const rows = isReadFrontsTable(old) ? old.rows : undefined;
 // So do the end walls read by scripts/postwar-fronts/end-wall-reads.ts.
 const ends = isReadFrontsTable(old) ? old.ends : undefined;
-const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), ...(ends ? { ends } : {}), carving, panes: panesTable, panesHigh, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas; post-war fronts read by eye', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
+const table: ReadFrontsTable = { version: 1, ...(rows ? { rows } : {}), ...(ends ? { ends } : {}), carving, gables, panes: panesTable, panesHigh, source: 'scripts/look/build-read-fronts.ts: describer v4.3 (opus) on street panoramas; post-war fronts read by eye', ids: Object.fromEntries(Object.entries(ids).sort(([p], [q]) => (p < q ? -1 : 1))) };
 const out = `artifacts/read-fronts/${READ_FRONTS_FILE}`;
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(table));

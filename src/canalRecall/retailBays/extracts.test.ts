@@ -68,13 +68,15 @@ export const BAKED_SHOPFRONT_HOUSES_CEILING = 5;
 test('installed per-house recipe shops still baking a plain shopfront stay under the ceiling', () => {
   const shops = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };
   const models = (read('public/canal-drive/ordinary-buildings-data/catalogue.json') as { models: Array<{ source?: string; recipe?: { id?: string } }> }).models;
+  // A house whose row model draws its live shop bakes nothing anybody sees.
+  const { bays } = read('public/data/extracts/amsterdam/retail-bays.json') as RetailBaysExtract;
   let n = 0;
   for (const m of models) {
     if (m.source !== 'building-recipes' || !m.recipe?.id) continue;
     const f = path.join(ROOT, 'scripts/building-recipes/houses', m.recipe.id, 'intent.json');
     if (!fs.existsSync(f)) continue;
     const intent = JSON.parse(fs.readFileSync(f, 'utf8')) as { pandId?: string; fronts?: Array<{ shopfront?: unknown }> };
-    if (intent.pandId && shops.buildings[`NL.IMBAG.Pand.${intent.pandId}`] && intent.fronts?.some(fr => fr.shopfront)) n++;
+    if (intent.pandId && !bays[intent.pandId]?.some(b => b.mode === 'open') && shops.buildings[`NL.IMBAG.Pand.${intent.pandId}`] && intent.fronts?.some(fr => fr.shopfront)) n++;
   }
   assert.ok(n <= BAKED_SHOPFRONT_HOUSES_CEILING, `${n} > ${BAKED_SHOPFRONT_HOUSES_CEILING}`);
 });

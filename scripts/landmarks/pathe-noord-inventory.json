@@ -1,0 +1,230 @@
+{
+ "schemaVersion": 1,
+ "id": "pathe-noord",
+ "pand": "0363100012249726",
+ "brief": "scripts/landmarks/pathe-noord-brief.md",
+ "signature": [
+  "pn-front",
+  "pn-boxes",
+  "pn-sign"
+ ],
+ "walls": [
+  {
+   "tag": "w01-128",
+   "bearing": 128,
+   "lengthM": 75.5,
+   "centre": [
+    4.93515,
+    52.4007765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pn-poster",
+     "kind": "other",
+     "where": "film poster on blind panels",
+     "approxSizeM": [
+      16,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-10-01_01770",
+     "how": "walls and boxes in pathe-noord-builder.ts"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-38",
+   "bearing": 38,
+   "lengthM": 64.6,
+   "centre": [
+    4.934943,
+    52.4013915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pn-long-box",
+     "kind": "other",
+     "where": "a white box of 29 m with a window band, Pathe sign",
+     "approxSizeM": [
+      29,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-54-10_00583",
+     "how": "walls and boxes in pathe-noord-builder.ts"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-308",
+   "bearing": 308,
+   "lengthM": 56.7,
+   "centre": [
+    4.934313,
+    52.401369
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pn-boxes-nw",
+     "kind": "other",
+     "where": "two white window boxes in the panels, one along the dark brick",
+     "approxSizeM": [
+      12,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-54-10_00026",
+     "how": "walls and boxes in pathe-noord-builder.ts"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-241",
+   "bearing": 241,
+   "lengthM": 45.3,
+   "centre": [
+    4.9343845,
+    52.400838
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_13-54-10_00014",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "pn-front",
+     "kind": "other",
+     "where": "ten glass bays between brick piers on white feet",
+     "approxSizeM": [
+      45,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-54-10_00015",
+     "how": "walls and boxes in pathe-noord-builder.ts"
+    }
+   ]
+  },
+  {
+   "tag": "w05-218",
+   "bearing": 218,
+   "lengthM": 22.1,
+   "centre": [
+    4.9346805,
+    52.40057
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pn-sign",
+     "kind": "lettering",
+     "where": "Pathe sign on a yellow balloon and De Beren",
+     "approxSizeM": [
+      7,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-54-10_00004",
+     "how": "walls and boxes in pathe-noord-builder.ts"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-38",
+   "bearing": 38,
+   "lengthM": 20.9,
+   "centre": [
+    4.9353695,
+    52.4011015
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pn-bays",
+     "kind": "other",
+     "where": "three brick bays under panels",
+     "approxSizeM": [
+      21,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-54-10_00588",
+     "how": "walls and boxes in pathe-noord-builder.ts"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-241",
+   "bearing": 241,
+   "lengthM": 20.3,
+   "centre": [
+    4.9341295,
+    52.4010885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "pn-boxes",
+     "kind": "other",
+     "where": "white boxes round the windows of the dark corner",
+     "approxSizeM": [
+      10,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_13-54-10_00015",
+     "how": "walls and boxes in pathe-noord-builder.ts"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-128",
+   "bearing": 128,
+   "lengthM": 7.6,
+   "centre": [
+    4.9352825,
+    52.401186
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

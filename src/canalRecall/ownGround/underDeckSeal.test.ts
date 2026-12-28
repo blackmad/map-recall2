@@ -7,7 +7,8 @@ import { gunzipSync } from 'node:zlib';
 import type { MeshArrays } from './drape.js';
 import { buildCell, layersAt } from './groundCell.js';
 import { GroundStore, toLocal } from './groundStore.js';
-import { dropCliffs, sealUnderDeck, SINK_M } from './underDeckSeal.js';
+import { STEEP_DEG } from './groundSurvey.js';
+import { CRUMB_DEG, dropCliffs, sealUnderDeck, SINK_M } from './underDeckSeal.js';
 
 const flat = (pos: number[], idx: number[]): MeshArrays => ({ positions: pos, uvs: new Array(pos.length / 3 * 2).fill(0), indices: idx });
 
@@ -31,6 +32,18 @@ test('a street triangle hung from the deck to the ground goes, a ramp stays', ()
 test('a cliff goes whole, with the short steep pieces joined to it', () => {
   const built: Record<string, MeshArrays | undefined> = { cycle: flat([0, 0, 0, 1, 0, 0, 0, 0.2, 4, 1, 0.2, 4, 0.5, 0.15, 3], [0, 1, 4, 2, 4, 3]) };
   assert.equal(dropCliffs(built, () => true), 2);
+});
+
+test('what a cliff leaves goes when it hangs in the air, and stays where it lies on the ground', () => {
+  // A cliff at x 0 to 0.5 from 4 m down to the street, with a metre of footway at its foot and one at its top.
+  const paving = () => ({ paving: flat([0, 0, 4, 0.5, 0, 0, 0, 1, 4, 1.5, 0, 0, 0.5, 1, 0, -1, 0, 4, -1, 1, 4], [0, 1, 2, 1, 3, 4, 5, 0, 2]) }) as Record<string, MeshArrays | undefined>;
+  const before = paving(); dropCliffs(before, () => true);
+  assert.equal(before.paving!.indices.length, 0, 'without the ground everything went');
+  const now = paving(); assert.equal(dropCliffs(now, () => true, undefined, () => 0), 2);
+  assert.deepEqual(Array.from(now.paving!.indices), [1, 3, 4]);
+  // On a bank it is the cliff's own foot, though it lies on the ground: it goes.
+  const bank = paving(); assert.equal(dropCliffs({ paving: { ...bank.paving!, positions: Array.from(bank.paving!.positions, (v, i) => i === 11 ? -0.3 : v) } }, () => true, undefined, x => x > 1 ? -0.3 : 0), 3);
+  assert.equal(CRUMB_DEG, STEEP_DEG);
 });
 
 test('the Westerdokskade path is red and whole from the Westerdok to the Korte Prinsengracht', { timeout: 240_000 }, async () => {

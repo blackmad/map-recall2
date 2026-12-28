@@ -34,7 +34,9 @@ export interface RuntimeInstance {
   alsoSuppress?: string[];
 }
 
-export interface Nominal { L0: number; W0: number; E0: number; R0?: number }
+export interface Nominal { L0: number; W0: number; E0: number; R0?: number;
+  /** What the far form shows on its walls: [wall (0 front, 1 right, -1 left as the viewer sees the front), 0 glass or 1 white, middle along the wall, width, foot, top]. */
+  far?: [number, number, number, number, number, number][] }
 
 const EARTH_CIRCUMFERENCE = 2 * Math.PI * 6378137;
 /** Mercator 0..1 coordinates, the same as maplibregl.MercatorCoordinate.fromLngLat. */
@@ -86,9 +88,10 @@ export function suppressionIds(instances: readonly RuntimeInstance[]): string[] 
 
 /** Far LOD geometry: wall box plus gable prism (ridge along x) or flat slab; metre UVs like the unit mesh. */
 export interface RawMesh { positions: number[]; normals: number[]; uvs: number[]; index: number[] }
-export function farMassing(n: Nominal): {walls: RawMesh; roof: RawMesh} {
+export function farMassing(n: Nominal): {walls: RawMesh; roof: RawMesh; glass: RawMesh; white: RawMesh} {
   const hl = n.L0 / 2, hw = n.W0 / 2, e = n.E0;
   const walls: RawMesh = {positions: [], normals: [], uvs: [], index: []}, roof: RawMesh = {positions: [], normals: [], uvs: [], index: []};
+  const glass: RawMesh = {positions: [], normals: [], uvs: [], index: []}, white: RawMesh = {positions: [], normals: [], uvs: [], index: []};
   const quad = (m: RawMesh, a: number[], b: number[], c: number[], d: number[], normal: number[], uv: (p: number[]) => [number, number]) => {
     const base = m.positions.length / 3;
     for (const p of [a, b, c, d]) { m.positions.push(...p); m.normals.push(...normal); m.uvs.push(...uv(p)); }
@@ -113,7 +116,13 @@ export function farMassing(n: Nominal): {walls: RawMesh; roof: RawMesh} {
     };
     gable(hl, 1, false); gable(-hl, -1, true);
   }
-  return {walls, roof};
+  // Windows and white courses lie just before the wall, the glass before the white (its frame).
+  for (const [side, kind, t, w, y0, y1] of n.far ?? []) {
+    const m = kind ? white : glass, o = kind ? 0.05 : 0.1, a = t - w / 2, z = t + w / 2;
+    if (!side) quad(m, [a, y0, hw + o], [z, y0, hw + o], [z, y1, hw + o], [a, y1, hw + o], [0, 0, 1], uvXY);
+    else { const x = side * (hl + o), [p, q] = side > 0 ? [-a, -z] : [-z, -a]; quad(m, [x, y0, p], [x, y0, q], [x, y1, q], [x, y1, p], [side, 0, 0], uvZY); }
+  }
+  return {walls, roof, glass, white};
 }
 
 export interface Partition { near: number[]; far: number[]; culled: number }
@@ -360,7 +369,7 @@ export function instancedMaterial(THREE: any, material: any, cache: Map<any, any
   return m;
 }
 
-const WALL_SLOTS = new Set(['brick', 'stucco', 'stone']), ROOF_SLOTS = new Set(['roofTile', 'slate', 'bitumen']);
+const WALL_SLOTS = new Set(['brick', 'stucco', 'stone']), ROOF_SLOTS = new Set(['roofTile', 'slate', 'bitumen']), GLASS_SLOTS = new Set(['glass']), WHITE_SLOTS = new Set(['paint']);
 
 export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly RuntimeInstance[]): Promise<BuildingTypesArea> {
   const {THREE} = deps, nearM = deps.nearMetres ?? NEAR_METRES, cullM = deps.cullMetres ?? CULL_METRES;
@@ -481,13 +490,13 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
       // Far LOD from the unit's nominal size: wall box + roof in the unit's own wall and roof materials, one draw.
       const slotOf = (m: any) => (isCity(m.material) ? m.userData?.citySlot?.slot : m.material?.userData?.materialSlot);
       const pick = (slots: Set<string>) => meshes.filter(m => mergeable(m.material) && slots.has(slotOf(m))).sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count)[0];
-      const wall = pick(WALL_SLOTS), roofMesh = pick(ROOF_SLOTS), raw = farMassing(nominal);
+      const wall = pick(WALL_SLOTS), roofMesh = pick(ROOF_SLOTS), glassMesh = pick(GLASS_SLOTS), whiteMesh = pick(WHITE_SLOTS), raw = farMassing(nominal);
       if (!wall) {
         // Not mergeable (the shared frame's lit recipe look is MeshLambertMaterial): the far box still draws, one
         // instanced mesh each for walls and roof in the unit's own wall/roof material, so a far instance is never a hole.
         const own = (slots: Set<string>) => meshes.filter(m => slots.has(m.material?.userData?.materialSlot)).sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count)[0];
-        const ownWall = own(WALL_SLOTS), ownRoof = own(ROOF_SLOTS) ?? ownWall;
-        for (const [source, data, part] of [[ownWall, raw.walls, 'walls'], [ownRoof, raw.roof, 'roof']] as const) {
+        const ownWall = own(WALL_SLOTS), ownRoof = own(ROOF_SLOTS) ?? ownWall, ownGlass = own(GLASS_SLOTS), ownWhite = own(WHITE_SLOTS);
+        for (const [source, data, part] of [[ownWall, raw.walls, 'walls'], [ownRoof, raw.roof, 'roof'], [ownGlass, raw.glass, 'glass'], [ownWhite, raw.white, 'white']] as const) {
           if (!source || !data.index.length) continue;
           const g = new THREE.BufferGeometry();
           g.setAttribute('position', new THREE.Float32BufferAttribute(data.positions, 3));
@@ -501,7 +510,7 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
           group.add(mesh);
         }
       }
-      for (const [source, data] of [[wall, raw.walls], [roofMesh, raw.roof]] as const) {
+      for (const [source, data] of [[wall, raw.walls], [roofMesh, raw.roof], [glassMesh, raw.glass], [whiteMesh, raw.white]] as const) {
         if (!source || !data.index.length) continue;
         const side = source.material.side;
         sources.set(side, source.material);

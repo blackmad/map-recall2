@@ -6,7 +6,6 @@
   "0363100012179456",
   "0363100012179455",
   "0363100012179387",
-  "0363100012168046",
   "0363100012168180",
   "0363100012168179",
   "0363100012168181"
@@ -209,6 +208,10 @@
   {
    "pandId": "0363100012175168",
    "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012168046",
+   "reason": "drawn whole by its own model, vijzelstraat-49"
   }
  ],
  "areaHalfSizeM": 90,
@@ -252,18 +255,6 @@
    "storeys3dbag": 0,
    "builtYear": 1752,
    "uncertainty": []
-  },
-  {
-   "pandId": "0363100012168046",
-   "alongM": 21.37,
-   "widthM": 12.78,
-   "eavesM": 18.79,
-   "roofMaxM": 27.2,
-   "storeys3dbag": 0,
-   "builtYear": 1733,
-   "uncertainty": [
-    "Short native jogs retained; the frontage is not a single planar facade."
-   ]
   },
   {
    "pandId": "0363100012168180",

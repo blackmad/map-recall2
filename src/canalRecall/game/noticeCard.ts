@@ -3,15 +3,19 @@
  * (landmarkRuntime.ts) decides when a card is up and which words may be shown, this only shapes them.
  */
 
+import type { PlacePicture } from './placePictures.ts';
+
 export interface NoticeCardModel {
   kind: 'landmark' | 'neighbourhood';
   /** One quiet line above the name: "Museum", or "Entering neighbourhood". */
   label: string;
   name: string;
   body: string;
-  /** Lines of body before it is cut. */
+  /** Lines of body before it is cut; 0 shows it whole. */
   lines: number;
   photoUrl: string;
+  /** The place drawn from the game's own city; it stands in the photo's place. */
+  picture?: PlacePicture | null;
   /** "Read more", when the card opens into something longer. */
   more: string;
   action: { label: string; done: boolean } | null;

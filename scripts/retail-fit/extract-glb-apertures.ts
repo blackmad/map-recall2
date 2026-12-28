@@ -25,21 +25,25 @@
  * Usage:
  *   node --import tsx scripts/retail-fit/extract-glb-apertures.ts [--only=id,id] [--dir=public/canal-drive/models]
  *     [--out=artifacts/retail-apertures/staging.json] [--publish (out = public/canal-drive/retail-apertures.json)] [--limit=50]
+ *     [--check]  reads every model again and fails when the published openings are not where the models have their glass
+ *                (npm run check:shop-openings; a rebuilt model leaves its shops hanging beside the windows otherwise)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadGlb } from '../../src/canalRecall/glbRaster/load.ts';
 import { glassOpenings, OPENING_FIND } from '../../src/canalRecall/retailFit/openings.ts';
 import { isShopApertureEligible, matchLiveTenants, type ApertureShopTemplateTable } from '../../src/canalRecall/retailFit/three.ts';
+import { barsInFront } from '../../src/canalRecall/retailFit/barsInFront.ts';
 import type { ShopAperture } from '../../src/canalRecall/retailFit/types.ts';
 import { modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
 import type { RetailBaysAllowList } from '../../src/canalRecall/retailBays/types.ts';
+import { staleOpenings } from '../../src/canalRecall/retailFit/staleOpenings.ts';
 import { apertureIndexOfPand, type PandRings } from '../../src/canalRecall/retailFit/aperturePand.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const MODELS_DIR = arg('dir') ?? 'public/canal-drive/models';
 const CATALOG_FILE = arg('catalog') ?? path.join(MODELS_DIR, 'signature-landmarks.json');
-const PUBLISH = process.argv.includes('--publish');
+const PUBLISH = process.argv.includes('--publish'), CHECK = process.argv.includes('--check');
 const PUBLIC_FILE = 'public/canal-drive/retail-apertures.json';
 const OUT_FILE = arg('out') ?? (PUBLISH ? PUBLIC_FILE : 'artifacts/retail-apertures/staging.json');
 const LIMIT = arg('limit') ? Number(arg('limit')) : Infinity;
@@ -86,6 +90,8 @@ function loadOptInModels(catalogPath: string): Set<string> {
   return out;
 }
 
+const barsField = (m: number) => m > 0 ? { barOutM: r4(m) } : {};
+
 async function extractModelApertures(glbPath: string, allowAllGlass: boolean): Promise<ShopAperture[]> {
   const buf = new Uint8Array(fs.readFileSync(glbPath));
   const g = await loadGlb(buf);
@@ -130,6 +136,7 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
     if (!ops.length) return [];
   }
 
+  const solid = g.primitives.filter(p => !glass.includes(p));
   return ops.map(o => ({
     ...o,
     base: o.base.map(r4) as [number, number, number],
@@ -142,6 +149,7 @@ async function extractModelApertures(glbPath: string, allowAllGlass: boolean): P
     bearing: r4(o.bearing),
     areaM2: r4(o.areaM2),
     hasHostMullions: true,
+    ...barsField(barsInFront(o, solid)),
     // tagged by the builder, or opted in by the allow list (allGlass): tenant glass at runtime either way
     isShopGlass: true,
   }));
@@ -197,6 +205,24 @@ async function main() {
     report.push(`  ${id}: ${placed.length} apertures (${placed.filter(o => o.pand !== undefined).length} in a pand of their own), ${items.length} matched${tenants.size ? `: ${[...tenants].map(([k, n]) => `${k} x${n}`).join(', ')}` : ''}${toNative ? '' : ' (no surveyed placement: match not checked)'}`);
   }
 
+  if (CHECK) {
+    const published = (JSON.parse(fs.readFileSync(PUBLIC_FILE, 'utf8')) as { models: Record<string, ShopAperture[]> }).models;
+    const stale = staleOpenings(ONLY ? Object.fromEntries(Object.entries(published).filter(([id]) => ONLY.includes(id))) : published, models);
+    for (const s of stale) console.log(`  ${s.id}: ${s.why}`);
+    if (stale.length) {
+      console.log(`${stale.length} model(s) whose shop openings no longer match the model. Look, then: node --import tsx scripts/retail-fit/extract-glb-apertures.ts --publish --only=${stale.map(s => s.id).join(',')}`);
+      process.exitCode = 1;
+    } else console.log(`shop openings: ${Object.keys(models).length} models with ${totalOpenings} openings, all where the model has its glass`);
+    return;
+  }
+  // publishing a few models keeps the others as they are; a model without shop glass any more leaves the file
+  if (PUBLISH && ONLY) {
+    const kept = (JSON.parse(fs.readFileSync(PUBLIC_FILE, 'utf8')) as { models: Record<string, ShopAperture[]> }).models;
+    const fresh = { ...models };
+    for (const id of Object.keys(models)) delete models[id];
+    for (const id of Object.keys(kept)) if (!ONLY.includes(id) || fresh[id]) models[id] = fresh[id] ?? kept[id];
+    Object.assign(models, fresh);
+  }
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   fs.writeFileSync(OUT_FILE, JSON.stringify({ version: 1, models }, null, 1) + '\n');
   console.log(`extract-glb-apertures: scanned ${scanned} bespoke GLBs (${optInModels.size} opted-in) -> ${Object.keys(models).length} models with ${totalOpenings} eligible shop apertures, ${totalMatched} matched to a live tenant -> ${OUT_FILE}`);

@@ -2,7 +2,7 @@ import {treeTypology,setTreeShaper,normalizedTreeName} from '../da-costa-block/t
 // `?treeShape=1` (lane T-shape #371): measured crown silhouettes with per-tree jitter; off, the typology is unchanged.
 import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canalRecall/trees/treeShape.ts';
 // `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default lush, `0` the old crowns): authored trees, a crown of leaf clumps on limbs, one model per kind of tree.
-import {treeStyle,modelOf,modelMesh,modelScale,variantsOf} from '../../../src/canalRecall/trees/treeModels.ts';
+import {treeStyle,modelOf,modelMesh,modelScale,variantsOf,farModelsAhead} from '../../../src/canalRecall/trees/treeModels.ts';
 // Near, far and speck models blended by distance, and how far trees stand (trees/treeReach.ts).
 import {treeReachHere,reachScale,focalOf,STREET_FOCAL} from '../../../src/canalRecall/trees/treeReach.ts';
 import {trainedRows} from '../../../src/canalRecall/trees/trainedRows.ts';
@@ -15,6 +15,7 @@ setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
 import {ViewResidency,GridResidency} from '../../../src/canalRecall/viewResidency.ts';
 import {foliageDisplayHex} from '../../../src/canalRecall/look/palette.ts';
+import {softLeafEdges} from '../../../src/canalRecall/look/leafEdges.ts';
 import {calmFoliage,treeCalmFlag} from '../../../src/canalRecall/look/calmTones.ts';
 // `?realLook=trees` (look/realLook.ts, default off): crowns in the sampled species colour with a per-tree spread, smooth-shaded.
 import {realLookOn,realFoliageHex} from '../../../src/canalRecall/look/realLook.ts';
@@ -204,6 +205,7 @@ export class InventoryTrees {
       if (index.version!==1 || index.zoom!==15 || !Array.isArray(index.tiles) || !index.sourceUrl?.startsWith('https://maps.amsterdam.nl/')) throw Error('Invalid municipal tree index');
       this.leafPicture=await leafPicture;if(generation!==this.generation)return;
       this.index=index;this.meta=new Map(index.tiles.map(t=>[t.key,t]));
+      if(this.style)void farModelsAhead(this.style,()=>new Promise(done=>setTimeout(done)));
       this.ready=true;this.onReady(true);
       if(this.tilesOn){this.queueCellSource(allotmentCanopyTrees,'canopy');this.queueCellSource(this.roseRecords(),'rose');}
       this.update();
@@ -734,7 +736,9 @@ export class InventoryTrees {
       if(!this.materials.has(name)){
         const mat=grown?this.grownMaterial(lod):new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(leaves?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});
         barkColours(mat,!!grown,foot);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
-        this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);
+        const faded=this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat;
+        // The shadow's own material keeps its plain cut: three would cast a softened leaf with a bar of 0.5, thinner than the tree.
+        this.materials.set(name,lod==='shadow'?faded:softLeafEdges(faded));
       }
       return {wood:false,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};
     }

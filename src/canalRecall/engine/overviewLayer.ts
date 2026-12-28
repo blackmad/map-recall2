@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { decodeOverview, openOverview, STREET_CLASSES, type OverviewData, type OverviewFile, type StreetClass } from '../ownMap/overviewFormat';
 import { fillMaterial, lineMaterial, handover, railLineMaterial, railViewport } from '../ownMap/layers';
-import { overviewRecipes, railGroups, type BuiltOverviewGeometry, type GeometryArrays } from '../ownMap/overviewArrays';
+import { forUpload, overviewRecipes, railGroups, uploadWithTiles, type BuiltOverviewGeometry, type GeometryArrays, type UploadArrays } from '../ownMap/overviewArrays';
 import { overviewFromPool, overviewText } from '../ownMap/overviewPool';
 import { awaitWorkerPool } from './workerPool';
 import type { CellTile } from '../ownGround/cellTiles';
@@ -58,11 +58,11 @@ export async function loadOverviewParts(extractRoot: string): Promise<{ data: Ov
   return made ? { data: openOverview(made.packed), prebuilt: made.built } : { data: await decodeOverviewBytes(bytes), prebuilt: null };
 }
 
-/** A geometry over these arrays (overviewArrays.ts): the attributes, index and bounding sphere polygonGeometry / lineGeometry make. */
-export function geometryOf(a: GeometryArrays): THREE.BufferGeometry {
+/** A geometry over these arrays (overviewArrays.ts forUpload): polygonGeometry / lineGeometry's in fewer bytes. */
+export function geometryOf(a: UploadArrays): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(a.attributes.position, 3));
-  if (a.attributes.aDir) g.setAttribute('aDir', new THREE.BufferAttribute(a.attributes.aDir, 2));
+  g.setAttribute('position', new THREE.BufferAttribute(a.attributes.position, 2));
+  if (a.attributes.aDir) g.setAttribute('aDir', new THREE.BufferAttribute(a.attributes.aDir, 2, true));
   if (a.attributes.aCorner) g.setAttribute('aCorner', new THREE.BufferAttribute(a.attributes.aCorner, 2));
   g.setIndex(new THREE.BufferAttribute(a.index, 1));
   const [x, y, z, r] = a.sphere;
@@ -132,11 +132,11 @@ export class OverviewLayer implements FrameParticipant {
    * it again. Wraps the pool's arrays when it built them (the same arrays and sphere as the recipe: overviewArrays.test).
    */
   private built(id: string): THREE.BufferGeometry {
-    const recipe = this.recipes.get(id)!, make = () => geometryOf(recipe());
+    const recipe = this.recipes.get(id)!, make = () => geometryOf(forUpload(recipe()));
     const pre = this.prebuilt.get(id);
     this.prebuilt.delete(id);
-    const g = pre ? geometryOf(pre) : make();
-    if (pre) this.preTiles.set(g, pre.tiles);
+    const made = pre ?? uploadWithTiles(recipe(), overviewTileGrid(), OVERVIEW_TILE_MIN_TRIANGLES), g = geometryOf(made);
+    this.preTiles.set(g, made.tiles);
     return this.track(g, make);
   }
   private track(g: THREE.BufferGeometry, make: () => THREE.BufferGeometry): THREE.BufferGeometry {

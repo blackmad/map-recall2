@@ -176,10 +176,6 @@ export function presetGeometry(v: Preset): { occupancy: number; heightShare: num
     else perWindow += (w + (restrained ? 8 : 24)) * (restrained ? 8 : 26);
     perWindow += (w + (restrained ? 8 : 20)) * (restrained ? 5 : 12);
   }
-  if (v.paleAccents && !v.entranceAssembly) {
-    const step = restrained ? 70 : 42, blocks = Math.ceil((h - 8) / step), size = restrained ? 10 * 12 : 18 * 18;
-    perWindow += blocks * 2 * size;
-  }
   const bay = BAY_PX * STOREY_PX;
   const band = v.entranceAssembly === 'raised-pilaster' ? 12 : restrained ? 4 : 12;
   return {

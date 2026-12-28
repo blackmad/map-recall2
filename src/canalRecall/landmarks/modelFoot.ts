@@ -2,8 +2,8 @@
 // round it is never flat: at 79 of the 84 models stage-model-bases.ts lifts, a part of the walls ended up to 30 cm over the
 // pavement, and the sun shone through under them (the Bijenkorf, 52.373641,4.893909). Every vertex at floor level goes down,
 // except of a face that looks up: a floor inside stays a floor.
-import { positionsOf } from '../rendererShared/fastBounds.js';
 import type { BufferAttribute, InterleavedBufferAttribute, Matrix4, Mesh, Object3D } from 'three';
+import { ensureGeometryBounds, positionsOf } from '../rendererShared/fastBounds.js';
 
 export const FOOT = {
   /** How far the foot goes down, and up to which height over the model's zero a vertex belongs to it, m. */
@@ -22,9 +22,10 @@ export interface FootThree { BufferAttribute: new (array: Float32Array, itemSize
 export function sinkFoot(three: FootThree, root: Object3D): number {
   let moved = 0;
   root.updateMatrixWorld(true);
+  const bound = (g: Mesh['geometry']): void => { if (!ensureGeometryBounds(three, g)) { g.computeBoundingBox(); g.computeBoundingSphere(); } };
   const toRoot = root.matrixWorld.clone().invert(), at = new three.Vector3(), n = new three.Vector3(), done = new Set<unknown>();
   let lowest = Infinity;
-  root.traverse(o => { const mesh = o as Mesh; if (!mesh.isMesh || !mesh.geometry?.attributes.position) return; mesh.geometry.boundingBox ?? mesh.geometry.computeBoundingBox(); const b = mesh.geometry.boundingBox!.clone().applyMatrix4(toRoot.clone().multiply(mesh.matrixWorld)); lowest = Math.min(lowest, b.min.y); });
+  root.traverse(o => { const mesh = o as Mesh; if (!mesh.isMesh || !mesh.geometry?.attributes.position) return; if (!mesh.geometry.boundingBox) bound(mesh.geometry); const b = mesh.geometry.boundingBox!.clone().applyMatrix4(toRoot.clone().multiply(mesh.matrixWorld)); lowest = Math.min(lowest, b.min.y); });
   if (lowest < -FOOT.ownFootM || lowest > FOOT.floorM) return 0;
   root.traverse(o => {
     const mesh = o as Mesh, geometry = mesh.isMesh ? mesh.geometry : null, p = geometry?.attributes.position as BufferAttribute | InterleavedBufferAttribute | undefined, normal = geometry?.attributes.normal;
@@ -32,20 +33,19 @@ export function sinkFoot(three: FootThree, root: Object3D): number {
     if (!geometry || !p || done.has(geometry) || (mesh as { isInstancedMesh?: boolean }).isInstancedMesh || (mesh as { isSkinnedMesh?: boolean }).isSkinnedMesh) return;
     done.add(geometry);
     const m = toRoot.clone().multiply(mesh.matrixWorld), back = m.clone().invert(), e = m.elements;
-    const from = positionsOf(p);
+    const xyz = positionsOf(p as unknown as Parameters<typeof positionsOf>[0]);
     let out: Float32Array | null = null;
     for (let i = 0; i < p.count; i++) {
-      const x = from[i * 3], y = from[i * 3 + 1], z = from[i * 3 + 2];
+      const x = xyz[i * 3], y = xyz[i * 3 + 1], z = xyz[i * 3 + 2];
       if (e[1] * x + e[5] * y + e[9] * z + e[13] > FOOT.floorM) continue;
       if (normal) { n.set(normal.getX(i), normal.getY(i), normal.getZ(i)); n.transformDirection(m); if (n.y > FOOT.upMin) continue; }
-      out ??= new Float32Array(from);
+      out ??= new Float32Array(xyz);
       at.set(x, y, z); at.applyMatrix4(m); at.y -= FOOT.deepM; at.applyMatrix4(back);
       out[i * 3] = at.x; out[i * 3 + 1] = at.y; out[i * 3 + 2] = at.z; moved++;
     }
     if (!out) return;
     geometry.setAttribute('position', new three.BufferAttribute(out, 3));
-    // The sphere is left to whoever asks first: the sibling merge that follows throws most of these geometries away.
-    geometry.boundingBox = null; geometry.boundingSphere = null; geometry.computeBoundingBox();
+    geometry.boundingBox = null; geometry.boundingSphere = null; bound(geometry);
   });
   // The model still stands by its floor, not by the end of its foot: whoever sets it down reads this (standingMinY).
   if (moved) root.userData.footLowest = lowest;
