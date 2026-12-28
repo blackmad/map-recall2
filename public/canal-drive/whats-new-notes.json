@@ -3,6 +3,47 @@
   "notes": [
     {
       "date": "2026-12-28",
+      "title": "The Middenweg is a shopping street",
+      "text": "The 45 houses between the Ringdijk and the tram stop now look like the ones on the street photos: white neck gables, round windows, yellow brick with wooden bays, dormers and balconies. Under them are today's shops, with their own names and rooms, such as Pipoos, De Klaproos, Gastrovino and Licht en Wonen. The rest of the Middenweg follows later.",
+      "where": [
+        4.9296,
+        52.3545
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-28-middenweg-gables-before.jpg",
+          "alt": "A row of similar red and yellow brick fronts",
+          "caption": "Middenweg, odd side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-middenweg-gables-after.jpg",
+          "alt": "The same row with white gables, dormers and balconies over a line of shops",
+          "caption": "Middenweg, odd side — After"
+        },
+        {
+          "src": "whats-new/2026-12-28-middenweg-shops-before.jpg",
+          "alt": "Plain brick houses, one without a shop",
+          "caption": "Middenweg 33-47 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-middenweg-shops-after.jpg",
+          "alt": "Each house with its own gable and window heads, and red awnings over De Klaproos",
+          "caption": "Middenweg 33-47 — After"
+        },
+        {
+          "src": "whats-new/2026-12-28-middenweg-ringdijk-before.jpg",
+          "alt": "Plain brown and white fronts on the left",
+          "caption": "Middenweg from the Ringdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-middenweg-ringdijk-after.jpg",
+          "alt": "White houses with red arches, balconies and the shops of Pipoos and Dille & Kamille",
+          "caption": "Middenweg from the Ringdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
       "title": "Red doors in the Frederik Hendrikbuurt",
       "text": "57 houses round the Van Houweningenstraat and the Gillis van Ledenberchstraat look like themselves: red front doors in pairs, white stones over the windows, a band of diamond tiles or a deep white cornice, and a hoisting beam on top. Two builders repeated the same house here, so eight designs were enough for all of them.",
       "where": [

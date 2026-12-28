@@ -15,6 +15,13 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## The rest of the Middenweg, house by house (P2, 2026-12-28) — HISTORY "The Middenweg's shopping stretch, house by house"
+
+- Done: the Ringdijk to the tram stop (3-57 and 14-54). David: "start with shopping stretch, put the rest on backlog".
+- Left, in this order: 56-64 and 59-75 at the tram stop, then the even side 72-168, then the odd side from 77 on and 324-564. Check `scripts/block-face/faces/*/install.json` and the catalogue first: some houses already have a model.
+- How: one line per house in `scripts/landmarks/middenweg-builder.ts`, its helpers (`helm`, `curled`, `edged`, `rounded`, `dug`, `strip`) fit the rest of the street too; tenants go in `shopNoteFixesMiddenweg.ts`.
+- To look at again: Dille & Kamille (13-17, boarded up on the photo of June 2025), the name of the bicycle shop at 5, and who moved into 20.
+
 ## The riding screen: what is left (P1, 2026-12-27) — HISTORY "The riding screen looks like the street"
 
 - **The painted arrow** (HISTORY "An arrow on the road shows which way you go"): it is for the turn buttons only. Riding with the stick or the keys has none, nor has the boat. In `test:street-follow` 1 arrow in 166
