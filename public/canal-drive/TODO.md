@@ -57,6 +57,9 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 - 1,295 shop openings in landmark models, 634 matched to a tenant. Their rooms are flat pictures; the 3D rooms need the model's own glass cut out first. HEMA and Albert Heijn there have a plain dark board, not the chain's.
 - About 65 shop sides that hand-made models leave closed, mostly arcades (Kinkerstraat 109 and 173, the Schuytstraat side of French Connection).
 - Lombardo's: a name lettered on the glass is not drawn. Trattoria Graziella (Nieuwe Doelenstraat 12): its raised windows are 1.2 m wide, under the 1.5 m an opening needs.
+- HEMA on the Haarlemmerplein (52.38456, 4.8841) has small white letters on a black board; the street photo of December 2024 shows large red letters. Cause: boards in hand-made models (landmarks) do not take a chain's colours or logo size. Albert Heijn next to it has the same fault, so fix it for every chain there.
+- Haarlemmerplein, between Albert Heijn and HEMA: a wide shop window with a blank black board and an empty pale room. Likely cause, not confirmed: the opening falls in the gap between the two shops as laid out in `shopNoteFixes.ts` (`1fcd668d`, 4.884149 to 4.884251), so no shop claims it. Read off the street photo what is there (a shop, or the homes' entrance) before changing it.
+- Blueprint, the bike shop at the back of the same building (52.38499, 4.88451): a bare brown room without bikes, and two other windows on that wall show an empty room or plain glass. Cause not known: a flat bike room exists (`bikeWorkshop` in `look/shopRoomAtlas.ts`), so either this window does not get it, or its narrow glass shows only bare wall.
 
 ## Shop trades: what is left (P3, 2026-12-26) — HISTORY "Shops sell what they sell"
 
