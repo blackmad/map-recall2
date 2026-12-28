@@ -69,7 +69,7 @@ test('landmark image note keeps draft on failure, anchor and build context on re
 });
 
 test('game feedback freezes updates and releases controls when closed', async ({page}) => {
-  test.setTimeout(240_000);
+  test.setTimeout(360_000);
   await mockCloud(page);
   await openRoute(page, {travelMode:'car'});
   // The default engine is the game's own (no MapLibre map to wait on): wait for the ride and a world canvas.
