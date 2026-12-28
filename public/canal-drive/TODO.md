@@ -108,6 +108,7 @@ file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of
   reach (`knowledge-map` 100 ms, `street-label-occlusion` 0.5 ms a frame), `keyboard-ride`, which wants 15 frames a second and which the driving job already runs, and
   `streaming-gaps` #46: after a lost graphics context the ground is not back within 20 s there, because it lets its arrays go and the workers compute every square again. Ready-made ground (`finishedGround`) may cure that one.
 - No real phone has been measured.
+- Phones: a house's windows shift by part of a storey as its detail dissolves in. The far block of a phone (`shell` in `threeBuildingMesh.ts`) lays its window rows evenly from the ground, the near one leaves a ground floor and an eaves band; a computer's far blocks are laid out as the near ones. `swap-zfight` on the phone reads it: 17,690 px against 150 (computer: 96). Give the shell the near layout's ground floor and storey height, and time the worker.
 - The Amsterdamsebrug asks for the IJmeer and stands over the Amsterdam-Rijnkanaal: `findBridgeCrossings` takes a shore before a course. Taking the course first also changes the Zeeburgerbrug, Vluchthavenbrug and Grimnessesluis; look each up before publishing.
 
 ## Free plant models: what is left (P2, 2026-12-25)
