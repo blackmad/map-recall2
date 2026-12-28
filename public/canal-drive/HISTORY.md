@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## Source archive: only what cannot be made again goes to GitHub (2026-12-26)
+
+- **Checked:** the copy of `map-recall2-source-data` on the SSD lacks 95,446 of 191,071 objects (71,125 current files, 10.2 GB, are only on GitHub), and the SSD has no backup. So the repository stays.
+- **David's choice:** no more bulky data that can be made again. Verdicts, labels, notes, manifests and web originals are pushed; panoramas, crops, strips and downloads stay on the SSD. The rule is in
+  `docs/landmark-building-recipe.md`, with pointers in `CLAUDE.md`, START-HERE, the lane rules, the house line and the buurt generator. The last 4.3 GB of ring-survey strips stay off GitHub.
 ## An arriving hand-made model costs less (2026-12-26)
 
 - **Why:** a ride past the 338 waiting canal houses (PR 776) gave 12 % more frames over 25 ms on David's Mac. The new models are not heavier than the old ones; there are more of them, and every arrival had a price.

@@ -24,7 +24,9 @@ write the question in your report instead; the integrator answers it.
   work in another session's checkout, never `git stash`.
 - Use `/usr/bin/git`, not `git`, on the maintainer's Mac.
 - `MAP_RECALL_SOURCE_DATA=/Users/blackmad/Code/map-recall2-source-data` is the
-  photo archive. The factory sets it when unset.
+  photo archive. The factory sets it when unset. Commit only verdicts, labels,
+  notes and manifests there; photos, strips and downloads stay on the SSD
+  (`docs/landmark-building-recipe.md`, "Archive every source").
 - Stop a dev server by its port's PID (`kill $(lsof -t -iTCP:<port> -sTCP:LISTEN)`).
   Never `pkill` by pattern.
 - Long commands (surveys, compiles, sheets) need a 1,800 s timeout. Do not
