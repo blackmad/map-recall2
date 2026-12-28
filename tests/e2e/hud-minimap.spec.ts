@@ -116,7 +116,10 @@ test('the minimap is a heading-up radar centred on the rider', async ({ page }) 
     const rect = g._hudRects().minimap;
     const k = g.ctx.getTransform().a;
     const cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2;
-    // The rider's arrow tip, 6 px above the centre on a heading-up radar.
+    // The rider's arrow tip, 6 px from the centre the way the rider faces: straight up on a heading-up radar, up to 45
+    // degrees aside where a phone looks aside.
+    const facing = g.player.angle - view.rotation + Math.PI / 2;
+    const ahead = (d: number) => px(cx + d * Math.sin(facing), cy - d * Math.cos(facing));
     const px = (x: number, y: number) => Array.from(g.ctx.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data);
     // Count map ink in the radar: water or streets, not just land.
     const d = g.ctx.getImageData(Math.round(rect.x * k), Math.round(rect.y * k), Math.round(rect.width * k), Math.round(rect.height * k)).data;
@@ -129,7 +132,7 @@ test('the minimap is a heading-up radar centred on the rider', async ({ page }) 
       square: rect.width === rect.height,
       rotation: view?.rotation, cameraRotation: g.camera.rotation,
       atMatches: !!view,
-      tip: px(cx, cy - 6), tail: px(cx, cy + 9),
+      tip: ahead(6), tail: ahead(-9),
       water, street,
       // A phone's view from above looks up to 45 degrees aside of the way ahead (engine/aboveView.ts), and the radar turns with it.
       aside: g.camera.turnsItself ? g.vectorMap.aboveOffDeg : 0,
