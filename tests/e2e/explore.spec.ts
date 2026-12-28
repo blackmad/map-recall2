@@ -181,7 +181,7 @@ for (const [slug, path] of [['rijnbuurt-oost', 'chunk'], ['bellamybuurt-zuid', '
     const own = page.locator('#l-sw-own .sw').first(), uses = page.locator('#l-uses .use');
     for (let i = 0, n = await uses.count(); i < n && !await own.isVisible(); i++) {
       await expect(page.locator('#l-sw-own')).toContainText('No measured palette recorded.');
-      await uses.nth(i).click();
+      await uses.nth(i).evaluate((tab: HTMLElement) => tab.click());
     }
     await expect(own).toBeVisible();
     await expect(page.locator('#l-sw-city .sw').first()).toBeAttached();

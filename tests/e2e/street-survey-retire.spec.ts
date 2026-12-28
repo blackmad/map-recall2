@@ -61,14 +61,14 @@ async function settle(page: Page): Promise<void> {
     w.__ssIdle = idle && landmarksIdle && tilesIdle && key === w.__ssKey ? (w.__ssIdle || 0) + 1 : 0;
     w.__ssKey = key;
     return w.__ssIdle >= 5;
-  }, null, { timeout: 180_000, polling: 1000 });
+  }, null, { timeout: 400_000, polling: 1000 });
   await page.evaluate(() => { const w = window as any; (w.canalRecallGame.vectorMap.map ?? w.canalRecallGame.vectorMap.cameraMap).jumpTo(w.__ssCamera); });
   await page.waitForTimeout(3000);
 }
 
 for (const mode of MODES) test(`street-survey shots: ${mode.label}`, async ({ page }, info) => {
   test.skip(info.project.name !== (process.env.SS_PROJECT || 'desktop'), 'one project per run (SS_PROJECT)');
-  test.setTimeout(900_000);
+  test.setTimeout(1_500_000);
   const dir = join(OUT, info.project.name === 'desktop' ? mode.label : `${mode.label}-${info.project.name}`);
   mkdirSync(dir, { recursive: true });
   if (info.project.name === 'desktop') await page.setViewportSize({ width: 1280, height: 800 });

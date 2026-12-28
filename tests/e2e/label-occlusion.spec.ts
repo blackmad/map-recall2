@@ -83,7 +83,10 @@ test('a POI label behind a nearer building is not drawn; the street-frontage lab
 
   // Every drawn POI the city hides, counted at the same pose by the facades' own pick, which knows nothing of the walk
   // (lane materials 2026-10-31): with the test off a name is printed across a nearer block, with it on none is.
-  // Six names compete at this pose now, and one of them is printed that way.
+  // Asked looking due north: since the camera rides lower, the names at the report's own heading stand clear of the blocks,
+  // and here Arjan bloemen is printed across one 33 m nearer.
+  await teleport(page, { ...STAND, bearing: 0 });
+  await page.waitForTimeout(2500);
   await placedPois(page, false);
   const throughOff = await throughBuildings(page);
   await placedPois(page, true);
@@ -91,6 +94,9 @@ test('a POI label behind a nearer building is not drawn; the street-frontage lab
   console.log(JSON.stringify({ throughOff, throughOn }));
   expect(throughOff.length, 'the pose shows the bug without the test').toBeGreaterThanOrEqual(1);
   expect(throughOn, 'POI labels printed across a nearer building').toEqual([]);
+  await teleport(page, STAND);
+  await page.waitForTimeout(2500);
+  await placedPois(page, true);
 
   for (const name of HIDDEN) {
     expect(off, `${name} competes at this pose with occlusion off (the user's report)`).toContain(name);

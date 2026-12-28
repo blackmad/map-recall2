@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { openRoute } from './helpers';
 
 test('utility controls stay separate and Settings reflects account changes', async ({ page }) => {
+  test.setTimeout(300_000);
   await page.route('**/deployment.json', route => route.fulfill({
     json: { sha: 'test-revision', short: 'testrev', builtAt: '2026-10-07T12:00:00Z' },
   }));

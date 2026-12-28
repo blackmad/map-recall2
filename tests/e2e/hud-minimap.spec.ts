@@ -132,13 +132,16 @@ test('the minimap is a heading-up radar centred on the rider', async ({ page }) 
       atMatches: !!view,
       tip: px(cx, cy - 6), tail: px(cx, cy + 9),
       water, street,
+      // A phone's view from above looks up to 45 degrees aside of the way ahead (engine/aboveView.ts), and the radar turns with it.
+      aside: g.camera.turnsItself ? g.vectorMap.aboveOffDeg : 0,
       heading: Math.atan2(Math.sin(g.player.angle - view.rotation + Math.PI / 2), Math.cos(g.player.angle - view.rotation + Math.PI / 2)),
     };
   });
   expect(probe.square).toBe(true);
   expect(probe.rotation).toBeCloseTo(probe.cameraRotation, 5);
   // Heading-up: in chase view the arrow points (nearly) straight up.
-  expect(Math.abs(probe.heading)).toBeLessThan(0.35);
+  expect(Math.abs(probe.aside), 'how far aside a phone looks').toBeLessThan(46);
+  expect(Math.abs(probe.heading + probe.aside * Math.PI / 180)).toBeLessThan(0.35);
   expect(probe.tip[0] + probe.tip[1] + probe.tip[2], `tip ${probe.tip}`).toBeLessThan(250);
   expect(probe.street + probe.water, 'streets or water drawn').toBeGreaterThan(150);
 
