@@ -17,7 +17,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## The riding screen: what is left (P1, 2026-12-27) — HISTORY "The riding screen looks like the street"
 
-- **Straight on unless you press** (David, 27 Dec): on a phone nothing says that the bike goes straight on when no turn is pressed, and he does not love stopping at every crossing. Show him two or three drawn ways before building one.
+- **The painted arrow** (HISTORY "An arrow on the road shows which way you go"): it is for the turn buttons only. Riding with the stick or the keys has none, nor has the boat. In `test:street-follow` 1 arrow in 166
+  is not kept, where short ways of a junction lie within a few metres (Stadhouderskade, 52.3578, 4.8893).
 - **Place pictures:** bridges, canals, streets, squares and parks (about 1,360) show their photo until their picture is drawn. `node --import tsx scripts/place-pictures/build.ts --kind=bridge,water,street,park,square --part=1/2` (19 s each, it goes on where it stopped), look at them, then `--publish`.
 
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
@@ -114,6 +115,14 @@ An awning over one window only (NK Thai Noodles) is drawn over the whole front.
 Left: red cycle asphalt is far duller in the city (redness 0.12 beside asphalt on 12,854 sights; the game draws about 0.9, which also tells riders where the path is: a choice for David), parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt).
 Read from photos and registers so far (HISTORY 2026-12-23): plants, bollards and bins within 5 km of the Dam; containers, hanging lamps and covers everywhere. Next: the same beyond 5 km, red and white posts on cycle paths (`fietspaaltjes`), utility cabinets (BGT `kasten`), wall lamps, and a frame timing with all of it on a real phone.
 Parked cars are built but off: David said "don't put cars in the city yet" (2026-12-22). Before any later yes is carried out, time a frame with them on a real phone.
+
+## Low porches: what is left (P3, 2026-12-27) — HISTORY "Low steps and porches no longer rise to the roof"
+
+- **55 buildings still raise a low jut to the roof** (`scripts/low-juts/check-low-juts.known.json`): counted at 57: 18 with a kit of their own, 7 described rows, 1 large recipe, the rest unsorted.
+- **0363100012253832** has a low corner too, left at full height by hand (`LEFT_ALONE` in `build-low-juts.ts`): cut off, 1.1 m of blank wall stays beside a height step.
+- **Juts with 10 to 60 % low laser cells** are left at full height: photos show real bays among them, so each needs a photo.
+- **Porches with doors and a tiled roof** (52.389497,4.909065, Noord) are drawn as a flat-topped box with windows.
+- **A shed in front of ground-floor windows** can cut a window in two at its edge (0363100012076205).
 
 ## Building heights: what is left (P2, 2026-12-22) — HISTORY "Buildings with more than one height"
 
@@ -333,10 +342,10 @@ Free for Antigravity:
   - Diemerzeedijk (52.360588,4.969729 heading 270): a solid wall under the deck where the photo is open between piers.
   - Bullebakssluis BRU0119 (note d569ddf6, 52.37386,4.87686): beside the railing's end the pavement drops about 70 cm in half a metre and sticks out over the water.
   - Eenhoornsluis path (note 76b10d46, 52.38233,4.8898): the wooden bridge under the Haarlemmer Houttuinen ends about 40 cm below the quay, whose coping runs across the path.
-  - Reguliersgracht at the Keizersgracht BRU0038 (52.3636,4.89636 heading 205): the wedge of note 8aaf01b7 is closed; the coping there still comes down in steps with a grey sliver at the top one. The near railing of the bridge stops at its middle; ask first whether the photo has one there. The quay's end wall stands before the third arch. The second house from the left has its windows off centre (15 % wall left, 1 % right).
+  - Reguliersgracht at the Keizersgracht BRU0038 (52.3636,4.89636 heading 205): the second house from the left has its windows off centre (15 % wall left, 1 % right).
   - Prinsengracht bridge BRU0069 (52.362524,4.887989 heading 1): the hole of note 01e0bffd is closed. Left: two railing posts close together at the right end, the pavement's steep way down there, and at the left corner paving folded over a grey block.
   - Outside the centre the quay's stone edge lies buried under the ground: 14.3 of 721 km in 53 of the 158 bridge cells (`check:quay-coping -- --cells=…`, 2026-12-26, the other cells not counted), most in 0_5 (1,272 m, 52.41587,4.906446) and -5_0 (150 m in one piece at 52.374541,4.837192). The gate only holds three inner cells.
-  - Along ordinary quays, more than 14 m from a bridge, a strip of bare land up to a metre or two wide still lies between pavement and coping (same place, bottom left). `cornerPaving.ts` could pave it; ask first what the photos show there.
+  - Quays that come in to a bridge at a slant (BRU0060 52.378013,4.886304; BRU0180 52.366627,4.874426) still meet it in two or three pieces of stone: `bridgeMouths` leaves them as the map has them.
 - **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 
 ### P1 storefronts (code: `src/canalRecall/shopTrades.ts`, `shopGenericRefine.ts`, `scripts/kit-retail/`)
@@ -361,6 +370,14 @@ Free for Antigravity:
     per-house slots done. Left: 42 block-face models (kit-retail), about 230 hand-made models (hand-block-kit retailBay
     widths and other builders), each from the photo reading of shop glass and stair doors
     (/mnt/project-files/retail-bays/narrow-fronts-20261225/). Make the measure a gate whose count may only fall.
+
+11f. **Shop names from street photos: what is left** (HISTORY "Shop names read from the street photos"): 22 held back until the game's name has
+    a date (`heldBack` in names-to-change.json), the listing-backed entries added at 09:10 UTC, 43 photo-only changes and 35 photo-only names (need David's yes on photo-only), and a check for one name
+    lettered on two neighbouring pands.
+11e. **Shop fronts on ordinary houses: what the end fix left** (HISTORY "Shop fronts run to their house's ends"): 68 ends on 63
+    photo-read fronts still hide photo glass behind 1 m or more of house wall (unit splits and trade width caps; census scripts
+    in /mnt/project-files/retail-bays/brick-strips-20261226/scripts/). Cartier (block face hooft-114-142): white stone frame,
+    two brick piers and dark upper glass with sign panels, after the hooft faces can be recompiled.
 
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
@@ -843,7 +860,7 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 - `check:band-steps`: 293 steps left on the four gate tiles, mostly a described house beside generic ones. The whole city has not been counted yet (`--all`).
 - `check:empty-bays`: 0363100012233580 (Kinkerstraat 86, claimed by two models) is in no cell; kinkerstraat-86-110 draws baked glass there, and a drainpipe
   stands in front of it. The three filled houses need tenants: Javastraat 99 is La Fucina (`unit-tenants.json` "missing").
-- `scripts/retail-ground/seethrough-bay-census.ts` (rooms behind cut glass) takes over five minutes for one busy tile: too slow for a gate.
+- `scripts/retail-ground/seethrough-bay-census.ts` (rooms behind cut glass) is slow: 34 and 69 s on David's Mac for the two tiles timed on 27 Dec (47 and 93 s before it remembered its sines); an earlier note had over five minutes for one busy tile. Nearly all of the rest is building the tile itself. Still too slow for a gate.
 - `check:hidden-houses`: 22 pands a model hides with ground nobody draws. Seen from above: whole small buildings at the Westerkerk tower's foot
   (0363100012174220, …174222) and De Mirandabad (…208430); wings at the Nationaal Holocaustmuseum (rear half), W139, Radion's yard and Pulitzer. The rest are
   models a few metres off their outline (ING House, EYE, Koivistokade 24, Klapmutsenveem 30). Add the part to the model, or stop hiding the pand.
@@ -870,7 +887,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
 - **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
 - **Rule-made kits to real models** (P2, 2026-12-25): sixty-four of 392 are done and fourteen were never a church, cinema or hall (HISTORY); 314 left (counted with PRs 847, 848, 852, 863, 891, 908, 910 and 921), 268 of the 392 are schools. Next: down the ranking
   (`building-triage/rule-made-only.json` in the project files). New models need `build-covers` and a world compile before they show in the default world.
-- **Weak-model pass, rounds 1 to 12** (P2, 2026-12-27): a hundred and eleven models are done (HISTORY); the rest of the ranking is not. Look in the game first: of the 40 most seen, 17 were plainly wrong. Ten of those are done. Left: Leidsestraat 2, Vijzelstraat 103, Nieuwendijk 1, the Albus Hotel, Haarlemmerstraat 1, Haarlemmerdijk 93-113 and Concerto (Utrechtsestraat), which wait for David's yes to their live shops and for PR 783.
+- **Weak-model pass, rounds 1 to 12** (P2, 2026-12-27): a hundred and eighteen models are done (HISTORY); the rest of the ranking is not. Look in the game first: of the 40 most seen, 17 were plainly wrong and all 17 are done. Next: the most-passed rule-drawn buildings that look wrong, starting with the old white plaster houses on the Sarphatistraat (David, 27 December: a kit laid house by house from photos). Also the 1940 Albert Heijn block on the Vijzelstraat (pand 180192, now an old brick house) and the neck gable beside it (180191).
   Three gallery flats joined to Kattenburgerstraat 206-266 (panden 0363100012164931, 170404, 180592) still draw as plain blocks. The Spuistraat corner has closed windows where Filling Pieces is (live shop: David's yes first). Seen on the new pictures, not done: the house beside the Rode Hoed (Euro Business Center) wears a shop front where the photo has a carved door,
   the wide dark front on its other side is two houses with a neck gable, and the hotel left of Carré has no bay window. Known gaps: `de-bazel` has 7
   plain patches nobody has checked on a photo; `pentagon` has close-lying faces (2-8 cm) in its frame; `arcam` lod2 is crude round its window; Melkweg's gable has a wall anchor across its name;
@@ -1312,8 +1329,8 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
 - **Post-war housing, left over** (fronts shipped 2026-12-23, HISTORY; sample and readings in `scripts/postwar-fronts/`): stair
-  doors and garages stand above the pavement where the wall's foot shows; the bay beside a stair door keeps its house window; 2,824 flats of three storeys and
-  more have their street front from photos, 11,900 not (HISTORY 2026-12-27: they need another photo, or a front drawn across its jogs); low rows
+  doors and garages stand above the pavement where the wall's foot shows; the bay beside a stair door keeps its house window; 9,163 flats of three storeys and
+  more have their street front from photos, 5,500 not (HISTORY 2026-12-27: no usable photo of their design, or a front in steps); low rows
   have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
   ribbons) are unchanged, so the homes whose photo reads plaster or concrete keep narrow windows (about 5,200 more since the photo wall
   colours): they need a smooth twin of the post-war cells, and the atlas is full. Wall colours belong to the finish item above.

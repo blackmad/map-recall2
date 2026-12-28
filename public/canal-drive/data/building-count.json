@@ -1,30 +1,30 @@
 {
  "city": 133722,
- "covered": 21873,
+ "covered": 22129,
  "kinds": {
   "landmarks": {
    "models": 352,
    "buildings": 485
   },
   "ordinary": {
-   "models": 1559,
-   "buildings": 6412
+   "models": 1572,
+   "buildings": 6430
   },
   "rows": {
-   "models": 379,
-   "buildings": 1480
+   "models": 378,
+   "buildings": 1469
   },
   "designs": {
-   "buildings": 13282
+   "buildings": 13531
   },
   "fronts": {
    "buildings": 214
   }
  },
- "templates": 7735,
+ "templates": 7589,
  "ring": {
   "city": 82651,
-  "covered": 12734,
-  "templates": 7735
+  "covered": 12990,
+  "templates": 7589
  }
 }

@@ -99,6 +99,7 @@ on a ride is now taken from the street itself, and these rules replace rules 2 t
 6. A fact stands whole or not at all, never cut off with "…". What does not fit is behind More, and the card opens upwards and scrolls.
 7. The picture on a card is the place itself, drawn from the game's own city (`scripts/place-pictures/`): a building or monument alone, a bridge,
    canal, street, square or park as a square piece of the city. A place that cannot be drawn gets no picture, never a stand-in.
+8. Which way the bike goes is shown on the road, not on a plate: a white painted arrow before the crossing, as real lane arrows are (`roadArrow.ts`). It never names a street.
 
 The colours are the `--plate-*` variables in `css/ui.css`. The paper look still holds for the setup screen, the knowledge screens and the site's pages.
 

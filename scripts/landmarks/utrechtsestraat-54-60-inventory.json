@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "utrechtsestraat-54-60",
+ "pand": "0363100012178875",
+ "brief": "scripts/landmarks/utrechtsestraat-54-60-builder.ts",
+ "signature": [
+  "pointed-gable",
+  "stepped-gable",
+  "white-cornice",
+  "wide-dormer",
+  "red-shop-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 77,
+   "lengthM": 21.1,
+   "centre": [
+    4.8984017,
+    52.3633411
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-gable",
+     "kind": "other",
+     "where": "pointed gable with stone bands",
+     "approxSizeM": [
+      5,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "halfGable"
+    },
+    {
+     "id": "stepped-gable",
+     "kind": "other",
+     "where": "pale brick stepped gable with a shuttered loft door",
+     "approxSizeM": [
+      6.1,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "stepHalf"
+    },
+    {
+     "id": "white-cornice",
+     "kind": "other",
+     "where": "tall white cornice on the black house",
+     "approxSizeM": [
+      5.4,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "steppedEaves"
+    },
+    {
+     "id": "wide-dormer",
+     "kind": "other",
+     "where": "wide white dormer with scrolls and a round head",
+     "approxSizeM": [
+      2.9,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front utd"
+    },
+    {
+     "id": "red-shop-floor",
+     "kind": "other",
+     "where": "one wine-red shop floor under four houses",
+     "approxSizeM": [
+      21,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "shopWood"
+    }
+   ]
+  }
+ ]
+}

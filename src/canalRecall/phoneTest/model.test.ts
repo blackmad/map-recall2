@@ -151,11 +151,12 @@ test('the stutter test rides from above and from the saddle, with what phones le
   assert.ok(JSON.stringify({ kind: 'done', figures: figuresNow }).length <= 600);
 });
 
-test('the view test rides three views at a rider\'s speed and ends with the first again', () => {
-  assert.deepEqual(planRides('views', ''), ['view-high', 'view-low', 'view-eyes', 'view-high']);
+test('the view test rides four views at a rider\'s speed and ends with the first again', () => {
+  assert.deepEqual(planRides('views', ''), ['view-fronts', 'view-high', 'view-low', 'view-eyes', 'view-fronts']);
   const cams = planRides('views', '').map(id => new URLSearchParams(rideQuery(id)).get('cam'));
-  assert.deepEqual(cams, ['chase', 'close', 'fps', 'chase']);
+  assert.deepEqual(cams, ['chase', 'chase', 'close', 'fps', 'chase']);
   assert.match(rideQuery('view-eyes'), /fpsFov=82/);
+  assert.match(rideQuery('view-high'), /above=0/); assert.doesNotMatch(rideQuery('view-fronts'), /above=/);
   assert.deepEqual(['view-low', 'above', 'now'].map(atRiderSpeed), [true, true, false]);
 });
 

@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-1",
+ "pand": "0363100012179422",
+ "brief": "scripts/landmarks/haarlemmerstraat-1-builder.ts",
+ "signature": [
+  "neck-gable",
+  "cartouches",
+  "round-lights",
+  "corner-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 124,
+   "lengthM": 9.9,
+   "centre": [
+    4.8940363,
+    52.3791919
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2023-02-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "neck-gable",
+     "kind": "other",
+     "where": "brick neck gable with a round white head",
+     "approxSizeM": [
+      7.1,
+      6.1
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "halfGable"
+    },
+    {
+     "id": "cartouches",
+     "kind": "other",
+     "where": "two carved white tablets",
+     "approxSizeM": [
+      0.5,
+      0.75
+     ],
+     "plan": "simplified",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "plain tablets with a disc"
+    },
+    {
+     "id": "round-lights",
+     "kind": "other",
+     "where": "two round lights in the long side",
+     "approxSizeM": [
+      0.7,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "disc"
+    },
+    {
+     "id": "corner-shop",
+     "kind": "other",
+     "where": "white shop floor that turns the corner",
+     "approxSizeM": [
+      9.8,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "shopWood"
+    }
+   ]
+  }
+ ]
+}

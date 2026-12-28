@@ -1,0 +1,14 @@
+{
+ "pic": "2026-12-27-keizersgracht-quay-after",
+ "sha": "970388842905e0cf",
+ "at": "52.363572,4.895955,119.8",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "corner-bay (83-92 % from the left)",
+   "what": "1 % of the front is wall left of the windows, 32 % right",
+   "answer": "known: a house front, unchanged by this pull request; in TODO \"P1 bridges\""
+  }
+ ]
+}

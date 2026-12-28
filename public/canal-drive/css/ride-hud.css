@@ -74,7 +74,10 @@
 .compact .ride-goal-help { min-height: 44px; }
 /* On an upright phone the goal hangs under the street sign, exactly as wide (David, 2026-12-27). */
 .stacked .ride-goal[data-ride-goal="ride"] { flex-direction: row; justify-content: space-between; max-width: 100%; flex-wrap: nowrap; min-height: 36px; padding: 6px 12px; gap: 14px; }
-.stacked .ride-goal .goal-plate { order: 1; font-size: 18px; }
+/* One long word (Rembrandtmonument) gets smaller type, or the plate grows over the map beside it. */
+.stacked .ride-goal .goal-plate { order: 1; font-size: clamp(12px, calc((100vw - 272px) / (var(--goal-word, 1) * .5)), 18px); }
+.stacked .ride-goal, .stacked .ride-here-sign { min-width: 0; }
+.goal-plate > span { min-width: 0; overflow-wrap: anywhere; }
 .stacked .ride-goal[data-ride-goal="ride"] .ride-goal-distance { margin-left: 0; }
 /* A delivery's next bag comes down as a new ticket; at the door the earned sign goes up on it. */
 .ride-goal[data-ride-goal="delivery"] { animation: ride-ticket-drop .5s cubic-bezier(.2, 1.2, .4, 1); }

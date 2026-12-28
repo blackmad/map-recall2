@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelstraat-49",
+ "pand": "0363100012168046",
+ "brief": "scripts/landmarks/vijzelstraat-49-builder.ts",
+ "signature": [
+  "bent-pediment",
+  "round-roof",
+  "entrance",
+  "round-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 282,
+   "lengthM": 12.8,
+   "centre": [
+    4.8931903,
+    52.3657988
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2021-03-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "bent-pediment",
+     "kind": "other",
+     "where": "bent cream pediment with a medallion over the middle",
+     "approxSizeM": [
+      6.2,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "poly and ribbon"
+    },
+    {
+     "id": "round-roof",
+     "kind": "other",
+     "where": "round metal roof over both wings",
+     "approxSizeM": [
+      12.8,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "stepped hipBox"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "dark glazed entrance two storeys high with a glass canopy",
+     "approxSizeM": [
+      5.2,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "hall and over"
+    },
+    {
+     "id": "round-dormers",
+     "kind": "other",
+     "where": "a round-headed dormer over each wing",
+     "approxSizeM": [
+      1.3,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "dormer"
+    }
+   ]
+  }
+ ]
+}

@@ -3436,6 +3436,17 @@
    "name": "Westindische Buurt",
    "shots": [
     {
+     "label": "Corantijnstraat 2, primary school",
+     "lat": 52.362048,
+     "lng": 4.852595,
+     "view": "chase",
+     "at": [
+      4.853271,
+      52.361594,
+      318
+     ]
+    },
+    {
      "label": "Roodenburgh housing, Surinameplein 2, Surinamestraat 2-40 (even), Baarsjesweg 310-314",
      "lat": 52.35877819,
      "lng": 4.85402363,

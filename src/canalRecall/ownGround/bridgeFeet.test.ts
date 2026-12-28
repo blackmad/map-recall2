@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { KitFeet } from './bridgeKit';
-import { JOIN_MAX_M, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutSpikes } from './bridgeFeet';
+import { JOIN_MAX_M, besideBanks, bridgeMouths, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutInside, withoutSpikes } from './bridgeFeet';
 import { LINE_TOL_M, onSurveyEdge } from './deckLine';
 import { axisAt, besideDecks } from './decks';
 import type { DeckSurface } from './surface';
@@ -118,4 +118,42 @@ test('of two decks side by side neither has a railing between them', () => {
   // The next piece of the same road goes on from its end, not beside it: the railing runs on over the joint.
   const next = deck('next', 0); (next.profile as { x: Float64Array }).x = Float64Array.from(s, v => v + 20); (next.profile as { bbox: number[] }).bbox = [20, -4, 40, 4];
   for (const x of [18, 19.5, 20]) assert.ok(!besideDecks(deck('a', 0), [next])(x, 4) && !besideDecks(deck('a', 0), [next])(x, -4));
+});
+
+// The Reguliersgracht at the Keizersgracht (52.363532, 4.89601), ride note 8aaf01b7: the map's way in is 4 m narrower than the opening and starts 1.5 m before the face.
+const wide: KitFeet = { ...feet, open: [[[0.5, 4], [19.5, 4]], [[0.5, -4], [19.5, -4]]] };
+const narrow: Vec2[] = [[-5, 14], [-1, 5.5], [5, 5.5], [5, -5.5], [-1, -5.5], [-5, -14]];
+
+test('the quay runs from where the map turns in straight on to the face, and the head before the opening is water', () => {
+  const mouths = bridgeMouths([wide], [narrow]);
+  assert.equal(mouths.length, 2, 'both corners of the west bank');
+  const north = mouths.find(m => m.bank.flat().some(v => v === 5.5))!;
+  assert.ok(north.bank.some(p => near(p, [-1, 5.5])) && north.bank.some(p => near(p, [0, 4])), JSON.stringify(north.bank));
+  const [a, b] = north.bank;
+  assert.ok(-(b[1] - a[1]) > 0, 'the canal (+x) is on its left');
+  const wet = inOpenings([north.ring]);
+  assert.ok(wet(2, 5) && wet(5, 5.4) && !wet(-1.5, 5) && !wet(2, 3), 'before the opening only');
+  assert.ok(besideBanks([north.bank])(-0.4, 4.9) && !besideBanks([north.bank])(-3, 8));
+});
+
+test('no mouth where the bank meets the face, a street lies on the head, or the bridge has no arches', () => {
+  assert.equal(bridgeMouths([wide], [[[0, 30], [0, 4.1], [5, 4.1], [5, -4.1], [0, -4.1], [0, -30]]]).length, 0);
+  assert.equal(bridgeMouths([wide], [narrow], () => true).length, 0);
+  assert.equal(bridgeMouths([{ ...feet, open: null }], [narrow]).length, 0);
+  assert.equal(bridgeMouths([wide], [narrow], undefined, (_x, y) => y > 5.5).length, 1, 'a landing lies before the north face');
+  assert.equal(bridgeMouths([wide], [[...narrow].reverse()]).length, 0, 'land and water the other way round');
+  assert.equal(bridgeMouths([wide], [[[-5, 14], [0.8, 3.9], [5, 3.9], [5, -3.9], [0.8, -3.9], [-5, -14]]]).length, 0, 'a quay that comes in at a slant');
+  assert.equal(bridgeMouths([wide], [[[-5, 14], [-1, 8], [19, 8], [22, 14]]]).length, 0, 'a wall further off along the whole face');
+});
+
+test('a deck\'s top is cut where it ran out over the water, and keeps the rest', () => {
+  const m = { positions: [0, 0, 1, 4, 0, 1, 4, 4, 1, 0, 4, 1], uvs: [0, 0, 4, 0, 4, 4, 0, 4], indices: [0, 1, 2, 0, 2, 3] };
+  const size = (q: typeof m) => { let s = 0; for (let t = 0; t < q.indices.length; t += 3) { const [a, b, c] = [0, 1, 2].map(k => q.indices[t + k] * 3), P = q.positions; s += ((P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a])) / 2; } return s; };
+  for (const ring of [[[1, 1], [3, 1], [3, 3], [1, 3]], [[1, 3], [3, 3], [3, 1], [1, 1]]] as Vec2[][]) {
+    const cut = withoutInside(m, [ring]);
+    assert.ok(Math.abs(size(cut) - 12) < 1e-9, `${size(cut)} m2 left, facing up`);
+    assert.equal(cut.positions.length / 3, cut.uvs.length / 2);
+  }
+  assert.deepEqual(withoutInside(m, [[[9, 9], [10, 9], [10, 10]]]).indices, m.indices);
+  assert.equal(m.positions.length, 12, 'the mesh itself is left alone');
 });

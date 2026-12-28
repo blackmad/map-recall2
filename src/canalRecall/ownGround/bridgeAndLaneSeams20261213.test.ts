@@ -15,6 +15,7 @@ import { flatDeckAprons } from './decks.js';
 import { planLaneStrips, STRIP_STEP_M } from './laneStrips.js';
 import { prepareWays } from './streets.js';
 import { GroundStore, toLocal } from './groundStore.js';
+import { parapetTrace } from './bridgeKit.js';
 import { buildCell } from './groundCell.js';
 import { HitIndex, topClass } from './bridgeGaps.js';
 import type { MeshArrays } from './drape.js';
@@ -236,4 +237,31 @@ test('01e0bffd Prinsengracht bridge (BRU0069) pinned on published extract: the d
     assert.ok(P[i + 2] <= top(P[i], P[i + 1]) + 0.02, `the deck's side stands ${(P[i + 2] - top(P[i], P[i + 1])).toFixed(2)} m out of the pavement`);
   }
   assert.ok(seen > 0, 'the deck still ends there');
+});
+
+test('8aaf01b7 and 2b3657f8 Reguliersgracht at the Keizersgracht (BRU0039, BRU0038) pinned on published extract: open water before the arch, a railing over the whole opening, paving along the whole quay', async () => {
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const [x, y] = toLocal(4.89601, 52.363532), input = await store.cellInput(store.cellAt(x, y), 0), lines: { id: string; side: number; m: number }[] = [];
+  parapetTrace.fn = (id, side, line, { level }) => { if (level === 0) lines.push({ id, side, m: line[line.length - 1].s - line[0].s }); };
+  let layers: ReturnType<typeof buildCell>['layers'];
+  try { ({ layers } = buildCell(input)); } finally { parapetTrace.fn = null; }
+  // The head of land with its loose stones lay up to 1.5 m before the bridge's face, from 0 to 1.5 m into the opening.
+  const Q = layers.quay!, loose: string[] = [];
+  for (let t = 0; t < Q.indices.length; t += 3) {
+    const [cx, cy] = [0, 1].map(k => (Q.positions[Q.indices[t] * 3 + k] + Q.positions[Q.indices[t + 1] * 3 + k] + Q.positions[Q.indices[t + 2] * 3 + k]) / 3);
+    if (cx > x - 2 && cx < x - 0.3 && cy > y - 1.6 && cy < y - 0.4) loose.push(`${(cx - x).toFixed(1)},${(cy - y).toFixed(1)}`);
+  }
+  assert.deepEqual(loose, [], 'pieces of quay before the arch');
+  const east = lines.filter(l => l.id === 'BRU0038' && l.side === -1).reduce((s, l) => s + l.m, 0);
+  assert.ok(east > 17, `the railing on the east side is ${east.toFixed(1)} m long; it stopped at 12.7`);
+  // The strip beside the parking bays, 20 m from the bridge.
+  const [bx, by] = toLocal(4.89645, 52.363585), paved = pavedTop(PAVED.flatMap(l => layers[l] ?? []) as unknown as MeshArrays[], [[[bx - 6, by - 4], [bx + 6, by + 4]]]);
+  let bare = 0;
+  for (let i = 0; i + 2 < Q.positions.length; i += 3) {
+    const [qx, qy] = [Q.positions[i], Q.positions[i + 1]];
+    if (Math.hypot(qx - bx, qy - by) > 6 || Q.positions[i + 2] < 0) continue;
+    if ([[0.35, 0], [-0.35, 0], [0, 0.35], [0, -0.35]].every(([dx, dy]) => paved(qx + dx, qy + dy) === -Infinity)) bare++;
+  }
+  assert.equal(bare, 0, 'stones with bare land beside them');
 });

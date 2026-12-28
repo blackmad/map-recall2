@@ -143,6 +143,8 @@ export interface Track {
   /** Street-name anchors along the network, in draw order. */
   labels?: StreetLabelAnchor[];
   segments: RoadSegment[];
+  /** Every way within street following's reach of a point, named. */
+  getRoadContacts?(x: number, y: number): import('../streetFollow').FollowContact[];
   /** The surface spatial index over `segments` (road-network.js). */
   roadIndex?: RoadSpatialIndex | null;
   startPoint: WorldPoint;
@@ -307,6 +309,8 @@ export interface VectorMap {
   isPlayerBoatReady(): boolean;
   isPlayerTransitReady?(): boolean;
   setRoute(routePath: readonly WorldPoint[] | null, loader: OsmLoader, visible: boolean): void;
+  /** The painted arrow before the next crossing (roadArrow.ts), or null. */
+  setRoadArrow?(view: import('../roadArrow').RoadArrowView | null, loader: OsmLoader): void;
   setStreetHighlights(
     track: Track, loader: OsmLoader, learnedNames: Set<string>,
     activeName: string, activeSegmentIndex: number,

@@ -64,6 +64,8 @@ export function copingBase(hard: readonly MeshArrays[], green: readonly MeshArra
 
 /** The paving alone, without the land and the kerbs. */
 export const PAVED: readonly GroundLayer[] = COPING_ON.filter(l => l !== 'land' && l !== 'bare' && l !== 'kerb');
+/** What grows beside the quay, or is laid out in a park there: no paving is put under it (cornerPaving.ts). */
+export const GREEN: readonly GroundLayer[] = ['lawn', 'garden', 'park', 'wood', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'turf'];
 /** The top of the paving as it is drawn near these shores, -Infinity where none is. */
 export function pavedTop(paved: readonly MeshArrays[], shores: readonly (readonly Vec2[])[]): HeightFn {
   if (!shores.length) return () => -Infinity;

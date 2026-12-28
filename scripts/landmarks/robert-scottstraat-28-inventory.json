@@ -1,0 +1,167 @@
+{
+ "schemaVersion": 1,
+ "id": "robert-scottstraat-28",
+ "pand": "0363100012097934",
+ "brief": "scripts/landmarks/robert-scottstraat-28-brief.md",
+ "signature": [
+  "yellow-window-bands",
+  "turquoise-legs",
+  "white-frame",
+  "sign-boards"
+ ],
+ "walls": [
+  {
+   "tag": "w01-259",
+   "bearing": 259,
+   "lengthM": 61.8,
+   "centre": [
+    4.846313,
+    52.373686
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_03_55_00272",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-window-bands",
+     "kind": "window-shape",
+     "where": "two storeys of wide windows with bright yellow frames, twelve bays long",
+     "approxSizeM": [
+      92.4,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track24_Sphere_00110",
+     "how": "cut openings with nine lights in three rows per bay, yellow hoods above"
+    },
+    {
+     "id": "turquoise-legs",
+     "kind": "other",
+     "where": "pale turquoise posts between the bays that become slanting legs on the ground floor",
+     "approxSizeM": [
+      0.34,
+      10.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track24_Sphere_00110",
+     "how": "posts standing out from the wall, tapered legs before a set-back ground floor"
+    },
+    {
+     "id": "white-frame",
+     "kind": "other",
+     "where": "white concrete frame round the two upper storeys",
+     "approxSizeM": [
+      92.4,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track24_Sphere_00110",
+     "how": "roof beam, floor beam and end posts standing out"
+    },
+    {
+     "id": "sign-boards",
+     "kind": "lettering",
+     "where": "white boards over both doors with El Kadisia in green letters and a flower mark",
+     "approxSizeM": [
+      7.3,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track24_Sphere_00110",
+     "how": "raised boards with block letters; the small print is left out"
+    }
+   ]
+  },
+  {
+   "tag": "w02-79",
+   "bearing": 79,
+   "lengthM": 30.7,
+   "centre": [
+    4.8465035,
+    52.373852
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-79",
+   "bearing": 79,
+   "lengthM": 22.9,
+   "centre": [
+    4.84655,
+    52.373538
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-169",
+   "bearing": 169,
+   "lengthM": 12.5,
+   "centre": [
+    4.846494,
+    52.3734255
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_08_03_55_00262",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-end",
+     "kind": "other",
+     "where": "dark brick end wall with stone-size bricks standing out, a square white picture board and a flagpole",
+     "approxSizeM": [
+      12.5,
+      10.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_1245_Track24_Sphere_00110",
+     "how": "brick panel in a white frame with small blocks, board and pole"
+    }
+   ]
+  },
+  {
+   "tag": "w05-79",
+   "bearing": 79,
+   "lengthM": 8,
+   "centre": [
+    4.846572,
+    52.373683
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-168",
+   "bearing": 168,
+   "lengthM": 4.7,
+   "centre": [
+    4.84655,
+    52.3736435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

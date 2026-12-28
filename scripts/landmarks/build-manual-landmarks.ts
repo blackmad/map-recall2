@@ -201,6 +201,13 @@ import {buildBosEnLommerplein73} from './bos-en-lommerplein-73-175-builder';
 import {buildSpuistraat165119} from './spuistraat-165119-builder';
 import {buildKattenburgerstraat206} from './kattenburgerstraat-206-266-builder';
 import {buildTilanusstraat23} from './tilanusstraat-23-builder';
+import {buildLeidsestraat2} from './leidsestraat-2-builder';
+import {buildNieuwendijk1} from './nieuwendijk-1-builder';
+import {buildHaarlemmerstraat1} from './haarlemmerstraat-1-builder';
+import {buildVijzelstraat49} from './vijzelstraat-49-builder';
+import {buildVijzelstraat103} from './vijzelstraat-103-builder';
+import {buildUtrechtsestraat5460} from './utrechtsestraat-54-60-builder';
+import {buildHaarlemmerdijk95113} from './haarlemmerdijk-95-113-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -708,6 +715,9 @@ import {buildKleineKomedie} from './kleine-komedie-builder';
 import {buildHuisMarseille} from './huis-marseille-builder';
 import {buildPurmerweg116} from './purmerweg-116-builder';
 import {buildCornelisKrusemanstraat10} from './cornelis-krusemanstraat-10-builder';
+import {buildTweedeBoerhaavestraat22} from './tweede-boerhaavestraat-22-builder';
+import {buildRustenburgerstraat246} from './rustenburgerstraat-246-builder';
+import {buildRobertScottstraat28} from './robert-scottstraat-28-builder';
 import {buildLastageweg50} from './lastageweg-50-builder';
 import {buildHogeweg61} from './hogeweg-61-builder';
 import {buildNieuweUilenburgerstraat96} from './nieuwe-uilenburgerstraat-96-builder';
@@ -716,6 +726,9 @@ import {buildDongestraat8Dintelstraat7} from './dongestraat-8-dintelstraat-7-bui
 import {buildWillemWitsenstraat14} from './willem-witsenstraat-14-builder';
 import {buildRodeKruisstraat8} from './rode-kruisstraat-8-builder';
 import {buildWognumerplantsoen2} from './wognumerplantsoen-2-builder';
+import {buildCorantijnstraat2} from './corantijnstraat-2-builder';
+import {buildWillemWitsenstraat12} from './willem-witsenstraat-12-builder';
+import {buildTweedeBoerhaavestraat51} from './tweede-boerhaavestraat-51-builder';
 import {buildHaarlemmerpoort} from './haarlemmerpoort-builder';
 import {buildTheMovies} from './the-movies-builder';
 import {buildRembrandtHouse} from './rembrandt-house-builder';
@@ -1209,6 +1222,7 @@ import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
 import {takeRetailBays} from './hand-block-kit';
 import {addWallWindows,wallWindowsFile} from './wall-windows';
+import {closeSlits} from './close-slits';
 import {addPhotoDoors} from './photo-doors';
 import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
@@ -1541,6 +1555,8 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  triReport(id);
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
+ // The short side of a step in the front that the builder never drew (close-slits.ts, closed-slits.json; none: unchanged).
+ if(snap){const shut=closeSlits(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts);if(shut)console.log(id,'closed slits',JSON.stringify(shut));}
  // Openings a street photo shows on walls the builder left plain (wall-windows.ts, `<id>-wall-windows.json`; none: unchanged). After the snap, which judges the builder's own openings as a set.
  let cutWalls=false; // a wall with holes keeps 16-bit corners: at 14 bits the pieces of a 100 m wall part by up to 6 mm and light shows between them
  if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts,cut);if(added){const {at,...counts}=added;cutWalls=added.placed>Object.values(added.onWall).reduce((s,n)=>s+n,0);if(cutWalls)cutModels.add(id);console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
@@ -1818,6 +1834,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='huis-marseille')buildHuisMarseille(helpers);
     else if(id==='purmerweg-116')buildPurmerweg116(helpers);
     else if(id==='cornelis-krusemanstraat-10')buildCornelisKrusemanstraat10(helpers);
+    else if(id==='tweede-boerhaavestraat-22')buildTweedeBoerhaavestraat22(helpers);
+    else if(id==='rustenburgerstraat-246')buildRustenburgerstraat246(helpers);
+    else if(id==='robert-scottstraat-28')buildRobertScottstraat28(helpers);
     else if(id==='lastageweg-50')buildLastageweg50(helpers);
     else if(id==='hogeweg-61')buildHogeweg61(helpers);
     else if(id==='nieuwe-uilenburgerstraat-96')buildNieuweUilenburgerstraat96(helpers);
@@ -1826,6 +1845,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='willem-witsenstraat-14')buildWillemWitsenstraat14(helpers);
     else if(id==='rode-kruisstraat-8')buildRodeKruisstraat8(helpers);
     else if(id==='wognumerplantsoen-2')buildWognumerplantsoen2(helpers);
+    else if(id==='corantijnstraat-2')buildCorantijnstraat2(helpers);
+    else if(id==='willem-witsenstraat-12')buildWillemWitsenstraat12(helpers);
+    else if(id==='tweede-boerhaavestraat-51')buildTweedeBoerhaavestraat51(helpers);
     else if(id==='haarlemmerpoort')buildHaarlemmerpoort(helpers);
     else if(id==='rembrandt-house')buildRembrandtHouse(helpers);
     else if(id==='heineken-experience-amsterdam')buildHeinekenExperience(helpers);
@@ -2759,6 +2781,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='spuistraat-165119')buildSpuistraat165119(helpers);
     else if(id==='kattenburgerstraat-206-266')buildKattenburgerstraat206(helpers);
     else if(id==='tilanusstraat-23')buildTilanusstraat23(helpers);
+    else if(id==='leidsestraat-2')buildLeidsestraat2(helpers);
+    else if(id==='nieuwendijk-1')buildNieuwendijk1(helpers);
+    else if(id==='haarlemmerstraat-1')buildHaarlemmerstraat1(helpers);
+    else if(id==='vijzelstraat-49')buildVijzelstraat49(helpers);
+    else if(id==='vijzelstraat-103')buildVijzelstraat103(helpers);
+    else if(id==='utrechtsestraat-54-60')buildUtrechtsestraat5460(helpers);
+    else if(id==='haarlemmerdijk-95-113')buildHaarlemmerdijk95113(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);
