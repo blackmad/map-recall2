@@ -1,0 +1,24 @@
+branch fe88d8d12 (200fe89cd) fails 36; main 9a71c08e4 77 (82 cells)
+Fail on branch, not on main:
+Changed vs r37:
+1c1
+< FAIL -10_-3 steep: 3054, ceiling 3033
+---
+> FAIL -10_-3 steep: 3053, ceiling 3033
+7d6
+< FAIL -1_5 blocked: 1, ceiling 0
+11d9
+< FAIL -4_-4 shard: 187, ceiling 179
+23c21
+< FAIL 3_-8 gap: 39, ceiling 28
+---
+> FAIL 3_-8 gap: 40, ceiling 28
+25d22
+< FAIL 4_-7 deckless: 1174, ceiling 1162
+counter sums, branch minus main: {'mismatch': -3053, 'deckless': -1541, 'steep': -2854, 'cut': -2269, 'blocked': -3, 'hole': -8, 'gap': -175, 'hanging': -53, 'shard': -377, 'raised': -3}
+1_-5 hole 6 -> 4 shard 62 -> 65 gap 16 -> 9
+3_-7 hole 0 -> 0 shard 75 -> 73 gap 7 -> 0
+4_-7 hole 1 -> 1 shard 82 -> 68 gap 12 -> 11
+3_-8 hole 2 -> 0 shard 101 -> 74 gap 42 -> 40
+-1_5 hole 0 -> 0 shard 71 -> 71 gap 10 -> 10
+-4_-4 hole 0 -> 0 shard 176 -> 176 gap 18 -> 20
