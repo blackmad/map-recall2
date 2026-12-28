@@ -2236,6 +2236,25 @@
   }
 
   // src/canalRecall/game/recallRules.ts
+  function segmentsIntersect(p1, p2, p3, p4) {
+    const d = (p2.x - p1.x) * (p4.y - p3.y) - (p2.y - p1.y) * (p4.x - p3.x);
+    if (Math.abs(d) < 1e-9) return false;
+    const t2 = ((p3.x - p1.x) * (p4.y - p3.y) - (p3.y - p1.y) * (p4.x - p3.x)) / d;
+    const u = ((p3.x - p1.x) * (p2.y - p1.y) - (p3.y - p1.y) * (p2.x - p1.x)) / d;
+    return t2 >= 0 && t2 <= 1 && u >= 0 && u <= 1;
+  }
+  var CROSSING_MIN_ANGLE_DEG = 35;
+  function distanceToSegment(point, a, b) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const lengthSquared = dx * dx + dy * dy;
+    if (lengthSquared === 0) return Math.hypot(point.x - a.x, point.y - a.y);
+    const t2 = Math.max(0, Math.min(
+      1,
+      ((point.x - a.x) * dx + (point.y - a.y) * dy) / lengthSquared
+    ));
+    return Math.hypot(point.x - (a.x + t2 * dx), point.y - (a.y + t2 * dy));
+  }
   var MAX_HEADING_OFF_ROAD = Math.PI / 4;
   var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
 
@@ -2735,6 +2754,40 @@
     }
     return lines;
   }
+  var WATER_UNDER_MIDDLE_METERS = 25;
+  var LONG_DECK_RATIO = 3;
+  function waterAcrossLongDeck(deck, waterLines, center, pxPerMeter) {
+    const points = deck.flat();
+    if (points.length < 2) return null;
+    let far = points[0], other = points[0], length = 0;
+    for (const p of points) for (const q of points) {
+      const d = Math.hypot(p.x - q.x, p.y - q.y);
+      if (d > length) {
+        length = d;
+        far = p;
+        other = q;
+      }
+    }
+    if (!length) return null;
+    const ux = (other.x - far.x) / length, uy = (other.y - far.y) / length;
+    const across = (p) => (p.y - far.y) * ux - (p.x - far.x) * uy;
+    const offsets = points.map(across);
+    const left = Math.min(...offsets), right = Math.max(...offsets);
+    if (length < LONG_DECK_RATIO * (right - left)) return null;
+    const minSine = Math.sin(CROSSING_MIN_ANGLE_DEG * Math.PI / 180);
+    let nearest = Infinity;
+    for (const line of waterLines) for (let i = 1; i < line.length; i++) {
+      const a = line[i - 1], b = line[i];
+      nearest = Math.min(nearest, distanceToSegment(center, a, b));
+      const run = Math.hypot(b.x - a.x, b.y - a.y);
+      if (!run || Math.abs(across(b) - across(a)) / run < minSine) continue;
+      if (deck.some((way) => way.some((p, k) => k > 0 && segmentsIntersect(way[k - 1], p, a, b)))) return null;
+    }
+    if (nearest > WATER_UNDER_MIDDLE_METERS * pxPerMeter) return null;
+    const at = (center.x - far.x) * ux + (center.y - far.y) * uy, half = (right - left) / 2 + 5 * pxPerMeter, mid = (left + right) / 2;
+    const point = (v) => ({ x: far.x + ux * at - uy * v, y: far.y + uy * at + ux * v });
+    return [point(mid - half), point(mid + half)];
+  }
   function buildBridges(features, crossingIndex, toWorld, waters = []) {
     const bridges = [];
     for (const feature of features) {
@@ -2765,7 +2818,13 @@
         lines,
         crossings: source.map((crossing) => {
           const waterLines = crossing.waterway && waters.length ? crossingWaterLines(waters, crossing.waterway, crossing.center, toWorld) : [];
-          return { ...crossing, ...toWorld(crossing.center), ...waterLines.length ? { waterLines } : {} };
+          const at = toWorld(crossing.center);
+          if (waterLines.length && source.length === 1) {
+            const north = toWorld([crossing.center[0] + 1 / 111320, crossing.center[1]]);
+            const across = waterAcrossLongDeck(lines, waterLines, at, Math.hypot(north.x - at.x, north.y - at.y));
+            if (across) waterLines.push(across);
+          }
+          return { ...crossing, ...at, ...waterLines.length ? { waterLines } : {} };
         }),
         distractors: (feature.distractors || []).filter((name) => !GENERIC_BRIDGE_NAME_PATTERN.test(name)),
         wikipediaUrl: feature.wikipediaUrl || "",

@@ -58,7 +58,8 @@ async function boot(page: Page) {
     g._renderLandmarkNotice = function (...a: unknown[]) {
       const r = render.apply(this, a);
       const c = w.__click;
-      if (c && this._landmarkCardBounds && c.cardMs == null) {
+      // The riding screen's card is the page's own (`_noticeModel`, a shop's `shop`); the canvas card had bounds.
+      if (c && (this._landmarkCardBounds || this._noticeModel || this._landmarkNotice?.shop) && c.cardMs == null) {
         c.cardMs = performance.now() - c.start;
         const vm = this.vectorMap, sig = vm._signatureLandmarks;
         c.highlight = vm._threeBuildings?.highlighted?.size ? 'mesh'

@@ -94,6 +94,7 @@ test.describe('aerial ground bases', () => {
     const run = await flyAndLand(page, '&groundBasesAerial=0');
     console.log(`flag off: sync while aerial ${run.calls.aerialSync}, sliced ${run.calls.sliced.length}`);
     expect(run.calls.aerialSync, 'the pin discriminates: the old path re-bases from the air').toBeGreaterThan(0);
-    expect(run.calls.sliced.length).toBe(0);
+    // The relief lifts houses in slices as its tiles arrive, with the flag on or off (`liftArrivedRelief`): counted here is the catch-up.
+    expect(run.stats.slices, 'no sliced catch-up').toBe(0);
   });
 });

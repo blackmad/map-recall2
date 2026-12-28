@@ -115,8 +115,10 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
     }
     return null;
   }, name);
-  await expect.poll(() => findLabel(GURDWARA.name), { timeout: 60_000 }).not.toBeNull();
-  const label = (await findLabel(GURDWARA.name))!;
+  // Placed, and still there a second later: names come and go while the city arrives.
+  let label = null as Awaited<ReturnType<typeof findLabel>>;
+  await expect.poll(async () => { if (!await findLabel(GURDWARA.name)) return false; await page.waitForTimeout(1000); return !!(label = await findLabel(GURDWARA.name)); }, { timeout: 60_000 }).toBe(true);
+  if (!label) throw new Error('unreachable');
   if (label.frame) await clickFrame(page, label.x, label.y); else await page.mouse.click(label.x, label.y);
   const gurdwara = await notice(page);
   console.log('gurdwara card', JSON.stringify(gurdwara));

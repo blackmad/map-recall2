@@ -3843,6 +3843,21 @@
     return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
+  // src/canalRecall/game/recallRules.ts
+  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
+  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
+  function hudWithholdsRouteName(input2) {
+    if (input2.promptName) return true;
+    if (input2.teaches) return false;
+    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
+    if (!input2.roadName || input2.roadName === input2.currentName) return false;
+    return !input2.revealed && !input2.learned;
+  }
+  function routePlaqueName(input2) {
+    const answerHidden = hudWithholdsRouteName(input2);
+    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
+  }
+
   // src/canalRecall/game/landmarkData.ts
   function pointInPolygon(x, y, ring) {
     let inside = false;
@@ -8720,21 +8735,6 @@
       if (maskSpoiledName(text, [asked], "") !== text) return true;
     }
     return false;
-  }
-
-  // src/canalRecall/game/recallRules.ts
-  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
-  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
-  function hudWithholdsRouteName(input2) {
-    if (input2.promptName) return true;
-    if (input2.teaches) return false;
-    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
-    if (!input2.roadName || input2.roadName === input2.currentName) return false;
-    return !input2.revealed && !input2.learned;
-  }
-  function routePlaqueName(input2) {
-    const answerHidden = hudWithholdsRouteName(input2);
-    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
   }
 
   // src/canalRecall/ownMap/labelPolicy.ts

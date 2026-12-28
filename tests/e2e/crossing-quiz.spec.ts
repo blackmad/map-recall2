@@ -60,7 +60,9 @@ async function crossBridge(page: Page, bridgeName: string, crossingIndex: number
           const d = (q.x - p.x) * (b.y - a.y) - (q.y - p.y) * (b.x - a.x);
           const t = ((a.x - p.x) * (b.y - a.y) - (a.y - p.y) * (b.x - a.x)) / d, u = ((a.x - p.x) * (q.y - p.y) - (a.y - p.y) * (q.x - p.x)) / d;
           const at = { x: p.x + t * (q.x - p.x), y: p.y + t * (q.y - p.y) }, far = Math.hypot(at.x - crossing.x, at.y - crossing.y);
-          if (d && t >= 0 && t <= 1 && u >= 0 && u <= 1 && (!wet || far < wet.far)) wet = { at, span: [p, q], far };
+          // A shore running beside the deck is not crossed, for the game either (CROSSING_MIN_ANGLE_DEG, 35).
+          const steep = Math.abs(d) >= Math.sin(35 * Math.PI / 180) * Math.hypot(q.x - p.x, q.y - p.y) * Math.hypot(b.x - a.x, b.y - a.y);
+          if (d && steep && t >= 0 && t <= 1 && u >= 0 && u <= 1 && (!wet || far < wet.far)) wet = { at, span: [p, q], far };
         }
       }
     }

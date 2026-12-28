@@ -129,14 +129,18 @@ test('cycling boards an IJ ferry, is kept off the bank, and docks at any pier', 
     const g=(window as any).canalRecallGame, p=g.player;
     const target=g.track.segments.find((s:any)=>s.ferryLink?.ref==='F3').ferryLink.to;
     p.angle=Math.atan2(target.y-p.y,target.x-p.x);
+    // Where it docks, caught on the frame: the bike rides on up the road while the key is still down.
+    p.ferryLanding=null;
+    const watch=()=>{ if (p.ferryLanding) (window as any).__docked={x:p.ferryLanding.x,y:p.ferryLanding.y}; else requestAnimationFrame(watch); };
+    watch();
   });
   await forward(true);
   await expect.poll(()=>page.evaluate(()=>!(window as any).canalRecallGame.player.ferryOrigin),{timeout:18000}).toBe(true);
   await forward(false);
   const sailing = await page.evaluate(()=>{
-    const g=(window as any).canalRecallGame, p=g.player;
+    const g=(window as any).canalRecallGame;
     const link=g.track.segments.find((s:any)=>s.ferryLink?.ref==='F3').ferryLink;
-    const distance=Math.hypot(p.x-link.to.x,p.y-link.to.y);
+    const at=(window as any).__docked, distance=Math.hypot(at.x-link.to.x,at.y-link.to.y);
     return {distance,dockedOnBike:!g.vectorMap._playerFerry.visible};
   });
   expect(sailing.distance).toBeLessThan(60);

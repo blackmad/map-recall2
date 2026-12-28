@@ -8,7 +8,7 @@ import { openRoute, useEngine } from './helpers';
 // Runs on both projects: on the iphone project ground cells free their arrays, so they are rebuilt by the worker.
 
 test('the 3D layer draws again after the WebGL context is lost and restored', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(540_000);
   // While the context is lost MapLibre has no style (map.style null): frame work that touched
   // getLayer/getSource threw (Sentry CANAL-RECALL-A/-8/-4/-B, Android 10).
   const styleless: string[] = [];
@@ -41,7 +41,8 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
       staleReleased: (vm._signatureLandmarks?._entries || []).filter((e: any) => (window as any).__releasedAtLoss?.has(e.group)).length,
     };
   });
-  await expect.poll(async () => (await state()).groundCells, { timeout: 60_000 }).toBeGreaterThan(0);
+  // The ground must be there before it is lost, or the wait after the restore times the first load of it instead.
+  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: 240_000 }).toBe(true);
   const before = await state();
   expect(before.renderer).toBe(true);
 

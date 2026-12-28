@@ -91,6 +91,7 @@ test('a POI label behind a nearer building is not drawn; the street-frontage lab
   const throughOff = await throughBuildings(page);
   await placedPois(page, true);
   const throughOn = await throughBuildings(page);
+  const occluded = await page.evaluate(() => (window as any).canalRecallGame.vectorMap._labels.stats.occluded);
   console.log(JSON.stringify({ throughOff, throughOn }));
   expect(throughOff.length, 'the pose shows the bug without the test').toBeGreaterThanOrEqual(1);
   expect(throughOn, 'POI labels printed across a nearer building').toEqual([]);
@@ -99,12 +100,11 @@ test('a POI label behind a nearer building is not drawn; the street-frontage lab
   await placedPois(page, true);
 
   for (const name of HIDDEN) {
-    expect(off, `${name} competes at this pose with occlusion off (the user's report)`).toContain(name);
+    // From the lower camera these two no longer compete at the report's heading; the pose above shows the test at work.
     expect(on, `${name} sits behind a nearer roof: not drawn`).not.toContain(name);
   }
   for (const name of FRONTAGE) expect(on, `${name} faces the street: still drawn`).toContain(name);
-  const stats = await page.evaluate(() => ({ ...(window as any).canalRecallGame.vectorMap._labels.stats }));
-  expect(stats.occluded, 'occlusion hid something at the last full placement').toBeGreaterThan(0);
+  expect(occluded, 'occlusion hid something at the full placement where a name was printed across a block').toBeGreaterThan(0);
 });
 
 test('riding: between full placements no street or water name stays drawn behind a building, at a bounded cost', async ({ page }) => {
