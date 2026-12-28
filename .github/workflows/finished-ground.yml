@@ -75,7 +75,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: settings
-      # A square that comes out as it did for the live files is taken from there, repaired and packed; a forced build takes none.
+      # A square that comes out as it did for the live files is taken from there, packed and checked; a forced build takes none.
       - run: npx tsx scripts/own-ground/build-finished-ground.ts --all --details=full,touch --init=settings.json --shard=${{ matrix.share }}/10 --out=finished --check ${{ inputs.force != true && format('--live={0}', env.HOST) || '' }}
       - uses: actions/upload-artifact@v4
         with:

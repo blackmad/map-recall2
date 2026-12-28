@@ -20,12 +20,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 The plan is to end patches between pairs of layers: one pass over a finished ground square (`groundResolver.ts`), proven by a validator (`groundValidator.ts`).
 It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3, -1_1, -2_-2, -2_0, -1_-1) meet all four conditions; no limit goes up for it.
 
-- **Cost, on the five trial squares (26 Dec):** in the ready-made ground (`build-finished-ground.ts --trials='{"groundWhole":true}'`) the pass costs a rider no building time. It does make
-  the files half as big again (2.2-2.6 to 3.5-4.2 MB a square) and gives them a fifth more triangles, mostly points on shared borders, which every layer stores for itself: store them once.
-  Phones build their own ground, where it still takes 1.2 to 1.6 times as long: not there.
-- **`overschiestraat-underpass`:** 556 m2 against its edge ceiling of 494 + 5 %. Only `thin` rose (103 to 214), a triangle's shape: asphalt is fanned to the deck top's strips. What shows fell (354 to 342).
-- **Views:** 11 of 100 faulty without it, 9 with it (steep 6, no deck 3, wrong surface 2). Of the six steep ones two are real slopes (Overschiestraat, Boomklokstraat); the other pictures show strips a
-  hand wide beside a kerb, which the measure should not call a fault.
+- **Not on yet (28 Dec):** 100 rider views over the five squares have 7 faulty with it and 6 without. Better or worse only by a hair: `wrong` falls 16 % in area, `steep` rises 13 % (strips a hand wide whose
+  heights are joined to their neighbour's, 52.36832,4.88791 and 52.37588,4.88049). What it is for, two surfaces fighting over one spot, is rare in a still picture; count it in `flicker.ts` rides before deciding.
+- **Cost:** none for a rider's computer (it runs in `build-finished-ground.ts --repair` only), files 1.4 times as big (2.2-2.4 to 3.3-3.6 MB a near square). Phones: left out (`repairLater`), it would give them half as many
+  triangles again and files 1.8 times as big.
+- **Viaducts, 88 of 209 looked at:** three fail with it that pass without: `parnassusweg-ring-decks` and `auto-jan-van-galenstraat-3959-226` (deck-level road drawn at ground level), `auto-cycleway-layer-2-1624-2709` (a deck-end
+  step of 18 cm). Six of the Ringweg are over their edge limit, `auto-ringweg-west-3399-3424` most (139 against 91 m2).
 - **Beside railways at Centraal** the ballast and deck tops still overlap, and pieces that cross two squares are only closed on one side.
 - **Steep relief under real streets, no deck there:** -8_3 (port yard, 52.403621,4.796821), 10_-5 (brick parking), 8_2 (Uitdammerdijk). Give them a level or smooth them.
 - **Test places from the weird-ground lane:** the bank beside the Houtmankade (52.38640,4.88262, heading 180: paving and grass tear through each other), the heaped pavement at Tussen de
@@ -208,7 +208,6 @@ Rules for every packet:
 
 - After the first landing: see that the `Finished ground` workflow published, and that `_ownGround.startup.finishedGround` says `on` on the live site. Without that every page builds as before.
 - Phones and tablets: see on a real phone (`/phone-test`, "It crashes: find out why") what the finished squares save. In WebKit on Linux the page still peaks at 2.3 GB, over iOS's limit of 2.
-- The repair pass (`groundWhole`) goes into the builder once it is approved: it is too slow to run in the page.
 
 ### Ground counters after PR 615 (P1, 2026-12-25) — HISTORY "Two counters PR 615 left higher"
 

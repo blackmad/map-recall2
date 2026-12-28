@@ -37,7 +37,7 @@ export const CROSS_M = 0.003;
 export const CLIFF_SLOPE = 0.5;
 /** Along an edge a place is asked every this many metres, this far outside and inside it. */
 export const EDGE_STEP_M = 0.5, EDGE_OUT_M = 0.02;
-/** An upright face this near an edge closes it; it may leave this much open at its top or foot, metres. */
+/** An upright face this near an edge closes it; it may leave this much open at its top or foot, metres, and never over a third of the step. */
 const FACE_REACH_M = 0.06, FACE_SLACK_M = 0.03;
 export const RIM_M = 0.3;
 
@@ -195,7 +195,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
   }
 
   // Rules 2 and 3: the edges a layer's triangles do not share.
-  const facesAt = (x: number, y: number, ox: number, oy: number, lo: number, hi: number, slack = FACE_SLACK_M): 'closed' | 'open' | 'turned' => {
+  const facesAt = (x: number, y: number, ox: number, oy: number, lo: number, hi: number, slack = Math.min(FACE_SLACK_M, (hi - lo) / 3)): 'closed' | 'open' | 'turned' => {
     const spans: [number, number][] = []; let turned = false;
     for (const i of up.at(x, y)) {
       const U = up.tri, o = i * 9, nx = upN[i * 2], ny = upN[i * 2 + 1], n = Math.hypot(nx, ny);

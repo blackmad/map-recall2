@@ -19,10 +19,11 @@ import Constrainautor from '@kninnug/constrainautor';
 import type { GroundLayer, GroundMask, PackedMesh } from './groundCell.js';
 import { DRAW_RANK, SURFACE_RANK } from './layerRanks.js';
 import { BoxGrid, Floats, Ints, Keys, Pairs, Singles } from './typedTables.js';
-import { GROUND_SURFACES, LEVEL_M, TriGrid, validateGround, type OpenStep, type ValidateOptions } from './groundValidator.js';
+import { flipThin } from './flipThin.js';
+import { GROUND_SURFACES, LEVEL_M, PAVED, TriGrid, validateGround, type OpenStep, type ValidateOptions } from './groundValidator.js';
 
 /** Two surfaces that meet closer in height than this meet at one height, metres: over a drape's lift, under a kerb. */
-export const WELD_M = 0.05;
+export const WELD_M = 0.03;
 /** Corners closer together than this are one corner: the survey's pieces miss each other by a few millimetres, metres. */
 const JOIN_M = 0.012;
 /** Land goes from under anything up to this high over it, metres: nobody sees it there (a railway's ballast bed). */
@@ -93,7 +94,13 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
     const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], ux = x[b] - x[a], uy = y[b] - y[a], uz = z[b] - z[a], wx = x[c] - x[a], wy = y[c] - y[a], wz = z[c] - z[a], nz = ux * wy - uy * wx;
     if (Math.max(0, uz, wz) - Math.min(0, uz, wz) > DIVE_M && Math.hypot(uy * wz - uz * wy, uz * wx - ux * wz) > DIVE_SLOPE * nz) dives[t] = 1;
   }
-  const owns = (o: number, t: number): boolean => (O[t] === DECK && dives[o] ? false : dives[t] && O[o] === DECK ? true : prio[o] > prio[t]);
+  /** Whether the lowest corner of the steep piece `t` lies under the plane of the deck piece `d`: a road that falls and stays over the top is a road. */
+  const under = (t: number, d: number): boolean => {
+    let v = T[t * 3]; for (const w of [T[t * 3 + 1], T[t * 3 + 2]]) if (z[w] < z[v]) v = w;
+    const a = T[d * 3], b = T[d * 3 + 1], c = T[d * 3 + 2], two = cross(x[a], y[a], x[b], y[b], x[c], y[c]);
+    return z[v] < (cross(x[b], y[b], x[c], y[c], x[v], y[v]) * z[a] + cross(x[c], y[c], x[a], y[a], x[v], y[v]) * z[b] + cross(x[a], y[a], x[b], y[b], x[v], y[v]) * z[c]) / two;
+  };
+  const owns = (o: number, t: number): boolean => (O[t] === DECK && dives[o] && under(o, t) ? false : dives[t] && O[o] === DECK && under(t, o) ? true : prio[o] > prio[t]);
   let rimN = 0;
   /** The line in a road where it starts to dive: an outline to the deck's top alone. */
   const brink = (e: number): boolean => other[e] >= 0 && !dives[e / 3 | 0] && !!dives[other[e] / 3 | 0];
@@ -118,12 +125,16 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   // What was laid on a better-ranked surface owns it there. Not land and bare earth: they come through a street by accident.
   {
     const over = new Map<number, { all: number; up: number; top: number }>(), low = new Set([names.indexOf('land'), names.indexOf('bare'), WATER]);
+    const met = (t: number, best: number, m2: number, dz: number): void => { let s = over.get(prio[t]); if (!s) over.set(prio[t], s = { all: 0, up: 0, top: 0 }); s.all += m2; if (dz > TOP_M) { s.up += m2; s.top = Math.max(s.top, prio[best]); } };
+    // Asked in the middle of every triangle, for it against the best one there and for all that lie under its rank there: a large bed's few middles miss the narrow strips it covers.
     for (let t = 0; t < nT; t++) {
-      if (low.has(O[t])) continue;
-      const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], X = (x[a] + x[b] + x[c]) / 3, Y = (y[a] + y[b] + y[c]) / 3, Z = (z[a] + z[b] + z[c]) / 3, k = tris.square(X, Y); let hit = -1, hz = 0;
-      for (let i = tris.start[k], e = tris.start[k + 1]; i < e; i++) { const o = tris.items[i]; if (prio[o] > prio[t] && (hit < 0 || prio[o] > prio[hit]) && holds(o, X, Y)) { const q = zAt(o, X, Y); if (Math.abs(q - Z) < LEVEL_M) { hit = o; hz = q; } } }
-      if (hit < 0) continue;
-      const m2 = cross(x[a], y[a], x[b], y[b], x[c], y[c]) / 2; let s = over.get(prio[t]); if (!s) over.set(prio[t], s = { all: 0, up: 0, top: 0 }); s.all += m2; if (Z > hz + TOP_M) { s.up += m2; s.top = Math.max(s.top, prio[hit]); }
+      const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], X = (x[a] + x[b] + x[c]) / 3, Y = (y[a] + y[b] + y[c]) / 3, Z = (z[a] + z[b] + z[c]) / 3, m2 = cross(x[a], y[a], x[b], y[b], x[c], y[c]) / 2, k = tris.square(X, Y); let hit = -1, hz = 0;
+      for (let i = tris.start[k], e = tris.start[k + 1]; i < e; i++) {
+        const o = tris.items[i]; if (prio[o] === prio[t] || !holds(o, X, Y)) continue;
+        const q = zAt(o, X, Y); if (Math.abs(q - Z) >= LEVEL_M) continue;
+        if (prio[o] < prio[t]) { if (!low.has(O[o]) && O[t] !== WATER) met(o, t, m2, q - Z); } else if (hit < 0 || prio[o] > prio[hit]) { hit = o; hz = q; }
+      }
+      if (hit >= 0 && !low.has(O[t])) met(t, hit, m2, Z - hz);
     }
     const raised = new Map<number, number>(); for (const [p, s] of over) if (s.up > TOP_SHARE * s.all) raised.set(p, s.top + 0.25 + (p % 2 ** 20) / 2 ** 21);
     if (raised.size) for (let t = 0; t < nT; t++) { const p = raised.get(prio[t]); if (p !== undefined) prio[t] = p; }
@@ -326,7 +337,7 @@ const DROPS_M = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1], DROP_STEP_M = 0.5;
 const dropOf = (m: number): number => DROPS_M.find(d => d >= m) ?? Math.ceil(m / DROP_STEP_M) * DROP_STEP_M;
 /** Stretches of one edge whose ground differs less than this get one face, metres. */
 const FACE_RELIEF_M = 0.15;
-/** Steeper than this (one in three), by more than a hand, a road over a deck's end is no road but the side of a step. */
+/** Steeper than this (one in three), by more than a hand, a road that falls under a deck's top is no road there but the side of a step. */
 const DIVE_SLOPE = 0.3, DIVE_M = 0.15;
 /** A slit between two surfaces up to this wide is filled by its rim, metres; a wider one is a hole with a cause of its own. */
 const SLIT_M = 0.6;
@@ -391,11 +402,25 @@ function slitFinder(layers: Partial<Record<GroundLayer, PackedMesh>>): (x: numbe
   };
 }
 
+/** A street cut along its neighbours' outlines falls into fans of thin triangles: the shared edges of the layers that were cut are turned where that makes rounder ones (flipThin.ts). No point and no outline moves. */
+function rounder(layers: Partial<Record<GroundLayer, PackedMesh>>, uncut: Partial<Record<GroundLayer, PackedMesh>>): Partial<Record<GroundLayer, PackedMesh>> {
+  const out = { ...layers };
+  for (const name of PAVED) {
+    const m = layers[name]; if (!m || m.indices.length === uncut[name]?.indices.length) continue;
+    const n = m.positions.length / 3, flat = new Float64Array(n * 2), z = new Map<number, number>(), at = (x: number, y: number): number => Math.round(x * Q) * 2 ** 26 + Math.round(y * Q);
+    for (let v = 0; v < n; v++) { flat[v * 2] = m.positions[v * 3]; flat[v * 2 + 1] = m.positions[v * 3 + 1]; z.set(at(flat[v * 2], flat[v * 2 + 1]), m.positions[v * 3 + 2]); }
+    const lying: number[] = [], rest: number[] = [];
+    for (let t = 0; t < m.indices.length; t += 3) { const [a, b, c] = [m.indices[t], m.indices[t + 1], m.indices[t + 2]]; (cross(flat[a * 2], flat[a * 2 + 1], flat[b * 2], flat[b * 2 + 1], flat[c * 2], flat[c * 2 + 1]) > 1e-6 ? lying : rest).push(a, b, c); }
+    out[name] = { ...m, indices: Uint32Array.from([...flipThin(flat, lying, (x, y) => z.get(at(x, y)) ?? NaN), ...rest]) };
+  }
+  return out;
+}
+
 /** How far past its square a cell's own pieces are followed, metres. */
 const PAST_M = 500;
 /** The whole pass, as the cell's build runs it: slits filled, every spot given one owner, and what still stands open closed. */
 export function wholeGround(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], mask: GroundMask | null): Partial<Record<GroundLayer, PackedMesh>> {
   // A cell draws its own roads and areas whole, past its square: their edges there are closed too.
   const wide = [rect[0] - PAST_M, rect[1] - PAST_M, rect[2] + PAST_M, rect[3] + PAST_M] as const;
-  return closeSteps(resolveGround(closeSteps(layers, wide, { mask }, 'slits').layers).layers, wide, { mask }).layers;
+  return closeSteps(rounder(resolveGround(closeSteps(layers, wide, { mask }, 'slits').layers).layers, layers), wide, { mask }).layers;
 }

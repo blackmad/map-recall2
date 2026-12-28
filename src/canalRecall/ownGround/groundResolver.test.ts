@@ -67,3 +67,8 @@ test('a face under a sloping edge slopes with it', () => {
   assert.deepEqual(faults(l), {});
   for (let i = 0; i < p.length; i += 3) assert.ok(p[i + 2] < 0.1 + (p[i] - 5) * 0.03 + 0.005, 'no face stands out over the pavement');
 });
+test('a step of five centimetres takes a face too: from beside it one would see under the street', () => {
+  const l = wholeGround({ garden: pad(-1, -1, 21, 21, 0), klinker: pad(5, 5, 15, 15, 0.055) }, RECT, null);
+  assert.equal(validateGround({ garden: pad(-1, -1, 5, 21, 0), klinker: pad(5, -1, 21, 21, 0.055) }, RECT).total.step > 18, true);
+  assert.equal(l.klinker!.indices.length / 3, 2 + 8); assert.deepEqual(faults(l), {});
+});

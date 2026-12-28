@@ -11,8 +11,8 @@
 // Goes to public/data/extracts/amsterdam/finished-ground (not in git), or --out. `--check` reads every file back and
 // compares it with the cell as built, triangle by triangle.
 //
-// Near squares go through the repair pass here (groundFixes.ts repairLater), which a rider's own computer never runs; --no-repair
-// leaves it out. --live=<address or folder> is a store with its index.json and keys.json: a square that comes out of
+// --repair sends a computer's near squares through the repair pass (groundFixes.ts repairLater), which a rider's own computer
+// never runs; on trial, so the live files are built without it. --live=<address or folder> is a store with its index.json and keys.json: a square that comes out of
 // the worker as it did for that store takes its file from there, without being repaired, packed or checked again.
 //
 // The live store is built on several machines (.github/workflows/finished-ground.yml):
@@ -116,7 +116,7 @@ const fileName = (name: string, gz: Uint8Array): string => `${name}.${createHash
 async function share(names: string[], init: Record<string, unknown>, dir: string): Promise<void> {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
   const sign = groundSign(init), after = afterCode(), live = await liveStore(arg('live')), keys: Record<string, string> = {};
-  const trials: GroundTrialFlags = { ...(init.groundTrials as GroundTrialFlags | undefined), ...(process.argv.includes('--no-repair') ? {} : { groundWholeLater: true }) };
+  const trials: GroundTrialFlags = { ...(init.groundTrials as GroundTrialFlags | undefined), ...(process.argv.includes('--repair') ? { groundWholeLater: true } : {}) };
   let at = '', taken: Uint8Array | null = null, builtMs = 0;
   // Repairing is this program's work, not the worker's: it can ask for the live file first.
   const { build, plan } = await worker({ ...init, groundTrials: trials }, async (cell, looks) => {
@@ -189,7 +189,7 @@ async function main(): Promise<void> {
   await Promise.all(Array.from({ length: jobs }, async (_, j) => {
     const mine = names.filter((_n, i) => Math.floor(i / each) % jobs === j);
     if (!mine.length) return;
-    const run = promisify(execFile)(process.execPath, ['--import', 'tsx', '--max-old-space-size=6000', fileURLToPath(import.meta.url), `--names=${mine.join(',')}`, `--init=${initFile}`, `--dir=${out}`, ...process.argv.filter(a => a === '--check' || a === '--no-repair' || a.startsWith('--live='))], { maxBuffer: 1 << 26 });
+    const run = promisify(execFile)(process.execPath, ['--import', 'tsx', '--max-old-space-size=6000', fileURLToPath(import.meta.url), `--names=${mine.join(',')}`, `--init=${initFile}`, `--dir=${out}`, ...process.argv.filter(a => a === '--check' || a === '--repair' || a.startsWith('--live='))], { maxBuffer: 1 << 26 });
     run.child.stdout?.pipe(process.stdout); run.child.stderr?.pipe(process.stderr);
     await run;
   }));
