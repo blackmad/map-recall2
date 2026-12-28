@@ -248,6 +248,8 @@ const mid53: Build = (_w, _d, b) => {
     // 1939: a square white-framed bay, then a rounded corner under a broad roof edge
     [[[18.03, 33.27], [22.8, 38.21]], W => F(S57, 14.2, [{t: 6.0, w: 1.35}], {paint: [[0.05, 5.6]], col: DARK, shops: [S(0.4, 5.5, DARK)], doors: doors(5.85, 1, WOOD, 0.8)}, {k: k57, heads: FLAT, foot: 4.0, gutter: 'coping', slope: flat(14.2), deep: 11, more: all(brim(14.2, 0.9), p => p.box(1.1, 4.15, 4.35, 13.5, 0, 0.42, CREAM.wall), box57)})],
     ...chain.slice(1).map((z, i): [[P2, P2], House] => [[chain[i], z], W => F(S57, 14.2, T57[i].map(t => ({t, w: i === 3 || i === 4 ? 1.2 : 1.35})), g57[i](W), {...BARE, k: k57, heads: FLAT, foot: 4.0, gutter: 'coping', slope: flat(14.2), more: brim(14.2, 0.9, turn(i), turn(i + 1))})]),
+    // the low rooms in its inner corner, behind both fronts
+    [[[35.0, 23.3], [32.3, 20.1]], F(fl([[1.6, 3.2]]), 4.0, [], {}, {k: k57, heads: FLAT, gutter: 'coping', slope: flat(4.0), deep: 8.2, foot: 1.2})],
     // the same house has a second front on the Hogeweg
     [[[38.49, 38.51], [43.72, 34.0]], W => F(S57, 14.2, [{t: 5.5, w: 1.6}], {paint: [[0.05, W - 0.05]], col: WOOD, windows: [win(1.15, 1.4, 0.7, 3.2), win(2.9, 1.4, 0.7, 3.2), win(4.5, 1.0, 0.7, 3.2)], doors: doors(5.55, 1, WOOD, 0.95)}, {k: k57, heads: FLAT, foot: 4.0, gutter: 'coping', slope: flat(14.2), deep: 13, more: all(brim(14.2, 0.9), p => p.box(1.1, 4.15, 4.35, 13.5, 0, 0.42, CREAM.wall), box57)})],
   ]));

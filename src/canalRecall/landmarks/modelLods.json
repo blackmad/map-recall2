@@ -24826,12 +24826,12 @@
   }
  },
  "mid-53-57": {
-  "sourceHash": "b435a60284e22bd3",
+  "sourceHash": "3e6bc4eb3116f3ea",
   "buildVersion": 2,
-  "bytes": 93300,
-  "triangles": 4546,
+  "bytes": 93852,
+  "triangles": 4582,
   "lod2": {
-   "sourceHash": "b435a60284e22bd3",
+   "sourceHash": "3e6bc4eb3116f3ea",
    "buildVersion": 6,
    "bytes": 15092,
    "triangles": 413,
