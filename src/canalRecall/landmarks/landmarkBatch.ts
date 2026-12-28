@@ -130,6 +130,7 @@ export class LandmarkBatch {
 
   /** The suppression depth bias (signature-landmarks-source.js `_applySuppression`), as the per-model materials take it. */
   setDepthBias(bias: number): void {
+    if (bias === this.depthBias) return; // every arrival asks again; a material marked changed is looked up anew
     this.depthBias = bias;
     for (const batch of this.batches.values()) this.applyDepthBias(batch.mesh.material);
   }
