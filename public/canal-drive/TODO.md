@@ -26,6 +26,9 @@ It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3
   triangles again and files 1.8 times as big.
 - **Viaducts, 88 of 209 looked at:** three fail with it that pass without: `parnassusweg-ring-decks` and `auto-jan-van-galenstraat-3959-226` (deck-level road drawn at ground level), `auto-cycleway-layer-2-1624-2709` (a deck-end
   step of 18 cm). Six of the Ringweg are over their edge limit, `auto-ringweg-west-3399-3424` most (139 against 91 m2).
+- **Squares over their limits since 27 Dec** (nightly: 264 to 312 squares; six of them measured before and after). (1) `mismatch` of 5_-1, 438 m2: the count changed, not the ground (0c901ea4f2: a standing bridge's end is no
+  longer `deckless`, what was there now counts as `mismatch`). (2) `steep` of 5_-1, 48 of 54 m2: the paved strip along the quay (`cornerPaving.ts`), which counts where bare land did not. (3) `steep` of -2_-3, 19 of 20 m2: a paved
+  yard shows its own slope where an OSM street gave way to it (`streets.ts` `yard`, 52.351544,4.871209); smooth yards as streets are. 8_-5, 8_2, -5_3 and 2_-2 were over by the same amount before (within 4 m2).
 - **Beside railways at Centraal** the ballast and deck tops still overlap, and pieces that cross two squares are only closed on one side.
 - **Steep relief under real streets, no deck there:** -8_3 (port yard, 52.403621,4.796821), 10_-5 (brick parking), 8_2 (Uitdammerdijk). Give them a level or smooth them.
 - **Test places from the weird-ground lane:** the bank beside the Houtmankade (52.38640,4.88262, heading 180: paving and grass tear through each other), the heaped pavement at Tussen de
@@ -1781,7 +1784,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - Audit: only leliedwars-18-24 (plots 1, 2 and 4, all from cross streets) and hals-69-79 (one panorama) were affected; both were re-stripped.
     - leliedwars is now judge-held on plot 3 only; hals is still held by its 3DBAG gates.
     - Still missed: trees and cars, heights (a low shed counts as a full block), cameras inside an outline, far-bank panoramas across a canal.
-  - **Archive** the seven new strips to `map-recall2-source-data/block-face-strips`.
+  - **Keep** the seven new strips in `map-recall2-source-data/block-face-strips` on the SSD, uncommitted.
   - **Page:** `cd /Users/blackmad/Code/map-recall2-worktrees/p1-lean-faces-r6-20261130 && node --import tsx scripts/block-face/lean/pilot-review/server.ts --port=4475 --images-root=$PWD`. A batch needs 9 or more of the 12 marked good.
 - **Held for David at the pilot:** shop faces (960 pands on 323 un-authored faces carry a retail-template front that a chunk would replace) are held as `retail-conflict`; `ceintuurbaan-157-191` is shown both ways.
 
