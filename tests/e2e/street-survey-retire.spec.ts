@@ -117,7 +117,7 @@ for (const mode of MODES) test(`street-survey shots: ${mode.label}`, async ({ pa
   writeFileSync(join(dir, 'entries.json'), JSON.stringify({ query: mode.query, diag, errors: errors.slice(0, 20) }, null, 1));
   const atNassaukade = diag['singelgracht'] as { id: string; category: string }[] | undefined;
   if (atNassaukade) {
-    const surveys = atNassaukade.filter(e => e.category === 'street-survey').map(e => e.id);
+    const surveys = atNassaukade.filter(e => e.category === 'street-survey' && !e.id.startsWith('building-types-')).map(e => e.id); // repeated designs placed as twins are no street survey
     if (/streetChunks=retired/.test(mode.query)) expect(surveys).toEqual([]);
     else if (!/streetChunks=0/.test(mode.query)) expect(surveys).toContain('chunk-face-nassau-162289');
   }
