@@ -376,7 +376,8 @@ test('a named bridge card says what the city bridge register records (Blauwbrug,
   });
   expect(cards.blauw?.type).toBe('bridge');
   expect(cards.blauw?.longDetail).toContain("Bridge 236: a steel bridge for road traffic, dated 1884 in the city's bridge register.");
-  expect(cards.magere?.detail, 'the name origin still leads').toMatch(/^Around 1670/);
+  // The stories are ranked against the name's line (facts/factOrder.ts), and here a story explains the name better.
+  expect(cards.magere?.detail, 'the best story leads').toMatch(/^Magere means skinny\./);
   expect(cards.magere?.longDetail).toMatch(/Bridge 242: a movable wooden bridge\.$/);
 });
 

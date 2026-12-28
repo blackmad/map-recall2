@@ -115,8 +115,8 @@ test('street art, promoted landmarks and street articles open their cards', asyn
   expect(zeedijk, 'Zeedijk has a ride card').not.toBeNull();
   expect(zeedijk!.type).toBe('street');
   expect(zeedijk!.extractLang).toBe('en');
-  // The short line may be the street-name origin; the article lede sits in the long text.
-  expect(`${zeedijk!.detail} ${zeedijk!.longDetail}`).toMatch(/Zeedijk|dike|dyke|street/);
+  // Its best story leads (facts/factOrder.ts); the street's name and article follow on later visits.
+  expect(zeedijk!.detail).toMatch(/Chet Baker/);
   expect(zeedijk!.wikipediaUrl).toMatch(/wikipedia\.org\/wiki\//);
   if (process.env.SHOT_DIR) { await page.waitForTimeout(2500); await page.screenshot({ path: `${process.env.SHOT_DIR}/zeedijk-card.png` }); }
 });
