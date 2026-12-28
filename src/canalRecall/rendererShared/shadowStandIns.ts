@@ -19,6 +19,7 @@
 // depth write (alpha-tested maps, displacement, clipping, alpha to coverage,
 // invisible), and any mesh carrying a custom depth material.
 
+import { withVertexData } from './vertexReadBack';
 import { ensureGeometryBounds, pageFastBounds, positionsOf } from './fastBounds';
 
 /** Layer the shadow pass enables on the camera; nothing else draws it. Clear of TILE_OWNER_LAYER (31). */
@@ -126,7 +127,7 @@ export function collectStandInParts(THREE: any, root: any, grouped = standInMesh
   for (const { side, meshes: list } of grouped) {
     sides.push({ side, parts: list.map(mesh => {
       const matrix = matrixWithin(THREE, root, mesh), geometry = mesh.geometry, position = geometry.attributes.position;
-      return { positions: positionsOf(position), index: geometry.index ? geometry.index.array.slice() : null, indexCount: geometry.index ? geometry.index.count : position.count, matrix: [...matrix.elements], flip: matrix.determinant() < 0 };
+      return withVertexData(geometry, () => ({ positions: positionsOf(position), index: geometry.index ? geometry.index.array.slice() : null, indexCount: geometry.index ? geometry.index.count : position.count, matrix: [...matrix.elements], flip: matrix.determinant() < 0 }));
     }) });
     meshes.push(list);
   }
