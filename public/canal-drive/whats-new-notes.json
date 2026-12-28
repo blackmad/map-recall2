@@ -180,6 +180,27 @@
     },
     {
       "date": "2026-12-27",
+      "title": "Roads stay level across the bridge",
+      "text": "Where a road crosses over a street, it often dived down to that street and climbed out again. At 511 bridge ends across the city the road now runs level onto the bridge. Three bridges that were missing are there: on the Johan van Hasseltweg, the IJdoornlaan and at the station in Weesp, where you can also ride underneath again. Where two bridges lie side by side, the slope up to one no longer lies across the road of the other.",
+      "where": [
+        4.91565,
+        52.39078
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-bridges-stay-level-before.jpg",
+          "alt": "The road ahead drops steeply to a street that crosses it, and climbs again behind it",
+          "caption": "Johan van Hasseltweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-bridges-stay-level-after.jpg",
+          "alt": "The same road runs on level over a bridge with railings on both sides",
+          "caption": "Johan van Hasseltweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
       "title": "Stories about bridges, canals and streets get a drawn picture",
       "text": "The yellow story card showed the game's own building beside a story, but a photo for everything else. Now 1,400 bridges, canals, streets, squares and parks have a little block of the city on their card, drawn from the game. A street whose story is new keeps its photo, if it has one, until it is drawn too.",
       "where": [

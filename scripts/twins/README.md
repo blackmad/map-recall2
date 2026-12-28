@@ -47,6 +47,8 @@ and adds the parts those kits lacked. A line is 500 to 900 characters; a design 
 
 - `designs/nassaukade.ts`, in the game: 43 designs on 64 houses. Each is a `read(...)`: the front in the metres of its own photo
   (windows, storeys, bands, balconies, stoop), so it can be written straight off a photo with a metre grid.
+- `designs/frederik-hendrik.ts`, in the game: 57 houses on 8 designs (31 of 1887, 26 of 1898). Two builders repeated one house each, so two
+  functions (`of1887`, `of1898`) with a few switches make nearly all of them.
 - A corner house has a `side`: a second line for its wall in the side street.
 - `brown` takes the evening sun out of a wall colour read from a photo; `stoop` is the height of the front door.
 - Beyond 140 m a line house keeps its windows, white ground storey and cornice as flat panes (`nominal.far`, about 100 triangles).

@@ -457,3 +457,17 @@ export function floatBoundGrid(height: HeightFn, step: number, tol: number): Flo
   };
   return { height: h, mesh, splits: () => nSplit };
 }
+
+/** The triangles of `m` in a box that `touches` cut to pieces of at most 0.9 m and laid on `height`, the others as they are. */
+export function refineMesh(m: MeshArrays, touches: (x0: number, y0: number, x1: number, y1: number) => boolean, height: HeightFn): MeshArrays {
+  const p = m.positions, indices: number[] = [], out: MeshArrays = { positions: [...p], uvs: [...m.uvs], indices };
+  for (let t = 0; t < m.indices.length; t += 3) {
+    const [a, b, c] = [m.indices[t] * 3, m.indices[t + 1] * 3, m.indices[t + 2] * 3];
+    const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
+    if (!touches(Math.min(ax, bx, cx), Math.min(ay, by, cy), Math.max(ax, bx, cx), Math.max(ay, by, cy))) { indices.push(m.indices[t], m.indices[t + 1], m.indices[t + 2]); continue; }
+    const n = 2 ** Math.ceil(Math.log2(Math.max(Math.hypot(bx - ax, by - ay), Math.hypot(cx - bx, cy - by), Math.hypot(ax - cx, ay - cy)) / 0.9)), ids: number[][] = [];
+    for (let i = 0; i <= n; i++) { ids.push([]); for (let j = 0; j <= n - i; j++) { const x = ax + ((bx - ax) * i + (cx - ax) * j) / n, y = ay + ((by - ay) * i + (cy - ay) * j) / n; ids[i].push(vertex(out, x, y, height(x, y))); } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) { indices.push(ids[i][j], ids[i + 1][j], ids[i][j + 1]); if (j < n - i - 1) indices.push(ids[i + 1][j], ids[i + 1][j + 1], ids[i][j + 1]); }
+  }
+  return out;
+}

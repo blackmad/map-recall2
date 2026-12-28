@@ -8,19 +8,19 @@
    "kind": "strip",
    "where": "house-grey-surround (0-25 % from the left)",
    "what": "flat grey frame and piers around the ground-floor window and two red doors, with no brick arch above; neighbouring houses are brick with arches (photo does not show it)",
-   "answer": ""
+   "answer": "not a fault: the photo shows this house (no. 17, at its left edge) with a grey plastered ground floor"
   },
   {
    "kind": "off centre",
    "where": "house-two-doors-two-windows (25-46 % from the left)",
    "what": "20 % of the front is wall left of the windows, 6 % right; the photo has them centred",
-   "answer": ""
+   "answer": "not a fault: the reader's stretch cuts the row where it likes; the doors and windows stand where the straightened front photo has them"
   },
   {
    "kind": "off centre",
    "where": "house-middle (46-57 % from the left)",
    "what": "5 % of the front is wall left of the windows, 16 % right; the photo has them centred",
-   "answer": ""
+   "answer": "not a fault: same as above, the stretch is not one house"
   }
  ]
 }

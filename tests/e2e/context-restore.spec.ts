@@ -73,7 +73,9 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
   }, { timeout: 5_000, intervals: [250] }).toBe(true);
   const drawnMs = Date.now() - restoredAt;
   // Ground cells come back from the worker on phones (their arrays were freed), immediately on desktop.
-  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: 30_000 }).toBe(true);
+  // Without ready-made ground the worker builds each one again, about 12 s a cell in software; a start in view of four cells
+  // took 45-48 s before and after 2026-12-28's memory cuts, so 30 s failed by where the ride happened to start.
+  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: 90_000 }).toBe(true);
   // Landmarks whose vertex arrays were freed after upload (landmarks/releaseVertexData.ts) come back from a reload.
   await expect.poll(async () => (await state()).landmarks, { timeout: 30_000 }).toBeGreaterThanOrEqual(before.landmarks);
   expect((await state()).staleReleased, 'no model drawn from freed vertex arrays after the restore').toBe(0);

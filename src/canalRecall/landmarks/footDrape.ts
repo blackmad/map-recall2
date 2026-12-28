@@ -13,7 +13,7 @@ import { firstComponents, verticesThrough } from './vertexRead.js';
 const LOW_M = FOOT_M + 1;
 
 /** Kept on `geometry.userData.foot`: the vertices to measure, and what a few of them stood at when all were last measured. */
-export interface FootData { low: Uint32Array; seen?: string }
+export interface FootData { low: Uint32Array; seen?: string; /** xyz of `low`, once the geometry let its positions go. */ points?: Float64Array }
 
 /** What each `layer` value is to the foot (cityLook SLOT_LAYERS); no layer at all counts as a base. */
 let layerKinds: FootPart['kind'][] | undefined;
@@ -79,6 +79,14 @@ export function remapFoot(geometry: any, source: ArrayLike<number>): void {
   geometry.userData.foot = { low: Uint32Array.from(low) } satisfies FootData;
 }
 
+/** The low corners' own positions, for when the geometry lets its positions go (releaseVertexData.ts). */
+export function keepFootPoints(geometry: any): void {
+  const data = geometry.userData?.foot as FootData | undefined, position = geometry.getAttribute('position');
+  if (!data || data.points || !position?.array?.length) return;
+  data.points = new Float64Array(data.low.length * 3);
+  data.low.forEach((i, k) => { data.points![k * 3] = position.getX(i); data.points![k * 3 + 1] = position.getY(i); data.points![k * 3 + 2] = position.getZ(i); });
+}
+
 /**
  * Measure a mesh's low brick against the street: `ground(x, y)` in metres at a Mercator point, undefined while that
  * relief is not resident. Cheap when nothing changed since the last call. Returns false when some of it was not (those vertices keep the model's own floor).
@@ -87,13 +95,15 @@ export function drapeFoot(THREE: any, geometry: any, toMercator: any, units: num
   const data = geometry.userData?.foot as FootData | undefined, foot = geometry.getAttribute('foot'), position = geometry.getAttribute('position');
   if (!data || !foot?.array?.length || !position) return true;
   const v = new THREE.Vector3(), seen = new Map<string, number | null | undefined>();
+  const at = (k: number) => (data.points && !position.array?.length ? v.fromArray(data.points, k * 3) : v.fromBufferAttribute(position, data.low[k])).applyMatrix4(toMercator);
   const probe: string[] = [], step = Math.max(1, Math.floor(data.low.length / PROBES));
-  for (let k = 0; k < data.low.length; k += step) { v.fromBufferAttribute(position, data.low[k]).applyMatrix4(toMercator); probe.push(((ground(v.x, v.y) ?? NaN) - v.z / units).toFixed(3)); }
+  for (let k = 0; k < data.low.length; k += step) { at(k); probe.push(((ground(v.x, v.y) ?? NaN) - v.z / units).toFixed(3)); }
   const now = probe.join();
   if (now === data.seen) return true;
   let whole = true, changed = false;
-  for (const i of data.low) {
-    v.fromBufferAttribute(position, i).applyMatrix4(toMercator);
+  for (let k = 0; k < data.low.length; k++) {
+    const i = data.low[k];
+    at(k);
     // A wall's corners share their point on the ground: one lookup each 10 cm.
     const key = `${Math.round(v.x / units * 10)}|${Math.round(v.y / units * 10)}`;
     if (!seen.has(key)) seen.set(key, ground(v.x, v.y));

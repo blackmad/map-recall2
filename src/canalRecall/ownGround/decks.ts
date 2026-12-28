@@ -166,6 +166,59 @@ export function deckWidths(deck: DeckSurface, overWater: WaterTest, onBand?: Ban
   return capWidths(deck, { left: out[0], right: out[1] });
 }
 
+/** Is station `s` on the way from the measured deck to a declared end (DeckProfile.landing)? */
+const onLanding = (p: DeckSurface['profile'], s: number): boolean => !!p.landing && ((p.landing[0] > 0 && s <= p.landing[0] + 0.6) || (p.landing[1] > 0 && s >= p.s[p.s.length - 1] - p.landing[1] - 0.6));
+/** How far off a railing road lies on both its sides, metres, where it stands in the road. */
+export const RAIL_IN_ROAD_M = 0.6;
+/**
+ * On the way to a declared end a railing stands beside the road and not in it: another road joins there, or the bridge's own widens
+ * (52.350989, 4.767157: 13 m of it over the asphalt). `road`: is there a road, cycle path or parking bay here?
+ */
+export function railInRoad(deck: DeckSurface, road: (x: number, y: number) => boolean): (x: number, y: number) => boolean {
+  const R = RAIL_IN_ROAD_M;
+  return deck.profile.landing ? (x, y) => onLanding(deck.profile, nearestStation(deck.profile, x, y)) && road(x, y) && road(x + R, y) && road(x - R, y) && road(x, y + R) && road(x, y - R) : () => false;
+}
+const nearestStation = (p: DeckSurface['profile'], x: number, y: number): number => { let k = 0, best = Infinity; for (let i = 0; i < p.x.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < best) { best = d; k = i; } } return p.s[k]; };
+/** A gap in what covers the slab at most this wide, metres, is a seam. */
+const COVER_GAP_M = 0.5;
+/** The deck's top is narrowed only where this much of it lies bare on a side, metres: the land beside it stands at its level, and past a narrower
+ * strip that ended in a step with no face (52.419386, 4.885565). */
+const BARE_TOP_MIN_M = 2;
+/** The top's widths: `trimmed` (landedWidths) where a wide strip of `full` lies bare, `full` elsewhere. */
+export function topTrim(full: { left: Float64Array; right: Float64Array }, trimmed: { left: Float64Array; right: Float64Array }): { left: Float64Array; right: Float64Array } {
+  const one = (f: Float64Array, t: Float64Array) => Float64Array.from(f, (v, i) => (v - t[i] >= BARE_TOP_MIN_M ? t[i] : v));
+  return full === trimmed ? full : { left: one(full.left, trimmed.left), right: one(full.right, trimmed.right) };
+}
+
+/**
+ * Widths held to what the survey has there on the way to a declared end, and at the stations before that where the survey has nothing `raised`
+ * across the deck: there the road runs on at ground level, and bare slab or deck lay beside it (52.388695, 4.920488; 52.310137, 4.97916: 8 m
+ * wide to each side of a road of 4). `covered`: is there a surveyed road or pavement here? The same arrays where nothing changes.
+ */
+export function landedWidths(deck: DeckSurface, w: { left: Float64Array; right: Float64Array }, covered: (x: number, y: number) => boolean, raised?: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
+  const p = deck.profile, n = p.s.length;
+  if (!p.landing && !raised) return w;
+  const across = (i: number, t: number): Vec2 => { const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1; return [p.x[i] - dy / l * t, p.y[i] + dx / l * t]; };
+  const low = Array.from({ length: n }, (_, i) => {
+    // A bridge the survey has no road for keeps its width (a footbridge of 107 m, 52.432935, 4.752006).
+    if (![0, 0.5, -0.5].some(t => covered(...across(i, t)))) return false;
+    if (onLanding(p, p.s[i])) return true;
+    if (!raised) return false;
+    for (let t = -w.right[i]; t <= w.left[i] + 1e-6; t += 0.5) if (raised(...across(i, t))) return false;
+    return true;
+  });
+  if (!low.includes(true)) return w;
+  const one = (from: Float64Array, side: 1 | -1) => Float64Array.from(from, (v, i) => {
+    if (!low[i]) return v;
+    let last = 0;
+    // Past a gap only what is raised itself lies on the bridge: a strip between road and pavement is often not surveyed (52.350667, 5.019166).
+    for (let t = 0; t <= v + 1e-6; t += 0.25) { const q = across(i, side * t); if ((t - last <= COVER_GAP_M && covered(...q)) || raised?.(...q)) last = t; }
+    // One step on: the road's edge lies between this one and the next, and a deck short of it left a slit (52.419379, 4.88558).
+    return Math.min(v, Math.max(last + 0.25, COVER_GAP_M));
+  });
+  return { left: one(w.left, 1), right: one(w.right, -1) };
+}
+
 /**
  * Widths held under the survey's caps (DeckProfile.caps, bridgeGaps.ts surveyDeckCaps): the deck body and top stop where
  * the survey's deck polygons end over open water (the Rijckerbrug BRU0167's 6 m slab beside its railing). Unchanged
@@ -319,6 +372,14 @@ export function besideDecks(deck: DeckSurface, others: readonly DeckSurface[]): 
   };
 }
 
+/** Two decks that share a side line meet there, a touch past it: each slab stopped up to this far short and the sky showed between them from below (52.309934, 4.762210). */
+const SEAM_SHORT_M = 0.6, SEAM_PAST_M = 0.05;
+/** The slab's width on one side at station `i`: out to a declared side line right beside it (DeckProfile.leans). */
+export function toSeam(p: Pick<DeckProfile, 'leans'>, i: number, side: 'left' | 'right', w: number): number {
+  const q = p.leans?.[side], d = q?.d[i] ?? 0;
+  return q?.met?.[i] && w < d + SEAM_PAST_M && d - w < SEAM_SHORT_M ? d + SEAM_PAST_M : w;
+}
+
 /**
  * Up to this much water with no surveyed pillar is crossed in one span, m. In the city's photos from the water 11 of 13 such
  * bridges stand clear; all five longer ones have piers the survey left out, so those keep the kit's.
@@ -351,7 +412,7 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   const ends = wings ? [0, 1].map(side => { const [a, b] = sides?.[side] ?? p.deck, on = idx.filter(i => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6); return on.length ? [on[0], on[on.length - 1]] : null; }) : [];
   const rows: KitRow[] = idx.map(i => {
     const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
-    const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], own = widthAt(i);
+    const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], own = widthAt(i).map((w, k) => toSeam(p, i, k ? 'right' : 'left', w)) as [number, number];
     const [hl, hr] = own.map((o, side) => {
       const e = ends[side], end = !e ? -1 : i < e[0] ? e[0] : i > e[1] ? e[1] : -1;
       if (end < 0) return o;

@@ -27,10 +27,10 @@ const tiles = (y0: number, y1: number): Piece => (p, W) => { p.box(0, W, y0, y1,
 const house = (id: string, pand: string, brick: string, o: Read, tints: LineHouse['tints'] = {}): LineHouse => { const k = brown(brick); return read(id, pand, k, o, {...TINTS, greyBrick: shade(k, 0.86), ...tints}); };
 
 /** 1887, Van Houweningenstraat and round it. */
-const of1887 = (id: string, pand: string, at: [number, number], o: {white: boolean; gable?: boolean}): LineHouse => {
+const of1887 = (id: string, pand: string, at: [number, number], o: {white: boolean; gable?: boolean; /** front doors side by side */ doors?: number}): LineHouse => {
   const t = [0.92, 2.34, 3.74], s: Read['s'] = [[4.45, 6.25], [7.35, 9.15], [10.25, 12.0]], g: Pane[] = [[2.92, 0.82, 1.35, 3.4], [3.84, 0.82, 1.35, 3.4]];
   const roof: [Roof, number] = o.gable ? [top([[2.3, 0.0], [2.2, 0.55], [0.32, 3.55], [0.32, 3.9]], [0.25, 1.35], {w: 0.75, n: 1, coping: 'greyBrick'}), 2.34] : [tall(2.1, 1.3), 2.34];
-  return house(id, pand, '#6d5648', {at, W: 4.7, t, w: 0.86, s, e: o.gable ? 13.9 : 14.65, ...(o.gable ? {} : {h: 1.85, gap: 0}), up: 0.4, foot: 3.9, r: [roof], leaf: 'red', doors: [[0.28, 2, 0.78]], doorTop: 3.4, g, plinth: 1.05,
+  return house(id, pand, '#6d5648', {at, W: 4.7, t, w: 0.86, s, e: o.gable ? 13.9 : 14.65, ...(o.gable ? {} : {h: 1.85, gap: 0}), up: 0.4, foot: 3.9, r: [roof], leaf: 'red', doors: [[0.28, o.doors ?? 2, 0.78]], doorTop: 3.4, g, plinth: 1.05,
     ...(o.white ? {wedges: [0, 1, 2]} : {}),
     more: (x, y) => [beam(x(2.34), y(o.gable ? 16.9 : 16.1)), anchors([0.18, 1.63, 3.04, 4.5].map(x), [6.55, 9.45, 12.25].map(y)),
       ...(o.white ? [ends(x(0.4), x(4.26), [5.65, 8.55, 11.4].map(y)), wedges([x(1.1), x(3.38)], [y(3.45)], 1.7)] : []),
@@ -55,7 +55,7 @@ const side1887 = read('fh-1887-corner', '', '#000000', {at: [0, 0.75], W: 8.4, t
   more: (x, y) => [anchors([0.3, 1.8, 3.1, 4.55, 5.95, 7.3].map(x), [3.75, 6.55, 9.45, 12.25].map(y))]}).line;
 
 export const frederikHendrik: LineHouse[] = [
-  {...of1887('fh-1887-corner', '0363100012165776', [0, 0.75], {white: false}), W: 5.2, deep: 8.4, side: {end: 1, line: side1887}},
+  {...of1887('fh-1887-corner', '0363100012165776', [0, 0.75], {white: false, doors: 1}), W: 5.2, deep: 8.4, side: {end: 1, line: side1887}},
   of1887('fh-1887-white-stones', '0363100012157692', [0, 0.75], {white: true}),
   of1887('fh-1887-plain', '0363100012159135', [0, 0.75], {white: false}),
   of1887('fh-1887-gable', '0363100012159954', [0, 0.75], {white: false, gable: true}),
