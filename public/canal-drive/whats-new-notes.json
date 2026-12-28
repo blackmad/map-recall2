@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-28",
+      "title": "Red doors in the Frederik Hendrikbuurt",
+      "text": "57 houses round the Van Houweningenstraat and the Gillis van Ledenberchstraat look like themselves: red front doors in pairs, white stones over the windows, a band of diamond tiles or a deep white cornice, and a hoisting beam on top. Two builders repeated the same house here, so eight designs were enough for all of them.",
+      "where": [
+        4.87155,
+        52.3754
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-28-red-doors-1898-before.jpg",
+          "alt": "A street of plain brick fronts with doors of many colours",
+          "caption": "Gillis van Ledenberchstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-red-doors-1898-after.jpg",
+          "alt": "The same street with red doors, white stones and tiled bands",
+          "caption": "Gillis van Ledenberchstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-28-red-doors-1887-before.jpg",
+          "alt": "A street of plain brick fronts",
+          "caption": "Van Houweningenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-red-doors-1887-after.jpg",
+          "alt": "The same street with red doors in pairs and white cornices",
+          "caption": "Van Houweningenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
       "title": "The Nassaukade shows its own houses",
       "text": "64 houses along the Nassaukade in the Frederik Hendrikbuurt now look like the ones on the street photos, with their own white bands, arches, balconies, twin front doors and tall cornices. Before, the whole row was made of much the same brick front. Houses with a shop on the ground floor have not changed yet.",
       "where": [

@@ -126,4 +126,18 @@ export const rows: Row[] = [
   row('twins-nassaukade-5', 'nas-steps', {pand: '0363100012156131'}),
   row('twins-nassaukade-5', 'nas-square-top', {pand: '0363100012156901'}),
   row('twins-nassaukade-5', 'nas-square-top', {pand: '0363100012158752', mirror: true}),
+  // the Frederik Hendrikbuurt: two rows of 1887 and 1898 (designs/frederik-hendrik.ts)
+  sisters('twins-fh-1', 'fh-1887-plain', 'home', '158151m 152966 156794 166596m 163814m 157843m 159135 158704m'),
+  sisters('twins-fh-1', 'fh-1887-corner', 'home', '165776'),
+  sisters('twins-fh-1', 'fh-1887-gable', 'home', '159954m'),
+  sisters('twins-fh-1', 'fh-1887-white-stones', 'home', '162863m 165332 158366 162380m 157692 167046m 165392 167267 165393m 160230 163222m'),
+  sisters('twins-fh-2', 'fh-1887-white-stones', 'home', '153758 163395m'),
+  sisters('twins-fh-2', 'fh-1887-plain', 'home', '152999m'),
+  sisters('twins-fh-3', 'fh-1898-white-cornice', 'home', '167104 167168 162154 162901 152438m 155649 162195m 153637 159387m'),
+  sisters('twins-fh-3', 'fh-1898-tiles', 'home', '164255m 152789m 156725m 159068m 152378m'),
+  sisters('twins-fh-3', 'fh-1898-brick-hoist', 'home', '164747'),
+  sisters('twins-fh-4', 'fh-1898-white-cornice', 'home', '155730m 156403m 159018 152824m 166822m 157270 155669m 166413'),
+  sisters('twins-fh-4', 'fh-1898-tiles', 'home', '166050 164325 157219 165179 156074m 156097 160524'),
+  sisters('twins-fh-4', 'fh-1898-brick-hoist', 'home', '154220m 155828m'),
+  sisters('twins-fh-4', 'fh-1898-gable', 'home', '157716'),
 ];
