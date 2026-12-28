@@ -594,5 +594,22 @@
       "reason": "Separate terraced house of about 1890 with its own front, door and gable on the street behind; it only backs onto the hotel's courtyard.",
       "evidence": "PDOK orthophoto Actueel_orthoHR; pano b_20241129_0829_Track16_Sphere_00018 (2024, 9 m, looking south-east at its front)"
     }
+  },
+  "kattenburgerstraat-206-266": {
+    "NL.IMBAG.Pand.0363100012164931": {
+      "verdict": "separate-but-wrong",
+      "reason": "Its own building in the register (1975, 47 homes), the same gallery flats as this model and joined to it; the generated block has no galleries. This model is near its triangle limit, so it needs a model of its own.",
+      "evidence": "pano TMX7316010203-002048_pano_0000_000576 (2021, 10 m), straightened front looked at 2026-12-27"
+    },
+    "NL.IMBAG.Pand.0363100012170404": {
+      "verdict": "separate-but-wrong",
+      "reason": "Its own building in the register (1975, 28 homes), the same gallery flats as this model and joined to it; the generated block has no galleries. This model is near its triangle limit, so it needs a model of its own.",
+      "evidence": "pano TMX7316010203-002048_pano_0000_000249 (2021, 18 m), straightened front looked at 2026-12-27"
+    },
+    "NL.IMBAG.Pand.0363100012180592": {
+      "verdict": "separate-but-wrong",
+      "reason": "Its own building in the register (1975, 32 homes), the same gallery flats as this model and joined to it; the generated block has no galleries. This model is near its triangle limit, so it needs a model of its own.",
+      "evidence": "pano TMX7316010203-002048_pano_0000_000591 (2021, 11 m), straightened front looked at 2026-12-27"
+    }
   }
 }

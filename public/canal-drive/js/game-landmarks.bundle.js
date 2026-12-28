@@ -13,6 +13,47 @@
   }
   var cachedOn = null;
 
+  // src/canalRecall/game/placePictures.ts
+  var PLACE_PICTURES = "place-pictures-v1/";
+  var PlacePictures = class {
+    constructor(base, load = fetchIndex) {
+      this.base = base;
+      this.load = load;
+    }
+    index = null;
+    asked = false;
+    /** The picture, or null while the index is on its way and for a place without one. */
+    of(id) {
+      if (!this.asked) {
+        this.asked = true;
+        this.load(`${this.base}index.json`).then((index) => {
+          this.index = index;
+        }, () => {
+        });
+      }
+      const place = id ? this.index?.places[id] : void 0;
+      const sheet = place && this.index.sheets[place[0]];
+      if (!place || !sheet) return null;
+      const [, x, y, width, height] = place;
+      return { url: `${this.base}${sheet.file}`, sheet: { width: sheet.width, height: sheet.height }, x, y, width, height };
+    }
+  };
+  async function fetchIndex(url) {
+    const response = await fetch(url);
+    return response.ok ? await response.json() : null;
+  }
+  function pictureStyle(picture, box) {
+    const k = Math.min(box.width / picture.width, box.height / picture.height);
+    const px = (n) => `${Math.round(n * k * 100) / 100}px`;
+    return {
+      width: px(picture.width),
+      height: px(picture.height),
+      backgroundImage: `url("${picture.url}")`,
+      backgroundSize: `${px(picture.sheet.width)} ${px(picture.sheet.height)}`,
+      backgroundPosition: `${px(-picture.x)} ${px(-picture.y)}`
+    };
+  }
+
   // src/canalRecall/game/noticeCard.ts
   var PRONUNCIATION = /\s*\((?=[^()]*(?:\[[^\]]*[^\x00-\x7f][^\]]*\]|\bpronounced\b|\bpronunciation\b|\buitspraak\b|\/[^/()]*[ˈˌːəɛɔɑɪʊ][^/()]*\/))[^()]*\)/g;
   function withoutPronunciation(text) {
@@ -109,7 +150,7 @@
   var LANDMARK_CHOICE_COUNT = 4;
   var FILLER_MAX_M = 900;
   function nameKey(name) {
-    return name.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return name.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
   function inViewCone(rider, point, radiusPx, halfCone = LANDMARK_QUESTION_HALF_CONE) {
     const dx = point.x - rider.x, dy = point.y - rider.y;
@@ -296,8 +337,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -991,6 +1035,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -1075,7 +1120,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -1205,8 +1250,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -1900,6 +1948,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -1984,7 +2033,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -2121,6 +2170,28 @@
     nl: en["language.nl"]
   };
   var current = null;
+  var listeners = /* @__PURE__ */ new Set();
+  var LANGUAGE_EVENT = "canal-language-change";
+  var crossBundleListening = false;
+  function listenForOtherBundles() {
+    if (crossBundleListening || typeof window === "undefined" || typeof window.addEventListener !== "function") return;
+    crossBundleListening = true;
+    window.addEventListener(LANGUAGE_EVENT, (event) => {
+      const next = event.detail?.language;
+      if (!isLanguage(next) || next === current) return;
+      current = next;
+      syncDocumentLanguage();
+      notify(next);
+    });
+  }
+  function notify(language2) {
+    for (const listener of [...listeners]) {
+      try {
+        listener(language2);
+      } catch {
+      }
+    }
+  }
   function storage() {
     try {
       return typeof localStorage === "undefined" ? null : localStorage;
@@ -2131,6 +2202,20 @@
   function language() {
     if (!current) current = readLanguage(storage());
     return current;
+  }
+  function syncDocumentLanguage() {
+    if (typeof document === "undefined") return;
+    try {
+      document.documentElement?.setAttribute("lang", language());
+    } catch {
+    }
+  }
+  function subscribe(listener) {
+    listeners.add(listener);
+    listenForOtherBundles();
+    return () => {
+      listeners.delete(listener);
+    };
   }
   var PLACEHOLDER = /\{(\w+)\}/g;
   function fill(template, params) {
@@ -2293,9 +2378,9 @@
   };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",
@@ -2345,7 +2430,7 @@
     "hof"
   ];
   function normaliseSpoilerName(name) {
-    return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
   function buildSpoilerIndex(names) {
     const index = /* @__PURE__ */ new Set();
@@ -2470,7 +2555,7 @@
   function screenCardText(card, names) {
     if (!names.length) return card;
     const mask = (text, fallback) => text && textSpoils(text, names) ? maskSpoiledName(text, names, fallback) : text;
-    const name = mask(card.name, "\u2026");
+    const name = mask(card.name, "? ? ?");
     const detail = mask(card.detail, "");
     const longDetail = mask(card.longDetail, "");
     if (name === card.name && detail === card.detail && longDetail === card.longDetail) return card;
@@ -2503,9 +2588,9 @@
       out = next;
     }
     if (out || !parts.length) return out;
-    const cut = parts[0].slice(0, max - 1);
-    const space = cut.lastIndexOf(" ");
-    return `${(space > max / 2 ? cut.slice(0, space) : cut).trimEnd()}\u2026`;
+    const cut2 = parts[0].slice(0, max - 1);
+    const space = cut2.lastIndexOf(" ");
+    return `${(space > max / 2 ? cut2.slice(0, space) : cut2).trimEnd()}\u2026`;
   }
   function splitDetail(text) {
     const parts = sentences((text || "").trim()).filter(Boolean);
@@ -3176,6 +3261,7 @@ Map source: ${osmUrl(places[i][0])}`);
     return { history: {}, shown: 0, recentKinds: [] };
   }
   var interestOf = (fact) => fact.interest ?? 2;
+  var byWorth = (a, b) => (a.rank ?? 99) - (b.rank ?? 99) || interestOf(b) - interestOf(a);
   var RECENT_KIND_MEMORY = 3;
   function factKey(featureId, fact) {
     const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -3212,7 +3298,7 @@ Map source: ${osmUrl(places[i][0])}`);
     });
     scored.sort((a, b) => (
       // Unseen first; then among seen, the one shown longest ago; then appeal.
-      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
+      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : byWorth(a.fact, b.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
     ));
     const best = scored[0];
     return { fact: best.fact, key: best.key, repeat: best.seen };
@@ -3226,7 +3312,7 @@ Map source: ${osmUrl(places[i][0])}`);
     };
   }
   function expandedFacts(facts, shownText, limit = 3) {
-    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
+    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => byWorth(a, b) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
   }
   function pruneHistory(state, maxEntries = 4e3) {
     const entries = Object.entries(state.history);
@@ -3282,6 +3368,7 @@ Map source: ${osmUrl(places[i][0])}`);
   }
 
   // src/canalRecall/facts/factStore.ts
+  var SAME_STORY = 0.6;
   function buildFactIndex(file) {
     const index = /* @__PURE__ */ new Map();
     for (const feature of file?.features || []) {
@@ -3293,7 +3380,13 @@ Map source: ${osmUrl(places[i][0])}`);
           openingNl: feature.openingNl?.trim() || void 0
         };
         index.set(feature.id, entry);
-        for (const id of feature.alsoFor ?? []) if (!index.has(id)) index.set(id, { ...entry, ownDescription: true });
+      }
+    }
+    for (const feature of file?.features || []) {
+      const entry = feature?.alsoFor && index.get(feature.id);
+      if (entry) for (const id of feature.alsoFor) {
+        const own = index.get(id);
+        index.set(id, own ? { ...own, facts: [...own.facts, ...entry.facts.filter((fact) => own.facts.every((known) => similarity(fact.text, known.text) < SAME_STORY))] } : { ...entry, ownDescription: true });
       }
     }
     return index;
@@ -3355,8 +3448,8 @@ Map source: ${osmUrl(places[i][0])}`);
       if (isSentenceEnd(match.index)) boundary = match.index + 1;
     }
     if (boundary > maxChars * 0.5) return window2.slice(0, boundary).trim();
-    const cut = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
-    return `${(cut > maxChars * 0.5 ? window2.slice(0, cut) : window2).trim()}\u2026`;
+    const cut2 = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
+    return `${(cut2 > maxChars * 0.5 ? window2.slice(0, cut2) : window2).trim()}\u2026`;
   }
   function composeFactWithOpening(factText2, opening) {
     const lead = openingSentence(opening);
@@ -3427,6 +3520,51 @@ Map source: ${osmUrl(places[i][0])}`);
     return hit.poi && hit.pand ? hit.pand.id : hit.id;
   }
 
+  // src/canalRecall/game/landmarkKind.ts
+  var MEMORIAL_CLASSES = /* @__PURE__ */ new Set([
+    "Q179700",
+    // statue
+    "Q860861",
+    // sculpture
+    "Q575759",
+    // memorial / war memorial
+    "Q5003624",
+    // memorial
+    "Q4989906",
+    // monument
+    "Q20011797"
+    // memorial (names)
+  ]);
+  var BUILDING_CLASSES = /* @__PURE__ */ new Set([
+    "Q33506",
+    "Q207694",
+    "Q2087181",
+    "Q16970",
+    "Q108325",
+    "Q34627",
+    "Q24354",
+    "Q41253",
+    "Q3947",
+    "Q41176",
+    "Q12518",
+    "Q82117",
+    "Q31855",
+    "Q28564",
+    "Q811979",
+    "Q1060829",
+    "Q2772772",
+    "Q1329623"
+  ]);
+  var MEMORIAL_NAME = /\b(monument|memorial|statue|standbeeld|bust|beeld)\b|monument\b/i;
+  function landmarkKind(landmark) {
+    const classes = landmark.wikidataInstanceOf ?? [];
+    if (classes.some((id) => BUILDING_CLASSES.has(id))) return "building";
+    if (classes.some((id) => MEMORIAL_CLASSES.has(id))) return "memorial";
+    if (landmark.type && landmark.type !== "landmark") return "building";
+    return MEMORIAL_NAME.test(landmark.name) ? "memorial" : "building";
+  }
+  var isBuildingLandmark = (landmark) => landmarkKind(landmark) === "building";
+
   // src/canalRecall/bridgeRegister.ts
   function describeRegisteredBridge(fact) {
     const kind = [fact.movable ? "movable" : "", fact.material].filter(Boolean).join(" ");
@@ -3454,6 +3592,7 @@ Map source: ${osmUrl(places[i][0])}`);
 
   // src/canalRecall/game/routeKnowledge.ts
   var eligible = (entry) => entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.nameOriginNl;
+  var routeCardId = (entry, type, key) => entry?.id || `${type}-knowledge:${key}`;
   function buildRouteKnowledgeIndex(legacy, streets, waters, normalise, origins = [], bridgeRegister = {}, bridges = []) {
     const index = /* @__PURE__ */ new Map();
     const add = (entry, type) => {
@@ -3479,8 +3618,12 @@ Map source: ${osmUrl(places[i][0])}`);
       const type = origin.kind;
       const key = `${type}:${normalise(origin.name)}`;
       const existing = index.get(key);
-      const dutch = origin.nl ? { nameOriginNl: origin.nl } : {};
-      index.set(key, existing ? { ...existing, nameOrigin: origin.en, ...dutch } : { name: origin.name, type, nameOrigin: origin.en, ...dutch });
+      const more = {
+        ...origin.nl ? { nameOriginNl: origin.nl } : {},
+        ...origin.line ? { nameLine: origin.line } : {},
+        ...origin.lineNl ? { nameLineNl: origin.lineNl } : {}
+      };
+      index.set(key, existing ? { ...existing, nameOrigin: origin.en, ...more } : { name: origin.name, type, nameOrigin: origin.en, ...more });
     }
     for (const [name, fact] of Object.entries(bridgeRegister)) {
       const structureFact = describeRegisteredBridge(fact);
@@ -3522,6 +3665,25 @@ Map source: ${osmUrl(places[i][0])}`);
       factKind: rotated.factKind
     };
   }
+  function originTurn(noticeId, entry, rotation, story) {
+    const text = (entry.nameOrigin || "").trim();
+    if (!text) return null;
+    const key = factKey(noticeId, { text });
+    const toldAt = rotation.history[key];
+    const first = story.fact.rank === void 0 ? story.fact.namesake : story.fact.beforeName;
+    const due = toldAt === void 0 ? !first || story.repeat : story.repeat && toldAt < rotation.history[story.key];
+    return due ? { key, fact: { kind: "naming" } } : null;
+  }
+  function streetCardLedByStory(entry, story, rotated) {
+    const origin = (originOf(entry) || "").trim();
+    const fact = (entry.structureFact || "").trim();
+    return {
+      detail: story,
+      longDetail: [story, fact].filter(Boolean).join(" "),
+      factTexts: [story, ...rotated.factTexts.filter((text) => text !== story), origin, fact].filter(Boolean),
+      factKind: rotated.factKind
+    };
+  }
   function structureLessCardText(entry) {
     const origin = sentencesOf(originOf(entry) || "");
     const extract = sentencesOf(entry.wikipediaExtract || "");
@@ -3543,6 +3705,42 @@ Map source: ${osmUrl(places[i][0])}`);
     if (input.quizOpen) return false;
     if (input.landmarkCardOpen && !input.replaceOpenCard) return false;
     return true;
+  }
+  function beyondOrigin(index, name, type, normalise, hasStories = () => false) {
+    const types = type === "bridge" ? ["bridge"] : type === "street" ? ["street", "water"] : ["water", "street"];
+    const key = normalise(name);
+    for (const kind of types) {
+      const known = index.get(`${kind}:${key}`), id = routeCardId(known, kind, key);
+      if (known && (known.wikipediaExtract || known.structureFact || hasStories(id))) return { ...known, id, nameOrigin: void 0, nameOriginNl: void 0 };
+    }
+    return void 0;
+  }
+
+  // src/canalRecall/game/streetStory.ts
+  var STORY_CHARS = 110;
+  var THIN_CHARS = 30;
+  var DECISION = /\s*\([^()]*\b(?:council|raadsbesluit|decision|besluit)[^()]*\)/gi;
+  var ASIDE = /\s*\([^()]*\)/g;
+  var tidy = (text) => text.replace(/\s+/g, " ").trim();
+  function cut(sentence, max) {
+    const room = sentence.slice(0, max - 1);
+    const pause = Math.max(room.lastIndexOf("; "), room.lastIndexOf(", "), room.lastIndexOf(": "));
+    const at = pause >= max / 2 ? pause : room.lastIndexOf(" ");
+    return `${room.slice(0, at > 0 ? at : room.length).replace(/[\s,;:(–-]+$/, "")}\u2026`;
+  }
+  function shortOrigin(origin, max = STORY_CHARS) {
+    const sentences2 = ledeSentences(tidy(origin.replace(DECISION, ""))).map(tidy).filter(Boolean);
+    if (!sentences2.length) return "";
+    const [first, second] = sentences2;
+    if (first.length < THIN_CHARS && second && first.length + 1 + second.length <= max) return `${first} ${second}`;
+    if (first.length <= max) return first;
+    const plain2 = tidy(first.replace(ASIDE, "").replace(/[;,]\s*,/g, ","));
+    return plain2.length <= max ? plain2 : cut(plain2, max);
+  }
+  function streetStoryLine(entry) {
+    if (!entry) return "";
+    if (language() === "nl" && (entry.nameLineNl || entry.nameOriginNl)) return entry.nameLineNl || shortOrigin(entry.nameOriginNl);
+    return entry.nameLine || shortOrigin(entry.nameOrigin || "");
   }
 
   // src/canalRecall/game/teachingSurface.ts
@@ -3618,6 +3816,41 @@ ${register}` : article.e,
     };
   }
 
+  // src/canalRecall/facts/rideMore.ts
+  var rideMoreName = (language2) => `ride-more.${language2}.json`;
+  function moreOfFact(file, featureId, fact) {
+    return file?.more[factKey(featureId, fact)] ?? "";
+  }
+  function rideMoreLoader(read) {
+    const files = /* @__PURE__ */ new Map();
+    return (language2) => {
+      const known = files.get(language2);
+      if (known) return known;
+      const none = { language: language2, more: {} };
+      const file = read(rideMoreName(language2)).catch(() => null).then((value) => {
+        if (value) return value;
+        files.delete(language2);
+        return none;
+      });
+      files.set(language2, file);
+      return file;
+    };
+  }
+
+  // src/canalRecall/facts/rideText.ts
+  var rideFactsName = (language2) => `ride-facts.${language2}.json`;
+  var rideNamesName = (language2) => `ride-names.${language2}.json`;
+  function originsOfRideNames(file) {
+    const dutch = file?.language === "nl";
+    return (file?.names ?? []).map(([kind, name, text, line]) => ({
+      kind,
+      name,
+      en: text,
+      ...dutch ? { nl: text } : {},
+      ...line ? { [dutch ? "lineNl" : "line"]: line } : {}
+    }));
+  }
+
   // src/canalRecall/facts/articleFacts.ts
   function articleKey(url) {
     const match = /^https?:\/\/(\w+)\.(?:m\.)?wikipedia\.org\/wiki\/([^#?]+)/.exec(url ?? "");
@@ -3650,9 +3883,9 @@ ${register}` : article.e,
     const factTexts = card.factTexts?.length ? [...facts.factTexts, ...card.factTexts.filter((text) => text !== lede)] : [...facts.factTexts, ...rest ? [rest] : []];
     return { ...card, ...facts, longDetail: [facts.longDetail, rest].filter(Boolean).join("\n\n"), factTexts };
   }
-  var SAME_STORY = 0.6;
+  var SAME_STORY2 = 0.6;
   function withOwnDescription(facts, description) {
-    const adds = ledeSentences(description ?? "").some((sentence) => !facts.factTexts.some((told) => similarity(told, sentence) >= SAME_STORY));
+    const adds = ledeSentences(description ?? "").some((sentence) => !facts.factTexts.some((told) => similarity(told, sentence) >= SAME_STORY2));
     if (!adds || !description) return facts;
     return { ...facts, longDetail: `${facts.longDetail}
 
@@ -4275,6 +4508,114 @@ ${register}` : detail,
     return sinceEvent(now, lastShownAt) >= DRIVE_BY_MIN_GAP_SECONDS;
   }
 
+  // src/canalRecall/game/offView.ts
+  var cached = null;
+  function hidesOffView(p, search2) {
+    if (!p?.offView) return false;
+    if (search2 !== void 0) return new URLSearchParams(search2).get("offViewPins") !== "0";
+    if (cached === null) {
+      try {
+        cached = new URLSearchParams(globalThis.location?.search ?? "").get("offViewPins") !== "0";
+      } catch {
+        cached = true;
+      }
+    }
+    return cached;
+  }
+
+  // src/canalRecall/game/landmarkSight.ts
+  var BUILDING_SIGHT_M = 70;
+  var SMALL_SIGHT_M = 35;
+  var SIGHT_SECONDS = 0.4;
+  var EDGE = 0.06;
+  var OUT_M = [1.5, 4];
+  var WALL_STEP_M = 4;
+  var WALL_POINTS = 40;
+  var SIGHTLINES = 6;
+  function nearestOn(p, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    const t2 = len2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+    return { x: a.x + dx * t2, y: a.y + dy * t2 };
+  }
+  var away = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  var ownPoint2 = (l) => Number.isFinite(l.ownX) ? { x: l.ownX, y: l.ownY } : { x: l.x, y: l.y };
+  function nearestPoint(rider, landmark) {
+    let best = { ...ownPoint2(landmark), dx: 0, dy: 0 }, distance = Infinity;
+    for (const ring of landmark.footprint ?? []) {
+      for (let i = 0; i + 1 < ring.length; i++) {
+        const at = nearestOn(rider, ring[i], ring[i + 1]), d = away(rider, at);
+        if (d < distance) {
+          best = { ...at, dx: ring[i + 1].x - ring[i].x, dy: ring[i + 1].y - ring[i].y };
+          distance = d;
+        }
+      }
+    }
+    return best;
+  }
+  function landmarkInSight(rider, landmark, view) {
+    const onScreen = (p) => {
+      const at = view.toScreen(p);
+      return !hidesOffView(at) && at.x > view.width * EDGE && at.x < view.width * (1 - EDGE) && at.y > view.height * EDGE && at.y < view.height * (1 - EDGE);
+    };
+    let waiting = false;
+    const seen = (key, p) => {
+      if (!onScreen(p)) return false;
+      const blocked = view.blocked(key, p);
+      if (blocked === null) waiting = true;
+      return blocked === false;
+    };
+    const walls = [];
+    const edges = (landmark.footprint ?? []).flatMap((ring) => ring.slice(1).map((b, i) => ({ a: ring[i], b, length: away(ring[i], b) })));
+    const step = Math.max(WALL_STEP_M * view.pxPerMetre, edges.reduce((sum, edge) => sum + edge.length, 0) / WALL_POINTS);
+    for (const { a, b, length } of edges) {
+      const n = Math.max(1, Math.round(length / step));
+      for (let k = 0; k < n; k++) {
+        const t2 = (k + 0.5) / n;
+        walls.push({ x: a.x + (b.x - a.x) * t2, y: a.y + (b.y - a.y) * t2, dx: b.x - a.x, dy: b.y - a.y });
+      }
+    }
+    const shown = walls.filter(onScreen).sort((a, b) => away(rider, a) - away(rider, b));
+    let tried = 0;
+    for (const wall of shown) {
+      if (tried >= SIGHTLINES) break;
+      const length = Math.hypot(wall.dx, wall.dy) || 1;
+      const side = Math.sign(-wall.dy * (rider.x - wall.x) + wall.dx * (rider.y - wall.y)) || 1;
+      const p = OUT_M.map((m) => m * view.pxPerMetre * side / length).map((out) => ({ x: wall.x - wall.dy * out, y: wall.y + wall.dx * out })).find((at) => !view.built(at));
+      if (!p) continue;
+      if (seen(`${landmark.id}:${tried++}`, p)) return true;
+    }
+    if (!tried && seen(landmark.id, ownPoint2(landmark))) return true;
+    return waiting ? null : false;
+  }
+  var SightWatch = class {
+    since = /* @__PURE__ */ new Map();
+    /**
+     * The nearest building in view, else the nearest small thing: the plaque on the Dam is not what you look at there.
+     * `null` for nothing in view; undefined while it is not known yet what hides what.
+     */
+    pick(rider, candidates, now, isBuilding, view) {
+      const still = /* @__PURE__ */ new Map();
+      let chosen = null, best = Infinity, unknown = false;
+      for (const landmark of candidates) {
+        const distance = away(rider, nearestPoint(rider, landmark));
+        const building = isBuilding(landmark);
+        if (distance > (building ? BUILDING_SIGHT_M : SMALL_SIGHT_M) * view.pxPerMetre) continue;
+        const sight = landmarkInSight(rider, landmark, view);
+        if (sight === null) unknown = true;
+        if (!sight) continue;
+        const since = Math.min(this.since.get(landmark.id) ?? now, now);
+        still.set(landmark.id, since);
+        const rank = building ? distance : distance + 1e6;
+        if (now - since >= SIGHT_SECONDS && rank < best) {
+          chosen = landmark;
+          best = rank;
+        }
+      }
+      this.since = still;
+      return chosen ?? (unknown ? void 0 : null);
+    }
+  };
+
   // src/canalRecall/game/landmarkNamesNl.ts
   var LANDMARK_NAMES_NL = Object.freeze({
     "Anne Frank House": "Anne Frank Huis",
@@ -4369,51 +4710,6 @@ ${register}` : detail,
       return shown === place.name ? place : { ...place, name: shown, sourceName: place.name };
     });
   }
-
-  // src/canalRecall/game/landmarkKind.ts
-  var MEMORIAL_CLASSES = /* @__PURE__ */ new Set([
-    "Q179700",
-    // statue
-    "Q860861",
-    // sculpture
-    "Q575759",
-    // memorial / war memorial
-    "Q5003624",
-    // memorial
-    "Q4989906",
-    // monument
-    "Q20011797"
-    // memorial (names)
-  ]);
-  var BUILDING_CLASSES = /* @__PURE__ */ new Set([
-    "Q33506",
-    "Q207694",
-    "Q2087181",
-    "Q16970",
-    "Q108325",
-    "Q34627",
-    "Q24354",
-    "Q41253",
-    "Q3947",
-    "Q41176",
-    "Q12518",
-    "Q82117",
-    "Q31855",
-    "Q28564",
-    "Q811979",
-    "Q1060829",
-    "Q2772772",
-    "Q1329623"
-  ]);
-  var MEMORIAL_NAME = /\b(monument|memorial|statue|standbeeld|bust|beeld)\b|monument\b/i;
-  function landmarkKind(landmark) {
-    const classes = landmark.wikidataInstanceOf ?? [];
-    if (classes.some((id) => BUILDING_CLASSES.has(id))) return "building";
-    if (classes.some((id) => MEMORIAL_CLASSES.has(id))) return "memorial";
-    if (landmark.type && landmark.type !== "landmark") return "building";
-    return MEMORIAL_NAME.test(landmark.name) ? "memorial" : "building";
-  }
-  var isBuildingLandmark = (landmark) => landmarkKind(landmark) === "building";
 
   // src/canalRecall/recallExposure.ts
   var EXPOSURE_FIRST_INTERVAL_MS = 30 * 60 * 1e3;
@@ -5513,6 +5809,11 @@ ${register}` : detail,
       return fallback;
     }
   }
+  function worthOpening(id, facts) {
+    const known = facts?.get(id)?.facts;
+    return !known?.length || known.some((fact) => (fact.interest ?? 2) >= 2);
+  }
+  var SIGHT_EVERY_SECONDS = 0.2;
   var START_EXTRACTS = [
     "landmarks.json",
     "boundaries.json",
@@ -5522,6 +5823,11 @@ ${register}` : detail,
     "streets.json",
     "water.json"
   ];
+  var LOADING_STATE = 2;
+  var WAITING_CARD_MS = 8e3;
+  async function rideBegun(loading) {
+    while (loading()) await new Promise((resolve) => setTimeout(resolve, 200));
+  }
   function safeLabelRow(host, name, building) {
     return name ? host._clickPoiInfo?.named?.(name, building.lngLat) ?? null : null;
   }
@@ -5573,7 +5879,8 @@ ${register}` : detail,
       this._landmarkNoticeSource = source;
       this._landmarkNoticeState = openNotice();
       if (source !== "arrival") this._lastTriviaAt = this.raceTime;
-      if (source === "drive-by" && notice.name) noteCardShown(sharedLedger(window), notice.name, performance.now());
+      if ((source === "drive-by" || source === "click") && notice.name) noteCardShown(sharedLedger(window), notice.name, performance.now());
+      if (source === "click") this._releaseLandmarkApproach();
       if (source === "click") this._landmarkNoticeState.elapsed = DEFAULT_NOTICE_CONFIG.fadeSeconds;
       this._landmarkNoticeAlpha = source === "click" ? 1 : 0;
       this._ensureLandmarkImage(this._landmarkNotice);
@@ -5589,7 +5896,7 @@ ${register}` : detail,
      */
     _withRotatedFact(notice, streetEntry) {
       if (!this._facts || !this._facts.size) return notice;
-      const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
+      const articleFacts = streetEntry ? "" : this._articleFactId(notice);
       const chosen = factCardText(
         articleFacts || notice.id,
         this._facts,
@@ -5598,13 +5905,32 @@ ${register}` : detail,
       );
       if (!chosen) return notice;
       if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
-      this._commitFact(chosen.choice);
-      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : "en" };
+      const origin = streetEntry ? originTurn(notice.id, streetEntry, this._factRotation, chosen.choice) : null;
+      this._commitFact(origin ?? chosen.choice);
+      const toldFact = origin ? void 0 : { featureId: articleFacts || notice.id, text: chosen.choice.fact.text };
+      if (articleFacts) return { ...withArticleFacts(notice, chosen.text), toldFact, extractLang: chosen.choice.fact.textNl ? language() : "en" };
       if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
-        return { ...notice, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
+        return { ...notice, toldFact, ...language() === "en" ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text };
       }
-      const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
-      return { ...notice, ...text };
+      if (!streetEntry) return { ...notice, toldFact, ...chosen.text };
+      return { ...notice, toldFact, ...origin || !streetEntry.nameOrigin ? streetCardWithRotatedFact(streetEntry, chosen.text) : streetCardLedByStory(streetEntry, factText(chosen.choice.fact), chosen.text) };
+    }
+    /** A clicked building is known by its register number; its facts, by the article they were read from. */
+    _articleFactId(notice) {
+      return this._facts && !this._facts.has(notice.id) && notice.id.startsWith("clicked-") ? factIdForArticle(this._facts, notice.wikipediaUrl) : "";
+    }
+    /** The stories have arrived: a card that opened before them gets its own now. */
+    _tellWaitingCard() {
+      const waiting = this._waitingKnowledge;
+      this._waitingKnowledge = null;
+      const open = this._landmarkNotice;
+      if (waiting && performance.now() - waiting.at < WAITING_CARD_MS && !this.quizPromptName && (!open || open.id === waiting.id)) {
+        this._seenStreetKnowledge?.delete(waiting.id);
+        this._showStreetKnowledge(waiting.name, waiting.type, true, waiting.originTold);
+      } else if (open && !open.shop && !open.factKind && this._landmarkNoticeSource !== "street") {
+        const told = this._withRotatedFact(open);
+        if (told !== open) this._landmarkNotice = told;
+      }
     }
     _commitFact(choice) {
       this._factRotation = commitShownFact(
@@ -5733,8 +6059,8 @@ ${register}` : detail,
         const open = this._landmarkNotice;
         if (!plain2 || !open || !cardIds.has(open.id) || open.factKind) return;
         const card = this._facts ? this._withRotatedFact(plain2) : plain2;
-        const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
+        const { name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+        this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata };
         this._ensureLandmarkImage(this._landmarkNotice);
       }).finally(() => inFlight.delete(plainId));
     }
@@ -5756,20 +6082,24 @@ ${register}` : detail,
      * game must not fetch Wikipedia at runtime (that path shipped Dutch ledes
      * with an NL badge).
      */
-    _showStreetKnowledge(name, type = "street", replaceOpenCard = false) {
+    _showStreetKnowledge(name, type = "street", replaceOpenCard = false, originTold = false) {
       if (type === "line") return;
       const key = this._normaliseCanalName(name);
-      const entry = routeKnowledgeFor(
+      const known = routeKnowledgeFor(
         this.streetKnowledge,
         name,
         type,
         (value) => this._normaliseCanalName(value)
       );
+      if (this._rideTextReady === false) {
+        this._waitingKnowledge = { name, type, id: routeCardId(known, type, key), at: performance.now(), originTold };
+      }
+      const entry = originTold && streetStoryLine(known) ? beyondOrigin(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value), (id) => !!this._facts?.has(id)) : known;
       if (!entry) return;
-      const noticeId = entry.id || `${type}-knowledge:${key}`;
+      const noticeId = routeCardId(entry, type, key);
       this._seenStreetKnowledge = this._seenStreetKnowledge || /* @__PURE__ */ new Set();
       if (!shouldOfferStreetKnowledge({
-        hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact),
+        hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact) || !!this._facts?.has(noticeId),
         alreadyShownThisDrive: this._seenStreetKnowledge.has(noticeId),
         quizOpen: !!this.quizPromptName,
         landmarkCardOpen: !!this._landmarkNotice,
@@ -5814,6 +6144,7 @@ ${register}` : detail,
         const base = window.location.href;
         const url = (name) => new URL(`${city.extractPath}/${name}`, base);
         const factBase = new URL(`${city.extractPath}/`, base).href;
+        this._placePictures = new PlacePictures(`${factBase}${PLACE_PICTURES}`);
         this._clickPoiInfo = null;
         this._streetArt = null;
         if (this._buildingFacts) this._buildingFacts.setBase(factBase);
@@ -5854,34 +6185,35 @@ ${register}` : detail,
           typeof localStorage === "undefined" ? null : localStorage
         );
         const normalise = (name) => this._normaliseCanalName(name);
-        const knowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
-        this.streetKnowledge = knowledge;
+        this.streetKnowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
+        const load = this._landmarkLoad = {};
+        let more = { encyclopedia: [], bridges: {} };
+        let origins = [];
+        const joinKnowledge = () => {
+          this.streetKnowledge = buildRouteKnowledgeIndex(
+            more.encyclopedia,
+            streetFeatures,
+            waterFeatures,
+            normalise,
+            origins,
+            more.bridges,
+            bridgeFeatures
+          );
+        };
         const deferredJson = (name) => fetch(url(name)).then((response) => readJson2(response, null)).catch(() => null);
         void Promise.all([
-          deferredJson("street-name-origins.json"),
           deferredJson("bridge-register.json"),
           deferredJson("street-knowledge.json"),
-          deferredJson("facts.json"),
           deferredJson("branded-pois.json"),
           deferredJson("landmark-buildings.json"),
           deferredJson("click-poi-info.json"),
           deferredJson("street-art.json")
-        ]).then(([originsFile, bridgeRegister, encyclopedia, factsFile, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
-          if (this.streetKnowledge !== knowledge) return;
+        ]).then(([bridgeRegister, encyclopedia, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
+          if (this._landmarkLoad !== load) return;
           this._clickPoiInfo = new ClickPoiIndex(clickPoiInfo);
           this._streetArt = new StreetArtIndex(streetArt);
-          if (factsFile) this._facts = buildFactIndex(factsFile);
-          if (originsFile?.origins?.length || bridgeRegister?.bridges || encyclopedia?.length) {
-            this.streetKnowledge = buildRouteKnowledgeIndex(
-              encyclopedia ?? [],
-              streetFeatures,
-              waterFeatures,
-              normalise,
-              originsFile?.origins ?? [],
-              bridgeRegister?.bridges ?? {},
-              bridgeFeatures
-            );
-          }
+          more = { encyclopedia: encyclopedia ?? [], bridges: bridgeRegister?.bridges ?? {} };
+          joinKnowledge();
           if (brandedPois) this.vectorMap.setBrandedPois(brandedPois);
           if (landmarkBuildings?.buildings && this.landmarks === landmarks) {
             for (const landmark of landmarks) landmark.buildingIds = manualPoiBuildingIds(landmark.id, [
@@ -5889,6 +6221,31 @@ ${register}` : detail,
               ...landmarkBuildings.buildings[landmark.id] ?? []
             ]);
           }
+        });
+        this._rideTextReady = false;
+        this._rideMore = rideMoreLoader((name) => deferredJson(name));
+        const takeRideText = async (languageNow) => {
+          const [names, facts] = await Promise.all([
+            deferredJson(rideNamesName(languageNow)),
+            deferredJson(rideFactsName(languageNow))
+          ]);
+          if (this._landmarkLoad !== load || languageNow !== language()) return;
+          if (names) {
+            origins = originsOfRideNames(names);
+            joinKnowledge();
+          }
+          if (facts) this._facts = buildFactIndex(facts);
+          this._rideTextReady = true;
+          this._tellWaitingCard();
+        };
+        this._rideTextLanguage?.();
+        this._rideTextLanguage = null;
+        void rideBegun(() => this.state === LOADING_STATE).then(() => {
+          if (this._landmarkLoad !== load) return;
+          this._rideTextLanguage = subscribe((next) => {
+            void takeRideText(next);
+          });
+          return takeRideText(language());
         });
         const transitStops = this.osmLoader?.transitLoad?.stops || [];
         this.vectorMap.setSpoilerNames([
@@ -6037,6 +6394,7 @@ ${register}` : detail,
       const player = this.player;
       const ahead = pathAhead(player, routePath);
       const reach = ahead.reduce((sum, point, i) => i ? sum + Math.hypot(point.x - ahead[i - 1].x, point.y - ahead[i - 1].y) : 0, 0) + DRIVE_BY_RADIUS;
+      const sightReach = Math.max(reach, BUILDING_SIGHT_M * 3 * PIXELS_PER_METER);
       for (const landmark of this.landmarks) {
         const distance = Math.min(
           Math.hypot(landmark.x - this.player.x, landmark.y - this.player.y),
@@ -6044,8 +6402,8 @@ ${register}` : detail,
         );
         if (distance < LANDMARK_IMAGE_PREFETCH_RADIUS) this._ensureLandmarkImage(landmark);
         if (this._seenLandmarks.has(landmark.id)) continue;
-        if (!isWorthACard(landmark)) continue;
-        if (distance > reach) continue;
+        if (!isWorthACard(landmark) || !worthOpening(landmark.id, this._facts)) continue;
+        if (distance > sightReach) continue;
         if (isTransit(this.travelMode) && routePath && routePath.length >= 2) {
           if (distanceToPath(routePath, landmark.x, landmark.y) > landmarkRouteRadiusPx) continue;
         }
@@ -6060,10 +6418,14 @@ ${register}` : detail,
         this._landmarkNoticeHold,
         this._landmarkNoticeState.elapsed
       )) return;
+      if (this.viewport?.mode === "compact" && this._streetStoryCue?.pending) return;
       const approached = this._landmarkApproach?.landmark.id;
       const withheld = cardWithheldNames(this);
       const open = candidates.filter((landmark) => landmark.id !== approached && !cardTitleSpoils(landmark, withheld));
-      const nearest = pickDriveBy(open, ahead, (landmark) => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
+      if (this.raceTime >= (this._sightAt ?? 0) && this.raceTime - (this._sightAt ?? -1) < SIGHT_EVERY_SECONDS) return;
+      this._sightAt = this.raceTime;
+      const inView = isTransit(this.travelMode) ? void 0 : this._landmarkInView(open);
+      const nearest = inView !== void 0 ? inView : pickDriveBy(open, ahead, (landmark) => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
       if (nearest && nearest.id !== this._landmarkNotice?.id) {
         this._seenLandmarks.add(nearest.id);
         this._seenLandmarkNames.add(nearest.name);
@@ -6071,6 +6433,23 @@ ${register}` : detail,
         this._lastDriveByAt = this.raceTime;
         this.vectorMap.setActiveLandmark(nearest);
       } else if (free) this._freeRideStreetOrigin?.();
+    }
+    _sightWatch;
+    _sightAt;
+    /** The nearest landmark in view; undefined when the engine cannot tell (yet). */
+    _landmarkInView(candidates) {
+      const map = this.vectorMap, loader = this.osmLoader;
+      if (!map?.pinSightBlocked || !loader || !this.player) return void 0;
+      const now = this.raceTime;
+      const view = {
+        width: CANVAS_W,
+        height: CANVAS_H,
+        pxPerMetre: PIXELS_PER_METER,
+        toScreen: (point) => this.camera.worldToScreen(point.x, point.y),
+        blocked: (key, point) => map.pinSightBlocked(`card:${key}`, point.x, point.y, loader),
+        built: (point) => !!map.isFootprint?.(point.x, point.y, loader)
+      };
+      return (this._sightWatch ||= new SightWatch()).pick(this.player, candidates, now, isBuildingLandmark, view);
     }
     _neighborhoodAt(x, y) {
       return neighborhoodAt(this.neighborhoods, x, y);
@@ -6107,7 +6486,7 @@ ${register}` : detail,
     }
     // ---- Cards ----
     _renderLandmarkNotice() {
-      const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, cardWithheldNames(this));
+      const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, this._namesOffCard());
       this._landmarkCardBounds = null;
       this._landmarkCloseBounds = null;
       this._landmarkActionBounds = null;
@@ -6127,20 +6506,21 @@ ${register}` : detail,
       if (rideHudOn()) {
         const action2 = this._landmarkCardAction();
         const full = withoutPronunciation(lm.longDetail || lm.detail || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || "");
-        const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+        const body = withoutPronunciation(foldedCardLine(lm)) || full;
         const foreign = lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : "";
         const compact = this.viewport.mode === "compact";
-        const lines = collapsed ? FOLDED_BODY_LINES : compact ? action2 ? 2 : 3 : hasImage ? 4 : 3;
+        const lines = 0;
         this._noticeModel = {
           kind: "landmark",
-          label: [lm.type ? kindLabel(lm.type) : "", foreign].filter(Boolean).join("  \xB7  "),
+          label: foreign,
           name: placeName(lm.name || ""),
           body,
           lines,
           photoUrl: hasImage && img ? img.currentSrc || img.src : "",
-          more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? t("card.more") : "",
+          picture: this._placePictures?.of(this._articleFactId(lm) || lm.id),
+          more: lm.wikipediaUrl || lm.sourceUrl || lm.researchDetail || (lm.factTexts?.length ?? 0) > 1 || full.length > body.length + 20 ? t("card.more") : "",
           action: action2,
-          inline: shortPhone,
+          inline: false,
           stamped: false,
           opacity: noticeOpacity(alpha),
           place: this._noticePlace()
@@ -6223,15 +6603,30 @@ ${lm.researchDetail}` : originalBody;
         badges.appendChild(chip);
       };
       if (lm.typeLabel) pushBadge(lm.typeLabel, "category");
-      else if (lm.type) pushBadge(kindLabel(lm.type), "category");
+      else if (lm.type && lm.type !== "landmark") pushBadge(kindLabel(lm.type), "category");
       if (lm.extractLang && lm.extractLang !== "en" && lm.extractLang !== language()) {
         pushBadge(t("card.notTranslated", { lang: lm.extractLang.toUpperCase() }), "lang");
       }
-      const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, cardWithheldNames(this));
+      const screened = screenCardText({ name: lm.name || "", detail: withoutPronunciation(body) }, this._namesOffCard());
       panel.querySelector("#landmark-panel-title").textContent = placeName(screened.name || "");
-      panel.querySelector("#landmark-panel-body").textContent = screened.detail || "";
+      const story = panel.querySelector("#landmark-panel-body");
+      story.textContent = "";
+      const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, this._namesOffCard())) : "";
+      const paragraphs = (screened.detail || "").split(/\n\s*\n/).filter(Boolean);
+      if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
+      for (const text of paragraphs) story.appendChild(document.createElement("p")).textContent = text;
+      this._tellLongerStory(lm, story);
+      const drawn = panel.querySelector("#landmark-panel-picture");
+      const picture = drawn && this._placePictures?.of(this._articleFactId(lm) || lm.id);
+      if (drawn) {
+        drawn.hidden = !picture;
+        if (picture) Object.assign(drawn.style, pictureStyle(picture, { width: 168, height: 190 }));
+      }
       const image = panel.querySelector("#landmark-panel-image");
-      if (lm.imageUrl) {
+      image.onerror = () => {
+        image.hidden = true;
+      };
+      if (lm.imageUrl && !picture) {
         image.src = lm.imageUrl;
         image.alt = placeName(lm.name || "");
         image.hidden = false;
@@ -6262,12 +6657,42 @@ ${lm.researchDetail}` : originalBody;
       if (researchUrl) research.href = researchUrl;
       else research.removeAttribute("href");
       research.textContent = t("ride.researchSource");
+      const grip = panel.querySelector("#landmark-panel-grip");
+      if (grip && !grip.onpointerdown) {
+        let from = null;
+        grip.onpointerdown = (event) => {
+          from = event.clientY;
+          grip.setPointerCapture?.(event.pointerId);
+        };
+        grip.onpointerup = grip.onpointercancel = () => {
+          from = null;
+        };
+        grip.onpointermove = (event) => {
+          if (from === null || event.clientY - from < 40) return;
+          from = null;
+          panel.querySelector(".utility-close")?.click();
+        };
+      }
       panel.querySelector("#landmark-panel-scroll").scrollTop = 0;
       this._toggleUtilityPanel(panel);
       return true;
     }
+    /** The rest of the told story, under it, once its file is here: few riders ask, so it is fetched on the first More. */
+    _tellLongerStory(notice, story) {
+      const told = notice.toldFact, first = story.firstElementChild;
+      if (!told || !first) return;
+      void this._rideMore?.(language()).then((file) => {
+        const text = screenCardText({ name: "", detail: moreOfFact(file, told.featureId, told) }, this._namesOffCard()).detail;
+        if (!text || first.parentElement !== story) return;
+        const rest = document.createElement("p");
+        rest.textContent = text;
+        first.insertAdjacentElement("afterend", rest);
+      });
+    }
+    _rideMore;
     _noticeModel;
     _noticeKey;
+    _placePictures;
     _noticeMeasureAt;
     _noticeRect;
     /** One place for both cards, whichever is up. */
@@ -6294,6 +6719,7 @@ ${lm.researchDetail}` : originalBody;
       }
       if (!model) {
         this._noticeRect = null;
+        this._liftTurnButtons(0);
         return;
       }
       if (now >= (this._noticeMeasureAt ?? 0)) {
@@ -6302,9 +6728,20 @@ ${lm.researchDetail}` : originalBody;
         const canvas = this.canvas.getBoundingClientRect();
         const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
         this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+        this._liftTurnButtons(card && model.kind === "landmark" ? Math.round((canvas.bottom - card.top) * ky) : 0);
       }
       this._landmarkCardBounds = this._noticeRect ?? null;
       if (this._noticeRect) this.hud.noteCard?.(this._noticeRect);
+    }
+    /** The names a card may not say. One the rider tapped keeps quiet only about a question that is up or about to be. */
+    _namesOffCard() {
+      return cardWithheldNames(this._landmarkNoticeSource === "click" && !this.quizPromptName ? { quizCandidateName: this.quizCandidateName, _silentPass: this._silentPass } : this);
+    }
+    /** A card higher than its strip would lie over the turn buttons: they go up with it. */
+    _liftTurnButtons(cardHeight) {
+      if ((this.viewport.cardHeight ?? 0) === cardHeight) return;
+      this.viewport.cardHeight = cardHeight;
+      this.input?.layoutPad?.();
     }
     _renderNeighborhoodNotice() {
       if (!rideHudOn()) {

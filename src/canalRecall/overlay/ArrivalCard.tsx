@@ -5,6 +5,7 @@
 // plaque), one reward (the signs earned), one copper action.
 import { useState } from 'react';
 import type { ArrivalActionId, ArrivalCardModel } from '../game/arrivalCard.ts';
+import { GoalPlate } from './GoalPlate.tsx';
 import { StreetSign } from './StreetSign.tsx';
 import { useT } from '../../i18n/useT.ts';
 
@@ -25,7 +26,7 @@ export function ArrivalCard({
     <div className={`arrival-scrim${compact ? ' compact' : ''}`}>
       <section id="arrival-card" className={`arrival-card${model.variant ? ` ${model.variant}` : ''}`} aria-live="polite" aria-label={model.header}>
         <div className="arrival-kicker">{model.header}</div>
-        <h2 className="arrival-place"><StreetSign sign={{ name: model.place }} /></h2>
+        <h2 className="arrival-place"><GoalPlate sign={{ name: model.place }} /></h2>
         {model.fromTo ? <div className="arrival-from-to">{model.fromTo}</div> : null}
 
         {model.variant === 'delivery' && !model.signs.length && !model.ink ? null : <div className="arrival-reward">

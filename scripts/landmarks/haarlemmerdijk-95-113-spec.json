@@ -1,0 +1,39 @@
+{
+ "belowGroundMetres": -1.95,
+ "id": "haarlemmerdijk-95-113",
+ "name": "Haarlemmerdijk 95-113",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1910,
+ "surveyedSource": "BAG pand 0363100012176699 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012176699, 0363100012165106, 0363100012176579, 0363100012176578, 0363100012176702 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6c5d55",
+  "stone": "#e9e5da",
+  "bronze": "#313136",
+  "slate": "#4b4644",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#574c48",
+  "red": "#864d40",
+  "white": "#e2ded3",
+  "sandstone": "#d2c7b0",
+  "pink": "#4a2523",
+  "concrete": "#8a959a",
+  "ochre": "#dfdacf",
+  "frame": "#e6e2d6",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 95-113",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "measured on straightened municipal panoramas, roofs from the national height scan; the court side is on no photo"
+}

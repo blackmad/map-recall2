@@ -22,9 +22,9 @@ import { cellBounds, parseCellKey } from './world/cellGrid.js';
 export const COARSE_SPLIT_PREFIX = 'coarse:';
 /** Separates the z14 tile from the world cell in a split key. */
 export const COARSE_CELL_SEP = '~';
-/** Desktop default (pointer: fine); touch keeps one shell per tile until measured on the iPhone. */
+/** On everywhere. Phones since 2026-12-27: eight houses arriving made the page hand 6,800 to the worker again, 60 ms a time. */
 export const COARSE_SPLIT_DESKTOP_DEFAULT = true;
-export const COARSE_SPLIT_TOUCH_DEFAULT = false;
+export const COARSE_SPLIT_TOUCH_DEFAULT = true;
 
 export function coarseSplitEnabled(search: string = typeof location !== 'undefined' ? location.search : '', w: any = typeof window !== 'undefined' ? window : {}): boolean {
   let v: string | null = null;

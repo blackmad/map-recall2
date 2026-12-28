@@ -48,6 +48,8 @@ export interface LandmarkNotice {
   /** Set when `detail` includes a generated fact rather than only the article
    *  lede, so the card can badge which kind of thing the player is being told. */
   factKind?: string;
+  /** The generated story the card tells: the place it is kept under and its English text, the key of its longer version. */
+  toldFact?: { featureId: string; text: string };
   /** Opening (when present) then the chosen fact, then further facts. The
    *  canvas card wraps `longDetail` on spaces; the expanded panel is
    *  `pre-wrap` HTML and reads better as one sentence per paragraph. */

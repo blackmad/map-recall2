@@ -136,6 +136,20 @@ test('pavementM: a bay on a street above the model\'s zero stands on that paveme
   assert.equal(sill.y0, 1.5); assert.ok(Math.abs(Number(sill.front.sillM) - 1) < 1e-9, 'the sill counts from the pavement');
 });
 
+test('a front on its window sill: its pots stand on the pavement, not at the window (note 7246f9af, Oudezijds Voorburgwal)', async () => {
+  const front = { template: 'clothes', at: ll(6, -0.3), word: 'X' } as const, drop = (b: Partial<RetailBay>) => bayFronts([{ ...bay, ...b }], front, origin)[0].front.paveDropM;
+  assert.ok(Math.abs(Number(drop({ y0: 0.6, y1: 3 })) - 0.6) < 1e-9); assert.ok(Math.abs(Number(drop({ y0: 1.9, y1: 4.4, pavementM: 1.5 })) - 0.4) < 1e-9);
+  assert.ok(Math.abs(Number(drop({ y0: 0.72, y1: 2.8, pavedM: 0.29 })) - 0.43) < 1e-9, 'the street climbs to the bridge'); assert.ok(Math.abs(Number(drop({ y0: 0, pavedM: 0.5 })) + 0.5) < 1e-9, 'a street over the floor lifts them');
+  assert.equal(drop({ y0: 0 }), undefined); assert.equal(drop({ y0: 1, y1: 3 }), undefined, 'a raised bay is drawn from the pavement already');
+  const { retailFrontTris } = await import('../retailFront.js'), { propPavementLift } = await import('../shopPropGround.js'), e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  let stood = 0;
+  for (const template of ['cafe', 'clothes', 'florist', 'greengrocer', 'bike', 'souvenir'] as const) for (const paveDropM of [0, 0.5]) {
+    const low = Math.min(...retailFrontTris({ template, seed: 'x', paveDropM }, e, 0, 6, 0.5, 2.6).flatMap(t => t.p).filter(q => q[1] < -0.2).map(q => q[2]));
+    if (low < 0.5 - paveDropM + 0.3) { stood++; assert.ok(Math.abs(low - (0.5 - paveDropM + propPavementLift())) < 0.05, `${template}: ${low}`); }
+  }
+  assert.ok(stood >= 6, `${stood} fronts with things before them`);
+});
+
 test('a raised front: no street door; without a sill the front is byte-identical', async () => {
   const { retailDoor, retailFrontTris } = await import('../retailFront.js');
   assert.ok(retailDoor({ template: 'clothes', seed: 'x' }, 0, 4));
@@ -204,4 +218,11 @@ test('an opening taller than a front is filled to its lintel, and a strip closes
       assert.ok(Math.max(...z) > y1 + 0.3, `y1 ${y1}: the strip runs up behind it`);
     }
   } finally { delete g.__canalRecallRetailBays; }
+});
+
+test('the pavement before a bay is measured on the street side, over its model\'s floor (pavement.ts)', async () => {
+  const { pavePublished } = await import('./pavement.js'), k = 1e5, east = { ...bay, a: [0, 0], b: [0, 4 / k], y0: 0.7, model: 'm' } as RetailBay, deck = { ...east, a: [50 / k, 0], b: [50 / k, 4 / k] } as RetailBay, extract = { bays: { p: [east], q: [deck], r: [{ ...east, model: 'loose' }] }, anchors: { m: [-20 / k, 0] as [number, number] } };
+  // The street lies east of x = 0, 0.4 m over the yard; past x = 40 a roof deck.
+  const found = await pavePublished(extract, { toLocal: (x, y) => [x * k, y * k], ready: async () => {}, ground: x => (x > 40 ? 5 : x > 0 ? 0.4 : 0) });
+  assert.deepEqual(found, [0.4]); assert.equal(extract.bays.p[0].pavedM, 0.4); assert.equal(extract.bays.q[0].pavedM, undefined); assert.equal(extract.bays.r[0].pavedM, undefined);
 });

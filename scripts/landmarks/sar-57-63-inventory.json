@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-57-63",
+ "pand": "0363100012182843",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "cart-door",
+  "plaster-ground-floor",
+  "wooden-shopfronts",
+  "iron-balconies",
+  "hoist-dormers",
+  "quoins"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 163,
+   "lengthM": 25.2,
+   "centre": [
+    4.9068062,
+    52.3610652
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track03_Sphere_00020",
+   "capturedAt": "2024-12-11T09:39:02Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "cart-door",
+     "kind": "other",
+     "where": "brown double cart door under a tall light at no. 57",
+     "approxSizeM": [
+      1.8,
+      4.6
+     ],
+     "seenIn": "b_20241211_0954_Track03_Sphere_00020",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "plaster-ground-floor",
+     "kind": "other",
+     "where": "cream plaster ground floor",
+     "approxSizeM": [
+      7,
+      3
+     ],
+     "seenIn": "b_20241211_0954_Track03_Sphere_00020",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "wooden-shopfronts",
+     "kind": "other",
+     "where": "cream wooden shop fronts with a row of small lights over them",
+     "approxSizeM": [
+      4,
+      3.4
+     ],
+     "seenIn": "b_20241211_0954_Track03_Sphere_00020",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "iron balconies on brackets before the middle window",
+     "approxSizeM": [
+      2.2,
+      1
+     ],
+     "seenIn": "b_20241211_0954_Track03_Sphere_00020",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white dormers with a hoist beam over the cornice",
+     "approxSizeM": [
+      1.5,
+      1.6
+     ],
+     "seenIn": "b_20241211_0954_Track03_Sphere_00020",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "quoins",
+     "kind": "other",
+     "where": "plaster corner blocks on the white no. 59",
+     "approxSizeM": [
+      0.6,
+      7
+     ],
+     "seenIn": "b_20241211_0954_Track03_Sphere_00020",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

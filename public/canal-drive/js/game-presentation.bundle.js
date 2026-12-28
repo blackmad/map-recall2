@@ -1,5 +1,11 @@
 "use strict";
 (() => {
+  // src/canalRecall/engine/worldViewApi.ts
+  function hasWorldCamera(view) {
+    const c = view?.camera;
+    return !!c && typeof c.project === "function" && typeof c.center === "function";
+  }
+
   // src/canalRecall/game/loadProgress.ts
   var HOLD_FROM = 0.5;
   var HOLD_TO = 0.94;
@@ -48,6 +54,17 @@
     ];
   }
 
+  // src/canalRecall/urlParams.ts
+  var parsedFrom = null;
+  var parsed = null;
+  function urlParams(search) {
+    if (parsed === null || search !== parsedFrom) {
+      parsed = new URLSearchParams(search);
+      parsedFrom = search;
+    }
+    return parsed;
+  }
+
   // src/canalRecall/engine/fpsCamera.ts
   function boundedParam(v, lo, hi) {
     if (v == null || v.trim() === "") return null;
@@ -78,6 +95,525 @@
       }
     }
     return cached;
+  }
+
+  // src/canalRecall/touchControls.ts
+  var ROAD_ASSIST_TOLERANCE = 55 * Math.PI / 180;
+  var TURN_AROUND_MAX_SPEED = 30;
+  function alignmentSpeedScale(headingError) {
+    const error = Math.abs(normalizeAngle(headingError));
+    const from = 45 * Math.PI / 180;
+    const to = 100 * Math.PI / 180;
+    if (error <= from) return 1;
+    if (error >= to) return 0.15;
+    return 1 - 0.85 * ((error - from) / (to - from));
+  }
+  function normalizeAngle(angle) {
+    return Math.atan2(Math.sin(angle), Math.cos(angle));
+  }
+
+  // src/canalRecall/streetFollow.ts
+  var STREET_CRUISE_FRACTION = 0.62;
+  var STREET_TURN_RATE = 2.6;
+  var QUEUE_HOLD_SECONDS = 4;
+  var BACK_TAP_SECONDS = 0.25;
+  var STRAIGHT_TOLERANCE = 50 * Math.PI / 180;
+  var MIN_TURN = 25 * Math.PI / 180;
+  var QUEUE_MIN_TURN = 40 * Math.PI / 180;
+  var FORK_SPLIT = 15 * Math.PI / 180;
+  var MAX_TURN = 150 * Math.PI / 180;
+  var BACKTRACK_TURN = 110 * Math.PI / 180;
+  var CANDIDATE_SLACK = 4;
+  var TURN_DONE = 6 * Math.PI / 180;
+  var SPAN_END_LEAD = 6;
+  var COMMIT_MIN = 4;
+  var APPROACH_REACH = 60;
+  var CORNER_FRACTION = 0.28;
+  var STUCK_PIVOT_SECONDS = 0.6;
+  var LOOK_AHEAD = 75;
+  var LOOK_STEP = 15;
+  var LOOK_MAX_BEND = 50 * Math.PI / 180;
+  var LOOK_CHORD_FRACTION = 0.5;
+  var LOOK_MAX_CORRECTION = 30 * Math.PI / 180;
+  var LOOK_MIN_CORRECTION = 0.25 * Math.PI / 180;
+  var AIM_SECONDS = 0.2;
+  function lookAheadHeading(probe, from) {
+    const walked = [];
+    let x = from.x, y = from.y, direction = from.heading, way = from.segIdx;
+    let best = null;
+    for (let travelled = LOOK_STEP; travelled <= LOOK_AHEAD + 0.5; travelled += LOOK_STEP) {
+      const qx = x + Math.cos(direction) * LOOK_STEP;
+      const qy = y + Math.sin(direction) * LOOK_STEP;
+      let pick2 = null;
+      for (const contact of probe(qx, qy)) {
+        if (contact.x == null || contact.y == null || contact.dist > contact.width) continue;
+        if ((contact.x - x) * Math.cos(direction) + (contact.y - y) * Math.sin(direction) < LOOK_STEP / 2) continue;
+        const along = Math.abs(normalizeAngle(contact.angle - direction)) <= Math.PI / 2 ? contact.angle : contact.angle + Math.PI;
+        const bend = Math.abs(normalizeAngle(along - direction));
+        if (bend > LOOK_MAX_BEND) continue;
+        const score = contact.dist + bend * 20 + (from.name && contact.name !== from.name ? 40 : 0) + (sameWay(contact.segIdx, way) ? 0 : 15);
+        if (!pick2 || score < pick2.score) pick2 = { contact, heading: along, score };
+      }
+      if (!pick2) break;
+      const point = { x: pick2.contact.x, y: pick2.contact.y, width: pick2.contact.width };
+      const cx = point.x - from.x, cy = point.y - from.y;
+      const chord = Math.hypot(cx, cy);
+      if (chord < 1) break;
+      const strays = walked.some((p) => Math.abs((p.x - from.x) * cy - (p.y - from.y) * cx) / chord > p.width * LOOK_CHORD_FRACTION);
+      if (strays) break;
+      walked.push(point);
+      best = point;
+      x = point.x;
+      y = point.y;
+      direction = normalizeAngle(pick2.heading);
+      way = pick2.contact.segIdx;
+    }
+    if (!best) return null;
+    const chordHeading = Math.atan2(best.y - from.y, best.x - from.x);
+    const correction = Math.abs(normalizeAngle(chordHeading - from.heading));
+    if (correction > LOOK_MAX_CORRECTION || correction < LOOK_MIN_CORRECTION) return null;
+    return chordHeading;
+  }
+  function initialStreetFollowState() {
+    return { queuedTurn: 0, queueAge: 0, backHeld: -1, uTurnPending: false, turning: null, stuckHeld: 0, spentSide: 0, parked: true, aim: null };
+  }
+  function streetChoices(contacts, heading, reach = CANDIDATE_SLACK) {
+    const choices = [];
+    for (const contact of contacts) {
+      if (!(contact.dist <= contact.width + reach)) continue;
+      const known = contact.length != null && contact.along != null;
+      const ahead = known ? contact.length - contact.along : Infinity;
+      const behind = known ? contact.along : Infinity;
+      for (const [direction, room] of [[contact.angle, ahead], [contact.angle + Math.PI, behind]]) {
+        if (room < SPAN_END_LEAD) continue;
+        const turn = normalizeAngle(direction - heading);
+        if (Math.abs(turn) > MAX_TURN) continue;
+        choices.push({ heading: normalizeAngle(direction), turn, dist: contact.dist, width: contact.width, segIdx: contact.segIdx, name: contact.name, x: contact.x, y: contact.y });
+      }
+    }
+    return choices;
+  }
+  function sameWay(a, b) {
+    return a != null && a === b;
+  }
+  function backtracks(choice, currentName) {
+    return !!currentName && choice.name === currentName && Math.abs(choice.turn) > BACKTRACK_TURN;
+  }
+  function straightest(choices) {
+    let best = null;
+    for (const choice of choices) if (!best || Math.abs(choice.turn) < Math.abs(best.turn)) best = choice;
+    return best;
+  }
+  function queuedTurnChoice(choices, side, speed = 0, currentSeg, currentName = "", atStop = false) {
+    const radius = Math.abs(speed) / STREET_TURN_RATE;
+    let best = null;
+    for (const choice of choices) {
+      if (Math.sign(choice.turn) !== side || Math.abs(choice.turn) < MIN_TURN) continue;
+      if (backtracks(choice, currentName)) continue;
+      if (!atStop && sameWay(choice.segIdx, currentSeg)) continue;
+      if (Math.abs(choice.turn) < QUEUE_MIN_TURN && !choices.some((other) => Math.abs(other.turn) <= STRAIGHT_TOLERANCE && !sameWay(other.segIdx, choice.segIdx) && !(choice.name && choice.name === other.name) && (choice.turn - other.turn) * side > FORK_SPLIT)) continue;
+      const commitAt = atStop ? Infinity : Math.max(COMMIT_MIN, radius * Math.sin(Math.min(Math.PI / 2, Math.abs(choice.turn))));
+      if (choice.dist > commitAt) continue;
+      const score = Math.abs(Math.abs(choice.turn) - Math.PI / 2);
+      if (!best || score < Math.abs(Math.abs(best.turn) - Math.PI / 2)) best = choice;
+    }
+    return best;
+  }
+  function turnAhead(contacts, heading, side, currentSeg, currentName = "") {
+    if (!side) return null;
+    let best = null;
+    for (const choice of streetChoices(contacts, heading, APPROACH_REACH)) {
+      if (Math.sign(choice.turn) !== side || Math.abs(choice.turn) < MIN_TURN || sameWay(choice.segIdx, currentSeg) || backtracks(choice, currentName)) continue;
+      if (!best || choice.dist < best.dist) best = choice;
+    }
+    return best;
+  }
+  function updateButtons(state, buttons, dt) {
+    const next = { ...state };
+    if (buttons.left || buttons.right || buttons.back || buttons.forward) next.parked = false;
+    const side = (buttons.right ? 1 : 0) - (buttons.left ? 1 : 0);
+    if (side !== next.spentSide) next.spentSide = 0;
+    if (side && side !== next.spentSide) {
+      next.queuedTurn = side;
+      next.queueAge = 0;
+    } else if (next.queuedTurn) {
+      next.queueAge += dt;
+      if (next.queueAge > QUEUE_HOLD_SECONDS) next.queuedTurn = 0;
+    }
+    if (buttons.back) {
+      next.backHeld = next.backHeld < 0 ? 0 : next.backHeld + dt;
+    } else {
+      if (next.backHeld >= 0 && next.backHeld < BACK_TAP_SECONDS) {
+        next.uTurnPending = true;
+        next.queuedTurn = 0;
+        next.turning = null;
+      }
+      next.backHeld = -1;
+    }
+    return next;
+  }
+  function stepStreetFollow(previous, buttons, context) {
+    const state = updateButtons(previous, buttons, context.dt);
+    const previousAim = state.aim ?? null;
+    state.aim = null;
+    const { heading, speed } = context;
+    const command = {
+      targetHeading: null,
+      speedFraction: STREET_CRUISE_FRACTION,
+      brake: 0,
+      turnAround: false,
+      steer: 0,
+      pivot: 0,
+      awaitingChoice: false,
+      turnMarker: null
+    };
+    const slow = Math.abs(speed) < TURN_AROUND_MAX_SPEED;
+    if (state.parked) {
+      command.speedFraction = 0;
+      return { state, command };
+    }
+    if (state.uTurnPending) {
+      command.speedFraction = 0;
+      if (slow) {
+        command.turnAround = true;
+        state.uTurnPending = false;
+      } else {
+        command.brake = 1;
+      }
+      return { state, command };
+    }
+    if (state.backHeld >= BACK_TAP_SECONDS) {
+      command.speedFraction = 0;
+      command.brake = 1;
+      return { state, command };
+    }
+    const choices = streetChoices(context.contacts, heading);
+    let currentSeg;
+    let currentName = "";
+    let nearestDist = Infinity;
+    for (const contact of context.contacts) {
+      if (contact.dist < nearestDist) {
+        nearestDist = contact.dist;
+        currentSeg = contact.segIdx;
+        currentName = contact.name ?? "";
+      }
+    }
+    const held = (buttons.right ? 1 : 0) - (buttons.left ? 1 : 0);
+    if (!choices.length) {
+      state.turning = null;
+      const onStreet = context.contacts.some((contact) => contact.dist <= contact.width + CANDIDATE_SLACK);
+      if (onStreet) {
+        command.speedFraction = 0;
+        command.brake = slow ? 0 : 0.6;
+        if (held && slow) {
+          state.stuckHeld += context.dt;
+          if (state.stuckHeld > STUCK_PIVOT_SECONDS) command.pivot = held;
+        } else {
+          state.stuckHeld = 0;
+        }
+        return { state, command };
+      }
+      command.steer = held * 0.7;
+      return { state, command };
+    }
+    if (state.turning != null) {
+      let snapped = state.turning;
+      let bestDelta = Infinity;
+      for (const choice of choices) {
+        const delta = Math.abs(normalizeAngle(choice.heading - state.turning));
+        if (delta < bestDelta && delta < MIN_TURN) {
+          bestDelta = delta;
+          snapped = choice.heading;
+        }
+      }
+      state.turning = snapped;
+      if (Math.abs(normalizeAngle(snapped - heading)) < TURN_DONE) state.turning = null;
+      command.targetHeading = snapped;
+      command.speedFraction = CORNER_FRACTION;
+      state.stuckHeld = 0;
+      return { state, command };
+    }
+    const straightOn = choices.some((choice) => Math.abs(choice.turn) <= STRAIGHT_TOLERANCE);
+    const atStop = slow && !straightOn;
+    if (state.queuedTurn) {
+      const turn = queuedTurnChoice(choices, state.queuedTurn, speed, currentSeg, currentName) ?? (atStop ? queuedTurnChoice(choices, state.queuedTurn, speed, currentSeg, currentName, true) : null);
+      if (turn) {
+        state.turning = turn.heading;
+        if (held === state.queuedTurn) state.spentSide = held;
+        state.queuedTurn = 0;
+        state.queueAge = 0;
+        state.stuckHeld = 0;
+        command.targetHeading = turn.heading;
+        command.speedFraction = CORNER_FRACTION;
+        return { state, command };
+      }
+      const opening = turnAhead(context.contacts, heading, state.queuedTurn, currentSeg, currentName);
+      if (opening) {
+        command.speedFraction = CORNER_FRACTION;
+        if (opening.x != null && opening.y != null) {
+          command.turnMarker = { x: opening.x, y: opening.y, heading: opening.heading, side: state.queuedTurn };
+        }
+      }
+    }
+    const ahead = straightest(choices);
+    const smoothed = (choice) => {
+      if (!context.probe) return choice.heading;
+      const underfoot = choices.find((other) => sameWay(other.segIdx, currentSeg) && Math.abs(normalizeAngle(other.heading - choice.heading)) < MIN_TURN);
+      const start = underfoot ?? choice;
+      if (start.x == null || start.y == null) return choice.heading;
+      const chord = lookAheadHeading(context.probe, { x: start.x, y: start.y, heading: start.heading, name: start.name, segIdx: start.segIdx });
+      return chord ?? choice.heading;
+    };
+    const aimAlong = (choice) => {
+      const target = smoothed(choice);
+      state.aim = previousAim != null && Math.abs(normalizeAngle(target - previousAim)) < MIN_TURN ? normalizeAngle(previousAim + normalizeAngle(target - previousAim) * (1 - Math.exp(-context.dt / AIM_SECONDS))) : target;
+      return state.aim;
+    };
+    if (ahead && Math.abs(ahead.turn) <= STRAIGHT_TOLERANCE) {
+      command.targetHeading = aimAlong(ahead);
+    } else {
+      const sides = new Set(choices.filter((choice) => Math.abs(choice.turn) >= MIN_TURN).map((choice) => Math.sign(choice.turn)));
+      if (sides.size === 1 && ahead) {
+        command.targetHeading = aimAlong(ahead);
+      } else {
+        command.speedFraction = 0;
+        command.brake = slow ? 0 : 0.6;
+        command.awaitingChoice = !state.queuedTurn;
+      }
+    }
+    if (held && slow && !queuedTurnChoice(choices, held, speed, currentSeg, currentName)) {
+      state.stuckHeld += context.dt;
+      if (state.stuckHeld > STUCK_PIVOT_SECONDS && command.speedFraction === 0) command.pivot = held;
+    } else {
+      state.stuckHeld = 0;
+    }
+    return { state, command };
+  }
+
+  // src/canalRecall/roadArrow.ts
+  function roadArrowOn(search = typeof location === "undefined" ? "" : location.search) {
+    return new URLSearchParams(search).get("roadArrow") !== "0";
+  }
+  var ARROW_SIGHT = 135;
+  var ARROW_TURN_SIGHT = 210;
+  var ARROW_BEFORE = 48;
+  var ARROW_PAST = 24;
+  var ARROW_CLEAR = 10;
+  var ON_CROSSING = 7;
+  var SIDE_TURN = 40 * Math.PI / 180;
+  var STEP_SECONDS = 0.05;
+  var MAX_STEPS = 150;
+  var STANDS = 4;
+  var ROLL = 30;
+  function bikeSpeed(speed, wanted, brake, dt) {
+    const drag = 24e-4 * speed * speed;
+    if (brake > 0) return Math.max(0, speed - (412 * brake + drag) * dt);
+    if (wanted <= 0) return Math.max(0, speed - (6.5 * speed + drag) * dt);
+    return speed < wanted ? Math.min(wanted, speed + 168 * dt) : Math.max(wanted, speed - drag * dt);
+  }
+  var offRoad = (contacts) => contacts.every((contact) => contact.dist > contact.width);
+  function keptOnRoad(contacts, x, y) {
+    if (!contacts.length || !offRoad(contacts)) return { x, y };
+    const way = contacts.reduce((best, contact) => contact.dist - contact.width < best.dist - best.width ? contact : best);
+    if (way.x == null || way.y == null) return { x, y };
+    const back = (way.dist - way.width) / way.dist;
+    return { x: x + (way.x - x) * back, y: y + (way.y - y) * back };
+  }
+  function opensAside(contacts, heading) {
+    let segIdx, name = "", nearest = Infinity;
+    for (const contact of contacts) if (contact.dist < nearest) {
+      nearest = contact.dist;
+      segIdx = contact.segIdx;
+      name = contact.name ?? "";
+    }
+    for (const side of [-1, 1]) {
+      const way = turnAhead(contacts, heading, side, segIdx, name);
+      if (way && way.dist <= ON_CROSSING && Math.abs(way.turn) >= SIDE_TURN) return true;
+    }
+    return false;
+  }
+  function rideOn(rider, start, probe) {
+    let state = { ...start, parked: false, backHeld: -1, uTurnPending: false, spentSide: 0 };
+    let { x, y, heading } = rider;
+    let speed = Math.max(Math.abs(rider.speed), rider.maxSpeed * CORNER_FRACTION);
+    const points = [{ x, y }];
+    let turned = start.turning != null, crossing = turned ? 0 : null, travelled = 0, end = Infinity, stopping = false, chooses = false, atEdge = false;
+    let contacts = probe(x, y), leaving = opensAside(contacts, heading);
+    for (let i = 0; i < MAX_STEPS && (travelled < end || stopping); i++) {
+      const wasTurning = state.turning != null;
+      const step = stepStreetFollow(state, { left: false, right: false, back: false }, { heading, speed, contacts, dt: STEP_SECONDS });
+      state = step.state;
+      const { targetHeading, speedFraction, awaitingChoice, brake } = step.command;
+      stopping = awaitingChoice || speedFraction === 0 && targetHeading == null;
+      const held = chooses && atEdge;
+      stopping ||= held;
+      chooses = stopping && (chooses || awaitingChoice);
+      if (stopping && (speed < STANDS || held)) {
+        const waits = chooses && !turned;
+        return { points, crossing: waits && (crossing == null || travelled - end > ROLL) ? points.length - 1 : crossing, turned, waits };
+      }
+      if (!wasTurning && state.turning != null && Math.abs(normalizeAngle(state.turning - heading)) >= SIDE_TURN) {
+        turned = true;
+        crossing = points.length - 1;
+        end = Infinity;
+      }
+      const align = targetHeading == null ? 1 : alignmentSpeedScale(targetHeading - heading);
+      speed = bikeSpeed(speed, rider.maxSpeed * speedFraction * align, brake, STEP_SECONDS);
+      if (targetHeading != null) {
+        const turn = normalizeAngle(targetHeading - heading), limit = STREET_TURN_RATE * STEP_SECONDS;
+        heading = normalizeAngle(heading + Math.max(-limit, Math.min(limit, turn)));
+      }
+      const move = speed * STEP_SECONDS;
+      x += Math.cos(heading) * move;
+      y += Math.sin(heading) * move;
+      travelled += move;
+      contacts = probe(x, y);
+      atEdge = offRoad(contacts);
+      if (atEdge) {
+        ({ x, y } = keptOnRoad(contacts, x, y));
+        contacts = probe(x, y);
+      }
+      points.push({ x, y });
+      const aside = opensAside(contacts, heading);
+      if (leaving && !aside) leaving = false;
+      else if (!leaving && aside && crossing == null) {
+        crossing = points.length - 1;
+        if (!state.queuedTurn) end = travelled + ARROW_PAST;
+      }
+      if (turned && state.turning == null && end === Infinity) end = travelled + ARROW_PAST;
+      if (travelled > (state.queuedTurn || turned ? ARROW_TURN_SIGHT : ARROW_SIGHT) + ARROW_PAST) break;
+    }
+    return { points, crossing, turned, waits: false };
+  }
+  function lengths(points) {
+    const out = [0];
+    for (let i = 1; i < points.length; i++) out.push(out[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+    return out;
+  }
+  function sliceLine(points, from, to) {
+    const at = lengths(points), total = at[at.length - 1];
+    const place = (d) => {
+      let i = 1;
+      while (i < at.length - 1 && at[i] < d) i++;
+      const span = at[i] - at[i - 1] || 1, t2 = (d - at[i - 1]) / span;
+      return { x: points[i - 1].x + (points[i].x - points[i - 1].x) * t2, y: points[i - 1].y + (points[i].y - points[i - 1].y) * t2 };
+    };
+    const a = Math.max(0, Math.min(total, from)), b = Math.max(a, Math.min(total, to));
+    return [place(a), ...points.filter((_, i) => at[i] > a && at[i] < b), place(b)];
+  }
+  function evenLine(points, count) {
+    const at = lengths(points), total = at[at.length - 1], out = [];
+    let i = 1;
+    for (let k = 0; k < count; k++) {
+      const d = total * k / (count - 1);
+      while (i < at.length - 1 && at[i] < d) i++;
+      const t2 = (d - at[i - 1]) / (at[i] - at[i - 1] || 1);
+      out.push({ x: points[i - 1].x + (points[i].x - points[i - 1].x) * t2, y: points[i - 1].y + (points[i].y - points[i - 1].y) * t2 });
+    }
+    return out;
+  }
+  function planRoadArrow(rider, follow, probe) {
+    const state = follow ?? initialStreetFollowState();
+    const main = rideOn(rider, state, probe);
+    let runs = [main];
+    if (main.waits) {
+      const to = main.points.slice(0, main.crossing + 1), stop = to[to.length - 1], before = to[Math.max(0, to.length - 2)];
+      const heading = to.length > 1 ? Math.atan2(stop.y - before.y, stop.x - before.x) : rider.heading;
+      runs = [-1, 1].map((side) => {
+        const run = rideOn({ ...rider, ...stop, heading, speed: 0 }, { ...initialStreetFollowState(), queuedTurn: side }, probe);
+        return { ...run, points: [...to, ...run.points.slice(1)], crossing: to.length - 1 };
+      }).filter((run) => run.turned);
+      if (!runs.length) return null;
+    }
+    const { crossing } = runs[0];
+    if (crossing == null) return null;
+    const at = lengths(runs[0].points)[crossing];
+    if (at > (main.turned ? ARROW_TURN_SIGHT : ARROW_SIGHT)) return null;
+    const paths = runs.map((run) => {
+      const along = lengths(run.points), total = along[along.length - 1];
+      return sliceLine(run.points, Math.max(ARROW_CLEAR, at - ARROW_BEFORE), total);
+    }).filter((path) => lengths(path)[path.length - 1] > ARROW_CLEAR);
+    return paths.length ? { paths, crossing: runs[0].points[crossing], distance: at } : null;
+  }
+  var ARROW_POINTS = 26;
+  var ARROW_BEND_SECONDS = 0.22;
+  var ARROW_FADE_SECONDS = 0.25;
+  var REPLAN_SECONDS = 0.3;
+  var SAME_CROSSING = 30;
+  var ON_IT = 28;
+  var BESIDE = 40;
+  var RoadArrow = class {
+    plan = null;
+    lines = [];
+    from = [];
+    bend = 1;
+    opacity = 0;
+    wait = 0;
+    side = 0;
+    turning = false;
+    version = 0;
+    shown = [];
+    step(rider, follow, probe, dt) {
+      this.wait -= dt;
+      const side = follow?.queuedTurn ?? 0;
+      if (this.plan && this.lines.some((line2) => riddenOver(line2, rider))) {
+        this.clear();
+      }
+      const turning = follow?.turning != null, corner = turning && !this.turning;
+      this.turning = turning;
+      if (this.wait <= 0 || side !== this.side || corner) {
+        const { plan } = this, pressed = corner || side !== this.side && side !== 0;
+        const onIt = !!plan && Math.hypot(plan.crossing.x - rider.x, plan.crossing.y - rider.y) < ON_IT;
+        if (!plan || corner || !turning && (!onIt || pressed)) this.take(planRoadArrow(rider, follow, probe));
+        this.wait = REPLAN_SECONDS;
+        this.side = side;
+      }
+      if (!this.plan) return null;
+      this.opacity = Math.min(1, this.opacity + dt / ARROW_FADE_SECONDS);
+      if (this.bend < 1) {
+        this.bend = Math.min(1, this.bend + dt / ARROW_BEND_SECONDS);
+        const t2 = this.bend * this.bend * (3 - 2 * this.bend);
+        this.shown = this.lines.map((line2, k) => {
+          const old = this.from[Math.min(k, this.from.length - 1)];
+          return line2.map((p, i) => ({ x: old[i].x + (p.x - old[i].x) * t2, y: old[i].y + (p.y - old[i].y) * t2 }));
+        });
+        this.version++;
+      }
+      return { paths: this.shown, opacity: this.opacity, version: this.version };
+    }
+    take(plan) {
+      const old = this.plan;
+      const same = !!plan && !!old && Math.hypot(plan.crossing.x - old.crossing.x, plan.crossing.y - old.crossing.y) < SAME_CROSSING;
+      if (same && sameWay2(plan, old)) return;
+      this.plan = plan;
+      if (!plan) return;
+      this.lines = plan.paths.map((path) => evenLine(path, ARROW_POINTS));
+      this.from = this.shown;
+      this.bend = same ? 0 : 1;
+      if (!same) {
+        this.shown = this.lines;
+        this.version++;
+      }
+      if (!same) this.opacity = 0;
+    }
+    /** Off the road, e.g. while a turn-round is under way. */
+    clear() {
+      this.plan = null;
+      this.lines = [];
+      this.opacity = 0;
+      this.wait = 0;
+    }
+  };
+  function sameWay2(a, b) {
+    return a.paths.length === b.paths.length && a.paths.every((path, i) => {
+      const p = path[path.length - 1], q = b.paths[i][b.paths[i].length - 1];
+      return Math.hypot(p.x - q.x, p.y - q.y) < 15;
+    });
+  }
+  function riddenOver(line2, rider) {
+    const end = line2[line2.length - 1], before = line2[line2.length - 3], length = Math.hypot(end.x - before.x, end.y - before.y) || 1;
+    const ux = (end.x - before.x) / length, uy = (end.y - before.y) / length, dx = rider.x - end.x, dy = rider.y - end.y;
+    return dx * ux + dy * uy > -ARROW_CLEAR && Math.abs(dy * ux - dx * uy) < BESIDE && Math.cos(rider.heading) * ux + Math.sin(rider.heading) * uy > 0.5;
   }
 
   // src/canalRecall/game/routeRibbon.ts
@@ -136,8 +672,8 @@
     try {
       const raw = store.getItem(key);
       if (!raw) return fallback;
-      const parsed = JSON.parse(raw);
-      return parsed ?? fallback;
+      const parsed2 = JSON.parse(raw);
+      return parsed2 ?? fallback;
     } catch {
       return fallback;
     }
@@ -257,8 +793,11 @@
     "setup.view.heading": "Heading up",
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
-    "setup.view.chaseHint": "Low 3D, behind the vehicle",
-    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.chaseHint": "3D, high behind you",
+    "setup.view.above": "From above",
+    "setup.view.aboveHint": "3D, tilted, shows the house fronts",
+    "setup.view.close": "Close behind",
+    "setup.view.closeHint": "3D, low behind you",
     "setup.view.saddle": "First person",
     "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
@@ -952,6 +1491,7 @@
     "shareCard.byTransit": "By tram and metro",
     "shareCard.saved": "Picture saved",
     "shareCard.savedAndCopied": "Picture saved \xB7 link copied",
+    "shareCard.savedPublicStart": "Picture saved \xB7 the copied link starts at a nearby landmark, not your own start",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} earlier",
     "ride.startExploring": "Start exploring",
@@ -1036,7 +1576,7 @@
     "hud.destination": "Destination",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Source",
-    "card.more": "Read more",
+    "card.more": "More",
     "card.notTranslated": "{lang}, not translated yet",
     "postcard.stamp": "Passport stamp",
     "postcard.enteringNeighborhood": "Entering neighbourhood",
@@ -1166,8 +1706,11 @@
     "setup.view.heading": "Koers boven",
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
-    "setup.view.chaseHint": "Laag 3D, achter het voertuig",
-    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.chaseHint": "3D, hoog achter je",
+    "setup.view.above": "Van boven",
+    "setup.view.aboveHint": "3D, schuin, laat de gevels zien",
+    "setup.view.close": "Vlak achter je",
+    "setup.view.closeHint": "3D, laag achter je",
     "setup.view.saddle": "Eerste persoon",
     "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
@@ -1861,6 +2404,7 @@
     "shareCard.byTransit": "Per tram en metro",
     "shareCard.saved": "Afbeelding opgeslagen",
     "shareCard.savedAndCopied": "Afbeelding opgeslagen \xB7 link gekopieerd",
+    "shareCard.savedPublicStart": "Afbeelding opgeslagen \xB7 de gekopieerde link begint bij een bekende plek in de buurt, niet bij je eigen vertrekpunt",
     "shareCard.runStop": "Stop {n}",
     "shareCard.runEarlier": "+{count} eerder",
     "ride.startExploring": "Begin met verkennen",
@@ -1945,7 +2489,7 @@
     "hud.destination": "Bestemming",
     "card.wikipedia": "W  Wikipedia",
     "card.source": "W  Bron",
-    "card.more": "Lees meer",
+    "card.more": "Meer",
     "card.notTranslated": "{lang}, nog niet vertaald",
     "postcard.stamp": "Paspoortstempel",
     "postcard.enteringNeighborhood": "Je betreedt de buurt",
@@ -2148,8 +2692,8 @@
     try {
       const raw = store.getItem(PLACE_STREAK_STORAGE_KEY);
       if (!raw) return emptyPlaceStreak();
-      const parsed = JSON.parse(raw);
-      return recompute(Array.isArray(parsed.days) ? parsed.days.map(String) : [], now);
+      const parsed2 = JSON.parse(raw);
+      return recompute(Array.isArray(parsed2.days) ? parsed2.days.map(String) : [], now);
     } catch {
       return emptyPlaceStreak();
     }
@@ -2185,13 +2729,13 @@
     try {
       const raw = store.getItem(PASSPORT_STORAGE_KEY);
       if (!raw) return emptyPassport();
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       const dates = {};
-      if (parsed.dates && typeof parsed.dates === "object") {
-        for (const [hood, at] of Object.entries(parsed.dates)) if (typeof at === "string") dates[hood] = at;
+      if (parsed2.dates && typeof parsed2.dates === "object") {
+        for (const [hood, at] of Object.entries(parsed2.dates)) if (typeof at === "string") dates[hood] = at;
       }
       return {
-        stamped: Array.isArray(parsed.stamped) ? parsed.stamped.map(String) : [],
+        stamped: Array.isArray(parsed2.stamped) ? parsed2.stamped.map(String) : [],
         ...Object.keys(dates).length ? { dates } : {}
       };
     } catch {
@@ -2708,6 +3252,7 @@
   var ferryZoomScale = boatZoomScale;
   var transitZoomScale = boatZoomScale;
   var BIKE_BASE_LENGTH_M = 2.15 * 4.5;
+  var BIKE_REAL_SCALE = 1 / 4.5;
   var BIKE_VIEW_MIN_SCALE = 1.5 / 4.5;
   var BIKE_VIEW_MAX_SCALE = 12 / 4.5;
 
@@ -2927,9 +3472,9 @@
       best = head;
     }
     if (best) return best + ELLIPSIS;
-    let cut = text.slice(0, Math.max(1, maxChars - 1));
-    while (cut.length > 1 && !fits(cut + ELLIPSIS)) cut = cut.slice(0, -1);
-    return cut + ELLIPSIS;
+    let cut2 = text.slice(0, Math.max(1, maxChars - 1));
+    while (cut2.length > 1 && !fits(cut2 + ELLIPSIS)) cut2 = cut2.slice(0, -1);
+    return cut2 + ELLIPSIS;
   }
 
   // src/canalRecall/labels/labelDedupe.ts
@@ -3022,7 +3567,7 @@
     "locatie"
   ]);
   function nameWords(name) {
-    return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
+    return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/['\u2019]s\b/g, "").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean);
   }
   function nameKey(name) {
     return nameWords(name).join(" ");
@@ -3423,6 +3968,81 @@
     }
   };
 
+  // src/canalRecall/bridgeLedeRepair.ts
+  var NOT_A_SENTENCE_END = /(?:^|[\s(])(?:[A-Z][a-z]?|[A-Z]\.[A-Z]|Mr|Dr|Ir|St|Prof|ca|nr|no|[A-Z][a-z]*s?z)\.$/;
+  function ledeSentences(text) {
+    const pieces = text.trim().split(/(?<=[.!?])\s+(?=[A-Z"'“‘(0-9])/u).filter(Boolean);
+    const sentences = [];
+    for (const piece of pieces) {
+      const previous = sentences[sentences.length - 1];
+      if (previous !== void 0 && NOT_A_SENTENCE_END.test(previous)) sentences[sentences.length - 1] = `${previous} ${piece}`;
+      else sentences.push(piece);
+    }
+    return sentences;
+  }
+
+  // src/canalRecall/facts/factRotation.ts
+  var interestOf = (fact) => fact.interest ?? 2;
+  var byWorth = (a, b) => (a.rank ?? 99) - (b.rank ?? 99) || interestOf(b) - interestOf(a);
+  var RECENT_KIND_MEMORY = 3;
+  function factKey(featureId, fact) {
+    const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+    let hash = 2166136261;
+    for (let index2 = 0; index2 < normalised.length; index2++) {
+      hash ^= normalised.charCodeAt(index2);
+      hash = Math.imul(hash, 16777619);
+    }
+    return `${featureId}:${(hash >>> 0).toString(36)}`;
+  }
+  var KIND_APPEAL = {
+    surprise: 5,
+    naming: 4,
+    culture: 3,
+    people: 3,
+    history: 2,
+    design: 1
+  };
+  function chooseFact(featureId, facts, state) {
+    if (!facts.length) return null;
+    const scored = facts.map((fact) => {
+      const key = factKey(featureId, fact);
+      const lastShown = state.history[key];
+      const seen = lastShown !== void 0;
+      const recency = state.recentKinds.indexOf(fact.kind);
+      const kindPenalty = recency < 0 ? 0 : (RECENT_KIND_MEMORY - recency) * 2;
+      return {
+        fact,
+        key,
+        seen,
+        lastShown: lastShown ?? -1,
+        score: (seen ? 0 : 100) + KIND_APPEAL[fact.kind] - kindPenalty
+      };
+    });
+    scored.sort((a, b) => (
+      // Unseen first; then among seen, the one shown longest ago; then appeal.
+      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : byWorth(a.fact, b.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
+    ));
+    const best = scored[0];
+    return { fact: best.fact, key: best.key, repeat: best.seen };
+  }
+  function recordShown(state, choice) {
+    const shown = state.shown + 1;
+    return {
+      history: { ...state.history, [choice.key]: shown },
+      shown,
+      recentKinds: [choice.fact.kind, ...state.recentKinds].slice(0, RECENT_KIND_MEMORY)
+    };
+  }
+  function expandedFacts(facts, shownText, limit = 3) {
+    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => byWorth(a, b) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
+  }
+  function pruneHistory(state, maxEntries = 4e3) {
+    const entries = Object.entries(state.history);
+    if (entries.length <= maxEntries) return state;
+    const kept = entries.sort((a, b) => b[1] - a[1]).slice(0, maxEntries);
+    return { ...state, history: Object.fromEntries(kept) };
+  }
+
   // src/canalRecall/game/routeKnowledge.ts
   function routeKnowledgeFor(index2, name, type, normalise2) {
     const key = normalise2(name);
@@ -3430,7 +4050,57 @@
     return index2.get(`${type}:${key}`) || index2.get(`${type === "street" ? "water" : "street"}:${key}`);
   }
 
+  // src/canalRecall/game/rideHud.ts
+  var NEEDLE_STEP = 4;
+  function needleDegrees(screenAngle) {
+    if (screenAngle == null || !Number.isFinite(screenAngle)) return null;
+    const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
+    return (deg % 360 + 360) % 360;
+  }
+  function signSub(name, neighborhood) {
+    const plain = (text) => text.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+    return neighborhood && plain(neighborhood) !== plain(name) ? neighborhood : void 0;
+  }
+  function rideHudModel(input2) {
+    const notes = [];
+    if (input2.story && input2.street && !input2.hidden && !input2.lead) notes.push({ id: "story", text: input2.story });
+    if (input2.rule) notes.push({ id: "rule", text: input2.rule });
+    if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
+    if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
+    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: signSub(input2.street, input2.neighborhood), reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
+    return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
+  }
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+  function measureRideCards(canvas, canvasW, canvasH) {
+    const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
+    const box2 = canvas?.getBoundingClientRect();
+    if (!root || !box2?.width || !box2.height) return null;
+    const sx = canvasW / box2.width, sy = canvasH / box2.height;
+    const rectOf = (selector) => {
+      const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+      if (!shown.length) return null;
+      const left = Math.min(...shown.map((r) => r.left)), top2 = Math.min(...shown.map((r) => r.top));
+      const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
+      return { x: (left - box2.left) * sx, y: (top2 - box2.top) * sy, width: (right - left) * sx, height: (bottom - top2) * sy };
+    };
+    const here = rectOf(".ride-here > *");
+    const goal = rectOf(".ride-goal");
+    if (here && goal && goal.y > here.y && goal.y + goal.height < here.y + here.height) here.height -= goal.height + 8 * sy;
+    return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
+  }
+
   // src/canalRecall/game/landmarkNotice.ts
+  var LEAVE_SECONDS = 20;
   var DEFAULT_NOTICE_CONFIG = {
     exitRadius: 480,
     minSeconds: 6,
@@ -3738,10 +4408,10 @@
     try {
       const raw = store?.getItem(COLLECTION_STORAGE_KEY);
       if (!raw) return emptyCollection();
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       return {
-        opened: Array.isArray(parsed.opened) ? parsed.opened.map(String) : [],
-        stamps: Array.isArray(parsed.stamps) ? parsed.stamps.filter((s) => s && typeof s.hood === "string").map((s) => ({ hood: s.hood, at: String(s.at || "") })) : []
+        opened: Array.isArray(parsed2.opened) ? parsed2.opened.map(String) : [],
+        stamps: Array.isArray(parsed2.stamps) ? parsed2.stamps.filter((s) => s && typeof s.hood === "string").map((s) => ({ hood: s.hood, at: String(s.at || "") })) : []
       };
     } catch {
       return emptyCollection();
@@ -3994,11 +4664,19 @@
     terracotta: enamelTheme.copper,
     ochre: enamelTheme.rivet
   };
+  var plateTheme = {
+    /** The round direction signs, a lighter blue than the street-name plates, as on the street. */
+    blue: "#0a4da2",
+    /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
+    red: "#b23a3a",
+    yellow: "#ffe27a",
+    black: "#111111"
+  };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
-    card: "rgba(251,248,242,0.9)",
+    card: "rgba(255,255,255,0.94)",
     /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "rgba(251,248,242,0.97)",
+    cardSolid: "#ffffff",
     /** Hairline border. */
     border: "rgba(31,28,23,0.14)",
     borderStrong: "rgba(180,104,44,0.6)",
@@ -4155,6 +4833,7 @@
   // src/canalRecall/game/freeRideRuntime.ts
   var WAY_TAP_SLOP_PX = 15;
   var BRIDGE_COLOUR = "#2f6f9f";
+  var NO_PLACES = /* @__PURE__ */ new Map();
   var COLLECT_FLIP_MS = 600;
   var CHECKLIST_COPY = {
     count: (opened, total) => t("freeRide.checklist", { opened, total }),
@@ -4232,7 +4911,7 @@
           index: new StreetLabelCandidates()
         };
       }
-      const knowledge = { mapLabelNames: cache.names, knownPlaces: /* @__PURE__ */ new Map() };
+      const knowledge = { mapLabelNames: cache.names, knownPlaces: NO_PLACES };
       const index2 = cache.index;
       const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
       return (anchors, cx, cy, reach) => index2.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
@@ -4682,16 +5361,17 @@
       this._noteFreeRideOpened(this._landmarkNotice?.id || name);
       return true;
     }
-    /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
+    /** What is known of the street on the sign besides its name's origin, which stands under the sign, when no place in view has the card (freeRideTrivia.ts). */
     _freeRideStreetOrigin() {
+      if (this._rideTextReady === false) return;
       const cue = this._freeRideOriginCue ||= new StreetOriginCue();
       const name = cue.due(this._lastPlaqueName || "", this.raceTime);
       if (!name) return;
       const before = this._landmarkNotice;
       cue.tell(name);
       const type = isBoat(this.travelMode) ? "water" : "street";
-      if (!routeKnowledgeFor(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value))?.nameOrigin) return;
-      this._showStreetKnowledge(name, type, true);
+      if (!routeKnowledgeFor(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value))) return;
+      this._showStreetKnowledge(name, type, true, rideHudOn());
       if (this._landmarkNotice !== before) this._lastDriveByAt = this.raceTime;
     }
     /** Open the shipped origin/register card for a name, even if it was shown
@@ -5379,7 +6059,7 @@
   }
   function runsEnabled(search) {
     try {
-      return new URLSearchParams(search).get("run") !== "0";
+      return urlParams(search).get("run") !== "0";
     } catch {
       return true;
     }
@@ -6075,7 +6755,7 @@
     }
     return out;
   }
-  var STANDS = [
+  var STANDS2 = [
     { id: "stand-noordermarkt", name: "Noordermarkt", lat: 52.37906, lng: 4.8862 },
     { id: "stand-westermarkt", name: "Westermarkt", lat: 52.3744, lng: 4.8839 },
     { id: "stand-nieuwmarkt", name: "Nieuwmarkt", lat: 52.3726, lng: 4.9004 },
@@ -6275,9 +6955,9 @@
   }
   function pickStand(near, rand) {
     if (near) {
-      return [...STANDS].sort((x, y) => metresBetween(x, near) - metresBetween(y, near))[0];
+      return [...STANDS2].sort((x, y) => metresBetween(x, near) - metresBetween(y, near))[0];
     }
-    return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
+    return STANDS2[Math.floor(rand() * STANDS2.length) % STANDS2.length];
   }
   function signPosts(corners, here, reachM) {
     const posts = /* @__PURE__ */ new Map();
@@ -6385,9 +7065,9 @@
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
     if (measure(text, enamelSignFont(size, family)) > room) {
-      let cut = text;
-      while (cut.length > 1 && measure(`${cut}\u2026`, enamelSignFont(size, family)) > room) cut = cut.slice(0, -1);
-      text = `${cut.trimEnd()}\u2026`;
+      let cut2 = text;
+      while (cut2.length > 1 && measure(`${cut2}\u2026`, enamelSignFont(size, family)) > room) cut2 = cut2.slice(0, -1);
+      text = `${cut2.trimEnd()}\u2026`;
     }
     const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
     return {
@@ -6706,7 +7386,7 @@
   var CUSTOMER_OUT_M = 110;
   var STALL_AHEAD_M = [13, 17, 22, 28];
   var CUSTOMER_AHEAD_M = [6, 7, 5, 8.5, 10, 12, 15];
-  var BESIDE = 0.8;
+  var BESIDE2 = 0.8;
   var IN_VIEW = 0.3;
   var DOOR_OPENS_M = 28;
   var ROLLS_S = 0.4;
@@ -6885,7 +7565,7 @@
       if (this._deliveryFrontDoor(from, heading)) return;
       const lane = { roadM: -3, wallM: 0.2 };
       const stop = { x: from.x + Math.cos(heading) * STOPPING_M * PIXELS_PER_METER, y: from.y + Math.sin(heading) * STOPPING_M * PIXELS_PER_METER };
-      const spot = this._deliveryInView(stop, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane], BESIDE) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: stop });
+      const spot = this._deliveryInView(stop, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane], BESIDE2) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: stop });
       round.atDoor = !!spot;
       const world = spot && this.osmLoader?.latLngToWorld?.(spot.lat, spot.lng);
       const walk = world && this._deliveryMeet(stop, world, null);
@@ -7892,9 +8572,9 @@
     try {
       const raw = store?.getItem(LANDMARK_SIGHTINGS_KEY);
       if (!raw) return {};
-      const parsed = JSON.parse(raw);
+      const parsed2 = JSON.parse(raw);
       const out = {};
-      for (const [id, value] of Object.entries(parsed || {})) {
+      for (const [id, value] of Object.entries(parsed2 || {})) {
         if (!value || value.how !== "noticed" && value.how !== "named") continue;
         out[id] = { hood: String(value.hood || ""), how: value.how, at: Number(value.at) || 0 };
       }
@@ -7934,7 +8614,7 @@
     "hof"
   ];
   function normaliseSpoilerName(name) {
-    return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    return name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
   function buildSpoilerIndex(names) {
     const index2 = /* @__PURE__ */ new Set();
@@ -7977,10 +8657,10 @@
     }
     for (const gram of held.grams) if (index2.names.has(gram)) return true;
     if (index2.full && index2.full.size) {
-      let lengths = fullLengths.get(index2.full);
-      if (!lengths) fullLengths.set(index2.full, lengths = [...new Set([...index2.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
+      let lengths2 = fullLengths.get(index2.full);
+      if (!lengths2) fullLengths.set(index2.full, lengths2 = [...new Set([...index2.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
       for (const word of held.words) {
-        for (const n of lengths) {
+        for (const n of lengths2) {
           if (n >= word.length) break;
           if (index2.full.has(word.slice(0, n))) return true;
         }
@@ -8086,6 +8766,82 @@
     if (!text) return false;
     return names.some((name) => mapLabelSpoils(text, text, name));
   }
+
+  // src/canalRecall/game/streetStory.ts
+  var STORY_AFTER_SECONDS = 1.5;
+  var STORY_SECONDS = 12;
+  var STORY_READ_SECONDS = 4;
+  var STORY_CHARS = 110;
+  var THIN_CHARS = 30;
+  var DECISION = /\s*\([^()]*\b(?:council|raadsbesluit|decision|besluit)[^()]*\)/gi;
+  var ASIDE2 = /\s*\([^()]*\)/g;
+  var tidy = (text) => text.replace(/\s+/g, " ").trim();
+  function cut(sentence2, max) {
+    const room = sentence2.slice(0, max - 1);
+    const pause = Math.max(room.lastIndexOf("; "), room.lastIndexOf(", "), room.lastIndexOf(": "));
+    const at = pause >= max / 2 ? pause : room.lastIndexOf(" ");
+    return `${room.slice(0, at > 0 ? at : room.length).replace(/[\s,;:(–-]+$/, "")}\u2026`;
+  }
+  function shortOrigin(origin, max = STORY_CHARS) {
+    const sentences = ledeSentences(tidy(origin.replace(DECISION, ""))).map(tidy).filter(Boolean);
+    if (!sentences.length) return "";
+    const [first, second] = sentences;
+    if (first.length < THIN_CHARS && second && first.length + 1 + second.length <= max) return `${first} ${second}`;
+    if (first.length <= max) return first;
+    const plain = tidy(first.replace(ASIDE2, "").replace(/[;,]\s*,/g, ","));
+    return plain.length <= max ? plain : cut(plain, max);
+  }
+  function streetStoryLine(entry) {
+    if (!entry) return "";
+    if (language() === "nl" && (entry.nameLineNl || entry.nameOriginNl)) return entry.nameLineNl || shortOrigin(entry.nameOriginNl);
+    return entry.nameLine || shortOrigin(entry.nameOrigin || "");
+  }
+  var StreetStoryCue = class {
+    name = "";
+    since = 0;
+    shownFor = 0;
+    last = 0;
+    held = false;
+    /** The street on the sign has a line that has not been read yet. */
+    pending = false;
+    told = /* @__PURE__ */ new Set();
+    /** The line to print this frame, or ''. */
+    update(frame) {
+      if (frame.now < this.last) {
+        this.told.clear();
+        this.name = "";
+        this.shownFor = 0;
+      }
+      this.held = false;
+      const dt = Math.max(0, frame.now - this.last);
+      this.last = frame.now;
+      if (frame.name !== this.name) {
+        this.leave();
+        this.name = frame.name;
+        this.since = frame.now;
+      }
+      this.pending = false;
+      if (!this.name || this.told.has(this.name)) return "";
+      const line2 = frame.lineOf(this.name);
+      this.pending = !!line2;
+      if (!line2 || frame.now - this.since < STORY_AFTER_SECONDS) return "";
+      this.held = frame.busy;
+      if (frame.busy) return "";
+      this.shownFor += dt;
+      if (this.shownFor < STORY_SECONDS) return line2;
+      this.leave();
+      this.pending = false;
+      return "";
+    }
+    /** The street has a line, and only `busy` keeps it back. */
+    waiting(name) {
+      return !!name && name === this.name && this.held;
+    }
+    leave() {
+      if (this.shownFor >= STORY_READ_SECONDS) this.told.add(this.name);
+      this.shownFor = 0;
+    }
+  };
 
   // src/canalRecall/hudCopy.ts
   function zoomBadgeText(zoom) {
@@ -8199,7 +8955,7 @@
       const points = index2.segments[segIdx].points;
       span = { a: points[code], b: points[code + 1], segIdx, ptIdx: code, width };
     } else {
-      const connector = index2.connectors[-1 - code];
+      const connector = index2.connectors.at(-1 - code);
       span = { a: connector.a, b: connector.b, segIdx, ptIdx: -1, width };
     }
     index2.spanCache[id] = span;
@@ -8340,67 +9096,6 @@
     return names && names.get(name) || name;
   }
 
-  // src/canalRecall/facts/factRotation.ts
-  var interestOf = (fact) => fact.interest ?? 2;
-  var RECENT_KIND_MEMORY = 3;
-  function factKey(featureId, fact) {
-    const normalised = fact.text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
-    let hash = 2166136261;
-    for (let index2 = 0; index2 < normalised.length; index2++) {
-      hash ^= normalised.charCodeAt(index2);
-      hash = Math.imul(hash, 16777619);
-    }
-    return `${featureId}:${(hash >>> 0).toString(36)}`;
-  }
-  var KIND_APPEAL = {
-    surprise: 5,
-    naming: 4,
-    culture: 3,
-    people: 3,
-    history: 2,
-    design: 1
-  };
-  function chooseFact(featureId, facts, state) {
-    if (!facts.length) return null;
-    const scored = facts.map((fact) => {
-      const key = factKey(featureId, fact);
-      const lastShown = state.history[key];
-      const seen = lastShown !== void 0;
-      const recency = state.recentKinds.indexOf(fact.kind);
-      const kindPenalty = recency < 0 ? 0 : (RECENT_KIND_MEMORY - recency) * 2;
-      return {
-        fact,
-        key,
-        seen,
-        lastShown: lastShown ?? -1,
-        score: (seen ? 0 : 100) + KIND_APPEAL[fact.kind] - kindPenalty
-      };
-    });
-    scored.sort((a, b) => (
-      // Unseen first; then among seen, the one shown longest ago; then appeal.
-      Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen) || (a.seen || b.seen ? 0 : interestOf(b.fact) - interestOf(a.fact)) || (a.seen && b.seen ? a.lastShown - b.lastShown : 0) || b.score - a.score
-    ));
-    const best = scored[0];
-    return { fact: best.fact, key: best.key, repeat: best.seen };
-  }
-  function recordShown(state, choice) {
-    const shown = state.shown + 1;
-    return {
-      history: { ...state.history, [choice.key]: shown },
-      shown,
-      recentKinds: [choice.fact.kind, ...state.recentKinds].slice(0, RECENT_KIND_MEMORY)
-    };
-  }
-  function expandedFacts(facts, shownText, limit = 3) {
-    return facts.filter((fact) => fact.text !== shownText).slice().sort((a, b) => interestOf(b) - interestOf(a) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind]).slice(0, limit);
-  }
-  function pruneHistory(state, maxEntries = 4e3) {
-    const entries = Object.entries(state.history);
-    if (entries.length <= maxEntries) return state;
-    const kept = entries.sort((a, b) => b[1] - a[1]).slice(0, maxEntries);
-    return { ...state, history: Object.fromEntries(kept) };
-  }
-
   // src/canalRecall/facts/factQuality.ts
   var CATEGORY_WORDS = "bridge|street|canal|park|square|church|museum|building|monument|neighbourhood|neighborhood|district|area|tower|gate|house|hotel|theatre|theater|station|market|island|quay|harbour|harbor|cemetery|garden|school|university|synagogue|mosque|windmill|lock|sluice|library|hall|palace|mill|club|stadium|arena|prison|hospital|brewery|factory|chapel|gallery|zoo|dock|street|lane|road|avenue|tunnel|fountain|statue";
   var LEDE_RESTATEMENT = new RegExp(
@@ -8505,8 +9200,8 @@
       if (isSentenceEnd(match.index)) boundary = match.index + 1;
     }
     if (boundary > maxChars * 0.5) return window2.slice(0, boundary).trim();
-    const cut = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
-    return `${(cut > maxChars * 0.5 ? window2.slice(0, cut) : window2).trim()}\u2026`;
+    const cut2 = Math.max(window2.lastIndexOf(", "), window2.lastIndexOf(" "));
+    return `${(cut2 > maxChars * 0.5 ? window2.slice(0, cut2) : window2).trim()}\u2026`;
   }
   function composeFactWithOpening(factText2, opening) {
     const lead = openingSentence(opening);
@@ -8640,7 +9335,7 @@
   var BIKE_DOCK_MAX_PX = 260 * PIXELS_PER_METER3;
   var BIKE_DOCK_CLOSE_PX = 50 * PIXELS_PER_METER3;
   var MAX_HORIZON_BEACONS = 5;
-  function normalizeAngle(a) {
+  function normalizeAngle2(a) {
     return Math.atan2(Math.sin(a), Math.cos(a));
   }
   function clusterAnchor(cluster) {
@@ -8718,7 +9413,7 @@
     const offscreenTarget = (!beacons.length ? candidates[0] : candidates.find((c) => c.primary && !c.inView)) ?? null;
     if (offscreenTarget && !offscreenTarget.inView) {
       const bearing = Math.atan2(offscreenTarget.y - player.y, offscreenTarget.x - player.x);
-      const delta = normalizeAngle(bearing - player.angle);
+      const delta = normalizeAngle2(bearing - player.angle);
       edgeHint = {
         side: delta >= 0 ? "right" : "left",
         name: offscreenTarget.name,
@@ -9221,11 +9916,11 @@
     const c = Math.cos(rotation), s = Math.sin(rotation);
     return [(dx * c + dyS * s) * pxPerMetre, (-dx * s + dyS * c) * pxPerMetre];
   }
-  function clampToRim(offset, rimPx) {
-    const len = Math.hypot(offset[0], offset[1]);
+  function clampToEdge(offset, halfPx) {
     const angle = Math.atan2(offset[1], offset[0]);
-    if (len <= rimPx) return { at: offset, clamped: false, angle };
-    return { at: [Math.cos(angle) * rimPx, Math.sin(angle) * rimPx], clamped: true, angle };
+    const reach = Math.max(Math.abs(offset[0]), Math.abs(offset[1]));
+    if (reach <= halfPx) return { at: offset, clamped: false, angle };
+    return { at: [offset[0] * halfPx / reach, offset[1] * halfPx / reach], clamped: true, angle };
   }
   function tileRange(at, r, tile = RADAR_TILE_M) {
     return {
@@ -9258,19 +9953,18 @@
   var mix = (a, b, t2) => a.map((v, i) => Math.round(v + (b[i] - v) * t2));
   var BRIGHT = GROUND_LOOK_TONES.bright;
   var RADAR_COLORS = {
-    land: rgb(mix(BRIGHT.land, [251, 248, 242], 0.12)),
+    land: "#e9ecef",
     park: rgb(mix(GROUND_TONES.park, BRIGHT.land, 0.3)),
     water: rgb(BRIGHT.water),
     street: "#ffffff",
-    streetCasing: rgb(BRIGHT.asphalt),
+    streetCasing: "#b9c0c9",
     major: "#fff1c9",
     cycle: rgb(BRIGHT.cycle),
     route: "#38BDF8",
     routeCasing: "rgba(3,18,28,0.78)",
     routePassed: "rgba(56,189,248,0.38)",
-    rim: "rgba(251,248,242,0.97)",
-    rimLine: "rgba(31,28,23,0.28)",
-    rider: "#1f1c17",
+    rim: "#ffffff",
+    rider: enamelTheme.enamel,
     /** Free Ride's unopened places: the HUD copper (hudTheme daylight accent). */
     place: "#b4682c",
     /** Over everything outside a lit area. */
@@ -9541,28 +10235,27 @@
       const diameter = Math.min(rect.width, rect.height);
       const R = diameter / 2;
       const cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2;
-      const inner = R - 3;
+      const inner = R - 1.5;
       const scale = inner / view.radiusM;
       this.ensureScale(inner / minRadiusM, dpr);
       ctx.save();
+      const plate = (half, corner) => {
+        ctx.beginPath();
+        ctx.roundRect(cx - half, cy - half, half * 2, half * 2, corner);
+      };
       ctx.shadowColor = "rgba(31,28,23,0.22)";
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 3;
       ctx.fillStyle = RADAR_COLORS.rim;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      plate(R, 4);
       ctx.fill();
       ctx.shadowColor = "transparent";
-      ctx.strokeStyle = RADAR_COLORS.rimLine;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+      plate(inner, 2);
       ctx.clip();
       ctx.fillStyle = RADAR_COLORS.land;
       ctx.fillRect(cx - inner, cy - inner, inner * 2, inner * 2);
       if (this.data) {
-        const range = tileRange(view.at, view.radiusM + 4);
+        const range = tileRange(view.at, view.radiusM * Math.SQRT2 + 4);
         const before = this.tiles.size;
         const complete = this.ensureTiles(range, view.at);
         this.ensureSheet(range, complete, this.tiles.size !== before);
@@ -9622,7 +10315,7 @@
         const o = radarOffset([view.area.at[0] - view.at[0], view.area.at[1] - view.at[1]], view.rotation, scale);
         const ringPx = view.area.radiusM * scale;
         ctx.beginPath();
-        ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+        ctx.rect(cx - inner, cy - inner, inner * 2, inner * 2);
         ctx.moveTo(cx + o[0] + ringPx, cy + o[1]);
         ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
         ctx.fillStyle = RADAR_COLORS.areaShade;
@@ -9637,7 +10330,7 @@
         const ringR = diameter < 120 ? 3 : 3.5;
         for (const place of view.places) {
           const o = radarOffset([place[0] - view.at[0], place[1] - view.at[1]], view.rotation, scale);
-          const placed = clampToRim(o, inner - ringR - 2);
+          const placed = clampToEdge(o, inner - ringR - 2);
           ctx.globalAlpha = placed.clamped ? 0.6 : 1;
           ctx.beginPath();
           ctx.arc(cx + placed.at[0], cy + placed.at[1], ringR, 0, Math.PI * 2);
@@ -9652,23 +10345,22 @@
       ctx.restore();
       ctx.save();
       const north = radarOffset([0, 1], view.rotation, 1);
-      ctx.fillStyle = "rgba(31,28,23,0.72)";
       ctx.font = `700 ${diameter < 120 ? 8 : 9}px system-ui, -apple-system, "Segoe UI", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const nr = R - (diameter < 120 ? 7 : 8);
+      const [nx, ny] = clampToEdge([north[0] * R * 2, north[1] * R * 2], R - (diameter < 120 ? 8 : 9)).at;
       ctx.fillStyle = RADAR_COLORS.rim;
       ctx.beginPath();
-      ctx.arc(cx + north[0] * nr, cy + north[1] * nr, diameter < 120 ? 6 : 7, 0, Math.PI * 2);
+      ctx.arc(cx + nx, cy + ny, diameter < 120 ? 6 : 7, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "rgba(31,28,23,0.8)";
-      ctx.fillText("N", cx + north[0] * nr, cy + north[1] * nr + 0.5);
+      ctx.fillStyle = RADAR_COLORS.rider;
+      ctx.fillText("N", cx + nx, cy + ny + 0.5);
       if (view.destination) {
         const o = radarOffset([view.destination[0] - view.at[0], view.destination[1] - view.at[1]], view.rotation, scale);
         const pinRim = inner - 9;
-        const placed = clampToRim(o, pinRim);
+        const placed = clampToEdge(o, pinRim);
         ctx.translate(cx + placed.at[0], cy + placed.at[1]);
-        ctx.fillStyle = HIGHLIGHT_CORAL;
+        ctx.fillStyle = plateTheme.red;
         ctx.strokeStyle = "#fbf8f2";
         ctx.lineWidth = 2;
         if (placed.clamped) {
@@ -9928,53 +10620,6 @@
     return box2;
   }
 
-  // src/canalRecall/game/rideHud.ts
-  var NEEDLE_STEP = 4;
-  function needleDegrees(screenAngle) {
-    if (screenAngle == null || !Number.isFinite(screenAngle)) return null;
-    const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
-    return (deg % 360 + 360) % 360;
-  }
-  function signSub(name, neighborhood) {
-    const plain = (text) => text.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
-    return neighborhood && plain(neighborhood) !== plain(name) ? neighborhood : void 0;
-  }
-  function rideHudModel(input2) {
-    const notes = [];
-    if (input2.rule) notes.push({ id: "rule", text: input2.rule });
-    if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
-    if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
-    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: signSub(input2.street, input2.neighborhood), reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
-    return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
-  }
-  function rideHudOn() {
-    if (cachedOn === null) {
-      try {
-        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
-      } catch {
-        cachedOn = true;
-      }
-    }
-    return cachedOn;
-  }
-  var cachedOn = null;
-  function measureRideCards(canvas, canvasW, canvasH) {
-    const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
-    const box2 = canvas?.getBoundingClientRect();
-    if (!root || !box2?.width || !box2.height) return null;
-    const sx = canvasW / box2.width, sy = canvasH / box2.height;
-    const rectOf = (selector) => {
-      const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
-      if (!shown.length) return null;
-      const left = Math.min(...shown.map((r) => r.left)), top2 = Math.min(...shown.map((r) => r.top));
-      const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
-      return { x: (left - box2.left) * sx, y: (top2 - box2.top) * sy, width: (right - left) * sx, height: (bottom - top2) * sy };
-    };
-    const here = rectOf(".ride-here > *");
-    const goal = rectOf(".ride-goal");
-    return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
-  }
-
   // src/canalRecall/game/pauseCard.ts
   function formatPauseTime(seconds) {
     const s = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
@@ -10011,28 +10656,28 @@
   var chaseCloseOn;
   function arrivalCardOnCanvas() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("arrivalCard") === "canvas";
+      return urlParams(globalThis.location?.search ?? "").get("arrivalCard") === "canvas";
     } catch {
       return false;
     }
   }
   function fpsZoomOn() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsZoom") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsZoom") !== "0";
     } catch {
       return true;
     }
   }
   function fpsRiderFxHidden() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsRiderFx") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsRiderFx") !== "0";
     } catch {
       return true;
     }
   }
   function fpsDragOn() {
     try {
-      return new URLSearchParams(globalThis.location?.search ?? "").get("fpsDrag") !== "0";
+      return urlParams(globalThis.location?.search ?? "").get("fpsDrag") !== "0";
     } catch {
       return true;
     }
@@ -10146,7 +10791,7 @@
      */
     async _startHoldWait(kind) {
       if (!this._waitForMapSettle) return;
-      const search = new URLSearchParams(window.location.search);
+      const search = urlParams(window.location.search);
       const w = window;
       if (!startHoldEnabled(w.__canalRecallStartHold ?? search.get("startHold"))) {
         await this._waitForMapSettle(kind === "ride" ? 4e3 : 1800);
@@ -10751,6 +11396,29 @@
     }
     _sightline;
     _sightlineAt;
+    /** The painted arrow before the next crossing: which way the bike goes unless a turn is pressed (roadArrow.ts). `?roadArrow=0`: none. */
+    _layRoadArrow(player, riding) {
+      if (!this.vectorMap.setRoadArrow) return;
+      const now = performance.now(), dt = Math.min(0.1, (now - (this._roadArrowAt ?? now)) / 1e3);
+      this._roadArrowAt = now;
+      const { track } = this, follow = riding && this.controlMode === "street" && this.state === GameState.RACING && roadArrowOn() ? player.streetFollowState : null;
+      const arrow = this._roadArrow ??= new RoadArrow();
+      if (!follow || !track?.getRoadContacts) {
+        arrow.clear();
+        this._roadArrowView = null;
+      } else {
+        this._roadArrowView = arrow.step(
+          { x: player.x, y: player.y, heading: player.angle, speed: player.speed, maxSpeed: player.maxSpeed ?? 260 },
+          follow,
+          (x, y) => track.getRoadContacts(x, y),
+          dt
+        );
+      }
+      this.vectorMap.setRoadArrow(this._roadArrowView, this.osmLoader);
+    }
+    _roadArrow;
+    _roadArrowView;
+    _roadArrowAt;
     // deliveryRuntime.ts (installDelivery)
     _delivery;
     _sightlineEngaged;
@@ -10864,6 +11532,7 @@
       }
       const free = !!this.freeRide;
       this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
+      this._layRoadArrow(player, pitched && showBike);
       const reveal = this.quizPromptName ? null : this._answerReveal;
       const litName = this.quizPromptName || reveal?.name || "";
       const litSegment = this.quizPromptName ? this.quizPromptSegmentIndex : reveal?.segmentIndex ?? -1;
@@ -10943,7 +11612,7 @@
         }
         return hit;
       };
-      const tilted = occlusionWanted(pitched, this.vectorMap?.map?.getPitch?.());
+      const tilted = occlusionWanted(pitched, hasWorldCamera(this.vectorMap) ? this.vectorMap.camera.pitch() : null);
       const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
       const placement = this._streetLabelPlacement ||= new StreetLabelPlacement();
       placement.maxTiltDeg = pitched ? steepCap() : null;
@@ -11019,6 +11688,7 @@
         routeAnswerHidden = plaque.answerHidden;
       }
       this._lastPlaqueName = routeAnswerHidden ? "" : visibleRouteName;
+      this._streetStoryLine = isTransit(this.travelMode) ? "" : this._streetStory(routeAnswerHidden ? "" : visibleRouteName, teaching);
       const { feedback, restrictionNote } = this._plaqueNotes();
       const finishAngle = this.routeOptions.arrow && !free ? this.hud.finishDirection(
         player.x,
@@ -11043,6 +11713,7 @@
           answerHidden: signHidden,
           signRevealed,
           neighborhood,
+          story: this._streetStoryLine,
           tally: called ? "" : teachTally,
           lead: called ? t("ride.call.tally") : "",
           feedback: free ? "" : feedback,
@@ -11097,7 +11768,7 @@
         if (this.controlMode === "street") {
           const follow = this.player?.streetFollowView ?? null;
           const marker = follow?.turnMarker;
-          if (marker) {
+          if (marker && !this._roadArrowView) {
             const at = this.camera.worldToScreen(marker.x, marker.y);
             const ahead = this.camera.worldToScreen(marker.x + Math.cos(marker.heading) * 30, marker.y + Math.sin(marker.heading) * 30);
             if (at && ahead && !hidesOffView(at)) this.hud.drawTurnMarker(ctx, at, Math.atan2(ahead.y - at.y, ahead.x - at.x));
@@ -11111,8 +11782,30 @@
       if (this.state === GameState.PAUSED) this._renderPaused();
       if (this.state === GameState.FINISHED) this._renderFinish();
     }
+    _streetStoryCue;
+    _streetStoryKnown;
+    /** Why the street on the sign is called that, for the line under it, or '' (streetStory.ts). */
+    _streetStory(name, teaching) {
+      const compact = this.viewport.mode === "compact";
+      if (compact && this._landmarkNotice && this._landmarkNoticeSource !== "click" && this._landmarkNoticeSource !== "arrival" && this._landmarkNoticeState.elapsed >= LEAVE_SECONDS && this._streetStoryCue?.waiting(name)) this._clearLandmarkNotice();
+      return (this._streetStoryCue ||= new StreetStoryCue()).update({
+        name,
+        now: this.raceTime,
+        busy: teaching.quizOpen || teaching.promptVisible || teaching.utilityOpen || compact && (!!this._landmarkNotice || this._neighborhoodNoticeTimer > 0),
+        lineOf: (street) => {
+          const from = this.streetKnowledge;
+          if (this._streetStoryKnown?.name !== street || this._streetStoryKnown.from !== from) {
+            const find = (type) => routeKnowledgeFor(from, street, type, (value) => this._normaliseCanalName(value));
+            this._streetStoryKnown = { from, name: street, line: streetStoryLine(find(isBoat(this.travelMode) ? "water" : "street") ?? find("bridge")) };
+          }
+          const line2 = this._streetStoryKnown.line;
+          return textSpoils(line2, cardWithheldNames(this)) ? "" : line2;
+        }
+      });
+    }
     _rideCards;
     _rideHudKey;
+    _rideHudWords;
     _rideMeasureAt;
     /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
     _syncRideHud(view) {
@@ -11136,6 +11829,7 @@
         neighborhood: this._placeNameNow(view.neighborhood || "", ""),
         lead: view.lead,
         reveal: view.signRevealed,
+        story: view.story,
         // On a ride that teaches, the streets met; it has nothing to say before the first one.
         score: free || this._delivery ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
         attempts: view.tally !== null ? 1 : this.quizAttempts,
@@ -11149,7 +11843,11 @@
       if (key !== this._rideHudKey) {
         this._rideHudKey = key;
         store.setRide(model);
-        this._rideMeasureAt = 0;
+        const words2 = JSON.stringify(model, (name, value) => name === "distance" ? String(value).length : name === "needleDeg" ? 0 : value);
+        if (words2 !== this._rideHudWords) {
+          this._rideHudWords = words2;
+          this._rideMeasureAt = 0;
+        }
       }
       const now = performance.now();
       if (now >= (this._rideMeasureAt ?? 0)) {
@@ -11161,7 +11859,7 @@
     _clearRideHud() {
       this._syncNotice(null);
       if (!this._rideHudKey) return;
-      this._rideHudKey = "";
+      this._rideHudKey = this._rideHudWords = "";
       this._rideCards = null;
       this._overlay?.store.setRide?.(null);
     }

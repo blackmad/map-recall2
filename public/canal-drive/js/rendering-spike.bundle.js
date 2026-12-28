@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  // node_modules/three/build/three.core.js
+  // ../../map-recall2/node_modules/three/build/three.core.js
   var REVISION = "185";
   var CullFaceNone = 0;
   var CullFaceBack = 1;
@@ -15919,7 +15919,7 @@
     }
   }
 
-  // node_modules/three/build/three.module.js
+  // ../../map-recall2/node_modules/three/build/three.module.js
   function WebGLAnimation() {
     let context = null;
     let isAnimating = false;
@@ -28565,6 +28565,9 @@ void main() {
   var ROW_PANES = SOFT_GLASS ? { pane: ["#465059", "#4e5964", "#58646f"], light: ["#66737f", "#73818e", "#82919f"] } : { pane: ["#262d36", "#2c3540", "#343f4b"], light: ["#3d4a59", "#4a5a6b", "#5b6d80"] };
   var ROW_CLEAR = { ...ROW_PANES, cloth: "#dad6cc", blind: "#d3cfc5", curtained: 0.34, blinded: 0.52 };
 
+  // src/canalRecall/look/maskPacking.ts
+  var accentGlsl = (m, c) => `(${m}.g + 1.0 - ${c}.a)`;
+
   // src/canalRecall/look/windowSdf.ts
   var CELL_DEBUG_CLASSES = [
     { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
@@ -28619,21 +28622,98 @@ vec3 cellDebugColour(float layer) {
 }
 #endif`
   );
+  function pageParam(param) {
+    try {
+      return typeof URLSearchParams === "function" ? new URLSearchParams(globalThis.location?.search ?? "").get(param) : null;
+    } catch {
+      return null;
+    }
+  }
   var WINDOW_SDF_FOOTPRINT = 1.25;
   var WINDOW_SDF_FADE_PX = [2.5, 5];
   var GLASS_STOPS = glassStops();
   var hexV3 = (hex) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
+  var WINDOW_INSET_CM_DEFAULT = 15;
+  function windowInsetCm(search) {
+    const asked = search === void 0 ? pageParam("windowInset") : new URLSearchParams(search).get("windowInset");
+    const cm = asked === null || asked === "" ? WINDOW_INSET_CM_DEFAULT : Number(asked);
+    return Number.isFinite(cm) ? Math.min(60, Math.max(0, cm)) : WINDOW_INSET_CM_DEFAULT;
+  }
+  var WINDOW_INSET_CM = windowInsetCm();
+  var INSET_SHADE = { near: 0.74, far: 0.86, soffit: 0.5, sill: 1.05 };
+  var phoneTest = globalThis;
+  var windowInsetMix = (phoneTest.__canalPhoneTestSwitches ??= {}).inset ??= { value: 1 };
+  var DOOR_INSET_CM = 20;
+  var CELL_INSET_GLSL = WINDOW_INSET_CM > 0 ? (
+    /* glsl */
+    `
+#ifdef CITY_CELL_INSET
+uniform highp sampler2D windowTable;
+uniform float windowInsetMix;
+// Facade uv a point moves by per metre behind the wall, set in main (windowInsetGlsl).
+vec2 insetPerM = vec2(0.0);
+float insetSide(vec2 p, vec2 q, vec4 r) {
+  vec2 sh = q - p, over = max(max(r.xz - q, q - r.yw), vec2(0.0)) / max(abs(sh), vec2(1e-5));
+  float deep = 1.0 - clamp(max(over.x, over.y), 0.0, 1.0);
+  float lit = over.x > over.y ? (q.x < p.x ? ${INSET_SHADE.near.toFixed(2)} : ${INSET_SHADE.far.toFixed(2)}) : (q.y > p.y ? ${INSET_SHADE.soffit.toFixed(2)} : ${INSET_SHADE.sill.toFixed(2)});
+  return lit * mix(1.0, 0.82, deep);
+}
+void cellInset(vec2 uv, float layer, inout vec3 c, inout vec2 m) {
+  if (windowInsetMix < 0.5) return;
+  vec2 gx = dFdx(uv), gy = dFdy(uv), p = fract(uv), fw = max(abs(gx) + abs(gy), vec2(1e-5));
+  // A hair past the rect: the frame's own blurred edge would stay behind on the wall as a dark or white line.
+  vec4 rim = vec4(-1.0, 1.0, -1.0, 1.0) * (0.6 * min(fw, vec2(0.012)).xxyy + 0.003);
+  int row = int(layer + 0.5);
+  vec4 r = texelFetch(windowTable, ivec2(13, row), 0);
+  bool door = r.y > 0.0;
+  r += rim;
+  float depth = ${(DOOR_INSET_CM / 100).toFixed(3)};
+  if (!door || p.x < r.x || p.x > r.y || p.y < r.z || p.y > r.w) {
+    vec4 head = texelFetch(windowTable, ivec2(0, row), 0);
+    depth = ${(WINDOW_INSET_CM / 100).toFixed(3)} * head.w;
+    int count = int(head.x + 0.5);
+    bool hit = false;
+#ifdef CITY_WINDOW_SDF
+    int n = count > 0 ? 0 : 2;
+#else
+    int n = count > 0 ? count : 2;
+#endif
+    for (int i = 0; i < ${WINDOW_MAX_GLSL}; i++) {
+      if (i >= n) break;
+      r = texelFetch(windowTable, ivec2(count > 0 ? 1 + 4 * i : 14 + i, row), 0);
+      if (r.y <= 0.0) break;
+      r += rim;
+      if (p.x > r.x && p.x < r.y && p.y > r.z && p.y < r.w) { hit = true; break; }
+    }
+    if (!hit) return;
+  }
+  // Gone before the opening is a few pixels wide, as the analytic windows are.
+  float w = smoothstep(4.0, 9.0, min((r.y - r.x) / fw.x, (r.w - r.z) / fw.y));
+  if (w <= 0.0) return;
+  vec2 q = p + insetPerM * depth;
+  vec2 in2 = clamp(min(q - r.xz, r.yw - q) / fw + 0.5, 0.0, 1.0);
+  float open = in2.x * in2.y;
+  vec3 at = vec3(clamp(q, r.xz, r.yw), layer);
+  vec4 cc = textureGrad(cells, at, gx, gy); vec2 mm = textureGrad(masks, at, gx, gy).rg;
+  vec3 jamb = vec3(insetSide(p, q, r) * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)});
+  c = mix(c, mix(jamb, cc.rgb, open), w);
+  m = mix(m, mix(vec2(1.0, 0.0), vec2(mm.r, ${accentGlsl("mm", "cc")}), open), w);
+}
+#endif`
+  ) : "";
   var WINDOW_RECESS = windowRecessOn();
   var fl = (n) => n.toFixed(1);
   var B = { bar: fl(BAR_HALF.bar), bar2: fl(2 * BAR_HALF.bar), rail: fl(BAR_HALF.rail), rail2: fl(2 * BAR_HALF.rail), pane: fl(BAR_HALF.pane), pane4: fl(4 * BAR_HALF.pane) };
   var WINDOW_SDF_GLSL = windowSdfGlsl(false);
-  function windowSdfGlsl(glassView, recess = WINDOW_RECESS) {
+  function windowSdfGlsl(glassView, recess = WINDOW_RECESS, insetCm = WINDOW_INSET_CM) {
     const fc = recess ? "fc" : "frame.rgb";
     return (
       /* glsl */
       `
 #ifdef CITY_WINDOW_SDF
+#ifndef CITY_CELL_INSET
 uniform highp sampler2D windowTable;
+#endif
 // 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
 uniform float windowSdfMix;
 // Band-limited windows (lane R3-B #231): [on, footprint, fade from px, fade to px], [frame min px, bar fade from px, to px, tent].
@@ -28704,7 +28784,18 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float wk = weight * smoothstep(fade.x, fade.y, sizePx);
     if (wk <= 0.0) continue;
     float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
-    if (outer <= 0.0) continue;${recess ? `
+    if (outer <= 0.0) continue;${insetCm > 0 ? `
+    // Window inset: the ray goes on to the frame's plane; where it meets the opening's side first, that side is drawn, the
+    // brick darker the deeper it is. Everything below is drawn at the shifted point, so frame, bars and glass move together.
+    vec2 q = p + ${(insetCm / 100).toFixed(3)} * head.w * insetPerM * cell;
+    float inner = wsOpening(q, fw, r.x, r.y, r.z, r.w, shape, rise);
+    float side = max(outer - inner, 0.0);
+    if (side > 0.0) {
+      c = mix(c, vec3(insetSide(p / cell, q / cell, r / vec4(cell.x, cell.x, cell.y, cell.y)) * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), side * wk); m = mix(m, vec2(1.0, 0.0), side * wk);
+    }
+    p = q;
+    outer = min(outer, inner);
+    if (outer <= 0.0) continue;` : recess ? `
     // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
     // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
     float rvx = min(${fl(REVEAL.maxX)}, ${REVEAL.shareX.toFixed(2)} * (r.y - r.x)), rvy = min(${fl(REVEAL.maxY)}, ${REVEAL.shareY.toFixed(2)} * (r.w - r.z));
@@ -29294,13 +29385,6 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       p.rr(sx, sy, sw, sh, 1);
       ctx.fill();
       sillShade(p, sx, sy, sw, sh, 14, 0.5);
-    }
-    if (v.paleAccents && !v.entranceAssembly) {
-      p.fill("ink", "#eee9de");
-      for (let by = y + 8; by < y + h; by += restrained ? 70 : 42) {
-        ctx.fillRect(x - (restrained ? 10 : 18), by, restrained ? 10 : 18, restrained ? 12 : 18);
-        ctx.fillRect(x + w, by, restrained ? 10 : 18, restrained ? 12 : 18);
-      }
     }
     if (v.openingGroup) {
       p.fill("accent", "#ffffff");

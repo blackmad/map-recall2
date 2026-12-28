@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "rode-kruisstraat-2",
+ "pand": "0363100012251336",
+ "brief": "scripts/landmarks/rode-kruisstraat-2-builder.ts",
+ "signature": [
+  "entrance",
+  "glass-hall",
+  "french-windows",
+  "terrace",
+  "garden"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 261,
+   "lengthM": 38.0,
+   "centre": [
+    4.9342587,
+    52.3937403
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002015_pano_0000_000027",
+   "capturedAt": "2021-02-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "taller entrance block with two high glazed bays and a red name beside it",
+     "approxSizeM": [
+      7.9,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002015_pano_0000_000027",
+     "how": "front rke and letters"
+    },
+    {
+     "id": "glass-hall",
+     "kind": "other",
+     "where": "hall between the wings with a glass gable",
+     "approxSizeM": [
+      8.8,
+      8.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002015_pano_0000_000027",
+     "how": "front rkh; the glass stops at the eaves"
+    },
+    {
+     "id": "french-windows",
+     "kind": "other",
+     "where": "french windows with rails and slim windows between them",
+     "approxSizeM": [
+      1.75,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002015_pano_0000_000027",
+     "how": "wall"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "garden terrace and balcony at the south end with sun blinds",
+     "approxSizeM": [
+      6.9,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002015_pano_0000_000027",
+     "how": "ext"
+    },
+    {
+     "id": "garden",
+     "kind": "other",
+     "where": "garden on top of the parking floor with a fence all round",
+     "approxSizeM": [
+      36,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002015_pano_0000_000027",
+     "how": "deck and rail"
+    }
+   ]
+  }
+ ]
+}

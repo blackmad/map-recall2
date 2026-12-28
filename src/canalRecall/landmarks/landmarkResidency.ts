@@ -259,3 +259,44 @@ export function sphereOnScreen(clipFromWorld: ArrayLike<number>, centre: readonl
   }
   return Math.abs(nx) - r <= 1 + marginNdc && Math.abs(ny) - r <= 1 + marginNdc;
 }
+
+// ------------------------------------------------------------------ on screen or close by (phone memory, 2026-12-26)
+// The view's bounds are the box around its four ground corners. In a pitched view on a tall screen most of that box is
+// beside the picture, and a model "in view" is never given back: a phone held 180 models (120 MB) under a budget of 24
+// (20 MB) with 69 of them on the screen, and gave back none.
+
+/** Models nearer than this stay whatever the heading, so a turn at a corner finds them there. */
+export const LANDMARK_SCREEN_NEAR_M = 250;
+/** How far past the screen's edge (in half screens) a model loads, and how far past it one already there is kept. */
+export const LANDMARK_SCREEN_LOAD_MARGIN = 0.35, LANDMARK_SCREEN_KEEP_MARGIN = 0.7;
+/** While models wait beside the screen, the request walk runs at most this often. */
+export const LANDMARK_SCREEN_WALK_MS = 250;
+
+/**
+ * Metres within which a model is wanted off the screen too; null: everything in the view's bounds is wanted, as before.
+ * Touch only. `?landmarkScreen=0` turns it off, `?landmarkScreen=1` on (desktops as well), any other number sets the metres.
+ */
+export function landmarkScreenNearM(search: string, coarsePointer: boolean): number | null {
+  const m = /[?&]landmarkScreen=(\d+)/.exec(search);
+  if (m) { const v = Number(m[1]); return v === 0 ? null : v === 1 ? LANDMARK_SCREEN_NEAR_M : v; }
+  return coarsePointer ? LANDMARK_SCREEN_NEAR_M : null;
+}
+
+/** Under this radius on the screen, in CSS pixels, a model on touch stays the plain building; one that is held goes a fifth later. */
+export const LANDMARK_SCREEN_MIN_PX = 25;
+
+/** The smallest radius on the screen a model is held for, CSS pixels; 0: any. Touch only; `?landmarkMinPx=<n>` sets it, 0 turns it off. */
+export function landmarkScreenMinPx(search: string, coarsePointer: boolean): number {
+  const m = /[?&]landmarkMinPx=(\d+)/.exec(search);
+  return m ? Number(m[1]) : coarsePointer ? LANDMARK_SCREEN_MIN_PX : 0;
+}
+
+/** Whether a model is too small on the screen to hold. `px` null: not measurable yet, so it is not. */
+export function tooSmallOnScreen(px: number | null, minPx: number, held: boolean): boolean {
+  return minPx > 0 && px !== null && px < minPx * (held ? 0.8 : 1);
+}
+
+/** Whether a model in the view's bounds is wanted: close by, or on the screen (asked only when it is not close). */
+export function screenWanted(distanceM: number, nearM: number | null, onScreen: () => boolean): boolean {
+  return nearM === null || distanceM <= nearM || onScreen();
+}

@@ -138,6 +138,21 @@ export function wholeColumnPieces<Q extends CellPiece>(pieces: Q[], plainLayer: 
   return out;
 }
 
+/** Where a piece of wall stands: along its edge (0-1) and its heights (m). */
+export type CellRect = { along0: number; along1: number; z0: number; z1: number };
+
+/** The sides on which a window that stands at its own place is smaller than it was placed (for cutWindowProbe). */
+export function placedCutSides(p: CellRect, full: CellRect): Array<'top' | 'bottom' | 'end'> {
+  const off = (a: number, b: number) => Math.abs(a - b) > 1e-3;
+  return [...(off(p.z0, full.z0) ? ['bottom' as const] : []), ...(off(p.z1, full.z1) ? ['top' as const] : []), ...(off(p.along0, full.along0) || off(p.along1, full.along1) ? ['end' as const] : [])];
+}
+
+/** `pieces` what the cuts left of one window that stands at its own place: the window when nothing was cut off, else plain wall. */
+export function wholePlaced<Q extends CellPiece>(q: Q, pieces: Q[], plainLayer: number | undefined, edgeLenM: number): Q[] {
+  if (plainLayer === undefined || (pieces.length === 1 && !placedCutSides(pieces[0], q).length)) return pieces;
+  return pieces.map(p => plainPiece(p, p.along0, p.along1, edgeLenM, plainLayer));
+}
+
 function plainPiece<Q extends CellPiece>(p: Q, along0: number, along1: number, edgeLenM: number, plainLayer: number): Q {
   return { ...p, kind: 'upper-wall', layer: plainLayer, along0, along1, u0: along0 * edgeLenM / 5, u1: along1 * edgeLenM / 5, v0: p.z0 / 3, v1: p.z1 / 3 };
 }

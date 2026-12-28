@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "dorpskerk-durgerdam",
+ "pand": "0363100012162454",
+ "brief": "scripts/landmarks/dorpskerk-durgerdam-brief.md",
+ "signature": [
+  "dd-tower",
+  "dd-front",
+  "dd-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 17.8,
+   "centre": [
+    4.988261,
+    52.378318
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 17.7,
+   "centre": [
+    4.988196,
+    52.378411
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-72",
+   "bearing": 72,
+   "lengthM": 11.3,
+   "centre": [
+    4.9883595,
+    52.378389
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-252",
+   "bearing": 252,
+   "lengthM": 5.5,
+   "centre": [
+    4.9880975,
+    52.3783405
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002028_pano_0000_000051",
+   "capturedAt": "2021-02-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "dd-tower",
+     "kind": "tower",
+     "where": "white wooden bell tower with slate spire on the gable",
+     "approxSizeM": [
+      5.7,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002028_pano_0000_000052",
+     "how": "West front"
+    },
+    {
+     "id": "dd-front",
+     "kind": "other",
+     "where": "white front with two buttresses and raised shoulders",
+     "approxSizeM": [
+      5.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002028_pano_0000_000052",
+     "how": "West front"
+    },
+    {
+     "id": "dd-windows",
+     "kind": "window-shape",
+     "where": "four white arched windows between flat piers on each long side",
+     "approxSizeM": [
+      5.7,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002028_pano_0000_000052",
+     "how": "South and north side"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

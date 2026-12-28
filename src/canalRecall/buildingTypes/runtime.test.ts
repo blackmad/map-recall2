@@ -61,7 +61,8 @@ test('published instances.json: every unit has a GLB, ids unique, scales sane, s
   for (const i of list) {
     assert.ok(fs.existsSync(path.join(dir, `${i.unit}.glb`)), i.unit);
     assert.ok(i.scale.every(s => s > 0.85 && s < 1.2), `${i.pand} ${i.scale}`);
-    assert.equal(i.groundAltitudeMetres, 0);
+    // 0: on the lowest ground near the area's middle; the twins (scripts/twins/place.ts) are lifted from there to their pavement
+    assert.ok(i.area?.startsWith('twins-') ? i.groundAltitudeMetres > -0.6 && i.groundAltitudeMetres < 2.5 : i.groundAltitudeMetres === 0, `${i.pand} ${i.groundAltitudeMetres}`);
   }
   const absorbed = list.reduce((n, i) => n + (i.alsoSuppress?.length ?? 0), 0);
   assert.equal(suppressionIds(list).length, list.length + absorbed);

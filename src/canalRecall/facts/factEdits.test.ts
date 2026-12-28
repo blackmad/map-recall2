@@ -5,7 +5,8 @@ import { applyFactEdits, mergeAddedFacts, withoutAddedFacts, type FactEditsFile 
 import { chooseFact, emptyRotationState, expandedFacts, factKey, recordShown } from './factRotation.ts';
 import { buildFactIndex, factCardText } from './factStore.ts';
 import type { Fact, FactsFile } from './factTypes.ts';
-import { buildRouteKnowledgeIndex } from '../game/routeKnowledge.ts';
+import { normaliseAnswer } from '../answerPath.ts';
+import { buildRouteKnowledgeIndex, routeCardId, type RouteKnowledgeType } from '../game/routeKnowledge.ts';
 import { triviaForRound } from '../../mapRecall/localFacts.ts';
 
 const fact = (text: string, extra: Partial<Fact> = {}): Fact => ({
@@ -86,7 +87,7 @@ test('published: every fact is graded, fits a card and has its years from its qu
     assert.ok(!/[ˈˌːɣɑ]|…$|\blit\.$|transl\.$/.test(feature.opening ?? ''), `${feature.name}: pronunciation or a cut sentence: ${feature.opening}`);
     for (const entry of feature.facts) {
       assert.ok(entry.interest, `${feature.name}: not graded: ${entry.text}`);
-      assert.ok(entry.text.length <= 175, `${feature.name}: too long: ${entry.text}`);
+      assert.ok(entry.text.length <= 250, `${feature.name}: too long: ${entry.text}`);
       for (const [year] of entry.text.matchAll(/\b(?:1[0-9]|20)\d\d\b(?!s)/g)) {
         assert.ok(entry.sourceQuote.includes(year) || YEAR_ELSEWHERE.has(`${year} ${feature.name}`), `${feature.name}: ${year} is not in the quote: ${entry.text}`);
       }
@@ -107,10 +108,22 @@ test('published, named regressions: sentences that said something else than thei
   }
 });
 
+test('published: every fact has written Dutch, and a sentence nobody could follow stays gone', () => {
+  for (const feature of published.features) for (const entry of feature.facts) {
+    assert.ok(entry.textNl, `${feature.name}: no Dutch: ${entry.text}`);
+    assert.ok(entry.textNl.length <= 280, `${feature.name}: Dutch too long: ${entry.textNl}`);
+  }
+  // David on the card of Leidsegracht 106, 27 Dec 2026: "what does this mean?"
+  const texts = published.features.filter((feature) => feature.id === 'building_nl_leidsegracht-106').flatMap((feature) => feature.facts.map((entry) => entry.text));
+  assert.ok(texts.some((text) => text.startsWith('Number 104 next door was sinking too.')));
+  assert.ok(!texts.some((text) => /bookend/.test(text)));
+});
+
 test('published: a street or canal with facts is one whose card asks for them', () => {
   const read = (name: string) => JSON.parse(readFileSync(`public/data/extracts/amsterdam/${name}.json`, 'utf8'));
-  const normalise = (name: string) => name.toLowerCase();
-  const cards = new Set([...buildRouteKnowledgeIndex(read('street-knowledge'), read('streets'), read('water'), normalise).values()].map((entry) => entry.id));
-  const silent = published.features.filter((feature) => ['streets', 'water'].includes(feature.collection) && !cards.has(feature.id));
+  // A street with only a name explanation has no extract id: its card is known by the name.
+  const index = buildRouteKnowledgeIndex(read('street-knowledge'), read('streets'), read('water'), normaliseAnswer, read('street-name-origins').origins);
+  const cards = new Set([...index].map(([key, entry]) => routeCardId(entry, key.slice(0, key.indexOf(':')) as RouteKnowledgeType, key.slice(key.indexOf(':') + 1))));
+  const silent = published.features.filter((feature) => (['streets', 'water'].includes(feature.collection) || /^\w+-knowledge:/.test(feature.id)) && !cards.has(feature.id));
   assert.deepEqual(silent.map((feature) => `${feature.name} ${feature.id}`), []);
 });

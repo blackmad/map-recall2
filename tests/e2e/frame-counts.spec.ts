@@ -221,7 +221,7 @@ for (const pose of POSES) {
     }, { noStalls: NO_STALLS, settleDpr: SETTLE_DPR });
     await useEngine(page);
     const [lng, lat] = pose.rider, face = pose.face;
-    const query = ['engine=own', 'travel=car', 'governor=0', 'glCounters=1', profile === 'desktop' ? 'tier=high' : '', EXTRA_QS].filter(Boolean).join('&');
+    const query = ['engine=own', 'travel=car', 'governor=0', 'glCounters=1', profile === 'desktop' ? 'tier=high' : 'above=0', EXTRA_QS].filter(Boolean).join('&');
     await page.goto(`/canal-drive/?${query}#race=${lat},${lng},${lat},${lng},${face[1]},${face[0]}`);
     await expect.poll(() => page.evaluate(() => Boolean((window as any).canalRecallGame?.player?.x)), { timeout: ms(150_000) }).toBe(true);
     await page.evaluate(() => {

@@ -31,8 +31,8 @@ test('flags: desktop on, touch off; ?farWindows=0|1 and the global win', () => {
 
 test('defines and keys: FAR_WINDOWS on facade chunks when asked (analytic or painted windows); flag-off programs unchanged', () => {
   const v: CityVariant = { lit: true, kind: 'chunk', swap: true, windows: true };
-  assert.equal(cityProgramKey(v), 'city-look-v4|lit|chunk|swap|wsdf2');
-  assert.equal(cityProgramKey({ ...v, farWindows: true }), 'city-look-v4|lit|chunk|swap|wsdf2|fwin');
+  assert.equal(cityProgramKey(v), 'city-look-v4|lit|chunk|swap|wsdf2|inset');
+  assert.equal(cityProgramKey({ ...v, farWindows: true }), 'city-look-v4|lit|chunk|swap|wsdf2|inset|fwin');
   assert.ok('FAR_WINDOWS' in variantDefines({ ...v, farWindows: true }));
   assert.ok(!('FAR_WINDOWS' in variantDefines(v)));
   assert.ok('FAR_WINDOWS' in variantDefines({ ...v, windows: false, farWindows: true }), 'painted windows (?windowSdf=0)');
@@ -41,8 +41,8 @@ test('defines and keys: FAR_WINDOWS on facade chunks when asked (analytic or pai
   const table = createWindowTableTexture(THREE, 'photo');
   const on = createLitFacadeMaterial(THREE, undefined, { windowTable: table, farWindows: true });
   const off = createLitFacadeMaterial(THREE, undefined, { windowTable: table });
-  assert.equal(on.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2-fwin');
-  assert.equal(off.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2');
+  assert.equal(on.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2-inset-fwin');
+  assert.equal(off.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2-inset');
   assert.ok('FAR_WINDOWS' in on.defines && !('FAR_WINDOWS' in off.defines));
   const painted = createLitFacadeMaterial(THREE, undefined, { farWindows: true });
   assert.ok('FAR_WINDOWS' in painted.defines && !('CITY_WINDOW_SDF' in painted.defines));

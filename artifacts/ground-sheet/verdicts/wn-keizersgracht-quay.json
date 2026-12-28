@@ -1,0 +1,18 @@
+{
+ "pair": "wn-keizersgracht-quay",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the railing follows the bridge without a break and the far canal edge has one as in the photo; the other has overlapping slabs, dark holes and a loose triangular piece at the near corner (left in the after: the far railing starts abruptly by the lamp, a sharp corner post, smeared paving on the raised corner)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "cf4d2723712ff97b96ad204386a462daa784ffc2",
+   "after": "b7634bb7927ecb29dab49709ac56cdc26a46beca"
+  }
+ ],
+ "answer": "winner: 2"
+}

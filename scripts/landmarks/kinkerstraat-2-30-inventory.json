@@ -13,38 +13,50 @@
       "tag": "w01-157",
       "bearing": 157,
       "lengthM": 83.4,
-      "centre": [4.87520, 52.36800],
+      "centre": [
+        4.8752,
+        52.368
+      ],
       "evidence": "photo",
-      "panoId": "kinker-2-30-sheet",
-      "capturedAt": "2024-12-11",
+      "panoId": "recording_2025-06-30_05-16-46_00517",
+      "capturedAt": "2025-06-30",
       "checked": true,
       "items": [
         {
           "id": "west-trio-22-30",
           "kind": "other",
           "where": "Kinkerstraat 22-30 (s 0..27.1 m)",
-          "approxSizeM": [27.1, 18.0],
-          "seenIn": "docs/images/kinkerstraat/kinker-2-30-sheet.jpg",
+          "approxSizeM": [
+            27.1,
+            18.0
+          ],
+          "seenIn": "recording_2025-06-30_05-16-46_00515",
           "plan": "modelled",
-          "how": "Dark-painted 28 beside warm brick 30 and tall dormered 22-24 with prominent cornice and tall dormers"
+          "how": "30 in brown brick with a cut corner, balconies and spire; 28 painted black with white keystones; 26 with arched windows; 22-24 a taller pair under the cornice ANNO 1888 with two stair porches"
         },
         {
           "id": "speklagen-row-6-20",
           "kind": "other",
           "where": "Kinkerstraat 6-20 (s 27.1..70.1 m)",
-          "approxSizeM": [43.0, 17.1],
-          "seenIn": "docs/images/kinkerstraat/kinker-2-30-sheet.jpg",
+          "approxSizeM": [
+            43.0,
+            17.1
+          ],
+          "seenIn": "recording_2025-06-30_05-16-46_00520",
           "plan": "modelled",
-          "how": "Continuous 9-pand neo-renaissance red-brick row with white speklagen, blocked window heads, dark shopfronts, and rhythmic pediment dormers"
+          "how": "Eleven houses of one design: two windows each, white courses, sills and lintel fans, bracketed cornice, a mansard with one white dormer per house; dark, timber and wine-red shop fronts with stair doors"
         },
         {
           "id": "stepped-gable-and-cafecito-2-4",
           "kind": "other",
           "where": "Kinkerstraat 2-4 (s 70.1..83.4 m)",
-          "approxSizeM": [13.3, 17.6],
-          "seenIn": "docs/images/kinkerstraat/kinker-2-30-sheet.jpg",
+          "approxSizeM": [
+            13.3,
+            17.6
+          ],
+          "seenIn": "recording_2025-06-30_05-16-46_00525",
           "plan": "modelled",
-          "how": "Dark-brick stepped gable at 4 beside Cafecito's white-painted ground storey and red-brick speklagen corner at 2"
+          "how": "Brick gable with an attic window at 4; 2 with a white painted ground floor, two blind window columns, and its corner and canal side with balconies"
         }
       ]
     }

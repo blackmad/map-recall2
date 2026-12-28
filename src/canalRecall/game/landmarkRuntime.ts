@@ -10,9 +10,10 @@
 // instance. The interface merged into the class below is what types it.
 
 import { rideHudOn } from './rideHud';
+import { PLACE_PICTURES, pictureStyle, PlacePictures } from './placePictures';
 import { noticeOpacity, noticePlace, withoutPronunciation, type NoticeCardModel } from './noticeCard';
 import { noteCardShown, sharedLedger } from './labelDrawLedger';
-import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers';
+import { cardTitleSpoils, cardWithheldNames, screenCardText, type CardSpoilerSource } from './cardSpoilers';
 import {
   buildBridges,
   type WaterLineFeature,
@@ -46,20 +47,25 @@ import {
   commitShownFact,
   factCardText,
   keepDutchLede,
+  type FactIndex,
   loadRotationState,
 } from '../facts/factStore';
-import type { FactsFile } from '../facts/factTypes';
-import type { FactChoice } from '../facts/factRotation';
+import { factText, type FactsFile } from '../facts/factTypes';
+import type { ToldSentence } from '../facts/factRotation';
 import type { LandmarkHost } from './host';
 import type { BuildingHit, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
 import { factsIdOf } from '../engine/labelPand';
-import { buildRouteKnowledgeIndex, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
+import { isBuildingLandmark } from './landmarkKind';
+import { beyondOrigin, buildRouteKnowledgeIndex, originTurn, routeCardId, routeKnowledgeFor, shouldOfferStreetKnowledge, streetCardLedByStory, streetCardText, streetCardWithRotatedFact, type StreetNameOrigin } from './routeKnowledge';
+import { streetStoryLine } from './streetStory';
 import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
 import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
 import { isTransit } from './modes';
 import { BuildingFactStore, describeBuilding, saysNothingKnown } from '../buildingFacts';
 import { articleCard, type BuildingArticle } from '../buildingArticles';
+import { moreOfFact, rideMoreLoader, type RideMore } from '../facts/rideMore';
+import { originsOfRideNames, rideFactsName, rideNamesName, type RideLanguage, type RideNames } from '../facts/rideText';
 import { factIdForArticle, withArticleFacts, withOwnDescription } from '../facts/articleFacts';
 import { StreetArtIndex, streetArtCard, streetArtKindPhrase, type StreetArtFile } from '../streetArt';
 import { manualPoiBuildingIds, mergeManualPoiFeatures } from './manualPoiCatalog';
@@ -71,8 +77,9 @@ import { drawCardAction } from '../noticeCards';
 import { loadEntryCounts, postcardForLull, postcardOnEntry, recordEntry } from './postcardPacing';
 import { footprintFromGeoJson } from './landmarkFrontage';
 import { landmarkApproachAlong } from './driveByTrigger';
+import { BUILDING_SIGHT_M, SightWatch, type SightView } from './landmarkSight';
 import { DRIVE_BY_RADIUS, driveByGapElapsed, mayReplaceNotice, pathAhead, pickDriveBy, type NoticeSource, type Rider } from './driveByTrigger';
-import { language, t as tr } from '../../i18n/index.ts';
+import { language, subscribe, t as tr } from '../../i18n/index.ts';
 import { localisedPlaces, placeName } from './landmarkNamesNl.ts';
 import { kindLabel } from '../cardKindLabel.ts';
 import { GameLandmarkQuestionRuntime, installLandmarkQuestion } from './landmarkQuestionRuntime';
@@ -101,11 +108,30 @@ async function readJson<T>(response: Response, fallback: T): Promise<T> {
 
 export interface GameLandmarkRuntime extends LandmarkHost, GameLandmarkQuestionRuntime, GameShopRuntime {}
 
+/** Whether a card may open by itself: not when all that is known is a plain record (`interest` 1), kept for a tap. */
+function worthOpening(id: string, facts: FactIndex | null | undefined): boolean {
+  const known = facts?.get(id)?.facts;
+  return !known?.length || known.some(fact => ((fact as { interest?: number }).interest ?? 2) >= 2);
+}
+
+/** Walking the sightlines of a few landmarks is cheap, not free. */
+const SIGHT_EVERY_SECONDS = 0.2;
+
 /** Files the ride start waits for, in the order `_loadLandmarks` reads them. */
 export const START_EXTRACTS = [
   'landmarks.json', 'boundaries.json', 'neighborhoods-enriched.json',
   'bridges.json', 'bridge-crossings.json', 'streets.json', 'water.json',
 ] as const;
+
+/** The game's state while its loading screen is up (`GameState.LOADING`). */
+const LOADING_STATE = 2;
+/** A card asked for before its text arrived still opens within this time; later the moment has passed. */
+const WAITING_CARD_MS = 8000;
+
+/** Resolves once the loading screen has made way for the first view. */
+async function rideBegun(loading: () => boolean): Promise<void> {
+  while (loading()) await new Promise(resolve => setTimeout(resolve, 200));
+}
 
 /** The mapped row a tapped POI label stands for, from its text and point. */
 function safeLabelRow(host: { _clickPoiInfo?: ClickPoiIndex | null }, name: string, building: BuildingHit): ClickPoiRow | null {
@@ -181,7 +207,9 @@ export class GameLandmarkRuntime {
     this._landmarkNoticeState = openNotice();
     if (source !== 'arrival') this._lastTriviaAt = this.raceTime;
     // A card that names a landmark keeps it out of the landmark question for a minute (#281).
-    if (source === 'drive-by' && notice.name) noteCardShown(sharedLedger(window as never), notice.name, performance.now());
+    // Tapped, it is the rider who asks: a question that was coming about it is dropped, and its card says the name.
+    if ((source === 'drive-by' || source === 'click') && notice.name) noteCardShown(sharedLedger(window as never), notice.name, performance.now());
+    if (source === 'click') this._releaseLandmarkApproach();
     // A deliberate request must be readable immediately, even when slow
     // rendering advances the capped simulation clock only a little per frame.
     // Automatic cards retain their normal fade-in.
@@ -205,9 +233,7 @@ export class GameLandmarkRuntime {
     if (!this._facts || !this._facts.size) return notice;
     // Prefer the catalog opening; fall back to the encyclopedia lede already
     // on this notice before rotation overwrites `detail`.
-    // A clicked building is known by its register number; its facts, by the article they were read from.
-    const articleFacts = !streetEntry && !this._facts.has(notice.id) && notice.id.startsWith('clicked-')
-      ? factIdForArticle(this._facts, notice.wikipediaUrl) : '';
+    const articleFacts = streetEntry ? '' : this._articleFactId(notice);
     const chosen = factCardText(
       articleFacts || notice.id,
       this._facts,
@@ -217,18 +243,42 @@ export class GameLandmarkRuntime {
     if (!chosen) return notice;
     // The Dutch game keeps a Dutch lede over a fact with no Dutch text (#307).
     if (!streetEntry && keepDutchLede(chosen.choice.fact, notice.extractLang)) return notice;
-    this._commitFact(chosen.choice);
-    if (articleFacts) return { ...withArticleFacts(notice, chosen.text), extractLang: chosen.choice.fact.textNl ? language() : 'en' };
+    // A street's name origin takes its turn among the stories; on that turn no story is spent.
+    const origin = streetEntry ? originTurn(notice.id, streetEntry, this._factRotation, chosen.choice) : null;
+    this._commitFact(origin ?? chosen.choice);
+    // Which story the card tells, for its longer version behind More; a name's origin has none.
+    const toldFact = origin ? undefined : { featureId: articleFacts || notice.id, text: chosen.choice.fact.text };
+    if (articleFacts) return { ...withArticleFacts(notice, chosen.text), toldFact, extractLang: chosen.choice.fact.textNl ? language() : 'en' };
     // The description is English, so the Dutch game shows the facts alone.
     if (!streetEntry && this._facts.get(notice.id)?.ownDescription) {
-      return { ...notice, ...(language() === 'en' ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text) };
+      return { ...notice, toldFact, ...(language() === 'en' ? withOwnDescription(chosen.text, notice.longDetail || notice.detail) : chosen.text) };
     }
-    // A street/bridge card keeps its name origin first and its register line.
-    const text = streetEntry ? streetCardWithRotatedFact(streetEntry, chosen.text) : chosen.text;
-    return { ...notice, ...text };
+    if (!streetEntry) return { ...notice, toldFact, ...chosen.text };
+    return { ...notice, toldFact, ...(origin || !streetEntry.nameOrigin
+      ? streetCardWithRotatedFact(streetEntry, chosen.text) : streetCardLedByStory(streetEntry, factText(chosen.choice.fact), chosen.text)) };
   }
 
-  _commitFact(choice: FactChoice): void {
+  /** A clicked building is known by its register number; its facts, by the article they were read from. */
+  _articleFactId(notice: LandmarkNotice): string {
+    return this._facts && !this._facts.has(notice.id) && notice.id.startsWith('clicked-')
+      ? factIdForArticle(this._facts, notice.wikipediaUrl) : '';
+  }
+
+  /** The stories have arrived: a card that opened before them gets its own now. */
+  _tellWaitingCard(): void {
+    const waiting = this._waitingKnowledge;
+    this._waitingKnowledge = null;
+    const open = this._landmarkNotice;
+    if (waiting && performance.now() - waiting.at < WAITING_CARD_MS && !this.quizPromptName && (!open || open.id === waiting.id)) {
+      this._seenStreetKnowledge?.delete(waiting.id);
+      this._showStreetKnowledge(waiting.name, waiting.type, true, waiting.originTold);
+    } else if (open && !open.shop && !open.factKind && this._landmarkNoticeSource !== 'street') {
+      const told = this._withRotatedFact(open);
+      if (told !== open) this._landmarkNotice = told;
+    }
+  }
+
+  _commitFact(choice: ToldSentence): void {
     this._factRotation = commitShownFact(
       typeof localStorage === 'undefined' ? null : localStorage,
       this._factRotation,
@@ -398,8 +448,8 @@ export class GameLandmarkRuntime {
       if (!plain || !open || !cardIds.has(open.id) || open.factKind) return;
       const card = this._facts ? this._withRotatedFact(plain) : plain;
       // The article's name, lede, link and photo land with the tile too.
-      const { name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
-      this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, wikipediaUrl, imageUrl, extractLang, wikidata };
+      const { name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata } = card;
+      this._landmarkNotice = { ...open, name, detail, longDetail, factTexts, factKind, toldFact, wikipediaUrl, imageUrl, extractLang, wikidata };
       this._ensureLandmarkImage(this._landmarkNotice);
     }).finally(() => inFlight.delete(plainId));
   }
@@ -424,17 +474,24 @@ export class GameLandmarkRuntime {
    * game must not fetch Wikipedia at runtime (that path shipped Dutch ledes
    * with an NL badge).
    */
-  _showStreetKnowledge(name: string, type: 'street' | 'water' | 'bridge' | 'line' = 'street', replaceOpenCard = false): void {
+  _showStreetKnowledge(name: string, type: 'street' | 'water' | 'bridge' | 'line' = 'street', replaceOpenCard = false, originTold = false): void {
     // Transit lines/stops are not in the street/water encyclopedia extract yet.
     if (type === 'line') return;
     const key = this._normaliseCanalName(name);
-    const entry = routeKnowledgeFor(this.streetKnowledge, name, type,
+    const known = routeKnowledgeFor(this.streetKnowledge, name, type,
       (value) => this._normaliseCanalName(value));
+    // Asked before the names have arrived: told as soon as they do (`_tellWaitingCard`).
+    if (this._rideTextReady === false) {
+      this._waitingKnowledge = { name, type, id: routeCardId(known, type, key), at: performance.now(), originTold };
+    }
+    // The line under the sign says why it is called that (streetStory.ts): the card has the rest, or does not open.
+    const entry = originTold && streetStoryLine(known)
+      ? beyondOrigin(this.streetKnowledge, name, type, value => this._normaliseCanalName(value), id => !!this._facts?.has(id)) : known;
     if (!entry) return;
-    const noticeId = entry.id || `${type}-knowledge:${key}`;
+    const noticeId = routeCardId(entry, type, key);
     this._seenStreetKnowledge = this._seenStreetKnowledge || new Set();
     if (!shouldOfferStreetKnowledge({
-      hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact),
+      hasExtract: !!(entry.wikipediaUrl || entry.wikipediaExtract || entry.nameOrigin || entry.structureFact) || !!this._facts?.has(noticeId),
       alreadyShownThisDrive: this._seenStreetKnowledge.has(noticeId),
       quizOpen: !!this.quizPromptName,
       landmarkCardOpen: !!this._landmarkNotice,
@@ -488,6 +545,7 @@ export class GameLandmarkRuntime {
       const base = window.location.href;
       const url = (name: string) => new URL(`${city.extractPath}/${name}`, base);
       const factBase = new URL(`${city.extractPath}/`, base).href;
+      this._placePictures = new PlacePictures(`${factBase}${PLACE_PICTURES}`);
       this._clickPoiInfo = null;
       this._streetArt = null;
       if (this._buildingFacts) this._buildingFacts.setBase(factBase);
@@ -523,40 +581,34 @@ export class GameLandmarkRuntime {
         typeof localStorage === 'undefined' ? null : localStorage);
 
       const normalise = (name: string) => this._normaliseCanalName(name);
-      const knowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
-      this.streetKnowledge = knowledge;
-      // Why each street is called what it is (municipal register, English).
-      // 1.2 MB (364 KB gzipped) for 5,333 names, and no card needs it before
-      // the first correct answer, so it no longer holds up the ride's start:
-      // it merges in when it arrives, unless another load has replaced this one.
-      // The bridge register (number, type, material, year) rides along.
+      this.streetKnowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
+      // The bridge register, encyclopedia ledes, brand dots and building links:
+      // nothing in the first seconds needs them, so they merge in when they
+      // arrive, unless another load has replaced this one.
+      const load = this._landmarkLoad = {};
+      let more: { encyclopedia: StreetKnowledgeEntry[]; bridges: NonNullable<BridgeRegisterFile['bridges']> } = { encyclopedia: [], bridges: {} };
+      let origins: StreetNameOrigin[] = [];
+      const joinKnowledge = () => {
+        this.streetKnowledge = buildRouteKnowledgeIndex(
+          more.encyclopedia, streetFeatures, waterFeatures, normalise, origins, more.bridges, bridgeFeatures);
+      };
       const deferredJson = <T>(name: string) => fetch(url(name))
         .then(response => readJson<T | null>(response, null))
         .catch(() => null);
-      // Likewise the reviewed trivia (2 MB of facts), the encyclopedia
-      // ledes, brand dots and landmark-building links: no card or label needs
-      // them in the first seconds, so they merge in when they arrive. Cards
-      // fall back to the Wikipedia lede until the facts are in.
       void Promise.all([
-        deferredJson<{ origins?: StreetNameOrigin[] }>('street-name-origins.json'),
         deferredJson<BridgeRegisterFile>('bridge-register.json'),
         deferredJson<StreetKnowledgeEntry[]>('street-knowledge.json'),
-        deferredJson<FactsFile>('facts.json'),
         deferredJson<unknown[]>('branded-pois.json'),
         deferredJson<{ buildings?: Record<string, string[]> }>('landmark-buildings.json'),
         deferredJson<ClickPoiFile>('click-poi-info.json'),
         deferredJson<StreetArtFile>('street-art.json'),
-      ]).then(([originsFile, bridgeRegister, encyclopedia, factsFile, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
+      ]).then(([bridgeRegister, encyclopedia, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
         // Another load replaced this one: its own merge will run.
-        if (this.streetKnowledge !== knowledge) return;
+        if (this._landmarkLoad !== load) return;
         this._clickPoiInfo = new ClickPoiIndex(clickPoiInfo);
         this._streetArt = new StreetArtIndex(streetArt);
-        if (factsFile) this._facts = buildFactIndex(factsFile);
-        if (originsFile?.origins?.length || bridgeRegister?.bridges || encyclopedia?.length) {
-          this.streetKnowledge = buildRouteKnowledgeIndex(
-            encyclopedia ?? [], streetFeatures, waterFeatures, normalise, originsFile?.origins ?? [], bridgeRegister?.bridges ?? {},
-            bridgeFeatures);
-        }
+        more = { encyclopedia: encyclopedia ?? [], bridges: bridgeRegister?.bridges ?? {} };
+        joinKnowledge();
         if (brandedPois) this.vectorMap.setBrandedPois(brandedPois);
         // With the resolved file, a landmark it does not list has no building
         // (a tree, a statue) and keeps its dot; without it, the map guesses.
@@ -566,6 +618,28 @@ export class GameLandmarkRuntime {
             ...(landmark.buildingIds ?? []), ...(landmarkBuildings.buildings[landmark.id] ?? []),
           ]);
         }
+      });
+      // The stories and the reasons behind the names wait until the ride has
+      // begun, so that they never compete with the first view (rideText.ts).
+      this._rideTextReady = false;
+      this._rideMore = rideMoreLoader(name => deferredJson(name));
+      const takeRideText = async (languageNow: RideLanguage) => {
+        const [names, facts] = await Promise.all([
+          deferredJson<RideNames>(rideNamesName(languageNow)), deferredJson<FactsFile>(rideFactsName(languageNow)),
+        ]);
+        if (this._landmarkLoad !== load || languageNow !== language()) return;
+        if (names) { origins = originsOfRideNames(names); joinKnowledge(); }
+        if (facts) this._facts = buildFactIndex(facts);
+        this._rideTextReady = true;
+        this._tellWaitingCard();
+      };
+      this._rideTextLanguage?.();
+      this._rideTextLanguage = null;
+      void rideBegun(() => this.state === LOADING_STATE).then(() => {
+        if (this._landmarkLoad !== load) return;
+        // The files hold one language: a switch during the ride fetches the other.
+        this._rideTextLanguage = subscribe(next => { void takeRideText(next); });
+        return takeRideText(language());
       });
       // Everything the game can ask about, so no orientation label says it
       // first. Stops join in transit mode, where a stop name is the answer.
@@ -753,6 +827,8 @@ export class GameLandmarkRuntime {
     const ahead = pathAhead(player, routePath);
     const reach = ahead.reduce((sum, point, i) => i ? sum + Math.hypot(point.x - ahead[i - 1].x, point.y - ahead[i - 1].y) : 0, 0)
       + DRIVE_BY_RADIUS;
+    // The outline may start this close while the centre of a large building is still far off.
+    const sightReach = Math.max(reach, BUILDING_SIGHT_M * 3 * PIXELS_PER_METER);
     for (const landmark of this.landmarks) {
       // The street point can be the next street over (the Krijtberg snaps to the Herengracht); the building counts too.
       const distance = Math.min(Math.hypot(landmark.x - this.player.x, landmark.y - this.player.y),
@@ -761,8 +837,8 @@ export class GameLandmarkRuntime {
       if (this._seenLandmarks.has(landmark.id)) continue;
       // A card with nothing but a name interrupts the driving corridor to teach
       // nothing. Clicking such a building still answers; driving past it does not.
-      if (!isWorthACard(landmark)) continue;
-      if (distance > reach) continue;
+      if (!isWorthACard(landmark) || !worthOpening(landmark.id, this._facts)) continue;
+      if (distance > sightReach) continue;
       if (isTransit(this.travelMode) && routePath && routePath.length >= 2) {
         if (distanceToPath(routePath, landmark.x, landmark.y) > landmarkRouteRadiusPx) continue;
       }
@@ -777,6 +853,8 @@ export class GameLandmarkRuntime {
     if (!driveByGapElapsed(this._lastDriveByAt, this.raceTime)) return;
     if (this._landmarkNotice && !mayReplaceNotice(
       this._landmarkNoticeSource ?? null, this._landmarkNoticeHold, this._landmarkNoticeState.elapsed)) return;
+    // A phone reads one thing at a time: the line under the sign first (streetStory.ts).
+    if (this.viewport?.mode === 'compact' && this._streetStoryCue?.pending) return;
     // Look ahead along where the rider is going, so the card is up before
     // they reach the landmark rather than as they pass it.
     // The landmark being approached for a question is not named by a card first (#281).
@@ -784,7 +862,12 @@ export class GameLandmarkRuntime {
     // Nor is a landmark whose title says the street under question (design review 2026-12-17, Spuistraat).
     const withheld = cardWithheldNames(this);
     const open = candidates.filter(landmark => landmark.id !== approached && !cardTitleSpoils(landmark, withheld));
-    const nearest = pickDriveBy(open, ahead, landmark => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
+    // What the rider can see now (landmarkSight.ts); by the path alone in transit, and while the city is still loading.
+    if (this.raceTime >= (this._sightAt ?? 0) && this.raceTime - (this._sightAt ?? -1) < SIGHT_EVERY_SECONDS) return;
+    this._sightAt = this.raceTime;
+    const inView = isTransit(this.travelMode) ? undefined : this._landmarkInView(open);
+    const nearest = inView !== undefined ? inView
+      : pickDriveBy(open, ahead, landmark => landmarkApproachAlong(ahead, landmark, PIXELS_PER_METER));
     if (nearest && nearest.id !== this._landmarkNotice?.id) {
       this._seenLandmarks.add(nearest.id);
       this._seenLandmarkNames.add(nearest.name);
@@ -795,6 +878,23 @@ export class GameLandmarkRuntime {
       this._lastDriveByAt = this.raceTime;
       this.vectorMap.setActiveLandmark(nearest);
     } else if (free) this._freeRideStreetOrigin?.();
+  }
+
+  _sightWatch?: SightWatch<Landmark>;
+  _sightAt?: number;
+
+  /** The nearest landmark in view; undefined when the engine cannot tell (yet). */
+  _landmarkInView(candidates: readonly Landmark[]): Landmark | null | undefined {
+    const map = this.vectorMap, loader = this.osmLoader;
+    if (!map?.pinSightBlocked || !loader || !this.player) return undefined;
+    const now = this.raceTime;
+    const view: SightView = {
+      width: CANVAS_W, height: CANVAS_H, pxPerMetre: PIXELS_PER_METER,
+      toScreen: point => this.camera.worldToScreen(point.x, point.y),
+      blocked: (key, point) => map.pinSightBlocked!(`card:${key}`, point.x, point.y, loader),
+      built: point => !!map.isFootprint?.(point.x, point.y, loader),
+    };
+    return (this._sightWatch ||= new SightWatch<Landmark>()).pick(this.player, candidates, now, isBuildingLandmark, view);
   }
 
   _neighborhoodAt(x: number, y: number): Neighborhood | null {
@@ -838,7 +938,7 @@ export class GameLandmarkRuntime {
 
   _renderLandmarkNotice(): void {
     // A card already up when its street becomes the question keeps showing, with that name masked.
-    const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, cardWithheldNames(this));
+    const lm = this._landmarkNotice && screenCardText(this._landmarkNotice, this._namesOffCard());
     // The card is its own hit target, so the bounds only exist for as long as
     // it is actually on screen. A stale rectangle would keep swallowing clicks
     // over open map after the card faded out.
@@ -872,17 +972,19 @@ export class GameLandmarkRuntime {
       const action = this._landmarkCardAction();
       const full = withoutPronunciation(lm.longDetail || lm.detail
         || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || '');
-      const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+      const body = withoutPronunciation(foldedCardLine(lm)) || full;
       const foreign = lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : '';
       const compact = this.viewport.mode === 'compact';
-      const lines = collapsed ? FOLDED_BODY_LINES : compact ? (action ? 2 : 3) : hasImage ? 4 : 3;
+      // The fact, whole: it is written short enough for the card. The rest of the story is behind the tap.
+      const lines = 0;
       this._noticeModel = {
         kind: 'landmark',
-        label: [lm.type ? kindLabel(lm.type) : '', foreign].filter(Boolean).join('  ·  '),
+        label: foreign,
         name: placeName(lm.name || ''), body, lines,
         photoUrl: hasImage && img ? img.currentSrc || img.src : '',
-        more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? tr('card.more') : '',
-        action, inline: shortPhone, stamped: false, opacity: noticeOpacity(alpha),
+        picture: this._placePictures?.of(this._articleFactId(lm) || lm.id),
+        more: lm.wikipediaUrl || lm.sourceUrl || lm.researchDetail || (lm.factTexts?.length ?? 0) > 1 || full.length > body.length + 20 ? tr('card.more') : '',
+        action, inline: false, stamped: false, opacity: noticeOpacity(alpha),
         place: this._noticePlace(),
       };
       return;
@@ -975,20 +1077,37 @@ export class GameLandmarkRuntime {
       chip.textContent = label;
       badges.appendChild(chip);
     };
+    // "Landmark" over a drawn landmark says nothing; a kind of its own ("Museum") does.
     if (lm.typeLabel) pushBadge(lm.typeLabel, 'category');
-    else if (lm.type) pushBadge(kindLabel(lm.type), 'category');
+    else if (lm.type && lm.type !== 'landmark') pushBadge(kindLabel(lm.type), 'category');
     if (lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language()) {
       // Say plainly that this is not the English article rather than leaving
       // the reader to work out why the text is Dutch.
       pushBadge(tr('card.notTranslated', { lang: lm.extractLang.toUpperCase() }), 'lang');
     }
 
-    const screened = screenCardText({ name: lm.name || '', detail: withoutPronunciation(body) }, cardWithheldNames(this));
+    const screened = screenCardText({ name: lm.name || '', detail: withoutPronunciation(body) }, this._namesOffCard());
     (panel.querySelector('#landmark-panel-title') as HTMLElement).textContent = placeName(screened.name || '');
-    (panel.querySelector('#landmark-panel-body') as HTMLElement).textContent = screened.detail || '';
+    const story = panel.querySelector('#landmark-panel-body') as HTMLElement;
+    story.textContent = '';
+    // The fact the card told comes first, so the card seems to grow.
+    const told = screened.detail && lm.factTexts?.length ? foldedCardLine(screenCardText(lm, this._namesOffCard())) : '';
+    const paragraphs = (screened.detail || '').split(/\n\s*\n/).filter(Boolean);
+    if (paragraphs.includes(told)) paragraphs.unshift(...paragraphs.splice(paragraphs.indexOf(told), 1));
+    for (const text of paragraphs) story.appendChild(document.createElement('p')).textContent = text;
+    this._tellLongerStory(lm, story);
+
+    const drawn = panel.querySelector('#landmark-panel-picture') as HTMLElement | null;
+    const picture = drawn && this._placePictures?.of(this._articleFactId(lm) || lm.id);
+    if (drawn) {
+      drawn.hidden = !picture;
+      if (picture) Object.assign(drawn.style, pictureStyle(picture, { width: 168, height: 190 }));
+    }
 
     const image = panel.querySelector('#landmark-panel-image') as HTMLImageElement;
-    if (lm.imageUrl) {
+    // A photo that does not come is no photo, not the browser's mark for one.
+    image.onerror = () => { image.hidden = true; };
+    if (lm.imageUrl && !picture) {
       image.src = lm.imageUrl;
       image.alt = placeName(lm.name || '');
       image.hidden = false;
@@ -1022,13 +1141,42 @@ export class GameLandmarkRuntime {
     else research.removeAttribute('href');
     research.textContent = tr('ride.researchSource');
 
+    // Pulled down again by its grip, the card closes as it opened.
+    const grip = panel.querySelector('#landmark-panel-grip') as HTMLElement | null;
+    if (grip && !grip.onpointerdown) {
+      let from: number | null = null;
+      grip.onpointerdown = event => { from = event.clientY; grip.setPointerCapture?.(event.pointerId); };
+      grip.onpointerup = grip.onpointercancel = () => { from = null; };
+      grip.onpointermove = event => {
+        if (from === null || event.clientY - from < 40) return;
+        from = null;
+        (panel.querySelector('.utility-close') as HTMLElement | null)?.click();
+      };
+    }
+
     (panel.querySelector('#landmark-panel-scroll') as HTMLElement).scrollTop = 0;
     this._toggleUtilityPanel(panel);
     return true;
   }
 
+  /** The rest of the told story, under it, once its file is here: few riders ask, so it is fetched on the first More. */
+  _tellLongerStory(notice: LandmarkNotice, story: HTMLElement): void {
+    const told = notice.toldFact, first = story.firstElementChild;
+    if (!told || !first) return;
+    void this._rideMore?.(language()).then(file => {
+      const text = screenCardText({ name: '', detail: moreOfFact(file, told.featureId, told) }, this._namesOffCard()).detail;
+      // Another card may have opened in the meantime: then this paragraph is no longer in the panel.
+      if (!text || first.parentElement !== story) return;
+      const rest = document.createElement('p');
+      rest.textContent = text;
+      first.insertAdjacentElement('afterend', rest);
+    });
+  }
+
+  _rideMore?: (language: RideLanguage) => Promise<RideMore>;
   _noticeModel?: NoticeCardModel | null;
   _noticeKey?: string;
+  _placePictures?: PlacePictures;
   _noticeMeasureAt?: number;
   _noticeRect?: { x: number; y: number; w: number; h: number } | null;
 
@@ -1053,16 +1201,30 @@ export class GameLandmarkRuntime {
       this._overlay?.store?.setNotice?.(model);
       this._noticeMeasureAt = 0;
     }
-    if (!model) { this._noticeRect = null; return; }
+    if (!model) { this._noticeRect = null; this._liftTurnButtons(0); return; }
     if (now >= (this._noticeMeasureAt ?? 0)) {
       this._noticeMeasureAt = this._noticeMeasureAt === 0 ? now + 60 : now + 500;
       const card = document.getElementById('notice-card')?.getBoundingClientRect();
       const canvas = this.canvas.getBoundingClientRect();
       const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
       this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+      this._liftTurnButtons(card && model.kind === 'landmark' ? Math.round((canvas.bottom - card.top) * ky) : 0);
     }
     this._landmarkCardBounds = this._noticeRect ?? null;
     if (this._noticeRect) (this as unknown as { hud: { noteCard?(rect: object): void } }).hud.noteCard?.(this._noticeRect);
+  }
+
+  /** The names a card may not say. One the rider tapped keeps quiet only about a question that is up or about to be. */
+  _namesOffCard(): string[] {
+    return cardWithheldNames(this._landmarkNoticeSource === 'click' && !this.quizPromptName
+      ? { quizCandidateName: this.quizCandidateName, _silentPass: (this as CardSpoilerSource)._silentPass } : this);
+  }
+
+  /** A card higher than its strip would lie over the turn buttons: they go up with it. */
+  _liftTurnButtons(cardHeight: number): void {
+    if ((this.viewport.cardHeight ?? 0) === cardHeight) return;
+    this.viewport.cardHeight = cardHeight;
+    this.input?.layoutPad?.();
   }
 
   _renderNeighborhoodNotice(): void {

@@ -8,7 +8,6 @@
   "0363100012178707",
   "0363100012169207",
   "0363100012169208",
-  "0363100012178875",
   "0363100012178876",
   "0363100012178874",
   "0363100012178865"
@@ -547,6 +546,10 @@
   {
    "pandId": "0363100012182593",
    "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012178875",
+   "reason": "drawn whole by its own model, utrechtsestraat-54-60"
   }
  ],
  "areaHalfSizeM": 90,
@@ -610,18 +613,6 @@
    "storeys3dbag": 0,
    "builtYear": 1715,
    "uncertainty": []
-  },
-  {
-   "pandId": "0363100012178875",
-   "alongM": 45.18,
-   "widthM": 21.07,
-   "eavesM": 11.99,
-   "roofMaxM": 16.22,
-   "storeys3dbag": 4,
-   "builtYear": 1718,
-   "uncertainty": [
-    "Short native jogs retained; the frontage is not a single planar facade."
-   ]
   },
   {
    "pandId": "0363100012178876",

@@ -24,6 +24,7 @@ import {
   TrackTrail,
   CROSSING_DECK_METRES,
   CROSSING_TRAIL_METRES,
+  headingAlongRoad,
   headingOffRoad,
   isPlaceKnown,
   pickDistractors,
@@ -34,6 +35,7 @@ import {
   type WorldOrigin,
 } from './recallRules';
 import type { PendingCrossing, RecallFeature, RecallHost } from './host';
+import { rideHudOn } from './rideHud';
 import { isBoat, isCar, isTransit, type QuizPromptKind, type QuizSubject } from './modes';
 import { travelProfile } from './travelProfile';
 import type { Bridge, BridgeCrossing, WorldPoint } from './worldTypes';
@@ -573,9 +575,12 @@ export class GameRecallRuntime {
     // On a bridge-named way this is the street the deck carries, or '' (the
     // deck is transparent): "which street?" never answers with a bridge name.
     const name = this._routeQuestionRoadName(heading);
-    // Remember the heading while still on the settled corridor, so the
-    // question can tell a real turn from a name change straight ahead.
-    if (name && name === this.quizCurrentName) this._quizCorridorHeading = heading;
+    // Remember the street's line while still on the settled corridor, so the
+    // question can tell a real turn from a name change straight ahead. The
+    // name came from this same lookup, so it is answered from the frame cache.
+    if (name && name === this.quizCurrentName) {
+      this._quizCorridorHeading = headingAlongRoad(heading, this.track.getNearestRoad(this.player.x, this.player.y, heading)?.angle);
+    }
     // Only worth a spatial query once there is a name that could become a
     // question; on most frames there is not.
     // A second chance (secondChance.ts): the missed street, met again further along the route, is asked again.
@@ -706,7 +711,7 @@ export class GameRecallRuntime {
         transit: isTransit(this.travelMode),
         hadCorridor: !!this.quizCurrentName,
         corridorHeading: this._quizCorridorHeading ?? null,
-        heading: this.player.angle,
+        heading: headingAlongRoad(heading, nearestRoad?.angle),
       }),
       choices: routeBridge && bridgeAlternatives.length >= 2
         ? [decision.name, ...bridgeAlternatives]
@@ -1654,7 +1659,7 @@ export class GameRecallRuntime {
       this.quizFeedback = '';
       if (typeof this._reclaimKeyboardFocus === 'function') this._reclaimKeyboardFocus();
       else this.canvas.focus();
-      if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true);
+      if (learnedRoute && correct) this._showStreetKnowledge(learnedRoute, learnedRouteType, true, rideHudOn());
       else if (learnedBridge) this._showStreetKnowledge(learnedBridge, 'bridge', true);
       else if (learnedWater) this._showStreetKnowledge(learnedWater, 'water', true);
     }, correct ? ANSWER_HOLD_CORRECT : ANSWER_HOLD_WRONG);

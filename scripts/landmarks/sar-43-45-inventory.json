@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-43-45",
+ "pand": "0363100012181999",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "bow-window",
+  "curved-gable",
+  "arched-shopfront",
+  "stone-balcony",
+  "plaster-bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 12.9,
+   "centre": [
+    4.9060277,
+    52.3609034
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02818",
+   "capturedAt": "2025-06-19T05:40:16Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "bow-window",
+     "kind": "other",
+     "where": "white three-floor front with a bow window over two floors",
+     "approxSizeM": [
+      2.9,
+      7
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02818",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "curved-gable",
+     "kind": "other",
+     "where": "plaster top in a shallow curve",
+     "approxSizeM": [
+      6.2,
+      1.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02818",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "arched-shopfront",
+     "kind": "other",
+     "where": "wide arched window between two narrow arched doors",
+     "approxSizeM": [
+      2.8,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02818",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stone-balcony",
+     "kind": "other",
+     "where": "white stone balcony on two brackets at no. 43",
+     "approxSizeM": [
+      2.3,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02818",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "plaster-bands",
+     "kind": "other",
+     "where": "white bands and a white pier beside the brick",
+     "approxSizeM": [
+      6.7,
+      0.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02818",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}
