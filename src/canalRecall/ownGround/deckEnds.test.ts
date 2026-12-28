@@ -19,6 +19,9 @@ const steepest = (z: (x: number) => number, a: number, b: number) => { let m = 0
 /** The Nieuwe Haagseweg (35949854-0): the deck is measured to 60 m, AHN's hole under it runs on to 63, the bank behind it falls a little. */
 const hole = (x: number) => (x > 5 && x < 63 ? 0 : x >= 63 ? 4.92 - (x - 63) * 0.01 : 5);
 
+/** Past 45 m the bridge's road in the fixtures stands just clear of the path below: lying on it, the path comes up through the deck and is cut by main's own rule (underStanding.ts cutAbove), whatever the end. */
+const DECK_CLEAR = 0.7;
+
 test('the line lies where the ground is sound again, not at the first point that happens to match', () => {
   const past = (g: (d: number) => number) => Array.from({ length: 50 }, (_, i) => g(i * 0.5));
   assert.equal(landingAt(5, past(d => hole(60 + d))), 3);
@@ -93,10 +96,10 @@ test('at a landed end the pavement of the street below is cut from under the bri
   const s = Float64Array.from({ length: 121 }, (_, i) => i / 2);
   assert.deepEqual(landedStretches({ s, under: [[10, 45]], landing: [0, 6] }), [[45, 60]]);
   assert.deepEqual(landedStretches({ s, under: [[10, 45]] }), [], 'only at a declared end');
-  // The bridge's road runs from 0 to 60 m, 5 m up to 45 m and on the ground past it; a path on the ground runs along under all of it.
+  // The bridge's road runs from 0 to 60 m, 5 m up to 45 m and just clear of the ground past it; a path on the ground runs along under all of it.
   const polys = [{ c: 'carriage', k: 'asphalt', h: 1, ring: [[0, -4], [60, -4], [60, 4], [0, 4]] }, { c: 'foot', k: 'paving', h: 0, ring: [[2, -1], [58, -1], [58, 1], [2, 1]] }];
   const cell = { version: 1, key: '0_0', surfaces: polys.map(p => ({ k: p.k, c: p.c, h: p.h, r: [encodeLine(p.ring as Vec2[])] })), kerbs: [], coverWays: [] } as unknown as RoadCell;
-  const up = (x: number) => (x < 45 ? 5 : 0), on = (x: number, y: number) => x > 0 && x < 60 && Math.abs(y) < 4.5;
+  const up = (x: number) => (x < 45 ? 5 : DECK_CLEAR), on = (x: number, y: number) => x > 0 && x < 60 && Math.abs(y) < 4.5;
   const paving = (landed: boolean) => {
     const m = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: up, deckWeight: (x: number, y: number) => (on(x, y) ? 1 : 0), overWater: () => false, bridgeGaps: true, bridgeCarry: true, ...(landed ? { landedEnds: [[[45, -4], [60, -4], [60, 4], [45, 4]]] } : {}) } as never).layers.paving!, x: number[] = [];
     for (let i = 0; i < m.positions.length; i += 3) x.push(m.positions[i]);
@@ -109,7 +112,7 @@ test('where the paving is carried up onto the deck a square is cut under the roa
   const end = (c: 'square' | 'cycle' | 'berm', on = 'carriage') => {
     const polys = [{ c: on, k: 'asphalt', h: 1, ring: [[0, -4], [60, -4], [60, 4], [0, 4]] }, { c, k: c === 'cycle' ? 'cycle' : 'paving', h: 0, ring: [[2, -1], [58, -1], [58, 1], [2, 1]] }];
     const cell = { version: 1, key: '0_0', surfaces: polys.map(p => ({ k: p.k, c: p.c, h: p.h, r: [encodeLine(p.ring as Vec2[])] })), kerbs: [], coverWays: [] } as unknown as RoadCell;
-    const l = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: (x: number) => (x < 45 ? 5 : 0), deckWeight: (x: number, y: number) => (x > 0 && x < 60 && Math.abs(y) < 4.5 ? 1 : 0), overWater: () => false, bridgeGaps: true, bridgeCarry: true, landedCarried: [[[45, -4], [60, -4], [60, 4], [45, 4]]] } as never).layers;
+    const l = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: (x: number) => (x < 45 ? 5 : DECK_CLEAR), deckWeight: (x: number, y: number) => (x > 0 && x < 60 && Math.abs(y) < 4.5 ? 1 : 0), overWater: () => false, bridgeGaps: true, bridgeCarry: true, landedCarried: [[[45, -4], [60, -4], [60, 4], [45, 4]]] } as never).layers;
     return Math.round(Math.max(...Object.entries(l).filter(([name]) => name !== 'asphalt').flatMap(([, m]) => Array.from(m?.positions ?? []).filter((_, i) => i % 3 === 0))));
   };
   assert.equal(end('square'), 45); assert.equal(end('cycle'), 58); assert.equal(end('berm'), 58);
