@@ -672,12 +672,16 @@ export function rankRetargetCandidates(
 export const LIVE_ROUTE_OFF_ROUTE_DIST = 140;
 /** Seconds between reroute attempts. */
 export const LIVE_ROUTE_REROUTE_INTERVAL = 2;
+/** px a rider moves before the same spot is worth planning from again. */
+export const LIVE_ROUTE_REPLAN_MOVE = 12;
 
 export interface LiveRouteState {
   /** Index of the route vertex the line currently starts from. */
   index: number;
   /** Seconds until another reroute may be attempted. */
   rerouteTimer: number;
+  /** The last replanning: where the rider was, and the route it gave. */
+  replanned?: { x: number; y: number; route: readonly WorldPoint[] } | null;
 }
 
 export interface LiveRouteDecision {
@@ -722,7 +726,9 @@ export function nearestRouteIndex(
  * Whether the drawn line still describes the trip.
  *
  * A reroute is rationed by a timer so that a player cutting a corner does not
- * trigger a fresh Dijkstra every frame.
+ * trigger a fresh Dijkstra every frame. A rider standing still far from any
+ * street keeps the route planned from there: planning it again every two
+ * seconds gave the same line, and redrew the ground for it (2026-12-28).
  */
 export function advanceLiveRoute(
   state: LiveRouteState,
@@ -732,11 +738,14 @@ export function advanceLiveRoute(
 ): LiveRouteDecision {
   const rerouteTimer = Math.max(0, state.rerouteTimer - dt);
   const nearest = nearestRouteIndex(route, player);
-  const shouldReroute = nearest.distance > LIVE_ROUTE_OFF_ROUTE_DIST && rerouteTimer <= 0;
+  const last = state.replanned;
+  const plannedHere = !!last && last.route === route && Math.hypot(player.x - last.x, player.y - last.y) < LIVE_ROUTE_REPLAN_MOVE;
+  const shouldReroute = nearest.distance > LIVE_ROUTE_OFF_ROUTE_DIST && rerouteTimer <= 0 && !plannedHere;
   return {
     state: {
       index: state.index,
       rerouteTimer: shouldReroute ? LIVE_ROUTE_REROUTE_INTERVAL : rerouteTimer,
+      replanned: last ?? null,
     },
     shouldReroute,
     nearestIndex: nearest.index,

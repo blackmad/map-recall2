@@ -68,6 +68,8 @@ export interface RunLeg {
   to: { id: string; name: string; lat: number; lng: number };
   /** The rider chose this destination in route setup; a reload keeps it whatever the pool says. */
   userPicked?: boolean;
+  /** Dealt as a review ride: picked for the streets on the way, so its end need not be a famous place. */
+  review?: boolean;
 }
 
 export interface OpenRun {
@@ -234,6 +236,14 @@ export function rideLeg(from: LegEnd, to: LegEnd, userPicked = false): RunLeg | 
   return userPicked ? { from: a, to: b, userPicked: true } : { from: a, to: b };
 }
 
+/** The leg to store for the ride under way, or null when the stored one says it already. A reload forgets that a ride is a review, the stored leg does not. */
+export function legToStore(stored: RunLeg | null, riding: RunLeg | null, review: boolean): RunLeg | null {
+  if (!riding) return null;
+  const same = sameLeg(stored, riding);
+  if (same && (!review || stored?.review)) return null;
+  return review ? { ...riding, review: true } : riding;
+}
+
 export function sameLeg(a: RunLeg | null, b: RunLeg | null): boolean {
   return !!a && !!b && a.from.id === b.from.id && a.to.id === b.to.id && !!a.userPicked === !!b.userPicked;
 }
@@ -254,7 +264,8 @@ export type ResumeVerdict = 'kept' | 'user-picked' | 'not-a-pool-place' | 'left-
  * Meerpadkerk, a small Noord church, for a day of rides (2026-11-14 report).
  * A destination the rider chose stands; home and other named points that are
  * not pool places stand, one without a name (the old hidden review stop) does not; a pool place below the tier from the leg's
- * start, or one gone from the pool, does not.
+ * start, or one gone from the pool, does not. The tier does not count for a review ride: it was dealt
+ * for its streets, and many of them end at a lesser known place (28 Dec 2026: the reload swapped those).
  */
 export function judgeResumedLeg(
   leg: RunLeg,
@@ -264,6 +275,7 @@ export function judgeResumedLeg(
   if (leg.userPicked) return 'user-picked';
   const poi = pois.find(candidate => candidate.id === leg.to.id);
   if (!poi) return leg.to.id.startsWith('lm-') || !leg.to.name ? 'left-the-pool' : 'not-a-pool-place';
+  if (leg.review) return 'kept';
   const inRange = pois.filter(candidate => candidate.id !== leg.from.id && kmBetween(candidate, leg.from) <= ROUTE_POI_MAX_PAIR_KM);
   const factor = fameTierFactor(poi, tailOpenness(leg.from, samples), tailFloorFor(inRange));
   return factor >= RESUME_MIN_TIER_FACTOR ? 'kept' : 'below-the-tier';

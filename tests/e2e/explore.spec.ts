@@ -177,7 +177,13 @@ for (const [slug, path] of [['rijnbuurt-oost', 'chunk'], ['bellamybuurt-zuid', '
     } else {
       await expect(page.locator('#stage-map')).toBeHidden();
     }
-    await expect(page.locator('#l-sw-own .sw').first()).toBeVisible();
+    // The use with most houses may be a repeated design without a measured palette, and says so; a measured one shows its own.
+    const own = page.locator('#l-sw-own .sw').first(), uses = page.locator('#l-uses .use');
+    for (let i = 0, n = await uses.count(); i < n && !await own.isVisible(); i++) {
+      await expect(page.locator('#l-sw-own')).toContainText('No measured palette recorded.');
+      await uses.nth(i).evaluate((tab: HTMLElement) => tab.click());
+    }
+    await expect(own).toBeVisible();
     await expect(page.locator('#l-sw-city .sw').first()).toBeAttached();
     await expect(page.locator('#l-licence-line')).toContainText('CC BY 4.0 · credit Ride Amsterdam, 3DBAG, BAG and OpenStreetMap contributors');
     const href = await page.locator('#l-download').getAttribute('href');

@@ -82,7 +82,13 @@ test('landmark gallery lists landmarks only; ordinary gallery lists no street-su
   };
   const landmarks = await listed('/canal-drive/manual-landmarks.html');
   expect(landmarks.length).toBeGreaterThan(100);
-  expect(landmarks.filter(n => surveyed.has(n) || /Bilderdijkstraat|^face-|Haparandaweg 9$|Het Pakhuis/.test(n))).toEqual([]);
+  // By id: five surveyed houses (Herengracht 149, 245A, Nieuwmarkt 14, Kloveniersburgwal 17 and 21) have a hand-made model of
+  // their own since, which is a landmark under the same name.
+  const surveyIds = new Set<string>(catalogue.models.filter((m: any) => m.category === 'street-survey').map((m: any) => m.id));
+  const ids = await page.evaluate('MODELS.map(spec => spec.id)') as string[];
+  expect(ids.length).toBe(landmarks.length);
+  expect(ids.filter(id => surveyIds.has(id))).toEqual([]);
+  expect(landmarks.filter(n => /Bilderdijkstraat|^face-|Haparandaweg 9$|Het Pakhuis/.test(n))).toEqual([]);
   await expect(page.locator('.tool-bar a[href="whats-new.html#tools"]')).toBeVisible();
 
   const ordinary = await listed('/canal-drive/manual-ordinary-buildings.html?sort=name');

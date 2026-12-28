@@ -113,9 +113,18 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
     const l = (window as any).canalRecallGame.landmarks.find((m: { id: string }) => m.id === key);
     return { key, name: l.name, x: l.x, y: l.y };
   }, target.key);
+  // The spot is on a street: off the streets the game moves the rider aside, and the place is no longer straight ahead.
   await page.evaluate(({ tp }) => {
     const g = (window as any).canalRecallGame;
-    g.player.x = tp.x - 40 * 3; g.player.y = tp.y; g.player.angle = 0; g.player.speed = 0; g.player.vx = 0; g.player.vy = 0;
+    let best: { x: number; y: number; off: number } | null = null;
+    for (let turn = 0; turn < Math.PI * 2; turn += Math.PI / 18) {
+      const road = g.track.getNearestRoad(tp.x - Math.cos(turn) * 40 * 3, tp.y - Math.sin(turn) * 40 * 3);
+      if (!road) continue;
+      const off = Math.abs(Math.hypot(tp.x - road.x, tp.y - road.y) - 40 * 3);
+      if (!best || off < best.off) best = { x: road.x, y: road.y, off };
+    }
+    if (!best) throw new Error('no street near the place');
+    g.player.x = best.x; g.player.y = best.y; g.player.angle = Math.atan2(tp.y - best.y, tp.x - best.x); g.player.speed = 0; g.player.vx = 0; g.player.vy = 0;
     g.camera.resetForRide?.(g.player);
     g._freeRideRefresh = 0;
   }, { tp });
@@ -124,7 +133,9 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
   console.log('G4 ahead token', JSON.stringify(ahead));
   // Straight ahead: never drawn on the corridor.
   expect(ahead.screen).toBeNull();
-  expect(ahead.hidden).toBe('corridor');
+  // A phone looks down on the bike and may be turned aside of the way ahead, so 40 m on can lie past its edge.
+  if (test.info().project.name === 'iphone') expect(['corridor', 'offscreen']).toContain(ahead.hidden);
+  else expect(ahead.hidden).toBe('corridor');
 
   // The rest of the list back to unopened: the token leads round it.
   await page.evaluate((keys) => {
@@ -139,6 +150,8 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
     const tick = () => {
       const g = w.canalRecallGame;
       if (g._landmarkNotice && g._neighborhoodNotice && g._neighborhoodNoticeTimer > 0) w.__g4TwoCards++;
+      // What the plaque counts while the stamp is fresh: seconds, which a slow machine has used up before the test looks.
+      if (g._freeRideCollection.stampMoment) w.__g4StampTally ??= g._freeRideTally();
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -172,7 +185,9 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
     if (!(state.token?.key === place.key && state.screen)) {
       // Desktop: riding through opens the card. Phone: it collects the place, no card pops up.
       const notice = await page.evaluate(() => (window as any).canalRecallGame._landmarkNotice?.id ?? null);
-      if (compact) expect(notice).toBeNull();
+      // The card a phone may show here is the one for the place ahead (drive-by), never one the collecting opened.
+      const opened = await page.evaluate(() => { const g = (window as any).canalRecallGame; return !!g._landmarkNotice && g._landmarkNoticeSource === 'click'; });
+      if (compact) expect(opened).toBe(false);
       else expect(notice).toBe(place.key);
     }
     await page.evaluate(() => (window as any).canalRecallGame._clearLandmarkNotice?.());
@@ -201,7 +216,7 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
       collection: JSON.parse(localStorage.getItem('canalRecall.freeRideCollection.v1') || '{}'),
       session: (window as any).__canalRecallSession,
       progress: g._freeRideChecklistProgress(hood),
-      tally: g._freeRideTally(),
+      tally: (window as any).__g4StampTally,
       postcard: g._neighborhoodNotice,
     };
   }, list.hood);

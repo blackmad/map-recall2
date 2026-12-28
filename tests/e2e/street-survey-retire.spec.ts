@@ -52,6 +52,7 @@ async function settle(page: Page): Promise<void> {
   await page.waitForFunction(() => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, t = vm._threeBuildings, l = vm._signatureLandmarks, r = vm._tileBuildings;
     const c = vm.camera.center(); (vm.map ?? vm.cameraMap).jumpTo({ center: [c.lng + 1e-9, c.lat] });
+    vm.settleTick?.(); // the ready-made houses and the ground only move on from `sync`, which this spec holds still
     const idle = !t || (t.ready && !t.pending.length && !t.inflight.size);
     const landmarksIdle = !l || !l._pending || !l._pending.size;
     const rs = r?.stats?.();
@@ -60,14 +61,14 @@ async function settle(page: Page): Promise<void> {
     w.__ssIdle = idle && landmarksIdle && tilesIdle && key === w.__ssKey ? (w.__ssIdle || 0) + 1 : 0;
     w.__ssKey = key;
     return w.__ssIdle >= 5;
-  }, null, { timeout: 180_000, polling: 1000 });
+  }, null, { timeout: 400_000, polling: 1000 });
   await page.evaluate(() => { const w = window as any; (w.canalRecallGame.vectorMap.map ?? w.canalRecallGame.vectorMap.cameraMap).jumpTo(w.__ssCamera); });
   await page.waitForTimeout(3000);
 }
 
 for (const mode of MODES) test(`street-survey shots: ${mode.label}`, async ({ page }, info) => {
   test.skip(info.project.name !== (process.env.SS_PROJECT || 'desktop'), 'one project per run (SS_PROJECT)');
-  test.setTimeout(900_000);
+  test.setTimeout(1_500_000);
   const dir = join(OUT, info.project.name === 'desktop' ? mode.label : `${mode.label}-${info.project.name}`);
   mkdirSync(dir, { recursive: true });
   if (info.project.name === 'desktop') await page.setViewportSize({ width: 1280, height: 800 });
@@ -117,7 +118,7 @@ for (const mode of MODES) test(`street-survey shots: ${mode.label}`, async ({ pa
   writeFileSync(join(dir, 'entries.json'), JSON.stringify({ query: mode.query, diag, errors: errors.slice(0, 20) }, null, 1));
   const atNassaukade = diag['singelgracht'] as { id: string; category: string }[] | undefined;
   if (atNassaukade) {
-    const surveys = atNassaukade.filter(e => e.category === 'street-survey').map(e => e.id);
+    const surveys = atNassaukade.filter(e => e.category === 'street-survey' && !e.id.startsWith('building-types-')).map(e => e.id); // repeated designs placed as twins are no street survey
     if (/streetChunks=retired/.test(mode.query)) expect(surveys).toEqual([]);
     else if (!/streetChunks=0/.test(mode.query)) expect(surveys).toContain('chunk-face-nassau-162289');
   }

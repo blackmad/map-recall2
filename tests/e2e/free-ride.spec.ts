@@ -186,7 +186,14 @@ test('free ride tells the street\'s name and the place ahead by itself, and lets
   await expect(card).toBeVisible();
   await expect(card, 'the origin is told once').not.toContainText('Princes of Orange');
   await expect(card.locator('[data-notice-action]')).toHaveCount(0);
-  if (phone) expect((await card.boundingBox())!.height, 'a strip under the turn buttons, clear of the bike').toBeLessThan(190);
+  // The yellow card grows upwards with a long fact (David, 2026-12-27), as far as the bike and no further.
+  if (phone) {
+    const bikeBottom = await page.evaluate(() => {
+      const g = (window as any).canalRecallGame, at = g.camera.worldToScreen(g.player.x, g.player.y), canvas = g.canvas.getBoundingClientRect();
+      return canvas.top + at.y * canvas.height / g.viewport.height + 20;
+    });
+    expect((await card.boundingBox())!.y, 'the card stays clear of the bike').toBeGreaterThan(bikeBottom);
+  }
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     Object.assign(g.player, { x: g.player.x + Math.cos(g.player.angle) * 60, y: g.player.y + Math.sin(g.player.angle) * 60 });

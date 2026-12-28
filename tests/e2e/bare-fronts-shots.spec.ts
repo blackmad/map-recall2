@@ -1,3 +1,4 @@
+// no-draw: the pictures are for a person who runs it with drawing on; it compares nothing.
 import { test, expect, type Page } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { useEngine } from './helpers';

@@ -69,11 +69,24 @@ test('landmark image note keeps draft on failure, anchor and build context on re
 });
 
 test('game feedback freezes updates and releases controls when closed', async ({page}) => {
+  test.setTimeout(360_000);
   await mockCloud(page);
   await openRoute(page, {travelMode:'car'});
   // The default engine is the game's own (no MapLibre map to wait on): wait for the ride and a world canvas.
   await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.state === 4 && !!g.vectorMap?.frameCanvas?.(); }, null, { timeout: 90_000 });
-  await page.locator('.cf-launch').click();
+  // On a ride the button stays out of the way until the map is touched or the mouse moves (utilityTuck.ts), for three
+  // seconds. While the city arrives one frame here can take longer than that, so the mouse keeps moving until the click lands.
+  await page.evaluate((phone) => {
+    const w = window as any;
+    w.__stir = phone ? 0 : setInterval(() => window.dispatchEvent(new MouseEvent('mousemove', { clientX: 400 + Math.random() * 80, clientY: 300 })), 500);
+  }, test.info().project.name === 'iphone');
+  await expect(async () => {
+    // A slow machine can open the dialog and still call the click late: it is open, so do not press again.
+    if (await page.evaluate(() => (window as any).canalRecallGame._feedbackOpen === true)) return;
+    if (test.info().project.name === 'iphone') await page.touchscreen.tap(195, 260);
+    await page.locator('.cf-launch').click({ timeout: test.info().project.name === 'iphone' ? 2_500 : 30_000 });
+  }).toPass({ timeout: 90_000 });
+  await page.evaluate(() => clearInterval((window as any).__stir));
   expect(await page.evaluate(() => (window as any).canalRecallGame._feedbackOpen)).toBe(true);
   const position = await page.evaluate(() => { const g=(window as any).canalRecallGame; g._update(1); return {x:g.player.x,y:g.player.y}; });
   await page.locator('#cf-text').fill('Rendering feedback from the game');

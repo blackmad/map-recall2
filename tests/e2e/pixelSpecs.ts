@@ -4,7 +4,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const READS_PIXELS = /readPixels|toHaveScreenshot|getImageData|toDataURL|captureStream|createImageBitmap|pngjs|PNG\.sync|from 'sharp'|pixelmatch|pixelHash|__canalPerf|glCounters|[Ll]uminance/;
+const READS_PIXELS = /readPixels|toHaveScreenshot|getImageData|toDataURL|captureStream|createImageBitmap|pngjs|PNG\.sync|from 'sharp'|pixelmatch|pixelHash|__canalPerf|glCounters|[Ll]uminance|startScreencast|captureScreenshot/;
 /** A screenshot whose bytes the spec uses, not one saved for a person. */
 const USES_SHOT = /(?:=|return|[([,])\s*(?:await\s+)?[\w.]+(?:\([^()]*\))?\.screenshot\(/;
 /** `// no-draw: <why>` in a spec: its pixel read is of something WebGL does not draw (the 2D sheet over the city). */

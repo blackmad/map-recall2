@@ -75,18 +75,20 @@ function checkInvariants(log: Frame[]) {
     expect(leaks.map(f => f.t), `"${name}" drawn while it was the candidate or under question`).toEqual([]);
   }
   // Fades: a name entering the withheld set while drawn.
-  const fades: { name: string; ms: number; steps: number }[] = [];
+  const fades: { name: string; ms: number; steps: number; frameMs: number }[] = [];
   for (let i = 1; i < log.length; i++) {
     const prior = new Set([...log[i - 1].approach, ...log[i - 1].withheld]);
     for (const name of new Set([...log[i].approach, ...log[i].withheld])) {
       if (prior.has(name) || !(log[i - 1].labels[name] > 0.5)) continue;
       let j = i, steps = 0;
       while (j < log.length && (log[j].labels[name] ?? 0) > 0.01) { if (log[j].labels[name] < 0.95) steps++; j++; }
-      fades.push({ name, ms: (log[j]?.t ?? log[log.length - 1].t) - log[i - 1].t, steps });
+      const ms = (log[j]?.t ?? log[log.length - 1].t) - log[i - 1].t;
+      fades.push({ name, ms, steps, frameMs: Math.round(ms / (j - i + 1)) });
     }
   }
   for (const fade of fades) {
-    expect(fade.steps, `"${fade.name}" popped instead of fading: ${JSON.stringify(fade)}`).toBeGreaterThanOrEqual(2);
+    // A machine drawing under ten frames a second (the nightly one) catches a fade of 300 ms once; a name that pops shows no step at any speed.
+    expect(fade.steps, `"${fade.name}" popped instead of fading: ${JSON.stringify(fade)}`).toBeGreaterThanOrEqual(fade.frameMs > 100 ? 1 : 2);
     expect(fade.ms, `"${fade.name}" fade too short: ${JSON.stringify(fade)}`).toBeGreaterThanOrEqual(150);
   }
   return { asked: [...asked.keys()], candidates: [...candidateSince.keys()], fades };
@@ -149,7 +151,8 @@ test('a label on screen as the rider turns toward its landmark: not asked within
     Object.assign(game.player, { x: lm.x - (m as number) * 3, y: lm.y, angle: h, speed: 0, vx: 0, vy: 0 });
     return lm.name;
   }, [heading, metres] as [number, number]);
-  const name = await place(Math.PI, 60);
+  // A phone looks down on the bike and sees less far behind it: there the label is in the frame from 40 m.
+  const name = await place(Math.PI, dev() === 'phone' ? 40 : 60);
   test.skip(!name, 'no Brakke Grond in this extract');
   // Its label on screen (a few label plans).
   await expect.poll(async () => (await frames(page)).slice(-5).some(f => shown(f, BRAKKE).length), { timeout: 15_000 }).toBe(true);
