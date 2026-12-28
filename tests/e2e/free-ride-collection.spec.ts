@@ -185,7 +185,9 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
     if (!(state.token?.key === place.key && state.screen)) {
       // Desktop: riding through opens the card. Phone: it collects the place, no card pops up.
       const notice = await page.evaluate(() => (window as any).canalRecallGame._landmarkNotice?.id ?? null);
-      if (compact) expect(notice).toBeNull();
+      // The card a phone may show here is the one for the place ahead (drive-by), never one the collecting opened.
+      const opened = await page.evaluate(() => { const g = (window as any).canalRecallGame; return !!g._landmarkNotice && g._landmarkNoticeSource === 'click'; });
+      if (compact) expect(opened).toBe(false);
       else expect(notice).toBe(place.key);
     }
     await page.evaluate(() => (window as any).canalRecallGame._clearLandmarkNotice?.());

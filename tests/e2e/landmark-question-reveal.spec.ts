@@ -151,7 +151,8 @@ test('a label on screen as the rider turns toward its landmark: not asked within
     Object.assign(game.player, { x: lm.x - (m as number) * 3, y: lm.y, angle: h, speed: 0, vx: 0, vy: 0 });
     return lm.name;
   }, [heading, metres] as [number, number]);
-  const name = await place(Math.PI, 60);
+  // A phone looks down on the bike and sees less far behind it: there the label is in the frame from 40 m.
+  const name = await place(Math.PI, dev() === 'phone' ? 40 : 60);
   test.skip(!name, 'no Brakke Grond in this extract');
   // Its label on screen (a few label plans).
   await expect.poll(async () => (await frames(page)).slice(-5).some(f => shown(f, BRAKKE).length), { timeout: 15_000 }).toBe(true);

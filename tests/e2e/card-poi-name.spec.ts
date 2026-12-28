@@ -34,6 +34,7 @@ async function lookAt(page: Page, center: [number, number], zoom = 17.2, pitch =
   await page.evaluate(({ center, zoom, pitch, bearing }) => {
     const g = (window as any).canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;
     g._clearLandmarkNotice();
+    g.input._showTouchHint = false; // a phone's first hint lies mid-screen, and no name is placed under it
     map.__jumpTo.call(map, { center, zoom, pitch, bearing });
   }, { center, zoom, pitch, bearing });
 }
@@ -106,11 +107,15 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
   const findLabel = (name: string) => page.evaluate((name) => {
     const vm = (window as any).canalRecallGame.vectorMap;
     const placed = vm._labels?.placed?.find((p: any) => p.text === name && p.x !== undefined);
-    if (placed) return { frame: true, x: placed.x, y: placed.y };
+    // Labels are placed in the frame's CSS size; the drawing buffer is smaller or larger than that.
+    if (placed) {
+      const r = vm.frameCanvas().getBoundingClientRect(), size = vm.host.viewport();
+      return { x: r.left + placed.x * r.width / size.width, y: r.top + placed.y * r.height / size.height };
+    }
     for (const el of vm._labelOverlay?.elements?.values?.() ?? []) {
       if ((el as HTMLElement).textContent?.trim() !== name) continue;
       const r = (el as HTMLElement).getBoundingClientRect();
-      if (r.width) return { frame: false, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      if (r.width) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     }
     return null;
   }, name);
@@ -124,7 +129,7 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
   }
   expect(label, 'the gurdwara is named on the map from some side').not.toBeNull();
   if (!label) throw new Error('unreachable');
-  if (label.frame) await clickFrame(page, label.x, label.y); else await page.mouse.click(label.x, label.y);
+  await page.mouse.click(label.x, label.y);
   const gurdwara = await notice(page);
   console.log('gurdwara card', JSON.stringify(gurdwara));
   expect(gurdwara.name).toBe(GURDWARA.name);

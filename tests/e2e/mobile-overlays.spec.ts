@@ -124,18 +124,20 @@ test('street pad: parked until pressed, then rides on, queues a turn, and back t
   expect(right.queued === 1 || right.turning, 'a tap on ▶ queues a right').toBe(true);
   const before = await pose();
   await tap(buttons.back);
-  let turned = 0, last = before.angle, slowest = Infinity;
+  // The furthest it swings either way: a right already begun counts against the turn round in a plain sum.
+  let turned = 0, most = 0, least = 0, last = before.angle, slowest = Infinity;
   const until = await clock() + 3, giveUp = Date.now() + 45_000;
   for (let ridden = 0; ridden < until && Date.now() < giveUp; ridden = await clock()) {
     await page.waitForTimeout(100);
     const now = await pose();
     const step = Math.atan2(Math.sin(now.angle - last), Math.cos(now.angle - last));
     turned += step;
+    most = Math.max(most, turned); least = Math.min(least, turned);
     last = now.angle;
     slowest = Math.min(slowest, now.speed);
   }
   // Round onto the street's own line, which need not be exactly 180°.
-  expect(Math.abs(turned) * 180 / Math.PI, 'a tap on back swings the bike round').toBeGreaterThan(120);
+  expect((most - least) * 180 / Math.PI, 'a tap on back swings the bike round').toBeGreaterThan(120);
   expect(slowest, 'without rolling backwards').toBeGreaterThanOrEqual(0);
 });
 
