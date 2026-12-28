@@ -18,7 +18,8 @@
  * left out (RIM_M). Pure.
  */
 import { BoxGrid, Floats, Ints, Keys, Pairs } from './typedTables.js';
-import { CUT_CHANNEL, maskChannelAt, type GroundLayer, type GroundMask } from './groundCell.js';
+import type { GroundLayer, GroundMask } from './groundCell.js';
+import { CUT_CHANNEL, maskChannelAt } from './layerRanks.js';
 
 /** Surfaces this much apart or more are two levels (a deck and the street under it), metres. */
 export const LEVEL_M = 0.5;
@@ -56,7 +57,7 @@ export const JOIN_REACH_M = 3, JOIN_STEP_M = 0.25, JOIN_JUMP_M = 0.08;
 const KERB_RISE_M = 0.16;
 export interface ValidateOptions { mask?: GroundMask | null; /** Nobody sees the ground here: under a building. */ hidden?: (x: number, y: number) => boolean; ends?: readonly DeckEnd[]; /** Rules 2 and 3 alone, told to `onStep`: nothing is totalled; 'holes': only the edges beside nothing. */ edgesOnly?: boolean | 'holes'; /** Every step and open seam without a face, with the stretch of edge it was asked for: what a face needs to close it. */ onStep?: (s: OpenStep) => void; /** Every stretch of edge with nothing drawn beside it, by this cell: a neighbour may draw there (an area belongs whole to one cell). */ onHole?: (x: number, y: number, ox: number, oy: number, len: number, layer: GroundLayer) => void }
 /** The upper edge from (ax, ay, az) to (bx, by, bz), looking out along (ox, oy) at ground on height `below` (NaN: at nothing). */
-export interface OpenStep { layer: GroundLayer; ax: number; ay: number; az: number; bx: number; by: number; bz: number; ox: number; oy: number; below: number; /** A corner of the triangle it belongs to, in its layer's mesh. */ corner: number }
+export interface OpenStep { layer: GroundLayer; ax: number; ay: number; az: number; bx: number; by: number; bz: number; ox: number; oy: number; below: number; /** `below` is the underside of the slab the edge belongs to, with air under it: a face ends there. */ slab?: boolean; /** A corner of the triangle it belongs to, in its layer's mesh. */ corner: number }
 
 type Mesh = { positions: ArrayLike<number>; indices: ArrayLike<number> };
 type Layers = Partial<Record<GroundLayer, Mesh>>;
@@ -128,7 +129,7 @@ function maskEdges(m: GroundMask, rect: readonly [number, number, number, number
 const SPOT_M = 2;
 
 export function validateGround(layers: Layers, rect: readonly [number, number, number, number], { mask = null, hidden = () => false, ends = [], edgesOnly = false, onStep, onHole }: ValidateOptions = {}): Validation {
-  const names = [...GROUND_SURFACES, ...STONES].filter(l => layers[l]?.indices.length), stone = names.map(l => STONES.includes(l)), flat = new TriGrid(names.reduce((s, l) => s + layers[l]!.indices.length / 3, 0)), up = new TriGrid(), upN: number[] = [], flatCorner: number[] = [];
+  const names = [...GROUND_SURFACES, ...STONES].filter(l => layers[l]?.indices.length), stone = names.map(l => STONES.includes(l)), flat = new TriGrid(names.reduce((s, l) => s + layers[l]!.indices.length / 3, 0)), up = new TriGrid(), upN: number[] = [], flatCorner: number[] = [], ceiling: boolean[] = [];
   /** Not drawn here: the shader's water cut. */
   const channel = names.map(l => (mask ? CUT_CHANNEL[l] ?? -1 : -1)), cut = (li: number, x: number, y: number): boolean => channel[li] >= 0 && maskChannelAt(mask!, x, y, channel[li] as 0 | 1) < 0.5;
   const zero = <T>(v: () => T) => Object.fromEntries(FAULT_KINDS.map(k => [k, v()])) as Record<FaultKind, T>;
@@ -154,7 +155,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
       if (len < 1e-7) continue;
       if (Math.abs(nz) < 0.2 * len) { up.add(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], li); upN.push(nx / len, ny / len); }
       else if (li >= 0) {
-        flat.add(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], li); flatCorner.push(ix[t]);
+        flat.add(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], li); flatCorner.push(ix[t]); ceiling.push(nz < 0 && name === 'deckBody');
         if (edgesOnly) continue;
         const slope = Math.hypot(nx, ny) / Math.abs(nz), x = (p[a] + p[b] + p[c]) / 3, y = (p[a + 1] + p[b + 1] + p[c + 1]) / 3, dz = Math.max(p[a + 2], p[b + 2], p[c + 2]) - Math.min(p[a + 2], p[b + 2], p[c + 2]);
         if (slope > CLIFF_SLOPE && dz > 2 * STEP_M && PAVED.has(name) && inside(x, y) && !cut(li, x, y)) report('cliff', len / 2, dz, x, y, name);
@@ -209,24 +210,24 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     let z = lo + slack; for (const [a, b] of spans) if (a <= z + 0.005) z = Math.max(z, b);
     return z >= hi - slack ? 'closed' : turned ? 'turned' : 'open';
   };
-  /** One place on an edge of a surface: what lies past it? */
+  /** One place on an edge of a surface: what lies past it? A slab's underside is a ceiling, seen from below only: it is nobody's neighbour, and its own edge is the foot of the slab's side. */
   const askEdge = (li: number, x: number, y: number, z: number, ox: number, oy: number, len: number, corner: number, za = z, zb = z): void => {
     const name = names[li], X = x + ox * EDGE_OUT_M, Y = y + oy * EDGE_OUT_M, ix = x - ox * EDGE_OUT_M, iy = y - oy * EDGE_OUT_M;
     if (!inside(x, y)) return;
     // Something of the same level beside it: no hole.
-    if (edgesOnly === 'holes') for (const i of flat.at(X, Y)) { const q = flat.z(i, X, Y); if (q < z + LEVEL_M && !cut(flat.layer[i], X, Y)) return; }
+    if (edgesOnly === 'holes') for (const i of flat.at(X, Y)) { if (ceiling[i]) continue; const q = flat.z(i, X, Y); if (q < z + LEVEL_M && !cut(flat.layer[i], X, Y)) return; }
     if (cut(li, ix, iy)) return;
     // Under another surface: not seen.
     for (const i of flat.at(ix, iy)) { if (flat.layer[i] === li) continue; const q = flat.z(i, ix, iy); if (q > z + 0.001 && (name === 'water' || q < z + CRAWL_M) && !cut(flat.layer[i], ix, iy)) return; }
-    let near = NaN, below = -Infinity, bl = -1, nl = -1, over = false;
+    let near = NaN, below = -Infinity, bl = -1, nl = -1, over = false, slab = false;
     for (const i of flat.at(X, Y)) {
-      const q = flat.z(i, X, Y); if (q !== q || cut(flat.layer[i], X, Y)) continue;
+      if (ceiling[i]) continue; const q = flat.z(i, X, Y); if (q !== q || cut(flat.layer[i], X, Y)) continue;
       if (Math.abs(q - z) <= STEP_M) { if (!(Math.abs(q - z) >= Math.abs(near - z))) { near = q; nl = flat.layer[i]; } }
       else if (q > z) { if (name === 'water' || q < z + LEVEL_M) over = true; } else if (q > below) { below = q; bl = flat.layer[i]; }
     }
     // A stone's lip or a drape a finger thick on ground that runs on under it: nothing shows between.
     if (near === near && Math.abs(near - z) >= SEAM_M && flat.at(ix, iy).some(i => flat.layer[i] !== li && Math.abs(flat.z(i, ix, iy) - near) < 0.01)) return;
-    const open = (lo: number): void => onStep?.({ layer: name, ax: x + oy * len / 2, ay: y - ox * len / 2, az: za, bx: x - oy * len / 2, by: y + ox * len / 2, bz: zb, ox, oy, below: lo, corner });
+    const open = (lo: number): void => onStep?.({ layer: name, ax: x + oy * len / 2, ay: y - ox * len / 2, az: za, bx: x - oy * len / 2, by: y + ox * len / 2, bz: zb, ox, oy, below: lo, slab, corner });
     if (near === near && Math.abs(near - z) >= SEAM_M) {
       // The low side of it is asked from above.
       if (near > z || facesAt(x, y, ox, oy, near, z, (z - near) / 3) === 'closed') return;
@@ -238,6 +239,8 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     }
     if (near === near) { report(Math.abs(near - z) >= SEAM_M ? 'seam' : 'weld', len, Math.abs(near - z), x, y, name < names[nl] ? `${name}/${names[nl]}` : `${names[nl]}/${name}`); return; }
     if (over) return; // The low side of a step: asked from above.
+    // The side of a slab reaches its own underside, not the ground metres below it.
+    for (const i of flat.at(ix, iy)) if (ceiling[i]) { const q = flat.z(i, ix, iy); if (q < z - STEP_M && q > below) { below = q; bl = flat.layer[i]; slab = true; } }
     if (below === -Infinity) { if (facesAt(x, y, ox, oy, z - 3 * STEP_M, z) !== 'closed') { open(NaN); report('hole', len, 0, x, y, name); onHole?.(x, y, ox, oy, len, name); } return; }
     const face = facesAt(x, y, ox, oy, below, z);
     if (face !== 'closed') open(below);
@@ -268,7 +271,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     for (let t = 0; t < ix.length; t += 3) {
       const s = turn(p, id, ix[t], ix[t + 1], ix[t + 2]);
       // An upright face's own edge is no end of the ground: it only closes the edge of the flat piece it shares it with.
-      if (!s) continue;
+      if (!s || s < 0 && name === 'deckBody') continue;
       for (let e = 0; e < 3; e++) {
         const ia = id[ix[t + e]], ib = id[ix[t + (e + 1) % 3]], v = shared.value[edgeAt(ia, ib)];
         if ((ia < ib) === s > 0 ? v >= BACK : v % BACK > 0) continue;
@@ -276,7 +279,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
         if (l < 0.01) continue;
         // Outside is the side the third corner is not on.
         const side = Math.sign(dx * (p[c + 1] - p[a + 1]) - dy * (p[c] - p[a])) || 1, ox = side * dy / l, oy = -side * dx / l, n = Math.max(1, Math.round(l / EDGE_STEP_M)), len = l / n;
-        for (let k = 0; k < n; k++) { const f = (k + 0.5) / n; const dz = (p[b + 2] - p[a + 2]) / n / 2 * -side; askEdge(li, p[a] + dx * f, p[a + 1] + dy * f, p[a + 2] + (p[b + 2] - p[a + 2]) * f, ox, oy, len, a / 3, p[a + 2] + (p[b + 2] - p[a + 2]) * f - dz, p[a + 2] + (p[b + 2] - p[a + 2]) * f + dz); }
+        for (let k = 0; k < n; k++) { const f = (k + 0.5) / n; const dz = (p[b + 2] - p[a + 2]) / n / 2 * side; askEdge(li, p[a] + dx * f, p[a + 1] + dy * f, p[a + 2] + (p[b + 2] - p[a + 2]) * f, ox, oy, len, a / 3, p[a + 2] + (p[b + 2] - p[a + 2]) * f - dz, p[a + 2] + (p[b + 2] - p[a + 2]) * f + dz); }
       }
     }
   });

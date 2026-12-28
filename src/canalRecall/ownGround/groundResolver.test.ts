@@ -54,3 +54,16 @@ test('a road that dives under the end of a deck does not open the deck\'s top th
   assert.ok(Math.abs(area(top.deckTop) - 44) < 0.5, `the top from the brink to its end: ${area(top.deckTop)}`);
   assert.ok(Math.abs(area(top.asphalt) - 242) < 0.5, `the road as far as it lies on the deck: ${area(top.asphalt)}`);
 });
+test('the side of a slab stops at its underside: no wall down to the street it crosses', () => {
+  const under = pad(5, 5, 15, 15, 3); under.indices = Uint32Array.from([0, 2, 1, 0, 3, 2]);
+  const top = pad(5, 5, 15, 15, 4), slab: PackedMesh = { ...top, positions: Float32Array.from([...top.positions, ...under.positions]), normals: Float32Array.from([...top.normals, ...under.normals]), uvs: Float32Array.from([...top.uvs, ...under.uvs]), indices: Uint32Array.from([...top.indices, ...[...under.indices].map(i => i + 4)]) };
+  const l = wholeGround({ klinker: pad(-1, -1, 21, 21, 0), deckBody: slab }, RECT, null), p = l.deckBody!.positions;
+  let low = Infinity; for (let i = 2; i < p.length; i += 3) low = Math.min(low, p[i]);
+  assert.ok(Math.abs(low - 3) < 1e-6, `the lowest point is the slab's own: ${low}`);
+  assert.deepEqual(faults(l), {});
+});
+test('a face under a sloping edge slopes with it', () => {
+  const l = wholeGround({ land: pad(-1, -1, 21, 21, 0), paving: pad(5, 5, 15, 15, 0.1, 0.4) }, RECT, null), p = l.paving!.positions;
+  assert.deepEqual(faults(l), {});
+  for (let i = 0; i < p.length; i += 3) assert.ok(p[i + 2] < 0.1 + (p[i] - 5) * 0.03 + 0.005, 'no face stands out over the pavement');
+});

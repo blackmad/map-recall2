@@ -16,8 +16,8 @@
  */
 import Delaunator from 'delaunator';
 import Constrainautor from '@kninnug/constrainautor';
-import { DRAW_RANK, type GroundLayer, type GroundMask, type PackedMesh } from './groundCell.js';
-import { SURFACE_RANK } from './groundAudit.js';
+import type { GroundLayer, GroundMask, PackedMesh } from './groundCell.js';
+import { DRAW_RANK, SURFACE_RANK } from './layerRanks.js';
 import { BoxGrid, Floats, Ints, Keys, Pairs, Singles } from './typedTables.js';
 import { GROUND_SURFACES, LEVEL_M, TriGrid, validateGround, type OpenStep, type ValidateOptions } from './groundValidator.js';
 
@@ -321,6 +321,11 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
 
 /** A face hangs this far below what it stands on, metres: relief between two asked places does not open its foot. */
 const FACE_FOOT_M = 0.04;
+/** How far a face hangs under its edge comes in steps, metres: faces side by side then share their feet, and the packed file (finishedCell.ts) guesses them. The rest of a face is under the ground. */
+const DROPS_M = [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.75, 1], DROP_STEP_M = 0.5;
+const dropOf = (m: number): number => DROPS_M.find(d => d >= m) ?? Math.ceil(m / DROP_STEP_M) * DROP_STEP_M;
+/** Stretches of one edge whose ground differs less than this get one face, metres. */
+const FACE_RELIEF_M = 0.15;
 /** Steeper than this (one in three), by more than a hand, a road over a deck's end is no road but the side of a step. */
 const DIVE_SLOPE = 0.3, DIVE_M = 0.15;
 /** A slit between two surfaces up to this wide is filled by its rim, metres; a wider one is a hole with a cause of its own. */
@@ -331,7 +336,7 @@ const SLIT_LAP_M = 0.03, SLIT_UNDER_M = 0.002;
 export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], o: Pick<ValidateOptions, 'mask'>, what: 'slits' | 'all' = 'all'): { layers: Partial<Record<GroundLayer, PackedMesh>>; faces: number } {
   /** Per corner of the edge: how far out the strip reaches there, and its height. */
   interface Foot { d: number; z: number }
-  const by = new Map<GroundLayer, (OpenStep & { feet?: readonly [Foot, Foot] })[]>(), across = slitFinder(layers); let faces = 0;
+  const by = new Map<GroundLayer, (OpenStep & { feet?: readonly [Foot, Foot]; /** From the edge to the foot of its face. */ drop: number })[]>(), across = slitFinder(layers); let faces = 0;
   const foot = (x: number, y: number, z: number, s: OpenStep): Foot | null => { const q = across(x, y, z, s.ox, s.oy); return q && { d: q.d + SLIT_LAP_M, z: q.z - SLIT_UNDER_M }; };
   validateGround(layers, rect, { mask: o.mask, edgesOnly: what === 'slits' ? 'holes' : true, onStep: s => {
     if (s.below === s.below) { if (what === 'slits') return; push(s); return; }
@@ -339,25 +344,25 @@ export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rec
     const m = foot((s.ax + s.bx) / 2, (s.ay + s.by) / 2, (s.az + s.bz) / 2, s); if (m) push({ ...s, feet: [foot(s.ax, s.ay, s.az, s) ?? m, foot(s.bx, s.by, s.bz, s) ?? m] });
   } });
   function push(s: OpenStep & { feet?: readonly [Foot, Foot] }): void {
-    faces++; const l = by.get(s.layer); if (!l) { by.set(s.layer, [{ ...s }]); return; }
+    faces++; const l = by.get(s.layer), drop = Math.max(s.az, s.bz) - s.below; if (!l) { by.set(s.layer, [{ ...s, drop }]); return; }
     // The next stretch of the same edge over the same ground: one face.
     const p = l[l.length - 1];
-    if (!s.feet && !p.feet && p.corner === s.corner && p.ox === s.ox && p.oy === s.oy && Math.abs(p.below - s.below) < FACE_FOOT_M / 2) {
+    if (!s.feet && !p.feet && p.corner === s.corner && p.ox === s.ox && p.oy === s.oy && !p.slab === !s.slab && Math.abs(p.drop - drop) < (s.slab ? FACE_FOOT_M / 2 : FACE_RELIEF_M)) {
       const on = Math.abs(p.bx - s.ax) + Math.abs(p.by - s.ay) < 1e-4, back = !on && Math.abs(p.ax - s.bx) + Math.abs(p.ay - s.by) < 1e-4;
       if (on) { p.bx = s.bx; p.by = s.by; p.bz = s.bz; } else if (back) { p.ax = s.ax; p.ay = s.ay; p.az = s.az; }
-      if (on || back) { p.below = Math.min(p.below, s.below); return; }
+      if (on || back) { p.drop = Math.max(p.drop, drop); return; }
     }
-    l.push({ ...s });
+    l.push({ ...s, drop });
   }
   const out = { ...layers };
   for (const [name, list] of by) {
     const m = layers[name]!, n = m.positions.length / 3, add = list.length * 4, grow = <T extends Float32Array | Uint8Array>(a: T, size: number): T => { const b = new (a.constructor as new (n: number) => T)(a.length + add * size); b.set(a); return b; };
     const positions = grow(m.positions, 3), normals = grow(m.normals, 3), uvs = grow(m.uvs, 2), colors = m.colors && grow(m.colors, 3), lookN = m.look ? m.look.length / n : 0, look = m.look && grow(m.look, lookN), indices = new Uint32Array(m.indices.length + list.length * 6); indices.set(m.indices);
     list.forEach((s, i) => {
-      const v = n + i * 4, foot = s.below - FACE_FOOT_M, [A, B] = s.feet ?? [{ d: 0, z: foot }, { d: 0, z: foot }], len = Math.hypot(s.bx - s.ax, s.by - s.ay), c = s.corner;
+      const v = n + i * 4, drop = s.slab ? s.drop : dropOf(s.drop + FACE_FOOT_M), [A, B] = s.feet ?? [{ d: 0, z: s.az - drop }, { d: 0, z: s.bz - drop }], len = Math.hypot(s.bx - s.ax, s.by - s.ay), c = s.corner;
       positions.set([s.ax, s.ay, s.az, s.bx, s.by, s.bz, s.bx + s.ox * B.d, s.by + s.oy * B.d, B.z, s.ax + s.ox * A.d, s.ay + s.oy * A.d, A.z], v * 3);
       for (let k = 0; k < 4; k++) {
-        normals.set(s.feet ? [0, 0, 1] : [s.ox, s.oy, 0], (v + k) * 3); uvs.set([m.uvs[c * 2] + (k === 1 || k === 2 ? len : 0), m.uvs[c * 2 + 1] + (k > 1 ? (s.feet ? A.d : s.az - foot) : 0)], (v + k) * 2);
+        normals.set(s.feet ? [0, 0, 1] : [s.ox, s.oy, 0], (v + k) * 3); uvs.set([m.uvs[c * 2] + (k === 1 || k === 2 ? len : 0), m.uvs[c * 2 + 1] + (k > 1 ? (s.feet ? A.d : drop) : 0)], (v + k) * 2);
         if (colors) for (let q = 0; q < 3; q++) colors[(v + k) * 3 + q] = m.colors![c * 3 + q];
         if (look) for (let q = 0; q < lookN; q++) look[(v + k) * lookN + q] = m.look![c * lookN + q];
       }

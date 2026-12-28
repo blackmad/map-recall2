@@ -80,9 +80,13 @@ let ready: Promise<void> | null = null;
 let paving: PavingLooks | null = null;
 /** The paint round the parking bays (init `bayLines`, paving/bayLines.ts). */
 let bays: BayLines | null = null;
+/** For scripts/own-ground/build-finished-ground.ts, which runs this worker in its own process: is given each cell before its looks are written, with what those are written from, and answers the cell to go on with. */
+export const offline: { cell?(cell: BuiltCell, looks: unknown): BuiltCell | Promise<BuiltCell> } = {};
 async function withLooks(cell: BuiltCell, roads: { surfaces: readonly unknown[] } | null | undefined): Promise<BuiltCell> {
-  if (!paving || !roads) return cell;
-  const surfaces = decodeRoadCell(roads as RoadCell).surfaces, layers = applyLooks(cell.layers, surfaces, await paving.of(cell.key, surfaces), kerbEndTones());
+  const surfaces = paving && roads ? decodeRoadCell(roads as RoadCell).surfaces : null, looks = surfaces && await paving!.of(cell.key, surfaces);
+  if (offline.cell) cell = await offline.cell(cell, looks && [surfaces, [...looks], kerbEndTones()]);
+  if (!looks) return cell;
+  const layers = applyLooks(cell.layers, surfaces, looks, kerbEndTones());
   return layers === cell.layers ? cell : { ...cell, layers };
 }
 let colours: FarColours | undefined;
