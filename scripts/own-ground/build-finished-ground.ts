@@ -4,7 +4,7 @@
 //
 //   npx tsx scripts/own-ground/build-finished-ground.ts --cells=0_0,0_1             # both distances, desktop detail
 //   npx tsx scripts/own-ground/build-finished-ground.ts --near=0_0 --reach=2       # the cells within two of 0_0
-//   ... --lods=0 --details=full,touch --query='bayLines=0' --trials='{"groundWhole":true}' --jobs=3 --check
+//   ... --lods=0 --details=full,touch --query='bayLines=0' --trials='{"drapeSeal":false}' --jobs=3 --check
 //
 //   ... --all                                                                      # the whole city
 //
