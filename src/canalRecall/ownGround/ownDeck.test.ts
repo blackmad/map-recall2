@@ -41,3 +41,11 @@ test('the slab of a low bridge does not climb on to the high one past its end, a
   const h = ownSlabHeight(ring, (x, y) => (y > 31 && y < 40 ? 3.9 : ground(x, y)), ground);
   assert.deepEqual([h(1, 10), h(1, 35), h(1, 70)], [0.3, 0.3, 3]);
 });
+
+test('a deck that comes down to the street at a declared end is the road\'s own, however little of it was measured (IJdoornlaan, OSM 324836075)', () => {
+  const { deck, surface, without } = highBridge(), p = rect(18, -40, 21, 12);
+  assert.equal(foreignDecks(surface.decks, p.flat, p.tris, without).size, 1);
+  const landed = (landing: [number, number]) => { (deck.profile as { landing?: [number, number] }).landing = landing; return foreignDecks(surface.decks, p.flat, p.tris, without).size; };
+  assert.equal(landed([0, 18]), 0, 'the piece lies where the deck comes down');
+  assert.equal(landed([0, 7]), 1, 'the line is 12 m further on');
+});

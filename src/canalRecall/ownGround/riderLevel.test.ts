@@ -33,6 +33,17 @@ test('a rider turning under a bridge stays under it, and one riding onto it clim
   assert.ok(over.at(-1)!.z - over[0].z > 2, 'and climbs to it');
 });
 
+// The mouth of a cycle tunnel beside a bridge (Stationsplein, Weesp): its rim lies 0.35 m under the deck, and counted as the bridge's own level.
+test('a rider coming out of a tunnel right beside a bridge goes under it', { timeout: 120_000 }, async () => {
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true });
+  await store.init();
+  const surface = store.surface, at = (lng: number, lat: number) => toLocal(lng, lat) as V;
+  await store.cellInput(store.cellAt(...at(5.045589, 52.311025)), 0);
+  const ride = (a: V, b: V) => { const level = new RiderLevel(), l = Math.hypot(b[0] - a[0], b[1] - a[1]), dir: V = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], z: number[] = []; for (let s = 0; s < l; s += 0.25) { const x = a[0] + dir[0] * s, y = a[1] + dir[1] * s, h = level.heightFn(surface, x, y, dir, [])(x, y); level.settle(x, y, h); z.push(h); } return z; };
+  const tunnel = at(5.045676, 52.311084), past = at(5.045512, 52.310973);
+  for (const z of [ride(tunnel, past), ride(past, tunnel)]) assert.ok(Math.max(...z) - Math.min(...z) < 0.3, `level all the way: ${Math.min(...z).toFixed(2)} to ${Math.max(...z).toFixed(2)}`);
+});
+
 test('a way over or under the rider is not on his level; an unknown height is', () => {
   assert.equal(sameLevel(4.1, -0.3), false);
   assert.equal(sameLevel(WAY_STEP_M - 0.1, 0), true);

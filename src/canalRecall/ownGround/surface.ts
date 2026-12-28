@@ -27,6 +27,8 @@ export type HeightFn = (x: number, y: number) => number;
 
 /** Lateral blend from a deck edge back to the ground, metres. */
 export const DECK_BLEND_M = 0.75;
+/** A deck's box, and its weight with it, runs this far past its measured end, metres. */
+const MEASURED_PAST_M = 2.75;
 /**
  * Beside a way deck's bank-climb ranges (DeckProfile.banks, wayDecks.ts BANK_CLIMB_MAX_M, lane crossing-grade
  * 2026-11-14) the surface falls from the deck's edge to the relief as an embankment's side: over (deck top - relief) /
@@ -37,6 +39,8 @@ export const DECK_BLEND_M = 0.75;
 export const BANK_SIDE_GRADE = 0.5, BANK_SIDE_MAX_M = 8;
 /** holeCarry's lateral column spacing and the carried stretch's padding along the deck, metres (bridgeGaps.ts holeCarry). */
 export const HOLE_CARRY_COL_M = 1, HOLE_CARRY_PAD_M = 1;
+/** Two lanes beside each other whose ends lie farther apart than this, metres, are no one slanted edge. */
+const CARRY_SLANT_M = 4;
 /** Longitudinal ease from the relief onto the deck at each deck end, metres. */
 export const DECK_EASE_M = 2.5;
 /**
@@ -57,6 +61,8 @@ const DECK_EASE_MAX_M = 6;
  * RAMP_GRADE, never over the measured height, to where it meets the ground.
  */
 export const RAMP_GRADE = 0.1;
+/** Past a declared end's line the ground takes over from the deck over this length, metres (DeckProfile.landing). */
+export const LANDING_TAIL_M = 3;
 /** An end less than this over the ground beside it needs no ramp; a ramp ends within RAMP_MEET_M of the ground (m). */
 export const RAMP_MIN_JUMP_M = 0.1, RAMP_MEET_M = 0.02;
 /** The most of a ramp's length its inside edge may lose in a bend (rampCrowding). */
@@ -253,6 +259,8 @@ export class GroundSurface {
   floorDrop?: (x: number, y: number) => number;
   /** Beside the step where an embankment raised to its bridge ends (embankment.ts embankmentFront). */
   nearFront?: (x: number, y: number) => boolean;
+  /** Beside a deck's declared end (stackDecks.ts deckEndsNear): AHN's hole under the bridge ends there, and the 5 m land grid would smear it over the road. */
+  nearEnd?: (x: number, y: number) => number;
 
   /** The measured relief alone (no decks, no tunnel cuts), scene z. */
   relief = (x: number, y: number): number => {
@@ -515,6 +523,8 @@ export class GroundSurface {
     if (holdEnd) ease[1] = 1e-6;
     // Nor where an embankment is raised to the bridge (embankment.ts): the ground under the last metres of the deck is the street below.
     if (this.nearFront && profile.family === 'dry-way-deck' && !profile.registered) for (const i of [0, 1] as const) { const p = GroundSurface.at(profile, span[i]); if (this.nearFront(p.x, p.y)) ease[i] = 1e-6; }
+    // A declared end: whole up to its line, and only past it, where the ground is sound, down onto that.
+    for (const i of [0, 1] as const) if (profile.landing?.[i]) ease[i] = LANDING_TAIL_M;
     for (let i = 0; i < n; i++) {
       const s = profile.s[i];
       if ((holdStart && i === 0) || (holdEnd && i === n - 1)) { z[i] = GroundSurface.deckZ(profile, ends, s); continue; }
@@ -590,11 +600,11 @@ export class GroundSurface {
   }
 
   /** The deck's riding top at a located point (x, y) whose own ground is `g`, before the blend beside it. */
-  topAt(deck: DeckSurface, at: { z: number; s: number; own: number }, x: number, y: number, g: number): number {
+  topAt(deck: DeckSurface, at: { z: number; s: number; own: number; lean?: number }, x: number, y: number, g: number): number {
     const e = GroundSurface.easeWeight(at.s, deck.span, deck.ease);
     // The ease toward each deck end uses this point's own relief, so the deck corners meet sloping ground as exactly
     // as the centreline does; the first metres of a ramp lean with the street they start on (DeckSurface.foot).
-    let top = e >= 1 ? at.z : GroundSurface.deckZ(deck.profile, deck.ends, at.s);
+    let top = e >= 1 ? at.z : GroundSurface.deckZ(deck.profile, deck.ends, at.s) + (at.lean ?? 0);
     const f = at.own > 0 ? deck.foot!.at[at.s < (deck.span[0] + deck.span[1]) / 2 ? 0 : 1] : null;
     if (f) {
       const v = (x - f[0]) * f[2] + (y - f[1]) * f[3];
@@ -656,7 +666,7 @@ export class GroundSurface {
   }
 
   /** Where (x, y) sits relative to a deck: station index/fraction, lateral distance, deck z there. */
-  static locate(deck: DeckSurface, x: number, y: number): { d: number; z: number; halfWidth: number; s: number; lateral: number; own: number } {
+  static locate(deck: DeckSurface, x: number, y: number): { d: number; z: number; halfWidth: number; s: number; lateral: number; own: number; lean: number } {
     const p = deck.profile, n = p.x.length;
     let best = Infinity, bi = 0, bt = 0, known = -1;
     for (let k = 0; k < FOUND; k++) if (foundX[k] === x && foundY[k] === y && foundIn[k] === p.x) { known = k; break; }
@@ -710,7 +720,12 @@ export class GroundSurface {
     }
     // Only the deck span lifts the surface; the approaches are relief.
     const off = (s <= deck.span[0] && !(p.heldEnds?.[0] && p.joinedEnds?.[0] && GroundSurface.onHeldEnd(p, 0, x, y))) || (s >= deck.span[1] && !(p.heldEnds?.[1] && p.joinedEnds?.[1] && GroundSurface.onHeldEnd(p, 1, x, y)));
-    return { d: off ? Infinity : Math.sqrt(best), z: lerp(deck.z), halfWidth, s, lateral: Math.sqrt(best), own: deck.foot ? lerp(deck.foot.own) : 0 };
+    let lean = 0;
+    if (p.leans) {
+      const j = Math.min(n - 1, bi + 1), side = (p.x[j] - p.x[bi]) * (y - p.y[bi]) - (p.y[j] - p.y[bi]) * (x - p.x[bi]) >= 0 ? p.leans.left : p.leans.right, z = lerp(side.z);
+      if (z) lean = z * Math.min(1, Math.sqrt(best) / Math.max(0.5, lerp(side.d)));
+    }
+    return { d: off ? Infinity : Math.sqrt(best), z: lerp(deck.z) + lean, halfWidth, s, lateral: Math.sqrt(best), own: deck.foot ? lerp(deck.foot.own) : 0, lean };
   }
 
   /** Is any measured deck's padded box bucketed over this box (deckSideFine's gate, roadSurfaces.ts)? Reads the same buckets as deckWeight. */
@@ -759,8 +774,14 @@ export class GroundSurface {
     const a = Math.max(0, lo - 1), b = Math.min(n - 1, lo + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
     // Signed lateral (left positive, as holeCarry's columns).
     const t = (dx * (y - p.y[lo]) - dy * (x - p.x[lo])) / l, m = (c.cols.length - 1) >> 1;
-    const k = Math.max(0, Math.min(c.cols.length - 1, Math.round(t / HOLE_CARRY_COL_M) + m));
-    return !(s <= c.lo[k] + HOLE_CARRY_PAD_M || s >= c.hi[k] - HOLE_CARRY_PAD_M);
+    const lane = t / HOLE_CARRY_COL_M + m, k = Math.max(0, Math.min(c.cols.length - 1, Math.round(lane)));
+    // On a slanted end a lane stepped a metre at a time: one side of it stood over the footway below (52.379472, 4.844330), the other fell short.
+    const at = (v: Float64Array, edge?: Uint8Array, part?: Float64Array) => {
+      const w = part?.[k] ?? 0; if (w && Math.abs(lane - (k + Math.sign(w))) <= Math.abs(w)) return v[k + Math.sign(w)];
+      const a = Math.floor(lane), b = a + 1;
+      return edge && a >= 0 && b < v.length && edge[a] && edge[b] && Math.abs(v[b] - v[a]) < CARRY_SLANT_M ? v[a] + (v[b] - v[a]) * (lane - a) : v[k];
+    };
+    return !(s <= at(c.lo, c.edgeLo, c.partLo) + HOLE_CARRY_PAD_M || s >= at(c.hi, c.edgeHi, c.partHi) - HOLE_CARRY_PAD_M);
   }
 
   /** Riding-surface z less the decks over the rider's head (riderLevel.ts); `along`: the covered passage he rides in. */
@@ -792,14 +813,29 @@ export class GroundSurface {
     return dir[0] * (dx / l) + dir[1] * (dy / l);
   }
 
+  /**
+   * The ground right beside a deck for the street that passes under it: on the tunnel's floor where one's mouth lies there, not on its rim
+   * (the cycle tunnel at 52.311025, 5.045589). `over`: the decks over a rider's head; under those the floor counts wherever it lies.
+   */
+  groundBeside(x: number, y: number, g = this.ground(x, y), over?: ReadonlySet<DeckSurface>): number {
+    const floor = this.cutFloor(x, y); if (!(floor < g)) return g;
+    for (const d of this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M))) ?? []) {
+      const at = GroundSurface.locate(d, x, y);
+      if (at.d - at.halfWidth >= DECK_BLEND_M) continue;
+      if (over ? !over.has(d) : at.d < at.halfWidth || !GroundSurface.inUnderStreets(d, at.s, x, y)) return g;
+    }
+    return floor;
+  }
+
   private lifted(x: number, y: number, skipUnder: boolean, heading?: Vec2, over?: ReadonlySet<DeckSurface>): number {
-    const g = this.ground(x, y);
+    let g = this.ground(x, y);
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     // In a tunnel cut's strip the floor, unless a deck crosses over it (a street bridged over a ramp keeps its deck).
     if (this.cutBuckets.size && !(list && this.deckWeight(x, y) > 0)) { const floor = heading ? this.passageFloor(x, y, heading) : this.cutFloor(x, y); if (floor === floor) return floor; }
     // Under a deck (the street over a covered passage drawn as a way deck: Cornelis Lelylaan, IJdoornlaan) a rider
     // heading along a covered passage still rides its floor (lane covered-passages 2026-12-18); across, the deck.
     else if (this.cutBuckets.size && heading) { const floor = this.passageFloor(x, y, heading, true); if (floor === floor) return floor; }
+    else if (skipUnder || over) g = this.groundBeside(x, y, g, over);
     if (!list) return g;
     let z = g;
     for (const deck of list) {
@@ -875,10 +911,15 @@ export class GroundSurface {
   gridWeight = (x: number, y: number): number => this.weight(x, y, undefined, false, true);
   /** gridWeight without the decks' hole ranges (streetHeight). */
   streetGridWeight = (x: number, y: number): number => this.weight(x, y, undefined, true, true);
+  /**
+   * deckWeight of the decks as measured, without the stretch to a declared end (DeckProfile.landing): whether a raised piece of the
+   * survey over ground pieces has a deck to lie on. With that stretch counted, raised paving beside a bridge's end was drawn on the street (52.338185, 4.841257).
+   */
+  measuredDeckWeight = (x: number, y: number): number => this.weight(x, y, undefined, false, false, true);
   /** deckWeight without the decks' hole ranges (streetHeight). */
   streetDeckWeight = (x: number, y: number): number => this.weight(x, y, undefined, true);
 
-  private weight(x: number, y: number, family: string | undefined, skipUnder: boolean, eased = false): number {
+  private weight(x: number, y: number, family: string | undefined, skipUnder: boolean, eased = false, measured = false): number {
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     if (!list) return 0;
     let best = 0;
@@ -892,7 +933,9 @@ export class GroundSurface {
       // Beside a bank climb the weight falls over the embankment's side (blendAt), as the surface does.
       // On the deck's own width it is whole and past the widest side nothing, whatever the slope: the relief is dear to ask.
       // Past an end the station stays the end's, which a held end does not ease.
-      const beside = at.lateral - at.halfWidth, whole = eased ? (at.d === Infinity ? 0 : GroundSurface.easeWeight(at.s, deck.span, deck.ease)) : 1;
+      const past = measured && p.landing ? Math.max(0, p.landing[0] - at.s, at.s - p.s[p.s.length - 1] + p.landing[1]) : 0;
+      if (past > MEASURED_PAST_M) continue;
+      const beside = (past ? Math.hypot(at.lateral, past) : at.lateral) - at.halfWidth, whole = eased ? (at.d === Infinity ? 0 : GroundSurface.easeWeight(at.s, deck.span, deck.ease)) : 1;
       if (beside >= BANK_SIDE_MAX_M || whole <= best) continue;
       if (beside <= 0) { best = whole; continue; }
       const blend = p.banks && (p.ramped || inBank(p, at.s)) ? blendAt(p, at.s, at.z - this.ground(x, y)) : DECK_BLEND_M;
