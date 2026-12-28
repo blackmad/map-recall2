@@ -1,4 +1,3 @@
-// no-draw: it counts what a frame asks for, and the game's own counter (engine/glCounters.ts) sits above the switched-off drawing.
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';

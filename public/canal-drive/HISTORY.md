@@ -11,7 +11,7 @@
 - **A review ride** was a plain ride after a reload (`chainedRun.ts`).
 - **The longest neighbourhood names** ran 8 px past the phone's postcard: the photo gives way (`noticeCards.ts`).
 
-What was wrong in the tests: most looked for houses in `tb.chunks` only, for cards on the canvas instead of the page, or timed the machine. Six picture-makers compare nothing and now run without drawing (`// no-draw:`), about four hours a night; the state shards went from 10 to 16, because `rail-beds` alone loads 200 rides.
+What was wrong in the tests: most looked for houses in `tb.chunks` only, for cards on the canvas instead of the page, or timed the machine. Six specs that read no pixel of the city, four of them picture-makers, now run without drawing (`// no-draw:`), about four hours a night; the state shards went from 10 to 16, because `rail-beds` alone loads 200 rides.
 
 - **Measures that changed** (each says why in its spec): the free-ride card must stay clear of the bike instead of under 190 px, because it may grow since 27 December; on a phone, which looks from above, the boat keeps scale 1.25 and the ferry 1 at every zoom and must stand over 18 px tall, a landmark's question is read from 40 m, and a ride's names need testing, not hiding; `context-restore` gives the second load as long as the first one took; `mobile-overlays` reads a swing as largest minus smallest.
 - A phone's hint to set off is a card like the others: no name is placed under it. A test that needs a name mid-screen turns the hint off first.
