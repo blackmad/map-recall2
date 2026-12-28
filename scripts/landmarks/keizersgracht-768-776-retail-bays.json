@@ -1,0 +1,23 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "keizersgracht-768-776",
+ "bays": [
+  {
+   "pandId": "0363100012178788",
+   "a": [
+    4.89879353,
+    52.36366595
+   ],
+   "b": [
+    4.89877397,
+    52.36366199
+   ],
+   "y0": 0.55,
+   "y1": 2.4,
+   "depthM": 4,
+   "paint": "#d3d2cc",
+   "signs": {},
+   "door": false
+  }
+ ]
+}

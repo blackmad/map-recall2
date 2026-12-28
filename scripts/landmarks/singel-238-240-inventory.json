@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-238-240",
+ "pand": "0363100012177522",
+ "brief": "scripts/landmarks/singel-238-240-brief.md",
+ "signature": [
+  "k238-gable",
+  "k240-pui",
+  "k240-sweep"
+ ],
+ "walls": [
+  {
+   "tag": "w01-189",
+   "bearing": 189,
+   "lengthM": 12.2,
+   "centre": [
+    4.8883865,
+    52.3733985
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002045_pano_0001_003087",
+   "capturedAt": "2021-03-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "k240-sweep",
+     "kind": "crest",
+     "where": "wall sweeping up to the front, hoist dormer",
+     "approxSizeM": [
+      13,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_003087",
+     "how": "poly, slabs"
+    },
+    {
+     "id": "k240-figure",
+     "kind": "sculpture",
+     "where": "small carved figure on the wall",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002045_pano_0001_003087",
+     "how": "crest vase on a bracket"
+    },
+    {
+     "id": "rockland",
+     "kind": "sign",
+     "where": "red letters of the cafe in the cellar",
+     "approxSizeM": [
+      2.6,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002045_pano_0001_003087",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's name"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 8.2,
+   "centre": [
+    4.888507,
+    52.373434
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00716",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k238-gable",
+     "kind": "crest",
+     "where": "238: bell gable with garlands and white claws",
+     "approxSizeM": [
+      6,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_003140",
+     "how": "swept gable, garland, crest"
+    },
+    {
+     "id": "k238-hoist",
+     "kind": "other",
+     "where": "238: hoist doors in one white frame over two storeys",
+     "approxSizeM": [
+      1.5,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_003140",
+     "how": "windows, slabs"
+    },
+    {
+     "id": "k240-lijst",
+     "kind": "crest",
+     "where": "240: high white lijst with lying attic lights",
+     "approxSizeM": [
+      5.6,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_003140",
+     "how": "longBand"
+    },
+    {
+     "id": "k240-pui",
+     "kind": "other",
+     "where": "240: hardstone shop front round the corner",
+     "approxSizeM": [
+      5.6,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001050_pano_0000_000293",
+     "how": "slabs, windows"
+    },
+    {
+     "id": "k240-sign",
+     "kind": "sign",
+     "where": "240: red window lettering of the massage shop",
+     "approxSizeM": [
+      1.5,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001050_pano_0000_000293",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's window lettering"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

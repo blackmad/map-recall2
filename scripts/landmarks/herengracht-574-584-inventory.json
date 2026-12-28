@@ -1,0 +1,299 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-574-584",
+ "pand": "0363100012171414",
+ "brief": "scripts/landmarks/herengracht-574-584-brief.md",
+ "signature": [
+  "h580-door",
+  "h578-parapet",
+  "h574-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 59.8,
+   "centre": [
+    4.8992475,
+    52.3651955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_02108",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "h582-lijst",
+     "kind": "crest",
+     "where": "584 and 582: tall lijst with a small light over each bay",
+     "approxSizeM": [
+      15,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000014",
+     "how": "cornice, slabs"
+    },
+    {
+     "id": "h580-door",
+     "kind": "sculpture",
+     "where": "580: blue stone door bay, two figures",
+     "approxSizeM": [
+      3.6,
+      10
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000016",
+     "how": "slabs, lumps"
+    },
+    {
+     "id": "h580-stoop",
+     "kind": "other",
+     "where": "580: high double stoop",
+     "approxSizeM": [
+      8,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000016",
+     "how": "stoop"
+    },
+    {
+     "id": "h580-balustrade",
+     "kind": "crest",
+     "where": "580: open balustrade",
+     "approxSizeM": [
+      14.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000016",
+     "how": "balustradeRun, urn"
+    },
+    {
+     "id": "ing",
+     "kind": "sign",
+     "where": "580: bank name on the front",
+     "approxSizeM": [
+      1.6,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000631",
+     "skip": {
+      "reason": "temporary",
+      "note": "name of a former tenant"
+     }
+    },
+    {
+     "id": "h578-parapet",
+     "kind": "crest",
+     "where": "578: white parapet arching over the loft light, scrolls on top",
+     "approxSizeM": [
+      7.7,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000630",
+     "how": "poly, volute, leaf"
+    },
+    {
+     "id": "h576-sills",
+     "kind": "other",
+     "where": "576: sills on brackets, canopy",
+     "approxSizeM": [
+      3.7,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000018",
+     "how": "slabs"
+    },
+    {
+     "id": "h574-gable",
+     "kind": "crest",
+     "where": "574: gable with carved sides under a round head",
+     "approxSizeM": [
+      7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000628",
+     "how": "bellGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 14.9,
+   "centre": [
+    4.8991705,
+    52.364898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-163",
+   "bearing": 163,
+   "lengthM": 11.6,
+   "centre": [
+    4.899582,
+    52.3650455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 7.6,
+   "centre": [
+    4.89974,
+    52.3650885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-256",
+   "bearing": 256,
+   "lengthM": 7.6,
+   "centre": [
+    4.8994005,
+    52.365029
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-162",
+   "bearing": 162,
+   "lengthM": 7.5,
+   "centre": [
+    4.8993015,
+    52.3649785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-163",
+   "bearing": 163,
+   "lengthM": 7.5,
+   "centre": [
+    4.8990075,
+    52.36488
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-72",
+   "bearing": 72,
+   "lengthM": 7,
+   "centre": [
+    4.899338,
+    52.365019
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-163",
+   "bearing": 163,
+   "lengthM": 5.9,
+   "centre": [
+    4.899682,
+    52.365113
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w10-73",
+   "bearing": 73,
+   "lengthM": 5.8,
+   "centre": [
+    4.899262,
+    52.364943
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w11-73",
+   "bearing": 73,
+   "lengthM": 5.1,
+   "centre": [
+    4.899652,
+    52.365083
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w12-162",
+   "bearing": 162,
+   "lengthM": 4.7,
+   "centre": [
+    4.8993545,
+    52.3650555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

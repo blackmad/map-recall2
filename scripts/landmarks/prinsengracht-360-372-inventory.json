@@ -1,0 +1,203 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-360-372",
+ "pand": "0363100012168861",
+ "brief": "scripts/landmarks/prinsengracht-360-372-brief.md",
+ "signature": [
+  "towers",
+  "corbel-gable",
+  "warehouse"
+ ],
+ "walls": [
+  {
+   "tag": "w01-95",
+   "bearing": 95,
+   "lengthM": 16.1,
+   "centre": [
+    4.8821885,
+    52.367822
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002979_pano_0012_000123",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "370-372: two salmon brick towers, a glazed stair set back between them",
+     "approxSizeM": [
+      10.6,
+      15.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000902",
+     "how": "slab, windowRail"
+    },
+    {
+     "id": "corbel-gable",
+     "kind": "crest",
+     "where": "366: brick steps with white caps under the tiled gable",
+     "approxSizeM": [
+      6.9,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000904",
+     "how": "poly, slab"
+    },
+    {
+     "id": "warehouse",
+     "kind": "other",
+     "where": "360: spout gable, arched loading doors one over the other",
+     "approxSizeM": [
+      6.7,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000904",
+     "how": "step gable, windowRail"
+    },
+    {
+     "id": "name-366",
+     "kind": "sign",
+     "where": "366: PRINSENRIJK over the shop",
+     "approxSizeM": [
+      2.6,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000904",
+     "how": "letters"
+    }
+   ]
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 11.9,
+   "centre": [
+    4.8821745,
+    52.3676955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-152",
+   "bearing": 152,
+   "lengthM": 11.6,
+   "centre": [
+    4.8821048,
+    52.3677253
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-333",
+   "bearing": 333,
+   "lengthM": 11.6,
+   "centre": [
+    4.8821048,
+    52.3677248
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-243",
+   "bearing": 243,
+   "lengthM": 11.3,
+   "centre": [
+    4.8820065,
+    52.367578
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-242",
+   "bearing": 242,
+   "lengthM": 5.7,
+   "centre": [
+    4.8819626,
+    52.3677885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-94",
+   "bearing": 94,
+   "lengthM": 5,
+   "centre": [
+    4.8821649,
+    52.3675965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-331",
+   "bearing": 331,
+   "lengthM": 4.5,
+   "centre": [
+    4.881991,
+    52.36766
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-332",
+   "bearing": 332,
+   "lengthM": 4.5,
+   "centre": [
+    4.881982,
+    52.3677065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

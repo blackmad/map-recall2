@@ -1,0 +1,35 @@
+{
+ "id": "herengracht-357-361",
+ "name": "Herengracht 357-361",
+ "heightMetres": 17.4,
+ "galleryView": {
+  "yawDeg": -93,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012171892 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012171892 Herengracht 357; 0363100012171891 Herengracht 359; 0363100012176590 Herengracht 361",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#7a3a38",
+  "ochre": "#84685f",
+  "bronze": "#473a38",
+  "pink": "#8d9195"
+ },
+ "attribution": {
+  "title": "Herengracht 357-361",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  5
+ ]
+}

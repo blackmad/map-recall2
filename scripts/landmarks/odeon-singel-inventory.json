@@ -62,7 +62,7 @@
      ],
      "plan": "simplified",
      "seenIn": "commons:Amsterdam_-_Singel_460.JPG (2011)",
-     "how": "concave claw solids with a stone rim; the carved foliage as knobs along the rim and a ring-and-boss volute each side at 21 m"
+     "how": "concave claw solids with carvedClaws() (canal-gables.ts): a rim of carved leaves along the outline and a second row on the face and a ring-and-boss volute each side at 21 m"
     },
     {
      "id": "shoulder-finials",

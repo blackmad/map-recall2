@@ -1,0 +1,40 @@
+{
+ "id": "keizersgracht-307-313",
+ "name": "Keizersgracht 307-313",
+ "heightMetres": 24.6,
+ "galleryView": {
+  "yawDeg": -86,
+  "pitchDeg": 10
+ },
+ "bagYear": 1900,
+ "surveyedSource": "BAG pand 0363100012168587 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012168587 Keizersgracht 307-313 and Wolvenstraat 33",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#a29e95",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#4b4644",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6d5149",
+  "bronze": "#66504a",
+  "pink": "#7f4b41",
+  "greyBrick": "#5f463d",
+  "ochre": "#b9aa8c",
+  "red": "#6a3431",
+  "blue": "#8a552b"
+ },
+ "attribution": {
+  "title": "Keizersgracht 307-313",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  4,
+  94,
+  184
+ ]
+}

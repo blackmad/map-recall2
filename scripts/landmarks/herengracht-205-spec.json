@@ -1,0 +1,34 @@
+{
+ "id": "herengracht-205",
+ "name": "Herengracht 205 and its Singel fronts",
+ "heightMetres": 20,
+ "galleryView": {
+  "yawDeg": 90,
+  "pitchDeg": 10
+ },
+ "bagYear": 1955,
+ "surveyedSource": "BAG pand 0363100012176303 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012176303 Herengracht 205",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "bronze": "#4a5056",
+  "concrete": "#b9ae98",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#4b4642",
+  "glass": "#4e5f68",
+  "pink": "#94503c"
+ },
+ "attribution": {
+  "title": "Herengracht 205 and its Singel fronts",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  11,
+  191,
+  170
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-331-335",
+ "pand": "0363100012171897",
+ "brief": "scripts/landmarks/herengracht-331-335-brief.md",
+ "signature": [
+  "h331-gable",
+  "h333-bands",
+  "h335-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-273",
+   "bearing": 273,
+   "lengthM": 12.9,
+   "centre": [
+    4.8871425,
+    52.369547
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01948",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h331-gable",
+     "kind": "crest",
+     "where": "331: bell gable edged in carved stone with a flame on top",
+     "approxSizeM": [
+      5.9,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0013_000126",
+     "how": "bellGable"
+    },
+    {
+     "id": "h333-bands",
+     "kind": "other",
+     "where": "333: white stone bands and flat arches",
+     "approxSizeM": [
+      4.7,
+      10.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0013_000126",
+     "how": "longBand"
+    },
+    {
+     "id": "h335-door",
+     "kind": "other",
+     "where": "335: double door under a fan light",
+     "approxSizeM": [
+      1.7,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0013_000126",
+     "how": "ringSlab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 10.3,
+   "centre": [
+    4.887222,
+    52.3696005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-95",
+   "bearing": 95,
+   "lengthM": 4.1,
+   "centre": [
+    4.8872575,
+    52.3695015
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

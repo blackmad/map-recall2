@@ -1,0 +1,34 @@
+{
+ "id": "prinsengracht-578-580",
+ "name": "Prinsengracht 578-580",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": 13,
+  "pitchDeg": 10
+ },
+ "bagYear": 1735,
+ "surveyedSource": "BAG pand 0363100012177078 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012177078 Prinsengracht 580; 0363100012177077 Prinsengracht 578",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#59524f",
+  "bronze": "#38383b"
+ },
+ "attribution": {
+  "title": "Prinsengracht 578-580",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  103,
+  283
+ ]
+}

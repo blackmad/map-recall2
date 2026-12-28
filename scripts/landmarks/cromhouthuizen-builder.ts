@@ -3,6 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {local, extrude, frame, onWall, tris, win, type Kit, type V2, type Col} from './church-kit';
 import {slab, poly, put, archBand, type Frame} from './nearbar-kit';
 import {neckGable, type NeckGableSpec} from './neck-gable';
+import {carvedClaws, leaf} from './canal-gables';
 import source from './cromhouthuizen-footprints.json';
 
 /**
@@ -38,17 +39,17 @@ type House = {
 };
 
 const gable = (x0: number, x1: number, axis: number, neckHalf: number, clawTopY: number, corniceY: number, corniceH: number, corniceHalf: number, apexY: number): NeckGableSpec =>
-  ({x0, x1, axis, neckHalf, shoulderY: SHOULDER, clawTopY, corniceY, corniceH, corniceHalf, apexY, thick: 0.5});
+  ({x0, x1, axis, neckHalf, shoulderY: SHOULDER, clawTopY, corniceY, corniceH, corniceHalf, apexY, thick: 0.5, footScroll: false});
 
 /** Per house, measured on the rectified panorama (metres along the front, heights above the pavement). */
 export const HOUSES: House[] = [
-  {id: '370', x0: 0, x1: 5.85, bays: [1.15, 3.0, 4.9], door: 0, gable: gable(0, 5.85, 3.05, 1.05, 18.2, 18.8, 0.5, 1.6, 20.25), ridge: 19.9,
+  {id: '370', x0: 0, x1: 5.85, bays: [1.15, 3.0, 4.9], door: 0, gable: gable(0, 5.85, 3.05, 1.05, 18.72, 18.8, 0.5, 1.6, 20.25), ridge: 19.9,
     neckWin: {y0: 13.95, y1: 15.5, w: 0.95}, topWin: {y0: 16.9, y1: 17.6, w: 0.6}, bars: 'frame', paneCols: 2, relief: false, whiteSash: false},
-  {id: '368', x0: 5.85, x1: 11.9, bays: [6.95, 8.9, 10.85], door: 2, gable: gable(5.85, 11.9, 8.85, 1.05, 18.2, 18.8, 0.5, 1.5, 20.25), ridge: 19.9,
+  {id: '368', x0: 5.85, x1: 11.9, bays: [6.95, 8.9, 10.85], door: 2, gable: gable(5.85, 11.9, 8.85, 1.05, 18.72, 18.8, 0.5, 1.5, 20.25), ridge: 19.9,
     neckWin: {y0: 13.95, y1: 15.6, w: 1.0}, topWin: {y0: 16.9, y1: 17.6, w: 0.6}, bars: 'white', paneCols: 3, relief: true, whiteSash: false},
-  {id: '366', x0: 11.9, x1: 20.0, bays: [13.1, 15.95, 18.8], door: 0, gable: gable(11.9, 20.0, 15.95, 1.85, 17.6, 20.85, 0.7, 2.05, 22.55), ridge: 20.8,
+  {id: '366', x0: 11.9, x1: 20.0, bays: [13.1, 15.95, 18.8], door: 0, gable: gable(11.9, 20.0, 15.95, 1.85, 20.6, 20.85, 0.7, 2.05, 22.55), ridge: 20.8,
     neckWin: {y0: 13.95, y1: 15.6, w: 1.1}, topWin: {y0: 17.7, y1: 18.9, w: 0.8}, bars: 'frame', paneCols: 2, relief: true, whiteSash: false},
-  {id: '364', x0: 20.0, x1: 29.0, bays: [21.6, 24.5, 27.35], door: null, gable: gable(20.0, 29.0, 24.55, 1.55, 19.6, 20.85, 0.7, 2.3, 22.6), ridge: 20.8,
+  {id: '364', x0: 20.0, x1: 29.0, bays: [21.6, 24.5, 27.35], door: null, gable: gable(20.0, 29.0, 24.55, 1.55, 20.7, 20.85, 0.7, 2.3, 22.6), ridge: 20.8,
     neckWin: {y0: 13.95, y1: 16.25, w: 1.6}, topWin: {y0: 17.7, y1: 18.9, w: 0.8}, bars: 'white', paneCols: 3, relief: false, whiteSash: true},
 ];
 
@@ -144,6 +145,7 @@ export function buildCromhouthuizen(_w: number, _d: number, b: BuildingTools) {
   for (const h of HOUSES) {
     const g = h.gable, mid = h.bays[1], sash = h.whiteSash ? 'white' : h.bars;
     neckGable(k, F, g, {wall: 'stone', trim: 'stone'});
+    carvedClaws(k, F, g);
     h.bays.forEach((t, i) => {
       const isDoor = h.door === i, outer = i !== 1;
       // bel-etage: tall sash window, or the door under a leaded transom light
@@ -152,8 +154,12 @@ export function buildCromhouthuizen(_w: number, _d: number, b: BuildingTools) {
         for (const s of [-0.26, 0.26]) S(t + s, Y.door0 + 0.25, 0.4, Y.door1 - Y.door0 - 0.5, 0.09, 'dark'); // raised panels
         S(t, Y.door1 + 0.05, 1.15, 0.2, 0.14, 'white');
         S(t, Y.door1 + 0.25, 1.05, Y.transom1 - Y.door1 - 0.25, 0.06, 'glass');
-        for (const s of [-1, 1]) for (let j = -1; j <= 1; j++) { // leaded lattice: diagonal cames
-          P(new T.BoxGeometry(0.03, 2.1, 0.03).rotateZ(s * 0.62).translate(0, 0, 0.015), t + j * 0.42, Y.door1 + 0.25 + (Y.transom1 - Y.door1 - 0.25) / 2, 0.06, 'frame');
+        const lt = Y.door1 + 0.25, lh = Y.transom1 - lt; // leaded lattice: diagonal cames, each cut at the light's edges
+        for (const e of [-1, 1]) for (let j = -2; j <= 2; j++) {
+          const at = (y: number) => e * (j * 0.4 + (y - lh / 2) * 0.62), cut = [0, lh, ...[-0.5, 0.5].map(x => (x * e - j * 0.4) / 0.62 + lh / 2)].filter(y => y >= -1e-6 && y <= lh + 1e-6 && Math.abs(at(y)) <= 0.5 + 1e-6).sort((p, q) => p - q);
+          if (cut.length < 2 || cut[cut.length - 1] - cut[0] < 0.15) continue;
+          const y0 = cut[0], y1 = cut[cut.length - 1], len = Math.hypot(at(y1) - at(y0), y1 - y0);
+          P(new T.BoxGeometry(0.03, len, 0.03).rotateZ(-Math.atan2(at(y1) - at(y0), y1 - y0)).translate(0, 0, 0.015), t + (at(y0) + at(y1)) / 2, lt + (y0 + y1) / 2, 0.06, 'frame');
         }
         for (const s of [-1, 1]) S(t + s * 0.64, Y.door0, 0.22, Y.transom1 - Y.door0, 0.14, 'white');
         S(t, Y.transom1, 1.5, 0.22, 0.14, 'white');
@@ -196,7 +202,8 @@ export function buildCromhouthuizen(_w: number, _d: number, b: BuildingTools) {
       P(new T.ExtrudeGeometry(pane, {depth: 0.1, bevelEnabled: false, curveSegments: 6}).translate(0, 0, -0.04), t, Y.oculus, 0, 'glass');
       S(t, Y.oculus - 0.38, 0.04, 0.76, 0.1, h.whiteSash ? 'white' : 'frame');
       // carved cartouche: scrolls and leaves around the frame
-      for (const [dx, dy, r] of [[-0.55, 0.3, 0.13], [0.55, 0.3, 0.13], [-0.6, -0.25, 0.12], [0.6, -0.25, 0.12], [0, 0.66, 0.14], [0, -0.66, 0.11]] as const) P(sphere(r, 1, 1, 0.55), t + dx, Y.oculus + dy, 0.03, 'stone');
+      for (let q = 0; q < 10; q++) { const a = (q + 0.5) / 10 * Math.PI * 2, c = Math.cos(a), e = Math.sin(a); leaf(k, F, t + 0.4 * c, Y.oculus + 0.53 * e, 0.34 + 0.08 * (q % 2), 0.24, a + 0.35 * (q % 2 ? 1 : -1), 0.12, 'stone', 0.0, 0.03); }
+      for (const [dx, dy, r] of [[-0.6, 0.42, 0.13], [0.6, 0.42, 0.13], [0, 0.78, 0.15], [0, -0.76, 0.12]] as const) P(sphere(r, 1.2, 1, 0.55), t + dx, Y.oculus + dy, 0.03, 'stone');
     }
     const nw = h.neckWin;
     win(k, F, mid === g.axis ? mid : g.axis, {w: nw.w, y0: nw.y0, y1: nw.y1, head: 'flat', bars: h.whiteSash ? 2 : 1, rowM: h.whiteSash ? 0.45 : 0.8, surround: 'white', bar: sash});

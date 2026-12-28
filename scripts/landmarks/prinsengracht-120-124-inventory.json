@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-120-124",
+ "pand": "0363100012174971",
+ "brief": "scripts/landmarks/prinsengracht-120-124-brief.md",
+ "signature": [
+  "k122-gable",
+  "k120-loft"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 18.9,
+   "centre": [
+    4.883943,
+    52.3762075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-120",
+   "bearing": 120,
+   "lengthM": 12,
+   "centre": [
+    4.884107,
+    52.376213
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01942",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k122-gable",
+     "kind": "crest",
+     "where": "122: bell gable with carved feet, vases and a shell on its head",
+     "approxSizeM": [
+      5.8,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001541_pano_0002_000000",
+     "how": "bellGable, crest"
+    },
+    {
+     "id": "k120-loft",
+     "kind": "crest",
+     "where": "120: loft light under its own small gable",
+     "approxSizeM": [
+      2.4,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001541_pano_0002_000000",
+     "how": "poly, slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

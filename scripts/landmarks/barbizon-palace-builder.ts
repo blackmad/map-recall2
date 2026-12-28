@@ -3,6 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {local, extrude, onWall, tris, win, hipRoof, type Kit, type V2, type Col} from './church-kit';
 import {slab, poly, put, letters, disc, ringSlab, type Frame} from './nearbar-kit';
 import {neckGable, type NeckGableSpec} from './neck-gable';
+import {carvedClaws} from './canal-gables';
 import {addShell, type Surface} from './worship-shell';
 import source from './barbizon-palace-footprints.json';
 
@@ -161,17 +162,17 @@ export function buildBarbizonPalace(_w: number, _d: number, b: BuildingTools) {
       ringSlab(k, F, X(t), 14.25, 0.3, 0.46, 0.14, 'white', -0.04, 14);
       disc(k, F, X(t), 14.25, 0.31, 0.1, 'glass', -0.04);
     }
-    const g: NeckGableSpec = {x0: X(0), x1: X(5.4), axis: X(2.46), neckHalf: W(1.18), shoulderY: 15.2, clawTopY: 17.4, corniceY: 19.35, corniceH: 0.3, corniceHalf: W(1.5), apexY: 19.75, thick: 0.5};
+    const g: NeckGableSpec = {x0: X(0), x1: X(5.4), axis: X(2.46), neckHalf: W(1.18), shoulderY: 15.2, clawTopY: 19.0, corniceY: 19.35, corniceH: 0.3, corniceHalf: W(1.5), apexY: 19.75, thick: 0.5};
     neckGable(k, F, g, {wall: 'brick', trim: 'stone'});
     // white carved claws over the brick claw solids, the segmental crown and the carved cartouche on the neck
     for (const side of [-1, 1] as const) {
       const edge = side < 0 ? g.x0 : g.x1, neck = g.axis + side * g.neckHalf, pts: [number, number][] = [[edge, 15.2]];
-      for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; pts.push([edge + (neck - edge) * Math.sin(a), 15.2 + 2.2 * (1 - Math.cos(a))]); }
+      for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; pts.push([edge + (neck - edge) * Math.sin(a), 15.2 + (g.clawTopY - 15.2) * (1 - Math.cos(a))]); }
       pts.push([neck, 15.2]);
       const ccw = pts.reduce((s2, p, j) => { const q = pts[(j + 1) % pts.length]; return s2 + p[0] * q[1] - q[0] * p[1]; }, 0) > 0;
       poly(k, F, 0, 0, ccw ? pts : pts.reverse(), 0.1, 'stone', -0.04);
-      for (const [dt, dy, r] of [[0.35, 0.6, 0.16], [0.15, 1.3, 0.14], [0.05, 1.9, 0.12]] as const) put(k, F, sphere(r, 1, 1, 0.6), neck - side * dt, 15.2 + dy, 0.06, 'stone');
     }
+    carvedClaws(k, F, g, {size: 0.9, festoon: 0});
     segment(k, F, g.axis, 19.6, W(2.9), 0.6, 0.5, 'stone', -0.45);
     for (const [dt, dy, r, sx] of [[0, 18.6, 0.32, 1.3], [-0.42, 18.25, 0.18, 1], [0.42, 18.25, 0.18, 1], [0, 19.05, 0.2, 1.6], [-0.5, 17.9, 0.13, 1], [0.5, 17.9, 0.13, 1]] as const) put(k, F, sphere(r, sx, 1, 0.5), g.axis + dt, dy, 0.05, 'stone');
     S(2.46, 15.9, 0.75, 1.0, 0.07, 'dark'); // loft door in the neck
@@ -235,11 +236,11 @@ export function buildBarbizonPalace(_w: number, _d: number, b: BuildingTools) {
     S(23.7, 0, 4.0, 0.3, 0.12, 'stone');
     S(23.7, 3.5, 4.1, 0.38, 0.22, 'white');
     windowRows(k, F, [22.45, 23.75, 25.07].map(t => ({t: X(t), w: W(0.85)})), [[4.2, 6.4], [7.05, 8.8], [9.45, 10.95], [11.8, 13.1]], {surround: 'white', bar: 'frame', bars: 1, rowM: 1.0});
-    const g: NeckGableSpec = {x0: X(21.6), x1: X(25.8), axis: X(23.8), neckHalf: W(0.8), shoulderY: 13.6, clawTopY: 15.2, corniceY: 15.75, corniceH: 0.22, corniceHalf: W(0.95), apexY: 16.05, thick: 0.5};
+    const g: NeckGableSpec = {x0: X(21.6), x1: X(25.8), axis: X(23.8), neckHalf: W(0.8), shoulderY: 13.6, clawTopY: 15.65, corniceY: 15.75, corniceH: 0.22, corniceHalf: W(0.95), apexY: 16.05, thick: 0.5};
     neckGable(k, F, g, {wall: 'brick', trim: 'stone'});
     segment(k, F, g.axis, 15.92, W(1.85), 0.45, 0.5, 'stone', -0.45);
     win(k, F, g.axis, {w: W(0.95), y0: 13.5, y1: 14.5, head: 'flat', bars: 1, rowM: 0.5, surround: 'white', bar: 'frame', sill: 'white'});
-    for (const side of [-1, 1]) put(k, F, sphere(0.12, 1, 1, 0.6), g.axis + side * (g.neckHalf + 0.12), 14.9, 0.06, 'stone');
+    carvedClaws(k, F, g, {size: 0.7, festoon: 0});
   }
 
   // ---------------- PH 59: the 1988 hotel front ----------------

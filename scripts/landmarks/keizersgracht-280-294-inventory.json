@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-280-294",
+ "pand": "0363100012169388",
+ "brief": "scripts/landmarks/keizersgracht-280-294-brief.md",
+ "signature": [
+  "gables-292",
+  "attic-284",
+  "neck-280"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 26.3,
+   "centre": [
+    4.884196,
+    52.3709575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 16,
+   "centre": [
+    4.8843825,
+    52.370879
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0001_000066",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "gables-292",
+     "kind": "crest",
+     "where": "292-294: two neck gables side by side with vases",
+     "approxSizeM": [
+      10.2,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000186",
+     "how": "scrollNeckGable, crest"
+    },
+    {
+     "id": "attic-284",
+     "kind": "crest",
+     "where": "284: carved white attic with a round-headed loading door and a palmette",
+     "approxSizeM": [
+      5.7,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000189",
+     "how": "poly, crest, lumps"
+    },
+    {
+     "id": "neck-280",
+     "kind": "crest",
+     "where": "280: neck gable with claw pieces under a palmette",
+     "approxSizeM": [
+      5.8,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000190",
+     "how": "canalRow neck gable"
+    }
+   ]
+  },
+  {
+   "tag": "w03-274",
+   "bearing": 274,
+   "lengthM": 10.4,
+   "centre": [
+    4.8839745,
+    52.3708665
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-274",
+   "bearing": 274,
+   "lengthM": 5.8,
+   "centre": [
+    4.8840005,
+    52.3709382
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
