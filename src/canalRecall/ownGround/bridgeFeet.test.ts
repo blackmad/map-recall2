@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { KitFeet } from './bridgeKit';
 import { JOIN_MAX_M, besideBanks, bridgeMouths, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutInside, withoutSpikes } from './bridgeFeet';
 import { LINE_TOL_M, onSurveyEdge } from './deckLine';
-import { axisAt, besideDecks } from './decks';
+import { axisAt, besideDecks, landedWidths, railInRoad, topTrim } from './decks';
 import type { DeckSurface } from './surface';
 import { cutLandUnderBridges } from './underBridgeWater';
 import type { Vec2 } from './surface';
@@ -118,6 +118,27 @@ test('of two decks side by side neither has a railing between them', () => {
   // The next piece of the same road goes on from its end, not beside it: the railing runs on over the joint.
   const next = deck('next', 0); (next.profile as { x: Float64Array }).x = Float64Array.from(s, v => v + 20); (next.profile as { bbox: number[] }).bbox = [20, -4, 40, 4];
   for (const x of [18, 19.5, 20]) assert.ok(!besideDecks(deck('a', 0), [next])(x, 4) && !besideDecks(deck('a', 0), [next])(x, -4));
+});
+
+test('on the way to a declared end no railing stands in the road and no slab shows past it', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i), flat = (v: number) => new Float64Array(n).fill(v);
+  const deck = (landing?: [number, number]) => ({ profile: { x: s, y: flat(0), s, halfWidth: flat(4), deck: [0, 40], ...(landing ? { landing } : {}) }, z: flat(0) }) as unknown as DeckSurface;
+  const wide = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 6), narrow = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 4.2);
+  assert.ok(wide(5, 4) && !wide(30, 4), 'in the landed stretch alone'); assert.ok(!narrow(5, 4), 'beside the road it stays'); assert.ok(!railInRoad(deck(), () => true)(5, 4));
+  const w = { left: flat(4), right: flat(4) }, got = landedWidths(deck([10, 0]), w, (_x, y) => y < 2.1);
+  assert.equal(got.left[5], 2.25); assert.equal(got.right[5], 4); assert.equal(got.left[30], 4); assert.equal(landedWidths(deck(), w, () => false), w);
+  // A pavement on the bridge past an unsurveyed strip keeps the deck under it; a path on the ground there does not.
+  const strip = (_x: number, y: number) => Math.abs(y) < 1.6 || Math.abs(y) > 2.9;
+  assert.equal(landedWidths(deck([10, 0]), w, strip, strip).left[5], 4); assert.equal(landedWidths(deck([10, 0]), w, strip, () => false).left[5], 1.75);
+  assert.equal(landedWidths(deck([10, 0]), w, () => false, () => false).left[5], 4, 'a bridge the survey has no road for keeps its width');
+  // Further in as well where the survey has nothing raised across it; under a raised road the bridge keeps its width.
+  const inner = landedWidths(deck(), w, (_x, y) => Math.abs(y) < 2.1, x => x > 20);
+  assert.equal(inner.left[10], 2.25); assert.equal(inner.right[10], 2.25); assert.equal(inner.left[30], 4);
+});
+
+test('the top of a deck is narrowed only where a wide strip of it lies bare', () => {
+  const w = (l: number, r: number) => ({ left: Float64Array.of(l), right: Float64Array.of(r) }), got = topTrim(w(8.25, 4.75), w(4, 3.5));
+  assert.equal(got.left[0], 4); assert.equal(got.right[0], 4.75);
 });
 
 // The Reguliersgracht at the Keizersgracht (52.363532, 4.89601), ride note 8aaf01b7: the map's way in is 4 m narrower than the opening and starts 1.5 m before the face.

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { measuredDeckBody, measuredDeckTop } from './decks.js';
-import { STACK_DECKS, STACK_FLOORS, placeStackDecks, stackDeckProfile, HELD_END_M } from './stackDecks.js';
+import { DECK_ENDS, STACK_DECKS, STACK_FLOORS, STACK_RAMPS, measuredStart, placeStackDecks, raisedPast, reachesPiece, stackDeckProfile, HELD_END_M, STACK_DECK_REACH_M } from './stackDecks.js';
 import { GroundSurface, type Vec2 } from './surface.js';
 import { toLocal } from './gameFrame.js';
 import { dropAt, jointsOf, reachAt, skyAt } from '../../../scripts/own-ground/check-deck-joints.js';
@@ -121,4 +121,43 @@ test('an end that meets no other piece gives its line to the ground', () => {
 test('two ways that part at one point are no joint', () => {
   const [a, b, c] = placeStackDecks({ decks: [{ id: '1-0', p: [[0, 0, 6], [60, 0, 6]] }, { id: '2-0', p: [[60, 0, 6], [120, 2, 6]] }, { id: '3-0', p: [[0, 0, 6], [60, 5, 6]] }] }, q => q as unknown as Vec2, 0);
   assert.deepEqual([a.joined, b.joined, c.joined], [[false, true], [true, false], [false, false]]);
+});
+
+test('a cell loads the pieces under all of its own raised roads, however far they run past it', () => {
+  // The A10 at the Diemerzeedijk: one road polygon of 821 m, filed and drawn whole in 4_-1, reaching 370 m into 4_-2.
+  const rect = [4000, -993, 5000, 0] as const, line = (p: number[][]) => p.flatMap(([x, y], i) => [Math.round(x * 10) - (i ? Math.round(p[i - 1][0] * 10) : 0), Math.round(y * 10) - (i ? Math.round(p[i - 1][1] * 10) : 0)]);
+  const road = (h: number, y0: number) => ({ k: 'asphalt', c: 'carriage', h, r: [line([[4600, y0], [4615, y0], [4615, -550], [4600, -550]])] });
+  const cell = (...surfaces: object[]) => ({ surfaces }) as never;
+  const past = raisedPast(cell(road(1, -1370)), rect), piece = [4570, -1251, 4609, -1143] as const;
+  assert.equal(past.length, 1);
+  assert.ok(reachesPiece(piece, rect, past)); assert.ok(!reachesPiece(piece, rect));
+  assert.ok(!reachesPiece([4800, -1251, 4840, -1143], rect, past), 'not one beside it');
+  assert.deepEqual(raisedPast(cell(road(0, -1370), road(1, -993 - STACK_DECK_REACH_M + 1)), rect), [], 'ground streets are cut at the border; a short reach has its decks already');
+  assert.deepEqual(raisedPast(null, rect), []);
+});
+
+test('a declared end does not move a bridge to another square', () => {
+  const s = Float64Array.from([0, 0.5, 1, 1.5, 2, 2.5]);
+  assert.equal(measuredStart({ s, landing: [1.5, 0.5] }), 3, 'the bridge starts where it was measured');
+  assert.equal(measuredStart({ s, landing: [0, 1] }), 0); assert.equal(measuredStart({ s }), 0);
+});
+
+test('the Johan van Hasseltweg stays level over the Wingerdweg (52.390606, 4.915985)', () => {
+  for (const way of [7043151, 7043152]) {
+    const d = STACK_DECKS.decks.find(q => q.id === `${way}-0`)!, ends = DECK_ENDS.filter(e => e.id === d.id), ramps = STACK_RAMPS.filter(r => r.id.startsWith(`w${way}@`));
+    assert.equal(ends.length, 2, 'both ends come down on the road'); assert.equal(ramps.length, 2, 'an embankment behind each end');
+    // The height map has the road 4 m lower there.
+    for (const z of [...d.p.map(p => p[2]), ...ends.map(e => e.pin), ...ramps.flatMap(r => r.nap)]) assert.ok(z > 4.2 && z < 5, `${z}`);
+    for (const r of ramps) assert.ok(r.l + r.r >= 15, 'as wide as the road');
+  }
+  assert.ok(STACK_FLOORS.some(f => f.id.startsWith('w7043039@4.9160')), 'the street below on its own level');
+});
+
+test('the IJdoornlaan and the Stationsplein in Weesp stand clear of the road below (52.3986, 4.9474; 52.31104, 5.04548)', () => {
+  assert.ok(STACK_DECKS.drop!.includes('OSM7041649'), 'the old deck, 4 m too low, is gone');
+  for (const [way, lo, hi] of [[7041649, 0.2, 0.7], [1141513345, 0.2, 0.7], [1142940877, 1.6, 2]] as const) {
+    const d = STACK_DECKS.decks.find(q => q.id === `${way}-0`)!, ends = DECK_ENDS.filter(e => e.id === d.id);
+    assert.equal(ends.length, 2, `${way}: both ends come down on the road`);
+    for (const z of [...d.p.map(p => p[2]), ...ends.map(e => e.pin)]) assert.ok(z > lo && z < hi, `${way}: ${z}`);
+  }
 });

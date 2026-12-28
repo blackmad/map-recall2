@@ -1,5 +1,136 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The street no longer drops behind a measured bridge, and decks side by side meet at one height
+
+- **Declared ends** (step 7; `deckEnds.json`, made by `stage-deck-ends.ts`). AHN has no ground under a bridge, and the hole it leaves runs
+  on past the measured deck, 1 to 5 m at most ends. The road behind the bridge fell into it. Each end that goes to ground now has a line,
+  placed where the ground is sound again across the street, with the one height both sides take. The deck keeps its level up to it.
+- 501 of the 1,066 ends of measured decks have one. 460 go on into another deck. At 69 the ground never comes back to the road's level
+  within 12 m, at 32 there is no hole and the street lies on a slope of its own, and at 4 no street is surveyed there; those stay as they were.
+- Measured on the drawn triangles at 449 of them, in 59 squares, with the lines and without: street that jumps over 1 m went from 183 m
+  of width to 14.5 m, over 30 cm from 498.5 m to 44.5 m. In 57 squares: steep paving -1,485 m2, holes -25, gaps -70, hanging edges -107;
+  crossing layers +498 m2 and small broken pieces +198 m2, still to be solved.
+- Where a declared end lies on the ground, the pavement and streets of the level below are cut from under the bridge's road
+  (`roadSurfaces.ts` `landedEnds`). A raised road is one long polygon, high over most of what it crosses, so the rule for low decks never
+  took it. Not measured yet.
+- Where the survey has a street below as well, the road carried in from a declared end stops right there. Its 1 m pad lifted the first
+  metre of the path under the Karspeldreef to the bridge's level (4_-7, 52.311478,4.965833). Read on the levels, not counted yet.
+- A raised piece of the survey over a street needs the deck as measured to be drawn, not the stretch to its line: paving beside a bridge's
+  end came to lie on the street (52.338185, 4.841257). Near a line the road never lies a few centimetres under the land grid.
+- A deck with a declared end under a road piece is that piece's own: 80 m² of the IJdoornlaan (52.39999, 4.9386) fell 3.5 m into the
+  underpass, because its deck is measured over 11 m of a viaduct of some 75 m. The rest of that viaduct has no deck yet and still hangs in
+  the hole. Tried and taken back, no counter moved: asking only the measured part of a deck whether road covers it.
+- The carry to a line, lane by lane: a lane at the road's edge crossed a verge on the new stretch and gave up, and the road fell up to 3.8 m
+  there (52.351578, 4.767777). It walks on to the measured end now, stops short only over a street or path below, not over a verge
+  (52.405859, 4.922171), and where the road ends beside the deck it keeps the deck's level up to there. The cut under a raised road runs on
+  where the deck is under 1.5 m up and past the line over the flat: paving lay 11 cm over the road (52.421265, 4.885458; 52.328616, 4.917091).
+  Read on the levels and rings, not counted yet.
+- `dropSlots` (underDeckSeal.ts) throws away small pieces of street lying lower than half way up to a deck. At a declared end the deck lies on
+  the street, so millimetres decided, and 3 to 6 m² of good road went at a time (52.288653, 4.947013; 52.370051, 4.962267; 52.296031,
+  4.941169). It asks now that the deck stands 75 cm up. Found with scripts/own-ground/explain-point.ts.
+- The slab and the deck top of a bridge over dry land are no wider than the survey's road at the stations where it has nothing raised (`landedWidths`): the
+  deck ran on at its full width, and bare strips of it lay beside the road. 335 m2 at 35 bridges, 197 m2 of it 50 cm up or more (52.310137, 4.97916).
+  A bridge the survey has no road for keeps its width (52.432935, 4.752006). Older than this branch. 5_-7 back within its limit, but
+  8_-3 went over: the trim stopped at an unsurveyed strip between road and pavement and took the deck from under the pavement (317 m2 at 43 bridges, 52.350667,
+  5.019166). It goes on to the last raised thing across now, and 25 cm past the road's edge instead of up to 25 cm short of it (52.419379, 4.88558). 8_-3 and
+  0_4 are back within their limits; -1_5 is not: the land beside the narrower top ended in a step. The top is narrowed only where 2 m or more lies bare now (`topTrim`).
+- In front of a tunnel ramp's mouth the road lies on the measured ground (`cutMouths` in tunnels.ts) and the land there is drawn finer, on the same heights
+  (`refineMesh`). In a ramp's strip the land counts as standing on the wall tops, and the 5 m land grid smeared that over the road before it: 754 m2 at
+  143 of 362 mouths more than 10 cm too high, 16 m2 now (52.403358, 4.933092). On the mouth's own line as well, for the triangles are cut there afterwards
+  (`clipMeshAtCuts`) and took the wall tops: 660 of 1,504 m of line too high, 27 m now. Older than this branch. Not counted yet.
+- The Johan van Hasseltweg stays level over the Wingerdweg (52.390606, 4.915985): it sank 3 to 4 m to the street over some 50 m. Its two decks had been left out by name
+  for want of room for their embankment. The planner (`stage-embankments.ts`) took the street's pavement right in front of the abutment for a path beside the
+  embankment; it lies before the strip, which starts behind it already. Two decks, four embankments, four declared ends and three street levels. Counted: 1_2 deckless -321 m2 and
+  steep -147, all its counters within their limits. But its embankment and the let-down pavement took the foot off the car park's ramp beside it, and with it the whole car park
+  (mismatch +705 m2 in 0_2, +66 in 1_2; 52.390547, 4.915668). The embankments are planned a second time, after the street levels, as `stage-stack-floors.ts` asks: 10.4 m wide
+  there, not 14. And a ramp is judged on the ground as measured, not as let down for a street (`floorDrop`). The car park is back; not counted yet. The other embankments were not planned again.
+- The same mistake had left out both carriageways of the IJdoornlaan (52.3986, 4.9474; 70 m) and the Stationsplein in Weesp (52.31104, 5.04548; 20 m): they lay on the
+  road below, some 4 m too low. Three decks, four embankments, six declared ends, three street levels; one old deck at street level goes. No spot list showed these: a list holds
+  the ten largest spots per square. Six more ways on that list (`LEFT_OUT`) have another cause and stay out. Not counted yet.
+  Behind the Stationsplein bridge the junction's corner sank 1 to 3 m into the cutting: a strip along the Stationsweg, laid by hand (`embankments.json`, id `hand…`), holds it at 1.2 to 1.75 m.
+  `stage-embankments.ts --write` keeps such lines.
+- The road past a bridge's end is up right from the surveyed deck's edge (`endCarry`): the height was decided per station, half a metre apart, so where the edge fell between two
+  the road's corners on it dropped to the street and land stood up through the road (52.390579, 4.916088). A strip up to 1.25 m wide before the deck goes with the road too: it was
+  taken for a path below (52.409314, 4.915388). Of 510 declared ends 40 had it over 153 m of edge; 31 are left over 57 m, some of them paths and verges.
+  The lift reached a metre in under the deck, over the edge of a street there too: it stops where that street begins (the Oeverlandenweg, 52.338720, 4.821674). Not counted yet.
+- A raised road with no bridge under it is drawn on the ground where the measured ground climbs evenly along its way (`climbingRaised`): ramps up a bank showed bare
+  land (52.390617, 4.915599). So is what the way runs on to at the ramp's top without a step, and what touches that at the same height, over a cell's edge as
+  well: a car park (52.390773, 4.915094; 52.391206, 4.913832) and a square (52.348892, 4.8316). 45 polygons, 5,580 m2, in seven cells. First count: mismatch
+  -2,079 m2, but steep +127, a hole and a raised edge. Two causes, both mended since: ground no road climbs (over 20 % in 3 m) is the bank at a bridge's end, though
+  OSM has no bridge there (52.388784, 4.836892; the Karspeldreef at 52.3117, 4.9663), and a ramp lay tilted on its bank: it is level from side to side now, with
+  a wall under its open edge (`climbingWalls`): 135 to 43 m2 steep at 52.390553, 4.915709. Second count: 28 squares over, from 34; the hole and the raised edge are gone, steep -100 m2. Another 60,000 m2 of raised road with a way that is no
+  bridge shows bare land, much of it truly raised (the squares round the stadium, 52.317186, 4.957141).
+- A ramp up a bank is no tunnel ramp (`onBank`): a car-park ramp had an 11 m wide floor hanging up to 4 m over the slope beside it (52.390585, 4.91563). The only
+  one of 181. Asked after neighbouring trenches are merged; before that 15 more looked the same. Not counted yet.
+- The cut of a square carried up on to a bridge (next entry) holds under its cycle path and pavement too (`CARRIED_ON`): a metre of the square lay across
+  the cycle path at the bridge's end. 187 m2 at 44 bridges (52.404592, 4.925632; 52.350588, 4.766883). Not counted yet.
+- A square below a bridge that is carried up on to it is cut under the bridge's road as far in as it is carried, up to 15 m; it was 6 m (`LANDED_CARRIED_M`).
+  Past that a strip of paving lay over the road: 121 m2 at 16 bridges (52.419359, 4.885668; 52.310107, 4.979141). Counted with the four before it: 31 to 29 over.
+- On the way to a declared end a bridge's slab is no wider than the road or pavement there, and no railing stands in the road (`landedWidths`, `railInRoad` in
+  decks.ts). The declared ends had added both: bare slab over the raw terrain 163 to 723 m2 at 311 bridges (418 m2 of it 50 cm up or more, now 154), railing in the road 270 m more at 34 (52.388676, 4.920517;
+  52.337889, 4.891827). Now 270 m2, and 31 m more. Not counted yet.
+- A pavement that is level with a bridge at its end line belongs to it and is carried on, down to 3.5 m (`levelFoot` in groundStore.ts); before, only where the
+  ground lay less than 2 m under the deck. It dropped 2.5 m into the canal's hole beside the bridge (52.405859, 4.922171). 6 of 307 bridges change. Not counted yet.
+- Crossings, their red and bay lines on a street under a viaduct lie on that street. They took the deck's height wherever a deck polygon lay over
+  them: 43 m2 of red and 44 m2 of white on the motorway (`onBelow` in groundCell.ts; 52.39214, 4.8357). Older than this branch; the slot between
+  the two halves of the viaduct had hidden a part. Not counted yet.
+- A raised strip on a bridge gets a kerb against its road where the survey has none (`bareKerbRuns`, deck level only): the strip between the two
+  halves of the Gooiseweg stood 10 cm over the road without a face (52.318672, 4.961664), before this branch too. Counted: hanging -11.5 m.
+- Two decks that share a side line each carry the street 30 cm past it. They stopped just short of it, and the ground below came through: a slot
+  some 20 cm wide along the viaduct, up to 3.5 m deep (Gooiseweg, 52.318672, 4.961664; 7_-5, 52.332372, 5.014776). It was there before the side
+  lines too. Measured each 2 m along all 195 lines: dips over 10 cm 1,686 to 20, over 50 cm 975 to 3. Counted: shards -3.7 m2, cut +5 m2, gaps +1.7 m, -5_2 mismatch 10 over its limit.
+- Beside a declared end where the height data steps by itself (`uneven` in deckEnds.json, measured by stage-deck-ends.ts; 141 of 501 ends), relief less
+  than 10 cm over the land grid does not count (-4_-1, 52.365752, 4.842088). At every end the rule made as many steps as it took out (count: -4_-1
+  repaired, new gaps in -1_6 and -13_6). Small steps round all ends: 3,220 without the rule, 3,476 with it everywhere, 2,334 with it at the uneven ones. Counted: gaps -10.3 m.
+- At a slanted end the bridge's own pavement keeps the deck's level: a footway that runs up to the line and is under 2 m clear is no path
+  below (1_3, 52.405857, 4.922182, bare ground in a corner). It moves lanes at 10 of 307 bridges. Not counted yet.
+- Tried and taken back: evening out small steps in the height data (13 to 28 cm) beside a declared end over 1.5 m. A probe at three spots
+  looked better, the count did not: 35 fails against 33, gaps 12 m longer over 80 squares (-1_6 11 against a limit of 4, 2_-4 10 against 6).
+- Under a raised road the paving carried up onto the deck is cut for squares alone (52.305774, 4.974994). With the streets cut as well, the
+  cycle path under the IJdoornlaan stood up into its own underpass (52.39945, 4.939952; blocked 3 against a limit of 1). Counted: within it.
+- The ground beside a declared end fades from the relief to the land grid over 3 m. It was cut off at the reach of the end, and the street
+  stepped there. An end keeps the land grid where over a quarter of the ground round it lies in stripes (`striped` in deckEnds.json,
+  measured by stage-deck-ends.ts): high and low ground in turn. By the Europaboulevard (52.339031, 4.890802) that is 33 %, two levels 65 cm
+  apart and 1 to 3 m wide, and the street followed them; the next of the 501 ends has 14 %. Taken back: the lift of a street
+  onto the land grid running out at 30 cm, not 60; it moved only that spot (gap 15 to 12 m), and not to its cause. Not counted yet.
+- The wider cut goes for raised carriageways alone: a raised verge over a car park is itself left out for the car park, and with both gone
+  there was a hole of 20 m² (52.315325, 4.955911). Open: a corner of footway still falls at 52.405859, 4.922171.
+- Tried and taken back, no counter moved: letting the land grid take over from the relief gradually past a line, and stretching two
+  decks to the side line they share (the Gooiseweg, 52.318672, 4.961664, keeps a 20 cm dip between them).
+- **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving
+  touches, both now lean evenly to the mean height halfway between them: 195 lines, 9.1 km (Zuiderzeeweg, 52.366974, 4.961463).
+- Under the Stationsplein in Weesp (52.311041, 5.045494) the road lies 1.8 m below the cycle paths on both its sides. One floor for the street had
+  laid the paths at the road's level. All three have a floor of their own now, read from AHN's 0.5 m ground before and after the deck. Past the bridge
+  the road was filled up to the paths, because two cycle tunnels with a gap between them counted as one trench: a road over 0.8 m lower between them
+  keeps them apart. A tunnel's floor starts at the level of a street let down at its mouth. Of the city's 185 cuts only those two changed.
+  A rider coming out of the tunnel was put on the bridge: the tunnel's rim lies 0.35 m under the deck, and that counted as one level
+  (52.311025, 5.045589). Under a deck over his head the tunnel's floor counts now. `check-under-decks`: all three ways clear, before 0 of 3.
+- At a slanted end the road went onto the bridge a metre at a time, so one side of each metre hung over the footway below (Leeuwendalersweg,
+  52.379472, 4.844330). It follows the surveyed edge now. Street and path lifted onto a deck, at all 510 declared ends: 1,627 to 1,438 m2;
+  low road edges stay at 56 m.
+- A road's edge lies anywhere within such a metre. Where the middle of that metre had no road, one corner of it fell 2.4 m and took a triangle of
+  5 m2 under the park with it (52.398421, 4.947848). The road's part goes with the metre beside it now, a bank's
+  does not: that stood up in steps (52.302739, 5.020342). Low edges 56 to 54 m.
+- A footway bridge's own paving ended 0.8 m before the bridge, over a hole in the measured ground, and the bare ground showed between them
+  (52.405857, 4.922163). It goes on over up to 2.5 m now, only for the footway that comes over the bridge's end. Two more bridges had the same
+  at their sides (52.394410, 4.934000 and 52.313740, 4.947850). Low edges 54 to 51 m.
+- Two bridges side by side: the ramp behind the one was wide enough to lie over the other's road as well, and the higher one won. It made a ridge
+  of up to 28 cm across the A10 (52.335800, 4.941470), and about 65 ramps lay more than 10 cm over a neighbour's road. Each road keeps its own
+  height now, with an even slope between them, and the grooves on the outside of a ramp's bends are filled. Steps of over 15 cm on the roads round
+  the ramps: 100,643 to 98,184 (0.5 m grid); 91 ramps better, 11 a little worse. The first count of it was 25 counters over their limits (30 where
+  this began) and showed that some ramps were measured in a dip, up to 1.2 m under their own bridge: the road beside them fell too (52.391880,
+  4.912743). A ramp now meets its own bridge, and one that starts over 0.6 m below it, or too far from it to tell, no longer counts for its neighbour.
+  Counted after that: 23 counters over their limits; four of them wait for PRs 907 and 935.
+- Two bridges side by side: each slab stopped up to 25 cm short of the line they share, and the sky showed between them from below (52.309934, 4.762210).
+  They reach it now; `check:deck-joints` finds none in 172 joints. Counted on 82 cells: 27 counters over their limits before the last fix, 24 after; 30 where this began.
+
+## 2026-12-25: The A10 no longer falls off its own bridge at the Diemerzeedijk
+
+- **Repairs PR 689.** A raised road is one survey polygon, drawn whole by the square of its middle; only ground streets are cut at the
+  borders. That square loaded its measured decks no further than 60 m past its own edge. The A10's polygon runs 370 m past, and where the
+  decks stopped its asphalt hung down to the ground, 12 m (52.35965, 4.96786).
+- A square now also loads the decks under all of its own raised roads (`stackDecks.ts` `raisedPast`). By the survey's outlines this was
+  missing at 20 road pieces in 7 squares: 4_-1, 4_-2, -4_2, -4_3, -5_2, -6_2 and -7_2.
 ## Phones draw glass with the sky in it (2026-12-28)
 
 - **Why:** David: "buildings look flatter on iphone than on desktop". Of what phones leave out, the dark painted windows made the largest difference.
@@ -2280,6 +2411,9 @@ is with the sign-reading thread; the block faces and hand-made models follow fro
   behind the face in front, and the result counts only when no flicker, no hole and no worse window reading is left. 3 cm is what holds at 200 m with today's camera
   (`scripts/landmarks/depth-probe.ts`).
 - `npm run check:model-flicker`, in the gate, gives new models no allowance; `model-flicker.known.json` may only shrink. Report: `docs/reports/face-resolver.md`.
+- City's cliffs (`check:deck-cliffs`): 268 to 258. Left: at the Vertrekpassage (52.308137,4.7634) a pavement drawn as land shrank from about 18 to 10.5 m2, so `shard` counts it now
+  (-10_-7: 46, ceiling 38). The ceiling stays.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
