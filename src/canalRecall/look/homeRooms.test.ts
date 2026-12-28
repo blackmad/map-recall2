@@ -16,6 +16,12 @@ test('on by default, off with ?homeRooms=0', () => {
   assert.equal(homeRoomsOn('?cam=fps'), true);
   assert.equal(homeRoomsOn('?homeRooms=1'), true);
   assert.equal(homeRoomsOn('?homeRooms=0'), false);
+  const g = globalThis as { matchMedia?: unknown }, was = g.matchMedia;
+  try {
+    g.matchMedia = () => ({ matches: true });
+    assert.equal(homeRoomsOn(''), false, 'phones draw the glass without a room');
+    assert.equal(homeRoomsOn('?homeRooms=1'), true);
+  } finally { if (was === undefined) delete g.matchMedia; else g.matchMedia = was; }
 });
 
 test('off, the glass has no trace of the rooms; on, only lines are added', () => {

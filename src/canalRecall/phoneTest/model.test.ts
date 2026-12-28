@@ -139,7 +139,7 @@ test('what is sent, and the id: the day and a number under 1,000', () => {
 });
 
 test('the stutter test rides from above and from the saddle, with what phones leave out, then measures both views part by part, and its reason fits in a sent result', () => {
-  assert.deepEqual(planRides('stutter', ''), ['above', 'saddle', 'saddle-windows', 'saddle-shadows', 'above-parts', 'saddle-parts']);
+  assert.deepEqual(planRides('stutter', ''), ['above', 'saddle', 'saddle-painted', 'saddle-shadows', 'above-parts', 'saddle-parts']);
   assert.deepEqual(planRides('stutter', 'windowInset').slice(3, 5), ['saddle-shadows', 'saddle-no-inset'], 'once this site draws the windows\' depth');
   assert.match(rideQuery('above'), /view=north/);
   for (const id of ['above', 'above-parts']) assert.doesNotMatch(rideQuery(id), /cam=/);

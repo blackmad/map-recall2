@@ -34,8 +34,7 @@ At 52.362893,4.888017 heading 317, read against the 2025 street photo: the dark 
 ## Buildings look flat on phones: what is left (P1, 2026-12-27) — HISTORY "Hand-made buildings keep their colours on phones"
 
 David (27 Dec): buildings look flatter on the iPhone than on a computer. In order of how much they show, at the same camera:
-- **Shadows on phones:** the governor switches them off for good in a slow ride. Redrawing them is about seven times rarer now (`shadowGapMs`); time "With shadows all the way" on the iPhone again, then decide whether phones keep them.
-- **Window glass:** phones paint it dark; `?windowSdf=1&farWindows=1&homeRooms=0` draws glass with the sky in it. Off until timed on the iPhone ("With real windows" in `/phone-test`, thread "Keep the game fast and responsive").
+- **Shadows on phones:** the governor switches them off for good in a slow ride. With redraws seven times rarer (`shadowGapMs`) a ride with shadows all the way still gave 33.7 frames a second and 30 pauses against 39.5 and 16 (28 Dec). Next idea: simple boxes that cast the houses' shadows.
 - **Sun shadows:** at the iPhone's 32 to 38 frames a second the detail governor's rule switches them off about 14 s into a ride, for good, because shadows are the only step left since phones keep one pixel a point
   (worked out by replaying those rates, not seen on the phone). "With shadows all the way" in `/phone-test` measures what keeping them costs.
 - **Sharpness:** one pixel a point; left alone, it was the fix for stutter.
@@ -68,12 +67,12 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
-On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
+On by default on computers. Left: phones draw the glass without rooms (`?homeRooms=1` there, not timed on a phone); described rows (`row-sash`, `row-glazing`) and
 hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; David's verdicts from the preview page (`scripts/home-rooms/`).
 
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
-On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
+On by default on computers. Left: phones draw the glass without rooms (`?homeRooms=1` there, not timed on a phone); described rows (`row-sash`, `row-glazing`) and
 hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; the grand rooms (HISTORY "Grand rooms in the costly neighbourhoods") have not been timed on a real graphics card; David's verdicts from the preview page (`scripts/home-rooms/`).
 
 ## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"

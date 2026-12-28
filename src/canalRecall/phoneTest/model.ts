@@ -53,8 +53,9 @@ const ABOVE_S = 25;
 export const STUTTER: readonly Variant[] = [
   { id: 'above', name: 'From above, as phones get it now', flags: { view: 'north' }, rideS: ABOVE_S },
   { id: 'saddle', name: 'From the saddle', flags: { cam: 'fps' }, rideS: ABOVE_S },
-  // David 2026-12-27: buildings look flatter on the phone. What the two things it leaves out there would cost.
-  { id: 'saddle-windows', name: 'With real windows', flags: { cam: 'fps', windowSdf: '1', farWindows: '1', homeRooms: '0' }, rideS: ABOVE_S },
+  // David 2026-12-27: buildings look flatter on the phone. Real glass is what phones get since 28 Dec; this is the ride
+  // without it. Then the shadows, which the governor still drops there.
+  { id: 'saddle-painted', name: 'With painted windows, as before 28 December', flags: { cam: 'fps', windowSdf: '0' }, rideS: ABOVE_S },
   { id: 'saddle-shadows', name: 'With shadows all the way', flags: { cam: 'fps', governor: '0' }, rideS: ABOVE_S },
   // What the windows' depth costs, a shading of the wall alone; in the part by part ride it is switched off and on as well (parts.ts).
   { id: 'saddle-no-inset', name: 'Without window depth', flags: { cam: 'fps', windowInset: '0' }, needs: 'windowInset', rideS: ABOVE_S },
