@@ -32,7 +32,7 @@ import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlot
 import { arrivalPlan } from '../../../src/canalRecall/landmarks/arrivalPlan.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
 import { buildPickBvhs, nearestVisibleHit } from '../../../src/canalRecall/landmarks/pickBvh.ts';
-import { anchorDistanceM, coolingDown, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
+import { anchorDistanceM, coolingDown, landmarkLowReachM, modelReachM, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
 import { levelGpuBytes } from '../../../src/canalRecall/landmarks/residentBytes.ts';
 import { popFadeFlag } from '../../../src/canalRecall/engine/popFade.ts';
 // Lane P3 (#328, `?landmarkDissolve`): a level swap dissolves (screen-door, complementary) instead of switching in one frame.
@@ -760,6 +760,10 @@ export class SignatureLandmarks {
   }
 
   /** A model's half-diagonal, metres (what `_nearby` pads the view by). */
+  /** How far from the view's centre this model loads: low buildings from nearer by (landmarks/landmarkResidency.ts). */
+  _reachM(spec) { return modelReachM(spec.heightMetres, this.reachM, this._lowReach ?? Infinity); }
+  /** From the air, where nothing hides the rows further off, low buildings keep the full reach. Once a walk. */
+  _setLowReach() { this._lowReach = this._aerialNow() ? Infinity : this._lowReachAsked ??= landmarkLowReachM(window.location?.search ?? ''); }
   _radiusM(spec) { return Math.hypot(spec.footprint?.lengthMetres || 0, spec.footprint?.widthMetres || 0) / 2; }
 
   /**
@@ -823,7 +827,8 @@ export class SignatureLandmarks {
     const ahead = !(window.__canalRecallLandmarkCooldown === false || (this._cooldownUrl ??= landmarkCooldownMs(window.location.search)) === 0);
     const heading = this.camera.bearing() * Math.PI / 180, fx = Math.sin(heading), fy = Math.cos(heading);
     // Lane P2 (#325, `?popFade`): kept while within 1.25 x the reach, and never given back in its first 10 s.
-    const hysteresis = this._popFade ??= popFadeFlag(), keepReach = keepReachM(this.reachM, hysteresis);
+    this._setLowReach();
+    const hysteresis = this._popFade ??= popFadeFlag();
     const screenRule = this.screenNearM !== null && !this._aerialNow();
     const models = this._entries.map(entry => {
       const anchor = entry.placement?.anchor || entry.spec.surveyed?.anchor || entry.spec.footprint?.centre;
@@ -832,7 +837,7 @@ export class SignatureLandmarks {
         id: entry.spec.id,
         distanceSq: anchor ? ((anchor[0] - center.lng) * cos) ** 2 + (anchor[1] - center.lat) ** 2 : 0,
         behind: ahead && !!anchor && ((anchor[0] - center.lng) * cos * fx + (anchor[1] - center.lat) * fy) < 0,
-        inView: !anchor || (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReach, this._radiusM(entry.spec))
+        inView: !anchor || (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReachM(this._reachM(entry.spec), hysteresis), this._radiusM(entry.spec))
           && (!screenRule || this._screenWanted(entry.spec, anchor, center, LANDMARK_SCREEN_KEEP_MARGIN))),
         // Procedural building types rebuild a whole instanced scene; a level swap in flight owns its entry.
         evictable: !!anchor && !entry.spec.sceneFactory && !entry.levelLoading && !highlighted && pastMinDwell(this._arrivedAt?.get(entry.spec.id), now, hysteresis),
@@ -883,7 +888,7 @@ export class SignatureLandmarks {
       if (this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id)) continue;
       const anchor = spec.surveyed?.anchor || spec.footprint?.centre, radius = this._radiusM(spec);
       let s = outsideSlack(view, anchor, radius);
-      if (centre && anchor) s = Math.max(s, (anchorDistanceM(anchor, centre) - radius - reach) / 111_320);
+      if (centre && anchor) s = Math.max(s, (anchorDistanceM(anchor, centre) - radius - this._reachM(spec)) / 111_320);
       if (s < slack) slack = s;
     }
     return slack;
@@ -899,7 +904,7 @@ export class SignatureLandmarks {
     check.skips = (check.skips || 0) + 1;
     const centre = Number.isFinite(this.reachM) ? this.camera.center() : null;
     const found = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) && !this._failed.has(spec.id) && this._nearby(spec, undefined, view)
-      && (!centre || withinReach(spec.surveyed?.anchor || spec.footprint?.centre, centre, this.reachM, this._radiusM(spec))));
+      && (!centre || withinReach(spec.surveyed?.anchor || spec.footprint?.centre, centre, this._reachM(spec), this._radiusM(spec))));
     if (found.length) (check.misses ||= []).push({ t: performance.now(), ids: found.map(spec => spec.id) });
   }
 
@@ -937,6 +942,7 @@ export class SignatureLandmarks {
     if (this.loadVisibleOnly && this.camera.zoom() < this.minLoadZoom) return;
     // One view for the whole list (the camera cannot move inside this loop).
     const view = this.loadVisibleOnly ? this._viewBounds() : null;
+    this._setLowReach();
     // The request gate (#129): the last walk found nothing to load, nothing it read has changed since, and the view's
     // edges have moved less than half the margin of the nearest loadable model outside it, so this walk would find
     // nothing too. A walk ran on every frame that moved the view, ~0.8 s a minute at 4x.
@@ -952,7 +958,7 @@ export class SignatureLandmarks {
     const reachFrom = this.loadVisibleOnly && Number.isFinite(this.reachM) ? this.camera.center() : null;
     let candidates = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
       !this._failed.has(spec.id) && (!this.loadVisibleOnly || (this._nearby(spec, undefined, view)
-        && (!reachFrom || withinReach(spec.surveyed?.anchor || spec.footprint?.centre, reachFrom, this.reachM, this._radiusM(spec))))));
+        && (!reachFrom || withinReach(spec.surveyed?.anchor || spec.footprint?.centre, reachFrom, this._reachM(spec), this._radiusM(spec))))));
     let beside = 0;
     if (screenRule) {
       const from = this.camera.center();
