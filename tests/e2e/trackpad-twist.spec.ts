@@ -13,6 +13,8 @@ test('a trackpad twist orbits the chase camera', async ({ page }, testInfo) => {
   await page.screenshot({ path: testInfo.outputPath('before.png') });
   const bearing = () => page.evaluate(() => (window as any).canalRecallGame.camera.bearingOffset * 180 / Math.PI);
   const start = await bearing();
+  const selfTurning = await page.evaluate(() => (window as any).canalRecallGame.camera.turnsItself as boolean);
+  expect(selfTurning, 'only a phone\'s view from above turns by itself').toBe(testInfo.project.name === 'iphone');
 
   const twist = (degrees: number[]) => page.evaluate(async steps => {
     const canvas = (window as any).canalRecallGame.canvas as HTMLCanvasElement;
@@ -31,6 +33,15 @@ test('a trackpad twist orbits the chase camera', async ({ page }, testInfo) => {
   // A pinch's wobble stays inside the dead zone and leaves the view alone.
   expect(await twist([2, -3, 4, -2])).toBe(true);
   expect(Math.abs((await bearing()) - start)).toBeLessThan(0.01);
+
+  if (selfTurning) {
+    // That view shows no twist, so a twist must not be kept either: it would turn the next view.
+    await twist([3, 6, 20, 40, 66]);
+    await page.waitForTimeout(600);
+    expect(await bearing()).toBe(start);
+    expect(await page.evaluate(() => (window as any).canalRecallGame._overlay.store.getState().prefs.cameraBearing as number)).toBe(0);
+    return;
+  }
 
   // A real clockwise twist of 6+60° turns the bearing 60° the other way.
   await twist([3, 6, 20, 40, 66]);

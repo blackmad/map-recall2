@@ -122,7 +122,10 @@ test('street pad: parked until pressed, then rides on, queues a turn, and back t
   const before = await pose();
   await tap(buttons.back);
   let turned = 0, last = before.angle, slowest = Infinity;
-  for (let t = 0; t < 3000; t += 100) {
+  // Three seconds of the ride's own clock: a machine without a graphics card rides slower than the clock on the wall.
+  const clock = () => page.evaluate(() => (window.canalRecallGame as unknown as { raceTime: number }).raceTime);
+  const until = await clock() + 3, giveUp = Date.now() + 45_000;
+  for (let ridden = 0; ridden < until && Date.now() < giveUp; ridden = await clock()) {
     await page.waitForTimeout(100);
     const now = await pose();
     const step = Math.atan2(Math.sin(now.angle - last), Math.cos(now.angle - last));

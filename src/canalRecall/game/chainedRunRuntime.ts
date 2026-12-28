@@ -20,7 +20,7 @@ import {
   runTransition,
   withNextLeg,
   rideLeg,
-  sameLeg,
+  legToStore,
   runLine,
   runsEnabled,
   runStory,
@@ -74,6 +74,8 @@ export interface ChainedRunHost {
   _rideNamedNames?: string[];
   /** The rider chose routeTo in route setup (game-route.js `_launchPoiRoute`). */
   _routeToUserPicked?: boolean;
+  /** Set while the ride is a review ride. */
+  _reviewRoute?: unknown;
   _tour?: unknown;
   _tourArrival?: unknown;
   recall: { homeMasterySamples?(cityId: string): MasterySample[] } | null;
@@ -219,8 +221,8 @@ export class GameChainedRunRuntime {
    * leg, it is written here once, while it loads or rides.
    */
   _runNoteLeg(this: ChainedRunHost & GameChainedRunRuntime, run: OpenRun): void {
-    const leg = rideLeg(this.routeFrom, this.routeTo, !!this._routeToUserPicked);
-    if (!leg || sameLeg(run.nextLeg ?? null, leg)) return;
+    const leg = legToStore(run.nextLeg ?? null, rideLeg(this.routeFrom, this.routeTo, !!this._routeToUserPicked), !!this._reviewRoute);
+    if (!leg) return;
     this._run = withNextLeg(run, leg);
     saveRun(storage(), this._run);
   }

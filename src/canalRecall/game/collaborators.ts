@@ -31,6 +31,8 @@ export interface Camera {
   northUp: boolean;
   holdHeading: boolean;
   bearingOffset: number;
+  /** The view turns by its own rule (a phone's view from above), so a rider's twist would show nothing. */
+  readonly turnsItself?: boolean;
   viewMode: string;
   reducedMotion: boolean;
   /** 1 while the start-of-ride overview is up, easing to 0 as it lands; the

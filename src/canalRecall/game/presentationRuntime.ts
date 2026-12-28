@@ -483,7 +483,8 @@ export class GamePresentationRuntime {
     };
     // Twist orbits chase/cockpit (see trackpadTwist.ts). The bearing is
     // persisted once the gesture settles, not on every event.
-    const twistable = () => this.state !== GameState.MENU && isPitchedView(this.viewMode);
+    // Not in a view that turns by itself: the twist would show nothing there, and turn the next view it is saved for.
+    const twistable = () => this.state !== GameState.MENU && isPitchedView(this.viewMode) && !this.camera.turnsItself;
     let persistTwistTimer = 0;
     const twist = (clockwiseDeg: number) => {
       if (!clockwiseDeg) return;
