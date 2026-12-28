@@ -78,6 +78,7 @@ export const CORE_CHECKS = [
   'check:bundles-fresh',
   'check:site-files',
   'check:tile-bundles',
+  'check:type-packs',
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',

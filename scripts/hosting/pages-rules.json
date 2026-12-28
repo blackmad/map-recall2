@@ -14,6 +14,10 @@
     { "source": "/quiz/assets/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
     { "source": "/data/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
     { "source": "/models/**", "headers": [{ "key": "Cache-Control", "value": "public, max-age=600" }] },
+    { "source": "/building-types/packs/*.bin", "headers": [
+      { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" },
+      { "key": "Content-Type", "value": "application/x-protobuf" }
+    ] },
     { "source": "/room-kit/**", "headers": [
       { "key": "Cache-Control", "value": "public, max-age=600" },
       { "key": "Content-Type", "value": "application/x-protobuf" }

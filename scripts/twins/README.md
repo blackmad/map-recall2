@@ -34,6 +34,8 @@ storey is left out of the comparison, because shops change; a gable or dormer ma
 - `place.ts --publish`: writes the models and places them through the building types
   (`src/canalRecall/buildingTypes/runtime.ts`): one mesh in memory for all its houses, a plain box beyond 140 m
   (with its windows, if the design states them).
+- `npm run types:bundle` after that: the game reads the types from packs, one per 700 m square (`src/canalRecall/buildingTypes/packs.ts`),
+  not from the single files. `check:type-packs` in the gate says when it was forgotten.
 - `designs.test.ts`: every house placed once, no front that can be looked through.
 
 Shops: a building type has no live shop, so a house with an open shop stays out of `rows.ts` until it can have one.

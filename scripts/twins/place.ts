@@ -85,3 +85,4 @@ if (publish) {
 }
 for (const w of wrong) console.log(w);
 console.log(`${placed.length} houses with ${units.size} models of ${new Set(placed.map(p => p.unit.split('__')[1])).size} designs, ${Math.round(bytes / 1024)} kB${publish ? ', published' : ''}`);
+if (publish) console.log('now: npm run types:bundle (the game reads the packs)');

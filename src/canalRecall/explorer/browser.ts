@@ -7,6 +7,7 @@
  * load only when first needed; the page itself is this bundle plus MapLibre.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { modelAddress } from '../buildingTypes/packs';
 import { tappedPin } from './pins';
 import { canalPageLinks } from '../../siteLinks';
 import { FootprintLookup } from './pandLookup';
@@ -506,6 +507,12 @@ class Explorer {
     if (glb) {
       dl.href = glb;
       dl.download = `canal-recall-${(glb.split('/').pop() ?? 'look.glb').replace(/[^a-z0-9._-]+/gi, '-')}`;
+      // A building type is served in a pack: the link gets a copy of the one model when it is pressed.
+      dl.onclick = event => {
+        if (dl.href.startsWith('blob:') || !glb.startsWith('building-types/')) return;
+        event.preventDefault();
+        void modelAddress(glb).then(address => { dl.href = address; dl.click(); dl.href = glb; setTimeout(() => URL.revokeObjectURL(address), 60_000); });
+      };
       $('#l-download-label').textContent = `Download GLB${bytes ? ` · ${formatBytes(bytes)}` : ''}`;
     }
     $('#l-licence-line').hidden = !glb;
