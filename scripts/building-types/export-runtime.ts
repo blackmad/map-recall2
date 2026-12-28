@@ -80,3 +80,4 @@ for (const unit of units) {
 }
 fs.writeFileSync(path.join(out, 'instances.json'), JSON.stringify(instances) + '\n');
 console.log(`${instances.length} instances (${kept} kept, ${instances.length - kept} exported), ${units.size} exported units, ${Object.keys(held).length} held`, [...units]);
+console.log('now: npm run types:bundle (the game reads the packs)');
