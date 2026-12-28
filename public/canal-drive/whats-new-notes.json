@@ -34,6 +34,27 @@
     },
     {
       "date": "2026-12-28",
+      "title": "Windows on phones catch the sky",
+      "text": "On phones the windows of ordinary houses were painted dark, so fronts looked flat. They are glass now, as on a computer: the sky shows in them, more so the further you look along the street.",
+      "where": [
+        4.89324,
+        52.36213
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-28-phone-glass-before.jpg",
+          "alt": "Canal houses on a phone with dark grey windows",
+          "caption": "Prinsengracht on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-phone-glass-after.jpg",
+          "alt": "The same houses with the sky in their windows",
+          "caption": "Prinsengracht on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
       "title": "Corner shops turn the corner",
       "text": "In many rows a corner shop stopped at its corner and showed the side street a plain wall. 51 of them now have their windows and their name on both streets, read from street photos.",
       "where": [

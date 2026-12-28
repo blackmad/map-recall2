@@ -1548,7 +1548,7 @@ void homeMoreGrand(vec3 o, vec3 rd, float H, float D, float kind, float seed, fl
     return;
   }
   if (t < t0) glow = 0.0;
-}`;function Yd(e){try{let t=globalThis,r=e??t.location?.search;if(r){let n=new URLSearchParams(r).get("homeRooms");if(n!==null&&n!=="")return n!=="0"}return e===void 0&&typeof t.__canalRecallHomeRooms=="boolean"?t.__canalRecallHomeRooms:!(e===void 0&&t.process?.env?.HOME_ROOMS==="0")}catch{return!0}}var Dt=Yd(),re={paneM:.75,paneFadeM:.1,px:18,pxFade:26,reflMin:.05,reflGain:1.4,roomM:6.4,sideM:.8,depthM:[3.8,5.2],shut:.14,light:.72},F0={riseM:.4,deepM:.6,open:.75},U=e=>e.toFixed(4),Kd=[1,2,3];var Xd=[2,3,1];var ai=`
+}`;function Yd(e){try{let t=globalThis,r=e??t.location?.search;if(r){let n=new URLSearchParams(r).get("homeRooms");if(n!==null&&n!=="")return n!=="0"}return e===void 0&&typeof t.__canalRecallHomeRooms=="boolean"?t.__canalRecallHomeRooms:t.matchMedia?.("(pointer: coarse)").matches?!1:!(e===void 0&&t.process?.env?.HOME_ROOMS==="0")}catch{return!0}}var Dt=Yd(),re={paneM:.75,paneFadeM:.1,px:18,pxFade:26,reflMin:.05,reflGain:1.4,roomM:6.4,sideM:.8,depthM:[3.8,5.2],shut:.14,light:.72},F0={riseM:.4,deepM:.6,open:.75},U=e=>e.toFixed(4),Kd=[1,2,3];var Xd=[2,3,1];var ai=`
 float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0, cityGrand = 0.0;`,oi=`
     cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);
     vec3 cityMark = mod(floor(vAccent * 255.0 + 0.5), 4.0);

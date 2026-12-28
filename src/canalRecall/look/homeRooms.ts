@@ -12,7 +12,7 @@
  * Every room is invented: its furniture and colours are picked by a hash of the wall it is behind, and nothing is read from
  * a photo of anyone's home. One house is one room, so its windows look into the same furniture from different sides.
  *
- * On by default; `?homeRooms=0` (global `__canalRecallHomeRooms`, env HOME_ROOMS=0) leaves the shader text as it was before.
+ * On by default on computers, off on touch screens (not timed on a phone; `?homeRooms=1` there); `?homeRooms=0` (global `__canalRecallHomeRooms`, env HOME_ROOMS=0) leaves the shader text as it was before.
  */
 import { HOME_FURNITURE_GLSL } from './homeFurniture.ts';
 import { HOME_ART_GLSL } from './homeArt.ts';
@@ -20,13 +20,14 @@ import { TIME, type TimeLook } from './timeOfDay.ts';
 import { HOME_GOLD_GLSL, HOME_GRAND_GLSL, HOME_GRAND_PARTS_GLSL } from './homeGrand.ts';
 import { HOME_MORE_GLSL, HOME_THINGS_GLSL } from './homeMore.ts';
 
-type FlagGlobals = { __canalRecallHomeRooms?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+type FlagGlobals = { __canalRecallHomeRooms?: boolean; matchMedia?: (q: string) => { matches: boolean }; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
 export function homeRoomsOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals, q = search ?? g.location?.search;
     if (q) { const v = new URLSearchParams(q).get('homeRooms'); if (v !== null && v !== '') return v !== '0'; }
     if (search === undefined && typeof g.__canalRecallHomeRooms === 'boolean') return g.__canalRecallHomeRooms;
+    if (g.matchMedia?.('(pointer: coarse)').matches) return false;
     return !(search === undefined && g.process?.env?.HOME_ROOMS === '0');
   } catch { return true; }
 }

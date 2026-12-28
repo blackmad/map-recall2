@@ -3164,7 +3164,7 @@ export class ThreeBuildings {
   /** `?windowSdf=0` off; touch devices (detail z17) follow WINDOW_SDF_TOUCH_DEFAULT. Read once the detail zoom is known. */
   private get windowSdf(): boolean { return this.windowSdfOn ??= windowSdfEnabled(this.detailZoom === 17); }
   private windowSdfOn: boolean | undefined;
-  /** `?farWindows=0` off (look/windowSdf.ts): windows (analytic, else painted) outlast the depth fade's detail blend. Touch follows FAR_WINDOWS_TOUCH_DEFAULT. */
+  /** `?farWindows=0` off (look/windowSdf.ts): windows (analytic, else painted) outlast the depth fade's detail blend. Touch follows windowSdf. */
   private get farWindows(): boolean { return this.farWindowsOn ??= farWindowsEnabled(this.detailZoom === 17); }
   private farWindowsOn: boolean | undefined;
 
