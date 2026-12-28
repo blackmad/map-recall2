@@ -26,6 +26,9 @@ import type { CameraFrame } from '../../ownMap/mapCamera';
 import type { FpsLabelCaps } from '../fpsCamera';
 
 const BUCKET = 500;
+const cellKey = ([x, y]: readonly number[]) => `${Math.floor(x / BUCKET)},${Math.floor(y / BUCKET)}`;
+/** Overview candidates kept once made (`entries`): several views' worth, so a rider turning round makes none again. */
+const ENTRIES_KEPT = 4000;
 const CLASS_LABEL_MINZOOM: Record<StreetClass, number> = { major: 12.5, secondary: 13.5, tertiary: 14.5, minor: 15.3, service: 16.8, cycle: 16.3, path: 17 };
 const FONT = '"Helvetica Neue", Arial, sans-serif';
 export const LABEL_PAINT: Record<LabelKind, LabelPaint> = {
@@ -50,8 +53,14 @@ export class LabelLayer {
   readonly canvas: HTMLCanvasElement;
   private readonly ctx: CanvasRenderingContext2D;
   private readonly advances = new Map<string, number>();
-  /** Candidates from the overview (streets, water, neighbourhoods) and the POIs, bucketed by 500 m cell. */
-  private readonly buckets = new Map<string, BucketEntry[]>();
+  /**
+   * The overview's names (streets, then water, then neighbourhoods) by 500 m cell, as numbers: what `overviewEntry`
+   * makes a candidate from when a draw first meets it. Holding a candidate with its points and its test for each of the
+   * city's 50,000 named street pieces was 25 MB on a phone; a view meets a few hundred of them.
+   */
+  private readonly cells = new Map<string, number[]>();
+  /** The overview candidates the last draws met; those out of view go once there are more than ENTRIES_KEPT. */
+  private readonly entries = new Map<number, BucketEntry>();
   /**
    * Lazy policy (lane E5, #218; `?labelLazyPolicy=0` off): the buckets hold every named candidate with its spoiler test,
    * built once per overview/POI change; a policy change (an answer, a quiz, a learned street) only bumps `policyRev`,
@@ -240,12 +249,13 @@ export class LabelLayer {
 
   setOverview(data: OverviewData): void {
     this.data = data; this.ctxKey = ''; this.rev++;
-    if (this.lazyPolicy) { this.buckets.clear(); this.structureSteps = this.entries(null, 'overview', this.buckets); this.scheduleStructure(); }
+    this.cells.clear(); this.entries.clear();
+    if (this.lazyPolicy) { this.structureSteps = this.indexOverview(null); this.scheduleStructure(); }
   }
   setPois(pois: PointLabel[]): void {
     this.pois = pois; this.poiById = new Map(pois.map(q => [q.id, q])); this.ctxKey = ''; this.rev++;
     this.aerialPoiIds = new Set(pois.filter(q => q.aerial).map(q => q.id));
-    if (this.lazyPolicy) { this.poiBuckets.clear(); drain(this.entries(null, 'pois', this.poiBuckets)); }
+    if (this.lazyPolicy) this.bucketPois(null);
   }
   /** One idle slice of the overview's structure (~4 ms), then the next. */
   private scheduleStructure(): void {
@@ -305,60 +315,75 @@ export class LabelLayer {
   occlusionChanged(): void { this.rev++; }
   setPoints(group: string, points: PointLabel[]): void { this.extra.set(group, points); this.rev++; }
 
-  // Geometry-only work per path, kept across rebuilds (a policy change re-ran it for every labelled street:
-  // 115-150 ms frames at 4x, #129 hand-back 16): the bucket keys in first-seen order and the line length.
-  private readonly pathKeys = new WeakMap<readonly Vec2[], string[]>();
-  private readonly pathLength = new WeakMap<readonly Vec2[], number>();
-  private lengthOf(points: readonly Vec2[]): number {
-    let l = this.pathLength.get(points);
-    if (l === undefined) { l = lineLength(points as Vec2[]); this.pathLength.set(points, l); }
-    return l;
+  /** Under the eager path (`?labelLazyPolicy=0`) only the names the policy admits now are indexed, and drawn untested. */
+  private rebuild(ctx: LabelContext): void {
+    this.cells.clear(); this.entries.clear();
+    drain(this.indexOverview(ctx));
+    this.bucketPois(ctx);
+  }
+
+  /** Number every named overview item into the cells its line passes, in slices (see `cells`). */
+  private *indexOverview(ctx: LabelContext | null): Generator<void, void, void> {
+    const d = this.data;
+    if (!d) return;
+    const index = (n: number, points: readonly Vec2[]) => {
+      if (ctx && !this.overviewEntry(n, false)!.test!(ctx)) return;
+      const keys: string[] = [];
+      for (const p of points) { const k = cellKey(p); if (k !== keys[keys.length - 1] && !keys.includes(k)) keys.push(k); }
+      for (const k of keys) { const l = this.cells.get(k); if (l) l.push(n); else this.cells.set(k, [n]); }
+    };
+    const streets = d.streets.length, water = d.waterLines.length;
+    for (let i = 0; i < streets; i++) {
+      if ((i & 255) === 255) yield;
+      if (d.streets[i].name) index(i, d.streets[i].points);
+    }
+    for (let i = 0; i < water; i++) {
+      if ((i & 255) === 255) yield;
+      index(streets + i, d.waterLines[i].points);
+    }
+    d.hoods.forEach((h, i) => index(streets + water + i, [h.at]));
   }
 
   /**
-   * Bucket the candidates. With `ctx` (the eager path, `?labelLazyPolicy=0`) only those the policy admits now; without
-   * it every named candidate, each with its policy test for the draw to run lazily.
+   * Item `n` of the overview (indexOverview's numbering) as a candidate with its policy test, made when a draw first
+   * meets it. Null while its class is not named at this zoom, so a view of the whole city makes only the big names.
    */
-  private rebuild(ctx: LabelContext): void {
-    this.buckets.clear();
-    drain(this.entries(ctx, 'overview', this.buckets));
-    drain(this.entries(ctx, 'pois', this.buckets));
-  }
-  private *entries(ctx: LabelContext | null, part: 'overview' | 'pois', into: Map<string, BucketEntry[]>): Generator<void, void, void> {
-    const keysOf = (c: LabelCandidate): Iterable<string> => {
-      const key = ([x, y]: readonly number[]) => `${Math.floor(x / BUCKET)},${Math.floor(y / BUCKET)}`;
-      if (!c.path) return [key(c.at!)];
-      let keys = this.pathKeys.get(c.path);
-      if (!keys) { keys = [...new Set(c.path.map(key))]; this.pathKeys.set(c.path, keys); }
-      return keys;
-    };
-    // Eager: the test runs now and only admitted candidates are bucketed. Lazy: every candidate is bucketed with its test.
-    const add = (c: LabelCandidate, test: PolicyTest) => {
-      if (ctx && !test(ctx)) return;
-      const entry: BucketEntry = { c, test: ctx ? null : test, rev: -1, vis: true };
-      for (const k of keysOf(c)) { const l = into.get(k); if (l) l.push(entry); else into.set(k, [entry]); }
-    };
-    const d = this.data;
-    if (part === 'overview' && d) {
-      for (let i = 0; i < d.streets.length; i++) {
-        const s = d.streets[i];
-        if ((i & 255) === 255) yield;
-        if (!s.name) continue;
-        const mid = s.points[s.points.length >> 1];
-        add({ id: `s${i}`, text: s.name, kind: 'street', priority: (STREET_STYLE[s.cls].order + 1) * 1000 + Math.min(999, this.lengthOf(s.points) / 10), path: s.points, minZoom: CLASS_LABEL_MINZOOM[s.cls] },
-          q => streetLabelVisible(q, s.name, mid[0], mid[1]));
-      }
-      for (let i = 0; i < d.waterLines.length; i++) {
-        const w = d.waterLines[i];
-        if ((i & 255) === 255) yield;
-        const mid = w.points[w.points.length >> 1];
-        add({ id: `w${i}`, text: w.name, kind: 'water', priority: 8000 + Math.min(999, this.lengthOf(w.points) / 10), path: w.points, minZoom: this.lengthOf(w.points) > 1500 ? 12.5 : 14.5 },
-          q => streetLabelVisible(q, w.name, mid[0], mid[1]));
-      }
-      d.hoods.forEach((h, i) => add({ id: `h${i}`, text: h.name.toUpperCase(), kind: 'hood', priority: 9000, at: h.at, minZoom: 13, maxZoom: 18.5 }, neighbourhoodLabelVisible));
+  private overviewEntry(n: number, keep = true): BucketEntry | null {
+    const kept = this.entries.get(n);
+    if (kept) return kept;
+    const d = this.data!;
+    let i = n, c: LabelCandidate, test: PolicyTest;
+    if (i < d.streets.length) {
+      const s = d.streets[i], minZoom = CLASS_LABEL_MINZOOM[s.cls];
+      if (keep && (minZoom ?? 0) > this.zoom) return null;
+      const path = s.points, mid = path[path.length >> 1], name = s.name;
+      c = { id: `s${i}`, text: name, kind: 'street', priority: (STREET_STYLE[s.cls].order + 1) * 1000 + Math.min(999, lineLength(path) / 10), path, minZoom };
+      test = q => streetLabelVisible(q, name, mid[0], mid[1]);
+    } else if ((i -= d.streets.length) < d.waterLines.length) {
+      const { name, points: path } = d.waterLines[i], mid = path[path.length >> 1], length = lineLength(path);
+      c = { id: `w${i}`, text: name, kind: 'water', priority: 8000 + Math.min(999, length / 10), path, minZoom: length > 1500 ? 12.5 : 14.5 };
+      test = q => streetLabelVisible(q, name, mid[0], mid[1]);
+    } else {
+      const h = d.hoods[i -= d.waterLines.length];
+      c = { id: `h${i}`, text: h.name.toUpperCase(), kind: 'hood', priority: 9000, at: h.at, minZoom: 13, maxZoom: 18.5 };
+      test = neighbourhoodLabelVisible;
     }
-    if (part === 'pois') for (const p of this.pois) add({ id: p.id, text: p.text, kind: p.kind, priority: p.priority, at: toLocal(p.lngLat[0], p.lngLat[1]), minZoom: p.minZoom ?? 16.5 },
-      q => poiLabelVisible(q, p.text) && (p.aliases ?? []).every(a => poiLabelVisible(q, a)));
+    // Eager: only admitted names are in the cells, so the draw has nothing left to test.
+    const entry: BucketEntry = { c, test: keep && !this.lazyPolicy ? null : test, rev: -1, vis: true };
+    if (keep) this.entries.set(n, entry);
+    return entry;
+  }
+
+  /** The POIs by cell: with `ctx` only those the policy admits now, without it each with its test for the draw to run. */
+  private bucketPois(ctx: LabelContext | null): void {
+    this.poiBuckets.clear();
+    for (const p of this.pois) {
+      const test: PolicyTest = q => poiLabelVisible(q, p.text) && (p.aliases ?? []).every(a => poiLabelVisible(q, a));
+      if (ctx && !test(ctx)) continue;
+      const c: LabelCandidate = { id: p.id, text: p.text, kind: p.kind, priority: p.priority, at: toLocal(p.lngLat[0], p.lngLat[1]), minZoom: p.minZoom ?? 16.5 };
+      const entry: BucketEntry = { c, test: ctx ? null : test, rev: -1, vis: true }, k = cellKey(c.at!), l = this.poiBuckets.get(k);
+      if (l) l.push(entry); else this.poiBuckets.set(k, [entry]);
+    }
   }
 
   private advance(ch: string, kind: LabelKind): number {
@@ -438,16 +463,22 @@ export class LabelLayer {
     const reach = cap ? frame.distance * 5 : 0;
     const bx0 = cap ? Math.max(bounds[0], pose![0] - reach) : bounds[0], bx1 = cap ? Math.min(bounds[2], pose![0] + reach) : bounds[2];
     const by0 = cap ? Math.max(bounds[1], pose![1] - reach) : bounds[1], by1 = cap ? Math.min(bounds[3], pose![1] + reach) : bounds[3];
+    const met = new Set<number>();
+    const meet = (e: BucketEntry) => {
+      const c = e.c;
+      if (!((c.minZoom ?? 0) <= zoom && zoom < (c.maxZoom ?? 99))) return;
+      if (this._aerialPoisOnly && c.kind === 'poi' && !this.aerialPoiIds.has(c.id)) return;
+      if (c.kind === 'poi' && this.markedOut.has(c.id)) return;
+      if (e.test) { if (e.rev !== this.policyRev) { e.rev = this.policyRev; e.vis = e.test(this.policyCtx!); } if (!e.vis) return; }
+      seen.add(c);
+    };
     for (let x = Math.floor(bx0 / BUCKET); x <= Math.floor(bx1 / BUCKET); x++)
-      for (let y = Math.floor(by0 / BUCKET); y <= Math.floor(by1 / BUCKET); y++)
-        for (const map of [this.buckets, this.poiBuckets]) for (const e of map.get(`${x},${y}`) ?? []) {
-          const c = e.c;
-          if (!((c.minZoom ?? 0) <= zoom && zoom < (c.maxZoom ?? 99))) continue;
-          if (this._aerialPoisOnly && c.kind === 'poi' && !this.aerialPoiIds.has(c.id)) continue;
-          if (c.kind === 'poi' && this.markedOut.has(c.id)) continue;
-          if (e.test) { if (e.rev !== this.policyRev) { e.rev = this.policyRev; e.vis = e.test(this.policyCtx!); } if (!e.vis) continue; }
-          seen.add(c);
-        }
+      for (let y = Math.floor(by0 / BUCKET); y <= Math.floor(by1 / BUCKET); y++) {
+        const k = `${x},${y}`;
+        for (const n of this.cells.get(k) ?? []) { met.add(n); const e = this.overviewEntry(n); if (e) meet(e); }
+        for (const e of this.poiBuckets.get(k) ?? []) meet(e);
+      }
+    if (this.entries.size > ENTRIES_KEPT) for (const n of this.entries.keys()) if (!met.has(n)) this.entries.delete(n);
     if (this.hoodsOnce && pose) {
       const keep = new Map<string, LabelCandidate>();
       const d = (c: LabelCandidate) => (c.at ? Math.hypot(c.at[0] - pose[0], c.at[1] - pose[1]) : Infinity);

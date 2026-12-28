@@ -1,0 +1,18 @@
+{
+ "pair": "shop-pots-oudezijds",
+ "sheet": "What is New pair sill-pots beside the 2025 street photo",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "In 1 the three potted plants hang in mid-air against the shopfront above the pavement, while in 2 they stand on the pavement; the drawings otherwise look the same.",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-ride",
+   "before": "54b792dc0c85eae12efca8ff30c51c6ea3d644e5",
+   "after": "a494961437ab95658040dbee0c9bd214d59060ab"
+  }
+ ],
+ "answer": "Sonnet, 26 Dec 2026, told only the picture"
+}

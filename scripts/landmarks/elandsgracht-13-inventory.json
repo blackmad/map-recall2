@@ -1,0 +1,268 @@
+{
+ "schemaVersion": 1,
+ "id": "elandsgracht-13",
+ "pand": "0363100012173863",
+ "brief": "scripts/landmarks/elandsgracht-13-brief.md",
+ "signature": [
+  "gables",
+  "dark-house",
+  "neck",
+  "grid",
+  "arch",
+  "garage"
+ ],
+ "walls": [
+  {
+   "tag": "w01-333",
+   "bearing": 333,
+   "lengthM": 19.26,
+   "centre": [
+    4.88184,
+    52.36986
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241216_0911_Track04_Sphere_00236",
+   "capturedAt": "2024-12-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gables",
+     "kind": "other",
+     "where": "three plastered gables with a square top and steps of brick arches",
+     "approxSizeM": [
+      4.3,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track04_Sphere_00236",
+     "how": "gables()"
+    },
+    {
+     "id": "panels",
+     "kind": "other",
+     "where": "brown brick panels between plaster piers, two pairs of cream windows each",
+     "approxSizeM": [
+      3.6,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track04_Sphere_00236",
+     "how": "gables()"
+    },
+    {
+     "id": "shop-windows",
+     "kind": "window-shape",
+     "where": "three wide shop windows in grey plaster",
+     "approxSizeM": [
+      3,
+      2.65
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track04_Sphere_00236",
+     "how": "elandsShop()"
+    },
+    {
+     "id": "red-doors",
+     "kind": "other",
+     "where": "dark red doors at 7 and 9-11",
+     "approxSizeM": [
+      0.92,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track04_Sphere_00236",
+     "how": "elandsShop()"
+    },
+    {
+     "id": "dark-house",
+     "kind": "other",
+     "where": "dark brick house of five floors with rails at the windows and a row of slits under a white cornice",
+     "approxSizeM": [
+      6.1,
+      15.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track04_Sphere_00234",
+     "how": "darkHouse()"
+    },
+    {
+     "id": "ah-letters",
+     "kind": "lettering",
+     "where": "Albert Heijn in blue letters over a blue line",
+     "approxSizeM": [
+      3.1,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track04_Sphere_00234",
+     "how": "boardSign() albert-heijn"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "glass sliding entrance and a pair of dark red doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track04_Sphere_00234",
+     "how": "elandsShop()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 6.14,
+   "centre": [
+    4.88236,
+    52.36979
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241121_1354_Track03_Sphere_00225",
+   "capturedAt": "2024-11-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "wide white cornice with a hoist beam",
+     "approxSizeM": [
+      6.1,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track03_Sphere_00225",
+     "how": "corniceHouse()"
+    },
+    {
+     "id": "sashes",
+     "kind": "window-shape",
+     "where": "black sashes in white surrounds, three a floor",
+     "approxSizeM": [
+      1.2,
+      1.88
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track03_Sphere_00225",
+     "how": "sash()"
+    },
+    {
+     "id": "bay",
+     "kind": "other",
+     "where": "white bay: frosted lights over black folding doors",
+     "approxSizeM": [
+      2.75,
+      3.62
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track03_Sphere_00225",
+     "how": "corniceHouse()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-93",
+   "bearing": 93,
+   "lengthM": 6.56,
+   "centre": [
+    4.88236,
+    52.36985
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241121_1354_Track03_Sphere_00224",
+   "capturedAt": "2024-11-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "neck",
+     "kind": "other",
+     "where": "brown brick neck gable with sandstone scrolls and a round head",
+     "approxSizeM": [
+      6.55,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_02283",
+     "how": "neckGable()"
+    },
+    {
+     "id": "grid",
+     "kind": "window-shape",
+     "where": "six black glazed doors in three rows of glass under a white fascia",
+     "approxSizeM": [
+      4.34,
+      3.13
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track03_Sphere_00224",
+     "how": "neckGable()"
+    },
+    {
+     "id": "door-302",
+     "kind": "other",
+     "where": "black door with a light above",
+     "approxSizeM": [
+      0.92,
+      3.15
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track03_Sphere_00224",
+     "how": "neckGable()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-153",
+   "bearing": 153,
+   "lengthM": 9.73,
+   "centre": [
+    4.88209,
+    52.36952
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241216_0911_Track22_Sphere_00005",
+   "capturedAt": "2024-12-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "arch",
+     "kind": "other",
+     "where": "tall arched passage with a stair behind an iron gate",
+     "approxSizeM": [
+      1.12,
+      4.46
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track22_Sphere_00005",
+     "how": "laneHouse()"
+    },
+    {
+     "id": "garage",
+     "kind": "other",
+     "where": "two dark green garage doors under stone lintels",
+     "approxSizeM": [
+      2.8,
+      2.44
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track22_Sphere_00005",
+     "how": "laneHouse()"
+    },
+    {
+     "id": "lane-windows",
+     "kind": "window-shape",
+     "where": "white windows in threes on two floors, a wide one either side on the first",
+     "approxSizeM": [
+      1.16,
+      1.52
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track22_Sphere_00005",
+     "how": "laneHouse()"
+    }
+   ]
+  }
+ ]
+}

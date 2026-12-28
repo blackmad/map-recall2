@@ -1,10 +1,13 @@
 import { withRoofParts } from './roofPartsMesh.js';
 import { roofPartsOn } from './roofParts.js';
+import { lowJutsOf, withLowJuts } from './lowJuts/draw.js';
+import { cutLowJuts } from './lowJuts/table.js';
 import { towersOnWalls } from './towerPodium.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
-import { straightenJoggedPolygons } from './joggedFronts.js';
+import { cutFrontStepsPolygons, STEPS_BUILT_BEFORE, STEPS_STREET_M } from './frontSteps.js';
+import { STEP_BUILT_BEFORE, straightenJoggedPolygons } from './joggedFronts.js';
 import { HOME_PORCHES, type HomePorch } from './homeDoors.js';
 import { hotelPlainSkips } from './hotelFront.js';
 import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
@@ -50,6 +53,7 @@ import { SPEC_SHOP_KIND } from './houseSpec/decorate.js';
 import { fieldsDraw, ownFields, specFieldsOn, type RouteAFields } from './houseSpec/routeAFields.js';
 import { PERIOD_WALLS, BARE_WALL_HEX, DEFAULT_FACADE_WALL_HEX, DEFAULT_SHOP_SIGN_HEX, FLAT_ROOF_GREYS, LOOK_VARIANTS, ROOF_SLOT_TONES, hexToRgb, roofTone, type BuildingLook } from './look/palette.js';
 import { decodeFurniture, MIN_CONFIDENCE, roofSlotHex } from './roofs/roofSlots.js';
+import { furnitureOnOutline } from './roofs/roofFurniture.js';
 import { FLAT_LID_EXPOSURE, flatRoofPriorHex, flatRoofToneEnabled, lowConfidenceReading, mappedTowardPrior, roofStampConfident, scaleHex } from './roofs/flatRoofTone.js';
 import { BOX_MIN_M2, LIP_MIN_M2, flatRoofSurfaceEnabled, flatRoofSurfaceLayer } from './roofs/flatRoofSurface.js';
 import { isRoofSlot } from './roofs/roofFacts.js';
@@ -67,7 +71,8 @@ import { SHED_LID_HEX, eavesOf, isGardenShed, isHolidayCabin, isStreetShed, ring
 import { MODERN_STYLE, postwarBrickColour } from './modernFacades.js';
 import { asShopKiosk, shopKioskIds, shopKioskOn } from './shopKiosk.js';
 import { asUtilityKiosk, kioskIds, kioskTriangles, utilityKioskOn } from './utilityKiosk.js';
-import { SegmentGrid } from './streetFronts.js';
+import { SegmentGrid, streetDistance } from './streetFronts.js';
+import { frontWall } from './look/frontWalls.js';
 import { prewarWall } from './look/prewarWalls.js';
 import { postwarWall } from './look/postwarWalls.js';
 import { annexesOn, annexHostOf, houseNear } from './look/annexes.js';
@@ -82,6 +87,7 @@ import { deckFloorM, isPassageDeck } from './passageFloors.js';
 import { wholeWindowsOn } from './partyWallStoreys.js';
 import { postwarStoreys } from './look/postwarWindows.js';
 import { parseReadEnd } from './postwarKit/endWalls.js';
+import { parseReadStreet, postwarStreetsOn } from './postwarKit/readStreet.js';
 import { DECK, levelRunBands, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn, withClosedGround } from './postwarKit/fronts.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
@@ -356,24 +362,82 @@ type UnitLogo = { layer: number; rect: readonly [number, number, number, number]
 type UnitChain = NonNullable<NonNullable<NonNullable<MeshBuilding['retailFront']>['units']>[number]['chain']>;
 /**
  * The outline a pand draws with: a round corner filed as a zigzag as its arc (jaggedCurves.ts), a flat front filed as short
- * steps as one line (joggedFronts.ts). Not where walls were read
+ * steps, or an old house's with one small step, as one line (joggedFronts.ts), and without the stone steps before an old
+ * house's door (frontSteps.ts, where the chunk's `streets` are known). Not where walls were read
  * or traced edge by edge (a street survey's `profiles` name their houses, and match them by wall), and never a corner
  * another of `pool` (the chunk's features and its context) stands on.
  */
-export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = []): number[][][][] {
-  const p = feature.properties, filed = asPolygons(feature.geometry);
-  if (p.specRecipe || p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
+export function drawnOutline(feature: Feature, pool: readonly Feature[], profiles: readonly StreetAppearanceProfile[] = [], streets: SegmentGrid | null = null): number[][][][] {
+  const p = feature.properties, whole = asPolygons(feature.geometry), filed = cutLowJuts(whole, lowJutsOf(p, whole));
+  if (p.kitWall || p.largeTier || p.frontCarrier || p.streetAppearance || p.rowFront || p.rowSeries || p.archUnit) return filed;
   if (profiles.some(s => s.buildingIds?.includes(String(p.id)) || s.frontages?.some(front => front.buildingId === p.id))) return filed;
-  const neighbours = () => {
-    const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5;
-    return pool.filter(f => f.properties.id !== p.id).map(f => asPolygons(f.geometry)).filter(q => {
-      const [a0, b0, a1, b1] = lngLatBox(q);
-      return a0 <= x1 + pad && a1 >= x0 - pad && b0 <= y1 + pad && b1 >= y0 - pad;
-    });
-  };
+  let near: number[][][][][] | undefined;
+  const neighbours = () => near ??= neighboursOf(filed, p.id, pool);
   // A described house draws its corners as filed, but a flat front filed as short steps held no window at all.
-  const straight = straightenJoggedPolygons(filed, neighbours);
+  const year = Number(p.constructionYear), house = streets && year > 0 && year < STEPS_BUILT_BEFORE ? cutFrontStepsPolygons(filed, (a, b) => wallSeesStreet(a, b, streets), (a, b) => !builtAgainst(a, b, neighbours())) : filed;
+  if (p.specRecipe) return house; // read wall by wall, on the front as it stands behind its steps
+  const straight = straightenJoggedPolygons(house, neighbours, isOldHouse(p));
   return p.houseSpec ? straight : smoothJaggedPolygons(straight, neighbours);
+}
+/**
+ * Front steps taken off a building with parts of different height (roofParts.ts), whose pieces are drawn as they were cut:
+ * drawnOutline does it for the others. Prinsengracht 309 kept its steps as a blind brick tower (David, 27 December 2026).
+ */
+export function withoutPieceSteps(pieces: MeshBuilding[], feature: Feature, pool: readonly Feature[], streets: SegmentGrid | null): MeshBuilding[] {
+  const p = feature.properties, year = Number(p.constructionYear);
+  if (pieces.length < 2 || !streets || !(year > 0 && year < STEPS_BUILT_BEFORE)) return pieces;
+  let near: number[][][][][] | undefined;
+  return pieces.map((b, i) => {
+    // The building's other pieces are neighbours too: a step between two of them is no flight in the street.
+    const others = () => [...(near ??= neighboursOf(asPolygons(feature.geometry), p.id, pool)), ...pieces.filter((_, k) => k !== i).map(o => o.polygons)];
+    const polygons = cutFrontStepsPolygons(b.polygons, (from, to) => wallSeesStreet(from, to, streets), (from, to) => !builtAgainst(from, to, others()));
+    return polygons === b.polygons ? b : { ...b, polygons: polygons.map(([ring, ...holes], k) => [ring === b.polygons[k]?.[0] ? ring : joinedFront(ring, others()), ...holes]) };
+  });
+}
+/** Corners the steps leave within 5 cm of a straight front, taken out: each short stretch between two is too narrow for a window. A corner another outline stands on stays. */
+function joinedFront(ring: number[][], others: readonly number[][][][][]): number[][] {
+  const held = new Set(others.flat(3).map(String)), out = ring.slice(0, -1);
+  for (let i = 0; i < out.length && out.length > 3;) {
+    const [a, c, b] = [out[(i + out.length - 1) % out.length], out[i], out[(i + 1) % out.length]];
+    const ux = (b[0] - a[0]) * KX_ORIGIN, uy = (b[1] - a[1]) * KY_ORIGIN, vx = (c[0] - a[0]) * KX_ORIGIN, vy = (c[1] - a[1]) * KY_ORIGIN, len = Math.hypot(ux, uy) || 1, along = (ux * vx + uy * vy) / len;
+    if (!held.has(String(c)) && along > 0 && along < len && Math.abs(ux * vy - uy * vx) / len < 0.05) out.splice(i, 1); else i++;
+  }
+  return [...out, out[0]];
+}
+/** Whether another building stands within 0.3 m of the middle of the wall from a to b (degrees, the house on its left). */
+export function builtAgainst(a: number[], b: number[], others: readonly number[][][][][]): boolean {
+  const dx = (b[0] - a[0]) * KX_ORIGIN, dy = (b[1] - a[1]) * KY_ORIGIN, len = Math.hypot(dx, dy) || 1;
+  const x = (a[0] + b[0]) / 2 + dy / len * 0.3 / KX_ORIGIN, y = (a[1] + b[1]) / 2 - dx / len * 0.3 / KY_ORIGIN;
+  return others.some(polygons => polygons.some(([ring]) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if ((ring[i][1] > y) !== (ring[j][1] > y) && x < (ring[j][0] - ring[i][0]) * (y - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) inside = !inside;
+    return inside;
+  }));
+}
+/** Whether the wall from a to b (degrees, the house on its left) looks at a street close by. */
+export function wallSeesStreet(a: number[], b: number[], streets: SegmentGrid): boolean {
+  const [[x0, y0], [x1, y1]] = [a, b].map(([lng, lat]) => [(lng - ORIGIN.lng) * KX_ORIGIN, (lat - ORIGIN.lat) * KY_ORIGIN]), len = Math.hypot(x1 - x0, y1 - y0);
+  return len > 0 && streetDistance({ x0, y0, x1, y1, nx: (y1 - y0) / len, ny: (x0 - x1) / len, len }, streets, null, -1, STEPS_STREET_M) < Infinity;
+}
+/** Built before the brick styles that really step a house front (joggedFronts.ts). An unknown year is not old. */
+export const isOldHouse = (p: { constructionYear?: unknown }): boolean => Number(p.constructionYear) > 0 && Number(p.constructionYear) < STEP_BUILT_BEFORE;
+/** The outlines of `pool` (not `id`'s own) whose box touches that of `filed`, in the pool's order. */
+export function neighboursOf(filed: number[][][][], id: unknown, pool: readonly Feature[]): number[][][][][] {
+  const [x0, y0, x1, y1] = lngLatBox(filed), pad = 1e-5, boxes = poolBoxes(pool), out: number[][][][][] = [];
+  for (let i = 0, at = 0; i < pool.length; i++, at += 4) {
+    if (boxes[at] <= x1 + pad && boxes[at + 2] >= x0 - pad && boxes[at + 1] <= y1 + pad && boxes[at + 3] >= y0 - pad && pool[i].properties.id !== id) out.push(asPolygons(pool[i].geometry));
+  }
+  return out;
+}
+/** The boxes of a chunk's features, measured once per list: every house of the chunk asks the same list for its neighbours. */
+const POOL_BOXES = new WeakMap<readonly Feature[], Float64Array>();
+function poolBoxes(pool: readonly Feature[]): Float64Array {
+  const held = POOL_BOXES.get(pool);
+  if (held && held.length === pool.length * 4) return held;
+  const boxes = new Float64Array(pool.length * 4);
+  pool.forEach((f, i) => boxes.set(lngLatBox(asPolygons(f.geometry)), i * 4));
+  POOL_BOXES.set(pool, boxes);
+  return boxes;
 }
 function lngLatBox(polygons: number[][][][]): [number, number, number, number] {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -439,6 +503,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // `?runDesign=houses`: only the storey and ground scale (the run's times the house's own factor); nothing else changes.
   const runHouse = runHouseSeedOf(p);
   if (runHouse) building.runHouse = runHouse;
+  if (runHouse && p.wallRunStated === true) building.runStated = true;
   building.openings = bayVariantOpenings({ ...bay.variant, kind: 'upper' }, look as Look);
   // Lane C pass 3b (`?c19Windows=1`): a generic c19 pand's head design rides on its openings to the extras.
   const c19Design = bay.c19Generic ? C19_CORRECTED[bay.style] : undefined;
@@ -527,6 +592,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (Array.isArray(p.retailBays) && p.retailBays.length) building.retailBays = p.retailBays as NonNullable<typeof building.retailBays>;
   // A hotel keeps its house's own ground storey (hotelFront.ts), unless its model opens windows onto the lobby (note b155bb16).
   const plainHotel = !!template && hotelPlainSkips(template[0]) && !building.retailBays;
+  // Its name still stands on that ground storey (David 2026-12-25 of the hotels: "there's ... nothing there?").
+  if (plainHotel && template?.[3]?.trim() && !chainKey && !building.retailFront) {
+    const letters = retailLogoLayer(), faces = letters !== null && retailRealOn() ? letters + TYPE_BASE : null;
+    building.hotelName = { at: [template[1], template[2]], word: template[3].trim(), ...(letters !== null ? { letters } : {}), ...(faces !== null ? { faces } : {}) };
+  }
   if (template && !redRow?.x && !(chainKey && !chainRow) && retailGroundOn() && (RETAIL_TEMPLATES as readonly string[]).includes(template[0]) && (!RETAIL_HELD.includes(template[0]) || (retailRealOn() && realAccepted(template[0]))) && (!p.frontCarrier || besideSpec) && !plainHotel
     // Lane chain-logos2: an own-front chain (CHAINS_OWN_FRONT) draws its real-only type template whether or not it won.
     && (!(REAL_ONLY_TEMPLATES as readonly string[]).includes(template[0]) || (retailRealOn() && (realAccepted(template[0]) || !!(retailChain && chainOwnFront(chainKey!)))))) {
@@ -609,7 +679,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // A roof read from the orthophoto (roof-facts sidecar) outranks the mapped tag and the grey prior.
   const measured = measuredRoofOf(p, look);
   building.lid = { hex: measured?.hex ?? mapped ?? FLAT_ROOF_GREYS[lookVariant(sid) % FLAT_ROOF_GREYS.length], flatLayer: roofBase + 3 };
-  if (measured?.furniture) building.measuredRoof = measured.furniture;
+  if (measured?.furniture) building.measuredRoof = { ...measured.furniture, furniture: furnitureOnOutline(measured.furniture.furniture, asPolygons(feature.geometry)[0]?.[0]?.[0], polygons) };
   // A real flat roof (no planned pitched roof): lane R5-E's tone and surface (roofs/flatRoofTone.ts, flatRoofSurface.ts).
   if ((!p.roofPlanned || p.roofShape === 'parapet') && !p.kitRoof && !p.kitWall) applyFlatRoof(building, p, look, sid, measured, !!mapped, look, footprintAreaM2(feature.geometry));
   // `?roofEdge=1` (roofs/roofEdge.ts): a flat kit roof (the generic school, feedback 8022e3's building) takes the edge band only.
@@ -761,6 +831,9 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     const front = building.shop || building.shopfront || minHeightM > 0.5 || building.postwarGrid.old || building.plainLayer === undefined ? drawn : withClosedGround(drawn, year, storeys, seed);
     if (building.readBalconies) { delete front.balcony; delete front.front; delete front.frontHex; }
     if (front.balcony && building.postwarGrid.casement) front.casement = true;
+    // A photographed street front (postwarKit/readStreet.ts): drawn on its own wall, without the bands the block drew.
+    const read = typeof p.readStreet === 'string' && !building.shop && !building.shopfront && !building.readBalconies && building.plainLayer !== undefined && postwarStreetsOn() ? parseReadStreet(p.readStreet) : null;
+    if (read) { building.readStreet = read; delete front.bands; }
     building.postwarFront = front;
     const ids = postwarFrontIds(front);
     if (ids.length) building.registerForce = [...(building.registerForce ?? []), ...ids];
@@ -1089,7 +1162,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
     const shellRoof = flat && !!chunkOptions.shellRoofs && !f.properties.gardenShed && !f.properties.kitRoof;
     // House rows: a series member's roof is its series' (no surveyed visual roof in place of it).
     const visualRoof = (!flat || shellRoof) && profiles.length && typeof f.properties.rowSeries !== 'string' ? sourceVisualRoof(f, profiles) : undefined;
-    const building = meshBuildingFor(visualRoof?.feature ?? f, look, flat && !shellRoof, visualRoof?.plan, surveyedEnvelopes.has(String(f.properties.id)) || (f.properties.roofParts && roofPartsOn()) ? undefined : drawnOutline(visualRoof?.feature ?? f, outlinePool, profiles));
+    const building = meshBuildingFor(visualRoof?.feature ?? f, look, flat && !shellRoof, visualRoof?.plan, surveyedEnvelopes.has(String(f.properties.id)) || (f.properties.roofParts && roofPartsOn()) ? undefined : drawnOutline(visualRoof?.feature ?? f, outlinePool, profiles, shedStreets));
     if (building && mode === 'walls' && f.properties.utilityKiosk && !f.properties.gardenRoom) {
       const outer = asPolygons(f.geometry)[0]?.[0], ring = outer && outer.length >= 4 ? localRing(outer) : null;
       if (ring) building.gardenRoom = { tris: kioskTriangles(ring, building.heightM, String(f.properties.id), nearestStreetPoint(ring, shedStreets)) };
@@ -1135,7 +1208,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   const complexOverrides = look === 'photo' && builtRaw.length >= 2 ? unifyComplexWalls(builtRaw.map((b): ComplexPart => {
     const p = featureById.get(b.id)?.properties ?? {};
     const yr = p.constructionYear == null || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
-    const authored = !!(p.kitWall || p.largeTier || p.frontCarrier || p.rowSeries || p.facadeMappedColour || specRecipeOf(p)?.wallHex || wallMeasured(p) || b.recipe?.wallHex || prewarWall(b.id) || postwarWall(b.id));
+    const authored = !!(p.kitWall || p.largeTier || p.frontCarrier || p.rowSeries || p.facadeMappedColour || specRecipeOf(p)?.wallHex || wallMeasured(p) || b.recipe?.wallHex || frontWall(b.id) || prewarWall(b.id) || postwarWall(b.id));
     const eligible = !b.bare && !b.industrial && !p.gardenShed && !p.utilityKiosk && !p.streetShed && (b.polygons[0]?.[0]?.length ?? 0) >= 3;
     return { id: b.id, ring: b.polygons[0]?.[0] ?? [], year: yr, heightM: b.heightM, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), authored, eligible, ...(handReadWall(wholePandId(p)) ? { fixed: true } : {}) };
   }), ORIGIN.lat) : null;
@@ -1145,7 +1218,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   // `shopHost` (groundFloor/unitClear.ts): a unit naming the business a pand nearby draws as its own row is that pand's.
   const built = shopHostOn() && !hostPuiOn() && builtLevel.some(b => (b.retailFront?.units?.length ?? 0) > 1) ? withoutRowedUnits(builtLevel, [...marked, ...contextFeatures]) : builtLevel;
   const layoutOnly = new Set(mode === 'rooms' || mode === 'cellRooms' ? features.filter(f => f.properties[ROOM_LAYOUT_ONLY] === true).map(f => String(f.properties.id)) : []);
-  const chunk = buildChunk(built.flatMap(b => withRoofParts(b, featureById.get(b.id)?.properties)).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.flatMap(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b?withRoofParts(b,f.properties):[];}), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile || layoutOnly.size ? { ...(chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {}), ...(layoutOnly.size ? { layoutOnly } : {}) } : {});
+  const chunk = buildChunk(built.flatMap(b => { const f = featureById.get(b.id); return f ? withLowJuts(withoutPieceSteps(withRoofParts(b, f.properties), f, outlinePool, shedStreets), f.properties, asPolygons(f.geometry)) : [b]; }).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.flatMap(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b?withLowJuts(withRoofParts(b,f.properties),f.properties,asPolygons(f.geometry)):[];}), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile || layoutOnly.size ? { ...(chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {}), ...(layoutOnly.size ? { layoutOnly } : {}) } : {});
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).
   if (!garden.length || mode === 'extras' || mode === 'rooms' || mode === 'cellRooms' || chunk.record) return chunk;
   const flatLayer = (BAY_LAYER_COUNT) + 3;

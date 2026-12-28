@@ -1,0 +1,17 @@
+{
+  "id": "wibautstraat-80",
+  "pand": "0363100012129127",
+  "replaces": "the large recipe wibautstraat-78-129127 (ordinary-0363100012129127)",
+  "identity": {
+    "addresses": "Wibautstraat 62-84 and Eerste Oosterparkstraat 50: Albert Heijn (2,408 m2), Gall & Gall, Etos (164 m2), a studio and 162 homes",
+    "bouwjaar": 1966,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "26 December 2026: openingstijden.nl and ah.nl list Albert Heijn and Gall & Gall at no. 80 and Etos at no. 62; all three and 'rapidd studioo' are lettered on 2025-06-20"
+  },
+  "streetNAP": 0.75,
+  "belowGroundMetres": -0.35,
+  "zeroAt": [
+    4.9112,
+    52.35572
+  ]
+}

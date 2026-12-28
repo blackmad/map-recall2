@@ -1,0 +1,1259 @@
+{
+ "share": {
+  "right": {
+   "share": 0.29245283018867924,
+   "margin": 0.08537947818933195,
+   "n": 106
+  },
+  "wrong": {
+   "share": 0.330188679245283,
+   "margin": 0.08814910678130321,
+   "n": 106
+  },
+  "unseen": 11,
+  "byEvidence": {
+   "front": {
+    "right": {
+     "share": 0,
+     "margin": 0.3967283542630536,
+     "n": 1
+    },
+    "wrong": {
+     "share": 0,
+     "margin": 0.3967283542630536,
+     "n": 1
+    }
+   },
+   "generic": {
+    "right": {
+     "share": 0.16071428571428573,
+     "margin": 0.09556942404543212,
+     "n": 56
+    },
+    "wrong": {
+     "share": 0.4107142857142857,
+     "margin": 0.12478029453366744,
+     "n": 56
+    }
+   },
+   "model": {
+    "right": {
+     "share": 0.5365853658536586,
+     "margin": 0.14598892767919883,
+     "n": 41
+    },
+    "wrong": {
+     "share": 0.17073170731707318,
+     "margin": 0.11368882979677933,
+     "n": 41
+    }
+   },
+   "register": {
+    "right": {
+     "share": 0,
+     "margin": 0.16220780975543847,
+     "n": 8
+    },
+    "wrong": {
+     "share": 0.625,
+     "margin": 0.27871019297733857,
+     "n": 8
+    }
+   }
+  },
+  "faults": [
+   [
+    "colour",
+    50
+   ],
+   [
+    "windows",
+    44
+   ],
+   [
+    "roof",
+    29
+   ],
+   [
+    "ground-floor",
+    23
+   ],
+   [
+    "ornament",
+    18
+   ],
+   [
+    "material",
+    16
+   ],
+   [
+    "balconies",
+    12
+   ],
+   [
+    "gable",
+    10
+   ],
+   [
+    "bay-windows",
+    8
+   ],
+   [
+    "window-type",
+    7
+   ],
+   [
+    "door",
+    5
+   ],
+   [
+    "blank-wall",
+    4
+   ],
+   [
+    "height",
+    3
+   ],
+   [
+    "other-building",
+    1
+   ],
+   [
+    "storeys",
+    1
+   ],
+   [
+    "broken",
+    1
+   ]
+  ]
+ },
+ "judged": [
+  {
+   "id": "0363100012063660",
+   "look": "off",
+   "faults": [
+    "bay-windows",
+    "windows"
+   ],
+   "note": "photo: canted bay windows under deep eave; game: mostly flat windows, stepped cornice.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012246283",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "material",
+    "windows",
+    "ground-floor",
+    "door"
+   ],
+   "note": "photo: glass curtain wall with stone portal; game: white block with ribbon windows.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012157364",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012175926",
+   "look": "off",
+   "faults": [
+    "colour",
+    "roof",
+    "ground-floor"
+   ],
+   "note": "photo: dark brown corner house, red tiled roof, white wooden shopfront; game: orange-brown, plainer front, different top.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012180143",
+   "look": "wrong",
+   "faults": [
+    "roof",
+    "windows",
+    "ground-floor",
+    "colour"
+   ],
+   "note": "photo: cream gabled canal house with shopfront; game: beige modern block with odd top and plain windows.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012184743",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo shows only the underside of a bridge and its wall.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012145455",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "roof",
+    "ornament"
+   ],
+   "note": "photo: dark red brick, tiled roof with dormers; game: light tan brick, white bands, no tiled roof.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012177134",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo is dark, distant and screened by tree and hedge.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012178734",
+   "look": "off",
+   "faults": [
+    "ground-floor"
+   ],
+   "note": "photo: cream wooden shopfront at street level; game: brick with ordinary windows.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012136169",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012160443",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012159665",
+   "look": "off",
+   "faults": [
+    "colour"
+   ],
+   "note": "photo: white-grey house with dark roof and white dormer; game: salmon red walls.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012230691",
+   "look": "off",
+   "faults": [
+    "other-building"
+   ],
+   "note": "photo: long dark glazed block only; game adds a tall beige building in front of it.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012172772",
+   "look": "off",
+   "faults": [
+    "window-type",
+    "balconies"
+   ],
+   "note": "photo: dark window frames, iron French balconies; game: white frames, no railings.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012177468",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "windows",
+    "roof",
+    "material"
+   ],
+   "note": "photo: tall dark brick canal house, white cornice; game: white-grey modern block with ribbon windows.",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012179465",
+   "look": "off",
+   "faults": [
+    "gable"
+   ],
+   "note": "photo: stepped red gable among ornate houses; game: plain brown tops.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012162886",
+   "look": "wrong",
+   "faults": [
+    "roof",
+    "balconies",
+    "colour",
+    "ground-floor"
+   ],
+   "note": "photo: yellow-brown brick, iron balconies, flat cornice, white base; game: brown, slate mansard, blue shop.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012132049",
+   "look": "wrong",
+   "faults": [
+    "roof",
+    "colour",
+    "windows",
+    "ground-floor"
+   ],
+   "note": "photo: light brown flat-roofed block, wide windows; game: narrow dark house with shaped gable.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012157072",
+   "look": "off",
+   "faults": [
+    "ground-floor",
+    "windows",
+    "ornament"
+   ],
+   "note": "photo: arched windows, stone bands, entrance steps; game: flat modern shopfront, plain square windows.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012253946",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "ornament",
+    "ground-floor"
+   ],
+   "note": "photo: black brick with white stripes, grey stone base; game: red brick with iron balconies.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012209907",
+   "look": "off",
+   "faults": [
+    "colour",
+    "windows"
+   ],
+   "note": "photo: dark brown brick house with white windows; game: pale beige, largely blank walls.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012244095",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012091135",
+   "look": "wrong",
+   "faults": [
+    "windows",
+    "colour",
+    "material"
+   ],
+   "note": "photo: plain brick wall with few small windows; game: large windows with grey-blue panels.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012170125",
+   "look": "unseen",
+   "faults": [],
+   "note": "large tree hides most of the middle building.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012181464",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012171627",
+   "look": "off",
+   "faults": [
+    "colour",
+    "ground-floor"
+   ],
+   "note": "photo: light pink with three wide open arches; game: dark red-pink with many narrow glazed arches.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012171925",
+   "look": "off",
+   "faults": [
+    "colour",
+    "windows"
+   ],
+   "note": "photo: grey-white fronts with billboard before the church; game: long red brick row.",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012099081",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "material",
+    "windows",
+    "door"
+   ],
+   "note": "photo: grey cladding with continuous ribbon windows; game: yellow with separate window groups and door.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012159351",
+   "look": "wrong",
+   "faults": [
+    "ground-floor",
+    "blank-wall",
+    "colour",
+    "ornament"
+   ],
+   "note": "photo: dark red banded brick, McDonald's shopfront; game: orange brick over blank grey ground floor.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012167353",
+   "look": "unseen",
+   "faults": [],
+   "note": "house is mostly hidden behind trees.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012183063",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "windows",
+    "window-type",
+    "bay-windows",
+    "balconies"
+   ],
+   "note": "photo: buff brick, yellow frames, glazed corner bays, balconies; game: red-brown brick, plain white windows",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012237337",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012174447",
+   "look": "off",
+   "faults": [
+    "colour",
+    "bay-windows"
+   ],
+   "note": "photo: black brick, white stripes, dark bays; game: brown brick at the middle, no bays",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012168339",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "material",
+    "windows",
+    "ornament"
+   ],
+   "note": "photo: pale stone mansion with balustrade; game: plain brown brick block",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012237309",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "material",
+    "windows"
+   ],
+   "note": "photo: brown brick house, white trim; game: flat beige plastered front with six bays",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012144045",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012171666",
+   "look": "off",
+   "faults": [
+    "windows",
+    "window-type"
+   ],
+   "note": "photo: dark house, two wide windows a floor; game: greyer, four narrow windows",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012167578",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012165810",
+   "look": "off",
+   "faults": [
+    "roof",
+    "balconies"
+   ],
+   "note": "photo: dormer gables with hoists, iron balconies; game: flat cornice, almost no balconies",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012119910",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012172460",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012118321",
+   "look": "off",
+   "faults": [
+    "colour",
+    "window-type"
+   ],
+   "note": "photo: white soffit and white multi-window dormer; game: black tiled underside, dark-framed strip window",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012173879",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012146952",
+   "look": "wrong",
+   "faults": [
+    "roof",
+    "height",
+    "storeys",
+    "windows",
+    "colour",
+    "material"
+   ],
+   "note": "photo: low thatched farmhouse with huge roof; game: two-storey red brick flat-roofed box",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012180831",
+   "look": "off",
+   "faults": [
+    "colour"
+   ],
+   "note": "photo: dark grey-brown brick house; game: red-brown brick",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012249015",
+   "look": "off",
+   "faults": [
+    "colour",
+    "material"
+   ],
+   "note": "photo: blue ribbed metal cladding; game: charcoal flat panels with a white-framed opening",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012136062",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012167550",
+   "look": "off",
+   "faults": [
+    "roof",
+    "door"
+   ],
+   "note": "photo: steep tiled roof with dormers, stone entrance; game: low grey roof, no dormers, plain door",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012241366",
+   "look": "wrong",
+   "faults": [
+    "windows",
+    "window-type",
+    "colour",
+    "material",
+    "ground-floor"
+   ],
+   "note": "photo: grey-green panels, wide large windows; game: white wall with many small punched windows",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012570811",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "windows",
+    "door",
+    "ground-floor"
+   ],
+   "note": "photo: dark box, glazed corners; game: light grey shed with garage doors, strip window, red door",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012073667",
+   "look": "off",
+   "faults": [
+    "balconies",
+    "windows",
+    "colour",
+    "ground-floor"
+   ],
+   "note": "photo: glazed galleries, banded round tower; game: white wall with punched windows, same rounded shape",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012170294",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012169391",
+   "look": "wrong",
+   "faults": [
+    "roof",
+    "windows",
+    "ornament",
+    "ground-floor",
+    "balconies"
+   ],
+   "note": "photo: mansard with dormers, white-framed windows, cafe; game: flat-roofed modern block with blank panels",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012186293",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012182611",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "windows",
+    "ornament"
+   ],
+   "note": "photo: tall white canal house; game: brown brick at that spot",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012170497",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012125462",
+   "look": "off",
+   "faults": [
+    "roof",
+    "colour"
+   ],
+   "note": "photo: dark brick under tiled pitched roof; game: light brick with flat white cornice",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012174183",
+   "look": "wrong",
+   "faults": [
+    "windows",
+    "window-type",
+    "colour"
+   ],
+   "note": "photo: red-brown brick, many-paned windows; game: pale brick with huge blank panes and grey panels",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012100497",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "roof",
+    "windows",
+    "material"
+   ],
+   "note": "photo: tan flat-roofed block with horizontal windows; game: red brick with grey pitched roof and dormers",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012181841",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "windows",
+    "balconies",
+    "material"
+   ],
+   "note": "photo: dark grey glazed front with balconies; game: white block with horizontal window strips",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012174924",
+   "look": "off",
+   "faults": [
+    "colour"
+   ],
+   "note": "photo: white and cream fronts at centre; game: dark and red-brown brick",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012178184",
+   "look": "off",
+   "faults": [
+    "windows",
+    "colour",
+    "ornament",
+    "ground-floor"
+   ],
+   "note": "photo: grey-brown, five bays; game: red with pale banding, three bays, single shopfront",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012090765",
+   "look": "wrong",
+   "faults": [
+    "blank-wall",
+    "colour",
+    "ground-floor",
+    "windows"
+   ],
+   "note": "photo: brown brick, grey projecting bays, red awnings; game: beige, large blank wall, none of those",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012175795",
+   "look": "off",
+   "faults": [
+    "ground-floor",
+    "door"
+   ],
+   "note": "photo: wooden shopfront with corner door and glazing; game: grey bricked-looking panels in red frame",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012168555",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo: far bank, overexposed, behind trees and lamp post",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012156786",
+   "look": "off",
+   "faults": [
+    "colour",
+    "roof",
+    "gable"
+   ],
+   "note": "photo: dark painted front with hoist dormer; game: orange-brown brick under slate mansard",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012179141",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012181014",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "material",
+    "ornament",
+    "balconies",
+    "windows",
+    "roof"
+   ],
+   "note": "photo: white stucco with balconies and crowned cornice; game: flat red brick fronts",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012155632",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012081431",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012162893",
+   "look": "wrong",
+   "faults": [
+    "gable",
+    "colour",
+    "windows",
+    "ornament"
+   ],
+   "note": "photo: orange brick, white pointed timber gable, arched window; game: flat dark brown front with cornice",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012086153",
+   "look": "off",
+   "faults": [
+    "bay-windows",
+    "balconies",
+    "roof",
+    "windows"
+   ],
+   "note": "photo: bay windows, balcony, white gable in slate roof; game: flat brick gable, plain windows",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012098315",
+   "look": "off",
+   "faults": [
+    "colour",
+    "windows",
+    "balconies",
+    "ornament"
+   ],
+   "note": "photo: red brick with narrow white panels; game: broad white framing and black balconies",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012136318",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo: trees hide nearly all of the building",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012116545",
+   "look": "off",
+   "faults": [
+    "roof",
+    "colour",
+    "ornament",
+    "broken"
+   ],
+   "note": "photo: dark brick, white top storey under eaves; game: lighter brick, no eaves, odd tall corner fin",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012099544",
+   "look": "off",
+   "faults": [
+    "windows",
+    "roof",
+    "ornament"
+   ],
+   "note": "photo: one block, paired small windows, stepped flat parapet; game: varied fronts with cornices and gable",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012165019",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012160207",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo: houses too distant and behind trees to judge",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012154238",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012171519",
+   "look": "wrong",
+   "faults": [
+    "windows",
+    "window-type",
+    "ornament",
+    "colour"
+   ],
+   "note": "photo: arched stone surrounds, green barred frames, narrow side lights; game: plain rectangles, white bands, darker brick",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012127963",
+   "look": "wrong",
+   "faults": [
+    "blank-wall",
+    "windows",
+    "bay-windows"
+   ],
+   "note": "photo: rounded corner with white window bands; game: large blank brick wall at the corner",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012173483",
+   "look": "off",
+   "faults": [
+    "windows",
+    "roof",
+    "ornament"
+   ],
+   "note": "photo: three windows wide, corbelled cornice, hoist dormer; game: two wide windows, white quoins, raised cap",
+   "evidence": "front"
+  },
+  {
+   "id": "0363100012179384",
+   "look": "off",
+   "faults": [
+    "colour",
+    "material"
+   ],
+   "note": "photo: grey concrete blank wall; game: brown wall of same shape",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012165046",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012169731",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012169452",
+   "look": "wrong",
+   "faults": [
+    "gable",
+    "roof",
+    "windows"
+   ],
+   "note": "photo: narrow dark gabled houses at centre; game: one wide brick corner building with hipped roof",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012135252",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012062886",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012145763",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012072143",
+   "look": "right",
+   "faults": [],
+   "note": "",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012092973",
+   "look": "wrong",
+   "faults": [
+    "roof",
+    "ground-floor",
+    "windows"
+   ],
+   "note": "photo: dark brick, flat roof, arched arcade. game: lighter brick, added gables, no arches, plain shopfront.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012162429",
+   "look": "off",
+   "faults": [
+    "gable",
+    "ornament",
+    "balconies",
+    "bay-windows"
+   ],
+   "note": "photo: white-striped brick, ornate gable, iron balconies. game: plain gable, few bands, white bays.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012185670",
+   "look": "off",
+   "faults": [
+    "gable",
+    "ground-floor"
+   ],
+   "note": "photo: row of pointed and stepped gables. game: flat white cornices with hoist beams.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012181693",
+   "look": "off",
+   "faults": [
+    "windows",
+    "roof"
+   ],
+   "note": "far view. photo: grey-white flats with balconies, stepped top. game: narrow cream block with pitched top.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012158407",
+   "look": "off",
+   "faults": [
+    "roof"
+   ],
+   "note": "photo: dark mansard with dormers above brick floors. game: flat parapet cornice, no mansard.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012121928",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo is almost all sky; only a roof edge and dormer show.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012109158",
+   "look": "wrong",
+   "faults": [
+    "windows",
+    "material",
+    "colour",
+    "bay-windows"
+   ],
+   "note": "photo: white stone, punched windows, rounded bays. game: dark glass curtain wall.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012173817",
+   "look": "wrong",
+   "faults": [
+    "colour",
+    "gable",
+    "windows"
+   ],
+   "note": "photo: cream warehouse-like gabled house with arched openings. game: red brick house with square windows.",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012170969",
+   "look": "off",
+   "faults": [
+    "ornament",
+    "gable",
+    "ground-floor"
+   ],
+   "note": "photo: near-black brick, cream cornice with crest, white base. game: brown brick, plain flat top, dark base.",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012187451",
+   "look": "wrong",
+   "faults": [
+    "material",
+    "colour",
+    "windows",
+    "balconies"
+   ],
+   "note": "photo: grey metal cladding, ribbon windows, rail balconies. game: orange brick with separate square windows.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012169104",
+   "look": "off",
+   "faults": [
+    "windows",
+    "colour"
+   ],
+   "note": "photo: dark brown house, three narrow windows a floor. game: red brick, fewer wider windows.",
+   "evidence": "register"
+  },
+  {
+   "id": "0363100012182190",
+   "look": "right",
+   "faults": [],
+   "note": "photo and game: dark corner block, white bands and cornice, white ground-floor strip.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012097331",
+   "look": "right",
+   "faults": [],
+   "note": "same rendered gable end with two windows; game is creamier than the grey photo.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012173794",
+   "look": "wrong",
+   "faults": [
+    "height",
+    "roof",
+    "windows",
+    "colour"
+   ],
+   "note": "photo: low old houses with red tiled roof behind trees. game: tall cream balcony block.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012158811",
+   "look": "wrong",
+   "faults": [
+    "blank-wall",
+    "ground-floor",
+    "windows",
+    "colour"
+   ],
+   "note": "photo: lighter brick corner with windows and cafe awnings. game: blank dark side wall, black openings.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012170299",
+   "look": "right",
+   "faults": [],
+   "note": "photo and game: tall grey gridded office block with glazed right section; game slightly greyer.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012185424",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo: facade hidden behind scaffolding and sheeting.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012174788",
+   "look": "off",
+   "faults": [
+    "ground-floor",
+    "gable",
+    "roof"
+   ],
+   "note": "photo: corner house with flat cornice and residential ground floor. game: pointed gable and black shopfront.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012113085",
+   "look": "off",
+   "faults": [
+    "roof",
+    "bay-windows",
+    "windows"
+   ],
+   "note": "photo: red brick with orange tiled roof and white bays. game: flat-topped brick, no bays.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012081533",
+   "look": "unseen",
+   "faults": [],
+   "note": "trees and distance hide the building in the middle of the photo.",
+   "evidence": "model"
+  },
+  {
+   "id": "0363100012174835",
+   "look": "right",
+   "faults": [],
+   "note": "canal house with shaped gable, brick, same storeys and window rhythm in both.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012571204",
+   "look": "wrong",
+   "faults": [
+    "roof",
+    "colour",
+    "windows",
+    "ground-floor"
+   ],
+   "note": "photo: dark hall with two curved roofs and red signs. game: flat grey box with square windows.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012087626",
+   "look": "off",
+   "faults": [
+    "colour",
+    "roof"
+   ],
+   "note": "photo: pale pinkish brick gable end with tall chimney. game: ochre yellow, no chimney.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012078400",
+   "look": "right",
+   "faults": [],
+   "note": "photo and game: brown brick five-storey block with white windows and red FEBO front.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012078038",
+   "look": "unseen",
+   "faults": [],
+   "note": "photo shows only trees and a car.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012171663",
+   "look": "off",
+   "faults": [
+    "gable",
+    "colour",
+    "roof",
+    "ornament"
+   ],
+   "note": "photo: dark brick building with ornate gables and arches. game: red brick, plain hipped roof.",
+   "evidence": "generic"
+  },
+  {
+   "id": "0363100012165841",
+   "look": "wrong",
+   "faults": [
+    "height",
+    "roof",
+    "material"
+   ],
+   "note": "photo: low house with tiled roof, mostly sky. game: tall white brick block with large windows.",
+   "evidence": "generic"
+  }
+ ]
+}

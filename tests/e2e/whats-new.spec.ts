@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { newestFirst } from '../../src/canalRecall/whatsNewLanded.ts';
 
 test('whats-new landing page shows counts, a drawn 3D card, and fits the viewport', async ({ page }) => {
   await page.goto('/canal-drive/whats-new.html');
@@ -97,15 +98,38 @@ test('whats-new changes list pages back through every older note', async ({ page
   const notes = JSON.parse(readFileSync(join(process.cwd(), 'public/canal-drive/whats-new-notes.json'), 'utf8')).notes
     .filter((n: { date?: string; title?: string }) => n && n.date && n.title);
   await page.goto('/canal-drive/whats-new.html');
-  const items = page.locator('#changes > li');
+  const items = page.locator('#changes .changes > li');
   await expect(items).toHaveCount(Math.min(12, notes.length));
   const more = page.locator('#changes-more');
   if (notes.length <= 12) { await expect(more).toBeHidden(); return; }
   await expect(more).toHaveText(`Show older changes (${(notes.length - 12).toLocaleString('en')} more)`);
   await more.click();
   await expect(items).toHaveCount(Math.min(24, notes.length));
-  const oldest = [...notes].sort((a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date)).at(-1);
+  const landed = JSON.parse(readFileSync(join(process.cwd(), 'public/canal-drive/whats-new-landed.json'), 'utf8'));
+  const oldest = newestFirst(notes as { date: string; title: string }[], landed).at(-1)!;
   while (await more.isVisible()) await more.click();
   await expect(items).toHaveCount(notes.length);
   await expect(items.last().locator('b')).toHaveText(oldest.title);
+});
+
+test('the newest landing stands on its own at the top, whatever day its notes were written', async ({ page }) => {
+  const notes = [{ date: '2026-12-26', title: 'Live this morning', text: '…' }, { date: '2026-12-25', title: 'Written yesterday, live tonight', text: '…' }, { date: '2026-12-25', title: 'Live yesterday', text: '…' }];
+  const more = Array.from({ length: 20 }, (_, i) => ({ date: '2026-12-24', title: `Tonight ${i}`, text: '…' }));
+  const landed = { through: 'x', landings: ['2026-12-25T12:00:00Z', '2026-12-26T06:00:00Z', '2026-12-26T21:00:00Z'],
+    notes: { '2026-12-26|Live this morning': 1, '2026-12-25|Written yesterday, live tonight': 2, '2026-12-25|Live yesterday': 0, ...Object.fromEntries(more.map(n => [`${n.date}|${n.title}`, 2])) } };
+  await page.route('**/whats-new-notes.json', route => route.fulfill({ json: { notes: [...notes, ...more] } }));
+  await page.route('**/whats-new-landed.json', route => route.fulfill({ json: landed }));
+  await page.goto('/canal-drive/whats-new.html');
+  const titles = page.locator('#changes .changes > li b');
+  await expect(titles.first()).toHaveText('Written yesterday, live tonight');
+  await expect(page.locator('#changes .landed-head')).toHaveText(['Newest update' + (await page.locator('#changes .landed-head span').first().textContent())]);
+  await expect(page.locator('#changes .landed-head span').first()).toContainText('21 changes');
+  // Every title of the update is listed; a click shows its note, on whatever page it is.
+  const all = page.locator('.landed-all');
+  if (!(await all.evaluate((d: HTMLDetailsElement) => d.open))) await all.locator('summary').click();
+  await expect(all.locator('button')).toHaveCount(21);
+  await all.getByRole('button', { name: 'Tonight 19', exact: true }).click();
+  await expect(titles.filter({ hasText: 'Tonight 19' })).toBeInViewport();
+  await expect(titles.last()).toHaveText('Live yesterday');
+  await expect(titles.nth(21)).toHaveText('Live this morning');
 });

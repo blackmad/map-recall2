@@ -12,6 +12,8 @@ import type { MeshArrays } from './drape.js';
 export const SAMPLE_M = 0.5, FLOAT_M = 0.01, FOOT_GAP_M = 0.005;
 /** The face looks this far out for the street it stands on, metres. */
 const REACH_M = 0.04;
+/** The stone also has a back, and the pavement belongs against that. A face is the back when the street, lower than what lies before the face by STREET_LOWER_M, is on the other side of the stone (STONE_M thick with its joint) within SIDE_M. */
+const STONE_M = 0.29, SIDE_M = 1.01, STREET_LOWER_M = 0.04;
 /** A kerb face is at least this high; anything lower in the kerb mesh is a seam's skirt. */
 const FACE_MIN_M = 0.15;
 /** Further off than this it is another level (a street under a bridge), not a bad joint. */
@@ -70,6 +72,12 @@ export function kerbContact(layers: Meshes): KerbContact {
   const kerb = layers.kerb;
   if (!kerb) return r;
   const at = streetSampler(layers), p = kerb.positions, ix = kerb.indices, col = kerb.colors;
+  /** The lowest thing drawn on one side of a face, from `from` metres off it. */
+  const lowest = (x: number, y: number, z: number, ux: number, uy: number, from: number) => {
+    let low = Infinity;
+    for (let d = from; d <= SIDE_M; d += 0.12) for (const q of at(x + ux * d, y + uy * d)) if (Math.abs(q - z) < OTHER_LEVEL_M) low = Math.min(low, q);
+    return low;
+  };
   // The lowest corner at each spot along the line: a face's lower edge joins two of them, its diagonal does not.
   const xy = (q: ArrayLike<number>, o = 0) => `${q[o].toFixed(3)},${q[o + 1].toFixed(3)}`, low = new Map<string, number>();
   for (let i = 0; i < p.length; i += 3) { const k = xy(p, i); low.set(k, Math.min(low.get(k) ?? Infinity, p[i + 2])); }
@@ -88,7 +96,7 @@ export function kerbContact(layers: Meshes): KerbContact {
       for (let k = 0; k < n; k++) {
         const f = (k + 0.5) / n, x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, z = a[2] + (b[2] - a[2]) * f, zs = at(x + ox, y + oy), s = nearest(zs, z);
         if (s === null) continue;
-        if (zs.some(q => Math.abs(q - z - (top - Math.min(a[2], b[2]))) < 0.06)) { r.behindM += l / n; r.worst.push({ kind: 'behind', z: 0, x, y }); }
+        if (zs.some(q => Math.abs(q - z - (top - Math.min(a[2], b[2]))) < 0.06) && lowest(x, y, z, nx / h, ny / h, REACH_M) < lowest(x, y, z, -nx / h, -ny / h, STONE_M) + STREET_LOWER_M) { r.behindM += l / n; r.worst.push({ kind: 'behind', z: 0, x, y }); }
         r.faceM += l / n;
         if (z - s > FOOT_GAP_M) { r.faceGapM += l / n; r.worst.push({ kind: 'gap', z: z - s, x, y }); }
       }

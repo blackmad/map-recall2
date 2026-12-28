@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "raamgracht-4-6",
+ "pand": "0363100012178217",
+ "brief": "scripts/landmarks/raamgracht-4-6-builder.ts",
+ "signature": [
+  "neck-gables",
+  "black-house",
+  "round-dormers",
+  "stone-entrance"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 17,
+   "lengthM": 41.3,
+   "centre": [
+    4.8982948,
+    52.3697565
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001660_pano_0000_001435",
+   "capturedAt": "2020-04-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "neck-gables",
+     "kind": "other",
+     "where": "two neck gables with scrolled stone wings on the Raamgracht, one on the Kloveniersburgwal",
+     "approxSizeM": [
+      4.2,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001660_pano_0000_001435",
+     "how": "neckGable; the carved festoons are plain lumps"
+    },
+    {
+     "id": "black-house",
+     "kind": "other",
+     "where": "black-painted house of four windows with a double stoop at the left",
+     "approxSizeM": [
+      13,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001660_pano_0000_001435",
+     "how": "front raam4h, doubleStoop"
+    },
+    {
+     "id": "round-dormers",
+     "kind": "other",
+     "where": "round-headed white dormers on the black house",
+     "approxSizeM": [
+      0.95,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001660_pano_0000_001435",
+     "how": "quay-row-kit dormer"
+    },
+    {
+     "id": "stone-entrance",
+     "kind": "other",
+     "where": "tall arched entrance bay with a pediment and an oval light above",
+     "approxSizeM": [
+      3,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001660_pano_0000_001435",
+     "how": "entrance"
+    }
+   ]
+  }
+ ]
+}

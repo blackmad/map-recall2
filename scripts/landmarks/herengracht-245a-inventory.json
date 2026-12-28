@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-245a",
+ "pand": "0363100012177515",
+ "brief": "scripts/landmarks/herengracht-245a-brief.md",
+ "signature": [
+  "hg-cornice",
+  "hg-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-8",
+   "bearing": 8,
+   "lengthM": 6.9,
+   "centre": [
+    4.887415,
+    52.37222
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-273",
+   "bearing": 273,
+   "lengthM": 4.9,
+   "centre": [
+    4.8873635,
+    52.372202
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01118",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "hg-cornice",
+     "kind": "other",
+     "where": "heavy white cornice on brackets round two sides",
+     "approxSizeM": [
+      11.7,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00334",
+     "how": "cornice in the builder"
+    },
+    {
+     "id": "hg-corner",
+     "kind": "other",
+     "where": "white shopfront with the door in the cut-off corner",
+     "approxSizeM": [
+      11.7,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track01_Sphere_00334",
+     "how": "shopfront in the builder"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

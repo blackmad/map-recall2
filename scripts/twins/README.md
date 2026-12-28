@@ -1,0 +1,56 @@
+# One model for all houses of one design
+
+Amsterdam's builders put up the same house several times over. This folder finds those houses on the street photos and draws each
+design once.
+
+## Find them
+
+1. `photos.ts <ids.json> <photo dir> [--shard=0/4]`: a straight photo of each front, 40 px a metre, the pavement at the foot.
+   Four processes do 2 to 3 houses a second. Run it again to go on.
+2. `features.py <photo dir> <feature dir>`: what a free picture model sees in every 0.4 m of wall (EfficientNetV2-S, 7 a second).
+3. `search.py <facts.json> <feature dir> <pairs.json>`: the pairs that look alike, with a score, also mirrored. Neighbours within
+   60 m are always compared.
+4. `groups.py <facts.json> <pairs.json> <groups.json>`: the pairs joined into groups by the table below, with who is mirrored.
+
+What a score is worth, looked at by eye on 27 December 2026:
+
+| pair | one design |
+|---|---|
+| 0.36 or more | nearly always (60 pairs seen) |
+| 0.24 to 0.34, within 60 m, height within 0.35 m and width within 0.2 m | 15 of 18 |
+| the same score and size, but over 300 m apart | 1 of 18 at most |
+| the same score within 60 m, but another height or width | 8 of 18 |
+| same size and year within 60 m, photos do not match | 6 of 24 |
+
+So size and place help to settle a doubtful match and never make one. Building years differ between true sisters. The ground
+storey is left out of the comparison, because shops change; a gable or dormer may still differ.
+
+## Draw them
+
+- `designs/<street>.ts`: a design, in the metres of its own straightened photo, from the pieces in `house.ts`. The storeys above and
+  the ground storey are apart, so sister houses share the first and pick from the second.
+- `rows.ts`: which houses take it, with their ground storey, mirrored or not.
+- `sheet.ts <out.jpg> <photo dir> <design>:<ground>:<pand>`: photo and model beside each other at one scale.
+- `place.ts --publish`: writes the models and places them through the building types
+  (`src/canalRecall/buildingTypes/runtime.ts`): one mesh in memory for all its houses, a plain box beyond 140 m
+  (with its windows, if the design states them).
+- `npm run types:bundle` after that: the game reads the types from packs, one per 700 m square (`src/canalRecall/buildingTypes/packs.ts`),
+  not from the single files. `check:type-packs` in the gate says when it was forgotten.
+- `designs.test.ts`: every house placed once, no front that can be looked through.
+
+Shops: a building type has no live shop, so a house with an open shop stays out of `rows.ts` until it can have one.
+
+## Houses as one line
+
+`line.ts` turns one line of the row kits (`scripts/landmarks/amsterdam-1890-row.ts` and the kits around it) into a building type,
+and adds the parts those kits lacked. A line is 500 to 900 characters; a design written out in full about 1,500.
+
+- `designs/nassaukade.ts`, in the game: 43 designs on 64 houses. Each is a `read(...)`: the front in the metres of its own photo
+  (windows, storeys, bands, balconies, stoop), so it can be written straight off a photo with a metre grid.
+- `designs/frederik-hendrik.ts`, in the game: 57 houses on 8 designs (31 of 1887, 26 of 1898). Two builders repeated one house each, so two
+  functions (`of1887`, `of1898`) with a few switches make nearly all of them.
+- A corner house has a `side`: a second line for its wall in the side street.
+- `brown` takes the evening sun out of a wall colour read from a photo; `stoop` is the height of the front door.
+- Beyond 140 m a line house keeps its windows, white ground storey and cornice as flat panes (`nominal.far`, about 100 triangles).
+- `designs/trial.ts` holds the first five houses, each with the finished house it starts from, not placed. `trial-sheet.ts` draws
+  photo, start, sizes only and result side by side.

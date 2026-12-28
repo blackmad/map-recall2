@@ -1,0 +1,35 @@
+{
+ "id": "haarlemmerstraat-1",
+ "name": "Haarlemmerstraat 1, corner of the Singel",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1650,
+ "surveyedSource": "BAG pand 0363100012179422 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012179422 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8c6c57",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4b4743",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "white": "#e4dfd2",
+  "iron": "#4a4a49",
+  "green": "#26332c",
+  "frame": "#e6e2d6",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 1, corner of the Singel",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "measured on straightened municipal panoramas, roofs from the national height scan; the wall against the neighbour is not seen"
+}

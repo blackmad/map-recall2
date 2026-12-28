@@ -1,0 +1,26 @@
+{
+ "pic": "2026-12-27-spuistraat-corner-after",
+ "sha": "b73a78e1441def4d",
+ "at": "52.373319,4.888831,140",
+ "photo": "2025, 0 m away",
+ "faults": [
+  {
+   "kind": "wrong use",
+   "where": "office-left-face (29-40 % from the left)",
+   "what": "game: none; photo: Filling Pieces fashion shop (\"FILLING PIECES\")",
+   "answer": "known: a live shop in a rebuilt model needs David's own yes; listed in TODO, weak-model pass"
+  },
+  {
+   "kind": "wrong use",
+   "where": "office-corner-front (40-56 % from the left)",
+   "what": "game: none; photo: Filling Pieces fashion shop (\"FILLING PIECES\")",
+   "answer": "known: a live shop in a rebuilt model needs David's own yes; listed in TODO, weak-model pass"
+  },
+  {
+   "kind": "strip",
+   "where": "office-corner-front (40-56 % from the left)",
+   "what": "flat dark grey panel on the ground floor just right of the corner door (photo does not show it)",
+   "answer": "not a fault: the photo has dark panels on both sides of the corner door"
+  }
+ ]
+}

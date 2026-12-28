@@ -25,7 +25,7 @@ test('a plant is filled with tufts, each at its own place after a trip through t
   assert.equal(items.length, 18);
   for (const t of tufts) {
     const best = Math.min(...items.map(i => { const [x, y] = toLocal(i.lng, i.lat), u = (x - a[0]) * 0.6 + (y - a[1]) * 0.8, off = (x - a[0]) * 0.8 - (y - a[1]) * 0.6; assert.ok(off > 0.1 && off < 0.6, `on the street side, ${off}`); return Math.hypot(u - t.u, i.z - t.z); }));
-    assert.ok(best < 0.12, `${best}`);
+    assert.ok(best < 0.2, `${best}`); // off the photo's grid by up to 0.09 m each way
   }
 });
 test('a climber lies flat on the wall', () => { const tall = tuftsOf(Array.from({ length: 16 }, (_, z) => [0, 1, 2, 3].map(u => ({ u, z, tone: 0 }))).flat()); assert.ok(tall.every(t => t.out === 0)); });

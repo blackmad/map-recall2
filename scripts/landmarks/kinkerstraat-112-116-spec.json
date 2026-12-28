@@ -8,5 +8,24 @@
   ],
   "built": "1908",
   "style": "Early-20th-century Amsterdam red-brick shopfront pair with straddling twin dormer tower and Amsterdam School moulded-brick corner bay (LOT61)",
-  "notes": "2 contiguous BAG panden (116 Knip je Knap & 112-114 LOT61 Coffee Roasters): 4-storey red-brown brick elevation with white sashes, straddling twin brick dormer tower over the party line, and a richly corbelled moulded-brick vertical ornament bay + chimney stack on the east side of 112. Measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11; docs/images/kinkerstraat/kinker-112-116-sheet.jpg)."
+  "notes": "2 contiguous BAG panden (116 Knip je Knap & 112-114 LOT61 Coffee Roasters): 4-storey red-brown brick elevation with white sashes, straddling twin brick dormer tower over the party line, and a richly corbelled moulded-brick vertical ornament bay + chimney stack on the east side of 112. Measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11; docs/images/kinkerstraat/kinker-112-116-sheet.jpg).",
+  "materialOverrides": {
+    "brick": "#9d8676",
+    "pink": "#aa8069",
+    "ochre": "#75635a",
+    "greyBrick": "#8d7666",
+    "stone": "#ebe8dd",
+    "frame": "#f2f0e8",
+    "paintBlack": "#34393e",
+    "bronze": "#23272b",
+    "green": "#2f5040",
+    "copper": "#cfae62",
+    "slate": "#4d5359",
+    "concrete": "#8f8d88",
+    "gold": "#8f8e8a",
+    "red": "#8a2f2c",
+    "blue": "#2b4f8c",
+    "glass": "#4f6d80",
+    "canopyGlass": "#7f98a6"
+  }
 }

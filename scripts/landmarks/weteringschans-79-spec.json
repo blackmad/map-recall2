@@ -1,0 +1,35 @@
+{
+ "id": "weteringschans-79",
+ "name": "Weteringschans 79",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1882,
+ "surveyedSource": "BAG pand 0363100012172715 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012172715 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#a4543c",
+  "stone": "#d9d3c4",
+  "bronze": "#2b2d31",
+  "slate": "#8d9194",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "sandstone": "#dccfae",
+  "concrete": "#8b8a86",
+  "frame": "#efebe0",
+  "blue": "#3f4c54",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Weteringschans 79",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "fronts measured on straightened municipal panoramas of 2022 and 2023; roof decks from the national height scan; the rear is partly hidden by a terrace"
+}

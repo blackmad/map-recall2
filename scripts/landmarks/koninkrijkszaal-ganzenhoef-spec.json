@@ -1,0 +1,46 @@
+{
+ "id": "koninkrijkszaal-ganzenhoef",
+ "name": "Koninkrijkszaal van Jehovah's Getuigen Ganzenhoef",
+ "heightMetres": 11.5,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1998,
+ "surveyedSource": "BAG pand 0363100012132791 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012132791 Koninkrijkszaal van Jehovah's Getuigen (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#474143",
+  "greyBrick": "#77716d",
+  "stone": "#ced2d2",
+  "sandstone": "#9aa2a6",
+  "glass": "#46525a",
+  "dark": "#2f3336",
+  "bronze": "#7d5638",
+  "slate": "#55565a",
+  "ochre": "#b9bcba"
+ },
+ "attribution": {
+  "title": "Koninkrijkszaal van Jehovah's Getuigen Ganzenhoef",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.963244,
+  52.320366
+ ],
+ "extraSuppressOsmIds": [
+  "w282293967",
+  "w282293972",
+  "w1428145947",
+  "w1428145949",
+  "w1428145950",
+  "w1428145952",
+  "w1428145953",
+  "tower:NL.IMBAG.Pand.0363100012132791",
+  "tower:NL.IMBAG.Pand.0363100012131264"
+ ]
+}

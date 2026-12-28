@@ -36,7 +36,7 @@ export type FacadeUniforms = {
 };
 
 import { HIGHLIGHT_GLSL, highlightDefines } from '../look/highlight.js';
-import { WINDOW_SDF_GLSL, windowSdfBandUniforms } from '../look/windowSdf.js';
+import { CELL_INSET_GLSL, WINDOW_SDF_GLSL, windowInsetGlsl, windowInsetMix, windowInsetOn, windowSdfBandUniforms } from '../look/windowSdf.js';
 import { glassCutGlsl } from '../signFlush.js';
 import { PHOTO_WALL_CELL_MEAN } from '../look/palette.js';
 import { installThinFade } from '../look/thinFade.js';
@@ -103,7 +103,7 @@ export function createLitFacadeMaterial(THREE: any, uniforms?: Partial<FacadeUni
     shader.uniforms.roofLayers = shared.roofLayers;
     shader.uniforms.roofTier = shared.roofTier;
     shader.uniforms.cellTier = shared.cellTier;
-    if (options.windowTable) { shader.uniforms.windowTable = { value: options.windowTable }; shader.uniforms.windowSdfMix = windowSdfMix; shader.uniforms.windowSdfBand = band.windowSdfBand; shader.uniforms.windowSdfShape = band.windowSdfShape; }
+    if (options.windowTable) { shader.uniforms.windowTable = { value: options.windowTable }; if (windowInsetOn()) shader.uniforms.windowInsetMix = windowInsetMix; shader.uniforms.windowSdfMix = windowSdfMix; shader.uniforms.windowSdfBand = band.windowSdfBand; shader.uniforms.windowSdfShape = band.windowSdfShape; }
     if (lodBias) shader.uniforms.cellLodBias = lodBias.cellLodBias;
     if (aniso) { shader.uniforms.cellAniso = aniso.cellAniso; shader.uniforms.cellAnisoRule = aniso.cellAnisoRule; }
     if (taps) { shader.uniforms.cellTaps = taps.cellTaps; shader.uniforms.cellTapsSdf = taps.cellTapsSdf; }
@@ -122,7 +122,7 @@ uniform float cityTone;
 uniform vec3 cityFlat;
 uniform float wallGain;
 ${ROOF_TIER_GLSL}
-${FACADE_TIER_GLSL}
+${FACADE_TIER_GLSL}${CELL_INSET_GLSL}
 ${WINDOW_SDF_GLSL}
 varying vec2 vFacUv;
 flat varying float vLayer;
@@ -138,7 +138,10 @@ if (cityFade < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.5698
       .replace('#include <map_fragment>', `
 vec3 fp = vec3(cellFootUv(vFacUv, vLayer), vLayer);
 vec3 fc; vec2 fm;
-cellTierSample(fp, vFacDist, fc, fm);
+cellTierSample(fp, vFacDist, fc, fm);${windowInsetGlsl()}
+#ifdef CITY_CELL_INSET
+cellInset(vFacUv, vLayer, fc, fm);
+#endif
 #ifdef CITY_WINDOW_SDF
 windowSdf(vFacUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)})), fc, fm);
 #endif
@@ -152,8 +155,8 @@ if (cityTone < 1.0) gl_FragColor.rgb = mix(cityFlat, gl_FragColor.rgb, cityTone)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
 if (HL_PAINT(vHighlight)) totalEmissiveRadiance += vec3(${HIGHLIGHT_LINEAR.join(', ')}) * 0.45;`);
   };
-  material.defines = { ...(material.defines ?? {}), ...highlightDefines(), ...(options.windowTable ? { CELL_TIER_PROBE: '', CITY_WINDOW_SDF: '' } : {}), ...(options.farWindows ? { FAR_WINDOWS: '' } : {}), ...(lodBias ? { CELL_LOD_BIAS: '' } : {}), ...(aniso ? { CELL_TIER_ANISO: '' } : {}), ...(taps ? { CELL_TAPS: '' } : {}) };
-  const programKey = `${options.windowTable ? 'shared-frame-facade-v7-wsdf2' : 'shared-frame-facade-v7'}${options.farWindows ? '-fwin' : ''}${lodBias ? '-lodb' : ''}${aniso ? '-aniso' : ''}${taps ? '-taps' : ''}`;
+  material.defines = { ...(material.defines ?? {}), ...highlightDefines(), ...(options.windowTable ? { CELL_TIER_PROBE: '', CITY_WINDOW_SDF: '', ...(windowInsetOn() ? { CITY_CELL_INSET: '' } : {}) } : {}), ...(options.farWindows ? { FAR_WINDOWS: '' } : {}), ...(lodBias ? { CELL_LOD_BIAS: '' } : {}), ...(aniso ? { CELL_TIER_ANISO: '' } : {}), ...(taps ? { CELL_TAPS: '' } : {}) };
+  const programKey = `${options.windowTable ? `shared-frame-facade-v7-wsdf2${windowInsetOn() ? '-inset' : ''}` : 'shared-frame-facade-v7'}${options.farWindows ? '-fwin' : ''}${lodBias ? '-lodb' : ''}${aniso ? '-aniso' : ''}${taps ? '-taps' : ''}`;
   material.customProgramCacheKey = () => programKey;
   // The facade layer reads and writes these like a ShaderMaterial's uniforms.
   material.uniforms = options.windowTable || lodBias || aniso || taps ? { ...shared, ...(options.windowTable ? { windowSdfMix, ...band } : {}), ...(lodBias ?? {}), ...(aniso ?? {}), ...(taps ?? {}) } : shared;

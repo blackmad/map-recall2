@@ -1,204 +1,173 @@
 import type {BuildingTools} from './cultural-builders';
-import {addPolys, balcony, flushFaces, slab, type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, door, faceRetailBay, retailBay, type Front, type P2, type Src, type Win, type Zone} from './hand-block-kit';
-import {ARCADE_Y, arcadeMouth, beamLetters, drawArcade} from './arcade-kit';
-import source from './kinkerstraat-109-footprints.json';
+import {beamLetters} from './arcade-kit';
+import {Bow, Front, openShop, outline, rect, roof, type Col, type Hole, type P2} from './masonry-front-kit';
+import {doorHole, drawCells, flat, rowPlan, sash, stairDoor, type Cell, type Door} from './shop-row-kit';
 
 /**
- * Kinkerstraat 109-161 / Tollensstraat (13 BAG panden, 1989): 120.9 m dark-brick two-storey arcade housing block.
+ * Kinkerstraat 109-161 (13 BAG panden, 1989), between the Bilderdijkstraat side and the market square: brown brick on a two-storey arcade.
  *
- * Measured on rectified Gemeente Amsterdam panoramas (CC BY 4.0, scripts/landmarks/kinkerstraat-109-brief.md):
- *  - w01-337 (Kinkerstraat, 120.85 m, 2025-06-30): continuous two-storey dark concrete/stone arcade with recessed shopfronts
- *    below and a railed first-floor gallery above (y 0-6.3 m); three upper storeys of dark brown-grey brick with paired/wide
- *    white-framed windows, four deep recessed vertical stair slots, projecting concrete roof canopy fins along the roofline,
- *    and the signature curved cantilevered brick drum bay over 125 (s 53.5-67.3, y 12.1-16.2 m).
- *  - w03-67 (Tollensstraat east end, 20.5 m, 2025-07-31): massive stepped cantilevered concrete balcony decks at storeys 2 & 3
- *    (plus corner balcony at storey 1) with vertical steel bar railings, over powder-blue doors and the Simon Levelt shopfront.
- *  - w02-157 (south courtyard front, 94.8 m, 2025-07-31): brown brick with continuous white horizontal floor bands and wide
- *    white-framed windows.
+ * Read off Gemeente Amsterdam panoramas (CC BY 4.0) rectified onto each wall: recording_2025-06-30_05-16-46_00422, _00421, _00418, _00414,
+ * _00412, _00408, _00407, _00403, _00400 (Kinkerstraat, nine overlapping crops, and the same on the shops' own line 3 m back),
+ * recording_2025-07-31_10-53-44_00439 (east side), b_20241129_0829_Track03_Sphere_00212 (east corner),
+ * b_20241211_0838_Track43_Sphere_00042 and _00043 (west corner and side). Heights are above the pavement, half a metre over their zero.
+ * The front is the same from both ends to its middle: blue-grey stone piers every 5.71 m through two storeys, shops 3 m back, a gallery with
+ * concrete posts over them, then paired and wide white windows, three open stair slots and a middle one under a curved brick bay, concrete
+ * hoods over the top windows, and a white glazed bay tower stepping back at each corner. Outline: BAG. Heights: 3DBAG.
+ * The court has no public view: its steps are 3DBAG's, its plain windows inferred. On the west side the market stalls hide the ground floor.
  */
-const src = source as unknown as Src;
 const C = {
-  brick: 'brick', conc: 'concrete', white: 'stone', frame: 'frame', blue: 'blue', dark: 'dark', roof: 'slate',
-  // palette name only (spec materialOverrides): the pavement running in under the block
-  paving: 'ochre',
-  // palette name only: the dark blue-grey stone of the arcade's two-storey piers
-  pier: 'copper',
+  brick: 'brick', conc: 'concrete', white: 'stone', frame: 'frame', door: 'blue', ink: 'paintBlack', iron: 'bronze', roof: 'slate', paving: 'ochre', pier: 'copper', timber: 'red',
 } as const satisfies Record<string, Col>;
-
-const WIN2: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 2};
-const WIN3: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 3};
-const WIN1: OpenOpts = {depth: 0.18, edge: 0.07, bar: 0.05, frame: C.frame, cols: 1};
-const SLOT: OpenOpts = {depth: 1.8, edge: 0.08, frame: C.dark, back: C.dark, cols: 1};
-const GALLERY: OpenOpts = {depth: 1.6, edge: 0.08, frame: C.dark, back: C.dark, cols: 2};
-
-/** Curved cantilevered brick drum bay over Kinkerstraat 125 (s0..s1, projecting `proj` m, y0..y1). */
-function curvedDrum(b: BuildingTools, F: FR, s0: number, s1: number, y0: number, y1: number, proj: number) {
-  const segs = 6, cx = (s0 + s1) / 2, rx = (s1 - s0) / 2;
-  const pts: [number, number][] = Array.from({length: segs + 1}, (_, i) => {
-    const ang = Math.PI * (1 - i / segs); // pi..0 so left->right along t
-    return [cx + Math.cos(ang) * rx, Math.sin(ang) * proj];
-  });
-  // Curved concrete soffit slab (y0-0.35..y0)
-  const slabQuads: {pts: [number, number, number][]}[] = [];
-  const wallQuads: {pts: [number, number, number][]}[] = [];
-  const roofQuads: {pts: [number, number, number][]}[] = [];
-  const yBot = y0 - 0.35;
-  for (let i = 0; i < segs; i++) {
-    const [t0, o0] = pts[i], [t1, o1] = pts[i + 1];
-    slabQuads.push({pts: [[t0, yBot, o0], [t1, yBot, o1], [t1, y0, o1], [t0, y0, o0]]});
-    slabQuads.push({pts: [[cx, yBot, 0], [t1, yBot, o1], [t0, yBot, o0]]});
-    wallQuads.push({pts: [[t0, y0, o0], [t1, y0, o1], [t1, y1, o1], [t0, y1, o0]]});
-    roofQuads.push({pts: [[cx, y1, 0], [t0, y1, o0], [t1, y1, o1]]});
-    // Closed frame + glass boxes anchored flush to each curved facet (zero floating, >= 6 cm depth)
-    const dx = t1 - t0, dz = o1 - o0, L = Math.hypot(dx, dz) || 1;
-    const ox = F.f.origin[0] + F.f.tangent[0] * t0 + F.f.n[0] * o0;
-    const oz = F.f.origin[1] + F.f.tangent[1] * t0 + F.f.n[1] * o0;
-    const tx = (F.f.tangent[0] * dx + F.f.n[0] * dz) / L;
-    const tz = (F.f.tangent[1] * dx + F.f.n[1] * dz) / L;
-    const segF = {origin: [ox, oz] as P2, tangent: [tx, tz] as P2, n: [-tz, tx] as P2};
-    const wy0 = y0 + 0.55, wh = Math.min(2.3, y1 - y0 - 1.3), ww = L - 0.95;
-    if (i >= 1 && i <= 3 && ww > 0.5) {
-      slab(b, segF, L / 2, wy0, ww, wh, 0.08, C.frame, 0);
-      slab(b, segF, L / 2, wy0 + 0.1, ww - 0.2, wh - 0.2, 0.06, 'glass', 0.08);
-    }
-  }
-  addPolys(b, F.f, slabQuads, C.conc);
-  addPolys(b, F.f, wallQuads, C.brick);
-  addPolys(b, F.f, roofQuads, C.roof);
-}
-
-// ---- w01-337: Kinkerstraat front (120.85 m) ------------------------------------------------------------------------
-const W01_LEN = 120.85;
-const SLOTS = [44.5, 60.4, 77.5];
-const W01_WINS: Win[] = [];
-// A two-storey arcade: the walk below, a gallery above. The shops stand 3 m back behind the piers (every pand's BAG outline steps back
-// there; 2025 panoramas), so the mouths are open and the live shop layer fills the set-back front, one bay per pand.
-const SETBACK = 3.0;
-const SHOP_ENDS = [0.35, 9.9, 22.4, 28.6, 36, 42.3, 48.5, 73.5, 78.7, 84, 89.2, 94.4, 99.6, 120.45];
-/** Shops whose letters stand on the gallery's edge beam: Hoogstins (two panden) and KPN; the others letter their own front. */
-const ON_BEAM = [22.4, 28.6, 78.7];
-const NBAYS = 24, BPITCH = W01_LEN / NBAYS;
-// The stone piers stand 7.55 m apart (2025 panoramas), a thinner concrete post halfway between two on the gallery only.
-const NPIERS = 16, PIER_PITCH = W01_LEN / NPIERS, PIER_HALF = 0.4, POST_HALF = 0.2;
-for (let k = 0; k < NPIERS; k++) {
-  const p = k * PIER_PITCH + PIER_HALF, q = (k + 1) * PIER_PITCH - PIER_HALF, m = (p + q) / 2;
-  W01_WINS.push(arcadeMouth(p, q));
-  for (const [g0, g1] of [[p, m - POST_HALF], [m + POST_HALF, q]]) W01_WINS.push({s: (g0 + g1) / 2, w: g1 - g0, y: [3.95, 5.9], o: GALLERY, across: true});
-}
-// Recessed vertical stair slots
-for (const s of SLOTS) {
-  W01_WINS.push({s, w: 1.85, y: [6.4, 14.3], o: SLOT, across: true});
-}
-// Three upper storeys of paired/wide white-framed windows
-const UPPER_ROWS: [number, number][] = [[6.95, 8.65], [9.8, 11.5], [12.65, 14.35]];
-for (let k = 0; k < NBAYS; k++) {
-  const s = (k + 0.5) * BPITCH;
-  if (SLOTS.some(sl => Math.abs(s - sl) < 2.1)) continue;
-  const inDrum = s > 53.5 && s < 67.3;
-  // Storeys 2 & 3 (skip top row inside the drum where the drum sits proud)
-  W01_WINS.push({s, w: 2.9, y: UPPER_ROWS[0], o: WIN2, across: true});
-  W01_WINS.push({s, w: k % 2 === 0 ? 3.2 : 1.75, y: UPPER_ROWS[1], o: k % 2 === 0 ? WIN3 : WIN1, across: true});
-  if (!inDrum) {
-    W01_WINS.push({s: s - 0.85, w: 1.25, y: UPPER_ROWS[2], o: WIN1, across: true});
-    W01_WINS.push({s: s + 0.85, w: 1.25, y: UPPER_ROWS[2], o: WIN1, across: true});
-  }
-}
-
-const W01: Front = {
-  tag: 'w01-337', a: [51.15, -30.51], b: [-60.07, 16.78], n: [-0.3912, -0.9203],
-  segs: [{s: [0, W01_LEN], bands: [[6.25, C.conc], [99, C.brick]], wins: W01_WINS}],
-  extra: (b, F) => {
-    // Concrete gallery slab edge & top arcade cornice beam (closed boxes so zero open boundary loops)
-    slab(b, F.f, W01_LEN / 2, 3.5, W01_LEN, 0.4, 0.2, C.conc, 0);
-    slab(b, F.f, W01_LEN / 2, 5.95, W01_LEN, 0.4, 0.25, C.conc, 0);
-    // Gallery top rail bar along the entire 1st floor (closed box so no open boundary loop)
-    slab(b, F.f, W01_LEN / 2, 4.85, W01_LEN - 0.4, 0.08, 0.08, C.dark, 0.02);
-    // Signature curved projecting drum bay over Kinkerstraat 125
-    curvedDrum(b, F, 53.5, 67.3, 12.15, 16.15, 2.35);
-    // Projecting concrete roof canopy fins along the roofline outside the drum
-    for (let k = 0; k < NBAYS; k++) {
-      const s = (k + 0.5) * BPITCH;
-      if (s > 52.0 && s < 68.8) continue;
-      slab(b, F.f, s, 14.85, 2.2, 0.16, 1.35, C.conc, 0);
-    }
-    const front = drawArcade(b, F, {
-      s: [0.3, 120.5], setbackM: SETBACK, pierDepthM: 0.7, closed: [true, true],
-      piers: Array.from({length: NPIERS - 1}, (_, k): P2 => [(k + 1) * PIER_PITCH - PIER_HALF, (k + 1) * PIER_PITCH + PIER_HALF]),
-      columns: [], columnR: 0, columnInM: 0, lampEveryM: PIER_PITCH / 2,
-      colours: {back: C.brick, pier: C.pier, soffit: C.conc, floor: C.paving, column: C.conc, lamp: C.frame},
-    });
-    // the piers' stone facing runs through both storeys, past the gallery's edge beam
-    for (let k = 1; k < NPIERS; k++) slab(b, F.f, k * PIER_PITCH, ARCADE_Y[0], PIER_HALF * 2 + 0.02, 5.95 - ARCADE_Y[0], 0.27, C.pier, 0);
-    for (let k = 0; k + 1 < SHOP_ENDS.length; k++) faceRetailBay(b, front, SHOP_ENDS[k] - 0.3 + 0.12, SHOP_ENDS[k + 1] - 0.3 - 0.12, [ARCADE_Y[0] + 0.05, 3.35],
-      {front: 'w01-337', setbackM: SETBACK, ...(ON_BEAM.includes(SHOP_ENDS[k]) ? {signs: beamLetters(3.49, 3.91, 0.23, SETBACK, '#92948f')} : {})});
-    flushFaces(b);
-  },
-};
-
-// ---- w03-67: Tollensstraat east elevation (20.5 m) -----------------------------------------------------------------
-const W03_COLS = [1.8, 4.6, 7.6, 10.6, 13.4, 16.4];
-const W03_WINS: Win[] = [
-  {s: 1.8, w: 2.2, y: [0.1, 2.7], o: {depth: 0.25, edge: 0.07, frame: C.dark, back: C.dark}},
-  {s: 4.8, w: 2.4, y: [0.1, 2.7], o: {depth: 0.25, edge: 0.07, frame: C.dark, back: C.dark}},
-  door(7.6, 1.0, C.blue, 2.55),
-  door(9.3, 1.0, C.blue, 2.55),
-  // the Simon Levelt shopfront: open retail bays
-  retailBay(12.6, 3.4, [0.1, 2.7]),
-  retailBay(17.0, 3.4, [0.1, 2.7]),
-  ...W03_COLS.flatMap(s => [[3.9, 5.6], [6.8, 8.5], [9.7, 11.4], [12.6, 14.3]].map(y => ({s, w: 1.95, y: y as [number, number], o: WIN2}))),
-];
-const W03: Front = {
-  tag: 'w03-67', a: [62.99, -10.05], b: [54.95, -28.91], n: [0.9199, -0.3922],
-  segs: [{s: [0, 20.5], bands: [[99, C.brick]], wins: W03_WINS}],
-  extra: (b, F) => {
-    // Stepped cantilevered concrete balcony decks with bar railings
-    balcony(b, F, 14.5, 4.8, 1.5, 3.7, {slabT: 0.22, railH: 0.98, slab: C.conc, rail: C.conc});
-    for (const y of [6.6, 9.5]) {
-      balcony(b, F, 4.0, 3.8, 1.5, y, {slabT: 0.22, railH: 0.98, slab: C.conc, rail: C.conc});
-      balcony(b, F, 7.8, 7.2, 2.1, y, {slabT: 0.22, railH: 0.98, slab: C.conc, rail: C.conc});
-      balcony(b, F, 15.0, 4.2, 1.5, y, {slabT: 0.22, railH: 0.98, slab: C.conc, rail: C.conc});
-    }
-  },
-};
-
-// ---- w02-157: Rear courtyard front (94.8 m) ------------------------------------------------------------------------
-const W02_WINS: Win[] = [];
-const W02_N = 18, W02_P = 94.8 / W02_N;
-for (let k = 0; k < W02_N; k++) {
-  const s = (k + 0.5) * W02_P;
-  for (const y of [[1.1, 2.7], [4.1, 5.7], [7.0, 8.6], [9.9, 11.5], [12.8, 14.3]] as [number, number][]) {
-    W02_WINS.push({s, w: 3.1, y, o: WIN3, across: true});
-  }
-}
-const W02: Front = {
-  tag: 'w02-157', a: [-43.76, 31.47], b: [43.48, -5.64], n: [0.3913, 0.9202],
-  segs: [{
-    s: [0, 94.8],
-    bands: [[3.55, C.brick], [3.85, C.white], [6.45, C.brick], [6.75, C.white], [9.35, C.brick], [9.65, C.white], [12.25, C.brick], [12.55, C.white], [99, C.brick]],
-    wins: W02_WINS,
-  }],
-};
-
-function zone(g: {n: P2; cx: number; cz: number; len: number; yb: number; yt: number}): Zone | null {
-  if (g.yb > 13.5) return {bands: [[99, C.brick]], rows: []};
-  const ys: [number, number][] = [[1.1, 2.7], [4.1, 5.7], [7.0, 8.6], [9.9, 11.5], [12.8, 14.3]].filter(y => y[1] < g.yt - 0.35);
-  const wins: Win[] = [];
-  if (g.len >= 2.6) {
-    const n = Math.max(1, Math.floor((g.len - 0.8) / 3.4));
-    const p = (g.len - 0.8) / n;
-    for (let k = 0; k < n; k++) {
-      const s = 0.4 + (k + 0.5) * p, w = Math.min(2.2, p - 0.7);
-      for (const y of ys) wins.push({s, w, y, o: WIN2});
-    }
-  }
-  return {bands: [[99, C.brick]], rows: [], wins};
-}
+/** t along the front from its left end, o out of it. */
+const G = rowPlan([50.966, -30.297], [-60.258, 17.056]);
+const L = 120.885, MID = L / 2, TOP = 14.55, TOWER = 14.0, SOFFIT = 3.15, STONE = 6.0, FOOT = 6.45, BACK = -3;
+/** A place left of the middle and its mirror image. */
+const both = (...ts: number[]) => ts.flatMap(t => [t, L - t]).sort((a, b) => a - b);
+const PIERS = both(0.35, ...Array.from({length: 10}, (_, k) => MID - 1.3 - 5.71 * k)), POSTS = both(...Array.from({length: 9}, (_, k) => MID - 4.16 - 5.71 * k));
+const PAIRS = both(...Array.from({length: 9}, (_, k) => MID - 9.85 - 5.735 * k)), SLOTS = both(26.05, 43.3), MIDDLE = MID;
+const near = (t: number, ts: number[], d: number) => ts.some(x => Math.abs(x - t) < d);
 
 export function buildKinkerstraat109(_w: number, _d: number, b: BuildingTools) {
-  buildHandBlock(b, {sidesFollowFront: true,
-    src, fronts: [W01, W03, W02], wall: C.brick, roof: C.roof, ledge: C.conc, setbackAbove: 15.5,
-    defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
-    zoned: g => zone(g),
+  const F = new Front(b, G(0), G(L)); mass(b); front(F); drum(F); arcade(b, F); towers(b); east(b); west(b);
+}
+
+// ---- mass, court --------------------------------------------------------------------------------------------------------------------------------
+function mass(b: BuildingTools) {
+  const main: P2[] = [G(0), G(L), G(L, -3.02), G(123.76, -3.04), G(123.75, -13.99), G(111.65, -13.93), G(111.65, -7), G(9.63, -7), G(9.63, -20.98), G(-2.86, -20.98), G(-2.86, -2.98), G(0, -2.98)];
+  const cells: Cell[] = [flat(main, TOP, C.roof, C.brick), flat([G(9.63, -7), G(111.65, -7), G(111.65, -9.7), G(9.63, -9.7)], 11.5, C.roof, C.brick),
+    flat([G(9.63, -9.7), G(111.65, -9.7), G(111.65, -19.9), G(9.63, -20.98)], 3.6, C.roof, C.brick, true), flat([G(59.4, -9.72), G(62.4, -9.72), G(62.4, -13.6), G(59.4, -13.6)], 17.2, C.roof, C.brick, true),
+    flat([G(-2.86, -20.98), G(7.75, -20.98), G(7.74, -27.1), G(4.83, -27.1), G(-2.85, -26.17), G(-2.0, -26.17), G(-2.0, -24.08), G(-2.85, -24.08)], TOP, C.roof, C.brick),
+    flat([G(-2.85, -26.17), G(4.83, -27.1), G(4.83, -32.71), G(-2.87, -32.72)], TOP, C.roof, C.brick)];
+  const streets: [P2, P2][] = [[G(0), G(L)], [G(0), G(0, -2.98)], [G(L), G(L, -3.02)], [G(-2.86, -2.98), G(0, -2.98)], [G(L, -3.02), G(123.76, -3.04)], [G(123.76, -3.04), G(123.75, -13.99)], [G(-2.86, -2.98), G(-2.86, -24.08)], [G(-2.85, -24.08), G(-2.0, -24.08)], [G(-2, -24.08), G(-2, -26.17)], [G(-2, -26.17), G(-2.85, -26.17)], [G(-2.85, -26.17), G(-2.87, -32.72)]];
+  drawCells(b, cells, streets, {rows: [[1.2, 2.7], [4.1, 5.7], [6.95, 8.6], [9.75, 11.4], [12.4, 14.0]], frame: C.frame, w: 2.0, pitch: 3.4, above: true});
+  // returns of the front over the arcade, and the coping along the streets
+  for (const [a, e] of [[G(0, -2.98), G(0)], [G(L), G(L, -3.02)]]) { const f = new Front(b, a, e); f.wall(rect(0, f.len, SOFFIT, TOP), [], C.brick); }
+  for (const [a, e, y] of [[G(-2.86, -2.98), G(0, -2.98), TOP], [G(L, -3.02), G(123.76, -3.04), TOP]] as [P2, P2, number][]) { const f = new Front(b, a, e), left = a[0] > 0; f.wall(rect(0, f.len, SOFFIT, y), [], C.brick); f.wall(left ? rect(0, 1.0, 0, SOFFIT) : rect(f.len - 1.0, f.len, 0, SOFFIT), [], C.brick); }
+  const cope = (line: P2[]) => line.slice(1).forEach((q, i) => { const f = new Front(b, line[i], q); f.prism(rect(-0.05, f.len + 0.05, TOP - 0.06, TOP + 0.12), -0.3, 0.07, C.ink); });
+  cope([G(-2.85, -24.08), G(-2.86, -2.98), G(0, -2.98), G(0), G(L), G(L, -3.02), G(123.76, -3.04), G(123.75, -13.99)]); cope([G(-2.87, -32.72), G(-2.85, -26.17)]);
+}
+
+// ---- windows ------------------------------------------------------------------------------------------------------------------------------------
+type Win = [t: number, w: number, y0: number, y1: number, lights?: number];
+const hole = ([t, w, y0, y1]: Win): Hole => ({t, w, y0, y1});
+/** White window with small lights below, side by side sashes above and a roller box on its head. */
+function win(F: Front, v: Win) {
+  const [t, w, y0, y1, n = 2] = v; sash(F, hole(v), {split: 0.24, bars: [n - 1, n - 1], edge: 0.08}); F.box(t - w / 2, t + w / 2, y1 - 0.16, y1, -0.07, 0.03, C.frame); F.box(t - w / 2 - 0.05, t + w / 2 + 0.05, y1, y1 + 0.1, 0, 0.07, C.conc);
+}
+const hood = (F: Front, t: number, w = 1.62, y = 14.2) => F.prism([[t - w / 2, y], [t + w / 2, y], [t + w / 2, y + 0.16], [t - w / 2, y + 0.16]], -0.05, 0.8, C.conc);
+
+// ---- Kinkerstraat ----------------------------------------------------------------------------------------------------------------------------------
+function front(F: Front) {
+  const wins: Win[] = [];
+  for (const c of PAIRS) {
+    const slot = near(c, SLOTS, 2.4), out = c < MID ? 1 : -1; // beside a stair slot a single window stands on the side of the middle
+    for (const k of [-1, 1]) wins.push([c + k * 1.23, 1.32, 12.35, 14.05]);
+    if (slot) wins.push([c + out * 1.55, 1.35, 9.72, 11.5], [c + out * 1.55, 1.35, 6.98, 8.85]); else { wins.push([c, 2.72, 9.72, 11.5, 4]); for (const k of [-1, 1]) wins.push([c + k * 1.15, 1.8, 6.98, 8.85]); }
+  }
+  for (const c of both(MID - 4.18)) { wins.push([c, 2.72, 9.72, 11.45, 4]); for (const k of [-1, 1]) wins.push([c + k * 1.15, 1.8, 6.98, 8.85]); }
+  const slots = [...SLOTS, MIDDLE].map((t): Hole => ({t, w: 1.45, y0: FOOT + 0.05, y1: 11.7}));
+  F.wall(rect(0, L, FOOT, TOP), [...wins.map(hole), ...slots], C.brick, 0, 0.17); wins.forEach(v => { win(F, v); if (v[2] > 12) hood(F, v[0]); });
+  for (const h of slots) { // the open stair, glazed at the back
+    F.rim(outline(h), -1.5, -0.17, C.brick, true); F.face(outline(h), [rect(h.t - 0.5, h.t + 0.5, h.y0 + 0.1, 11.2)], -1.5, C.conc); F.patch(h.t - 0.5, h.t + 0.5, h.y0 + 0.1, 11.2, -1.56, 'glass'); for (const y of [7.3, 8.6, 9.9]) F.box(h.t - 0.5, h.t + 0.5, y, y + 0.09, -1.55, -1.47, C.frame); F.box(h.t - 0.04, h.t + 0.04, h.y0 + 0.1, 11.2, -1.55, -1.47, C.frame);
+  }
+  for (const t of both(0.55)) for (const y of [8.7, 11.4, 14.1]) F.box(t - 0.14, t + 0.14, y - 0.12, y + 0.12, 0, 0.09, C.conc); // wall lamps
+}
+/** The curved brick bay over the middle, six windows on a concrete edge. */
+function drum(F: Front) {
+  const B = new Bow(F, MID - 7.1, MID + 7.1, 2.15), n = 6, w = 1.5, y0 = 12.35, y1 = 14.05, holes = Array.from({length: n}, (_, k): Hole => ({t: B.len * (k + 0.5) / n, w, y0, y1}));
+  B.wall(11.75, TOP, holes, C.brick, 0.17); B.plate(11.5, 0.05, false, C.conc); B.box(0, B.len, 11.5, 11.78, -0.02, 0.06, C.conc); B.box(0, B.len, TOP - 0.06, TOP + 0.12, -0.25, 0.07, C.ink); B.plate(TOP + 0.02, -0.02, true, C.roof);
+  for (const h of holes) {
+    const [a, e] = [h.t - w / 2, h.t + w / 2]; B.patch(a, e, y0, y1, -0.14, 'glass');
+    for (const [p, q] of [[a, a + 0.08], [h.t - 0.035, h.t + 0.035], [e - 0.08, e]]) B.box(p, q, y0, y1, -0.14, -0.06, C.frame); for (const [p, q] of [[y0, y0 + 0.08], [y0 + 0.4, y0 + 0.47], [y1 - 0.18, y1]]) B.box(a, e, p, q, -0.14, -0.055, C.frame);
+    B.box(a - 0.05, e + 0.05, y1, y1 + 0.1, 0, 0.07, C.conc);
+  }
+}
+
+// ---- arcade and gallery --------------------------------------------------------------------------------------------------------------------------------
+/** Shops along the set-back line, from jamb to jamb: letters on the gallery beam for the two that carry them there. */
+const SHOPS: [number, number, boolean?][] = [[1.35, 7.35], [7.95, 18.75], [19.45, 28.2, true], [28.5, 35.7, true], [36.35, 41.55], [42.4, 50.3], [50.6, 56.55], [63.1, 72.4], [73.1, 78.4], [79.0, 84.3, true], [84.75, 90.0], [90.65, 95.55], [96.2, 101.6], [102.1, 118.6]];
+function arcade(b: BuildingTools, F: Front) {
+  const S = new Front(b, G(-1.86, BACK), G(122.78, BACK)), k = 1.86, wall = -1.5, end = 7.72 - 0.3, H = 3.02; // S counts from the glazed corner
+  // piers through both storeys, the stone beam over them, concrete posts on the gallery
+  for (const t of PIERS) { F.prism(rect(t - 0.3, t + 0.3, 0, STONE), -0.62, 0.03, C.pier); }
+  F.prism(rect(-0.06, L + 0.06, STONE, FOOT + 0.02), -0.4, 0.05, C.pier); for (const t of POSTS) F.prism(rect(t - 0.2, t + 0.2, 3.75, STONE), -0.42, -0.02, C.conc);
+  const slab = (y: number, up: boolean, o0: number, o1: number, c: Col) => F.tris(up ? [[0, y, o1], [L, y, o1], [L, y, o0], [0, y, o1], [L, y, o0], [0, y, o0]] : [[0, y, o0], [L, y, o0], [L, y, o1], [0, y, o0], [L, y, o1], [0, y, o1]], c);
+  slab(SOFFIT, false, BACK, 0, C.conc); slab(3.72, true, wall, 0, C.conc); slab(STONE, false, wall, 0, C.conc);
+  roof(b, [[...G(-1.86, BACK)], [...G(122.78, BACK)], [...G(122.78, 0)], [...G(-1.86, 0)]].map(([x, z]) => [x, 0.05, z] as [number, number, number]), C.paving);
+  const gates = PIERS.slice(1).map((e, i): P2 => [PIERS[i] + 0.3, e - 0.3]);
+  // gallery: its back wall with doors and windows, edge beam and railing in every bay; the end bays are closed with light panels
+  const wins = [...POSTS.slice(1, -1), ...both(...POSTS.filter(t => t < MID).map(t => t + 2.75))].filter(t => t > 9 && t < L - 9 && !near(t, [MID], 2)).flatMap((t): Win[] => near(t, POSTS, 0.1) ? [] : [[t, 1.6, 4.55, 5.75]]), doors = POSTS.map((t): Door => ({t: t - 0.95, w: 0.85, c: C.door}));
+  const rear = new Front(b, F.at(0, wall), F.at(L, wall)), cut = [...wins.map(hole), ...doors.map((d): Hole => ({t: d.t, w: 0.85, y0: 3.75, y1: 5.75})), {t: MID, w: 1.0, y0: 3.75, y1: 5.75}];
+  rear.wall(rect(0, L, 3.7, STONE), cut, C.brick, 0, 0.15); wins.forEach(v => sash(rear, hole(v), {split: 0.24, bars: [1, 1], edge: 0.08}));
+  for (const h of cut.slice(wins.length)) { rear.patch(h.t - h.w / 2, h.t + h.w / 2, h.y0, h.y1, -0.14, C.door); rear.box(h.t - h.w / 2 + 0.12, h.t + h.w / 2 - 0.12, 4.7, 5.5, -0.14, -0.08, C.frame); }
+  gates.forEach(([a, e], i) => {
+    if (i === 0 || i === gates.length - 1) {
+      const m = (a + e) / 2, ts = i ? [m - 1.4, m + 1.4] : [m - 1.4, m + 1.4], v = ts.map((t): Win => [t, 1.5, 4.35, 5.6]); F.wall(rect(a, e, 3.0, STONE), v.map(hole), C.white, -0.18, 0.15);
+      for (const x of v) sash(F, hole(x), {split: 0.24, bars: [1, 1], edge: 0.08, o: -0.18}); F.box(a, e, 2.98, 3.14, -0.5, -0.12, C.conc); for (const t of [a + 0.6, m, e - 0.6]) F.box(t - 0.02, t + 0.02, 3.15, STONE, -0.18, -0.14, C.conc); return;
+    }
+    if (Math.abs((a + e) / 2 - MID) < 0.5) return;
+    F.box(a, e, SOFFIT, 3.75, -0.25, 0, C.conc); F.box(a, e, 4.76, 4.83, -0.14, -0.06, C.frame); for (const y of [3.95, 4.15, 4.35, 4.55]) F.box(a, e, y, y + 0.03, -0.115, -0.085, C.frame);
+    const n = Math.round((e - a) / 1.3); for (let q = 0; q <= n; q++) { const t = a + 0.04 + (e - a - 0.08) * q / n; F.box(t - 0.03, t + 0.03, 3.75, 4.76, -0.13, -0.07, C.frame); }
   });
+  { // the rounded balcony between the two middle piers
+    const B = new Bow(F, MID - 0.98, MID + 0.98, 0.8, -0.1); B.box(0, B.len, SOFFIT, 3.75, -0.05, 0, C.conc); B.plate(SOFFIT, 0, false, C.conc); B.plate(3.75, 0, true, C.conc); B.box(0, B.len, 4.78, 4.84, -0.07, 0, C.frame); for (let i = 0; i <= 16; i++) { const s = 0.02 + (B.len - 0.04) * i / 16; B.box(s - 0.015, s + 0.015, 3.75, 4.78, -0.05, -0.02, C.frame); }
+  }
+  // the shops' line: open bays between concrete jambs under a dark fascia, the flats' entrance in the middle, fixed glass round the corners
+  const entry: Door[] = [{t: MID + k, w: 1.05, y: 2.2, top: 2.75, c: C.door, frame: C.frame, glass: true}], side = both(MID - 1.75).map((t): Hole => ({t: t + k, w: 1.7, y0: 0.6, y1: 2.6})), corner = [pane(-1.78, 1.05), pane(118.95, 122.7)].map(([a, e]): Hole => ({t: (a + e) / 2 + k, w: e - a, y0: 0.35, y1: 2.9}));
+  const open = SHOPS.map(([a, e]) => rect(a + k, e + k, 0.1, H)), fixed = [...entry.map(doorHole), ...side, ...corner].map(h => outline(h));
+  S.face(rect(0, S.len, 0, SOFFIT), [...open, ...fixed], 0, C.conc); for (const r of fixed) S.rim(r, -0.24, 0, C.conc, true); stairDoor(S, entry[0]);
+  for (const h of side) { S.face(outline(h), [], -0.12, C.timber); for (let y = 0.9; y < 2.5; y += 0.4) S.box(h.t - 0.85, h.t + 0.85, y, y + 0.05, -0.12, -0.08, C.conc); }
+  for (const h of corner) { S.face(outline(h), [], -0.12, 'glass'); for (const t of [h.t - h.w / 2, h.t - 0.05, h.t + h.w / 2 - 0.08]) S.box(t, t + 0.08, h.y0, h.y1, -0.12, -0.04, C.ink); }
+  SHOPS.forEach(([a, e, beam]) => openShop(S, a + k, e + k, [0.1, H], C.conc, undefined, {setbackM: 3, ...(beam ? {signs: beamLetters(3.22, 3.68, 0.02, 3, '#aba99f')} : {})}));
+  for (const [a, e] of gates) for (const t of [a + (e - a) / 4, a + 3 * (e - a) / 4]) F.box(t - 0.1, t + 0.1, SOFFIT - 0.05, SOFFIT, -1.6, -1.4, C.frame);
+}
+const pane = (a: number, e: number): P2 => [a, e];
+
+// ---- corner towers ---------------------------------------------------------------------------------------------------------------------------------------
+function towers(b: BuildingTools) {
+  for (const right of [false, true]) {
+    const ring: P2[] = right ? [G(L, -1.05), G(122.77, -1.05), G(122.78, -3.03)] : [G(-1.86, -2.97), G(-1.8, -1.1), G(0, -1.1)], back = right ? G(L, -3.03) : G(0, -2.97), y3 = (p: P2, y: number) => [p[0], y, p[1]] as [number, number, number];
+    roof(b, [...ring, back].map(p => y3(p, TOWER - 0.02)), C.roof);
+    { const q = [...ring, back].map(p => y3(p, 3.02)), f = new Front(b, ring[0], ring[1]); const inv = (v: [number, number, number]): [number, number, number] => { const [ux, uz] = [(f.e[0] - f.a[0]) / f.len, (f.e[1] - f.a[1]) / f.len], x = v[0] - f.a[0], z = v[2] - f.a[1]; return [x * ux + z * uz, v[1], -x * uz + z * ux]; }; const p = q.map(inv); f.tris([p[0], p[2], p[1], p[0], p[3], p[2]], C.conc); }
+    ring.slice(1).forEach((q, i) => {
+      const f = new Front(b, ring[i], q), l = f.len, glass: Hole[] = [0, 1, 2, 3].map(k => ({t: l / 2, w: l - 0.16, y0: 4.02 + k * 2.68, y1: 5.55 + k * 2.68})); f.wall(rect(0, l, 3.02, TOWER), glass, C.white, 0, 0.12);
+      glass.forEach((h, k) => { sash(f, h, {split: 0.27, bars: [1, 1], edge: 0.07}); f.box(-0.03, l + 0.03, h.y1 + 0.12, h.y1 + 0.2, 0, 0.05, C.ink); if (k < 3) f.box(l / 2 - 0.015, l / 2 + 0.015, h.y1 + 0.2, h.y1 + 1.15, 0, 0.03, C.conc); });
+      f.box(l / 2 - 0.015, l / 2 + 0.015, 3.04, 4.0, 0, 0.03, C.conc); f.box(-0.05, l + 0.05, TOWER - 0.1, TOWER + 0.06, -0.2, 0.08, C.white);
+    });
+  }
+}
+
+// ---- sides --------------------------------------------------------------------------------------------------------------------------------------------------
+/** Concrete balcony on corbels with an upright-barred railing. */
+function deck(F: Front, a: number, e: number, y: number, out: number) {
+  F.prism(rect(a, e, y - 0.24, y), 0, out, C.conc); F.box(a, e, y + 0.94, y + 1.02, out - 0.1, out - 0.02, C.conc);
+  for (const t of [a + 0.03, e - 0.03]) { F.box(t - 0.03, t + 0.03, y + 0.94, y + 1.02, 0, out - 0.1, C.conc); const n = Math.round(out / 0.2); for (let i = 1; i < n; i++) F.box(t - 0.015, t + 0.015, y, y + 0.94, out * i / n - 0.015, out * i / n + 0.015, C.conc); }
+  const n = Math.round((e - a) / 0.17); for (let i = 0; i <= n; i++) { const t = a + 0.03 + (e - a - 0.06) * i / n; F.box(t - 0.018, t + 0.018, y, y + 0.94, out - 0.08, out - 0.045, C.conc); }
+  for (const t of [a + 0.3, e - 0.3]) F.run([[0, y - 0.75], [0.12, y - 0.72], [Math.min(0.9, out * 0.6), y - 0.24], [0, y - 0.24]], t - 0.12, t + 0.12, C.conc);
+}
+const plain = (F: Front, v: Win[], extra: Hole[] = [], y0 = 0) => { F.wall(rect(0, F.len, y0, TOP), [...v.map(hole), ...extra], C.brick, 0, 0.17); v.forEach(x => win(F, x)); };
+const LEVELS: P2[] = [[3.95, 5.7], [6.72, 8.5], [9.42, 11.1], [12.3, 13.95]];
+function east(b: BuildingTools) {
+  { // the wing at the back, two hoods on its roof line
+    const F = new Front(b, G(-2.87, -32.72), G(-2.85, -26.17)), l = [1.45, 3.2, 5.05];
+    plain(F, [...l.map((t): Win => [t, 1.25, 1.35, 3.0]), [1.7, 1.35, 3.95, 5.6], [3.2, 0.75, 3.5, 5.6, 1], [4.85, 1.35, 3.95, 5.6], [2.15, 1.7, 6.72, 8.5], [4.4, 1.7, 6.72, 8.5], [3.25, 2.65, 9.42, 11.1, 4], [2.1, 1.3, 12.3, 13.95], [4.5, 1.3, 12.3, 13.95]]); hood(F, 2.1); hood(F, 4.5);
+  }
+  { // glazed stair in the slot between wing and block
+    const F = new Front(b, G(-2, -26.17), G(-2, -24.08)), g: Hole = {t: 1.05, w: 1.3, y0: 2.75, y1: 13.6}, d: Door = {t: 1.05, w: 1.0, y: 2.2, top: 2.6, c: C.door}; F.wall(rect(0, F.len, 0, TOP), [g, doorHole(d)], C.brick, 0, 0.22); F.face(outline(g), [], -0.135, 'glass'); stairDoor(F, d);
+    for (let y = 2.75; y < 13.7; y += 1.35) F.box(0.4, 1.7, y, y + 0.08, -0.135, -0.05, C.frame); for (const t of [0.44, 1.05, 1.66]) F.box(t - 0.04, t + 0.04, 2.75, 13.6, -0.135, -0.05, C.frame);
+    for (const [a, e] of [[G(-2.85, -26.17), G(-2, -26.17)], [G(-2, -24.08), G(-2.85, -24.08)]]) { const f = new Front(b, a, e); f.wall(rect(0, f.len, 0, TOP), [], C.brick); }
+  }
+  // the long side: garages, two blue doors, the corner shop; balconies in three lengths
+  const F = new Front(b, G(-2.85, -24.08), G(-2.86, -2.98)), at: [number, number, number?][] = [[1.75, 1.35], [4.95, 1.7], [7.2, 1.75], [11.3, 2.5, 3], [14.1, 1.35], [16.3, 1.3]], top = [1.75, 4.95, 7.2, 10.05, 12.1, 14.05, 16.35], low: [number, number][] = [[2.0, 2.25], [5.05, 2.6]], open: P2 = [15.75, 19.45];
+  const doors: Door[] = [8.3, 10.05].map(t => ({t, w: 0.95, y: 2.1, top: 2.55, c: C.door, frame: C.frame})), grey: Hole = {t: 13.0, w: 3.1, y0: 0.08, y1: 2.55};
+  plain(F, [...LEVELS.slice(0, 3).flatMap(([a, e]) => at.map(([t, w, n]): Win => [t, w, a, e, n])), ...top.map((t): Win => [t, 1.35, 12.3, 13.95])], [...low.map(([t, w]): Hole => ({t, w, y0: 0.08, y1: 2.55})), grey, ...doors.map(doorHole), {t: (open[0] + open[1]) / 2, w: open[1] - open[0], y0: 0.1, y1: 2.72}]); hood(F, 4.95);
+  for (const [t, w] of low) { F.patch(t - w / 2, t + w / 2, 0.08, 2.55, -0.16, C.ink); for (let k = 1; k < 9; k++) F.box(t - w / 2 + w * k / 9 - 0.015, t - w / 2 + w * k / 9 + 0.015, 0.08, 2.55, -0.16, -0.12, C.iron); for (const y of [0.8, 1.6]) F.box(t - w / 2, t + w / 2, y, y + 0.05, -0.16, -0.115, C.iron); }
+  F.patch(grey.t - 1.55, grey.t + 1.55, 0.08, 2.55, -0.16, C.ink); F.box(12.0, 13.1, 0.95, 2.1, -0.16, -0.1, C.frame); F.patch(12.08, 13.02, 1.03, 2.02, -0.055, 'glass'); F.box(13.45, 14.35, 0.1, 2.4, -0.16, -0.11, C.iron);
+  doors.forEach(d => stairDoor(F, d)); openShop(F, ...open, [0.1, 2.72], C.brick, 3.5); F.box(open[0] - 0.05, open[1] + 0.05, 2.72, 3.05, 0, 0.1, C.ink); F.box(9.17, 9.27, 0, TOP, 0, 0.09, C.conc);
+  for (const y of [6.28, 9.0]) { deck(F, 6.1, 9.0, y, 1.3); deck(F, 9.35, 14.6, y, 1.9); deck(F, 14.95, 18.1, y, 1.55); } deck(F, 14.95, 18.1, 3.6, 1.4);
+}
+function west(b: BuildingTools) {
+  const F = new Front(b, G(123.76, -3.04), G(123.75, -13.99)), at = [3.95, 6.6, 9.3], d: Door = {t: 9.6, w: 1.0, y: 2.1, top: 2.55, c: C.door};
+  plain(F, [...LEVELS.flatMap(([a, e]) => at.map((t): Win => [t, 1.5, a, e])), [3.6, 1.7, 1.0, 2.6], [6.4, 1.7, 1.0, 2.6]], [doorHole(d)]); stairDoor(F, d);
+  for (const y of [3.6, 6.28, 9.0]) deck(F, 2.9, 5.4, y, 1.5); for (const y of [6.28, 9.0]) deck(F, 5.75, 10.4, y, 1.75);
 }

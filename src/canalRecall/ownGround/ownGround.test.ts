@@ -13,7 +13,7 @@ import { bandCoverage, deckStreetTop, DE_CLERCQSTRAAT, KNOWN_SPOT_M, RAIL_ON_BAN
 import { crossSection, parseMetres, areaKind, pavedAreaSurface, carriagewayClass, SURFACE_LEGEND } from './osmGround';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES } from './streetTextures';
 import { mouthMarking, sharkTeeth, TEETH } from './roadMarkings';
-import { inTouchRing, RADIUS_STEP_M, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM, TOUCH_AHEAD_MAX_M, TOUCH_RADIUS_STEP_M } from '../engine/worldStreamer.js';
+import { inTouchRing, inViewSector, viewHalfAngleDeg, RADIUS_STEP_M, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM, TOUCH_AHEAD_MAX_M, TOUCH_RADIUS_STEP_M } from '../engine/worldStreamer.js';
 import { cellTileGrid, layerTiles, splitIntoTiles, tileTransferables } from './cellTiles';
 import { groundReachFlag, REACH_M } from './gameGround';
 import { rawTiles } from '../rendererShared/tiledGeometry.js';
@@ -817,6 +817,17 @@ test('touch ring reaches further only ahead of a moving rider', () => {
   assert.ok(!inTouchRing(560, 0, 500, 100), 'beside: the plain disc');
   assert.ok(!inTouchRing(560, -1, 500, 100), 'behind: the plain disc');
   assert.ok(inTouchRing(480, -1, 500, 100), 'the disc itself always counts');
+});
+
+test('a phone holds the ground ahead of the camera, not the squares beside and behind it', () => {
+  // The profiled ride: Prinsengracht heading south, zoom 16.1, pitch 60, 393 x 659.
+  const half = viewHalfAngleDeg(16.1, 60, 52.374, 393, 659);
+  assert.ok(half > 10 && half < 45, `corner at ${half}`);
+  const at: [number, number] = [900, 500], south: [number, number] = [0, -1];
+  const wanted = (halfDeg: number) => [-1, 0, 1].flatMap(j => [-1, 0, 1].filter(i => inViewSector([i * 1000, j * 1000, i * 1000 + 1000, j * 1000 + 1000], at, south, halfDeg, 1200)).map(i => `${i}_${j}`));
+  assert.deepEqual(wanted(half + 20), ['0_-1', '1_-1', '0_0', '1_0'], 'ahead, both sides of the seam, and its own');
+  assert.ok(!wanted(half + 45).includes('0_1'), 'nothing behind stays after a turn');
+  assert.ok(inViewSector([0, 1000, 1000, 2000], at, south, 180, 1200), 'half a turn either side is the disc');
 });
 
 test('cell tiles partition a layer\'s triangles exactly once, each tile bounded by its own sphere', () => {

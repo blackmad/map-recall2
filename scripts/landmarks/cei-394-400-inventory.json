@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "cei-394-400",
+ "pand": "0363100012236920",
+ "brief": "scripts/landmarks/ceintuur-even-builder.ts",
+ "signature": [
+  "glass-strips",
+  "orange-panels",
+  "white-stripes",
+  "white-cornices",
+  "brick-corner-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 65,
+   "lengthM": 33.0,
+   "centre": [
+    4.9013507,
+    52.3544812
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01832",
+   "capturedAt": "2025-07-14T08:18:13Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-strips",
+     "kind": "other",
+     "where": "dark glass strips over four floors",
+     "approxSizeM": [
+      5,
+      11
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "orange-panels",
+     "kind": "other",
+     "where": "fields of orange brick in a grey front",
+     "approxSizeM": [
+      5.4,
+      9
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "brick-corner-gable",
+     "kind": "other",
+     "where": "brick gable on the cut-off corner",
+     "approxSizeM": [
+      2.2,
+      2.9
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-14_07-34-51_01832",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

@@ -61,7 +61,8 @@ test('published instances.json: every unit has a GLB, ids unique, scales sane, s
   for (const i of list) {
     assert.ok(fs.existsSync(path.join(dir, `${i.unit}.glb`)), i.unit);
     assert.ok(i.scale.every(s => s > 0.85 && s < 1.2), `${i.pand} ${i.scale}`);
-    assert.equal(i.groundAltitudeMetres, 0);
+    // 0: on the lowest ground near the area's middle; the twins (scripts/twins/place.ts) are lifted from there to their pavement
+    assert.ok(i.area?.startsWith('twins-') ? i.groundAltitudeMetres > -0.6 && i.groundAltitudeMetres < 2.5 : i.groundAltitudeMetres === 0, `${i.pand} ${i.groundAltitudeMetres}`);
   }
   const absorbed = list.reduce((n, i) => n + (i.alsoSuppress?.length ?? 0), 0);
   assert.equal(suppressionIds(list).length, list.length + absorbed);
@@ -81,6 +82,20 @@ test('far massing: outward winding, roof only when pitched', () => {
     }
   }
   assert.equal(Math.max(...pitched.roof.positions.filter((_, i) => i % 3 === 1)), 17.8);
+});
+
+test('far massing: windows and white courses lie outside their wall and face away from it', () => {
+  const box = {L0: 6, W0: 11, E0: 15}, plain = farMassing(box);
+  assert.equal(plain.glass.index.length + plain.white.index.length, 0, 'nothing without a stated window');
+  const m = farMassing({...box, far: [[0, 0, 1, 1.2, 4, 6], [1, 0, 2, 1, 4, 6], [-1, 1, -2, 1, 4, 6]]});
+  const box2 = (q: typeof m.glass) => [0, 1, 2].map(i => { const v = q.positions.filter((_, k) => k % 3 === i); return [Math.min(...v), Math.max(...v)]; });
+  assert.deepEqual(box2({...m.glass, positions: m.glass.positions.slice(0, 12)}), [[0.4, 1.6], [4, 6], [5.6, 5.6]]);
+  assert.deepEqual(box2({...m.glass, positions: m.glass.positions.slice(12)}), [[3.1, 3.1], [4, 6], [-2.5, -1.5]], 'right: along the wall away from the street is -z');
+  assert.deepEqual(box2(m.white), [[-3.05, -3.05], [4, 6], [1.5, 2.5]]);
+  for (const q of [m.glass, m.white]) for (let t = 0; t < q.index.length; t += 3) {
+    const P = (k: number) => new THREE.Vector3(...q.positions.slice(q.index[t + k] * 3, q.index[t + k] * 3 + 3)), a = P(0);
+    assert.ok(P(1).sub(a).cross(P(2).sub(a)).dot(new THREE.Vector3(...q.normals.slice(q.index[t] * 3, q.index[t] * 3 + 3))) > 0);
+  }
 });
 
 test('near/far partition: thresholds, cull and hysteresis', () => {

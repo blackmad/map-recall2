@@ -5,3 +5,4 @@
  * three.js is injected by the landmark source (`createBuildingTypes({THREE, ...})`), so this bundle has no copy of it.
  */
 export {areaAnchor, areaRadiusMetres, createBuildingTypes, groupByArea, suppressionIds, instanceMatrix, partitionByDistance, farMassing} from './runtime.ts';
+export {TypePackReader, modelAddress} from './packs.ts';

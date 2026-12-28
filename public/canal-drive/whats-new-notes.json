@@ -2,96 +2,4501 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
-      "date": "2026-12-25",
-      "title": "Thinner window bars on old houses",
-      "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
+      "date": "2026-12-28",
+      "title": "Red doors in the Frederik Hendrikbuurt",
+      "text": "57 houses round the Van Houweningenstraat and the Gillis van Ledenberchstraat look like themselves: red front doors in pairs, white stones over the windows, a band of diamond tiles or a deep white cornice, and a hoisting beam on top. Two builders repeated the same house here, so eight designs were enough for all of them.",
       "where": [
-        4.88594,
-        52.3739
+        4.87155,
+        52.3754
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-before.jpg",
-          "alt": "A brick front whose small-paned window has thick white bars",
-          "caption": "Raadhuisstraat 38-50 — Before",
-          "guard": {
-            "target": [
-              0.32,
-              0.12,
-              0.68,
-              0.75
-            ]
-          }
+          "src": "whats-new/2026-12-28-red-doors-1898-before.jpg",
+          "alt": "A street of plain brick fronts with doors of many colours",
+          "caption": "Gillis van Ledenberchstraat — Before"
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-after.jpg",
-          "alt": "The same window with thin bars and one stronger rail in the middle",
-          "caption": "Raadhuisstraat 38-50 — After"
+          "src": "whats-new/2026-12-28-red-doors-1898-after.jpg",
+          "alt": "The same street with red doors, white stones and tiled bands",
+          "caption": "Gillis van Ledenberchstraat — After"
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-before.jpg",
-          "alt": "A canal house window with many small panes and thick bars",
-          "caption": "Brouwersgracht 88-98 — Before",
-          "guard": {
-            "target": [
-              0.76,
-              0.46,
-              0.24,
-              0.53
-            ]
-          }
+          "src": "whats-new/2026-12-28-red-doors-1887-before.jpg",
+          "alt": "A street of plain brick fronts",
+          "caption": "Van Houweningenstraat — Before"
         },
         {
-          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-after.jpg",
-          "alt": "The same window with thin bars",
-          "caption": "Brouwersgracht 88-98 — After"
+          "src": "whats-new/2026-12-28-red-doors-1887-after.jpg",
+          "alt": "The same street with red doors in pairs and white cornices",
+          "caption": "Van Houweningenstraat — After"
         }
       ]
     },
     {
-      "date": "2026-12-25",
-      "title": "Lighter windows on every street",
-      "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",
+      "date": "2026-12-28",
+      "title": "The Nassaukade shows its own houses",
+      "text": "64 houses along the Nassaukade in the Frederik Hendrikbuurt now look like the ones on the street photos, with their own white bands, arches, balconies, twin front doors and tall cornices. Before, the whole row was made of much the same brick front. Houses with a shop on the ground floor have not changed yet.",
       "where": [
-        4.890278,
-        52.379707
+        4.87581,
+        52.37592
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-before.jpg",
-          "alt": "A dark corner house with nearly black windows behind thick bars",
-          "caption": "Brouwersgracht 86 — Before",
+          "src": "whats-new/2026-12-28-nassaukade-row-before.jpg",
+          "alt": "A row of similar brown brick houses with white bands",
+          "caption": "Nassaukade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-nassaukade-row-after.jpg",
+          "alt": "The same row, each house with its own bands, corner stones, balconies and doors",
+          "caption": "Nassaukade — After"
+        },
+        {
+          "src": "whats-new/2026-12-28-nassaukade-quay-before.jpg",
+          "alt": "The quay to the north, with even brick fronts",
+          "caption": "Nassaukade, looking north — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-nassaukade-quay-after.jpg",
+          "alt": "The same view, with white cornices, corner stones and dormers down the row",
+          "caption": "Nassaukade, looking north — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Windows on phones catch the sky",
+      "text": "On phones the windows of ordinary houses were painted dark, so fronts looked flat. They are glass now, as on a computer: the sky shows in them, more so the further you look along the street.",
+      "where": [
+        4.89324,
+        52.36213
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-28-phone-glass-before.jpg",
+          "alt": "Canal houses on a phone with dark grey windows",
+          "caption": "Prinsengracht on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-phone-glass-after.jpg",
+          "alt": "The same houses with the sky in their windows",
+          "caption": "Prinsengracht on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Corner shops turn the corner",
+      "text": "In many rows a corner shop stopped at its corner and showed the side street a plain wall. 51 of them now have their windows and their name on both streets, read from street photos.",
+      "where": [
+        4.87198,
+        52.36744
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-corner-xenos-before.jpg",
+          "alt": "A plain brick wall with small windows on the Bilderdijkstraat",
+          "caption": "Xenos, Bilderdijkstraat — Before",
           "guard": {
             "target": [
-              0.48,
+              0.03,
+              0.26,
+              0.93,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-corner-xenos-after.jpg",
+          "alt": "The same wall with the long windows of Xenos and its name",
+          "caption": "Xenos, Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "title": "Shops stand where their windows are",
+      "text": "Some shop rooms had slipped away from the windows of their building, and some shops had no windows at all. Brasserie George and A Fushion are back in place, Albert Heijn and HEMA look out over the Haarlemmerplein, and 42 nameless shops got their name. Supermarket shelves seen through the glass are calmer too.",
+      "where": [
+        4.88406,
+        52.38464
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-openings-brasserie-george-before.jpg",
+          "alt": "Two tall strips of a room standing off their windows",
+          "caption": "Brasserie George — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              0.98,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-openings-brasserie-george-after.jpg",
+          "alt": "The room behind each window of the brasserie",
+          "caption": "Brasserie George — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-openings-a-fushion-before.jpg",
+          "alt": "Rooms wider than their windows, over the doors and wall",
+          "caption": "A Fushion — Before",
+          "guard": {
+            "target": [
+              0.04,
+              0.18,
+              0.72,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-openings-a-fushion-after.jpg",
+          "alt": "Each room inside its own window",
+          "caption": "A Fushion — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-square-haarlemmerplein-before.jpg",
+          "alt": "Blue, empty windows along the square",
+          "caption": "Haarlemmerplein — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.2,
+              0.92,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-square-haarlemmerplein-after.jpg",
+          "alt": "Lit supermarket and HEMA rooms along the square",
+          "caption": "Haarlemmerplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Roads stay level across the bridge",
+      "text": "Where a road crosses over a street, it often dived down to that street and climbed out again. At 511 bridge ends across the city the road now runs level onto the bridge. Three bridges that were missing are there: on the Johan van Hasseltweg, the IJdoornlaan and at the station in Weesp, where you can also ride underneath again. Where two bridges lie side by side, the slope up to one no longer lies across the road of the other.",
+      "where": [
+        4.91565,
+        52.39078
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-bridges-stay-level-before.jpg",
+          "alt": "The road ahead drops steeply to a street that crosses it, and climbs again behind it",
+          "caption": "Johan van Hasseltweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-bridges-stay-level-after.jpg",
+          "alt": "The same road runs on level over a bridge with railings on both sides",
+          "caption": "Johan van Hasseltweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Stories about bridges, canals and streets get a drawn picture",
+      "text": "The yellow story card showed the game's own building beside a story, but a photo for everything else. Now 1,400 bridges, canals, streets, squares and parks have a little block of the city on their card, drawn from the game. A street whose story is new keeps its photo, if it has one, until it is drawn too.",
+      "where": [
+        4.90165,
+        52.36352
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-place-tiles-before.jpg",
+          "alt": "The story card of the Magere Brug with a small photo of the bridge",
+          "caption": "Magere Brug, on a phone — Before",
+          "guard": {
+            "target": [
               0,
+              0.79,
+              1,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-place-tiles-after.jpg",
+          "alt": "The same card with a drawn block of the Amstel and the white drawbridge",
+          "caption": "Magere Brug, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The best story comes first",
+      "text": "The Westerkerk used to open with its missing organ or a yearly concert. Now it tells that Rembrandt was buried there as a poor man and that nobody knows where. The stories of 3,425 places were compared with each other, and 1,155 places now start with a better one. Streets tell a good story before they explain their name. The Night Watch, Anne Frank's canal and the floating flower market got the stories they lacked.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-best-story-first-before.jpg",
+          "alt": "The Westerkerk's card says that the church opened without an organ because strict Protestants thought music unholy",
+          "caption": "Westerkerk, first story — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.2,
+              0.68,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-best-story-first-after.jpg",
+          "alt": "The same card says that Rembrandt was buried in this church in 1669 as a poor man and that nobody knows where",
+          "caption": "Westerkerk, first story — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Why is it called that?",
+      "text": "Turn into a street and one line under its sign says where the name comes from. It is there on every ride, free ride included, for more than nine in ten streets, and it goes away by itself. A street you are being asked about never gives itself away.",
+      "where": [
+        4.89843,
+        52.36977
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-street-story-before.jpg",
+          "alt": "Riding along the Raamgracht with only the blue street sign",
+          "caption": "Raamgracht — Before",
+          "guard": {
+            "target": [
+              0.01,
+              0.13,
+              0.45,
+              0.11
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-street-story-after.jpg",
+          "alt": "The same view with a line under the sign about the frames for dyed cloth that the Raamgracht is named after",
+          "caption": "Raamgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Building facts when you can see the building",
+      "text": "A fact about a building now opens when the building is in front of you, not when it is behind you or hidden by other houses. Statues and plaques wait until you are close.",
+      "where": [
+        4.90487,
+        52.372478
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-facts-in-view-before.jpg",
+          "alt": "The Montelbaanstoren straight ahead on the Oude Waal, with no card",
+          "caption": "Oude Waal — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.6,
+              0.6,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-facts-in-view-after.jpg",
+          "alt": "The same view with a card about the Montelbaanstoren",
+          "caption": "Oude Waal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Plantage Middenlaan, house by house",
+      "text": "Thirty buildings beside the zoo, from number 1 to 40, are modelled from street photos: the Desmet theatre with its name on the roof, white town houses with balconies, and the corner with the white tower and the painted wall. Five cafés and shops on the row are open. Twelve more houses on the Sarphatistraat are done too.",
+      "where": [
+        4.9118,
+        52.3664
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-plantage-middenlaan-before.jpg",
+          "alt": "The corner of the Plantage Kerklaan as plain brown brick blocks, before",
+          "caption": "Corner of the Plantage Kerklaan — Before",
+          "guard": {
+            "target": [
               0.3,
+              0.0,
+              0.42,
               0.5
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-after.jpg",
-          "alt": "The same house with grey-blue glass, a few blinds and thinner bars",
-          "caption": "Brouwersgracht 86 — After"
-        },
+          "src": "whats-new/2026-12-27-plantage-middenlaan-after.jpg",
+          "alt": "The same corner with a white tower of windows, brick in white bands, gables and a painted wall",
+          "caption": "Corner of the Plantage Kerklaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The Sarphatistraat's town houses, one by one",
+      "text": "Forty-five more town houses on the Sarphatistraat, from number 43 to 125, are modelled from street photos: brown brick and black paint, white balconies, bowed window hoods, twin front doors and hoisting beams, each house with its own windows. The bakery at number 61 is open.",
+      "where": [
+        4.9081,
+        52.3613
+      ],
+      "images": [
         {
-          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-before.jpg",
-          "alt": "Brick houses with rows of black windows",
-          "caption": "Kalkmarkt 1-6 — Before",
+          "src": "whats-new/2026-12-27-sarphatistraat-45-houses-before.jpg",
+          "alt": "The corner house at Sarphatistraat 75 and its row in red brick, five floors high, before",
+          "caption": "Sarphatistraat 75 — Before",
           "guard": {
             "target": [
-              0.25,
-              0,
+              0.46,
+              0.0,
+              0.36,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-sarphatistraat-45-houses-after.jpg",
+          "alt": "The corner house with white piers and bowed window frames on brown brick, its row and balconies behind it",
+          "caption": "Sarphatistraat 75 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "White houses with stone balconies on the Sarphatistraat",
+      "text": "Eleven town houses at Sarphatistraat 16 to 36 are modelled from street photos: white plaster with panels of brick, stone balconies on carved brackets, tall arched doors and windows, and hoisting beams over the cornice. The shops at 18 and 32 are open.",
+      "where": [
+        4.9063,
+        52.3607
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-sarphatistraat-white-before.jpg",
+          "alt": "The corner of the Sarphatistraat and the Spinozastraat as brick houses, before",
+          "caption": "Sarphatistraat 32 — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.0,
               0.7,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-sarphatistraat-white-after.jpg",
+          "alt": "The corner house and its row in white plaster with brick panels and dark window frames",
+          "caption": "Sarphatistraat 32 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "An arrow on the road shows which way you go",
+      "text": "On a phone your bike rides straight on unless you press a turn. Now you can see that: a white arrow lies on the road before every crossing. It bends as soon as you press left or right, and where a street ends it points both ways until you choose. You never have to stop for it.",
+      "where": [
+        4.88429,
+        52.37565
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-road-arrow-turn-before.jpg",
+          "alt": "The Prinsengracht at the Leliegracht seen from above, with a right turn pressed and nothing on the road",
+          "caption": "Prinsengracht, right pressed, on a phone — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.35,
+              0.22,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-road-arrow-turn-after.jpg",
+          "alt": "The same crossing with a white arrow on the road that bends right onto the Leliegracht",
+          "caption": "Prinsengracht, right pressed, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-road-arrow-end-before.jpg",
+          "alt": "The end of the Reguliersgracht from close behind the bike, with an empty road",
+          "caption": "Reguliersgracht, where the street ends — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.38,
+              0.18,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-road-arrow-end-after.jpg",
+          "alt": "The same place with a white arrow on the road that points both ways",
+          "caption": "Reguliersgracht, where the street ends — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Three schools with their own fronts",
+      "text": "The school at Rustenburgerstraat 246 was a bare pink block. It has its red brick, tall cream windows, stepped gables and the yellow tile sign over the door again. El Kadisia in the Robert Scottstraat shows its yellow window frames and turquoise legs. The school at Tweede Boerhaavestraat 22 has its grey striped foot and the stone bay over its red door.",
+      "where": [
+        4.89771,
+        52.352503
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-rustenburgerstraat-school-before.jpg",
+          "alt": "A bare pink brick block on a street corner",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.68,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-rustenburgerstraat-school-after.jpg",
+          "alt": "The same corner with a red brick school, cream windows and a stair wall with climbing windows",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-27-rustenburgerstraat-school-door-before.jpg",
+          "alt": "A plain brick wall without a door",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-rustenburgerstraat-school-door-after.jpg",
+          "alt": "Arched cream windows and a yellow and blue tile sign over the front door",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-27-el-kadisia-before.jpg",
+          "alt": "A brown block with dark window bands",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-el-kadisia-after.jpg",
+          "alt": "A white concrete frame with yellow windows on slanting turquoise legs",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-27-tweede-boerhaavestraat-22-before.jpg",
+          "alt": "A brown wall with rows of equal windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-tweede-boerhaavestraat-22-after.jpg",
+          "alt": "Light brick with a grey striped foot, small window panes and a stone bay",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "42 more shop names from the street photos",
+      "text": "42 more shops carry the name on their sign in the 2025 street photos: 25 had an old tenant's name and 17 had none. A name changes only where the game's name is dated before the photo, a newer listing has the new name, and no other newer business is listed at the address.",
+      "where": [
+        4.89228,
+        52.370058
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-photo-names-2-before.jpg",
+          "alt": "A front lettered SNZ LUXURY, a tenant that has left",
+          "caption": "The Rubber Duck Store — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.3,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-photo-names-2-after.jpg",
+          "alt": "The same front lettered THE RUBBER DUCK STORE",
+          "caption": "The Rubber Duck Store — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Rows of sister houses look like themselves",
+      "text": "Amsterdam's builders often put up the same house many times over. We now compare photos of the fronts to find those sisters, draw each design once and put it on all of them. The first 249 houses, in 38 designs, have their real windows, stoops, balconies and gables, on the Marnixstraat, the Hobbemakade, the Admiraal de Ruijterweg, the Hoofdweg, the Churchill-laan, the Blasiusstraat and other streets.",
+      "where": [
+        4.881099,
+        52.381525
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-sister-houses-marnixstraat-before.jpg",
+          "alt": "Houses with made-up windows and green and red front doors at street level",
+          "caption": "Marnixstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-sister-houses-marnixstraat-after.jpg",
+          "alt": "The same row with arched windows, basement lights and stone stoops in deep porches",
+          "caption": "Marnixstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-sister-houses-hobbemakade-before.jpg",
+          "alt": "Dark brown houses with pale bands and doors at street level",
+          "caption": "Hobbemakade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-sister-houses-hobbemakade-after.jpg",
+          "alt": "The same row in lighter brick, with iron balconies in the middle and high stoops",
+          "caption": "Hobbemakade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Front steps and porches no longer rise to the roof",
+      "text": "At Prinsengracht 309 a blind brick tower stood on the pavement: the city's register counts the front steps as part of the house, so the game built them up to the roof. More than 3,300 buildings in Amsterdam had something low in front, such as steps, a porch or an entrance, drawn at full height. Laser measurements now decide: what is low in the street is low in the game, or left off, and the front behind it has its windows back.",
+      "where": [
+        4.88329,
+        52.37325
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-prinsengracht-309-steps-before.jpg",
+          "alt": "A blind brick tower as high as the houses stands on the pavement",
+          "caption": "Prinsengracht 309 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.02,
+              0.09,
               0.55
             ]
           }
         },
         {
-          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-after.jpg",
-          "alt": "The same houses with sky, blinds and curtains in the windows",
-          "caption": "Kalkmarkt 1-6 — After"
+          "src": "whats-new/2026-12-27-prinsengracht-309-steps-after.jpg",
+          "alt": "The pavement is open and the row of windows runs on",
+          "caption": "Prinsengracht 309 — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-low-entrance-before.jpg",
+          "alt": "A brick shaft with the entrance in it rises the full height of the flats",
+          "caption": "A low entrance in West — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0.02,
+              0.18,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-low-entrance-after.jpg",
+          "alt": "The entrance is one floor high and the wall above it is flat",
+          "caption": "A low entrance in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Quays run straight up to the bridges",
+      "text": "Where a canal bridge meets the quay, loose stones and slabs could lie before the arch, and the railing stopped short of the corner, as at the Reguliersgracht and the Keizersgracht. The stone edge of the quay now runs in one line up to the bridge, and the railing bends smoothly from the bridge on to the quay.",
+      "where": [
+        4.895955,
+        52.363572
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-keizersgracht-quay-before.jpg",
+          "alt": "Loose slabs of stone lie over the water beside the bridge, and the railing has a gap",
+          "caption": "Keizersgracht at the Reguliersgracht — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.62,
+              0.28,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-keizersgracht-quay-after.jpg",
+          "alt": "The quay runs straight up to the bridge and the railing goes on over it",
+          "caption": "Keizersgracht at the Reguliersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The green corner turret on the Vijzelstraat",
+      "text": "Seven busy corners look like themselves now, modelled from street photos with their shops still open: the turret at Vijzelstraat 105-111, Hotel Albus, Leidsestraat 2, record shop Concerto, both corners at the Singel lock (Nieuwendijk 1 and Haarlemmerstraat 1) and the row at Haarlemmerdijk 95-113.",
+      "where": [
+        4.89206,
+        52.36284
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-vijzelstraat-corner-before.jpg",
+          "alt": "The corner of the Vijzelstraat as a plain grey house, before",
+          "caption": "Vijzelstraat 105-111 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.0,
+              0.59,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-vijzelstraat-corner-after.jpg",
+          "alt": "The corner of the Vijzelstraat with its green wooden turret and yellow-brown brick",
+          "caption": "Vijzelstraat 105-111 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The riding screen looks like the street",
+      "text": "The signs on your screen are now the city's own: blue plates for street names, a white cycle sign for where you are going. Stories come on a yellow card along the bottom, with a picture of the building as it stands in the game. A story is never cut off, and More opens the rest. The pause, the arrival and the help match.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-screen-westerkerk-before.jpg",
+          "alt": "The old riding screen: cream rounded cards over the Westermarkt",
+          "caption": "Westerkerk, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-westerkerk-after.jpg",
+          "alt": "The new riding screen: a blue street plate, a white cycle sign and a yellow card with the Westerkerk",
+          "caption": "Westerkerk, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-leidsegracht-before.jpg",
+          "alt": "The old riding screen: a cream card with a story that is cut short",
+          "caption": "Leidsegracht 106, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-street-screen-leidsegracht-after.jpg",
+          "alt": "The new riding screen: a yellow card with the whole story and the house as it stands in the game",
+          "caption": "Leidsegracht 106, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "A thousand more stories, many about bridges",
+      "text": "The Dutch Punch and Judy may have been a real couple from the Anjeliersstraat, and a bridge railing on the Javakade spells a word in an invented alphabet. About 1,000 new stories for 468 streets, canals, bridges and parks, 242 of which had none, bring the total to about 8,700, in English and Dutch.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-unread-stories-before.jpg",
+          "alt": "The card of the Anjeliersstraat only says that the anjelier, or carnation, is a flower of the pink family",
+          "caption": "Anjeliersstraat, second time past — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.06,
+              0.94,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-unread-stories-after.jpg",
+          "alt": "The same card says that a man called Jan Klaassen lived in this street when he married Katrijn Pieters in 1686, and begins to tell about the Dutch Punch and Judy",
+          "caption": "Anjeliersstraat, second time past — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Who was that street named after?",
+      "text": "About 1,000 streets and bridges that only had a dry line about their name now tell a story about the person behind it: the poet who made up verses on the spot, the photographer who hid a camera in his hat. Another 445 busy places have more to say, and the Dam, the Leidseplein, the Vondelpark and 29 other squares and parks finally tell theirs. That makes some 7,700 stories, in English and Dutch, each read twice against its source.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-namesake-stories-before.jpg",
+          "alt": "The card of De Clercqstraat says that Willem de Clercq was a man of letters and one of the leading figures of the Réveil",
+          "caption": "De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.36,
+              0.85,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-namesake-stories-after.jpg",
+          "alt": "The same card says that Willem de Clercq began taking notes as a small boy and left a diary of 36,000 closely written pages",
+          "caption": "De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Windows and doors sit back in the wall",
+      "text": "Ordinary houses had their windows and front doors painted flat on the wall. They now sit back in it, so you see the brick at the side of the opening and it shifts as you ride past, on phones too. French balconies got sides to their railings.",
+      "where": [
+        4.8967,
+        52.35289
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-before.jpg",
+          "alt": "A brick apartment block whose windows lie flat on the wall",
+          "caption": "Van Ostadestraat, on a computer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-windows-set-back-after.jpg",
+          "alt": "The same block with its windows set back and brick showing at their sides",
+          "caption": "Van Ostadestraat, on a computer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "No more flat blue buildings on phones",
+      "text": "On phones some hand-made buildings lost their colours while you rode towards them and turned into one flat blue shape, like the Oranjekerk seen from the Van Ostadestraat. They now keep their bricks, slates and windows.",
+      "where": [
+        4.8967,
+        52.35289
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-oranjekerk-phone-before.jpg",
+          "alt": "The church at the end of the street is one flat pale blue shape",
+          "caption": "Van Ostadestraat, on a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-oranjekerk-phone-after.jpg",
+          "alt": "The same church in dark red brick with a slate spire",
+          "caption": "Van Ostadestraat, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Stories you can follow",
+      "text": "Every story in the city was read again with one question: would a visitor understand it without the article behind it? About 1,550 were rewritten in plain words, with the main point first and people and old words explained, and about 400 dull details are gone. In Dutch, every story is now properly written.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-clear-stories-before.jpg",
+          "alt": "The card of Leidsegracht 106 says that the corner acts as a bookend and that number 104 was hung from it",
+          "caption": "Leidsegracht 106 — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.695,
+              0.385,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-clear-stories-after.jpg",
+          "alt": "The same card says that number 104 next door was sinking too and was fastened to this house to hold it up",
+          "caption": "Leidsegracht 106 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "The Groote Museum gets its real front",
+      "text": "Nine more buildings that looked wrong are rebuilt from street photos. The Groote Museum at Artis has its stone entrance, small windows and ivy. The navy yard's barracks curve without a blank patch. Also new: the glass corner on the Spuistraat, the blocks on Bos en Lommerplein and the balcony flats on the Kattenburgerstraat.",
+      "where": [
+        4.912947,
+        52.365969
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-groote-museum-before.jpg",
+          "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, before",
+          "caption": "Groote Museum, Artis — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-groote-museum-after.jpg",
+          "alt": "The brick front of the Groote Museum on the Plantage Middenlaan, rebuilt",
+          "caption": "Groote Museum, Artis — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-marine-barracks-before.jpg",
+          "alt": "The curved brick barracks of the old navy yard, before",
+          "caption": "Marine barracks, Kattenburg — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-marine-barracks-after.jpg",
+          "alt": "The curved brick barracks of the old navy yard, rebuilt",
+          "caption": "Marine barracks, Kattenburg — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-spuistraat-corner-before.jpg",
+          "alt": "The glass and concrete corner building on the Spuistraat, before",
+          "caption": "Spuistraat corner — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.44,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-spuistraat-corner-after.jpg",
+          "alt": "The glass and concrete corner building on the Spuistraat, rebuilt",
+          "caption": "Spuistraat corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Carré, the Rode Hoed and Kinkerstraat look like themselves",
+      "text": "Twenty-four buildings are rebuilt from street photos. Carré has its posters, balcony and curved roof. The Rode Hoed has its brick bell gable and green doors. Nine rows on the Kinkerstraat have their striped brick and front doors between the shops. Also new: Bitterzoet, OT301, the Diamond Museum and the Telegraaf building.",
+      "where": [
+        4.904,
+        52.3625
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-carre-before.jpg",
+          "alt": "The white front of theatre Carré across the Amstel, before",
+          "caption": "Carré, Amstel — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.0,
+              0.51,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-carre-after.jpg",
+          "alt": "The white front of theatre Carré across the Amstel, rebuilt",
+          "caption": "Carré, Amstel — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-rode-hoed-before.jpg",
+          "alt": "Three canal houses of the Rode Hoed across the water, before",
+          "caption": "Rode Hoed, Keizersgracht — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.0,
+              0.42,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-rode-hoed-after.jpg",
+          "alt": "Three canal houses of the Rode Hoed across the water, rebuilt",
+          "caption": "Rode Hoed, Keizersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-kinkerstraat-before.jpg",
+          "alt": "A row of shops with homes above on the Kinkerstraat, before",
+          "caption": "Kinkerstraat 56-84 — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.0,
+              0.96,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-kinkerstraat-after.jpg",
+          "alt": "A row of shops with homes above on the Kinkerstraat, rebuilt",
+          "caption": "Kinkerstraat 56-84 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "6,300 more post-war flats have their real front",
+      "text": "In all, 9,200 post-war flats now have the street front that a photo of them or of the same design close by shows, 4,000 of them with their balconies. Doors, garages and small storage windows on the street floor stand where they are, and the glass over a stair is a light blue-grey instead of nearly black.",
+      "where": [
+        4.85216,
+        52.378377
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-fronts-balconies-before.jpg",
+          "alt": "Red brick flats with rows of equal windows and no balconies",
+          "caption": "Bos en Lommer — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0,
+              0.95,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-street-fronts-balconies-after.jpg",
+          "alt": "The same flats with a balcony on every floor, wide windows beside them and small storage windows below",
+          "caption": "Bos en Lommer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "2,800 post-war flats have the front their photo shows",
+      "text": "Flats from Bos en Lommer to Osdorp now have the street front that photos of them or of the same design next door show: stair glass over the entrance, balconies where they really hang, garages, and windows of the right size in the right place. Before, they shared one even grid of windows.",
+      "where": [
+        4.853192,
+        52.38291
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-street-fronts-stair-before.jpg",
+          "alt": "A brown brick row of flats with an even line of windows over the entrance",
+          "caption": "Bos en Lommer — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.3,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-street-fronts-stair-after.jpg",
+          "alt": "The same flats with stair glass over a door with glass on both sides, and long balconies on either side",
+          "caption": "Bos en Lommer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "2,000 buildings in their own colour",
+      "text": "The 4,000 rule-drawn buildings you pass most were compared with their street photos, one by one. About 2,000 stood in the wrong colour: white and cream fronts were drawn in brown brick, brown ones in red. They have their own now, and plastered fronts are smooth.",
+      "where": [
+        4.90654,
+        52.36066
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-wall-colours-before.jpg",
+          "alt": "A row of houses on the Sarphatistraat in brown and red brick, before",
+          "caption": "Sarphatistraat — Before",
+          "guard": {
+            "target": [
+              0.52,
+              0.02,
+              0.46,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-wall-colours-after.jpg",
+          "alt": "The same row in smooth cream plaster, as on the street, after",
+          "caption": "Sarphatistraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "Phones see the house fronts from above",
+      "text": "The view from above on phones now hangs low over your street and looks at it from aside, so you see gables, shop fronts and quays instead of roofs far below. It turns partly with you: well aside along a canal or a square, nearly behind you in a narrow street, so houses rarely hide you. It also draws less than half as much. Phones open in it; you can change it under View in the ride settings.",
+      "where": [
+        4.884368,
+        52.3701
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-before.jpg",
+          "alt": "The Keizersgracht from high above the roofs on a phone",
+          "caption": "Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-keizersgracht-after.jpg",
+          "alt": "The Keizersgracht from aside, with a row of gabled house fronts along the quay",
+          "caption": "Keizersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-before.jpg",
+          "alt": "The Raadhuisstraat from high above the roofs on a phone",
+          "caption": "Raadhuisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-from-above-raadhuisstraat-after.jpg",
+          "alt": "The Raadhuisstraat from low above, with the curved gallery and tall fronts",
+          "caption": "Raadhuisstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "title": "North stays up on the phone's flat map",
+      "text": "On a phone the map seen from above now always keeps north at the top. The bike turns instead of the whole map, so a street lies the same way every time you see it. The choice \"Heading up\" is gone from phones; computers and tablets keep it.",
+      "where": [
+        4.878561,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-before.jpg",
+          "alt": "The flat map at the Elandsgracht turned with the bike, north at the bottom",
+          "caption": "Elandsgracht, riding south-east — Before"
+        },
+        {
+          "src": "whats-new/2026-12-27-phone-north-up-elandsgracht-after.jpg",
+          "alt": "The same place with north at the top and the bike pointing south-east",
+          "caption": "Elandsgracht, riding south-east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Eight more buildings on busy routes look like themselves",
+      "text": "Eight more buildings that riders pass often are now modelled from street photos: the block at Muntplein 2-4 with its glass front, the two dark canal palaces at Herengracht 498-500, the glass-skinned hotel on the Leidseplein, the Philips wing of the Rijksmuseum, Weteringschans 79 with its round corner, the flats on the Joh. M. Coenenstraat, the office at Honthorststraat 19 and the three-sided tower on the Pierre Lallementstraat. The shops behind the glass at Muntplein, Weteringschans and Leidseplein are lit and carry their names.",
+      "where": [
+        4.893076,
+        52.367553
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-muntplein-before.jpg",
+          "alt": "A wide brown brick block with rows of equal windows",
+          "caption": "Muntplein 2-4 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-muntplein-after.jpg",
+          "alt": "A brick palace beside a tall glass store front with a grey foot",
+          "caption": "Muntplein 2-4 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-herengracht-before.jpg",
+          "alt": "A red brick block with a shop floor on the canal",
+          "caption": "Herengracht 498-500 — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.55,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-herengracht-after.jpg",
+          "alt": "Two dark canal palaces with cream stone centres and cornices",
+          "caption": "Herengracht 498-500 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-leidseplein-before.jpg",
+          "alt": "A low cream building with a brown block behind it",
+          "caption": "Leidseplein 19-21 — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0,
+              0.58,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-leidseplein-after.jpg",
+          "alt": "A hotel with a patterned glass skin over a row of white columns",
+          "caption": "Leidseplein 19-21 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-philips-before.jpg",
+          "alt": "A red block of offices with shop windows",
+          "caption": "Rijksmuseum, Philips wing — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.08,
+              0.94,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-2-philips-after.jpg",
+          "alt": "Low brown brick pavilions with stone corners and green roof lights",
+          "caption": "Rijksmuseum, Philips wing — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Stair windows over the doors of the Lauernessestraat flats",
+      "text": "The 40 flats on and beside Lauernessestraat now have the front that street photos show: a tall strip of glass over each entrance, green balconies on either side, and every window in its own place. Before, windows and balconies ran straight over the doors.",
+      "where": [
+        4.84162,
+        52.38243
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-stair-strips-lauernessestraat-before.jpg",
+          "alt": "A brick row of flats with pale panels and windows straight over the entrances",
+          "caption": "Lauernessestraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.6,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-stair-strips-lauernessestraat-after.jpg",
+          "alt": "The same row with a tall strip of glass over each entrance and green balconies on either side",
+          "caption": "Lauernessestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Louise Wentstraat 230 and Van Beuningenstraat 48, rebuilt from photos",
+      "text": "Both were plain blocks without a single front door. Louise Wentstraat 230 now has its glass corner, its stair towers of glass, its three tall towers with balconies and the brick terrace wall along the water. Van Beuningenstraat 48 gets its corner balconies, white bands, dark red pipes and green doors. The painted scene on its west end wall is not drawn yet.",
+      "where": [
+        4.9242,
+        52.3655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-corner-before.jpg",
+          "alt": "A dark brown brick block with one kind of window and no door",
+          "caption": "Louise Wentstraat 230 at its corner — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.85,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-corner-after.jpg",
+          "alt": "A grey-brown brick block with a glass corner from top to bottom, a door in it, and set-back upper floors",
+          "caption": "Louise Wentstraat 230 at its corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-south-before.jpg",
+          "alt": "A dark brown wall with windows and no door",
+          "caption": "Louise Wentstraat 230, the low row on the square — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.66,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-louise-wentstraat-230-south-after.jpg",
+          "alt": "A lighter brick row with a glass door, recessed balconies and a tower with balconies behind",
+          "caption": "Louise Wentstraat 230, the low row on the square — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-van-beuningenstraat-48-before.jpg",
+          "alt": "An orange block with one long balcony and no doors",
+          "caption": "Van Beuningenstraat 48 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.0,
+              0.75,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-van-beuningenstraat-48-after.jpg",
+          "alt": "A brick block with rounded corner balconies, white bands, dark red pipes and green doors",
+          "caption": "Van Beuningenstraat 48 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Spuistraat 242-250 and three canal houses, rebuilt from photos",
+      "text": "Spuistraat 242-250 was a mustard yellow block; it now has its pinkish brick, rose balconies, red glass bay and the old gabled house beside it. Herengracht 149 gets its curved window hoods, Kloveniersburgwal 17 its high gable and tall shop windows, and number 21 its arched warehouse entrance. The yard sides are on no photo and are a guess.",
+      "where": [
+        4.88902,
+        52.3709
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-spuistraat-242-250-before.jpg",
+          "alt": "A mustard yellow block with green glass",
+          "caption": "Spuistraat 242-250 — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.0,
+              0.7,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-spuistraat-242-250-after.jpg",
+          "alt": "Pinkish brick wings with dark windows and rose balconies, and a set-back middle with a red canopy over the door",
+          "caption": "Spuistraat 242-250 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-149-before.jpg",
+          "alt": "A white front with two bare windows and a door",
+          "caption": "Herengracht 149 — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.0,
+              0.24,
+              0.57
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-149-after.jpg",
+          "alt": "A white front with curved hoods over tall dark windows, a door and two barred windows",
+          "caption": "Herengracht 149 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-kloveniersburgwal-21-before.jpg",
+          "alt": "A dark brick house with loose windows and a wide shop window",
+          "caption": "Kloveniersburgwal 21, with number 17 further on — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.75,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kloveniersburgwal-21-after.jpg",
+          "alt": "A brick warehouse with a big arched entrance between two small doors, and a hatch with white corner blocks",
+          "caption": "Kloveniersburgwal 21, with number 17 further on — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three old houses get their doors and side walls",
+      "text": "Nieuwmarkt 14 and Herengracht 245A stand on a corner, but the game drew only one front and left the other side blank. Both now have their windows, side door and white shopfront round the corner. Keizersgracht 248 has its stoop, double door, small panes and the bicycle shop in the basement. Measured from street photos.",
+      "where": [
+        4.89985,
+        52.37283
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-nieuwmarkt-14-before.jpg",
+          "alt": "A blank yellow side wall",
+          "caption": "Nieuwmarkt 14, on the corner of the Monnikenstraat — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.0,
+              0.25,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-nieuwmarkt-14-after.jpg",
+          "alt": "A brown brick side with windows, a side door up a stoop and a white shopfront round the corner",
+          "caption": "Nieuwmarkt 14, on the corner of the Monnikenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-245a-before.jpg",
+          "alt": "A dark house with a blank side and tall windows down to the street",
+          "caption": "Herengracht 245A, on the corner of the Gasthuismolensteeg — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.0,
+              0.25,
+              0.54
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herengracht-245a-after.jpg",
+          "alt": "A dark house with windows on both sides, and a white shopfront with its door in the cut-off corner",
+          "caption": "Herengracht 245A, on the corner of the Gasthuismolensteeg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-keizersgracht-248-before.jpg",
+          "alt": "A white front with a door at street level and very tall windows",
+          "caption": "Keizersgracht 248 — Before",
+          "guard": {
+            "target": [
+              0.39,
+              0.0,
+              0.28,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-keizersgracht-248-after.jpg",
+          "alt": "A white front with a stoop, dark small-paned windows and a bicycle shop in the basement",
+          "caption": "Keizersgracht 248 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A church under an office, an old chapel and a church ship",
+      "text": "The Chinese church on the Poeldijkstraat was swallowed by the office above it. It now stands free, half under two floors on columns. The chapel of 1894 on the Looiersgracht has its orange and dark brick, arched windows and wide door. On the Surinamekade a church roof hung in the air over a moored ship: the Avontuur is a ship again. Measured from street photos and the height scan.",
+      "where": [
+        4.84378,
+        52.35072
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-cec-poeldijkstraat-before.jpg",
+          "alt": "A bare brown block without windows",
+          "caption": "The Chinese church from the Poeldijkstraat — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.0,
+              0.18,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cec-poeldijkstraat-after.jpg",
+          "alt": "The yellow brick church with its cross, half under a grey office on round columns",
+          "caption": "The Chinese church from the Poeldijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-looiersgracht-70-before.jpg",
+          "alt": "Plain brown brick with blind arched windows",
+          "caption": "The chapel on the Looiersgracht — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.64
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-looiersgracht-70-after.jpg",
+          "alt": "Orange and dark brick, arched windows, two hanging signs and a wide white-framed door",
+          "caption": "The chapel on the Looiersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-avontuur-ship-before.jpg",
+          "alt": "A hull of brick with a loose church roof hanging over it",
+          "caption": "The church ship on the Surinamekade — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.08,
+              0.56,
+              0.51
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-avontuur-ship-after.jpg",
+          "alt": "A coaster with a dark hull and a wheelhouse, moored along the quay",
+          "caption": "The church ship on the Surinamekade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Four churches stop being bare boxes",
+      "text": "The Calvariekerk near the Postjesweg, the Augustanakerk by the Westerpark, and De Nieuwe Stad and the Kingdom Hall in the Bijlmer were plain blocks. They now have their own walls, windows, doors and roofs, the Augustanakerk its bell tower, and De Nieuwe Stad the bell on its square. Measured from street photos and the height scan.",
+      "where": [
+        4.9688,
+        52.319
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-kerkgebouw-de-nieuwe-stad-before.jpg",
+          "alt": "Bare brown walls",
+          "caption": "De Nieuwe Stad from the Luthuliplein — Before",
+          "guard": {
+            "target": [
+              0.09,
+              0.07,
+              0.68,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kerkgebouw-de-nieuwe-stad-after.jpg",
+          "alt": "The fan of yellow-brown brick with strips of glass, the low round wing and the bell in its frame",
+          "caption": "De Nieuwe Stad from the Luthuliplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-augustanakerk-before.jpg",
+          "alt": "A brown box with seven arched windows",
+          "caption": "The Augustanakerk by the Westerpark — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.19,
+              0.4,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-augustanakerk-after.jpg",
+          "alt": "The church with its slim bell tower, three tall windows and the long low wing",
+          "caption": "The Augustanakerk by the Westerpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-calvariekerk-before.jpg",
+          "alt": "A low brown hall with arched windows",
+          "caption": "The Calvariekerk from the Postjesweg — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.21,
+              0.26,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-calvariekerk-after.jpg",
+          "alt": "The tall gabled front with a pale plaster field, a cross and a canopy over the doors",
+          "caption": "The Calvariekerk from the Postjesweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-ganzenhoef-before.jpg",
+          "alt": "A dark block without windows",
+          "caption": "The Kingdom Hall from the street — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.02,
+              0.4,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-ganzenhoef-after.jpg",
+          "alt": "The dark brick wedge with its bent side of grey boards, windows and timber doors",
+          "caption": "The Kingdom Hall from the street — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Two mosques and a Kingdom Hall in Noord",
+      "text": "Three low buildings in Noord were bare boxes. The Al Houda mosque now has its brown brick, blue edge and corner windows, the Emir Sultan mosque its red posts and rows of small windows, and the Kingdom Hall on the Breedveld its strip of glass over the hall. Measured from street photos and the height scan.",
+      "where": [
+        4.9441,
+        52.4015
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-al-houda-moskee-before.jpg",
+          "alt": "A dark brown block without a window or a door",
+          "caption": "The Al Houda mosque from the J. Drijverweg — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.27,
+              0.52,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-al-houda-moskee-after.jpg",
+          "alt": "The brick building with its blue corner window, blue door and the low wing with a blue edge",
+          "caption": "The Al Houda mosque from the J. Drijverweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-emir-sultan-moskee-before.jpg",
+          "alt": "A plain orange wall",
+          "caption": "The Emir Sultan mosque from the Spelderholt — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              0.7,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-emir-sultan-moskee-after.jpg",
+          "alt": "The low white building with red posts under a wide roof, rows of small windows and the entrance boards",
+          "caption": "The Emir Sultan mosque from the Spelderholt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-breedveld-before.jpg",
+          "alt": "A plain orange box",
+          "caption": "The Kingdom Hall from the path beside it — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.26,
+              0.5,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-koninkrijkszaal-breedveld-after.jpg",
+          "alt": "Dark brick with light lines and the strip of glass over the hall",
+          "caption": "The Kingdom Hall from the path beside it — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Het Zandkasteel stands in the Bijlmer",
+      "text": "The former bank office of 1987 beside Bijlmerplein was drawn as seventy loose parts, as if it were a cinema. Now its ten leaning brick towers stand there, with copper roofs, blue windows, the roof garden, the tall chimney and the bridge over the street. The white flats over the shops and the Frame Building next to it are new too. Measured from the height scan and street photos.",
+      "where": [
+        4.95193,
+        52.31393
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-entrance-before.jpg",
+          "alt": "A long brown block with two rows of office windows",
+          "caption": "Het Zandkasteel, its main entrance — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-entrance-after.jpg",
+          "alt": "A folded copper roof on brick piers over glass doors, with the brick towers behind",
+          "caption": "Het Zandkasteel, its main entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-before.jpg",
+          "alt": "A yellow block of loose parts with ordinary office windows",
+          "caption": "Het Zandkasteel from Bijlmerplein — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.0,
+              0.45,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-square-after.jpg",
+          "alt": "The brick tower with its leaning piers, arched blue entrance and copper roofs, the Frame Building behind it",
+          "caption": "Het Zandkasteel from Bijlmerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-before.jpg",
+          "alt": "A brown wall beside a red box and a glass front",
+          "caption": "The school on the square — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.0,
+              0.62,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-school-after.jpg",
+          "alt": "The brick tower with small blue windows, a large window over an arched entrance and arched doors along the side",
+          "caption": "The school on the square — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-before.jpg",
+          "alt": "A yellow brick wall with house windows and a bridge",
+          "caption": "The street under the bridge — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              1.0,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zandkasteel-bridge-after.jpg",
+          "alt": "The low brick wall with red doors and slatted windows, and the office bridge over the street",
+          "caption": "The street under the bridge — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Two theatres, a church and a community hall look like themselves",
+      "text": "The Bijlmerparktheater was a blind oval and is now the grey steel theatre with its wooden fins, windows and name. Pathé Noord has its white window boxes, dark brick corner and glass bays. The Sacramentskerk and the community hall De Rietwijker in Noord are real buildings too, measured from street photos.",
+      "where": [
+        4.96015,
+        52.31456
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-before.jpg",
+          "alt": "A blind cream oval without a single window",
+          "caption": "Bijlmerparktheater — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.04,
+              0.4,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bijlmerparktheater-after.jpg",
+          "alt": "The oval theatre in grey steel with wooden fins, bands of windows and its name along the roof edge",
+          "caption": "Bijlmerparktheater — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-before.jpg",
+          "alt": "A cream office block with small windows",
+          "caption": "Pathé Noord, Buikslotermeerplein — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.0,
+              0.65,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pathe-noord-after.jpg",
+          "alt": "The dark brick corner and the glass bays of the cinema",
+          "caption": "Pathé Noord, Buikslotermeerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-before.jpg",
+          "alt": "A red brick box with slate boards for windows",
+          "caption": "Sacramentskerk, Noord — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.04,
+              0.92,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sacramentskerk-after.jpg",
+          "alt": "A low brown church with a gabled porch, wooden doors and round-headed windows",
+          "caption": "Sacramentskerk, Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-before.jpg",
+          "alt": "A red two-storey block",
+          "caption": "De Rietwijker, Noord — Before",
+          "guard": {
+            "target": [
+              0.59,
+              0.24,
+              0.41,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-de-rietwijker-after.jpg",
+          "alt": "The low white hall with its dark red roof edge and the name RIETWIJKER in thin lines",
+          "caption": "De Rietwijker, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Arched windows above old doors, and Café Hoppe with its own front",
+      "text": "The arches above doors and shops in old rows along the Overtoom, Admiraal de Ruijterweg and Spaarndammerstraat were dark boards. They are windows with bars now. Café Hoppe on the Spui is a real house instead of a flat front with blocks for letters. The school on the Zaandijkstraat has its door, its tall windows and the brick wall beside it, the gate on the Eosstraat is one arched gate again, and Stach on the Nieuwe Spiegelstraat has its corner door.",
+      "where": [
+        4.88862,
+        52.36876
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-zaandijkstraat-school-before.jpg",
+          "alt": "A brick school with small windows, no doors and an open gap beside it",
+          "caption": "Zaandijkstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.14,
+              0.75,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-zaandijkstraat-school-after.jpg",
+          "alt": "The school with glass down to its foot, a door, red top lights and a closed brick wall beside it",
+          "caption": "Zaandijkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-cafe-hoppe-before.jpg",
+          "alt": "A flat black front with blocks for letters and no windows",
+          "caption": "Café Hoppe, Spui — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.0,
+              0.24,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cafe-hoppe-after.jpg",
+          "alt": "A black gabled house with real windows, the name in green letters and red awnings",
+          "caption": "Café Hoppe, Spui — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-overtoom-arches-before.jpg",
+          "alt": "Dark slate boards in the arches above the shops",
+          "caption": "Overtoom 250-262 — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.2,
+              0.62,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-overtoom-arches-after.jpg",
+          "alt": "Arched windows above the shops",
+          "caption": "Overtoom 250-262 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-eosstraat-gate-before.jpg",
+          "alt": "A red half circle and a second gate drawn across each other",
+          "caption": "Eosstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.0,
+              0.72,
+              0.68
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-eosstraat-gate-after.jpg",
+          "alt": "One arched red gate in its opening",
+          "caption": "Eosstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-stach-corner-before.jpg",
+          "alt": "A closed brick corner",
+          "caption": "Stach, Nieuwe Spiegelstraat — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0.0,
+              0.18,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-stach-corner-after.jpg",
+          "alt": "A tall arched glass door on the corner with a white bay above it",
+          "caption": "Stach, Nieuwe Spiegelstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three village churches and the Wi Eegi Kerki look like themselves",
+      "text": "The church of Durgerdam has its white west front with the arched door and the bell tower on top, and brick sides with tall white-framed windows. The church of Holysloot is white with a grey foot, pointed windows and a slim tower. The Pancratiuskerk in Sloten has its brick tower with a stair turret, a statue on the corner and a slate spire. The Wi Eegi Kerki in Zuidoost shows its pale brick blocks, a high glass front on the square and a bell in the corner of its roof.",
+      "where": [
+        4.98818,
+        52.37837
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-dorpskerk-durgerdam-before.jpg",
+          "alt": "A red brick church with a gap under its gable",
+          "caption": "Church of Durgerdam — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.0,
+              0.35,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-dorpskerk-durgerdam-after.jpg",
+          "alt": "A white church front with an arched door, piers and wall anchors",
+          "caption": "Church of Durgerdam — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-witte-kerk-holysloot-before.jpg",
+          "alt": "A red brick church without a tower",
+          "caption": "White church, Holysloot — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.02,
+              0.47,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-witte-kerk-holysloot-after.jpg",
+          "alt": "A white church with pointed windows and a slim white tower",
+          "caption": "White church, Holysloot — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-pancratiuskerk-sloten-before.jpg",
+          "alt": "A red brick church with a gap under its roof and no tower",
+          "caption": "Pancratiuskerk, Sloten — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.0,
+              0.52,
+              0.49
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sint-pancratiuskerk-sloten-after.jpg",
+          "alt": "A brown brick church with a tower, a stair turret, a corner statue and a slate roof",
+          "caption": "Pancratiuskerk, Sloten — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wi-eegi-kerki-before.jpg",
+          "alt": "A blank sand-coloured block",
+          "caption": "Wi Eegi Kerki, Zuidoost — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.19,
+              0.32,
+              0.29
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-wi-eegi-kerki-after.jpg",
+          "alt": "A pale brick building with a high glass front and green panels",
+          "caption": "Wi Eegi Kerki, Zuidoost — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Two mosques, a synagogue and the Joods Cultureel Centrum look like themselves",
+      "text": "The El Ouma mosque in Slotervaart has its two minarets, its two dark domes and the tall cream portals in the red brick wing. The Joods Cultureel Centrum in Buitenveldert is a long white block again, with its name on the thin canopy and blue panels round the high hall behind. The synagogue Moadon nearby has its red door in a tall blue frame, and the Hacı Bayram mosque in Osdorp its two tiled roofs, five dormers and round-headed doors. A church that never stood behind the Looiersgracht is gone.",
+      "where": [
+        4.83925,
+        52.36364
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-el-ouma-mosque-before.jpg",
+          "alt": "A plain red block with two rows of wide windows",
+          "caption": "El Ouma mosque, Slotervaart — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.0,
+              0.81,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-el-ouma-mosque-after.jpg",
+          "alt": "A red brick wing with tall narrow windows, a cream portal with a pointed arch and a dark dome behind",
+          "caption": "El Ouma mosque, Slotervaart — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-joods-cultureel-centrum-before.jpg",
+          "alt": "A bare brown block without windows",
+          "caption": "Joods Cultureel Centrum, Buitenveldert — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.02,
+              0.75,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-joods-cultureel-centrum-after.jpg",
+          "alt": "A white brick block with a band of windows and a thin canopy with the name on it",
+          "caption": "Joods Cultureel Centrum, Buitenveldert — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-moadon-synagogue-before.jpg",
+          "alt": "A plain sand-coloured block",
+          "caption": "Synagogue Moadon, Buitenveldert — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.23,
+              0.5,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-moadon-synagogue-after.jpg",
+          "alt": "Low white blocks with grey roof edges, blue windows and a red door",
+          "caption": "Synagogue Moadon, Buitenveldert — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-haci-bayram-mosque-before.jpg",
+          "alt": "Two red brick blocks with steep dark roofs and wide windows",
+          "caption": "Hacı Bayram mosque, Osdorp — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.02,
+              0.86,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-haci-bayram-mosque-after.jpg",
+          "alt": "A brown brick building with two tiled roofs, dormers, white gutters and a grey annex",
+          "caption": "Hacı Bayram mosque, Osdorp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The church of Ruigoord stands in its village again, with three churches from the sixties",
+      "text": "The church of Ruigoord, built in 1894, has its slim tower with the gold clock, the slate spire, the buttresses and the old oak doors under a small gable. The Sint-Lucaskerk on the Osdorper Ban, now the Ikeda Centre, has its striped brick walls, the steep green copper ridge and the open bell tower. The Weerenkapel in Noord has its white walls under one wide dark roof, and Emilie Knappertstraat 49 in Slotervaart its band of windows under a green roof edge.",
+      "where": [
+        4.7489,
+        52.4102
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-ruigoord-church-before.jpg",
+          "alt": "A plain brick block with blind buttresses and a brown roof, no tower",
+          "caption": "Church of Ruigoord — Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.13,
+              0.19,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-ruigoord-church-after.jpg",
+          "alt": "A brick church front with a slim clock tower, arched windows and oak doors",
+          "caption": "Church of Ruigoord — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-lucaskerk-osdorp-before.jpg",
+          "alt": "A bare orange block without windows behind the trees",
+          "caption": "Sint-Lucaskerk, Osdorper Ban — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.12,
+              0.62,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-lucaskerk-osdorp-after.jpg",
+          "alt": "Long walls of brown and grey brick bands with the name in metal letters, a green copper ridge above",
+          "caption": "Sint-Lucaskerk, Osdorper Ban — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-weerenkapel-before.jpg",
+          "alt": "A plain grey block",
+          "caption": "Weerenkapel, Het Breed — Before",
+          "guard": {
+            "target": [
+              0.31,
+              0.32,
+              0.39,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-weerenkapel-after.jpg",
+          "alt": "A low white building with a strip of windows under a wide dark green roof",
+          "caption": "Weerenkapel, Het Breed — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-emilie-knappertstraat-49-before.jpg",
+          "alt": "A bare brown block without windows",
+          "caption": "Emilie Knappertstraat 49 — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.13,
+              0.58,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-emilie-knappertstraat-49-after.jpg",
+          "alt": "A brick hall with a band of windows under a green roof edge, a shutter and a blue sign",
+          "caption": "Emilie Knappertstraat 49 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three churches and the curved building by Kraaiennest metro look like themselves",
+      "text": "The Gunung Batu church on the Jacques Perkstraat has its tent roof and corner windows. The Herdenkingskerk on the Postjesweg has its long brick hall and white-framed glass, where a small office block stood. De Bron in Geuzenveld has its leaning roof, the tall window at the corner and the steel posts. Kraaiennest 120, with church rooms and a nursery, has its bent fronts and bands of windows.",
+      "where": [
+        4.8365,
+        52.3643
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-gunung-batu-before.jpg",
+          "alt": "A plain brick block with rows of identical dark windows",
+          "caption": "Gunung Batu church, Jacques Perkstraat — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.18,
+              0.38,
+              0.33
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-gunung-batu-after.jpg",
+          "alt": "A low brick hall with a dark tent-shaped roof and glass at its corners",
+          "caption": "Gunung Batu church, Jacques Perkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-herdenkingskerk-before.jpg",
+          "alt": "A three-storey office block with white window frames",
+          "caption": "Herdenkingskerk, Postjesweg — Before",
+          "guard": {
+            "target": [
+              0.23,
+              0.02,
+              0.54,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-herdenkingskerk-after.jpg",
+          "alt": "A brick church hall with tall white-framed glass and a low wing",
+          "caption": "Herdenkingskerk, Postjesweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-de-bron-geuzenveld-before.jpg",
+          "alt": "A three-storey brick office with long rows of dark windows",
+          "caption": "De Bron, Willem Kloosstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.02,
+              0.28,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-de-bron-geuzenveld-after.jpg",
+          "alt": "A tall brick church with a sloping roof, one high window with concrete bars and white doors",
+          "caption": "De Bron, Willem Kloosstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-kraaiennest-120-before.jpg",
+          "alt": "A plain light brown wall without a single window",
+          "caption": "Kraaiennest 120 — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.25,
+              0.76,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-kraaiennest-120-after.jpg",
+          "alt": "A dark ribbed brick wall with a strip of windows under a pale curved roof edge",
+          "caption": "Kraaiennest 120 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Willemsparkweg, house by house",
+      "text": "199 houses on the Willemsparkweg now have their own fronts, read from street photos: stepped and pointed gables, white and iron balconies, black and white painted houses, carved front doors up a few steps, and corner houses that turn the corner. Before, long stretches wore one made-up brick front. The shops are open, as before.",
+      "where": [
+        4.87677,
+        52.3577
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-middle-before.jpg",
+          "alt": "One flat brick front with the same windows, running down the whole street",
+          "caption": "Willemsparkweg, by nos. 29 to 41 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-middle-after.jpg",
+          "alt": "Brick houses with iron balconies, pointed gables and yellow arches, and a tall copper-brown and black clothes shop",
+          "caption": "Willemsparkweg, by nos. 29 to 41 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-east-before.jpg",
+          "alt": "A row of equal brick houses four storeys high with grey bays",
+          "caption": "Willemsparkweg, by nos. 13 to 27 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemsparkweg-east-after.jpg",
+          "alt": "A black and a white shop front two storeys high, then a grey house with a stepped gable, brick houses and a white one",
+          "caption": "Willemsparkweg, by nos. 13 to 27 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Ceintuurbaan, house by house",
+      "text": "198 houses on the Ceintuurbaan now have their own fronts, read from street photos: brick houses with white corner blocks and iron balconies, wooden gables, white bays, narrow houses with deep porches, and hoisting dormers along the roofs. Before, long stretches wore one made-up front. The shops are open, as before.",
+      "where": [
+        4.88943,
+        52.35254
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-west-before.jpg",
+          "alt": "A flat brown brick block with rows of equal windows above the shops",
+          "caption": "Ceintuurbaan, by nos. 71 to 91 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-west-after.jpg",
+          "alt": "A white wooden bay, brick gables with yellow arches and hoisting beams, and iron balconies above the shops",
+          "caption": "Ceintuurbaan, by nos. 71 to 91 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-south-before.jpg",
+          "alt": "Long plain brick rows with the same window repeated",
+          "caption": "Ceintuurbaan, by nos. 240 to 254 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-ceintuurbaan-south-after.jpg",
+          "alt": "Brick houses with white corner blocks, bays and balconies, each over its own shop front",
+          "caption": "Ceintuurbaan, by nos. 240 to 254 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Van Baerlestraat, house by house",
+      "text": "82 houses on the Van Baerlestraat now have their own fronts, read from street photos: plastered shop houses by the Vondelpark, stepped and shouldered gables, wooden gables with hoisting beams, and the brick corners with rounded balconies at the Roelof Hartplein. Before, long stretches wore one made-up front. The shops are open, as before.",
+      "where": [
+        4.88002,
+        52.35615
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-baerle-crossing-before.jpg",
+          "alt": "Two corner blocks of the same brown brick with rows of equal windows",
+          "caption": "Van Baerlestraat, at the crossing by no. 52 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-crossing-after.jpg",
+          "alt": "A row of stepped and shouldered gables on the left and a red corner house with white bands and gables on the right",
+          "caption": "Van Baerlestraat, at the crossing by no. 52 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-north-before.jpg",
+          "alt": "Long rows of brown and black fronts with the same windows",
+          "caption": "Van Baerlestraat, from the Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-baerle-north-after.jpg",
+          "alt": "Red fronts with white corner blocks, a dark plastered row, white balconies and tall dark shop fronts",
+          "caption": "Van Baerlestraat, from the Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Eerste Constantijn Huygensstraat, house by house",
+      "text": "51 houses on the Eerste Constantijn Huygensstraat now have their own fronts, read from street photos: the black brick corner with its white bands, red gables with hoisting beams, white balconies and bay windows. Before, the street wore a few made-up fronts. The shops are open, as before.",
+      "where": [
+        4.87443,
+        52.364
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-constantijn-north-before.jpg",
+          "alt": "The same brown brick corner house repeated along a street",
+          "caption": "Eerste Constantijn Huygensstraat, north of the Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-north-after.jpg",
+          "alt": "A black brick corner house with white bands, then red brick gables with hoisting beams",
+          "caption": "Eerste Constantijn Huygensstraat, north of the Overtoom — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-south-before.jpg",
+          "alt": "Brown fronts with the same large windows on both sides",
+          "caption": "Eerste Constantijn Huygensstraat, south of the Overtoom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-constantijn-south-after.jpg",
+          "alt": "Lower brick houses with dormers, white balconies and one tall gabled house",
+          "caption": "Eerste Constantijn Huygensstraat, south of the Overtoom — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The Javastraat, house by house",
+      "text": "140 houses on the Javastraat now have their own fronts, read from street photos: brown and pale brick, balconies, striped brick, gables with hoisting beams, the yellow Eltheto house and the two schools. Before, the whole street wore a few made-up fronts. The shops are open, as before.",
+      "where": [
+        4.93345,
+        52.36362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-before.jpg",
+          "alt": "A long row of near-identical dark brick fronts",
+          "caption": "Javastraat, odd side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-odd-after.jpg",
+          "alt": "Brown and pale brick fronts with their own gables, balconies and stripes",
+          "caption": "Javastraat, odd side — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-before.jpg",
+          "alt": "A row of brick fronts with flat roofs",
+          "caption": "Javastraat, even side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-javastraat-even-after.jpg",
+          "alt": "Brick fronts with gables, dormers and iron balconies",
+          "caption": "Javastraat, even side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Real plants in pots and planters, on phones too",
+      "text": "Pots at shop doors hold a clipped ball of box, and café planters hold grasses, olives or a hedge. Phones now show the same leafy hedges, bushes and wall plants as computers; until now they had flat green shapes there.",
+      "where": [
+        4.897849,
+        52.373601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-planters-cafe-before.jpg",
+          "alt": "A café table with planters behind it, on a phone, before",
+          "caption": "Bulldog, Oudezijds Voorburgwal, on a phone — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planters-cafe-after.jpg",
+          "alt": "A café table with planters behind it, on a phone, after",
+          "caption": "Bulldog, Oudezijds Voorburgwal, on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-planters-hedge-before.jpg",
+          "alt": "A long hedge along the pavement, on a phone, before",
+          "caption": "Schellingwouderdijk, on a phone — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planters-hedge-after.jpg",
+          "alt": "A long hedge along the pavement, on a phone, after",
+          "caption": "Schellingwouderdijk, on a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The phone view rides at first-floor height",
+      "text": "The view behind the bike on phones now stands higher, 5.5 metres up, and sees wider. You see more of the gables, shop fronts and water on both sides, and the road ahead stays clear. Choose it under View in the ride settings: Close behind.",
+      "where": [
+        4.888017,
+        52.362893
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-prinsengracht-before.jpg",
+          "alt": "The Prinsengracht from low behind the bike on a phone",
+          "caption": "Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-prinsengracht-after.jpg",
+          "alt": "The Prinsengracht from first-floor height behind the bike, with more house fronts and the canal",
+          "caption": "Prinsengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-zeedijk-before.jpg",
+          "alt": "The Zeedijk towards the Waag from low behind the bike on a phone",
+          "caption": "Zeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-first-floor-zeedijk-after.jpg",
+          "alt": "The Zeedijk towards the Waag from first-floor height, with more shop fronts on both sides",
+          "caption": "Zeedijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A low view behind the bike on phones",
+      "text": "On a phone the 3D view used to hang high over the roofs. There is now a view low behind the bike, down in the street between the houses, and one low behind the boat. Choose it under View in the ride settings: Close behind. First person is in the same row, so you no longer need a keyboard to change the view. Phones still open in the high view until the new one has been tested for speed.",
+      "where": [
+        4.878561,
+        52.36885
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-elandsgracht-before.jpg",
+          "alt": "Elandsgracht from high above the roofs on a phone",
+          "caption": "Elandsgracht, Chase — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-elandsgracht-after.jpg",
+          "alt": "Elandsgracht from just behind the bike on a phone",
+          "caption": "Elandsgracht, Close behind — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-prinsengracht-before.jpg",
+          "alt": "Prinsengracht from high above the roofs on a phone",
+          "caption": "Prinsengracht, Chase — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-low-view-prinsengracht-after.jpg",
+          "alt": "Prinsengracht from just behind the bike on a phone",
+          "caption": "Prinsengracht, Close behind — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Flower beds flash less while you ride",
+      "text": "The plants in beds, on walls and in pots flashed as you rode towards them, most of all from 10 to 40 metres away. The light and dark inside a small leaf is calmer now, and its shape is the same. In the lower pictures each red dot is a spot that flashed within 60 centimetres of riding.",
+      "where": [
+        4.837294,
+        52.369681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-calm-beds-before.jpg",
+          "alt": "A planted bed beside a red cycle path, and below it the same view with most of the bed covered in red dots",
+          "caption": "Junction at the OLVG hospital in West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-calm-beds-after.jpg",
+          "alt": "The same planted bed, and below it the same view with far fewer red dots",
+          "caption": "Junction at the OLVG hospital in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more holes beside the bridges",
+      "text": "Beside many canal bridges a wedge of bare earth lay open between the pavement and the stone edge of the quay, up to half a metre deep, as at the Reguliersgracht and the Prinsengracht. The pavement now runs on to the stone at more than 2,000 bridge corners all over the city, in the same bricks or tiles as the pavement beside it.",
+      "where": [
+        4.89636,
+        52.3636
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-27-reguliersgracht-quay-before.jpg",
+          "alt": "A pale wedge of bare earth lies between the pavement and the stone edge beside the bridge",
+          "caption": "Reguliersgracht — Before",
+          "guard": {
+            "target": [
+              0.53,
+              0.44,
+              0.22,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-27-reguliersgracht-quay-after.jpg",
+          "alt": "The pavement runs on to one straight stone edge up to the bridge, with the railing along it",
+          "caption": "Reguliersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-prinsengracht-bridge-before.jpg",
+          "alt": "A hole with bare brick lies between the pavement and the stone edge at the foot of the bridge",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.58,
+              0.52,
+              0.14,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-prinsengracht-bridge-after.jpg",
+          "alt": "The pavement runs on to the stone edge at the foot of the bridge",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Bridges rest on their own quays",
+      "text": "Many bridges stand on two brick heads that reach out from the quay; 85 of them now have those heads, so the Hennetjesbrug no longer spans a canal twice too wide. Brick piers that don't exist are gone from more than 200 bridges, and the passage under the Muntsluis is open. Railings and stone edges run on from the bridge along the quay in one line: bridges with a step in the railing went from 56 to 10.",
+      "where": [
+        4.879192,
+        52.374404
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-hennetjesbrug-before.jpg",
+          "alt": "A thin bridge deck spans the whole canal with no brick beside it",
+          "caption": "Hennetjesbrug — Before",
+          "guard": {
+            "target": [
+              0.58,
+              0.38,
+              0.17,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hennetjesbrug-after.jpg",
+          "alt": "The bridge rests on two brick heads that stand out from the quay",
+          "caption": "Hennetjesbrug — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-muntsluis-passage-before.jpg",
+          "alt": "A wall and a brick pier close most of the passage",
+          "caption": "Under the Muntsluis — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.36,
+              0.45,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-muntsluis-passage-after.jpg",
+          "alt": "The passage runs through to the light on the other side",
+          "caption": "Under the Muntsluis — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-bloemgracht-railing-before.jpg",
+          "alt": "The railing starts in the middle of the canal corner, with an open gap beside it",
+          "caption": "Bloemgracht — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.5,
+              0.2,
+              0.167
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bloemgracht-railing-after.jpg",
+          "alt": "The railing closes the corner and runs on along the quay",
+          "caption": "Bloemgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-leidsegracht-edge-before.jpg",
+          "alt": "The stone edge and the railing stop where the bridge meets the quay",
+          "caption": "Leidsegracht — Before",
+          "guard": {
+            "target": [
+              0.75,
+              0.2,
+              0.25,
+              0.11
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-leidsegracht-edge-after.jpg",
+          "alt": "The stone edge comes down to the quay in one line, and the railing goes with it",
+          "caption": "Leidsegracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Dormer windows stand on their roofs",
+      "text": "On 2,901 houses with a narrow, skewed or notched plan, dormer windows stuck out past the walls or were cut in half. They now stand whole on the roof, set back or moved along by up to a few metres. The few that fit nowhere are gone.",
+      "where": [
+        4.885532,
+        52.37786
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-dormers-brouwersgracht-before.jpg",
+          "alt": "A pointed roof with half a dormer: a grey bar in the sky and a white triangle on the tiles",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.54,
+              0.14,
+              0.19,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-dormers-brouwersgracht-after.jpg",
+          "alt": "The same roof with a whole dormer behind its slope",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Straight cornices sit on their houses",
+      "text": "White strips no longer run down the corners of old houses with a straight top, and the cornice stands right above the top windows instead of on a tall band of bare brick. It covers the whole front too: on some houses it stood half a metre to one side. This is fixed on about 13,750 houses all over the city.",
+      "where": [
+        4.88561,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-cornices-prinsengracht-before.jpg",
+          "alt": "Cornices with white strips down the wall, high above the top windows",
+          "caption": "Prinsengracht by the Westermarkt — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.08,
+              0.45,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cornices-prinsengracht-after.jpg",
+          "alt": "The same houses with cornices from corner to corner, right above the windows",
+          "caption": "Prinsengracht by the Westermarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-cornices-singel-before.jpg",
+          "alt": "A row of houses with white strips under their cornices",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.1,
+              0.65,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-cornices-singel-after.jpg",
+          "alt": "The same row with plain cornices close above the windows",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The pavement now runs on to the houses",
+      "text": "Along the canals a low, pale strip lay between the pavement and the house fronts. The city map files the ground under a stoop or a shop window as a yard, and the game left it bare. Now the pavement runs on to the wall, along 364 kilometres of house fronts in the whole city.",
+      "where": [
+        4.897913,
+        52.373299
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-front-strip-before.jpg",
+          "alt": "A low pale strip with a loose kerb between the pavement and a brick house",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.6,
+              0.35,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-front-strip-after.jpg",
+          "alt": "The pavement runs on to the wall of the house",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more patches coming up through the paving",
+      "text": "On the low quay at the Oosterdok pieces of asphalt lay in the brick street, and in a yard off the Paulus Potterstraat dark strips lay in the paving. The ground was drawn twice there, once from each of two maps, and the lower one came through. The better map now wins in the whole city: at 1,897 car parks and squares that lay partly over a street, and on 916 roads and paths across a paved yard.",
+      "where": [
+        4.910186,
+        52.3723
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-under-map-oost-before.jpg",
+          "alt": "Dark patches of asphalt in a brick street along a quay wall",
+          "caption": "Oosterdok — Before",
+          "guard": {
+            "target": [
+              0.55,
+              0.58,
+              0.13,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-map-oost-after.jpg",
+          "alt": "The brick street runs unbroken to the quay wall",
+          "caption": "Oosterdok — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-under-map-strip-before.jpg",
+          "alt": "Dark jagged strips in the paving between two buildings",
+          "caption": "The yard — Before",
+          "guard": {
+            "target": [
+              0.14,
+              0.48,
+              0.38,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-map-strip-after.jpg",
+          "alt": "One paved surface between the two buildings",
+          "caption": "The yard — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more kerbs across the road at a bridge",
+      "text": "On the Jan van Galenstraat a jagged kerb ran straight across the road where it goes on to the bridge over the A10. It was the paving under the bridge, which came up through the road. At Tussen de Bogen strips of pavement lay in the water: they belong up on the railway bridge. Both are repaired in the whole city, 280 pieces of paving at bridges and 53 paths along the railway.",
+      "where": [
+        4.8417,
+        52.37247
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-under-bridge-galen-before.jpg",
+          "alt": "A jagged kerb across the road in front of the bike",
+          "caption": "Jan van Galenstraat — Before",
+          "guard": {
+            "target": [
+              0.66,
+              0.53,
+              0.34,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-bridge-galen-after.jpg",
+          "alt": "The road runs on to the bridge in one surface",
+          "caption": "Jan van Galenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-under-bridge-water-before.jpg",
+          "alt": "Strips of paving lying in the water",
+          "caption": "Tussen de Bogen — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.55,
+              0.4,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-under-bridge-water-after.jpg",
+          "alt": "Open water along the quay wall",
+          "caption": "Tussen de Bogen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The blue route line stays on the street",
+      "text": "On many streets the blue line that shows your route ran beside the road: on the Prinsengracht over the pavement and the doorsteps, on the Quellijnstraat along the flower beds. It followed a map whose middle line is not always in the middle. Now it keeps to the middle of the street as the city measured it, everywhere in Amsterdam.",
+      "where": [
+        4.8934,
+        52.36178
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-route-line-prins-before.jpg",
+          "alt": "The blue route line lies on the pavement, over the doorsteps of the canal houses",
+          "caption": "Prinsengracht — Before",
+          "guard": {
+            "target": [
+              0.65,
+              0.5,
+              0.3,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-route-line-prins-after.jpg",
+          "alt": "The blue route line runs down the middle of the brick street along the canal",
+          "caption": "Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Long names stay whole on the \"Ride to\" sign",
+      "text": "On a phone, a long name such as Keizersgrachtkerk was cut in two on the sign at the top. The letters are a little smaller now when they need to be, and the name stays in one piece.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-goal-sign-before.jpg",
+          "alt": "The Ride to sign with Keizersgracht on one line and kerk on the next",
+          "caption": "Phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-goal-sign-after.jpg",
+          "alt": "The same sign with Keizersgrachtkerk on one line",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A picture of every building in the building list",
+      "text": "The map of what is modelled showed \"no photo\" for almost every building. Each one now has a small picture, a short name and, where we have it, a line on what it looks like.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-building-list-before.jpg",
+          "alt": "The list of models in Houthavens-West, every box saying no photo",
+          "caption": "Houthavens-West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-building-list-after.jpg",
+          "alt": "The same list with a picture of each building",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Street names stay off the roofs",
+      "text": "In the view from above, a street name could lie across a tower that stands in front of the street, as if the roof were called Mahlerlaan. Names behind a building are left out now, as they already were in the views behind the bike.",
+      "where": [
+        4.87235,
+        52.33745
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-names-from-above-before.jpg",
+          "alt": "A corner of the Zuidas from above; Mahlerlaan is written on the roof of a tower and George Gershwinlaan across another building",
+          "caption": "Mahlerlaan on a tower's roof, George Gershwinlaan across a building — Before",
+          "guard": {
+            "target": [
+              0.88,
+              0.4,
+              0.08,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-names-from-above-after.jpg",
+          "alt": "The same view; the names on the roofs are gone",
+          "caption": "Names only where the street is in sight — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The buildings map opens the building you tap",
+      "text": "On the buildings map, a tap opened whichever pin was drawn on top, not the one under your finger. On the view of the whole city, seven in ten pins opened a different building: a tap on the Anne Frank House showed Prinsengracht 134. Now the nearest pin opens. Zoom in where pins lie right on top of each other.",
+      "where": [
+        4.88398,
+        52.37522
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-map-tap-before.jpg",
+          "alt": "The buildings map after a tap on the pin of the Anne Frank House, marked with a red ring; the card shows Prinsengracht 134",
+          "caption": "A tap on the Anne Frank House (red ring; streets left out of this picture) — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-map-tap-after.jpg",
+          "alt": "The same tap; the card shows the Anne Frank House",
+          "caption": "The same tap — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The same place, another story",
+      "text": "Streets, bridges and buildings now have more to say when you come back. 752 new stories were written for places that had only one, and each was checked against its source. A street or bridge used to explain its name every time you saw its card; now it does that first, and tells a different story on each later visit.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-second-stories-before.jpg",
+          "alt": "The Berlagebrug's card explaining again who Berlage was",
+          "caption": "Berlagebrug on a second visit — Before",
+          "guard": {
+            "target": [
+              0.07,
+              0.24,
+              0.79,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-second-stories-after.jpg",
+          "alt": "The same card telling that German troops entered Amsterdam over this bridge in 1940 and Canadian liberators in 1945",
+          "caption": "Berlagebrug on a second visit — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three more schools rebuilt from street photos",
+      "text": "The school on the corner of the Corantijnstraat is yellow brick again, with its stepped top, round brick boxes over the doors and white corner windows. The Willemspark school at Willem Witsenstraat 12 has its white window bays, red awning and stairs climbing across the front, like its twin next door. The long double school at Tweede Boerhaavestraat 47 to 51 has its two colours of brick, round arches and pointed door canopies. All three were plain boxes with rows of equal windows.",
+      "where": [
+        4.913758,
+        52.35995
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-boerhaavestraat-school-before.jpg",
+          "alt": "A long brick wall with wide dark window bands",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-boerhaavestraat-school-after.jpg",
+          "alt": "The same school with arches in yellow brick, small window panes and a pointed canopy over the door",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemspark-school-before.jpg",
+          "alt": "A brown box with rows of equal windows behind young trees",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-willemspark-school-after.jpg",
+          "alt": "The same school in pale blocks with hanging window bays and a stair window",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-26-corantijnstraat-school-before.jpg",
+          "alt": "A dark brown box with small square windows behind a hedge",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.31,
+              0.0,
+              0.3,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-corantijnstraat-school-after.jpg",
+          "alt": "The same corner in yellow brick with a stepped top and white corner window",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Shop doors stand on their step",
+      "text": "The door of many shops hung a little above the street, with a strip of the shop's floor showing in front of it. The door now stands on a doorstep as high as the floor inside, and the step reaches down to the street.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-door-step-before.jpg",
+          "alt": "A yoga studio's door with a loose strip of wooden floor before its foot and a dark gap under it",
+          "caption": "Yoga studio — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.7,
+              0.3,
+              0.17
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-door-step-after.jpg",
+          "alt": "The same door on a closed doorstep",
+          "caption": "Yoga studio — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more made-up white blocks beside windows",
+      "text": "About 4,900 older houses had a ladder of small white blocks up both sides of every window. The game had guessed them; street photos of a sample of those houses show no such blocks. They are gone across the city, and the plain stone above and below the windows stays.",
+      "where": [
+        4.88805,
+        52.37721
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-window-blocks-before.jpg",
+          "alt": "A brick house with small white blocks up both sides of each window",
+          "caption": "Keizersgracht near the Herenstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.05,
+              0.16,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-window-blocks-after.jpg",
+          "alt": "The same house with plain brick beside the windows",
+          "caption": "Keizersgracht near the Herenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A glass stairwell on the Haarlemmerdijk",
+      "text": "The narrow strip between two houses at Haarlemmerdijk 51-53 is a stairwell of glass. It was drawn as a dark wall with a grid on it and now has its panes. The stair strips of the old court building at Parnassusweg 220 had the same fault and are glass too.",
+      "where": [
+        4.88787,
+        52.38222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-glass-stair-before.jpg",
+          "alt": "A dark strip with a grey grid between a red and a black house",
+          "caption": "Haarlemmerdijk 51-53 — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.02,
+              0.4,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-glass-stair-after.jpg",
+          "alt": "The same strip with a glass pane on every floor",
+          "caption": "Haarlemmerdijk 51-53 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more gaps between houses",
+      "text": "On the Kinkerstraat you could look straight through a crack between two houses. The short side wall was missing where one front steps back. All 1,632 hand-made models were checked for this, and 46 cracks on 26 of them are closed. The rest follow once other work on those buildings is done.",
+      "where": [
+        4.866309,
+        52.365773
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-slit-vlietstraat-before.jpg",
+          "alt": "A brick block with an open crack from top to bottom",
+          "caption": "Vlietstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-vlietstraat-after.jpg",
+          "alt": "The same block with the crack closed",
+          "caption": "Vlietstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-kinkerstraat-before.jpg",
+          "alt": "Light between a grey and a brown house",
+          "caption": "Kinkerstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-slit-kinkerstraat-after.jpg",
+          "alt": "The grey house closed against the brown one",
+          "caption": "Kinkerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The W139 sign can be read",
+      "text": "The red letters above the door of the art space on the Warmoesstraat ran into each other. They are now four clear box letters, drawn from the street photo.",
+      "where": [
+        4.89591,
+        52.37367
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-w139-sign-before.jpg",
+          "alt": "Red shapes above a door that run into each other",
+          "caption": "W139, Warmoesstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-w139-sign-after.jpg",
+          "alt": "W139 in clear red letters with white sides",
+          "caption": "W139, Warmoesstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Fewer names floating over the street",
+      "text": "About 820 names of little-known places no longer float over the street: daycares, playgrounds, gyms, community centres and small studios. You can still find places with the search, and shops keep the signs on their fronts.",
+      "where": [
+        4.887622,
+        52.383602
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-quiet-street-before.jpg",
+          "alt": "The name of a sculpture school floating over the street",
+          "caption": "Haarlemmer Houttuinen — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-quiet-street-after.jpg",
+          "alt": "The same street without the name",
+          "caption": "Haarlemmer Houttuinen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Hedges and geraniums that look planted",
+      "text": "Hedges have leaves you can tell apart, a soft edge and a deeper green: at cafés, in front gardens and along the streets. Window boxes and flower pots have geraniums, with round heads above their leaves. The leaves come from photographs.",
+      "where": [
+        4.897849,
+        52.373601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-before.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, before",
+          "caption": "Bulldog, Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.06,
+              0.63,
+              0.88,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-hedge-after.jpg",
+          "alt": "A café terrace with hedges in black planters and red flowers in the window boxes above, now with photographed leaves",
+          "caption": "Bulldog, Oudezijds Voorburgwal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-before.jpg",
+          "alt": "A window box with orange geraniums on a brick house, before",
+          "caption": "Nieuwe Ridderstraat — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.38,
+              0.42,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-flowers-after.jpg",
+          "alt": "A window box with orange geraniums on a brick house, now with photographed leaves",
+          "caption": "Nieuwe Ridderstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-before.jpg",
+          "alt": "A long hedge along the pavement in front of houses, before",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.2,
+              0.72,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-long-hedge-after.jpg",
+          "alt": "A long hedge along the pavement in front of houses, now with photographed leaves",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Beds hold the plants Amsterdam really uses",
+      "text": "The city's 33,886 planting beds are filled from Amsterdam's own plant lists: cranesbill, lady's mantle, lavender, catmint, grasses and daylilies in patches, with snowberry, cotoneaster and laurel among the shrubs. Flowers are fewer and softer in colour. The city's register names the kind of bed but not the plants, so which one stands where is our pick, in the proportions that 177 beds show on street photos. The leaves come from photographs. The soil of every bed is one dark surface, hedges lean with their slope, and lawns show blades of grass up close.",
+      "where": [
+        4.971449,
+        52.298007
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-planted-beds-before.jpg",
+          "alt": "Flat green leaves lying on the lawn beside a path",
+          "caption": "Holendrecht — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.12,
+              1.0,
+              0.88
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-planted-beds-after.jpg",
+          "alt": "Beds of closed knee-high shrubs with small leaves on both sides of a path",
+          "caption": "Holendrecht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Straight roofs and whole fronts on the canals",
+      "text": "Roofs on crooked plots now stand on the middle of their front instead of sloping from one side to the other. 250 old canal houses lost a blank strip of brick that squeezed their windows. And 3,400 houses that wore a stepped or bell gable by chance have a straight cornice, as most of them do in the street.",
+      "where": [
+        4.88554,
+        52.37747
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-before.jpg",
+          "alt": "A house whose roof slopes from its left side to its right",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.53,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-brouwersgracht-after.jpg",
+          "alt": "The same house with a pointed gable in the middle",
+          "caption": "Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-before.jpg",
+          "alt": "Houses with blank brick strips beside squeezed windows",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.12,
+              0.52,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-straight-roofs-singel-after.jpg",
+          "alt": "The same houses with windows over the whole front",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Old houses wear their real gables",
+      "text": "The tops of 319 old houses in the canal belt and the Jordaan were compared with street photos and put right: real neck, bell and step gables stand where the game drew a plain roof, and straight cornices where it drew a gable. 22 cornices carry their carved attic. About 500 more houses with an odd plan had lost the gable or cornice on the street side and have it back.",
+      "where": [
+        4.88561,
+        52.37475
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-before.jpg",
+          "alt": "Three houses with flat cornices and a pointed roof",
+          "caption": "Prinsengracht by the Westermarkt — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.05,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-prinsengracht-after.jpg",
+          "alt": "A bell gable and two carved attics on the same houses",
+          "caption": "Prinsengracht by the Westermarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-before.jpg",
+          "alt": "A row of houses with flat tops behind the trees",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.06,
+              0.12,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-singel-after.jpg",
+          "alt": "Carved attics stand on three of the houses",
+          "caption": "Singel — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-before.jpg",
+          "alt": "Two houses with pointed roofs",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.05,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-gables-brouwersgracht-after.jpg",
+          "alt": "The two houses with bell gables",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Three more schools: painted flowers, a curved front and a rounded corner",
+      "text": "The school at Floraweg 170 has its painted walls with big flowers between the brick piers. The 1920s school on the Dongestraat curves along the street again, with its two towers, the long row of small white windows under the roof and the red-brown doors. The school at Nieuwe Uilenburgerstraat 96 has its rounded corner on the canal, wide classroom windows and the grey tube sculpture over the blue door. All three were plain blocks with rows of equal windows.",
+      "where": [
+        4.89346,
+        52.345438
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-canal-before.jpg",
+          "alt": "A brown block with rows of equal white windows behind the corner house",
+          "caption": "Nieuwe Uilenburgerstraat, from the canal — Before",
+          "guard": {
+            "target": [
+              0.43,
+              0.0,
+              0.23,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-canal-after.jpg",
+          "alt": "The same corner as a rounded brick school with small square windows and tall stair windows",
+          "caption": "Nieuwe Uilenburgerstraat, from the canal — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-door-before.jpg",
+          "alt": "A brick wall with rows of equal windows",
+          "caption": "Nieuwe Uilenburgerstraat, the entrance — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-uilenburg-school-door-after.jpg",
+          "alt": "Wide classroom windows, a dark blue door and a big grey tube sculpture over it",
+          "caption": "Nieuwe Uilenburgerstraat, the entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-floraweg-school-before.jpg",
+          "alt": "A long brown box with two rows of windows",
+          "caption": "Floraweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-floraweg-school-after.jpg",
+          "alt": "The same school with blue, green and white painted flower walls between brick piers",
+          "caption": "Floraweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-corner-before.jpg",
+          "alt": "A brown block with long bands of dark glass",
+          "caption": "Dongestraat, the corner tower — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-corner-after.jpg",
+          "alt": "A brick school with a corner tower, a white window row under the roof and low red-roofed porches",
+          "caption": "Dongestraat, the corner tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-street-before.jpg",
+          "alt": "A blunt brown block with big dark windows",
+          "caption": "Dongestraat, the curved front — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-dongestraat-school-street-after.jpg",
+          "alt": "The long curved front with red-brown doors, a tiled porch and the second tower in the distance",
+          "caption": "Dongestraat, the curved front — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The same bar on the neighbourhood pages, and plainer words",
+      "text": "The neighbourhood pages, the credits and the privacy page have the same bar at the top as the other pages, so the way back to the game is always in one place. The map of what is modelled, the building lists and the house rows say things in plain words.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-before.jpg",
+          "alt": "The page of the Apollobuurt with its own blue sign at the top",
+          "caption": "Apollobuurt — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-after.jpg",
+          "alt": "The same page with the bar of the other pages",
+          "caption": "Apollobuurt — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-map-before.jpg",
+          "alt": "The map page with words such as GLB, kit chunk and generic extrusion",
+          "caption": "What is modelled where — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.32,
+              0.94,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-pages-one-look-map-after.jpg",
+          "alt": "The same page with hand-made model, row set and plain shapes",
+          "caption": "What is modelled where — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Pots outside shops stand on the pavement",
+      "text": "Potted trees, racks and boards outside shops stand on the pavement. At about 1,260 shop windows in hand-made buildings they could hang in the air, and at 300 they could stand partly in the ground.",
+      "where": [
+        4.896025,
+        52.371722
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-sill-pots-before.jpg",
+          "alt": "A black corner shop with three potted trees hanging at window height",
+          "caption": "Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.69,
+              0.49,
+              0.22,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-sill-pots-after.jpg",
+          "alt": "The same shop with the potted trees on the pavement",
+          "caption": "Oudezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Shops that sell what is on their sign",
+      "text": "Many shops borrowed another shop's room: a lamp shop full of sofas, a washing machine shop full of phones, a yoga studio with dumbbells. Lamps, white goods, carpets, pets, tools, yoga, burgers, rubber ducks and Turkish bakeries now have rooms of their own, and Starbucks, McDonald's, Praxis, HEMA and Odido are nearer to the real ones. Printed shop names are sharper everywhere.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-notes-appliance-before.jpg",
+          "alt": "A white goods shop full of phones",
+          "caption": "White goods shop — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-appliance-after.jpg",
+          "alt": "The same shop with washing machines and fridges",
+          "caption": "White goods shop — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-lighting-before.jpg",
+          "alt": "A lamp shop with sofas between the lamps",
+          "caption": "Lamp shop — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-lighting-after.jpg",
+          "alt": "The same shop with dozens of lit lamps",
+          "caption": "Lamp shop — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-turkishbakery-before.jpg",
+          "alt": "A Turkish bakery drawn as a pink pastry shop",
+          "caption": "Turkish bakery — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-turkishbakery-after.jpg",
+          "alt": "The same bakery with blue tiles, simit and flat breads",
+          "caption": "Turkish bakery — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-yoga-before.jpg",
+          "alt": "A yoga studio with dumbbell racks",
+          "caption": "Yoga studio — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-yoga-after.jpg",
+          "alt": "The same studio with mats, plants and paper lamps",
+          "caption": "Yoga studio — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Restaurants by what they cook",
+      "text": "Some 1,400 restaurants all shared one dining room. About 900 of them now have a room that fits: Italian with a pizza oven, Japanese, Indian, Asian, Middle Eastern, Spanish and Latin, grill, bistro, lunch room or wine bar. Takeaways and clothes shops are sorted the same way, so a snack bar no longer looks like a toko and men's and women's shops differ.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-notes-eatery-before.jpg",
+          "alt": "The dining room every restaurant shared",
+          "caption": "Restaurant — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.36,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-notes-eatery-after.jpg",
+          "alt": "An Italian restaurant with a pizza oven",
+          "caption": "Restaurant — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Hotels carry their name",
+      "text": "Most Amsterdam hotels look like ordinary houses with a name by the door, so in the game nothing told you they were hotels. Now a small dark name plate hangs above the ground floor.",
+      "where": [
+        4.8797,
+        52.36465
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-hotel-name-before.jpg",
+          "alt": "A brick hotel front without a name",
+          "caption": "Hotel Kooyk, Leidsekade — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0.185,
+              0.2,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-hotel-name-after.jpg",
+          "alt": "The same front with a name plate over the door",
+          "caption": "Hotel Kooyk, Leidsekade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Synths in the synth shop, a playroom in the daycare",
+      "text": "MIDI Amsterdam on the Overtoom showed a wall of guitars; it sells synthesizers, so it now has keyboards, patched modular cases, drum machines and speakers, under its own sign. Drum, violin, saxophone and piano shops show their own instruments too. Daycares looked like toy shops: all 50 now have a playroom with children's drawings, small coats, a low table and blocks, and 26 of them had been drawn as something else. Another 49 shops with the wrong trade are put right, such as the hairdresser Tommy'z Toko, which was a grocery. Names lettered on shop windows stand on a dark strip, so you can read them.",
+      "where": [
+        4.860519,
+        52.358903
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-before.jpg",
+          "alt": "A cream shop front without a readable name, full of guitars",
+          "caption": "MIDI Amsterdam, Overtoom 431 — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.05,
+              0.62,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-midi-after.jpg",
+          "alt": "The same front with a MIDI AMSTERDAM board, synthesizers and speakers in the window",
+          "caption": "MIDI Amsterdam, Overtoom 431 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-before.jpg",
+          "alt": "A daycare with white letters on black and shelves of toys behind the glass",
+          "caption": "Fantasieland, Overtoom 215 — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.05,
+              0.35,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-right-goods-fantasieland-after.jpg",
+          "alt": "A white board with a colour for every letter; drawings, coats and a rainbow on the window",
+          "caption": "Fantasieland, Overtoom 215 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No more roof boxes in the sky",
+      "text": "Beside 101 houses, air conditioners, skylights and solar panels hung in the air, up to 48 metres from their own roof. They stand on the right roof again, or are gone where a house has been redrawn since the aerial photo was read.",
+      "where": [
+        4.885578,
+        52.377891
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-roof-items-brouwersgracht-before.jpg",
+          "alt": "Canal houses with a white slab and two small boxes floating in the sky above them",
+          "caption": "Brouwersgracht — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0,
+              0.22,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-roof-items-brouwersgracht-after.jpg",
+          "alt": "The same canal houses under an empty sky",
+          "caption": "Brouwersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Leaves sparkle far less as you ride",
+      "text": "The edges of leaves on trees, hedges and pot plants jumped from pixel to pixel while you rode, which made the view down a green street flicker. They are drawn softly now, all over the city.",
+      "where": [
+        4.837294,
+        52.369681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-leaf-flicker-olvg-before.jpg",
+          "alt": "Bushes before the OLVG hospital in grey, with every spot that flashes while riding marked in red: hundreds, all over the leaves",
+          "caption": "Jan Tooropstraat, what flashes while riding in red — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.2,
+              0.95,
+              0.66
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-leaf-flicker-olvg-after.jpg",
+          "alt": "The same bushes with about a third of the red marks left",
+          "caption": "Jan Tooropstraat, what flashes while riding in red — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "More rooms to peek into, and a cat on the window sill",
+      "text": "Eight new kinds of room stand behind the street windows. Ordinary homes can have a playroom with a tent, a painter's room, a room full of plants or a bike workshop. Grand homes can have a winter garden with a fountain, a billiard room, a sculpture gallery or a bar. Look for the small things too: a dog in its basket, an aquarium, a wood stove, a guitar, and now and then a cat, tulips or a row of little canal houses on the sill. On computers for now.",
+      "where": [
+        4.886563,
+        52.369535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-more-rooms-close-before.jpg",
+          "alt": "Tall windows on the Herengracht with a dining room, a red couch and an armchair behind them",
+          "caption": "Herengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-more-rooms-close-after.jpg",
+          "alt": "The same windows, two of them now showing a winter garden with palms and a small fountain",
+          "caption": "Herengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-more-rooms-eight.jpg",
+          "alt": "Eight made-up rooms: a playroom, a painter's room, a plant room, a bike workshop, a winter garden, a billiard room, a sculpture gallery and a bar",
+          "caption": "The eight new kinds of room"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Six buildings on busy routes now look like themselves",
+      "text": "Six buildings that riders pass often looked nothing like the real ones. They are now modelled from street photos: the canal house at Raamgracht 4-6, the villa beside the Rijksmuseum, the old barracks at Sarphatistraat 370 and 410, the NH hotel by the Leidseplein with its round glass corner, and the dark brick cube on Kattenburg.",
+      "where": [
+        4.879774,
+        52.362922
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-much-seen-hotel-before.jpg",
+          "alt": "A plain orange brick block with rows of equal windows",
+          "caption": "NH hotel, Stadhouderskade 7 — Before",
+          "guard": {
+            "target": [
+              0.43,
+              0.02,
+              0.53,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-hotel-after.jpg",
+          "alt": "The hotel in dark red brick with its round tower, slim lights and black glass corner",
+          "caption": "NH hotel, Stadhouderskade 7 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-raamgracht-before.jpg",
+          "alt": "A brown block with plain windows on the corner",
+          "caption": "Raamgracht 4-6 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.02,
+              0.32,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-raamgracht-after.jpg",
+          "alt": "A red canal house with small panes, stone pediments and an arched door",
+          "caption": "Raamgracht 4-6 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-cube-before.jpg",
+          "alt": "A pale office with long strips of glass",
+          "caption": "Brick cube, Kattenburgerstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.82
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-much-seen-cube-after.jpg",
+          "alt": "A dark brick wall with a grid of small deep windows",
+          "caption": "Brick cube, Kattenburgerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Shop names in front of the window bars",
+      "text": "In some shops the name hung inside the window, cut up by the bars. It now hangs just in front of them, across the city. Mister B's window is also as tall as in real life, and the garage doors beside it are navy, as they really are.",
+      "where": [
+        4.88285,
+        52.37362
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-mister-b-before.jpg",
+          "alt": "A shop name behind white window bars, the window ending above the pavement",
+          "caption": "Mister B, Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-mister-b-after.jpg",
+          "alt": "The whole name in front of the bars, the window down to the pavement",
+          "caption": "Mister B, Prinsengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Windows and a yellow door on the Danzigerbocht",
+      "text": "The ends of the long hall at number 55 were bare walls. They now have brown boards, tall windows and a yellow door. Around the corner, the Buon Gusto deli has its round sign and softer flag colours.",
+      "where": [
+        4.876427,
+        52.3958
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-before.jpg",
+          "alt": "A hall whose end wall is plain brick around a drive",
+          "caption": "Danzigerbocht 55 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-danzigerbocht-after.jpg",
+          "alt": "The same end with brown boards, tall windows, a yellow door and a big 55",
+          "caption": "Danzigerbocht 55 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-before.jpg",
+          "alt": "A deli with a beige band in its Italian flag",
+          "caption": "Buon Gusto, Danzigerkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-buon-gusto-after.jpg",
+          "alt": "The deli with a white band and its round sign",
+          "caption": "Buon Gusto, Danzigerkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Albert Heijn on the Elandsgracht",
+      "text": "The supermarket on the Elandsgracht hides behind five different old houses, and now you can see them: three white gables, a dark brick house over the entrance, a neck gable with stone scrolls on the Prinsengracht, and garage doors in the lane behind.",
+      "where": [
+        4.8818,
+        52.3698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-front-before.jpg",
+          "alt": "One tan row with an empty shop front",
+          "caption": "The Elandsgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-front-after.jpg",
+          "alt": "Three white gables and a dark house over the shop",
+          "caption": "The Elandsgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-ah-before.jpg",
+          "alt": "A blank dark shop front",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-ah-after.jpg",
+          "alt": "The entrance under its blue name",
+          "caption": "Albert Heijn — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-prins-before.jpg",
+          "alt": "Plain tan houses",
+          "caption": "The Prinsengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-prins-after.jpg",
+          "alt": "A neck gable with sandstone scrolls beside a white cornice",
+          "caption": "The Prinsengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-lane-before.jpg",
+          "alt": "Three windows and a door",
+          "caption": "The lane behind — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-elandsgracht-lane-after.jpg",
+          "alt": "Green garage doors and an arched stair",
+          "caption": "The lane behind — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Albert Heijn on the Wibautstraat",
+      "text": "The big block on the corner of the Wibautstraat and the Eerste Oosterparkstraat looks like itself: white brick bands, a crown of posts on the roof, balconies at the back, and Albert Heijn between its forked columns, with Gall & Gall and Etos beside it.",
+      "where": [
+        4.9112,
+        52.3557
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-before.jpg",
+          "alt": "A beige block with even windows",
+          "caption": "Across the Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.56,
+              0,
+              0.14,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-corner-after.jpg",
+          "alt": "White brick bands, dark windows and a crown of posts on top",
+          "caption": "Across the Wibautstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-before.jpg",
+          "alt": "A row of beige shopfronts",
+          "caption": "Albert Heijn — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-ah-after.jpg",
+          "alt": "A shop entrance between two forked concrete columns",
+          "caption": "Albert Heijn — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-before.jpg",
+          "alt": "Beige walls",
+          "caption": "The back — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-west-after.jpg",
+          "alt": "Balconies over a grey hall",
+          "caption": "The back — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-before.jpg",
+          "alt": "A beige block",
+          "caption": "From the south — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-wibautstraat-yard-after.jpg",
+          "alt": "White brick with a dark shop floor",
+          "caption": "From the south — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "881 buildings tell their own stories",
+      "text": "Tap a building with an encyclopedia article and its card now tells a story instead of the article's first lines, in English and in Dutch. Paradiso was squatted by hippies in 1967, the Trippenhuis carries weapons on its front because the brothers Trip traded in them, and the Victoria Hotel stands around two small houses that were too dear to buy. Another 146 buildings lost an article that was about something else, such as a ferry or a football club.",
+      "where": [
+        4.88387,
+        52.36222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-building-stories-before.jpg",
+          "alt": "The card of Paradiso says it is a music venue in a former church",
+          "caption": "Paradiso — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.4,
+              0.9,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-building-stories-after.jpg",
+          "alt": "The card of Paradiso tells that Keith Richards called the Rolling Stones' shows here their best live shows ever",
+          "caption": "Paradiso — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "1,381 new stories along the streets",
+      "text": "779 streets, canals, bridges and places that only had an encyclopedia introduction now have stories of their own, picked from the whole article and checked against it. De Rode Hoed on the Keizersgracht tells of the church hidden behind its houses, the Kinkerstraat of Johan Cruijff's shoe shop, and the Comeniusstraat of the city's first self-service petrol station.",
+      "where": [
+        4.88726,
+        52.377344
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-new-stories-before.jpg",
+          "alt": "The card of De Rode Hoed with the first lines of an encyclopedia article",
+          "caption": "De Rode Hoed — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.45,
+              0.82,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-new-stories-after.jpg",
+          "alt": "The card tells that a whole church hides here, built for Remonstrants who could not worship in public view",
+          "caption": "De Rode Hoed — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Better stories, and the best one first",
+      "text": "Every story on the cards of places, bridges, canals and streets was read again beside its source. One in eight said something the source did not, and those are gone or put right. The others are written more clearly, and the best story of a place now comes first. The Mint Tower now begins with the coins struck here in 1672, not with its scale models in two theme parks. More than 650 street names also have their own explanation back: the Egelantiersgracht is no longer named after the barberry.",
+      "where": [
+        4.893206,
+        52.367029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-better-stories-before.jpg",
+          "alt": "The card of the Mint Tower tells about scale models in Madurodam and Mini-Europe",
+          "caption": "The Mint Tower's card — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.74,
+              0.47,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-better-stories-after.jpg",
+          "alt": "The card tells how coins were struck in the guard house in 1672",
+          "caption": "The Mint Tower's card — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Learn a street first, then steer into it",
+      "text": "A street you have never ridden now shows you its sign as you turn into it. Once you have met it, the ride asks for it at the turn: the blue line stops at the corner, street signs stand on the side streets, and you answer by steering into the right one. A wrong turn costs nothing, and the bike never stops for it. Your first ride asks nothing at all and goes to a cheerful place. Start a ride on the homepage now puts you straight on the bike, and every ride goes to a place with a name. On Easy and Hard a met street is still asked on a card, at most once a minute.",
+      "where": [
+        4.88804,
+        52.36165
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-steer-houseboat-before.jpg",
+          "alt": "The bike stopped in the Weteringstraat with a card that asks which street this is",
+          "caption": "A street you did not know — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-steer-houseboat-after.jpg",
+          "alt": "The bike in the Weteringstraat; the line stops at the corner and signs for Prinsengracht and Eerste Weteringdwarsstraat stand on the side streets",
+          "caption": "The next turn, on a street you have met — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Ride at golden hour or at night",
+      "text": "There is a new choice called Light under More options. At golden hour the sun is low and warm, and people are home. At night the street lamps are lit where they really stand, shops and living rooms glow, and the water catches the light. Bright daylight stays the standard. For now only on computers.",
+      "where": [
+        4.887094,
+        52.382723
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-light-haarlemmerdijk-before.jpg",
+          "alt": "The Haarlemmerdijk in bright daylight",
+          "caption": "Haarlemmerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-haarlemmerdijk-after.jpg",
+          "alt": "The same street at night with lit shops and windows under a starry sky",
+          "caption": "Haarlemmerdijk, night — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-magere-brug-before.jpg",
+          "alt": "A lantern beside the Magere Brug and the Amstel in bright daylight",
+          "caption": "Magere Brug — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-light-magere-brug-after.jpg",
+          "alt": "The same quay at golden hour, the Amstel gold under a low sun",
+          "caption": "Magere Brug, golden hour — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Viaducts are one road again",
+      "text": "Long viaducts are drawn in pieces. Where two pieces met, a thin grey wall hung down to the street and you could see the sky through the road. Both are gone, at all 172 joints in the city.",
+      "where": [
+        4.81667,
+        52.39165
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-deck-joint-before.jpg",
+          "alt": "A thin grey wall hanging from a slot in the viaduct",
+          "caption": "Basisweg — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0,
+              0.06,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-after.jpg",
+          "alt": "The same viaduct in one piece on its pillar",
+          "caption": "Basisweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-2-before.jpg",
+          "alt": "A grey blade from the viaduct down to a traffic island",
+          "caption": "Basisweg, further east — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0,
+              0.08,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-deck-joint-2-after.jpg",
+          "alt": "The same traffic island with nothing hanging over it",
+          "caption": "Basisweg, further east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Climbing plants cover their wall again",
+      "text": "Ivy, wisteria and other plants on house walls are one mass of small leaves. Since yesterday they showed as level rows of little bushes with bare wall in between, on about 42,000 stretches of wall across the city.",
+      "where": [
+        4.9042,
+        52.37288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-climbers-before.jpg",
+          "alt": "A corner house with level rows of separate small bushes on its wall",
+          "caption": "Oude Waal — Before",
+          "guard": {
+            "target": [
+              0.46,
+              0.1,
+              0.33,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-climbers-after.jpg",
+          "alt": "The same corner house with one closed mass of dark green leaves around its yellow windows",
+          "caption": "Oude Waal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "The car showroom on the Meeuwenlaan",
+      "text": "Van Vloten at Meeuwenlaan 128 looks like itself: a low glass showroom that bends round the corner under a white and black roof edge, a tiled box behind it, and the high workshop hall with its grey metal top and its two flags. It was drawn as a plain office block.",
+      "where": [
+        4.92395,
+        52.38692
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-close-before.jpg",
+          "alt": "A plain office block with a dark shop front",
+          "caption": "The showroom — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-close-after.jpg",
+          "alt": "A low showroom with big windows between white brick piers",
+          "caption": "The showroom — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-yard-before.jpg",
+          "alt": "A plain office block of two and four floors",
+          "caption": "From the petrol station — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-yard-after.jpg",
+          "alt": "A low showroom with two flags and a hall behind it",
+          "caption": "From the petrol station — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-street-before.jpg",
+          "alt": "An office block with rows of windows",
+          "caption": "Across the Meeuwenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-street-after.jpg",
+          "alt": "A showroom, a tiled box and a workshop hall",
+          "caption": "Across the Meeuwenlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-corner-before.jpg",
+          "alt": "A plain office block behind a tree",
+          "caption": "The crossing — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.28,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-meeuwenlaan-corner-after.jpg",
+          "alt": "The low showroom behind the tree",
+          "caption": "The crossing — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Canal house windows with the right number of panes",
+      "text": "The window panes of about 2,500 old canal houses were counted on street photos. A house with four, six, nine or twelve panes in a window now shows that many, and fewer on the higher floors where the photo has fewer. The heavy white bars between the panes are thin on 41 more houses, as they are in the street.",
+      "where": [
+        4.88705,
+        52.37698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-counted-panes-before.jpg",
+          "alt": "A grey canal house with thick white bars and twelve panes in each window",
+          "caption": "Keizersgracht 118 — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.18,
+              0.37,
+              0.27
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-after.jpg",
+          "alt": "The same house with thin bars and six panes in each window",
+          "caption": "Keizersgracht 118 — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-street-before.jpg",
+          "alt": "A row of canal houses that nearly all have plain windows with one bar",
+          "caption": "Keizersgracht near the Herenstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.09,
+              0.48,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-counted-panes-street-after.jpg",
+          "alt": "The same row, with twelve panes, nine panes and plain windows side by side",
+          "caption": "Keizersgracht near the Herenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Old house fronts stand in the middle again",
+      "text": "On about a thousand old houses the windows and the gable stood a little to one side, with a strip of bare brick beside them. They now spread over the whole front, as in the street.",
+      "where": [
+        4.912475,
+        52.357355
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-centred-fronts-blasius-before.jpg",
+          "alt": "A row of brick houses with a bare strip of brick beside the windows of each",
+          "caption": "Blasiusstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.88,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-centred-fronts-blasius-after.jpg",
+          "alt": "The same row with the windows spread evenly over each house",
+          "caption": "Blasiusstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-centred-fronts-prinsengracht-before.jpg",
+          "alt": "Windows to one side on two canal houses, with bare brick beside them",
+          "caption": "Prinsengracht 120 and 122 — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0,
+              0.45,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-centred-fronts-prinsengracht-after.jpg",
+          "alt": "The same two houses with three even windows on every floor",
+          "caption": "Prinsengracht 120 and 122 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Bos en Lommer and De Baarsjes look like their own streets",
+      "text": "The brick blocks of the 1920s and 1930s in Bos en Lommer and Landlust (1,415 houses) are drawn as whole rows now: one roof edge, one brick and one kind of window per row, with the number of storeys and the low attic floor read from street photos. De Baarsjes (2,370 houses) got its own measured brick and roofs. The upper windows of all rows drawn this way, in the Rivierenbuurt and the Apollobuurt too, have real glass set into the wall.",
+      "where": [
+        4.852501,
+        52.384518
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Kijkduinstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-kijkduinstraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Kijkduinstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-before.jpg",
+          "alt": "A brick row with mixed windows, pale bands and loose piers",
+          "caption": "Solebaystraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.7,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-bol-solebaystraat-after.jpg",
+          "alt": "One even brick row with white casement windows and a broad roof edge",
+          "caption": "Solebaystraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A clearer riding screen on phones",
+      "text": "The turn buttons are now two round ones in the lower corners, with a small one to turn round, instead of three grey blocks over the road. The sign for where you ride to is smaller, questions have more room, and settings and help open beside the minimap. A ride that starts by itself no longer shows the settings first.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-phone-ride-before.jpg",
+          "alt": "A phone with three large grey buttons over the middle of the road",
+          "caption": "Riding on a phone — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.68,
+              0.6,
+              0.31
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-after.jpg",
+          "alt": "The same view with round turn buttons in the lower corners",
+          "caption": "Riding on a phone — After"
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-question-before.jpg",
+          "alt": "A question card with the question pressed against the answers",
+          "caption": "A question — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.65,
+              0.96,
+              0.33
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-phone-ride-question-after.jpg",
+          "alt": "The same card with room round the question",
+          "caption": "A question — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Better chairs and tables at the cafés",
+      "text": "Café terraces no longer have black blocks for chairs. All 12,349 terrace tables in the city got new ones: bentwood, woven, slatted or metal chairs on real legs, tablecloths that hang, and a flower or a candle on the table. Which kind stands at which café is our own choice.",
+      "where": [
+        4.865687,
+        52.346829
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-terrace-chairs-before.jpg",
+          "alt": "Black slab chairs round two white boxes in front of Golden Thali",
+          "caption": "Golden Thali — Before",
+          "guard": {
+            "target": [
+              0.03,
+              0.5,
+              0.55,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-terrace-chairs-after.jpg",
+          "alt": "Bentwood chairs round two tables with white cloths",
+          "caption": "Golden Thali — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "A calmer homepage when you come back",
+      "text": "The big picture is at the top again, with one button to continue riding. Free ride and your stamps are links below it, and news is one line under the picture.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-homepage-welcome-back-before.jpg",
+          "alt": "The homepage for a returning rider: two cards push the picture and its title down, and a blue pill lies over the text",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-26-homepage-welcome-back-after.jpg",
+          "alt": "The homepage for a returning rider: Welcome back over the picture of the canal, with one button and two quiet links",
+          "caption": "After"
         }
       ]
     },
@@ -1173,6 +5578,152 @@
     },
     {
       "date": "2026-12-26",
+      "title": "City mascots take the oliebollen (?delivery=1)",
+      "text": "The end of a delivery is a meeting now. As you ride up, a front door opens and a mascot comes out, walks up to your bike and takes the bag. There are four of them, in the manner of the mascots Japanese towns have, each a thing of Amsterdam: a drop of canal with a tugboat on its head, a tulip, a canal house and a tram. The oliebollen are sold by an oliebol. Then they tell you one thing about their street: where its name comes from, or what stood there. It is on the ticket for as long as it takes to read, or until you press Next bag. 529 streets have a line of their own, all from the city's own register of street names. The bike slows down by itself for the last few metres. At a shop corner or on a square there is no front door to open, so they walk up from the street. Add ?delivery=1 to the ride's address to try it.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-delivery-door-before.jpg",
+          "alt": "Someone waves from far off beside the recycling bins; the ticket says a general thank-you",
+          "caption": "Before",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-delivery-door-after.jpg",
+          "alt": "A smiling canal house with rosy cheeks holds the bag of oliebollen on the Paardenstraat, an open door behind it",
+          "caption": "Paardenstraat, after",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-delivery-mascots-gracht.jpg",
+          "alt": "A blue drop of canal water with a little green tug on its head on the Koningsplein",
+          "caption": "The canal one",
+          "guard": {
+            "kind": "single",
+            "reason": "another delivery of the round: the bags are dealt from where the rider stopped, so the two versions never end at the same door"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "What's New puts the newest update first",
+      "text": "This page now follows the moment a change reached the game, not the day somebody wrote about it. The newest update stands at the top with its time and a list of everything in it. Before, 25 of last night's 26 changes were hidden among those of the day before.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-whats-new-order-before.jpg",
+          "alt": "The list of changes sorted by the day they were written, with one change dated today at the top",
+          "caption": "What's New this morning — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-whats-new-order-after.jpg",
+          "alt": "The same list with Newest update, its time, and the titles of all 26 changes",
+          "caption": "What's New this morning — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "Room to ride under the trees",
+      "text": "Tree crowns now begin as high as they do on photos of Amsterdam's streets: about 3 metres up on a small tree and 5.5 on a tall one. On one tree in four the leaves used to begin below 2 metres, so on some streets a rider went right through them and saw leaves as wide as a shop front.",
+      "where": [
+        4.86596,
+        52.34653
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-street-tree-crowns-before.jpg",
+          "alt": "Leaves down to the grass that hide the street behind",
+          "caption": "Olympiaplein — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.1,
+              0.6,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-street-tree-crowns-after.jpg",
+          "alt": "The same trees on clear trunks, with the shops of the Olympiaplein behind them",
+          "caption": "Olympiaplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "77 shop names from the street photos",
+      "text": "77 shops now carry the name on their sign in the 2025 street photos. 34 had an old tenant's name and 43 had none. Each name was checked by eye, and only changed where a listing newer than the game's name agrees with the photo and no newer tenant is known.",
+      "where": [
+        4.891792,
+        52.37111
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-photo-names-before.jpg",
+          "alt": "Kalverstraat 49 lettered SIDESTEP, an old tenant",
+          "caption": "Kalverstraat 49 — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.25,
+              0.35,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-photo-names-after.jpg",
+          "alt": "The same front lettered SWEETS PARADISE, as on the photo",
+          "caption": "Kalverstraat 49 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "title": "No brick strips beside shop fronts",
+      "text": "Shop fronts on ordinary houses now run to the house's ends. Before, they stopped 30 cm short at each end and the gap was drawn as plain brick, so most shops had a brick strip on both sides and two neighbouring shops a brick pier between them. The street photos show the shop's own front there. It changed on about 2,900 shop-front ends across the city.",
+      "where": [
+        4.86572,
+        52.34681
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-26-shop-front-ends-before.jpg",
+          "alt": "Golden Thali and De Knappe Knip with a brick pier between them and brick strips at their ends",
+          "caption": "Olympiaplein — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.3,
+              0.4,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-26-shop-front-ends-after.jpg",
+          "alt": "The same two shops, their fronts meeting with no brick between them",
+          "caption": "Olympiaplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-26",
       "title": "Bikes square to the shop window",
       "text": "Bikes outside a bike shop now stand square to the shop window wherever a whole bike fits. At some shops they stood at a slant or were missing, because the game thought there was less room than there is.",
       "where": [
@@ -1457,6 +6008,171 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "The Bos en Lommerplein shopping centre",
+      "text": "The shopping centre next to the Stadsloket West is there: dark brick homes with balconies over a glass floor of shops, the Blue Tower on the square, the red steel offices of the Stadsloket, and the two buildings that bridge the streets. The shops are the ones on the city's street photos.",
+      "where": [
+        4.84655,
+        52.37825
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-lommerplein-square-before.jpg",
+          "alt": "Plain brick blocks round the square",
+          "caption": "The square — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-square-after.jpg",
+          "alt": "Red brick and glass over the shops on the square",
+          "caption": "The square — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-corner-before.jpg",
+          "alt": "A plain brick block",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-corner-after.jpg",
+          "alt": "Dark brick homes with balconies and a corner tower",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-loket-before.jpg",
+          "alt": "A plain brick block",
+          "caption": "Stadsloket West — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-loket-after.jpg",
+          "alt": "Red steel offices on a black tiled foot",
+          "caption": "Stadsloket West — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-tower-before.jpg",
+          "alt": "A plain brick tower",
+          "caption": "The Blue Tower — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-tower-after.jpg",
+          "alt": "A tower of blue glass panels",
+          "caption": "The Blue Tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-west-before.jpg",
+          "alt": "A plain block across the street",
+          "caption": "The west side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-west-after.jpg",
+          "alt": "A building that bridges the street",
+          "caption": "The west side — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-stairs-before.jpg",
+          "alt": "Plain brick walls",
+          "caption": "The Albert Heijn side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-lommerplein-stairs-after.jpg",
+          "alt": "Shop windows under homes with balconies",
+          "caption": "The Albert Heijn side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Thinner window bars on old houses",
+      "text": "The bars between small window panes were thicker than the real ones on 130 more hand-made blocks of canal and old town houses. They are thin now, with one stronger rail across the middle where the two halves of the window meet. Houses whose photos show thick bars keep them.",
+      "where": [
+        4.88594,
+        52.3739
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-before.jpg",
+          "alt": "A brick front whose small-paned window has thick white bars",
+          "caption": "Raadhuisstraat 38-50 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.12,
+              0.68,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-raadhuisstraat-after.jpg",
+          "alt": "The same window with thin bars and one stronger rail in the middle",
+          "caption": "Raadhuisstraat 38-50 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-before.jpg",
+          "alt": "A canal house window with many small panes and thick bars",
+          "caption": "Brouwersgracht 88-98 — Before",
+          "guard": {
+            "target": [
+              0.76,
+              0.46,
+              0.24,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-thin-bars-brouwersgracht-after.jpg",
+          "alt": "The same window with thin bars",
+          "caption": "Brouwersgracht 88-98 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Lighter windows on every street",
+      "text": "House fronts looked heavy, because the glass was nearly black. Windows all over the city now show more sky, blinds and curtains, and on the hand-made buildings every window has its own look instead of the same dark sheet. The houses at Brouwersgracht 86, Kalkmarkt 1-6 and Oude Waal 17-21 also have the thinner window bars of the real ones.",
+      "where": [
+        4.890278,
+        52.379707
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-before.jpg",
+          "alt": "A dark corner house with nearly black windows behind thick bars",
+          "caption": "Brouwersgracht 86 — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0,
+              0.3,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-brouwersgracht-after.jpg",
+          "alt": "The same house with grey-blue glass, a few blinds and thinner bars",
+          "caption": "Brouwersgracht 86 — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-before.jpg",
+          "alt": "Brick houses with rows of black windows",
+          "caption": "Kalkmarkt 1-6 — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.7,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-lighter-windows-kalkmarkt-after.jpg",
+          "alt": "The same houses with sky, blinds and curtains in the windows",
+          "caption": "Kalkmarkt 1-6 — After"
         }
       ]
     },

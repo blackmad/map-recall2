@@ -1,0 +1,519 @@
+{
+ "schemaVersion": 1,
+ "id": "zandkasteel-oost",
+ "pand": "0363100012079990",
+ "brief": "scripts/landmarks/zandkasteel-oost-brief.md",
+ "signature": [
+  "zk-nose",
+  "zk-chimney",
+  "zk-gables",
+  "zk-frame"
+ ],
+ "walls": [
+  {
+   "tag": "w01-61",
+   "bearing": 61,
+   "lengthM": 58.2,
+   "centre": [
+    4.9541046,
+    52.3139245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w02-331",
+   "bearing": 331,
+   "lengthM": 55.6,
+   "centre": [
+    4.9534089,
+    52.3140521
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w03-151",
+   "bearing": 151,
+   "lengthM": 49.8,
+   "centre": [
+    4.9534803,
+    52.3130295
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w04-184",
+   "bearing": 184,
+   "lengthM": 36.9,
+   "centre": [
+    4.9528909,
+    52.3129297
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w05-61",
+   "bearing": 61,
+   "lengthM": 35.5,
+   "centre": [
+    4.954458,
+    52.3135623
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w06-9",
+   "bearing": 9,
+   "lengthM": 13,
+   "centre": [
+    4.9524596,
+    52.3137654
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w07-151",
+   "bearing": 151,
+   "lengthM": 10.9,
+   "centre": [
+    4.9539435,
+    52.3132156
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w08-256",
+   "bearing": 256,
+   "lengthM": 10.4,
+   "centre": [
+    4.9521075,
+    52.3131176
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w09-274",
+   "bearing": 274,
+   "lengthM": 10.4,
+   "centre": [
+    4.952094,
+    52.3132096
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w10-27",
+   "bearing": 27,
+   "lengthM": 10,
+   "centre": [
+    4.9527934,
+    52.3136275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w11-297",
+   "bearing": 297,
+   "lengthM": 9.4,
+   "centre": [
+    4.9521807,
+    52.3137498
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-01_06-33-45_01326",
+   "capturedAt": "2025-09-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "zk-nose",
+     "kind": "other",
+     "where": "flared nose with blue louvres under a glazed copper hood",
+     "approxSizeM": [
+      9.6,
+      25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_06-33-45_01327",
+     "how": "tower() nose in zandkasteel-kit"
+    },
+    {
+     "id": "zk-chimney",
+     "kind": "other",
+     "where": "tall brick chimney on the wing at the road",
+     "approxSizeM": [
+      4,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_06-33-45_01327",
+     "how": "tower() chimney"
+    },
+    {
+     "id": "zk-gables",
+     "kind": "other",
+     "where": "asymmetrical brick gables along both sides of each tower",
+     "approxSizeM": [
+      20,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_06-33-45_01327",
+     "how": "tower() crest"
+    },
+    {
+     "id": "zk-frame",
+     "kind": "other",
+     "where": "Frame Building: white grid over dark brick with stacked balconies",
+     "approxSizeM": [
+      44,
+      57
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-01_06-33-45_01327",
+     "how": "buildZandkasteelOost GRID"
+    }
+   ]
+  },
+  {
+   "tag": "w12-16",
+   "bearing": 16,
+   "lengthM": 9.3,
+   "centre": [
+    4.9538297,
+    52.3141634
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w13-241",
+   "bearing": 241,
+   "lengthM": 9.1,
+   "centre": [
+    4.952964,
+    52.3137155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w14-103",
+   "bearing": 103,
+   "lengthM": 8.9,
+   "centre": [
+    4.9527004,
+    52.3137079
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w15-151",
+   "bearing": 151,
+   "lengthM": 8.8,
+   "centre": [
+    4.9541412,
+    52.3132564
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w16-327",
+   "bearing": 327,
+   "lengthM": 8.7,
+   "centre": [
+    4.952912,
+    52.3136294
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w17-152",
+   "bearing": 152,
+   "lengthM": 8.5,
+   "centre": [
+    4.9525655,
+    52.3129214
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w18-36",
+   "bearing": 36,
+   "lengthM": 7.9,
+   "centre": [
+    4.9527644,
+    52.31379
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w19-180",
+   "bearing": 180,
+   "lengthM": 5.9,
+   "centre": [
+    4.9527579,
+    52.3137473
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w20-310",
+   "bearing": 310,
+   "lengthM": 5.9,
+   "centre": [
+    4.9525815,
+    52.3137773
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w21-94",
+   "bearing": 94,
+   "lengthM": 5.2,
+   "centre": [
+    4.9525081,
+    52.3128804
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w22-353",
+   "bearing": 353,
+   "lengthM": 4.9,
+   "centre": [
+    4.9520191,
+    52.3134128
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w23-315",
+   "bearing": 315,
+   "lengthM": 4.7,
+   "centre": [
+    4.952693,
+    52.3137952
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w24-26",
+   "bearing": 26,
+   "lengthM": 4.5,
+   "centre": [
+    4.9526389,
+    52.3137888
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w25-256",
+   "bearing": 256,
+   "lengthM": 4.4,
+   "centre": [
+    4.9523502,
+    52.3128584
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w26-9",
+   "bearing": 9,
+   "lengthM": 4.3,
+   "centre": [
+    4.9523182,
+    52.3137781
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w27-9",
+   "bearing": 9,
+   "lengthM": 4.2,
+   "centre": [
+    4.9522415,
+    52.313785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w28-161",
+   "bearing": 161,
+   "lengthM": 4.2,
+   "centre": [
+    4.9524176,
+    52.312835
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w29-151",
+   "bearing": 151,
+   "lengthM": 4,
+   "centre": [
+    4.9540484,
+    52.3132377
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  },
+  {
+   "tag": "w30-221",
+   "bearing": 221,
+   "lengthM": 4,
+   "centre": [
+    4.9521723,
+    52.3137002
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "outline of the deck and tower feet; windows by the shared tower design"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

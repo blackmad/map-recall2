@@ -1,0 +1,41 @@
+{
+ "id": "sar-97-101",
+ "name": "Sarphatistraat 97-101",
+ "belowGroundMetres": -1.35,
+ "belowGroundEvidence": "The yards behind the houses and the side streets lie lower than the Sarphatistraat (the game's own ground, from AHN); the walls run down to them.",
+ "heightMetres": 16.0,
+ "bagYear": 1909,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#5b504a",
+  "greyBrick": "#3a3c40",
+  "sandstone": "#6b574e",
+  "red": "#7d2f2c",
+  "slate": "#5a5c5d",
+  "ochre": "#f2f6fe",
+  "white": "#e4e1d6",
+  "frame": "#2e302f",
+  "green": "#23292a",
+  "bronze": "#7a5432",
+  "copper": "#55565a",
+  "stone": "#a9aaa6",
+  "concrete": "#83878a",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#b39c70",
+  "glass": "#3b4448",
+  "blue": "#454c4c"
+ },
+ "attribution": {
+  "title": "Sarphatistraat 97-101 (1909)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

@@ -50,7 +50,7 @@ export interface BayVariant {
   paleAccents?: boolean;
   openingOccupancy?: number;
   openingHeight?: number;
-  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window' | 'wide-narrow' | 'narrow-wide' | 'two-lights';
+  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window' | 'wide-narrow' | 'narrow-wide' | 'two-lights' | 'six-panes' | 'nine-panes';
   facadeAssembly?: 'stacked-open-balcony' | 'stacked-iron-balcony' | 'french-balcony' | 'balcony-band';
   openingGroup?: 'canal-two' | 'canal-three' | 'canal-return';
   groundAssembly?: 'tall-side-entry' | 'tall-commercial';
@@ -328,13 +328,8 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     p.fill('ink', '#c4bfb5'); p.rr(sx, sy, sw, sh, 1); ctx.fill();
     sillShade(p, sx, sy, sw, sh, 14, 0.5);
   }
-  // Alternating pale masonry blocks sit outside the rectangular glazing, not in it.
-  if (v.paleAccents && !v.entranceAssembly) {
-    p.fill('ink', '#eee9de');
-    for (let by = y + 8; by < y + h; by += restrained ? 70 : 42) {
-      ctx.fillRect(x - (restrained ? 10 : 18), by, restrained ? 10 : 18, restrained ? 12 : 18); ctx.fillRect(x + w, by, restrained ? 10 : 18, restrained ? 12 : 18);
-    }
-  }
+  // No pale blocks up the jambs (ride note 9007ec63): `paleAccents` is a share drawn per house or a stated lintel, never a
+  // reading of blocks; it was painted on 4,941 houses. Blocks that a photo shows are geometry (buildingRecipe/jambBlocks.ts).
   // Frame and glass.
   if (v.openingGroup) {
     p.fill('accent', '#ffffff');
@@ -399,6 +394,11 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   } else if (v.sash === 'two-lights') {
     // Post-war housing: two equal lights, one post (MUNTIN.twoLights).
     ctx.fillRect(x + w / 2 - CASEMENT_POST_PX / 2, y + m, CASEMENT_POST_PX, h - 2 * m);
+  } else if (v.sash === 'six-panes' || v.sash === 'nine-panes') {
+    // Counted panes (look/smallPanes.ts): three equal rows, two or three across, thin bars (MUNTIN.sixPanes, ninePanes).
+    const { pane } = BAR_HALF, across = v.sash === 'six-panes' ? 2 : 3;
+    for (let r = 1; r < 3; r++) ctx.fillRect(x + m, y + (h * r) / 3 - pane, w - 2 * m, 2 * pane);
+    for (let c = 1; c < across; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / across - pane, y + m, 2 * pane, h - 2 * m);
   } else if (v.sash === 'mullions') {
     // Lane C pass 3: a wide ground window in four lights, three 3 px mullions at the quarters (MUNTIN.ribbon).
     for (let c = 1; c < 4; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 4 - 1.5, y + m, 3, h - 2 * m);

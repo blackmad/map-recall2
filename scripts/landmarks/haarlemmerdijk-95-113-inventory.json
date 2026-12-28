@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-95-113",
+ "pand": "0363100012176699",
+ "brief": "scripts/landmarks/haarlemmerdijk-95-113-builder.ts",
+ "signature": [
+  "twin-gables",
+  "bow-window",
+  "stair-tower",
+  "curved-head",
+  "corner-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 43,
+   "lengthM": 46.2,
+   "centre": [
+    4.8862565,
+    52.3831217
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2022-12-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "twin-gables",
+     "kind": "other",
+     "where": "two pointed brick gables with hoisting beams",
+     "approxSizeM": [
+      3.6,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "halfGable"
+    },
+    {
+     "id": "bow-window",
+     "kind": "other",
+     "where": "bow window under a brick frieze",
+     "approxSizeM": [
+      3.4,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "flat faces in place of a curve"
+    },
+    {
+     "id": "stair-tower",
+     "kind": "other",
+     "where": "glazed steel stair tower",
+     "approxSizeM": [
+      2.6,
+      13.9
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front hd4"
+    },
+    {
+     "id": "curved-head",
+     "kind": "other",
+     "where": "curved cream head with a hoisting beam",
+     "approxSizeM": [
+      6,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "poly"
+    },
+    {
+     "id": "corner-house",
+     "kind": "other",
+     "where": "tiled corner house with French windows",
+     "approxSizeM": [
+      4.3,
+      12.6
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "fronts hd8 and hd9"
+    }
+   ]
+  }
+ ]
+}

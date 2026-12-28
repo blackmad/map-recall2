@@ -11,8 +11,8 @@ test('ordinary native clock/bell fronts attach to surveyed trapezoid walls witho
   for(const angle of [0,.71,-1.2])for(const reverse of [false,true]){
    const transform=([lng,lat]:number[])=>{const x=(lng-lng0)*kx,y=(lat-lat0)*ky;return[lng0+(x*Math.cos(angle)-y*Math.sin(angle))/kx,lat0+(x*Math.sin(angle)+y*Math.cos(angle))/ky];};
    const ring=original.map(transform);if(reverse)ring.reverse();
-   const feature={...raw,properties:{...raw.properties,facade:true,facadeStyle:'canal',constructionYear:year,...(shape==='bell'?{monumentGable:'bell'}:{})},geometry:{type:'Polygon',coordinates:[ring]}},before=JSON.stringify(feature);
-   const plan=roofPlanForFeature(feature)!;assert.ok(plan);assert.equal(plan.gable,shape,'legacy procedural/register crown family is retained');
+   const feature={...raw,properties:{...raw.properties,facade:true,facadeStyle:'canal',constructionYear:year,monumentGable:shape},geometry:{type:'Polygon',coordinates:[ring]}},before=JSON.stringify(feature);
+   const plan=roofPlanForFeature(feature)!;assert.ok(plan);assert.equal(plan.gable,shape,'the described crown family is retained');
    const h0=Number(raw.properties.height)-plan.riseM,dims={bayM:2,storeyM:3,cellM:1},triangles=roofTrianglesForOutline(ring,{lng:ring[0][0],lat:ring[0][1]},plan,h0,dims,111320*Math.cos(ring[0][1]*Math.PI/180));
    const old=plan.pieces!.flatMap(piece=>roofTriangles(piece.rect,piece.plan,h0,dims));
    assert.equal(triangles.length,old.length);assert.deepEqual(triangles.map(t=>t.p.map(p=>p[2])),old.map(t=>t.p.map(p=>p[2])),'roof/crown/detail elevation remains identical');

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "spuistraat-165119",
+ "pand": "0363100012165119",
+ "brief": "scripts/landmarks/spuistraat-165119-builder.ts",
+ "signature": [
+  "ribs",
+  "cap",
+  "bevel",
+  "shaft",
+  "shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 284,
+   "lengthM": 32.8,
+   "centre": [
+    4.8891242,
+    52.3729699
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002984_pano_0015_000068",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "ribs",
+     "kind": "other",
+     "where": "thin concrete ribs between storey-high dark windows",
+     "approxSizeM": [
+      2.05,
+      4.15
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0015_000068",
+     "how": "pane and dress"
+    },
+    {
+     "id": "cap",
+     "kind": "other",
+     "where": "rounded dark metal cap on the corner block",
+     "approxSizeM": [
+      8.4,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0015_000068",
+     "how": "cap"
+    },
+    {
+     "id": "bevel",
+     "kind": "other",
+     "where": "bevelled corner with its own window column",
+     "approxSizeM": [
+      3.1,
+      21.75
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0015_000068",
+     "how": "front spb"
+    },
+    {
+     "id": "shaft",
+     "kind": "other",
+     "where": "stair shaft with deep dark openings",
+     "approxSizeM": [
+      4,
+      20.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0015_000068",
+     "how": "front spw"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "shop windows between concrete feet under a deep band",
+     "approxSizeM": [
+      4.1,
+      2.05
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002984_pano_0015_000068",
+     "how": "shop and feet; closed, no lettering"
+    }
+   ]
+  }
+ ]
+}

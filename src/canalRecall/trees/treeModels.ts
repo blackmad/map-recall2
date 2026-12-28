@@ -473,3 +473,16 @@ export function modelMesh(key: string, style: TreeStyle, lod: TreeLod | 'speck' 
   }
   return mesh;
 }
+
+/**
+ * Every kind's farthest model and its shadow, made ahead of the first tree that needs them: small (0.25 MB together with
+ * the shadows' 0.8), but 5 to 30 ms each, and a ride met them one by one inside its frames. `turn` hands the page back
+ * between two of them.
+ */
+export async function farModelsAhead(style: TreeStyle, turn: () => Promise<void>): Promise<void> {
+  for (const kind of TREE_KINDS) for (let v = 0; v < variantsOf(kind); v++) for (const lod of ['far', 'speck', 'shadow'] as const) {
+    if (cache.has(`tree-${kind}-${v}/${style}/${lod}`)) continue;
+    await turn();
+    modelMesh(`tree-${kind}-${v}`, style, lod);
+  }
+}

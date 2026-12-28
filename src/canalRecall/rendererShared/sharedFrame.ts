@@ -25,9 +25,12 @@ import { ContactAo } from './contactAo.js';
 import { softEdgesOn } from '../look/brickFoot.js';
 import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } from './livelyLight.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
+import { shadowHalfSizeForZoom } from './shadowFit.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
+import { TIME } from '../look/timeOfDay.js';
+import { StreetLights } from './streetLights.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
-import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
+import { activeDrawLimitRampFrom, drawLimitClearRange, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
 import { createSkyGradient, type SkyGradientHandle } from '../engine/skyGradient.js';
 import { isAerialView } from './aerialView.js';
 import { markingFadeFlag, markingFadeRange, markingFadeUniforms, type MarkingFadeUniforms } from '../look/markingFade.js';
@@ -42,6 +45,8 @@ import { chooseTileDraws } from './tiledGeometry.js';
 import { updateDrawnWorld, type WorldNode } from './drawnWorld.js';
 import { coverPauseFlag, MapCoverWatch, RESUME_DEFERRED_COMPILE_MS, RESUME_WARMUP_HOLD_MS } from './mapCover.js';
 import { PRECOMPILE_STEP_MS } from './compileBudget.js';
+import { LateParts } from './lateParts.js';
+import { firstVertexProvokes } from './provokingVertex.js';
 import { disposeShadowPrimer, shadowPrimer } from './shadowPrimer.js';
 import { installDepthIgnoresInstanceColor } from './depthInstanceColor.js';
 
@@ -104,6 +109,8 @@ export interface FrameParticipant {
   mercatorFromLocal?(ctx: FrameContext): Mat4 | null | undefined;
   /** Per-frame update; return false to skip this participant this pass. */
   beforeRender?(ctx: FrameContext): boolean | void;
+  /** What may join the picture mid-ride: a mesh under it is drawn once its shader is ready (lateParts.ts). */
+  lateRoot?(): any | null;
   /** Changes whenever something that casts changes without adding/removing root children (e.g. suppressed walls). */
   revision?(): number | string;
   /** Overlay only: drawn first with this override, then normally (the vehicle x-ray). */
@@ -117,6 +124,9 @@ export interface FrameParticipant {
    */
   onContextRestored?(frame: SharedFrame): void;
 }
+
+/** A held shadow box may lag this far behind the view, metres (`shadowGapMs`): the box reaches 100 m or more. */
+const SHADOW_GAP_REACH_M = 24;
 
 export type SharedFrameOptions = {
   shadows?: boolean;
@@ -164,6 +174,10 @@ export class SharedFrame {
   readonly camera: any;
   readonly rig: LightRig;
   readonly registry = new LayerRegistry<Handle>();
+  /** `?lateParts=0`: a new mesh's shader is built inside the frame that first draws it, as before 2026-12-27. */
+  readonly late = /[?&]lateParts=0\b/.test(typeof location === 'undefined' ? '' : location.search) ? null
+    // The shadows are drawn again with what came back.
+    : new LateParts(mesh => this.compileAsync(mesh), () => { this.shadowKey = ''; this.map.triggerRepaint?.(); });
   readonly mainLayer: any;
   readonly overlayLayer: any;
   renderer: any = null;
@@ -198,6 +212,14 @@ export class SharedFrame {
    * map was drawn (the focus and zoom of that redraw), so the map and its matrix always agree.
    */
   shadowEvery = 1;
+  /**
+   * Redraw the shadow map at most once in this many ms while riding (phones 500, ownWorldView.ts; 0: whenever the box or
+   * the casters change). Every arriving part, also one that casts nothing, asked for a redraw: 416 of 585 frames of a
+   * phone-size ride, 412,000 triangles each, 82 of them because the rider had moved (2026-12-27).
+   */
+  shadowGapMs = 0;
+  private shadowAt = -Infinity;
+  private shadowTimer: ReturnType<typeof setTimeout> | null = null;
   private shadowHeld: { focus: Vec3; zoom: number } | null = null;
   private shadowSince = 0;
   /** The tier's shadow-map size (the rig's at attach), restored by `setShadowMapSize(null)`. */
@@ -239,10 +261,10 @@ export class SharedFrame {
       installDepthIgnoresInstanceColor(THREE, g.__canalRecallDepthInstanceColor ?? /[?&]depthInstanceColor=([^&]*)/.exec(g.location?.search ?? '')?.[1]); }
     // `?depthFade=1`: aerial perspective toward the horizon haze (look/depthFade.ts), ranged per frame by the
     // eye-to-centre distance.
-    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(hazeV2Flag() ? SKY.haze : SKY.horizon, 1e7, 2e7); }
+    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(TIME?.sky.haze ?? (hazeV2Flag() ? SKY.haze : SKY.horizon), 1e7, 2e7); }
     // Only for a host, whose canvas is this frame's alone: on a MapLibre map the gradient fills the screen and hid the
     // map under it (the Parks page was trees on plain blue, 2026-12-25). There `attach` sets the map's own sky.
-    this.skyGradient = options.host && hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
+    this.skyGradient = options.host && hazeV2Flag() ? createSkyGradient(THREE, TIME?.sky.zenith ?? SKY.zenith, TIME?.sky.haze ?? SKY.haze, TIME) : null;
     if (this.skyGradient) this.scene.add(this.skyGradient.mesh);
     // World matrices are refreshed right before each render for what can draw (drawnWorld.ts: three's
     // updateMatrixWorld without the invisible subtrees, #129); the camera's own matrices stay identity (the view
@@ -250,12 +272,13 @@ export class SharedFrame {
     this.scene.matrixWorldAutoUpdate = false;
     this.camera = new THREE.Camera();
     this.camera.matrixWorldAutoUpdate = false;
-    this.rig = createLightRig(THREE, { ...options.light, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
+    this.rig = createLightRig(THREE, { ...options.light, ...TIME?.rig, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
     for (const object of this.rig.objects) this.scene.add(object);
+    if (TIME?.street.head) this.lightStreets(new StreetLights(THREE, TIME));
     // `?light=` (livelyLight.ts, default bright): the tone curve and the contact darkening; the rig above already took its light.
     const look = lightLookFrom();
     if (look !== 'today' && this.host) {
-      this.lively = LIVELY_LIGHTS[look];
+      this.lively = { ...LIVELY_LIGHTS[look], ...TIME?.tone };
       installLivelyTone(THREE, this.lively);
       // A touch device keeps the light and the tone but not the contact shade: a full-screen pass and a depth copy every
       // frame, never timed on a phone. `?contactAo=1` tries it there, `=0` drops it anywhere.
@@ -273,6 +296,20 @@ export class SharedFrame {
     this.map.on?.('webglcontextrestored', () => this.contextRestored());
   }
 
+  /** The street lamps' light, evening and night only (look/timeOfDay.ts): the layers that draw lamps hand over their heads. */
+  streetLights: StreetLights | null = null;
+  private lightStreets(s: StreetLights): void {
+    this.streetLights = s;
+    for (const light of s.lights) this.scene.add(light);
+    // The layers' metres are the map's (mean earth radius, engine/cameraMap.ts), 0.1 % off this frame's: 0.8 m at the Magere Brug.
+    const [ox, oy] = mercatorOfLngLat(4.9, 52.37), u = 1 / (2 * Math.PI * 6371008.8 * Math.cos(52.37 * Math.PI / 180));
+    const place = [u, 0, 0, 0, 0, -u, 0, 0, 0, 0, u, 0, ox, oy, 0, 1];
+    this.register('street-lights', { root: s.root, mercatorFromLocal: () => place, beforeRender: ctx => {
+      const e = ctx.frame.eye;
+      return s.update((e[0] - ox) / u, -(e[1] - oy) / u, this.viewport[1] || 900, p => worldOfMercator(ctx.frame, [ox + p.x * u, oy - p.y * u, p.z * u])) && ctx.zoom >= 15;
+    } }, { order: 90 });
+  }
+
   private readonly host: FrameRendererHost | null;
   /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
   lively: LivelyLight | null = null;
@@ -287,6 +324,7 @@ export class SharedFrame {
     this.contextEvents.lost++;
     const old = this.renderer;
     this.renderer = null;
+    this.late?.reset();
     this.restorePending = true;
     this.removedLayers = 0;
     this.shadowKey = '';
@@ -306,6 +344,9 @@ export class SharedFrame {
     else this.map.on?.('style.load', reattach);
   }
 
+  /** Whether the first corner gives a triangle its flat values (provokingVertex.ts); Safari then copies no index lists. */
+  firstVertex = false;
+
   /** The renderer exists: attach new participants, or after a restore let every participant rebuild. */
   private rendererReady(): void {
     const g = globalThis as { __canalPerf?: Record<string, unknown> };
@@ -315,6 +356,8 @@ export class SharedFrame {
       shaderErrors: () => this.shaderErrors(),
       rendererInfo: () => { const m = this.renderer?.info?.memory; return m ? { geometries: m.geometries, textures: m.textures } : null; },
     });
+    const gl = this.renderer.getContext?.();
+    this.firstVertex = !!gl && firstVertexProvokes(gl);
     const debug = this.renderer.debug;
     if (debug && !debug.onShaderError?.__counted) {
       // Replaces three's report (which also prints source context) with the info logs, counted.
@@ -457,7 +500,7 @@ export class SharedFrame {
         const aerial = isAerialView(view.zoom, pitch, view.center().lat) || highView(d, streetM);
         const limit = drawLimitM(aerial, d, streetM);
         const rampFrom = activeDrawLimitRampFrom();
-        r = drawLimitFogRange(distanceHazeOn() ? r : { near: limit * (rampFrom - 0.01), far: limit * (rampFrom - 0.01) * 1.01 }, limit, aerial);
+        r = distanceHazeOn() ? drawLimitFogRange(r, limit, aerial) : drawLimitClearRange(limit);
         publishDrawLimit({ from: Math.round(limit * rampFrom), to: limit, aerial, eyeToCentreM: Math.round(d) });
       }
       this.scene.fog.near = r.near;
@@ -621,6 +664,16 @@ export class SharedFrame {
 
   /** Landmark shadow stand-ins (shadowStandIns.ts); the quality tier turns them off where shadows are off anyway. */
   shadowStandIns = true;
+
+  /** Too soon after the last redraw (`shadowGapMs`), and the view still where that map reaches. Books one frame for the end of the wait. */
+  private inShadowGap(focus: Vec3, zoom: number): boolean {
+    const h = this.shadowHeld, left = this.shadowAt + this.shadowGapMs - performance.now();
+    if (!h || !this.shadowKey || left <= 0) return false;
+    // A jump or another zoom is not a ride: the held box would not cover the view.
+    if (shadowHalfSizeForZoom(zoom) !== shadowHalfSizeForZoom(h.zoom) || Math.hypot(focus[0] - h.focus[0], focus[1] - h.focus[1]) > SHADOW_GAP_REACH_M) return false;
+    this.shadowTimer ??= setTimeout(() => { this.shadowTimer = null; this.map.triggerRepaint?.(); }, left + 1);
+    return true;
+  }
 
   /** Force the shadow map to be redrawn next frame. */
   invalidateShadows(): void { this.shadowKey = ''; this.map.triggerRepaint?.(); }
@@ -890,6 +943,8 @@ export class SharedFrame {
       this.checkView(view, `after ${entry.id}`);
       handle.wrapper.visible = ok;
       if (!ok) continue;
+      const late = this.late && handle.participant.lateRoot?.();
+      if (late) this.late!.hold(late);
       const local = handle.participant.mercatorFromLocal?.(ctx);
       handle.wrapper.matrix.copy(this.worldFromMercatorM);
       if (local) handle.wrapper.matrix.multiply(this.tmp.fromArray(local));
@@ -926,7 +981,8 @@ export class SharedFrame {
         const c = view.center();
         let focus = this.absOf(mercatorOfLngLat(c.lng, c.lat, 0)), zoom = ctx.zoom;
         // Held (shadowEvery > 1): the box of the last redraw, until the n-th pass since it.
-        const held = this.shadowEvery > 1 && this.shadowHeld && this.shadowSince + 1 < this.shadowEvery ? this.shadowHeld : null;
+        const every = this.shadowEvery > 1 && this.shadowHeld && this.shadowSince + 1 < this.shadowEvery;
+        const held = every || this.inShadowGap(focus, zoom) ? this.shadowHeld : null;
         if (held) { focus = held.focus; zoom = held.zoom; }
         const fit = this.rig.follow(focus, zoom, abs => worldOfMercator(fm, this.mercatorOfAbs(abs)), this.options.shadowSnapM ?? 16);
         // The scene is static and the box moves in coarse steps, so the map is
@@ -934,7 +990,7 @@ export class SharedFrame {
         // redraws only the shadow matrix follows the moving (eye-relative) world.
         const key = `${fit.targetAbs.map(v => v.toFixed(3)).join(',')}|${fit.right}|${this.casterSignature(drawn)}`;
         redraw = !held && (key !== this.shadowKey || ++this.shadowAge >= (this.options.shadowRefreshFrames ?? 120));
-        if (redraw) { this.shadowKey = key; this.shadowAge = 0; this.shadowRedraws++; this.shadowHeld = { focus, zoom }; this.shadowSince = 0; }
+        if (redraw) { this.shadowKey = key; this.shadowAge = 0; this.shadowRedraws++; this.shadowHeld = { focus, zoom }; this.shadowSince = 0; this.shadowAt = performance.now(); }
         else {
           this.shadowSince++;
           this.rig.sun.updateMatrixWorld();
