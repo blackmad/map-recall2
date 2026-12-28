@@ -19,6 +19,7 @@ import { paintMooringSigns, signUv } from './mooringSigns';
 import { dockSignUv, paintDockSigns } from './dockSigns';
 import { CRUISE_DOCKS, dockModel, type CruiseDock } from '../streetIcons/cruiseDocks';
 import { urlParams } from '../urlParams';
+import { PixelRelease, paintedTexture, releasesPixels } from '../rendererShared/pixelRelease';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
@@ -60,6 +61,7 @@ export class StreetIconLayer {
   readonly debug = { icons: 0, built: 0, drawn: 0, triangles: 0 };
   private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
   private unregister: (() => void) | null;
+  private pixels = new PixelRelease(releasesPixels());
   private icons: Icon[] = []; private material: any = null; private signs: any = null; private glass: any = null; private readonly mooringSigns = new Map<string, any>();
   private suspended = false; private groundBase: GroundBase | null = null; private waterBase: GroundBase | null = null; private stoodAt = -Infinity;
 
@@ -70,6 +72,7 @@ export class StreetIconLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.unregister = opts.sharedFrame?.register('street-icons', {
       root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
+      onContextRestored: () => this.pixels.restore(),
       beforeRender: (ctx: any) => !this.suspended && ctx.zoom >= MIN_ZOOM && this.update(performance.now() / 1000) > 0,
     }, { order: 35 }) ?? null;
   }
@@ -116,7 +119,7 @@ export class StreetIconLayer {
     this.unregister?.(); this.unregister = null;
     for (const i of this.icons) if (i.built) { this.scene.remove(i.built.group); i.built.group.traverse((o: any) => o.geometry?.dispose()); }
     this.icons = []; this.material?.dispose(); this.signs?.map?.dispose(); this.signs?.dispose(); this.glass?.dispose(); for (const s of this.mooringSigns.values()) { s?.map?.dispose(); s?.dispose(); }
-    this.mooringSigns.clear(); this.material = this.signs = this.glass = null;
+    this.mooringSigns.clear(); this.pixels = new PixelRelease(releasesPixels()); this.material = this.signs = this.glass = null;
   }
 
   /** Show what is in range, building at most one model a frame, and move the working cranes. Returns how many show. */
@@ -182,17 +185,20 @@ export class StreetIconLayer {
     if (!doc?.createElement) return null;
     const H = 96, wide = 704, rows = FISH_STALLS.length;
     if (!this.signs) {
-      const canvas = doc.createElement('canvas'); canvas.width = wide; canvas.height = H * rows;
-      const c = canvas.getContext('2d'); if (!c) return null;
-      FISH_STALLS.forEach((f, k) => {
-        const y = k * H, r = signRect(f), px = Math.min(wide, H * r.width / r.height);
-        c.fillStyle = '#fbfaf5'; c.fillRect(0, y, wide, H);
-        for (const x of [0, px - 62]) ['#cf3b36', '#ffffff', '#2b5aa6'].forEach((hex, i) => { c.fillStyle = hex; c.fillRect(x, y + i * H / 3, 62, H / 3); });
-        c.fillStyle = f.letters; c.textAlign = 'center'; c.textBaseline = 'middle';
-        let size = 66; do { c.font = `italic 700 ${size}px Georgia, "Times New Roman", serif`; size -= 2; } while (c.measureText(f.name).width > px - 156 && size > 20);
-        c.fillText(f.name, px / 2, y + H / 2 + 3);
-      });
-      const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+      const map = paintedTexture(THREE, this.pixels, () => {
+        const canvas = doc.createElement('canvas'); canvas.width = wide; canvas.height = H * rows;
+        const c = canvas.getContext('2d'); if (!c) return null;
+        FISH_STALLS.forEach((f, k) => {
+          const y = k * H, r = signRect(f), px = Math.min(wide, H * r.width / r.height);
+          c.fillStyle = '#fbfaf5'; c.fillRect(0, y, wide, H);
+          for (const x of [0, px - 62]) ['#cf3b36', '#ffffff', '#2b5aa6'].forEach((hex, i) => { c.fillStyle = hex; c.fillRect(x, y + i * H / 3, 62, H / 3); });
+          c.fillStyle = f.letters; c.textAlign = 'center'; c.textBaseline = 'middle';
+          let size = 66; do { c.font = `italic 700 ${size}px Georgia, "Times New Roman", serif`; size -= 2; } while (c.measureText(f.name).width > px - 156 && size > 20);
+          c.fillText(f.name, px / 2, y + H / 2 + 3);
+        });
+        return canvas;
+      }); if (!map) return null;
+      map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
       this.signs = new THREE.MeshStandardMaterial({ map, roughness: 0.7, metalness: 0 });
     }
     const r = signRect(s), u = Math.min(1, H * r.width / r.height / wide), v1 = 1 - row / rows, v0 = 1 - (row + 1) / rows, g = new THREE.BufferGeometry();
@@ -227,8 +233,8 @@ export class StreetIconLayer {
     const { THREE } = W().CanalRecallThree, doc = W().document;
     if (!doc?.createElement || !faces.length) return null;
     if (!this.mooringSigns.has(key)) {
-      const canvas = paint(doc); if (!canvas) return null;
-      const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+      const map = paintedTexture(THREE, this.pixels, () => paint(doc)); if (!map) return null;
+      map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
       this.mooringSigns.set(key, new THREE.MeshStandardMaterial({ map, roughness: 0.7, metalness: 0, alphaTest: 0.5 }));
     }
     const order = [0, 1, 2, 0, 2, 3], g = new THREE.BufferGeometry();

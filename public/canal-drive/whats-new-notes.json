@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-28",
+      "title": "The Nassaukade shows its own houses",
+      "text": "64 houses along the Nassaukade in the Frederik Hendrikbuurt now look like the ones on the street photos, with their own white bands, arches, balconies, twin front doors and tall cornices. Before, the whole row was made of much the same brick front. Houses with a shop on the ground floor have not changed yet.",
+      "where": [
+        4.87581,
+        52.37592
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-28-nassaukade-row-before.jpg",
+          "alt": "A row of similar brown brick houses with white bands",
+          "caption": "Nassaukade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-nassaukade-row-after.jpg",
+          "alt": "The same row, each house with its own bands, corner stones, balconies and doors",
+          "caption": "Nassaukade — After"
+        },
+        {
+          "src": "whats-new/2026-12-28-nassaukade-quay-before.jpg",
+          "alt": "The quay to the north, with even brick fronts",
+          "caption": "Nassaukade, looking north — Before"
+        },
+        {
+          "src": "whats-new/2026-12-28-nassaukade-quay-after.jpg",
+          "alt": "The same view, with white cornices, corner stones and dormers down the row",
+          "caption": "Nassaukade, looking north — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
       "title": "Windows on phones catch the sky",
       "text": "On phones the windows of ordinary houses were painted dark, so fronts looked flat. They are glass now, as on a computer: the sky shows in them, more so the further you look along the street.",
       "where": [

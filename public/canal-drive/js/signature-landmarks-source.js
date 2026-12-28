@@ -287,7 +287,7 @@ export class SignatureLandmarks {
     Promise.all([loaded, fetch(new URL('./building-types/instances.json', window.location.href), { cache: 'no-cache' }).then(r => r.ok ? r.json() : Promise.reject(new Error(`instances.json ${r.status}`)))])
       .then(([, instances]) => {
         if (this._removed) return;
-        const api = window.CanalRecallBuildingTypes, specs = [];
+        const api = window.CanalRecallBuildingTypes, specs = [], packs = new api.TypePackReader(new URL('./building-types/', window.location.href).href);
         for (const [area, list] of api.groupByArea(instances)) {
           const anchor = api.areaAnchor(list), radius = api.areaRadiusMetres(list);
           let built = null;
@@ -300,7 +300,7 @@ export class SignatureLandmarks {
             sceneFactory: async () => {
               const loader = this._loader;
               const loadUnit = async unit => {
-                const gltf = await loader.loadAsync(new URL(`./building-types/${unit}.glb`, window.location.href).href);
+                const gltf = await loader.parseAsync(await packs.glb(unit), '');
                 const dressed = await (this._dress(gltf) ?? gltf);
                 return this._shade(dressed).scene;
               };
@@ -1674,7 +1674,9 @@ export class SignatureLandmarks {
   _releaseVertexData(spec, level) {
     // lod2 keeps its arrays: the batch copies them in whenever the model (re)joins it.
     if (!this._releaseOn() || spec.sharedModel || spec.sceneFactory || level?.userData?.landmarkLod2) return;
-    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges);
+    // Touch screens let positions and indices go too (`?landmarkShapes=1` keeps them; vertexReadBack.ts).
+    this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
+    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges, this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
   }
 
   /** Whether this spec has a lod1 sibling the loader may use. */
