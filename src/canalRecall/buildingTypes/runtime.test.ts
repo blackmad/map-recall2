@@ -84,6 +84,20 @@ test('far massing: outward winding, roof only when pitched', () => {
   assert.equal(Math.max(...pitched.roof.positions.filter((_, i) => i % 3 === 1)), 17.8);
 });
 
+test('far massing: windows and white courses lie outside their wall and face away from it', () => {
+  const box = {L0: 6, W0: 11, E0: 15}, plain = farMassing(box);
+  assert.equal(plain.glass.index.length + plain.white.index.length, 0, 'nothing without a stated window');
+  const m = farMassing({...box, far: [[0, 0, 1, 1.2, 4, 6], [1, 0, 2, 1, 4, 6], [-1, 1, -2, 1, 4, 6]]});
+  const box2 = (q: typeof m.glass) => [0, 1, 2].map(i => { const v = q.positions.filter((_, k) => k % 3 === i); return [Math.min(...v), Math.max(...v)]; });
+  assert.deepEqual(box2({...m.glass, positions: m.glass.positions.slice(0, 12)}), [[0.4, 1.6], [4, 6], [5.6, 5.6]]);
+  assert.deepEqual(box2({...m.glass, positions: m.glass.positions.slice(12)}), [[3.1, 3.1], [4, 6], [-2.5, -1.5]], 'right: along the wall away from the street is -z');
+  assert.deepEqual(box2(m.white), [[-3.05, -3.05], [4, 6], [1.5, 2.5]]);
+  for (const q of [m.glass, m.white]) for (let t = 0; t < q.index.length; t += 3) {
+    const P = (k: number) => new THREE.Vector3(...q.positions.slice(q.index[t + k] * 3, q.index[t + k] * 3 + 3)), a = P(0);
+    assert.ok(P(1).sub(a).cross(P(2).sub(a)).dot(new THREE.Vector3(...q.normals.slice(q.index[t] * 3, q.index[t] * 3 + 3))) > 0);
+  }
+});
+
 test('near/far partition: thresholds, cull and hysteresis', () => {
   const pts = [0, 100, 139, 141, 300, 699, 701, 5000].map(x => ({x, z: 0}));
   const first = partitionByDistance(pts, {x: 0, z: 0}, 140, 700);

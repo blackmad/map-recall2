@@ -32,14 +32,21 @@ storey is left out of the comparison, because shops change; a gable or dormer ma
 - `rows.ts`: which houses take it, with their ground storey, mirrored or not.
 - `sheet.ts <out.jpg> <photo dir> <design>:<ground>:<pand>`: photo and model beside each other at one scale.
 - `place.ts --publish`: writes the models and places them through the building types
-  (`src/canalRecall/buildingTypes/runtime.ts`): one mesh in memory for all its houses, a plain box beyond 140 m.
+  (`src/canalRecall/buildingTypes/runtime.ts`): one mesh in memory for all its houses, a plain box beyond 140 m
+  (with its windows, if the design states them).
 - `designs.test.ts`: every house placed once, no front that can be looked through.
 
 Shops: a building type has no live shop, so a house with an open shop stays out of `rows.ts` until it can have one.
 
-## Houses as one line (trial, 28 December 2026; nothing placed)
+## Houses as one line
 
 `line.ts` turns one line of the row kits (`scripts/landmarks/amsterdam-1890-row.ts` and the kits around it) into a building type,
-and adds the parts those kits lacked: `wedges`, `keys`, `archPorch`. `designs/trial.ts` holds five houses, each with the finished
-house it starts from. A line is about 450 characters; a design written out in full (`designs/`) about 1,500.
-`trial-sheet.ts` draws photo, start, sizes only and result side by side.
+and adds the parts those kits lacked. A line is 500 to 900 characters; a design written out in full about 1,500.
+
+- `designs/nassaukade.ts`, in the game: 43 designs on 64 houses. Each is a `read(...)`: the front in the metres of its own photo
+  (windows, storeys, bands, balconies, stoop), so it can be written straight off a photo with a metre grid.
+- A corner house has a `side`: a second line for its wall in the side street.
+- `brown` takes the evening sun out of a wall colour read from a photo; `stoop` is the height of the front door.
+- Beyond 140 m a line house keeps its windows, white ground storey and cornice as flat panes (`nominal.far`, about 100 triangles).
+- `designs/trial.ts` holds the first five houses, each with the finished house it starts from, not placed. `trial-sheet.ts` draws
+  photo, start, sizes only and result side by side.

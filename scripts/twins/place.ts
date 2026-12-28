@@ -17,8 +17,7 @@ import {writeTypeGlb} from '../../src/canalRecall/buildingTypes/glb.ts';
 import {areaAnchor, type RuntimeInstance} from '../../src/canalRecall/buildingTypes/runtime.ts';
 import {GroundStore, toLocal} from '../../src/canalRecall/ownGround/groundStore.ts';
 import {SIDEWALK_TOP} from '../../src/canalRecall/ownGround/roadSurfaces.ts';
-import {designs} from './designs/index.ts';
-import {unitOf} from './house.ts';
+import {made} from './designs/index.ts';
 import {rows} from './rows.ts';
 
 const OUT = 'public/canal-drive/building-types', publish = process.argv.includes('--publish'), STRETCH = 0.12, OURS = 'twins-';
@@ -26,9 +25,9 @@ const list = JSON.parse(fs.readFileSync(path.join(OUT, 'instances.json'), 'utf8'
 // a building type has no live shop: a house with one keeps its own front
 const shops = new Set((JSON.stringify(JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-anchors.json', 'utf8'))).match(/0363100\d{9}/g)) ?? []);
 const all = rows.flatMap(r => r.twins.map(t => ({...t, row: r}))), found = await findPands(all.map(t => normId(t.pand)));
-const units = new Map<string, () => ReturnType<typeof unitOf>>(), placed: RuntimeInstance[] = [], feet = new Map<string, [number, number][]>(), wrong: string[] = [];
+const units = new Map<string, () => ReturnType<(typeof made)[number]['unit']>>(), placed: RuntimeInstance[] = [], feet = new Map<string, [number, number][]>(), wrong: string[] = [];
 for (const t of all) {
-  const d = designs.find(x => x.id === t.row.design), fp = found.get(normId(t.pand)), name = `${t.row.design} ${t.no ?? t.pand}`;
+  const d = made.find(x => x.id === t.row.design), fp = found.get(normId(t.pand)), name = `${t.row.design} ${t.no ?? t.pand}`;
   if (!d) throw new Error(`no design ${t.row.design}`);
   if (!fp) { wrong.push(`${name}: not in the building tiles`); continue; }
   if (shops.has(t.pand)) { wrong.push(`${name}: holds a live shop`); continue; }
@@ -47,10 +46,10 @@ for (const t of all) {
   const sx = len / d.W;
   if (Math.abs(sx - 1) > STRETCH) { wrong.push(`${name}: front of ${len.toFixed(2)} m for a design of ${d.W} m`); continue; }
   // out of the wall towards the street, in east and south
-  const n = [-(b[1] - a[1]) / len, (b[0] - a[0]) / len], D = d.deep ?? 11, ground = t.ground ?? Object.keys(d.grounds)[0];
+  const n = [-(b[1] - a[1]) / len, (b[0] - a[0]) / len], D = d.deep, ground = t.ground ?? d.grounds[0];
   const at = rdToLngLat(f.toRd([(a[0] + b[0]) / 2 - n[0] * D / 2, (a[1] + b[1]) / 2 - n[1] * D / 2])), bearing = Math.atan2(n[0], -n[1]) * 180 / Math.PI;
   const unit = ['twin', d.id, ground, ...(t.tint ? [t.tint.slice(1)] : []), ...(t.mirror ? ['mirror'] : [])].join('__');
-  units.set(unit, () => unitOf(d, ground, t.mirror, t.tint));
+  units.set(unit, () => d.unit(ground, t.mirror, t.tint));
   // where its pavement is measured: 0.6 m before the wall
   feet.set(t.pand, [0.15, 0.5, 0.85].map(u => { const q = rdToLngLat(f.toRd([a[0] + (b[0] - a[0]) * u + n[0] * 0.6, a[1] + (b[1] - a[1]) * u + n[1] * 0.6])); return [q[0], q[1]]; }));
   placed.push({pand: t.pand, unit, anchor: [+at[0].toFixed(8), +at[1].toFixed(8)], northOffsetDegrees: +((bearing + 180) % 360).toFixed(3), scale: [+sx.toFixed(4), 1, 1], variant: 'brick', groundAltitudeMetres: 0, area: t.row.area});
