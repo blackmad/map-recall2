@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-132-148",
+ "pand": "0363100012161237",
+ "brief": "scripts/landmarks/willemspark-even-builder.ts",
+ "signature": [
+  "basement-homes",
+  "white-stripes",
+  "iron-balconies",
+  "white-cornices",
+  "white-hoist-dormers",
+  "yellow-fields"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 156,
+   "lengthM": 61.6,
+   "centre": [
+    4.8715759,
+    52.3563532
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_11-08-35_00199",
+   "capturedAt": "2025-07-30T11:13:29Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "basement-homes",
+     "kind": "other",
+     "where": "homes a few steps up, with small dark basement windows under them",
+     "approxSizeM": [
+      5.6,
+      1.6
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00199",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00199",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00199",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00199",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00199",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "yellow-fields",
+     "kind": "other",
+     "where": "round fields of yellow brick over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-30_11-08-35_00199",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    }
+   ]
+  }
+ ]
+}

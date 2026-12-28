@@ -8,6 +8,7 @@
  * window.CanalRecallThree) so this module adds no second copy of it.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { modelAddress } from '../buildingTypes/packs';
 
 export interface ThreeRuntime { THREE: any; GLTFLoader: any; MeshoptDecoder?: any }
 
@@ -96,7 +97,9 @@ export class ModelViewer {
   async open(url: string, opts: { focus?: { min: readonly number[]; max: readonly number[] } } = {}): Promise<OpenResult> {
     const token = ++this.token;
     this.clear();
-    const gltf: any = await new Promise((resolve, reject) => this.loader.load(url, resolve, undefined, reject));
+    const address = await modelAddress(url);
+    const gltf: any = await new Promise((resolve, reject) => this.loader.load(address, resolve, undefined, reject))
+      .finally(() => { if (address !== url) URL.revokeObjectURL(address); });
     if (token !== this.token) { disposeTree(gltf.scene); throw new Error('superseded'); }
     const { THREE } = this.three;
     const model = gltf.scene;

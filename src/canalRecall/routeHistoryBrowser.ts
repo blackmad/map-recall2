@@ -241,7 +241,7 @@ export type PictureOutcome = ShareOutcome | 'saved';
  * and the link copied. Null when there is no card to offer (mid-ride, or
  * `?shareCard=0`), and the link-only share runs instead.
  */
-export async function sharePicture(game: ShareHost, link: { url: string; title: string; text: string } | null): Promise<PictureOutcome | null> {
+export async function sharePicture(game: ShareHost, link: { url: string; title: string; text: string; neutralised?: boolean } | null): Promise<PictureOutcome | null> {
   const card = await cardBlob(game);
   if (!card || !card.blob) return null;
   bumpSession('sharePictures');
@@ -262,7 +262,10 @@ export async function sharePicture(game: ShareHost, link: { url: string; title: 
     try { await nav.clipboard.writeText(link.url); copied = true; } catch { /* blocked clipboard */ }
   }
   if (copied) game._copiedTimer = 2;
-  showToast(copied ? say('shareCard.savedAndCopied', 'Picture saved · link copied') : say('shareCard.saved', 'Picture saved'));
+  // A ride from Home shares a public start instead (shareRoute.ts), and the rider is told so with the picture too.
+  showToast(!copied ? say('shareCard.saved', 'Picture saved')
+    : link?.neutralised ? say('shareCard.savedPublicStart', 'Picture saved · the copied link starts at a nearby landmark, not your own start')
+      : say('shareCard.savedAndCopied', 'Picture saved · link copied'));
   return 'saved';
 }
 

@@ -3,6 +3,7 @@
  * body, so the bar is there before the page is painted. Built into public/canal-drive/js/tool-page.bundle.js.
  */
 import { TOOL_GROUPS, TOOL_PAGES } from './list.js';
+import { loadNearView } from './nearView.js';
 import { pageName, siteLinks, toolCards, toolLinks } from './view.js';
 
 const current = pageName(location.pathname);
@@ -34,3 +35,6 @@ const fill = (): void => {
   if (host) host.innerHTML = toolCards(TOOL_GROUPS, links.page);
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fill); else fill();
+
+// The building galleries are plain pages: they take this from the bundle.
+(window as unknown as { CanalNearView: typeof loadNearView }).CanalNearView = loadNearView;

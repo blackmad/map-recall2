@@ -143,6 +143,12 @@ class PlayerCar extends Car {
     };
   }
 
+  /** The street-following state, for the painted arrow ahead (roadArrow.ts); null outside it and while turning round. */
+  get streetFollowState() {
+    if (!this._streetButtons || this._uTurnHeading != null) return null;
+    return this._streetState || window.CanalRecallUi.initialStreetFollowState();
+  }
+
   update(dt, track) {
     const ui = window.CanalRecallUi;
     const nearestRoad = (angle) => (track && track.isOpenTrack && track.getNearestRoad

@@ -1,0 +1,156 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-boerhaavestraat-22",
+ "pand": "0363100012152781",
+ "brief": "scripts/landmarks/tweede-boerhaavestraat-22-brief.md",
+ "signature": [
+  "stone-bay",
+  "striped-plinth",
+  "raised-ends"
+ ],
+ "walls": [
+  {
+   "tag": "w01-341",
+   "bearing": 341,
+   "lengthM": 19.6,
+   "centre": [
+    4.9110655,
+    52.358892
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_02069",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "raised-ends",
+     "kind": "other",
+     "where": "higher end block with three tall white windows on each floor",
+     "approxSizeM": [
+      11,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_02069",
+     "how": "taller wall piece standing forward of the middle, with cut windows"
+    },
+    {
+     "id": "striped-plinth",
+     "kind": "other",
+     "where": "grey brick foot with dark courses along the whole front",
+     "approxSizeM": [
+      50,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_02069",
+     "how": "grey wall band with seven thin dark courses"
+    }
+   ]
+  },
+  {
+   "tag": "w02-340",
+   "bearing": 340,
+   "lengthM": 19.2,
+   "centre": [
+    4.9113875,
+    52.3589605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_02073",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-bay",
+     "kind": "other",
+     "where": "grey stone bay with slanted sides over the red front door, windows on two floors and a carved mark between them",
+     "approxSizeM": [
+      4.2,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_02069",
+     "how": "five-sided bay standing out over the door; the carving is a plain raised shape"
+    }
+   ]
+  },
+  {
+   "tag": "w03-161",
+   "bearing": 161,
+   "lengthM": 7.6,
+   "centre": [
+    4.9115265,
+    52.3588745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-161",
+   "bearing": 161,
+   "lengthM": 7.6,
+   "centre": [
+    4.9112865,
+    52.358808
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-161",
+   "bearing": 161,
+   "lengthM": 7.5,
+   "centre": [
+    4.91114,
+    52.358783
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-161",
+   "bearing": 161,
+   "lengthM": 7.2,
+   "centre": [
+    4.911428,
+    52.358845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-161",
+   "bearing": 161,
+   "lengthM": 6.6,
+   "centre": [
+    4.9110375,
+    52.35877
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

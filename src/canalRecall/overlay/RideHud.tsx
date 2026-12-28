@@ -4,6 +4,7 @@
  * (game/rideHud.ts); the minimap stays on the canvas, because it is a picture of the world.
  */
 import type { RideHudModel } from '../game/rideHud.ts';
+import { GoalPlate } from './GoalPlate.tsx';
 import { StreetSign } from './StreetSign.tsx';
 
 export function RideHud({ hud, onHelp }: { hud: RideHudModel; onHelp?: (id: string) => void }) {
@@ -40,7 +41,7 @@ export function RideHud({ hud, onHelp }: { hud: RideHudModel; onHelp?: (id: stri
               </span>
             ) : null}
           </div>
-          <StreetSign sign={goal.sign} size="medium" />
+          {goal.kind === 'ride' ? <GoalPlate sign={goal.sign} /> : <StreetSign sign={goal.sign} size="medium" />}
           {goal.line ? <p className="ride-goal-line" aria-live="polite">{goal.line}</p> : null}
           {goal.help ? (
             <button

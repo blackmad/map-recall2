@@ -13,7 +13,10 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
   // getLayer/getSource threw (Sentry CANAL-RECALL-A/-8/-4/-B, Android 10).
   const styleless: string[] = [];
   const styleError = /reading '(getLayer|getSource|layers)'|this\.style\.getLayer/;
-  page.on('pageerror', error => { if (styleError.test(error.message)) styleless.push(error.message); });
+  // A mesh whose arrays were freed after upload and that nobody dropped threw in the first frame after the restore, and the
+  // whole city stayed empty (phones, 2026-12-26: the far shells).
+  const freed: string[] = [];
+  page.on('pageerror', error => { if (styleError.test(error.message)) styleless.push(error.message); if (/byteLength|ArrayBufferView/.test(error.message)) freed.push(error.message); });
   page.on('console', message => { if (styleError.test(message.text())) styleless.push(message.text()); });
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', playerTimeoutMs: 120_000 });
   await page.waitForFunction(() => (window as any).canalRecallGame?.state === 4, null, { timeout: 120_000 });
@@ -70,7 +73,9 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
   }, { timeout: 5_000, intervals: [250] }).toBe(true);
   const drawnMs = Date.now() - restoredAt;
   // Ground cells come back from the worker on phones (their arrays were freed), immediately on desktop.
-  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: 30_000 }).toBe(true);
+  // Without ready-made ground the worker builds each one again, about 12 s a cell in software; a start in view of four cells
+  // took 45-48 s before and after 2026-12-28's memory cuts, so 30 s failed by where the ride happened to start.
+  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: 90_000 }).toBe(true);
   // Landmarks whose vertex arrays were freed after upload (landmarks/releaseVertexData.ts) come back from a reload.
   await expect.poll(async () => (await state()).landmarks, { timeout: 30_000 }).toBeGreaterThanOrEqual(before.landmarks);
   expect((await state()).staleReleased, 'no model drawn from freed vertex arrays after the restore').toBe(0);
@@ -82,6 +87,7 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
     const vm = (window as any).canalRecallGame.vectorMap;
     return [vm._suppressionStale, vm._detailedLayersStale, vm._modelShownStale].some(Boolean);
   }), { timeout: 10_000 }).toBe(false);
+  expect(freed).toEqual([]);
   console.log(JSON.stringify({ project: test.info().project.name, drawnMs, groundCells: after.groundCells, landmarks: [before.landmarks, after.landmarks], releasedBefore }));
 });
 

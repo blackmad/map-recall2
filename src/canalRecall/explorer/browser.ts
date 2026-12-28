@@ -7,6 +7,8 @@
  * load only when first needed; the page itself is this bundle plus MapLibre.
  */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { modelAddress } from '../buildingTypes/packs';
+import { tappedPin } from './pins';
 import { canalPageLinks } from '../../siteLinks';
 import { FootprintLookup } from './pandLookup';
 import {
@@ -278,8 +280,12 @@ class Explorer {
   }
 
   private mapClick(e: any): void {
-    const hit = this.map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['pins'] })[0];
-    if (hit) { void this.open(hit.properties.id, { fly: false }); return; }
+    const hits = this.map.queryRenderedFeatures([[e.point.x - 6, e.point.y - 6], [e.point.x + 6, e.point.y + 6]], { layers: ['pins'] });
+    const hit = tappedPin(e.point, hits.map((f: any) => {
+      const { x, y } = this.map.project(this.byId.get(f.properties.id)?.lngLat ?? f.geometry.coordinates);
+      return { id: f.properties.id, x, y };
+    }));
+    if (hit) { void this.open(hit.id, { fly: false }); return; }
     void this.offerRequest([e.lngLat.lng, e.lngLat.lat]);
   }
 
@@ -501,6 +507,12 @@ class Explorer {
     if (glb) {
       dl.href = glb;
       dl.download = `canal-recall-${(glb.split('/').pop() ?? 'look.glb').replace(/[^a-z0-9._-]+/gi, '-')}`;
+      // A building type is served in a pack: the link gets a copy of the one model when it is pressed.
+      dl.onclick = event => {
+        if (dl.href.startsWith('blob:') || !glb.startsWith('building-types/')) return;
+        event.preventDefault();
+        void modelAddress(glb).then(address => { dl.href = address; dl.click(); dl.href = glb; setTimeout(() => URL.revokeObjectURL(address), 60_000); });
+      };
       $('#l-download-label').textContent = `Download GLB${bytes ? ` · ${formatBytes(bytes)}` : ''}`;
     }
     $('#l-licence-line').hidden = !glb;

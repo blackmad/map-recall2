@@ -48,6 +48,8 @@ export interface HostOpening {
   glassRecessM?: number;
   /** Whether host geometry already models 3D mullions/glazing bars in front of the glass plane. */
   hasHostMullions?: boolean;
+  /** How far the model's own glazing bars stand in front of this glass (m); the shop's name hangs before them. Absent: none do. */
+  barOutM?: number;
   /** True when the GLB builder explicitly tagged this glass as tenant/shop glass (`materialSlot: 'shop-glass'` or `canalhouseSurface: 'shop'`). */
   isShopGlass?: boolean;
   /** True when the host building already carries the tenant's photographed name board: the live room is drawn, no second name. */

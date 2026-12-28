@@ -55,12 +55,11 @@ test('start at once: a new rider bikes, a returning one keeps their settings', (
   assert.deepEqual(quickStartPatch({ ...boat, routePattern: 'home', homeAddress: 'Dam 1' }), {});
 });
 
-test('a review ride never ends on a hidden street when unnamed stops are off', () => {
+test('a review ride never ends on a street without its name', () => {
   // Two landmarks in the centre; the due street is far north of any line between them.
   const pois = [{ id: 'a', name: 'A', lat: 52.37, lng: 4.88 }, { id: 'b', name: 'B', lat: 52.37, lng: 4.9 }];
   const due = [{ name: 'Avenhornstraat', center: [52.4, 4.89] as [number, number] }];
-  assert.ok(pickReviewRoute({ pois, due })?.stop, 'the old pick ends on the due street');
-  assert.equal(pickReviewRoute({ pois, due, allowStop: false }), null);
+  assert.equal(pickReviewRoute({ pois, due }), null);
 });
 
 test('hasMetAny: false on a new profile, true once a street has shown its sign', () => {

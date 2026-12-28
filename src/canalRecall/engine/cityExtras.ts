@@ -16,6 +16,7 @@
 //  - detailed buildings, when on, replace the landmarks (vector-map.js
 //    _syncDetailedBuildingLayers); off by default as in vector-map.js.
 
+import type { Look, Vec2 } from '../deliveryScene/look';
 import { DeliveryLayer, type DeliveryScene } from './deliveryLayer';
 import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
@@ -81,15 +82,19 @@ export class CityExtras {
   planting: PlantingLayer | null = null;
   /** The delivery shift's stall and customer (deliveryLayer.ts), made the first time a shift places one. */
   delivery: DeliveryLayer | null = null;
+  /** What really stands round the bike there (deliveryScene/look.ts); null while the houses are not drawn yet. */
+  lookFrom(at: [number, number], heading: Vec2): Look | null { return this.delivery?.lookFrom(at, heading, this.host.sharedFrame) ?? null; }
   setDeliveryScene(scene: DeliveryScene | null): void {
     if (!this.delivery) {
       if (!scene || !W().CanalRecallThree?.THREE) return;
       this.delivery = new DeliveryLayer(this.host.cameraMap, this.host.mercator, { sharedFrame: this.host.sharedFrame });
       const ground: any = this.hookedGround ?? this.hookingGround;
-      if (ground) this.delivery.setGroundBase((lngLat) => ground.pointBase(lngLat));
+      if (ground) this.delivery.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat));
     }
     this.delivery.set(scene);
   }
+  /** What the customer at the door does now (deliveryScene/door.ts); `from` is where the bag leaves the bike. */
+  actDelivery(stage: import('../deliveryScene/door').DoorStage, from: { lng: number; lat: number } | null = null): { lng: number; lat: number } | null { return this.delivery?.act(stage, from) ?? null; }
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
   private kitIds: { of: readonly unknown[]; ids: Set<string> } | null = null;
@@ -284,7 +289,7 @@ export class CityExtras {
       // Terraces only when the flag built them: off, the staging is exactly as before (four steps).
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
-      ...(this.delivery ? [() => this.delivery!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
+      ...(this.delivery ? [() => this.delivery!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.bikes ? [() => this.bikes!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.cityLife ? [() => this.cityLife!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat), (lngLat) => ground.waterLevelAt?.(lngLat))] : []),

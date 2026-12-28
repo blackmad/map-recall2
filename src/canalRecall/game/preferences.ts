@@ -29,6 +29,7 @@ export {
   type TravelMode,
   type ViewMode,
 } from './modes.ts';
+import { isPhoneScreen } from '../engine/fpsCamera.ts';
 import {
   ANSWER_MODES,
   CONTROL_MODES,
@@ -76,6 +77,21 @@ export {
 } from './cities.ts';
 
 export const PREFERENCES_STORAGE_KEY = 'canalRecall.preferences.v1';
+
+export const LIGHT_TIMES = ['day', 'golden', 'night'] as const;
+export type LightTime = (typeof LIGHT_TIMES)[number];
+
+/**
+ * The address that starts the ride just chosen in the light just chosen, or null when this page already has it.
+ * `page` is the light the page was opened in (`window.__canalRecallTime`, set in index.html); `?time=` in the address wins.
+ */
+export function rideInLight(prefs: Pick<CanalPreferences, 'light' | 'routePattern'>, tourId: string | null | undefined, page: string | undefined, search: string, touch: boolean): string | null {
+  const q = new URLSearchParams(search);
+  if (touch || q.has('time') || prefs.light === (page ?? 'day')) return null;
+  for (const k of ['ride', 'tour', 'at']) q.delete(k);
+  if (prefs.routePattern === 'free') q.set('ride', 'free'); else if (tourId) q.set('tour', tourId); else q.set('ride', 'go');
+  return `?${q}`;
+}
 /**
  * v4 (2026-09-29): every saved zoom resets once to the 65% default. At 50%
  * a chase ride opened framing the whole route ("start is way too zoomed out").
@@ -188,6 +204,8 @@ export interface CanalPreferences {
   trees: boolean;
   /** "Distance haze" (look/depthFade.ts): the gentle far fade toward the horizon haze; off draws the far city as near. */
   distanceHaze: boolean;
+  /** "Light" (look/timeOfDay.ts): Bright, golden hour or night. A page reads it once, so another light starts with another page. Computers only. */
+  light: LightTime;
   /** "Show performance" (engine/perfHud.ts): a small line of tier, memory and frame numbers; off by default. */
   perfHud: boolean;
   /**
@@ -249,12 +267,11 @@ export function defaultPreferences(zoom: ZoomClamp): CanalPreferences {
     cityId: DEFAULT_CITY_ID,
     difficulty: 'medium',
     ...DIFFICULTY_PRESETS.medium,
-    // Boat and Chase are the product start (2026-10-22, user's call; cockpit
-    // is retired and the setup View row offers the 2D and 3D views). Ride
-    // review R2-9 (#302) argued for a bike start; the user decided on
-    // 2026-11-09 (#306): "boat is more fun somehow". The boat stays the
-    // first ride; R2-9 is dropped for good.
-    travelMode: 'boat',
+    // Chase is the product start (2026-10-22; cockpit is retired and the
+    // setup View row offers the 2D and 3D views). A new rider starts on the
+    // bike: David's choice of 2026-12-22 for the teach-first rides, in place
+    // of the boat he chose on 2026-11-09 (#306).
+    travelMode: 'car',
     controlMode: defaultControlMode(),
     viewMode: 'chase',
     themeMode: 'clean',
@@ -262,6 +279,7 @@ export function defaultPreferences(zoom: ZoomClamp): CanalPreferences {
     homeAddress: '',
     trees: true,
     distanceHaze: true,
+    light: 'day',
     perfHud: false,
     fullFrameRate: false,
     landmarkQuiz: false,
@@ -335,6 +353,14 @@ function parseZoom(raw: Record<string, unknown>, zoom: ZoomClamp): number {
   return clampZoom(migrated, zoom);
 }
 
+/**
+ * The view this screen rides with. A phone's flat map keeps north at the top (David 2026-12-27): turning with the bike, it
+ * swings the whole small screen round at every corner. So a phone reads "Heading up", saved or linked, as "North up".
+ */
+export function viewModeOnScreen(mode: ViewMode, phone = isPhoneScreen()): ViewMode {
+  return phone && mode === 'heading' ? 'north' : mode;
+}
+
 function fillPreferences(
   source: Record<string, unknown>,
   base: CanalPreferences,
@@ -346,7 +372,7 @@ function fillPreferences(
     answerMode: parseMode(ANSWER_MODES, source.answerMode, base.answerMode),
     travelMode: parseMode(TRAVEL_MODES, source.travelMode, base.travelMode),
     controlMode: parseMode(CONTROL_MODES, source.controlMode, base.controlMode),
-    viewMode: parseMode(VIEW_MODES, source.viewMode, base.viewMode),
+    viewMode: viewModeOnScreen(parseMode(VIEW_MODES, source.viewMode, base.viewMode)),
     // Map style, Detailed 3D and Photoreal were retired from settings
     // (2026-09-28); a value stored before then is ignored.
     themeMode: base.themeMode,
@@ -359,6 +385,7 @@ function fillPreferences(
     minimap: parseBoolean(source.minimap, base.minimap),
     trees: parseBoolean(source.trees, base.trees),
     distanceHaze: parseBoolean(source.distanceHaze, base.distanceHaze),
+    light: parseMode(LIGHT_TIMES, source.light, base.light),
     perfHud: parseBoolean(source.perfHud, base.perfHud),
     fullFrameRate: parseBoolean(source.fullFrameRate, base.fullFrameRate),
     landmarkQuiz: parseBoolean(source.landmarkQuiz, base.landmarkQuiz),

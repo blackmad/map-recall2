@@ -1,0 +1,26 @@
+{
+ "pic": "2026-12-27-reguliersgracht-quay-after",
+ "sha": "c983e3795cf2caf3",
+ "at": "52.3636,4.89636,205",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "left-2-tall (10-20 % from the left)",
+   "what": "14 % of the front is wall left of the windows, 2 % right; the photo has them centred",
+   "answer": "known: a house front, unchanged by this pull request; in TODO \"P1 bridges\""
+  },
+  {
+   "kind": "off centre",
+   "where": "left-5-corner (34-38 % from the left)",
+   "what": "9 % of the front is wall left of the windows, 20 % right; the photo has them centred",
+   "answer": "known: a house front, unchanged by this pull request; in TODO \"P1 bridges\""
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "plain tan post, very thick, running from the top of the picture to the pavement with no branches or lamp (probably meant as a tree trunk), x 83-96, y 0-80",
+   "answer": "not a fault: a tree trunk beside the rider, its crown above the picture; the photo has a tree there too"
+  }
+ ]
+}

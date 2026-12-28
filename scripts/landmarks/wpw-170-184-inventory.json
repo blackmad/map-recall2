@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "wpw-170-184",
+ "pand": "0363100012155662",
+ "brief": "scripts/landmarks/willemspark-even-builder.ts",
+ "signature": [
+  "yellow-fields",
+  "white-stripes",
+  "street-gables",
+  "timber-gables",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 157,
+   "lengthM": 51.4,
+   "centre": [
+    4.869974,
+    52.3559172
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_12-07-02_00300",
+   "capturedAt": "2025-07-30T12:12:22Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "yellow-fields",
+     "kind": "other",
+     "where": "round fields of yellow brick over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00300",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00300",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "small brick gables with curls",
+     "approxSizeM": [
+      5.4,
+      4.6
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00300",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "timber-gables",
+     "kind": "other",
+     "where": "timbered gable with white boards",
+     "approxSizeM": [
+      6,
+      4
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00300",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00300",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-30_12-07-02_00300",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

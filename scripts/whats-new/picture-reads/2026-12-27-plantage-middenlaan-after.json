@@ -1,0 +1,32 @@
+{
+ "pic": "2026-12-27-plantage-middenlaan-after",
+ "sha": "b2db1d9bd3aa060e",
+ "at": "52.366422,4.911806,167",
+ "photo": "2025, 4 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "grey_striped_block (10-14 % from the left)",
+   "what": "upper floors drawn as flat grey-brown striped panels with no clear windows",
+   "answer": "known: a rule-drawn row far off on the Plantage Middenlaan, not part of this change"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "corner_house_west_face (46-55 % from the left)",
+   "what": "black low wall panels with a white bar standing in front of the white ground floor, taller and heavier than a plinth",
+   "answer": "known: the photo has the black plinth too, about a third lower; in TODO with the Plantage Middenlaan"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner_east_face (61-72 % from the left)",
+   "what": "44 % of the front is wall left of the windows, 6 % right; the photo has them centred",
+   "answer": "not a fault: the painted wall fills the left third in the photo as well, the windows start right of it"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "corner_east_face (61-72 % from the left)",
+   "what": "black low wall panels with a white bar standing in front of the white ground floor, taller and heavier than a plinth",
+   "answer": "known: the photo has the black plinth too, about a third lower; in TODO with the Plantage Middenlaan"
+  }
+ ]
+}

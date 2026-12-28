@@ -17,6 +17,9 @@ const LISTED = new Map(Object.entries(LISTED_ROOMS).flatMap(([t, by]) => (Object
 export const listedKind = (template: string, key: string): Kind | undefined => LISTED.get(`${template}|${key}`);
 const keyOf = (input: RetailFrontInput): string => (input.shopWord ?? input.chain?.shop ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const tradeOf = (input: RetailFrontInput, key: string): Kind | null => CHAIN_ROOMS[key || input.template]?.kind ?? listedKind(input.template, key) ?? tradeOfArchetype(archetypeFor(input.template, key)) ?? (roomKitAll() ? STAND_INS[input.seed.charCodeAt(input.seed.length - 1) % 4] : null);
+/** How far a kit room's floor stands over the foot of its front, behind a riser up to `glassZ0`: a hand higher than the
+ *  pavement, which climbs along the building and would show through. The shop's doorstep stands as high (retailFront.ts). */
+export const kitStep = (z0: number, glassZ0: number): number => Math.max(0, Math.min(0.16, glassZ0 - z0 - 0.08));
 /** An aisle shorter than this shows its back wall right behind the door. */
 const MIN_AISLE_M = 1.2;
 
@@ -56,8 +59,7 @@ export function kitSlot(input: RetailFrontInput, e: Frame, c0: number, c1: numbe
     spans = depthSpans(r0, r1, (a, b) => roomDepthOf(trade, Math.min(input.roomDepthM!(a, b), bay?.limits(e, a, b).depthM ?? Infinity)));
     if (!fitRoom(spans, r0, r1, most)) return false;
   } else if (depth < MIN_DEPTH_M) return false;
-  // Behind the riser the floor stands a hand higher than the pavement, which climbs along the building and would show through.
-  const step = Math.max(0, Math.min(0.16, glassZ0 - z0 - 0.08));
+  const step = kitStep(z0, glassZ0);
   if (bay || input.roomTier === 'walls') recordSlot({ id: bay?.id ?? input.seed, key: key || input.template, trade, seed: input.seed, e: { x0: e.x0, y0: e.y0, ux: e.ux, uy: e.uy, nx: e.nx, ny: e.ny }, c0, c1, r0, r1, ...(spans ? { spans } : {}), z0: z0 + step, z1: z1 + 0.18, depth, sill: Math.max(0, glassZ0 - z0 - step) });
   return true;
 }

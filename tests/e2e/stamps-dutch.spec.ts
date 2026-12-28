@@ -60,7 +60,6 @@ async function drawnText(page: Page): Promise<string[]> {
 async function arrive(page: Page) {
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    if (g.routeTo.reviewStop) g.routeTo = { ...g.routeTo, reviewStop: undefined };
     Object.assign(g, { quizCorrect: 2, quizAttempts: 3, quizPoints: 150, quizBestStreak: 2 });
     g._rideNamedNames = [`Street ${g.routeTo.id}`];
     g.player.x = g.track.finishPoint.x;
@@ -129,8 +128,9 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
   test.setTimeout(300_000);
   const phone = test.info().project.name !== 'desktop';
   await seed(page, { [LANGUAGE]: 'nl', ...SEEDS.spec.overrides });
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1&teach=0' });
 
+  // Teach first off: its arrival card shows no points, and this one checks how the Dutch card words them.
   // A landmark question at the Anne Frank Huis: every other landmark already asked.
   const question = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
@@ -143,12 +143,16 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
     // Inside the view cone: 40 px short of it, facing it.
     g.player.x = anne.x - Math.cos(g.player.angle) * 40; g.player.y = anne.y - Math.sin(g.player.angle) * 40; g.player.speed = 0;
     g.quizCandidateName = ''; g.quizPromptName = ''; g.quizFeedback = '';
+    // The ride ends at the Anne Frank Huis, and a destination is never asked about: end it elsewhere for the question.
+    const destination = g.routeTo;
+    g.routeTo = { id: 'lm-elsewhere', name: 'Elsewhere' };
     const debug = {
       on: g._landmarkQuestionsOn(), worth: !!anne.wikipediaExtract, seen: g._seenLandmarks?.has(anne.id),
       gate: g._teachingGate(), prompt: g.quizPromptName, silent: !!g._silentPass, ferry: !!g.player.ferryOrigin,
       budget: g._questionBudget, dest: g.routeTo?.name,
     };
     const opened = g._tryLandmarkQuestion();
+    g.routeTo = destination;
     return { debug, opened, name: g.quizPromptName as string, withheld: g.quizWithheldNames as string[] };
   });
   expect(question, 'Anne Frank House is in the landmarks').toBeTruthy();

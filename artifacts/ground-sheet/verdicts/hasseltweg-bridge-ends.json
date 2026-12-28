@@ -1,0 +1,18 @@
+{
+ "pair": "hasseltweg-bridge-ends",
+ "sheet": "cloud blind sheet, two panels in seeded random order (after = panel 1), reviewer a fresh Opus agent that did not build it",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Render 1 keeps the Hasseltweg level across the bridge with railings on both sides, while render 2 drops the road into a sudden dip down to the cross street, with a ledge, a ragged edge and shrubs poking through the surface.",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop-top",
+   "before": "663b46200ed06f87b89755be410dd520217afd9a",
+   "after": "9e45329828441759d58dd9324be54a440a8669a2"
+  }
+ ],
+ "answer": "1 1 broken: 2 (see reason)"
+}

@@ -4,7 +4,9 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { extraUsage } from '../facadeExtras.js';
 import { buildFeatureChunk, ORIGIN } from '../threeBuildingFeatures.js';
+import { withHouseSpecCrown } from '../houseSpec/decorate.js';
 import { packIds } from '../look/packedIds.js';
+import { planBuildingRoof } from '../roofMesh.js';
 import { applyReadFronts, balconyStoreys, isReadFrontsTable, READ_FRONTS_DEFAULT, readFrontsEnricher, readFrontsOn } from './readFronts.js';
 
 test('flag, and rows to storeys', () => {
@@ -101,4 +103,19 @@ test('counted panes are stamped on a house nothing else was read of', () => {
   const id = '0363100012176488', f = { properties: { id: `NL.IMBAG.Pand.${id}` } as Record<string, unknown> };
   applyReadFronts([f], { version: 1, source: '', ids: {}, panes: { six: packIds([id]) } });
   assert.equal(f.properties.readPaneCells, 'six');
+});
+
+test('a gable seen on a photo is drawn over the register and its gate, not over a hand-made front', () => {
+  const id = '0363100012176488', f = { properties: { id: `NL.IMBAG.Pand.${id}`, monumentGable: 'cornice' } as Record<string, unknown> };
+  applyReadFronts([f], { version: 1, source: '', ids: {}, gables: { bell: packIds([id]) } });
+  assert.equal(f.properties.readGable, 'bell');
+  assert.deepEqual([withHouseSpecCrown(f).properties.monumentGable, withHouseSpecCrown(f).properties.historicGable], ['bell', 'cornice']);
+  const hand: { properties: Record<string, unknown> } = { properties: { ...f.properties, houseSpec: { gable: 'neck', src: { gable: 'author' } } } };
+  assert.equal(withHouseSpecCrown(hand).properties.monumentGable, 'neck');
+});
+
+test('a described gable stands on a house 3.1 m wide', () => {
+  const ring = [[0, 0], [3.1, 0], [3.1, 9], [0, 9]] as Array<[number, number]>;
+  assert.equal(planBuildingRoof('x', 'canal', 11, 0, ring, undefined, 1700, 'neck')?.gable, 'neck');
+  assert.equal(planBuildingRoof('x', 'canal', 11, 0, ring, undefined, 1700), null);
 });

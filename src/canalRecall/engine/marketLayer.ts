@@ -19,6 +19,7 @@
 // Lane market-stalls-20261120 added the Dappermarkt, the Westerstraat and Noordermarkt Monday markets and the
 // Lindenmarkt to the same lines file; nothing here changed but the schedule.
 import { LeftOutWait, onKnownGround } from '../rendererShared/knownGround';
+import { PixelRelease, paintedTexture, releasesPixels } from '../rendererShared/pixelRelease';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile, type MarketSchedule } from '../markets/placer';
 import { hallenInstances } from '../markets/hallenEntrance';
@@ -87,7 +88,8 @@ export class MarketLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.clipFromLocal = new THREE.Matrix4(); this.frustum = new THREE.Frustum();
     this.unregister = opts.sharedFrame?.register('markets', {
-      root: this.scene, mercatorFromLocal: () => this.transform.elements,
+      root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
+      onContextRestored: () => this.pixels.restore(),
       beforeRender: (ctx: any) => {
         const on = !this.suspended && ctx.zoom >= MARKET_MIN_ZOOM && this.meshes.length > 0;
         if (this.goods) this.goods.mesh.visible = on && this.goods.size > 0;
@@ -145,12 +147,14 @@ export class MarketLayer {
     const reach = nearReach(this.stands.map(far), this.nearM, this.nearStalls);
     this.goods?.choose(this.goodsAt.map(p => far(p) < reach));
   }
+  private readonly pixels = new PixelRelease(releasesPixels());
   /** The lettered boards: one texture, each instance's cell in the red and green of its colour (stallSigns.ts signOffset). */
   private signMaterialOf(THREE: any): any {
     if (this.signs) return this.signs;
-    const canvas = document.createElement('canvas'); canvas.width = ATLAS_W; canvas.height = ATLAS_H;
-    paintSigns(canvas.getContext('2d')!);
-    const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+    const map = paintedTexture(THREE, this.pixels, () => {
+      const canvas = document.createElement('canvas'); canvas.width = ATLAS_W; canvas.height = ATLAS_H;
+      paintSigns(canvas.getContext('2d')!); return canvas;
+    }); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
     const m = new THREE.MeshStandardMaterial({ map, roughness: 0.8, metalness: 0, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -14 });
     m.onBeforeCompile = (shader: any) => { shader.vertexShader = shader.vertexShader.replace('#include <color_vertex>',
       '#ifdef USE_INSTANCING_COLOR\n vColor.rgb = vec3(1.0);\n vMapUv += vec2(instanceColor.r, -instanceColor.g);\n#endif'); };

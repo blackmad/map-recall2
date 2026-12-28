@@ -14,7 +14,8 @@
  *
  *   DEPTH_FLAGS='wallRuns=1&glassView=1'  query string appended to the URL (later lanes pass their flags here)
  *   DEPTH_OUT=baseline                    folder under artifacts/depth/ (default `run`)
- *   DEPTH_POSES=brederode-25-wsw          comma list to run fewer poses
+ *   DEPTH_POSES=brederode-25-wsw          comma list of poses, or `all`: a pose takes minutes without a graphics card, so a plain
+ *                                         run (the nightly checks) takes the two Brederodestraat ones
  *   PW_PORT=4731 bash /tmp/canal-pw.sh npx playwright test tests/e2e/street-depth.spec.ts --project=desktop --workers=1
  *
  * Headless Chromium at dpr 2 draws in software: the pixels are right, the frame times are not. Never read timings here.
@@ -29,7 +30,7 @@ import { DEPTH_POSES } from '../../scripts/perf/framePoses';
 const OUT = join('artifacts', 'depth', process.env.DEPTH_OUT || 'run');
 const FLAGS = (process.env.DEPTH_FLAGS || '').replace(/^[?&]/, '');
 const ONLY = (process.env.DEPTH_POSES || '').split(',').filter(Boolean);
-const POSES = ONLY.length ? DEPTH_POSES.filter(p => ONLY.includes(p.name)) : DEPTH_POSES;
+const POSES = ONLY.includes('all') ? DEPTH_POSES : DEPTH_POSES.filter(p => ONLY.length ? ONLY.includes(p.name) : p.name.startsWith('brederode-'));
 
 test.use({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 

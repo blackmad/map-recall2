@@ -3,6 +3,7 @@ import { language } from '../../i18n/index.ts';
 import { sentencesUpTo } from './landmarkData';
 import { describeRegisteredBridge, type BridgeRegisterFact } from '../bridgeRegister';
 import { ledeSentences } from '../bridgeLedeRepair';
+import { factKey, type FactChoice, type RotationState, type ToldSentence } from '../facts/factRotation.ts';
 
 export type RouteKnowledgeType = 'street' | 'water' | 'bridge';
 export type RouteKnowledgeIndex = Map<string, StreetKnowledgeEntry>;
@@ -28,9 +29,16 @@ export interface StreetNameOrigin {
   en: string;
   /** The register's own Dutch sentence, printed when the interface is Dutch. */
   nl?: string;
+  /** One sentence of at most 90 characters for under the street sign; without it `en` is shortened (streetStory.ts). */
+  line?: string;
+  lineNl?: string;
 }
 
 /** Join answer names to exact extract identities without merging street/water homonyms. */
+/** What the card of a street, water or bridge is known by, also to its facts: a name alone has no extract id. */
+export const routeCardId = (entry: { id?: string } | undefined, type: RouteKnowledgeType, key: string): string =>
+  entry?.id || `${type}-knowledge:${key}`;
+
 export function buildRouteKnowledgeIndex(
   legacy: readonly StreetKnowledgeEntry[],
   streets: readonly StreetKnowledgeEntry[],
@@ -71,10 +79,14 @@ export function buildRouteKnowledgeIndex(
     const type: RouteKnowledgeType = origin.kind;
     const key = `${type}:${normalise(origin.name)}`;
     const existing = index.get(key);
-    const dutch = origin.nl ? { nameOriginNl: origin.nl } : {};
+    const more = {
+      ...(origin.nl ? { nameOriginNl: origin.nl } : {}),
+      ...(origin.line ? { nameLine: origin.line } : {}),
+      ...(origin.lineNl ? { nameLineNl: origin.lineNl } : {}),
+    };
     index.set(key, existing
-      ? { ...existing, nameOrigin: origin.en, ...dutch }
-      : { name: origin.name, type, nameOrigin: origin.en, ...dutch });
+      ? { ...existing, nameOrigin: origin.en, ...more }
+      : { name: origin.name, type, nameOrigin: origin.en, ...more });
   }
   // The register describes 235 of 300 named bridges against 203 with an
   // origin, so a bridge card can stand on it alone.
@@ -161,6 +173,58 @@ export function streetCardWithRotatedFact(
   };
 }
 
+/**
+ * A street or bridge card whose name is explained AND whose place has stories.
+ *
+ * The origin used to lead every time, and the story followed only in the long
+ * text, if it still fitted: the Berlagebrug said who Berlage was on every
+ * visit (1,140 of the city's 1,273 streets, waters and bridges with stories,
+ * 26 Dec 2026). The origin now takes a turn like any story: first of all,
+ * because it makes the name stick, and again once every story has been told
+ * more recently than the origin was.
+ *
+ * A story about the person the street is named after explains the name too, and
+ * better than the register's record of offices ("man of letters, one of the
+ * leading figures of the 'Réveil'"): those come first, the origin after them.
+ * So does any story its editor found better than the name's line (`beforeName`).
+ */
+export function originTurn(
+  noticeId: string,
+  entry: Pick<StreetKnowledgeEntry, 'nameOrigin'>,
+  rotation: RotationState,
+  story: FactChoice,
+): ToldSentence | null {
+  const text = (entry.nameOrigin || '').trim();
+  if (!text) return null;
+  const key = factKey(noticeId, { text });
+  const toldAt = rotation.history[key];
+  // A ranked story was compared with the name's line; for the others, one about the namesake goes first.
+  const first = story.fact.rank === undefined ? story.fact.namesake : story.fact.beforeName;
+  const due = toldAt === undefined ? !first || story.repeat : (story.repeat && toldAt < rotation.history[story.key]);
+  return due ? { key, fact: { kind: 'naming' } } : null;
+}
+
+/**
+ * The same card on a story's turn. The story comes before the article's opening
+ * line: the card shows about four lines, and the opening ("A bascule bridge
+ * designed by…") pushed the story behind "Read more". The register line
+ * follows; the origin waits in the opened card, where it is its own paragraph.
+ */
+export function streetCardLedByStory(
+  entry: Pick<StreetKnowledgeEntry, 'nameOrigin' | 'nameOriginNl' | 'structureFact'>,
+  story: string,
+  rotated: RotatedCardText,
+): RotatedCardText {
+  const origin = (originOf(entry) || '').trim();
+  const fact = (entry.structureFact || '').trim();
+  return {
+    detail: story,
+    longDetail: [story, fact].filter(Boolean).join(' '),
+    factTexts: [story, ...rotated.factTexts.filter(text => text !== story), origin, fact].filter(Boolean),
+    factKind: rotated.factKind,
+  };
+}
+
 function structureLessCardText(entry: Pick<StreetKnowledgeEntry, 'nameOrigin' | 'nameOriginNl' | 'wikipediaExtract'>): { detail: string; longDetail: string } {
   const origin = sentencesOf(originOf(entry) || '');
   const extract = sentencesOf(entry.wikipediaExtract || '');
@@ -210,4 +274,25 @@ export function shouldOfferStreetKnowledge(input: StreetKnowledgeOfferInput): bo
   if (input.quizOpen) return false;
   if (input.landmarkCardOpen && !input.replaceOpenCard) return false;
   return true;
+}
+
+/**
+ * What is known of a name besides why it is called that, or undefined. The quay often has only its name's origin while
+ * the canal beside it has the article (Prinsengracht).
+ */
+export function beyondOrigin(
+  index: RouteKnowledgeIndex,
+  name: string,
+  type: RouteKnowledgeType,
+  normalise: (name: string) => string,
+  hasStories: (id: string) => boolean = () => false,
+): StreetKnowledgeEntry | undefined {
+  const types: RouteKnowledgeType[] = type === 'bridge' ? ['bridge'] : type === 'street' ? ['street', 'water'] : ['water', 'street'];
+  const key = normalise(name);
+  for (const kind of types) {
+    const known = index.get(`${kind}:${key}`), id = routeCardId(known, kind, key);
+    // Stories are kept under the card's id, also where the extract gives the name none.
+    if (known && (known.wikipediaExtract || known.structureFact || hasStories(id))) return { ...known, id, nameOrigin: undefined, nameOriginNl: undefined };
+  }
+  return undefined;
 }

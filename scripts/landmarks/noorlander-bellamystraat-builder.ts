@@ -15,15 +15,17 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {Front, outline, rect, roof, type Hole, type P2} from './masonry-front-kit';
 
-const EAVE = 13.1, TOP = 15.45, COURT = 12.2, SLOPE = 2.6, COURT_SLOPE = 3.3, RECESS = 0.14;
+export const EAVE = 13.1, TOP = 15.45, SLOPE = 2.6;
+const COURT = 12.2, COURT_SLOPE = 3.3, RECESS = 0.14;
 /** Sill and head per storey, pavement to third floor. */
-const ROWS: P2[] = [[0.8, 2.75], [3.8, 5.8], [6.8, 8.85], [9.85, 11.9]];
+export const ROWS: P2[] = [[0.8, 2.75], [3.8, 5.8], [6.8, 8.85], [9.85, 11.9]];
 
-/** One street front. `gables`: apex positions; `flush`: spans that stay in the front plane although they carry no gable. */
-interface Row {
-  a: P2; e: P2; gables: number[]; flush: P2[]; big: number[]; small: number[]; pairs: number[]; doors: number[]; dormers: number[]; hoists: number[]; pipes: number[];
+/** One street front. `gables`: apex positions; `flush`: spans that stay in the front plane although they carry no gable; `rise`: eaves this much
+ * higher (a front without gables); `over`: how far the eaves run past each end (0.55). */
+export interface Row {
+  a: P2; e: P2; gables: number[]; flush: P2[]; big: number[]; small: number[]; pairs: number[]; doors: number[]; dormers: number[]; hoists: number[]; pipes: number[]; rise?: number; over?: P2;
 }
-const HALF = 1.92;
+export const HALF = 1.92;
 
 const A: P2 = [46.97, -19.83], B: P2 = [38.9, -40.51], C: P2 = [7.17, -26.41], C2: P2 = [8.21, -24.14], D: P2 = [-28.34, -7.96], E: P2 = [-41.52, 16.41];
 const ROWS_OF: Row[] = [
@@ -39,14 +41,14 @@ const COURT_LINE: P2[] = [[-33.6, 20.22], [-23.12, 0.82], [-21.76, -1.68], [-13.
 
 const cross = (p: P2, u: P2, q: P2, v: P2): P2 => { const d = u[0] * v[1] - u[1] * v[0], s = ((q[0] - p[0]) * v[1] - (q[1] - p[1]) * v[0]) / d; return [p[0] + u[0] * s, p[1] + u[1] * s]; };
 /** A line moved `d` to its inner side (its right hand is outside), its ends kept on the end walls `first` and `last`. */
-function inset(line: P2[], d: number, first: P2, last: P2): P2[] {
+export function inset(line: P2[], d: number, first: P2, last: P2): P2[] {
   const seg = line.slice(1).map((q, i) => { const p = line[i], L = Math.hypot(q[0] - p[0], q[1] - p[1]), u: P2 = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]; return {p: [p[0] + u[1] * d, p[1] - u[0] * d] as P2, u}; });
   const dir = (p: P2, q: P2): P2 => [q[0] - p[0], q[1] - p[1]];
   return line.map((p, i) => i === 0 ? cross(seg[0].p, seg[0].u, p, dir(p, first)) : i === line.length - 1 ? cross(seg[i - 1].p, seg[i - 1].u, p, dir(p, last)) : cross(seg[i - 1].p, seg[i - 1].u, seg[i].p, seg[i].u));
 }
 
 /** A sash window: small panes over one sheet of glass, dark brick sill and a header course. */
-function sash(f: Front, h: Hole, o: number, plain = false) {
+export function sash(f: Front, h: Hole, o: number, plain = false) {
   const z = o - 0.2, l = h.t - h.w / 2, r = h.t + h.w / 2, big = h.y1 - h.y0 > 1.6, mid = big ? h.y0 + (h.y1 - h.y0) * 0.45 : h.y0;
   f.glaze(h, {frame: 'frame', depth: 0.2, lights: 1, transoms: big ? [mid] : [], bar: 0.09}, o);
   if (plain) return;
@@ -71,10 +73,10 @@ function entrance(f: Front, h: Hole, n: number, o: number) {
   f.box(l - 0.1, r + 0.1, h.y1, h.y1 + 0.2, o, o + 0.035, 'greyBrick');
 }
 /** The street slope's height at depth `d` behind the front. */
-const slopeAt = (d: number) => EAVE + (TOP - EAVE) * d / SLOPE;
+export const slopeAt = (d: number) => EAVE + (TOP - EAVE) * d / SLOPE;
 
-function dormer(f: Front, t: number, w: number, hoist: boolean) {
-  const d = 0.45, y0 = slopeAt(d) - 0.08, y1 = 14.82, back = (y1 - EAVE) * SLOPE / (TOP - EAVE), n = hoist ? 2 : 1;
+export function dormer(f: Front, t: number, w: number, hoist: boolean, rise = 0) {
+  const d = 0.45, y0 = slopeAt(d) + rise - 0.08, y1 = 14.82 + rise, back = (y1 - rise - EAVE) * SLOPE / (TOP - EAVE), n = hoist ? 2 : 1;
   const lights: Hole[] = Array.from({length: n}, (_, i) => ({t: t + (i - (n - 1) / 2) * 0.62, w: hoist ? 0.52 : w - 0.4, y0: y0 + 0.22, y1: y1 - 0.12}));
   f.wall(rect(t - w / 2, t + w / 2, y0, y1), lights, 'stone', -d, 0.12);
   for (const h of lights) f.glaze(h, {frame: 'frame', depth: 0.12, lights: hoist ? 1 : 2, transoms: [h.y0 + (h.y1 - h.y0) * 0.6], bar: 0.05}, -d);
@@ -83,7 +85,8 @@ function dormer(f: Front, t: number, w: number, hoist: boolean) {
   if (hoist) f.box(t - 0.06, t + 0.06, y1 - 0.02, y1 + 0.12, -d + 0.1, 1.35, 'pink');
 }
 
-function streetFront(b: BuildingTools, r: Row) {
+export function streetFront(b: BuildingTools, r: Row) {
+  const up0 = r.rise ?? 0, eave = EAVE + up0, over = r.over ?? [0.55, 0.55];
   const f = new Front(b, r.a, r.e), L = f.len, gab = r.gables.map(g => [Math.max(0, g - HALF), Math.min(L, g + HALF)] as P2);
   // neighbours closer than 0.4 m share their edge
   gab.forEach((g, i) => { if (i && g[0] - gab[i - 1][1] < 0.4) { const m = (g[0] + gab[i - 1][1]) / 2; g[0] = m; gab[i - 1][1] = m; } });
@@ -94,12 +97,12 @@ function streetFront(b: BuildingTools, r: Row) {
   const lights: Hole[] = r.small.flatMap(t => ROWS.slice(1).map(([, y1]) => ({t, w: 0.98, y0: y1 - 1.05, y1})));
   const attic: Hole[] = r.gables.map(t => ({t, w: 1.05, y0: 12.95, y1: 14.35}));
   // bays between the gables stand back from the first floor up
-  const bays = edges.flatMap(([p, q]) => { let cut: P2[] = [[p, q]]; for (const [u, v] of r.flush) cut = cut.flatMap(([x, y]) => [[x, Math.min(y, u)], [Math.max(x, v), y]].filter(([s, e]) => e - s > 0.5) as P2[]); return cut; }).map(([p, q]) => ({t: (p + q) / 2, w: q - p - 0.08, y0: 3.35, y1: 12.45}) as Hole);
+  const bays = edges.flatMap(([p, q]) => { let cut: P2[] = [[p, q]]; for (const [u, v] of r.flush) cut = cut.flatMap(([x, y]) => [[x, Math.min(y, u)], [Math.max(x, v), y]].filter(([s, e]) => e - s > 0.5) as P2[]); return cut; }).map(([p, q]) => ({t: (p + q) / 2, w: q - p - 0.08, y0: 3.35, y1: 12.45 + up0}) as Hole);
   const bayOf = (h: Hole) => bays.find(z => Math.abs(z.t - h.t) < z.w / 2 && h.y0 > 3), up = [...wins, ...lights];
   const ring: P2[] = [[0, 0], [L, 0]]; // up the right end, then back along the eaves and over the gables
-  ring.push([L, EAVE]);
+  ring.push([L, eave]);
   for (let i = gab.length - 1; i >= 0; i--) { const [p, q] = gab[i], g = r.gables[i]; ring.push([q, EAVE], [q, 13.75], [g + 0.12, 15.62], [g - 0.12, 15.62], [p, 13.75], [p, EAVE]); }
-  ring.push([0, EAVE]);
+  ring.push([0, eave]);
   const clean = ring.filter((p, i) => { const q = ring[(i + 1) % ring.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3; });
   f.wall(clean, [...bays.map(z => z), ...up.filter(h => !bayOf(h)), ...attic, ...doors.map(d => d.h)], 'brick', 0, RECESS);
   for (const z of bays) f.wall(outline(z), up.filter(h => bayOf(h) === z), 'brick', -RECESS, 0.2);
@@ -118,10 +121,10 @@ function streetFront(b: BuildingTools, r: Row) {
   let s = 0; for (const d of [...doors].sort((p, q) => p.h.t - q.h.t)) { f.band(s, d.h.t - d.h.w / 2, 0, 0.42, 0.05, 'greyBrick'); s = d.h.t + d.h.w / 2; } f.band(s, L, 0, 0.42, 0.05, 'greyBrick');
   // boxed eaves on brackets, with the foot of the tiles over it
   for (const [p, q] of edges) {
-    const a = p < 0.01 ? -0.55 : p + 0.02, e = q > L - 0.01 ? L + 0.55 : q - 0.02;
-    f.box(a, e, 12.72, 13.05, -0.3, 0.62, 'stone'); f.box(a, e, 13.05, 13.13, -0.3, 0.7, 'stone');
-    const n = Math.max(1, Math.round((e - a) / 0.75)); for (let i = 0; i <= n; i++) { const t = a + 0.1 + (e - a - 0.2) * i / n; if (t > 0 && t < L) f.box(t - 0.05, t + 0.05, 12.5, 12.72, 0, 0.5, 'stone'); }
-    f.dentils(p + 0.1, q - 0.1, 12.2, 12.4, 0.5, 0.5, 0.06, 'greyBrick');
+    const a = p < 0.01 ? -over[0] : p + 0.02, e = q > L - 0.01 ? L + over[1] : q - 0.02;
+    f.box(a, e, 12.72 + up0, 13.05 + up0, -0.3, 0.62, 'stone'); f.box(a, e, 13.05 + up0, 13.13 + up0, -0.3, 0.7, 'stone');
+    const n = Math.max(1, Math.round((e - a) / 0.75)); for (let i = 0; i <= n; i++) { const t = a + 0.1 + (e - a - 0.2) * i / n; if (t > 0 && t < L) f.box(t - 0.05, t + 0.05, 12.5 + up0, 12.72 + up0, 0, 0.5, 'stone'); }
+    f.dentils(p + 0.1, q - 0.1, 12.2 + up0, 12.4 + up0, 0.5, 0.5, 0.06, 'greyBrick');
   }
   // gables: stone-coped rakes, shoulder blocks, saddle roof into the slope, hoisting beam
   r.gables.forEach((g, i) => {
@@ -135,9 +138,9 @@ function streetFront(b: BuildingTools, r: Row) {
     }
     f.box(g - 0.06, g + 0.06, 14.85, 15.0, 0, 1.5, 'pink'); f.box(g - 0.16, g + 0.16, 15.6, 15.86, -0.25, 0.1, 'greyBrick');
   });
-  for (const t of r.dormers) dormer(f, t, 1.08, false);
-  for (const t of r.hoists) dormer(f, t, 1.5, true);
-  for (const t of r.pipes) { f.column(t, 0.1, 0.1, 12.75, 0.055, 'pink', 6); }
+  for (const t of r.dormers) dormer(f, t, 1.08, false, up0);
+  for (const t of r.hoists) dormer(f, t, 1.5, true, up0);
+  for (const t of r.pipes) { f.column(t, 0.1, 0.1, 12.75 + up0, 0.055, 'pink', 6); }
 }
 
 export function buildNoorlanderBellamy(b: BuildingTools) {
@@ -175,6 +178,6 @@ export function buildNoorlanderBellamy(b: BuildingTools) {
 }
 
 /** The flat deck over a plan ring, facing up. */
-function flat(ring: P2[]) {
+export function flat(ring: P2[]) {
   const s = new T.Shape(ring.map(([x, z]) => new T.Vector2(x, -z))); return new T.ShapeGeometry(s).rotateX(-Math.PI / 2).translate(0, TOP, 0);
 }

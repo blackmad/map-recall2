@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { setHiddenSelect, settleWorld, useEngine } from './helpers';
+import { setHiddenSelect, settleWorld, useEngine, withoutPainting } from './helpers';
 
 // Lane F7 (2026-11-13 feedback round, theme 9): the streaming / loading notes, pinned at their poses in the players'
 // world (compiled cells, `?engine=own`, storybook look as the notes were sent). Poses are the notes' player x/y/angle
@@ -31,7 +31,10 @@ async function tierGrid(page: Page): Promise<string> {
     let out = '';
     for (const ahead of [0, 50, 100, 200, 300, 450]) for (const side of [-80, -40, 40, 80]) {
       const q = ll(p.x + (fx * ahead - fy * side) * ppm, p.y + (fy * ahead + fx * side) * ppm);
-      out += (tb?.tierAt?.(q[0], q[1])?.owner ?? 'none')[0];
+      const owner = tb?.tierAt?.(q[0], q[1])?.owner ?? 'none';
+      // tierAt knows the houses built in the page; the compiled world's square (b) draws the same houses, and is back first.
+      const cell = owner === 'none' && tb?.bakedEntries?.get(g.vectorMap._ownGround?.cellKeyAt(q));
+      out += cell?.mesh?.visible && cell.ranges?.size ? 'b' : owner[0];
     }
     return out;
   });
@@ -71,7 +74,7 @@ test.describe('streaming gaps (F7)', () => {
       ext.loseContext(); await new Promise(r => setTimeout(r, 1000)); ext.restoreContext(); return true;
     });
     test.skip(!lost, 'no WEBGL_lose_context');
-    await expect.poll(async () => { await park(page, N46); return (await tierGrid(page)).includes('n') ? 'gap' : (await groundCovers(page)) ? 'ok' : 'no ground'; }, { timeout: 20_000, intervals: [500] }).toBe('ok');
+    await withoutPainting(page, () => expect.poll(async () => { await park(page, N46); return (await tierGrid(page)).includes('n') ? 'gap' : (await groundCovers(page)) ? 'ok' : 'no ground'; }, { timeout: 20_000, intervals: [500] }).toBe('ok'));
     const events = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.host.contextEvents);
     expect(events).toEqual({ lost: 1, restored: 1 });
   });

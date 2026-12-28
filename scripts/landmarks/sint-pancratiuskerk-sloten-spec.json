@@ -1,0 +1,38 @@
+{
+ "id": "sint-pancratiuskerk-sloten",
+ "name": "Sint-Pancratiuskerk Sloten",
+ "heightMetres": 36.5,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1901,
+ "surveyedSource": "BAG pand 0363100012165936 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012165936 Sint-Pancratiuskerk; 0363100012186706 choir; 0363100012186705 sacristy (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#5e544b",
+  "greyBrick": "#74574a",
+  "dark": "#2c2d2e",
+  "stone": "#a09d92",
+  "glass": "#39423f",
+  "frame": "#525a58",
+  "slate": "#54595e",
+  "copper": "#62686b",
+  "pink": "#a7a89f",
+  "bronze": "#3d332c",
+  "ochre": "#a88a3c"
+ },
+ "attribution": {
+  "title": "Sint-Pancratiuskerk Sloten",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "extraSuppressOsmIds": ["tower:NL.IMBAG.Pand.0363100012165936"],
+ "zeroAt": [
+  4.799723,
+  52.34162
+ ]
+}

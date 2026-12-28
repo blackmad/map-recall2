@@ -22,6 +22,7 @@ import { activeViewPriority, viewRank } from '../engine/viewPriority.js';
 import { aheadRank } from '../streamingLookAhead.js';
 import { cellBounds, parseCellKey } from './cellGrid.js';
 import { poolWorkerUrl, sharedWorkerPool, type WorkerPool } from '../engine/workerPool.js';
+import { isTouchPointer } from '../engine/startSettle.js';
 import type { LngLat } from '../streamingLookAhead.js';
 
 /** The cell rank under view priority (engine/viewPriority.ts), or null: rank from the rider. */
@@ -337,6 +338,14 @@ export function worldResidentCells(search: string = typeof location !== 'undefin
   return WORLD_RESIDENT_CELLS;
 }
 
+/** How long the workers must have had nothing to read before they drop their cells. */
+export const CELL_REST_MS = 2500;
+/** `?cellRest=0|1`; without it, touch devices only. */
+export function cellRestFlag(search: string = typeof location !== 'undefined' ? location.search : '', touch = isTouchPointer()): boolean {
+  const raw = new URLSearchParams(search).get('cellRest');
+  return raw === '0' ? false : raw === '1' ? true : touch;
+}
+
 /** One cell's share of a z14 tile: tile ordinals, raw features and the baked styled copy (null: the raw is styled). */
 export type TilePart = { ordinals: number[]; raw: WorldFeature[]; styled: (WorldFeature | null)[] };
 /** A tile from its parts, in ordinal order (the default path's adopted order); throws on an ordinal held twice. */
@@ -397,7 +406,33 @@ export class WorldCellClient {
     try { return new URL(this.baseUrl, typeof location !== 'undefined' ? location.href : undefined).href; } catch { return this.baseUrl; }
   }
 
+  /**
+   * On a touch device the workers drop their decoded cells once nothing has been asked for a while: 30 of the building
+   * worker's 65 MB, 28 s into a phone-sized ride (2026-12-26). The page holds the buildings; a tile that needs such a
+   * cell again reads it from the browser's cache. The queue still counts them as read, or it would read them all ahead
+   * again. `?cellRest=0` keeps them.
+   */
+  private restTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Times the workers let go of their cells (diagnostics). */
+  rests = 0;
+  private readonly restOn = cellRestFlag();
+  private restSoon(): void {
+    if (!this.restOn) return;
+    if (this.restTimer) clearTimeout(this.restTimer);
+    this.restTimer = setTimeout(() => {
+      this.restTimer = null;
+      const pool = this.pool;
+      if (!pool || this.pending.size || this.pendingFar.size || this.pendingShell.size || this.queue.queued || this.queue.running) return;
+      const byWorker = new Map<number, string[]>();
+      for (const k of this.queue.residentKeys) { const w = affinity(k, pool.size); let l = byWorker.get(w); if (!l) byWorker.set(w, l = []); l.push(k); }
+      if (!byWorker.size) return;
+      for (const [w, cells] of byWorker) pool.post(w, { kind: 'world-evict', cells } satisfies WorldRequest);
+      this.rests++;
+    }, CELL_REST_MS);
+  }
+
   private receive(reply: WorldReply): void {
+    this.restSoon();
     const far = this.pendingFar.get(reply.id);
     if (far) { this.pendingFar.delete(reply.id); if (reply.kind === 'world-far') far.resolve(reply.far); else if (reply.kind === 'world-error') far.reject(Error(reply.message)); return; }
     if (reply.kind === 'world-far') return;
@@ -586,7 +621,7 @@ export class WorldCellClient {
   }
 
   /** Leave the shared pool (it stays up for the other layers); in-flight replies are then ignored. */
-  dispose(): void { this.unsubscribe?.(); this.unsubscribe = null; this.pool = null; }
+  dispose(): void { if (this.restTimer) clearTimeout(this.restTimer); this.restTimer = null; this.unsubscribe?.(); this.unsubscribe = null; this.pool = null; }
 }
 
 /** String value → its one shared copy (`internStrings`). */

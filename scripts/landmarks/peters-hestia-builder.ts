@@ -51,7 +51,7 @@ const near = (e: Run, x: number, z: number, tol = 1.5) => Math.hypot((e.a[0] + e
  * bay from..to, `d` deep, its left corner canted `c` at 45 degrees and glazed (Z:from:to:c:d; it draws its own door and stair light).
  * SB and XB: S's and X's span as an open retail bay (live retail, 2D sweep 2026-12-18; S keeps its transom grid).
  */
-type Layout = {x: number; z: number; off?: number; teeth?: boolean; rows: Row[]; ground: Row; band?: Row; attic?: Row; els: string;
+type Layout = {x: number; z: number; off?: number; teeth?: boolean; rows: Row[]; ground: Row; /** head of the red gates where measured doors stand over them; absent: as high as the ground row */ gates?: number; band?: Row; attic?: Row; els: string;
   /** The glazed band cantilevers this far out of the wall as a box with canted ends (absent: the band is drawn in the wall). */
   cantilever?: number};
 
@@ -89,10 +89,10 @@ const LAYOUTS: Layout[] = [
       + 'L:7.35:1.0 K:2.7:6.3 K:7.0:9.7 K:22.0:24.6 B:0.1:5.9 B:8.5:19.4 B:22.6:32.9 Y:23.3:2.5 Z:19.1:22.0:0.6:1.1'})),
   /** peters-eosstraat run 3, the corner tower on the Hestiastraat (w21-257, recording_2025-07-30_05-50-45_00097): one column of
    * windows over a round-arched red gate, to 18.4 m. */
-  {x: -10.65, z: -41.35, rows: [[4.6, 6.3], [7.7, 9.4], [10.8, 12.5], [13.9, 15.3]], ground: [0.1, 3.0], els: 'W:2.3:1.0 R:2.3:2.0'},
+  {x: -10.65, z: -41.35, rows: [[4.6, 6.3], [7.7, 9.4], [10.8, 12.5], [13.9, 15.3]], ground: [0.1, 3.0], gates: 2.25, els: 'W:2.3:1.0 R:2.3:2.0'},
   /** peters-eosstraat run 2, the Hestiastraat north of the tower's block (w12-258, recording_2025-07-30_05-50-45_00096): red storage
    * doors under a white concrete ledge, an open stair. */
-  {x: -10.15, z: -34.65, rows: [[4.6, 6.4], [7.7, 9.5]], ground: [0.2, 2.7], els: 'R:1.4:1.8 R:3.7:1.8 P:6.2:1.2 W:1.4:1.6 W:3.7:1.6 W:6.6:1.6 E:0.1:8.1'},
+  {x: -10.15, z: -34.65, rows: [[4.6, 6.4], [7.7, 9.5]], ground: [0.2, 2.7], gates: 2.25, els: 'R:1.4:1.8 R:3.7:1.8 P:6.2:1.2 W:1.4:1.6 W:3.7:1.6 W:6.6:1.6 E:0.1:8.1'},
   /** peters-hesperiden run 16, the Hestiastraat's south leg facing north (recording_2025-07-30_05-50-45_00308 and the 2024 alt): two
    * red doors, a white grilled stair light over the portiek. */
   {x: -16.4, z: 0.6, rows: [[4.6, 6.3], [7.7, 9.4]], ground: [1.1, 2.9], els: 'R:4.5:1.7 R:6.8:1.7 P:9.3:1.2 L:9.3:0.9 G:2.0:1.4 G:12.2:1.6 W:2.0:1.4 W:4.5:1.6 W:6.8:1.6 W:12.2:1.6'},
@@ -101,7 +101,7 @@ const LAYOUTS: Layout[] = [
 /** The openings of a run from its layout (s on the run: crop s - off). */
 function layoutWins(L: Layout) {
   const wins: Win[] = [], chains: number[] = [], bands: [number, number][] = [], oriels: [number, number][] = [], canopies: [number, number][] = [];
-  const ledges: [number, number][] = [], arches: [number, number][] = [], bays: [number, number][] = [], canopyBays: [number, number][] = [];
+  const ledges: [number, number][] = [], bays: [number, number][] = [], canopyBays: [number, number][] = [];
   const recesses: Recess[] = [];
   const off = L.off ?? 0;
   for (const tok of L.els.split(/\s+/).filter(Boolean)) {
@@ -139,9 +139,9 @@ function layoutWins(L: Layout) {
     else if (k === 'V') bays.push([s, w]);
     else if (k === 'Y') canopyBays.push([s, w]);
     else if (k === 'E') ledges.push([s, Number(c) - off]);
-    else if (k === 'R') { wins.push({s, w, y: [0.12, L.ground[1]], o: {depth: 0.22, edge: 0.08, frame: 'frame', back: 'red', cols: w > 1.2 ? 2 : 1, bar: 0.08}}); if (w >= 1.9) arches.push([s, w]); }
+    else if (k === 'R') { wins.push({s, w, y: [0.12, L.gates ?? L.ground[1]], o: {depth: 0.22, edge: 0.08, frame: 'frame', back: 'red', cols: w > 1.2 ? 2 : 1, bar: 0.08}}); }
   }
-  return {wins, chains, bands, oriels, canopies, ledges, arches, bays, canopyBays, recesses};
+  return {wins, chains, bands, oriels, canopies, ledges, bays, canopyBays, recesses};
 }
 
 type Recess = {s0: number; s1: number; c: number; d: number};
@@ -219,7 +219,7 @@ const style = (tag: string, raw: unknown): Style => {
 
 /** Ledges, caps, railing and toothed pilaster strips of an explicit front. */
 function decorLayout(b: BuildingTools, F: FR, L: Layout, top: number) {
-  const {chains, bands, oriels, canopies, ledges, arches, bays, canopyBays, recesses} = layoutWins(L);
+  const {chains, bands, oriels, canopies, ledges, bays, canopyBays, recesses} = layoutWins(L);
   const on = (s: number) => s > 0.05 && s < F.len - 0.05;
   for (const z of recesses) if (on(z.s0) && on(z.s1)) recessOn(b, F, z, L);
   // the grey concrete ledge over the shop storey (w01-89: 3.85-4.15 m, 0.3 m out)
@@ -254,11 +254,6 @@ function decorLayout(b: BuildingTools, F: FR, L: Layout, top: number) {
   if (L.teeth) for (const w of layoutWins(L).wins) if (w.w < 1.0 && w.y[0] > 3.5 && on(w.s - 0.6) && on(w.s + 0.6)) for (const sg of [-1, 1]) for (const y of [w.y[0] - 0.12, w.y[1] - 0.06]) slab(b, F.f, w.s + sg * (w.w / 2 + 0.08), y, 0.16, 0.18, 0.1, 'frame');
   // the white concrete ledge over the Hestiastraat's ground storey (w12-258: 3.2-3.45 m, 0.35 m out)
   for (const [s0, s1] of ledges) longBand(b, F, Math.max(0.1, s0), Math.min(F.len - 0.1, s1), 3.2, 3.45, 0.35, 'frame');
-  // the round-arched gate (w21-257): a red half disc over the doors and a brick arch ring round it
-  for (const [s, w] of arches) {
-    put(b, F.f, halfDisc(w / 2, 0.06), s, L.ground[1], 0.005, 'red');
-    put(b, F.f, halfRing(w / 2, w / 2 + 0.25, 0.08), s, L.ground[1], 0, 'greyBrick');
-  }
   // the stack of canted oriels on the stair tower beside the Amstelveenseweg jog (w04-79: brick body 4.4-13.0 m, cream-framed
   // lights on three storeys, 0.6 m out)
   for (const [s, w] of bays) if (on(s - w / 2) && on(s + w / 2)) cantedBayOn(b, F.f, {
@@ -292,15 +287,6 @@ function cantileverBand(b: BuildingTools, F: FR, band: Row, a: number, c: number
     bands: [{y: band[0] - 0.3, h: 0.22, d: 0.03, colour: 'frame'}, {y: band[1] + 0.12, h: 0.14, d: 0.08, colour: 'slate'}],
     colours: {wall: 'frame', trim: 'frame', glass: 'glass', frame: 'frame'},
   });
-}
-
-/** A half disc (radius r) standing in the wall plane, `depth` thick. */
-const halfDisc = (r: number, depth: number) => new T.ExtrudeGeometry(new T.Shape(Array.from({length: 13}, (_, k) => new T.Vector2(r * Math.cos(Math.PI * k / 12), r * Math.sin(Math.PI * k / 12)))), {depth, bevelEnabled: false, curveSegments: 1});
-/** A half ring (radii r0..r1) standing in the wall plane, `depth` proud. */
-function halfRing(r0: number, r1: number, depth: number): T.BufferGeometry {
-  const pts = [...Array.from({length: 13}, (_, k) => new T.Vector2(r1 * Math.cos(Math.PI * k / 12), r1 * Math.sin(Math.PI * k / 12))),
-    ...Array.from({length: 13}, (_, k) => new T.Vector2(r0 * Math.cos(Math.PI * (12 - k) / 12), r0 * Math.sin(Math.PI * (12 - k) / 12)))];
-  return new T.ExtrudeGeometry(new T.Shape(pts), {depth, bevelEnabled: false, curveSegments: 1});
 }
 
 const make = (tag: string, raw: unknown) => (_w: number, _d: number, b: BuildingTools) => {

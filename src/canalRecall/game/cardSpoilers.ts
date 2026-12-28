@@ -63,7 +63,7 @@ export function screenCardText<T extends CardText>(card: T, names: readonly stri
   if (!names.length) return card;
   const mask = (text: string | undefined, fallback: string): string | undefined =>
     text && textSpoils(text, names) ? maskSpoiledName(text, names, fallback) : text;
-  const name = mask(card.name, '…');
+  const name = mask(card.name, '? ? ?');
   const detail = mask(card.detail, '');
   const longDetail = mask(card.longDetail, '');
   if (name === card.name && detail === card.detail && longDetail === card.longDetail) return card;

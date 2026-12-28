@@ -49,14 +49,12 @@ function set(m: KitMesh, x: number, y: number, z: number, c: Paint): void {
   for (const s of [-1, 1]) { m.tube([[x + s * 0.085, y, z - 0.03], [x + s * 0.06, y + 0.012, z - 0.09]], 0.005, c, { seg: 3 }); m.ball(x + s * 0.047, y + 0.008, z - 0.12, 0.045, c, { sy: 0.6, sz: 0.8 }); }
   m.box(x - 0.1, x + 0.1, y - 0.004, y + 0.006, z - 0.155, z - 0.14, c); m.box(x - 0.09, x + 0.09, y - 0.006, y + 0.01, z - 0.235, z - 0.2, c, { r: 0.004 }); m.box(x - 0.035, x + 0.035, y - 0.006, y + 0.01, z - 0.285, z - 0.23, c, { r: 0.004 });
 }
-/** A dressmaker's bust on a turned stand, in a camisole. */
+/** A dressmaker's form on a turned stand: a satin body or a short slip. */
 const bust = (v: string, i: number): Module => mod(`bust-${v}`, 'window', 0.6, 0.5, 1.5, lod => {
-  const m = new KitMesh(lod), n = [18, 9, 5][lod], el = (z: number, w: number, d: number, y = 0) => Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2; return [Math.cos(a) * w, 0.25 + y + Math.sin(a) * d, z] as [number, number, number]; });
-  m.lathe(0, 0.25, [[0.16, 0], [0.15, 0.03], [0.03, 0.06], [0.022, 0.4], [0.035, 0.48], [0.018, 0.56], [0.02, 0.78]], WOOD);
-  m.loft([el(0.76, 0.13, 0.1), el(0.84, 0.165, 0.112), el(0.93, 0.15, 0.102)], i ? g(3) : ACC); m.loft([el(0.93, 0.15, 0.102), el(1.03, 0.112, 0.085)], SKIN, { cap0: false, cap1: false });
-  m.loft([el(1.03, 0.114, 0.087), el(1.14, 0.135, 0.112, 0.014), el(1.2, 0.142, 0.105, 0.012), el(1.25, 0.146, 0.088)], i ? g(3) : ACC, { cap0: false, cap1: false }); m.loft([el(1.25, 0.146, 0.086), el(1.32, 0.15, 0.072), el(1.36, 0.07, 0.05), el(1.42, 0.048, 0.044)], SKIN, { cap0: false });
-  for (const s of [-1, 1]) { m.ball(s * 0.062, 0.32, 1.17, 0.062, i ? g(3) : ACC, { sy: 0.75 }); if (lod < 2) m.tube([[s * 0.075, 0.345, 1.21], [s * 0.095, 0.29, 1.34], [s * 0.08, 0.2, 1.27]], 0.007, i ? g(3) : ACC, { seg: 4 }); }
-  if (i) { m.loft([el(1.03, 0.118, 0.09), el(0.62, 0.215, 0.16)].reverse(), g(5), { cap0: false, cap1: false }); } m.ball(0, 0.25, 1.44, 0.03, BRASS); return m;
+  const m = new KitMesh(lod), n = [22, 11, 6][lod], el = (z: number, w: number, d: number, fold = 0) => Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2, q = 1 + (lod ? 0 : fold * Math.cos(a * 11)); return [Math.cos(a) * w * q, 0.25 + Math.sin(a) * d * q, z] as [number, number, number]; }), silk = i ? g(3, { gloss: true }) : paint(3, { gloss: true });
+  m.lathe(0, 0.25, [[0.16, 0], [0.15, 0.03], [0.03, 0.06], [0.022, 0.4], [0.02, 0.8]], WOOD); m.loft([el(1.2, 0.15, 0.1), el(1.31, 0.165, 0.085), el(1.35, 0.1, 0.062), el(1.39, 0.05, 0.046), el(1.46, 0.046, 0.044)], SKIN, { cap0: false }); m.ball(0, 0.25, 1.475, 0.03, BRASS);
+  // One in a short slip, one in a body that ends at the hip.
+  m.loft([...(i ? [el(0.66, 0.205, 0.16, 0.05)] : [el(0.76, 0.11, 0.09), el(0.8, 0.165, 0.118)]), el(0.88, 0.176, 0.126, i ? 0.02 : 0), el(1.02, 0.122, 0.096), el(1.14, 0.146, 0.114), el(1.24, 0.156, 0.103), el(1.27, 0.152, 0.092)], silk, { cap0: !i, cap1: false }); m.loft([el(1.0, 0.126, 0.1), el(1.035, 0.126, 0.1)], i ? ACC2 : CREAM, { cap0: false, cap1: false }); return m;
 });
 
 export const WEAR: Module[] = [
@@ -112,15 +110,21 @@ export const WEAR: Module[] = [
   }),
   child('a', 0), child('b', 1), child('c', 2),
   mod('lingerie-wall', 'wall', 1.2, 0.34, 2.3, lod => {
-    const m = new KitMesh(lod), roll = dice(8); backPanel(m, 1.2, 2.3, SOFT); for (let r = 0; r < 4; r++) { const z = 0.98 + r * 0.38; m.tube([[-0.55, 0.13, z], [0.55, 0.13, z]], 0.008, BRASS, { seg: 4 }); for (let i = 0; i < 5; i++) set(m, -0.44 + i * 0.22, 0.14, z, g(Math.floor((i + r * 2) / 2))); }
+    const m = new KitMesh(lod), roll = dice(8); backPanel(m, 1.2, 2.3, SOFT); for (let r = 0; r < 3; r++) { const z = 1.16 + r * 0.5; m.tube([[-0.55, 0.13, z], [0.55, 0.13, z]], 0.01, BRASS, { seg: 4 }); m.rect([0.55, 0.03, z + 0.05], [-1.1, 0, 0], [0, 0, 0.012], paint('#fff3d8', { glow: true }), 9); const one = new KitMesh(lod), two = new KitMesh(lod); set(one, 0, 0, 0, g(r * 2)); set(two, 0, 0, 0, g(r * 2 + 1)); for (let i = 0; i < 3; i++) m.add(i === 1 ? two : one, { at: [-0.37 + i * 0.37, 0.13, z], s: 1.5 }); }
     drawers(m, 1.18, 0.62, 0.3, 4, FIX); stack(m, -0.3, 0.16, 0.62, 2, ALL, roll, 0.24, 0.22); return m;
   }),
+  // A curtained cubicle with its mirror, a round stool before it.
   mod('lingerie-robes', 'wall', 1.2, 0.5, 2.3, lod => {
-    const m = new KitMesh(lod); backPanel(m, 1.2, 2.3, SOFT); m.tube([[-0.56, 0.27, 1.8], [0.06, 0.27, 1.8]], 0.012, BRASS, { seg: 5 }); for (let i = 0; i < 6; i++) m.add(hung(lod, g(Math.floor(i / 2) * 2 + 1), { sleeve: 'long', len: 1.0 }), { at: [-0.5 + i * 0.1, 0.27, 1.8], yaw: Math.PI / 2 - 0.5 });
-    m.box(0.12, 0.56, 0.012, 0.05, 0.2, 2.1, BRASS, { r: 0.02, skip: '-y' }); m.rect([0.53, 0.052, 0.23], [-0.38, 0, 0], [0, 0, 1.84], paint('#c9d5d6', { gloss: true }), 0.5); m.lathe(0.34, 0.32, [[0.17, 0.4], [0.19, 0.44], [0.17, 0.48]], ACC); m.lathe(0.34, 0.32, [[0.13, 0], [0.12, 0.4]], WOOD); return m;
+    const m = new KitMesh(lod), n = lod === 2 ? 5 : lod ? 15 : 33; backPanel(m, 1.2, 2.3, SOFT); m.tube([[-0.58, 0.1, 2.12], [0.1, 0.1, 2.12]], 0.013, BRASS, { seg: 5 }); const ring = (z: number) => Array.from({ length: n }, (_, k) => { const t = k / (n - 1); return [0.08 - t * 0.64, 0.1 + Math.sin(t * Math.PI * 12) * (lod === 2 ? 0 : 0.032), z] as [number, number, number]; }); m.loft([ring(0.03), ring(2.12)], ACC, { open: true, cap0: false, cap1: false });
+    m.box(0.16, 0.56, 0.012, 0.05, 0.3, 2.05, BRASS, { r: 0.02, skip: '-y' }); m.rect([0.53, 0.052, 0.33], [-0.34, 0, 0], [0, 0, 1.69], paint('#c9d5d6', { gloss: true }), 0.5); m.lathe(0.3, 0.32, [[0.18, 0.06], [0.2, 0.12], [0.2, 0.38], [0.17, 0.43], [0.02, 0.44]], ACC2, { seg: [20, 10, 6][lod] }); m.lathe(0.3, 0.32, [[0.15, 0], [0.15, 0.06]], BRASS); return m;
+  }),
+  // A brass stand at the glass with two sets on its arms over a gift box.
+  mod('lingerie-stand', 'window', 0.8, 0.5, 1.5, lod => {
+    const m = new KitMesh(lod); m.lathe(0, 0.25, [[0.19, 0], [0.18, 0.02], [0.015, 0.03]], BRASS, { seg: [20, 10, 6][lod] }); m.tube([[0, 0.25, 0.02], [0, 0.25, 1.46]], 0.012, BRASS, { seg: 5 }); m.tube([[-0.34, 0.25, 1.4], [0.34, 0.25, 1.4]], 0.01, BRASS, { seg: 5, caps: true });
+    for (const [i, x] of [-0.21, 0.21].entries()) { const s = new KitMesh(lod); set(s, 0, 0, 0, i ? CREAM : ACC); m.add(s, { at: [x, 0.26, 1.38], s: 1.75 }); } m.box(-0.2, 0.2, 0.1, 0.4, 0, 0.16, ACC, { r: 0.01, skip: '-z' }); m.box(-0.205, 0.205, 0.235, 0.265, 0, 0.164, CREAM); return m;
   }),
   mod('lingerie-table', 'floor', 1.2, 0.8, 1.1, lod => {
-    const m = new KitMesh(lod), roll = dice(18); m.box(-0.6, 0.6, 0, 0.8, 0.08, 0.74, FIX, { r: 0.02, skip: '-z', step: 0.25 }); m.box(-0.62, 0.62, -0.02, 0.82, 0.74, 0.78, CLOUD, { r: 0.012, step: 0.25 }); for (let i = 0; i < 5; i++) for (let j = 0; j < 2; j++) stack(m, -0.46 + i * 0.23, 0.2 + j * 0.4, 0.78, 2 + (i + j) % 2, ALL, roll, 0.18, 0.2); m.lathe(0, 0.4, [[0.045, 0.78], [0.07, 0.86], [0.03, 0.97]], ACC2, { cap1: false }); return m;
+    const m = new KitMesh(lod), roll = dice(18); m.box(-0.6, 0.6, 0, 0.8, 0.08, 0.74, FIX, { r: 0.02, skip: '-z', step: 0.25 }); m.box(-0.62, 0.62, -0.02, 0.82, 0.74, 0.78, CLOUD, { r: 0.012, step: 0.25 }); for (let i = 0; i < 4; i++) if (i !== 1 || lod === 2) stack(m, -0.42 + i * 0.28, 0.56, 0.78, 3, [g(i), g(i), CREAM], roll, 0.2, 0.22); for (const x of [-0.36, 0.38]) { m.box(x - 0.16, x + 0.16, 0.08, 0.3, 0.78, 0.86, x < 0 ? ACC : CREAM, { r: 0.008 }); m.box(x - 0.165, x + 0.165, 0.175, 0.205, 0.779, 0.863, x < 0 ? CREAM : ACC); } m.lathe(0, 0.4, [[0.045, 0.78], [0.07, 0.86], [0.03, 0.97]], ACC2, { cap1: false }); return m;
   }),
   bust('a', 0), bust('b', 1),
   mod('soft-lamp', 'hang', 0.5, 0.5, 0.7, lod => pendant(lod, 0.6, 0.2, CREAM)),

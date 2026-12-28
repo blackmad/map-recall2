@@ -1,0 +1,14 @@
+{
+ "pic": "2026-12-26-reguliersgracht-corner-after",
+ "sha": "876957485e6a9368",
+ "at": "52.36360,4.89636,205",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "left-house-2-tall (10-19 % from the left)",
+   "what": "15 % of the front is wall left of the windows, 1 % right; the photo has them centred",
+   "answer": "known: a house front, unchanged by this pull request; in TODO \"P1 bridges\""
+  }
+ ]
+}

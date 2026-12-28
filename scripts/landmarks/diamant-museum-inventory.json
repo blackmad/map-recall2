@@ -22,21 +22,21 @@
     52.3594875
    ],
    "evidence": "photo",
-   "panoId": "TMX7316010203-000985_pano_0000_000048",
-   "capturedAt": "2018-06-12",
+   "panoId": "b_20241211_0838_Track08_Sphere_00105",
+   "capturedAt": "2024-12-11",
    "checked": true,
    "items": [
     {
      "id": "flank-windows",
      "kind": "window-shape",
-     "where": "east flank, three storeys of white-framed windows with white stone blocks in the jambs",
+     "where": "east flank: arched attic window in the tall wall, a window pair on the second floor, a boarded oriel",
      "approxSizeM": [
       1.0,
       2.4
      ],
      "plan": "simplified",
-     "seenIn": "b_20241211_0838_Track08_Sphere_00101 (2024), oblique 36 deg",
-     "how": "six window columns on three storeys with alternating white jamb blocks; the column positions are spaced evenly (the oblique photo does not give exact centres)"
+     "seenIn": "b_20241211_0838_Track08_Sphere_00105 (2024-12-11)",
+     "how": "those openings are cut in where the photo shows them; the lower windows behind the tree are inferred. The white jamb blocks of the earlier reading belong to the neighbour, Royal Coster"
     },
     {
      "id": "coster-awning",
@@ -46,9 +46,12 @@
       1.9,
       0.9
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "b_20241211_0838_Track08_Sphere_00101 (2024)",
-     "how": "quarter-round dark hood over a dark door; its small lettering is not drawn"
+     "skip": {
+      "reason": "not-visible",
+      "note": "the awning and its side door belong to the neighbour, Royal Coster, not to this pand"
+     }
     },
     {
      "id": "coster-lettering",
@@ -64,6 +67,18 @@
       "reason": "too-small",
       "note": "letters about 0.15 m high on a wall seen at 36 deg"
      }
+    },
+    {
+     "id": "east-chimney",
+     "kind": "other",
+     "where": "east flank, brick chimney standing on the wall from the ground",
+     "approxSizeM": [
+      0.9,
+      17.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track08_Sphere_00105 (2024-12-11)",
+     "how": "solid stack 0.36 m proud with a corbelled head and two pots"
     }
    ]
   },
@@ -102,7 +117,7 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20241211_0838_Track09_Sphere_00069 (2024-12-11); rectified alt recording_2025-07-30_09-59-09_01439 (2025); TMX7316010203-000785_pano_0000_000060 (2018)",
-     "how": "four-sided slate pyramid over the turret ring, 0.2 m overhang, apex 18 m, dark finial rod and ball; the slight flare at the foot is not drawn"
+     "how": "flared slate spire with four steep sides to a short ridge, pale lead hips and two spikes"
     },
     {
      "id": "turret-lettering",
@@ -172,7 +187,7 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20241211_0838_Track09_Sphere_00069 (2024-12-11); rectified alt recording_2025-07-30_09-59-09_01439 (2025)",
-     "how": "stone slab on two corbel blocks, railing as top/bottom rails with 0.11 m balusters; the scrolls of the ironwork are not drawn"
+     "how": "stone slab on two scrolled consoles, railing with three rails and thin balusters; the scrolls of the ironwork are not drawn"
     },
     {
      "id": "french-window",
@@ -231,7 +246,7 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20241211_0838_Track09_Sphere_00069 (2024-12-11); rectified alt recording_2025-07-30_09-59-09_01439 (2025)",
-     "how": "darker brick band with a row of stone lozenges"
+     "how": "a stone line over a row of stone blocks; the lozenge pattern is not drawn"
     },
     {
      "id": "segmental-heads",
@@ -349,7 +364,7 @@
    "capturedAt": null,
    "checked": true,
    "items": [],
-   "note": "rear, no panorama: 3DBAG shell only (inferred)"
+   "note": "rear, no panorama: windows and doors inferred"
   },
   {
    "tag": "w04-247",
@@ -360,11 +375,24 @@
     52.3594995
    ],
    "evidence": "photo",
-   "panoId": "TMX7316010203-000785_pano_0000_000060",
-   "capturedAt": "2018-06-12",
+   "panoId": "b_20241211_0838_Track08_Sphere_00112",
+   "capturedAt": "2024-12-11",
    "checked": true,
-   "items": [],
-   "note": "west side behind hedges and trees in every panorama; the low annex and the main body keep the 3DBAG shell (inferred)"
+   "items": [
+    {
+     "id": "west-dormers",
+     "kind": "window-shape",
+     "where": "west roof, two wide white glazed dormers with flat lids",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track08_Sphere_00112 and _00111 (2024-12-11, leaf-off)",
+     "how": "boxes with recessed glazing standing in the slate slope behind the gutter"
+    }
+   ],
+   "note": "west side read from the leaf-off panoramas of December 2024"
   },
   {
    "tag": "w05-246",
@@ -375,11 +403,24 @@
     52.3594385
    ],
    "evidence": "photo",
-   "panoId": "TMX7316010203-000785_pano_0000_000059",
-   "capturedAt": "2018-06-12",
+   "panoId": "b_20241211_0838_Track08_Sphere_00112",
+   "capturedAt": "2024-12-11",
    "checked": true,
-   "items": [],
-   "note": "west side behind hedges and trees in every panorama; the low annex and the main body keep the 3DBAG shell (inferred)"
+   "items": [
+    {
+     "id": "west-annex",
+     "kind": "other",
+     "where": "west side, low brick annex with a grey rendered parapet",
+     "approxSizeM": [
+      6.2,
+      5.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track08_Sphere_00112 and _00111 (2024-12-11, leaf-off)",
+     "how": "on the BAG outline, with a strip window; the door side is simplified"
+    }
+   ],
+   "note": "west side read from the leaf-off panoramas of December 2024"
   },
   {
    "tag": "w06-247",
@@ -390,11 +431,24 @@
     52.359402
    ],
    "evidence": "photo",
-   "panoId": "TMX7316010203-000785_pano_0000_000060",
-   "capturedAt": "2018-06-12",
+   "panoId": "b_20241211_0838_Track08_Sphere_00112",
+   "capturedAt": "2024-12-11",
    "checked": true,
-   "items": [],
-   "note": "west side behind hedges and trees in every panorama; the low annex and the main body keep the 3DBAG shell (inferred)"
+   "items": [
+    {
+     "id": "west-gable",
+     "kind": "window-shape",
+     "where": "west side beside the turret, half-hipped brick gable with an arched attic light and a round wall anchor",
+     "approxSizeM": [
+      3.7,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0838_Track08_Sphere_00112 and _00111 (2024-12-11, leaf-off)",
+     "how": "gable wall 0.35 m thick with a stone coping, the light cut in, slate half-hip behind"
+    }
+   ],
+   "note": "west side read from the leaf-off panoramas of December 2024"
   }
  ],
  "sources": [

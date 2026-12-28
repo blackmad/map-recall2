@@ -90,7 +90,7 @@ export interface StreetSurveyData {
   streets: StreetSurvey[];
 }
 
-export const STATUS_LABEL: Readonly<Record<FaceStatus, string>> = { installed: 'Installed', held: 'Held', staged: 'Staged' };
+export const STATUS_LABEL: Readonly<Record<FaceStatus, string>> = { installed: 'In the game', held: 'Kept back', staged: 'Ready but not in the game yet' };
 export const LIVE_LABEL: Readonly<Record<LiveRepresentation, string>> = {
-  face: 'Block face', chunk: 'Recipe chunk', standalone: 'Standalone recipe', generic: 'Generic city mesh',
+  face: 'Row of houses', chunk: 'House-group model', standalone: 'Own per-house model', generic: 'Plain city shape',
 };
