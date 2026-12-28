@@ -34,7 +34,7 @@ async function lookAt(page: Page, center: [number, number], zoom = 17.2, pitch =
   await page.evaluate(({ center, zoom, pitch, bearing }) => {
     const g = (window as any).canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;
     g._clearLandmarkNotice();
-    g.input._showTouchHint = false; // a phone's first hint lies mid-screen, and no name is placed under it
+    g._touchHintShowing = () => false; // a phone's hint to set off lies mid-screen, and no name is placed under it
     map.__jumpTo.call(map, { center, zoom, pitch, bearing });
   }, { center, zoom, pitch, bearing });
 }
