@@ -244,7 +244,7 @@ test('a re-fitted recipe GLB draws its measured walls at their colours and its m
   const hexRgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   for (const pilot of [PILOTS[0], PILOTS[1]]) {
     const { rows } = await measurePilot(page, pilot, ['city', 'legacy']);
-    expect(rows.map(r => r.role).sort()).toEqual(pilot === PILOTS[0] ? ['glass', 'glass', 'wall', 'wall'] : ['glass', 'glass', 'kit glass', 'kit glass', 'wall', 'wall', 'wall', 'wall']);
+    expect(rows.map(r => r.role).sort()).toEqual(pilot === PILOTS[0] ? ['glass', 'glass', 'kit glass', 'kit glass', 'wall', 'wall'] : ['glass', 'glass', 'kit glass', 'kit glass', 'wall', 'wall', 'wall', 'wall']);
     for (const r of rows) {
       expect(r.pixels, `${r.material} visible`).toBeGreaterThan(500);
       if (r.role === 'wall' || r.role === 'arch') expect(Math.abs(r.dL), `${r.pilot} ${r.material} ${r.path}: ${r.unshaded} vs ${r.authored}`).toBeLessThan(0.05);

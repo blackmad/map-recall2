@@ -64,6 +64,8 @@ async function crossBridge(page: Page, bridgeName: string, crossingIndex: number
     const previous = { x: midX - stepX * 12, y: midY - stepY * 12 };
 
     game.quizPromptName = '';
+    // A second crossing of the same bridge is a new ride over it, not a ride back from the far bank.
+    (game as any)._crossingTrail = null;
     game._lastBridgeQuizAt = -Infinity;
     game.raceTime = 1000;
     game.quizCurrentName = '';

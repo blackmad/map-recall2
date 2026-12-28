@@ -40,7 +40,9 @@ async function flyAndLand(page: Page, qs: string): Promise<{ calls: Calls; stats
     const a = world([4.8926, 52.3731]), b = world([4.8775, 52.3385]);
     cam.pan(1, 0);
     const t0 = performance.now();
+    (window as any).__aerialRevision = null;
     const step = (now: number) => {
+      if (vm.labelAerial) (window as any).__aerialRevision ??= vm._ownGround.surfaceRevision;
       const f = Math.min(1, (now - t0) / 12_000);
       cam.detached = true; cam.anchorX = a.x + (b.x - a.x) * f; cam.anchorY = a.y + (b.y - a.y) * f;
       cam.zoom = 0.25; vm.setCameraTilt?.(15); vm._cameraTilt = 15; cam.rotation = 0;
@@ -51,6 +53,8 @@ async function flyAndLand(page: Page, qs: string): Promise<{ calls: Calls; stats
   await page.waitForTimeout(13_000);
   const aerial = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.labelAerial);
   expect(aerial, 'the S4 pose is aerial (rendererShared/aerialView.ts)').toBe(true);
+  // A slow machine takes longer than the pan to bring the first cell in: stay up until the ground has changed.
+  await page.waitForFunction(() => { const w = window as any; return w.canalRecallGame.vectorMap._ownGround.surfaceRevision > w.__aerialRevision; }, null, { timeout: 90_000 });
   // Back down to the rider at street level.
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame, cam = g.camera, vm = g.vectorMap, home = (window as any).__home;

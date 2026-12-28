@@ -113,9 +113,18 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
     const l = (window as any).canalRecallGame.landmarks.find((m: { id: string }) => m.id === key);
     return { key, name: l.name, x: l.x, y: l.y };
   }, target.key);
+  // The spot is on a street: off the streets the game moves the rider aside, and the place is no longer straight ahead.
   await page.evaluate(({ tp }) => {
     const g = (window as any).canalRecallGame;
-    g.player.x = tp.x - 40 * 3; g.player.y = tp.y; g.player.angle = 0; g.player.speed = 0; g.player.vx = 0; g.player.vy = 0;
+    let best: { x: number; y: number; off: number } | null = null;
+    for (let turn = 0; turn < Math.PI * 2; turn += Math.PI / 18) {
+      const road = g.track.getNearestRoad(tp.x - Math.cos(turn) * 40 * 3, tp.y - Math.sin(turn) * 40 * 3);
+      if (!road) continue;
+      const off = Math.abs(Math.hypot(tp.x - road.x, tp.y - road.y) - 40 * 3);
+      if (!best || off < best.off) best = { x: road.x, y: road.y, off };
+    }
+    if (!best) throw new Error('no street near the place');
+    g.player.x = best.x; g.player.y = best.y; g.player.angle = Math.atan2(tp.y - best.y, tp.x - best.x); g.player.speed = 0; g.player.vx = 0; g.player.vy = 0;
     g.camera.resetForRide?.(g.player);
     g._freeRideRefresh = 0;
   }, { tp });

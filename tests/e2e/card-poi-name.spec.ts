@@ -8,7 +8,7 @@
 //   PW_PORT=4673 npx playwright test tests/e2e/card-poi-name.spec.ts --project=desktop --workers=1
 //   SHOT_DIR=/some/dir … also writes <SHOT_DIR>/card-poi-<state>-<desktop|phone>.png
 import { test, expect, type Page } from '@playwright/test';
-import { openRoute } from './helpers';
+import { installHouseChunks, openRoute } from './helpers';
 
 const CAM = ['jumpTo', 'easeTo', 'flyTo', 'setCenter', 'setZoom', 'setBearing', 'setPitch'];
 const GURDWARA = { name: 'Shri Guru Nanak Gurdwara Sahib', center: [4.849011, 52.390768] as [number, number] };
@@ -21,8 +21,9 @@ async function boot(page: Page) {
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false });
   await page.waitForFunction(() => {
     const vm = (window as any).canalRecallGame.vectorMap;
-    return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size > 3;
+    return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size + vm._threeBuildings.bakedEntries.size > 3;
   }, null, { timeout: 120_000 });
+  await installHouseChunks(page);
   await page.evaluate((cam) => {
     const g = (window as any).canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;
     for (const k of cam) { map['__' + k] = map[k]; map[k] = () => map; }
@@ -59,7 +60,7 @@ async function roofPoint(page: Page, id: string) {
   return page.evaluate((id) => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, tb = vm._threeBuildings, T = w.CanalRecallThree.THREE;
     const canvas = vm.frameCanvas(), W = canvas.width, H = canvas.height;
-    for (const [key, chunk] of tb.chunks) {
+    for (const [key, chunk] of (window as any).__houseChunks()) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
       const f = chunk.source.find((x: any) => String(x.properties.id) === id);
       if (!f || !chunk.ranges.has(id)) continue;
@@ -76,8 +77,7 @@ async function roofPoint(page: Page, id: string) {
 
 async function resident(page: Page, id: string) {
   await expect.poll(() => page.evaluate((id) => {
-    const tb = (window as any).canalRecallGame.vectorMap._threeBuildings;
-    return [...tb.chunks.values()].some((c: any) => c.mesh && c.ranges.has(id));
+    return (window as any).__houseChunks().some(([, c]: [string, any]) => c.mesh && c.ranges.has(id));
   }, id), { timeout: 90_000 }).toBe(true);
   await page.waitForTimeout(1500);
 }
@@ -127,8 +127,8 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
 
   // 2. A nameless house nearby with no POI: the first resident pand within ~200 m whose card is untitled.
   const nameless = await page.evaluate((center) => {
-    const g = (window as any).canalRecallGame, tb = g.vectorMap._threeBuildings;
-    for (const [key, chunk] of tb.chunks) {
+    const g = (window as any).canalRecallGame;
+    for (const [key, chunk] of (window as any).__houseChunks()) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
       for (const f of chunk.source) {
         const id = String(f.properties.id);
