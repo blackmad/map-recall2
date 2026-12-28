@@ -361,7 +361,7 @@ export function pickDistractors(
   return shuffle([...new Set(pool)].filter(candidate => candidate && candidate !== answer)).slice(0, limit);
 }
 
-function distanceToSegment(point: WorldPoint, a: WorldPoint, b: WorldPoint): number {
+export function distanceToSegment(point: WorldPoint, a: WorldPoint, b: WorldPoint): number {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const lengthSquared = dx * dx + dy * dy;

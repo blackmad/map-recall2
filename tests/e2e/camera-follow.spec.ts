@@ -12,9 +12,11 @@ test('new rides and replays land behind the bike despite an earlier camera orbit
   await page.waitForFunction(() => (window.canalRecallGame as any).state === 4 && !(window.canalRecallGame as any)._intro);
   const read = () => page.evaluate(() => {
     const g = window.canalRecallGame as any;
-    const wanted = g.player.angle + Math.PI / 2;
+    // A phone's view from above looks up to 45 degrees aside of the way ahead (engine/aboveView.ts), by its own choice.
+    const aside = g.camera.turnsItself ? g.vectorMap.aboveOffDeg : 0;
+    const wanted = g.player.angle + Math.PI / 2 + aside * Math.PI / 180;
     const position = g.camera.followPosition(g.player);
-    return { orbit: g.camera.bearingOffset,
+    return { orbit: g.camera.bearingOffset, aside: Math.abs(aside),
       angleError: Math.abs(Math.atan2(Math.sin(g.camera.rotation - wanted), Math.cos(g.camera.rotation - wanted))),
       positionError: Math.hypot(g.camera.x - position.x, g.camera.y - position.y),
       detached: g.camera.detached,
@@ -24,7 +26,7 @@ test('new rides and replays land behind the bike despite an earlier camera orbit
   const checkLanding = async () => {
     await expect.poll(async () => {
       const value = await read();
-      return value.orbit === 0 && value.angleError < 1e-8 && value.positionError < 0.01
+      return value.orbit === 0 && value.aside < 46 && value.angleError < 1e-8 && value.positionError < 0.01
         && !value.detached && value.storedBearing === 0;
     }).toBe(true);
   };

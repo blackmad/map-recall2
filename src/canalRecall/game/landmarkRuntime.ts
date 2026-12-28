@@ -1211,7 +1211,8 @@ export class GameLandmarkRuntime {
       this._liftTurnButtons(card && model.kind === 'landmark' ? Math.round((canvas.bottom - card.top) * ky) : 0);
     }
     this._landmarkCardBounds = this._noticeRect ?? null;
-    if (this._noticeRect) (this as unknown as { hud: { noteCard?(rect: object): void } }).hud.noteCard?.(this._noticeRect);
+    const r = this._noticeRect;
+    if (r) (this as unknown as { hud: { noteCard?(rect: object): void } }).hud.noteCard?.({ x: r.x, y: r.y, width: r.w, height: r.h });
   }
 
   /** The names a card may not say. One the rider tapped keeps quiet only about a question that is up or about to be. */

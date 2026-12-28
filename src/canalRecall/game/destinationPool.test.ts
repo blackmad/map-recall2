@@ -184,6 +184,9 @@ test('a stored run leg the pool would not deal is replaced on reload; a chosen o
     // The rider's own choice in route setup is kept.
     const chosen = { ...stale, userPicked: true };
     assert.equal(resumeLeg(chosen, pool).leg, chosen);
+    // So is a review ride's end: it was dealt for the streets on the way there.
+    const review = { ...stale, review: true };
+    assert.equal(resumeLeg(review, pool).leg, review);
   }
   const westerkerk: RunLeg = { from: kinker, to: point(byName('Westerkerk')) };
   assert.equal(resumeLeg(westerkerk, pool).leg, westerkerk);

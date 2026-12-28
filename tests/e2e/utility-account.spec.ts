@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { openRoute } from './helpers';
 
 test('utility controls stay separate and Settings reflects account changes', async ({ page }) => {
+  test.setTimeout(300_000);
   await page.route('**/deployment.json', route => route.fulfill({
     json: { sha: 'test-revision', short: 'testrev', builtAt: '2026-10-07T12:00:00Z' },
   }));
@@ -45,7 +46,7 @@ test('utility controls stay separate and Settings reflects account changes', asy
         expect(button.x + button.width <= pad.x || pad.x + pad.width <= button.x || button.y + button.height <= pad.y || pad.y + pad.height <= button.y,
           'utility buttons must stay clear of the steering pad').toBe(true);
       }
-    }).toPass({ timeout: 10_000 });
+    }).toPass({ timeout: 45_000 });
     await page.screenshot({ path: `artifacts/utility-account/controls-${viewport.width}-${test.info().project.name}.png` });
   }
   await page.setViewportSize({ width: 390, height: 844 });

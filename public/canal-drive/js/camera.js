@@ -46,6 +46,9 @@ class Camera {
       ? (is3d ? this.heldRotation : 0) : target.angle + Math.PI / 2;
     return heading + (is3d ? this.bearingOffset : 0);
   }
+  /** A phone's view from above turns by its own rule (engine/aboveView.ts), unless the map has to hold still: with
+   *  "Point" the stick means a direction on screen, and a picture that turns under it sends the rider round in circles. */
+  get turnsItself() { return !!this.turnView && this.viewMode === 'chase' && !this.holdHeading && !this.northUp; }
   resetForRide(target) {
     // Start behind the new vehicle, never at the previous ride's orbit or
     // cached follow position. Absolute steering holds this initial bearing.
@@ -145,8 +148,7 @@ class Camera {
     this.panY = this.detached ? this.y - target.y : 0;
   }
   _updateRotation(target, seconds, ease) {
-    // A phone's view from above turns by its own rule (engine/aboveView.ts).
-    const turned = this.turnView && !this.detached && this.viewMode === 'chase' ? this.turnView(target.angle, seconds) : null;
+    const turned = this.turnsItself && !this.detached ? this.turnView(target.angle, seconds) : null;
     if (Number.isFinite(turned)) { this.rotation = normalizeAngle(turned); this._yawApplied = NaN; return; }
     // A panned map holds still: rotating it under the vehicle's heading while
     // the player is looking somewhere else is disorienting.

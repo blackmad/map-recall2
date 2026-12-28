@@ -48,11 +48,10 @@ test('turning and reversing in chase view never snaps the pitch', async ({ page 
   await page.keyboard.down('ArrowDown'); await page.waitForTimeout(2500); await page.keyboard.up('ArrowDown');
   const { pitches, subject, rider, chase } = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    const request = g.vectorMap._cameraClearanceRequest;
     return {
       chase: g.vectorMap.pitchForViewMode('chase') as number,
       pitches: (window as any).__pitches as number[],
-      subject: request?.subject ?? null,
+      subject: g.vectorMap.lastSubject as [number, number] | null, // what the clearance looks from the eye to
       rider: g.vectorMap.worldToLngLat(g.player.x, g.player.y, g.osmLoader),
     };
   });

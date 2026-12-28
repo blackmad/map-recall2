@@ -84,6 +84,7 @@ class Game {
     this._liveRoutePath = null;
     this._liveRouteIndex = -1;
     this._rerouteTimer = 0;
+    this._replanned = null;
     this._plannedRouteLengthPx = 0;
     this._routeLearningPlan = null;
     this._routeMastery = {};

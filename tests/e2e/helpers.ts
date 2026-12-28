@@ -308,3 +308,21 @@ export async function finishKeycapCentre(page: Page, id: string): Promise<{ x: n
     return b ? { x: rect.left + (b.x + b.w / 2) * kx, y: rect.top + (b.y + b.h / 2) * ky, w: b.w * kx, h: b.h * ky } : null;
   }, id);
 }
+
+/**
+ * `window.__houseChunks()`: every drawn piece of the city as [key, { mesh, ranges, source, lift, hidden }]. Meshed in the page
+ * (`tb.chunks`: `near:`, `coarse:` and so on), or a ready-made far shell from the compiled world (`tb.bakedEntries`, here
+ * `baked:<cell>`), which on a computer stands in for the `coarse:` pieces. A ready-made cell stands at its own origin, so
+ * `mesh` is what its buildings are measured from: the group it hangs in.
+ */
+export async function installHouseChunks(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    (window as any).__houseChunks = () => {
+      const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, hidden = (m: any) => m?.geometry.getAttribute('hidden');
+      return [
+        ...[...tb.chunks].map(([key, c]: [string, any]) => [key, { mesh: c.mesh, ranges: c.ranges, source: c.source, lift: c.lift, hidden: hidden(c.mesh) }]),
+        ...[...tb.bakedEntries].map(([key, e]: [string, any]) => [`baked:${key}`, { mesh: e.mesh?.parent, ranges: e.ranges, source: tb.bakedSources.get(key) ?? [], lift: e, hidden: hidden(e.mesh) }]),
+      ];
+    };
+  });
+}

@@ -14,6 +14,7 @@ import type {
   NeighborhoodEnrichment,
   PublishedCrossing,
 } from './extracts';
+import { CROSSING_MIN_ANGLE_DEG, distanceToSegment, segmentsIntersect } from './recallRules';
 import type {
   Bridge,
   BuildingHit,
@@ -354,6 +355,54 @@ export function crossingWaterLines(
   return lines;
 }
 
+/** How close the mapped water must come to a bridge's middle for the bridge to be taken as standing over it. */
+const WATER_UNDER_MIDDLE_METERS = 25;
+/** A deck this many times longer than wide has a direction of travel. */
+const LONG_DECK_RATIO = 3;
+
+/**
+ * Where a long deck passes over the middle of its water, when none of the
+ * mapped water lines crosses the deck the way it is ridden: the water as a
+ * line across the deck at its middle. The Buiten-IJ is mapped as two halves
+ * that meet along the Schellingwouderbrug, so its outline runs beside the
+ * riders for the whole bridge and never in front of them, its course stops
+ * short of the deck, and the bridge never asked. Null for every bridge the mapped lines already serve.
+ */
+export function waterAcrossLongDeck(
+  deck: readonly (readonly WorldPoint[])[],
+  waterLines: readonly (readonly WorldPoint[])[],
+  center: WorldPoint,
+  pxPerMeter: number,
+): WorldPoint[] | null {
+  const points = deck.flat();
+  if (points.length < 2) return null;
+  let far = points[0], other = points[0], length = 0;
+  for (const p of points) for (const q of points) {
+    const d = Math.hypot(p.x - q.x, p.y - q.y);
+    if (d > length) { length = d; far = p; other = q; }
+  }
+  if (!length) return null;
+  const ux = (other.x - far.x) / length, uy = (other.y - far.y) / length;
+  const across = (p: WorldPoint) => (p.y - far.y) * ux - (p.x - far.x) * uy;
+  const offsets = points.map(across);
+  const left = Math.min(...offsets), right = Math.max(...offsets);
+  if (length < LONG_DECK_RATIO * (right - left)) return null;
+
+  const minSine = Math.sin(CROSSING_MIN_ANGLE_DEG * Math.PI / 180);
+  let nearest = Infinity;
+  for (const line of waterLines) for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i];
+    nearest = Math.min(nearest, distanceToSegment(center, a, b));
+    const run = Math.hypot(b.x - a.x, b.y - a.y);
+    if (!run || Math.abs(across(b) - across(a)) / run < minSine) continue;
+    if (deck.some(way => way.some((p, k) => k > 0 && segmentsIntersect(way[k - 1], p, a, b)))) return null;
+  }
+  if (nearest > WATER_UNDER_MIDDLE_METERS * pxPerMeter) return null;
+  const at = (center.x - far.x) * ux + (center.y - far.y) * uy, half = (right - left) / 2 + 5 * pxPerMeter, mid = (left + right) / 2;
+  const point = (v: number) => ({ x: far.x + ux * at - uy * v, y: far.y + uy * at + ux * v });
+  return [point(mid - half), point(mid + half)];
+}
+
 export function buildBridges(
   features: readonly BridgeFeature[],
   crossingIndex: BridgeCrossingIndex,
@@ -395,7 +444,14 @@ export function buildBridges(
       crossings: source.map(crossing => {
         const waterLines = crossing.waterway && waters.length
           ? crossingWaterLines(waters, crossing.waterway, crossing.center, toWorld) : [];
-        return { ...crossing, ...toWorld(crossing.center), ...(waterLines.length ? { waterLines } : {}) };
+        const at = toWorld(crossing.center);
+        // One crossing only: a road of many spans has no single middle.
+        if (waterLines.length && source.length === 1) {
+          const north = toWorld([crossing.center[0] + 1 / 111_320, crossing.center[1]]);
+          const across = waterAcrossLongDeck(lines, waterLines, at, Math.hypot(north.x - at.x, north.y - at.y));
+          if (across) waterLines.push(across);
+        }
+        return { ...crossing, ...at, ...(waterLines.length ? { waterLines } : {}) };
       }),
       distractors: (feature.distractors || []).filter(name => !GENERIC_BRIDGE_NAME_PATTERN.test(name)),
       wikipediaUrl: feature.wikipediaUrl || '',
