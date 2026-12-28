@@ -27,6 +27,8 @@ David: "Ground build slowdown is fine - can we cache any of the work to make it 
   bundled code that comes after the build (`layerRanks.ts` keeps that code apart from the builder's). Building only the squares whose data changed was looked at and left: of the 57 ground changes among the last 80
   merges all 57 changed the builder's code, 7 of them data as well.
 - **Files 5 to 6 % smaller:** normals against the triangle's own, uv in millimetres, heights guessed on the neighbour's plane. Opening one takes a tenth to a quarter of a second, 10 to 25 % more than before.
+- **The first build of it published nothing:** the check allowed road paint 0.6 mm, and more than 8 km from the centre Float32 itself steps by a millimetre. 46 of 1,470 files were refused, over the limit of 10. The
+  tolerance grows with the distance now (`finishedCheck.ts uvOff`). Try a change of the format on an outer square too (-9_-2), not only on the old centre.
 - **The repair pass** (`groundWhole`, still off): files 1.4 times the plain ones, it was 1.6. Six faults of its own went: walls hung from a slab's side to the street metres below (now down to its underside); faces leaned
   against the slope of their edge; steps of 3 to 6 cm got no face, so the sky showed beside grass; a road falling onto a deck but staying over its top gave way to it; a lawn over narrow parking strips lost to them;
   thin fans in cut streets. The Overschiestraat underpass is under its limit (487 of 494 m2). Over 88 viaducts the deck edges have 17,249 m2 of faults with it, against limits of 30,506.

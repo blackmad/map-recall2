@@ -53,6 +53,16 @@ test('places keep their name in the next cell: x and y are on the world grid', a
   for (let i = 0; i < m.positions.length; i += 3) assert.ok(Number.isInteger(m.positions[i] * 256) && Number.isInteger(m.positions[i + 1] * 256));
 });
 
+test('road paint 9 km out reads back as built: Float32 steps by a millimetre there', async () => {
+  await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
+  const built = cell(), layers = built.layers as unknown as Record<string, CompactMesh>;
+  layers.ballast = sheet(9, false, v => ({ uvs: [-8782.9375 - v * 0.37, -1723.2996826171875 + v * 0.11] }));
+  const read = (): BuiltCell => readFinishedCell(packFinishedCell(built, 's', MeshoptEncoder, MeshoptDecoder), 's', MeshoptDecoder);
+  assert.deepEqual(compareCells(built, read()), []);
+  const spoiled = read(); layer(spoiled, 'ballast').uvs![0] += 0.005;
+  assert.match(compareCells(built, spoiled).join(), /^ballast.*colour or look off [1-9]/);
+});
+
 test('the check sees a moved corner, a bent normal, a lost triangle and another colour', async () => {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
   const spoil = (change: (c: BuiltCell) => void): string[] => { const c = readFinishedCell(packFinishedCell(cell(), 's', MeshoptEncoder, MeshoptDecoder), 's', MeshoptDecoder); change(c); return compareCells(cell(), c); };
