@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Shops turn their corner, openings follow the glass, fewer nameless fronts (2026-12-26)
+
+- **Why:** older ride notes of David's (a shop that stops at its corner, Haarlemmerplein, Odin, Xenos) and faults read off our own What's New pictures. Each was looked for citywide.
+- **Corners:** a row model draws one wall for a side street, so a corner shop ended at the corner. `scripts/retail-bays/side-bays.ts` measures the side wall on each model and `side-bays.json` holds 55 side bays of
+  51 shops, each with shop glass on a photo (`side-face-reads.json`; 14 sides have none and stay closed). A side bay belongs to the shop at the corner; from 4 m on it carries the name too (`retailBays/sideBays.ts`). 24 of the 55 walls run askew of the register's line, so a wall is
+  measured at both ends (`wallLine`): the first try let half a window sink into the brick.
+- **Slipped openings:** openings read off a model once went stale when the model was rebuilt. Two models were off (Brasserie George, A Fushion); `check:shop-openings` now measures all 83.
+- **Nameless fronts:** 144 shop fronts in hand-made blocks had no shop in the extract. 42 got one from street photos and listings (`shopNoteFixesNoRow.ts`); `check:nameless-bays` holds the other 102, may only fall. 29 more shops of the new rows on the Javastraat, Ceintuurbaan, Van Baerlestraat and Eerste
+  Constantijn Huygensstraat are named too, and five offices that are no shops are off the hidden list (`notShops.ts`).
+- **Blank boards:** a name too long for its board was not drawn at all (about 59 of 338 plain-lettered boards). It now loses its last words (`shorterNames` in `retailFront.ts`).
+- **Haarlemmerplein:** Albert Heijn and HEMA had been laid out along the Haarlemmerdijk side only. Units now stand where the photos have them. Bilderdijkstraat 1993 block (Xenos) opens.
+- **Supermarket room:** the flat room (hand-made models, phones) had ten bright blocks a shelf. It now has packs in rows, mostly pale, and a cooled case (`aisles` in `look/shopRoomAtlas.ts`).
+- **To publish:** `scripts/retail-bays/build.ts --publish`, then recompile the world.
+
 ## The game's largest scripts take one byte a character (2026-12-27)
 
 A browser keeps a script's text while the page lives, at one byte a character, or two for the whole script once one
@@ -1036,6 +1050,8 @@ Hennetjesbrug fd835ca9 "bridge looks all wrong". Each was traced to a cause and 
   list at 61 or fewer. All 61 were looked at: stray tags, or two shops in one house.
 - **Names on glass:** pale film letters vanished before a light room, which is why MIDI had no name. Over a furnished room the name stands on a dark strip across the head of its bay.
 - **Signs:** a note fix may carry the board read off a photo (`board: '#f6f5f1/crayons'`, a colour a letter, for Fantasieland).
+
+
 
 ## Roof items stay on their own roof (2026-12-26)
 

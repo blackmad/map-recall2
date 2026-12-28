@@ -26,7 +26,7 @@ const FOUND: ReadonlyArray<{ place: string; pand: string; template: string; word
   { place: 'Willemsparkweg 7', pand: P('012166553'), template: 'furnishing', word: '', at: [4.878128, 52.357936], why: 'sofa and lamps in the window, photo July 2025; Foursquare "Edha Interieur" at no. 9, July 2026' },
   { place: 'Willemsparkweg 30', pand: P('012164761'), template: 'hairdresser', word: '', at: [4.876733, 52.357753], why: 'listed as Salon B; the name in the porch cannot be read on the street photo' },
   { place: 'Willemsparkweg 68', pand: P('012165368'), template: 'hairdresser', word: 'MENSPIRE', at: [4.874981, 52.357274], why: 'sign, photo July 2025; Foursquare November 2026' },
-  { place: 'Willemsparkweg 73', pand: P('012157377'), template: 'cafe', word: 'CAFE GRUTER', at: [4.874951, 52.35698], why: 'sign "Café Gruter", photo July 2025; Foursquare November 2026' },
+  { place: 'Willemsparkweg 73', pand: P('012157377'), template: 'brownBar', word: 'CAFE GRUTER', at: [4.874951, 52.35698], why: 'sign "Café Gruter", photo July 2025; Foursquare November 2026 and osm list it as a pub' },
   { place: 'Willemsparkweg 77', pand: P('012233599'), template: 'furnishing', word: 'ARGWONEN', at: [4.874636, 52.356837], why: 'sign "Argwonen, home decoration", photo July 2025' },
 ];
 export const FIVE_STREETS_FIXES: readonly NoteFix[] = FOUND.map(f => ({ note: 'five-streets-20261226', place: f.place, pand: f.pand, why: f.why, row: { template: f.template, word: f.word, at: f.at } }));
