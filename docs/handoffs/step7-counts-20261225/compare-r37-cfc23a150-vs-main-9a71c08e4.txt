@@ -1,0 +1,8 @@
+branch cfc23a150 fails 39; main 9a71c08e4 77 (82 cells)
+Fail on branch, not on main:
+FAIL -1_5 blocked: 1, ceiling 0  [main: 0]
+FAIL -4_-4 shard: 187, ceiling 179  [main: 176]
+FAIL 4_-7 deckless: 1174, ceiling 1162  [main: 1163]
+Fail on main, pass on branch:
+-10_-3 deckless: -1_-4 shard: -1_-4 steep: -2_-4 steep: -2_6 steep: -3_2 cut: -4_0 gap: -5_2 gap: -6_-4 mismatch: -6_-4 steep: -6_2 gap: -9_1 steep: 0_1 steep: 10_-5 shard: 1_-3 steep: 1_-5 deckless: 1_2 gap: 1_4 steep: 2_-8 steep: 2_2 hole: 2_2 steep: 2_3 gap: 3_-1 cut: 3_-6 steep: 3_-8 shard: 3_-8 steep: 3_3 steep: 4_-5 steep: 4_-6 shard: 4_-7 hanging: 4_-8 steep: 4_1 steep: 5_-8 shard: 5_-8 steep: 5_-9 gap: 5_-9 steep: 5_1 steep: 6_-6 gap: 6_-6 shard: 8_-8 cut: 9_-7 steep: 
+counter sums, branch minus main: {'mismatch': -3051, 'deckless': -1522, 'steep': -2869, 'cut': -2260, 'blocked': -2, 'hole': -8, 'gap': -175, 'hanging': -53, 'shard': -337, 'raised': -3}
