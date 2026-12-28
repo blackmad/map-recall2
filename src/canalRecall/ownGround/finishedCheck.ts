@@ -6,6 +6,8 @@ import { GRID_XY } from './finishedCell.js';
 /** Half a grid step in x and y, half a millimetre in z, and what Float32 loses this far from the origin. */
 const NEAR = [0.5 / GRID_XY + 1e-3, 0.5 / GRID_XY + 1e-3, 0.5e-3 + 1e-3];
 const NORMAL_OFF = 3;
+/** Half a millimetre of a texture place, and Float32's own rounding. */
+const UV_OFF = 0.5e-3 + 1e-4;
 
 /** A triangle's three corners in one fixed order of its places, as [place key, vertex]. */
 function triangles(m: CompactMesh, step: readonly number[]): Map<string, number[][]> {
@@ -33,7 +35,7 @@ export function compareCells(built: BuiltCell, read: BuiltCell): string[] {
         const w = others[i][c], near = (x: ArrayLike<number> | undefined, y: ArrayLike<number> | undefined, n: number, by: number): boolean => !x === !y && (!x || Array.from({ length: n }, (_, k) => Math.abs(x[v * n + k] - y![w * n + k]) <= by).every(Boolean));
         if (![0, 1, 2].every(k => Math.abs(a!.positions[v * 3 + k] - b!.positions[w * 3 + k]) <= NEAR[k])) moved++;
         if (!near(a!.normals, b!.normals, 3, NORMAL_OFF)) bent++;
-        if (!near(a!.colors, b!.colors, 3, 0) || !near(a!.look, b!.look, a!.look ? a!.look.length / (a!.positions.length / 3) : 0, 0) || !near(a!.uvs, b!.uvs, 2, 0)) painted++;
+        if (!near(a!.colors, b!.colors, 3, 0) || !near(a!.look, b!.look, a!.look ? a!.look.length / (a!.positions.length / 3) : 0, 0) || !near(a!.uvs, b!.uvs, 2, UV_OFF)) painted++;
       }));
     }
     for (const [key, list] of tb) if (!ta.has(key)) missing += list.length;

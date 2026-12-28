@@ -15,6 +15,27 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Gaps and flicker: the ground's last pass (P1, 2026-12-25) — HISTORY "One owner for every spot of ground"
+
+The plan is to end patches between pairs of layers: one pass over a finished ground square (`groundResolver.ts`), proven by a validator (`groundValidator.ts`).
+It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3, -1_1, -2_-2, -2_0, -1_-1) meet all four conditions; no limit goes up for it.
+
+- **Not on yet (28 Dec):** 100 rider views over the five squares have 7 faulty with it and 6 without. Better or worse only by a hair: `wrong` falls 16 % in area, `steep` rises 13 % (strips a hand wide whose
+  heights are joined to their neighbour's, 52.36832,4.88791 and 52.37588,4.88049). What it is for, two surfaces fighting over one spot, is rare in a still picture; count it in `flicker.ts` rides before deciding.
+- **Cost:** none for a rider's computer (it runs in `build-finished-ground.ts --repair` only), files 1.4 times as big (2.2-2.4 to 3.3-3.6 MB a near square). Phones: left out (`repairLater`), it would give them half as many
+  triangles again and files 1.8 times as big.
+- **Viaducts, 88 of 209 looked at:** three fail with it that pass without: `parnassusweg-ring-decks` and `auto-jan-van-galenstraat-3959-226` (deck-level road drawn at ground level), `auto-cycleway-layer-2-1624-2709` (a deck-end
+  step of 18 cm). Six of the Ringweg are over their edge limit, `auto-ringweg-west-3399-3424` most (139 against 91 m2).
+- **Squares over their limits since 27 Dec** (nightly: 264 to 312 squares; six of them measured before and after). (1) `mismatch` of 5_-1, 438 m2: the count changed, not the ground (0c901ea4f2: a standing bridge's end is no
+  longer `deckless`, what was there now counts as `mismatch`). (2) `steep` of 5_-1, 48 of 54 m2: the paved strip along the quay (`cornerPaving.ts`), which counts where bare land did not. (3) `steep` of -2_-3, 19 of 20 m2: a paved
+  yard shows its own slope where an OSM street gave way to it (`streets.ts` `yard`, 52.351544,4.871209); smooth yards as streets are. 8_-5, 8_2, -5_3 and 2_-2 were over by the same amount before (within 4 m2).
+- **Beside railways at Centraal** the ballast and deck tops still overlap, and pieces that cross two squares are only closed on one side.
+- **Steep relief under real streets, no deck there:** -8_3 (port yard, 52.403621,4.796821), 10_-5 (brick parking), 8_2 (Uitdammerdijk). Give them a level or smooth them.
+- **Test places from the weird-ground lane:** the bank beside the Houtmankade (52.38640,4.88262, heading 180: paving and grass tear through each other), the heaped pavement at Tussen de
+  Bogen, the brick wall on the bus-station side of Centraal, the flickering alley floor in the Museumkwartier.
+- **Cornelis Lelylaan, both tram bridges** (52.35782,4.84213 and 52.35815,4.84286): the street meets the deck at 3.97 m and dips to 3.2 m within 5 m. Let the ramp ends run on at
+  deck level; the gravel patches of PR 763 can go then.
+
 ## The rest of the Middenweg, house by house (P2, 2026-12-28) — HISTORY "The Middenweg's shopping stretch, house by house"
 
 - Done: the Ringdijk to the tram stop (3-57 and 14-54). David: "start with shopping stretch, put the rest on backlog".
@@ -198,7 +219,6 @@ Rules for every packet:
 
 - After the first landing: see that the `Finished ground` workflow published, and that `_ownGround.startup.finishedGround` says `on` on the live site. Without that every page builds as before.
 - Phones and tablets: see on a real phone (`/phone-test`, "It crashes: find out why") what the finished squares save. In WebKit on Linux the page still peaks at 2.3 GB, over iOS's limit of 2.
-- The repair pass (`groundWhole`) goes into the builder once it is approved: it is too slow to run in the page.
 
 ### Ground counters after PR 615 (P1, 2026-12-25) — HISTORY "Two counters PR 615 left higher"
 

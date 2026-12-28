@@ -53,7 +53,7 @@ export async function openGround(root: string): Promise<Ground> {
   const { GroundStore, toLocal } = await load('groundStore.ts'), { buildCell } = await load('groundCell.ts');
   const read = async (p: string) => { const b = fs.readFileSync(path.join(root, DATA, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
   // A store of its own for every cell, as the ground survey does: a cell must not depend on the ones built before it.
-  const fresh = async () => { const s = new GroundStore(read, { parks: true, roads: true, rails: true }); await s.init(); return s; };
+  const fresh = async () => { const s = new GroundStore(read, { parks: true, roads: true, rails: true, ...(process.env.GROUND_TRIALS ? { trials: JSON.parse(process.env.GROUND_TRIALS) as Record<string, boolean> } : {}) }); await s.init(); return s; };
   const base = await fresh();
   const cellsRound = (x: number, y: number): string[] => [...new Set([0, -1, 1].flatMap(a => [0, -1, 1].map(b => base.cellAt(x + a * REACH_M, y + b * REACH_M) as string)))].filter(k => base.covers(k));
   const build: Ground['build'] = async (key, views) => {
