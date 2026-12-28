@@ -34,8 +34,7 @@ At 52.362893,4.888017 heading 317, read against the 2025 street photo: the dark 
 ## Buildings look flat on phones: what is left (P1, 2026-12-27) — HISTORY "Hand-made buildings keep their colours on phones"
 
 David (27 Dec): buildings look flatter on the iPhone than on a computer. In order of how much they show, at the same camera:
-- **Shadows on phones:** the governor switches them off for good in a slow ride. Redrawing them is about seven times rarer now (`shadowGapMs`); time "With shadows all the way" on the iPhone again, then decide whether phones keep them.
-- **Window glass:** phones paint it dark; `?windowSdf=1&farWindows=1&homeRooms=0` draws glass with the sky in it. Off until timed on the iPhone ("With real windows" in `/phone-test`, thread "Keep the game fast and responsive").
+- **Shadows on phones:** the governor switches them off for good in a slow ride. With redraws seven times rarer (`shadowGapMs`) a ride with shadows all the way still gave 33.7 frames a second and 30 pauses against 39.5 and 16 (28 Dec). Next idea: simple boxes that cast the houses' shadows.
 - **Sun shadows:** at the iPhone's 32 to 38 frames a second the detail governor's rule switches them off about 14 s into a ride, for good, because shadows are the only step left since phones keep one pixel a point
   (worked out by replaying those rates, not seen on the phone). "With shadows all the way" in `/phone-test` measures what keeping them costs.
 - **Sharpness:** one pixel a point; left alone, it was the fix for stutter.
@@ -58,6 +57,9 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 - 1,295 shop openings in landmark models, 634 matched to a tenant. Their rooms are flat pictures; the 3D rooms need the model's own glass cut out first. HEMA and Albert Heijn there have a plain dark board, not the chain's.
 - About 65 shop sides that hand-made models leave closed, mostly arcades (Kinkerstraat 109 and 173, the Schuytstraat side of French Connection).
 - Lombardo's: a name lettered on the glass is not drawn. Trattoria Graziella (Nieuwe Doelenstraat 12): its raised windows are 1.2 m wide, under the 1.5 m an opening needs.
+- HEMA on the Haarlemmerplein (52.38456, 4.8841) has small white letters on a black board; the street photo of December 2024 shows large red letters. Cause: boards in hand-made models (landmarks) do not take a chain's colours or logo size. Albert Heijn next to it has the same fault, so fix it for every chain there.
+- Haarlemmerplein, between Albert Heijn and HEMA: a wide shop window with a blank black board and an empty pale room. Likely cause, not confirmed: the opening falls in the gap between the two shops as laid out in `shopNoteFixes.ts` (`1fcd668d`, 4.884149 to 4.884251), so no shop claims it. Read off the street photo what is there (a shop, or the homes' entrance) before changing it.
+- Blueprint, the bike shop at the back of the same building (52.38499, 4.88451): a bare brown room without bikes, and two other windows on that wall show an empty room or plain glass. Cause not known: a flat bike room exists (`bikeWorkshop` in `look/shopRoomAtlas.ts`), so either this window does not get it, or its narrow glass shows only bare wall.
 
 ## Shop trades: what is left (P3, 2026-12-26) — HISTORY "Shops sell what they sell"
 
@@ -68,12 +70,12 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
-On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
+On by default on computers. Left: phones draw the glass without rooms (`?homeRooms=1` there, not timed on a phone); described rows (`row-sash`, `row-glazing`) and
 hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; David's verdicts from the preview page (`scripts/home-rooms/`).
 
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
-On by default on computers. Left: phones draw painted windows and so show no rooms (turning the shader's windows on there needs a ride on a real phone, `?windowSdf=1`); described rows (`row-sash`, `row-glazing`) and
+On by default on computers. Left: phones draw the glass without rooms (`?homeRooms=1` there, not timed on a phone); described rows (`row-sash`, `row-glazing`) and
 hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; the grand rooms (HISTORY "Grand rooms in the costly neighbourhoods") have not been timed on a real graphics card; David's verdicts from the preview page (`scripts/home-rooms/`).
 
 ## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"

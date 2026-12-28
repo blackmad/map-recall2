@@ -8,6 +8,14 @@
 - **Not shown:** the page's total. On Safari's engine (WebKitGTK, two and three rides each) it stays within the 100 MB by which single rides differ.
 - Safari's graphics layer also keeps freed buffers for reuse, up to 64 MB, whatever the page does (ANGLE `mtl_buffer_manager`).
 
+## Phones draw glass with the sky in it (2026-12-28)
+
+- **Why:** David: "buildings look flatter on iphone than on desktop". Of what phones leave out, the dark painted windows made the largest difference.
+- **What:** `WINDOW_SDF_TOUCH_DEFAULT` on, the far windows follow it, the rooms behind the glass stay off on touch screens (`?homeRooms=1` there). `?windowSdf=0` gives a phone exactly the windows it had.
+- **Timing, David's iPhone, one 25 s ride each:** 27 Dec 47.5 frames a second and 3 pauses; 28 Dec 36.6 and 23, the ordinary ride 39.5 and 16. No clear cost. Memory at phone size in Chromium: 1 MB less to 11 MB more graphics memory, page heap no clear change.
+- **The phone test** now rides "With painted windows" from the saddle in place of "With real windows".
+- **Shadows all the way** stay off in slow rides: 33.7 frames a second and 30 pauses on 28 Dec, also with the rarer redraws (PR 993).
+
 ## Shops turn their corner, openings follow the glass, fewer nameless fronts (2026-12-26)
 
 - **Why:** older ride notes of David's (a shop that stops at its corner, Haarlemmerplein, Odin, Xenos) and faults read off our own What's New pictures. Each was looked for citywide.

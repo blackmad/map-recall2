@@ -875,7 +875,7 @@ void homeMoreGrand(vec3 o, vec3 rd, float H, float D, float kind, float seed, fl
     return;
   }
   if (t < t0) glow = 0.0;
-}`;function $0e(e){try{let n=globalThis,r=e??n.location?.search;if(r){let t=new URLSearchParams(r).get("homeRooms");if(t!==null&&t!=="")return t!=="0"}return e===void 0&&typeof n.__canalRecallHomeRooms=="boolean"?n.__canalRecallHomeRooms:!(e===void 0&&n.process?.env?.HOME_ROOMS==="0")}catch{return!0}}var ii=$0e(),j0={paneM:.75,paneFadeM:.1,px:18,pxFade:26,reflMin:.05,reflGain:1.4,roomM:6.4,sideM:.8,depthM:[3.8,5.2],shut:.14,light:.72},Tl={riseM:.4,deepM:.6,open:.75},Jt=e=>e.toFixed(4),YT=[1,2,3],JT=e=>e.map((n,r)=>(Math.max(0,Math.min(255,Math.round(n)))&-4)+YT[r]);var XT=[2,3,1],ZT=e=>e.map((n,r)=>(Math.max(0,Math.min(255,Math.round(n)))&-4)+XT[r]);var QT=`
+}`;function $0e(e){try{let n=globalThis,r=e??n.location?.search;if(r){let t=new URLSearchParams(r).get("homeRooms");if(t!==null&&t!=="")return t!=="0"}return e===void 0&&typeof n.__canalRecallHomeRooms=="boolean"?n.__canalRecallHomeRooms:n.matchMedia?.("(pointer: coarse)").matches?!1:!(e===void 0&&n.process?.env?.HOME_ROOMS==="0")}catch{return!0}}var ii=$0e(),j0={paneM:.75,paneFadeM:.1,px:18,pxFade:26,reflMin:.05,reflGain:1.4,roomM:6.4,sideM:.8,depthM:[3.8,5.2],shut:.14,light:.72},Tl={riseM:.4,deepM:.6,open:.75},Jt=e=>e.toFixed(4),YT=[1,2,3],JT=e=>e.map((n,r)=>(Math.max(0,Math.min(255,Math.round(n)))&-4)+YT[r]);var XT=[2,3,1],ZT=e=>e.map((n,r)=>(Math.max(0,Math.min(255,Math.round(n)))&-4)+XT[r]);var QT=`
 float cityHomeX = 0.0, cityHomeHalfH = 0.0, cityNoHome = 0.0, cityGrand = 0.0;`,eI=`
     cityHomeX = vFacUv.x * cityMu; cityHomeHalfH = cityGlassOff.w * length(cityPV);
     vec3 cityMark = mod(floor(vAccent * 255.0 + 0.5), 4.0);

@@ -7655,6 +7655,7 @@ void homeMoreGrand(vec3 o, vec3 rd, float H, float D, float kind, float seed, fl
         if (v !== null && v !== "") return v !== "0";
       }
       if (search === void 0 && typeof g3.__canalRecallHomeRooms === "boolean") return g3.__canalRecallHomeRooms;
+      if (g3.matchMedia?.("(pointer: coarse)").matches) return false;
       return !(search === void 0 && g3.process?.env?.HOME_ROOMS === "0");
     } catch {
       return true;
