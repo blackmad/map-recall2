@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## The night's browser tests, third round (2026-12-28)
+
+126 were red on 28 December, 106 of the night before were green again. What was wrong in the game, and is not now:
+
+- **Names under the cards.** The map's names were placed where the street sign, the goal, the fact card or the radar lies over them, so their two ends stuck out. The old engine kept clear of the cards; the game's own engine never asked. `engine/hudBoxes.ts` gives the placement the cards' boxes (`taken` in `ownMap/labels.ts`), in steps of 16 px so that a sliding card does not place every name again each frame. The fact card was also handed over in a shape that `hud.noteCard` throws away.
+- **A bike standing still far from its route** had the route planned and the ground overlay drawn again every two seconds (`game/routeSelection.ts`, `LIVE_ROUTE_REPLAN_MOVE`): the same spot gives the same route.
+- **The Schellingwouderbrug never asked for its water.** The Buiten-IJ is mapped as two halves that meet along the bridge, so its shore runs beside the rider all the way and its course stops short of the deck. `waterAcrossLongDeck` (`game/landmarkData.ts`) lays the water across a long deck at its middle when no mapped line crosses it: three bridges of 273 (also the Commandantsbrug and the Pernaubrug). Left: the Amsterdamsebrug has the IJmeer as its water and stands over the Amsterdam-Rijnkanaal.
+- **"Point" steering on a phone** turned the picture in the view from above, which already turns by itself (`camera.turnsItself`).
+- **A review ride** was a plain ride after a reload (`chainedRun.ts`).
+- **The longest neighbourhood names** ran 8 px past the phone's postcard: the photo gives way (`noticeCards.ts`).
+
+What was wrong in the tests: most looked for houses in `tb.chunks` only, for cards on the canvas instead of the page, or timed the machine. Six picture-makers compare nothing and now run without drawing (`// no-draw:`), about four hours a night; the state shards went from 10 to 16, because `rail-beds` alone loads 200 rides.
+
+- A local run "without drawing" needs `NO_DRAW=1` on the **server** (`server.ts` serves `no-draw.js`), not only on Playwright.
+
 ## Phones let go of painted signs, spare map sheets and the hand-made buildings' shapes (2026-12-28)
 
 - **Why:** an iPhone closes a page at 2 GB, and one ride in seven ended that way by the Leidseplein on 27 December.

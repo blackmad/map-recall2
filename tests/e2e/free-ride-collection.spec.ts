@@ -133,7 +133,9 @@ test('collection (?collection=1 opt-in): checklist on the plaque, token ≤ 24 p
   console.log('G4 ahead token', JSON.stringify(ahead));
   // Straight ahead: never drawn on the corridor.
   expect(ahead.screen).toBeNull();
-  expect(ahead.hidden).toBe('corridor');
+  // A phone looks down on the bike and may be turned aside of the way ahead, so 40 m on can lie past its edge.
+  if (test.info().project.name === 'iphone') expect(['corridor', 'offscreen']).toContain(ahead.hidden);
+  else expect(ahead.hidden).toBe('corridor');
 
   // The rest of the list back to unopened: the token leads round it.
   await page.evaluate((keys) => {

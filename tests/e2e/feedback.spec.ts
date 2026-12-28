@@ -73,7 +73,11 @@ test('game feedback freezes updates and releases controls when closed', async ({
   await openRoute(page, {travelMode:'car'});
   // The default engine is the game's own (no MapLibre map to wait on): wait for the ride and a world canvas.
   await page.waitForFunction(() => { const g = (window as any).canalRecallGame; return g?.state === 4 && !!g.vectorMap?.frameCanvas?.(); }, null, { timeout: 90_000 });
-  await page.locator('.cf-launch').click();
+  // On a ride the button stays out of the way until the map is touched (utilityTuck.ts), for three seconds.
+  await expect(async () => {
+    if (test.info().project.name === 'iphone') await page.touchscreen.tap(195, 260); else await page.mouse.move(400 + Math.random() * 80, 300);
+    await page.locator('.cf-launch').click({ timeout: 2_500 });
+  }).toPass({ timeout: 60_000 });
   expect(await page.evaluate(() => (window as any).canalRecallGame._feedbackOpen)).toBe(true);
   const position = await page.evaluate(() => { const g=(window as any).canalRecallGame; g._update(1); return {x:g.player.x,y:g.player.y}; });
   await page.locator('#cf-text').fill('Rendering feedback from the game');

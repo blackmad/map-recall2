@@ -31,9 +31,9 @@ test('the DESTINATION pill centres its caps', async ({ page }) => {
     g.renderer.drawTrack(g.camera, g.track);
     const r = g.renderer.destinationPillRect;
     const k = g.ctx.getTransform().a;
-    // The pill: rows 38..58 of the pin+pill rect, inset from the rounded ends.
-    const x = Math.round((r.x + 12) * k), y = Math.round((r.y + 38) * k);
-    const w = Math.round((r.width - 24) * k), h = Math.round(20 * k);
+    // The pill: rows 40..70 of the pin+pill rect (renderer.js _drawDestination), inset from the rounded ends.
+    const x = Math.round((r.x + 8) * k), y = Math.round((r.y + 40) * k);
+    const w = Math.round((r.width - 16) * k), h = Math.round(30 * k);
     const data = g.ctx.getImageData(x, y, w, h).data;
     const inked: number[] = [];
     for (let row = 0; row < h; row++) {
@@ -63,19 +63,18 @@ test('map labels are under the HUD canvas and kept out of its cards', async ({ p
   await page.waitForTimeout(800);
   const avoid = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    const overlay = g.vectorMap._labelOverlay;
+    const labels = g.vectorMap._labels;
     const b = g._recenterBtnBounds, pill = g.renderer.destinationPillRect;
-    if (!overlay || !b || !pill || g.state !== 4) return { ready: false, button: false, pill: false, radar: false };
-    const box = g.canvas.getBoundingClientRect();
-    const origin = overlay.root.getBoundingClientRect();
-    const rects: Array<{ x: number; y: number; width: number; height: number }> = overlay.hudRects(g, origin);
-    const s = box.width / g.viewport.width;
-    const has = (r: { x: number; y: number; width: number; height: number }) => rects.some(q =>
-      Math.abs(q.x - (box.left - origin.left + r.x * s)) < 1 && Math.abs(q.y - (box.top - origin.top + r.y * s)) < 1
-      && Math.abs(q.width - r.width * s) < 1 && Math.abs(q.height - r.height * s) < 1);
+    if (!labels?.taken || !b || !pill || g.state !== 4) return { ready: false, button: false, pill: false, radar: false };
+    // The boxes no name may touch (engine/hudBoxes.ts), in frame px.
+    const frame = g.vectorMap.host.viewport(), sx = frame.width / g.viewport.width, sy = frame.height / g.viewport.height;
+    const boxes: number[][] = labels.taken;
+    const has = (r: { x: number; y: number; width: number; height: number }) => boxes.some(q =>
+      q[0] <= Math.max(0, r.x * sx) && q[1] <= Math.max(0, r.y * sy)
+      && q[2] >= Math.min(frame.width, (r.x + r.width) * sx) && q[3] >= Math.min(frame.height, (r.y + r.height) * sy));
     return { ready: true, button: has({ x: b.x, y: b.y, width: b.w, height: b.h }), pill: has(pill), radar: has(g._hudRects().minimap) };
   });
-  // The plan places no label over any of these (labelPlan drops a box that meets a HUD rect).
+  // The plan places no label over any of these (ownMap/labels.ts `taken`).
   expect(avoid).toEqual({ ready: true, button: true, pill: true, radar: true });
 });
 

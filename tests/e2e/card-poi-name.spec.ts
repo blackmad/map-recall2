@@ -102,7 +102,6 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
   console.log('booted');
 
   // 1. The gurdwara's label.
-  await lookAt(page, GURDWARA.center, 17.3, 50, 0);
   // The own engine draws labels on a canvas (labelLayer.ts, frame px); the legacy map as DOM (labelOverlay.ts, CSS px).
   const findLabel = (name: string) => page.evaluate((name) => {
     const vm = (window as any).canalRecallGame.vectorMap;
@@ -115,9 +114,15 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
     }
     return null;
   }, name);
-  // Placed, and still there a second later: names come and go while the city arrives.
+  // Placed, and still there a while later: names come and go while the city arrives. Looking north the houses in front
+  // hide it once they are there (engine/labelOcclusion.ts), so it is looked for from the other sides too.
   let label = null as Awaited<ReturnType<typeof findLabel>>;
-  await expect.poll(async () => { if (!await findLabel(GURDWARA.name)) return false; await page.waitForTimeout(1000); return !!(label = await findLabel(GURDWARA.name)); }, { timeout: 60_000 }).toBe(true);
+  for (const bearing of [180, 90, 270, 0]) {
+    await lookAt(page, GURDWARA.center, 17.3, 50, bearing);
+    await expect.poll(async () => { if (!await findLabel(GURDWARA.name)) return false; await page.waitForTimeout(4000); return !!(label = await findLabel(GURDWARA.name)); }, { timeout: 25_000 }).toBe(true).catch(() => {});
+    if (label) break;
+  }
+  expect(label, 'the gurdwara is named on the map from some side').not.toBeNull();
   if (!label) throw new Error('unreachable');
   if (label.frame) await clickFrame(page, label.x, label.y); else await page.mouse.click(label.x, label.y);
   const gurdwara = await notice(page);
