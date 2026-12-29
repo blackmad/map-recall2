@@ -700,10 +700,10 @@ test('touch MSAA and shadow-caster defaults preserve notch-0 visual parity while
   assert.equal(defaultAntialias({ deviceMemory: 8, coarse: false }), true);
   assert.equal(defaultAntialias({ deviceMemory: 2, coarse: false }), false);
 
-  assert.equal(resolveShadowCasterM(null, '', true), null, 'notch 0 keeps full shadow box unless governor steps');
-  assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '', true), SHADOW_CASTER_M, 'notch 1+ applies 150 m caster cap');
+  assert.equal(resolveShadowCasterM(null, '', true), SHADOW_CASTER_M, 'touch caps horizontal shadow casters to 150 m at notch 0');
+  assert.equal(resolveShadowCasterM(110, '', true), 110, 'stricter notch cap still wins');
   assert.equal(resolveShadowCasterM(null, '', false), null, 'desktop keeps full shadow box at notch 0');
-  assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '?shadowCasterM=0', true), null, '?shadowCasterM=0 disables cap');
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=0', true), null, '?shadowCasterM=0 disables cap');
   assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '?shadowCasterM=off', true), null);
   assert.equal(resolveShadowCasterM(null, '?shadowCasterM=120', true), 120);
 });

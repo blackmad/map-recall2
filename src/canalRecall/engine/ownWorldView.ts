@@ -173,10 +173,12 @@ export function defaultAntialias(env: { deviceMemory?: unknown; coarse?: boolean
 }
 
 /**
- * Shadow-caster distance cap (`?shadowCasterM=0|off` disables, `?shadowCasterM=<m>` sets metres). Defaults to the
- * detail governor's `notchM` (null at notch 0 so full-detail frames stay byte-for-byte unchanged, 150 m at notch 1+).
+ * Shadow-caster distance cap (`?shadowCasterM=0|off` disables, `?shadowCasterM=<m>` sets metres). Touch screens cap
+ * horizontal ground shadow-caster reach to SHADOW_CASTER_M (150 m) at notch 0 too: phone-size (402x874) comparisons
+ * match full shadows while cutting `above` shadow triangles by 47% and preventing 143 ms notch-0 shadow spikes from
+ * tripping the render governor into dropping sun shadows for the rest of the ride.
  */
-export function resolveShadowCasterM(notchM: number | null, search = '', _touch = false): number | null {
+export function resolveShadowCasterM(notchM: number | null, search = '', touch = false): number | null {
   try {
     const raw = new URLSearchParams(search).get('shadowCasterM');
     if (raw === '0' || raw === 'off' || raw === 'false') return null;
@@ -185,6 +187,7 @@ export function resolveShadowCasterM(notchM: number | null, search = '', _touch 
       if (Number.isFinite(asked) && asked > 0) return asked;
     }
   } catch (_) { /* malformed query */ }
+  if (touch) return notchM === null ? SHADOW_CASTER_M : Math.min(notchM, SHADOW_CASTER_M);
   return notchM;
 }
 
