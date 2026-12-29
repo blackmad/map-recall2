@@ -2316,7 +2316,8 @@ export class SignatureLandmarks {
    * loading screen nothing waits.
    */
   _inTurns(spec, steps, reveal = null) {
-    const marked = step => () => { hitchBegin(); try { const parts = step(); return Array.isArray(parts) ? parts.map(marked) : undefined; } finally { hitchEnd('landmark-parse', 0, spec.id); } };
+    const label = spec?.id ?? 'building-type';
+    const marked = step => () => { hitchBegin(); try { const parts = step(); return Array.isArray(parts) ? parts.map(marked) : undefined; } finally { hitchEnd('landmark-parse', 0, label); } };
     return inTurns(steps.map(marked), this._turnBudget(reveal));
   }
   _turnBudget(reveal = null) { return reveal || this._suspended || (globalThis.__canalUploadCoordinator?.hurried?.() ?? true) ? null : pageFrameBudget(); }
