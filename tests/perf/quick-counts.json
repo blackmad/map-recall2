@@ -1,36 +1,36 @@
 {
  "views": {
   "desktop westerkerk": {
-   "triangles": 3412632,
-   "draws": 337,
-   "programs": 98,
-   "linksInFrame": 46,
-   "gpuMB": 624.5,
-   "loadMB": 247.7
+   "triangles": 3692919,
+   "draws": 349,
+   "programs": 100,
+   "linksInFrame": 35,
+   "gpuMB": 612.5,
+   "loadMB": 248.7
   },
   "phone westerkerk": {
-   "triangles": 1064382,
-   "draws": 278,
-   "programs": 65,
-   "linksInFrame": 29,
-   "gpuMB": 221.3,
-   "loadMB": 149.2
+   "triangles": 1038436,
+   "draws": 302,
+   "programs": 61,
+   "linksInFrame": 19,
+   "gpuMB": 208.4,
+   "loadMB": 151.9
   },
   "desktop belt-36s": {
    "triangles": 3717621,
    "draws": 386,
-   "programs": 97,
-   "linksInFrame": 49,
-   "gpuMB": 811.9,
-   "loadMB": 268.2
+   "programs": 94,
+   "linksInFrame": 34,
+   "gpuMB": 788.8,
+   "loadMB": 261.7
   },
   "phone belt-36s": {
-   "triangles": 1331806,
-   "draws": 313,
-   "programs": 67,
-   "linksInFrame": 30,
-   "gpuMB": 230.5,
-   "loadMB": 174
+   "triangles": 1225268,
+   "draws": 297,
+   "programs": 66,
+   "linksInFrame": 20,
+   "gpuMB": 213.6,
+   "loadMB": 159.9
   }
  },
  "history": [
@@ -197,6 +197,44 @@
      "linksInFrame": 46,
      "gpuMB": 624.5,
      "loadMB": 247.7
+    }
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "why": "The 338 hand-made canal houses near the Westerkerk (PR 776); David accepted the heavier view on a card, 29 December 2026",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3692919,
+     "draws": 349,
+     "programs": 100,
+     "linksInFrame": 35,
+     "gpuMB": 612.5,
+     "loadMB": 248.7
+    },
+    "phone westerkerk": {
+     "triangles": 1038436,
+     "draws": 302,
+     "programs": 61,
+     "linksInFrame": 19,
+     "gpuMB": 208.4,
+     "loadMB": 151.9
+    },
+    "desktop belt-36s": {
+     "triangles": 3872145,
+     "draws": 386,
+     "programs": 94,
+     "linksInFrame": 34,
+     "gpuMB": 788.8,
+     "loadMB": 261.7
+    },
+    "phone belt-36s": {
+     "triangles": 1225268,
+     "draws": 297,
+     "programs": 66,
+     "linksInFrame": 20,
+     "gpuMB": 213.6,
+     "loadMB": 159.9
     }
    }
   }
