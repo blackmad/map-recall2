@@ -693,9 +693,9 @@ export class InventoryTrees {
     const set=this.cellsActive?this.cellSet:null;
     // About a millisecond; three while nothing is placed yet (a first landing: no drawn trees to protect); more on a
     // machine with no idle time at all, or the street stays bare for minutes (treeIdleBudgetMs).
-    const coarseTouch=typeof window!=='undefined'&&!!window.matchMedia?.('(pointer: coarse)')?.matches;
+    const t0=performance.now(),coarseTouch=typeof window!=='undefined'&&!!window.matchMedia?.('(pointer: coarse)')?.matches;
     const rawBudget=treeIdleBudgetMs(deadline,!!set&&set.instances>0,t0-(this.cellIdleAt??t0));
-    const t0_idle=t0,budget=coarseTouch&&!!set&&set.instances>0?Math.min(rawBudget,2.5):rawBudget,left=()=>performance.now()-t0_idle<budget;
+    const budget=coarseTouch&&!!set&&set.instances>0?Math.min(rawBudget,2.5):rawBudget,left=()=>performance.now()-t0<budget;
     const compileBatch=coarseTouch?4:8;
     this.cellIdleAt=t0;
     this.debugCells.idleSlices++;
