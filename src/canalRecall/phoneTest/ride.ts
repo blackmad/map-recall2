@@ -82,6 +82,9 @@ function run(state: TestState, variant: string): void {
     if (g.travelMode !== 'car') { finish({ variant, kind: 'failed', why: `started on the ${g.travelMode ?? 'wrong vehicle'}, not the bike` }); return; }
     // The rider's eyes need the 3D view; a player who rides with the flat map keeps that choice.
     const flags = new URLSearchParams(location.search);
+    const askedRideS = Number(flags.get('rideS'));
+    const targetRideS = Number.isFinite(askedRideS) && askedRideS > 0 ? askedRideS : (variantOf(variant)?.rideS ?? RIDE_S);
+    const loopRail = Number.isFinite(askedRideS) && askedRideS > 0;
     if (flags.get('view') === 'north' && g.camera) { g.viewMode = g.camera.viewMode = 'north'; g.camera.northUp = true; }
     if (flags.has('cam') && g.camera && g.viewMode !== 'chase') { g.viewMode = g.camera.viewMode = 'chase'; g.camera.northUp = false; g.vectorMap?.setDetailedBuildingsVisible?.(true); }
     phase = 'riding'; startedAt = clock();
@@ -108,6 +111,9 @@ function run(state: TestState, variant: string): void {
       // By the clock, not by the game's step (it holds back after a slow frame): every ride passes the same places in the same time.
       if (now >= setOff && !measuring) along += v * Math.min(0.5, last ? (now - last) / 1000 : 0);
       last = now;
+      // Closed-loop soak (?rideS=300): wrap around the Westermarkt -> Westermarkt ring until targetRideS elapses.
+      const total = r.cum[r.cum.length - 1] ?? 0;
+      if (loopRail && total > 0 && along >= total && now - setOff < targetRideS * 1000) along %= total;
       const at = railAt(r, along);
       let d = at.angle - this.angle; d = Math.atan2(Math.sin(d), Math.cos(d));
       this.x = at.x; this.y = at.y; this.angle += d * 0.1;
@@ -124,7 +130,7 @@ function run(state: TestState, variant: string): void {
       if (now < setOff || measuring) return;
       if (prev) intervals.push(now - prev);
       prev = now;
-      if (now - setOff > (variantOf(variant)?.rideS ?? RIDE_S) * 1000) end();
+      if (now - setOff > targetRideS * 1000) end();
     };
     const host = g.vectorMap?.host;
     if (host) host.on('render', drawn);

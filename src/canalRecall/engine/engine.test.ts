@@ -752,3 +752,11 @@ test('street-level ground base refresh slices across frames and preserves unbudg
   (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, true, [4.89, 52.37]);
   assert.equal(budgets.at(-1), 'unbudgeted');
 });
+
+test('marketSignScaleFromSearch defaults to 0.5 (512x1328 under 2K) and accepts ?marketSignScale override', async () => {
+  const { marketSignScaleFromSearch } = await import('./marketLayer');
+  assert.equal(marketSignScaleFromSearch(''), 0.5);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=1'), 1);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=0.75'), 0.75);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=bad'), 0.5);
+});
