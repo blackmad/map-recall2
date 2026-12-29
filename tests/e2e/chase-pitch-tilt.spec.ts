@@ -44,6 +44,14 @@ test('choosing Chase in setup gives a 3D pitch and the tilt slider moves it', as
   expect(chase, 'chase pitch').toBeGreaterThan(30);
   await page.keyboard.press('g');
   const slider = page.locator('#live-tilt');
+  if (test.info().project.name === 'iphone') {
+    // A phone's view from above picks its own tilt (engine/aboveView.ts), so the settings offer no slider for it.
+    expect(chase).toBeGreaterThan(51);
+    expect(chase).toBeLessThan(65);
+    await expect(page.locator('#live-zoom')).toBeVisible();
+    await expect(slider).toHaveCount(0);
+    return;
+  }
   await expect(slider).toBeVisible();
   const range = await slider.evaluate((el: HTMLInputElement) => ({ min: Number(el.min), max: Number(el.max), value: Number(el.value) }));
   expect(range.value, 'slider starts at the default tilt').toBe(0);

@@ -3843,6 +3843,21 @@
     return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   }
 
+  // src/canalRecall/game/recallRules.ts
+  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
+  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
+  function hudWithholdsRouteName(input2) {
+    if (input2.promptName) return true;
+    if (input2.teaches) return false;
+    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
+    if (!input2.roadName || input2.roadName === input2.currentName) return false;
+    return !input2.revealed && !input2.learned;
+  }
+  function routePlaqueName(input2) {
+    const answerHidden = hudWithholdsRouteName(input2);
+    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
+  }
+
   // src/canalRecall/game/landmarkData.ts
   function pointInPolygon(x, y, ring) {
     let inside = false;
@@ -5958,6 +5973,12 @@
     if (!a || !b || a.id === b.id) return null;
     return userPicked ? { from: a, to: b, userPicked: true } : { from: a, to: b };
   }
+  function legToStore(stored, riding, review) {
+    if (!riding) return null;
+    const same = sameLeg(stored, riding);
+    if (same && (!review || stored?.review)) return null;
+    return review ? { ...riding, review: true } : riding;
+  }
   function sameLeg(a, b) {
     return !!a && !!b && a.from.id === b.from.id && a.to.id === b.to.id && !!a.userPicked === !!b.userPicked;
   }
@@ -5966,6 +5987,7 @@
     if (leg.userPicked) return "user-picked";
     const poi = pois.find((candidate) => candidate.id === leg.to.id);
     if (!poi) return leg.to.id.startsWith("lm-") || !leg.to.name ? "left-the-pool" : "not-a-pool-place";
+    if (leg.review) return "kept";
     const inRange = pois.filter((candidate) => candidate.id !== leg.from.id && kmBetween(candidate, leg.from) <= ROUTE_POI_MAX_PAIR_KM);
     const factor = fameTierFactor(poi, tailOpenness(leg.from, samples), tailFloorFor(inRange));
     return factor >= RESUME_MIN_TIER_FACTOR ? "kept" : "below-the-tier";
@@ -6427,8 +6449,8 @@
      * leg, it is written here once, while it loads or rides.
      */
     _runNoteLeg(run) {
-      const leg = rideLeg(this.routeFrom, this.routeTo, !!this._routeToUserPicked);
-      if (!leg || sameLeg(run.nextLeg ?? null, leg)) return;
+      const leg = legToStore(run.nextLeg ?? null, rideLeg(this.routeFrom, this.routeTo, !!this._routeToUserPicked), !!this._reviewRoute);
+      if (!leg) return;
       this._run = withNextLeg(run, leg);
       saveRun(storage2(), this._run);
     }
@@ -8715,21 +8737,6 @@
     return false;
   }
 
-  // src/canalRecall/game/recallRules.ts
-  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
-  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
-  function hudWithholdsRouteName(input2) {
-    if (input2.promptName) return true;
-    if (input2.teaches) return false;
-    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
-    if (!input2.roadName || input2.roadName === input2.currentName) return false;
-    return !input2.revealed && !input2.learned;
-  }
-  function routePlaqueName(input2) {
-    const answerHidden = hudWithholdsRouteName(input2);
-    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
-  }
-
   // src/canalRecall/ownMap/labelPolicy.ts
   function withheldNames(game2) {
     const asked = game2.quizPromptName && game2.quizWithheldNames?.length ? game2.quizWithheldNames : NO_NAMES;
@@ -10995,7 +11002,7 @@
           if (input2) input2.value = String(this.camera.zoom);
         }
       };
-      const twistable = () => this.state !== GameState.MENU && isPitchedView(this.viewMode);
+      const twistable = () => this.state !== GameState.MENU && isPitchedView(this.viewMode) && !this.camera.turnsItself;
       let persistTwistTimer = 0;
       const twist = (clockwiseDeg) => {
         if (!clockwiseDeg) return;

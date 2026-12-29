@@ -843,7 +843,7 @@ class GameRouteRuntime {
     // While a junction call is open the line stops at the corner and is not planned round it (junctionCallRuntime.ts).
     const callEnd = this._junctionLineEnd ? this._junctionLineEnd() : null;
     const decision = CanalRecallRoute.advanceLiveRoute(
-      { index: this._liveRouteIndex, rerouteTimer: this._rerouteTimer },
+      { index: this._liveRouteIndex, rerouteTimer: this._rerouteTimer, replanned: this._replanned },
       this.routePath, this.player, 0);
     this._rerouteTimer = decision.state.rerouteTimer;
     let bestIndex = decision.nearestIndex;
@@ -851,6 +851,7 @@ class GameRouteRuntime {
       const fresh = this.track.findRoute({ x: this.player.x, y: this.player.y }, this.track.finishPoint);
       if (fresh && fresh.length >= 2) {
         this.routePath = fresh;
+        this._replanned = { x: this.player.x, y: this.player.y, route: fresh };
         bestIndex = 0;
         this._liveRouteIndex = -1;
       }

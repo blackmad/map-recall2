@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   rideLeg,
   sameLeg,
+  legToStore,
   addStop,
   chainBonus,
   endRun,
@@ -243,4 +244,10 @@ test('rideLeg: the leg being ridden, whatever dealt it (R2-1: a review ride stor
   assert.ok(sameLeg(leg, rideLeg(anne, vondel)));
   assert.ok(!sameLeg(leg, rideLeg(vondel, anne)));
   assert.ok(!sameLeg(null, leg));
+  // A review ride is stored as one, and stays one when a reload no longer knows.
+  const review = legToStore(leg, leg, true);
+  assert.equal(review?.review, true);
+  assert.equal(legToStore(review, leg, false), null);
+  assert.equal(legToStore(leg, leg, false), null);
+  assert.equal(legToStore(review, rideLeg(vondel, anne), false)?.review, undefined, 'the next leg starts afresh');
 });

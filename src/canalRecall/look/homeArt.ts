@@ -21,11 +21,14 @@ let shared: HomeArtUniforms | undefined;
 export function homeArtUniforms(THREE: any, wanted: boolean): HomeArtUniforms {
   if (!wanted || !homeArtOn() || typeof Image === 'undefined' || typeof document === 'undefined') return { homeArt: { value: null }, homeArtReady: { value: 0 }, homePieces: { value: HOME_PIECES } };
   if (shared) return shared;
+  let src: string;
+  // A page with no address of its own (a render tool's blank page) has nowhere to fetch the sheet from: the drawn shapes stay.
+  try { src = new URL(HOME_ART.file, document.baseURI).href; } catch { return { homeArt: { value: null }, homeArtReady: { value: 0 }, homePieces: { value: HOME_PIECES } }; }
   const u: HomeArtUniforms = shared = { homeArt: { value: null }, homeArtReady: { value: 0 }, homePieces: { value: HOME_PIECES } };
   const image = new Image();
   // Behind everything the first view needs.
   (image as { fetchPriority?: string }).fetchPriority = 'low';
-  image.src = new URL(HOME_ART.file, document.baseURI).href;
+  image.src = src;
   image.decode().then(() => {
     const t = new THREE.Texture(image);
     t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = 4;

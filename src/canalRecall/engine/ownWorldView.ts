@@ -74,6 +74,7 @@ import { boatHudFromQuery } from './boatHud';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
+import { hudBoxes } from './hudBoxes';
 import { cardWithheldNames, textSpoils } from '../game/cardSpoilers';
 import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
 import type { MarkedPlace } from '../labels/labelDedupe';
@@ -1348,6 +1349,7 @@ export class OwnWorldView implements WorldViewOracles {
       });
     } else this._labels.setOcclusion(null);
     this._labels.setMarked(this.freeRideMarked());
+    this._labels.setTaken(hudBoxes(W().canalRecallGame, this.host.viewport()));
     const lp = framePhases();
     if (lp) lp.add('labels: setup (outside draw)', performance.now() - labelsT0);
     const rec = hitchRecorder();

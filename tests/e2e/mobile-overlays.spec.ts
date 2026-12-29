@@ -113,7 +113,10 @@ test('street pad: parked until pressed, then rides on, queues a turn, and back t
   await tap(buttons.left);
   const left = await pose();
   expect(left.queued === -1 || left.turning, 'a tap on ◀ queues a left and sets off').toBe(true);
-  await page.waitForTimeout(1500);
+  // By the ride's own clock: a machine without a graphics card rides slower than the clock on the wall.
+  const clock = () => page.evaluate(() => (window.canalRecallGame as unknown as { raceTime: number }).raceTime);
+  const set = await clock();
+  await expect.poll(async () => await clock() - set, { timeout: 45_000 }).toBeGreaterThan(1.5);
   const rolled = await pose();
   expect(Math.hypot(rolled.x - start.x, rolled.y - start.y), 'then the bike rides along the street by itself').toBeGreaterThan(30);
   await tap(buttons.right);
@@ -121,17 +124,20 @@ test('street pad: parked until pressed, then rides on, queues a turn, and back t
   expect(right.queued === 1 || right.turning, 'a tap on ▶ queues a right').toBe(true);
   const before = await pose();
   await tap(buttons.back);
-  let turned = 0, last = before.angle, slowest = Infinity;
-  for (let t = 0; t < 3000; t += 100) {
+  // The furthest it swings either way: a right already begun counts against the turn round in a plain sum.
+  let turned = 0, most = 0, least = 0, last = before.angle, slowest = Infinity;
+  const until = await clock() + 3, giveUp = Date.now() + 45_000;
+  for (let ridden = 0; ridden < until && Date.now() < giveUp; ridden = await clock()) {
     await page.waitForTimeout(100);
     const now = await pose();
     const step = Math.atan2(Math.sin(now.angle - last), Math.cos(now.angle - last));
     turned += step;
+    most = Math.max(most, turned); least = Math.min(least, turned);
     last = now.angle;
     slowest = Math.min(slowest, now.speed);
   }
   // Round onto the street's own line, which need not be exactly 180°.
-  expect(Math.abs(turned) * 180 / Math.PI, 'a tap on back swings the bike round').toBeGreaterThan(120);
+  expect((most - least) * 180 / Math.PI, 'a tap on back swings the bike round').toBeGreaterThan(120);
   expect(slowest, 'without rolling backwards').toBeGreaterThanOrEqual(0);
 });
 

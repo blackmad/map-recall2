@@ -535,6 +535,11 @@ check('labels stay within the budget, clear of the HUD, and venues stay near the
   check('regression: riding along the Prinsengracht over the Nieuwe-Wercksbrug deck end asks nothing (teaser 2026-10-22)', () => {
     for (const asked of [...both(eastQuay), ...both(westQuay)]) assert.deepEqual(asked, [], `asked ${asked} riding along the canal`);
   });
+  // Its water is mapped as two halves meeting along the bridge (landmarkData.waterAcrossLongDeck).
+  const overSchellingwouderbrug: LL[] = [[52.376389, 4.963935], [52.378871, 4.967363], [52.380126, 4.96914]];
+  check('regression: the Schellingwouderbrug asks for the Buiten-IJ, once each way', () => {
+    for (const asked of both(overSchellingwouderbrug)) assert.deepEqual(asked, ['Schellingwouderbrug|Buiten-IJ']);
+  });
   check('positive control: Westermarkt to Rozengracht over the Nieuwe-Wercksbrug asks for the Prinsengracht', () => {
     for (const asked of both(acrossNieuweWercksbrug)) assert.deepEqual(asked, ['Nieuwe-Wercksbrug|Prinsengracht']);
   });

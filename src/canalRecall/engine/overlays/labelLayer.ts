@@ -14,7 +14,7 @@ import { clearCanvas2d } from '../../clearCanvas2d';
 import { markerDuplicatePoiIds, type MarkedPlace } from '../../labels/labelDedupe';
 import { framePhases } from '../framePhases';
 import { LABEL_ROOT_CLASS } from '../../labels/labelStyle';
-import { placeLabels, drawPlacedLabels, LabelPlacement, type LabelCandidate, type LabelKind, type LabelPaint, type PlacedLabel } from '../../ownMap/labels';
+import { placeLabels, drawPlacedLabels, LabelPlacement, type LabelBox, type LabelCandidate, type LabelKind, type LabelPaint, type PlacedLabel } from '../../ownMap/labels';
 import { OwnLabelFade, type DrawnLabel } from '../../ownMap/labelFade';
 import { calmLabels, labelCalmFlag } from '../../ownMap/labelCalm';
 import { neighbourhoodLabelVisible, poiLabelVisible, streetLabelVisible, type LabelContext } from '../../ownMap/labelPolicy';
@@ -311,6 +311,14 @@ export class LabelLayer {
   /** Map POI ids a Free Ride marker names (setMarked). */
   markedOut: ReadonlySet<string> = new Set();
   /** Game point labels by group (answered street name, ferry landings). */
+  /** The riding screen's cards, frame px (engine/hudBoxes.ts): no name is placed where one would cover it. */
+  setTaken(boxes: readonly LabelBox[]): void {
+    const key = boxes.join('|');
+    if (key === this.takenKey) return;
+    this.takenKey = key; this.taken = boxes; this.rev++;
+  }
+  private taken: readonly LabelBox[] = [];
+  private takenKey = '';
   /** The occlusion footprints changed (labelOcclusion.ts reindexForLabels): the next draw is a full placement. */
   occlusionChanged(): void { this.rev++; }
   setPoints(group: string, points: PointLabel[]): void { this.extra.set(group, points); this.rev++; }
@@ -517,7 +525,7 @@ export class LabelLayer {
     // Game point labels always compete first (priority above every map label).
     for (const points of this.extra.values()) for (const p of points) seen.add({ id: p.id, text: p.text, kind: p.kind, priority: 1e6 + p.priority, at: toLocal(p.lngLat[0], p.lngLat[1]), minZoom: p.minZoom ?? 0 });
     const options = {
-      project, width: vp.width, height: vp.height, zoom,
+      project, width: vp.width, height: vp.height, zoom, taken: this.taken,
       advance: (ch: string, kind: LabelCandidate['kind']) => this.advance(ch, kind), fontSize, maxDepth: frame.distance * 4,
       // First person: a name once in view (feedback of 2026-12-19, Korte Prinsengracht drawn four times along one quay,
       // street and canal). 260 px apart is a map's spacing; at eye level 45 m of quay spans the whole screen.
