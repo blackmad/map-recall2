@@ -258,7 +258,12 @@ export class RoomKitLayer {
   /** Compile the kit's programs while the ride loads, not in the first frame that shows a shop. `compile` must be the shared
    *  frame's: a program is keyed by the scene's lights, fog and tone curve, so one built against a bare scene is never used. */
   warm(compile: (object: any) => void): void {
-    const spare = this.instanced(new this.THREE.BufferGeometry(), this.material, 'warm', true), held = [this.shell, this.shadow, this.glass, ...this.spill, spare].map(b => { const v = b.mesh.visible; b.mesh.visible = true; return v; });
+    const THREE = this.THREE, warmGeo = new THREE.BufferGeometry();
+    warmGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    warmGeo.setAttribute('packN', new THREE.BufferAttribute(new Int8Array(12), 4, true));
+    warmGeo.setAttribute('packC', new THREE.BufferAttribute(new Uint8Array(12), 4, true));
+    warmGeo.setIndex(new THREE.BufferAttribute(new Uint16Array([0, 1, 2]), 1));
+    const spare = this.instanced(warmGeo, this.material, 'warm', true), held = [this.shell, this.shadow, this.glass, ...this.spill, spare].map(b => { const v = b.mesh.visible; b.mesh.visible = true; return v; });
     compile(this.root);
     [this.shell, this.shadow, this.glass, ...this.spill, spare].forEach((b, i) => { b.mesh.visible = held[i]; }); this.root.remove(spare.mesh); spare.mesh.geometry.dispose();
   }

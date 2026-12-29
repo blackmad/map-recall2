@@ -46,7 +46,7 @@ export interface LandmarkBatchOptions {
 }
 
 interface Slot { key: string; geometry: any; geometryId: number; instanceId: number; vertices: number; indices: number; visible: boolean }
-interface Batch { mesh: any; vertices: number; indices: number }
+interface Batch { mesh: any; vertices: number; indices: number; configured: boolean }
 
 /** Room a batch needs for `vertices`/`indices` more: grow to 1.5x what is then live, at least 1.5x today. */
 export function grownCapacity(current: number, live: number, need: number): number {
@@ -98,6 +98,7 @@ export class LandmarkBatch {
     batch.vertices += vertices; batch.indices += indices;
     this.slots.set(id, { key, geometry, geometryId, instanceId, vertices, indices, visible: true });
     this.setMatrix(id, matrixInParent);
+    if (!batch.configured) { batch.configured = true; this.o.configure?.(batch.mesh, key); }
     return true;
   }
 
@@ -174,9 +175,8 @@ export class LandmarkBatch {
     // Instances are culled one by one; the batch's own bounds would need recomputing on every add.
     mesh.frustumCulled = false;
     mesh.perObjectFrustumCulled = true;
-    this.o.configure?.(mesh, key);
     this.o.parent.add(mesh);
-    batch = { mesh, vertices: 0, indices: 0 };
+    batch = { mesh, vertices: 0, indices: 0, configured: false };
     this.batches.set(key, batch);
     return batch;
   }

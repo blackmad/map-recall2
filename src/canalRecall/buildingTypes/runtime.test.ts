@@ -245,3 +245,62 @@ test('createBuildingTypes (#78): lit (shared-frame) Lambert slot materials merge
   assert.equal(shader2.uniforms.btT1.value, tex[1]);
   area.dispose();
 });
+
+test('createBuildingTypes loads unit GLBs in parallel while keeping deterministic texture order and interleaved attribute decoding', async () => {
+  const enu = { value: new THREE.Matrix3() }, texA = new THREE.Texture(), texB = new THREE.Texture();
+  const mat = (t: THREE.Texture) => {
+    const m = new THREE.ShaderMaterial({ uniforms: { map: { value: t }, tint: { value: new THREE.Vector3(1, 1, 1) }, uvScale: { value: 1 }, enuFromWorld: enu }, vertexShader: 'void main(){}', fragmentShader: 'void main(){}' });
+    m.userData = { materialSlot: 'brick' };
+    return m;
+  };
+  // Interleaved geometry on u1 to prove readAttribute decodes non-Float32/interleaved buffers accurately.
+  const makeInterleavedScene = (t: THREE.Texture) => {
+    const raw = new THREE.BoxGeometry(1, 1, 1);
+    const count = raw.attributes.position.count;
+    const stride = 8;
+    const buf = new Float32Array(count * stride);
+    for (let i = 0; i < count; i++) {
+      buf[i * stride + 0] = raw.attributes.position.getX(i);
+      buf[i * stride + 1] = raw.attributes.position.getY(i);
+      buf[i * stride + 2] = raw.attributes.position.getZ(i);
+      buf[i * stride + 3] = raw.attributes.normal.getX(i);
+      buf[i * stride + 4] = raw.attributes.normal.getY(i);
+      buf[i * stride + 5] = raw.attributes.normal.getZ(i);
+      buf[i * stride + 6] = raw.attributes.uv.getX(i);
+      buf[i * stride + 7] = raw.attributes.uv.getY(i);
+    }
+    const ib = new THREE.InterleavedBuffer(buf, stride);
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0));
+    g.setAttribute('normal', new THREE.InterleavedBufferAttribute(ib, 3, 3));
+    g.setAttribute('uv', new THREE.InterleavedBufferAttribute(ib, 2, 6));
+    g.setIndex(raw.getIndex());
+    const scene = new THREE.Group();
+    scene.add(new THREE.Mesh(g, mat(t)));
+    return scene;
+  };
+  let inflight = 0, maxInflight = 0;
+  let releaseU1!: () => void;
+  const u1Gate = new Promise<void>(r => { releaseU1 = r; });
+  const here: RuntimeInstance[] = [
+    inst({ pand: 'a', unit: 'u1' }),
+    inst({ pand: 'b', unit: 'u2', anchor: [4.8002, 52.364] }),
+  ];
+  const area = await createBuildingTypes({
+    THREE,
+    getCentre: () => ({ lng: 4.8, lat: 52.364 }),
+    loadUnit: async unit => {
+      inflight++;
+      maxInflight = Math.max(maxInflight, inflight);
+      if (unit === 'u1') await u1Gate;
+      else releaseU1(); // u2 resolves first, releasing u1 — would deadlock if loads were serial!
+      inflight--;
+      return makeInterleavedScene(unit === 'u1' ? texA : texB);
+    },
+  }, here);
+  assert.equal(maxInflight, 2, 'distinct units load concurrently');
+  const mesh = area.group.children.find((o: any) => o.isInstancedMesh)!;
+  assert.equal(mesh.material.uniforms.t0.value, texA, 't0 stays u1 texture even though u2 resolved first');
+  assert.equal(mesh.material.uniforms.t1.value, texB, 't1 stays u2 texture');
+  area.dispose();
+});

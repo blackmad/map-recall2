@@ -332,7 +332,11 @@ class Vehicle3D {
   /** Compile the model's shaders (and the x-ray's) now, while the ride is
    *  still loading, instead of on the first frame the vehicle is visible. */
   _precompile() {
-    this.sharedFrame?.compile(this._scene);
+    if (!this.sharedFrame?.compile || !this._scene) return;
+    const hidden = [];
+    this._scene.traverse(o => { if (!o.visible) { hidden.push(o); o.visible = true; } });
+    try { this.sharedFrame.compile(this._scene, 'overlay'); }
+    finally { for (const o of hidden) o.visible = false; }
   }
 
   /**

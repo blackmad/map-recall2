@@ -2059,6 +2059,7 @@ export class SignatureLandmarks {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],
       material: () => city.material({ lit: !!this.sharedFrame, kind: 'slot', side: THREE.DoubleSide }),
+      configure: mesh => { this.sharedFrame?.compileAsync?.(mesh); },
     });
     return this._apertureBatch;
   }

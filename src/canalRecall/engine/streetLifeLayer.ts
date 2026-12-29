@@ -142,7 +142,7 @@ export class StreetLifeLayer {
     this.rider = { value: new THREE.Vector2(0, 0) }; this.clip = new THREE.Matrix4(); this.frustum = new THREE.Frustum();
     this.rebuilds = new RebuildCoalescer(() => this.rebuild(), undefined, extrasRebuildSync());
     this.unregister = opts.sharedFrame?.register(set.name, {
-      root: this.scene, mercatorFromLocal: () => this.transform.elements, beforeRender: (ctx: any) => this.beforeRender(ctx),
+      root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements, beforeRender: (ctx: any) => this.beforeRender(ctx),
     }, { order: set.order }) ?? null;
   }
   async load(extractPath: string): Promise<void> {

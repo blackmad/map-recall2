@@ -2695,7 +2695,7 @@ export class ThreeBuildings {
       mesh.customDepthMaterial = this.depthMaterial;
     }
     if (key.startsWith(BOAT_PREFIX)) mesh.position.z = this.waterLevel;
-    if (plants.length) (this.housePlants ??= new HousePlants(THREE, (globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam', () => { this.hiddenRevision++; this.map.triggerRepaint(); })).plant(mesh, plants);
+    if (plants.length) (this.housePlants ??= new HousePlants(THREE, (globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam', () => { this.hiddenRevision++; this.map.triggerRepaint(); }, m => this.sharedFrame?.compileAsync?.(m) ?? Promise.resolve())).plant(mesh, plants);
     const entry = { source, mesh, info: infoOf(chunk), ranges: new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }])), lift };
     this.chunks.set(key, entry);
     // SWAP_COMPLEMENT: a chunk that arrives during a swap yields at once; a detail chunk only to a landmark (landmarkYield).
@@ -3084,6 +3084,7 @@ export class ThreeBuildings {
       const same = this.look === initialLook;
       this.look = initialLook;
       this.bindLookMaterial(initialLook, set);
+      this.warmChunkMaterial();
       this.ready = true;
       if (!same) this.invalidateBuilds();
       const staged = new Set(this.staged.map(s => s.key));
@@ -3098,6 +3099,23 @@ export class ThreeBuildings {
     // The equatorial metre, not the map's (MapLibre's mean-radius metre drew every generic building 0.112 % of its
     // distance from ORIGIN too far out: buildingProjectionScale.ts). Identical to the own ground's transform.
     this.transform = new THREE.Matrix4().fromArray(buildingMercatorFromLocal(ORIGIN));
+  }
+
+  private warmChunkMaterial(): void {
+    if (!this.sharedFrame?.compile || !this.material || !this.THREE) return;
+    const THREE = this.THREE, g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(6), 2));
+    g.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array(3), 1, false));
+    g.setAttribute('tint', new THREE.BufferAttribute(new Uint8Array(12), 4, true));
+    g.setAttribute('accent', new THREE.BufferAttribute(new Uint8Array(12), 4, true));
+    g.setAttribute('hidden', new THREE.BufferAttribute(new Uint8Array(3), 1, false));
+    g.setAttribute('thin', new THREE.BufferAttribute(new Uint8Array(6), 2, false));
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array([0, 1, 2]), 1));
+    const mesh = new THREE.Mesh(g, this.material);
+    if (this.lit) { mesh.receiveShadow = true; mesh.castShadow = true; mesh.customDepthMaterial = this.depthMaterial; }
+    this.sharedFrame.compile(mesh);
+    g.dispose();
   }
 
   /** The canvas pixel ratio MapLibre renders at (the facade tier's rates are per CSS pixel). */

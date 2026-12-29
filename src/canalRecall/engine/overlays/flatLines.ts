@@ -77,6 +77,7 @@ export class FlatLines implements FrameParticipant {
   onContextRestored(): void { if (this.groups.length) this.set(this.groups); }
 
   get lineCount(): number { return this.meshes.length; }
+  lateRoot(): THREE.Group { return this.root; }
   mercatorFromLocal(): number[] { return mercatorFromOwnLocal(this.centreLat); }
 
   beforeRender(): boolean {

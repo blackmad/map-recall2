@@ -635,7 +635,8 @@ test('shadowCasterM splits whole-drawn tiled chunks for the shadow pass, culls d
   const nearTileGeo = new THREE.BufferGeometry();
   nearTileGeo.setAttribute('position', base.getAttribute('position'));
   nearTileGeo.setIndex([0, 1, 2]);
-  nearTileGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(-193, -213, 115), 10);
+  // Ground-level z = 5 m under an elevated z = 180 m eye (`above` / aerial): horizontal XY distance keeps near shadows.
+  nearTileGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(-193, -213, 5), 10);
 
   const farTileGeo = new THREE.BufferGeometry();
   farTileGeo.setAttribute('position', base.getAttribute('position'));

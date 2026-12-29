@@ -71,6 +71,7 @@ export class StreetFurniture {
     this.debug={draws:0,instances:0,triangles:0,tiles:0,byModel:{}};
     this._unregister=this.sharedFrame?.register('street-furniture',{
       root:this.scene,
+      lateRoot:()=>this.scene,
       mercatorFromLocal:()=>this.transform.elements,
       beforeRender:ctx=>{
         const on=this.enabled&&this.ready&&ctx.zoom>=MIN_ZOOM&&this.meshes.length>0;

@@ -10,6 +10,8 @@ export interface ApertureBatchOptions {
   origin: readonly [number, number, number];
   /** Shared CityLook material sampling the facades' DataArrayTexture (with shopRoomRange enabled). */
   material: () => any;
+  /** Called once the batch mesh holds its first geometry (precompile). */
+  configure?: (mesh: any, key: string) => void;
 }
 
 export class ApertureBatch {
@@ -22,6 +24,7 @@ export class ApertureBatch {
       parent: options.parent,
       origin: options.origin,
       material: () => options.material(),
+      configure: options.configure,
       initialInstances: 64,
       initialVertices: 8192,
       initialIndices: 16384,

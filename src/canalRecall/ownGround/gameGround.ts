@@ -1702,6 +1702,9 @@ export class OwnGround {
     const coloured = plain.clone();
     coloured.setAttribute('color', new THREE.BufferAttribute(new Float32Array(9), 3));
     const group = new THREE.Group();
+    // The route band, street highlight and destination ring are laid mid-ride; warm them first so touch queues finish them before 7 s.
+    const bare = new THREE.BufferGeometry().setAttribute('position', plain.getAttribute('position'));
+    for (const name of ['route', 'highlight', 'destination']) if (this.base[name]) group.add(new THREE.Mesh(bare, this.base[name]));
     for (const layer of GROUND_LAYERS) {
       const base = this.base[layer];
       if (!base) continue;
@@ -1711,9 +1714,6 @@ export class OwnGround {
       mesh.castShadow = layer === 'deckBody' || layer === 'hedge' || layer === 'furniture';
       group.add(mesh);
     }
-    // The route band and the street highlight are laid mid-ride; the four overlays share two programs (fog or none).
-    const bare = new THREE.BufferGeometry().setAttribute('position', plain.getAttribute('position'));
-    for (const name of ['route', 'highlight']) if (this.base[name]) group.add(new THREE.Mesh(bare, this.base[name]));
     group.updateMatrixWorld(true);
     this.canalSeen?.compile(object => this.frame.compile(object));
     const budget = this.opts.precompilePerFrame ?? Infinity;

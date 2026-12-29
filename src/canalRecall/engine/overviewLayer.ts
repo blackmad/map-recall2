@@ -310,6 +310,9 @@ export class OverviewLayer implements FrameParticipant {
 
   isWater(lng: number, lat: number): boolean { return this.water.isWater(lng, lat); }
 
+  /** Build the overview's flat fill/line/rail programs on attach instead of inside the first frame. */
+  onAttach(frame: { compile(object: unknown): void }): void { frame.compile(this.root); }
+
   /** A new renderer after a context loss: the freed CPU copies are built again from the overview data. */
   onContextRestored(): void {
     const fresh = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();

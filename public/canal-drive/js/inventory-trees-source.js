@@ -63,6 +63,8 @@ const meets=(a,b)=>a.west<=b.east&&a.east>=b.west&&a.south<=b.north&&a.north>=b.
 function treesGridFlag() {try{const v=new URLSearchParams(globalThis.location?.search??'').get('treesGrid');return v==='1'||v==='on'||v==='true';}catch(_){return false;}}
 // `?treesLiftCheck=0`: every ground revision rebuilds, as before (no lift check).
 function treesLiftCheckFlag() {try{const v=new URLSearchParams(globalThis.location?.search??'').get('treesLiftCheck');return !(v==='0'||v==='off'||v==='false');}catch(_){return true;}}
+// `?treeShadowCap=0`: keep the full 450 m tree shadow reach even when SharedFrame caps shadow casters closer.
+function treeShadowCapFlag() {try{const v=new URLSearchParams(globalThis.location?.search??'').get('treeShadowCap');return !(v==='0'||v==='off'||v==='false');}catch(_){return true;}}
 
 // realLook trees: a crown's normals point out from its centre, so the 20/80-triangle icosahedron shades as a soft round
 // crown instead of flat facets (same triangles, same draws).
@@ -115,7 +117,7 @@ export class InventoryTrees {
     // `?arrivalPace=trees` (lane R4-E #248): from the air at most one rebuild a second (engine/arrivalPace.ts).
     // The mark's id is the reason (view, tile, tile-drop, ground, thin, setting; '+'-joined when several share a run).
     // A run asked for by ground revisions alone first checks the lifts it would change (groundUnchanged): none, no rebuild.
-    this.liftCheckOn=treesLiftCheckFlag();this.debugLiftSkips=0;this.debugTileSkips=0;
+    this.liftCheckOn=treesLiftCheckFlag();this.treeShadowCap=treeShadowCapFlag();this.debugLiftSkips=0;this.debugTileSkips=0;
     try{this.dropRebuild=new URLSearchParams(location.search).get('treesDropRebuild')==='1';}catch(_){this.dropRebuild=false;}
     this.rebuilds=new RebuildCoalescer(reason=>{if(this.enabled&&this.ready){
       if(reason==='ground'&&this.liftCheckOn){hitchBegin();let same=false;try{same=this.groundUnchanged();}finally{hitchEnd('tree-rebuild',0,same?'ground-unchanged':'ground-check');}if(same){this.debugLiftSkips++;return;}}
@@ -152,6 +154,7 @@ export class InventoryTrees {
     this.transform=new THREE.Matrix4().makeTranslation(this.origin.x,this.origin.y,this.origin.z).scale(new THREE.Vector3(this.scale,-this.scale,this.scale));
     this._unregister=this.sharedFrame?.register('trees',{
       root:this.scene,
+      lateRoot:()=>this.scene,
       mercatorFromLocal:()=>this.transform.elements,
       beforeRender:ctx=>{
         // Each sub-step over HOOK_MARK_MS is marked `tree-rebuild` with a `hook-*` id (the recorder's bpTop names only
@@ -548,7 +551,7 @@ export class InventoryTrees {
   syncCellMeshes() {
     for(const [key,b] of this.cellSet.batches){
       let c=this.cellCulls.get(key);
-      if(!c){const model=/^tree-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(key,'shadow').material,bands:this.reach.bands,shadowM:()=>this.reach.shadowM*this.reachM/this.reachEdge[3],make:['far','speck'].map(l=>(cap,fades)=>this.cellMesh(key,cap,fades,l)),release:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
+      if(!c){const model=/^tree-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(key,'shadow').material,bands:this.reach.bands,shadowM:()=>Math.min(this.reach.shadowM*this.reachM/this.reachEdge[3],this.treeShadowCap?(this.sharedFrame?.getShadowCasterM?.()??Infinity):Infinity),make:['far','speck'].map(l=>(cap,fades)=>this.cellMesh(key,cap,fades,l)),release:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
       const r=c.regrown();if(!r)continue;
       for(const m of r.old){this.scene.remove(m);m.dispose?.();if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}
       this.meshes=this.meshes.filter(m=>!r.old.includes(m));this.meshes.push(c.mesh);for(const m of r.now)this.scene.add(m);

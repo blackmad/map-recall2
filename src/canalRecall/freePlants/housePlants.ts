@@ -117,16 +117,35 @@ export class PlantParts {
 
 type Held = { mesh: any; plants: HousePlant[] };
 export class HousePlants {
-  private readonly parts: PlantParts; private asked = false; private readonly waiting = new Map<any, HousePlant[]>();
-  constructor(private readonly THREE: any, root: string, private readonly arrived: () => void) { this.parts = new PlantParts(THREE, root); }
+  private readonly parts: PlantParts; private asked = false; private warmed = false; private readonly waiting = new Map<any, HousePlant[]>();
+  constructor(private readonly THREE: any, root: string, private readonly arrived: () => void, private readonly compile?: (mesh: any) => Promise<void>) { this.parts = new PlantParts(THREE, root); }
   static on = (): boolean => freePlantsOn('boxes');
 
   /** Plants for a chunk's mesh, over triangles already folded away. */
   plant(chunk: any, all: HousePlant[]): void {
     if (!all.length) return;
-    if (!this.parts.here) {
+    if (!this.parts.here || !this.warmed) {
       this.waiting.set(chunk, all);
-      if (!this.asked) { this.asked = true; void this.parts.ready().then(ok => { if (!ok) return; for (const [c, a] of this.waiting) this.plant(c, a); this.waiting.clear(); this.arrived(); }); }
+      if (!this.asked) {
+        this.asked = true;
+        void this.parts.ready().then(async ok => {
+          if (!ok) return;
+          if (this.compile) {
+            const firstModel = [...this.waiting.values()][0]?.[0]?.model;
+            if (firstModel) {
+              const probe = new this.THREE.InstancedMesh(this.parts.shape(firstModel), this.parts.leaves(), 1);
+              probe.setColorAt(0, new this.THREE.Color(1, 1, 1));
+              probe.castShadow = false; probe.receiveShadow = true;
+              await this.compile(probe);
+              probe.dispose();
+            }
+          }
+          this.warmed = true;
+          for (const [c, a] of this.waiting) this.plant(c, a);
+          this.waiting.clear();
+          this.arrived();
+        });
+      }
       return;
     }
     const { THREE } = this, colour = new THREE.Color(), held: Held[] = [];

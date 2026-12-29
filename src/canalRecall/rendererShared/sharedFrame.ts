@@ -237,7 +237,7 @@ export class SharedFrame {
   /** Passes skipped behind a card (diagnostics). */
   coverSkipped = 0;
   get coverPaused(): boolean { return !!this.coverWatch?.covered; }
-  private readonly deferredCompiles: any[] = [];
+  private readonly deferredCompiles: { object: any; pass: FramePass }[] = [];
   /** When the map last showed again after a cover; warm-ups wait a little longer than the first draw's own compiles. */
   private resumedAt = -Infinity;
   private lastDeferredCompile = -Infinity;
@@ -370,6 +370,7 @@ export class SharedFrame {
       debug.onShaderError = Object.assign(count, { __counted: true });
     }
     shadowOnlyLayerPass(this.renderer);
+    if (this.skyGradient) { this.skyGradient.mesh.visible = true; this.compile(this.skyGradient.mesh); }
     const restored = this.restorePending;
     this.restorePending = false;
     for (const entry of this.registry.all()) {
@@ -543,10 +544,11 @@ export class SharedFrame {
    * Compile an object's programs against the shared lights, off the critical frame. Behind a covering card (touch)
    * the compile waits, and runs one object per warm-up step once the map shows (the vehicles' four, #109).
    */
-  compile(object: any): void {
+  compile(object: any, pass: FramePass = 'main'): void {
     if (!this.renderer) return;
-    if (this.coverPaused) { if (!this.deferredCompiles.includes(object)) this.deferredCompiles.push(object); return; }
-    try { withDrawTone(this, () => this.renderer.compile(object, this.camera, this.scene)); }
+    if (this.coverPaused) { if (!this.deferredCompiles.some(d => d.object === object && d.pass === pass)) this.deferredCompiles.push({ object, pass }); return; }
+    const run = () => this.renderer.compile(object, this.camera, this.scene);
+    try { if (pass === 'overlay') run(); else withDrawTone(this, run); }
     catch (error) { console.warn('Shared frame: could not precompile', error); }
     this.renderer.resetState();
   }
@@ -558,7 +560,7 @@ export class SharedFrame {
    * all. Behind a covering card, or without a renderer, it resolves at once and the first draw compiles.
    * The object's state that keys a program (receiveShadow, instancing) must already be final.
    */
-  compileAsync(object: any, timeoutMs = 2000): Promise<void> {
+  compileAsync(object: any, timeoutMs = 2000, pass: FramePass = 'main'): Promise<void> {
     const renderer = this.renderer;
     if (!renderer?.compile || this.coverPaused) return Promise.resolve();
     // three's own compileAsync polls `properties.get(material).currentProgram.isReady()` every 10 ms until all are
@@ -567,7 +569,8 @@ export class SharedFrame {
     // after our timeout. The same poll here: a missing program counts as ready (its first draw compiles), and it ends
     // at the timeout.
     let materials: Set<any>;
-    try { materials = new Set(withDrawTone(this, () => renderer.compile(object, this.camera, this.scene)) as Iterable<any>); }
+    const run = () => renderer.compile(object, this.camera, this.scene);
+    try { materials = new Set((pass === 'overlay' ? run() : withDrawTone(this, run)) as Iterable<any>); }
     catch (error) { console.warn('Shared frame: could not precompile', error); return Promise.resolve(); }
     finally { renderer.resetState(); }
     const parallel = (() => { try { return renderer.extensions?.get?.('KHR_parallel_shader_compile') != null; } catch { return false; } })();
@@ -688,6 +691,7 @@ export class SharedFrame {
   private eyeScratch: { v4: any; eye: any; sph: any; box: any } | null = null;
 
   /** The notch's shadow-caster distance (frameBudget.ts NotchSettings.shadowCasterM); a change redraws the map. */
+  getShadowCasterM(): number | null { return this.shadowCasterM; }
   setShadowCasterM(m: number | null): void {
     const next = m != null && m > 0 ? m : null;
     if (next === this.shadowCasterM) return;
@@ -732,8 +736,10 @@ export class SharedFrame {
       const limit = frame.shadowCasterM;
       if (limit != null) {
         const eye = frame.readEye(), sph = frame.eyeScratch!.sph;
+        const horizDist = (c: { x: number; y: number }) => Math.hypot(c.x - eye.x, c.y - eye.y);
         // Whole-drawn merged chunks (chooseTileDraws) span hundreds of metres: split any owner that reaches past
-        // `limit` into its sub-tiles for the shadow pass so distant sub-tiles leave the shadow map.
+        // `limit` into its sub-tiles for the shadow pass so distant sub-tiles leave the shadow map. Horizontal ground
+        // distance is used so an overhead `above` camera (~230 m up) keeps shadows on buildings around the rider.
         if (tileCullOn) {
           for (const owner of tileRegistry().owners) {
             if (!owner.parent || !owner.visible || !owner.castShadow || owner.userData?.tilesDrawn || !owner.geometry) continue;
@@ -741,7 +747,7 @@ export class SharedFrame {
             if (!s) { if (!owner.geometry.boundingSphere) owner.geometry.computeBoundingSphere(); s = owner.geometry.boundingSphere; if (s) frame.casterSpheres.set(owner.geometry, s); }
             if (!s) continue;
             sph.copy(s).applyMatrix4(owner.matrixWorld);
-            if (sph.center.distanceTo(eye) + sph.radius > limit) {
+            if (horizDist(sph.center) + sph.radius > limit) {
               setTilesDrawn(owner, true);
               if (owner.userData?.tilesDrawn) {
                 // updateDrawnWorld already ran while the tiles were hidden: sync their world matrix from the owner.
@@ -758,13 +764,13 @@ export class SharedFrame {
           if (o.isInstancedMesh) {
             if (!o.boundingSphere) return;
             sph.copy(o.boundingSphere).applyMatrix4(o.matrixWorld);
-            if (sph.center.distanceTo(eye) - sph.radius > limit) { o.visible = false; off.push(o); }
+            if (horizDist(sph.center) - sph.radius > limit) { o.visible = false; off.push(o); }
             return;
           }
           let s = frame.casterSpheres.get(o.geometry);
           if (!s) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); s = o.geometry.boundingSphere; if (!s) return; frame.casterSpheres.set(o.geometry, s); }
           sph.copy(s).applyMatrix4(o.matrixWorld);
-          if (sph.center.distanceTo(eye) - sph.radius > limit) { o.visible = false; off.push(o); }
+          if (horizDist(sph.center) - sph.radius > limit) { o.visible = false; off.push(o); }
         });
       }
       try { return own.apply(this, args); }
@@ -929,7 +935,7 @@ export class SharedFrame {
     if (pass === 'main' && this.deferredCompiles.length) {
       // One deferred compile per warm-up step, after the first draw's own compiles.
       const now = performance.now();
-      if (now - this.resumedAt >= RESUME_DEFERRED_COMPILE_MS && now - this.lastDeferredCompile >= PRECOMPILE_STEP_MS) { this.lastDeferredCompile = now; this.compile(this.deferredCompiles.shift()); }
+      if (now - this.resumedAt >= RESUME_DEFERRED_COMPILE_MS && now - this.lastDeferredCompile >= PRECOMPILE_STEP_MS) { const next = this.deferredCompiles.shift()!; this.lastDeferredCompile = now; this.compile(next.object, next.pass); }
       if (this.deferredCompiles.length) this.map.triggerRepaint?.();
     }
     const main: Mat4 | undefined = args?.defaultProjectionData?.mainMatrix ?? args;

@@ -381,7 +381,12 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
   const radiusMetres = Math.max(50, ...points.map(p => Math.hypot(p.x, p.z))) + 30;
   const materialCache = new Map<any, any>();
   const byUnit = new Map<string, number[]>();
-  instances.forEach((inst, i) => byUnit.set(inst.unit, [...(byUnit.get(inst.unit) ?? []), i]));
+  for (let i = 0; i < instances.length; i++) {
+    const u = instances[i].unit;
+    let list = byUnit.get(u);
+    if (!list) byUnit.set(u, list = []);
+    list.push(i);
+  }
 
   interface Layer { mesh: any; indices: number[]; local: any; far: boolean; triangles: number }
   const layers: Layer[] = [];
@@ -401,8 +406,11 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
     && Math.abs(m.map.repeat.x - m.map.repeat.y) < 1e-9 && !m.map.offset.x && !m.map.offset.y && !m.map.rotation);
   let litOk = true;
   const mergeable = (m: any) => isRecipe(m) || isCity(m) || (litOk && isLit(m));
-  for (const [unit, indices] of byUnit) {
-    const scene = await deps.loadUnit(unit);
+  const unitEntries = [...byUnit.entries()];
+  const unitScenes = await Promise.all(unitEntries.map(([unit]) => deps.loadUnit(unit)));
+  for (let ui = 0; ui < unitEntries.length; ui++) {
+    const [unit, indices] = unitEntries[ui];
+    const scene = unitScenes[ui];
     scene.updateMatrixWorld(true);
     let nominal: Nominal | undefined;
     scene.traverse((o: any) => { if (o.userData?.nominal) nominal = o.userData.nominal; });
@@ -463,10 +471,15 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
     geometries.push(g);
     return g;
   };
-  // Through the accessor: GLB attributes may be interleaved or normalised, so `.array` is not the values.
-  const readAttribute = (a: any, size: number): number[] => {
-    const out: number[] = [];
-    for (let i = 0; i < a.count; i++) { out.push(a.getX(i)); if (size > 1) out.push(a.getY(i)); if (size > 2) out.push(a.getZ(i)); }
+  // Through the accessor: GLB attributes may be interleaved or normalised, so `.array` is not always the values.
+  const readAttribute = (a: any, size: number): ArrayLike<number> => {
+    if (!a.isInterleavedBufferAttribute && !a.normalized && a.array instanceof Float32Array && a.itemSize === size && a.array.length === a.count * size) return a.array;
+    const out = new Float32Array(a.count * size);
+    for (let i = 0, o = 0; i < a.count; i++, o += size) {
+      out[o] = a.getX(i);
+      if (size > 1) out[o + 1] = a.getY(i);
+      if (size > 2) out[o + 2] = a.getZ(i);
+    }
     return out;
   };
   const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];

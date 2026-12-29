@@ -30,11 +30,18 @@ function makeBatch(extra: Partial<ConstructorParameters<typeof LandmarkBatch>[1]
 const at = (x: number, y: number) => new THREE.Matrix4().makeTranslation(x, y, 0).multiply(new THREE.Matrix4().makeScale(4e-8, -4e-8, 4e-8));
 
 test('add, remove and re-add keep one instance per model, one batch per key', () => {
-  const { batch, parent, configured } = makeBatch();
+  const seenAttrs: string[][] = [];
+  const { batch, parent, configured } = makeBatch({
+    configure: (mesh, key) => {
+      configured.push(key);
+      seenAttrs.push(Object.keys(mesh.geometry.attributes).sort());
+    },
+  });
   const a = lod2Geometry(2), b = lod2Geometry(3);
   assert.ok(batch.add('a', 'fade', a, at(0.5101, 0.3301)));
   assert.ok(batch.add('b', 'noFade', b, at(0.5102, 0.3302)));
   assert.deepEqual(configured, ['fade', 'noFade']);
+  assert.deepEqual(seenAttrs, [['color', 'normal', 'position'], ['color', 'normal', 'position']], 'configure sees populated BatchedMesh attributes so compileAsync builds the real program');
   assert.equal(parent.children.length, 2);
   assert.equal(batch.stats().instances, 2);
   // Same geometry and key: only the matrix moves.
