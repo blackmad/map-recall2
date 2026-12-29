@@ -1128,6 +1128,7 @@ export class SignatureLandmarks {
           () => this._fadeOptOut(spec, gltf.scene),
           ...this._levelSteps(spec, gltf.scene, level, !spec.sharedModel),
           () => this._preparePlacementBounds(gltf.scene),
+          () => this._prepareChunkInstallSteps(spec, gltf.scene, level),
           () => this._prewarmShadowStandIn(spec, gltf.scene, level),
         ], reveal)
           .then(() => (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene))).then(() => {
@@ -1722,17 +1723,40 @@ export class SignatureLandmarks {
     return g.userData.separated = { owner };
   }
 
-  /**
-   * A chunk level's meshes with pand ranges, each as { geometry, owner, base, toMercator, dir }. `separate`: give every
-   * pand its own vertices in the geometry (the full level, lifted per pand); otherwise only measure (geometry null).
-   */
-  _chunkPandMeshes(entry, api, separate) {
-    const meshes = [];
-    const v = new THREE.Vector3();
+  _mercatorXYToLngLat(mx, my) {
+    return [
+      mx * 360 - 180,
+      Math.atan(Math.exp(Math.PI * (1 - 2 * my))) * (360 / Math.PI) - 90,
+    ];
+  }
+
+  _buildChunkMeshState(object, api, entry, groupInverse, separate, v) {
+    const ranges = object.isMesh && object.geometry?.userData?.pandRanges;
+    if (!ranges || !object.geometry.index) return null;
+    const g = object.geometry;
+    const sep = separate ? this._separateChunkMesh(object, api) : api.separatePands(g.index.array, g.attributes.position.count, ranges);
+    const fastProj = flagOn('chunkInstallSlice');
     const buildGroundPoints = (p, owner, toMercator, heights) => {
-      const seen = new Set(), out = [];
+      const out = [];
       const h = heights ?? api.vertexHeights(p, toMercator.elements, entry.units);
       const ground = api.groundVertices(owner, i => h[i]);
+      if (fastProj) {
+        const seenNum = new Set();
+        for (const [pand, list] of ground) {
+          seenNum.clear();
+          for (const i of list) {
+            v.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).applyMatrix4(toMercator);
+            const [lng, lat] = this._mercatorXYToLngLat(v.x, v.y);
+            const qLng = Math.round(lng * 1e7), qLat = Math.round(lat * 1e7);
+            const key = (qLng - 35000000) * 33554432 + (qLat - 51000000);
+            if (seenNum.has(key)) continue;
+            seenNum.add(key);
+            out.push([pand, [lng, lat]]);
+          }
+        }
+        return out;
+      }
+      const seen = new Set();
       for (const [pand, list] of ground) for (const i of list) {
         v.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).applyMatrix4(toMercator);
         const lngLat = new this.maplibregl.MercatorCoordinate(v.x, v.y, 0).toLngLat();
@@ -1743,47 +1767,127 @@ export class SignatureLandmarks {
       }
       return out;
     };
+    if (!separate) {
+      // Measure only (a lod2, lane R4-C #245): project ground sample points once and discard the temporary arrays.
+      const p = g.attributes.position, base = new Float32Array(sep.source.length * 3);
+      for (let vIdx = 0; vIdx < sep.source.length; vIdx++) { base[vIdx * 3] = p.getX(sep.source[vIdx]); base[vIdx * 3 + 1] = p.getY(sep.source[vIdx]); base[vIdx * 3 + 2] = p.getZ(sep.source[vIdx]); }
+      const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
+      const liftOnly = !!g.userData?.liftOnly;
+      const groundPoints = liftOnly ? [] : buildGroundPoints(base, sep.owner, toMercator, null);
+      return { geometry: null, liftOnly, groundPoints };
+    }
+    // mesh-local → Mercator (holder space = Mercator; the holder's own lift stays 0 for chunks).
+    const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
+    const up = new THREE.Vector3(0, 0, entry.units).applyMatrix4(new THREE.Matrix4().copy(toMercator).invert().setPosition(0, 0, 0));
+    const base = g.attributes.position.array.slice();
+    const liftOnly = !!g.userData?.liftOnly;
+    let feet = null, feetAt = null, heights = null;
+    if (this._groundFront && api.footVertices && !liftOnly && g.attributes.normal) {
+      // Read before the split attributes are released: which vertices are wall feet (ownGround/chunkBases.ts).
+      const n = g.attributes.normal, L = Math.hypot(up.x, up.y, up.z) || 1;
+      heights = api.vertexHeights(base, toMercator.elements, entry.units);
+      feet = api.footVertices(sep.owner, i => heights[i], i => (n.getX(i) * up.x + n.getY(i) * up.y + n.getZ(i) * up.z) / L);
+      if (feet?.length) feetAt = feet.map(i => {
+        v.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]).applyMatrix4(toMercator);
+        if (fastProj) return this._mercatorXYToLngLat(v.x, v.y);
+        const at = new this.maplibregl.MercatorCoordinate(v.x, v.y, 0).toLngLat();
+        return [at.lng, at.lat];
+      });
+    }
+    const groundPoints = liftOnly ? [] : buildGroundPoints(base, sep.owner, toMercator, heights);
+    const meshState = { geometry: g, owner: sep.owner, base, dir: [up.x, up.y, up.z], liftOnly, feet, feetAt, groundPoints, liftedOnce: false, appliedPandDelta: null, appliedFootDelta: null };
+    if (this._releaseChunkShapesOn()) {
+      releaseShapeOnUpload(g, () => this.sharedFrame?.renderer?.getContext?.() ?? null, () => { if (meshState.liftedOnce) meshState.base = null; });
+    }
+    return meshState;
+  }
+
+  /**
+   * A chunk level's meshes with pand ranges, each as { geometry, owner, base, toMercator, dir }. `separate`: give every
+   * pand its own vertices in the geometry (the full level, lifted per pand); otherwise only measure (geometry null).
+   */
+  _chunkPandMeshes(entry, api, separate) {
+    const meshes = [];
+    const v = new THREE.Vector3();
     entry.group.updateMatrixWorld(true);
     const groupInverse = new THREE.Matrix4().copy(entry.group.matrixWorld).invert();
     entry.group.traverse(object => {
-      const ranges = object.isMesh && object.geometry?.userData?.pandRanges;
-      if (!ranges || !object.geometry.index) return;
-      const g = object.geometry, sep = separate ? this._separateChunkMesh(object, api) : api.separatePands(g.index.array, g.attributes.position.count, ranges);
-      if (!separate) {
-        // Measure only (a lod2, lane R4-C #245): project ground sample points once and discard the temporary arrays.
-        const p = g.attributes.position, base = new Float32Array(sep.source.length * 3);
-        for (let vIdx = 0; vIdx < sep.source.length; vIdx++) { base[vIdx * 3] = p.getX(sep.source[vIdx]); base[vIdx * 3 + 1] = p.getY(sep.source[vIdx]); base[vIdx * 3 + 2] = p.getZ(sep.source[vIdx]); }
-        const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
-        const liftOnly = !!g.userData?.liftOnly;
-        const groundPoints = liftOnly ? [] : buildGroundPoints(base, sep.owner, toMercator, null);
-        meshes.push({ geometry: null, liftOnly, groundPoints });
-        return;
-      }
-      // mesh-local → Mercator (holder space = Mercator; the holder's own lift stays 0 for chunks).
-      const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
-      const up = new THREE.Vector3(0, 0, entry.units).applyMatrix4(new THREE.Matrix4().copy(toMercator).invert().setPosition(0, 0, 0));
-      const base = g.attributes.position.array.slice();
-      const liftOnly = !!g.userData?.liftOnly;
-      let feet = null, feetAt = null, heights = null;
-      if (this._groundFront && api.footVertices && !liftOnly && g.attributes.normal) {
-        // Read before the split attributes are released: which vertices are wall feet (ownGround/chunkBases.ts).
-        const n = g.attributes.normal, L = Math.hypot(up.x, up.y, up.z) || 1;
-        heights = api.vertexHeights(base, toMercator.elements, entry.units);
-        feet = api.footVertices(sep.owner, i => heights[i], i => (n.getX(i) * up.x + n.getY(i) * up.y + n.getZ(i) * up.z) / L);
-        if (feet?.length) feetAt = feet.map(i => {
-          v.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]).applyMatrix4(toMercator);
-          const at = new this.maplibregl.MercatorCoordinate(v.x, v.y, 0).toLngLat();
-          return [at.lng, at.lat];
-        });
-      }
-      const groundPoints = liftOnly ? [] : buildGroundPoints(base, sep.owner, toMercator, heights);
-      const meshState = { geometry: g, owner: sep.owner, base, dir: [up.x, up.y, up.z], liftOnly, feet, feetAt, groundPoints, liftedOnce: false, appliedPandDelta: null, appliedFootDelta: null };
-      if (this._releaseChunkShapesOn()) {
-        releaseShapeOnUpload(g, () => this.sharedFrame?.renderer?.getContext?.() ?? null, () => { if (meshState.liftedOnce) meshState.base = null; });
-      }
-      meshes.push(meshState);
+      const m = this._buildChunkMeshState(object, api, entry, groupInverse, separate, v);
+      if (m) meshes.push(m);
     });
     return meshes;
+  }
+
+  _placementTransform(placement) {
+    const coordinate = this.maplibregl.MercatorCoordinate.fromLngLat(
+      placement.anchor,
+      placement.altitudeMetres,
+    );
+    const units = coordinate.meterInMercatorCoordinateUnits();
+    let transform;
+    if (placement.horizontalBasis) {
+      const { x, y } = placement.horizontalBasis;
+      transform = new THREE.Matrix4().set(
+        units * x[0], 0, -units * y[0], coordinate.x,
+        units * x[1], 0, -units * y[1], coordinate.y,
+        0, units, 0, coordinate.z,
+        0, 0, 0, 1,
+      );
+    } else {
+      transform = new THREE.Matrix4()
+        .makeTranslation(coordinate.x, coordinate.y, coordinate.z)
+        .scale(new THREE.Vector3(units, -units, units))
+        .multiply(new THREE.Matrix4().makeRotationZ(rotationForBearing(placement.modelRotationDegrees)))
+        .multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
+    }
+    return { units, transform };
+  }
+
+  /** Pre-compute street-chunk pand meshes (`feetAt`, `groundPoints`) and initial relief lift/drape in `_inTurns` before `beforeRender` `_add`. */
+  _prepareChunkInstallSteps(spec, imported, level) {
+    if (!imported || !spec?.chunkPands || level !== 'full' || !this._groundBase || !flagOn('chunkInstallSlice')) return undefined;
+    const api = window.CanalRecallOwnGround;
+    if (!api?.separatePands) return undefined;
+    const bounds = imported.userData?._placementBounds;
+    if (!bounds) return undefined;
+    const min = bounds.min, max = bounds.max;
+    const placement = placementFor(spec, { min: [min.x, min.y, min.z], max: [max.x, max.y, max.z] });
+    if (spec.surveyed) imported.position.set(0, -min.y, 0);
+    else {
+      const centre = bounds.getCenter(new THREE.Vector3());
+      imported.position.set(-centre.x, -min.y, -centre.z);
+    }
+    const tempGroup = new THREE.Group();
+    tempGroup.add(imported);
+    tempGroup.scale.setScalar(placement.scale);
+    if (placement.mirror) tempGroup.scale.x = -tempGroup.scale.x;
+    tempGroup.updateMatrixWorld(true);
+    const groupInverse = new THREE.Matrix4().copy(tempGroup.matrixWorld).invert();
+    const { units, transform } = this._placementTransform(placement);
+    const tempEntry = { spec, imported, group: tempGroup, holder: { matrix: transform.clone(), matrixWorldNeedsUpdate: false }, transform, units, groundBase: 0, level: 'full', chunkPands: null, waitsForGround: false };
+    const targets = [];
+    imported.traverse(object => {
+      if (object.isMesh && object.geometry?.userData?.pandRanges && object.geometry.index) targets.push(object);
+    });
+    const meshes = [];
+    const v = new THREE.Vector3();
+    return [
+      ...targets.map(object => () => {
+        const m = this._buildChunkMeshState(object, api, tempEntry, groupInverse, true, v);
+        if (m) meshes.push(m);
+      }),
+      () => {
+        tempGroup.remove(imported);
+        tempEntry.chunkPands = { level: imported, meshes, bases: null };
+        this._applyChunkPandBases(tempEntry);
+        imported.userData._prebakedChunkPands = {
+          meshes,
+          bases: tempEntry.chunkPands.bases,
+          pandBases: tempEntry.pandBases || null,
+          waitsForGround: !!tempEntry.waitsForGround,
+        };
+      },
+    ];
   }
 
   /** Normalises a loaded model onto its anchor and builds its fixed transform.
@@ -1847,30 +1951,7 @@ export class SignatureLandmarks {
     holder.add(group);
     this.sharedFrame?.constructor.setShadows(group, true, true);
 
-    const coordinate = this.maplibregl.MercatorCoordinate.fromLngLat(
-      placement.anchor,
-      placement.altitudeMetres,
-    );
-    const units = coordinate.meterInMercatorCoordinateUnits();
-    let transform;
-    if (placement.horizontalBasis) {
-      // glTF +X is facade tangent; glTF -Z is Blender +Y into the owner.
-      // Only horizontal coordinates use the projected RD basis. Vertical
-      // altitude and metre scale remain independent and unchanged.
-      const { x, y } = placement.horizontalBasis;
-      transform = new THREE.Matrix4().set(
-        units*x[0], 0, -units*y[0], coordinate.x,
-        units*x[1], 0, -units*y[1], coordinate.y,
-        0, units, 0, coordinate.z,
-        0, 0, 0, 1,
-      );
-    } else {
-      transform = new THREE.Matrix4()
-        .makeTranslation(coordinate.x, coordinate.y, coordinate.z)
-        .scale(new THREE.Vector3(units, -units, units))
-        .multiply(new THREE.Matrix4().makeRotationZ(rotationForBearing(placement.modelRotationDegrees)))
-        .multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
-    }
+    const { units, transform } = this._placementTransform(placement);
 
     // Recipe look: world → east/north/up for its fixed-light shade. Mercator +Y runs south.
     let enuFromWorld = null;
@@ -1892,6 +1973,14 @@ export class SignatureLandmarks {
       level, imported, spare: null, spareLevel: null, levelLoading: false, levelSince: performance.now(),
       radiusMetres: Math.hypot(size.x, size.z) / 2 * placement.scale };
     this._entries.push(entry);
+    if (imported?.userData?._prebakedChunkPands) {
+      const pre = imported.userData._prebakedChunkPands;
+      delete imported.userData._prebakedChunkPands;
+      entry.chunkPands = { level: imported, meshes: pre.meshes, bases: pre.bases };
+      if (pre.pandBases) entry.pandBases = pre.pandBases;
+      entry.waitsForGround = pre.waitsForGround;
+      if (imported.userData) delete imported.userData.gpuParts;
+    }
     this._plant(entry);
     this._releaseVertexData(spec, imported);
     // Lane P4 (#330): the first appearance dissolves in (out of the batch until it ends, as a level dissolve).

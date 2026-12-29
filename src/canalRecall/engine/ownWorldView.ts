@@ -41,7 +41,8 @@ import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercat
 import type { RoadArrowView } from '../roadArrow';
 import { GameCameraSolver, lngLatToWorld, worldToLngLat, type GameCamera, type LoaderFrame } from './gameCamera';
 import { BIKE_REAL_SCALE, bikeViewDistanceScale } from '../game/vehicleZoomScale';
-import { clearCamera, sightlineBlocker, clearanceResidents, residentIndex } from './cameraClearance';
+import { clearCamera, sightlineBlocker } from './cameraClearance';
+import { IdleClearanceList } from './idleClearance';
 import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, outerWalls, type LngLatPair, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
 import { RiderCoverTracker } from './riderCover';
 import { markLoadStep } from '../loadSteps';
@@ -398,31 +399,39 @@ export class OwnWorldView implements WorldViewOracles {
    * on the iPhone profile; lane E6 #219). `?clearanceIdle=0`: built at the first clearance walk, as before.
    */
   private readonly clearanceIdle = flag('clearanceIdle', '__canalRecallClearanceIdle', true);
+  private readonly fastClearance = flag('fastClearance', '__canalRecallFastClearance', true);
+  private readonly fastLabelIndex = flag('fastLabelIndex', '__canalRecallFastLabelIndex', true);
+  private readonly idleClearance = new IdleClearanceList();
   private clearanceWarmFor: unknown = null;
+  private clearanceFeatures(): readonly any[] {
+    return this.idleClearance.current(this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null, this.fastClearance);
+  }
   private prewarmClearance(): void {
     const city = this._completeCity;
     if (!this.clearanceIdle || !city?.sampleFeatures || !city.residentFeatures) return;
     const list = city.residentFeatures();
     if (list === this.clearanceWarmFor) return;
     this.clearanceWarmFor = list;
-    idleScheduler(() => {
-      const c = this._completeCity;
-      if (c?.sampleFeatures) residentIndex(clearanceResidents(c as { sampleFeatures(limit: number): any[] }));
-    });
+    this.idleClearance.prewarm(city as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] }, this.fastClearance);
   }
 
   private prewarmLabelOcclusion(landing?: readonly [number, number]): void {
     const city = this._completeCity;
     if (!this.labelIndexIdle || this.labelIndexScheduled || !this.labelOcclusionOn || !city?.residentFeatures) return;
     const centre = (): [number, number] => { if (landing) return [landing[0], landing[1]]; const e = this.cameraMap.camera.eye(); return [e.lng, e.lat]; };
-    if (!this.labelOcclusion.needsIndex(city.residentFeatures(), centre())) return;
+    if (!this.labelOcclusion.hasPending && !this.labelOcclusion.needsIndex(city.residentFeatures(), centre())) return;
     this.labelIndexScheduled = true;
-    idleScheduler(() => {
+    const step = () => {
       this.labelIndexScheduled = false;
       if (!this.labelOcclusionOn || !this._completeCity?.residentFeatures) return;
       this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
-      this.labelOcclusion.index(this._completeCity.residentFeatures(), centre());
-    });
+      this.labelOcclusion.index(this._completeCity.residentFeatures(), centre(), undefined, this.fastLabelIndex ? 2.5 : undefined);
+      if (this.labelOcclusion.hasPending && !this.labelIndexScheduled) {
+        this.labelIndexScheduled = true;
+        idleScheduler(step);
+      }
+    };
+    idleScheduler(step);
   }
   get labelOcclusionOn(): boolean { return this._labelOcclusionOn; }
   /** The A/B switch: a still frame is not redrawn (render-on-change), so the switch asks for the frame that re-places the labels. */
@@ -1414,7 +1423,9 @@ export class OwnWorldView implements WorldViewOracles {
 
   private indexLabelOcclusion(features: Parameters<LabelOcclusion['index']>[0], centre: [number, number], radiusM?: number): void {
     const phases = framePhases(), t0 = phases ? performance.now() : 0;
-    this.labelOcclusion.index(features, centre, radiusM);
+    this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
+    this.labelOcclusion.index(features, centre, radiusM, this.fastLabelIndex ? 1.5 : undefined);
+    if (this.fastLabelIndex && this.labelOcclusion.hasPending) this.prewarmLabelOcclusion();
     if (phases) phases.add('labels: occlusion index (inside occlusion)', performance.now() - t0);
   }
 
@@ -1795,7 +1806,7 @@ export class OwnWorldView implements WorldViewOracles {
         const probe = new EngineCamera(() => this.host.viewport(), { center: view.lngLat, zoom: view.zoom, bearing: view.bearing, pitch, elevation, maxPitch: this.cameraMap.camera.maxPitch });
         const e = probe.eye();
         return { lngLat: [e.lng, e.lat], altitude: e.altitudeM };
-      }, () => clearanceResidents(this._completeCity as { sampleFeatures(limit: number): any[] }));
+      }, () => this.clearanceFeatures());
       if (result) this.solver.safePitch = result.safePitch;
       (this as any)._lastCameraClearance = result;
     }
@@ -1942,14 +1953,17 @@ export class OwnWorldView implements WorldViewOracles {
   /** camera.js asks this for its rotation, so the small map, the names and the arrows turn with the picture. */
   private readonly aboveRotation = (angle: number, dtS: number): number | null => {
     const at = this.lastSubject, headingDeg = (angle + Math.PI / 2) * 180 / Math.PI;
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
     if (!this.above || !at || !city?.sampleFeatures) return null;
-    const resident = clearanceResidents(city as { sampleFeatures(limit: number): any[] }), now = performance.now();
-    const inSight = (bearingDeg: number) => aboveInSight(at, headingDeg, bearingDeg, (from, to, altitudeM) => !!sightlineBlocker(from, to, altitudeM, resident, undefined, f => footprintTopM(f.properties)));
-    if (!this.aboveTurn) { if (!resident.length) return null; this.aboveTurn = aboveStart(headingDeg, inSight); this.aboveAskedAt = now; }
+    const now = performance.now();
+    const needsSight = !this.aboveTurn || now - this.aboveAskedAt > 250;
+    let resident: readonly any[] | null = null;
+    const getResident = () => (resident ??= this.clearanceFeatures());
+    const inSight = (bearingDeg: number) => aboveInSight(at, headingDeg, bearingDeg, (from, to, altitudeM) => !!sightlineBlocker(from, to, altitudeM, getResident(), undefined, f => footprintTopM(f.properties)));
+    if (!this.aboveTurn) { if (!getResident().length) return null; this.aboveTurn = aboveStart(headingDeg, inSight); this.aboveAskedAt = now; }
     let aside = this.aboveTurn.asideDeg;
     // Four looks a second are plenty, and keep the walks past the houses out of most frames.
-    if (now - this.aboveAskedAt > 250) { aside = chooseAside(this.aboveTurn, headingDeg, inSight); this.aboveAskedAt = now; }
+    if (needsSight && now - this.aboveAskedAt > 250) { aside = chooseAside(this.aboveTurn, headingDeg, inSight); this.aboveAskedAt = now; }
     this.aboveTurn = stepAboveTurn(this.aboveTurn, headingDeg, aside, dtS);
     this.aboveOffDeg = offWay(this.aboveTurn.bearingDeg, headingDeg);
     return this.aboveTurn.bearingDeg * Math.PI / 180;
@@ -2061,9 +2075,9 @@ export class OwnWorldView implements WorldViewOracles {
   bikeHudFrame: import('./bikeHudLayer').BikeHudFrame | null = null;
   /** Whether a person standing at `lngLat` would be in a wall, or within `reachM` of one (the buildings loaded here). */
   insideBuilding(lngLat: [number, number], reachM = 0): boolean {
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
-    if (!city?.sampleFeatures) return false;
-    return !!eyeInsideBuilding({ lngLat, altitude: 1 }, clearanceResidents(city as { sampleFeatures(limit: number): any[] }), reachM);
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    if (!city?.sampleFeatures && !city?.residentFeatures) return false;
+    return !!eyeInsideBuilding({ lngLat, altitude: 1 }, this.clearanceFeatures(), reachM);
   }
   private bikeCargo: number | null = null;
   /** The delivery shift (game/deliveryRuntime.ts): bags in the bike's crate, null for no crate; its stall and customer. */
@@ -2074,8 +2088,8 @@ export class OwnWorldView implements WorldViewOracles {
   lookFrom(at: [number, number], heading: { x: number; y: number }) { return this.extras?.lookFrom(at, heading) ?? null; }
   /** The outer walls of the buildings loaded within `radiusM` of a point, as pieces of [lng, lat]: a door goes in one. */
   wallsNear(lngLat: [number, number], radiusM: number): Array<[LngLatPair, LngLatPair]> {
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
-    return city?.sampleFeatures ? outerWalls(footprintsNear(lngLat, radiusM, clearanceResidents(city as { sampleFeatures(limit: number): any[] }))) : [];
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    return (city?.sampleFeatures || city?.residentFeatures) ? outerWalls(footprintsNear(lngLat, radiusM, this.clearanceFeatures())) : [];
   }
   /** First person: turn the rider's head to a compass bearing and hold it there; null lets it ease back. A drag wins. */
   fpsLookToward(bearingDeg: number | null): void { this.fpsLookAt = bearingDeg; this.host.triggerRepaint(); }
@@ -2126,9 +2140,9 @@ export class OwnWorldView implements WorldViewOracles {
     if (follow) Object.assign(base, { eyeHeightM: follow.eyeHeightM, fovDeg: this.fpsFov ?? follow.fovDeg, lookDownDeg: follow.lookDownDeg + this.fpsLook.downDeg, bearingDeg: base.bearingDeg + (this.followAsked?.turnDeg ?? 0) });
     let backM = follow?.backM ?? 0, stuckId: string | null = null;
     this.fpsNearDivisor = FPS_NEAR_DIVISOR;
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
-    if (city?.sampleFeatures) {
-      const resident = clearanceResidents(city as { sampleFeatures(limit: number): any[] });
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    if (city?.sampleFeatures || city?.residentFeatures) {
+      const resident = this.clearanceFeatures();
       const probe = fpsPose({ ...base });
       const aspect = vp.width / Math.max(1, vp.height);
       const reach = 0.2 + nearPlaneReachM(probe.distanceM / FPS_NEAR_DIVISOR, probe.fovDeg, aspect);
@@ -2204,9 +2218,9 @@ export class OwnWorldView implements WorldViewOracles {
   /** Measurement: the last eye clearance (specs read it). */
   _lastEyeClearance: { insideId: string | null; fraction: number; pitch: number; stuck: boolean } | null = null;
   private clearEyeFor(view: { lngLat: [number, number]; zoom: number; bearing: number }, pitch: number, elevation: number): { pitch: number; zoom: number } {
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
-    if (!city?.sampleFeatures) return { pitch, zoom: view.zoom };
-    const resident = clearanceResidents(city as { sampleFeatures(limit: number): any[] });
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    if (!city?.sampleFeatures && !city?.residentFeatures) return { pitch, zoom: view.zoom };
+    const resident = this.clearanceFeatures();
     const vp = this.host.viewport(), fov = this.cameraMap.camera.fovDeg, aspect = vp.width / Math.max(1, vp.height);
     const eyeAt = (p: number, f: number): Eye | null => {
       const e = new EngineCamera(() => vp, { center: view.lngLat, zoom: view.zoom + Math.log2(1 / f), bearing: view.bearing, pitch: p, elevation, maxPitch: this.cameraMap.camera.maxPitch }).eye();
@@ -2303,7 +2317,7 @@ export class OwnWorldView implements WorldViewOracles {
   /** Whether a world point stands inside a resident building footprint (Free Ride pins keep off facades, S5 #333);
    *  false before the footprints are up. */
   isFootprint(worldX: number, worldY: number, loader: LoaderFrame): boolean {
-    const resident = this._completeCity?.residentFeatures?.();
+    const resident = this.fastClearance ? this.clearanceFeatures() : this._completeCity?.residentFeatures?.();
     if (!resident?.length || !loader || loader._lastCenterLat == null) return false;
     const at = worldToLngLat(worldX, worldY, loader) as [number, number];
     return footprintsNear(at, 1, resident).some((f: any) => footprintContains(f.geometry, at));
