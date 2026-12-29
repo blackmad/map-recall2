@@ -41,7 +41,7 @@ import { worldCameraOf } from '../engine/worldCameraOf.js';
 import { framePhases } from '../engine/framePhases.js';
 import { hitchRecorder, PH } from '../engine/hitchRecorder.js';
 import type { LngLat, WorldCamera } from '../engine/worldViewApi.js';
-import { chooseTileDraws } from './tiledGeometry.js';
+import { chooseTileDraws, setTilesDrawn, tileRegistry } from './tiledGeometry.js';
 import { updateDrawnWorld, type WorldNode } from './drawnWorld.js';
 import { coverPauseFlag, MapCoverWatch, RESUME_DEFERRED_COMPILE_MS, RESUME_WARMUP_HOLD_MS } from './mapCover.js';
 import { PRECOMPILE_STEP_MS } from './compileBudget.js';
@@ -723,16 +723,44 @@ export class SharedFrame {
     const renderer = this.renderer, sm = renderer?.shadowMap;
     if (this.shadowBudgetWrapped || !sm || typeof sm.render !== 'function') return;
     this.shadowBudgetWrapped = true;
+    const tileCullOn = !/[?&]shadowTileCull=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
     const own = sm.render, frame = this;
     sm.render = function (this: any, ...args: unknown[]) {
       if (!this.enabled || (!this.autoUpdate && !this.needsUpdate)) return own.apply(this, args);
       const info = renderer.info.render, t0 = info.triangles, c0 = info.calls;
-      const off: any[] = [];
+      const off: any[] = [], splitOwners: any[] = [];
       const limit = frame.shadowCasterM;
       if (limit != null) {
         const eye = frame.readEye(), sph = frame.eyeScratch!.sph;
+        // Whole-drawn merged chunks (chooseTileDraws) span hundreds of metres: split any owner that reaches past
+        // `limit` into its sub-tiles for the shadow pass so distant sub-tiles leave the shadow map.
+        if (tileCullOn) {
+          for (const owner of tileRegistry().owners) {
+            if (!owner.parent || !owner.visible || !owner.castShadow || owner.userData?.tilesDrawn || !owner.geometry) continue;
+            let s = frame.casterSpheres.get(owner.geometry);
+            if (!s) { if (!owner.geometry.boundingSphere) owner.geometry.computeBoundingSphere(); s = owner.geometry.boundingSphere; if (s) frame.casterSpheres.set(owner.geometry, s); }
+            if (!s) continue;
+            sph.copy(s).applyMatrix4(owner.matrixWorld);
+            if (sph.center.distanceTo(eye) + sph.radius > limit) {
+              setTilesDrawn(owner, true);
+              if (owner.userData?.tilesDrawn) {
+                // updateDrawnWorld already ran while the tiles were hidden: sync their world matrix from the owner.
+                for (const t of owner.userData.tiles) {
+                  if (t.visible) { t.matrixWorld.copy(owner.matrixWorld); t.matrixWorldNeedsUpdate = false; }
+                }
+                splitOwners.push(owner);
+              }
+            }
+          }
+        }
         frame.scene.traverseVisible((o: any) => {
-          if (!o.isMesh || !o.castShadow || o.isInstancedMesh || !o.geometry) return;
+          if (!o.isMesh || !o.castShadow || !o.geometry) return;
+          if (o.isInstancedMesh) {
+            if (!o.boundingSphere) return;
+            sph.copy(o.boundingSphere).applyMatrix4(o.matrixWorld);
+            if (sph.center.distanceTo(eye) - sph.radius > limit) { o.visible = false; off.push(o); }
+            return;
+          }
           let s = frame.casterSpheres.get(o.geometry);
           if (!s) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); s = o.geometry.boundingSphere; if (!s) return; frame.casterSpheres.set(o.geometry, s); }
           sph.copy(s).applyMatrix4(o.matrixWorld);
@@ -742,6 +770,7 @@ export class SharedFrame {
       try { return own.apply(this, args); }
       finally {
         for (const o of off) o.visible = true;
+        for (const owner of splitOwners) setTilesDrawn(owner, false);
         frame.lastShadow = { triangles: info.triangles - t0, calls: info.calls - c0, frame: frame.stats.main.frames, hidden: off.length };
       }
     };

@@ -612,3 +612,92 @@ test('lit facade: every instance shares one program (fixed key, same source; uni
   assert.equal(da.customProgramCacheKey(), db.customProgramCacheKey());
   assert.equal(compiled(da, THREE.ShaderLib.depth).vertexShader, compiled(db, THREE.ShaderLib.depth).vertexShader);
 });
+
+test('shadowCasterM splits whole-drawn tiled chunks for the shadow pass, culls distant tiles and InstancedMeshes, and restores whole after', async () => {
+  const { drawAsTiles, setTilesDrawn, disposeTiles } = await import('./tiledGeometry.js');
+  const map = fakeMap();
+  const log: string[] = [];
+  let current: any = null;
+  const frame = new SharedFrame(THREE, map, { host: { renderer: () => current } });
+  const gl = { isContextLost: () => false, getExtension: () => null, drawingBufferWidth: 800, drawingBufferHeight: 600 };
+  const shadowSeen: { ownerTilesDrawn: boolean; nearTileVisible: boolean; farTileVisible: boolean; farInstVisible: boolean }[] = [];
+
+  const base = new THREE.BufferGeometry();
+  // Two triangles: one near the eye (target - ~200m = near eye), one 600 m north-east.
+  const pos = new Float32Array([
+    -195, -215, 110, -190, -215, 110, -195, -210, 120,
+     400,  400,   0,  410,  400,   0,  400,  410,  10,
+  ]);
+  base.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  base.setIndex([0, 1, 2, 3, 4, 5]);
+  base.computeBoundingSphere();
+
+  const nearTileGeo = new THREE.BufferGeometry();
+  nearTileGeo.setAttribute('position', base.getAttribute('position'));
+  nearTileGeo.setIndex([0, 1, 2]);
+  nearTileGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(-193, -213, 115), 10);
+
+  const farTileGeo = new THREE.BufferGeometry();
+  farTileGeo.setAttribute('position', base.getAttribute('position'));
+  farTileGeo.setIndex([3, 4, 5]);
+  farTileGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(405, 405, 5), 15);
+
+  const owner = new THREE.Mesh(base, new THREE.MeshBasicMaterial());
+  owner.castShadow = true;
+  drawAsTiles(THREE, owner, [nearTileGeo, farTileGeo]);
+  // Simulate chooseTileDraws picking whole-mesh draw for the 2000 m main frustum.
+  setTilesDrawn(owner, false);
+  assert.equal(owner.userData.tilesDrawn, false);
+
+  const farInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial(), 1);
+  farInst.castShadow = true;
+  farInst.boundingSphere = new THREE.Sphere(new THREE.Vector3(500, 500, 0), 20);
+
+  const { clip, target } = amsterdamClip();
+  const u = mercatorUnitsPerMetre(target[1]);
+  const local = new THREE.Matrix4().makeTranslation(target[0], target[1], 0).scale(new THREE.Vector3(u, -u, u));
+  const root = new THREE.Group();
+  root.add(owner, farInst);
+
+  try {
+    current = {
+      ...fakeRenderer(log, frame),
+      getContext: () => gl,
+      shadowMap: {
+        enabled: true,
+        needsUpdate: true,
+        autoUpdate: false,
+        render() {
+          shadowSeen.push({
+            ownerTilesDrawn: owner.userData.tilesDrawn,
+            nearTileVisible: owner.userData.tiles[0].visible,
+            farTileVisible: owner.userData.tiles[1].visible,
+            farInstVisible: farInst.visible,
+          });
+          assert.deepEqual(owner.userData.tiles[0].matrixWorld.elements, owner.matrixWorld.elements, 'unhidden tile has fresh world matrix');
+        },
+      },
+      render(scene: any, cam: any) {
+        if (current.shadowMap.needsUpdate) current.shadowMap.render([], scene, cam);
+      },
+    };
+    frame.attach();
+    frame.register('facades', { root, mercatorFromLocal: () => local.toArray(), beforeRender: () => { setTilesDrawn(owner, false); return true; } });
+    frame.setShadowCasterM(150);
+    // Prevent chooseTileDraws inside drive() from overriding our whole-mode test setup before sm.render.
+    (frame as any).tileWholeShare = 0;
+    frame.drive(clip);
+
+    assert.equal(shadowSeen.length, 1);
+    assert.deepEqual(shadowSeen[0], {
+      ownerTilesDrawn: true,
+      nearTileVisible: true,
+      farTileVisible: false,
+      farInstVisible: false,
+    });
+    assert.equal(owner.userData.tilesDrawn, false, 'restored to whole-mesh mode after shadow pass');
+    assert.equal(farInst.visible, true, 'far InstancedMesh restored for main pass');
+  } finally {
+    disposeTiles(owner);
+  }
+});

@@ -973,15 +973,31 @@ export class GamePresentationRuntime {
       // map (not the stick), a mouse move or a non-steering key brings them up
       // for a moment. Keys G and ? work regardless (utilityTuck.ts).
       const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen });
-      utility.style.display = visibility === 'none' ? 'none' : '';
+      const display = visibility === 'none' ? 'none' : '';
+      const domCache = (utility as HTMLElement & { __canalUtilityDom?: { display?: string; rideTop?: string; beside?: boolean; tuckedAll?: boolean; tucked?: boolean } });
+      const prevDom = (domCache.__canalUtilityDom ||= {});
+      if (prevDom.display !== display) {
+        utility.style.display = display;
+        prevDom.display = display;
+      }
       const riding = visibility === 'tuckable';
       const now = performance.now();
       // On an upright phone the lower corners belong to the thumbs, so on a ride the cluster opens under the top cards,
       // opposite the minimap, or under the compass where that is drawn there.
       const beside = riding && this.state === GameState.RACING && this.viewport.mode === 'compact' && this.viewport.orientation === 'portrait'
         ? this._hudRects().compass : null;
-      if (beside) utility.style.setProperty('--ride-top', `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`);
-      utility.classList.toggle('beside-map', !!beside);
+      if (beside) {
+        const rideTop = `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`;
+        if (prevDom.rideTop !== rideTop) {
+          utility.style.setProperty('--ride-top', rideTop);
+          prevDom.rideTop = rideTop;
+        }
+      }
+      const besideOn = !!beside;
+      if (prevDom.beside !== besideOn) {
+        utility.classList.toggle('beside-map', besideOn);
+        prevDom.beside = besideOn;
+      }
       // A ride's first seconds count as a reveal, so they fade out 3 s in;
       // not over the overview flight, which they used to sit on.
       // Entering the flight also drops a reveal left over from the setup
@@ -989,11 +1005,14 @@ export class GamePresentationRuntime {
       if (riding && !this._wasRiding) this._utilityRevealUntil = revealOnEnter(true, !!this._intro) ? now + UTILITY_REVEAL_MS : 0;
       this._wasRiding = riding;
       // Hover keeps them: while the pointer rests on the corner cluster the
-      // timer is held open.
-      const box = utility.getBoundingClientRect();
+      // timer is held open. Skip getBoundingClientRect() when there is no hover pointer (touch rides),
+      // avoiding a forced synchronous style/layout flush every animation frame.
       const pointer = this._utilityPointer;
-      if (pointer && pointer.x >= box.left - 8 && pointer.x <= box.right + 8 && pointer.y >= box.top - 8 && pointer.y <= box.bottom + 8) {
-        this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
+      if (pointer) {
+        const box = utility.getBoundingClientRect();
+        if (pointer.x >= box.left - 8 && pointer.x <= box.right + 8 && pointer.y >= box.top - 8 && pointer.y <= box.bottom + 8) {
+          this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
+        }
       }
       let revealed = !riding || now < (this._utilityRevealUntil || 0);
       // An open question card wins over any reveal when the cluster would
@@ -1017,8 +1036,15 @@ export class GamePresentationRuntime {
       // The whole cluster tucks (feedback, build stamp too). A phone used to
       // keep Feedback up, and it sat on a quiz answer ("Plantage Kerklaan",
       // 390×844 frame 2026-10-16); a tap on the map brings it back.
-      utility.classList.toggle('tucked-all', true);
-      utility.classList.toggle('tucked', !revealed);
+      if (!prevDom.tuckedAll) {
+        utility.classList.toggle('tucked-all', true);
+        prevDom.tuckedAll = true;
+      }
+      const tucked = !revealed;
+      if (prevDom.tucked !== tucked) {
+        utility.classList.toggle('tucked', tucked);
+        prevDom.tucked = tucked;
+      }
     }
 
     if (this.state === GameState.MENU) { this._renderMenu(); return; }

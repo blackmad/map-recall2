@@ -11461,18 +11461,36 @@
       const utility = document.getElementById("utility-buttons");
       if (utility) {
         const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen });
-        utility.style.display = visibility === "none" ? "none" : "";
+        const display = visibility === "none" ? "none" : "";
+        const domCache = utility;
+        const prevDom = domCache.__canalUtilityDom ||= {};
+        if (prevDom.display !== display) {
+          utility.style.display = display;
+          prevDom.display = display;
+        }
         const riding = visibility === "tuckable";
         const now = performance.now();
         const beside = riding && this.state === GameState.RACING && this.viewport.mode === "compact" && this.viewport.orientation === "portrait" ? this._hudRects().compass : null;
-        if (beside) utility.style.setProperty("--ride-top", `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`);
-        utility.classList.toggle("beside-map", !!beside);
+        if (beside) {
+          const rideTop = `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`;
+          if (prevDom.rideTop !== rideTop) {
+            utility.style.setProperty("--ride-top", rideTop);
+            prevDom.rideTop = rideTop;
+          }
+        }
+        const besideOn = !!beside;
+        if (prevDom.beside !== besideOn) {
+          utility.classList.toggle("beside-map", besideOn);
+          prevDom.beside = besideOn;
+        }
         if (riding && !this._wasRiding) this._utilityRevealUntil = revealOnEnter(true, !!this._intro) ? now + UTILITY_REVEAL_MS : 0;
         this._wasRiding = riding;
-        const box2 = utility.getBoundingClientRect();
         const pointer = this._utilityPointer;
-        if (pointer && pointer.x >= box2.left - 8 && pointer.x <= box2.right + 8 && pointer.y >= box2.top - 8 && pointer.y <= box2.bottom + 8) {
-          this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
+        if (pointer) {
+          const box2 = utility.getBoundingClientRect();
+          if (pointer.x >= box2.left - 8 && pointer.x <= box2.right + 8 && pointer.y >= box2.top - 8 && pointer.y <= box2.bottom + 8) {
+            this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
+          }
         }
         let revealed = !riding || now < (this._utilityRevealUntil || 0);
         if (revealed && riding && this._prompt && this._prompt.style.display !== "none" && this._prompt.style.display !== "") {
@@ -11488,8 +11506,15 @@
           const buttons = [...utility.children].map((child) => child.getBoundingClientRect());
           if (utilityBlockedByCards(buttons, [card])) revealed = false;
         }
-        utility.classList.toggle("tucked-all", true);
-        utility.classList.toggle("tucked", !revealed);
+        if (!prevDom.tuckedAll) {
+          utility.classList.toggle("tucked-all", true);
+          prevDom.tuckedAll = true;
+        }
+        const tucked = !revealed;
+        if (prevDom.tucked !== tucked) {
+          utility.classList.toggle("tucked", tucked);
+          prevDom.tucked = tucked;
+        }
       }
       if (this.state === GameState.MENU) {
         this._renderMenu();

@@ -1035,7 +1035,12 @@ export class SignatureLandmarks {
         };
         // Compile its programs before it joins the scene (off the frame where the driver allows): a landmark
         // that streams in mid-ride no longer links its shaders inside a draw.
-        this._inTurns(spec, [() => this._fadeOptOut(spec, gltf.scene), ...this._levelSteps(spec, gltf.scene, level, !spec.sharedModel)], reveal)
+        this._inTurns(spec, [
+          () => this._fadeOptOut(spec, gltf.scene),
+          ...this._levelSteps(spec, gltf.scene, level, !spec.sharedModel),
+          () => this._preparePlacementBounds(gltf.scene),
+          () => this._prewarmShadowStandIn(spec, gltf.scene, level),
+        ], reveal)
           .then(() => (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene))).then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
@@ -1070,7 +1075,14 @@ export class SignatureLandmarks {
         // Shared mesh: decode once, then clone per instance (geometry and materials stay shared).
         this._sharedAssets.acquire(url, () => loader.loadAsync(url).then(gltf => this._dress(gltf, spec) ?? gltf).then(gltf => this._mergeSharedMaster(this._shade(gltf))))
           .then(gltf => onLoadedTimed({ scene: gltf.scene.clone(true) }), onError);
-      } else loader.load(url, gltf => { hitchBegin(); try { const dressing = this._dress(gltf, spec); if (dressing) dressing.then(dressed => this._inTurns(spec, [() => this._shade(dressed, spec)], reveal).then(() => onLoadedTimed(dressed)), onError).catch(onError); else onLoaded(this._shade(gltf, spec)); } finally { hitchEnd('landmark-parse', 0, spec.id); } }, undefined, onError);
+      } else loader.load(url, gltf => {
+        hitchBegin();
+        let dressing = null;
+        try { dressing = this._dress(gltf, spec); } finally { hitchEnd('landmark-parse', 0, spec.id); }
+        const finishPrep = target => this._inTurns(spec, [() => this._shade(target, spec)], reveal).then(() => onLoadedTimed(target), onError).catch(onError);
+        if (dressing) dressing.then(finishPrep, onError).catch(onError);
+        else finishPrep(gltf);
+      }, undefined, onError);
     }
   }
 
@@ -1562,11 +1574,35 @@ export class SignatureLandmarks {
   /** Normalises a loaded model onto its anchor and builds its fixed transform.
    *  Buildings do not move, so the matrix is computed once here rather than
    *  every frame. */
+  _preparePlacementBounds(imported) {
+    if (!imported || !flagOn('landmarkPrewarm')) return;
+    if (pageFastBounds()) ensureBounds(THREE, imported);
+    const bounds = new THREE.Box3().setFromObject(imported);
+    bounds.min.y = standingMinY(imported, bounds.min.y);
+    imported.userData._placementBounds = bounds;
+  }
+
+  _prewarmShadowStandIn(spec, imported, level) {
+    if (!imported || !flagOn('landmarkPrewarm')) return;
+    if (!this.sharedFrame || this.sharedFrame.shadowStandIns === false || spec?.sharedModel || spec?.chunkPands || level === 'lod2') return;
+    this.sharedFrame.constructor.setShadows(imported, true, true);
+    const store = pageStandInCache();
+    shadowStandInFor(THREE, imported, existingWorkerPool(), () => {
+      if (this._removed) return;
+      const entry = this._entries?.find(e => e.imported === imported);
+      if (entry) { this._attachShadowStandIn(entry); this.map?.triggerRepaint?.(); }
+    }, store ? { store, key: `${spec.id}|${level}` } : null);
+  }
+
   _add(spec, imported, map, url, level = 'full') {
     (this._arrivedAt ??= new Map()).set(spec.id, performance.now());
-    const bounds = new THREE.Box3().setFromObject(imported);
-    // It stands by its floor, not by the end of the foot that runs on into the ground (modelFoot.ts).
-    bounds.min.y = standingMinY(imported, bounds.min.y);
+    const bounds = imported?.userData?._placementBounds || (() => {
+      const b = new THREE.Box3().setFromObject(imported);
+      // It stands by its floor, not by the end of the foot that runs on into the ground (modelFoot.ts).
+      b.min.y = standingMinY(imported, b.min.y);
+      return b;
+    })();
+    if (imported?.userData) delete imported.userData._placementBounds;
     const min = bounds.min;
     const max = bounds.max;
     const placement = placementFor(spec, {
@@ -2138,12 +2174,26 @@ export class SignatureLandmarks {
         () => this._dressLevel(gltf, spec), () => this._shade(gltf, spec),
         () => { if (level === 'lod1') this._mergeLevel(scene); this._fadeOptOut(spec, scene); },
         ...this._levelSteps(spec, scene, level, true),
+        () => this._prewarmShadowStandIn(spec, scene, level),
       // As for a first load: its programs compile before the swap, not inside the frame that shows it.
       ]).then(() => this._precompile(scene)).then(() => {
         if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }
-        this._swapLevel(entry, scene, level);
-        done();
-        this._updateLevels();
+        const commitSwap = () => {
+          if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }
+          this._swapLevel(entry, scene, level);
+          done();
+          this._updateLevels();
+        };
+        if (!this._suspended && this._installQueue && flagOn('landmarkSwapQueue')) {
+          let estBytes = 0;
+          scene?.traverse?.(o => {
+            if (!o.isMesh || !o.geometry) return;
+            for (const a of Object.values(o.geometry.attributes || {})) estBytes += a?.array?.byteLength || 0;
+            estBytes += o.geometry.index?.array?.byteLength || 0;
+          });
+          this._installQueue.push({ bytes: estBytes || 256 * 1024, run: commitSwap });
+          this.map.triggerRepaint();
+        } else commitSwap();
       }).catch(failed);
     }, undefined, failed);
   }

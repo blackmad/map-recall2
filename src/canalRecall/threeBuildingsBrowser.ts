@@ -616,12 +616,26 @@ export class ThreeBuildings {
   hurryAtlas(): void {
     if (!this.ready) this.atlasSliceMs = RESTORE_TEXTURE_SLICE_MS;
     // Installs, one budgeted drain per animation frame, also go on timers while the hold waits: frames came 0.3-0.9 s
-    // apart behind the loading screen. Back to frames once nothing is left to install.
+    // apart behind the loading screen. Back to frames once nothing is left to install (or once the settle hold stops
+    // polling hurryAtlas and the loading screen uncovers, so distant pending tiles never hold hurried mode for the ride).
     if (this.coverageRegroup) this.stepCoverage(Infinity);
     if (this.regroupJob) this.stepRegroup(Infinity);
-    if (this.staged.length || this.pending.length || this.inflight.size) this.installHurried = true;
+    if (this.staged.length || this.pending.length || this.inflight.size) {
+      this.installHurried = true;
+      this.hurryUntil = performance.now() + 300;
+    }
   }
   private installHurried = false;
+  private hurryUntil = 0;
+  private readonly hurryLeaseOn = !/[?&]hurryLease=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+  private hurriedNow(): boolean {
+    if (!this.installHurried) return false;
+    if (this.hurryLeaseOn && performance.now() > this.hurryUntil && !uploadCoordinator().hurried()) {
+      this.installHurried = false;
+      return false;
+    }
+    return true;
+  }
   /** Where the facade atlas came from (look/lookAtlas.ts): the pre-painted extract, or why it was painted. */
   atlasSource: { reason: string; ms: number; file: string; paintMs?: number } | null = null;
   private lookToken = 0;
@@ -1266,7 +1280,7 @@ export class ThreeBuildings {
    * the tiles whose cells changed are grouped ahead `REGROUP_SLICE_MS` a frame first, then setFeatures groups from them.
    */
   private regroupCoverage(): void {
-    if (!this.regroupSliced || !this.tilesPublish || !segmentsOf(this.lastFeatures) || this.installHurried) { this.setFeatures(this.lastFeatures); return; }
+    if (!this.regroupSliced || !this.tilesPublish || !segmentsOf(this.lastFeatures) || this.hurriedNow()) { this.setFeatures(this.lastFeatures); return; }
     this.coverageRegroup = 'ahead';
     this.previewFor = null; // the plan already ran: group ahead against what it covers now
     this.scheduleRegroup();
@@ -1399,7 +1413,7 @@ export class ThreeBuildings {
       this.regroupJob = { diffs, changes: null, entries: changed.concat(rest), i: 0, contexts: new Map() };
       const t3 = performance.now();
       this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2 }, groups.size, regrouped, true, segments ? { ...this.grouper?.lastPhases, cold, tiles: segments.length } : undefined);
-      if (this.installHurried) this.stepRegroup(Infinity, false); else this.scheduleRegroup();
+      if (this.hurriedNow()) this.stepRegroup(Infinity, false); else this.scheduleRegroup();
       return;
     }
     const t3 = performance.now();
@@ -1429,12 +1443,13 @@ export class ThreeBuildings {
   private scheduleRegroup(): void {
     if (this.regroupScheduled) return;
     this.regroupScheduled = true;
+    const hurried = this.hurriedNow();
     const run = () => {
       this.regroupScheduled = false;
-      const budget = this.installHurried ? Infinity : REGROUP_SLICE_MS;
+      const budget = this.hurriedNow() ? Infinity : REGROUP_SLICE_MS;
       if (this.coverageRegroup) this.stepCoverage(budget); else if (this.regroupJob) this.stepRegroup(budget);
     };
-    if (this.installHurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
+    if (hurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
   }
   /** One slice of the regroup job (`budgetMs` Infinity: to the end). */
   private stepRegroup(budgetMs: number, mark = true): void {
@@ -2544,8 +2559,9 @@ export class ThreeBuildings {
   private scheduleStage(): void {
     if (this.stageScheduled || !this.staged.length) return;
     this.stageScheduled = true;
+    const hurried = this.hurriedNow();
     const run = () => { this.stageScheduled = false; this.drainStaged(); if (!this.staged.length && !this.pending.length && !this.inflight.size) this.installHurried = false; };
-    if (this.installHurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
+    if (hurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
   }
 
   private readonly uploadBudget = new FrameBudget(INSTALL_BUDGET_MS, installBudgetBytes());
@@ -2572,7 +2588,7 @@ export class ThreeBuildings {
       // Installs per frame within the local + shared cross-layer GPU upload budget.
       const bytes = chunkBytes(job.chunk);
       if (!this.uploadBudget.take(bytes)) break;
-      if (!uploadCoordinator().tryConsume(bytes, this.installHurried)) break;
+      if (!uploadCoordinator().tryConsume(bytes, this.hurriedNow())) break;
       this.staged.shift();
       hitchBegin(); this.install(job.key, job.source, job.chunk, job.ms, job.options, job.boundParentIds, lift); hitchEnd('chunk-install', bytes, job.key);
       if (performance.now() > deadline) break;
