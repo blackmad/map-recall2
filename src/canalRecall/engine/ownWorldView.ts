@@ -415,17 +415,22 @@ export class OwnWorldView implements WorldViewOracles {
     this.idleClearance.prewarm(city as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] }, this.fastClearance);
   }
 
+  private labelOcclusionRadiusM(): number {
+    return this.fpsDrawn ? 300 : 600;
+  }
+
   private prewarmLabelOcclusion(landing?: readonly [number, number]): void {
     const city = this._completeCity;
     if (!this.labelIndexIdle || this.labelIndexScheduled || !this.labelOcclusionOn || !city?.residentFeatures) return;
     const centre = (): [number, number] => { if (landing) return [landing[0], landing[1]]; const e = this.cameraMap.camera.eye(); return [e.lng, e.lat]; };
-    if (!this.labelOcclusion.hasPending && !this.labelOcclusion.needsIndex(city.residentFeatures(), centre())) return;
+    const radiusM = this.fastLabelIndex ? this.labelOcclusionRadiusM() : undefined;
+    if (!this.labelOcclusion.hasPending && !this.labelOcclusion.needsIndex(city.residentFeatures(), centre(), radiusM)) return;
     this.labelIndexScheduled = true;
     const step = () => {
       this.labelIndexScheduled = false;
       if (!this.labelOcclusionOn || !this._completeCity?.residentFeatures) return;
       this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
-      this.labelOcclusion.index(this._completeCity.residentFeatures(), centre(), undefined, this.fastLabelIndex ? 2.5 : undefined);
+      this.labelOcclusion.index(this._completeCity.residentFeatures(), centre(), this.fastLabelIndex ? this.labelOcclusionRadiusM() : undefined, this.fastLabelIndex ? 2.5 : undefined);
       if (this.labelOcclusion.hasPending && !this.labelIndexScheduled) {
         this.labelIndexScheduled = true;
         idleScheduler(step);
@@ -1419,7 +1424,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (this.labelOcclusionOn && !aerial && city?.residentFeatures) {
       const eye = this.labelEye();
       this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
-      const occRadiusM = this.fpsDrawn ? 250 : 600;
+      const occRadiusM = this.fastLabelIndex ? this.labelOcclusionRadiusM() : (this.fpsDrawn ? 250 : 600);
       let indexed = false;
       this._labels.setOcclusion(c => {
         if (!indexed) { indexed = true; this.indexLabelOcclusion(city.residentFeatures(), [eye.lng, eye.lat], occRadiusM); }
@@ -2333,7 +2338,7 @@ export class OwnWorldView implements WorldViewOracles {
     const features = city.residentFeatures();
     if (!features?.length) return null;
     const eye = this.labelEye();
-    this.indexLabelOcclusion(features, [eye.lng, eye.lat]);
+    this.indexLabelOcclusion(features, [eye.lng, eye.lat], this.fastLabelIndex ? this.labelOcclusionRadiusM() : undefined);
     return this.labelOcclusion.occluded(`pin:${key}`, worldToLngLat(worldX, worldY, loader) as [number, number], eye, true);
   }
 

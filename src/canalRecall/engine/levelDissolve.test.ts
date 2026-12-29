@@ -197,3 +197,19 @@ test('landmarkYield: progress follows the arrival band (the held building yields
   g.__canalRecallLandmarkYield = false; assert.equal(landmarkYieldFlag(), false, '?landmarkYield=0 restores the hold-then-cut');
   delete g.__canalRecallLandmarkYield; assert.equal(landmarkYieldFlag(), true);
 });
+
+test('step(now, maxFinishes) paces completed dissolve callbacks one per frame while holding finished fades at full coverage', () => {
+  const a = new FakeMaterial(), b = new FakeMaterial();
+  const m1 = mesh(a), m2 = mesh(b);
+  const fades = new LevelDissolves<string>(LEVEL_DISSOLVE_MS);
+  let done = 0;
+  fades.start('1', root(m1), NO_LEVEL as any, () => done++, 0);
+  fades.start('2', root(m2), NO_LEVEL as any, () => done++, 0);
+  assert.equal(fades.step(LEVEL_DISSOLVE_MS, 1), true);
+  assert.equal(done, 1, 'only first fade finishes on frame 1');
+  const sh2 = { uniforms: {} as any, fragmentShader: 'void main() {}' };
+  (m2.material as any).onBeforeCompile(sh2);
+  assert.equal(sh2.uniforms.lodDissolveHi.value, 2);
+  assert.equal(fades.step(LEVEL_DISSOLVE_MS + 16, 1), false);
+  assert.equal(done, 2, 'second fade finishes on frame 2');
+});

@@ -216,11 +216,17 @@ export class LevelDissolves<K> {
     this.fades.set(key, { incoming, outgoing, start: now, band, swapped, done, progress });
     progress?.(0);
   }
-  /** Advance every dissolve; true while any is running. */
-  step(now = performance.now()): boolean {
+  /** Advance every dissolve; true while any is running. `maxFinishes` caps how many completed fades run `finish` (`done` callback) in one frame. */
+  step(now = performance.now(), maxFinishes = Infinity): boolean {
+    let finished = 0;
     for (const [key, f] of this.fades) {
       const t = (now - f.start) / this.ms;
       if (t < 1) { const v = Math.max(0, t); f.band.in.hi.value = v; f.band.out.lo.value = v; f.progress?.(v); continue; }
+      if (finished >= maxFinishes) {
+        f.band.in.hi.value = 2; f.band.out.lo.value = 2; f.progress?.(1);
+        continue;
+      }
+      finished++;
       this.finish(key);
     }
     return this.fades.size > 0;

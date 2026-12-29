@@ -425,7 +425,7 @@ export class SignatureLandmarks {
         // The camera as last drawn: the street chunks' lod2 choice measures their size on screen through it.
         this._clipFromWorld = ctx.clipFromWorld;
         // Level dissolves (lane P3): advance; keep frames coming while one runs.
-        if (this._levelFades?.size && this._levelFades.step()) this.map.triggerRepaint();
+        if (this._levelFades?.size && this._levelFades.step(undefined, flagOn('paceDissolveEnd') ? 1 : Infinity)) this.map.triggerRepaint();
         if (this._texCapSide()) this._updateTexCaps(ctx.clipFromWorld);
         // The frame's world is already east/north/up metres.
         if (any && this._recipeLook) this._recipeLook.enuFromWorld.value.identity();
@@ -2455,11 +2455,11 @@ export class SignatureLandmarks {
     if (this._batch) return this._batch;
     const t = entry.transform.elements, api = lodApi();
     // Reserve for the aerial resident cap at the mean lod2 size (vertices ~1.6 per triangle after the flat-normal weld).
-    // Touch street-level rides rarely hold more than a handful of lod2 models; start at 24 (grows dynamically if needed).
+    // Touch street-level rides hold ~40-65 lod2 models in Centrum; reserve 72 (~1.2 MB) so arrival dissolves never trigger mid-ride BatchedMesh.optimize() + setGeometrySize() stalls.
     const lod2s = Object.values(api.MODEL_LODS || {}).map(e => e.lod2?.triangles).filter(Boolean);
     const mean = lod2s.length ? lod2s.reduce((a, b) => a + b, 0) / lod2s.length : 1000;
     const coarseTouch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)')?.matches;
-    const cap = coarseTouch && !flagOn('landmarkBatchFullCap', false) ? 24 : 128;
+    const cap = coarseTouch && !flagOn('landmarkBatchFullCap', false) ? 72 : 128;
     this._batch = new LandmarkBatch(THREE, {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],

@@ -14,48 +14,94 @@ export const PANE_MAX_HEIGHT_M = 4.5;
 
 /** `pane` values (x, y in -1..1 across and up the pane, width / PANE_MAX_M, hash), signed bytes; zero width where there is no pane. */
 export function paneValues(position: ArrayLike<number>, index: ArrayLike<number>): Int8Array {
-  const n = position.length / 3, out = new Int8Array(n * 4), root = new Map<number, number>(), parent: number[] = [];
+  const n = position.length / 3, out = new Int8Array(n * 4);
+  const maxFaces = Math.floor(index.length / 3);
+  if (!n || !maxFaces) return out;
+  const root = new Map<number, number>(), parent = new Int32Array(maxFaces);
+  let parentLen = 0;
   const find = (a: number): number => { while (parent[a] !== a) a = parent[a] = parent[parent[a]]; return a; };
   // A vertex's place to the millimetre, as a number; worked out the first time a triangle asks.
   const places = new PointIds(Math.min(n, index.length)), placeOf = new Int32Array(n).fill(-1), mm = (value: number): number => Math.round(value * 1000);
   const place = (v: number): number => (placeOf[v] < 0 ? placeOf[v] = places.of(mm(position[v * 3]), mm(position[v * 3 + 1]), mm(position[v * 3 + 2])) : placeOf[v]);
-  // Pieces join only where they share a place and a facing: glass that turns a corner is two panes.
-  const faces: { v: [number, number, number]; id: number; n: [number, number] }[] = [];
+  // Zero-allocation flat typed arrays for upright faces (eliminates ~20k short-lived heap objects/Sets on large glazed landmarks like Byzantium).
+  const faceT = new Int32Array(maxFaces), faceId = new Int32Array(maxFaces);
+  const faceNx = new Float64Array(maxFaces), faceNz = new Float64Array(maxFaces);
+  let faceCount = 0;
   for (let t = 0; t + 2 < index.length; t += 3) {
-    const v: [number, number, number] = [index[t], index[t + 1], index[t + 2]], p = v[0] * 3, q = v[1] * 3, r = v[2] * 3;
+    const i0 = index[t], i1 = index[t + 1], i2 = index[t + 2];
+    const p = i0 * 3, q = i1 * 3, r = i2 * 3;
     const ax = position[q] - position[p], ay = position[q + 1] - position[p + 1], az = position[q + 2] - position[p + 2];
     const bx = position[r] - position[p], by = position[r + 1] - position[p + 1], bz = position[r + 2] - position[p + 2];
     const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = Math.hypot(nx, ny, nz);
     if (l < 1e-8 || Math.abs(ny) / l > 0.2) continue;
     const h = Math.hypot(nx, nz), dir = (Math.round(nx / h * 20) + 20) * 41 + Math.round(nz / h * 20) + 20;
     let id = -1;
-    for (const i of v) {
-      const key = place(i) * 1681 + dir, was = root.get(key);
-      if (was === undefined) { if (id < 0) { id = parent.length; parent.push(id); } root.set(key, id); }
+    for (let c = 0; c < 3; c++) {
+      const iv = c === 0 ? i0 : c === 1 ? i1 : i2;
+      const key = place(iv) * 1681 + dir, was = root.get(key);
+      if (was === undefined) { if (id < 0) { id = parentLen; parent[parentLen++] = id; } root.set(key, id); }
       else if (id < 0) id = find(was);
       else parent[find(was)] = find(id);
     }
-    faces.push({ v, id, n: [nx / h, nz / h] });
+    faceT[faceCount] = t;
+    faceId[faceCount] = id;
+    faceNx[faceCount] = nx / h;
+    faceNz[faceCount] = nz / h;
+    faceCount++;
   }
-  type Pane = { n: [number, number]; s0: number; s1: number; y0: number; y1: number; v: Set<number> };
-  const panes = new Map<number, Pane>();
-  for (const f of faces) {
-    const id = find(f.id);
-    let q = panes.get(id);
-    if (!q) panes.set(id, q = { n: f.n, s0: Infinity, s1: -Infinity, y0: Infinity, y1: -Infinity, v: new Set() });
-    for (const i of f.v) {
-      const s = position[i * 3] * q.n[1] - position[i * 3 + 2] * q.n[0], y = position[i * 3 + 1];
-      q.s0 = Math.min(q.s0, s); q.s1 = Math.max(q.s1, s); q.y0 = Math.min(q.y0, y); q.y1 = Math.max(q.y1, y); q.v.add(i);
+  if (!faceCount) return out;
+  const rootToPane = new Int32Array(parentLen).fill(-1);
+  const paneNx = new Float64Array(parentLen), paneNz = new Float64Array(parentLen);
+  const paneS0 = new Float64Array(parentLen), paneS1 = new Float64Array(parentLen);
+  const paneY0 = new Float64Array(parentLen), paneY1 = new Float64Array(parentLen);
+  const headFace = new Int32Array(parentLen).fill(-1), tailFace = new Int32Array(parentLen).fill(-1);
+  const nextFace = new Int32Array(faceCount).fill(-1);
+  let paneCount = 0;
+  for (let f = 0; f < faceCount; f++) {
+    const rid = find(faceId[f]);
+    let pid = rootToPane[rid];
+    if (pid < 0) {
+      pid = paneCount++;
+      rootToPane[rid] = pid;
+      paneNx[pid] = faceNx[f]; paneNz[pid] = faceNz[f];
+      paneS0[pid] = Infinity; paneS1[pid] = -Infinity;
+      paneY0[pid] = Infinity; paneY1[pid] = -Infinity;
+      headFace[pid] = tailFace[pid] = f;
+    } else {
+      nextFace[tailFace[pid]] = f;
+      tailFace[pid] = f;
+    }
+    const t = faceT[f], nx0 = paneNx[pid], nz0 = paneNz[pid];
+    for (let c = 0; c < 3; c++) {
+      const i = index[t + c], s = position[i * 3] * nz0 - position[i * 3 + 2] * nx0, y = position[i * 3 + 1];
+      if (s < paneS0[pid]) paneS0[pid] = s;
+      if (s > paneS1[pid]) paneS1[pid] = s;
+      if (y < paneY0[pid]) paneY0[pid] = y;
+      if (y > paneY1[pid]) paneY1[pid] = y;
     }
   }
-  for (const q of panes.values()) {
-    const w = q.s1 - q.s0, h = q.y1 - q.y0;
+  const seenStamp = new Int32Array(n);
+  let stamp = 0;
+  for (let pid = 0; pid < paneCount; pid++) {
+    const s0 = paneS0[pid], s1 = paneS1[pid], y0 = paneY0[pid], y1 = paneY1[pid];
+    const w = s1 - s0, h = y1 - y0;
     if (w < MIN_M || h < MIN_M || w > PANE_MAX_M || h > PANE_MAX_HEIGHT_M) continue;
-    const seed = Math.sin((q.s0 + q.s1) * 6.353 + (q.y0 + q.y1) * 39.117 + q.n[0] * 17.1) * 43758.5453, hash = seed - Math.floor(seed);
-    for (const i of q.v) {
-      const s = position[i * 3] * q.n[1] - position[i * 3 + 2] * q.n[0];
-      out[i * 4] = Math.round(127 * (2 * (s - q.s0) / w - 1)); out[i * 4 + 1] = Math.round(127 * (2 * (position[i * 3 + 1] - q.y0) / h - 1));
-      out[i * 4 + 2] = Math.max(1, Math.round(127 * w / PANE_MAX_M)); out[i * 4 + 3] = Math.round(127 * hash);
+    const nx0 = paneNx[pid], nz0 = paneNz[pid];
+    const seed = Math.sin((s0 + s1) * 6.353 + (y0 + y1) * 39.117 + nx0 * 17.1) * 43758.5453, hash = seed - Math.floor(seed);
+    const wByte = Math.max(1, Math.round(127 * w / PANE_MAX_M)), hByte = Math.round(127 * hash);
+    ++stamp;
+    for (let f = headFace[pid]; f >= 0; f = nextFace[f]) {
+      const t = faceT[f];
+      for (let c = 0; c < 3; c++) {
+        const i = index[t + c];
+        if (seenStamp[i] === stamp) continue;
+        seenStamp[i] = stamp;
+        const s = position[i * 3] * nz0 - position[i * 3 + 2] * nx0;
+        out[i * 4] = Math.round(127 * (2 * (s - s0) / w - 1));
+        out[i * 4 + 1] = Math.round(127 * (2 * (position[i * 3 + 1] - y0) / h - 1));
+        out[i * 4 + 2] = wByte;
+        out[i * 4 + 3] = hByte;
+      }
     }
   }
   return out;
