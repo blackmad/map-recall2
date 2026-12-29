@@ -1354,7 +1354,8 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   let lid = false;
   // The crown of a saddle seated on its front stands before the wall by design: the cut would leave crumbs of its carving.
   const crown: RoofTri[] = [];
-  for (const piece of meshPieces(plan, plan.pieces, mapRect, facing, mesh)) {
+  const pieces = meshPieces(plan, plan.pieces, mapRect, facing, mesh), several = pieces.length > 1 ? mesh : undefined;
+  for (const piece of pieces) {
     const rect=piece.rect;
     // House rows: the row roof's box is drawn inside the walls (a box skewed to a front stood past it and the cut closed it
     // in wall colour, a brick wedge over the cornice); the lid at the eaves closes the strip between box and walls.
@@ -1362,7 +1363,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
       const box = rowRoofBox(mesh, facing, piece.plan.rowFrontM, !!piece.plan.buurtKit), inside = box ? rowBoxDepth(box, mesh) : boxInside(piece.rect, mesh);
       const turned = rowBoxOnFront(mesh, box ?? inside, piece.plan.rowFrontN, !!box);
       if (turned) { const tp = { ...piece.plan, streetEnds: [false, true] as [boolean, boolean] }; ends.push({ rect: turned, plan: tp }); out.push(...roofTriangles(turned, tp, h0, dims)); continue; }
-      const rp = withStreetEnds(piece.plan, inside, facing);
+      const rp = withStreetEnds(piece.plan, inside, facing, several);
       let tris = roofTriangles(inside, rp, h0, dims);
       // A stated dormer standing outside the walls (a front stepped back behind a part that stands forward, Herengracht 51:
       // the box's end is the forward part's) would be cut away at the walls: it stands back by its overhang instead.
@@ -1375,7 +1376,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     // the front normal (rowBoxOnFront), its +u end the street.
     const kitTurn = piece.plan.rowCrown && piece.plan.buurtKit && piece.plan.rowFrontN ? rowBoxOnFront(mesh, rect, piece.plan.rowFrontN, true) : null;
     if (kitTurn) { out.push(...roofTriangles(kitTurn, { ...piece.plan, streetEnds: [false, true] }, h0, dims)); continue; }
-    const innerPlan = plan.sourceCrownFront ? {...piece.plan, kind: piece.plan.kind === 'gable' ? 'pitched' as const : piece.plan.kind, accents:false, sourceCrownFront:undefined} : withStreetEnds(piece.plan, rect, facing);
+    const innerPlan = plan.sourceCrownFront ? {...piece.plan, kind: piece.plan.kind === 'gable' ? 'pitched' as const : piece.plan.kind, accents:false, sourceCrownFront:undefined} : withStreetEnds(piece.plan, rect, facing, several);
     if (piece.lid) lid = true;
     const triangles=roofTriangles(rect,innerPlan,h0,dims);
     const seated=!plan.sourceCrownFront&&['gable','pitched','halfHipped','mansard'].includes(piece.plan.kind)?gablePieceOnNativeWalls(triangles,rect,mesh,piece.plan,piece.corners):triangles;
@@ -1479,7 +1480,7 @@ export function gablePiecesForOutline(outer: readonly number[][], origin: { lng:
   const mesh = outer.map(([lng, lat]): Vec2 => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT]);
   if (!plan.pieces) { const rect = fitRect(mesh); return rect && plan.kind === 'gable' ? [{ rect, plan: withStreetEnds(plan, rect, facing) }] : []; }
   const { mapRect } = footprintToMesh(outer, mesh, kx);
-  return meshPieces(plan, plan.pieces, mapRect, facing, mesh).filter(piece => piece.plan.kind === 'gable').map(({ rect, plan: p }) => ({ rect, plan: withStreetEnds(p, rect, facing) }));
+  return meshPieces(plan, plan.pieces, mapRect, facing, mesh).filter(piece => piece.plan.kind === 'gable').map(({ rect, plan: p }, _, all) => ({ rect, plan: withStreetEnds(p, rect, facing, all.length > 1 ? mesh : undefined) }));
 }
 
 /** Every roof piece of a plan in the mesh frame, as `roofTrianglesForOutline` builds them (audits read ridge directions). */
@@ -1488,7 +1489,7 @@ export function roofPiecesForOutline(outer: readonly number[][], origin: { lng: 
   const mesh = outer.map(([lng, lat]): Vec2 => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT]);
   if (!plan.pieces) { const rect = fitRect(mesh); return rect ? [{ rect, plan: withStreetEnds(plan, rect, facing) }] : []; }
   const { mapRect } = footprintToMesh(outer, mesh, kx);
-  return meshPieces(plan, plan.pieces, mapRect, facing, mesh).map(({ rect, plan: p }) => ({ rect, plan: withStreetEnds(p, rect, facing) }));
+  return meshPieces(plan, plan.pieces, mapRect, facing, mesh).map(({ rect, plan: p }, _, all) => ({ rect, plan: withStreetEnds(p, rect, facing, all.length > 1 ? mesh : undefined) }));
 }
 
 /** A plan's pieces, each in the mesh frame, with a `streetRidge` saddle turned across its street front (streetRidge.ts).
@@ -1676,12 +1677,14 @@ function rowRoofFacing(rect: Rect, facing: StreetFacing | undefined): Rect {
 }
 
 /** A crowned gable piece learns which of its ends face a street; every other plan is returned as is (same object). */
-function withStreetEnds(plan: RoofPlan, rect: Rect, facing: StreetFacing | undefined): RoofPlan {
+function withStreetEnds(plan: RoofPlan, rect: Rect, facing: StreetFacing | undefined, /** the walls, for one of several saddles */ mesh?: readonly Vec2[]): RoofPlan {
   if (!facing || (plan.kind !== 'gable' && !plan.rowDormers) || plan.streetEnds) return plan;
   const streetEnds = streetGableEnds(rect, facing);
   if (!streetEnds) return plan;
   const secondFront = plan.kind === 'gable' && !plan.rowDormers && !plan.buurtKit ? secondStreetFront(rect, facing) : undefined;
-  return secondFront ? { ...plan, streetEnds, secondFront } : { ...plan, streetEnds };
+  // Several saddles behind one wide wall: no wall of its own under this end, so the cut at the walls would leave it bare (0363100012175917).
+  const bare = secondFront && mesh && !frontChord(openRing(mesh), rect, secondFront[0] ? -1 : 1);
+  return secondFront && !bare ? { ...plan, streetEnds, secondFront } : { ...plan, streetEnds };
 }
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };

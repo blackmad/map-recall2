@@ -230,11 +230,11 @@ test('a model that is tiny on a phone screen stays the plain building, with a ma
 
 test('low buildings load from nearer by; tall ones and those of unknown height keep the full reach', async () => {
   const { landmarkLowReachM, modelReachM } = await import('./landmarkResidency');
-  assert.equal(modelReachM(16, 1000, landmarkLowReachM('')), 600);
+  assert.equal(modelReachM(16, 1000, landmarkLowReachM('')), 400);
   assert.equal(modelReachM(85, 1000, landmarkLowReachM('')), 1000);
   assert.equal(modelReachM(undefined, 1000, landmarkLowReachM('')), 1000);
   assert.equal(modelReachM(16, Infinity, landmarkLowReachM('')), Infinity);
   assert.equal(modelReachM(16, 300, landmarkLowReachM('')), 300);
   assert.equal(modelReachM(16, 1000, landmarkLowReachM('?landmarkLowReach=0')), 1000);
-  assert.equal(modelReachM(16, 1000, landmarkLowReachM('?landmarkLowReach=400')), 400);
+  assert.equal(modelReachM(16, 1000, landmarkLowReachM('?landmarkLowReach=350')), 350);
 });

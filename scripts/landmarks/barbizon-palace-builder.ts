@@ -256,8 +256,8 @@ export function buildBarbizonPalace(_w: number, _d: number, b: BuildingTools) {
     const c0 = X(26.0), c1 = X(38.6), depth = 3.2;
     onWall(k, F, (c0 + c1) / 2, 3.4, c1 - c0, 0.8, depth, 'blue');
     const FC: Frame = lineFrame(l, depth);
-    letters(k, FC, 'NH COLLECTION', X(30.6), 3.58, -0.02, 0.065, 0.08, 'white');
-    letters(k, FC, 'BARBIZON PALACE', X(35.9), 3.6, -0.02, 0.042, 0.08, 'white');
+    letters(k, FC, 'NH COLLECTION', X(30.6), 3.58, 0.005, 0.065, 0.08, 'white');
+    letters(k, FC, 'BARBIZON PALACE', X(35.9), 3.6, 0.005, 0.042, 0.08, 'white');
     // the rest of the ground floor: a pale stone fascia
     onWall(k, F, (c1 + x1) / 2, 3.4, x1 - c1, 0.65, 0.3, 'stone');
     // the parapet coping; the grey sill bands run across the stacks only, the lit brick piers between them carry none

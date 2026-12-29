@@ -17,15 +17,22 @@ What was wrong in the tests: most looked for houses in `tb.chunks` only, for car
 - A phone's hint to set off is a card like the others: no name is placed under it. A test that needs a name mid-screen turns the hint off first.
 - `pixelSpecs.ts` also counts `startScreencast` and `captureScreenshot` as pictures: the sky tests compared empty frames at night.
 - A local run "without drawing" needs `NO_DRAW=1` on the **server** (`server.ts` serves `no-draw.js`), not only on Playwright.
-## Low hand-made buildings load from 600 m, and the 338 canal houses ride level (2026-12-28)
+
+## Low hand-made buildings load from 400 m, and the 338 canal houses ride level (2026-12-28)
 
 - **Why:** on David's Mac the 338 canal houses gave more frames over 25 ms than main in six of six pairs of rides (561 against 498 a minute). They were not heavy one by one: nearly every model arrived
   between 500 and 1000 m, and the slow frames went up with the time spent reading arrivals.
 - **Tried, no gain:** `?landmarkScreen=1` on a desktop, the phone rule that leaves models beside the picture unloaded (three pairs).
-- **Now** a building up to 22 m high loads from 600 m (`modelReachM`, landmarkResidency.ts); towers, tall offices, models of unknown height and every view from the air keep the full reach.
+- **Now** a building up to 22 m high loads from 400 m (`modelReachM`, landmarkResidency.ts); towers, tall offices, models of unknown height and every view from the air keep the full reach.
   `?landmarkLowReach=0` is the old way. Two long canal views with and without it show no difference.
-- **Measured,** three pairs on the Mac against main 14c2367bb: over 25 ms 395 against 407 a minute, over 34 ms 40 against 57, mean frame 16.91 against 17.17 ms. Main there did not have PR 893 yet.
+- **Measured** with 600 m, three pairs on the Mac against main 14c2367bb: over 25 ms 395 against 407 a minute, over 34 ms 40 against 57, mean frame 16.91 against 17.17 ms. Main there did not have PR 893 yet.
 - **Phone-sized Chromium,** before the shorter reach: 3 MB more graphics, equal peaks.
+- **400 m, not 600,** since the full check: the view at the Westerkerk (`perf:quick`) drew 8 % more than its record with 600 m and 3 % more with 400 m. A row is about 30 pixels high there.
+- **Doors.** The full check found 394 flat black doorways and cellar openings in 88 of the new models. `leafDoor` (canal-house.ts) had panels in the leaf's own black, which nobody could see; they are a shade
+  lighter now, and `dressFlatDoors.ts` gives the rest panels, glass or bars after a look at the photos.
+- **Shops** named from the photos: Tertius (Prinsengracht 266), Driessen & Rappange (259), Most Wanted (Keizersgracht 471). The front of Prinsengracht 270, whose shop no photo names, is plain glass.
+- **A second street front gets its cornice only on a wall of its own** (`withStreetEnds`, roofMesh.ts): with several saddles behind one wide wall the cut took it off again and left the edge bare (0363100012175917).
+- **Barbizon Palace:** the name stood 2 cm before its blue board and flickered; it stands 4.5 cm before it now (3.1 to 0.3 m2).
 
 ## Hand-made buildings are one draw again (2026-12-25)
 

@@ -25,7 +25,7 @@ const AT = P.slice(1).map((p, i) => line(P[i], p)), K = [6, 5, 4, 3, 2, 1, 0], r
 export function buildKeizersgracht280294(_w: number, _d: number, b: BuildingTools) {
   const houses: CanalHouse[] = [], {sill, cap, doorcase} = rowParts(g.y, C);
   /** the little lights of the basement, in the hardstone foot */
-  const cellar = (t: BuildingTools, f: Parameters<typeof slab>[1], c: number[], w: number, y: P2) => { for (const s of c) { slab(t, f, s, y[0] - 0.06, w + 0.16, y[1] - y[0] + 0.12, 0.05, C.stone, 0); slab(t, f, s, y[0], w, y[1] - y[0], 0.05, C.dark, 0.05); for (const e of [-0.25, 0, 0.25]) slab(t, f, s + e * w, y[0], 0.04, y[1] - y[0], 0.04, C.iron, 0.09); } };
+  const cellar = (t: BuildingTools, f: Parameters<typeof slab>[1], c: number[], w: number, y: P2) => { for (const s of c) { slab(t, f, s, y[0] - 0.06, w + 0.16, y[1] - y[0] + 0.12, 0.05, C.stone, 0); slab(t, f, s, y[0], w, y[1] - y[0], 0.05, C.dark, 0.05); for (const e of [-0.36, -0.18, 0, 0.18, 0.36]) slab(t, f, s + e * w, y[0], 0.05, y[1] - y[0], 0.04, C.hard, 0.09); } };
   /** low lying lights between the brackets of an attic */
   const attic = (t: BuildingTools, f: Parameters<typeof slab>[1], c: number[], w: number, y: P2) => { for (const s of c) { slab(t, f, s, Y(y[0]), w, y[1] - y[0], 0.04, C.dark, 0.06); slab(t, f, s, Y(y[0]) - 0.1, w + 0.16, 0.09, 0.08, C.stone, 0.04); slab(t, f, s, Y(y[0]), 0.05, y[1] - y[0], 0.04, C.stone, 0.08); } };
   { // ---- 292-294: one front, two neck gables that share a shoulder with a vase on either side

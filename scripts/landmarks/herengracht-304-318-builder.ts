@@ -1,5 +1,5 @@
 import type {BuildingTools} from './cultural-builders';
-import {letters, poly, ringSlab, slab} from './nearbar-kit';
+import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line} from './canal-monument-row-kit';
@@ -68,7 +68,7 @@ export function buildHerengracht304318(_w: number, _d: number, b: BuildingTools)
         slab(t, f.f, m, K + 0.55, 0.42, 0.42, 0.95, C.stone, 0); slab(t, f.f, m, K + 0.36, 0.14, 0.2, 0.8, C.dark, 0);
         // carved figures on the shoulders
         for (const e of [-1, 1]) lumps(t, f.f, m + e * (H + 0.2), sh, -0.12, [[0, 0.3, 0.32, 1, 1, 0.7], [-e * 0.02, 0.75, 0.25, 0.9, 1.3, 0.8], [-e * 0.06, 1.25, 0.2, 1, 1.2, 0.8], [-e * 0.05, 1.65, 0.17]], C.stone);
-        for (const s of c.slice(0, 2)) letters(t, f.f, 'LA CUISINE FRANCAISE', s, 3.55, -0.1, 0.0085, 0.01, C.stone); for (let i = 0; i < 2; i++) for (const e of [-1, 1]) poly(t, f.f, c[2], 4.48, e > 0 ? [[0.55, 0.6], [0.5, 0.63], [-0.55, -0.6], [-0.5, -0.63]] : [[-0.5, 0.63], [-0.55, 0.6], [0.5, -0.63], [0.55, -0.6]], 0.03, C.dark, -0.1);
+        for (let i = 0; i < 2; i++) for (const e of [-1, 1]) poly(t, f.f, c[2], 4.48, e > 0 ? [[0.55, 0.6], [0.5, 0.63], [-0.55, -0.6], [-0.5, -0.63]] : [[-0.5, 0.63], [-0.55, 0.6], [0.5, -0.63], [0.55, -0.6]], 0.03, C.dark, -0.1);
         slab(t, f.f, c[2] - 0.95, 4.35, 0.32, 0.5, 0.32, C.iron, 0.12); slab(t, f.f, c[2] - 0.95, 4.2, 0.05, 0.05, 0.3, C.iron, 0); leafDoor(t, f, c[2], 1.25, [1.2, 3.55], C.oak); steps(t, f, c[2], 1.25, 1.15, -1);
       }});
   }

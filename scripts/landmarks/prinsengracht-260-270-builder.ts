@@ -29,7 +29,7 @@ export function buildPrinsengracht260270(_w: number, _d: number, b: BuildingTool
   { // ---- 270: a pointed gable and a bay
     const F = AT[0], L = F.L, m = L / 2, a = 1.15, q = 3.72, side: P2[] = [[m - 0.02, g.y(12.95)], [m - 0.1, g.y(13.1)], [0.2, g.y(17.75)], [0.14, g.y(18.0)]];
     houses.push({k: K[0], tag, at: F, wall: C.brown, pui: [3.3, C.stone],
-      wins: [retailBay(2.5, 3.5, [0.9, 3.0], {signs: {main: {y0: 3.05, y1: 3.28, outM: 0.05}}}), at(5.0, 0.95, [0.15, 2.95], DOOR()), ...cells([a], 0.95, [g.p(4.15, 5.85), g.p(7.15, 8.95), g.p(10.2, 12.05)], SASH(1, 1, {...S, bars: [1.0]}))],
+      wins: [at(2.5, 3.5, [0.9, 3.0], SASH(3, 1, DF)), at(5.0, 0.95, [0.15, 2.95], DOOR()), ...cells([a], 0.95, [g.p(4.15, 5.85), g.p(7.15, 8.95), g.p(10.2, 12.05)], SASH(1, 1, {...S, bars: [1.0]}))],
       shell: {ridge: g.y(17.2), depth: 11.6},
       gable: {axis: m, neckHalf: 0.14, shoulderY: g.y(12.95), footY: g.y(12.7), clawTopY: g.y(17.9), corniceY: g.y(17.98), corniceH: 0.08, corniceHalf: 0.2, apexY: g.y(18.15), crown: 'segment', step: {swept: true, coping: 0.06, steps: side, cut: [{s: m + 0.15, w: 1.4, y: g.p(13.7, 14.75), cols: 2}]}},
       extra: (t, f) => {
@@ -42,7 +42,7 @@ export function buildPrinsengracht260270(_w: number, _d: number, b: BuildingTool
   { // ---- 266-268: a broad front between rusticated ends
     const F = AT[1], L = F.L, m = L / 2, c = [-3.8, -1.9, 0, 1.9, 3.8].map(d => m + 0.1 + d), w = 1.5, W = 5.6, y: [number, number, number] = [g.y(12.55), g.y(13.15), g.y(13.55)], A = y[2], n = 6;
     houses.push({k: K[1], tag, at: F, wall: C.brick, pui: [2.0, C.hard],
-      wins: [retailBay(m - 0.1, W, [1.0, 3.6], {signs: {main: {y0: 3.7, y1: 4.05, outM: 0.12}}}), at(m - 0.1, W, [4.15, 5.45], SASH(n, 1, {frame: C.stone, edge: 0.1, bar: 0.1})), at(2.35, 1.0, [2.25, 3.4], SASH(2, 2, S)), at(2.35, 1.0, [0.12, 2.15], DOOR()), at(m + 4.4, 1.0, [0.12, 2.35], DOOR()), at(m + 4.4, 1.0, [2.45, 2.85], SASH(2, 1, S)), ...cells(c, w, [g.p(6.9, 9.0), g.p(9.95, 12.05)], SASH(2, 1, {...S, bars: [1.45]}), 0.05)],
+      wins: [retailBay(m - 0.1, W, [1.0, 3.6], {signs: {main: {y0: 3.7, y1: 4.05, outM: 0.12}}, door: false}), at(m - 0.1, W, [4.15, 5.45], SASH(n, 1, {frame: C.stone, edge: 0.1, bar: 0.1})), at(2.35, 1.0, [2.25, 3.4], SASH(2, 2, S)), at(2.35, 1.0, [0.12, 2.15], DOOR()), at(m + 4.4, 1.0, [0.12, 2.35], DOOR()), at(m + 4.4, 1.0, [2.45, 2.85], SASH(2, 1, S)), ...cells(c, w, [g.p(6.9, 9.0), g.p(9.95, 12.05)], SASH(2, 1, {...S, bars: [1.45]}), 0.05)],
       shell: {ridge: g.y(15.55), eaves: A - 0.05, run: 3.2, depth: 12.4}, cornice: {y, proj: 0.6},
       extra: (t, f) => {
         for (const s of [0.55, L - 0.55]) for (let k = 0; k < 21; k++) slab(t, f.f, s, 2.1 + k * 0.5, 0.95, 0.07, 0.07, C.brick, 0); sill(t, f, c, w, [6.9, 9.95]);

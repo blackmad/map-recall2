@@ -183,11 +183,11 @@ export function landmarkReachM(search: string, coarsePointer: boolean): number {
 /** Buildings up to this height are drawn hand-made only within LANDMARK_LOW_REACH_M; churches, towers and offices keep the full reach. */
 export const LANDMARK_LOW_M = 22;
 /**
- * The reach of low hand-made buildings (2026-12-28). A house row is about 20 pixels high at 600 m and mostly behind other
+ * The reach of low hand-made buildings (2026-12-28). A house row is about 30 pixels high at 400 m and mostly behind other
  * houses, yet nearly every model arrived between 500 and 1000 m, and on David's Mac the slow frames followed the time
  * spent reading arrivals (the 338 canal houses of PR 776). Until then it is its plain generated building.
  */
-export const LANDMARK_LOW_REACH_M = 600;
+export const LANDMARK_LOW_REACH_M = 400;
 
 /** The reach of one model: `?landmarkLowReach=<metres>` sets that of low buildings, 0 gives them the full reach. */
 export function modelReachM(heightM: number | undefined, reachM: number, lowReachM: number): number {

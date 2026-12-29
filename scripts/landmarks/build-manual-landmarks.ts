@@ -1659,6 +1659,8 @@ const cutModels=new Set<string>();
 const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer','antonies-roze','beethovenstraat-west-wit','oostenburgergracht-werkspoor','zeeburgerpad-oost','plein-uva']);
 async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true,cut=true){
  triReport(id);
+ // The raised panels of a door leaf (canal-house.ts leafDoor) in the lighter shade dressFlatDoors.ts gives its own; listed models only, others unchanged.
+ if(snap&&DRESSED_DOORS[id]){const over=MANUAL_LANDMARKS.find(s=>s.id===id)!.materialOverrides;for(const p of parts)if(p.g.userData.leafPanel&&!p.hex){p.hex=panelHex(over?.[p.c]??palette[p.c]);p.named='leafpaint';}}
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
  // The short side of a step in the front that the builder never drew (close-slits.ts, closed-slits.json; none: unchanged).

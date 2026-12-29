@@ -81,9 +81,9 @@
       1.2,
       0.1
      ],
-     "plan": "modelled",
+     "plan": "skipped",
      "seenIn": "TMX7316010203-001975_pano_0000_000481",
-     "how": "letters"
+     "reason": "too-small: painted letters of about 7 cm, unreadable from the bike"
     }
    ]
   },

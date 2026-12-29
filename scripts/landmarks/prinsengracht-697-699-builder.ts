@@ -51,7 +51,7 @@ export function buildPrinsengracht697699(_w: number, _d: number, b: BuildingTool
       shell: {ridge: 17.4, eaves: crown[2] - 0.05, run: 3.2, depth: 12.5}, cornice: undefined,
       extra: (t, f) => {
         lijst(t, f, {y: crown, proj: 0.6}, C.stone); foot(t, f); for (const s of c) for (const [a, z] of [[2.45, 5.2], [5.95, 8.3], [9.05, 10.8], [12.05, 13.0]] as P2[]) { for (const e of [-1, 1]) slab(t, f.f, s + e * (w / 2 + 0.11), Y(a) - 0.02, 0.22, z - a + 0.04, 0.1, C.stone, 0); slab(t, f.f, s, Y(z), w + 0.44, 0.2, 0.1, C.stone, 0); slab(t, f.f, s, Y(a) - 0.2, w + 0.44, 0.2, 0.14, C.stone, 0); }
-        longBand(t, f, 0, L, Y(5.58), Y(5.74), 0.18, C.stone); anchors(t, f, [0.18, 2.06, 4.08, L - 0.3].flatMap(s => [8.8, 11.55].map((v): P2 => [s, Y(v)])), C.iron); puiPosts(t, f, [[0.12, 0.2], [2.06, 0.3], [4.08, 0.3], [L - 0.2, 0.3]], 0, base - 0.18, C.cream, 0.1); for (const e of [-1, 1]) slab(t, f.f, c[2] + e * 0.32, 0.2, 0.55, 2.05, 0.04, C.door, -0.14);
+        longBand(t, f, 0, L, Y(5.58), Y(5.74), 0.18, C.stone); anchors(t, f, [0.18, 2.06, 4.08, L - 0.3].flatMap(s => [8.8, 11.55].map((v): P2 => [s, Y(v)])), C.iron); puiPosts(t, f, [[0.12, 0.2], [2.06, 0.3], [4.08, 0.3], [L - 0.2, 0.3]], 0, base - 0.18, C.cream, 0.1); for (const e of [-1, 1]) leafDoor(t, f, c[2] + e * 0.32, 0.6, [0.15, 2.39], C.door, 0.05);
       }});
   }
   canalRow(b, raw, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.tile});

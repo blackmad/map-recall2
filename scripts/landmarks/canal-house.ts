@@ -263,7 +263,8 @@ export const stretch = (F: Line, s0: number, s1: number): Line => ({...F, A: alo
 export const dome = (r: number, h: number, n = 12): [number, number][] => Array.from({length: n + 1}, (_, i): [number, number] => [r * Math.cos(Math.PI * i / n), h * Math.sin(Math.PI * i / n)]);
 /** A panelled door leaf in its opening: the leaf and two raised panels. */
 export const leafDoor = (b: BuildingTools, F: FR, s: number, w: number, y: [number, number], col: Col, /** how much narrower the leaf is than its opening */ inset = 0.14) => {
-  slab(b, F.f, s, y[0] + 0.05, w - inset, y[1] - y[0] - 0.14, 0.04, col, -0.15); for (const [u, v] of [[0.08, 0.34], [0.5, 0.42]]) slab(b, F.f, s, y[0] + (y[1] - y[0]) * u, w * 0.55, (y[1] - y[0]) * v, 0.035, col, -0.115);
+  slab(b, F.f, s, y[0] + 0.05, w - inset, y[1] - y[0] - 0.14, 0.04, col, -0.15); const raised: BuildingTools = {...b, add: (g, ...rest) => { g.userData.leafPanel = true; b.add(g, ...rest); }}; // a shade lighter than the leaf at export, or a black door reads as a hole
+  for (const [u, v] of [[0.08, 0.34], [0.5, 0.42]]) slab(raised, F.f, s, y[0] + (y[1] - y[0]) * u, w * 0.55, (y[1] - y[0]) * v, 0.035, col, -0.115);
 };
 /** The stoop of one door, its flight to the `side`, kept inside the front. */
 export const doorSteps = (b: BuildingTools, F: FR, s: number, w: number, top: number, side: -1 | 1, c: {hard: Col; iron: Col}) => {

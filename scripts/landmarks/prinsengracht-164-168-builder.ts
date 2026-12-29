@@ -4,7 +4,7 @@ import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, line} from './canal-monument-row-kit';
 import {lumps, stoop} from './canal-front-kit';
-import {anchors, archMouth, canalRow, paneKinds, photoGrid, sweptEdge, type CanalHouse, type RowSource} from './canal-house';
+import {leafDoor, anchors, archMouth, canalRow, paneKinds, photoGrid, sweptEdge, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-164-168-footprints.json';
 
 /**
@@ -46,7 +46,7 @@ export function buildPrinsengracht164168(_w: number, _d: number, b: BuildingTool
       wins: [...rows.flatMap(q => c.map((s, k) => at(s, W[k], q, SASH(k === 1 ? 2 : 1, 2, E)))), at(0.62, 0.74, [0.2, 2.75], DOOR(2.2)), at(2.35, 2.3, [0.3, 2.75], SASH(3, 2, DF)), at(4.7, 1.7, [0.5, 2.75], SASH(2, 2, DF))],
       shell: {ridge: 14.5, eaves: y[2] - 0.05, run: 2.4, depth: 15.2}, cornice: {y, proj: 0.5, consoles: [0.2, 1.98, 3.74, L - 0.2]},
       extra: (t, f) => {
-        for (const s of c) { slab(t, f.f, s, y[0] + 0.24, 1.05, 0.44, 0.04, C.dark, 0.06); } rows.forEach(([a]) => c.forEach((s, k) => slab(t, f.f, s, a - 0.13, W[k] + 0.14, 0.12, 0.12, C.stone, 0))); longBand(t, f, 0, L, 2.95, 3.15, 0.14, C.stone); longBand(t, f, 0, L, 3.15, 3.28, 0.26, C.stone); longBand(t, f, 0, L, 3.28, 3.4, 0.36, C.stone); for (const s of [0.1, 1.1, 3.68, L - 0.12]) slab(t, f.f, s, 0.1, 0.2, 2.85, 0.1, C.stone, 0); drawHoistBeam(t, f, 2.86, y[2] + 0.1, {c: C.stone, hookC: C.dark, reach: 0.9, out: 0.1, hook: {}});
+        for (const s of c) { slab(t, f.f, s, y[0] + 0.24, 1.05, 0.44, 0.04, C.dark, 0.06); } leafDoor(t, f, 0.62, 0.74, [0.2, 2.38], C.dark, 0.1); rows.forEach(([a]) => c.forEach((s, k) => slab(t, f.f, s, a - 0.13, W[k] + 0.14, 0.12, 0.12, C.stone, 0))); longBand(t, f, 0, L, 2.95, 3.15, 0.14, C.stone); longBand(t, f, 0, L, 3.15, 3.28, 0.26, C.stone); longBand(t, f, 0, L, 3.28, 3.4, 0.36, C.stone); for (const s of [0.1, 1.1, 3.68, L - 0.12]) slab(t, f.f, s, 0.1, 0.2, 2.85, 0.1, C.stone, 0); drawHoistBeam(t, f, 2.86, y[2] + 0.1, {c: C.stone, hookC: C.dark, reach: 0.9, out: 0.1, hook: {}});
       }});
   }
   { // ---- 164
