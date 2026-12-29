@@ -689,3 +689,66 @@ test('setStreetHighlights: showDestination=false clears and hides the ground des
   assert.equal(fake.destinationKey, '');
   assert.equal(calls.at(-1), null);
 });
+
+test('touch MSAA and shadow-caster defaults: off and 150 m on coarse pointers, overridable by query', async () => {
+  const { defaultAntialias, resolveShadowCasterM } = await import('./ownWorldView');
+  const { SHADOW_CASTER_M } = await import('./frameBudget');
+  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: true }), false, 'Safari iPhone/iPad omits deviceMemory');
+  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: true }), false);
+  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: false }), true, 'desktop Safari keeps MSAA');
+  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: false }), true);
+  assert.equal(defaultAntialias({ deviceMemory: 2, coarse: false }), false);
+
+  assert.equal(resolveShadowCasterM(null, '', true), SHADOW_CASTER_M, 'touch caps shadow casters at notch 0');
+  assert.equal(resolveShadowCasterM(null, '', false), null, 'desktop keeps full shadow box at notch 0');
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=0', true), null, '?shadowCasterM=0 disables cap');
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=off', true), null);
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=120', true), 120);
+});
+
+test('street-level ground base refresh slices across frames and preserves unbudgeted aerial fallback', async () => {
+  const { OwnWorldView } = await import('./ownWorldView');
+  const budgets: Array<{ ms: number; restart: boolean } | 'unbudgeted'> = [];
+  let extrasRebases = 0, remainingSlices = 2;
+  const fake: any = {
+    _ownGround: { ready: true, surfaceRevision: 1, reliefTiles: 0 },
+    _threeBuildings: {
+      refreshGroundBases(budget?: { ms: number; restart: boolean; done?: boolean }) {
+        if (!budget) { budgets.push('unbudgeted'); return 1; }
+        budgets.push({ ms: budget.ms, restart: budget.restart });
+        budget.done = --remainingSlices <= 0;
+        return 1;
+      },
+    },
+    groundHooked: new WeakSet(),
+    extras: { hookGround() {}, refreshGroundBases() { extrasRebases++; } },
+    extrasRebaseDue: false,
+    stagedGroundHook: false,
+    groundBasesAerialOn: true,
+    groundBasesStreetOn: true,
+    streetBasesSlicing: false,
+    groundRevision: 0,
+    groundRefreshAt: 0,
+    baseSliceMs: () => 2,
+    syncGroundBasesAerial: () => false,
+    liftArrivedRelief() {},
+  };
+  fake.groundHooked.add(fake._threeBuildings);
+
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, false, [4.89, 52.37]);
+  assert.deepEqual(budgets, [{ ms: 2, restart: true }]);
+  assert.equal(fake.streetBasesSlicing, true);
+  assert.equal(extrasRebases, 0, 'waits until building slices finish');
+
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, false, [4.89, 52.37]);
+  assert.deepEqual(budgets, [{ ms: 2, restart: true }, { ms: 2, restart: false }]);
+  assert.equal(fake.streetBasesSlicing, false);
+  assert.equal(extrasRebases, 1);
+
+  // Aerial with groundBasesAerial=0 keeps the unbudgeted fallback expected by aerial-ground-bases.spec.ts.
+  fake.groundBasesAerialOn = false;
+  fake._ownGround.surfaceRevision = 2;
+  fake.groundRefreshAt = 0;
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, true, [4.89, 52.37]);
+  assert.equal(budgets.at(-1), 'unbudgeted');
+});

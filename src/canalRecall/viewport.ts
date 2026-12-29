@@ -65,10 +65,26 @@ const MIN_COMPACT_HEIGHT = 380;
 export const HUD_MAX_WIDTH_DESKTOP = DESIGN_WIDTH;
 export const HUD_MAX_WIDTH_COMPACT = 900;
 
-const MAX_BACKING_SCALE = 3;
+export const MAX_BACKING_SCALE = 3;
+/**
+ * Compact touch screens cap the 2D HUD overlay canvas at 2x device pixels by default (`?hudDpr=3` restores 3x).
+ * On a 402x874 3x iPhone the 2D canvas only paints transient street names and the corner radar (the riding cards are
+ * DOM); 2x (804x1748 vs 1206x2622) cuts every-frame RemoteImageBuffer double-clear and stroke pixels by 55.6%.
+ */
+export const COMPACT_MAX_BACKING_SCALE = 2;
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
+}
+
+export function hudBackingCapFromSearch(search = ''): number | undefined {
+  try {
+    const raw = new URLSearchParams(search).get('hudDpr');
+    if (raw === null || raw === '') return undefined;
+    const asked = Number(raw);
+    if (Number.isFinite(asked) && asked >= 1) return clamp(asked, 1, MAX_BACKING_SCALE);
+  } catch { /* malformed query */ }
+  return undefined;
 }
 
 export function resolveViewport({
@@ -78,6 +94,7 @@ export function resolveViewport({
   touch = false,
   safeTop = 0,
   safeBottom = 0,
+  maxBackingScale,
 }: {
   windowWidth: number;
   windowHeight: number;
@@ -85,6 +102,7 @@ export function resolveViewport({
   touch?: boolean;
   safeTop?: number;
   safeBottom?: number;
+  maxBackingScale?: number;
 }): Viewport {
   // A zero-sized window happens during startup and orientation changes; fall
   // back to the design space rather than dividing by zero downstream.
@@ -112,7 +130,7 @@ export function resolveViewport({
       cssWidth: winW,
       cssHeight: winH,
       scale: winW / width,
-      backingScale: clamp(devicePixelRatio, 1, MAX_BACKING_SCALE),
+      backingScale: clamp(devicePixelRatio, 1, maxBackingScale ?? COMPACT_MAX_BACKING_SCALE),
       mode,
       orientation,
       touch,
@@ -144,7 +162,7 @@ export function resolveViewport({
     cssWidth: winW,
     cssHeight: winH,
     scale: winW / width,
-    backingScale: clamp(devicePixelRatio * (winW / width), 1, MAX_BACKING_SCALE),
+    backingScale: clamp(devicePixelRatio * (winW / width), 1, maxBackingScale ?? MAX_BACKING_SCALE),
     mode,
     orientation,
     touch,
@@ -185,5 +203,6 @@ export function readWindowViewport(win: Window = window): Viewport {
     touch,
     safeTop: readInset('--safe-top'),
     safeBottom: readInset('--safe-bottom'),
+    maxBackingScale: hudBackingCapFromSearch(win.location?.search ?? ''),
   });
 }

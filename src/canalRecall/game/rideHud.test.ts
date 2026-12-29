@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { CARD_STRIP, dpadLayout } from '../touchControls.ts';
 import test from 'node:test';
 import { hudLayout } from '../hudLayout.ts';
-import { resolveViewport } from '../viewport.ts';
+import { COMPACT_MAX_BACKING_SCALE, hudBackingCapFromSearch, MAX_BACKING_SCALE, resolveViewport } from '../viewport.ts';
 import { longestWord, needleDegrees, rideHudModel, signLines, type RideHudInput } from './rideHud.ts';
 
 const input: RideHudInput = {
@@ -87,4 +87,18 @@ test('the story stands first under the sign, and never under a withheld name or 
   assert.deepEqual(rideHudModel({ ...input, story, rule: 'Walk' }).notes.map(note => note.id), ['story', 'rule']);
   assert.deepEqual(rideHudModel({ ...input, story, hidden: true }).notes, []);
   assert.deepEqual(rideHudModel({ ...input, story, lead: 'Your next turn' }).notes, []);
+});
+
+test('compact 2D HUD canvas caps backing scale at 2x by default and honours ?hudDpr=3', () => {
+  const phone = resolveViewport({ windowWidth: 402, windowHeight: 874, devicePixelRatio: 3, touch: true });
+  assert.equal(phone.mode, 'compact');
+  assert.equal(phone.backingScale, COMPACT_MAX_BACKING_SCALE);
+  const phone3x = resolveViewport({
+    windowWidth: 402, windowHeight: 874, devicePixelRatio: 3, touch: true,
+    maxBackingScale: hudBackingCapFromSearch('?hudDpr=3'),
+  });
+  assert.equal(phone3x.backingScale, MAX_BACKING_SCALE);
+  const desktop = resolveViewport({ windowWidth: 1280, windowHeight: 720, devicePixelRatio: 3, touch: false });
+  assert.equal(desktop.mode, 'desktop');
+  assert.equal(desktop.backingScale, MAX_BACKING_SCALE);
 });

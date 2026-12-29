@@ -44,6 +44,12 @@ function release(this: THREE.BufferAttribute): void {
 function releaseShapeOnUpload(geometry: THREE.BufferGeometry, glOf: () => WebGL2RenderingContext | null): void {
   const position = geometry.attributes.position as THREE.BufferAttribute | undefined;
   if (!position || (position as { isInterleavedBufferAttribute?: boolean }).isInterleavedBufferAttribute) return;
+  // Measure bounds and foot points while preparing the model, not inside attribute.onUpload mid-render.
+  if (position.array?.length) {
+    if (!geometry.boundingBox) geometry.computeBoundingBox();
+    if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+    keepFootPoints(geometry);
+  }
   for (const attribute of geometry.index ? [position, geometry.index] : [position]) {
     if (marked.has(attribute)) continue;
     marked.add(attribute);
@@ -53,7 +59,6 @@ function releaseShapeOnUpload(geometry: THREE.BufferGeometry, glOf: () => WebGL2
       const buffer = gl?.getParameter(attribute === geometry.index ? gl.ELEMENT_ARRAY_BUFFER_BINDING : gl.ARRAY_BUFFER_BINDING) as WebGLBuffer | null | undefined;
       if (!gl || !buffer || !this.array?.length) return;
       if (attribute === position) {
-        // Asked for later by whoever wants a box or a sphere of it.
         if (!geometry.boundingBox) geometry.computeBoundingBox();
         if (!geometry.boundingSphere) geometry.computeBoundingSphere();
         keepFootPoints(geometry);

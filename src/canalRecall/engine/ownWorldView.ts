@@ -52,7 +52,7 @@ import type { JumpOptions, ScreenPoint, WorldCamera, WorldViewOracles } from './
 import { FlatLines, type LngLatLine } from './overlays/flatLines';
 import { FarShells, farCellOrigin, farShellsEnabled } from './farShells';
 import { BakedCoarse, bakedCoarseEnabled, bakedBytesEnabled, bakedReleaseM } from './bakedCoarse';
-import { FAR_LEVEL_PRISM_RADIUS_M, NOTCH_NAMES, TIER_BUDGETS, farLevelsAlwaysFlag, frameBudgetFlag, notchSettings, pinnedNotch, predictedMs, weightedTriangles, type NotchSettings } from './frameBudget';
+import { FAR_LEVEL_PRISM_RADIUS_M, NOTCH_NAMES, SHADOW_CASTER_M, TIER_BUDGETS, farLevelsAlwaysFlag, frameBudgetFlag, notchSettings, pinnedNotch, predictedMs, weightedTriangles, type NotchSettings } from './frameBudget';
 import { DetailGovernor, governDetail } from './detailGovernor';
 import { GovernorExcuse } from './governorExcuse';
 import { UPLOAD_LIMIT_DESKTOP_BYTES, UPLOAD_LIMIT_TOUCH_BYTES, uploadCoordinator } from './uploadCoordinator';
@@ -161,6 +161,34 @@ const parseAerialPois = (): 'all' | number => {
   return AERIAL_POI_MAX;
 };
 const coarse = () => !!W().matchMedia?.('(pointer: coarse)')?.matches;
+
+/**
+ * Default WebGL multisampling (`?msaa=1|0` overrides). Safari leaves `navigator.deviceMemory` undefined, which
+ * previously turned 4x MSAA (and `alphaToCoverage` foliage) on for every iPhone and iPad; touch screens default off.
+ */
+export function defaultAntialias(env: { deviceMemory?: unknown; coarse?: boolean } = {}): boolean {
+  if (env.coarse) return false;
+  const memory = Number(env.deviceMemory);
+  return !(Number.isFinite(memory) && memory > 0 && memory <= 3);
+}
+
+/**
+ * Shadow-caster distance cap (`?shadowCasterM=0|off` disables, `?shadowCasterM=<m>` sets metres). Touch screens cap
+ * shadow casters to SHADOW_CASTER_M (150 m) even at notch 0 so 2 Hz shadow-map redraws do not stall for 100+ ms and
+ * trip the render governor into dropping sun shadows for the rest of the ride.
+ */
+export function resolveShadowCasterM(notchM: number | null, search = '', touch = false): number | null {
+  try {
+    const raw = new URLSearchParams(search).get('shadowCasterM');
+    if (raw === '0' || raw === 'off' || raw === 'false') return null;
+    if (raw !== null && raw !== '') {
+      const asked = Number(raw);
+      if (Number.isFinite(asked) && asked > 0) return asked;
+    }
+  } catch (_) { /* malformed query */ }
+  if (touch) return notchM === null ? SHADOW_CASTER_M : Math.min(notchM, SHADOW_CASTER_M);
+  return notchM;
+}
 
 const OWN_GROUND_BUNDLE = 'js/own-ground-game.bundle.js?v=20261030-rails-tunnels';
 const OWN_GROUND_WORKER = 'js/own-ground-worker.bundle.js?v=20261030-rails-tunnels';
@@ -330,6 +358,10 @@ export class OwnWorldView implements WorldViewOracles {
    * nearest chunk first (rendererShared/baseRefreshBudget.ts). Street-level rides keep the 400 ms throttled re-base.
    */
   private readonly groundBasesAerialOn = flag('groundBasesAerial', '__canalRecallGroundBasesAerial', true);
+  /** Slice street-level building base refreshes across frames (`?groundBasesStreet=0` restores one-shot refresh). */
+  private readonly groundBasesStreetOn = flag('groundBasesStreet', '__canalRecallGroundBasesStreet', true);
+  /** A street-level sliced re-base is under way (one slice per frame). */
+  private streetBasesSlicing = false;
   /** A revision arrived while aerial and is not applied yet. */
   private groundBasesHeld = false;
   /** The catch-up re-base is under way (one slice per frame). */
@@ -415,8 +447,7 @@ export class OwnWorldView implements WorldViewOracles {
     // MSAA unless the device reports ≤ 3 GB (vector-map.js canalRecallAntialias); phones draw one pixel a point and keep it:
     // on David's iPhone (27 Dec 2026) 1.25x stepped down to 0.75x within 20 s, each step a pause of up to 0.3 s, and rode at
     // 23 frames a second; a steady 1x rode at 31.
-    const memory = Number(W().navigator?.deviceMemory);
-    const antialias = flag('msaa', '__canalRecallMsaa', !(Number.isFinite(memory) && memory > 0 && memory <= 3));
+    const antialias = flag('msaa', '__canalRecallMsaa', defaultAntialias({ deviceMemory: W().navigator?.deviceMemory, coarse: coarse() }));
     const smaa = smaaFlag(), water = copiesFrame();
     const dpr = W().devicePixelRatio || 1;
     let cap = coarse() ? 1 : dpr;
@@ -719,7 +750,7 @@ export class OwnWorldView implements WorldViewOracles {
   private applyNotchLevers(): void {
     const t = this.notchTarget;
     if (!t) return;
-    this._sharedFrame?.setShadowCasterM?.(t.shadowCasterM);
+    this._sharedFrame?.setShadowCasterM?.(resolveShadowCasterM(t.shadowCasterM, W().location?.search ?? '', coarse()));
     this._threeBuildings?.setDetailRing?.(t.detailRingM);
     this.extras?.trees?.setThin?.(t.treeThin);
     this.extras?.signature?.setFarLodM?.(t.farLandmarkM);
@@ -1162,6 +1193,22 @@ export class OwnWorldView implements WorldViewOracles {
       return;
     }
     if (this.groundBasesAerialOn && this.syncGroundBasesAerial(ground, tb, aerial, centre, lap)) return;
+    if (!aerial && this.groundBasesStreetOn) {
+      const now = performance.now();
+      const bumped = ground.surfaceRevision !== this.groundRevision && (!this.groundRefreshAt || now - this.groundRefreshAt >= 400);
+      if (!bumped && !this.streetBasesSlicing) { this.liftArrivedRelief(ground, tb, centre); return; }
+      if (bumped) { this.groundRefreshAt = now; this.groundRevision = ground.surfaceRevision; }
+      lap?.('ground update: consumers');
+      const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart: bumped };
+      hitchBegin(); tb?.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'street');
+      lap?.('ground update: building bases (sliced)');
+      if (budget.done === false) { this.streetBasesSlicing = true; return; }
+      this.streetBasesSlicing = false;
+      if (this.stagedGroundHook) { this.extrasRebaseDue = true; return; }
+      hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
+      lap?.('ground update: extras bases');
+      return;
+    }
     if (ground.surfaceRevision === this.groundRevision) { this.liftArrivedRelief(ground, tb, centre); return; }
     const now = performance.now();
     if (this.groundRefreshAt && now - this.groundRefreshAt < 400) return;

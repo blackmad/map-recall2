@@ -63,9 +63,11 @@ function card() {
 
 test('on touch screens positions and index go too, and come back for picks, stand-ins and boxes', () => {
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial()), g = mesh.geometry, c = card();
+  g.userData.foot = { low: new Uint32Array([0, 1]) };
   mesh.castShadow = true; mesh.updateMatrixWorld();
   const before = collectStandInParts(THREE, mesh), was = g.attributes.position.array.slice();
   releaseVertexDataOnUpload(mesh, undefined, () => c.gl);
+  assert.ok(g.boundingBox && g.boundingSphere && g.userData.foot.points?.length === 6, 'measured before upload, outside render');
   for (const a of Object.values(g.attributes)) c.upload(a as THREE.BufferAttribute);
   c.upload(g.index!, true);
   assert.deepEqual([g.attributes.position.array.length, g.index!.array.length, g.index!.count], [0, 0, 36]);

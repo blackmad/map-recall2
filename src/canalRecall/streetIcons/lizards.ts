@@ -200,12 +200,15 @@ export function* lizardGardenSteps(): Generator<void, IconArrays> {
     parts.push(s.done(60));
   }
   yield;
-  const join = (of: (a: IconArrays) => Float32Array): Float32Array => {
-    const out = new Float32Array(parts.reduce((n, a) => n + of(a).length, 0)); let at = 0;
-    for (const a of parts) { out.set(of(a), at); at += of(a).length; }
-    return out;
-  };
-  return { positions: join(a => a.positions), colours: join(a => a.colours), normals: join(a => a.normals!), triangles: parts.reduce((n, a) => n + a.triangles, 0) };
+  const positions = new Float32Array(parts.reduce((n, a) => n + a.positions.length, 0));
+  let at = 0; for (const a of parts) { positions.set(a.positions, at); at += a.positions.length; }
+  yield;
+  const colours = new Float32Array(parts.reduce((n, a) => n + a.colours.length, 0));
+  at = 0; for (const a of parts) { colours.set(a.colours, at); at += a.colours.length; }
+  yield;
+  const normals = new Float32Array(parts.reduce((n, a) => n + a.normals!.length, 0));
+  at = 0; for (const a of parts) { normals.set(a.normals!, at); at += a.normals!.length; }
+  return { positions, colours, normals, triangles: parts.reduce((n, a) => n + a.triangles, 0) };
 }
 export function lizardGarden(): IconArrays {
   const steps = lizardGardenSteps();

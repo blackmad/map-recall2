@@ -40,6 +40,7 @@ export const rentalSloopsOn = (): boolean => on('rentalSloops', 'RENTAL_SLOOPS')
 export const cityLettersOn = (): boolean => on('cityLetters', 'CITY_LETTERS');
 export const lizardsOn = (): boolean => on('lizards', 'LIZARDS');
 export const playPlacesOn = (): boolean => on('playPlaces', 'PLAY_PLACES');
+export const iconStepsOn = (): boolean => on('iconSteps', 'ICON_STEPS');
 
 /** A stall's level is the pavement its customers stand on: behind it is often the canal, where the relief falls away. */
 export function stallFoot(s: FishStall): [number, number] {
@@ -55,7 +56,7 @@ export function mooringPoint(m: CruiseMooring, along: number, starboard: number)
 
 type GroundBase = (p: [number, number]) => number | null | undefined;
 interface Built { group: any; moving: any; motion: CraneMotion | null; triangles: number }
-interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; /** Lies on the water, not the ground. */ afloat?: boolean; /** A model too large for one frame, made a few milliseconds at a time in place of `build`. */ steps?: Generator<void, IconArrays>; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
+interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; /** Lies on the water, not the ground. */ afloat?: boolean; /** A model too large for one frame, made a few milliseconds at a time in place of `build`. */ steps?: Generator<void, Built>; makeSteps?: () => Generator<void, Built>; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
 
 export class StreetIconLayer {
   readonly debug = { icons: 0, built: 0, drawn: 0, triangles: 0 };
@@ -78,30 +79,60 @@ export class StreetIconLayer {
   }
   load(extractPath: string): void {
     if (!extractPath.endsWith('/amsterdam')) return;
+    const stepped = iconStepsOn();
     if (harbourCranesOn()) HARBOUR_CRANES.forEach((c, i) => this.icons.push({
       id: c.id, at: c.at, foot: c.at, yaw: yawOf(c.bearing), range: CRANE_RANGE_M, phase: (i * 0.37) % 1, built: null,
+      ...(stepped ? { makeSteps: () => this.craneSteps(c) } : {}),
       build: () => { const m = craneModel(c); return this.assemble(c.id, m.still, m.moving, m.motion); },
     }));
     // A stall's own frame has its counter on +y, a quarter turn from +x.
     if (fishStallsOn()) FISH_STALLS.forEach((s, i) => this.icons.push({
       id: s.id, at: s.at, foot: stallFoot(s), yaw: yawOf(s.bearing) - Math.PI / 2, range: STALL_RANGE_M, phase: 0, built: null,
+      ...(stepped ? { makeSteps: () => this.fishStallSteps(s, i) } : {}),
       build: () => { const b = this.assemble(s.id, stallModel(s), null, null), sign = this.sign(s, i); if (sign) b.group.add(sign); return b; },
     }));
     if (cruiseMooringsOn()) for (const m of CRUISE_MOORINGS) {
       const add = (part: string, at: [number, number], foot: [number, number], model: () => MooringPart, afloat = false) => {
         const id = `${m.id}/${part}`;
-        this.icons.push({ id, at, foot, yaw: yawOf(m.bearing), range: MOORING_RANGE_M, phase: 0, afloat, built: null, build: () => this.mooringPart(id, m, model()) });
+        this.icons.push({
+          id, at, foot, yaw: yawOf(m.bearing), range: MOORING_RANGE_M, phase: 0, afloat, built: null,
+          ...(stepped ? { makeSteps: () => this.mooringPartSteps(id, m, model) } : {}),
+          build: () => this.mooringPart(id, m, model()),
+        });
       };
       const quay = mooringPoint(m, m.jetty.gate, m.jetty.quay + 1.2), booth = mooringPoint(m, ...m.booth);
       add('boat', m.at, m.at, cruiseBoat, true); add('jetty', m.at, quay, () => cruiseJetty(m)); add('booth', booth, booth, cruiseBooth);
     }
-    if (cruiseMooringsOn()) for (const d of CRUISE_DOCKS) { const at: [number, number] = [d.at[0], d.at[1]], [e, n] = d.boats[0].bow, near = offsetFrom(at[1], at[0], e, n); this.icons.push({ id: d.id, at, foot: near, yaw: 0, range: DOCK_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.dock(d) }); }
-    if (rentalSloopsOn()) for (const s of SLOOP_SPOTS) this.icons.push({ id: s.id, at: s.at, foot: s.at, yaw: 0, range: SLOOPS_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.assemble(s.id, sloopFleet(s), null, null) });
-    if (cityLettersOn()) this.icons.push({ id: CITY_LETTERS.id, at: CITY_LETTERS.at, foot: CITY_LETTERS.at, yaw: yawOf(CITY_LETTERS.bearing), range: LETTERS_RANGE_M, phase: 0, built: null, build: () => this.assemble(CITY_LETTERS.id, cityLetters(), null, null) });
-    if (lizardsOn()) this.icons.push({ id: LIZARD_BED.id, at: LIZARD_BED.at, foot: LIZARD_BED.at, yaw: 0, range: LIZARD_RANGE_M, phase: 0, built: null, steps: lizardGardenSteps(), build: () => { throw Error('built in steps'); } });
+    if (cruiseMooringsOn()) for (const d of CRUISE_DOCKS) {
+      const at: [number, number] = [d.at[0], d.at[1]], [e, n] = d.boats[0].bow, near = offsetFrom(at[1], at[0], e, n);
+      this.icons.push({
+        id: d.id, at, foot: near, yaw: 0, range: DOCK_RANGE_M, phase: 0, afloat: true, built: null,
+        ...(stepped ? { makeSteps: () => this.dockSteps(d) } : {}),
+        build: () => this.dock(d),
+      });
+    }
+    if (rentalSloopsOn()) for (const s of SLOOP_SPOTS) this.icons.push({
+      id: s.id, at: s.at, foot: s.at, yaw: 0, range: SLOOPS_RANGE_M, phase: 0, afloat: true, built: null,
+      ...(stepped ? { makeSteps: () => this.simpleSteps(s.id, () => sloopFleet(s)) } : {}),
+      build: () => this.assemble(s.id, sloopFleet(s), null, null),
+    });
+    if (cityLettersOn()) this.icons.push({
+      id: CITY_LETTERS.id, at: CITY_LETTERS.at, foot: CITY_LETTERS.at, yaw: yawOf(CITY_LETTERS.bearing), range: LETTERS_RANGE_M, phase: 0, built: null,
+      ...(stepped ? { makeSteps: () => this.simpleSteps(CITY_LETTERS.id, cityLetters) } : {}),
+      build: () => this.assemble(CITY_LETTERS.id, cityLetters(), null, null),
+    });
+    if (lizardsOn()) this.icons.push({
+      id: LIZARD_BED.id, at: LIZARD_BED.at, foot: LIZARD_BED.at, yaw: 0, range: LIZARD_RANGE_M, phase: 0, built: null,
+      makeSteps: () => this.lizardSteps(),
+      build: () => { throw Error('built in steps'); },
+    });
     if (playPlacesOn()) for (const p of PLAY_PLACES) for (const part of p.parts) {
       const at = offsetFrom(p.origin[0], p.origin[1], ...part.foot), id = `${p.id}/${part.id}`;
-      this.icons.push({ id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null, build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); } });
+      this.icons.push({
+        id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null,
+        ...(stepped ? { makeSteps: () => this.simpleSteps(id, () => { const b = new IconSoup(); part.build(b); return b.done(); }) } : {}),
+        build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); },
+      });
     }
     this.debug.icons = this.icons.length;
     this.cameraMap.triggerRepaint?.();
@@ -148,12 +179,64 @@ export class StreetIconLayer {
   }
   /** The model, or null while a stepped one still has parts to make. */
   private make(i: Icon): Built | null {
+    if (!i.steps && i.makeSteps) i.steps = i.makeSteps();
     if (!i.steps) return i.build();
     for (const until = performance.now() + STEP_MS; ;) {
       const r = i.steps.next();
-      if (r.done) return this.assemble(i.id, r.value, null, null);
+      if (r.done) { i.steps = undefined; return r.value; }
       if (performance.now() >= until) return null;
     }
+  }
+  private *lizardSteps(): Generator<void, Built> {
+    const gen = lizardGardenSteps();
+    for (;;) {
+      const r = gen.next();
+      if (r.done) { yield; return this.assemble(LIZARD_BED.id, r.value, null, null); }
+      yield;
+    }
+  }
+  private *simpleSteps(id: string, model: () => IconArrays): Generator<void, Built> {
+    const arrays = model();
+    yield;
+    return this.assemble(id, arrays, null, null);
+  }
+  private *craneSteps(c: (typeof HARBOUR_CRANES)[number]): Generator<void, Built> {
+    const m = craneModel(c);
+    yield;
+    return this.assemble(c.id, m.still, m.moving, m.motion);
+  }
+  private *fishStallSteps(s: FishStall, row: number): Generator<void, Built> {
+    const arrays = stallModel(s);
+    yield;
+    const b = this.assemble(s.id, arrays, null, null);
+    yield;
+    const sign = this.sign(s, row);
+    if (sign) b.group.add(sign);
+    return b;
+  }
+  private *mooringPartSteps(id: string, m: CruiseMooring, model: () => MooringPart): Generator<void, Built> {
+    const part = model();
+    yield;
+    const b = this.assemble(id, part.solid, null, null);
+    this.pane(b, id, part.glass);
+    if (part.lettering.length) {
+      yield;
+      const signs = this.lettering(id, m, part.lettering);
+      if (signs) b.group.add(signs);
+    }
+    return b;
+  }
+  private *dockSteps(d: CruiseDock): Generator<void, Built> {
+    const m = dockModel(d);
+    yield;
+    const b = this.assemble(d.id, m.solid, null, null);
+    this.pane(b, d.id, m.glass);
+    if (m.signs.length) {
+      yield;
+      const signs = this.letteredMesh(d.id, `dock/${d.operator}`, doc => paintDockSigns(doc, d.operator), m.signs.map(f => ({ corners: f.corners, uv: dockSignUv(d.operator, f.face) })));
+      if (signs) b.group.add(signs);
+    }
+    return b;
   }
   private place(i: Icon): void {
     const p = this.mercator.MercatorCoordinate.fromLngLat(i.at, 0), g = i.built!.group;
