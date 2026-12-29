@@ -811,6 +811,12 @@ export class OwnWorldView implements WorldViewOracles {
       } catch (error) { this.fail('vehicles', error); }
     }
     this.extras.start();
+    if (this.fps && (this.bikeHudOn || this.boatHudOn) && flag('bikeHudPrewarm', '__canalRecallBikeHudPrewarm', true) && W().CanalRecallThree?.THREE) {
+      try {
+        (this._bikeHud ??= new BikeHudLayer(W().CanalRecallThree.THREE)).prewarm(this._sharedFrame);
+        this.host.on('webglcontextrestored', () => { if (this.fps) this._bikeHud?.prewarm(this._sharedFrame); });
+      } catch (error) { this.fail('bike hud prewarm', error); }
+    }
     this.ready = true;
     this.applyPendingAim();
     // Each part marks the heartbeat's loading trail (loadSteps.ts) as it completes.
@@ -2027,6 +2033,9 @@ export class OwnWorldView implements WorldViewOracles {
     this.fpsFov = null;
     this.fpsLook = { yawDeg: 0, downDeg: 0 }; this.fpsLookHeld = false;
     if (remember) try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
+    if (view === 'fps' && (this.bikeHudOn || this.boatHudOn) && flag('bikeHudPrewarm', '__canalRecallBikeHudPrewarm', true) && W().CanalRecallThree?.THREE) {
+      try { (this._bikeHud ??= new BikeHudLayer(W().CanalRecallThree.THREE)).prewarm(this._sharedFrame); } catch { /* draw fallback */ }
+    }
     this.host.triggerRepaint();
   }
   private readonly fpsKey = (() => {

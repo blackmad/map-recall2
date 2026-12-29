@@ -11,24 +11,24 @@ import { CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty, type CruiseMoori
 import { CITY_LETTERS, cityLetters } from '../streetIcons/cityLetters';
 import { FISH_STALLS, signRect, stallModel, type FishStall } from '../streetIcons/fishStalls';
 import { LIZARD_BED, lizardGardenSteps } from '../streetIcons/lizards';
-import { HARBOUR_CRANES, craneAt, craneModel, type CraneMotion } from '../streetIcons/harbourCranes';
+import { HARBOUR_CRANES, craneAt, craneModel, type Crane, type CraneMotion } from '../streetIcons/harbourCranes';
 import { PLAY_PLACES } from '../playPlaces';
-import { SLOOP_SPOTS, sloopFleet } from '../streetIcons/rentalSloops';
+import { SLOOP_SPOTS, sloopFleet, sloopFleetSteps } from '../streetIcons/rentalSloops';
 import { IconSoup, offsetFrom, yawOf, type IconArrays, type V } from '../streetIcons/soup';
 import { paintMooringSigns, signUv } from './mooringSigns';
 import { dockSignUv, paintDockSigns } from './dockSigns';
-import { CRUISE_DOCKS, dockModel, type CruiseDock } from '../streetIcons/cruiseDocks';
+import { CRUISE_DOCKS, dockModel, dockModelSteps, type CruiseDock } from '../streetIcons/cruiseDocks';
 import { urlParams } from '../urlParams';
 import { PixelRelease, paintedTexture, releasesPixels } from '../rendererShared/pixelRelease';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
 /** What a frame may give to a model made in steps. */
-const STEP_MS = 3;
+const STEP_MS = 2;
 export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MOORING_RANGE_M = 700, LETTERS_RANGE_M = 900, SLOOPS_RANGE_M = 450, DOCK_RANGE_M = 500, PLAY_RANGE_M = 320, LIZARD_RANGE_M = 300, MIN_ZOOM = 13;
 /** How often what is near reads its ground again, s. */
 const STAND_EVERY_S = 0.25;
-type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> }; matchMedia?: (q: string) => { matches: boolean } };
 const on = (flag: string, env: string): boolean => {
   const g = globalThis as G;
   return urlParams(g.location?.search ?? '').get(flag) !== '0' && g.process?.env?.[env] !== '0';
@@ -41,6 +41,24 @@ export const cityLettersOn = (): boolean => on('cityLetters', 'CITY_LETTERS');
 export const lizardsOn = (): boolean => on('lizards', 'LIZARDS');
 export const playPlacesOn = (): boolean => on('playPlaces', 'PLAY_PLACES');
 export const iconStepsOn = (): boolean => on('iconSteps', 'ICON_STEPS');
+export function iconPrewarmOn(
+  search = (globalThis as G).location?.search ?? '',
+  touch = !!(globalThis as G).matchMedia?.('(pointer: coarse)')?.matches,
+): boolean {
+  const raw = urlParams(search).get('iconPrewarm');
+  if (raw === '0' || (globalThis as G).process?.env?.ICON_PREWARM === '0') return false;
+  if (raw === '1') return true;
+  return touch;
+}
+export const iconAsyncOn = (): boolean => on('iconAsync', 'ICON_ASYNC');
+export function iconSignScale(search = (globalThis as G).location?.search ?? '', touch = !!(globalThis as G).matchMedia?.('(pointer: coarse)')?.matches): number {
+  const raw = urlParams(search).get('iconSignScale');
+  if (raw !== null && raw !== '') {
+    const n = Number(raw);
+    if (Number.isFinite(n) && n > 0 && n <= 2) return n;
+  }
+  return touch ? 0.5 : 1;
+}
 
 /** A stall's level is the pavement its customers stand on: behind it is often the canal, where the relief falls away. */
 export function stallFoot(s: FishStall): [number, number] {
@@ -56,15 +74,18 @@ export function mooringPoint(m: CruiseMooring, along: number, starboard: number)
 
 type GroundBase = (p: [number, number]) => number | null | undefined;
 interface Built { group: any; moving: any; motion: CraneMotion | null; triangles: number }
-interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; /** Lies on the water, not the ground. */ afloat?: boolean; /** A model too large for one frame, made a few milliseconds at a time in place of `build`. */ steps?: Generator<void, Built>; makeSteps?: () => Generator<void, Built>; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
+interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; /** Lies on the water, not the ground. */ afloat?: boolean; /** A model too large for one frame, made a few milliseconds at a time in place of `build`. */ steps?: Generator<void, Built>; makeSteps?: () => Generator<void, Built>; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean; nearNow?: boolean }
 
 export class StreetIconLayer {
   readonly debug = { icons: 0, built: 0, drawn: 0, triangles: 0 };
   private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
   private unregister: (() => void) | null;
   private pixels = new PixelRelease(releasesPixels());
-  private icons: Icon[] = []; private material: any = null; private signs: any = null; private glass: any = null; private readonly mooringSigns = new Map<string, any>();
+  private icons: Icon[] = []; private material: any = null; private signs: any = null; private glass: any = null; private cutoutPrimer: any = null; private cutoutPrimerTex: any = null; private readonly mooringSigns = new Map<string, any>();
   private suspended = false; private groundBase: GroundBase | null = null; private waterBase: GroundBase | null = null; private stoodAt = -Infinity;
+  private asyncTimer: ReturnType<typeof setTimeout> | null = null;
+  private asyncBusy = false;
+  private activeIcon: Icon | null = null;
 
   constructor(private readonly cameraMap: any, private readonly mercator: any, private readonly opts: { sharedFrame?: any; rider?: () => [number, number] | null } = {}) {
     const { THREE } = W().CanalRecallThree;
@@ -73,8 +94,10 @@ export class StreetIconLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.unregister = opts.sharedFrame?.register('street-icons', {
       root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
-      onContextRestored: () => {
+      onAttach: (frame: any) => { this.prewarmShaders(frame); },
+      onContextRestored: (frame: any) => {
         this.pixels.restore();
+        this.prewarmShaders(frame);
         for (const i of this.icons) if (i.built) {
           let freed = false;
           i.built.group.traverse((o: any) => { if (o.geometry?.userData?.shapesReleased) freed = true; });
@@ -88,11 +111,42 @@ export class StreetIconLayer {
       beforeRender: (ctx: any) => !this.suspended && ctx.zoom >= MIN_ZOOM && this.update(performance.now() / 1000) > 0,
     }, { order: 35 }) ?? null;
   }
+
+  /** Pre-compile the cutout (`alphaTest: 0.5`) and vertex-colour StreetIconLayer programs behind the loading screen and keep a live reference so Three.js never `gl.deleteProgram`s the cutout shader before the rider reaches Damrak / Leidseplein. */
+  private prewarmShaders(frame: any): void {
+    if (!frame?.compile || !iconPrewarmOn()) return;
+    const { THREE } = W().CanalRecallThree;
+    if (!THREE) return;
+    this.material ??= new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.75, metalness: 0, vertexColors: true });
+    if (!this.cutoutPrimerTex) {
+      this.cutoutPrimerTex = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+      this.cutoutPrimerTex.colorSpace = THREE.SRGBColorSpace;
+      this.cutoutPrimerTex.needsUpdate = true;
+    }
+    this.cutoutPrimer ??= new THREE.MeshStandardMaterial({ map: this.cutoutPrimerTex, roughness: 0.7, metalness: 0, alphaTest: 0.5 });
+    const receive = !!this.opts.sharedFrame;
+    const colorGeo = new THREE.BufferGeometry();
+    colorGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    colorGeo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1]), 3));
+    colorGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(9), 3));
+    const uvGeo = new THREE.BufferGeometry();
+    uvGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    uvGeo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1]), 3));
+    uvGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(6), 2));
+    const group = new THREE.Group();
+    const mSolid = new THREE.Mesh(colorGeo, this.material); mSolid.castShadow = false; mSolid.receiveShadow = receive;
+    const mCutout = new THREE.Mesh(uvGeo, this.cutoutPrimer); mCutout.castShadow = false; mCutout.receiveShadow = false;
+    group.add(mSolid, mCutout);
+    try { frame.compile(group); }
+    finally { colorGeo.dispose(); uvGeo.dispose(); }
+  }
+
   load(extractPath: string): void {
     if (!extractPath.endsWith('/amsterdam')) return;
     const stepped = iconStepsOn();
     if (harbourCranesOn()) HARBOUR_CRANES.forEach((c, i) => this.icons.push({
       id: c.id, at: c.at, foot: c.at, yaw: yawOf(c.bearing), range: CRANE_RANGE_M, phase: (i * 0.37) % 1, built: null,
+      ...(stepped ? { makeSteps: () => this.craneSteps(c) } : {}),
       build: () => { const m = craneModel(c); return this.assemble(c.id, m.still, m.moving, m.motion); },
     }));
     // A stall's own frame has its counter on +y, a quarter turn from +x.
@@ -123,7 +177,7 @@ export class StreetIconLayer {
     }
     if (rentalSloopsOn()) for (const s of SLOOP_SPOTS) this.icons.push({
       id: s.id, at: s.at, foot: s.at, yaw: 0, range: SLOOPS_RANGE_M, phase: 0, afloat: true, built: null,
-      ...(stepped ? { makeSteps: () => this.simpleSteps(s.id, () => sloopFleet(s)) } : {}),
+      ...(stepped ? { makeSteps: () => this.sloopSteps(s.id, s) } : {}),
       build: () => this.assemble(s.id, sloopFleet(s), null, null),
     });
     if (cityLettersOn()) this.icons.push({
@@ -156,17 +210,58 @@ export class StreetIconLayer {
   /** Stand every built icon on the ground known under it; one whose ground has not loaded keeps the height it had. */
   refreshGroundBases(): void { for (const i of this.icons) if (i.built) this.stand(i); }
   setSuspended(v: boolean): void { this.suspended = !!v; }
+  private stopAsyncBuild(): void {
+    if (this.asyncTimer != null) { clearTimeout(this.asyncTimer); this.asyncTimer = null; }
+    if (this.asyncBusy) { this.asyncBusy = false; this.cameraMap?.busy?.(false); }
+    this.activeIcon = null;
+  }
   remove(): void {
+    this.stopAsyncBuild();
     this.unregister?.(); this.unregister = null;
     for (const i of this.icons) if (i.built) { this.scene.remove(i.built.group); i.built.group.traverse((o: any) => o.geometry?.dispose()); }
-    this.icons = []; this.material?.dispose(); this.signs?.map?.dispose(); this.signs?.dispose(); this.glass?.dispose(); for (const s of this.mooringSigns.values()) { s?.map?.dispose(); s?.dispose(); }
-    this.mooringSigns.clear(); this.pixels = new PixelRelease(releasesPixels()); this.material = this.signs = this.glass = null;
+    this.icons = []; this.material?.dispose(); this.signs?.map?.dispose(); this.signs?.dispose(); this.glass?.dispose(); this.cutoutPrimer?.dispose(); this.cutoutPrimerTex?.dispose(); for (const s of this.mooringSigns.values()) { s?.map?.dispose(); s?.dispose(); }
+    this.mooringSigns.clear(); this.pixels = new PixelRelease(releasesPixels()); this.material = this.signs = this.glass = this.cutoutPrimer = this.cutoutPrimerTex = null;
   }
 
-  /** Show what is in range, building at most one model a frame, and move the working cranes. Returns how many show. */
+  private scheduleAsyncSlice(): void {
+    if (this.asyncTimer != null) return;
+    if (!this.asyncBusy) { this.asyncBusy = true; this.cameraMap?.busy?.(true); }
+    this.asyncTimer = setTimeout(() => {
+      this.asyncTimer = null;
+      this.runAsyncSlice();
+    }, 0);
+  }
+
+  private runAsyncSlice(): void {
+    if (this.suspended || !this.icons.length) { this.stopAsyncBuild(); return; }
+    let target = this.activeIcon;
+    if (!target || target.built || !target.nearNow) {
+      target = null;
+      for (const i of this.icons) if (i.nearNow && !i.built) { target = i; break; }
+      this.activeIcon = target;
+    }
+    if (!target) { this.stopAsyncBuild(); return; }
+    const built = this.make(target);
+    if (built) {
+      target.built = built;
+      this.scene.add(built.group);
+      this.place(target);
+      this.debug.built++;
+      this.activeIcon = null;
+      this.cameraMap.triggerRepaint?.();
+    }
+    // Continue slicing on subsequent macrotasks if more near icons remain unbuilt.
+    for (const i of this.icons) {
+      if (i.nearNow && !i.built) { this.scheduleAsyncSlice(); return; }
+    }
+    this.stopAsyncBuild();
+  }
+
+  /** Show what is in range, building off-frame while riding (or inline when ?iconAsync=0 / headless), and move the working cranes. */
   update(seconds: number): number {
     const v = this.opts.rider?.() ?? (() => { const c = this.cameraMap.getCenter?.(); return c ? [c.lng, c.lat] as [number, number] : null; })();
-    let drawn = 0, triangles = 0, building = false;
+    let drawn = 0, triangles = 0, building = false, wantsAsync = false;
+    const asyncBuild = iconAsyncOn() && typeof setTimeout === 'function' && !!this.opts.sharedFrame;
     // The ground's own news comes late (the buildings re-base first, in slices, and each new piece of relief starts them
     // again), so after a jump or on a slow machine a playground stood at the canal streets' level: half a metre into the
     // grass on the Zeeburgerdijk. Few things are near at a time, so each reads its own ground.
@@ -174,7 +269,15 @@ export class StreetIconLayer {
     if (restand) this.stoodAt = seconds;
     for (const i of this.icons) {
       const near = !!v && Math.hypot((i.at[0] - v[0]) * 111320 * Math.cos(i.at[1] * Math.PI / 180), (i.at[1] - v[1]) * 111250) <= i.range;
-      if (near && !i.built && !building) { building = true; i.built = this.make(i); if (i.built) { this.scene.add(i.built.group); this.place(i); this.debug.built++; } }
+      i.nearNow = near;
+      if (near && !i.built) {
+        if (asyncBuild) {
+          wantsAsync = true;
+        } else if (!building) {
+          building = true; i.built = this.make(i);
+          if (i.built) { this.scene.add(i.built.group); this.place(i); this.debug.built++; }
+        }
+      }
       if (!i.built) continue;
       if (near && restand) this.stand(i);
       // Nothing is shown at a guessed height while its ground is still loading (rendererShared/knownGround.ts).
@@ -183,6 +286,7 @@ export class StreetIconLayer {
       drawn++; triangles += i.built.triangles;
       if (i.built.moving && i.built.motion) { const m = craneAt(i.built.motion, seconds, i.phase); i.built.moving.rotation.z = m.turn; i.built.moving.position.x = m.x; }
     }
+    if (wantsAsync) this.scheduleAsyncSlice();
     if (building) this.cameraMap.triggerRepaint?.();
     Object.assign(this.debug, { drawn, triangles });
     return drawn;
@@ -197,11 +301,24 @@ export class StreetIconLayer {
       if (performance.now() >= until) return null;
     }
   }
+  private *craneSteps(c: Crane): Generator<void, Built> {
+    const m = craneModel(c);
+    yield;
+    return this.assemble(c.id, m.still, m.moving, m.motion);
+  }
   private *lizardSteps(): Generator<void, Built> {
     const gen = lizardGardenSteps();
     for (;;) {
       const r = gen.next();
       if (r.done) { yield; return this.assemble(LIZARD_BED.id, r.value, null, null); }
+      yield;
+    }
+  }
+  private *sloopSteps(id: string, spot: (typeof SLOOP_SPOTS)[number]): Generator<void, Built> {
+    const gen = sloopFleetSteps(spot);
+    for (;;) {
+      const r = gen.next();
+      if (r.done) { yield; return this.assemble(id, r.value, null, null); }
       yield;
     }
   }
@@ -223,6 +340,7 @@ export class StreetIconLayer {
     const part = model();
     yield;
     const b = this.assemble(id, part.solid, null, null);
+    yield;
     this.pane(b, id, part.glass);
     if (part.lettering.length) {
       yield;
@@ -232,13 +350,21 @@ export class StreetIconLayer {
     return b;
   }
   private *dockSteps(d: CruiseDock): Generator<void, Built> {
-    const m = dockModel(d);
+    const gen = dockModelSteps(d);
+    let m;
+    for (;;) {
+      const r = gen.next();
+      if (r.done) { m = r.value; break; }
+      yield;
+    }
     yield;
     const b = this.assemble(d.id, m.solid, null, null);
+    yield;
     this.pane(b, d.id, m.glass);
     if (m.signs.length) {
       yield;
-      const signs = this.letteredMesh(d.id, `dock/${d.operator}`, doc => paintDockSigns(doc, d.operator), m.signs.map(f => ({ corners: f.corners, uv: dockSignUv(d.operator, f.face) })));
+      const signScale = iconSignScale();
+      const signs = this.letteredMesh(d.id, `dock/${d.operator}`, doc => paintDockSigns(doc, d.operator, signScale), m.signs.map(f => ({ corners: f.corners, uv: dockSignUv(d.operator, f.face) })));
       if (signs) b.group.add(signs);
     }
     return b;
@@ -287,9 +413,13 @@ export class StreetIconLayer {
     if (!doc?.createElement) return null;
     const H = 96, wide = 704, rows = FISH_STALLS.length;
     if (!this.signs) {
+      const signScale = iconSignScale();
       const map = paintedTexture(THREE, this.pixels, () => {
-        const canvas = doc.createElement('canvas'); canvas.width = wide; canvas.height = H * rows;
+        const canvas = doc.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(wide * signScale));
+        canvas.height = Math.max(1, Math.round(H * rows * signScale));
         const c = canvas.getContext('2d'); if (!c) return null;
+        if (signScale !== 1) c.scale(signScale, signScale);
         FISH_STALLS.forEach((f, k) => {
           const y = k * H, r = signRect(f), px = Math.min(wide, H * r.width / r.height);
           c.fillStyle = '#fbfaf5'; c.fillRect(0, y, wide, H);
@@ -326,11 +456,12 @@ export class StreetIconLayer {
   }
   /** A cruise company's landing: planks, cabins, signs and boats as one still piece on the water. */
   private dock(d: CruiseDock): Built {
+    const signScale = iconSignScale();
     const m = dockModel(d), b = this.assemble(d.id, m.solid, null, null); this.pane(b, d.id, m.glass);
-    const signs = this.letteredMesh(d.id, `dock/${d.operator}`, doc => paintDockSigns(doc, d.operator), m.signs.map(f => ({ corners: f.corners, uv: dockSignUv(d.operator, f.face) }))); if (signs) b.group.add(signs);
+    const signs = this.letteredMesh(d.id, `dock/${d.operator}`, doc => paintDockSigns(doc, d.operator, signScale), m.signs.map(f => ({ corners: f.corners, uv: dockSignUv(d.operator, f.face) }))); if (signs) b.group.add(signs);
     return b;
   }
-  private lettering(id: string, m: CruiseMooring, faces: Lettering[]): any { return this.letteredMesh(id, m.operator, doc => paintMooringSigns(doc, m.operator), faces.map(f => ({ corners: f.corners, uv: signUv(f.face) }))); }
+  private lettering(id: string, m: CruiseMooring, faces: Lettering[]): any { const signScale = iconSignScale(); return this.letteredMesh(id, m.operator, doc => paintMooringSigns(doc, m.operator, signScale), faces.map(f => ({ corners: f.corners, uv: signUv(f.face) }))); }
   /** Lettered rectangles reading from one painted sheet, kept by `key`. */
   private letteredMesh(id: string, key: string, paint: (doc: any) => any, faces: { corners: V[]; uv: [number, number][] }[]): any {
     const { THREE } = W().CanalRecallThree, doc = W().document;

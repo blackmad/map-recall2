@@ -74,3 +74,14 @@ export function sloopFleet(spot: SloopSpot): IconArrays {
   });
   return s.done();
 }
+
+export function* sloopFleetSteps(spot: SloopSpot): Generator<void, IconArrays> {
+  const s = new IconSoup();
+  for (let i = 0; i < spot.boats.length; i++) {
+    const [e, n, own] = spot.boats[i];
+    const a = Math.PI / 2 - ((own ?? spot.bearing) + ((i * 37) % 7 - 3) * 0.6) * Math.PI / 180, c = Math.cos(a), t = Math.sin(a);
+    sloop(s, ([x, y, z]) => [e + x * c - y * t, n + x * t + y * c, z], spot);
+    if ((i + 1) % 3 === 0) yield;
+  }
+  return s.done();
+}

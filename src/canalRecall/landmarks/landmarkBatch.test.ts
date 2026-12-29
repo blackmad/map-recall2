@@ -378,3 +378,26 @@ test('mergeLevelByMaterial (chunk lod2): pand ranges follow the used-vertex merg
   const merged = root.children[0] as THREE.Mesh;
   assert.deepEqual(merged.geometry.userData.pandRanges, [[2, 0, 2], [0, 2, 2], [1, 4, 2]]);
 });
+
+test('mergeSiblingsByMaterialSteps produces identical merged geometry and pandRanges when run through inTurns', async () => {
+  const { mergeSiblingsByMaterialSteps } = await import('./landmarkBatch.ts');
+  const { inTurns } = await import('./arrivalTurns.ts');
+  const brick = new THREE.MeshLambertMaterial(), glass = new THREE.MeshLambertMaterial();
+  const makeScene = () => {
+    const r = new THREE.Group();
+    r.add(chunkPrimitive([0, 1, 2], brick), chunkPrimitive([1, 2], glass, 2), chunkPrimitive([0], brick, 4));
+    return r;
+  };
+  const directRoot = makeScene();
+  mergeSiblingsByMaterial(directRoot, THREE);
+
+  const steppedRoot = makeScene();
+  await inTurns(mergeSiblingsByMaterialSteps(steppedRoot, THREE), null);
+
+  assert.equal(steppedRoot.children.length, directRoot.children.length);
+  const dBrick = directRoot.children.find(m => (m as THREE.Mesh).material === brick) as THREE.Mesh;
+  const sBrick = steppedRoot.children.find(m => (m as THREE.Mesh).material === brick) as THREE.Mesh;
+  assert.deepEqual(sBrick.geometry.userData.pandRanges, dBrick.geometry.userData.pandRanges);
+  assert.deepEqual(Array.from(sBrick.geometry.attributes.position.array), Array.from(dBrick.geometry.attributes.position.array));
+  assert.deepEqual(Array.from(sBrick.geometry.index!.array), Array.from(dBrick.geometry.index!.array));
+});

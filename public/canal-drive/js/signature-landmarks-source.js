@@ -51,11 +51,11 @@ import { canSkipWalk, outsideSlack } from '../../../src/canalRecall/engine/viewS
 import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../../src/canalRecall/look/highlight.ts';
 // Landmarks from the air (lane R4-B #244): lod2 stand-ins and one batched draw for them.
 import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
-import { pageFrameBudget } from '../../../src/canalRecall/ownGround/frameBudget.ts';
+import { FrameBudget, groundBudgetGate, pageFrameBudget } from '../../../src/canalRecall/ownGround/frameBudget.ts';
 import { inTurns } from '../../../src/canalRecall/landmarks/arrivalTurns.ts';
 import { drapeFoot, prepareFoot, prepareFootSteps, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
 import { preparePanes, preparePanesSteps } from '../../../src/canalRecall/landmarks/modelPanes.ts';
-import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
+import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial, mergeSiblingsByMaterialSteps } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
@@ -168,16 +168,46 @@ export class SignatureLandmarks {
      * Bumped by every change to what `_requestModels` reads besides the view (pending, failed, shown, the model list,
      * the generation): a walk that found nothing to load is skipped only while this and the view's margin hold.
      */
+    const coarseTouch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)')?.matches;
+    if (coarseTouch && flagOn('touchTurnBudget') && typeof document !== 'undefined' && typeof requestAnimationFrame === 'function'
+      && !/[?&]groundFrameBudget=/.test(window.location?.search ?? '') && globalThis.__canalRecallGroundFrameBudget === undefined) {
+      const raf = requestAnimationFrame.bind(globalThis);
+      let ticking = false, lastUse = 0;
+      const tick = () => {
+        budget.onFrame();
+        if (performance.now() - lastUse < 1000) raf(tick); else ticking = false;
+      };
+      const touch = () => { lastUse = performance.now(); if (!ticking) { ticking = true; raf(tick); } };
+      const budget = new FrameBudget({
+        now: () => { touch(); return performance.now(); },
+        nextFrame: () => new Promise(resolve => raf(() => setTimeout(resolve, 0))),
+        yieldTask: () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0))),
+      }, 4, groundBudgetGate(window.location?.search ?? ''));
+      globalThis.__canalRecallGroundFrameBudget = budget;
+    }
     this._requestRev = 0;
     this._pending = this._tracked(new Map());
     this._installQueue = [];
-    this._maxFetchPending = (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches) ? 4 : 8;
+    this._gltfParseChain = Promise.resolve();
+    this._maxFetchPending = coarseTouch ? 4 : 8;
     this._failed = this._tracked(new Set());
     /** One decoded GLB per shared-mesh URL (recipe-pipeline houses); instances clone it and share geometry and materials. */
     this._sharedAssets = new window.CanalRecallSignatureLandmarks.SharedAssetCache();
     this._generation = 0;
     this._removed = false;
-    this._onMove = () => { this._evictFar(); this._requestModels(); this._updateLevels(); };
+    this._lastLevelMoveAt = -Infinity;
+    this._lastLevelMoveZoom = NaN;
+    this._onMove = () => {
+      this._evictFar();
+      this._requestModels();
+      if (flagOn('levelMoveThrottle') && !(this._suspended && this._reveal)) {
+        const now = performance.now(), z = this.camera.zoom();
+        if (now - this._lastLevelMoveAt < 120 && Math.abs(z - this._lastLevelMoveZoom) < 0.05) return;
+        this._lastLevelMoveAt = now;
+        this._lastLevelMoveZoom = z;
+      }
+      this._updateLevels();
+    };
     /**
      * Residency (landmarks/landmarkResidency.ts): by GPU bytes of the resident levels with a keep radius (lane
      * landmark-residency 2026-11-27), or the fixed model count before (`?landmarkBudgetMB=0`, `?landmarkBudget=N`, or a
@@ -293,11 +323,32 @@ export class SignatureLandmarks {
         const api = window.CanalRecallBuildingTypes, specs = [], packs = new api.TypePackReader(new URL('./building-types/', window.location.href).href);
         for (const [area, list] of api.groupByArea(instances)) {
           const anchor = api.areaAnchor(list), radius = api.areaRadiusMetres(list);
+          const instAnchors = list.map(i => i.anchor), cosArea = Math.cos(anchor[1] * Math.PI / 180);
+          const btCullM = (api.CULL_METRES || 700) + 50;
           let built = null;
           specs.push({
             id: `building-types-${area}`, assetKind: 'ordinary-building', buildingCategory: 'street-survey', name: `Building types: ${area}`, landmarkId: '',
             modelUrl: '', suppressOsmIds: api.suppressionIds(list), spatialSuppression: false, heightMetres: 17, heightToleranceMetres: 1, groundAltitudeMetres: 0, facingOffsetDegrees: 0,
             footprint: { centre: anchor, headingDegrees: 90, lengthMetres: radius * 2, widthMetres: radius * 2 },
+            areaRadiusM: radius,
+            btCullM,
+            minInstanceDistM: centre => {
+              let min2 = Infinity;
+              const cx = centre.lng, cy = centre.lat;
+              for (let k = 0; k < instAnchors.length; k++) {
+                const a = instAnchors[k], dx = (a[0] - cx) * 111320 * cosArea, dy = (a[1] - cy) * 110574;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < min2) min2 = d2;
+              }
+              return Math.sqrt(min2);
+            },
+            disposeScene: () => {
+              if (built) {
+                built.dispose?.();
+                built = null;
+                if (window.__canalRecallBuildingTypes) delete window.__canalRecallBuildingTypes[area];
+              }
+            },
             surveyed: { anchor, northOffsetDegrees: 0, source: 'Building types: one shared unit mesh per design, instance list from BAG footprints and 3DBAG roofs.' },
             attribution: { title: `Building types: ${area}`, author: 'Ride Amsterdam', sourceUrl: 'https://data.amsterdam.nl/', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', modifications: 'Parametric facade types fitted to BAG footprints; photo-confirmed per building.' },
             sceneFactory: async () => {
@@ -761,7 +812,20 @@ export class SignatureLandmarks {
   }
 
   /** A model's half-diagonal, metres (what `_nearby` pads the view by). */
-  _radiusM(spec) { return Math.hypot(spec.footprint?.lengthMetres || 0, spec.footprint?.widthMetres || 0) / 2; }
+  _radiusM(spec) {
+    if (spec.areaRadiusM != null && flagOn('lazyBuildingTypes')) return spec.areaRadiusM;
+    return Math.hypot(spec.footprint?.lengthMetres || 0, spec.footprint?.widthMetres || 0) / 2;
+  }
+
+  _specWithinReach(spec, centre, reachOverrideM = this.reachM) {
+    if (spec.minInstanceDistM && flagOn('lazyBuildingTypes')) {
+      const btLim = spec.btCullM || 750;
+      const cap = Number.isFinite(reachOverrideM) ? Math.min(reachOverrideM, btLim) : btLim;
+      return spec.minInstanceDistM(centre) <= cap;
+    }
+    if (!Number.isFinite(reachOverrideM)) return true;
+    return withinReach(spec.surveyed?.anchor || spec.footprint?.centre, centre, reachOverrideM, this._radiusM(spec));
+  }
 
   /**
    * Whether a model inside the view's bounds is wanted: always without `screenNearM` and from the air, otherwise when it
@@ -769,7 +833,20 @@ export class SignatureLandmarks {
    */
   _screenWanted(spec, anchor, centre, margin) {
     if (this.screenNearM === null || !anchor) return true;
-    return screenWanted(anchorDistanceM(anchor, centre) - this._radiusM(spec), this.screenNearM, () => this._onScreen(spec, margin) && !this._tooSmall(spec, anchor, margin));
+    const distM = anchorDistanceM(anchor, centre) - this._radiusM(spec);
+    let nearM = this.screenNearM;
+    if (margin <= LANDMARK_SCREEN_LOAD_MARGIN && nearM > 100 && flagOn('rearLandmarkCull')) {
+      try {
+        const b = typeof this.camera.bearing === 'function' ? this.camera.bearing() : NaN;
+        if (Number.isFinite(b)) {
+          const rad = b * Math.PI / 180, cosLat = Math.cos(centre.lat * Math.PI / 180);
+          const dxM = (anchor[0] - centre.lng) * 111320 * cosLat, dyM = (anchor[1] - centre.lat) * 110574;
+          const rawD = Math.hypot(dxM, dyM);
+          if (rawD > 1 && (dxM * Math.sin(rad) + dyM * Math.cos(rad)) / rawD < -0.25) nearM = 100;
+        }
+      } catch { /* keep full nearM */ }
+    }
+    return screenWanted(distM, nearM, () => this._onScreen(spec, margin) && !this._tooSmall(spec, anchor, margin));
   }
 
   /** Too small on the screen to hold as a model (`landmarkScreenMinPx`); never the building the ride asks about or lights up. */
@@ -829,14 +906,17 @@ export class SignatureLandmarks {
     const models = this._entries.map(entry => {
       const anchor = entry.placement?.anchor || entry.spec.surveyed?.anchor || entry.spec.footprint?.centre;
       const highlighted = entry.highlighted || (this.activeLandmarkId && entry.spec.landmarkId === this.activeLandmarkId);
+      const lazyBt = !!(entry.spec.minInstanceDistM && entry.spec.disposeScene && flagOn('lazyBuildingTypes'));
       return {
         id: entry.spec.id,
         distanceSq: anchor ? ((anchor[0] - center.lng) * cos) ** 2 + (anchor[1] - center.lat) ** 2 : 0,
         behind: ahead && !!anchor && ((anchor[0] - center.lng) * cos * fx + (anchor[1] - center.lat) * fy) < 0,
-        inView: !anchor || (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReach, this._radiusM(entry.spec))
-          && (!screenRule || this._screenWanted(entry.spec, anchor, center, LANDMARK_SCREEN_KEEP_MARGIN))),
-        // Procedural building types rebuild a whole instanced scene; a level swap in flight owns its entry.
-        evictable: !!anchor && !entry.spec.sceneFactory && !entry.levelLoading && !highlighted && pastMinDwell(this._arrivedAt?.get(entry.spec.id), now, hysteresis),
+        inView: !anchor || (lazyBt
+          ? entry.spec.minInstanceDistM(center) <= (entry.spec.btCullM || 750) + 200
+          : (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReach, this._radiusM(entry.spec))
+            && (!screenRule || this._screenWanted(entry.spec, anchor, center, LANDMARK_SCREEN_KEEP_MARGIN)))),
+        // Procedural building types rebuild a whole instanced scene unless lazyBuildingTypes disposes them far out; a level swap in flight owns its entry.
+        evictable: !!anchor && (!entry.spec.sceneFactory || lazyBt) && !entry.levelLoading && !highlighted && pastMinDwell(this._arrivedAt?.get(entry.spec.id), now, hysteresis),
       };
     });
     let ids;
@@ -879,12 +959,20 @@ export class SignatureLandmarks {
    */
   _loadableSlack(view) {
     let slack = Infinity;
-    const reach = Number.isFinite(this.reachM) ? this.reachM : null, centre = reach != null ? this.camera.center() : null;
+    const reach = Number.isFinite(this.reachM) ? this.reachM : null;
+    const lazyBt = flagOn('lazyBuildingTypes');
+    const centre = (reach != null || lazyBt) ? this.camera.center() : null;
     for (const spec of this.models) {
       if (this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id)) continue;
       const anchor = spec.surveyed?.anchor || spec.footprint?.centre, radius = this._radiusM(spec);
       let s = outsideSlack(view, anchor, radius);
-      if (centre && anchor) s = Math.max(s, (anchorDistanceM(anchor, centre) - radius - reach) / 111_320);
+      if (centre && spec.minInstanceDistM && lazyBt) {
+        const btLim = spec.btCullM || 750;
+        const cap = reach != null ? Math.min(reach, btLim) : btLim;
+        s = Math.max(s, (spec.minInstanceDistM(centre) - cap) / 111_320);
+      } else if (centre && reach != null && anchor) {
+        s = Math.max(s, (anchorDistanceM(anchor, centre) - radius - reach) / 111_320);
+      }
       if (s < slack) slack = s;
     }
     return slack;
@@ -898,9 +986,9 @@ export class SignatureLandmarks {
     const check = window.__canalRecallLandmarkGateCheck;
     if (!check) return;
     check.skips = (check.skips || 0) + 1;
-    const centre = Number.isFinite(this.reachM) ? this.camera.center() : null;
+    const centre = (Number.isFinite(this.reachM) || flagOn('lazyBuildingTypes')) ? this.camera.center() : null;
     const found = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) && !this._failed.has(spec.id) && this._nearby(spec, undefined, view)
-      && (!centre || withinReach(spec.surveyed?.anchor || spec.footprint?.centre, centre, this.reachM, this._radiusM(spec))));
+      && (!centre || this._specWithinReach(spec, centre)));
     if (found.length) (check.misses ||= []).push({ t: performance.now(), ids: found.map(spec => spec.id) });
   }
 
@@ -950,10 +1038,10 @@ export class SignatureLandmarks {
     // repeated on a clock while any wait.
     const screenRule = this.loadVisibleOnly && !reveal && this.screenNearM !== null && !this._aerialNow();
     if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < LANDMARK_SCREEN_WALK_MS) return;
-    const reachFrom = this.loadVisibleOnly && Number.isFinite(this.reachM) ? this.camera.center() : null;
+    const reachFrom = this.loadVisibleOnly && (Number.isFinite(this.reachM) || flagOn('lazyBuildingTypes')) ? this.camera.center() : null;
     let candidates = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
       !this._failed.has(spec.id) && (!this.loadVisibleOnly || (this._nearby(spec, undefined, view)
-        && (!reachFrom || withinReach(spec.surveyed?.anchor || spec.footprint?.centre, reachFrom, this.reachM, this._radiusM(spec))))));
+        && (!reachFrom || this._specWithinReach(spec, reachFrom)))));
     let beside = 0;
     if (screenRule) {
       const from = this.camera.center();
@@ -1077,12 +1165,20 @@ export class SignatureLandmarks {
         this._sharedAssets.acquire(url, () => loader.loadAsync(url).then(gltf => this._dress(gltf, spec) ?? gltf).then(gltf => this._mergeSharedMaster(this._shade(gltf))))
           .then(gltf => onLoadedTimed({ scene: gltf.scene.clone(true) }), onError);
       } else loader.load(url, gltf => {
-        hitchBegin();
-        let dressing = null;
-        try { dressing = this._dress(gltf, spec); } finally { hitchEnd('landmark-parse', 0, spec.id); }
-        const finishPrep = target => this._inTurns(spec, [() => this._shade(target, spec)], reveal).then(() => onLoadedTimed(target), onError).catch(onError);
-        if (dressing) dressing.then(finishPrep, onError).catch(onError);
-        else finishPrep(gltf);
+        const runDress = () => {
+          if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
+          hitchBegin();
+          let dressing = null;
+          try { dressing = this._dress(gltf, spec); } finally { hitchEnd('landmark-parse', 0, spec.id); }
+          const finishPrep = target => this._inTurns(spec, [() => this._shade(target, spec)], reveal).then(() => onLoadedTimed(target), onError).catch(onError);
+          if (dressing) return dressing.then(finishPrep, onError).catch(onError);
+          return finishPrep(gltf);
+        };
+        if (!reveal && !this._suspended && !(globalThis.__canalUploadCoordinator?.hurried?.() ?? true) && flagOn('gltfPace')) {
+          this._gltfParseChain = (this._gltfParseChain || Promise.resolve()).then(() => this._turn()).then(runDress, runDress);
+        } else {
+          runDress();
+        }
       }, undefined, onError);
     }
   }
@@ -1307,6 +1403,7 @@ export class SignatureLandmarks {
       return;
     }
     this._disposeResources(group);
+    spec?.disposeScene?.();
   }
 
   _disposeResources(group) {
@@ -1555,6 +1652,41 @@ export class SignatureLandmarks {
       changed = true;
     }
     return changed;
+  }
+
+  /** Sliced version of `_separateChunkMesh` for `_inTurns`: yields after `separatePands`, after each vertex attribute remap, and after index/foot finalisation. */
+  _separateChunkMeshSteps(object, api) {
+    const g = object.isMesh ? object.geometry : null, ranges = g?.userData?.pandRanges;
+    if (!ranges || !g.index || g.userData.separated) return [];
+    let sep = null;
+    const getters = ['getX', 'getY', 'getZ', 'getW'], typed = typeof api.compactIndex === 'function';
+    const names = Object.keys(g.attributes);
+    return [
+      () => { sep = api.separatePands(g.index.array, g.attributes.position.count, ranges); },
+      ...names.map(name => () => {
+        const a = g.attributes[name];
+        if (!a || !sep) return;
+        const size = a.itemSize;
+        if (typed && name !== 'position') {
+          const array = a.isInterleavedBufferAttribute ? a.data.array : a.array;
+          const out = api.remapAttribute(array, size, sep.source, a.isInterleavedBufferAttribute ? a.data.stride : size, a.isInterleavedBufferAttribute ? a.offset : 0);
+          g.setAttribute(name, new THREE.BufferAttribute(out, size, a.normalized));
+          return;
+        }
+        const plain = typed && a.array instanceof Float32Array && !a.isInterleavedBufferAttribute;
+        const out = plain ? api.remapAttribute(a.array, size, sep.source) : new Float32Array(sep.source.length * size);
+        if (!plain) for (let v = 0; v < sep.source.length; v++) for (let c = 0; c < size; c++) out[v * size + c] = a[getters[c]](sep.source[v]);
+        g.setAttribute(name, new THREE.BufferAttribute(out, size, false));
+      }),
+      () => {
+        if (!sep) return;
+        remapFoot(g, sep.source);
+        g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
+        if (this._releaseOn()) releaseGeometryOnUpload(g);
+        const owner = typeof api.compactOwner === 'function' ? api.compactOwner(sep.owner) : sep.owner;
+        g.userData.separated = { owner };
+      },
+    ];
   }
 
   /** Gives every pand of a chunk mesh its own vertices, once; { source, owner } per separated vertex, null for a mesh without pands. */
@@ -2102,7 +2234,8 @@ export class SignatureLandmarks {
     if (gltf.scene) {
       prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene);
       if (this._releaseOn() && urlParams(window.location?.search ?? '').get('sharedModelShapes') !== '1') {
-        releaseVertexDataOnUpload(gltf.scene);
+        this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
+        releaseVertexDataOnUpload(gltf.scene, undefined, this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
       }
     }
     return gltf;
@@ -2186,9 +2319,11 @@ export class SignatureLandmarks {
     if (this._batch) return this._batch;
     const t = entry.transform.elements, api = lodApi();
     // Reserve for the aerial resident cap at the mean lod2 size (vertices ~1.6 per triangle after the flat-normal weld).
+    // Touch street-level rides rarely hold more than a handful of lod2 models; start at 24 (grows dynamically if needed).
     const lod2s = Object.values(api.MODEL_LODS || {}).map(e => e.lod2?.triangles).filter(Boolean);
     const mean = lod2s.length ? lod2s.reduce((a, b) => a + b, 0) / lod2s.length : 1000;
-    const cap = 128;
+    const coarseTouch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)')?.matches;
+    const cap = coarseTouch && !flagOn('landmarkBatchFullCap', false) ? 24 : 128;
     this._batch = new LandmarkBatch(THREE, {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],
@@ -2292,7 +2427,14 @@ export class SignatureLandmarks {
   _levelSteps(spec, scene, level, own) {
     if (!scene) return [];
     if (level === 'lod2') return [() => this._prepareLod2(scene)];
-    const steps = [() => this._mergeShared(spec, scene)];
+    const sliceChunkParse = flagOn('chunkParseSlice');
+    const steps = [() => {
+      if (!sliceChunkParse) { this._mergeShared(spec, scene); return undefined; }
+      if (this._mergeSharedFlag === undefined) this._mergeSharedFlag = !!this.sharedFrame && flagOn('landmarkMergeShared');
+      if (!this._mergeSharedFlag || !scene.userData.recipeLook || spec.sharedModel || spec.sceneFactory) return undefined;
+      if (spec.chunkPands && !this._chunkMergeOn()) return undefined;
+      return mergeSiblingsByMaterialSteps(scene, THREE);
+    }];
     if (own) {
       if (flagOn('landmarkShadeSlice')) {
         steps.push(() => prepareFootSteps(THREE, scene), () => preparePanesSteps(THREE, scene));
@@ -2304,7 +2446,11 @@ export class SignatureLandmarks {
     // Every pand its own vertices: done here, not inside the frame that adds the chunk.
     if (spec.chunkPands && this._groundBase && api?.separatePands) steps.push(() => {
       const parts = [];
-      scene.traverse(object => { if (object.isMesh) parts.push(() => { this._separateChunkMesh(object, api); }); });
+      scene.traverse(object => {
+        if (!object.isMesh) return;
+        if (sliceChunkParse) parts.push(() => this._separateChunkMeshSteps(object, api));
+        else parts.push(() => { this._separateChunkMesh(object, api); });
+      });
       return parts;
     });
     return steps;

@@ -237,7 +237,7 @@ export class SharedFrame {
   /** Passes skipped behind a card (diagnostics). */
   coverSkipped = 0;
   get coverPaused(): boolean { return !!this.coverWatch?.covered; }
-  private readonly deferredCompiles: { object: any; pass: FramePass }[] = [];
+  private readonly deferredCompiles: { object: any; pass: FramePass; scene?: any; camera?: any }[] = [];
   /** When the map last showed again after a cover; warm-ups wait a little longer than the first draw's own compiles. */
   private resumedAt = -Infinity;
   private lastDeferredCompile = -Infinity;
@@ -543,13 +543,18 @@ export class SharedFrame {
   }
 
   /**
-   * Compile an object's programs against the shared lights, off the critical frame. Behind a covering card (touch)
-   * the compile waits, and runs one object per warm-up step once the map shows (the vehicles' four, #109).
+   * Compile an object's programs against the shared lights (or an auxiliary HUD scene/camera), off the critical frame.
+   * Behind a covering card (touch) the compile waits, and runs one object per warm-up step once the map shows (#109).
    */
-  compile(object: any, pass: FramePass = 'main'): void {
+  compile(object: any, pass: FramePass = 'main', targetScene: any = this.scene, targetCamera: any = this.camera): void {
     if (!this.renderer) return;
-    if (this.coverPaused) { if (!this.deferredCompiles.some(d => d.object === object && d.pass === pass)) this.deferredCompiles.push({ object, pass }); return; }
-    const run = () => this.renderer.compile(object, this.camera, this.scene);
+    if (this.coverPaused) {
+      if (!this.deferredCompiles.some(d => d.object === object && d.pass === pass && d.scene === targetScene)) {
+        this.deferredCompiles.push({ object, pass, scene: targetScene, camera: targetCamera });
+      }
+      return;
+    }
+    const run = () => this.renderer.compile(object, targetCamera, targetScene);
     try { if (pass === 'overlay') run(); else withDrawTone(this, run); }
     catch (error) { console.warn('Shared frame: could not precompile', error); }
     this.renderer.resetState();
@@ -793,6 +798,9 @@ export class SharedFrame {
    * main-pass triangles (frustum-culled as drawStats). Walks the far participants' trees: call it a few times a second.
    */
   private censusFrustum: any = null;
+  private censusInvMat: any = null;
+  private cachedCensusFrame = -1;
+  private cachedCensus: (FrameCensus & { shadowTriangles: number; shadowDraws: number; shadowHidden: number }) | null = null;
   private statsFrustum: any = null;
   private statsSphere: any = null;
 
@@ -800,12 +808,15 @@ export class SharedFrame {
     this.wrapShadowBudget();
     const main = this.stats.main, overlay = this.stats.overlay;
     if (!main.frames) return null;
+    const fastCensus = !/[?&]fastCensus=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+    if (fastCensus && this.cachedCensusFrame === main.frames && this.cachedCensus) return this.cachedCensus;
     const shadowInMain = this.lastShadow.frame === main.frames - 1;
     const mainTris = main.triangles - (shadowInMain ? this.lastShadow.triangles : 0);
     const mainCalls = main.calls - (shadowInMain ? this.lastShadow.calls : 0);
     const THREE = this.THREE;
     const frustum = (this.censusFrustum ??= new THREE.Frustum()).setFromProjectionMatrix(this.camera.projectionMatrix);
     const eye = this.readEye(), sph = this.eyeScratch!.sph, box = this.eyeScratch!.box;
+    const invMat = (this.censusInvMat ??= new THREE.Matrix4());
     const drawn = new Set(this.lastDrawn.main ?? []);
     let far = 0;
     const count = (object: any): number => {
@@ -826,20 +837,49 @@ export class SharedFrame {
       if (id === 'facades') { root.traverseVisible((o: any) => { if (o.isMesh && isFarLayer(id, o.name || '', null)) far += count(o); }); continue; }
       for (const child of root.children) {
         if (!child.visible) continue;
-        box.setFromObject(child);
-        if (box.isEmpty()) continue;
-        box.getBoundingSphere(sph);
+        if (fastCensus && !child.isBatchedMesh) {
+          const levelKey = child.children?.[0]?.children?.[0]?.id ?? child.children?.length ?? 0;
+          let cached = child.userData?._censusSphere;
+          if (!cached || cached.key !== levelKey) {
+            box.setFromObject(child);
+            if (box.isEmpty()) {
+              (child.userData ??= {})._censusSphere = { key: levelKey, empty: true, local: null };
+              continue;
+            }
+            box.getBoundingSphere(sph);
+            const det = child.matrixWorld.determinant();
+            const local = Math.abs(det) > 1e-30 ? sph.clone().applyMatrix4(invMat.copy(child.matrixWorld).invert()) : null;
+            cached = (child.userData ??= {})._censusSphere = { key: levelKey, empty: false, local };
+          } else if (cached.empty) {
+            continue;
+          } else if (cached.local) {
+            sph.copy(cached.local).applyMatrix4(child.matrixWorld);
+          } else {
+            box.setFromObject(child);
+            if (box.isEmpty()) continue;
+            box.getBoundingSphere(sph);
+          }
+        } else {
+          box.setFromObject(child);
+          if (box.isEmpty()) continue;
+          box.getBoundingSphere(sph);
+        }
         const nearest = Math.max(0, sph.center.distanceTo(eye) - sph.radius);
         if (!isFarLayer(id, child.name || child.type, nearest) || nearest <= FAR_LANDMARK_M) continue;
         child.traverseVisible((o: any) => { far += count(o); });
       }
     }
-    return {
+    const result = {
       triangles: mainTris + this.lastShadow.triangles + overlay.triangles,
       farTriangles: Math.min(far, mainTris),
       draws: mainCalls + this.lastShadow.calls + overlay.calls,
       shadowTriangles: this.lastShadow.triangles, shadowDraws: this.lastShadow.calls, shadowHidden: this.lastShadow.hidden,
     };
+    if (fastCensus) {
+      this.cachedCensusFrame = main.frames;
+      this.cachedCensus = result;
+    }
+    return result;
   }
 
   /** The sun's shadow-map size, or null for the tier's own. */
@@ -944,7 +984,7 @@ export class SharedFrame {
     if (pass === 'main' && this.deferredCompiles.length) {
       // One deferred compile per warm-up step, after the first draw's own compiles.
       const now = performance.now();
-      if (now - this.resumedAt >= RESUME_DEFERRED_COMPILE_MS && now - this.lastDeferredCompile >= PRECOMPILE_STEP_MS) { const next = this.deferredCompiles.shift()!; this.lastDeferredCompile = now; this.compile(next.object, next.pass); }
+      if (now - this.resumedAt >= RESUME_DEFERRED_COMPILE_MS && now - this.lastDeferredCompile >= PRECOMPILE_STEP_MS) { const next = this.deferredCompiles.shift()!; this.lastDeferredCompile = now; this.compile(next.object, next.pass, next.scene, next.camera); }
       if (this.deferredCompiles.length) this.map.triggerRepaint?.();
     }
     const main: Mat4 | undefined = args?.defaultProjectionData?.mainMatrix ?? args;

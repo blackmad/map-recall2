@@ -958,7 +958,41 @@ export class GamePresentationRuntime {
     const backingScale = this.viewport?.backingScale || 1;
     const backingW = this.canvas?.width || Math.round(CANVAS_W * backingScale);
     const backingH = this.canvas?.height || Math.round(CANVAS_H * backingScale);
-    clearCanvas2d(ctx, backingW, backingH, backingScale);
+    const trackedCtx = ctx as CanvasRenderingContext2D & {
+      __canalDirtyHooked?: boolean;
+      __canalDirty?: boolean;
+      __canalClearedW?: number;
+      __canalClearedH?: number;
+    };
+    let skipEmptyClear = true;
+    try { skipEmptyClear = urlParams(globalThis.location?.search ?? '').get('skipEmptyHudClear') !== '0'; } catch { /* default true */ }
+    if (skipEmptyClear && trackedCtx && !trackedCtx.__canalDirtyHooked) {
+      trackedCtx.__canalDirtyHooked = true;
+      trackedCtx.__canalDirty = true;
+      for (const method of ['fillRect', 'strokeRect', 'fill', 'stroke', 'fillText', 'strokeText', 'drawImage', 'putImageData'] as const) {
+        const orig = (trackedCtx as any)[method];
+        if (typeof orig === 'function') {
+          (trackedCtx as any)[method] = function (this: any, ...args: unknown[]) {
+            trackedCtx.__canalDirty = true;
+            return orig.apply(this, args);
+          };
+        }
+      }
+    }
+    if (!skipEmptyClear || trackedCtx.__canalDirty !== false || trackedCtx.__canalClearedW !== backingW || trackedCtx.__canalClearedH !== backingH) {
+      clearCanvas2d(ctx, backingW, backingH, backingScale);
+      if (trackedCtx) {
+        trackedCtx.__canalDirty = false;
+        trackedCtx.__canalClearedW = backingW;
+        trackedCtx.__canalClearedH = backingH;
+      }
+    } else {
+      ctx.setTransform(backingScale, 0, 0, backingScale, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = 'source-over';
+    }
     this.hud.beginFrame?.();
     // Chained stops (chainedRunRuntime.ts): the run's clock, idle end, E key.
     this._runTick();

@@ -534,3 +534,87 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
   }
   return { before, after };
 }
+
+type MergeStep = () => void | readonly MergeStep[];
+
+function collectSiblingMergeGroups(root: any): Map<string, any[]> {
+  const groups = new Map<string, any[]>();
+  const parents = new Map<any, number>();
+  root.traverse((child: any) => {
+    if (!child.isMesh) return;
+    if (child.isInstancedMesh || child.isSkinnedMesh || child.isBatchedMesh || Array.isArray(child.material) || !child.material) return;
+    const g = child.geometry;
+    if (!g?.attributes?.position || g.morphAttributes && Object.keys(g.morphAttributes).length || g.groups?.length || child.children.length) return;
+    if (!parents.has(child.parent)) parents.set(child.parent, parents.size);
+    child.updateMatrix();
+    const key = `${parents.get(child.parent)}|${child.material.uuid}|${child.matrix.elements.join(',')}|${child.castShadow}|${child.receiveShadow}|${child.renderOrder}|${child.visible}|${exactLayoutOf(g)}${g.userData?.liftOnly ? '|liftOnly' : ''}`;
+    let list = groups.get(key);
+    if (!list) groups.set(key, list = []);
+    list.push(child);
+  });
+  return groups;
+}
+
+function mergeOneSiblingGroupSteps(meshes: any[], THREE: any): MergeStep {
+  return () => {
+    if (meshes.length < 2) return;
+    const first = meshes[0].geometry, names = Object.keys(first.attributes), indexed = !!first.getIndex();
+    let vertices = 0, indices = 0;
+    for (const m of meshes) { const n = m.geometry.getAttribute('position').count; vertices += n; indices += indexed ? m.geometry.getIndex().count : n; }
+    const geometry = new THREE.BufferGeometry();
+    const buildAttr = (name: string) => () => {
+      const a = first.getAttribute(name), size = a.itemSize, stored = meshes.map(m => m.geometry.getAttribute(name));
+      const mixed = stored.some(b => b.normalized !== a.normalized || storedArray(b).constructor !== storedArray(a).constructor);
+      const Array_ = mixed ? Float32Array : storedArray(a).constructor;
+      const out = new Array_(vertices * size);
+      let vo = 0;
+      for (const m of meshes) {
+        const src = m.geometry.getAttribute(name), n = src.count;
+        if (mixed) out.set(positionsOf(src), vo * size);
+        else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
+        else {
+          const from = src.data.array, stride = src.data.stride;
+          for (let v = 0, i = src.offset, o = vo * size; v < n; v++, i += stride, o += size) for (let c = 0; c < size; c++) out[o + c] = from[i + c];
+        }
+        vo += n;
+      }
+      geometry.setAttribute(name, new THREE.BufferAttribute(out, size, !mixed && a.normalized));
+    };
+    const finishGroup = () => {
+      const index = vertices > 65535 ? new Uint32Array(indices) : new Uint16Array(indices);
+      let vo = 0, io = 0;
+      for (const m of meshes) {
+        const g = m.geometry, n = g.getAttribute('position').count, idx = g.getIndex();
+        if (idx) { const from = idx.array; for (let i = 0; i < idx.count; i++) index[io + i] = vo + from[i]; }
+        else for (let i = 0; i < n; i++) index[io + i] = vo + i;
+        io += idx ? idx.count : n; vo += n;
+      }
+      geometry.setIndex(new THREE.BufferAttribute(index, 1));
+      const ranges = concatPandRanges(meshes.map(m => ({ ranges: m.geometry.userData?.pandRanges, triangles: (m.geometry.getIndex() ? m.geometry.getIndex().count : m.geometry.getAttribute('position').count) / 3 })));
+      if (ranges) geometry.userData.pandRanges = ranges;
+      if (meshes.every(m => m.geometry.userData?.liftOnly)) geometry.userData.liftOnly = true;
+      const keep = meshes[0];
+      const freed = new Set<any>(meshes.map(m => m.geometry));
+      keep.geometry = geometry;
+      keep.name = `${keep.name} +${meshes.length - 1}`;
+      for (const m of meshes.slice(1)) m.parent?.remove(m);
+      for (const g of freed) g.dispose();
+    };
+    if (vertices > 8000) {
+      return [...names.map(buildAttr), finishGroup];
+    }
+    for (const name of names) buildAttr(name)();
+    finishGroup();
+    return undefined;
+  };
+}
+
+/** Sliced sibling merge for `_inTurns`: yields between material groups and per-attribute copies on large street chunks. */
+export function mergeSiblingsByMaterialSteps(root: any, THREE: any): MergeStep[] {
+  const groups = collectSiblingMergeGroups(root);
+  const steps: MergeStep[] = [];
+  for (const meshes of groups.values()) {
+    if (meshes.length >= 2) steps.push(mergeOneSiblingGroupSteps(meshes, THREE));
+  }
+  return steps;
+}

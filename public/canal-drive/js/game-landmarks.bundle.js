@@ -6260,6 +6260,14 @@ ${register}` : detail,
           );
         };
         const deferredJson = (name) => fetch(url(name)).then((response) => readJson2(response, null)).catch(() => null);
+        const deferredSliceOn = (() => {
+          try {
+            return new URLSearchParams(window.location.search).get("deferredSlice") !== "0";
+          } catch {
+            return true;
+          }
+        })();
+        const nextTurn = () => deferredSliceOn ? new Promise((resolve) => setTimeout(resolve, 0)) : Promise.resolve();
         void Promise.all([
           deferredJson("bridge-register.json"),
           deferredJson("street-knowledge.json"),
@@ -6267,12 +6275,18 @@ ${register}` : detail,
           deferredJson("landmark-buildings.json"),
           deferredJson("click-poi-info.json"),
           deferredJson("street-art.json")
-        ]).then(([bridgeRegister, encyclopedia, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
+        ]).then(async ([bridgeRegister, encyclopedia, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
           if (this._landmarkLoad !== load) return;
           this._clickPoiInfo = new ClickPoiIndex(clickPoiInfo);
+          await nextTurn();
+          if (this._landmarkLoad !== load) return;
           this._streetArt = new StreetArtIndex(streetArt);
+          await nextTurn();
+          if (this._landmarkLoad !== load) return;
           more = { encyclopedia: encyclopedia ?? [], bridges: bridgeRegister?.bridges ?? {} };
           joinKnowledge();
+          await nextTurn();
+          if (this._landmarkLoad !== load) return;
           if (brandedPois) this.vectorMap.setBrandedPois(brandedPois);
           if (landmarkBuildings?.buildings && this.landmarks === landmarks) {
             for (const landmark of landmarks) landmark.buildingIds = manualPoiBuildingIds(landmark.id, [
@@ -6291,8 +6305,12 @@ ${register}` : detail,
           if (this._landmarkLoad !== load || languageNow !== language()) return;
           if (names) {
             origins = originsOfRideNames(names);
+            await nextTurn();
+            if (this._landmarkLoad !== load || languageNow !== language()) return;
             joinKnowledge();
           }
+          await nextTurn();
+          if (this._landmarkLoad !== load || languageNow !== language()) return;
           if (facts) this._facts = buildFactIndex(facts);
           this._rideTextReady = true;
           this._tellWaitingCard();
@@ -6388,12 +6406,27 @@ ${register}` : detail,
         }
       }
       if (!this.player) return;
-      const plaqueHood = plaqueBuurtAt(
-        this.neighborhoods,
-        this.player.x,
-        this.player.y,
-        this._freeRidePlaceAnchors?.(this.player.x, this.player.y) ?? []
-      );
+      const buurtCache = this;
+      if (buurtCache._buurtCacheOn === void 0) {
+        try {
+          buurtCache._buurtCacheOn = new URLSearchParams(window.location.search).get("buurtCache") !== "0";
+        } catch {
+          buurtCache._buurtCacheOn = true;
+        }
+      }
+      const prevBuurt = buurtCache._plaqueBuurtCache;
+      let plaqueHood;
+      if (buurtCache._buurtCacheOn && prevBuurt && prevBuurt.hoods === this.neighborhoods && prevBuurt.free === !!this.freeRide && Math.hypot(this.player.x - prevBuurt.x, this.player.y - prevBuurt.y) < 4.5) {
+        plaqueHood = prevBuurt.value;
+      } else {
+        plaqueHood = plaqueBuurtAt(
+          this.neighborhoods,
+          this.player.x,
+          this.player.y,
+          this._freeRidePlaceAnchors?.(this.player.x, this.player.y) ?? []
+        );
+        buurtCache._plaqueBuurtCache = { x: this.player.x, y: this.player.y, hoods: this.neighborhoods, free: !!this.freeRide, value: plaqueHood };
+      }
       const detectedHood = plaqueHood ? this.neighborhoods.find((area) => area.name === plaqueHood) ?? null : null;
       const transition = CanalRecallNeighborhood.advanceNeighborhood({
         current: this.currentNeighborhood,

@@ -595,6 +595,8 @@ export class GameLandmarkRuntime {
       const deferredJson = <T>(name: string) => fetch(url(name))
         .then(response => readJson<T | null>(response, null))
         .catch(() => null);
+      const deferredSliceOn = (() => { try { return new URLSearchParams(window.location.search).get('deferredSlice') !== '0'; } catch { return true; } })();
+      const nextTurn = () => deferredSliceOn ? new Promise<void>(resolve => setTimeout(resolve, 0)) : Promise.resolve();
       void Promise.all([
         deferredJson<BridgeRegisterFile>('bridge-register.json'),
         deferredJson<StreetKnowledgeEntry[]>('street-knowledge.json'),
@@ -602,13 +604,19 @@ export class GameLandmarkRuntime {
         deferredJson<{ buildings?: Record<string, string[]> }>('landmark-buildings.json'),
         deferredJson<ClickPoiFile>('click-poi-info.json'),
         deferredJson<StreetArtFile>('street-art.json'),
-      ]).then(([bridgeRegister, encyclopedia, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
+      ]).then(async ([bridgeRegister, encyclopedia, brandedPois, landmarkBuildings, clickPoiInfo, streetArt]) => {
         // Another load replaced this one: its own merge will run.
         if (this._landmarkLoad !== load) return;
         this._clickPoiInfo = new ClickPoiIndex(clickPoiInfo);
+        await nextTurn();
+        if (this._landmarkLoad !== load) return;
         this._streetArt = new StreetArtIndex(streetArt);
+        await nextTurn();
+        if (this._landmarkLoad !== load) return;
         more = { encyclopedia: encyclopedia ?? [], bridges: bridgeRegister?.bridges ?? {} };
         joinKnowledge();
+        await nextTurn();
+        if (this._landmarkLoad !== load) return;
         if (brandedPois) this.vectorMap.setBrandedPois(brandedPois);
         // With the resolved file, a landmark it does not list has no building
         // (a tree, a statue) and keeps its dot; without it, the map guesses.
@@ -628,7 +636,9 @@ export class GameLandmarkRuntime {
           deferredJson<RideNames>(rideNamesName(languageNow)), deferredJson<FactsFile>(rideFactsName(languageNow)),
         ]);
         if (this._landmarkLoad !== load || languageNow !== language()) return;
-        if (names) { origins = originsOfRideNames(names); joinKnowledge(); }
+        if (names) { origins = originsOfRideNames(names); await nextTurn(); if (this._landmarkLoad !== load || languageNow !== language()) return; joinKnowledge(); }
+        await nextTurn();
+        if (this._landmarkLoad !== load || languageNow !== language()) return;
         if (facts) this._facts = buildFactIndex(facts);
         this._rideTextReady = true;
         this._tellWaitingCard();
@@ -750,8 +760,23 @@ export class GameLandmarkRuntime {
 
     // The plaque's rule (placeBuurt.ts): the finest buurt holding the rider,
     // or, standing at a Free Ride checklist place, the buurt of its list.
-    const plaqueHood = plaqueBuurtAt(this.neighborhoods, this.player.x, this.player.y,
-      this._freeRidePlaceAnchors?.(this.player.x, this.player.y) ?? []);
+    const buurtCache = (this as unknown as {
+      _plaqueBuurtCache?: { x: number; y: number; hoods: unknown; free: boolean; value: string | null };
+      _buurtCacheOn?: boolean;
+    });
+    if (buurtCache._buurtCacheOn === undefined) {
+      try { buurtCache._buurtCacheOn = new URLSearchParams(window.location.search).get('buurtCache') !== '0'; } catch { buurtCache._buurtCacheOn = true; }
+    }
+    const prevBuurt = buurtCache._plaqueBuurtCache;
+    let plaqueHood: string | null;
+    if (buurtCache._buurtCacheOn && prevBuurt && prevBuurt.hoods === this.neighborhoods && prevBuurt.free === !!this.freeRide
+      && Math.hypot(this.player.x - prevBuurt.x, this.player.y - prevBuurt.y) < 4.5) {
+      plaqueHood = prevBuurt.value;
+    } else {
+      plaqueHood = plaqueBuurtAt(this.neighborhoods, this.player.x, this.player.y,
+        this._freeRidePlaceAnchors?.(this.player.x, this.player.y) ?? []);
+      buurtCache._plaqueBuurtCache = { x: this.player.x, y: this.player.y, hoods: this.neighborhoods, free: !!this.freeRide, value: plaqueHood };
+    }
     const detectedHood = plaqueHood ? this.neighborhoods.find(area => area.name === plaqueHood) ?? null : null;
     const transition = CanalRecallNeighborhood.advanceNeighborhood({
       current: this.currentNeighborhood,
