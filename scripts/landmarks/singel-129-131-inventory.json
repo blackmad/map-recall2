@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-129-131",
+ "pand": "0363100012180268",
+ "brief": "scripts/landmarks/singel-129-131-brief.md",
+ "signature": [
+  "door-129"
+ ],
+ "walls": [
+  {
+   "tag": "w01-201",
+   "bearing": 201,
+   "lengthM": 8.7,
+   "centre": [
+    4.8905185,
+    52.375124
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-303",
+   "bearing": 303,
+   "lengthM": 7.4,
+   "centre": [
+    4.890488,
+    52.375166
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00369",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "door-129",
+     "kind": "other",
+     "where": "129: dark red door in a grey foot, white casements above",
+     "approxSizeM": [
+      1.0,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001464",
+     "how": "leafDoor"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

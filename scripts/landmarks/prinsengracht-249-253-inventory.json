@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-249-253",
+ "pand": "0363100012169061",
+ "brief": "scripts/landmarks/prinsengracht-249-253-brief.md",
+ "signature": [
+  "p249-dormer",
+  "p251-doors",
+  "p253-pui"
+ ],
+ "walls": [
+  {
+   "tag": "w01-30",
+   "bearing": 30,
+   "lengthM": 23,
+   "centre": [
+    4.884419,
+    52.3755195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-210",
+   "bearing": 210,
+   "lengthM": 18.7,
+   "centre": [
+    4.8843915,
+    52.375529
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-29",
+   "bearing": 29,
+   "lengthM": 12.6,
+   "centre": [
+    4.884394,
+    52.3755865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-209",
+   "bearing": 209,
+   "lengthM": 11.8,
+   "centre": [
+    4.8843885,
+    52.3755885
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-29",
+   "bearing": 29,
+   "lengthM": 6,
+   "centre": [
+    4.8844905,
+    52.375521
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-300",
+   "bearing": 300,
+   "lengthM": 5.8,
+   "centre": [
+    4.884334,
+    52.3756365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_03195",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p249-dormer",
+     "kind": "other",
+     "where": "249: dormer under a pediment behind the lijst",
+     "approxSizeM": [
+      2.0,
+      2.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000303",
+     "how": "slab, poly"
+    },
+    {
+     "id": "p251-doors",
+     "kind": "other",
+     "where": "251: two doors in one white case under the moulding",
+     "approxSizeM": [
+      2.1,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000303",
+     "how": "slab"
+    },
+    {
+     "id": "p253-pui",
+     "kind": "other",
+     "where": "253: white pui with a door between tall windows",
+     "approxSizeM": [
+      4.8,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000303",
+     "how": "puiPosts"
+    }
+   ]
+  },
+  {
+   "tag": "w07-300",
+   "bearing": 300,
+   "lengthM": 5.6,
+   "centre": [
+    4.8842925,
+    52.375592
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-210",
+   "bearing": 210,
+   "lengthM": 5.2,
+   "centre": [
+    4.884537,
+    52.3755375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-121",
+   "bearing": 121,
+   "lengthM": 4.8,
+   "centre": [
+    4.884548,
+    52.3754505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

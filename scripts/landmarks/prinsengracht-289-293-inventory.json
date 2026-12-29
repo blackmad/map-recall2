@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-289-293",
+ "pand": "0363100012164997",
+ "brief": "scripts/landmarks/prinsengracht-289-293-brief.md",
+ "signature": [
+  "k289-gable",
+  "k291-bow",
+  "k293-bay"
+ ],
+ "walls": [
+  {
+   "tag": "w01-274",
+   "bearing": 274,
+   "lengthM": 17.6,
+   "centre": [
+    4.883365,
+    52.373699
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02890",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k289-gable",
+     "kind": "crest",
+     "where": "289: tall neck gable between carved white wings",
+     "approxSizeM": [
+      6.2,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000578",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k289-rails",
+     "kind": "other",
+     "where": "289: french balcony rails on the first floor",
+     "approxSizeM": [
+      1.3,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001178_pano_0001_001317",
+     "how": "windowRail"
+    },
+    {
+     "id": "k291-bow",
+     "kind": "other",
+     "where": "291: bow window two storeys high under a stepped cornice",
+     "approxSizeM": [
+      2.5,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000578",
+     "how": "cantedBayOn, three-sided"
+    },
+    {
+     "id": "k291-tower",
+     "kind": "crest",
+     "where": "291: tower bay with hoist and end blocks",
+     "approxSizeM": [
+      2.2,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000578",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "k291-shop",
+     "kind": "other",
+     "where": "291: arched shop window with maroon doors",
+     "approxSizeM": [
+      3,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001178_pano_0001_001317",
+     "how": "windows, slabs"
+    },
+    {
+     "id": "k293-bay",
+     "kind": "other",
+     "where": "293: white wooden bay with a balcony on it",
+     "approxSizeM": [
+      2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000578",
+     "how": "oriel, windowRail"
+    },
+    {
+     "id": "k293-dormer",
+     "kind": "crest",
+     "where": "293: hoist dormer on the hipped roof",
+     "approxSizeM": [
+      1.8,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000578",
+     "how": "slabs, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-4",
+   "bearing": 4,
+   "lengthM": 5.7,
+   "centre": [
+    4.8839335,
+    52.3739075
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001549_pano_0000_000789",
+   "capturedAt": "2020-01-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "w21-gable",
+     "kind": "crest",
+     "where": "Westermarkt 21: small neck gable with scrolled wings",
+     "approxSizeM": [
+      5.5,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001549_pano_0000_000789",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "w21-sign",
+     "kind": "sign",
+     "where": "Westermarkt 21: supermarket name over the door",
+     "approxSizeM": [
+      2.8,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001549_pano_0000_000789",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's name; belongs to the live shop layer"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

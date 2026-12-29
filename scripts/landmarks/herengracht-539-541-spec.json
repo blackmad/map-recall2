@@ -1,0 +1,33 @@
+{
+ "id": "herengracht-539-541",
+ "name": "Herengracht 539-541",
+ "heightMetres": 18.0,
+ "galleryView": {
+  "yawDeg": 167,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012169154 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012169154 Herengracht 539-541",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8f8678",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#83604f",
+  "sandstone": "#a59b8a"
+ },
+ "attribution": {
+  "title": "Herengracht 539-541",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  13
+ ]
+}

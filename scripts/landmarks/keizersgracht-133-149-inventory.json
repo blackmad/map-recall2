@@ -1,0 +1,233 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-133-149",
+ "pand": "0363100012167647",
+ "brief": "scripts/landmarks/keizersgracht-133-149-brief.md",
+ "signature": [
+  "gable-133",
+  "gable-141",
+  "crowns-137"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 19.8,
+   "centre": [
+    4.886744,
+    52.3757795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01679",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-133",
+     "kind": "crest",
+     "where": "133: stepped gable, pedimented neck, cushion arches",
+     "approxSizeM": [
+      8.6,
+      6.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000249",
+     "how": "step gable, temple, arches"
+    },
+    {
+     "id": "gable-141",
+     "kind": "crest",
+     "where": "141: stepped gable between two balustrades",
+     "approxSizeM": [
+      8.6,
+      7.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000489",
+     "how": "step gable, slab"
+    },
+    {
+     "id": "crowns-137",
+     "kind": "crest",
+     "where": "137 and 139: two scrolled crowns with a round-headed loft light",
+     "approxSizeM": [
+      11.6,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000490",
+     "how": "poly, lumps"
+    },
+    {
+     "id": "arms-135",
+     "kind": "crest",
+     "where": "135: balustrade and arms",
+     "approxSizeM": [
+      5.4,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001979_pano_0001_000491",
+     "how": "cityArms, slab: the shield's own devices are not legible"
+    }
+   ]
+  },
+  {
+   "tag": "w02-30",
+   "bearing": 30,
+   "lengthM": 17.5,
+   "centre": [
+    4.8870232,
+    52.3759464
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-121",
+   "bearing": 121,
+   "lengthM": 16.5,
+   "centre": [
+    4.8870349,
+    52.375584
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-30",
+   "bearing": 30,
+   "lengthM": 14.2,
+   "centre": [
+    4.8872109,
+    52.3758605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-30",
+   "bearing": 30,
+   "lengthM": 12.8,
+   "centre": [
+    4.8870851,
+    52.3757191
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-299",
+   "bearing": 299,
+   "lengthM": 11.8,
+   "centre": [
+    4.8868721,
+    52.3759192
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-209",
+   "bearing": 209,
+   "lengthM": 11,
+   "centre": [
+    4.8870975,
+    52.37575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-300",
+   "bearing": 300,
+   "lengthM": 7.7,
+   "centre": [
+    4.886615,
+    52.375638
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-120",
+   "bearing": 120,
+   "lengthM": 7,
+   "centre": [
+    4.887236,
+    52.3758002
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w10-121",
+   "bearing": 121,
+   "lengthM": 4.9,
+   "centre": [
+    4.8871862,
+    52.3757451
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w11-300",
+   "bearing": 300,
+   "lengthM": 4.2,
+   "centre": [
+    4.8866425,
+    52.3756905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

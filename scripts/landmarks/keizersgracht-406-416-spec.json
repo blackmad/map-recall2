@@ -1,0 +1,39 @@
+{
+ "id": "keizersgracht-406-416",
+ "name": "Keizersgracht 406-416",
+ "heightMetres": 18,
+ "galleryView": {
+  "yawDeg": 95,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012169439 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012169439 Keizersgracht 416; 0363100012174955 Keizersgracht 414; 0363100012174956 Keizersgracht 412; 0363100012173545 Keizersgracht 410; 0363100012173543 Keizersgracht 408; 0363100012173544 Keizersgracht 406",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "bronze": "#433d3a",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#86665a",
+  "ochre": "#75594c",
+  "red": "#a8713a"
+ },
+ "attribution": {
+  "title": "Keizersgracht 406-416",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  3,
+  4,
+  180,
+  274,
+  275
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "prinsengracht-284-288",
+ "name": "Prinsengracht 284-288",
+ "heightMetres": 18.3,
+ "galleryView": {
+  "yawDeg": 94,
+  "pitchDeg": 10
+ },
+ "bagYear": 1920,
+ "surveyedSource": "BAG pand 0363100012173885 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012173885 Prinsengracht 284-288",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#5b5f63",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "greyBrick": "#8c5a49",
+  "bronze": "#4f443f",
+  "blue": "#3d5450"
+ },
+ "attribution": {
+  "title": "Prinsengracht 284-288",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  152,
+  152,
+  242
+ ]
+}

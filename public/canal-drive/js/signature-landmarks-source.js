@@ -32,7 +32,7 @@ import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlot
 import { arrivalPlan } from '../../../src/canalRecall/landmarks/arrivalPlan.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
 import { buildPickBvhs, nearestVisibleHit } from '../../../src/canalRecall/landmarks/pickBvh.ts';
-import { anchorDistanceM, coolingDown, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
+import { anchorDistanceM, coolingDown, landmarkLowReachM, modelReachM, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
 import { levelGpuBytes } from '../../../src/canalRecall/landmarks/residentBytes.ts';
 import { popFadeFlag } from '../../../src/canalRecall/engine/popFade.ts';
 // Lane P3 (#328, `?landmarkDissolve`): a level swap dissolves (screen-door, complementary) instead of switching in one frame.
@@ -813,13 +813,17 @@ export class SignatureLandmarks {
     return collection;
   }
 
+  /** How far from the view's centre this model loads: low buildings from nearer by (landmarks/landmarkResidency.ts). */
+  _reachM(spec) { return modelReachM(spec.heightMetres, this.reachM, this._lowReach ?? Infinity); }
+  /** From the air, where nothing hides the rows further off, low buildings keep the full reach. Once a walk. */
+  _setLowReach() { this._lowReach = this._aerialNow() ? Infinity : this._lowReachAsked ??= landmarkLowReachM(window.location?.search ?? ''); }
   /** A model's half-diagonal, metres (what `_nearby` pads the view by). */
   _radiusM(spec) {
     if (spec.areaRadiusM != null && flagOn('lazyBuildingTypes')) return spec.areaRadiusM;
     return Math.hypot(spec.footprint?.lengthMetres || 0, spec.footprint?.widthMetres || 0) / 2;
   }
 
-  _specWithinReach(spec, centre, reachOverrideM = this.reachM) {
+  _specWithinReach(spec, centre, reachOverrideM = this._reachM(spec)) {
     if (spec.minInstanceDistM && flagOn('lazyBuildingTypes')) {
       const btLim = spec.btCullM || 750;
       const cap = Number.isFinite(reachOverrideM) ? Math.min(reachOverrideM, btLim) : btLim;
@@ -903,7 +907,8 @@ export class SignatureLandmarks {
     const ahead = !(window.__canalRecallLandmarkCooldown === false || (this._cooldownUrl ??= landmarkCooldownMs(window.location.search)) === 0);
     const heading = this.camera.bearing() * Math.PI / 180, fx = Math.sin(heading), fy = Math.cos(heading);
     // Lane P2 (#325, `?popFade`): kept while within 1.25 x the reach, and never given back in its first 10 s.
-    const hysteresis = this._popFade ??= popFadeFlag(), keepReach = keepReachM(this.reachM, hysteresis);
+    this._setLowReach();
+    const hysteresis = this._popFade ??= popFadeFlag();
     const screenRule = this.screenNearM !== null && !this._aerialNow();
     const models = this._entries.map(entry => {
       const anchor = entry.placement?.anchor || entry.spec.surveyed?.anchor || entry.spec.footprint?.centre;
@@ -915,7 +920,7 @@ export class SignatureLandmarks {
         behind: ahead && !!anchor && ((anchor[0] - center.lng) * cos * fx + (anchor[1] - center.lat) * fy) < 0,
         inView: !anchor || (lazyBt
           ? entry.spec.minInstanceDistM(center) <= (entry.spec.btCullM || 750) + 200
-          : (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReach, this._radiusM(entry.spec))
+          : (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReachM(this._reachM(entry.spec), hysteresis), this._radiusM(entry.spec))
             && (!screenRule || this._screenWanted(entry.spec, anchor, center, LANDMARK_SCREEN_KEEP_MARGIN)))),
         // Procedural building types rebuild a whole instanced scene unless lazyBuildingTypes disposes them far out; a level swap in flight owns its entry.
         evictable: !!anchor && (!entry.spec.sceneFactory || lazyBt) && !entry.levelLoading && !highlighted && pastMinDwell(this._arrivedAt?.get(entry.spec.id), now, hysteresis),
@@ -968,12 +973,13 @@ export class SignatureLandmarks {
       if (this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id)) continue;
       const anchor = spec.surveyed?.anchor || spec.footprint?.centre, radius = this._radiusM(spec);
       let s = outsideSlack(view, anchor, radius);
+      const specReach = this._reachM(spec);
       if (centre && spec.minInstanceDistM && lazyBt) {
         const btLim = spec.btCullM || 750;
-        const cap = reach != null ? Math.min(reach, btLim) : btLim;
+        const cap = Number.isFinite(specReach) ? Math.min(specReach, btLim) : btLim;
         s = Math.max(s, (spec.minInstanceDistM(centre) - cap) / 111_320);
-      } else if (centre && reach != null && anchor) {
-        s = Math.max(s, (anchorDistanceM(anchor, centre) - radius - reach) / 111_320);
+      } else if (centre && Number.isFinite(specReach) && anchor) {
+        s = Math.max(s, (anchorDistanceM(anchor, centre) - radius - specReach) / 111_320);
       }
       if (s < slack) slack = s;
     }
@@ -1028,6 +1034,7 @@ export class SignatureLandmarks {
     if (this.loadVisibleOnly && this.camera.zoom() < this.minLoadZoom) return;
     // One view for the whole list (the camera cannot move inside this loop).
     const view = this.loadVisibleOnly ? this._viewBounds() : null;
+    this._setLowReach();
     // The request gate (#129): the last walk found nothing to load, nothing it read has changed since, and the view's
     // edges have moved less than half the margin of the nearest loadable model outside it, so this walk would find
     // nothing too. A walk ran on every frame that moved the view, ~0.8 s a minute at 4x.

@@ -2,7 +2,8 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {local, extrude, frame, onWall, tris, win, type Kit, type V2, type Col} from './church-kit';
 import {slab, put, letters, ringSlab, type Frame} from './nearbar-kit';
-import {neckGable, clawOutline, type NeckGableSpec} from './neck-gable';
+import {neckGable, type NeckGableSpec} from './neck-gable';
+import {carvedClaws} from './canal-gables';
 import source from './odeon-singel-footprints.json';
 
 /**
@@ -100,11 +101,9 @@ export function buildOdeonSingel(_w: number, _d: number, b: BuildingTools) {
     S(t, SHOULDER, 0.4, 0.22, 0.12, 'stone');
     P(sphere(0.2, 1, 1.1, 1, 8, 6), t, SHOULDER + 0.42, 0.06, 'stone');
   }
-  // carved scrolls and leaves along each claw (the claws' foliage, simplified): knobs on the rim and a large volute high
-  // on the claw against the neck
+  // the claws' carved foliage along their rims, and a large volute high on each claw against the neck
+  carvedClaws(k, F, GABLE, {size: 0.85, festoon: 0});
   for (const side of [-1, 1] as const) {
-    const curve = clawOutline(GABLE, side, 8).filter(p => p[1] > SHOULDER + 0.3);
-    for (const i of [1, 3, 5]) { const p = curve[i]; if (p) P(sphere(0.17, 1.2, 1, 0.7), p[0], p[1] - 0.05, 0.08, 'stone'); }
     const vt = GABLE.axis + side * (GABLE.neckHalf + 0.35);
     ringSlab(k, F, vt, 21.0, 0.1, 0.32, 0.18, 'stone', 0.04, 12);
     P(sphere(0.12, 1, 1, 0.6), vt, 21.0, 0.1, 'stone');

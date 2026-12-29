@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-351-355",
+ "pand": "0363100012172409",
+ "brief": "scripts/landmarks/keizersgracht-351-355-brief.md",
+ "signature": [
+  "k353-gable",
+  "k355-bay"
+ ],
+ "walls": [
+  {
+   "tag": "w01-274",
+   "bearing": 274,
+   "lengthM": 13,
+   "centre": [
+    4.8849145,
+    52.3689835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01897",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k353-gable",
+     "kind": "crest",
+     "where": "353: white neck gable with red loft shutters and vases",
+     "approxSizeM": [
+      4.6,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002990_pano_0008_000108",
+     "how": "scrollNeckGable, crest"
+    },
+    {
+     "id": "k355-bay",
+     "kind": "other",
+     "where": "355: two-storey wooden bay on a moulded foot",
+     "approxSizeM": [
+      3.7,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002990_pano_0008_000108",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "k353-crown",
+     "kind": "sculpture",
+     "where": "353: gilt crown over the middle window",
+     "approxSizeM": [
+      0.5,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000166",
+     "how": "lumps"
+    }
+   ]
+  },
+  {
+   "tag": "w02-184",
+   "bearing": 184,
+   "lengthM": 6,
+   "centre": [
+    4.885139,
+    52.3689945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-4",
+   "bearing": 4,
+   "lengthM": 5.5,
+   "centre": [
+    4.885134,
+    52.3689945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-90",
+   "bearing": 90,
+   "lengthM": 4.7,
+   "centre": [
+    4.885045,
+    52.368997
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

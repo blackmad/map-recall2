@@ -1,0 +1,36 @@
+{
+ "id": "keizersgracht-328-332",
+ "name": "Keizersgracht 328-332",
+ "heightMetres": 18.6,
+ "galleryView": {
+  "yawDeg": 94,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012174400 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012174400 Keizersgracht 328; 0363100012174399 Keizersgracht 330; 0363100012253891 Keizersgracht 332",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "greyBrick": "#4b4543",
+  "bronze": "#81645a",
+  "ochre": "#c9c0ae",
+  "blue": "#28354a"
+ },
+ "attribution": {
+  "title": "Keizersgracht 328-332",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  273
+ ]
+}

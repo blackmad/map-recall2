@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Smoothness and smaller memory on the iPhone (2026-12-29)
+
+Measured on David's iPhone 16 Pro over Cloudflare Pages (`/phone-test`, paired before/after rides on the same build), and against the 2 GB page-process limit:
+
+- **Saddle (`cam=fps`):** 34.3 to 39.3 frames/s (+14.6 %; 54.3 frames/s, 1 pause once warmed), pauses in 25 s 27.0 to 14.5 (−46 %), 95th-percentile frame 75.5 to 57.0 ms, own work 9 / 34 ms (46 ms on 28 Dec) to 7.5 / 20.5 ms.
+- **From above (`view=north`):** 39.6 to 43.2 frames/s (+9.0 %; 51.4 frames/s in X-ray), pauses 8.0 to 6.5 (13 on 28 Dec), longest pause 407 to 215 ms, own work 9 / 16.5 ms. 62 of 62 phone rides finished without a crash, including two five-minute soaks.
+- **Memory freed after upload (3D CPU geometry 100.9 to 34.0 MB, −66 %; 2D HUD −20.1 MB; market sign −10.4 MB):** `#gameCanvas` caps its 2D pixel ratio at 2 (`?hudDprCap=0` restores 3×); street chunks, trees, street icons, procedural building types and shared GLB masters drop their CPU vertex/index arrays once uploaded (`?releaseChunkCpu=0`, `?releaseTreeCpu=0`, `?releaseIconCpu=0`, `?releaseTypeCpu=0`, `?releaseSharedCpu=0`), and rebuild or reload cleanly on `webglcontextrestored`; procedural building types load and dispose lazily within 750 m (`?lazyBuildingTypes=0`); `markets/sign-top` is half-size on touch; `IdleClearanceList` (`engine/idleClearance.ts`) keeps active clearances in a flat typed array instead of ~275,000 objects (`?compactClearances=0`); startup vehicle GLBs are meshopt-compressed.
+- **Shaders and shadows:** `StreetIconLayer`, `BikeHudLayer` and screen-door dissolve variants precompile through `SharedFrame.compileAsync` (`?prewarmIcons=0`, `?prewarmDissolve=0`, `perf:quick` `linksInFrame` 30 to 1); `warmKey` distinguishes `color.itemSize` (`USE_COLOR` vs `USE_COLOR_ALPHA`), normals, UVs and tangents; shadow maps skip off-cascade tiles and cap casters to 150 m horizontal on touch (`?shadowTileCull=0`, `?shadowCasterM=0`).
+- **Arrivals and time-slicing:** `preparePanes` uses flat typed arrays instead of ~20,000 short-lived objects and `Set`s per large GLB (removing a 161 ms GC pause on `byzantium.glb`); `sinkFootSteps`, `prepareFootSteps`, `preparePanesSteps`, `mergeSiblingsByMaterialSteps`, `_dress`, `_texCapPrepare` and street-chunk installs yield to the frame budget (`?chunkInstallSlice=0`); touch `LandmarkBatch` reserves 72 slots up front (~1.2 MB) so mid-ride `BatchedMesh.optimize()` stalls do not fire, and `LevelDissolves.step` finishes at most one dissolve a frame (`?paceDissolveEnd=0`); `installHurried` expires 300 ms after reveal (`?expireHurried=0`), and street-level ground bases slice instead of building synchronously (`?sliceGroundBase=0`); off-screen rear landmarks past 100 m wait on touch (`?rearLandmarkCull=0`).
+- **Per-frame work:** `_syncRideHud` measures card width before writing to the store and only when words or viewport width change, avoiding a 57 ms forced layout reflow (`?fastHudMeasure=0`); `LabelOcclusion` unifies its 300 m / 600 m radius across `drawLabels`, `pinSightBlocked` and prewarm so pin checks do not re-index 3,000 footprints mid-frame, and time-slices rebuilds (`?sliceLabelIndex=0`); `threeBuildingsBrowser` gates `setDetailCentre` at 1.5 m, defers non-hurried regroups, batches `dropChunk` refreshes, tracks roof ownership by dirty flag and diffs `setHidden` incrementally (`?fastDetailRegroup=0`); `buildingTilesBrowser.followCamera` gates ring-signature rebuilds (`?fastCityFollow=0`); `wayOnRiderLevel` caches per frame across sub-steps (`?fastRiderLevel=0`) and touch caps catch-up physics sub-steps at 4 (`?touchSubstepsCap=0`); trees and street furniture throttle `moveend` walks to 10 Hz (`?throttleTreeMove=0`); free-ride landmark/bridge lookups use maps and cached land anchors (`?fastFreeRide=0`); pyramidal roofs mark `_mergeDirty` only when visibility changes.
+
 ## The night's browser tests, third round (2026-12-28)
 
 126 were red on 28 December, 106 of the night before were green again. What was wrong in the game, and is not now:
@@ -17,6 +28,97 @@ What was wrong in the tests: most looked for houses in `tb.chunks` only, for car
 - A phone's hint to set off is a card like the others: no name is placed under it. A test that needs a name mid-screen turns the hint off first.
 - `pixelSpecs.ts` also counts `startScreencast` and `captureScreenshot` as pictures: the sky tests compared empty frames at night.
 - A local run "without drawing" needs `NO_DRAW=1` on the **server** (`server.ts` serves `no-draw.js`), not only on Playwright.
+
+## Low hand-made buildings load from 400 m, and the 338 canal houses ride level (2026-12-28)
+
+- **Why:** on David's Mac the 338 canal houses gave more frames over 25 ms than main in six of six pairs of rides (561 against 498 a minute). They were not heavy one by one: nearly every model arrived
+  between 500 and 1000 m, and the slow frames went up with the time spent reading arrivals.
+- **Tried, no gain:** `?landmarkScreen=1` on a desktop, the phone rule that leaves models beside the picture unloaded (three pairs).
+- **Now** a building up to 22 m high loads from 400 m (`modelReachM`, landmarkResidency.ts); towers, tall offices, models of unknown height and every view from the air keep the full reach.
+  `?landmarkLowReach=0` is the old way. Two long canal views with and without it show no difference.
+- **Measured** with 600 m, three pairs on the Mac against main 14c2367bb: over 25 ms 395 against 407 a minute, over 34 ms 40 against 57, mean frame 16.91 against 17.17 ms. Main there did not have PR 893 yet.
+- **Phone-sized Chromium,** before the shorter reach: 3 MB more graphics, equal peaks.
+- **400 m, not 600,** since the full check: the view at the Westerkerk (`perf:quick`) drew 8 % more than its record with 600 m and 3 % more with 400 m. A row is about 30 pixels high there.
+- **Doors.** The full check found 394 flat black doorways and cellar openings in 88 of the new models. `leafDoor` (canal-house.ts) had panels in the leaf's own black, which nobody could see; they are a shade
+  lighter now, and `dressFlatDoors.ts` gives the rest panels, glass or bars after a look at the photos.
+- **Shops** named from the photos: Tertius (Prinsengracht 266), Driessen & Rappange (259), Most Wanted (Keizersgracht 471). The front of Prinsengracht 270, whose shop no photo names, is plain glass.
+- **A second street front gets its cornice only on a wall of its own** (`withStreetEnds`, roofMesh.ts): with several saddles behind one wide wall the cut took it off again and left the edge bare (0363100012175917).
+- **Barbizon Palace:** the name stood 2 cm before its blue board and flickered; it stands 4.5 cm before it now (3.1 to 0.3 m2).
+
+## Hand-made buildings are one draw again (2026-12-25)
+
+Eight rides on David's Mac (Prinsengracht and Keizersgracht, 3.3 km) with and without the 338 new houses below: 984 against 634 frames a minute
+over 25 ms. In the profile no single part stood out; the draw count did.
+
+- Cause, older than the houses: `sinkFoot` (`modelFoot.ts`) writes the positions of the walls it lowers as Float32 and leaves the other parts
+  16-bit. `mergeSiblingsByMaterial` (`landmarkBatch.ts`) joins only equal layouts, so nearly every hand-made building in the city cost two draws
+  of one material instead of one.
+- Now positions that read as floats join whatever they are stored in; the joined mesh is Float32, the same numbers the shader read before.
+- Five shops that went live the same day through panes in the old models (Keizersgracht 449, 453 and 502, Singel 486, Rozengracht 1) have a cut
+  bay in the rebuilt ones. Rozengracht 1 took its black front of 2025 (African Black Star; the glass runs up to 2.8 m, the older photo's awning hid it).
+- Prinsengracht 662 and 1051 got a bay too. Eight offices on record in these rows (`canal-offices-20261226` in `shopNoteFixes.ts`) have no shop window
+  on the newest usable street photo and count as no shop. Hotels and restaurants without one stay on record. `check:hidden-shops`: 529 of 530.
+- Draws in two canal views with the new houses: 333 to 308 (Prinsengracht) and 291 to 254 (Keizersgracht); without the new houses and without this
+  they were 304 and 245. Graphics memory 1 to 4 MB up.
+
+## 338 more canal buildings, 100 models (2026-12-25)
+
+The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
+
+- One outline behind several old fronts (Herengracht 574-584, Keizersgracht 341-343) is cut into one ring per house at the party line; every ring gets
+  the outline's surfaces.
+- A porch, stoop or shallow jog that the map draws as house: `onOnePlane` (`canal-house.ts`) lays the front's corners on the line the photo shows
+  (Prinsengracht 580 stood 1.1 m forward on the map because of its stoop).
+- Bays come from the shared `cantedBayOn` (Keizersgracht 355, Herengracht 357); wall ornaments the photos show are drawn: the red deer of
+  Prinsengracht 357, the gilt crown of Keizersgracht 353, ANNO 1683 on Herengracht 219.
+- Prinsengracht 681-693, De Zeven Provincien, is one gable design drawn seven times from a table (`SIX` in the builder): only the wall, panes, door side and
+  province name differ. The small parts all rows share (sills, casings, door cases, straight steps) are `rowParts` in `canal-house.ts`.
+- Beursstraat 3 and 5 stand between two streets: low halves on the Beursstraat, tall halves on the Warmoesstraat (68 and 70), each front from its own
+  photo. An outline between two streets is cut at mid depth, one ring per front.
+- Four older models whose gables were flat cut-outs (Cromhouthuizen, Odeon, Waldorf Astoria, Barbizon Palace) have carved claws now: `carvedClaws` in
+  `canal-gables.ts`. The Waldorf's two hoist dormers got their round tops. Letters of the sign font no longer count as an untagged wall in `audit:glb`.
+- Shops in these rows are live: David said yes to live shop fronts in rebuilt rows on the four main canals (card, 2026-12-23). The window is a
+  `retailBay` in the house's `wins`, the model writes `<id>-retail-bays.json` and stands in `scripts/retail-bays/allow.json`. First eight rows:
+  Prinsengracht 176-182, 260-270, 284-288 and 290-294, Keizersgracht 467-471, Singel 367-373, 413-419 and 426-428.
+- Twelve rows built before that yes got the same treatment: 30 shop windows (Singel 238-240, 381-385, 387-401, 390-408 and 480-500, Prinsengracht 186-192,
+  255-261, 375-411 and 646-652, Keizersgracht 431-453 and 486-506, Herengracht 441-453).
+- David, 25 December, on the Raadhuisstraat corner of Herengracht 211: "Looks bad and maybe lost a window?" Right: two of its three carved lights and the
+  street door (no. 26) were missing, and the ivy was a flat sheet. The clear photo is of November 2016; the ivy only reached that far in December 2024, so
+  it is left out. Every front of the 338 houses was then laid beside its street photo (180 pairs) and the tenants on record were counted against the
+  models' live bays: 40 were hidden. 24 had a real shop or cafe window in the photo and are live now (Cafe de Prins, Duijn, Greenwoods, Lovers, the Albert
+  Heijn at Westermarkt 21, Village Bagels ...); the other 16 are mostly offices and hotels behind ordinary house windows. A window up a stoop and a front of small
+  panes get a bay too, the bars drawn over it (`lattice` in the Prinsengracht 120-124 builder). A live bay must be over 1.8 m high (`safeguard.ts`):
+  the low shop windows of Prinsengracht 260 and Singel 371 and 408 are drawn some 0.3 to 0.5 m taller than they are.
+- Two causes of the same look, found on Prinsengracht 122: `registerBay` (hand-block-kit) dropped a bay's `door: false`, `glass` and `pavementM`, so a
+  window beside its own street door drew a second door; and a name too long for the letters of a shop front took its whole sign away: 75 of the 352 signs that
+  hang in a model's own sign place. Such a name is now lettered whole in small print, caps of 10 cm at least (`small` in `signBay.ts`): about 48
+  names came back, 20 are too long for windows of 1 to 2 m.
+- The same pass found windows drawn as pale panels (Keizersgracht 385, Herengracht 487: curtains and roller shutters on the photo), blind windows drawn
+  as a stuck-on patch (Singel 426, Herengracht 561: now a niche), and Keizersgracht 598-602 yellow-brown because its colour stood under `bronze` in the
+  catalogue while the builder used `ochre`. The cream panels on Prinsengracht 294 are real; they have their pressed scrolls now, and the shop its striped blinds.
+- The street before a house can stand a metre over the ground 3DBAG gives it (Singel 426, beside a bridge). Heights then come from the street car, whose
+  camera is 2.44 m over the pavement; the boat and the car across the water count from the map's ground.
+- Window bars are 3 cm (3.5 at most) in every sash or gable light of six panes or more: `paneKinds` in `canal-house.ts`, from David's note on heavy fronts of
+  25 December. The older rows built with `canalRow` got them too.
+- Weight: a slab is a whole box, so pilasters and bands carried faces that look into the wall. `withoutBacks` leaves those off (about 5 % a model). The 100
+  models are 14.0 MB, 140 KB and 9,700 triangles on average (41 KB a building); the largest is Prinsengracht 677-693, 415 KB.
+- Glass in lofts, attics and step gables stands in a cut opening now (`litBox`, `cut` on a step gable) instead of on the wall.
+- A corner house needs its second street: Prinsengracht 294 has its Berenstraat side with three balconies, Herengracht 211 its long side on the Raadhuisstraat. The backs of Herengracht 434-446 have plain sashes that no photo shows. `check:blank-walls` found all three.
+- Another lane had built Herengracht 205 and 293-297 in the meantime; these versions replace them. Its Keizersgracht 281 (Wolvenstraat 32, with a live shop) stays.
+- 3DBAG has no Prinsengracht 180. Its body is the BAG outline as a flat block and the row's own shell in front (`sources` in the footprints file says so).
+
+## A cornice on the second street of a house between two streets (2026-12-25)
+
+Ride note 3b59f783 (David, Beursstraat): "these tops look way too flat". Beursstraat 3 and 5 also front the Warmoesstraat.
+
+- Cause: `streetGableEnds` crowns only the nearer street (so no house shows its ornate gable twice) and treated the other street as
+  a rear: a bare brick triangle, whatever the house's stated cornice. 276 houses in the city stand between two streets.
+- Now `secondStreetFront` marks that end and `roofMesh.ts` draws a level cornice front there with the roof hipped behind it: the
+  cornice's own line on a cornice house, at most 1.2 m above the eaves under any other gable. `trimCutRoof` puts it back after a cut.
+- The random bracket belt and gutter no longer cross a front the roof crowns (`roofs/crownOnWall.ts`).
+- Count: `npx tsx scripts/audit-rear-crowns.ts` prints the through-lots and the street fronts without a full crown. Pinned in
+  `streetGableEnds.test.ts` with both houses' outlines.
+
 ## The ready-made ground is smaller, and unchanged squares are not packed again (2026-12-28)
 
 David: "Ground build slowdown is fine - can we cache any of the work to make it faster?" Measured on -5_-3, -1_1 and -2_0.

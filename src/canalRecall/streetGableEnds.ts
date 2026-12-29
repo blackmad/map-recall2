@@ -11,7 +11,9 @@
 //  - exactly one street front: the crown goes there, the other end is a plain gable;
 //  - both ends see a street (a through-lot between two streets): the crown goes on the nearer street. The city
 //    tier has no address to say which street is the front (BAG nummeraanduiding is not in the runtime extracts), and
-//    a crown on each end is exactly the double gable the user reported; the far end is a plain gable;
+//    a crown on each end is exactly the double gable the user reported; the far end is a second street front
+//    (`secondStreetFront`), which takes a plain cornice: neither the crown again nor the rear's bare brick point
+//    (David 2026-12-22, Beursstraat 3 and 5, ride note 3b59f783: "these tops look way too flat");
 //  - neither sees one (set back, or the ridge runs along the street): the end nearest a street within the
 //    fallback reach, ignoring buildings, is the front, as for the inner-block house's door;
 //  - no street within the fallback reach at all, or no street data: `undefined`, the plan stays as it was.
@@ -40,4 +42,12 @@ export function streetGableEnds(rect: Rect, facing: StreetFacing): [boolean, boo
   const far = walls.map(w => facing(w, true));
   if (!(far[0] < Infinity) && !(far[1] < Infinity)) return undefined;
   return far[0] <= far[1] ? [true, false] : [false, true];
+}
+
+/** The other street front of a through-lot (a house between two streets): both ends see a street, and this is the one
+ *  without the crown (`streetGableEnds`). Undefined for every other house: its uncrowned end is a real rear. */
+export function secondStreetFront(rect: Rect, facing: StreetFacing): [boolean, boolean] | undefined {
+  const seen = gableEndWalls(rect).map(w => facing(w)) as [number, number];
+  if (!(seen[0] < Infinity && seen[1] < Infinity)) return undefined;
+  return seen[0] <= seen[1] ? [false, true] : [true, false];
 }

@@ -1,0 +1,38 @@
+{
+ "id": "keizersgracht-662-668",
+ "name": "Keizersgracht 662-668",
+ "heightMetres": 18.6,
+ "galleryView": {
+  "yawDeg": -13,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012175159 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012175159 Keizersgracht 662-668",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#47424a",
+  "ochre": "#5c4d4f",
+  "bronze": "#a9824f",
+  "sandstone": "#a39987"
+ },
+ "attribution": {
+  "title": "Keizersgracht 662-668",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  103,
+  283,
+  193,
+  282
+ ]
+}

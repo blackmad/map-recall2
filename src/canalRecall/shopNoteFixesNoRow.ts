@@ -71,5 +71,8 @@ const FOUND: ReadonlyArray<{ place: string; pand: string; template: string; word
   { place: 'Van Baerlestraat 39', pand: P('012163704'), template: 'furnishing', word: 'COSENTINO', at: [4.880311, 52.355915], why: 'sign, photo July 2025; Foursquare July 2026' },
   { place: 'Van Baerlestraat 41', pand: P('012165960'), template: 'furnishing', word: '', at: [4.88039, 52.355803], why: 'the same Cosentino showroom as 39, photo July 2025' },
   { place: 'Van Baerlestraat 53', pand: P('012166538'), template: 'practice', word: 'AMSTERDAM COSMETIC CLINIC', at: [4.88084, 52.355277], why: 'sign, photo July 2025' },
+  { place: 'Prinsengracht 266-268', pand: P('012173935'), template: 'gallery', word: 'TERTIUS', at: [4.882494, 52.371274], why: 'words on the board, "Tertius, objets d\'art", street photo; in a hand-made row since December 2026' },
+  { place: 'Prinsengracht 259', pand: P('012169062'), template: 'famServices', word: 'DRIESSEN & RAPPANGE', at: [4.884118, 52.375402], why: 'board over the window, street photo: a firm of advisers, with Poelwijck beside it' },
+  { place: 'Keizersgracht 471', pand: P('012171660'), template: 'boutique', word: 'MOST WANTED', at: [4.887138, 52.365863], why: '"Most Wanted Boutique" on the dark board, street photo' },
 ];
 export const NO_ROW_FIXES: readonly NoteFix[] = FOUND.map(f => ({ note: 'no-row-20261226', place: f.place, pand: f.pand, why: f.why, row: { template: f.template, word: f.word, at: f.at } }));

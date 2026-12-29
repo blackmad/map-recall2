@@ -1,0 +1,140 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-420-424",
+ "pand": "0363100012253902",
+ "brief": "scripts/landmarks/singel-420-424-brief.md",
+ "signature": [
+  "s422-gable",
+  "s420-dormer",
+  "warehouse"
+ ],
+ "walls": [
+  {
+   "tag": "w01-150",
+   "bearing": 150,
+   "lengthM": 24.2,
+   "centre": [
+    4.8875205,
+    52.368367
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001544_pano_0000_000675",
+   "capturedAt": "2020-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "s424-lane",
+     "kind": "other",
+     "where": "424: railed French windows, blind windows and a glazed roof room on the Heisteeg",
+     "approxSizeM": [
+      17.3,
+      13.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001544_pano_0000_000675",
+     "how": "windowRail, slabs"
+    },
+    {
+     "id": "warehouse",
+     "kind": "other",
+     "where": "warehouse gable with red shutters on the Heisteeg",
+     "approxSizeM": [
+      6.9,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001544_pano_0000_000675",
+     "how": "stepGable, slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-331",
+   "bearing": 331,
+   "lengthM": 21.1,
+   "centre": [
+    4.8874094,
+    52.368499
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-53",
+   "bearing": 53,
+   "lengthM": 11,
+   "centre": [
+    4.887625,
+    52.368461
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00588",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "s424-corner",
+     "kind": "other",
+     "where": "424: cream corner house, arched bays with white bands and heads",
+     "approxSizeM": [
+      5.6,
+      12
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002947_pano_0001_000119",
+     "how": "slabs, lumps"
+    },
+    {
+     "id": "s422-gable",
+     "kind": "crest",
+     "where": "422: swept gable under a small pointed head",
+     "approxSizeM": [
+      5.3,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001387",
+     "how": "stepGable, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w04-67",
+   "bearing": 67,
+   "lengthM": 5.6,
+   "centre": [
+    4.88756,
+    52.368523
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001387",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "s420-dormer",
+     "kind": "crest",
+     "where": "420: scrolled hoist dormer through the lijst",
+     "approxSizeM": [
+      2.9,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001387",
+     "how": "slabs, volute"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

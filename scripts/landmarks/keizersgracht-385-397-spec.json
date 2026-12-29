@@ -1,0 +1,40 @@
+{
+ "id": "keizersgracht-385-397",
+ "name": "Keizersgracht 385-397",
+ "heightMetres": 20.5,
+ "galleryView": {
+  "yawDeg": -86,
+  "pitchDeg": 10
+ },
+ "bagYear": 1670,
+ "surveyedSource": "BAG pand 0363100012172342 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 7 panden",
+ "identity": {
+  "addresses": "panden 0363100012172342 Keizersgracht 397; 0363100012185769 Keizersgracht 395; 0363100012172290 Keizersgracht 393; 0363100012172336 Keizersgracht 391; 0363100012185771 Keizersgracht 389; 0363100012185770 Keizersgracht 387; 0363100012172344 Keizersgracht 385",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "ochre": "#75574b",
+  "pink": "#a8a49a",
+  "bronze": "#8a8479",
+  "red": "#6b2430"
+ },
+ "attribution": {
+  "title": "Keizersgracht 385-397",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  4,
+  5,
+  93,
+  184,
+  185
+ ]
+}

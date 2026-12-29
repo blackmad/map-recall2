@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-662-668",
+ "pand": "0363100012175159",
+ "brief": "scripts/landmarks/keizersgracht-662-668-brief.md",
+ "signature": [
+  "balcony",
+  "oak-door",
+  "k664-attic",
+  "k662-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 33,
+   "centre": [
+    4.8928289,
+    52.3635665
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002976_pano_0002_000326",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony",
+     "kind": "balcony-ironwork",
+     "where": "666-668: stone balcony with an iron rail over the door",
+     "approxSizeM": [
+      4.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000075",
+     "how": "slab, windowRail"
+    },
+    {
+     "id": "oak-door",
+     "kind": "other",
+     "where": "666-668: oak double door in a sandstone case",
+     "approxSizeM": [
+      3.3,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000075",
+     "how": "puiPosts, ringSlab"
+    },
+    {
+     "id": "k664-attic",
+     "kind": "crest",
+     "where": "664: white attic with an oval light in a round-headed front",
+     "approxSizeM": [
+      5.4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000075",
+     "how": "poly"
+    },
+    {
+     "id": "k662-dormer",
+     "kind": "other",
+     "where": "662: arched dormer",
+     "approxSizeM": [
+      1.9,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000075",
+     "how": "lidDormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 24.7,
+   "centre": [
+    4.8928005,
+    52.3633125
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 5.6,
+   "centre": [
+    4.8926315,
+    52.3633605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

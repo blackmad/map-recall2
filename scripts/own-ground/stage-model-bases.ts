@@ -27,6 +27,8 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'man-with-violin-case': { lift: 0.73, gx: 0, gy: 0 },
   // the anchor lies on the car park over the shops, 3.9 m above the Mosveld its fronts stand on
   'volewijkshof': { lift: -3.75, gx: 0, gy: 0 },
+  // its street front stands right; the ground falls 0.6 m to the yard behind it, where the back walls hung 0.1 m over it
+  'herengracht-304-318': { lift: -0.06, gx: 0.0055, gy: 0 },
   // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end
   'adr-111-125': { lift: 0.23, gx: -0.0007, gy: 0.0003 },
   'adr-118-132': { lift: 0.04, gx: 0.0006, gy: 0.0003 },

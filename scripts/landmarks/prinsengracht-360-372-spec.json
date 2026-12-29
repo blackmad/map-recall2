@@ -1,0 +1,44 @@
+{
+ "id": "prinsengracht-360-372",
+ "name": "Prinsengracht 360-372",
+ "heightMetres": 17.6,
+ "galleryView": {
+  "yawDeg": 86,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012168861 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012168861 Prinsengracht 370-372; 0363100012173838 Prinsengracht 366-368; 0363100012173837 Prinsengracht 364; 0363100012173839 Prinsengracht 362; 0363100012173817 Prinsengracht 360",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#3b3b40",
+  "ochre": "#b47a60",
+  "red": "#6b5147",
+  "greyBrick": "#93765f",
+  "bronze": "#75624f",
+  "pink": "#b0623f",
+  "blue": "#7b2c28",
+  "green": "#d29b3e"
+ },
+ "attribution": {
+  "title": "Prinsengracht 360-372",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  152,
+  242,
+  243,
+  331,
+  332,
+  333
+ ]
+}
