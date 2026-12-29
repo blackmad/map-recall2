@@ -194,10 +194,18 @@ export class InventoryTrees {
         return live&&(this.meshes.length>0||this.leaving.length>0||!!this.handoff);
       },
     },{order:options.sharedOrder??30});
-    this.move=()=>this.update();map.on('moveend',this.move);
+    this.moveTimer=0;this.lastMoveAt=-Infinity;
+    let throttleMove=true;try{throttleMove=new URLSearchParams(location.search).get('throttleTreeMove')!=='0';}catch(_){/* no location */}
+    this.move=throttleMove?()=>{
+      const now=performance.now(),elapsed=now-this.lastMoveAt;
+      if(elapsed>=100){if(this.moveTimer){clearTimeout(this.moveTimer);this.moveTimer=0;}this.lastMoveAt=now;this.update();return;}
+      if(!this.moveTimer)this.moveTimer=setTimeout(()=>{this.moveTimer=0;this.lastMoveAt=performance.now();this.update();},Math.max(16,100-elapsed));
+    }:()=>this.update();
+    map.on('moveend',this.move);
   }
   /** Leave the frame and free every geometry and material (what the legacy layer's onRemove did). */
   remove() {
+    if(this.moveTimer){clearTimeout(this.moveTimer);this.moveTimer=0;}
     if(this.cellIdleHandle){try{(typeof cancelIdleCallback==='function'?cancelIdleCallback:clearTimeout)(this.cellIdleHandle);}catch(_){}this.cellIdleHandle=0;}
     clearTimeout(this.cellGroundTimer);this._unregister?.();this._unregister=null;
     this.generation++;this.enabled=false;this.ready=false;
@@ -685,7 +693,10 @@ export class InventoryTrees {
     const set=this.cellsActive?this.cellSet:null;
     // About a millisecond; three while nothing is placed yet (a first landing: no drawn trees to protect); more on a
     // machine with no idle time at all, or the street stays bare for minutes (treeIdleBudgetMs).
-    const t0=performance.now(),budget=treeIdleBudgetMs(deadline,!!set&&set.instances>0,t0-(this.cellIdleAt??t0)),left=()=>performance.now()-t0<budget;
+    const coarseTouch=typeof window!=='undefined'&&!!window.matchMedia?.('(pointer: coarse)')?.matches;
+    const rawBudget=treeIdleBudgetMs(deadline,!!set&&set.instances>0,t0-(this.cellIdleAt??t0));
+    const t0_idle=t0,budget=coarseTouch&&!!set&&set.instances>0?Math.min(rawBudget,2.5):rawBudget,left=()=>performance.now()-t0_idle<budget;
+    const compileBatch=coarseTouch?4:8;
     this.cellIdleAt=t0;
     this.debugCells.idleSlices++;
     hitchBegin();let changed=false;
@@ -698,7 +709,7 @@ export class InventoryTrees {
           this.cellQueue.sort((a,b)=>d(a)-d(b));
           const q=this.cellQueue.shift();if(q.variant!==this.cellVariant())continue;
           const isRose=q.kind==='rose';
-          this.cellJob={...q,it:compileCellSource(++this.cellIds,q.trees,isRose?this.roseEmit:this.cellEmit,k=>this.baseSphere(k),isRose?0:-.05,8)};
+          this.cellJob={...q,it:compileCellSource(++this.cellIds,q.trees,isRose?this.roseEmit:this.cellEmit,k=>this.baseSphere(k),isRose?0:-.05,compileBatch)};
         }
         const r=this.cellJob.it.next();this.debugCells.compileSlices++;
         if(r.done){

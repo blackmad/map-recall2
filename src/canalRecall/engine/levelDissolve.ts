@@ -130,10 +130,17 @@ function programKeyOf(m: Mat): string {
  * An approximation of what keys three's program for a dissolve clone of `m` on a mesh (receiveShadow): if two
  * materials give the same string their clones share one program. A miss costs one in-frame compile, never a wrong draw.
  */
-export function warmKey(m: Mat, receiveShadow: boolean): string {
+export function warmKey(m: Mat, receiveShadow: boolean, geometry?: unknown): string {
   const f = (k: string) => { const v = m[k]; return v === undefined || v === null ? '' : typeof v === 'object' ? (v as { isTexture?: boolean }).isTexture ? 'T' : '' : String(v); };
-  return [m.type, programKeyOf(m), JSON.stringify(m.defines ?? {}), f('map'), f('vertexColors'), f('side'), f('transparent'), f('alphaTest'), f('fog'),
+  let gKey = '';
+  const attrs = (geometry as { attributes?: Record<string, { itemSize?: number } | undefined> } | null | undefined)?.attributes;
+  if (attrs) {
+    const c = attrs.color?.itemSize;
+    gKey = `${c ? `c${c}` : ''}${attrs.normal ? 'n' : ''}${attrs.uv ? 'u' : ''}${attrs.uv1 ? 'u2' : ''}${attrs.tangent ? 't' : ''}`;
+  }
+  const base = [m.type, programKeyOf(m), JSON.stringify(m.defines ?? {}), f('map'), f('vertexColors'), f('side'), f('transparent'), f('alphaTest'), f('fog'),
     f('flatShading'), f('emissiveMap'), f('normalMap'), f('alphaMap'), f('aoMap'), f('lightMap'), f('envMap'), f('premultipliedAlpha'), f('dithering'), receiveShadow ? 'rs' : ''].join('|');
+  return gKey ? `${base}|${gKey}` : base;
 }
 
 type MeshLike = { isMesh?: boolean; material: any; receiveShadow?: boolean; geometry?: unknown };
@@ -153,7 +160,7 @@ export class DissolveWarmth {
   cold(roots: readonly Root[]): Map<string, { mesh: MeshLike; material: Mat }> {
     const out = new Map<string, { mesh: MeshLike; material: Mat }>();
     for (const root of roots) for (const mesh of meshesOf(root)) for (const material of materialsOf(mesh)) {
-      const key = warmKey(material, !!mesh.receiveShadow);
+      const key = warmKey(material, !!mesh.receiveShadow, mesh.geometry);
       if (!this.warm.has(key) && !out.has(key)) out.set(key, { mesh, material });
     }
     return out;

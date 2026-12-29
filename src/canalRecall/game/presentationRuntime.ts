@@ -1473,6 +1473,19 @@ export class GamePresentationRuntime {
   _rideHudKey?: string;
   _rideHudWords?: string;
   _rideMeasureAt?: number;
+  _rideMeasureChecksLeft?: number;
+  _rideMeasureVpKey?: string;
+  _fastHudMeasure?: boolean;
+  _canvasCssCache?: { vpKey: string; width: number; height: number };
+
+  _canvasCssWidth(): number {
+    const vpKey = `${this.viewport?.width ?? 0}x${this.viewport?.height ?? 0}|${typeof window !== 'undefined' ? `${window.innerWidth}x${window.innerHeight}` : ''}`;
+    if (this._canvasCssCache?.vpKey === vpKey && this._canvasCssCache.width > 0) return this._canvasCssCache.width;
+    const rect = this.canvas?.getBoundingClientRect?.();
+    const width = rect?.width || 0, height = rect?.height || 0;
+    if (width > 0) this._canvasCssCache = { vpKey, width, height };
+    return width;
+  }
 
   /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
   _syncRideHud(view: {
@@ -1481,6 +1494,25 @@ export class GamePresentationRuntime {
   }): void {
     const store = this._overlay?.store;
     if (!store?.setRide) return;
+    if (this._fastHudMeasure === undefined) {
+      try { this._fastHudMeasure = new URLSearchParams(window.location?.search ?? '').get('fastHudMeasure') !== '0'; } catch { this._fastHudMeasure = true; }
+    }
+    const now = performance.now();
+    const vpKey = `${this.viewport?.width ?? 0}x${this.viewport?.height ?? 0}|${typeof window !== 'undefined' ? `${window.innerWidth}x${window.innerHeight}` : ''}`;
+    if (this._fastHudMeasure) {
+      if (vpKey !== this._rideMeasureVpKey) {
+        this._rideMeasureVpKey = vpKey;
+        this._canvasCssCache = undefined;
+        this._rideMeasureChecksLeft = 2;
+        this._rideMeasureAt = now;
+      }
+      // Read clean layout from prior frame BEFORE mutating DOM via store.setRide (eliminates 57 ms forced synchronous reflow).
+      if ((this._rideMeasureChecksLeft ?? 0) > 0 && now >= (this._rideMeasureAt ?? 0)) {
+        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+        this._rideMeasureChecksLeft = (this._rideMeasureChecksLeft ?? 1) - 1;
+        this._rideMeasureAt = now + 300;
+      }
+    }
     const compact = this.viewport.mode === 'compact';
     const free = !!this.freeRide;
     const goal: RideHudGoal | null = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
@@ -1509,13 +1541,22 @@ export class GamePresentationRuntime {
       store.setRide(model);
       // The metres and the needle change several times a second and move no card by more than a figure.
       const words = JSON.stringify(model, (name, value) => (name === 'distance' ? String(value).length : name === 'needleDeg' ? 0 : value));
-      if (words !== this._rideHudWords) { this._rideHudWords = words; this._rideMeasureAt = 0; }
+      if (words !== this._rideHudWords) {
+        this._rideHudWords = words;
+        if (this._fastHudMeasure) {
+          this._rideMeasureChecksLeft = 2;
+          this._rideMeasureAt = this._rideCards ? now + 16 : now + 16;
+        } else {
+          this._rideMeasureAt = 0;
+        }
+      }
     }
-    // Reading the page's layout costs a reflow: when the words change, and twice a second for a late font or a resize.
-    const now = performance.now();
-    if (now >= (this._rideMeasureAt ?? 0)) {
-      this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
-      this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+    if (!this._fastHudMeasure) {
+      // Reading the page's layout costs a reflow: when the words change, and twice a second for a late font or a resize.
+      if (now >= (this._rideMeasureAt ?? 0)) {
+        this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
+        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+      }
     }
     // Map labels keep out from under the cards, as they do for the canvas's own.
     for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
@@ -1526,6 +1567,7 @@ export class GamePresentationRuntime {
     if (!this._rideHudKey) return;
     this._rideHudKey = this._rideHudWords = '';
     this._rideCards = null;
+    this._rideMeasureChecksLeft = 0;
     this._overlay?.store.setRide?.(null);
   }
 

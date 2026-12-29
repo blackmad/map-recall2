@@ -83,9 +83,17 @@ export class StreetFurniture {
         return true;
       },
     },{order:options.sharedOrder??32});
-    this.move=()=>this.update();map.on('moveend',this.move);
+    this.moveTimer=0;this.lastMoveAt=-Infinity;
+    let throttleMove=true;try{throttleMove=new URLSearchParams(location.search).get('throttleTreeMove')!=='0';}catch(_){/* no location */}
+    this.move=throttleMove?()=>{
+      const now=performance.now(),elapsed=now-this.lastMoveAt;
+      if(elapsed>=100){if(this.moveTimer){clearTimeout(this.moveTimer);this.moveTimer=0;}this.lastMoveAt=now;this.update();return;}
+      if(!this.moveTimer)this.moveTimer=setTimeout(()=>{this.moveTimer=0;this.lastMoveAt=performance.now();this.update();},Math.max(16,100-elapsed));
+    }:()=>this.update();
+    map.on('moveend',this.move);
   }
   remove() {
+    if(this.moveTimer){clearTimeout(this.moveTimer);this.moveTimer=0;}
     this._unregister?.();this._unregister=null;this.generation++;this.ready=false;
     this.clear();this.map.off('moveend',this.move);
     for(const g of this.geometries.values())g.dispose();this.geometries.clear();this.material?.dispose();this.material=null;this.smoothMaterial?.dispose();this.smoothMaterial=null;

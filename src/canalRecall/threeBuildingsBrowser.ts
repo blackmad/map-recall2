@@ -1221,6 +1221,7 @@ export class ThreeBuildings {
     if (this.visible === visible) return;
     this.visible = visible;
     for (const entry of this.bakedEntries.values()) entry.mesh.visible = visible;
+    this.surveyedRoofsDirty = true;
     this.refreshSurveyedRoofOwnership();
     this.map.triggerRepaint();
   }
@@ -1347,9 +1348,18 @@ export class ThreeBuildings {
    */
   private regroupJob: { diffs: [readonly Feature[], readonly Feature[]][]; changes: [number, number, number, number][] | null; entries: [string, Feature[]][]; i: number; contexts: Map<string, Feature[]> } | null = null;
   private regroupScheduled = false;
+  private detailRegroupDue = false;
+  private readonly fastDetailRegroup: boolean = (() => {
+    try {
+      const g = globalThis as { __canalRecallFastDetailRegroup?: boolean; location?: { search?: string } };
+      if (g.__canalRecallFastDetailRegroup === false) return false;
+      return new URLSearchParams(g.location?.search ?? '').get('fastDetailRegroup') !== '0';
+    } catch { return true; }
+  })();
   private setFeaturesNow(features: readonly Feature[]): void {
     const t0 = performance.now();
     this.coverageRegroup = null;
+    this.detailRegroupDue = false;
     const sliced = this.regroupSliced;
     const job = this.regroupJob;
     let diffs: [readonly Feature[], readonly Feature[]][] = [];
@@ -1410,7 +1420,26 @@ export class ThreeBuildings {
     this.sourceGroups = groups;
     this.coarseIndex.clear();
     for (const key of groups.keys()) if (key.startsWith(COARSE_PREFIX)) this.coarseIndex.add(key);
-    for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (!groups.has(key)) { this.dropChunk(key, true); this.inflight.delete(key); this.inflightOptions.delete(key); this.gens.set(key, (this.gens.get(key) ?? 0) + 1); }
+    let droppedAny = false, droppedNear = false, droppedNearBoat = false, droppedRoom = false;
+    for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (!groups.has(key)) {
+      if (this.chunks.has(key)) {
+        droppedAny = true;
+        if (key.startsWith('near:')) droppedNear = true;
+        if (isNearBoatKey(key)) droppedNearBoat = true;
+        if (isRoomKey(key)) droppedRoom = true;
+      }
+      this.dropChunk(key, true, false, this.fastDetailRegroup);
+      this.inflight.delete(key);
+      this.inflightOptions.delete(key);
+      this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
+    }
+    if (this.fastDetailRegroup && droppedAny) {
+      this.surveyedRoofsDirty = true;
+      this.refreshSurveyedRoofOwnership();
+      if (droppedNear) this.refreshDetailOwnership();
+      if (droppedNearBoat) this.refreshNearBoatOwnership();
+      if (droppedRoom) this.refreshRoomPanes();
+    }
     for(const key of this.contextGroups.keys()) if(!groups.has(key)) this.contextGroups.delete(key);
     const regrouped = this.grouper?.lastRegrouped ?? 0;
     let cold = 0;
@@ -1460,7 +1489,12 @@ export class ThreeBuildings {
     const run = () => {
       this.regroupScheduled = false;
       const budget = this.hurriedNow() ? Infinity : REGROUP_SLICE_MS;
-      if (this.coverageRegroup) this.stepCoverage(budget); else if (this.regroupJob) this.stepRegroup(budget);
+      if (this.detailRegroupDue) {
+        this.detailRegroupDue = false;
+        hitchBegin();
+        try { this.setFeaturesNow(this.lastFeatures); } finally { hitchEnd('detail-regroup'); }
+      } else if (this.coverageRegroup) this.stepCoverage(budget);
+      else if (this.regroupJob) this.stepRegroup(budget);
     };
     if (hurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
   }
@@ -1813,7 +1847,33 @@ export class ThreeBuildings {
   }
 
   setHidden(reason: string, ids: Iterable<string | number>): void {
-    this.hiddenBy.set(reason, new Set([...ids].map(String)));
+    const nextReason = new Set<string>();
+    for (const id of ids) nextReason.add(String(id));
+    if (this.fastDetailRegroup) {
+      const prevReason = this.hiddenBy.get(reason);
+      this.hiddenBy.set(reason, nextReason);
+      const changed = new Set<string>();
+      for (const id of nextReason) {
+        if (!this.hidden.has(id)) { this.hidden.add(id); changed.add(id); }
+      }
+      if (prevReason) {
+        for (const id of prevReason) {
+          if (nextReason.has(id)) continue;
+          let kept = false;
+          for (const [r, set] of this.hiddenBy) { if (r !== reason && set.has(id)) { kept = true; break; } }
+          if (!kept && this.hidden.delete(id)) changed.add(id);
+        }
+      }
+      if (!changed.size) return;
+      let litChanged = false;
+      if (this.highlighted.size) for (const id of this.highlighted) if (changed.has(id)) { litChanged = true; break; }
+      for (const entry of this.chunks.values()) { this.applyHidden(entry, changed); if (litChanged) this.applyPasses(entry); }
+      for (const out of this.outgoing.values()) this.applyHidden(out, changed);
+      for (const entry of this.bakedEntries.values()) this.applyHidden(entry, changed);
+      this.map.triggerRepaint();
+      return;
+    }
+    this.hiddenBy.set(reason, nextReason);
     const next = new Set<string>();
     for (const set of this.hiddenBy.values()) for (const id of set) next.add(id);
     const changed = new Set<string>([...next, ...this.hidden].filter(id => next.has(id) !== this.hidden.has(id)));
@@ -2020,6 +2080,13 @@ export class ThreeBuildings {
     const on = this.lookAheadOn ??= lookAheadEnabled();
     this.rider = [lng, lat];
     if (on) this.motion.update(lng, lat, performance.now());
+    if (this.fastDetailRegroup && this.detailEvalAt && this.detailEvalRing === this.detailRingM && !this.roomWaitsChanged) {
+      const kx = 111_320 * Math.cos(lat * Math.PI / 180), ky = 110_540;
+      const dx = (lng - this.detailEvalAt[0]) * kx, dy = (lat - this.detailEvalAt[1]) * ky;
+      if (dx * dx + dy * dy < 2.25) return;
+    }
+    this.detailEvalAt = [lng, lat];
+    this.detailEvalRing = this.detailRingM;
     // Look-ahead (default): the block leads the rider, flips sides with hysteresis and lets tiles it leaves linger
     // (detailRing.ts); `?lookAhead=0` is the old rider-centred block with a hard midline.
     const touch = this.detailZoom >= 17;
@@ -2049,10 +2116,17 @@ export class ThreeBuildings {
     if (roomsChanged) this.roomTiles = rooms;
     if (!roomsChanged && next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
+    if (this.fastDetailRegroup && this.regroupSliced && !this.hurriedNow()) {
+      this.detailRegroupDue = true;
+      this.scheduleRegroup();
+      return;
+    }
     hitchBegin();
     try { this.setFeaturesNow(this.lastFeatures); } finally { hitchEnd('detail-regroup'); }
   }
   private rider: [number, number] | null = null;
+  private detailEvalAt: [number, number] | null = null;
+  private detailEvalRing: number | null = null;
   /** The near-room tier: z18 tiles whose shops build a `rooms:` chunk (nearRooms.ts nearRoomTiles). */
   private roomTiles = new Set<string>();
   /** The cell-room tier: z20 tiles whose stores build a `cellrooms:` chunk (shopCellRooms.ts nearCellRoomTiles). */
@@ -2724,6 +2798,7 @@ export class ThreeBuildings {
     if (arriving || crossFade) this.fadeIn(key, mesh);
     if (crossFade && !this.fading.has(key)) this.dropOutgoing(key);
     if (this.firstShellTime === null && key.startsWith(COARSE_PREFIX)) this.firstShellTime = performance.now();
+    this.surveyedRoofsDirty = true;
     this.refreshSurveyedRoofOwnership();
     mesh.userData.coarse = key.startsWith(COARSE_PREFIX);
     mesh.userData.boatFar = key.startsWith(BOAT_PREFIX) && !isNearBoatKey(key);
@@ -2984,7 +3059,7 @@ export class ThreeBuildings {
    * Remove a chunk. `fadeOut` (a chunk that left the resident set, SWAP_FADE): its mesh dissolves out instead of
    * vanishing. `keepOutgoing` (a rebuild cross-fading): the mesh kept under the new one stays.
    */
-  private dropChunk(key: string, fadeOut = false, keepOutgoing = false): void {
+  private dropChunk(key: string, fadeOut = false, keepOutgoing = false, deferRefresh = false): void {
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.endFade(key, false);
     if (!keepOutgoing) this.dropOutgoing(key);
@@ -2993,6 +3068,8 @@ export class ThreeBuildings {
     this.roomKit?.setChunk(key, []);
     if (held.mesh && !(fadeOut && this.fades(key) && this.fadeOut(held.mesh, key.startsWith('near:') ? new Set(held.ranges.keys()) : undefined))) this.disposeMesh(held.mesh);
     this.chunks.delete(key);
+    this.surveyedRoofsDirty = true;
+    if (deferRefresh) return;
     this.refreshSurveyedRoofOwnership();
     if (key.startsWith('near:')) this.refreshDetailOwnership();
     if (isNearBoatKey(key)) this.refreshNearBoatOwnership();
@@ -3014,9 +3091,15 @@ export class ThreeBuildings {
     this.leaving.clear();
   }
 
+  private surveyedRoofsDirty = true;
+  private surveyedRoofsAboveMinZoom: boolean | null = null;
   private refreshSurveyedRoofOwnership(): void {
+    const above = this.visible && this.ready && this.view.zoom() > MIN_ZOOM;
+    if (this.fastDetailRegroup && !this.surveyedRoofsDirty && above === this.surveyedRoofsAboveMinZoom) return;
+    this.surveyedRoofsDirty = false;
+    this.surveyedRoofsAboveMinZoom = above;
     const ids = new Set<string>();
-    if (this.visible && this.ready && this.view.zoom() > MIN_ZOOM) for (const entry of this.chunks.values()) if (entry.mesh)
+    if (above) for (const entry of this.chunks.values()) if (entry.mesh)
       for (const id of entry.mesh.userData.boundParentIds ?? []) ids.add(id);
     const previous = this.map._surveyedEnvelopeRoofIds;
     if (previous && previous.length === ids.size && previous.every(id => ids.has(id))) return;
@@ -3323,7 +3406,10 @@ export class ThreeBuildings {
       if (this.lastConeAerial !== null && aerial !== this.lastConeAerial || turned) {
         this.lastConeAerial = aerial;
         if (Number.isFinite(bearing)) this.lastConeBearing = bearing;
-        if (!this.coverageRegroup) this.regroupCoverage();
+        if (this.fastDetailRegroup && this.regroupSliced && !this.hurriedNow()) {
+          this.detailRegroupDue = true;
+          this.scheduleRegroup();
+        } else if (!this.coverageRegroup) this.regroupCoverage();
       }
     } catch { /* camera not ready */ }
   }
@@ -3404,7 +3490,7 @@ export class ThreeBuildings {
    */
   get loadingCount(): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
-    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup ? 1 : 0);
+    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup || this.detailRegroupDue ? 1 : 0);
   }
 
   /**
@@ -3417,7 +3503,7 @@ export class ThreeBuildings {
   loadingWithin(ringM: number): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
     const keys = [...this.pending.keys(), ...this.inflight.keys(), ...this.staged.map(job => job.key)];
-    let n = (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup ? 1 : 0);
+    let n = (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup || this.detailRegroupDue ? 1 : 0);
     for (const key of new Set(keys)) if (chunkKeyDistanceM(key, this.rider, TILE_ZOOM) <= ringM) n++;
     return n;
   }

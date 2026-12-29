@@ -4972,6 +4972,7 @@
       if (this._freeRideRefresh > 0) return;
       this._freeRideRefresh = FREE_RIDE_REFRESH_SECONDS;
       const catalog = this._freeRideCatalog();
+      const byId = this._freeRideLandmarksById();
       this._freeRideNearby = this._freeRideOnLand(nearbyPlaces(this.player, catalog, {
         radiusPx: FREE_RIDE_MARKER_RADIUS_M * PIXELS_PER_METER,
         bridgeRadiusPx: FREE_RIDE_BRIDGE_RADIUS_M * PIXELS_PER_METER
@@ -4983,11 +4984,11 @@
           radius: TOKEN_RADIUS_M * PIXELS_PER_METER,
           prefer: new Set(progress?.remaining ?? [])
         });
-        if (collection.token) this._ensureLandmarkImage(this.landmarks.find((l) => l.id === collection.token.key) ?? null);
+        if (collection.token) this._ensureLandmarkImage(byId.get(String(collection.token.key)) ?? null);
       }
       for (const place of this._freeRideNearby) {
         if (place.kind !== "landmark") continue;
-        this._ensureLandmarkImage(this.landmarks.find((landmark) => landmark.id === place.key) ?? null);
+        this._ensureLandmarkImage(byId.get(String(place.key)) ?? null);
       }
     }
     /** The plaque's line in place of the score: the current neighbourhood's
@@ -5219,13 +5220,14 @@
       if (!collection || !this.player) return;
       collection.tokenScreen = null;
       collection.tokenHidden = null;
+      const shownWidth = this._canvasCssWidth?.() || this.canvas.getBoundingClientRect().width;
       const collected = collection.collected;
       if (collected) {
         const t2 = (performance.now() - collected.at) / COLLECT_FLIP_MS;
         if (t2 >= 1) collection.collected = null;
         else {
           const at2 = this.camera.worldToScreen(collected.x, collected.y);
-          const size2 = TOKEN_NEAR_PX / Math.max(0.01, this.canvas.getBoundingClientRect().width / CANVAS_W);
+          const size2 = TOKEN_NEAR_PX / Math.max(0.01, shownWidth / CANVAS_W);
           if (!hidesOffView(at2)) drawCollectedToken(this.ctx, at2.x, at2.y, size2, t2);
         }
       }
@@ -5237,8 +5239,7 @@
       const token = collection.token;
       if (!token || collection.opened.has(token.key)) return;
       const live = Math.hypot(token.x - this.player.x, token.y - this.player.y) / PIXELS_PER_METER;
-      const shown = this.canvas.getBoundingClientRect().width;
-      const cssPerCanvas = shown > 0 ? shown / CANVAS_W : 1;
+      const cssPerCanvas = shownWidth > 0 ? shownWidth / CANVAS_W : 1;
       const size = tokenSizePx(live) / cssPerCanvas;
       const alpha = distanceAlpha(live);
       const at = this.camera.worldToScreen(token.x, token.y);
@@ -5265,22 +5266,78 @@
       if (!map?.isWater || !this.osmLoader) return null;
       return (x, y) => map.isWater(x, y, this.osmLoader);
     }
+    _freeRideLandmarksById() {
+      const list2 = this.landmarks || [];
+      const c = this._freeRideLandmarkIndex;
+      if (c && c.list === list2 && c.len === list2.length) return c.map;
+      const map = /* @__PURE__ */ new Map(), own = /* @__PURE__ */ new Map();
+      for (const landmark of list2) {
+        const id = String(landmark.id);
+        map.set(id, landmark);
+        if (Number.isFinite(landmark.ownX) && Number.isFinite(landmark.ownY)) own.set(id, { x: landmark.ownX, y: landmark.ownY });
+      }
+      this._freeRideLandmarkIndex = { list: list2, len: list2.length, map, own };
+      return map;
+    }
+    _freeRideBridgesByKey() {
+      const list2 = this.bridges || [];
+      const c = this._freeRideBridgeIndex;
+      if (c && c.list === list2 && c.len === list2.length) return c.map;
+      const map = /* @__PURE__ */ new Map();
+      for (const bridge of list2) map.set(`bridge:${bridge.id}`, bridge);
+      this._freeRideBridgeIndex = { list: list2, len: list2.length, map };
+      return map;
+    }
     /** Marker anchors off open water (lane S2, #314): a bridge on its deck where it reaches land at the end nearer the
      *  rider, a landmark whose point lies in a canal on the nearest quay; a place with no land in reach gets no marker. */
     _freeRideOnLand(nearby) {
       const isWater = this._freeRideIsWater();
       if (!this.player) return nearby;
-      const out = [];
-      const own = /* @__PURE__ */ new Map();
-      for (const landmark of this.landmarks || []) {
-        if (Number.isFinite(landmark.ownX) && Number.isFinite(landmark.ownY)) own.set(String(landmark.id), { x: landmark.ownX, y: landmark.ownY });
+      let fast = this._fastFreeRide;
+      if (fast === void 0) {
+        try {
+          fast = new URLSearchParams(window.location?.search ?? "").get("fastFreeRide") !== "0";
+        } catch {
+          fast = true;
+        }
+        this._fastFreeRide = fast;
       }
+      this._freeRideLandmarksById();
+      const own = this._freeRideLandmarkIndex.own;
+      const bridgesByKey = this._freeRideBridgesByKey();
       const map = this.vectorMap;
       const inFootprint = map?.isFootprint && this.osmLoader ? (x, y) => map.isFootprint(x, y, this.osmLoader) : null;
+      const residentRef = map?._completeCity?.residentFeatures?.() ?? null;
+      const envToken = `${isWater ? 1 : 0}|${inFootprint ? 1 : 0}|${residentRef ? residentRef.length : -1}`;
+      let anchorCache = this._freeRideAnchorCache;
+      if (!fast) anchorCache = void 0;
+      else if (!anchorCache || anchorCache.token !== envToken || anchorCache.ref !== residentRef) {
+        anchorCache = { token: envToken, ref: residentRef, entries: /* @__PURE__ */ new Map() };
+        this._freeRideAnchorCache = anchorCache;
+      }
+      const out = [];
       for (const placed of nearby) {
+        if (placed.kind === "landmark" && anchorCache) {
+          const key = String(placed.key);
+          let cached3 = anchorCache.entries.get(key);
+          if (cached3 === void 0) {
+            const ownPoint2 = own.get(key);
+            const place2 = ownPoint2 ? { ...placed, x: ownPoint2.x, y: ownPoint2.y } : placed;
+            const at2 = landAnchor(place2, isWater);
+            if (!at2) cached3 = null;
+            else {
+              const final2 = ownPoint2 && inFootprint ? facadeNudge(at2, isWater, inFootprint).point : at2;
+              cached3 = { final: final2, ...final2 !== at2 ? { inside: { x: at2.x, y: at2.y } } : {} };
+            }
+            anchorCache.entries.set(key, cached3);
+          }
+          if (!cached3) continue;
+          out.push(cached3.final.x === placed.x && cached3.final.y === placed.y && !cached3.inside ? placed : { ...placed, x: cached3.final.x, y: cached3.final.y, ...cached3.inside ? { inside: cached3.inside } : {} });
+          continue;
+        }
         const ownPoint = placed.kind === "landmark" ? own.get(String(placed.key)) : void 0;
         const place = ownPoint ? { ...placed, x: ownPoint.x, y: ownPoint.y } : placed;
-        const bridge = place.kind === "bridge" ? this.bridges?.find((b) => `bridge:${b.id}` === place.key) : null;
+        const bridge = place.kind === "bridge" ? bridgesByKey.get(place.key) ?? null : null;
         const at = bridge ? bridgeMarkerAnchor(bridge.lines, place, this.player, isWater) : landAnchor(place, isWater);
         if (!at) continue;
         const final = ownPoint && inFootprint ? facadeNudge(at, isWater, inFootprint).point : at;
@@ -11882,10 +11939,44 @@
     _rideHudKey;
     _rideHudWords;
     _rideMeasureAt;
+    _rideMeasureChecksLeft;
+    _rideMeasureVpKey;
+    _fastHudMeasure;
+    _canvasCssCache;
+    _canvasCssWidth() {
+      const vpKey = `${this.viewport?.width ?? 0}x${this.viewport?.height ?? 0}|${typeof window !== "undefined" ? `${window.innerWidth}x${window.innerHeight}` : ""}`;
+      if (this._canvasCssCache?.vpKey === vpKey && this._canvasCssCache.width > 0) return this._canvasCssCache.width;
+      const rect = this.canvas?.getBoundingClientRect?.();
+      const width = rect?.width || 0, height = rect?.height || 0;
+      if (width > 0) this._canvasCssCache = { vpKey, width, height };
+      return width;
+    }
     /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
     _syncRideHud(view) {
       const store = this._overlay?.store;
       if (!store?.setRide) return;
+      if (this._fastHudMeasure === void 0) {
+        try {
+          this._fastHudMeasure = new URLSearchParams(window.location?.search ?? "").get("fastHudMeasure") !== "0";
+        } catch {
+          this._fastHudMeasure = true;
+        }
+      }
+      const now = performance.now();
+      const vpKey = `${this.viewport?.width ?? 0}x${this.viewport?.height ?? 0}|${typeof window !== "undefined" ? `${window.innerWidth}x${window.innerHeight}` : ""}`;
+      if (this._fastHudMeasure) {
+        if (vpKey !== this._rideMeasureVpKey) {
+          this._rideMeasureVpKey = vpKey;
+          this._canvasCssCache = void 0;
+          this._rideMeasureChecksLeft = 2;
+          this._rideMeasureAt = now;
+        }
+        if ((this._rideMeasureChecksLeft ?? 0) > 0 && now >= (this._rideMeasureAt ?? 0)) {
+          this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+          this._rideMeasureChecksLeft = (this._rideMeasureChecksLeft ?? 1) - 1;
+          this._rideMeasureAt = now + 300;
+        }
+      }
       const compact = this.viewport.mode === "compact";
       const free = !!this.freeRide;
       const goal = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
@@ -11921,13 +12012,19 @@
         const words2 = JSON.stringify(model, (name, value) => name === "distance" ? String(value).length : name === "needleDeg" ? 0 : value);
         if (words2 !== this._rideHudWords) {
           this._rideHudWords = words2;
-          this._rideMeasureAt = 0;
+          if (this._fastHudMeasure) {
+            this._rideMeasureChecksLeft = 2;
+            this._rideMeasureAt = this._rideCards ? now + 16 : now + 16;
+          } else {
+            this._rideMeasureAt = 0;
+          }
         }
       }
-      const now = performance.now();
-      if (now >= (this._rideMeasureAt ?? 0)) {
-        this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
-        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+      if (!this._fastHudMeasure) {
+        if (now >= (this._rideMeasureAt ?? 0)) {
+          this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
+          this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+        }
       }
       for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
     }
@@ -11936,6 +12033,7 @@
       if (!this._rideHudKey) return;
       this._rideHudKey = this._rideHudWords = "";
       this._rideCards = null;
+      this._rideMeasureChecksLeft = 0;
       this._overlay?.store.setRide?.(null);
     }
     /** Whether the touch hint strip is drawn over the d-pad. Parked at the

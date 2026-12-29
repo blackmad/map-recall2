@@ -483,7 +483,7 @@ export class OwnWorldView implements WorldViewOracles {
         if (water) this._ownGround?.afterFrame?.(renderer, width, height);
         if (corridor) (this.corridorPost ??= new CorridorPost(THREE)).apply(renderer, width, height);
       } } : {}),
-    }, { antialias, pixelRatio: Math.min(dpr, cap), clearColor: clear, renderOnChange: flag('renderOnChange', '__canalRecallRenderOnChange', true), clearGuard: flag('skyClear', '__canalRecallSkyClear', true), maxFps: fpsCap(fpsCapFromQuery(W().location?.search ?? ''), W().__canalRecallFpsCap) });
+    }, { antialias, pixelRatio: Math.min(dpr, cap), clearColor: clear, renderOnChange: flag('renderOnChange', '__canalRecallRenderOnChange', true), clearGuard: flag('skyClear', '__canalRecallSkyClear', true), maxFps: fpsCap(fpsCapFromQuery(W().location?.search ?? ''), W().__canalRecallFpsCap), maxSubsteps: coarse() && flag('touchSubstepsCap', '__canalRecallTouchSubstepsCap', true) ? 4 : 8 });
     // GL work counters (engine/glCounters.ts, the P4 counters gate): opt-in, on window.__canalPerf.gl.
     if (flag('glCounters', '__canalRecallGlCounters', false)) {
       // three uploads geometry and links programs lazily inside its draw of an object: name that object as the owner.
@@ -1154,12 +1154,34 @@ export class OwnWorldView implements WorldViewOracles {
   private readonly baseBudgetHz = baseBudgetHzFlag();
   private baseSliceMs(): number { return baseRefreshBudgetMs(this._detailGovernor?.cadence.periodMs ?? null, this.baseBudgetHz); }
 
+  private readonly fastRiderLevel = flag('fastRiderLevel', '__canalRecallFastRiderLevel', true);
+  private readonly riderLevelCache = new Map<string, boolean>();
+  private riderLevelSurfaceRev: unknown = undefined;
+  private lastRiderOnBridge: boolean | undefined = undefined;
   /** Is a way on the rider's level at a world point (ownGround/riderLevel.ts)? True while the ground is not up. */
   wayOnRiderLevel(x: number, y: number, bridge: boolean, loader: LoaderFrame): boolean {
     const g = this.riderSurface();
-    return !g?.wayOnRiderLevel || !loader || g.wayOnRiderLevel(worldToLngLat(x, y, loader), bridge);
+    if (!g?.wayOnRiderLevel || !loader) return true;
+    if (!this.fastRiderLevel) return g.wayOnRiderLevel(worldToLngLat(x, y, loader), bridge);
+    if (g.surfaceRevision !== this.riderLevelSurfaceRev) {
+      this.riderLevelSurfaceRev = g.surfaceRevision;
+      this.riderLevelCache.clear();
+    }
+    const qx = Math.round(x / 5), qy = Math.round(y / 5);
+    const key = `${qx},${qy},${bridge ? 1 : 0}`;
+    const hit = this.riderLevelCache.get(key);
+    if (hit !== undefined) return hit;
+    const ans = !!g.wayOnRiderLevel(worldToLngLat(x, y, loader), bridge);
+    this.riderLevelCache.set(key, ans);
+    return ans;
   }
-  setRiderOnBridge(on: boolean | undefined): void { if (this._ownGround) this._ownGround.riderOnBridge = on; }
+  setRiderOnBridge(on: boolean | undefined): void {
+    if (on !== this.lastRiderOnBridge) {
+      this.lastRiderOnBridge = on;
+      this.riderLevelCache.clear();
+    }
+    if (this._ownGround) this._ownGround.riderOnBridge = on;
+  }
 
   private riderSurface(): any { return this._ownGround && this._ownGround.ready ? this._ownGround : null; }
   /** Reveal prime (revealSurface.ts, #267): `?revealLight=0` or `window.__canalRecallRevealLight = false` turns it off. */
@@ -1770,6 +1792,7 @@ export class OwnWorldView implements WorldViewOracles {
 
   sync(camera: GameCamera & { projector?: unknown }, loader: LoaderFrame, canvas: HTMLCanvasElement): void {
     if (!this.ready || !camera || !loader || !canvas || loader._lastCenterLat == null) return;
+    if (this.riderLevelCache.size) this.riderLevelCache.clear();
     const rec = hitchRecorder();
     if (rec) rec.open(PH.sync);
     this.loader = loader;

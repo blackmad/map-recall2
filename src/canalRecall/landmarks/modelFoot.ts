@@ -18,6 +18,47 @@ export const FOOT = {
 /** The two kinds of three.js buffer this needs; passed in because the page's three.js is a bundle of its own. */
 export interface FootThree { BufferAttribute: new (array: Float32Array, itemSize: number) => BufferAttribute; Vector3: new () => { x: number; y: number; z: number; set(x: number, y: number, z: number): unknown; applyMatrix4(m: Matrix4): unknown; transformDirection(m: Matrix4): unknown } }
 
+/** Lowers the foot of a freshly loaded model (its root at the model's own zero, y up), sliced into per-mesh steps for `_inTurns`. */
+export function sinkFootSteps(three: FootThree, root: Object3D): (() => void)[] {
+  const meshes: Mesh[] = [];
+  root.updateMatrixWorld(true);
+  const bound = (g: Mesh['geometry']): void => { if (!ensureGeometryBounds(three, g)) { g.computeBoundingBox(); g.computeBoundingSphere(); } };
+  const toRoot = root.matrixWorld.clone().invert();
+  let lowest = Infinity;
+  root.traverse(o => {
+    const mesh = o as Mesh;
+    if (!mesh.isMesh || !mesh.geometry?.attributes.position) return;
+    if (!mesh.geometry.boundingBox) bound(mesh.geometry);
+    const b = mesh.geometry.boundingBox!.clone().applyMatrix4(toRoot.clone().multiply(mesh.matrixWorld));
+    lowest = Math.min(lowest, b.min.y);
+    meshes.push(mesh);
+  });
+  if (lowest < -FOOT.ownFootM || lowest > FOOT.floorM || !meshes.length) return [];
+  const at = new three.Vector3(), n = new three.Vector3(), done = new Set<unknown>();
+  let moved = 0;
+  const steps: (() => void)[] = meshes.map(mesh => () => {
+    const geometry = mesh.geometry, p = geometry?.attributes.position as BufferAttribute | InterleavedBufferAttribute | undefined, normal = geometry?.attributes.normal;
+    if (!geometry || !p || done.has(geometry) || (mesh as { isInstancedMesh?: boolean }).isInstancedMesh || (mesh as { isSkinnedMesh?: boolean }).isSkinnedMesh) return;
+    done.add(geometry);
+    const m = toRoot.clone().multiply(mesh.matrixWorld), back = m.clone().invert(), e = m.elements;
+    const xyz = positionsOf(p as unknown as Parameters<typeof positionsOf>[0]);
+    let out: Float32Array | null = null;
+    for (let i = 0; i < p.count; i++) {
+      const x = xyz[i * 3], y = xyz[i * 3 + 1], z = xyz[i * 3 + 2];
+      if (e[1] * x + e[5] * y + e[9] * z + e[13] > FOOT.floorM) continue;
+      if (normal) { n.set(normal.getX(i), normal.getY(i), normal.getZ(i)); n.transformDirection(m); if (n.y > FOOT.upMin) continue; }
+      out ??= new Float32Array(xyz);
+      at.set(x, y, z); at.applyMatrix4(m); at.y -= FOOT.deepM; at.applyMatrix4(back);
+      out[i * 3] = at.x; out[i * 3 + 1] = at.y; out[i * 3 + 2] = at.z; moved++;
+    }
+    if (!out) return;
+    geometry.setAttribute('position', new three.BufferAttribute(out, 3));
+    geometry.boundingBox = null; geometry.boundingSphere = null; bound(geometry);
+  });
+  steps.push(() => { if (moved) root.userData.footLowest = lowest; });
+  return steps;
+}
+
 /** Lowers the foot of a freshly loaded model (its root at the model's own zero, y up). Returns the vertices moved. */
 export function sinkFoot(three: FootThree, root: Object3D): number {
   let moved = 0;

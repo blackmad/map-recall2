@@ -61,7 +61,7 @@ import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRange
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
 // Lane R4-G (#250): a textured model's images resident at a capped size while they stay finer than the screen.
 import { cappedSize, landmarkTexCapFlag, nearestPixelsPerMetre, texelDensity, wantsCap } from '../../../src/canalRecall/landmarks/landmarkTexCap.ts';
-import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/modelFoot.ts';
+import { sinkFoot, sinkFootSteps, standingMinY } from '../../../src/canalRecall/landmarks/modelFoot.ts';
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
@@ -715,9 +715,11 @@ export class SignatureLandmarks {
     // Hosts also draw ordinary shells/roofs outside the basemap. Notify on
     // disable, rollback and removal as well as successful insertion, so an
     // unavailable replacement immediately restores every fallback layer.
-    const suppressionRevision = JSON.stringify(this.shownSuppressOsmIds());
-    if (suppressionRevision !== this._suppressionRevision) {
-      this._suppressionRevision = suppressionRevision;
+    const suppressing = this.enabled && this.suppressing ? this._suppressingEntries() : [];
+    const suppressionToken = suppressing.map(e => e.spec.id).join('\n');
+    if (suppressionToken !== this._suppressionToken) {
+      this._suppressionToken = suppressionToken;
+      this._suppressionRevision = suppressionToken;
       this.onSuppressionChanged();
     }
   }
@@ -1171,7 +1173,7 @@ export class SignatureLandmarks {
           hitchBegin();
           let dressing = null;
           try { dressing = this._dress(gltf, spec); } finally { hitchEnd('landmark-parse', 0, spec.id); }
-          const finishPrep = target => this._inTurns(spec, [() => this._shade(target, spec)], reveal).then(() => onLoadedTimed(target), onError).catch(onError);
+          const finishPrep = target => this._inTurns(spec, this._shadeSteps(target, spec), reveal).then(() => onLoadedTimed(target), onError).catch(onError);
           if (dressing) return dressing.then(finishPrep, onError).catch(onError);
           return finishPrep(gltf);
         };
@@ -1213,7 +1215,9 @@ export class SignatureLandmarks {
         }
       });
       const records = [];
+      const shouldYield = !this._suspended && !(globalThis.__canalUploadCoordinator?.hurried?.() ?? true) && flagOn('landmarkShadeSlice');
       for (const [texture, { size, meshes }] of uses) {
+        if (shouldYield) await this._turn();
         let density = Infinity;
         for (const mesh of meshes) {
           const g = mesh.geometry, pos = g.attributes.position, uv = g.attributes.uv, world = new Float32Array(pos.count * 3), v = new THREE.Vector3();
@@ -1291,7 +1295,26 @@ export class SignatureLandmarks {
     if (scene && pageFastBounds()) ensureBounds(THREE, scene);
     if (!this.sharedFrame?.compileAsync) return Promise.resolve();
     this.sharedFrame.constructor.setShadows(scene, true, true);
-    return this.sharedFrame.compileAsync(scene);
+    return this.sharedFrame.compileAsync(scene).then(() => {
+      if (!scene || !flagOn('prewarmDissolve')) return;
+      if (this._arriveOn === undefined) this._arriveOn = landmarkArriveFlag();
+      if (this._dissolveOn === undefined) this._dissolveOn = landmarkDissolveFlag();
+      if (!this._arriveOn && !this._dissolveOn) return;
+      return this._prewarmDissolveAsync([scene]);
+    });
+  }
+
+  _prewarmDissolveAsync(roots) {
+    this._levelFades ||= new LevelDissolves();
+    this._dissolveWarmth ||= new DissolveWarmth();
+    const cold = this._dissolveWarmth.cold(roots);
+    if (!cold.size) return Promise.resolve();
+    const frame = this.sharedFrame;
+    return this._dissolveWarmth.warmUp(cold, items => {
+      const group = new THREE.Group();
+      for (const item of items) { const mesh = new THREE.Mesh(item.geometry, item.material); mesh.receiveShadow = item.receiveShadow; group.add(mesh); }
+      return group;
+    }, group => frame?.compileAsync ? frame.compileAsync(group) : Promise.resolve());
   }
 
   /**
@@ -1316,6 +1339,15 @@ export class SignatureLandmarks {
     normaliseLandmarkMaterials(THREE, gltf.scene);
     if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) sinkFoot(THREE, gltf.scene);
     return gltf;
+  }
+
+  _shadeSteps(gltf, spec) {
+    if (!flagOn('landmarkShadeSlice')) return [() => this._shade(gltf, spec)];
+    const steps = [() => { normaliseLandmarkMaterials(THREE, gltf.scene); }];
+    if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) {
+      steps.push(() => sinkFootSteps(THREE, gltf.scene));
+    }
+    return steps;
   }
 
   /**
@@ -1367,10 +1399,25 @@ export class SignatureLandmarks {
           gltf.scene.userData.softGlare = softenBakedGlare(THREE, gltf.scene);
           window.__canalRecallSoftGlareLog?.push([spec.id, gltf.scene.userData.softGlare]);
         });
-        dressSteps.push(() => {
-          look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null, readBrick: readBrickOf(spec?.id) });
-          gltf.scene.userData.recipeLook = true;
-        });
+        const applyOpts = { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null, readBrick: readBrickOf(spec?.id) };
+        const meshes = [];
+        gltf.scene.updateWorldMatrix(true, true);
+        gltf.scene.traverse(o => { if (o.isMesh) meshes.push(o); });
+        if (meshes.length > 8) {
+          for (let i = 0; i < meshes.length; i += 8) {
+            const batch = meshes.slice(i, i + 8);
+            dressSteps.push(() => {
+              const proxy = { matrixWorld: gltf.scene.matrixWorld, updateWorldMatrix() {}, traverse(fn) { for (const m of batch) fn(m); } };
+              look.apply(proxy, applyOpts);
+            });
+          }
+          dressSteps.push(() => { gltf.scene.userData.recipeLook = true; });
+        } else {
+          dressSteps.push(() => {
+            look.apply(gltf.scene, applyOpts);
+            gltf.scene.userData.recipeLook = true;
+          });
+        }
         if (kitDress) dressSteps.push(() => {
           gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
         });
@@ -2485,7 +2532,7 @@ export class SignatureLandmarks {
       if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(gltf.scene); done(); return; }
       const scene = gltf.scene;
       this._inTurns(spec, [
-        () => this._dressLevel(gltf, spec), () => this._shade(gltf, spec),
+        () => this._dressLevel(gltf, spec), ...this._shadeSteps(gltf, spec),
         () => { if (level === 'lod1') this._mergeLevel(scene); this._fadeOptOut(spec, scene); },
         ...this._levelSteps(spec, scene, level, true),
         () => this._prewarmShadowStandIn(spec, scene, level),
