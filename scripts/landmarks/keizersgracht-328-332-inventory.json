@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-328-332",
+ "pand": "0363100012174400",
+ "brief": "scripts/landmarks/keizersgracht-328-332-brief.md",
+ "signature": [
+  "bow-332",
+  "point-328"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 15.6,
+   "centre": [
+    4.884282,
+    52.369804
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00765",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bow-332",
+     "kind": "crest",
+     "where": "332: white lijst that swells into a bow over the middle",
+     "approxSizeM": [
+      6.4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000174",
+     "how": "poly, canalRow cornice"
+    },
+    {
+     "id": "point-328",
+     "kind": "crest",
+     "where": "328: black pointed gable with a white verge",
+     "approxSizeM": [
+      4.6,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000175",
+     "how": "canalRow swept gable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-273",
+   "bearing": 273,
+   "lengthM": 15.5,
+   "centre": [
+    4.884024,
+    52.3698135
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

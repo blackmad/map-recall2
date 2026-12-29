@@ -1,0 +1,39 @@
+{
+ "id": "keizersgracht-403-409",
+ "name": "Keizersgracht 403-409",
+ "heightMetres": 23.9,
+ "galleryView": {
+  "yawDeg": -77,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012172281 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012172281 Keizersgracht 403; 0363100012172280 Keizersgracht 405; 0363100012172277 Keizersgracht 407; 0363100012169442 Keizersgracht 409",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6b564f",
+  "pink": "#e6e2d8",
+  "bronze": "#958c7b"
+ },
+ "attribution": {
+  "title": "Keizersgracht 403-409",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  150,
+  3,
+  92,
+  94,
+  182,
+  183
+ ]
+}

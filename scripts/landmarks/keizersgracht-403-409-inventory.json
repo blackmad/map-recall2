@@ -1,0 +1,200 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-403-409",
+ "pand": "0363100012172281",
+ "brief": "scripts/landmarks/keizersgracht-403-409-brief.md",
+ "signature": [
+  "k403-gable",
+  "k407-cornice",
+  "k409-pediment"
+ ],
+ "walls": [
+  {
+   "tag": "w01-3",
+   "bearing": 3,
+   "lengthM": 28,
+   "centre": [
+    4.884993,
+    52.367536
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-256",
+   "bearing": 256,
+   "lengthM": 17.1,
+   "centre": [
+    4.88484,
+    52.3674015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00844",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k403-gable",
+     "kind": "crest",
+     "where": "403: steep pointed gable with a round-headed cap and arched hoist doors",
+     "approxSizeM": [
+      7.3,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000150",
+     "how": "step gable swept, archMouth, slabs"
+    },
+    {
+     "id": "k405-lijst",
+     "kind": "crest",
+     "where": "405: deep white lijst on paired brackets",
+     "approxSizeM": [
+      7.5,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000149",
+     "how": "cornice consoles"
+    },
+    {
+     "id": "k407-cornice",
+     "kind": "crest",
+     "where": "407: swept white gable sides, urns and a heavy flaring cornice",
+     "approxSizeM": [
+      7.5,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000148",
+     "how": "sweptEdge, slabs, urn"
+    },
+    {
+     "id": "k409-pediment",
+     "kind": "crest",
+     "where": "409: low pediment with carving",
+     "approxSizeM": [
+      7,
+      1.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000147",
+     "how": "poly, lumps"
+    },
+    {
+     "id": "k409-door",
+     "kind": "other",
+     "where": "409: carved crest over the door",
+     "approxSizeM": [
+      2.2,
+      4.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002363_pano_0000_000007",
+     "how": "poly, lumps"
+    }
+   ]
+  },
+  {
+   "tag": "w03-260",
+   "bearing": 260,
+   "lengthM": 7.5,
+   "centre": [
+    4.884798,
+    52.367509
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 7.2,
+   "centre": [
+    4.885195,
+    52.3674975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-3",
+   "bearing": 3,
+   "lengthM": 6.4,
+   "centre": [
+    4.885103,
+    52.3674032
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-92",
+   "bearing": 92,
+   "lengthM": 5.8,
+   "centre": [
+    4.8851215,
+    52.3674408
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-183",
+   "bearing": 183,
+   "lengthM": 4.7,
+   "centre": [
+    4.8851575,
+    52.3674658
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-182",
+   "bearing": 182,
+   "lengthM": 4.3,
+   "centre": [
+    4.8850884,
+    52.3674155
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

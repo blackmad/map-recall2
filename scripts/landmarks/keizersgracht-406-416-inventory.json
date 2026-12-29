@@ -1,0 +1,212 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-406-416",
+ "pand": "0363100012169439",
+ "brief": "scripts/landmarks/keizersgracht-406-416-brief.md",
+ "signature": [
+  "twins-lijst",
+  "n410-tops",
+  "n412-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 22.6,
+   "centre": [
+    4.8841695,
+    52.3685275
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241121_1354_Track03_Sphere_00922",
+   "capturedAt": "2024-11-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "twins-lijst",
+     "kind": "crest",
+     "where": "416 and 414: one lijst on carved consoles, an open parapet",
+     "approxSizeM": [
+      17,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000160",
+     "how": "slabs, poly, lumps"
+    },
+    {
+     "id": "n412-dormer",
+     "kind": "crest",
+     "where": "412: mansard with a round-headed dormer",
+     "approxSizeM": [
+      5.7,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000161",
+     "how": "hip shell, slabs, volutes"
+    },
+    {
+     "id": "n412-arches",
+     "kind": "other",
+     "where": "412: carved flat arches",
+     "approxSizeM": [
+      1.5,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000161",
+     "how": "poly, keystones"
+    },
+    {
+     "id": "n410-tops",
+     "kind": "sculpture",
+     "where": "410: carved half rounds with masks",
+     "approxSizeM": [
+      1.4,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000162",
+     "how": "poly, lumps"
+    },
+    {
+     "id": "n410-gable",
+     "kind": "crest",
+     "where": "410: latticed parapet, small gable with scrolls",
+     "approxSizeM": [
+      5.9,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000162",
+     "how": "poly, volutes"
+    },
+    {
+     "id": "n408-keys",
+     "kind": "sculpture",
+     "where": "408: carved keystones",
+     "approxSizeM": [
+      0.3,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000163",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-3",
+   "bearing": 3,
+   "lengthM": 13.1,
+   "centre": [
+    4.884083,
+    52.368632
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-4",
+   "bearing": 4,
+   "lengthM": 10.4,
+   "centre": [
+    4.88376,
+    52.36849
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-4",
+   "bearing": 4,
+   "lengthM": 9.9,
+   "centre": [
+    4.8838385,
+    52.3686405
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-275",
+   "bearing": 275,
+   "lengthM": 7.5,
+   "centre": [
+    4.8837615,
+    52.3686095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-180",
+   "bearing": 180,
+   "lengthM": 5.9,
+   "centre": [
+    4.8838005,
+    52.368576
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-274",
+   "bearing": 274,
+   "lengthM": 5.6,
+   "centre": [
+    4.8836815,
+    52.368468
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-4",
+   "bearing": 4,
+   "lengthM": 5.2,
+   "centre": [
+    4.883947,
+    52.3686065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

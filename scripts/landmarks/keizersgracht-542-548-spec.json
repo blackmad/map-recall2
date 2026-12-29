@@ -1,0 +1,35 @@
+{
+ "id": "keizersgracht-542-548",
+ "name": "Keizersgracht 542-548",
+ "heightMetres": 16.9,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012171443 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012171443 Keizersgracht 546; 0363100012171526 Keizersgracht 542-548",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#454145",
+  "ochre": "#6d5a53",
+  "green": "#39424a"
+ },
+ "attribution": {
+  "title": "Keizersgracht 542-548",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  224,
+  314
+ ]
+}

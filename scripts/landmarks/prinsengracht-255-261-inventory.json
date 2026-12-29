@@ -1,0 +1,159 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-255-261",
+ "pand": "0363100012169063",
+ "brief": "scripts/landmarks/prinsengracht-255-261-brief.md",
+ "signature": [
+  "p255-gable",
+  "p255-board",
+  "p257-hatch",
+  "p261-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 23.8,
+   "centre": [
+    4.884153,
+    52.375439
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_03190",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p255-gable",
+     "kind": "crest",
+     "where": "255: bell gable",
+     "approxSizeM": [
+      6.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000338",
+     "how": "bellGable"
+    },
+    {
+     "id": "p255-board",
+     "kind": "sign",
+     "where": "255-257: white board RAPPANGE MAKELAAR, ASSURADEUR AANNEMER",
+     "approxSizeM": [
+      12.4,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000338",
+     "how": "letters"
+    },
+    {
+     "id": "p257-hatch",
+     "kind": "other",
+     "where": "257: hoisting hatch through the lijst under a pediment",
+     "approxSizeM": [
+      2.0,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000338",
+     "how": "lijst, poly"
+    },
+    {
+     "id": "p261-gable",
+     "kind": "crest",
+     "where": "261: pointed warehouse gable with two loading doors",
+     "approxSizeM": [
+      5.8,
+      8.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000338",
+     "how": "stepGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-119",
+   "bearing": 119,
+   "lengthM": 6.6,
+   "centre": [
+    4.8844995,
+    52.375408
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-120",
+   "bearing": 120,
+   "lengthM": 6.3,
+   "centre": [
+    4.8844632,
+    52.3753532
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-210",
+   "bearing": 210,
+   "lengthM": 5.9,
+   "centre": [
+    4.8844415,
+    52.375277
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-120",
+   "bearing": 120,
+   "lengthM": 5.8,
+   "centre": [
+    4.8843829,
+    52.3752675
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-30",
+   "bearing": 30,
+   "lengthM": 5.8,
+   "centre": [
+    4.8844772,
+    52.3753157
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

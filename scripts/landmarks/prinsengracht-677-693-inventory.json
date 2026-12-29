@@ -1,0 +1,158 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-677-693",
+ "pand": "0363100012243506",
+ "brief": "scripts/landmarks/prinsengracht-677-693-brief.md",
+ "signature": [
+  "gelderland-687",
+  "names-provinces",
+  "bell-677"
+ ],
+ "walls": [
+  {
+   "tag": "w01-227",
+   "bearing": 227,
+   "lengthM": 22.4,
+   "centre": [
+    4.88394,
+    52.3656675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02705",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gelderland-687",
+     "kind": "crest",
+     "where": "687: the broader middle gable between two pilasters, crested window over the door",
+     "approxSizeM": [
+      6.44,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001039",
+     "how": "scrollNeckGable, poly, lumps"
+    },
+    {
+     "id": "six-gables",
+     "kind": "crest",
+     "where": "681, 683, 685, 689, 691, 693: six like neck gables with shell crowns and rosettes",
+     "approxSizeM": [
+      5.3,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001038",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "names-provinces",
+     "kind": "sign",
+     "where": "the names of the seven provinces under the second floor",
+     "approxSizeM": [
+      2.4,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002970_pano_0007_000345",
+     "how": "letters"
+    },
+    {
+     "id": "bell-677",
+     "kind": "crest",
+     "where": "677: bell gable with a rococo crest",
+     "approxSizeM": [
+      6.3,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001036",
+     "how": "bellGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-316",
+   "bearing": 316,
+   "lengthM": 16.9,
+   "centre": [
+    4.8839165,
+    52.365794
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-136",
+   "bearing": 136,
+   "lengthM": 15.1,
+   "centre": [
+    4.8841315,
+    52.3656415
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-47",
+   "bearing": 47,
+   "lengthM": 8.4,
+   "centre": [
+    4.884037,
+    52.3658025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-47",
+   "bearing": 47,
+   "lengthM": 5.2,
+   "centre": [
+    4.8841191,
+    52.365749
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-48",
+   "bearing": 48,
+   "lengthM": 4.1,
+   "centre": [
+    4.8841905,
+    52.3657025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

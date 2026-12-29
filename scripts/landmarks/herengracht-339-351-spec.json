@@ -1,0 +1,38 @@
+{
+ "id": "herengracht-339-351",
+ "name": "Herengracht 339-351 (Ambassade Hotel)",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": -88,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012172047 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012172047 Herengracht 341; 0363100012171821 Herengracht 339-351",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6b564e",
+  "cream": "#cfc7b2",
+  "stucco": "#b9bcb6",
+  "ochre": "#76594f",
+  "red": "#a9573a",
+  "pink": "#8a3b34"
+ },
+ "attribution": {
+  "title": "Herengracht 339-351 (Ambassade Hotel)",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  6,
+  187
+ ]
+}
