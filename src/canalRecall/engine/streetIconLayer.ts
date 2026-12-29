@@ -73,7 +73,18 @@ export class StreetIconLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.unregister = opts.sharedFrame?.register('street-icons', {
       root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
-      onContextRestored: () => this.pixels.restore(),
+      onContextRestored: () => {
+        this.pixels.restore();
+        for (const i of this.icons) if (i.built) {
+          let freed = false;
+          i.built.group.traverse((o: any) => { if (o.geometry?.userData?.shapesReleased) freed = true; });
+          if (freed) {
+            this.scene.remove(i.built.group);
+            i.built.group.traverse((o: any) => o.geometry?.dispose());
+            i.built = null; i.steps = undefined; i.known = false;
+          }
+        }
+      },
       beforeRender: (ctx: any) => !this.suspended && ctx.zoom >= MIN_ZOOM && this.update(performance.now() / 1000) > 0,
     }, { order: 35 }) ?? null;
   }
@@ -241,6 +252,19 @@ export class StreetIconLayer {
     const h = (i.afloat ? this.waterBase : this.groundBase)?.(i.foot);
     if (h !== undefined && h !== null && Number.isFinite(h)) { i.built!.group.position.z = h + (i.afloat ? 0 : RIDE_BASE_LIFT_M); i.known = true; }
   }
+  private releaseIconGeometry(g: any): any {
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    if (!releasesPixels() || new URLSearchParams(W().location?.search ?? '').get('iconShapes') === '1') return g;
+    for (const attr of [...Object.values(g.attributes || {}), ...(g.index ? [g.index] : [])] as any[]) {
+      if (!attr || attr.isInterleavedBufferAttribute) continue;
+      attr.onUpload(function (this: any) {
+        if (!this.array?.length) return;
+        this.array = new this.array.constructor(0);
+        g.userData.shapesReleased = true;
+      });
+    }
+    return g;
+  }
   private assemble(id: string, still: IconArrays, moving: IconArrays | null, motion: CraneMotion | null): Built {
     const { THREE } = W().CanalRecallThree;
     this.material ??= new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.75, metalness: 0, vertexColors: true });
@@ -248,6 +272,7 @@ export class StreetIconLayer {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(a.positions, 3)); g.setAttribute('color', new THREE.BufferAttribute(a.colours, 3));
       if (a.normals) g.setAttribute('normal', new THREE.BufferAttribute(a.normals, 3)); else g.computeVertexNormals();
+      this.releaseIconGeometry(g);
       const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
       return m;
     };
@@ -283,6 +308,7 @@ export class StreetIconLayer {
     const [l, q, z0, z1] = [r.width / 2, -r.width / 2, r.z - r.height / 2, r.z + r.height / 2];
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([l, r.y, z0, q, r.y, z0, q, r.y, z1, l, r.y, z0, q, r.y, z1, l, r.y, z1]), 3));
     g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, v0, u, v0, u, v1, 0, v0, u, v1, 0, v1]), 2)); g.computeVertexNormals();
+    this.releaseIconGeometry(g);
     const m = new THREE.Mesh(g, this.signs); m.name = `street-icons/${s.id}/sign`; m.frustumCulled = false;
     return m;
   }
@@ -317,6 +343,7 @@ export class StreetIconLayer {
     const order = [0, 1, 2, 0, 2, 3], g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(faces.flatMap(f => order.flatMap(k => f.corners[k]))), 3));
     g.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(faces.flatMap(f => order.flatMap(k => f.uv[k]))), 2)); g.computeVertexNormals();
+    this.releaseIconGeometry(g);
     const mesh = new THREE.Mesh(g, this.mooringSigns.get(key)); mesh.name = `street-icons/${id}/lettering`; mesh.frustumCulled = false;
     return mesh;
   }

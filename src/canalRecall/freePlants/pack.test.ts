@@ -7,7 +7,7 @@ import { GREEN_MODEL_IDS } from '../frontGreens/models.ts';
 import { TUFTS } from '../frontGreens/tuft.ts';
 import { PLANT_MODELS, POT_MODELS } from '../planting/plantingModels.ts';
 import { modelMesh } from '../trees/treeModels.ts';
-import { grow, GROWN, grownTree, KINDS, LEAF_CELL, LEAF_SHEET, leafOf, withLeaf } from './grownTrees.ts';
+import { dropGrownShape, grow, GROWN, grownShapeId, grownTree, KINDS, LEAF_CELL, LEAF_SHEET, leafOf, withLeaf } from './grownTrees.ts';
 
 test('everything is on unless the address says otherwise; a touch device keeps its old trees', () => {
   const parts = ['trees', 'boxes', 'beds'] as const, on = (search: string, touch = false) => parts.filter(p => freePlantsOn(p, search, { matchMedia: () => ({ matches: touch }) })).join();
@@ -55,6 +55,12 @@ test('the grown trees: 1 high, as wide as our own model, with its bark, and the 
     }
   }
   assert.equal(grownTree('tree-palm-0', 'near'), null); assert.equal(grownTree('tree-elm-0', 'speck'), null);
+  assert.deepEqual(grownShapeId('tree-dome-2', 'near'), { shape: 'dome-0', lod: 'near' });
+  const farBefore = grownTree('tree-dome-0', 'far');
+  dropGrownShape('dome-0', 'near');
+  assert.equal(grownTree('tree-dome-0', 'far'), farBefore, 'dropping near keeps far intact');
+  const nearRegrown = grownTree('tree-dome-0', 'near');
+  assert.ok(nearRegrown && nearRegrown.positions.length > 0, 'regrows cleanly after drop');
 });
 test('far leaves take a calmer colour but keep their outline, in every material that draws from it', () => {
   const standard = THREE.ShaderLib.standard.fragmentShader, calm = calmFar(standard);

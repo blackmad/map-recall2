@@ -163,21 +163,20 @@ const parseAerialPois = (): 'all' | number => {
 const coarse = () => !!W().matchMedia?.('(pointer: coarse)')?.matches;
 
 /**
- * Default WebGL multisampling (`?msaa=1|0` overrides). Safari leaves `navigator.deviceMemory` undefined, which
- * previously turned 4x MSAA (and `alphaToCoverage` foliage) on for every iPhone and iPad; touch screens default off.
+ * Default WebGL multisampling (`?msaa=1|0` overrides). Kept on unless the device reports ≤ 3 GB (`vector-map.js`
+ * `canalRecallAntialias`): phones draw at DPR 1.0 (402x874), so turning MSAA off changes visible edges and stays
+ * opt-in (`?msaa=0`) until approved on phone-size comparisons.
  */
 export function defaultAntialias(env: { deviceMemory?: unknown; coarse?: boolean } = {}): boolean {
-  if (env.coarse) return false;
   const memory = Number(env.deviceMemory);
   return !(Number.isFinite(memory) && memory > 0 && memory <= 3);
 }
 
 /**
- * Shadow-caster distance cap (`?shadowCasterM=0|off` disables, `?shadowCasterM=<m>` sets metres). Touch screens cap
- * shadow casters to SHADOW_CASTER_M (150 m) even at notch 0 so 2 Hz shadow-map redraws do not stall for 100+ ms and
- * trip the render governor into dropping sun shadows for the rest of the ride.
+ * Shadow-caster distance cap (`?shadowCasterM=0|off` disables, `?shadowCasterM=<m>` sets metres). Defaults to the
+ * detail governor's `notchM` (null at notch 0 so full-detail frames stay byte-for-byte unchanged, 150 m at notch 1+).
  */
-export function resolveShadowCasterM(notchM: number | null, search = '', touch = false): number | null {
+export function resolveShadowCasterM(notchM: number | null, search = '', _touch = false): number | null {
   try {
     const raw = new URLSearchParams(search).get('shadowCasterM');
     if (raw === '0' || raw === 'off' || raw === 'false') return null;
@@ -186,7 +185,6 @@ export function resolveShadowCasterM(notchM: number | null, search = '', touch =
       if (Number.isFinite(asked) && asked > 0) return asked;
     }
   } catch (_) { /* malformed query */ }
-  if (touch) return notchM === null ? SHADOW_CASTER_M : Math.min(notchM, SHADOW_CASTER_M);
   return notchM;
 }
 

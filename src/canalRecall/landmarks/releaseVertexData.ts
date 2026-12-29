@@ -41,7 +41,7 @@ function release(this: THREE.BufferAttribute): void {
 }
 
 /** Marks a geometry's positions and index to go on upload, where the page can read them back. */
-function releaseShapeOnUpload(geometry: THREE.BufferGeometry, glOf: () => WebGL2RenderingContext | null): void {
+export function releaseShapeOnUpload(geometry: THREE.BufferGeometry, glOf: () => WebGL2RenderingContext | null, onPositionUpload?: () => void): void {
   const position = geometry.attributes.position as THREE.BufferAttribute | undefined;
   if (!position || (position as { isInterleavedBufferAttribute?: boolean }).isInterleavedBufferAttribute) return;
   // Measure bounds and foot points while preparing the model, not inside attribute.onUpload mid-render.
@@ -65,6 +65,7 @@ function releaseShapeOnUpload(geometry: THREE.BufferGeometry, glOf: () => WebGL2
       }
       onCard.set(this, { gl, buffer, length: this.array.length });
       release.call(this);
+      if (attribute === position) onPositionUpload?.();
     });
   }
 }

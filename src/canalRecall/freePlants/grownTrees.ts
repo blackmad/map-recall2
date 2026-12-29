@@ -82,10 +82,27 @@ export function grow(shape: string): Record<Lod, PlantMesh> {
   grown.set(shape, both); return both;
 }
 
+/** Canonical grown shape and LOD for one of our tree keys (`tree-elm-2`, `near`), or null when not EZ-Tree grown. */
+export function grownShapeId(key: string, lod: string): { shape: string; lod: Lod } | null {
+  const [, kind, variant] = key.split('-'), k = KINDS[kind];
+  return k && (lod === 'near' || lod === 'far') ? { shape: `${kind}-${Number(variant) % k.seeds.length}`, lod } : null;
+}
+
+/** Drop a grown LOD's CPU arrays once wrapped in a BufferGeometry whose attributes free on upload. */
+export function dropGrownShape(shape: string, lod: Lod): void {
+  const entry = grown.get(shape) as Partial<Record<Lod, PlantMesh>> | undefined;
+  if (!entry) return;
+  delete entry[lod];
+  if (!entry.near && !entry.far) grown.delete(shape);
+}
+
 /** The grown model of one of our tree models (`tree-elm-2`), or null: that one stays our own. */
 export function grownTree(key: string, lod: string): PlantMesh | null {
-  const [, kind, variant] = key.split('-'), k = KINDS[kind];
-  return k && (lod === 'near' || lod === 'far') ? grow(`${kind}-${Number(variant) % k.seeds.length}`)[lod] : null;
+  const id = grownShapeId(key, lod);
+  if (!id) return null;
+  const entry = grown.get(id.shape) as Partial<Record<Lod, PlantMesh>> | undefined;
+  if (entry && !entry[id.lod]) grown.delete(id.shape);
+  return grow(id.shape)[id.lod];
 }
 
 /** The value nine in ten stay under. */

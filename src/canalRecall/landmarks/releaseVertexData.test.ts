@@ -92,3 +92,24 @@ test('without a graphics context to read back from, the shape stays', () => {
   upload(mesh.geometry.attributes.position as THREE.BufferAttribute); upload(mesh.geometry.index!);
   assert.deepEqual([mesh.geometry.attributes.position.array.length, mesh.geometry.index!.array.length], [72, 36]);
 });
+
+test('releaseShapeOnUpload fires onPositionUpload across initial and subsequent uploads and restores via withVertexData', async () => {
+  const { releaseShapeOnUpload } = await import('./releaseVertexData.ts');
+  const g = new THREE.BoxGeometry(1, 2, 3), c = card();
+  let uploads = 0;
+  releaseShapeOnUpload(g, () => c.gl, () => { uploads++; });
+  c.upload(g.attributes.position as THREE.BufferAttribute);
+  c.upload(g.index!, true);
+  assert.equal(uploads, 1);
+  assert.equal(g.attributes.position.array.length, 0);
+  const lifted = withVertexData(g, () => {
+    const arr = g.attributes.position.array.slice() as Float32Array;
+    for (let i = 2; i < arr.length; i += 3) arr[i] += 1.5;
+    return arr;
+  });
+  (g.attributes.position as any).array = lifted;
+  c.upload(g.attributes.position as THREE.BufferAttribute);
+  assert.equal(uploads, 2);
+  assert.equal(g.attributes.position.array.length, 0);
+  withVertexData(g, () => assert.deepEqual(g.attributes.position.array, lifted));
+});

@@ -690,19 +690,21 @@ test('setStreetHighlights: showDestination=false clears and hides the ground des
   assert.equal(calls.at(-1), null);
 });
 
-test('touch MSAA and shadow-caster defaults: off and 150 m on coarse pointers, overridable by query', async () => {
+test('touch MSAA and shadow-caster defaults preserve notch-0 visual parity while honoring query overrides', async () => {
   const { defaultAntialias, resolveShadowCasterM } = await import('./ownWorldView');
   const { SHADOW_CASTER_M } = await import('./frameBudget');
-  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: true }), false, 'Safari iPhone/iPad omits deviceMemory');
-  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: true }), false);
+  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: true }), true, 'keeps MSAA on by default at DPR 1.0');
+  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: true }), true);
+  assert.equal(defaultAntialias({ deviceMemory: 2, coarse: true }), false);
   assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: false }), true, 'desktop Safari keeps MSAA');
   assert.equal(defaultAntialias({ deviceMemory: 8, coarse: false }), true);
   assert.equal(defaultAntialias({ deviceMemory: 2, coarse: false }), false);
 
-  assert.equal(resolveShadowCasterM(null, '', true), SHADOW_CASTER_M, 'touch caps shadow casters at notch 0');
+  assert.equal(resolveShadowCasterM(null, '', true), null, 'notch 0 keeps full shadow box unless governor steps');
+  assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '', true), SHADOW_CASTER_M, 'notch 1+ applies 150 m caster cap');
   assert.equal(resolveShadowCasterM(null, '', false), null, 'desktop keeps full shadow box at notch 0');
-  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=0', true), null, '?shadowCasterM=0 disables cap');
-  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=off', true), null);
+  assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '?shadowCasterM=0', true), null, '?shadowCasterM=0 disables cap');
+  assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '?shadowCasterM=off', true), null);
   assert.equal(resolveShadowCasterM(null, '?shadowCasterM=120', true), 120);
 });
 
