@@ -146,7 +146,6 @@ export class StreetIconLayer {
     const stepped = iconStepsOn();
     if (harbourCranesOn()) HARBOUR_CRANES.forEach((c, i) => this.icons.push({
       id: c.id, at: c.at, foot: c.at, yaw: yawOf(c.bearing), range: CRANE_RANGE_M, phase: (i * 0.37) % 1, built: null,
-      ...(stepped ? { makeSteps: () => this.craneSteps(c) } : {}),
       build: () => { const m = craneModel(c); return this.assemble(c.id, m.still, m.moving, m.motion); },
     }));
     // A stall's own frame has its counter on +y, a quarter turn from +x.

@@ -560,7 +560,7 @@ export class BuildingTileStreamer {
       return new URLSearchParams(g.location?.search ?? '').get('fastCityFollow') !== '0';
     } catch { return true; }
   })();
-  private lastFollowGate: { at: number; lng: number; lat: number; zoomBucket: number; bearing: number; pitch: number } | null = null;
+  private lastFollowGate: { at: number; lng: number; lat: number; zoomBucket: number; bearing: number; pitch: number; bw: number; bh: number } | null = null;
 
   followCamera(): void {
     if (this.suspended) return;
@@ -572,28 +572,31 @@ export class BuildingTileStreamer {
     this.aimed = true;
     const centre = this.camera.center();
     const zoomBucket = Math.round(this.camera.zoom() * 2) / 2;
+    const viewBounds = this.bounds();
+    const bw = Math.max(0, viewBounds.east - viewBounds.west), bh = Math.max(0, viewBounds.north - viewBounds.south);
     if (this.fastCityFollow && wasAimed && !this.preloadBounds && this.lastFollowSignature && this.lastFollowGate) {
       const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
       const g = this.lastFollowGate;
       let bearing = 0, pitch = 0;
       try { bearing = this.camera.bearing(); pitch = this.camera.pitch(); } catch { /* shim without bearing/pitch */ }
-      if (now - g.at < 100 && zoomBucket === g.zoomBucket && Math.abs(pitch - g.pitch) < 4 && Math.abs(((bearing - g.bearing + 540) % 360) - 180) < 12) {
+      const sameSpan = Math.abs(bw - g.bw) <= Math.max(1e-6, g.bw * 0.05) && Math.abs(bh - g.bh) <= Math.max(1e-6, g.bh * 0.05);
+      if (sameSpan && now - g.at < 100 && zoomBucket === g.zoomBucket && Math.abs(pitch - g.pitch) < 4 && Math.abs(((bearing - g.bearing + 540) % 360) - 180) < 12) {
         const kx = 111_320 * Math.cos(centre.lat * Math.PI / 180), ky = 110_540;
         const dx = (centre.lng - g.lng) * kx, dy = (centre.lat - g.lat) * ky;
         if (dx * dx + dy * dy < 144) return;
       }
-      this.lastFollowGate = { at: now, lng: centre.lng, lat: centre.lat, zoomBucket, bearing, pitch };
+      this.lastFollowGate = { at: now, lng: centre.lng, lat: centre.lat, zoomBucket, bearing, pitch, bw, bh };
     } else if (this.fastCityFollow) {
       const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
       let bearing = 0, pitch = 0;
       try { bearing = this.camera.bearing(); pitch = this.camera.pitch(); } catch { /* shim without bearing/pitch */ }
-      this.lastFollowGate = { at: now, lng: centre.lng, lat: centre.lat, zoomBucket, bearing, pitch };
+      this.lastFollowGate = { at: now, lng: centre.lng, lat: centre.lat, zoomBucket, bearing, pitch, bw, bh };
     }
     const tile = tileFor(centre.lng, centre.lat, this.zoom);
     // The tiles the view needs, not just the centre: tilting or turning the
     // camera widens the visible ground without moving the centre tile or the
     // zoom bucket, and those tiles used to stay unrequested (bare patches).
-    const needed = tilesCovering(this.bounds(), this.zoom, 0).map(tileKey).join(',');
+    const needed = tilesCovering(viewBounds, this.zoom, 0).map(tileKey).join(',');
     const ahead = this.lookAhead.flatMap(area => tilesCovering(area, this.zoom, 0).map(tileKey)).join(',');
     // The ring follows the rider (worldRing.ts ringSignature): its cells change inside one z14 tile.
     const ring = this.world ? ringSignature(this.planRing()) : '';

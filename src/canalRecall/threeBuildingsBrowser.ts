@@ -1221,7 +1221,6 @@ export class ThreeBuildings {
     if (this.visible === visible) return;
     this.visible = visible;
     for (const entry of this.bakedEntries.values()) entry.mesh.visible = visible;
-    this.surveyedRoofsDirty = true;
     this.refreshSurveyedRoofOwnership();
     this.map.triggerRepaint();
   }
@@ -1432,7 +1431,6 @@ export class ThreeBuildings {
       this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
     }
     if (this.fastDetailRegroup && droppedAny) {
-      this.surveyedRoofsDirty = true;
       this.refreshSurveyedRoofOwnership();
       if (droppedNear) this.refreshDetailOwnership();
       if (droppedNearBoat) this.refreshNearBoatOwnership();
@@ -2797,7 +2795,6 @@ export class ThreeBuildings {
     if (arriving || crossFade) this.fadeIn(key, mesh);
     if (crossFade && !this.fading.has(key)) this.dropOutgoing(key);
     if (this.firstShellTime === null && key.startsWith(COARSE_PREFIX)) this.firstShellTime = performance.now();
-    this.surveyedRoofsDirty = true;
     this.refreshSurveyedRoofOwnership();
     mesh.userData.coarse = key.startsWith(COARSE_PREFIX);
     mesh.userData.boatFar = key.startsWith(BOAT_PREFIX) && !isNearBoatKey(key);
@@ -3067,7 +3064,6 @@ export class ThreeBuildings {
     this.roomKit?.setChunk(key, []);
     if (held.mesh && !(fadeOut && this.fades(key) && this.fadeOut(held.mesh, key.startsWith('near:') ? new Set(held.ranges.keys()) : undefined))) this.disposeMesh(held.mesh);
     this.chunks.delete(key);
-    this.surveyedRoofsDirty = true;
     if (deferRefresh) return;
     this.refreshSurveyedRoofOwnership();
     if (key.startsWith('near:')) this.refreshDetailOwnership();
@@ -3090,15 +3086,9 @@ export class ThreeBuildings {
     this.leaving.clear();
   }
 
-  private surveyedRoofsDirty = true;
-  private surveyedRoofsAboveMinZoom: boolean | null = null;
   private refreshSurveyedRoofOwnership(): void {
-    const above = this.visible && this.ready && this.view.zoom() > MIN_ZOOM;
-    if (this.fastDetailRegroup && !this.surveyedRoofsDirty && above === this.surveyedRoofsAboveMinZoom) return;
-    this.surveyedRoofsDirty = false;
-    this.surveyedRoofsAboveMinZoom = above;
     const ids = new Set<string>();
-    if (above) for (const entry of this.chunks.values()) if (entry.mesh)
+    if (this.visible && this.ready && this.view.zoom() > MIN_ZOOM) for (const entry of this.chunks.values()) if (entry.mesh)
       for (const id of entry.mesh.userData.boundParentIds ?? []) ids.add(id);
     const previous = this.map._surveyedEnvelopeRoofIds;
     if (previous && previous.length === ids.size && previous.every(id => ids.has(id))) return;
