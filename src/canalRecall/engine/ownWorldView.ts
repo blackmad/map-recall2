@@ -1631,6 +1631,7 @@ export class OwnWorldView implements WorldViewOracles {
    */
   holdRidePose(camera: GameCamera & { projector?: unknown }, loader: LoaderFrame, canvas: HTMLCanvasElement): void {
     if (!this.poisLoading) { this.poisLoading = true; void this.loadPois(); }
+    this._threeBuildings?.resetDetailAim?.();
     if (!this.startSettleOn || this._startSettle.done) return;
     this._startPose = { camera, loader, canvas };
     this._startHeld = true;
@@ -1751,6 +1752,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (!p || !this.ready || !p.loader || p.loader._lastCenterLat == null) return;
     const [lng, lat] = worldToLngLat(p.worldX, p.worldY, p.loader);
     this.cameraMap.jumpTo({ center: [lng, lat], zoom: Number.isFinite(p.options.zoom) ? p.options.zoom : this.camera.zoom() || 17, bearing: p.options.bearing ?? 0, pitch: p.options.pitch ?? globalNum('TOPDOWN_TILT_DEGREES', 14) });
+    this._threeBuildings?.resetDetailAim?.();
     this._threeBuildings?.setDetailCentre?.(lng, lat);
     this._completeCity?.followCamera?.();
     this.handRevealPose(p.worldX, p.worldY, p.loader);

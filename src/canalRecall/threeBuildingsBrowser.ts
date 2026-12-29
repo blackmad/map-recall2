@@ -1348,7 +1348,6 @@ export class ThreeBuildings {
    */
   private regroupJob: { diffs: [readonly Feature[], readonly Feature[]][]; changes: [number, number, number, number][] | null; entries: [string, Feature[]][]; i: number; contexts: Map<string, Feature[]> } | null = null;
   private regroupScheduled = false;
-  private detailRegroupDue = false;
   private readonly fastDetailRegroup: boolean = (() => {
     try {
       const g = globalThis as { __canalRecallFastDetailRegroup?: boolean; location?: { search?: string } };
@@ -1359,7 +1358,6 @@ export class ThreeBuildings {
   private setFeaturesNow(features: readonly Feature[]): void {
     const t0 = performance.now();
     this.coverageRegroup = null;
-    this.detailRegroupDue = false;
     const sliced = this.regroupSliced;
     const job = this.regroupJob;
     let diffs: [readonly Feature[], readonly Feature[]][] = [];
@@ -1489,11 +1487,7 @@ export class ThreeBuildings {
     const run = () => {
       this.regroupScheduled = false;
       const budget = this.hurriedNow() ? Infinity : REGROUP_SLICE_MS;
-      if (this.detailRegroupDue) {
-        this.detailRegroupDue = false;
-        hitchBegin();
-        try { this.setFeaturesNow(this.lastFeatures); } finally { hitchEnd('detail-regroup'); }
-      } else if (this.coverageRegroup) this.stepCoverage(budget);
+      if (this.coverageRegroup) this.stepCoverage(budget);
       else if (this.regroupJob) this.stepRegroup(budget);
     };
     if (hurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
@@ -1976,8 +1970,8 @@ export class ThreeBuildings {
         if (bakedDrawn) return true;
         if (cell !== undefined && gate?.holdsFar?.(cell)) return farPartHidden({ bakedDrawn, bakedHolds: true, coarseTile: false, nearTile: false, nearCell: this.nearDrawnIn(tile, cell) });
         // Split shells (coarseSplit.ts): the part's own cell shell, so a tile half built still shows the rest of its far prisms.
-        if (this.coarseSplit && cell !== undefined) { const key = coarseKey(tile, cell, true); return (!!this.chunks.get(key)?.mesh && !this.fading.has(key)) || this.nearDrawnIn(tile); }
-        return this.coarseMeshIn(tile, true) || this.nearDrawnIn(tile);
+        if (this.coarseSplit && cell !== undefined) { const key = coarseKey(tile, cell, true); return this.offscreenCulledCoarse.has(key) || (!!this.chunks.get(key)?.mesh && !this.fading.has(key)) || this.nearDrawnIn(tile); }
+        return (!this.coarseSplit && this.offscreenCulledCoarseTiles.has(tile)) || this.coarseMeshIn(tile, true) || this.nearDrawnIn(tile);
       },
       nearInCell: (cell: string) => { this.nearDrawnIn(''); return this.nearCells.has(cell); },
     };
@@ -2072,6 +2066,13 @@ export class ThreeBuildings {
     return buildSpecialKits(source, look, this.kitLayers(look));
   }
 
+  /** Reset look-ahead velocity and lingering tiles across a spawn/aim teleport or camera handover. */
+  resetDetailAim(): void {
+    this.motion.reset();
+    this.detailBlockState = null;
+    this.detailEvalAt = null;
+  }
+
   /**
    * Detail follows the rider; touch devices use a smaller z17 neighbourhood.
    * Cheap to call every frame; regroups only when that block changes.
@@ -2080,13 +2081,14 @@ export class ThreeBuildings {
     const on = this.lookAheadOn ??= lookAheadEnabled();
     this.rider = [lng, lat];
     if (on) this.motion.update(lng, lat, performance.now());
-    if (this.fastDetailRegroup && this.detailEvalAt && this.detailEvalRing === this.detailRingM && !this.roomWaitsChanged) {
+    if (this.fastDetailRegroup && this.detailEvalAt && this.detailEvalRing === this.detailRingM && this.detailEvalBoatNear === this.boatNearTiles.size && !this.roomWaitsChanged) {
       const kx = 111_320 * Math.cos(lat * Math.PI / 180), ky = 110_540;
       const dx = (lng - this.detailEvalAt[0]) * kx, dy = (lat - this.detailEvalAt[1]) * ky;
       if (dx * dx + dy * dy < 2.25) return;
     }
     this.detailEvalAt = [lng, lat];
     this.detailEvalRing = this.detailRingM;
+    this.detailEvalBoatNear = this.boatNearTiles.size;
     // Look-ahead (default): the block leads the rider, flips sides with hysteresis and lets tiles it leaves linger
     // (detailRing.ts); `?lookAhead=0` is the old rider-centred block with a hard midline.
     const touch = this.detailZoom >= 17;
@@ -2116,17 +2118,13 @@ export class ThreeBuildings {
     if (roomsChanged) this.roomTiles = rooms;
     if (!roomsChanged && next.length === this.detailTiles.size && next.every(k => this.detailTiles.has(k))) return;
     this.detailTiles = new Set(next);
-    if (this.fastDetailRegroup && this.regroupSliced && !this.hurriedNow()) {
-      this.detailRegroupDue = true;
-      this.scheduleRegroup();
-      return;
-    }
     hitchBegin();
     try { this.setFeaturesNow(this.lastFeatures); } finally { hitchEnd('detail-regroup'); }
   }
   private rider: [number, number] | null = null;
   private detailEvalAt: [number, number] | null = null;
   private detailEvalRing: number | null = null;
+  private detailEvalBoatNear = -1;
   /** The near-room tier: z18 tiles whose shops build a `rooms:` chunk (nearRooms.ts nearRoomTiles). */
   private roomTiles = new Set<string>();
   /** The cell-room tier: z20 tiles whose stores build a `cellrooms:` chunk (shopCellRooms.ts nearCellRoomTiles). */
@@ -2157,6 +2155,7 @@ export class ThreeBuildings {
   setRoute(coords: readonly (readonly [number, number])[] | null): void {
     this.route = coords && coords.length > 1 ? coords.map(c => [c[0], c[1]] as [number, number]) : null;
     this.routeCursor.index = -1;
+    this.detailEvalAt = null;
   }
   private lookAheadOn: boolean | undefined;
   private detailBlockState: DetailBlock | null = null;
@@ -3352,12 +3351,17 @@ export class ThreeBuildings {
     });
   }
 
+  private readonly offscreenCulledCoarse = new Set<string>();
+  private readonly offscreenCulledCoarseTiles = new Set<string>();
+
   /**
    * Touch screens (`?offscreenBuildingShapes=1` restores full ring): drop distant (> 260 m) `coarse:` and `boats:` chunks
    * that sit wholly behind the street-level camera (> 98.6 deg off bearing), so un-uploaded off-frustum vertex buffers do
    * not sit in JS RAM. Everything within 260 m 360 deg around the bike, in the forward hemisphere, or in aerial/pan views stays.
    */
   private filterOffscreenGroups(groups: Map<string, Feature[]>): void {
+    this.offscreenCulledCoarse.clear();
+    this.offscreenCulledCoarseTiles.clear();
     if (this.offscreenShapesKept || activeViewPriority()) return;
     let zoom = 0, pitch = 0, bearing = 0, camLng = NaN, camLat = NaN;
     try {
@@ -3392,7 +3396,14 @@ export class ThreeBuildings {
         }
         if (keep) break;
       }
-      if (!keep) groups.delete(key);
+      if (!keep) {
+        groups.delete(key);
+        if (key.startsWith(COARSE_PREFIX)) {
+          this.offscreenCulledCoarse.add(key);
+          const rest = key.slice(COARSE_PREFIX.length), hash = rest.indexOf('#');
+          this.offscreenCulledCoarseTiles.add(hash >= 0 ? rest.slice(0, hash) : rest);
+        }
+      }
     }
   }
 
@@ -3406,10 +3417,9 @@ export class ThreeBuildings {
       if (this.lastConeAerial !== null && aerial !== this.lastConeAerial || turned) {
         this.lastConeAerial = aerial;
         if (Number.isFinite(bearing)) this.lastConeBearing = bearing;
-        if (this.fastDetailRegroup && this.regroupSliced && !this.hurriedNow()) {
-          this.detailRegroupDue = true;
-          this.scheduleRegroup();
-        } else if (!this.coverageRegroup) this.regroupCoverage();
+        this.offscreenCulledCoarse.clear();
+        this.offscreenCulledCoarseTiles.clear();
+        if (!this.coverageRegroup) this.regroupCoverage();
       }
     } catch { /* camera not ready */ }
   }
@@ -3490,7 +3500,7 @@ export class ThreeBuildings {
    */
   get loadingCount(): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
-    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup || this.detailRegroupDue ? 1 : 0);
+    return this.pending.length + this.inflight.size + this.staged.length + (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup ? 1 : 0);
   }
 
   /**
@@ -3503,7 +3513,7 @@ export class ThreeBuildings {
   loadingWithin(ringM: number): number {
     if (!this.visible || this.view.zoom() < MIN_ZOOM) return 0;
     const keys = [...this.pending.keys(), ...this.inflight.keys(), ...this.staged.map(job => job.key)];
-    let n = (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup || this.detailRegroupDue ? 1 : 0);
+    let n = (!this.ready && this.textureSets.size ? 1 : 0) + (this.regroupJob || this.coverageRegroup ? 1 : 0);
     for (const key of new Set(keys)) if (chunkKeyDistanceM(key, this.rider, TILE_ZOOM) <= ringM) n++;
     return n;
   }
