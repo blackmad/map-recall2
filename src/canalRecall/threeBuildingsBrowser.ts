@@ -81,7 +81,8 @@ import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } f
 import { loadLookAtlas, lookAtlasStamp, readCachedLookAtlas, storeCachedLookAtlas } from './look/lookAtlas.js';
 import { SwapSlots, clearSlot, paintSlot } from './swapComplement.js';
 import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
-import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled } from './coarseSplit.js';
+import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled, tileBoxOf } from './coarseSplit.js';
+import { isAerialView } from './rendererShared/aerialView.js';
 import { shellLayerHash } from './world/shellLayers.js';
 import type { BakedEntry } from './engine/bakedCoarse.js';
 import { shopRoomLayers } from './look/shopRoomAtlas.js';
@@ -126,7 +127,6 @@ import { arrayMips, arrayRolloffMips, cellLodBiasFlag, cellTierBandFlag, cellTie
 import { canCompress, compressPair, compressWorkerUrl, texCompressEnabled } from './look/atlasCompress.js';
 import { uploadArrayMips, type ArrayMipUploadResult } from './look/arrayMipUpload.js';
 import { AtlasAerialSwitch, atlasAerialEnabled, atlasAerialMeasureOnly, chunkLodEstimate, focalPxOf } from './look/atlasAerial.js';
-import { isAerialView } from './rendererShared/aerialView.js';
 import { hitchBegin, hitchEnd } from './engine/hitchRecorder.js';
 import { loadSliceOn } from './engine/loadSlice.js';
 
@@ -655,6 +655,15 @@ export class ThreeBuildings {
   private hostWallOpenings: readonly ChunkHostOpeningConfig[] = [];
   private hostWallOpeningsRevision = '[]';
   private boatTiles = new Map<string, Houseboat[]>();
+  private readonly offscreenShapesKept = (() => {
+    try {
+      if (new URLSearchParams(typeof location !== 'undefined' ? location.search : '').get('offscreenBuildingShapes') === '1') return true;
+      return !(typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches);
+    } catch { return true; }
+  })();
+  private readonly boatZoom = this.offscreenShapesKept ? TILE_ZOOM : 16;
+  private lastConeBearing: number | null = null;
+  private lastConeAerial: boolean | null = null;
   private boatIds: ReadonlySet<string> = new Set();
   private boats: readonly Houseboat[] = [];
   private waterLevel = 0;
@@ -1383,15 +1392,19 @@ export class ThreeBuildings {
       // Houseboats ride along with the resident building tiles, one chunk per tile.
       if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
     }
-    // Always keep houseboat chunks in the rider's z14 neighbourhood (3x3) even when a waterfront/canal tile carries no resident building features.
-    if (this.boatTiles.size && this.rider) {
-      for (const tile of nearbyBoatTiles(this.boatTiles, this.rider, 1)) groups.set(BOAT_PREFIX + tile, NO_SOURCE);
+    // Always keep houseboat chunks in the rider's neighbourhood even when a waterfront/canal tile carries no resident building features.
+    if (this.boatTiles.size) {
+      const boatCentre = this.rider ?? (() => { try { const c = this.view.center(); return [c.lng, c.lat] as [number, number]; } catch { return null; } })();
+      if (boatCentre) {
+        for (const tile of nearbyBoatTiles(this.boatTiles, boatCentre, this.boatZoom === 16 ? 2 : 1, this.boatZoom)) groups.set(BOAT_PREFIX + tile, NO_SOURCE);
+      }
     }
     // The near boat tier (houseboatTiers.ts): z18 tiles within 60 m of the rider build their boats' richer mesh.
     for (const tile of this.nearBoatKeys) groups.set(BOAT_NEAR_PREFIX + tile, NO_SOURCE);
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
     if (this.roomTiles.size || this.cellRoomTiles.size) groups = this.roomGrouper.group(groups, this.roomTiles, this.cellRoomTiles, roomKitOn() ? this.roomWaits : null);
+    this.filterOffscreenGroups(groups);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
@@ -2106,7 +2119,7 @@ export class ThreeBuildings {
     else if (key.startsWith(ROOMS_PREFIX)) { zoom = ROOM_TILE_ZOOM; tile = key.slice(ROOMS_PREFIX.length); extra = roomFirstOn() ? ROOM_RANK_M : ROOM_RANK_OLD_M; }
     else if (key.startsWith(CELL_ROOMS_PREFIX)) { zoom = CELL_ROOM_TILE_ZOOM; tile = key.slice(CELL_ROOMS_PREFIX.length); extra = roomFirstOn() ? ROOM_RANK_M : ROOM_RANK_OLD_M; }
     else if (isNearBoatKey(key)) { zoom = NEAR_BOAT_ZOOM; tile = key.slice(BOAT_NEAR_PREFIX.length); extra = 20; }
-    else if (key.startsWith(BOAT_PREFIX)) { tile = key.slice(BOAT_PREFIX.length); extra = 30; }
+    else if (key.startsWith(BOAT_PREFIX)) { zoom = this.boatZoom; tile = key.slice(BOAT_PREFIX.length); extra = 30; }
     else return 0;
     if (!box) {
       const [x, y] = tile.split('/').map(Number);
@@ -2176,7 +2189,7 @@ export class ThreeBuildings {
   /** OSM houseboat footprints (Amsterdam extract); drawn by the houseboat generator in the resident tiles. */
   setHouseboats(boats: readonly Houseboat[]): void {
     this.boats = boats;
-    this.boatTiles = houseboatsByTile(boats);
+    this.boatTiles = houseboatsByTile(boats, this.boatZoom);
     this.boatNearTiles = nearBoatsOn() && houseboatPartsOn() ? houseboatsByTile(boats, NEAR_BOAT_ZOOM) : new Map();
     this.nearBoatKeys = new Set();
     this.boatIds = new Set(boats.map(b => b.id));
@@ -3256,8 +3269,68 @@ export class ThreeBuildings {
     });
   }
 
+  /**
+   * Touch screens (`?offscreenBuildingShapes=1` restores full ring): drop distant (> 260 m) `coarse:` and `boats:` chunks
+   * that sit wholly behind the street-level camera (> 98.6 deg off bearing), so un-uploaded off-frustum vertex buffers do
+   * not sit in JS RAM. Everything within 260 m 360 deg around the bike, in the forward hemisphere, or in aerial/pan views stays.
+   */
+  private filterOffscreenGroups(groups: Map<string, Feature[]>): void {
+    if (this.offscreenShapesKept || activeViewPriority()) return;
+    let zoom = 0, pitch = 0, bearing = 0, camLng = NaN, camLat = NaN;
+    try {
+      const c = this.view.center();
+      camLng = c.lng; camLat = c.lat;
+      zoom = this.view.zoom();
+      pitch = typeof (this.view as any).pitch === 'function' ? (this.view as any).pitch() : 0;
+      bearing = typeof (this.view as any).bearing === 'function' ? (this.view as any).bearing() : NaN;
+    } catch { return; }
+    if (!Number.isFinite(camLng) || !Number.isFinite(camLat) || !Number.isFinite(bearing)) return;
+    const aerial = isAerialView(zoom, pitch, camLat);
+    this.lastConeAerial = aerial;
+    this.lastConeBearing = bearing;
+    if (aerial) return;
+    const [refLng, refLat] = this.rider ?? [camLng, camLat];
+    const kx = 111_320 * Math.cos(refLat * Math.PI / 180), ky = 110_540;
+    const rad = bearing * Math.PI / 180, fx = Math.sin(rad), fy = Math.cos(rad);
+    const padLng = 40 / kx, padLat = 40 / ky;
+    for (const key of [...groups.keys()]) {
+      let box: [number, number, number, number] | null = null;
+      if (key.startsWith(COARSE_PREFIX)) box = coarseBoxOf(key);
+      else if (key.startsWith(BOAT_PREFIX) && !isNearBoatKey(key)) box = tileBoxOf(key.slice(BOAT_PREFIX.length), this.boatZoom);
+      if (!box) continue;
+      const w = box[0] - padLng, s = box[1] - padLat, e = box[2] + padLng, n = box[3] + padLat;
+      const nx = Math.max(w, Math.min(e, refLng)), ny = Math.max(s, Math.min(n, refLat));
+      if (Math.hypot((nx - refLng) * kx, (ny - refLat) * ky) <= 260) continue;
+      let keep = false;
+      for (const cx of [w, e]) {
+        for (const cy of [s, n]) {
+          const dx = (cx - camLng) * kx, dy = (cy - camLat) * ky, d = Math.hypot(dx, dy);
+          if (d < 1 || (dx * fx + dy * fy) / d >= -0.15) { keep = true; break; }
+        }
+        if (keep) break;
+      }
+      if (!keep) groups.delete(key);
+    }
+  }
+
+  private syncOffscreenCone(): void {
+    if (this.offscreenShapesKept || !this.lastFeatures.length && !this.boatTiles.size) return;
+    try {
+      const c = this.view.center();
+      const aerial = isAerialView(this.view.zoom(), typeof (this.view as any).pitch === 'function' ? (this.view as any).pitch() : 0, c.lat);
+      const bearing = typeof (this.view as any).bearing === 'function' ? (this.view as any).bearing() : NaN;
+      const turned = !aerial && Number.isFinite(bearing) && (this.lastConeBearing === null || Math.abs(((bearing - this.lastConeBearing + 540) % 360) - 180) >= 20);
+      if (this.lastConeAerial !== null && aerial !== this.lastConeAerial || turned) {
+        this.lastConeAerial = aerial;
+        if (Number.isFinite(bearing)) this.lastConeBearing = bearing;
+        if (!this.coverageRegroup) this.regroupCoverage();
+      }
+    } catch { /* camera not ready */ }
+  }
+
   /** Per-frame state shared by both paths; false when nothing should draw. */
   private prepareFrame(): boolean {
+    this.syncOffscreenCone();
     this.refreshSurveyedRoofOwnership();
     // A view all drawn by baked cells (lane R4-A #243) may have no chunk of its own and still has to draw.
     if (!this.visible || !this.ready || !this.scene || (!this.chunks.size && !this.bakedEntries.size) || this.view.zoom() < MIN_ZOOM) return false;

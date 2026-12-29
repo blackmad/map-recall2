@@ -7,6 +7,7 @@
 
 import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG } from '../look/cityLook.js';
 import { FOOT_M, footKind, footValue, measureFoot, softEdgesOn, type FootMeasure, type FootPart } from '../look/brickFoot.js';
+import { positionsOf } from '../rendererShared/fastBounds.js';
 import { firstComponents, verticesThrough } from './vertexRead.js';
 
 /** Vertices of brick triangles reaching below this are measured against the ground; the rest cannot show a foot. */
@@ -22,6 +23,73 @@ const kindOfLayer = (ordinal: number): FootPart['kind'] => footKind(ordinal >= 1
 /** Vertices asked first on a new pass: relief can arrive, or sharpen, without the model moving. */
 const PROBES = 12;
 
+function isIdentityMat4(e: ArrayLike<number>): boolean {
+  return e[0] === 1 && e[1] === 0 && e[2] === 0 && e[3] === 0
+    && e[4] === 0 && e[5] === 1 && e[6] === 0 && e[7] === 0
+    && e[8] === 0 && e[9] === 0 && e[10] === 1 && e[11] === 0
+    && e[12] === 0 && e[13] === 0 && e[14] === 0 && e[15] === 1;
+}
+
+function collectFootMesh(o: any, inverse: any, rel: any, parts: FootPart[], brick: { mesh: any; y: Float32Array; index: number[] }[]): number {
+  const position = o.isMesh && o.geometry?.getAttribute('position');
+  if (!position || o.isInstancedMesh || Array.isArray(o.material) || o.geometry.userData?.liftOnly) return Infinity;
+  const layer = o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
+  const n = position.count, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
+  rel.copy(inverse).multiply(o.matrixWorld);
+  const at = isIdentityMat4(rel.elements) ? positionsOf(position) : verticesThrough(position, rel.elements);
+  let floor = Infinity;
+  for (let i = 0, k = 0; i < n; i++, k += 3) { x[i] = at[k]; y[i] = at[k + 1]; z[i] = at[k + 2]; if (at[k + 1] < floor) floor = at[k + 1]; }
+  // Merged siblings mix slots in one mesh: sort its triangles by what they are made of.
+  const by: Record<FootPart['kind'], number[]> = { brick: [], base: [], other: [] }, ix = o.geometry.getIndex()?.array, m = ix ? ix.length : n;
+  const slots = layer && firstComponents(layer), kinds = layerKinds ??= Array.from({ length: 256 }, (_, i) => kindOfLayer(i));
+  for (let t = 0; t + 2 < m; t += 3) {
+    const a = ix ? ix[t] : t;
+    by[slots ? kinds[slots[a]] : 'base'].push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
+  }
+  for (const kind of ['brick', 'base'] as const) if (by[kind].length) parts.push({ kind, x, y, z, index: by[kind] });
+  if (by.brick.length) brick.push({ mesh: o, y, index: by.brick });
+  return floor;
+}
+
+function writeFootAttribute(THREE: any, item: { mesh: any; y: Float32Array; index: number[] }): void {
+  const { mesh, y, index } = item;
+  const values = new Uint16Array(y.length), low = new Set<number>();
+  for (let t = 0; t < index.length; t += 3) {
+    const reach = Math.min(y[index[t]], y[index[t + 1]], y[index[t + 2]]) < LOW_M;
+    for (let k = t; k < t + 3; k++) { values[index[k]] = footValue(y[index[k]]); if (reach) low.add(index[k]); }
+  }
+  if (!low.size) return;
+  // One geometry drawn at two places in a model stands at two heights: the second mesh takes its own copy.
+  if (mesh.geometry.getAttribute('foot')) mesh.geometry = mesh.geometry.clone();
+  mesh.geometry.setAttribute('foot', new THREE.BufferAttribute(values, 1, false));
+  mesh.geometry.userData.foot = { low: Uint32Array.from(low).sort() } satisfies FootData;
+}
+
+/** Sliced sub-steps for `_inTurns`: collect per mesh, measureFoot, then write per brick mesh. */
+export function prepareFootSteps(THREE: any, root: any): Array<() => void | Array<() => void>> {
+  if (!softEdgesOn() || !root?.userData?.recipeLook) return [];
+  root.updateWorldMatrix(true, true);
+  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), rel = new THREE.Matrix4();
+  const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: number[] }[] = [];
+  let floor = Infinity;
+  const meshes: any[] = [];
+  root.traverse((o: any) => {
+    if (o.isMesh && o.geometry?.getAttribute('position') && !o.isInstancedMesh && !Array.isArray(o.material) && !o.geometry.userData?.liftOnly) meshes.push(o);
+  });
+  if (!meshes.length) return [];
+  return [
+    ...meshes.map(o => () => { const f = collectFootMesh(o, inverse, rel, parts, brick); if (f < floor) floor = f; }),
+    () => {
+      if (!parts.length) return;
+      for (const p of new Set(parts.map(part => part.y as Float32Array))) for (let i = 0; i < p.length; i++) p[i] -= floor;
+      const measured = measureFoot(parts);
+      root.userData.brickFoot = measured.foot;
+      if (!measured.foot) return;
+      return brick.map(item => () => writeFootAttribute(THREE, item));
+    },
+  ];
+}
+
 /**
  * Measure a dressed model (glTF: y up; the layer stands its lowest point on the ground) and, when its brick runs down
  * to the street, give each mesh with brick the `foot` attribute. After the sibling merge, before the first upload.
@@ -33,40 +101,15 @@ export function prepareFoot(THREE: any, root: any): FootMeasure | null {
   const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: number[] }[] = [];
   let floor = Infinity;
   root.traverse((o: any) => {
-    const position = o.isMesh && o.geometry?.getAttribute('position');
-    if (!position || o.isInstancedMesh || Array.isArray(o.material) || o.geometry.userData?.liftOnly) return;
-    const layer = o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
-    const n = position.count, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
-    rel.copy(inverse).multiply(o.matrixWorld);
-    const at = verticesThrough(position, rel.elements);
-    for (let i = 0, k = 0; i < n; i++, k += 3) { x[i] = at[k]; y[i] = at[k + 1]; z[i] = at[k + 2]; if (at[k + 1] < floor) floor = at[k + 1]; }
-    // Merged siblings mix slots in one mesh: sort its triangles by what they are made of.
-    const by: Record<FootPart['kind'], number[]> = { brick: [], base: [], other: [] }, ix = o.geometry.getIndex()?.array, m = ix ? ix.length : n;
-    const slots = layer && firstComponents(layer), kinds = layerKinds ??= Array.from({ length: 256 }, (_, i) => kindOfLayer(i));
-    for (let t = 0; t + 2 < m; t += 3) {
-      const a = ix ? ix[t] : t;
-      by[slots ? kinds[slots[a]] : 'base'].push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
-    }
-    for (const kind of ['brick', 'base'] as const) if (by[kind].length) parts.push({ kind, x, y, z, index: by[kind] });
-    if (by.brick.length) brick.push({ mesh: o, y, index: by.brick });
+    const f = collectFootMesh(o, inverse, rel, parts, brick);
+    if (f < floor) floor = f;
   });
   if (!parts.length) return null;
   for (const p of new Set(parts.map(part => part.y as Float32Array))) for (let i = 0; i < p.length; i++) p[i] -= floor;
   const measured = measureFoot(parts);
   root.userData.brickFoot = measured.foot;
   if (!measured.foot) return measured;
-  for (const { mesh, y, index } of brick) {
-    const values = new Uint16Array(y.length), low = new Set<number>();
-    for (let t = 0; t < index.length; t += 3) {
-      const reach = Math.min(y[index[t]], y[index[t + 1]], y[index[t + 2]]) < LOW_M;
-      for (let k = t; k < t + 3; k++) { values[index[k]] = footValue(y[index[k]]); if (reach) low.add(index[k]); }
-    }
-    if (!low.size) continue;
-    // One geometry drawn at two places in a model stands at two heights: the second mesh takes its own copy.
-    if (mesh.geometry.getAttribute('foot')) mesh.geometry = mesh.geometry.clone();
-    mesh.geometry.setAttribute('foot', new THREE.BufferAttribute(values, 1, false));
-    mesh.geometry.userData.foot = { low: Uint32Array.from(low).sort() } satisfies FootData;
-  }
+  for (const item of brick) writeFootAttribute(THREE, item);
   return measured;
 }
 

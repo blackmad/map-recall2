@@ -53,8 +53,8 @@ import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../..
 import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
 import { pageFrameBudget } from '../../../src/canalRecall/ownGround/frameBudget.ts';
 import { inTurns } from '../../../src/canalRecall/landmarks/arrivalTurns.ts';
-import { drapeFoot, prepareFoot, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
-import { preparePanes } from '../../../src/canalRecall/landmarks/modelPanes.ts';
+import { drapeFoot, prepareFoot, prepareFootSteps, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
+import { preparePanes, preparePanesSteps } from '../../../src/canalRecall/landmarks/modelPanes.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
@@ -1262,6 +1262,24 @@ export class SignatureLandmarks {
       ? Promise.all([ready, this._bespokeRoomsReady]).then(([look]) => dressBespokeRooms(THREE, gltf.scene, spec.chunkPands, window.CanalRecallThreeBuildings?.bespokeRoomLocalTris, () => this._turn())
         .then(report => { gltf.scene.userData.bespokeRooms = report; return look; }))
       : ready;
+    const sliceDress = flagOn('landmarkShadeSlice');
+    if (sliceDress) {
+      return dressed.then(look => {
+        const dressSteps = [];
+        if (spec?.chunkPands) dressSteps.push(() => {
+          gltf.scene.userData.softGlare = softenBakedGlare(THREE, gltf.scene);
+          window.__canalRecallSoftGlareLog?.push([spec.id, gltf.scene.userData.softGlare]);
+        });
+        dressSteps.push(() => {
+          look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null, readBrick: readBrickOf(spec?.id) });
+          gltf.scene.userData.recipeLook = true;
+        });
+        if (kitDress) dressSteps.push(() => {
+          gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
+        });
+        return this._inTurns(spec, dressSteps).then(() => gltf);
+      });
+    }
     return dressed.then(look => this._turn().then(() => look)).then(look => {
       // `?softGlare=0` off (glassGlare.ts): a baked room's two opaque glare bars become a thin glint at the pane's top.
       if (spec?.chunkPands) {
@@ -1800,7 +1818,8 @@ export class SignatureLandmarks {
    */
   _releaseVertexData(spec, level) {
     // lod2 keeps its arrays: the batch copies them in whenever the model (re)joins it.
-    if (!this._releaseOn() || spec.sharedModel || spec.sceneFactory || level?.userData?.landmarkLod2) return;
+    if (!this._releaseOn() || spec.sharedModel || level?.userData?.landmarkLod2) return;
+    if (spec.sceneFactory && urlParams(window.location?.search ?? '').get('buildingTypeShapes') === '1') return;
     // Touch screens let positions and indices go too (`?landmarkShapes=1` keeps them; vertexReadBack.ts).
     this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
     releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges, this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
@@ -2080,7 +2099,12 @@ export class SignatureLandmarks {
     if (this._mergeSharedFlag === undefined) this._mergeSharedFlag = !!this.sharedFrame && flagOn('landmarkMergeShared');
     if (this._mergeSharedFlag && gltf.scene?.userData.recipeLook) mergeSiblingsByMaterial(gltf.scene, THREE);
     // One geometry for every instance: the foot keeps the model's own floor (no street to follow).
-    if (gltf.scene) { prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene); }
+    if (gltf.scene) {
+      prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene);
+      if (this._releaseOn() && urlParams(window.location?.search ?? '').get('sharedModelShapes') !== '1') {
+        releaseVertexDataOnUpload(gltf.scene);
+      }
+    }
     return gltf;
   }
 
@@ -2269,7 +2293,13 @@ export class SignatureLandmarks {
     if (!scene) return [];
     if (level === 'lod2') return [() => this._prepareLod2(scene)];
     const steps = [() => this._mergeShared(spec, scene)];
-    if (own) steps.push(() => prepareFoot(THREE, scene), () => preparePanes(THREE, scene));
+    if (own) {
+      if (flagOn('landmarkShadeSlice')) {
+        steps.push(() => prepareFootSteps(THREE, scene), () => preparePanesSteps(THREE, scene));
+      } else {
+        steps.push(() => prepareFoot(THREE, scene), () => preparePanes(THREE, scene));
+      }
+    }
     const api = window.CanalRecallOwnGround;
     // Every pand its own vertices: done here, not inside the frame that adds the chunk.
     if (spec.chunkPands && this._groundBase && api?.separatePands) steps.push(() => {

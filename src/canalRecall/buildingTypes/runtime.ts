@@ -468,6 +468,7 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
     g.setAttribute(kind === 'city' ? 'layer' : kind === 'lit' ? 'btTex' : 'aTex', new THREE.BufferAttribute(mm.textures, 1));
     g.setAttribute(kind === 'city' ? 'tint' : kind === 'lit' ? 'btTint' : 'aTint', new THREE.BufferAttribute(mm.tints, 3));
     g.setIndex(new THREE.BufferAttribute(mm.index, 1));
+    g.computeBoundingSphere(); g.computeBoundingBox();
     geometries.push(g);
     return g;
   };
@@ -489,6 +490,8 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
       const geo = m.geometry;
       if (!mergeable(m.material)) {
         // Anything that is not a recipe-look material keeps its own instanced draw.
+        if (!geo.boundingSphere) geo.computeBoundingSphere();
+        if (!geo.boundingBox) geo.computeBoundingBox();
         const mesh = new THREE.InstancedMesh(geo, instancedMaterial(THREE, m.material, materialCache), indices.length);
         mesh.name = `${unit}/near/${m.name}`; mesh.userData.layer = 'near';
         layers.push({mesh, indices, local: m.matrixWorld.clone(), far: false, triangles: (geo.index?.count ?? geo.attributes.position.count) / 3});
@@ -516,6 +519,7 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
           g.setAttribute('normal', new THREE.Float32BufferAttribute(data.normals, 3));
           g.setAttribute('uv', new THREE.Float32BufferAttribute(data.uvs, 2));
           g.setIndex(data.index);
+          g.computeBoundingSphere(); g.computeBoundingBox();
           geometries.push(g);
           const mesh = new THREE.InstancedMesh(g, instancedMaterial(THREE, source.material, materialCache), indices.length);
           mesh.name = `${unit}/far/${part}`; mesh.userData.layer = 'far';

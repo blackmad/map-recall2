@@ -113,3 +113,22 @@ test('releaseShapeOnUpload fires onPositionUpload across initial and subsequent 
   assert.equal(g.attributes.position.array.length, 0);
   withVertexData(g, () => assert.deepEqual(g.attributes.position.array, lifted));
 });
+
+test('an InstancedMesh whose geometry released positions on touch still picks accurately via nearestVisibleHit', () => {
+  const g = new THREE.BoxGeometry(2, 2, 2), c = card();
+  const inst = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial(), 2);
+  inst.setMatrixAt(0, new THREE.Matrix4().makeTranslation(-5, 0, 0));
+  inst.setMatrixAt(1, new THREE.Matrix4().makeTranslation(3, 0, 0));
+  inst.instanceMatrix.needsUpdate = true;
+  inst.updateMatrixWorld(true);
+  releaseVertexDataOnUpload(inst, undefined, () => c.gl);
+  for (const a of Object.values(g.attributes)) c.upload(a as THREE.BufferAttribute);
+  c.upload(g.index!, true);
+  assert.equal(g.attributes.position.array.length, 0);
+  assert.equal(g.index!.array.length, 0);
+  const hit = nearestVisibleHit(inst, new THREE.Raycaster(new THREE.Vector3(3, 0, 10), new THREE.Vector3(0, 0, -1)));
+  assert.ok(hit, 'hit instanced mesh after upload release');
+  assert.equal(hit!.instanceId, 1);
+  assert.ok(Math.abs(hit!.distance - 9) < 1e-6);
+  assert.equal(g.attributes.position.array.length, 0, 'released again after pick');
+});

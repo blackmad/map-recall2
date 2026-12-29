@@ -874,11 +874,12 @@ export function nearbyBoatTiles(
   boatTiles: ReadonlyMap<string, unknown>,
   riderLngLat: readonly [number, number] | null | undefined,
   radiusTiles = 1,
+  zoom = 14,
 ): string[] {
   if (!boatTiles.size || !riderLngLat) return [];
   const [lng, lat] = riderLngLat;
   if (!Number.isFinite(lng) || !Number.isFinite(lat)) return [];
-  const n = 2 ** 14, rad = lat * Math.PI / 180;
+  const n = 2 ** zoom, rad = lat * Math.PI / 180;
   const cx = Math.floor(((lng + 180) / 360) * n);
   const cy = Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n);
   const out: string[] = [];

@@ -281,7 +281,8 @@ export function nearestVisibleHit(root: THREE.Object3D, raycaster: THREE.Raycast
         others.length = 0;
         const test = () => (object.raycast as any)(raycaster, others);
         // Positions let go (touch screens) come back for this one test; its BVH, queued by the caller, keeps its own.
-        if ((plain ? withVertexData((object as THREE.Mesh).geometry, test) : test()) === false) propagate = false;
+        const needsReadBack = plain || ((object as any).isInstancedMesh && !!(object as THREE.Mesh).geometry);
+        if ((needsReadBack ? withVertexData((object as THREE.Mesh).geometry, test) : test()) === false) propagate = false;
         // three sorts stably by distance: of equal distances the first pushed wins.
         for (let i = 0; i < others.length; i++) {
           const h = others[i];
