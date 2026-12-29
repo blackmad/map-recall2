@@ -7,12 +7,16 @@ import { bikeViewDistanceScale, BIKE_VIEW_MAX_SCALE, BIKE_VIEW_MIN_SCALE, boatZo
 
 const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
-test('multiplyMat4 composes column-major matrices', () => {
+test('multiplyMat4 composes column-major matrices and reuses an optional scratch buffer', () => {
   const translate = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 2, 3, 4, 1];
   const scale = [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 1];
   // translate × scale: scale first, then move.
   assert.deepEqual(multiplyMat4(translate, scale), [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 2, 3, 4, 1]);
   assert.deepEqual(multiplyMat4(IDENTITY, translate), translate);
+  const scratch = new Float64Array(16);
+  const got = multiplyMat4(translate, scale, scratch);
+  assert.equal(got, scratch);
+  assert.deepEqual(Array.from(scratch), [2, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 2, 3, 4, 1]);
 });
 
 test('projectLocalBox maps clip space to CSS pixels, y down', () => {

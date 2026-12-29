@@ -760,3 +760,13 @@ test('marketSignScaleFromSearch defaults to 0.5 (512x1328 under 2K) and accepts 
   assert.equal(marketSignScaleFromSearch('?marketSignScale=0.75'), 0.75);
   assert.equal(marketSignScaleFromSearch('?marketSignScale=bad'), 0.5);
 });
+
+test('shadowFilterFromSearch defaults to PCFShadowMap and accepts ?shadowFilter=basic|pcfsoft', async () => {
+  const { shadowFilterFromSearch } = await import('./frameHost');
+  const fakeThree = { BasicShadowMap: 0, PCFShadowMap: 1, PCFSoftShadowMap: 2 };
+  assert.equal(shadowFilterFromSearch(fakeThree, ''), 1);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=basic'), 0);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=BASIC'), 0);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=pcfsoft'), 2);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=unknown'), 1);
+});

@@ -95,6 +95,17 @@ export interface FrameHostOptions {
 }
 
 /**
+ * Shadow map filter (`?shadowFilter=basic|pcf|pcfsoft`): `PCFShadowMap` (5-tap Vogel disk) by default for pixel parity,
+ * with `basic` (`BasicShadowMap`, 1-tap hardware depth compare) available for mobile A/B measurement.
+ */
+export function shadowFilterFromSearch(THREE: any, search: string = (globalThis as { location?: { search?: string } }).location?.search ?? ''): any {
+  const raw = new URLSearchParams(search).get('shadowFilter')?.toLowerCase();
+  if (raw === 'basic' && THREE.BasicShadowMap != null) return THREE.BasicShadowMap;
+  if (raw === 'pcfsoft' && THREE.PCFSoftShadowMap != null) return THREE.PCFSoftShadowMap;
+  return THREE.PCFShadowMap;
+}
+
+/**
  * A paced frame may come this much early: animation frames arrive on the display's vsync (16.7 ms at 60 Hz, 8.3 ms at
  * 120 Hz) with jitter, so a 33.3 ms pace taken strictly would often wait one vsync too many (an uneven 20-30 fps).
  */
@@ -194,7 +205,7 @@ export class FrameHost {
     renderer.autoClear = false;
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = this.THREE.PCFShadowMap;
+      renderer.shadowMap.type = shadowFilterFromSearch(this.THREE);
       // The shared frame redraws the shadow map only when its box or casters change.
       renderer.shadowMap.autoUpdate = false;
     }

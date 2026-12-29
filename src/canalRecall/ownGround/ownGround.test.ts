@@ -1107,6 +1107,14 @@ test('shared-frame adapter maps the ground frame to Mercator like the facades', 
   assert.ok(Math.hypot(got[0] - want[0], got[1] - want[1]) / metre < 0.5, 'within half a metre 1.3 km from the origin');
   const p = groundParticipant({});
   assert.equal(p.mercatorFromLocal!({} as never), p.mercatorFromLocal!({} as never));
+  const seen: Float64Array[] = [];
+  const p2 = groundParticipant({}, { onMainPass: c => seen.push(c) });
+  const id = { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] };
+  p2.beforeRender!({ pass: 'main', clipFromWorld: id, worldFromMercator: id, zoom: 17 } as never);
+  p2.beforeRender!({ pass: 'main', clipFromWorld: id, worldFromMercator: id, zoom: 17 } as never);
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0], seen[1], 'reuses scratch Float64Array across frames');
+  assert.deepEqual(Array.from(seen[0]), m);
 });
 
 // ------------------------------------------------------------- named regressions on the published extracts

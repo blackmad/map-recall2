@@ -133,15 +133,19 @@ class Vehicle3D {
         // ~1e-5 px a frame and the wheel and lean ease below the key's rounding, so a redraw of a still frame put
         // the model on different pixels (#129 render on change). Anything that changes the key is drawn at once.
         const key = this._poseKey();
-        if (key !== this._renderedKey || !this._drawn) { this._renderedKey = key; this._drawn = this._poseState(); }
+        if (key !== this._renderedKey || !this._drawn) { this._renderedKey = key; this._drawn = this._poseState(); this._xformDirty = true; }
         this._modelRoot.scale.setScalar(this.options.gameScale * this.viewportScale() * (this._drawn.zoomScale || 1));
         this._pose(this._modelRoot);
-        if (ctx && ctx.clipFromWorld && ctx.worldFromMercator) this._updateScreenBox(multiplyMat4(ctx.clipFromWorld.elements, ctx.worldFromMercator.elements));
+        const xform = (!this._xformDirty && this._xformMat) ? this._xformMat : (this._xformDirty = false, this._transform());
+        if (ctx && ctx.clipFromWorld && ctx.worldFromMercator) {
+          const cfm = multiplyMat4(ctx.clipFromWorld.elements, ctx.worldFromMercator.elements, this._clipFromMercator ??= new Float64Array(16));
+          this._updateScreenBox(cfm, xform.elements);
+        }
         // No repaint from here: drawing asked for the next frame forever, so a still ride redrew at the display
         // rate (#129 render on change). `update` asks when the pose moved.
         return true;
       },
-      mercatorFromLocal: () => this._transform().elements,
+      mercatorFromLocal: () => ((!this._xformDirty && this._xformMat) ? this._xformMat : (this._xformDirty = false, this._transform())).elements,
       // The x-ray is drawn by twins in this root (see `addXrayTwins`): the overlay pass is one render. The frame's
       // override pass (one more full render per vehicle) is kept only for the A/B switch `setXrayTwins(false)`.
       xrayMaterial: () => (this._xrayTwins ? null : this._occlusionMaterial),
@@ -179,13 +183,16 @@ class Vehicle3D {
       Number.isFinite(d.altitudeM) ? d.altitudeM : 0.22,
     );
     const units = coordinate.meterInMercatorCoordinateUnits();
-    return new THREE.Matrix4()
+    const out = (this._xformMat ??= new THREE.Matrix4());
+    const rot = (this._xformRot ??= new THREE.Matrix4());
+    const scl = (this._xformScale ??= new THREE.Vector3());
+    return out
       .makeTranslation(coordinate.x, coordinate.y, coordinate.z)
-      .scale(new THREE.Vector3(units, -units, units))
-      .multiply(new THREE.Matrix4().makeRotationZ(this.options.headingOffset - d.angle))
+      .scale(scl.set(units, -units, units))
+      .multiply(rot.makeRotationZ(this.options.headingOffset - d.angle))
       // In the Z-up map frame, negative Y rotation raises native +X (the bike's nose).
-      .multiply(new THREE.Matrix4().makeRotationY(-(d.surfacePitch || 0)))
-      .multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
+      .multiply(rot.makeRotationY(-(d.surfacePitch || 0)))
+      .multiply(rot.makeRotationX(Math.PI / 2));
   }
 
   /**
@@ -200,11 +207,11 @@ class Vehicle3D {
     return this._containerEl || (this._containerEl = (this.map.getContainer && this.map.getContainer()) || null);
   }
 
-  _updateScreenBox(clipFromMercator) {
+  _updateScreenBox(clipFromMercator, localElements = this._transform().elements) {
     const box = this._localBox;
     const container = this._container();
     if (!box || !container) { this.screenBox = null; return; }
-    const clipFromLocal = multiplyMat4(clipFromMercator, this._transform().elements);
+    const clipFromLocal = multiplyMat4(clipFromMercator, localElements, this._clipFromLocal ??= new Float64Array(16));
     this.screenBox = projectLocalBox(clipFromLocal, box.min, box.max, this._modelRoot.scale.x, container.clientWidth, container.clientHeight);
   }
 

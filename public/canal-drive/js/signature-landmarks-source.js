@@ -1155,7 +1155,7 @@ export class SignatureLandmarks {
     if (!clip || !canvas || !this._sharedRoot || !state.anchor) return;
     state.checked = performance.now();
     const m = this.maplibregl.MercatorCoordinate.fromLngLat(state.anchor, state.height / 2);
-    const p = new THREE.Vector3(m.x, m.y, m.z).applyMatrix4(this._sharedRoot.matrixWorld);
+    const p = (this._texCapV ??= new THREE.Vector3()).set(m.x, m.y, m.z).applyMatrix4(this._sharedRoot.matrixWorld);
     // Device pixels: the canvas backing store over its CSS size.
     const ratio = canvas.clientWidth > 0 ? canvas.width / canvas.clientWidth : 1;
     const cssPpm = nearestPixelsPerMetre(clip.elements, [p.x, p.y, p.z], state.radius, canvas.clientWidth, canvas.clientHeight);
@@ -1855,7 +1855,7 @@ export class SignatureLandmarks {
     if (!clip || !canvas || !this._sharedRoot) return null;
     const m = this.maplibregl.MercatorCoordinate.fromLngLat(anchor, 0);
     // Mercator (the landmark root) to the frame's world (east/north/up metres): the root's matrix as last drawn.
-    const p = new THREE.Vector3(m.x, m.y, m.z).applyMatrix4(this._sharedRoot.matrixWorld);
+    const p = (this._chunkV ??= new THREE.Vector3()).set(m.x, m.y, m.z).applyMatrix4(this._sharedRoot.matrixWorld);
     return projectedRadiusPx(clip.elements, [p.x, p.y, p.z], radiusMetres, canvas.clientWidth, canvas.clientHeight);
   }
 

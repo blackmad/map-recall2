@@ -34,27 +34,27 @@ export function groundMercatorFromLocal(): number[] {
  */
 export function groundParticipant(root: any, opts: { visible?: (zoom: number) => boolean; lateRoot?: () => any; onMainPass?: (clipFromLocal: Float64Array) => void; onContextRestored?: () => void } = {}): FrameParticipant {
   const m: Mat4 = groundMercatorFromLocal();
+  const scratch = new Float64Array(16), clipOut = new Float64Array(16);
   return {
     root,
     lateRoot: opts.lateRoot,
     onContextRestored: opts.onContextRestored ? () => opts.onContextRestored!() : undefined,
     mercatorFromLocal: () => m,
     beforeRender: ctx => {
-      if (ctx.pass === 'main' && opts.onMainPass) opts.onMainPass(mul4(mul4(ctx.clipFromWorld.elements, ctx.worldFromMercator.elements), m));
+      if (ctx.pass === 'main' && opts.onMainPass) opts.onMainPass(mul4(mul4(ctx.clipFromWorld.elements, ctx.worldFromMercator.elements, scratch), m, clipOut));
       return opts.visible ? opts.visible(ctx.zoom) : ctx.pass === 'main';
     },
   };
 }
 
-/** Column-major 4×4 product a·b (float64). */
-export function mul4(a: ArrayLike<number>, b: ArrayLike<number>): Float64Array {
-  const o = new Float64Array(16);
+/** Column-major 4×4 product a·b (float64). Writes into `out` when provided to avoid per-frame allocations. */
+export function mul4(a: ArrayLike<number>, b: ArrayLike<number>, out: Float64Array = new Float64Array(16)): Float64Array {
   for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
     let s = 0;
     for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];
-    o[c * 4 + r] = s;
+    out[c * 4 + r] = s;
   }
-  return o;
+  return out;
 }
 
 /** Normalised device x/y of a local point under a column-major clip ← local matrix (null behind the eye). */

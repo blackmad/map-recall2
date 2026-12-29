@@ -436,18 +436,20 @@ export class SharedFrame {
     const renderer = this.renderer;
     if (!renderer) return;
     const gl = renderer.getContext() as WebGL2RenderingContext;
-    // One camera read for both passes: nothing between them moves the camera (`?frameViewCheck=1` verifies it).
+    // One camera read and matrix solve for both passes: nothing between them moves the camera (`?frameViewCheck=1` verifies it).
     this.frameView = this.readView();
+    this.driveMatrices = clipFromMercator?.length === 16 ? frameMatrices(clipFromMercator) : null;
     try {
       this.renderPass('main', gl, clipFromMercator);
       this.renderPass('overlay', gl, clipFromMercator);
-    } finally { this.frameView = null; }
+    } finally { this.frameView = null; this.driveMatrices = null; }
   }
 
   private worldCameraRef: WorldCamera | null = null;
   private get worldCamera(): WorldCamera { return this.worldCameraRef ??= worldCameraOf(this.map); }
-  /** The frame's camera read, shared by both passes while `drive` runs. */
+  /** The frame's camera read and solved matrices, shared by both passes while `drive` runs. */
   private frameView: FrameView | null = null;
+  private driveMatrices: FrameMatrices | null = null;
   private readView(): FrameView {
     const cam = this.worldCamera;
     let center: LngLat | null = null, bounds: LngLatBounds | null = null;
@@ -631,7 +633,10 @@ export class SharedFrame {
           this.renderer.autoClear = false;
           this.renderer.setPixelRatio(1);
           this.renderer.shadowMap.enabled = true;
-          this.renderer.shadowMap.type = THREE.PCFShadowMap;
+          const filter = new URLSearchParams((globalThis as { location?: { search?: string } }).location?.search ?? '').get('shadowFilter')?.toLowerCase();
+          this.renderer.shadowMap.type = filter === 'basic' && THREE.BasicShadowMap != null ? THREE.BasicShadowMap
+            : filter === 'pcfsoft' && THREE.PCFSoftShadowMap != null ? THREE.PCFSoftShadowMap
+            : THREE.PCFShadowMap;
           // The shadow map is rendered once per frame, in the main pass; the
           // overlay pass samples the same map.
           this.renderer.shadowMap.autoUpdate = false;
@@ -787,6 +792,10 @@ export class SharedFrame {
    * overlay passes with the last shadow redraw in place of whatever redraw that frame did, and of those the far layers'
    * main-pass triangles (frustum-culled as drawStats). Walks the far participants' trees: call it a few times a second.
    */
+  private censusFrustum: any = null;
+  private statsFrustum: any = null;
+  private statsSphere: any = null;
+
   frameCensus(): (FrameCensus & { shadowTriangles: number; shadowDraws: number; shadowHidden: number }) | null {
     this.wrapShadowBudget();
     const main = this.stats.main, overlay = this.stats.overlay;
@@ -795,7 +804,7 @@ export class SharedFrame {
     const mainTris = main.triangles - (shadowInMain ? this.lastShadow.triangles : 0);
     const mainCalls = main.calls - (shadowInMain ? this.lastShadow.calls : 0);
     const THREE = this.THREE;
-    const frustum = new THREE.Frustum().setFromProjectionMatrix(this.camera.projectionMatrix);
+    const frustum = (this.censusFrustum ??= new THREE.Frustum()).setFromProjectionMatrix(this.camera.projectionMatrix);
     const eye = this.readEye(), sph = this.eyeScratch!.sph, box = this.eyeScratch!.box;
     const drawn = new Set(this.lastDrawn.main ?? []);
     let far = 0;
@@ -865,8 +874,8 @@ export class SharedFrame {
 
   drawStats(): Record<string, { meshes: number; triangles: number }> {
     const THREE = this.THREE;
-    const frustum = new THREE.Frustum().setFromProjectionMatrix(this.camera.projectionMatrix);
-    const sphere = new THREE.Sphere();
+    const frustum = (this.statsFrustum ??= new THREE.Frustum()).setFromProjectionMatrix(this.camera.projectionMatrix);
+    const sphere = (this.statsSphere ??= new THREE.Sphere());
     const out: Record<string, { meshes: number; triangles: number }> = {};
     const drawn = new Set(Object.values(this.lastDrawn).flat());
     for (const entry of this.registry.all()) {
@@ -940,16 +949,18 @@ export class SharedFrame {
     }
     const main: Mat4 | undefined = args?.defaultProjectionData?.mainMatrix ?? args;
     if (!main || (main as any).length !== 16) return;
-    const fm = frameMatrices(main);
+    const fm = this.driveMatrices ?? frameMatrices(main);
     if (!fm) return;
-    this.lastFrame = fm;
-    this.camera.projectionMatrix.fromArray(fm.clipFromWorld);
-    this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
+    if (this.lastFrame !== fm) {
+      this.lastFrame = fm;
+      this.camera.projectionMatrix.fromArray(fm.clipFromWorld);
+      this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
+      this.worldFromMercatorM.fromArray(fm.worldFromMercator);
+    }
     if (this.skyGradient) {
       this.skyGradient.mesh.visible = pass === 'main';
       if (pass === 'main') this.skyGradient.update(this.camera.projectionMatrixInverse);
     }
-    this.worldFromMercatorM.fromArray(fm.worldFromMercator);
     const phases = framePhases();
     if (phases && !this.shadowPhaseWrapped) this.wrapShadowPhase(renderer, phases);
     const rec = hitchRecorder();
