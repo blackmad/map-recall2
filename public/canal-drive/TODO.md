@@ -120,7 +120,7 @@ file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of
 
 - Hand-made models take 126 of 354 draws at the Westerkerk (80 on 21 December): only the far ones are drawn together. The full-detail ones share a few materials, so they could be too.
   Tried 30 December, off (`?landmarkNearBatch=1`, `landmarks/nearPages.ts`): fixed pages that never grow mid-ride. A phone saves 7 to 9 of about 290 draws and pays 14 to 18 MB of graphics memory and 23 to 31 MB on the page;
-  a computer saves 43 of 349 and pays 122 and 92 MB. Pauses the same. Not worth turning on: fewer parts per model saves more draws than drawing models together.
+  a computer saves 43 of 349 and pays 122 and 92 MB. Pauses the same. Not worth turning on.
 - 3 or 4 shaders are still built inside a frame on desktop (HISTORY, 30 December); not yet named.
 - The nightly browser tests (HISTORY "The night's browser tests, third round"): look at the first night after the third round has landed; every one of the 22 jobs should finish. Red on purpose until David decides: two time limits a cloud machine does not
   reach (`knowledge-map` 100 ms, `street-label-occlusion` 0.5 ms a frame), `keyboard-ride`, which wants 15 frames a second and which the driving job already runs, and
