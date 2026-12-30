@@ -267,12 +267,18 @@ export function nearestVisibleHit(root: THREE.Object3D, raycaster: THREE.Raycast
   const best: Best = { hit: null, rank: 0, tri: 0 };
   let rank = 0;
   const others: THREE.Intersection[] = [];
-  const visit = (object: THREE.Object3D) => {
+  const visit = (object: THREE.Object3D, ancestorsVisible: boolean) => {
     const objectRank = rank++;
     let propagate = true;
-    // An invisible object's hits are all dropped by `.find(hit => hit.object.visible)`: skip its test.
-    // (Only a custom `raycast` returning false stops propagation; no landmark object has one.)
-    if (object.visible && object.layers.test(raycaster.layers)) {
+    const batchedNear = !object.visible && (object as any).userData?.batchedInNear === true;
+    const selfVisible = ancestorsVisible && (object.visible || batchedNear);
+    // An invisible object's hits are all dropped by `.find(hit => hit.object.visible)`: skip its test, except a near
+    // mesh hidden only because `NearLandmarkBatch` draws it (`userData.batchedInNear === true`) while its ancestors show.
+    if (selfVisible && object.layers.test(raycaster.layers)) {
+      if (batchedNear && object.matrixWorldNeedsUpdate && object.parent) {
+        object.matrixWorld.multiplyMatrices(object.parent.matrixWorld, object.matrix);
+        object.matrixWorldNeedsUpdate = false;
+      }
       const plain = plainMesh(object);
       const tree = plain ? currentBvh(object) : null;
       if (plain && !tree && unbuilt) unbuilt.count++;
@@ -291,8 +297,9 @@ export function nearestVisibleHit(root: THREE.Object3D, raycaster: THREE.Raycast
         }
       }
     }
-    if (propagate) for (const child of object.children) visit(child);
+    const nextAncestorsVisible = ancestorsVisible && object.visible;
+    if (propagate) for (const child of object.children) visit(child, nextAncestorsVisible);
   };
-  visit(root);
+  visit(root, true);
   return best.hit;
 }

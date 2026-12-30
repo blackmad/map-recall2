@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import * as THREE from 'three';
 
-import { LandmarkBatch, batchingAware, batchingMaterial, grownCapacity, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial, usedVertices } from './landmarkBatch';
+import { LandmarkBatch, batchAttributeLayout, batchingAware, batchingMaterial, clampGeometryAttributes, grownCapacity, isNearBatchEligibleMesh, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial, nearBatchKeyOf, usedVertices } from './landmarkBatch';
 
 /** A lod2-shaped geometry: indexed, position + normal + colour, `n` triangles. */
 function lod2Geometry(n: number): THREE.BufferGeometry {
@@ -398,6 +398,225 @@ test('mergeSiblingsByMaterialSteps produces identical merged geometry and pandRa
   const dBrick = directRoot.children.find(m => (m as THREE.Mesh).material === brick) as THREE.Mesh;
   const sBrick = steppedRoot.children.find(m => (m as THREE.Mesh).material === brick) as THREE.Mesh;
   assert.deepEqual(sBrick.geometry.userData.pandRanges, dBrick.geometry.userData.pandRanges);
+  assert.equal(sBrick.geometry.attributes.position.count, dBrick.geometry.attributes.position.count);
   assert.deepEqual(Array.from(sBrick.geometry.attributes.position.array), Array.from(dBrick.geometry.attributes.position.array));
   assert.deepEqual(Array.from(sBrick.geometry.index!.array), Array.from(dBrick.geometry.index!.array));
+});
+
+test('batchingAware rewrites modelMatrix * vec4 (glass view) and general modelViewMatrix * vec4 (shop interior up)', () => {
+  const src = [
+    '#include <begin_vertex>',
+    'vec3 cityQ = position * length(modelMatrix[0].xyz);',
+    'vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));',
+    'vShopUp = normalize((modelViewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz);',
+  ].join('\n');
+  const out = batchingAware(src);
+  assert.match(out, /mat4 cityBatchModel = modelMatrix \* batchingMatrix;/);
+  assert.match(out, /cityBatchModel \* vec4\(position, 0\.0\)/);
+  assert.match(out, /cityBatchModelView \* vec4\(position, 1\.0\)/);
+  assert.match(out, /cityBatchModelView \* vec4\(0\.0, 1\.0, 0\.0, 0\.0\)/);
+});
+
+test('flipY keeps batch.matrix * instanceMatrix equal to matrixInParent while flipping batch & instance determinants positive under Mercator->World', () => {
+  const { batch, parent } = makeBatch({ flipY: true });
+  const placement = at(0.51025, 0.3304).multiply(new THREE.Matrix4().makeRotationZ(0.6));
+  assert.ok(placement.determinant() < 0, 'Mercator placement has negative Y scale');
+  assert.ok(batch.add('house-1', 'fade', lod2Geometry(2), placement));
+  const mesh = parent.children[0] as THREE.BatchedMesh;
+  assert.equal(mesh.scale.y, -1);
+  const inst = new THREE.Matrix4();
+  mesh.getMatrixAt(0, inst);
+  assert.ok(inst.determinant() > 0, 'instance matrix determinant becomes positive');
+  const composed = new THREE.Matrix4().multiplyMatrices(mesh.matrix, inst);
+  for (let i = 0; i < 16; i++) {
+    assert.ok(Math.abs(composed.elements[i] - placement.elements[i]) < 1e-7, `element[${i}]: ${composed.elements[i]} vs ${placement.elements[i]}`);
+  }
+  const worldFromMercator = new THREE.Matrix4().makeScale(2.5e7, -2.5e7, 2.5e7);
+  const batchWorld = new THREE.Matrix4().multiplyMatrices(worldFromMercator, mesh.matrix);
+  assert.ok(batchWorld.determinant() > 0, 'worldFromMercator * batch.matrix has positive determinant (CCW front faces)');
+});
+
+test('updateGeometry updates vertex attributes in place and clamps oversized backing TypedArrays', () => {
+  const { batch, parent } = makeBatch();
+  const g = lod2Geometry(2);
+  // Backing array larger than count * itemSize (as slice/subarray buffers can produce).
+  const oversized = new Float32Array(30);
+  oversized.set(g.getAttribute('position').array as Float32Array, 0);
+  g.setAttribute('position', new THREE.BufferAttribute(oversized.subarray(0, 30), 3));
+  (g.getAttribute('position') as any).count = 6;
+  clampGeometryAttributes(g);
+  assert.equal(g.getAttribute('position').array.length, 18);
+  assert.ok(batch.add('chunk-1', 'fade', g, at(0.51, 0.33)));
+
+  const mesh = parent.children[0] as THREE.BatchedMesh;
+  const posAttr = g.getAttribute('position') as THREE.BufferAttribute;
+  posAttr.setZ(0, 4.5);
+  assert.ok(batch.updateGeometry('chunk-1', g));
+  assert.equal(mesh.geometry.getAttribute('position').getZ(0), 4.5);
+  assert.equal(batch.updateGeometry('missing', g), false);
+});
+
+test('isNearBatchEligibleMesh and nearBatchKeyOf accept opaque city-look meshes and reject ineligible variants', () => {
+  const cityMat = new THREE.MeshLambertMaterial({ side: THREE.FrontSide });
+  cityMat.userData = { cityLook: true, cityVariant: { kind: 'slot', lit: true } };
+
+  const root = new THREE.Group();
+  const g1 = new THREE.BufferGeometry();
+  g1.setAttribute('position', new THREE.BufferAttribute(new Float32Array([0, 0, 0, 1, 0, 0, 0, 1, 0]), 3));
+  g1.setAttribute('normal', new THREE.BufferAttribute(new Int8Array([0, 0, 127, 0, 0, 127, 0, 0, 127]), 3, true));
+  g1.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array([1, 1, 1]), 1));
+  g1.setIndex([0, 1, 2]);
+  const m1 = new THREE.Mesh(g1, cityMat);
+  m1.castShadow = false;
+  m1.receiveShadow = true;
+  root.add(m1);
+
+  assert.ok(batchAttributeLayout(g1)?.startsWith('i|'));
+  assert.equal(isNearBatchEligibleMesh(m1, root), true);
+  const kNoCast = nearBatchKeyOf(m1, root)!;
+  assert.ok(kNoCast);
+  assert.equal(kNoCast.castShadow, false);
+  assert.equal(kNoCast.depthFadeOptOut, false);
+
+  m1.castShadow = true;
+  const kCast = nearBatchKeyOf(m1, root)!;
+  assert.notEqual(kCast.key, kNoCast.key, 'castShadow=true and castShadow=false get distinct batch keys');
+  const kShadowsOffA = nearBatchKeyOf(m1, root, false)!;
+  m1.castShadow = false;
+  const kShadowsOffB = nearBatchKeyOf(m1, root, false)!;
+  assert.equal(kShadowsOffA.key, kShadowsOffB.key, 'shadowsEnabled=false collapses castShadow keys into one batch');
+  m1.castShadow = true;
+
+  // Remains eligible while enrolled in NearLandmarkBatch (visible=false, batchedInNear=true).
+  m1.visible = false;
+  m1.userData.batchedInNear = true;
+  assert.equal(isNearBatchEligibleMesh(m1, root), true);
+
+  // Hidden in GLB without batchedInNear -> rejected.
+  m1.userData.batchedInNear = false;
+  assert.equal(isNearBatchEligibleMesh(m1, root), false);
+  m1.visible = true;
+
+  // Transparent, custom texture map, highlighted, animated, hidden ancestor -> all rejected.
+  const transMat = cityMat.clone(); transMat.userData = { cityLook: true }; transMat.transparent = true;
+  assert.equal(isNearBatchEligibleMesh(new THREE.Mesh(g1, transMat)), false);
+
+  const signMat = cityMat.clone(); signMat.userData = { cityLook: true }; signMat.map = new THREE.Texture();
+  assert.equal(isNearBatchEligibleMesh(new THREE.Mesh(g1, signMat)), false);
+
+  const hlMat = cityMat.clone(); hlMat.userData = { cityLook: true, cityVariant: { highlight: true } };
+  assert.equal(isNearBatchEligibleMesh(new THREE.Mesh(g1, hlMat)), false);
+
+  m1.userData.animated = true;
+  assert.equal(isNearBatchEligibleMesh(m1, root), false);
+  m1.userData.animated = false;
+
+  const hiddenHolder = new THREE.Group();
+  hiddenHolder.visible = false;
+  hiddenHolder.add(m1);
+  root.add(hiddenHolder);
+  assert.equal(isNearBatchEligibleMesh(m1, root), false);
+});
+
+test('disposeEmpty drops a sub-batch when its last instance leaves, and shrinkOnRemove compacts after large evictions', () => {
+  const { batch, parent } = makeBatch({
+    disposeEmpty: true,
+    shrinkOnRemove: true,
+    initialVertices: 60,
+    initialIndices: 60,
+    growthFactor: 1.15,
+  });
+  batch.add('temp-cast', 'fade', lod2Geometry(4), at(0.51, 0.33));
+  assert.equal(parent.children.length, 1);
+  batch.remove('temp-cast');
+  assert.equal(parent.children.length, 0, 'empty sub-batch disposed immediately');
+  assert.equal(batch.stats().batches, 0);
+
+  // Grow a sub-batch well above 8,192 vertices, then evict >22% of it so shrinkOnRemove shrinks vertexCapacity.
+  batch.add('big-1', 'noFade', lod2Geometry(4000), at(0.51, 0.33)); // 12,000 verts
+  batch.add('big-2', 'noFade', lod2Geometry(5000), at(0.5101, 0.33)); // +15,000 = 27,000 verts
+  const peak = batch.stats().vertexCapacity;
+  assert.ok(peak >= 27_000, `peak capacity ${peak}`);
+  batch.remove('big-2');
+  const shrunk = batch.stats().vertexCapacity;
+  assert.ok(shrunk < peak, `shrunk capacity ${shrunk} < peak ${peak}`);
+  assert.ok(shrunk >= 12_000);
+});
+
+test('shared BufferGeometry instances deduplicate geometry storage inside LandmarkBatch until the last instance leaves', () => {
+  const { batch, parent } = makeBatch({ initialVertices: 60, initialIndices: 60 });
+  const sharedGeom = lod2Geometry(10); // 30 vertices, 30 indices
+  assert.ok(batch.add('spec-house-1', 'fade', sharedGeom, at(0.51, 0.33)));
+  assert.ok(batch.add('spec-house-2', 'fade', sharedGeom, at(0.5101, 0.33)));
+  assert.ok(batch.add('spec-house-3', 'fade', sharedGeom, at(0.5102, 0.33)));
+
+  const s3 = batch.stats();
+  assert.equal(s3.instances, 3);
+  assert.equal(s3.verticesUsed, 30, 'shared BufferGeometry vertices stored once for all 3 instances');
+  assert.equal(s3.indicesUsed, 30, 'shared BufferGeometry indices stored once for all 3 instances');
+  const mesh = parent.children[0] as THREE.BatchedMesh;
+  assert.equal(mesh.instanceCount, 3);
+
+  assert.ok(batch.remove('spec-house-2'));
+  assert.equal(batch.stats().instances, 2);
+  assert.equal(batch.stats().verticesUsed, 30, 'geometry stays live while remaining instances use it');
+  assert.equal(mesh.instanceCount, 2);
+
+  assert.ok(batch.remove('spec-house-1'));
+  assert.ok(batch.remove('spec-house-3'));
+  assert.equal(batch.stats().instances, 0);
+  assert.equal(batch.stats().verticesUsed, 0, 'geometry freed when last shared instance is removed');
+});
+
+test('quantizePositions stores Float32 positions as normalized Int16 (6 B/v), merges with native Int16 geometries, and preserves sub-mm world positions on add and updateGeometry', () => {
+  const { batch, parent } = makeBatch({ flipY: true, quantizePositions: true });
+  const floatGeom = new THREE.BufferGeometry();
+  const origCoords = [-12.4, -0.6, 4.2, 14.8, 0.0, -3.5, 2.1, 18.75, 6.1];
+  floatGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(origCoords), 3));
+  floatGeom.setAttribute('normal', new THREE.BufferAttribute(new Int8Array([0, 0, 127, 0, 0, 127, 0, 0, 127]), 3, true));
+  floatGeom.setIndex([0, 1, 2]);
+
+  const int16Geom = new THREE.BufferGeometry();
+  int16Geom.setAttribute('position', new THREE.BufferAttribute(new Int16Array([-16000, 0, 8000, 16000, 0, 8000, 0, 32767, 8000]), 3, true));
+  int16Geom.setAttribute('normal', new THREE.BufferAttribute(new Int8Array([0, 0, 127, 0, 0, 127, 0, 0, 127]), 3, true));
+  int16Geom.setIndex([0, 1, 2]);
+
+  assert.equal(batchAttributeLayout(floatGeom, true), batchAttributeLayout(int16Geom, true), 'Float32 and Int16 positions share one Int16 batch layout');
+
+  const placement = new THREE.Matrix4()
+    .makeTranslation(0.51025, 0.3304, 0.0001)
+    .scale(new THREE.Vector3(4e-8, -4e-8, 4e-8))
+    .multiply(new THREE.Matrix4().makeRotationZ(0.4));
+  assert.ok(batch.add('float-house', 'city', floatGeom, placement));
+  assert.ok(batch.add('int16-house', 'city', int16Geom, at(0.5103, 0.3304)));
+  assert.equal(batch.stats().batches, 1, 'both geometries merged into one BatchedMesh');
+
+  const mesh = parent.children[0] as THREE.BatchedMesh;
+  assert.ok(mesh.geometry.getAttribute('position').array instanceof Int16Array);
+  assert.equal(mesh.geometry.getAttribute('position').normalized, true);
+  assert.ok(floatGeom.getAttribute('position').array instanceof Float32Array, 'caller geometry stays untouched for picking/lift');
+
+  const inst = new THREE.Matrix4();
+  mesh.getMatrixAt(0, inst);
+  const full = new THREE.Matrix4().multiplyMatrices(mesh.matrix, inst);
+  const posAttr = mesh.geometry.getAttribute('position');
+  for (let v = 0; v < 3; v++) {
+    const qv = new THREE.Vector3(posAttr.getX(v), posAttr.getY(v), posAttr.getZ(v)).applyMatrix4(full);
+    const ev = new THREE.Vector3(origCoords[v * 3], origCoords[v * 3 + 1], origCoords[v * 3 + 2]).applyMatrix4(placement);
+    // 4e-8 Mercator units = 1 metre, so 4e-11 = 1 millimetre.
+    assert.ok(qv.distanceTo(ev) < 4e-11, `vertex ${v} reconstructed within < 1 mm (${qv.distanceTo(ev) / 4e-8 * 1000} mm)`);
+  }
+
+  // Lift vertices higher than initial maxAbs and verify updateGeometry updates both Int16 positions and posScale.
+  const lifted = origCoords.slice();
+  lifted[7] = 29.5;
+  floatGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(lifted), 3));
+  floatGeom.boundingBox = null;
+  floatGeom.boundingSphere = null;
+  assert.ok(batch.updateGeometry('float-house', floatGeom));
+  mesh.getMatrixAt(0, inst);
+  const fullAfter = new THREE.Matrix4().multiplyMatrices(mesh.matrix, inst);
+  const qv2 = new THREE.Vector3(posAttr.getX(2), posAttr.getY(2), posAttr.getZ(2)).applyMatrix4(fullAfter);
+  const ev2 = new THREE.Vector3(lifted[6], lifted[7], lifted[8]).applyMatrix4(placement);
+  assert.ok(qv2.distanceTo(ev2) < 4e-11, 'lifted vertex reconstructed within < 1 mm after updateGeometry');
 });

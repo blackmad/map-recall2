@@ -14,7 +14,8 @@
 // The JS adapter (signature-landmarks-source.js) only calls add / remove / setMatrix / setVisible / setDepthBias.
 
 import {concatPandRanges} from '../streetChunks/mergeRanges.ts';
-import {positionsOf} from '../rendererShared/fastBounds.ts';
+import {ensureGeometryBounds, pageFastBounds, positionsOf} from '../rendererShared/fastBounds.ts';
+import {isDepthFadeOptOut} from '../look/depthFade.ts';
 
 export interface BatchStats {
   batches: number;
@@ -43,14 +44,50 @@ export interface LandmarkBatchOptions {
   initialInstances?: number;
   initialVertices?: number;
   initialIndices?: number;
+  /** Growth multiplier on reallocation (default 1.5). */
+  growthFactor?: number;
+  /**
+   * Negate Y on the batch mesh (`scale(1, -1, 1)`) and pre-negate row 1 on stored instance matrices so
+   * `worldFromMercator * batch.matrix` has positive determinant (CCW front faces for single-sided city-look meshes).
+   */
+  flipY?: boolean;
+  /** Free and drop a sub-batch as soon as its last instance is removed. */
+  disposeEmpty?: boolean;
+  /** Compact and shrink a sub-batch's GPU buffers when removals leave unused capacity. */
+  shrinkOnRemove?: boolean;
+  /**
+   * Quantize Float32 positions to normalized Int16 (`6 B/vertex` instead of `12 B/vertex`, <1 mm precision on building
+   * meshes) with an isotropic uniform scale baked into each instance matrix so normals, cityBatchScale and box UVs stay exact.
+   */
+  quantizePositions?: boolean;
 }
 
-interface Slot { key: string; geometry: any; geometryId: number; instanceId: number; vertices: number; indices: number; visible: boolean }
-interface Batch { mesh: any; vertices: number; indices: number; configured: boolean }
+interface GeometryRef { geometryId: number; refs: number; vertices: number; indices: number; posScale: number }
+interface Slot { key: string; geometry: any; geometryId: number; instanceId: number; posScale: number; visible: boolean }
+interface Batch { mesh: any; instances: number; vertices: number; indices: number; configured: boolean; geometries: Map<any, GeometryRef> }
 
-/** Room a batch needs for `vertices`/`indices` more: grow to 1.5x what is then live, at least 1.5x today. */
-export function grownCapacity(current: number, live: number, need: number): number {
-  return Math.max(Math.ceil((live + need) * 1.5), Math.ceil(current * 1.5));
+/** Room a batch needs for `vertices`/`indices` more: grow to `factor`x what is then live, at least `factor`x today. */
+export function grownCapacity(current: number, live: number, need: number, factor = 1.5): number {
+  return Math.max(Math.ceil((live + need) * factor), Math.ceil(current * factor));
+}
+
+/**
+ * Clamp any non-interleaved attribute array that is longer than `count * itemSize` to a subarray view of its live
+ * elements. `THREE.BatchedMesh` copies with `target.array.set(src.array, offset)` without slicing, which throws
+ * `RangeError: offset is out of bounds` when an attribute's backing TypedArray has spare trailing capacity.
+ */
+export function clampGeometryAttributes(geometry: any): void {
+  if (!geometry?.attributes) return;
+  for (const name of Object.keys(geometry.attributes)) {
+    const a = geometry.attributes[name];
+    if (!a || a.isInterleavedBufferAttribute || !a.array?.subarray) continue;
+    const used = a.count * a.itemSize;
+    if (a.array.length > used) a.array = a.array.subarray(0, used);
+  }
+  const idx = geometry.getIndex?.();
+  if (idx && !idx.isInterleavedBufferAttribute && idx.array?.subarray && idx.array.length > idx.count) {
+    idx.array = idx.array.subarray(0, idx.count);
+  }
 }
 
 export class LandmarkBatch {
@@ -65,7 +102,17 @@ export class LandmarkBatch {
 
   constructor(THREE: any, options: LandmarkBatchOptions) {
     this.THREE = THREE;
-    this.o = { initialInstances: 64, initialVertices: 65_536, initialIndices: 131_072, ...options };
+    this.o = {
+      initialInstances: 64,
+      initialVertices: 65_536,
+      initialIndices: 131_072,
+      growthFactor: 1.5,
+      flipY: false,
+      disposeEmpty: false,
+      shrinkOnRemove: false,
+      quantizePositions: false,
+      ...options,
+    };
     this.scratch = new THREE.Matrix4();
   }
 
@@ -85,21 +132,84 @@ export class LandmarkBatch {
     const had = this.slots.get(id);
     if (had && had.geometry === geometry && had.key === key) { this.setMatrix(id, matrixInParent); return true; }
     if (had) this.remove(id);
-    const vertices = geometry.getAttribute('position').count, indices = geometry.getIndex()?.count ?? 0;
-    const batch = this.batchFor(key, geometry);
-    if (!this.compatible(batch.mesh, geometry)) return false;
-    this.ensureRoom(batch, vertices, indices);
-    const geometryId = batch.mesh.addGeometry(geometry);
-    if (batch.mesh.instanceCount >= batch.mesh.maxInstanceCount) {
-      batch.mesh.setInstanceCount(Math.max(batch.mesh.maxInstanceCount * 2, 16));
+    const pos = geometry?.getAttribute?.('position');
+    if (!pos || !pos.array?.length) return false;
+    clampGeometryAttributes(geometry);
+    if (!geometry.boundingSphere) {
+      if (!pageFastBounds() || !ensureGeometryBounds(this.THREE, geometry)) geometry.computeBoundingSphere?.();
+    }
+    const vertices = pos.count, indices = geometry.getIndex()?.count ?? 0;
+    let batch = this.batches.get(key);
+    let geomRef = batch?.geometries.get(geometry);
+    if (!geomRef) {
+      const prepared = this.prepareGeometry(geometry);
+      batch ??= this.batchFor(key, prepared.geometry);
+      if (!this.compatible(batch.mesh, prepared.geometry)) return false;
+      this.ensureRoom(batch, vertices, indices);
+      const geometryId = batch.mesh.addGeometry(prepared.geometry);
+      geomRef = { geometryId, refs: 0, vertices, indices, posScale: prepared.posScale };
+      batch.geometries.set(geometry, geomRef);
+      batch.vertices += vertices;
+      batch.indices += indices;
+    }
+    if (batch!.mesh.instanceCount >= batch!.mesh.maxInstanceCount) {
+      batch!.mesh.setInstanceCount(Math.max(batch!.mesh.maxInstanceCount * 2, 16));
       this.reallocations++;
     }
-    const instanceId = batch.mesh.addInstance(geometryId);
-    batch.vertices += vertices; batch.indices += indices;
-    this.slots.set(id, { key, geometry, geometryId, instanceId, vertices, indices, visible: true });
+    const instanceId = batch!.mesh.addInstance(geomRef.geometryId);
+    geomRef.refs++;
+    batch!.instances++;
+    this.slots.set(id, { key, geometry, geometryId: geomRef.geometryId, instanceId, posScale: geomRef.posScale, visible: true });
     this.setMatrix(id, matrixInParent);
-    if (!batch.configured) { batch.configured = true; this.o.configure?.(batch.mesh, key); }
+    if (!batch!.configured) { batch!.configured = true; this.o.configure?.(batch!.mesh, key); }
     return true;
+  }
+
+  /**
+   * Re-upload an enrolled slot's geometry in place (street-chunk per-pand ground lift or brick-foot drape) when it is
+   * unshared and its vertex and index counts still fit its reserved range; falls back to remove + add otherwise.
+   */
+  updateGeometry(id: string, geometry?: any): boolean {
+    const slot = this.slots.get(id);
+    if (!slot) return false;
+    const next = geometry ?? slot.geometry;
+    const pos = next?.getAttribute?.('position');
+    if (!pos || !pos.array?.length) return false;
+    clampGeometryAttributes(next);
+    if (!next.boundingSphere) {
+      if (!pageFastBounds() || !ensureGeometryBounds(this.THREE, next)) next.computeBoundingSphere?.();
+    }
+    const batch = this.batches.get(slot.key);
+    if (!batch) return false;
+    const saved = new this.THREE.Matrix4();
+    batch.mesh.getMatrixAt(slot.instanceId, saved);
+    const matrixInParent = new this.THREE.Matrix4().multiplyMatrices(batch.mesh.matrix, saved);
+    if (slot.posScale !== 1) {
+      const inv = 1 / slot.posScale, me = matrixInParent.elements;
+      me[0] *= inv; me[1] *= inv; me[2] *= inv;
+      me[4] *= inv; me[5] *= inv; me[6] *= inv;
+      me[8] *= inv; me[9] *= inv; me[10] *= inv;
+    }
+    const prepared = this.prepareGeometry(next);
+    if (!this.compatible(batch.mesh, prepared.geometry)) return false;
+    const vertices = pos.count, indices = next.getIndex()?.count ?? 0;
+    const geomRef = batch.geometries.get(slot.geometry);
+    if (next === slot.geometry && geomRef && geomRef.refs === 1 && vertices <= geomRef.vertices && indices <= geomRef.indices) {
+      batch.mesh.setGeometryAt(slot.geometryId, prepared.geometry);
+      batch.vertices += vertices - geomRef.vertices;
+      batch.indices += indices - geomRef.indices;
+      geomRef.vertices = vertices;
+      geomRef.indices = indices;
+      geomRef.posScale = prepared.posScale;
+      slot.posScale = prepared.posScale;
+      this.setMatrix(id, matrixInParent);
+      return true;
+    }
+    const wasVisible = slot.visible, key = slot.key;
+    this.remove(id);
+    const ok = this.add(id, key, next, matrixInParent);
+    if (ok && !wasVisible) this.setVisible(id, false);
+    return ok;
   }
 
   /** Take a model out (its level changed, it was evicted, or the card lights it). */
@@ -107,9 +217,34 @@ export class LandmarkBatch {
     const slot = this.slots.get(id);
     if (!slot) return false;
     const batch = this.batches.get(slot.key)!;
-    batch.mesh.deleteGeometry(slot.geometryId); // deletes its instance too
-    batch.vertices -= slot.vertices; batch.indices -= slot.indices;
+    batch.mesh.deleteInstance(slot.instanceId);
+    batch.instances--;
+    const geomRef = batch.geometries.get(slot.geometry);
+    if (geomRef && --geomRef.refs <= 0) {
+      batch.mesh.deleteGeometry(geomRef.geometryId);
+      batch.vertices -= geomRef.vertices;
+      batch.indices -= geomRef.indices;
+      batch.geometries.delete(slot.geometry);
+    }
     this.slots.delete(id);
+    if (batch.instances <= 0 && this.o.disposeEmpty) {
+      batch.mesh.parent?.remove(batch.mesh);
+      batch.mesh.dispose();
+      batch.mesh.material?.dispose?.();
+      this.batches.delete(slot.key);
+    } else if (this.o.shrinkOnRemove && batch.vertices > 0) {
+      const maxV = batch.mesh._maxVertexCount ?? 0, maxI = batch.mesh._maxIndexCount ?? 0;
+      if (maxV - batch.vertices > 2_048 && batch.vertices < maxV * 0.94) {
+        batch.mesh.optimize();
+        this.compactions++;
+        const nextV = Math.max(this.o.initialVertices, batch.vertices, Math.ceil(batch.vertices * this.o.growthFactor));
+        const nextI = Math.max(this.o.initialIndices, batch.indices, Math.ceil(batch.indices * this.o.growthFactor));
+        if (nextV < maxV || (maxI > 0 && nextI < maxI)) {
+          batch.mesh.setGeometrySize(nextV, Math.max(nextI, maxI > 0 ? 1 : 0));
+          this.reallocations++;
+        }
+      }
+    }
     return true;
   }
 
@@ -117,8 +252,18 @@ export class LandmarkBatch {
     const slot = this.slots.get(id);
     if (!slot) return;
     const m = this.scratch.copy(matrixInParent), e = m.elements, [ox, oy, oz] = this.o.origin;
+    const s = slot.posScale;
+    if (s !== 1) {
+      e[0] *= s; e[1] *= s; e[2] *= s;
+      e[4] *= s; e[5] *= s; e[6] *= s;
+      e[8] *= s; e[9] *= s; e[10] *= s;
+    }
     // T(-origin) * M: an affine M's translation column, in float64, before the float32 texture.
     e[12] -= ox * e[15]; e[13] -= oy * e[15]; e[14] -= oz * e[15];
+    if (this.o.flipY) {
+      // S(1, -1, 1) * T(-origin) * M: exact IEEE-754 sign-bit flip on row 1 so batch.matrix * m === M.
+      e[1] = -e[1]; e[5] = -e[5]; e[9] = -e[9]; e[13] = -e[13];
+    }
     this.batches.get(slot.key)!.mesh.setMatrixAt(slot.instanceId, m);
   }
 
@@ -158,6 +303,46 @@ export class LandmarkBatch {
     this.slots.clear();
   }
 
+  private prepareGeometry(geometry: any): { geometry: any; posScale: number } {
+    if (!this.o.quantizePositions) return { geometry, posScale: 1 };
+    const pos = geometry.getAttribute('position');
+    if (!pos || pos.itemSize !== 3 || (pos.array instanceof Int16Array && pos.normalized)) return { geometry, posScale: 1 };
+    if (!(pos.array instanceof Float32Array) || pos.normalized) return { geometry, posScale: 1 };
+    if (!geometry.boundingBox) {
+      if (!pageFastBounds() || !ensureGeometryBounds(this.THREE, geometry)) geometry.computeBoundingBox?.();
+    }
+    const bb = geometry.boundingBox;
+    const src = pos.array as Float32Array, n = pos.count * 3;
+    let maxAbs = 1e-4;
+    if (bb) {
+      maxAbs = Math.max(Math.abs(bb.min.x), Math.abs(bb.max.x), Math.abs(bb.min.y), Math.abs(bb.max.y), Math.abs(bb.min.z), Math.abs(bb.max.z), 1e-4);
+    } else {
+      for (let i = 0; i < n; i++) { const a = Math.abs(src[i]); if (a > maxAbs) maxAbs = a; }
+    }
+    const q = new Int16Array(n), inv = 32767 / maxAbs;
+    for (let i = 0; i < n; i++) {
+      const v = Math.round(src[i] * inv);
+      q[i] = v > 32767 ? 32767 : v < -32767 ? -32767 : v;
+    }
+    const THREE = this.THREE;
+    const wrapped = new THREE.BufferGeometry();
+    for (const name of Object.keys(geometry.attributes)) {
+      if (name === 'position') wrapped.setAttribute('position', new THREE.BufferAttribute(q, 3, true));
+      else wrapped.setAttribute(name, geometry.attributes[name]);
+    }
+    const idx = geometry.getIndex?.();
+    if (idx) wrapped.setIndex(idx);
+    if (geometry.boundingSphere) {
+      wrapped.boundingSphere = new THREE.Sphere(
+        geometry.boundingSphere.center.clone().multiplyScalar(1 / maxAbs),
+        geometry.boundingSphere.radius / maxAbs,
+      );
+    } else {
+      wrapped.computeBoundingSphere?.();
+    }
+    return { geometry: wrapped, posScale: maxAbs };
+  }
+
   private batchFor(key: string, geometry: any): Batch {
     let batch = this.batches.get(key);
     if (batch) return batch;
@@ -170,13 +355,14 @@ export class LandmarkBatch {
     const mesh = new THREE.BatchedMesh(this.o.initialInstances, vertices, indices, material);
     mesh.name = `landmark-batch ${key}`;
     mesh.position.set(this.o.origin[0], this.o.origin[1], this.o.origin[2]);
+    if (this.o.flipY) mesh.scale.set(1, -1, 1);
     mesh.updateMatrix();
     mesh.matrixAutoUpdate = false;
     // Instances are culled one by one; the batch's own bounds would need recomputing on every add.
     mesh.frustumCulled = false;
     mesh.perObjectFrustumCulled = true;
     this.o.parent.add(mesh);
-    batch = { mesh, vertices: 0, indices: 0, configured: false };
+    batch = { mesh, instances: 0, vertices: 0, indices: 0, configured: false, geometries: new Map() };
     this.batches.set(key, batch);
     return batch;
   }
@@ -209,7 +395,7 @@ export class LandmarkBatch {
       mesh.optimize();
       this.compactions++;
     }
-    mesh.setGeometrySize(grownCapacity(maxV, batch.vertices, vertices), grownCapacity(maxI, batch.indices, indices));
+    mesh.setGeometrySize(grownCapacity(maxV, batch.vertices, vertices, this.o.growthFactor), grownCapacity(maxI, batch.indices, indices, this.o.growthFactor));
     this.reallocations++;
   }
 
@@ -431,15 +617,101 @@ export function batchingMaterial(THREE: any, source: any): any {
 export function batchingAware(vertexShader: string): string {
   return vertexShader
     .replace(/length\(modelMatrix\[0\]\.xyz\)/g, 'cityBatchScale')
-    .replace(/modelViewMatrix \* vec4\(position, 1\.0\)/g, 'cityBatchModelView * vec4(position, 1.0)')
+    .replace(/modelMatrix \* vec4\(/g, 'cityBatchModel * vec4(')
+    .replace(/modelViewMatrix \* vec4\(/g, 'cityBatchModelView * vec4(')
     .replace('#include <begin_vertex>', `#ifdef USE_BATCHING
+  mat4 cityBatchModel = modelMatrix * batchingMatrix;
   float cityBatchScale = length((modelMatrix * batchingMatrix)[0].xyz);
   mat4 cityBatchModelView = modelViewMatrix * batchingMatrix;
 #else
+  mat4 cityBatchModel = modelMatrix;
   float cityBatchScale = length(modelMatrix[0].xyz);
   mat4 cityBatchModelView = modelViewMatrix;
 #endif
 #include <begin_vertex>`);
+}
+
+/**
+ * Exact `BatchedMesh` attribute layout signature for near (`full` / `lod1`) multi-draw batching: index presence plus
+ * sorted attribute names, item sizes, normalisation flags and TypedArray constructors. Null when any attribute is
+ * interleaved or empty (a `BatchedMesh` requires non-interleaved TypedArrays).
+ */
+export function batchAttributeLayout(geometry: any, quantizePositions = false): string | null {
+  if (!geometry?.attributes?.position) return null;
+  const idx = geometry.getIndex?.();
+  if (idx && (idx.isInterleavedBufferAttribute || !idx.array || idx.array.length < idx.count)) return null;
+  const names = Object.keys(geometry.attributes).sort();
+  const parts: string[] = [idx ? 'i' : 'n'];
+  for (const name of names) {
+    const a = geometry.attributes[name];
+    if (!a || a.isInterleavedBufferAttribute || !a.array || a.array.length < a.count * a.itemSize) return null;
+    if (quantizePositions && name === 'position' && a.itemSize === 3 && ((a.array instanceof Float32Array && !a.normalized) || (a.array instanceof Int16Array && a.normalized))) {
+      parts.push('position:3:1:Int16Array');
+    } else {
+      parts.push(`${name}:${a.itemSize}:${a.normalized ? 1 : 0}:${a.array.constructor.name}`);
+    }
+  }
+  return parts.join('|');
+}
+
+const CUSTOM_TEXTURE_MAPS = ['map', 'alphaMap', 'aoMap', 'lightMap', 'emissiveMap', 'bumpMap', 'normalMap', 'displacementMap'] as const;
+
+/**
+ * Whether a `full` or `lod1` mesh under `root` can join `NearLandmarkBatch`: a static, non-interleaved, single-material
+ * opaque shared city-look mesh with no custom per-model texture maps, morphs, skinning, groups, partial drawRange or
+ * child objects, and visible in its local hierarchy (or hidden solely because it is already in `NearLandmarkBatch`).
+ */
+export function isNearBatchEligibleMesh(mesh: any, root?: any): boolean {
+  if (!mesh?.isMesh || mesh.isInstancedMesh || mesh.isSkinnedMesh || mesh.isBatchedMesh) return false;
+  if (mesh.children?.length || mesh.userData?.animated || mesh.customDepthMaterial) return false;
+  if (!mesh.visible && mesh.userData?.batchedInNear !== true) return false;
+  if (root) {
+    for (let p = mesh.parent; p && p !== root.parent; p = p.parent) {
+      if (p.visible === false || p.userData?.animated) return false;
+      if (p === root) break;
+    }
+  }
+  const g = mesh.geometry;
+  if (!g?.attributes?.position || !g.attributes.position.count) return false;
+  if (g.morphAttributes && Object.keys(g.morphAttributes).some(k => g.morphAttributes[k]?.length)) return false;
+  if (g.groups?.length) return false;
+  if (g.drawRange && (g.drawRange.start !== 0 || Number.isFinite(g.drawRange.count))) return false;
+  if (!batchAttributeLayout(g)) return false;
+  const mat = mesh.material;
+  if (!mat || Array.isArray(mat) || mat.visible === false || mat.wireframe) return false;
+  if (mat.transparent || (mat.opacity ?? 1) < 1 || mat.depthWrite === false) return false;
+  if (!mat.userData?.cityLook || mat.userData?.cityVariant?.highlight || mat.userData?.cityVariant?.dim) return false;
+  for (const k of CUSTOM_TEXTURE_MAPS) if (mat[k]) return false;
+  return true;
+}
+
+export interface NearBatchKeyInfo {
+  key: string;
+  material: any;
+  attributeLayout: string;
+  castShadow: boolean;
+  receiveShadow: boolean;
+  depthFadeOptOut: boolean;
+  renderOrder: number;
+}
+
+/**
+ * Key a near/lod1 city-look mesh by `(material, attributeLayout, castShadow, receiveShadow, depthFadeOptOut, renderOrder)`
+ * so each `THREE.BatchedMesh` draws a uniform material, attribute layout and shadow state. When `shadowsEnabled` is false
+ * (touch devices with shadow maps off), shadow flags collapse to false so `c0` and `c1` share one batch.
+ */
+export function nearBatchKeyOf(mesh: any, root?: any, shadowsEnabled = true, quantizePositions = false): NearBatchKeyInfo | null {
+  if (!isNearBatchEligibleMesh(mesh, root)) return null;
+  const attributeLayout = batchAttributeLayout(mesh.geometry, quantizePositions);
+  if (!attributeLayout) return null;
+  const material = mesh.material;
+  const castShadow = shadowsEnabled && !!mesh.castShadow;
+  const receiveShadow = shadowsEnabled && !!mesh.receiveShadow;
+  const depthFadeOptOut = isDepthFadeOptOut(material);
+  const renderOrder = mesh.renderOrder || 0;
+  const matId = material.uuid || material.name || 'city';
+  const key = `near|${matId}|${depthFadeOptOut ? 'noFade' : 'fade'}|${castShadow ? 'c1' : 'c0'}|${receiveShadow ? 'r1' : 'r0'}|o${renderOrder}|${attributeLayout}`;
+  return { key, material, attributeLayout, castShadow, receiveShadow, depthFadeOptOut, renderOrder };
 }
 
 const storedArray = (a: any) => a.isInterleavedBufferAttribute ? a.data.array : a.array;

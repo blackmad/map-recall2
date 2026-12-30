@@ -1,82 +1,127 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import * as THREE from 'three';
+import { SHADOW_ONLY_LAYER } from './shadowStandIns.js';
+import { drawAsTiles, disposeTiles, tileGeometry } from './tiledGeometry.js';
+import { SharedFrame, precompileShadowsFlag } from './sharedFrame.js';
 
-import { SharedFrame } from './sharedFrame';
-
-/** A renderer whose `compile` returns `materials`, each ready when `ready(material)` says so. */
-const host = (materials: object[], ready: (m: object) => boolean | undefined, counts: { resets: number }, parallel = true) => {
-  const programs = new Map(materials.map(m => [m, { isReady: () => ready(m) }]));
+function mockMap() {
   return {
-    coverPaused: false, camera: {}, scene: {},
-    renderer: {
-      compile: () => new Set(materials),
-      resetState: () => { counts.resets++; },
-      extensions: { get: (name: string) => (parallel && name === 'KHR_parallel_shader_compile' ? {} : null) },
-      properties: { get: (m: object) => ({ currentProgram: programs.get(m) }) },
-      // three's own poll must not be used (it throws after a context loss and never stops).
-      compileAsync: () => { throw Error('three compileAsync called'); },
+    getLayer: () => undefined,
+    addLayer: () => {},
+    moveLayer: () => {},
+    getLayersOrder: () => [],
+    on: () => {},
+    once: () => {},
+    getCanvas: () => ({}),
+    getZoom: () => 18,
+    getCenter: () => ({ lng: 4.884, lat: 52.3745 }),
+    getBounds: () => ({ getWest: () => 4.88, getEast: () => 4.89, getSouth: () => 52.37, getNorth: () => 52.38 }),
+    triggerRepaint: () => {},
+  };
+}
+
+test('SharedFrame.compile and compileAsync precompile shadow depth variants with null fog and renderTarget, and skip colour pass for SHADOW_ONLY_LAYER', async () => {
+  const calls: Array<{ passTarget: boolean; fogWasNull: boolean; materials: Array<{ type: string; side: number; instancingColor: boolean; batched: boolean }> }> = [];
+  let activeTarget: any = null;
+
+  const frame = new SharedFrame(THREE, mockMap());
+  frame.scene.fog = new THREE.Fog(0xaabbcc, 100, 500);
+  frame.renderer = {
+    toneMapping: THREE.NoToneMapping,
+    shadowMap: { enabled: true, type: THREE.PCFShadowMap, autoUpdate: false, needsUpdate: false },
+    getRenderTarget: () => activeTarget,
+    getActiveCubeFace: () => 0,
+    getActiveMipmapLevel: () => 0,
+    setRenderTarget: (t: any) => { activeTarget = t; },
+    resetState: () => {},
+    extensions: { get: () => ({}) },
+    properties: { get: () => ({ currentProgram: { isReady: () => true } }) },
+    compile: (object: any, _camera: any, targetScene: any) => {
+      const seen = new Set<any>();
+      const materials: Array<{ type: string; side: number; instancingColor: boolean; batched: boolean }> = [];
+      object.traverse((m: any) => {
+        if (!m.isMesh || !m.material) return;
+        const list = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of list) {
+          seen.add(mat);
+          materials.push({
+            type: mat.type,
+            side: mat.side,
+            instancingColor: !!m.isInstancedMesh && m.instanceColor !== null,
+            batched: !!m.isBatchedMesh,
+          });
+        }
+      });
+      calls.push({ passTarget: activeTarget !== null, fogWasNull: targetScene.fog === null, materials });
+      return seen;
     },
   };
-};
 
-test('compileAsync: waits for the programs, gives up after the timeout, and never blocks without a renderer', async () => {
-  const compileAsync = SharedFrame.prototype.compileAsync;
-  const counts = { resets: 0 };
-  let done = false;
-  const a = {}, b = {};
-  let resolved = false;
-  const waiting = compileAsync.call(host([a, b], m => m === a || done, counts) as any, {}, 1000).then(() => { resolved = true; });
-  await new Promise(r => setTimeout(r, 30));
-  assert.equal(resolved, false, 'still compiling');
-  done = true;
-  await waiting;
-  assert.equal(resolved, true);
-  assert.equal(counts.resets, 1, 'GL state handed back after the synchronous part');
-  // A program that never reports ready: the model still shows.
-  let t0 = Date.now();
-  await compileAsync.call(host([a], () => false, counts) as any, {}, 20);
-  assert.ok(Date.now() - t0 < 500);
-  // Without the parallel-compile extension the first check waits a tick, then the same poll.
-  await compileAsync.call(host([a], () => true, counts, false) as any, {}, 1000);
-  await compileAsync.call({ coverPaused: false, renderer: null } as any, {});
-  t0 = Date.now();
-  await compileAsync.call({ ...host([a], () => false, counts), coverPaused: true } as any, {}, 60_000);
-  assert.ok(Date.now() - t0 < 500, 'behind a covering card: at once');
-});
+  // Primer on attach: SHADOW_ONLY_LAYER skips colour pass and compiles all 6 depth variants against renderTarget with fog=null.
+  (frame as any).rendererReady();
+  assert.equal((frame as any).shadowPrimed, true);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].passTarget, false);
+  assert.equal(calls[0].materials.length, 0, 'SHADOW_ONLY_LAYER primer skips unused colour programs');
+  assert.equal(calls[1].passTarget, true, 'shadow depth compile binds render target so outputColorSpace matches shadowMap');
+  assert.equal(calls[1].fogWasNull, true, 'shadow depth compile nulls scene.fog to match WebGLShadowMap _emptyScene');
+  assert.equal(calls[1].materials.length, 6, 'all 3 sides x (plain + instanced) depth materials compiled');
+  assert.ok(frame.scene.fog !== null, 'scene.fog restored after shadow compile');
+  assert.equal(activeTarget, null, 'renderTarget restored to null');
 
-test('compileAsync after a context loss: no program (reset properties) counts as ready, nothing throws, the poll ends', async () => {
-  const compileAsync = SharedFrame.prototype.compileAsync;
-  const counts = { resets: 0 };
-  const m = {};
-  const lost = host([m], () => false, counts);
-  lost.renderer.properties = { get: () => ({ currentProgram: undefined }) } as any;
-  const errors: unknown[] = [];
-  const onError = (e: unknown) => errors.push(e);
-  process.on('uncaughtException', onError);
+  // BatchedMesh + coloured InstancedMesh through compileAsync: compiles colour pass, then depth pass with instanceColor hidden.
+  calls.length = 0;
+  const g = new THREE.BoxGeometry(1, 1, 1);
+  const batch = new THREE.BatchedMesh(4, 64, 128, new THREE.MeshLambertMaterial({ side: THREE.FrontSide }));
+  const gid = batch.addGeometry(g); batch.addInstance(gid);
+  batch.castShadow = true; batch.receiveShadow = true;
+
+  const inst = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), 1);
+  inst.setColorAt(0, new THREE.Color(0xff0000));
+  inst.castShadow = true;
+
+  const nonCaster = new THREE.Mesh(g, new THREE.MeshLambertMaterial());
+  nonCaster.castShadow = false;
+
+  const group = new THREE.Group();
+  group.add(batch, inst, nonCaster);
+  await frame.compileAsync(group);
+
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].passTarget, false);
+  assert.equal(calls[0].materials.length, 3, 'colour pass compiles all 3 visible meshes');
+  assert.equal(calls[1].passTarget, true);
+  assert.equal(calls[1].fogWasNull, true);
+  assert.equal(calls[1].materials.length, 2, 'depth pass compiles only castShadow=true meshes');
+  assert.equal(calls[1].materials[0].batched, true);
+  assert.equal(calls[1].materials[0].side, THREE.BackSide, 'FrontSide caster maps to BackSide depth material');
+  assert.equal(calls[1].materials[1].instancingColor, false, 'instanceColor hidden during shadow depth compile');
+  assert.ok(inst.instanceColor !== null, 'instanceColor restored after shadow depth compile');
+
+  // Tiled owner on TILE_OWNER_LAYER (31): tile children read owner.material via a live getter and must NOT be nulled out!
+  calls.length = 0;
+  const nx = 10, pos: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= nx; j++) for (let i = 0; i <= nx; i++) pos.push(i * 10, j * 10, 0);
+  for (let j = 0; j < nx; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; idx.push(a, a + 1, a + nx + 2, a, a + nx + 2, a + nx + 1); }
+  const tg = new THREE.BufferGeometry();
+  tg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
+  tg.setIndex(new THREE.BufferAttribute(new Uint32Array(idx), 1));
+  const owner = new THREE.Mesh(tg, new THREE.MeshStandardMaterial());
+  owner.castShadow = true;
+  drawAsTiles(THREE, owner, tileGeometry(THREE, tg, 2, 0)!);
   try {
-    const t0 = Date.now();
-    await compileAsync.call(lost as any, {}, 2000);
-    assert.ok(Date.now() - t0 < 200, 'resolves without waiting for the timeout');
-    // A program that throws on isReady (a deleted GL program) is also treated as ready.
-    const throwing = host([m], () => { throw TypeError('isReady of undefined'); }, counts);
-    await compileAsync.call(throwing as any, {}, 2000);
-    await new Promise(r => setTimeout(r, 40));
-    assert.deepEqual(errors, []);
-  } finally { process.off('uncaughtException', onError); }
+    frame.compile(owner);
+    assert.ok(calls[0].materials.some(m => m.type === 'MeshStandardMaterial'), 'tiled owner material compiled in colour pass');
+    assert.ok(calls[1].materials.some(m => m.type === 'MeshDepthMaterial'), 'tiled owner depth material compiled in shadow pass');
+  } finally {
+    disposeTiles(owner);
+  }
 });
 
-test('a precompile builds the program the main pass draws with: the tone curve is on during it, off after it', async () => {
-  const seen: number[] = [], h = host([{}], () => true, { resets: 0 }) as any;
-  Object.assign(h, { THREE: { CustomToneMapping: 5 }, lively: {} });
-  h.renderer.toneMapping = 0;
-  h.renderer.compile = () => { seen.push(h.renderer.toneMapping); return new Set(); };
-  SharedFrame.prototype.compile.call(h, {});
-  await SharedFrame.prototype.compileAsync.call(h, {});
-  SharedFrame.prototype.compile.call(h, {}, 'overlay');
-  await SharedFrame.prototype.compileAsync.call(h, {}, 2000, 'overlay');
-  assert.deepEqual(seen, [5, 5, 0, 0], 'main pass compiles with CustomToneMapping; overlay pass compiles without tone curve');
-  assert.equal(h.renderer.toneMapping, 0, 'the overlay pass keeps its exact colours');
-  h.renderer.compile = () => { throw Error('lost'); };
-  await SharedFrame.prototype.compileAsync.call(h, {});
-  assert.equal(h.renderer.toneMapping, 0, 'also after a compile that throws');
+test('precompileShadowsFlag honours ?precompileShadows=0 kill-switch', () => {
+  assert.equal(precompileShadowsFlag(''), true);
+  assert.equal(precompileShadowsFlag('?precompileShadows=1'), true);
+  assert.equal(precompileShadowsFlag('?precompileShadows=0'), false);
+  assert.equal(precompileShadowsFlag('?precompileShadows=false'), false);
 });

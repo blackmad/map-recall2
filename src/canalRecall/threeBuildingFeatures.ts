@@ -60,7 +60,7 @@ import { isRoofSlot } from './roofs/roofFacts.js';
 import { largeTierSystem, plinthHex } from './largeBuildingTier.js';
 import type { Look, ShopKind } from './bayTextures.js';
 import { isGrandHome } from './look/grandHomes.js';
-import { buildChunk, lookVariant, wallTopHeightM, type Chunk, type ChunkOptions, type MeshBuilding } from './threeBuildingMesh.js';
+import { alignedShellRowsOn, buildChunk, lookVariant, wallTopHeightM, type Chunk, type ChunkOptions, type MeshBuilding } from './threeBuildingMesh.js';
 import { FACADE_STYLES, footprintAreaM2, type FacadeStyle } from './genericFacades.js';
 import { profilesNearBuilding } from './streetFacadeRendering.js';
 import { bayVariantOpenings, proceduralOpenings } from './facadeOpenings.js';
@@ -1194,7 +1194,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
     // point at its rise with no attic lights, stone, dress or steps (the full crown stays on the detail tier); with the
     // full crowns the look cost 85 % more shell triangles at Prins Hendrikkade. Absent the stamp, nothing changes.
     if (building && flat && f.properties.centrumLook === true && building.specRecipe?.subFronts?.some(sf => sf.step?.crown)) building.specRecipe = { ...building.specRecipe, subFronts: building.specRecipe.subFronts.map(sf => sf.step?.crown ? { ...sf, step: { ...sf.step, crown: { shape: 'point' as const, riseM: sf.step.crown.riseM, attic: 0 }, gable: 'plain' as const } } : sf) };
-    if (building && mode !== 'shell' && profiles.length && !f.properties.kitWall && !f.properties.frontCarrier && !f.properties.largeTier && !f.properties.gardenShed && !building.industrial) {
+    if (building && (mode !== 'shell' || alignedShellRowsOn()) && profiles.length && !f.properties.kitWall && !f.properties.frontCarrier && !f.properties.largeTier && !f.properties.gardenShed && !building.industrial) {
       const localProfiles = profilesNearBuilding(profiles, building.polygons);
       if (!localProfiles.length) return building;
       const p = f.properties;

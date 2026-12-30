@@ -55,7 +55,8 @@ import { FrameBudget, groundBudgetGate, pageFrameBudget } from '../../../src/can
 import { inTurns } from '../../../src/canalRecall/landmarks/arrivalTurns.ts';
 import { drapeFoot, prepareFoot, prepareFootSteps, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
 import { preparePanes, preparePanesSteps } from '../../../src/canalRecall/landmarks/modelPanes.ts';
-import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial, mergeSiblingsByMaterialSteps } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
+import { LandmarkBatch, batchingMaterial, isNearBatchEligibleMesh, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial, mergeSiblingsByMaterialSteps, nearBatchKeyOf } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
+import { LandmarkSpatialIndex } from '../../../src/canalRecall/landmarks/landmarkSpatialIndex.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
@@ -416,11 +417,19 @@ export class SignatureLandmarks {
       // Models whose vertex arrays were freed after upload (_releaseVertexData) cannot be uploaded again: drop them
       // before the restored renderer draws, and load them afresh below.
       onContextRestored: () => {
+        for (const e of this._entries || []) this._unbatch(e);
+        this._nearBatch?.dispose(); this._nearBatch = null; this._nearBatchMeta = null;
         this._dropEntries(new Set((this._entries || []).filter(e => hasReleasedVertexData(e.imported) || hasReleasedVertexData(e.spare)).map(e => e.spec.id)));
-        this._rebuildShadowStandIns(); this._failed.clear(); this._applyBasemapFilter(); this._requestModels();
+        this._rebuildShadowStandIns();
+        for (const e of this._entries || []) this._syncBatch(e);
+        this._failed.clear(); this._applyBasemapFilter(); this._requestModels();
       },
       beforeRender: ctx => {
         if (this._removed || !this.enabled) return false;
+        // Current camera matrices first so freshly installed models and per-frame near-batch culling judge this frame.
+        this._clipFromWorld = ctx.clipFromWorld;
+        this._worldFromMercator = ctx.worldFromMercator;
+        (this._nearFrustum ??= new THREE.Frustum()).setFromProjectionMatrix(ctx.clipFromWorld);
         if (this._installQueue?.length) {
           const coord = globalThis.__canalUploadCoordinator;
           const next = this._installQueue[0];
@@ -431,18 +440,26 @@ export class SignatureLandmarks {
           if (this._installQueue.length) this.map.triggerRepaint();
         }
         if (!this._entries.length) return false;
+        const nearOn = this._nearBatchOn();
         let any = false;
         for (const entry of this._entries) {
           const show = this._nearby(entry.spec, entry.placement.anchor, ctx.bounds()) && this.canShowModel(entry.spec);
           entry.holder.visible = show;
           if (entry.batched) for (const id of entry.batchIds) this._batch.setVisible(id, show);
+          if (entry.nearBatched) {
+            if (!show || !this._canJoinNearBatch(entry) || !this._entryOnScreen(entry, 1.05)) {
+              this._unbatchNear(entry);
+            } else {
+              for (const id of entry.nearBatchIds) this._nearBatch.setVisible(id, show);
+            }
+          } else if (nearOn && show && this._canJoinNearBatch(entry) && this._entryOnScreen(entry, 1.0)) {
+            this._syncBatch(entry);
+          }
           if (this._apertureBatch?.has(entry.spec.id)) this._apertureBatch.setVisible(entry.spec.id, show && entry.level === 'full');
           // Picking: world-space ray, against matrixWorld (which now includes the frame).
           entry.pickProjection = show ? ctx.clipFromWorld : null;
           if (show) any = true;
         }
-        // The camera as last drawn: the street chunks' lod2 choice measures their size on screen through it.
-        this._clipFromWorld = ctx.clipFromWorld;
         // Level dissolves (lane P3): advance; keep frames coming while one runs.
         if (this._levelFades?.size && this._levelFades.step(undefined, flagOn('paceDissolveEnd') ? 1 : Infinity)) this.map.triggerRepaint();
         if (this._texCapSide()) this._updateTexCaps(ctx.clipFromWorld);
@@ -468,6 +485,7 @@ export class SignatureLandmarks {
     this._levelFades?.flush();
     for (const entry of this._entries) { entry.holder?.parent?.remove(entry.holder); this._modelPlants?.drop(entry.plants); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._batch?.dispose(); this._batch = null;
+    this._nearBatch?.dispose(); this._nearBatch = null; this._nearBatchMeta = null;
     this._apertureBatch?.dispose(); this._apertureBatch = null;
     this._entries = [];
     this.shown.clear();
@@ -636,6 +654,12 @@ export class SignatureLandmarks {
     this.map.triggerRepaint();
   }
 
+  /** Re-sync batching if the city/building look or `?landmarkNearBatch` flag changes at runtime. */
+  setBuildingLook() {
+    for (const entry of this._entries || []) this._syncBatch(entry);
+    this.map?.triggerRepaint?.();
+  }
+
   /** Whether a loaded, visible model lights up for this landmark — in which
    *  case the map needs no locator dot beside it (user report 2026-09-29,
    *  "why do I get both the yellow dot and the yellow building?"). */
@@ -731,6 +755,7 @@ export class SignatureLandmarks {
     }
     const bias = this._currentDepthBias();
     this._batch?.setDepthBias(bias);
+    this._nearBatch?.setDepthBias(bias);
     for (const entry of this._entries || []) this._biasEntry(entry, bias);
     // Hosts also draw ordinary shells/roofs outside the basemap. Notify on
     // disable, rollback and removal as well as successful insertion, so an
@@ -979,16 +1004,38 @@ export class SignatureLandmarks {
     return { mode: this.residency.mode, aerial: this._aerialNow(), models: models.length, bytes: residentBytes(models), budgetBytes: this.residency.budgetBytes, maxModels: this.residency.models, keepM: this.residency.keepM, evictions: this.evictions };
   }
 
+  _spatialIndex() {
+    if (!flagOn('landmarkSpatialIndex')) return null;
+    const lazyBt = flagOn('lazyBuildingTypes');
+    if (!this._spatialIndexCache || this._spatialIndexModels !== this.models || this._spatialIndexLazyBt !== lazyBt) {
+      this._spatialIndexModels = this.models;
+      this._spatialIndexLazyBt = lazyBt;
+      this._spatialIndexCache = new LandmarkSpatialIndex(this.models, { lazyBuildingTypes: lazyBt });
+    }
+    return this._spatialIndexCache;
+  }
+
   /**
    * The smallest outsideSlack (engine/viewSlack.ts) over the models a walk could request, all outside `view` or beyond
    * the reach. A model needs both shortfalls covered to load, so its slack is the larger; the reach's is in degrees of
    * latitude (the smaller unit, so the skip stays conservative when the centre moves east-west).
    */
   _loadableSlack(view) {
-    let slack = Infinity;
     const reach = Number.isFinite(this.reachM) ? this.reachM : null;
     const lazyBt = flagOn('lazyBuildingTypes');
     const centre = (reach != null || lazyBt) ? this.camera.center() : null;
+    const index = this._spatialIndex();
+    if (index) {
+      return index.minLoadableSlack({
+        view,
+        centre,
+        localReachM: Math.min(this.reachM, this._lowReach ?? Infinity),
+        isExcluded: spec => this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id),
+        reachOf: spec => this._reachM(spec),
+        radiusOf: spec => this._radiusM(spec),
+      });
+    }
+    let slack = Infinity;
     for (const spec of this.models) {
       if (this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id)) continue;
       const anchor = spec.surveyed?.anchor || spec.footprint?.centre, radius = this._radiusM(spec);
@@ -1068,7 +1115,9 @@ export class SignatureLandmarks {
     const screenRule = this.loadVisibleOnly && !reveal && this.screenNearM !== null && !this._aerialNow();
     if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < this.screenWalkMs) return;
     const reachFrom = this.loadVisibleOnly && (Number.isFinite(this.reachM) || flagOn('lazyBuildingTypes')) ? this.camera.center() : null;
-    let candidates = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
+    const index = this.loadVisibleOnly ? this._spatialIndex() : null;
+    const pool = index ? index.queryCandidates(view, reachFrom, Math.min(this.reachM, this._lowReach ?? Infinity)) : this.models;
+    let candidates = pool.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
       !this._failed.has(spec.id) && (!this.loadVisibleOnly || (this._nearby(spec, undefined, view)
         && (!reachFrom || this._specWithinReach(spec, reachFrom)))));
     let beside = 0;
@@ -1129,6 +1178,7 @@ export class SignatureLandmarks {
       const level = spec.sceneFactory ? 'full' : this._startLevel(spec);
       const url = spec.sceneFactory ? spec.id : levelUrl(spec, level), loader = this._loader;
       const onLoaded = gltf => {
+        if (gltf.animations?.length && gltf.scene) gltf.scene.userData.animated = true;
         if (level === 'lod1' && gltf.scene) this._mergeLevel(gltf.scene);
         if (this._removed || generation !== this._generation) {
           this._disposeModel(gltf.scene, spec, url);
@@ -1616,7 +1666,19 @@ export class SignatureLandmarks {
         return false;
       }
     }
+    const wasWaiting = !!entry.waitsForGround;
     const moved = this._standOnGround(entry), draped = this._drapeFoot(entry);
+    if (entry.nearBatched) {
+      if (moved && entry.spec.chunkPands) {
+        entry.nearBatched.forEach((mesh, i) => this._nearBatch.updateGeometry(entry.nearBatchIds[i], mesh.geometry));
+      } else if (draped) {
+        entry.nearBatched.forEach((mesh, i) => {
+          if (mesh.geometry?.userData?.foot) this._nearBatch.updateGeometry(entry.nearBatchIds[i], mesh.geometry);
+        });
+      }
+    } else if (wasWaiting && !entry.waitsForGround) {
+      this._syncBatch(entry);
+    }
     if (stampApi && !entry.waitsForGround) entry._baseStamp = stampApi.take();
     return moved || draped;
   }
@@ -1655,6 +1717,7 @@ export class SignatureLandmarks {
     } else entry.holder.matrix.makeTranslation(0, 0, base * entry.units).multiply(entry.transform);
     entry.holder.matrixWorldNeedsUpdate = true;
     if (entry.batched) entry.batched.forEach((mesh, i) => this._batch.setMatrix(entry.batchIds[i], this._batchMatrix(entry, mesh)));
+    if (entry.nearBatched) entry.nearBatched.forEach((mesh, i) => this._nearBatch.setMatrix(entry.nearBatchIds[i], this._batchMatrix(entry, mesh)));
     if (this._apertureBatch?.has(entry.spec.id) && entry.group && entry.imported) {
       this._apertureBatch.setMatrix(entry.spec.id, new THREE.Matrix4().copy(entry.holder.matrix).multiply(entry.group.matrix).multiply(entry.imported.matrix));
     }
@@ -1668,6 +1731,7 @@ export class SignatureLandmarks {
    * until the relief under every pand is resident.
    */
   _releaseChunkShapesOn() {
+    if (this._nearBatchOn()) return false;
     if (this._releaseChunkShapes === undefined) {
       this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
       this._releaseChunkShapes = this._releaseOn() && this._releaseShapes && !!this.sharedFrame && urlParams(window.location?.search ?? '').get('chunkShapes') !== '1';
@@ -1777,6 +1841,7 @@ export class SignatureLandmarks {
       state.bases = key;
       entry.pandBases = Object.fromEntries(bases);
       entry.pickBox = null;
+      entry._mercSphere = null;
       changed = true;
     }
     // The holder: street level under the per-pand lifted full level, the lowest pand base under the lod2.
@@ -1787,6 +1852,7 @@ export class SignatureLandmarks {
       else entry.holder.matrix.copy(entry.transform);
       entry.holder.matrixWorldNeedsUpdate = true;
       if (entry.batched) entry.batched.forEach((mesh, i) => this._batch.setMatrix(entry.batchIds[i], this._batchMatrix(entry, mesh)));
+    if (entry.nearBatched) entry.nearBatched.forEach((mesh, i) => this._nearBatch.setMatrix(entry.nearBatchIds[i], this._batchMatrix(entry, mesh)));
       entry.pickBox = null;
       changed = true;
     }
@@ -1821,7 +1887,7 @@ export class SignatureLandmarks {
         if (!sep) return;
         remapFoot(g, sep.source);
         g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
-        if (this._releaseOn()) releaseGeometryOnUpload(g);
+        if (this._releaseOn() && !this._nearBatchOn()) releaseGeometryOnUpload(g);
         const owner = typeof api.compactOwner === 'function' ? api.compactOwner(sep.owner) : sep.owner;
         g.userData.separated = { owner };
       },
@@ -1855,8 +1921,8 @@ export class SignatureLandmarks {
     }
     remapFoot(g, sep.source);
     g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
-    // The split attributes are final now: free their CPU copies once uploaded.
-    if (this._releaseOn()) releaseGeometryOnUpload(g);
+    // The split attributes are final now: free their CPU copies once uploaded (unless kept for NearLandmarkBatch).
+    if (this._releaseOn() && !this._nearBatchOn()) releaseGeometryOnUpload(g);
     const owner = typeof api.compactOwner === 'function' ? api.compactOwner(sep.owner) : sep.owner;
     return g.userData.separated = { owner };
   }
@@ -2135,12 +2201,12 @@ export class SignatureLandmarks {
       if (imported.userData) delete imported.userData.gpuParts;
     }
     this._plant(entry);
+    this._attachShadowStandIn(entry);
+    if (this._groundBase) this._applyGroundBase(entry);
     this._releaseVertexData(spec, imported);
     // Lane P4 (#330): the first appearance dissolves in (out of the batch until it ends, as a level dissolve).
     this._startArrivalDissolve(entry);
     this._syncBatch(entry);
-    this._attachShadowStandIn(entry);
-    if (this._groundBase) this._applyGroundBase(entry);
     this.shown.add(spec.id);
     // Only now is it safe to take the grey box away.
     this.onModelShown(spec, placement, this._settleArrival(entry));
@@ -2194,9 +2260,14 @@ export class SignatureLandmarks {
     // lod2 keeps its arrays: the batch copies them in whenever the model (re)joins it.
     if (!this._releaseOn() || spec.sharedModel || level?.userData?.landmarkLod2) return;
     if (spec.sceneFactory && urlParams(window.location?.search ?? '').get('buildingTypeShapes') === '1') return;
+    let nearGeometries = null;
+    if (this._nearBatchOn() && !spec.sceneFactory && !spec.animated && !level?.userData?.animated) {
+      nearGeometries = new Set();
+      level?.traverse?.(o => { if (isNearBatchEligibleMesh(o, level)) nearGeometries.add(o.geometry); });
+    }
     // Touch screens let positions and indices go too (`?landmarkShapes=1` keeps them; vertexReadBack.ts).
     this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
-    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges, this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
+    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges || !!nearGeometries?.has(geometry), this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
   }
 
   /** Whether this spec has a lod1 sibling the loader may use. */
@@ -2251,6 +2322,75 @@ export class SignatureLandmarks {
   _batchOn() {
     if (this._batchFlag === undefined) this._batchFlag = this._lod2On() && flagOn('landmarkBatch');
     return this._batchFlag;
+  }
+
+  /** `?landmarkNearBatch=0`: full and lod1 city-look models draw as their own per-model meshes instead of multi-draw batches. */
+  _nearBatchOn() {
+    return !!this.sharedFrame && cityLookEnabled() && flagOn('landmarkNearBatch');
+  }
+
+  _shadowsActive() {
+    if (!this.sharedFrame) return false;
+    return typeof this.sharedFrame.shadowsEnabled === 'function'
+      ? this.sharedFrame.shadowsEnabled()
+      : this.sharedFrame.shadowStandIns !== false;
+  }
+
+  /** Exact Mercator-space bounding sphere of `entry.imported`, cached until its level or ground lift changes. */
+  _entryMercatorSphere(entry) {
+    if (entry._mercSphere && entry._mercSphereLevel === entry.imported && entry._mercSphereBase === entry.groundBase) {
+      return entry._mercSphere;
+    }
+    const union = new THREE.Sphere(), tmp = new THREE.Sphere(), mat = new THREE.Matrix4();
+    let any = false;
+    entry.imported?.traverse?.(child => {
+      if (!child.isMesh || !child.geometry) return;
+      const g = child.geometry;
+      if (!g.boundingSphere) {
+        if (!pageFastBounds() || !ensureGeometryBounds(THREE, g)) g.computeBoundingSphere?.();
+      }
+      if (!g.boundingSphere) return;
+      mat.identity();
+      for (let o = child; o && o !== this._sharedRoot; o = o.parent) mat.premultiply(o.matrix);
+      tmp.copy(g.boundingSphere).applyMatrix4(mat);
+      if (!any) { union.copy(tmp); any = true; } else union.union(tmp);
+    });
+    if (!any) return null;
+    entry._mercSphere = union;
+    entry._mercSphereLevel = entry.imported;
+    entry._mercSphereBase = entry.groundBase;
+    return union;
+  }
+
+  /** 6-plane Three.js frustum test (including near and drawLimit far planes) matching WebGLRenderer frustum culling. */
+  _entryOnScreen(entry, radiusScale = 1) {
+    const wfm = this._worldFromMercator || this._sharedRoot?.matrixWorld;
+    if (!this._clipFromWorld || !wfm) return false;
+    const frustum = this._nearFrustum || ((this._nearFrustum = new THREE.Frustum()).setFromProjectionMatrix(this._clipFromWorld), this._nearFrustum);
+    const merc = this._entryMercatorSphere(entry);
+    if (!merc) return false;
+    const s = (this._onScreenSphere ??= new THREE.Sphere()).copy(merc).applyMatrix4(wfm);
+    s.radius *= radiusScale;
+    return frustum.intersectsSphere(s);
+  }
+
+  _canJoinNearBatch(entry) {
+    if (this._levelFades?.has(entry)) return false;
+    if (entry.level !== 'full' && entry.level !== 'lod1') return false;
+    if (!this._nearBatchOn() || this._isLit(entry) || (entry.highlightState && entry.highlightState !== 'plain')) return false;
+    if (entry.spec.sceneFactory || entry.spec.animated || entry.imported?.userData?.animated) return false;
+    if (entry.spec.chunkPands && entry.waitsForGround) return false;
+    if (this._shadowsActive() && entry.imported?.userData?.[SHADOW_STAND_IN_PENDING]) return false;
+    return true;
+  }
+
+  _sharedModelDrawnUnbatched(entry) {
+    if (!entry.url) return false;
+    for (const other of this._entries || []) {
+      if (other === entry || other.url !== entry.url || other.nearBatched) continue;
+      if (other.holder?.visible !== false && this._entryOnScreen(other, 1.05)) return true;
+    }
+    return false;
   }
 
   /** The view facts the level choice needs, once per pass: the centre while the view is aerial, else null. */
@@ -2475,7 +2615,7 @@ export class SignatureLandmarks {
     // One geometry for every instance: the foot keeps the model's own floor (no street to follow).
     if (gltf.scene) {
       prepareFoot(THREE, gltf.scene); preparePanes(THREE, gltf.scene);
-      if (this._releaseOn() && urlParams(window.location?.search ?? '').get('sharedModelShapes') !== '1') {
+      if (this._releaseOn() && !this._nearBatchOn() && urlParams(window.location?.search ?? '').get('sharedModelShapes') !== '1') {
         this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
         releaseVertexDataOnUpload(gltf.scene, undefined, this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
       }
@@ -2522,7 +2662,7 @@ export class SignatureLandmarks {
     this._apertureBatch = new ApertureBatch(THREE, {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],
-      material: () => city.material({ lit: !!this.sharedFrame, kind: 'slot', side: THREE.DoubleSide }),
+      material: () => batchingMaterial(THREE, city.material({ lit: !!this.sharedFrame, kind: 'slot', side: THREE.DoubleSide })),
       configure: mesh => { this.sharedFrame?.compileAsync?.(mesh); },
     });
     return this._apertureBatch;
@@ -2560,15 +2700,17 @@ export class SignatureLandmarks {
   _landmarkBatch(entry) {
     if (this._batch) return this._batch;
     const t = entry.transform.elements, api = lodApi();
-    // Reserve for the aerial resident cap at the mean lod2 size (vertices ~1.6 per triangle after the flat-normal weld).
-    // Touch street-level rides hold ~40-65 lod2 models in Centrum; reserve 72 (~1.2 MB) so arrival dissolves never trigger mid-ride BatchedMesh.optimize() + setGeometrySize() stalls.
     const lod2s = Object.values(api.MODEL_LODS || {}).map(e => e.lod2?.triangles).filter(Boolean);
     const mean = lod2s.length ? lod2s.reduce((a, b) => a + b, 0) / lod2s.length : 1000;
     const coarseTouch = typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)')?.matches;
-    const cap = coarseTouch && !flagOn('landmarkBatchFullCap', false) ? 72 : 128;
+    const aerial = this._aerialNow();
+    const cap = aerial ? (coarseTouch && !flagOn('landmarkBatchFullCap', false) ? 72 : 128) : 8;
     this._batch = new LandmarkBatch(THREE, {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],
+      flipY: true,
+      disposeEmpty: true,
+      shrinkOnRemove: true,
       initialInstances: cap, initialVertices: Math.ceil(mean * 1.6 * cap), initialIndices: Math.ceil(mean * 3 * cap),
       material: key => {
         const source = this._batchSources?.get(key);
@@ -2588,40 +2730,153 @@ export class SignatureLandmarks {
     return this._batch;
   }
 
+  _nearBatchQuantOn() {
+    return flagOn('landmarkNearQuant');
+  }
+
+  _nearLandmarkBatch(entry) {
+    if (this._nearBatch) return this._nearBatch;
+    const t = entry.transform.elements;
+    this._nearBatchMeta ||= new Map();
+    this._nearBatch = new LandmarkBatch(THREE, {
+      parent: this._sharedRoot,
+      origin: [t[12], t[13], t[14]],
+      flipY: true,
+      disposeEmpty: true,
+      shrinkOnRemove: true,
+      quantizePositions: this._nearBatchQuantOn(),
+      initialInstances: 8,
+      initialVertices: 1024,
+      initialIndices: 2048,
+      growthFactor: 1.03,
+      material: key => {
+        const meta = this._nearBatchMeta.get(key);
+        return batchingMaterial(THREE, meta.material);
+      },
+      configure: (mesh, key) => {
+        const meta = this._nearBatchMeta.get(key);
+        mesh.castShadow = !!meta?.castShadow;
+        mesh.receiveShadow = meta ? !!meta.receiveShadow : true;
+        mesh.renderOrder = meta?.renderOrder ?? 0;
+        for (const mat of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+          if (mat && mat.side === 2 && mat.shadowSide == null) mat.shadowSide = 1;
+        }
+        this.sharedFrame?.compileAsync?.(mesh);
+      },
+    });
+    this._nearBatch.setDepthBias(this._depthBias ?? 0);
+    return this._nearBatch;
+  }
+
+  nearBatchStats() {
+    return this._nearBatch?.stats() ?? null;
+  }
+
+  _unbatchLod2(entry) {
+    for (const mesh of entry.batched || []) mesh.visible = true;
+    for (const id of entry.batchIds || []) this._batch?.remove(id);
+    entry.batched = null; entry.batchIds = null;
+  }
+
+  _unbatchNear(entry) {
+    for (const mesh of entry.nearBatched || []) {
+      if (mesh.userData) mesh.userData.batchedInNear = false;
+      mesh.visible = true;
+    }
+    for (const id of entry.nearBatchIds || []) this._nearBatch?.remove(id);
+    entry.nearBatched = null; entry.nearBatchIds = null;
+  }
+
   /**
-   * Puts a model drawn at lod2 into the batch, a batch entry per mesh (its own meshes are hidden; inspectAtScreen
-   * picks them all the same), or takes it out: another level, a lit landmark, a mirrored placement, or `?landmarkBatch=0`.
+   * Puts a model drawn at lod2 into `this._batch`, or a `full` / `lod1` city-look model's eligible opaque meshes into
+   * `this._nearBatch` (their individual meshes are hidden with `userData.batchedInNear = true`; `pickBvh` still raycasts
+   * them for hover and clicks), or takes them out on dissolve, highlight, eviction, context restore or flag off.
    */
   _syncBatch(entry) {
     // Mid-dissolve both levels draw their own meshes (the batch has no dissolve); the batch takes it at the end.
     if (this._levelFades?.has(entry)) { this._unbatch(entry); return; }
-    const meshes = this._lod2Meshes(entry);
-    // A dimmed neighbour (`?highlight=c`) keeps its level but draws its own dimmed meshes.
-    const want = meshes.length > 0 && this._batchOn() && !this._isLit(entry) && (!entry.highlightState || entry.highlightState === 'plain') && !entry.placement.mirror;
-    if (want) {
-      const keys = meshes.map(mesh => this._batchKey(mesh.material));
-      if (keys.every(Boolean)) {
-        const batch = this._landmarkBatch(entry), ids = meshes.map((_, i) => `${entry.spec.id}#${i}`);
-        const added = meshes.every((mesh, i) => batch.add(ids[i], keys[i], mesh.geometry, this._batchMatrix(entry, mesh)));
-        if (added) {
-          for (const id of entry.batchIds || []) if (!ids.includes(id)) batch.remove(id);
-          for (const mesh of entry.batched || []) if (!meshes.includes(mesh)) mesh.visible = true;
-          for (const mesh of meshes) mesh.visible = false;
-          entry.batched = meshes; entry.batchIds = ids;
-          for (const id of ids) batch.setVisible(id, entry.holder.visible);
-          return;
+    if (entry.level === 'lod2') {
+      if (entry.nearBatched) this._unbatchNear(entry);
+      const meshes = this._lod2Meshes(entry);
+      // A dimmed neighbour (`?highlight=c`) keeps its level but draws its own dimmed meshes.
+      const want = meshes.length > 0 && this._batchOn() && !this._isLit(entry) && (!entry.highlightState || entry.highlightState === 'plain') && !entry.placement.mirror;
+      if (want) {
+        const keys = meshes.map(mesh => this._batchKey(mesh.material));
+        if (keys.every(Boolean)) {
+          const batch = this._landmarkBatch(entry), ids = meshes.map((_, i) => `${entry.spec.id}#${i}`);
+          const added = meshes.every((mesh, i) => batch.add(ids[i], keys[i], mesh.geometry, this._batchMatrix(entry, mesh)));
+          if (added) {
+            for (const id of entry.batchIds || []) if (!ids.includes(id)) batch.remove(id);
+            for (const mesh of entry.batched || []) if (!meshes.includes(mesh)) mesh.visible = true;
+            for (const mesh of meshes) mesh.visible = false;
+            entry.batched = meshes; entry.batchIds = ids;
+            for (const id of ids) batch.setVisible(id, entry.holder.visible);
+            return;
+          }
+          for (const id of ids) batch.remove(id);
         }
-        for (const id of ids) batch.remove(id);
+      }
+      this._unbatchLod2(entry);
+      return;
+    }
+
+    if (entry.batched) this._unbatchLod2(entry);
+    const wantNear = this._canJoinNearBatch(entry)
+      && entry.holder?.visible !== false
+      && this._entryOnScreen(entry, entry.nearBatched ? 1.05 : 1.0);
+    if (!wantNear) { this._unbatchNear(entry); return; }
+
+    const shadowsOn = this._shadowsActive();
+    const quantOn = this._nearBatchQuantOn();
+    const eligible = [];
+    let ordinal = 0;
+    entry.imported?.traverse?.(child => {
+      if (!child.isMesh) return;
+      const idx = ordinal++;
+      const info = nearBatchKeyOf(child, entry.imported, shadowsOn, quantOn);
+      if (!info) return;
+      const matrix = this._batchMatrix(entry, child);
+      // Only unmirrored Mercator placements (det < 0, paired with flipY on the batch so world det > 0).
+      if (!(matrix.determinant() < 0)) return;
+      eligible.push({ mesh: child, id: `${entry.spec.id}@${entry.level}#${idx}`, info, matrix });
+    });
+    if (!eligible.length) { this._unbatchNear(entry); return; }
+
+    const batch = this._nearLandmarkBatch(entry);
+    const enrolledMeshes = [], enrolledIds = [];
+    for (const item of eligible) {
+      this._nearBatchMeta.set(item.info.key, item.info);
+      if (batch.add(item.id, item.info.key, item.mesh.geometry, item.matrix)) {
+        enrolledMeshes.push(item.mesh);
+        enrolledIds.push(item.id);
       }
     }
-    this._unbatch(entry);
+    if (!enrolledMeshes.length) { this._unbatchNear(entry); return; }
+
+    for (const id of entry.nearBatchIds || []) if (!enrolledIds.includes(id)) batch.remove(id);
+    for (const mesh of entry.nearBatched || []) {
+      if (!enrolledMeshes.includes(mesh)) {
+        if (mesh.userData) mesh.userData.batchedInNear = false;
+        mesh.visible = true;
+      }
+    }
+    const disposeShared = !entry.spec.sharedModel || !this._sharedModelDrawnUnbatched(entry);
+    for (let i = 0; i < enrolledMeshes.length; i++) {
+      const mesh = enrolledMeshes[i];
+      (mesh.userData ||= {}).batchedInNear = true;
+      mesh.visible = false;
+      batch.setVisible(enrolledIds[i], entry.holder.visible);
+      // Release any duplicate per-mesh GPU VBOs/EBOs uploaded during arrival dissolve; CPU TypedArrays stay intact.
+      if (disposeShared) mesh.geometry.dispose();
+    }
+    entry.nearBatched = enrolledMeshes;
+    entry.nearBatchIds = enrolledIds;
   }
 
   /** Out of the batch: its own meshes draw again. */
   _unbatch(entry) {
-    for (const mesh of entry.batched || []) mesh.visible = true;
-    for (const id of entry.batchIds || []) this._batch?.remove(id);
-    entry.batched = null; entry.batchIds = null;
+    this._unbatchLod2(entry);
+    this._unbatchNear(entry);
   }
 
   _loadLevel(entry, level) {
@@ -2753,11 +3008,16 @@ export class SignatureLandmarks {
     // A street chunk changes how it stands on the relief with its level (lane R4-C #245): per pand at full, one lift at lod2.
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) this._applyChunkPandBases(entry);
     this._drapeFoot(entry);
+    this._attachShadowStandIn(entry);
     this._syncBatch(entry);
     if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.holder?.matrix || entry.transform);
     else this._apertureBatch?.setVisible(entry.spec.id, false);
-    this._attachShadowStandIn(entry);
-    if (!dissolving) this._giveBackSpare(entry, outgoing);
+    if (!dissolving) {
+      if (outgoing && !entry.spec.sharedModel && this._nearBatchOn()) {
+        outgoing.traverse?.(o => { if (o.isMesh && o.geometry) o.geometry.dispose(); });
+      }
+      this._giveBackSpare(entry, outgoing);
+    }
     this.map.triggerRepaint();
   }
 
@@ -2815,6 +3075,9 @@ export class SignatureLandmarks {
     if (!this._dissolveWarm([incoming, outgoing])) return false;
     this._levelFades.start(entry, incoming, outgoing, () => {
       entry.group.remove(outgoing);
+      if (outgoing && entry.imported !== outgoing && !entry.spec.sharedModel && this._nearBatchOn()) {
+        outgoing.traverse?.(o => { if (o.isMesh && o.geometry) o.geometry.dispose(); });
+      }
       if (this._entries?.includes(entry)) { this._syncBatch(entry); this.map.triggerRepaint(); }
       this._giveBackSpare(entry, outgoing);
     });
@@ -2855,8 +3118,13 @@ export class SignatureLandmarks {
     if (!standIn) return;
     standIn.object.matrix.multiplyMatrices(entry.group.matrix, imported.matrix);
     standIn.object.matrixWorldNeedsUpdate = true;
+    this.sharedFrame?.compileAsync?.(standIn.object);
     entry.holder.add(standIn.object);
     entry.standIn = standIn;
+    if (this.shown?.has(entry.spec.id) && (entry.nearBatched || (this._nearBatchOn() && !this._levelFades?.has(entry)))) {
+      this._syncBatch(entry);
+      this.sharedFrame?.invalidateShadows?.();
+    }
   }
 
   /** After a context restore: stand-in buffers were freed from the CPU on upload, so build them again from their sources. */
