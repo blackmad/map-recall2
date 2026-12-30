@@ -66,6 +66,7 @@ import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecor
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
 import { urlParams } from '../../../src/canalRecall/urlParams.ts';
+import { fromModelHost } from '../../../src/canalRecall/modelHost.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
 
@@ -459,7 +460,7 @@ export class SignatureLandmarks {
   _setup(map) {
     this._removed = false;
     this._generation++;
-    const loader = new GLTFLoader();
+    const loader = fromModelHost(new GLTFLoader());
     // The runtime GLBs are EXT_meshopt_compression; without this the load
     // fails and every landmark silently falls back to its grey box.
     if (MeshoptDecoder) loader.setMeshoptDecoder(MeshoptDecoder);

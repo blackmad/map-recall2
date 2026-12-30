@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Building models get a hosting project of their own, first stage (2026-12-30)
+
+- **Why:** the host takes 20,000 files a project and the site had 19,758. 6,955 are models, and they are what grows: 25 to 30 December 1,162 files for 1,650 buildings. The whole city would need about
+  78,000 more. David chose this over packing files; it can be repeated with a further project. The paid plan's 100,000 is not relied on: uploads with wrangler are reported to stay at 20,000 (workers-sdk issue 12394).
+- **How:** `src/canalRecall/modelProjects.json` says which project holds which folder. The build splits them off (`build-pages-site.mjs`), the release publishes them before the site (`deploy-models.mjs`) and
+  asks for one as the game would. `modelHost.ts` sends the game's loaders there, with the page's own address as the fallback.
+- **Stages:** `publish` (now: they are up, the live game asks only with `?modelHost=1`), `use` (the live game asks there first), `only` (the site has no copy, old addresses are sent on; site at about 12,800).
+- **Checked** with a browser in which this checkout answered as the live site: every model of a free ride came from the new address (27), and with that address dead every one came from the page's own (30).
+
 ## Shop and home rooms after David's eleven notes (2026-12-30)
 
 David judged the rooms on 27 December; each note names what the room lacked, so each was answered with a thing and not with a colour.

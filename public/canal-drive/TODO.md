@@ -15,6 +15,14 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Building models off the site (P1, 2026-12-30) — HISTORY "Building models get a hosting project of their own"
+
+The site is at 19,758 of 20,000 files, and only the last step makes room. In `src/canalRecall/modelProjects.json`:
+
+- Once a release has published `rideamsterdam-models`: compare the same ride with and without `?modelHost=1`, load time and download, on a computer and on a phone (`/phone-test`, the comparison). Then `stage` to `use`.
+- After a live release in `use` without failed models: `stage` to `only`. The site drops to about 12,800 files.
+- Before a second project: the models are 776 MB in git and the whole city would be near 10 GB; decide where they are kept.
+
 ## Gaps and flicker: the ground's last pass (P1, 2026-12-25) — HISTORY "One owner for every spot of ground"
 
 The plan is to end patches between pairs of layers: one pass over a finished ground square (`groundResolver.ts`), proven by a validator (`groundValidator.ts`).

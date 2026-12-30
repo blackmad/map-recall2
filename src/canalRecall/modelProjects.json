@@ -1,0 +1,8 @@
+{
+  "about": "The building models' own Cloudflare Pages projects (each takes 20,000 files, free). stage: `publish` = every release puts the models there too, the game asks for them with ?modelHost=1; `use` = the live game asks there first, the site keeps its copy; `only` = the site has no copy and sends old addresses on. projects: the first whose `folder` begins the path holds the file, so a further project goes above with a folder of its own.",
+  "stage": "publish",
+  "limit": 18000,
+  "projects": [
+    { "name": "rideamsterdam-models", "folder": "models/" }
+  ]
+}

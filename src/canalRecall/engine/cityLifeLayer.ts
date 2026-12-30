@@ -8,6 +8,7 @@ import { tuftModel } from '../frontGreens/tuft';
 import { BORROWED, BORROWED_DIR, STATUES, type BorrowedModel, type LifeKind } from '../cityLife/models';
 import { CITY_LIFE_DEFAULT, CITY_LIFE_EXTRACT, decodeLife, lifeParts, type CityLifeExtract, type LifeItem, type LifePart } from '../cityLife/extract';
 import { soar, swim } from '../cityLife/motion';
+import { fromModelHost } from '../modelHost';
 
 const W = () => globalThis as any;
 export const MOVE_M = 6, /** How often things still waiting for their ground are asked again, ms. */ RETRY_MS = 500, MIN_ZOOM = 15, CELL_M = 100;
@@ -137,7 +138,7 @@ export class CityLifeLayer {
   private fetchModel(id: string): void {
     const { THREE, GLTFLoader, MeshoptDecoder } = W().CanalRecallThree, model = BORROWED.find(m => m.id === id)!;
     this.models.set(id, null);
-    this.loader ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    this.loader ??= fromModelHost(new GLTFLoader()).setMeshoptDecoder(MeshoptDecoder);
     this.loader.loadAsync(new URL(`${BORROWED_DIR}/${id}.glb`, location.href).href).then((gltf: any) => {
       if (!this.unregister && this.opts.sharedFrame) return;
       const parts = modelParts(THREE, gltf.scene, model);
