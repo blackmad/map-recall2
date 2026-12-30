@@ -37,6 +37,13 @@ and `model/gltf-binary` is not on its list; check with
 `curl -s -o /dev/null -D - -H 'Accept-Encoding: gzip' https://rideamsterdam.nl/models/westerkerk.glb`
 (expect `content-encoding`). Secrets:
 `CLOUDFLARE_API_TOKEN` (Pages Edit + DNS Edit), `CLOUDFLARE_ACCOUNT_ID`.
+
+**Building models (2026-12-30):** a Pages project takes 20,000 files, and the models are what grows, so
+they have a project of their own, `rideamsterdam-models`, deployed just before the site
+(`scripts/hosting/deploy-models.mjs`). `src/canalRecall/modelProjects.json` says which project holds what
+and how far the move is (`stage`: `publish`, `use`, `only`); `npm run check:site-files` counts every
+project and stops at 18,000. To go back, set `stage` to `publish` and land it.
+
 `rideamsterdam.nl` is registered at Porkbun with nameservers
 `hassan`/`paloma.ns.cloudflare.com`; the Cloudflare zone has proxied CNAMEs
 for the apex and `www` onto `rideamsterdam.pages.dev`, both attached as Pages
