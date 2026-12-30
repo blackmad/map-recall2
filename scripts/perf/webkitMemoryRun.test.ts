@@ -5,18 +5,19 @@
 // their pids, Xvfb holds a lock file for its display ("taken" + exit 1 when it is there already), the driver
 // answers the WebDriver protocol on --port=, starts a child process (the fake WebKitWebProcess) whose comm/status/
 // smaps appear under WEBKIT_MEMORY_PROC with a different RssAnon per run, ends it on DELETE and on SIGTERM, and
-// writes two unstamped GC collector lines to stderr. Xvfb needs 300 ms and the driver 900 ms to close after
-// SIGTERM, so a stop that waits for the Xvfb only lets the driver of the previous browser outlive the start of
-// the next one. The seven cases
-// below use the same display and port, so they run one after the other; after every case no webkit-memory-
+// writes two unstamped GC collector lines to stderr. Xvfb needs 60 ms and the driver 180 ms to close after
+// SIGTERM (configurable via STANDIN_XVFB_CLOSE_MS / STANDIN_DRIVER_CLOSE_MS, keeping Driver > Xvfb), so a stop
+// that waits for the Xvfb only lets the driver of the previous browser outlive the start of
+// the next one. Within each --pairs case all four browsers share one display and port; distinct cases take distinct
+// slots so the suite runs concurrently; after every case no webkit-memory-
 // folder is left in TMPDIR and no stand-in process is alive (their pids are in the log, checked with
 // process.kill(pid, 0)).
-import test, { after } from 'node:test';
+import test, { after, describe } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
+import { spawn, type ChildProcess } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -26,12 +27,13 @@ const SCRIPT = path.join(HERE, 'webkit-memory.ts');
 const TSX = createRequire(import.meta.url).resolve('tsx');
 const SYSTEM_PATH = ['/usr/local/bin', '/usr/bin', '/bin', '/usr/sbin', '/sbin'].join(':');
 
-/** Stand-in Xvfb: logs start/end, holds .X<display>-lock in TMPDIR ("taken" + exit 1 when taken), 300 ms to close. */
+/** Stand-in Xvfb: logs start/end, holds .X<display>-lock in TMPDIR ("taken" + exit 1 when taken), 60 ms to close. */
 const XVFB = `#!${process.execPath}
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
 const line = s => fs.appendFileSync(process.env.STANDIN_LOG, s + '\\n');
 const disp = process.argv[2];
 const lock = path.join(os.tmpdir(), '.X' + disp.slice(1) + '-lock');
+const closeMs = Number(process.env.STANDIN_XVFB_CLOSE_MS || 60);
 line('start xvfb ' + process.pid + ' ' + disp);
 if (fs.existsSync(lock)) { line('taken ' + process.pid); process.exit(1); }
 fs.writeFileSync(lock, String(process.pid));
@@ -39,7 +41,7 @@ process.on('SIGTERM', () => setTimeout(() => {
   line('end xvfb ' + process.pid);
   try { fs.unlinkSync(lock); } catch (e) {}
   process.exit(0);
-}, 300));
+}, closeMs));
 setInterval(() => {}, 1000);
 `;
 
@@ -47,14 +49,15 @@ setInterval(() => {}, 1000);
  * Stand-in WebKitWebDriver: answers every request with {"value": ...} ({"sessionId":"s"} for POST /session),
  * starts a child process and writes <proc>/<pid>/{comm,status,smaps} for it (RssAnon different per run, counted
  * in <proc>/count), ends the child on DELETE and on SIGTERM (not when STANDIN_STUBBORN), writes two unstamped GC
- * collector lines to stderr, 900 ms to close after SIGTERM. STANDIN_NO_SESSION answers /session without a
- * sessionId, STANDIN_NO_WEB starts no child.
+ * collector lines to stderr, 180 ms to close after SIGTERM (> Xvfb's 60 ms). STANDIN_NO_SESSION answers /session
+ * without a sessionId, STANDIN_NO_WEB starts no child.
  */
 const DRIVER = `#!${process.execPath}
 const fs = require('node:fs'), path = require('node:path'), http = require('node:http'), cp = require('node:child_process');
 const line = s => fs.appendFileSync(process.env.STANDIN_LOG, s + '\\n');
 const proc = process.env.WEBKIT_MEMORY_PROC;
 const port = Number(process.argv[2].split('=')[1]);
+const closeMs = Number(process.env.STANDIN_DRIVER_CLOSE_MS || 180);
 let run = 0;
 try { run = Number(fs.readFileSync(path.join(proc, 'count'), 'utf8')); } catch (e) {}
 fs.writeFileSync(path.join(proc, 'count'), String(run + 1));
@@ -93,7 +96,7 @@ process.on('SIGTERM', () => setTimeout(() => {
   if (child && !process.env.STANDIN_STUBBORN) { try { child.kill(); } catch (e) {} }
   line('end driver ' + process.pid);
   process.exit(0);
-}, 900));
+}, closeMs));
 `;
 
 const ROOT = fs.mkdtempSync(path.join(os.tmpdir(), 'webkit-memory-run-'));
@@ -129,17 +132,27 @@ function scriptEnv(c: string, bin: string, extra: Record<string, string> = {}): 
     PATH: [bin, path.dirname(process.execPath), SYSTEM_PATH].join(':'),
     TMPDIR: c,
     WEBKIT_MEMORY_PROC: path.join(c, 'proc'),
+    WEBKIT_MEMORY_BOOT_WAIT_MS: '10',
     STANDIN_LOG: path.join(c, 'log.txt'),
     ...extra,
   };
 }
 
-/** Run webkit-memory.ts with --slot 7 --seconds 1 in the case's working folder; bin picks the PATH stand-ins. */
-function runScript(c: string, args: string[], bin = BINS.both, extra: Record<string, string> = {}): Run {
-  const r = spawnSync(process.execPath, ['--import', TSX, SCRIPT, '--root', '.', '--slot', '7', '--seconds', '1', ...args],
-    { cwd: path.join(c, 'cwd'), env: scriptEnv(c, bin, extra), encoding: 'utf8', timeout: 45000 });
-  if (r.error) throw r.error;
-  return { status: r.status, signal: r.signal, stdout: r.stdout, stderr: r.stderr };
+/** Run webkit-memory.ts with --seconds 0.2 in the case's working folder; bin picks the PATH stand-ins. */
+function runScript(c: string, slot: number, args: string[], bin = BINS.both, extra: Record<string, string> = {}): Promise<Run> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, ['--import', TSX, SCRIPT, '--root', '.', '--slot', String(slot), '--seconds', '0.2', ...args],
+      { cwd: path.join(c, 'cwd'), env: scriptEnv(c, bin, extra) });
+    const out: Buffer[] = [], err: Buffer[] = [];
+    const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error('webkit-memory timed out')); }, 45000);
+    child.on('error', e => { clearTimeout(timer); reject(e); });
+    child.stdout.on('data', (d: Buffer) => out.push(d));
+    child.stderr.on('data', (d: Buffer) => err.push(d));
+    child.on('close', (status, signal) => {
+      clearTimeout(timer);
+      resolve({ status, signal, stdout: Buffer.concat(out).toString('utf8'), stderr: Buffer.concat(err).toString('utf8') });
+    });
+  });
 }
 
 function logLines(c: string): string[] {
@@ -243,125 +256,127 @@ function heapSection(stdout: string, tag: string): string {
   return next === -1 ? rest : rest.slice(0, next);
 }
 
-test('case 1: --pairs 2 runs A B B A with the right peaks and whole-MB medians, and every browser is stopped before the next starts', async () => {
-  const c = newCase('pairs');
-  try {
-    const r = runScript(c, ['--pairs', '2', '--query-a', 'a=1', '--query-b', 'b=1']);
-    assertPairsOutput(r);
-    const log = fs.readFileSync(path.join(c, 'log.txt'), 'utf8');
-    assert.ok(!log.includes('taken'), 'an Xvfb found its display lock taken:\n' + log);
-    assertStartsEnded(log);
-  } finally {
-    await finish(c);
-  }
-});
+describe('webkit-memory stand-in runs', { concurrency: true }, () => {
+  test('case 1: --pairs 2 runs A B B A with the right peaks and whole-MB medians, and every browser is stopped before the next starts', async () => {
+    const c = newCase('pairs');
+    try {
+      const r = await runScript(c, 7, ['--pairs', '2', '--query-a', 'a=1', '--query-b', 'b=1']);
+      assertPairsOutput(r);
+      const log = fs.readFileSync(path.join(c, 'log.txt'), 'utf8');
+      assert.ok(!log.includes('taken'), 'an Xvfb found its display lock taken:\n' + log);
+      assertStartsEnded(log);
+    } finally {
+      await finish(c);
+    }
+  });
 
-test('case 2: the same with --heap: one heap table per run, from that run\'s own unstamped GC lines', async () => {
-  const c = newCase('heap');
-  try {
-    const r = runScript(c, ['--pairs', '2', '--query-a', 'a=1', '--query-b', 'b=1', '--heap']);
-    assertPairsOutput(r);
-    assert.equal(r.stdout.match(/== heap /g)?.length, 4, r.stdout);
-    const tags = ['run1A', 'run2B', 'run3B', 'run4A'];
-    tags.forEach((tag, i) => {
-      // run i wrote [GC<0x1>: START M 10240*(i+1)kb and 20480*(i+1)+512 kb: floor-divided to 10(i+1) and 20(i+1) MB
-      assert.ok(heapSection(r.stdout, tag).includes(`first sizes {'0x1': [${10 * (i + 1)}, ${20 * (i + 1)}]}`), tag);
-    });
-  } finally {
-    await finish(c);
-  }
-});
+  test('case 2: the same with --heap: one heap table per run, from that run\'s own unstamped GC lines', async () => {
+    const c = newCase('heap');
+    try {
+      const r = await runScript(c, 8, ['--pairs', '2', '--query-a', 'a=1', '--query-b', 'b=1', '--heap']);
+      assertPairsOutput(r);
+      assert.equal(r.stdout.match(/== heap /g)?.length, 4, r.stdout);
+      const tags = ['run1A', 'run2B', 'run3B', 'run4A'];
+      tags.forEach((tag, i) => {
+        // run i wrote [GC<0x1>: START M 10240*(i+1)kb and 20480*(i+1)+512 kb: floor-divided to 10(i+1) and 20(i+1) MB
+        assert.ok(heapSection(r.stdout, tag).includes(`first sizes {'0x1': [${10 * (i + 1)}, ${20 * (i + 1)}]}`), tag);
+      });
+    } finally {
+      await finish(c);
+    }
+  });
 
-test('case 3: --smaps with a label that has a slash and a space writes the stand-in text into the working folder', async () => {
-  const c = newCase('smaps');
-  try {
-    const r = runScript(c, ['--smaps', '--label', 'a/b c']);
-    assert.equal(r.status, 0, r.stderr);
-    assert.match(r.stdout, /smaps: /);
-    const f = path.join(c, 'cwd', 'smaps-a_b_c-visit_1.txt');
-    assert.equal(fs.readFileSync(f, 'utf8'), 'stand-in smaps text\n');
-  } finally {
-    await finish(c);
-  }
-});
+  test('case 3: --smaps with a label that has a slash and a space writes the stand-in text into the working folder', async () => {
+    const c = newCase('smaps');
+    try {
+      const r = await runScript(c, 9, ['--smaps', '--label', 'a/b c']);
+      assert.equal(r.status, 0, r.stderr);
+      assert.match(r.stdout, /smaps: /);
+      const f = path.join(c, 'cwd', 'smaps-a_b_c-visit_1.txt');
+      assert.equal(fs.readFileSync(f, 'utf8'), 'stand-in smaps text\n');
+    } finally {
+      await finish(c);
+    }
+  });
 
-/** Without the system folders, so that a machine with the real Xvfb or WebKitWebDriver still misses one. */
-const onlyStandIns = (bin: string) => ({ PATH: [bin, path.dirname(process.execPath)].join(':') });
+  /** Without the system folders, so that a machine with the real Xvfb or WebKitWebDriver still misses one. */
+  const onlyStandIns = (bin: string) => ({ PATH: [bin, path.dirname(process.execPath)].join(':') });
 
-test('case 4: a missing Xvfb or WebKitWebDriver stops with one line naming the program and apt install, no stack', async () => {
-  const noXvfb = newCase('no-xvfb');
-  try {
-    const r = runScript(noXvfb, [], BINS.driver, onlyStandIns(BINS.driver));
-    assert.equal(r.status, 1, r.stdout);
-    const lines = r.stderr.trim().split('\n');
-    assert.equal(lines.length, 1, r.stderr);
-    assert.match(lines[0], /Xvfb/);
-    assert.match(lines[0], /apt install/);
-    assert.ok(!/^\s+at /m.test(r.stderr), 'stderr has a stack:\n' + r.stderr);
-  } finally {
-    await finish(noXvfb);
-  }
-  const noDriver = newCase('no-driver');
-  try {
-    const r = runScript(noDriver, [], BINS.xvfb, onlyStandIns(BINS.xvfb));
-    assert.equal(r.status, 1, r.stdout);
-    const lines = r.stderr.trim().split('\n');
-    assert.equal(lines.length, 1, r.stderr);
-    assert.match(lines[0], /WebKitWebDriver/);
-    assert.match(lines[0], /apt install/);
-    assert.ok(!/^\s+at /m.test(r.stderr), 'stderr has a stack:\n' + r.stderr);
-  } finally {
-    await finish(noDriver);
-  }
-});
+  test('case 4: a missing Xvfb or WebKitWebDriver stops with one line naming the program and apt install, no stack', async () => {
+    const noXvfb = newCase('no-xvfb');
+    try {
+      const r = await runScript(noXvfb, 10, [], BINS.driver, onlyStandIns(BINS.driver));
+      assert.equal(r.status, 1, r.stdout);
+      const lines = r.stderr.trim().split('\n');
+      assert.equal(lines.length, 1, r.stderr);
+      assert.match(lines[0], /Xvfb/);
+      assert.match(lines[0], /apt install/);
+      assert.ok(!/^\s+at /m.test(r.stderr), 'stderr has a stack:\n' + r.stderr);
+    } finally {
+      await finish(noXvfb);
+    }
+    const noDriver = newCase('no-driver');
+    try {
+      const r = await runScript(noDriver, 11, [], BINS.xvfb, onlyStandIns(BINS.xvfb));
+      assert.equal(r.status, 1, r.stdout);
+      const lines = r.stderr.trim().split('\n');
+      assert.equal(lines.length, 1, r.stderr);
+      assert.match(lines[0], /WebKitWebDriver/);
+      assert.match(lines[0], /apt install/);
+      assert.ok(!/^\s+at /m.test(r.stderr), 'stderr has a stack:\n' + r.stderr);
+    } finally {
+      await finish(noDriver);
+    }
+  });
 
-test('case 5: no session from the driver, and no web process, each stop with exit 1 and one clear line', async () => {
-  const noSession = newCase('no-session');
-  try {
-    const r = runScript(noSession, [], BINS.both, { STANDIN_NO_SESSION: '1' });
-    assert.equal(r.status, 1, r.stdout);
-    assert.match(r.stderr, /WebKitWebDriver gave no browser session: \{\}/);
-  } finally {
-    await finish(noSession);
-  }
-  const noWeb = newCase('no-web');
-  try {
-    const r = runScript(noWeb, [], BINS.both, { STANDIN_NO_WEB: '1' });
-    assert.equal(r.status, 1, r.stdout);
-    assert.match(r.stderr, /no WebKitWebProcess was seen/);
-    assert.ok(!r.stdout.includes('peak'), 'a peak was printed although nothing was measured:\n' + r.stdout);
-  } finally {
-    await finish(noWeb);
-  }
-});
+  test('case 5: no session from the driver, and no web process, each stop with exit 1 and one clear line', async () => {
+    const noSession = newCase('no-session');
+    try {
+      const r = await runScript(noSession, 12, [], BINS.both, { STANDIN_NO_SESSION: '1' });
+      assert.equal(r.status, 1, r.stdout);
+      assert.match(r.stderr, /WebKitWebDriver gave no browser session: \{\}/);
+    } finally {
+      await finish(noSession);
+    }
+    const noWeb = newCase('no-web');
+    try {
+      const r = await runScript(noWeb, 13, [], BINS.both, { STANDIN_NO_WEB: '1' });
+      assert.equal(r.status, 1, r.stdout);
+      assert.match(r.stderr, /no WebKitWebProcess was seen/);
+      assert.ok(!r.stdout.includes('peak'), 'a peak was printed although nothing was measured:\n' + r.stdout);
+    } finally {
+      await finish(noWeb);
+    }
+  });
 
-test('case 6: a page process that outlives its driver is gone after the run, which still exits 0', async () => {
-  const c = newCase('stubborn');
-  try {
-    const r = runScript(c, [], BINS.both, { STANDIN_STUBBORN: '1' });
-    assert.equal(r.status, 0, r.stderr);
-    assert.ok(r.stdout.includes(`== ride visit 1: peak ${MB[0]}`), r.stdout);
-    assert.ok(logLines(c).some(l => /^child \d+ \d+/.test(l)), 'the stand-in started no page process');
-  } finally {
-    await finish(c); // finish's assertClean checks that the stubborn page process is dead
-  }
-});
+  test('case 6: a page process that outlives its driver is gone after the run, which still exits 0', async () => {
+    const c = newCase('stubborn');
+    try {
+      const r = await runScript(c, 14, [], BINS.both, { STANDIN_STUBBORN: '1' });
+      assert.equal(r.status, 0, r.stderr);
+      assert.ok(r.stdout.includes(`== ride visit 1: peak ${MB[0]}`), r.stdout);
+      assert.ok(logLines(c).some(l => /^child \d+ \d+/.test(l)), 'the stand-in started no page process');
+    } finally {
+      await finish(c); // finish's assertClean checks that the stubborn page process is dead
+    }
+  });
 
-test('case 7: SIGTERM in the middle of a run (--seconds 20) stops the script with exit 143', async () => {
-  const c = newCase('sigterm');
-  let child: ChildProcess | null = null;
-  try {
-    child = spawn(process.execPath, ['--import', TSX, SCRIPT, '--root', '.', '--slot', '7', '--seconds', '20'],
-      { cwd: path.join(c, 'cwd'), env: scriptEnv(c, BINS.both) });
-    let err = '';
-    child.stderr!.on('data', d => err += d);
-    await waitFor(() => logLines(c).some(l => /^child \d+ \d+/.test(l)), 15000, 'the run to start');
-    await new Promise(k => setTimeout(k, 300)); // in the middle of the 20 s visit
-    child.kill('SIGTERM');
-    const code = await new Promise<number | null>(res => child!.once('exit', c2 => res(c2)));
-    assert.equal(code, 143, err);
-  } finally {
-    if (child) child.kill('SIGKILL');
-    await finish(c);
-  }
+  test('case 7: SIGTERM in the middle of a run (--seconds 20) stops the script with exit 143', async () => {
+    const c = newCase('sigterm');
+    let child: ChildProcess | null = null;
+    try {
+      child = spawn(process.execPath, ['--import', TSX, SCRIPT, '--root', '.', '--slot', '15', '--seconds', '20'],
+        { cwd: path.join(c, 'cwd'), env: scriptEnv(c, BINS.both) });
+      let err = '';
+      child.stderr!.on('data', d => err += d);
+      await waitFor(() => logLines(c).some(l => /^child \d+ \d+/.test(l)), 15000, 'the run to start');
+      await new Promise(k => setTimeout(k, 50)); // in the middle of the 20 s visit
+      child.kill('SIGTERM');
+      const code = await new Promise<number | null>(res => child!.once('exit', c2 => res(c2)));
+      assert.equal(code, 143, err);
+    } finally {
+      if (child) child.kill('SIGKILL');
+      await finish(c);
+    }
+  });
 });

@@ -8,6 +8,7 @@
 // signature-placement.bundle.js already put on `CanalRecallSignatureLandmarks`.
 // Only for bundles index.html loads after signature-placement.bundle.js.
 import { build } from 'esbuild';
+import fs from 'node:fs';
 import path from 'node:path';
 import { jsonAsData } from './lib/json-as-data.mjs';
 
@@ -48,10 +49,19 @@ const result = await build({
   plugins: [sharedManualModels, jsonAsData],
   logLevel: 'info',
   metafile: true,
+  write: false,
 });
 const inputs = Object.keys(result.metafile.inputs);
 if (inputs.some(input => input.endsWith('manualCatalogue.json'))) {
   console.error(`${outfile}: manualCatalogue.json is still inlined; some import bypassed manualModels.ts`);
   process.exit(1);
+}
+for (const file of result.outputFiles) {
+  let same = false;
+  try { same = Buffer.compare(fs.readFileSync(file.path), file.contents) === 0; } catch { /* missing */ }
+  if (!same) {
+    fs.mkdirSync(path.dirname(file.path), { recursive: true });
+    fs.writeFileSync(file.path, file.contents);
+  }
 }
 console.log(`${path.relative(root, outfile)}: manual-model catalogue shared (${swapped} import${swapped === 1 ? '' : 's'} swapped)`);

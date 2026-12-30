@@ -15,7 +15,8 @@ import { judge, record, table, type Counts, type Recorded } from './quickBudget'
 const argv = process.argv.slice(2);
 const opt = (k: string, d: string) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : d; };
 const root = path.resolve(opt('root', path.join(import.meta.dirname, '../..')));
-const views = opt('views', 'desktop westerkerk,phone westerkerk,desktop belt-36s,phone belt-36s'), jobs = Number(opt('jobs', '2')), out = opt('out', ''), probe = opt('probe', '') && fs.readFileSync(opt('probe', ''), 'utf8');
+const defaultJobs = process.env.CI ? '2' : String(Math.min(4, Math.max(2, Math.floor(os.availableParallelism() / 3))));
+const views = opt('views', 'desktop westerkerk,phone westerkerk,desktop belt-36s,phone belt-36s'), jobs = Number(opt('jobs', defaultJobs)), out = opt('out', ''), probe = opt('probe', '') && fs.readFileSync(opt('probe', ''), 'utf8');
 const CHROME = [process.env.PW_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/opt/pw-browsers/chromium'].find(p => p && fs.existsSync(p));
 
 const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm', '.woff2': 'font/woff2' };
@@ -95,7 +96,7 @@ async function measure(browser: Browser, pose: FramePose, device: string) {
   // so the count itself has to hold still too: the same steady frame twice, two seconds apart.
   let before = '', steady = false;
   for (let k = 0; k < 15 && !steady; k++) {
-    if (k) await page.waitForTimeout(2000);
+    if (k) await page.waitForTimeout(k === 1 ? 500 : 1500);
     const now = await page.evaluate(async () => {
       const vm = (window as any).canalRecallGame.vectorMap, gl = (window as any).__canalPerf.gl, seen: number[][] = [];
       for (let i = 0; i < 5; i++) { const a = gl.report().total; await new Promise<void>(r => { vm.host.once('render', () => r()); vm.host.triggerRepaint(); }); const b = gl.report().total; seen.push([b.triangles - a.triangles, b.draws - a.draws]); }

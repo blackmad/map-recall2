@@ -110,7 +110,21 @@ jobs:
       - name: Stamp page assets with their content hash
         # --rename: stamped js/ and css/ files also get an immutable name (firebase.json serves them for a year).
         run: node --import tsx scripts/stamp-canal-assets.ts dist-canalrecall --rename
-      - run: npx playwright install --with-deps chromium
+      - name: Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/playwright-core'].version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.version }}
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install chromium
+          fi
+          npx playwright install-deps chromium
       - run: npm run test:e2e:smoke
       - name: Stamp deployed revision
         run: |

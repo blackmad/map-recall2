@@ -38,13 +38,13 @@
  *        CANAL_SLOTS (the machine's pool, scripts/gate/slotPool.ts: every gate and type-check on this machine shares
  *        it, so two gates run as fast as the machine allows, not twice as wide; default cores − 2, 0 for none).
  */
-import { execFile, spawn } from 'node:child_process';
+import { execFile, spawn, type ChildProcess } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { availableParallelism, loadavg, tmpdir, totalmem } from 'node:os';
 import { delimiter, join } from 'node:path';
 import { BUILDS, MEMORY_MB, NO_CACHE, PARTS, steps, type Part } from './check-canal/steps.ts';
-import { decide, unitsOf, type Unit } from './check-canal/units.ts';
+import { decide, sharesBrowserPort, unitsOf, type Unit } from './check-canal/units.ts';
 import { Results, Tree, baseOf, classify, locate, manifestOf, place, readTrace } from './gate/results.ts';
 import { DERIVED_DIR } from './gate/derived.ts';
 import { prune } from './gate/derivedPrune.ts';
@@ -180,10 +180,10 @@ const logDir = mkdtempSync(join(tmpdir(), 'check-canal-'));
 const PATH = `${join(process.cwd(), 'node_modules', '.bin')}${delimiter}${process.env.PATH ?? ''}`;
 
 /** `trace`: a directory for the input tracer's records (scripts/gate/trace.mjs), for a unit the cache may answer for. */
-function runScript(step: { name: string; command: string; browser?: boolean; trace?: string }): Promise<Result> {
+function runScript(step: { name: string; command: string; browser?: boolean; ownPort?: boolean; trace?: string; onSpawn?: (child: ChildProcess) => void }): Promise<Result> {
   const started = performance.now();
   const env = {
-    ...process.env, FORCE_COLOR: '0', PATH, ...(step.browser ? { PW_PORT: port, PORT: port } : {}),
+    ...process.env, FORCE_COLOR: '0', PATH, ...(step.browser && !step.ownPort ? { PW_PORT: port, PORT: port } : {}),
     // Results remembered per item inside a unit (scripts/gate/derived.ts) follow the cache: a full run computes
     // every item again, and a verify run compares what was remembered with what it computes.
     GATE_DERIVED: process.env.GATE_DERIVED ?? (cacheMode === 'on' ? 'on' : cacheMode === 'verify' ? 'verify' : 'off'),
@@ -194,6 +194,7 @@ function runScript(step: { name: string; command: string; browser?: boolean; tra
     const child = step.browser && browserQueue
       ? spawn('bash', [browserQueue, ...step.command.split(' ')], { stdio: ['ignore', 'pipe', 'pipe'], env })
       : spawn(`exec ${step.command}`, { shell: true, stdio: ['ignore', 'pipe', 'pipe'], env }); // exec: no idle shell per slot
+    step.onSpawn?.(child);
     if (child.pid) pids.set(step.name, child.pid);
     const chunks: Buffer[] = [];
     child.stdout.on('data', (chunk: Buffer) => chunks.push(chunk));
@@ -284,10 +285,56 @@ const changed = () => wake();
 async function builds() {
   free -= 1;
   const bundlesBefore = new Set(await changedBundles());
-  for (const name of ['lint', ...BUILDS].filter(selected)) {
-    const result = await runScript({ name, command: `npm run --silent ${name}` });
-    report(result);
-    if (!result.ok) { buildState = 'failed'; break; }
+  if (selected('lint')) {
+    const lintResult = await runScript({ name: 'lint', command: 'npm run --silent lint' });
+    report(lintResult);
+    if (!lintResult.ok) buildState = 'failed';
+  }
+  const buildNames = BUILDS.filter(selected);
+  if (buildState !== 'failed' && buildNames.length) {
+    // Every script in BUILDS writes disjoint bundle/CSS files and reads only committed sources: run with bounded
+    // concurrency while reporting in deterministic BUILDS order and cancelling later builds fail-fast on error.
+    const concurrency = Math.min(jobs, 6, buildNames.length);
+    const extraSlots = Math.max(0, Math.min(free, concurrency - 1));
+    free -= extraSlots;
+    const workers = 1 + extraSlots;
+    const completed = new Map<number, Result>();
+    const inFlight = new Map<number, ChildProcess>();
+    let cursor = 0, nextReport = 0, firstFail = Infinity;
+    const flush = () => {
+      while (completed.has(nextReport) && nextReport <= firstFail) {
+        const res = completed.get(nextReport)!;
+        completed.delete(nextReport);
+        report(res);
+        if (!res.ok) { buildState = 'failed'; break; }
+        nextReport += 1;
+      }
+    };
+    await Promise.all(Array.from({ length: workers }, async () => {
+      while (cursor < buildNames.length && cursor < firstFail && buildState !== 'failed') {
+        const idx = cursor++;
+        const name = buildNames[idx];
+        const cmd = scripts[name] && !/[;&|<>()`$!]/.test(scripts[name]) ? scripts[name] : `npm run --silent ${name}`;
+        const res = await runScript({
+          name,
+          command: cmd,
+          onSpawn: child => {
+            if (idx > firstFail) { try { child.kill('SIGTERM'); } catch { /* gone */ } return; }
+            inFlight.set(idx, child);
+          },
+        });
+        inFlight.delete(idx);
+        pids.delete(name);
+        completed.set(idx, res);
+        if (!res.ok && idx < firstFail) {
+          firstFail = idx;
+          for (const [otherIdx, child] of inFlight) if (otherIdx > firstFail) { try { child.kill('SIGTERM'); } catch { /* gone */ } }
+        }
+        flush();
+      }
+    }));
+    flush();
+    free += extraSlots;
   }
   const rebuilt = (await changedBundles()).filter(file => !bundlesBefore.has(file));
   if (rebuilt.length) {
@@ -329,9 +376,12 @@ function claim(unit: Unit): boolean {
 }
 const unclaim = (unit: Unit) => { pool?.release(claims.get(unit.name)?.tokens ?? []); claims.delete(unit.name); };
 
+const isCi = Boolean(process.env.CI);
+
 function start(unit: Unit) {
   free -= width(unit);
-  if (unit.browser) browserBusy = true;
+  const locksBrowser = sharesBrowserPort(unit, jobs, isCi);
+  if (locksBrowser) browserBusy = true;
   running.set(unit.name, performance.now());
   using += megabytes(unit);
   const state = progress.get(unit.step)!;
@@ -339,7 +389,7 @@ function start(unit: Unit) {
   const trace = store && !neverCached(unit) ? join(logDir, 'trace', String(traces += 1)) : undefined;
   void runScript({ ...unit, trace }).then(result => {
     free += width(unit);
-    if (unit.browser) browserBusy = false;
+    if (locksBrowser) browserBusy = false;
     running.delete(unit.name);
     pids.delete(unit.name);
     using -= megabytes(unit);
@@ -364,7 +414,7 @@ function pump() {
     let full = false;
     for (let i = 0; i < pending.length;) {
       const unit = pending[i];
-      const verdict = decide(unit, { free: full ? Infinity : free, jobs, builds: buildState, browserBusy, outcome, chosen, memory: running.size ? Math.max(0, memoryLimit - using) : Infinity, needs: megabytes(unit) });
+      const verdict = decide(unit, { free: full ? Infinity : free, jobs, builds: buildState, browserBusy, outcome, chosen, memory: running.size ? Math.max(0, memoryLimit - using) : Infinity, needs: megabytes(unit), ci: isCi });
       if (verdict === 'skip-build' || verdict === 'skip-chain') {
         pending.splice(i, 1);
         finish(unit, { name: unit.name, ok: false, skipped: true, seconds: 0, output: verdict === 'skip-build' ? 'skipped: a build failed' : 'skipped: an earlier part of its step failed' });
