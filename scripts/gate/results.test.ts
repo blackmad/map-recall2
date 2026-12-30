@@ -84,9 +84,14 @@ test('classify: modules and reads are inputs; a probe that found nothing is one 
   assert.equal(reading.today, false);
 });
 
-test('classify: what it wrote first is its own product and an output; read-then-rewrite is not cacheable', () => {
-  const own = classify(trace(t => { t.writes.set(abs('artifacts/out.json'), 10); t.reads.set(abs('artifacts/out.json'), 20); t.reads.set(abs('src/a.ts'), 1); }), where);
-  assert.deepEqual([own.reason, own.inputs, own.outputs], [undefined, ['src/a.ts'], ['artifacts/out.json']]);
+test('classify: what it wrote first is its own product and an output; artifacts writes do not bust other worktrees; read-then-rewrite is not cacheable', () => {
+  const own = classify(trace(t => { t.writes.set(abs('out/made.json'), 10); t.reads.set(abs('out/made.json'), 20); t.reads.set(abs('src/a.ts'), 1); }), where);
+  assert.deepEqual([own.reason, own.inputs, own.outputs], [undefined, ['src/a.ts'], ['out/made.json']]);
+  const diag = classify(trace(t => { t.writes.set(abs('artifacts/viaducts/report.json'), 10); t.reads.set(abs('artifacts/viaducts/report.json'), 20); t.reads.set(abs('src/a.ts'), 1); }), where);
+  assert.deepEqual([diag.reason, diag.inputs, diag.outputs], [undefined, ['src/a.ts'], []], 'gitignored artifacts/ diagnostics are neither inputs nor required outputs');
+  const readArtifact = classify(trace(t => { t.reads.set(abs('artifacts/staged.json'), 5); }), where);
+  assert.deepEqual([readArtifact.reason, readArtifact.inputs, readArtifact.outputs], [undefined, ['artifacts/staged.json'], []]);
+  assert.match(classify(trace(t => { t.reads.set(abs('artifacts/staged.json'), 10); t.writes.set(abs('artifacts/staged.json'), 20); }), where).reason ?? '', /rewrites a file it read: artifacts\/staged\.json/);
   assert.match(classify(trace(t => { t.reads.set(abs('data/x.json'), 10); t.writes.set(abs('data/x.json'), 20); }), where).reason ?? '', /rewrites a file it read: data\/x\.json/);
 });
 
@@ -131,16 +136,20 @@ test('readTrace merges every process, earliest read and write per path', () => {
   assert.deepEqual([...merged.flags].sort(), ['a trace record was cut short', 'network: h:1']);
 });
 
-test('a green answers until an input, a listing or an output changes, or it ages out', () => {
+test('a green answers until an input, a listing or an output changes, or it ages out; missing artifacts/ diagnostics do not invalidate it', () => {
   const store = new Results(join(root, 'artifacts/results'), 'base');
-  const reading = classify(trace(t => { t.modules.add(abs('src/a.ts')); t.reads.set(abs('data/x.json'), 5); t.reads.set(abs('data/none.json'), 6); t.lists.set(abs('data/cells'), false); t.writes.set(abs('artifacts/out.json'), 7); }), where);
-  put('artifacts/out.json', 'made');
+  const reading = classify(trace(t => {
+    t.modules.add(abs('src/a.ts')); t.reads.set(abs('data/x.json'), 5); t.reads.set(abs('data/none.json'), 6);
+    t.lists.set(abs('data/cells'), false); t.writes.set(abs('out/made.json'), 7); t.writes.set(abs('artifacts/diag.json'), 8);
+  }), where);
+  put('out/made.json', 'made');
   const manifest = manifestOf(reading, new Tree(root), 12)!;
   assert.deepEqual(Object.keys(manifest.files), ['data/none.json', 'data/x.json', 'src/a.ts']);
+  assert.deepEqual(Object.keys(manifest.outputs), ['out/made.json']);
   assert.equal(manifest.files['data/none.json'], ABSENT);
   store.store('tsx check.ts', 'check', manifest);
   const look = () => store.lookup('tsx check.ts', new Tree(root));
-  assert.ok('hit' in look());
+  assert.ok('hit' in look(), 'hits even though artifacts/diag.json does not exist in this worktree');
   assert.deepEqual(store.lookup('tsx other.ts', new Tree(root)), { miss: 'has not passed here before' });
   assert.deepEqual(new Results(join(root, 'artifacts/results'), 'another base').lookup('tsx check.ts', new Tree(root)), { miss: 'has not passed here before' });
 
@@ -158,12 +167,13 @@ test('a green answers until an input, a listing or an output changes, or it ages
   assert.deepEqual(look(), { miss: 'entries changed in data/cells/' });
   rmSync(abs('data/cells/3.bin'));
 
-  rmSync(abs('artifacts/out.json'));
-  assert.deepEqual(look(), { miss: 'its output is missing or changed: artifacts/out.json' });
-  put('artifacts/out.json', 'made');
+  rmSync(abs('out/made.json'));
+  assert.deepEqual(look(), { miss: 'its output is missing or changed: out/made.json' });
+  put('out/made.json', 'made');
   assert.ok('hit' in look());
 
   assert.equal(stale(manifest, new Tree(root), Date.now() + MAX_AGE_MS + 60_000), 'last passed more than 7 days ago');
+  rmSync(abs('out'), { recursive: true, force: true });
 });
 
 test('a second green with other inputs is kept beside the first; a date-bound one lasts the day', () => {
