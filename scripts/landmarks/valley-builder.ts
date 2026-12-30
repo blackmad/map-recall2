@@ -2,6 +2,10 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import source from './valley-footprints.json';
 import {openTopPrism,upwardRoofPlane} from './house-geometry';
+import polygonClipping,{type MultiPolygon,type Polygon} from 'polygon-clipping';
+
+/** Lights below this height (m) stand 12 cm deep in real openings; higher up they are flat panes in front of the wall, which no rider can tell. */
+const SET_IN_BELOW=40,REVEAL=.12;
 
 /** Original native-scale survey-contour reconstruction. Photos guide exposed
  * glass/limestone assemblies; source mesh triangles and pixels are never used. */
@@ -35,7 +39,19 @@ export function buildValley(_width:number,_depth:number,b:BuildingTools):void {
   const n=Math.max(1,Math.ceil(w/Math.max(3,14.2-h))),sw=w/n; // a sheet's loop is 2(w+h): keep it under the audit's 30 m
   for(let k=0;k<n;k++){const off=(k+.5)*sw-w/2,g=new T.PlaneGeometry(n>1?sw-.02:w,h);g.userData.outward=outward;g.userData.facade=!!outward;b.add(g,c,x+Math.cos(angle)*off,y+h/2,z-Math.sin(angle)*off,angle);}
  }
- function edges(r:P[],hole=false){const area=r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1]},0);return r.map((a,i)=>{const q=r[(i+1)%r.length],dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz),sign=(area>0?1:-1)*(hole?-1:1);return {a,q,dx,dz,len,nx:sign*dz/len,nz:-sign*dx/len,angle:-Math.atan2(dz,dx)}});}
+ function edges(r:P[],hole=false){const area=r.reduce((s,p,i)=>{const q=r[(i+1)%r.length];return s+p[0]*q[1]-q[0]*p[1]},0);const sign=(area>0?1:-1)*(hole?-1:1);
+  // Run each edge so that a plane laid along it faces OUT of the building. Most rings of the survey run the other way round, and every later
+  // step reads "in front of the wall" from the winding: until 2026-12-26 4,300 m2 of windows stood 2 cm behind their walls.
+  return r.map((p,i)=>{const s=r[(i+1)%r.length],a=sign>0?s:p,q=sign>0?p:s,dx=q[0]-a[0],dz=q[1]-a[1],len=Math.hypot(dx,dz);return {a,q,dx,dz,len,nx:-dz/len,nz:dx/len,angle:-Math.atan2(dz,dx)};});}
+ /** The four sides of an opening `w` wide at `t` along the edge, from the wall plane to `depth` behind it, each facing into the opening. */
+ function lining(e:ReturnType<typeof edges>[number],t:number,w:number,y:number,h:number,depth:number){
+  const at=(s:number,up:number,back:number)=>[e.a[0]+e.dx*(t+s*w/2/e.len)-e.nx*back,y+up,e.a[1]+e.dz*(t+s*w/2/e.len)-e.nz*back];
+  const quad=(p:number[][],role:string)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([p[0],p[1],p[2],p[0],p[2],p[3]].flat(),3));g.computeVertexNormals();g.userData.role=role;b.add(g,'stone');};
+  quad([at(-1,0,0),at(1,0,0),at(1,0,depth),at(-1,0,depth)],depth>1?'balcony-floor':'reveal');
+  quad([at(-1,h,depth),at(1,h,depth),at(1,h,0),at(-1,h,0)],'reveal');
+  quad([at(-1,0,0),at(-1,0,depth),at(-1,h,depth),at(-1,h,0)],'reveal');
+  quad([at(1,0,depth),at(1,0,0),at(1,h,0),at(1,h,depth)],'reveal');
+ }
  // Cut rail spans against the actual pedestrian solid: individual treads
  // and turning landings, not a blanket terrace/approach exclusion. Vertical
  // overlap matters: a rail beside a lower flight remains a valid safety edge.
@@ -72,13 +88,20 @@ export function buildValley(_width:number,_depth:number,b:BuildingTools):void {
   if(start<1)spans.push([start,1]);return spans;
  }
  for(const [index,l] of source.layers.entries()) {
-  for(const polygon of l.polygons) {
-   const s=shape(polygon);
-   // Preserve the shared native shell's floor, then author aperture-aware
-   // vertical faces so real balcony cavities have no buried glazing.
-   const shell=openTopPrism(s,l.base,l.top),sp=shell.getAttribute('position'),sn=shell.getAttribute('normal'),bottom:number[]=[];
+  // Only the slab that shows: the roof left open by the storey above, the underside that overhangs the storey below.
+  const bare=(other?:typeof l)=>{const own=l.polygons as unknown as MultiPolygon;
+   const twice=(a:P,q:P,n:P)=>(q[0]-a[0])*(n[1]-a[1])-(q[1]-a[1])*(n[0]-a[0]);
+   // closing point and points on a straight line out: they leave needle triangles that face down after rounding
+   const clean=(ring:P[])=>{const open=ring.filter((p,i)=>{const n=ring[(i+1)%ring.length];return Math.hypot(p[0]-n[0],p[1]-n[1])>1e-4;});return open.filter((p,i)=>Math.abs(twice(open.at(i-1)!,p,open[(i+1)%open.length]))>2e-3);};
+   const pieces=(other?polygonClipping.difference(own,other.polygons as unknown as MultiPolygon):own).filter((p:Polygon)=>Math.abs(p[0].reduce((s,q,i)=>{const n=p[0][(i+1)%p[0].length];return s+q[0]*n[1]-n[0]*q[1];},0))>.1);
+   return pieces.map(p=>p.map(clean).filter(r=>r.length>2)).filter(p=>p.length);};
+  for(const piece of bare(source.layers[index+1])){const roof=upwardRoofPlane(shape(piece),l.top);roof.userData.role='explicit-roof';b.add(roof,'stone');}
+  for(const piece of bare(source.layers[index-1])){
+   const shell=openTopPrism(shape(piece),l.base,l.top),sp=shell.getAttribute('position'),sn=shell.getAttribute('normal'),bottom:number[]=[];
    for(let v=0;v<sp.count;v+=3)if([0,1,2].every(k=>sn.getY(v+k)<-.9))for(let k=0;k<3;k++)bottom.push(sp.getX(v+k),sp.getY(v+k),sp.getZ(v+k));
-   if(bottom.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(bottom,3));g.computeVertexNormals();b.add(g,'stone');}shell.dispose();const roof=upwardRoofPlane(s,l.top);roof.userData.role='explicit-roof';b.add(roof,'stone');
+   if(bottom.length){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(bottom,3));g.computeVertexNormals();b.add(g,'stone');}shell.dispose();
+  }
+  for(const polygon of l.polygons) {
    for(const [ri,r] of polygon.entries())for(const e of edges(r,ri>0)) {
     if(e.len<.10)continue;
     const mx=(e.a[0]+e.q[0])/2,mz=(e.a[1]+e.q[1])/2;
@@ -127,32 +150,8 @@ export function buildValley(_width:number,_depth:number,b:BuildingTools):void {
       }
      }
     }
-    const wallMesh=new T.ShapeGeometry(wall);wallMesh.userData.role='aperture-wall';
-    wallMesh.userData.sourceFace={layer:index,sourceGroup,a:e.a,q:e.q,len:e.len,glassSkin,onApproach,outward:[e.nx,0,e.nz]};
-    b.add(wallMesh,'stone',mx,l.base,mz,e.angle);
-    if(onApproach)continue;
-    if(glassSkin) {
-     if(e.len<1.7)continue;
-     const p=point(.5,.055);pane(p[0],l.base+.06,p[1],e.len-.28,l.top-l.base-.10,e.angle,'glass',[e.nx,0,e.nz]);
-     {const f=point(.5,.075);pane(f[0],l.base,f[1],e.len,.14,e.angle,'frame');} // sill rail stands proud of the glass plane (it shared it: coplanar z-fight along every skin)
-     const n=Math.max(1,Math.round(e.len/2.3));
-     for(let k=0;k<=n;k++){const p=point(k/n,.13);pane(p[0],l.base+.01,p[1],.09,l.top-l.base-.02,e.angle,'frame');}
-    } else {
-     if(wallHoles.length) {
-      const a=wallHoles[0],project=a.depth,p=point(.5,project+.055),h=a.h,y=l.base+a.sill;
-      // Large multi-pane room windows alternate with actual recessed
-      // balconies. Original wall apertures stay open all the way to glazing.
-      const g=new T.PlaneGeometry(a.w,h);g.userData.outward=[e.nx,0,e.nz];g.userData.facade=true;g.userData.role=a.kind;g.userData.openingCentre=[mx,y+h/2,mz];g.userData.recessDepth=a.kind==='recess'?-project:0;g.userData.sourceGroup=sourceGroup;
-      b.add(g,'glass',p[0],y+h/2,p[1],e.angle);
-      const panels=a.w>5.5?4:3;for(let k=1;k<panels;k++){const t=.5+(k/panels-.5)*a.w/e.len,q=point(t,project+.12);pane(q[0],y,q[1],.075,h,e.angle,'bronze');}
-      const depth=Math.abs(project),middle=point(.5,project/2),slabY=y-.26;
-      const slab=new T.BoxGeometry(a.w+.45,.52,depth+.12);slab.userData.role=a.kind==='cantilever'?'cantilever-slab':'balcony-floor';slab.userData.front=[mx+e.nx*project,slabY,mz+e.nz*project];slab.userData.projectionDepth=depth;slab.userData.outward=[e.nx,0,e.nz];b.add(slab,'stone',middle[0],slabY,middle[1],e.angle);
-      b.box(middle[0],y+h,middle[1],a.w+.35,.32,depth+.12,'stone',e.angle);
-      for(const sign of [-1,1]){const q=point(.5+sign*(a.w/2+.1)/e.len,project/2);b.box(q[0],y,q[1],.2,h,depth+.1,'stone',e.angle);}
-      if(a.kind==='recess'){const q=point(.5,.04);pane(q[0],y+.03,q[1],a.w,.88,e.angle);pane(q[0],y+.91,q[1],a.w,.075,e.angle,'bronze');}
-      continue;
-     }
-     if(e.len<1.55)continue;
+    const lights:(()=>void)[]=[];
+    if(!glassSkin&&!onApproach&&!wallHoles.length&&e.len>=1.55){
      // photo1/photo24 show single and twin tall lights on stone corner
      // returns, including facets too short for a broad apartment group.
      // Width/sill variation follows the six-level group schedule above.
@@ -162,18 +161,54 @@ export function buildValley(_width:number,_depth:number,b:BuildingTools):void {
       const cell=e.len/n,margin=narrow?.38:[.72,.60,.86,.66,.58,.78][sequence];
       let w=narrow?Math.min(e.len-2*margin,sequence===2||sequence===5?1.35:2.55):Math.min(cell-2*margin,[5.8,4.1,4.8,6.3,5.3,4.6][sequence]);
       const shift=narrow?0:[-.18,.23,-.10,.18,.0,-.24][sequence];
-      const t=(k+.5)/n+shift/e.len,p=point(t,.085),h=Math.min(l.top-l.base-sill-.48,narrow?2.5:[2.65,2.5,2.65,2.8,2.45,2.65][sequence]);
+      const t=(k+.5)/n+shift/e.len,h=Math.min(l.top-l.base-sill-.48,narrow?2.5:[2.65,2.5,2.65,2.8,2.45,2.65][sequence]);
       // At acute source-contour joins neighboring windows can intercept a
       // grazing view. Bound each light to the face's genuinely exposed span.
       const neighbours=edges(r,ri>0).filter(q=>q.a!==e.a);
       const clear=(width:number)=>[-.5,-.33,0,.33,.5].every(f=>[.085,.25,.425].every(off=>{const q=point(t+f*width/e.len,off);return Math.min(...neighbours.map(edge=>distance(q,edge.a,edge.q)))>.22;}));
       for(let trim=0;trim<5&&!clear(w);trim++)w-=.30;
       if(w<.6||h<.6||!clear(w))continue;
+      const setIn=l.base<SET_IN_BELOW,y=l.base+sill;
+      if(setIn){const c=(t-.5)*e.len;wall.holes.push(new T.Path([[c-w/2,sill],[c-w/2,sill+h],[c+w/2,sill+h],[c+w/2,sill]].map(q=>new T.Vector2(q[0],q[1]))));}
+      lights.push(()=>{
+      const p=point(t,setIn?-REVEAL:.035),bar=setIn?-REVEAL+.04:.075;
+      if(setIn)lining(e,t,w,y,h,REVEAL);
       const g=new T.PlaneGeometry(w,h);g.userData.outward=[e.nx,0,e.nz];g.userData.facade=true;g.userData.role=narrow?'corner-light':'grouped-light';g.userData.sourceGroup=sourceGroup;
-      b.add(g,'glass',p[0],l.base+sill+h/2,p[1],e.angle);
-      const mid=point(t,.13);pane(mid[0],l.base+sill-.045,mid[1],w+.12,.09,e.angle,'stone');
-      const panels=w>5.1?4:w>3.2?3:w>1.75?2:1;for(let j=1;j<panels;j++){const q=point(t+(j/panels-.5)*w/e.len,.13);pane(q[0],l.base+sill,q[1],.075,h,e.angle,'bronze');}
+      b.add(g,'glass',p[0],y+h/2,p[1],e.angle);
+      const panels=w>5.1?4:w>3.2?3:w>1.75?2:1;for(let j=1;j<panels;j++){const q=point(t+(j/panels-.5)*w/e.len,bar);pane(q[0],y,q[1],.075,h,e.angle,'bronze');}
+      });
      }
+    }
+    const wallMesh=new T.ShapeGeometry(wall);wallMesh.userData.role='aperture-wall';
+    wallMesh.userData.sourceFace={layer:index,sourceGroup,a:e.a,q:e.q,len:e.len,glassSkin,onApproach,outward:[e.nx,0,e.nz]};
+    b.add(wallMesh,'stone',mx,l.base,mz,e.angle);
+    if(onApproach)continue;
+    if(glassSkin) {
+     if(e.len<1.7)continue;
+     const p=point(.5,.035);pane(p[0],l.base+.06,p[1],e.len-.28,l.top-l.base-.10,e.angle,'glass',[e.nx,0,e.nz]);
+     {const f=point(.5,.075);pane(f[0],l.base,f[1],e.len,.14,e.angle,'frame');} // sill rail stands proud of the glass plane (it shared it: coplanar z-fight along every skin)
+     const n=Math.max(1,Math.round(e.len/2.3));
+     for(let k=0;k<=n;k++){const p=point(k/n,.075);pane(p[0],l.base+.01,p[1],.09,l.top-l.base-.02,e.angle,'frame');}
+    } else {
+     if(wallHoles.length) {
+      const a=wallHoles[0],project=a.depth,p=point(.5,project),h=a.h,y=l.base+a.sill;
+      // Large multi-pane room windows alternate with actual recessed
+      // balconies. Original wall apertures stay open all the way to glazing.
+      const g=new T.PlaneGeometry(a.w,h);g.userData.outward=[e.nx,0,e.nz];g.userData.facade=true;g.userData.role=a.kind;g.userData.openingCentre=[mx,y+h/2,mz];g.userData.recessDepth=a.kind==='recess'?-project:0;g.userData.sourceGroup=sourceGroup;
+      b.add(g,'glass',p[0],y+h/2,p[1],e.angle);
+      const panels=a.w>5.5?4:3;for(let k=1;k<panels;k++){const t=.5+(k/panels-.5)*a.w/e.len,q=point(t,project+.04);pane(q[0],y,q[1],.075,h,e.angle,'bronze');}
+      const depth=Math.abs(project),middle=point(.5,project/2),slabY=y-.26;
+      if(a.kind==='recess'){
+       lining(e,.5,a.w,y,h,depth);
+       const q=point(.5,-.04);pane(q[0],y+.03,q[1],a.w,.88,e.angle);pane(q[0],y+.91,q[1],a.w,.075,e.angle,'bronze');
+       continue;
+      }
+      const slab=new T.BoxGeometry(a.w+.45,.52,depth+.12);slab.userData.role='cantilever-slab';slab.userData.front=[mx+e.nx*project,slabY,mz+e.nz*project];slab.userData.projectionDepth=depth;slab.userData.outward=[e.nx,0,e.nz];b.add(slab,'stone',middle[0],slabY,middle[1],e.angle);
+      b.box(middle[0],y+h,middle[1],a.w+.35,.32,depth+.12,'stone',e.angle);
+      for(const sign of [-1,1]){const q=point(.5+sign*(a.w/2+.1)/e.len,project/2);const cheek=new T.BoxGeometry(.2,h,depth+.1);cheek.setIndex([...cheek.index!.array].filter((_,i)=>i<12||(i>=24&&i<30)));b.add(cheek,'stone',q[0],y+h/2,q[1],e.angle);} // no top, foot or back: slab, beam and wall cover them
+      continue;
+     }
+     for(const draw of lights)draw();
     }
    }
   }
@@ -183,6 +218,8 @@ export function buildValley(_width:number,_depth:number,b:BuildingTools):void {
    const rs=edges(terrace),area=Math.abs(terrace.reduce((s,p,i)=>{const q=terrace[(i+1)%terrace.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;
    for(const e of rs){
     if(e.len<2||e.len>22||outer([(e.a[0]+e.q[0])/2,(e.a[1]+e.q[1])/2]))continue;
+    // no rail along the wall of the storey above, only where the terrace ends in the air
+    const mid=[(e.a[0]+e.q[0])/2,(e.a[1]+e.q[1])/2];if(source.layers[index+1]?.polygons.some(poly=>poly.some(r=>r.some((p,i)=>distance(mid,p,r[(i+1)%r.length])<.15))))continue;
     for(const [start,end]of railSpans(e.a,e.q,l.top+.06,l.top+.94)){
      const length=e.len*(end-start);if(length<.03)continue;
      const t=(start+end)/2,x=e.a[0]+e.dx*t,z=e.a[1]+e.dz*t;
