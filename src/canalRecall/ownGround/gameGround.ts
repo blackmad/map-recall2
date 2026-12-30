@@ -1398,7 +1398,10 @@ export class OwnGround {
   private pacePrepareMainOn(): boolean {
     const g = globalThis as { __canalRecallPacePrepareMain?: boolean; location?: { search?: string } };
     if (typeof g.__canalRecallPacePrepareMain === 'boolean') return g.__canalRecallPacePrepareMain;
-    return !/[?&]pacePrepareMain=(0|false|off)\b/.test(g.location?.search ?? '');
+    const q = g.location?.search ?? '';
+    if (/[?&]pacePrepareMain=(0|false|off)\b/.test(q)) return false;
+    if (/[?&]pacePrepareMain=(1|true|on)\b/.test(q)) return true;
+    return this.opts.detail === 'touch';
   }
 
   private prepareMain(key: string): void {
