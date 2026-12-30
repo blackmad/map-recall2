@@ -14,14 +14,6 @@ const HAM = ['#9c4a34', '#b4583c', '#8a3c2c'].map(gl), SALAMI = ['#8f2f28', '#a8
 /** What each bin holds: almonds, pistachios, cashews, apricots, hazelnuts, cranberries, walnuts, raisins. */
 const NUTS = [['#a8683a', '#8f5630', '#b97a48'], ['#a8b465', '#c8b88a', '#8f9f4e'], ['#ecd9ae', '#e0c892', '#f3e4c2'], ['#e8923a', '#d97e2c', '#f0a850'], ['#8a5230', '#a06a3c', '#75431f'], ['#a8283a', '#8c1f30', '#bf3a48'], ['#c09460', '#a87c4a', '#d2ac78'], ['#4a2c2a', '#5e3a34', '#38201f']].map(p => p.map(gl));
 
-/** Something hung by its string from (x, y, top): a leg of ham, a salami, a string of sausages. */
-function hanging(m: KitMesh, kind: 'ham' | 'salami' | 'links', x: number, y: number, top: number, i: number): void {
-  if (m.lod < 2) m.tube([[x, y, top], [x, y, top - 0.08]], 0.006, TWINE, { seg: 3 });
-  const z = top - 0.07;
-  if (kind === 'ham') { m.lathe(x, y, [[0.012, z - 0.5], [0.075, z - 0.47], [0.115, z - 0.36], [0.105, z - 0.24], [0.055, z - 0.12], [0.032, z - 0.05], [0.036, z]], HAM[i % 3], { seg: [14, 8, 5][m.lod] }); if (m.lod === 0) { for (const k of [0.4, 0.26]) m.lathe(x, y, [[0.114 - (k < 0.3 ? 0.006 : 0), z - k - 0.006], [0.114 - (k < 0.3 ? 0.006 : 0), z - k + 0.006]], TWINE, { seg: 14 }); m.box(x - 0.035, x + 0.035, y + 0.09, y + 0.118, z - 0.36, z - 0.24, LABEL, { r: 0.004 }); } return; }
-  if (kind === 'salami') { m.tube([[x, y, z], [x, y, z - 0.03], [x, y, z - 0.38], [x, y, z - 0.42]], [0.012, 0.043, 0.043, 0.012], SALAMI[i % 3], { caps: true, seg: [10, 7, 4][m.lod] }); if (m.lod === 0) for (let k = 0; k < 5; k++) m.lathe(x, y, [[0.0445, z - 0.07 - k * 0.07], [0.0445, z - 0.062 - k * 0.07]], TWINE, { seg: 10 }); return; }
-  for (let k = 0, n = m.lod === 2 ? 2 : 5; k < n; k++) m.ball(x, y, z - 0.05 - k * 0.42 / n, m.lod === 2 ? 0.07 : 0.036, SALAMI[1], { sz: 1.45 });
-}
 /** A whole fish lying along x, its nose to -x (or +x), belly pale. */
 function fish(m: KitMesh, x: number, y: number, z: number, l: number, back: Paint, belly: Paint, dir = 1): void {
   const p = (t: number, dy = 0, dz = 0): V3 => [x + dir * t * l, y + dy, z + dz], r = l * 0.13;
@@ -45,13 +37,16 @@ function bin(m: KitMesh, x0: number, x1: number, y0: number, y1: number, z: numb
 }
 
 export const LARDER: Module[] = [
-  mod('window-meat', 'window', 1.6, 0.6, 1.4, lod => {
-    const m = new KitMesh(lod); for (const x of [-0.74, 0.74]) m.tube([[x, 0.2, 0], [x, 0.2, 1.36]], 0.014, STEEL, { seg: 5 }); m.tube([[-0.76, 0.2, 1.34], [0.76, 0.2, 1.34]], 0.014, STEEL, { seg: 5, caps: true });
-    for (const [i, k] of (['ham', 'salami', 'links', 'salami', 'ham', 'links', 'salami', 'ham'] as const).entries()) hanging(m, k, -0.63 + i * 0.18, 0.2, 1.33, i);
-    // A marble slab with the cuts: chops with their rim of fat, a tied roast, parsley between.
-    m.box(-0.78, 0.78, 0.04, 0.58, 0, 0.14, CHINA, { r: 0.012, skip: '-z', step: 0.3 });
-    for (let i = 0; i < 4; i++) { const x = -0.57 + i * 0.38; if (i % 2) { m.tube([[x - 0.13, 0.34, 0.225], [x - 0.1, 0.34, 0.225], [x + 0.1, 0.34, 0.225], [x + 0.13, 0.34, 0.225]], [0.045, 0.08, 0.08, 0.045], CUT, { caps: true, seg: [12, 7, 5][lod] }); if (lod < 2) for (const k of [-0.07, 0, 0.07]) m.tube([[x + k - 0.005, 0.34, 0.225], [x + k + 0.005, 0.34, 0.225]], 0.0835, TWINE, { seg: [12, 7, 5][lod] }); } else for (let k = 0; k < (lod === 2 ? 1 : 3); k++) { const y = 0.2 + k * 0.13; m.box(x - 0.13, x + 0.13, y, y + 0.1, 0.14 + k * 0.004, 0.185, CUT, { r: lod ? 0 : 0.016 }); if (lod < 2) { m.box(x - 0.132, x + 0.132, y - 0.004, y + 0.022, 0.142, 0.188, FAT, { r: lod ? 0 : 0.01 }); if (!lod) m.ball(x + 0.07, y + 0.06, 0.186, 0.018, BONE, { sz: 0.3 }); } } }
-    if (lod < 2) for (const x of [-0.38, 0, 0.38]) for (let k = 0; k < 6; k++) m.ball(x + (k % 2) * 0.02 - 0.01, 0.16 + k * 0.075, 0.165, 0.03, LEAF, { sz: 0.8 }); return m;
+  mod('window-meat', 'window', 1.6, 0.6, 0.6, lod => {
+    // A cooled tray behind the glass: white enamel, the cuts on steel in rows, parsley between, a price card on each. Nothing hangs before the shop.
+    const m = new KitMesh(lod), RED = gl('#b8604f'), PORK = gl('#dba08e'), seg = [12, 7, 5][lod]; m.box(-0.79, 0.79, 0.02, 0.6, 0, 0.16, CHINA, { r: 0.014, skip: '-z', step: 0.3 }); m.box(-0.75, 0.75, 0.05, 0.56, 0.16, 0.17, STEEL);
+    for (let i = 0; i < 4; i++) { const x = -0.56 + i * 0.373;
+      if (i === 0) for (let k = 0; k < (lod === 2 ? 1 : 4); k++) { const y = 0.1 + k * 0.105; m.box(x - 0.12, x + 0.12, y, y + 0.09, 0.17, 0.2, PORK, { r: lod ? 0 : 0.014 }); if (!lod) m.box(x - 0.122, x + 0.122, y - 0.002, y + 0.016, 0.172, 0.203, FAT, { r: 0.008 }); }
+      else if (i === 1) for (let k = 0; k < (lod === 2 ? 1 : 2); k++) { const y = 0.19 + k * 0.2; m.tube([[x - 0.13, y, 0.235], [x - 0.1, y, 0.235], [x + 0.1, y, 0.235], [x + 0.13, y, 0.235]], [0.035, 0.064, 0.064, 0.035], RED, { caps: true, seg }); if (lod < 2) for (const q of [-0.07, 0, 0.07]) m.tube([[x + q - 0.004, y, 0.235], [x + q + 0.004, y, 0.235]], 0.067, TWINE, { seg }); }
+      else if (i === 2) for (let k = 0; k < (lod === 2 ? 2 : 6); k++) m.tube([[x - 0.125 + k * (lod === 2 ? 0.16 : 0.05), 0.1, 0.19], [x - 0.12 + k * (lod === 2 ? 0.16 : 0.05), 0.5, 0.19]], 0.021, k % 2 ? gl('#b98068') : gl('#c08a72'), { caps: true });
+      else for (let k = 0; k < (lod === 2 ? 1 : 6); k++) m.lathe(x - 0.08 + (k % 2) * 0.15, 0.14 + (k >> 1) * 0.15, [[0.062, 0.17], [0.066, 0.185], [0.06, 0.2]], RED, { seg });
+      m.box(x - 0.045, x + 0.045, 0.565, 0.572, 0.17, 0.23, LABEL); if (lod < 2 && i < 3) for (let k = 0; k < 7; k++) m.ball(x + 0.187, 0.1 + k * 0.065, 0.182, 0.024, LEAF, { sz: 0.8 }); }
+    return m;
   }),
   mod('window-fish', 'window', 1.6, 0.6, 0.6, lod => {
     // A steel tray of crushed ice sloping to the street, the catch laid across it.

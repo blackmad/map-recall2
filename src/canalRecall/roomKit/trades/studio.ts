@@ -95,6 +95,15 @@ export const STUDIO: Module[] = [
     m.lathe(0.62, 0.38, Array.from({ length: lod === 2 ? 5 : 11 }, (_, k) => { const a = -Math.PI / 2 + k / (lod === 2 ? 4 : 10) * Math.PI; return [Math.max(0.001, Math.cos(a) * 0.13), 0.13 + Math.sin(a) * 0.13] as const; }), (_, k) => [ACC, WHITE, ACC2, WHITE][Math.floor(k / (seg / 6)) % 4], { seg }); return m;
   }),
   // ---- Warung
+  warung('window', 'window', 1.6, 0.6, 1.0, lod => {
+    // At the glass: a warm case of dishes in steel pans, spekkoek and a jar of kroepoek beside it, boxes ready to be filled.
+    const m = new KitMesh(lod), roll = dice(52), HOT = paint('#ffd9a0', { glow: true }), dishes = [['#b5482a', '#8f3420'], ['#d9a23a', '#e8c25a'], ['#4f7f35', '#6f9a45'], ['#6a3a22', '#824a2c'], ['#e8e0c8', '#f4eedd'], ['#d8702f', '#c4552a']].map(p => p.map(gl));
+    m.box(-0.78, 0.3, 0.06, 0.56, 0, 0.16, STEEL, { r: 0.01, skip: '-z' }); for (let i = 0; i < 6; i++) { const x = -0.62 + (i % 3) * 0.36, y = 0.19 + (i > 2 ? 0.24 : 0), z = i > 2 ? 0.17 : 0.23; m.box(x - 0.165, x + 0.165, y - 0.11, y + 0.11, 0.16, z + 0.03, STEEL); m.box(x - 0.152, x + 0.152, y - 0.098, y + 0.098, z + 0.03, z + 0.046, dishes[i][0], { skip: '-z' }); if (lod < 2) for (let k = 0; k < (lod ? 6 : 15); k++) m.ball(x - 0.13 + ((k * 7) % 15) * 0.0186, y - 0.075 + (k % 4) * 0.05, z + 0.046, lod ? 0.036 : 0.017 + roll() * 0.012, dishes[i][k % 3 ? 1 : 0], { sx: 1.35, sz: 0.55 }); }
+    m.box(-0.78, 0.3, 0.06, 0.42, 0.62, 0.65, STEEL, { r: 0.006 }); m.box(-0.74, 0.26, 0.34, 0.38, 0.608, 0.62, HOT); for (const x of [-0.775, 0.295]) m.box(x - 0.007, x + 0.007, 0.06, 0.54, 0.16, 0.62, PANE); if (lod < 2) for (const x of [-0.775, 0.295]) m.tube([[x, 0.55, 0.16], [x, 0.52, 0.42], [x, 0.41, 0.64]], 0.007, CHROME, { seg: 4 });
+    // Kroepoek in a tall jar, a stack of boxes, a layered cake.
+    m.lathe(0.46, 0.24, [[0.1, 0], [0.105, 0.3], [0.085, 0.34]], gl('#f3dcc0'), { seg: [14, 8, 5][lod] }); m.lathe(0.46, 0.24, [[0.09, 0.34], [0.09, 0.38]], ACC, { seg: [14, 8, 5][lod] }); if (!lod) for (let k = 0; k < 16; k++) m.ball(0.46 + Math.cos(k * 2.4) * 0.092, 0.24 + Math.abs(Math.sin(k * 2.4)) * 0.092, 0.04 + k * 0.017, 0.028, k % 3 ? gl('#fbeeda') : gl('#f0b8a0'), { sz: 0.6 });
+    for (let k = 0; k < 4; k++) m.box(0.6, 0.76, 0.14, 0.34, k * 0.075, 0.07 + k * 0.075, WHITE, { r: 0.004 }); for (let k = 0; k < (lod === 2 ? 1 : 5); k++) m.box(0.42, 0.7, 0.42, 0.52, k * 0.018, 0.018 + k * (lod === 2 ? 0 : 0.018), k % 2 ? gl('#8a5228') : gl('#e6b765')); return m;
+  }),
   warung('counter', 'floor', 2.5, 0.72, 1.5, lod => {
     // The glass case of a warung: bami, rice, sateh, roti, beans and egg in steel trays under the lamp.
     const m = new KitMesh(lod), roll = dice(67), DISH: Paint[][] = [['#d8a24a', '#c98a34', '#7a9a3a'], ['#f4efdf', '#ece4cc', '#f8f4ea'], ['#8a4a24', '#a85a2c', '#6a3418'], ['#e0b04a', '#c8782c', '#d89a3a'], ['#5a8a34', '#7aa444', '#c83a2a'], ['#c8402a', '#d85a34', '#a83022']].map(p => p.map(c => paint(c, { gloss: true })));

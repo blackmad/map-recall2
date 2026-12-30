@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Shop and home rooms after David's eleven notes (2026-12-30)
+
+David judged the rooms on 27 December; each note names what the room lacked, so each was answered with a thing and not with a colour.
+
+- **Homes** (`look/home*.ts`): beams are met by the ray (11 cm wide, 17 deep, underside and side) where they were stripes painted on the ceiling; the cat is one smooth outline; `Little canal houses` on the sill is now `Orchids`; the fountain is gone from the winter garden (cane couch, terracotta); `Bar` is now `Rooms en suite` (`homeSuite`: built-in cupboards, sliding doors, the back room beyond).
+- **Shops** (`roomKit/trades`, `plans.ts`, `density.ts`): butcher `food-coldcase-meat` and `food-wall-meat`; toko and warung `warung-window` (a hot case at the glass; the toko is a take-away with some shelves, not a grocery); hardware `diy-wall-iron` and `diy-wall-brooms`, no paint walls; chocolatier `food-wall-choc`; beauty salon `salon-window-low`, so that nothing stands before the massage table; three dark palettes for the coffeeshop; no checks in the döner bar.
+- **Cost:** the packs grew by about 0.4 MB together (diy 177 kB, warung 70, show 61, food 45, salon 41, larder 43 less). Triangles in one 6 m room: butcher 25,251 to 17,305, chocolatier 52,846 to 37,110, döner 24,073 to 19,928, jeweller 20,200 to 32,388, hardware 38,040 to 41,214. The home shader takes about 11 % longer to prepare on software graphics (9.8 to 10.8 s there, two runs each); not timed on a real graphics card. A shape repeated in a loop is written out by the compiler, so the orchid only tries its two nearest flowers.
+- **Quick look:** `node --import tsx scripts/home-rooms/sheet.ts <dir> grand:6:0.31:1,home:0` draws home rooms without the page or the game in about 15 s.
+
 ## Smoothness and smaller memory on the iPhone (2026-12-29)
 
 Measured on David's iPhone 16 Pro over Cloudflare Pages (`/phone-test`, paired before/after rides on the same build), and against the 2 GB page-process limit:
