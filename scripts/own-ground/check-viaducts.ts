@@ -146,7 +146,7 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.
   const regDecks = registeredRoadDecks(CROSSINGS, p => toLocal(p[0], p[1]), datum);
-  const MAX_BUILT_CELLS = 24;
+  const MAX_BUILT_CELLS = 12; // 24 took a shard past 8 GB in a 15 GB container (gate, 30 Dec)
   const built = new Map<string, { index: MeshIndex; cell: BuiltCell }>();
   const builtOf = async (key: string) => {
     const cached = built.get(key);
@@ -174,7 +174,7 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
   const topOf = (hits: { layer: GroundLayer; z: number }[], rail: boolean) => { const zs = hits.filter(h => (rail ? RAIL_LAYERS.has(h.layer) : ROAD_LAYERS.has(h.layer))).map(h => h.z); return zs.length ? Math.max(...zs) : null; };
   const lowOf = (hits: { layer: GroundLayer; z: number }[]) => { const zs = hits.filter(h => h.layer !== 'track').map(h => h.z); return zs.length ? Math.min(...zs) : null; };
 
-  // Visit records in spatial cell order so adjacent viaducts along the same motorway/rail corridor reuse the 24-cell
+  // Visit records in spatial cell order so adjacent viaducts along the same motorway/rail corridor reuse the 12-cell
   // BuiltCell + MeshIndex LRU, while returning results in the caller's exact `records` order.
   const ordered = records.map((r, index) => {
     const [lx, ly] = toLocal(r.at[0], r.at[1]);
