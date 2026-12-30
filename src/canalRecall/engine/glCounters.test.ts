@@ -185,3 +185,29 @@ test('decoded resident bytes count each texel at its internal format (lane R4-G 
   assert.equal(r.report().textureDecodedMB, 1.1);
   assert.deepEqual([texelBytes(0x8058), texelBytes(0x8229), texelBytes(0x822b), texelBytes(0x881a), texelBytes(undefined), texelBytes(0x1234)], [4, 1, 2, 8, 4, 4]);
 });
+
+test('WEBGL_multi_draw counts one multi-draw call and sums all sub-draw triangles', () => {
+  const { gl } = fakeGl();
+  let multiCalls = 0;
+  const multiExt: Record<string, any> = {
+    multiDrawElementsWEBGL: () => { multiCalls++; },
+    multiDrawArraysWEBGL: () => { multiCalls++; },
+  };
+  gl.getExtension = (name: string) => (name === 'WEBGL_multi_draw' ? multiExt : null);
+  let who = 'landmarks';
+  const c = new GlCounters({ drawOwner: () => who });
+  const undo = c.install(gl);
+  c.markWarm();
+  const ext = gl.getExtension('WEBGL_multi_draw');
+  // 3 sub-draws of 30, 60, 90 indices -> 10 + 20 + 30 = 60 triangles in 1 multi-draw call.
+  ext.multiDrawElementsWEBGL(4, new Int32Array([999, 30, 60, 90]), 1, 0x1405, new Int32Array([0, 0, 120, 360]), 1, 3);
+  c.endFrame();
+  const rep = c.report();
+  assert.equal(multiCalls, 1);
+  assert.deepEqual(rep.sinceWarm.draws, 1);
+  assert.deepEqual(rep.sinceWarm.triangles, 60);
+  assert.deepEqual(rep.byOwner, [{ owner: 'landmarks', draws: 1, triangles: 60 }]);
+  undo();
+  ext.multiDrawElementsWEBGL(4, new Int32Array([30]), 0, 0x1405, new Int32Array([0]), 0, 1);
+  assert.equal(c.total.draws, 1, 'undo restores multi-draw extension methods');
+});

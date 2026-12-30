@@ -109,3 +109,62 @@ test('buildPickBvhs stops at its budget and resumes', () => {
   assert.ok(calls >= 1);
   assert.equal(buildPickBvhs(root, 1, now), true);
 });
+
+test('onNearPage meshes remain pickable when their ancestor chain is visible, and stay unpickable under a hidden ancestor', () => {
+  const root = new THREE.Group();
+  const group = new THREE.Group();
+  root.add(group);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
+    -1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0,
+    2, -1, 0, 4, -1, 0, 4, 1, 0, 2, 1, 0,
+  ]), 3));
+  g.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7]);
+  const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
+  mesh.visible = false;
+  mesh.userData.onNearPage = true;
+  group.add(mesh);
+  root.updateMatrixWorld(true);
+
+  const ray0 = new THREE.Raycaster(new THREE.Vector3(0, 0, 5), new THREE.Vector3(0, 0, -1));
+  const ray1 = new THREE.Raycaster(new THREE.Vector3(3, 0, 5), new THREE.Vector3(0, 0, -1));
+
+  // Unbuilt fallback path: picks the hidden onNearPage mesh and marks unbuilt.count so idle BVH build is queued.
+  const unbuilt = { count: 0 };
+  const hitFallback = nearestVisibleHit(root, ray0, unbuilt);
+  assert.ok(hitFallback);
+  assert.equal(hitFallback!.object, mesh);
+  assert.equal(hitFallback!.distance, 5);
+  assert.equal(hitFallback!.faceIndex, 0);
+  assert.equal(unbuilt.count, 1);
+
+  // Built BVH path: picks both triangles / pand face indices identically.
+  assert.equal(buildPickBvhs(root, Infinity), true);
+  const unbuiltAfter = { count: 0 };
+  const hitBvh = nearestVisibleHit(root, ray1, unbuiltAfter);
+  assert.ok(hitBvh);
+  assert.equal(hitBvh!.object, mesh);
+  assert.equal(hitBvh!.distance, 5);
+  assert.equal(hitBvh!.faceIndex, 2);
+  assert.equal(unbuiltAfter.count, 0);
+
+  // Moving the parent while the leaf is hidden (simulating updateDrawnWorld skipping invisible leaves) refreshes matrixWorld on pick.
+  group.position.set(10, 0, 0);
+  group.updateMatrix();
+  group.matrixWorld.copy(group.matrix);
+  mesh.matrixWorldNeedsUpdate = true;
+  const movedRay = new THREE.Raycaster(new THREE.Vector3(13, 0, 5), new THREE.Vector3(0, 0, -1));
+  const hitMoved = nearestVisibleHit(root, movedRay);
+  assert.ok(hitMoved);
+  assert.equal(hitMoved!.object, mesh);
+  assert.equal(hitMoved!.faceIndex, 2);
+
+  // Hiding an ancestor hides the onNearPage descendant from picking.
+  group.visible = false;
+  assert.equal(nearestVisibleHit(root, movedRay), null);
+  group.visible = true;
+
+  // Taking onNearPage off while visible=false makes it unpickable like a normal hidden mesh.
+  mesh.userData.onNearPage = false;
+  assert.equal(nearestVisibleHit(root, movedRay), null);
+});

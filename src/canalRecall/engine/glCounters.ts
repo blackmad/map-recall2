@@ -330,6 +330,19 @@ const DRAWS: Record<string, (a: any[]) => number> = {
   drawElementsInstanced: a => trianglesOf(a[0], a[1], a[4]),
   drawRangeElements: a => trianglesOf(a[0], a[3]),
 };
+function multiDrawTriangles(mode: number, countsList: ArrayLike<number>, countsOffset: number, drawcount: number, instanceCountsList?: ArrayLike<number>, instanceCountsOffset = 0): number {
+  let sum = 0;
+  for (let i = 0; i < drawcount; i++) {
+    sum += trianglesOf(mode, countsList[countsOffset + i] ?? 0, instanceCountsList ? (instanceCountsList[instanceCountsOffset + i] ?? 0) : 1);
+  }
+  return sum;
+}
+const MULTI_DRAWS: Record<string, (a: any[]) => number> = {
+  multiDrawArraysWEBGL: a => multiDrawTriangles(a[0], a[3], a[4], a[5]),
+  multiDrawElementsWEBGL: a => multiDrawTriangles(a[0], a[1], a[2], a[6]),
+  multiDrawArraysInstancedWEBGL: a => multiDrawTriangles(a[0], a[3], a[4], a[7], a[5], a[6]),
+  multiDrawElementsInstancedWEBGL: a => multiDrawTriangles(a[0], a[1], a[2], a[8], a[6], a[7]),
+};
 const TEXTURES = ['texImage2D', 'texSubImage2D', 'texImage3D', 'texSubImage3D', 'compressedTexImage2D', 'compressedTexSubImage2D', 'compressedTexImage3D', 'compressedTexSubImage3D'];
 const BUFFERS = ['bufferData', 'bufferSubData'];
 
@@ -372,6 +385,28 @@ export class GlCounters {
       undo.push(() => { if (had) gl[fn] = original; else delete gl[fn]; });
     };
     for (const [fn, tris] of Object.entries(DRAWS)) wrap(fn, a => this.draw(tris(a)));
+    if (typeof gl.getExtension === 'function') {
+      const wrapMultiDrawExt = (ext: Record<string, any> | null | undefined) => {
+        if (!ext || ext.__glCountersWrapped) return;
+        ext.__glCountersWrapped = true;
+        undo.push(() => { delete ext.__glCountersWrapped; });
+        for (const [fn, tris] of Object.entries(MULTI_DRAWS)) {
+          const orig = ext[fn];
+          if (typeof orig !== 'function') continue;
+          const had = Object.prototype.hasOwnProperty.call(ext, fn);
+          ext[fn] = (...args: any[]) => { this.draw(tris(args)); return orig.apply(ext, args); };
+          undo.push(() => { if (had) ext[fn] = orig; else delete ext[fn]; });
+        }
+      };
+      try { wrapMultiDrawExt(gl.getExtension('WEBGL_multi_draw')); } catch { /* ignore */ }
+      wrap('getExtension', () => {});
+      const wrappedGetExt = gl.getExtension;
+      gl.getExtension = function (this: unknown, name: string, ...rest: any[]) {
+        const ext = wrappedGetExt.call(this, name, ...rest);
+        if (name === 'WEBGL_multi_draw') wrapMultiDrawExt(ext);
+        return ext;
+      };
+    }
     for (const fn of TEXTURES) wrap(fn, a => this.upload(fn, textureBytes(a)));
     for (const fn of BUFFERS) wrap(fn, a => this.upload(fn, bufferBytes(fn, a)));
     wrap('compileShader', () => this.program('compile', 'compileShader'));

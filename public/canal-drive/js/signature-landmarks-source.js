@@ -56,6 +56,7 @@ import { inTurns } from '../../../src/canalRecall/landmarks/arrivalTurns.ts';
 import { drapeFoot, prepareFoot, prepareFootSteps, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
 import { preparePanes, preparePanesSteps } from '../../../src/canalRecall/landmarks/modelPanes.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial, mergeSiblingsByMaterialSteps } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
+import { NearPages, nearKeyOf } from '../../../src/canalRecall/landmarks/nearPages.ts';
 import { LandmarkSpatialIndex } from '../../../src/canalRecall/landmarks/landmarkSpatialIndex.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
@@ -398,8 +399,12 @@ export class SignatureLandmarks {
       // Models whose vertex arrays were freed after upload (_releaseVertexData) cannot be uploaded again: drop them
       // before the restored renderer draws, and load them afresh below.
       onContextRestored: () => {
+        // The near pages' own copies are gone too; their models still hold the arrays and are laid down afresh.
+        for (const e of this._entries || []) { for (const { mesh } of e.near || []) { mesh.userData.onNearPage = false; mesh.visible = true; } e.near = null; }
+        this._nearPages?.dispose(); this._nearPages = null;
         this._dropEntries(new Set((this._entries || []).filter(e => hasReleasedVertexData(e.imported) || hasReleasedVertexData(e.spare)).map(e => e.spec.id)));
-        this._rebuildShadowStandIns(); this._failed.clear(); this._applyBasemapFilter(); this._requestModels();
+        this._rebuildShadowStandIns(); if (this._nearOn()) for (const e of this._entries || []) this._syncNear(e);
+        this._failed.clear(); this._applyBasemapFilter(); this._requestModels();
       },
       beforeRender: ctx => {
         if (this._removed || !this.enabled) return false;
@@ -418,6 +423,7 @@ export class SignatureLandmarks {
           const show = this._nearby(entry.spec, entry.placement.anchor, ctx.bounds()) && this.canShowModel(entry.spec);
           entry.holder.visible = show;
           if (entry.batched) for (const id of entry.batchIds) this._batch.setVisible(id, show);
+          if (entry.near) for (const { id } of entry.near) this._nearPages.setVisible(id, show);
           if (this._apertureBatch?.has(entry.spec.id)) this._apertureBatch.setVisible(entry.spec.id, show && entry.level === 'full');
           // Picking: world-space ray, against matrixWorld (which now includes the frame).
           entry.pickProjection = show ? ctx.clipFromWorld : null;
@@ -449,6 +455,7 @@ export class SignatureLandmarks {
     this._levelFades?.flush();
     for (const entry of this._entries) { entry.holder?.parent?.remove(entry.holder); this._modelPlants?.drop(entry.plants); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
     this._batch?.dispose(); this._batch = null;
+    this._nearPages?.dispose(); this._nearPages = null;
     this._apertureBatch?.dispose(); this._apertureBatch = null;
     this._entries = [];
     this.shown.clear();
@@ -712,6 +719,7 @@ export class SignatureLandmarks {
     }
     const bias = this._currentDepthBias();
     this._batch?.setDepthBias(bias);
+    this._nearPages?.setDepthBias(bias);
     for (const entry of this._entries || []) this._biasEntry(entry, bias);
     // Hosts also draw ordinary shells/roofs outside the basemap. Notify on
     // disable, rollback and removal as well as successful insertion, so an
@@ -1501,7 +1509,7 @@ export class SignatureLandmarks {
         for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
       }
     });
-    for (const geometry of geometries) geometry.dispose();
+    for (const geometry of geometries) { this._nearPages?.forget(geometry); geometry.dispose(); }
     for (const texture of textures) texture.dispose();
     for (const material of materials) material.dispose();
   }
@@ -1575,7 +1583,7 @@ export class SignatureLandmarks {
       toMercator.copy(entry.holder.matrix).multiply(entry.group.matrix).multiply(inverse).multiply(o.matrixWorld);
       const before = o.geometry.attributes.foot.version;
       drapeFoot(THREE, o.geometry, toMercator, entry.units, ground);
-      if (o.geometry.attributes.foot.version !== before) changed = true;
+      if (o.geometry.attributes.foot.version !== before) { changed = true; this._nearPages?.touchGeometry(o.geometry, 'foot'); }
     });
     return changed;
   }
@@ -1597,6 +1605,7 @@ export class SignatureLandmarks {
     } else entry.holder.matrix.makeTranslation(0, 0, base * entry.units).multiply(entry.transform);
     entry.holder.matrixWorldNeedsUpdate = true;
     if (entry.batched) entry.batched.forEach((mesh, i) => this._batch.setMatrix(entry.batchIds[i], this._batchMatrix(entry, mesh)));
+    for (const { id, mesh } of entry.near || []) this._nearPages.setMatrix(id, this._batchMatrix(entry, mesh));
     if (this._apertureBatch?.has(entry.spec.id) && entry.group && entry.imported) {
       this._apertureBatch.setMatrix(entry.spec.id, new THREE.Matrix4().copy(entry.holder.matrix).multiply(entry.group.matrix).multiply(entry.imported.matrix));
     }
@@ -2123,7 +2132,10 @@ export class SignatureLandmarks {
     if (spec.sceneFactory && urlParams(window.location?.search ?? '').get('buildingTypeShapes') === '1') return;
     // Touch screens let positions and indices go too (`?landmarkShapes=1` keeps them; vertexReadBack.ts).
     this._releaseShapes ??= !!window.matchMedia?.('(pointer: coarse)')?.matches && urlParams(window.location?.search ?? '').get('landmarkShapes') !== '1';
-    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges, this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
+    // What goes on a near page keeps its arrays: they become the page's own (nearPages.ts).
+    const paged = new Set();
+    if (this._nearOn() && !spec.sceneFactory) level?.traverse?.(o => { if (o.isMesh && nearKeyOf(o, level, false) && this._near(spec).fits(o.geometry)) paged.add(o.geometry); });
+    releaseVertexDataOnUpload(level, geometry => !!geometry.userData?.pandRanges || paged.has(geometry), this._releaseShapes && this.sharedFrame ? () => this.sharedFrame.renderer?.getContext?.() ?? null : null);
   }
 
   /** Whether this spec has a lod1 sibling the loader may use. */
@@ -2515,11 +2527,71 @@ export class SignatureLandmarks {
     return this._batch;
   }
 
+  /** `?landmarkNearBatch=1`: full and lod1 models near each other are drawn together (landmarks/nearPages.ts). */
+  _nearOn() {
+    return this._nearFlag ??= !!this.sharedFrame && cityLookEnabled() && flagOn('landmarkNearBatch', false);
+  }
+
+  _near(spec) {
+    if (this._nearPages) return this._nearPages;
+    const anchor = spec.surveyed?.anchor || spec.footprint?.centre, at = this.maplibregl.MercatorCoordinate.fromLngLat(anchor, 0);
+    this._nearKinds = new Map();
+    this._nearPages = new NearPages(THREE, {
+      parent: this._sharedRoot,
+      origin: [at.x, at.y, 0],
+      // A computer has room for pages that hold dozens of models; a phone gets small ones, and few.
+      ...(window.matchMedia?.('(pointer: coarse)')?.matches ? {} : { pageVertices: 262_144, pageIndices: 524_288, pageModels: 128 }),
+      material: key => batchingMaterial(THREE, this._nearKinds.get(key).material),
+      configure: (mesh, key) => {
+        const kind = this._nearKinds.get(key);
+        mesh.castShadow = kind.castShadow; mesh.receiveShadow = kind.receiveShadow; mesh.renderOrder = kind.renderOrder;
+        this.sharedFrame.compileAsync?.(mesh);
+      },
+    });
+    this._nearPages.setDepthBias(this._currentDepthBias());
+    return this._nearPages;
+  }
+
+  /** What `?landmarkNearBatch=1` holds, for the performance probes. */
+  nearStats() { return this._nearPages?.stats() ?? null; }
+
+  /** Puts a full or lod1 model's plain meshes on the near pages, or lets them draw themselves (`_syncBatch` says when). */
+  _syncNear(entry) {
+    const spec = entry.spec, level = entry.imported, shadows = this.sharedFrame?.shadowsEnabled?.() ?? false;
+    const want = this._nearOn() && (entry.level === 'full' || entry.level === 'lod1') && !this._levelFades?.has(entry) && !this._isLit(entry)
+      && (!entry.highlightState || entry.highlightState === 'plain') && !entry.placement.mirror && !spec.sharedModel && !spec.sceneFactory && !spec.chunkPands
+      // Until its shadow stand-in is there a model's own meshes cast: one change of page fewer.
+      && !(shadows && level?.userData?.[SHADOW_STAND_IN_PENDING]);
+    const found = [];
+    if (want) {
+      let n = 0;
+      level.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        const id = `${spec.id}@${entry.level}#${n++}`, kind = nearKeyOf(mesh, level, shadows);
+        if (!kind) return;
+        const matrix = this._batchMatrix(entry, mesh);
+        if (!(matrix.determinant() < 0)) return; // Mercator mirrors every unmirrored model; the page mirrors it back
+        const pages = this._near(spec);
+        this._nearKinds.set(kind.key, kind);
+        if (pages.add(id, kind.key, mesh.geometry, matrix)) found.push({ id, mesh });
+      });
+    }
+    for (const { id, mesh } of entry.near || []) if (!found.some(f => f.mesh === mesh)) { this._nearPages?.setVisible(id, false); mesh.userData.onNearPage = false; mesh.visible = true; }
+    for (const { id, mesh } of found) {
+      this._nearPages.setVisible(id, entry.holder.visible);
+      if (mesh.userData.onNearPage) continue;
+      mesh.userData.onNearPage = true; mesh.visible = false;
+      mesh.geometry.dispose(); // its own copy on the graphics card, if it drew itself before
+    }
+    entry.near = found.length ? found : null;
+  }
+
   /**
    * Puts a model drawn at lod2 into the batch, a batch entry per mesh (its own meshes are hidden; inspectAtScreen
    * picks them all the same), or takes it out: another level, a lit landmark, a mirrored placement, or `?landmarkBatch=0`.
    */
   _syncBatch(entry) {
+    if (this._nearOn()) this._syncNear(entry);
     // Mid-dissolve both levels draw their own meshes (the batch has no dissolve); the batch takes it at the end.
     if (this._levelFades?.has(entry)) { this._unbatch(entry); return; }
     const meshes = this._lod2Meshes(entry);
@@ -2783,6 +2855,7 @@ export class SignatureLandmarks {
     standIn.object.matrixWorldNeedsUpdate = true;
     entry.holder.add(standIn.object);
     entry.standIn = standIn;
+    if (this._nearOn() && this.shown?.has(entry.spec.id)) this._syncNear(entry);
   }
 
   /** After a context restore: stand-in buffers were freed from the CPU on upload, so build them again from their sources. */
