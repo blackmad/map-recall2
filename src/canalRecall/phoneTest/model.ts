@@ -26,6 +26,8 @@ export const VARIANTS: readonly Variant[] = [
   { id: 'shops', name: 'With shop interiors', flags: { roomKit: '1' }, needs: 'roomKit' },
   { id: 'homes', name: 'With living rooms', flags: { windowSdf: '1', homeRooms: '1' }, needs: 'homeRooms' },
   { id: 'birds', name: 'With birds', flags: { cityLife: 'birds' }, needs: 'city-life-v1' },
+  // The models' own Cloudflare project (modelHost.ts): goes on for everyone when this ride loads no slower than the first.
+  { id: 'models', name: 'With models from their own address', flags: { modelHost: '1' }, needs: 'modelHost' },
 ];
 
 /**
