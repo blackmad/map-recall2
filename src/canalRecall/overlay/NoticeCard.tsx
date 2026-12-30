@@ -38,10 +38,12 @@ export function NoticeCard({ model, onOpen, onClose, onAction }: {
   // Pulled up, the card opens as it does for More; the click that ends the pull must not open it again.
   const pull = useRef<number | null>(null);
   const canOpen = opens && !!model.more;
+  // Two lines and nothing else (an address without a story): the card is only as tall as they are.
+  const bare = opens && !model.more && !model.action && !model.picture && !model.photoUrl;
   return (
     <section
       id="notice-card"
-      className={`ui-card notice-card ${model.kind}${model.inline ? ' inline' : ''}${canOpen ? ' opens' : ''}${model.picture ? ' pictured' : ''}`}
+      className={`ui-card notice-card ${model.kind}${model.inline ? ' inline' : ''}${canOpen ? ' opens' : ''}${model.picture ? ' pictured' : ''}${bare ? ' bare' : ''}`}
       style={{ left, bottom, ...(opens ? { width: maxWidth } : { maxWidth }), opacity: model.opacity,
         // The words get the room the picture leaves: a tower is narrower than a block.
         ...(picture ? { paddingRight: Math.max(52, parseFloat(picture.width) + 16) } : {}) }}

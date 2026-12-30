@@ -1,13 +1,5 @@
 "use strict";
 (() => {
-  // src/canalRecall/buildingFacts.ts
-  var NOTHING_KNOWN = {
-    anonymous: "This building has no name or date in the map data.",
-    named: "The map data has no date for this building.",
-    place: "A mapped place; the map data has no date for its building."
-  };
-  var NOTHING_KNOWN_SET = new Set(Object.values(NOTHING_KNOWN));
-
   // src/canalRecall/blockBuilding/compose.ts
   var SHEET_PITCH = 0.045;
 

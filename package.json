@@ -216,6 +216,7 @@
     "test:own-pois": "tsx scripts/check-own-pois.ts",
     "test:building-facts": "tsx scripts/check-building-facts.mts",
     "build:building-facts": "tsx scripts/build-building-facts.ts",
+    "build:building-addresses": "tsx scripts/build-building-addresses.ts",
     "audit:wikipedia-buildings": "tsx scripts/audit-wikipedia-building-articles.ts",
     "build:building-articles": "tsx scripts/build-building-articles.ts",
     "drop:wrong-building-articles": "tsx scripts/drop-wrong-building-articles.ts",

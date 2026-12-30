@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUILDING_TYPES, NOTHING_KNOWN, describeBuilding, saysNothingKnown } from './buildingFacts';
+import { describeBuilding, noStory, saysNothingKnown } from './buildingCard';
+import { BUILDING_TYPES } from './buildingFacts';
 import { registerLineUnderArticle } from './buildingArticles';
 import { ClickPoiIndex, type ClickPoiRow } from './clickPoiInfo';
 import { placeKindLabel, withArticle } from './placeKind';
@@ -12,66 +13,74 @@ const GURDWARA = 'Shri Guru Nanak Gurdwara Sahib';
 const gurdwaraRow: ClickPoiRow = ['n2628741158', GURDWARA, 4.8490109, 52.3907677, 'worship', 'a Sikh gurdwara', 'Schakelstraat 21', '', ''];
 const warehouse = BUILDING_TYPES.indexOf('warehouse');
 
-test('a pand with its own name keeps it and its register line', () => {
-  assert.deepEqual(describeBuilding([1720, warehouse, 0], null, 'De Zon'), {
-    name: 'De Zon', detail: 'A warehouse, built in 1720, in the eighteenth century.',
-  });
+const NOTHING = 'No story here yet.';
+
+// David, 2026-12-30: "the 'built in XXXX' building facts are so bad".
+test('a year, a height or both are never a card', () => {
+  for (const row of [[1665, -1, 0], [1887, -1, 0], [1995, BUILDING_TYPES.indexOf('retail'), 0]] as const) {
+    assert.deepEqual(describeBuilding([...row], '', null, 'Prinsengracht 263'), { name: 'Prinsengracht 263', detail: NOTHING });
+    assert.deepEqual(describeBuilding([...row]), { name: 'This building', detail: NOTHING });
+  }
+  assert.deepEqual(describeBuilding(null), { name: 'This building', detail: NOTHING });
 });
 
-test('a pand with a name and nothing else does not deny its name', () => {
-  assert.deepEqual(describeBuilding(null, null, 'De Zon'), { name: 'De Zon', detail: NOTHING_KNOWN.named });
+test('a pand with its own name keeps it, over its address', () => {
+  assert.deepEqual(describeBuilding([1720, warehouse, 0], 'De Zon', null, 'Singel 2'), { name: 'De Zon', detail: 'A warehouse.' });
+  assert.deepEqual(describeBuilding(null, 'De Zon'), { name: 'De Zon', detail: NOTHING });
 });
 
 test('a nameless pand with a named, kinded POI says what the place is', () => {
   const place = { name: GURDWARA, kind: 'a Sikh gurdwara', address: 'Schakelstraat 21' };
-  assert.deepEqual(describeBuilding(null, undefined, '', place), { name: GURDWARA, detail: 'A Sikh gurdwara at Schakelstraat 21.' });
-  // The register's year and the height follow the place.
-  assert.deepEqual(describeBuilding([1968, -1, 0], 9, '', place), {
-    name: GURDWARA,
-    detail: 'A Sikh gurdwara at Schakelstraat 21. Built in 1968, in the post-war decades. About 9 m tall, some 3 storeys.',
-  });
-  // The register's architect too.
-  assert.equal(describeBuilding([0, -1, 2, { a: 'A. Boeken' }], null, '', { name: GURDWARA, kind: 'a Sikh gurdwara' }).detail,
+  assert.deepEqual(describeBuilding([1968, -1, 0], '', place, 'Schakelstraat 21'), { name: GURDWARA, detail: 'A Sikh gurdwara at Schakelstraat 21.' });
+  // The register's architect follows the place.
+  assert.equal(describeBuilding([0, -1, 2, { a: 'A. Boeken' }], '', { name: GURDWARA, kind: 'a Sikh gurdwara' }).detail,
     'A Sikh gurdwara. Designed by A. Boeken. A national monument (rijksmonument).');
 });
 
-test('a nameless pand with a named POI of no kind says it is a mapped place', () => {
-  assert.deepEqual(describeBuilding(null, undefined, '', { name: 'Het Salon' }), { name: 'Het Salon', detail: NOTHING_KNOWN.place });
-  assert.deepEqual(describeBuilding(null, undefined, '', { name: 'Het Salon', address: 'Condensatorweg 54' }),
+test('a nameless pand with a named POI of no kind', () => {
+  assert.deepEqual(describeBuilding([1990, -1, 0], '', { name: 'Het Salon' }), { name: 'Het Salon', detail: NOTHING });
+  assert.deepEqual(describeBuilding(null, '', { name: 'Het Salon', address: 'Condensatorweg 54' }),
     { name: 'Het Salon', detail: 'A mapped place at Condensatorweg 54.' });
-  assert.equal(describeBuilding([1990, -1, 0], null, '', { name: 'Het Salon' }).detail, 'Built in 1990, in the late twentieth century.');
-});
-
-test('a nameless pand with no POI keeps the no-name sentence', () => {
-  assert.deepEqual(describeBuilding(null, null), { name: 'No building details', detail: NOTHING_KNOWN.anonymous });
-  assert.deepEqual(describeBuilding(null, null, '', null), { name: 'No building details', detail: 'This building has no name or date in the map data.' });
-  assert.equal(describeBuilding([1665, -1, 0], 13).name, 'Built 1665');
 });
 
 test('a POI named like the pand is not repeated; a different POI is named', () => {
-  const same = describeBuilding([1720, warehouse, 0], null, 'De Zon', { name: 'de zon', kind: 'a café' });
-  assert.equal(same.name, 'De Zon');
-  assert.equal(same.detail, 'A café. A warehouse, built in 1720, in the eighteenth century.');
-  assert.equal(same.detail.match(/De Zon/gi), null, 'the name is in the title only');
-  const other = describeBuilding([1720, warehouse, 0], null, 'De Zon', { name: 'Café Kobalt', kind: 'a café', address: 'Singel 2' });
-  assert.equal(other.detail, 'Café Kobalt is a café at Singel 2. A warehouse, built in 1720, in the eighteenth century.');
-  // A type-only building names the place, not "A warehouse." twice over.
-  assert.equal(describeBuilding([0, warehouse, 0], null, '', { name: 'Loods 6', kind: 'a gallery' }).detail, 'A gallery.');
+  assert.deepEqual(describeBuilding([1720, warehouse, 0], 'De Zon', { name: 'de zon', kind: 'a café' }), { name: 'De Zon', detail: 'A café.' });
+  assert.equal(describeBuilding([1720, warehouse, 0], 'De Zon', { name: 'Café Kobalt', kind: 'a café', address: 'Singel 2' }).detail,
+    'Café Kobalt is a café at Singel 2.');
 });
 
-test('a monument card with no place is unchanged', () => {
-  assert.deepEqual(describeBuilding([1933, -1, 3, { n: 'Apollohal', a: 'A. Boeken', y: '1933–1935', f: 6 }], 12), {
+test('a monument tells its architect, with the monument register\'s years', () => {
+  assert.deepEqual(describeBuilding([1933, -1, 3, { n: 'Apollohal', a: 'A. Boeken', y: '1933–1935', f: 6 }]), {
     name: 'Apollohal',
-    detail: 'Built in 1933–1935, in the early twentieth century, designed by A. Boeken. A municipal monument. Originally built for hospitality, sport and recreation. About 12 m tall, some 4 storeys.',
+    detail: 'Designed by A. Boeken, 1933–1935. A municipal monument. Originally built for hospitality, sport and recreation.',
   });
+  // Its years alone are a bare year like any other.
+  assert.equal(describeBuilding([1880, -1, 2, { y: '1665', f: 0 }]).detail, 'A national monument (rijksmonument).');
 });
 
-test('the nothing-known bodies are not register lines under an article', () => {
-  for (const body of Object.values(NOTHING_KNOWN)) {
-    assert(saysNothingKnown(body));
-    assert.equal(registerLineUnderArticle(body), '');
-  }
-  assert.equal(registerLineUnderArticle('Built in 1995, in the late twentieth century.'), 'Built in 1995, in the late twentieth century.');
+test('a card with nothing to tell adds no line under an article', () => {
+  assert(saysNothingKnown(noStory()));
+  assert.equal(registerLineUnderArticle(describeBuilding([1995, -1, 0]).detail), '');
+  assert.equal(registerLineUnderArticle('Designed by A. Boeken.'), 'Designed by A. Boeken.');
+});
+
+test('the address is held back while the ride may still ask for its street', async () => {
+  (globalThis as any).window ??= { CanalRecallGameModules: [] };
+  const { GameLandmarkRuntime } = await import('./game/landmarkRuntime');
+  const { GameShopRuntime } = await import('./game/shopRuntime');
+  const host: any = {
+    landmarks: [], vectorMap: {}, _landmarkNotice: null, _clickPoiInfo: null, _requestBuildingFacts: () => {},
+    _buildingFacts: { lookup: () => [1887, -1, 0], article: () => null, address: () => ({ street: 'Spuistraat', text: 'Spuistraat 12' }) },
+    _shownAddress: GameLandmarkRuntime.prototype._shownAddress, _streetHeld: GameShopRuntime.prototype._streetHeld,
+  };
+  const title = () => GameLandmarkRuntime.prototype._cardForClickedBuilding.call(host, { id: 'P1', name: '', lngLat: [4.9, 52.37], featureTarget: null })!.name;
+  assert.equal(title(), 'This building', 'a street the rider has not been told');
+  host._mapLabelNames = new Set(['Spuistraat']);
+  assert.equal(title(), 'Spuistraat 12', 'a street the map already names');
+  host.quizPromptName = 'Spuistraat';
+  assert.equal(title(), 'This building', 'the street under question');
+  host.quizPromptName = ''; host._mapLabelNames = null; host.freeRide = true;
+  assert.equal(title(), 'Spuistraat 12', 'Free Ride asks nothing');
 });
 
 test('place kinds: religion and denomination, shop goods, articles', () => {
@@ -121,26 +130,21 @@ test('tapping the gurdwara label opens a card that says what it is', async () =>
   assert.equal(card.sourceUrl, 'https://www.openstreetmap.org/node/2628741158');
   // A label with no mapped row still does not say "no name".
   host._clickPoiInfo = new ClickPoiIndex({ version: 1, source: 'OSM', points: [] });
-  assert.equal(GameLandmarkRuntime.prototype._cardForClickedBuilding.call(host, label)!.detail, NOTHING_KNOWN.place);
+  assert.equal(GameLandmarkRuntime.prototype._cardForClickedBuilding.call(host, label)!.detail, NOTHING);
   // A label whose name would spoil a question stays untitled, as before.
   host.vectorMap._spoils = () => true;
   assert.deepEqual(
     (({ name, detail }) => ({ name, detail }))(GameLandmarkRuntime.prototype._cardForClickedBuilding.call(host, label)!),
-    { name: 'No building details', detail: NOTHING_KNOWN.anonymous });
+    { name: 'This building', detail: NOTHING });
   // A clicked facade (no `poi`) with no row is unchanged.
   host.vectorMap._spoils = () => false;
   const facade = GameLandmarkRuntime.prototype._cardForClickedBuilding.call(host, { id: 'P1', name: '', lngLat: [4.9, 52.37], featureTarget: null })!;
-  assert.equal(facade.detail, NOTHING_KNOWN.anonymous);
+  assert.equal(facade.detail, NOTHING);
   // A researched landmark owner still wins over everything (Hortus-like).
   host.landmarks = [{ id: 'hortus', name: 'Hortus Botanicus', detail: 'One of the oldest botanical gardens.', buildingIds: ['P9'] }];
   assert.equal(GameLandmarkRuntime.prototype._cardForClickedBuilding.call(host, { id: 'P9', name: '', lngLat: [4.9, 52.37], featureTarget: null })!.id, 'hortus');
 });
 
-test('a one-storey building says "one storey", not "some 1 storey" (gurdwara card 2026-11-09)', () => {
-  assert.equal(describeBuilding([1964, -1, 0], 4.79).detail, 'Built in 1964, in the post-war decades. About 5 m tall, one storey.');
-});
-
 test('a type starting with a vowel takes "an" (page check 2026-11-08: "A industrial building")', () => {
-  assert.equal(describeBuilding([1965, BUILDING_TYPES.indexOf('industrial'), 0], null).detail, 'An industrial building, built in 1965, in the post-war decades.');
-  assert.equal(describeBuilding([0, BUILDING_TYPES.indexOf('office'), 0], null, 'Kantoor').detail, 'An office building.');
+  assert.equal(describeBuilding([1965, BUILDING_TYPES.indexOf('industrial'), 0]).detail, 'An industrial building.');
 });
