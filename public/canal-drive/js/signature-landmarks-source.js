@@ -861,14 +861,16 @@ export class SignatureLandmarks {
     if (this.screenNearM === null || !anchor) return true;
     const distM = anchorDistanceM(anchor, centre) - this._radiusM(spec);
     let nearM = this.screenNearM;
-    if (margin <= LANDMARK_SCREEN_LOAD_MARGIN && nearM > 100 && flagOn('rearLandmarkCull')) {
+    if (nearM > 80 && flagOn('rearLandmarkCull')) {
       try {
         const b = typeof this.camera.bearing === 'function' ? this.camera.bearing() : NaN;
         if (Number.isFinite(b)) {
           const rad = b * Math.PI / 180, cosLat = Math.cos(centre.lat * Math.PI / 180);
           const dxM = (anchor[0] - centre.lng) * 111320 * cosLat, dyM = (anchor[1] - centre.lat) * 110574;
           const rawD = Math.hypot(dxM, dyM);
-          if (rawD > 1 && (dxM * Math.sin(rad) + dyM * Math.cos(rad)) / rawD < -0.25) nearM = 100;
+          if (rawD > 1 && (dxM * Math.sin(rad) + dyM * Math.cos(rad)) / rawD < (margin <= LANDMARK_SCREEN_LOAD_MARGIN ? -0.25 : -0.35)) {
+            nearM = Math.min(nearM, margin <= LANDMARK_SCREEN_LOAD_MARGIN ? 80 : 95);
+          }
         }
       } catch { /* keep full nearM */ }
     }
@@ -1559,7 +1561,7 @@ export class SignatureLandmarks {
    * prototype's rule). `fn(anchor, halfM)` → metres, undefined while that
    * relief is not resident; models wait at street level until it is.
    */
-  setGroundBase(fn, slope, front, street) {
+  setGroundBase(fn, slope, front, street, baseStamp) {
     // `street(lngLat)`: the drawn street at a point, for the darker foot of brick walls (footDrape.ts).
     this._streetHeight = street || null;
     this._groundBase = fn || null;
@@ -1567,6 +1569,8 @@ export class SignatureLandmarks {
     this._groundSlope = slope || null;
     // `front` {base(ring), foot(lngLat)}: a street chunk's pands on the street side's level, feet down to the relief.
     this._groundFront = front || null;
+    this._groundStamp = baseStamp || null;
+    for (const e of this._entries || []) e._baseStamp = null;
     this.refreshGroundBases();
   }
 
@@ -1606,7 +1610,16 @@ export class SignatureLandmarks {
   }
 
   _applyGroundBase(entry) {
+    const stampApi = this._groundStamp;
+    if (stampApi && entry._baseStamp && !entry.waitsForGround && entry.placement?.anchor && flagOn('landmarkBasesSkip')) {
+      const padM = Math.max(25, (entry.radiusMetres || 20) + 15);
+      if (!stampApi.changed(entry._baseStamp, entry.placement.anchor, padM)) {
+        entry._baseStamp = stampApi.take();
+        return false;
+      }
+    }
     const moved = this._standOnGround(entry), draped = this._drapeFoot(entry);
+    if (stampApi && !entry.waitsForGround) entry._baseStamp = stampApi.take();
     return moved || draped;
   }
 
@@ -2726,6 +2739,7 @@ export class SignatureLandmarks {
     this._releaseVertexData(entry.spec, incoming);
     entry.imported = incoming;
     entry.pickBox = null;
+    entry._baseStamp = null;
     // Three levels: a spare that is neither level of this swap would be dropped on the floor; free it.
     if (entry.spare && entry.spare !== incoming) this._disposeResources(entry.spare);
     entry.spare = outgoing; entry.spareLevel = entry.level;

@@ -288,8 +288,10 @@ export function sphereOnScreen(clipFromWorld: ArrayLike<number>, centre: readonl
 // beside the picture, and a model "in view" is never given back: a phone held 180 models (120 MB) under a budget of 24
 // (20 MB) with 69 of them on the screen, and gave back none.
 
-/** Models nearer than this stay whatever the heading, so a turn at a corner finds them there. */
-export const LANDMARK_SCREEN_NEAR_M = 250;
+/** Models nearer than this stay whatever the heading, so a turn at a corner finds them there (120 m covers the whole
+ *  intersection and half a block down cross streets without blindly pulling in 140+ invisible canal houses 250 m away on
+ *  parallel streets; `?touchLandmarkPopin=0` restores 250 m). */
+export const LANDMARK_SCREEN_NEAR_M = 120;
 /** How far past the screen's edge (in half screens) a model loads, and how far past it one already there is kept. */
 export const LANDMARK_SCREEN_LOAD_MARGIN = 0.35, LANDMARK_SCREEN_KEEP_MARGIN = 0.7;
 /** While models wait beside the screen, the request walk runs at most this often. */
@@ -306,7 +308,8 @@ export function landmarkScreenWalkMs(search: string): number {
 export function landmarkScreenNearM(search: string, coarsePointer: boolean): number | null {
   const m = /[?&]landmarkScreen=(\d+)/.exec(search);
   if (m) { const v = Number(m[1]); return v === 0 ? null : v === 1 ? LANDMARK_SCREEN_NEAR_M : v; }
-  return coarsePointer ? LANDMARK_SCREEN_NEAR_M : null;
+  if (!coarsePointer) return null;
+  return /[?&]touchLandmarkPopin=(0|false|off)\b/.test(search) ? 250 : LANDMARK_SCREEN_NEAR_M;
 }
 
 /** Under this radius on the screen, in CSS pixels, a model on touch stays the plain building; one that is held goes a fifth later. */

@@ -28,6 +28,7 @@ import { CityLifeLayer, cityLifeParts } from './cityLifeLayer';
 import { FRONT_GREENS, FRONT_LEAVES, HANGING_LIGHTS, PARKED_CARS, ROAD_COVERS, STREET_BINS, STREET_POSTS, StreetLifeLayer, frontGreensOn, frontLeavesOn, hangingLightsOn, parkedCarsOn, roadCoversOn, streetBinsOn, streetPostsOn } from './streetLifeLayer';
 import { PlantingLayer, plantingOn } from './plantingLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
+import { toLocal } from '../ownMap/frame';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
 const W = () => globalThis as any;
@@ -300,7 +301,14 @@ export class CityExtras {
         // Street chunks stand on the street side's level, as the buildings and their live shops do (ownGround/chunkBases.ts).
         chunkFrontsOn() ? { base: (ring: [number, number][]) => ground.footprintBase(ring), foot: (lngLat: [number, number]) => ground.pointBase(lngLat) } : null,
         // The street in front of a wall, for the brick foot (landmarks/footDrape.ts).
-        (lngLat: [number, number]) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat)),
+        (lngLat: [number, number]) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat),
+        typeof ground.baseStamp === 'function' && typeof ground.baseChangedSince === 'function' ? {
+          take: () => ground.baseStamp(),
+          changed: (stamp: unknown, anchor: [number, number], radiusM: number) => {
+            const [x, y] = toLocal(anchor[0], anchor[1]);
+            return ground.baseChangedSince(stamp, x - radiusM, y - radiusM, x + radiusM, y + radiusM);
+          },
+        } : null),
     ];
     do steps[this.hookStep++](); while (!staged && this.hookStep < steps.length);
     if (this.hookStep >= steps.length) { this.hookedGround = ground; this.hookingGround = null; }
@@ -326,7 +334,8 @@ export class CityExtras {
       ...(this.delivery ? [() => this.delivery!.refreshGroundBases()] : []),
     ];
     const coord = W().__canalUploadCoordinator;
-    const sliceOn = !/[?&]sliceExtrasBases=(0|false|off)\b/.test(W().location?.search ?? '')
+    const sliceOn = typeof requestAnimationFrame === 'function'
+      && !/[?&]sliceExtrasBases=(0|false|off)\b/.test(W().location?.search ?? '')
       && coord && !coord.hurried?.();
     if (!sliceOn) {
       this.pendingBaseSteps.length = 0;
