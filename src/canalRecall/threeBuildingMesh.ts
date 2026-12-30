@@ -55,6 +55,13 @@ const liftPlainV = (q: { v0?: number; v1: number; v1Left?: number; v1Right?: num
 };
 /** The eaves band never squeezes a storey under this, metres (then the grid stays as it was). */
 const EAVES_MIN_STOREY_M = 2.5;
+
+/** `?alignedShellRows=0` (or `ALIGNED_SHELL_ROWS=0`): restore the unaligned single-quad touch shell wall grid. */
+export function alignedShellRowsOn(): boolean {
+  const g = globalThis as { __canalRecallAlignedShellRows?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallAlignedShellRows === 'boolean') return g.__canalRecallAlignedShellRows;
+  return !/[?&]alignedShellRows=(0|false|off)\b/.test(g.location?.search ?? '') && g.process?.env?.ALIGNED_SHELL_ROWS !== '0';
+}
 import { boxPlacementFor, cellUnit, groundOpeningRect, nearestCellUnit } from './houseLine/boxCells.js';
 import { cellOnBox, groundSpans, placeOnBoxes, type Placement, type WindowBox, type WindowUnit } from './houseLine/boxPlacement.js';
 import { runTakesSteps, runTakesTrace } from './houseLine/rowFront.js';
@@ -1887,7 +1894,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         }
         continue;
       }
-      if (shell) {
+      if (shell && !alignedShellRowsOn()) {
         // Touch devices, away from the rider (CANAL-RECALL-7): one quad per wall from the base to the top, in
         // the wall's own window cell, plus the flat lid below. Same mass, height, tint and skyline as the
         // coarse shell, without the ground-floor door/shop slices or the projecting cornice.
@@ -1931,8 +1938,98 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       if (!layout) {
         // With the top owned here, a wall too short for a layout (a corner chamfer) is still walled, in bare wall.
-        if (b.lid && b.plainLayer !== undefined && top > base + 0.01) for (const { e } of run) {
+        if ((b.lid || shell) && b.plainLayer !== undefined && top > base + 0.01) for (const { e } of run) {
+          if (shell) walls++;
           quads.push({ kind: 'wall-plain', e, ...(b.industrial && b.industrial.kind !== 'utility' ? { u0: 0, u1: Math.max(1, e.len / b.industrial.wallCellM), v1: 1 } : plainWallUv(e.len, base, top)), layer: b.plainLayer, accent, z0: base, z1: top, tint: [Math.min(255, r * jitter), Math.min(255, g * jitter), Math.min(255, bl * jitter), wallShade(e.nx, e.ny) * 255], along0: 0, along1: 1 });
+        }
+        continue;
+      }
+      if (shell) {
+        // Aligned touch shell (`?alignedShellRows=0` off): uses the near tier's exact ground-floor offset, whole-storey
+        // pitch, bay grid and eaves/parapet band while keeping ONLY `upperLayer` (and `plainLayer`), never pulling
+        // ground/shop/high texture slices into coarse shell tiles (CANAL-RECALL-7).
+        const tint: [number, number, number, number] = [Math.min(255, r * jitter), Math.min(255, g * jitter), Math.min(255, bl * jitter), 255];
+        if ((b.plainWalls || b.bare) && b.plainLayer !== undefined) {
+          for (const { e } of run) {
+            walls++;
+            if (top > base + 0.01) quads.push({ kind: 'wall-plain', e, ...(b.industrial && b.industrial.kind !== 'utility' ? { u0: 0, u1: Math.max(1, e.len / b.industrial.wallCellM), v1: 1 } : plainWallUv(e.len, base, top)), layer: b.plainLayer, accent, z0: base, z1: top, tint, along0: 0, along1: 1 });
+          }
+          continue;
+        }
+        const bw = layout.bayWidthM, groundTop = base + layout.groundM;
+        const paint: [number, number, number, number] = paintTint ? [paintTint[0], paintTint[1], paintTint[2], 255] : tint;
+        const upperLayer = b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant);
+        const edgeGrid = b.rowSeries && streetRun && run.length > 1 && run.every(r => r.e.len >= bw) ? rowEdgeGrid(layout, run.map(r => r.e.len)) : null;
+        const uOf = (k: number, s: number, len: number): [number, number] => edgeGrid ? [edgeGrid[k].u0 * cellU, (edgeGrid[k].u0 + edgeGrid[k].bays) * cellU] : units ? [s / bw * cellU, (s + len) / bw * cellU] : [s / bw, (s + len) / bw];
+        const runEdges = run.map(q => q.e);
+        const windowRow = b.openings?.upper ?? (b.layers ? undefined : presetOpenings(b.id, b.style)?.upper);
+        const curveSet = curvedFrontsOn() && layout.storeys > 0 && !units && !edgeGrid && !b.recipe && !b.designSlice && b.plainLayer !== undefined ? curvedFacets(runEdges, bw, windowRow) : null;
+        const curveCells = curveSet?.size ? shellCurveCells(runEdges.map(e => e.len), bw, curveSet) : null;
+        const straight = windowRow && run.length > 1 ? straightPieces(runEdges, bw, windowRow) : null;
+        const partyStrips = windowRow && run.length > 1 && !units && !edgeGrid && !b.recipe && !b.designSlice && b.plainLayer !== undefined
+          ? stripsBesideParty(runEdges, bw, windowRow, k => partyShare(run[k].e, b.id, wallIndex(), base + (top - base) / 2) >= 0.6) : null;
+        const facetOk = !b.recipe && !units && !edgeGrid && !b.designSlice && b.plainLayer !== undefined && !layout.doorBays.length && bentFrontFacet(rings[bi], hiddenEdge, run);
+        const facetOpenings = facetOk ? b.openings ?? (b.layers ? undefined : presetOpenings(b.id, b.style)) : undefined;
+        const facetCellM = STYLE_DIMS[b.style].bay * runScale.bay;
+        const upperFacet: FacetSpan | null = facetOk ? facetSpan(layout.lengthM, facetCellM, facetOpenings?.upper) : null;
+        const groundFacet: FacetSpan | null = deck ? 'plain' : facetOk && !b.shop && !b.shopfront ? facetSpan(layout.lengthM, facetCellM, facetOpenings?.ground ?? undefined) : null;
+        const sill = windowRow?.sill ?? null;
+        for (const [k, e] of runEdges.entries()) {
+          walls++;
+          if (stepJogs?.has(e)) {
+            if (top > base + 0.01) quads.push({ kind: 'wall-plain', e, ...plainWallUv(e.len, base, top), layer: b.plainLayer!, accent, z0: base, z1: top, tint, along0: 0, along1: 1 });
+            continue;
+          }
+          const q0 = quads.length, s = layout.edgeStartM[k];
+          const cells = curveCells?.get(k);
+          const [eu0, eu1] = cells ? [cells[0], cells[1]] : uOf(k, s, e.len);
+          const groundEnd = layout.storeys > 0 ? groundTop : facadeTop;
+          const hasGround = !(deck && layout.groundM < 0.01) && groundEnd - base >= 0.01;
+          const hasUpper = layout.storeys > 0 && facadeTop - groundTop >= 0.01;
+          const groundPlain = groundFacet === 'plain' || partyStrips?.has(k) || (b.underViaduct && !streetRun && b.plainLayer !== undefined);
+          const upperPlain = upperFacet === 'plain' || partyStrips?.has(k);
+          const sameTint = paint[0] === tint[0] && paint[1] === tint[1] && paint[2] === tint[2];
+          // Merge ground + upper into one quad whenever groundM matches storeyM and both share upperLayer + tint.
+          const canSingleQuad = hasGround && hasUpper && !groundPlain && !upperPlain && !groundFacet && !upperFacet
+            && sameTint && Math.abs(layout.groundM - layout.storeyM) <= 0.05
+            && !(!units && !edgeGrid && !b.recipe && !b.designSlice && b.plainLayer !== undefined && windowlessFacet(s, e.len, bw, windowRow) && !straight?.has(k) && !curveSet?.has(k));
+          if (canSingleQuad) {
+            quads.push({ kind: 'shell-wall', e, u0: eu0, u1: eu1, v0: 0, v1: 1 + layout.storeys, layer: upperLayer, accent, z0: base, z1: facadeTop, tint, along0: 0, along1: 1 });
+          } else {
+            if (hasGround) {
+              const gv1 = layout.storeys > 0 ? 1 : (groundEnd - base) / Math.max(0.5, layout.groundM || STYLE_DIMS[b.style].ground);
+              if (groundPlain) {
+                quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundEnd / 3, layer: b.plainLayer!, accent, z0: base, z1: groundEnd, tint: paint, along0: 0, along1: 1 });
+              } else if (groundFacet) {
+                quads.push({ kind: 'shell-wall', e, u0: facetU(groundFacet, s, layout.lengthM), u1: facetU(groundFacet, s + e.len, layout.lengthM), v0: 0, v1: gv1, tint: paint, layer: upperLayer, accent, z0: base, z1: groundEnd, along0: 0, along1: 1 });
+              } else {
+                quads.push({ kind: 'shell-wall', e, u0: eu0, u1: eu1, v0: 0, v1: gv1, tint: paint, layer: upperLayer, accent, z0: base, z1: groundEnd, along0: 0, along1: 1 });
+              }
+            }
+            if (hasUpper) {
+              if (upperPlain) {
+                quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer!, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
+              } else if (upperFacet) {
+                quads.push({ kind: 'shell-wall', e, u0: facetU(upperFacet, s, layout.lengthM), u1: facetU(upperFacet, s + e.len, layout.lengthM), v0: 0, v1: layout.storeys, layer: upperLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
+              } else if (!units && !edgeGrid && !b.recipe && !b.designSlice && b.plainLayer !== undefined && windowlessFacet(s, e.len, bw, windowRow) && !straight?.has(k) && !curveSet?.has(k)) {
+                quads.push({ kind: 'upper-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: groundTop / 3, v1: facadeTop / 3, layer: b.plainLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
+              } else {
+                quads.push({ kind: 'shell-wall', e, u0: eu0, u1: eu1, v0: 0, v1: layout.storeys, layer: upperLayer, accent, z0: groundTop, z1: facadeTop, tint, along0: 0, along1: 1 });
+              }
+            }
+          }
+          const bandUv = lowered > 0 && b.plainLayer !== undefined && extendTopQuads(quads, q0, facadeTop, facadeTop + lowered, b.plainLayer, sill);
+          const bandZ0 = bandUv ? facadeTop + lowered : facadeTop;
+          if (parapet && b.plainLayer !== undefined && top - bandZ0 > 1e-6) {
+            quads.push({ kind: 'parapet', e, u0: eu0, u1: eu1, v0: 0, v1: (top - bandZ0) / layout.storeyM, layer: b.plainLayer, accent, z0: bandZ0, z1: top, tint, along0: 0, along1: 1 });
+          } else if (top - bandZ0 > 1e-6 && quads.length > q0) {
+            const last = quads[quads.length - 1];
+            if (Math.abs(last.z1 - bandZ0) < 1e-6 && last.z1 - last.z0 > 1e-6) {
+              const v0 = last.v0 ?? 0;
+              last.v1 += (top - last.z1) * (last.v1 - v0) / (last.z1 - last.z0);
+              last.z1 = top;
+            }
+          }
         }
         continue;
       }

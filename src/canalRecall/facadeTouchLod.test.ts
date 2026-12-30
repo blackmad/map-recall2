@@ -21,7 +21,16 @@ const tris = (chunk: { indices: Uint32Array }) => chunk.indices.length / 3;
 test('touch shell keeps every building’s mass, height, lid and wall colour, and costs a fraction', () => {
   const full = buildFeatureChunk(houses, 'photo', 'coarse', streets);
   const shell = buildFeatureChunk(houses, 'photo', 'shell', streets);
-  assert.ok(tris(shell) < tris(full) * 0.55, `shell ${tris(shell)} tris vs coarse ${tris(full)}`);
+  // The windows sit where the near walls have them, so a ground floor of another height is a quad of its own: 38
+  // triangles here against 22 with one quad per wall. In the city that is 1-2 % of a phone's frame (HISTORY, 30 Dec 2026).
+  assert.ok(tris(shell) < tris(full) * 0.62, `shell ${tris(shell)} tris vs coarse ${tris(full)}`);
+  const g = globalThis as { __canalRecallAlignedShellRows?: boolean };
+  g.__canalRecallAlignedShellRows = false;
+  try {
+    const old = buildFeatureChunk(houses, 'photo', 'shell', streets);
+    assert.ok(tris(old) < tris(full) * 0.55, `one quad per wall: ${tris(old)} tris vs coarse ${tris(full)}`);
+    assert.ok(tris(shell) - tris(old) <= (old.kinds?.['shell-wall'] ?? 0), 'at most one more quad a wall');
+  } finally { delete g.__canalRecallAlignedShellRows; }
   // Mass and height: same footprint rings, same top (the lid sits at the mapped height in both).
   assert.deepEqual(shell.ranges.map(r => r.id), full.ranges.map(r => r.id), 'one range per building, same order');
   const top = (chunk: { positions: Float32Array }) => Math.max(...Array.from(chunk.positions).filter((_, i) => i % 3 === 2));

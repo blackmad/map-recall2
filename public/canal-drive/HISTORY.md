@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Models found by square, shaders made earlier, far windows where the near ones stand (2026-12-30)
+
+Taken over from Gemini's draft PR 1019, reviewed and measured against main; drawing nearby models together is a change of its own.
+
+- **Far windows on phones** (`alignedShellRows=0` = old; `shell` in `threeBuildingMesh.ts`): the far block of a phone spread its window rows evenly from the ground, the near one keeps a ground floor and an eaves band, so the rows jumped while a house's detail dissolved in. The far block now takes the near layout's ground floor, storeys and bays. `swap-zfight` on the phone, Weesperstraat slab, 12 steps: pixels that move beyond a still picture's 11,832 to 1,984 (worst step 2,146 to 254). A settled picture hardly changes (0 to 0.04 % of the pixels at seven places). Cost: 1 to 2 % more triangles in a phone's frame, equal draws, graphics memory within the noise; a far block takes the worker about 1.7 times as long (600 loose houses: 50 to 85 ms in Node), off the main thread. Computers already did this and are unchanged.
+- **Which models are near** (`landmarks/landmarkSpatialIndex.ts`, `landmarkSpatialIndex=0` = old): a grid of squares instead of a walk over all 2,736 models. Same answer at 400 random places; the walk 0.5 to 0.2 ms, the reserve 1.2 to 0.7 ms. As it came it could miss a wide model whose footprint reaches past its own radius: the squares now use the larger of the two.
+- **Shaders** (`SharedFrame.compileWithShadows`, `precompileShadows=0` = old): the shadow version of a material is prepared with its colour version. Shaders built inside a frame on a computer 13 to 4 (Westerkerk) and 13 to 3 (belt-36s); a phone had 1 and keeps it. As it came, a preparation asked for behind a loading card was only queued and then thrown away as done; it now waits for the card to go.
+- Left out of PR 1019: smaller reserves for the far models' shared buffers (main reserves them on purpose, so that they need not grow mid-ride).
+
 ## Shop and home rooms after David's eleven notes (2026-12-30)
 
 David judged the rooms on 27 December; each note names what the room lacked, so each was answered with a thing and not with a colour.

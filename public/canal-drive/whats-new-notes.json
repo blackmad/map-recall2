@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-30",
+      "title": "Windows stay put as you ride up on a phone",
+      "text": "On a phone, a far building is drawn simply and gets its detail as you come closer. Its rows of windows used to jump by part of a storey at that moment, and for a third of a second you saw both rows through each other. The far building now has its windows where the near one has them, so only the detail fades in.",
+      "where": [
+        4.9058,
+        52.3645
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-30-phone-windows-before.jpg",
+          "alt": "A long white office slab on the Weesperstraat halfway through gaining its detail: two sets of window rows show through each other as a checkered pattern",
+          "caption": "Before, halfway through the change"
+        },
+        {
+          "src": "whats-new/2026-12-30-phone-windows-after.jpg",
+          "alt": "The same slab at the same moment: one clean set of window rows",
+          "caption": "After, the same moment"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "title": "Better rooms behind shop and home windows",
       "text": "The butcher has a glass cold case and white tiles, and nothing hangs in the window any more. The toko and the Surinamese take-away have a hot case with trays of food at the window. The coffeeshop is dark and lamp-lit, the döner place has lost its checks, the hardware store sells tools, locks, chain and brooms instead of paint, the massage table can be seen from the street, the jeweller's window is full, the chocolatier's shelves are calmer and the lingerie has curves. In homes the ceiling beams stand out from the ceiling, the cat has been redrawn, orchids replace the little canal houses on the sill, the fountain room is now a winter garden with a cane couch, and the bar has made way for two rooms en suite with sliding doors between them.",
       "images": [

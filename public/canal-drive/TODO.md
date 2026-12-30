@@ -119,12 +119,11 @@ file is frozen in one pose (`slim.ts --still`). Within 110 m that is a median of
 ## Speed (P1, 2026-12-25) — HISTORY "Shaders prepared ahead are the ones the frame draws with"
 
 - Hand-made models take 126 of 354 draws at the Westerkerk (80 on 21 December): only the far ones are drawn together. The full-detail ones share a few materials, so they could be too.
-- 39 programs are still built inside a frame on desktop, nearly all behind the loading screen; the late ones are shadow variants and the landmark batch.
+- 3 or 4 shaders are still built inside a frame on desktop (HISTORY, 30 December); not yet named.
 - The nightly browser tests (HISTORY "The night's browser tests, third round"): look at the first night after the third round has landed; every one of the 22 jobs should finish. Red on purpose until David decides: two time limits a cloud machine does not
   reach (`knowledge-map` 100 ms, `street-label-occlusion` 0.5 ms a frame), `keyboard-ride`, which wants 15 frames a second and which the driving job already runs, and
   `streaming-gaps` #46: after a lost graphics context the ground is not back within 20 s there, because it lets its arrays go and the workers compute every square again. Ready-made ground (`finishedGround`) may cure that one.
 - No real phone has been measured.
-- Phones: a house's windows shift by part of a storey as its detail dissolves in. The far block of a phone (`shell` in `threeBuildingMesh.ts`) lays its window rows evenly from the ground, the near one leaves a ground floor and an eaves band; a computer's far blocks are laid out as the near ones. `swap-zfight` on the phone reads it: 17,690 px against 150 (computer: 96). Give the shell the near layout's ground floor and storey height, and time the worker.
 - The Amsterdamsebrug asks for the IJmeer and stands over the Amsterdam-Rijnkanaal: `findBridgeCrossings` takes a shore before a course. Taking the course first also changes the Zeeburgerbrug, Vluchthavenbrug and Grimnessesluis; look each up before publishing.
 
 ## Free plant models: what is left (P2, 2026-12-25)
