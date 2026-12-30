@@ -62,7 +62,8 @@ import { mayOpenTriviaCard, slimTriviaCard } from './freeRideTrivia';
 import { canShowMiniMap, canShowPostcard, canShowTeachingCard } from './teachingSurface';
 import { drawPassportStamp } from './freeRideCollectionDraw';
 import { isTransit } from './modes';
-import { BuildingFactStore, describeBuilding, saysNothingKnown } from '../buildingFacts';
+import { describeBuilding, saysNothingKnown } from '../buildingCard';
+import { BuildingFactStore } from '../buildingFacts';
 import { articleCard, type BuildingArticle } from '../buildingArticles';
 import { moreOfFact, rideMoreLoader, type RideMore } from '../facts/rideMore';
 import { originsOfRideNames, rideFactsName, rideNamesName, type RideLanguage, type RideNames } from '../facts/rideText';
@@ -334,11 +335,10 @@ export class GameLandmarkRuntime {
       if (!article) this._requestBuildingFacts(building);
       return article ? this._poiCardWithArticle(mapped, article) : mapped;
     }
-    // Not a landmark: say what the register knows (year, type, listing, size)
-    // rather than "no building details".
+    // Not a landmark: its address, and what the register can tell beyond a year.
     // A monument's own name can carry a quiz answer ("Pakhuis Prinsengracht");
     // screen it like every other label before it becomes a title.
-    // A tapped POI label stands on a building the view resolved (engine/labelPand.ts): its year and facts are that
+    // A tapped POI label stands on a building the view resolved (engine/labelPand.ts): its facts are that
     // pand's, under the place's name (#258 follow-up).
     // A POI label that has nothing to say beyond its kind (an artwork named only
     // "Brettensuite 11/20") is not a card: street art for the same OSM id speaks
@@ -374,16 +374,13 @@ export class GameLandmarkRuntime {
     const labelArt = labelRow && labelRow[4] === 'art' ? this._streetArt?.byId(labelRow[0]) : null;
     const place = labelRow ? { name: labelRow[1], kind: labelArt && labelArt.k !== 'artwork' ? streetArtKindPhrase(labelArt.k) : labelRow[5], address: labelRow[6] }
       : safeName && building.poi ? { name: safeName } : null;
-    const facts = describeBuilding(row, building.height ?? pand?.height, safeName, place);
+    const address = this._shownAddress?.(factsIdOf(building), building.lngLat) ?? '';
+    const facts = describeBuilding(row, safeName, place, address);
     // Places that do not title this building (a restaurant in a slab) follow its own facts (C1, #367).
     const inside = this._clickPoiInfo?.inside?.(building, name => !!spoils?.call(this.vectorMap, name)) ?? '';
     if (inside) facts.detail = saysNothingKnown(facts.detail) ? `${inside}.` : `${facts.detail} ${inside}.`;
     // Every drawn building answers a click (user report 2026-10-10, "why does
-    // this building not let me click on it?" — a post-war tower with only a
-    // year and a height). From 2026-10-04 only listed monuments with an
-    // architect or function opened a card, so a click on most of the city
-    // did nothing at all, which reads as broken. The year, period, type and
-    // size are what the register knows; `describeBuilding` never invents more.
+    // this building not let me click on it?"), if only with its address.
     if (!row || !article) this._requestBuildingFacts(building);
     const id = `clicked-${building.id || building.lngLat.join('-')}`;
     // The label's building takes the highlight a tap on its walls would.
@@ -408,6 +405,12 @@ export class GameLandmarkRuntime {
     };
   }
 
+  /** A building's address, unless the ride may still ask for its street (the shop card's rule). */
+  _shownAddress(id: string | number | undefined, at: readonly [number, number] | undefined): string {
+    const address = this._buildingFacts?.address?.(id);
+    return address && at && !this._streetHeld(address.street, at, cardWithheldNames(this)) ? address.text : '';
+  }
+
   /** A mapped venue whose building also has an article: the lede leads, the
    *  mapped places follow, and the card gains the Wikipedia link and photo. */
   _poiCardWithArticle(mapped: LandmarkNotice, article: BuildingArticle): LandmarkNotice {
@@ -424,7 +427,7 @@ export class GameLandmarkRuntime {
   }
 
   /** The card opens at once with what is known; when the clicked building's
-   *  fact tile was not resident yet, its year and type fill in on arrival. */
+   *  tiles were not resident yet, its address and facts fill in on arrival. */
   _requestBuildingFacts(building: BuildingHit): void {
     const store = this._buildingFacts;
     if (!store || !building.lngLat || typeof store.ensureAt !== 'function') return;
@@ -441,7 +444,7 @@ export class GameLandmarkRuntime {
     if (inFlight.has(plainId)) return;
     inFlight.add(plainId);
     void store.ensureAt(building.lngLat[0], building.lngLat[1]).then(() => {
-      if (!stillOpen() || (!store.lookup(factsIdOf(building)) && !store.article(building.id))) return;
+      if (!stillOpen() || (!store.lookup(factsIdOf(building)) && !store.article(building.id) && !store.address?.(factsIdOf(building)))) return;
       const plain = this._cardForClickedBuilding(building);
       const open = this._landmarkNotice;
       // A card that already tells a fact keeps it: rebuilding would swap it for the next one.

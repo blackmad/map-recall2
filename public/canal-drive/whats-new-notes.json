@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-30",
+      "title": "No more “Built in 1990”",
+      "text": "Click an ordinary building and its card now gives the address, such as Prinsengracht 210–212, with a small card that says there is no story yet. The year, the height and the number of floors are gone: a bare year tells you nothing, and in the old town it is often a guess. Buildings with something to tell keep it: who designed them, whether they are a monument, what they were built for. On a ride with questions the address waits until you know the street.",
+      "where": [
+        4.8833,
+        52.3727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-30-no-bare-years-before.jpg",
+          "alt": "A clicked house on the Prinsengracht with a large yellow card: Built 1990, built in 1990, in the late twentieth century",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-30-no-bare-years-after.jpg",
+          "alt": "The same house with a small yellow card: Prinsengracht 210–212, no story here yet",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "title": "Better rooms behind shop and home windows",
       "text": "The butcher has a glass cold case and white tiles, and nothing hangs in the window any more. The toko and the Surinamese take-away have a hot case with trays of food at the window. The coffeeshop is dark and lamp-lit, the döner place has lost its checks, the hardware store sells tools, locks, chain and brooms instead of paint, the massage table can be seen from the street, the jeweller's window is full, the chocolatier's shelves are calmer and the lingerie has curves. In homes the ceiling beams stand out from the ceiling, the cat has been redrawn, orchids replace the little canal houses on the sill, the fountain room is now a winter garden with a cane couch, and the bar has made way for two rooms en suite with sliding doors between them.",
       "images": [

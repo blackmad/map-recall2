@@ -401,6 +401,8 @@ export const en = {
   'prompt.ridingOn': 'Riding on',
   'utility.settings': 'Settings',
   'utility.help': 'How to play',
+  'building.unnamed': 'This building',
+  'building.noStory': 'No story here yet.',
   'landmark.readArticle': 'Read the full article on Wikipedia',
   'help.title': 'How to play',
   'help.replayIntro': 'Show the 3-step intro',

@@ -696,6 +696,8 @@
     "prompt.ridingOn": "Riding on",
     "utility.settings": "Settings",
     "utility.help": "How to play",
+    "building.unnamed": "This building",
+    "building.noStory": "No story here yet.",
     "landmark.readArticle": "Read the full article on Wikipedia",
     "help.title": "How to play",
     "help.replayIntro": "Show the 3-step intro",
@@ -1609,6 +1611,8 @@
     "prompt.ridingOn": "Je rijdt verder",
     "utility.settings": "Instellingen",
     "utility.help": "Hoe speel je",
+    "building.unnamed": "Dit gebouw",
+    "building.noStory": "Hier is nog geen verhaal.",
     "landmark.readArticle": "Lees het volledige artikel op Wikipedia",
     "help.title": "Hoe speel je",
     "help.replayIntro": "Toon de intro in 3 stappen",
@@ -2861,11 +2865,12 @@
     return (phrase || CATEGORY_CHIP[row[4]] || "place").toUpperCase();
   }
 
-  // src/canalRecall/placeKind.ts
-  function withArticle(phrase) {
-    const text = phrase.trim();
-    if (!text || /^(a|an|the)\s/i.test(text)) return text;
-    return `${/^[aeiou]/i.test(text) ? "an" : "a"} ${text}`;
+  // src/canalRecall/buildingAddresses.ts
+  var ADDRESS_ZOOM = 12;
+  function readAddressTile(tile, into) {
+    for (const [street, buildings] of Object.entries(tile?.streets ?? {})) {
+      for (const [pand, numbers] of Object.entries(buildings)) into.set(pand, { street, text: `${street} ${numbers}` });
+    }
   }
 
   // src/canalRecall/buildingFacts.ts
@@ -2896,33 +2901,6 @@
     "museum",
     "theatre"
   ];
-  var TYPE_LABELS = {
-    warehouse: "warehouse",
-    church: "church",
-    chapel: "chapel",
-    cathedral: "cathedral",
-    mosque: "mosque",
-    synagogue: "synagogue",
-    temple: "temple",
-    school: "school",
-    university: "university building",
-    hospital: "hospital",
-    train_station: "station building",
-    industrial: "industrial building",
-    office: "office building",
-    retail: "shop building",
-    commercial: "commercial building",
-    hotel: "hotel",
-    windmill: "windmill",
-    houseboat: "houseboat",
-    civic: "civic building",
-    government: "government building",
-    public: "public building",
-    kindergarten: "nursery school",
-    college: "college",
-    museum: "museum building",
-    theatre: "theatre"
-  };
   var MONUMENT_FUNCTIONS = [
     ["wonen", "housing"],
     ["onderwijs en wetenschap", "education and science"],
@@ -2942,78 +2920,17 @@
     ["landgoederen en buitenplaatsen", "a country estate"]
   ];
   var BUILDING_FACT_ZOOM = 14;
+  var pieceOwnerId = (id) => /^(?:part|passage|tower):(NL\.IMBAG\.Pand\.\d{16}|[wr]\d+)/.exec(id)?.[1] ?? id;
   var shortBuildingId = (id) => id.replace(/^NL\.IMBAG\.Pand\./, "P");
   function plausibleYear(year, now = (/* @__PURE__ */ new Date()).getFullYear()) {
     return Number.isInteger(year) && year >= 1200 && year <= now + 2;
   }
-  function periodOf(year) {
-    if (year < 1588) return "before the Dutch Golden Age";
-    if (year <= 1672) return "in the Dutch Golden Age";
-    if (year < 1700) return "in the late seventeenth century";
-    if (year < 1800) return "in the eighteenth century";
-    if (year < 1860) return "in the early nineteenth century";
-    if (year < 1900) return "in the late nineteenth century";
-    if (year < 1940) return "in the early twentieth century";
-    if (year < 1946) return "during the Second World War";
-    if (year < 1975) return "in the post-war decades";
-    if (year < 2e3) return "in the late twentieth century";
-    return "this century";
-  }
-  var HERITAGE_LABELS = {
-    0: "",
-    1: "Part of a World Heritage site.",
-    2: "A national monument (rijksmonument).",
-    3: "A municipal monument."
-  };
   function storeysFor(heightMetres) {
     if (!heightMetres || !(heightMetres > 2.5)) return null;
     return Math.max(1, Math.round(heightMetres / 3.2));
   }
-  var NOTHING_KNOWN = {
-    anonymous: "This building has no name or date in the map data.",
-    named: "The map data has no date for this building.",
-    place: "A mapped place; the map data has no date for its building."
-  };
-  var NOTHING_KNOWN_SET = new Set(Object.values(NOTHING_KNOWN));
-  var saysNothingKnown = (detail) => NOTHING_KNOWN_SET.has(detail);
-  var sameName = (a, b) => !!a && a.normalize("NFC").toLocaleLowerCase("nl").trim() === b.normalize("NFC").toLocaleLowerCase("nl").trim();
-  function placeSentence(place, title) {
-    if (!place?.name) return "";
-    const kind = (place.kind || "").trim(), at = place.address ? ` at ${place.address}` : "";
-    if (sameName(place.name, title)) return kind ? `${capitalise(kind)}${at}.` : at ? `A mapped place${at}.` : "";
-    return `${place.name} is ${kind || "a mapped place"}${at}.`;
-  }
-  function describeBuilding(row, heightMetres, name = "", place = null) {
-    const storeys = storeysFor(heightMetres);
-    const type = row && row[1] >= 0 ? TYPE_LABELS[BUILDING_TYPES[row[1]]] : "";
-    const monument = row && row.length > 3 ? row[3] : null;
-    const monumentYear = monument?.y ? Number(monument.y.slice(0, 4)) : NaN;
-    const year = plausibleYear(monumentYear) ? monumentYear : row && plausibleYear(row[0]) ? row[0] : null;
-    const years = plausibleYear(monumentYear) ? monument.y : year ? String(year) : "";
-    const shownName = name || monument?.n || place?.name || "";
-    const title = shownName || (year ? `Built ${year}` : type ? capitalise(type) : "No building details");
-    const parts = [];
-    const placeText = placeSentence(place, title);
-    if (placeText) parts.push(placeText);
-    const designed = monument?.a ? `, designed by ${monument.a}` : "";
-    if (year) {
-      parts.push(type ? `${capitalise(withArticle(type))}, built in ${years}, ${periodOf(year)}${designed}.` : `Built in ${years}, ${periodOf(year)}${designed}.`);
-    } else if (designed) {
-      parts.push(`Designed by ${monument.a}.`);
-    } else if (type && shownName && !placeText) {
-      parts.push(`${capitalise(withArticle(type))}.`);
-    }
-    const heritage = row ? HERITAGE_LABELS[row[2]] : "";
-    const purpose = monument?.f != null && MONUMENT_FUNCTIONS[monument.f] && monument.f > 0 ? `Originally built for ${MONUMENT_FUNCTIONS[monument.f][1]}.` : "";
-    if (heritage) parts.push(heritage);
-    if (purpose) parts.push(purpose);
-    if (storeys) parts.push(`About ${Math.round(heightMetres)} m tall, ${storeys === 1 ? "one storey" : `some ${storeys} storeys`}.`);
-    const nothing = shownName ? place?.name ? NOTHING_KNOWN.place : NOTHING_KNOWN.named : NOTHING_KNOWN.anonymous;
-    return { name: title, detail: parts.join(" ") || nothing };
-  }
-  var capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-  function factTileOf(lng, lat) {
-    const n = 2 ** BUILDING_FACT_ZOOM;
+  function factTileOf(lng, lat, zoom = BUILDING_FACT_ZOOM) {
+    const n = 2 ** zoom;
     return {
       x: Math.floor((lng + 180) / 360 * n),
       y: Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n)
@@ -3027,6 +2944,8 @@
     rows = /* @__PURE__ */ new Map();
     articles = /* @__PURE__ */ new Map();
     requested = /* @__PURE__ */ new Set();
+    addresses = /* @__PURE__ */ new Map();
+    addressLoads = /* @__PURE__ */ new Map();
     articleTiles = null;
     lastCentre = "";
     /** Set by the first card need; until then `prefetchAround` only remembers where the rider is. */
@@ -3039,6 +2958,8 @@
       this.articles.clear();
       this.requested.clear();
       this.loads.clear();
+      this.addresses.clear();
+      this.addressLoads.clear();
       this.articleTiles = null;
       this.lastCentre = "";
       this.engaged = false;
@@ -3062,6 +2983,10 @@
     article(id) {
       return id == null ? null : this.articles.get(shortBuildingId(String(id))) ?? null;
     }
+    /** The building's registered address, once its tile is in; a piece of a building has its building's. */
+    address(id) {
+      return id == null ? null : this.addresses.get(pieceOwnerId(String(id)).replace(/^NL\.IMBAG\.Pand\./, "")) ?? null;
+    }
     /** The tile under a point, for a click outside the prefetched 3×3 or before
      *  it has arrived. Resolves when that tile's rows are in (or known absent). */
     ensureAt(lng, lat) {
@@ -3070,6 +2995,17 @@
       if (!this.engaged) {
         this.engaged = true;
         if (this.riderAt) this.prefetchAround(this.riderAt[0], this.riderAt[1]);
+      }
+      return Promise.all([pending, this.loadAddresses(lng, lat)]).then(() => {
+      });
+    }
+    /** Addresses follow no rider: one tile, when a card asks. */
+    loadAddresses(lng, lat) {
+      const { x, y } = factTileOf(lng, lat, ADDRESS_ZOOM), key = `${x}/${y}`;
+      let pending = this.addressLoads.get(key);
+      if (!pending) {
+        pending = this.fetchJson(`building-addresses/${ADDRESS_ZOOM}/${key}.json.gz`).then((tile) => readAddressTile(tile, this.addresses));
+        this.addressLoads.set(key, pending);
       }
       return pending;
     }
@@ -3630,11 +3566,11 @@ Map source: ${osmUrl(places[i][0])}`);
     const noun = `${kind ? `${/^[aeiou]/i.test(kind) ? "an" : "a"} ${kind} ` : "a "}bridge`;
     const carries = fact.carries ? ` for ${fact.carries}` : "";
     const dated = fact.year ? `, dated ${fact.year} in the city's bridge register` : "";
-    const lead = fact.nr != null ? `Bridge ${fact.nr}: ${noun}` : capitalise2(noun);
+    const lead = fact.nr != null ? `Bridge ${fact.nr}: ${noun}` : capitalise(noun);
     if (!kind && !carries && !dated && fact.nr == null) return "";
     return `${lead}${carries}${dated}.`;
   }
-  var capitalise2 = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+  var capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
   // src/canalRecall/bridgeLedeRepair.ts
   var NOT_A_SENTENCE_END = /(?:^|[\s(])(?:[A-Z][a-z]?|[A-Z]\.[A-Z]|Mr|Dr|Ir|St|Prof|ca|nr|no|[A-Z][a-z]*s?z)\.$/;
@@ -3855,6 +3791,75 @@ Map source: ${osmUrl(places[i][0])}`);
   function isTransit(mode) {
     return mode === "transit";
   }
+
+  // src/canalRecall/placeKind.ts
+  function withArticle(phrase) {
+    const text = phrase.trim();
+    if (!text || /^(a|an|the)\s/i.test(text)) return text;
+    return `${/^[aeiou]/i.test(text) ? "an" : "a"} ${text}`;
+  }
+
+  // src/canalRecall/buildingCard.ts
+  var TYPE_LABELS = {
+    warehouse: "warehouse",
+    church: "church",
+    chapel: "chapel",
+    cathedral: "cathedral",
+    mosque: "mosque",
+    synagogue: "synagogue",
+    temple: "temple",
+    school: "school",
+    university: "university building",
+    hospital: "hospital",
+    train_station: "station building",
+    industrial: "industrial building",
+    office: "office building",
+    retail: "shop building",
+    commercial: "commercial building",
+    hotel: "hotel",
+    windmill: "windmill",
+    houseboat: "houseboat",
+    civic: "civic building",
+    government: "government building",
+    public: "public building",
+    kindergarten: "nursery school",
+    college: "college",
+    museum: "museum building",
+    theatre: "theatre"
+  };
+  var HERITAGE_LABELS = {
+    0: "",
+    1: "Part of a World Heritage site.",
+    2: "A national monument (rijksmonument).",
+    3: "A municipal monument."
+  };
+  var noStory = () => t("building.noStory");
+  var saysNothingKnown = (detail) => detail === noStory();
+  var sameName = (a, b) => !!a && a.normalize("NFC").toLocaleLowerCase("nl").trim() === b.normalize("NFC").toLocaleLowerCase("nl").trim();
+  function placeSentence(place, title) {
+    if (!place?.name) return "";
+    const kind = (place.kind || "").trim(), at = place.address ? ` at ${place.address}` : "";
+    if (sameName(place.name, title)) return kind ? `${capitalise2(kind)}${at}.` : at ? `A mapped place${at}.` : "";
+    return `${place.name} is ${kind || "a mapped place"}${at}.`;
+  }
+  var PLAIN_TYPES = /* @__PURE__ */ new Set(["retail", "commercial", "public"]);
+  function describeBuilding(row, name = "", place = null, address = "") {
+    const kind = row && row[1] >= 0 ? BUILDING_TYPES[row[1]] : null;
+    const type = kind && !PLAIN_TYPES.has(kind) ? TYPE_LABELS[kind] : "";
+    const monument = row && row.length > 3 ? row[3] : null;
+    const shownName = name || monument?.n || place?.name || "";
+    const title = shownName || address || t("building.unnamed");
+    const parts = [];
+    const placeText = placeSentence(place, title);
+    if (placeText) parts.push(placeText);
+    if (type && !placeText) parts.push(`${capitalise2(withArticle(type))}.`);
+    if (monument?.a) parts.push(`Designed by ${monument.a}${monument.y && plausibleYear(Number(monument.y.slice(0, 4))) ? `, ${monument.y}` : ""}.`);
+    const heritage = row ? HERITAGE_LABELS[row[2]] : "";
+    if (heritage) parts.push(heritage);
+    if (monument?.f && MONUMENT_FUNCTIONS[monument.f]) parts.push(`Originally built for ${MONUMENT_FUNCTIONS[monument.f][1]}.`);
+    return { name: title, detail: parts.join(" ") || noStory() };
+  }
+  var capitalise2 = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
   // src/canalRecall/buildingArticles.ts
   function registerLineUnderArticle(factDetail) {
@@ -5656,9 +5661,12 @@ ${register}` : detail,
      * the player has been told or knows here is named. Free Ride asks nothing.
      */
     _shopHeld(entry, withheld) {
+      return this._streetHeld(entry.address.replace(/\s+\d.*$/, ""), entry.at, withheld);
+    }
+    _streetHeld(street, lngLat, withheld) {
       if (this._delivery) return "delivery";
       if (this.freeRide) return "";
-      const street = entry.address.replace(/\s+\d.*$/, ""), at = this.osmLoader?.latLngToWorld?.(entry.at[1], entry.at[0]);
+      const at = this.osmLoader?.latLngToWorld?.(lngLat[1], lngLat[0]);
       if (!street || textSpoils(street, withheld)) return "street";
       const onPlaque = this._lastPlaqueName === street;
       return onPlaque || this._mapLabelNames?.has(street) || at && this._isPlaceKnown?.(street, at.x, at.y) ? "" : "street";
@@ -5677,7 +5685,7 @@ ${register}` : detail,
       const pand = building?.poi ? building.pand : building;
       if (!pand || pand.id == null) return null;
       const id = String(pand.id), mark = this.landmarks.find((l) => l.id === id || l.id === building.landmarkId || manualPoiBuildingIds(l.id, l.buildingIds ?? []).includes(id));
-      const facts = describeBuilding(this._buildingFacts?.lookup(factsIdOf(building)) ?? null, pand.height);
+      const facts = describeBuilding(this._buildingFacts?.lookup(factsIdOf(building)) ?? null);
       const own = saysNothingKnown(facts.detail) ? "" : facts.detail;
       if (mark?.detail) return { text: `${mark.name}. ${mark.detail}`, href: mark.wikipediaUrl || "" };
       const article = this._buildingFacts?.article?.(pand.id);
@@ -6061,7 +6069,8 @@ ${register}` : detail,
       const labelRow = safeName && building.poi && !building.footprint ? this._clickPoiInfo?.named?.(safeName, building.lngLat) ?? null : null;
       const labelArt = labelRow && labelRow[4] === "art" ? this._streetArt?.byId(labelRow[0]) : null;
       const place = labelRow ? { name: labelRow[1], kind: labelArt && labelArt.k !== "artwork" ? streetArtKindPhrase(labelArt.k) : labelRow[5], address: labelRow[6] } : safeName && building.poi ? { name: safeName } : null;
-      const facts = describeBuilding(row, building.height ?? pand?.height, safeName, place);
+      const address = this._shownAddress?.(factsIdOf(building), building.lngLat) ?? "";
+      const facts = describeBuilding(row, safeName, place, address);
       const inside = this._clickPoiInfo?.inside?.(building, (name) => !!spoils?.call(this.vectorMap, name)) ?? "";
       if (inside) facts.detail = saysNothingKnown(facts.detail) ? `${inside}.` : `${facts.detail} ${inside}.`;
       if (!row || !article) this._requestBuildingFacts(building);
@@ -6087,6 +6096,11 @@ ${register}` : detail,
         ...labelRow ? { sourceUrl: osmUrl(labelRow[0]) } : {}
       };
     }
+    /** A building's address, unless the ride may still ask for its street (the shop card's rule). */
+    _shownAddress(id, at) {
+      const address = this._buildingFacts?.address?.(id);
+      return address && at && !this._streetHeld(address.street, at, cardWithheldNames(this)) ? address.text : "";
+    }
     /** A mapped venue whose building also has an article: the lede leads, the
      *  mapped places follow, and the card gains the Wikipedia link and photo. */
     _poiCardWithArticle(mapped, article) {
@@ -6102,7 +6116,7 @@ ${register}` : detail,
       };
     }
     /** The card opens at once with what is known; when the clicked building's
-     *  fact tile was not resident yet, its year and type fill in on arrival. */
+     *  tiles were not resident yet, its address and facts fill in on arrival. */
     _requestBuildingFacts(building) {
       const store = this._buildingFacts;
       if (!store || !building.lngLat || typeof store.ensureAt !== "function") return;
@@ -6113,7 +6127,7 @@ ${register}` : detail,
       if (inFlight.has(plainId)) return;
       inFlight.add(plainId);
       void store.ensureAt(building.lngLat[0], building.lngLat[1]).then(() => {
-        if (!stillOpen() || !store.lookup(factsIdOf(building)) && !store.article(building.id)) return;
+        if (!stillOpen() || !store.lookup(factsIdOf(building)) && !store.article(building.id) && !store.address?.(factsIdOf(building))) return;
         const plain2 = this._cardForClickedBuilding(building);
         const open = this._landmarkNotice;
         if (!plain2 || !open || !cardIds.has(open.id) || open.factKind) return;
