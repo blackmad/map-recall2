@@ -200,7 +200,7 @@ const PLAN_LIST = {
     { palette: P('#e2ecea', '#d8b088', '#b8453a', '#f0c9a0', '#c8a57e', ['#b8453a', '#3f7f8a', '#f3eee2', '#e8b04a', '#8a6aa0', '#6aa07a', '#2f3a4a', '#e0a08a'], '#eef3f0'), floor: 'planks', wall: 'panels' },
     { palette: P('#f3dcd4', '#8a5f42', '#2f6a6a', '#e8a088', '#e3dacb', ['#2f6a6a', '#e8a088', '#f7f0e4', '#d8a040', '#a8506a', '#5a7aa0', '#8ab08a', '#4a3a34'], '#f8e9e2'), floor: 'board', wall: 'plain' },
   ] },
-  beautySalon: { ...SALON, back: ['salon-products', 'salon-wash', 'salon-products'], sides: ['salon-products'], floor: [['salon-nails', 1.1, 1.3], ['salon-desk', 1.4, 0.6], ['salon-bed', 1.9, 0.75]], looks: [
+  beautySalon: { ...SALON, back: ['salon-products', 'salon-wash', 'salon-products'], sides: ['salon-products'], floor: [['salon-bed', 1.9, 0.75], ['salon-nails', 1.1, 1.3], ['salon-nails', 1.1, 1.3]], window: { ...SALON.window, ids: ['salon-window-low'] }, looks: [
     { palette: P('#f8e2e0', '#d9b48c', '#d8788a', '#a8cdc0', '#e6d6c4', ['#d8788a', '#f0c0b0', '#a83a5a', '#f6ead8', '#a8cdc0', '#e0a860', '#b89ac8', '#6a4a5a'], '#fbeeea'), floor: 'planks', wall: 'plain' },
     { palette: P('#e3eee4', '#c49a6c', '#5f9a80', '#f2c4a8', '#d8c6a8', ['#5f9a80', '#f2c4a8', '#e8d8b0', '#f8f2e6', '#c87a5a', '#8ab0c0', '#d8a0b0', '#4a6a5a'], '#edf4ec'), floor: 'planks', wall: 'panels' },
   ] },
@@ -228,14 +228,14 @@ const PLAN_LIST = {
     { palette: P('#f6e8c4', '#8a5a34', '#2f6a4a', '#e8b03a', '#b98a58', ['#2f6a4a', '#e8b03a', '#c8502e', '#f7efda', '#7a4a2a', '#4a7a94', '#d8925a', '#5a3a3a'], '#f8ecce'), floor: 'planks', wall: 'panels' },
     { palette: P('#e6edf0', '#a8743f', '#2f5f94', '#f0b840', '#c8a070', ['#2f5f94', '#f0b840', '#d8582e', '#f7f2e4', '#8a5a34', '#5f9a7a', '#e0a878', '#3a3f5a'], '#f3efe0'), floor: 'board', wall: 'plain' },
   ] },
-  butcher: { ...FOODSHOP, packs: ['food', 'larder'], back: ['food-wall-meat'], sides: ['food-wall-meat', 'food-wall-meat'], floor: [['food-counter-meat', 1.5, 0.8]], window: baskets('larder-window-meat'), looks: [
+  butcher: { ...FOODSHOP, packs: ['food', 'larder'], back: ['food-wall-meat'], sides: ['food-wall-meat'], floor: [], bar: 'food-coldcase-meat', window: baskets('larder-window-meat'), looks: [
     { palette: P('#f3ebe0', '#8a4f34', '#a8322c', '#e8d8c0', '#d8cfc0', ['#a8322c', '#e8c878', '#4a6a5a', '#f7f1e4', '#c8704a', '#5a7a94', '#8a5a3a', '#3f3a3a'], '#f6efe4'), floor: 'tiles', wall: 'plain' },
     { palette: P('#e4ecea', '#a87a50', '#2f4f6a', '#d8564a', '#ddd4c4', ['#d8564a', '#2f4f6a', '#f0d08a', '#f7f2e6', '#8a4a3a', '#7a9a7a', '#d8a87a', '#4a3a3f'], '#f1f3ee'), floor: 'board', wall: 'plain' },
   ] },
   fishmonger: { ...FOODSHOP, packs: ['food', 'larder'], back: ['food-wall-fish'], sides: ['food-wall-fish', 'larder-wall-pantry'], floor: [['food-counter-fish', 1.5, 0.8]], window: baskets('larder-window-fish'), looks: [
     { palette: P('#e2eff2', '#d8e2e0', '#2f7fae', '#f0884a', '#c8d6d8', ['#2f7fae', '#f0884a', '#f7f3e6', '#5fb0a8', '#e8c04a', '#d8543f', '#8fb8d0', '#2f4a6a'], '#eef6f7'), floor: 'tiles', wall: 'plain' },
   ] },
-  pastryShop: { ...FOODSHOP, back: ['food-wall-jars'], sides: ['food-wall-jars'], floor: [['food-counter-pastry', 1.5, 0.8]], window: baskets('food-window-pastry'), looks: [
+  pastryShop: { ...FOODSHOP, back: ['food-wall-choc'], sides: ['food-wall-choc'], floor: [['food-counter-pastry', 1.5, 0.8]], window: baskets('food-window-pastry'), looks: [
     { palette: P('#f8e0dc', '#8a5438', '#7a3a34', '#f0b8a8', '#c89a74', ['#7a3a34', '#f0b8a8', '#e0a850', '#f9f0e2', '#5a3a2a', '#a8c0b0', '#d8687a', '#c8905a'], '#fbece7'), floor: 'board', wall: 'panels' },
     { palette: P('#f3e8d0', '#6a4030', '#c8923a', '#4f8078', '#b88a60', ['#c8923a', '#5a3628', '#4f8078', '#f7eedc', '#a84a3a', '#e8c89a', '#8a6a8a', '#7a4a30'], '#f6eddb'), floor: 'planks', wall: 'panels' },
   ] },
@@ -276,11 +276,12 @@ const PLAN_LIST = {
   organicShop: { ...HALL, back: ['super-dairy', 'super-cheese'], sides: ['super-dry', 'super-veg', 'super-bread', 'super-dry', 'super-veg'], aisles: { run: ['super-run'], end: ['super-end-plain'], w: 0.84, endD: 0.42 }, window: { ...HALL.window, ids: ['super-apples', 'super-bananas'] }, looks: [
     { palette: P('#f1eadb', '#b98a58', '#5f8a3a', '#7fa052', '#c0a078', HALL_GOODS, '#efe8da'), floor: 'planks', wall: 'plain' },
   ] },
-  toko: { ...GROCERY, sides: ['grocer-shelves-b', 'grocer-shelves', 'grocer-fruit'], looks: [
+  // A toko cooks: dishes in a warm case at the glass and on the counter, the menu over it, one side of the shop for rice, tins and sauces (David 2026-12-27).
+  toko: { ...TAKE, packs: ['warung', 'grocer', 'takeaway'], back: ['warung-wall-menu', 'warung-wall'], sides: ['grocer-shelves-b', 'take-drinks', 'grocer-shelves'], floor: [], bar: 'warung-counter', window: baskets('warung-window'), looks: [
     { palette: P('#f7e8c8', '#a8683a', '#c8352c', '#2f8a6a', '#c8a882', ['#c8352c', '#f2b830', '#2f8a6a', '#f7ecd2', '#e8743a', '#3f6fa0', '#8a3a5a', '#a8b83a'], '#f8ecd2'), floor: 'tiles', wall: 'plain' },
   ] },
   // The cooked side of a toko or a Surinamese eethuis: a glass case of dishes, a few tables; no groceries, no burgers.
-  warung: { ...TAKE, packs: ['warung', 'cafe', 'takeaway'], back: ['warung-wall-menu', 'warung-wall'], sides: ['warung-wall', 'warung-wall', 'take-drinks'], bar: 'warung-counter', looks: [
+  warung: { ...TAKE, packs: ['warung', 'cafe', 'takeaway'], back: ['warung-wall-menu', 'warung-wall'], sides: ['warung-wall', 'warung-wall', 'take-drinks'], bar: 'warung-counter', window: baskets('warung-window'), looks: [
     { palette: P('#f3e4c4', '#8a5a34', '#a8382a', '#2f6a5a', '#b98a5a', ['#a8382a', '#e8b83a', '#2f6a5a', '#f3ead2', '#d8743a', '#4a6a8a', '#7a4a2a', '#8a9a4a'], '#f6ecd2'), floor: 'tiles', wall: 'plain' },
     { palette: P('#dfeade', '#a8743f', '#2f7a5a', '#d8853a', '#c4a47a', ['#2f7a5a', '#e8b83a', '#c8442f', '#f5efdc', '#5a8aa8', '#d8853a', '#6a3f2a', '#9ab05a'], '#edf2e4'), floor: 'planks', wall: 'plain' },
   ] },
@@ -342,9 +343,9 @@ const PLAN_LIST = {
     { palette: P('#e2efe8', '#c49058', '#2f8a70', '#f08a4a', '#d8ceb8', ['#2f8a70', '#f08a4a', '#f2cc4a', '#f7f2e2', '#c8443a', '#5a8ab0', '#a8c05a', '#4a4a54'], '#eef4ee'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f9e3a8', '#a8683c', '#2f6aa0', '#e0483a', '#d6c09a', ['#2f6aa0', '#e0483a', '#f5efdc', '#58a068', '#f0a03a', '#7a4a8a', '#c8d060', '#3a3a44'], '#fbecc4'), floor: 'tiles', wall: 'panels' },
   ] },
-  doner: { ...TAKE, back: ['take-spit', 'take-kitchen'], looks: [
+  doner: { ...TAKE, back: ['take-spit', 'take-worktop', 'take-kitchen'], sides: ['take-ledge', 'take-drinks', 'take-ledge'], looks: [
     { palette: P('#f8e6c8', '#a86a3c', '#c8302a', '#2f7a4a', '#d6c4a6', ['#c8302a', '#2f7a4a', '#f2c23a', '#f7efdc', '#e8803a', '#3f6a9a', '#8a4a2a', '#5a3a3a'], '#f9ecd4'), floor: 'tiles', wall: 'plain' },
-    { palette: P('#e4eef2', '#b8824e', '#2f78a8', '#f0a83a', '#d2cdbc', ['#2f78a8', '#f0a83a', '#d8483a', '#f7f3e6', '#5aa070', '#8a5a3a', '#e8c86a', '#3f3f4a'], '#f0f4f3'), floor: 'board', wall: 'plain' },
+    { palette: P('#e4eef2', '#b8824e', '#2f78a8', '#f0a83a', '#d2cdbc', ['#2f78a8', '#f0a83a', '#d8483a', '#f7f3e6', '#5aa070', '#8a5a3a', '#e8c86a', '#3f3f4a'], '#f0f4f3'), floor: 'tiles', wall: 'plain' },
   ] },
   snackWall: { ...TAKE, back: ['take-hatches', 'take-hatches', 'take-kitchen'], sides: ['take-hatches', 'take-ledge'], looks: [
     { palette: P('#f8efdc', '#c8a070', '#d83a2f', '#f2c03a', '#d8d0bc', ['#d83a2f', '#f2c03a', '#f7f2e2', '#3f7ab0', '#e8803a', '#5aa060', '#8a4a2a', '#3a3a40'], '#faf2e0'), floor: 'tiles', wall: 'plain' },
@@ -442,7 +443,7 @@ const PLAN_LIST = {
     { palette: P('#f4e4cc', '#9a6a42', '#b5523a', '#4f8a7a', '#b98d62', ['#b5523a', '#e8b850', '#4f8a7a', '#f5ecd8', '#35566f', '#d88a5a', '#8a5a7a', '#7a8a4a'], '#f4e4cc'), floor: 'planks', wall: 'panels' },
     { palette: P('#e0e9dc', '#a87a4c', '#3f6f5a', '#e0905a', '#bf9f74', ['#3f6f5a', '#e0905a', '#f0e6d0', '#b84a3a', '#6f94a8', '#e8c260', '#8a6a8a', '#5a4a3a'], '#e0e9dc'), floor: 'planks', wall: 'plain' },
   ] },
-  hardware: { packs: ['diy'], back: ['diy-wall-tools', 'diy-wall-paint'], sides: ['diy-wall-power', 'diy-wall-tools', 'diy-wall-paint'], wallH: 2.3, floor: [['diy-stand', 1.6, 0.75]], turn: 0, window: baskets('diy-window'), lamp: { id: 'any-track', each: 1.9 }, looks: [
+  hardware: { packs: ['diy'], back: ['diy-wall-tools', 'diy-wall-iron'], sides: ['diy-wall-brooms', 'diy-wall-power', 'diy-wall-iron', 'diy-wall-tools'], wallH: 2.3, floor: [['diy-stand', 1.6, 0.75]], turn: 0, window: baskets('diy-window'), lamp: { id: 'any-track', each: 1.9 }, looks: [
     { palette: P('#f3ead6', '#b98552', '#d8502f', '#2f7f94', '#cbb089', ['#d8502f', '#f2b83a', '#2f7f94', '#f7efdc', '#5a9a5a', '#e8885a', '#7a5a9a', '#3a4a6a'], '#f8f0e0'), floor: 'planks', wall: 'plain' },
     { palette: P('#f2f1ec', '#d8c2a0', '#2f4f7a', '#e8a03a', '#d5d0c6', ['#2f4f7a', '#e8a03a', '#c8443a', '#f7f3ea', '#4f9a8a', '#e8b8a0', '#8a94b0', '#3a3a40'], '#f7f6f1'), floor: 'tiles', wall: 'plain' },
   ] },
@@ -515,9 +516,11 @@ const PLAN_LIST = {
     { palette: P('#f4e4cc', '#9a6a42', '#b5523a', '#4f8a7a', '#b98d62', ['#b5523a', '#e8b850', '#4f8a7a', '#f5ecd8', '#35566f', '#d88a5a', '#8a5a7a', '#7a8a4a'], '#f6ebd8'), floor: 'planks', wall: 'panels' },
     { palette: P('#eedfe6', '#8a5a48', '#7a3a5a', '#e0b060', '#c2a48a', ['#7a3a5a', '#e0b060', '#3f8a8a', '#f5ecdf', '#d8604a', '#5a6aa0', '#a8b86a', '#4a3a3a'], '#f4e9ee'), floor: 'board', wall: 'panels' },
   ] },
+  // Dim and brown, green or oxblood: dark boards, low lamps, old sofas (David 2026-12-27: "coffeeshops are darker/danker here generally").
   coffeeshop: { packs: ['weed', 'office', 'cafe', 'bar'], back: ['weed-wall-menu', 'weed-wall-neon'], sides: ['office-sofa', 'weed-wall-neon'], wallH: 2.3, floor: [['cafe-table', 1.5, 0.75]], turn: 0.4, bar: 'weed-counter', window: { ids: ['weed-window'], d: 0.55, w: 1.6, each: 2.2, deck: true, fit: [0.85, 1.1] }, lamp: { id: 'bar-globe', each: 1.7 }, looks: [
-    { palette: P('#e0e9dc', '#a87a4c', '#3f6f5a', '#e0905a', '#bf9f74', ['#3f6f5a', '#e0905a', '#f0e6d0', '#b84a3a', '#6f94a8', '#e8c260', '#8a6a8a', '#5a4a3a'], '#ebf0e4'), floor: 'planks', wall: 'plain' },
-    { palette: P('#f4e4cc', '#9a6a42', '#b5523a', '#4f8a7a', '#b98d62', ['#b5523a', '#e8b850', '#4f8a7a', '#f5ecd8', '#35566f', '#d88a5a', '#8a5a7a', '#7a8a4a'], '#f6ebd8'), floor: 'planks', wall: 'panels' },
+    { palette: P('#2f3f34', '#4a2f1e', '#6a4a24', '#c98a34', '#4e3624', ['#3f6a48', '#c98a34', '#cdbb92', '#8a3428', '#4a6472', '#b8923a', '#5f4a66', '#3a2c22'], '#354638'), floor: 'planks', wall: 'panels' },
+    { palette: P('#54302a', '#38221a', '#3f4f34', '#d08a3a', '#46301f', ['#8a3a2a', '#c8943c', '#3f6a54', '#cbb88e', '#35485a', '#a8602e', '#5f3f58', '#5a6434'], '#5c362e'), floor: 'planks', wall: 'panels' },
+    { palette: P('#6b5230', '#3a2618', '#7a2c26', '#4f7a4a', '#4a3322', ['#7a2c26', '#b8862f', '#4f7a4a', '#c8b484', '#3f5262', '#9a5a2a', '#4f3a5a', '#33291f'], '#735937'), floor: 'planks', wall: 'plain' },
   ] },
   smartshop: { packs: ['smoke', 'brew'], back: ['smoke-wall-smart'], sides: ['smoke-wall-smart', 'brew-wall-drawers'], wallH: 2.3, floor: [['brew-counter', 1.6, 0.7]], sparse: true, window: baskets('smoke-window-smart'), lamp: { id: 'any-track', each: 1.9 }, looks: [
     { palette: P('#e4efdc', '#b98a5a', '#4a8f4a', '#8a5aa0', '#c8b08a', ['#4a8f4a', '#8a5aa0', '#e8b83a', '#f4f0e0', '#d8502e', '#3f8a94', '#a8c85a', '#4a3a5a'], '#eff4e8'), floor: 'planks', wall: 'panels' },
