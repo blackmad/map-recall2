@@ -8,6 +8,7 @@
 import { kitShopOf, type KitShopTable } from './kitShop.ts';
 import { planKitRooms, shopFacings, writeKitRooms, type KitShop, type PandRange, type ShopFacing } from './kitDress.ts';
 import { shopRoomLayers } from '../look/shopRoomAtlas.ts';
+import { positionsOf } from '../rendererShared/fastBounds.ts';
 
 let table: KitShopTable | null = null;
 let tableReady: Promise<KitShopTable | null> | null = null;
@@ -21,13 +22,12 @@ export function installKitDressTable(t: KitShopTable | null): void { table = t; 
  * A mesh's positions in the scene root's frame, metres, as a flat xyz array: a meshopt GLB carries interleaved, quantised
  * positions with the dequantising scale on the node (KHR_mesh_quantization), so the raw attribute is not metres.
  */
-function flat(mesh: any, root: any): Float32Array {
+function flat(mesh: any, rootInverse: any): Float32Array {
   const attr = mesh.geometry.getAttribute('position');
-  root.updateMatrixWorld(true);
-  const m = mesh.matrixWorld.clone().premultiply(root.matrixWorld.clone().invert()), e = m.elements;
-  const out = new Float32Array(attr.count * 3);
+  const m = mesh.matrixWorld.clone().premultiply(rootInverse), e = m.elements;
+  const out = new Float32Array(attr.count * 3), p = positionsOf(attr);
   for (let i = 0; i < attr.count; i++) {
-    const x = attr.getX(i), y = attr.getY(i), z = attr.getZ(i);
+    const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
     out[i * 3] = e[0] * x + e[4] * y + e[8] * z + e[12];
     out[i * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
     out[i * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
@@ -43,6 +43,8 @@ export interface KitChunkScan { glass: any[]; shopPands: Set<number>; facings: M
  * live retail-bay layer draws its shop, so the kit dress stays off it.
  */
 export function scanKitChunk(scene: any): KitChunkScan {
+  scene.updateMatrixWorld(true);
+  const rootInverse = scene.matrixWorld.clone().invert();
   const glass: any[] = [], shopPands = new Set<number>(), slotPands = new Set<number>(), shop: { positions: ArrayLike<number>; index: ArrayLike<number> | null; ranges: PandRange[] }[] = [];
   scene.traverse((o: any) => {
     if (!o.isMesh || Array.isArray(o.material)) return;
@@ -51,7 +53,7 @@ export function scanKitChunk(scene: any): KitChunkScan {
     if (ud.canalhouseSurface === 'void' && ranges?.length) for (const [p] of ranges) slotPands.add(p);
     if (ud.canalhouseSurface === 'shop' && ranges?.length && pos) {
       for (const [p] of ranges) shopPands.add(p);
-      shop.push({ positions: flat(o, scene), index: o.geometry.getIndex()?.array ?? null, ranges });
+      shop.push({ positions: flat(o, rootInverse), index: o.geometry.getIndex()?.array ?? null, ranges });
     }
   });
   for (const p of slotPands) shopPands.delete(p);
@@ -65,28 +67,36 @@ export interface KitDressReport { pands: number; runs: number; vertices: number;
  * `roomBase` the first shop-room layer. Sets the slot look's `shopRoomRange` uniform (`uniforms`) when anything is dressed.
  */
 export function dressKitChunk(THREE: any, scene: any, scan: KitChunkScan, chunkPands: readonly { buildingId?: string }[], roomBase: number, uniforms?: { shopRoomRange?: { value: number[] } }): KitDressReport {
+  let out: KitDressReport = { pands: 0, runs: 0, vertices: 0, glass: scan.glass.length, shopPands: scan.shopPands.size, table: !!table };
+  for (const step of dressKitChunkSteps(THREE, scene, scan, chunkPands, roomBase, uniforms, r => { out = r; })) step();
+  return out;
+}
+
+/** Sliced version of `dressKitChunk` for `_inTurns`: one step per glass mesh plus final slot layout pass. */
+export function dressKitChunkSteps(THREE: any, scene: any, scan: KitChunkScan, chunkPands: readonly { buildingId?: string }[], roomBase: number, uniforms: { shopRoomRange?: { value: number[] } } | undefined, onReport: (r: KitDressReport) => void): (() => void)[] {
   const report: KitDressReport = { pands: 0, runs: 0, vertices: 0, glass: scan.glass.length, shopPands: scan.shopPands.size, table: !!table };
-  if (!table || !scan.glass.length || !scan.shopPands.size) return report;
+  if (!table || !scan.glass.length || !scan.shopPands.size) {
+    return [() => onReport(report)];
+  }
+  scene.updateMatrixWorld(true);
+  const rootInverse = scene.matrixWorld.clone().invert();
   const shops = new Map<number, KitShop | null>();
   const shopOf = (p: number): KitShop | null => {
     if (!shops.has(p)) {
       const id = chunkPands[p]?.buildingId;
-      // The street front's own resolution (kitShop.ts): successor, trade, refinement and goods, so a restaurant's room has tables.
       shops.set(p, id && scan.shopPands.has(p) ? kitShopOf(table!, id) : null);
     }
     return shops.get(p)!;
   };
   const dressed: any[] = [];
-  for (const mesh of scan.glass) {
+  const steps: (() => void)[] = scan.glass.map(mesh => () => {
     const g = mesh.geometry, pos = g.getAttribute('position'), layer = g.getAttribute('layer'), tint = g.getAttribute('tint');
     const uv = g.getAttribute('uv');
-    if (!pos || !layer || !tint || !uv || layer.isInterleavedBufferAttribute || tint.isInterleavedBufferAttribute) continue;
-    const plan = planKitRooms({ positions: flat(mesh, scene), index: g.getIndex()?.array ?? null }, g.userData.pandRanges, shopOf, {}, scan.facings);
-    if (!plan.writes.size) continue;
+    if (!pos || !layer || !tint || !uv || layer.isInterleavedBufferAttribute || tint.isInterleavedBufferAttribute) return;
+    const plan = planKitRooms({ positions: flat(mesh, rootInverse), index: g.getIndex()?.array ?? null }, g.userData.pandRanges, shopOf, {}, scan.facings);
+    if (!plan.writes.size) return;
     let accent = g.getAttribute('accent');
     if (!accent) g.setAttribute('accent', accent = new THREE.BufferAttribute(new Uint8Array(pos.count * 4).fill(255), 4, true));
-    // uv: write through the attribute (a meshopt GLB's uv is interleaved and may be normalised ushort; the pane uv 0..1
-    // fits either), so the glass keeps its siblings' attribute layout and still merges.
     const uvs = new Float32Array(pos.count * 2);
     writeKitRooms(plan, roomBase, { layer: layer.array, tint: tint.array, accent: accent.array, uv: uvs });
     for (const v of plan.writes.keys()) uv.setXY(v, uvs[v * 2], uvs[v * 2 + 1]);
@@ -96,13 +106,16 @@ export function dressKitChunk(THREE: any, scene: any, scan: KitChunkScan, chunkP
     report.runs += plan.runs.length; report.vertices += plan.writes.size;
     report.pands += new Set(plan.runs.map(r => r.pand)).size;
     dressed.push(mesh);
-  }
-  if (!dressed.length) return report;
-  // Same layout for every slot mesh of the chunk, so the dressed glass merges with its material's siblings.
-  scene.traverse((o: any) => {
-    const g = o.isMesh ? o.geometry : null;
-    if (g?.getAttribute('layer') && !g.getAttribute('accent')) g.setAttribute('accent', new THREE.BufferAttribute(new Uint8Array(g.getAttribute('position').count * 4).fill(255), 4, true));
   });
-  if (uniforms?.shopRoomRange) uniforms.shopRoomRange.value = [roomBase, roomBase + shopRoomLayers()];
-  return report;
+  steps.push(() => {
+    if (dressed.length) {
+      scene.traverse((o: any) => {
+        const g = o.isMesh ? o.geometry : null;
+        if (g?.getAttribute('layer') && !g.getAttribute('accent')) g.setAttribute('accent', new THREE.BufferAttribute(new Uint8Array(g.getAttribute('position').count * 4).fill(255), 4, true));
+      });
+      if (uniforms?.shopRoomRange) uniforms.shopRoomRange.value = [roomBase, roomBase + shopRoomLayers()];
+    }
+    onReport(report);
+  });
+  return steps;
 }

@@ -157,7 +157,7 @@ export class OverviewLayer implements FrameParticipant {
   private coverKey = '';
   private coveredR = 0;
   /** Span-culled geometries (cutSpans): the mesh that owns the spans and every mesh drawing that geometry. */
-  private readonly spanned: { owner: THREE.Mesh; meshes: THREE.Mesh[]; line: boolean }[] = [];
+  private readonly spanned: { owner: THREE.Mesh; meshes: THREE.Mesh[]; line: boolean; margin?: number }[] = [];
   private spansOn = true;
   /** Building footprints in the roof tone (overviewFootprints.ts), from the streamed buildings. */
   readonly footprints: OverviewFootprints;
@@ -372,11 +372,16 @@ export class OverviewLayer implements FrameParticipant {
       }
     }
     // The spans' spheres were built round the stored (z = 0, centreline) vertices: grow them by the draw depth and,
-    // for lines, the corner extrusion (uHalf × √2) of the widest mesh drawing that geometry.
+    // for lines, the corner extrusion (uHalf × √2) of the widest mesh drawing that geometry. Skip the ~20,000-span
+    // walk while the margin has moved less than 5 cm (steady riding only drifts latitude by millidegrees).
     for (const sp of this.spanned) {
       let half = 0;
       if (sp.line) for (const m of sp.meshes) half = Math.max(half, (m.material as THREE.ShaderMaterial).uniforms.uHalf.value as number);
-      growTileSpheres(sp.owner, half * Math.SQRT2 + Math.abs(this.depth.value) + 1);
+      const margin = half * Math.SQRT2 + Math.abs(this.depth.value) + 1;
+      if (sp.margin === undefined || Math.abs(margin - sp.margin) > 0.05) {
+        sp.margin = margin;
+        growTileSpheres(sp.owner, margin);
+      }
     }
     // Inside the radius the own ground fully covers round the rider the flat fills and lines would only be overdraw:
     // discard them there (checked twice a second; the ground's ring changes a cell at a time).

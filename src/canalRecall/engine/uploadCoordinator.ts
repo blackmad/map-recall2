@@ -88,9 +88,9 @@ export class UploadCoordinator {
       this.admitted++;
       if (b > this.limitBytes) {
         this.oversized++;
-        // Hold the next frame's uploads for 1 vsync: next beginFrame decrements 2 -> 1 (held),
-        // and the following beginFrame decrements 1 -> 0 (uploads resume).
-        this.cooldownFrames = 2;
+        // Hold subsequent frames proportionally to the burst (1 vsync at 1.5x limit, up to 3 vsyncs for >= 3x bursts)
+        // so Metal / ANGLE command queues drain multi-megabyte uploads before another large upload lands.
+        this.cooldownFrames = Math.min(4, Math.max(2, Math.floor(b / this.limitBytes) + 1));
       }
       if (this.usedThisFrame > this.maxFrameBytes) this.maxFrameBytes = this.usedThisFrame;
       return true;

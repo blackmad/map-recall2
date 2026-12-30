@@ -121,12 +121,14 @@ export function pickEvictionsByBytes(models: readonly ByteResidentModel[], { bud
   return out;
 }
 
-/** Per-tier byte budgets (MB): measured on the belt route, see desktop-power-20261127.md "Residency by bytes". */
-export const LANDMARK_BUDGET_MB = { desktop: 256, touch: 20 };
+/** Per-tier byte budgets (MB): measured on the belt route, see desktop-power-20261127.md "Residency by bytes".
+ *  Touch raised 20 -> 44 MB (and 24 -> 56 models, below) after PR #1015's 338 canal houses caused 24-model thrashing;
+ *  `?touchLandmarkPopin=0` restores the 20 MB / 24-model / 25 px / 250 ms thresholds for A/B comparison. */
+export const LANDMARK_BUDGET_MB = { desktop: 256, touch: 44 };
 /** The keep radius in metres (`?landmarkKeepM=`; 0 turns it off). */
 export const LANDMARK_KEEP_M = 500;
 /** The model-count ceiling under the byte budget. */
-export const LANDMARK_MAX_MODELS = { desktop: 400, touch: 24 };
+export const LANDMARK_MAX_MODELS = { desktop: 400, touch: 56 };
 
 export interface ResidencyPolicy {
   /** 'bytes' (the default) or 'count' (the fixed model count before, `?landmarkBudgetMB=0` or `?landmarkBudget=N`). */
@@ -151,14 +153,17 @@ export interface ResidencyPolicy {
  */
 export function landmarkResidencyPolicy(search: string, coarsePointer: boolean): ResidencyPolicy {
   const tier = coarsePointer ? 'touch' : 'desktop';
+  const legacyTouch = coarsePointer && /[?&]touchLandmarkPopin=(0|false|off)\b/.test(search);
   const mbMatch = /[?&]landmarkBudgetMB=(\d+(?:\.\d+)?)/.exec(search), countAsked = /[?&]landmarkBudget=(\d+)/.test(search);
   const keepMatch = /[?&]landmarkKeepM=(\d+)/.exec(search);
   const keepM = keepMatch ? Number(keepMatch[1]) : LANDMARK_KEEP_M;
   const mb = mbMatch ? Number(mbMatch[1]) : null;
   const count = landmarkResidencyBudget(search, coarsePointer);
   if (mb === 0 || (mb === null && countAsked)) return { mode: 'count', models: count, budgetBytes: Infinity, keepM: 0, airModels: count };
-  const budgetBytes = Math.max(1, mb ?? LANDMARK_BUDGET_MB[tier]) * 1024 * 1024;
-  return { mode: 'bytes', models: countAsked ? count : LANDMARK_MAX_MODELS[tier], budgetBytes, keepM, airModels: count };
+  const defaultMb = legacyTouch ? 20 : LANDMARK_BUDGET_MB[tier];
+  const defaultModels = legacyTouch ? 24 : LANDMARK_MAX_MODELS[tier];
+  const budgetBytes = Math.max(1, mb ?? defaultMb) * 1024 * 1024;
+  return { mode: 'bytes', models: countAsked ? count : defaultModels, budgetBytes, keepM, airModels: count };
 }
 
 /**
@@ -288,7 +293,11 @@ export const LANDMARK_SCREEN_NEAR_M = 250;
 /** How far past the screen's edge (in half screens) a model loads, and how far past it one already there is kept. */
 export const LANDMARK_SCREEN_LOAD_MARGIN = 0.35, LANDMARK_SCREEN_KEEP_MARGIN = 0.7;
 /** While models wait beside the screen, the request walk runs at most this often. */
-export const LANDMARK_SCREEN_WALK_MS = 250;
+export const LANDMARK_SCREEN_WALK_MS = 120;
+
+export function landmarkScreenWalkMs(search: string): number {
+  return /[?&]touchLandmarkPopin=(0|false|off)\b/.test(search) ? 250 : LANDMARK_SCREEN_WALK_MS;
+}
 
 /**
  * Metres within which a model is wanted off the screen too; null: everything in the view's bounds is wanted, as before.
@@ -301,12 +310,14 @@ export function landmarkScreenNearM(search: string, coarsePointer: boolean): num
 }
 
 /** Under this radius on the screen, in CSS pixels, a model on touch stays the plain building; one that is held goes a fifth later. */
-export const LANDMARK_SCREEN_MIN_PX = 25;
+export const LANDMARK_SCREEN_MIN_PX = 18;
 
 /** The smallest radius on the screen a model is held for, CSS pixels; 0: any. Touch only; `?landmarkMinPx=<n>` sets it, 0 turns it off. */
 export function landmarkScreenMinPx(search: string, coarsePointer: boolean): number {
   const m = /[?&]landmarkMinPx=(\d+)/.exec(search);
-  return m ? Number(m[1]) : coarsePointer ? LANDMARK_SCREEN_MIN_PX : 0;
+  if (m) return Number(m[1]);
+  if (!coarsePointer) return 0;
+  return /[?&]touchLandmarkPopin=(0|false|off)\b/.test(search) ? 25 : LANDMARK_SCREEN_MIN_PX;
 }
 
 /** Whether a model is too small on the screen to hold. `px` null: not measurable yet, so it is not. */

@@ -464,7 +464,7 @@ function groundNearFlag(): 'block' | 'cell' | 'all' {
 type LngLat = [number, number];
 
 /** `fade`: a cell that just arrived dissolves in over FADE_MS (screen-door dither on per-cell material clones); the clones go when it ends. */
-interface Fade { start: number; uniform: { value: number }; meshes: { mesh: any; original: any; clone: any }[] }
+interface Fade { start: number; uniform: { value: number }; meshes: { mesh: any; original: any; clone: any }[]; warming?: { mesh: any; bytes: number }[]; bornFrame?: boolean }
 /** A far block on screen: one mesh per 1 km part, keyed by the streamed cell it stands in for. */
 interface FarResident { key: string; group: any; parts: Map<string, any>; triangles: number; bytes: number }
 interface Resident { key: string; lod: 0 | 1; detail: CellDetail; /** cellPieces.ts; undefined: whole. */ pieces?: Pieces; /** From its finished file, so asking again is cheap. */ finished?: boolean; group: any; materials: any[]; textures: any[]; triangles: number; bytes: number; maskInfo: { x0: number; y0: number; res: number } | null; fade?: Fade }
@@ -986,7 +986,10 @@ export class OwnGround {
     while (this.patchQueue.length) this.installPatch(this.patchQueue.shift()!);
     for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : patched ? 0 : 1; n > 0 && this.installQueue.length; n--) {
       const next = this.installQueue[0];
-      if (!uploadCoordinator().tryConsume(next.stats?.bytes ?? 0, isCovered)) break;
+      const totalBytes = next.stats?.bytes ?? 0;
+      const stageLayers = !isCovered && !this.resident.has(next.key) && this.opts.fadeMs > 0 && totalBytes > 2 * 1024 * 1024 && this.stageGroundLayersOn();
+      const firstFrameBytes = stageLayers ? Math.min(2 * 1024 * 1024, totalBytes) : totalBytes;
+      if (!uploadCoordinator().tryConsume(firstFrameBytes, isCovered)) break;
       this.installQueue.shift();
       this.install(next);
     }
@@ -1779,13 +1782,34 @@ export class OwnGround {
     return fadeClone(source, fade);
   }
 
+  private stageGroundLayersOn(): boolean {
+    const g = globalThis as { __canalRecallStageGroundLayers?: boolean; location?: { search?: string } };
+    if (typeof g.__canalRecallStageGroundLayers === 'boolean') return g.__canalRecallStageGroundLayers;
+    return !/[?&]stageGroundLayers=(0|false|off)\b/.test(g.location?.search ?? '');
+  }
+
   /** Advance the dissolve of arriving cells; nothing runs (and nothing repaints) when no cell is fading. */
   private tickFades(): void {
     if (!this.fading.size) return;
     const now = performance.now();
+    const coord = uploadCoordinator();
     for (const key of [...this.fading]) {
       const r = this.resident.get(key), f = r?.fade;
       if (!r || !f) { this.fading.delete(key); continue; }
+      if (f.warming?.length) {
+        if (f.bornFrame) { f.bornFrame = false; f.start = now; continue; }
+        let warmed = 0;
+        while (f.warming.length) {
+          const next = f.warming[0];
+          if (warmed > 0 && warmed + next.bytes > 2 * 1024 * 1024) break;
+          if (!coord.tryConsume(next.bytes)) break;
+          f.warming.shift()!.mesh.visible = true;
+          warmed += next.bytes;
+        }
+        f.start = now;
+        f.uniform.value = 0;
+        continue;
+      }
       const t = Math.min(1, (now - f.start) / this.opts.fadeMs);
       f.uniform.value = t;
       if (t >= 1) {
@@ -1932,14 +1956,17 @@ export class OwnGround {
     if (cell.mask) {
       const tex = this.pixels.once(new THREE.DataTexture(cell.mask.texels, cell.mask.width, cell.mask.height, THREE.RGFormat, THREE.UnsignedByteType));
       tex.minFilter = tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.unpackAlignment = 2; tex.needsUpdate = true;
+      try { this.frame?.renderer?.initTexture?.(tex); } catch { /* context unavailable */ }
       textures.push(tex);
       uniforms = { waterMask: { value: tex }, maskOrigin: { value: new THREE.Vector2(cell.mask.x0, cell.mask.y0) }, maskSize: { value: new THREE.Vector2(cell.mask.width * cell.mask.res, cell.mask.height * cell.mask.res) } };
     }
-    let triangles = 0, bytes = 0;
-    const fade: Fade | undefined = arriving ? { start: performance.now(), uniform: { value: 0 }, meshes: [] } : undefined;
+    let triangles = 0, bytes = 0, initialBytes = 0;
+    const stageWarming = arriving && !patch && !this.covered() && (cell.stats?.bytes ?? 0) > 2 * 1024 * 1024 && this.stageGroundLayersOn();
+    const fade: Fade | undefined = arriving ? { start: performance.now(), uniform: { value: 0 }, meshes: [], ...(stageWarming ? { warming: [], bornFrame: true } : {}) } : undefined;
     for (const layer of GROUND_LAYERS) {
       const p = cell.layers[layer];
       if (!p) continue;
+      const layerBytes = gpuMeshBytes(p as GpuMesh);
       let material = this.base[layer];
       if (uniforms && CUT[layer]) { material = this.cutMaterial(layer, uniforms); materials.push(material); }
       else if (uniforms && this.shoreWater && layer === 'water') { material = cutClone(this.base[layer], uniforms as any, 'keep'); materials.push(material); }
@@ -1956,9 +1983,13 @@ export class OwnGround {
       this.tile(mesh, cell.tiles ? cell.tiles[layer] ?? null : undefined, pieceTileGrid(cellTileGrid(this.opts.tiles, this.opts.nearTiles, cell.lod, cell.detail), cell.pieces));
       if (this.canalSeen && layer === 'water') for (const o of [mesh, ...(mesh.userData.tiles ?? [])]) { const before = o.onBeforeRender; o.onBeforeRender = (...a: unknown[]) => { this.waterDrawn = true; before.apply(o, a); }; }
       if (!patch && this.reachM > 0 && cell.lod === 0 && cell.detail === 'full' && REACH_LAYERS.has(layer)) this.reachMeshes.set(cell.key, [...(this.reachMeshes.get(cell.key) ?? []), mesh]);
+      if (fade?.warming) {
+        if (initialBytes === 0 || initialBytes + layerBytes <= 2 * 1024 * 1024) initialBytes += layerBytes;
+        else { mesh.visible = false; fade.warming.push({ mesh, bytes: layerBytes }); }
+      }
       group.add(mesh);
       triangles += p.indices.length / 3;
-      bytes += gpuMeshBytes(p as GpuMesh);
+      bytes += layerBytes;
     }
     group.matrixAutoUpdate = false;
     this.root.add(group);

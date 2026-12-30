@@ -306,29 +306,43 @@ export class CityExtras {
     if (this.hookStep >= steps.length) { this.hookedGround = ground; this.hookingGround = null; }
   }
   /**
-   * New relief or decks arrived. Trees re-base at once (cheap: one height per tree). Landmarks re-base at most every
-   * LANDMARK_REBASE_MS, with a trailing pass from `tick`: a street chunk samples the relief under every ground-level
-   * vertex of every pand (signature-landmarks-source.js _applyChunkPandBases), 0.38 ms a frame in the fair A/B when
-   * it ran on each ground revision (60 calls in 12 s against MapLibre's 10).
+   * New relief or decks arrived. Trees re-base at once (cheap: one height per tree). Other street-prop layers
+   * re-base 2 layers per frame during live riding (`?sliceExtrasBases=0` runs all synchronously as before) so all ~13
+   * layers never block a single frame for 31 ms. Landmarks re-base at most every LANDMARK_REBASE_MS from `tick`.
    */
   refreshGroundBases(now = performance.now()): void {
     this.trees?.refreshGroundBases?.();
-    this.furniture?.refreshGroundBases?.();
-    this.markets?.refreshGroundBases();
-    this.terraces?.refreshGroundBases();
-    this.flags?.refreshGroundBases();
-    this.turbines?.refreshGroundBases();
-    this.icons?.refreshGroundBases();
-    this.bikes?.refreshGroundBases();
-    this.cityLife?.refreshGroundBases();
-    for (const layer of this.streetLife) layer.refreshGroundBases();
-    this.planting?.refreshGroundBases();
-    this.delivery?.refreshGroundBases();
+    const steps: (() => void)[] = [
+      ...(this.furniture ? [() => this.furniture.refreshGroundBases?.()] : []),
+      ...(this.markets ? [() => this.markets!.refreshGroundBases()] : []),
+      ...(this.terraces ? [() => this.terraces!.refreshGroundBases()] : []),
+      ...(this.flags ? [() => this.flags!.refreshGroundBases()] : []),
+      ...(this.turbines ? [() => this.turbines!.refreshGroundBases()] : []),
+      ...(this.icons ? [() => this.icons!.refreshGroundBases()] : []),
+      ...(this.bikes ? [() => this.bikes!.refreshGroundBases()] : []),
+      ...(this.cityLife ? [() => this.cityLife!.refreshGroundBases()] : []),
+      ...this.streetLife.map(layer => () => layer.refreshGroundBases()),
+      ...(this.planting ? [() => this.planting!.refreshGroundBases()] : []),
+      ...(this.delivery ? [() => this.delivery!.refreshGroundBases()] : []),
+    ];
+    const coord = W().__canalUploadCoordinator;
+    const sliceOn = !/[?&]sliceExtrasBases=(0|false|off)\b/.test(W().location?.search ?? '')
+      && coord && !coord.hurried?.();
+    if (!sliceOn) {
+      this.pendingBaseSteps.length = 0;
+      for (const s of steps) s();
+    } else {
+      this.pendingBaseSteps = steps;
+    }
     this.landmarkRebaseDue = true;
     this.tick(now);
   }
-  /** Per frame: runs a due landmark re-base once the throttle allows. */
+  /** Per frame: drains sliced prop-layer ground re-bases and runs a due landmark re-base once the throttle allows. */
   tick(now = performance.now()): void {
+    if (this.pendingBaseSteps.length) {
+      for (let k = 0; k < 2 && this.pendingBaseSteps.length; k++) this.pendingBaseSteps.shift()!();
+      if (this.pendingBaseSteps.length) this.host.repaint();
+    }
     this.markets?.update();
     if (!this.landmarkRebaseDue || now - this.landmarkRebasedAt < LANDMARK_REBASE_MS) return;
     this.landmarkRebaseDue = false;
@@ -336,6 +350,7 @@ export class CityExtras {
     this.signature?.refreshGroundBases?.();
     this.landmarkRebases++;
   }
+  private pendingBaseSteps: (() => void)[] = [];
   private landmarkRebaseDue = false;
   private landmarkRebasedAt = -Infinity;
   /** Landmark re-bases run (perf probe). */

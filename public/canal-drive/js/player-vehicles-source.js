@@ -336,7 +336,7 @@ class Vehicle3D {
     this.map.triggerRepaint();
   }
 
-  /** Compile the model's shaders (and the x-ray's) now, while the ride is
+  /** Compile the model's shaders (and the x-ray's) and upload its textures now, while the ride is
    *  still loading, instead of on the first frame the vehicle is visible. */
   _precompile() {
     if (!this.sharedFrame?.compile || !this._scene) return;
@@ -344,6 +344,22 @@ class Vehicle3D {
     this._scene.traverse(o => { if (!o.visible) { hidden.push(o); o.visible = true; } });
     try { this.sharedFrame.compile(this._scene, 'overlay'); }
     finally { for (const o of hidden) o.visible = false; }
+    const renderer = this.sharedFrame.renderer;
+    let initTex = typeof renderer?.initTexture === 'function';
+    if (initTex) {
+      try { initTex = new URLSearchParams(window.location?.search ?? '').get('prewarmVehicleTextures') !== '0'; } catch { /* default on */ }
+    }
+    if (initTex) {
+      const seen = new Set();
+      this._scene.traverse(o => {
+        if (!o.isMesh || !o.material) return;
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+          for (const v of Object.values(m || {})) {
+            if (v?.isTexture && !seen.has(v)) { seen.add(v); try { renderer.initTexture(v); } catch { /* context unavailable */ } }
+          }
+        }
+      });
+    }
   }
 
   /**

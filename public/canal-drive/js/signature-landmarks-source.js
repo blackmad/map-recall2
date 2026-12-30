@@ -20,7 +20,7 @@ import { shopRoomLayers } from '../../../src/canalRecall/look/shopRoomAtlas.ts';
 import { shopRoomBase } from '../../../src/canalRecall/retailPages.ts';
 import { retailLogoLayer } from '../../../src/canalRecall/retailLogos.ts';
 import { kitDressOn } from '../../../src/canalRecall/kitRetail/kitDress.ts';
-import { dressKitChunk, kitDressTable, scanKitChunk } from '../../../src/canalRecall/kitRetail/kitDressThree.ts';
+import { dressKitChunk, dressKitChunkSteps, kitDressTable, scanKitChunk } from '../../../src/canalRecall/kitRetail/kitDressThree.ts';
 import { bespokeRoomsOn, installBespokeRooms } from '../../../src/canalRecall/kitRetail/bespokeRooms.ts';
 import { dressBespokeRooms } from '../../../src/canalRecall/kitRetail/bespokeRoomsThree.ts';
 import { softenBakedGlare } from '../../../src/canalRecall/glassGlareThree.ts';
@@ -32,15 +32,15 @@ import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlot
 import { arrivalPlan } from '../../../src/canalRecall/landmarks/arrivalPlan.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
 import { buildPickBvhs, nearestVisibleHit } from '../../../src/canalRecall/landmarks/pickBvh.ts';
-import { anchorDistanceM, coolingDown, landmarkLowReachM, modelReachM, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, LANDMARK_SCREEN_WALK_MS, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
-import { levelGpuBytes } from '../../../src/canalRecall/landmarks/residentBytes.ts';
+import { anchorDistanceM, coolingDown, landmarkLowReachM, modelReachM, keepReachM, keepSpareLevels, LANDMARK_SCREEN_KEEP_MARGIN, LANDMARK_SCREEN_LOAD_MARGIN, landmarkScreenWalkMs, landmarkScreenMinPx, tooSmallOnScreen, landmarkCooldownMs, landmarkReachM, landmarkResidencyPolicy, landmarkScreenNearM, screenWanted, pastMinDwell, pickEvictions, pickEvictionsByBytes, residentBytes, sphereOnScreen, withinReach } from '../../../src/canalRecall/landmarks/landmarkResidency.ts';
+import { levelGpuBytes, textureGpuBytes } from '../../../src/canalRecall/landmarks/residentBytes.ts';
 import { popFadeFlag } from '../../../src/canalRecall/engine/popFade.ts';
 // Lane P3 (#328, `?landmarkDissolve`): a level swap dissolves (screen-door, complementary) instead of switching in one frame.
 import { DissolveWarmth, LevelDissolves, NO_LEVEL, landmarkArriveFlag, landmarkDissolveFlag, landmarkHoldFlag, landmarkYieldFlag } from '../../../src/canalRecall/engine/levelDissolve.ts';
 import { freezeStaticMatrices } from '../../../src/canalRecall/landmarks/staticMatrices.ts';
 import { hasReleasedVertexData, releaseGeometryOnUpload, releaseShapeOnUpload, releaseVertexDataOnUpload } from '../../../src/canalRecall/landmarks/releaseVertexData.ts';
 import { withVertexData } from '../../../src/canalRecall/rendererShared/vertexReadBack.ts';
-import { SHADOW_STAND_IN_PENDING, disposeShadowStandIn, pageStandInCache, shadowStandInFor } from '../../../src/canalRecall/rendererShared/shadowStandIns.ts';
+import { SHADOW_STAND_IN_PENDING, disposeShadowStandIn, pageStandInCache, shadowStandInFor, shadowStandInSteps } from '../../../src/canalRecall/rendererShared/shadowStandIns.ts';
 import { ensureBounds, ensureGeometryBounds, pageFastBounds } from '../../../src/canalRecall/rendererShared/fastBounds.ts';
 import { levelDwellMs, levelSwapDue } from '../../../src/canalRecall/landmarks/levelDwell.ts';
 // The page's worker pool (engine/workerPool.ts; started by the building and ground layers) welds the shadow stand-ins off the main thread (#129).
@@ -197,9 +197,9 @@ export class SignatureLandmarks {
     this._removed = false;
     this._lastLevelMoveAt = -Infinity;
     this._lastLevelMoveZoom = NaN;
-    this._onMove = () => {
-      this._evictFar();
-      this._requestModels();
+    this._moveStepTimer = 0;
+    this._runMoveLevels = () => {
+      if (this._removed) return;
       if (flagOn('levelMoveThrottle') && !(this._suspended && this._reveal)) {
         const now = performance.now(), z = this.camera.zoom();
         if (now - this._lastLevelMoveAt < 120 && Math.abs(z - this._lastLevelMoveZoom) < 0.05) return;
@@ -207,6 +207,24 @@ export class SignatureLandmarks {
         this._lastLevelMoveZoom = z;
       }
       this._updateLevels();
+    };
+    this._onMove = () => {
+      if (this.sharedFrame && !this._suspended && !(globalThis.__canalUploadCoordinator?.hurried?.() ?? false)
+        && !window.__canalRecallLandmarkGateCheck && !window.__canalRecallLandmarkRequests
+        && flagOn('splitLandmarkMove') && typeof setTimeout === 'function') {
+        if (this._moveStepTimer) return;
+        this._moveStepTimer = setTimeout(() => {
+          this._moveStepTimer = 0;
+          if (this._removed) return;
+          this._evictFar();
+          this._requestModels();
+          setTimeout(this._runMoveLevels, 0);
+        }, 0);
+        return;
+      }
+      this._evictFar();
+      this._requestModels();
+      this._runMoveLevels();
     };
     /**
      * Residency (landmarks/landmarkResidency.ts): by GPU bytes of the resident levels with a keep radius (lane
@@ -227,6 +245,7 @@ export class SignatureLandmarks {
     /** Phones: only models on the screen or this close (metres) load and count as in view (landmarkResidency.ts); null: all in the bounds. */
     this.screenNearM = landmarkScreenNearM(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
     this.screenMinPx = landmarkScreenMinPx(window.location?.search ?? '', !!window.matchMedia?.('(pointer: coarse)')?.matches);
+    this.screenWalkMs = landmarkScreenWalkMs(window.location?.search ?? '');
     /**
      * No model loads below this zoom (2026-10-23). The overview raster draws the
      * city to z15.6; below z15 "visible" is every landmark in Amsterdam, which is
@@ -443,6 +462,7 @@ export class SignatureLandmarks {
     this._hostOpeningRevision = '[]';
     this.onHostWallOpeningsChanged();
     this._offView?.(); this._offView = null;
+    if (this._moveStepTimer) { clearTimeout(this._moveStepTimer); this._moveStepTimer = 0; }
     this._pending.clear();
     if (this._installQueue) this._installQueue.length = 0;
     this._levelFades?.flush();
@@ -1023,7 +1043,7 @@ export class SignatureLandmarks {
       const now = this._clipFromWorld?.elements;
       if (this._removed || !now || (judged && now.every((v, i) => v === judged[i]))) return;
       this._requestModels();
-    }, LANDMARK_SCREEN_WALK_MS);
+    }, this.screenWalkMs);
   }
 
   /** One request walk; `reveal` (the reveal hand-over) lets it run while suspended, for its remaining budget. */
@@ -1046,7 +1066,7 @@ export class SignatureLandmarks {
     // Models beside the screen wait (`screenNearM`); a turn brings them in without moving the bounds much, so the walk is
     // repeated on a clock while any wait.
     const screenRule = this.loadVisibleOnly && !reveal && this.screenNearM !== null && !this._aerialNow();
-    if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < LANDMARK_SCREEN_WALK_MS) return;
+    if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < this.screenWalkMs) return;
     const reachFrom = this.loadVisibleOnly && (Number.isFinite(this.reachM) || flagOn('lazyBuildingTypes')) ? this.camera.center() : null;
     let candidates = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
       !this._failed.has(spec.id) && (!this.loadVisibleOnly || (this._nearby(spec, undefined, view)
@@ -1138,9 +1158,11 @@ export class SignatureLandmarks {
           ...this._levelSteps(spec, gltf.scene, level, !spec.sharedModel),
           () => this._preparePlacementBounds(gltf.scene),
           () => this._prepareChunkInstallSteps(spec, gltf.scene, level),
-          () => this._prewarmShadowStandIn(spec, gltf.scene, level),
+          () => this._prewarmShadowStandInSteps(spec, gltf.scene, level),
         ], reveal)
-          .then(() => (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene))).then(() => {
+          .then(() => (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene)))
+          .then(() => this._prewarmTextures(spec, gltf.scene, reveal))
+          .then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
           if (reveal || !this._installQueue) { place(); return; }
@@ -1295,6 +1317,57 @@ export class SignatureLandmarks {
     return { side: this._texCapSide(), textures, capped, fullMB: Math.round(fullMB * 10) / 10, residentMB: Math.round(residentMB * 10) / 10, swaps: this._texCapSwaps || 0, ...(detail ? { rows } : {}) };
   }
 
+  /**
+   * Pre-uploads unique uninitialized textures on `scene` via `renderer.initTexture(tex)` one texture per budgeted frame
+   * (gated by UploadCoordinator) before `_installQueue` adds `scene` to `_sharedRoot`, eliminating 137–138 ms
+   * `three render main` stalls when multi-texture landmarks and block faces draw for the first time.
+   */
+  async _prewarmTextures(spec, scene, reveal = null) {
+    if (!scene || !this.sharedFrame || !flagOn('prewarmLandmarkTextures')) return;
+    const renderer = this.sharedFrame.renderer;
+    if (typeof renderer?.initTexture !== 'function') return;
+    const props = renderer.properties;
+    const textures = [];
+    const seen = new Set();
+    scene.traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        if (!m || m.userData?.[RECIPE_LOOK_SHARED]) continue;
+        for (const v of Object.values(m)) {
+          if (!v?.isTexture || seen.has(v)) continue;
+          seen.add(v);
+          if (props?.get?.(v)?.__webglTexture) continue;
+          textures.push(v);
+        }
+      }
+    });
+    if (!textures.length) return;
+    const hurried = !!reveal || this._suspended || (globalThis.__canalUploadCoordinator?.hurried?.() ?? false);
+    if (hurried) {
+      for (const tex of textures) {
+        if (this._removed) return;
+        try { renderer.initTexture(tex); } catch { /* context lost */ }
+      }
+      return;
+    }
+    const coord = globalThis.__canalUploadCoordinator;
+    for (const tex of textures) {
+      if (this._removed) return;
+      if (props?.get?.(tex)?.__webglTexture) continue;
+      const bytes = Math.max(64 * 1024, textureGpuBytes(tex) || 512 * 1024);
+      let spins = 0;
+      while (coord && !coord.tryConsume(bytes) && spins++ < 24) {
+        await this._turn();
+        if (this._removed) return;
+      }
+      if (props?.get?.(tex)?.__webglTexture) continue;
+      hitchBegin();
+      try { renderer.initTexture(tex); } catch { /* context lost */ }
+      finally { hitchEnd('landmark-tex-init', bytes, spec?.id); }
+      await this._turn();
+    }
+  }
+
   /** Shared frame: compile a decoded model's programs (as it will draw: receiving shadows) before it is placed. */
   _precompile(scene) {
     // Desktop-perf 2026-11-27 (`?fastBounds=0` off): bounds as three computes them, from the typed arrays, before the
@@ -1385,8 +1458,10 @@ export class SignatureLandmarks {
     // `wallExposure` (street chunks, look/chunkWallExposure.ts): the walls were matched to a photo strip; the sunny look
     // draws them at that colour normalised to sunlight.
     // `?kitDress=1` (kitRetail/kitDress.ts): the live tenant's room behind a street chunk's own shop glass.
-    const kitDress = city && spec?.chunkPands && kitDressOn() ? scanKitChunk(gltf.scene) : null;
-    const ready = kitDress ? Promise.all([this._recipeLookReady, kitDressTable(new URL('../data/extracts/amsterdam/shop-templates.json', window.location.href).href)]).then(([look]) => look) : this._recipeLookReady;
+    const sliceDress = flagOn('landmarkShadeSlice');
+    const wantKitDress = city && spec?.chunkPands && kitDressOn();
+    let kitDress = wantKitDress && !sliceDress ? scanKitChunk(gltf.scene) : null;
+    const ready = wantKitDress ? Promise.all([this._recipeLookReady, kitDressTable(new URL('../data/extracts/amsterdam/shop-templates.json', window.location.href).href)]).then(([look]) => look) : this._recipeLookReady;
     // `?bespokeRooms=0` off (kitRetail/bespokeRooms.ts): a bespoke front's glass opens onto a furnished room, before the look.
     const bespoke = spec?.chunkPands && bespokeRoomsOn();
     if (bespoke && !this._bespokeRoomsReady) {
@@ -1398,10 +1473,10 @@ export class SignatureLandmarks {
       ? Promise.all([ready, this._bespokeRoomsReady]).then(([look]) => dressBespokeRooms(THREE, gltf.scene, spec.chunkPands, window.CanalRecallThreeBuildings?.bespokeRoomLocalTris, () => this._turn())
         .then(report => { gltf.scene.userData.bespokeRooms = report; return look; }))
       : ready;
-    const sliceDress = flagOn('landmarkShadeSlice');
     if (sliceDress) {
       return dressed.then(look => {
         const dressSteps = [];
+        if (wantKitDress) dressSteps.push(() => { kitDress = scanKitChunk(gltf.scene); });
         if (spec?.chunkPands) dressSteps.push(() => {
           gltf.scene.userData.softGlare = softenBakedGlare(THREE, gltf.scene);
           window.__canalRecallSoftGlareLog?.push([spec.id, gltf.scene.userData.softGlare]);
@@ -1425,9 +1500,7 @@ export class SignatureLandmarks {
             gltf.scene.userData.recipeLook = true;
           });
         }
-        if (kitDress) dressSteps.push(() => {
-          gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
-        });
+        if (wantKitDress) dressSteps.push(() => kitDress ? dressKitChunkSteps(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms, r => { gltf.scene.userData.kitDress = r; }) : undefined);
         return this._inTurns(spec, dressSteps).then(() => gltf);
       });
     }
@@ -1953,6 +2026,21 @@ export class SignatureLandmarks {
     const bounds = new THREE.Box3().setFromObject(imported);
     bounds.min.y = standingMinY(imported, bounds.min.y);
     imported.userData._placementBounds = bounds;
+  }
+
+  _prewarmShadowStandInSteps(spec, imported, level) {
+    if (!imported || !flagOn('landmarkPrewarm')) return undefined;
+    if (!this.sharedFrame || this.sharedFrame.shadowStandIns === false || spec?.sharedModel || spec?.chunkPands || level === 'lod2') return undefined;
+    this.sharedFrame.constructor.setShadows(imported, true, true);
+    const store = pageStandInCache();
+    const ready = () => {
+      if (this._removed) return;
+      const entry = this._entries?.find(e => e.imported === imported);
+      if (entry) { this._attachShadowStandIn(entry); this.map?.triggerRepaint?.(); }
+    };
+    const cache = store ? { store, key: `${spec.id}|${level}` } : null;
+    if (!flagOn('landmarkShadeSlice')) { shadowStandInFor(THREE, imported, existingWorkerPool(), ready, cache); return undefined; }
+    return shadowStandInSteps(THREE, imported, existingWorkerPool(), ready, cache);
   }
 
   _prewarmShadowStandIn(spec, imported, level) {
@@ -2542,9 +2630,9 @@ export class SignatureLandmarks {
         () => this._dressLevel(gltf, spec), ...this._shadeSteps(gltf, spec),
         () => { if (level === 'lod1') this._mergeLevel(scene); this._fadeOptOut(spec, scene); },
         ...this._levelSteps(spec, scene, level, true),
-        () => this._prewarmShadowStandIn(spec, scene, level),
-      // As for a first load: its programs compile before the swap, not inside the frame that shows it.
-      ]).then(() => this._precompile(scene)).then(() => {
+        () => this._prewarmShadowStandInSteps(spec, scene, level),
+      // As for a first load: its programs compile and textures upload before the swap, not inside the frame that shows it.
+      ]).then(() => this._precompile(scene)).then(() => this._prewarmTextures(spec, scene)).then(() => {
         if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }
         const commitSwap = () => {
           if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }

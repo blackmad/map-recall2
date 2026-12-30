@@ -133,6 +133,7 @@ test('policy: bytes by default with the measured tier budgets; ?landmarkBudgetMB
   const desk = landmarkResidencyPolicy('', false), touch = landmarkResidencyPolicy('?engine=own', true);
   assert.deepEqual(desk, { mode: 'bytes', models: LANDMARK_MAX_MODELS.desktop, budgetBytes: LANDMARK_BUDGET_MB.desktop * MB, keepM: LANDMARK_KEEP_M, airModels: 72 });
   assert.deepEqual(touch, { mode: 'bytes', models: LANDMARK_MAX_MODELS.touch, budgetBytes: LANDMARK_BUDGET_MB.touch * MB, keepM: LANDMARK_KEEP_M, airModels: 24 });
+  assert.deepEqual(landmarkResidencyPolicy('?touchLandmarkPopin=0', true), { mode: 'bytes', models: 24, budgetBytes: 20 * MB, keepM: LANDMARK_KEEP_M, airModels: 24 });
   assert.ok(LANDMARK_BUDGET_MB.touch < LANDMARK_BUDGET_MB.desktop);
   assert.deepEqual(landmarkResidencyPolicy('?landmarkBudgetMB=0', false), { mode: 'count', models: 72, budgetBytes: Infinity, keepM: 0, airModels: 72 });
   assert.deepEqual(landmarkResidencyPolicy('?landmarkBudgetMB=0', true), { mode: 'count', models: 24, budgetBytes: Infinity, keepM: 0, airModels: 24 });

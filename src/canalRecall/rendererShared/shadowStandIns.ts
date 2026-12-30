@@ -366,6 +366,94 @@ function pendingFor(pool: PoolLike): Pending {
 export const SHADOW_STAND_IN_PENDING = 'shadowStandInPending';
 
 /**
+ * Sliced main-thread stand-in preparation for `_inTurns`: checks `StandInCache` first, and on a miss copies casting
+ * meshes' positions/indices in ~2,500-vertex steps before posting the weld to the worker pool, avoiding 55–65 ms
+ * single-step `collectStandInParts` stalls on multi-mesh landmarks (`begijnhof`, `zevenlandenhuizen`).
+ */
+export function shadowStandInSteps(THREE: any, root: any, pool: PoolLike | null, ready: (standIn: ShadowStandIn | null) => void, cache: { store: StandInCache; key: string } | null = null): (() => void)[] | undefined {
+  if (root.userData.shadowStandIn !== undefined || root.userData[SHADOW_STAND_IN_PENDING]) return undefined;
+  const grouped = standInMeshes(root);
+  if (!grouped.length) { root.userData.shadowStandIn = null; return undefined; }
+  let keep: ((welded: Welded) => void) | undefined;
+  if (cache) {
+    const signature = standInSignature(THREE, root, grouped), hit = cache.store.get(cache.key, signature);
+    if (hit) { root.userData.shadowStandIn = assembleStandIn(THREE, hit, grouped.map(g => g.meshes)); return undefined; }
+    keep = welded => cache.store.put(cache.key, signature, welded);
+  }
+  if (!pool?.live) { root.userData.shadowStandIn = buildShadowStandIn(THREE, root, keep); return undefined; }
+  const sides: { side: number; parts: StandInPart[] }[] = grouped.map(g => ({ side: g.side, parts: [] }));
+  const meshes: any[][] = grouped.map(g => g.meshes);
+  const tasks: { sideIdx: number; mesh: any; verts: number }[] = [];
+  grouped.forEach((g, sideIdx) => {
+    for (const mesh of g.meshes) tasks.push({ sideIdx, mesh, verts: mesh.geometry?.attributes?.position?.count ?? 0 });
+  });
+  const steps: (() => void)[] = [];
+  let batch: typeof tasks = [], batchVerts = 0;
+  const flush = () => {
+    if (!batch.length) return;
+    const chunk = batch;
+    batch = []; batchVerts = 0;
+    steps.push(() => {
+      if (root.userData.shadowStandIn !== undefined || root.userData[SHADOW_STAND_IN_PENDING]) return;
+      for (const { sideIdx, mesh } of chunk) {
+        const matrix = matrixWithin(THREE, root, mesh), geometry = mesh.geometry, position = geometry.attributes.position;
+        const part = withVertexData(geometry, () => ({
+          positions: positionsOf(position),
+          index: geometry.index ? geometry.index.array.slice() : null,
+          indexCount: geometry.index ? geometry.index.count : position.count,
+          matrix: [...matrix.elements],
+          flip: matrix.determinant() < 0,
+        }));
+        sides[sideIdx].parts.push(part);
+      }
+    });
+  };
+  for (const t of tasks) {
+    if (batch.length && batchVerts + t.verts > 2500) flush();
+    batch.push(t);
+    batchVerts += t.verts;
+  }
+  flush();
+  steps.push(() => {
+    if (root.userData.shadowStandIn !== undefined || root.userData[SHADOW_STAND_IN_PENDING]) return;
+    if (!sides.some(s => s.parts.length > 0)) { root.userData.shadowStandIn = null; return; }
+    if (!pool.live) {
+      const welded = sides.map(s => weldStandInSide(s.side, s.parts));
+      keep?.(welded);
+      root.userData.shadowStandIn = assembleStandIn(THREE, welded, meshes);
+      return;
+    }
+    const pending = pendingFor(pool);
+    let worker = -1;
+    for (let i = 0; i < pool.size && worker < 0; i++) { const w = (pending.turn + i) % pool.size; if (pool.alive(w)) worker = w; }
+    if (worker < 0) {
+      const welded = sides.map(s => weldStandInSide(s.side, s.parts));
+      keep?.(welded);
+      root.userData.shadowStandIn = assembleStandIn(THREE, welded, meshes);
+      return;
+    }
+    pending.turn = worker + 1;
+    const id = ++pending.next, token = { id };
+    root.userData[SHADOW_STAND_IN_PENDING] = token;
+    pending.waiting.set(id, { worker, done: welded => {
+      if (root.userData[SHADOW_STAND_IN_PENDING] !== token) return;
+      delete root.userData[SHADOW_STAND_IN_PENDING];
+      if (welded) keep?.(welded);
+      root.userData.shadowStandIn = welded ? assembleStandIn(THREE, welded, meshes) : buildShadowStandIn(THREE, root, keep);
+      ready(root.userData.shadowStandIn);
+    } });
+    const transfer = sides.flatMap(s => s.parts.flatMap(p => [p.positions.buffer as ArrayBuffer, ...(p.index ? [p.index.buffer as ArrayBuffer] : [])]));
+    let posted = false;
+    try { posted = pool.post(worker, { type: 'standIn', id, sides } satisfies StandInRequest, transfer); } catch { posted = false; }
+    if (!posted) {
+      pending.waiting.delete(id); delete root.userData[SHADOW_STAND_IN_PENDING];
+      root.userData.shadowStandIn = buildShadowStandIn(THREE, root, keep);
+    }
+  });
+  return steps;
+}
+
+/**
  * `root`'s stand-in (`root.userData.shadowStandIn`): built (or null: nothing qualifies), or started when not yet
  * asked. With a live pool the weld runs there (#129: `buildShadowStandIn` was 1.1 s per minute of landmark arrivals
  * at 4x, on the main thread); the parts are copied now, so the stand-in is the one the main thread would have built
