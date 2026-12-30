@@ -812,6 +812,8 @@ export class OwnGround {
     this.pending.clear();
     this.installQueue.length = 0;
     this.prepared.clear();
+    this.prepareQueue.length = 0;
+    this.prepareActive = 0;
     if (this.restTimer) { clearTimeout(this.restTimer); this.restTimer = null; }
     for (const worker of this.workers) worker.terminate();
     this.workers = [];
@@ -1387,20 +1389,56 @@ export class OwnGround {
     if (!this.centre) return;
     const [x, y] = this.centre, gone = this.opts.ring === 'view' ? this.store.evictRelief(x, y, TOUCH_RELIEF_KEEP_M, this.wantedKeys) : this.store.evictRelief(x, y, keepM);
     if (gone) for (const key of [...this.prepared]) if (!this.wantedKeys.has(key)) this.prepared.delete(key);
+    for (let i = this.prepareQueue.length - 1; i >= 0; i--) if (!this.wantedKeys.has(this.prepareQueue[i])) this.prepareQueue.splice(i, 1);
+  }
+
+  private readonly prepareQueue: string[] = [];
+  private prepareActive = 0;
+
+  private pacePrepareMainOn(): boolean {
+    const g = globalThis as { __canalRecallPacePrepareMain?: boolean; location?: { search?: string } };
+    if (typeof g.__canalRecallPacePrepareMain === 'boolean') return g.__canalRecallPacePrepareMain;
+    return !/[?&]pacePrepareMain=(0|false|off)\b/.test(g.location?.search ?? '');
   }
 
   private prepareMain(key: string): void {
-    if (this.prepared.has(key) || this.preparing.has(key)) return;
+    if (this.prepared.has(key) || this.preparing.has(key) || this.prepareQueue.includes(key)) return;
+    const hurried = this.covered() || uploadCoordinator().hurried() || typeof requestAnimationFrame !== 'function' || !this.pacePrepareMainOn();
+    if (hurried) {
+      this.runPrepareMain(key, false);
+      return;
+    }
+    this.prepareQueue.push(key);
+    this.pumpPrepareMain();
+  }
+
+  private pumpPrepareMain(): void {
+    if (this.prepareActive > 0 || !this.prepareQueue.length) return;
+    while (this.prepareQueue.length) {
+      const next = this.prepareQueue.shift()!;
+      if (this.prepared.has(next) || this.preparing.has(next) || !this.wantedKeys.has(next)) continue;
+      this.runPrepareMain(next, true);
+      return;
+    }
+  }
+
+  private runPrepareMain(key: string, paced: boolean): void {
     this.preparing.add(key);
+    if (paced) this.prepareActive++;
     this.store.prepareCell(key).then(() => {
       this.prepared.add(key);
       this.surfaceRevision++;
       this.host.repaint();
     }).catch(error => this.stats.errors.push(`prepare ${key}: ${String(error)}`)).finally(() => {
       this.preparing.delete(key);
+      if (paced) this.prepareActive = Math.max(0, this.prepareActive - 1);
       // Cells asked for before the view was known arrive when nobody wants them any more.
-      if (this.opts.ring === 'view' && !this.preparing.size) this.evictHeights(0);
+      if (this.opts.ring === 'view' && !this.preparing.size && !this.prepareQueue.length) this.evictHeights(0);
       this.restSoon();
+      if (paced && this.prepareQueue.length) {
+        if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => setTimeout(() => this.pumpPrepareMain(), 0));
+        else setTimeout(() => this.pumpPrepareMain(), 0);
+      }
     });
   }
 
