@@ -7,7 +7,7 @@
 
 /** Names for the preview page, in the order of the shader's numbers: as many of each as HOME_TASTE has. */
 export const GRAND_TASTE = {
-  kind: ['Salon with fireplace', 'Music room', 'Grand dining room', 'Marble kitchen', 'Library', 'Designer lounge', 'Winter garden', 'Billiard room', 'Sculpture gallery', 'Bar'],
+  kind: ['Salon with fireplace', 'Music room', 'Grand dining room', 'Marble kitchen', 'Library', 'Designer lounge', 'Winter garden', 'Billiard room', 'Sculpture gallery', 'Rooms en suite'],
   wall: ['Ivory', 'Powder blue', 'Bottle green', 'Aubergine', 'Pink plaster', 'Ink blue'],
   cloth: ['Emerald', 'Sapphire', 'Burgundy', 'Gold', 'Blush', 'Ivory'],
   wood: ['Walnut', 'Oak', 'Dark', 'Pale'],
@@ -120,7 +120,7 @@ void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float s
   vec3 dark = vec3(0.10, 0.09, 0.09), stone = vec3(0.88, 0.86, 0.82), black = vec3(0.045, 0.043, 0.045);
   if (T.wall > 1.5 && length(wall - cloth) < 0.18) cloth = second;
   extra = mix(cloth, vec3(0.9, 0.5, 0.4), 0.6);
-  bool salon = T.kind < 0.5, music = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, library = T.kind > 3.5 && T.kind < 4.5, lounge = T.kind > 4.5 && T.kind < 5.5, winter = T.kind > 5.5 && T.kind < 6.5, gallery = T.kind > 7.5 && T.kind < 8.5;
+  bool salon = T.kind < 0.5, music = T.kind > 0.5 && T.kind < 1.5, dining = T.kind > 1.5 && T.kind < 2.5, kitchen = T.kind > 2.5 && T.kind < 3.5, library = T.kind > 3.5 && T.kind < 4.5, lounge = T.kind > 4.5 && T.kind < 5.5, winter = T.kind > 5.5 && T.kind < 6.5, gallery = T.kind > 7.5 && T.kind < 8.5, suite = T.kind > 8.5;
   if (lounge || gallery) wall = mix(wall, vec3(0.86, 0.85, 0.82), 0.75);
   lit = vec3(kitchen || dining ? 2.2 : 1.9, min(H - 0.55, 2.22), dining || kitchen ? 1.9 : 0.5 * D);
   float tz = D / rd.z, ty = rd.y > 0.0 ? (H - o.y) / rd.y : -o.y / rd.y, tx = ((rd.x > 0.0 ? 5.6 : -0.8) - o.x) / rd.x; t = min(min(tz, ty), tx);
@@ -160,6 +160,8 @@ void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float s
       vec2 q = vec2(abs(fract((p.x + 0.65) / 0.62) - 0.5) * 0.62, p.y);
       if (p.x > -0.65 && p.x < 3.07 && p.y > 0.42 && p.y < H - 0.28) c = q.x > 0.285 || abs(fract(p.y / 0.62) - 0.5) > 0.475 ? vec3(0.86, 0.87, 0.84) : mix(vec3(0.24, 0.42, 0.17), vec3(0.88, 0.94, 0.98), smoothstep(1.0, 2.3, p.y + 0.30 * sin(p.x * 5.0 + seed * 30.0) + 0.10 * sin(p.x * 17.0))) * 1.25;
     }
+    if (suite) homeSuite(o, rd, H, D, p.xy, aa, seed, wall, cloth, second, wood, t, c, glow);
+    else {
     // Tall garden doors under heavy curtains on a gilt rail.
     vec2 g = abs(p.xy - g0) - vec2(0.66, 1.24); float gd = max(g.x, g.y);
     if (gd < 0.07) {
@@ -170,13 +172,18 @@ void homeGrandDraw(vec3 o, vec3 rd, float H, float D, inout HomeTaste T, float s
     float cx = abs(p.x - g0.x);
     if (p.y < 2.70 && p.y > 0.03 && cx > 0.62 - 0.12 * smoothstep(1.2, 2.7, p.y) && cx < 0.98) { homePicW = 0.0; c = cloth * (0.95 + 0.35 * sin(cx * 62.0)) * (abs(p.y - 1.05) < 0.03 ? 0.0 : 1.0) + (abs(p.y - 1.05) < 0.03 ? HOME_GOLD : vec3(0.0)); }
     if (abs(p.y - 2.70) < 0.03 && cx < 1.08) { homePicW = 0.0; c = HOME_GOLD; }
+    }
   } else if (rd.y > 0.0) {
     // A stucco ceiling: a border, and a rose above the lamp.
     c = vec3(0.86, 0.85, 0.81); float r = length(p.xz - lit.xz), e = min(min(p.x + 0.8, 5.6 - p.x), min(p.z, D - p.z));
     if (!lounge) { if (abs(e - 0.35) < 0.03 || abs(e - 0.45) < 0.012 || e < 0.10) c *= 0.80; if (r < 0.55) c *= 0.84 + 0.16 * step(0.0, cos(atan(p.z - lit.z, p.x - lit.x) * 12.0) * 0.08 + 0.40 - r) - 0.10 * step(r, 0.16); }
   } else if (kitchen || winter) {
-    // Marble tiles with small dark ones on their corners.
-    vec2 q = fract(p.xz / 0.62) - 0.5; c = abs(q.x) + abs(q.y) > 0.83 ? vec3(0.10, 0.11, 0.12) : homeMarble(p.xz * 1.3, stone * 0.92);
+    // Square tiles, no two quite alike: pale stone in a kitchen, terracotta under the plants, with a rush mat before the couch there.
+    float s = winter ? 0.33 : 0.50; vec2 i = floor(p.xz / s), q = 0.5 - abs(fract(p.xz / s) - 0.5);
+    c = (winter ? vec3(0.60, 0.35, 0.23) : stone * 0.86) * (winter ? 0.86 + 0.26 * homeHash(i.x + 3.0, i.y) : 0.94 + 0.08 * homeHash(i.x + 3.0, i.y));
+    c = mix(c, winter ? vec3(0.66, 0.58, 0.48) : vec3(0.55, 0.53, 0.50), (1.0 - smoothstep(0.004, 0.006 + aa, min(q.x, q.y) * s)) * (1.0 - smoothstep(0.01, 0.06, aa)));
+    vec2 m = abs(p.xz - vec2(1.75, D - 1.75)) - vec2(1.35, 0.85); float e = max(m.x, m.y);
+    if (winter && e < 0.0) c = vec3(0.74, 0.62, 0.42) * (e > -0.09 ? 0.80 : 0.94 + 0.08 * step(0.5, fract(p.x / 0.12 + 0.5 * floor(p.z / 0.06))));
   } else {
     // Pointed parquet, and a woven rug with a border.
     float w = 0.62, q = p.z + abs(fract(p.x / w) - 0.5) * w; c = wood * 1.08 * (0.82 + 0.34 * homeHash(floor(q / 0.085) + 40.0 * floor(p.x / w * 2.0), seed));

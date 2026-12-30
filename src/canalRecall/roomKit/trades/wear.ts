@@ -47,7 +47,9 @@ function set(m: KitMesh, x: number, y: number, z: number, c: Paint): void {
   if (m.lod === 2) { m.box(x - 0.1, x + 0.1, y - 0.01, y + 0.02, z - 0.27, z - 0.05, c, { skip: '-y' }); return; }
   m.tube([[x - 0.1, y, z - 0.03], [x, y, z], [x + 0.1, y, z - 0.03]], 0.005, BRASS, { seg: 3 });
   for (const s of [-1, 1]) { m.tube([[x + s * 0.085, y, z - 0.03], [x + s * 0.06, y + 0.012, z - 0.09]], 0.005, c, { seg: 3 }); m.ball(x + s * 0.047, y + 0.008, z - 0.12, 0.045, c, { sy: 0.6, sz: 0.8 }); }
-  m.box(x - 0.1, x + 0.1, y - 0.004, y + 0.006, z - 0.155, z - 0.14, c); m.box(x - 0.09, x + 0.09, y - 0.006, y + 0.01, z - 0.235, z - 0.2, c, { r: 0.004 }); m.box(x - 0.035, x + 0.035, y - 0.006, y + 0.01, z - 0.285, z - 0.23, c, { r: 0.004 });
+  m.box(x - 0.1, x + 0.1, y - 0.004, y + 0.006, z - 0.155, z - 0.14, c); // The briefs: a band dipping in the middle, legs cut in a curve down to a rounded foot.
+  const cut = [[-0.092, -0.198], [-0.04, -0.204], [0, -0.207], [0.04, -0.204], [0.092, -0.198], [0.089, -0.226], [0.062, -0.236], [0.04, -0.254], [0.027, -0.277], [0.013, -0.29], [-0.013, -0.29], [-0.027, -0.277], [-0.04, -0.254], [-0.062, -0.236], [-0.089, -0.226]] as const, rim = (q: number, s: number) => cut.map(([a, b]) => [x + a * s, q, z - 0.24 + (b + 0.24) * s] as [number, number, number]);
+  m.loft([rim(y - 0.006, 1), rim(y + 0.008, 1), rim(y + 0.016, 0.86)], c, { cap1: true });
 }
 /** A dressmaker's form on a turned stand: a satin body or a short slip. */
 const bust = (v: string, i: number): Module => mod(`bust-${v}`, 'window', 0.6, 0.5, 1.5, lod => {

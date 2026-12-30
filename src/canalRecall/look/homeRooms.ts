@@ -86,7 +86,7 @@ export const HOME_TASTE = {
 /** Homes per hundred with each kind of room at the street, in the order of HOME_TASTE.kind: a guess, not a count. */
 export const HOME_KIND_SHARE = [20, 15, 16, 12, 7, 14, 5, 3, 5, 3] as const;
 /** What can stand on the sill, in the order of the shader's numbers (look/homeMore.ts homeSillThing); plants come from HOME_ROOM_GLSL itself. */
-export const HOME_SILL = ['Plants', 'Cat', 'Tulips', 'Little canal houses', 'Model ship', 'Candles'] as const;
+export const HOME_SILL = ['Plants', 'Cat', 'Tulips', 'Orchids', 'Model ship', 'Candles'] as const;
 const kindSteps = HOME_KIND_SHARE.reduce<number[]>((a, v) => [...a, (a.at(-1) ?? 0) + v / 100], []).slice(0, -1);
 
 /**
@@ -248,9 +248,7 @@ void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
       }
     }
   } else if (rd.y > 0.0) {
-    // Ceiling, with beams in half the houses.
     c = vec3(0.80, 0.78, 0.73);
-    if (homeHash(seed, 6.0) < 0.5) c = mix(c, wood * 0.9, smoothstep(0.32, 0.32 + aa, abs(fract(p.x / 1.1) - 0.5)));
   } else if (kitchen) {
     vec2 q = floor(p.xz / 0.45); c = mod(q.x + q.y, 2.0) < 0.5 ? vec3(0.66, 0.63, 0.57) : vec3(0.30, 0.31, 0.31);
   } else {
@@ -260,6 +258,17 @@ void homeRoomDraw(vec3 o, vec3 rd, float H, float D, HomeTaste T, float seed, fl
     if (e < 0.0) c = e > -0.12 ? mix(pillow, vec3(0.74, 0.69, 0.60), 0.35) : mix(cloth, vec3(0.74, 0.69, 0.60), 0.55 + 0.17 * step(0.5, fract(p.z * 3.0)));
   }
   if (bk.x > -0.5) { homeBooks(bk, min(H - 0.5, side ? 2.0 : 2.3), seed1, wood, aa, c); if (side) c *= 0.8; }
+  // Beams under the ceiling in half the houses, 11 cm wide and 17 deep, one in four painted: the ray meets an underside, or a side a little further on.
+  float beams = homeHash(seed, 6.0), tb = (H - 0.17 - o.y) / rd.y;
+  if (beams < 0.5 && rd.y > 0.0) {
+    vec3 beam = beams < 0.125 ? vec3(0.74, 0.72, 0.66) : wood;
+    // The ceiling is darker close to a beam.
+    if (ty <= min(tz, tx)) c *= 0.72 + 0.28 * smoothstep(0.07, 0.30, abs(fract(p.x / 0.86) - 0.5) * 0.86);
+    if (tb < t) {
+      float x = (fract((o.x + rd.x * tb) / 0.86) - 0.5) * 0.86, gap = (abs(x) < 0.055 ? 0.0 : rd.x > 0.0 ? mod(-0.055 - x, 0.86) : mod(x - 0.055, 0.86)) / abs(rd.x);
+      if (tb + gap < t) { t = tb + gap; c = beam * (gap > 0.0 ? 0.62 : abs(x) > 0.045 ? 1.22 : 1.0 + 0.10 * sin(x * 190.0 + 0.6 * sin((o.z + rd.z * t) * 2.1))); }
+    }
+  }
   // The lamp or lamps hang over (lit.x, lit.z).
   lit = vec3(1.7, min(H - 0.55, 1.85), D - 1.7);
   if (sofaAtBack) { if (T.kind > 0.5) lit = vec3(3.35, min(H - 0.55, 1.75), 1.35); }

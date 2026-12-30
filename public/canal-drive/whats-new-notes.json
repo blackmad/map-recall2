@@ -2,6 +2,43 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-30",
+      "title": "Better rooms behind shop and home windows",
+      "text": "The butcher has a glass cold case and white tiles, and nothing hangs in the window any more. The toko and the Surinamese take-away have a hot case with trays of food at the window. The coffeeshop is dark and lamp-lit, the döner place has lost its checks, the hardware store sells tools, locks, chain and brooms instead of paint, the massage table can be seen from the street, the jeweller's window is full, the chocolatier's shelves are calmer and the lingerie has curves. In homes the ceiling beams stand out from the ceiling, the cat has been redrawn, orchids replace the little canal houses on the sill, the fountain room is now a winter garden with a cane couch, and the bar has made way for two rooms en suite with sliding doors between them.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-30-shop-rooms-food-before.jpg",
+          "alt": "Six food shops as they were: a butcher with meat hanging in the window, a toko like a grocery, a checkered döner bar, a light coffeeshop, a crowded chocolatier and a take-away",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-30-shop-rooms-food-after.jpg",
+          "alt": "The same six: a butcher with a cold case, a toko and a take-away with hot food at the window, a calm döner bar, a dark coffeeshop and a chocolatier with open shelves",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-30-shop-rooms-before.jpg",
+          "alt": "A hardware store full of paint, a beauty salon with its massage table out of sight, a sparse jeweller and lingerie with square briefs",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-30-shop-rooms-after.jpg",
+          "alt": "A hardware store with tools, locks and chain, a beauty salon with its massage table in view, a full jeweller’s window and lingerie with curved briefs",
+          "caption": "After"
+        },
+        {
+          "src": "whats-new/2026-12-30-home-rooms-before.jpg",
+          "alt": "Four home rooms as they were: a fountain on scattered tiles, a bar, painted ceiling stripes with a crude cat, and little canal houses on the sill",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-30-home-rooms-after.jpg",
+          "alt": "A winter garden with a cane couch, two rooms en suite, a room with real beams and a new cat, and orchids on the sill",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-25",
       "title": "338 more canal houses, with their own gables",
       "text": "More of the Keizersgracht, Prinsengracht, Herengracht and Singel now looks like the real street: 338 more buildings, each drawn from photos of its own front. Look for De Zeven Provinciën, seven matching gables on the Prinsengracht with the name of a province on each, for the two red deer further along it, the gilt crown and red shutters on the Keizersgracht, and the bell, neck and step gables above them. Small old window panes now have thin bars, as in the photos. The shops in these rows have lit windows you can look into, and long shop names no longer disappear from narrow old fronts.",

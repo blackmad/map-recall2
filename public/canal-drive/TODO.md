@@ -99,12 +99,7 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 ## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
 
 On by default on computers. Left: phones draw the glass without rooms (`?homeRooms=1` there, not timed on a phone); described rows (`row-sash`, `row-glazing`) and
-hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; David's verdicts from the preview page (`scripts/home-rooms/`).
-
-## Living rooms behind home windows (P2, 2026-12-25) — HISTORY "Living rooms behind home windows"
-
-On by default on computers. Left: phones draw the glass without rooms (`?homeRooms=1` there, not timed on a phone); described rows (`row-sash`, `row-glazing`) and
-hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; the grand rooms (HISTORY "Grand rooms in the costly neighbourhoods") have not been timed on a real graphics card; David's verdicts from the preview page (`scripts/home-rooms/`).
+hand-made models draw flat glass of their own; the made-up pictures (HISTORY "Pictures on the living-room walls") could go on to shop posters, menus and book covers once David has judged these; offices from before 1945 are not told apart from homes; the grand rooms (HISTORY "Grand rooms in the costly neighbourhoods") have not been timed on a real graphics card, nor the longer shader of 30 December (about 11 % more to prepare on software graphics); David's verdicts from the preview page (`scripts/home-rooms/`).
 
 ## The new shop interiors on phones (P1, 2026-12-25) — HISTORY "The shared-goods shop interiors are on again, on computers"
 
