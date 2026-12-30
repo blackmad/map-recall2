@@ -1321,9 +1321,14 @@ export class SignatureLandmarks {
    * Pre-uploads unique uninitialized textures on `scene` via `renderer.initTexture(tex)` one texture per budgeted frame
    * (gated by UploadCoordinator) before `_installQueue` adds `scene` to `_sharedRoot`, eliminating 137–138 ms
    * `three render main` stalls when multi-texture landmarks and block faces draw for the first time.
+   * Skips while hurried (behind the loading screen, Three.js uploads only drawn meshes with no visible hitch) and
+   * only pre-uploads during live riding when `spec` is on screen or entering the edge (margin 0.1) so off-screen
+   * models do not burn VRAM on textures never drawn.
    */
   async _prewarmTextures(spec, scene, reveal = null) {
     if (!scene || !this.sharedFrame || !flagOn('prewarmLandmarkTextures')) return;
+    const hurried = !!reveal || this._suspended || (globalThis.__canalUploadCoordinator?.hurried?.() ?? false);
+    if (hurried || !this._clipFromWorld || (spec && !this._onScreen(spec, 0.1))) return;
     const renderer = this.sharedFrame.renderer;
     if (typeof renderer?.initTexture !== 'function') return;
     const props = renderer.properties;
@@ -1342,23 +1347,15 @@ export class SignatureLandmarks {
       }
     });
     if (!textures.length) return;
-    const hurried = !!reveal || this._suspended || (globalThis.__canalUploadCoordinator?.hurried?.() ?? false);
-    if (hurried) {
-      for (const tex of textures) {
-        if (this._removed) return;
-        try { renderer.initTexture(tex); } catch { /* context lost */ }
-      }
-      return;
-    }
     const coord = globalThis.__canalUploadCoordinator;
     for (const tex of textures) {
-      if (this._removed) return;
+      if (this._removed || (spec && !this._onScreen(spec, 0.1))) return;
       if (props?.get?.(tex)?.__webglTexture) continue;
       const bytes = Math.max(64 * 1024, textureGpuBytes(tex) || 512 * 1024);
       let spins = 0;
       while (coord && !coord.tryConsume(bytes) && spins++ < 24) {
         await this._turn();
-        if (this._removed) return;
+        if (this._removed || (spec && !this._onScreen(spec, 0.1))) return;
       }
       if (props?.get?.(tex)?.__webglTexture) continue;
       hitchBegin();
