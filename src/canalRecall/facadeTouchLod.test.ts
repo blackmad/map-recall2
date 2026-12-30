@@ -21,9 +21,7 @@ const tris = (chunk: { indices: Uint32Array }) => chunk.indices.length / 3;
 test('touch shell keeps every building’s mass, height, lid and wall colour, and costs a fraction', () => {
   const full = buildFeatureChunk(houses, 'photo', 'coarse', streets);
   const shell = buildFeatureChunk(houses, 'photo', 'shell', streets);
-  // The windows sit where the near walls have them, so a ground floor of another height is a quad of its own: 38
-  // triangles here against 22 with one quad per wall. In the city that is 1-2 % of a phone's frame (HISTORY, 30 Dec 2026).
-  assert.ok(tris(shell) < tris(full) * 0.62, `shell ${tris(shell)} tris vs coarse ${tris(full)}`);
+  assert.ok(tris(shell) < tris(full) * 0.55, `shell ${tris(shell)} tris vs coarse ${tris(full)}`);
   const g = globalThis as { __canalRecallAlignedShellRows?: boolean };
   g.__canalRecallAlignedShellRows = false;
   try {

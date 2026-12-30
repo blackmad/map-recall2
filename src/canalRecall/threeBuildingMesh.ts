@@ -1989,12 +1989,17 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
           const groundPlain = groundFacet === 'plain' || partyStrips?.has(k) || (b.underViaduct && !streetRun && b.plainLayer !== undefined);
           const upperPlain = upperFacet === 'plain' || partyStrips?.has(k);
           const sameTint = paint[0] === tint[0] && paint[1] === tint[1] && paint[2] === tint[2];
-          // Merge ground + upper into one quad whenever groundM matches storeyM and both share upperLayer + tint.
+          // Ground + upper in one quad with the storeys at their exact height: the ground floor is then a cell counted down
+          // from its top, cut at the foot when it is lower than a storey and run on into the cell below when it is higher.
+          // Only while that takes or adds bare wall (under the sill, over the head), never a piece of window.
+          const spare = layout.groundM / layout.storeyM - 1;
+          const footIsWall = Math.abs(layout.groundM - layout.storeyM) <= 0.05 || (windowRow ? spare <= 1 - windowRow.head && -spare <= windowRow.sill : false);
+          const footV = spare > 0 ? 1 - spare : -spare;
           const canSingleQuad = hasGround && hasUpper && !groundPlain && !upperPlain && !groundFacet && !upperFacet
-            && sameTint && Math.abs(layout.groundM - layout.storeyM) <= 0.05
+            && sameTint && footIsWall
             && !(!units && !edgeGrid && !b.recipe && !b.designSlice && b.plainLayer !== undefined && windowlessFacet(s, e.len, bw, windowRow) && !straight?.has(k) && !curveSet?.has(k));
           if (canSingleQuad) {
-            quads.push({ kind: 'shell-wall', e, u0: eu0, u1: eu1, v0: 0, v1: 1 + layout.storeys, layer: upperLayer, accent, z0: base, z1: facadeTop, tint, along0: 0, along1: 1 });
+            quads.push({ kind: 'shell-wall', e, u0: eu0, u1: eu1, v0: footV, v1: (spare > 0 ? 2 : 1) + layout.storeys, layer: upperLayer, accent, z0: base, z1: facadeTop, tint, along0: 0, along1: 1 });
           } else {
             if (hasGround) {
               const gv1 = layout.storeys > 0 ? 1 : (groundEnd - base) / Math.max(0.5, layout.groundM || STYLE_DIMS[b.style].ground);

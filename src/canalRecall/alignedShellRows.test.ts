@@ -105,3 +105,31 @@ test('alignedShellRows matches near-detail ground top, upper storey lines, bay w
     else g.__canalRecallAlignedShellRows = prev;
   }
 });
+
+test('a far wall is one piece wherever the ground floor can be cut or run on in bare wall, with every storey line where the near wall has it', () => {
+  const g = globalThis as { __canalRecallAlignedShellRows?: boolean };
+  const prev = g.__canalRecallAlignedShellRows;
+  g.__canalRecallAlignedShellRows = true;
+  try {
+    let one = 0, two = 0;
+    for (const style of ['canal', 'c19', 'modern'] as const) for (let i = 0; i < 40; i++) {
+      const house: MeshBuilding = { ...makeSlab(`NL.IMBAG.Pand.03631000121${60800 + i}`, 0, 9 + i * 0.35, style), openings: { upper: { axes: [0.5], width: 0.4, sill: 0.14, head: 0.85 }, ground: null, door: { axis: 0.5, width: 0.3, bottom: 0, top: 0.9, fanlight: false }, doorWindow: null }, groundHex: undefined };
+      const near = frontWallQuads(buildChunk([house], ORIGIN, 'walls')).find(q => q.layer === house.layers!.upper);
+      const shell = frontWallQuads(buildChunk([house], ORIGIN, 'shell')).filter(q => q.layer === house.layers!.upper);
+      if (!near) continue;
+      const nearStorey = (near.z1 - near.z0) / (near.v1 - near.v0);
+      const upper = shell[shell.length - 1];
+      if (shell.length > 1) { two++; assert.equal(upper.z0, near.z0); assert.equal(upper.v0, near.v0); continue; }
+      one++;
+      const storey = (upper.z1 - upper.z0) / (upper.v1 - upper.v0);
+      assert.ok(Math.abs(storey - nearStorey) < 0.02, `${style} ${house.heightM}: storey ${storey} against ${nearStorey}`);
+      const vAtGroundTop = upper.v0 + (near.z0 - upper.z0) / storey;
+      assert.ok(Math.abs(vAtGroundTop - Math.round(vAtGroundTop)) < 0.02, `${style} ${house.heightM}: the first floor starts on a storey line (${vAtGroundTop})`);
+      assert.ok(upper.v0 >= 0);
+    }
+    assert.ok(one > 0 && two > 0, `both kinds seen (${one} in one piece, ${two} in two)`);
+    console.log(`${one} in one piece, ${two} in two`);
+  } finally {
+    if (prev === undefined) delete g.__canalRecallAlignedShellRows; else g.__canalRecallAlignedShellRows = prev;
+  }
+});
