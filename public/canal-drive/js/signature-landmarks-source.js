@@ -861,16 +861,14 @@ export class SignatureLandmarks {
     if (this.screenNearM === null || !anchor) return true;
     const distM = anchorDistanceM(anchor, centre) - this._radiusM(spec);
     let nearM = this.screenNearM;
-    if (nearM > 80 && flagOn('rearLandmarkCull')) {
+    if (margin <= LANDMARK_SCREEN_LOAD_MARGIN && nearM > 100 && flagOn('rearLandmarkCull')) {
       try {
         const b = typeof this.camera.bearing === 'function' ? this.camera.bearing() : NaN;
         if (Number.isFinite(b)) {
           const rad = b * Math.PI / 180, cosLat = Math.cos(centre.lat * Math.PI / 180);
           const dxM = (anchor[0] - centre.lng) * 111320 * cosLat, dyM = (anchor[1] - centre.lat) * 110574;
           const rawD = Math.hypot(dxM, dyM);
-          if (rawD > 1 && (dxM * Math.sin(rad) + dyM * Math.cos(rad)) / rawD < (margin <= LANDMARK_SCREEN_LOAD_MARGIN ? -0.25 : -0.35)) {
-            nearM = Math.min(nearM, margin <= LANDMARK_SCREEN_LOAD_MARGIN ? 80 : 95);
-          }
+          if (rawD > 1 && (dxM * Math.sin(rad) + dyM * Math.cos(rad)) / rawD < -0.25) nearM = 100;
         }
       } catch { /* keep full nearM */ }
     }
