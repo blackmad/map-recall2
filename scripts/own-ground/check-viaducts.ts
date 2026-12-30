@@ -146,10 +146,19 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
   const S = store.surface, datum = store.relief.sceneDatumNAP;
   // The carried ways by the registered rule (registeredDecks.ts carriedVerdict), in both states: what a deck should carry.
   const regDecks = registeredRoadDecks(CROSSINGS, p => toLocal(p[0], p[1]), datum);
+  const MAX_BUILT_CELLS = 24;
   const built = new Map<string, { index: MeshIndex; cell: BuiltCell }>();
   const builtOf = async (key: string) => {
-    let m = built.get(key);
-    if (!m) { const cell = buildCell(await store.cellInput(key, 0)); m = { index: new MeshIndex(cell), cell }; built.set(key, m); if (built.size > 12) built.delete(built.keys().next().value!); }
+    const cached = built.get(key);
+    if (cached) {
+      built.delete(key);
+      built.set(key, cached);
+      return cached;
+    }
+    const cell = buildCell(await store.cellInput(key, 0));
+    const m = { index: new MeshIndex(cell), cell };
+    built.set(key, m);
+    if (built.size > MAX_BUILT_CELLS) built.delete(built.keys().next().value!);
     return m;
   };
   const meshOf = async (key: string) => (await builtOf(key)).index;
@@ -164,8 +173,19 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
   };
   const topOf = (hits: { layer: GroundLayer; z: number }[], rail: boolean) => { const zs = hits.filter(h => (rail ? RAIL_LAYERS.has(h.layer) : ROAD_LAYERS.has(h.layer))).map(h => h.z); return zs.length ? Math.max(...zs) : null; };
   const lowOf = (hits: { layer: GroundLayer; z: number }[]) => { const zs = hits.filter(h => h.layer !== 'track').map(h => h.z); return zs.length ? Math.min(...zs) : null; };
-  const out: Result[] = [];
-  for (const r of records) {
+
+  // Visit records in spatial cell order so adjacent viaducts along the same motorway/rail corridor reuse the 24-cell
+  // BuiltCell + MeshIndex LRU, while returning results in the caller's exact `records` order.
+  const ordered = records.map((r, index) => {
+    const [lx, ly] = toLocal(r.at[0], r.at[1]);
+    const [cx, cy] = store.cellAt(lx, ly).split('_').map(Number);
+    const band = Number.isFinite(cx) ? Math.floor(cx / 2) : 0;
+    const sweepY = Number.isFinite(cy) ? (Math.abs(band) % 2 === 0 ? cy : -cy) : 0;
+    return { r, index, band, sweepY, cx: Number.isFinite(cx) ? cx : 0 };
+  }).sort((a, b) => a.band - b.band || a.sweepY - b.sweepY || a.cx - b.cx || a.index - b.index);
+
+  const out = new Array<Result>(records.length);
+  for (const { r, index: recordIndex } of ordered) {
     const decks = r.plan.decks.map(d => ({ ring: d.ring.map(p => toLocal(p[0], p[1])) as Vec2[], rail: RAIL_KINDS.has(d.carries), road: ROAD_CARRIES.has(d.carries) }));
     const pts = decks.flatMap(d => d.ring), keys = [...new Set(pts.map(p => store.cellAt(p[0], p[1])))].filter(k => store.covers(k));
     const around = [...new Set(keys.flatMap(k => GroundStore.neighbours(k)))].filter(k => store.covers(k));
@@ -221,6 +241,44 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
       for (const s of stations(pts, 1)) if (Math.hypot(s.p[0] - x[0], s.p[1] - x[1]) <= APPROACH_REACH_M && !inRings(s.p[0], s.p[1])) top = Math.max(top, S.relief(s.p[0], s.p[1]));
       return top >= soffitZ;
     };
+    // Index overhanging decks near the record's probe box once so surface queries run synchronously out of `built`
+    // without speculative cell builds, per-10 cm async microtasks or full S.decks scans; if a probe ever touches an
+    // unbuilt neighbour/owner cell, falling back once to `await hitsAt(...)` populates `built` for all following probes.
+    const PROBE_PAD_M = 32;
+    let px0 = Infinity, py0 = Infinity, px1 = -Infinity, py1 = -Infinity;
+    for (const [x, y] of pts) { px0 = Math.min(px0, x); py0 = Math.min(py0, y); px1 = Math.max(px1, x); py1 = Math.max(py1, y); }
+    px0 -= PROBE_PAD_M; py0 -= PROBE_PAD_M; px1 += PROBE_PAD_M; py1 += PROBE_PAD_M;
+    const nearDecks: { b0: number; b1: number; b2: number; b3: number; owner: string }[] = [];
+    for (const d of S.decks) {
+      const [b0, b1, b2, b3] = d.profile.bbox;
+      if (b2 < px0 || b0 > px1 || b3 < py0 || b1 > py1) continue;
+      const owner = store.cellAt(d.profile.x[0], d.profile.y[0]);
+      if (store.covers(owner)) nearDecks.push({ b0, b1, b2, b3, owner });
+    }
+    const hitsAtSync = (x: number, y: number): { layer: GroundLayer; z: number }[] | null => {
+      if (x < px0 || x > px1 || y < py0 || y > py1) return null;
+      const c0 = store.cellAt(x, y);
+      let m0: MeshIndex | undefined;
+      if (store.covers(c0)) {
+        m0 = built.get(c0)?.index;
+        if (!m0) return null;
+      }
+      const hits = m0 ? m0.at(x, y) : [];
+      let seenExtra: Set<string> | null = null;
+      for (let i = 0; i < nearDecks.length; i++) {
+        const d = nearDecks[i];
+        if (x >= d.b0 && x <= d.b2 && y >= d.b1 && y <= d.b3 && d.owner !== c0) {
+          if (seenExtra) { if (seenExtra.has(d.owner)) continue; seenExtra.add(d.owner); }
+          else seenExtra = new Set([d.owner]);
+          const md = built.get(d.owner)?.index;
+          if (!md) return null;
+          hits.push(...md.at(x, y));
+        }
+      }
+      return hits;
+    };
+    const probeHits = (x: number, y: number) => hitsAtSync(x, y) ?? hitsAt(x, y);
+
     const roadDeck = decks.some(d => d.road), clearancesM: (number | null)[] = [], endStepsM: (number | null)[] = [], crossings: Result['crossings'] = [], ends: Result['ends'] = [];
     let drawn = 0, of = 0;
     for (const c of ways) {
@@ -231,7 +289,7 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
         // The carried road's own pieces off the bridge (a motorway merging at the deck's end) do not pass under it; nor
         // does a path on the embankment at the deck's end that rises to the deck (an approach: approachAt).
         if (!x || !inRings(x[0], x[1], which) || (u.name && u.name === c.name) || headroomAt(x[0], x[1]) < VIADUCT_LIMITS.clearanceM || approachAt(u.pts, x)) continue;
-        const hits = await hitsAt(x[0], x[1]), top = topOf(hits, c.rail), low = lowOf(hits);
+        const hits = await probeHits(x[0], x[1]), top = topOf(hits, c.rail), low = lowOf(hits);
         clearancesM.push(clearance(top, low));
         crossings.push({ what: u.what, ...(c.what ? { by: c.what } : {}), at: fromLocal(x[0], x[1]).map(v => +v.toFixed(6)) as [number, number], top, low, ground: +S.ground(x[0], x[1]).toFixed(2), layers: [...new Set(hits.map(h => h.layer))].join(',') });
       }
@@ -240,14 +298,19 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
       for (let i = 0; i < st.length; i++) {
         if (!inside[i] || c.rail) continue;
         of++;
-        const z = topOf(await hitsAt(...st[i].p), false);
+        const maybe = hitsAtSync(st[i].p[0], st[i].p[1]);
+        const z = topOf(maybe ?? await hitsAt(...st[i].p), false);
         if (z !== null && Math.abs(z - S.height(...st[i].p)) <= 0.3) drawn++;
       }
       for (let i = 0; i < st.length; i++) {
         const edge = (i > 0 && inside[i] !== inside[i - 1]);
         if (!edge) continue;
         const { p, u } = st[i], zs: number[] = [];
-        for (let d = -6; d <= 6 + 1e-9; d += END_STEP_SPACING_M) { const q: Vec2 = [p[0] + u[0] * d, p[1] + u[1] * d]; zs.push(topOf(await hitsAt(...q), c.rail) ?? NaN); }
+        for (let d = -6; d <= 6 + 1e-9; d += END_STEP_SPACING_M) {
+          const qx = p[0] + u[0] * d, qy = p[1] + u[1] * d;
+          const maybe = hitsAtSync(qx, qy);
+          zs.push(topOf(maybe ?? await hitsAt(qx, qy), c.rail) ?? NaN);
+        }
         const step = endStep(zs);
         endStepsM.push(step);
         let k = 1; for (let j = 2; j < zs.length; j++) if (Math.abs(zs[j] - zs[j - 1]) > Math.abs(zs[k] - zs[k - 1]) || zs[k] !== zs[k] || zs[k - 1] !== zs[k - 1]) k = j;
@@ -264,7 +327,8 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
         if (inside[i] === inside[i - 1]) continue;
         const { p, u } = st[i], o: Vec2 = inside[i] ? [-u[0], -u[1]] : u, n: Vec2 = [-u[1], u[0]];
         const at = (k: number, t: number): Vec2 => [p[0] + o[0] * k + n[0] * t, p[1] + o[1] * k + n[1] * t];
-        const road = async (q: Vec2) => topOf(await hitsAt(q[0], q[1]), false);
+        const roadSync = (q: Vec2): number | null | undefined => { const h = hitsAtSync(q[0], q[1]); return h ? topOf(h, false) : undefined; };
+        const road = async (q: Vec2) => { const s = roadSync(q); return s !== undefined ? s : topOf(await hitsAt(q[0], q[1]), false); };
         // Teeth: the road on lines DECK_END_LINES_M outside the exit, walked out from the line while it is road (gaps <= 1.5 m)
         // and outside every ring, more than DECK_END_TOOTH_M under the carried road on the line; only where the relief
         // DECK_END_LEVEL_AT_M out stands within 1 m of the line's (the same embankment, not a lower street beside it).
@@ -277,7 +341,8 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
             for (let t = 0.5; t <= DECK_END_REACH_M && gap <= 1.5; t += 0.5) {
               const q = at(k, sg * t);
               if (inRings(q[0], q[1])) break;
-              const z = await road(q);
+              const syncZ = roadSync(q);
+              const z = syncZ !== undefined ? syncZ : await road(q);
               if (z === null) { gap += 0.5; continue; }
               gap = 0;
               if (Math.abs(S.relief(...at(DECK_END_LEVEL_AT_M, sg * t)) - far) > 1) break;
@@ -292,7 +357,10 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
         for (const sg of [1, -1]) {
           let gap = 0;
           for (let t = 0; t <= DECK_END_REACH_M && gap <= 1.5; t += 0.5) {
-            const a = await road(at(-0.5, sg * t)), b = await road(at(0.5, sg * t));
+            const qa = at(-0.5, sg * t), qb = at(0.5, sg * t);
+            const sa = roadSync(qa), sb = roadSync(qb);
+            const a = sa !== undefined ? sa : await road(qa);
+            const b = sb !== undefined ? sb : await road(qb);
             if (a === null || b === null || Math.abs(a - zin0) > 0.3) { gap += 0.5; continue; }
             gap = 0;
             const d = Math.abs(a - b);
@@ -312,7 +380,8 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
         for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x += 2) for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y += 2) {
           const px = x + 1, py = y + 1;
           if (!insideRing(d.ring, px, py) || !idx.onDeck(px, py)) continue;
-          const z = topOf(await hitsAt(px, py), false);
+          const maybe = hitsAtSync(px, py);
+          const z = topOf(maybe ?? await hitsAt(px, py), false);
           if (z !== null && z - Math.min(S.ground(px, py), levelAt(px, py) ?? Infinity) < GROUNDED_M) { groundedDeckRoad++; if (grounded.length < 40) grounded.push([...fromLocal(px, py).map(v => +v.toFixed(6)), +z.toFixed(2)] as [number, number, number]); }
         }
       }
@@ -342,11 +411,13 @@ async function measureState(registered: boolean, records: readonly CrossingRunti
       edges = edgeFaults(pairs, d);
     }
     const measures: ViaductMeasures = { saddleM: saddle(relief, streetZ), clearancesM, endStepsM, road: roadDeck ? { drawn, of } : null, groundedDeckRoad };
-    out.push({ id: r.id, kind: r.kind, at: r.at, roadDeck, measures, edges, saddleAt, crossings, ends, grounded, deckEnds, failures: viaductFailures(measures, { streetUnder: streetZ !== undefined, roadDeck }) });
-    const e = out[out.length - 1].edges;
-    console.log(`${registered ? 'registered' : 'off       '} ${r.id}: ${out[out.length - 1].failures.length ? out[out.length - 1].failures.join('; ') : 'pass'} | deck ends: teeth ${deckEnds.teethM} m, joint ${deckEnds.jointM} m (max ${deckEnds.jointMaxM} m)${e ? ` | edges ${e.total} m2 (poke ${e.poke}, z-fight ${e.zfight}, crack ${e.crack}, float > 0.3 m ${e.floatS}, thin ${e.thin})` : ''}`);
-    store.forgetCells(new Set(around));
-    built.clear();
+    const result: Result = { id: r.id, kind: r.kind, at: r.at, roadDeck, measures, edges, saddleAt, crossings, ends, grounded, deckEnds, failures: viaductFailures(measures, { streetUnder: streetZ !== undefined, roadDeck }) };
+    out[recordIndex] = result;
+    const e = result.edges;
+    console.log(`${registered ? 'registered' : 'off       '} ${r.id}: ${result.failures.length ? result.failures.join('; ') : 'pass'} | deck ends: teeth ${deckEnds.teethM} m, joint ${deckEnds.jointM} m (max ${deckEnds.jointMaxM} m)${e ? ` | edges ${e.total} m2 (poke ${e.poke}, z-fight ${e.zfight}, crack ${e.crack}, float > 0.3 m ${e.floatS}, thin ${e.thin})` : ''}`);
+    const keepCells = new Set<string>();
+    for (const k of built.keys()) for (const n of GroundStore.neighbours(k)) keepCells.add(n);
+    store.forgetCells(keepCells);
   }
   return out;
 }

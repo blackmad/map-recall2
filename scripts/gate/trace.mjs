@@ -26,8 +26,9 @@ if (OUT) {
   const path = require('node:path');
   const childProcess = require('node:child_process');
   const net = require('node:net');
-  // Taken before patching: the tracer's own writes must not trace themselves.
+  // Taken before patching: the tracer's own writes and native font-dir scans must not trace themselves.
   const writeSync = fs.writeSync;
+  const readdirSync = fs.readdirSync;
   let fd;
   try {
     fs.mkdirSync(OUT, { recursive: true });
@@ -134,12 +135,20 @@ if (OUT) {
     if (target && typeof target === 'object') { if (target.path) return; flag(`network: ${target.host ?? 'localhost'}:${target.port}`); }
     else if (typeof target === 'number') flag(`network: ${typeof args[1] === 'string' ? args[1] : 'localhost'}:${target}`);
   });
-  // A native addon can read files where no wrapper sees it, so a unit that loads one is not cached. sharp is the
-  // exception worth making (95 units and 20 % of the gate's work loaded it, 2026-12-11): its JavaScript hands every
-  // path to three native functions inside one options object (`input.file`, `fileOut`, `withIccProfile`,
-  // `textFontfile`, the same under `composite` and `joinChannelIn`), so those three are wrapped and the paths recorded.
-  // An SVG is refused: the renderer may load the files it refers to.
+  // A native addon can read files where no wrapper sees it, so a unit that loads one is not cached. sharp and
+  // @napi-rs/canvas (skia.*.node) are the two exceptions worth making: sharp hands every path inside one options object
+  // to three native functions, and @napi-rs/canvas only touches paths through GlobalFonts.{registerFromPath,loadFontsFromDir},
+  // Image.prototype.src, CanvasElement.prototype.savePng and LottieAnimation.{loadFromFile,loadFromData}.
+  // An SVG file (or inline SVG referring to external files) is refused: the renderer may load the files it refers to.
   const SHARP = /[\\/](?:@img[\\/]sharp-[^\\/]+|sharp[\\/]src[\\/]build[\\/]Release)[\\/](?:lib[\\/])?sharp[^\\/]*\.node$/;
+  const SKIA = /[\\/]@napi-rs[\\/]canvas(?:-[^\\/]+)?[\\/]skia\.[^\\/]+\.node$/;
+  const EXTERNAL_SVG_HREF = /href\s*=\s*["'](?!data:|#)/i;
+  const checkInlineSvgBytes = (buf, who) => {
+    if (buf.byteLength > 4 && buf.byteLength < (8 << 20)) {
+      const head = buf.subarray(0, Math.min(buf.byteLength, 256)).toString('latin1').trimStart();
+      if (head.startsWith('<') && EXTERNAL_SVG_HREF.test(buf.toString('latin1'))) flag(`${who} renders an SVG that refers to other files`);
+    }
+  };
   const sharpPaths = (value, key, depth) => {
     if (value == null || depth > 8) return;
     if (typeof value === 'string') {
@@ -151,15 +160,52 @@ if (OUT) {
     if (typeof value !== 'object') return;
     if (ArrayBuffer.isView(value)) {
       // An SVG handed over as bytes: fine unless it points at something that is not inline.
-      if (value.byteLength > 4 && value.byteLength < (8 << 20)) {
-        const head = Buffer.from(value.buffer, value.byteOffset, Math.min(value.byteLength, 256)).toString('latin1').trimStart();
-        if (head.startsWith('<') && /href\s*=\s*["'](?!data:|#)/.test(Buffer.from(value.buffer, value.byteOffset, value.byteLength).toString('latin1'))) flag('sharp renders an SVG that refers to other files');
-      }
+      checkInlineSvgBytes(Buffer.from(value.buffer, value.byteOffset, value.byteLength), 'sharp');
       return;
     }
     if (value instanceof ArrayBuffer) return;
     if (Array.isArray(value)) { for (const item of value) sharpPaths(item, key, depth + 1); return; }
     for (const name of Object.keys(value)) sharpPaths(value[name], name, depth + 1);
+  };
+  const skiaFontDir = dir => {
+    const name = text(dir);
+    if (name === undefined) return;
+    const full = path.resolve(name);
+    list(full, true);
+    read(full);
+    try {
+      for (const entry of readdirSync(full, { recursive: true })) read(path.join(full, String(entry)));
+    } catch { /* missing or not a directory: read(full) already recorded the probe */ }
+  };
+  const skiaImageSrc = value => {
+    if (typeof value === 'string') {
+      const trimmed = value.trimStart();
+      if (!trimmed) return;
+      if (/^data:/i.test(trimmed)) {
+        if (/^data:image\/svg\+xml/i.test(trimmed)) {
+          const comma = trimmed.indexOf(',');
+          if (comma >= 0) {
+            const meta = trimmed.slice(0, comma), raw = trimmed.slice(comma + 1);
+            let body = raw;
+            if (/;base64/i.test(meta)) body = Buffer.from(raw, 'base64').toString('latin1');
+            else { try { body = decodeURIComponent(raw); } catch { /* raw */ } }
+            if (EXTERNAL_SVG_HREF.test(body)) flag('canvas Image renders an SVG that refers to other files');
+          }
+        }
+        return;
+      }
+      if (/^https?:\/\//i.test(trimmed)) { flag(`network: ${trimmed.slice(0, 80)}`); return; }
+      if (trimmed.startsWith('<')) {
+        if (EXTERNAL_SVG_HREF.test(trimmed)) flag('canvas Image renders an SVG that refers to other files');
+        return;
+      }
+      const target = /^file:/i.test(trimmed) ? new URL(trimmed) : value;
+      read(target);
+      if (/\.svgz?(?:[?#]|$)/i.test(trimmed)) flag(`canvas Image reads an SVG file: ${value}`);
+      return;
+    }
+    if (ArrayBuffer.isView(value)) checkInlineSvgBytes(Buffer.from(value.buffer, value.byteOffset, value.byteLength), 'canvas Image');
+    else if (value instanceof ArrayBuffer) checkInlineSvgBytes(Buffer.from(value), 'canvas Image');
   };
   const dlopen = process.dlopen;
   process.dlopen = function (module, filename, ...rest) {
@@ -174,6 +220,51 @@ if (OUT) {
         const before = doors.map(name => native[name]);
         for (const name of doors) wrap(native, name, args => sharpPaths(args[0], '', 0));
         followed = doors.every((name, index) => native[name] !== before[index]);
+      } else if (SKIA.test(full) && native) {
+        const fonts = native.GlobalFonts, canvasProto = native.CanvasElement?.prototype, lottie = native.LottieAnimation;
+        const srcDesc = Object.getOwnPropertyDescriptor(native.Image?.prototype, 'src');
+        if (
+          typeof fonts?.registerFromPath === 'function' &&
+          typeof fonts?.loadFontsFromDir === 'function' &&
+          typeof canvasProto?.savePng === 'function' &&
+          typeof lottie?.loadFromFile === 'function' &&
+          typeof lottie?.loadFromData === 'function' &&
+          typeof srcDesc?.set === 'function'
+        ) {
+          const before = [fonts.registerFromPath, fonts.loadFontsFromDir, canvasProto.savePng, lottie, srcDesc.set];
+          wrap(fonts, 'registerFromPath', args => read(args[0]));
+          wrap(fonts, 'loadFontsFromDir', args => skiaFontDir(args[0]));
+          wrap(canvasProto, 'savePng', args => write(args[0]));
+          const loadFromFile = (...args) => {
+            try { read(args[0]); flag(`canvas LottieAnimation.loadFromFile: ${args[0]}`); } catch { /* never the unit's problem */ }
+            return Reflect.apply(lottie.loadFromFile, lottie, args);
+          };
+          const loadFromData = (...args) => {
+            try {
+              if (args[1] && typeof args[1] === 'object' && args[1].resourcePath) {
+                read(args[1].resourcePath);
+                flag(`canvas LottieAnimation resourcePath: ${args[1].resourcePath}`);
+              }
+            } catch { /* never the unit's problem */ }
+            return Reflect.apply(lottie.loadFromData, lottie, args);
+          };
+          // LottieAnimation's static methods are non-configurable on the native constructor itself, so replace the
+          // exported constructor on `native` with a delegating constructor whose static methods record and flag paths.
+          const LottieWrapper = function LottieAnimation(...args) {
+            return Reflect.construct(lottie, args, new.target === LottieWrapper ? lottie : (new.target || lottie));
+          };
+          LottieWrapper.prototype = lottie.prototype;
+          LottieWrapper.loadFromFile = loadFromFile;
+          LottieWrapper.loadFromData = loadFromData;
+          native.LottieAnimation = LottieWrapper;
+          const wrappedSet = function (value) {
+            try { skiaImageSrc(value); } catch { /* never the unit's problem */ }
+            return Reflect.apply(srcDesc.set, this, [value]);
+          };
+          Object.defineProperty(native.Image.prototype, 'src', { ...srcDesc, set: wrappedSet });
+          const after = [fonts.registerFromPath, fonts.loadFontsFromDir, canvasProto.savePng, native.LottieAnimation, Object.getOwnPropertyDescriptor(native.Image.prototype, 'src')?.set];
+          followed = after.every((fn, index) => typeof fn === 'function' && fn !== before[index]);
+        }
       }
       if (!followed) flag(`native addon: ${full}`);
     } catch { flag('native addon: ?'); }

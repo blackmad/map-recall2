@@ -30,6 +30,8 @@ export interface Step {
   part: Part;
   /** A Playwright spec: run one at a time, on a private PW_PORT/PORT, through the machine's browser queue. */
   browser?: boolean;
+  /** A browser step that binds its own port 0 server and uses no-draw.js (perf:quick): may overlap PW_PORT specs locally. */
+  ownPort?: boolean;
   /** Processes it runs itself (check:rail-joins --jobs): it takes this many of the runner's slots. */
   slots?: number;
   /** Reads only typed sources and the extracts, never a generated bundle: may start while the builds run. */
@@ -242,6 +244,8 @@ export const SMOKE_CHECKS = ['test:e2e:smoke', 'test:e2e:core', 'perf:quick'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
 export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke', 'test:e2e:core', 'perf:quick']);
+/** Browser steps that serve themselves on an ephemeral port (port 0) with no-draw.js, so they do not conflict with PW_PORT. */
+export const OWN_PORT_BROWSER = new Set(['perf:quick']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
@@ -292,7 +296,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
     const key = [script, ...(extra.args ?? args ?? [])].join(' ');
     if (seen.has(key)) return;
     seen.add(key);
-    out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
+    out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(OWN_PORT_BROWSER.has(script) ? { ownPort: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
   };
   const bridgeShards = options.bridgeShards ?? 6;
   const viaductShards = options.viaductShards ?? 3;

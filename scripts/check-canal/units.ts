@@ -26,6 +26,8 @@ export interface Unit {
   command: string;
   /** A Playwright spec: one at a time, private port, through the browser queue. */
   browser?: boolean;
+  /** A browser step that binds its own port 0 static server (perf:quick): needs no exclusive PW_PORT lock locally. */
+  ownPort?: boolean;
   /** May start while lint and the builds run. */
   early?: boolean;
   /** Runner slots it takes (a step that runs its own shard processes). */
@@ -90,7 +92,7 @@ export function unitsOf(steps: readonly Step[], scripts: Scripts): { units: Unit
     const body = scripts[step.script];
     // A browser step stays whole: the queue wraps one command, and its spec list is one Playwright run.
     const stages = step.browser || body === undefined ? undefined : stagesOf(`${body}${step.args ? ` ${step.args.join(' ')}` : ''}`, scripts);
-    const flags = { ...(step.browser ? { browser: true } : {}), ...(step.early ? { early: true } : {}), ...(step.slots ? { slots: step.slots } : {}) };
+    const flags = { ...(step.browser ? { browser: true } : {}), ...(step.ownPort ? { ownPort: true } : {}), ...(step.early ? { early: true } : {}), ...(step.slots ? { slots: step.slots } : {}) };
     const single = !stages || (stages.length === 1 && stages[0].length === 1);
     let before: string[] = [];
     for (const stage of stages ?? [[whole]]) {
@@ -129,6 +131,13 @@ export interface Board {
   /** Memory left for another unit, and what this one is expected to take, MB. */
   memory?: number;
   needs?: number;
+  /** Running on CI: keep even own-port browser steps serialized so 4-core runners are not over-contended. */
+  ci?: boolean;
+}
+
+/** Whether a browser unit must take the exclusive PW_PORT browser lock. */
+export function sharesBrowserPort(unit: Pick<Unit, 'browser' | 'ownPort'>, jobs: number, ci = false): boolean {
+  return Boolean(unit.browser && !(unit.ownPort && jobs >= 4 && !ci));
 }
 
 /**
@@ -143,7 +152,7 @@ export function decide(unit: Unit, board: Board): 'skip-build' | 'skip-chain' | 
   if (board.builds === 'failed' && !unit.early) return 'skip-build';
   if (waits.some(name => board.outcome.get(name) === false)) return 'skip-chain';
   if (board.free <= 0) return 'stop';
-  if ((!unit.early && board.builds !== 'ok') || (unit.browser && board.browserBusy) || waits.some(name => !board.outcome.has(name))) return 'wait';
+  if ((!unit.early && board.builds !== 'ok') || (sharesBrowserPort(unit, board.jobs, board.ci) && board.browserBusy) || waits.some(name => !board.outcome.has(name))) return 'wait';
   // Too big beside what runs now: smaller ones may go first, and it starts at the latest when it is alone.
   if ((board.needs ?? 0) > (board.memory ?? Infinity)) return 'wait';
   // A wide unit next in line keeps the slots that free up: narrower ones behind it would starve it (first timed

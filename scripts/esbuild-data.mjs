@@ -3,6 +3,8 @@
 //   node scripts/esbuild-data.mjs <entry> --outfile=<path> [--global-name=Name]
 //
 // Always an IIFE, minified, with an external map (no sourceMappingURL comment) for the deploy-time Sentry upload.
+import fs from 'node:fs';
+import path from 'node:path';
 import { build } from 'esbuild';
 import { jsonAsData } from './lib/json-as-data.mjs';
 
@@ -14,7 +16,18 @@ if (!entry || !outfile || unknown.length) {
   console.error(`usage: node scripts/esbuild-data.mjs <entry> --outfile=<path> [--global-name=Name]${unknown.length ? `\nunknown: ${unknown.join(' ')}` : ''}`);
   process.exit(2);
 }
-await build({
+const result = await build({
   entryPoints: [entry], outfile, globalName: flag('global-name'),
   bundle: true, format: 'iife', minify: true, sourcemap: 'external', plugins: [jsonAsData], logLevel: 'info',
+  write: false,
 });
+// Only write files whose bytes actually changed so rebuilding an up-to-date bundle does not bump its mtime inside the
+// gate's `manifestOf` window ("an input changed while it ran" on check:signature-bundle).
+for (const file of result.outputFiles) {
+  let same = false;
+  try { same = Buffer.compare(fs.readFileSync(file.path), file.contents) === 0; } catch { /* missing */ }
+  if (!same) {
+    fs.mkdirSync(path.dirname(file.path), { recursive: true });
+    fs.writeFileSync(file.path, file.contents);
+  }
+}

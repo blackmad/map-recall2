@@ -136,13 +136,15 @@ async function withBrowser<T>(tag: string, port: number, run: (rig: Rig) => Prom
   const state: { call?: Call; S?: string } = {};
   try {
     const work = (async (): Promise<T> => {
-      await new Promise(k => setTimeout(k, 1200));
+      const bootWaitMs = Number(process.env.WEBKIT_MEMORY_BOOT_WAIT_MS ?? 1200);
+      if (bootWaitMs > 0) await new Promise(k => setTimeout(k, bootWaitMs));
+      const pollMs = Math.min(200, Math.max(15, bootWaitMs || 15));
       const deadline = Date.now() + 10_000;
       let up = false;
       while (Date.now() < deadline) {
         up = await fetch(`http://127.0.0.1:${wd}/status`).then(r => r.ok).catch(() => false);
         if (up) break;
-        await new Promise(k => setTimeout(k, 200));
+        await new Promise(k => setTimeout(k, pollMs));
       }
       if (!up) throw new Error(`WebKitWebDriver did not answer on port ${wd} within 10 s`);
       const call: Call = async (m, u, b) => { const r = await fetch(`http://127.0.0.1:${wd}${u}`, { method: m, body: b !== undefined ? JSON.stringify(b) : undefined }); return (await r.json() as { value: unknown }).value; };
@@ -179,6 +181,7 @@ async function oneVisit(rig: Rig, port: number, label: string, runId: string, qu
   void rig.call('POST', rig.S + '/url', { url: `http://127.0.0.1:${port}/ride?ride=free&travel=car&at=52.37437,4.88373,180&v=${v}${query ? '&' + query : ''}` }).catch(() => {});
   let peak = 0, at = 0, last = 0, seen = false;
   const out: string[] = [];
+  const sampleMs = Math.min(120, Math.max(20, Math.round(opts.seconds * 400)));
   while (Date.now() - t0 < opts.seconds * 1000) {
     const w = rig.web();
     if (w.length) seen = true;
@@ -188,7 +191,7 @@ async function oneVisit(rig: Rig, port: number, label: string, runId: string, qu
       last = t;
       out.push(`${t.toFixed(0)}s ${Math.round(m)}${opts.state ? ' ' + JSON.stringify(await rig.js(STATE_JS)) : ''}`);
     }
-    await new Promise(k => setTimeout(k, 120));
+    await new Promise(k => setTimeout(k, sampleMs));
   }
   if (!seen) throw new Error(`no WebKitWebProcess was seen during ${label} ${runId} — nothing was measured`);
   if (opts.smaps) {
