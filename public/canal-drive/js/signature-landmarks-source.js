@@ -65,6 +65,7 @@ import { sinkFoot, sinkFootSteps, standingMinY } from '../../../src/canalRecall/
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
+import { createTrialBlockRuntimeState, trialBlockDistanceM } from '../../../src/canalRecall/landmarks/blockBakeTrial.ts';
 import { urlParams } from '../../../src/canalRecall/urlParams.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
@@ -154,6 +155,12 @@ export class SignatureLandmarks {
     /** Which specs to draw. Defaults to the whole curated list; the demo passes
      *  a single candidate so an asset can be judged before it is committed. */
     this.models = options.models || SIGNATURE_MODELS;
+    this._blockBake = createTrialBlockRuntimeState(window.location?.search ?? '', this.models);
+    if (this._blockBake) {
+      this.models = this._blockBake.farOnly
+        ? [...this.models.filter(m => !this._blockBake.fullIds.has(m.id)), this._blockBake.farSpec]
+        : [...this.models, this._blockBake.farSpec];
+    }
     // The demo owns `building-3d` alone. The game already filters that layer for
     // the coloured extract, so it opts out and composes suppression itself.
     this.manageBasemapFilter = options.manageBasemapFilter !== false;
@@ -198,6 +205,7 @@ export class SignatureLandmarks {
     this._lastLevelMoveAt = -Infinity;
     this._lastLevelMoveZoom = NaN;
     this._onMove = () => {
+      if (this._blockBake) this._syncTrialBlockSwap();
       this._evictFar();
       this._requestModels();
       if (flagOn('levelMoveThrottle') && !(this._suspended && this._reveal)) {
@@ -372,12 +380,55 @@ export class SignatureLandmarks {
       .catch(error => console.warn('Building types unavailable; keeping the OSM/BAG extrusions.', error));
   }
 
+  /** Hookable notification when `?blockBake=1` atomically switches between the far block and the 7 full models. */
+  _commitTrialBlockSwap(_mode, _entries) {}
+
+  /** Keep `?blockBake=1` atomic handover and hysteresis unload synchronised with rider distance. */
+  _syncTrialBlockSwap() {
+    const bb = this._blockBake;
+    if (!bb || this._removed || !this.enabled) return;
+    const distM = trialBlockDistanceM(this.camera?.center?.());
+    if (bb.activeMode === 'far' && !bb.farOnly) {
+      if (distM <= bb.swapM + bb.hysteresisM) {
+        const fullEntries = (this._entries || []).filter(e => bb.fullIds.has(e.spec.id));
+        if (fullEntries.length === bb.fullIds.size) {
+          bb.activeMode = 'full';
+          this._commitTrialBlockSwap('full', fullEntries);
+          this.map?.triggerRepaint?.();
+        }
+      }
+    } else if (bb.activeMode === 'full') {
+      const fullCount = (this._entries || []).filter(e => bb.fullIds.has(e.spec.id)).length;
+      if (bb.farOnly || distM > bb.swapM + bb.hysteresisM || fullCount < bb.fullIds.size) {
+        bb.activeMode = 'far';
+        const farEntry = (this._entries || []).find(e => e.spec.id === bb.farId);
+        this._commitTrialBlockSwap('far', farEntry ? [farEntry] : []);
+        if (distM > bb.swapM + bb.hysteresisM && fullCount > 0) {
+          this._dropEntries(new Set(bb.fullIds));
+        } else {
+          this.map?.triggerRepaint?.();
+        }
+      }
+    }
+    if (distM > bb.farReachM * 1.25 && (this._entries || []).some(e => e.spec.id === bb.farId)) {
+      this._dropEntries(new Set([bb.farId]));
+    }
+  }
+
   /** Remove drawn models by spec id, freeing their resources and giving back their extrusions. */
   _dropEntries(ids) {
     const dropped = (this._entries || []).filter(entry => ids.has(entry.spec.id));
     if (!dropped.length) return;
     this._entries = this._entries.filter(entry => !ids.has(entry.spec.id));
     for (const entry of dropped) { this._levelFades?.finish(entry); this.shown.delete(entry.spec.id); this._unbatch(entry); this._apertureBatch?.remove(entry.spec.id); entry.holder?.parent?.remove(entry.holder); this._modelPlants?.drop(entry.plants); this._disposeModel(entry.group, entry.spec, entry.url); this._disposeSpare(entry); }
+    if (this._blockBake && this._blockBake.activeMode === 'full') {
+      for (const id of ids) {
+        if (this._blockBake.fullIds.has(id)) {
+          this._blockBake.activeMode = 'far';
+          break;
+        }
+      }
+    }
     this._applySuppression();
     this.map.triggerRepaint();
   }
@@ -397,6 +448,7 @@ export class SignatureLandmarks {
       // Models whose vertex arrays were freed after upload (_releaseVertexData) cannot be uploaded again: drop them
       // before the restored renderer draws, and load them afresh below.
       onContextRestored: () => {
+        if (this._blockBake) this._blockBake.activeMode = 'far';
         this._dropEntries(new Set((this._entries || []).filter(e => hasReleasedVertexData(e.imported) || hasReleasedVertexData(e.spare)).map(e => e.spec.id)));
         this._rebuildShadowStandIns(); this._failed.clear(); this._applyBasemapFilter(); this._requestModels();
       },
@@ -411,10 +463,15 @@ export class SignatureLandmarks {
           }
           if (this._installQueue.length) this.map.triggerRepaint();
         }
+        if (this._blockBake) this._syncTrialBlockSwap();
         if (!this._entries.length) return false;
         let any = false;
         for (const entry of this._entries) {
-          const show = this._nearby(entry.spec, entry.placement.anchor, ctx.bounds()) && this.canShowModel(entry.spec);
+          let show = this._nearby(entry.spec, entry.placement.anchor, ctx.bounds()) && this.canShowModel(entry.spec);
+          if (show && this._blockBake) {
+            if (entry.spec.trialFarBlock && this._blockBake.activeMode === 'full') show = false;
+            else if (this._blockBake.fullIds.has(entry.spec.id) && this._blockBake.activeMode !== 'full') show = false;
+          }
           entry.holder.visible = show;
           if (entry.batched) for (const id of entry.batchIds) this._batch.setVisible(id, show);
           if (this._apertureBatch?.has(entry.spec.id)) this._apertureBatch.setVisible(entry.spec.id, show && entry.level === 'full');
@@ -716,7 +773,9 @@ export class SignatureLandmarks {
     // disable, rollback and removal as well as successful insertion, so an
     // unavailable replacement immediately restores every fallback layer.
     const suppressing = this.enabled && this.suppressing ? this._suppressingEntries() : [];
-    const suppressionToken = suppressing.map(e => e.spec.id).join('\n');
+    const suppressionToken = this._blockBake
+      ? [...new Set(suppressing.flatMap(e => e.spec.coveredSuppressModels ? e.spec.coveredSuppressModels.map(m => m.id) : [e.spec.id]))].join('\n')
+      : suppressing.map(e => e.spec.id).join('\n');
     if (suppressionToken !== this._suppressionToken) {
       this._suppressionToken = suppressionToken;
       this._suppressionRevision = suppressionToken;
@@ -769,7 +828,17 @@ export class SignatureLandmarks {
    *  model's suppress list for the pands covers.json says it stands on. */
   shownSuppressModels() {
     if (!this.enabled || !this.suppressing) return [];
-    return this._suppressingEntries().map(entry => ({ id: entry.spec.id, suppressOsmIds: [...entry.spec.suppressOsmIds] }));
+    if (!this._blockBake) return this._suppressingEntries().map(entry => ({ id: entry.spec.id, suppressOsmIds: [...entry.spec.suppressOsmIds] }));
+    const seen = new Set(), out = [];
+    for (const entry of this._suppressingEntries()) {
+      const list = entry.spec.coveredSuppressModels || [{ id: entry.spec.id, suppressOsmIds: [...entry.spec.suppressOsmIds] }];
+      for (const item of list) {
+        if (seen.has(item.id)) continue;
+        seen.add(item.id);
+        out.push({ id: item.id, suppressOsmIds: [...item.suppressOsmIds] });
+      }
+    }
+    return out;
   }
 
   /** Footprints of every currently drawn model, for spatial suppression of the
@@ -814,7 +883,10 @@ export class SignatureLandmarks {
   }
 
   /** How far from the view's centre this model loads: low buildings from nearer by (landmarks/landmarkResidency.ts). */
-  _reachM(spec) { return modelReachM(spec.heightMetres, this.reachM, this._lowReach ?? Infinity); }
+  _reachM(spec) {
+    if (spec?.trialFarBlock && this._blockBake) return this._blockBake.farReachM;
+    return modelReachM(spec.heightMetres, this.reachM, this._lowReach ?? Infinity);
+  }
   /** From the air, where nothing hides the rows further off, low buildings keep the full reach. Once a walk. */
   _setLowReach() { this._lowReach = this._aerialNow() ? Infinity : this._lowReachAsked ??= landmarkLowReachM(window.location?.search ?? ''); }
   /** A model's half-diagonal, metres (what `_nearby` pads the view by). */
@@ -824,6 +896,10 @@ export class SignatureLandmarks {
   }
 
   _specWithinReach(spec, centre, reachOverrideM = this._reachM(spec)) {
+    if (this._blockBake) {
+      if (spec.trialFarBlock) return trialBlockDistanceM(centre) <= this._blockBake.farReachM;
+      if (this._blockBake.fullIds.has(spec.id)) return !this._blockBake.farOnly && trialBlockDistanceM(centre) <= this._blockBake.swapM;
+    }
     if (spec.minInstanceDistM && flagOn('lazyBuildingTypes')) {
       const btLim = spec.btCullM || 750;
       const cap = Number.isFinite(reachOverrideM) ? Math.min(reachOverrideM, btLim) : btLim;
@@ -838,6 +914,7 @@ export class SignatureLandmarks {
    * is close by or its sphere is within `margin` half screens of the screen.
    */
   _screenWanted(spec, anchor, centre, margin) {
+    if (this._blockBake && (spec?.trialFarBlock || this._blockBake.fullIds.has(spec?.id))) return true;
     if (this.screenNearM === null || !anchor) return true;
     const distM = anchorDistanceM(anchor, centre) - this._radiusM(spec);
     let nearM = this.screenNearM;
@@ -864,6 +941,12 @@ export class SignatureLandmarks {
 
   /** Keep loading and render culling aligned, including large footprint edges. */
   _nearby(spec, anchor = spec.surveyed?.anchor || spec.footprint?.centre, bounds = null) {
+    if (this._blockBake) {
+      if (spec?.trialFarBlock) return trialBlockDistanceM(this.camera.center()) <= this._blockBake.farReachM * 1.25;
+      if (this._blockBake.fullIds.has(spec?.id) && !this._blockBake.farOnly && trialBlockDistanceM(this.camera.center()) <= this._blockBake.swapM + this._blockBake.hysteresisM) {
+        return true;
+      }
+    }
     if (!anchor) return !this.loadVisibleOnly;
     const radius = Math.hypot(spec.footprint?.lengthMetres || 0, spec.footprint?.widthMetres || 0) / 2;
     return withinView(bounds || this._viewBounds(), anchor, radius);
@@ -914,14 +997,21 @@ export class SignatureLandmarks {
       const anchor = entry.placement?.anchor || entry.spec.surveyed?.anchor || entry.spec.footprint?.centre;
       const highlighted = entry.highlighted || (this.activeLandmarkId && entry.spec.landmarkId === this.activeLandmarkId);
       const lazyBt = !!(entry.spec.minInstanceDistM && entry.spec.disposeScene && flagOn('lazyBuildingTypes'));
+      const trialInView = this._blockBake && entry.spec.trialFarBlock
+        ? trialBlockDistanceM(center) <= this._blockBake.farReachM * 1.25
+        : this._blockBake && this._blockBake.fullIds.has(entry.spec.id)
+          ? (!this._blockBake.farOnly && trialBlockDistanceM(center) <= this._blockBake.swapM + this._blockBake.hysteresisM)
+          : null;
       return {
         id: entry.spec.id,
         distanceSq: anchor ? ((anchor[0] - center.lng) * cos) ** 2 + (anchor[1] - center.lat) ** 2 : 0,
         behind: ahead && !!anchor && ((anchor[0] - center.lng) * cos * fx + (anchor[1] - center.lat) * fy) < 0,
-        inView: !anchor || (lazyBt
-          ? entry.spec.minInstanceDistM(center) <= (entry.spec.btCullM || 750) + 200
-          : (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReachM(this._reachM(entry.spec), hysteresis), this._radiusM(entry.spec))
-            && (!screenRule || this._screenWanted(entry.spec, anchor, center, LANDMARK_SCREEN_KEEP_MARGIN)))),
+        inView: trialInView !== null
+          ? trialInView
+          : (!anchor || (lazyBt
+            ? entry.spec.minInstanceDistM(center) <= (entry.spec.btCullM || 750) + 200
+            : (this._nearby(entry.spec, anchor, view) && withinReach(anchor, center, keepReachM(this._reachM(entry.spec), hysteresis), this._radiusM(entry.spec))
+              && (!screenRule || this._screenWanted(entry.spec, anchor, center, LANDMARK_SCREEN_KEEP_MARGIN))))),
         // Procedural building types rebuild a whole instanced scene unless lazyBuildingTypes disposes them far out; a level swap in flight owns its entry.
         evictable: !!anchor && (!entry.spec.sceneFactory || lazyBt) && !entry.levelLoading && !highlighted && pastMinDwell(this._arrivedAt?.get(entry.spec.id), now, hysteresis),
       };
@@ -982,6 +1072,21 @@ export class SignatureLandmarks {
         s = Math.max(s, (anchorDistanceM(anchor, centre) - radius - specReach) / 111_320);
       }
       if (s < slack) slack = s;
+    }
+    if (this._blockBake) {
+      const c = centre || this.camera.center();
+      const dM = trialBlockDistanceM(c);
+      if (!this.shown.has(this._blockBake.farId) && !this._pending.has(this._blockBake.farId) && !this._failed.has(this._blockBake.farId)) {
+        slack = Math.min(slack, Math.max(0, (dM - this._blockBake.farReachM) / 111_320));
+      }
+      if (!this._blockBake.farOnly) {
+        for (const id of this._blockBake.fullIds) {
+          if (!this.shown.has(id) && !this._pending.has(id) && !this._failed.has(id)) {
+            slack = Math.min(slack, Math.max(0, (dM - this._blockBake.swapM) / 111_320));
+            break;
+          }
+        }
+      }
     }
     return slack;
   }
@@ -1085,6 +1190,7 @@ export class SignatureLandmarks {
       if (Number.isFinite(b)) { const rad = b * Math.PI / 180; fwdX = Math.sin(rad); fwdY = Math.cos(rad); hasFwd = true; }
     } catch (_) { /* no bearing */ }
     const rankScore = spec => {
+      if (spec?.trialFarBlock) return -1;
       const anchor = spec.surveyed?.anchor || spec.footprint?.centre;
       if (!anchor) return Infinity;
       const dxM = (anchor[0] - center.lng) * 111320 * cosLat;
@@ -1344,14 +1450,14 @@ export class SignatureLandmarks {
   /** `spec`: a hand-built model of its own (not a street chunk, whose houses are placed one by one): its walls run on into the ground (modelFoot.ts). */
   _shade(gltf, spec) {
     normaliseLandmarkMaterials(THREE, gltf.scene);
-    if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) sinkFoot(THREE, gltf.scene);
+    if (spec && !spec.preGrounded && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) sinkFoot(THREE, gltf.scene);
     return gltf;
   }
 
   _shadeSteps(gltf, spec) {
     if (!flagOn('landmarkShadeSlice')) return [() => this._shade(gltf, spec)];
     const steps = [() => { normaliseLandmarkMaterials(THREE, gltf.scene); }];
-    if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) {
+    if (spec && !spec.preGrounded && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) {
       steps.push(() => sinkFootSteps(THREE, gltf.scene));
     }
     return steps;
@@ -1557,6 +1663,7 @@ export class SignatureLandmarks {
   _standOnGround(entry) {
     // Own ground is a shared-frame feature; a legacy holder maps Mercator to the anchor world instead.
     if (!entry.holder || !entry.units) return false;
+    if (entry.spec?.preGrounded) { entry.waitsForGround = false; return false; }
     // Street chunks: each pand on its own relief (own-ground bundle helpers, src/canalRecall/ownGround/chunkBases.ts).
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) return this._applyChunkPandBases(entry);
     const base = this._groundBase ? this._groundBase(entry.placement.anchor, 3, entry.spec.id) : 0;
@@ -1956,7 +2063,7 @@ export class SignatureLandmarks {
   }
 
   _prewarmShadowStandIn(spec, imported, level) {
-    if (!imported || !flagOn('landmarkPrewarm')) return;
+    if (!imported || !flagOn('landmarkPrewarm') || spec?.trialFarBlock) return;
     if (!this.sharedFrame || this.sharedFrame.shadowStandIns === false || spec?.sharedModel || spec?.chunkPands || level === 'lod2') return;
     this.sharedFrame.constructor.setShadows(imported, true, true);
     const store = pageStandInCache();
@@ -2043,6 +2150,7 @@ export class SignatureLandmarks {
     this._attachShadowStandIn(entry);
     if (this._groundBase) this._applyGroundBase(entry);
     this.shown.add(spec.id);
+    if (this._blockBake) this._syncTrialBlockSwap();
     // Only now is it safe to take the grey box away.
     this.onModelShown(spec, placement, this._settleArrival(entry));
     map.triggerRepaint();
@@ -2102,6 +2210,7 @@ export class SignatureLandmarks {
 
   /** Whether this spec has a lod1 sibling the loader may use. */
   _hasLod(spec) {
+    if (this._blockBake && (spec?.trialFarBlock || this._blockBake.fullIds.has(spec?.id))) return false;
     const api = lodApi();
     if (this._ordinaryLod(spec) && !this._ordinaryLodOn()) return false;
     // Only a lod1 built from the GLB that is deployed now; a stale one would show old geometry.
@@ -2134,6 +2243,7 @@ export class SignatureLandmarks {
   }
 
   _hasLod2(spec) {
+    if (this._blockBake && (spec?.trialFarBlock || this._blockBake.fullIds.has(spec?.id))) return false;
     // Street chunks (lane R4-C #245, `?chunkLod2=0` restores): a lod2 built from the GLB drawn now (chunkSpecFor checks the hash).
     if (spec.chunkPands) return this._chunkLod2On() && !!spec.chunkLod2;
     if (!this._lod2On() || spec.sharedModel || spec.sceneFactory) return false;
@@ -2580,9 +2690,11 @@ export class SignatureLandmarks {
     }];
     if (own) {
       if (flagOn('landmarkShadeSlice')) {
-        steps.push(() => prepareFootSteps(THREE, scene), () => preparePanesSteps(THREE, scene));
+        if (!spec?.trialFarBlock) steps.push(() => prepareFootSteps(THREE, scene));
+        steps.push(() => preparePanesSteps(THREE, scene));
       } else {
-        steps.push(() => prepareFoot(THREE, scene), () => preparePanes(THREE, scene));
+        if (!spec?.trialFarBlock) steps.push(() => prepareFoot(THREE, scene));
+        steps.push(() => preparePanes(THREE, scene));
       }
     }
     const api = window.CanalRecallOwnGround;
@@ -2685,6 +2797,7 @@ export class SignatureLandmarks {
    */
   _startArrivalDissolve(entry) {
     if (!this.sharedFrame || !entry.holder?.visible) return false;
+    if (this._blockBake && (entry.spec?.trialFarBlock || this._blockBake.fullIds.has(entry.spec?.id))) return false;
     if (this._arriveOn === undefined) this._arriveOn = landmarkArriveFlag();
     if (!this._arriveOn || !this._dissolveWarm([entry.imported])) return false;
     // Lane P5 (#332): the building it replaces stays until the dissolve ends (`?landmarkHold=0`: it leaves at once).
@@ -2740,7 +2853,7 @@ export class SignatureLandmarks {
    */
   _attachShadowStandIn(entry) {
     if (entry.standIn) { entry.holder.remove(entry.standIn.object); entry.standIn = null; }
-    if (!this.sharedFrame || this.sharedFrame.shadowStandIns === false || entry.spec.sharedModel || entry.spec.chunkPands) return;
+    if (!this.sharedFrame || this.sharedFrame.shadowStandIns === false || entry.spec.sharedModel || entry.spec.chunkPands || entry.spec.trialFarBlock) return;
     // lod2 is one mesh already (and in the batch, the batch casts): a stand-in would save nothing.
     if (entry.level === 'lod2') return;
     const imported = entry.imported;
