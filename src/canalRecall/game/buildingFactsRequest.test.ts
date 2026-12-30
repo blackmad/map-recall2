@@ -28,12 +28,12 @@ test('a clicked building with a row and no article asks for its tile once, and t
   };
   const building = { id: 'anonymous-footprint', name: '', lngLat: [4.9, 52.37] as [number, number] };
   const card = host._cardForClickedBuilding(building);
-  assert.equal(card?.name, 'Built 1887');
+  assert.equal(card?.name, 'This building');
   host._landmarkNotice = card;
   // Drain the microtask chain the refresh starts; a loop would never reach the timer.
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.equal(asks, 1, 'ensureAt is asked once per card');
-  assert.equal(host._landmarkNotice.name, 'Built 1887');
+  assert.equal(host._landmarkNotice.name, 'This building');
   // A second click on the same building asks again (the first request is over).
   host._cardForClickedBuilding(building);
   await new Promise(resolve => setTimeout(resolve, 20));
@@ -41,7 +41,7 @@ test('a clicked building with a row and no article asks for its tile once, and t
 });
 
 // #258 follow-up (2026-11-09): a tapped POI label at point P resolves to the pand under it (engine/labelPand.ts), and the
-// card carries the place's name and kind with that pand's year, and asks for that pand's fact tile.
+// card carries the place's name and kind with that pand's listing, and asks for that pand's fact tile.
 test('a POI label at P over pand X opens a card with the POI name and pand X facts', async () => {
   const { ClickPoiIndex } = await import('../clickPoiInfo');
   const { withLabelPand } = await import('../engine/labelPand');
@@ -56,7 +56,7 @@ test('a POI label at P over pand X opens a card with the POI name and pand X fac
       ['n2628741158', 'Shri Guru Nanak Gurdwara Sahib', P[0], P[1], 'amenity', 'a Sikh gurdwara', 'Schakelstraat 21', '', ''],
     ] } as any),
     _buildingFacts: {
-      lookup: (id: unknown) => { looked.push(id); return rowReady && id === X ? [1965, -1, 0] : null; },
+      lookup: (id: unknown) => { looked.push(id); return rowReady && id === X ? [1965, -1, 3] : null; },
       article: () => null,
       ensureAt: () => { rowReady = true; return Promise.resolve(); },
     },
@@ -77,5 +77,5 @@ test('a POI label at P over pand X opens a card with the POI name and pand X fac
   assert(!looked.includes('own:gurdwara'));
   assert.equal(host._landmarkNotice.name, 'Shri Guru Nanak Gurdwara Sahib', 'the refreshed card keeps the place name');
   assert.equal(host._landmarkNotice.detail,
-    'A Sikh gurdwara at Schakelstraat 21. Built in 1965, in the post-war decades. About 9 m tall, some 3 storeys.');
+    'A Sikh gurdwara at Schakelstraat 21. A municipal monument.');
 });

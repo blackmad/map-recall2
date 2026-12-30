@@ -163,8 +163,7 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
   const plain = await notice(page);
   console.log('nameless card', JSON.stringify(plain));
   expect(plain.type).toBe('building');
-  if (plain.name === 'No building details') expect(plain.detail).toMatch(/no name or date/);
-  else expect(plain.detail).not.toMatch(/no name/);
+  expect(`${plain.name} ${plain.detail}`).not.toMatch(/no name|[Bb]uilt (in )?\d{4}/);
   await shot(page, 'nameless');
 
   // 3. A canal house the register names.

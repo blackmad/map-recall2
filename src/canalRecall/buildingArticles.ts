@@ -14,7 +14,7 @@
  * `scripts/audit-wikipedia-building-articles.ts`.
  */
 
-import { saysNothingKnown } from './buildingFacts';
+import { saysNothingKnown } from './buildingCard';
 
 export const BUILDING_ARTICLE_VERSION = 1;
 /** Longest lede a card shows; the builder clips at a sentence end before this. */

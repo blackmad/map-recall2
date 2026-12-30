@@ -156,6 +156,7 @@
   pointer-events: auto; touch-action: none; transition: opacity .18s linear;
 }
 .notice-card.landmark { padding-right: 52px; }
+.notice-card.notice-card.bare { min-height: 0; }
 .notice-card.opens { cursor: pointer; }
 /* A phone on its side has no height to spare. */
 @media (max-height: 520px) and (orientation: landscape) { #canal-prompt#canal-prompt { align-items: flex-end; } }
