@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The Stedelijk's restaurant and lobby (2026-12-25)
+
+David on the hidden-shops plan: don't cut into a museum like the Stedelijk at will; "maybe you want to put a generic
+restaurant into the left side of it, and custom model the glass lobby interior?" He approved the plan ("Sounds good",
+14:44 UTC). The 2012 wing's west Museumplein glass (u -44..-23, seven 3 m bays) is shop glass with a curated tenant, Cafe
+Restaurant Sandberg (`src/canalRecall/retailFit/curatedTenants.ts`, tenants in the allow entry with sources), no sign outside.
+The lobby (u -23..43) is modelled by hand in `stedelijk-museum-builder.ts` behind clear glass. An aperture model whose allow
+entry has no `approved` date is a pilot: its glass stays as built unless the page has `?retailPilot=1`.
 ## Building models get a hosting project of their own, first stage (2026-12-30)
 
 - **Why:** the host takes 20,000 files a project and the site had 19,758. 6,955 are models, and they are what grows: 25 to 30 December 1,162 files for 1,650 buildings. The whole city would need about

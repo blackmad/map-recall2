@@ -706,15 +706,15 @@
   }
  },
  "stedelijk-museum": {
-  "sourceHash": "d593f2e6b70f3b8f",
+  "sourceHash": "1d7abaa47d25c04f",
   "buildVersion": 3,
-  "bytes": 100892,
-  "triangles": 6234,
+  "bytes": 106840,
+  "triangles": 6481,
   "far": true,
   "lod2": {
-   "sourceHash": "d593f2e6b70f3b8f",
+   "sourceHash": "1d7abaa47d25c04f",
    "buildVersion": 6,
-   "bytes": 27992,
+   "bytes": 29200,
    "triangles": 1500
   }
  },
