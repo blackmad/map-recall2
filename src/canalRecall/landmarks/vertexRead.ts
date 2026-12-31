@@ -3,11 +3,11 @@
 // once a number, and on a ride past hand-made houses that was half of what an arriving model cost (2026-12-27).
 // The arithmetic and its order are three's, so the numbers are the same to the bit (vertexRead.test.ts).
 
-import { positionsOf } from '../rendererShared/fastBounds.js';
+import { borrowPositions } from '../rendererShared/fastBounds.js';
 
-/** Every vertex through `m` (column-major, 16 numbers), as `Vector3.fromBufferAttribute(a, i).applyMatrix4(m)` gives it. */
+/** Every vertex through `m` (column-major, 16 numbers), as `Vector3.fromBufferAttribute(a, i).applyMatrix4(m)` gives it. Borrowed (`borrowPositions`): the next read overwrites it. */
 export function verticesThrough(attribute: any, m: ArrayLike<number>): Float64Array {
-  const p = positionsOf(attribute), out = p instanceof Float64Array ? p : new Float64Array(p.length);
+  const p = borrowPositions(attribute), out = p;
   for (let k = 0; k < p.length; k += 3) {
     const x = p[k], y = p[k + 1], z = p[k + 2], w = 1 / (m[3] * x + m[7] * y + m[11] * z + m[15]);
     out[k] = (m[0] * x + m[4] * y + m[8] * z + m[12]) * w;

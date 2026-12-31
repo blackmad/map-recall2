@@ -7,7 +7,7 @@
 
 import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG } from '../look/cityLook.js';
 import { FOOT_M, footKind, footValue, measureFoot, softEdgesOn, type FootMeasure, type FootPart } from '../look/brickFoot.js';
-import { positionsOf } from '../rendererShared/fastBounds.js';
+import { borrowPositions } from '../rendererShared/fastBounds.js';
 import { firstComponents, verticesThrough } from './vertexRead.js';
 
 /** Vertices of brick triangles reaching below this are measured against the ground; the rest cannot show a foot. */
@@ -36,7 +36,7 @@ function collectFootMesh(o: any, inverse: any, rel: any, parts: FootPart[], bric
   const layer = o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
   const n = position.count, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
   rel.copy(inverse).multiply(o.matrixWorld);
-  const at = isIdentityMat4(rel.elements) ? positionsOf(position) : verticesThrough(position, rel.elements);
+  const at = isIdentityMat4(rel.elements) ? borrowPositions(position) : verticesThrough(position, rel.elements);
   let floor = Infinity;
   for (let i = 0, k = 0; i < n; i++, k += 3) { x[i] = at[k]; y[i] = at[k + 1]; z[i] = at[k + 2]; if (at[k + 1] < floor) floor = at[k + 1]; }
   // Merged siblings mix slots in one mesh: sort its triangles by what they are made of.

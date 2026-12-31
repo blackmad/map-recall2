@@ -14,7 +14,7 @@
 // The JS adapter (signature-landmarks-source.js) only calls add / remove / setMatrix / setVisible / setDepthBias.
 
 import {concatPandRanges} from '../streetChunks/mergeRanges.ts';
-import {positionsOf} from '../rendererShared/fastBounds.ts';
+import {positionsInto} from '../rendererShared/fastBounds.ts';
 
 export interface BatchStats {
   batches: number;
@@ -522,7 +522,7 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
         // Only positions come in two kinds (exactLayoutOf), and those read as floats.
-        if (mixed) out.set(positionsOf(src), vo * size);
+        if (mixed) positionsInto(src, out, vo * size);
         else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
         else {
           const from = src.data.array, stride = src.data.stride;
@@ -593,7 +593,7 @@ function mergeOneSiblingGroupSteps(meshes: any[], THREE: any): MergeStep {
       let vo = 0;
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
-        if (mixed) out.set(positionsOf(src), vo * size);
+        if (mixed) positionsInto(src, out, vo * size);
         else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
         else {
           const from = src.data.array, stride = src.data.stride;

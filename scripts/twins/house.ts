@@ -76,11 +76,11 @@ export class House {
     p.box(t0, t1, foot - 0.14, foot, -0.24, 0.12, SILL);
   }
   /** A dark recess with a stair up to a door. */
-  porch(t0: number, t1: number, foot: number, top: number, floor: number, o: {arch?: boolean; col?: Col} = {}) {
+  porch(t0: number, t1: number, foot: number, top: number, floor: number, o: {arch?: boolean; col?: Col; leaf?: Col} = {}) {
     const {p} = this, w = t1 - t0, t = (t0 + t1) / 2, B = 1.5, ring: Pt[] = o.arch ? [[t0, foot], [t1, foot], ...archPoints(t, w, top - w / 2 + 0.02, top).reverse()] : rect(t0, t1, foot, top);
     this.holes.push(ring);
     this.cheeks(ring, 0.2, B, o.col ?? WALL);
-    p.face(rect(t0, t1, floor, top), [], -B, LEAF); p.face(rect(t0 + 0.1, t1 - 0.1, floor + 2.15, Math.min(top - 0.1, floor + 2.7)), [], -B + 0.02, 'glass');
+    p.face(rect(t0, t1, floor, top), [], -B, o.leaf ?? LEAF); p.face(rect(t0 + 0.1, t1 - 0.1, floor + 2.15, Math.min(top - 0.1, floor + 2.7)), [], -B + 0.02, 'glass');
     const n = Math.max(1, Math.round((floor - foot) / 0.19));
     for (let i = 0; i < n; i++) p.box(t0, t1, foot, foot + (floor - foot) * (i + 1) / n, -B, 0.05 - (B - 0.3) * i / n, SILL);
   }
@@ -111,13 +111,13 @@ export class House {
     this.curtains((t0 + t1) / 2, t1 - t0, y0, o.bar ?? y1, B + 0.01);
   }
   /** A bay on canted sides: its plan as [along, out] from left to right, white boards below each window. */
-  bay(plan: Pt[], floors: {sill: number; head: number; bar?: number}[], o: {foot: number; top: number; boards?: Col; wall?: Col; between?: Col; posts?: number}) {
+  bay(plan: Pt[], floors: {sill: number; head: number; bar?: number}[], o: {foot: number; top: number; boards?: Col; wall?: Col; between?: Col; /** below its first window; else its boards */ apron?: Col; posts?: number}) {
     const {p} = this, boards = o.boards ?? FRAME;
     const strip = (y0: number, y1: number, c: Col, d = 0) => { for (let i = 0; i + 1 < plan.length; i++) p.quad([plan[i][0], y0, plan[i][1] - d], [plan[i + 1][0], y0, plan[i + 1][1] - d], [plan[i + 1][0], y1, plan[i + 1][1] - d], [plan[i][0], y1, plan[i][1] - d], c); };
     const cap = (y: number, up: boolean, c: Col, d = 0) => { for (let i = 1; i + 1 < plan.length; i++) { const q = [plan[0], plan[i], plan[i + 1]].map(([t, u]): [number, number, number] => [t, y, u + d]); p.tris(up ? q : [q[0], q[2], q[1]], c); } };
     let y = o.foot;
     for (const v of floors) {
-      if (v.sill - y > 0.02) strip(y, v.sill, y === o.foot ? boards : o.between ?? o.wall ?? boards);
+      if (v.sill - y > 0.02) strip(y, v.sill, y === o.foot ? o.apron ?? boards : o.between ?? o.wall ?? boards);
       strip(v.sill, v.head, 'glass', 0.05);
       for (let i = 0; i + 1 < plan.length; i++) {
         const [a, b] = [plan[i], plan[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = l > 1.4 ? o.posts ?? 3 : 1, at = (u: number): Pt => [a[0] + (b[0] - a[0]) * u / l, a[1] + (b[1] - a[1]) * u / l];
