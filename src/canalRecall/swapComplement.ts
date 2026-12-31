@@ -66,24 +66,26 @@ export class SwapSlots {
 }
 
 /** Mark `ids`' vertices in a shell's `swapSlot` array with `slot` (stored as slot + 1). True when any changed. */
-export function paintSlot(array: Uint8Array, ranges: Ranges, ids: Iterable<string>, slot: number): boolean {
+export function paintSlot(array: Uint8Array, ranges: Ranges, ids: Iterable<string>, slot: number, changed?: (start: number, count: number) => void): boolean {
   let touched = false;
   for (const id of ids) {
     const r = ranges.get(id);
     if (!r) continue;
     array.fill(slot + 1, r.start, r.start + r.count);
+    changed?.(r.start, r.count);
     touched = true;
   }
   return touched;
 }
 
 /** Clear `slot` from `ids`' vertices, leaving any a later swap has re-marked. True when any changed. */
-export function clearSlot(array: Uint8Array, ranges: Ranges, ids: Iterable<string>, slot: number): boolean {
+export function clearSlot(array: Uint8Array, ranges: Ranges, ids: Iterable<string>, slot: number, changed?: (start: number, count: number) => void): boolean {
   let touched = false;
   for (const id of ids) {
     const r = ranges.get(id);
     if (!r || array[r.start] !== slot + 1) continue;
     array.fill(0, r.start, r.start + r.count);
+    changed?.(r.start, r.count);
     touched = true;
   }
   return touched;

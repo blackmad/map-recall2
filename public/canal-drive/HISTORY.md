@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Hitches: three causes gone (2026-12-31)
+
+David, after two iPhone tests of ready-made houses: "still felt hitches". Eight rides had 46 pauses of 0.1 s or more, 22 with houses built on the phone and 24 with ready-made ones, and the longest was in a different piece of work nearly every time.
+
+- **Shop rooms in special buildings** were furnished in one go, 57 to 78 ms in the lab: `_turn()` told the frame budget that no time had passed, so it never ran out. It now gets the time the work began. Gone from two rides after.
+- **The same data sent to the graphics chip again**: 259 MB in 25 s, now 18 (`rendererShared/uploadPart.ts`). A kind of tree with none in view sent its whole 16 kB list each time the view changed, and one hidden house sent the state of its whole chunk. After a ride the chip's copies were read back: the same as the page's, but for parts still waiting to be sent, as before.
+- **Lists thrown away**: the Leidseplein lizards, a building's brick foot and the landmark search leave far fewer behind. The 222 models of `streetIcons` and `playPlaces` come out byte for byte the same.
+- **Measured on Safari's engine** (iPhone simulator on a Mac, 25 s ride): 33 full memory clean-ups of 20 to 30 ms, with 540 to 630 MB kept. They were the main cause of most frames over 33 ms, and of none of the five pauses over 100 ms. When the browser thinks memory is short it cleans up nine times a second and the ride falls from 57 to 44 frames a second.
+- **The phone test** now lists every pause: its second in the ride, its length, `+m` when the browser was cleaning up memory, and what ran. Before, the text was cut off ahead of that.
+
 ## Fewer things drawn from the saddle (2026-12-31)
 
 - From the bike's own height the far map is a strip under the horizon: the own ground covers 400 to 600 m round the rider, and past that level ground is under 3 px high. Its streets and rails were still drawn there, 35 of a phone's 300 draws and 100,000 of its 1.12 million triangles. They are now skipped in such a strip (`engine/farMapBand.ts`; `?farLines=1` draws them). From higher up, or while the ground is still loading, they are drawn as before.
