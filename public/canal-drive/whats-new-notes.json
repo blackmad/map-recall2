@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-30",
+      "title": "Windows stay put as you ride up on a phone",
+      "text": "On a phone, a far building is drawn simply and gets its detail as you come closer. Its rows of windows used to jump by part of a storey at that moment, and for a third of a second you saw both rows through each other. The far building now has its windows where the near one has them, so only the detail fades in.",
+      "where": [
+        4.9058,
+        52.3645
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-30-phone-windows-before.jpg",
+          "alt": "A long white office slab on the Weesperstraat halfway through gaining its detail: two sets of window rows show through each other as a checkered pattern",
+          "caption": "Before, halfway through the change"
+        },
+        {
+          "src": "whats-new/2026-12-30-phone-windows-after.jpg",
+          "alt": "The same slab at the same moment: one clean set of window rows",
+          "caption": "After, the same moment"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "title": "No more “Built in 1990”",
       "text": "Click an ordinary building and its card now gives the address, such as Prinsengracht 210–212, with a small card that says there is no story yet. The year, the height and the number of floors are gone: a bare year tells you nothing, and in the old town it is often a guess. Buildings with something to tell keep it: who designed them, whether they are a monument, what they were built for. On a ride with questions the address waits until you know the street.",
       "where": [

@@ -22,6 +22,13 @@ test('touch shell keeps every building’s mass, height, lid and wall colour, an
   const full = buildFeatureChunk(houses, 'photo', 'coarse', streets);
   const shell = buildFeatureChunk(houses, 'photo', 'shell', streets);
   assert.ok(tris(shell) < tris(full) * 0.55, `shell ${tris(shell)} tris vs coarse ${tris(full)}`);
+  const g = globalThis as { __canalRecallAlignedShellRows?: boolean };
+  g.__canalRecallAlignedShellRows = false;
+  try {
+    const old = buildFeatureChunk(houses, 'photo', 'shell', streets);
+    assert.ok(tris(old) < tris(full) * 0.55, `one quad per wall: ${tris(old)} tris vs coarse ${tris(full)}`);
+    assert.ok(tris(shell) - tris(old) <= (old.kinds?.['shell-wall'] ?? 0), 'at most one more quad a wall');
+  } finally { delete g.__canalRecallAlignedShellRows; }
   // Mass and height: same footprint rings, same top (the lid sits at the mapped height in both).
   assert.deepEqual(shell.ranges.map(r => r.id), full.ranges.map(r => r.id), 'one range per building, same order');
   const top = (chunk: { positions: Float32Array }) => Math.max(...Array.from(chunk.positions).filter((_, i) => i % 3 === 2));
