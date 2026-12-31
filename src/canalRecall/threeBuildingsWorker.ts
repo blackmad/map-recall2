@@ -15,9 +15,12 @@ import { answerStandIn, isStandInRequest, type StandInRequest } from './renderer
 import { planTiles, plannedTransferables } from './ownGround/cellTiles.js';
 import { answerOverview, isOverviewRequest, type OverviewRequest } from './ownMap/overviewPool.js';
 import { SpecTileTable, packChunkRecords } from './look/facadeSpecTiles.js';
+import { MeshoptDecoder } from 'meshoptimizer';
+import { readChunk } from './finishedHouses/finishedChunk.js';
+import { maybeGunzip } from './ownGround/groundStore.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
 
-type Job = { surveyedEnvelopeData?: SurveyedBuildingEnvelope[]; surveyedEnvelopeRevision?: string; special?: 'kits' | 'boats'; boats?: Houseboat[]; /** A boat chunk's tier and the G3-G8 parts switch (the worker cannot read the page's query). */ boatOptions?: HouseboatGeometryOptions; layers: KitLayers; key: string; gen: number; look: BuildingLook; features: Feature[]; contextFeatures?: Feature[]; mode?: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms'; streets?: Float32Array; profiles?: StreetAppearanceProfile[]; appearanceRevision?: string; hostOpenings?: ChunkHostOpeningConfig[]; hostOpeningRevision?: string; shellRoofs?: boolean; /** Facade tiles per side and the smallest chunk worth cutting: the tiles' x/y partition is cut here (cellTiles.ts planTiles). */ tiles?: number; tileMin?: number; /** F1 (#380, `?shaderFacades=1`): a record-mode chunk; `specBase` the house-specs extract (absolute URL). */ facadeRecord?: { specBase: string }; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile. */ cellTile?: string };
+type Job = { /** A ready-made chunk (finishedHouses/), gzipped: read, not built. */ finished?: Uint8Array; surveyedEnvelopeData?: SurveyedBuildingEnvelope[]; surveyedEnvelopeRevision?: string; special?: 'kits' | 'boats'; boats?: Houseboat[]; /** A boat chunk's tier and the G3-G8 parts switch (the worker cannot read the page's query). */ boatOptions?: HouseboatGeometryOptions; layers: KitLayers; key: string; gen: number; look: BuildingLook; features: Feature[]; contextFeatures?: Feature[]; mode?: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms'; streets?: Float32Array; profiles?: StreetAppearanceProfile[]; appearanceRevision?: string; hostOpenings?: ChunkHostOpeningConfig[]; hostOpeningRevision?: string; shellRoofs?: boolean; /** Facade tiles per side and the smallest chunk worth cutting: the tiles' x/y partition is cut here (cellTiles.ts planTiles). */ tiles?: number; tileMin?: number; /** F1 (#380, `?shaderFacades=1`): a record-mode chunk; `specBase` the house-specs extract (absolute URL). */ facadeRecord?: { specBase: string }; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile. */ cellTile?: string };
 
 // world-v1 (`?world=v1`): the streamer's cell reads (fetch, inflate, decode, decoded-cell cache) run here, off the
 // main thread, and come back as batches of styled features (world/worldCells.ts).
@@ -32,6 +35,7 @@ self.onmessage = (event: MessageEvent<Job | WorldRequest | ReliefRequest | Stand
   // The engine's overview geometry (ownMap/overviewPool.ts, #129: 184 ms of the own boot on the main thread).
   if (isOverviewRequest(event.data)) { void answerOverview(event.data, (reply, transfer) => (self as unknown as Worker).postMessage(reply, transfer)); return; }
   const job = event.data;
+  if (job.finished) { const t0 = performance.now(); void Promise.all([maybeGunzip(job.finished), MeshoptDecoder.ready]).then(([bytes]) => send(job, t0, readChunk(bytes, MeshoptDecoder), [])).catch(() => (self as unknown as Worker).postMessage({ key: job.key, gen: job.gen, unread: true })); return; }
   // `?terraceRows=1` (terraceRows.ts): the page's flag rides on the job; absent, the worker's own default (off).
   if ((job as { terraceRows?: boolean }).terraceRows === true) (globalThis as { __canalRecallTerraceRows?: boolean }).__canalRecallTerraceRows = true;
   if ((job as { roofEdge?: boolean }).roofEdge === true) (globalThis as { __canalRecallRoofEdge?: boolean }).__canalRecallRoofEdge = true;
@@ -58,11 +62,15 @@ self.onmessage = (event: MessageEvent<Job | WorldRequest | ReliefRequest | Stand
 
 const specTables = new Map<string, SpecTileTable>();
 function answer(job: Job, t0: number, specFor?: (id: string) => FacadeSpecInput | undefined): void {
-  const { key, gen, look, features, appearanceRevision, hostOpeningRevision, surveyedEnvelopeRevision } = job;
+  const { look, features } = job;
   const event = { data: specFor ? { ...job, facadeRecord: true, specFor } : { ...job, facadeRecord: undefined } };
   const {chunk,boundParentIds} = event.data.special === 'kits' ? {chunk:buildSpecialKits(features, look, event.data.layers),boundParentIds:[]}
     : event.data.special === 'boats' ? {chunk:buildSpecialBoats(event.data.boats ?? [], look, event.data.layers, event.data.boatOptions),boundParentIds:[]}
     : buildTransportedEnvelopeChunk(features,event.data);
+  send(job, t0, chunk, boundParentIds);
+}
+function send(job: Job, t0: number, chunk: ReturnType<typeof buildTransportedEnvelopeChunk>['chunk'], boundParentIds: string[]): void {
+  const { key, gen, appearanceRevision, hostOpeningRevision, surveyedEnvelopeRevision } = job, event = { data: job };
   // The partition reads x/y only, which the main thread's ground lift leaves alone (threeBuildingsBrowser.ts install).
   const n = event.data.tiles ?? 0;
   const tiles = n > 1 ? { n, plan: planTiles(chunk.positions, chunk.indices, n, event.data.tileMin ?? 0, 3, chunk.ranges) } : undefined;

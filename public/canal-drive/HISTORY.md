@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Ready-made house detail: a trial, off (2026-12-31)
+
+- `?finishedHouses=1` reads house chunks (windows, door detail, far shells) from files instead of building them. Reading one takes the worker 3 to 5 ms; building it, 0.3 to 2 s.
+- It can work because a square is the same on every ride: four squares met in two rides from opposite ends had equal inputs and equal arrays, byte for byte. Each file carries a sign of its buildings, neighbours, streets and settings
+  (`finishedHouses.ts` `houseSign`); a job with another sign is built as before, which happens while the city is still streaming in.
+- Places are kept in half millimetres (0.25 mm off at most). Per z17 square 432 KB of windows and 206 KB of door detail, per far shell 748 KB, against 3 MB in memory.
+- `npm run perf:popin -- --houses 1 --mps 27 --secs 40` writes the squares of the test route (not in git), `--qs finishedHouses=1` rides with them. One ride each, 40 m/s, a connection of 20 Mbit/s: door detail ready 253 m ahead against 46,
+  windows 248 against 179, the worker 5.8 s busy against 13.6. Building shapes in memory 84 MB against 62: what used to come too late now comes. Hand-made models came at 259 m against 294, they share the connection.
+- Not done: no picture compared, no real phone, nothing of the city outside the route, nothing on the site.
+
 ## House detail on a phone arrives earlier (2026-12-31)
 
 - David: perf fantastic on all devices, pop-in not noticeable, ready for more buildings. The plan with its numbers: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn
