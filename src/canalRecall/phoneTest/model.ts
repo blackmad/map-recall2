@@ -99,7 +99,7 @@ export function nearestBare(at: readonly [lat: number, lng: number], h: HousesLi
 export function housesText(looks: ReadonlyArray<number | null>, from?: HousesLike['finishedHouses'], asked = false): string {
   const bare = looks.filter((m): m is number => m !== null), near = (m: number) => bare.filter(b => b < m).length;
   const files = !asked || !from ? '' : from.off ? `; no files: ${from.off}` : `; ${from.stats.used} from files, ${from.stats.otherSign + from.stats.noFile + from.stats.failed} built`;
-  return `houses without windows or doors: within 50 m in ${near(50)}, 100 m in ${near(100)}, 200 m in ${near(200)} of ${looks.length} looks${files}`;
+  return `bare houses within 50 m ${near(50)}, 100 m ${near(100)}, 200 m ${near(200)} of ${looks.length} looks${files}`;
 }
 /** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
 export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES].some(v => v.id === id);

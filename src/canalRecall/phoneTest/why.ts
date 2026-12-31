@@ -27,14 +27,47 @@ export function restText(hitches: readonly Hitch[], rows: readonly Pick<RafRow, 
   return `rest ${rest.length}x ${mid(h => h.ms)} = work ${mid(h => h.parts.submit + h.parts.frame)}, busy ${mid(h => h.parts.unnamed ?? 0)}, wait ${mid(h => h.parts.idle)}, runs ${runs}, uploads ${uploads}`;
 }
 
+/** A pause: what a rider feels, ms (model.ts counts the same). */
+const PAUSE = 100;
+/** How long after a clean-up of memory the browser tells the page of it, ms. */
+const TOLD_LATE = 250;
+
+/**
+ * Tells when the browser cleaned up memory: Safari has no other sign of it. A small object is let go, and the browser
+ * calls back some time after it has cleared it away; then the next one is let go. Page ms, one for each clean-up noticed.
+ */
+export function watchCleanUps(now: () => number = () => performance.now()): number[] {
+  const seen: number[] = [];
+  if (typeof FinalizationRegistry === 'undefined') return seen;
+  const registry = new FinalizationRegistry<null>(() => { seen.push(now()); drop(); });
+  const drop = () => registry.register({}, null);
+  drop();
+  return seen;
+}
+
+/**
+ * Every pause of 100 ms or more in the order of the ride: `pauses 2: 3.4s 457 compile 1 program; 12.0s 243+m frame world sync`,
+ * seconds into the ride, its length in ms, `+m` when the browser cleaned up memory in it or told so just after, what ran.
+ */
+export function pausesText(hitches: readonly Hitch[], cleanUps: readonly number[] = []): string {
+  const long = hitches.filter(h => h.ms >= PAUSE).sort((a, b) => a.endT - b.endT);
+  if (!long.length) return 'pauses 0';
+  return `pauses ${long.length}: ${long.map(h => {
+    const { arrival, submit, frame, unnamed, idle } = h.parts, held = Object.values(arrival).reduce((a, b) => a + b, 0) + submit + frame + (unnamed ?? 0);
+    const cleaned = cleanUps.some(t => t >= h.endT - h.ms && t <= h.endT + TOLD_LATE), what = h.class === 'unknown' || h.class === 'gpu present' ? (held > idle ? 'busy' : 'waited') : h.cause.replace('beforeRender · ', '').slice(0, 24);
+    return `${h.atS.toFixed(1)}s ${Math.round(h.ms)}${cleaned ? '+m' : ''} ${what}`;
+  }).join('; ')}`;
+}
+
 /**
  * `own 9/21`: our own work in half of the drawn frames and in 95 of 100, ms. Frames far longer than that wait for the
- * graphics card. Then the ms of all slow frames by class, those without a cause (`restText`), the costliest causes (times, all ms, longest) and what arrived.
+ * graphics card. Before it every pause (`pausesText`), because the end is cut off when it gets long. Then the ms of all slow frames by class, those without a cause (`restText`), the costliest causes (times, all ms, longest) and what arrived.
  */
-export function whyText(summary: Pick<HitchSummary, 'byClass' | 'causes' | 'byKindAll'>, rows: readonly Pick<RafRow, 'cpu' | 'flags'>[], rest = ''): string {
+export function whyText(summary: Pick<HitchSummary, 'byClass' | 'causes' | 'byKindAll'>, rows: readonly Pick<RafRow, 'cpu' | 'flags'>[], rest = '', pauses = ''): string {
   const own = rows.filter(r => r.cpu !== undefined && ((r.flags ?? HR_FLAG.drawn) & HR_FLAG.drawn)).map(r => r.cpu!).sort((a, b) => a - b);
   const kinds = Object.entries(summary.byKindAll).sort((a, b) => b[1] - a[1]).filter(([, ms]) => ms >= 1).slice(0, 5);
   return [
+    pauses,
     `own ${of(own, 0.5)}/${of(own, 0.95)}`,
     summary.byClass.slice(0, 5).map(c => `${c.class} ${Math.round(c.ms)}`).join(', '),
     rest,
@@ -44,10 +77,10 @@ export function whyText(summary: Pick<HitchSummary, 'byClass' | 'causes' | 'byKi
 }
 
 /** The line for the last `seconds` of this page; undefined without the recorder or if it cannot be read. */
-export function whyStalled(seconds: number): string | undefined {
+export function whyStalled(seconds: number, cleanUps: readonly number[] = []): string | undefined {
   try {
     const evidence = evidenceOf(snapshotDecoded(hitchRecorder()!.snapshot(seconds)));
     const summary = classifyHitches(evidence);
-    return whyText(summary, evidence.rafs, restText(summary.hitchList, evidence.rafs));
+    return whyText(summary, evidence.rafs, restText(summary.hitchList, evidence.rafs), `${pausesText(summary.hitchList, cleanUps)} | cleaned ${cleanUps.length}x`);
   } catch { return undefined; }
 }
