@@ -689,3 +689,86 @@ test('setStreetHighlights: showDestination=false clears and hides the ground des
   assert.equal(fake.destinationKey, '');
   assert.equal(calls.at(-1), null);
 });
+
+test('touch MSAA and shadow-caster defaults preserve notch-0 visual parity while honoring query overrides', async () => {
+  const { defaultAntialias, resolveShadowCasterM } = await import('./ownWorldView');
+  const { SHADOW_CASTER_M } = await import('./frameBudget');
+  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: true }), true, 'keeps MSAA on by default at DPR 1.0');
+  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: true }), true);
+  assert.equal(defaultAntialias({ deviceMemory: 2, coarse: true }), false);
+  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: false }), true, 'desktop Safari keeps MSAA');
+  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: false }), true);
+  assert.equal(defaultAntialias({ deviceMemory: 2, coarse: false }), false);
+
+  assert.equal(resolveShadowCasterM(null, '', true), SHADOW_CASTER_M, 'touch caps horizontal shadow casters to 150 m at notch 0');
+  assert.equal(resolveShadowCasterM(110, '', true), 110, 'stricter notch cap still wins');
+  assert.equal(resolveShadowCasterM(null, '', false), null, 'desktop keeps full shadow box at notch 0');
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=0', true), null, '?shadowCasterM=0 disables cap');
+  assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '?shadowCasterM=off', true), null);
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=120', true), 120);
+});
+
+test('street-level ground base refresh slices across frames and preserves unbudgeted aerial fallback', async () => {
+  const { OwnWorldView } = await import('./ownWorldView');
+  const budgets: Array<{ ms: number; restart: boolean } | 'unbudgeted'> = [];
+  let extrasRebases = 0, remainingSlices = 2;
+  const fake: any = {
+    _ownGround: { ready: true, surfaceRevision: 1, reliefTiles: 0 },
+    _threeBuildings: {
+      refreshGroundBases(budget?: { ms: number; restart: boolean; done?: boolean }) {
+        if (!budget) { budgets.push('unbudgeted'); return 1; }
+        budgets.push({ ms: budget.ms, restart: budget.restart });
+        budget.done = --remainingSlices <= 0;
+        return 1;
+      },
+    },
+    groundHooked: new WeakSet(),
+    extras: { hookGround() {}, refreshGroundBases() { extrasRebases++; } },
+    extrasRebaseDue: false,
+    stagedGroundHook: false,
+    groundBasesAerialOn: true,
+    groundBasesStreetOn: true,
+    streetBasesSlicing: false,
+    groundRevision: 0,
+    groundRefreshAt: 0,
+    baseSliceMs: () => 2,
+    syncGroundBasesAerial: () => false,
+    liftArrivedRelief() {},
+  };
+  fake.groundHooked.add(fake._threeBuildings);
+
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, false, [4.89, 52.37]);
+  assert.deepEqual(budgets, [{ ms: 2, restart: true }]);
+  assert.equal(fake.streetBasesSlicing, true);
+  assert.equal(extrasRebases, 0, 'waits until building slices finish');
+
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, false, [4.89, 52.37]);
+  assert.deepEqual(budgets, [{ ms: 2, restart: true }, { ms: 2, restart: false }]);
+  assert.equal(fake.streetBasesSlicing, false);
+  assert.equal(extrasRebases, 1);
+
+  // Aerial with groundBasesAerial=0 keeps the unbudgeted fallback expected by aerial-ground-bases.spec.ts.
+  fake.groundBasesAerialOn = false;
+  fake._ownGround.surfaceRevision = 2;
+  fake.groundRefreshAt = 0;
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, true, [4.89, 52.37]);
+  assert.equal(budgets.at(-1), 'unbudgeted');
+});
+
+test('marketSignScaleFromSearch defaults to 0.5 (512x1328 under 2K) and accepts ?marketSignScale override', async () => {
+  const { marketSignScaleFromSearch } = await import('./marketLayer');
+  assert.equal(marketSignScaleFromSearch(''), 0.5);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=1'), 1);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=0.75'), 0.75);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=bad'), 0.5);
+});
+
+test('shadowFilterFromSearch defaults to PCFShadowMap and accepts ?shadowFilter=basic|pcfsoft', async () => {
+  const { shadowFilterFromSearch } = await import('./frameHost');
+  const fakeThree = { BasicShadowMap: 0, PCFShadowMap: 1, PCFSoftShadowMap: 2 };
+  assert.equal(shadowFilterFromSearch(fakeThree, ''), 1);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=basic'), 0);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=BASIC'), 0);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=pcfsoft'), 2);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=unknown'), 1);
+});

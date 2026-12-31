@@ -75,6 +75,11 @@ export function groundCacheKey(root: string): string {
 
 export type GroundScene = { store: GroundStore; cells: BuiltCell[]; ms: { init: number; build: number; cached: number; built: number } };
 
+/** What a run of many small pictures keeps from one to the next: the store, and the cells it has read. */
+export interface GroundKeep { store?: GroundStore; cells: Map<string, BuiltCell> }
+/** A cell is up to 100 MB in memory, and its neighbours' decks stay in the store: past this many, start clean. */
+const KEEP_CELLS = 6;
+
 /** Distance from a point to a rect. */
 const rectDistance = (r: readonly number[], x: number, y: number) => Math.hypot(Math.max(r[0] - x, 0, x - r[2]), Math.max(r[1] - y, 0, y - r[3]));
 
@@ -82,13 +87,16 @@ const rectDistance = (r: readonly number[], x: number, y: number) => Math.hypot(
  * The ground cells the game would draw around `centre` (own-ground local metres), skipping cells whose rect lies
  * wholly behind the camera's horizontal view (`forward`, local x/y, unit) with a margin.
  */
-export async function loadGround(root: string, cacheDir: string, centre: [number, number], forward: [number, number] | null, opts: { radiusM?: number; nearM?: number; log?: (s: string) => void; seen?: (rect: readonly number[]) => boolean } = {}): Promise<GroundScene> {
+export async function loadGround(root: string, cacheDir: string, centre: [number, number], forward: [number, number] | null, opts: { radiusM?: number; nearM?: number; log?: (s: string) => void; seen?: (rect: readonly number[]) => boolean; keep?: GroundKeep } = {}): Promise<GroundScene> {
   const { GroundStore, maybeGunzip } = await import('../ownGround/groundStore.ts');
   const { buildCell } = await import('../ownGround/groundCell.ts');
   const t0 = performance.now();
   const fetchBytes = async (p: string) => maybeGunzip(new Uint8Array(await fs.promises.readFile(path.join(root, EXTRACT, p))));
-  const store = new GroundStore(fetchBytes as never, { parks: true, roads: true, rails: true });
-  await store.init();
+  const keep = opts.keep;
+  if (keep && keep.cells.size >= KEEP_CELLS) { keep.cells.clear(); keep.store = undefined; }
+  const store = keep?.store ?? new GroundStore(fetchBytes as never, { parks: true, roads: true, rails: true });
+  if (store !== keep?.store) await store.init();
+  if (keep) keep.store = store;
   const t1 = performance.now();
   const R = opts.radiusM ?? GROUND_RADIUS_M, NEAR = opts.nearM ?? GROUND_NEAR_M, [x, y] = centre;
   const size = (store as unknown as { elevation: { cellSizeM: number } }).elevation.cellSizeM;
@@ -113,6 +121,8 @@ export async function loadGround(root: string, cacheDir: string, centre: [number
   const cells: BuiltCell[] = [];
   let cached = 0, built = 0;
   for (const w of wanted) {
+    const kept = keep?.cells.get(`${w.key}/${w.lod}`);
+    if (kept) { cells.push(kept); cached++; continue; }
     const file = path.join(dir, `${w.key}-lod${w.lod}-${hash}.v8.gz`);
     let cell: BuiltCell | null = null;
     if (fs.existsSync(file)) { try { cell = v8.deserialize(gunzipSync(fs.readFileSync(file))) as BuiltCell; cached++; } catch { cell = null; } }
@@ -131,6 +141,7 @@ export async function loadGround(root: string, cacheDir: string, centre: [number
       built++;
       opts.log?.(`ground ${w.key} lod${w.lod} built ${(performance.now() - tb).toFixed(0)} ms`);
     }
+    keep?.cells.set(`${w.key}/${w.lod}`, cell);
     cells.push(cell);
   }
   // The relief around the centre (building bases and wall feet read it).
@@ -145,8 +156,9 @@ export type GroundLook = Record<string, { spec: SurfaceSpec; offset: number; cas
 export async function groundLook(search = ''): Promise<GroundLook> {
   const THREE = await import('three');
   const gg = await import('../ownGround/gameGround.ts') as Record<string, unknown>;
+  const { PixelRelease } = await import('../rendererShared/pixelRelease.ts');
   const cls = Object.values(gg).find(v => typeof v === 'function' && (v as { prototype?: { makeMaterials?: unknown } }).prototype?.makeMaterials) as { prototype: { makeMaterials(this: unknown): void; canvasTexture: unknown } };
-  const fake: Record<string, unknown> & { base: Record<string, any> } = { THREE, opts: { groundLook: 'default' }, railStripes: { stripes: !/[?&]railStripes=0/.test(search), minPx: 1 }, base: {}, blendMaterial() {} };
+  const fake: Record<string, unknown> & { base: Record<string, any> } = { THREE, opts: { groundLook: 'default' }, railStripes: { stripes: !/[?&]railStripes=0/.test(search), minPx: 1 }, base: {}, blendMaterial() {}, pixels: new PixelRelease(false) };
   fake.canvasTexture = (cls.prototype.canvasTexture as (...a: unknown[]) => unknown).bind(fake);
   cls.prototype.makeMaterials.call(fake);
   const maps = new Map<unknown, Texture2D>();
@@ -175,20 +187,34 @@ export async function groundLook(search = ''): Promise<GroundLook> {
   return out;
 }
 
+/** The triangles of a layer whose box comes within `radiusM` of a point (a square, in the layer's own metres). */
+function trianglesNear(p: PackedMesh, [x, y]: [number, number], radiusM: number): Uint32Array {
+  const P = p.positions, I = p.indices, out: number[] = [];
+  for (let i = 0; i < I.length; i += 3) {
+    const a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3;
+    if (Math.min(P[a], P[b], P[c]) > x + radiusM || Math.max(P[a], P[b], P[c]) < x - radiusM) continue;
+    if (Math.min(P[a + 1], P[b + 1], P[c + 1]) > y + radiusM || Math.max(P[a + 1], P[b + 1], P[c + 1]) < y - radiusM) continue;
+    out.push(I[i], I[i + 1], I[i + 2]);
+  }
+  return Uint32Array.from(out);
+}
+
 /** World-space draws of the ground cells. `toWorld` maps ground-local (x, y, scene z) into the frame's world. */
-export function groundDraws(scene: GroundScene, look: GroundLook, toWorld: (positions: Float32Array) => Float32Array, env: SurfaceEnv, worldToLocal: readonly number[]): WorldDraw[] {
+export function groundDraws(scene: GroundScene, look: GroundLook, toWorld: (positions: Float32Array) => Float32Array, env: SurfaceEnv, worldToLocal: readonly number[], near?: { at: [number, number]; radiusM: number }): WorldDraw[] {
   const draws: WorldDraw[] = [];
   for (const cell of scene.cells) {
     for (const [layer, p] of Object.entries(cell.layers) as [string, PackedMesh][]) {
       const l = look[layer];
       if (!l || !p.indices.length) continue;
+      const indices = near ? trianglesNear(p, near.at, near.radiusM) : p.indices;
+      if (!indices.length) continue;
       const positions = toWorld(p.positions);
       // Normals: the ground layers' frame turns with the positions' (a rotation about z plus north compensation, both
       // tiny); flat-ish ground keeps them as built.
       const channel = CUT_CHANNEL[layer];
       const cut = cell.mask && channel !== undefined ? maskCut(cell.mask, channel, worldToLocal) : null;
       draws.push({
-        positions, indices: p.indices, cull: l.doubleSide ? 'none' : 'back', offset: l.offset, name: `ground/${cell.key}/${layer}`,
+        positions, indices, cull: l.doubleSide ? 'none' : 'back', offset: l.offset, name: `ground/${cell.key}/${layer}`,
         cut: cut ?? undefined,
         material: surfaceMaterial(l.spec, { uvs: p.uvs, colors: l.vertexColors ? p.colors : null, colorSize: 3, normals: p.normals }, env, positions),
       });

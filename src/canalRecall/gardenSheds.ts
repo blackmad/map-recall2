@@ -118,6 +118,33 @@ export function eavesOf(properties: Record<string, unknown>): number | null {
 }
 
 /**
+ * Holiday parks: rows of real cabins of 14 to 45 m2 on the water, with a door, windows and mostly a pitched roof. By size
+ * they are sheds, so each drew as a blank box; from the Uitdammerdijk they read as grey towers (52.38660, 5.01845,
+ * 2026-12-25). Found by grouping free-standing pands of that size where many roofs are pitched, then each group checked on
+ * the PDOK aerial photo. The other groups were garages and allotment huts (allotments keep their plain huts, David
+ * 2026-10-13). [west, south, east, north]; `tiled`: red tiles among the grey roofs. Drawn by allotmentHouses.ts.
+ */
+export const HOLIDAY_PARKS: ReadonlyArray<{ name: string; box: readonly [number, number, number, number]; tiled?: boolean }> = [
+  { name: 'Uitdammerdijk, campsite', box: [5.0128, 52.38446, 5.01868, 52.38675] },
+  { name: 'Uitdammerdijk, west', box: [5.01026, 52.38597, 5.01161, 52.38638] },
+  { name: 'Uitdammerdijk, north', box: [5.01292, 52.39474, 5.01397, 52.39551] },
+  { name: 'Muiderberg, cabins round the green', box: [5.12063, 52.32641, 5.12193, 52.32743], tiled: true },
+  { name: 'Nieuwe Meer, cabins round the harbour', box: [4.8514, 52.33419, 4.85249, 52.33523] },
+];
+export const CABIN_MIN_AREA_M2 = 14, CABIN_MAX_AREA_M2 = 45, CABIN_MIN_HEIGHT_M = 2.2;
+
+/** The holiday park this pand is a cabin of, else null. A cabin draws as a small wooden house, not as a shed. */
+export function holidayPark(feature: ShedFeature): (typeof HOLIDAY_PARKS)[number] | null {
+  const ring = outerRing(feature.geometry);
+  if (!ring) return null;
+  const [lng, lat] = ring[0], park = HOLIDAY_PARKS.find(({ box: [w, s, e, n] }) => lng >= w && lng <= e && lat >= s && lat <= n);
+  if (!park) return null;
+  const area = ringAreaM2(ring), height = Number(feature.properties.height);
+  return area >= CABIN_MIN_AREA_M2 && area < CABIN_MAX_AREA_M2 && height >= CABIN_MIN_HEIGHT_M && height <= SHED_MAX_EAVES_M ? park : null;
+}
+export const isHolidayCabin = (feature: ShedFeature): boolean => holidayPark(feature) !== null;
+
+/**
  * Is this feature a garden shed? Needs the streets near it (flat segments in metres from `origin`, the chunk
  * builder's own); with none known it is never a shed, so a kiosk is never lost to a missing street file.
  * A building with a mapped facade, a shop, a landmark role or a min height is not a shed.
@@ -135,6 +162,7 @@ export function isGardenShed(feature: ShedFeature, streets: SegmentGrid | null, 
   if (!ring) return false;
   if (!isShedSized({ areaM2: ringAreaM2(ring), eavesM: eavesOf(p) })) return false;
   if (shedEavesOn() && (eavesOf(p) ?? 0) > SHED_MAX_EAVES_M) return false;
+  if (isHolidayCabin(feature)) return false;
   const kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
   const local = ring.slice(0, -1).map(([lng, lat]) => [(lng - origin.lng) * kx, (lat - origin.lat) * M_PER_DEG_LAT] as [number, number]);
   return !streetWithin(local, streets);
@@ -155,7 +183,7 @@ export function isStreetShed(feature: ShedFeature, streets: SegmentGrid | null):
     || p.shop || p.shopTemplate || p.shopKind || p.shopSignature || p.shopChain) return false;
   // A facade named `*-prior*` is a guess from the year; any other was read.
   if (typeof p.facade === 'string' ? !/-prior/.test(p.facade) : p.facadeStyle) return false;
-  if (Number(p.minHeight) > 0.5 || wallMeasured(p)) return false;
+  if (Number(p.minHeight) > 0.5 || wallMeasured(p) || isHolidayCabin(feature)) return false;
   const ring = outerRing(feature.geometry);
   return !!ring && eaves !== null && eaves <= SHED_LOW_EAVES_M && isShedSized({ areaM2: ringAreaM2(ring), eavesM: eaves });
 }

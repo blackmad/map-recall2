@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-480",
+ "pand": "0363100012167958",
+ "brief": "scripts/landmarks/herengracht-480-brief.md",
+ "signature": [
+  "crest",
+  "balustrade",
+  "case",
+  "stoop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-12",
+   "bearing": 12,
+   "lengthM": 14.9,
+   "centre": [
+    4.892027,
+    52.365077
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00441",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "crest",
+     "kind": "crest",
+     "where": "carved crest with a vase on the attic",
+     "approxSizeM": [
+      3.2,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000581",
+     "how": "poly, volute, urn"
+    },
+    {
+     "id": "balustrade",
+     "kind": "other",
+     "where": "white attic with two runs of balusters between panels",
+     "approxSizeM": [
+      14.9,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000581",
+     "how": "balustradeRun"
+    },
+    {
+     "id": "case",
+     "kind": "relief",
+     "where": "sandstone door case, a window between scrolls over it",
+     "approxSizeM": [
+      3.5,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000581",
+     "how": "puiPosts, poly"
+    },
+    {
+     "id": "stoop",
+     "kind": "balcony-ironwork",
+     "where": "double stoop with iron rails",
+     "approxSizeM": [
+      8.5,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000581",
+     "how": "stoop"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 9.8,
+   "centre": [
+    4.891868,
+    52.364886
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 6.4,
+   "centre": [
+    4.892007,
+    52.364851
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

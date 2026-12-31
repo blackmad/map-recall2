@@ -1,0 +1,36 @@
+{
+ "id": "prinsengracht-1049-1053",
+ "name": "Prinsengracht 1049-1053",
+ "heightMetres": 15.4,
+ "galleryView": {
+  "yawDeg": 164,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012171932 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012171932 Prinsengracht 1049; 0363100012178609 Prinsengracht 1053; 0363100012171933 Prinsengracht 1051",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "greyBrick": "#7b5f51",
+  "bronze": "#6a5850",
+  "pink": "#dedacd",
+  "blue": "#2a3133"
+ },
+ "attribution": {
+  "title": "Prinsengracht 1049-1053",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  76
+ ]
+}

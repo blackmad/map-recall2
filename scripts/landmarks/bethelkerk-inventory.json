@@ -1,0 +1,221 @@
+{
+ "schemaVersion": 1,
+ "id": "bethelkerk",
+ "pand": "0363100012072736",
+ "brief": "scripts/landmarks/bethelkerk-brief.md",
+ "signature": [
+  "bk-frames",
+  "bk-glass",
+  "bk-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-308",
+   "bearing": 308,
+   "lengthM": 14.7,
+   "centre": [
+    4.8856305,
+    52.414429
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-129",
+   "bearing": 129,
+   "lengthM": 10.9,
+   "centre": [
+    4.8859565,
+    52.4142965
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-218",
+   "bearing": 218,
+   "lengthM": 10.1,
+   "centre": [
+    4.885689,
+    52.4143185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-38",
+   "bearing": 38,
+   "lengthM": 5.7,
+   "centre": [
+    4.885973,
+    52.4143505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-218",
+   "bearing": 218,
+   "lengthM": 5.5,
+   "centre": [
+    4.885805,
+    52.41422
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-217",
+   "bearing": 217,
+   "lengthM": 5.4,
+   "centre": [
+    4.8855955,
+    52.4143625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_09-01-36_01725",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "bk-frames",
+     "kind": "other",
+     "where": "concrete frames carrying a folded roof with a deep edge",
+     "approxSizeM": [
+      13,
+      10.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_09-01-36_01723",
+     "how": "South-west front"
+    },
+    {
+     "id": "bk-glass",
+     "kind": "other",
+     "where": "five bays of glass in staggered white bars behind a gallery",
+     "approxSizeM": [
+      8,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_09-01-36_01723",
+     "how": "South-west front"
+    },
+    {
+     "id": "bk-tower",
+     "kind": "tower",
+     "where": "open steel bell frame beside the front",
+     "approxSizeM": [
+      18,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_09-01-36_01723",
+     "how": "South corner"
+    }
+   ]
+  },
+  {
+   "tag": "w07-39",
+   "bearing": 39,
+   "lengthM": 5.3,
+   "centre": [
+    4.8857275,
+    52.414466
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-129",
+   "bearing": 129,
+   "lengthM": 5.3,
+   "centre": [
+    4.8858615,
+    52.4142235
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-37",
+   "bearing": 37,
+   "lengthM": 5.2,
+   "centre": [
+    4.8858405,
+    52.414462
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-218",
+   "bearing": 218,
+   "lengthM": 4.9,
+   "centre": [
+    4.8857795,
+    52.4142755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-38",
+   "bearing": 38,
+   "lengthM": 4.9,
+   "centre": [
+    4.8858505,
+    52.4144075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

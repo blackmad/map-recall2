@@ -1,0 +1,55 @@
+{
+ "id": "sint-josephkerk",
+ "name": "Sint-Josephkerk",
+ "heightMetres": 27,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1953,
+ "surveyedSource": "BAG pand 0363100012129592 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012129592 Sint-Josephkerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#76726b",
+  "stone": "#6b6760",
+  "sandstone": "#86827a",
+  "greyBrick": "#5f5b51",
+  "brick": "#6f604b",
+  "pink": "#6b6964",
+  "bronze": "#6e2622",
+  "frame": "#7b776f",
+  "white": "#c9cbc6",
+  "glass": "#5a6875",
+  "ochre": "#83868a"
+ },
+ "attribution": {
+  "title": "Sint-Josephkerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.845142,
+  52.37337
+ ],
+ "standoffDecks": [
+  {
+   "bearing": 93.4,
+   "span": [
+    [
+     -24.82,
+     0.59
+    ],
+    [
+     -24.16,
+     11.77
+    ]
+   ],
+   "reach": 11.4,
+   "lateral": true,
+   "evidence": "Concrete canopy on free-standing posts from the porch to the presbytery and its side beam, open underneath; panorama 2025_09_25_08_03_55_00347 (25 Sep 2025)"
+  }
+ ]
+}

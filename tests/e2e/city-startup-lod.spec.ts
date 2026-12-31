@@ -1,34 +1,38 @@
 import { test, expect } from '@playwright/test';
-import { openRoute } from './helpers';
+import { installHouseChunks, openRoute } from './helpers';
 import { budget } from './helpers/budget';
 
 test('mobile city shells remain until detailed buildings install', async ({ page }, testInfo) => {
+  test.setTimeout(600_000); // a machine without a graphics card paints the wall textures for minutes
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', msg => { if (msg.type() === 'error' && /shader|WebGLProgram/.test(msg.text())) errors.push(msg.text()); });
   await openRoute(page, { viewMode: 'chase' });
+  await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._threeBuildings?.chunks, null, { timeout: 240_000 });
+  await installHouseChunks(page);
+  // The far shell of a house is a `coarse:` piece on a phone, a ready-made `baked:` cell on a computer.
   await expect.poll(() => page.evaluate(() => {
-    const t = (window as any).canalRecallGame.vectorMap._threeBuildings;
-    return t && [...t.chunks.keys()].some((k: any) => k.startsWith('near:')) && [...t.chunks.keys()].some((k: any) => k.startsWith('coarse:'));
-  }), { timeout: 90_000 }).toBe(true);
+    const keys = (window as any).__houseChunks().map(([key]: [string]) => key);
+    return keys.some((k: string) => k.startsWith('near:')) && keys.some((k: string) => /^(coarse|baked):/.test(k));
+  }), { timeout: 240_000 }).toBe(true);
   // Then wait until a detailed building has installed over a built shell. Both chunks existing is not enough: the
   // near chunks can still be fading in (not installed yet), or a near chunk can install before its tile's shell is
   // built. Since the city world builds during the briefing (3f2dd8684) the ride starts sooner and the check above
   // often caught one of those moments (2026-11-01: 0 installed with 16 fading; 184 installed, 2 shells, none shared).
   await expect.poll(() => page.evaluate(() => {
     const t = (window as any).canalRecallGame.vectorMap._threeBuildings;
-    for (const [key, chunk] of t.chunks) {
-      if (!key.startsWith('coarse:') || !chunk.mesh) continue;
+    for (const [key, chunk] of (window as any).__houseChunks()) {
+      if (!/^(coarse|baked):/.test(key) || !chunk.mesh) continue;
       for (const id of chunk.ranges.keys()) if (t.installedDetailIds.has(id)) return true;
     }
     return false;
-  }), { timeout: 90_000, message: 'a detailed building installs over a built shell' }).toBe(true);
+  }), { timeout: 240_000, message: 'a detailed building installs over a built shell' }).toBe(true);
   const status = await page.evaluate(() => {
     const vm = (window as any).canalRecallGame.vectorMap, t = vm._threeBuildings;
     let checked = 0;
-    for (const [key, chunk] of t.chunks) {
-      if (!key.startsWith('coarse:') || !chunk.mesh) continue;
-      const hidden = chunk.mesh.geometry.getAttribute('hidden');
+    for (const [key, chunk] of (window as any).__houseChunks()) {
+      if (!/^(coarse|baked):/.test(key) || !chunk.mesh) continue;
+      const hidden = chunk.hidden;
       for (const [id, range] of chunk.ranges) if (t.installedDetailIds.has(id)) {
         if (hidden.getX(range.start) !== 1) throw new Error('Detailed building still draws its coarse shell');
         checked++;

@@ -1,30 +1,39 @@
 {
- "id": "kinkerstraat-142-178",
- "name": "Kinkerstraat 142-178 (1985 arcade, SNS Bank & historic row)",
- "category": "ordinary",
- "heightMetres": 17,
- "galleryView": {
-  "yawDeg": 155,
-  "pitchDeg": 16
- },
- "bagYear": 1900,
- "surveyedSource": "BAG panden 0363100012237396..0363100012164341 (11 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11, 2025-06-30).",
- "identity": {
-  "addresses": "Kinkerstraat 142-178 (11 BAG panden)",
-  "monuments": "none"
- },
- "materialOverrides": {
-  "brick": "#8c5743",
-  "greyBrick": "#7b7872",
-  "ochre": "#6e5c4c",
-  "stone": "#eceae0",
-  "concrete": "#9c9d95",
-  "frame": "#f1f0e8",
-  "dark": "#26292b",
-  "slate": "#464a4e", "blue": "#7d9189", "copper": "#75645d"
- },
- "attribution": {
-  "title": "Kinkerstraat 142-178 (even-side mixed commercial row)",
-  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
- }
+  "id": "kinkerstraat-142-178",
+  "name": "Kinkerstraat 142-178 (1985 arcade, SNS Bank & historic row)",
+  "category": "ordinary",
+  "heightMetres": 17,
+  "galleryView": {
+    "yawDeg": 155,
+    "pitchDeg": 16
+  },
+  "bagYear": 1900,
+  "surveyedSource": "BAG panden 0363100012237396..0363100012164341 (11 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11, 2025-06-30).",
+  "identity": {
+    "addresses": "Kinkerstraat 142-178 (11 BAG panden)",
+    "monuments": "none"
+  },
+  "materialOverrides": {
+    "brick": "#957b6e",
+    "greyBrick": "#8f8a82",
+    "ochre": "#7a6d62",
+    "pink": "#8f776a",
+    "bronze": "#5f5450",
+    "gold": "#85847f",
+    "copper": "#a4775c",
+    "stone": "#e9e5d8",
+    "frame": "#f2f0e8",
+    "paintBlack": "#25282b",
+    "concrete": "#a5a59f",
+    "slate": "#5a5654",
+    "red": "#6e4433",
+    "green": "#565e63",
+    "blue": "#bfae7c",
+    "canopyGlass": "#93aba3",
+    "glass": "#4f6d80"
+  },
+  "attribution": {
+    "title": "Kinkerstraat 142-178 (even-side mixed commercial row)",
+    "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  }
 }

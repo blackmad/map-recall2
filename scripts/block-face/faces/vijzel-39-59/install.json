@@ -3,43 +3,42 @@
  "face": "vijzel-39-59",
  "chunks": [
   {
-   "seq": 201,
+   "seq": 250,
    "entry": {
     "id": "chunk-face-vijzel-39-59",
     "category": "street-survey",
     "name": "face-vijzel-39-59",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-vijzel-39-59.glb?asset=56aa3eb9da3360f8",
-    "sha256": "56aa3eb9da3360f80fb711efb6abd957d129771d09ca92e49f9602e0f64e138a",
-    "bytes": 324384,
-    "triangles": 11678,
-    "primitives": 47,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-vijzel-39-59.glb?asset=33aee68783c39a99",
+    "sha256": "33aee68783c39a99254dbed30d015e3f7635fd7cd9627c653528c5dc257c96b7",
+    "bytes": 252752,
+    "triangles": 8857,
+    "primitives": 40,
     "instance": {
      "anchor": [
-      4.893194351734013,
-      52.36580740827324
+      4.89319489648686,
+      52.36580870871028
      ],
-     "northOffsetDegrees": 102.0375,
+     "northOffsetDegrees": 101.9767,
      "mirror": false
     },
     "bounds": {
      "min": [
-      -24.039,
+      -23.824,
       0,
-      -23.046
+      -22.925
      ],
      "max": [
-      30.55,
-      20.56,
-      1.124
+      30.711,
+      16.18,
+      1.108
      ]
     },
-    "height": 20.56,
+    "height": 16.18,
     "suppress": [
      "NL.IMBAG.Pand.0363100012179397",
      "NL.IMBAG.Pand.0363100012179456",
      "NL.IMBAG.Pand.0363100012179455",
      "NL.IMBAG.Pand.0363100012179387",
-     "NL.IMBAG.Pand.0363100012168046",
      "NL.IMBAG.Pand.0363100012168180",
      "NL.IMBAG.Pand.0363100012168179",
      "NL.IMBAG.Pand.0363100012168181"
@@ -49,7 +48,6 @@
      "ordinary-0363100012179456",
      "ordinary-0363100012179455",
      "ordinary-0363100012179387",
-     "ordinary-0363100012168046",
      "ordinary-0363100012168180",
      "ordinary-0363100012168179",
      "ordinary-0363100012168181"
@@ -158,58 +156,6 @@
         [
          4.893368,
          52.3658548
-        ]
-       ]
-      ],
-      [
-       [
-        [
-         4.8935412,
-         52.3658114
-        ],
-        [
-         4.8935075,
-         52.3658162
-        ],
-        [
-         4.8935059,
-         52.3658118
-        ],
-        [
-         4.8932096,
-         52.3658546
-        ],
-        [
-         4.8932087,
-         52.3658522
-        ],
-        [
-         4.8932102,
-         52.365852
-        ],
-        [
-         4.8932001,
-         52.3658231
-        ],
-        [
-         4.8931991,
-         52.3658232
-        ],
-        [
-         4.8931803,
-         52.3657711
-        ],
-        [
-         4.8931819,
-         52.3657709
-        ],
-        [
-         4.8931715,
-         52.3657421
-        ],
-        [
-         4.8934994,
-         52.3656948
         ]
        ]
       ],
@@ -362,23 +308,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179397",
       "address": "Vijzelstraat 39",
       "frontage": {
-       "x0": -22.767,
-       "x1": -17.888,
+       "x0": -22.618,
+       "x1": -17.738,
        "widthM": 4.88
       },
       "bounds": {
        "min": [
-        -24.039,
+        -23.824,
         0,
-        -10.582
+        -10.601
        ],
        "max": [
-        -17.888,
-        13.201,
-        1.124
+        -17.738,
+        13.081,
+        1.108
        ]
       },
-      "triangles": 962,
+      "triangles": 868,
       "ranges": [
        {
         "primitive": 0,
@@ -386,47 +332,42 @@
         "triangleCount": 60
        },
        {
-        "primitive": 15,
+        "primitive": 14,
         "firstTriangle": 0,
-        "triangleCount": 274
+        "triangleCount": 130
        },
        {
-        "primitive": 18,
+        "primitive": 15,
+        "firstTriangle": 0,
+        "triangleCount": 16
+       },
+       {
+        "primitive": 17,
         "firstTriangle": 0,
         "triangleCount": 108
        },
        {
-        "primitive": 23,
+        "primitive": 21,
         "firstTriangle": 0,
-        "triangleCount": 344
+        "triangleCount": 440
        },
        {
-        "primitive": 25,
-        "firstTriangle": 0,
-        "triangleCount": 36
-       },
-       {
-        "primitive": 35,
+        "primitive": 30,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 37,
+        "primitive": 33,
         "firstTriangle": 0,
-        "triangleCount": 2
+        "triangleCount": 90
        },
        {
-        "primitive": 40,
-        "firstTriangle": 0,
-        "triangleCount": 114
-       },
-       {
-        "primitive": 43,
+        "primitive": 36,
         "firstTriangle": 0,
         "triangleCount": 5
        },
        {
-        "primitive": 44,
+        "primitive": 37,
         "firstTriangle": 0,
         "triangleCount": 7
        }
@@ -438,20 +379,20 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179456",
       "address": "Vijzelstraat 41",
       "frontage": {
-       "x0": -17.888,
-       "x1": -14.038,
+       "x0": -17.738,
+       "x1": -13.889,
        "widthM": 3.85
       },
       "bounds": {
        "min": [
-        -17.903,
+        -17.738,
         0,
-        -15.714
+        -15.727
        ],
        "max": [
-        -14.038,
-        12.392,
-        0.196
+        -13.888,
+        12.276,
+        0.183
        ]
       },
       "triangles": 908,
@@ -472,32 +413,32 @@
         "triangleCount": 75
        },
        {
-        "primitive": 21,
+        "primitive": 19,
         "firstTriangle": 0,
         "triangleCount": 84
        },
        {
-        "primitive": 28,
+        "primitive": 24,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 33,
+        "primitive": 28,
         "firstTriangle": 0,
         "triangleCount": 508
        },
        {
-        "primitive": 40,
-        "firstTriangle": 114,
+        "primitive": 33,
+        "firstTriangle": 90,
         "triangleCount": 140
        },
        {
-        "primitive": 45,
+        "primitive": 38,
         "firstTriangle": 0,
         "triangleCount": 9
        },
        {
-        "primitive": 46,
+        "primitive": 39,
         "firstTriangle": 0,
         "triangleCount": 8
        }
@@ -509,20 +450,20 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179455",
       "address": "Vijzelstraat 43",
       "frontage": {
-       "x0": -14.038,
-       "x1": -9.755,
+       "x0": -13.889,
+       "x1": -9.606,
        "widthM": 4.283
       },
       "bounds": {
        "min": [
-        -14.054,
+        -13.889,
         0,
-        -15.693
+        -15.702
        ],
        "max": [
-        -9.755,
-        13.082,
-        0.609
+        -9.606,
+        12.962,
+        0.602
        ]
       },
       "triangles": 1104,
@@ -543,32 +484,32 @@
         "triangleCount": 194
        },
        {
-        "primitive": 21,
+        "primitive": 19,
         "firstTriangle": 84,
         "triangleCount": 120
        },
        {
-        "primitive": 28,
+        "primitive": 24,
         "firstTriangle": 12,
         "triangleCount": 12
        },
        {
-        "primitive": 33,
+        "primitive": 28,
         "firstTriangle": 508,
         "triangleCount": 568
        },
        {
-        "primitive": 40,
-        "firstTriangle": 254,
+        "primitive": 33,
+        "firstTriangle": 230,
         "triangleCount": 108
        },
        {
-        "primitive": 45,
+        "primitive": 38,
         "firstTriangle": 9,
         "triangleCount": 18
        },
        {
-        "primitive": 46,
+        "primitive": 39,
         "firstTriangle": 8,
         "triangleCount": 12
        }
@@ -580,23 +521,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012179387",
       "address": "Vijzelstraat 45",
       "frontage": {
-       "x0": -9.755,
-       "x1": -5.348,
+       "x0": -9.606,
+       "x1": -5.198,
        "widthM": 4.408
       },
       "bounds": {
        "min": [
-        -9.767,
+        -9.606,
         0,
-        -15.698
+        -15.699
        ],
        "max": [
-        -5.02,
-        16.3,
-        0.404
+        -4.854,
+        16.18,
+        0.337
        ]
       },
-      "triangles": 981,
+      "triangles": 1038,
       "ranges": [
        {
         "primitive": 0,
@@ -611,113 +552,42 @@
        {
         "primitive": 3,
         "firstTriangle": 0,
-        "triangleCount": 102
+        "triangleCount": 147
        },
        {
-        "primitive": 22,
+        "primitive": 20,
         "firstTriangle": 0,
-        "triangleCount": 120
-       },
-       {
-        "primitive": 31,
-        "firstTriangle": 0,
-        "triangleCount": 48
-       },
-       {
-        "primitive": 34,
-        "firstTriangle": 0,
-        "triangleCount": 456
-       },
-       {
-        "primitive": 36,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 40,
-        "firstTriangle": 362,
-        "triangleCount": 80
-       },
-       {
-        "primitive": 45,
-        "firstTriangle": 27,
-        "triangleCount": 16
-       },
-       {
-        "primitive": 46,
-        "firstTriangle": 20,
-        "triangleCount": 15
-       }
-      ]
-     },
-     {
-      "recipeId": "vface-168046",
-      "pandId": "0363100012168046",
-      "buildingId": "NL.IMBAG.Pand.0363100012168046",
-      "address": "Vijzelstraat 49",
-      "frontage": {
-       "x0": -5.348,
-       "x1": 7.437,
-       "widthM": 12.785
-      },
-      "bounds": {
-       "min": [
-        -5.417,
-        0,
-        -23.046
-       ],
-       "max": [
-        7.913,
-        20.56,
-        0.32
-       ]
-      },
-      "triangles": 2765,
-      "ranges": [
-       {
-        "primitive": 0,
-        "firstTriangle": 300,
-        "triangleCount": 60
-       },
-       {
-        "primitive": 14,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 16,
-        "firstTriangle": 0,
-        "triangleCount": 357
-       },
-       {
-        "primitive": 19,
-        "firstTriangle": 0,
-        "triangleCount": 312
+        "triangleCount": 144
        },
        {
         "primitive": 26,
         "firstTriangle": 0,
+        "triangleCount": 48
+       },
+       {
+        "primitive": 29,
+        "firstTriangle": 0,
+        "triangleCount": 456
+       },
+       {
+        "primitive": 31,
+        "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 30,
-        "firstTriangle": 0,
-        "triangleCount": 1588
+        "primitive": 33,
+        "firstTriangle": 338,
+        "triangleCount": 80
        },
        {
-        "primitive": 40,
-        "firstTriangle": 442,
-        "triangleCount": 348
+        "primitive": 38,
+        "firstTriangle": 27,
+        "triangleCount": 9
        },
        {
-        "primitive": 45,
-        "firstTriangle": 43,
-        "triangleCount": 42
-       },
-       {
-        "primitive": 46,
-        "firstTriangle": 35,
-        "triangleCount": 34
+        "primitive": 39,
+        "firstTriangle": 20,
+        "triangleCount": 10
        }
       ]
      },
@@ -727,27 +597,27 @@
       "buildingId": "NL.IMBAG.Pand.0363100012168180",
       "address": "Vijzelstraat 51B",
       "frontage": {
-       "x0": 7.437,
-       "x1": 13.716,
+       "x0": 7.586,
+       "x1": 13.866,
        "widthM": 6.279
       },
       "bounds": {
        "min": [
-        7.437,
+        7.586,
         0,
-        -18.47
+        -18.454
        ],
        "max": [
-        13.737,
-        15.51,
-        0.229
+        13.906,
+        15.39,
+        0.22
        ]
       },
-      "triangles": 1153,
+      "triangles": 1246,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 360,
+        "firstTriangle": 300,
         "triangleCount": 60
        },
        {
@@ -758,41 +628,41 @@
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 128
+        "triangleCount": 152
        },
        {
-        "primitive": 21,
+        "primitive": 19,
         "firstTriangle": 204,
         "triangleCount": 216
        },
        {
-        "primitive": 28,
+        "primitive": 24,
         "firstTriangle": 24,
         "triangleCount": 12
        },
        {
-        "primitive": 33,
+        "primitive": 28,
         "firstTriangle": 1076,
-        "triangleCount": 560
+        "triangleCount": 632
        },
        {
-        "primitive": 39,
+        "primitive": 32,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 40,
-        "firstTriangle": 790,
+        "primitive": 33,
+        "firstTriangle": 418,
         "triangleCount": 120
        },
        {
-        "primitive": 45,
-        "firstTriangle": 85,
-        "triangleCount": 17
+        "primitive": 38,
+        "firstTriangle": 36,
+        "triangleCount": 14
        },
        {
-        "primitive": 46,
-        "firstTriangle": 69,
+        "primitive": 39,
+        "firstTriangle": 30,
         "triangleCount": 16
        }
       ]
@@ -803,27 +673,27 @@
       "buildingId": "NL.IMBAG.Pand.0363100012168179",
       "address": "Vijzelstraat 55",
       "frontage": {
-       "x0": 13.716,
-       "x1": 22.003,
+       "x0": 13.866,
+       "x1": 22.152,
        "widthM": 8.286
       },
       "bounds": {
        "min": [
-        13.712,
+        13.866,
         0,
-        -22.946
+        -22.925
        ],
        "max": [
-        22.078,
-        15.879,
-        0.135
+        22.252,
+        15.759,
+        0.161
        ]
       },
       "triangles": 2231,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 420,
+        "firstTriangle": 360,
         "triangleCount": 120
        },
        {
@@ -842,42 +712,42 @@
         "triangleCount": 271
        },
        {
-        "primitive": 17,
+        "primitive": 16,
         "firstTriangle": 0,
         "triangleCount": 120
        },
        {
-        "primitive": 20,
+        "primitive": 18,
         "firstTriangle": 0,
         "triangleCount": 108
        },
        {
-        "primitive": 27,
+        "primitive": 23,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 29,
+        "primitive": 25,
         "firstTriangle": 0,
         "triangleCount": 404
        },
        {
-        "primitive": 32,
+        "primitive": 27,
         "firstTriangle": 0,
         "triangleCount": 728
        },
        {
-        "primitive": 40,
-        "firstTriangle": 910,
+        "primitive": 33,
+        "firstTriangle": 538,
         "triangleCount": 192
        },
        {
-        "primitive": 41,
+        "primitive": 34,
         "firstTriangle": 0,
         "triangleCount": 22
        },
        {
-        "primitive": 42,
+        "primitive": 35,
         "firstTriangle": 0,
         "triangleCount": 14
        }
@@ -889,27 +759,27 @@
       "buildingId": "NL.IMBAG.Pand.0363100012168181",
       "address": "Vijzelstraat 57A",
       "frontage": {
-       "x0": 22.003,
-       "x1": 30.512,
+       "x0": 22.152,
+       "x1": 30.661,
        "widthM": 8.509
       },
       "bounds": {
        "min": [
-        22.003,
+        22.152,
         0,
-        -22.901
+        -22.871
        ],
        "max": [
-        30.55,
-        14.95,
-        0.231
+        30.711,
+        14.83,
+        0.265
        ]
       },
-      "triangles": 1574,
+      "triangles": 1462,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 540,
+        "firstTriangle": 480,
         "triangleCount": 60
        },
        {
@@ -923,48 +793,43 @@
         "triangleCount": 125
        },
        {
-        "primitive": 21,
+        "primitive": 19,
         "firstTriangle": 420,
-        "triangleCount": 264
+        "triangleCount": 252
+       },
+       {
+        "primitive": 22,
+        "firstTriangle": 0,
+        "triangleCount": 764
        },
        {
         "primitive": 24,
-        "firstTriangle": 0,
-        "triangleCount": 840
-       },
-       {
-        "primitive": 28,
         "firstTriangle": 36,
         "triangleCount": 72
        },
        {
+        "primitive": 33,
+        "firstTriangle": 730,
+        "triangleCount": 140
+       },
+       {
         "primitive": 38,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 40,
-        "firstTriangle": 1102,
-        "triangleCount": 152
-       },
-       {
-        "primitive": 45,
-        "firstTriangle": 102,
+        "firstTriangle": 50,
         "triangleCount": 15
        },
        {
-        "primitive": 46,
-        "firstTriangle": 85,
+        "primitive": 39,
+        "firstTriangle": 46,
         "triangleCount": 22
        }
       ]
      }
     ],
     "lod2": {
-     "sourceHash": "56aa3eb9da3360f8",
+     "sourceHash": "33aee68783c39a99",
      "buildVersion": 4,
-     "bytes": 47928,
-     "triangles": 1486
+     "bytes": 44156,
+     "triangles": 1256
     }
    }
   }

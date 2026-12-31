@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26",
+ "generated": "2026-12-31",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -38,7 +38,7 @@
   },
   "amsterdam-tulip-museum": {
    "float": 1,
-   "outside": 3
+   "outside": 1
   },
   "anne-frank-house": {
    "poke": 1
@@ -58,15 +58,10 @@
   },
   "beest-boulders": {
    "float": 14,
-   "poke": 2,
    "outside": 4
   },
   "beest-het-lab": {
    "outside": 4
-  },
-  "begijnhofkapel": {
-   "poke": 15,
-   "outside": 1
   },
   "booking-hq": {
    "poke": 1
@@ -136,7 +131,7 @@
    "outside": 2
   },
   "delamar": {
-   "outside": 50
+   "outside": 40
   },
   "electric-ladyland": {
    "float": 4,
@@ -210,9 +205,6 @@
   "groot-melkhuis": {
    "poke": 1,
    "outside": 6
-  },
-  "groote-museum": {
-   "float": 5
   },
   "haarlemmermeerstation": {
    "float": 4,
@@ -405,9 +397,6 @@
    "float": 2,
    "outside": 18
   },
-  "ot301": {
-   "outside": 5
-  },
   "oude-kerk": {
    "poke": 1,
    "outside": 3
@@ -447,16 +436,8 @@
    "poke": 2,
    "outside": 1
   },
-  "rode-hoed": {
-   "outside": 1
-  },
   "ronde-lutherse-kerk": {
    "poke": 4
-  },
-  "royal-theater-carre": {
-   "float": 7,
-   "poke": 1,
-   "outside": 1
   },
   "scheepvaartmuseum": {
    "outside": 11
@@ -502,10 +483,6 @@
   "torture-museum": {
    "outside": 4
   },
-  "treehouse-ndsm": {
-   "float": 3,
-   "poke": 1
-  },
   "tropenmuseum": {
    "outside": 1
   },
@@ -528,9 +505,6 @@
   },
   "vondelkerk": {
    "outside": 4
-  },
-  "vondelpark-open-air-theater": {
-   "poke": 1
   },
   "voormalige-schouwburgpoort": {
    "outside": 4
@@ -556,7 +530,7 @@
    "outside": 1
   },
   "west-indisch-pakhuis": {
-   "poke": 2
+   "poke": 1
   },
   "willem-de-zwijgerlaan-350": {
    "outside": 1
@@ -570,10 +544,6 @@
   },
   "wtc-amsterdam": {
    "poke": 34
-  },
-  "zevenlandenhuizen": {
-   "poke": 8,
-   "outside": 18
   }
  }
 }

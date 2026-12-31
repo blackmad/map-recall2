@@ -1,0 +1,35 @@
+{
+ "id": "nieuwendijk-1",
+ "name": "Nieuwendijk 1, corner house at the Singel lock",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1650,
+ "surveyedSource": "BAG pand 0363100012179080 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012179080 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#74594c",
+  "stone": "#e9e5da",
+  "bronze": "#3d3a42",
+  "slate": "#4a4746",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#6c6f6e",
+  "sandstone": "#d9cfb8",
+  "iron": "#2c2e30",
+  "green": "#26332c",
+  "frame": "#e6e2d6",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Nieuwendijk 1, corner house at the Singel lock",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "measured on straightened municipal panoramas, roofs from the national height scan; the walls against the neighbours are not seen"
+}

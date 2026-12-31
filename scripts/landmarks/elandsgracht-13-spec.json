@@ -1,0 +1,23 @@
+{
+  "id": "elandsgracht-13",
+  "pand": "0363100012173863",
+  "replaces": "a generated building",
+  "identity": {
+    "addresses": "Elandsgracht 7-13, Prinsengracht 300-302 and 6-8 in the lane behind: Albert Heijn (779 m2) and homes",
+    "bouwjaar": 1905,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "26 December 2026: ah.nl (store 8684) and openingstijden.nl list Albert Heijn at Elandsgracht 13A; lettered on 2024-12-16"
+  },
+  "streetNAP": 0.65,
+  "belowGroundMetres": -0.35,
+  "partyWallBearings": [
+    242,
+    331,
+    152
+  ],
+  "partyWalls": "side walls against the neighbours: 242 Elandsgracht 15, 331 Prinsengracht 304, 152 Prinsengracht 298 and the lane",
+  "zeroAt": [
+    4.88155,
+    52.36995
+  ]
+}

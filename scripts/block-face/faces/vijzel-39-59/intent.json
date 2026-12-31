@@ -32,7 +32,7 @@
       "gable": "point",
       "cornice": "none",
       "doorBay": null,
-      "windows": "plain",
+      "windows": "t-window",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -47,14 +47,7 @@
       "retailSlot": {
        "paint": "#141a16",
        "storeys": 2
-      },
-      "windowShare": 0.7,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+      }
      }
     ],
     "palette": {
@@ -65,14 +58,23 @@
      "stone": "#8e8c7f",
      "cornice": "#8e8c7f"
     },
-    "roof": {"material": "red-tile"}
+    "roof": {
+     "material": "red-tile"
+    }
    },
    "groundFloor": {
     "use": "bar",
     "name": "Feijoa",
     "category": "amenity=bar",
-    "osm": {"type": "node", "id": 6814949567, "name": "Feijoa"},
-    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 6814949567,
+     "name": "Feijoa"
+    },
+    "bag": [
+     "bijeenkomstfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: dark green-black bar front (Feijoa), cream stucco upper with 3 dark-framed bays and steep pointed gable."
@@ -85,7 +87,12 @@
     "signage": "none legible",
     "roofline": "steep pointed gable with hoist beam",
     "citation": "strip.jpg pand 1 (x 0-195 px)",
-    "photoRows": [1, 3, 3, 1],
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
     "photoGables": 1
    }
   },
@@ -120,13 +127,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#24221e"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -136,14 +137,22 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "restaurant",
     "name": "Bella Regina",
     "category": "amenity=restaurant",
-    "osm": {"type": "node", "id": 6814949566, "name": "Bella Regina"},
-    "bag": ["bijeenkomstfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 6814949566,
+     "name": "Bella Regina"
+    },
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: red awning Bella Regina, 3 storeys, 2 bays, stone arched surrounds, pediment dormer."
@@ -156,7 +165,12 @@
     "signage": "BELLA REGINA on red awning",
     "roofline": "simple cornice with 1 pediment dormer",
     "citation": "strip.jpg pand 2 (x 195-349 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -195,13 +209,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#182430"
-      },
-      "windowShare": 0.4,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -211,11 +219,15 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "office",
-    "bag": ["kantoorfunctie"],
+    "bag": [
+     "kantoorfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "bag-only",
     "note": "strip 2024-12-03: dark blue awning storefront shared visually with 45; 3 bays, projecting centre oriel on 1st floor, box dormer."
@@ -228,7 +240,12 @@
     "signage": "none",
     "roofline": "simple cornice with 1 central box dormer",
     "citation": "strip.jpg pand 3 (x 349-520 px)",
-    "photoRows": [1, 3, 3, 1],
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -266,14 +283,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8cc"
-      },
-      "windowShare": 0.72,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+      }
      }
     ],
     "palette": {
@@ -283,14 +293,22 @@
      "stone": "#dcd7ca",
      "cornice": "#d8d3c6"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "restaurant",
     "name": "Senses by Lard Bertelsen",
     "category": "amenity=restaurant",
-    "osm": {"type": "node", "id": 6814949565, "name": "Senses by Lard Bertelsen"},
-    "bag": ["bijeenkomstfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 6814949565,
+     "name": "Senses by Lard Bertelsen"
+    },
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: light stone ground with dark blue awning SENSES, dark charcoal painted upper with wide triple windows on 1-2 and 2 windows on 3, pediment dormer."
@@ -303,93 +321,13 @@
     "signage": "SENSES on blue awning",
     "roofline": "bracketed cornice with 1 pediment dormer",
     "citation": "strip.jpg pand 4 (x 520-696 px)",
-    "photoRows": [2, 1, 1, 2, 1],
-    "photoGables": 0
-   }
-  },
-  {
-   "pandId": "0363100012168046",
-   "slug": "vface-168046",
-   "address": "Vijzelstraat 49",
-   "design": {
-    "fronts": [
-     {
-      "id": "front0",
-      "street": "Vijzelstraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "simple",
-      "doorBay": null,
-      "windows": "two-light",
-      "bays": [
-       5,
-       5,
-       5,
-       5,
-       5,
-       3
-      ],
-      "storeys": 6,
-      "storeyHeights": [
-       4.1,
-       3.6,
-       3.4,
-       3.3,
-       3.2,
-       2.8
-      ],
-      "windowSurround": "sill",
-      "dormers": 0,
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#242c2a"
-      },
-      "windowShare": 0.5,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68,
-       0.68,
-       0.68
-      ]
-     }
+    "photoRows": [
+     2,
+     1,
+     1,
+     2,
+     1
     ],
-    "palette": {
-     "brick": "#6c6957",
-     "wallMaterial": "stucco",
-     "frame": "#d4d2c8",
-     "door": "#242c2a",
-     "stone": "#9c9884",
-     "cornice": "#a4a08c"
-    },
-    "roof": {
-     "material": "slate",
-     "source": "front",
-     "form": "flat",
-     "evidence": "2024-12-03 strip shows 6th attic storey ending at a flat roof parapet (~20.5 m)"
-    }
-   },
-   "groundFloor": {
-    "use": "other",
-    "name": "The Albus",
-    "category": "tourism=hotel",
-    "osm": {"type": "node", "id": 2736378348, "name": "The Albus"},
-    "bag": ["logiesfunctie"],
-    "photoDate": "2024-12-03",
-    "agreement": "osm-and-photo",
-    "note": "strip 2024-12-03: 5-storey hotel The Albus with dark entrance canopies, 5 paired-window bays across 4 upper storeys, mansard roof with 3 dormers."
-   },
-   "rhythm": {
-    "bays": "5 paired window bays (1-2-3-4-5)",
-    "windowsPerStorey": "ground: hotel front | 1-4: 5 paired windows | mansard: 3 dormers",
-    "symmetry": "near-symmetric",
-    "groundFloor": "dark granite hotel front with blue canopies",
-    "signage": "THE ALBUS on dark canopy fascia",
-    "roofline": "simple cornice, mansard with 3 dormers",
-    "citation": "strip.jpg pand 5 (x 697-1208 px)",
-    "photoRows": [1, 5, 5, 5, 5, 3],
     "photoGables": 0
    }
   },
@@ -407,7 +345,7 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "casement-transom",
+      "windows": "t-window",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -422,17 +360,8 @@
       "roofFront": "mansard",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#7a2c20",
-       "residentialDoor": {
-        "side": "left"
-       }
-      },
-      "windowShare": 0.62,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+       "paint": "#7a2c20"
+      }
      }
     ],
     "palette": {
@@ -442,14 +371,23 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Statiegeld Retourshop",
     "category": "shop=recycling",
-    "osm": {"type": "node", "id": 12465902971, "name": "Statiegeld Retourshop"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 12465902971,
+     "name": "Statiegeld Retourshop"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: red-brown shopfront, 3 storeys, 3 bays, orange-red brick with cream lintels and bands, mansard roof with 1 pediment dormer."
@@ -462,7 +400,12 @@
     "signage": "none legible",
     "roofline": "simple cornice, mansard with 1 pediment dormer",
     "citation": "strip.jpg pand 6 (x 1208-1459 px)",
-    "photoRows": [1, 3, 3, 1],
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -497,21 +440,14 @@
       ],
       "windowSurround": "sill",
       "palette": {
-       "brick": "#262822",
+       "brick": "#27272a",
        "frame": "#d4d0c6",
        "stone": "#64625a"
       },
       "partyClip": true,
       "retailSlot": {
-       "paint": "#141814"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+       "paint": "#17181a"
+      }
      },
      {
       "id": "b",
@@ -535,13 +471,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dedad0"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -551,14 +481,22 @@
      "stone": "#d4cec0",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "black-tile"}
+    "roof": {
+     "material": "black-tile"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "De Slegte",
     "category": "shop=books",
-    "osm": {"type": "node", "id": 6814949564, "name": "De Slegte"},
-    "bag": ["winkelfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 6814949564,
+     "name": "De Slegte"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: De Slegte spans two historic fronts inside one pand: left 4-storey black spout gable, right 3-storey brown neck gable."
@@ -571,7 +509,13 @@
     "signage": "DE SLEGTE on fascias",
     "roofline": "left black spout gable, right brown neck gable",
     "citation": "strip.jpg pand 7 (x 1459-1790 px)",
-    "photoRows": [2, 4, 6, 3, 1],
+    "photoRows": [
+     2,
+     4,
+     6,
+     3,
+     1
+    ],
     "photoGables": 1
    }
   },
@@ -603,18 +547,8 @@
       "dormerStyle": "plain",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e1c14",
-       "residentialDoor": {
-        "side": "left",
-        "colour": "#3d1f17"
-       }
-      },
-      "windowShare": 0.54,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+       "paint": "#2e1c14"
+      }
      }
     ],
     "palette": {
@@ -624,11 +558,16 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "bag-only",
     "note": "strip 2024-12-03: dark timber shopfront with gold script (illegible), 3 storeys, 4 bays, warm red-orange brick with bracketed cornice and 2 dormers."
@@ -641,7 +580,12 @@
     "signage": "illegible script on dark fascia",
     "roofline": "bracketed cornice with 2 dormers",
     "citation": "strip.jpg pand 8 (x 1791-2131 px)",
-    "photoRows": [1, 4, 4, 2],
+    "photoRows": [
+     1,
+     4,
+     4,
+     2
+    ],
     "photoGables": 0
    }
   }
@@ -649,11 +593,28 @@
  "continuity": {
   "streetLevel": "shared",
   "measuredEaves": [
-   {"pand": "0363100012179397", "stripRow": 788, "evidence": "2024-12-03 strip: gable foot at ~9.5 m (3DBAG 5.7 m misreads)"},
-   {"pand": "0363100012168046", "stripRow": 352, "evidence": "2024-12-03 strip: attic storey cornice at ~20.4 m"},
-   {"pand": "0363100012168180", "stripRow": 680, "evidence": "2024-12-03 strip: cornice at ~12.2 m (3DBAG 14.69 m reads mansard shoulder)"},
-   {"pand": "0363100012168179", "front": "a", "stripRow": 576, "evidence": "2024-12-03 strip: left cornice/shoulder at ~14.8 m"},
-   {"pand": "0363100012168179", "front": "b", "stripRow": 688, "evidence": "2024-12-03 strip: right neck gable foot at ~12.0 m"}
+   {
+    "pand": "0363100012179397",
+    "stripRow": 788,
+    "evidence": "2024-12-03 strip: gable foot at ~9.5 m (3DBAG 5.7 m misreads)"
+   },
+   {
+    "pand": "0363100012168180",
+    "stripRow": 680,
+    "evidence": "2024-12-03 strip: cornice at ~12.2 m (3DBAG 14.69 m reads mansard shoulder)"
+   },
+   {
+    "pand": "0363100012168179",
+    "front": "a",
+    "stripRow": 576,
+    "evidence": "2024-12-03 strip: left cornice/shoulder at ~14.8 m"
+   },
+   {
+    "pand": "0363100012168179",
+    "front": "b",
+    "stripRow": 688,
+    "evidence": "2024-12-03 strip: right neck gable foot at ~12.0 m"
+   }
   ],
   "corniceGroups": [],
   "identical": [],
@@ -662,6 +623,16 @@
    "source": "recipe",
    "pitchDeg": 78,
    "evidence": "2024-12-03 strip shows steep mansards/gables on Vijzelstraat 39-59"
-  }
+  },
+  "ownModels": [
+   {
+    "pand": "0363100012168046",
+    "model": "vijzelstraat-49",
+    "between": [
+     "0363100012179387",
+     "0363100012168180"
+    ]
+   }
+  ]
  }
 }

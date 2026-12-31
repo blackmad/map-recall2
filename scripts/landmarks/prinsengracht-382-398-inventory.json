@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-382-398",
+ "pand": "0363100012173794",
+ "brief": "scripts/landmarks/prinsengracht-382-398-brief.md",
+ "signature": [
+  "twins",
+  "new-pair",
+  "gable-382"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 29.7,
+   "centre": [
+    4.88211,
+    52.366961
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003025_pano_0010_000152",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "twins",
+     "kind": "other",
+     "where": "392 and 390: balcony doors, toothed cornice, slate attic with pointed dormers",
+     "approxSizeM": [
+      12.5,
+      17.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000934",
+     "how": "slab, windowRail"
+    },
+    {
+     "id": "new-pair",
+     "kind": "other",
+     "where": "396-398: white stack of French windows and a brick tower with loading doors",
+     "approxSizeM": [
+      10.8,
+      16.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000935",
+     "how": "slab, windowRail"
+    },
+    {
+     "id": "gable-382",
+     "kind": "crest",
+     "where": "382: gable with swept sides",
+     "approxSizeM": [
+      6.8,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001530_pano_0003_000166",
+     "how": "step gable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-334",
+   "bearing": 334,
+   "lengthM": 16.8,
+   "centre": [
+    4.882012,
+    52.367061
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-243",
+   "bearing": 243,
+   "lengthM": 10.7,
+   "centre": [
+    4.8819375,
+    52.3669855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

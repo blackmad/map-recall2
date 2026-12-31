@@ -1,0 +1,36 @@
+{
+ "id": "weteringkerk",
+ "name": "Weteringkerk",
+ "heightMetres": 11.7,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1969,
+ "surveyedSource": "BAG pand 0363100012098124 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012098124 Weteringkerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#4d423d",
+  "concrete": "#8a8479",
+  "dark": "#23282a",
+  "glass": "#46525a",
+  "green": "#8d968f",
+  "white": "#a9aaa2",
+  "pink": "#55575a",
+  "ochre": "#74777a",
+  "copper": "#a4562a",
+  "bronze": "#4a453c"
+ },
+ "attribution": {
+  "title": "Weteringkerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.897121,
+  52.339236
+ ]
+}

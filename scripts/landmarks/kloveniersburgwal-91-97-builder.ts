@@ -6,6 +6,8 @@ import {front, line, windowKinds} from './canal-monument-row-kit';
 import type {V2} from './canal-gables';
 import {archBand, at, doorLeaf, dormer, entablature, fan, quayRow, ribbon, stoop, surround, wallAnchors, type RowSource} from './quay-row-kit';
 import {chimney, dormerBars, hipBoxes, lump, raiseBoxes, saddle, type HipBox} from './hip-block-kit';
+import {loose, storeys} from './amsterdam-1870-row';
+import {win} from './amsterdam-1910-row';
 import source from './kloveniersburgwal-91-97-footprints.json';
 
 /**
@@ -82,5 +84,11 @@ export function buildKloveniersburgwal9197(_w: number, _d: number, b: BuildingTo
   });
   const N0 = L(0).N;
   raiseBoxes(b, raw, hipBoxes(P, boxes), [f1, f3, f5, f7], {wall: C.h91, roof: C.slate, ledge: C.white, frame: C.frame, walls: [C.h91, C.h93, C.h93, C.h97, C.h91, C.h93, C.h93]}, w => w.n[0] * N0[0] + w.n[1] * N0[1] > -0.9);
+  // the wing of no. 97 on the Groenburgwal: a glass front in a white frame, a red band under each floor's windows
+  loose(b, 'Groenburgwal', [[[26.84, 51.12], [31.05, 43.96]]], [
+    {k: {wall: C.white, arch: C.white, frame: C.frame, sash: C.frame, sill: C.white, iron: C.iron, trim: C.white, roof: C.slate, glass: 'glass'}, S: storeys([4.5, 7.6, 10.7], [6.9, 10.0, 13.1]), e: 14.1, slope: {eaves: 14.1, roof: 14.3, lean: 0.5}, foot: 3.9, heads: ['flat', 'flat', 'flat'], gutter: 'coping', deep: 12,
+      bays: [{t: 1.45, w: 2.1}, {t: 4.15, w: 2.9}, {t: 6.85, w: 2.1}], more: (p, W) => { for (const y of [3.95, 7.05, 10.15]) p.box(0.4, W - 0.4, y, y + 0.35, 0, 0.03, C.h93); p.box(0.4, W - 0.4, 0.25, 0.7, 0, 0.03, C.h93); p.box(0, W, 3.35, 3.8, 0, 0.35, C.white); for (const t of [0.17, W - 0.17]) p.box(t - 0.17, t + 0.17, 0.1, 14.1, 0, 0.35, C.white); },
+      g: {windows: [win(1.45, 1.9, 0.85, 3.1), win(4.15, 2.8, 0.85, 3.1), win(6.85, 1.9, 0.85, 3.1)]}},
+  ]);
 }
 type V3 = [number, number, number];

@@ -23,6 +23,7 @@ import TABLE from './wall-families.json' with { type: 'json' };
 import { wallFitOn } from './wallFit.ts';
 import { labToRgb, rgbToLab } from './brickTone.js';
 import { paintedFrontWall } from './paintedFrontsWall.ts';
+import { frontWall, type FrontWall } from './frontWalls.ts';
 
 export const WALL_FAMILIES = ['red-brick', 'brown-brick', 'dark-brick', 'buff-brick', 'light-paint', 'grey-render', 'dark-paint'] as const;
 export type WallFamily = (typeof WALL_FAMILIES)[number];
@@ -193,6 +194,14 @@ export function readPandWall(id: string, seed: string, t: WallFamilyTable = T): 
   const at = read.swatch ?? Math.floor(mixedHash01(seed, 'swatch:') * list.length);
   // 'run-family': a swatch, so it takes the same tone correction as a drawn one (bayLook.ts).
   return { hex: list[at % list.length], family: read.family, painted: false, source: 'run-family' };
+}
+/** A front read off its own photo (look/frontWalls.ts): brick in the game's swatches, paint and stone in the colour itself. */
+export function readFrontWall(id: string, seen: FrontWall, seed: string, t: WallFamilyTable = T): FamilyDraw {
+  const row = readPandWall(id, seed, t), list = seen.brick ? t.swatches[seen.brick] : undefined;
+  if (row && row.family === seen.brick) return row;
+  if (seen.brick && list?.length) return { hex: list[Math.floor(mixedHash01(seed, 'swatch:') * list.length)], family: seen.brick, painted: false, source: 'run-family' };
+  // Plaster and stone take the smooth cells: on brick cells a cream front read as yellow brick (Sarphatistraat, 2026-12-27).
+  return { hex: seen.hex, family: wallFamilyOf(rgbOf(seen.hex)), painted: seen.painted, source: 'measured' };
 }
 /** A pand's own measured wall (16-digit BAG id, with or without the NL.IMBAG.Pand. prefix), or null. */
 export function measuredPandWall(id: string, t: WallFamilyTable = T): FamilyDraw | null {
@@ -402,6 +411,9 @@ export function wallFamilyFor(seed: string, pandId: string | null, year: number 
   // ahead of the run and its own survey reading. Off: null.
   const paint = paintedFrontWall(pandId);
   if (paint) return paint;
+  // The house's own photo, read by eye (look/frontWalls.ts). A brick keeps the row's swatch where the row was read the same.
+  const seen = pandId ? frontWall(pandId) : null;
+  if (seen && pandId) return readFrontWall(pandId, seen, run ?? seed);
   const own = pandId ? measuredPandWall(pandId) : null;
   const read = !own && pandId ? readPandWall(pandId, run ?? seed) : null;
   // Ahead of the run's measured wall: on read homes that calls red fronts red 40 % of the time (2026-12-22).

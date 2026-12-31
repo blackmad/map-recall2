@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "vba-3-13",
+ "pand": "0363100012069703",
+ "brief": "scripts/landmarks/baerle-builder.ts",
+ "signature": [
+  "white-plaster",
+  "white-cornices",
+  "white-hoist-dormers",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 247,
+   "lengthM": 44.7,
+   "centre": [
+    4.8774892,
+    52.3598434
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00238",
+   "capturedAt": "2025-07-31T08:51:55Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-plaster",
+     "kind": "other",
+     "where": "black houses with white plaster round the middle windows and white corner stones",
+     "approxSizeM": [
+      2.2,
+      8
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00238",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00238",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a flat lid or a pediment",
+     "approxSizeM": [
+      1.3,
+      1.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00238",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00238",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_00238",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

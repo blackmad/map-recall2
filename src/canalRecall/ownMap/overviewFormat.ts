@@ -4,6 +4,7 @@
 // (first pair absolute), so the JSON gzips small.
 
 import type { Vec2 } from './frame';
+import type { Box, PolygonSource } from './geometry';
 
 export const STREET_CLASSES = ['major', 'secondary', 'tertiary', 'minor', 'service', 'cycle', 'path'] as const;
 export type StreetClass = typeof STREET_CLASSES[number];
@@ -101,79 +102,168 @@ export function decodeLine(data: readonly number[], unit: number, start = 0): Ve
 
 export interface OverviewStreet { cls: StreetClass; name: string; points: Vec2[] }
 
+/** Plain arrays, so a worker can hand them over (overviewPool.ts). */
+export interface PackedLines { coords: Int32Array; starts: Int32Array }
+/** `first`: each polygon's first ring among the lines, and the total. */
+export interface PackedPolygons { rings: PackedLines; first: Int32Array }
+
 /**
- * Every street polyline's quantised coordinates in one Int32Array (running sums of the file's deltas, so
- * `x * unit` gives exactly the doubles `decodeLine` gives). The decoded `Vec2[]` per street was 20.9 MB on the
- * ride-start heap (#130); the meshes are built from it once and the labels read only named streets.
+ * Many lines or rings as quantised coordinates in one Int32Array (running sums of the file's deltas, so `x * unit`
+ * gives exactly the doubles `decodeLine` gives). The overview lives as long as the ride: held as `Vec2[]` its streets,
+ * water and landuse were 35 MB of the page on a phone, packed they are 6 MB, and a ride reads only what is near it.
  */
-class StreetStore {
-  constructor(readonly coords: Int32Array, readonly starts: Int32Array, readonly unit: number) {}
-  decode(i: number): Vec2[] {
+export class LineStore {
+  readonly coords: Int32Array;
+  readonly starts: Int32Array;
+  constructor(packed: PackedLines, readonly unit: number) { this.coords = packed.coords; this.starts = packed.starts; }
+  /** Delta-coded rows; each line starts `skip` numbers into its row. */
+  static pack(rows: readonly (readonly number[])[], skip = 0): PackedLines {
+    let total = 0;
+    for (const row of rows) total += Math.max(0, (row.length - skip) >> 1) * 2;
+    const coords = new Int32Array(total), starts = new Int32Array(rows.length + 1);
+    let at = 0;
+    rows.forEach((row, r) => {
+      starts[r] = at;
+      let x = 0, y = 0;
+      for (let i = skip; i + 1 < row.length; i += 2) { x += row[i]; y += row[i + 1]; coords[at++] = x; coords[at++] = y; }
+    });
+    starts[rows.length] = at;
+    return { coords, starts };
+  }
+  get length(): number { return this.starts.length - 1; }
+  /** Line `i` as points, made afresh on every call. */
+  line(i: number): Vec2[] {
     const out: Vec2[] = [], u = this.unit, c = this.coords;
     for (let k = this.starts[i], end = this.starts[i + 1]; k < end; k += 2) out.push([c[k] * u, c[k + 1] * u]);
     return out;
   }
-}
-
-/** A street whose points are decoded from the packed store on read; a named street keeps them (labels). */
-class PackedStreet implements OverviewStreet {
-  private cached: Vec2[] | undefined;
-  constructor(readonly cls: StreetClass, readonly name: string, private readonly store: StreetStore, private readonly index: number) {}
-  get points(): Vec2[] {
-    if (this.cached) return this.cached;
-    const points = this.store.decode(this.index);
-    if (this.name) this.cached = points;
-    return points;
+  lines(): Vec2[][] { return Array.from({ length: this.length }, (_, i) => this.line(i)); }
+  /** `boxOf(line(i))` without the points. */
+  box(i: number): Box {
+    const u = this.unit, c = this.coords;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (let k = this.starts[i], end = this.starts[i + 1]; k < end; k += 2) {
+      const x = c[k] * u, y = c[k + 1] * u;
+      if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y;
+    }
+    return [x0, y0, x1, y1];
+  }
+  /** `pointInRing(x, y, line(i))` without the points. */
+  ringContains(i: number, x: number, y: number): boolean {
+    const u = this.unit, c = this.coords, a = this.starts[i], b = this.starts[i + 1];
+    let inside = false;
+    for (let k = a, j = b - 2; k < b; j = k, k += 2) {
+      const xi = c[k] * u, yi = c[k + 1] * u, xj = c[j] * u, yj = c[j + 1] * u;
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside;
   }
 }
 
-/** `file.streets` rows ([class, name, dx, dy, ...]) as packed streets: same classes, names and points. */
-export function packedStreets(rows: readonly number[][], unit: number, name: (i: number) => string): OverviewStreet[] {
-  let total = 0;
-  for (const row of rows) total += Math.max(0, (row.length - 2) >> 1) * 2;
-  const coords = new Int32Array(total), starts = new Int32Array(rows.length + 1);
-  let at = 0;
-  rows.forEach((row, r) => {
-    starts[r] = at;
-    let x = 0, y = 0;
-    for (let i = 2; i + 1 < row.length; i += 2) { x += row[i]; y += row[i + 1]; coords[at++] = x; coords[at++] = y; }
-  });
-  starts[rows.length] = at;
-  const store = new StreetStore(coords, starts, unit);
-  return rows.map((row, r) => new PackedStreet(STREET_CLASSES[row[0]], name(row[1]), store, r));
+/** Polygons (ring 0 outer, the rest holes) over a LineStore: what `isWater` reads for the whole ride. */
+export class PolygonStore implements PolygonSource {
+  private readonly rings: LineStore;
+  private readonly first: Int32Array;
+  constructor(packed: PackedPolygons, unit: number) { this.rings = new LineStore(packed.rings, unit); this.first = packed.first; }
+  static pack(polygons: readonly (readonly (readonly number[])[])[]): PackedPolygons {
+    const first = new Int32Array(polygons.length + 1);
+    polygons.forEach((p, i) => { first[i + 1] = first[i] + p.length; });
+    return { rings: LineStore.pack(polygons.flat()), first };
+  }
+  get length(): number { return this.first.length - 1; }
+  polygon(i: number): Vec2[][] {
+    const out: Vec2[][] = [];
+    for (let r = this.first[i]; r < this.first[i + 1]; r++) out.push(this.rings.line(r));
+    return out;
+  }
+  polygons(): Vec2[][][] { return Array.from({ length: this.length }, (_, i) => this.polygon(i)); }
+  box(i: number): Box { return this.first[i] < this.first[i + 1] ? this.rings.box(this.first[i]) : [Infinity, Infinity, -Infinity, -Infinity]; }
+  contains(i: number, x: number, y: number): boolean {
+    const a = this.first[i], b = this.first[i + 1];
+    if (a === b || !this.rings.ringContains(a, x, y)) return false;
+    for (let r = a + 1; r < b; r++) if (this.rings.ringContains(r, x, y)) return false;
+    return true;
+  }
 }
+
+/** A street whose points are decoded from the packed store on every read: read them once and keep them if needed. */
+class PackedStreet implements OverviewStreet {
+  constructor(readonly cls: StreetClass, readonly name: string, private readonly store: LineStore, private readonly index: number) {}
+  get points(): Vec2[] { return this.store.line(this.index); }
+}
+
 export interface OverviewPark { name: string; rings: Vec2[][] }
+/**
+ * The overview, decoded on read: every `points`, `rings` and whole-city list below is made afresh from packed
+ * coordinates each time it is read (LineStore), so read it once where it is used and don't hold on to it.
+ */
 export interface OverviewData {
   bounds: [number, number, number, number];
-  water: Vec2[][][];
+  readonly water: Vec2[][][];
+  /** `water` packed, for whoever needs it all ride long (engine/waterIndex.ts). */
+  waterStore: PolygonStore;
   parks: OverviewPark[];
   streets: OverviewStreet[];
   waterLines: Array<{ name: string; points: Vec2[] }>;
   hoods: Array<{ name: string; at: Vec2 }>;
   landuse: Array<{ cls: LanduseClass; rings: Vec2[][] }>;
   rail: Array<{ kind: RailKind; tunnel: boolean; bridge: boolean; service: boolean; points: Vec2[] }>;
-  piers: Vec2[][];
-  pierLines: Vec2[][];
-  hoodRings: Vec2[][];
-  underBridges?: Vec2[][];
+  readonly piers: Vec2[][];
+  readonly pierLines: Vec2[][];
+  readonly hoodRings: Vec2[][];
+  underBridges: PolygonStore;
 }
 
-export function decodeOverview(file: OverviewFile): OverviewData {
+/** The overview file with every coordinate in a few flat arrays and every class and name as numbers beside them. */
+export interface PackedOverview {
+  bounds: [number, number, number, number]; unit: number; names: string[]; hoods: number[][];
+  streets: PackedLines; streetKinds: Uint8Array; streetNames: Int32Array;
+  water: PackedPolygons; underBridges: PackedPolygons;
+  parks: PackedPolygons; parkNames: Int32Array;
+  landuse: PackedPolygons; landuseKinds: Uint8Array;
+  waterLines: PackedLines; waterNames: Int32Array;
+  rail: PackedLines; railKinds: Uint8Array; railFlags: Uint8Array;
+  piers: PackedLines; pierLines: PackedLines; hoodRings: PackedLines;
+}
+
+export function packOverview(file: OverviewFile): PackedOverview {
   if (file.version !== 1 && file.version !== 2) throw new Error(`own-map overview: unsupported version ${file.version}`);
-  const u = file.unit;
-  const name = (i: number) => (i >= 0 ? file.names[i] ?? '' : '');
+  const landuse = file.landuse ?? [], rail = file.rail ?? [];
   return {
-    bounds: file.bounds,
-    water: file.water.map(poly => poly.map(ring => decodeLine(ring, u))),
-    parks: file.parks.map(([n, ...rings]) => ({ name: name(n), rings: rings.map(r => decodeLine(r, u)) })),
-    streets: packedStreets(file.streets, u, name),
-    waterLines: file.waterLines.map(row => ({ name: name(row[0]), points: decodeLine(row, u, 1) })),
-    hoods: file.hoods.map(([n, x, y]) => ({ name: name(n), at: [x * u, y * u] as Vec2 })),
-    landuse: (file.landuse ?? []).map(([[c], ...rings]) => ({ cls: LANDUSE_CLASSES[c], rings: rings.map(r => decodeLine(r, u)) })),
-    rail: (file.rail ?? []).map(row => ({ kind: RAIL_KINDS[row[0]], tunnel: !!(row[1] & RAIL_TUNNEL), bridge: !!(row[1] & RAIL_BRIDGE), service: !!(row[1] & RAIL_SERVICE), points: decodeLine(row, u, 2) })),
-    piers: (file.piers ?? []).map(r => decodeLine(r, u)),
-    pierLines: (file.pierLines ?? []).map(r => decodeLine(r, u)),
-    hoodRings: (file.hoodRings ?? []).map(r => decodeLine(r, u)),
-    underBridges: (file.underBridges ?? []).map(r => decodeLine(r, u)),
+    bounds: file.bounds, unit: file.unit, names: file.names, hoods: file.hoods,
+    streets: LineStore.pack(file.streets, 2), streetKinds: Uint8Array.from(file.streets, r => r[0]), streetNames: Int32Array.from(file.streets, r => r[1]),
+    water: PolygonStore.pack(file.water), underBridges: PolygonStore.pack((file.underBridges ?? []).map(r => [r])),
+    parks: PolygonStore.pack(file.parks.map(([, ...rings]) => rings as number[][])), parkNames: Int32Array.from(file.parks, r => r[0]),
+    landuse: PolygonStore.pack(landuse.map(([, ...rings]) => rings)), landuseKinds: Uint8Array.from(landuse, r => r[0][0]),
+    waterLines: LineStore.pack(file.waterLines, 1), waterNames: Int32Array.from(file.waterLines, r => r[0]),
+    rail: LineStore.pack(rail, 2), railKinds: Uint8Array.from(rail, r => r[0]), railFlags: Uint8Array.from(rail, r => r[1]),
+    piers: LineStore.pack(file.piers ?? []), pierLines: LineStore.pack(file.pierLines ?? []), hoodRings: LineStore.pack(file.hoodRings ?? []),
   };
 }
+
+export function openOverview(p: PackedOverview): OverviewData {
+  const u = p.unit, name = (i: number) => (i >= 0 ? p.names[i] ?? '' : '');
+  const lines = (packed: PackedLines) => new LineStore(packed, u), polygons = (packed: PackedPolygons) => new PolygonStore(packed, u);
+  const waterStore = polygons(p.water), streets = lines(p.streets), parks = polygons(p.parks), landuse = polygons(p.landuse);
+  const waterLines = lines(p.waterLines), rail = lines(p.rail), piers = lines(p.piers), pierLines = lines(p.pierLines), hoodRings = lines(p.hoodRings);
+  return {
+    bounds: p.bounds,
+    get water() { return waterStore.polygons(); },
+    waterStore,
+    parks: Array.from(p.parkNames, (n, i) => ({ name: name(n), get rings() { return parks.polygon(i); } })),
+    streets: Array.from(p.streetNames, (n, i) => new PackedStreet(STREET_CLASSES[p.streetKinds[i]], name(n), streets, i)),
+    waterLines: Array.from(p.waterNames, (n, i) => ({ name: name(n), get points() { return waterLines.line(i); } })),
+    hoods: p.hoods.map(([n, x, y]) => ({ name: name(n), at: [x * u, y * u] as Vec2 })),
+    landuse: Array.from(p.landuseKinds, (c, i) => ({ cls: LANDUSE_CLASSES[c], get rings() { return landuse.polygon(i); } })),
+    rail: Array.from(p.railKinds, (kind, i) => {
+      const flags = p.railFlags[i];
+      return { kind: RAIL_KINDS[kind], tunnel: !!(flags & RAIL_TUNNEL), bridge: !!(flags & RAIL_BRIDGE), service: !!(flags & RAIL_SERVICE), get points() { return rail.line(i); } };
+    }),
+    get piers() { return piers.lines(); },
+    get pierLines() { return pierLines.lines(); },
+    get hoodRings() { return hoodRings.lines(); },
+    underBridges: polygons(p.underBridges),
+  };
+}
+
+export const decodeOverview = (file: OverviewFile): OverviewData => openOverview(packOverview(file));

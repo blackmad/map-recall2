@@ -132,6 +132,8 @@ function julietAt(c: ExtraContext, s: ExtraSink, x: number, hw: number, z: numbe
   s.box(c.f, x - hw, x + hw, 0, 0.35, z, z + 0.06, STONE, true);
   s.strip(c.f, x - hw, x + hw, 0.34, z + 0.88, z + 0.94, IRON, 0.04); s.strip(c.f, x - hw, x + hw, 0.34, z + 0.14, z + 0.18, IRON, 0.03);
   for (const dx of bars) s.strip(c.f, x + dx - 0.02, x + dx + 0.02, 0.34, z + 0.06, z + 0.9, IRON, 0.03);
+  // The sides back to the wall (David, 2026-12-27: "the balconies/grates are 100% flat?").
+  s.railSides(c.f, x - hw, x + hw, 0.34, z + 0.06, z + 0.94, IRON);
 }
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
@@ -247,6 +249,10 @@ function roofBox(c: RoofContext, s: ExtraSink, u0: number, u1: number, v0: numbe
   const { cx, cy, ux, uy } = c.rect, vx = -uy, vy = ux;
   return s.box({ x0: cx + vx * v0, y0: cy + vy * v0, ux, uy, nx: vx, ny: vy, len: 0 }, u0, u1, 0, v1 - v0, z0, z1, hex, false);
 }
+
+/** A front whose roof crown stands on this wall (roofs/crownOnWall.ts) takes no second ledge across it at the eaves line
+ *  (Beursstraat 3, note 3b59f783). */
+const endsInGable = (c: ExtraContext) => c.crownOnWall === true;
 
 const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Canal houses --------------------------------------------------------------
@@ -365,6 +371,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     for (const [a, b] of [[-0.95, -0.35], [-0.3, 0.3], [0.35, 0.95]]) s.box(c.f, x + a * k, x + b * k, 0.45, 0.47, z0 + 0.6, zz1 - 0.35, '#9fb6c4');
     s.box(c.f, x - 1.18 * k, x + 1.18 * k, 0, 0.52, zz1, zz1 + 0.12, WHITE, true); } },
   { id: 'cornice-brackets', group: 'crown', styles: ['c19', 'canal'], p: 0.35, build: (c, s) => {
+    if (endsInGable(c)) return;
     const z = c.top - 0.15; s.box(c.f, 0, c.f.len, 0, 0.3, z - 0.1, z + 0.1, STONE, true);
     for (let x = 0.4; x < c.f.len - 0.2; x += 1.1) s.box(c.f, x - 0.06, x + 0.06, 0, 0.24, z - 0.42, z - 0.1, STONE); } },
   { id: 'door-canopy', group: 'door-frame', styles: ['c19', 'school', 'postwar'], p: 0.25, build: (c, s) => {
@@ -374,7 +381,7 @@ const STREET_FURNITURE: readonly WallComponent[] = [
     // A slim canopy over the door only (user 2026-10-03: "awful imposing extrusions on our canal house grammar"): 0.5 m out, not a 0.9 m black slab.
     s.box(c.f, x - 0.65, x + 0.65, 0, 0.5, z, z + 0.06, c.style === 'c19' ? '#3a3f45' : CONCRETE, true); } },
   // No downpipe extra (removed 2026-11-13, feedback "what's with these vertical lines", user decision): a random 40 % of every wall drew a dark stripe street to eaves.
-  { id: 'gutter', group: 'crown', styles: ['canal', 'c19', 'school'], p: 0.3, build: (c, s) => { s.box(c.f, 0, c.f.len, 0, 0.16, c.top - 0.12, c.top, '#3a3d40', true); } },
+  { id: 'gutter', group: 'crown', styles: ['canal', 'c19', 'school'], p: 0.3, build: (c, s) => { if (endsInGable(c)) return; s.box(c.f, 0, c.f.len, 0, 0.16, c.top - 0.12, c.top, '#3a3d40', true); } },
   // --- Amsterdam School ------------------------------------------------------------
   { id: 'brick-balcony', styles: ['school'], p: 0.3, build: (c, s) => {
     for (const { x, hw, k } of brickBalconySpots(c)) { const z = storeyZ(c, k - 1) + 0.05;
@@ -498,7 +505,7 @@ export const ROOF_COMPONENTS: readonly RoofComponent[] = [
  */
 /** `stoopWall`: what a spec stoop's street wall (K-stoep #360) may spend past `wall`, still inside `building`: a double
  *  flight is 15 tread/landing boxes (120 triangles) before its iron, 188 with plain rails, 212 with bars. */
-export const EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600, /** Balcony doors and railings that read from across the street (postwarKit/fronts.ts STACK). */ balconyStacks: 500 } as const;
+export const EXTRA_BUDGET = { wall: 180, sideWall: 30, bandWall: 60, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600, /** Balcony doors and railings that read from across the street (postwarKit/fronts.ts STACK). */ balconyStacks: 500 } as const;
 
 /** Everything a wall can get: the architecture first (it is what reads from down the street), then the furniture. */
 // The budget runs out in this order, so the parts that read from down the street come first:
@@ -759,7 +766,7 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   const rowWalls = ordered.filter(({ c }) => (c.rowDress || c.designMember || c.postwarKit || c.postwarFront) && isStreetWall(c)).length;
   // Stated joinery (row-sash, round 5) draws every upper window's frame and bars: its walls get that much more.
   const glazed = ordered.filter(({ c }) => c.rowDress?.glazing && isStreetWall(c)).length * EXTRA_BUDGET.rowGlazing;
-  const stacks = ordered.filter(({ c }) => c.postwarFront?.balcony && isStreetWall(c)).length * EXTRA_BUDGET.balconyStacks;
+  const stacks = ordered.filter(({ c }) => (c.postwarFront?.balcony || c.postwarFront?.read) && isStreetWall(c)).length * EXTRA_BUDGET.balconyStacks;
   // Stated 3D warehouse bays (row-warehouse-bay): scale budget by sub-fronts x sideBays so 7-bay warehouses (sideBays: 3)
   // and 5-gable pands never overflow and roll back their 3D frames, arches, sills, shutters and railings.
   const warehouseBays = ordered.filter(({ c }) => c.rowDress?.warehouseBays?.length && isStreetWall(c)).reduce((n, { c }) => n + c.rowDress!.warehouseBays!.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0), 0) * EXTRA_BUDGET.rowWarehouseBay;
@@ -775,7 +782,12 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   // A terrace's bands likewise, on every street wall: a house of two street walls spent its allowance on the first one's
   // balconies and its other front broke the terrace's line (scripts/look/check-band-steps.ts).
   const bandWalls = ordered.filter(({ c }) => c.bandRun && !c.seriesId && isStreetWall(c));
+  // A house with three street walls or more gets room for the bands on each: cut round its windows they spent the
+  // allowance before the last front (0363100012113152).
+  const beforeBands = sink.budget;
+  if (bandWalls.length > 2) sink.budget = beforeBands + (bandWalls.length - 2) * EXTRA_BUDGET.bandWall;
   if (bandWalls.length > 1) for (const { c, state, replay } of bandWalls) dressWall(c, sink, state, 'bands', replay);
+  sink.budget = Math.max(sink.tris.length, beforeBands);
   for (const { c, state, replay } of ordered) dressWall(c, sink, state, 'optional', replay);
   sink.budget = original;
   for (const { c, state } of ordered) extraUsage.record?.(c, state.used, state.spent);
@@ -848,7 +860,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
   if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   const street = isStreetWall(c), period = c.period ?? c.style, outer = sink.budget;
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
-  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) + (c.postwarFront?.balcony ? EXTRA_BUDGET.balconyStacks : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) + (c.readBay ? EXTRA_BUDGET.readBay : 0) : EXTRA_BUDGET.sideWall) - state.spent);
+  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) + (c.postwarFront?.balcony || c.postwarFront?.read ? EXTRA_BUDGET.balconyStacks : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) + (c.readBay ? EXTRA_BUDGET.readBay : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
   if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
   const kept = (id: string) => !replay || replay.used.has(id);
@@ -919,7 +931,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (c.readBalconies && !definingComponent && (comp.group === 'balcony' ? !(comp.id === 'iron-balconies' && c.readBalconies.length) : comp.id === 'brick-balcony' && !c.readBalconies.length)) continue;
     if (phase === 'defining' && !definingComponent || phase === 'optional' && definingComponent) continue;
     if (c.designMember && !DESIGN_MEMBER_COMPONENTS.has(comp.id)) continue;
-    if (c.loneInRow && LONE_BAND_IDS.has(comp.id) && !c.registerForce?.includes(comp.id) && !c.statedFirst?.includes(comp.id)) continue;
+    if ((c.loneInRow && LONE_BAND_IDS.has(comp.id) || c.runStated && RUN_BAND_IDS.has(comp.id)) && !c.registerForce?.includes(comp.id) && !c.statedFirst?.includes(comp.id)) continue;
     // A spec's stated parts (`statedFirst`) dress in their own pass; a later pass never draws one twice.
     if (phase === 'stated' ? !c.statedFirst?.includes(comp.id) : phase === 'bands' ? !RUN_BAND_IDS.has(comp.id) || used.includes(comp.id) : (c.statedFirst || c.bandRun) && used.includes(comp.id)) continue;
     // Ornaments follow the building's period; street furniture (a stoop, a hoist beam) also its

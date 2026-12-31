@@ -27,78 +27,6 @@
  "types": [],
  "houses": [
   {
-   "pandId": "0363100012179080",
-   "returns": {"upper": [{"street": "Prins Hendrikkade", "read": "blank", "evidence": {"source": "panorama", "pano": "recording_2025-06-16_03-46-32_01197", "capturedAt": "2025-06-16", "readBy": "Claude (windowless walls 2026-12-22)", "read": "closed dark side but for two windows on the first storey and a door up steps"}}]},
-   "slug": "nieuwendijk-179080",
-   "address": "Nieuwendijk 1",
-   "design": {
-    "fronts": [
-     {
-      "id": "front0",
-      "street": "Nieuwendijk",
-      "basement": "none",
-      "hoist": true,
-      "gable": "bell",
-      "crownRise": 1.2,
-      "atticWindows": 1,
-      "cornice": "simple",
-      "doorBay": null,
-      "windows": "sash-1-over-1",
-      "bays": 3,
-      "storeys": 3,
-      "storeyHeights": [
-       3.6,
-       3.4,
-       3.2
-      ],
-      "dormers": 0,
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#242222"
-      },
-      "windowShare": 0.75,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
-     }
-    ],
-    "palette": {
-     "brick": "#3c3533",
-     "wallTint": "measured",
-     "whitePoint": "#c8c4bc",
-     "frame": "#3a3838",
-     "door": "#1e1c1c",
-     "stone": "#b8b2a8",
-     "cornice": "#b8b2a8"
-    },
-    "roof": {
-     "material": "black-tile"
-    }
-   },
-   "groundFloor": {
-    "use": "restaurant",
-    "name": "Wok Town",
-    "category": "amenity=fast_food",
-    "bag": ["winkelfunctie"],
-    "photoDate": "2019-05-10",
-    "agreement": "osm-and-photo",
-    "note": "strip 2019-05-10: dark glazed storefront Wok Town"
-   },
-   "rhythm": {
-    "bays": "4 narrow axes",
-    "windowsPerStorey": "ground: storefront | 1: 4 | 2: 4 | gable: 1",
-    "symmetry": "symmetric 4-bay bell-gable house",
-    "groundFloor": "dark 3-bay glass storefront",
-    "signage": "fascia",
-    "roofline": "bell gable with hoist",
-    "photoRows": [1, 4, 4, 1],
-    "photoGables": 1,
-    "citation": "strip 2019-05-10: 3 full storeys, 4 bays, dark brown brick, bell gable"
-   }
-  },
-  {
    "pandId": "0363100012179081",
    "slug": "nieuwendijk-179081",
    "address": "Nieuwendijk 3",
@@ -162,7 +90,9 @@
     "use": "bar",
     "name": "Wonder Bar One",
     "category": "amenity=bar",
-    "bag": ["bijeenkomstfunctie"],
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-and-photo",
     "note": "strip 2019-05-10: red awning Wonder Bar"
@@ -174,7 +104,12 @@
     "groundFloor": "red awning storefront",
     "signage": "red awning",
     "roofline": "heavy bracketed cornice with hoist",
-    "photoRows": [1, 3, 3, 3],
+    "photoRows": [
+     1,
+     3,
+     3,
+     3
+    ],
     "photoGables": 0,
     "citation": "strip 2019-05-10: 4 storeys, 3 bays, brown brick with keystones and deep cornice"
    }
@@ -235,7 +170,9 @@
     "use": "shop",
     "name": "Dutch Souvenirs Gifts",
     "category": "shop=gift",
-    "bag": ["winkelfunctie"],
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-only",
     "note": "strip 2019-05-10: Q&Q Company storefront (Dutch Souvenirs Gifts in OSM)"
@@ -247,7 +184,12 @@
     "groundFloor": "dark glass storefront",
     "signage": "fascia",
     "roofline": "pointed brick gable with 3 attic lights and hoist",
-    "photoRows": [1, 3, 3, 3],
+    "photoRows": [
+     1,
+     3,
+     3,
+     3
+    ],
     "photoGables": 1,
     "citation": "strip 2019-05-10: 3 storeys, 3 bays, brown brick point gable"
    }
@@ -316,7 +258,9 @@
     "use": "shop",
     "name": "Dutch Souvenirs",
     "category": "shop=gift",
-    "bag": ["winkelfunctie"],
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-and-photo",
     "note": "strip 2019-05-10: souvenir shop entrance left, stone cladding"
@@ -328,7 +272,12 @@
     "groundFloor": "stone-clad shopfront with left door",
     "signage": "fascia",
     "roofline": "neck gable with volute wings and hoist",
-    "photoRows": [2, 3, 3, 1],
+    "photoRows": [
+     2,
+     3,
+     3,
+     1
+    ],
     "photoGables": 1,
     "citation": "strip 2019-05-10: 3 storeys, 3 bays, dark brick, neck gable with 2 attic windows"
    }
@@ -393,7 +342,9 @@
     "use": "restaurant",
     "name": "Ristorante Orvieto",
     "category": "amenity=restaurant",
-    "bag": ["bijeenkomstfunctie"],
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2022-06-27",
     "agreement": "osm-and-photo",
     "note": "strip 2022-06-27: cream fascia Ristorante Orvieto"
@@ -405,7 +356,12 @@
     "groundFloor": "cream-framed restaurant entrance",
     "signage": "cream fascia ORVIETO",
     "roofline": "tall white frieze cornice with hoist",
-    "photoRows": [1, 2, 2, 2],
+    "photoRows": [
+     1,
+     2,
+     2,
+     2
+    ],
     "photoGables": 0,
     "citation": "strip 2022-06-27: 4 storeys, 2 wide bays, dark brick, white frieze cornice"
    }
@@ -486,7 +442,9 @@
     "use": "bar",
     "name": "Wonder Lounge",
     "category": "amenity=bar",
-    "bag": ["bijeenkomstfunctie"],
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-and-photo",
     "note": "strip 2019-05-10: red awning Wonder Lounge"
@@ -498,7 +456,12 @@
     "groundFloor": "red awning storefront",
     "signage": "red awning",
     "roofline": "twin outer brick spout gables flanking central erker",
-    "photoRows": [1, 3, 3, 2],
+    "photoRows": [
+     1,
+     3,
+     3,
+     2
+    ],
     "citation": "strip 2019-05-10: 3 storeys, 3 bays, central 2-storey painted erker, twin outer gables"
    }
   },
@@ -559,7 +522,9 @@
     "use": "restaurant",
     "name": "Poke Perfect",
     "category": "amenity=fast_food",
-    "bag": ["bijeenkomstfunctie"],
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-and-photo",
     "note": "strip 2019-05-10: olive-grey fascia Poke Perfect"
@@ -571,7 +536,11 @@
     "groundFloor": "olive-grey fascia storefront",
     "signage": "fascia",
     "roofline": "cornice with central arched gablet and hoist",
-    "photoRows": [1, 3, 3],
+    "photoRows": [
+     1,
+     3,
+     3
+    ],
     "citation": "strip 2019-05-10: 3 storeys, 3 bays, brown brick, keystones, central arched gablet"
    }
   },
@@ -642,7 +611,10 @@
     "use": "other",
     "name": "Groenendael",
     "category": "tourism=hostel",
-    "bag": ["winkelfunctie", "bijeenkomstfunctie"],
+    "bag": [
+     "winkelfunctie",
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-only",
     "note": "strip 2019-05-10: arched dark stone ground opening with roller shutter"
@@ -654,7 +626,12 @@
     "groundFloor": "arched dark stone portal",
     "signage": "fascia",
     "roofline": "deep bracketed brick cornice",
-    "photoRows": [1, 3, 3, 3],
+    "photoRows": [
+     1,
+     3,
+     3,
+     3
+    ],
     "photoGables": 0,
     "citation": "strip 2019-05-10: 4 storeys, 3 bays, brown-tan brick, arched shopfront, 1st-floor balcony"
    }
@@ -737,7 +714,9 @@
     "use": "shop",
     "name": "Chills & Thrills Smartshop",
     "category": "shop=convenience",
-    "bag": ["winkelfunctie"],
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-and-photo",
     "note": "strip 2019-05-10: dark grey storefront with white upper frames"
@@ -749,7 +728,12 @@
     "groundFloor": "dark grey storefront",
     "signage": "fascia",
     "roofline": "flat parapet",
-    "photoRows": [1, 3, 3, 2],
+    "photoRows": [
+     1,
+     3,
+     3,
+     2
+    ],
     "photoGables": 0,
     "citation": "strip 2019-05-10: 4 storeys, unequal 3-bay dark brick infill with balcony"
    }
@@ -823,7 +807,9 @@
     "use": "cafe",
     "name": "Lost in amsterdam",
     "category": "amenity=cafe",
-    "bag": ["overige gebruiksfunctie"],
+    "bag": [
+     "overige gebruiksfunctie"
+    ],
     "photoDate": "2019-05-10",
     "agreement": "osm-and-photo",
     "note": "strip 2019-05-10: black storefront with red Lost in Amsterdam sign"
@@ -835,16 +821,17 @@
     "groundFloor": "black storefront with red neon sign",
     "signage": "fascia",
     "roofline": "cornice with central arched crest",
-    "photoRows": [1, 3, 3],
+    "photoRows": [
+     1,
+     3,
+     3
+    ],
     "citation": "strip 2019-05-10: 3 storeys, 3 bays, cream stucco, segmental arches, arched crest"
    }
   }
  ],
  "continuity": {
   "streetLevel": "shared",
-  "measuredEaves": [
-   {"pand": "0363100012179080", "stripRow": 477, "evidence": "strip 2019-05-10: bell gable foot sits above 2nd-floor windows (~10.2 m)"}
-  ],
   "corniceGroups": [],
   "identical": [],
   "partyClip": true

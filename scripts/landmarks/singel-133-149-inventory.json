@@ -1,0 +1,129 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-133-149",
+ "pand": "0363100012168405",
+ "brief": "scripts/landmarks/singel-133-149-brief.md",
+ "signature": [
+  "gable-135",
+  "attic-137",
+  "gable-145",
+  "gable-147"
+ ],
+ "walls": [
+  {
+   "tag": "w01-302",
+   "bearing": 302,
+   "lengthM": 17.2,
+   "centre": [
+    4.8902585,
+    52.3749415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00363",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-135",
+     "kind": "crest",
+     "where": "135: black neck gable between carved white wings under a shell",
+     "approxSizeM": [
+      4.8,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001463",
+     "how": "scrollNeckGable, clawLeaves, urn"
+    },
+    {
+     "id": "attic-137",
+     "kind": "crest",
+     "where": "137: white attic with an arched light, a round pediment and a hoist",
+     "approxSizeM": [
+      4.7,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001462",
+     "how": "poly, dome, lumps"
+    },
+    {
+     "id": "gable-145",
+     "kind": "crest",
+     "where": "145: brown neck gable with stone edges, vases and shutters",
+     "approxSizeM": [
+      3.9,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001460",
+     "how": "step gable, urn, lumps"
+    },
+    {
+     "id": "gable-147",
+     "kind": "crest",
+     "where": "147: pointed brick gable of about 1890 with carved fields under brick arches",
+     "approxSizeM": [
+      4.1,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001460",
+     "how": "step gable, dome, lumps"
+    }
+   ]
+  },
+  {
+   "tag": "w02-214",
+   "bearing": 214,
+   "lengthM": 10.2,
+   "centre": [
+    4.8902545,
+    52.374851
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-28",
+   "bearing": 28,
+   "lengthM": 9.3,
+   "centre": [
+    4.8903856,
+    52.374988
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-34",
+   "bearing": 34,
+   "lengthM": 4.8,
+   "centre": [
+    4.8903745,
+    52.374869
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

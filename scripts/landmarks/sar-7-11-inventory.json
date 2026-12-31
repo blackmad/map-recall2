@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-7-11",
+ "pand": "0363100012171539",
+ "brief": "scripts/landmarks/sarphatistraat-4-builder.ts",
+ "signature": [
+  "sandstone-front",
+  "stone-balcony",
+  "stepped-gable",
+  "oak-frames",
+  "iron-balcony",
+  "plaster-hoods"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 166,
+   "lengthM": 25.0,
+   "centre": [
+    4.9022307,
+    52.3602843
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02911",
+   "capturedAt": "2025-06-19T05:44:03Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "sandstone-front",
+     "kind": "other",
+     "where": "red sandstone front with arched windows and loggias",
+     "approxSizeM": [
+      8,
+      18.2
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02911",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stone-balcony",
+     "kind": "other",
+     "where": "stone balcony over the door",
+     "approxSizeM": [
+      2.9,
+      0.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02911",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stepped-gable",
+     "kind": "other",
+     "where": "stepped gable of pale stone over the cornice",
+     "approxSizeM": [
+      2.3,
+      3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02911",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "oak-frames",
+     "kind": "other",
+     "where": "oak doors and window frames under shallow arches",
+     "approxSizeM": [
+      1.4,
+      2.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02911",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balcony",
+     "kind": "other",
+     "where": "iron balcony along the whole brick front",
+     "approxSizeM": [
+      8.3,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02911",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "plaster-hoods",
+     "kind": "other",
+     "where": "plaster hoods over the balcony windows",
+     "approxSizeM": [
+      1.9,
+      0.7
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02911",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

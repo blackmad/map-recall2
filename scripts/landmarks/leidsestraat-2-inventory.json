@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "leidsestraat-2",
+ "pand": "0363100012171667",
+ "brief": "scripts/landmarks/leidsestraat-2-builder.ts",
+ "signature": [
+  "chamfer",
+  "hollow-eaves",
+  "long-dormer",
+  "ribbed-strips"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 143,
+   "lengthM": 6.5,
+   "centre": [
+    4.8878302,
+    52.3666796
+   ],
+   "evidence": "photo",
+   "panoId": "measured strips of 27 December 2026",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "chamfer",
+     "kind": "other",
+     "where": "chamfered corner with the shop door and one window a storey",
+     "approxSizeM": [
+      2.1,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "front ldk"
+    },
+    {
+     "id": "hollow-eaves",
+     "kind": "other",
+     "where": "deep hollow plaster eaves with a white edge",
+     "approxSizeM": [
+      20,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "steppedEaves"
+    },
+    {
+     "id": "long-dormer",
+     "kind": "other",
+     "where": "long white dormer on the canal side",
+     "approxSizeM": [
+      7.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "dormer"
+    },
+    {
+     "id": "ribbed-strips",
+     "kind": "other",
+     "where": "ribbed plaster strips between the windows",
+     "approxSizeM": [
+      0.8,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "measured strips of 27 December 2026",
+     "how": "dress"
+    }
+   ]
+  }
+ ]
+}

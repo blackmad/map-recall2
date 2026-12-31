@@ -1,0 +1,30 @@
+{
+ "id": "nieuwe-uilenburgerstraat-96",
+ "name": "Nieuwe Uilenburgerstraat 96, primary school",
+ "heightMetres": 15.4,
+ "bagYear": 1921,
+ "galleryView": {
+  "yawDeg": 20,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012165625 (CC0, built 1921) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2020 to 2025 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#6a594c",
+  "greyBrick": "#5c4d43",
+  "white": "#ebe8de",
+  "stone": "#cfcabd",
+  "blue": "#232f52",
+  "copper": "#8f9496",
+  "slate": "#5b5a57",
+  "dark": "#25282a",
+  "glass": "#4a5a66"
+ },
+ "attribution": {
+  "title": "Nieuwe Uilenburgerstraat 96, primary school, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002031_pano_0001_000427/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012165625 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

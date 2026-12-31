@@ -73,6 +73,12 @@ export function unitForBox(box: WindowBox, own: WindowUnit): WindowUnit | null {
   return best;
 }
 
+/** The same for an opening of a shape no cell has (a stair slit, a strip): the nearest cell, stretched. */
+export function nearestCellUnit(box: WindowBox, own: WindowUnit): WindowUnit {
+  const off = (u: WindowUnit) => Math.abs(Math.log(stretchOf(box, u)));
+  return unitForBox(box, own) ?? siblingUnits(own.layer ?? -1).reduce((best, u) => off(u) < off(best) ? u : best, own);
+}
+
 /** The glass of a shop cell (bayTextures shopAt / quietShopAt: x 31-48 px in from each side, y 86-321 of GROUND_PX). */
 export const SHOP_GLASS_UV = { u0: 0.08, u1: 0.92, v0: 1 - 321 / GROUND_PX, v1: 1 - 86 / GROUND_PX } as const;
 

@@ -15,6 +15,7 @@
  */
 import { build } from 'esbuild';
 import { resolve, basename } from 'node:path';
+import { jsonAsData } from './lib/json-as-data.mjs';
 
 const shim = resolve('public/canal-drive/js/three-global-shim.cjs');
 const shareThree = {
@@ -104,7 +105,8 @@ for (const target of selected) {
     // External maps (no sourceMappingURL comment) for the deploy-time Sentry
     // upload; the workflow deletes them before the site is assembled.
     sourcemap: 'external',
-    plugins: [shareThree],
+    // Large tables as data, not code; the ground worker keeps its bytes (json-as-data.mjs says why).
+    plugins: target.out.endsWith('/own-ground-worker.bundle.js') ? [shareThree] : [shareThree, jsonAsData],
     logLevel: 'warning',
   });
   const { size } = await import('node:fs').then((fs) => fs.statSync(target.out));

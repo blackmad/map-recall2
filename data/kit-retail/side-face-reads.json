@@ -47,13 +47,14 @@
    "address": "Jan Evertsenstraat 94"
   },
   "0363100012093459:80": {
-   "v": "shop",
+   "v": "partial",
    "conf": 0.8,
    "pano": "b_20241206_0806_Track35_Sphere_00315",
    "date": "2024-12-06",
    "reader": "opus r25-l",
-   "note": "clothes shop window and poster-covered shop glazing round the corner",
-   "address": "Jan Evertsenstraat 59"
+   "note": "clothes shop window and poster-covered shop glazing round the corner | read again for the live bays 2026-12-26: shop glass only 6.5 m from the corner",
+   "address": "Jan Evertsenstraat 59",
+   "shopM": 6.5
   },
   "0363100012085532:255": {
    "v": "shop",
@@ -84,22 +85,24 @@
    "address": "Jan Evertsenstraat 74-78"
   },
   "0363100012096961:79": {
-   "v": "shop",
+   "v": "partial",
    "conf": 0.8,
    "pano": "2025_09_26_09_12_44_00523",
    "date": "2025-09-26",
    "reader": "opus r25-l",
-   "note": "restaurant shop window with red fascia; a red door at the far end",
-   "address": "Jan Evertsenstraat 68"
+   "note": "restaurant shop window with red fascia; a red door at the far end | read again for the live bays 2026-12-26: shop glass only 6.5 m from the corner",
+   "address": "Jan Evertsenstraat 68",
+   "shopM": 6.5
   },
   "0363100012131504:254": {
-   "v": "shop",
+   "v": "partial",
    "conf": 0.8,
    "pano": "2025_09_25_08_37_35_00487",
    "date": "2025-09-25",
    "reader": "opus r25-l",
-   "note": "Lunch Hoek shop window over most of the side; portiek stair entrance in the last metre",
-   "address": "Jan Evertsenstraat 155"
+   "note": "Lunch Hoek shop window over most of the side; portiek stair entrance in the last metre | read again for the live bays 2026-12-26: shop glass only 5 m from the corner",
+   "address": "Jan Evertsenstraat 155",
+   "shopM": 5
   },
   "0363100012177916:23": {
    "v": "shop",
@@ -139,13 +142,14 @@
    "address": "Nassaukade 300"
   },
   "0363100012125631:89": {
-   "v": "shop",
+   "v": "partial",
    "conf": 0.55,
    "pano": "recording_2025-09-26_07-29-39_00451",
    "date": "2025-09-26",
    "reader": "opus r25-l",
-   "note": "two wide ground windows with frosted film either side of a plain door; wider than the house windows above, no fascia: a small shop/office front",
-   "address": "Niasstraat 13"
+   "note": "two wide ground windows with frosted film either side of a plain door; wider than the house windows above, no fascia: a small shop/office front | read again for the live bays 2026-12-26: shop glass only 4.2 m from the corner",
+   "address": "Niasstraat 13",
+   "shopM": 4.2
   },
   "0363100012158811:5": {
    "v": "partial",
@@ -223,12 +227,12 @@
    "address": "Eerste Van der Helststraat 51"
   },
   "0363100012165485:67": {
-   "v": "shop",
+   "v": "wall",
    "conf": 0.55,
    "pano": "TMX7316010203-002929_pano_0007_000036",
    "date": "2023-01-12",
    "reader": "opus r25-l",
-   "note": "two arched masonry windows covered in the shop's bakery foil, then a door: shop use, but behind ordinary windows, not a shopfront (kit cannot say this)",
+   "note": "two arched masonry windows covered in the shop's bakery foil, then a door: shop use, but behind ordinary windows, not a shopfront (kit cannot say this) | read again for the live bays 2026-12-26: brick with arched windows",
    "address": "Hasebroekstraat 1"
   },
   "0363100012166357:66": {
@@ -387,13 +391,445 @@
    "address": "Marnixstraat 124"
   },
   "0363100012178865:343": {
-   "v": "shop",
+   "v": "partial",
    "conf": 0.8,
    "pano": "recording_2025-07-14_06-43-08_01364",
    "date": "2025-07-14",
    "reader": "opus r25-l",
-   "note": "control (osm-shop-on-side): shop windows with posters, then a door",
-   "address": "Utrechtsestraat 48"
+   "note": "control (osm-shop-on-side): shop windows with posters, then a door | read again for the live bays 2026-12-26: shop glass only 7 m from the corner",
+   "address": "Utrechtsestraat 48",
+   "shopM": 7
+  },
+  "0363100012069069:159": {
+   "v": "wall",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-53-44_01611",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 111"
+  },
+  "0363100012076072:136": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-20_08-09-45_03053",
+   "date": "2025-06-20",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Middenweg 40"
+  },
+  "0363100012090327:266": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "2025_09_26_08_31_34_00987",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Evertsenstraat 9-11"
+  },
+  "0363100012093654:161": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_12-19-21_00075",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Ten Katestraat 31"
+  },
+  "0363100012104660:159": {
+   "v": "partial",
+   "shopM": 4,
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-29-06_00253",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 108"
+  },
+  "0363100012109340:161": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-09-26_12-26-58_00293",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Linnaeusstraat 31-35"
+  },
+  "0363100012110457:157": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_12-19-21_00080",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Ten Katestraat 14-16"
+  },
+  "0363100012116622:339": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-29-06_00235",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 94A"
+  },
+  "0363100012120124:257": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "2025_09_26_08_31_34_00793",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Evertsenstraat 39"
+  },
+  "0363100012131498:260": {
+   "v": "partial",
+   "shopM": 5.5,
+   "conf": 0.8,
+   "pano": "2025_09_26_09_12_44_00523",
+   "date": "2025-09-26",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Evertsenstraat 66"
+  },
+  "0363100012149493:248": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-46-40_00172",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Overtoom 87"
+  },
+  "0363100012150064:260": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "b_20241211_0838_Track68_Sphere_00002",
+   "date": "2024-12-11",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Evertsenstraat 41"
+  },
+  "0363100012152677:340": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-53-44_01473",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 97-103"
+  },
+  "0363100012153354:339": {
+   "v": "wall",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-03-10_00392",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 121"
+  },
+  "0363100012154391:160": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-29-06_00235",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 82-94"
+  },
+  "0363100012156732:156": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-46-40_01654",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Bilderdijkstraat 203 (corner)"
+  },
+  "0363100012158391:84": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_12-19-21_00933",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Witte de Withstraat 153 (corner, Jan Evertsenstraat front)"
+  },
+  "0363100012162048:339": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-03-10_00082",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 143A"
+  },
+  "0363100012162622:317": {
+   "v": "partial",
+   "shopM": 4,
+   "conf": 0.8,
+   "pano": "recording_2025-06-20_08-09-45_03070",
+   "date": "2025-06-20",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Middenweg 32"
+  },
+  "0363100012163628:340": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-03-10_00410",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 113"
+  },
+  "0363100012164235:153": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-09-29_07-24-00_01361",
+   "date": "2025-09-29",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Van Woustraat 92"
+  },
+  "0363100012165079:192": {
+   "v": "partial",
+   "shopM": 3,
+   "conf": 0.8,
+   "pano": "recording_2025-06-16_06-42-40_01256",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Vijzelstraat 105-111A"
+  },
+  "0363100012166730:158": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-03-10_00098",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 131B"
+  },
+  "0363100012168644:250": {
+   "v": "partial",
+   "shopM": 4.5,
+   "conf": 0.8,
+   "pano": "b_20241216_0911_Track09_Sphere_00088",
+   "date": "2024-12-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Rozengracht 26"
+  },
+  "0363100012169212:163": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-19_03-28-47_02173",
+   "date": "2025-06-19",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Utrechtsestraat 18A"
+  },
+  "0363100012171115:122": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-06-16_03-46-32_02210",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Haarlemmerstraat 23-25"
+  },
+  "0363100012171116:302": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-06-16_03-46-32_02203",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Haarlemmerstraat 11"
+  },
+  "0363100012171851:24": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-07-03_03-29-47_02875",
+   "date": "2025-07-03",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Nieuwmarkt 6"
+  },
+  "0363100012176702:313": {
+   "v": "partial",
+   "shopM": 5.4,
+   "conf": 0.8,
+   "pano": "recording_2025-07-03_06-23-16_00014",
+   "date": "2025-07-03",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Haarlemmerdijk 113"
+  },
+  "0363100012178305:204": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-07-03_03-29-47_03018",
+   "date": "2025-07-03",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Kloveniersburgwal 46"
+  },
+  "0363100012178784:165": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-19_03-28-47_02299",
+   "date": "2025-06-19",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Utrechtsestraat 76"
+  },
+  "0363100012179080:334": {
+   "v": "wall",
+   "conf": 0.8,
+   "pano": "recording_2025-06-16_03-46-32_01197",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Nieuwendijk 1"
+  },
+  "0363100012179397:13": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-19_03-28-47_01712",
+   "date": "2025-06-19",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Vijzelstraat 39"
+  },
+  "0363100012179422:124": {
+   "v": "wall",
+   "conf": 0.8,
+   "pano": "recording_2025-06-16_03-46-32_01049",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Haarlemmerstraat 1"
+  },
+  "0363100012179549:299": {
+   "v": "wall",
+   "conf": 0.8,
+   "pano": "recording_2025-06-16_03-46-32_02683",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Haarlemmerstraat 47"
+  },
+  "0363100012180258:13": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-16_06-42-40_00790",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Vijzelstraat 81"
+  },
+  "0363100012233558:339": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-29-06_00106",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 76-78"
+  },
+  "0363100012235951:159": {
+   "v": "partial",
+   "shopM": 3,
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-03-10_00082",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 141"
+  },
+  "0363100012236189:158": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_08-46-40_01876",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Bilderdijkstraat 102-106"
+  },
+  "0363100012236959:67": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-07-31_06-59-14_01714",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Overtoom 71"
+  },
+  "0363100012156137:159": {
+   "v": "partial",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-03-10_00393",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 119D",
+   "shopM": 4.5
+  },
+  "0363100012160041:339": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-07-31_10-03-10_00098",
+   "date": "2025-07-31",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Jan Pieter Heijestraat 133"
+  },
+  "0363100012171667:43": {
+   "v": "shop",
+   "conf": 0.8,
+   "pano": "recording_2025-06-16_06-42-40_00655",
+   "date": "2025-06-16",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Leidsestraat 2"
+  },
+  "0363100012171697:214": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-06-17_08-04-10_03680",
+   "date": "2025-06-17",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Geldersekade 93"
+  },
+  "0363100012182582:29": {
+   "v": "wall",
+   "conf": 0.8,
+   "pano": "recording_2025-07-03_03-29-47_02944",
+   "date": "2025-07-03",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Kloveniersburgwal 18"
+  },
+  "0363100012182707:189": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "b_20250114_1026_Track08_Sphere_00094",
+   "date": "2025-01-14",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Zeedijk 40"
+  },
+  "0363100012182848:199": {
+   "v": "unreadable",
+   "conf": 0.3,
+   "pano": "recording_2025-07-03_03-29-47_02926",
+   "date": "2025-07-03",
+   "reader": "opus corner-shops 2026-12-26",
+   "note": "live retail bay, side street",
+   "address": "Nieuwmarkt 14"
   }
  }
 }

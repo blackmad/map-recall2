@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "leidseplein-19-21",
+ "pand": "0363100012255075",
+ "brief": "scripts/landmarks/leidseplein-19-21-builder.ts",
+ "signature": [
+  "glass-skin",
+  "folded-canopy",
+  "slanted-top",
+  "white-piers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 231,
+   "lengthM": 30.1,
+   "centre": [
+    4.8832047,
+    52.3637818
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_0954_Track09_Sphere_00086",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-skin",
+     "kind": "other",
+     "where": "skin of clear glass triangles on steel nodes before the pale walls",
+     "approxSizeM": [
+      24,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track09_Sphere_00086",
+     "how": "skin: thin steel joints; the clear panes themselves are left out"
+    },
+    {
+     "id": "folded-canopy",
+     "kind": "other",
+     "where": "folded glass canopy with a row of hanging pyramids over the café floor",
+     "approxSizeM": [
+      30,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track09_Sphere_00086",
+     "how": "canopy"
+    },
+    {
+     "id": "slanted-top",
+     "kind": "other",
+     "where": "top storey that leans back on three sides",
+     "approxSizeM": [
+      23,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track09_Sphere_00086",
+     "how": "hipBoxes levels"
+    },
+    {
+     "id": "white-piers",
+     "kind": "other",
+     "where": "white piers that widen to the top between the café windows",
+     "approxSizeM": [
+      0.48,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track09_Sphere_00086",
+     "how": "street"
+    }
+   ]
+  }
+ ]
+}

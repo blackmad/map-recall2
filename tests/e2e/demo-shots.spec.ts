@@ -1,7 +1,8 @@
 /**
  * Demo shots: drop the rider in front of named buildings and places and save a chase-camera screenshot per spot.
  * Not part of check:canal. Run: PW_PORT=4425 DEMO_OUT=artifacts/demo-20261013 npx playwright test demo-shots --project=desktop
- * Spots come from DEMO_SPOTS (comma-separated names) or default to all.
+ * Spots come from DEMO_SPOTS (comma-separated names, `name*` for a prefix, `all`). It takes pictures and checks nothing, so a
+ * plain run (the nightly checks) only sees that it still works: one spot of each kind, not 141 page loads.
  */
 import { test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -182,13 +183,15 @@ const SPOTS: Spot[] = [
 if (process.env.DEMO_DPR) test.use({ deviceScaleFactor: Number(process.env.DEMO_DPR) });
 
 const OUT = process.env.DEMO_OUT ?? 'artifacts/demo';
-const only = process.env.DEMO_SPOTS?.split(',').filter(Boolean);
+/** The plain view, the low view, and a spot with its own query. */
+const PLAIN_RUN = 'waag,street-oosterkerk,trees-robusta-row-shape';
+const only = (process.env.DEMO_SPOTS || PLAIN_RUN).split(',').filter(Boolean);
 
 const teleport = teleportRider;
 
 for (const spot of SPOTS) {
   // A trailing * matches a prefix (DEMO_SPOTS='easy-houses-*').
-  if (only && !only.some(o => o.endsWith('*') ? spot.name.startsWith(o.slice(0, -1)) : o === spot.name)) continue;
+  if (!only.includes('all') && !only.some(o => o.endsWith('*') ? spot.name.startsWith(o.slice(0, -1)) : o === spot.name)) continue;
   test(`demo shot: ${spot.name}`, async ({ page }) => {
     test.setTimeout(240_000);
     // The iphone project keeps its own viewport (phone frames); every other project shoots 1440 x 900.

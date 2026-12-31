@@ -20,7 +20,8 @@ function game(over: Record<string, unknown> = {}) {
     player: { x: 0, y: 0 }, landmarks: [], bridges: [], canvas: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1440, height: 900 }) }, viewport: { mode: 'full', width: 1440, height: 900 },
     vectorMap: { inspectBuilding: () => host.hit, setActiveLandmark: (l: any) => lit.push(l) },
     hit: { id: PAND, height: 14, lngLat: AT, surface: { lngLat: AT, heightM: 1.5 }, featureTarget: null },
-    _buildingFacts: { lookup: () => [1635, -1, 0], article: () => null, ensureAt: () => Promise.resolve() },
+    _buildingFacts: { lookup: () => [1635, -1, 0], article: () => null, ensureAt: () => Promise.resolve(),
+      address: () => ({ street: 'Nieuwezijds Voorburgwal', text: 'Nieuwezijds Voorburgwal 133' }) },
     _shopTiles: { near: () => (resident ? [{ pand: '0363100012175579', shop: koffie }] : null), ensure: async () => { resident = true; } },
     _teachingGate: () => ({ quizOpen: !!host.quizPromptName, feedbackVisible: false }), _ensureLandmarkImage: () => {},
     _overlay: { store: { setShop: (s: any) => shown.push(s) } }, quizFeedback: '', freeRide: true,
@@ -36,7 +37,7 @@ test('a click on a front opens the shop, lights only its front, and closing take
   const model = card(g);
   assert.equal(model.name, 'Koffie Cultuur');
   assert.deepEqual(model.links.map((l: any) => l.id), ['website', 'maps', 'osm']);
-  assert.match(model.building.text, /1635/);
+  assert.equal(model.building, null, 'a bare year is no story');
   assert.ok(g.lit.at(-1).front);
   g.host._clearLandmarkNotice();
   assert.equal(g.shown.at(-1), null);
@@ -48,7 +49,8 @@ test('a click on the storey above opens the building', () => {
   g.host.hit = { ...g.host.hit, surface: { lngLat: AT, heightM: 7 } };
   g.host._inspectBuildingAt(10, 10);
   assert.equal(g.host._landmarkNotice.shop, undefined);
-  assert.match(g.host._landmarkNotice.name, /1635/);
+  assert.equal(g.host._landmarkNotice.name, 'Nieuwezijds Voorburgwal 133');
+  assert.doesNotMatch(g.host._landmarkNotice.detail, /1635/);
 });
 
 test('the first click waits for the shops: the card turns into the shop when they land, unless it was closed', async () => {

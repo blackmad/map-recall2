@@ -7,6 +7,7 @@ import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {houseShells, isParty, scaleRows} from './canal-ensemble-kit';
 import source from './herengracht-491-505-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Herengracht 491-505, Golden Bend quartet (Rijksmonument 1663, BAG 0363100012168481 + 3 pands).
@@ -46,7 +47,7 @@ type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
 /** Sash: white frame, `cols` lights across, `rows` down, stone sill. */
-const SASH = (cols: number, rows: number, sill: Col | false = C.stone): OpenOpts => ({depth: 0.18, edge: 0.08, bar: 0.045, frame: C.frame, cols, rows, sill});
+const SASH = (cols: number, rows: number, sill: Col | false = C.stone): OpenOpts => ({depth: 0.18, edge: 0.08, bar: 0.045, frame: C.frame, cols, rows, ...slimSash(cols, rows), sill});
 const DOOR = (back: Col, transom?: number): OpenOpts => ({depth: 0.26, edge: 0.08, bar: 0.06, frame: C.frame, back, ...(transom ? {bars: [transom]} : {})});
 const BASE = (back: Col = 'glass'): OpenOpts => ({depth: 0.2, edge: 0.06, bar: 0.04, frame: C.frame, cols: 2, rows: 2, back});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

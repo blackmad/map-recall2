@@ -17,7 +17,6 @@
   "0363100012151042",
   "0363100012142949",
   "0363100012096804",
-  "0363100012085815",
   "0363100012118443",
   "0363100012102496",
   "0363100012096363"
@@ -1984,6 +1983,10 @@
   {
    "pandId": "0363100012147483",
    "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012085815",
+   "reason": "drawn whole by its own model, mercatorplein-10"
   }
  ],
  "areaHalfSizeM": 180,
@@ -2139,19 +2142,6 @@
    "storeys3dbag": 5,
    "builtYear": 1926,
    "uncertainty": []
-  },
-  {
-   "pandId": "0363100012085815",
-   "alongM": 107.8,
-   "widthM": 37.25,
-   "eavesM": 16.76,
-   "roofMaxM": 18.86,
-   "storeys3dbag": 5,
-   "builtYear": 1927,
-   "uncertainty": [
-    "Frontage extended across a native jog of up to 1 m (possible partial front at the default 0.35 m).",
-    "Short native jogs retained; the frontage is not a single planar facade."
-   ]
   },
   {
    "pandId": "0363100012118443",

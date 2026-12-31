@@ -31,9 +31,9 @@ test('the DESTINATION pill centres its caps', async ({ page }) => {
     g.renderer.drawTrack(g.camera, g.track);
     const r = g.renderer.destinationPillRect;
     const k = g.ctx.getTransform().a;
-    // The pill: rows 38..58 of the pin+pill rect, inset from the rounded ends.
-    const x = Math.round((r.x + 12) * k), y = Math.round((r.y + 38) * k);
-    const w = Math.round((r.width - 24) * k), h = Math.round(20 * k);
+    // The pill: rows 40..70 of the pin+pill rect (renderer.js _drawDestination), inset from the rounded ends.
+    const x = Math.round((r.x + 8) * k), y = Math.round((r.y + 40) * k);
+    const w = Math.round((r.width - 16) * k), h = Math.round(30 * k);
     const data = g.ctx.getImageData(x, y, w, h).data;
     const inked: number[] = [];
     for (let row = 0; row < h; row++) {
@@ -63,19 +63,18 @@ test('map labels are under the HUD canvas and kept out of its cards', async ({ p
   await page.waitForTimeout(800);
   const avoid = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
-    const overlay = g.vectorMap._labelOverlay;
+    const labels = g.vectorMap._labels;
     const b = g._recenterBtnBounds, pill = g.renderer.destinationPillRect;
-    if (!overlay || !b || !pill || g.state !== 4) return { ready: false, button: false, pill: false, radar: false };
-    const box = g.canvas.getBoundingClientRect();
-    const origin = overlay.root.getBoundingClientRect();
-    const rects: Array<{ x: number; y: number; width: number; height: number }> = overlay.hudRects(g, origin);
-    const s = box.width / g.viewport.width;
-    const has = (r: { x: number; y: number; width: number; height: number }) => rects.some(q =>
-      Math.abs(q.x - (box.left - origin.left + r.x * s)) < 1 && Math.abs(q.y - (box.top - origin.top + r.y * s)) < 1
-      && Math.abs(q.width - r.width * s) < 1 && Math.abs(q.height - r.height * s) < 1);
+    if (!labels?.taken || !b || !pill || g.state !== 4) return { ready: false, button: false, pill: false, radar: false };
+    // The boxes no name may touch (engine/hudBoxes.ts), in frame px.
+    const frame = g.vectorMap.host.viewport(), sx = frame.width / g.viewport.width, sy = frame.height / g.viewport.height;
+    const boxes: number[][] = labels.taken;
+    const has = (r: { x: number; y: number; width: number; height: number }) => boxes.some(q =>
+      q[0] <= Math.max(0, r.x * sx) && q[1] <= Math.max(0, r.y * sy)
+      && q[2] >= Math.min(frame.width, (r.x + r.width) * sx) && q[3] >= Math.min(frame.height, (r.y + r.height) * sy));
     return { ready: true, button: has({ x: b.x, y: b.y, width: b.w, height: b.h }), pill: has(pill), radar: has(g._hudRects().minimap) };
   });
-  // The plan places no label over any of these (labelPlan drops a box that meets a HUD rect).
+  // The plan places no label over any of these (ownMap/labels.ts `taken`).
   expect(avoid).toEqual({ ready: true, button: true, pill: true, radar: true });
 });
 
@@ -117,7 +116,10 @@ test('the minimap is a heading-up radar centred on the rider', async ({ page }) 
     const rect = g._hudRects().minimap;
     const k = g.ctx.getTransform().a;
     const cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2;
-    // The rider's arrow tip, 6 px above the centre on a heading-up radar.
+    // The rider's arrow tip, 6 px from the centre the way the rider faces: straight up on a heading-up radar, up to 45
+    // degrees aside where a phone looks aside.
+    const facing = g.player.angle - view.rotation + Math.PI / 2;
+    const ahead = (d: number) => px(cx + d * Math.sin(facing), cy - d * Math.cos(facing));
     const px = (x: number, y: number) => Array.from(g.ctx.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data);
     // Count map ink in the radar: water or streets, not just land.
     const d = g.ctx.getImageData(Math.round(rect.x * k), Math.round(rect.y * k), Math.round(rect.width * k), Math.round(rect.height * k)).data;
@@ -130,15 +132,18 @@ test('the minimap is a heading-up radar centred on the rider', async ({ page }) 
       square: rect.width === rect.height,
       rotation: view?.rotation, cameraRotation: g.camera.rotation,
       atMatches: !!view,
-      tip: px(cx, cy - 6), tail: px(cx, cy + 9),
+      tip: ahead(6), tail: ahead(-9),
       water, street,
+      // A phone's view from above looks up to 45 degrees aside of the way ahead (engine/aboveView.ts), and the radar turns with it.
+      aside: g.camera.turnsItself ? g.vectorMap.aboveOffDeg : 0,
       heading: Math.atan2(Math.sin(g.player.angle - view.rotation + Math.PI / 2), Math.cos(g.player.angle - view.rotation + Math.PI / 2)),
     };
   });
   expect(probe.square).toBe(true);
   expect(probe.rotation).toBeCloseTo(probe.cameraRotation, 5);
   // Heading-up: in chase view the arrow points (nearly) straight up.
-  expect(Math.abs(probe.heading)).toBeLessThan(0.35);
+  expect(Math.abs(probe.aside), 'how far aside a phone looks').toBeLessThan(46);
+  expect(Math.abs(probe.heading + probe.aside * Math.PI / 180)).toBeLessThan(0.35);
   expect(probe.tip[0] + probe.tip[1] + probe.tip[2], `tip ${probe.tip}`).toBeLessThan(250);
   expect(probe.street + probe.water, 'streets or water drawn').toBeGreaterThan(150);
 

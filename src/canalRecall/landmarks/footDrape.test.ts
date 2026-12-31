@@ -65,3 +65,29 @@ test('a street chunk whose pands got their own vertices keeps measuring the righ
   remapFoot(g, [0, 1, 2, 3, 1]);
   assert.deepEqual([...g.userData.foot.low], [1, 3, 4]);
 });
+
+test('prepareFootSteps matches prepareFoot across identity and transformed meshes', async () => {
+  const { prepareFootSteps } = await import('./footDrape.ts');
+  const build = () => {
+    const root = model([['brick', -1, 10], ['slate', 9, 1]]);
+    const wing = model([['brick', -1, 6]]).children[0] as THREE.Mesh;
+    wing.position.set(6, 0.5, 2);
+    wing.rotation.y = Math.PI / 4;
+    root.add(wing);
+    return root;
+  };
+  const whole = build(), sliced = build();
+  assert.equal(prepareFoot(THREE, whole)?.foot, true);
+  const queue: Array<() => any> = [...prepareFootSteps(THREE, sliced)];
+  assert.ok(queue.length >= 3, `expected sliced steps, got ${queue.length}`);
+  while (queue.length) {
+    const more = queue.shift()!();
+    if (Array.isArray(more)) queue.unshift(...more);
+  }
+  assert.equal(sliced.userData.brickFoot, true);
+  for (let i = 0; i < whole.children.length; i++) {
+    const ga = (whole.children[i] as THREE.Mesh).geometry, gb = (sliced.children[i] as THREE.Mesh).geometry;
+    assert.deepEqual(ga.getAttribute('foot')?.array, gb.getAttribute('foot')?.array, `child ${i} foot`);
+    assert.deepEqual(ga.userData.foot?.low, gb.userData.foot?.low, `child ${i} low`);
+  }
+});

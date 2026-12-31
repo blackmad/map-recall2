@@ -74,14 +74,15 @@ import type { ChunkHostOpeningConfig } from './hostWallOpenings.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from './streetFacadeRendering.js';
 import { buildingMercatorFromLocal } from './buildingProjectionScale.js';
 import { createFacadeDepthMaterial, createLitFacadeMaterial } from './rendererShared/litFacadeMaterial.js';
-import { HIDDEN, HIGHLIGHT_GLSL, attachHighlightPasses, detachHighlightPasses, footprintCentroid, highlightDefines, highlightRecipe, mPerDegLng, DESATURATE_RADIUS_M, type HighlightFocus, type LngLat } from './look/highlight.js';
+import { HIDDEN, HIGHLIGHT_GLSL, attachHighlightPasses, detachHighlightPasses, footprintCentroid, highlightDefines, highlightRecipe, mPerDegLng, warmHighlightPasses, DESATURATE_RADIUS_M, type HighlightFocus, type LngLat } from './look/highlight.js';
 import { paintAtlasInWorker } from './look/atlasPaint.js';
 import { ROOF_LAYER_COUNT, RESTORE_TEXTURE_SLICE_MS, TEXTURE_SLICE_MS, calmBayLayers, lookAtlasLayers, paintCrispLetterPages, paintLookArrays, type LookAtlasArrays } from './look/paintLookAtlas.js';
 import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } from './look/crispLetters.js';
 import { loadLookAtlas, lookAtlasStamp, readCachedLookAtlas, storeCachedLookAtlas } from './look/lookAtlas.js';
 import { SwapSlots, clearSlot, paintSlot } from './swapComplement.js';
 import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
-import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled } from './coarseSplit.js';
+import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled, tileBoxOf } from './coarseSplit.js';
+import { isAerialView } from './rendererShared/aerialView.js';
 import { shellLayerHash } from './world/shellLayers.js';
 import type { BakedEntry } from './engine/bakedCoarse.js';
 import { shopRoomLayers } from './look/shopRoomAtlas.js';
@@ -96,7 +97,8 @@ import { FacadeRecordTexture } from './look/facadeRecordTexture.js';
 import { shaderFacadesEnabled } from './look/facadeShader.js';
 import type { FacadeRecordSet } from './world/facadeStreams.js';
 import { boundingSphereOf, computeBoundingSphereFast, fastBoundsFlag } from './geometryBounds.js';
-import { cutMesh, disposeTiles, growTileSpheres } from './rendererShared/tiledGeometry.js';
+import { alignedAttribute } from './rendererShared/alignedAttribute.js';
+import { cutMesh, disposeTiles, growTileSpheres, tileDrawFlag } from './rendererShared/tiledGeometry.js';
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
@@ -120,12 +122,11 @@ import { worldCameraOf } from './engine/worldCameraOf.js';
 import type { WorldCamera } from './engine/worldViewApi.js';
 import { packMask } from './look/maskPacking.js';
 import { BaseRefreshSlicer, lngLatDistanceM, type SliceItem } from './rendererShared/baseRefreshBudget.js';
-import { cellDebugMode, farWindowsEnabled, windowSdfBandEnabled, windowSdfEnabled, WINDOW_SDF_LOD_BIAS } from './look/windowSdf.js';
+import { cellDebugMode, farWindowsEnabled, windowSdfBandEnabled, windowInsetOn, windowSdfEnabled, WINDOW_SDF_LOD_BIAS } from './look/windowSdf.js';
 import { arrayMips, arrayRolloffMips, cellLodBiasFlag, cellTierBandFlag, cellTierFromBand, cellMipOptions, cellMipsEnabled, cellRolloffEnabled, cellRolloffOptions, debugLevels, layerDigitRgb, LEVEL_DEBUG_RGB, type CellRolloffOptions, type RolloffArrayLevels } from './look/cellMips.js';
 import { canCompress, compressPair, compressWorkerUrl, texCompressEnabled } from './look/atlasCompress.js';
 import { uploadArrayMips, type ArrayMipUploadResult } from './look/arrayMipUpload.js';
 import { AtlasAerialSwitch, atlasAerialEnabled, atlasAerialMeasureOnly, chunkLodEstimate, focalPxOf } from './look/atlasAerial.js';
-import { isAerialView } from './rendererShared/aerialView.js';
 import { hitchBegin, hitchEnd } from './engine/hitchRecorder.js';
 import { loadSliceOn } from './engine/loadSlice.js';
 
@@ -135,6 +136,7 @@ function pageFlag(name: string): string | null {
 }
 /** `?keepVerts=1`: chunk vertex arrays stay on the CPU after upload (tests/e2e/plot-true.spec.ts reads them). */
 const KEEP_VERTS = pageFlag('keepVerts') === '1';
+const KEEP_WHOLE_INDEX = pageFlag('wholeIndex') === '1';
 import { createWindowTableTexture, layerWindowRects, windowTableData } from './look/windowTable.js';
 
 type BuildOptions = { surveyedEnvelopeData: EnvelopeTransport["envelopes"]; surveyedEnvelopeRevision: string; look: BuildingLook; streets?: Float32Array; profiles: readonly StreetAppearanceProfile[]; contextFeatures?: readonly Feature[]; appearanceRevision: string; hostOpenings: readonly ChunkHostOpeningConfig[]; hostOpeningRevision: string };
@@ -441,7 +443,7 @@ export type FarShellHostView = { THREE: any; scene: any; material: any; look: st
  */
 export interface BakedCoarseGate { plan(cells: ReadonlySet<string>): void; covers(cell: string): boolean; /** What plan(cells) would cover, planning nothing (BakedCoarse.previewCovers). */ previewCovers?(cells: ReadonlySet<string>): (cell: string) => boolean; drawn(cell: string): boolean; /** Covered, not drawn, release on (BakedCoarse.holdsFar, lane R4-K). */ holdsFar?(cell: string): boolean; /** The GL context was lost: the meshes' CPU arrays are gone, fetch again. */ contextLost?(): void }
 /** What the baked coarse tier reads off the facade layer (ThreeBuildings.bakedCoarseHost). */
-export type BakedCoarseHostView = { THREE: any; scene: any; material: any; look: string; layerHash: string; fadeMaterial(value: number, source?: any): any | null; /** F1 (#380): a cell's record material (BakedCoarseHost.recordMaterial). */ recordMaterial(key: string, records: FacadeRecordSet, wallUnit: number): any | null; freeRecords(key: string): void; swapSlots(): boolean; attach(entry: BakedEntry & { applied?: Map<string, number> }): void; detach(entry: BakedEntry): void; groundBase(id: string): number | null | undefined; /** Lane F4: the relief the wall feet drape to, or null. */ groundFoot(): HeightFn | null; /** Changes when a groundBase that was undefined may become known: the feature list's identity. */ baseToken(): unknown; regroup(): void; setGate(gate: BakedCoarseGate | null): void; /** Per drawn frame (the dissolves), from the render, not the game's sync. */ setFrame(fn: (() => void) | null): void };
+export type BakedCoarseHostView = { THREE: any; scene: any; material: any; look: string; layerHash: string; fadeMaterial(value: number, source?: any): any | null; /** F1 (#380): a cell's record material (BakedCoarseHost.recordMaterial). */ recordMaterial(key: string, records: FacadeRecordSet, wallUnit: number): any | null; freeRecords(key: string): void; attach(entry: BakedEntry & { applied?: Map<string, number> }): void; detach(entry: BakedEntry): void; groundBase(id: string): number | null | undefined; /** Lane F4: the relief the wall feet drape to, or null. */ groundFoot(): HeightFn | null; /** Changes when a groundBase that was undefined may become known: the feature list's identity. */ baseToken(): unknown; regroup(): void; setGate(gate: BakedCoarseGate | null): void; /** Per drawn frame (the dissolves), from the render, not the game's sync. */ setFrame(fn: (() => void) | null): void };
 const BOAT_PREFIX = 'boats:';
 /** A near-tier boat chunk (houseboatTiers.ts) is a boat chunk too: water level, no ground lift, no context. */
 const isNearBoatKey = (key: string): boolean => key.startsWith(BOAT_NEAR_PREFIX);
@@ -461,9 +463,13 @@ const plannedTiles = new WeakMap<Chunk, { n: number; plan: PlannedTile[] | null 
 const KIT_HIDE_SET: ReadonlySet<string> = new Set(KIT_HIDE_IDS);
 
 
-/** `?crispLetters` (look/crispLetters.ts): the page's one set of 512 px lettering arrays (undefined: not painted yet). */
+/**
+ * `?crispLetters` (look/crispLetters.ts): one set of 512 px lettering arrays per renderer (undefined: not painted yet).
+ * Per renderer, not per page: their CPU copy goes after the upload, so the renderer a lost context leaves behind takes
+ * them with it, and the next one paints its own.
+ */
 type CrispLetterTextures = { colour: any; mask: any; map: readonly number[] };
-const crispLetters: { textures?: CrispLetterTextures | null; pending?: Promise<void> } = {};
+const crispLettersOf = new WeakMap<object, { textures?: CrispLetterTextures | null; pending?: Promise<void> }>();
 
 /** What stays after upload: counts only, never the typed arrays. */
 type ChunkInfo = { buildingCount: number; wallCount: number; quadCount: number; vertexCount: number; bytes: number };
@@ -610,12 +616,26 @@ export class ThreeBuildings {
   hurryAtlas(): void {
     if (!this.ready) this.atlasSliceMs = RESTORE_TEXTURE_SLICE_MS;
     // Installs, one budgeted drain per animation frame, also go on timers while the hold waits: frames came 0.3-0.9 s
-    // apart behind the loading screen. Back to frames once nothing is left to install.
+    // apart behind the loading screen. Back to frames once nothing is left to install (or once the settle hold stops
+    // polling hurryAtlas and the loading screen uncovers, so distant pending tiles never hold hurried mode for the ride).
     if (this.coverageRegroup) this.stepCoverage(Infinity);
     if (this.regroupJob) this.stepRegroup(Infinity);
-    if (this.staged.length || this.pending.length || this.inflight.size) this.installHurried = true;
+    if (this.staged.length || this.pending.length || this.inflight.size) {
+      this.installHurried = true;
+      this.hurryUntil = performance.now() + 300;
+    }
   }
   private installHurried = false;
+  private hurryUntil = 0;
+  private readonly hurryLeaseOn = !/[?&]hurryLease=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+  private hurriedNow(): boolean {
+    if (!this.installHurried) return false;
+    if (this.hurryLeaseOn && performance.now() > this.hurryUntil && !uploadCoordinator().hurried()) {
+      this.installHurried = false;
+      return false;
+    }
+    return true;
+  }
   /** Where the facade atlas came from (look/lookAtlas.ts): the pre-painted extract, or why it was painted. */
   atlasSource: { reason: string; ms: number; file: string; paintMs?: number } | null = null;
   private lookToken = 0;
@@ -635,6 +655,15 @@ export class ThreeBuildings {
   private hostWallOpenings: readonly ChunkHostOpeningConfig[] = [];
   private hostWallOpeningsRevision = '[]';
   private boatTiles = new Map<string, Houseboat[]>();
+  private readonly offscreenShapesKept = (() => {
+    try {
+      if (new URLSearchParams(typeof location !== 'undefined' ? location.search : '').get('offscreenBuildingShapes') === '1') return true;
+      return !(typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)')?.matches);
+    } catch { return true; }
+  })();
+  private readonly boatZoom = this.offscreenShapesKept ? TILE_ZOOM : 16;
+  private lastConeBearing: number | null = null;
+  private lastConeAerial: boolean | null = null;
   private boatIds: ReadonlySet<string> = new Set();
   private boats: readonly Houseboat[] = [];
   private waterLevel = 0;
@@ -743,10 +772,12 @@ export class ThreeBuildings {
 
   /** `?crispLetters=1|2`: paint the lettering pages at 512 px once (crispLetters.ts) and bind them to every chunk material. */
   private bindCrispLetters(): void {
-    const level = crispLettersLevel();
-    if (!level) return;
+    const level = crispLettersLevel(), renderer = this.renderer;
+    if (!level || !renderer) return;
+    const crispLetters = crispLettersOf.get(renderer) ?? {};
+    crispLettersOf.set(renderer, crispLetters);
     const bind = (t: CrispLetterTextures | null) => {
-      if (!t) return;
+      if (!t || this.renderer !== renderer) return;
       for (const m of this.materials.values()) if (m?.uniforms?.letterCells) { m.uniforms.letterCells.value = t.colour; m.uniforms.letterMasks.value = t.mask; m.uniforms.letterMap.value = [...t.map]; }
     };
     if (crispLetters.textures !== undefined) { bind(crispLetters.textures); return; }
@@ -758,7 +789,7 @@ export class ThreeBuildings {
       // What it costs (GPU, full mips): read by the memory A/B (`__canalRecallCrispLetterMB`).
       (globalThis as Record<string, unknown>).__canalRecallCrispLetterMB = crispLetterBytes(crispPageCount(map), a.size, 1) / 1048576;
       bind(crispLetters.textures); this.map.triggerRepaint();
-      if (texCompressEnabled() && canCompress(this.renderer)) void compressPair(THREE, COMPRESS_WORKER_URL, t, twins => {
+      if (texCompressEnabled() && canCompress(renderer)) void compressPair(THREE, COMPRESS_WORKER_URL, t, twins => {
         crispLetters.textures = { ...twins, map };
         bind(crispLetters.textures); t.colour.dispose(); t.mask.dispose(); this.map.triggerRepaint();
       });
@@ -1258,7 +1289,7 @@ export class ThreeBuildings {
    * the tiles whose cells changed are grouped ahead `REGROUP_SLICE_MS` a frame first, then setFeatures groups from them.
    */
   private regroupCoverage(): void {
-    if (!this.regroupSliced || !this.tilesPublish || !segmentsOf(this.lastFeatures) || this.installHurried) { this.setFeatures(this.lastFeatures); return; }
+    if (!this.regroupSliced || !this.tilesPublish || !segmentsOf(this.lastFeatures) || this.hurriedNow()) { this.setFeatures(this.lastFeatures); return; }
     this.coverageRegroup = 'ahead';
     this.previewFor = null; // the plan already ran: group ahead against what it covers now
     this.scheduleRegroup();
@@ -1316,6 +1347,13 @@ export class ThreeBuildings {
    */
   private regroupJob: { diffs: [readonly Feature[], readonly Feature[]][]; changes: [number, number, number, number][] | null; entries: [string, Feature[]][]; i: number; contexts: Map<string, Feature[]> } | null = null;
   private regroupScheduled = false;
+  private readonly fastDetailRegroup: boolean = (() => {
+    try {
+      const g = globalThis as { __canalRecallFastDetailRegroup?: boolean; location?: { search?: string } };
+      if (g.__canalRecallFastDetailRegroup === false) return false;
+      return new URLSearchParams(g.location?.search ?? '').get('fastDetailRegroup') !== '0';
+    } catch { return true; }
+  })();
   private setFeaturesNow(features: readonly Feature[]): void {
     const t0 = performance.now();
     this.coverageRegroup = null;
@@ -1361,21 +1399,43 @@ export class ThreeBuildings {
       // Houseboats ride along with the resident building tiles, one chunk per tile.
       if (this.boatTiles.size) for (const feature of features) { const g = this.groupOf(feature); if (g.tile !== null && this.boatTiles.has(g.tile)) groups.set(BOAT_PREFIX + g.tile, NO_SOURCE); }
     }
-    // Always keep houseboat chunks in the rider's z14 neighbourhood (3x3) even when a waterfront/canal tile carries no resident building features.
-    if (this.boatTiles.size && this.rider) {
-      for (const tile of nearbyBoatTiles(this.boatTiles, this.rider, 1)) groups.set(BOAT_PREFIX + tile, NO_SOURCE);
+    // Always keep houseboat chunks in the rider's neighbourhood even when a waterfront/canal tile carries no resident building features.
+    if (this.boatTiles.size) {
+      const boatCentre = this.rider ?? (() => { try { const c = this.view.center(); return [c.lng, c.lat] as [number, number]; } catch { return null; } })();
+      if (boatCentre) {
+        for (const tile of nearbyBoatTiles(this.boatTiles, boatCentre, this.boatZoom === 16 ? 2 : 1, this.boatZoom)) groups.set(BOAT_PREFIX + tile, NO_SOURCE);
+      }
     }
     // The near boat tier (houseboatTiers.ts): z18 tiles within 60 m of the rider build their boats' richer mesh.
     for (const tile of this.nearBoatKeys) groups.set(BOAT_NEAR_PREFIX + tile, NO_SOURCE);
     // The near-room tier (nearRooms.ts): a shop of a detailed tile whose z18 tile is near the rider also builds its room
     // there. Derived from the near lists after either grouping path (the segmented grouper's maps are its cache: copied).
     if (this.roomTiles.size || this.cellRoomTiles.size) groups = this.roomGrouper.group(groups, this.roomTiles, this.cellRoomTiles, roomKitOn() ? this.roomWaits : null);
+    this.filterOffscreenGroups(groups);
     const t2 = performance.now();
     this.lastFeatures = features;
     this.sourceGroups = groups;
     this.coarseIndex.clear();
     for (const key of groups.keys()) if (key.startsWith(COARSE_PREFIX)) this.coarseIndex.add(key);
-    for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (!groups.has(key)) { this.dropChunk(key, true); this.inflight.delete(key); this.inflightOptions.delete(key); this.gens.set(key, (this.gens.get(key) ?? 0) + 1); }
+    let droppedAny = false, droppedNear = false, droppedNearBoat = false, droppedRoom = false;
+    for (const key of [...this.chunks.keys(), ...this.inflight.keys()]) if (!groups.has(key)) {
+      if (this.chunks.has(key)) {
+        droppedAny = true;
+        if (key.startsWith('near:')) droppedNear = true;
+        if (isNearBoatKey(key)) droppedNearBoat = true;
+        if (isRoomKey(key)) droppedRoom = true;
+      }
+      this.dropChunk(key, true, false, this.fastDetailRegroup);
+      this.inflight.delete(key);
+      this.inflightOptions.delete(key);
+      this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
+    }
+    if (this.fastDetailRegroup && droppedAny) {
+      this.refreshSurveyedRoofOwnership();
+      if (droppedNear) this.refreshDetailOwnership();
+      if (droppedNearBoat) this.refreshNearBoatOwnership();
+      if (droppedRoom) this.refreshRoomPanes();
+    }
     for(const key of this.contextGroups.keys()) if(!groups.has(key)) this.contextGroups.delete(key);
     const regrouped = this.grouper?.lastRegrouped ?? 0;
     let cold = 0;
@@ -1391,7 +1451,7 @@ export class ThreeBuildings {
       this.regroupJob = { diffs, changes: null, entries: changed.concat(rest), i: 0, contexts: new Map() };
       const t3 = performance.now();
       this.noteRegroup(t0, { diff: t1 - t0, group: t2 - t1, commit: t3 - t2 }, groups.size, regrouped, true, segments ? { ...this.grouper?.lastPhases, cold, tiles: segments.length } : undefined);
-      if (this.installHurried) this.stepRegroup(Infinity, false); else this.scheduleRegroup();
+      if (this.hurriedNow()) this.stepRegroup(Infinity, false); else this.scheduleRegroup();
       return;
     }
     const t3 = performance.now();
@@ -1421,12 +1481,14 @@ export class ThreeBuildings {
   private scheduleRegroup(): void {
     if (this.regroupScheduled) return;
     this.regroupScheduled = true;
+    const hurried = this.hurriedNow();
     const run = () => {
       this.regroupScheduled = false;
-      const budget = this.installHurried ? Infinity : REGROUP_SLICE_MS;
-      if (this.coverageRegroup) this.stepCoverage(budget); else if (this.regroupJob) this.stepRegroup(budget);
+      const budget = this.hurriedNow() ? Infinity : REGROUP_SLICE_MS;
+      if (this.coverageRegroup) this.stepCoverage(budget);
+      else if (this.regroupJob) this.stepRegroup(budget);
     };
-    if (this.installHurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
+    if (hurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
   }
   /** One slice of the regroup job (`budgetMs` Infinity: to the end). */
   private stepRegroup(budgetMs: number, mark = true): void {
@@ -1573,17 +1635,14 @@ export class ThreeBuildings {
       fadeMaterial: (value: number, source?: any) => fadeClone(source ?? material, value),
       recordMaterial: (key: string, records: FacadeRecordSet, wallUnit: number) => this.recordMaterialFor(key, records, wallUnit),
       freeRecords: (key: string) => this.facadeRecords?.free(key),
-      swapSlots: () => this.complement,
       attach: entry => {
         this.bakedEntries.set(entry.key, entry);
         entry.mesh.visible = this.visible;
         if (this.lit) { entry.mesh.receiveShadow = true; entry.mesh.customDepthMaterial = this.depthMaterial; }
         this.applyHidden(entry, null);
-        const slots = entry.mesh.geometry.getAttribute('swapSlot');
-        if (slots?.array) {
-          let touched = false;
-          for (const [slot, ids] of this.swapSlots.active()) if (paintSlot(slots.array, entry.ranges, ids, slot)) { touched = true; if (this.swapSlots.isEverywhere(slot)) this.noteYieldPaint(slot, slots, entry.ranges); }
-          if (touched) slots.needsUpdate = true;
+        if (this.complement) for (const [slot, ids] of this.swapSlots.active()) {
+          const slots = this.paintSwap(entry, ids, slot);
+          if (slots && this.swapSlots.isEverywhere(slot)) this.noteYieldPaint(slot, slots, entry.ranges);
         }
         if (this.firstShellTime === null) this.firstShellTime = performance.now();
         this.map.triggerRepaint();
@@ -1681,7 +1740,7 @@ export class ThreeBuildings {
       if (!this.hostWallOpenings.some(c => c.hostIdentity === config.hostIdentity)) return false;
       let resident = false;
       for (const [key, source] of this.sourceGroups) {
-        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key) || !source.some(f => String(f.properties.id) === config.hostIdentity)) continue;
+        if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key) || !this.idsIn(source).has(config.hostIdentity)) continue;
         resident = true;
         const entry = this.chunks.get(key);
         if (!entry?.mesh || entry.mesh.userData.hostOpeningRevision !== this.openingRevision(key, source)
@@ -1692,9 +1751,16 @@ export class ThreeBuildings {
     return true;
   }
 
+  /** The building ids of a chunk's list, read once a list: whether a model may show is asked every frame. */
+  private readonly sourceIds = new WeakMap<readonly Feature[], Set<string>>();
+  private idsIn(source: readonly Feature[]): Set<string> {
+    let ids = this.sourceIds.get(source);
+    if (!ids) this.sourceIds.set(source, ids = new Set(source.map(f => String(f.properties.id))));
+    return ids;
+  }
   private openingsFor(key: string, source: readonly Feature[], configs = this.hostWallOpenings): readonly ChunkHostOpeningConfig[] {
     if (isKitKey(key) || key.startsWith(BOAT_PREFIX) || key.startsWith(EXTRAS_PREFIX) || isRoomKey(key)) return [];
-    const ids = new Set(source.map(f => String(f.properties.id)));
+    const ids = this.idsIn(source);
     // Reveals belong to this chunk's atlas: the layer comes from the kit layers, never from the declarative config.
     const revealLayer = this.kitLayers().flat;
     return configs.filter(c => ids.has(c.hostIdentity)).map(c => ({ ...c, revealLayer }))
@@ -1773,7 +1839,33 @@ export class ThreeBuildings {
   }
 
   setHidden(reason: string, ids: Iterable<string | number>): void {
-    this.hiddenBy.set(reason, new Set([...ids].map(String)));
+    const nextReason = new Set<string>();
+    for (const id of ids) nextReason.add(String(id));
+    if (this.fastDetailRegroup) {
+      const prevReason = this.hiddenBy.get(reason);
+      this.hiddenBy.set(reason, nextReason);
+      const changed = new Set<string>();
+      for (const id of nextReason) {
+        if (!this.hidden.has(id)) { this.hidden.add(id); changed.add(id); }
+      }
+      if (prevReason) {
+        for (const id of prevReason) {
+          if (nextReason.has(id)) continue;
+          let kept = false;
+          for (const [r, set] of this.hiddenBy) { if (r !== reason && set.has(id)) { kept = true; break; } }
+          if (!kept && this.hidden.delete(id)) changed.add(id);
+        }
+      }
+      if (!changed.size) return;
+      let litChanged = false;
+      if (this.highlighted.size) for (const id of this.highlighted) if (changed.has(id)) { litChanged = true; break; }
+      for (const entry of this.chunks.values()) { this.applyHidden(entry, changed); if (litChanged) this.applyPasses(entry); }
+      for (const out of this.outgoing.values()) this.applyHidden(out, changed);
+      for (const entry of this.bakedEntries.values()) this.applyHidden(entry, changed);
+      this.map.triggerRepaint();
+      return;
+    }
+    this.hiddenBy.set(reason, nextReason);
     const next = new Set<string>();
     for (const set of this.hiddenBy.values()) for (const id of set) next.add(id);
     const changed = new Set<string>([...next, ...this.hidden].filter(id => next.has(id) !== this.hidden.has(id)));
@@ -1876,8 +1968,8 @@ export class ThreeBuildings {
         if (bakedDrawn) return true;
         if (cell !== undefined && gate?.holdsFar?.(cell)) return farPartHidden({ bakedDrawn, bakedHolds: true, coarseTile: false, nearTile: false, nearCell: this.nearDrawnIn(tile, cell) });
         // Split shells (coarseSplit.ts): the part's own cell shell, so a tile half built still shows the rest of its far prisms.
-        if (this.coarseSplit && cell !== undefined) { const key = coarseKey(tile, cell, true); return (!!this.chunks.get(key)?.mesh && !this.fading.has(key)) || this.nearDrawnIn(tile); }
-        return this.coarseMeshIn(tile, true) || this.nearDrawnIn(tile);
+        if (this.coarseSplit && cell !== undefined) { const key = coarseKey(tile, cell, true); return this.offscreenCulledCoarse.has(key) || (!!this.chunks.get(key)?.mesh && !this.fading.has(key)) || this.nearDrawnIn(tile); }
+        return (!this.coarseSplit && this.offscreenCulledCoarseTiles.has(tile)) || this.coarseMeshIn(tile, true) || this.nearDrawnIn(tile);
       },
       nearInCell: (cell: string) => { this.nearDrawnIn(''); return this.nearCells.has(cell); },
     };
@@ -1972,6 +2064,13 @@ export class ThreeBuildings {
     return buildSpecialKits(source, look, this.kitLayers(look));
   }
 
+  /** Reset look-ahead velocity and lingering tiles across a spawn/aim teleport or camera handover. */
+  resetDetailAim(): void {
+    this.motion.reset();
+    this.detailBlockState = null;
+    this.detailEvalAt = null;
+  }
+
   /**
    * Detail follows the rider; touch devices use a smaller z17 neighbourhood.
    * Cheap to call every frame; regroups only when that block changes.
@@ -1980,6 +2079,14 @@ export class ThreeBuildings {
     const on = this.lookAheadOn ??= lookAheadEnabled();
     this.rider = [lng, lat];
     if (on) this.motion.update(lng, lat, performance.now());
+    if (this.fastDetailRegroup && this.detailEvalAt && this.detailEvalRing === this.detailRingM && this.detailEvalBoatNear === this.boatNearTiles.size && !this.roomWaitsChanged) {
+      const kx = 111_320 * Math.cos(lat * Math.PI / 180), ky = 110_540;
+      const dx = (lng - this.detailEvalAt[0]) * kx, dy = (lat - this.detailEvalAt[1]) * ky;
+      if (dx * dx + dy * dy < 2.25) return;
+    }
+    this.detailEvalAt = [lng, lat];
+    this.detailEvalRing = this.detailRingM;
+    this.detailEvalBoatNear = this.boatNearTiles.size;
     // Look-ahead (default): the block leads the rider, flips sides with hysteresis and lets tiles it leaves linger
     // (detailRing.ts); `?lookAhead=0` is the old rider-centred block with a hard midline.
     const touch = this.detailZoom >= 17;
@@ -2013,6 +2120,9 @@ export class ThreeBuildings {
     try { this.setFeaturesNow(this.lastFeatures); } finally { hitchEnd('detail-regroup'); }
   }
   private rider: [number, number] | null = null;
+  private detailEvalAt: [number, number] | null = null;
+  private detailEvalRing: number | null = null;
+  private detailEvalBoatNear = -1;
   /** The near-room tier: z18 tiles whose shops build a `rooms:` chunk (nearRooms.ts nearRoomTiles). */
   private roomTiles = new Set<string>();
   /** The cell-room tier: z20 tiles whose stores build a `cellrooms:` chunk (shopCellRooms.ts nearCellRoomTiles). */
@@ -2043,6 +2153,7 @@ export class ThreeBuildings {
   setRoute(coords: readonly (readonly [number, number])[] | null): void {
     this.route = coords && coords.length > 1 ? coords.map(c => [c[0], c[1]] as [number, number]) : null;
     this.routeCursor.index = -1;
+    this.detailEvalAt = null;
   }
   private lookAheadOn: boolean | undefined;
   private detailBlockState: DetailBlock | null = null;
@@ -2079,7 +2190,7 @@ export class ThreeBuildings {
     else if (key.startsWith(ROOMS_PREFIX)) { zoom = ROOM_TILE_ZOOM; tile = key.slice(ROOMS_PREFIX.length); extra = roomFirstOn() ? ROOM_RANK_M : ROOM_RANK_OLD_M; }
     else if (key.startsWith(CELL_ROOMS_PREFIX)) { zoom = CELL_ROOM_TILE_ZOOM; tile = key.slice(CELL_ROOMS_PREFIX.length); extra = roomFirstOn() ? ROOM_RANK_M : ROOM_RANK_OLD_M; }
     else if (isNearBoatKey(key)) { zoom = NEAR_BOAT_ZOOM; tile = key.slice(BOAT_NEAR_PREFIX.length); extra = 20; }
-    else if (key.startsWith(BOAT_PREFIX)) { tile = key.slice(BOAT_PREFIX.length); extra = 30; }
+    else if (key.startsWith(BOAT_PREFIX)) { zoom = this.boatZoom; tile = key.slice(BOAT_PREFIX.length); extra = 30; }
     else return 0;
     if (!box) {
       const [x, y] = tile.split('/').map(Number);
@@ -2149,7 +2260,7 @@ export class ThreeBuildings {
   /** OSM houseboat footprints (Amsterdam extract); drawn by the houseboat generator in the resident tiles. */
   setHouseboats(boats: readonly Houseboat[]): void {
     this.boats = boats;
-    this.boatTiles = houseboatsByTile(boats);
+    this.boatTiles = houseboatsByTile(boats, this.boatZoom);
     this.boatNearTiles = nearBoatsOn() && houseboatPartsOn() ? houseboatsByTile(boats, NEAR_BOAT_ZOOM) : new Map();
     this.nearBoatKeys = new Set();
     this.boatIds = new Set(boats.map(b => b.id));
@@ -2532,8 +2643,9 @@ export class ThreeBuildings {
   private scheduleStage(): void {
     if (this.stageScheduled || !this.staged.length) return;
     this.stageScheduled = true;
+    const hurried = this.hurriedNow();
     const run = () => { this.stageScheduled = false; this.drainStaged(); if (!this.staged.length && !this.pending.length && !this.inflight.size) this.installHurried = false; };
-    if (this.installHurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
+    if (hurried || typeof requestAnimationFrame !== 'function') setTimeout(run, 0); else requestAnimationFrame(run);
   }
 
   private readonly uploadBudget = new FrameBudget(INSTALL_BUDGET_MS, installBudgetBytes());
@@ -2560,7 +2672,7 @@ export class ThreeBuildings {
       // Installs per frame within the local + shared cross-layer GPU upload budget.
       const bytes = chunkBytes(job.chunk);
       if (!this.uploadBudget.take(bytes)) break;
-      if (!uploadCoordinator().tryConsume(bytes, this.installHurried)) break;
+      if (!uploadCoordinator().tryConsume(bytes, this.hurriedNow())) break;
       this.staged.shift();
       hitchBegin(); this.install(job.key, job.source, job.chunk, job.ms, job.options, job.boundParentIds, lift); hitchEnd('chunk-install', bytes, job.key);
       if (performance.now() > deadline) break;
@@ -2611,39 +2723,21 @@ export class ThreeBuildings {
     const recordKey = record ? `${key}#${++this.recordSerial}` : '';
     const recordMaterial = record ? this.recordMaterialFor(recordKey, record.records, 1) : null;
     if (record && recordMaterial) {
-      geometry.setAttribute('wall', release(new THREE.BufferAttribute(record.walls, 3, false)));
-      geometry.setAttribute('rec', release(new THREE.BufferAttribute(record.recs, 1, false)));
-      geometry.setAttribute('wallKind', release(new THREE.BufferAttribute(record.wallKinds, 1, false)));
+      geometry.setAttribute('wall', alignedAttribute(THREE, record.walls, 3, false, !KEEP_VERTS));
+      geometry.setAttribute('rec', alignedAttribute(THREE, record.recs, 1, false, !KEEP_VERTS));
+      geometry.setAttribute('wallKind', alignedAttribute(THREE, record.wallKinds, 1, false, !KEEP_VERTS));
     } else {
       // A building still waiting for its relief keeps its uv copy with its positions: its feet's v follows the drape.
       const uvAttribute = new THREE.BufferAttribute(chunk.uvs, 2);
       geometry.setAttribute('uv', lift?.pending.size ? uvAttribute : release(uvAttribute));
-      geometry.setAttribute('layer', release(new THREE.BufferAttribute(chunk.layers, 1, false)));
+      geometry.setAttribute('layer', alignedAttribute(THREE, chunk.layers, 1, false, !KEEP_VERTS));
       geometry.setAttribute('tint', release(new THREE.BufferAttribute(chunk.tints, 4, true)));
       geometry.setAttribute('accent', release(new THREE.BufferAttribute(chunk.accents, 4, true)));
     }
     geometry.setAttribute('hidden', new THREE.BufferAttribute(new Uint8Array(chunk.vertexCount), 1, false));
     // Thin-element fade and owner class (look/thinFade.ts, lane R3-A #230): only when it matches this chunk's vertices
     // (a host-opening rebuild re-lays the arrays without it).
-    if (!recordMaterial && chunk.thin && chunk.thin.length === chunk.vertexCount * 2) geometry.setAttribute('thin', release(new THREE.BufferAttribute(chunk.thin, 2, false)));
-    // SWAP_COMPLEMENT: the shells' per-building swap slot (kept on the CPU like `hidden`), marked for swaps under way.
-    if (this.complement && key.startsWith(COARSE_PREFIX)) {
-      const slots = new Uint8Array(chunk.vertexCount), ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
-      const attribute = new THREE.BufferAttribute(slots, 1, false), yields: number[] = [];
-      for (const [slot, ids] of this.swapSlots.active()) if (paintSlot(slots, ranges, ids, slot) && this.swapSlots.isEverywhere(slot)) yields.push(slot);
-      geometry.setAttribute('swapSlot', attribute);
-      for (const slot of yields) this.noteYieldPaint(slot, attribute, ranges);
-    } else if (this.complement && this.swapSlots.used) {
-      // landmarkYield: a chunk built while a landmark it holds is arriving yields where that landmark draws.
-      const slots = new Uint8Array(chunk.vertexCount), ranges = new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }]));
-      const yields: number[] = [];
-      for (const [slot, ids] of this.swapSlots.activeEverywhere()) if (paintSlot(slots, ranges, ids, slot)) yields.push(slot);
-      if (yields.length) {
-        const attribute = new THREE.BufferAttribute(slots, 1, false);
-        geometry.setAttribute('swapSlot', attribute);
-        for (const slot of yields) this.noteYieldPaint(slot, attribute, ranges);
-      }
-    }
+    if (!recordMaterial && chunk.thin && chunk.thin.length === chunk.vertexCount * 2) geometry.setAttribute('thin', alignedAttribute(THREE, chunk.thin, 2, false, !KEEP_VERTS));
     geometry.setIndex(release(new THREE.BufferAttribute(chunk.indices, 1)));
     // three.js uploads a new mesh, then computes its bounding sphere to sort it.
     // With `position` already freed that throws inside MapLibre's frame and the
@@ -2659,7 +2753,10 @@ export class ThreeBuildings {
     // Culled tiles over the same buffers (FACADE_TILES), measured while the CPU arrays still exist; a building stays in one tile.
     // A worker-built chunk brings its tiles' partition (x/y only); the heights are read here, after the ground lift.
     const planned = plannedTiles.get(chunk);
-    cutMesh(THREE, mesh, this.facadeTiles, FACADE_TILE_MIN_TRIANGLES, { groups: chunk.ranges, release: true, tiles: planned && planned.n === this.facadeTiles ? planned.plan && finishTiles(chunk.positions, planned.plan) : undefined });
+    // A phone draws them through the tiles only and keeps no second index for the whole mesh (`?wholeIndex=1` keeps it).
+    const tilesOnly = this.detail === 'touch' && tileDrawFlag() === 'tiles' && !KEEP_WHOLE_INDEX;
+    const cut = cutMesh(THREE, mesh, this.facadeTiles, FACADE_TILE_MIN_TRIANGLES, { groups: chunk.ranges, release: true, tilesOnly, tiles: planned && planned.n === this.facadeTiles ? planned.plan && finishTiles(chunk.positions, planned.plan) : undefined });
+    if (cut && tilesOnly && mesh.userData.tiles?.length) geometry.setIndex(null);
     mesh.userData ??= {};
     mesh.userData.installedSurveyedEnvelopeData = options?.surveyedEnvelopeData;
     mesh.userData.boundParentIds = boundParentIds;
@@ -2682,9 +2779,14 @@ export class ThreeBuildings {
       mesh.customDepthMaterial = this.depthMaterial;
     }
     if (key.startsWith(BOAT_PREFIX)) mesh.position.z = this.waterLevel;
-    if (plants.length) (this.housePlants ??= new HousePlants(THREE, (globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam', () => { this.hiddenRevision++; this.map.triggerRepaint(); })).plant(mesh, plants);
+    if (plants.length) (this.housePlants ??= new HousePlants(THREE, (globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam', () => { this.hiddenRevision++; this.map.triggerRepaint(); }, m => this.sharedFrame?.compileAsync?.(m) ?? Promise.resolve())).plant(mesh, plants);
     const entry = { source, mesh, info: infoOf(chunk), ranges: new Map(chunk.ranges.map(r => [r.id, { start: r.start, count: r.count }])), lift };
     this.chunks.set(key, entry);
+    // SWAP_COMPLEMENT: a chunk that arrives during a swap yields at once; a detail chunk only to a landmark (landmarkYield).
+    if (this.complement && this.swapSlots.used) for (const [slot, ids] of key.startsWith(COARSE_PREFIX) ? this.swapSlots.active() : this.swapSlots.activeEverywhere()) {
+      const slots = this.paintSwap(entry, ids, slot);
+      if (slots && this.swapSlots.isEverywhere(slot)) this.noteYieldPaint(slot, slots, entry.ranges);
+    }
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.scene.add(mesh);
     if (chunk.kitRooms) this.roomKit?.setChunk(key, chunk.kitRooms);
@@ -2791,36 +2893,48 @@ export class ThreeBuildings {
   }
 
   /**
+   * Mark `ids`' vertices of one chunk with `slot`; the attribute when it holds any of them, else null. The per-building
+   * `swapSlot` bytes (kept on the CPU like `hidden`) are made at a chunk's first mark: they are zero for as long as nothing
+   * swaps there, which is what the shader reads without them (cityLook.ts DEFAULT_ATTRIBUTES), and they cost 6 bytes a
+   * vertex on the iPhone. Culled tiles carry their own attribute list over the same buffers, so they get it too.
+   */
+  private paintSwap(entry: { mesh: any; ranges: ReadonlyMap<string, { start: number; count: number }> }, ids: ReadonlySet<string>, slot: number): any {
+    if (!entry.mesh) return null;
+    let holds = false;
+    for (const id of ids) if (entry.ranges.has(id)) { holds = true; break; }
+    if (!holds) return null;
+    const geometry = entry.mesh.geometry;
+    let attribute = geometry.getAttribute('swapSlot');
+    if (!attribute) {
+      const count = geometry.getAttribute('position')?.count ?? 0;
+      if (!count) return null;
+      attribute = new this.THREE.BufferAttribute(new Uint8Array(count), 1, false);
+      for (const g of [geometry, ...(entry.mesh.userData?.tiles ?? []).map((t: any) => t.geometry)]) g.setAttribute('swapSlot', attribute);
+    }
+    if (!attribute.array || !paintSlot(attribute.array, entry.ranges, ids, slot)) return null;
+    attribute.needsUpdate = true;
+    return attribute;
+  }
+
+  /**
    * Mark (or clear) `slot` on `ids`' vertices in the coarse shells, or with `everywhere` (landmarkYield) in every chunk
-   * that draws them: a chunk without a `swapSlot` array (detail, kit, extras) gets one when it first draws one of them.
+   * that draws them.
    */
   private paintShells(ids: ReadonlySet<string>, slot: number, on: boolean, everywhere = false): void {
     if (!everywhere) {
       for (const entry of this.coarseEntries()) {
+        if (on) { this.paintSwap(entry, ids, slot); continue; }
         const attribute = entry.mesh?.geometry.getAttribute('swapSlot');
-        if (attribute?.array && (on ? paintSlot(attribute.array, entry.ranges, ids, slot) : clearSlot(attribute.array, entry.ranges, ids, slot))) attribute.needsUpdate = true;
+        if (attribute?.array && clearSlot(attribute.array, entry.ranges, ids, slot)) attribute.needsUpdate = true;
       }
       return;
     }
     const painted = new Set<{ attribute: any; ranges: ReadonlyMap<string, { start: number; count: number }> }>();
     this.yieldPainted.set(slot, painted);
-    const paint = (entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }) => {
-      if (!entry.mesh) return;
-      let holds = false;
-      for (const id of ids) if (entry.ranges.has(id)) { holds = true; break; }
-      if (!holds) return;
-      let attribute = entry.mesh.geometry.getAttribute('swapSlot');
-      if (!attribute?.array) {
-        if (attribute) return;
-        const count = entry.mesh.geometry.getAttribute('position')?.count ?? 0;
-        if (!count) return;
-        attribute = new this.THREE.BufferAttribute(new Uint8Array(count), 1, false);
-        entry.mesh.geometry.setAttribute('swapSlot', attribute);
-      }
-      if (paintSlot(attribute.array, entry.ranges, ids, slot)) { attribute.needsUpdate = true; painted.add({ attribute, ranges: entry.ranges }); }
-    };
-    for (const entry of this.chunks.values()) paint(entry);
-    for (const entry of this.bakedEntries.values()) paint(entry);
+    for (const entries of [this.chunks, this.bakedEntries]) for (const entry of entries.values()) {
+      const attribute = this.paintSwap(entry, ids, slot);
+      if (attribute) painted.add({ attribute, ranges: entry.ranges });
+    }
   }
 
   /**
@@ -2941,7 +3055,7 @@ export class ThreeBuildings {
    * Remove a chunk. `fadeOut` (a chunk that left the resident set, SWAP_FADE): its mesh dissolves out instead of
    * vanishing. `keepOutgoing` (a rebuild cross-fading): the mesh kept under the new one stays.
    */
-  private dropChunk(key: string, fadeOut = false, keepOutgoing = false): void {
+  private dropChunk(key: string, fadeOut = false, keepOutgoing = false, deferRefresh = false): void {
     if (key.startsWith('near:')) this.nearTilesDirty = true;
     this.endFade(key, false);
     if (!keepOutgoing) this.dropOutgoing(key);
@@ -2950,6 +3064,7 @@ export class ThreeBuildings {
     this.roomKit?.setChunk(key, []);
     if (held.mesh && !(fadeOut && this.fades(key) && this.fadeOut(held.mesh, key.startsWith('near:') ? new Set(held.ranges.keys()) : undefined))) this.disposeMesh(held.mesh);
     this.chunks.delete(key);
+    if (deferRefresh) return;
     this.refreshSurveyedRoofOwnership();
     if (key.startsWith('near:')) this.refreshDetailOwnership();
     if (isNearBoatKey(key)) this.refreshNearBoatOwnership();
@@ -3003,13 +3118,19 @@ export class ThreeBuildings {
   /** The next texture build is a context restore's (RESTORE_TEXTURE_SLICE_MS). */
   private restoring = false;
 
+  /** A lost context came back: whoever draws with this layer's materials drops the meshes whose arrays it let go (the far shells; not through the baked gate, which phones do not have). */
+  onRebuilt: (() => void) | null = null;
   private rebuildAfterContextLoss(): void {
     this.ready = false;
     this.restoring = true;
     this.textureSets.clear();
+    // Landmarks and house models sample this atlas too; its bytes went with the old context, so they take the city look's
+    // own small one (which keeps them) until the new atlas is painted.
+    if (this.cityLook && this.sharedFrame && this.THREE) getCityLook(this.THREE).bindAtlas(null);
     for (const key of [...this.chunks.keys()]) this.dropChunk(key);
     this.dropLeaving();
     this.bakedGate?.contextLost?.();
+    this.onRebuilt?.();
     for (const material of this.materials.values()) material.dispose();
     this.materials.clear();
     this.material.uniforms.cells.value = null;
@@ -3032,6 +3153,8 @@ export class ThreeBuildings {
       this.roomKit.warm(object => this.sharedFrame.compile(object));
     }
     if (this.roomKit) scene.add(this.roomKit.root);
+    // The first building a ride lights up must not link its outline and roof wash inside that frame.
+    warmHighlightPasses(THREE, object => this.sharedFrame.compile(object));
     // CPU copies are freed after upload, so a restored context needs fresh meshes: the shared frame calls
     // rebuildAfterContextLoss once its new renderer exists (onContextRestored).
     this.material = this.newMaterial();
@@ -3046,6 +3169,7 @@ export class ThreeBuildings {
       const same = this.look === initialLook;
       this.look = initialLook;
       this.bindLookMaterial(initialLook, set);
+      this.warmChunkMaterial();
       this.ready = true;
       if (!same) this.invalidateBuilds();
       const staged = new Set(this.staged.map(s => s.key));
@@ -3060,6 +3184,23 @@ export class ThreeBuildings {
     // The equatorial metre, not the map's (MapLibre's mean-radius metre drew every generic building 0.112 % of its
     // distance from ORIGIN too far out: buildingProjectionScale.ts). Identical to the own ground's transform.
     this.transform = new THREE.Matrix4().fromArray(buildingMercatorFromLocal(ORIGIN));
+  }
+
+  private warmChunkMaterial(): void {
+    if (!this.sharedFrame?.compile || !this.material || !this.THREE) return;
+    const THREE = this.THREE, g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(6), 2));
+    g.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array(3), 1, false));
+    g.setAttribute('tint', new THREE.BufferAttribute(new Uint8Array(12), 4, true));
+    g.setAttribute('accent', new THREE.BufferAttribute(new Uint8Array(12), 4, true));
+    g.setAttribute('hidden', new THREE.BufferAttribute(new Uint8Array(3), 1, false));
+    g.setAttribute('thin', new THREE.BufferAttribute(new Uint8Array(6), 2, false));
+    g.setIndex(new THREE.BufferAttribute(new Uint16Array([0, 1, 2]), 1));
+    const mesh = new THREE.Mesh(g, this.material);
+    if (this.lit) { mesh.receiveShadow = true; mesh.castShadow = true; mesh.customDepthMaterial = this.depthMaterial; }
+    this.sharedFrame.compile(mesh);
+    g.dispose();
   }
 
   /** The canvas pixel ratio MapLibre renders at (the facade tier's rates are per CSS pixel). */
@@ -3130,8 +3271,8 @@ export class ThreeBuildings {
   }
 
   /** The window table texture of a look's atlas (look/windowTable.ts), once per cell set; null when off or empty. */
-  private windowTableFor(cells: Look): any {
-    if (!this.windowSdf) return null;
+  private windowTableFor(cells: Look, painted = false): any {
+    if (!this.windowSdf && !painted) return null;
     if (!this.windowTables.has(cells)) {
       const data = windowTableData(cells);
       this.windowTables.set(cells, data.windows ? createWindowTableTexture(this.THREE, cells) : null);
@@ -3142,7 +3283,7 @@ export class ThreeBuildings {
   /** `?windowSdf=0` off; touch devices (detail z17) follow WINDOW_SDF_TOUCH_DEFAULT. Read once the detail zoom is known. */
   private get windowSdf(): boolean { return this.windowSdfOn ??= windowSdfEnabled(this.detailZoom === 17); }
   private windowSdfOn: boolean | undefined;
-  /** `?farWindows=0` off (look/windowSdf.ts): windows (analytic, else painted) outlast the depth fade's detail blend. Touch follows FAR_WINDOWS_TOUCH_DEFAULT. */
+  /** `?farWindows=0` off (look/windowSdf.ts): windows (analytic, else painted) outlast the depth fade's detail blend. Touch follows windowSdf. */
   private get farWindows(): boolean { return this.farWindowsOn ??= farWindowsEnabled(this.detailZoom === 17); }
   private farWindowsOn: boolean | undefined;
 
@@ -3170,13 +3311,15 @@ export class ThreeBuildings {
       // Analytic windows (look/windowSdf.ts, lane R2-A #228): only for a look whose table has windows; the define,
       // the program key suffix and the table upload are all absent with `?windowSdf=0`.
       const windowTable = this.windowTableFor(this.look);
+      // Painted windows (phones) take the table too, to be set back into the wall (look/windowSdf.ts cellInset).
+      const insetTable = windowTable ?? (windowInsetOn() ? this.windowTableFor(this.look, true) : null);
       const lodBias = this.lodBiasFor(!!windowTable), aniso = this.anisoFor();
       const anisoUniform = aniso != null ? facadeTierAnisoUniform(aniso) : null;
       const taps = this.tapsFor();
-      return createCityLookMaterial(THREE, { lit: this.lit, kind: 'chunk', side: THREE.FrontSide, ...(SWAP_COMPLEMENT ? { swap: true } : {}), ...(cellDebug ? { cellDebug } : {}), ...(windowTable ? { windows: true } : {}), ...(this.farWindows ? { farWindows: true } : {}), ...(lodBias != null ? { lodBias: true } : {}), ...(anisoUniform ? { aniso: true } : {}), ...(taps ? { taps: true } : {}) }, createCityUniforms(THREE, {
+      return createCityLookMaterial(THREE, { lit: this.lit, kind: 'chunk', side: THREE.FrontSide, ...(SWAP_COMPLEMENT ? { swap: true } : {}), ...(cellDebug ? { cellDebug } : {}), ...(windowTable ? { windows: true } : insetTable ? { inset: true } : {}), ...(this.farWindows ? { farWindows: true } : {}), ...(lodBias != null ? { lodBias: true } : {}), ...(anisoUniform ? { aniso: true } : {}), ...(taps ? { taps: true } : {}) }, createCityUniforms(THREE, {
         ...(SWAP_COMPLEMENT ? { citySwapUnder: this.swapUnder } : {}),
         ...(anisoUniform ? { cellAniso: { value: anisoUniform.cellAniso }, cellAnisoRule: { value: anisoUniform.cellAnisoRule } } : {}),
-        ...(windowTable ? { windowTable: { value: windowTable } } : {}),
+        ...(insetTable ? { windowTable: { value: insetTable } } : {}),
         ...(lodBias != null ? { cellLodBias: { value: lodBias } } : {}),
         ...(taps ? { cellTaps: { value: taps.cellTaps }, cellTapsSdf: { value: taps.cellTapsSdf } } : {}),
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },
@@ -3198,8 +3341,82 @@ export class ThreeBuildings {
     });
   }
 
+  private readonly offscreenCulledCoarse = new Set<string>();
+  private readonly offscreenCulledCoarseTiles = new Set<string>();
+
+  /**
+   * Touch screens (`?offscreenBuildingShapes=1` restores full ring): drop distant (> 260 m) `coarse:` and `boats:` chunks
+   * that sit wholly behind the street-level camera (> 98.6 deg off bearing), so un-uploaded off-frustum vertex buffers do
+   * not sit in JS RAM. Everything within 260 m 360 deg around the bike, in the forward hemisphere, or in aerial/pan views stays.
+   */
+  private filterOffscreenGroups(groups: Map<string, Feature[]>): void {
+    this.offscreenCulledCoarse.clear();
+    this.offscreenCulledCoarseTiles.clear();
+    if (this.offscreenShapesKept || activeViewPriority()) return;
+    let zoom = 0, pitch = 0, bearing = 0, camLng = NaN, camLat = NaN;
+    try {
+      const c = this.view.center();
+      camLng = c.lng; camLat = c.lat;
+      zoom = this.view.zoom();
+      pitch = typeof (this.view as any).pitch === 'function' ? (this.view as any).pitch() : 0;
+      bearing = typeof (this.view as any).bearing === 'function' ? (this.view as any).bearing() : NaN;
+    } catch { return; }
+    if (!Number.isFinite(camLng) || !Number.isFinite(camLat) || !Number.isFinite(bearing)) return;
+    const aerial = isAerialView(zoom, pitch, camLat);
+    this.lastConeAerial = aerial;
+    this.lastConeBearing = bearing;
+    if (aerial) return;
+    const [refLng, refLat] = this.rider ?? [camLng, camLat];
+    const kx = 111_320 * Math.cos(refLat * Math.PI / 180), ky = 110_540;
+    const rad = bearing * Math.PI / 180, fx = Math.sin(rad), fy = Math.cos(rad);
+    const padLng = 40 / kx, padLat = 40 / ky;
+    for (const key of [...groups.keys()]) {
+      let box: [number, number, number, number] | null = null;
+      if (key.startsWith(COARSE_PREFIX)) box = coarseBoxOf(key);
+      else if (key.startsWith(BOAT_PREFIX) && !isNearBoatKey(key)) box = tileBoxOf(key.slice(BOAT_PREFIX.length), this.boatZoom);
+      if (!box) continue;
+      const w = box[0] - padLng, s = box[1] - padLat, e = box[2] + padLng, n = box[3] + padLat;
+      const nx = Math.max(w, Math.min(e, refLng)), ny = Math.max(s, Math.min(n, refLat));
+      if (Math.hypot((nx - refLng) * kx, (ny - refLat) * ky) <= 260) continue;
+      let keep = false;
+      for (const cx of [w, e]) {
+        for (const cy of [s, n]) {
+          const dx = (cx - camLng) * kx, dy = (cy - camLat) * ky, d = Math.hypot(dx, dy);
+          if (d < 1 || (dx * fx + dy * fy) / d >= -0.15) { keep = true; break; }
+        }
+        if (keep) break;
+      }
+      if (!keep) {
+        groups.delete(key);
+        if (key.startsWith(COARSE_PREFIX)) {
+          this.offscreenCulledCoarse.add(key);
+          const rest = key.slice(COARSE_PREFIX.length), hash = rest.indexOf('#');
+          this.offscreenCulledCoarseTiles.add(hash >= 0 ? rest.slice(0, hash) : rest);
+        }
+      }
+    }
+  }
+
+  private syncOffscreenCone(): void {
+    if (this.offscreenShapesKept || !this.lastFeatures.length && !this.boatTiles.size) return;
+    try {
+      const c = this.view.center();
+      const aerial = isAerialView(this.view.zoom(), typeof (this.view as any).pitch === 'function' ? (this.view as any).pitch() : 0, c.lat);
+      const bearing = typeof (this.view as any).bearing === 'function' ? (this.view as any).bearing() : NaN;
+      const turned = !aerial && Number.isFinite(bearing) && (this.lastConeBearing === null || Math.abs(((bearing - this.lastConeBearing + 540) % 360) - 180) >= 20);
+      if (this.lastConeAerial !== null && aerial !== this.lastConeAerial || turned) {
+        this.lastConeAerial = aerial;
+        if (Number.isFinite(bearing)) this.lastConeBearing = bearing;
+        this.offscreenCulledCoarse.clear();
+        this.offscreenCulledCoarseTiles.clear();
+        if (!this.coverageRegroup) this.regroupCoverage();
+      }
+    } catch { /* camera not ready */ }
+  }
+
   /** Per-frame state shared by both paths; false when nothing should draw. */
   private prepareFrame(): boolean {
+    this.syncOffscreenCone();
     this.refreshSurveyedRoofOwnership();
     // A view all drawn by baked cells (lane R4-A #243) may have no chunk of its own and still has to draw.
     if (!this.visible || !this.ready || !this.scene || (!this.chunks.size && !this.bakedEntries.size) || this.view.zoom() < MIN_ZOOM) return false;

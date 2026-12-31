@@ -3,46 +3,44 @@
  "face": "haarlemmer-1-17",
  "chunks": [
   {
-   "seq": 159,
+   "seq": 249,
    "entry": {
     "id": "chunk-face-haarlemmer-1-17",
     "category": "street-survey",
     "name": "face-haarlemmer-1-17",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmer-1-17.glb?asset=ab5c06f9bf626205",
-    "sha256": "ab5c06f9bf626205636143fa5780ca8c2398afd8d3707c7747bd5e3362d80206",
-    "bytes": 237268,
-    "triangles": 9224,
-    "primitives": 24,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-haarlemmer-1-17.glb?asset=e16090c42d2f9e2f",
+    "sha256": "e16090c42d2f9e2f9dd7178055b0565b36161cc186415c3c5ec694a0e8ca62c8",
+    "bytes": 195392,
+    "triangles": 7372,
+    "primitives": 23,
     "instance": {
      "anchor": [
-      4.893888762477439,
-      52.379334431395854
+      4.893852860351184,
+      52.37935455402594
      ],
-     "northOffsetDegrees": 221.8382,
+     "northOffsetDegrees": 221.717,
      "mirror": false
     },
     "bounds": {
      "min": [
-      -18.79,
+      -15.241,
       0,
-      -25.198
+      -25.219
      ],
      "max": [
-      17.067,
-      15.676,
-      0.473
+      13.752,
+      13.56,
+      0.451
      ]
     },
-    "height": 15.676,
+    "height": 13.56,
     "suppress": [
-     "NL.IMBAG.Pand.0363100012179422",
      "NL.IMBAG.Pand.0363100012171108",
      "NL.IMBAG.Pand.0363100012171107",
      "NL.IMBAG.Pand.0363100012171114",
      "NL.IMBAG.Pand.0363100012171116"
     ],
     "replaces": [
-     "ordinary-0363100012179422",
      "ordinary-0363100012171108",
      "ordinary-0363100012171107",
      "ordinary-0363100012171114",
@@ -51,54 +49,6 @@
     "footprint": {
      "type": "MultiPolygon",
      "coordinates": [
-      [
-       [
-        [
-         4.8940442,
-         52.3792184
-        ],
-        [
-         4.8940486,
-         52.3792225
-        ],
-        [
-         4.8940494,
-         52.3792224
-        ],
-        [
-         4.8940652,
-         52.3792353
-        ],
-        [
-         4.8939996,
-         52.3792726
-        ],
-        [
-         4.8939019,
-         52.3791822
-        ],
-        [
-         4.893981,
-         52.3791609
-        ],
-        [
-         4.8939815,
-         52.3791602
-        ],
-        [
-         4.8939817,
-         52.3791604
-        ],
-        [
-         4.8939962,
-         52.379155
-        ],
-        [
-         4.8940589,
-         52.3792124
-        ]
-       ]
-      ],
       [
        [
         [
@@ -191,93 +141,32 @@
     },
     "pands": [
      {
-      "recipeId": "haarlemmer-179422",
-      "pandId": "0363100012179422",
-      "buildingId": "NL.IMBAG.Pand.0363100012179422",
-      "address": "Haarlemmerstraat 1",
-      "frontage": {
-       "x0": -16.306,
-       "x1": -10.217,
-       "widthM": 6.09
-      },
-      "bounds": {
-       "min": [
-        -18.79,
-        0,
-        -12.041
-       ],
-       "max": [
-        -10.217,
-        15.676,
-        0.002
-       ]
-      },
-      "triangles": 1855,
-      "ranges": [
-       {
-        "primitive": 0,
-        "firstTriangle": 0,
-        "triangleCount": 60
-       },
-       {
-        "primitive": 8,
-        "firstTriangle": 0,
-        "triangleCount": 346
-       },
-       {
-        "primitive": 11,
-        "firstTriangle": 0,
-        "triangleCount": 108
-       },
-       {
-        "primitive": 14,
-        "firstTriangle": 0,
-        "triangleCount": 1188
-       },
-       {
-        "primitive": 17,
-        "firstTriangle": 0,
-        "triangleCount": 132
-       },
-       {
-        "primitive": 18,
-        "firstTriangle": 0,
-        "triangleCount": 19
-       },
-       {
-        "primitive": 19,
-        "firstTriangle": 0,
-        "triangleCount": 2
-       }
-      ]
-     },
-     {
       "recipeId": "haarlemmer-171108",
       "pandId": "0363100012171108",
       "buildingId": "NL.IMBAG.Pand.0363100012171108",
       "address": "Haarlemmerstraat 3",
       "frontage": {
-       "x0": -10.217,
-       "x1": -4.198,
-       "widthM": 6.018
+       "x0": -13.536,
+       "x1": -7.513,
+       "widthM": 6.023
       },
       "bounds": {
        "min": [
-        -11.952,
+        -15.241,
         0,
-        -13.871
+        -13.933
        ],
        "max": [
-        -4.198,
+        -7.513,
         13.39,
-        0.345
+        0.288
        ]
       },
-      "triangles": 932,
+      "triangles": 937,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 60,
+        "firstTriangle": 0,
         "triangleCount": 60
        },
        {
@@ -288,37 +177,37 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 60
+        "triangleCount": 62
        },
        {
-        "primitive": 11,
-        "firstTriangle": 108,
+        "primitive": 10,
+        "firstTriangle": 0,
         "triangleCount": 144
        },
        {
-        "primitive": 13,
+        "primitive": 12,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 14,
-        "firstTriangle": 1188,
+        "primitive": 13,
+        "firstTriangle": 0,
         "triangleCount": 504
        },
        {
-        "primitive": 17,
-        "firstTriangle": 132,
+        "primitive": 16,
+        "firstTriangle": 0,
         "triangleCount": 132
+       },
+       {
+        "primitive": 20,
+        "firstTriangle": 0,
+        "triangleCount": 6
        },
        {
         "primitive": 21,
         "firstTriangle": 0,
-        "triangleCount": 4
-       },
-       {
-        "primitive": 22,
-        "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 5
        }
       ]
      },
@@ -328,27 +217,27 @@
       "buildingId": "NL.IMBAG.Pand.0363100012171107",
       "address": "Haarlemmerstraat 5",
       "frontage": {
-       "x0": -4.198,
-       "x1": 1.371,
-       "widthM": 5.569
+       "x0": -7.513,
+       "x1": -1.944,
+       "widthM": 5.568
       },
       "bounds": {
        "min": [
-        -6.96,
+        -10.234,
         0,
-        -20.522
+        -20.575
        ],
        "max": [
-        1.371,
+        -1.944,
         12.44,
-        0.35
+        0.304
        ]
       },
       "triangles": 1102,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 120,
+        "firstTriangle": 60,
         "triangleCount": 60
        },
        {
@@ -357,38 +246,38 @@
         "triangleCount": 12
        },
        {
-        "primitive": 10,
+        "primitive": 9,
         "firstTriangle": 0,
         "triangleCount": 56
        },
        {
-        "primitive": 11,
-        "firstTriangle": 252,
+        "primitive": 10,
+        "firstTriangle": 144,
         "triangleCount": 132
        },
        {
-        "primitive": 13,
+        "primitive": 12,
         "firstTriangle": 12,
         "triangleCount": 12
        },
        {
-        "primitive": 14,
-        "firstTriangle": 1692,
+        "primitive": 13,
+        "firstTriangle": 504,
         "triangleCount": 712
        },
        {
-        "primitive": 15,
+        "primitive": 14,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 17,
-        "firstTriangle": 264,
+        "primitive": 16,
+        "firstTriangle": 132,
         "triangleCount": 100
        },
        {
-        "primitive": 22,
-        "firstTriangle": 4,
+        "primitive": 21,
+        "firstTriangle": 5,
         "triangleCount": 6
        }
       ]
@@ -399,27 +288,27 @@
       "buildingId": "NL.IMBAG.Pand.0363100012171114",
       "address": "Haarlemmerstraat 7-9",
       "frontage": {
-       "x0": 1.371,
-       "x1": 12.674,
+       "x0": -1.944,
+       "x1": 9.359,
        "widthM": 11.304
       },
       "bounds": {
        "min": [
-        -1.778,
+        -5.049,
         0,
-        -23.966
+        -23.996
        ],
        "max": [
-        12.674,
+        9.359,
         13.56,
-        0.449
+        0.403
        ]
       },
-      "triangles": 3119,
+      "triangles": 3117,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 180,
+        "firstTriangle": 120,
         "triangleCount": 120
        },
        {
@@ -438,38 +327,38 @@
         "triangleCount": 340
        },
        {
-        "primitive": 9,
+        "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 423
+        "triangleCount": 421
        },
        {
-        "primitive": 11,
-        "firstTriangle": 384,
+        "primitive": 10,
+        "firstTriangle": 276,
         "triangleCount": 664
        },
        {
-        "primitive": 13,
+        "primitive": 12,
         "firstTriangle": 24,
         "triangleCount": 60
        },
        {
-        "primitive": 14,
-        "firstTriangle": 2404,
+        "primitive": 13,
+        "firstTriangle": 1216,
         "triangleCount": 988
        },
        {
-        "primitive": 17,
-        "firstTriangle": 364,
+        "primitive": 16,
+        "firstTriangle": 232,
         "triangleCount": 212
        },
        {
-        "primitive": 18,
-        "firstTriangle": 19,
+        "primitive": 17,
+        "firstTriangle": 0,
         "triangleCount": 27
        },
        {
-        "primitive": 19,
-        "firstTriangle": 2,
+        "primitive": 18,
+        "firstTriangle": 0,
         "triangleCount": 261
        }
       ]
@@ -480,27 +369,27 @@
       "buildingId": "NL.IMBAG.Pand.0363100012171116",
       "address": "Haarlemmerstraat 11",
       "frontage": {
-       "x0": 12.674,
-       "x1": 17.046,
+       "x0": 9.359,
+       "x1": 13.732,
        "widthM": 4.372
       },
       "bounds": {
        "min": [
-        8.917,
+        5.653,
         0,
-        -25.198
+        -25.219
        ],
        "max": [
-        17.067,
+        13.752,
         13.275,
-        0.473
+        0.451
        ]
       },
       "triangles": 2216,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 300,
+        "firstTriangle": 240,
         "triangleCount": 60
        },
        {
@@ -509,37 +398,37 @@
         "triangleCount": 530
        },
        {
-        "primitive": 11,
-        "firstTriangle": 1048,
+        "primitive": 10,
+        "firstTriangle": 940,
         "triangleCount": 488
        },
        {
-        "primitive": 12,
+        "primitive": 11,
         "firstTriangle": 0,
         "triangleCount": 110
        },
        {
-        "primitive": 14,
-        "firstTriangle": 3392,
+        "primitive": 13,
+        "firstTriangle": 2204,
         "triangleCount": 876
        },
        {
-        "primitive": 16,
+        "primitive": 15,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 17,
-        "firstTriangle": 576,
+        "primitive": 16,
+        "firstTriangle": 444,
         "triangleCount": 130
        },
        {
-        "primitive": 20,
+        "primitive": 19,
         "firstTriangle": 0,
         "triangleCount": 8
        },
        {
-        "primitive": 23,
+        "primitive": 22,
         "firstTriangle": 0,
         "triangleCount": 2
        }
@@ -547,10 +436,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "ab5c06f9bf626205",
+     "sourceHash": "e16090c42d2f9e2f",
      "buildVersion": 4,
-     "bytes": 42240,
-     "triangles": 1436
+     "bytes": 42800,
+     "triangles": 1487
     }
    }
   }

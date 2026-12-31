@@ -8,6 +8,7 @@ import { tuftModel } from '../frontGreens/tuft';
 import { BORROWED, BORROWED_DIR, STATUES, type BorrowedModel, type LifeKind } from '../cityLife/models';
 import { CITY_LIFE_DEFAULT, CITY_LIFE_EXTRACT, decodeLife, lifeParts, type CityLifeExtract, type LifeItem, type LifePart } from '../cityLife/extract';
 import { soar, swim } from '../cityLife/motion';
+import { fromModelHost } from '../modelHost';
 
 const W = () => globalThis as any;
 export const MOVE_M = 6, /** How often things still waiting for their ground are asked again, ms. */ RETRY_MS = 500, MIN_ZOOM = 15, CELL_M = 100;
@@ -63,7 +64,7 @@ export class CityLifeLayer {
     this.origin = mercator.MercatorCoordinate.fromLngLat([4.9, 52.37], 0); this.scale = this.origin.meterInMercatorCoordinateUnits();
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.unregister = opts.sharedFrame?.register('city-life', {
-      root: this.scene, mercatorFromLocal: () => this.transform.elements,
+      root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
       beforeRender: (ctx: any) => !this.suspended && ctx.zoom >= MIN_ZOOM && this.update(performance.now() / 1000),
     }, { order: 36 }) ?? null;
   }
@@ -137,7 +138,7 @@ export class CityLifeLayer {
   private fetchModel(id: string): void {
     const { THREE, GLTFLoader, MeshoptDecoder } = W().CanalRecallThree, model = BORROWED.find(m => m.id === id)!;
     this.models.set(id, null);
-    this.loader ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    this.loader ??= fromModelHost(new GLTFLoader()).setMeshoptDecoder(MeshoptDecoder);
     this.loader.loadAsync(new URL(`${BORROWED_DIR}/${id}.glb`, location.href).href).then((gltf: any) => {
       if (!this.unregister && this.opts.sharedFrame) return;
       const parts = modelParts(THREE, gltf.scene, model);

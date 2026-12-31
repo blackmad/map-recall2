@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-463-465",
+ "pand": "0363100012176400",
+ "brief": "scripts/landmarks/keizersgracht-463-465-brief.md",
+ "signature": [
+  "k465-gable",
+  "k463-lijst"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 9.9,
+   "centre": [
+    4.8869585,
+    52.36597
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track25_Sphere_00018",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "k465-gable",
+     "kind": "crest",
+     "where": "465: neck gable under a broad arched head, garlands round the hoist",
+     "approxSizeM": [
+      4.9,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000124",
+     "how": "scrollNeckGable, lumps, festoon"
+    },
+    {
+     "id": "k463-lijst",
+     "kind": "crest",
+     "where": "463: tall hollow lijst between scrolled consoles",
+     "approxSizeM": [
+      4.9,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000125",
+     "how": "bands, lumps"
+    },
+    {
+     "id": "k465-awning",
+     "kind": "canopy",
+     "where": "465: red awning over the shop front, without its lettering",
+     "approxSizeM": [
+      3.4,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000124",
+     "how": "poly"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

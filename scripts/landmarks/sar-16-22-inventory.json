@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-16-22",
+ "pand": "0363100012170758",
+ "brief": "scripts/landmarks/sarphatistraat-16-builder.ts",
+ "signature": [
+  "quoins",
+  "pointed-hood",
+  "twin-doors",
+  "panelled-piers",
+  "wood-balcony",
+  "dark-shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 342,
+   "lengthM": 29.8,
+   "centre": [
+    4.905863,
+    52.360584
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03060",
+   "capturedAt": "2025-06-19T05:46:17Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "quoins",
+     "kind": "other",
+     "where": "plaster corner blocks and a plaster middle bay on the brick corner house",
+     "approxSizeM": [
+      2.5,
+      11.7
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "pointed-hood",
+     "kind": "other",
+     "where": "plaster window hood with a pointed top on no. 20, a bowed one on no. 16",
+     "approxSizeM": [
+      2,
+      0.5
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "twin-doors",
+     "kind": "other",
+     "where": "two narrow doors side by side under arched lights",
+     "approxSizeM": [
+      1.9,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "panelled-piers",
+     "kind": "other",
+     "where": "flat panelled piers between the windows of no. 22",
+     "approxSizeM": [
+      0.5,
+      2.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "wood-balcony",
+     "kind": "other",
+     "where": "white balcony with upright bars on no. 18",
+     "approxSizeM": [
+      2.2,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "dark-shopfronts",
+     "kind": "other",
+     "where": "black wooden shop fronts with a row of small lights over them",
+     "approxSizeM": [
+      6.5,
+      4.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white dormers with a hoist beam",
+     "approxSizeM": [
+      1.6,
+      1.9
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "blind-windows",
+     "kind": "other",
+     "where": "bricked-up windows in their frames on the west side",
+     "approxSizeM": [
+      1.1,
+      2.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03060",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

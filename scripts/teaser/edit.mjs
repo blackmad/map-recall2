@@ -3,7 +3,7 @@
 //
 //   npm run film -- start question shops boat rijksmuseum mill munt centraal phone again --size 1536x864
 //   npm run teaser:edit -- h --no-music
-//   (upright: film the same shots with --size 992x1580 --out artifacts/film-upright, then teaser:edit -- v)
+//   (upright: film the same shots with --size 1080x1920 --out artifacts/film-upright, then teaser:edit -- v)
 //
 //   npm run teaser:edit -- [h|v ...] [--no-music|--music-only] [--no-boot|--boot-only] [--no-crt|--crt-only]
 //
@@ -40,7 +40,7 @@ mkdirSync(OUT, { recursive: true });
 
 const LAYOUT = {
   h: { W: 1920, H: 1080, win: { x: 188, y: 14, w: 1544, h: 926 }, footage: { x: 192, y: 72, w: 1536, h: 864 }, cap: { x: 188, y: 948, w: 1544, h: 124 }, phone: { x: 761, y: 44, w: 398, h: 862 } },
-  v: { W: 1080, H: 1920, win: { x: 40, y: 262, w: 1000, h: 1642 }, footage: { x: 44, y: 320, w: 992, h: 1580 }, cap: { x: 24, y: 30, w: 1032, h: 210 } },
+  v: { W: 1080, H: 1920, win: { x: 92, y: 262, w: 896, h: 1640 }, footage: { x: 96, y: 320, w: 888, h: 1578 }, cap: { x: 24, y: 30, w: 1032, h: 210 } },
 };
 
 // The shot list. `film` names one filmed shot, or several cut hard one after the other in equal parts.
@@ -48,12 +48,12 @@ const SHOTS = [
   { card: 'boot', dur: 3.4, tr: ['fadewhite', 0.3] },
   { card: 'logo', dur: 4.0, tr: ['star', 0.7] },
   { film: ['start'], dur: 5.0, title: 'RIDE AMSTERDAM — Reguliersgracht', word: 'EXPLORE!', sub: 'A whole city to ride, <b>built from open data</b>', tr: ['circleopen', 0.5] },
-  { film: ['question'], dur: 6.6, title: 'RIDE AMSTERDAM — By bike', word: 'LEARN!', sub: 'Every canal and street you pass <b>is a question</b>', tr: ['pixelize', 0.5] },
+  { film: ['question'], dur: 6.6, title: 'RIDE AMSTERDAM — By bike', word: 'LEARN!', sub: 'Turn into a street and <b>its sign goes up</b>', tr: ['pixelize', 0.5] },
   { film: ['shops'], dur: 4.6, title: 'RIDE AMSTERDAM — Haarlemmerdijk', word: 'BROWSE!', sub: 'Real shopping streets, <b>shop by shop</b>', tr: ['wipeleft', 0.5] },
   { film: ['boat'], dur: 4.8, title: 'RIDE AMSTERDAM — Prinsengracht by boat', word: 'SAIL!', sub: 'Swap the bike for a boat and <b>cruise the canals</b>', tr: ['circleclose', 0.5] },
   { film: ['rijksmuseum', 'mill', 'munt', 'centraal'], dur: 5.2, title: 'RIDE AMSTERDAM — Sights', word: 'DISCOVER!', sub: 'More than a thousand buildings <b>modelled one by one</b>', tr: ['star', 0.7] },
   { film: ['phone'], device: 'phone', only: 'h', dur: 4.0, word: 'POCKET IT!', sub: 'Plays on <b>your phone</b>, too', tr: ['circleopen', 0.5] },
-  { film: ['again'], dur: 4.8, title: 'RIDE AMSTERDAM — A week later', word: 'REMEMBER!', sub: 'Same corner, a week later: <b>now you know it</b>', tr: ['fadewhite', 0.5] },
+  { film: ['again'], dur: 6.6, title: 'RIDE AMSTERDAM — A week later', word: 'REMEMBER!', sub: 'Same corner, a week later: <b>find the turn yourself</b>', tr: ['fadewhite', 0.5] },
   { card: 'end', dur: 4.4 },
 ];
 const PLAN = { h: SHOTS.filter(s => s.only !== 'v'), v: SHOTS.filter(s => s.only !== 'h') };

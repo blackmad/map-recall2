@@ -50,6 +50,10 @@
    ],
    "hoist": false,
    "id": "front0",
+   "panes": [
+    4,
+    6
+   ],
    "partyClip": true,
    "storeyHeights": [
     2.4,

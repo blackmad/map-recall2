@@ -10,7 +10,8 @@ import { BUSH_LEAF, BUSH_PLAIN } from '../houseboatVolumes';
 import { PLANTER_BOX_CROWN_TRIS, PLANTER_BOX_STEM } from '../shopProps/props';
 import { STOREFRONT_PLANTER_CROWN_TRIS, STOREFRONT_PLANTER_STEM } from '../storefrontPlanter';
 import { HIDDEN } from '../look/highlight';
-import { freePlantsOn, KEEP_NORMAL, loadPack, packTexture, type PlantPack } from './pack';
+import { softLeafEdges } from '../look/leafEdges';
+import { calmFar, freePlantsOn, KEEP_NORMAL, loadPack, packTexture, type PlantPack } from './pack';
 
 /** What a chunk draws: a box is eight triangles in a row, a bush eighteen; three corners each. */
 const BOX_CORNERS = 3 * (4 + BLOSSOMS), BUSH_CORNERS = 3 * 18;
@@ -56,9 +57,9 @@ export function findBushes(positions: Float32Array, tints: Uint8Array): HousePla
 }
 /** The potted trees at shop doors, each told by its stem: two triangles of one brown and two of another, then the crown. */
 const POTTED = [
-  { stem: STOREFRONT_PLANTER_STEM, crown: 3 * STOREFRONT_PLANTER_CROWN_TRIS, below: 0.12, model: 'plant-mound/near' as PlantModel },
-  // A third of a metre wide and up to 2,700 in a z14 tile: 106 triangles each, not 348.
-  { stem: PLANTER_BOX_STEM, crown: 3 * PLANTER_BOX_CROWN_TRIS, below: 0.03, model: 'plant-mound/mid' as PlantModel },
+  { stem: STOREFRONT_PLANTER_STEM, crown: 3 * STOREFRONT_PLANTER_CROWN_TRIS, below: 0.06, wide: 1, model: 'plant-mound/near' as PlantModel },
+  // A third of a metre wide and up to 2,700 in a z14 tile, so the cheaper ball. It sits on the pot's rim, over the stem: a ball on a stick this small looked like a toy.
+  { stem: PLANTER_BOX_STEM, crown: 3 * PLANTER_BOX_CROWN_TRIS, below: 0.1, wide: 1.3, model: 'plant-mound/mid' as PlantModel },
 ].map(k => ({ ...k, stem: k.stem.map(rgb) }));
 /**
  * Those trees' crowns in a chunk of walls or of kits (storefrontPlanter.ts, shopProps/props.ts `planterBox`). Pot and stem stay.
@@ -78,7 +79,7 @@ export function findPottedTrees(positions: Float32Array, tints: Uint8Array, indi
     const width = Math.max(hi[0] - lo[0], hi[1] - lo[1]), z = lo[2] - kind.below, turn = lo[0] * 7 + lo[1] * 11;
     // The crown's own corners stand together and are no wider than a small tree's.
     if (width < 0.2 || width > 1.6 || end - at >= kind.crown) continue;
-    out.push({ model: kind.model, at, corners: end - at + 1, low: positions[3 * at + 2] - z, x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z, width, deep: width, high: hi[2] - z, nx: Math.sin(turn), ny: Math.cos(turn), colour: colour.map(Math.round) as [number, number, number] });
+    out.push({ model: kind.model, at, corners: end - at + 1, low: positions[3 * at + 2] - z, x: (lo[0] + hi[0]) / 2, y: (lo[1] + hi[1]) / 2, z, width: width * kind.wide, deep: width * kind.wide, high: hi[2] - z, nx: Math.sin(turn), ny: Math.cos(turn), colour: colour.map(Math.round) as [number, number, number] });
     i = from + kind.crown - 3;
   }
   return out;
@@ -107,25 +108,44 @@ export class PlantParts {
     const { THREE } = this, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, vertexColors: true, map: packTexture(THREE, this.pack!), alphaTest: 0.4 });
     m.onBeforeCompile = (shader: any) => {
       shader.vertexShader = 'attribute float bark;\n' + shader.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
+      shader.fragmentShader = calmFar(shader.fragmentShader).replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
     };
     m.customProgramCacheKey = () => 'canal-house-plants';
-    return (this.material = m);
+    return (this.material = softLeafEdges(m));
   }
 }
 
 type Held = { mesh: any; plants: HousePlant[] };
 export class HousePlants {
-  private readonly parts: PlantParts; private asked = false; private readonly waiting = new Map<any, HousePlant[]>();
-  constructor(private readonly THREE: any, root: string, private readonly arrived: () => void) { this.parts = new PlantParts(THREE, root); }
+  private readonly parts: PlantParts; private asked = false; private warmed = false; private readonly waiting = new Map<any, HousePlant[]>();
+  constructor(private readonly THREE: any, root: string, private readonly arrived: () => void, private readonly compile?: (mesh: any) => Promise<void>) { this.parts = new PlantParts(THREE, root); }
   static on = (): boolean => freePlantsOn('boxes');
 
   /** Plants for a chunk's mesh, over triangles already folded away. */
   plant(chunk: any, all: HousePlant[]): void {
     if (!all.length) return;
-    if (!this.parts.here) {
+    if (!this.parts.here || !this.warmed) {
       this.waiting.set(chunk, all);
-      if (!this.asked) { this.asked = true; void this.parts.ready().then(ok => { if (!ok) return; for (const [c, a] of this.waiting) this.plant(c, a); this.waiting.clear(); this.arrived(); }); }
+      if (!this.asked) {
+        this.asked = true;
+        void this.parts.ready().then(async ok => {
+          if (!ok) return;
+          if (this.compile) {
+            const firstModel = [...this.waiting.values()][0]?.[0]?.model;
+            if (firstModel) {
+              const probe = new this.THREE.InstancedMesh(this.parts.shape(firstModel), this.parts.leaves(), 1);
+              probe.setColorAt(0, new this.THREE.Color(1, 1, 1));
+              probe.castShadow = false; probe.receiveShadow = true;
+              await this.compile(probe);
+              probe.dispose();
+            }
+          }
+          this.warmed = true;
+          for (const [c, a] of this.waiting) this.plant(c, a);
+          this.waiting.clear();
+          this.arrived();
+        });
+      }
       return;
     }
     const { THREE } = this, colour = new THREE.Color(), held: Held[] = [];

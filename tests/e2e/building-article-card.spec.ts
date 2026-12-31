@@ -12,15 +12,17 @@ import { openRoute } from './helpers';
 const CAM = ['jumpTo', 'easeTo', 'flyTo', 'setCenter', 'setZoom', 'setBearing', 'setPitch'];
 /** Emerald Empire / Venetiëhof: BAG pand of the apartment ring (OSM relation 3679879). */
 const EMERALD = { id: 'NL.IMBAG.Pand.0363100012102098', center: [4.94757, 52.37717] as [number, number] };
-/** Gebouw Batavia, Prins Hendrikkade: an article joined by its Wikidata point (no OSM tag), Dutch-only, translated. */
+/** Gebouw Batavia, Prins Hendrikkade: an article joined by its Wikidata point (no OSM tag), Dutch-only, with a fact in English. */
 const BATAVIA = { id: 'NL.IMBAG.Pand.0363100012171926', center: [4.90167, 52.37665] as [number, number] };
 
 async function boot(page: Page) {
-  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false });
+  await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false, query: '?world=live' });
+  // A landmark question owns the bottom of the screen and would hide the card.
+  await page.evaluate(() => { (window as any).canalRecallGame._landmarkQuestionsOn = () => false; });
   await page.waitForFunction(() => {
     const vm = (window as any).canalRecallGame.vectorMap;
     return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size > 3;
-  }, null, { timeout: 120_000 });
+  }, null, { timeout: 240_000 });
   await page.evaluate((cam) => {
     const g = (window as any).canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;
     for (const k of cam) { map['__' + k] = map[k]; map[k] = () => map; }
@@ -78,7 +80,7 @@ async function clickBuilding(page: Page, id: string) {
 }
 
 test('an ordinary building with a Wikipedia article opens it: Emerald Empire and Gebouw Batavia', async ({ page }) => {
-  test.setTimeout(400_000);
+  test.setTimeout(540_000);
   await boot(page);
 
   await lookAt(page, EMERALD.center, 16.6, 55, 20);
@@ -90,6 +92,7 @@ test('an ordinary building with a Wikipedia article opens it: Emerald Empire and
   const emerald = await clickBuilding(page, EMERALD.id);
   expect(emerald.type).toBe('building');
   expect(emerald.detail).toMatch(/Jo Coenen/);
+  expect(emerald.detail).toMatch(/girdle of emerald|quarter circle/); // a fact, not the article's first lines
   expect(emerald.extractLang).toBe('en');
   expect(emerald.wikipediaUrl).toMatch(/wikipedia\.org\/wiki\/Emerald_Empire/);
   expect(emerald.imageUrl).toMatch(/^https:\/\//);
@@ -98,13 +101,19 @@ test('an ordinary building with a Wikipedia article opens it: Emerald Empire and
     await page.screenshot({ path: `${process.env.SHOT_DIR}/emerald-empire-card.png` });
   }
 
-  await lookAt(page, BATAVIA.center, 17.2, 50, 0);
-  await resident(page, BATAVIA.id);
-  await clickBuilding(page, BATAVIA.id);
-  // A mapped place ("Batavia") shares the footprint: its POI card keeps the
-  // name and gains the article's lede and link (_poiCardWithArticle).
-  await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame._landmarkNotice?.detail || ''), { timeout: 10_000 }).toMatch(/Prins Hendrikkade/);
-  const batavia = await clickBuilding(page, BATAVIA.id);
+  // Batavia is a hand-made model since 26 Dec 2026, so it has no roof in the
+  // ordinary building tiles to click: ask for its card by register number.
+  await page.evaluate((b) => {
+    const g = (window as any).canalRecallGame;
+    g._clearLandmarkNotice();
+    g._showLandmarkNotice(g._cardForClickedBuilding({ id: b.id, name: '', lngLat: b.center }), { kind: 'sticky' }, 'click');
+  }, BATAVIA);
+  const card = () => page.evaluate(() => {
+    const n = (window as any).canalRecallGame._landmarkNotice;
+    return { name: n?.name ?? '', detail: n?.detail ?? '', extractLang: n?.extractLang, wikipediaUrl: n?.wikipediaUrl };
+  });
+  await expect.poll(async () => (await card()).detail, { timeout: 20_000 }).toMatch(/arak/);
+  const batavia = await card();
   expect(batavia.name).toMatch(/Batavia/);
   expect(batavia.extractLang).toBe('en');
   expect(batavia.wikipediaUrl).toMatch(/wikipedia\.org/);

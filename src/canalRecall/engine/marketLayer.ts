@@ -19,6 +19,7 @@
 // Lane market-stalls-20261120 added the Dappermarkt, the Westerstraat and Noordermarkt Monday markets and the
 // Lindenmarkt to the same lines file; nothing here changed but the schedule.
 import { LeftOutWait, onKnownGround } from '../rendererShared/knownGround';
+import { PixelRelease, paintedTexture, releasesPixels } from '../rendererShared/pixelRelease';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile, type MarketSchedule } from '../markets/placer';
 import { hallenInstances } from '../markets/hallenEntrance';
@@ -42,6 +43,15 @@ export function marketSchedule(search: string = W().location?.search ?? '', now?
   return parseMarketDay(new URLSearchParams(search).get('marketDay'), now);
 }
 const ORIGIN: [number, number] = [4.9, 52.37];
+/** Scale for the market stall sign sheet (`512 × 1328` by default: 3.45 MB RGBA+mips instead of 13.8 MB at `1024 × 2656`, `?marketSignScale=1` restores 1.0). */
+export function marketSignScaleFromSearch(search: string = W().location?.search ?? ''): number {
+  const raw = new URLSearchParams(search).get('marketSignScale');
+  if (raw !== null && raw !== '') {
+    const n = Number(raw);
+    if (Number.isFinite(n) && n >= 0.25 && n <= 2) return n;
+  }
+  return 0.5;
+}
 /** Markets draw from this zoom, within this distance of the rider (from the market's nearest stall). */
 export const MARKET_MIN_ZOOM = 15.5;
 export const MARKET_RADIUS_M = 600;
@@ -87,7 +97,8 @@ export class MarketLayer {
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
     this.clipFromLocal = new THREE.Matrix4(); this.frustum = new THREE.Frustum();
     this.unregister = opts.sharedFrame?.register('markets', {
-      root: this.scene, mercatorFromLocal: () => this.transform.elements,
+      root: this.scene, lateRoot: () => this.scene, mercatorFromLocal: () => this.transform.elements,
+      onContextRestored: () => this.pixels.restore(),
       beforeRender: (ctx: any) => {
         const on = !this.suspended && ctx.zoom >= MARKET_MIN_ZOOM && this.meshes.length > 0;
         if (this.goods) this.goods.mesh.visible = on && this.goods.size > 0;
@@ -145,12 +156,20 @@ export class MarketLayer {
     const reach = nearReach(this.stands.map(far), this.nearM, this.nearStalls);
     this.goods?.choose(this.goodsAt.map(p => far(p) < reach));
   }
+  private readonly pixels = new PixelRelease(releasesPixels());
   /** The lettered boards: one texture, each instance's cell in the red and green of its colour (stallSigns.ts signOffset). */
   private signMaterialOf(THREE: any): any {
     if (this.signs) return this.signs;
-    const canvas = document.createElement('canvas'); canvas.width = ATLAS_W; canvas.height = ATLAS_H;
-    paintSigns(canvas.getContext('2d')!);
-    const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
+    const scale = marketSignScaleFromSearch();
+    const map = paintedTexture(THREE, this.pixels, () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(ATLAS_W * scale));
+      canvas.height = Math.max(1, Math.round(ATLAS_H * scale));
+      const ctx = canvas.getContext('2d')!;
+      if (scale !== 1) ctx.scale(scale, scale);
+      paintSigns(ctx);
+      return canvas;
+    }); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
     const m = new THREE.MeshStandardMaterial({ map, roughness: 0.8, metalness: 0, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -14 });
     m.onBeforeCompile = (shader: any) => { shader.vertexShader = shader.vertexShader.replace('#include <color_vertex>',
       '#ifdef USE_INSTANCING_COLOR\n vColor.rgb = vec3(1.0);\n vMapUv += vec2(instanceColor.r, -instanceColor.g);\n#endif'); };

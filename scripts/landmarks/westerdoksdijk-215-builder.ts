@@ -12,24 +12,30 @@ import {runGrid} from '../../src/canalRecall/landmarks/planeRuns';
  * rectified Gemeente Amsterdam panoramas (CC BY 4.0) listed per wall in westerdoksdijk-215-inventory.json; `s` is metres
  * along the 3DBAG wall line from the crop's left end (photo positions re-anchored on the 3DBAG wall breaks where the crop's
  * scale drifts), heights over the street:
- *  - Westerdoksdijk (w01-275, 2024 crop, 2018 second view): a red-brown brick block with stacked full-width balconies, a
- *    low red-brown brick piece, the dark stepped-cantilever terrace block (two gallery storeys over a glazed plinth, then
+ *  - Westerdoksdijk (w01-275, 2024 crop, 2018 second view): a grey-brown brick block with one stack of balconies, a
+ *    low grey-brown brick piece, the dark stepped-cantilever terrace block (two gallery storeys over a glazed plinth, then
  *    staggered deep terrace slabs with dark balustrades to the roof), the glazed lobby, the grey-brown brick loggia grid
  *    (two bays per storey, each a big window beside a railed loggia, the pair alternating storey by storey), a low brick
- *    frame of wide openings and a second balcony block;
+ *    frame of wide openings and a second block with loose balconies that change place
+ *    every storey; behind the loggia grid the two or three glazed top storeys of its tower (w08, 2021 view from across the water);
  *  - the north street (w02-5, 2024 + 2020): a three-storey grey-brown brick plinth of ground-floor front doors and two
  *    storeys of perforated brick lattice screens alternating with loggias, a grey-brown tower with staggered punched windows
  *    on its left and a dark brown tower with vertical slit windows on its right, a passage through the plinth;
  *  - the south street (w03-185, 2022): a grey brick block of tall narrow windows under a pale top, the low grey brick row
  *    with picture windows over a row of slit windows and a passage, the pale buff 12-storey tower, a pale brick corner;
- *  - the east quay (w04-104, 2022): red-brown brick with red-framed window pairs, a buff brick front of big windows either
- *    side of a loggia stack, a red-brown corner with white-framed windows.
+ *  - the east quay (w04-104, 2022): grey-brown brick with red-framed window pairs, a pale grey brick front of big windows either
+ *    side of a loggia stack, a grey-brown corner with white-framed windows.
  * The three short east walls (w05-96, w06-86, w07-91) get a scatter of mixed windows over a ground floor of narrow tall
  * windows (their crops show that rhythm); courtyard and set-back walls take the inferred grid.
  * Local helpers worth lifting into hand-block-kit.ts: `terrace` (closed cantilever slab + solid balustrade, any length)
  * and `latticeRows` (perforated brick screen modules alternating with loggias).
  */
-const src = source as unknown as Src;
+const raw = source as unknown as Src;
+/** The tower's canal wall stands back above 22.5 m: it is run down behind the lower roof, so the kit reads it as a measured front (w08), not as a set-back storey. */
+const src: Src = {...raw, surfaces: raw.surfaces.map(sf => {
+  const r = sf.rings[0], foot = Math.min(...r.map(p => p[1])), x = r.map(p => p[0]);
+  return sf.type === 'WallSurface' && foot > 22 && foot < 23 && Math.max(...x) < -23.9 && Math.min(...x) > -25.5 && r.some(p => Math.abs(p[2] - 9.2) < 0.2) ? {...sf, rings: [r.map(p => (p[1] < 23 ? [p[0], 12.5, p[2]] : p))]} : sf;
+})};
 
 const EBRICK: Col = 'brick', REDB: Col = 'ochre', DARK: Col = 'dark', CONC: Col = 'concrete', RED: Col = 'red', SAND: Col = 'sandstone';
 const GREYB: Col = 'greyBrick', SLIT: Col = 'blue', SBRICK: Col = 'bronze', PALE: Col = 'gold', RFRAME: Col = 'copper', BROWN: Col = 'pink';
@@ -38,7 +44,7 @@ const INSIDE: Col = 'green', LIGHT: Col = 'stone', GLASS: Col = 'glass';
 /** Deep railed loggia: dark (or light) back wall, a rail bar 1 m over the floor. */
 const LOGGIA = (back: Col = INSIDE): OpenOpts => ({depth: 1.3, back, frame: 'frame', edge: 0, bars: [1.0]});
 /** Perforated brick lattice: a shallow dark field crossed by brick bars (bars 6 cm wide, 5 cm deep). */
-const LATTICE: OpenOpts = {depth: 0.08, back: DARK, frame: GREYB, cols: 3, rows: 3, edge: 0.08};
+const LATTICE: OpenOpts = {depth: 0.08, back: DARK, frame: GREYB, cols: 2, rows: 2, edge: 0.08};
 /** Frameless glazed hole: the many minor windows (towers, slits, short walls) stay under the 40k triangle budget. */
 const PLAIN: OpenOpts = {edge: 0, depth: 0.2};
 
@@ -52,15 +58,12 @@ function terrace(b: BuildingTools, F: FR, s0: number, s1: number, y: number, d: 
 
 // ---- Westerdoksdijk (w01-275) ---------------------------------------------------------------------------------------
 const BAL_FLOORS = [3.2, 5.95, 8.7, 11.45, 14.2, 16.95, 19.7];
-const balconyBlock = (s0: number, s1: number, punched: number[]): Win[] => [
-  ...BAL_FLOORS.flatMap(f => ribbon(s0, s1, [f + 0.2, f + 2.2], 1.4, PLAIN)),
-  ...grid(punched, 1.3, BAL_FLOORS.map(f => [f + 0.6, f + 2.2] as [number, number])),
-  ...grid([...Array.from({length: Math.floor((s1 - s0) / 2.5)}, (_, k) => s0 + 1.25 + 2.5 * k), ...punched], 1.5, [[0.4, 2.7]]),
-];
-const balconyStack = (b: BuildingTools, F: FR, s0: number, s1: number) => {
-  const n = Math.ceil((s1 - s0) / 6.5), w = (s1 - s0) / n;
-  for (const y of BAL_FLOORS) for (let k = 0; k < n; k++) balcony(b, F, s0 + k * w + 0.05, w - 0.1, 1.4, y, {slab: CONC, parapet: SBRICK, slabT: 0.25, railH: 1.0, sides: true});
+const balconyBlock = (s0: number, s1: number, pitch: number): Win[] => {
+  const cols = Array.from({length: Math.floor((s1 - s0) / pitch)}, (_, k) => s0 + pitch * (k + 0.5));
+  return [...grid(cols, pitch - 0.5, BAL_FLOORS.map(f => [f + 0.2, f + 2.25] as [number, number])), ...grid(cols, pitch - 0.7, [[0.4, 2.7]], PLAIN)];
 };
+/** Loose balconies, `w` m wide, that jut out far before the wall: `at` gives their places storey by storey (2026-12-27: they were one band). */
+const balconies = (b: BuildingTools, F: FR, at: number[][], w: number, d: number) => BAL_FLOORS.forEach((y, k) => { for (const s of at[k % at.length]) balcony(b, F, s - w / 2, w, d, y, {slab: CONC, parapet: SBRICK, slabT: 0.25, railH: 1.0, sides: true}); });
 const TER_FLOORS = [3.9, 6.9, 9.9, 12.9, 15.9, 18.9];
 // the loggia grid: per storey, the left and right bay each a big window beside a loggia, 'WL' or 'LW'
 const E_ROWS: [[number, number], string, string][] = [
@@ -77,9 +80,9 @@ const eBay = (s0: number, s1: number, y: [number, number], kind: string): Win[] 
 const W01: Front = {
   tag: 'w01-275', a: [-27.74, -55.47], b: [-36.89, 58.19], n: [-0.9968, -0.0803],
   segs: [
-    {s: [0, 19.0], bands: [[99, REDB]], wins: balconyBlock(0.5, 12.6, [14.3, 16.9])},
+    {s: [0, 19.0], bands: [[99, REDB]], wins: balconyBlock(0.6, 18.6, 2.57)},
     {s: [19.0, 31.6], bands: [[99, REDB]], wins: [
-      ...grid([20.3, 23.0, 25.7, 30.5], 1.8, [[4.5, 6.8], [7.4, 9.7]], {cols: 2}),
+      ...grid([20.3, 23.0, 25.7, 30.5], 1.8, [[4.5, 6.8], [7.4, 9.7]]),
       door(20.3, 1.2, DARK, 2.6), ...grid([23.0, 25.7], 1.8, [[0.5, 2.9]]), door(30.5, 1.4, DARK, 2.8),
     ]},
     // the terrace block's core: glazed plinth, a glazed storey behind every terrace
@@ -97,11 +100,11 @@ const W01: Front = {
       ...[[64.8, 68.1], [68.3, 72.6], [73.2, 76.2], [76.4, 81.0]].map(([a, c]) => ({s: (a + c) / 2, w: c - a, y: [0.4, 3.5] as [number, number], o: {cols: 2, depth: 0.25}})),
     ]},
     {s: [81.5, 94.4], bands: [[99, EBRICK]], wins: grid([84.6, 90.6], 5.6, [[0.4, 3.5], [4.5, 6.6], [7.3, 9.4]], {cols: 4, depth: 0.35})},
-    {s: [94.4, 114.1], bands: [[99, REDB]], wins: balconyBlock(95.0, 113.2, [])},
+    {s: [94.4, 114.1], bands: [[99, REDB]], wins: balconyBlock(95.0, 113.6, 1.86)},
   ],
   extra: (b, F) => {
-    balconyStack(b, F, 0.4, 12.7);
-    balconyStack(b, F, 95.0, 113.3);
+    balconies(b, F, [[11.8]], 4.4, 1.5);
+    balconies(b, F, [[98.1, 107.9], [102.4, 111.6]], 4.1, 1.7);
     // the stepped cantilevers: two gallery storeys over the plinth, then staggered deep terraces up to the roof terrace
     for (const y of [3.9, 6.9]) terrace(b, F, 31.7, 64.2, y, 1.8);
     terrace(b, F, 28.0, 54.0, 9.9, 3.0);
@@ -110,6 +113,16 @@ const W01: Front = {
     terrace(b, F, 30.8, 42.0, 18.9, 4.0); terrace(b, F, 42.0, 50.4, 18.9, 2.5);
     terrace(b, F, 34.7, 45.0, 21.9, 3.0);
   },
+};
+
+/** The top of the tower behind the loggia grid: per half a wide pane and a field of narrow slats, changing sides storey by storey. */
+const TOP_ROWS: [number, number][] = [[23.7, 25.9], [26.8, 29.1], [30.1, 32.5]];
+const W08: Front = {
+  tag: 'w08-top', a: [-23.94, 9.22], b: [-25.64, 27.12], n: [-0.9955, -0.0945],
+  segs: [{s: [0, 18.0], bands: [[99, EBRICK]], wins: TOP_ROWS.flatMap((y, k): Win[] => {
+    const wide = (s: number): Win => ({s, w: 4.4, y, o: {cols: 1, depth: 0.2}}), slats = (s: number): Win => ({s, w: 3.2, y, o: {cols: 4, edge: 0, depth: 0.2, bar: 0.12}});
+    return k % 2 ? [wide(2.8), slats(6.9), slats(11.1), wide(15.2)] : [slats(2.2), wide(6.3), wide(11.7), slats(15.8)];
+  })}],
 };
 
 // ---- the north street (w02-5) ---------------------------------------------------------------------------------------
@@ -137,7 +150,7 @@ const W02: Front = {
       ...grid([1.5, 4.0, 6.5, 9.0], 1.4, [[0.4, 2.8]]),
     ]},
     {s: [10.5, 33.6], bands: [[99, GREYB]], wins: [
-      ...TOWER_SILLS.flatMap((y, k) => grid(k % 2 ? [12.9, 15.5, 17.0, 20.8, 23.7, 25.1, 27.0, 31.0] : [11.8, 13.2, 16.4, 19.9, 21.3, 24.6, 28.2, 29.6, 32.6], 1.1, [[y, y + 1.6]], {cols: 2})),
+      ...TOWER_SILLS.flatMap((y, k) => grid(k % 2 ? [12.9, 15.5, 17.0, 20.8, 23.7, 25.1, 27.0, 31.0] : [11.8, 13.2, 16.4, 19.9, 21.3, 24.6, 28.2, 29.6, 32.6], 1.1, [[y, y + 1.6]])),
       ...latticeRows(10.6, 33.6), ...plinthDoors(10.6, 33.6),
     ]},
     {s: [33.6, 60.6], bands: [[99, GREYB]], wins: [...latticeRows(33.6, 60.6), ...plinthDoors(33.7, 60.6)]},
@@ -158,7 +171,7 @@ const W02: Front = {
 // ---- the south street (w03-185) -------------------------------------------------------------------------------------
 const W03_NARROW: [number, number][] = [[4.2, 6.4], [7.2, 9.4], [10.1, 12.3], [13.1, 15.3]];
 const lowRow = (big: number[], bigW: number, slits: number[]): Win[] => [
-  ...grid(big, bigW, [[3.9, 5.8]], {cols: 3}), ...grid(slits, 0.5, [[6.6, 8.6]], PLAIN),
+  ...grid(big, bigW, [[3.9, 5.8]], {cols: 2}), ...grid(slits, 0.5, [[6.6, 8.6]], PLAIN),
 ];
 const TOWER_ROWS: [number, number][] = [[3.8, 5.9], [6.6, 8.6], ...Array.from({length: 9}, (_, k) => [9.2 + 2.71 * k, 11.2 + 2.71 * k] as [number, number])];
 const W03_COLS = Array.from({length: 12}, (_, k) => 1.2 + 1.45 * k);
@@ -174,8 +187,8 @@ const W03: Front = {
     ]},
     {s: [36.3, 54.5], bands: [[99, PALE]], wins: [
       door(38.0, 2.0, GLASS, 3.0), door(47.3, 2.8, GLASS, 3.0),
-      ...grid([38.0], 3.0, TOWER_ROWS, {cols: 3}), ...grid([47.3], 2.8, TOWER_ROWS, {cols: 3}),
-      ...grid([40.97, 42.2, 43.5, 44.7, 49.8, 51.1, 52.3, 53.6], 0.65, [[0.4, 3.0], ...TOWER_ROWS]),
+      ...grid([38.0], 3.0, TOWER_ROWS, {cols: 2}), ...grid([47.3], 2.8, TOWER_ROWS, {cols: 2}),
+      ...grid([40.97, 42.2, 43.5, 44.7, 49.8, 51.1, 52.3, 53.6], 0.65, [[0.4, 3.0], ...TOWER_ROWS], PLAIN),
     ]},
     {s: [54.5, 67.7], bands: [[99, SBRICK]], wins: [
       ...lowRow([56.05, 60.5, 65.2], 2.6, [55.2, 56.5, 57.9, 59.2, 60.6, 61.9, 63.3, 64.6, 66.0]),
@@ -198,21 +211,21 @@ const W04: Front = {
     {s: [0, 35.8], bands: [[99, RED]], wins: [
       {s: 33.75, w: 3.4, y: [0.3, 5.6], o: {cols: 2, rows: 2, depth: 0.3}},
       ...Array.from({length: 8}, (_, k) => [
-        ...grid([1.27 + 4.47 * k], 1.4, pairRows, {frame: RFRAME, bars: [1.0]}),
+        ...grid([1.27 + 4.47 * k], 1.4, pairRows, {frame: RFRAME}),
         ...grid([3.22 + 4.47 * k], 1.9, pairRows),
       ]).flat(),
       ...Array.from({length: 16}, (_, j) => grid([1.25 + 2.24 * j], 1.4, singleRows, {frame: j % 2 ? RFRAME : 'frame'})).flat(),
       ...grid(Array.from({length: 15}, (_, j) => 1.25 + 2.24 * j), 0.6, [[1.2, 2.6]], PLAIN),
     ]},
     {s: [35.8, 54.9], bands: [[99, SAND]], wins: [
-      ...grid([39.25], 5.2, [[0.4, 2.7], ...R6], {cols: 3}),
-      ...grid([52.2], 4.6, [[0.4, 2.7], ...R6], {cols: 3}),
+      ...grid([39.25], 5.2, [[0.4, 2.7], ...R6], {cols: 2}),
+      ...grid([52.2], 4.6, [[0.4, 2.7], ...R6], {cols: 2}),
       ...grid([43.85, 47.05], 2.4, R6.slice(2), LOGGIA(LIGHT)),
-      ...grid([43.85, 47.05], 2.4, [[0.4, 2.7], ...R6.slice(0, 2)], {cols: 2}),
+      ...grid([43.85, 47.05], 2.4, [[0.4, 2.7], ...R6.slice(0, 2)]),
     ]},
     {s: [54.9, 64.64], bands: [[99, RED]], wins: [
       door(56.9, 1.8, GLASS, 3.0),
-      ...grid([56.9, 63.3], 1.6, R6, {cols: 2, depth: 0.3}), ...grid([59.0, 61.2], 1.2, R6, {depth: 0.3}),
+      ...grid([56.9, 63.3], 1.6, R6, {depth: 0.3}), ...grid([59.0, 61.2], 1.2, R6, {depth: 0.3}),
       ...grid([59.0, 61.2, 63.3], 1.2, [[0.6, 2.8]]),
     ]},
   ],
@@ -254,7 +267,7 @@ const W06 = short('w06-86', [60.86, -29.49], [59.63, -48.3], [0.9979, -0.0654], 
 const framed = (F: Front): Front => ({...F, segs: F.segs.map(sg => ({...sg, wins: sg.wins.map(w => ({...w, o: {edge: 0.06, ...w.o}}))}))});
 // the east quay's red-framed windows keep their frames too: the red frame is that front's read
 const redFramed = (F: Front): Front => ({...F, segs: F.segs.map(sg => ({...sg, wins: sg.wins.map(w => w.o?.frame === RFRAME ? {...w, o: {edge: 0.06, ...w.o}} : w)}))});
-const STREETS = [framed(W01), W02, W03, redFramed(W04), W05, W06, W07];
+const STREETS = [framed(W01), framed(W08), W02, W03, redFramed(W04), W05, W06, W07];
 const onStreet = (c: [number, number]) => STREETS.some(F => {
   const L = Math.hypot(F.b[0] - F.a[0], F.b[1] - F.a[1]), u = [(F.b[0] - F.a[0]) / L, (F.b[1] - F.a[1]) / L];
   const s = (c[0] - F.a[0]) * u[0] + (c[1] - F.a[1]) * u[1], d = (c[0] - F.a[0]) * F.n[0] + (c[1] - F.a[1]) * F.n[1];

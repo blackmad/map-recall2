@@ -72,9 +72,12 @@ export function dockSignUv(op: DockOperator, face: string): [number, number][] {
   const s = layout(op), [x, y, w, h] = s.at[face], u0 = x / s.w, u1 = (x + w) / s.w, v0 = 1 - (y + h) / s.h, v1 = 1 - y / s.h;
   return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
 }
-export function paintDockSigns(doc: { createElement(tag: string): any }, op: DockOperator): any {
-  const s = layout(op), canvas = doc.createElement('canvas'); canvas.width = s.w; canvas.height = s.h;
+export function paintDockSigns(doc: { createElement(tag: string): any }, op: DockOperator, scale = 1): any {
+  const s = layout(op), canvas = doc.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(s.w * scale));
+  canvas.height = Math.max(1, Math.round(s.h * scale));
   const c = canvas.getContext('2d'); if (!c) return null;
+  if (scale !== 1) c.scale(scale, scale);
   for (const [name, f] of Object.entries(DOCK_FACES[op])) { const [x, y, w, h] = s.at[name]; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.translate(x, y); f.paint(c, w, h); c.restore(); }
   return canvas;
 }

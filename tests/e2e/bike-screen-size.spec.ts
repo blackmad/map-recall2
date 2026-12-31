@@ -20,11 +20,14 @@ test('the chase bike takes a similar share of the screen on desktop and phone', 
   const share = await page.evaluate(() => {
     const g = (window as any).canalRecallGame;
     const map = g.vectorMap.camera;
-    const metresPerPx = 156543.03392 * Math.cos(map.center().lat * Math.PI / 180) / 2 ** map.zoom();
+    // The zoom counts 512 px tiles; until 2026-12-28 this read 256 and halved every share.
+    const metresPerPx = 78271.51696 * Math.cos(map.center().lat * Math.PI / 180) / 2 ** map.zoom();
     const bike = g.vectorMap._playerBike;
     const lengthM = 2.15 * bike.options.gameScale * bike.viewportScale() * (bike.zoomScale || 1);
     return lengthM / metresPerPx / Math.min(innerWidth, innerHeight);
   });
-  expect(share, 'bike length as a share of the viewport short side').toBeGreaterThan(0.02);
-  expect(share).toBeLessThan(0.06);
+  // A phone's view from above draws it larger, to be found at a glance (engine/aboveView.ts ABOVE_BIKE_SCALE, 2026-12-27).
+  const phone = test.info().project.name === 'iphone';
+  expect(share, 'bike length as a share of the viewport short side').toBeGreaterThan(phone ? 0.06 : 0.02);
+  expect(share).toBeLessThan(phone ? 0.13 : 0.06);
 });

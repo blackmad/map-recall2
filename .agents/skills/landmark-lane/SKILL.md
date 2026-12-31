@@ -135,8 +135,9 @@ npm run -s census -- --write
 ```
 
 Then one HISTORY line (installs, holds by gap, cost per reviewed building),
-the TODO bullets that moved, kit-gaps appended, crops archived to
-source-data, and the hand-back below.
+the TODO bullets that moved, kit-gaps appended, crops saved in
+the source-data checkout on the SSD (uncommitted; only verdicts, notes and
+manifests are pushed), and the hand-back below.
 
 ## Budget arithmetic and kill rules
 

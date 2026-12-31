@@ -7,6 +7,7 @@
 import { cityGlassGlsl, glassStops } from './cityGlass.ts';
 import { windowRecessOn } from './windowRecess.ts';
 import { BAR_HALF, REVEAL } from './clearWindows.ts';
+import { accentGlsl } from './maskPacking.ts';
 import { PHOTO_WALL_CELL_MEAN } from './palette.ts';
 
 /**
@@ -121,8 +122,8 @@ export function cellDebugMode(): CellDebug {
  * `?windowSdf=1` / `?windowSdf=0` (or `window.__canalRecallWindowSdf = true | false`). Unasked, desktop follows
  * WINDOW_SDF_DESKTOP_DEFAULT and touch WINDOW_SDF_TOUCH_DEFAULT. Desktop flipped on 2026-11-07 after a quiet
  * GPU-timer read on cf0f9d02e (6 alternating runs, DPR 2: dam painted 4.98 ms vs sdf 3.98, westerkerk 4.64 vs 4.43,
- * cost under the noise floor; lapVar +13 % at the user's S2 pose). Touch stays off until the user's iPhone has been
- * measured (the emulated profile read +1.6 ms at Dam); `?windowSdf=1` is the phone try-URL.
+ * cost under the noise floor; lapVar +13 % at the user's S2 pose). Touch followed on 2026-12-28, after two rides on the
+ * user's iPhone showed no clear cost (47.5 and 36.6 fps, ordinary ride 39.5); `?windowSdf=0` gives phones the painted panes.
  */
 export function windowSdfEnabled(touch = false): boolean {
   const g = globalThis as Record<string, unknown>;
@@ -132,8 +133,7 @@ export function windowSdfEnabled(touch = false): boolean {
   return touch ? WINDOW_SDF_TOUCH_DEFAULT : WINDOW_SDF_DESKTOP_DEFAULT;
 }
 export const WINDOW_SDF_DESKTOP_DEFAULT = true;
-/** Touch tier default (the brief: on only if the iPhone GPU cost holds; the emulated profile is not the phone's GPU). */
-export const WINDOW_SDF_TOUCH_DEFAULT = false;
+export const WINDOW_SDF_TOUCH_DEFAULT = true;
 
 /**
  * Far windows (lane far-windows-20261114, user note 8f03bc60 "can we really not get more detail (windows) at this draw
@@ -149,16 +149,15 @@ export const WINDOW_SDF_TOUCH_DEFAULT = false;
  * so they never draw one texel across a whole wall.
  *
  * `?farWindows=1|0` (or `window.__canalRecallFarWindows = true | false`); unasked, desktop FAR_WINDOWS_DESKTOP_DEFAULT,
- * touch FAR_WINDOWS_TOUCH_DEFAULT (unmeasured on the phone; its 128 px cells and DPR 3 flatten sooner anyway).
+ * touch as the analytic windows: `?windowSdf=0` alone gives phones exactly the windows they had before 2026-12-28.
  */
 export const FAR_WINDOWS_DESKTOP_DEFAULT = true;
-export const FAR_WINDOWS_TOUCH_DEFAULT = false;
 export function farWindowsEnabled(touch = false): boolean {
   const g = globalThis as Record<string, unknown>;
   const asked = g.__canalRecallFarWindows ?? pageParam('farWindows');
   if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return false;
   if (asked === true || asked === '1' || asked === 'true' || asked === 'on') return true;
-  return touch ? FAR_WINDOWS_TOUCH_DEFAULT : FAR_WINDOWS_DESKTOP_DEFAULT;
+  return touch ? windowSdfEnabled(true) : FAR_WINDOWS_DESKTOP_DEFAULT;
 }
 
 /**
@@ -281,6 +280,107 @@ const hexV3 = (hex: string) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.s
  * brick, reveal, lintel, sill, shutters) stays the painted texel. Blended out with the tier's `cellFar` (needs
  * CELL_TIER_PROBE), so the mean-colour fallback and the depth fade are unchanged.
  */
+/**
+ * Window inset (2026-12-27, David: "is the issue that the windows aren't inset enough?"): the frame and glass are drawn this far
+ * behind the wall, moved against the view, so the brick of the far jamb, the soffit or the sill shows from the side and the
+ * window shifts in its opening as you pass. No geometry: one ray step in the analytic window. `?windowInset=0` off, `=20` cm.
+ */
+export const WINDOW_INSET_CM_DEFAULT = 15;
+export function windowInsetCm(search?: string): number {
+  const asked = search === undefined ? pageParam('windowInset') : new URLSearchParams(search).get('windowInset');
+  const cm = asked === null || asked === '' ? WINDOW_INSET_CM_DEFAULT : Number(asked);
+  return Number.isFinite(cm) ? Math.min(60, Math.max(0, cm)) : WINDOW_INSET_CM_DEFAULT;
+}
+const WINDOW_INSET_CM = windowInsetCm();
+export const windowInsetOn = (): boolean => WINDOW_INSET_CM > 0;
+/** How light the opening's sides are against the wall: the jamb at the left of the opening, at its right, its top and its sill. */
+const INSET_SHADE = { near: 0.74, far: 0.86, soffit: 0.5, sill: 1.05 };
+/** One uniform for every material: 1 the inset, 0 the old look with none of its reads. The phone test (`/phone-test`) flips it to time the inset in one view. */
+// This file sits in several bundles (buildings, landmarks, engine): the first one loaded makes the uniform, the others take it.
+const phoneTest = globalThis as { __canalPhoneTestSwitches?: Record<string, { value: number }> };
+export const windowInsetMix: { value: number } = (phoneTest.__canalPhoneTestSwitches ??= {}).inset ??= { value: 1 };
+/** The steepest look into an opening, as shift over depth: beyond it a door down the street would be all jamb and no leaf. */
+const INSET_MAX_SLOPE = 3;
+/**
+ * Before `windowSdf(...)` in main, in uniform control flow (it takes derivatives): the facade-uv shift of a point the inset
+ * behind the wall, from the view-space position and the facade uv's own derivatives (metres per uv come out of them).
+ */
+export const windowInsetGlsl = (cm: number = WINDOW_INSET_CM): string => cm > 0 ? /* glsl */ `
+#ifdef CITY_CELL_INSET
+if (windowInsetMix > 0.5) {
+  vec3 wiP = -vViewPosition, wiX = dFdx(wiP), wiY = dFdy(wiP);
+  vec2 wiA = dFdx(vFacUv), wiB = dFdy(vFacUv);
+  float wiDet = wiA.x * wiB.y - wiA.y * wiB.x;
+  vec3 wiN = cross(wiX, wiY);
+  float wiL = length(wiN);
+  if (abs(wiDet) > 1e-12 && wiL > 1e-12) {
+    vec3 wiU = (wiX * wiB.y - wiY * wiA.y) / wiDet, wiV = (wiY * wiA.x - wiX * wiB.x) / wiDet;
+    float wiD = max(abs(dot(wiP, wiN / wiL)), length(wiP) / ${INSET_MAX_SLOPE.toFixed(1)});
+    insetPerM = 1.0 / wiD * vec2(dot(wiP, wiU) / dot(wiU, wiU), dot(wiP, wiV) / dot(wiV, wiV));
+  }
+}
+#endif` : '';
+/** A front door stands this far back when the windows do (wallShadeGrid.ts DOOR_RECESS: at 45 cm the jamb hid the leaf from along the street). */
+export const DOOR_INSET_CM = 20;
+/**
+ * The inset itself. `insetSide`: how far past an opening's sides the ray went, as the light of the side it met (0: none).
+ * `cellInset(uv, layer, c, m)`: the painted doors, and every painted window where the windows are not analytic, set back:
+ * inside a table rect the cell is read again at the shifted point. Two more texture reads there, none elsewhere.
+ */
+export const CELL_INSET_GLSL = WINDOW_INSET_CM > 0 ? /* glsl */ `
+#ifdef CITY_CELL_INSET
+uniform highp sampler2D windowTable;
+uniform float windowInsetMix;
+// Facade uv a point moves by per metre behind the wall, set in main (windowInsetGlsl).
+vec2 insetPerM = vec2(0.0);
+float insetSide(vec2 p, vec2 q, vec4 r) {
+  vec2 sh = q - p, over = max(max(r.xz - q, q - r.yw), vec2(0.0)) / max(abs(sh), vec2(1e-5));
+  float deep = 1.0 - clamp(max(over.x, over.y), 0.0, 1.0);
+  float lit = over.x > over.y ? (q.x < p.x ? ${INSET_SHADE.near.toFixed(2)} : ${INSET_SHADE.far.toFixed(2)}) : (q.y > p.y ? ${INSET_SHADE.soffit.toFixed(2)} : ${INSET_SHADE.sill.toFixed(2)});
+  return lit * mix(1.0, 0.82, deep);
+}
+void cellInset(vec2 uv, float layer, inout vec3 c, inout vec2 m) {
+  if (windowInsetMix < 0.5) return;
+  vec2 gx = dFdx(uv), gy = dFdy(uv), p = fract(uv), fw = max(abs(gx) + abs(gy), vec2(1e-5));
+  // A hair past the rect: the frame's own blurred edge would stay behind on the wall as a dark or white line.
+  vec4 rim = vec4(-1.0, 1.0, -1.0, 1.0) * (0.6 * min(fw, vec2(0.012)).xxyy + 0.003);
+  int row = int(layer + 0.5);
+  vec4 r = texelFetch(windowTable, ivec2(13, row), 0);
+  bool door = r.y > 0.0;
+  r += rim;
+  float depth = ${(DOOR_INSET_CM / 100).toFixed(3)};
+  if (!door || p.x < r.x || p.x > r.y || p.y < r.z || p.y > r.w) {
+    vec4 head = texelFetch(windowTable, ivec2(0, row), 0);
+    depth = ${(WINDOW_INSET_CM / 100).toFixed(3)} * head.w;
+    int count = int(head.x + 0.5);
+    bool hit = false;
+#ifdef CITY_WINDOW_SDF
+    int n = count > 0 ? 0 : 2;
+#else
+    int n = count > 0 ? count : 2;
+#endif
+    for (int i = 0; i < ${WINDOW_MAX_GLSL}; i++) {
+      if (i >= n) break;
+      r = texelFetch(windowTable, ivec2(count > 0 ? 1 + 4 * i : 14 + i, row), 0);
+      if (r.y <= 0.0) break;
+      r += rim;
+      if (p.x > r.x && p.x < r.y && p.y > r.z && p.y < r.w) { hit = true; break; }
+    }
+    if (!hit) return;
+  }
+  // Gone before the opening is a few pixels wide, as the analytic windows are.
+  float w = smoothstep(4.0, 9.0, min((r.y - r.x) / fw.x, (r.w - r.z) / fw.y));
+  if (w <= 0.0) return;
+  vec2 q = p + insetPerM * depth;
+  vec2 in2 = clamp(min(q - r.xz, r.yw - q) / fw + 0.5, 0.0, 1.0);
+  float open = in2.x * in2.y;
+  vec3 at = vec3(clamp(q, r.xz, r.yw), layer);
+  vec4 cc = textureGrad(cells, at, gx, gy); vec2 mm = textureGrad(masks, at, gx, gy).rg;
+  vec3 jamb = vec3(insetSide(p, q, r) * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)});
+  c = mix(c, mix(jamb, cc.rgb, open), w);
+  m = mix(m, mix(vec2(1.0, 0.0), vec2(mm.r, ${accentGlsl('mm', 'cc')}), open), w);
+}
+#endif` : '';
 /** Window recess (look/windowRecess.ts): head, jamb and bar shade on the glass, a bevel on the frame. Read once. */
 const WINDOW_RECESS = windowRecessOn();
 const fl = (n: number) => n.toFixed(1);
@@ -296,11 +396,13 @@ export const WINDOW_SDF_GLSL = windowSdfGlsl(false);
  * view as radiance. Off, the text is exactly WINDOW_SDF_GLSL's. `recess` (default the `windowRecess` flag) adds the
  * window recess shading; off, the text is exactly as before it.
  */
-export function windowSdfGlsl(glassView: boolean, recess: boolean = WINDOW_RECESS): string {
+export function windowSdfGlsl(glassView: boolean, recess: boolean = WINDOW_RECESS, insetCm: number = WINDOW_INSET_CM): string {
   const fc = recess ? 'fc' : 'frame.rgb';
   return /* glsl */ `
 #ifdef CITY_WINDOW_SDF
+#ifndef CITY_CELL_INSET
 uniform highp sampler2D windowTable;
+#endif
 // 1 in the game; the A/B probes set 0 to draw the painted cell in the same page and pose (tests/e2e/crisp-textures).
 uniform float windowSdfMix;
 // Band-limited windows (lane R3-B #231): [on, footprint, fade from px, fade to px], [frame min px, bar fade from px, to px, tent].
@@ -371,7 +473,18 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float wk = weight * smoothstep(fade.x, fade.y, sizePx);
     if (wk <= 0.0) continue;
     float outer = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
-    if (outer <= 0.0) continue;${recess ? `
+    if (outer <= 0.0) continue;${insetCm > 0 ? `
+    // Window inset: the ray goes on to the frame's plane; where it meets the opening's side first, that side is drawn, the
+    // brick darker the deeper it is. Everything below is drawn at the shifted point, so frame, bars and glass move together.
+    vec2 q = p + ${(insetCm / 100).toFixed(3)} * head.w * insetPerM * cell;
+    float inner = wsOpening(q, fw, r.x, r.y, r.z, r.w, shape, rise);
+    float side = max(outer - inner, 0.0);
+    if (side > 0.0) {
+      c = mix(c, vec3(insetSide(p / cell, q / cell, r / vec4(cell.x, cell.x, cell.y, cell.y)) * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), side * wk); m = mix(m, vec2(1.0, 0.0), side * wk);
+    }
+    p = q;
+    outer = min(outer, inner);
+    if (outer <= 0.0) continue;` : recess ? `
     // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
     // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
     float rvx = min(${fl(REVEAL.maxX)}, ${REVEAL.shareX.toFixed(2)} * (r.y - r.x)), rvy = min(${fl(REVEAL.maxY)}, ${REVEAL.shareY.toFixed(2)} * (r.w - r.z));
@@ -421,6 +534,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 9.5) {
+      // Counted panes (look/smallPanes.ts): three equal rows, 10 two across, 11 three across.
+      float nv = muntin < 10.5 ? 1.0 : 2.0, step3 = (px1 - px0) / (nv + 1.0);
+      if (band) { bh = wsBarFade(${B.pane}, fpx.y); bv = wsBarFade(${B.pane}, fpx.x); barMean = (1.0 - bh) * ${B.pane4} / hp + (1.0 - bv) * nv * 0.5 * ${B.pane4} / wp; }
+      bars = max(bh * max(wsBarH(p, fw, px0, px1, top - h / 3.0, ${B.pane}), wsBarH(p, fw, px0, px1, top - 2.0 * h / 3.0, ${B.pane})),
+        bv * max(wsBarV(p, fw, py0, py1, px0 + step3, ${B.pane}), wsBarV(p, fw, py0, py1, px1 - step3, ${B.pane})));
     } else if (muntin > 6.5) {
       // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
       // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).

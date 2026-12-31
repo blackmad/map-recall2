@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-539-541",
+ "pand": "0363100012169154",
+ "brief": "scripts/landmarks/herengracht-539-541-brief.md",
+ "signature": [
+  "attic",
+  "balcony",
+  "dormers",
+  "fanlight"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 29.7,
+   "centre": [
+    4.8945185,
+    52.365421
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 29.6,
+   "centre": [
+    4.8944285,
+    52.36517
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01784",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "attic",
+     "kind": "crest",
+     "where": "539: arms between two seated figures and urns over a balustrade",
+     "approxSizeM": [
+      14.5,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000597",
+     "how": "cartouche, lumps, urn, balustradeRun"
+    },
+    {
+     "id": "balcony",
+     "kind": "balcony-ironwork",
+     "where": "539: bowed balcony on carved consoles over the door",
+     "approxSizeM": [
+      3.3,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000597",
+     "how": "cantedBalcony, lumps"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "541: two arched dormers with hoist beams",
+     "approxSizeM": [
+      1.8,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000597",
+     "how": "lidDormer"
+    },
+    {
+     "id": "fanlight",
+     "kind": "window-shape",
+     "where": "539: round fanlight over the door",
+     "approxSizeM": [
+      2.2,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000597",
+     "how": "archMouth"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

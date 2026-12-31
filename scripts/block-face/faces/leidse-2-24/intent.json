@@ -55,15 +55,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#2a2824"
-      },
-      "windowShare": 0.55,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68,
-       0.68
-      ]
+      }
      }
     ],
     "palette": {
@@ -73,14 +65,23 @@
      "stone": "#dedad0",
      "cornice": "#dedad0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Lululemon",
     "category": "shop=clothes",
-    "osm": {"type": "node", "id": 12669703672, "name": "Lululemon"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 12669703672,
+     "name": "Lululemon"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: wide dark storefront, 5 storeys of 6 bays in red brick with cream stone bands, heavy bracketed cornice and 3 pediment dormers."
@@ -93,7 +94,14 @@
     "signage": "none legible",
     "roofline": "heavy cornice with 3 pediment dormers",
     "citation": "strip.jpg pand 1 (x 0-551 px)",
-    "photoRows": [1, 6, 6, 6, 6, 3],
+    "photoRows": [
+     1,
+     6,
+     6,
+     6,
+     6,
+     3
+    ],
     "photoGables": 0
    }
   },
@@ -126,14 +134,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#1e1e20"
-      },
-      "windowShare": 0.62,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+      }
      }
     ],
     "palette": {
@@ -144,14 +145,23 @@
      "stone": "#dedad0",
      "cornice": "#dedad0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "New Balance",
     "category": "shop=shoes",
-    "osm": {"type": "node", "id": 2729938426, "name": "New Balance"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2729938426,
+     "name": "New Balance"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: black shopfront NEW BALANCE, pale cream stucco, 4 storeys, 3 bays, bracketed cornice and 1 pointed dormer."
@@ -164,7 +174,13 @@
     "signage": "NEW BALANCE on black fascia",
     "roofline": "bracketed cornice with 1 spire dormer",
     "citation": "strip.jpg pand 2 (x 551-801 px)",
-    "photoRows": [1, 3, 3, 3, 1],
+    "photoRows": [
+     1,
+     3,
+     3,
+     3,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -196,14 +212,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#c8c6be"
-      },
-      "windowShare": 0.72,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+      }
      }
     ],
     "palette": {
@@ -214,11 +223,15 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie"],
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "bag-only",
     "note": "strip 2022-04-25: pale grey shopfront, narrow dark painted brick house, 4 storeys, 2 bays, flat cornice."
@@ -231,7 +244,12 @@
     "signage": "none",
     "roofline": "flat cornice",
     "citation": "strip.jpg pand 3 (x 801-929 px)",
-    "photoRows": [1, 2, 2, 2],
+    "photoRows": [
+     1,
+     2,
+     2,
+     2
+    ],
     "photoGables": 0
    }
   },
@@ -251,7 +269,7 @@
       "crownCap": "rounded",
       "crownShoulder": "concave",
       "doorBay": null,
-      "windows": "plain",
+      "windows": "sash",
       "bays": 2,
       "storeys": 3,
       "storeyHeights": [
@@ -264,13 +282,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#2a2622"
-      },
-      "windowShare": 0.72,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -280,11 +292,16 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "black-tile"}
+    "roof": {
+     "material": "black-tile"
+    }
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "bag-only",
     "note": "strip 2022-04-25: narrow brown brick house, dark shopfront, 3 storeys, 2 bays, tall bell gable."
@@ -297,7 +314,12 @@
     "signage": "none",
     "roofline": "bell gable with stone cap",
     "citation": "strip.jpg pand 4 (x 929-1058 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 1
    }
   },
@@ -340,13 +362,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#1e1e1c"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -356,14 +372,23 @@
      "stone": "#dedad0",
      "cornice": "#dedad0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Just Brands",
     "category": "shop=clothes",
-    "osm": {"type": "node", "id": 2729938291, "name": "Just Brands"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2729938291,
+     "name": "Just Brands"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: black shopfront (PME Legend / Just Brands), giant first-floor glazed oriel, 3 arched windows on 2nd floor, red brick with cream bands and arched dormer."
@@ -376,7 +401,12 @@
     "signage": "PME LEGEND on black fascia",
     "roofline": "heavy cornice with 1 wide arched dormer",
     "citation": "strip.jpg pand 5 (x 1058-1309 px)",
-    "photoRows": [1, 1, 3, 1],
+    "photoRows": [
+     1,
+     1,
+     3,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -408,13 +438,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#4a4c4e"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      },
      {
       "id": "b",
@@ -426,7 +450,7 @@
       "cornice": "heavy",
       "doorBay": null,
       "windows": "t-window",
-      "bays": 2,
+      "bays": 3,
       "storeys": 3,
       "storeyHeights": [
        4.0,
@@ -438,13 +462,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#4a4c4e"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -454,14 +472,23 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "COS",
     "category": "shop=clothes",
-    "osm": {"type": "node", "id": 2729938145, "name": "COS"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2729938145,
+     "name": "COS"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: grey COS shopfront spanning two historic brown-brick fronts (20B 2 wide bays left, 20A 3 bays right)."
@@ -474,7 +501,11 @@
     "signage": "COS on grey fascia",
     "roofline": "stepped heavy cornices",
     "citation": "strip.jpg pand 6 (x 1309-1649 px)",
-    "photoRows": [2, 5, 5],
+    "photoRows": [
+     2,
+     5,
+     5
+    ],
     "photoGables": 0
    }
   },
@@ -496,7 +527,7 @@
       "bays": 2,
       "storeys": 3,
       "storeyHeights": [
-       4.7,
+       3.8,
        3.6,
        3.4
       ],
@@ -506,13 +537,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#20201e"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -522,14 +547,23 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "C'est Magnifique",
     "category": "shop=bakery",
-    "osm": {"type": "node", "id": 2729938059, "name": "C'est Magnifique"},
-    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2729938059,
+     "name": "C'est Magnifique"
+    },
+    "bag": [
+     "bijeenkomstfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: black awning bakery front, brown brick, 3 storeys, 2 bays, bracketed cornice and ornate arched dormer."
@@ -542,7 +576,12 @@
     "signage": "C'EST MAGNIFIQUE on dark fascia",
     "roofline": "bracketed cornice with 1 arched dormer",
     "citation": "strip.jpg pand 7 (x 1649-1810 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -562,8 +601,8 @@
       "crownCap": "pediment",
       "crownShoulder": "concave",
       "doorBay": null,
-      "windows": "sash-small-panes",
-      "bays": 2,
+      "windows": "sash",
+      "bays": 3,
       "storeys": 3,
       "storeyHeights": [
        3.6,
@@ -575,13 +614,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#222226"
-      },
-      "windowShare": 0.76,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -592,14 +625,23 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "black-tile"}
+    "roof": {
+     "material": "black-tile"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Patrizia Pepe Hub",
     "category": "shop=clothes",
-    "osm": {"type": "node", "id": 2729938029, "name": "Patrizia Pepe Hub"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2729938029,
+     "name": "Patrizia Pepe Hub"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: shuttered black shopfront, dark charcoal painted brick, 3 storeys, 3 bays, tall bell gable."
@@ -612,7 +654,12 @@
     "signage": "none",
     "roofline": "bell gable with pedimented top",
     "citation": "strip.jpg pand 8 (x 1810-1980 px)",
-    "photoRows": [1, 3, 3, 1],
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
     "photoGables": 1
    }
   },
@@ -644,13 +691,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#1c1c1c"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7
-      ]
+      }
      }
     ],
     "palette": {
@@ -660,14 +701,23 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Lush",
     "category": "shop=cosmetics",
-    "osm": {"type": "node", "id": 2729937784, "name": "Lush"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2729937784,
+     "name": "Lush"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: black shopfront LUSH, brown-red brick, 3 storeys, 3 bays, ornate central dormer."
@@ -680,7 +730,12 @@
     "signage": "LUSH on black fascia",
     "roofline": "cornice with central pediment dormer",
     "citation": "strip.jpg pand 9 (x 1980-2148 px)",
-    "photoRows": [1, 3, 3, 1],
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -698,11 +753,11 @@
       "gable": "flat",
       "cornice": "heavy",
       "doorBay": null,
-      "windows": "plain",
+      "windows": "t-window",
       "bays": 2,
       "storeys": 4,
       "storeyHeights": [
-       4.63,
+       3.8,
        3.4,
        3.2,
        3.0
@@ -712,14 +767,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#767a80"
-      },
-      "windowShare": 0.75,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+      }
      }
     ],
     "palette": {
@@ -729,14 +777,23 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "bitumen"}
+    "roof": {
+     "material": "bitumen"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Cold Culture",
     "category": "shop=clothes",
-    "osm": {"type": "node", "id": 5027804222, "name": "Cold Culture"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 5027804222,
+     "name": "Cold Culture"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: grey wood shopfront, brown brick, 4 storeys, 2 wide bays, heavy cornice."
@@ -749,7 +806,12 @@
     "signage": "none",
     "roofline": "heavy cornice",
     "citation": "strip.jpg pand 10 (x 2148-2316 px)",
-    "photoRows": [1, 2, 2, 2],
+    "photoRows": [
+     1,
+     2,
+     2,
+     2
+    ],
     "photoGables": 0
    }
   },
@@ -769,7 +831,7 @@
       "cornice": "heavy",
       "doorBay": null,
       "windows": "t-window",
-      "bays": 2,
+      "bays": 3,
       "storeys": 4,
       "storeyHeights": [
        3.8,
@@ -782,14 +844,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#22201e"
-      },
-      "windowShare": 0.72,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+      }
      },
      {
       "id": "b",
@@ -801,7 +856,7 @@
       "cornice": "heavy",
       "doorBay": null,
       "windows": "t-window",
-      "bays": 2,
+      "bays": 3,
       "storeys": 4,
       "storeyHeights": [
        3.8,
@@ -814,14 +869,7 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#22201e"
-      },
-      "windowShare": 0.72,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
+      }
      }
     ],
     "palette": {
@@ -831,14 +879,23 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "bitumen"}
+    "roof": {
+     "material": "bitumen"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Levi's",
     "category": "shop=clothes",
-    "osm": {"type": "node", "id": 3459827591, "name": "Levi's"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 3459827591,
+     "name": "Levi's"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: double dark shopfront LEVI'S across twin 3-bay brown brick fronts, 4 storeys, stepped flat heavy cornices."
@@ -851,7 +908,12 @@
     "signage": "LEVI'S on dark fascia",
     "roofline": "stepped flat heavy cornices",
     "citation": "strip.jpg pand 11 (x 2316-2651 px)",
-    "photoRows": [2, 6, 6, 6],
+    "photoRows": [
+     2,
+     6,
+     6,
+     6
+    ],
     "photoGables": 0
    }
   },
@@ -872,7 +934,12 @@
       "windows": "ladder",
       "bays": 2,
       "storeys": 4,
-      "storeyHeights": [3.8, 3.3, 3.0, 2.8],
+      "storeyHeights": [
+       3.8,
+       3.3,
+       3.0,
+       2.8
+      ],
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
@@ -888,14 +955,23 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Dutch Bakery",
     "category": "shop=bakery",
-    "osm": {"type": "node", "id": 2729942013, "name": "Dutch Bakery"},
-    "bag": ["bijeenkomstfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2729942013,
+     "name": "Dutch Bakery"
+    },
+    "bag": [
+     "bijeenkomstfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "osm-and-photo",
     "note": "strip 2022-04-25: dark bakery shopfront, dark brown brick, 4 storeys, 2 wide ladder-window bays, simple cornice."
@@ -908,7 +984,12 @@
     "signage": "none legible",
     "roofline": "simple flat cornice",
     "citation": "strip.jpg pand 12 (x 2651-2819 px)",
-    "photoRows": [1, 4, 4, 4],
+    "photoRows": [
+     1,
+     4,
+     4,
+     4
+    ],
     "photoGables": 0
    }
   },
@@ -929,7 +1010,12 @@
       "windows": "ladder",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [4.0, 3.9, 3.8, 3.7],
+      "storeyHeights": [
+       4.0,
+       3.9,
+       3.8,
+       3.7
+      ],
       "windowSurround": "sill",
       "bands": "storey",
       "dormers": 1,
@@ -948,11 +1034,16 @@
      "stone": "#dedad0",
      "cornice": "#dedad0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2022-04-25",
     "agreement": "bag-only",
     "note": "strip 2022-04-25: pale tan stone facade, 4 storeys, 3 wide atelier bays with storey bands, heavy cornice and pediment dormer."
@@ -965,79 +1056,13 @@
     "signage": "none",
     "roofline": "heavy cornice with 1 pediment dormer",
     "citation": "strip.jpg pand 13 (x 2819-3072 px)",
-    "photoRows": [1, 6, 6, 6, 1],
-    "photoGables": 0
-   }
-  },
-  {
-   "pandId": "0363100012171667",
-   "returns": {"upper": [{"street": "Herengracht", "read": "windows", "perStorey": 3, "evidence": {"source": "panorama", "pano": "TMX7316010203-002984_pano_0009_000115", "capturedAt": "2023-02-27", "readBy": "Claude (windowless walls 2026-12-22)", "read": "3 windows a storey"}}], "ground": [{"street": "Herengracht", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "TMX7316010203-002984_pano_0009_000115", "capturedAt": "2023-02-27", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the ground storey's shop windows and doors (drawn from wall-windows.json)"}}]},
-   "slug": "lface-171667",
-   "address": "Leidsestraat 2",
-   "design": {
-    "fronts": [
-     {
-      "id": "front0",
-      "street": "Leidsestraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "heavy",
-      "doorBay": null,
-      "windows": "t-window",
-      "bays": 3,
-      "storeys": 4,
-      "storeyHeights": [
-       4.4,
-       4.5,
-       4.4,
-       4.4
-      ],
-      "windowSurround": "sill",
-      "dormers": 1,
-      "dormerStyle": "flat",
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#22262a"
-      },
-      "windowShare": 0.6,
-      "windowHeights": [
-       0.62,
-       0.74,
-       0.7,
-       0.68
-      ]
-     }
+    "photoRows": [
+     1,
+     6,
+     6,
+     6,
+     1
     ],
-    "palette": {
-     "brick": "#585044",
-     "wallMaterial": "stucco",
-     "frame": "#dedad0",
-     "door": "#22262a",
-     "stone": "#d8d2c4",
-     "cornice": "#cfc8b8"
-    },
-    "roof": {"material": "slate"}
-   },
-   "groundFloor": {
-    "use": "shop",
-    "name": "Amsterdam Cheese Company",
-    "category": "shop=cheese",
-    "osm": {"type": "node", "id": 2729938133, "name": "Amsterdam Cheese Company"},
-    "bag": ["winkelfunctie", "woonfunctie"],
-    "photoDate": "2022-04-25",
-    "agreement": "osm-and-photo",
-    "note": "strip 2022-04-25: tall corner stone facade, black shopfront, 4 tall storeys, 3 bays, deep overhanging cornice and wide flat attic dormer."
-   },
-   "rhythm": {
-    "bays": "3 window axes",
-    "windowsPerStorey": "ground: shopfront | 1: 3 | 2: 3 | 3: 3 | roof: 1 wide dormer",
-    "symmetry": "symmetric",
-    "groundFloor": "dark storefront",
-    "signage": "none legible",
-    "roofline": "deep cornice with 1 wide dormer",
-    "citation": "strip.jpg pand 14 (x 3073-3334 px)",
-    "photoRows": [1, 3, 3, 3, 1],
     "photoGables": 0
    }
   }
@@ -1045,22 +1070,85 @@
  "continuity": {
   "streetLevel": "shared",
   "measuredEaves": [
-   {"pand": "0363100012176396", "stripRow": 308, "evidence": "2022-04-25 strip: bracketed cornice at ~18.0 m above sidewalk (+1.15 m foot)"},
-   {"pand": "0363100012176397", "stripRow": 460, "evidence": "2022-04-25 strip: cornice at ~14.2 m above sidewalk"},
-   {"pand": "0363100012176398", "stripRow": 548, "evidence": "2022-04-25 strip: flat cornice at ~12.0 m above sidewalk"},
-   {"pand": "0363100012176399", "stripRow": 656, "evidence": "2022-04-25 strip: bell gable foot at ~9.3 m above sidewalk"},
-   {"pand": "0363100012171593", "stripRow": 512, "evidence": "2022-04-25 strip: heavy cornice at ~12.9 m above sidewalk"},
-   {"pand": "0363100012171591", "front": "a", "stripRow": 480, "evidence": "2022-04-25 strip: 20B cornice at ~13.7 m above sidewalk"},
-   {"pand": "0363100012171591", "front": "b", "stripRow": 516, "evidence": "2022-04-25 strip: 20A cornice at ~12.8 m above sidewalk"},
-   {"pand": "0363100012171603", "stripRow": 596, "evidence": "2022-04-25 strip: bracketed cornice at ~10.8 m above sidewalk"},
-   {"pand": "0363100012177447", "stripRow": 620, "evidence": "2022-04-25 strip: bell gable foot at ~10.2 m above sidewalk"},
-   {"pand": "0363100012177448", "stripRow": 528, "evidence": "2022-04-25 strip: cornice at ~12.5 m above sidewalk"},
-   {"pand": "0363100012171601", "stripRow": 492, "evidence": "2022-04-25 strip: heavy cornice at ~13.4 m above sidewalk"},
-   {"pand": "0363100012171602", "front": "a", "stripRow": 498, "evidence": "2022-04-25 strip: 10 heavy cornice at ~13.25 m above sidewalk"},
-   {"pand": "0363100012171602", "front": "b", "stripRow": 508, "evidence": "2022-04-25 strip: 8 heavy cornice at ~13.0 m above sidewalk"},
-   {"pand": "0363100012171666", "stripRow": 508, "evidence": "2022-04-25 strip: simple cornice at ~13.0 m above sidewalk"},
-   {"pand": "0363100012171664", "stripRow": 412, "evidence": "2022-04-25 strip: heavy cornice at ~15.4 m above sidewalk"},
-   {"pand": "0363100012171667", "stripRow": 316, "evidence": "2022-04-25 strip: overhanging cornice at ~17.8 m above sidewalk"}
+   {
+    "pand": "0363100012176396",
+    "stripRow": 308,
+    "evidence": "2022-04-25 strip: bracketed cornice at ~18.0 m above sidewalk (+1.15 m foot)"
+   },
+   {
+    "pand": "0363100012176397",
+    "stripRow": 460,
+    "evidence": "2022-04-25 strip: cornice at ~14.2 m above sidewalk"
+   },
+   {
+    "pand": "0363100012176398",
+    "stripRow": 548,
+    "evidence": "2022-04-25 strip: flat cornice at ~12.0 m above sidewalk"
+   },
+   {
+    "pand": "0363100012176399",
+    "stripRow": 656,
+    "evidence": "2022-04-25 strip: bell gable foot at ~9.3 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171593",
+    "stripRow": 512,
+    "evidence": "2022-04-25 strip: heavy cornice at ~12.9 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171591",
+    "front": "a",
+    "stripRow": 480,
+    "evidence": "2022-04-25 strip: 20B cornice at ~13.7 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171591",
+    "front": "b",
+    "stripRow": 516,
+    "evidence": "2022-04-25 strip: 20A cornice at ~12.8 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171603",
+    "stripRow": 596,
+    "evidence": "2022-04-25 strip: bracketed cornice at ~10.8 m above sidewalk"
+   },
+   {
+    "pand": "0363100012177447",
+    "stripRow": 620,
+    "evidence": "2022-04-25 strip: bell gable foot at ~10.2 m above sidewalk"
+   },
+   {
+    "pand": "0363100012177448",
+    "stripRow": 528,
+    "evidence": "2022-04-25 strip: cornice at ~12.5 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171601",
+    "stripRow": 492,
+    "evidence": "2022-04-25 strip: heavy cornice at ~13.4 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171602",
+    "front": "a",
+    "stripRow": 498,
+    "evidence": "2022-04-25 strip: 10 heavy cornice at ~13.25 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171602",
+    "front": "b",
+    "stripRow": 508,
+    "evidence": "2022-04-25 strip: 8 heavy cornice at ~13.0 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171666",
+    "stripRow": 508,
+    "evidence": "2022-04-25 strip: simple cornice at ~13.0 m above sidewalk"
+   },
+   {
+    "pand": "0363100012171664",
+    "stripRow": 412,
+    "evidence": "2022-04-25 strip: heavy cornice at ~15.4 m above sidewalk"
+   }
   ],
   "corniceGroups": [],
   "identical": [],

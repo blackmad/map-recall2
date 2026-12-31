@@ -21,9 +21,10 @@ import { allSpecs } from '../lib/placedFootprints';
 import { loadFootprints, sampleRoutes, scorer } from '../building-recipes/ride-visibility';
 import { addFeatures, emptyIndex, resolveSuppressed } from '../../src/canalRecall/bagPandIndex';
 import { fullPandId } from '../../src/canalRecall/bagTiles';
-import { bboxOf, buurtLocator, polygonsOf, ringAreaM2, type Buurt } from '../../src/canalRecall/coverage/coverage';
+import { bboxOf, buurtLocator, polygonsOf, ringAreaM2, type Buurt, type Ring } from '../../src/canalRecall/coverage/coverage';
 import type { ViewLike } from '../../src/canalRecall/coverage/described';
-import { buildingCount, countsAsBuilding, onlyRises, type ModelKind, specEvidence, tally, type Evidence } from '../../src/canalRecall/coverage/evidence';
+import { areaCount, buildingCount, countsAsBuilding, onlyRises, type ModelKind, specEvidence, tally, type Evidence } from '../../src/canalRecall/coverage/evidence';
+import { insideArea } from '../../src/canalRecall/coverage/ring';
 import { DEFAULT_HELD_CHUNKS } from '../../src/canalRecall/landmarks/ordinaryChunks';
 import { KITS, kitIds } from '../../src/canalRecall/landmarkKits';
 
@@ -47,10 +48,10 @@ function gameDrawn() {
   return allSpecs().filter(s => !left.has(s.id));
 }
 
-export interface Building { id: string; evidence: Evidence; source: string; area: string; at: [number, number]; year?: number; heightM: number; areaM2: number }
+export interface Building { id: string; evidence: Evidence; source: string; area: string; /** In a buurt inside the A10 ring, as the coverage page has it. */ ring: boolean; at: [number, number]; year?: number; heightM: number; areaM2: number }
 
 /** Models that stand for a building the register tiles do not hold (Paleis op de Dam, Rijksmuseum: only an OSM outline there). */
-interface OutlineOnly { source: string }
+interface OutlineOnly { source: string; ring: boolean }
 
 export function buildings(): Building[] { return survey().list; }
 
@@ -61,29 +62,31 @@ function survey(): { list: Building[]; outlineOnly: OutlineOnly[] } {
     addFeatures(index, tile.features);
     for (const f of tile.features) if (String(f.properties?.id).startsWith('NL.IMBAG.Pand.')) props.set(f.properties.id, f.properties);
   }
+  type Feature = { geometry: { type: string; coordinates: unknown } | null; properties: { code: string; name: string; gebied?: string; stadsdeel?: string } };
+  const features = (readJson(path.join(EXTRACT, 'coverage-v1/buurten.json')).features as Feature[]).filter(f => f.geometry);
+  const locate = buurtLocator(features.map((f): Buurt => { const polygons = polygonsOf(f.geometry!); return { code: f.properties.code, name: f.properties.name, polygons, bbox: bboxOf(polygons) }; }));
+  const areaOf = new Map(features.map(f => [f.properties.code, f.properties.gebied ?? f.properties.stadsdeel ?? f.properties.name]));
+  const a10 = (readJson(path.join(EXTRACT, 'coverage-v1/a10-ring.json')) as { geometry: { coordinates: Ring[] } }).geometry.coordinates;
+  const ringBuurten = new Set(features.filter(f => insideArea(polygonsOf(f.geometry!), a10)).map(f => f.properties.code));
   const drawn = new Map<string, { evidence: Evidence; source: string }>();
   const claim = (pand: string, evidence: Evidence, source: string) => { if (!drawn.has(pand)) drawn.set(pand, { evidence, source }); };
   const covers = readJson(path.join(GAME, 'models/covers.json')).models as Record<string, { p: string[]; o?: string[] }>;
   for (const spec of gameDrawn()) {
     const pands = [...(covers[spec.id]?.p ?? []).map(fullPandId), ...resolveSuppressed(index, spec.suppressOsmIds.map(String)).pands];
     for (const p of pands) claim(p, 'model', spec.id);
-    if (!pands.length && covers[spec.id]?.o?.length) outlineOnly.push({ source: spec.id });
+    if (!pands.length && covers[spec.id]?.o?.length) outlineOnly.push({ source: spec.id, ring: ringBuurten.has(locate(spec.surveyed?.anchor ?? spec.footprint.centre) ?? '') });
   }
   for (const i of readJson(path.join(GAME, 'building-types/instances.json')) as { pand: string; unit: string }[]) claim(fullPandId(i.pand), 'design', i.unit);
   for (const kit of KITS) for (const p of resolveSuppressed(index, kitIds(kit)).pands) claim(p, 'kit', kit.name);
   for (const tile of tiles(path.join(EXTRACT, 'house-specs/14')))
     for (const [id, b] of Object.entries(tile.buildings as Record<string, { v?: ViewLike }>)) { const e = specEvidence(b.v); if (e) claim(id, e, 'house spec'); }
 
-  type Feature = { geometry: { type: string; coordinates: unknown } | null; properties: { code: string; name: string; gebied?: string; stadsdeel?: string } };
-  const features = (readJson(path.join(EXTRACT, 'coverage-v1/buurten.json')).features as Feature[]).filter(f => f.geometry);
-  const locate = buurtLocator(features.map((f): Buurt => { const polygons = polygonsOf(f.geometry!); return { code: f.properties.code, name: f.properties.name, polygons, bbox: bboxOf(polygons) }; }));
-  const areaOf = new Map(features.map(f => [f.properties.code, f.properties.gebied ?? f.properties.stadsdeel ?? f.properties.name]));
   const out: Building[] = [];
   for (const [id, p] of index.pands) {
     const heightM = Number(props.get(id)?.height) || 0, areaM2 = p.rings.reduce((t, r) => t + ringAreaM2(r), 0);
     const code = countsAsBuilding(heightM, areaM2) ? locate(p.centroid) : null;
     if (!code) continue;
-    out.push({ id, ...(drawn.get(id) ?? { evidence: 'generic' as const, source: '' }), area: areaOf.get(code)!, at: p.centroid, year: props.get(id)?.year, heightM, areaM2: Math.round(areaM2) });
+    out.push({ id, ...(drawn.get(id) ?? { evidence: 'generic' as const, source: '' }), area: areaOf.get(code)!, ring: ringBuurten.has(code), at: p.centroid, year: props.get(id)?.year, heightM, areaM2: Math.round(areaM2) });
   }
   return { list: out, outlineOnly };
 }
@@ -132,7 +135,12 @@ async function main() {
     fs.writeFileSync(out, `[\n${rows.map(r => JSON.stringify(r)).join(',\n')}\n]\n`);
     console.log(`${rows.length} buildings seen from a route: ${path.relative(ROOT, out)}`);
   }
-  const page = `${JSON.stringify(buildingCount(list, outlineOnly, modelKind()), null, 1)}\n`;
+  // Houses a district's row template draws, approved street by street: better than a guess, but not that very house.
+  const templated = new Set((readJson(path.join(ROOT, 'public/data/front-records/row-front.json')).records as { pandId: string }[]).map(r => fullPandId(r.pandId)));
+  const kindOf = modelKind(), count = buildingCount(list, outlineOnly, kindOf), inRing = list.filter(b => b.ring);
+  const ring = areaCount(inRing, buildingCount(inRing, outlineOnly.filter(o => o.ring), kindOf), templated);
+  console.log(`inside the A10 ring: ${ring.covered} of ${ring.city} (${pct(ring.covered, ring.city)}), and ${ring.templates} on a row template`);
+  const page = `${JSON.stringify({ ...count, templates: areaCount(list, count, templated).templates, ring }, null, 1)}\n`;
   const pageStale = !fs.existsSync(PAGE) || fs.readFileSync(PAGE, 'utf8') !== page;
   if (update) fs.writeFileSync(PAGE, page);
   else if (pageStale) { console.error(`FAIL ${path.relative(ROOT, PAGE)} (the totals on whats-new.html) is out of date, run with --update`); process.exitCode = 1; }

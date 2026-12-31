@@ -1,0 +1,14 @@
+{
+ "pic": "2026-12-28-middenweg-ringdijk-after",
+ "sha": "fb4586c01bef8f70",
+ "at": "52.354983,4.928662,137",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "wrong use",
+   "where": "near cream house with wooden doors (0-12 % from the left)",
+   "what": "game: none; photo: toy or gift shop (\"pipoos\")",
+   "answer": "fixed: Pipoos has its name and room at no. 9 too, on the grey front of the photo"
+  }
+ ]
+}

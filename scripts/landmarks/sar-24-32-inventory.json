@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-24-32",
+ "pand": "0363100012181987",
+ "brief": "scripts/landmarks/sarphatistraat-16-builder.ts",
+ "signature": [
+  "stone-balconies",
+  "brick-panels",
+  "moulded-frames",
+  "hoist-dormers",
+  "stepped-cornice",
+  "arched-ground-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 342,
+   "lengthM": 34.9,
+   "centre": [
+    4.9063127,
+    52.3606763
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002544_pano_0000_002467",
+   "capturedAt": "2022-04-26T07:26:11.271490Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-balconies",
+     "kind": "other",
+     "where": "stone balconies with turned balusters on two carved brackets before the middle first-floor window",
+     "approxSizeM": [
+      3,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "brick-panels",
+     "kind": "other",
+     "where": "panels of brown brick let into the plaster round the side windows",
+     "approxSizeM": [
+      2,
+      3.2
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "moulded-frames",
+     "kind": "other",
+     "where": "plaster window frames with ears, a keystone and a sill on brackets",
+     "approxSizeM": [
+      1.7,
+      3
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white dormers with a hoist beam over the cornice, a scrolled one on no. 24",
+     "approxSizeM": [
+      1.4,
+      1.6
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stepped-cornice",
+     "kind": "other",
+     "where": "deep white cornice that steps forward over the middle bay, on paired brackets",
+     "approxSizeM": [
+      6.9,
+      1.6
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "arched-ground-floor",
+     "kind": "other",
+     "where": "tall windows and panelled doors under shallow arches over barred basement windows",
+     "approxSizeM": [
+      1.5,
+      2.7
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "corner-shopfront",
+     "kind": "other",
+     "where": "three wide arches in the grey ground floor of no. 32",
+     "approxSizeM": [
+      1.5,
+      4
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "carved-ornament",
+     "kind": "other",
+     "where": "carved leaves and masks on brackets and keystones",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "seenIn": "TMX7316010203-002544_pano_0000_002467",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

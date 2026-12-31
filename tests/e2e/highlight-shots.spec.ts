@@ -1,3 +1,4 @@
+// no-draw: the pictures are for a person who runs it with drawing on; it checks that the spots are there.
 /**
  * Highlight styles (default a; `?highlight=yellow|b|c`, look/highlight.ts) against the old yellow: shots for the contact sheet,
  * not a gate. Four spots (the Westermarkt block, the Westerkerk, the Rijksmuseum, a terrace house in Oud-West) from

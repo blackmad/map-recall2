@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-367-373",
+ "pand": "0363100012176931",
+ "brief": "scripts/landmarks/singel-367-373-brief.md",
+ "signature": [
+  "bell-369",
+  "eave-373"
+ ],
+ "walls": [
+  {
+   "tag": "w01-278",
+   "bearing": 278,
+   "lengthM": 24.2,
+   "centre": [
+    4.8882425,
+    52.36912
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01383",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bell-369",
+     "kind": "crest",
+     "where": "369: brown bell gable with scroll feet",
+     "approxSizeM": [
+      4.4,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003004_pano_0009_000060",
+     "how": "canalRow bell gable"
+    },
+    {
+     "id": "eave-373",
+     "kind": "other",
+     "where": "373: three-light windows under a wide eave with an ochre frieze, on both streets",
+     "approxSizeM": [
+      11,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002932_pano_0001_000222",
+     "how": "slab, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-93",
+   "bearing": 93,
+   "lengthM": 10.5,
+   "centre": [
+    4.888613,
+    52.369132
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

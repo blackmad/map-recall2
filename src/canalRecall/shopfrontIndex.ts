@@ -4,7 +4,7 @@
 
 /** shop-templates.json rows: [template index, lng, lat, word ('@<chain>' or a name), nearest flag]. */
 export type ShopTemplateRow = [number, number, number, string?, number?];
-export type ShopTemplateExtract = { templates: string[]; buildings: Record<string, ShopTemplateRow>; trade?: Record<string, string>; refine?: Record<string, string> };
+export type ShopTemplateExtract = { templates: string[]; buildings: Record<string, ShopTemplateRow>; trade?: Record<string, string>; refine?: Record<string, string>; names?: Record<string, string> };
 export type ShopfrontEntry = {
   id: string; kind: 'chain' | 'template'; name: string; template: string; pands: number;
   example: { pand: string; lng: number; lat: number } | null;
@@ -32,7 +32,13 @@ export type ShopfrontIndexInput = {
   thumbBase: string;
   /** Examples are the pands nearest here, so the link lands somewhere a player rides. */
   centre?: { lng: number; lat: number };
+  /** The room a listing gives a named shop of a template (roomKit/shopSlot.ts listedKind): a kind several shops share has a card of its own. */
+  roomOf?: (template: string, name: string) => string | undefined;
+  /** What to call a card of its own, by room. */
+  roomNames?: Readonly<Record<string, string>>;
 };
+/** Fewer shops of one listed kind than this stay in their template's count. */
+export const ROOM_CARD_MIN = 5;
 
 /** 'brownBar' -> 'Brown bar'. */
 export const humanise = (key: string): string => {
@@ -52,6 +58,7 @@ export function buildShopfrontIndex(inp: ShopfrontIndexInput): ShopfrontEntry[] 
     if (!a.row || dist(row) < dist(a.row) || (dist(row) === dist(a.row) && pand < a.pand)) { a.row = row; a.pand = pand; }
     acc.set(id, a);
   };
+  const rooms = new Map<string, { template: string; room: string }>();
   const chainT = new Set(inp.chainTemplates), typeT = new Set(inp.chainTypeTemplates);
   for (const [pand, row] of Object.entries(x.buildings)) {
     const t = x.templates[row[0]], w = row[3] ?? '';
@@ -63,8 +70,14 @@ export function buildShopfrontIndex(inp: ShopfrontIndexInput): ShopfrontEntry[] 
       const traded = tr && !chainT.has(tr) && !typeT.has(tr) ? tr : t;
       const ref = x.refine?.[pand];
       const effective = ref && !chainT.has(ref) && !typeT.has(ref) ? ref : traded;
-      bump(`generic:${effective}`, pand, row);
+      const room = inp.roomOf?.(effective, x.names?.[pand] ?? w) ?? inp.roomOf?.(effective, w);
+      if (!room) { bump(`generic:${effective}`, pand, row); continue; }
+      const id = `${effective}-${room}`; rooms.set(id, { template: effective, room }); bump(`room:${id}`, pand, row);
     }
+  }
+  for (const [id, { template }] of rooms) {
+    const a = acc.get(`room:${id}`)!; if (a.n >= ROOM_CARD_MIN) continue;
+    rooms.delete(id); const g = acc.get(`generic:${template}`); if (g) g.n += a.n; else acc.set(`generic:${template}`, a);
   }
   const out: ShopfrontEntry[] = [];
   const entry = (kind: 'chain' | 'template', id: string, name: string, template: string, a: Acc | undefined, brandKey: string, logoKind: 'chain' | 'template'): ShopfrontEntry => ({
@@ -78,5 +91,9 @@ export function buildShopfrontIndex(inp: ShopfrontIndexInput): ShopfrontEntry[] 
   for (const [k, ch] of Object.entries(inp.chains)) out.push(entry('chain', k, ch.name, ch.template, acc.get(`chain:${k}`), k, 'chain'));
   const allTemplates = new Set([...x.templates, ...Object.values(x.trade ?? {}), ...Object.values(x.refine ?? {})]);
   for (const t of allTemplates) if (!chainT.has(t) && !typeT.has(t)) out.push(entry('template', t, inp.names?.[t] ?? humanise(t), t, acc.get(`generic:${t}`), t, 'template'));
+  for (const [id, { template, room }] of rooms) {
+    const a = acc.get(`room:${id}`)!, base = inp.names?.[template] ?? humanise(template);
+    out.push({ ...entry('template', id, `${base}: ${inp.roomNames?.[room] ?? humanise(room).toLowerCase()}`, template, a, template, 'template'), word: x.names?.[a.pand] ?? a.row![3] ?? '' });
+  }
   return out.sort((a, b) => b.pands - a.pands || a.name.localeCompare(b.name));
 }

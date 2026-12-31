@@ -284,6 +284,14 @@ check('straying far enough replans, once', () => {
   assert.equal(later.shouldReroute, true, 'but it does try again once the interval has passed');
 });
 
+check('a rider standing still far off the route is not planned for again', () => {
+  const strayed = { x: 200, y: LIVE_ROUTE_OFF_ROUTE_DIST + 10 };
+  const planned = { ...fresh, replanned: { ...strayed, route: ROUTE } };
+  assert.equal(advanceLiveRoute(planned, ROUTE, strayed, 1 / 60).shouldReroute, false, 'the same spot gives the same line');
+  assert.equal(advanceLiveRoute(planned, ROUTE, { x: 230, y: strayed.y }, 1 / 60).shouldReroute, true, 'riding on plans again');
+  assert.equal(advanceLiveRoute(planned, [...ROUTE], strayed, 1 / 60).shouldReroute, true, 'so does another route');
+});
+
 check('drifting just inside the threshold is tolerated', () => {
   const decision = advanceLiveRoute(fresh, ROUTE, { x: 200, y: LIVE_ROUTE_OFF_ROUTE_DIST - 1 }, 1 / 60);
   assert.equal(decision.shouldReroute, false);

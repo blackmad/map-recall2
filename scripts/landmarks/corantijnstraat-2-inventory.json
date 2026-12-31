@@ -1,0 +1,154 @@
+{
+ "schemaVersion": 1,
+ "id": "corantijnstraat-2",
+ "pand": "0363100012080308",
+ "brief": "scripts/landmarks/corantijnstraat-2-brief.md",
+ "signature": [
+  "round-brick-canopies",
+  "barred-window",
+  "corner-window-boxes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-179",
+   "bearing": 179,
+   "lengthM": 52.4,
+   "centre": [
+    4.8526015,
+    52.361982
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 16.3,
+   "centre": [
+    4.8525975,
+    52.362118
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-269",
+   "bearing": 269,
+   "lengthM": 15.1,
+   "centre": [
+    4.8522145,
+    52.362046
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_01_06_47_55_00330",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-brick-canopies",
+     "kind": "other",
+     "where": "two rounded yellow brick boxes over the doorways, with a slate-dark cap",
+     "approxSizeM": [
+      1.8,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_06_47_55_00330",
+     "how": "curved brick bodies standing out from the wall with a cap"
+    },
+    {
+     "id": "barred-window",
+     "kind": "window-shape",
+     "where": "wide white window with stacked horizontal lights between the two doorways, in a dark brick base",
+     "approxSizeM": [
+      3,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_06_47_55_00330",
+     "how": "cut opening with white mullions and horizontal bars"
+    },
+    {
+     "id": "book-cupboard",
+     "kind": "other",
+     "where": "narrow white framed glass door with book shelves in the south doorway",
+     "approxSizeM": [
+      0.8,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_01_06_47_55_00330",
+     "how": "white frame, glass and shelves in the opening"
+    }
+   ]
+  },
+  {
+   "tag": "w04-90",
+   "bearing": 90,
+   "lengthM": 15.1,
+   "centre": [
+    4.8529845,
+    52.362054
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_07_44_15_00574",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-window-boxes",
+     "kind": "window-shape",
+     "where": "white window boxes high on the wall near both corners",
+     "approxSizeM": [
+      3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_07_44_15_00574",
+     "how": "white boxes standing out of the yellow brick with cut windows"
+    }
+   ]
+  },
+  {
+   "tag": "w05-0",
+   "bearing": 0,
+   "lengthM": 14.6,
+   "centre": [
+    4.8523715,
+    52.362085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-0",
+   "bearing": 0,
+   "lengthM": 14.6,
+   "centre": [
+    4.8528255,
+    52.36209
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

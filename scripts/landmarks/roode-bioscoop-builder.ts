@@ -58,7 +58,7 @@ function plein(c: Ctx) {
   // the fascia: a darker brick band with ROODE BIOSCOOP in white letters either side of the balcony console
   slab(b, f, MID, 3.85, LP - 0.64, 0.62, 0.12, 'red');
   lettering(b, f, 'ROODE', 1.02, 4.0, 0.04, 0.025, 'stone', 0.12);
-  lettering(b, f, 'BIOSCOOP', LP - 1.4, 4.0, 0.036, 0.025, 'stone', 0.12);
+  lettering(b, f, 'BIOSCOOP', LP - 1.32, 4.0, 0.036, 0.025, 'stone', 0.12);
   // three storeys: windows either side, French doors in the middle on balconies
   const floors: Array<[number, number]> = [[5.0, 6.9], [7.8, 9.64], [10.5, 12.36]];
   const doorFoot = [4.6, 7.3, 10.06];

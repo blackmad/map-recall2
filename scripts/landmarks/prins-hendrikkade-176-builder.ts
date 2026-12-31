@@ -4,6 +4,7 @@ import {type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win} from './hand-block-kit';
 import {clipSlab, houseShells} from './canal-ensemble-kit';
 import source from './prins-hendrikkade-176-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Prins Hendrikkade 176 (monument ensembles, lane mon-ph-voc-20261209): the former VOC warehouse complex "D'oude Werf",
@@ -43,7 +44,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.08, bar: 0.05, frame, cols, rows});
+const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.08, bar: 0.05, frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (back: Col = C.dark, cols = 2): OpenOpts => ({depth: 0.26, edge: 0.08, bar: 0.06, frame: C.frame, cols, back});
 
 export function buildPrinsHendrikkade176(_w: number, _d: number, b: BuildingTools) {

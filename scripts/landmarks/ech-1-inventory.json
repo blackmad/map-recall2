@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "id": "ech-1",
+ "pand": "0363100012160813",
+ "brief": "scripts/landmarks/constantijn-builder.ts",
+ "signature": [
+  "white-stripes",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 248,
+   "lengthM": 10.4,
+   "centre": [
+    4.873729,
+    52.3653579
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_01100",
+   "capturedAt": "2025-07-31T09:24:54Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-stripes",
+     "kind": "other",
+     "where": "bands of white stone between the windows of brown and red brick",
+     "approxSizeM": [
+      5.6,
+      0.16
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_01100",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_01100",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_08-46-40_01100",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

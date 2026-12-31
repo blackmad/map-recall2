@@ -159,7 +159,8 @@ test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarle
   try {
     g.__canalRecallChainUnits = true;
     const on = decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties;
-    assert.deepEqual((on.shopUnits as unknown[][]).map(u => u[0]), ['ah', 'bike', 'hema']);
+    // Laid out from the photos of June and July 2025: De Deli, Albert Heijn, HEMA on the square and round the corner, the bike shop behind.
+    assert.deepEqual((on.shopUnits as unknown[][]).map(u => u[0]), ['coffeeBar', 'ah', 'hema', 'hema', 'bike']);
     // shopHost (default on, 2026-12-17) stamps a multi-unit pand's units too: off here, this pins chainUnits alone.
     g.__canalRecallChainUnits = false; (g as { __canalRecallShopHost?: boolean }).__canalRecallShopHost = false;
     assert.equal(decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties.shopUnits, undefined);

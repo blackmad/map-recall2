@@ -1,0 +1,40 @@
+{
+ "id": "keizersgracht-699-705",
+ "name": "Keizersgracht 699-705",
+ "heightMetres": 19.3,
+ "galleryView": {
+  "yawDeg": 163,
+  "pitchDeg": 10
+ },
+ "bagYear": 1725,
+ "surveyedSource": "BAG pand 0363100012171087 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012171087 Keizersgracht 703; 0363100012171091 Keizersgracht 705; 0363100012171088 Keizersgracht 701; 0363100012171093 Keizersgracht 699",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "bronze": "#3f4147",
+  "greyBrick": "#7a5c4f",
+  "blue": "#2f3a48",
+  "pink": "#a34f55",
+  "green": "#6f8a4a"
+ },
+ "attribution": {
+  "title": "Keizersgracht 699-705",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  252,
+  255,
+  75,
+  342
+ ]
+}

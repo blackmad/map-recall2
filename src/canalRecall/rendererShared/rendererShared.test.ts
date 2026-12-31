@@ -408,6 +408,26 @@ test('shared frame: shadowEvery holds the map for n-1 passes; setShadowMapSize r
   assert.equal(frame.rig.sun.shadow.mapSize.x, 2048, 'null: the tier size again');
 });
 
+test('shared frame: shadowGapMs waits between redraws, except for a jump, and draws once more when the wait is over', async () => {
+  const map = fakeMap(); let repaints = 0; map.triggerRepaint = () => { repaints++; };
+  const frame = new SharedFrame(THREE, map, { shadowMapSize: 1024 });
+  frame.attach(); frame.renderer = fakeRenderer([], frame);
+  frame.register('facades', { root: new THREE.Group() }, { order: 0 });
+  const { clip } = amsterdamClip(), gl = { drawingBufferWidth: 800, drawingBufferHeight: 600 } as any;
+  const pass = () => { frame.scene.getObjectByName('shared-frame/facades')!.children[0].add(new THREE.Mesh()); frame.mainLayer.render(gl, { defaultProjectionData: { mainMatrix: clip } }); };
+  frame.shadowGapMs = 60;
+  for (let i = 0; i < 8; i++) pass();
+  assert.equal(frame.shadowRedraws, 1, 'arrivals wait');
+  repaints = 0; await new Promise(r => setTimeout(r, 90));
+  assert.equal(repaints, 1, 'one frame is asked for when the wait is over');
+  pass(); assert.equal(frame.shadowRedraws, 2);
+  (frame as any).shadowHeld.focus[0] += 100;
+  pass(); assert.equal(frame.shadowRedraws, 3, 'a jump does not wait');
+  frame.invalidateShadows();
+  pass(); assert.equal(frame.shadowRedraws, 4, 'nor does a forced redraw');
+  await new Promise(r => setTimeout(r, 90));
+});
+
 test('shared frame: a context lost mid-compile drops the frame instead of throwing (CANAL-RECALL-5)', () => {
   const live = { isContextLost: () => false } as any;
   const scene = {}, camera = {};
@@ -525,7 +545,7 @@ test('shared frame, host driver: no custom layers, drive() draws both passes, a 
   const log: string[] = [];
   let current: any = null;
   const frame = new SharedFrame(THREE, map, { host: { renderer: () => current } });
-  const gl = { isContextLost: () => false, drawingBufferWidth: 800, drawingBufferHeight: 600 };
+  const gl = { isContextLost: () => false, getExtension: () => null, drawingBufferWidth: 800, drawingBufferHeight: 600 };
   current = { ...fakeRenderer(log, frame), getContext: () => gl };
   frame.attach();
   assert.equal(map.layers.length, 0, 'the host driver adds no MapLibre layer');
@@ -555,7 +575,7 @@ test('shared frame, host driver: one camera read per frame, shared by both passe
   const log: string[] = [];
   let current: any = null;
   const frame = new SharedFrame(THREE, map, { host: { renderer: () => current } });
-  const gl = { isContextLost: () => false, drawingBufferWidth: 800, drawingBufferHeight: 600 };
+  const gl = { isContextLost: () => false, getExtension: () => null, drawingBufferWidth: 800, drawingBufferHeight: 600 };
   current = { ...fakeRenderer(log, frame), getContext: () => gl };
   frame.attach();
   const seen: { pass: string; zoom: number; bounds: unknown }[] = [];
@@ -591,4 +611,94 @@ test('lit facade: every instance shares one program (fixed key, same source; uni
   const da = createFacadeDepthMaterial(THREE), db = createFacadeDepthMaterial(THREE);
   assert.equal(da.customProgramCacheKey(), db.customProgramCacheKey());
   assert.equal(compiled(da, THREE.ShaderLib.depth).vertexShader, compiled(db, THREE.ShaderLib.depth).vertexShader);
+});
+
+test('shadowCasterM splits whole-drawn tiled chunks for the shadow pass, culls distant tiles and InstancedMeshes, and restores whole after', async () => {
+  const { drawAsTiles, setTilesDrawn, disposeTiles } = await import('./tiledGeometry.js');
+  const map = fakeMap();
+  const log: string[] = [];
+  let current: any = null;
+  const frame = new SharedFrame(THREE, map, { host: { renderer: () => current } });
+  const gl = { isContextLost: () => false, getExtension: () => null, drawingBufferWidth: 800, drawingBufferHeight: 600 };
+  const shadowSeen: { ownerTilesDrawn: boolean; nearTileVisible: boolean; farTileVisible: boolean; farInstVisible: boolean }[] = [];
+
+  const base = new THREE.BufferGeometry();
+  // Two triangles: one near the eye (target - ~200m = near eye), one 600 m north-east.
+  const pos = new Float32Array([
+    -195, -215, 110, -190, -215, 110, -195, -210, 120,
+     400,  400,   0,  410,  400,   0,  400,  410,  10,
+  ]);
+  base.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  base.setIndex([0, 1, 2, 3, 4, 5]);
+  base.computeBoundingSphere();
+
+  const nearTileGeo = new THREE.BufferGeometry();
+  nearTileGeo.setAttribute('position', base.getAttribute('position'));
+  nearTileGeo.setIndex([0, 1, 2]);
+  // Ground-level z = 5 m under an elevated z = 180 m eye (`above` / aerial): horizontal XY distance keeps near shadows.
+  nearTileGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(-193, -213, 5), 10);
+
+  const farTileGeo = new THREE.BufferGeometry();
+  farTileGeo.setAttribute('position', base.getAttribute('position'));
+  farTileGeo.setIndex([3, 4, 5]);
+  farTileGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(405, 405, 5), 15);
+
+  const owner = new THREE.Mesh(base, new THREE.MeshBasicMaterial());
+  owner.castShadow = true;
+  drawAsTiles(THREE, owner, [nearTileGeo, farTileGeo]);
+  // Simulate chooseTileDraws picking whole-mesh draw for the 2000 m main frustum.
+  setTilesDrawn(owner, false);
+  assert.equal(owner.userData.tilesDrawn, false);
+
+  const farInst = new THREE.InstancedMesh(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshBasicMaterial(), 1);
+  farInst.castShadow = true;
+  farInst.boundingSphere = new THREE.Sphere(new THREE.Vector3(500, 500, 0), 20);
+
+  const { clip, target } = amsterdamClip();
+  const u = mercatorUnitsPerMetre(target[1]);
+  const local = new THREE.Matrix4().makeTranslation(target[0], target[1], 0).scale(new THREE.Vector3(u, -u, u));
+  const root = new THREE.Group();
+  root.add(owner, farInst);
+
+  try {
+    current = {
+      ...fakeRenderer(log, frame),
+      getContext: () => gl,
+      shadowMap: {
+        enabled: true,
+        needsUpdate: true,
+        autoUpdate: false,
+        render() {
+          shadowSeen.push({
+            ownerTilesDrawn: owner.userData.tilesDrawn,
+            nearTileVisible: owner.userData.tiles[0].visible,
+            farTileVisible: owner.userData.tiles[1].visible,
+            farInstVisible: farInst.visible,
+          });
+          assert.deepEqual(owner.userData.tiles[0].matrixWorld.elements, owner.matrixWorld.elements, 'unhidden tile has fresh world matrix');
+        },
+      },
+      render(scene: any, cam: any) {
+        if (current.shadowMap.needsUpdate) current.shadowMap.render([], scene, cam);
+      },
+    };
+    frame.attach();
+    frame.register('facades', { root, mercatorFromLocal: () => local.toArray(), beforeRender: () => { setTilesDrawn(owner, false); return true; } });
+    frame.setShadowCasterM(150);
+    // Prevent chooseTileDraws inside drive() from overriding our whole-mode test setup before sm.render.
+    (frame as any).tileWholeShare = 0;
+    frame.drive(clip);
+
+    assert.equal(shadowSeen.length, 1);
+    assert.deepEqual(shadowSeen[0], {
+      ownerTilesDrawn: true,
+      nearTileVisible: true,
+      farTileVisible: false,
+      farInstVisible: false,
+    });
+    assert.equal(owner.userData.tilesDrawn, false, 'restored to whole-mesh mode after shadow pass');
+    assert.equal(farInst.visible, true, 'far InstancedMesh restored for main pass');
+  } finally {
+    disposeTiles(owner);
+  }
 });

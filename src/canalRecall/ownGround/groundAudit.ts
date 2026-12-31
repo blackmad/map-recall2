@@ -16,6 +16,8 @@
 //   shard area  flagged raster samples (poke ∪ zfight ∪ crack ∪ float); plain slivers are reported, not summed
 
 import type { BuiltCell, GroundLayer } from './groundCell.js';
+import { SURFACE_RANK } from './layerRanks.js';
+export { SURFACE_RANK };
 
 export type Vec2 = [number, number];
 
@@ -25,15 +27,6 @@ export type Defect = (typeof DEFECTS)[number];
 /** Thresholds, as the plan states them. */
 export const AUDIT = { sliverAspect: 20, sliverMinM2: 0.05, pokeM: 0.005, pokeMaxM: 1, zfightM: 0.005, floatM: 0.10, resM: 0.5, tileM: 125, thinHeightM: 0.5, crackMaxM: 6, tJoinM: 0.03, tJoinDzM: 0.005 } as const;
 
-/**
- * Intended precedence of the surface layers, higher draws over lower (plan G2: carriageway > cycle > footway > rail bed >
- * parking > courtyard > park > open ground > OSM fill > land). Overlays (paint, kerb, bollard, furniture, hedge, tram,
- * water, quay, deckBody) are not part of the surface and are left out.
- */
-export const SURFACE_RANK: Partial<Record<GroundLayer, number>> = {
-  land: 0, bare: 1, sand: 1, garden: 1.5, shrub: 2, bark: 2, bed: 2, lawn: 2, park: 2, wood: 2, parkGravel: 2.2, parkPath: 2.4,
-  square: 3, parking: 3, ballast: 4, track: 4.5, gravel: 5, paving: 5, klinker: 6, brick: 6, asphalt: 6, cycle: 7, deckTop: 8,
-};
 export const SURFACE_LAYERS = Object.keys(SURFACE_RANK) as GroundLayer[];
 /** Layers that are the natural ground: they stay on the DTM, so any float over it is a defect. */
 export const NATURAL_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['land', 'bare', 'sand', 'garden', 'shrub', 'bark', 'bed', 'lawn', 'park', 'wood', 'parkGravel', 'parkPath', 'square', 'parking']);

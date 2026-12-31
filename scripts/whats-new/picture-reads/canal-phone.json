@@ -1,0 +1,38 @@
+{
+ "pic": "canal-phone",
+ "sha": "17d9866c88669c16",
+ "at": "52.362893,4.888017,317.49",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "far-bank-grey-roof (8-17 % from the left)",
+   "what": "43 % of the front is wall left of the windows, 6 % right",
+   "answer": "not a fault: a far-bank front seen at a slant, half behind trees; the photo does not show it"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-dark-wide-door (73-80 % from the left)",
+   "what": "large flat black opening with no door detail on the ground floor",
+   "answer": "known: a house fault that this camera change does not touch; on the board (TODO, Prinsengracht near the Amstelveld)"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-dark-wide-door (73-80 % from the left)",
+   "what": "flat white cornice where the photo shows gables with hoist beams",
+   "answer": "known: a house fault that this camera change does not touch; on the board (TODO, Prinsengracht near the Amstelveld)"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-tall-dark (80-89 % from the left)",
+   "what": "projecting white bay window and ornate gable top seen in the photo are missing",
+   "answer": "not sure: the photo's bay window may stand on another house than this one; on the board with the others"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-orange-gable (89-100 % from the left)",
+   "what": "ground storey is a nearly blank white slab; the photo shows dark brick with tall white-framed windows",
+   "answer": "known: a house fault that this camera change does not touch; on the board (TODO, Prinsengracht near the Amstelveld)"
+  }
+ ]
+}

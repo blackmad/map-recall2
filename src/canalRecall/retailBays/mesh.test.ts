@@ -1,5 +1,6 @@
 // Live retail in custom buildings (`?retailBays=1`): a covered pand's open bay takes the live front into `<id>:bay`.
 // Named regression pattern after modelFronts.test.ts (Giant, Overtoom 197).
+import { SANS_PAGE } from '../retailLogos.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildChunk } from '../threeBuildingMesh.js';
@@ -31,7 +32,7 @@ test('off: nothing drawn and byte-identical; on: the live front in its own range
   let xMin = Infinity, xMax = -Infinity, zMax = -Infinity, lettered = 0;
   for (let i = r!.start; i < r!.start + r!.count; i++) {
     xMin = Math.min(xMin, on.positions[i * 3]); xMax = Math.max(xMax, on.positions[i * 3]); zMax = Math.max(zMax, on.positions[i * 3 + 2]);
-    if (on.layers[i] === 200) lettered++;
+    if (on.layers[i] === 200 + SANS_PAGE) lettered++;
   }
   assert.ok(xMin > 0.9 && xMax < 11.1 + 0.6, `front within the bay: x ${xMin.toFixed(2)}..${xMax.toFixed(2)}`);
   assert.ok(zMax < 3.6 + 1.2, `front top ${zMax.toFixed(2)} m under the lintel (plus props/awning)`);
@@ -67,6 +68,18 @@ test('Ceintuurbaan 95-99 pattern: three units on one pand split across its bays;
   } finally { delete g.__canalRecallRetailBays; }
 });
 
+test('Bos en Lommerplein 2: Albert Heijn beside the KFC that is the pand\'s row keeps its own front, though it has no word', () => {
+  g.__canalRecallRetailBays = true;
+  try {
+    const u = (x0: number, x1: number, template: string, word?: string) => ({ template, s: [...ll(x0, -0.1), ...ll(x1, -0.1)] as [number, number, number, number], ...(word ? { word } : {}) });
+    const pieces = bayFronts([bay], { template: 'fastFood', at: ll(2, -0.2), word: 'KFC', units: [u(1, 5, 'fastFood', 'KFC'), u(5, 11, 'ah')] }, origin);
+    assert.deepEqual(pieces.map(p => p.front.template), ['fastFood', 'ah']);
+    // A successor's row names none of the old units: the wordless one is still the pand's own shop.
+    const after = bayFronts([bay], { template: 'cafe', at: ll(2, -0.2), word: 'NEW', units: [u(1, 5, 'ah'), u(5, 11, 'bike', 'GIANT')] }, origin);
+    assert.deepEqual(after.map(p => p.front.template), ['cafe', 'bike']);
+  } finally { delete g.__canalRecallRetailBays; }
+});
+
 test('Ceintuurbaan 99 (Toverschaar): an 11-letter name fits a 3.4 m bay, since a bay front fills its bay end to end', () => {
   const narrow: RetailBay = { ...bay, a: ll(1, 0), b: ll(4.4, 0), y0: 0, y1: 3.32 };
   const tailor = { ...pand(false), retailBays: [narrow], retailFront: { template: 'tailor', at: ll(2.7, -0.3), word: 'TOVERSCHAAR', letters: 200 } } as unknown as Parameters<typeof buildChunk>[0][number];
@@ -75,7 +88,7 @@ test('Ceintuurbaan 99 (Toverschaar): an 11-letter name fits a 3.4 m bay, since a
     const c = buildChunk([tailor], origin, 'walls', streets);
     const r = c.ranges.find(x => x.id.endsWith(RETAIL_BAY_SUFFIX))!;
     let lettered = 0;
-    for (let i = r.start; i < r.start + r.count; i++) if (c.layers[i] === 200) lettered++;
+    for (let i = r.start; i < r.start + r.count; i++) if (c.layers[i] === 200 + SANS_PAGE) lettered++;
     assert.ok(lettered > 0, 'TOVERSCHAAR is lettered');
     const [p] = bayFronts([narrow], { template: 'tailor', at: ll(2.7, -0.3), word: 'TOVERSCHAAR' }, origin);
     assert.equal(p.front.meet, 'both');
@@ -101,7 +114,7 @@ test('raised bay (Baarsjesweg 310-312, 1.0 m sill): the front stands on its sill
     let inWallLow = 0, zMax = -Infinity, roomFloor = Infinity, lettered = 0;
     for (let i = r.start; i < r.start + r.count; i++) {
       const x = c.positions[i * 3], y = c.positions[i * 3 + 1], z = c.positions[i * 3 + 2];
-      if (c.layers[i] === 200) lettered++;
+      if (c.layers[i] === 200 + SANS_PAGE) lettered++;
       if (x < 1 || x > 11) continue;
       // The front's plane and what stands in the void (posts and riser 0.1 m proud of the inset front at most).
       if (y > -0.1 && z < 1.0 - 1e-3) inWallLow++;
@@ -121,6 +134,20 @@ test('pavementM: a bay on a street above the model\'s zero stands on that paveme
   assert.equal(level.y0, 1.56); assert.equal(level.front.sillM, undefined, 'a 6 cm step is no sill');
   const [sill] = bayFronts([{ ...bay, y0: 2.5, y1: 4.5, pavementM: 1.5 }], front, origin);
   assert.equal(sill.y0, 1.5); assert.ok(Math.abs(Number(sill.front.sillM) - 1) < 1e-9, 'the sill counts from the pavement');
+});
+
+test('a front on its window sill: its pots stand on the pavement, not at the window (note 7246f9af, Oudezijds Voorburgwal)', async () => {
+  const front = { template: 'clothes', at: ll(6, -0.3), word: 'X' } as const, drop = (b: Partial<RetailBay>) => bayFronts([{ ...bay, ...b }], front, origin)[0].front.paveDropM;
+  assert.ok(Math.abs(Number(drop({ y0: 0.6, y1: 3 })) - 0.6) < 1e-9); assert.ok(Math.abs(Number(drop({ y0: 1.9, y1: 4.4, pavementM: 1.5 })) - 0.4) < 1e-9);
+  assert.ok(Math.abs(Number(drop({ y0: 0.72, y1: 2.8, pavedM: 0.29 })) - 0.43) < 1e-9, 'the street climbs to the bridge'); assert.ok(Math.abs(Number(drop({ y0: 0, pavedM: 0.5 })) + 0.5) < 1e-9, 'a street over the floor lifts them');
+  assert.equal(drop({ y0: 0 }), undefined); assert.equal(drop({ y0: 1, y1: 3 }), undefined, 'a raised bay is drawn from the pavement already');
+  const { retailFrontTris } = await import('../retailFront.js'), { propPavementLift } = await import('../shopPropGround.js'), e = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  let stood = 0;
+  for (const template of ['cafe', 'clothes', 'florist', 'greengrocer', 'bike', 'souvenir'] as const) for (const paveDropM of [0, 0.5]) {
+    const low = Math.min(...retailFrontTris({ template, seed: 'x', paveDropM }, e, 0, 6, 0.5, 2.6).flatMap(t => t.p).filter(q => q[1] < -0.2).map(q => q[2]));
+    if (low < 0.5 - paveDropM + 0.3) { stood++; assert.ok(Math.abs(low - (0.5 - paveDropM + propPavementLift())) < 0.05, `${template}: ${low}`); }
+  }
+  assert.ok(stood >= 6, `${stood} fronts with things before them`);
 });
 
 test('a raised front: no street door; without a sill the front is byte-identical', async () => {
@@ -191,4 +218,11 @@ test('an opening taller than a front is filled to its lintel, and a strip closes
       assert.ok(Math.max(...z) > y1 + 0.3, `y1 ${y1}: the strip runs up behind it`);
     }
   } finally { delete g.__canalRecallRetailBays; }
+});
+
+test('the pavement before a bay is measured on the street side, over its model\'s floor (pavement.ts)', async () => {
+  const { pavePublished } = await import('./pavement.js'), k = 1e5, east = { ...bay, a: [0, 0], b: [0, 4 / k], y0: 0.7, model: 'm' } as RetailBay, deck = { ...east, a: [50 / k, 0], b: [50 / k, 4 / k] } as RetailBay, extract = { bays: { p: [east], q: [deck], r: [{ ...east, model: 'loose' }] }, anchors: { m: [-20 / k, 0] as [number, number] } };
+  // The street lies east of x = 0, 0.4 m over the yard; past x = 40 a roof deck.
+  const found = await pavePublished(extract, { toLocal: (x, y) => [x * k, y * k], ready: async () => {}, ground: x => (x > 40 ? 5 : x > 0 ? 0.4 : 0) });
+  assert.deepEqual(found, [0.4]); assert.equal(extract.bays.p[0].pavedM, 0.4); assert.equal(extract.bays.q[0].pavedM, undefined); assert.equal(extract.bays.r[0].pavedM, undefined);
 });

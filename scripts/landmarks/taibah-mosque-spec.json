@@ -1,0 +1,36 @@
+{
+ "id": "taibah-mosque",
+ "name": "Taibah mosque, Kraaiennest",
+ "heightMetres": 29,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1984,
+ "surveyedSource": "BAG pand 0363100012125533 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012125533 Taibah (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#cfcfc9",
+  "pink": "#b5b8c4",
+  "white": "#ecebe5",
+  "glass": "#4a6660",
+  "green": "#3f7d5e",
+  "copper": "#66564c",
+  "concrete": "#aaa79f",
+  "stone": "#d8d6cd",
+  "dark": "#55565a",
+  "greyBrick": "#a9adb1"
+ },
+ "attribution": {
+  "title": "Taibah mosque, Kraaiennest",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.979521,
+  52.315907
+ ]
+}

@@ -1463,6 +1463,8 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.08 + rail, IRON, 0.03);
       for (let i = 0; i < 4; i++) { const x = a0 + 0.1 + ((a1 - a0 - 0.2) * i) / 3; s.strip(c.f, x - bar, x + bar, 0.4, z, z + 0.9, IRON, 0.03); }
     }
+    // The railings' sides back to the wall, after every balcony has its front.
+    for (const k of rows) for (const w of spans(k)) s.railSides(c.f, w.x - w.hw - 0.12, w.x + w.hw + 0.12, 0.4, w.z0 - 0.02, w.z0 + 0.9, IRON);
   } },
   // --- Windows ---------------------------------------------------------------------------------
   { id: 'window-sills', styles: ['canal', 'c19', 'school'], p: { canal: 0.6, c19: 0.5, school: 0.35 }, wide: true, build: (c, s, r) => {

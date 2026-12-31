@@ -72,7 +72,9 @@ test('a precompile builds the program the main pass draws with: the tone curve i
   h.renderer.compile = () => { seen.push(h.renderer.toneMapping); return new Set(); };
   SharedFrame.prototype.compile.call(h, {});
   await SharedFrame.prototype.compileAsync.call(h, {});
-  assert.deepEqual(seen, [5, 5]);
+  SharedFrame.prototype.compile.call(h, {}, 'overlay');
+  await SharedFrame.prototype.compileAsync.call(h, {}, 2000, 'overlay');
+  assert.deepEqual(seen, [5, 5, 0, 0], 'main pass compiles with CustomToneMapping; overlay pass compiles without tone curve');
   assert.equal(h.renderer.toneMapping, 0, 'the overlay pass keeps its exact colours');
   h.renderer.compile = () => { throw Error('lost'); };
   await SharedFrame.prototype.compileAsync.call(h, {});

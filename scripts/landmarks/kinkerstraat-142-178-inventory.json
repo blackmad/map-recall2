@@ -13,7 +13,10 @@
    "tag": "w01-157",
    "bearing": 157,
    "lengthM": 87.5,
-   "centre": [4.8685, 52.3663],
+   "centre": [
+    4.8685,
+    52.3663
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-06-30_05-16-46_00411",
    "capturedAt": "2025-06-30",
@@ -23,28 +26,37 @@
      "id": "infill-arcade-168-178",
      "kind": "colonnade",
      "where": "Kinkerstraat 168-178 (s 0-23.6 m): 1980s olive-brown brick block with two-storey arcade piers, white-framed window grid, and flat roof boxes",
-     "approxSizeM": [23.6, 15.3],
+     "approxSizeM": [
+      23.6,
+      15.3
+     ],
      "plan": "modelled",
-     "seenIn": "recording_2025-06-30_05-16-46_00411",
-     "how": "greyBrick infill walls with deep shop arcade, 3 upper window storeys, and flat box dormers"
+     "seenIn": "recording_2025-06-30_05-16-46_00406",
+     "how": "1989 block over a deep canopy with a glass-block terrace; tall windows with grey foot panels, two balcony stacks, a low top storey, hoist beams"
     },
     {
      "id": "sns-chamfered-loggia-156-158",
      "kind": "window-shape",
      "where": "Kinkerstraat 156-158 (s 40.5-51.9 m): dark brown-brick infill with deep central recessed loggia stack and chamfered raised parapet crown",
-     "approxSizeM": [11.4, 15.0],
+     "approxSizeM": [
+      11.4,
+      15.0
+     ],
      "plan": "modelled",
-     "seenIn": "recording_2025-06-30_05-16-46_00411",
-     "how": "recessed central loggia stack flanked by white-framed windows and raised parapet crown"
+     "seenIn": "recording_2025-06-30_05-16-46_00413",
+     "how": "dark brick infill with a stepped-up slanted crown, a stack of three loggias, a different wide window on every storey"
     },
     {
      "id": "historic-gabled-row-142-166",
      "kind": "other",
      "where": "Kinkerstraat 160-166 and 142-154: red-brown historic fronts with white cornices, dormers, and neo-renaissance 142 corner gable",
-     "approxSizeM": [57.0, 15.5],
+     "approxSizeM": [
+      57.0,
+      15.5
+     ],
      "plan": "modelled",
-     "seenIn": "recording_2025-06-30_05-16-46_00411",
-     "how": "measured brick fronts with white cornices, blocked heads on 142/160-166, dormers, and stepped gable on 142"
+     "seenIn": "recording_2025-06-30_05-16-46_00418",
+     "how": "160-166 with yellow bands and orange heads; 144-154 with panelled cornices and hoist dormers; 142 with white bands, tiled lunettes and a stepped gable"
     }
    ]
   }

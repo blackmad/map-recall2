@@ -25,9 +25,12 @@ import { ContactAo } from './contactAo.js';
 import { softEdgesOn } from '../look/brickFoot.js';
 import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } from './livelyLight.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
+import { shadowHalfSizeForZoom } from './shadowFit.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
+import { TIME } from '../look/timeOfDay.js';
+import { StreetLights } from './streetLights.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
-import { activeDrawLimitRampFrom, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
+import { activeDrawLimitRampFrom, drawLimitClearRange, drawLimitFlag, drawLimitFogRange, drawLimitM, drawLimitStreetM, highView, publishDrawLimit } from '../engine/drawLimit.js';
 import { createSkyGradient, type SkyGradientHandle } from '../engine/skyGradient.js';
 import { isAerialView } from './aerialView.js';
 import { markingFadeFlag, markingFadeRange, markingFadeUniforms, type MarkingFadeUniforms } from '../look/markingFade.js';
@@ -38,10 +41,12 @@ import { worldCameraOf } from '../engine/worldCameraOf.js';
 import { framePhases } from '../engine/framePhases.js';
 import { hitchRecorder, PH } from '../engine/hitchRecorder.js';
 import type { LngLat, WorldCamera } from '../engine/worldViewApi.js';
-import { chooseTileDraws } from './tiledGeometry.js';
+import { chooseTileDraws, setTilesDrawn, tileRegistry } from './tiledGeometry.js';
 import { updateDrawnWorld, type WorldNode } from './drawnWorld.js';
 import { coverPauseFlag, MapCoverWatch, RESUME_DEFERRED_COMPILE_MS, RESUME_WARMUP_HOLD_MS } from './mapCover.js';
 import { PRECOMPILE_STEP_MS } from './compileBudget.js';
+import { LateParts } from './lateParts.js';
+import { firstVertexProvokes } from './provokingVertex.js';
 import { disposeShadowPrimer, shadowPrimer } from './shadowPrimer.js';
 import { installDepthIgnoresInstanceColor } from './depthInstanceColor.js';
 
@@ -104,6 +109,8 @@ export interface FrameParticipant {
   mercatorFromLocal?(ctx: FrameContext): Mat4 | null | undefined;
   /** Per-frame update; return false to skip this participant this pass. */
   beforeRender?(ctx: FrameContext): boolean | void;
+  /** What may join the picture mid-ride: a mesh under it is drawn once its shader is ready (lateParts.ts). */
+  lateRoot?(): any | null;
   /** Changes whenever something that casts changes without adding/removing root children (e.g. suppressed walls). */
   revision?(): number | string;
   /** Overlay only: drawn first with this override, then normally (the vehicle x-ray). */
@@ -117,6 +124,9 @@ export interface FrameParticipant {
    */
   onContextRestored?(frame: SharedFrame): void;
 }
+
+/** A held shadow box may lag this far behind the view, metres (`shadowGapMs`): the box reaches 100 m or more. */
+const SHADOW_GAP_REACH_M = 24;
 
 export type SharedFrameOptions = {
   shadows?: boolean;
@@ -164,6 +174,10 @@ export class SharedFrame {
   readonly camera: any;
   readonly rig: LightRig;
   readonly registry = new LayerRegistry<Handle>();
+  /** `?lateParts=0`: a new mesh's shader is built inside the frame that first draws it, as before 2026-12-27. */
+  readonly late = /[?&]lateParts=0\b/.test(typeof location === 'undefined' ? '' : location.search) ? null
+    // The shadows are drawn again with what came back.
+    : new LateParts(mesh => this.compileAsync(mesh), () => { this.shadowKey = ''; this.map.triggerRepaint?.(); });
   readonly mainLayer: any;
   readonly overlayLayer: any;
   renderer: any = null;
@@ -198,6 +212,14 @@ export class SharedFrame {
    * map was drawn (the focus and zoom of that redraw), so the map and its matrix always agree.
    */
   shadowEvery = 1;
+  /**
+   * Redraw the shadow map at most once in this many ms while riding (phones 500, ownWorldView.ts; 0: whenever the box or
+   * the casters change). Every arriving part, also one that casts nothing, asked for a redraw: 416 of 585 frames of a
+   * phone-size ride, 412,000 triangles each, 82 of them because the rider had moved (2026-12-27).
+   */
+  shadowGapMs = 0;
+  private shadowAt = -Infinity;
+  private shadowTimer: ReturnType<typeof setTimeout> | null = null;
   private shadowHeld: { focus: Vec3; zoom: number } | null = null;
   private shadowSince = 0;
   /** The tier's shadow-map size (the rig's at attach), restored by `setShadowMapSize(null)`. */
@@ -215,7 +237,7 @@ export class SharedFrame {
   /** Passes skipped behind a card (diagnostics). */
   coverSkipped = 0;
   get coverPaused(): boolean { return !!this.coverWatch?.covered; }
-  private readonly deferredCompiles: any[] = [];
+  private readonly deferredCompiles: { object: any; pass: FramePass; scene?: any; camera?: any }[] = [];
   /** When the map last showed again after a cover; warm-ups wait a little longer than the first draw's own compiles. */
   private resumedAt = -Infinity;
   private lastDeferredCompile = -Infinity;
@@ -239,8 +261,10 @@ export class SharedFrame {
       installDepthIgnoresInstanceColor(THREE, g.__canalRecallDepthInstanceColor ?? /[?&]depthInstanceColor=([^&]*)/.exec(g.location?.search ?? '')?.[1]); }
     // `?depthFade=1`: aerial perspective toward the horizon haze (look/depthFade.ts), ranged per frame by the
     // eye-to-centre distance.
-    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(hazeV2Flag() ? SKY.haze : SKY.horizon, 1e7, 2e7); }
-    this.skyGradient = hazeV2Flag() ? createSkyGradient(THREE, SKY.zenith, SKY.haze) : null;
+    if (depthFadeFlag()) { installDepthFade(THREE); this.scene.fog = new THREE.Fog(TIME?.sky.haze ?? (hazeV2Flag() ? SKY.haze : SKY.horizon), 1e7, 2e7); }
+    // Only for a host, whose canvas is this frame's alone: on a MapLibre map the gradient fills the screen and hid the
+    // map under it (the Parks page was trees on plain blue, 2026-12-25). There `attach` sets the map's own sky.
+    this.skyGradient = options.host && hazeV2Flag() ? createSkyGradient(THREE, TIME?.sky.zenith ?? SKY.zenith, TIME?.sky.haze ?? SKY.haze, TIME) : null;
     if (this.skyGradient) this.scene.add(this.skyGradient.mesh);
     // World matrices are refreshed right before each render for what can draw (drawnWorld.ts: three's
     // updateMatrixWorld without the invisible subtrees, #129); the camera's own matrices stay identity (the view
@@ -248,12 +272,13 @@ export class SharedFrame {
     this.scene.matrixWorldAutoUpdate = false;
     this.camera = new THREE.Camera();
     this.camera.matrixWorldAutoUpdate = false;
-    this.rig = createLightRig(THREE, { ...options.light, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
+    this.rig = createLightRig(THREE, { ...options.light, ...TIME?.rig, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
     for (const object of this.rig.objects) this.scene.add(object);
+    if (TIME?.street.head) this.lightStreets(new StreetLights(THREE, TIME));
     // `?light=` (livelyLight.ts, default bright): the tone curve and the contact darkening; the rig above already took its light.
     const look = lightLookFrom();
     if (look !== 'today' && this.host) {
-      this.lively = LIVELY_LIGHTS[look];
+      this.lively = { ...LIVELY_LIGHTS[look], ...TIME?.tone };
       installLivelyTone(THREE, this.lively);
       // A touch device keeps the light and the tone but not the contact shade: a full-screen pass and a depth copy every
       // frame, never timed on a phone. `?contactAo=1` tries it there, `=0` drops it anywhere.
@@ -271,10 +296,26 @@ export class SharedFrame {
     this.map.on?.('webglcontextrestored', () => this.contextRestored());
   }
 
+  /** The street lamps' light, evening and night only (look/timeOfDay.ts): the layers that draw lamps hand over their heads. */
+  streetLights: StreetLights | null = null;
+  private lightStreets(s: StreetLights): void {
+    this.streetLights = s;
+    for (const light of s.lights) this.scene.add(light);
+    // The layers' metres are the map's (mean earth radius, engine/cameraMap.ts), 0.1 % off this frame's: 0.8 m at the Magere Brug.
+    const [ox, oy] = mercatorOfLngLat(4.9, 52.37), u = 1 / (2 * Math.PI * 6371008.8 * Math.cos(52.37 * Math.PI / 180));
+    const place = [u, 0, 0, 0, 0, -u, 0, 0, 0, 0, u, 0, ox, oy, 0, 1];
+    this.register('street-lights', { root: s.root, mercatorFromLocal: () => place, beforeRender: ctx => {
+      const e = ctx.frame.eye;
+      return s.update((e[0] - ox) / u, -(e[1] - oy) / u, this.viewport[1] || 900, p => worldOfMercator(ctx.frame, [ox + p.x * u, oy - p.y * u, p.z * u])) && ctx.zoom >= 15;
+    } }, { order: 90 });
+  }
+
   private readonly host: FrameRendererHost | null;
   /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
   lively: LivelyLight | null = null;
   private contactAo: ContactAo | null = null;
+  /** `?wallRelief=0`: the contact shade takes fine ribs for corners again (contactAo.ts RELIEF_M). */
+  private readonly wallRelief = !/[?&]wallRelief=0/.test(typeof location === 'undefined' ? '' : location.search);
   /** `?edges=0` off (look/brickFoot.ts): the shade line where walls meet the street and the light on proud corners. */
   private softEdges = softEdgesOn();
   private readonly skyGradient: SkyGradientHandle | null = null;
@@ -283,6 +324,7 @@ export class SharedFrame {
     this.contextEvents.lost++;
     const old = this.renderer;
     this.renderer = null;
+    this.late?.reset();
     this.restorePending = true;
     this.removedLayers = 0;
     this.shadowKey = '';
@@ -302,6 +344,9 @@ export class SharedFrame {
     else this.map.on?.('style.load', reattach);
   }
 
+  /** Whether the first corner gives a triangle its flat values (provokingVertex.ts); Safari then copies no index lists. */
+  firstVertex = false;
+
   /** The renderer exists: attach new participants, or after a restore let every participant rebuild. */
   private rendererReady(): void {
     const g = globalThis as { __canalPerf?: Record<string, unknown> };
@@ -311,6 +356,8 @@ export class SharedFrame {
       shaderErrors: () => this.shaderErrors(),
       rendererInfo: () => { const m = this.renderer?.info?.memory; return m ? { geometries: m.geometries, textures: m.textures } : null; },
     });
+    const gl = this.renderer.getContext?.();
+    this.firstVertex = !!gl && firstVertexProvokes(gl);
     const debug = this.renderer.debug;
     if (debug && !debug.onShaderError?.__counted) {
       // Replaces three's report (which also prints source context) with the info logs, counted.
@@ -323,6 +370,7 @@ export class SharedFrame {
       debug.onShaderError = Object.assign(count, { __counted: true });
     }
     shadowOnlyLayerPass(this.renderer);
+    if (this.skyGradient) { this.skyGradient.mesh.visible = true; this.compile(this.skyGradient.mesh); }
     const restored = this.restorePending;
     this.restorePending = false;
     for (const entry of this.registry.all()) {
@@ -388,18 +436,20 @@ export class SharedFrame {
     const renderer = this.renderer;
     if (!renderer) return;
     const gl = renderer.getContext() as WebGL2RenderingContext;
-    // One camera read for both passes: nothing between them moves the camera (`?frameViewCheck=1` verifies it).
+    // One camera read and matrix solve for both passes: nothing between them moves the camera (`?frameViewCheck=1` verifies it).
     this.frameView = this.readView();
+    this.driveMatrices = clipFromMercator?.length === 16 ? frameMatrices(clipFromMercator) : null;
     try {
       this.renderPass('main', gl, clipFromMercator);
       this.renderPass('overlay', gl, clipFromMercator);
-    } finally { this.frameView = null; }
+    } finally { this.frameView = null; this.driveMatrices = null; }
   }
 
   private worldCameraRef: WorldCamera | null = null;
   private get worldCamera(): WorldCamera { return this.worldCameraRef ??= worldCameraOf(this.map); }
-  /** The frame's camera read, shared by both passes while `drive` runs. */
+  /** The frame's camera read and solved matrices, shared by both passes while `drive` runs. */
   private frameView: FrameView | null = null;
+  private driveMatrices: FrameMatrices | null = null;
   private readView(): FrameView {
     const cam = this.worldCamera;
     let center: LngLat | null = null, bounds: LngLatBounds | null = null;
@@ -453,7 +503,7 @@ export class SharedFrame {
         const aerial = isAerialView(view.zoom, pitch, view.center().lat) || highView(d, streetM);
         const limit = drawLimitM(aerial, d, streetM);
         const rampFrom = activeDrawLimitRampFrom();
-        r = drawLimitFogRange(distanceHazeOn() ? r : { near: limit * (rampFrom - 0.01), far: limit * (rampFrom - 0.01) * 1.01 }, limit, aerial);
+        r = distanceHazeOn() ? drawLimitFogRange(r, limit, aerial) : drawLimitClearRange(limit);
         publishDrawLimit({ from: Math.round(limit * rampFrom), to: limit, aerial, eyeToCentreM: Math.round(d) });
       }
       this.scene.fog.near = r.near;
@@ -493,13 +543,19 @@ export class SharedFrame {
   }
 
   /**
-   * Compile an object's programs against the shared lights, off the critical frame. Behind a covering card (touch)
-   * the compile waits, and runs one object per warm-up step once the map shows (the vehicles' four, #109).
+   * Compile an object's programs against the shared lights (or an auxiliary HUD scene/camera), off the critical frame.
+   * Behind a covering card (touch) the compile waits, and runs one object per warm-up step once the map shows (#109).
    */
-  compile(object: any): void {
+  compile(object: any, pass: FramePass = 'main', targetScene: any = this.scene, targetCamera: any = this.camera): void {
     if (!this.renderer) return;
-    if (this.coverPaused) { if (!this.deferredCompiles.includes(object)) this.deferredCompiles.push(object); return; }
-    try { withDrawTone(this, () => this.renderer.compile(object, this.camera, this.scene)); }
+    if (this.coverPaused) {
+      if (!this.deferredCompiles.some(d => d.object === object && d.pass === pass && d.scene === targetScene)) {
+        this.deferredCompiles.push({ object, pass, scene: targetScene, camera: targetCamera });
+      }
+      return;
+    }
+    const run = () => this.renderer.compile(object, targetCamera, targetScene);
+    try { if (pass === 'overlay') run(); else withDrawTone(this, run); }
     catch (error) { console.warn('Shared frame: could not precompile', error); }
     this.renderer.resetState();
   }
@@ -511,7 +567,7 @@ export class SharedFrame {
    * all. Behind a covering card, or without a renderer, it resolves at once and the first draw compiles.
    * The object's state that keys a program (receiveShadow, instancing) must already be final.
    */
-  compileAsync(object: any, timeoutMs = 2000): Promise<void> {
+  compileAsync(object: any, timeoutMs = 2000, pass: FramePass = 'main'): Promise<void> {
     const renderer = this.renderer;
     if (!renderer?.compile || this.coverPaused) return Promise.resolve();
     // three's own compileAsync polls `properties.get(material).currentProgram.isReady()` every 10 ms until all are
@@ -520,7 +576,8 @@ export class SharedFrame {
     // after our timeout. The same poll here: a missing program counts as ready (its first draw compiles), and it ends
     // at the timeout.
     let materials: Set<any>;
-    try { materials = new Set(withDrawTone(this, () => renderer.compile(object, this.camera, this.scene)) as Iterable<any>); }
+    const run = () => renderer.compile(object, this.camera, this.scene);
+    try { materials = new Set((pass === 'overlay' ? run() : withDrawTone(this, run)) as Iterable<any>); }
     catch (error) { console.warn('Shared frame: could not precompile', error); return Promise.resolve(); }
     finally { renderer.resetState(); }
     const parallel = (() => { try { return renderer.extensions?.get?.('KHR_parallel_shader_compile') != null; } catch { return false; } })();
@@ -581,7 +638,10 @@ export class SharedFrame {
           this.renderer.autoClear = false;
           this.renderer.setPixelRatio(1);
           this.renderer.shadowMap.enabled = true;
-          this.renderer.shadowMap.type = THREE.PCFShadowMap;
+          const filter = new URLSearchParams((globalThis as { location?: { search?: string } }).location?.search ?? '').get('shadowFilter')?.toLowerCase();
+          this.renderer.shadowMap.type = filter === 'basic' && THREE.BasicShadowMap != null ? THREE.BasicShadowMap
+            : filter === 'pcfsoft' && THREE.PCFSoftShadowMap != null ? THREE.PCFSoftShadowMap
+            : THREE.PCFShadowMap;
           // The shadow map is rendered once per frame, in the main pass; the
           // overlay pass samples the same map.
           this.renderer.shadowMap.autoUpdate = false;
@@ -618,6 +678,16 @@ export class SharedFrame {
   /** Landmark shadow stand-ins (shadowStandIns.ts); the quality tier turns them off where shadows are off anyway. */
   shadowStandIns = true;
 
+  /** Too soon after the last redraw (`shadowGapMs`), and the view still where that map reaches. Books one frame for the end of the wait. */
+  private inShadowGap(focus: Vec3, zoom: number): boolean {
+    const h = this.shadowHeld, left = this.shadowAt + this.shadowGapMs - performance.now();
+    if (!h || !this.shadowKey || left <= 0) return false;
+    // A jump or another zoom is not a ride: the held box would not cover the view.
+    if (shadowHalfSizeForZoom(zoom) !== shadowHalfSizeForZoom(h.zoom) || Math.hypot(focus[0] - h.focus[0], focus[1] - h.focus[1]) > SHADOW_GAP_REACH_M) return false;
+    this.shadowTimer ??= setTimeout(() => { this.shadowTimer = null; this.map.triggerRepaint?.(); }, left + 1);
+    return true;
+  }
+
   /** Force the shadow map to be redrawn next frame. */
   invalidateShadows(): void { this.shadowKey = ''; this.map.triggerRepaint?.(); }
 
@@ -631,6 +701,7 @@ export class SharedFrame {
   private eyeScratch: { v4: any; eye: any; sph: any; box: any } | null = null;
 
   /** The notch's shadow-caster distance (frameBudget.ts NotchSettings.shadowCasterM); a change redraws the map. */
+  getShadowCasterM(): number | null { return this.shadowCasterM; }
   setShadowCasterM(m: number | null): void {
     const next = m != null && m > 0 ? m : null;
     if (next === this.shadowCasterM) return;
@@ -666,25 +737,56 @@ export class SharedFrame {
     const renderer = this.renderer, sm = renderer?.shadowMap;
     if (this.shadowBudgetWrapped || !sm || typeof sm.render !== 'function') return;
     this.shadowBudgetWrapped = true;
+    const tileCullOn = !/[?&]shadowTileCull=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
     const own = sm.render, frame = this;
     sm.render = function (this: any, ...args: unknown[]) {
       if (!this.enabled || (!this.autoUpdate && !this.needsUpdate)) return own.apply(this, args);
       const info = renderer.info.render, t0 = info.triangles, c0 = info.calls;
-      const off: any[] = [];
+      const off: any[] = [], splitOwners: any[] = [];
       const limit = frame.shadowCasterM;
       if (limit != null) {
         const eye = frame.readEye(), sph = frame.eyeScratch!.sph;
+        const horizDist = (c: { x: number; y: number }) => Math.hypot(c.x - eye.x, c.y - eye.y);
+        // Whole-drawn merged chunks (chooseTileDraws) span hundreds of metres: split any owner that reaches past
+        // `limit` into its sub-tiles for the shadow pass so distant sub-tiles leave the shadow map. Horizontal ground
+        // distance is used so an overhead `above` camera (~230 m up) keeps shadows on buildings around the rider.
+        if (tileCullOn) {
+          for (const owner of tileRegistry().owners) {
+            if (!owner.parent || !owner.visible || !owner.castShadow || owner.userData?.tilesDrawn || !owner.geometry) continue;
+            let s = frame.casterSpheres.get(owner.geometry);
+            if (!s) { if (!owner.geometry.boundingSphere) owner.geometry.computeBoundingSphere(); s = owner.geometry.boundingSphere; if (s) frame.casterSpheres.set(owner.geometry, s); }
+            if (!s) continue;
+            sph.copy(s).applyMatrix4(owner.matrixWorld);
+            if (horizDist(sph.center) + sph.radius > limit) {
+              setTilesDrawn(owner, true);
+              if (owner.userData?.tilesDrawn) {
+                // updateDrawnWorld already ran while the tiles were hidden: sync their world matrix from the owner.
+                for (const t of owner.userData.tiles) {
+                  if (t.visible) { t.matrixWorld.copy(owner.matrixWorld); t.matrixWorldNeedsUpdate = false; }
+                }
+                splitOwners.push(owner);
+              }
+            }
+          }
+        }
         frame.scene.traverseVisible((o: any) => {
-          if (!o.isMesh || !o.castShadow || o.isInstancedMesh || !o.geometry) return;
+          if (!o.isMesh || !o.castShadow || !o.geometry) return;
+          if (o.isInstancedMesh) {
+            if (!o.boundingSphere) return;
+            sph.copy(o.boundingSphere).applyMatrix4(o.matrixWorld);
+            if (horizDist(sph.center) - sph.radius > limit) { o.visible = false; off.push(o); }
+            return;
+          }
           let s = frame.casterSpheres.get(o.geometry);
           if (!s) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); s = o.geometry.boundingSphere; if (!s) return; frame.casterSpheres.set(o.geometry, s); }
           sph.copy(s).applyMatrix4(o.matrixWorld);
-          if (sph.center.distanceTo(eye) - sph.radius > limit) { o.visible = false; off.push(o); }
+          if (horizDist(sph.center) - sph.radius > limit) { o.visible = false; off.push(o); }
         });
       }
       try { return own.apply(this, args); }
       finally {
         for (const o of off) o.visible = true;
+        for (const owner of splitOwners) setTilesDrawn(owner, false);
         frame.lastShadow = { triangles: info.triangles - t0, calls: info.calls - c0, frame: frame.stats.main.frames, hidden: off.length };
       }
     };
@@ -695,16 +797,26 @@ export class SharedFrame {
    * overlay passes with the last shadow redraw in place of whatever redraw that frame did, and of those the far layers'
    * main-pass triangles (frustum-culled as drawStats). Walks the far participants' trees: call it a few times a second.
    */
+  private censusFrustum: any = null;
+  private censusInvMat: any = null;
+  private cachedCensusFrame = -1;
+  private cachedCensus: (FrameCensus & { shadowTriangles: number; shadowDraws: number; shadowHidden: number }) | null = null;
+  private statsFrustum: any = null;
+  private statsSphere: any = null;
+
   frameCensus(): (FrameCensus & { shadowTriangles: number; shadowDraws: number; shadowHidden: number }) | null {
     this.wrapShadowBudget();
     const main = this.stats.main, overlay = this.stats.overlay;
     if (!main.frames) return null;
+    const fastCensus = !/[?&]fastCensus=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+    if (fastCensus && this.cachedCensusFrame === main.frames && this.cachedCensus) return this.cachedCensus;
     const shadowInMain = this.lastShadow.frame === main.frames - 1;
     const mainTris = main.triangles - (shadowInMain ? this.lastShadow.triangles : 0);
     const mainCalls = main.calls - (shadowInMain ? this.lastShadow.calls : 0);
     const THREE = this.THREE;
-    const frustum = new THREE.Frustum().setFromProjectionMatrix(this.camera.projectionMatrix);
+    const frustum = (this.censusFrustum ??= new THREE.Frustum()).setFromProjectionMatrix(this.camera.projectionMatrix);
     const eye = this.readEye(), sph = this.eyeScratch!.sph, box = this.eyeScratch!.box;
+    const invMat = (this.censusInvMat ??= new THREE.Matrix4());
     const drawn = new Set(this.lastDrawn.main ?? []);
     let far = 0;
     const count = (object: any): number => {
@@ -725,20 +837,49 @@ export class SharedFrame {
       if (id === 'facades') { root.traverseVisible((o: any) => { if (o.isMesh && isFarLayer(id, o.name || '', null)) far += count(o); }); continue; }
       for (const child of root.children) {
         if (!child.visible) continue;
-        box.setFromObject(child);
-        if (box.isEmpty()) continue;
-        box.getBoundingSphere(sph);
+        if (fastCensus && !child.isBatchedMesh) {
+          const levelKey = child.children?.[0]?.children?.[0]?.id ?? child.children?.length ?? 0;
+          let cached = child.userData?._censusSphere;
+          if (!cached || cached.key !== levelKey) {
+            box.setFromObject(child);
+            if (box.isEmpty()) {
+              (child.userData ??= {})._censusSphere = { key: levelKey, empty: true, local: null };
+              continue;
+            }
+            box.getBoundingSphere(sph);
+            const det = child.matrixWorld.determinant();
+            const local = Math.abs(det) > 1e-30 ? sph.clone().applyMatrix4(invMat.copy(child.matrixWorld).invert()) : null;
+            cached = (child.userData ??= {})._censusSphere = { key: levelKey, empty: false, local };
+          } else if (cached.empty) {
+            continue;
+          } else if (cached.local) {
+            sph.copy(cached.local).applyMatrix4(child.matrixWorld);
+          } else {
+            box.setFromObject(child);
+            if (box.isEmpty()) continue;
+            box.getBoundingSphere(sph);
+          }
+        } else {
+          box.setFromObject(child);
+          if (box.isEmpty()) continue;
+          box.getBoundingSphere(sph);
+        }
         const nearest = Math.max(0, sph.center.distanceTo(eye) - sph.radius);
         if (!isFarLayer(id, child.name || child.type, nearest) || nearest <= FAR_LANDMARK_M) continue;
         child.traverseVisible((o: any) => { far += count(o); });
       }
     }
-    return {
+    const result = {
       triangles: mainTris + this.lastShadow.triangles + overlay.triangles,
       farTriangles: Math.min(far, mainTris),
       draws: mainCalls + this.lastShadow.calls + overlay.calls,
       shadowTriangles: this.lastShadow.triangles, shadowDraws: this.lastShadow.calls, shadowHidden: this.lastShadow.hidden,
     };
+    if (fastCensus) {
+      this.cachedCensusFrame = main.frames;
+      this.cachedCensus = result;
+    }
+    return result;
   }
 
   /** The sun's shadow-map size, or null for the tier's own. */
@@ -773,8 +914,8 @@ export class SharedFrame {
 
   drawStats(): Record<string, { meshes: number; triangles: number }> {
     const THREE = this.THREE;
-    const frustum = new THREE.Frustum().setFromProjectionMatrix(this.camera.projectionMatrix);
-    const sphere = new THREE.Sphere();
+    const frustum = (this.statsFrustum ??= new THREE.Frustum()).setFromProjectionMatrix(this.camera.projectionMatrix);
+    const sphere = (this.statsSphere ??= new THREE.Sphere());
     const out: Record<string, { meshes: number; triangles: number }> = {};
     const drawn = new Set(Object.values(this.lastDrawn).flat());
     for (const entry of this.registry.all()) {
@@ -843,21 +984,23 @@ export class SharedFrame {
     if (pass === 'main' && this.deferredCompiles.length) {
       // One deferred compile per warm-up step, after the first draw's own compiles.
       const now = performance.now();
-      if (now - this.resumedAt >= RESUME_DEFERRED_COMPILE_MS && now - this.lastDeferredCompile >= PRECOMPILE_STEP_MS) { this.lastDeferredCompile = now; this.compile(this.deferredCompiles.shift()); }
+      if (now - this.resumedAt >= RESUME_DEFERRED_COMPILE_MS && now - this.lastDeferredCompile >= PRECOMPILE_STEP_MS) { const next = this.deferredCompiles.shift()!; this.lastDeferredCompile = now; this.compile(next.object, next.pass, next.scene, next.camera); }
       if (this.deferredCompiles.length) this.map.triggerRepaint?.();
     }
     const main: Mat4 | undefined = args?.defaultProjectionData?.mainMatrix ?? args;
     if (!main || (main as any).length !== 16) return;
-    const fm = frameMatrices(main);
+    const fm = this.driveMatrices ?? frameMatrices(main);
     if (!fm) return;
-    this.lastFrame = fm;
-    this.camera.projectionMatrix.fromArray(fm.clipFromWorld);
-    this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
+    if (this.lastFrame !== fm) {
+      this.lastFrame = fm;
+      this.camera.projectionMatrix.fromArray(fm.clipFromWorld);
+      this.camera.projectionMatrixInverse.copy(this.camera.projectionMatrix).invert();
+      this.worldFromMercatorM.fromArray(fm.worldFromMercator);
+    }
     if (this.skyGradient) {
       this.skyGradient.mesh.visible = pass === 'main';
       if (pass === 'main') this.skyGradient.update(this.camera.projectionMatrixInverse);
     }
-    this.worldFromMercatorM.fromArray(fm.worldFromMercator);
     const phases = framePhases();
     if (phases && !this.shadowPhaseWrapped) this.wrapShadowPhase(renderer, phases);
     const rec = hitchRecorder();
@@ -886,6 +1029,8 @@ export class SharedFrame {
       this.checkView(view, `after ${entry.id}`);
       handle.wrapper.visible = ok;
       if (!ok) continue;
+      const late = this.late && handle.participant.lateRoot?.();
+      if (late) this.late!.hold(late);
       const local = handle.participant.mercatorFromLocal?.(ctx);
       handle.wrapper.matrix.copy(this.worldFromMercatorM);
       if (local) handle.wrapper.matrix.multiply(this.tmp.fromArray(local));
@@ -922,7 +1067,8 @@ export class SharedFrame {
         const c = view.center();
         let focus = this.absOf(mercatorOfLngLat(c.lng, c.lat, 0)), zoom = ctx.zoom;
         // Held (shadowEvery > 1): the box of the last redraw, until the n-th pass since it.
-        const held = this.shadowEvery > 1 && this.shadowHeld && this.shadowSince + 1 < this.shadowEvery ? this.shadowHeld : null;
+        const every = this.shadowEvery > 1 && this.shadowHeld && this.shadowSince + 1 < this.shadowEvery;
+        const held = every || this.inShadowGap(focus, zoom) ? this.shadowHeld : null;
         if (held) { focus = held.focus; zoom = held.zoom; }
         const fit = this.rig.follow(focus, zoom, abs => worldOfMercator(fm, this.mercatorOfAbs(abs)), this.options.shadowSnapM ?? 16);
         // The scene is static and the box moves in coarse steps, so the map is
@@ -930,7 +1076,7 @@ export class SharedFrame {
         // redraws only the shadow matrix follows the moving (eye-relative) world.
         const key = `${fit.targetAbs.map(v => v.toFixed(3)).join(',')}|${fit.right}|${this.casterSignature(drawn)}`;
         redraw = !held && (key !== this.shadowKey || ++this.shadowAge >= (this.options.shadowRefreshFrames ?? 120));
-        if (redraw) { this.shadowKey = key; this.shadowAge = 0; this.shadowRedraws++; this.shadowHeld = { focus, zoom }; this.shadowSince = 0; }
+        if (redraw) { this.shadowKey = key; this.shadowAge = 0; this.shadowRedraws++; this.shadowHeld = { focus, zoom }; this.shadowSince = 0; this.shadowAt = performance.now(); }
         else {
           this.shadowSince++;
           this.rig.sun.updateMatrixWorld();
@@ -955,7 +1101,7 @@ export class SharedFrame {
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
       if (this.lively && this.contactAo && ctx.zoom >= CONTACT_AO_MIN_ZOOM) {
-        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
+        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM, relief: this.wallRelief, ...(this.softEdges ? { near: this.lively.near, nearM: this.lively.nearM, proud: this.lively.proud } : null) });
         renderer.resetState();
       }
     } else {

@@ -361,3 +361,14 @@ export function dockModel(d: CruiseDock): DockModel {
   const k = new DockKit(); d.build(k); for (const b of d.boats) k.boat(b, BOAT_LOOKS[d.operator]);
   return k.done();
 }
+
+export function* dockModelSteps(d: CruiseDock): Generator<void, DockModel> {
+  const k = new DockKit();
+  d.build(k);
+  yield;
+  for (const b of d.boats) {
+    k.boat(b, BOAT_LOOKS[d.operator]);
+    yield;
+  }
+  return k.done();
+}

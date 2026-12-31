@@ -234,7 +234,7 @@ const stub = (text: string, font: string) => {
   assert.equal(card.headerInline, true, 'STREET and PRINSENGRACHT share the header row');
   const chip = card.badges.find(b => b.kind === 'category')!;
   const more = card.badges.find(b => b.kind === 'more')!;
-  assert.equal(more.label, 'Read more', 'more reads as an action, not a tag');
+  assert.equal(more.label, 'More', 'more reads as an action, not a tag');
   assert.ok(card.nameX >= chip.x + chip.width + 8, 'the name clears the chip');
   assert.ok(more.x + more.width <= card.width - 16 + 0.001, 'more stays inside the right padding');
   assert.ok(more.x >= card.nameX + 13 * 16 * 0.6 + 12, 'more does not crowd the name');

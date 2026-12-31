@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amsterdam park landscape review</title>
+<title>Parks · Ride Amsterdam</title>
 <link href="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.css" rel="stylesheet">
 <style>
   body{margin:0;background:#ebe7dd;color:#35434c;font:14px system-ui}#map{position:absolute;inset:0}
@@ -11,14 +11,22 @@
   h1{margin:0 0 10px;font-size:19px}p{line-height:1.5;margin:10px 0}select{width:100%;padding:8px;border:1px solid #aaa;border-radius:4px;background:#fff;font:inherit}
   label{display:block;margin:10px 0}a{color:#336a88}#status{font-variant-numeric:tabular-nums}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool #map{top:var(--tool-bar)}html.tool aside{top:calc(var(--tool-bar) + 16px);left:16px;max-width:min(320px,calc(100vw - 32px));box-sizing:border-box;background:var(--day-paper-raised);border-color:var(--line);border-radius:10px}html.tool h1{font-size:28px}
+</style>
+<body>
+<script src="js/tool-page.bundle.js"></script>
 <div id="map"></div>
-<aside><h1>Amsterdam parks</h1>
+<aside><h1>Parks</h1>
 <select id="park" aria-label="Park"></select>
-<label><input id="grounds" type="checkbox" checked> Mapped lawns, ponds, paths and benches</label>
-<label><input id="trees" type="checkbox" checked> Municipal trees with varied crowns</label>
-<p>Tree positions and height classes come from the municipal inventory. Crown forms are approximate species priors.</p>
+<label><input id="grounds" type="checkbox" checked> Lawns, ponds, paths and benches</label>
+<label><input id="trees" type="checkbox" checked> Trees</label>
+<p>The trees stand where the city has them on record. The shape of each crown is a guess from its kind.</p>
 <p id="status">Loading nearby trees…</p>
-<a href="manual-landmarks.html">Landmark models →</a> · <a href="whats-new.html">What's new →</a></aside>
+</aside>
 <script src="https://unpkg.com/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
 <script src="js/three.bundle.js"></script>
 <script src="js/park-landscape.js"></script>

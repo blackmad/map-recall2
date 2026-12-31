@@ -1,7 +1,7 @@
 /**
  * Street photos of the city's offices, halls and works, twenty to a sheet with the building outlined, to be read by eye.
  *
- *   node --import tsx scripts/industrial/front-photos.ts [--class=office] [--limit=n] [--ids=a,b] [--shard=i/n] [--out=artifacts/industrial-fronts/office]
+ *   node --import tsx scripts/industrial/front-photos.ts [--class=office] [--limit=n] [--ids=a,b] [--shard=i/n] [--out=artifacts/industrial-fronts/office] [--straight]
  *
  * David Ricardostraat, 2026-12-22: a sand-coloured stone office drew as a pale grey glass one. The measured post-war walls
  * (buurtProfiles/modern-pand-walls.json) hold 232 of the 3,575 offices. A pixel reader was tried here first and dropped:
@@ -23,7 +23,8 @@ import { aimPose, frameFor, gridConvergenceDeg, wallOutline } from '../house-fra
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const CLASS = arg('class') ?? 'office', OUT = arg('out') ?? `artifacts/industrial-fronts/${CLASS}`, INDEX = path.join(OUT, 'index.json');
 /** Offices stand back behind lawns and car parks: further off than a house front's 35 m. */
-const WINDOW: RankWindow = { minD: 6, maxD: 75, strict: [10, 45], maxObliquityDeg: 55, usableObliquityDeg: 45 };
+/** `--straight`: only from right in front, so a narrow house's outline never lands on the house next door. */
+const WINDOW: RankWindow = process.argv.includes('--straight') ? { minD: 4, maxD: 60, strict: [6, 30], maxObliquityDeg: 32, usableObliquityDeg: 22 } : { minD: 6, maxD: 75, strict: [10, 45], maxObliquityDeg: 55, usableObliquityDeg: 45 };
 /** The middle of a long front: enough bays to read, and a lens that keeps its pixels. */
 const WALL_MAX_M = 34;
 /** A kiosk or a pump house says nothing about a street. */
