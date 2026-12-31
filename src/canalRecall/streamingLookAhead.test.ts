@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MotionEstimate, aheadRank, aheadRankXY, boxAround, lookAheadPoints, offsetLngLat, tileCentre } from './streamingLookAhead.ts';
+import { MotionEstimate, aheadRank, aheadRankXY, boxAround, lookAheadPoints, offsetLngLat, speedLeadM, tileCentre } from './streamingLookAhead.ts';
 import { planTiles, planTilesAhead } from './buildingTileSource.ts';
 import { tileFor, tileKey } from './slippyTiles.ts';
 import { detailBlock, metresToTile } from './detailRing.ts';
@@ -143,4 +143,8 @@ test('chunk queue: with a rank the lowest builds next (ties in request order); N
   for (const k of ['a', 'b']) q.push(k, () => order.push(`${k}2`));
   while (q.length) q.shift()!();
   assert.deepEqual(order.slice(4), ['a2', 'b2']);
+});
+
+test('the distance asked for ahead grows with speed, between the standing distance and a limit', () => {
+  assert.deepEqual([0, 12, 40, 90].map(v => speedLeadM(160, v, 6, 260)), [160, 160, 240, 260]);
 });

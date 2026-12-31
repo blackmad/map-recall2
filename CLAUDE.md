@@ -91,6 +91,7 @@ working behavior, and leave it easier for the next session to continue.
 - `npm run gate:report` lists recent gate runs, lint hits, the units that cannot
   be cached and who holds the machine's slots (`CANAL_SLOTS`, shared by every
   gate and type-check on the machine).
+- How early detail appears on a phone ride: `npm run perf:popin` (40 s); compare two versions on one machine.
 - Adding something the ride draws: `npm run perf:quick` (4 min, no graphics card) counts triangles, draws, programs, shaders
   built inside a frame, graphics memory and files at four views against `tests/perf/quick-counts.json`; the gate runs it. Heavier on
   purpose: `-- --record "<why>"`. Precompile only through `SharedFrame.compile`/`compileAsync`, never `renderer.compile`.

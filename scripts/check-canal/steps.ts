@@ -239,13 +239,14 @@ export const REST_CHECKS = [
 export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only', 'check:deck-cliffs', 'check:bores'];
 
 /** Part smoke: the game boots with drawing on; then, drawing off, the rides, cards and controls of canal-recall.spec.ts
- *  (3 min) and what four pinned views cost against the recorded counts (3 min, scripts/perf/quickBudget.ts). */
-export const SMOKE_CHECKS = ['test:e2e:smoke', 'test:e2e:core', 'perf:quick'];
+ *  (3 min) and what four pinned views cost against the recorded counts (3 min, scripts/perf/quickBudget.ts),
+ *  and how early a phone ride asks for what it shows (40 s, scripts/perf/popInBudget.ts). */
+export const SMOKE_CHECKS = ['test:e2e:smoke', 'test:e2e:core', 'perf:quick', 'perf:popin'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
-export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke', 'test:e2e:core', 'perf:quick']);
+export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke', 'test:e2e:core', 'perf:quick', 'perf:popin']);
 /** Browser steps that serve themselves on an ephemeral port (port 0) with no-draw.js, so they do not conflict with PW_PORT. */
-export const OWN_PORT_BROWSER = new Set(['perf:quick']);
+export const OWN_PORT_BROWSER = new Set(['perf:quick', 'perf:popin']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
@@ -263,7 +264,7 @@ export const NO_CACHE = new Set<string>(['check:bundles-fresh', 'check:site-file
 /** Memory of a unit of these scripts before it was ever measured here, MB (check-canal.ts keeps the measured peaks). */
 export const MEMORY_MB: Readonly<Record<string, number>> = {
   'check:viaducts': 4500, 'check:rail-joins': 11000, 'check:ground-spots': 4500, 'check:bridge-gaps': 4000, 'check:rail-street': 3000, 'check:tunnels': 3000,
-  'check:terrace-doors': 3400, 'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500, 'test:e2e:core': 2500, 'perf:quick': 7500,
+  'check:terrace-doors': 3400, 'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500, 'test:e2e:core': 2500, 'perf:quick': 7500, 'perf:popin': 2500,
 };
 
 export interface StepOptions {

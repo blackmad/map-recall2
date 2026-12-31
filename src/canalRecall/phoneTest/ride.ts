@@ -25,7 +25,7 @@ interface GameLike {
   track: { findRoute(a: XY, b: XY): XY[] };
   hud?: { drawStreetPad?: unknown; drawStick?: unknown; drawTouchHint?: unknown };
   _quizFreezesRide(): boolean;
-  vectorMap?: { host?: HostLike & { on(event: string, fn: () => void): void }; _sharedFrame?: FrameLike; setDetailedBuildingsVisible?(on: boolean): void; _threeBuildings?: { chunks?: Map<string, unknown> }; _ownGround?: { startup?: { finishedGround?: string } } };
+  vectorMap?: { host?: HostLike & { on(event: string, fn: () => void): void }; _sharedFrame?: FrameLike; setDetailedBuildingsVisible?(on: boolean): void; fpsSpeedScale?(): number; _threeBuildings?: { chunks?: Map<string, unknown> }; _ownGround?: { startup?: { finishedGround?: string } } };
 }
 declare const Game: { prototype: Record<string, unknown> };
 type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null }; rendererInfo?(): { geometries: number; textures: number } | null }; __canalRecallLoadSteps?: Array<[string, number]> };
@@ -99,14 +99,16 @@ function run(state: TestState, variant: string): void {
     for (let i = 0; i + 1 < ends.length; i++) { const leg = g.track.findRoute(ends[i], ends[i + 1]); path.push(...(leg.length > 1 ? leg : [ends[i], ends[i + 1]])); }
     const line = path.map(degrees);
     let built = '', r = rail(path);
-    const v = (p.maxSpeed || 260) * (atRiderSpeed(variant) ? STREET_CRUISE_FRACTION : 1);
+    const cruise = (p.maxSpeed || 260) * (atRiderSpeed(variant) ? STREET_CRUISE_FRACTION : 1);
+    // Through the rider's eyes the bike is slower (engine/fpsCamera.ts): 40 m/s, not the 73 these rides had until 31 Dec 2026.
+    const speedNow = () => cruise * (atRiderSpeed(variant) ? g.vectorMap?.fpsSpeedScale?.() ?? 1 : 1);
     let along = 0, last = 0, measuring = false;
     g._quizFreezesRide = () => false;
     p.handleInput = () => {};
     // It steers itself, so the steering buttons would only cover the street.
     if (g.hud) g.hud.drawStreetPad = g.hud.drawStick = g.hud.drawTouchHint = () => {};
     p.update = function (this: Player) {
-      const now = clock(), key = frame().join();
+      const now = clock(), key = frame().join(), v = speedNow();
       if (key !== built) { r = rail(line.map(([lat, lng]) => l.latLngToWorld(lat, lng))); built = key; }
       // By the clock, not by the game's step (it holds back after a slow frame): every ride passes the same places in the same time.
       if (now >= setOff && !measuring) along += v * Math.min(0.5, last ? (now - last) / 1000 : 0);

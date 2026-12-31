@@ -15,6 +15,16 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Smooth rides, no pop-in, room for the whole city (P1, 2026-12-31) — HISTORY "House detail on a phone arrives earlier"
+
+The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Left, in order:
+
+- **Ready-made house detail per map square**, as the ground has: the phone's one worker is still busy most of a ride, and coarse shells take 1 to 2.3 s each. Try one neighbourhood first; it needs a hosting project of its own.
+- **The phone's frame under 16.7 ms**: the far map's 45 draws while riding, the bike's 14, the HUD's redraw. Time each on David's iPhone.
+- **A start that does not grow with the city**: `signature-placement.bundle.js` holds 8.8 MB for some 2,400 models. Split it by map square, take the notes out, load each JSON once.
+- **Ordinary hand-made houses in the same squares**, then a stress scene at the density of a finished city.
+- Computers rebuild some near squares twice while the city streams in (7 of 31 jobs in one ride, 16 of 91 s of worker time): find out why.
+
 ## Building models off the site (P1, 2026-12-30) — HISTORY "Building models get a hosting project of their own"
 
 The site is close to the 20,000 files its host takes, and only this step makes room. After a live release in stage `use` without failed models: set `stage` in

@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## House detail on a phone arrives earlier (2026-12-31)
+
+- David: perf fantastic on all devices, pop-in not noticeable, ready for more buildings. The plan with its numbers: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn
+- A phone builds house detail in one worker, and on a ride that worker was never idle. Windows took 0.2 to 0.5 s to build and waited 0.9 to 6.3 s; door detail waited up to 9 s. The queue was late, not the building.
+- 59 of 73 cell room jobs came back empty: a room chunk was asked for in every z20 square a store's outline touches. The walls already know where a room belongs (their pane ranges), so a room now waits for its walls and is
+  built only where they hold a pane (`roomGate.ts`, `?roomGate=0`). Over the ride every room the old way drew was one the walls had a pane for, but one chunk: a room behind a wall without an opening.
+- Detail and rooms are asked for further ahead the faster the ride, 6 to 9 seconds of travel instead of a fixed 160 to 260 m (`speedLeadM`, phones only, `?speedLead=0`).
+- Measured with `npm run perf:popin` on one cloud machine, 20 s at 40 m/s, one ride before and two after: windows ready 114 m ahead, then 209 and 226; door detail 53, then 120 and 133; shop rooms 52, then 67 and 78.
+  Building shapes in memory 60 MB, then 74 and 69. Not ridden on a real phone yet.
+- Standing still, the old and the new way end with the same room chunks, vertex for vertex: Kalverstraat 11, Kinkerstraat 7 (phone page).
+- `perf:popin` is new and in the gate's smoke part. It fails on what reads the same on any machine: detail asked for too late, things that jump in without dissolving, room jobs that come back empty.
+- The phone test's saddle rides went 73 m/s, the speed of the view from above; a rider does 40 through the rider's eyes. They go 40 now, so don't compare their figures with rides before this day.
 ## A phone's ride shows less (2026-12-31)
 
 - David, with a picture of a free ride's start on the Westermarkt: "this UI is chaos". Fifteen things stood on it, four of them settings, help, "Report a problem" and the build number, which also came back
