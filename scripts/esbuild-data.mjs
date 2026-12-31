@@ -6,7 +6,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
-import { jsonAsData } from './lib/json-as-data.mjs';
+import { jsonAsDataWith } from './lib/json-as-data.mjs';
+import { leanCatalogue } from './lib/lean-catalogue.mjs';
 
 const [entry, ...flags] = process.argv.slice(2);
 const flag = name => flags.find(f => f.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -18,7 +19,7 @@ if (!entry || !outfile || unknown.length) {
 }
 const result = await build({
   entryPoints: [entry], outfile, globalName: flag('global-name'),
-  bundle: true, format: 'iife', minify: true, sourcemap: 'external', plugins: [jsonAsData], logLevel: 'info',
+  bundle: true, format: 'iife', minify: true, sourcemap: 'external', plugins: [jsonAsDataWith(leanCatalogue)], logLevel: 'info',
   write: false,
 });
 // Only write files whose bytes actually changed so rebuilding an up-to-date bundle does not bump its mtime inside the

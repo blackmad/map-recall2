@@ -17,12 +17,15 @@ export function jsonModule(text) {
   return `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(compact)});`;
 }
 
-export const jsonAsData = {
+/** `lean`: a table's shorter form for the page, or null to leave it whole (lean-catalogue.mjs). */
+export const jsonAsDataWith = lean => ({
   name: 'json-as-data',
   setup(build) {
     build.onLoad({ filter: /\.json$/ }, args => {
-      const contents = jsonModule(readFileSync(args.path, 'utf8'));
+      const text = readFileSync(args.path, 'utf8'), short = lean?.(args.path, JSON.parse(text)) ?? null;
+      const contents = jsonModule(short === null ? text : JSON.stringify(short));
       return contents === null ? undefined : { contents, loader: 'js' };
     });
   },
-};
+});
+export const jsonAsData = jsonAsDataWith(null);
