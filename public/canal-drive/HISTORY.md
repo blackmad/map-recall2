@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The Weteringschans and the Vondelstraat, 92 old houses (2026-12-31)
+
+- David, 31 December: go on "filling out" the city, the plain-looking buildings riders pass most first. `npm run check:building-coverage -- --rides` ranks them: 22,609 of 133,613 buildings had evidence of their own, 46.1 % of what riders see.
+  These two streets were high on the list and hold 92 houses without a shop; together they are 0.55 % of what riders see.
+- One line per design read off its street photo (`scripts/twins/designs/weteringschans.ts`, `vondelstraat.ts`), 66 designs: these streets repeat little. New shared parts in `scripts/twins/town-house.ts`: a hoist that breaks through the
+  cornice (`through`), a wide roof edge over a gable (`overhang`), lights over a door (`shrine`), scrolled dormers, lids and rings over windows, smooth plaster walls (`SMOOTH`: white brick showed as bricks).
+- `scripts/twins/line-sheet.ts` lays any design beside its photo at one scale; `design:123456m` shows a sister house, mirrored.
+- Seen in the game and changed: red and orange brick read from sunny photos came out too bright, so those designs take a browner colour. Flat stones and brick rings are single faces now, which keeps the widest front under 4,500 triangles.
 ## Hitches: three causes gone (2026-12-31)
 
 David, after two iPhone tests of ready-made houses: "still felt hitches". Eight rides had 46 pauses of 0.1 s or more, 22 with houses built on the phone and 24 with ready-made ones, and the longest was in a different piece of work nearly every time.

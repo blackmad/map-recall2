@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-31",
+      "title": "The Vondelstraat and the Weteringschans show their own houses",
+      "text": "92 old town houses on two streets riders pass often now look like the ones on the street photos: gables, hoists that break through the cornice, bay windows, yellow stone arches and white bands. Before, both streets were rows of much the same brick front. Houses with a shop on the ground floor have not changed yet.",
+      "where": [
+        4.87534,
+        52.3617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-31-vondelstraat-before.jpg",
+          "alt": "The Vondelstraat: a long row of plain brick fronts with the same windows and small black balconies",
+          "caption": "Vondelstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-31-vondelstraat-after.jpg",
+          "alt": "The same view: a dark house with a white hoist, low orange brick houses with gables, white hoists and white fronts",
+          "caption": "Vondelstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-31-weteringschans-before.jpg",
+          "alt": "The Weteringschans near the Frederiksplein: plain brick fronts with cream bands",
+          "caption": "Weteringschans — Before"
+        },
+        {
+          "src": "whats-new/2026-12-31-weteringschans-after.jpg",
+          "alt": "The same houses: a white bay window, a black house with round windows, an orange gable and stairs up to round-headed doors",
+          "caption": "Weteringschans — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
       "title": "A calmer screen on a phone",
       "text": "A ride on a phone starts with your street, the map and two arrows. Settings, help and Report a problem are behind one new pause button. The story of the street's name comes once you ride, and one place is named at a time instead of up to six.",
       "where": [4.884, 52.37405],
