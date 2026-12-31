@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Building models leave the site (2026-12-31)
+
+- `stage` in `src/canalRecall/modelProjects.json` is `only`: the site no longer has the 6,960 models and falls from about 19,790 files to 12,830. `check:site-files` now stops the site at 18,000 too.
+- Old addresses (`/models/x.glb`: tool pages, pages opened before the release) are sent on to `rideamsterdam-models.pages.dev`; the lists in `models/` (`covers.json`, `model-dates.json` and so on) stay on the
+  site. Checked with Cloudflare's own local server (`wrangler pages dev`): the version in an address (`?asset=`) goes along.
+- **There is no second copy any more.** When the models' project is down, the game draws its ordinary buildings, as for any model that does not load. To bring the copy back: `stage` to `use`, while the site has the room.
+
 ## The live game takes its building models from their own project (2026-12-31)
 
 - `stage` in `src/canalRecall/modelProjects.json` is `use`: models come from `rideamsterdam-models.pages.dev`, and from the page's own address when that fails. `?modelHost=0` asks the page alone.
