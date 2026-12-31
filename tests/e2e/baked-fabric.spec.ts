@@ -64,8 +64,7 @@ test('baked fabric: the houses at da-costakade-user draw with the baked tier on 
   // timeout and a retry ran it twice and the job hit its 45-minute limit (2026-11-07 night). The pin is a local-gate
   // spec: check:canal runs it on a Mac with a real GPU, where it takes under a minute.
   test.skip(!!process.env.CI, 'needs a real GPU: the baked tier uploads ~100 MB and the far tier must settle');
-  // A cloud container without a graphics card takes 9.7 to 11.1 minutes alone (2026-12-31).
-  test.setTimeout(1_200_000);
+  test.setTimeout(600_000);
   mkdirSync(OUT, { recursive: true });
   const on = await frame(page, true), off = await frame(page, false);
   const ratio = on.sharpness.laplacianVar / off.sharpness.laplacianVar;
