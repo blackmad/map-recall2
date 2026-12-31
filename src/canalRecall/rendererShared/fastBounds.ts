@@ -48,20 +48,38 @@ function layout(attr: Attr): { array: ArrayLike<number>; stride: number; offset:
  * tightly packed, unnormalised: copied as Float32Array, as rendererShared/shadowStandIns.ts always did).
  */
 export function positionsOf(position: Attr): Float32Array | Float64Array {
+  return isPlain(position) ? (position.array as Float32Array).slice() : positionsInto(position, new Float64Array(position.count * 3));
+}
+
+const isPlain = (p: Attr): boolean => !p.isInterleavedBufferAttribute && !p.normalized && p.array instanceof Float32Array && p.array.length === p.count * 3;
+
+let scratch = new Float64Array(0);
+/**
+ * `positionsOf` in an array that the next caller gets too: read it and be done with it before anything else runs. The models
+ * that arrive on a ride read their vertices several times each, and those copies were a quarter of all the memory that
+ * the browser had to clean up (31 Dec 2026).
+ */
+export function borrowPositions(position: Attr): Float64Array {
+  const length = position.count * 3;
+  if (scratch.length < length) scratch = new Float64Array(Math.ceil(length * 1.25));
+  return positionsInto(position, scratch.subarray(0, length));
+}
+
+/** The same numbers written to `out`, from place `at` on. */
+export function positionsInto<T extends Float32Array | Float64Array>(position: Attr, out: T, at = 0): T {
   const n = position.count;
-  if (!position.isInterleavedBufferAttribute && !position.normalized && position.array instanceof Float32Array && position.array.length === n * 3) return position.array.slice();
+  if (isPlain(position)) { out.set(position.array, at); return out; }
   const l = layout(position);
-  const out = new Float64Array(n * 3);
   if (!l) {
     const p = position as unknown as { getX(i: number): number; getY(i: number): number; getZ(i: number): number };
-    for (let i = 0; i < n; i++) { out[i * 3] = p.getX(i); out[i * 3 + 1] = p.getY(i); out[i * 3 + 2] = p.getZ(i); }
+    for (let i = 0; i < n; i++) { out[at + i * 3] = p.getX(i); out[at + i * 3 + 1] = p.getY(i); out[at + i * 3 + 2] = p.getZ(i); }
     return out;
   }
   const { array, stride, offset, div, signed, norm } = l;
   for (let i = 0, o = offset; i < n; i++, o += stride) {
     let x = array[o], y = array[o + 1], z = array[o + 2];
     if (norm) { x /= div; y /= div; z /= div; if (signed) { x = Math.max(x, -1.0); y = Math.max(y, -1.0); z = Math.max(z, -1.0); } }
-    out[i * 3] = x; out[i * 3 + 1] = y; out[i * 3 + 2] = z;
+    out[at + i * 3] = x; out[at + i * 3 + 1] = y; out[at + i * 3 + 2] = z;
   }
   return out;
 }

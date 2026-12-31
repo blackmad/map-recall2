@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Less memory thrown away on a ride (2026-12-31)
+
+- Where it stood, in three fresh iPhone simulator rides of 25 s with the changes below this one: no pause of 0.1 s, the longest 68 to 85 ms, 12 of 50 ms or more, and 11 of those 12 held a full memory clean-up (20 to 35 ms).
+- Special buildings that come near had their vertices copied for each piece of preparation: foot, panes, sinking, merging. About 370 MB of copies in 24 s, a third of what was traced. They now go through one array that is used again (`borrowPositions` in `rendererShared/fastBounds.ts`): whoever reads it must be done with it before the next read.
+- The canvas has no depth buffer of its own while the game smooths its own edges: Safari counts it as new memory every frame. In two trial rides each way, new-memory clean-ups fell from 92 to 97 to about 78.
+- Four phone pictures are the same to the pixel.
+
 ## Ready before they are needed: bikes, signs, plants (2026-12-31)
 
 - **Parked bikes** stopped every first ride for 66 to 81 ms in the iPhone simulator, 4 s in. Their one material has a shader for each kind of mesh, and `SharedFrame.compileAsync` looked only at the one drawn last. It now waits for all of a material's shaders, for everything that is added to the picture.
