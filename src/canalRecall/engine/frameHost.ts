@@ -20,6 +20,7 @@
 //
 // THREE is injected (window.CanalRecallThree.THREE in the page).
 
+import { OwnMultisample } from './ownMultisample';
 import { FrameCap } from './frameCap';
 import { framePhases } from './framePhases';
 import { hitchRecorder, HR_FLAG, PH } from './hitchRecorder';
@@ -58,6 +59,8 @@ export interface FrameSimulation {
 
 export interface FrameHostOptions {
   antialias?: boolean;
+  /** Smooth edges in buffers of our own on a plain canvas (engine/ownMultisample.ts); needs `antialias`. */
+  ownSmoothing?: boolean;
   pixelRatio?: number;
   /** Simulation step, seconds (default 1/120). */
   fixedDt?: number;
@@ -196,10 +199,15 @@ export class FrameHost {
     if (RO) { const ro = new RO(() => this.resize()); ro.observe(container); this.resizeObserver = ro; }
   }
 
+  private smoothing: OwnMultisample | null = null;
+
   private makeRenderer(): any {
+    const antialias = this.options.antialias ?? true, own = antialias && this.options.ownSmoothing === true && !this.options.createRenderer;
     const renderer = this.options.createRenderer
       ? this.options.createRenderer(this.canvas)
-      : new this.THREE.WebGLRenderer({ canvas: this.canvas, antialias: this.options.antialias ?? true, powerPreference: 'high-performance' });
+      : new this.THREE.WebGLRenderer({ canvas: this.canvas, antialias: antialias && !own, powerPreference: 'high-performance' });
+    // A restored context is the same object, so it is wrapped once.
+    if (own) { this.smoothing?.forget(); this.smoothing ??= new OwnMultisample(renderer.getContext()); }
     // The host sizes the drawing buffer itself (css × pixel ratio); three draws at 1:1 into it.
     renderer.setPixelRatio?.(1);
     renderer.autoClear = false;
@@ -380,6 +388,7 @@ export class FrameHost {
     this.dirty = false;
     const now = (this.options.now ?? (() => performance.now()))();
     renderer.setRenderTarget?.(null);
+    this.smoothing?.begin();
     renderer.setViewport?.(0, 0, this.canvas.width, this.canvas.height);
     this.assertClearState(renderer);
     renderer.clear?.(true, true, true);
@@ -387,9 +396,16 @@ export class FrameHost {
     if (phases) phases.add('clear', (this.options.now ?? (() => performance.now()))() - now);
     this.hooks.render(this.alpha, now);
     solidCanvas(renderer);
+    if (this.smoothing) {
+      renderer.setRenderTarget(null);
+      renderer.state.disable(renderer.getContext().SCISSOR_TEST);
+      this.smoothing.present();
+    }
     const rec = hitchRecorder();
     if (rec) rec.open(PH.post);
     if (this.hooks.post) this.hooks.post(renderer, this.canvas.width, this.canvas.height);
+    // What is drawn between frames to have it ready must meet the same kind of buffer as the frame.
+    if (this.smoothing) { renderer.setRenderTarget(null); this.smoothing.begin(); }
     this.stats.renderMs = (this.options.now ?? (() => performance.now()))() - now;
     this.stats.frames++;
     this.fire('render');

@@ -82,6 +82,14 @@ export const HOUSES: readonly Variant[] = [
   { id: 'houses-built', name: 'House detail built on the ride, as now', flags: { cam: 'fps', finishedHouses: '0' }, rideS: ABOVE_S },
   { id: 'houses-ready', name: 'Ready-made house detail', flags: { cam: 'fps', finishedHouses: '1' }, rideS: ABOVE_S },
 ];
+/**
+ * The canvas's own edge smoothing against ours (engine/ownMultisample.ts, 31 Dec 2026): the pictures are the same, so only the
+ * pauses and the slowest frames can differ. Each twice, the old way first and last, because a warm phone slows down.
+ */
+export const EDGES: readonly Variant[] = [
+  { id: 'edges-old', name: 'Edges smoothed by the browser, as before', flags: { cam: 'fps', ownSmoothing: '0' }, rideS: ABOVE_S },
+  { id: 'edges-new', name: 'Edges smoothed by the game, as now', flags: { cam: 'fps', ownSmoothing: '1' }, rideS: ABOVE_S },
+];
 export interface HousesLike { detailTiles?: ReadonlySet<string>; sourceGroups?: ReadonlyMap<string, unknown>; chunks?: ReadonlyMap<string, unknown>; finishedHouses?: { stats: { used: number; otherSign: number; noFile: number; failed: number }; off: string | null } }
 /** Metres from the rider to the nearest square whose windows or doors are asked for and not there; null when all are. */
 export function nearestBare(at: readonly [lat: number, lng: number], h: HousesLike): number | null {
@@ -102,9 +110,9 @@ export function housesText(looks: ReadonlyArray<number | null>, from?: HousesLik
   return `bare houses within 50 m ${near(50)}, 100 m ${near(100)}, 200 m ${near(200)} of ${looks.length} looks${files}`;
 }
 /** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
-export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES].some(v => v.id === id);
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id);
-export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views' | 'houses';
+export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES, ...EDGES].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id) ?? EDGES.find(v => v.id === id);
+export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views' | 'houses' | 'edges';
 
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
 export function planRides(kind: TestKind, engineText: string): string[] {
@@ -112,6 +120,7 @@ export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'stutter') return STUTTER.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
   if (kind === 'houses') return ['houses-built', 'houses-ready', 'houses-ready', 'houses-built'];
+  if (kind === 'edges') return ['edges-old', 'edges-new', 'edges-new', 'edges-old'];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];
