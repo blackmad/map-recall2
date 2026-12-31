@@ -104,6 +104,7 @@ import { MotionEstimate, aheadRank, speedLeadM, lookAheadEnabled } from './strea
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
 import { RoomGrouper } from './roomGroups.js';
+import { FinishedHouses, finishable, finishedHousesFlag, houseSign, housesAt } from './finishedHouses/finishedHouses.js';
 import { roomGateOn, roomVerdict, type RoomVerdict } from './roomGate.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
@@ -2398,6 +2399,13 @@ export class ThreeBuildings {
     return mode === 'coarse' && this.detail === 'touch' ? 'shell' : mode;
   }
 
+  private readonly finishedFlag = finishedHousesFlag();
+  /** Ready-made chunks (`?finishedHouses=1`, a trial). */
+  readonly finishedHouses = new FinishedHouses(housesAt((globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam'), key => {
+    const source = this.sourceGroups.get(key);
+    if (source && !this.inflight.has(key)) this.pending.push(key, () => this.rebuild(key, source));
+    this.pump();
+  });
   private readonly roomGate = roomGateOn();
   /** Room chunks that wait for their walls, or whose walls have no pane for them (roomGate.ts). */
   private readonly heldRooms = new Map<string, Feature[]>();
@@ -2434,23 +2442,32 @@ export class ThreeBuildings {
     if (isRoomKey(key) && this.holdRoom(key, source)) return;
     const pool = this.chunkPool(), w = pool ? this.idleWorker(pool) : -1;
     if (!this.ready && !(pool && w >= 0)) { this.pending.push(key, () => this.rebuild(key, source)); return; } // inline only once the atlas is bound
-    const gen = (this.gens.get(key) ?? 0) + 1;
-    this.gens.set(key, gen);
     if (pool && w >= 0) {
-      // Off the main thread; a reply for an older generation (the tile changed again, or the look) is dropped.
-      this.inflight.set(key, source);
       const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: this.contextGroups.get(key) ?? this.contextFor(source), appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
-      this.inflightOptions.set(key, options);
-      this.busy.set(w, key);
       const mode = this.modeFor(key), special = isKitKey(key) || key.startsWith(BOAT_PREFIX);
       // `?terraceRows=1` (terraceRows.ts): the worker cannot read the page's query, so the job carries the flag.
-      pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(mode === 'cellRooms' && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {}), ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }), ...(alignedShellRowsOn() ? {} : { alignedShellRows: false }),
+      const settings = { mode, shellRoofs: true, ...(mode === 'cellRooms' && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {}), ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }), ...(alignedShellRowsOn() ? {} : { alignedShellRows: false }),
         ...(mode === 'walls' && !special && this.recordChunks() ? { facadeRecord: { specBase: houseSpecsBase() } } : {}),
         special: isKitKey(key) ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
         boats: key.startsWith(BOAT_PREFIX) ? this.boatsOf(key) : undefined, ...(key.startsWith(BOAT_PREFIX) ? { boatOptions: this.boatOptions(key) } : {}),
-        layers: this.kitLayers(), tiles: this.facadeTiles, tileMin: FACADE_TILE_MIN_TRIANGLES });
+        layers: this.kitLayers(), tiles: this.facadeTiles, tileMin: FACADE_TILE_MIN_TRIANGLES  };
+      let finished: Uint8Array | null = null, sign: string | undefined;
+      if (this.finishedFlag && finishable(key)) {
+        const signed = () => houseSign({ features: source, contextFeatures: options.contextFeatures, streets: options.streets, settings: [JSON.stringify(settings), String(roomKitOn()), options.look, options.appearanceRevision, options.hostOpeningRevision, options.surveyedEnvelopeRevision] });
+        if (this.finishedFlag === 'record') sign = signed();
+        else { const file = this.finishedHouses.ask(key, signed); if (file === 'loading') return; finished = file; }
+      }
+      const gen = (this.gens.get(key) ?? 0) + 1;
+      this.gens.set(key, gen);
+      // Off the main thread; a reply for an older generation (the tile changed again, or the look) is dropped.
+      this.inflight.set(key, source);
+      this.inflightOptions.set(key, options);
+      this.busy.set(w, key);
+      if (finished) pool.post(w, { key, gen, finished, appearanceRevision: options.appearanceRevision, hostOpeningRevision: options.hostOpeningRevision, surveyedEnvelopeRevision: options.surveyedEnvelopeRevision, tiles: settings.tiles, tileMin: settings.tileMin }, [finished.buffer as ArrayBuffer]);
+      else pool.post(w, { key, gen, ...options, features: source, ...settings, ...(sign ? { sign } : {}) });
       return;
     }
+    this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
     const t0 = performance.now();
     const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: this.contextGroups.get(key) ?? this.contextFor(source), appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
     const result = isKitKey(key) ? {chunk:this.buildKits(source),boundParentIds:[]}
@@ -2470,7 +2487,9 @@ export class ThreeBuildings {
     if (!pool) return null;
     this.unsubscribePool = pool.subscribe((data, w) => {
       const reply = data as ChunkReply | null;
-      if (!reply || typeof reply !== 'object' || typeof reply.key !== 'string' || !reply.chunk) return false;
+      if (!reply || typeof reply !== 'object' || typeof reply.key !== 'string') return false;
+      if ((reply as { unread?: boolean }).unread) { this.unreadFile(reply.key, w); return true; }
+      if (!reply.chunk) return false;
       this.onChunk(reply, w);
       return true;
     }, w => {
@@ -2493,6 +2512,15 @@ export class ThreeBuildings {
     if (this.busy.size >= this.chunkBuildCap) return -1;
     for (let w = 0; w < pool.size; w++) if (pool.alive(w) && !this.busy.has(w)) return w;
     return -1;
+  }
+
+  /** A ready-made file the worker could not read: the chunk is built instead. */
+  private unreadFile(key: string, worker: number): void {
+    this.busy.delete(worker); this.finishedHouses.drop(key);
+    const source = this.inflight.get(key);
+    this.inflight.delete(key); this.inflightOptions.delete(key);
+    if (source) this.pending.push(key, () => this.rebuild(key, source));
+    this.pump();
   }
 
   private onChunk(reply: ChunkReply, worker: number): void {
