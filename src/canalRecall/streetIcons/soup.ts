@@ -90,16 +90,24 @@ export class IconSoup {
 
 /** A normal a corner: the mean, by area, of the faces meeting there that turn less than `degrees` from its own. */
 export function roundedNormals(p: Float32Array, degrees: number): Float32Array {
-  const faces = p.length / 9, face = new Float64Array(faces * 3), length = new Float64Array(faces), at = new Map<string, number[]>(), limit = Math.cos(degrees * Math.PI / 180), out = new Float32Array(p.length);
-  const key = (i: number): string => `${Math.round(p[i] * 1e4)},${Math.round(p[i + 1] * 1e4)},${Math.round(p[i + 2] * 1e4)}`;
+  const faces = p.length / 9, face = new Float64Array(faces * 3), length = new Float64Array(faces), limit = Math.cos(degrees * Math.PI / 180), out = new Float32Array(p.length);
+  // Corners within a tenth of a millimetre are one. Numbers, not text, name them: the lizards alone have 60,000.
+  const columns = new Map<number, number>(), points = new Map<number, number>(), meet: number[][] = [], corner = new Int32Array(faces * 3), WIDE = 2 ** 26;
+  const pointAt = (i: number): number => {
+    const xy = Math.round(p[i] * 1e4) * WIDE + Math.round(p[i + 1] * 1e4);
+    let column = columns.get(xy); if (column === undefined) columns.set(xy, column = columns.size);
+    const xyz = column * WIDE + Math.round(p[i + 2] * 1e4) + WIDE / 2;
+    let point = points.get(xyz); if (point === undefined) { points.set(xyz, point = points.size); meet.push([]); }
+    return point;
+  };
   for (let f = 0; f < faces; f++) {
     const o = f * 9, ux = p[o + 3] - p[o], uy = p[o + 4] - p[o + 1], uz = p[o + 5] - p[o + 2], vx = p[o + 6] - p[o], vy = p[o + 7] - p[o + 1], vz = p[o + 8] - p[o + 2];
     const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]; face.set(n, f * 3); length[f] = Math.hypot(...n);
-    for (let k = 0; k < 3; k++) { const c = key(o + k * 3), l = at.get(c); if (l) l.push(f); else at.set(c, [f]); }
+    for (let k = 0; k < 3; k++) meet[corner[f * 3 + k] = pointAt(o + k * 3)].push(f);
   }
   for (let f = 0; f < faces; f++) for (let k = 0; k < 3; k++) {
     let x = 0, y = 0, z = 0;
-    for (const g of at.get(key(f * 9 + k * 3))!) {
+    for (const g of meet[corner[f * 3 + k]]) {
       const d = face[f * 3] * face[g * 3] + face[f * 3 + 1] * face[g * 3 + 1] + face[f * 3 + 2] * face[g * 3 + 2];
       if (g === f || d > limit * length[f] * length[g]) { x += face[g * 3]; y += face[g * 3 + 1]; z += face[g * 3 + 2]; }
     }

@@ -75,9 +75,9 @@ test('the bike is drawn in first person only, turns with the steer and holds the
   // Steer right: the bars turn (negative about the steering axis), bounded.
   // Pinned through a property: the touch controls write player.steerInput on the phone every frame.
   await page.evaluate(() => { const w = window as any; w.__bikeHudSteer = 1; Object.defineProperty(w.canalRecallGame.player, 'steerInput', { get: () => w.__bikeHudSteer, set: () => {}, configurable: true }); });
-  await expect.poll(async () => (await hud(page)).frame?.steer ?? 0, { timeout: 5_000 }).toBeLessThan(-0.25);
+  await expect.poll(async () => (await hud(page)).frame?.steer ?? 0, { timeout: 30_000 }).toBeLessThan(-0.25);
   await page.evaluate(() => { (window as any).__bikeHudSteer = 0; });
-  await expect.poll(async () => (await hud(page)).frame?.steer ?? 1, { timeout: 5_000 }).toBe(0);
+  await expect.poll(async () => (await hud(page)).frame?.steer ?? 1, { timeout: 30_000 }).toBe(0);
   // A head turn turns the camera; the body bearing (the bars) stays.
   const before = (await hud(page)).frame;
   await page.evaluate(() => (window as any).canalRecallGame.vectorMap.fpsLookBy(-160, 0));

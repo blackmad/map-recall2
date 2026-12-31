@@ -14,6 +14,26 @@ export interface GeometryArrays {
   sphere: [number, number, number, number];
 }
 
+/** The same geometry as it is uploaded (`forUpload`): two numbers a vertex in every attribute, the shaders read no more. */
+export interface UploadArrays {
+  attributes: { position: Float32Array; aDir?: Int16Array; aCorner?: Int16Array };
+  index: Uint16Array | Uint32Array;
+  sphere: [number, number, number, number];
+}
+
+/**
+ * What the graphics card gets: `position` without its z (always 0; the shaders take the height from a uniform), the
+ * direction as normalised shorts and the corner (1 or -1) as plain shorts. A line's vertex is 16 bytes, not 28. The
+ * direction is off by at most 1/65534, under a millimetre at the end of the widest line's half width.
+ */
+export function forUpload<T extends Pick<GeometryArrays, 'attributes'>>(a: T): Omit<T, 'attributes'> & Pick<UploadArrays, 'attributes'> {
+  const { position: p, aDir, aCorner } = a.attributes, n = p.length / 3, xy = new Float32Array(n * 2);
+  for (let i = 0; i < n; i++) { xy[i * 2] = p[i * 3]; xy[i * 2 + 1] = p[i * 3 + 1]; }
+  return {
+    ...a, attributes: { position: xy, ...(aDir ? { aDir: Int16Array.from(aDir, v => Math.round(v * 32767)) } : {}), ...(aCorner ? { aCorner: Int16Array.from(aCorner) } : {}) },
+  };
+}
+
 /** polygonGeometry's arrays: rings earcut per polygon, z = 0; a 16-bit index up to 65535 vertices. */
 export function polygonArrays(polygons: readonly (readonly (readonly Vec2[])[])[]): GeometryArrays {
   const pos: number[] = [], idx: number[] = [];
@@ -90,40 +110,42 @@ export function overviewRecipes(data: OverviewData): OverviewRecipe[] {
     { id: 'parks', make: () => polygonArrays(data.parks.flatMap(p => p.rings.map(r => [r]))) },
   ];
   for (const cls of LANDUSE_CLASSES) {
-    const polys = data.landuse.filter(l => l.cls === cls).map(l => l.rings);
-    if (polys.length) out.push({ id: `landuse:${cls}`, make: () => polygonArrays(polys) });
+    const areas = data.landuse.filter(l => l.cls === cls);
+    if (areas.length) out.push({ id: `landuse:${cls}`, make: () => polygonArrays(areas.map(l => l.rings)) });
   }
   if (data.piers.length) out.push({ id: 'piers', make: () => polygonArrays(data.piers.map(r => [r])) });
   if (data.pierLines.length) out.push({ id: 'pierLines', make: () => lineArrays(data.pierLines) });
-  for (const g of railGroups(data)) out.push({ id: `rail:${g.key}`, make: () => lineArrays(g.lines) });
+  for (const g of railGroups(data)) out.push({ id: `rail:${g.key}`, make: () => lineArrays(g.lines()) });
   for (const cls of STREET_CLASSES) out.push({ id: `street:${cls}`, make: () => lineArrays(data.streets.filter(s => s.cls === cls).map(s => s.points)) });
   return out;
 }
 
 /** The rail lines grouped by kind, tunnel and service, in first-seen order (each group is one draw). */
-export function railGroups(data: OverviewData): { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; lines: Vec2[][] }[] {
-  const groups = new Map<string, { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; lines: Vec2[][] }>();
+export function railGroups(data: OverviewData): { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; lines: () => Vec2[][] }[] {
+  const groups = new Map<string, { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; tracks: OverviewData['rail'] }>();
   for (const r of data.rail) {
     const key = `${r.kind}|${r.tunnel}|${r.service}`;
     let g = groups.get(key);
-    if (!g) groups.set(key, g = { key, kind: r.kind, tunnel: r.tunnel, service: r.service, lines: [] });
-    g.lines.push(r.points);
+    if (!g) groups.set(key, g = { key, kind: r.kind, tunnel: r.tunnel, service: r.service, tracks: [] });
+    g.tracks.push(r);
   }
-  return [...groups.values()];
+  return [...groups.values()].map(({ tracks, ...g }) => ({ ...g, lines: () => tracks.map(t => t.points) }));
 }
 
 /** A geometry built off the main thread: its arrays and its span tiles (null: kept whole). */
-export interface BuiltOverviewGeometry extends GeometryArrays { id: string; tiles: CellTile[] | null }
+export interface BuiltOverviewGeometry extends UploadArrays { id: string; tiles: CellTile[] | null }
 
 /**
  * Every recipe built, with the tiles rawTiles would cut on the main thread (the same splitIntoTiles call on the same
  * Float32 position and index: a fresh geometry has no groups and a whole draw range).
  */
 export function buildOverview(data: OverviewData, tiles: number, minTriangles: number): BuiltOverviewGeometry[] {
-  return overviewRecipes(data).map(({ id, make }) => {
-    const a = make();
-    return { id, ...a, tiles: tiles > 1 ? splitIntoTiles(a.attributes.position, a.index, tiles, minTriangles) : null };
-  });
+  return overviewRecipes(data).map(({ id, make }) => ({ id, ...uploadWithTiles(make(), tiles, minTriangles) }));
+}
+
+/** The uploaded form and its span tiles, cut before the z goes (splitIntoTiles reads xyz). */
+export function uploadWithTiles(a: GeometryArrays, tiles: number, minTriangles: number): UploadArrays & { tiles: CellTile[] | null } {
+  return { ...forUpload(a), tiles: tiles > 1 ? splitIntoTiles(a.attributes.position, a.index, tiles, minTriangles) : null };
 }
 
 /** The buffers of `buildOverview`'s result, each once, to transfer. */

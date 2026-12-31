@@ -67,6 +67,10 @@ export interface OverlayState {
   shop: { model: ShopCardModel; box: { left: number; bottom: number; width: number; maxHeight: number } } | null;
 }
 
+/** What only the riding screen shows. It changes several times a second (the metres to go), so it is drawn on its own. */
+const RIDING_KEYS: ReadonlySet<string> = new Set(['ride', 'notice', 'pause', 'shop']);
+export type PageState = Omit<OverlayState, 'ride' | 'notice' | 'pause' | 'shop'>;
+
 /**
  * Labels prefixed `#` are catalog keys, resolved where they are drawn: the
  * account state survives a language switch, so its words cannot be baked in.
@@ -107,6 +111,7 @@ export function createOverlayStore(initial: CanalPreferences) {
     pause: null,
     shop: null,
   };
+  let page: PageState = state;
   const listeners = new Set<() => void>();
   const emit = (): void => {
     for (const listener of listeners) listener();
@@ -114,6 +119,12 @@ export function createOverlayStore(initial: CanalPreferences) {
 
   return {
     getState: (): OverlayState => state,
+    /** The state without what only the riding screen shows: the same object until something else changes. */
+    getPage: (): PageState => {
+      const now = state;
+      if ((Object.keys(now) as (keyof PageState)[]).some(key => !RIDING_KEYS.has(key) && now[key] !== page[key])) page = now;
+      return page;
+    },
     subscribe: (listener: () => void): (() => void) => {
       listeners.add(listener);
       return () => { listeners.delete(listener); };

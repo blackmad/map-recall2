@@ -479,6 +479,7 @@ export interface PostcardLayout {
 const POSTCARD_WIDTH = 390;
 const POSTCARD_HEIGHT = 104;
 const POSTCARD_PHOTO_WIDTH = 144;
+const POSTCARD_PHOTO_MIN = 88;
 /** Gap between the photo’s right edge and the first glyph of the name. */
 const POSTCARD_TEXT_GAP = 18;
 const NAME_MAX = 24;
@@ -493,7 +494,7 @@ export function measurePostcard(
   // textLeft used to hardcode 136 while the photo was 144 wide, and the
   // renderer’s fade ran to x+170 — so “Weesperbuurt” started inside the photo
   // and under a dark gradient left over from the old navy card.
-  const textLeft = props.hasImage ? POSTCARD_PHOTO_WIDTH + POSTCARD_TEXT_GAP : 22;
+  let textLeft = props.hasImage ? POSTCARD_PHOTO_WIDTH + POSTCARD_TEXT_GAP : 22;
   const available = Math.max(60, cardWidth - textLeft - 18);
   let nameFontSize = NAME_MAX;
   const fontAt = (size: number) => `800 ${size}px system-ui, sans-serif`;
@@ -506,13 +507,23 @@ export function measurePostcard(
   while (nameFontSize > floor && measure(shown, fontAt(nameFontSize)) > available) {
     nameFontSize -= 1;
   }
+  // The longest names on the narrowest phones: the photo gives way before the name runs off the card.
+  let photoWidth = POSTCARD_PHOTO_WIDTH;
+  if (props.hasImage) {
+    const over = Math.ceil(measure(shown, fontAt(nameFontSize)) - available);
+    if (over > 0) {
+      const give = Math.min(over, POSTCARD_PHOTO_WIDTH - POSTCARD_PHOTO_MIN);
+      photoWidth -= give;
+      textLeft -= give;
+    }
+  }
   return {
     nameBaseline: lowered ? 76 : 58,
     captionBaseline: lowered ? 95 : 80,
     ...(lowered ? { seal: { x: cardWidth - 36, y: 30, r: 24 } } : {}),
     width: cardWidth,
     height: POSTCARD_HEIGHT,
-    photoWidth: POSTCARD_PHOTO_WIDTH,
+    photoWidth,
     textLeft,
     nameFontSize,
     name: props.name || '',

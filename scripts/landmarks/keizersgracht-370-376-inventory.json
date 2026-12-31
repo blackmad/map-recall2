@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-370-376",
+ "pand": "0363100012174126",
+ "brief": "scripts/landmarks/keizersgracht-370-376-brief.md",
+ "signature": [
+  "masks-376",
+  "front-370"
+ ],
+ "walls": [
+  {
+   "tag": "w01-93",
+   "bearing": 93,
+   "lengthM": 15.5,
+   "centre": [
+    4.8842615,
+    52.3695865
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0001_000094",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "masks-376",
+     "kind": "other",
+     "where": "376: carved heads over bowed windows and a white dormer in the mansard",
+     "approxSizeM": [
+      5.5,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000172",
+     "how": "lumps, lidDormer"
+    },
+    {
+     "id": "front-370",
+     "kind": "other",
+     "where": "370: three wide bays on a grey stone basement, dormer in a tiled roof",
+     "approxSizeM": [
+      8.5,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000174",
+     "how": "canalRow, lidDormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-4",
+   "bearing": 4,
+   "lengthM": 12,
+   "centre": [
+    4.883979,
+    52.3695779
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-3",
+   "bearing": 3,
+   "lengthM": 10.2,
+   "centre": [
+    4.884192,
+    52.3696585
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-273",
+   "bearing": 273,
+   "lengthM": 5.7,
+   "centre": [
+    4.8838889,
+    52.3695555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

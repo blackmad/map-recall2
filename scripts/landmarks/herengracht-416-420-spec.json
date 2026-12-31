@@ -1,0 +1,37 @@
+{
+ "id": "herengracht-416-420",
+ "name": "Herengracht 416-420",
+ "heightMetres": 22.6,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1680,
+ "surveyedSource": "BAG pand 0363100012171668 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012171668 Herengracht 420; 0363100012171665 Herengracht 418; 0363100012171669 Herengracht 416",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "ochre": "#6d594d",
+  "pink": "#b5a893",
+  "bronze": "#3f3e44"
+ },
+ "attribution": {
+  "title": "Herengracht 416-420",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  314,
+  133,
+  224
+ ]
+}

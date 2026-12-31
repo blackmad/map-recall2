@@ -28,6 +28,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # When each What's New note landed, from main's history: the page puts the newest landing first.
+      - run: npm run build:whats-new-landed
       - run: npm run build
         env:
           DEPLOY_TARGET: github-pages

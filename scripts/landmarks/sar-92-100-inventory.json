@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-92-100",
+ "pand": "0363100012181009",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "stone-balconies",
+  "brick-middle-step",
+  "black-front",
+  "white-timber-windows",
+  "zinc-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 342,
+   "lengthM": 32.7,
+   "centre": [
+    4.9107224,
+    52.3615938
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03130",
+   "capturedAt": "2025-06-19T05:47:16Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "stone-balconies",
+     "kind": "other",
+     "where": "white stone balconies with turned balusters on two brackets",
+     "approxSizeM": [
+      2.3,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03130",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "brick-middle-step",
+     "kind": "other",
+     "where": "the middle bay a brick forward under a stepped cornice",
+     "approxSizeM": [
+      2.4,
+      12
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03130",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "black-front",
+     "kind": "other",
+     "where": "no. 96 in black paint",
+     "approxSizeM": [
+      6.4,
+      13
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03130",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "white-timber-windows",
+     "kind": "other",
+     "where": "three tall windows a floor in white timber, a transom under the top light",
+     "approxSizeM": [
+      1.2,
+      2.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03130",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "zinc-roof",
+     "kind": "other",
+     "where": "low zinc roof behind the cornice",
+     "approxSizeM": [
+      6,
+      1.1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03130",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

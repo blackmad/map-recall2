@@ -53,7 +53,7 @@ test('default: the unset flag draws the view (the same programs as the flag on)'
   for (const v of VARIANTS) assert.deepEqual(withFlag(undefined, () => describe(v)), withFlag(true, () => describe(v)), variantKey(v));
   withFlag(undefined, () => {
     assert.equal(cityProgramKey({ lit: true, kind: 'slot' }), 'city-look-v4|lit|slot|gview');
-    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|fwin|gview');
+    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|inset|fwin|gview');
     // Where the view does not apply (unlit, no analytic windows, records, tagged reflective glass), the shipped key.
     assert.equal(cityProgramKey({ lit: true, kind: 'chunk' }), 'city-look-v4|lit|chunk');
   });
@@ -72,7 +72,7 @@ test('flag off (global false): shader text, program keys, defines and uniforms a
     }
     // Shipped key pins (the same as glassReflect.test.ts and cityLook.test.ts hold).
     assert.equal(cityProgramKey({ lit: true, kind: 'slot' }), 'city-look-v4|lit|slot');
-    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|fwin');
+    assert.equal(cityProgramKey({ lit: true, kind: 'chunk', windows: true, farWindows: true }), 'city-look-v4|lit|chunk|wsdf2|inset|fwin');
   });
 });
 
@@ -84,7 +84,7 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
     if (!applies) { assert.deepEqual(b, a, `${variantKey(v)}: untouched (unlit, records, tagged reflective glass, no analytic windows)`); continue; }
     assert.equal(b.key, `${a.key}|gview`, `${variantKey(v)}: one suffix on the shipped key`);
     assert.equal(b.vkey, `${a.vkey}|gview`);
-    assert.deepEqual(JSON.parse(b.defines), { ...JSON.parse(a.defines), CITY_GLASS_VIEW: '' });
+    assert.deepEqual(JSON.parse(b.defines), { ...JSON.parse(a.defines), CITY_GLASS_VIEW: '', ...(v.kind === 'slot' ? { CITY_PANES: '' } : {}) }); // CITY_PANES: a model's own panes (landmarks/modelPanes.ts)
     assert.equal(b.uniforms, a.uniforms, 'no new uniform');
     assert.equal(b.vs, a.vs, 'the vertex stage is shared');
     assert.match(b.fs, /cityGlassView\(normalize\(\(vec4\(normal, 0\.0\) \* viewMatrix\)\.xyz\), normalize\(\(vec4\(vViewPosition, 0\.0\) \* viewMatrix\)\.xyz\), cityGlassId, (cityGlassHouse, cityGlassPaneM, )?cityQa, cityGlassPx, cityGround, cityGlassMuntin\) \* cityGlassK/);
@@ -103,7 +103,7 @@ test('flag on: lit chunks with analytic windows and lit slot meshes take their o
 test('flagged variant pins: the chunk program draws black glass and keeps its share; the slot program picks the stock glass layer', () => {
   withFlag(true, () => {
     const chunk = describe({ lit: true, kind: 'chunk', windows: true });
-    assert.equal(chunk.key, 'city-look-v4|lit|chunk|wsdf2|gview');
+    assert.equal(chunk.key, 'city-look-v4|lit|chunk|wsdf2|inset|gview');
     assert.match(chunk.fs, /vec3 gc = vec3\(0\.0\);/);
     // The view's share of the glass; the window recess (look/windowRecess.ts) shades it at the head, jambs and bars.
     assert.match(chunk.fs, /cityGlassK = mix\(cityGlassK, (1\.0|recessShade), glass \* wk\);/);
@@ -120,7 +120,7 @@ test('flagged variant pins: the chunk program draws black glass and keeps its sh
       for (let i = fs.indexOf('{', at); i < fs.length; i++) { if (fs[i] === '{') depth++; else if (fs[i] === '}' && --depth === 0) { end = i; break; } }
       assert.doesNotMatch(fs.slice(at, end), /\b(dFdx|dFdy|fwidth)\b/, 'no derivative inside the glass branch');
     }
-    assert.match(chunk.fs, /vec3 cityLP = vFacPos, cityVP = -vViewPosition;\nvec3 cityLX = \(vec4\(dFdx\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz, cityLY = \(vec4\(dFdy\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz;\nvec2 cityUX = dFdx\(cityUv\), cityUY = dFdy\(cityUv\);\n#endif\nif \(cityGlassK > 0\.0\) \{/);
+    assert.match(chunk.fs, /vec3 cityLP = vFacPos, cityVP = -vViewPosition;\nvec3 cityLX = \(vec4\(dFdx\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz, cityLY = \(vec4\(dFdy\(cityVP\), 0\.0\) \* viewMatrix\)\.xyz;\nvec2 cityUX = dFdx\(cityUv\), cityUY = dFdy\(cityUv\);\n#endif\n(?:#ifdef CITY_PANES\nfloat cityPaneStep = .*\n#endif\n)?if \(cityGlassK > 0\.0\) \{/);
     assert.doesNotMatch(chunk.fs, /gc = min\(gc \* glassGain/, 'no longer scaled to the wall (glassGain)');
     const slot = describe({ lit: true, kind: 'slot' });
     assert.equal(slot.key, 'city-look-v4|lit|slot|gview');

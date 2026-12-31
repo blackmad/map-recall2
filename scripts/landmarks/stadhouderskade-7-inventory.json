@@ -1,0 +1,105 @@
+{
+ "schemaVersion": 1,
+ "id": "stadhouderskade-7",
+ "pand": "0363100012233619",
+ "brief": "scripts/landmarks/stadhouderskade-7-builder.ts",
+ "signature": [
+  "corner-tower",
+  "loggias",
+  "flared-piers",
+  "round-cafe",
+  "hotel-name"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 52,
+   "lengthM": 27.6,
+   "centre": [
+    4.8795935,
+    52.3630165
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002374_pano_0003_000591",
+   "capturedAt": "2021-12-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-tower",
+     "kind": "other",
+     "where": "eight-sided brick tower with a pale stone crown",
+     "approxSizeM": [
+      7.5,
+      27.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002374_pano_0003_000591",
+     "how": "turret"
+    },
+    {
+     "id": "loggias",
+     "kind": "other",
+     "where": "row of eight deep loggias under a bulging parapet",
+     "approxSizeM": [
+      20,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002374_pano_0003_000591",
+     "how": "street; the parapet swells in four flat steps"
+    },
+    {
+     "id": "flared-piers",
+     "kind": "other",
+     "where": "flat piers that flare forward under the upper floor",
+     "approxSizeM": [
+      0.6,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002374_pano_0003_000591",
+     "how": "flares"
+    },
+    {
+     "id": "round-cafe",
+     "kind": "other",
+     "where": "round glazed café at the foot of the tower",
+     "approxSizeM": [
+      15,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002374_pano_0003_000591",
+     "how": "cafe prism of twenty sides"
+    },
+    {
+     "id": "hotel-name",
+     "kind": "other",
+     "where": "the letters nh HOTELS on the front",
+     "approxSizeM": [
+      5.4,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002374_pano_0003_000591",
+     "how": "pixel letters in capitals"
+    },
+    {
+     "id": "corner-statue",
+     "kind": "other",
+     "where": "carved stone figure beside the tower",
+     "approxSizeM": [
+      1,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002374_pano_0003_000591",
+     "skip": {
+      "reason": "too-small",
+      "note": "a 3 m figure on a 27 m tower, seen from across the crossing"
+     }
+    }
+   ]
+  }
+ ]
+}

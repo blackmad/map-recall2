@@ -24,6 +24,7 @@ import { FrameCap } from './frameCap';
 import { framePhases } from './framePhases';
 import { hitchRecorder, HR_FLAG, PH } from './hitchRecorder';
 import { uploadCoordinator } from './uploadCoordinator';
+import { solidCanvas } from '../look/leafEdges';
 
 export type FrameListener = (event?: unknown) => void;
 
@@ -91,6 +92,17 @@ export interface FrameHostOptions {
   cancelFrame?: (handle: unknown) => void;
   /** Tests: make the renderer (default `new THREE.WebGLRenderer({canvas, antialias})`). */
   createRenderer?: (canvas: HTMLCanvasElement) => any;
+}
+
+/**
+ * Shadow map filter (`?shadowFilter=basic|pcf|pcfsoft`): `PCFShadowMap` (5-tap Vogel disk) by default for pixel parity,
+ * with `basic` (`BasicShadowMap`, 1-tap hardware depth compare) available for mobile A/B measurement.
+ */
+export function shadowFilterFromSearch(THREE: any, search: string = (globalThis as { location?: { search?: string } }).location?.search ?? ''): any {
+  const raw = new URLSearchParams(search).get('shadowFilter')?.toLowerCase();
+  if (raw === 'basic' && THREE.BasicShadowMap != null) return THREE.BasicShadowMap;
+  if (raw === 'pcfsoft' && THREE.PCFSoftShadowMap != null) return THREE.PCFSoftShadowMap;
+  return THREE.PCFShadowMap;
 }
 
 /**
@@ -193,7 +205,7 @@ export class FrameHost {
     renderer.autoClear = false;
     if (renderer.shadowMap) {
       renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = this.THREE.PCFShadowMap;
+      renderer.shadowMap.type = shadowFilterFromSearch(this.THREE);
       // The shared frame redraws the shadow map only when its box or casters change.
       renderer.shadowMap.autoUpdate = false;
     }
@@ -374,6 +386,7 @@ export class FrameHost {
     const phases = framePhases();
     if (phases) phases.add('clear', (this.options.now ?? (() => performance.now()))() - now);
     this.hooks.render(this.alpha, now);
+    solidCanvas(renderer);
     const rec = hitchRecorder();
     if (rec) rec.open(PH.post);
     if (this.hooks.post) this.hooks.post(renderer, this.canvas.width, this.canvas.height);

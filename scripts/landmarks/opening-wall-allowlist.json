@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -59,15 +59,10 @@
   },
   "beest-boulders": {
    "float": 14,
-   "poke": 2,
    "outside": 4
   },
   "beest-het-lab": {
    "outside": 4
-  },
-  "begijnhofkapel": {
-   "poke": 15,
-   "outside": 1
   },
   "booking-hq": {
    "poke": 1
@@ -148,7 +143,7 @@
   "english-reformed-church": {
    "float": 4,
    "poke": 5,
-   "outside": 5
+   "outside": 4
   },
   "faralda-crane-hotel": {
    "poke": 5,
@@ -222,9 +217,6 @@
    "poke": 1,
    "outside": 10
   },
-  "groote-museum": {
-   "float": 5
-  },
   "haarlemmermeerstation": {
    "float": 4,
    "poke": 1,
@@ -241,18 +233,11 @@
   "haparandaweg-57": {
    "poke": 1
   },
-  "haparandaweg-788-868": {
-   "outside": 1
-  },
   "haparandaweg-8-338": {
    "outside": 71
   },
   "haparandaweg-870-900": {
-   "poke": 13,
-   "outside": 3
-  },
-  "haparandaweg-902-950": {
-   "outside": 2
+   "outside": 1
   },
   "hemp-gallery": {
    "poke": 1,
@@ -279,7 +264,7 @@
    "outside": 1
   },
   "hotel-jakarta": {
-   "poke": 3
+   "poke": 1
   },
   "huize-frankendael": {
    "outside": 4
@@ -429,9 +414,6 @@
    "float": 2,
    "outside": 18
   },
-  "ot301": {
-   "outside": 5
-  },
   "oude-kerk": {
    "poke": 1,
    "outside": 3
@@ -444,7 +426,7 @@
    "outside": 6
   },
   "pathe-de-munt": {
-   "poke": 5
+   "poke": 3
   },
   "petrus-en-paulus-kerk": {
    "outside": 4
@@ -474,17 +456,8 @@
    "poke": 2,
    "outside": 1
   },
-  "rode-hoed": {
-   "outside": 1
-  },
   "ronde-lutherse-kerk": {
-   "poke": 4,
-   "outside": 1
-  },
-  "royal-theater-carre": {
-   "float": 7,
-   "poke": 1,
-   "outside": 1
+   "poke": 4
   },
   "scheepvaartmuseum": {
    "outside": 11
@@ -511,7 +484,7 @@
    "outside": 1
   },
   "studiok": {
-   "float": 3,
+   "float": 2,
    "poke": 5,
    "outside": 2
   },
@@ -524,8 +497,7 @@
    "outside": 8
   },
   "this-is-holland": {
-   "poke": 1,
-   "outside": 40
+   "poke": 1
   },
   "thomaskerk": {
    "poke": 1,
@@ -536,10 +508,6 @@
   },
   "torture-museum": {
    "outside": 4
-  },
-  "treehouse-ndsm": {
-   "float": 3,
-   "poke": 1
   },
   "tropenmuseum": {
    "outside": 1
@@ -563,9 +531,6 @@
   },
   "vondelkerk": {
    "outside": 4
-  },
-  "vondelpark-open-air-theater": {
-   "poke": 1
   },
   "voormalige-schouwburgpoort": {
    "outside": 4
@@ -605,10 +570,6 @@
   },
   "wtc-amsterdam": {
    "poke": 34
-  },
-  "zevenlandenhuizen": {
-   "poke": 8,
-   "outside": 18
   }
  }
 }

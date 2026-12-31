@@ -1,0 +1,78 @@
+{
+ "id": "archangelkade-22",
+ "name": "Archangelkade 22, stepped white offices",
+ "heightMetres": 21.9,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 14
+ },
+ "bagYear": 2012,
+ "surveyedSource": "BAG pand 0363100012239306 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-22_06-34-31_01575 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012239306 offices (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#5b7581",
+  "dark": "#3c4043",
+  "slate": "#5a5b5c",
+  "bronze": "#7a7d7f",
+  "canopyGlass": "#a9b9bd",
+  "stone": "#adaeb1",
+  "concrete": "#9a9b9e"
+ },
+ "attribution": {
+  "title": "Archangelkade 22, stepped white offices",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-22_06-34-31_01575/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "throughPassages": [
+  {
+   "axisBearing": 71,
+   "corridor": [
+    [
+     -41.65,
+     28.2
+    ],
+    [
+     -5.45,
+     16.98
+    ],
+    [
+     -12.05,
+     -4.32
+    ],
+    [
+     -48.25,
+     6.9
+    ]
+   ],
+   "evidence": "The west half stands on columns over an open car park: panoramas 2024-10-22_06-34-31_01440 and 2025_09_29_07_54_42_00588."
+  },
+  {
+   "axisBearing": 341,
+   "corridor": [
+    [
+     -41.65,
+     28.2
+    ],
+    [
+     -5.45,
+     16.98
+    ],
+    [
+     -12.05,
+     -4.32
+    ],
+    [
+     -48.25,
+     6.9
+    ]
+   ],
+   "evidence": "The west half stands on columns over an open car park: panoramas 2024-10-22_06-34-31_01440 and 2025_09_29_07_54_42_00588."
+  }
+ ]
+}

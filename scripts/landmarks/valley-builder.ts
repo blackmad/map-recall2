@@ -5,7 +5,7 @@ import {openTopPrism,upwardRoofPlane} from './house-geometry';
 import polygonClipping,{type MultiPolygon,type Polygon} from 'polygon-clipping';
 
 /** Lights below this height (m) stand 12 cm deep in real openings; higher up they are flat panes in front of the wall, which no rider can tell. */
-const SET_IN_BELOW=40,REVEAL=.12;
+const SET_IN_BELOW=40,REVEAL=.12,RAIL_GAP=.12;
 
 /** Original native-scale survey-contour reconstruction. Photos guide exposed
  * glass/limestone assemblies; source mesh triangles and pixels are never used. */
@@ -220,8 +220,11 @@ export function buildValley(_width:number,_depth:number,b:BuildingTools):void {
     if(e.len<2||e.len>22||outer([(e.a[0]+e.q[0])/2,(e.a[1]+e.q[1])/2]))continue;
     // no rail along the wall of the storey above, only where the terrace ends in the air
     const mid=[(e.a[0]+e.q[0])/2,(e.a[1]+e.q[1])/2];if(source.layers[index+1]?.polygons.some(poly=>poly.some(r=>r.some((p,i)=>distance(mid,p,r[(i+1)%r.length])<.15))))continue;
+    // nor on a seam in the middle of a terrace: the survey's fragments end there, the slab goes on (117 loose glass sheets until 2026-12-31)
+    if([.05,.25,.5,.75,.95].some(f=>{const p:P=[e.a[0]+e.dx*f,e.a[1]+e.dz*f];return !l.polygons.some(poly=>poly.some(r=>r.some((s,i)=>distance(p,s,r[(i+1)%r.length])<.1)));}))continue;
     for(const [start,end]of railSpans(e.a,e.q,l.top+.06,l.top+.94)){
-     const length=e.len*(end-start);if(length<.03)continue;
+     // each sheet stops short of the corner: sheets that meet read as one part round two walls, and glass balustrades have that gap
+     const length=e.len*(end-start)-2*RAIL_GAP;if(length<.3)continue;
      const t=(start+end)/2,x=e.a[0]+e.dx*t,z=e.a[1]+e.dz*t;
      pane(x,l.top+.02,z,length,.82,e.angle);pane(x,l.top+.86,z,length-.02,.07,e.angle,'bronze');
     }

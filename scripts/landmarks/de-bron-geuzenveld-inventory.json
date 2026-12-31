@@ -1,0 +1,206 @@
+{
+ "schemaVersion": 1,
+ "id": "de-bron-geuzenveld",
+ "pand": "0363100012123194",
+ "brief": "scripts/landmarks/de-bron-geuzenveld-brief.md",
+ "signature": [
+  "db-window",
+  "db-tent",
+  "db-entrance"
+ ],
+ "walls": [
+  {
+   "tag": "w01-195",
+   "bearing": 195,
+   "lengthM": 26.7,
+   "centre": [
+    4.8226005,
+    52.375402
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-285",
+   "bearing": 285,
+   "lengthM": 19.1,
+   "centre": [
+    4.8224455,
+    52.375515
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-105",
+   "bearing": 105,
+   "lengthM": 13.6,
+   "centre": [
+    4.822907,
+    52.375506
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-15",
+   "bearing": 15,
+   "lengthM": 12.8,
+   "centre": [
+    4.822789,
+    52.375599
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-02_06-56-10_00397",
+   "capturedAt": "2025-07-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "db-window",
+     "kind": "window-shape",
+     "where": "two tall windows of five panes between concrete ribs, on the two north corners",
+     "approxSizeM": [
+      3.2,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001699_pano_0000_004363",
+     "how": "Willem Kloosstraat"
+    },
+    {
+     "id": "db-tent",
+     "kind": "tower",
+     "where": "low tent roof with a weather vane at the top",
+     "approxSizeM": [
+      17.8,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001699_pano_0000_004363",
+     "how": "Church hall"
+    },
+    {
+     "id": "db-entrance",
+     "kind": "window-shape",
+     "where": "glass entrance in brown wooden frames under the low roof",
+     "approxSizeM": [
+      5.9,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001699_pano_0000_004363",
+     "how": "Willem Kloosstraat"
+    }
+   ]
+  },
+  {
+   "tag": "w05-15",
+   "bearing": 15,
+   "lengthM": 6.7,
+   "centre": [
+    4.822528,
+    52.3755905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-105",
+   "bearing": 105,
+   "lengthM": 6.7,
+   "centre": [
+    4.8228025,
+    52.375401
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-14",
+   "bearing": 14,
+   "lengthM": 6,
+   "centre": [
+    4.8226115,
+    52.3755605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-303",
+   "bearing": 303,
+   "lengthM": 4.2,
+   "centre": [
+    4.8226815,
+    52.375597
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-33",
+   "bearing": 33,
+   "lengthM": 4.2,
+   "centre": [
+    4.822906,
+    52.375575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-177",
+   "bearing": 177,
+   "lengthM": 4.2,
+   "centre": [
+    4.8228515,
+    52.375446
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -31,6 +31,7 @@
  */
 import { HIGHLIGHT_CORAL, HIGHLIGHT_YELLOW, HUD_ACCENT, hexToRgb, type RGB } from './palette.ts';
 import { COVERED_BUILDING_OPACITY } from '../coveredPassage.ts';
+import { urlParams } from '../urlParams.ts';
 
 export type HighlightStyle = 'yellow' | 'a' | 'b' | 'c';
 export const HIGHLIGHT_PARAM = 'highlight';
@@ -242,7 +243,7 @@ export function highlightStyle(search?: string): HighlightStyle {
       const forced = parseStyle(g[HIGHLIGHT_GLOBAL]);
       if (forced) return forced;
     }
-    return parseStyle(new URLSearchParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_PARAM)) ?? DEFAULT_HIGHLIGHT_STYLE;
+    return parseStyle(urlParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_PARAM)) ?? DEFAULT_HIGHLIGHT_STYLE;
   } catch { return DEFAULT_HIGHLIGHT_STYLE; }
 }
 
@@ -253,7 +254,7 @@ export function highlightAccent(style: HighlightStyle = highlightStyle(), search
   if (style === 'yellow') return HIGHLIGHT_YELLOW;
   try {
     const g = globalThis as any;
-    const raw = (search === undefined ? g[HIGHLIGHT_ACCENT_GLOBAL] : undefined) ?? new URLSearchParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_ACCENT_PARAM);
+    const raw = (search === undefined ? g[HIGHLIGHT_ACCENT_GLOBAL] : undefined) ?? urlParams(search ?? g.location?.search ?? '').get(HIGHLIGHT_ACCENT_PARAM);
     if (raw === 'hud') return HUD_ACCENT;
     if (typeof raw === 'string' && /^#?[0-9a-f]{6}$/i.test(raw)) return raw.startsWith('#') ? raw : `#${raw}`;
   } catch { /* no window */ }
@@ -702,6 +703,24 @@ export function attachHighlightPasses(THREE: any, mesh: any, options: PassOption
   mesh.userData ??= {};
   mesh.userData[PASS_TAG] = passes;
   return passes;
+}
+
+/**
+ * Build the style's pass programs ahead of the first highlight, so the frame that lights a building links nothing.
+ * A program is keyed on `merged` and on whether the geometry has normals: facade chunks are merged and have none,
+ * landmark models are whole and have them. The materials go back to the pool, which keeps their programs alive.
+ */
+export function warmHighlightPasses(THREE: any, compile: (object: any) => void, style: HighlightStyle = highlightStyle()): void {
+  for (const merged of [true, false]) {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    if (merged) geometry.setAttribute('hidden', new THREE.BufferAttribute(new Float32Array(3), 1));
+    else geometry.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(9), 3));
+    const mesh = new THREE.Mesh(geometry);
+    // One object per compile: behind a loading card the frame warms them one step at a time.
+    for (const pass of attachHighlightPasses(THREE, mesh, { merged, style })) compile(pass);
+    detachHighlightPasses(mesh);
+  }
 }
 
 const variantCache = new WeakMap<any, Map<string, any>>();

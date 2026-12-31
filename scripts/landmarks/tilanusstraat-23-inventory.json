@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "tilanusstraat-23",
+ "pand": "0363100012240319",
+ "brief": "scripts/landmarks/tilanusstraat-23-builder.ts",
+ "signature": [
+  "louvres",
+  "window-strips",
+  "glass-base",
+  "attic-blocks",
+  "narrow-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 250,
+   "lengthM": 48.3,
+   "centre": [
+    4.9100279,
+    52.3584308
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_000716",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "louvres",
+     "kind": "other",
+     "where": "leaning grey metal boards round the tower",
+     "approxSizeM": [
+      48.3,
+      0.87
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_000716",
+     "how": "louvres"
+    },
+    {
+     "id": "window-strips",
+     "kind": "other",
+     "where": "one strip of windows a storey",
+     "approxSizeM": [
+      46,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_000716",
+     "how": "strip"
+    },
+    {
+     "id": "glass-base",
+     "kind": "other",
+     "where": "tall glass ground floor with a higher entrance",
+     "approxSizeM": [
+      12,
+      8.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_000716",
+     "how": "front tlw"
+    },
+    {
+     "id": "attic-blocks",
+     "kind": "other",
+     "where": "brick and pale blocks standing apart on the wings",
+     "approxSizeM": [
+      7.1,
+      2.45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002542_pano_0000_000716",
+     "how": "units"
+    },
+    {
+     "id": "narrow-windows",
+     "kind": "other",
+     "where": "narrow windows in pairs, five rows",
+     "approxSizeM": [
+      0.92,
+      2.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002542_pano_0000_000716",
+     "how": "columns; evenly spaced"
+    }
+   ]
+  }
+ ]
+}

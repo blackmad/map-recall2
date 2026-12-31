@@ -1,0 +1,60 @@
+{
+  "id": "haci-bayram-mosque",
+  "name": "Hacı Bayram mosque Osdorp",
+  "heightMetres": 11.0,
+  "galleryView": {
+    "yawDeg": 0,
+    "pitchDeg": 10
+  },
+  "bagYear": 1931,
+  "surveyedSource": "BAG pand 0363100012097989 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+  "identity": {
+    "addresses": "panden 0363100012097989 Haci Bayram (BAG)",
+    "monuments": "see monument-facts.json"
+  },
+  "materialOverrides": {
+    "brick": "#6b5a49",
+    "greyBrick": "#4a3d38",
+    "concrete": "#b9b8b1",
+    "frame": "#aeaca0",
+    "glass": "#3f4a4e",
+    "slate": "#474747",
+    "pink": "#7b8386",
+    "blue": "#1f262e",
+    "dark": "#3a3d40",
+    "ochre": "#4f4e4b"
+  },
+  "attribution": {
+    "title": "Hacı Bayram mosque Osdorp",
+    "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "northOffsetDegrees": -0.41,
+  "zeroAt": [
+    4.789515,
+    52.358439
+  ],
+  "throughPassages": [
+    {
+      "axisBearing": 342.5,
+      "corridor": [
+        [
+          8.5,
+          2.0
+        ],
+        [
+          -6.0,
+          6.6
+        ],
+        [
+          -7.4,
+          1.9
+        ],
+        [
+          7.1,
+          -2.7
+        ]
+      ],
+      "evidence": "White canopy on thin posts over the courtyard, open along its whole front: Gemeente Amsterdam panorama recording_2025-07-02_08-42-20_02814 (2025-07-02, CC BY 4.0)"
+    }
+  ]
+}

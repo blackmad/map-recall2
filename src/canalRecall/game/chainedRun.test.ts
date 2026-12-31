@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   rideLeg,
   sameLeg,
+  legToStore,
   addStop,
   chainBonus,
   endRun,
@@ -233,7 +234,7 @@ test('runLine with chain: false leaves the last stop\'s bonus out (the run share
 
 test('rideLeg: the leg being ridden, whatever dealt it (R2-1: a review ride stored no leg)', () => {
   const anne = { id: 'anne-frank', name: 'Anne Frank House', lat: 52.3753, lng: 4.8841 };
-  const vondel = { id: 'vondelmonument', name: 'Vondelmonument', lat: 52.36, lng: 4.8741, reviewStop: true };
+  const vondel = { id: 'vondelmonument', name: 'Vondelmonument', lat: 52.36, lng: 4.8741, tourStop: true };
   const leg = rideLeg(anne, vondel);
   assert.deepEqual(leg, { from: { id: 'anne-frank', name: 'Anne Frank House', lat: 52.3753, lng: 4.8841 }, to: { id: 'vondelmonument', name: 'Vondelmonument', lat: 52.36, lng: 4.8741 } });
   assert.equal(rideLeg({ id: 'shared-start', name: 'Shared start', lat: 52.3, lng: 4.9, sharedEndpoint: true }, vondel), null, 'a share link is not resumed as a run leg');
@@ -243,4 +244,10 @@ test('rideLeg: the leg being ridden, whatever dealt it (R2-1: a review ride stor
   assert.ok(sameLeg(leg, rideLeg(anne, vondel)));
   assert.ok(!sameLeg(leg, rideLeg(vondel, anne)));
   assert.ok(!sameLeg(null, leg));
+  // A review ride is stored as one, and stays one when a reload no longer knows.
+  const review = legToStore(leg, leg, true);
+  assert.equal(review?.review, true);
+  assert.equal(legToStore(review, leg, false), null);
+  assert.equal(legToStore(leg, leg, false), null);
+  assert.equal(legToStore(review, rideLeg(vondel, anne), false)?.review, undefined, 'the next leg starts afresh');
 });

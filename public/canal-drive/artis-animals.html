@@ -2,13 +2,20 @@
 <html lang="en">
 <meta name="robots" content="noindex">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARTIS animal miniatures · Canal Recall</title>
+<title>ARTIS animals · Ride Amsterdam</title>
 <style>
 body{margin:0;background:#e9e4d8;color:#393e40;font:14px system-ui}header{padding:24px 30px;background:#f7f3e9}h1{margin:0 0 8px;font-size:25px}p{margin:8px 0;line-height:1.5}a{color:#426b79}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:20px}article{height:185px;position:relative;background:#f7f3e9;border-radius:8px;overflow:hidden}.view{height:135px}article p{margin:0 12px;font-size:13px}small{color:#727575}canvas{position:fixed;inset:0;pointer-events:none}#status{font-variant-numeric:tabular-nums}
 </style>
-<header><h1>A little Katamari in ARTIS</h1>
-<p>Game models and original chunky miniatures, placed at named OpenStreetMap animal locations. Sizes and headings are playful approximations.</p>
-<p><a href="./">Play Canal Recall</a> · <a href="https://katamari.andrew-boylan.com/">Katamari Object Library</a> · <a href="https://www.openstreetmap.org/way/4366723">ARTIS on OSM</a></p><p id="status">Loading animals…</p></header><div id="grid"></div>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool #grid{padding-top:14px;padding-bottom:48px}html.tool canvas{z-index:1}html.tool .tool-bar{z-index:0}
+</style>
+<body>
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head"><h1>ARTIS animals</h1>
+<p class="tool-lede">The animals that stand in the zoo, each at the place where the map says it lives. Some are free models from the <a href="https://katamari.andrew-boylan.com/">Katamari Object Library</a>, the others were made for this game.</p><p id="status">Loading animals…</p></header><div id="grid" class="tool-main"></div>
 <script src="js/three.bundle.js"></script>
 <script>
 (async()=>{

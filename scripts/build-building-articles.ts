@@ -30,6 +30,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { BuildingGrid, pointInRing, ringCentroid, tileIdsDrawing, type OsmBuilding, type Ring } from './lib/landmarkBuildings.ts';
 import { articleTitle, loadWikidataArticlesBox, type WikidataArticleItem } from './lib/wikidata-articles-box.ts';
 import { fetchWikipediaPages, pageLanguage, pageTitle, type WikipediaPage } from './lib/wikipedia-pages.ts';
+import { articleKey } from '../src/canalRecall/facts/articleFacts.ts';
 import { factTileOf, shortBuildingId } from '../src/canalRecall/buildingFacts.ts';
 import {
   BUILDING_ARTICLE_VERSION, clipExtract, isBuildingClass, parseWikipediaTag, pickArticle,
@@ -202,6 +203,8 @@ interface MasterRecord {
   original?: string; originalLang?: string; sourceText: string;
 }
 const records: MasterRecord[] = [];
+// Articles that named a building they are not about: a football club, a church long demolished.
+const wrongArticles = new Set((JSON.parse(await readFile('scripts/data/wrong-building-articles.json', 'utf8')) as { articles: Array<{ url: string }> }).articles.map(article => articleKey(article.url)));
 let noText = 0;
 for (const entry of placed) {
   const page = entry.chosen.page;
@@ -215,6 +218,7 @@ for (const entry of placed) {
     else detail = dutch;
   }
   if (!detail?.extract || !detail.url) { noText++; continue; }
+  if (wrongArticles.has(articleKey(detail.url))) continue;
   const source = detail.extract.replace(/\s+/g, ' ').trim();
   const display = clipExtract(source);
   const record: MasterRecord = {

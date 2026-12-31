@@ -26,7 +26,9 @@ jobs:
       fail-fast: false
       matrix:
         kind: [state]
-        shard: ['1/10', '2/10', '3/10', '4/10', '5/10', '6/10', '7/10', '8/10', '9/10', '10/10']
+        # 16: Playwright deals out tests by number, not by minutes, and the two hundred loads of rail-beds.spec.ts take
+        # almost two minutes each; in tenths two jobs ran into the 90 minutes (28 December).
+        shard: ['1/16', '2/16', '3/16', '4/16', '5/16', '6/16', '7/16', '8/16', '9/16', '10/16', '11/16', '12/16', '13/16', '14/16', '15/16', '16/16']
         include:
           - { kind: pixels, shard: '1/6' }
           - { kind: pixels, shard: '2/6' }

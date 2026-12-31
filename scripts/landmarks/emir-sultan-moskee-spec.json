@@ -1,0 +1,36 @@
+{
+ "id": "emir-sultan-moskee",
+ "name": "Emir Sultan Moskee",
+ "heightMetres": 3.8,
+ "galleryView": {
+  "yawDeg": 213,
+  "pitchDeg": 10
+ },
+ "bagYear": 1968,
+ "surveyedSource": "BAG pand 0363100012119483 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012119483 Emir Sultan Moskee (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#c6c9c6",
+  "dark": "#2f323c",
+  "red": "#a32f28",
+  "white": "#dcddd8",
+  "glass": "#48545c",
+  "greyBrick": "#7d8884",
+  "slate": "#55575a",
+  "stone": "#c0c3bc",
+  "sandstone": "#d5d2ca",
+  "blue": "#2b4a86"
+ },
+ "attribution": {
+  "title": "Emir Sultan Moskee",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.944138,
+  52.400646
+ ]
+}

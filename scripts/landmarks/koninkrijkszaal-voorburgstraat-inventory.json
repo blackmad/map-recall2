@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "koninkrijkszaal-voorburgstraat",
+ "pand": "0363100012100328",
+ "brief": "scripts/landmarks/koninkrijkszaal-voorburgstraat-brief.md",
+ "signature": [
+  "vb-strip",
+  "vb-slits"
+ ],
+ "walls": [
+  {
+   "tag": "w01-270",
+   "bearing": 270,
+   "lengthM": 23,
+   "centre": [
+    4.8442615,
+    52.3488015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-08-01_09-43-20_00209",
+   "capturedAt": "2025-08-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "vb-strip",
+     "kind": "window-shape",
+     "where": "strip of low windows right under a dark grey roof board, cut by short brick piers",
+     "approxSizeM": [
+      8,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-08-01_09-43-20_00210",
+     "how": "All sides of the hall"
+    },
+    {
+     "id": "vb-slits",
+     "kind": "window-shape",
+     "where": "pairs of tall narrow windows",
+     "approxSizeM": [
+      6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-08-01_09-43-20_00210",
+     "how": "Street side and front"
+    }
+   ]
+  },
+  {
+   "tag": "w02-90",
+   "bearing": 90,
+   "lengthM": 14.1,
+   "centre": [
+    4.84441,
+    52.3488425
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-180",
+   "bearing": 180,
+   "lengthM": 10.2,
+   "centre": [
+    4.8443375,
+    52.3486985
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-0",
+   "bearing": 0,
+   "lengthM": 10.2,
+   "centre": [
+    4.8443345,
+    52.3489055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-90",
+   "bearing": 90,
+   "lengthM": 9.8,
+   "centre": [
+    4.8445465,
+    52.34874
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-357",
+   "bearing": 357,
+   "lengthM": 9.2,
+   "centre": [
+    4.8444785,
+    52.3487815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-180",
+   "bearing": 180,
+   "lengthM": 7.3,
+   "centre": [
+    4.8444935,
+    52.3486955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

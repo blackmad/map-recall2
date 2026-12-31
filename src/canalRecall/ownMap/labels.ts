@@ -52,6 +52,8 @@ export interface PlaceOptions {
   /** Ignore candidates farther than this (eye-space metres): the horizon at high pitch. */
   maxDepth?: number;
   padding?: number;
+  /** Boxes no label may touch, frame px: the riding screen's cards, which are drawn over the names. */
+  taken?: readonly LabelBox[];
   /** Line labels: try only the centres that can land on screen (default; false: every centre along the run). */
   clipTries?: boolean;
   /**
@@ -80,7 +82,9 @@ export interface PlacedLabel {
   alpha?: number;
 }
 
-type Box = [number, number, number, number];
+/** x0, y0, x1, y1. */
+export type LabelBox = [number, number, number, number];
+type Box = LabelBox;
 
 /** Uniform grid of boxes, like MapLibre's GridIndex. */
 export class CollisionGrid {
@@ -188,6 +192,7 @@ export class LabelPlacement {
     this.pad = opts.padding ?? 2;
     this.repeat = opts.repeatDistance ?? 280;
     this.maxTurn = (opts.maxGlyphTurn ?? 35) * Math.PI / 180;
+    for (const box of opts.taken ?? []) this.grid.insert(box);
     this.order = candidates
       .filter(c => (c.minZoom ?? 0) <= zoom && zoom < (c.maxZoom ?? 99))
       .slice().sort((a, b) => b.priority - a.priority || (a.id < b.id ? -1 : 1));

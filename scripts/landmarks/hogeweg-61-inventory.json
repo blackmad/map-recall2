@@ -1,0 +1,224 @@
+{
+ "schemaVersion": 1,
+ "id": "hogeweg-61",
+ "pand": "0363100012113669",
+ "brief": "scripts/landmarks/hogeweg-61-brief.md",
+ "signature": [
+  "white-caps",
+  "window-groups",
+  "name-board",
+  "red-door",
+  "flagpole"
+ ],
+ "walls": [
+  {
+   "tag": "w01-138",
+   "bearing": 138,
+   "lengthM": 29.6,
+   "centre": [
+    4.9344825,
+    52.3561175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-17_09-46-52_01117",
+   "capturedAt": "2024-09-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-caps",
+     "kind": "other",
+     "where": "stepped white caps on the roof edge over every pier",
+     "approxSizeM": [
+      1.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_09-46-52_01117",
+     "how": "closed stepped blocks that break through the roof edge"
+    },
+    {
+     "id": "window-groups",
+     "kind": "window-shape",
+     "where": "tall white windows in threes with white blocks at the heads and patterned brick panels between the floors",
+     "approxSizeM": [
+      4.5,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-09-17_09-46-52_01117",
+     "how": "cut openings, sills, head blocks and raised panels"
+    }
+   ]
+  },
+  {
+   "tag": "w02-227",
+   "bearing": 227,
+   "lengthM": 23.1,
+   "centre": [
+    4.9342055,
+    52.356102
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_02220",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-137",
+   "bearing": 137,
+   "lengthM": 22.5,
+   "centre": [
+    4.9347575,
+    52.35628
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-09-17_09-46-52_01112",
+   "capturedAt": "2024-09-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-317",
+   "bearing": 317,
+   "lengthM": 13.1,
+   "centre": [
+    4.934574,
+    52.3563375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-316",
+   "bearing": 316,
+   "lengthM": 12.1,
+   "centre": [
+    4.9341515,
+    52.356215
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-317",
+   "bearing": 317,
+   "lengthM": 11.3,
+   "centre": [
+    4.9343775,
+    52.356223
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-226",
+   "bearing": 226,
+   "lengthM": 10.7,
+   "centre": [
+    4.934589,
+    52.3564125
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002143_pano_0000_002066",
+   "capturedAt": "2021-05-31",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w08-47",
+   "bearing": 47,
+   "lengthM": 10,
+   "centre": [
+    4.934266,
+    52.3562205
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002143_pano_0000_002068",
+   "capturedAt": "2021-05-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "name-board",
+     "kind": "lettering",
+     "where": "white board with the red name Frankendael over the entrance",
+     "approxSizeM": [
+      4.8,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002143_pano_0000_002068",
+     "how": "raised board with solid letters"
+    },
+    {
+     "id": "red-door",
+     "kind": "other",
+     "where": "recessed dark red double door under a wide four-pane light",
+     "approxSizeM": [
+      2.1,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002143_pano_0000_002068",
+     "how": "cut opening with two glazed leaves"
+    },
+    {
+     "id": "flagpole",
+     "kind": "other",
+     "where": "slanted flagpole on the first-floor post",
+     "approxSizeM": [
+      0.1,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002143_pano_0000_002068",
+     "how": "pole with two stays"
+    }
+   ]
+  },
+  {
+   "tag": "w09-317",
+   "bearing": 317,
+   "lengthM": 9.5,
+   "centre": [
+    4.9345845,
+    52.3564765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-317",
+   "bearing": 317,
+   "lengthM": 6.1,
+   "centre": [
+    4.9344375,
+    52.356298
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

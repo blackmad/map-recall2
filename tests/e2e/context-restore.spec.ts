@@ -8,13 +8,17 @@ import { openRoute, useEngine } from './helpers';
 // Runs on both projects: on the iphone project ground cells free their arrays, so they are rebuilt by the worker.
 
 test('the 3D layer draws again after the WebGL context is lost and restored', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(900_000);
   // While the context is lost MapLibre has no style (map.style null): frame work that touched
   // getLayer/getSource threw (Sentry CANAL-RECALL-A/-8/-4/-B, Android 10).
   const styleless: string[] = [];
   const styleError = /reading '(getLayer|getSource|layers)'|this\.style\.getLayer/;
-  page.on('pageerror', error => { if (styleError.test(error.message)) styleless.push(error.message); });
+  // A mesh whose arrays were freed after upload and that nobody dropped threw in the first frame after the restore, and the
+  // whole city stayed empty (phones, 2026-12-26: the far shells).
+  const freed: string[] = [];
+  page.on('pageerror', error => { if (styleError.test(error.message)) styleless.push(error.message); if (/byteLength|ArrayBufferView/.test(error.message)) freed.push(error.message); });
   page.on('console', message => { if (styleError.test(message.text())) styleless.push(message.text()); });
+  const openedAt = Date.now();
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', playerTimeoutMs: 120_000 });
   await page.waitForFunction(() => (window as any).canalRecallGame?.state === 4, null, { timeout: 120_000 });
   await page.evaluate(() => { (window as any).canalRecallGame.maxAsksPerMinute = 0; });
@@ -38,7 +42,9 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
       staleReleased: (vm._signatureLandmarks?._entries || []).filter((e: any) => (window as any).__releasedAtLoss?.has(e.group)).length,
     };
   });
-  await expect.poll(async () => (await state()).groundCells, { timeout: 60_000 }).toBeGreaterThan(0);
+  // The ground must be there before it is lost, or the wait after the restore times the first load of it instead.
+  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: 240_000 }).toBe(true);
+  const firstMs = Date.now() - openedAt;
   const before = await state();
   expect(before.renderer).toBe(true);
 
@@ -70,7 +76,11 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
   }, { timeout: 5_000, intervals: [250] }).toBe(true);
   const drawnMs = Date.now() - restoredAt;
   // Ground cells come back from the worker on phones (their arrays were freed), immediately on desktop.
-  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: 30_000 }).toBe(true);
+  // Without ready-made ground the worker builds each one again, about 12 s a cell in software; a start in view of four cells
+  // took 45-48 s before and after 2026-12-28's memory cuts, so 30 s failed by where the ride happened to start.
+  // A computer wants nine cells where a phone wants four, so on a machine that needed longer than that for the first load,
+  // the second may take as long as the first did and no longer.
+  await expect.poll(async () => { const s = await state(); return s.groundCells > 0 && s.groundDrawn; }, { timeout: Math.max(90_000, firstMs) }).toBe(true);
   // Landmarks whose vertex arrays were freed after upload (landmarks/releaseVertexData.ts) come back from a reload.
   await expect.poll(async () => (await state()).landmarks, { timeout: 30_000 }).toBeGreaterThanOrEqual(before.landmarks);
   expect((await state()).staleReleased, 'no model drawn from freed vertex arrays after the restore').toBe(0);
@@ -82,7 +92,8 @@ test('the 3D layer draws again after the WebGL context is lost and restored', as
     const vm = (window as any).canalRecallGame.vectorMap;
     return [vm._suppressionStale, vm._detailedLayersStale, vm._modelShownStale].some(Boolean);
   }), { timeout: 10_000 }).toBe(false);
-  console.log(JSON.stringify({ project: test.info().project.name, drawnMs, groundCells: after.groundCells, landmarks: [before.landmarks, after.landmarks], releasedBefore }));
+  expect(freed).toEqual([]);
+  console.log(JSON.stringify({ project: test.info().project.name, drawnMs, firstMs, groundCells: after.groundCells, landmarks: [before.landmarks, after.landmarks], releasedBefore }));
 });
 
 // #109 (#106 follow-up 3): MapLibre's restore resizes the map, and `resize()` fires `moveend`. The building streamer

@@ -165,3 +165,25 @@ test('nothing shows at a guessed height while its ground is still loading', asyn
   height = 1.2; assert.ok(layer.update(1) > 0); assert.equal(layer.icons[0].built.group.visible, true);
   layer.remove();
 });
+
+test('stepped street-icon builds yield across frames when a step exceeds STEP_MS', async () => {
+  const { StreetIconLayer } = await import('../engine/streetIconLayer');
+  const mercator = { MercatorCoordinate: { fromLngLat: ([lng, lat]: [number, number]) => ({ x: lng * 68000, y: -lat * 111320, z: 0, meterInMercatorCoordinateUnits: () => 1 }) } };
+  const dock = CRUISE_DOCKS[0];
+  const layer: any = new StreetIconLayer({ triggerRepaint() {} }, mercator, { rider: () => [dock.at[0], dock.at[1]] });
+  layer.load('/data/extracts/amsterdam');
+  const target = layer.icons.find((i: any) => i.id === dock.id);
+  assert.ok(target?.makeSteps, 'dock builds through stepped generator');
+  const realNow = performance.now.bind(performance);
+  let clock = 1000;
+  performance.now = () => { clock += 5; return clock; };
+  try {
+    layer.update(0);
+    assert.equal(target.built, null, 'yields after first step when budget expires');
+    for (let k = 1; k < 20 && !target.built; k++) layer.update(k);
+    assert.ok(target.built?.group, 'completes across subsequent frames');
+  } finally {
+    performance.now = realNow;
+    layer.remove();
+  }
+});

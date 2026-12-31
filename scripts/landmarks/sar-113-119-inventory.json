@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-113-119",
+ "pand": "0363100012181018",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "red-brick-pair",
+  "white-row",
+  "iron-balconies",
+  "hoist-dormers",
+  "basement-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 27.2,
+   "centre": [
+    4.9104578,
+    52.3618248
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02754",
+   "capturedAt": "2025-06-19T05:38:17Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-brick-pair",
+     "kind": "other",
+     "where": "red-brown brick with white keystones and bracketed cornices",
+     "approxSizeM": [
+      6.5,
+      14
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02754",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "white-row",
+     "kind": "other",
+     "where": "two white plastered houses with a balcony on two floors over the door",
+     "approxSizeM": [
+      14,
+      14
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02754",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "iron balconies on brackets before the middle window",
+     "approxSizeM": [
+      2.2,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02754",
+     "plan": "simplified",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white dormers with a hoist beam over the cornice",
+     "approxSizeM": [
+      1.5,
+      1.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02754",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "barred basement windows in a grey stone plinth",
+     "approxSizeM": [
+      1.05,
+      0.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_02754",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

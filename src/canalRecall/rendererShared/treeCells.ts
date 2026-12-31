@@ -581,6 +581,7 @@ export class BatchCull {
   get far(): any { return this.levels[1] ?? null; }
   private readonly lodEye = { x: NaN, y: NaN, z: NaN };
   private lodBands: number[] = [];
+  private lodShadowM = NaN;
   private shadowMatrices: Float32Array | null = null;
   constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any, private readonly lod: BatchLod | null = null) {
     this.mesh = null;
@@ -596,7 +597,7 @@ export class BatchCull {
     this.mesh.instanceColor.setUsage?.(T.DynamicDrawUsage);
     this.mesh.geometry.attributes.treeFade?.setUsage?.(T.DynamicDrawUsage);
     this.mesh.frustumCulled = false; this.mesh.userData.groupKey = b.key; this.mesh.userData.treeCells = true;
-    this.levels = [this.mesh]; this.lodEye.x = NaN;
+    this.levels = [this.mesh]; this.lodEye.x = NaN; this.lodShadowM = NaN;
     for (const make of this.lod?.make ?? []) {
       const far = make(b.cap, b.fades ? new Float32Array(b.cap) : null), release = this.lod!.release;
       this.levels.push(far);
@@ -656,7 +657,7 @@ export class BatchCull {
     frustum.setFromProjectionMatrix(clipFromLocal);
     const planes = frustum.planes, lod = eye ? this.lod : null, segs = this.bySegment || lod ? b.segs : null, flags = this.keptFlags;
     let needed = 0, missing = false;
-    if (lod && !(Math.hypot(eye!.x - this.lodEye.x, eye!.y - this.lodEye.y, eye!.z - this.lodEye.z) <= LOD_SLACK_M && lod.bands.every((b, i) => b.every((v, q) => Math.abs(v - this.lodBands[4 * i + q]) <= Math.max(LOD_SLACK_M / 2, Math.abs(v) * 0.02))))) missing = true;
+    if (lod && !(Math.hypot(eye!.x - this.lodEye.x, eye!.y - this.lodEye.y, eye!.z - this.lodEye.z) <= LOD_SLACK_M && Math.abs(lod.shadowM() - this.lodShadowM) <= LOD_SLACK_M / 2 && lod.bands.every((b, i) => b.every((v, q) => Math.abs(v - this.lodBands[4 * i + q]) <= Math.max(LOD_SLACK_M / 2, Math.abs(v) * 0.02))))) missing = true;
     if (!changed && !missing && this.keptCount >= 0 && this.rest.holds(planes, now)) return false;
     if (segs) {
       let at = 0;
@@ -733,15 +734,16 @@ export class BatchCull {
   private fill(planes: any[], eye: { x: number; y: number; z: number }): void {
     const b = this.batch, s = b.spheres, flags = this.keptFlags, src = b.matrices, lod = this.lod!, reach = lod.bands[lod.bands.length - 1][3];
     const to = this.levels.map((mesh, i) => ({ mesh, m: mesh.instanceMatrix.array as Float32Array, c: mesh.instanceColor.array as Float32Array, f: (mesh.geometry.attributes.treeFade?.array ?? null) as Float32Array | null, from: lod.bands[i][0] - LOD_SLACK_M, till: lod.bands[i][3] + LOD_SLACK_M, k: 0 }));
-    const cast = this.shadowMatrices, castTo = lod.shadowM() + LOD_SLACK_M;
+    const shadowM = lod.shadowM(), cast = this.shadowMatrices, castTo = shadowM + LOD_SLACK_M;
     let at = 0, casting = 0, kept = 0;
     for (const sg of b.segs) {
       const end = at + sg.count, off = sg.r < 0 ? 0 : Math.hypot(sg.cx - eye.x, sg.cy - eye.y, sg.cz - eye.z) - sg.r;
+      const offHoriz = sg.r < 0 ? 0 : Math.hypot(sg.cx - eye.x, sg.cy - eye.y) - sg.r;
       const side = segSide(planes, sg, CULL_MARGIN), beyond = off > reach + LOD_SLACK_M;
-      if (beyond && off > castTo) { flags.fill(1, at, end); kept += sg.count; at = end; continue; }
+      if (beyond && offHoriz > castTo) { flags.fill(1, at, end); kept += sg.count; at = end; continue; }
       for (let i = at; i < end; i++) {
-        const o = 16 * i, dx = src[o + 12] - eye.x, dy = src[o + 13] - eye.y, dz = src[o + 14] - eye.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (cast && d < castTo) { for (let q = 0; q < 16; q++) cast[16 * casting + q] = src[o + q]; casting++; }
+        const o = 16 * i, dx = src[o + 12] - eye.x, dy = src[o + 13] - eye.y, dz = src[o + 14] - eye.z, dHorizSq = dx * dx + dy * dy, d = Math.sqrt(dHorizSq + dz * dz);
+        if (cast && dHorizSq < castTo * castTo) { for (let q = 0; q < 16; q++) cast[16 * casting + q] = src[o + q]; casting++; }
         const keep = side > 0 || (side === 0 && meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN));
         flags[i] = keep ? 1 : 0;
         if (!keep) continue;
@@ -756,7 +758,7 @@ export class BatchCull {
       }
       at = end;
     }
-    this.lodEye.x = eye.x; this.lodEye.y = eye.y; this.lodEye.z = eye.z; this.lodBands = lod.bands.flat();
+    this.lodEye.x = eye.x; this.lodEye.y = eye.y; this.lodEye.z = eye.z; this.lodBands = lod.bands.flat(); this.lodShadowM = shadowM;
     this.keptCount = this.stats.kept = kept; this.stats.uploads++;
     for (const { mesh, k } of to) {
       mesh.count = k; upload(mesh.instanceMatrix, k * 16); upload(mesh.instanceColor, k * 3);

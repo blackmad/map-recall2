@@ -1,14 +1,9 @@
-// What a clicked building can say for itself.
-//
-// Clicking a building that is no landmark opened a dead end: "No building
-// details — This building has no name in the map data." Almost every building
-// in the city has a construction year in OSM (`start_date`, from the BAG
-// register: 1,057,404 of 1,082,604 building ways), some a type worth saying
-// (a warehouse, a church) and a few a heritage listing. That is real data
-// about the city's growth, so the card says it instead of nothing.
+// The register's facts about each building (type, listing, monument entry, year for the look) and the store that loads
+// them, with the building's article and address, for a clicked building's card. What the card says is buildingCard.ts;
+// the renderer reads this file too, so no interface text belongs here.
 
 import type { BuildingArticle, BuildingArticleIndex, BuildingArticleTile } from './buildingArticles';
-import { withArticle } from './placeKind';
+import { ADDRESS_ZOOM, readAddressTile, type AddressRows, type BuildingAddressTile } from './buildingAddresses';
 
 /** Building values worth naming; anything else (`yes`, `house`, `apartments`)
  *  says nothing a rider cannot see. */
@@ -18,15 +13,6 @@ export const BUILDING_TYPES = [
   'houseboat', 'civic', 'government', 'public', 'kindergarten', 'college', 'museum', 'theatre',
 ] as const;
 export type BuildingType = (typeof BUILDING_TYPES)[number];
-
-const TYPE_LABELS: Record<BuildingType, string> = {
-  warehouse: 'warehouse', church: 'church', chapel: 'chapel', cathedral: 'cathedral', mosque: 'mosque',
-  synagogue: 'synagogue', temple: 'temple', school: 'school', university: 'university building',
-  hospital: 'hospital', train_station: 'station building', industrial: 'industrial building', office: 'office building',
-  retail: 'shop building', commercial: 'commercial building', hotel: 'hotel', windmill: 'windmill',
-  houseboat: 'houseboat', civic: 'civic building', government: 'government building', public: 'public building',
-  kindergarten: 'nursery school', college: 'college', museum: 'museum building', theatre: 'theatre',
-};
 
 /** Heritage level as OSM tags it: 1 world heritage, 2 national monument
  *  (rijksmonument), 3 municipal monument. 0 when untagged. */
@@ -118,115 +104,15 @@ export function heritageLevel(tags: Readonly<Record<string, string>>): HeritageL
   return tags['ref:rce'] ? 2 : 0;
 }
 
-/**
- * The period a year falls in. Plain date ranges, not claims about style or
- * about which expansion a building belongs to: true in the canal ring, in
- * Weesp and in Durgerdam alike.
- */
-export function periodOf(year: number): string {
-  if (year < 1588) return 'before the Dutch Golden Age';
-  if (year <= 1672) return 'in the Dutch Golden Age';
-  if (year < 1700) return 'in the late seventeenth century';
-  if (year < 1800) return 'in the eighteenth century';
-  if (year < 1860) return 'in the early nineteenth century';
-  if (year < 1900) return 'in the late nineteenth century';
-  if (year < 1940) return 'in the early twentieth century';
-  if (year < 1946) return 'during the Second World War';
-  if (year < 1975) return 'in the post-war decades';
-  if (year < 2000) return 'in the late twentieth century';
-  return 'this century';
-}
-
-const HERITAGE_LABELS: Record<HeritageLevel, string> = {
-  0: '', 1: 'Part of a World Heritage site.', 2: 'A national monument (rijksmonument).', 3: 'A municipal monument.',
-};
-
 /** Storeys a height suggests, at a canal house's ~3.2 m a floor. */
 export function storeysFor(heightMetres: number | null | undefined): number | null {
   if (!heightMetres || !(heightMetres > 2.5)) return null;
   return Math.max(1, Math.round(heightMetres / 3.2));
 }
 
-/** The bodies `describeBuilding` writes when it knows nothing beyond a name. */
-export const NOTHING_KNOWN = {
-  anonymous: 'This building has no name or date in the map data.',
-  named: 'The map data has no date for this building.',
-  place: 'A mapped place; the map data has no date for its building.',
-} as const;
-const NOTHING_KNOWN_SET = new Set<string>(Object.values(NOTHING_KNOWN));
-/** True for a body that only says nothing is known (not worth a line under an article). */
-export const saysNothingKnown = (detail: string) => NOTHING_KNOWN_SET.has(detail);
-
-/** A mapped place (a click-POI row) standing in or on the clicked building. */
-export interface PlaceOnBuilding {
-  /** The place's own name, as mapped ("Shri Guru Nanak Gurdwara Sahib"). */
-  name: string;
-  /** What it is, in plain English with its article ("a Sikh gurdwara"); empty when unmapped. */
-  kind?: string;
-  /** Street and number, when mapped ("Schakelstraat 21"). */
-  address?: string;
-}
-
-const sameName = (a: string, b: string) => !!a && a.normalize('NFC').toLocaleLowerCase('nl').trim() === b.normalize('NFC').toLocaleLowerCase('nl').trim();
-
-/** What the place on the building is, said once: the title already names it
- *  when the names agree, so the body starts with the kind. */
-function placeSentence(place: PlaceOnBuilding | null | undefined, title: string): string {
-  if (!place?.name) return '';
-  const kind = (place.kind || '').trim(), at = place.address ? ` at ${place.address}` : '';
-  if (sameName(place.name, title)) return kind ? `${capitalise(kind)}${at}.` : at ? `A mapped place${at}.` : '';
-  return `${place.name} is ${kind || 'a mapped place'}${at}.`;
-}
-
-/** The card for a clicked building that is no landmark. `place` is the mapped
- *  place the click resolved (a POI label, or a POI inside the footprint): its
- *  name may title the card, and its kind and address then say what it is, so
- *  a title never sits over "no name" (user shot 2026-11-08). */
-export function describeBuilding(
-  row: BuildingFactRow | null | undefined,
-  heightMetres: number | null | undefined,
-  name = '',
-  place: PlaceOnBuilding | null = null,
-): { name: string; detail: string } {
-  const storeys = storeysFor(heightMetres);
-  const type = row && row[1] >= 0 ? TYPE_LABELS[BUILDING_TYPES[row[1]]] : '';
-  const monument = row && row.length > 3 ? row[3] as MonumentFact : null;
-  // The register's construction years beat BAG's single year when present.
-  const monumentYear = monument?.y ? Number(monument.y.slice(0, 4)) : NaN;
-  const year = plausibleYear(monumentYear) ? monumentYear : row && plausibleYear(row[0]) ? row[0] : null;
-  const years = plausibleYear(monumentYear) ? monument!.y! : year ? String(year) : '';
-  const shownName = name || monument?.n || place?.name || '';
-  const title = shownName || (year ? `Built ${year}` : type ? capitalise(type) : 'No building details');
-  const parts: string[] = [];
-  const placeText = placeSentence(place, title);
-  if (placeText) parts.push(placeText);
-  const designed = monument?.a ? `, designed by ${monument.a}` : '';
-  if (year) {
-    parts.push(type
-      ? `${capitalise(withArticle(type))}, built in ${years}, ${periodOf(year)}${designed}.`
-      : `Built in ${years}, ${periodOf(year)}${designed}.`);
-  } else if (designed) {
-    parts.push(`Designed by ${monument!.a}.`);
-  } else if (type && shownName && !placeText) {
-    parts.push(`${capitalise(withArticle(type))}.`);
-  }
-  const heritage = row ? HERITAGE_LABELS[row[2]] : '';
-  const purpose = monument?.f != null && MONUMENT_FUNCTIONS[monument.f] && monument.f > 0
-    ? `Originally built for ${MONUMENT_FUNCTIONS[monument.f][1]}.` : '';
-  if (heritage) parts.push(heritage);
-  if (purpose) parts.push(purpose);
-  // "some 1 storey" read oddly on the one-storey gurdwara hall (2026-11-09).
-  if (storeys) parts.push(`About ${Math.round(heightMetres!)} m tall, ${storeys === 1 ? 'one storey' : `some ${storeys} storeys`}.`);
-  // A named building with nothing else known says so without denying its name.
-  const nothing = shownName ? (place?.name ? NOTHING_KNOWN.place : NOTHING_KNOWN.named) : NOTHING_KNOWN.anonymous;
-  return { name: title, detail: parts.join(' ') || nothing };
-}
-
-const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
-
-/** z14 tile of a point, as the building tiles are cut. */
-export function factTileOf(lng: number, lat: number): { x: number; y: number } {
-  const n = 2 ** BUILDING_FACT_ZOOM;
+/** Tile of a point; z14 unless told otherwise, as the building tiles are cut. */
+export function factTileOf(lng: number, lat: number, zoom = BUILDING_FACT_ZOOM): { x: number; y: number } {
+  const n = 2 ** zoom;
   return {
     x: Math.floor((lng + 180) / 360 * n),
     y: Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * n),
@@ -248,6 +134,8 @@ export class BuildingFactStore {
   private readonly rows = new Map<string, BuildingFactRow>();
   private readonly articles = new Map<string, BuildingArticle>();
   private readonly requested = new Set<string>();
+  private readonly addresses: AddressRows = new Map();
+  private readonly addressLoads = new Map<string, Promise<void>>();
   private articleTiles: Promise<ReadonlySet<string>> | null = null;
   private lastCentre = '';
   /** Set by the first card need; until then `prefetchAround` only remembers where the rider is. */
@@ -262,6 +150,8 @@ export class BuildingFactStore {
     this.articles.clear();
     this.requested.clear();
     this.loads.clear();
+    this.addresses.clear();
+    this.addressLoads.clear();
     this.articleTiles = null;
     this.lastCentre = '';
     this.engaged = false;
@@ -289,6 +179,11 @@ export class BuildingFactStore {
     return id == null ? null : this.articles.get(shortBuildingId(String(id))) ?? null;
   }
 
+  /** The building's registered address, once its tile is in; a piece of a building has its building's. */
+  address(id: string | number | null | undefined): { street: string; text: string } | null {
+    return id == null ? null : this.addresses.get(pieceOwnerId(String(id)).replace(/^NL\.IMBAG\.Pand\./, '')) ?? null;
+  }
+
   /** The tile under a point, for a click outside the prefetched 3×3 or before
    *  it has arrived. Resolves when that tile's rows are in (or known absent). */
   ensureAt(lng: number, lat: number): Promise<void> {
@@ -298,6 +193,17 @@ export class BuildingFactStore {
       // The first card need: from now on keep the rider's 3×3 resident.
       this.engaged = true;
       if (this.riderAt) this.prefetchAround(this.riderAt[0], this.riderAt[1]);
+    }
+    return Promise.all([pending, this.loadAddresses(lng, lat)]).then(() => {});
+  }
+
+  /** Addresses follow no rider: one tile, when a card asks. */
+  private loadAddresses(lng: number, lat: number): Promise<void> {
+    const { x, y } = factTileOf(lng, lat, ADDRESS_ZOOM), key = `${x}/${y}`;
+    let pending = this.addressLoads.get(key);
+    if (!pending) {
+      pending = this.fetchJson<BuildingAddressTile>(`building-addresses/${ADDRESS_ZOOM}/${key}.json.gz`).then(tile => readAddressTile(tile, this.addresses));
+      this.addressLoads.set(key, pending);
     }
     return pending;
   }

@@ -1,0 +1,399 @@
+{
+ "schemaVersion": 1,
+ "id": "mercatorplein-10",
+ "pand": "0363100012085815",
+ "brief": "scripts/landmarks/mercatorplein-10-brief.md",
+ "signature": [
+  "white-floor",
+  "arches",
+  "prows",
+  "glass-blocks",
+  "gate"
+ ],
+ "walls": [
+  {
+   "tag": "w01-75",
+   "bearing": 75,
+   "lengthM": 74.5,
+   "centre": [
+    4.85215,
+    52.36979
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_10_36_44_00235",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "sashes",
+     "kind": "window-shape",
+     "where": "white framed windows two metres apart on two floors",
+     "approxSizeM": [
+      1.2,
+      1.58
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_10_36_44_00235",
+     "how": "east()"
+    },
+    {
+     "id": "white-floor",
+     "kind": "other",
+     "where": "third floor as a white band with windows in it",
+     "approxSizeM": [
+      60,
+      1.87
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_10_36_44_00236",
+     "how": "east()"
+    },
+    {
+     "id": "wood-floor",
+     "kind": "other",
+     "where": "street floor of dark red wood, pairs of doors, concrete shelves over the windows",
+     "approxSizeM": [
+      66,
+      3.45
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_10_36_44_00235",
+     "how": "east()"
+    },
+    {
+     "id": "white-bays",
+     "kind": "window-shape",
+     "where": "three white bays of windows over each other at the north end",
+     "approxSizeM": [
+      1.5,
+      1.85
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0007_000009",
+     "how": "east()"
+    },
+    {
+     "id": "art",
+     "kind": "other",
+     "where": "painted panels in some windows",
+     "approxSizeM": [
+      2,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_10_36_44_00233",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes with the seasons"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-345",
+   "bearing": 345,
+   "lengthM": 37.26,
+   "centre": [
+    4.85204,
+    52.3702
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_08_31_34_00860",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "wide",
+     "kind": "window-shape",
+     "where": "three floors of wide windows with broad white posts",
+     "approxSizeM": [
+      2.62,
+      1.76
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00860",
+     "how": "north()"
+    },
+    {
+     "id": "glass-blocks",
+     "kind": "other",
+     "where": "band of glass blocks over a flat canopy",
+     "approxSizeM": [
+      13.6,
+      1.83
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00862",
+     "how": "north()"
+    },
+    {
+     "id": "piers",
+     "kind": "other",
+     "where": "brick piers, one with windows that rises above the roof",
+     "approxSizeM": [
+      1.75,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00861",
+     "how": "pier()"
+    },
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "open gate for walkers with brick piers and a white soffit",
+     "approxSizeM": [
+      5.6,
+      3.95
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00860",
+     "how": "gate in north()"
+    },
+    {
+     "id": "balcony",
+     "kind": "other",
+     "where": "small brick balcony on a white ledge beside the gate",
+     "approxSizeM": [
+      2.5,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00861",
+     "how": "north()"
+    },
+    {
+     "id": "bays-n",
+     "kind": "window-shape",
+     "where": "half bays beside the piers, partly before the wall",
+     "approxSizeM": [
+      1.95,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00859",
+     "how": "north()"
+    },
+    {
+     "id": "shops-n",
+     "kind": "other",
+     "where": "cafe, tobacco shop and a shuttered shop",
+     "approxSizeM": [
+      14,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_08_31_34_00862",
+     "how": "live bays"
+    },
+    {
+     "id": "posters",
+     "kind": "other",
+     "where": "posters on the shutters",
+     "approxSizeM": [
+      8,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_09_26_08_31_34_00858",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes often"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-165",
+   "bearing": 165,
+   "lengthM": 14.65,
+   "centre": [
+    4.85215,
+    52.36933
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241206_0806_Track39_Sphere_00010",
+   "capturedAt": "2024-12-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "sashes-s",
+     "kind": "window-shape",
+     "where": "white framed windows under a white window floor",
+     "approxSizeM": [
+      1.18,
+      1.55
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_0806_Track39_Sphere_00010",
+     "how": "south()"
+    },
+    {
+     "id": "goods",
+     "kind": "other",
+     "where": "roller door of the supermarket",
+     "approxSizeM": [
+      3.4,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241206_0806_Track39_Sphere_00010",
+     "how": "south()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-255",
+   "bearing": 255,
+   "lengthM": 24.02,
+   "centre": [
+    4.85164,
+    52.36944
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002638_pano_0004_000017",
+   "capturedAt": "2022-06-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "arches",
+     "kind": "other",
+     "where": "concrete arches of straight pieces before an arcade",
+     "approxSizeM": [
+      4.7,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0004_000017",
+     "how": "square()"
+    },
+    {
+     "id": "prows",
+     "kind": "window-shape",
+     "where": "pointed bays of windows over three floors",
+     "approxSizeM": [
+      1.9,
+      8.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0004_000017",
+     "how": "square()"
+    },
+    {
+     "id": "canopy",
+     "kind": "other",
+     "where": "white canopy over the supermarket",
+     "approxSizeM": [
+      12,
+      0.33
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0004_000014",
+     "how": "square()"
+    },
+    {
+     "id": "letters",
+     "kind": "lettering",
+     "where": "red letters on the canopy",
+     "approxSizeM": [
+      6.2,
+      0.53
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0004_000014",
+     "how": "storeSign()"
+    },
+    {
+     "id": "balconies",
+     "kind": "balcony-ironwork",
+     "where": "three floors of balconies behind the canopy",
+     "approxSizeM": [
+      11.4,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0004_000014",
+     "how": "square()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-255",
+   "bearing": 255,
+   "lengthM": 27.1,
+   "centre": [
+    4.85229,
+    52.37
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002638_pano_0007_000011",
+   "capturedAt": "2022-06-28",
+   "checked": true,
+   "items": [
+    {
+     "id": "barred",
+     "kind": "window-shape",
+     "where": "square windows with low bars, a white bay beside the gate",
+     "approxSizeM": [
+      1.16,
+      1.68
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0007_000011",
+     "how": "wing()"
+    },
+    {
+     "id": "white-foot",
+     "kind": "other",
+     "where": "white plastered street floor with dark green doors",
+     "approxSizeM": [
+      27,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002638_pano_0007_000011",
+     "how": "wing()"
+    }
+   ]
+  },
+  {
+   "tag": "w06-165",
+   "bearing": 165,
+   "lengthM": 18.19,
+   "centre": [
+    4.85247,
+    52.3699
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_26_10_36_44_00228",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "attic",
+     "kind": "window-shape",
+     "where": "row of small windows under the roof",
+     "approxSizeM": [
+      0.75,
+      0.66
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_10_36_44_00228",
+     "how": "wing()"
+    },
+    {
+     "id": "stair",
+     "kind": "other",
+     "where": "glazed stair strip at the end",
+     "approxSizeM": [
+      1.3,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_26_10_36_44_00227",
+     "how": "wing()"
+    }
+   ]
+  }
+ ]
+}

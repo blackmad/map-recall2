@@ -20,6 +20,8 @@ export async function setHiddenSelect(page: Page, id: string, value: string): Pr
 export type OpenRouteOptions = {
   /** The page refuses WebGL on purpose: the ride runs on nullWorldView, so skip the own-engine check. */
   nullWorld?: boolean;
+  /** For specs about the question cards: a rider who has met every name before (metBefore). */
+  metBefore?: boolean;
   travelMode?: 'boat' | 'car' | 'transit';
   viewMode?: 'north' | 'heading' | 'chase';
   seedRandom?: boolean;
@@ -91,6 +93,7 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
     query = '',
     controlMode,
     nullWorld = false,
+    metBefore: met = false,
   } = options;
 
   if (seedRandom) {
@@ -126,9 +129,72 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
     () => page.evaluate(() => Boolean(window.canalRecallGame?.player?.x)),
     { timeout: playerTimeoutMs },
   ).toBe(true);
+  if (met) await metBefore(page);
   if (enterRacing) {
     await page.evaluate(() => { window.canalRecallGame.state = 4; });
   }
+}
+
+/**
+ * A rider who has met every street, bridge, water and landmark on earlier rides, and is asked streets on the card.
+ * Teach first (game/teachFirst.ts) asks nothing on a first ride and never asks a name it has not shown, and at Medium
+ * a met street is asked by steering (game/junctionCall.ts), so a new profile never sees the cards. This ride keeps
+ * its own ask budget too, not the one card a minute.
+ */
+export async function metBefore(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    const g = window.canalRecallGame as any;
+    g.recall.hasMet = () => true;
+    g.recall.hasMetAny = () => true;
+    g._landmarkNamesSeenBefore = () => g.landmarks.map((landmark: { name: string }) => landmark.name);
+    g._junctionCallsOn = () => false;
+    g.maxAsksPerMinute ??= g._prefs().maxAsksPerMinute;
+    g._junctionCall = null;
+    g._metMemo = null;
+    if (g._teachRide) g._teachRide = { firstRide: false, metNames: [] };
+    g.revealedNames.clear();
+  });
+}
+
+/**
+ * Do `work` (waiting for the city) without painting the screen, on a machine that draws in software. The city arrives a piece
+ * or two per frame, and there a frame of it takes seconds: the wait at the start of a ride was over 200 s, and is 26 s like
+ * this (2026-12-26). Only draws to the canvas are left out: what the game draws for itself (shadows, textures) is made as
+ * always, and the whole picture is drawn once more before this returns. With a graphics card nothing changes.
+ */
+export async function withoutPainting<T>(page: Page, work: () => Promise<T>): Promise<T> {
+  await page.evaluate(() => {
+    const w = window as any;
+    if (w.__unpainted === undefined) {
+      const P = WebGL2RenderingContext.prototype as any, offScreen = new WeakSet<object>(), bind = P.bindFramebuffer;
+      const probe = document.createElement('canvas').getContext('webgl2'), info = probe?.getExtension('WEBGL_debug_renderer_info');
+      const software = !!info && /swiftshader|llvmpipe|software/i.test(String(probe!.getParameter(info.UNMASKED_RENDERER_WEBGL)));
+      probe?.getExtension('WEBGL_lose_context')?.loseContext();
+      w.__unpainted = 0;
+      if (software && !w.__noDraw) {
+        const live = w.canalRecallGame?.vectorMap?.host?.renderer?.getContext?.();
+        if (live?.getParameter(live.FRAMEBUFFER_BINDING)) offScreen.add(live);
+        P.bindFramebuffer = function (target: number, buffer: unknown) {
+          if (target !== this.READ_FRAMEBUFFER) { if (buffer) offScreen.add(this); else offScreen.delete(this); }
+          return bind.call(this, target, buffer);
+        };
+        for (const name of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements']) {
+          const draw = P[name];
+          P[name] = function (...args: unknown[]) { if (!w.__unpainted || offScreen.has(this)) return draw.apply(this, args); };
+        }
+      }
+    }
+    w.__unpainted++;
+  });
+  try { return await work(); } finally {
+    await page.evaluate(() => { const w = window as any; if (--w.__unpainted === 0) w.canalRecallGame?.vectorMap?.host?.redraw?.(); }).catch(() => {});
+  }
+}
+
+/** Wait until nothing the camera sees is still loading (engine/settle.ts). */
+export async function waitForCity(page: Page, timeoutMs = 240_000): Promise<void> {
+  await withoutPainting(page, () => expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork().join(', ')),
+    { timeout: timeoutMs, intervals: [500], message: 'still loading' }).toBe(''));
 }
 
 /**
@@ -138,6 +204,9 @@ export async function openRoute(page: Page, options: OpenRouteOptions = {}): Pro
  * `worldSettled()` (engine/ownWorldView.ts) until two polls in a row agree. Returns the last status; warns on timeout.
  */
 export async function settleWorld(page: Page, where = 'settle', timeoutMs = 90_000): Promise<unknown> {
+  return withoutPainting(page, () => settleTiers(page, where, timeoutMs));
+}
+async function settleTiers(page: Page, where: string, timeoutMs: number): Promise<unknown> {
   let previous = '', stable = 0, last: unknown = null;
   const start = Date.now();
   while (Date.now() - start < timeoutMs) {
@@ -167,6 +236,9 @@ export type ShotWorld = { settled: boolean; pending: string[]; buildings: number
  * can record it and refuse the frame (ShotWorld.settled false) instead of publishing a half-loaded world.
  */
 export async function settleForShot(page: Page, where = 'shot', timeoutMs = 120_000): Promise<ShotWorld> {
+  return withoutPainting(page, () => settleShot(page, where, timeoutMs));
+}
+async function settleShot(page: Page, where: string, timeoutMs: number): Promise<ShotWorld> {
   const start = Date.now();
   const tiers = await settleWorld(page, where, timeoutMs);
   let previous = '', stable = 0, polls = 0;
@@ -235,4 +307,22 @@ export async function finishKeycapCentre(page: Page, id: string): Promise<{ x: n
     const b = (g._finishButtonBounds as Array<{ x: number; y: number; w: number; h: number; id: string }> | undefined)?.find(bounds => bounds.id === want);
     return b ? { x: rect.left + (b.x + b.w / 2) * kx, y: rect.top + (b.y + b.h / 2) * ky, w: b.w * kx, h: b.h * ky } : null;
   }, id);
+}
+
+/**
+ * `window.__houseChunks()`: every drawn piece of the city as [key, { mesh, ranges, source, lift, hidden }]. Meshed in the page
+ * (`tb.chunks`: `near:`, `coarse:` and so on), or a ready-made far shell from the compiled world (`tb.bakedEntries`, here
+ * `baked:<cell>`), which on a computer stands in for the `coarse:` pieces. A ready-made cell stands at its own origin, so
+ * `mesh` is what its buildings are measured from: the group it hangs in.
+ */
+export async function installHouseChunks(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    (window as any).__houseChunks = () => {
+      const tb = (window as any).canalRecallGame.vectorMap._threeBuildings, hidden = (m: any) => m?.geometry.getAttribute('hidden');
+      return [
+        ...[...tb.chunks].map(([key, c]: [string, any]) => [key, { mesh: c.mesh, ranges: c.ranges, source: c.source, lift: c.lift, hidden: hidden(c.mesh) }]),
+        ...[...tb.bakedEntries].map(([key, e]: [string, any]) => [`baked:${key}`, { mesh: e.mesh?.parent, ranges: e.ranges, source: tb.bakedSources.get(key) ?? [], lift: e, hidden: hidden(e.mesh) }]),
+      ];
+    };
+  });
 }

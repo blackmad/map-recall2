@@ -78,9 +78,14 @@ export function annexHostOf(feature: LinkFeature, others: readonly LinkFeature[]
     if (!(h >= own + ANNEX_LINK.tallerM) || Number(o.properties.minHeight) > 0.5) continue;
     const r = outerRing(o.geometry);
     if (!r) continue;
-    const theirs = local(r);
-    if (theirs.every(([x]) => x < x0 - pad) || theirs.every(([x]) => x > x1 + pad) || theirs.every(([, y]) => y < y0 - pad) || theirs.every(([, y]) => y > y1 + pad)) continue;
-    const m = sharedWallM(mine, theirs);
+    // Nearly every pair ends here, so its box is measured without copying the ring (it was 0.8 GB of a phone's first 20 s).
+    let u0 = Infinity, v0 = Infinity, u1 = -Infinity, v1 = -Infinity;
+    for (let i = 0; i + 1 < r.length; i++) {
+      const x = (r[i][0] - origin.lng) * kx, y = (r[i][1] - origin.lat) * M_PER_DEG_LAT;
+      if (x < u0) u0 = x; if (x > u1) u1 = x; if (y < v0) v0 = y; if (y > v1) v1 = y;
+    }
+    if (u1 < x0 - pad || u0 > x1 + pad || v1 < y0 - pad || v0 > y1 + pad) continue;
+    const m = sharedWallM(mine, local(r));
     if (m >= ANNEX_LINK.minContactM && (!best || m > best.m)) best = { id: String(o.properties.id), m };
   }
   return best?.id ?? null;

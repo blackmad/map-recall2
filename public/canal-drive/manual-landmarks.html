@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amsterdam landmark models</title>
+<title>Landmarks · Ride Amsterdam</title>
 <style>
   :root{--bg:#ebe7dd;--ink:#303b43;--mut:#6d6a63;--line:#d4cfc3;--card:#f7f4ec;--link:#2f5d8a}
   *{box-sizing:border-box}
@@ -27,18 +27,24 @@
   select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:5px;padding:5px 8px}
   a{color:var(--link);text-underline-offset:3px}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool main{padding:18px var(--tool-side) 48px;max-width:1280px;margin:0 auto;box-sizing:border-box}
+</style>
 </head>
 <body>
-<header>
-  <h1>Amsterdam landmark models</h1>
-  <p><a href="whats-new.html"><strong>What's new</strong></a> &middot; <a href="landmark-queue.html">Building queue</a> &middot; <a href="manual-ordinary-buildings.html">Ordinary building models</a> &middot; <a href="street-surveys.html">Street surveys</a> &middot; <a href="park-landscape.html">Park views</a> &middot; <a href="tree-models.html">Tree models</a> &middot; <a href="model-reuse-review.html">Reusable model review</a></p>
-  <p>The curated landmark list, read live from <code>SIGNATURE_MODELS</code> — the surveyed 3D Warehouse batch and the original flat-colour reconstructions. Only these become destinations, cards and quiz items. Large one-off buildings are under <a href="manual-ordinary-buildings.html">Ordinary building models</a>; repetitive canal-house and block-face work under <a href="street-surveys.html">Street surveys</a>. Drag to orbit &middot; scroll to zoom. Screenshot contract: <code>window.review</code>.</p>
-  <div class="sort-controls"><label for="model-sort">Sort models</label><select id="model-sort">
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head">
+  <h1>Landmarks</h1>
+  <p class="tool-lede">The famous buildings of the city, each modelled by hand. These are the ones a ride can send you to. Drag a model to turn it, scroll or pinch to come closer.</p>
+  <div class="sort-controls"><label for="model-sort">Sort</label><select id="model-sort">
     <option value="default">Catalogue order</option><option value="newest" selected>Newest updated</option>
     <option value="oldest">Oldest updated</option><option value="name">Name</option>
   </select><span id="date-status" role="status"></span></div>
 </header>
-<main></main>
+<main class="tool-main"></main>
 <script src="./js/feedback/browser.js"></script>
 <script src="./js/three.bundle.js"></script>
 <script src="./js/signature-placement.bundle.js"></script>
@@ -192,11 +198,20 @@ function build(spec) {
     frame(entry);
   }, { passive: false });
 
+}
+
+// Called for a card that comes near the screen (js/tool-page.bundle.js, src/canalRecall/toolPages/nearView.ts).
+function load(entry) {
+  const { spec, scene, view } = entry;
+  if (entry.failed) return;
+  entry.wanted = true;
   const modelUrl = new URL(spec.modelUrl, location.href);
   const version = window.CanalRecallSignatureLandmarks.MODEL_ASSET_VERSIONS?.[spec.id];
   if (version) modelUrl.searchParams.set('asset', version);
   loader.load(modelUrl.href, (gltf) => {
     const model = gltf.scene;
+    if (!entry.wanted || entry.model) { release(model); return; }
+    entry.model = model;
     // The ride paints windows on a large recipe's unphotographed walls (`windowGrid`); so does this page (feedback 13fa7f).
     window.CanalRecallSignatureLandmarks?.applyWindowGrids?.(model);
     scene.add(model);
@@ -208,15 +223,15 @@ function build(spec) {
     const halfVerticalFov = entry.camera.fov * Math.PI / 360;
     const aspect = Math.max(1, view.clientWidth) / Math.max(1, view.clientHeight);
     const halfFov = Math.min(halfVerticalFov, Math.atan(Math.tan(halfVerticalFov) * aspect));
-    entry.distance = Math.max(size.length() * .5 / Math.sin(halfFov) * 1.05, 1);
-    entry.camera.near = Math.max(entry.distance / 1000, 0.05);
-    entry.camera.far = entry.distance * 50;
+    // A card that comes back keeps the distance it was left at.
+    if (!entry.seen) entry.distance = Math.max(size.length() * .5 / Math.sin(halfFov) * 1.05, 1);
+    if (!entry.seen) { entry.camera.near = Math.max(entry.distance / 1000, 0.05); entry.camera.far = entry.distance * 50; }
     entry.camera.updateProjectionMatrix();
     entry.ready = true;
     frame(entry);
-    window.review.loaded.push(spec.id);
-    settle();
+    if (!entry.seen) { entry.seen = true; window.review.loaded.push(spec.id); settle(); }
   }, undefined, (error) => {
+    entry.failed = true;
     const box = document.createElement('div');
     box.className = 'error';
     box.innerHTML = `Model not available<br><small></small>`;
@@ -225,6 +240,27 @@ function build(spec) {
     window.review.errors.push({ id: spec.id, error: String(error && error.message || error) });
     settle();
   });
+}
+
+function release(model) {
+  model.traverse(part => {
+    part.geometry?.dispose();
+    for (const material of [part.material].flat()) if (material) {
+      for (const value of Object.values(material)) if (value?.isTexture) value.dispose();
+      material.dispose();
+    }
+  });
+}
+
+// Far behind the reader: the model and its picture go, the card keeps its place.
+function drop(entry) {
+  entry.wanted = false;
+  entry.ready = false;
+  entry.canvas.width = entry.canvas.height = 1;
+  if (!entry.model) return;
+  entry.scene.remove(entry.model);
+  release(entry.model);
+  entry.model = null;
 }
 
 for (const spec of MODELS) build(spec);
@@ -245,7 +281,9 @@ fetch('./models/model-dates.json').then(response => {
     } else entry.updated.textContent = 'Model update date unavailable';
   }
   sortModels();
-}).catch(() => { document.querySelector('#date-status').textContent = 'Update dates unavailable'; });
+}).catch(() => { document.querySelector('#date-status').textContent = 'Update dates unavailable'; })
+  // Once the dates have set the order, so the first cards on screen load first.
+  .finally(() => window.CanalNearView(entries, load, drop));
 
 let resizeTimer = 0;
 addEventListener('resize', () => {

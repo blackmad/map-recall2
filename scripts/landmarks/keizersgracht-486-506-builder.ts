@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, windowKinds} from './canal-monument-row-kit';
 import {crest, garland, leaf} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -55,7 +55,7 @@ export function buildKeizersgracht486506(_w: number, _d: number, b: BuildingTool
     const u = photoGrid(-0.1, 0.25), d = photoGrid(-0.1, -0.5), x = u.s(2.68), w502 = [u.p(4.0, 5.85), u.p(7.1, 9.0)] as [number, number][];
     houses.push({k: 2, tag: 'w01-44', at: line([-0.71, -8.87], [-4.41, -12.39]), wall: C.black, pui: [3.7, C.dark],
       wins: [...cells(u.ss(1.1, 4.2), 0.72, w502, SASH(2, 4, {bar: 0.03})), ...cells([x], 1.35, w502, SASH(4, 4, {bar: 0.03})),
-        at(d.s(1.3), 0.95, d.p(0.62, 3.6), DOOR(1.6)), at(d.s(3.6), 2.95, d.p(1.0, 3.6), SHOP(4))],
+        at(d.s(1.3), 0.95, d.p(0.62, 3.6), DOOR(1.6)), retailBay(d.s(3.6), 2.95, d.p(1.0, 3.6), {signs: {}})],
       shell: {ridge: 14.4, rear: 11},
       gable: {axis: x, neckHalf: 0.5, shoulderY: 10.95, footY: 10.6, clawTopY: 11, corniceY: 14, corniceH: 0.2, corniceHalf: 0.6, apexY: 15, crown: 'triangle', hoist: 13.0,
         step: {steps: [[2.5, 10.95], [2.0, 12.0], [1.5, 13.1], [1.0, 14.15], [0.48, 14.95]], lights: [{s: x, w: 0.72, y: [10.85, 12.15]}]}},
@@ -76,7 +76,7 @@ export function buildKeizersgracht486506(_w: number, _d: number, b: BuildingTool
     houses.push({k: 3, tag: 'w01-44', at: line([-4.41, -12.39], [-10.38, -18.09]), wall: C.pale, pui: [5.35, C.frame],
       wins: [...cells(cols, 1.4, [u.p(5.75, 7.45), u.p(8.55, 9.7)], SASH(1, 2)),
         at(1.45, 1.3, d.p(3.95, 5.2), SHOP(2)), at(5.05, 5.5, d.p(3.95, 5.2), SHOP(9)), at(1.45, 1.2, d.p(3.3, 3.82), SHOP(1)), at(4.0, 3.45, d.p(3.3, 3.82), SHOP(1)), at(6.75, 1.6, d.p(3.3, 3.82), SHOP(1)),
-        at(1.45, 0.95, d.p(0.62, 2.95), DOOR()), at(3.85, 3.3, d.p(1.1, 2.95), SHOP(1)), at(6.42, 0.9, d.p(0.65, 2.95), DOOR())],
+        at(1.45, 0.95, d.p(0.62, 2.95), DOOR()), retailBay(3.85, 3.3, d.p(1.1, 2.95), {signs: {main: {y0: 4.9, y1: 5.3, outM: 0.16}}}), at(6.42, 0.9, d.p(0.65, 2.95), DOOR())],
       shell: {ridge: 13.8, eaves: 11.0, run: 1.1, rear: 9}, cornice: {y: [10.35, 10.65, 11.0], proj: 0.4, colour: C.pale},
       extra: (t, F) => {
         slab(t, F.f, 6.42, 0.3, 0.82, 1.85, 0.05, C.door, -0.1);

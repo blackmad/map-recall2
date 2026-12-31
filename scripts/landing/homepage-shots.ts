@@ -22,7 +22,7 @@ const VIEWS: Record<string, View> = {
   'hero-desktop': { at: [52.36464, 4.89589, 180], device: 'desktop', cam: 'fps', query: 'fpsEye=2.6', width: 1440 },
   'hero-phone': { at: [52.36464, 4.89589, 180], device: 'phone', cam: 'fps', query: 'fpsEye=2.6', width: 780 },
   shops: { at: [52.38331, 4.88602, 130], device: 'desktop', cam: 'fps', width: 1200 },
-  landmark: { at: [52.36110, 4.88660, 219], device: 'desktop', cam: 'fps', width: 1200 },
+  landmark: { at: [52.36092, 4.88644, 219], device: 'desktop', cam: 'fps', width: 1200 },
 };
 /** Pictures cut from the film at a moment in the ride: the question once it is up, the boat because it must be under way. */
 const FROM_FILM: Record<string, { shot: string; after: RegExp; seconds: number; width: number }> = {
@@ -53,7 +53,7 @@ for (const name of names) {
   const site = await serveSite(ROOT), pose = checkedPose(name, ...view.at, view.cam);
   let ride: Ride | null = null;
   try {
-    ride = await Ride.open(browser, { site, device: view.device, cam: view.cam, query: view.query ?? '', hud: false, boat: false, timeoutMs: 420_000 }, pose);
+    ride = await Ride.open(browser, { site, device: view.device, cam: view.cam, query: view.query ?? '', hud: false, tap: null, boat: false, timeoutMs: 420_000 }, pose);
     const shot = await ride.shoot(pose);
     if (shot.problems.length) { console.error(`${name}: not saved, ${shot.problems.join('; ')}`); failed = true; continue; }
     await save(name, shot.image, view.width);

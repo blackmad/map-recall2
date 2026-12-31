@@ -1,0 +1,161 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringkerk",
+ "pand": "0363100012098124",
+ "brief": "scripts/landmarks/weteringkerk-brief.md",
+ "signature": [
+  "wk-fins",
+  "wk-bell",
+  "wk-blocks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-275",
+   "bearing": 275,
+   "lengthM": 23.3,
+   "centre": [
+    4.896734,
+    52.3391865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 10.4,
+   "centre": [
+    4.896797,
+    52.3390785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-95",
+   "bearing": 95,
+   "lengthM": 10.4,
+   "centre": [
+    4.8970825,
+    52.3392295
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 10.3,
+   "centre": [
+    4.8969685,
+    52.3393105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-184",
+   "bearing": 184,
+   "lengthM": 9.8,
+   "centre": [
+    4.8969475,
+    52.339101
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-94",
+   "bearing": 94,
+   "lengthM": 9.7,
+   "centre": [
+    4.897024,
+    52.3391415
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_11-01-54_00304",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "wk-fins",
+     "kind": "tower",
+     "where": "pairs of tall brick wall ends that stand up at the four corners of the hall",
+     "approxSizeM": [
+      0.5,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002408_pano_0003_000027",
+     "how": "Corners of the hall"
+    },
+    {
+     "id": "wk-bell",
+     "kind": "other",
+     "where": "bell hanging in an open ring above the north-east corner",
+     "approxSizeM": [
+      10.3,
+      10.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002408_pano_0003_000027",
+     "how": "North-east corner"
+    },
+    {
+     "id": "wk-blocks",
+     "kind": "window-shape",
+     "where": "wide windows of glass blocks under a concrete band",
+     "approxSizeM": [
+      5,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002408_pano_0003_000027",
+     "how": "Hall"
+    }
+   ]
+  },
+  {
+   "tag": "w07-4",
+   "bearing": 4,
+   "lengthM": 9.7,
+   "centre": [
+    4.896818,
+    52.339288
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

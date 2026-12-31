@@ -1,0 +1,37 @@
+{
+ "id": "herengracht-353-355",
+ "name": "Herengracht 353-355",
+ "heightMetres": 17.1,
+ "galleryView": {
+  "yawDeg": -86,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012171893 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012171893 Herengracht 355; 0363100012176602 Herengracht 353-355",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#695750",
+  "bronze": "#3f3d3c",
+  "stucco": "#c3c1b6",
+  "pink": "#7e8384"
+ },
+ "attribution": {
+  "title": "Herengracht 353-355",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  186,
+  6,
+  97
+ ]
+}

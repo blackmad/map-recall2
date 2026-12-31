@@ -137,3 +137,34 @@ test('grouped ahead against the previewed plan, the call that plans regroups no 
   drain(sliced);
   assert.deepEqual(snap(sliced), snap(one));
 });
+
+test('hurryAtlas lease expires once settle polling stops, restoring sliced detail regroups during rides', async () => {
+  const { uploadCoordinator, resetUploadCoordinatorForTests, UploadCoordinator } = await import('./uploadCoordinator.js');
+  const coord = new UploadCoordinator({ enabled: true });
+  coord.beginFrame(false); // uncovered active ride frame
+  resetUploadCoordinatorForTests(coord);
+  const realNow = performance.now.bind(performance);
+  let clock = 10_000;
+  performance.now = () => clock;
+  try {
+    const tb = fresh(true, new Set());
+    tb.setFeatures(joinSegments(bands(0, 6)));
+    drain(tb);
+    // Simulate a distant pending tile outside SETTLE_FACADE_RING_M while settleChecks polls hurryAtlas().
+    tb.pending.push('coarse:far', () => {});
+    tb.hurryAtlas();
+    assert.equal(tb.hurriedNow(), true, 'hurried while settle hold polls');
+
+    // Once the start hold lifts, hurryAtlas() stops being polled even though the far tile is still pending.
+    clock += 350;
+    assert.equal(uploadCoordinator().hurried(), false);
+    assert.equal(tb.hurriedNow(), false, 'lease expires so active riding is not stuck hurried');
+
+    tb.setDetailCentre(...ll(0, 0));
+    assert.ok(tb.regroupJob, 'detail-regroup runs sliced across frames instead of synchronously');
+    drain(tb);
+  } finally {
+    performance.now = realNow;
+    resetUploadCoordinatorForTests();
+  }
+});

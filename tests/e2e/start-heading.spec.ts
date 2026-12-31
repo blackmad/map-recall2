@@ -109,6 +109,8 @@ for (const ride of rides) {
       return {
         routeHead: route.slice(0, 8).map(p => [Math.round(p.x - x), Math.round(p.y - y)]), roadDeg: Math.round(roadAngle * 180 / Math.PI),
         routePoints: route.length, firstLeg, headingAlongRoad: along(angle), expectedAngle, angle, legBearing, cameraForward,
+        // A phone's view from above looks up to 45 degrees aside of the way ahead (engine/aboveView.ts).
+        aside: game.camera.turnsItself ? game.vectorMap.aboveOffDeg as number : 0,
         bearing: gameBearing == null ? null : ((gameBearing % 360) + 360) % 360, wanted,
       };
     });
@@ -131,11 +133,12 @@ for (const ride of rides) {
     }
     // 3. The chase camera faces the same way (it is reset behind the vehicle at spawn), and once
     // the intro has eased around it sits behind the heading on the map too.
-    expect(offDeg(result.cameraForward, result.legBearing!), `camera forward vs first leg: ${JSON.stringify(result)}`).toBeLessThanOrEqual(LEG_TOLERANCE_DEG);
+    expect(Math.abs(result.aside), 'how far aside a phone looks').toBeLessThan(46);
+    expect(offDeg(result.cameraForward - result.aside * Math.PI / 180, result.legBearing!), `camera forward vs first leg: ${JSON.stringify(result)}`).toBeLessThanOrEqual(LEG_TOLERANCE_DEG);
     if (result.bearing != null) {
       await expect.poll(async () => {
         const now = await measure();
-        return Math.abs(((now.bearing! - now.wanted + 540) % 360) - 180);
+        return Math.abs(((now.bearing! - now.aside - now.wanted + 900) % 360) - 180);
       }, { timeout: 20_000, message: 'camera settles behind the heading' }).toBeLessThan(25);
     }
   });

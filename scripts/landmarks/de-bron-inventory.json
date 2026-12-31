@@ -1,0 +1,266 @@
+{
+ "schemaVersion": 1,
+ "id": "de-bron",
+ "pand": "0363100012098251",
+ "brief": "scripts/landmarks/de-bron-brief.md",
+ "signature": [
+  "db-tower",
+  "db-windows",
+  "db-front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-316",
+   "bearing": 316,
+   "lengthM": 40.9,
+   "centre": [
+    4.934269,
+    52.350789
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "db-tower",
+     "kind": "tower",
+     "where": "square brick tower with twelve gold clock marks and an open white lantern",
+     "approxSizeM": [
+      4.4,
+      31.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002908_pano_0002_000105",
+     "how": "South-east of the front"
+    },
+    {
+     "id": "db-windows",
+     "kind": "window-shape",
+     "where": "ten tall narrow windows on each side of the nave",
+     "approxSizeM": [
+      0.88,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002908_pano_0002_000105",
+     "how": "Middenweg side"
+    },
+    {
+     "id": "db-front",
+     "kind": "window-shape",
+     "where": "three arched red-brown doors under three small windows, a tall niche and the name De Bron",
+     "approxSizeM": [
+      9.9,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002908_pano_0002_000105",
+     "how": "Front"
+    }
+   ]
+  },
+  {
+   "tag": "w02-46",
+   "bearing": 46,
+   "lengthM": 20.6,
+   "centre": [
+    4.9345885,
+    52.350852
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-226",
+   "bearing": 226,
+   "lengthM": 14.5,
+   "centre": [
+    4.93413,
+    52.3506135
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-225",
+   "bearing": 225,
+   "lengthM": 7.5,
+   "centre": [
+    4.934129,
+    52.350474
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-136",
+   "bearing": 136,
+   "lengthM": 7.2,
+   "centre": [
+    4.9342475,
+    52.3504985
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-140",
+   "bearing": 140,
+   "lengthM": 6.1,
+   "centre": [
+    4.934304,
+    52.3505475
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-142",
+   "bearing": 142,
+   "lengthM": 4.6,
+   "centre": [
+    4.9344065,
+    52.350609
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-143",
+   "bearing": 143,
+   "lengthM": 4.6,
+   "centre": [
+    4.9344535,
+    52.3506375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-142",
+   "bearing": 142,
+   "lengthM": 4.5,
+   "centre": [
+    4.934359,
+    52.3505805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-142",
+   "bearing": 142,
+   "lengthM": 4.5,
+   "centre": [
+    4.934501,
+    52.3506655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-142",
+   "bearing": 142,
+   "lengthM": 4.5,
+   "centre": [
+    4.934548,
+    52.3506945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-316",
+   "bearing": 316,
+   "lengthM": 4.4,
+   "centre": [
+    4.934114,
+    52.350545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-137",
+   "bearing": 137,
+   "lengthM": 4.3,
+   "centre": [
+    4.93466,
+    52.3507335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-135",
+   "bearing": 135,
+   "lengthM": 4.1,
+   "centre": [
+    4.93459,
+    52.350723
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

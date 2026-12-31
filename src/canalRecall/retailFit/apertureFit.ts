@@ -56,6 +56,8 @@ export function chooseApertureSign(
   if (h >= 2.4 && op.widthM >= 1.8) {
     return { kind: 'interior-hung', text, ink, bg, vM: Math.min(h - 0.30, h * 0.88), depthM: -0.15 };
   }
+  // Bars across the glass would cut the letters: the name goes on a board before them, at the head of the window.
+  if (op.barOutM && op.widthM >= 1.2 && h >= 1.2) return { kind: 'interior-hung', text, ink, bg, vM: h - 0.24, depthM: 0 };
   return { kind: 'glass-letters', text, ink, vM: h * 0.68, heightM: Math.min(0.28, op.widthM * 0.14) };
 }
 
@@ -206,8 +208,29 @@ export function buildApertureGeometry(
     else idx.push(baseVert, baseVert + 1, baseVert + 2, baseVert, baseVert + 2, baseVert + 3);
   };
 
+  /** The four thin sides of a name board that hangs `outM` before the glass, so no light shows behind it from below. */
+  const pushSides = (op: ShopAperture, u0: number, u1: number, v0: number, v1: number, outM: number, hex: string) => {
+    const [bx, by, bz] = op.base, [nx, nz] = op.n, [tx, tz] = op.t, rgb = parseHexRgb(hex);
+    const at = (u: number, v: number, d: number) => [bx + tx * u + nx * d, by + v, bz + tz * u + nz * d];
+    const side = (a: [number, number], b: [number, number], n: [number, number, number], ao: number) => {
+      const k = pos.length / 3, q = [at(a[0], a[1], 0), at(b[0], b[1], 0), at(b[0], b[1], outM), at(a[0], a[1], outM)];
+      for (const p of q) { pos.push(...p as [number, number, number]); nrm.push(...n); uv.push(0.5, 0.5); lay.push(FLAT_LAYER); tnt.push(...rgb, ao); acc.push(255, 255, 255, 255); }
+      const e = [0, 1, 2].map(i => q[1][i] - q[0][i]), f = [0, 1, 2].map(i => q[2][i] - q[0][i]);
+      const facing = (e[1] * f[2] - e[2] * f[1]) * n[0] + (e[2] * f[0] - e[0] * f[2]) * n[1] + (e[0] * f[1] - e[1] * f[0]) * n[2];
+      idx.push(...(facing > 0 ? [k, k + 1, k + 2, k, k + 2, k + 3] : [k, k + 2, k + 1, k, k + 3, k + 2]));
+    };
+    side([u0, v0], [u1, v0], [0, -1, 0], 200); side([u0, v1], [u1, v1], [0, 1, 0], 255);
+    side([u0, v0], [u0, v1], [-tx, 0, -tz], 235); side([u1, v0], [u1, v1], [tx, 0, tz], 235);
+  };
+
   for (const item of items) {
     const { op } = item;
+    // Boards and letters hang before the model's own glazing bars (barsInFront.ts), else on the glass.
+    const boardOutM = op.barOutM ? op.barOutM + 0.02 : insetM + 0.008, letterOutM = boardOutM + 0.006;
+    const pushBoard = (u0: number, u1: number, v0: number, v1: number, hex: string) => {
+      pushQuad(op, u0, u1, v0, v1, boardOutM, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(hex), [255, 255, 255], 255);
+      if (op.barOutM) pushSides(op, u0, u1, v0, v1, boardOutM, hex);
+    };
     const poly = apertureOutline2D(op, op.head === 'flat' ? 1 : 8);
     if (poly.length < 3) continue;
 
@@ -258,7 +281,7 @@ export function buildApertureGeometry(
     // Aperture-safe signage (tympanum, glass-letters, or interior-hung) using the shared lettering/logo cells
     // The chain's board in the top of the pane, across the whole pane (every pane of the run, so it reads as one front).
     const band = item.chainBand && op.head === 'flat' ? { ...item.chainBand, heightM: Math.min(item.chainBand.heightM, h * 0.25) } : undefined;
-    if (band) pushQuad(op, -hw, hw, h - band.heightM, h, insetM + 0.008, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(band.hex), [255, 255, 255], 255);
+    if (band) pushBoard(-hw, hw, h - band.heightM, h, band.hex);
 
     if (letterLayer !== undefined && item.sign) {
       const chosen = chooseApertureSign(op, item.sign);
@@ -270,8 +293,7 @@ export function buildApertureGeometry(
         const logo = item.template ? logoFor(item.template as RetailTemplate) : null;
         const maxW = Math.max(0.4, op.widthM - 0.36);
         const bgHex = choice.kind === 'glass-letters' ? '#242628' : choice.bg;
-        const outM = insetM + 0.014;
-        const bandOutM = insetM + 0.008;
+        const outM = letterOutM;
 
         if (logo && logo.aspect >= 1.4) {
           // Wide horizontal chain logo (HEMA, Dirk, Jumbo, Action, Bruna, Kruidvat, ...): logo alone on a clean fascia band.
@@ -280,7 +302,7 @@ export function buildApertureGeometry(
           if (choice.kind !== 'glass-letters') {
             const bandH = Math.min(0.48, logoH + 0.14);
             const bandW = Math.min(op.widthM - 0.16, Math.max(logoW + 0.3, op.widthM * 0.86));
-            pushQuad(op, -bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bandOutM, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(bgHex), [255, 255, 255], 255);
+            pushBoard(-bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bgHex);
           }
           pushQuad(op, -logoW / 2, logoW / 2, choice.vM - logoH / 2, choice.vM + logoH / 2, outM, letterLayer + logo.page, logo.rect, parseHexRgb(logoTint(bgHex)), [255, 255, 255], 255);
         } else if (layout.quads.length && layout.width > 0) {
@@ -298,7 +320,7 @@ export function buildApertureGeometry(
             if (choice.kind !== 'glass-letters') {
               const bandH = Math.min(0.48, Math.max(logoH, letterH) + 0.14);
               const bandW = Math.min(op.widthM - 0.16, Math.max(totalW + 0.3, op.widthM * 0.86));
-              pushQuad(op, -bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bandOutM, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(bgHex), [255, 255, 255], 255);
+              pushBoard(-bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bgHex);
             }
             const leftEdge = -totalW / 2;
             if (showCompactLogo && logo) {
@@ -313,14 +335,14 @@ export function buildApertureGeometry(
                 op,
                 uStart + q.a0 * letterH, uStart + q.a1 * letterH,
                 choice.vM - letterH / 2, choice.vM + letterH / 2,
-                outM, letterLayer, q.rect, tintRgb, accRgb, 255,
+                outM, letterLayer + q.page, q.rect, tintRgb, accRgb, 255,
               );
             }
           } else if (showCompactLogo && logo) {
             const bandH = Math.min(0.62, logoH + 0.16);
             const bandW = Math.min(op.widthM - 0.16, Math.max(logoW + 0.3, op.widthM * 0.86));
             if (choice.kind !== 'glass-letters') {
-              pushQuad(op, -bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bandOutM, FLAT_LAYER, [0, 0, 1, 1], parseHexRgb(bgHex), [255, 255, 255], 255);
+              pushBoard(-bandW / 2, bandW / 2, choice.vM - bandH / 2, choice.vM + bandH / 2, bgHex);
             }
             pushQuad(op, -logoW / 2, logoW / 2, choice.vM - logoH / 2, choice.vM + logoH / 2, outM, letterLayer + logo.page, logo.rect, parseHexRgb(logoTint(bgHex)), [255, 255, 255], 255);
           }

@@ -189,10 +189,10 @@ export function gableFace(b: BuildingTools, f: Frame, outline: V2[], thick: numb
     poly(b, f, 0, 0, lightOutline(vis, 0.015), 0.05, l.glass ?? 'glass', z - 0.05);
     if (l.ring) poly(b, f, 0, 0, lightOutline(vis, l.ring.w), 0.09, l.ring.c, out - 0.05, [lightOutline(vis)]);
     if (l.shared) continue;
-    const e = 0.075, inner = lightOutline(vis, -e);
+    const e = 0.075, inner = lightOutline(vis, -e), bar = (l.cols ?? 1) * (l.rows ?? 1) >= 6 ? 0.03 : 0.045; // six small panes or more have thin bars
     poly(b, f, 0, 0, lightOutline(vis, 0.01), 0.1, fc, z - 0.01, [inner]);
-    for (let k = 1; k < (l.cols ?? 1); k++) { const t = l.s - l.w / 2 + l.w * k / l.cols!, r = spanAt(inner, 0, t); if (r) slab(b, f, t, r[0] - 0.01, 0.045, r[1] - r[0] + 0.02, 0.08, fc, z - 0.005); }
-    for (let k = 1; k < (l.rows ?? 1); k++) { const y = y0 + (l.y[1] - y0) * k / l.rows!, r = spanAt(inner, 1, y); if (r) slab(b, f, (r[0] + r[1]) / 2, y - 0.022, r[1] - r[0] + 0.02, 0.045, 0.074, fc, z - 0.005); }
+    for (let k = 1; k < (l.cols ?? 1); k++) { const t = l.s - l.w / 2 + l.w * k / l.cols!, r = spanAt(inner, 0, t); if (r) slab(b, f, t, r[0] - 0.01, bar, r[1] - r[0] + 0.02, 0.08, fc, z - 0.005); }
+    for (let k = 1; k < (l.rows ?? 1); k++) { const y = y0 + (l.y[1] - y0) * k / l.rows!, r = spanAt(inner, 1, y); if (r) slab(b, f, (r[0] + r[1]) / 2, y - (bar === 0.03 ? 0.015 : 0.022), r[1] - r[0] + 0.02, bar, 0.074, fc, z - 0.005); }
     if (l.sill) slab(b, f, l.s, l.y[0] - 0.07, l.w + 0.24, 0.105, 0.2, l.sill, out - 0.08);
   }
 }
@@ -334,3 +334,22 @@ function neckCrown(b: BuildingTools, f: Frame, g: NeckGableSpec, o: GableDress &
  * `top` lies under the sill of the lowest light and is the gable's `footY`; the gable's `thick` is at least `depth`.
  */
 export const gableSeat = (a: V2, b: V2, top: number, depth = 0.45) => ({a, b, top, depth});
+
+/**
+ * Carving over the plain claw pieces of a neckGable, for the houses whose claws are cut stone: a rim of leaves that
+ * roughens the claw's outline, a second row on its face, and a festoon down either side of the neck. `size` scales the leaves.
+ */
+export function carvedClaws(b: BuildingTools, f: Frame, g: NeckGableSpec, o: {size?: number; festoon?: number; col?: Col} = {}) {
+  const z = o.size ?? 1, c = o.col ?? 'stone', h = g.clawTopY - g.shoulderY;
+  for (const side of [-1, 1] as const) {
+    const edge = side < 0 ? g.x0 : g.x1, neck = g.axis + side * g.neckHalf, n = Math.round((h * 3.4 + 3) / z);
+    for (let i = 0; i <= n; i++) {
+      const a = (i + 0.25) / (n + 0.5) * Math.PI / 2, x = edge + (neck - edge) * Math.sin(a), y = g.shoulderY + h * (1 - Math.cos(a));
+      const up = Math.PI / 2 - side * a * 0.55, len = (0.34 + 0.1 * (i % 2)) * z;
+      leaf(b, f, x - side * 0.1 * z, y - 0.2 * z, len, 0.3 * z, up, 0.14 * z, c, 0.06, 0.14);
+      leaf(b, f, x - side * 0.34 * z * Math.sin(a), y - 0.42 * z, len * 0.8, 0.26 * z, up - side * 0.7, 0.1 * z, c, 0.06, 0.08);
+    }
+    const drop = o.festoon ?? Math.min(1.9, h * 0.62);
+    if (drop > 0) garland(b, f, g.axis + side * (g.neckHalf - 0.2), g.clawTopY - 0.1, drop, 0.3, c, 0.06);
+  }
+}

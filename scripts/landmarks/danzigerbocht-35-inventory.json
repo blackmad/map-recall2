@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerbocht-35",
+ "pand": "0363100012077261",
+ "brief": "scripts/landmarks/danzigerbocht-35-brief.md",
+ "signature": [
+  "db35-ribs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-345",
+   "bearing": 345,
+   "lengthM": 60.3,
+   "centre": [
+    4.8752195,
+    52.3974865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-22_06-34-31_01881",
+   "capturedAt": "2024-10-22",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-165",
+   "bearing": 165,
+   "lengthM": 60.3,
+   "centre": [
+    4.8753645,
+    52.397171
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "db35-ribs",
+     "kind": "other",
+     "where": "level ribs of the metal sheet",
+     "approxSizeM": [
+      60,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-09_07-28-34_00440",
+     "how": "shed() level"
+    }
+   ]
+  },
+  {
+   "tag": "w03-75",
+   "bearing": 75,
+   "lengthM": 36.5,
+   "centre": [
+    4.8757185,
+    52.397402
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-255",
+   "bearing": 255,
+   "lengthM": 36.4,
+   "centre": [
+    4.8748655,
+    52.3972555
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00017",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintTopM, footprintsNear, nearPlaneReachM, streetCover, PULL_IN_MIN_FRACTION, type Eye } from './streetVisibility';
+import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintTopM, footprintsNear, outerWalls, nearPlaneReachM, streetCover, PULL_IN_MIN_FRACTION, type Eye } from './streetVisibility';
 import type { LngLat } from '../coveredPassage';
 
 // A local frame in metres around Amsterdam; x east, y north.
@@ -108,4 +108,12 @@ test('coverAheadPoints follows the road the way the bike faces', () => {
   const pts = coverAheadPoints({ rider: ll(0, 0), route: null, road: { lngLat: ll(0, 0), angle: 0 }, riderAngle: Math.PI });
   // World angle 0 is east; the bike faces west (π), so the points go west.
   assert.ok(pts.length > 2 && pts[pts.length - 1][0] < pts[0][0]);
+});
+
+test('outer walls: every side of a footprint on the ground, no courtyards, nothing that hangs in the air', () => {
+  const ring = [[0, 0], [1, 0], [1, 1], [0, 0]], hole = [[0.2, 0.2], [0.3, 0.2], [0.2, 0.2]];
+  const feature = (geometry: unknown, properties: unknown = {}) => ({ geometry, properties }) as any;
+  assert.deepEqual(outerWalls([feature({ type: 'Polygon', coordinates: [ring, hole] })]), [[[0, 0], [1, 0]], [[1, 0], [1, 1]], [[1, 1], [0, 0]]]);
+  assert.equal(outerWalls([feature({ type: 'MultiPolygon', coordinates: [[ring], [ring]] })]).length, 6);
+  assert.equal(outerWalls([feature({ type: 'Polygon', coordinates: [ring] }, { min_height: 4 })]).length, 0);
 });

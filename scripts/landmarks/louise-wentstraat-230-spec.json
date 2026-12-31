@@ -1,0 +1,42 @@
+{
+ "id": "louise-wentstraat-230",
+ "name": "Louise Wentstraat 230",
+ "heightMetres": 26.0,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1992,
+ "surveyedSource": "BAG pand 0363100012165821 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012165821 Louise Wentstraat 230 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#746459",
+  "greyBrick": "#4e4743",
+  "stone": "#b1aea5",
+  "pink": "#c3a59b",
+  "concrete": "#cfccc4",
+  "dark": "#3a4247",
+  "glass": "#4b585e",
+  "white": "#e2e1d9",
+  "ochre": "#b0a04a",
+  "copper": "#b9c0bf",
+  "slate": "#5d5f61",
+  "bronze": "#2c3136",
+  "blue": "#2b2f33",
+  "green": "#9fb0ae"
+ },
+ "attribution": {
+  "title": "Louise Wentstraat 230",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.923681,
+  52.365721
+ ],
+ "belowGroundMetres": -0.95,
+ "belowGroundEvidence": "The quay path along the Singelgracht lies at NAP 0.6 to 0.7 m, half a metre under Louise Wentstraat (1.2 m; national height scan, AHN); the terrace wall runs down to it."
+}

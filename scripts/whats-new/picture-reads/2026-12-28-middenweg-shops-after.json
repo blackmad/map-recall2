@@ -1,0 +1,14 @@
+{
+ "pic": "2026-12-28-middenweg-shops-after",
+ "sha": "1bccaeda5ad75022",
+ "at": "52.354346,4.9295,47",
+ "photo": "2025, 4 m away",
+ "faults": [
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "thin black wire end hanging in front of the facade at the top",
+   "answer": "not a fault: the span wire of a street lamp, cut by the edge of the picture"
+  }
+ ]
+}

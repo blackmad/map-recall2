@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -125,6 +125,71 @@ test('sharp: the files it reads and writes in native code are recorded; another 
 
   const svg = fixture('sharp-svg', { 'svg.mjs': `${lead} await sharp('drawing.svg').png().toBuffer();`, 'drawing.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4"/></svg>' });
   assert.match(classify(svg.run('svg.mjs'), svg.where).reason ?? '', /^sharp reads an SVG file/);
+});
+
+test('@napi-rs/canvas: createCanvas, fonts, Image paths and savePng are recorded; SVG files and remote URLs are refused', () => {
+  const canvasAt = JSON.stringify(fileURLToPath(new URL('../../node_modules/@napi-rs/canvas', import.meta.url)));
+  const lead = `import { createRequire } from 'node:module'; const { createCanvas, GlobalFonts, Image, loadImage } = createRequire(import.meta.url)(${canvasAt});`;
+  const unit = fixture('skia-canvas', {
+    'make.mjs': `${lead}
+      const c = createCanvas(4, 4);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#336699';
+      ctx.fillRect(0, 0, 4, 4);
+      c.savePng('in.png');
+      c.savePng('direct.png');`,
+    'main.mjs': `${lead}
+      GlobalFonts.registerFromPath('fonts/custom.ttf', 'Custom');
+      GlobalFonts.loadFontsFromDir('fonts');
+      const loaded = await loadImage('in.png');
+      const direct = new Image();
+      direct.src = 'direct.png';
+      await direct.decode();
+      const inlineSvg = new Image();
+      inlineSvg.src = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4" fill="#123456"/></svg>');
+      const c = createCanvas(8, 8);
+      const ctx = c.getContext('2d');
+      ctx.drawImage(loaded, 0, 0);
+      ctx.drawImage(direct, 4, 0);
+      ctx.drawImage(inlineSvg, 0, 4);
+      c.savePng('out.png');`,
+    'fonts/custom.ttf': 'not-a-real-font',
+  });
+  assert.equal(spawnSync(process.execPath, ['make.mjs'], { cwd: unit.root, env: { ...process.env, GATE_TRACE_OUT: '', NODE_OPTIONS: '' } }).status, 0);
+  const trace = unit.run('main.mjs');
+  assert.deepEqual([...trace.flags], [], 'skia.*.node is followed, not refused');
+  for (const file of ['fonts/custom.ttf', 'fonts', 'in.png', 'direct.png']) assert.ok(trace.reads.has(unit.at(file)), `read ${file}`);
+  assert.equal(trace.lists.get(unit.at('fonts')), true);
+  assert.ok(trace.writes.has(unit.at('out.png')));
+  // Real place() sets home: homedir() so @napi-rs/canvas's startup ~/Library/Fonts or ~/.fonts scan is ignored.
+  const reading = classify(trace, { ...unit.where, home: homedir() });
+  assert.equal(reading.reason, undefined);
+  for (const input of ['direct.png', 'fonts', 'fonts/custom.ttf', 'in.png']) assert.ok(reading.inputs.includes(input), `input ${input}`);
+  assert.deepEqual(reading.outputs, ['out.png']);
+
+  const svgFile = fixture('skia-svg-file', {
+    'main.mjs': `${lead} const img = new Image(); img.src = 'drawing.svg';`,
+    'drawing.svg': '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><rect width="4" height="4"/></svg>',
+  });
+  assert.match(classify(svgFile.run('main.mjs'), { ...svgFile.where, home: homedir() }).reason ?? '', /^canvas Image reads an SVG file/);
+
+  const extSvg = fixture('skia-svg-href', {
+    'main.mjs': `${lead} const img = new Image(); try { img.src = '<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><image href="other.png" width="4" height="4"/></svg>'; } catch {}`,
+  });
+  assert.equal(classify(extSvg.run('main.mjs'), { ...extSvg.where, home: homedir() }).reason, 'canvas Image renders an SVG that refers to other files');
+
+  const remote = fixture('skia-remote', {
+    'main.mjs': `${lead} const img = new Image(); img.onerror = () => {}; try { img.src = 'https://example.invalid/a.png'; } catch {}`,
+  });
+  assert.match(classify(remote.run('main.mjs'), { ...remote.where, home: homedir() }).reason ?? '', /^network: https:\/\/example\.invalid\/a\.png/);
+
+  const lottie = fixture('skia-lottie', {
+    'main.mjs': `import { createRequire } from 'node:module'; const { LottieAnimation } = createRequire(import.meta.url)(${canvasAt}); try { LottieAnimation.loadFromFile('anim.json'); } catch {}`,
+    'anim.json': '{}',
+  });
+  const lottieTrace = lottie.run('main.mjs');
+  assert.ok(lottieTrace.reads.has(lottie.at('anim.json')));
+  assert.match(classify(lottieTrace, { ...lottie.where, home: homedir() }).reason ?? '', /^canvas LottieAnimation\.loadFromFile/);
 });
 
 test('without GATE_TRACE_OUT the tracer does nothing', () => {

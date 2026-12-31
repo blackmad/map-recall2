@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-790-802",
+ "pand": "0363100012178125",
+ "brief": "scripts/landmarks/keizersgracht-790-802-brief.md",
+ "signature": [
+  "gable-794",
+  "coach-house-802",
+  "gable-790"
+ ],
+ "walls": [
+  {
+   "tag": "w01-253",
+   "bearing": 253,
+   "lengthM": 27.7,
+   "centre": [
+    4.899915,
+    52.363752
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-163",
+   "bearing": 163,
+   "lengthM": 10.6,
+   "centre": [
+    4.9000495,
+    52.363647
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-343",
+   "bearing": 343,
+   "lengthM": 8.2,
+   "centre": [
+    4.8999134,
+    52.363883
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002542_pano_0000_002107",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-794",
+     "kind": "crest",
+     "where": "794: tall gable with hollow sides under a flat lijst, carved oval lights and garland",
+     "approxSizeM": [
+      7.26,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001453",
+     "how": "step gable, ovalLight, lumps"
+    },
+    {
+     "id": "coach-house-802",
+     "kind": "other",
+     "where": "802: coach house with striped piers, two broad arches and a white attic",
+     "approxSizeM": [
+      10.2,
+      7.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001451",
+     "how": "slab, lumps, longBand"
+    },
+    {
+     "id": "gable-790",
+     "kind": "crest",
+     "where": "790: leafy neck gable with two oval lights",
+     "approxSizeM": [
+      5.0,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001454",
+     "how": "scrollNeckGable, clawLeaves"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

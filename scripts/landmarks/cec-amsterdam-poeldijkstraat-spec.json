@@ -1,0 +1,77 @@
+{
+ "id": "cec-amsterdam-poeldijkstraat",
+ "name": "C.E.C. Amsterdam",
+ "heightMetres": 17.92,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1998,
+ "surveyedSource": "BAG pand 0363100012069508 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012069508 C.E.C. Amsterdam (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#a57d58",
+  "dark": "#34373b",
+  "ochre": "#cdb95f",
+  "glass": "#46525a",
+  "bronze": "#7a4f2f",
+  "greyBrick": "#5b534c",
+  "slate": "#5a5a58",
+  "stone": "#c9cbc7",
+  "concrete": "#74787b",
+  "green": "#aebfb9",
+  "red": "#8a5233",
+  "sandstone": "#303236"
+ },
+ "attribution": {
+  "title": "C.E.C. Amsterdam",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "extraSuppressOsmIds": [
+  "w916676791",
+  "tower:NL.IMBAG.Pand.0363100012069508",
+  "passage:NL.IMBAG.Pand.0363100012571511:1"
+ ],
+ "zeroAt": [
+  4.843783,
+  52.350719
+ ],
+ "standoffDecks": [
+  {
+   "bearing": 270,
+   "span": [
+    [
+     3.13,
+     -13.51
+    ],
+    [
+     3.13,
+     -3.92
+    ]
+   ],
+   "reach": 4.2,
+   "lateral": true,
+   "evidence": "The two upper floors of the office Heemstede Veste run over the church on round columns 9 m high; under them the ground is open up to the glass front and the church wall (panoramas TMX7316010203-001691_pano_0001_003345, _003350 and _003355)."
+  },
+  {
+   "bearing": 0,
+   "span": [
+    [
+     -7.71,
+     7.3
+    ],
+    [
+     7.17,
+     7.3
+    ]
+   ],
+   "reach": 2.2,
+   "lateral": true,
+   "evidence": "The two upper floors of the office Heemstede Veste run over the church on round columns 9 m high; under them the ground is open up to the glass front and the church wall (panoramas TMX7316010203-001691_pano_0001_003345, _003350 and _003355)."
+  }
+ ]
+}

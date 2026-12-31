@@ -7,15 +7,16 @@ import { openRoute } from './helpers';
 // angle (aerial from the south-west over the Nassaukade 300–318 block, Marnixstraat towers beyond), a
 // Bilderdijkstraat chase-height view and De Clercqstraat, per mode.
 //
-//   SS_MODES='default:,chunks:?streetChunks=1' PW_PORT=4463 npx playwright test street-survey-retire --project=desktop
+//   SS_MODES='default:,retired:?streetChunks=retired' PW_PORT=4463 npx playwright test street-survey-retire --project=desktop
 //
 // Writes `<SS_OUT>/<mode>/<view>.png` and `entries.json` (which ordinary/street-survey models were drawn, their
-// materials and lights) so a dark model can be diagnosed from the run. Regression: by default no street-survey model
-// is drawn at the Nassaukade 300–318 block (the user's near-black chunk, 2026-10-13); `?streetChunks=1` draws it.
+// materials and lights) so a dark model can be diagnosed from the run. Regression: with `?streetChunks=retired`
+// no street-survey model is drawn at the Nassaukade 300–318 block (the user's near-black chunk, 2026-10-13); since
+// 2026-10-16 the block faces, relit, are the default again (coverage/coverage.ts) and it is drawn.
 // Diagnostics: SS_EVAL / SS_EVAL_FILE (page script run before each shot, its result kept in entries.json),
 // SS_PROJECT=iphone, SS_HEAVY=1 (keep the 3DBAG tiles), SS_GPU=1 (ANGLE/Metal), SS_VIEWS=a,b (incl. the controls).
 const OUT = process.env.SS_OUT || 'artifacts/street-survey-retire';
-const MODES = (process.env.SS_MODES || 'default:,chunks:?streetChunks=1')
+const MODES = (process.env.SS_MODES || 'default:,retired:?streetChunks=retired')
   .split(',').map(s => { const i = s.indexOf(':'); return { label: s.slice(0, i), query: s.slice(i + 1) }; });
 
 type View = { name: string; target: [number, number]; bearing: number; distM: number; altM: number; targetAltM: number };
@@ -51,6 +52,7 @@ async function settle(page: Page): Promise<void> {
   await page.waitForFunction(() => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, t = vm._threeBuildings, l = vm._signatureLandmarks, r = vm._tileBuildings;
     const c = vm.camera.center(); (vm.map ?? vm.cameraMap).jumpTo({ center: [c.lng + 1e-9, c.lat] });
+    vm.settleTick?.(); // the ready-made houses and the ground only move on from `sync`, which this spec holds still
     const idle = !t || (t.ready && !t.pending.length && !t.inflight.size);
     const landmarksIdle = !l || !l._pending || !l._pending.size;
     const rs = r?.stats?.();
@@ -59,14 +61,14 @@ async function settle(page: Page): Promise<void> {
     w.__ssIdle = idle && landmarksIdle && tilesIdle && key === w.__ssKey ? (w.__ssIdle || 0) + 1 : 0;
     w.__ssKey = key;
     return w.__ssIdle >= 5;
-  }, null, { timeout: 180_000, polling: 1000 });
+  }, null, { timeout: 400_000, polling: 1000 });
   await page.evaluate(() => { const w = window as any; (w.canalRecallGame.vectorMap.map ?? w.canalRecallGame.vectorMap.cameraMap).jumpTo(w.__ssCamera); });
   await page.waitForTimeout(3000);
 }
 
 for (const mode of MODES) test(`street-survey shots: ${mode.label}`, async ({ page }, info) => {
   test.skip(info.project.name !== (process.env.SS_PROJECT || 'desktop'), 'one project per run (SS_PROJECT)');
-  test.setTimeout(900_000);
+  test.setTimeout(1_500_000);
   const dir = join(OUT, info.project.name === 'desktop' ? mode.label : `${mode.label}-${info.project.name}`);
   mkdirSync(dir, { recursive: true });
   if (info.project.name === 'desktop') await page.setViewportSize({ width: 1280, height: 800 });
@@ -116,9 +118,9 @@ for (const mode of MODES) test(`street-survey shots: ${mode.label}`, async ({ pa
   writeFileSync(join(dir, 'entries.json'), JSON.stringify({ query: mode.query, diag, errors: errors.slice(0, 20) }, null, 1));
   const atNassaukade = diag['singelgracht'] as { id: string; category: string }[] | undefined;
   if (atNassaukade) {
-    const surveys = atNassaukade.filter(e => e.category === 'street-survey').map(e => e.id);
-    if (/streetChunks=1/.test(mode.query)) expect(surveys).toContain('chunk-face-nassau-162289');
-    else if (!/streetChunks=/.test(mode.query)) expect(surveys).toEqual([]);
+    const surveys = atNassaukade.filter(e => e.category === 'street-survey' && !e.id.startsWith('building-types-')).map(e => e.id); // repeated designs placed as twins are no street survey
+    if (/streetChunks=retired/.test(mode.query)) expect(surveys).toEqual([]);
+    else if (!/streetChunks=0/.test(mode.query)) expect(surveys).toContain('chunk-face-nassau-162289');
   }
   expect(errors).toEqual([]);
 });

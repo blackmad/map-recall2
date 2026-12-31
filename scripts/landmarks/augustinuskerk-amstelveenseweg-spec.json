@@ -1,0 +1,40 @@
+{
+ "id": "augustinuskerk-amstelveenseweg",
+ "name": "Augustinuskerk",
+ "heightMetres": 43.3,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1935,
+ "surveyedSource": "BAG pand 0363100012103534 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012103534 Augustinuskerk (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#594439",
+  "concrete": "#a8a393",
+  "white": "#bdb9aa",
+  "glass": "#3d464e",
+  "slate": "#3b3f45",
+  "red": "#7d3d44",
+  "pink": "#5b5c5d",
+  "bronze": "#5a3220",
+  "ochre": "#4b423d",
+  "gold": "#c9a24a",
+  "dark": "#2a2a2b"
+ },
+ "attribution": {
+  "title": "Augustinuskerk",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.858013,
+  52.322324
+ ],
+ "partyWallBearings": [
+  88.3
+ ]
+}

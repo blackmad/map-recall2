@@ -2,8 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { KitFeet } from './bridgeKit';
-import { JOIN_MAX_M, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutSpikes } from './bridgeFeet';
+import { JOIN_MAX_M, besideBanks, bridgeMouths, drawnPieces, inOpenings, openingRings, quayJoins, shoreBreaks, sidesteps, withoutInside, withoutSpikes } from './bridgeFeet';
 import { LINE_TOL_M, onSurveyEdge } from './deckLine';
+import { axisAt, besideDecks, landedWidths, railInRoad, topTrim } from './decks';
+import type { DeckSurface } from './surface';
 import { cutLandUnderBridges } from './underBridgeWater';
 import type { Vec2 } from './surface';
 
@@ -89,4 +91,90 @@ test('a notch in the survey\'s polygon is not the deck\'s edge, and the water is
   assert.ok(got.left[4] < 4.9 && got.left[4] > 4.7, `${got.left[4]}`);
   assert.equal(got.left[20], 5);
   assert.equal(got.walked!.left, wide);
+});
+
+test('a railing runs straight past the heads of the piers', () => {
+  const n = 81, s = Float64Array.from({ length: n }, (_, i) => i / 2), deck: [number, number] = [0, 40];
+  // The survey's deck is 5 m wide on this side, and runs 0.6 m further out round two pier heads of 1.5 m.
+  const edge = (x: number) => ((x > 12 && x < 13.6) || (x > 26 && x < 27.6) ? 5.6 : 5), width = Float64Array.from(s, x => edge(x) + 0.2);
+  const got = onSurveyEdge({ x: s, y: new Float64Array(n), s, deck }, { left: width, right: width }, (px, py) => Math.abs(py) < edge(px));
+  for (const w of [got.left, got.right]) assert.ok(w.every(v => Math.abs(v - 5) < 0.1), [...w].map(v => v.toFixed(2)).join(' '));
+});
+
+test('on a wide deck whose line wavers the edge is straight on the ground', () => {
+  // The road's line zigzags 5 cm; 22 m out that turns the stations' own directions by half a metre and more.
+  const n = 81, s = Float64Array.from({ length: n }, (_, i) => i / 2), y = Float64Array.from({ length: n }, (_, i) => 0.05 * Math.sin(i / 3)), w = new Float64Array(n).fill(22.2);
+  const p = { x: s, y, s, deck: [0, 40] as [number, number] }, got = onSurveyEdge(p, { left: w, right: w }, (_x, py) => Math.abs(py) < 22);
+  for (let i = 12; i < n - 12; i++) { const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy); assert.ok(Math.abs(y[i] + dx / l * got.left[i] - 22) < 0.2); }
+});
+
+test('of two decks side by side neither has a railing between them', () => {
+  const n = 21, s = Float64Array.from({ length: n }, (_, i) => i), flat = (v: number) => new Float64Array(n).fill(v);
+  const deck = (id: string, y: number, z = 0) => ({ profile: { id, x: s, y: flat(y), s, halfWidth: flat(4), deck: [0, 20], bbox: [0, y - 4, 20, y + 4] }, z: flat(z) }) as unknown as DeckSurface;
+  const beside = besideDecks(deck('a', 0), [deck('a', 0), deck('b', 8.3)]);
+  assert.ok(beside(10, 4) && !beside(10, -4));
+  // Another one passing higher up, and one further off, leave it.
+  assert.ok(!besideDecks(deck('a', 0), [deck('b', 8.3, 3), deck('c', 10)])(10, 4));
+  // The next piece of the same road goes on from its end, not beside it: the railing runs on over the joint.
+  const next = deck('next', 0); (next.profile as { x: Float64Array }).x = Float64Array.from(s, v => v + 20); (next.profile as { bbox: number[] }).bbox = [20, -4, 40, 4];
+  for (const x of [18, 19.5, 20]) assert.ok(!besideDecks(deck('a', 0), [next])(x, 4) && !besideDecks(deck('a', 0), [next])(x, -4));
+});
+
+test('on the way to a declared end no railing stands in the road and no slab shows past it', () => {
+  const n = 41, s = Float64Array.from({ length: n }, (_, i) => i), flat = (v: number) => new Float64Array(n).fill(v);
+  const deck = (landing?: [number, number]) => ({ profile: { x: s, y: flat(0), s, halfWidth: flat(4), deck: [0, 40], ...(landing ? { landing } : {}) }, z: flat(0) }) as unknown as DeckSurface;
+  const wide = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 6), narrow = railInRoad(deck([10, 0]), (_x, y) => Math.abs(y) < 4.2);
+  assert.ok(wide(5, 4) && !wide(30, 4), 'in the landed stretch alone'); assert.ok(!narrow(5, 4), 'beside the road it stays'); assert.ok(!railInRoad(deck(), () => true)(5, 4));
+  const w = { left: flat(4), right: flat(4) }, got = landedWidths(deck([10, 0]), w, (_x, y) => y < 2.1);
+  assert.equal(got.left[5], 2.25); assert.equal(got.right[5], 4); assert.equal(got.left[30], 4); assert.equal(landedWidths(deck(), w, () => false), w);
+  // A pavement on the bridge past an unsurveyed strip keeps the deck under it; a path on the ground there does not.
+  const strip = (_x: number, y: number) => Math.abs(y) < 1.6 || Math.abs(y) > 2.9;
+  assert.equal(landedWidths(deck([10, 0]), w, strip, strip).left[5], 4); assert.equal(landedWidths(deck([10, 0]), w, strip, () => false).left[5], 1.75);
+  assert.equal(landedWidths(deck([10, 0]), w, () => false, () => false).left[5], 4, 'a bridge the survey has no road for keeps its width');
+  // Further in as well where the survey has nothing raised across it; under a raised road the bridge keeps its width.
+  const inner = landedWidths(deck(), w, (_x, y) => Math.abs(y) < 2.1, x => x > 20);
+  assert.equal(inner.left[10], 2.25); assert.equal(inner.right[10], 2.25); assert.equal(inner.left[30], 4);
+});
+
+test('the top of a deck is narrowed only where a wide strip of it lies bare', () => {
+  const w = (l: number, r: number) => ({ left: Float64Array.of(l), right: Float64Array.of(r) }), got = topTrim(w(8.25, 4.75), w(4, 3.5));
+  assert.equal(got.left[0], 4); assert.equal(got.right[0], 4.75);
+});
+
+// The Reguliersgracht at the Keizersgracht (52.363532, 4.89601), ride note 8aaf01b7: the map's way in is 4 m narrower than the opening and starts 1.5 m before the face.
+const wide: KitFeet = { ...feet, open: [[[0.5, 4], [19.5, 4]], [[0.5, -4], [19.5, -4]]] };
+const narrow: Vec2[] = [[-5, 14], [-1, 5.5], [5, 5.5], [5, -5.5], [-1, -5.5], [-5, -14]];
+
+test('the quay runs from where the map turns in straight on to the face, and the head before the opening is water', () => {
+  const mouths = bridgeMouths([wide], [narrow]);
+  assert.equal(mouths.length, 2, 'both corners of the west bank');
+  const north = mouths.find(m => m.bank.flat().some(v => v === 5.5))!;
+  assert.ok(north.bank.some(p => near(p, [-1, 5.5])) && north.bank.some(p => near(p, [0, 4])), JSON.stringify(north.bank));
+  const [a, b] = north.bank;
+  assert.ok(-(b[1] - a[1]) > 0, 'the canal (+x) is on its left');
+  const wet = inOpenings([north.ring]);
+  assert.ok(wet(2, 5) && wet(5, 5.4) && !wet(-1.5, 5) && !wet(2, 3), 'before the opening only');
+  assert.ok(besideBanks([north.bank])(-0.4, 4.9) && !besideBanks([north.bank])(-3, 8));
+});
+
+test('no mouth where the bank meets the face, a street lies on the head, or the bridge has no arches', () => {
+  assert.equal(bridgeMouths([wide], [[[0, 30], [0, 4.1], [5, 4.1], [5, -4.1], [0, -4.1], [0, -30]]]).length, 0);
+  assert.equal(bridgeMouths([wide], [narrow], () => true).length, 0);
+  assert.equal(bridgeMouths([{ ...feet, open: null }], [narrow]).length, 0);
+  assert.equal(bridgeMouths([wide], [narrow], undefined, (_x, y) => y > 5.5).length, 1, 'a landing lies before the north face');
+  assert.equal(bridgeMouths([wide], [[...narrow].reverse()]).length, 0, 'land and water the other way round');
+  assert.equal(bridgeMouths([wide], [[[-5, 14], [0.8, 3.9], [5, 3.9], [5, -3.9], [0.8, -3.9], [-5, -14]]]).length, 0, 'a quay that comes in at a slant');
+  assert.equal(bridgeMouths([wide], [[[-5, 14], [-1, 8], [19, 8], [22, 14]]]).length, 0, 'a wall further off along the whole face');
+});
+
+test('a deck\'s top is cut where it ran out over the water, and keeps the rest', () => {
+  const m = { positions: [0, 0, 1, 4, 0, 1, 4, 4, 1, 0, 4, 1], uvs: [0, 0, 4, 0, 4, 4, 0, 4], indices: [0, 1, 2, 0, 2, 3] };
+  const size = (q: typeof m) => { let s = 0; for (let t = 0; t < q.indices.length; t += 3) { const [a, b, c] = [0, 1, 2].map(k => q.indices[t + k] * 3), P = q.positions; s += ((P[b] - P[a]) * (P[c + 1] - P[a + 1]) - (P[b + 1] - P[a + 1]) * (P[c] - P[a])) / 2; } return s; };
+  for (const ring of [[[1, 1], [3, 1], [3, 3], [1, 3]], [[1, 3], [3, 3], [3, 1], [1, 1]]] as Vec2[][]) {
+    const cut = withoutInside(m, [ring]);
+    assert.ok(Math.abs(size(cut) - 12) < 1e-9, `${size(cut)} m2 left, facing up`);
+    assert.equal(cut.positions.length / 3, cut.uvs.length / 2);
+  }
+  assert.deepEqual(withoutInside(m, [[[9, 9], [10, 9], [10, 10]]]).indices, m.indices);
+  assert.equal(m.positions.length, 12, 'the mesh itself is left alone');
 });

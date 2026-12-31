@@ -1,0 +1,31 @@
+{
+ "id": "tweede-boerhaavestraat-22",
+ "name": "Tweede Boerhaavestraat 22, school",
+ "heightMetres": 10.7,
+ "bagYear": 1917,
+ "zeroAt": [4.911212, 52.35894],
+ "galleryView": {
+  "yawDeg": 160,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012152781 (CC0, built 1917) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2024 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#857462",
+  "greyBrick": "#6a6865",
+  "white": "#e6e6df",
+  "stone": "#8f8a7c",
+  "red": "#7a2a2a",
+  "copper": "#9fb0ad",
+  "slate": "#5b5a57",
+  "dark": "#25282a",
+  "glass": "#4a5a66"
+ },
+ "attribution": {
+  "title": "Tweede Boerhaavestraat 22, school, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-02_08-12-25_03060/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012152781 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

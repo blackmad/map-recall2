@@ -10,6 +10,7 @@ import {
   advanceRouteQuiz,
   ROUTE_QUIZ_RETEST_METRES,
   ROUTE_QUIZ_SETTLE_METRES,
+  headingAlongRoad,
   routeQuizContext,
   bridgeGate,
   crossingQuestionKind,
@@ -365,6 +366,16 @@ check('"You made a turn" only after a turn', () => {
   assert.equal(routeQuizContext({ ...base, transit: true }), 'Riding the corridor');
 });
 
+check('a turn is judged on the streets\' own lines, not on the bike\'s swinging heading', () => {
+  const context = (from: number, fromRoad: number, to: number, toRoad: number) => routeQuizContext({ onBridge: false, transit: false,
+    hadCorridor: true, corridorHeading: headingAlongRoad(from, fromRoad), heading: headingAlongRoad(to, toRoad) });
+  // Westermarkt straight on over the Niek Engelschmanbrug: the street bends 24 degrees, the bike read 30.1.
+  assert.equal(context(-0.007, 0.0144, 0.5175, 0.4295), 'The street name changed');
+  // Keizersgracht to Westermarkt, a real corner, met half way round it. The canal street is drawn southward.
+  assert.equal(context(-0.7117, 1.6068, -0.1969, 0.0144), 'You made a turn');
+  assert.equal(headingAlongRoad(0.3, null), 0.3, 'no road under the wheels: the bike\'s own heading');
+});
+
 check('a name the player has proved they know is adopted, not asked', () => {
   const decision = advanceRouteQuiz(fresh, quizInput(), 0.1, 'known');
   assert.equal(decision.action, 'adopt');
@@ -523,6 +534,11 @@ check('labels stay within the budget, clear of the HUD, and venues stay near the
 
   check('regression: riding along the Prinsengracht over the Nieuwe-Wercksbrug deck end asks nothing (teaser 2026-10-22)', () => {
     for (const asked of [...both(eastQuay), ...both(westQuay)]) assert.deepEqual(asked, [], `asked ${asked} riding along the canal`);
+  });
+  // Its water is mapped as two halves meeting along the bridge (landmarkData.waterAcrossLongDeck).
+  const overSchellingwouderbrug: LL[] = [[52.376389, 4.963935], [52.378871, 4.967363], [52.380126, 4.96914]];
+  check('regression: the Schellingwouderbrug asks for the Buiten-IJ, once each way', () => {
+    for (const asked of both(overSchellingwouderbrug)) assert.deepEqual(asked, ['Schellingwouderbrug|Buiten-IJ']);
   });
   check('positive control: Westermarkt to Rozengracht over the Nieuwe-Wercksbrug asks for the Prinsengracht', () => {
     for (const asked of both(acrossNieuweWercksbrug)) assert.deepEqual(asked, ['Nieuwe-Wercksbrug|Prinsengracht']);

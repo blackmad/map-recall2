@@ -59,7 +59,7 @@ export function buildVocKade600(_w: number, _d: number, b: BuildingTools & {mark
     piers(f, xs, o.yBase, ROOF - 0.05);   // pier tops 5 cm under the parapet cap's top plane
     const ys: number[] = []; for (let k = 0; k <= 8; k++) if (bands5(k) > o.yBase + 0.5) ys.push(bands5(k));
     bands(f, len, ys);
-    slab(b, f, len / 2, ROOF - 0.5, len, 0.5, 0.22, 'concrete');   // parapet cap
+    slab(b, f, len / 2, ROOF - 0.5, len, 0.56, 0.22, 'concrete');   // parapet cap
     for (let k = 0; k < o.bays; k++) {
       const x0 = xs[k] + 0.82;   // clear bay starts here, 2.49 m wide
       for (let c = 0; c < 8; c++) {
@@ -120,7 +120,7 @@ export function buildVocKade600(_w: number, _d: number, b: BuildingTools & {mark
     for (const [l, w] of [[0, 1.0], [3.2, 1.0], [6.6, 1.2], [10.5, 0.8], [14.1, 0.9], [17.75, 0.95], [21.4, 1.5]]) pier(l, w, 0, 11.5);
     for (const [l, w] of [[0, 1.06], [6.7, 1.1], [14.1, 0.9], [17.75, 0.95], [21.4, 1.5]]) pier(l, w, 11.5, 22.4);
     for (const [l, w] of [[0, 0.9], [6.8, 0.9], [14.1, 0.9], [21.6, 1.3]]) pier(l, w, 22.4, ROOF - 0.05);
-    slab(b, f, len / 2, ROOF - 0.5, len, 0.5, 0.22, 'concrete');
+    slab(b, f, len / 2, ROOF - 0.5, len, 0.56, 0.22, 'concrete');
     const stackLo = [cellLo(3), 37.8], stackHi = [37.1, ROOF - 0.5];
     bands(f, len, [bands5(0), bands5(1), bands5(2), bands5(3), 37.45]);
     // ground floor: tall glazing in the first-cell columns; entrance at the quay end

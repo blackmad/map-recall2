@@ -1,3 +1,4 @@
+// no-draw: the picture and its luma table are for a person who runs it with drawing on; it compares nothing.
 /**
  * Mood shots (lane-sun-and-mood-20261013, docs/LOOK.md §Mood): six spots, each
  * from the sun side (rider facing away from the sun, lit walls ahead) and the

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-81-87",
+ "pand": "0363100012181710",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "eared-frames",
+  "stone-ground-floor",
+  "black-brick",
+  "bowed-hoods",
+  "hoist-dormers",
+  "twin-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 28.4,
+   "centre": [
+    4.9089284,
+    52.361507
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03106",
+   "capturedAt": "2025-06-19T05:46:58Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "eared-frames",
+     "kind": "other",
+     "where": "white frames with ears and a keystone round every window",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "stone-ground-floor",
+     "kind": "other",
+     "where": "low grey stone ground floor",
+     "approxSizeM": [
+      7,
+      3.1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "black-brick",
+     "kind": "other",
+     "where": "two houses of black painted brick under one cornice",
+     "approxSizeM": [
+      14.2,
+      15
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "bowed-hoods",
+     "kind": "other",
+     "where": "white bowed hoods on the first floor",
+     "approxSizeM": [
+      1.9,
+      0.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white dormers with a hoist beam over the cornice",
+     "approxSizeM": [
+      1.5,
+      1.6
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "twin-doors",
+     "kind": "other",
+     "where": "two house doors side by side under one light, up a few steps",
+     "approxSizeM": [
+      1.8,
+      4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { FOOT, sinkFoot, standingMinY } from './modelFoot.js';
+import { FOOT, sinkFoot, sinkFootSteps, standingMinY } from './modelFoot.js';
 
 test('the walls of a model go down into the ground, its floor and everything over it stay', () => {
   const root = new THREE.Group(), node = new THREE.Group();
@@ -50,4 +50,28 @@ test('walls a kit ends 0.46 m down run on too, and the model stands where it sto
   assert.ok(Math.abs(kit.box.boundingBox!.min.y + 0.46 + FOOT.deepM) < 1e-6);
   assert.ok(Math.abs(standingMinY(kit.root, kit.box.boundingBox!.min.y) + 0.46) < 1e-6);
   assert.equal(at(-1.3).moved, 0);
+});
+
+test('sinkFootSteps lowers multi-mesh walls identically to sinkFoot, one mesh step at a time', () => {
+  const makeScene = () => {
+    const root = new THREE.Group();
+    for (let k = 0; k < 3; k++) {
+      const box = new THREE.BoxGeometry(1, 1, 1);
+      box.translate(k * 2, 0.5, 0);
+      root.add(new THREE.Mesh(box));
+    }
+    return root;
+  };
+  const whole = makeScene(), stepped = makeScene();
+  const moved = sinkFoot(THREE, whole);
+  assert.ok(moved > 0);
+  const steps = sinkFootSteps(THREE, stepped);
+  assert.equal(steps.length, 4);
+  for (const step of steps) step();
+  assert.equal(stepped.userData.footLowest, whole.userData.footLowest);
+  for (let k = 0; k < 3; k++) {
+    const a = ((whole.children[k] as THREE.Mesh).geometry.attributes.position as THREE.BufferAttribute).array;
+    const b = ((stepped.children[k] as THREE.Mesh).geometry.attributes.position as THREE.BufferAttribute).array;
+    assert.deepEqual([...b], [...a]);
+  }
 });

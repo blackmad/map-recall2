@@ -1,0 +1,3269 @@
+{
+ "k126-1": [],
+ "k14": [
+  {
+   "board": "#d8e0e4",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#3b8c94",
+   "letters_word": "turquoise",
+   "logo": "pointing hand",
+   "style": "sans",
+   "sure": 98,
+   "text": "BLUE BLOOD",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    48,
+    69.5
+   ],
+   "y": [
+    40.5,
+    45.5
+   ]
+  },
+  {
+   "board": "#d8e0e4",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#c24c68",
+   "letters_word": "pink",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "TATTOO",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    46.5,
+    71
+   ],
+   "y": [
+    52,
+    57
+   ]
+  },
+  {
+   "board": "#d8e0e4",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": "TATTOO STUDIO",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#3b8c94",
+   "letters_word": "turquoise",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "TAT... STUDIO",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    48.5,
+    69.5
+   ],
+   "y": [
+    30.5,
+    35.5
+   ]
+  },
+  {
+   "board": "#1a1a1a",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": true,
+   "kind": "slogan",
+   "letters": "#d4b43a",
+   "letters_word": "yellow",
+   "logo": null,
+   "style": "sans",
+   "sure": 98,
+   "text": "DAM FINEST TATTOOING",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    46.5,
+    71
+   ],
+   "y": [
+    61,
+    63
+   ]
+  }
+ ],
+ "k143": [
+  {
+   "board": "#8c9296",
+   "board_word": "grey",
+   "caps": "lower",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "green crown in trefoil outline",
+   "style": "sans",
+   "sure": 100,
+   "text": "kpn",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    64,
+    75
+   ],
+   "y": [
+    61,
+    67
+   ]
+  }
+ ],
+ "k144-1": [
+  {
+   "board": "#1c1c1c",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Bebas Neue",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#c85252",
+   "letters_word": "red",
+   "logo": "red ribbon banner underneath",
+   "style": "condensed",
+   "sure": 98,
+   "text": "SUSHI ONLY",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    68,
+    76
+   ],
+   "y": [
+    54,
+    58
+   ]
+  },
+  {
+   "board": "#282828",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "SUSHI ONLY AMSTERDAM | WEST",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    63.5,
+    80.5
+   ],
+   "y": [
+    45.5,
+    47.5
+   ]
+  },
+  {
+   "board": "#e0ddd5",
+   "board_word": "cream",
+   "caps": "upper",
+   "font_like": "Times New Roman",
+   "guess": "ICE LASER NEDERLAND",
+   "italic": false,
+   "kind": "name",
+   "letters": "#1a7a5e",
+   "letters_word": "green",
+   "logo": null,
+   "style": "serif",
+   "sure": 92,
+   "text": "CE LASER NEDERLAND",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    7.5,
+    38
+   ],
+   "y": [
+    52,
+    57
+   ]
+  },
+  {
+   "board": "#282828",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "NAILS",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    89,
+    93
+   ],
+   "y": [
+    53.5,
+    56
+   ]
+  },
+  {
+   "board": "#f5f5f5",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#2a8a6a",
+   "letters_word": "green",
+   "logo": null,
+   "style": "serif",
+   "sure": 75,
+   "text": "ER",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    48.5,
+    50.5
+   ],
+   "y": [
+    52,
+    58
+   ]
+  }
+ ],
+ "k157": [
+  {
+   "board": "#808080",
+   "board_word": "grey",
+   "caps": "upper",
+   "font_like": "Times New Roman",
+   "guess": "DORITA'S HAIR PRODUCTS",
+   "italic": false,
+   "kind": "name",
+   "letters": "#e8e8e8",
+   "letters_word": "white",
+   "logo": null,
+   "style": "serif",
+   "sure": 100,
+   "text": "DORITA'S HAIR PRODU",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    43,
+    100
+   ],
+   "y": [
+    62.5,
+    66.5
+   ]
+  }
+ ],
+ "k112": [
+  {
+   "board": "#2a2d2b",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 45,
+   "text": "OLOT",
+   "weight": "light",
+   "where": "glass",
+   "x": [
+    68,
+    86
+   ],
+   "y": [
+    20,
+    47
+   ]
+  }
+ ],
+ "k113": [
+  {
+   "board": "#7d807d",
+   "board_word": "grey",
+   "caps": "upper",
+   "font_like": "Helvetica Condensed",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#1f6a43",
+   "letters_word": "green",
+   "logo": null,
+   "style": "condensed",
+   "sure": 98,
+   "text": "SSE TELECOM",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    8,
+    23
+   ],
+   "y": [
+    58,
+    65
+   ]
+  },
+  {
+   "board": "#5c4328",
+   "board_word": "brown",
+   "caps": "mixed",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#1a1816",
+   "letters_word": "black",
+   "logo": null,
+   "style": "serif",
+   "sure": 85,
+   "text": "Hoogs",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    88,
+    99
+   ],
+   "y": [
+    45,
+    52
+   ]
+  },
+  {
+   "board": "#d8dcd8",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#141414",
+   "letters_word": "black",
+   "logo": null,
+   "style": "sans",
+   "sure": 92,
+   "text": "SCHERM STUK? KLAAR TERWIJL U WACHT",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    40,
+    51
+   ],
+   "y": [
+    42,
+    44
+   ]
+  }
+ ],
+ "k116": [
+  {
+   "board": "#1a1b19",
+   "board_word": "black",
+   "caps": "mixed",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#c5b278",
+   "letters_word": "gold",
+   "logo": null,
+   "style": "sans",
+   "sure": 99,
+   "text": "KNIP je KNAP",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    34,
+    62
+   ],
+   "y": [
+    52,
+    56
+   ]
+  },
+  {
+   "board": "#1a1b19",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#c5b278",
+   "letters_word": "gold",
+   "logo": "two barber poles",
+   "style": "decorative",
+   "sure": 98,
+   "text": "KAPSALON",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    27,
+    69
+   ],
+   "y": [
+    56,
+    70
+   ]
+  }
+ ],
+ "k117": [
+  {
+   "board": "#1e1b18",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Montserrat",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#e0dcd4",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 92,
+   "text": "DEMIR",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    55,
+    68
+   ],
+   "y": [
+    45,
+    50
+   ]
+  },
+  {
+   "board": "#7a7d7b",
+   "board_word": "grey",
+   "caps": "lower",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#222422",
+   "letters_word": "black",
+   "logo": null,
+   "style": "serif",
+   "sure": 92,
+   "text": "luxecadeautjes.nl",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    47,
+    89
+   ],
+   "y": [
+    60,
+    66
+   ]
+  },
+  {
+   "board": "#7a7d7b",
+   "board_word": "grey",
+   "caps": "lower",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": true,
+   "kind": "trade",
+   "letters": "#222422",
+   "letters_word": "black",
+   "logo": null,
+   "style": "serif",
+   "sure": 95,
+   "text": "boeken",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    12,
+    29
+   ],
+   "y": [
+    60,
+    66
+   ]
+  }
+ ],
+ "k118": [
+  {
+   "board": "#f0f0f0",
+   "board_word": "white",
+   "caps": "mixed",
+   "font_like": "Didot",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#6e877b",
+   "letters_word": "green",
+   "logo": null,
+   "style": "serif",
+   "sure": 92,
+   "text": "Glam by Mooi",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    31,
+    64
+   ],
+   "y": [
+    56,
+    72
+   ]
+  },
+  {
+   "board": "#f0f0f0",
+   "board_word": "white",
+   "caps": "lower",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#a0a8a4",
+   "letters_word": "grey",
+   "logo": null,
+   "style": "sans",
+   "sure": 65,
+   "text": "hair & beauty",
+   "weight": "light",
+   "where": "board",
+   "x": [
+    45,
+    59
+   ],
+   "y": [
+    53,
+    55
+   ]
+  }
+ ],
+ "k184": [
+  {
+   "board": "#b8c0c4",
+   "board_word": "grey",
+   "caps": "lower",
+   "font_like": "VAG Rounded",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "curved smile under the last letters",
+   "style": "sans",
+   "sure": 100,
+   "text": "geldmaat",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    47,
+    67
+   ],
+   "y": [
+    63,
+    69
+   ]
+  }
+ ],
+ "k185": [
+  {
+   "board": "#c8ccce",
+   "board_word": "grey",
+   "caps": "upper",
+   "font_like": "Balloon",
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#b8251e",
+   "letters_word": "red",
+   "logo": "cartoon jester with B and B",
+   "style": "decorative",
+   "sure": 100,
+   "text": "B&B FEESTARTIKELEN",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    36,
+    89
+   ],
+   "y": [
+    58,
+    63
+   ]
+  },
+  {
+   "board": "#1c1c1c",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Trajan",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#d8d8d8",
+   "letters_word": "white",
+   "logo": null,
+   "style": "serif",
+   "sure": 70,
+   "text": "UL FASHION",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    16,
+    43
+   ],
+   "y": [
+    44,
+    46
+   ]
+  },
+  {
+   "board": "#d8c39e",
+   "board_word": "cream",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#2b4c7e",
+   "letters_word": "blue",
+   "logo": null,
+   "style": "sans",
+   "sure": 75,
+   "text": "Ballonnen",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    72,
+    79
+   ],
+   "y": [
+    45,
+    47
+   ]
+  }
+ ],
+ "k189": [
+  {
+   "board": "#1a1a1a",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Montserrat",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "shopping basket inside a circle",
+   "style": "sans",
+   "sure": 100,
+   "text": "KELLYS EXPAT SHOPPING",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    28,
+    80
+   ],
+   "y": [
+    57,
+    63
+   ]
+  }
+ ],
+ "k192-1": [
+  {
+   "board": "#282826",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#e8c426",
+   "letters_word": "yellow",
+   "logo": "golden arches",
+   "style": "decorative",
+   "sure": 100,
+   "text": "M",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    79,
+    88
+   ],
+   "y": [
+    49,
+    61
+   ]
+  },
+  {
+   "board": "#c8a840",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": "McDelivery",
+   "italic": false,
+   "kind": "name",
+   "letters": "#1e1e1e",
+   "letters_word": "black",
+   "logo": "golden arches above",
+   "style": "sans",
+   "sure": 85,
+   "text": "McDel ery",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    16,
+    26
+   ],
+   "y": [
+    25,
+    28
+   ]
+  }
+ ],
+ "k208": [
+  {
+   "board": "#ededeb",
+   "board_word": "white",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#1e1e1e",
+   "letters_word": "black",
+   "logo": "thick curved underline below the name",
+   "style": "script",
+   "sure": 100,
+   "text": "Etos",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    24,
+    34
+   ],
+   "y": [
+    51,
+    59
+   ]
+  }
+ ],
+ "k16": [
+  {
+   "board": "#1e2022",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Gotham",
+   "guess": "ANNET WEELINK DESIGN",
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "ET WEELINK DESIGN",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    27,
+    82
+   ],
+   "y": [
+    71,
+    74
+   ]
+  },
+  {
+   "board": "#2a302e",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": true,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "script",
+   "sure": 70,
+   "text": "Showroom, Studio & Shop",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    44,
+    56
+   ],
+   "y": [
+    31,
+    33
+   ]
+  }
+ ],
+ "k161-1": [
+  {
+   "board": "#1c1d21",
+   "board_word": "black",
+   "caps": "mixed",
+   "font_like": "Times New Roman",
+   "guess": "Lucardi",
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "serif",
+   "sure": 95,
+   "text": "L di",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    27,
+    37
+   ],
+   "y": [
+    49,
+    53
+   ]
+  },
+  {
+   "board": "#1e1e26",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "DIN Condensed",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#a0a5aa",
+   "letters_word": "grey",
+   "logo": null,
+   "style": "condensed",
+   "sure": 100,
+   "text": "BEST STYLES",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    93,
+    99.5
+   ],
+   "y": [
+    62,
+    68
+   ]
+  },
+  {
+   "board": "#2a2c2e",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 98,
+   "text": "VILA",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    81.5,
+    88
+   ],
+   "y": [
+    42.5,
+    44.8
+   ]
+  },
+  {
+   "board": "#2a2c2e",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": "OBJECT",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "OBJE",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    68.5,
+    72.3
+   ],
+   "y": [
+    42.5,
+    44.8
+   ]
+  }
+ ],
+ "k161-2": [
+  {
+   "board": "#1e1e26",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "DIN Condensed",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#a0a5aa",
+   "letters_word": "grey",
+   "logo": null,
+   "style": "condensed",
+   "sure": 100,
+   "text": "BEST STYLES",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    8.5,
+    15.5
+   ],
+   "y": [
+    62,
+    68
+   ]
+  },
+  {
+   "board": "#2a2c2e",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "VILA",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    16,
+    22.5
+   ],
+   "y": [
+    42.5,
+    44.8
+   ]
+  },
+  {
+   "board": "#2a2c2e",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "ONLY",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    45,
+    50.5
+   ],
+   "y": [
+    42.5,
+    44.8
+   ]
+  }
+ ],
+ "k180": [
+  {
+   "board": "#1a3568",
+   "board_word": "blue",
+   "caps": "mixed",
+   "font_like": "Helvetica Condensed",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "yellow oval with stylized P",
+   "style": "condensed",
+   "sure": 100,
+   "text": "Primera",
+   "weight": "bold",
+   "where": "awning",
+   "x": [
+    53,
+    60
+   ],
+   "y": [
+    55,
+    57.5
+   ]
+  }
+ ],
+ "k182": [
+  {
+   "board": "#b53835",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "serif",
+   "sure": 100,
+   "text": "KEMA VLEES",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    38,
+    87
+   ],
+   "y": [
+    62,
+    69
+   ]
+  },
+  {
+   "board": "#e6c200",
+   "board_word": "yellow",
+   "caps": "lower",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#1e1e1e",
+   "letters_word": "black",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "geldmaat",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    6.5,
+    24.5
+   ],
+   "y": [
+    33,
+    37
+   ]
+  }
+ ],
+ "k227": [
+  {
+   "board": "#eeeeee",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#5c5c5c",
+   "letters_word": "grey",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "CONTACTLENZEN",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    19,
+    77
+   ],
+   "y": [
+    50,
+    55
+   ]
+  }
+ ],
+ "k244-1": [
+  {
+   "board": "#c43228",
+   "board_word": "red",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": "Kruidvat",
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "white dots in a red circle",
+   "style": "sans",
+   "sure": 85,
+   "text": "Kr idv t",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    24,
+    32
+   ],
+   "y": [
+    19,
+    22
+   ]
+  }
+ ],
+ "k265-2": [
+  {
+   "board": "#b53228",
+   "board_word": "red",
+   "caps": "lower",
+   "font_like": "Myriad",
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "jouw kookwinkel",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    23,
+    34
+   ],
+   "y": [
+    49,
+    52
+   ]
+  }
+ ],
+ "k265-3": [
+  {
+   "board": "#7a7a7a",
+   "board_word": "grey",
+   "caps": "lower",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#e63917",
+   "letters_word": "red",
+   "logo": "white quotation mark in a red circle",
+   "style": "sans",
+   "sure": 90,
+   "text": "vodafone ziggo",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    57,
+    71
+   ],
+   "y": [
+    62,
+    66
+   ]
+  },
+  {
+   "board": "#1a1a1a",
+   "board_word": "black",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "iServices",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    49,
+    57
+   ],
+   "y": [
+    52,
+    55
+   ]
+  }
+ ],
+ "k274": [
+  {
+   "board": "#4f5052",
+   "board_word": "grey",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#dfa018",
+   "letters_word": "yellow",
+   "logo": "red brush stroke above the i and s",
+   "style": "sans",
+   "sure": 100,
+   "text": "Praxis City",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    49,
+    86
+   ],
+   "y": [
+    43,
+    54
+   ]
+  }
+ ],
+ "k284": [
+  {
+   "board": "#f0c818",
+   "board_word": "yellow",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#1a1a1a",
+   "letters_word": "black",
+   "logo": null,
+   "style": "condensed",
+   "sure": 70,
+   "text": "NUSSELEIN b.v.",
+   "weight": "bold",
+   "where": "hanging",
+   "x": [
+    48,
+    53
+   ],
+   "y": [
+    74,
+    77
+   ]
+  },
+  {
+   "board": "#f0c818",
+   "board_word": "yellow",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": true,
+   "kind": "trade",
+   "letters": "#a82820",
+   "letters_word": "red",
+   "logo": null,
+   "style": "script",
+   "sure": 45,
+   "text": "Juwelier",
+   "weight": "regular",
+   "where": "hanging",
+   "x": [
+    50,
+    52
+   ],
+   "y": [
+    72,
+    74
+   ]
+  }
+ ],
+ "k288": [
+  {
+   "board": "#283030",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "black horizontal bar and pink square inside C",
+   "style": "sans",
+   "sure": 95,
+   "text": "C",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    28,
+    34
+   ],
+   "y": [
+    16,
+    34
+   ]
+  }
+ ],
+ "k293-1": [
+  {
+   "board": "#c8c0b8",
+   "board_word": "grey",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#e02828",
+   "letters_word": "red",
+   "logo": null,
+   "style": "sans",
+   "sure": 98,
+   "text": "HEMA",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    75,
+    85
+   ],
+   "y": [
+    60,
+    66
+   ]
+  }
+ ],
+ "k32-3": [
+  {
+   "board": "#e03c31",
+   "board_word": "red",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "script",
+   "sure": 98,
+   "text": "Vomar",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    27,
+    37
+   ],
+   "y": [
+    54,
+    66
+   ]
+  },
+  {
+   "board": "#e03c31",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Gotham",
+   "guess": "VOORDEELMARKT",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "VOORD ELMARKT",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    30,
+    41
+   ],
+   "y": [
+    54,
+    56
+   ]
+  }
+ ],
+ "k32-4": [
+  {
+   "board": "#e03c31",
+   "board_word": "red",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "script",
+   "sure": 98,
+   "text": "Vomar",
+   "weight": "bold",
+   "where": "hanging",
+   "x": [
+    70,
+    76
+   ],
+   "y": [
+    64,
+    70
+   ]
+  },
+  {
+   "board": "#e03c31",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Gotham",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "VOORDEEL MARKT",
+   "weight": "bold",
+   "where": "hanging",
+   "x": [
+    71,
+    75
+   ],
+   "y": [
+    64,
+    66
+   ]
+  }
+ ],
+ "k326b-1": [
+  {
+   "board": "#5a5e60",
+   "board_word": "grey",
+   "caps": "lower",
+   "font_like": "Gotham",
+   "guess": "coffeecompany",
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "c f ompany",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    31,
+    64
+   ],
+   "y": [
+    55,
+    61
+   ]
+  }
+ ],
+ "k326b-2": [
+  {
+   "board": "#ffffff",
+   "board_word": "white",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#1a5aa6",
+   "letters_word": "blue",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "Sunday's",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    23,
+    48
+   ],
+   "y": [
+    49,
+    62
+   ]
+  },
+  {
+   "board": "#1a5aa6",
+   "board_word": "blue",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "ZONNESTUDIO",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    63,
+    72
+   ],
+   "y": [
+    32,
+    34
+   ]
+  },
+  {
+   "board": "#4a3a30",
+   "board_word": "brown",
+   "caps": "lower",
+   "font_like": "Gotham",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#e0e0e0",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "mpany",
+   "weight": "bold",
+   "where": "awning",
+   "x": [
+    0,
+    3
+   ],
+   "y": [
+    47,
+    49
+   ]
+  }
+ ],
+ "k33": [
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Avenir",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "Leaning Tower of Pisa",
+   "style": "sans",
+   "sure": 100,
+   "text": "ITALIAN DISTRICT",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    40,
+    67
+   ],
+   "y": [
+    39,
+    42
+   ]
+  },
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Avenir",
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "AMSTERDAM",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    48,
+    59
+   ],
+   "y": [
+    36,
+    38
+   ]
+  },
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#e8e8e8",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "PIZZA",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    37,
+    66
+   ],
+   "y": [
+    21,
+    31
+   ]
+  },
+  {
+   "board": "#f0f0f0",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#b8292f",
+   "letters_word": "red",
+   "logo": "blue ribbon crest",
+   "style": "sans",
+   "sure": 90,
+   "text": "PERONI NASTRO AZZURRO",
+   "weight": "bold",
+   "where": "hanging",
+   "x": [
+    20,
+    29
+   ],
+   "y": [
+    48,
+    53
+   ]
+  }
+ ],
+ "k335": [
+  {
+   "board": "#1e5fa8",
+   "board_word": "blue",
+   "caps": "upper",
+   "font_like": "Helvetica Condensed",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "washing machine in circle",
+   "style": "condensed",
+   "sure": 100,
+   "text": "KINKER STOMERIJ & WASSERIJ",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    24,
+    84
+   ],
+   "y": [
+    52,
+    57
+   ]
+  }
+ ],
+ "k337": [
+  {
+   "board": "#7a5438",
+   "board_word": "brown",
+   "caps": "upper",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "orange scalloped badge around AYS",
+   "style": "sans",
+   "sure": 100,
+   "text": "STOFFEERDER AYS",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    39,
+    81
+   ],
+   "y": [
+    52,
+    57
+   ]
+  },
+  {
+   "board": "#7a5438",
+   "board_word": "brown",
+   "caps": "lower",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": true,
+   "kind": "slogan",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "www.stoffeerderays.nl",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    23,
+    37
+   ],
+   "y": [
+    51,
+    53
+   ]
+  },
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": true,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "small orange AYS badge",
+   "style": "sans",
+   "sure": 100,
+   "text": "Meubelstoffering",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    50,
+    65
+   ],
+   "y": [
+    37,
+    39
+   ]
+  },
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": true,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "small orange AYS badge",
+   "style": "sans",
+   "sure": 100,
+   "text": "Kussen op maat",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    50,
+    64
+   ],
+   "y": [
+    34,
+    36
+   ]
+  },
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": true,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "small orange AYS badge",
+   "style": "sans",
+   "sure": 100,
+   "text": "Vloeren",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    74,
+    81
+   ],
+   "y": [
+    37,
+    39
+   ]
+  },
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Arial",
+   "guess": "Meubel herstel",
+   "italic": true,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "Meubel herste",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    69,
+    81
+   ],
+   "y": [
+    34,
+    36
+   ]
+  },
+  {
+   "board": "#222222",
+   "board_word": "glass",
+   "caps": "lower",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": true,
+   "kind": "slogan",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "ook op locatie..!",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    69,
+    81
+   ],
+   "y": [
+    32,
+    34
+   ]
+  }
+ ],
+ "k339": [
+  {
+   "board": "#222222",
+   "board_word": "black",
+   "caps": "mixed",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#d4af37",
+   "letters_word": "gold",
+   "logo": "chef hat in round gold badge",
+   "style": "serif",
+   "sure": 98,
+   "text": "Resturant Aleppo Top",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    18,
+    78
+   ],
+   "y": [
+    49,
+    55
+   ]
+  }
+ ],
+ "k341": [
+  {
+   "board": "#5c3d28",
+   "board_word": "brown",
+   "caps": "upper",
+   "font_like": "Castellar",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#e6e6e6",
+   "letters_word": "white",
+   "logo": "monogram BL",
+   "style": "serif",
+   "sure": 100,
+   "text": "BYLIMA",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    52,
+    79
+   ],
+   "y": [
+    52,
+    57
+   ]
+  }
+ ],
+ "k354": [
+  {
+   "board": "#c8c0b4",
+   "board_word": "cream",
+   "caps": "mixed",
+   "font_like": "Old English Text",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#8b1e22",
+   "letters_word": "red",
+   "logo": null,
+   "style": "blackletter",
+   "sure": 95,
+   "text": "Droomgordijnen",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    33,
+    71
+   ],
+   "y": [
+    35,
+    40
+   ]
+  },
+  {
+   "board": "#9c9488",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#f0f0f0",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 92,
+   "text": "Gordijnspecialist",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    45,
+    77
+   ],
+   "y": [
+    22,
+    26
+   ]
+  }
+ ],
+ "k358": [
+  {
+   "board": "#8a9294",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#233b52",
+   "letters_word": "blue",
+   "logo": "monogram hm",
+   "style": "sans",
+   "sure": 95,
+   "text": "HIMALAYA",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    49,
+    69
+   ],
+   "y": [
+    32,
+    36
+   ]
+  },
+  {
+   "board": "#8a9294",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": "MASSAGE",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#233b52",
+   "letters_word": "blue",
+   "logo": null,
+   "style": "sans",
+   "sure": 92,
+   "text": "ASSAGE",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    52,
+    64
+   ],
+   "y": [
+    29,
+    32
+   ]
+  }
+ ],
+ "k362": [
+  {
+   "board": "#e8e6e1",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "Gotham",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#222222",
+   "letters_word": "black",
+   "logo": "stylized gold V",
+   "style": "sans",
+   "sure": 100,
+   "text": "SHAVENN",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    8,
+    37
+   ],
+   "y": [
+    38,
+    44
+   ]
+  },
+  {
+   "board": "#e8e6e1",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "Gotham",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#222222",
+   "letters_word": "black",
+   "logo": null,
+   "style": "sans",
+   "sure": 98,
+   "text": "SALON",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    38,
+    45
+   ],
+   "y": [
+    38,
+    41
+   ]
+  }
+ ],
+ "k56-2": [
+  {
+   "board": "#8b2628",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Gotham",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "O TEM BA",
+   "weight": "bold",
+   "where": "awning",
+   "x": [
+    54,
+    62
+   ],
+   "y": [
+    59,
+    62
+   ]
+  },
+  {
+   "board": "#8b2628",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 85,
+   "text": "RAMEN & GYOZA",
+   "weight": "regular",
+   "where": "awning",
+   "x": [
+    63,
+    71
+   ],
+   "y": [
+    59,
+    61
+   ]
+  },
+  {
+   "board": "#3b4d82",
+   "board_word": "blue",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "GYOZA",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    66,
+    70
+   ],
+   "y": [
+    37,
+    45
+   ]
+  },
+  {
+   "board": "#2b2e2a",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#3c8a3e",
+   "letters_word": "green",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "Teahouse",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    11,
+    18
+   ],
+   "y": [
+    40,
+    43
+   ]
+  },
+  {
+   "board": "#2b2e2a",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#3c8a3e",
+   "letters_word": "green",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "Tea to go",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    22,
+    30
+   ],
+   "y": [
+    26,
+    29
+   ]
+  }
+ ],
+ "k64": [
+  {
+   "board": "#262624",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#9c8c5e",
+   "letters_word": "gold",
+   "logo": null,
+   "style": "decorative",
+   "sure": 98,
+   "text": "MOOY",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    24,
+    39
+   ],
+   "y": [
+    35,
+    40
+   ]
+  },
+  {
+   "board": "#262624",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#9c8c5e",
+   "letters_word": "gold",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "AMSTERDAM",
+   "weight": "light",
+   "where": "glass",
+   "x": [
+    27,
+    36
+   ],
+   "y": [
+    33,
+    35
+   ]
+  }
+ ],
+ "k65": [
+  {
+   "board": "#e0d030",
+   "board_word": "yellow",
+   "caps": "upper",
+   "font_like": "DIN Condensed",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#22252a",
+   "letters_word": "black",
+   "logo": null,
+   "style": "condensed",
+   "sure": 100,
+   "text": "DE SLEUTELKLUIS MAAKT 'M",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    12,
+    83
+   ],
+   "y": [
+    74,
+    81
+   ]
+  }
+ ],
+ "k68": [
+  {
+   "board": "#282c2c",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": "COCON",
+   "italic": false,
+   "kind": "name",
+   "letters": "#d8dce0",
+   "letters_word": "white",
+   "logo": "two concentric C shapes",
+   "style": "sans",
+   "sure": 85,
+   "text": "OCON",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    44,
+    50
+   ],
+   "y": [
+    27,
+    29
+   ]
+  }
+ ],
+ "k69-2": [
+  {
+   "board": "#d8d4c5",
+   "board_word": "cream",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#231f20",
+   "letters_word": "black",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "SEOUL FOOD",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    45,
+    66
+   ],
+   "y": [
+    50,
+    54
+   ]
+  },
+  {
+   "board": "#2a2d2e",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "KOREAN TAKE-AWAY",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    65,
+    73
+   ],
+   "y": [
+    27,
+    29
+   ]
+  },
+  {
+   "board": "#2a2d2e",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 85,
+   "text": "AMSTERDAM",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    67,
+    71
+   ],
+   "y": [
+    25,
+    27
+   ]
+  },
+  {
+   "board": "#5ba3ad",
+   "board_word": "turquoise",
+   "caps": "lower",
+   "font_like": "Futura",
+   "guess": "poké perfect",
+   "italic": false,
+   "kind": "name",
+   "letters": "#f0f2f2",
+   "letters_word": "white",
+   "logo": "circle with two diagonal lines",
+   "style": "sans",
+   "sure": 95,
+   "text": "é perfect",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    0,
+    22
+   ],
+   "y": [
+    48,
+    55
+   ]
+  }
+ ],
+ "k372": [
+  {
+   "board": "#cc1e24",
+   "board_word": "red",
+   "caps": "mixed",
+   "font_like": "Arial",
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "red starburst badge",
+   "style": "sans",
+   "sure": 95,
+   "text": "Super Service",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    26,
+    35
+   ],
+   "y": [
+    41,
+    45
+   ]
+  },
+  {
+   "board": "#f2f4f2",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "Helvetica Condensed",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#285a74",
+   "letters_word": "blue",
+   "logo": null,
+   "style": "condensed",
+   "sure": 98,
+   "text": "STOMERIJ",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    2,
+    25
+   ],
+   "y": [
+    40,
+    46
+   ]
+  },
+  {
+   "board": "#2b6ea8",
+   "board_word": "blue",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": "STOMERIJ, WASSERIJ & KLEDINGREPARATIE",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 85,
+   "text": "STOMERIJ, WASSERIJ & KLEDINGREPARATI",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    3,
+    39
+   ],
+   "y": [
+    36,
+    38
+   ]
+  },
+  {
+   "board": "#1a2430",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#4a90c8",
+   "letters_word": "blue",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "SPOED SERVICE",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    44,
+    59
+   ],
+   "y": [
+    36,
+    38
+   ]
+  },
+  {
+   "board": "#1a4d7a",
+   "board_word": "blue",
+   "caps": "lower",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#8ec4e8",
+   "letters_word": "blue",
+   "logo": null,
+   "style": "sans",
+   "sure": 98,
+   "text": "wasserij",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    44,
+    59
+   ],
+   "y": [
+    7,
+    14
+   ]
+  }
+ ],
+ "k45": [
+  {
+   "board": "#181a1c",
+   "board_word": "black",
+   "caps": "upper",
+   "font_like": "Trajan",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#e8ecee",
+   "letters_word": "white",
+   "logo": null,
+   "style": "serif",
+   "sure": 100,
+   "text": "MOMENTO",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    41,
+    70
+   ],
+   "y": [
+    66,
+    72
+   ]
+  },
+  {
+   "board": "#2c3436",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#e0e4e6",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 92,
+   "text": "CAFE & RESTAURANT",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    51,
+    60
+   ],
+   "y": [
+    32,
+    34
+   ]
+  },
+  {
+   "board": "#2c3436",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Helvetica Condensed",
+   "guess": "Pizza - Pasta - Sandwiches-Snacks- Drinks-Dessert",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#d8dce0",
+   "letters_word": "white",
+   "logo": null,
+   "style": "condensed",
+   "sure": 85,
+   "text": "Pizza - Pas andwiches-Snacks- Drinks-Dessert",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    41,
+    70
+   ],
+   "y": [
+    26,
+    28
+   ]
+  }
+ ],
+ "k5": [
+  {
+   "board": "#c84b3c",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Impact",
+   "guess": "7 DAYS",
+   "italic": false,
+   "kind": "name",
+   "letters": "#f2f2f2",
+   "letters_word": "white",
+   "logo": "shopping cart integrated into 7",
+   "style": "sans",
+   "sure": 98,
+   "text": "7 DAY",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    28,
+    75
+   ],
+   "y": [
+    57,
+    70
+   ]
+  },
+  {
+   "board": "#e8ecee",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "DIN Condensed",
+   "guess": "CONVENIENCE STORE . BEER . LIQUOR . SNACKS",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#4a4e52",
+   "letters_word": "grey",
+   "logo": null,
+   "style": "condensed",
+   "sure": 90,
+   "text": "CONVENIENCE STORE . BEER . LIQUR . SNACKS",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    20,
+    77
+   ],
+   "y": [
+    47,
+    51
+   ]
+  },
+  {
+   "board": "#c83228",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Impact",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "condensed",
+   "sure": 85,
+   "text": "SLIJTERIJ",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    85,
+    90
+   ],
+   "y": [
+    44,
+    46
+   ]
+  }
+ ],
+ "k51": [
+  {
+   "board": "#7a5248",
+   "board_word": "brown",
+   "caps": "mixed",
+   "font_like": null,
+   "guess": null,
+   "italic": true,
+   "kind": "name",
+   "letters": "#e6e2dc",
+   "letters_word": "cream",
+   "logo": null,
+   "style": "script",
+   "sure": 100,
+   "text": "Chez Rosie",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    45,
+    59
+   ],
+   "y": [
+    48,
+    60
+   ]
+  }
+ ],
+ "k55": [],
+ "k69b-1": [
+  {
+   "board": "#242b2e",
+   "board_word": "black",
+   "caps": "lower",
+   "font_like": "VAG Rounded",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "white V inside an orange heart",
+   "style": "sans",
+   "sure": 100,
+   "text": "vitaminstore",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    25,
+    41
+   ],
+   "y": [
+    52,
+    56
+   ]
+  },
+  {
+   "board": "#c86432",
+   "board_word": "orange",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "DE ADVIESWINKEL",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    23,
+    29
+   ],
+   "y": [
+    17,
+    18
+   ]
+  },
+  {
+   "board": "#c86432",
+   "board_word": "orange",
+   "caps": "lower",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "vitaminen & mineralen • sportvoeding • natuurlijke huidverzorging • vegan • voedingssupplementen",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    24,
+    47
+   ],
+   "y": [
+    15,
+    17
+   ]
+  },
+  {
+   "board": "#5ca4b8",
+   "board_word": "turquoise",
+   "caps": "lower",
+   "font_like": "Quicksand",
+   "guess": "poké perfect",
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": "white circle with two diagonal chopsticks",
+   "style": "sans",
+   "sure": 100,
+   "text": "poké perfec",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    74,
+    100
+   ],
+   "y": [
+    51,
+    57
+   ]
+  },
+  {
+   "board": "#3a4245",
+   "board_word": "glass",
+   "caps": "upper",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "slogan",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 75,
+   "text": "DELICIOUS POKÉ BOWLS",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    84,
+    86
+   ],
+   "y": [
+    23,
+    25
+   ]
+  }
+ ],
+ "k7-1": [
+  {
+   "board": "#8c9640",
+   "board_word": "green",
+   "caps": "lower",
+   "font_like": null,
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#f0f0e6",
+   "letters_word": "white",
+   "logo": "two small leaves above the letters",
+   "style": "sans",
+   "sure": 100,
+   "text": "ashoka",
+   "weight": "regular",
+   "where": "hanging",
+   "x": [
+    42,
+    52
+   ],
+   "y": [
+    65,
+    70
+   ]
+  },
+  {
+   "board": "#8b403c",
+   "board_word": "red",
+   "caps": "upper",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#f0ece4",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "RESTAURANT",
+   "weight": "regular",
+   "where": "hanging",
+   "x": [
+    41,
+    53
+   ],
+   "y": [
+    60,
+    64
+   ]
+  },
+  {
+   "board": "#8c6d5c",
+   "board_word": "brown",
+   "caps": "upper",
+   "font_like": "Helvetica",
+   "guess": "INDIAN & NEPALESE",
+   "italic": false,
+   "kind": "trade",
+   "letters": "#b5453c",
+   "letters_word": "red",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "INDIAN & NEPA",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    17,
+    40
+   ],
+   "y": [
+    61,
+    66
+   ]
+  },
+  {
+   "board": "#ffffff",
+   "board_word": "white",
+   "caps": "mixed",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#d96b38",
+   "letters_word": "orange",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "DE huid KLINIEK",
+   "weight": "regular",
+   "where": "hanging",
+   "x": [
+    72,
+    77
+   ],
+   "y": [
+    60,
+    67
+   ]
+  }
+ ],
+ "k7-2": [
+  {
+   "board": "#222426",
+   "board_word": "black",
+   "caps": "mixed",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#c85a28",
+   "letters_word": "orange",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "DE huid KLINIEK",
+   "weight": "regular",
+   "where": "board",
+   "x": [
+    43,
+    63
+   ],
+   "y": [
+    59,
+    65
+   ]
+  }
+ ],
+ "k72": [
+  {
+   "board": "#4a504d",
+   "board_word": "glass",
+   "caps": "lower",
+   "font_like": "Futura",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#ffffff",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "oliver green",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    35,
+    66
+   ],
+   "y": [
+    55,
+    62
+   ]
+  }
+ ],
+ "k79": [
+  {
+   "board": "#f0f0f0",
+   "board_word": "white",
+   "caps": "upper",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#c86048",
+   "letters_word": "orange",
+   "logo": null,
+   "style": "serif",
+   "sure": 100,
+   "text": "ORANJE",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    38,
+    70
+   ],
+   "y": [
+    49,
+    53
+   ]
+  },
+  {
+   "board": "#f0f0f0",
+   "board_word": "white",
+   "caps": "mixed",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#c86048",
+   "letters_word": "orange",
+   "logo": null,
+   "style": "serif",
+   "sure": 100,
+   "text": "Massage Salon",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    31,
+    77
+   ],
+   "y": [
+    53,
+    57
+   ]
+  }
+ ],
+ "k7b-1": [
+  {
+   "board": "#2e332f",
+   "board_word": "glass",
+   "caps": "lower",
+   "font_like": "Optima",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#7d9148",
+   "letters_word": "green",
+   "logo": "green leaf above letters",
+   "style": "sans",
+   "sure": 95,
+   "text": "ashoka",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    45,
+    51
+   ],
+   "y": [
+    35,
+    39
+   ]
+  },
+  {
+   "board": "#e3dfd5",
+   "board_word": "cream",
+   "caps": "upper",
+   "font_like": "Gotham",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#b02b28",
+   "letters_word": "red",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "INDIAN & NEPALESE",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    17,
+    48
+   ],
+   "y": [
+    60,
+    66
+   ]
+  },
+  {
+   "board": "#2e332f",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Optima",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#7d9148",
+   "letters_word": "green",
+   "logo": null,
+   "style": "sans",
+   "sure": 90,
+   "text": "Restaurant",
+   "weight": "regular",
+   "where": "glass",
+   "x": [
+    20,
+    24
+   ],
+   "y": [
+    31,
+    33
+   ]
+  },
+  {
+   "board": "#f2f2f0",
+   "board_word": "white",
+   "caps": "mixed",
+   "font_like": "Helvetica",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#b0483a",
+   "letters_word": "red",
+   "logo": null,
+   "style": "sans",
+   "sure": 95,
+   "text": "DE huid KLINIEK",
+   "weight": "regular",
+   "where": "hanging",
+   "x": [
+    77,
+    80
+   ],
+   "y": [
+    58,
+    66
+   ]
+  }
+ ],
+ "k7b-3": [
+  {
+   "board": "#e8eaec",
+   "board_word": "white",
+   "caps": "lower",
+   "font_like": "Helvetica",
+   "guess": "DE huid KLINIEK",
+   "italic": false,
+   "kind": "name",
+   "letters": "#b0483a",
+   "letters_word": "red",
+   "logo": null,
+   "style": "sans",
+   "sure": 80,
+   "text": "huid",
+   "weight": "bold",
+   "where": "board",
+   "x": [
+    35,
+    50
+   ],
+   "y": [
+    61,
+    65
+   ]
+  }
+ ],
+ "k89-3": [],
+ "k90": [
+  {
+   "board": "#cbd0d4",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Brush Script",
+   "guess": "Mr-Joy",
+   "italic": true,
+   "kind": "name",
+   "letters": "#2b2d2e",
+   "letters_word": "black",
+   "logo": null,
+   "style": "script",
+   "sure": 95,
+   "text": "M-Joy",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    25,
+    55
+   ],
+   "y": [
+    25,
+    35
+   ]
+  },
+  {
+   "board": "#edf3f7",
+   "board_word": "white",
+   "caps": "mixed",
+   "font_like": "VAG Rounded",
+   "guess": null,
+   "italic": false,
+   "kind": "trade",
+   "letters": "#f5f7f8",
+   "letters_word": "white",
+   "logo": null,
+   "style": "sans",
+   "sure": 100,
+   "text": "E-cigarettestore",
+   "weight": "bold",
+   "where": "wall",
+   "x": [
+    22,
+    79
+   ],
+   "y": [
+    69,
+    76
+   ]
+  }
+ ],
+ "k96": [
+  {
+   "board": "#4a5250",
+   "board_word": "glass",
+   "caps": "mixed",
+   "font_like": "Times New Roman",
+   "guess": null,
+   "italic": false,
+   "kind": "name",
+   "letters": "#c9c238",
+   "letters_word": "yellow",
+   "logo": "seated meditating Buddha",
+   "style": "serif",
+   "sure": 100,
+   "text": "Buddha NAILS",
+   "weight": "bold",
+   "where": "glass",
+   "x": [
+    42,
+    53
+   ],
+   "y": [
+    35,
+    41
+   ]
+  }
+ ]
+}

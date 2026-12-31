@@ -5,6 +5,7 @@ import {buildHandBlock, longBand, roofSlope, type Front, type P2, type Win} from
 import {houseShells} from './canal-ensemble-kit';
 import {stoop} from './canal-front-kit';
 import source from './prins-hendrikkade-171-175-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Prins Hendrikkade 171-175 (monument ensembles, lane mon-rapenburg-20261209): the quay row between 170 and the VOC
@@ -48,7 +49,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows});
+const SASH = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (back: Col = C.dark, transom?: number, cols = 1): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, cols, bars: transom === undefined ? [] : [transom], back});
 const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => cols.map(s => ({s, w, y, o})));

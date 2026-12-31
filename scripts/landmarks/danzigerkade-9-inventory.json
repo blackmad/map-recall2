@@ -1,0 +1,120 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-9",
+ "pand": "0363100012159057",
+ "brief": "scripts/landmarks/danzigerkade-9-brief.md",
+ "signature": [
+  "dk9-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-74",
+   "bearing": 74,
+   "lengthM": 47.5,
+   "centre": [
+    4.8775305,
+    52.397946
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00650",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk9-balconies",
+     "kind": "other",
+     "where": "long concrete balconies that turn the corner",
+     "approxSizeM": [
+      49,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00788",
+     "how": "deck() on an L-shaped ring"
+    }
+   ]
+  },
+  {
+   "tag": "w02-254",
+   "bearing": 254,
+   "lengthM": 27.8,
+   "centre": [
+    4.87732,
+    52.397816
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-164",
+   "bearing": 164,
+   "lengthM": 17.8,
+   "centre": [
+    4.8775025,
+    52.3977185
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00659",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-344",
+   "bearing": 344,
+   "lengthM": 17.8,
+   "centre": [
+    4.8773075,
+    52.3981285
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00641",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-254",
+   "bearing": 254,
+   "lengthM": 11.4,
+   "centre": [
+    4.8771855,
+    52.397976
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00633",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-254",
+   "bearing": 254,
+   "lengthM": 8.2,
+   "centre": [
+    4.877199,
+    52.3980705
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00635",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

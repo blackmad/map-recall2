@@ -47,7 +47,8 @@ export async function resolveFile(id: string, file: string, dest: string): Promi
       const soup = await loadMaterialSoup(tmp);
       fs.rmSync(tmp);
       after = flicker(soup); holes = findHoles(whole, soup);
-      if (after <= FLICKER_LEFT_M2 && holds(holes)) {
+      // an export also keeps a result that only lowers the flicker, so its openings are counted too
+      if (after < before && holds(holes)) {
         const next = measureSoup(id, soup).counts;
         if (GATED.some(k => next[k])) counts ??= measureSoup(id, whole).counts;
         openingsWorse = GATED.filter(k => next[k] > (counts?.[k] ?? 0)).map(k => `${k} ${counts?.[k] ?? 0} -> ${next[k]}`);

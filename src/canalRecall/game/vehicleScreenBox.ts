@@ -16,9 +16,8 @@ export type Mat4 = ArrayLike<number>;
 export type Vec3 = readonly [number, number, number];
 export type ScreenBox = { left: number; top: number; right: number; bottom: number };
 
-/** a × b, column-major. */
-export function multiplyMat4(a: Mat4, b: Mat4): number[] {
-  const out = new Array<number>(16);
+/** a × b, column-major. Writes into `out` when provided to avoid per-frame allocations. */
+export function multiplyMat4<T extends number[] | Float64Array>(a: Mat4, b: Mat4, out: T = new Array<number>(16) as T): T {
   for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) {
     let s = 0;
     for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k];

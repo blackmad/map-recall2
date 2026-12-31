@@ -40,9 +40,21 @@
       "cornice": "simple",
       "doorBay": null,
       "windows": "ladder",
-      "bays": [1, 2, 2, 2, 2],
+      "bays": [
+       1,
+       2,
+       2,
+       2,
+       2
+      ],
       "storeys": 5,
-      "storeyHeights": [3.5, 3.6, 3.6, 3.5, 3.5],
+      "storeyHeights": [
+       3.5,
+       3.6,
+       3.6,
+       3.5,
+       3.5
+      ],
       "windowSurround": "sill",
       "bands": "storey",
       "dormers": 0,
@@ -69,7 +81,10 @@
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "bag-only",
     "note": "strip 2024-12-03: dark shopfront, 5-storey brown brick Amsterdam School corner with horizontal ladder window bands."
@@ -82,7 +97,13 @@
     "signage": "none",
     "roofline": "flat brick parapet",
     "citation": "strip.jpg pand 1 (x 0-251 px)",
-    "photoRows": [1, 4, 4, 4, 4],
+    "photoRows": [
+     1,
+     4,
+     4,
+     4,
+     4
+    ],
     "photoGables": 0
    }
   },
@@ -103,11 +124,21 @@
       "windows": "t-window",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.6, 3.8, 3.7],
+      "storeyHeights": [
+       3.6,
+       3.8,
+       3.7
+      ],
       "windowSurround": "sill",
       "balconies": {
-       "storeys": [2],
-       "bays": [0, 1, 2],
+       "storeys": [
+        2
+       ],
+       "bays": [
+        0,
+        1,
+        2
+       ],
        "style": "guard"
       },
       "dormers": 0,
@@ -136,8 +167,14 @@
     "use": "shop",
     "name": "Vijzel Vintage",
     "category": "shop=second_hand",
-    "osm": {"type": "node", "id": 2736379327, "name": "Vijzel Vintage"},
-    "bag": ["winkelfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2736379327,
+     "name": "Vijzel Vintage"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: dark shopfront, 3 storeys, 3 bays, 2nd floor balcony."
@@ -150,7 +187,11 @@
     "signage": "none legible",
     "roofline": "flat cornice",
     "citation": "strip.jpg pand 2 (x 251-437 px)",
-    "photoRows": [1, 3, 3],
+    "photoRows": [
+     1,
+     3,
+     3
+    ],
     "photoGables": 0
    }
   },
@@ -171,10 +212,21 @@
       "windows": "casement-triple",
       "bays": 1,
       "storeys": 3,
-      "storeyHeights": [3.8, 4.3, 4.2],
-      "windowHead": {"kind": "round"},
+      "storeyHeights": [
+       3.8,
+       4.3,
+       4.2
+      ],
+      "windowHead": {
+       "kind": "round"
+      },
       "windowSurround": "stone-lintel",
-      "bayWindows": {"bay": 0, "storeys": [1]},
+      "bayWindows": {
+       "bay": 0,
+       "storeys": [
+        1
+       ]
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "partyClip": true,
@@ -190,14 +242,23 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Giftshop A & S",
     "category": "shop=gift",
-    "osm": {"type": "node", "id": 3374387924, "name": "Giftshop A & S"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 3374387924,
+     "name": "Giftshop A & S"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: dark fascia with red neon Giftshop sign, ornate white stone wide bay window on 1st floor and arched window on 2nd, pediment dormer."
@@ -210,7 +271,12 @@
     "signage": "GIFTSHOP red on black fascia",
     "roofline": "bracketed cornice with 1 pediment dormer",
     "citation": "strip.jpg pand 3 (x 437-623 px)",
-    "photoRows": [1, 1, 1, 1],
+    "photoRows": [
+     1,
+     1,
+     1,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -231,7 +297,11 @@
       "windows": "t-window",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [3.8, 4.1, 3.8],
+      "storeyHeights": [
+       3.8,
+       4.1,
+       3.8
+      ],
       "windowSurround": "sill",
       "dormers": 1,
       "dormerStyle": "pediment",
@@ -248,14 +318,22 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Priwet Rossia",
     "category": "shop=convenience",
-    "osm": {"type": "node", "id": 2736379479, "name": "Priwet Rossia"},
-    "bag": ["winkelfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2736379479,
+     "name": "Priwet Rossia"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2025-06-16",
     "agreement": "osm-and-photo",
     "note": "strip 2025-06-16: black fascia PRIWET, dark painted brick, 3 storeys, 2 bays, pediment dormer."
@@ -268,7 +346,12 @@
     "signage": "PRIWET white on black fascia",
     "roofline": "simple cornice with 1 pediment dormer",
     "citation": "strip.jpg pand 4 (x 623-783 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -291,7 +374,11 @@
       "windows": "sash",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [3.5, 3.1, 2.8],
+      "storeyHeights": [
+       3.5,
+       3.1,
+       2.8
+      ],
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
@@ -307,14 +394,22 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "red-tile"}
+    "roof": {
+     "material": "red-tile"
+    }
    },
    "groundFloor": {
     "use": "restaurant",
     "name": "Pesto Presto",
     "category": "amenity=fast_food",
-    "osm": {"type": "node", "id": 2736379585, "name": "Pesto Presto"},
-    "bag": ["winkelfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2736379585,
+     "name": "Pesto Presto"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: grey-olive shopfront (white van partially masks lower left), 3 storeys + neck/spout gable with white cornice cap."
@@ -327,7 +422,12 @@
     "signage": "none legible",
     "roofline": "spout gable with stone cap",
     "citation": "strip.jpg pand 5 (x 783-993 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 1
    }
   },
@@ -350,7 +450,11 @@
       "windows": "sash",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [3.5, 3.1, 2.8],
+      "storeyHeights": [
+       3.5,
+       3.1,
+       2.8
+      ],
       "atticWindows": 1,
       "windowSurround": "sill",
       "partyClip": true,
@@ -366,11 +470,15 @@
      "stone": "#d4cec0",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "red-tile"}
+    "roof": {
+     "material": "red-tile"
+    }
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie"],
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "bag-only",
     "note": "strip 2024-12-03: light cream shopfront, 3 storeys + bell gable."
@@ -383,7 +491,12 @@
     "signage": "none",
     "roofline": "bell gable",
     "citation": "strip.jpg pand 6 (x 993-1164 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 1
    }
   },
@@ -404,7 +517,12 @@
       "windows": "t-window",
       "bays": 2,
       "storeys": 4,
-      "storeyHeights": [3.8, 3.6, 3.4, 2.9],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4,
+       2.9
+      ],
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
@@ -431,8 +549,14 @@
     "use": "shop",
     "name": "Wake 'n Bake",
     "category": "shop=bakery",
-    "osm": {"type": "node", "id": 2736379701, "name": "Wake 'n Bake"},
-    "bag": ["winkelfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 2736379701,
+     "name": "Wake 'n Bake"
+    },
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: cream shopfront Wake 'n Bake, dark charcoal brick, 4 storeys, 2 bays, flat cornice."
@@ -445,7 +569,12 @@
     "signage": "WAKE N BAKE on cream fascia",
     "roofline": "flat cornice",
     "citation": "strip.jpg pand 7 (x 1164-1328 px)",
-    "photoRows": [1, 2, 2, 2],
+    "photoRows": [
+     1,
+     2,
+     2,
+     2
+    ],
     "photoGables": 0
    }
   },
@@ -466,7 +595,12 @@
       "windows": "sash",
       "bays": 2,
       "storeys": 4,
-      "storeyHeights": [3.8, 3.6, 3.4, 2.9],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.4,
+       2.9
+      ],
       "windowSurround": "keystone",
       "dormers": 1,
       "dormerStyle": "arched",
@@ -483,14 +617,23 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
     "name": "Impacto Seedbank",
     "category": "shop=seeds",
-    "osm": {"type": "node", "id": 3374387925, "name": "Impacto Seedbank"},
-    "bag": ["winkelfunctie", "woonfunctie"],
+    "osm": {
+     "type": "node",
+     "id": 3374387925,
+     "name": "Impacto Seedbank"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: dark wood shopfront, dark slate-blue painted brick, white keystones, 4 storeys, 2 bays, arched dormer."
@@ -503,7 +646,13 @@
     "signage": "none legible",
     "roofline": "bracketed cornice with 1 arched dormer",
     "citation": "strip.jpg pand 8 (x 1328-1493 px)",
-    "photoRows": [1, 2, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     2,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -524,7 +673,11 @@
       "windows": "t-window",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [3.7, 3.8, 3.6],
+      "storeyHeights": [
+       3.7,
+       3.8,
+       3.6
+      ],
       "windowSurround": "keystone",
       "dormers": 0,
       "partyClip": true,
@@ -540,14 +693,22 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "restaurant",
     "name": "Siam Bowl",
     "category": "amenity=fast_food",
-    "osm": {"type": "node", "id": 13604824439, "name": "Siam Bowl"},
-    "bag": ["industriefunctie"],
+    "osm": {
+     "type": "node",
+     "id": 13604824439,
+     "name": "Siam Bowl"
+    },
+    "bag": [
+     "industriefunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "osm-and-photo",
     "note": "strip 2024-12-03: grey shopfront Siam Bowl, 3 storeys, 2 bays, bracketed cornice, 1 dormer."
@@ -560,7 +721,11 @@
     "signage": "none legible",
     "roofline": "bracketed cornice with 1 dormer",
     "citation": "strip.jpg pand 9 (x 1492-1657 px)",
-    "photoRows": [1, 2, 2],
+    "photoRows": [
+     1,
+     2,
+     2
+    ],
     "photoGables": 0
    }
   },
@@ -579,9 +744,19 @@
       "cornice": "simple",
       "doorBay": null,
       "windows": "t-window",
-      "bays": [1, 2, 2, 1],
+      "bays": [
+       1,
+       2,
+       2,
+       1
+      ],
       "storeys": 4,
-      "storeyHeights": [3.6, 3.2, 3.1, 2.9],
+      "storeyHeights": [
+       3.6,
+       3.2,
+       3.1,
+       2.9
+      ],
       "windowSurround": "sill",
       "dormers": 0,
       "partyClip": true,
@@ -606,7 +781,9 @@
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie"],
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "bag-only",
     "note": "strip 2024-12-03: pale fascia over blue shopfront, 4 storeys, 2 bays on 1-2 and wide tripartite band on 3, flat overhanging cornice."
@@ -619,7 +796,12 @@
     "signage": "none legible",
     "roofline": "flat cornice",
     "citation": "strip.jpg pand 10 (x 1657-1820 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -640,7 +822,11 @@
       "windows": "t-window",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [3.6, 3.4, 3.2],
+      "storeyHeights": [
+       3.6,
+       3.4,
+       3.2
+      ],
       "windowSurround": "sill",
       "dormers": 1,
       "dormerStyle": "plain",
@@ -657,11 +843,15 @@
      "stone": "#d8d2c4",
      "cornice": "#cfc8b8"
     },
-    "roof": {"material": "slate"}
+    "roof": {
+     "material": "slate"
+    }
    },
    "groundFloor": {
     "use": "shop",
-    "bag": ["winkelfunctie"],
+    "bag": [
+     "winkelfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "bag-only",
     "note": "strip 2024-12-03: dark storefront with dark red fascia, 3 storeys, 2 bays, simple cornice and 1 dormer."
@@ -674,7 +864,12 @@
     "signage": "none legible",
     "roofline": "simple cornice with 1 dormer",
     "citation": "strip.jpg pand 11 (x 1820-1986 px)",
-    "photoRows": [1, 2, 2, 1],
+    "photoRows": [
+     1,
+     2,
+     2,
+     1
+    ],
     "photoGables": 0
    }
   },
@@ -695,7 +890,11 @@
       "windows": "t-window",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [4.1, 4.4, 4.2],
+      "storeyHeights": [
+       4.1,
+       4.4,
+       4.2
+      ],
       "windowSurround": "stone-lintel",
       "dormers": 1,
       "dormerStyle": "pediment",
@@ -712,11 +911,15 @@
      "stone": "#d8d2c4",
      "cornice": "#d4cec0"
     },
-    "roof": {"material": "red-tile"}
+    "roof": {
+     "material": "red-tile"
+    }
    },
    "groundFloor": {
     "use": "other",
-    "bag": ["bijeenkomstfunctie"],
+    "bag": [
+     "bijeenkomstfunctie"
+    ],
     "photoDate": "2024-12-03",
     "agreement": "bag-only",
     "note": "strip 2024-12-03: beige awning storefront, 3 storeys, 3 bays, bracketed cornice and ornate pediment dormer."
@@ -729,142 +932,12 @@
     "signage": "none",
     "roofline": "bracketed cornice with 1 pediment dormer",
     "citation": "strip.jpg pand 12 (x 1986-2233 px)",
-    "photoRows": [1, 3, 3, 1],
-    "photoGables": 0
-   }
-  },
-  {
-   "pandId": "0363100012165079",
-   "slug": "vface-165079",
-   "address": "Vijzelstraat 105-111A",
-   "design": {
-    "fronts": [
-     {
-      "id": "a",
-      "street": "Vijzelstraat",
-      "share": 0.28,
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "bracketed",
-      "doorBay": null,
-      "windows": "t-window",
-      "bays": 3,
-      "storeys": 3,
-      "storeyHeights": [3.8, 4.1, 4.0],
-      "windowSurround": "keystone",
-      "dormers": 1,
-      "dormerStyle": "pediment",
-      "palette": {
-       "brick": "#50524e",
-       "frame": "#dedad0",
-       "stone": "#d8d2c4"
-      },
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#dedad0"
-      }
-     },
-     {
-      "id": "b",
-      "street": "Vijzelstraat",
-      "share": 0.18,
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "bracketed",
-      "doorBay": null,
-      "windows": "arched",
-      "bays": [1, 2, 1, 3],
-      "storeys": 4,
-      "storeyHeights": [3.8, 3.8, 3.8, 3.3],
-      "bayWindows": {"bay": 0, "storeys": [2]},
-      "dormers": 0,
-      "palette": {
-       "brick": "#543f35",
-       "frame": "#dedad0",
-       "stone": "#c8b8a4"
-      },
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#5c241c"
-      }
-     },
-     {
-      "id": "c",
-      "street": "Vijzelstraat",
-      "share": 0.16,
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "simple",
-      "doorBay": null,
-      "windows": "sash",
-      "bays": 2,
-      "storeys": 3,
-      "storeyHeights": [3.8, 3.8, 3.7],
-      "windowSurround": "sill",
-      "dormers": 1,
-      "dormerStyle": "pediment",
-      "palette": {
-       "brick": "#4c4a44",
-       "frame": "#dedad0",
-       "stone": "#d4cec0"
-      },
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#dcd6c8"
-      }
-     },
-     {
-      "id": "d",
-      "street": "Vijzelstraat",
-      "share": 0.38,
-      "basement": "none",
-      "hoist": false,
-      "gable": "cornice",
-      "cornice": "heavy",
-      "doorBay": null,
-      "windows": "t-window",
-      "bays": 3,
-      "storeys": 4,
-      "storeyHeights": [3.8, 4.0, 3.8, 3.5],
-      "windowSurround": "keystone",
-      "dormers": 0,
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#243632"
-      }
-     }
+    "photoRows": [
+     1,
+     3,
+     3,
+     1
     ],
-    "palette": {
-     "brick": "#5f5a56",
-     "frame": "#dedad0",
-     "door": "#243632",
-     "stone": "#d8d2c4",
-     "cornice": "#d4cec0"
-    },
-    "roof": {"material": "slate"}
-   },
-   "groundFloor": {
-    "use": "shop",
-    "name": "Vlaamsch Broodhuis",
-    "category": "shop=bakery",
-    "osm": {"type": "node", "id": 7824913273, "name": "Vlaamsch Broodhuis"},
-    "bag": ["winkelfunctie", "woonfunctie"],
-    "photoDate": "2024-12-03",
-    "agreement": "osm-and-photo",
-    "note": "strip 2024-12-03: corner pand spans 4 historic fronts (105-111A): 3-bay dark brick + pediment dormer, 4-storey brick with red oriel, narrow 2-bay house, ornate 4-storey corner Vlaamsch Broodhuis."
-   },
-   "rhythm": {
-    "bays": "4 fronts: a 3 bays, b 2/1/3 bays, c 2 bays, d 3 bays",
-    "windowsPerStorey": "a: shop | 3 | 3 | dormer; b: shop | 2 | 1 oriel | 3; c: shop | 2 | 2 | dormer; d: shop | 3 | 3 | 3 | dormer",
-    "symmetry": "each front symmetric",
-    "groundFloor": "four storefronts along corner block",
-    "signage": "VLAAMSCH BROODHUIS on dark green corner fascia",
-    "roofline": "varied cornices and pediment dormers",
-    "citation": "strip.jpg pand 13 (x 2233-2930 px)",
-    "photoRows": [4, 10, 9, 6, 2],
     "photoGables": 0
    }
   }
@@ -872,15 +945,31 @@
  "continuity": {
   "streetLevel": "shared",
   "measuredEaves": [
-   {"pand": "0363100012180260", "stripRow": 437, "evidence": "2024-12-03 strip: cornice at ~12.4 m"},
-   {"pand": "0363100012180259", "stripRow": 460, "evidence": "2024-12-03 strip: cornice at ~11.8 m"},
-   {"pand": "0363100012175158", "stripRow": 557, "evidence": "2024-12-03 strip: spout gable foot at ~9.4 m (3DBAG 8.32 m misreads)"},
-   {"pand": "0363100012175157", "stripRow": 557, "evidence": "2024-12-03 strip: bell gable foot at ~9.4 m"},
-   {"pand": "0363100012175155", "stripRow": 385, "evidence": "2024-12-03 strip: cornice at ~13.7 m"},
-   {"pand": "0363100012165079", "front": "a", "stripRow": 445, "evidence": "2024-12-03 strip: 105 cornice at ~12.2 m"},
-   {"pand": "0363100012165079", "front": "b", "stripRow": 337, "evidence": "2024-12-03 strip: 107 top cornice at ~14.9 m"},
-   {"pand": "0363100012165079", "front": "c", "stripRow": 465, "evidence": "2024-12-03 strip: 109 cornice at ~11.7 m"},
-   {"pand": "0363100012165079", "front": "d", "stripRow": 333, "evidence": "2024-12-03 strip: 111 cornice at ~15.0 m"}
+   {
+    "pand": "0363100012180260",
+    "stripRow": 437,
+    "evidence": "2024-12-03 strip: cornice at ~12.4 m"
+   },
+   {
+    "pand": "0363100012180259",
+    "stripRow": 460,
+    "evidence": "2024-12-03 strip: cornice at ~11.8 m"
+   },
+   {
+    "pand": "0363100012175158",
+    "stripRow": 557,
+    "evidence": "2024-12-03 strip: spout gable foot at ~9.4 m (3DBAG 8.32 m misreads)"
+   },
+   {
+    "pand": "0363100012175157",
+    "stripRow": 557,
+    "evidence": "2024-12-03 strip: bell gable foot at ~9.4 m"
+   },
+   {
+    "pand": "0363100012175155",
+    "stripRow": 385,
+    "evidence": "2024-12-03 strip: cornice at ~13.7 m"
+   }
   ],
   "corniceGroups": [],
   "identical": [],

@@ -1,0 +1,36 @@
+{
+ "id": "prinsengracht-278-280",
+ "name": "Prinsengracht 278-280",
+ "heightMetres": 14.6,
+ "galleryView": {
+  "yawDeg": 94,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012173901 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012173901 Prinsengracht 280; 0363100012173903 Prinsengracht 278",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "ochre": "#94705a",
+  "pink": "#e6e1d4",
+  "bronze": "#4d4a4c"
+ },
+ "attribution": {
+  "title": "Prinsengracht 278-280",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  160,
+  338
+ ]
+}

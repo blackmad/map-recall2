@@ -61,6 +61,6 @@ assert.match(seriesCard.longDetail, /Herbert Nouwens/);
 assert.equal(proto._cardForClickedBuilding.call(host, label(thin)), null, 'a thin artwork with no building under it opens nothing');
 const under = proto._cardForClickedBuilding.call(host, label(thin, { id: 'NL.IMBAG.Pand.1', footprint: box(thin[2], thin[3]), height: 9 }));
 assert.equal(under.type, 'building', 'a thin artwork over a building opens the building');
-assert.equal(under.name, 'Built 1895');
+assert.equal(under.name, 'This building');
 assert.doesNotMatch(`${under.name} ${under.detail}`, /artwork/i);
 console.log('Runtime: series piece opens its card; thin artwork opens the building under it, or nothing.');

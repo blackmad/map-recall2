@@ -29,7 +29,11 @@
    "retailSlot": {
     "paint": "#7a1c1c",
     "evidence": "restaurant with a red awning, 2022-04-26"
-   }
+   },
+   "panes": [
+    2,
+    3
+   ]
   }
  ],
  "roof": {

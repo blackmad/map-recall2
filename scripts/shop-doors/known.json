@@ -1,0 +1,11 @@
+{
+ "note": "Shop buildings that still have no door on any front (scripts/shop-doors/census.ts --check): the list may only get shorter.",
+ "ids": [
+  "0363100012172811",
+  "0363100012172951",
+  "0363100012175428",
+  "0363100012176070",
+  "0363100012177284",
+  "0363100012177627"
+ ]
+}

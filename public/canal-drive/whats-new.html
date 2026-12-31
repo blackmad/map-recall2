@@ -74,8 +74,19 @@
   .more:hover{border-color:var(--accent)}
   h2.sec{font:700 26px/1.2 var(--display);margin:56px 0 6px}
   .sec-note{margin:0 0 14px;color:var(--mut);max-width:70ch}
+  .landed-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 10px}
+  .landed-head h3{font:700 19px/1.25 var(--display);margin:0}
+  .landed-head span{color:var(--mut);font-size:13.5px;font-variant-numeric:tabular-nums}
+  .landed-all{margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 14px}
+  .landed-all summary{cursor:pointer;font-weight:600;padding:11px 0;min-height:22px}
+  .landed-all ul{list-style:none;margin:0 0 12px;padding:0;columns:300px 3;column-gap:24px}
+  .landed-all li{break-inside:avoid}
+  .landed-all button{font:inherit;font-size:13.5px;line-height:1.35;text-align:left;color:var(--ink);background:none;border:0;padding:5px 0;cursor:pointer}
+  .landed-all button:hover{text-decoration:underline;text-underline-offset:3px}
+  @media (pointer:coarse){.landed-all button{min-height:44px}}
+  .changes.newest>li{grid-template-columns:minmax(0,1fr)}
   .changes{list-style:none;margin:0 0 28px;padding:0;display:grid;gap:8px}
-  .changes li{display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:10px 12px;border:1px solid var(--line, #e5e1d8);border-radius:10px;background:var(--card, #fff)}
+  .changes li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;padding:10px 12px;border:1px solid var(--line, #e5e1d8);border-radius:10px;background:var(--card, #fff)}
   .changes time{color:var(--mut);font-variant-numeric:tabular-nums;font-size:.92em}
   .changes b{display:block;margin-bottom:2px}
   .changes p{margin:0;color:var(--mut)}
@@ -127,22 +138,12 @@
   noscript{display:block;padding:20px 0}
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<link href="css/tool-page.css" rel="stylesheet">
 </head>
 <body>
+<script src="js/tool-page.bundle.js" data-bar></script>
 <div class="wrap">
-  <nav class="top" aria-label="Galleries">
-    <a href="manual-landmarks.html">Landmark models</a>
-    <a href="manual-ordinary-buildings.html">Ordinary buildings</a>
-    <a href="street-surveys.html">House rows</a>
-    <a href="street-furniture.html">Street furniture</a>
-    <a href="shopfronts.html">Shopfronts</a>
-    <a href="coverage.html">Buurt coverage</a>
-    <a href="landmark-queue.html">Building queue</a>
-    <a href="park-landscape.html">Park views</a>
-    <a href="designs.html">Building designs</a>
-    <a href="devlog.html">Dev log</a>
-    <a href="index.html">Play the game</a>
-  </nav>
+  <nav class="top" id="tool-links" aria-label="Tools"></nav>
   <header class="hero">
     <p class="eyebrow">Ride Amsterdam &middot; the modelled city</p>
     <h1>What's new in Amsterdam</h1>
@@ -186,9 +187,14 @@
   </section>
   <section id="changes-sec" hidden>
     <h2 class="sec" id="changes-title">Changes you can see</h2>
-    <p class="sec-note">Fixes and improvements to the ride itself, not single models: roads, roofs, the ferry, how the city is drawn. Newest first.</p>
-    <ul class="changes" id="changes"></ul>
+    <p class="sec-note">Fixes and improvements to the ride itself, not single models: roads, roofs, the ferry, how the city is drawn. In the order they reached the game, newest first.</p>
+    <div id="changes"></div>
     <button type="button" class="more changes-more" id="changes-more" hidden>Show older changes</button>
+  </section>
+  <section id="tools" aria-labelledby="tools-title">
+    <h2 class="sec" id="tools-title">Tools</h2>
+    <p class="sec-note">Pages to make, turn and compare the things the ride is built from. They all draw with the code of the ride itself.</p>
+    <div id="tool-groups"></div>
   </section>
   <div id="feed"></div>
   <button type="button" class="more" id="more" hidden>Show older</button>
@@ -204,6 +210,7 @@
 </footer>
 
 <script src="./js/whats-new-lightbox.bundle.js"></script>
+<script src="./js/whats-new-landed.bundle.js"></script>
 <script>
 // "Report a problem" in the footer is about the page as a whole, not about whichever model card is drawn first.
 window.CanalFeedbackPage = () => ({ id: 'whats-new', label: "What's New page" });
@@ -560,27 +567,63 @@ function renderShots(note) {
 // Notes come newest first, a page at a time: the first page is what changed lately,
 // and "Show older changes" appends the next page so the whole history stays reachable.
 const NOTES_PAGE = 12;
-const changes = { list: [], shown: 0 };
-function renderChanges(notes) {
-  changes.list = (notes || []).filter(n => n && n.date && n.title).sort((a, b) => b.date.localeCompare(a.date));
-  changes.shown = 0;
+const changes = { list: [], shown: 0, els: new Map() };
+// The order and the headings follow when a note went live, not the day it was written (src/canalRecall/whatsNewLanded.ts):
+// the newest update on its own, then a part for each day.
+const clock = iso => new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+function landedHead(group) {
+  const day = group.at && dayLabel(dayKey(new Date(group.at))).replace(/^(Today|Yesterday) · .*/, '$1');
+  const n = `${fmt(group.notes.length)} change${group.notes.length === 1 ? '' : 's'}`;
+  const head = document.createElement('div'); head.className = 'landed-head';
+  const h = document.createElement('h3'), about = document.createElement('span');
+  h.textContent = group.kind === 'waiting' ? 'Not live yet' : group.kind === 'newest' ? 'Newest update' : day;
+  about.textContent = group.kind === 'newest' ? `${day}, ${clock(group.at)} · ${n}` : n;
+  head.append(h, about);
+  return head;
+}
+// Every title of the newest update, since the notes themselves come a page at a time; open from the start where there is room.
+function landedTitles(group) {
+  const box = document.createElement('details'); box.className = 'landed-all'; box.open = matchMedia('(min-width:760px)').matches;
+  const sum = document.createElement('summary'); sum.textContent = `All ${fmt(group.notes.length)} in this update`;
+  const ul = document.createElement('ul');
+  for (const { note } of group.notes) {
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = note.title;
+    b.addEventListener('click', () => {
+      while (!changes.els.has(note) && changes.shown < changes.list.length) showMoreChanges();
+      changes.els.get(note)?.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' });
+    });
+    li.append(b); ul.append(li);
+  }
+  box.append(sum, ul);
+  return box;
+}
+function renderChanges(notes, landed) {
+  const clean = (notes || []).filter(n => n && n.date && n.title);
+  changes.list = window.CanalWhatsNewLanded.landedGroups(clean, landed).flatMap(group => group.notes.map(({ note, at }, i) => ({ note, at, group, first: i === 0 })));
+  changes.shown = 0; changes.els.clear();
   const sec = $('#changes-sec'); sec.dataset.notes = String(changes.list.length); syncChanges();
   $('#changes').replaceChildren();
   showMoreChanges();
 }
 function showMoreChanges() {
-  const ul = $('#changes');
+  const box = $('#changes');
+  let ul = box.lastElementChild;
   const next = changes.list.slice(changes.shown, changes.shown + NOTES_PAGE);
-  for (const n of next) {
+  for (const { note: n, at, group, first } of next) {
+    if (first) {
+      const newest = group.kind === 'newest';
+      ul = document.createElement('ul'); ul.className = newest ? 'changes newest' : 'changes';
+      box.append(landedHead(group), ...(newest && group.notes.length > 1 ? [landedTitles(group)] : []), ul);
+    }
     const li = document.createElement('li');
-    const t = document.createElement('time'); t.dateTime = n.date; t.textContent = dayLabel(n.date).replace(/^(Today|Yesterday) · /, '$1, ');
+    const t = document.createElement('time'); t.dateTime = at || n.date; t.textContent = at ? clock(at) : '';
     const body = document.createElement('div'); const b = document.createElement('b'); b.textContent = n.title; body.append(b);
     const p = document.createElement('p'); p.textContent = n.text || '';
     if (Array.isArray(n.where) && n.where.length === 2) { const a = document.createElement('a'); a.className = 'where'; a.href = gameUrl(n.where[0], n.where[1]); a.textContent = 'Ride there'; p.append(a); }
     body.append(p);
     const shots = renderShots(n); if (shots) body.append(shots);
     body.append(feedbackButton(n.title, () => window.CanalWhatsNewFeedback.entryFeedback(n), 'entry-fb'));
-    li.append(t, body); ul.append(li);
+    li.append(...(group.kind === 'newest' ? [] : [t]), body); ul.append(li); changes.els.set(n, li);
   }
   changes.shown += next.length;
   const left = changes.list.length - changes.shown;
@@ -588,14 +631,15 @@ function showMoreChanges() {
   more.hidden = left <= 0;
   more.textContent = `Show older changes (${fmt(left)} more)`;
 }
-function renderCounts({ city, covered, kinds }) {
+function renderCounts({ city, covered, kinds, ring }) {
   const set = (k, n, note) => { $(`[data-k="${k}"]`).textContent = fmt(n); if (note) $(`[data-note="${k}"]`).textContent += note; };
-  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city`);
+  set('covered', covered, `, ${(100 * covered / city).toFixed(1)} % of the ${fmt(city)} in the city${ring ? ` and ${(100 * ring.covered / ring.city).toFixed(1)} % inside the A10` : ''}`);
   for (const k of ['landmarks', 'ordinary', 'rows']) set(k, kinds[k].buildings, `, in ${fmt(kinds[k].models)} models`);
   set('designs', kinds.designs.buildings); set('fronts', kinds.fronts.buildings);
 }
 async function init() {
-  fetchJson('./whats-new-notes.json').then(j => renderChanges(j.notes)).catch(() => {});
+  Promise.all([fetchJson('./whats-new-notes.json'), fetchJson('./whats-new-landed.json')]).then(([j, landed]) => renderChanges(j.notes, landed))
+    .catch(err => { window.whatsNew.errors.push({ error: `changes: ${err}` }); });
   const planReady = fetchJson('./coverage-plan.json').then(renderPlan).catch(err => { window.whatsNew.errors.push({ error: `coverage-plan: ${err}` }); });
   const [dates, firstAddedJson, sig, ord, chunkJson, furnitureJson] = await Promise.all([
     fetchJson('./models/model-dates.json'), fetchJson('./models/model-first-added.json').catch(() => ({ models: {} })),

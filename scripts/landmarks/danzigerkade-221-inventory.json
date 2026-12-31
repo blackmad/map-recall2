@@ -1,0 +1,135 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-221",
+ "pand": "0363100012238939",
+ "brief": "scripts/landmarks/danzigerkade-221-brief.md",
+ "signature": [
+  "dk221-rhythm"
+ ],
+ "walls": [
+  {
+   "tag": "w01-164",
+   "bearing": 164,
+   "lengthM": 38.4,
+   "centre": [
+    4.875339,
+    52.4004575
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00863",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk221-rhythm",
+     "kind": "other",
+     "where": "tall windows and brown panels in turn, shifted a bay per floor",
+     "approxSizeM": [
+      38,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00869",
+     "how": "sheet() with hollows"
+    }
+   ]
+  },
+  {
+   "tag": "w02-254",
+   "bearing": 254,
+   "lengthM": 26.8,
+   "centre": [
+    4.8750125,
+    52.4005245
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0001_000080",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-74",
+   "bearing": 74,
+   "lengthM": 26.8,
+   "centre": [
+    4.875555,
+    52.4006215
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00853",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-344",
+   "bearing": 344,
+   "lengthM": 17.2,
+   "centre": [
+    4.8752005,
+    52.4006835
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_004054",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-326",
+   "bearing": 326,
+   "lengthM": 6.9,
+   "centre": [
+    4.875372,
+    52.4007045
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_004055",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-3",
+   "bearing": 3,
+   "lengthM": 6.9,
+   "centre": [
+    4.8750375,
+    52.4006445
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_004054",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-344",
+   "bearing": 344,
+   "lengthM": 6.1,
+   "centre": [
+    4.875457,
+    52.4007295
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_004058",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

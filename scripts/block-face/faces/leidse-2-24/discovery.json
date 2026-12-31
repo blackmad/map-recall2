@@ -14,8 +14,7 @@
   "0363100012171601",
   "0363100012171602",
   "0363100012171666",
-  "0363100012171664",
-  "0363100012171667"
+  "0363100012171664"
  ],
  "ends": [
   {
@@ -367,6 +366,10 @@
   {
    "pandId": "0363100012251815",
    "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012171667",
+   "reason": "drawn whole by its own model, leidsestraat-2"
   }
  ],
  "areaHalfSizeM": 90,
@@ -499,16 +502,6 @@
    "roofMaxM": 18.46,
    "storeys3dbag": 4,
    "builtYear": 1706,
-   "uncertainty": []
-  },
-  {
-   "pandId": "0363100012171667",
-   "alongM": 0,
-   "widthM": 6.52,
-   "eavesM": 19.07,
-   "roofMaxM": 23.7,
-   "storeys3dbag": 0,
-   "builtYear": 1680,
    "uncertainty": []
   }
  ]

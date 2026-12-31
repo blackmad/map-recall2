@@ -282,7 +282,9 @@ export function classify(trace: Trace, where: Place): Reading {
   }
   for (const path of trace.writes.keys()) {
     const spot = locate(path, where);
-    if (typeof spot !== 'object' || under(spot.repo, '.cache')) continue;
+    // Per-worktree diagnostic dumps under gitignored artifacts/ need not exist in another checkout for a green verdict
+    // to hold; a unit that reads an unwritten artifacts/ file still records it in inputs above.
+    if (typeof spot !== 'object' || under(spot.repo, '.cache') || under(spot.repo, 'artifacts')) continue;
     reading.outputs.push(spot.repo);
   }
   if (reading.outputs.length > MAX_OUTPUTS) return no(`writes ${reading.outputs.length} files`);

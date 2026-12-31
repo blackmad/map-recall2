@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {longBand} from './hand-block-kit';
-import {front, pair, windowKinds} from './canal-monument-row-kit';
+import {front, pair, STOUT, windowKinds} from './canal-monument-row-kit';
 import {gableFace, gableSeat, type V2} from './canal-gables';
 import {archBand, at, entablature, fan, joinRow, quayRow, raiseRow, ribbon, stoop, surround, wallAnchors, type RowSource} from './quay-row-kit';
 import {cornerBelt, cornerCrown, cornerDormer, wideFrame} from './kalkmarkt-corner-kit';
@@ -17,7 +17,7 @@ import source from './prins-hendrikkade-153-156-footprints.json';
  * The grille's graffiti is left off; rear walls are inferred.
  */
 const C = {corner: 'pink', h154: 'red', h153: 'brick', cream: 'ochre', shop: 'blue', leaf: 'green', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
-const {SASH} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD, SHOP: SHOPD} = windowKinds(C.dark, C.dark);
+const {SASH} = windowKinds(C.frame, C.dark, STOUT), {SASH: SASHD, DOOR: DOORD, SHOP: SHOPD} = windowKinds(C.dark, C.dark, STOUT);
 
 export function buildPrinsHendrikkade153156(_w: number, _d: number, b: BuildingTools) {
   const raw = source as unknown as RowSource, q = quayRow(raw, [3.377, -0.345], [-8.603, -11.396]), {L0, P} = q, X = [0, 4.13, 9.41, 12.88, 16.28];

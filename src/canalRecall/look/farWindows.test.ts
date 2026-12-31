@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { cityProgramKey, variantDefines, type CityVariant } from './cityLook.ts';
 import { createLitFacadeMaterial } from '../rendererShared/litFacadeMaterial.ts';
-import { FAR_WINDOWS_DESKTOP_DEFAULT, FAR_WINDOWS_TOUCH_DEFAULT, farWindowWeight, farWindowsEnabled } from './windowSdf.ts';
+import { FAR_WINDOWS_DESKTOP_DEFAULT, farWindowWeight, farWindowsEnabled } from './windowSdf.ts';
 import { createWindowTableTexture } from './windowTable.ts';
 import { FACADE_TIER_GLSL, facadeTierUniform, facadeTierWeights } from '../roofTier.ts';
 import { depthFadeDetail, depthFadeRange } from './depthFade.ts';
@@ -21,9 +21,10 @@ const withGlobal = <T>(key: string, value: unknown, fn: () => T): T => {
 
 test('flags: desktop on, touch off; ?farWindows=0|1 and the global win', () => {
   assert.equal(FAR_WINDOWS_DESKTOP_DEFAULT, true);
-  assert.equal(FAR_WINDOWS_TOUCH_DEFAULT, false, 'touch has no analytic windows by default and is unmeasured');
   assert.equal(farWindowsEnabled(false), true);
-  assert.equal(farWindowsEnabled(true), false);
+  assert.equal(farWindowsEnabled(true), true, 'touch follows the analytic windows');
+  assert.equal(withGlobal('location', { search: '?windowSdf=0' }, () => farWindowsEnabled(true)), false, 'one switch gives phones their old windows');
+  assert.equal(withGlobal('location', { search: '?windowSdf=0' }, () => farWindowsEnabled(false)), true);
   assert.equal(withGlobal('location', { search: '?farWindows=0' }, () => farWindowsEnabled(false)), false);
   assert.equal(withGlobal('location', { search: '?farWindows=1' }, () => farWindowsEnabled(true)), true);
   assert.equal(withGlobal('__canalRecallFarWindows', false, () => farWindowsEnabled(false)), false);
@@ -31,8 +32,8 @@ test('flags: desktop on, touch off; ?farWindows=0|1 and the global win', () => {
 
 test('defines and keys: FAR_WINDOWS on facade chunks when asked (analytic or painted windows); flag-off programs unchanged', () => {
   const v: CityVariant = { lit: true, kind: 'chunk', swap: true, windows: true };
-  assert.equal(cityProgramKey(v), 'city-look-v4|lit|chunk|swap|wsdf2');
-  assert.equal(cityProgramKey({ ...v, farWindows: true }), 'city-look-v4|lit|chunk|swap|wsdf2|fwin');
+  assert.equal(cityProgramKey(v), 'city-look-v4|lit|chunk|swap|wsdf2|inset');
+  assert.equal(cityProgramKey({ ...v, farWindows: true }), 'city-look-v4|lit|chunk|swap|wsdf2|inset|fwin');
   assert.ok('FAR_WINDOWS' in variantDefines({ ...v, farWindows: true }));
   assert.ok(!('FAR_WINDOWS' in variantDefines(v)));
   assert.ok('FAR_WINDOWS' in variantDefines({ ...v, windows: false, farWindows: true }), 'painted windows (?windowSdf=0)');
@@ -41,8 +42,8 @@ test('defines and keys: FAR_WINDOWS on facade chunks when asked (analytic or pai
   const table = createWindowTableTexture(THREE, 'photo');
   const on = createLitFacadeMaterial(THREE, undefined, { windowTable: table, farWindows: true });
   const off = createLitFacadeMaterial(THREE, undefined, { windowTable: table });
-  assert.equal(on.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2-fwin');
-  assert.equal(off.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2');
+  assert.equal(on.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2-inset-fwin');
+  assert.equal(off.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2-inset');
   assert.ok('FAR_WINDOWS' in on.defines && !('FAR_WINDOWS' in off.defines));
   const painted = createLitFacadeMaterial(THREE, undefined, { farWindows: true });
   assert.ok('FAR_WINDOWS' in painted.defines && !('CITY_WINDOW_SDF' in painted.defines));

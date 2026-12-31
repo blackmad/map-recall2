@@ -158,7 +158,7 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
   face(-0.1, 0.1, 0.3, crown - A.curveBarM, F + 0.002, H.door);
   for (const s of [-1, 1]) face(s * (d - 0.1) - 0.06, s * (d - 0.1) + 0.06, 0.3, headAt(d) - A.curveBarM, F + 0.002, H.door);
   // The name, small on the right-hand pane over its bar.
-  const lines = r.name && r.letters !== undefined ? nameLines(r.name).map(glyphLayout).filter(l => l.quads.length) : [], from = d + w / 2 + A.namePadM, z0 = A.barAtM + 0.06 + A.namePadM;
+  const lines = r.name && r.letters !== undefined ? nameLines(r.name).map(l => glyphLayout(l)).filter(l => l.quads.length) : [], from = d + w / 2 + A.namePadM, z0 = A.barAtM + 0.06 + A.namePadM;
   let h = lines.length ? A.nameM : 0;
   // The letters' size and the arch's width at their top settle in a few rounds.
   for (let k = 0; k < 12 && h; k++) h = Math.min(h, (chord(z0 + lines.length * h) - A.curveBarM - A.namePadM - from) / Math.max(...lines.map(l => l.width)));
@@ -170,7 +170,7 @@ export function archUnitTris(r: ArchUnitRow): ArchTri[] {
         const [m0, m1] = q.z ?? [0, 1], a0 = from + q.a0 * h, a1 = from + q.a1 * h, y0 = foot + m0 * h, y1 = foot + m1 * h, o = F + (q.z ? 0.007 : 0.004), [u0, v0, u1, v1] = q.rect;
         const at: V3[] = [P(a0, o, y0), P(a1, o, y0), P(a1, o, y1), P(a0, o, y1)], uv: V2[] = [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], first = out.length;
         poly(at, OUT, ink.hex);
-        for (const t of out.slice(first)) { t.layer = r.letters; t.accentHex = ink.accentHex; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
+        for (const t of out.slice(first)) { t.layer = r.letters! + q.page; t.accentHex = ink.accentHex; t.uv = t.p.map(p => uv[at.indexOf(p)]); }
       }
     });
   }
