@@ -22,12 +22,32 @@ function makeBatch(extra: Partial<ConstructorParameters<typeof LandmarkBatch>[1]
   const configured: string[] = [];
   const batch = new LandmarkBatch(THREE, {
     parent, origin: ORIGIN, material: key => new THREE.MeshLambertMaterial({ vertexColors: true, fog: key !== 'noFade' }),
-    configure: (_mesh, key) => configured.push(key), initialInstances: 2, initialVertices: 30, initialIndices: 30, ...extra,
+    configure: (_mesh, key) => { configured.push(key); }, initialInstances: 2, initialVertices: 30, initialIndices: 30, ...extra,
   });
   return { batch, parent, configured };
 }
 
 const at = (x: number, y: number) => new THREE.Matrix4().makeTranslation(x, y, 0).multiply(new THREE.Matrix4().makeScale(4e-8, -4e-8, 4e-8));
+
+test('a batch whose shader is being built stays out of the picture until it is ready', async () => {
+  let ready = () => {};
+  const drawn: string[] = [];
+  const { batch, parent } = makeBatch({ configure: (_mesh, key) => key === 'fade' ? new Promise<void>(r => { ready = r; }) : undefined, onDrawn: key => drawn.push(key) });
+  assert.ok(batch.add('a#0', 'fade', lod2Geometry(1), at(0.51, 0.33)));
+  assert.ok(batch.add('a#1', 'noFade', lod2Geometry(1), at(0.51, 0.33)));
+  assert.deepEqual([batch.drawn('fade'), batch.drawn('noFade'), parent.children.map(c => c.visible)], [false, true, [false, true]]);
+  ready(); await new Promise(r => setTimeout(r));
+  assert.deepEqual([batch.drawn('fade'), drawn], [true, ['fade']]);
+});
+
+test('a batch thrown away while its shader is built says nothing more', async () => {
+  let ready = () => {};
+  const drawn: string[] = [];
+  const { batch } = makeBatch({ configure: () => new Promise<void>(r => { ready = r; }), onDrawn: key => drawn.push(key) });
+  batch.add('a#0', 'fade', lod2Geometry(1), at(0.51, 0.33));
+  batch.dispose(); ready(); await new Promise(r => setTimeout(r));
+  assert.deepEqual(drawn, []);
+});
 
 test('add, remove and re-add keep one instance per model, one batch per key', () => {
   const seenAttrs: string[][] = [];

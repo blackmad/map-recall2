@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Shop fronts in special buildings wait for their shader (2026-12-31)
+
+- The first ride in a fresh iPhone simulator stopped for 0.37 to 0.43 s about 17 s in, every time, and not on the ride after: Safari keeps finished shaders. The first special building with a fitted shop front came into range there. Its shared batch asked for a shader and was drawn in the next frame, which then waited for it.
+- A batch (`landmarks/landmarkBatch.ts`) now stays out of the picture until its shader is ready. Whole models in a batch draw themselves until then. Two phone pictures are the same to the pixel.
+- Ruled out on the way: the first draw with a new combination of shader, blending and vertex layout costs at most 17 ms in a ride (42 in one), though about 30 such draws come in 25 s.
+
 ## Smooth edges without Safari's memory clean-ups (2026-12-31)
 
 - Safari's engine charges its memory accounting for the canvas's own smoothed picture again on every frame, 402 x 778 x 32 bytes, though nothing is kept. So it cleans up the page's memory again and again during a ride, 20 to 30 ms each time.
