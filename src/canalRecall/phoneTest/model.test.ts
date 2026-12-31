@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { restText, whyText } from './why.ts';
 import { classifyHitches } from '../engine/hitchClassify.ts';
-import { atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
+import { housesText, nearestBare, atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -170,4 +170,21 @@ test('slow frames without a cause: what the middle one was made of, how many fol
   assert.match(restText(hitchList, rafs), /^rest 4x 50 = work \d+, busy \d+, wait \d+, runs 2, uploads 1$/);
   assert.equal(restText([], rafs), '');
   assert.match(whyText({ byClass, causes: [{ cause: 'unknown', n: 4, totalMs: 200, maxMs: 50 }], byKindAll: {} }, rafs, 'rest 4x'), /unknown 200 \| rest 4x$/);
+});
+
+test('the houses test rides both ways twice, plain first and last, and says how near a bare house was', () => {
+  assert.deepEqual(planRides('houses', ''), ['houses-built', 'houses-ready', 'houses-ready', 'houses-built']);
+  assert.deepEqual(['houses-built', 'houses-ready'].map(id => new URLSearchParams(rideQuery(id)).get('finishedHouses')), ['0', '1']);
+  assert.ok(atRiderSpeed('houses-ready'));
+  // The Westermarkt lies in 67314/43072; the square two to the east starts about 190 to 370 m away.
+  const at = [52.37437, 4.88373] as const, groups = new Map(['near:67314/43072', 'extras:67314/43072', 'extras:67316/43072'].map(k => [k, 1])), tiles = new Set(['67314/43072', '67316/43072', '67317/43072']);
+  const bare = (...there: string[]) => nearestBare(at, { detailTiles: tiles, sourceGroups: groups, chunks: new Map(there.map(k => [k, 1])) });
+  assert.equal(bare('near:67314/43072'), 0);
+  const east = bare('near:67314/43072', 'extras:67314/43072')!;
+  assert.ok(east > 180 && east < 380, String(east));
+  assert.equal(bare(...groups.keys()), null, 'a square without houses is not waited for');
+  const stats = { used: 34, otherSign: 1, noFile: 5, failed: 0 };
+  assert.equal(housesText([null, 40, 90, 150], { stats, off: null }, true), 'houses without windows or doors: within 50 m in 1, 100 m in 2, 200 m in 3 of 4 looks; 34 from files, 6 built');
+  assert.match(housesText([null], { stats, off: 'made by other building code' }, true), /no files: made by other building code$/);
+  assert.ok(!housesText([null], { stats, off: 'index not read' }).includes('files'));
 });
