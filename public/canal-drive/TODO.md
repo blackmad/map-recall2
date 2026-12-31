@@ -25,12 +25,9 @@ The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Lef
 - **Ordinary hand-made houses in the same squares**, then a stress scene at the density of a finished city.
 - Computers rebuild some near squares twice while the city streams in (7 of 31 jobs in one ride, 16 of 91 s of worker time): find out why.
 
-## Building models off the site (P1, 2026-12-30) — HISTORY "Building models get a hosting project of their own"
+## Where the building models are kept (P2, 2026-12-31) — HISTORY "Building models leave the site"
 
-The site is close to the 20,000 files its host takes, and only this step makes room. After a live release in stage `use` without failed models: set `stage` in
-`src/canalRecall/modelProjects.json` to `only`. The site drops by about 7,000 files, and old model addresses are sent on (open `/artis-animals.html` on the live site to see that they are).
-
-- Before a second project: the models are 776 MB in git and the whole city would be near 10 GB; decide where they are kept.
+- Before a second models project (at 18,000 files, about 38,000 covered buildings): the models are 776 MB in git and the whole city would be near 10 GB; decide where they are kept.
 
 ## Gaps and flicker: the ground's last pass (P1, 2026-12-25) — HISTORY "One owner for every spot of ground"
 
