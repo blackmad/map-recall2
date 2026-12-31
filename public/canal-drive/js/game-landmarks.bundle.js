@@ -1095,6 +1095,9 @@
     "ride.personalBest.old": "Personal best  {time}",
     "ride.arrival.neighborhoodWiki": "Neighbourhood  \xB7  Wikipedia",
     "ride.paused": "Paused",
+    "ride.pause": "Pause",
+    "ride.version": "Version {build}",
+    "ride.reportProblem": "Report a problem",
     "ferry.docked": "Docked",
     "ferry.boatFrom": "Canal boat from {name}",
     "ferry.ferryFrom": "Ferry from {name}",
@@ -2010,6 +2013,9 @@
     "ride.personalBest.old": "Persoonlijk record  {time}",
     "ride.arrival.neighborhoodWiki": "Buurt  \xB7  Wikipedia",
     "ride.paused": "Pauze",
+    "ride.pause": "Pauzeren",
+    "ride.version": "Versie {build}",
+    "ride.reportProblem": "Meld een probleem",
     "ferry.docked": "Aangemeerd",
     "ferry.boatFrom": "Grachtenboot vanaf {name}",
     "ferry.ferryFrom": "Pont vanaf {name}",
@@ -2399,6 +2405,16 @@
     terracotta: enamelTheme.copper,
     ochre: enamelTheme.rivet
   };
+  var plateTheme = {
+    /** The round direction signs, a lighter blue than the street-name plates, as on the street. */
+    blue: "#0a4da2",
+    /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
+    red: "#b23a3a",
+    yellow: "#ffe27a",
+    black: "#111111",
+    /** What the plates are lettered in, for a canvas font string. */
+    font: enamelTheme.fontSign
+  };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
     card: "rgba(255,255,255,0.94)",
@@ -2430,7 +2446,7 @@
   };
 
   // src/canalRecall/labels/labelStyle.ts
-  var PILL_FONT = `700 12px ${hudSurface.fontUi}`;
+  var PILL_FONT = `600 14px ${plateTheme.font}`;
 
   // src/canalRecall/orientationPois.ts
   var SPOILER_MIN_LENGTH = 5;
@@ -6524,7 +6540,7 @@ ${register}` : detail,
         this._landmarkNoticeHold,
         this._landmarkNoticeState.elapsed
       )) return;
-      if (this.viewport?.mode === "compact" && this._streetStoryCue?.pending) return;
+      if (this.viewport?.mode === "compact" && (this.viewport.parked || this._streetStoryCue?.pending)) return;
       const approached = this._landmarkApproach?.landmark.id;
       const withheld = cardWithheldNames(this);
       const open = candidates.filter((landmark) => landmark.id !== approached && !cardTitleSpoils(landmark, withheld));

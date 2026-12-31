@@ -997,6 +997,12 @@ export class GamePresentationRuntime {
     // Chained stops (chainedRunRuntime.ts): the run's clock, idle end, E key.
     this._runTick();
 
+    const parked = this.controlMode === 'street' && !!this.player?.streetFollowView?.parked;
+    if (!!this.viewport.parked !== parked) {
+      this.viewport.parked = parked;
+      this.input.layoutPad?.();
+    }
+
     // The arrival card is a full-screen modal; on a phone the settings and help
     // buttons sat on top of its actions in the bottom-right corner.
     const utility = document.getElementById('utility-buttons');
@@ -1006,22 +1012,29 @@ export class GamePresentationRuntime {
       // stay out of the way until asked for: a tap on the
       // map (not the stick), a mouse move or a non-steering key brings them up
       // for a moment. Keys G and ? work regardless (utilityTuck.ts).
-      const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen });
+      const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen, phone: this.viewport.mode === 'compact' });
       const display = visibility === 'none' ? 'none' : '';
-      const domCache = (utility as HTMLElement & { __canalUtilityDom?: { display?: string; rideTop?: string; beside?: boolean; tuckedAll?: boolean; tucked?: boolean } });
+      const domCache = (utility as HTMLElement & { __canalUtilityDom?: { display?: string; rideTop?: string; beside?: boolean; pauseOnly?: boolean; tuckedAll?: boolean; tucked?: boolean } });
       const prevDom = (domCache.__canalUtilityDom ||= {});
       if (prevDom.display !== display) {
         utility.style.display = display;
         prevDom.display = display;
       }
-      const riding = visibility === 'tuckable';
+      const pauseOnly = visibility === 'pause-button';
+      const riding = visibility === 'tuckable' || pauseOnly;
+      if (prevDom.pauseOnly !== pauseOnly) {
+        utility.classList.toggle('pause-only', pauseOnly);
+        prevDom.pauseOnly = pauseOnly;
+      }
       const now = performance.now();
-      // On an upright phone the lower corners belong to the thumbs, so on a ride the cluster opens under the top cards,
-      // opposite the minimap, or under the compass where that is drawn there.
+      // On an upright phone the lower corners belong to the thumbs, so on a ride the pause button stands under
+      // the minimap, or under the compass where that is drawn there.
       const beside = riding && this.state === GameState.RACING && this.viewport.mode === 'compact' && this.viewport.orientation === 'portrait'
-        ? this._hudRects().compass : null;
+        ? this._hudRects() : null;
       if (beside) {
-        const rideTop = `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`;
+        // Under the map it keeps its place when a text opens under the sign beside it.
+        const { compass, minimap } = beside, underMap = this.showMiniMap && !this._compassDrawn() && minimap.x > this.viewport.width / 2;
+        const rideTop = `${Math.round((underMap ? minimap.y + minimap.height + 8 : compass.y + (this._compassDrawn() ? compass.height + 8 : 0)) * this.viewport.scale)}px`;
         if (prevDom.rideTop !== rideTop) {
           utility.style.setProperty('--ride-top', rideTop);
           prevDom.rideTop = rideTop;
@@ -1048,7 +1061,8 @@ export class GamePresentationRuntime {
           this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
         }
       }
-      let revealed = !riding || now < (this._utilityRevealUntil || 0);
+      // The pause button stays up; only the flight over the city goes without it.
+      let revealed = pauseOnly ? !this._intro : !riding || now < (this._utilityRevealUntil || 0);
       // An open question card wins over any reveal when the cluster would
       // sit on it: on a phone it covered the fourth answer and "No idea"
       // (teaser 2026-10-22). Keys G and ? still open settings and help.
@@ -1221,7 +1235,7 @@ export class GamePresentationRuntime {
     this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
     // The tag marks where the ride begins; once under way it only floats (d18eca).
     // The start flight says "You" at the same spot.
-    this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+    this.track.startTagGone = !!this._intro || this.viewport.mode === 'compact' || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
 
 
     // Streets stay named on the map once you have been told the name, in the
@@ -1453,7 +1467,8 @@ export class GamePresentationRuntime {
     if (compact && this._landmarkNotice && this._landmarkNoticeSource !== 'click' && this._landmarkNoticeSource !== 'arrival'
       && this._landmarkNoticeState.elapsed >= LEAVE_SECONDS && this._streetStoryCue?.waiting(name)) this._clearLandmarkNotice();
     return (this._streetStoryCue ||= new StreetStoryCue()).update({
-      name, now: this.raceTime,
+      // Before the bike has set off a phone shows where you are and how to go, and no more.
+      name: compact && this.viewport.parked ? '' : name, now: this.raceTime,
       busy: teaching.quizOpen || teaching.promptVisible || teaching.utilityOpen
         || compact && (!!this._landmarkNotice || this._neighborhoodNoticeTimer > 0),
       lineOf: street => {
@@ -1527,7 +1542,7 @@ export class GamePresentationRuntime {
       compact, stacked: this._hudRects().destinationInRecall,
       street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), lead: view.lead, reveal: view.signRevealed, story: view.story,
       // On a ride that teaches, the streets met; it has nothing to say before the first one.
-      score: free || this._delivery ? null : view.tally !== null ? view.tally
+      score: free || this._delivery || compact && this.viewport.parked ? null : view.tally !== null ? view.tally
         : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
       attempts: view.tally !== null ? 1 : this.quizAttempts, rule: view.restrictionNote,
       // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
@@ -1836,6 +1851,7 @@ export class GamePresentationRuntime {
     if (this._shareUrl) actions.push({ id: 'copy', key: 'C', caption: copied ? tr('ride.linkCopied') : tr('ride.shareRoute') });
     const free = !!this.freeRide;
     const name = free ? '' : this._destinationLabel();
+    const build = (window as { CanalRecallBuild?: { short?: string } }).CanalRecallBuild?.short;
     const model: PauseCardModel = {
       title: tr('ride.paused'),
       destination: name ? { label: tr('hud.rideTo'), name } : null,
@@ -1848,6 +1864,14 @@ export class GamePresentationRuntime {
         freeRide: free || !!this._delivery,
       }),
       actions,
+      ...(this.viewport.mode === 'compact' ? {
+        more: [
+          { id: 'settings', key: 'G', caption: tr('utility.settings') },
+          { id: 'help', key: '?', caption: tr('utility.help') },
+          { id: 'report', key: '', caption: tr('ride.reportProblem') },
+        ],
+        build: build ? tr('ride.version', { build }) : '',
+      } satisfies Partial<PauseCardModel> : {}),
       compact: this.viewport.mode === 'compact',
     };
     const key = JSON.stringify(model);

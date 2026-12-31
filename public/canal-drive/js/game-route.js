@@ -155,6 +155,7 @@ class GameRouteRuntime {
   _setupUtilityPanels() {
     this._helpPanel = document.getElementById('help-panel');
     this._landmarkPanel = document.getElementById('landmark-panel');
+    document.getElementById('open-pause').addEventListener('click', () => this._pause());
     document.getElementById('open-help').addEventListener('click', () => this._toggleUtilityPanel(this._helpPanel));
     document.getElementById('open-settings').addEventListener('click', () => this._toggleUtilityPanel('settings'));
     document.querySelectorAll('#help-panel .utility-close, #landmark-panel .utility-close').forEach(button => {

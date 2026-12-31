@@ -18,7 +18,8 @@ import { HUD_MAX_WIDTH_COMPACT, HUD_MAX_WIDTH_DESKTOP } from './viewport.ts';
 export type DpadRect = { x: number; y: number; width: number; height: number };
 
 export type StreetPadButton = 'left' | 'right' | 'back';
-export type StreetPadRects = Readonly<Record<StreetPadButton, DpadRect>>;
+/** `back` is null until the bike has set off: a new rider sees two arrows and one line that says what they do. */
+export type StreetPadRects = Readonly<{ left: DpadRect; right: DpadRect; back: DpadRect | null }>;
 
 export type DpadLayout = {
   /** The box the controls take, in logical canvas units: the stick's square, or the box round the turn buttons. */
@@ -97,7 +98,8 @@ function turnButtonLayout(viewport: Viewport, band: Band): DpadLayout {
   const bottom = band.height - viewport.safeBottom - (upright ? Math.max(CARD_STRIP, (viewport.cardHeight ?? 0) - viewport.safeBottom) + BUTTON_GAP : PAD_MARGIN);
   const x = Math.round(band.x + PAD_MARGIN);
   const width = upright ? Math.round(band.width - PAD_MARGIN * 2) : TURN_BUTTON * 2 + BUTTON_GAP;
-  const height = TURN_BUTTON + BUTTON_GAP + BACK_BUTTON;
+  const parked = !!viewport.parked;
+  const height = TURN_BUTTON + (parked ? 0 : BUTTON_GAP + BACK_BUTTON);
   const y = Math.round(bottom - height);
   const turnY = Math.round(bottom - TURN_BUTTON);
   const cx = x + width / 2;
@@ -109,7 +111,7 @@ function turnButtonLayout(viewport: Viewport, band: Band): DpadLayout {
     buttons: {
       left: { x, y: turnY, width: TURN_BUTTON, height: TURN_BUTTON },
       right: { x: x + width - TURN_BUTTON, y: turnY, width: TURN_BUTTON, height: TURN_BUTTON },
-      back: { x: upright ? x + width - (TURN_BUTTON + BACK_BUTTON) / 2 : cx - BACK_BUTTON / 2, y, width: BACK_BUTTON, height: BACK_BUTTON },
+      back: parked ? null : { x: upright ? x + width - (TURN_BUTTON + BACK_BUTTON) / 2 : cx - BACK_BUTTON / 2, y, width: BACK_BUTTON, height: BACK_BUTTON },
     },
   };
 }
@@ -126,15 +128,15 @@ function awayFrom(point: TouchPoint, rect: DpadRect): number {
 /** The button a press belongs to: the nearest one, so a thumb that wandered off its button still holds one. */
 export function streetPadButtonAt(point: TouchPoint, layout: DpadLayout): StreetPadButton | null {
   if (!layout.buttons) return null;
-  const names: StreetPadButton[] = ['left', 'right', 'back'];
-  const rects = layout.buttons;
-  return names.reduce((best, name) => (awayFrom(point, rects[name]) < awayFrom(point, rects[best]) ? name : best));
+  const { left, right, back } = layout.buttons;
+  const side: StreetPadButton = awayFrom(point, right) < awayFrom(point, left) ? 'right' : 'left';
+  return back && awayFrom(point, back) < awayFrom(point, layout.buttons[side]!) ? 'back' : side;
 }
 
 export function isInsideDpad(point: TouchPoint, layout: DpadLayout | null): boolean {
   if (!layout) return false;
   // The map between the turn buttons is still the map: it can be tapped and dragged.
-  if (layout.buttons) return Object.values(layout.buttons).some(rect => awayFrom(point, rect) <= BUTTON_SLOP);
+  if (layout.buttons) return Object.values(layout.buttons).some(rect => !!rect && awayFrom(point, rect) <= BUTTON_SLOP);
   const { x, y, width, height } = layout.bounds;
   return point.x >= x && point.x <= x + width && point.y >= y && point.y <= y + height;
 }

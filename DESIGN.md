@@ -100,6 +100,10 @@ on a ride is now taken from the street itself, and these rules replace rules 2 t
 7. The picture on a card is the place itself, drawn from the game's own city (`scripts/place-pictures/`): a building or monument alone, a bridge,
    canal, street, square or park as a square piece of the city. A place that cannot be drawn gets no picture, never a stand-in.
 8. Which way the bike goes is shown on the road, not on a plate: a white painted arrow before the crossing, as real lane arrows are (`roadArrow.ts`). It never names a street.
+9. A phone shows what the rider needs now, and the rest is one tap away (David, 2026-12-31: "this UI is chaos"). Before setting off: the sign, the map,
+   the pause button, two arrows and one line (and where the ride goes). While riding, the turn-round button and one text at a time join them. One place is named at a time.
+   Settings, help, the report and the version are on the pause card (`game/pauseCard.ts` `more`). Something new for a phone goes there first, not on the ride.
+   A computer keeps its corner buttons, which come with the mouse.
 
 The colours are the `--plate-*` variables in `css/ui.css`. The paper look still holds for the setup screen, the knowledge screens and the site's pages.
 

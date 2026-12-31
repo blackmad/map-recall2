@@ -101,6 +101,9 @@ export function categoryClass(category: PoiCategory | string | undefined): Label
   }
 }
 
+/** CSS px²: every phone, upright or on its side; no tablet. */
+export const PHONE_AREA = 450_000;
+
 /**
  * How many labels may be in view. Riding (≈2 m) six: a street's worth of
  * cues; from 250 m twelve. Scaled by screen area against the 1440×900
@@ -111,6 +114,8 @@ export function labelBudget(cameraHeightM: number, viewportArea = 1440 * 900): n
   const t = Math.min(1, Math.log2(h / 2) / Math.log2(250 / 2));
   const base = 6 + (BUDGET_AT_250M - 6) * Math.max(0, t);
   const area = Math.min(1, Math.max(0.2, viewportArea / (1440 * 900)));
+  // A phone has the street sign, the map and the buttons to show as well: half as many names (David, 2026-12-31: "this UI is chaos").
+  if (viewportArea <= PHONE_AREA) return Math.max(2, Math.round(base * Math.sqrt(area) / 2));
   return Math.max(4, Math.round(base * Math.sqrt(area)));
 }
 

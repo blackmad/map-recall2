@@ -30,6 +30,7 @@ import type { StreetLabelAnchor, StreetLabelCandidates } from './streetLabelCand
 import type { StreetLabelOcclusion } from '../labels/streetLabelOcclusion';
 import type { StreetLabelPlacement } from '../labels/labelFade';
 import type { StartTagLatch } from './vehicleScreenBox';
+import type { PauseActionId } from './pauseCard';
 
 export type { RecallFeature };
 import type { Bridge, BridgeCrossing, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
@@ -120,7 +121,7 @@ export interface GameCoreHost {
   /** Where the arrival card was last drawn, in canvas units; e2e checks it fits. */
   _finishCardBounds?: { x: number; y: number; w: number; h: number };
   /** Tap targets for the pause card (resume / new route / copy). */
-  _runPauseAction?(id: 'resume' | 'route' | 'copy'): void;
+  _runPauseAction?(id: PauseActionId): void;
   _openRouteSetup?(): void;
 
   /** Owned by the recall subsystem; landmarks needs it to join street names to

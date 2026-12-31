@@ -153,6 +153,8 @@ async function expectTagClear(page: Page, kind: Kind, testInfo: import('@playwri
     expect(vehicle, `${kind} mesh drawn at zoom ${zoom}`).not.toBeNull();
     // The report was a boat of 9 px: whatever the view does with the zoom, the vehicle stays at least twice that.
     expect(Math.hypot(vehicle.right - vehicle.left, vehicle.bottom - vehicle.top), `${kind} px across at zoom ${zoom}`).toBeGreaterThan(18);
+    // A phone has no START tag: the line "Tap an arrow to set off" stands there (2026-12-31).
+    if (testInfo.project.name === 'iphone') { expect(tag, 'no START tag on a phone').toBeNull(); continue; }
     expect(tag, `START tag drawn at zoom ${zoom}`).not.toBeNull();
     // The tag stands over the vehicle (same columns), so clearing it is not an accident of a side offset.
     expect(tag.left < vehicle.right && vehicle.left < tag.right, `START tag above the ${kind} at zoom ${zoom}`).toBe(true);

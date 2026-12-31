@@ -4,7 +4,7 @@
  */
 import { formatRideDistance } from './rideDistance';
 
-export type PauseActionId = 'resume' | 'route' | 'copy';
+export type PauseActionId = 'resume' | 'route' | 'copy' | 'settings' | 'help' | 'report';
 export interface PauseAction { id: PauseActionId; key: string; caption: string; primary?: boolean; done?: boolean }
 
 export interface PauseCardModel {
@@ -15,6 +15,10 @@ export interface PauseCardModel {
   subtitle: string;
   stats: string;
   actions: PauseAction[];
+  /** On a phone, where the riding screen has only the pause button: what the corner buttons do elsewhere. */
+  more?: PauseAction[];
+  /** The version of the game, small, for a report. */
+  build?: string;
   compact: boolean;
 }
 

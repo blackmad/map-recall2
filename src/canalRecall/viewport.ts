@@ -42,6 +42,8 @@ export type Viewport = {
   streetPad?: boolean;
   /** How high the card along the bottom edge stands, when that is higher than its strip (touchControls.ts CARD_STRIP). */
   cardHeight?: number;
+  /** The bike has not set off yet: turning round is not offered (touchControls.ts). */
+  parked?: boolean;
 };
 
 /** The proven desktop density. Exact 16:9 windows still resolve to this size. */

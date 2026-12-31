@@ -276,6 +276,13 @@ class Game {
     }
   }
 
+  /** P, Escape, or the pause button of a phone. */
+  _pause() {
+    if (this.state !== GameState.RACING) return;
+    this.state = GameState.PAUSED;
+    this.sound.silence();
+  }
+
   /** Pause card actions — same targets for keyboard and touch. */
   _runPauseAction(id) {
     if (id === 'resume') {
@@ -287,6 +294,10 @@ class Game {
       this._openRouteSetup();
       return;
     }
+    // On a phone the pause card holds what the corner buttons do elsewhere.
+    if (id === 'settings') this._toggleUtilityPanel('settings');
+    else if (id === 'help') this._toggleUtilityPanel(this._helpPanel);
+    else if (id === 'report') document.querySelector('#utility-buttons .cf-launch')?.click();
     if (id === 'copy' && this._shareUrl) this._shareRoute();
   }
 
@@ -472,8 +483,7 @@ class Game {
 
       case GameState.RACING:
         if (this.input.wasPressed('KeyP') || this.input.wasPressed('Escape')) {
-          this.state = GameState.PAUSED;
-          this.sound.silence();
+          this._pause();
           break;
         }
         this._updateRacing(dt);

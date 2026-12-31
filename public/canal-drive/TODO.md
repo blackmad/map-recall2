@@ -28,10 +28,9 @@ The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Lef
 
 ## Building models off the site (P1, 2026-12-30) — HISTORY "Building models get a hosting project of their own"
 
-The site is at 19,758 of 20,000 files, and only the last step makes room. In `src/canalRecall/modelProjects.json`:
+The site is close to the 20,000 files its host takes, and only this step makes room. After a live release in stage `use` without failed models: set `stage` in
+`src/canalRecall/modelProjects.json` to `only`. The site drops by about 7,000 files, and old model addresses are sent on (open `/artis-animals.html` on the live site to see that they are).
 
-- Once a release has published `rideamsterdam-models`: compare the same ride with and without `?modelHost=1`, load time and download, on a computer and on a phone (`/phone-test`, the comparison). Then `stage` to `use`.
-- After a live release in `use` without failed models: `stage` to `only`. The site drops to about 12,800 files.
 - Before a second project: the models are 776 MB in git and the whole city would be near 10 GB; decide where they are kept.
 
 ## Gaps and flicker: the ground's last pass (P1, 2026-12-25) — HISTORY "One owner for every spot of ground"
@@ -66,7 +65,7 @@ It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3
 
 - **The painted arrow** (HISTORY "An arrow on the road shows which way you go"): it is for the turn buttons only. Riding with the stick or the keys has none, nor has the boat. In `test:street-follow` 1 arrow in 166
   is not kept, where short ways of a junction lie within a few metres (Stadhouderskade, 52.3578, 4.8893).
-- **Straight on unless you press** (David, 27 Dec): on a phone nothing says that the bike goes straight on when no turn is pressed, and he does not love stopping at every crossing. Show him two or three drawn ways before building one.
+- **Settings sheet and report form on a phone** still have the cream paper and copper look (31 Dec); the pause card that opens them is a white plate.
 - **Place pictures:** about 1,150 streets whose story is newer than the last run show their photo, or no picture. `node --import tsx scripts/place-pictures/build.ts --kind=street --part=1/2` and `2/2` (9 s each, it goes on where it stopped), look at them, then `--publish`. New stories for new places need the same.
 
 ## The low view as the phone's default (P1, 2026-12-26) — HISTORY "A low view behind the bike on phones"
