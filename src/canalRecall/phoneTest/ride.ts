@@ -6,7 +6,7 @@
 import { metresPerDegreeLng } from '../osm/roadProjection.ts';
 import { STREET_CRUISE_FRACTION } from '../streetFollow.ts';
 import { type FrameLike, type HostLike, measureParts } from './parts.ts';
-import { WHY_MAX, whyStalled } from './why.ts';
+import { WHY_MAX, watchCleanUps, whyStalled } from './why.ts';
 import { BEAT_MS, type Beat, type Held, RIDE_S, HOUSES, type HousesLike, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, housesText, nearestBare, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
@@ -123,6 +123,7 @@ function run(state: TestState, variant: string): void {
       this.speed = moving; this.vx = Math.cos(this.angle) * moving; this.vy = Math.sin(this.angle) * moving;
       if (at.done) end();
     };
+    const cleanUps = watchCleanUps();
     const intervals: number[] = [], houses = HOUSES.some(v => v.id === variant) ? [] as (number | null)[] : null;
     const look = houses && setInterval(() => { const map = g.vectorMap?._threeBuildings; if (over) clearInterval(look!); else if (map && clock() >= setOff) houses.push(nearestBare(degrees(p), map)); }, 1000);
     let prev = 0;
@@ -144,7 +145,7 @@ function run(state: TestState, variant: string): void {
       const s = snap(), seconds = Math.max(1, (clock() - setOff) / 1000);
       const done = (why?: string) => finish(hidden ? { variant, kind: 'interrupted' } : { variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null, ...(why && { why }) } });
       const world = g.vectorMap;
-      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { const why = whyStalled(seconds); done(houses ? [housesText(houses, world?._threeBuildings?.finishedHouses, flags.get('finishedHouses') === '1'), why].filter(Boolean).join(' | ').slice(0, WHY_MAX) : why); return; }
+      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { const why = whyStalled(seconds, cleanUps.filter(t => t >= setOff)); done(houses ? [housesText(houses, world?._threeBuildings?.finishedHouses, flags.get('finishedHouses') === '1'), why].filter(Boolean).join(' | ').slice(0, WHY_MAX) : why); return; }
       if (measuring) return;
       measuring = true;
       say('Speed test: standing still to measure');

@@ -857,7 +857,11 @@ export class GameLandmarkRuntime {
       + DRIVE_BY_RADIUS;
     // The outline may start this close while the centre of a large building is still far off.
     const sightReach = Math.max(reach, BUILDING_SIGHT_M * 3 * PIXELS_PER_METER);
+    // Most of the city's landmarks are farther than anything below asks for: two subtractions settle those.
+    const { x: riderX, y: riderY } = this.player, far = Math.max(sightReach, LANDMARK_IMAGE_PREFETCH_RADIUS);
     for (const landmark of this.landmarks) {
+      if ((Math.abs(landmark.x - riderX) > far || Math.abs(landmark.y - riderY) > far)
+        && (landmark.ownX === undefined || Math.abs(landmark.ownX - riderX) > far || Math.abs(landmark.ownY! - riderY) > far)) continue;
       // The street point can be the next street over (the Krijtberg snaps to the Herengracht); the building counts too.
       const distance = Math.min(Math.hypot(landmark.x - this.player.x, landmark.y - this.player.y),
         landmark.ownX === undefined ? Infinity : Math.hypot(landmark.ownX - this.player.x, landmark.ownY! - this.player.y));

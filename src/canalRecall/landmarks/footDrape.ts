@@ -30,7 +30,7 @@ function isIdentityMat4(e: ArrayLike<number>): boolean {
     && e[12] === 0 && e[13] === 0 && e[14] === 0 && e[15] === 1;
 }
 
-function collectFootMesh(o: any, inverse: any, rel: any, parts: FootPart[], brick: { mesh: any; y: Float32Array; index: number[] }[]): number {
+function collectFootMesh(o: any, inverse: any, rel: any, parts: FootPart[], brick: { mesh: any; y: Float32Array; index: Uint32Array }[]): number {
   const position = o.isMesh && o.geometry?.getAttribute('position');
   if (!position || o.isInstancedMesh || Array.isArray(o.material) || o.geometry.userData?.liftOnly) return Infinity;
   const layer = o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
@@ -40,18 +40,24 @@ function collectFootMesh(o: any, inverse: any, rel: any, parts: FootPart[], bric
   let floor = Infinity;
   for (let i = 0, k = 0; i < n; i++, k += 3) { x[i] = at[k]; y[i] = at[k + 1]; z[i] = at[k + 2]; if (at[k + 1] < floor) floor = at[k + 1]; }
   // Merged siblings mix slots in one mesh: sort its triangles by what they are made of.
-  const by: Record<FootPart['kind'], number[]> = { brick: [], base: [], other: [] }, ix = o.geometry.getIndex()?.array, m = ix ? ix.length : n;
+  const ix = o.geometry.getIndex()?.array, m = ix ? ix.length : n;
   const slots = layer && firstComponents(layer), kinds = layerKinds ??= Array.from({ length: 256 }, (_, i) => kindOfLayer(i));
+  // Counted first, so each list is made once at its size: grown lists left 90 MB to clean up in 25 s of riding.
+  const count = { brick: 0, base: 0, other: 0 };
+  for (let t = 0; t + 2 < m; t += 3) count[slots ? kinds[slots[ix ? ix[t] : t]] : 'base'] += 3;
+  const by = { brick: new Uint32Array(count.brick), base: new Uint32Array(count.base) }, at3 = { brick: 0, base: 0 };
   for (let t = 0; t + 2 < m; t += 3) {
-    const a = ix ? ix[t] : t;
-    by[slots ? kinds[slots[a]] : 'base'].push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
+    const a = ix ? ix[t] : t, kind = slots ? kinds[slots[a]] : 'base';
+    if (kind === 'other') continue;
+    const list = by[kind], k = at3[kind];
+    list[k] = a; list[k + 1] = ix ? ix[t + 1] : t + 1; list[k + 2] = ix ? ix[t + 2] : t + 2; at3[kind] = k + 3;
   }
   for (const kind of ['brick', 'base'] as const) if (by[kind].length) parts.push({ kind, x, y, z, index: by[kind] });
   if (by.brick.length) brick.push({ mesh: o, y, index: by.brick });
   return floor;
 }
 
-function writeFootAttribute(THREE: any, item: { mesh: any; y: Float32Array; index: number[] }): void {
+function writeFootAttribute(THREE: any, item: { mesh: any; y: Float32Array; index: Uint32Array }): void {
   const { mesh, y, index } = item;
   const values = new Uint16Array(y.length), low = new Set<number>();
   for (let t = 0; t < index.length; t += 3) {
@@ -70,7 +76,7 @@ export function prepareFootSteps(THREE: any, root: any): Array<() => void | Arra
   if (!softEdgesOn() || !root?.userData?.recipeLook) return [];
   root.updateWorldMatrix(true, true);
   const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), rel = new THREE.Matrix4();
-  const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: number[] }[] = [];
+  const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: Uint32Array }[] = [];
   let floor = Infinity;
   const meshes: any[] = [];
   root.traverse((o: any) => {
@@ -98,7 +104,7 @@ export function prepareFoot(THREE: any, root: any): FootMeasure | null {
   if (!softEdgesOn() || !root.userData.recipeLook) return null;
   root.updateWorldMatrix(true, true);
   const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), rel = new THREE.Matrix4();
-  const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: number[] }[] = [];
+  const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: Uint32Array }[] = [];
   let floor = Infinity;
   root.traverse((o: any) => {
     const f = collectFootMesh(o, inverse, rel, parts, brick);

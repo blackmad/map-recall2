@@ -99,6 +99,7 @@ import type { FacadeRecordSet } from './world/facadeStreams.js';
 import { boundingSphereOf, computeBoundingSphereFast, fastBoundsFlag } from './geometryBounds.js';
 import { alignedAttribute } from './rendererShared/alignedAttribute.js';
 import { cutMesh, disposeTiles, growTileSpheres, tileDrawFlag } from './rendererShared/tiledGeometry.js';
+import { uploadPart } from './rendererShared/uploadPart.js';
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, speedLeadM, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
@@ -2886,14 +2887,15 @@ export class ThreeBuildings {
       // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): a bespoke model's shop board (`<id>:front`) draws only while
       // the model shows, which is while it hides the pand ('signature'); never in a coarse chunk under the detailed tier.
       const boardOf = modelFrontBase(id);
-      if (boardOf !== null) { attribute.array.fill(this.hiddenBy.get('signature')?.has(boardOf) && !(entry.mesh.userData.coarse && this.installedDetailIds.has(boardOf)) ? HIDDEN.drawn : HIDDEN.hide, range.start, range.start + range.count); touched = true; continue; }
+      if (boardOf !== null) { attribute.array.fill(this.hiddenBy.get('signature')?.has(boardOf) && !(entry.mesh.userData.coarse && this.installedDetailIds.has(boardOf)) ? HIDDEN.drawn : HIDDEN.hide, range.start, range.start + range.count); uploadPart(attribute, range.start, range.count); touched = true; continue; }
       // The near-room tier: a room bay's pane (`<id>:pane`) hides with its building and while its rooms chunk draws.
       const base = paneBase(id);
-      if (base !== null) { attribute.array.fill(this.hidden.has(id) || this.hidden.has(base) ? HIDDEN.hide : this.ghosted.has(base) ? HIDDEN.ghost : this.highlighted.has(base) ? HIDDEN.highlight : this.dimmed.has(base) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count); touched = true; continue; }
+      if (base !== null) { attribute.array.fill(this.hidden.has(id) || this.hidden.has(base) ? HIDDEN.hide : this.ghosted.has(base) ? HIDDEN.ghost : this.highlighted.has(base) ? HIDDEN.highlight : this.dimmed.has(base) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count); uploadPart(attribute, range.start, range.count); touched = true; continue; }
       attribute.array.fill(this.hidden.has(id) || entry.mesh.userData.coarse && this.installedDetailIds.has(id) || entry.mesh.userData.bakedCoarse && this.boatIds.has(id) || entry.mesh.userData.boatFar && this.installedNearBoatIds.has(id) ? HIDDEN.hide : this.ghosted.has(id) ? HIDDEN.ghost : this.highlighted.has(id) ? HIDDEN.highlight : this.dimmed.has(id) ? HIDDEN.dim : HIDDEN.drawn, range.start, range.start + range.count);
+      uploadPart(attribute, range.start, range.count);
       touched = true;
     }
-    if (touched) { attribute.needsUpdate = true; this.hiddenRevision++; this.housePlants?.follow(entry.mesh); }
+    if (touched) { this.hiddenRevision++; this.housePlants?.follow(entry.mesh); }
   }
 
   /**
@@ -2948,7 +2950,7 @@ export class ThreeBuildings {
     if (!ids) return;
     if (!painted) { this.paintShells(ids, slot, false); return; }
     // landmarkYield: clear only the arrays this slot was painted on (no walk over every chunk).
-    for (const { attribute, ranges } of painted) if (attribute.array && clearSlot(attribute.array, ranges, ids, slot)) attribute.needsUpdate = true;
+    for (const { attribute, ranges } of painted) if (attribute.array) clearSlot(attribute.array, ranges, ids, slot, (start, count) => uploadPart(attribute, start, count));
   }
 
   /**
@@ -2979,8 +2981,7 @@ export class ThreeBuildings {
       attribute = new this.THREE.BufferAttribute(new Uint8Array(count), 1, false);
       for (const g of [geometry, ...(entry.mesh.userData?.tiles ?? []).map((t: any) => t.geometry)]) g.setAttribute('swapSlot', attribute);
     }
-    if (!attribute.array || !paintSlot(attribute.array, entry.ranges, ids, slot)) return null;
-    attribute.needsUpdate = true;
+    if (!attribute.array || !paintSlot(attribute.array, entry.ranges, ids, slot, (start, count) => uploadPart(attribute, start, count))) return null;
     return attribute;
   }
 
@@ -2993,7 +2994,7 @@ export class ThreeBuildings {
       for (const entry of this.coarseEntries()) {
         if (on) { this.paintSwap(entry, ids, slot); continue; }
         const attribute = entry.mesh?.geometry.getAttribute('swapSlot');
-        if (attribute?.array && clearSlot(attribute.array, entry.ranges, ids, slot)) attribute.needsUpdate = true;
+        if (attribute?.array) clearSlot(attribute.array, entry.ranges, ids, slot, (start, count) => uploadPart(attribute, start, count));
       }
       return;
     }

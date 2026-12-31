@@ -184,8 +184,9 @@
       const known = contact.length != null && contact.along != null;
       const ahead = known ? contact.length - contact.along : Infinity;
       const behind = known ? contact.along : Infinity;
-      for (const [direction, room] of [[contact.angle, ahead], [contact.angle + Math.PI, behind]]) {
-        if (room < SPAN_END_LEAD) continue;
+      for (let way = 0; way < 2; way++) {
+        const direction = way ? contact.angle + Math.PI : contact.angle;
+        if ((way ? behind : ahead) < SPAN_END_LEAD) continue;
         const turn = normalizeAngle(direction - heading);
         if (Math.abs(turn) > MAX_TURN) continue;
         choices.push({ heading: normalizeAngle(direction), turn, dist: contact.dist, width: contact.width, segIdx: contact.segIdx, name: contact.name, x: contact.x, y: contact.y });
