@@ -100,10 +100,11 @@ import { boundingSphereOf, computeBoundingSphereFast, fastBoundsFlag } from './g
 import { alignedAttribute } from './rendererShared/alignedAttribute.js';
 import { cutMesh, disposeTiles, growTileSpheres, tileDrawFlag } from './rendererShared/tiledGeometry.js';
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
-import { MotionEstimate, aheadRank, lookAheadEnabled } from './streamingLookAhead.js';
+import { MotionEstimate, aheadRank, speedLeadM, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
 import { RoomGrouper } from './roomGroups.js';
+import { roomGateOn, roomVerdict, type RoomVerdict } from './roomGate.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
 import { RETAIL_BAY_SUFFIX, retailBayBase } from './retailBays/mesh.js';
@@ -268,6 +269,8 @@ const infoOf = (chunk: Chunk): ChunkInfo => ({
   buildingCount: chunk.buildingCount, wallCount: chunk.wallCount, quadCount: chunk.quadCount, vertexCount: chunk.vertexCount,
   bytes: chunk.positions.byteLength + chunk.uvs.byteLength + chunk.layers.byteLength + chunk.tints.byteLength + chunk.accents.byteLength + chunk.indices.byteLength + chunk.vertexCount,
 });
+
+const NO_CHUNK: ChunkInfo = { buildingCount: 0, wallCount: 0, quadCount: 0, vertexCount: 0, bytes: 0 };
 
 export { paintAtlasInWorker };
 export { calmBayLayers, RESTORE_TEXTURE_SLICE_MS, paintLookArrays, lookAtlasLayers };
@@ -833,6 +836,7 @@ export class ThreeBuildings {
     this.inflight.clear();
     this.inflightOptions.clear();
     this.pending.clear();
+    this.heldRooms.clear();
   }
 
   /** Update every resident/in-flight chunk atomically with respect to profile revision. */
@@ -2089,13 +2093,15 @@ export class ThreeBuildings {
     this.detailEvalBoatNear = this.boatNearTiles.size;
     // Look-ahead (default): the block leads the rider, flips sides with hysteresis and lets tiles it leaves linger
     // (detailRing.ts); `?lookAhead=0` is the old rider-centred block with a hard midline.
-    const touch = this.detailZoom >= 17;
-    const block = detailBlock([lng, lat], on ? this.motion.direction : null, this.detailZoom, this.detailBlockState, { legacy: !on, maxTiles: touch ? DETAIL_MAX_TILES_TOUCH : DETAIL_MAX_TILES, leadM: touch ? DETAIL_LEAD_M_TOUCH : DETAIL_LEAD_M });
+    const touch = this.detailZoom >= 17, speed = on && this.speedLead ? this.motion.speed : 0;
+    // On a phone (one worker, small tiles) the distances grow with speed: ~40 m/s from the saddle, up to ~90 from above.
+    const lead = (baseM: number, seconds: number, maxM: number) => touch ? speedLeadM(baseM, speed, seconds, maxM) : baseM;
+    const block = detailBlock([lng, lat], on ? this.motion.direction : null, this.detailZoom, this.detailBlockState, { legacy: !on, maxTiles: touch ? DETAIL_MAX_TILES_TOUCH : DETAIL_MAX_TILES, leadM: touch ? lead(DETAIL_LEAD_M_TOUCH, 6, 260) : DETAIL_LEAD_M });
     this.detailBlockState = block;
     // Route-ahead prefetch (engine/routeAhead.ts, lane E4): the tiles the next ROUTE_AHEAD_M of the planned route (or the
     // heading, off a route) crosses join the detailed set, so their detail is built before it is near.
     const aheadOn = on;
-    const direction = this.motion.direction, aheadM = ROUTE_AHEAD_M[this.detailZoom] ?? 300;
+    const direction = this.motion.direction, aheadM = lead(ROUTE_AHEAD_M[this.detailZoom] ?? 300, 9, 400);
     const ahead = !aheadOn ? null : routeAheadTiles(this.route, [lng, lat], this.detailZoom, aheadM, this.routeCursor) ?? (direction ? headingAheadTiles([lng, lat], direction, this.detailZoom, aheadM) : null);
     const all = withAhead(block.keys, ahead, ROUTE_AHEAD_MAX_TILES[this.detailZoom] ?? 2);
     // Frame budget notch 2 (engine/frameBudget.ts): detail only within the ring; null (notch 0 and 1) keeps the block.
@@ -2103,9 +2109,9 @@ export class ThreeBuildings {
     const next = ringDetailKeys(all, ring, k => ringDistanceToTile([lng, lat], k, zoom));
     // The near-room tier (nearRooms.ts): the z18 tiles whose shops build their rooms, with hysteresis on leave.
     // Room look-ahead (nearRooms.ts ROOM_LEAD_M): both room tiers centre ahead of the rider, so rooms are built before they are close.
-    const lead = on && roomLeadOn() ? this.motion.direction : null;
-    const rooms = shop3dInteriorsOn() && nearRoomsOn() && !roomKitAll() ? nearRoomTiles(ledPoint([lng, lat], lead, ROOM_LEAD_M), this.roomTiles) : new Set<string>();
-    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() && !roomKitAll() ? nearCellRoomTiles(ledPoint([lng, lat], lead, CELL_ROOM_LEAD_M), this.cellRoomTiles) : new Set<string>();
+    const roomAhead = on && roomLeadOn() ? this.motion.direction : null;
+    const rooms = shop3dInteriorsOn() && nearRoomsOn() && !roomKitAll() ? nearRoomTiles(ledPoint([lng, lat], roomAhead, lead(ROOM_LEAD_M, 1.2, 60)), this.roomTiles) : new Set<string>();
+    const cells = shop3dInteriorsOn() && nearRoomsOn() && shopCellRoomsOn() && !roomKitAll() ? nearCellRoomTiles(ledPoint([lng, lat], roomAhead, lead(CELL_ROOM_LEAD_M, 1.2, 50)), this.cellRoomTiles) : new Set<string>();
     const cellsChanged = cells.size !== this.cellRoomTiles.size || [...cells].some(k => !this.cellRoomTiles.has(k));
     if (cellsChanged) this.cellRoomTiles = cells;
     const boatsNear = this.boatNearTiles.size ? nearBoatTiles([lng, lat], this.boatNearTiles, this.nearBoatKeys) : new Set<string>();
@@ -2119,6 +2125,8 @@ export class ThreeBuildings {
     hitchBegin();
     try { this.setFeaturesNow(this.lastFeatures); } finally { hitchEnd('detail-regroup'); }
   }
+  /** `?speedLead=0`: detail and rooms are asked for at a fixed distance at every speed. */
+  private readonly speedLead = !/[?&]speedLead=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
   private rider: [number, number] | null = null;
   private detailEvalAt: [number, number] | null = null;
   private detailEvalRing: number | null = null;
@@ -2390,8 +2398,40 @@ export class ThreeBuildings {
     return mode === 'coarse' && this.detail === 'touch' ? 'shell' : mode;
   }
 
+  private readonly roomGate = roomGateOn();
+  /** Room chunks that wait for their walls, or whose walls have no pane for them (roomGate.ts). */
+  private readonly heldRooms = new Map<string, Feature[]>();
+  private roomVerdictOf(key: string): RoomVerdict {
+    const stores = this.roomGrouper.stores.get(key);
+    return stores ? roomVerdict(key, stores, near => this.chunks.get(near)?.ranges) : 'build';
+  }
+  /** Keeps a room chunk from the worker while its walls are not there or have no pane for it; true when it did. */
+  private holdRoom(key: string, source: Feature[]): boolean {
+    const verdict = this.roomGate ? this.roomVerdictOf(key) : 'build';
+    if (verdict === 'build') {
+      // Its place was kept by an empty entry: gone, so the room arrives (dissolves in) as any other.
+      if (this.heldRooms.delete(key) && !this.chunks.get(key)?.mesh) this.chunks.delete(key);
+      return false;
+    }
+    this.heldRooms.set(key, source);
+    // A build of an older list still in the worker is not wanted either.
+    this.gens.set(key, (this.gens.get(key) ?? 0) + 1); this.inflight.delete(key); this.inflightOptions.delete(key);
+    if (verdict === 'none') { this.dropChunk(key); this.chunks.set(key, { source, mesh: null, info: NO_CHUNK, ranges: new Map() }); }
+    return true;
+  }
+  /** Walls came in: the room chunks held for them are asked for again. */
+  private releaseHeldRooms(): void {
+    for (const [key, source] of [...this.heldRooms]) {
+      if (!this.currentSource(key, source)) { this.heldRooms.delete(key); continue; }
+      const verdict = this.roomVerdictOf(key);
+      if (verdict === 'build' || (verdict === 'none' && !this.chunks.has(key))) this.pending.push(key, () => this.rebuild(key, source));
+    }
+    this.pump();
+  }
+
   private rebuild(key: string, source: Feature[]): void {
     if (!this.THREE || this.look !== this.requestedLook || !this.currentSource(key, source)) return;
+    if (isRoomKey(key) && this.holdRoom(key, source)) return;
     const pool = this.chunkPool(), w = pool ? this.idleWorker(pool) : -1;
     if (!this.ready && !(pool && w >= 0)) { this.pending.push(key, () => this.rebuild(key, source)); return; } // inline only once the atlas is bound
     const gen = (this.gens.get(key) ?? 0) + 1;
@@ -2697,7 +2737,7 @@ export class ThreeBuildings {
     }
     this.dropChunk(key, false, crossFade);
     if (key.startsWith('near:')) this.detailInstalls++;
-    if (!chunk.vertexCount) { this.dropOutgoing(key); this.chunks.set(key, { source, mesh: null, info: infoOf(chunk), ranges: new Map() }); if (key.startsWith('near:')) { this.nearTilesDirty = true; this.refreshDetailOwnership(); } if (isRoomKey(key)) this.refreshRoomPanes(); return; }
+    if (!chunk.vertexCount) { this.dropOutgoing(key); this.chunks.set(key, { source, mesh: null, info: infoOf(chunk), ranges: new Map() }); if (key.startsWith('near:')) { this.nearTilesDirty = true; this.refreshDetailOwnership(); this.releaseHeldRooms(); } if (isRoomKey(key)) this.refreshRoomPanes(); return; }
     const THREE = this.THREE;
     const geometry = new THREE.BufferGeometry();
     // The GPU holds the copy that draws; the CPU array is freed once uploaded
@@ -2787,7 +2827,7 @@ export class ThreeBuildings {
       const slots = this.paintSwap(entry, ids, slot);
       if (slots && this.swapSlots.isEverywhere(slot)) this.noteYieldPaint(slot, slots, entry.ranges);
     }
-    if (key.startsWith('near:')) this.nearTilesDirty = true;
+    if (key.startsWith('near:')) { this.nearTilesDirty = true; this.releaseHeldRooms(); }
     this.scene.add(mesh);
     if (chunk.kitRooms) this.roomKit?.setChunk(key, chunk.kitRooms);
     if (this.roomKit && key.startsWith('near:')) this.noteRoomWaits(chunk.ranges);

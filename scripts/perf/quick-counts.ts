@@ -5,11 +5,11 @@
 // frame. Counts do not need pixels: here every draw, clear and blit is a no-op UNDER engine/glCounters.ts, which still
 // counts it, so the page streams as fast as its own JavaScript allows. Shaders still compile and buffers still upload.
 import { chromium, devices, type Browser } from 'playwright';
-import http from 'node:http';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { FRAME_POSES, type FramePose } from './framePoses';
+import { ARGS, CHROME, gameServer, init } from './quickPage';
 import { judge, record, table, type Counts, type Recorded } from './quickBudget';
 
 const argv = process.argv.slice(2);
@@ -17,36 +17,7 @@ const opt = (k: string, d: string) => { const i = argv.indexOf(`--${k}`); return
 const root = path.resolve(opt('root', path.join(import.meta.dirname, '../..')));
 const defaultJobs = process.env.CI ? '2' : String(Math.min(4, Math.max(2, Math.floor(os.availableParallelism() / 3))));
 const views = opt('views', 'desktop westerkerk,phone westerkerk,desktop belt-36s,phone belt-36s'), jobs = Number(opt('jobs', defaultJobs)), out = opt('out', ''), probe = opt('probe', '') && fs.readFileSync(opt('probe', ''), 'utf8');
-const CHROME = [process.env.PW_CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/opt/pw-browsers/chromium'].find(p => p && fs.existsSync(p));
-
-const TYPES: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.mjs': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.wasm': 'application/wasm', '.woff2': 'font/woff2' };
-const server = http.createServer((req, res) => {
-  const p = decodeURIComponent((req.url ?? '/').replace(/\?.*/, ''));
-  const rel = p === '/ride' ? 'canal-drive/index.html' : p.startsWith('/data/') || p.startsWith('/canal-drive/') ? p.slice(1) : `canal-drive${p}`;
-  const f = path.join(root, 'public', path.normalize(rel));
-  if (!f.startsWith(path.join(root, 'public')) || !fs.existsSync(f) || !fs.statSync(f).isFile()) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'content-type': TYPES[path.extname(f)] ?? 'application/octet-stream', 'content-length': fs.statSync(f).size });
-  fs.createReadStream(f).pipe(res);
-});
-
-/** Runs in the page before the game, after no-draw.js: the date and the dice are fixed, shader links are told apart. */
-const init = () => {
-  const P = WebGL2RenderingContext.prototype as any;
-  // A program linked while three.js is drawing stalls that frame; one linked ahead of its first draw does not.
-  const links = (window as any).__links = { ahead: 0, inFrame: 0, late: new Map<WebGLProgram, number>() }, link = P.linkProgram;
-  P.linkProgram = function (p: WebGLProgram) {
-    const lim = (Error as any).stackTraceLimit; (Error as any).stackTraceLimit = 60;
-    const inFrame = /renderBufferDirect/.test(new Error().stack ?? ''); (Error as any).stackTraceLimit = lim;
-    if (inFrame) { links.inFrame++; links.late.set(p, Math.round(performance.now())); } else links.ahead++;
-    return link.call(this, p);
-  };
-  let seed = 0x5eed1234; Math.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 0x100000000; };
-  const Real = Date, start = performance.now(), base = Date.UTC(2026, 5, 18, 10), now = () => Math.floor(base + performance.now() - start);
-  const Shifted: any = function (...a: any[]) { return new.target ? (a.length ? new (Real as any)(...a) : new Real(now())) : new Real(now()).toString(); };
-  Object.setPrototypeOf(Shifted, Real); Shifted.prototype = Real.prototype; Shifted.now = now; (window as any).Date = Shifted;
-  const long: number[][] = (window as any).__long = [];
-  try { new PerformanceObserver(l => { for (const e of l.getEntries()) long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true }); } catch { /* no long tasks */ }
-};
+const server = gameServer(root);
 
 async function measure(browser: Browser, pose: FramePose, device: string) {
   const t0 = Date.now(), log: string[] = [];
@@ -121,7 +92,7 @@ async function measure(browser: Browser, pose: FramePose, device: string) {
 }
 
 await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
-const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-precise-memory-info'] });
+const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ARGS });
 const todo = views.split(',').map(v => { const [device, name] = v.split(' '), pose = FRAME_POSES.find(p => p.name === name); if (!pose || !/^(desktop|phone)$/.test(device)) throw new Error(`no view "${v}": desktop or phone, then a pose of framePoses.ts`); return { view: v, device, pose }; });
 const counts: Record<string, Counts | null> = {}, rows: Record<string, unknown>[] = [];
 for (const { view } of todo) counts[view] = null; // not measured until it is
