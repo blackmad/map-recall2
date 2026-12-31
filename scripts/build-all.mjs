@@ -41,6 +41,7 @@ export const PRE_VITE_SCRIPTS = [
   'build:canal-collection',
   'build:canal-tours',
   'build:canal-streets',
+  'build:canal-landmark-outlines',
   'build:canal-signature-landmarks',
   'build:ordinary-buildings-gallery',
   'build:canal-vehicles',

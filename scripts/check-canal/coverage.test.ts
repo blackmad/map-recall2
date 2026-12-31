@@ -53,7 +53,7 @@ test('a spec that reads pixels never runs with drawing off, and the core rides d
 
 test('build-all.mjs names real package.json scripts, once each', async () => {
   const { PRE_VITE_SCRIPTS } = await import('../build-all.mjs');
-  assert.equal(PRE_VITE_SCRIPTS.length, 55);
+  assert.equal(PRE_VITE_SCRIPTS.length, 56);
   assert.equal(new Set(PRE_VITE_SCRIPTS).size, PRE_VITE_SCRIPTS.length);
   for (const name of PRE_VITE_SCRIPTS) assert.ok(scripts[name] !== undefined, `${name}: no such script`);
 });

@@ -8,6 +8,7 @@
 // the building frame's transform (rendererShared/worldFrame.ts) like the own
 // ground and the buildings.
 
+import { FAR_LINES_MIN_BAND_PX, bandPx, eyeOf } from './farMapBand';
 import * as THREE from 'three';
 import { decodeOverview, openOverview, STREET_CLASSES, type OverviewData, type OverviewFile, type StreetClass } from '../ownMap/overviewFormat';
 import { fillMaterial, lineMaterial, handover, railLineMaterial, railViewport } from '../ownMap/layers';
@@ -331,7 +332,16 @@ export class OverviewLayer implements FrameParticipant {
 
   mercatorFromLocal(): number[] { return mercatorFromOwnLocal(this.centreLat); }
 
-  beforeRender(_ctx: FrameContext): boolean {
+  /** `?farLines=1`: the far map's streets and rails also where they are a strip of a few px under the horizon (farMapBand.ts). */
+  private readonly allLines = /[?&]farLines=1\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+  /** Draw the far map's lines this frame? From a low eye with the own ground all round, they are under 3 px of the horizon. */
+  private linesShow(ctx: FrameContext): boolean {
+    const clip = this.allLines || !(this.coveredR > 0) ? null : ctx.clipFromWorld?.elements, vp = clip && this.view.viewport?.();
+    const eye = vp ? eyeOf(clip) : null;
+    return !eye || bandPx(eye, this.coveredR, vp.height) >= FAR_LINES_MIN_BAND_PX;
+  }
+
+  beforeRender(ctx: FrameContext): boolean {
     const c = this.view.center();
     this.centreLat = c.lat;
     const zoom = this.view.zoom();
@@ -377,6 +387,11 @@ export class OverviewLayer implements FrameParticipant {
       let half = 0;
       if (sp.line) for (const m of sp.meshes) half = Math.max(half, (m.material as THREE.ShaderMaterial).uniforms.uHalf.value as number);
       growTileSpheres(sp.owner, half * Math.SQRT2 + Math.abs(this.depth.value) + 1);
+    }
+    if (!this.linesShow(ctx)) {
+      for (const l of this.lines) { l.fill.visible = false; if (l.casing) l.casing.visible = false; }
+      for (const l of this.extraLines) l.mesh.visible = false;
+      for (const r of this.railLines) r.mesh.visible = false;
     }
     // Inside the radius the own ground fully covers round the rider the flat fills and lines would only be overdraw:
     // discard them there (checked twice a second; the ground's ring changes a cell at a time).
