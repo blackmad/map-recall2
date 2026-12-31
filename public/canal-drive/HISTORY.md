@@ -8,7 +8,8 @@
 - Places are kept in half millimetres (0.25 mm off at most). Per z17 square 432 KB of windows and 206 KB of door detail, per far shell 748 KB, against 3 MB in memory.
 - `npm run perf:popin -- --houses 1 --mps 27 --secs 40` writes the squares of the test route (not in git), `--qs finishedHouses=1` rides with them. One ride each, 40 m/s, a connection of 20 Mbit/s: door detail ready 253 m ahead against 46,
   windows 248 against 179, the worker 5.8 s busy against 13.6. Building shapes in memory 84 MB against 62: what used to come too late now comes. Hand-made models came at 259 m against 294, they share the connection.
-- Not done: no picture compared, no real phone, nothing of the city outside the route, nothing on the site.
+- One phone view (52.3690, 4.8831, looking south) drawn both ways: 0.07 % of the points differ by more than 8 of 255, all on edges; no difference to the eye.
+- Not done: no real phone, nothing of the city outside the route, nothing on the site.
 
 ## House detail on a phone arrives earlier (2026-12-31)
 

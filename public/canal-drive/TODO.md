@@ -19,7 +19,7 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Left, in order:
 
-- **Ready-made house detail per map square** (HISTORY "Ready-made house detail: a trial, off"): works on the test route behind `?finishedHouses=1`. Left: compare pictures with and without; a builder for the whole city that runs with each release
+- **Ready-made house detail per map square** (HISTORY "Ready-made house detail: a trial, off"): works on the test route behind `?finishedHouses=1`. Left: a builder for the whole city that runs with each release
   and stamps the index with the code and data it was made of (as `finished-ground.yml`); a hosting project of its own (some 10,000 files, 3 to 4 GB, both estimates); the memory it adds; a ride on David's iPhone; then computers (z16 squares).
 - **The phone's frame under 16.7 ms**: the far map's 45 draws while riding, the bike's 14, the HUD's redraw. Time each on David's iPhone.
 - **A start that does not grow with the city**: `signature-placement.bundle.js` holds 8.8 MB for some 2,400 models. Split it by map square, take the notes out, load each JSON once.
