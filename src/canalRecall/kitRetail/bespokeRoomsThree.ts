@@ -105,7 +105,7 @@ function boxUvs(pos: Float32Array | Float64Array): Float32Array {
   return uv;
 }
 
-export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: readonly { buildingId?: string }[], furnish: BespokeFurnish | null | undefined, pace?: () => Promise<void>): Promise<BespokeRoomsReport> {
+export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: readonly { buildingId?: string }[], furnish: BespokeFurnish | null | undefined, pace?: (since: number) => Promise<void>): Promise<BespokeRoomsReport> {
   const report: BespokeRoomsReport = { pands: 0, openings: 0, skipped: [], wallTris: 0, glassTris: 0, roomTris: 0 };
   if (!furnish) return report;
   const shops = new Map<number, BespokeRoomShop>();
@@ -114,7 +114,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
   // The frame is handed back whenever the work since the last time took BESPOKE_ROOM.sliceMs. Nothing of the chunk changes
   // before every room is ready.
   let since = performance.now();
-  const breathe = async () => { if (pace && performance.now() - since > BESPOKE_ROOM.sliceMs) { await pace(); since = performance.now(); } };
+  const breathe = async () => { if (pace && performance.now() - since > BESPOKE_ROOM.sliceMs) { await pace(since); since = performance.now(); } };
   const prims: Prim[] = [], meshes: any[] = [];
   scene.updateMatrixWorld(true);
   scene.traverse((o: any) => {

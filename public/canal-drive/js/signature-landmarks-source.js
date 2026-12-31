@@ -1426,7 +1426,7 @@ export class SignatureLandmarks {
     }
     // The rooms are furnished a slice at a time (a frame back between rooms); the chunk changes once they are all ready.
     const dressed = bespoke
-      ? Promise.all([ready, this._bespokeRoomsReady]).then(([look]) => dressBespokeRooms(THREE, gltf.scene, spec.chunkPands, window.CanalRecallThreeBuildings?.bespokeRoomLocalTris, () => this._turn())
+      ? Promise.all([ready, this._bespokeRoomsReady]).then(([look]) => dressBespokeRooms(THREE, gltf.scene, spec.chunkPands, window.CanalRecallThreeBuildings?.bespokeRoomLocalTris, since => this._turn(since))
         .then(report => { gltf.scene.userData.bespokeRooms = report; return look; }))
       : ready;
     const sliceDress = flagOn('landmarkShadeSlice');
@@ -2650,8 +2650,8 @@ export class SignatureLandmarks {
     return inTurns(steps.map(marked), this._turnBudget(reveal));
   }
   _turnBudget(reveal = null) { return reveal || this._suspended || (globalThis.__canalUploadCoordinator?.hurried?.() ?? true) ? null : pageFrameBudget(); }
-  /** The frame back between two pieces of work. */
-  _turn() { const budget = this._turnBudget(); return budget ? budget.yield(performance.now(), 'landmark') : Promise.resolve(); }
+  /** The frame back between two pieces of work. `since`: when the piece before it began. Without it the budget hears of no work and lets the next piece into the same frame. */
+  _turn(since = performance.now()) { const budget = this._turnBudget(); return budget ? budget.yield(since, 'landmark') : Promise.resolve(); }
 
   /** Puts `incoming` (already loaded) in place of the drawn level in one step, aligned with it. */
   _swapLevel(entry, incoming, level) {
