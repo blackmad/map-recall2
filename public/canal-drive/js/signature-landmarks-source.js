@@ -56,6 +56,7 @@ import { inTurns } from '../../../src/canalRecall/landmarks/arrivalTurns.ts';
 import { drapeFoot, prepareFoot, prepareFootSteps, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
 import { preparePanes, preparePanesSteps } from '../../../src/canalRecall/landmarks/modelPanes.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial, mergeSiblingsByMaterialSteps } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
+import { LandmarkSpatialIndex } from '../../../src/canalRecall/landmarks/landmarkSpatialIndex.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
 import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/depthFade.ts';
@@ -960,16 +961,39 @@ export class SignatureLandmarks {
     return { mode: this.residency.mode, aerial: this._aerialNow(), models: models.length, bytes: residentBytes(models), budgetBytes: this.residency.budgetBytes, maxModels: this.residency.models, keepM: this.residency.keepM, evictions: this.evictions };
   }
 
+  /** The models by place (landmarks/landmarkSpatialIndex.ts); null with `?landmarkSpatialIndex=0`: walks read the whole list. */
+  _spatialIndex() {
+    if (!flagOn('landmarkSpatialIndex')) return null;
+    const lazyBt = flagOn('lazyBuildingTypes');
+    if (!this._spatialIndexCache || this._spatialIndexModels !== this.models || this._spatialIndexLazyBt !== lazyBt) {
+      this._spatialIndexModels = this.models;
+      this._spatialIndexLazyBt = lazyBt;
+      this._spatialIndexCache = new LandmarkSpatialIndex(this.models, { lazyBuildingTypes: lazyBt });
+    }
+    return this._spatialIndexCache;
+  }
+
   /**
    * The smallest outsideSlack (engine/viewSlack.ts) over the models a walk could request, all outside `view` or beyond
    * the reach. A model needs both shortfalls covered to load, so its slack is the larger; the reach's is in degrees of
    * latitude (the smaller unit, so the skip stays conservative when the centre moves east-west).
    */
   _loadableSlack(view) {
-    let slack = Infinity;
     const reach = Number.isFinite(this.reachM) ? this.reachM : null;
     const lazyBt = flagOn('lazyBuildingTypes');
     const centre = (reach != null || lazyBt) ? this.camera.center() : null;
+    const index = this._spatialIndex();
+    if (index) {
+      return index.minLoadableSlack({
+        view,
+        centre,
+        localReachM: Math.min(this.reachM, this._lowReach ?? Infinity),
+        isExcluded: spec => this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id),
+        reachOf: spec => this._reachM(spec),
+        radiusOf: spec => this._radiusM(spec),
+      });
+    }
+    let slack = Infinity;
     for (const spec of this.models) {
       if (this.shown.has(spec.id) || this._pending.has(spec.id) || this._failed.has(spec.id)) continue;
       const anchor = spec.surveyed?.anchor || spec.footprint?.centre, radius = this._radiusM(spec);
@@ -1049,7 +1073,9 @@ export class SignatureLandmarks {
     const screenRule = this.loadVisibleOnly && !reveal && this.screenNearM !== null && !this._aerialNow();
     if (screenRule && this._screenWalk && this._screenWalk.rev === this._requestRev && performance.now() - this._screenWalk.at < LANDMARK_SCREEN_WALK_MS) return;
     const reachFrom = this.loadVisibleOnly && (Number.isFinite(this.reachM) || flagOn('lazyBuildingTypes')) ? this.camera.center() : null;
-    let candidates = this.models.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
+    const index = this.loadVisibleOnly ? this._spatialIndex() : null;
+    const pool = index ? index.queryCandidates(view, reachFrom, Math.min(this.reachM, this._lowReach ?? Infinity)) : this.models;
+    let candidates = pool.filter(spec => !this.shown.has(spec.id) && !this._pending.has(spec.id) &&
       !this._failed.has(spec.id) && (!this.loadVisibleOnly || (this._nearby(spec, undefined, view)
         && (!reachFrom || this._specWithinReach(spec, reachFrom)))));
     let beside = 0;
