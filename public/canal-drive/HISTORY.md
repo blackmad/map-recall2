@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Smooth edges without Safari's memory clean-ups (2026-12-31)
+
+- Safari's engine charges its memory accounting for the canvas's own smoothed picture again on every frame, 402 x 778 x 32 bytes, though nothing is kept. So it cleans up the page's memory again and again during a ride, 20 to 30 ms each time.
+- In Safari and every browser on an iPhone or iPad the game now smooths edges in buffers of its own (`engine/ownMultisample.ts`), the same four samples a pixel, and copies the finished frame to a plain canvas. Elsewhere nothing changes. `?ownSmoothing=0` gives the old way, `=1` the new one in any browser.
+- Two phone pictures, by the Westerkerk and the Leidseplein, are the same to the pixel both ways. A resized window and a lost and restored graphics context draw as before.
+- iPhone simulator, 25 s rides, three a side, taking turns: 11 to 13 full clean-ups against 45 to 57, frames over 33 ms 15 to 20 against 44 to 47. Pauses over 50 ms are not clearly fewer (3 to 7 against 1 to 8): they have other causes.
+- `phone-test` has "Compare pauses": the same ride with the old and the new way, each twice.
+
+## The Weteringschans and the Vondelstraat, 92 old houses (2026-12-31)
+
+- David, 31 December: go on "filling out" the city, the plain-looking buildings riders pass most first. `npm run check:building-coverage -- --rides` ranks them: 22,609 of 133,613 buildings had evidence of their own, 46.1 % of what riders see.
+  These two streets were high on the list and hold 92 houses without a shop; together they are 0.55 % of what riders see.
+- One line per design read off its street photo (`scripts/twins/designs/weteringschans.ts`, `vondelstraat.ts`), 66 designs: these streets repeat little. New shared parts in `scripts/twins/town-house.ts`: a hoist that breaks through the
+  cornice (`through`), a wide roof edge over a gable (`overhang`), lights over a door (`shrine`), scrolled dormers, lids and rings over windows, smooth plaster walls (`SMOOTH`: white brick showed as bricks).
+- `scripts/twins/line-sheet.ts` lays any design beside its photo at one scale; `design:123456m` shows a sister house, mirrored.
+- Seen in the game and changed: red and orange brick read from sunny photos came out too bright, so those designs take a browner colour. Flat stones and brick rings are single faces now, which keeps the widest front under 4,500 triangles.
 ## Hitches: three causes gone (2026-12-31)
 
 David, after two iPhone tests of ready-made houses: "still felt hitches". Eight rides had 46 pauses of 0.1 s or more, 22 with houses built on the phone and 24 with ready-made ones, and the longest was in a different piece of work nearly every time.
