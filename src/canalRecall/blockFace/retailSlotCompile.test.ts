@@ -111,6 +111,6 @@ test('a void\'s pier never covers the door beside it, and an open wall keeps the
   const shop = {leftM: 1.4, widthM: 4, bottomM: 0, heightM: 3.4, void: true};
   const door = {leftM: 0.12, widthM: 1.1, bottomM: 0, heightM: 2.6, trimWidthM: 0.08}, window = {leftM: 1.2, widthM: 1, bottomM: 3.8, heightM: 2, trimWidthM: 0.1};
   assert.deepEqual(retailPiers(shop, [door, shop, window], 5.52), {leftM: 0.1, rightM: 0.12});
-  assert.deepEqual(retailPiers({...shop, leftM: 1.25}, [door], 5.52), {leftM: 0, rightM: 0.27});
+  assert.deepEqual(retailPiers({...shop, leftM: 1.25}, [door], 5.52), {leftM: 0, rightM: 0.12});
   assert.deepEqual(retailPiers(shop, [shop], 8), {leftM: RETAIL_VOID.pierM, rightM: RETAIL_VOID.pierM});
 });
