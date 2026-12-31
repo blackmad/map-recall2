@@ -1551,6 +1551,9 @@
     "ride.personalBest.old": "Personal best  {time}",
     "ride.arrival.neighborhoodWiki": "Neighbourhood  \xB7  Wikipedia",
     "ride.paused": "Paused",
+    "ride.pause": "Pause",
+    "ride.version": "Version {build}",
+    "ride.reportProblem": "Report a problem",
     "ferry.docked": "Docked",
     "ferry.boatFrom": "Canal boat from {name}",
     "ferry.ferryFrom": "Ferry from {name}",
@@ -2466,6 +2469,9 @@
     "ride.personalBest.old": "Persoonlijk record  {time}",
     "ride.arrival.neighborhoodWiki": "Buurt  \xB7  Wikipedia",
     "ride.paused": "Pauze",
+    "ride.pause": "Pauzeren",
+    "ride.version": "Versie {build}",
+    "ride.reportProblem": "Meld een probleem",
     "ferry.docked": "Aangemeerd",
     "ferry.boatFrom": "Grachtenboot vanaf {name}",
     "ferry.ferryFrom": "Pont vanaf {name}",
@@ -4689,7 +4695,9 @@
     /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
     red: "#b23a3a",
     yellow: "#ffe27a",
-    black: "#111111"
+    black: "#111111",
+    /** What the plates are lettered in, for a canvas font string. */
+    font: enamelTheme.fontSign
   };
   var hudSurface = {
     /** Always-on readouts sitting directly on the map. */
@@ -4851,7 +4859,6 @@
 
   // src/canalRecall/game/freeRideRuntime.ts
   var WAY_TAP_SLOP_PX = 15;
-  var BRIDGE_COLOUR = "#2f6f9f";
   var NO_PLACES = /* @__PURE__ */ new Map();
   var COLLECT_FLIP_MS = 600;
   var CHECKLIST_COPY = {
@@ -5108,11 +5115,10 @@
         return;
       }
       const ctx = this.ctx;
-      const surface = window.CanalRecallUi.hudSurface;
+      const { hudSurface: surface, plateTheme: plateTheme2 } = window.CanalRecallUi;
       const compact = this.viewport?.mode === "compact";
-      const fontSize = compact ? 13 : 12;
-      const height = compact ? 26 : 22;
-      const font = `700 ${fontSize}px ${surface.fontUi}`;
+      const height = compact ? 28 : 24;
+      const font = `600 ${compact ? 15 : 14}px ${plateTheme2.font}`;
       ctx.save();
       ctx.font = font;
       const requests = [];
@@ -5129,7 +5135,7 @@
         if (hidesOffView(at)) continue;
         if (!fpsPinShown({ fps, on: fpsPinCullOn(), key: place.key, x: place.inside?.x ?? place.x, y: place.inside?.y ?? place.y, now, cache: sight, test: sightTest })) continue;
         const label = markerLabel(place.name, void 0, (text) => ctx.measureText(text).width);
-        const width = Math.ceil(ctx.measureText(label).width) + height + 8;
+        const width = Math.ceil(ctx.measureText(label).width) + 18;
         requests.push({ key: place.key, kind: place.kind, label, anchorX: at.x, anchorY: at.y, width, height });
         last.set(place.key, { x: place.x, y: place.y, label, kind: place.kind, width, height });
       }
@@ -5145,15 +5151,15 @@
         this._landmarkCardBounds,
         { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 }
       ].filter((r) => !!r);
-      const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked);
       const activeId = this._landmarkNotice?.id || "";
+      if (compact) requests.sort((a, b) => Number(b.key === activeId) - Number(a.key === activeId));
+      const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked).slice(0, compact ? 1 : void 0);
       const collection = this._freeRideCollection;
       const distanceOf = new Map((nearby || []).map((place) => [place.key, place.distance / PIXELS_PER_METER]));
       const far = (key) => distanceAlpha(distanceOf.get(key) ?? Infinity);
       const draw = (key, kind, label, anchorX, anchorY, box2, rawAlpha) => {
         const alpha = rawAlpha * (activeId === key ? 1 : far(key));
         const active = activeId === key || kind === "bridge" && this._landmarkNotice?.name === nearby?.find((p) => p.key === key)?.name;
-        const dot = kind === "bridge" ? BRIDGE_COLOUR : surface.arrow;
         ctx.strokeStyle = surface.ink;
         ctx.globalAlpha = 0.55 * alpha;
         ctx.lineWidth = 1.5;
@@ -5162,7 +5168,7 @@
         ctx.lineTo(anchorX, anchorY);
         ctx.stroke();
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = dot;
+        ctx.fillStyle = surface.ink;
         ctx.beginPath();
         ctx.arc(anchorX, anchorY, 3.5, 0, Math.PI * 2);
         ctx.fill();
@@ -5170,21 +5176,17 @@
         ctx.shadowBlur = 6;
         ctx.shadowOffsetY = 1;
         ctx.fillStyle = active ? surface.ink : surface.cardSolid;
-        roundRect(ctx, box2.x, box2.y, box2.w, box2.h, box2.h / 2);
+        roundRect(ctx, box2.x, box2.y, box2.w, box2.h, 4);
         ctx.fill();
         ctx.shadowColor = "transparent";
         ctx.strokeStyle = active ? surface.ink : surface.border;
         ctx.lineWidth = 1;
         ctx.stroke();
-        ctx.fillStyle = dot;
-        ctx.beginPath();
-        ctx.arc(box2.x + box2.h / 2, box2.y + box2.h / 2, box2.h * 0.2, 0, Math.PI * 2);
-        ctx.fill();
         ctx.fillStyle = active ? surface.cardSolid : surface.ink;
         ctx.font = font;
-        ctx.textAlign = "left";
+        ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(label, box2.x + box2.h - 2, box2.y + box2.h / 2 + 0.5);
+        ctx.fillText(label, box2.x + box2.w / 2, box2.y + box2.h / 2 + 0.5);
         ctx.globalAlpha = 1;
       };
       const shown = /* @__PURE__ */ new Set();
@@ -8671,7 +8673,7 @@
   }
 
   // src/canalRecall/labels/labelStyle.ts
-  var PILL_FONT = `700 12px ${hudSurface.fontUi}`;
+  var PILL_FONT = `600 14px ${plateTheme.font}`;
 
   // src/canalRecall/game/labelDrawLedger.ts
   var APPROACH_KEEP_EXTRA_CONE = 20 * Math.PI / 180;
@@ -10489,10 +10491,11 @@
 
   // src/canalRecall/game/utilityTuck.ts
   var UTILITY_STATES = { MENU: 0, MAP_SELECT: 1, LOADING: 2, RACING: 4, FINISHED: 5, PAUSED: 6 };
-  function utilityVisibility({ state, utilityOpen }) {
+  function utilityVisibility({ state, utilityOpen, phone = false }) {
     if (state === UTILITY_STATES.FINISHED || state === UTILITY_STATES.LOADING) return "none";
+    if (phone && state === UTILITY_STATES.PAUSED) return "none";
     if (utilityOpen) return "shown";
-    if (state === UTILITY_STATES.RACING) return "tuckable";
+    if (state === UTILITY_STATES.RACING) return phone ? "pause-button" : "tuckable";
     return "shown";
   }
   function revealOnEnter(enteringTuckable, introRunning) {
@@ -11551,9 +11554,14 @@
       }
       this.hud.beginFrame?.();
       this._runTick();
+      const parked = this.controlMode === "street" && !!this.player?.streetFollowView?.parked;
+      if (!!this.viewport.parked !== parked) {
+        this.viewport.parked = parked;
+        this.input.layoutPad?.();
+      }
       const utility = document.getElementById("utility-buttons");
       if (utility) {
-        const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen });
+        const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen, phone: this.viewport.mode === "compact" });
         const display = visibility === "none" ? "none" : "";
         const domCache = utility;
         const prevDom = domCache.__canalUtilityDom ||= {};
@@ -11561,11 +11569,17 @@
           utility.style.display = display;
           prevDom.display = display;
         }
-        const riding = visibility === "tuckable";
+        const pauseOnly = visibility === "pause-button";
+        const riding = visibility === "tuckable" || pauseOnly;
+        if (prevDom.pauseOnly !== pauseOnly) {
+          utility.classList.toggle("pause-only", pauseOnly);
+          prevDom.pauseOnly = pauseOnly;
+        }
         const now = performance.now();
-        const beside = riding && this.state === GameState.RACING && this.viewport.mode === "compact" && this.viewport.orientation === "portrait" ? this._hudRects().compass : null;
+        const beside = riding && this.state === GameState.RACING && this.viewport.mode === "compact" && this.viewport.orientation === "portrait" ? this._hudRects() : null;
         if (beside) {
-          const rideTop = `${Math.round((beside.y + (this._compassDrawn() ? beside.height + 8 : 0)) * this.viewport.scale)}px`;
+          const { compass, minimap } = beside, underMap = this.showMiniMap && !this._compassDrawn() && minimap.x > this.viewport.width / 2;
+          const rideTop = `${Math.round((underMap ? minimap.y + minimap.height + 8 : compass.y + (this._compassDrawn() ? compass.height + 8 : 0)) * this.viewport.scale)}px`;
           if (prevDom.rideTop !== rideTop) {
             utility.style.setProperty("--ride-top", rideTop);
             prevDom.rideTop = rideTop;
@@ -11585,7 +11599,7 @@
             this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
           }
         }
-        let revealed = !riding || now < (this._utilityRevealUntil || 0);
+        let revealed = pauseOnly ? !this._intro : !riding || now < (this._utilityRevealUntil || 0);
         if (revealed && riding && this._prompt && this._prompt.style.display !== "none" && this._prompt.style.display !== "") {
           const card = document.getElementById("canal-card");
           const buttons = [...utility.children].map((child) => child.getBoundingClientRect());
@@ -11733,7 +11747,7 @@
         vehicleBox = glyphBox(at.x, at.y, glyphPx / 2 + 3);
       }
       this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
-      this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+      this.track.startTagGone = !!this._intro || this.viewport.mode === "compact" || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
       const asked = this.quizPromptName || this.quizCandidateName || "";
       const withheld = withheldNames(this);
       const shownText = (text) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), text);
@@ -11925,7 +11939,8 @@
       const compact = this.viewport.mode === "compact";
       if (compact && this._landmarkNotice && this._landmarkNoticeSource !== "click" && this._landmarkNoticeSource !== "arrival" && this._landmarkNoticeState.elapsed >= LEAVE_SECONDS && this._streetStoryCue?.waiting(name)) this._clearLandmarkNotice();
       return (this._streetStoryCue ||= new StreetStoryCue()).update({
-        name,
+        // Before the bike has set off a phone shows where you are and how to go, and no more.
+        name: compact && this.viewport.parked ? "" : name,
         now: this.raceTime,
         busy: teaching.quizOpen || teaching.promptVisible || teaching.utilityOpen || compact && (!!this._landmarkNotice || this._neighborhoodNoticeTimer > 0),
         lineOf: (street) => {
@@ -12001,7 +12016,7 @@
         reveal: view.signRevealed,
         story: view.story,
         // On a ride that teaches, the streets met; it has nothing to say before the first one.
-        score: free || this._delivery ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
+        score: free || this._delivery || compact && this.viewport.parked ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
         attempts: view.tally !== null ? 1 : this.quizAttempts,
         rule: view.restrictionNote,
         // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
@@ -12273,6 +12288,7 @@
       if (this._shareUrl) actions.push({ id: "copy", key: "C", caption: copied ? t("ride.linkCopied") : t("ride.shareRoute") });
       const free = !!this.freeRide;
       const name = free ? "" : this._destinationLabel();
+      const build2 = window.CanalRecallBuild?.short;
       const model = {
         title: t("ride.paused"),
         destination: name ? { label: t("hud.rideTo"), name } : null,
@@ -12285,6 +12301,14 @@
           freeRide: free || !!this._delivery
         }),
         actions,
+        ...this.viewport.mode === "compact" ? {
+          more: [
+            { id: "settings", key: "G", caption: t("utility.settings") },
+            { id: "help", key: "?", caption: t("utility.help") },
+            { id: "report", key: "", caption: t("ride.reportProblem") }
+          ],
+          build: build2 ? t("ride.version", { build: build2 }) : ""
+        } : {},
         compact: this.viewport.mode === "compact"
       };
       const key = JSON.stringify(model);

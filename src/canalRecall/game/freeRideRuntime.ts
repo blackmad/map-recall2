@@ -81,7 +81,6 @@ import { fpsPinCullOn, fpsPinShown, PinSightCache, type PinSightTest } from './f
 
 /** A tap within this many world px of a way's edge names it (~5 m). */
 const WAY_TAP_SLOP_PX = 15;
-const BRIDGE_COLOUR = '#2f6f9f';
 const NO_PLACES: ReadonlyMap<string, unknown> = new Map();
 
 export interface FreeRideHost extends LandmarkHost {
@@ -430,11 +429,10 @@ export class GameFreeRideRuntime {
     const nearby = this._freeRideNearby;
     if (!this.freeRide || !this.player) { for (const key of fade.leftovers()) fade.drop(key); return; }
     const ctx = this.ctx;
-    const surface = window.CanalRecallUi.hudSurface;
+    const { hudSurface: surface, plateTheme } = window.CanalRecallUi;
     const compact = this.viewport?.mode === 'compact';
-    const fontSize = compact ? 13 : 12;
-    const height = compact ? 26 : 22;
-    const font = `700 ${fontSize}px ${surface.fontUi}`;
+    const height = compact ? 28 : 24;
+    const font = `600 ${compact ? 15 : 14}px ${plateTheme.font}`;
     ctx.save();
     ctx.font = font;
     const requests: Array<MarkerRequest & { label: string; kind: FreeRideNearby['kind'] }> = [];
@@ -455,7 +453,7 @@ export class GameFreeRideRuntime {
       if (hidesOffView(at)) continue;
       if (!fpsPinShown({ fps, on: fpsPinCullOn(), key: place.key, x: place.inside?.x ?? place.x, y: place.inside?.y ?? place.y, now, cache: sight, test: sightTest })) continue;
       const label = markerLabel(place.name, undefined, text => ctx.measureText(text).width);
-      const width = Math.ceil(ctx.measureText(label).width) + height + 8;
+      const width = Math.ceil(ctx.measureText(label).width) + 18;
       requests.push({ key: place.key, kind: place.kind, label, anchorX: at.x, anchorY: at.y, width, height });
       last.set(place.key, { x: place.x, y: place.y, label, kind: place.kind, width, height });
     }
@@ -472,8 +470,10 @@ export class GameFreeRideRuntime {
       this._landmarkCardBounds,
       { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 },
     ].filter((r): r is ScreenRect => !!r);
-    const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked);
     const activeId = this._landmarkNotice?.id || '';
+    // A phone names one place at a time: the one whose card is up, else the one already named, else the nearest.
+    if (compact) requests.sort((a, b) => Number(b.key === activeId) - Number(a.key === activeId));
+    const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked).slice(0, compact ? 1 : undefined);
     const collection = this._freeRideCollection;
     // Markers fade with distance (user 2026-10-30), with the collection on or off (F1, #311).
     const distanceOf = new Map((nearby || []).map(place => [place.key, place.distance / PIXELS_PER_METER]));
@@ -481,7 +481,6 @@ export class GameFreeRideRuntime {
     const draw = (key: string, kind: FreeRideNearby['kind'], label: string, anchorX: number, anchorY: number, box: ScreenRect, rawAlpha: number) => {
       const alpha = rawAlpha * (activeId === key ? 1 : far(key));
       const active = activeId === key || (kind === 'bridge' && this._landmarkNotice?.name === nearby?.find(p => p.key === key)?.name);
-      const dot = kind === 'bridge' ? BRIDGE_COLOUR : surface.arrow;
       // Stem and the anchor dot on the place itself.
       ctx.strokeStyle = surface.ink;
       ctx.globalAlpha = 0.55 * alpha;
@@ -491,7 +490,7 @@ export class GameFreeRideRuntime {
       ctx.lineTo(anchorX, anchorY);
       ctx.stroke();
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = dot;
+      ctx.fillStyle = surface.ink;
       ctx.beginPath();
       ctx.arc(anchorX, anchorY, 3.5, 0, Math.PI * 2);
       ctx.fill();
@@ -500,21 +499,17 @@ export class GameFreeRideRuntime {
       ctx.shadowBlur = 6;
       ctx.shadowOffsetY = 1;
       ctx.fillStyle = active ? surface.ink : surface.cardSolid;
-      roundRect(ctx, box.x, box.y, box.w, box.h, box.h / 2);
+      roundRect(ctx, box.x, box.y, box.w, box.h, 4);
       ctx.fill();
       ctx.shadowColor = 'transparent';
       ctx.strokeStyle = active ? surface.ink : surface.border;
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.fillStyle = dot;
-      ctx.beginPath();
-      ctx.arc(box.x + box.h / 2, box.y + box.h / 2, box.h * 0.2, 0, Math.PI * 2);
-      ctx.fill();
       ctx.fillStyle = active ? surface.cardSolid : surface.ink;
       ctx.font = font;
-      ctx.textAlign = 'left';
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, box.x + box.h - 2, box.y + box.h / 2 + 0.5);
+      ctx.fillText(label, box.x + box.w / 2, box.y + box.h / 2 + 0.5);
       ctx.globalAlpha = 1;
     };
     // Markers fade in and out over LABEL_FADE_MS (user 2026-10-30: "they at least need a fade").

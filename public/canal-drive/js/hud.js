@@ -763,7 +763,7 @@ class HUD {
       ? (parked ? 'ride.hintSetOff' : 'ride.hintTurns')
       : controlMode === 'absolute' ? 'ride.hintPoint' : 'ride.hintStick');
     ctx.save();
-    ctx.font = `500 14px ${theme.fontUi}`;
+    ctx.font = `600 15px ${window.CanalRecallUi.plateTheme.font}`;
     ctx.textAlign = 'center';
     // Middle baseline on the bar's centre line: an alphabetic baseline at a
     // fixed offset sat the text low in the bar (user, 2026-11-07).
@@ -775,7 +775,7 @@ class HUD {
     const rect = { x, y: pad.bounds.y - 38, width, height: 30 };
     // Where it was drawn, for the phone-cards spec (#286): nothing may sit under it.
     this._touchHintDrawn = { x: rect.x, y: rect.y, w: rect.width, h: rect.height, at: performance.now() };
-    this.paperCard(ctx, rect, { radius: 15 });
+    this.paperCard(ctx, rect, { radius: 4 });
     ctx.fillStyle = theme.ink;
     ctx.fillText(text, x + width / 2, rect.y + rect.height / 2);
     ctx.restore();
@@ -796,6 +796,7 @@ class HUD {
     const pulse = waiting ? 0.5 + 0.5 * Math.sin(performance.now() / 300) : 0;
     const draw = (name, glyph) => {
       const rect = rects[name];
+      if (!rect) return; // no turning round before the bike has set off
       const lit = held[name] || (name === 'left' && queued < 0) || (name === 'right' && queued > 0);
       const r = rect.width / 2;
       ctx.save();

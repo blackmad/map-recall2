@@ -7,7 +7,8 @@ test('utility controls stay separate and Settings reflects account changes', asy
     json: { sha: 'test-revision', short: 'testrev', builtAt: '2026-10-07T12:00:00Z' },
   }));
   await openRoute(page, { travelMode: 'car' });
-  for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+  // On a phone the ride has the pause button in their place (mobile-overlays.spec.ts).
+  for (const viewport of test.info().project.name === 'iphone' ? [] : [{ width: 1440, height: 900 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport);
     await page.mouse.move(viewport.width - 20, 100);
     await page.evaluate(() => {

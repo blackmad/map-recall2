@@ -136,7 +136,7 @@ test('Oosterdok: a name whose end runs behind a building is hidden', () => {
 
 test('Klimmuur Centraal: the overlay pill matches the Free Ride marker plate', () => {
   const css = labelCss();
-  assert.match(css, new RegExp(`\\.l\\.${PILL_CLASS} \\.n\\{[^}]*border-radius:11px`));
+  assert.match(css, new RegExp(`\\.l\\.${PILL_CLASS} \\.n\\{[^}]*border-radius:4px`));
   assert.match(css, new RegExp(`\\.l\\.${PILL_CLASS} \\.n\\{[^}]*text-transform:none`), 'no plaque caps');
   // The pill rule comes after the landmark class rule, so it wins at equal specificity.
   assert.ok(css.indexOf(`.l.${PILL_CLASS} .n{`) > css.indexOf('.l.landmark .n{'));
