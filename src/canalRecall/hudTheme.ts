@@ -107,6 +107,8 @@ export const plateTheme = {
   red: '#b23a3a',
   yellow: '#ffe27a',
   black: '#111111',
+  /** What the plates are lettered in, for a canvas font string. */
+  font: enamelTheme.fontSign,
 } as const;
 
 export const hudSurface = {

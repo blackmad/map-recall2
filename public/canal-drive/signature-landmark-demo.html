@@ -142,7 +142,7 @@ function report(shownSpec, placement) {
   const credit = shownSpec.attribution;
   document.getElementById('credit').innerHTML =
     `<h2>Model credit</h2>“<a href="${credit.sourceUrl}">${credit.title}</a>” by ${credit.author}, `
-    + `<a href="${credit.licenceUrl}">${credit.licence}</a>. ${credit.modifications}`;
+    + `<a href="${credit.licenceUrl}">${credit.licence}</a>. ${credit.modifications || ''}`;
 }
 
 document.getElementById('show-model').addEventListener('change', event => {

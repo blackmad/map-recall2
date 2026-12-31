@@ -109,18 +109,10 @@ test('free ride: ride without questions, tap a marker for its card, close it, le
   await page.mouse.click(close!.x, close!.y);
   await expect.poll(async () => (await game(page)).notice).toBeNull();
 
-  // Two ways out, as on any ride. A phone has no P key: a tap on the map brings the gear, and settings has Route setup.
-  if (test.info().project.name === 'desktop') {
-    await page.keyboard.press('KeyP');
-    await page.locator('#pause-card [data-pause-action="route"]').click();
-  } else {
-    // The gear goes away again after a few seconds, which a loaded test machine can miss: then tap once more, as a rider would.
-    await expect(async () => {
-      await page.touchscreen.tap(page.viewportSize()!.width / 2, page.viewportSize()!.height * 0.35);
-      await page.locator('#open-settings').click({ timeout: 4_000 });
-    }).toPass({ timeout: 60_000 });
-    await page.locator('#settings-panel').getByRole('button', { name: 'Route setup' }).click();
-  }
+  // The way out, as on any ride: P on a keyboard, the pause button on a phone.
+  if (test.info().project.name === 'desktop') await page.keyboard.press('KeyP');
+  else await page.locator('#open-pause').click();
+  await page.locator('#pause-card [data-pause-action="route"]').click();
   await expect(page.locator('#route-card')).toBeVisible();
   const after = await game(page);
   expect(after.freeRide).toBe(false);
@@ -174,6 +166,9 @@ test('free ride tells the street\'s name and the place ahead by itself, and lets
   const phone = test.info().project.name === 'iphone';
   // The church is in view from here, and would have the card first.
   await page.evaluate(() => { const g = (window as any).canalRecallGame; g.__seen = new Set(g._seenLandmarks); for (const l of g.landmarks) g._seenLandmarks.add(l.id); g._clearLandmarkNotice(); g._lastDriveByAt = null; });
+  // On a phone it waits until the bike has set off.
+  await page.evaluate(() => { const s = (window as any).canalRecallGame.player._streetState; if (s) s.parked = false; });
+  if (phone) await expect.poll(() => page.evaluate(() => !!(window as any).canalRecallGame.viewport.parked)).toBe(false);
   const street = await pass(4);
   expect(street.lines.join()).toContain('Princes of Orange');
   const note = page.locator('.ride-notes [data-ride-note="story"]');

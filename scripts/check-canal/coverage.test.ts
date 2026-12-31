@@ -37,7 +37,7 @@ test('steps name real scripts, once each, and every part has some', () => {
 
 test('every Playwright leaf is a browser step (one at a time, private port)', () => {
   for (const step of steps(PARTS, { jobs: 8 })) {
-    const plays = leaves(`npm run ${step.script}`, scripts).some(leaf => /\bplaywright test\b|quick-counts/.test(leaf));
+    const plays = leaves(`npm run ${step.script}`, scripts).some(leaf => /\bplaywright test\b|quick-counts|pop-in/.test(leaf));
     assert.equal(plays, BROWSER.has(step.script), step.name);
   }
 });

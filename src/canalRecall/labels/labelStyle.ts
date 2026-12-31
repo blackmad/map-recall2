@@ -10,7 +10,7 @@
 //  - The destination reuses the destination card: a paper chip, copper
 //    arrowhead, uppercase plaque face.
 
-import { hudSurface } from '../hudTheme';
+import { hudSurface, plateTheme } from '../hudTheme';
 import { LABEL_INK, labelInk } from '../look/palette';
 import type { LabelClass } from './labelPlan';
 import { PILL_MAX_PX } from './pillText';
@@ -41,12 +41,12 @@ export const LABEL_FADE_CSS_MS = 300;
 
 /**
  * Free Ride's place pill (freeRideRuntime.ts `_renderFreeRideMarkers`): a
- * paper plate with a coral dot, the stem and the anchor dot below. The overlay
+ * white plate like every other on the riding screen, a stem and the anchor dot below. The overlay
  * wears it for a place Free Ride marks, so the place keeps one look whether
  * its marker or the overlay names it (#122, Klimmuur Centraal).
  */
 export const PILL_CLASS = 'pill';
-export const PILL_FONT = `700 12px ${hudSurface.fontUi}`;
+export const PILL_FONT = `600 14px ${plateTheme.font}`;
 
 /** The overlay's stylesheet. One rule per class; positions are set inline per frame. */
 export function labelCss(): string {
@@ -77,13 +77,12 @@ export function labelCss(): string {
   const pill = `${root} .l.${PILL_CLASS}`;
   rules.push(
     `${pill} .n{font:${PILL_FONT};letter-spacing:0;text-transform:none;color:${hudSurface.ink};text-shadow:none;background:${hudSurface.cardSolid};`
-      + `border:1px solid ${hudSurface.border};border-radius:11px;height:22px;box-sizing:border-box;padding:0 9px 0 6px;display:flex;align-items:center;gap:5px;`
+      + `border:1px solid ${hudSurface.border};border-radius:4px;height:24px;box-sizing:border-box;padding:0 8px;display:flex;align-items:center;`
       // The text is already fitted (pillText.ts, #259): the 180 px name cap clipped a flex row with no ellipsis.
       + `max-width:${PILL_MAX_PX + 40}px;`
       + `box-shadow:0 1px 6px ${hudSurface.shadow}}`,
-    `${pill} .n::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:${hudSurface.arrow}}`,
     `${pill} .s{background:${hudSurface.ink};opacity:.55;width:1.5px;height:8px}`,
-    `${pill} .d{width:7px;height:7px;background:${hudSurface.arrow};box-shadow:none}`,
+    `${pill} .d{width:6px;height:6px;background:${hudSurface.ink};box-shadow:0 0 0 1.5px #fff}`,
   );
   return rules.join('\n');
 }

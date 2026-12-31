@@ -881,8 +881,8 @@ export class GameLandmarkRuntime {
     if (!driveByGapElapsed(this._lastDriveByAt, this.raceTime)) return;
     if (this._landmarkNotice && !mayReplaceNotice(
       this._landmarkNoticeSource ?? null, this._landmarkNoticeHold, this._landmarkNoticeState.elapsed)) return;
-    // A phone reads one thing at a time: the line under the sign first (streetStory.ts).
-    if (this.viewport?.mode === 'compact' && this._streetStoryCue?.pending) return;
+    // A phone reads one thing at a time: how to set off, then the line under the sign (streetStory.ts), then a card.
+    if (this.viewport?.mode === 'compact' && (this.viewport.parked || this._streetStoryCue?.pending)) return;
     // Look ahead along where the rider is going, so the card is up before
     // they reach the landmark rather than as they pass it.
     // The landmark being approached for a question is not named by a card first (#281).

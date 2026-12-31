@@ -6,6 +6,7 @@ import type { Feature } from './threeBuildingFeatures.js';
 import { ROOMS_PREFIX, roomTileOfFeature } from './nearRooms.js';
 import { TouchIndex, layoutOnly, roomFacingOn, roomLayoutOn } from './roomLayout.js';
 import { CELL_ROOMS_PREFIX, cellRoomCellsOn, cellRoomTileOfFeature, cellRoomTilesOfFeature } from './shopCellRooms.js';
+import type { RoomStores } from './roomGate.js';
 import { specRoomsOn } from './specRooms.js';
 import { STREET_REACH_M } from './streetFronts.js';
 
@@ -18,6 +19,8 @@ export class RoomGrouper {
   private readonly shops = new WeakMap<readonly Feature[], { of: number; specs: boolean; shops: Feature[] }>();
   /** Neighbour searches made (tests and diagnostics). */
   searches = 0;
+  /** The stores of each room list the last `group` made, and the `near:` lists they came from (roomGate.ts). */
+  stores: ReadonlyMap<string, RoomStores> = new Map();
 
   /** `groups` plus a `rooms:<z18>` and `cellrooms:<z20>` list of the shops of its `near:` lists whose tile is in `tiles` / `cellTiles`; `waits`: only these shops still need a room. */
   group(groups: Map<string, Feature[]>, tiles: ReadonlySet<string>, cellTiles: ReadonlySet<string> = new Set(), waits: ReadonlySet<string> | null = null): Map<string, Feature[]> {
@@ -43,14 +46,19 @@ export class RoomGrouper {
         if (ck && cellTiles.has(ck)) add(CELL_ROOMS_PREFIX + ck, f);
       }
     }
+    const stores = new Map<string, RoomStores>();
+    this.stores = stores;
     if (!rooms.size) return groups;
+    const nearKeys = new Map<Feature[], string>();
+    for (const [key, list] of groups) if (key.startsWith('near:')) nearKeys.set(list, key);
     const out = new Map(groups);
     for (const [k, lists] of rooms) {
-      const stores = [...lists.values()].flat();
+      const members = [...lists.values()].flat();
+      stores.set(k, { near: [...lists.keys()].map(l => nearKeys.get(l)!), ids: members.map(f => String(f.properties.id ?? '')) });
       // roomLayout.ts: each room list also carries its stores' row neighbours from the same `near:` list (layout only), so
       // the stores' cells are cut in the walls chunk where the rooms chunk builds them.
-      if (layout) for (const [list, members] of lists) stores.push(...this.neighbours(k, list, members, facing));
-      out.set(k, stores);
+      if (layout) for (const [list, own] of lists) members.push(...this.neighbours(k, list, own, facing));
+      out.set(k, members);
     }
     return out;
   }
