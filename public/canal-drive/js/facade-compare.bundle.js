@@ -4084,7 +4084,6 @@
   var WORSHIP_FACADES = Object.fromEntries(Object.entries({
     "069508": church("yellow brick, three storeys of small yellow-framed windows", "#b48e5c", [[1.2, 2.2, 1.5, 4], [4.7, 6.3, 1.2, 4], [8, 9.6, 1.2, 4], [11.3, 12.9, 1.2, 4], [14.4, 16, 1.2, 4]], { frameHex: "#cdb765" }),
     "073895": church("synagogue of white block, few windows", "#b4b5b0", [[1, 2.3, 1.4, 5]], { frameHex: "#33475f" }),
-    "080392": church("red-brown brick, tall windows from floor to roof edge", "#7d4e42", [[0.6, 5.2, 1.1, 2.8]], { frameHex: "#3a3d3f" }),
     "098124": church("brown brick, two storeys of wide windows", "#75655a", [[0.9, 2.7, 2.5, 3.4], [4.2, 6, 2.5, 3.4]], { frameHex: "#cfcabb" }),
     "100328": church("white brick, narrow windows and a strip under the roof edge", "#aba69b", [[0.4, 2.5, 0.45, 3.4], [3.05, 3.6, 2, 2.4, "ribbon"]]),
     "101255": church(
