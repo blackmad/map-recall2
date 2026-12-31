@@ -17,10 +17,9 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Building models off the site (P1, 2026-12-30) — HISTORY "Building models get a hosting project of their own"
 
-The site is at 19,758 of 20,000 files, and only the last step makes room. In `src/canalRecall/modelProjects.json`:
+The site is close to the 20,000 files its host takes, and only this step makes room. After a live release in stage `use` without failed models: set `stage` in
+`src/canalRecall/modelProjects.json` to `only`. The site drops by about 7,000 files, and old model addresses are sent on (open `/artis-animals.html` on the live site to see that they are).
 
-- Once a release has published `rideamsterdam-models`: compare the same ride with and without `?modelHost=1`, load time and download, on a computer and on a phone (`/phone-test`, the comparison). Then `stage` to `use`.
-- After a live release in `use` without failed models: `stage` to `only`. The site drops to about 12,800 files.
 - Before a second project: the models are 776 MB in git and the whole city would be near 10 GB; decide where they are kept.
 
 ## Gaps and flicker: the ground's last pass (P1, 2026-12-25) — HISTORY "One owner for every spot of ground"
