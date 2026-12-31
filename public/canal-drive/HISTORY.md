@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Valley's windows stand in front of its walls (2026-12-26)
+
+- 61 of the 71 outlines in Valley's survey run the other way round, so their walls faced inward. The export step that puts a window "just in front" of its wall then put it 1.5 to
+  3 cm behind: 4,348 m2 of windows that nobody could see, and 2,990 m2 of flicker, the most of any model.
+- `valley-builder.ts` now runs every edge so that its wall faces out. Lights below 40 m stand 12 cm deep in real openings; above that they are flat panes 3.5 cm proud, which cost
+  14 triangles less each. The snapping step is off for Valley, the builder places every window right by itself.
+- Room for it: roofs only where no storey stands on them, undersides only where they overhang (polygon difference between storeys), recessed balconies lined with four faces
+  instead of four boxes. 36,166 triangles, 422 KB, flicker 0, flat windows 0.906 to 0.535, blank wall 842 to 184 m2.
+- 31 December: 117 glass railings stood on seams in the middle of the terraces, where one survey fragment ends and the next begins; the snapping step used to drop some of them.
+  A rail now needs the storey's own edge under it, and stops 12 cm short of a corner. The geometry audit counts 1 overhanging pane, as on main, down from 16.
+- The same fault elsewhere was counted on every model with the finder on branch `claude/valley-windows`: nothing near this size, the largest of 2,292 is Atrium Zuidas with 104 m2.
+
 ## The windows joined with main of 31 December, and their doors get leaves (2026-12-31)
 
 - 26 landmarks and 9 shop blocks had changed on both sides. 17 landmarks and 4 blocks were rebuilt from the joined sources. Ten landmarks and two blocks keep main's newer version, because main had drawn

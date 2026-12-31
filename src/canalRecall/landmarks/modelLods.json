@@ -2530,16 +2530,17 @@
   }
  },
  "valley": {
-  "sourceHash": "436af7a0b71c09b3",
-  "buildVersion": 3,
-  "bytes": 273508,
-  "triangles": 23587,
-  "far": true,
+  "sourceHash": "36201455e4e24ba7",
+  "buildVersion": 2,
+  "bytes": 179164,
+  "triangles": 11624,
+  "lod1SourceHash": "b1403039439cd5d3",
   "lod2": {
-   "sourceHash": "436af7a0b71c09b3",
+   "sourceHash": "36201455e4e24ba7",
    "buildVersion": 6,
-   "bytes": 87712,
-   "triangles": 4929
+   "bytes": 29436,
+   "triangles": 1470,
+   "lod1SourceHash": "b1403039439cd5d3"
   }
  },
  "ndsm-warehouse-complex": {
