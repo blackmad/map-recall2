@@ -67,6 +67,7 @@ import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecor
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
 import { urlParams } from '../../../src/canalRecall/urlParams.ts';
+import { SHARED_PICTURE, sharedPictures } from '../../../src/canalRecall/landmarks/sharedPictures.ts';
 import { Outlines } from '../../../src/canalRecall/landmarks/outlines.ts';
 import { fromModelHost } from '../../../src/canalRecall/modelHost.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
@@ -469,6 +470,7 @@ export class SignatureLandmarks {
     // The runtime GLBs are EXT_meshopt_compression; without this the load
     // fails and every landmark silently falls back to its grey box.
     if (MeshoptDecoder) loader.setMeshoptDecoder(MeshoptDecoder);
+    loader.register(sharedPictures());
     this._loader = loader;
     // moveend on WorldCamera; the view-bounds cache also lasts one frame (it is keyed by the view besides).
     this._offView?.();
@@ -1503,7 +1505,7 @@ export class SignatureLandmarks {
         // The recipe look's materials and textures are shared by every recipe house.
         if (!material || material.userData?.[RECIPE_LOOK_SHARED]) continue;
         materials.add(material);
-        for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+        for (const value of Object.values(material)) if (value?.isTexture && !value.userData[SHARED_PICTURE]) textures.add(value);
       }
     });
     for (const geometry of geometries) geometry.dispose();
