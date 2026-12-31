@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## 173 houses on 34 designs, from Zuid to Noord (2026-12-31)
+
+- The second round of David's "filling out" the city took the groups that repeat (the photo comparison of 27 December, `next-groups.json` in the project's `twins/` folder), most seen first: Parnassusweg 25, Vrijheidslaan 21, Churchill-laan 9, Olympiaweg 6,
+  Willem de Zwijgerlaan 15, Nieuwendammerdijk 26, Adelaarsweg 9; then the Agatha Dekenstraat and the corner of the Schimmelstraat 14, Valentijnkade 16, Olympiaplein 6, Olympiaweg 4 and seven smaller groups. 5 houses to a design, against 1.4 on the Vondelstraat and the Weteringschans the same day.
+- The designs are in `rows-1920-1939.ts` and `rows-1875-1934.ts` in `scripts/twins/designs/`. Look at designs in the game before the pull request: a foot drawn in a paint colour shows as plaster there, so brick feet use a brick colour. `House.bay` takes the colour below its first window (`apron`): these bays are brick, not boarded.
+- The dike houses stand up to 2.5 m above the ground their area is measured on, so the dike is three areas in `rows.ts`: a longer one passed the limit in `buildingTypes.test.ts`.
 ## Smooth edges without Safari's memory clean-ups (2026-12-31)
 
 - Safari's engine charges its memory accounting for the canvas's own smoothed picture again on every frame, 402 x 778 x 32 bytes, though nothing is kept. So it cleans up the page's memory again and again during a ride, 20 to 30 ms each time.
