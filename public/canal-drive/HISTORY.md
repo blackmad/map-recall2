@@ -5,6 +5,7 @@
 - Safari's engine charges its memory accounting for the canvas's own smoothed picture again on every frame, 402 x 778 x 32 bytes, though nothing is kept. So it cleans up the page's memory again and again during a ride, 20 to 30 ms each time.
 - In Safari and every browser on an iPhone or iPad the game now smooths edges in buffers of its own (`engine/ownMultisample.ts`), the same four samples a pixel, and copies the finished frame to a plain canvas. Elsewhere nothing changes. `?ownSmoothing=0` gives the old way, `=1` the new one in any browser.
 - Two phone pictures, by the Westerkerk and the Leidseplein, are the same to the pixel both ways. A resized window and a lost and restored graphics context draw as before.
+- iPhone simulator, 25 s rides, three a side, taking turns: 11 to 13 full clean-ups against 45 to 57, frames over 33 ms 15 to 20 against 44 to 47. Pauses over 50 ms are not clearly fewer (3 to 7 against 1 to 8): they have other causes.
 - `phone-test` has "Compare pauses": the same ride with the old and the new way, each twice.
 
 ## Hitches: three causes gone (2026-12-31)
