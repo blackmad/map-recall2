@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Ready-made house detail: a trial, off (2026-12-31)
+
+- `?finishedHouses=1` reads the windows and door detail of houses from files instead of building them. Reading one takes the worker 3 to 5 ms; building it, 0.2 to 1 s.
+- `npm run houses:build -- --stops 16828/10769` builds any square of the city without a ride: the game's own page stands there, waits for the houses and builds with its own workers. Begun from a ride in Noord or one by the Westerkerk, all 33 files came out
+  byte for byte the same. Each file carries a sign of its buildings and neighbours with all their data, the streets and the settings (`houseSign`); a job with another sign is built as before. The site also compares the building code
+  (`scripts/houses/housesSource.ts`). First seen wrong: a square built before the tiles next to it were there; the builder now waits for every tile within 500 m.
+- `.github/workflows/finished-houses.yml` builds the city in twelve shares and publishes it to rideamsterdam-houses.pages.dev, after each change of the building code.
+- Three rides each way, phone-sized, 40 m/s, 20 Mbit/s: door detail ready 217, 255, 262 m ahead against 129, 188, 193; windows 216, 240, 242 against 245, 249, 252; hand-made models 309, 311, 314 against 317, 323, 333; the worker busy 6 s against 15; long
+  tasks 2 to 4 against 4 to 8; building shapes in memory 87 MB against 75 to 81. An earlier single ride (253 m against 46) overstated the gain: its ride without files was a slow one.
+- Far shells are not read from files: at 0.7 MB each they held up everything on that connection (windows and doors 106 to 181 m). The files are asked for after the hand-made models (`priority: 'low'`).
+- One phone view (52.3690, 4.8831, looking south) drawn both ways: 0.07 % of the points differ by more than 8 of 255, all on edges; no difference to the eye. Places are kept in half millimetres.
 ## Building models leave the site (2026-12-31)
 
 - `stage` in `src/canalRecall/modelProjects.json` is `only`: the site no longer has the 6,960 models and falls from about 19,790 files to 12,830. `check:site-files` now stops the site at 18,000 too.

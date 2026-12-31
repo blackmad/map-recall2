@@ -19,7 +19,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Left, in order:
 
-- **Ready-made house detail per map square**, as the ground has: the phone's one worker is still busy most of a ride, and coarse shells take 1 to 2.3 s each. Try one neighbourhood first; it needs a hosting project of its own.
+- **Ready-made house detail per map square** (HISTORY "Ready-made house detail: a trial, off"): the whole city is built and published by `finished-houses.yml`, behind `?finishedHouses=1`. Left: David's iPhone ride with and without; then on or off for good.
+  The gain in the cloud is moderate (doors some 75 m earlier, the worker 60 % less busy, windows no earlier), 6 to 12 MB more memory. Computers (z16 squares) have no files.
 - **The phone's frame under 16.7 ms**: the far map's 45 draws while riding, the bike's 14, the HUD's redraw. Time each on David's iPhone.
 - **A start that does not grow with the city**: `signature-placement.bundle.js` holds 8.8 MB for some 2,400 models. Split it by map square, take the notes out, load each JSON once.
 - **Ordinary hand-made houses in the same squares**, then a stress scene at the density of a finished city.

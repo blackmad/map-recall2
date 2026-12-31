@@ -1,5 +1,6 @@
 // How early things appear on a phone ride, in under a minute, with no graphics card.
-//   npm run perf:popin [-- --root <checkout>] [--mps 40] [--secs 20] [--device desktop] [--qs 'roomGate=0'] [--out file.json]
+//   npm run perf:popin [-- --root <checkout>] [--mps 40] [--secs 20] [--device desktop] [--mbit 20] [--qs 'roomGate=0'] [--out file.json]
+//   --houses 1 keeps the house chunks of the ride as ready-made files (finishedHouses/, not in git); then --qs finishedHouses=1 rides with them.
 // A phone-sized page rides the phone test's line through the eyes, at the speed a rider has there (40 m/s), with every
 // draw a no-op (no-draw.js). It logs each building chunk, model and room that arrives: how far away, how long it was
 // waited for, whether it dissolved in. The metres at which detail is ready depend on the processor: compare two versions
@@ -8,11 +9,13 @@ import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ARGS, CHROME, gameServer, init } from './quickPage';
+import { writeHouses } from '../houses/packHouses';
+import { record, takeRecorded } from '../houses/recorder';
 import { judgePopIn, tiers, type Ride } from './popInBudget';
 
 const opt = (k: string, d: string) => { const i = process.argv.indexOf(`--${k}`); return i >= 0 ? process.argv[i + 1] : d; };
-const mps = Number(opt('mps', '40')), secs = Number(opt('secs', '20')), phone = opt('device', 'phone') === 'phone', qs = opt('qs', ''), out = opt('out', '');
-const server = gameServer(path.resolve(opt('root', path.join(import.meta.dirname, '../..'))));
+const mps = Number(opt('mps', '40')), secs = Number(opt('secs', '20')), phone = opt('device', 'phone') === 'phone', houses = opt('houses', ''), qs = [opt('qs', ''), houses && 'finishedHouses=record&poolWorkers=3'].filter(Boolean).join('&'), out = opt('out', '');
+const root = path.resolve(opt('root', path.join(import.meta.dirname, '../..'))), server = gameServer(root);
 await new Promise<void>(r => server.listen(0, '127.0.0.1', r));
 const { port } = server.address() as { port: number };
 const browser = await chromium.launch({ ...(CHROME ? { executablePath: CHROME } : {}), args: ARGS });
@@ -22,10 +25,7 @@ const errors: string[] = []; page.on('pageerror', e => errors.push(String(e).sli
 await page.addInitScript('globalThis.__name = f => f'); // tsx names its functions with this helper
 await page.addInitScript({ path: path.join(import.meta.dirname, 'no-draw.js') });
 await page.addInitScript(init);
-await page.addInitScript(() => {
-  const jobs: unknown[] = (window as any).__jobs = [];
-  (window as any).Worker = class extends Worker { constructor(...a: any[]) { super(...(a as [any])); this.addEventListener('message', (e: any) => { const d = e.data; if (typeof d?.key === 'string' && d.chunk && d.ms != null) jobs.push({ key: d.key, ms: Math.round(d.ms), vertices: d.chunk.vertexCount ?? 0 }); }); } };
-});
+await page.addInitScript(record);
 await page.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname) && /^http/.test(u.protocol), r => r.abort());
 // The phone test's line (src/canalRecall/phoneTest/ride.ts WAYPOINTS).
 const LINE = [[52.37437, 4.88373], [52.36413, 4.88262], [52.36626, 4.8966], [52.36752, 4.9025], [52.37272, 4.90032]];
@@ -71,10 +71,15 @@ await page.evaluate(([line, mps]: any) => {
   wrap(sl, '_logRequest', (b, a, self) => { asked.set(a[0].id, performance.now()); return b.apply(self, a); });
   wrap(sl, '_add', (b, a, self) => { const r = b.apply(self, a), e = self._entries.find((x: any) => x.spec.id === a[0].id); log('landmark', e && self._levelFades?.has(e), asked.get(a[0].id), () => model(a[0])); return r; });
 }, [LINE, mps]);
+if (opt('mbit', '')) { // a phone's connection from here on: --mbit 20, 60 ms a request
+  const net = await page.context().newCDPSession(page); await net.send('Network.enable');
+  await net.send('Network.emulateNetworkConditions', { offline: false, latency: 60, downloadThroughput: Number(opt('mbit', '')) * 125_000, uploadThroughput: 1e6 });
+}
 await page.waitForTimeout(6000);
 await page.evaluate(() => { const w = window as any; w.__long.length = 0; w.__jobs.length = 0; w.__geo = 0; setInterval(() => { w.__geo = Math.max(w.__geo, w.canalRecallGame.vectorMap._threeBuildings.stats().geometryMB); }, 1000); w.__ride.go = true; });
 await page.waitForTimeout(secs * 1000);
-const got = await page.evaluate(() => { const w = window as any; return { arrivals: w.__ride.arrivals, askedM: w.__ride.askedM, rodeM: w.__ride.m, jobs: w.__jobs, long: w.__long, geometryMB: w.__geo }; });
+const got = await page.evaluate(() => { const w = window as any; return { arrivals: w.__ride.arrivals, askedM: w.__ride.askedM, rodeM: w.__ride.m, jobs: w.__jobs, long: w.__long, geometryMB: w.__geo, fin: w.canalRecallGame.vectorMap._threeBuildings.finishedHouses?.stats }; });
+if (houses) console.log(await writeHouses(root, await takeRecorded(page)));
 await browser.close(); server.close();
 if (out) fs.writeFileSync(out, JSON.stringify(got));
 
@@ -82,6 +87,8 @@ const ride: Ride = { ...got, wantedM: mps * secs }, v = judgePopIn(ride), show =
 console.log(`${phone ? 'phone' : 'desktop'}, ${Math.round(got.rodeM)} m at ${mps} m/s; house detail asked for ${v.askedM ?? '-'} m ahead (middle of ${got.askedM.length})`);
 for (const t of tiers(ride)) console.log(`  ${t.tier.padEnd(10)} ${String(t.shown).padStart(3)} on screen, ready at ${show(t.readyM, 'm')}, waited ${show(t.waitS, 's')}`);
 console.log(`  building worker ${(got.jobs.reduce((s: number, j: any) => s + j.ms, 0) / 1000).toFixed(1)} s over ${got.jobs.length} jobs, ${v.emptyRooms} of ${v.roomJobs} room jobs empty; ${v.hard} jumped in; ${got.long.length} long tasks, ${got.long.reduce((s: number, e: number[]) => s + e[1], 0)} ms; building shapes at most ${Math.round(got.geometryMB)} MB`);
+if (got.fin?.used) console.log(`  ready-made: ${got.fin.used} used, ${got.fin.otherSign} made of other buildings than asked, ${got.fin.noFile} not there, ${got.fin.failed} failed`);
 if (errors.length) console.log(`page errors: ${errors.join(' | ')}`);
 for (const f of v.faults) console.log(`FAIL ${f}`);
-process.exitCode = v.faults.length || errors.length ? 1 : 0;
+// A slow recording ride with three workers is not what is judged.
+if (!houses) process.exitCode = v.faults.length || errors.length ? 1 : 0;
