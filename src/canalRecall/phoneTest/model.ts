@@ -74,16 +74,44 @@ export const VIEWS: readonly Variant[] = [
   { id: 'view-low', name: 'Low behind the bike', flags: { cam: 'close' }, rideS: ABOVE_S },
   { id: 'view-eyes', name: "Through the rider's eyes", flags: { cam: 'fps', fpsFov: '82' }, rideS: ABOVE_S },
 ];
+/**
+ * House detail built on the ride against ready-made files (`finishedHouses`, on trial since 31 Dec 2026): each twice, the plain
+ * ride first and last, because a warm phone slows down. The result's `why` begins with how near a house without its doors was.
+ */
+export const HOUSES: readonly Variant[] = [
+  { id: 'houses-built', name: 'House detail built on the ride, as now', flags: { cam: 'fps', finishedHouses: '0' }, rideS: ABOVE_S },
+  { id: 'houses-ready', name: 'Ready-made house detail', flags: { cam: 'fps', finishedHouses: '1' }, rideS: ABOVE_S },
+];
+export interface HousesLike { detailTiles?: ReadonlySet<string>; sourceGroups?: ReadonlyMap<string, unknown>; chunks?: ReadonlyMap<string, unknown>; finishedHouses?: { stats: { used: number; otherSign: number; noFile: number; failed: number }; off: string | null } }
+/** Metres from the rider to the nearest square whose windows or doors are asked for and not there; null when all are. */
+export function nearestBare(at: readonly [lat: number, lng: number], h: HousesLike): number | null {
+  let best: number | null = null;
+  for (const tile of h.detailTiles ?? []) {
+    if (!['near:', 'extras:'].some(kind => h.sourceGroups?.has(kind + tile) && !h.chunks?.has(kind + tile))) continue;
+    const [x, y] = tile.split('/').map(Number), n = 2 ** 17, rad = at[0] * Math.PI / 180;
+    const px = (at[1] + 180) / 360 * n, py = (1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2 * n;
+    const m = Math.hypot(Math.max(x - px, 0, px - x - 1), Math.max(y - py, 0, py - y - 1)) * 40_075_016 * Math.cos(rad) / n;
+    if (best === null || m < best) best = m;
+  }
+  return best;
+}
+/** One look a second at `nearestBare`, in a sentence, with where the detail came from. */
+export function housesText(looks: ReadonlyArray<number | null>, from?: HousesLike['finishedHouses'], asked = false): string {
+  const bare = looks.filter((m): m is number => m !== null), near = (m: number) => bare.filter(b => b < m).length;
+  const files = !asked || !from ? '' : from.off ? `; no files: ${from.off}` : `; ${from.stats.used} from files, ${from.stats.otherSign + from.stats.noFile + from.stats.failed} built`;
+  return `houses without windows or doors: within 50 m in ${near(50)}, 100 m in ${near(100)}, 200 m in ${near(200)} of ${looks.length} looks${files}`;
+}
 /** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
-export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS].some(v => v.id === id);
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id);
-export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views';
+export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id);
+export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views' | 'houses';
 
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
 export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'search') return SEARCH.map(v => v.id);
   if (kind === 'stutter') return STUTTER.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
+  if (kind === 'houses') return ['houses-built', 'houses-ready', 'houses-ready', 'houses-built'];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];

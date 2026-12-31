@@ -7,7 +7,7 @@ import { metresPerDegreeLng } from '../osm/roadProjection.ts';
 import { STREET_CRUISE_FRACTION } from '../streetFollow.ts';
 import { type FrameLike, type HostLike, measureParts } from './parts.ts';
 import { WHY_MAX, whyStalled } from './why.ts';
-import { BEAT_MS, type Beat, type Held, RIDE_S, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
+import { BEAT_MS, type Beat, type Held, RIDE_S, HOUSES, type HousesLike, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, housesText, nearestBare, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
@@ -25,7 +25,7 @@ interface GameLike {
   track: { findRoute(a: XY, b: XY): XY[] };
   hud?: { drawStreetPad?: unknown; drawStick?: unknown; drawTouchHint?: unknown };
   _quizFreezesRide(): boolean;
-  vectorMap?: { host?: HostLike & { on(event: string, fn: () => void): void }; _sharedFrame?: FrameLike; setDetailedBuildingsVisible?(on: boolean): void; fpsSpeedScale?(): number; _threeBuildings?: { chunks?: Map<string, unknown> }; _ownGround?: { startup?: { finishedGround?: string } } };
+  vectorMap?: { host?: HostLike & { on(event: string, fn: () => void): void }; _sharedFrame?: FrameLike; setDetailedBuildingsVisible?(on: boolean): void; fpsSpeedScale?(): number; _threeBuildings?: HousesLike; _ownGround?: { startup?: { finishedGround?: string } } };
 }
 declare const Game: { prototype: Record<string, unknown> };
 type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null }; rendererInfo?(): { geometries: number; textures: number } | null }; __canalRecallLoadSteps?: Array<[string, number]> };
@@ -123,7 +123,8 @@ function run(state: TestState, variant: string): void {
       this.speed = moving; this.vx = Math.cos(this.angle) * moving; this.vy = Math.sin(this.angle) * moving;
       if (at.done) end();
     };
-    const intervals: number[] = [];
+    const intervals: number[] = [], houses = HOUSES.some(v => v.id === variant) ? [] as (number | null)[] : null;
+    const look = houses && setInterval(() => { const map = g.vectorMap?._threeBuildings; if (over) clearInterval(look!); else if (map && clock() >= setOff) houses.push(nearestBare(degrees(p), map)); }, 1000);
     let prev = 0;
     const snap = () => { try { return w.__canalPerf?.snapshot?.() ?? null; } catch { return null; } };
     const first = snap();
@@ -143,7 +144,7 @@ function run(state: TestState, variant: string): void {
       const s = snap(), seconds = Math.max(1, (clock() - setOff) / 1000);
       const done = (why?: string) => finish(hidden ? { variant, kind: 'interrupted' } : { variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null, ...(why && { why }) } });
       const world = g.vectorMap;
-      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { done(whyStalled(seconds)); return; }
+      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { const why = whyStalled(seconds); done(houses ? [housesText(houses, world?._threeBuildings?.finishedHouses, flags.get('finishedHouses') === '1'), why].filter(Boolean).join(' | ').slice(0, WHY_MAX) : why); return; }
       if (measuring) return;
       measuring = true;
       say('Speed test: standing still to measure');

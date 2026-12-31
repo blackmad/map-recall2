@@ -87,6 +87,7 @@ $('quick').addEventListener('click', () => void start('quick'));
 $('compare').addEventListener('click', () => void start('compare'));
 $('stutter').addEventListener('click', () => void start('stutter'));
 $('views').addEventListener('click', () => void start('views'));
+$('houses').addEventListener('click', () => void start('houses'));
 $('search').addEventListener('click', () => void start('search'));
 $('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });
 
