@@ -67,9 +67,13 @@ import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecor
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
 import { urlParams } from '../../../src/canalRecall/urlParams.ts';
+import { Outlines } from '../../../src/canalRecall/landmarks/outlines.ts';
 import { fromModelHost } from '../../../src/canalRecall/modelHost.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
+
+/** Outlines of the buildings near the rider, for picks only (landmarks/outlines.ts). */
+const outlines = new Outlines();
 
 const lodApi = () => window.CanalRecallSignatureLandmarks;
 
@@ -554,7 +558,7 @@ export class SignatureLandmarks {
         landmarkId: entry.spec.landmarkId, name: pand?.address || entry.spec.name,
         lngLat: entry.placement.anchor, depth, featureTarget: null,
         ...(pand?.footprint ? { footprint: { type: 'Polygon', coordinates: pand.footprint }, height: entry.spec.heightMetres }
-          : entry.spec.buildingFootprint ? { footprint: entry.spec.buildingFootprint, height: entry.spec.heightMetres } : {}) };
+          : outlines.of(entry.spec) ? { footprint: outlines.of(entry.spec), height: entry.spec.heightMetres } : {}) };
     }
     return result;
   }
@@ -2070,6 +2074,7 @@ export class SignatureLandmarks {
     this._attachShadowStandIn(entry);
     if (this._groundBase) this._applyGroundBase(entry);
     this.shown.add(spec.id);
+    outlines.want(spec);
     // Only now is it safe to take the grey box away.
     this.onModelShown(spec, placement, this._settleArrival(entry));
     map.triggerRepaint();
@@ -2464,7 +2469,7 @@ export class SignatureLandmarks {
     }
     group.updateMatrix();
     const apBatch = this._ensureApertureBatch(holderMatrix);
-    return attachRetailFit(
+    const added = attachRetailFit(
       THREE,
       spec,
       imported,
@@ -2472,6 +2477,14 @@ export class SignatureLandmarks {
       (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0),
       apBatch,
     );
+    // A hand-fitted shop front joins a model whose shaders are ready: its own is built before it shows, not inside a frame.
+    const fit = this.sharedFrame?.compileAsync && imported.children.find(o => o.name === 'retail-fit' && !o.userData.warmed);
+    if (fit) {
+      fit.userData.warmed = true;
+      fit.visible = false;
+      this.sharedFrame.compileAsync(fit).then(() => { fit.visible = true; this.map?.triggerRepaint(); });
+    }
+    return added;
   }
 
   _attachPendingApertures() {
