@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PERF_HUD_ID, PERF_HUD_NARROW_STYLE, PERF_HUD_STYLE, perfHudLine } from '../../src/canalRecall/engine/perfHud';
-import { describeBuilding } from '../../src/canalRecall/buildingFacts';
+import { describeBuilding } from '../../src/canalRecall/buildingCard';
 import { landmarkLede, splitDetail } from '../../src/canalRecall/game/landmarkData';
 
 type Scenario = 'default' | 'bike-home' | 'bike-here' | 'transit' | 'advanced' | 'advanced-questions-off' | 'advanced-haze-off' | 'advanced-perf-hud' | 'hud' | 'neighborhood' | 'neighborhood-fallback'
@@ -430,19 +430,19 @@ function CanalDriveFrame({ scenario = 'default', perfHud = false }: { scenario?:
               // building-facts row is [1964, -1, 0] and its tile height 4.79 m.
               id: 'clicked-own:Shri Guru Nanak Gurdwara Sahib:4.84901', type: 'building',
               sourceUrl: 'https://www.openstreetmap.org/node/2628741158',
-              ...describeBuilding([1964, -1, 0], 4.79, 'Shri Guru Nanak Gurdwara Sahib',
+              ...describeBuilding([1964, -1, 0], 'Shri Guru Nanak Gurdwara Sahib',
                 { name: 'Shri Guru Nanak Gurdwara Sahib', kind: 'a Sikh gurdwara', address: 'Schakelstraat 21' }),
             }
             : scenario.startsWith('landmark-card-building-place')
             ? {
               id: 'clicked-own:Shri Guru Nanak Gurdwara Sahib:4.84901', type: 'building',
               sourceUrl: 'https://www.openstreetmap.org/node/2628741158',
-              ...describeBuilding(null, undefined, 'Shri Guru Nanak Gurdwara Sahib',
+              ...describeBuilding(null, 'Shri Guru Nanak Gurdwara Sahib',
                 { name: 'Shri Guru Nanak Gurdwara Sahib', kind: 'a Sikh gurdwara', address: 'Schakelstraat 21' }),
             }
             : {
-              id: 'clicked-NL.IMBAG.Pand.0363100012169999', name: 'Built 1665', type: 'building',
-              detail: 'A warehouse, built in 1665, in the Dutch Golden Age. A national monument (rijksmonument). About 13 m tall, some 4 storeys.',
+              id: 'clicked-NL.IMBAG.Pand.0363100012169999', type: 'building',
+              ...describeBuilding([1665, 0, 2], '', null, 'Prinsengracht 187'),
             };
           game._landmarkNoticeAlpha = 1;
           game.currentNeighborhood = 'Grachtengordel';

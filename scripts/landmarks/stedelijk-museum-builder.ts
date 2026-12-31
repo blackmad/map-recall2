@@ -519,7 +519,18 @@ function newWing(b: BuildingTools, acc: Acc) {
   // a thin dark gutter line near the Museumplein edge (orthophoto) and the roof's plant enclosure
   // glazed ground storey: Museumplein face to 5.4 m (mullions every 3 m), white skirt up to the rising bottom
   const gl = face([-44.0, GLASS_V], [43.2, GLASS_V], 'S');
-  rect(acc, 'dark', gl, 0, gl.L, 0, GLASS_HEAD, 0);
+  // West of the lobby: the restaurant's glass, one tagged shop pane per 3 m bay (each pane an aperture for the live
+  // room; the 0.06 m left at each mullion keeps the panes apart, hidden by the mullion), up to the tub's bottom.
+  const shopTop = Math.min(GLASS_HEAD, tubBottom(LOBBY_U0));
+  for (let u = -44.0; u < LOBBY_U0 - 1e-6; u += 3) {
+    const t0 = u + 44.0, t1 = Math.min(LOBBY_U0, u + 3) + 44.0;
+    rect(acc, 'glassShop', gl, t0 + (u > -44.0 ? 0.06 : 0), t1 - (t1 < LOBBY_U0 + 44.0 - 1e-6 ? 0.06 : 0), 0, shopTop, 0);
+  }
+  rect(acc, 'dark', gl, 0, LOBBY_U0 + 44.0, shopTop, GLASS_HEAD, 0);
+  // The lobby's glass is clear: no pane drawn (the game's glass is opaque), the hall modelled behind it instead.
+  lobby(b, acc, gl);
+  // the head's back, seen from the lobby where no pane stands behind it
+  quad(acc, 'frame', gl.P(gl.L, GLASS_HEAD - 0.25, 0), gl.P(LOBBY_U0 + 44.0, GLASS_HEAD - 0.25, 0), gl.P(LOBBY_U0 + 44.0, GLASS_HEAD, 0), gl.P(gl.L, GLASS_HEAD, 0), [-gl.n[0], 0, -gl.n[2]]);
   for (let t = 3; t < gl.L - 0.5; t += 3) slab(acc, 'frame', gl, t - 0.06, t + 0.06, 0, GLASS_HEAD, 0, 0.08, true);
   slab(acc, 'frame', gl, 0, gl.L, GLASS_HEAD - 0.25, GLASS_HEAD, 0, 0.1, true);
   // where the bottom has risen above the glass head, a white skirt closes the gap between them
@@ -556,6 +567,65 @@ function newWing(b: BuildingTools, acc: Acc) {
   roof(b, [[nativeRing(rectRing(-39.1, -15.35, -19.6, -16.8))], [[...nativeRing(rectRing(15.2, 38.9, -19.6, -16.7))]]], EAVES + 0.45, 'slate');
   // the canopy's slender columns at the Museumplein edge (the overhang's two supports seen under its east end)
   for (const u of [18.0, 38.0]) ubox(b, 'concrete', u - 0.25, u + 0.25, -57.6, -57.1, 0, ROOF.under);
+}
+
+// ---- the 2012 wing's ground floor behind its glass (pilot 2026-12-25, David: "custom model the glass lobby interior") ----
+/** The lobby runs from the restaurant's wall (a mullion at u -23) to the east end glass. */
+const LOBBY_U0 = -23, LOBBY_U1 = 43.18, LOBBY_BACK = -25.78;
+// LOBBY_U1 2 cm inside the east end glass (u 43.2); LOBBY_BACK 2 cm in front of its return (v -25.8), short of the glass slot
+// between the old building and the tub (u +-42, v -19.5..-28.7)
+
+/**
+ * What the clear glass shows (Gemeente Amsterdam panoramas b_20250115_1006_Track23_Sphere_00019..00033, CC BY 4.0, read
+ * 2026-12-25): a floor; the tub's white bottom as the ceiling (level, then rising into the double-height east part); a
+ * white wall behind; west of the entrance a white panel wall and the yellow escalator tube, its side dropping from the
+ * ceiling to the floor; three free-standing screens on white plinths just inside the glass; the entrance doors in a dark
+ * frame (u -3.5..5.5); east of them the Fonda bar's tables and its counter (stedelijk.nl: Fonda Bar in the entrance hall);
+ * a white column at u 22.5. Low-poly: boxes and quads, no furniture detail. Every edge of the open box meets the glass
+ * line, the floor or the tub, so the shell stays closed to audit:glb.
+ */
+function lobby(b: BuildingTools, acc: Acc, gl: Face) {
+  // interior white is `concrete` and interior dark is `slate`: the openings gate reads `white`, `frame` and `dark` as
+  // window parts, and nothing in here is one
+  const fl = 0.02;
+  // the tub's bottom (level to u -12, then rising) is the ceiling under the tub; behind its back edge (v -32) a ceiling at
+  // the same height runs on to the back wall
+  const breaks = [LOBBY_U0, -12, LOBBY_U1];
+  quad(acc, 'stone', P3(LOBBY_U0, fl, GLASS_V), P3(LOBBY_U1, fl, GLASS_V), P3(LOBBY_U1, fl, LOBBY_BACK), P3(LOBBY_U0, fl, LOBBY_BACK), UP);
+  const back = face([LOBBY_U0, LOBBY_BACK], [LOBBY_U1, LOBBY_BACK], 'S');
+  for (let i = 0; i + 1 < breaks.length; i++) {
+    const a = breaks[i], c = breaks[i + 1];
+    quad(acc, 'concrete', back.P(a - LOBBY_U0, 0, 0), back.P(c - LOBBY_U0, 0, 0), back.P(c - LOBBY_U0, tubBottom(c), 0), back.P(a - LOBBY_U0, tubBottom(a), 0), back.n);
+    quad(acc, 'concrete', P3(a, tubBottom(a), TUB_BOTTOM.v1), P3(c, tubBottom(c), TUB_BOTTOM.v1), P3(c, tubBottom(c), LOBBY_BACK), P3(a, tubBottom(a), LOBBY_BACK), DOWN);
+  }
+  const west = face([LOBBY_U0, GLASS_V], [LOBBY_U0, LOBBY_BACK], 'E');
+  rect(acc, 'concrete', west, 0, west.L, 0, tubBottom(LOBBY_U0), 0);
+  const east = face([LOBBY_U1, LOBBY_BACK], [LOBBY_U1, GLASS_V], 'W');
+  rect(acc, 'slate', east, 0, east.L, 0, tubBottom(LOBBY_U1), 0);
+  // the white panel wall just west of the escalators
+  ubox(b, 'concrete', -23, -18.5, -43.6, -41.0, 0, tubBottom(-23));
+  // the escalator tube's yellow side: from the ceiling at u -18 down to the floor at u -4, 4 m deep
+  const tv0 = -40, tv1 = -36, top = tubBottom(-18);
+  const S3: V3 = [N(DIR.S)[0], 0, N(DIR.S)[1]], N3: V3 = [N(DIR.N)[0], 0, N(DIR.N)[1]], W3: V3 = [N(DIR.W)[0], 0, N(DIR.W)[1]];
+  tri(acc, 'ochre', P3(-18, top, tv0), P3(-4, fl, tv0), P3(-18, fl, tv0), S3);
+  tri(acc, 'ochre', P3(-18, top, tv1), P3(-4, fl, tv1), P3(-18, fl, tv1), N3);
+  const upN = crs(sub(P3(-4, fl, tv0), P3(-18, top, tv0)), sub(P3(-18, top, tv1), P3(-18, top, tv0)));
+  quad(acc, 'ochre', P3(-18, top, tv0), P3(-4, fl, tv0), P3(-4, fl, tv1), P3(-18, top, tv1), upN[1] >= 0 ? upN : [-upN[0], -upN[1], -upN[2]]);
+  quad(acc, 'ochre', P3(-18, fl, tv0), P3(-18, top, tv0), P3(-18, top, tv1), P3(-18, fl, tv1), W3);
+  // three screens on white plinths just inside the glass
+  for (const u of [-10.4, -7.6, -5.0]) {
+    ubox(b, 'concrete', u - 0.4, u + 0.4, -43.9, -43.4, 0, 0.9);
+    ubox(b, 'slate', u - 0.35, u + 0.35, -43.75, -43.6, 0.9, 2.1);
+  }
+  // the entrance: door frames every 1.5 m (none where a mullion stands) and a transom at 3 m, in the glass line
+  for (let u = -3.5; u <= 5.5 + 1e-6; u += 1.5) if (Math.abs((u + 44.0) / 3 - Math.round((u + 44.0) / 3)) > 0.05) slab(acc, 'slate', gl, u + 44.0 - 0.05, u + 44.0 + 0.05, 0, 3.0, -0.12, -0.04, true);
+  slab(acc, 'slate', gl, -3.5 + 44.0, 5.5 + 44.0, 2.95, 3.05, -0.12, -0.04, true);
+  // the Fonda bar: its counter at the back and two rows of tables
+  ubox(b, 'concrete', 13.0, 21.0, -37.0, -36.2, 0, 1.05);
+  ubox(b, 'slate', 12.95, 21.05, -37.05, -36.15, 1.05, 1.12);
+  for (const v of [-42.4, -39.8]) for (let u = 7.0; u < 19.5; u += 2.5) ubox(b, 'slate', u - 0.4, u + 0.4, v - 0.4, v + 0.4, 0, 0.75);
+  // the white column east of the bar
+  ubox(b, 'concrete', 22.2, 22.8, -42.8, -42.2, 0, tubBottom(22.5));
 }
 
 /** The 2012 service tower on the Van Baerlestraat corner (BAG 0363100012251805): dark panels, loading door, circular name. */

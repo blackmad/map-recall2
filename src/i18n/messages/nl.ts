@@ -403,6 +403,8 @@ export const nl: Record<MessageKey, string> = {
   'prompt.ridingOn': 'Je rijdt verder',
   'utility.settings': 'Instellingen',
   'utility.help': 'Hoe speel je',
+  'building.unnamed': 'Dit gebouw',
+  'building.noStory': 'Hier is nog geen verhaal.',
   'landmark.readArticle': 'Lees het volledige artikel op Wikipedia',
   'help.title': 'Hoe speel je',
   'help.replayIntro': 'Toon de intro in 3 stappen',

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { NOTHING_KNOWN } from './buildingFacts';
+import { noStory } from './buildingCard';
 import {
   ARTICLE_EXTRACT_CHARS,
   BUILDING_ARTICLE_VERSION,
@@ -195,11 +195,9 @@ test('clipExtract: the abbreviation check sees the whole prefix before the perio
 });
 
 test('registerLineUnderArticle: nothing-known bodies drop, real lines stay', () => {
-  for (const body of Object.values(NOTHING_KNOWN)) {
-    assert.equal(registerLineUnderArticle(body), '');
-  }
+  assert.equal(registerLineUnderArticle(noStory()), '');
   assert.equal(registerLineUnderArticle(''), '');
-  assert.equal(registerLineUnderArticle('Built in 1995, in the late twentieth century.'), 'Built in 1995, in the late twentieth century.');
+  assert.equal(registerLineUnderArticle('Designed by Jo Coenen.'), 'Designed by Jo Coenen.');
 });
 
 const FULL_ARTICLE: BuildingArticle = {
@@ -213,11 +211,11 @@ const FULL_ARTICLE: BuildingArticle = {
 
 test('articleCard: article names the card, register line follows in the panel', () => {
   assert.deepEqual(
-    articleCard(FULL_ARTICLE, { name: 'Pand 14', detail: 'Built in 1995, in the late twentieth century.' }),
+    articleCard(FULL_ARTICLE, { name: 'Pand 14', detail: 'Designed by Jo Coenen.' }),
     {
       name: 'Emerald Empire',
       detail: 'A canal-side tower on KNSM-eiland.',
-      longDetail: 'A canal-side tower on KNSM-eiland.\n\nBuilt in 1995, in the late twentieth century.',
+      longDetail: 'A canal-side tower on KNSM-eiland.\n\nDesigned by Jo Coenen.',
       wikipediaUrl: 'https://en.wikipedia.org/wiki/Emerald_Empire',
       imageUrl: 'https://upload.wikimedia.org/thumb.jpg',
       extractLang: 'nl',
@@ -229,7 +227,7 @@ test('articleCard: article names the card, register line follows in the panel', 
 test('articleCard: a spoiling title keeps the register name; a nothing-known register adds no line', () => {
   const spoiled = articleCard(FULL_ARTICLE, { name: 'Pand 14', detail: 'Built in 1995.' }, true);
   assert.equal(spoiled.name, 'Pand 14');
-  const anonymous = articleCard(FULL_ARTICLE, { name: 'Pand 14', detail: NOTHING_KNOWN.anonymous });
+  const anonymous = articleCard(FULL_ARTICLE, { name: 'Pand 14', detail: noStory() });
   assert.equal(anonymous.longDetail, FULL_ARTICLE.e); // no '\n\n' appended
 });
 

@@ -4758,6 +4758,29 @@
       "kind": "shop-row",
       "why": "Canal row rebuilt by hand; 1 shop window in the front cut open for the live shops. David, 2026-12-25, on shops hidden under custom models: \"Those need cuts\"; for rebuilt canal rows also the card of 2026-12-23.",
       "approved": "2026-12-25"
+    },
+    "stedelijk-museum": {
+      "mode": "aperture",
+      "approved": "2026-12-25",
+      "kind": "mixed-block",
+      "why": "Pilot (2026-12-25): Cafe Restaurant Sandberg's live restaurant room behind the 2012 wing's own glass on the Museumplein side, west of the lobby (u -44..-23, seven 3 m bays under the tub), no sign outside (the museum carries none). The museum's outside is unchanged; its lobby is modelled by hand in stedelijk-museum-builder.ts. Approved with the hidden-shops plan (David 2026-12-25 14:44 UTC: \"Sounds good\").",
+      "hostSigns": true,
+      "nameCleared": "2026-12-25 David on the project timeline: \"maybe you want to put a generic restaurant into the left side of it, and custom model the glass lobby interior?\" (this one model; no other museum)",
+      "tenants": [
+        {
+          "name": "Cafe Restaurant Sandberg",
+          "template": "restaurant",
+          "a": [
+            4.8793826,
+            52.3575551
+          ],
+          "b": [
+            4.8796666,
+            52.3576298
+          ],
+          "source": "stedelijk.nl/en/news/new-culinary-hotspots-at-the-stedelijk (2025-02-25: on the corner of the Stedelijk, on Museumplein); thisispaper.com/mag/sandberg-restaurant-camillo-fiorito (former Sandberg wing site, own entrance on Van Baerlestraat, facade adapted for a terrace); OSM/branded POI 'Restaurant Stedelijk' 52.35749, 4.87944; Gemeente Amsterdam panoramas b_20250115_1006_Track23_Sphere_00030..00033 (CC BY 4.0: this stretch fenced for the fit-out in January 2025, the lobby's white wall at u -21)"
+        }
+      ]
     }
   }
 }

@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-30",
+      "title": "No more “Built in 1990”",
+      "text": "Click an ordinary building and its card now gives the address, such as Prinsengracht 210–212, with a small card that says there is no story yet. The year, the height and the number of floors are gone: a bare year tells you nothing, and in the old town it is often a guess. Buildings with something to tell keep it: who designed them, whether they are a monument, what they were built for. On a ride with questions the address waits until you know the street.",
+      "where": [
+        4.8833,
+        52.3727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-30-no-bare-years-before.jpg",
+          "alt": "A clicked house on the Prinsengracht with a large yellow card: Built 1990, built in 1990, in the late twentieth century",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-30-no-bare-years-after.jpg",
+          "alt": "The same house with a small yellow card: Prinsengracht 210–212, no story here yet",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
       "title": "Better rooms behind shop and home windows",
       "text": "The butcher has a glass cold case and white tiles, and nothing hangs in the window any more. The toko and the Surinamese take-away have a hot case with trays of food at the window. The coffeeshop is dark and lamp-lit, the döner place has lost its checks, the hardware store sells tools, locks, chain and brooms instead of paint, the massage table can be seen from the street, the jeweller's window is full, the chocolatier's shelves are calmer and the lingerie has curves. In homes the ceiling beams stand out from the ceiling, the cat has been redrawn, orchids replace the little canal houses on the sill, the fountain room is now a winter garden with a cane couch, and the bar has made way for two rooms en suite with sliding doors between them.",
       "images": [
@@ -35,56 +56,6 @@
           "src": "whats-new/2026-12-30-home-rooms-after.jpg",
           "alt": "A winter garden with a cane couch, two rooms en suite, a room with real beams and a new cat, and orchids on the sill",
           "caption": "After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "title": "338 more canal houses, with their own gables",
-      "text": "More of the Keizersgracht, Prinsengracht, Herengracht and Singel now looks like the real street: 338 more buildings, each drawn from photos of its own front. Look for De Zeven Provinciën, seven matching gables on the Prinsengracht with the name of a province on each, for the two red deer further along it, the gilt crown and red shutters on the Keizersgracht, and the bell, neck and step gables above them. Small old window panes now have thin bars, as in the photos. The shops in these rows have lit windows you can look into, and long shop names no longer disappear from narrow old fronts.",
-      "where": [
-        4.88503,
-        52.36915
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-more-canal-houses-before.jpg",
-          "alt": "A canal row of mostly red brick houses with plain flat tops behind trees",
-          "caption": "Keizersgracht 337-355, from across the water — Before"
-        },
-        {
-          "src": "whats-new/2026-12-25-more-canal-houses-after.jpg",
-          "alt": "The same row with dark brick houses under carved white cornices and a white house with a neck gable and red shutters",
-          "caption": "Keizersgracht 337-355, from across the water — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Straight cornices on both streets",
-      "text": "Some old houses run through from one street to the next. The game gave them a proper top on one street and a bare brick point on the other, for example on the Beursstraat. All 276 of them now end in a straight cornice on their second street too.",
-      "where": [
-        4.89728,
-        52.37543
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-second-street-cornice-before.jpg",
-          "alt": "Beursstraat with two brick houses that end in a flat brick point",
-          "caption": "Beursstraat 3 and 5 — Before",
-          "guard": {
-            "target": [
-              0.42,
-              0.13,
-              0.4,
-              0.25
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-second-street-cornice-after.jpg",
-          "alt": "The same two houses with a straight cream cornice",
-          "caption": "Beursstraat 3 and 5 — After"
         }
       ]
     },
@@ -6136,6 +6107,87 @@
           "src": "whats-new/2026-12-26-park-centraal-passage-after.jpg",
           "alt": "A passage under the building with lamps and a door",
           "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "A restaurant and a lobby behind the Stedelijk's glass",
+      "text": "The Stedelijk's glass ground floor was a dark wall. On the Museumplein side, west of the entrance, you now look into Cafe Restaurant Sandberg, and through the lobby glass you see the museum's white hall with its yellow wall and ticket desks. The museum's outside is unchanged and carries no shop sign.",
+      "where": [
+        4.87952,
+        52.35759
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-stedelijk-before.jpg",
+          "alt": "The Stedelijk's dark glass ground floor behind café tables",
+          "caption": "Museumplein side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-stedelijk-after.jpg",
+          "alt": "The same glass showing a lit restaurant room",
+          "caption": "Museumplein side — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-stedelijk-lobby-before.jpg",
+          "alt": "The lobby glass as a dark wall",
+          "caption": "Lobby — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-stedelijk-lobby-after.jpg",
+          "alt": "Clear lobby glass showing a white hall and yellow wall",
+          "caption": "Lobby — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "338 more canal houses, with their own gables",
+      "text": "More of the Keizersgracht, Prinsengracht, Herengracht and Singel now looks like the real street: 338 more buildings, each drawn from photos of its own front. Look for De Zeven Provinciën, seven matching gables on the Prinsengracht with the name of a province on each, for the two red deer further along it, the gilt crown and red shutters on the Keizersgracht, and the bell, neck and step gables above them. Small old window panes now have thin bars, as in the photos. The shops in these rows have lit windows you can look into, and long shop names no longer disappear from narrow old fronts.",
+      "where": [
+        4.88503,
+        52.36915
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-more-canal-houses-before.jpg",
+          "alt": "A canal row of mostly red brick houses with plain flat tops behind trees",
+          "caption": "Keizersgracht 337-355, from across the water — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-more-canal-houses-after.jpg",
+          "alt": "The same row with dark brick houses under carved white cornices and a white house with a neck gable and red shutters",
+          "caption": "Keizersgracht 337-355, from across the water — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "title": "Straight cornices on both streets",
+      "text": "Some old houses run through from one street to the next. The game gave them a proper top on one street and a bare brick point on the other, for example on the Beursstraat. All 276 of them now end in a straight cornice on their second street too.",
+      "where": [
+        4.89728,
+        52.37543
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-second-street-cornice-before.jpg",
+          "alt": "Beursstraat with two brick houses that end in a flat brick point",
+          "caption": "Beursstraat 3 and 5 — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.13,
+              0.4,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-second-street-cornice-after.jpg",
+          "alt": "The same two houses with a straight cream cornice",
+          "caption": "Beursstraat 3 and 5 — After"
         }
       ]
     },

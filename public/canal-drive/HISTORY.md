@@ -1,5 +1,31 @@
 # Canal Recall — what is built
 
+## The Stedelijk's restaurant and lobby (2026-12-25)
+
+David on the hidden-shops plan: don't cut into a museum like the Stedelijk at will; "maybe you want to put a generic
+restaurant into the left side of it, and custom model the glass lobby interior?" He approved the plan ("Sounds good",
+14:44 UTC). The 2012 wing's west Museumplein glass (u -44..-23, seven 3 m bays) is shop glass with a curated tenant, Cafe
+Restaurant Sandberg (`src/canalRecall/retailFit/curatedTenants.ts`, tenants in the allow entry with sources), no sign outside.
+The lobby (u -23..43) is modelled by hand in `stedelijk-museum-builder.ts` behind clear glass. An aperture model whose allow
+entry has no `approved` date is a pilot: its glass stays as built unless the page has `?retailPilot=1`.
+## Building models get a hosting project of their own, first stage (2026-12-30)
+
+- **Why:** the host takes 20,000 files a project and the site had 19,758. 6,955 are models, and they are what grows: 25 to 30 December 1,162 files for 1,650 buildings. The whole city would need about
+  78,000 more. David chose this over packing files; it can be repeated with a further project. The paid plan's 100,000 is not relied on: uploads with wrangler are reported to stay at 20,000 (workers-sdk issue 12394).
+- **How:** `src/canalRecall/modelProjects.json` says which project holds which folder. The build splits them off (`build-pages-site.mjs`), the release publishes them before the site (`deploy-models.mjs`) and
+  asks for one as the game would. `modelHost.ts` sends the game's loaders there, with the page's own address as the fallback.
+- **Stages:** `publish` (now: they are up, the live game asks only with `?modelHost=1`), `use` (the live game asks there first), `only` (the site has no copy, old addresses are sent on; site at about 12,800).
+- **Checked** with a browser in which this checkout answered as the live site: every model of a free ride came from the new address (27), and with that address dead every one came from the page's own (30).
+## A bare year is not a fact (2026-12-30)
+
+David: "the 'built in XXXX' building facts are so bad". A clicked building without a story now gives its address and "No story here yet."; year, period, height and storeys are gone.
+
+- **What stays** (`buildingCard.ts`): a name, what it is (not "shop building"), the architect with the monument register's own years, the listing, what it was built for. BAG's year is never told; it still drives the look.
+- **Addresses** (`buildingAddresses.ts`, `npm run build:building-addresses`): 224,970 of 336,843 drawn buildings, from the BAG register (PDOK WFS, CC0); the rest have no registered door (sheds, garages). 29 files at z12, 1.3 MB, because the host counts files; one is fetched when a card asks. A building on two streets goes by the one with most doors.
+- **Questions:** the address follows the shop card's rule (`_streetHeld`): shown once the rider knows the street, never during a delivery.
+- **While riding** nothing had to change: facts that are only a record (`interest` 1) already wait for a tap, and ordinary buildings never open by themselves.
+- **Trap:** the PDOK service cuts a page to the box after counting it, so a page under 1,000 rows is not the last one.
+
 ## Shop and home rooms after David's eleven notes (2026-12-30)
 
 David judged the rooms on 27 December; each note names what the room lacked, so each was answered with a thing and not with a colour.

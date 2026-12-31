@@ -53,7 +53,8 @@ test('a clicked building tells its fact once its article arrives, and keeps that
   await new Promise(resolve => setTimeout(resolve, 20));
   assert.equal(host._landmarkNotice.name, 'De Bazel');
   assert.equal(host._landmarkNotice.detail, `A former bank building. ${STORY}`);
-  assert.match(host._landmarkNotice.longDetail, /Built in 1926/);
+  assert.match(host._landmarkNotice.longDetail, /A national monument/);
+  assert.doesNotMatch(host._landmarkNotice.longDetail, /1926/, 'a bare year is not told');
   assert.equal(host._factRotation.shown, 1, 'one card counts as one fact told');
 });
 

@@ -25,7 +25,8 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The first release with the models' own project uploads about 780 MB more.
+    timeout-minutes: 35
     # Job-level so the Sentry source-map step can guard on `env.SENTRY_AUTH_TOKEN`.
     env:
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
@@ -151,6 +152,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node scripts/hosting/build-pages-site.mjs
+          # The building models first, in projects of their own (src/canalRecall/modelProjects.json): a site must never name a model
+          # that is not up yet. While its stage is `publish` the live game does not ask there, so a failure is only told.
+          node scripts/hosting/deploy-models.mjs
           for attempt in 1 2 3; do
             npx --yes wrangler@4 pages deploy dist-pages --project-name rideamsterdam --branch main --commit-hash "$GITHUB_SHA" && break
             if [ "$attempt" = 3 ]; then exit 1; fi
