@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## A quarter off the building list every visitor downloads (2026-12-31)
+
+- `signature-placement.bundle.js`, the list of about 2,300 hand-made and recipe buildings that loads before the setup screen, also carried the notes for people: where a survey came from, what a recipe cannot say, how it was reviewed. No page reads them.
+  They stay in the catalogue files; the bundle goes without (`scripts/lib/lean-catalogue.mjs`): 8.80 to 6.62 MB, 1.78 to 1.45 MB gzipped.
+- Credits stay: named sources always, the whole text for other people's work or another licence. `lean-catalogue.test.ts` holds the shipped specs equal to the catalogue but for the notes.
+- The outlines are the largest part left (2.6 MB). Rounding them to a centimetre would save another 60 KB compressed; not done, since outlines are compared by their points.
+
 ## Valley's windows stand in front of its walls (2026-12-26)
 
 - 61 of the 71 outlines in Valley's survey run the other way round, so their walls faced inward. The export step that puts a window "just in front" of its wall then put it 1.5 to
