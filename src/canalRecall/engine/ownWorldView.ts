@@ -16,6 +16,7 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { ownSmoothingWanted } from './ownMultisample';
 import { pageLoadsEarly } from '../earlyLoad.js';
 import { DEFAULT_CENTRE, headingCentre, isDefaultCentre, linkedStart } from './startCentre.js';
 import { frontPointsOf } from '../ownGround/shopBase.js';
@@ -488,7 +489,7 @@ export class OwnWorldView implements WorldViewOracles {
         if (water) this._ownGround?.afterFrame?.(renderer, width, height);
         if (corridor) (this.corridorPost ??= new CorridorPost(THREE)).apply(renderer, width, height);
       } } : {}),
-    }, { antialias, pixelRatio: Math.min(dpr, cap), clearColor: clear, renderOnChange: flag('renderOnChange', '__canalRecallRenderOnChange', true), clearGuard: flag('skyClear', '__canalRecallSkyClear', true), maxFps: fpsCap(fpsCapFromQuery(W().location?.search ?? ''), W().__canalRecallFpsCap), maxSubsteps: coarse() && flag('touchSubstepsCap', '__canalRecallTouchSubstepsCap', true) ? 4 : 8 });
+    }, { antialias, ownSmoothing: ownSmoothingWanted({ search: W().location?.search, userAgent: W().navigator?.userAgent }), pixelRatio: Math.min(dpr, cap), clearColor: clear, renderOnChange: flag('renderOnChange', '__canalRecallRenderOnChange', true), clearGuard: flag('skyClear', '__canalRecallSkyClear', true), maxFps: fpsCap(fpsCapFromQuery(W().location?.search ?? ''), W().__canalRecallFpsCap), maxSubsteps: coarse() && flag('touchSubstepsCap', '__canalRecallTouchSubstepsCap', true) ? 4 : 8 });
     // GL work counters (engine/glCounters.ts, the P4 counters gate): opt-in, on window.__canalPerf.gl.
     if (flag('glCounters', '__canalRecallGlCounters', false)) {
       // three uploads geometry and links programs lazily inside its draw of an object: name that object as the owner.

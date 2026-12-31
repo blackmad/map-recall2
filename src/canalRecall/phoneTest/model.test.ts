@@ -181,6 +181,12 @@ test('every pause is told in the order of the ride, with when the browser cleane
   assert.match(whyText({ byClass: [], causes: [], byKindAll: {} }, [], '', text), /^pauses 3: /);
 });
 
+test('the edges test rides both ways twice, the old way first and last', () => {
+  assert.deepEqual(planRides('edges', ''), ['edges-old', 'edges-new', 'edges-new', 'edges-old']);
+  assert.deepEqual(['edges-old', 'edges-new'].map(id => new URLSearchParams(rideQuery(id)).get('ownSmoothing')), ['0', '1']);
+  assert.ok(atRiderSpeed('edges-new'));
+});
+
 test('the houses test rides both ways twice, plain first and last, and says how near a bare house was', () => {
   assert.deepEqual(planRides('houses', ''), ['houses-built', 'houses-ready', 'houses-ready', 'houses-built']);
   assert.deepEqual(['houses-built', 'houses-ready'].map(id => new URLSearchParams(rideQuery(id)).get('finishedHouses')), ['0', '1']);

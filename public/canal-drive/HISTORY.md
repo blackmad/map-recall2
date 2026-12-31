@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Smooth edges without Safari's memory clean-ups (2026-12-31)
+
+- Safari's engine charges its memory accounting for the canvas's own smoothed picture again on every frame, 402 x 778 x 32 bytes, though nothing is kept. So it cleans up the page's memory again and again during a ride, 20 to 30 ms each time.
+- In Safari and every browser on an iPhone or iPad the game now smooths edges in buffers of its own (`engine/ownMultisample.ts`), the same four samples a pixel, and copies the finished frame to a plain canvas. Elsewhere nothing changes. `?ownSmoothing=0` gives the old way, `=1` the new one in any browser.
+- Two phone pictures, by the Westerkerk and the Leidseplein, are the same to the pixel both ways. A resized window and a lost and restored graphics context draw as before.
+- `phone-test` has "Compare pauses": the same ride with the old and the new way, each twice.
+
 ## Hitches: three causes gone (2026-12-31)
 
 David, after two iPhone tests of ready-made houses: "still felt hitches". Eight rides had 46 pauses of 0.1 s or more, 22 with houses built on the phone and 24 with ready-made ones, and the longest was in a different piece of work nearly every time.
