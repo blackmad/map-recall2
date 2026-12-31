@@ -1618,13 +1618,13 @@
   }
  },
  "athenaeum": {
-  "sourceHash": "d5538ef261abc052",
+  "sourceHash": "622d0c8d1f505f85",
   "buildVersion": 2,
   "bytes": 50904,
   "triangles": 1862,
   "lod1SourceHash": "ad307377b345486f",
   "lod2": {
-   "sourceHash": "d5538ef261abc052",
+   "sourceHash": "622d0c8d1f505f85",
    "buildVersion": 6,
    "bytes": 5056,
    "triangles": 85,
@@ -16456,12 +16456,12 @@
   }
  },
  "beethovenstraat-1961-toren": {
-  "sourceHash": "ccd2259c9bd000c5",
+  "sourceHash": "ac37f4a32016b0a2",
   "buildVersion": 2,
   "bytes": 96588,
   "triangles": 6058,
   "lod2": {
-   "sourceHash": "ccd2259c9bd000c5",
+   "sourceHash": "ac37f4a32016b0a2",
    "buildVersion": 6,
    "bytes": 14716,
    "triangles": 659,
