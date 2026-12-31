@@ -19,7 +19,7 @@
 //
 // THREE is injected: the page's one copy (window.CanalRecallThree).
 
-import { SHADOW_STAND_IN_SOURCE, shadowOnlyLayerPass } from './shadowStandIns.js';
+import { SHADOW_ONLY_LAYER, SHADOW_STAND_IN_SOURCE, shadowOnlyLayerPass, shadowSideOf } from './shadowStandIns.js';
 import { frameMatrices, mercatorOfLngLat, mercatorUnitsPerMetre, worldOfMercator, type FrameMatrices, type Mat4, type Vec3 } from './frameMath.js';
 import { ContactAo } from './contactAo.js';
 import { softEdgesOn } from '../look/brickFoot.js';
@@ -48,7 +48,7 @@ import { PRECOMPILE_STEP_MS } from './compileBudget.js';
 import { LateParts } from './lateParts.js';
 import { firstVertexProvokes } from './provokingVertex.js';
 import { disposeShadowPrimer, shadowPrimer } from './shadowPrimer.js';
-import { installDepthIgnoresInstanceColor } from './depthInstanceColor.js';
+import { hideInstanceColor, installDepthIgnoresInstanceColor, restoreInstanceColor } from './depthInstanceColor.js';
 
 export type FrameContext = {
   readonly pass: FramePass;
@@ -226,6 +226,10 @@ export class SharedFrame {
   private baseShadowMapSize: number | null = null;
   /** The depth programs were linked in a shadow redraw (shadowPrimer.ts); `?shadowPrimer=0` skips it. */
   private shadowPrimed = shadowPrimerOff();
+  /** `?precompileShadows=0` off: compile shadow depth variants off-frame inside compile / compileAsync. */
+  private readonly precompileShadows = precompileShadowsFlag();
+  private shadowCompileTarget: any = null;
+  private readonly shadowDepthMaterials = new Map<string, any>();
   /** MapLibre's depth range when the shadow map was last drawn (diagnostics; the map itself is drawn at [0, 1]). */
   shadowDepthRange: [number, number] | null = null;
   /**
@@ -328,6 +332,9 @@ export class SharedFrame {
     this.restorePending = true;
     this.removedLayers = 0;
     this.shadowKey = '';
+    this.shadowCompileTarget = null;
+    this.shadowDepthMaterials.clear();
+    this.shadowPrimed = shadowPrimerOff();
     if (this.contactAo) this.contactAo = new ContactAo();
     // Its GL objects are gone with the context; dispose drops its canvas listeners and caches.
     // A host's renderer is the host's to dispose; it makes a new one on restore.
@@ -371,6 +378,12 @@ export class SharedFrame {
     }
     shadowOnlyLayerPass(this.renderer);
     if (this.skyGradient) { this.skyGradient.mesh.visible = true; this.compile(this.skyGradient.mesh); }
+    if (!this.shadowPrimed && !this.coverPaused && this.canCompileShadows()) {
+      const primer = shadowPrimer(this.THREE);
+      this.compile(primer);
+      disposeShadowPrimer(primer);
+      this.shadowPrimed = true;
+    }
     const restored = this.restorePending;
     this.restorePending = false;
     for (const entry of this.registry.all()) {
@@ -542,6 +555,139 @@ export class SharedFrame {
     this.map.triggerRepaint?.();
   }
 
+  private canCompileShadows(): boolean {
+    return this.precompileShadows && this.shadowsOn && !!this.rig.options.shadows
+      && typeof this.renderer?.compile === 'function'
+      && typeof this.renderer?.setRenderTarget === 'function'
+      && typeof this.renderer?.getRenderTarget === 'function';
+  }
+
+  private depthMaterialFor(mesh: any, material: any): any | null {
+    if (!material || material.visible === false) return null;
+    const THREE = this.THREE;
+    const vsm = this.renderer?.shadowMap?.type === THREE.VSMShadowMap;
+    const side = material.shadowSide != null ? material.shadowSide : vsm ? (material.side ?? THREE.FrontSide) : shadowSideOf(material);
+    if (mesh.customDepthMaterial) {
+      const custom = mesh.customDepthMaterial;
+      custom.side = side;
+      custom.wireframe = !!material.wireframe;
+      return custom;
+    }
+    const hasSpecial = !!(
+      (this.renderer?.localClippingEnabled && material.clipShadows === true && Array.isArray(material.clippingPlanes) && material.clippingPlanes.length > 0)
+      || (material.displacementMap && material.displacementScale !== 0)
+      || (material.alphaMap && material.alphaTest > 0)
+      || (material.map && material.alphaTest > 0)
+      || material.alphaToCoverage === true
+      || material.wireframe
+    );
+    const kind = mesh.isInstancedMesh ? 'i' : mesh.isBatchedMesh ? 'b' : 'p';
+    const hasNormal = mesh.geometry?.attributes?.normal ? 1 : 0;
+    const key = hasSpecial ? `mat:${material.uuid}|${side}` : `std:${side}|${kind}|${hasNormal}`;
+    let depth = this.shadowDepthMaterials.get(key);
+    if (!depth) {
+      depth = new THREE.MeshDepthMaterial();
+      this.shadowDepthMaterials.set(key, depth);
+      if (hasSpecial && typeof material.addEventListener === 'function') {
+        const onDispose = () => {
+          material.removeEventListener('dispose', onDispose);
+          const cached = this.shadowDepthMaterials.get(key);
+          if (cached) { this.shadowDepthMaterials.delete(key); cached.dispose?.(); }
+        };
+        material.addEventListener('dispose', onDispose);
+      }
+    }
+    depth.visible = true;
+    depth.side = side;
+    depth.wireframe = !!material.wireframe;
+    depth.alphaMap = material.alphaMap ?? null;
+    depth.alphaTest = material.alphaToCoverage === true ? 0.5 : (material.alphaTest ?? 0);
+    depth.map = material.map ?? null;
+    depth.clipShadows = !!material.clipShadows;
+    depth.clippingPlanes = material.clippingPlanes ?? null;
+    depth.clipIntersection = !!material.clipIntersection;
+    depth.displacementMap = material.displacementMap ?? null;
+    depth.displacementScale = material.displacementScale ?? 1;
+    depth.displacementBias = material.displacementBias ?? 0;
+    return depth;
+  }
+
+  private compileWithShadows(object: any, pass: FramePass, targetScene: any, targetCamera: any): Set<any> {
+    const renderer = this.renderer;
+    const shadowOnly: Array<[any, any]> = [];
+    if (typeof object?.traverse === 'function') {
+      object.traverse((m: any) => {
+        if (!(m.isMesh || m.isPoints || m.isLine || m.isSprite) || !m.material) return;
+        // Only SHADOW_ONLY_LAYER stand-ins/primers skip the colour pass; TILE_OWNER_LAYER (31) owners share their
+        // `.material` live with their tile children, so nulling an owner's material would hide its tiles from compile.
+        if (m.layers?.mask === (1 << SHADOW_ONLY_LAYER)) {
+          shadowOnly.push([m, m.material]);
+          m.material = null;
+        }
+      });
+    }
+    const out = new Set<any>();
+    const runColour = () => renderer.compile(object, targetCamera, targetScene);
+    try {
+      const compiled = (pass === 'overlay' ? runColour() : withDrawTone(this, runColour)) as Iterable<any> | undefined;
+      if (compiled && typeof (compiled as any)[Symbol.iterator] === 'function') {
+        for (const m of compiled) out.add(m);
+      }
+    } finally {
+      for (const [m, mat] of shadowOnly) m.material = mat;
+    }
+
+    if (pass !== 'main' || targetScene !== this.scene || !this.canCompileShadows() || typeof object?.traverse !== 'function') {
+      return out;
+    }
+    const savedMaterials: Array<[any, any]> = [];
+    const hiddenColorMeshes: any[] = [];
+    let anyCaster = false;
+    object.traverse((m: any) => {
+      if (!(m.isMesh || m.isLine || m.isPoints)) return;
+      const orig = m.material;
+      if (!orig) return;
+      savedMaterials.push([m, orig]);
+      if (!m.castShadow) { m.material = null; return; }
+      if (Array.isArray(orig)) {
+        const next = orig.map((gMat: any) => this.depthMaterialFor(m, gMat)).filter(Boolean);
+        m.material = next.length ? next : null;
+        if (next.length) anyCaster = true;
+      } else {
+        const next = this.depthMaterialFor(m, orig);
+        m.material = next;
+        if (next) anyCaster = true;
+      }
+      if (m.material && m.isInstancedMesh && m.instanceColor) {
+        hideInstanceColor.call(m);
+        hiddenColorMeshes.push(m);
+      }
+    });
+    if (!anyCaster) {
+      for (const [m, mat] of savedMaterials) m.material = mat;
+      return out;
+    }
+    const prevTarget = renderer.getRenderTarget();
+    const prevCubeFace = renderer.getActiveCubeFace?.() ?? 0;
+    const prevMip = renderer.getActiveMipmapLevel?.() ?? 0;
+    const prevFog = targetScene.fog;
+    try {
+      this.shadowCompileTarget ??= new this.THREE.WebGLRenderTarget(1, 1);
+      targetScene.fog = null;
+      renderer.setRenderTarget(this.shadowCompileTarget);
+      const compiledDepth = renderer.compile(object, targetCamera, targetScene) as Iterable<any> | undefined;
+      if (compiledDepth && typeof (compiledDepth as any)[Symbol.iterator] === 'function') {
+        for (const m of compiledDepth) out.add(m);
+      }
+    } finally {
+      for (const m of hiddenColorMeshes) restoreInstanceColor.call(m);
+      for (const [m, mat] of savedMaterials) m.material = mat;
+      targetScene.fog = prevFog;
+      renderer.setRenderTarget(prevTarget, prevCubeFace, prevMip);
+    }
+    return out;
+  }
+
   /**
    * Compile an object's programs against the shared lights (or an auxiliary HUD scene/camera), off the critical frame.
    * Behind a covering card (touch) the compile waits, and runs one object per warm-up step once the map shows (#109).
@@ -554,8 +700,7 @@ export class SharedFrame {
       }
       return;
     }
-    const run = () => this.renderer.compile(object, targetCamera, targetScene);
-    try { if (pass === 'overlay') run(); else withDrawTone(this, run); }
+    try { this.compileWithShadows(object, pass, targetScene, targetCamera); }
     catch (error) { console.warn('Shared frame: could not precompile', error); }
     this.renderer.resetState();
   }
@@ -576,8 +721,7 @@ export class SharedFrame {
     // after our timeout. The same poll here: a missing program counts as ready (its first draw compiles), and it ends
     // at the timeout.
     let materials: Set<any>;
-    const run = () => renderer.compile(object, this.camera, this.scene);
-    try { materials = new Set((pass === 'overlay' ? run() : withDrawTone(this, run)) as Iterable<any>); }
+    try { materials = this.compileWithShadows(object, pass, this.scene, this.camera); }
     catch (error) { console.warn('Shared frame: could not precompile', error); return Promise.resolve(); }
     finally { renderer.resetState(); }
     const parallel = (() => { try { return renderer.extensions?.get?.('KHR_parallel_shader_compile') != null; } catch { return false; } })();
@@ -1086,6 +1230,13 @@ export class SharedFrame {
       renderer.shadowMap.needsUpdate = redraw;
       const r0 = phases ? performance.now() : 0;
       if (phases) phases.add('shadow fit', r0 - s0);
+      // Behind a covering card a compile only waits its turn, so the primer is drawn below instead.
+      if (redraw && !this.shadowPrimed && !this.coverPaused && this.canCompileShadows()) {
+        const primer = shadowPrimer(this.THREE);
+        this.compile(primer);
+        disposeShadowPrimer(primer);
+        this.shadowPrimed = true;
+      }
       // The first redraw also links every depth-program variant (shadowPrimer.ts): zero-area casters, no pixels.
       const primer = redraw && !this.shadowPrimed ? shadowPrimer(this.THREE) : null;
       if (primer) this.scene.add(primer);
@@ -1154,6 +1305,16 @@ function shadowPrimerOff(): boolean {
   const g = globalThis as { __canalRecallShadowPrimer?: unknown; location?: { search?: string } };
   if (g.__canalRecallShadowPrimer === false) return true;
   try { return new URLSearchParams(g.location?.search ?? '').get('shadowPrimer') === '0'; } catch { return false; }
+}
+
+/** `?precompileShadows=0` (or `window.__canalRecallPrecompileShadows = false`): compile shadow depth programs on first draw, as before. */
+export function precompileShadowsFlag(search?: string): boolean {
+  const g = globalThis as { __canalRecallPrecompileShadows?: unknown; location?: { search?: string } };
+  if (search === undefined && typeof g.__canalRecallPrecompileShadows === 'boolean') return g.__canalRecallPrecompileShadows;
+  try {
+    const v = new URLSearchParams(search ?? g.location?.search ?? '').get('precompileShadows');
+    return !(v === '0' || v === 'false' || v === 'off');
+  } catch { return true; }
 }
 
 export function renderLosingContext(renderer: { render(scene: any, camera: any): void }, scene: any, camera: any, gl: WebGL2RenderingContext): boolean {

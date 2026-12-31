@@ -62,7 +62,7 @@ import { houseboatFormsOn, houseboatLookOn } from './houseboatLook.js';
 import { houseboatWindowsOn } from './houseboatWindows.js';
 import { boatForLandmark, houseboatGeometry, houseboatPartsOn, houseboatsByTile, nearbyBoatTiles, type Houseboat } from './houseboats.js';
 import { BOAT_NEAR_PREFIX, nearBoatTiles, nearBoatsOn, NEAR_BOAT_ZOOM } from './houseboatTiers.js';
-import { buildKitChunk, type Chunk } from './threeBuildingMesh.js';
+import { alignedShellRowsOn, buildKitChunk, type Chunk } from './threeBuildingMesh.js';
 import { FALLBACK_REACH_M, SegmentGrid, STREET_REACH_M, streetSegments } from './streetFronts.js';
 import { buildPrismGrid, buildPrismIndex, pickPrismGrid, type PrismEntry, type PrismGrid } from './prismPick.js';
 import { chunkKeyDistanceM } from './chunkKeyDistance.js';
@@ -2404,7 +2404,7 @@ export class ThreeBuildings {
       this.busy.set(w, key);
       const mode = this.modeFor(key), special = isKitKey(key) || key.startsWith(BOAT_PREFIX);
       // `?terraceRows=1` (terraceRows.ts): the worker cannot read the page's query, so the job carries the flag.
-      pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(mode === 'cellRooms' && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {}), ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }),
+      pool.post(w, { key, gen, ...options, features: source, mode, shellRoofs: true, ...(mode === 'cellRooms' && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {}), ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }), ...(alignedShellRowsOn() ? {} : { alignedShellRows: false }),
         ...(mode === 'walls' && !special && this.recordChunks() ? { facadeRecord: { specBase: houseSpecsBase() } } : {}),
         special: isKitKey(key) ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
         boats: key.startsWith(BOAT_PREFIX) ? this.boatsOf(key) : undefined, ...(key.startsWith(BOAT_PREFIX) ? { boatOptions: this.boatOptions(key) } : {}),
