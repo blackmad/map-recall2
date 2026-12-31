@@ -413,17 +413,18 @@ test('#49: every cladding kind draws a sheet and lines, clear of the plinth and 
   assert.ok(ribs.every(t => t.p.every(p => p[2] <= 5.85 + 1e-9 || p[2] >= 8.15 - 1e-9)), 'cladding clear of the ribbon');
 });
 
-test('#49: a kit without a facade entry is the same object; every entry is a listed kit drawn with cladding', () => {
+test('#49: a kit without a facade entry is the same object; every entry is a listed kit drawn with cladding or windows', () => {
   const plain = KITS.find(k => k.name.startsWith('Generic school') && !Object.keys(KIT_FACADES).some(id => k.name.endsWith(id)))!;
   assert.equal(applyKitFacade(plain, 'no-such-id', 10), plain);
   for (const id of Object.keys(KIT_FACADES)) {
     const kit = KITS.find(k => k.name.endsWith(` ${id}`));
     assert.ok(kit, `${id}: a generic kit`);
     const hall = kit!.halls?.find(h => h.id === id);
-    assert.ok(hall?.windows?.cladding?.length, `${id}: cladding on its hall`);
+    assert.ok(hall?.windows?.cladding?.length || hall?.windows?.rows.length, `${id}: cladding or windows on its hall`);
+    for (const r of hall!.windows!.rows) assert.ok(r.z0 >= 0 && r.z1 > r.z0 && r.z1 <= hall!.eavesM - 0.2, `${id}: window row ${r.z0}-${r.z1} m under the eaves at ${hall!.eavesM} m`);
     assert.equal(kit!.body, undefined, `${id}: no plain body left`);
     const parts = new Map<string, PartInput>([[id, { id, ring: rect(40, 25), minHeightM: 0, heightM: hall!.eavesM }]]);
-    assert.ok(kitGeometry(kit!, parts)[0].tris.length > 100, `${id}: draws its cladding`);
+    assert.ok(kitGeometry(kit!, parts)[0].tris.length > 40, `${id}: draws its cladding or windows`);
   }
 });
 

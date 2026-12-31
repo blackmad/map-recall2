@@ -63,6 +63,12 @@ export function buildManifest(header: ManifestHeader, shards: Iterable<InstallSh
 export const serializeManifest = (m: ChunkManifest): string => JSON.stringify(m, null, 1) + '\n';
 export const serializeShard = (s: InstallShard): string => JSON.stringify(s, null, 1) + '\n';
 
+/** Suppress entries that are no pand of the face (`tower:<pand>`, written by hand for an OSM tower drawn inside the model) stay when the face is installed again. */
+export function keepHandSuppress(entry: ChunkManifestEntry, before: readonly ChunkManifestEntry[]): ChunkManifestEntry {
+  const own = new Set<string>(entry.suppress), kept = before.filter(c => c.id === entry.id).flatMap(c => c.suppress).filter(s => /^[a-z]+:/.test(s) && !own.has(s));
+  return kept.length ? {...entry, suppress: [...entry.suppress, ...kept]} : entry;
+}
+
 /**
  * compile.ts --install on shards: drop every chunk with the entry's id or a suppressed pand in common (from whichever shard
  * holds it), then add the entry to the face's shard at `max(seq) + 1`. Returns the replaced ids, the shards that changed
@@ -70,7 +76,7 @@ export const serializeShard = (s: InstallShard): string => JSON.stringify(s, nul
  */
 export function applyInstall(header: ManifestHeader, shards: ReadonlyMap<string, InstallShard>, face: string, entry: ChunkManifestEntry, generatedAt: string):
   {header: ManifestHeader; shards: Map<string, InstallShard>; changed: Set<string>; replaced: string[]} {
-  const mine = new Set<string>(entry.suppress);
+  const mine = new Set<string>(entry.suppress), next = keepHandSuppress(entry, [...shards.values()].flatMap(s => s.chunks.map(c => c.entry)));
   const out = new Map<string, InstallShard>(), changed = new Set<string>(), replaced: string[] = [];
   let maxSeq = -1;
   for (const [k, s] of shards) {
@@ -84,7 +90,7 @@ export function applyInstall(header: ManifestHeader, shards: ReadonlyMap<string,
     out.set(k, keep.length === s.chunks.length ? s : {...s, chunks: keep});
   }
   const target = out.get(face) ?? {schema: SHARD_SCHEMA, face, chunks: []};
-  out.set(face, {...target, chunks: [...target.chunks, {seq: maxSeq + 1, entry}]});
+  out.set(face, {...target, chunks: [...target.chunks, {seq: maxSeq + 1, entry: next}]});
   changed.add(face);
   // Replaced ids in manifest order, as the old upsert logged them.
   const order = new Map(buildManifest(header, shards.values()).chunks.map((c, i) => [c.id, i]));
@@ -96,7 +102,7 @@ export function applyInstall(header: ManifestHeader, shards: ReadonlyMap<string,
 export function legacyUpsert(manifest: ChunkManifest, entry: ChunkManifestEntry, generatedAt: string): {manifest: ChunkManifest; replaced: string[]} {
   const mine = new Set<string>(entry.suppress);
   const replaced = manifest.chunks.filter(c => c.id === entry.id || c.suppress.some(s => mine.has(s)));
-  const m: ChunkManifest = {...manifest, chunks: [...manifest.chunks.filter(c => !replaced.includes(c)), entry]};
+  const m: ChunkManifest = {...manifest, chunks: [...manifest.chunks.filter(c => !replaced.includes(c)), keepHandSuppress(entry, manifest.chunks)]};
   m.generatedAt = generatedAt;
   return {manifest: m, replaced: replaced.map(c => c.id)};
 }

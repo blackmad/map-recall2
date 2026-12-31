@@ -79,7 +79,7 @@
       "what": "the long north-west wall on the Elandsgracht (behind trees): four ribbon storeys; a gated vehicle entrance at the left, two rows of four round windows on the end pier at the right",
       "surface": 177, "sToU": -0.34,
       "crop": "w05-337.alt.jpg", "pano": "recording_2025-06-30_05-16-46_00546", "captured": "2025-06-30", "ppm": 42.95, "yShift": 0,
-      "portholes": {"s": [39.7, 40.5, 41.3, 42.1], "y": [6.2, 10.0], "diameter": 0.6},
+      "portholes": {"s": [40.1, 41.5, 42.9, 44.3], "y": [6.9, 10.8, 14.7, 18.6], "diameter": 0.9},
       "gate": {"s": [0.2, 4.3], "y": [0.05, 4.0], "bars": 0.2}
     },
     "w20-247": {

@@ -67,7 +67,7 @@ export function buildWestergasHall(id: string, _w: number, _d: number, b: Buildi
     for (const u of [-.62, .62]) window(x + u, 4.25, z, .72, 2.15, a);
     b.box(x + (x1 - x0) / 10 - .15, 0, z, .29, 6.84, .30, 'brick');
     if (side < 0) { window(x, .65, z, 2.30, 2.85, a, true, k === 1 || k === 3); }
-    if (side > 0 && k === 2) { b.box(x, 0, z, 2.62, 3.42, .21, 'stone'); plane(x, .13, z + .12, 2.30, 3.14, 'dark', a); b.box(x, .13, z + .14, .10, 3.14, .12, 'white'); }
+    if (side > 0 && k === 2) { b.box(x, 0, z, 2.62, 3.42, .21, 'stone'); plane(x, .13, z + .12, 2.30, 3.14, 'dark', a); b.box(x, .13, z + .14, .10, 3.14, .12, 'white'); for (const y of [.32, .62, 1.12, 1.62, 2.12, 2.62]) b.box(x, y, z + .14, 2.30, .09, .10, 'white'); } // the canteen's glazed doors: cross bars (photo of September 2025)
    }
    for (const y of [.6, 3.72, 6.75]) b.box((x0 + x1) / 2, y, z, x1 - x0, .17, .26, 'stone');
    for (let x = x0 + .35; x < x1; x += .70) b.box(x, 6.93, z, .24, .19, .28, 'brick');

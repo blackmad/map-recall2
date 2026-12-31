@@ -81,7 +81,7 @@ export function buildLutherMuseum(_w:number,_d:number,b:BuildingTools){
  for(const r of outline.slice(1))for(let i=0;i<r.length;i++){const a=r[i],c=r[(i+1)%r.length],L=Math.hypot(c[0]-a[0],c[1]-a[1]);if(L<6)continue;const v=facade(a,c,-1),n=Math.max(2,Math.round(L/3.5));for(let k=0;k<n;k++)for(const[y,h]of [[3.1,3.2],[8.04,2.38],[12.07,1.84]])v.glazed(v.L*(k+.5)/n,y,1.45,h,4,3);}
  //Later wing:three storeys, short multi-pitch roof and rounded corner tower.
  //Street-side windows: current renovation photo; no speculative party windows.
- for(const[ia,ib,n]of [[109,107,3],[106,104,3],[103,102,1],[62,68,2],[68,69,2],[75,79,3]] as const){const v=facade(f[ia],f[ib],ia<100?-1:1);v.cornice(12.85);for(let k=0;k<n;k++)for(const[y,h]of [[1.0,2.35],[5.10,2.45],[9.48,1.90]])v.glazed(v.L*(k+.5)/n,y,1.40,h,4,3);}
+ for(const[ia,ib,n]of [[109,107,3],[106,104,3],[103,102,1],[67,68,1],[68,69,2],[75,79,3]] as const){const v=facade(f[ia],f[ib],ia<100?-1:1);v.cornice(12.85);for(let k=0;k<n;k++)for(const[y,h]of [[1.0,2.35],[5.10,2.45],[9.48,1.90]])v.glazed(v.L*(k+.5)/n,y,1.40,h,4,3);}
  //Native rounded corner of the19Cwing; photo-supported shallow pale cupola.
  const r=data.roofs[0].rings[0],centreX=73.55,centreZ=34.65;for(const y of [1.1,5.1,9.48]){const v=facade(f[91],f[89]);v.glazed(v.L*.50,y,.88,2.25,4,3);}const upperFront=facade([r[1][0],r[1][2]],[r[0][0],r[0][2]]);upperFront.glazed(upperFront.L*.5,14.02,.82,1.90,3,2);const upperWest=facade([r[1][0],r[1][2]],[r[2][0],r[2][2]],-1);upperWest.glazed(upperWest.L*.50,14.02,.82,1.90,3,2);const upperEast=facade(f[91],f[89]);upperEast.glazed(upperEast.L*.50,14.02,.78,1.90,3,2);const cap=new T.ConeGeometry(1.10,.62,4);cap.rotateY(Math.PI/4);add(cap,'copper',centreX,17.15,centreZ);
 }

@@ -72,7 +72,25 @@
       "sourceUrl": "https://www.frascatitheater.nl/nl/contact-en-route-hvkz",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction from primary venue/heritage architecture references, current BAG outlines and mapped 2025 3DBAG height; no imported meshes or textures."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: the brick Nes front with its eight arches and the plastered canal house, read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2021 and 2025. No imported mesh or photo pixels."
+    },
+    "materialOverrides": {
+      "brick": "#a97c56",
+      "ochre": "#8f5a3a",
+      "white": "#e9e6db",
+      "concrete": "#77787a",
+      "stone": "#e5dfcc",
+      "greyBrick": "#54453c",
+      "slate": "#4d535b",
+      "glass": "#5f8597",
+      "dark": "#25292c",
+      "paintBlack": "#3a4046",
+      "red": "#b23a34",
+      "bronze": "#8a6a3c",
+      "green": "#5f8344",
+      "gold": "#d6a740",
+      "blue": "#3f7fa8",
+      "pink": "#cf8f95"
     }
   },
   {

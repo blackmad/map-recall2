@@ -8,10 +8,10 @@
     "id": "chunk-face-kate-5-21-r1",
     "category": "street-survey",
     "name": "face-kate-5-21-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kate-5-21-r1.glb?asset=9a5a822e15dae4e4",
-    "sha256": "9a5a822e15dae4e4759f102033813d195c6f79ca0f759fdd18d5a6a6e4205a0d",
-    "bytes": 163136,
-    "triangles": 6234,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kate-5-21-r1.glb?asset=4270f8b6039de838",
+    "sha256": "4270f8b6039de838ae3fd704c1e2f807de0580138f70cb18258a1728ea59deb7",
+    "bytes": 162668,
+    "triangles": 6212,
     "primitives": 21,
     "instance": {
      "anchor": [
@@ -497,7 +497,7 @@
         0.136
        ]
       },
-      "triangles": 1276,
+      "triangles": 1254,
       "ranges": [
        {
         "primitive": 0,
@@ -507,12 +507,12 @@
        {
         "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 126
+        "triangleCount": 116
        },
        {
         "primitive": 14,
         "firstTriangle": 144,
-        "triangleCount": 60
+        "triangleCount": 48
        },
        {
         "primitive": 15,
@@ -543,10 +543,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "9a5a822e15dae4e4",
+     "sourceHash": "4270f8b6039de838",
      "buildVersion": 4,
-     "bytes": 34820,
-     "triangles": 1195
+     "bytes": 35000,
+     "triangles": 1211
     }
    }
   }

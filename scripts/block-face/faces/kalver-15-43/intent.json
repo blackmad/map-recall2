@@ -41,15 +41,25 @@
       "cornice": "bracketed",
       "doorBay": null,
       "windows": "sash-1-over-1",
-      "bays": 3,
+      "bays": 4,
       "storeys": 3,
-      "storeyHeights": [3.9, 3.7, 3.6],
+      "storeyHeights": [
+       3.9,
+       3.7,
+       3.6
+      ],
       "windowSurround": "full-frame",
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#322f2e"
-      }
+      },
+      "windowShare": 0.75,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -105,10 +115,16 @@
       "windows": "casement-triple",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [5.9, 4.3, 4.1],
+      "storeyHeights": [
+       5.9,
+       4.3,
+       4.1
+      ],
       "windowHead": {
        "kind": "round",
-       "storeys": [1],
+       "storeys": [
+        1
+       ],
        "archRing": {
         "colour": "stone"
        }
@@ -120,7 +136,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#383432"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -176,11 +198,19 @@
       "cornice": "simple",
       "doorBay": null,
       "windows": "sash-1-over-1",
-      "bays": 3,
+      "bays": 2,
       "storeys": 4,
-      "storeyHeights": [3.3, 2.9, 2.8, 2.7],
+      "storeyHeights": [
+       3.3,
+       2.9,
+       2.8,
+       2.7
+      ],
       "bands": "speklagen",
-      "speklagen": {"spacing": 8, "courses": 2},
+      "speklagen": {
+       "spacing": 8,
+       "courses": 2
+      },
       "dormers": 0,
       "partyClip": true,
       "shopfront": {
@@ -188,7 +218,14 @@
        "fascia": true,
        "fasciaColour": "#c8bca8",
        "display": "#d4b888"
-      }
+      },
+      "windowShare": 0.75,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -243,17 +280,32 @@
       "windows": "two-light",
       "bays": 2,
       "storeys": 3,
-      "storeyHeights": [4.0, 3.9, 3.7],
+      "storeyHeights": [
+       4.0,
+       3.9,
+       3.7
+      ],
       "balconies": {
-       "storeys": [2],
-       "bays": [0, 1],
+       "storeys": [
+        2
+       ],
+       "bays": [
+        0,
+        1
+       ],
        "style": "guard"
       },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#27221e"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

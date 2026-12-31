@@ -100,7 +100,8 @@ export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: 
   facing?: number;
   /** Measured openings crossing a band line are cut through every band face they cross (`facesCrossed`, lane
    * model-fixes-20261212; before, they were dropped without a word). `false` keeps the old drop for a front whose newly cut
-   * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut. */
+   * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut.
+   * `false` also leaves an opening that sticks out of its wall undrawn instead of trimming it (`trimToWall`). */
   bandCut?: boolean;
   /** An opening split at a wall piece's end keeps one window's joinery: no jambs at the split, the bars at the whole window's places
    * (the default since 2026-12-25: David saw the white strip inside the windows of Prins Hendrikkade 101). `false`: each piece draws
@@ -337,8 +338,10 @@ export function wallInfo(src: Src, s: Surface, i: number, measured = false): Wal
   const f: Frame = {origin: [tangent[0] * t0 + n[0] * off, tangent[1] * t0 + n[1] * off], tangent, n};
   let area = 0;
   for (let k = 0; k < r.length; k++) { const c = (k + 1) % r.length; area += ts[k] * r[c][1] - ts[c] * r[k][1]; }
+  // extra vertices along a level top (where 3DBAG's roof pieces meet) leave a rectangle a rectangle: until 2026-12-22 such a wall stayed
+  // plain shell, without its windows and door (diamantbuurt-israelskade i42)
   const lean = measured ? 0.08 : 0.05;
-  const rect = r.every((_, k) => Math.abs(ts[k] - t0) < lean || Math.abs(ts[k] - t1) < lean)
+  const rect = r.every((p, k) => Math.abs(ts[k] - t0) < lean || Math.abs(ts[k] - t1) < lean || yt - p[1] < 0.02)
     && Math.abs(area / 2) > 0.985 * len * (yt - yb) && r.every(p => Math.abs(p[0] * n[0] + p[2] * n[1] - off) < 0.08);
   // a stepped or sloped top over a flat foot spanning the whole wall: the rectangle up to the lowest top vertex is rebuilt,
   // the rest of the ring above it is drawn as shell (the Valkenburgerstraat fix, generalised)
@@ -423,18 +426,19 @@ export function facesCrossed<Fc extends {y0: number; y1: number}>(faceAt: (y: nu
   return out;
 }
 /**
- * A measured opening standing on its band's own line (a stoop door on the plinth, a sash on a string course), lifted the
- * 5 cm a hole needs off the face's foot. It was dropped without a word: 48 openings in 13 blocks, among them the front door
- * of singel-20-34's side front w05-123. Pure.
+ * An opening trimmed to the wall it stands in: its foot rises to 5 cm over the face's foot (3DBAG's uneven ground lifts a wall's foot
+ * over a door's, or a band line falls just under a sill) and its top comes down to 5 cm under the wall's top. At most 0.5 m off the
+ * foot, 0.3 m off the top and 30 % of its height goes; an opening further out is no part of this wall and stays as it was, for `cut` to refuse. Until
+ * 2026-12-23 every such door and window was dropped without a word. Pure.
  */
-export function clearOfFoot<W extends Pick<Win, 'y'>>(win: W, foot: number): W {
-  const y0 = foot + 0.05;
-  return win.y[0] < y0 && win.y[0] > foot - 0.02 && win.y[1] - y0 >= 0.6 ? {...win, y: [y0, win.y[1]]} : win;
+export function trimToWall(y: [number, number], foot: number, top: number): [number, number] {
+  const room = Math.min(0.5, 0.3 * (y[1] - y[0])), lo = Math.max(y[0], foot + 0.05), hi = Math.min(y[1], top - 0.05);
+  return lo - y[0] + (y[1] - hi) <= room + 1e-6 && y[1] - hi <= 0.3 + 1e-6 ? [lo, hi] : y;
 }
-function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts, straddle = false): boolean {
-  const F = faceAt(win.y[0] + 0.01);
-  if (straddle) win = clearOfFoot(win, F.y0);
-  const w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
+function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, asked: Win, defaults: OpenOpts, straddle = false): boolean {
+  const fitted = !straddle ? asked.y : trimToWall(asked.y, faceAt(asked.y[0] + 0.01).y0, asked.gable ? Infinity : faceAt(Infinity).y1);
+  const win = fitted[0] === asked.y[0] && fitted[1] === asked.y[1] ? asked : {...asked, y: fitted};
+  const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
   if (win.y[0] < F.y0 + 0.05 - 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return false;
   // an opening over its foot face's top: a gable window (the gable carries the rest), a measured opening crossing a band line
   // (cut through every face it crosses), or dropped (a grid or zoned row)

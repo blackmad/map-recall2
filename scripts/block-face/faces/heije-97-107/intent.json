@@ -21,6 +21,7 @@
  "houses": [
   {
    "pandId": "0363100012152677",
+   "returns": {"upper": [{"street": "Jacob van Lennepstraat", "read": "blank", "evidence": {"source": "panorama", "pano": "recording_2025-07-31_10-53-44_01473", "capturedAt": "2025-07-31", "readBy": "Claude (windowless walls 2026-12-22)", "read": "a French window and a window a storey at the left end, closed brick on the rest"}}]},
    "slug": "heije-152677",
    "address": "Jan Pieter Heijestraat 97-103",
    "design": {
@@ -34,12 +35,29 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.5, 3.3, 3.3, 3.3],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "keystone": true}},
-      "wallAnchors": {"storeys": [1, 2, 3]},
+      "storeyHeights": [
+       4.1,
+       3.3,
+       3.3,
+       3.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "keystone": true
+       }
+      },
+      "wallAnchors": {
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -47,7 +65,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#242624"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "front1",
@@ -58,13 +83,39 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.5, 3.3, 3.3, 3.3],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "keystone": true}},
-      "wallAnchors": {"storeys": [1, 2, 3]},
-      "balconies": {"storeys": [1, 2], "bays": [1], "style": "guard"},
+      "storeyHeights": [
+       4.1,
+       3.3,
+       3.3,
+       3.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "keystone": true
+       }
+      },
+      "wallAnchors": {
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -72,7 +123,17 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#242624"
-      }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "front2",
@@ -83,21 +144,71 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 2,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.5, 3.3, 3.3, 3.3],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "keystone": true}},
-      "wallAnchors": {"storeys": [1, 2, 3]},
-      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
-      "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "storeyHeights": [
+       4.1,
+       3.3,
+       3.3,
+       3.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "keystone": true
+       }
+      },
+      "wallAnchors": {
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "tower": {
+       "bays": {
+        "from": 1,
+        "to": 1
+       },
+       "rise": 0.9,
+       "cap": "flat",
+       "lights": "per-axis",
+       "lightRise": 0.55,
+       "lightSill": 0.2
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#242624",
-       "residentialDoor": {"side": "right", "colour": "#223426"},
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#223426"
+       },
        "shopShare": 0.72
-      }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "front3",
@@ -108,21 +219,71 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.5, 3.3, 3.3, 3.3],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "keystone": true}},
-      "wallAnchors": {"storeys": [1, 2, 3]},
-      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
-      "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.8, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "storeyHeights": [
+       4.1,
+       3.3,
+       3.3,
+       3.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "keystone": true
+       }
+      },
+      "wallAnchors": {
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "tower": {
+       "bays": {
+        "from": 1,
+        "to": 1
+       },
+       "rise": 0.8,
+       "cap": "flat",
+       "lights": "per-axis",
+       "lightRise": 0.55,
+       "lightSill": 0.2
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#d4d0c6",
-       "residentialDoor": {"side": "left", "colour": "#223426"},
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#223426"
+       },
        "shopShare": 0.72
-      }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -170,19 +331,66 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 0,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.5, 3.3, 3.3, 3.3],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "keystone": true}},
-      "wallAnchors": {"storeys": [1, 2, 3]},
-      "balconies": {"storeys": [1, 2, 3], "bays": [1], "style": "guard"},
-      "tower": {"bays": {"from": 1, "to": 1}, "rise": 0.9, "cap": "flat", "lights": "per-axis", "lightRise": 0.55, "lightSill": 0.2},
+      "storeyHeights": [
+       4.1,
+       3.3,
+       3.3,
+       3.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "keystone": true
+       }
+      },
+      "wallAnchors": {
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3
+       ],
+       "bays": [
+        1
+       ],
+       "style": "guard"
+      },
+      "tower": {
+       "bays": {
+        "from": 1,
+        "to": 1
+       },
+       "rise": 0.9,
+       "cap": "flat",
+       "lights": "per-axis",
+       "lightRise": 0.55,
+       "lightSill": 0.2
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
        "paint": "#2e322e"
-      }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "front1",
@@ -193,13 +401,39 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": 2,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 4,
       "storeys": 4,
-      "storeyHeights": [3.5, 3.3, 3.3, 3.3],
-      "windowHead": {"kind": "segmental", "archRing": {"colour": "wall", "widthCourses": 2}},
-      "wallAnchors": {"storeys": [1, 2, 3]},
-      "balconies": {"storeys": [1, 2], "bays": [2], "style": "guard"},
+      "storeyHeights": [
+       4.1,
+       3.3,
+       3.3,
+       3.3
+      ],
+      "windowHead": {
+       "kind": "segmental",
+       "archRing": {
+        "colour": "wall",
+        "widthCourses": 2
+       }
+      },
+      "wallAnchors": {
+       "storeys": [
+        1,
+        2,
+        3
+       ]
+      },
+      "balconies": {
+       "storeys": [
+        1,
+        2
+       ],
+       "bays": [
+        2
+       ],
+       "style": "guard"
+      },
       "dormers": 2,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -207,7 +441,17 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#d4d0c6"
-      }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "2": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -253,15 +497,45 @@
       "hoist": false,
       "gable": "flat",
       "cornice": "none",
-      "parapet": {"courses": 4, "coping": true},
+      "parapet": {
+       "courses": 4,
+       "coping": true
+      },
       "doorBay": 1,
       "windows": "casement-triple",
-      "axisWindows": {"1": "casement-pair"},
+      "axisWindows": {
+       "1": "casement-pair"
+      },
       "bays": 4,
-      "bayWidths": [1.5, 0.85, 1.3, 1.3],
+      "bayWidths": [
+       1.5,
+       0.85,
+       1.3,
+       1.3
+      ],
       "storeys": 5,
-      "storeyHeights": [3.0, 2.95, 2.95, 2.95, 2.95],
-      "balconies": {"storeys": [1, 2, 3, 4], "bays": [0, 1, 2, 3], "style": "guard"},
+      "storeyHeights": [
+       3.48,
+       2.95,
+       2.95,
+       2.95,
+       2.95
+      ],
+      "balconies": {
+       "storeys": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "bays": [
+        0,
+        1,
+        2,
+        3
+       ],
+       "style": "guard"
+      },
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {

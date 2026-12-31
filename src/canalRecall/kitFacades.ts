@@ -10,6 +10,7 @@
  * (landmarkKits.ts KitCladding). A kit without an entry is returned unchanged.
  */
 import type { Kit, KitCladding, KitWindowRow } from './landmarkKits.js';
+import { WORSHIP_FACADES } from './kitFacadesWorship.js';
 
 export type KitFacade = {
   cladding: KitCladding[];
@@ -18,12 +19,30 @@ export type KitFacade = {
   /** the fill window rows instead of the measured ones ([] none) */
   rows?: KitWindowRow[];
   glassHex?: string; frameHex?: string;
+  /** points ([lng, lat]) on walls the photos show blank: the fill rows leave the nearest wall alone */
+  blind?: [number, number][];
   why: string;
 };
 
 const P = 'NL.IMBAG.Pand.';
 
 export const KIT_FACADES: Readonly<Record<string, KitFacade>> = {
+  ...WORSHIP_FACADES,
+  // Compagnietheater, Kloveniersburgwal 50 (1793): a sandstone ground floor in wide joints with paired sash windows, brick above with two rows of
+  // tall sashes between white pilasters (the pilasters are not expressible here). Panoramas of 2022.
+  [`${P}0363100012171200`]: {
+    why: 'windowless-walls pass 2026-12-22: sandstone ground floor, brick upper floors, tall sash windows',
+    wallHex: '#7b5648',
+    rows: [{ z0: 1.6, z1: 4.6, widthM: 2.4, bayM: 4.6 }, { z0: 7, z1: 10, widthM: 1.5, bayM: 4.6 }, { z0: 11.6, z1: 14, widthM: 1.5, bayM: 4.6 }],
+    glassHex: '#3b4348', frameHex: '#e6e2d6',
+    cladding: [{ kind: 'panels', hex: '#a89e8b', z0: 0, z1: 5.6, pitchM: 1.8, rowM: 0.6, lineHex: '#8a806e' }],
+  },
+  // School De Apollo: BAG says 1900, the photos show a 1970s school in dark brick, two storeys with strips of windows. Panoramas of 2025.
+  [`${P}0363100012073434`]: {
+    why: 'windowless-walls pass 2026-12-22: dark brick school with strips of windows on two storeys',
+    wallHex: '#6a5a50', rows: [{ z0: 1, z1: 2.7, widthM: 2, bayM: 1.6, ribbon: true }, { z0: 4.9, z1: 6.5, widthM: 2, bayM: 1.6, ribbon: true }],
+    glassHex: '#3d464b', frameHex: '#c9ccc8', cladding: [],
+  },
   // AFAS Live (2001, 19.8 m): silver vertical-ribbed metal over a ground storey of grey panel doors (0.39 of the crop's
   // wall), one band of narrow windows at 0.69-0.84 of it. Ribs #a4a19a (upper crop), doors #575b5a.
   [`${P}0363100012123240`]: {
@@ -116,6 +135,7 @@ export function applyKitFacade(kit: Kit, id: string, eavesM: number, facade: Kit
     ...(facade.frameHex ? { frameHex: facade.frameHex } : {}),
     // the measured sash bars and top band belong to the brick front the facade replaces
     sash: undefined, topBand: undefined,
+    ...(facade.blind ? { blindWalls: facade.blind } : {}),
     cladding: facade.cladding,
   };
   if (hall) return { ...kit, wall, halls: kit.halls!.map(h => (h === hall ? { ...h, windows } : h)) };

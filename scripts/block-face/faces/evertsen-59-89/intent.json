@@ -23,7 +23,7 @@
  "houses": [
   {
    "pandId": "0363100012093459",
-   "returns": {"wall": [{"street":"Marco Polostraat","finish":"brick","colour":"#563e28","whitePoint":"#aaa98e","evidence":{"source":"panorama","pano":"b_20241206_0806_Track35_Sphere_00316","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 54)","read":"brown brick; eye-level wall (1-8 m) reads #523b26 (35635 px); the pand's measured front reads #55412d in this photo against its stated #544633, so the return is drawn in the front's exposure (#563e28, the front's white point)","patch":[[0,12.77,1,8]]}}], "upper": [{"street":"Marco Polostraat","read":"windows","evidence":{"source":"panorama","pano":"b_20241206_0806_Track35_Sphere_00316","capturedAt":"2024-12-06","readBy":"Claude (lane return-ground round 53)","read":"about three windows per storey"}}]},
+   "returns": {"wall": [{"street": "Marco Polostraat", "finish": "brick", "colour": "#563e28", "whitePoint": "#aaa98e", "evidence": {"source": "panorama", "pano": "b_20241206_0806_Track35_Sphere_00316", "capturedAt": "2024-12-06", "readBy": "Claude (lane return-ground round 54)", "read": "brown brick; eye-level wall (1-8 m) reads #523b26 (35635 px); the pand's measured front reads #55412d in this photo against its stated #544633, so the return is drawn in the front's exposure (#563e28, the front's white point)", "patch": [[0, 12.77, 1, 8]]}}], "upper": [{"street": "Marco Polostraat", "read": "windows", "perStorey": 3, "evidence": {"source": "panorama", "pano": "b_20241206_0806_Track35_Sphere_00316", "capturedAt": "2024-12-06", "readBy": "Claude (windowless walls 2026-12-22)", "read": "3 windows a storey"}}], "ground": [{"street": "Marco Polostraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "b_20241206_0806_Track35_Sphere_00316", "capturedAt": "2024-12-06", "readBy": "Claude (windowless walls 2026-12-22)", "read": "the ground storey's shop windows and doors (drawn from wall-windows.json)"}}]},
    "slug": "evertsen-093459",
    "address": "Jan Evertsenstraat 59",
    "type": {
@@ -146,7 +146,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 107408: shop glass under the canopy (Stoffenprins)"
+      "evidence": "strip.jpg 2024-12-06 pand 107408: shop glass under the canopy (Stoffenprins)",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -204,7 +208,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 107315: shop glass under the canopy (Bosphorus)"
+      "evidence": "strip.jpg 2024-12-06 pand 107315: shop glass under the canopy (Bosphorus)",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -261,7 +269,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 103732: shop glass under the canopy (PizzaPezzi)"
+      "evidence": "strip.jpg 2024-12-06 pand 103732: shop glass under the canopy (PizzaPezzi)",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -319,7 +331,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 147518: shop glass under the canopy (Baraka)"
+      "evidence": "strip.jpg 2024-12-06 pand 147518: shop glass under the canopy (Baraka)",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -376,7 +392,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 080856: shop glass under the canopy (Sham Maza)"
+      "evidence": "strip.jpg 2024-12-06 pand 080856: shop glass under the canopy (Sham Maza)",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -435,7 +455,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 070389: shop glass under the canopy (Clear)"
+      "evidence": "strip.jpg 2024-12-06 pand 070389: shop glass under the canopy (Clear)",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -492,7 +516,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 064061: shop glass under the canopy (Léan)"
+      "evidence": "strip.jpg 2024-12-06 pand 064061: shop glass under the canopy (Léan)",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -550,7 +578,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 107343: shop glass under the canopy (Thai King)"
+      "evidence": "strip.jpg 2024-12-06 pand 107343: shop glass under the canopy (Thai King)",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -607,7 +639,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 153862: shop glass under the canopy (Achie de Barber)"
+      "evidence": "strip.jpg 2024-12-06 pand 153862: shop glass under the canopy (Achie de Barber)",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -665,7 +701,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 144026: shop glass under the canopy (Fotolab Kiekie)"
+      "evidence": "strip.jpg 2024-12-06 pand 144026: shop glass under the canopy (Fotolab Kiekie)",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -722,7 +762,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 110182: shop glass under the canopy"
+      "evidence": "strip.jpg 2024-12-06 pand 110182: shop glass under the canopy",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -861,7 +905,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 077667 (87): under scaffold; a white sign panel shows under the sheeting"
+      "evidence": "strip.jpg 2024-12-06 pand 077667 (87): under scaffold; a white sign panel shows under the sheeting",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -959,7 +1007,11 @@
        },
        "wallCourses": 16
       },
-      "evidence": "strip.jpg 2024-12-06 pand 085532 (89): the tea bar glass under the canopy, a dark timber sign board over it"
+      "evidence": "strip.jpg 2024-12-06 pand 085532 (89): the tea bar glass under the canopy, a dark timber sign board over it",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {

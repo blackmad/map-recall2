@@ -129,7 +129,7 @@
       "bays": 3,
       "atticWindows": 3,
       "doorBay": 2,
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -140,16 +140,26 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "white",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "pano 2024-11-29 + OSM node 8679796305"
-      }
+       "evidence": "pano 2024-11-29 + OSM node 8679796305",
+       "residentialDoor": {
+        "side": "right"
+       }
+      },
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -404,7 +414,7 @@
       "bays": 3,
       "atticWindows": 3,
       "doorBay": 0,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bands": "storey",
       "balconies": {
        "storeys": [
@@ -414,16 +424,26 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "white",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "pano 2024-11-29 + OSM node 11576157880"
-      }
+       "evidence": "pano 2024-11-29 + OSM node 11576157880",
+       "residentialDoor": {
+        "side": "left"
+       }
+      },
+      "windowShare": 0.55,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -496,7 +516,7 @@
       "bays": 3,
       "dormers": 1,
       "doorBay": 2,
-      "windows": "arched",
+      "windows": "casement-transom",
       "archRings": "band",
       "bands": "storey",
       "balconies": {
@@ -507,16 +527,26 @@
        ],
        "bays": [
         1
-       ]
+       ],
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "white",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "pano 2024-11-29"
-      }
+       "evidence": "pano 2024-11-29",
+       "residentialDoor": {
+        "side": "right"
+       }
+      },
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

@@ -30,11 +30,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#2c2724",
+      "evidence": "auto-place: bag-only (bijeenkomstfunctie); fascia colour measured on the strip 2023-01-12 span 1144-1376",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: bag-only (bijeenkomstfunctie); fascia colour measured on the strip 2023-01-12 span 1144-1376"
+       "side": "right",
+       "colour": "#1d1d1d"
+      }
      }
     },
     "measuredPalette": {
