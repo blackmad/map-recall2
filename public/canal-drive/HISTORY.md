@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Ready before they are needed: bikes, signs, plants (2026-12-31)
+
+- **Parked bikes** stopped every first ride for 66 to 81 ms in the iPhone simulator, 4 s in. Their one material has a shader for each kind of mesh, and `SharedFrame.compileAsync` looked only at the one drawn last. It now waits for all of a material's shaders, for everything that is added to the picture.
+- **Sign letters**: 169 buildings carry the same 512 x 512 picture in their files. Each decoded its own and sent it to the graphics chip on arrival, seven times in a 25 s ride, 1.4 MB each. They now share it (`landmarks/sharedPictures.ts`): twice, as there are two versions on that ride.
+- **Plants**: the shapes and the 1024 x 1024 picture were read three times, once in each separately built part of the game (`freePlants/pack.ts`). Now once a page, and the picture is sent while the game loads, not with the first plant 2 s into the ride.
+- Not worth it: one picture for equal water masks. A ground square sends its mask again (0.8 MB) each time a piece of it is finished, and the masks really differ.
+- Four phone pictures are the same to the pixel.
+
 ## Shop fronts in special buildings wait for their shader (2026-12-31)
 
 - The first ride in a fresh iPhone simulator stopped for 0.37 to 0.43 s about 17 s in, every time, and not on the ride after: Safari keeps finished shaders. The first special building with a fitted shop front came into range there. Its shared batch asked for a shader and was drawn in the next frame, which then waited for it.

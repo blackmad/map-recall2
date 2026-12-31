@@ -80,9 +80,17 @@ export async function loadPicture(root: string, part: 'trees' | 'fronts'): Promi
   catch (error) { console.warn(`Free plants (${part}) unavailable; drawing our own.`, error); return null; }
 }
 /** The plants at the fronts and in the parks: shapes and picture, or null as above. */
-export const loadPack = (root: string): Promise<PlantPack | null> => { let p = packs.get(root); if (!p) packs.set(root, p = readPack(root)); return p; };
-/** Read once a page: several layers draw from it. */
-const packs = new Map<string, Promise<PlantPack | null>>();
+export const loadPack = (root: string): Promise<PlantPack | null> => {
+  // Layers spell the same folder differently ('../data/…', '/data/…'): by address, or each spelling is a pack and a 4 MB picture of its own.
+  const at = typeof location === 'undefined' ? root : new URL(root, location.href).href;
+  let p = packs.get(at); if (!p) packs.set(at, p = readPack(root)); return p;
+};
+/**
+ * Read once a page: several layers draw from it, and they live in three separately built bundles, each with its own copy of
+ * this module. So what is shared stands on the page itself: else the shapes and the 4 MB picture are there three times.
+ */
+interface Shared { packs: Map<string, Promise<PlantPack | null>>; textures: WeakMap<PlantPack, any> }
+const { packs, textures } = (globalThis as { __canalRecallPlantPacks?: Shared }).__canalRecallPlantPacks ??= { packs: new Map(), textures: new WeakMap() };
 async function readPack(root: string): Promise<PlantPack | null> {
   try {
     const [shapes, picture] = await Promise.all([file(root, 'fronts.bin').then(r => r.arrayBuffer()), loadPicture(root, 'fronts')]);
@@ -90,7 +98,6 @@ async function readPack(root: string): Promise<PlantPack | null> {
   } catch (error) { console.warn('Free plants (fronts) unavailable; drawing our own.', error); return null; }
 }
 
-const textures = new WeakMap<PlantPack, any>();
 /** The pack's one texture, shared by every layer that draws from it: never dispose it. Plain filtering: a sharper one (anisotropy 4) made far leaves flash (`calmFar`). */
 export function packTexture(THREE: any, pack: PlantPack): any {
   let t = textures.get(pack);

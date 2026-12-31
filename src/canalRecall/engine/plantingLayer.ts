@@ -115,6 +115,8 @@ export class PlantingLayer {
     try {
       this.root = `${extractPath}/${PLANTING_DIR}`;
       if (freePlantsOn('beds')) this.pack ??= await loadPack(extractPath);
+      // Sent while the game loads: 4 MB and its smaller sizes in the frame of the first plant are felt.
+      if (this.pack) this.opts.sharedFrame?.uploadTexture?.(packTexture(W().CanalRecallThree.THREE, this.pack));
       const index = await this.json(`${this.root}/cells.json`) as PlantingIndex | null;
       if (!index) return;
       if (index.version !== 1 || !Array.isArray(index.cells)) throw new Error('Invalid planting index');
