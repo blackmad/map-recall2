@@ -42,8 +42,9 @@ test('glass names: deterministic, by trade, never on chains or trade-less fronts
 
 import { retailFrontTris } from './retailFront.ts';
 test('a name the glass cannot hold whole goes on the board whole (O MY for O MY BAG, Ceintuurbaan 117)', () => {
+  // letters carry the layer they were given or, since the sign faces of late December, a face of it further on; everything else has none
   const wall = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 } as unknown as Parameters<typeof retailFrontTris>[1];
-  const lettered = (seed: string, word: string, spanM: number) => retailFrontTris({ template: 'boutique', word, seed, letters: 7 }, wall, 0, spanM, 0, 3.6).filter(t => (t as { layer?: number }).layer === 7);
+  const lettered = (seed: string, word: string, spanM: number) => retailFrontTris({ template: 'boutique', word, seed, letters: 7 }, wall, 0, spanM, 0, 3.6).filter(t => ((t as { layer?: number }).layer ?? -1) >= 7);
   const seed = Array.from({ length: 60 }, (_, i) => `NL.IMBAG.Pand.${1000 + i}`).find(s => glassNameFor('boutique', s, { word: 'O MY BAG' }, true))!;
   for (const spanM of [5, 5.5, 6, 6.5, 7]) for (const word of ['O MY BAG', 'DE KOFFIE']) {
     const quads = lettered(seed, word, spanM).length / 2, letters = word.replace(/ /g, '').length;
