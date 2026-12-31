@@ -21,20 +21,28 @@ export function differs(was: Chunk, back: Chunk): string | null {
   return JSON.stringify(was.ranges) === JSON.stringify(back.ranges) ? null : 'ranges';
 }
 
-export async function writeHouses(root: string, recorded: readonly Recorded[]): Promise<string> {
+/** Writes the chunks as files in `out` and adds them to `squares`; what does not come back as it was is left out and named. */
+export async function packAll(out: string, recorded: readonly Recorded[], squares: HouseIndex['squares']): Promise<{ bytes: number; left: string[] }> {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
-  const out = path.join(root, 'public/data/extracts/amsterdam', FINISHED_HOUSES), index: HouseIndex = { version: 1, squares: {} };
-  fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-  let bytes = 0, built = 0; const left: string[] = [];
-  for (const { key, sign, ms, rest, arrays } of recorded) {
+  let bytes = 0; const left: string[] = [];
+  for (const { key, sign, rest, arrays } of recorded) {
     const chunk = JSON.parse(rest) as Chunk & Record<string, unknown>;
     for (const [k, [type, b64]] of Object.entries(arrays)) { const b = Buffer.from(b64, 'base64'); chunk[k] = new TYPES[type as keyof typeof TYPES](b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }
     const packed = packChunk(chunk, MeshoptEncoder as ChunkEncoder), fault = packed ? differs(chunk, readChunk(packed, MeshoptDecoder as ChunkDecoder)) : 'an array the format does not know';
     if (!packed || fault) { left.push(`${key} (${fault})`); continue; }
     const file = gzipSync(packed, { level: 9 }), name = `${createHash('sha1').update(file).digest('hex').slice(0, 12)}.bin`;
     fs.writeFileSync(path.join(out, name), file);
-    index.squares[key] = { sign, file: name }; bytes += file.length; built += ms;
+    squares[key] = { sign, file: name }; bytes += file.length;
   }
+  return { bytes, left };
+}
+/** This checkout's own files (not in git). */
+export const localHouses = (root: string): string => path.join(root, 'public/data/extracts/amsterdam', FINISHED_HOUSES);
+
+export async function writeHouses(root: string, recorded: readonly Recorded[]): Promise<string> {
+  const out = localHouses(root), index: HouseIndex = { version: 1, squares: {} };
+  fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+  const { bytes, left } = await packAll(out, recorded, index.squares), built = recorded.reduce((s, r) => s + r.ms, 0);
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index));
   return `${Object.keys(index.squares).length} house chunks in ${path.relative(root, out)}, ${(bytes / 1e6).toFixed(1)} MB; the worker built them in ${(built / 1000).toFixed(1)} s${left.length ? `; left out: ${left.join(', ')}` : ''}`;
 }

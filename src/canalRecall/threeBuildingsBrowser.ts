@@ -104,7 +104,7 @@ import { MotionEstimate, aheadRank, speedLeadM, lookAheadEnabled } from './strea
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
 import { RoomGrouper } from './roomGroups.js';
-import { FINISHED_HOUSES, FinishedHouses, finishable, finishedHousesFlag, houseSign } from './finishedHouses/finishedHouses.js';
+import { FinishedHouses, finishable, finishedHousesFlag, houseSign, housesAt } from './finishedHouses/finishedHouses.js';
 import { roomGateOn, roomVerdict, type RoomVerdict } from './roomGate.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
@@ -2401,7 +2401,7 @@ export class ThreeBuildings {
 
   private readonly finishedFlag = finishedHousesFlag();
   /** Ready-made chunks (`?finishedHouses=1`, a trial). */
-  readonly finishedHouses = new FinishedHouses(`${(globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam'}/${FINISHED_HOUSES}`, key => {
+  readonly finishedHouses = new FinishedHouses(housesAt((globalThis as { __canalRecallExtractPath?: string }).__canalRecallExtractPath ?? '../data/extracts/amsterdam'), key => {
     const source = this.sourceGroups.get(key);
     if (source && !this.inflight.has(key)) this.pending.push(key, () => this.rebuild(key, source));
     this.pump();

@@ -9,7 +9,8 @@ import { chromium, devices } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ARGS, CHROME, gameServer, init } from './quickPage';
-import { writeHouses, type Recorded } from '../houses/packHouses';
+import { writeHouses } from '../houses/packHouses';
+import { record, takeRecorded } from '../houses/recorder';
 import { judgePopIn, tiers, type Ride } from './popInBudget';
 
 const opt = (k: string, d: string) => { const i = process.argv.indexOf(`--${k}`); return i >= 0 ? process.argv[i + 1] : d; };
@@ -24,12 +25,7 @@ const errors: string[] = []; page.on('pageerror', e => errors.push(String(e).sli
 await page.addInitScript('globalThis.__name = f => f'); // tsx names its functions with this helper
 await page.addInitScript({ path: path.join(import.meta.dirname, 'no-draw.js') });
 await page.addInitScript(init);
-await page.addInitScript(() => {
-  const jobs: unknown[] = (window as any).__jobs = [], signs = new Map<string, string>(), kept: Map<string, any> = (window as any).__kept = new Map();
-  const keep = (d: any) => { const arrays: any = {}, rest: any = {}; for (const [k, v] of Object.entries<any>(d.chunk)) if (ArrayBuffer.isView(v)) arrays[k] = [v.constructor.name, new Uint8Array(v.buffer as ArrayBuffer, v.byteOffset, v.byteLength).slice()]; else rest[k] = v; kept.set(d.key, { sign: signs.get(`${d.key}#${d.gen}`), ms: d.ms, rest: JSON.stringify(rest), arrays }); };
-  (window as any).Worker = class extends Worker { constructor(...a: any[]) { super(...(a as [any])); this.addEventListener('message', (e: any) => { const d = e.data; if (typeof d?.key === 'string' && d.chunk && d.ms != null) jobs.push({ key: d.key, ms: Math.round(d.ms), vertices: d.chunk.vertexCount ?? 0 }); if (signs.has(`${d?.key}#${d?.gen}`) && d.chunk) keep(d); }); }
-    postMessage(m: any, ...r: any[]) { if (m?.sign) signs.set(`${m.key}#${m.gen}`, m.sign); return (super.postMessage as any)(m, ...r); } };
-});
+await page.addInitScript(record);
 await page.route(u => !/^(127\.0\.0\.1|localhost)$/.test(u.hostname) && /^http/.test(u.protocol), r => r.abort());
 // The phone test's line (src/canalRecall/phoneTest/ride.ts WAYPOINTS).
 const LINE = [[52.37437, 4.88373], [52.36413, 4.88262], [52.36626, 4.8966], [52.36752, 4.9025], [52.37272, 4.90032]];
@@ -83,14 +79,7 @@ await page.waitForTimeout(6000);
 await page.evaluate(() => { const w = window as any; w.__long.length = 0; w.__jobs.length = 0; w.__geo = 0; setInterval(() => { w.__geo = Math.max(w.__geo, w.canalRecallGame.vectorMap._threeBuildings.stats().geometryMB); }, 1000); w.__ride.go = true; });
 await page.waitForTimeout(secs * 1000);
 const got = await page.evaluate(() => { const w = window as any; return { arrivals: w.__ride.arrivals, askedM: w.__ride.askedM, rodeM: w.__ride.m, jobs: w.__jobs, long: w.__long, geometryMB: w.__geo, fin: w.canalRecallGame.vectorMap._threeBuildings.finishedHouses?.stats }; });
-if (houses) {
-  const recorded: Recorded[] = [];
-  for (const key of await page.evaluate(() => [...(window as any).__kept].filter(([, d]) => d.arrays.positions[1].length).map(([k]) => k as string))) recorded.push(await page.evaluate(key => {
-    const d = (window as any).__kept.get(key), b64 = (u: Uint8Array) => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return btoa(s); };
-    return { ...d, key, arrays: Object.fromEntries(Object.entries<any>(d.arrays).map(([k, [t, u]]) => [k, [t, b64(u)]])) };
-  }, key));
-  console.log(await writeHouses(root, recorded));
-}
+if (houses) console.log(await writeHouses(root, await takeRecorded(page)));
 await browser.close(); server.close();
 if (out) fs.writeFileSync(out, JSON.stringify(got));
 

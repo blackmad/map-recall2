@@ -1,0 +1,123 @@
+name: Finished houses
+
+# Builds the windows and door detail of the city's houses beforehand, for phones (`?finishedHouses=1`, a trial: nothing on the
+# live site asks for them otherwise; src/canalRecall/finishedHouses/finishedHouses.ts). After a change of the building code the live files are
+# refused and phones build their own, until this has run. A change of the data alone refuses only the houses it touches;
+# run this by hand to bring those up to date. The files have a Cloudflare Pages project of their own.
+on:
+  push:
+    branches: [main]
+    paths:
+      - public/canal-drive/js/three-buildings-worker.bundle.js
+      - src/canalRecall/finishedHouses/**
+      - .github/workflows/finished-houses.yml
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build even when the live files are current'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: finished-houses
+  cancel-in-progress: false
+
+env:
+  HOST: https://rideamsterdam-houses.pages.dev
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      build: ${{ steps.compare.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: compare
+        env:
+          FORCE: ${{ inputs.force }}
+        run: |
+          curl --fail --silent --max-time 60 "$HOST/index.json" -o live.json || echo '{}' > live.json
+          build=$(npx tsx scripts/houses/build-houses.ts --current live.json)
+          if [ "$FORCE" = true ]; then build=true; fi
+          echo "build=$build" | tee -a "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      # Leaves machines for a deploy that comes in between.
+      max-parallel: 10
+      matrix:
+        share: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/playwright-core'].version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.version }}
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install chromium
+          fi
+          npx playwright install-deps chromium
+      - run: npx tsx scripts/houses/build-houses.ts --all --shard ${{ matrix.share }}/12 --out finished
+      - uses: actions/upload-artifact@v4
+        with:
+          name: share-${{ matrix.share }}
+          path: finished
+          compression-level: 0
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: share-*
+          path: finished
+          merge-multiple: true
+      - run: npx tsx scripts/houses/build-houses.ts --merge finished
+      - name: Publish
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          # The files are named by their content, so they may be kept for good; the index may not.
+          printf '/*\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n/*.bin\n  Cache-Control: public, max-age=31536000, immutable\n/index.json\n  Cache-Control: no-cache\n' > finished/_headers
+          # There already on every run but the first.
+          npx --yes wrangler@4 pages project create rideamsterdam-houses --production-branch main || true
+          for attempt in 1 2 3; do
+            npx --yes wrangler@4 pages deploy finished --project-name rideamsterdam-houses --branch main --commit-hash "$GITHUB_SHA" --commit-dirty=true && exit 0
+            sleep 10
+          done
+          exit 1

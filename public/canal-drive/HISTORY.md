@@ -2,14 +2,15 @@
 
 ## Ready-made house detail: a trial, off (2026-12-31)
 
-- `?finishedHouses=1` reads house chunks (windows, door detail, far shells) from files instead of building them. Reading one takes the worker 3 to 5 ms; building it, 0.3 to 2 s.
-- It can work because a square is the same on every ride: four squares met in two rides from opposite ends had equal inputs and equal arrays, byte for byte. Each file carries a sign of its buildings, neighbours, streets and settings
-  (`finishedHouses.ts` `houseSign`); a job with another sign is built as before, which happens while the city is still streaming in.
-- Places are kept in half millimetres (0.25 mm off at most). Per z17 square 432 KB of windows and 206 KB of door detail, per far shell 748 KB, against 3 MB in memory.
-- `npm run perf:popin -- --houses 1 --mps 27 --secs 40` writes the squares of the test route (not in git), `--qs finishedHouses=1` rides with them. One ride each, 40 m/s, a connection of 20 Mbit/s: door detail ready 253 m ahead against 46,
-  windows 248 against 179, the worker 5.8 s busy against 13.6. Building shapes in memory 84 MB against 62: what used to come too late now comes. Hand-made models came at 259 m against 294, they share the connection.
-- One phone view (52.3690, 4.8831, looking south) drawn both ways: 0.07 % of the points differ by more than 8 of 255, all on edges; no difference to the eye.
-- Not done: no real phone, nothing of the city outside the route, nothing on the site.
+- `?finishedHouses=1` reads the windows and door detail of houses from files instead of building them. Reading one takes the worker 3 to 5 ms; building it, 0.2 to 1 s.
+- `npm run houses:build -- --stops 16828/10769` builds any square of the city without a ride: the game's own page stands there, waits for the houses and builds with its own workers. Begun from a ride in Noord or one by the Westerkerk, all 33 files came out
+  byte for byte the same. Each file carries a sign of its buildings and neighbours with all their data, the streets and the settings (`houseSign`); a job with another sign is built as before. The site also compares the building code
+  (`scripts/houses/housesSource.ts`). First seen wrong: a square built before the tiles next to it were there; the builder now waits for every tile within 500 m.
+- `.github/workflows/finished-houses.yml` builds the city in twelve shares and publishes it to rideamsterdam-houses.pages.dev, after each change of the building code.
+- Three rides each way, phone-sized, 40 m/s, 20 Mbit/s: door detail ready 217, 255, 262 m ahead against 129, 188, 193; windows 216, 240, 242 against 245, 249, 252; hand-made models 309, 311, 314 against 317, 323, 333; the worker busy 6 s against 15; long
+  tasks 2 to 4 against 4 to 8; building shapes in memory 87 MB against 75 to 81. An earlier single ride (253 m against 46) overstated the gain: its ride without files was a slow one.
+- Far shells are not read from files: at 0.7 MB each they held up everything on that connection (windows and doors 106 to 181 m). The files are asked for after the hand-made models (`priority: 'low'`).
+- One phone view (52.3690, 4.8831, looking south) drawn both ways: 0.07 % of the points differ by more than 8 of 255, all on edges; no difference to the eye. Places are kept in half millimetres.
 
 ## House detail on a phone arrives earlier (2026-12-31)
 
