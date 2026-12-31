@@ -8,9 +8,9 @@
     "id": "chunk-face-marnix-124-138",
     "category": "street-survey",
     "name": "face-marnix-124-138",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-marnix-124-138.glb?asset=82608d0a0d29d197",
-    "sha256": "82608d0a0d29d1974853519e395c0a9970c548ab22978edac6d7f7254beb8675",
-    "bytes": 326328,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-marnix-124-138.glb?asset=c1b2a2feeee574f3",
+    "sha256": "c1b2a2feeee574f3443faa83aeb38b475c8013c19b62739d7adcb5953593f588",
+    "bytes": 326152,
     "triangles": 14923,
     "primitives": 12,
     "instance": {
@@ -836,9 +836,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "82608d0a0d29d197",
+     "sourceHash": "c1b2a2feeee574f3",
      "buildVersion": 4,
-     "bytes": 33628,
+     "bytes": 33648,
      "triangles": 1484
     }
    }

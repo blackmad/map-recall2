@@ -127,7 +127,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "dormers": 1,
       "dormerStyle": "arched",
       "dormerBody": "stone",
@@ -174,7 +174,16 @@
        },
        "shopShare": 0.74,
        "evidence": "strip 2024-12-11 x 0-260: white stone sign band JIL SANDER in black capitals over a tall lit glass front with a central door; brown panelled street door at the left"
-      }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -243,7 +252,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": 2,
-      "windows": "sash",
+      "windows": "plain",
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -262,12 +271,17 @@
       },
       "retailSlot": {
        "paint": "#2f5a63",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "strip 2024-12-11 x 260-531: petrol-blue fascia WEEKEND MaxMara in white over one wide lit pane; petrol-blue street door at the right; brick band between fascia and first-storey sills"
-      }
+       "evidence": "strip 2024-12-11 x 260-531: petrol-blue fascia WEEKEND MaxMara in white over one wide lit pane; petrol-blue street door at the right; brick band between fascia and first-storey sills",
+       "residentialDoor": {
+        "side": "right"
+       }
+      },
+      "windowShare": 0.54,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -333,7 +347,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "plain",
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -359,7 +373,13 @@
        "stallriser": "none",
        "displayWindows": 1,
        "evidence": "strip 2024-12-11 x 531-788: front painted black to the cornice; PHILIPP PLEIN in spaced silver capitals on the wall over the shop; a tall central glass door between black panels with skull plaques"
-      }
+      },
+      "windowShare": 0.58,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -426,7 +446,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -457,8 +477,7 @@
        "bays": [
         1
        ],
-       "style": "guard",
-       "projecting": true
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#1b1b1a",
@@ -479,7 +498,16 @@
        },
        "shopShare": 0.72,
        "evidence": "strip 2024-12-11 x 788-1050: black glass box with DOLCE & GABBANA in white on its head; grey stone pier and dark street door at the right"
-      }
+      },
+      "windowShare": 0.54,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -545,7 +573,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -576,13 +604,25 @@
        "bays": [
         1
        ],
-       "style": "guard",
-       "projecting": true
+       "style": "iron-bracketed"
       },
       "retailSlot": {
        "paint": "#1a1c18",
-       "evidence": "strip 2024-12-11 x 1049-1312: black painted pui with RALPH LAUREN in gold capitals, a navy fabric awning over three lit panes"
-      }
+       "evidence": "strip 2024-12-11 x 1049-1312: black painted pui with RALPH LAUREN in gold capitals, a navy fabric awning over three lit panes",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#15171c"
+       }
+      },
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -648,7 +688,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -678,8 +718,7 @@
        "bays": [
         1
        ],
-       "style": "guard",
-       "projecting": true
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#e9e6de",
@@ -698,7 +737,15 @@
        "stallriser": "low",
        "stallriserColour": "#b8b3a8",
        "evidence": "strip 2024-12-11 x 1312-1520: white round-headed shop opening (lit white tympanum) with DIOR grey on white, a white fabric awning; a narrow white-headed side light"
-      }
+      },
+      "windowShare": 0.66,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74
+      ]
      }
     ],
     "roof": {
@@ -761,7 +808,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "plain",
       "dormers": 1,
       "dormerStyle": "box",
       "dormerBody": "stone",
@@ -792,7 +839,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#e9e6de",
@@ -817,7 +864,13 @@
        },
        "shopShare": 0.74,
        "evidence": "strip 2024-12-11 x 1520-1768: a wide and a narrow round-headed white-lit opening, DIOR grey on white over the wide one, white fabric awning; black street door at the right"
-      }
+      },
+      "windowShare": 0.62,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -1022,7 +1075,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "dormers": 1,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -1074,7 +1127,18 @@
        "displayWindows": 2,
        "stallriser": "none",
        "evidence": "strip 2024-12-11 x 2457-2689: black pui, MONCLER in white over a lit glass front with central doors"
-      }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "0": "casement-toplight",
+       "1": "casement-toplight",
+       "2": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -1132,9 +1196,9 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "bracketed",
-      "bays": 2,
+      "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "t-window",
       "dormers": 2,
       "dormerStyle": "pediment",
       "dormerBody": "stone",
@@ -1174,7 +1238,13 @@
        "glazing": "single",
        "stallriser": "none",
        "evidence": "strip 2024-12-11 x 2689-2942: white stucco front, crested hoods over two axes; black pui with a red-lit window"
-      }
+      },
+      "windowShare": 0.52,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -1284,7 +1354,13 @@
        "stallriser": "medium",
        "stallriserColour": "#14231c",
        "evidence": "strip 2024-12-11 x 2951-3458: one black-green pui across both houses with TIFFANY & CO. twice in white, two Tiffany-blue fabric awnings, small lit vitrines"
-      }
+      },
+      "windowShare": 0.55,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "roof": {
@@ -1354,7 +1430,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "plain",
       "storeys": 4,
       "storeyHeights": [
        4.0,
@@ -1386,7 +1462,14 @@
        "stallriser": "low",
        "stallriserColour": "#2a1f17",
        "evidence": "strip 2024-12-11 x 3458-3693: dark brown fascia, GASSAN in gold capitals, one wide lit display window, door at the right"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -1452,7 +1535,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "plain",
       "storeys": 4,
       "storeyHeights": [
        4.0,
@@ -1489,7 +1572,14 @@
       "retailSlot": {
        "paint": "#d6ccb8",
        "evidence": "strip 2024-12-11 x 3693-3935: cream stone pui with sandro in dark lower-case on the band over a lit window and a recessed door"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -1559,7 +1649,7 @@
       "cornice": "bracketed",
       "bays": 3,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "plain",
       "storeys": 4,
       "storeyHeights": [
        4.0,
@@ -1595,7 +1685,14 @@
       "retailSlot": {
        "paint": "#1d2820",
        "evidence": "strip 2024-12-11 x 3935-4171: black-green pui with a small centred mark (no legible name), glass front"
-      }
+      },
+      "windowShare": 0.68,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

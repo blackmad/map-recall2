@@ -326,7 +326,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 114417: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 114417: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -383,7 +387,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 062057: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 062057: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -439,7 +447,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 094286: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 094286: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -496,7 +508,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 089507: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 089507: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -549,7 +565,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 147193: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 147193: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -600,7 +620,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 113053: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 113053: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -650,7 +674,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 155048: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 155048: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -702,7 +730,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 078348: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 078348: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -753,7 +785,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 065988: dark shop glass under the canopy; sign on the glass-block band (Zeeman)"
+      "evidence": "strip.jpg 2024-12-06 pand 065988: dark shop glass under the canopy; sign on the glass-block band (Zeeman)",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -811,7 +847,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 062999: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 062999: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -861,7 +901,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 099114: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 099114: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -912,7 +956,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 151042: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 151042: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -962,7 +1010,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 142949: dark shop glass under the canopy; sign on the glass-block band illegible"
+      "evidence": "strip.jpg 2024-12-06 pand 142949: dark shop glass under the canopy; sign on the glass-block band illegible",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#1c1716"
+      }
      }
     },
     "roof": {
@@ -1064,7 +1116,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 118443: dark shop glass under the canopy; sign on the glass-block band"
+      "evidence": "strip.jpg 2024-12-06 pand 118443: dark shop glass under the canopy; sign on the glass-block band",
+      "residentialDoor": {
+       "side": "right",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {
@@ -1155,7 +1211,11 @@
        },
        "wallCourses": 8
       },
-      "evidence": "strip.jpg 2024-12-06 pand 102496: dark shop glass under the canopy; sign on the glass-block band"
+      "evidence": "strip.jpg 2024-12-06 pand 102496: dark shop glass under the canopy; sign on the glass-block band",
+      "residentialDoor": {
+       "side": "left",
+       "colour": "#4a1c18"
+      }
      }
     },
     "roof": {

@@ -39,3 +39,26 @@ export function slotExtras(materialName: string, hex: string): {materialSlot: La
   const materialSlot = landmarkSlot(materialName);
   return materialSlot && /^#[0-9a-f]{6}$/i.test(hex) ? {materialSlot, tint: hex.toLowerCase()} : undefined;
 }
+
+const PALETTE_NAMES = new Set([...Object.keys(PALETTE_SLOT), 'greyBrick', 'paintBlack']);
+/** Palette names an accent of real masonry goes by: soldier courses, orange-red brick courses, yellow brick patterns. */
+const MASONRY_ACCENTS = new Set(['greyBrick', 'brick', 'pink', 'red', 'ochre']);
+
+/**
+ * Whether a landmark model's `accent` surface is brickwork. The city look draws the slot `accent` with the brick layer, which is right for
+ * the coloured brick courses of a housing block but put brick joints on gilded letters, flags, posters, plants, lawns and enamel signs of
+ * some sixty models (2026-12-23, Theater Frascati's creepers). A brick is reddish to yellow (hue 8 to 40 degrees) and never as strong as paint.
+ */
+export function accentIsMasonry(materialName: string, tint: string): boolean {
+  if (!MASONRY_ACCENTS.has(materialName)) return false;
+  const n = parseInt(tint.slice(1), 16), [r, g, b] = [n >> 16, (n >> 8) & 255, n & 255].map(v => v / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo;
+  if (d === 0 || hi !== r) return false;
+  const hue = 60 * (((g - b) / d + 6) % 6), sat = d / (1 - Math.abs(hi + lo - 1));
+  return hue >= 8 && hue <= 40 && sat < 0.55;
+}
+
+/** The slot a material of a model is drawn with: an accent that is not brickwork is paint, which keeps its own colour and shows no joints. */
+export function drawnSlot<S extends string>(materialName: string, slot: S, tint: string): S | 'paint' {
+  if (slot !== 'accent' || !(PALETTE_NAMES.has(materialName) || materialName.startsWith('decal-'))) return slot;
+  return accentIsMasonry(materialName, tint) ? slot : 'paint';
+}

@@ -27,7 +27,7 @@
       "hoist": false,
       "gable": "flat",
       "storeys": 5,
-      "windows": "two-light",
+      "windows": "casement-transom",
       "bands": "storey",
       "bays": [
        2,
@@ -47,8 +47,26 @@
       },
       "retailSlot": {
        "paint": "dark-brown",
-       "evidence": "pano 2024-11-29 + OSM node 11395751151"
-      }
+       "evidence": "pano 2024-11-29 + OSM node 11395751151",
+       "residentialDoor": {
+        "side": "right"
+       }
+      },
+      "bayWidths": [
+       0.7,
+       0.3
+      ],
+      "bayFill": [
+       0.9,
+       0.86
+      ],
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -115,7 +133,7 @@
       "hoist": false,
       "gable": "flat",
       "storeys": 5,
-      "windows": "two-light",
+      "windows": "casement-transom",
       "bands": "storey",
       "bays": [
        3,
@@ -133,7 +151,15 @@
        },
        "shopShare": 0.7,
        "evidence": "pano 2024-11-29"
-      }
+      },
+      "windowShare": 0.69,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -193,7 +219,7 @@
       "hoist": false,
       "gable": "flat",
       "storeys": 5,
-      "windows": "two-light",
+      "windows": "casement-transom",
       "bands": "storey",
       "bays": [
        3,
@@ -211,7 +237,15 @@
        },
        "shopShare": 0.8,
        "evidence": "pano 2024-11-29 + OSM node 11159266380"
-      }
+      },
+      "windowShare": 0.69,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -276,7 +310,7 @@
       "hoist": false,
       "gable": "flat",
       "storeys": 5,
-      "windows": "two-light",
+      "windows": "casement-transom",
       "bands": "storey",
       "bays": [
        2,
@@ -302,7 +336,22 @@
        },
        "shopShare": 0.8,
        "evidence": "pano 2024-11-29"
-      }
+      },
+      "bayWidths": [
+       0.36,
+       0.64
+      ],
+      "bayFill": [
+       0.86,
+       0.9
+      ],
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {

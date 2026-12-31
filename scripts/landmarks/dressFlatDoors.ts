@@ -12,6 +12,66 @@ import {panelRects} from './street-door-kit';
 type Look = 'panels' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave' | 'open';
 export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean; /** the part the builder's bare door leaves are in (`plainLeaves`): each is found on its own, whatever dark back or bars are round it */ leaf?: string; /** the part whose colour the panels follow, where a brick is called `bronze` or `green` */ tone?: string};
 export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
+  // ---- doors cut into plain walls (`<id>-wall-windows.json`), each beside its street photo (31 December 2026); the models' other doorways are still to be looked at ----
+  // a flat steel door
+  'afas-live': {doors: 'open', basements: 'open', as: [{at: [34.97, 61.22], look: 'leave'}]},
+  'american-hotel': {doors: 'open', basements: 'open', as: [{at: [12.55, -17.94], look: 'glass'}]},
+  // open stairs up to the front doors are dark; the double door on the Maasstraat has two leaves
+  'baanders-roosevelt-maasstraat': {doors: 'open', basements: 'open', as: [{at: [-80.19, 37.61], look: 'leave'}, {at: [-79.68, 37.31], look: 'leave'}, {at: [-63.52, 27.89], look: 'leave'}, {at: [-83.26, 90.07], look: 'panels', leaves: 2}]},
+  // open stairs up to the front doors
+  'baanders-roosevelt-midden': {doors: 'open', basements: 'open', as: [{at: [19.23, -20.39], look: 'leave'}, {at: [70.33, -50.2], look: 'leave'}, {at: [35.95, -30.14], look: 'leave'}, {at: [52.9, -40.03], look: 'leave'}]},
+  // open stairs up to the front doors
+  'baanders-roosevelt-oost': {doors: 'open', basements: 'open', as: [{at: [87.28, -60.08], look: 'leave'}, {at: [86.78, -59.79], look: 'leave'}, {at: [121.16, -79.85], look: 'leave'}, {at: [103.72, -69.68], look: 'leave'}, {at: [120.67, -79.56], look: 'leave'}, {at: [104.22, -69.97], look: 'leave'}, {at: [137.34, -89.29], look: 'leave'}]},
+  // open stairs up to the front doors
+  'baanders-roosevelt-west': {doors: 'open', basements: 'open', as: [{at: [-30.41, 8.57], look: 'leave'}, {at: [-14.24, -0.86], look: 'leave'}, {at: [2.37, -10.55], look: 'leave'}, {at: [-30.9, 8.86], look: 'leave'}, {at: [-47.1, 18.32], look: 'leave'}]},
+  'bloemgracht-20-36': {doors: 'open', basements: 'open', as: [{at: [-10.01, 13.6], look: 'panels'}, {at: [30.8, -1.14], look: 'panels'}]},
+  'boomkerk': {doors: 'open', basements: 'open', as: [{at: [11.42, 9.45], look: 'panels', leaves: 2}]},
+  // the open way into the car park
+  'byzantium': {doors: 'open', basements: 'open', as: [{at: [-12.42, -12.25], look: 'leave'}]},
+  // glass behind the arcade
+  'carlton-hotel': {doors: 'open', basements: 'open', as: [{at: [7.88, -21.54], look: 'window'}, {at: [9.1, -29.67], look: 'window'}]},
+  'ceramiquelaan-437': {doors: 'open', basements: 'open', as: [{at: [36.09, 28.23], look: 'glass', leaves: 2}, {at: [-5.8, 40.82], look: 'glass', leaves: 2}]},
+  // louvred steel doors
+  'fire-station-zebra': {doors: 'open', basements: 'open', as: [{at: [12.41, -14.48], look: 'slats'}]},
+  'generator-mauritskade': {doors: 'open', basements: 'open', as: [{at: [-12.39, 21.82], look: 'glass', leaves: 2}]},
+  'kinkerstraat-120-138': {doors: 'open', basements: 'open', as: [{at: [-31.23, 1.69], look: 'panels'}]},
+  'kuipers-talmastraat': {doors: 'open', basements: 'open', as: [{at: [-81.01, 22.4], look: 'panels'}, {at: [-82.93, 13.73], look: 'panels'}]},
+  // a bare black door behind a book case
+  'kuipers-vaartstraat': {doors: 'open', basements: 'open', as: [{at: [76.34, -54.12], look: 'leave'}]},
+  'lippits-hilligaert': {doors: 'open', basements: 'open', as: [{at: [67.23, -42.93], look: 'panels'}, {at: [70.7, -23.46], look: 'panels', leaves: 2}, {at: [70.52, -21.37], look: 'panels', leaves: 2}]},
+  'lippits-vangogh-noord': {doors: 'open', basements: 'open', as: [{at: [27.73, -3.89], look: 'panels'}]},
+  'lippits-vangogh-zuid': {doors: 'open', basements: 'open', as: [{at: [-32.88, -6.56], look: 'panels'}, {at: [-32.78, -7.76], look: 'panels'}]},
+  // white bars
+  'lloyd-hotel': {doors: 'open', basements: 'open', as: [{at: [-11.02, -10.1], look: 'grille'}, {at: [-9.86, -9.77], look: 'grille'}]},
+
+  // the open way into the car park
+  'motorkade-1': {doors: 'open', basements: 'open', as: [{at: [-16.95, -9.06], look: 'leave'}]},
+  'nassaukerk': {doors: 'open', basements: 'open', as: [{at: [-6.45, -19.6], look: 'panels'}]},
+  'noorderkerk': {doors: 'open', basements: 'open', as: [{at: [11.5, -23.06], look: 'panels', leaves: 2}, {at: [8.42, 17.23], look: 'panels'}]},
+  'oba-geuzenveld': {doors: 'open', basements: 'open', as: [{at: [0.52, -10.83], look: 'panels'}, {at: [-4.47, -10.73], look: 'panels'}]},
+  'orgelpark': {doors: 'open', basements: 'open', as: [{at: [-9.22, 9.49], look: 'panels'}]},
+  'oudezijds-achterburgwal-151-155': {doors: 'open', basements: 'open', as: [{at: [-3.03, 7.89], look: 'panels'}, {at: [-8.76, 5.48], look: 'window'}]},
+  // the roller door
+  'politiebureau-postjesweg': {doors: 'open', basements: 'open', as: [{at: [-13.19, -5.01], look: 'slats'}]},
+  // the garage door
+  'q-factory': {doors: 'open', basements: 'open', as: [{at: [28.48, -17.98], look: 'slats'}]},
+  'reinwardt-academie': {doors: 'open', basements: 'open', as: [{at: [15.68, -7.43], look: 'panels', leaves: 2}]},
+  // a flat steel door
+  'sloterparkbad': {doors: 'open', basements: 'open', as: [{at: [-38.22, -0.5], look: 'leave'}]},
+  'spuistraat-172': {doors: 'open', basements: 'open', as: [{at: [-7.77, 30.12], look: 'panels', leaves: 2}]},
+  // flush black doors with a letter plate
+  'staal-pythagoras-zuid': {doors: 'open', basements: 'open', as: [{at: [80.84, 102.94], look: 'leave'}, {at: [66.29, 118.17], look: 'leave'}]},
+  'stuyt-hilligaert-noord': {doors: 'open', basements: 'open', as: [{at: [15.03, -3.61], look: 'panels'}]},
+  'stuyt-israelskade': {doors: 'open', basements: 'open', as: [{at: [16.6, 6.42], look: 'panels', leaves: 2}, {at: [53.52, 10.62], look: 'panels'}, {at: [14.54, 6.23], look: 'panels', leaves: 2}]},
+  'tweede-atjehstraat-2': {doors: 'open', basements: 'open', as: [{at: [-11.93, -27.31], look: 'glass', leaves: 2}]},
+  'west-india-house': {doors: 'open', basements: 'open', as: [{at: [-0.74, 1.6], look: 'panels', leaves: 2}]},
+  'west-indisch-pakhuis': {doors: 'open', basements: 'open', as: [{at: [2.47, -12.96], look: 'window'}, {at: [8.92, 7.8], look: 'panels', leaves: 2}]},
+  'westerdok-748': {doors: 'open', basements: 'open', as: [{at: [22.4, 64.85], look: 'window'}, {at: [24.92, 65.33], look: 'window'}]},
+  'willem-de-zwijgerkerk': {doors: 'open', basements: 'open', as: [{at: [-1, 23.71], look: 'panels', leaves: 2}]},
+  'zaandammerplein-blok-a-oost': {doors: 'open', basements: 'open', as: [{at: [32.62, 0.71], look: 'panels'}]},
+  'zaandammerplein-blok-a-west': {doors: 'open', basements: 'open', as: [{at: [-34.99, 0.03], look: 'panels'}]},
+  // flat steel escape doors; two loading gates
+  'ziggo-dome': {doors: 'open', basements: 'open', as: [{at: [34.51, 33.08], look: 'leave'}, {at: [23.21, 39.3], look: 'leave'}, {at: [11.92, 45.53], look: 'leave'}, {at: [0.56, 51.78], look: 'leave'}, {at: [-22.03, 64.23], look: 'leave'}, {at: [-44.63, 76.68], look: 'leave'}, {at: [-52.13, 76.83], look: 'slats'}, {at: [-55.05, 71.52], look: 'slats'}, {at: [-10.73, 58], look: 'leave'}, {at: [-33.32, 70.45], look: 'leave'}]},
   // ---- models of 26 December 2026, each beside its street photo ----
   // the dark letter box beside the church door
   'dorpskerk-durgerdam': {doors: 'leave', basements: 'leave'},

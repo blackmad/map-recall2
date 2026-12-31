@@ -7,24 +7,26 @@
  * from the street really hits (a bowed front gets each window turned to its own piece of wall); one that would hang
  * over an edge, bridge a step or land on an opening that is already there is left out and counted. The hole is cut into
  * the wall and the frame and glass stand back in it (cutOpening.ts); a board, an opening stated `proud`, or one the wall
- * cannot be cut for stands on the wall and is counted as `onWall`.
+ * cannot be cut for stands on the wall and is counted as `onWall` (with `setInOnly` the last kind is left out).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import * as T from 'three';
-import {seatOpenings, type WallRow, type WindowWall} from '../../src/canalRecall/landmarks/wallOpenings';
+import {rowPitch, seatOpenings, type WallRow, type WindowWall} from '../../src/canalRecall/landmarks/wallOpenings';
 import {cutOpening, type CutFace, type P3} from '../../src/canalRecall/landmarks/cutOpening';
 import {placementFor, type SignatureModelSpec} from '../../src/canalRecall/landmarks/signaturePlacement';
 
-export type WallWindowsFile = {walls: WindowWall[]};
+export type WallWindowsFile = {
+  /** Leave out an opening the wall cannot be cut for, instead of standing it on the wall as a sticker (boards and `proud` ones stay). */
+  setInOnly?: boolean;
+  walls: WindowWall[];
+};
 export type Part<C extends string> = {g: T.BufferGeometry; c: C; hex?: string; unlit?: boolean; label?: boolean};
 
 export const wallWindowsFile = (root: string, id: string) => path.join(root, 'scripts/landmarks', `${id}-wall-windows.json`);
 
 /** How far an opening set into its wall stands back from where it would stand on it (m): the glass ends 0.12 m behind the wall face. */
 const SET_BACK_M = 0.21, REVEAL_M = 0.2;
-/** How far a stated brick surround stands out of the wall (m): past the glass (0.09) and its bars (0.13). */
-const SURROUND_OUT_M = 0.16;
 /** Wall left under a door: its step. */
 const STEP_M = 0.06;
 /** Colours of openings, never cut: the hole would run into another window (as wallOpenings.ts). */
@@ -39,9 +41,12 @@ function outlineOf(row: WallRow, pitch: number): [number, number][] {
   return [[-hw, -foot], [hw, -foot], [hw, top], [-hw, top]];
 }
 
+/** How far a stated brick surround stands out of the wall (m): past the glass (0.09) and its bars (0.13). */
+const SURROUND_OUT_M = 0.16;
+
 /** One opening in its own frame: x along the wall, y up from the sill, z out of the wall; 0 is the wall surface. */
-export function openingParts<C extends string>(row: WallRow, frame: C, pane: C, door: C, pitch = Infinity): {g: T.BufferGeometry; c: C}[] {
-  const {w, h} = row, kind = row.kind ?? 'window', out: {g: T.BufferGeometry; c: C}[] = [], {b, foot} = frameOf(row, pitch); // a door's frame stops at the pavement
+export function openingParts<C extends string>(row: WallRow, frame: C, pane: C, door: C, pitch = Infinity, cut = false): {g: T.BufferGeometry; c: C; /** Stays on the wall when the opening is set in. */ onWall?: true}[] {
+  const {w, h} = row, kind = row.kind ?? 'window', out: {g: T.BufferGeometry; c: C; onWall?: true}[] = [], {b, foot} = frameOf(row, pitch); // a door's frame stops at the pavement
   const box = (x: number, y: number, bw: number, bh: number, z0: number, z1: number, c: C) => out.push({g: new T.BoxGeometry(bw, bh, z1 - z0).translate(x, y + bh / 2, (z0 + z1) / 2).toNonIndexed(), c});
   const head = (hw: number, hh: number, y: number, z0: number, z1: number, c: C) => {
     const s = new T.Shape(); s.moveTo(-hw, 0); s.lineTo(hw, 0); s.lineTo(hw, hh - hw); s.absarc(0, hh - hw, hw, 0, Math.PI, false); s.lineTo(-hw, 0);
@@ -57,10 +62,12 @@ export function openingParts<C extends string>(row: WallRow, frame: C, pane: C, 
     if (kind !== 'band' && h > 1.3) box(0, Math.min(top, h * (kind === 'shop' ? 0.78 : 0.66)), w, 0.09, 0.06, 0.13, frame);
   }
   if (row.surround && kind !== 'arch' && kind !== 'round') {
-    const q = row.surround.w, c = row.surround.c as C, below = kind === 'door' || row.sill < 0.2 ? 0 : q;
-    for (const side of [-1, 1]) box(side * (w + q) / 2, -below, q, h + below + q, -0.05, SURROUND_OUT_M, c);
-    box(0, h, w, q, -0.05, SURROUND_OUT_M, c);
-    if (below) box(0, -below, w, below, -0.05, SURROUND_OUT_M, c);
+    // round the glass, or round the hole the frame stands in
+    const q = row.surround.w, c = row.surround.c as C, e = cut ? b : 0, low = kind === 'door' || row.sill < 0.2, foot = low ? 0 : e, below = low ? 0 : q, from = out.length;
+    for (const side of [-1, 1]) box(side * (w / 2 + e + q / 2), -foot - below, q, h + foot + below + e + q, -0.05, SURROUND_OUT_M, c);
+    box(0, h + e, w + 2 * e, q, -0.05, SURROUND_OUT_M, c);
+    if (below) box(0, -foot - below, w + 2 * e, below, -0.05, SURROUND_OUT_M, c);
+    for (const p of out.slice(from)) p.onWall = true;
   }
   return out;
 }
@@ -84,22 +91,24 @@ export function modelFrame<C extends string>(spec: SignatureModelSpec, parts: Pa
 export function addWallWindows<C extends string>(root: string, spec: SignatureModelSpec, parts: Part<C>[], cut = true): {placed: number; /** Left standing on the wall, by reason. */ onWall: Record<string, number>; skipped: Record<string, number>; at: {wall: number; row: number; nth: number; centre: number[]}[]} | null {
   const file = wallWindowsFile(root, spec.id);
   if (!fs.existsSync(file)) return null;
-  const {walls} = JSON.parse(fs.readFileSync(file, 'utf8')) as WallWindowsFile;
+  const {walls, setInOnly} = JSON.parse(fs.readFileSync(file, 'utf8')) as WallWindowsFile;
   const {tris, colours, toLocal, anchor, k, c} = modelFrame(spec, parts);
   const {seats, skipped} = seatOpenings(walls, tris, colours, {toLocal, anchor, k, c});
-  const onWall: Record<string, number> = {};
+  const onWall: Record<string, number> = {}, stands: typeof seats = [];
   for (const s of seats) {
-    const wall = walls[s.wall], row = wall.rows[s.row], pitch = row.n > 1 ? ((row.to ?? 1) - (row.from ?? 0)) * wall.width / row.n : Infinity, why = row.kind === 'board' ? 'board' : !cut ? 'far stand-in' : row.proud ? 'stated proud' : row.surround ? 'brick surround' : cutInto(parts, s.matrix, s.flip, row, pitch, wall.base), inWall = why === '';
+    const wall = walls[s.wall], row = wall.rows[s.row], pitch = rowPitch(row, wall.width), why = row.kind === 'board' ? 'board' : !cut ? 'far stand-in' : row.proud ? 'stated proud' : cutInto(parts, s.matrix, s.flip, row, pitch, wall.base), inWall = why === '';
+    if (setInOnly && !inWall && !['board', 'far stand-in', 'stated proud'].includes(why)) { skipped[why] = (skipped[why] ?? 0) + 1; continue; }
+    stands.push(s);
     if (!inWall) onWall[why] = (onWall[why] ?? 0) + 1;
-    for (const p of openingParts(row, (wall.frame ?? 'white') as C, (row.fill ?? wall.pane ?? 'glass') as C, (row.fill ?? 'dark') as C, pitch)) {
-      if (inWall) p.g.translate(0, 0, -SET_BACK_M);
+    for (const p of openingParts(row, (wall.frame ?? 'white') as C, (row.fill ?? wall.pane ?? 'glass') as C, (row.fill ?? 'dark') as C, pitch, inWall)) {
+      if (inWall && !p.onWall) p.g.translate(0, 0, -SET_BACK_M);
       p.g.applyMatrix4(s.matrix);
       if (s.flip) flipWinding(p.g);
       p.g.computeVertexNormals(); p.g.deleteAttribute('uv');
       parts.push({g: p.g, c: p.c});
     }
   }
-  return {placed: seats.length, onWall, skipped, at: seats.map(({wall, row, nth, centre}) => ({wall, row, nth, centre}))};
+  return {placed: stands.length, onWall, skipped, at: stands.map(({wall, row, nth, centre}) => ({wall, row, nth, centre}))};
 }
 
 const flipWinding = (g: T.BufferGeometry) => { const a = g.getAttribute('position').array as Float32Array; for (let i = 0; i < a.length; i += 9) for (let j = 0; j < 3; j++) { const t = a[i + 3 + j]; a[i + 3 + j] = a[i + 6 + j]; a[i + 6 + j] = t; } };

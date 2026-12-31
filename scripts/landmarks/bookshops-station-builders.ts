@@ -20,30 +20,7 @@ export function buildBookshopsStationLandmark(id:string,_w:number,_d:number,b:Bu
  // Four trapezoid roof planes join surveyed lower and upper rectangular eaves.
  const taper=(x:number,z:number,y:number,w:number,d:number,tw:number,td:number,hh:number)=>{const pts=[[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2],[-tw/2,hh,-td/2],[tw/2,hh,-td/2],[tw/2,hh,td/2],[-tw/2,hh,td/2]];const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts.flat(),3));g.setIndex([0,4,5,0,5,1,1,5,6,1,6,2,2,6,7,2,7,3,3,7,4,3,4,0,4,7,6,4,6,5]);g.computeVertexNormals();add(g,'slate',x,y,z);};
  const stripAwning=(x:number,y:number,z:number,w:number,d:number,angle=0,c:C='red')=>{for(let i=0;i<8;i++){const g=new T.BoxGeometry(w/8,.055,d);g.rotateX(.3);g.rotateY(angle);add(g,c==='blue'?'blue':i%2?'white':c,x+(i-3.5)*w/8,y,z);}};
- if(id==='athenaeum'){
-  // Lower attached news-shop and taller pale corner; both are parts of the same BAG parent.
-  const western=region(-14,-3.15,-13,4);body([western],13.9);plane([western],13.93);const corner=region(-3.15,7,-13,4);body([corner],17.15,'stone');plane([corner],17.18);
-  taper(-7.1,-4.1,13.9,12.0,15.0,10.2,9.1,3.0);
-  taper(1.7,-1.7,17.15,9.9,11.0,8.0,5.1,2.1);
-  // Cream horizontal stone courses and the distinctive paired pointed front / side gables.
-  for(const yy of [3.6,6.8,10.1,13.4,16.9]){box(1.6,yy,3.95,10.0,.25,.27,'white');box(6.7,yy,-1.7,.28,.25,11.5,'white');}
-  gable(.8,16.96,4.04,5.5,3.25);gable(6.9,16.96,-2.45,5.7,3.25,'stone',Math.PI/2);
-  box(.8,20.2,4.05,.11,.65,.11,'dark');box(6.9,20.2,-2.45,.11,.65,.11,'dark');
-  // Cylindrical corner oriel is above the shop glass; six facets keep its curved silhouette light.
-  add(new T.CylinderGeometry(1.35,1.35,13.35,12),'white',5.39,10.18,2.82);
-  for(const yy of [3.8,7.0,10.3,13.6]){arch(5.5,yy,4.22,1.72,2.55,'stone');arch(5.5,yy+.1,4.29,1.49,2.35,'glass');box(5.5,yy+.2,4.33,.06,2.18,.04,'frame');}
-  add(new T.CylinderGeometry(1.25,1.25,2.05,12),'white',5.39,18.18,2.82);arch(5.5,17.38,4.16,1.36,1.7,'glass');add(new T.CylinderGeometry(1.45,1.45,.15,12),'white',5.39,19.25,2.82);
-  for(const x of [-1.55,1.55])for(const yy of [3.8,7.0,10.3,13.6]){arch(x,yy,3.99,1.45,2.4,'white');arch(x,yy+.12,4.04,1.21,2.18,'glass');box(x,yy+.2,4.08,.05,2.1,.045,'frame');}
-  for(const z of [-5.5,-2.4,.5])for(const yy of [3.8,7.0,10.3,13.6]){arch(6.84,yy,z,1.6,2.45,'white',Math.PI/2);arch(6.9,yy+.12,z,1.36,2.22,'glass',Math.PI/2);}
-  for(const x of [-11,-7.4,-3.8])for(const yy of [3.9,7.1,10.2])sash(x,yy,3.94,2.0,2.25);
-  // Two real shop fronts: red/white awnings, dark fascia, books displayed behind panes.
-  box(-3.25,.25,3.95,18.0,2.9,.11,'glass');box(-3.25,3.2,4.02,18.3,.32,.35,'dark');sign('ATHENAEUM',1.0,3.67,4.25,.115,'white');sign('NIEUWSCENTRUM',-8.3,3.63,4.25,.075,'white');
-  for(const x of [-11.5,-8,-4.5,-1,2.5])box(x,.2,4.05,.12,3.0,.12,'gold');
-  stripAwning(-8.0,2.7,4.83,8.6,1.75);stripAwning(1.0,2.7,4.83,8.0,1.75);
-  box(6.83,.2,-1.4,.11,3.0,9.0,'glass');box(6.9,3.2,-1.4,.35,.32,9.5,'dark');
-  for(let z=-5.5;z<2;z+=2.1)box(6.95,.2,z,.12,3.0,.12,'gold');
-  for(let x=-12;x<4;x+=.85)box(x,.55,4.12,.53,.65,.04,x%2?'blue':'gold');
- }else if(id==='scheltema'){
+ if(id==='scheltema'){
   body(rings,20.9);plane(rings,20.94);
   // BAG follows the recessed ground-floor entrance; upper facade bridges above it in the current photo.
   box(-1.0,3.9,1.47,23.6,17.0,1.45,'brick');taper(-1.0,-11.0,20.9,23.7,25.2,22.0,17.0,3.4);

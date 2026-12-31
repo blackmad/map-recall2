@@ -5704,13 +5704,13 @@
         52.36703
       ],
       "bearing": 359.4,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2021-01-26",
       "height": 5.3,
       "id": "zeeburgerpad-west",
       "photo": "TMX7316010203-001983_pano_0001_000155",
       "what": "plain cladding under a strip of windows",
-      "width": 10.0
+      "width": 10
     },
     {
       "at": [
@@ -5718,7 +5718,7 @@
         52.36692
       ],
       "bearing": 179.4,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-06-19",
       "height": 6.8,
       "id": "zeeburgerpad-midden",
@@ -5732,7 +5732,7 @@
         52.366925
       ],
       "bearing": 179.2,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-06-16",
       "height": 7.5,
       "id": "zeeburgerpad-oost",
@@ -5746,7 +5746,7 @@
         52.366931
       ],
       "bearing": 179.2,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-06-16",
       "height": 4.5,
       "id": "zeeburgerpad-oost",
@@ -5760,13 +5760,13 @@
         52.367161
       ],
       "bearing": 358.7,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2021-01-26",
       "height": 5.3,
       "id": "zeeburgerpad-studios",
       "photo": "TMX7316010203-001983_pano_0001_000232",
       "what": "closed wall under the strip windows",
-      "width": 12.0
+      "width": 12
     },
     {
       "at": [
@@ -5774,9 +5774,9 @@
         52.343469
       ],
       "bearing": 356.9,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-07-29",
-      "height": 5.0,
+      "height": 5,
       "id": "beethovenstraat-west-groen",
       "photo": "recording_2025-07-29_10-56-07_00689",
       "what": "brick beside the stair windows",
@@ -5788,7 +5788,7 @@
         52.342635
       ],
       "bearing": 266.8,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2022-03-24",
       "height": 12.5,
       "id": "beethovenstraat-west-rond",
@@ -5802,13 +5802,13 @@
         52.362304
       ],
       "bearing": 252.2,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-06-19",
       "height": 4.5,
       "id": "sarphati-hoek",
       "photo": "recording_2025-06-19_04-38-42_03151",
       "what": "dark panels beside the entrance and the garage door",
-      "width": 9.0
+      "width": 9
     },
     {
       "at": [
@@ -5830,7 +5830,7 @@
         52.370941
       ],
       "bearing": 83.7,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2017-03-27",
       "height": 4.8,
       "id": "antonies-roze",
@@ -5844,7 +5844,7 @@
         52.365077
       ],
       "bearing": 29.6,
-      "bottom": 12.0,
+      "bottom": 12,
       "date": "2025-06-19",
       "height": 7.5,
       "id": "plein-uva",
@@ -5872,13 +5872,13 @@
         52.385026
       ],
       "bearing": 42.8,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-06-17",
-      "height": 6.0,
+      "height": 6,
       "id": "plein-willemspoort",
       "photo": "recording_2025-06-17_10-48-55_00858",
       "what": "one door in a closed brick base",
-      "width": 7.0
+      "width": 7
     },
     {
       "at": [
@@ -5886,9 +5886,9 @@
         52.367059
       ],
       "bearing": 307.5,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-06-19",
-      "height": 8.0,
+      "height": 8,
       "id": "modern-waterlooplein",
       "photo": "recording_2025-06-19_06-21-49_00306",
       "what": "brick beside the bay of windows",
@@ -5900,7 +5900,7 @@
         52.375064
       ],
       "bearing": 257.4,
-      "bottom": 23.0,
+      "bottom": 23,
       "date": "2021-03-24",
       "height": 6.5,
       "id": "modern-geuzenkade",
@@ -5944,7 +5944,7 @@
       "bearing": 314.7,
       "bottom": 4.3,
       "date": "2025-06-18",
-      "height": 11.0,
+      "height": 11,
       "id": "modern-witten-1973",
       "photo": "recording_2025-06-18_07-44-47_03235",
       "what": "brick between the windows and doors read on the same photo",
@@ -5962,7 +5962,7 @@
       "id": "modern-wibautstraat-87",
       "photo": "recording_2025-06-20_10-43-25_00048",
       "what": "closed brick below the windows of the upper floors",
-      "width": 6.0
+      "width": 6
     },
     {
       "at": [
@@ -5970,7 +5970,7 @@
         52.348729
       ],
       "bearing": 141.5,
-      "bottom": 0.0,
+      "bottom": 0,
       "date": "2025-06-20",
       "height": 7.5,
       "id": "modern-bernhardplein",
@@ -13201,6 +13201,3156 @@
       "photo": "TMX7316010203-002865_pano_0004_000000",
       "what": "side wall in the court, behind the row on the Herengracht",
       "width": 6.3
+    },
+    {
+      "at": [
+        4.944236,
+        52.312491
+      ],
+      "bearing": 7,
+      "bottom": 9.8,
+      "date": "",
+      "height": 10.5,
+      "id": "afas-live",
+      "photo": "TMX7316010203-002423_pano_0005_000125",
+      "what": "plain wall",
+      "width": 47.5
+    },
+    {
+      "at": [
+        4.897458,
+        52.352719
+      ],
+      "bearing": 253.6,
+      "bottom": 0.8,
+      "date": "2024-12-20",
+      "height": 7.3,
+      "id": "afrikahuis",
+      "photo": "recording_2024-12-20_09-04-31_00124",
+      "what": "plain wall",
+      "width": 8.3
+    },
+    {
+      "at": [
+        4.89739,
+        52.352856
+      ],
+      "bearing": 253.6,
+      "bottom": 3.3,
+      "date": "2024-12-20",
+      "height": 4.8,
+      "id": "afrikahuis",
+      "photo": "recording_2024-12-20_09-04-31_00127",
+      "what": "plain wall",
+      "width": 12
+    },
+    {
+      "at": [
+        4.885022,
+        52.349065
+      ],
+      "bearing": 321.2,
+      "bottom": 0,
+      "date": "2021-01-18",
+      "height": 23.5,
+      "id": "apollo-hotel",
+      "photo": "TMX7316010203-001967_pano_0000_000103",
+      "what": "closed brick pier",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.884187,
+        52.348246
+      ],
+      "bearing": 231.3,
+      "bottom": 0,
+      "date": "2025-07-14",
+      "height": 4.8,
+      "id": "apollohal",
+      "photo": "recording_2025-07-14_12-49-24_01845",
+      "what": "plain wall",
+      "width": 10.5
+    },
+    {
+      "at": [
+        4.877641,
+        52.352594
+      ],
+      "bearing": 68,
+      "bottom": 0,
+      "date": "2025-07-30",
+      "height": 12,
+      "id": "aron-schuster-synagoge",
+      "photo": "recording_2025-07-30_08-35-53_01186",
+      "what": "plain wall",
+      "width": 16.5
+    },
+    {
+      "at": [
+        4.878529,
+        52.363405
+      ],
+      "bearing": 246.3,
+      "bottom": 27.8,
+      "date": "",
+      "height": 6.3,
+      "id": "aurora-overtoom",
+      "photo": "TMX7316010203-002619_pano_0017_000097",
+      "what": "plain wall",
+      "width": 11.5
+    },
+    {
+      "at": [
+        4.856126,
+        52.357221
+      ],
+      "bearing": 135.2,
+      "bottom": 0,
+      "date": "2025-07-31",
+      "height": 5.5,
+      "id": "autopon",
+      "photo": "recording_2025-07-31_06-59-14_01093",
+      "what": "plain wall",
+      "width": 9.5
+    },
+    {
+      "at": [
+        4.859027,
+        52.382093
+      ],
+      "bearing": 314,
+      "bottom": 0,
+      "date": "2025-09-26",
+      "height": 8.8,
+      "id": "beest-boulders",
+      "photo": "2025_09_26_07_01_39_00051",
+      "what": "metal cladding on a closed foot",
+      "width": 40.3
+    },
+    {
+      "at": [
+        4.891469,
+        52.38994
+      ],
+      "bearing": 165.2,
+      "bottom": 4.5,
+      "date": "2025-06-17",
+      "height": 24.3,
+      "id": "betonnen-silo-silodam",
+      "photo": "recording_2025-06-17_09-10-34_02023",
+      "what": "closed concrete end wall",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.891677,
+        52.389973
+      ],
+      "bearing": 165.2,
+      "bottom": 4.5,
+      "date": "2025-06-17",
+      "height": 24.3,
+      "id": "betonnen-silo-silodam",
+      "photo": "recording_2025-06-17_09-10-34_02022",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.896692,
+        52.369267
+      ],
+      "bearing": 121.5,
+      "bottom": 5.5,
+      "date": "2025-07-03",
+      "height": 12,
+      "id": "binnengasthuis-kloveniersburgwal",
+      "photo": "recording_2025-07-03_03-29-47_03256",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.894162,
+        52.377432
+      ],
+      "bearing": 46.4,
+      "bottom": 0,
+      "date": "2025-06-16",
+      "height": 13.8,
+      "id": "bitterzoet",
+      "photo": "recording_2025-06-16_03-46-32_01092",
+      "what": "plain wall",
+      "width": 6.8
+    },
+    {
+      "at": [
+        4.844431,
+        52.377299
+      ],
+      "bearing": 194.7,
+      "bottom": 0,
+      "date": "2022-03-30",
+      "height": 50,
+      "id": "bos-en-lommerplein-kantoor",
+      "photo": "TMX7316010203-002492_pano_0005_002353",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.865262,
+        52.364503
+      ],
+      "bearing": 339.2,
+      "bottom": 0,
+      "date": "2025-07-31",
+      "height": 8.8,
+      "id": "brede-school-kinkerbuurt",
+      "photo": "recording_2025-07-31_10-53-44_01507",
+      "what": "painted mural",
+      "width": 17
+    },
+    {
+      "at": [
+        4.865403,
+        52.36426
+      ],
+      "bearing": 159.2,
+      "bottom": 4,
+      "date": "",
+      "height": 4.8,
+      "id": "brede-school-kinkerbuurt",
+      "photo": "TMX7316010203-000053_pano_0000_000478",
+      "what": "plain wall",
+      "width": 16.8
+    },
+    {
+      "at": [
+        4.888869,
+        52.380588
+      ],
+      "bearing": 313,
+      "bottom": 0,
+      "date": "2025-06-16",
+      "height": 13.8,
+      "id": "brouwersgracht-158-160",
+      "photo": "recording_2025-06-16_03-46-32_00316",
+      "what": "plain wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.899805,
+        52.378386
+      ],
+      "bearing": 210.7,
+      "bottom": 0,
+      "date": "",
+      "height": 8.3,
+      "id": "centraal-station",
+      "photo": "TMX7316010203-002532_pano_0000_001388",
+      "what": "plain wall",
+      "width": 9
+    },
+    {
+      "at": [
+        4.900264,
+        52.378219
+      ],
+      "bearing": 210.7,
+      "bottom": 0,
+      "date": "2025-06-16",
+      "height": 8.3,
+      "id": "centraal-station",
+      "photo": "recording_2025-06-16_06-42-40_03009",
+      "what": "plain wall",
+      "width": 8.5
+    },
+    {
+      "at": [
+        4.877349,
+        52.359435
+      ],
+      "bearing": 156.4,
+      "bottom": 15,
+      "date": "2025-07-30",
+      "height": 5.3,
+      "id": "chunk-face-baerle-14-18",
+      "photo": "recording_2025-07-30_09-59-09_01669",
+      "what": "plain wall",
+      "width": 11.5
+    },
+    {
+      "at": [
+        4.890425,
+        52.35673
+      ],
+      "bearing": 5.2,
+      "bottom": 2.8,
+      "date": "2025-09-29",
+      "height": 9.3,
+      "id": "chunk-face-bol-24-38-r1",
+      "photo": "recording_2025-09-29_09-14-27_01101",
+      "what": "closed brick around three windows",
+      "width": 14.5
+    },
+    {
+      "at": [
+        4.893152,
+        52.37971
+      ],
+      "bearing": 301.6,
+      "bottom": 0,
+      "date": "2024-11-21",
+      "height": 16.3,
+      "id": "chunk-face-haarlemmer-23-47",
+      "photo": "b_20241121_1354_Track01_Sphere_00387",
+      "what": "plain brick, the windows are at the canal end",
+      "width": 9.3
+    },
+    {
+      "at": [
+        4.865059,
+        52.361396
+      ],
+      "bearing": 338.3,
+      "bottom": 3.8,
+      "date": "2023-01-12",
+      "height": 8.8,
+      "id": "chunk-face-heije-143-151",
+      "photo": "TMX7316010203-002928_pano_0023_000086",
+      "what": "dark brick under ivy",
+      "width": 4.8
+    },
+    {
+      "at": [
+        4.862874,
+        52.364175
+      ],
+      "bearing": 338.8,
+      "bottom": 3,
+      "date": "2025-07-31",
+      "height": 10.8,
+      "id": "chunk-face-heije-76-94",
+      "photo": "recording_2025-07-31_08-29-06_00106",
+      "what": "a painted advertisement for a hatter",
+      "width": 6.3
+    },
+    {
+      "at": [
+        4.863584,
+        52.363732
+      ],
+      "bearing": 338.6,
+      "bottom": 3.8,
+      "date": "2025-07-31",
+      "height": 10.8,
+      "id": "chunk-face-heije-97-107",
+      "photo": "recording_2025-07-31_10-53-44_01473",
+      "what": "ornamental brick arches above the shop board",
+      "width": 7
+    },
+    {
+      "at": [
+        4.88268,
+        52.360927
+      ],
+      "bearing": 66.1,
+      "bottom": 10.8,
+      "date": "2025-09-29",
+      "height": 4.8,
+      "id": "chunk-face-hooft-30-78",
+      "photo": "recording_2025-09-29_08-09-56_01234",
+      "what": "brick and cornice above the two window storeys",
+      "width": 9.3
+    },
+    {
+      "at": [
+        4.924166,
+        52.362525
+      ],
+      "bearing": 341.2,
+      "bottom": 0,
+      "date": "2025-09-26",
+      "height": 20,
+      "id": "chunk-face-linnaeus-23-35",
+      "photo": "recording_2025-09-26_09-39-19_01612",
+      "what": "brick with the pharmacy sign",
+      "width": 5
+    },
+    {
+      "at": [
+        4.877631,
+        52.376486
+      ],
+      "bearing": 201.2,
+      "bottom": 2.8,
+      "date": "",
+      "height": 10.3,
+      "id": "chunk-face-marnix-c",
+      "photo": "b_20241217_0841_Track14_Sphere_00045",
+      "what": "plain wall",
+      "width": 7.8
+    },
+    {
+      "at": [
+        4.876339,
+        52.362777
+      ],
+      "bearing": 66.8,
+      "bottom": 0,
+      "date": "2025-07-31",
+      "height": 13.5,
+      "id": "chunk-face-overtoom-73-87",
+      "photo": "recording_2025-07-31_08-46-40_00618",
+      "what": "closed rendered side, a vent and a lamp",
+      "width": 16.5
+    },
+    {
+      "at": [
+        4.871681,
+        52.355013
+      ],
+      "bearing": 156.7,
+      "bottom": 4,
+      "date": "2025-07-30",
+      "height": 11.5,
+      "id": "chunk-face-schuyt-17-33",
+      "photo": "recording_2025-07-30_11-08-35_01515",
+      "what": "plain brick beside one column of windows",
+      "width": 11
+    },
+    {
+      "at": [
+        4.87119,
+        52.354882
+      ],
+      "bearing": 156.6,
+      "bottom": 0,
+      "date": "2025-07-30",
+      "height": 11,
+      "id": "chunk-face-schuyt-18-34",
+      "photo": "recording_2025-07-30_11-08-35_00646",
+      "what": "closed brick beside one column of windows",
+      "width": 7.5
+    },
+    {
+      "at": [
+        4.915988,
+        52.372346
+      ],
+      "bearing": 55.6,
+      "bottom": 0,
+      "date": "",
+      "height": 8,
+      "id": "commandementsgebouw",
+      "photo": "TMX7316010203-000248_pano_0000_000071",
+      "what": "plain wall",
+      "width": 10.8
+    },
+    {
+      "at": [
+        4.879402,
+        52.356559
+      ],
+      "bearing": 67,
+      "bottom": 0,
+      "date": "2025-07-30",
+      "height": 13.5,
+      "id": "concertgebouw",
+      "photo": "recording_2025-07-30_11-08-35_01080",
+      "what": "brick corner pier with posters",
+      "width": 6.5
+    },
+    {
+      "at": [
+        4.913464,
+        52.363207
+      ],
+      "bearing": 72.6,
+      "bottom": 0,
+      "date": "",
+      "height": 15.5,
+      "id": "crea",
+      "photo": "TMX7316010203-002030_pano_0000_000060",
+      "what": "plain wall",
+      "width": 8.8
+    },
+    {
+      "at": [
+        4.873738,
+        52.372805
+      ],
+      "bearing": 39.4,
+      "bottom": 0,
+      "date": "",
+      "height": 14,
+      "id": "da-costakade-13",
+      "photo": "b_20241211_0838_Track65_Sphere_00010",
+      "what": "plain wall",
+      "width": 7.5
+    },
+    {
+      "at": [
+        4.875876,
+        52.398996
+      ],
+      "bearing": 344.4,
+      "bottom": 0,
+      "date": "",
+      "height": 9.5,
+      "id": "danzigerkade-15",
+      "photo": "2025_10_02_10_23_36_00894",
+      "what": "plain wall",
+      "width": 17.5
+    },
+    {
+      "at": [
+        4.875895,
+        52.399
+      ],
+      "bearing": 344.4,
+      "bottom": 9.5,
+      "date": "",
+      "height": 9.5,
+      "id": "danzigerkade-15",
+      "photo": "2025_10_02_10_23_36_00894",
+      "what": "plain wall",
+      "width": 9.3
+    },
+    {
+      "at": [
+        4.875368,
+        52.402194
+      ],
+      "bearing": 322.6,
+      "bottom": 0,
+      "date": "",
+      "height": 5,
+      "id": "danzigerkade-165",
+      "photo": "TMX7316010203-002498_pano_0001_000127",
+      "what": "plain wall",
+      "width": 38.5
+    },
+    {
+      "at": [
+        4.874529,
+        52.401494
+      ],
+      "bearing": 255,
+      "bottom": 0,
+      "date": "",
+      "height": 6.8,
+      "id": "danzigerkade-179",
+      "photo": "TMX7316010203-002498_pano_0001_000103",
+      "what": "plain wall",
+      "width": 12.3
+    },
+    {
+      "at": [
+        4.894967,
+        52.357681
+      ],
+      "bearing": 5.5,
+      "bottom": 0,
+      "date": "2025-07-14",
+      "height": 16.8,
+      "id": "de-ateliers",
+      "photo": "recording_2025-07-14_06-43-08_00937",
+      "what": "brick pier between windows",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.894348,
+        52.35772
+      ],
+      "bearing": 5.5,
+      "bottom": 0,
+      "date": "2025-07-14",
+      "height": 16.8,
+      "id": "de-ateliers",
+      "photo": "recording_2025-07-14_06-43-08_00929",
+      "what": "brick pier between windows",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.883234,
+        52.362946
+      ],
+      "bearing": 150.6,
+      "bottom": 0,
+      "date": "",
+      "height": 12.5,
+      "id": "de-balie",
+      "photo": "b_20241211_0954_Track09_Sphere_00222",
+      "what": "plain wall",
+      "width": 9
+    },
+    {
+      "at": [
+        4.910744,
+        52.368022
+      ],
+      "bearing": 209.5,
+      "bottom": 7.3,
+      "date": "2025-06-19",
+      "height": 6,
+      "id": "de-burcht",
+      "photo": "recording_2025-06-19_06-21-49_01062",
+      "what": "plain wall",
+      "width": 7.5
+    },
+    {
+      "at": [
+        4.867982,
+        52.367637
+      ],
+      "bearing": 246.5,
+      "bottom": 0,
+      "date": "2025-07-31",
+      "height": 9.5,
+      "id": "de-hallen",
+      "photo": "recording_2025-07-31_12-19-21_00063",
+      "what": "plain wall",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.833382,
+        52.38314
+      ],
+      "bearing": 135.1,
+      "bottom": 0,
+      "date": "2025-10-02",
+      "height": 8.5,
+      "id": "de-kandelaar-vening-meineszlaan",
+      "photo": "recording_2025-10-02_08-33-49_01087",
+      "what": "plain wall",
+      "width": 5
+    },
+    {
+      "at": [
+        4.842854,
+        52.369818
+      ],
+      "bearing": 268.8,
+      "bottom": 0,
+      "date": "",
+      "height": 13,
+      "id": "de-school",
+      "photo": "TMX7316010203-002492_pano_0005_002191",
+      "what": "plain wall",
+      "width": 11.3
+    },
+    {
+      "at": [
+        4.869791,
+        52.386849
+      ],
+      "bearing": 268.6,
+      "bottom": 6.5,
+      "date": "2024-09-11",
+      "height": 6.8,
+      "id": "de-wester",
+      "photo": "recording_2024-09-11_12-37-22_00759",
+      "what": "plain wall",
+      "width": 6.8
+    },
+    {
+      "at": [
+        4.880087,
+        52.364246
+      ],
+      "bearing": 193.6,
+      "bottom": 9.5,
+      "date": "2025-07-03",
+      "height": 8.3,
+      "id": "delamar",
+      "photo": "recording_2025-07-03_10-58-37_00037",
+      "what": "plain wall",
+      "width": 8
+    },
+    {
+      "at": [
+        4.880447,
+        52.364105
+      ],
+      "bearing": 283.8,
+      "bottom": 11.5,
+      "date": "2025-07-03",
+      "height": 5.5,
+      "id": "delamar",
+      "photo": "recording_2025-07-03_10-58-37_00038",
+      "what": "plain wall",
+      "width": 14
+    },
+    {
+      "at": [
+        4.8359,
+        52.369211
+      ],
+      "bearing": 193.5,
+      "bottom": 0,
+      "date": "2024-11-28",
+      "height": 17.5,
+      "id": "dominicus-savius-school",
+      "photo": "b_20241128_0827_Track79_Sphere_00023",
+      "what": "plain end wall",
+      "width": 12.3
+    },
+    {
+      "at": [
+        4.901138,
+        52.384468
+      ],
+      "bearing": 26,
+      "bottom": 13,
+      "date": "2024-10-21",
+      "height": 5.8,
+      "id": "eye-filmmuseum",
+      "photo": "recording_2024-10-21_08-31-01_01951",
+      "what": "plain wall",
+      "width": 24
+    },
+    {
+      "at": [
+        4.901433,
+        52.384378
+      ],
+      "bearing": 26,
+      "bottom": 19.8,
+      "date": "2024-10-21",
+      "height": 4.5,
+      "id": "eye-filmmuseum",
+      "photo": "recording_2024-10-21_08-31-01_01955",
+      "what": "plain wall",
+      "width": 23.3
+    },
+    {
+      "at": [
+        4.909796,
+        52.370454
+      ],
+      "bearing": 312.6,
+      "bottom": 0,
+      "date": "2025-06-19",
+      "height": 6.3,
+      "id": "fire-station-nico",
+      "photo": "recording_2025-06-19_06-21-49_01427",
+      "what": "closed brick beside the engine doors",
+      "width": 12
+    },
+    {
+      "at": [
+        4.863544,
+        52.384506
+      ],
+      "bearing": 177.1,
+      "bottom": 0,
+      "date": "",
+      "height": 7.3,
+      "id": "fire-station-teunis",
+      "photo": "2025_10_02_08_06_04_00477",
+      "what": "plain wall",
+      "width": 12.5
+    },
+    {
+      "at": [
+        4.95472,
+        52.396274
+      ],
+      "bearing": 245.9,
+      "bottom": 0,
+      "date": "2025-09-24",
+      "height": 17.5,
+      "id": "fire-station-zebra",
+      "photo": "recording_2025-09-24_07-43-16_00274",
+      "what": "plain wall",
+      "width": 4.8
+    },
+    {
+      "at": [
+        4.893596,
+        52.370419
+      ],
+      "bearing": 275,
+      "bottom": 11,
+      "date": "2025-06-30",
+      "height": 5.1,
+      "id": "frascati",
+      "photo": "recording_2025-06-30_05-16-46_01156",
+      "what": "stage house 3 m behind the front; from the Nes only sky shows over the gutter",
+      "width": 14.1
+    },
+    {
+      "at": [
+        4.925707,
+        52.385625
+      ],
+      "bearing": 32.8,
+      "bottom": 0,
+      "date": "",
+      "height": 6.5,
+      "id": "garage-noord",
+      "photo": "TMX7316060226-000022_pano_0008_004260",
+      "what": "plain wall",
+      "width": 10
+    },
+    {
+      "at": [
+        4.895094,
+        52.38392
+      ],
+      "bearing": 61.9,
+      "bottom": 0,
+      "date": "",
+      "height": 44.8,
+      "id": "gerechtshof-ijdok",
+      "photo": "TMX7316010203-002050_pano_0001_003075",
+      "what": "plain wall",
+      "width": 10.3
+    },
+    {
+      "at": [
+        4.883252,
+        52.38508
+      ],
+      "bearing": 42.8,
+      "bottom": 7.5,
+      "date": "2024-12-17",
+      "height": 4.5,
+      "id": "haarlemmerpoort",
+      "photo": "b_20241217_0841_Track05_Sphere_00003",
+      "what": "moulding over the half-round apse",
+      "width": 18
+    },
+    {
+      "at": [
+        4.86507,
+        52.385141
+      ],
+      "bearing": 358.5,
+      "bottom": 3.8,
+      "date": "",
+      "height": 15.3,
+      "id": "haarlemmerweg-333",
+      "photo": "2025_10_02_06_52_49_00690",
+      "what": "plain wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.873069,
+        52.394445
+      ],
+      "bearing": 1.3,
+      "bottom": 13,
+      "date": "2025-10-02",
+      "height": 8.3,
+      "id": "haparandaweg-2-4",
+      "photo": "2025_10_02_09_32_34_00389",
+      "what": "metal cladding with ventilation grilles",
+      "width": 11.5
+    },
+    {
+      "at": [
+        4.872866,
+        52.394448
+      ],
+      "bearing": 1.3,
+      "bottom": 13,
+      "date": "2025-10-02",
+      "height": 8.8,
+      "id": "haparandaweg-2-4",
+      "photo": "2025_10_02_09_32_34_00386",
+      "what": "metal cladding above the windows",
+      "width": 7.8
+    },
+    {
+      "at": [
+        4.890936,
+        52.357906
+      ],
+      "bearing": 275.5,
+      "bottom": 0,
+      "date": "2025-09-29",
+      "height": 22,
+      "id": "heineken-experience-amsterdam",
+      "photo": "recording_2025-09-29_09-14-27_01480",
+      "what": "closed brick corner",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.890917,
+        52.357791
+      ],
+      "bearing": 275.5,
+      "bottom": 0,
+      "date": "2025-09-29",
+      "height": 22,
+      "id": "heineken-experience-amsterdam",
+      "photo": "recording_2025-09-29_09-14-27_01483",
+      "what": "plain wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.890924,
+        52.357846
+      ],
+      "bearing": 275.5,
+      "bottom": 16.3,
+      "date": "2025-09-29",
+      "height": 5.8,
+      "id": "heineken-experience-amsterdam",
+      "photo": "recording_2025-09-29_09-14-27_01482",
+      "what": "plain wall",
+      "width": 7.8
+    },
+    {
+      "at": [
+        4.85852,
+        52.364647
+      ],
+      "bearing": 355,
+      "bottom": 9.5,
+      "date": "",
+      "height": 5.5,
+      "id": "het-sieraad",
+      "photo": "b_20241211_0838_Track69_Sphere_00009",
+      "what": "plain wall",
+      "width": 8
+    },
+    {
+      "at": [
+        4.873069,
+        52.351497
+      ],
+      "bearing": 76.3,
+      "bottom": 0,
+      "date": "2024-12-17",
+      "height": 9,
+      "id": "hilton-amsterdam",
+      "photo": "b_20241217_0841_Track56_Sphere_00099",
+      "what": "closed brick wall",
+      "width": 10
+    },
+    {
+      "at": [
+        4.882552,
+        52.363627
+      ],
+      "bearing": 15.4,
+      "bottom": 16.8,
+      "date": "2025-07-14",
+      "height": 4.8,
+      "id": "hirschgebouw",
+      "photo": "recording_2025-07-14_05-25-22_01992",
+      "what": "plain wall",
+      "width": 9.3
+    },
+    {
+      "at": [
+        4.882621,
+        52.363613
+      ],
+      "bearing": 34.9,
+      "bottom": 7,
+      "date": "2025-07-14",
+      "height": 9.5,
+      "id": "hirschgebouw",
+      "photo": "recording_2025-07-14_05-25-22_01993",
+      "what": "plain wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.933369,
+        52.353174
+      ],
+      "bearing": 271.2,
+      "bottom": 0,
+      "date": "2025-06-26",
+      "height": 20.8,
+      "id": "hofkerk",
+      "photo": "recording_2025-06-26_11-50-11_00784",
+      "what": "closed brick tower with a round relief",
+      "width": 9.5
+    },
+    {
+      "at": [
+        4.933366,
+        52.353065
+      ],
+      "bearing": 271.2,
+      "bottom": 5.3,
+      "date": "2025-06-26",
+      "height": 8,
+      "id": "hofkerk",
+      "photo": "recording_2025-06-26_12-24-02_00068",
+      "what": "plain wall",
+      "width": 14.8
+    },
+    {
+      "at": [
+        4.871872,
+        52.361608
+      ],
+      "bearing": 337.5,
+      "bottom": 0,
+      "date": "2025-07-31",
+      "height": 5.3,
+      "id": "hollandsche-manege",
+      "photo": "recording_2025-07-31_06-59-14_01644",
+      "what": "plain wall",
+      "width": 7.8
+    },
+    {
+      "at": [
+        4.877174,
+        52.36832
+      ],
+      "bearing": 247.2,
+      "bottom": 0,
+      "date": "2021-01-18",
+      "height": 20.8,
+      "id": "hoofdbureau-elandsgracht",
+      "photo": "TMX7316010203-001968_pano_0000_000059",
+      "what": "closed brick beside the balconies",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.877219,
+        52.368252
+      ],
+      "bearing": 247.2,
+      "bottom": 0,
+      "date": "2021-01-18",
+      "height": 20.8,
+      "id": "hoofdbureau-elandsgracht",
+      "photo": "TMX7316010203-001968_pano_0000_000060",
+      "what": "closed brick side of the tower",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.852881,
+        52.364439
+      ],
+      "bearing": 89.1,
+      "bottom": 3.3,
+      "date": "2025-09-25",
+      "height": 12.8,
+      "id": "hoofdweg-kramer",
+      "photo": "2025_09_25_07_44_15_00338",
+      "what": "plain wall",
+      "width": 5
+    },
+    {
+      "at": [
+        4.865621,
+        52.395693
+      ],
+      "bearing": 142.7,
+      "bottom": 9.5,
+      "date": "2019-04-16",
+      "height": 9.3,
+      "id": "houtveemloods",
+      "photo": "TMX7316010203-001129_pano_0002_000833",
+      "what": "plain cladding",
+      "width": 63.8
+    },
+    {
+      "at": [
+        4.864776,
+        52.397029
+      ],
+      "bearing": 322.7,
+      "bottom": 0,
+      "date": "2025-07-01",
+      "height": 5.8,
+      "id": "houtveemloods",
+      "photo": "recording_2025-07-01_12-40-51_00453",
+      "what": "plain wall",
+      "width": 19.5
+    },
+    {
+      "at": [
+        4.864565,
+        52.396929
+      ],
+      "bearing": 322.7,
+      "bottom": 0,
+      "date": "2025-07-01",
+      "height": 5.8,
+      "id": "houtveemloods",
+      "photo": "recording_2025-07-01_12-40-51_00504",
+      "what": "plain wall",
+      "width": 11.5
+    },
+    {
+      "at": [
+        4.895139,
+        52.384277
+      ],
+      "bearing": 182.9,
+      "bottom": 16.3,
+      "date": "2025-06-17",
+      "height": 17.3,
+      "id": "ijdock-wonen",
+      "photo": "recording_2025-06-17_09-10-34_01864",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.854346,
+        52.337094
+      ],
+      "bearing": 202.1,
+      "bottom": 18,
+      "date": "2025-09-30",
+      "height": 6.8,
+      "id": "ing-house",
+      "photo": "recording_2025-09-30_12-00-21_00763",
+      "what": "plain wall",
+      "width": 7.3
+    },
+    {
+      "at": [
+        4.90382,
+        52.367359
+      ],
+      "bearing": 324.8,
+      "bottom": 0,
+      "date": "2025-06-19",
+      "height": 6,
+      "id": "jewish-museum",
+      "photo": "recording_2025-06-19_03-28-47_03031",
+      "what": "plain wall",
+      "width": 8
+    },
+    {
+      "at": [
+        4.926668,
+        52.361782
+      ],
+      "bearing": 70.6,
+      "bottom": 6,
+      "date": "2025-09-26",
+      "height": 7.5,
+      "id": "jungle-swindenstraat",
+      "photo": "recording_2025-09-26_10-39-18_00231",
+      "what": "plain wall",
+      "width": 16.3
+    },
+    {
+      "at": [
+        4.872427,
+        52.3672
+      ],
+      "bearing": 246.3,
+      "bottom": 3.8,
+      "date": "2025-07-31",
+      "height": 10.5,
+      "id": "kinkerstraat-49-63",
+      "photo": "recording_2025-07-31_08-46-40_01601",
+      "what": "plain wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.828025,
+        52.388216
+      ],
+      "bearing": 90,
+      "bottom": 0,
+      "date": "2019-01-24",
+      "height": 8.8,
+      "id": "klimhal",
+      "photo": "TMX7316010203-001071_pano_0008_001040",
+      "what": "brown metal cladding",
+      "width": 25
+    },
+    {
+      "at": [
+        4.899068,
+        52.370871
+      ],
+      "bearing": 22.9,
+      "bottom": 4,
+      "date": "2025-07-03",
+      "height": 12.5,
+      "id": "kloveniersburgwal-39-45",
+      "photo": "recording_2025-07-03_03-29-47_03159",
+      "what": "plain wall",
+      "width": 7
+    },
+    {
+      "at": [
+        4.909098,
+        52.358765
+      ],
+      "bearing": 69.5,
+      "bottom": 5,
+      "date": "2025-06-19",
+      "height": 8.8,
+      "id": "kohnstammhuis",
+      "photo": "recording_2025-06-19_03-28-47_03453",
+      "what": "plain wall",
+      "width": 5
+    },
+    {
+      "at": [
+        4.878749,
+        52.366364
+      ],
+      "bearing": 334.8,
+      "bottom": 0,
+      "date": "2025-07-03",
+      "height": 9,
+      "id": "krakeling-passeerdersstraat",
+      "photo": "recording_2025-07-03_10-58-37_00171",
+      "what": "plain wall",
+      "width": 5
+    },
+    {
+      "at": [
+        4.946569,
+        52.365954
+      ],
+      "bearing": 88.1,
+      "bottom": 3.8,
+      "date": "2024-09-16",
+      "height": 34.8,
+      "id": "kramatplantsoen",
+      "photo": "recording_2024-09-16_07-18-19_01896",
+      "what": "white closed stair shaft",
+      "width": 6
+    },
+    {
+      "at": [
+        4.946467,
+        52.365623
+      ],
+      "bearing": 179.3,
+      "bottom": 4.5,
+      "date": "",
+      "height": 31.8,
+      "id": "kramatplantsoen",
+      "photo": "TMX7316010203-002778_pano_0002_000045",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.866971,
+        52.363677
+      ],
+      "bearing": 247.6,
+      "bottom": 4.5,
+      "date": "2025-07-31",
+      "height": 5,
+      "id": "lab111",
+      "photo": "recording_2025-07-31_10-03-10_00471",
+      "what": "plain wall",
+      "width": 11
+    },
+    {
+      "at": [
+        4.917725,
+        52.372456
+      ],
+      "bearing": 134.5,
+      "bottom": 0,
+      "date": "2025-01-30",
+      "height": 7.5,
+      "id": "marinekazerne-kattenburgerstraat",
+      "photo": "b_20250130_0915_Track06_Sphere_00235",
+      "what": "closed brick wall",
+      "width": 13
+    },
+    {
+      "at": [
+        4.915747,
+        52.371622
+      ],
+      "bearing": 152.6,
+      "bottom": 0,
+      "date": "2025-06-19",
+      "height": 7.5,
+      "id": "marinekazerne-kattenburgerstraat",
+      "photo": "recording_2025-06-19_07-14-50_02051",
+      "what": "plain wall",
+      "width": 8.3
+    },
+    {
+      "at": [
+        4.917725,
+        52.372591
+      ],
+      "bearing": 44.6,
+      "bottom": 2.5,
+      "date": "",
+      "height": 8,
+      "id": "marinekazerne-kattenburgerstraat",
+      "photo": "TMX7316010203-002049_pano_0000_000088",
+      "what": "plain wall",
+      "width": 12
+    },
+    {
+      "at": [
+        4.807629,
+        52.358421
+      ],
+      "bearing": 162.3,
+      "bottom": 0,
+      "date": "2022-04-21",
+      "height": 8.5,
+      "id": "meervaart",
+      "photo": "TMX7316010203-002529_pano_0000_000354",
+      "what": "closed dark brick wall",
+      "width": 13
+    },
+    {
+      "at": [
+        4.850659,
+        52.368828
+      ],
+      "bearing": 74.2,
+      "bottom": 17.3,
+      "date": "",
+      "height": 12.3,
+      "id": "mercatorplein-zuidtoren",
+      "photo": "2025_09_25_09_30_15_00277",
+      "what": "plain wall",
+      "width": 4.8
+    },
+    {
+      "at": [
+        4.854647,
+        52.369714
+      ],
+      "bearing": 256.1,
+      "bottom": 0,
+      "date": "",
+      "height": 15,
+      "id": "midwest",
+      "photo": "TMX7316010203-001041_pano_0002_000580",
+      "what": "plain wall",
+      "width": 6.3
+    },
+    {
+      "at": [
+        4.854687,
+        52.369629
+      ],
+      "bearing": 243.9,
+      "bottom": 0,
+      "date": "",
+      "height": 15,
+      "id": "midwest",
+      "photo": "TMX7316010203-001041_pano_0002_000580",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.87073,
+        52.399089
+      ],
+      "bearing": 251.4,
+      "bottom": 0,
+      "date": "2025-09-29",
+      "height": 22.8,
+      "id": "moermanskkade-241b",
+      "photo": "2025_09_29_07_54_42_00560",
+      "what": "dark metal cladding",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.870663,
+        52.399212
+      ],
+      "bearing": 251.4,
+      "bottom": 0,
+      "date": "2022-04-08",
+      "height": 22.8,
+      "id": "moermanskkade-241b",
+      "photo": "TMX7316010203-002498_pano_0002_000243",
+      "what": "plain dark cladding",
+      "width": 6
+    },
+    {
+      "at": [
+        4.870623,
+        52.399283
+      ],
+      "bearing": 251.4,
+      "bottom": 0,
+      "date": "",
+      "height": 22.8,
+      "id": "moermanskkade-241b",
+      "photo": "2025_09_29_07_54_42_00556",
+      "what": "plain wall",
+      "width": 6
+    },
+    {
+      "at": [
+        4.912997,
+        52.377863
+      ],
+      "bearing": 106.3,
+      "bottom": 12,
+      "date": "2025-06-16",
+      "height": 8,
+      "id": "muziekgebouw-bimhuis",
+      "photo": "recording_2025-06-16_09-52-43_02253",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.877346,
+        52.382537
+      ],
+      "bearing": 223.9,
+      "bottom": 5,
+      "date": "2025-06-18",
+      "height": 7.5,
+      "id": "nassaukerk",
+      "photo": "recording_2025-06-18_07-44-47_01979",
+      "what": "plain wall",
+      "width": 6.8
+    },
+    {
+      "at": [
+        4.895226,
+        52.401152
+      ],
+      "bearing": 218,
+      "bottom": 10.5,
+      "date": "2025-09-22",
+      "height": 4.5,
+      "id": "ndsm-warehouse-complex",
+      "photo": "recording_2025-09-22_07-53-54_00149",
+      "what": "plain wall",
+      "width": 20.3
+    },
+    {
+      "at": [
+        4.892259,
+        52.400326
+      ],
+      "bearing": 102.2,
+      "bottom": 0,
+      "date": "2025-09-16",
+      "height": 5.3,
+      "id": "nieuw-dakota",
+      "photo": "recording_2025-09-16_08-55-04_00109",
+      "what": "plain wall",
+      "width": 8.5
+    },
+    {
+      "at": [
+        4.892101,
+        52.400245
+      ],
+      "bearing": 282.2,
+      "bottom": 0,
+      "date": "2025-09-16",
+      "height": 5.8,
+      "id": "nieuw-dakota",
+      "photo": "recording_2025-09-16_08-34-03_00130",
+      "what": "plain wall",
+      "width": 7.3
+    },
+    {
+      "at": [
+        4.909678,
+        52.369438
+      ],
+      "bearing": 223.1,
+      "bottom": 2.8,
+      "date": "2025-06-19",
+      "height": 10.5,
+      "id": "nieuwe-herengracht-181-235",
+      "photo": "recording_2025-06-19_04-38-42_01091",
+      "what": "plain wall",
+      "width": 6.3
+    },
+    {
+      "at": [
+        4.918406,
+        52.398317
+      ],
+      "bearing": 354.5,
+      "bottom": 0,
+      "date": "2024-10-22",
+      "height": 5,
+      "id": "noorderparkbad",
+      "photo": "recording_2024-10-22_11-23-02_01912",
+      "what": "closed wall with the name on it",
+      "width": 40.8
+    },
+    {
+      "at": [
+        4.876076,
+        52.332758
+      ],
+      "bearing": 0.8,
+      "bottom": 3,
+      "date": "",
+      "height": 5.3,
+      "id": "oba-buitenveldert",
+      "photo": "TMX7316010203-000257_pano_0000_003860",
+      "what": "plain wall",
+      "width": 16
+    },
+    {
+      "at": [
+        4.996339,
+        52.356252
+      ],
+      "bearing": 221.3,
+      "bottom": 0,
+      "date": "2025-09-25",
+      "height": 18.5,
+      "id": "oba-ijburg",
+      "photo": "recording_2025-09-25_11-53-27_01424",
+      "what": "plain wall",
+      "width": 4.8
+    },
+    {
+      "at": [
+        4.908143,
+        52.375695
+      ],
+      "bearing": 175.1,
+      "bottom": 1,
+      "date": "2025-06-17",
+      "height": 29.8,
+      "id": "oba-oosterdok",
+      "photo": "recording_2025-06-17_09-10-34_00656",
+      "what": "closed stone wall of the library",
+      "width": 8.8
+    },
+    {
+      "at": [
+        4.908077,
+        52.375712
+      ],
+      "bearing": 265.1,
+      "bottom": 0.8,
+      "date": "2025-06-17",
+      "height": 30.8,
+      "id": "oba-oosterdok",
+      "photo": "recording_2025-06-17_09-10-34_00731",
+      "what": "plain wall",
+      "width": 5
+    },
+    {
+      "at": [
+        4.820226,
+        52.379428
+      ],
+      "bearing": 14.9,
+      "bottom": 0,
+      "date": "2024-09-19",
+      "height": 19,
+      "id": "oba-slotermeer",
+      "photo": "b_20240919_1314_Track09_Sphere_00083",
+      "what": "plain brick end wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.875158,
+        52.355916
+      ],
+      "bearing": 67.6,
+      "bottom": 0,
+      "date": "2025-07-30",
+      "height": 9.3,
+      "id": "obrechtkerk",
+      "photo": "recording_2025-07-30_11-08-35_01181",
+      "what": "plain brick under the high windows",
+      "width": 24
+    },
+    {
+      "at": [
+        4.855165,
+        52.343909
+      ],
+      "bearing": 77.9,
+      "bottom": 6.5,
+      "date": "2024-11-05",
+      "height": 5.8,
+      "id": "olympisch-stadion",
+      "photo": "b_20241105_0934_Track07_Sphere_00092",
+      "what": "brick outer wall of the stadium between the entrances and the roof",
+      "width": 34
+    },
+    {
+      "at": [
+        4.854364,
+        52.342411
+      ],
+      "bearing": 167.3,
+      "bottom": 7.8,
+      "date": "2024-11-05",
+      "height": 4.5,
+      "id": "olympisch-stadion",
+      "photo": "b_20241105_0934_Track07_Sphere_00047",
+      "what": "brick above the row of windows",
+      "width": 33.3
+    },
+    {
+      "at": [
+        4.85353,
+        52.3426
+      ],
+      "bearing": 235.7,
+      "bottom": 5.8,
+      "date": "2025-07-29",
+      "height": 5.3,
+      "id": "olympisch-stadion",
+      "photo": "recording_2025-07-29_13-17-11_02120",
+      "what": "brick above the row of windows",
+      "width": 23.8
+    },
+    {
+      "at": [
+        4.853004,
+        52.344174
+      ],
+      "bearing": 316,
+      "bottom": 5.8,
+      "date": "2025-07-29",
+      "height": 6.5,
+      "id": "olympisch-stadion",
+      "photo": "recording_2025-07-29_13-17-11_02076",
+      "what": "brick above the row of windows",
+      "width": 18.8
+    },
+    {
+      "at": [
+        4.85498,
+        52.344182
+      ],
+      "bearing": 55.5,
+      "bottom": 7.8,
+      "date": "2024-11-05",
+      "height": 4.5,
+      "id": "olympisch-stadion",
+      "photo": "b_20241105_0934_Track07_Sphere_00100",
+      "what": "plain brick",
+      "width": 17.5
+    },
+    {
+      "at": [
+        4.919062,
+        52.369889
+      ],
+      "bearing": 225,
+      "bottom": 4,
+      "date": "2025-06-19",
+      "height": 11,
+      "id": "oosterkerk",
+      "photo": "recording_2025-06-19_07-14-50_01572",
+      "what": "plain wall",
+      "width": 6
+    },
+    {
+      "at": [
+        4.919146,
+        52.369839
+      ],
+      "bearing": 225,
+      "bottom": 4,
+      "date": "2025-06-19",
+      "height": 11,
+      "id": "oosterkerk",
+      "photo": "recording_2025-06-19_07-14-50_01571",
+      "what": "plain wall",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.875416,
+        52.394923
+      ],
+      "bearing": 207,
+      "bottom": 3.8,
+      "date": "2025-09-29",
+      "height": 6.3,
+      "id": "ordinary-0363100012078289",
+      "photo": "2025_09_29_07_54_42_00193",
+      "what": "steel cladding with sign boards",
+      "width": 18.3
+    },
+    {
+      "at": [
+        4.876219,
+        52.395625
+      ],
+      "bearing": 27,
+      "bottom": 0,
+      "date": "2019-11-06",
+      "height": 7.8,
+      "id": "ordinary-0363100012078289",
+      "photo": "TMX7316060226-000463_pano_0000_003330",
+      "what": "plain wall",
+      "width": 26.3
+    },
+    {
+      "at": [
+        4.9195,
+        52.404662
+      ],
+      "bearing": 77.9,
+      "bottom": 3,
+      "date": "2025-06-30",
+      "height": 25.8,
+      "id": "ordinary-0363100012094223",
+      "photo": "recording_2025-06-30_07-34-08_01922",
+      "what": "plain yellow brick strip beside the windows",
+      "width": 6.5
+    },
+    {
+      "at": [
+        4.869684,
+        52.395652
+      ],
+      "bearing": 322.8,
+      "bottom": 0,
+      "date": "2025-09-29",
+      "height": 8.8,
+      "id": "ordinary-0363100012099348",
+      "photo": "2025_09_29_07_54_42_00791",
+      "what": "plain metal cladding",
+      "width": 75
+    },
+    {
+      "at": [
+        4.846637,
+        52.377774
+      ],
+      "bearing": 342.1,
+      "bottom": 3.3,
+      "date": "2024-09-18",
+      "height": 23.5,
+      "id": "ordinary-0363100012111255",
+      "photo": "b_20240918_0854_Track07_Sphere_00167",
+      "what": "plain brick stair tower",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.900128,
+        52.394895
+      ],
+      "bearing": 212.7,
+      "bottom": 2.3,
+      "date": "2025-06-30",
+      "height": 5.5,
+      "id": "ordinary-0363100012114605",
+      "photo": "recording_2025-06-30_11-38-09_02422",
+      "what": "plain wall",
+      "width": 37
+    },
+    {
+      "at": [
+        4.929907,
+        52.358142
+      ],
+      "bearing": 71.1,
+      "bottom": 0,
+      "date": "2024-09-16",
+      "height": 20.3,
+      "id": "ordinary-0363100012134667",
+      "photo": "recording_2024-09-16_10-54-06_02900",
+      "what": "closed timber side",
+      "width": 13.5
+    },
+    {
+      "at": [
+        4.902014,
+        52.339796
+      ],
+      "bearing": 274.7,
+      "bottom": 0,
+      "date": "2022-03-23",
+      "height": 4.5,
+      "id": "ordinary-0363100012142138",
+      "photo": "TMX7316010203-002473_pano_0002_000525",
+      "what": "open car passage behind a fence, no windows",
+      "width": 12
+    },
+    {
+      "at": [
+        4.957873,
+        52.313932
+      ],
+      "bearing": 151.1,
+      "bottom": 0,
+      "date": "2024-09-13",
+      "height": 7.8,
+      "id": "ordinary-0363100012143903",
+      "photo": "recording_2024-09-13_10-26-45_00496",
+      "what": "closed white stone wall",
+      "width": 41.8
+    },
+    {
+      "at": [
+        4.957504,
+        52.313951
+      ],
+      "bearing": 241.1,
+      "bottom": 0,
+      "date": "2025-09-01",
+      "height": 7.8,
+      "id": "ordinary-0363100012143903",
+      "photo": "recording_2025-09-01_11-37-05_02373",
+      "what": "white steel panels",
+      "width": 28
+    },
+    {
+      "at": [
+        4.923497,
+        52.372575
+      ],
+      "bearing": 44.9,
+      "bottom": 0,
+      "date": "2025-06-19",
+      "height": 14,
+      "id": "ordinary-0363100012170653",
+      "photo": "recording_2025-06-19_07-14-50_01054",
+      "what": "plain wall",
+      "width": 7.8
+    },
+    {
+      "at": [
+        4.905571,
+        52.364901
+      ],
+      "bearing": 73.3,
+      "bottom": 3.5,
+      "date": "2025-06-19",
+      "height": 16.8,
+      "id": "ordinary-0363100012181841",
+      "photo": "recording_2025-06-19_03-28-47_02780",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.864446,
+        52.37917
+      ],
+      "bearing": 40.9,
+      "bottom": 0,
+      "date": "",
+      "height": 5.8,
+      "id": "ordinary-0363100012201629",
+      "photo": "TMX7316010203-002552_pano_0002_000493",
+      "what": "plain wall",
+      "width": 25.5
+    },
+    {
+      "at": [
+        4.864158,
+        52.379143
+      ],
+      "bearing": 310.8,
+      "bottom": 0,
+      "date": "",
+      "height": 5.8,
+      "id": "ordinary-0363100012201629",
+      "photo": "TMX7316010203-002552_pano_0002_000484",
+      "what": "plain wall",
+      "width": 30.3
+    },
+    {
+      "at": [
+        4.899341,
+        52.391318
+      ],
+      "bearing": 349.3,
+      "bottom": 0,
+      "date": "",
+      "height": 7,
+      "id": "ordinary-0363100012201637",
+      "photo": "TMX7316010203-002894_pano_0009_000016",
+      "what": "plain wall",
+      "width": 32.8
+    },
+    {
+      "at": [
+        4.92345,
+        52.384003
+      ],
+      "bearing": 349.4,
+      "bottom": 0,
+      "date": "2025-09-04",
+      "height": 6,
+      "id": "ordinary-0363100012202176",
+      "photo": "recording_2025-09-04_07-46-10_00414",
+      "what": "plain blue steel panels below the window strip",
+      "width": 59
+    },
+    {
+      "at": [
+        4.865876,
+        52.377032
+      ],
+      "bearing": 257.6,
+      "bottom": 0,
+      "date": "",
+      "height": 5,
+      "id": "ordinary-0363100012202276",
+      "photo": "TMX7316010203-001893_pano_0001_000660",
+      "what": "plain wall",
+      "width": 32.8
+    },
+    {
+      "at": [
+        4.865983,
+        52.380572
+      ],
+      "bearing": 77.5,
+      "bottom": 0,
+      "date": "2022-04-29",
+      "height": 9,
+      "id": "ordinary-0363100012202277",
+      "photo": "TMX7316010203-002552_pano_0002_000863",
+      "what": "plain corrugated cladding with green posts",
+      "width": 36.3
+    },
+    {
+      "at": [
+        4.864973,
+        52.379473
+      ],
+      "bearing": 257.5,
+      "bottom": 5.8,
+      "date": "2022-04-29",
+      "height": 5.8,
+      "id": "ordinary-0363100012202277",
+      "photo": "TMX7316010203-002552_pano_0002_000521",
+      "what": "plain wall",
+      "width": 34
+    },
+    {
+      "at": [
+        4.868469,
+        52.377333
+      ],
+      "bearing": 204.5,
+      "bottom": 0,
+      "date": "",
+      "height": 7.3,
+      "id": "ordinary-0363100012202381",
+      "photo": "TMX7316010203-002552_pano_0002_000050",
+      "what": "plain wall",
+      "width": 7.5
+    },
+    {
+      "at": [
+        4.903889,
+        52.390424
+      ],
+      "bearing": 73.8,
+      "bottom": 0,
+      "date": "2025-06-30",
+      "height": 5.3,
+      "id": "ordinary-0363100012209785",
+      "photo": "recording_2025-06-30_12-53-56_00262",
+      "what": "plain wall",
+      "width": 9.3
+    },
+    {
+      "at": [
+        4.871656,
+        52.364799
+      ],
+      "bearing": 67.2,
+      "bottom": 0,
+      "date": "",
+      "height": 11,
+      "id": "ordinary-0363100012233657",
+      "photo": "TMX7316010203-002551_pano_0000_000293",
+      "what": "plain wall",
+      "width": 4.8
+    },
+    {
+      "at": [
+        4.877552,
+        52.395338
+      ],
+      "bearing": 50.7,
+      "bottom": 0,
+      "date": "2025-09-29",
+      "height": 15.5,
+      "id": "ordinary-0363100012238475",
+      "photo": "2025_09_29_07_54_42_00152",
+      "what": "plain brick end wall",
+      "width": 9.5
+    },
+    {
+      "at": [
+        4.876832,
+        52.394989
+      ],
+      "bearing": 230.7,
+      "bottom": 0,
+      "date": "2025-09-29",
+      "height": 15.8,
+      "id": "ordinary-0363100012238475",
+      "photo": "2025_09_29_07_54_42_00172",
+      "what": "plain brick end wall",
+      "width": 12.3
+    },
+    {
+      "at": [
+        4.94817,
+        52.351601
+      ],
+      "bearing": 135.9,
+      "bottom": 0,
+      "date": "",
+      "height": 13,
+      "id": "ordinary-0363100012251618",
+      "photo": "TMX7316010203-001082_pano_0000_000068",
+      "what": "plain wall",
+      "width": 7.3
+    },
+    {
+      "at": [
+        4.948259,
+        52.351654
+      ],
+      "bearing": 135.9,
+      "bottom": 0,
+      "date": "",
+      "height": 13,
+      "id": "ordinary-0363100012251618",
+      "photo": "TMX7316010203-001082_pano_0000_000070",
+      "what": "plain wall",
+      "width": 7
+    },
+    {
+      "at": [
+        4.83932,
+        52.347296
+      ],
+      "bearing": 89.8,
+      "bottom": 6.5,
+      "date": "2025-08-01",
+      "height": 21.3,
+      "id": "ordinary-0363100012253645",
+      "photo": "recording_2025-08-01_09-00-55_01367",
+      "what": "brick corner pier",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.971822,
+        52.369261
+      ],
+      "bearing": 41.3,
+      "bottom": 7.3,
+      "date": "2025-09-25",
+      "height": 5.3,
+      "id": "ordinary-0363100012253728",
+      "photo": "recording_2025-09-25_10-58-58_00003",
+      "what": "plain wall",
+      "width": 9.8
+    },
+    {
+      "at": [
+        4.893028,
+        52.368619
+      ],
+      "bearing": 254.8,
+      "bottom": 13.3,
+      "date": "2025-07-03",
+      "height": 5,
+      "id": "oude-turfmarkt-139",
+      "photo": "recording_2025-07-03_03-29-47_03334",
+      "what": "plain wall",
+      "width": 12.3
+    },
+    {
+      "at": [
+        4.921111,
+        52.376894
+      ],
+      "bearing": 196.2,
+      "bottom": 0,
+      "date": "",
+      "height": 6,
+      "id": "pakhuis-afrika",
+      "photo": "TMX7316010203-001195_pano_0000_003235",
+      "what": "plain wall",
+      "width": 7.3
+    },
+    {
+      "at": [
+        4.921802,
+        52.376771
+      ],
+      "bearing": 195.7,
+      "bottom": 5.3,
+      "date": "2025-06-16",
+      "height": 14.3,
+      "id": "pakhuis-de-zwijger",
+      "photo": "recording_2025-06-16_10-53-53_00339",
+      "what": "plain wall",
+      "width": 4.8
+    },
+    {
+      "at": [
+        4.891733,
+        52.372899
+      ],
+      "bearing": 91.5,
+      "bottom": 12.5,
+      "date": "2025-06-16",
+      "height": 5.3,
+      "id": "palace-on-the-dam",
+      "photo": "recording_2025-06-16_06-42-40_02308",
+      "what": "pilaster capitals and frieze between two rows of windows",
+      "width": 27.8
+    },
+    {
+      "at": [
+        4.891817,
+        52.373142
+      ],
+      "bearing": 91.5,
+      "bottom": 12.5,
+      "date": "2025-06-16",
+      "height": 5.3,
+      "id": "palace-on-the-dam",
+      "photo": "recording_2025-06-16_06-42-40_02313",
+      "what": "pilaster capitals and frieze above the small windows",
+      "width": 25
+    },
+    {
+      "at": [
+        4.890937,
+        52.373396
+      ],
+      "bearing": 271.5,
+      "bottom": 12.5,
+      "date": "2025-01-08",
+      "height": 5.3,
+      "id": "palace-on-the-dam",
+      "photo": "b_20250108_1349_Track19_Sphere_00214",
+      "what": "pilaster capitals and frieze above the small windows",
+      "width": 26.8
+    },
+    {
+      "at": [
+        4.891552,
+        52.372781
+      ],
+      "bearing": 181.5,
+      "bottom": 12.5,
+      "date": "2025-06-16",
+      "height": 5.3,
+      "id": "palace-on-the-dam",
+      "photo": "recording_2025-06-16_06-42-40_02362",
+      "what": "plain wall",
+      "width": 25.5
+    },
+    {
+      "at": [
+        4.890899,
+        52.372844
+      ],
+      "bearing": 271.5,
+      "bottom": 12.5,
+      "date": "2025-06-16",
+      "height": 5.3,
+      "id": "palace-on-the-dam",
+      "photo": "recording_2025-06-16_06-42-40_02378",
+      "what": "plain wall",
+      "width": 12.8
+    },
+    {
+      "at": [
+        4.882928,
+        52.365741
+      ],
+      "bearing": 47.4,
+      "bottom": 0,
+      "date": "2025-06-16",
+      "height": 18.8,
+      "id": "paleis-van-justitie",
+      "photo": "recording_2025-06-16_04-42-37_02412",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.934627,
+        52.369938
+      ],
+      "bearing": 269.5,
+      "bottom": 4,
+      "date": "2025-06-16",
+      "height": 15.3,
+      "id": "panamalaan-10",
+      "photo": "recording_2025-06-16_08-26-12_01210",
+      "what": "plain wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.893332,
+        52.3991
+      ],
+      "bearing": 101.5,
+      "bottom": 0.3,
+      "date": "2024-12-12",
+      "height": 5.3,
+      "id": "pllek",
+      "photo": "recording_2024-12-12_11-48-16_02141",
+      "what": "plain wall",
+      "width": 7.8
+    },
+    {
+      "at": [
+        4.927521,
+        52.357498
+      ],
+      "bearing": 70.8,
+      "bottom": 0,
+      "date": "2025-09-26",
+      "height": 5.5,
+      "id": "politie-oost-watergraafsmeer",
+      "photo": "recording_2025-09-26_11-02-15_00466",
+      "what": "plain wall",
+      "width": 13
+    },
+    {
+      "at": [
+        4.909855,
+        52.371727
+      ],
+      "bearing": 119.4,
+      "bottom": 15.3,
+      "date": "",
+      "height": 4.5,
+      "id": "prins-hendrikkade-171-175",
+      "photo": "b_20250108_1041_Track15_Sphere_00007",
+      "what": "plain wall",
+      "width": 11.5
+    },
+    {
+      "at": [
+        4.910323,
+        52.371542
+      ],
+      "bearing": 125.8,
+      "bottom": 0,
+      "date": "2025-06-17",
+      "height": 7.3,
+      "id": "prins-hendrikkade-176",
+      "photo": "recording_2025-06-17_08-04-10_03421",
+      "what": "closed brick side of the corner house",
+      "width": 14.8
+    },
+    {
+      "at": [
+        4.888154,
+        52.362915
+      ],
+      "bearing": 119.1,
+      "bottom": 6,
+      "date": "2025-06-16",
+      "height": 8.8,
+      "id": "prinsengracht-791-807",
+      "photo": "recording_2025-06-16_06-42-40_00250",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.93039,
+        52.357861
+      ],
+      "bearing": 340.9,
+      "bottom": 2.5,
+      "date": "2024-09-16",
+      "height": 4.8,
+      "id": "q-factory",
+      "photo": "recording_2024-09-16_10-54-06_02900",
+      "what": "plain wall",
+      "width": 62.5
+    },
+    {
+      "at": [
+        4.905621,
+        52.366127
+      ],
+      "bearing": 277.6,
+      "bottom": 6.3,
+      "date": "2025-06-19",
+      "height": 12.5,
+      "id": "reinwardt-academie",
+      "photo": "recording_2025-06-19_03-28-47_02973",
+      "what": "plain wall",
+      "width": 5
+    },
+    {
+      "at": [
+        4.917793,
+        52.348546
+      ],
+      "bearing": 144.3,
+      "bottom": 5.8,
+      "date": "2025-06-20",
+      "height": 10.3,
+      "id": "renaultgebouw",
+      "photo": "recording_2025-06-20_12-01-53_01282",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.916743,
+        52.349239
+      ],
+      "bearing": 324.3,
+      "bottom": 5.8,
+      "date": "2025-06-20",
+      "height": 10.3,
+      "id": "renaultgebouw",
+      "photo": "recording_2025-06-20_12-01-53_01195",
+      "what": "plain wall",
+      "width": 7
+    },
+    {
+      "at": [
+        4.907809,
+        52.396901
+      ],
+      "bearing": 122.6,
+      "bottom": 1.5,
+      "date": "2025-09-16",
+      "height": 18.3,
+      "id": "republica",
+      "photo": "recording_2025-09-16_07-34-18_00548",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.918775,
+        52.362678
+      ],
+      "bearing": 93.5,
+      "bottom": 0,
+      "date": "",
+      "height": 12,
+      "id": "rijksakademie",
+      "photo": "TMX7316010203-001984_pano_0000_000245",
+      "what": "plain wall",
+      "width": 9.5
+    },
+    {
+      "at": [
+        4.874785,
+        52.374089
+      ],
+      "bearing": 21.2,
+      "bottom": 7.8,
+      "date": "2025-06-17",
+      "height": 8.5,
+      "id": "sameplace",
+      "photo": "recording_2025-06-17_11-17-15_01488",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.858303,
+        52.350196
+      ],
+      "bearing": 156.3,
+      "bottom": 0,
+      "date": "2025-07-15",
+      "height": 4.5,
+      "id": "sint-agneskerk",
+      "photo": "recording_2025-07-15_08-32-06_01020",
+      "what": "closed brick church base",
+      "width": 21
+    },
+    {
+      "at": [
+        4.857754,
+        52.35005
+      ],
+      "bearing": 156.3,
+      "bottom": 8,
+      "date": "2025-07-15",
+      "height": 18.8,
+      "id": "sint-agneskerk",
+      "photo": "recording_2025-07-15_13-02-15_01125",
+      "what": "brick tower with slit windows",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.857701,
+        52.350067
+      ],
+      "bearing": 246.2,
+      "bottom": 8,
+      "date": "2025-07-29",
+      "height": 18.8,
+      "id": "sint-agneskerk",
+      "photo": "recording_2025-07-29_13-17-11_00702",
+      "what": "brick tower with slit windows",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.877366,
+        52.341474
+      ],
+      "bearing": 264.6,
+      "bottom": 0,
+      "date": "2025-07-29",
+      "height": 8.3,
+      "id": "sint-nicolaaslyceum",
+      "photo": "recording_2025-07-29_10-56-07_00423",
+      "what": "dark stone panels",
+      "width": 10.3
+    },
+    {
+      "at": [
+        4.875699,
+        52.37288
+      ],
+      "bearing": 190.5,
+      "bottom": 3.3,
+      "date": "",
+      "height": 8.8,
+      "id": "soundgarden",
+      "photo": "TMX7316010203-002619_pano_0032_000006",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.867091,
+        52.343299
+      ],
+      "bearing": 66.4,
+      "bottom": 3,
+      "date": "2024-09-02",
+      "height": 8,
+      "id": "spinoza-lyceum",
+      "photo": "recording_2024-09-02_09-15-33_00785",
+      "what": "plain wall",
+      "width": 11.8
+    },
+    {
+      "at": [
+        4.867022,
+        52.343395
+      ],
+      "bearing": 66.4,
+      "bottom": 3,
+      "date": "",
+      "height": 8,
+      "id": "spinoza-lyceum",
+      "photo": "TMX7316060226-000013_pano_0001_000188",
+      "what": "plain wall",
+      "width": 8
+    },
+    {
+      "at": [
+        4.92607,
+        52.336029
+      ],
+      "bearing": 62,
+      "bottom": 8.5,
+      "date": "2025-06-26",
+      "height": 5,
+      "id": "spinoza20first",
+      "photo": "recording_2025-06-26_09-25-50_03435",
+      "what": "plain wall",
+      "width": 17.3
+    },
+    {
+      "at": [
+        4.928779,
+        52.356175
+      ],
+      "bearing": 251.4,
+      "bottom": 3,
+      "date": "",
+      "height": 4.5,
+      "id": "sportfondsenbad-oost",
+      "photo": "TMX7316010203-002416_pano_0020_000092",
+      "what": "plain wall",
+      "width": 12
+    },
+    {
+      "at": [
+        4.928942,
+        52.356152
+      ],
+      "bearing": 161.4,
+      "bottom": 12,
+      "date": "2025-09-30",
+      "height": 5.3,
+      "id": "sportfondsenbad-oost",
+      "photo": "recording_2025-09-30_08-33-50_00961",
+      "what": "plain wall",
+      "width": 8.5
+    },
+    {
+      "at": [
+        4.845395,
+        52.371738
+      ],
+      "bearing": 268.2,
+      "bottom": 0,
+      "date": "2025-09-25",
+      "height": 9,
+      "id": "sportplaza-mercator",
+      "photo": "2025_09_25_08_37_35_00238",
+      "what": "green planted wall without windows",
+      "width": 17
+    },
+    {
+      "at": [
+        4.845441,
+        52.371816
+      ],
+      "bearing": 358,
+      "bottom": 0,
+      "date": "2025-06-16",
+      "height": 12.8,
+      "id": "sportplaza-mercator",
+      "photo": "recording_2025-06-16_03-37-16_00018",
+      "what": "closed green wall",
+      "width": 7.3
+    },
+    {
+      "at": [
+        4.889547,
+        52.383149
+      ],
+      "bearing": 184.7,
+      "bottom": 0,
+      "date": "2025-06-17",
+      "height": 15.3,
+      "id": "squash-city",
+      "photo": "recording_2025-06-17_10-48-55_01023",
+      "what": "plain wall",
+      "width": 35
+    },
+    {
+      "at": [
+        4.889852,
+        52.383368
+      ],
+      "bearing": 95.3,
+      "bottom": 0,
+      "date": "2025-06-17",
+      "height": 8,
+      "id": "squash-city",
+      "photo": "recording_2025-06-17_10-48-55_01012",
+      "what": "plain wall",
+      "width": 15.8
+    },
+    {
+      "at": [
+        4.879007,
+        52.358076
+      ],
+      "bearing": 336.7,
+      "bottom": 5.5,
+      "date": "2025-07-30",
+      "height": 10,
+      "id": "stedelijk-museum",
+      "photo": "recording_2025-07-30_09-59-09_01536",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.878962,
+        52.358008
+      ],
+      "bearing": 246.7,
+      "bottom": 5.5,
+      "date": "2025-07-30",
+      "height": 10,
+      "id": "stedelijk-museum",
+      "photo": "recording_2025-07-30_09-59-09_01104",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.894883,
+        52.40274
+      ],
+      "bearing": 37.5,
+      "bottom": 0,
+      "date": "2021-01-21",
+      "height": 13.5,
+      "id": "straat-museum",
+      "photo": "TMX7316010203-001970_pano_0000_000123",
+      "what": "brick wall behind the harbour shed",
+      "width": 56.5
+    },
+    {
+      "at": [
+        4.894003,
+        52.402462
+      ],
+      "bearing": 307.8,
+      "bottom": 6.8,
+      "date": "2024-10-23",
+      "height": 15.8,
+      "id": "straat-museum",
+      "photo": "recording_2024-10-23_08-22-02_00051",
+      "what": "closed brick with a mural",
+      "width": 16.3
+    },
+    {
+      "at": [
+        4.894156,
+        52.402583
+      ],
+      "bearing": 307.8,
+      "bottom": 7,
+      "date": "2025-09-16",
+      "height": 15.5,
+      "id": "straat-museum",
+      "photo": "recording_2025-09-16_08-34-03_00068",
+      "what": "closed brick above the windows",
+      "width": 17.3
+    },
+    {
+      "at": [
+        4.893683,
+        52.402209
+      ],
+      "bearing": 307.8,
+      "bottom": 7,
+      "date": "2025-09-16",
+      "height": 15.5,
+      "id": "straat-museum",
+      "photo": "recording_2025-09-16_08-34-03_00078",
+      "what": "closed brick above the windows",
+      "width": 17.3
+    },
+    {
+      "at": [
+        4.893545,
+        52.402099
+      ],
+      "bearing": 307.8,
+      "bottom": 6.8,
+      "date": "2025-09-16",
+      "height": 15.8,
+      "id": "straat-museum",
+      "photo": "recording_2025-09-16_08-34-03_00082",
+      "what": "plain wall",
+      "width": 12.8
+    },
+    {
+      "at": [
+        4.890014,
+        52.373082
+      ],
+      "bearing": 5.1,
+      "bottom": 19,
+      "date": "",
+      "height": 6.5,
+      "id": "telefooncentrale-spuistraat",
+      "photo": "b_20241216_0911_Track30_Sphere_00080",
+      "what": "plain wall",
+      "width": 12.3
+    },
+    {
+      "at": [
+        4.889729,
+        52.372904
+      ],
+      "bearing": 277.4,
+      "bottom": 20.3,
+      "date": "2025-06-16",
+      "height": 5,
+      "id": "telefooncentrale-spuistraat",
+      "photo": "recording_2025-06-16_04-42-37_01256",
+      "what": "plain wall",
+      "width": 28.5
+    },
+    {
+      "at": [
+        4.891009,
+        52.371375
+      ],
+      "bearing": 161.8,
+      "bottom": 31.3,
+      "date": "2025-06-30",
+      "height": 15.8,
+      "id": "telegraaf-gebouw",
+      "photo": "recording_2025-06-30_05-16-46_00811",
+      "what": "plain wall",
+      "width": 6.3
+    },
+    {
+      "at": [
+        4.861144,
+        52.348998
+      ],
+      "bearing": 304.3,
+      "bottom": 13,
+      "date": "2025-07-29",
+      "height": 4.5,
+      "id": "theseusstraat-gratama-noord",
+      "photo": "recording_2025-07-29_13-17-11_00006",
+      "what": "plain wall",
+      "width": 17
+    },
+    {
+      "at": [
+        4.862226,
+        52.348578
+      ],
+      "bearing": 124,
+      "bottom": 13,
+      "date": "2025-07-29",
+      "height": 4.5,
+      "id": "theseusstraat-gratama-zuid",
+      "photo": "recording_2025-07-29_13-17-11_00030",
+      "what": "plain wall",
+      "width": 17
+    },
+    {
+      "at": [
+        4.922844,
+        52.36264
+      ],
+      "bearing": 61.1,
+      "bottom": 7,
+      "date": "2020-04-24",
+      "height": 7,
+      "id": "tropenmuseum",
+      "photo": "TMX7316010203-001674_pano_0000_003626",
+      "what": "stone relief",
+      "width": 13
+    },
+    {
+      "at": [
+        4.894422,
+        52.365991
+      ],
+      "bearing": 192.3,
+      "bottom": 0,
+      "date": "2025-06-19",
+      "height": 5.3,
+      "id": "tuschinski",
+      "photo": "recording_2025-06-19_03-28-47_01698",
+      "what": "plain wall",
+      "width": 12.8
+    },
+    {
+      "at": [
+        4.880659,
+        52.358561
+      ],
+      "bearing": 327.5,
+      "bottom": 0,
+      "date": "2025-07-30",
+      "height": 15,
+      "id": "van-gogh-museum",
+      "photo": "recording_2025-07-30_09-59-09_01561",
+      "what": "plain wall",
+      "width": 7
+    },
+    {
+      "at": [
+        4.881144,
+        52.358601
+      ],
+      "bearing": 57.7,
+      "bottom": 10.3,
+      "date": "2025-07-30",
+      "height": 4.8,
+      "id": "van-gogh-museum",
+      "photo": "recording_2025-07-30_09-59-09_01571",
+      "what": "plain wall",
+      "width": 27.3
+    },
+    {
+      "at": [
+        4.859211,
+        52.38115
+      ],
+      "bearing": 43.8,
+      "bottom": 0,
+      "date": "2025-06-17",
+      "height": 13.8,
+      "id": "versteeg-bourbon-noord",
+      "photo": "recording_2025-06-17_08-04-10_01764",
+      "what": "plain brick end wall",
+      "width": 6.3
+    },
+    {
+      "at": [
+        4.857782,
+        52.379518
+      ],
+      "bearing": 167.4,
+      "bottom": 0,
+      "date": "2025-09-26",
+      "height": 13.8,
+      "id": "versteeg-bourbon-zuid",
+      "photo": "2025_09_26_07_01_39_00984",
+      "what": "plain brick end wall",
+      "width": 7.5
+    },
+    {
+      "at": [
+        4.85884,
+        52.381368
+      ],
+      "bearing": 44,
+      "bottom": 0,
+      "date": "2025-06-17",
+      "height": 13.8,
+      "id": "versteeg-coligny-noord",
+      "photo": "recording_2025-06-17_08-04-10_01757",
+      "what": "plain brick end wall",
+      "width": 6.3
+    },
+    {
+      "at": [
+        4.928517,
+        52.373496
+      ],
+      "bearing": 44.9,
+      "bottom": 31,
+      "date": "2025-06-19",
+      "height": 21,
+      "id": "voc-kade-600",
+      "photo": "recording_2025-06-19_08-46-57_00873",
+      "what": "brick with the hotel sign",
+      "width": 9
+    },
+    {
+      "at": [
+        4.876158,
+        52.361742
+      ],
+      "bearing": 245.8,
+      "bottom": 0,
+      "date": "2025-07-31",
+      "height": 14.3,
+      "id": "vondelstraat-39",
+      "photo": "recording_2025-07-31_08-46-40_00192",
+      "what": "closed brick side",
+      "width": 14.5
+    },
+    {
+      "at": [
+        4.882317,
+        52.345712
+      ],
+      "bearing": 231.3,
+      "bottom": 0,
+      "date": "2025-07-14",
+      "height": 10,
+      "id": "vrijburg",
+      "photo": "recording_2025-07-14_12-49-24_01962",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.882395,
+        52.345652
+      ],
+      "bearing": 231.3,
+      "bottom": 0,
+      "date": "2025-07-14",
+      "height": 10,
+      "id": "vrijburg",
+      "photo": "recording_2025-07-14_12-49-24_01964",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.906625,
+        52.361863
+      ],
+      "bearing": 162.4,
+      "bottom": 0,
+      "date": "2025-06-19",
+      "height": 7.3,
+      "id": "weesperplein-4",
+      "photo": "recording_2025-06-19_04-38-42_00590",
+      "what": "plain wall",
+      "width": 8
+    },
+    {
+      "at": [
+        4.892732,
+        52.3843
+      ],
+      "bearing": 4.6,
+      "bottom": 0,
+      "date": "2025-06-17",
+      "height": 22.5,
+      "id": "westerdok-4",
+      "photo": "recording_2025-06-17_10-16-05_00126",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.822118,
+        52.379692
+      ],
+      "bearing": 194.9,
+      "bottom": 5.3,
+      "date": "2025-10-02",
+      "height": 11.8,
+      "id": "winkelcentrum-plein-40-45",
+      "photo": "recording_2025-10-02_12-00-03_01174",
+      "what": "plain wall",
+      "width": 5.3
+    },
+    {
+      "at": [
+        4.938078,
+        52.366277
+      ],
+      "bearing": 89.4,
+      "bottom": 0,
+      "date": "2025-06-16",
+      "height": 9,
+      "id": "zeeburgerdijk-59-109",
+      "photo": "recording_2025-06-16_08-26-12_01068",
+      "what": "plain wall",
+      "width": 8.3
+    },
+    {
+      "at": [
+        4.937456,
+        52.313984
+      ],
+      "bearing": 61.3,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 31,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_14-31-54_00063",
+      "what": "black panel cladding",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.937578,
+        52.313962
+      ],
+      "bearing": 61.3,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 31,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_13-57-40_00034",
+      "what": "black panel cladding",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.93752,
+        52.313974
+      ],
+      "bearing": 331.3,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 31,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_13-57-40_00050",
+      "what": "black panel cladding",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.937641,
+        52.313952
+      ],
+      "bearing": 331.3,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 31,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_14-31-54_00056",
+      "what": "black panel cladding",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.93752,
+        52.313974
+      ],
+      "bearing": 331.2,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 31,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_13-57-40_00050",
+      "what": "dark clad wall",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.936771,
+        52.313784
+      ],
+      "bearing": 331.2,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 8.3,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_14-26-10_00024",
+      "what": "dark clad wall",
+      "width": 103
+    },
+    {
+      "at": [
+        4.938096,
+        52.313382
+      ],
+      "bearing": 61.2,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 31,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_13-57-40_00021",
+      "what": "dark clad wall",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.93806,
+        52.313308
+      ],
+      "bearing": 61.2,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 31,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_14-31-54_00075",
+      "what": "dark clad wall",
+      "width": 5.5
+    },
+    {
+      "at": [
+        4.938124,
+        52.313461
+      ],
+      "bearing": 61.2,
+      "bottom": 6,
+      "date": "2025-09-23",
+      "height": 25,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_14-31-54_00075",
+      "what": "plain wall",
+      "width": 4.5
+    },
+    {
+      "at": [
+        4.937751,
+        52.313172
+      ],
+      "bearing": 151.2,
+      "bottom": 0,
+      "date": "2025-09-23",
+      "height": 6,
+      "id": "ziggo-dome",
+      "photo": "recording_2025-09-23_14-31-54_00087",
+      "what": "plain wall",
+      "width": 10.8
+    },
+    {
+      "at": [
+        4.891517,
+        52.413607
+      ],
+      "bearing": 38,
+      "bottom": 4.5,
+      "date": "2025-09-15",
+      "height": 6,
+      "id": "zonnehuis",
+      "photo": "recording_2025-09-15_13-25-45_00791",
+      "what": "plain wall",
+      "width": 12
+    },
+    {
+      "at": [
+        4.911464,
+        52.377291
+      ],
+      "bearing": 261.6,
+      "bottom": 0,
+      "date": "",
+      "height": 19.5,
+      "id": "zuidelijk-ventilatiegebouw-ij-tunnel",
+      "photo": "TMX7316010203-001982_pano_0000_000022",
+      "what": "plain wall",
+      "width": 7.8
+    },
+    {
+      "at": [
+        4.911664,
+        52.377226
+      ],
+      "bearing": 171.6,
+      "bottom": 0,
+      "date": "2025-06-19",
+      "height": 18.3,
+      "id": "zuidelijk-ventilatiegebouw-ij-tunnel",
+      "photo": "recording_2025-06-19_08-46-57_00446",
+      "what": "plain wall",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.886138,
+        52.358161
+      ],
+      "bearing": 184.3,
+      "bottom": 0,
+      "date": "2025-09-29",
+      "height": 11.5,
+      "id": "zuiderbad",
+      "photo": "recording_2025-09-29_08-09-56_01634",
+      "what": "plain wall",
+      "width": 8
     }
   ]
 }

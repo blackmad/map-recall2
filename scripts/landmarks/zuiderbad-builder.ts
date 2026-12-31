@@ -302,7 +302,7 @@ function northTower() {
   slab(b, fr, c, 21.0, 1.5, 0.45, d, 'brick');
   slab(b, fr, c, 21.45, 0.9, 0.35, d, 'brick');
   slab(b, fr, c, 21.8, 1.0, 0.1, d + 0.06, 'ochre');
-  for (const t of [1.6, L - 1.6]) slab(b, fr, t, 20.3, 0.08, 6.0, 0.08, 'white', -1.2);
+  for (const t of [1.6, L - 1.6]) slab(b, fr, t, 16.8, 0.08, 9.5, 0.08, 'white', -1.2);
 }
 /** South end of the roof lantern (w04): paired round-arched windows, balustraded top, corner piers. */
 function southTower() {

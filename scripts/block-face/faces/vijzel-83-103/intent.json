@@ -121,7 +121,7 @@
       "gable": "flat",
       "cornice": "simple",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -145,7 +145,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#22221a"
-      }
+      },
+      "windowShare": 0.8,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -232,7 +238,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#181414"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -294,7 +306,7 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 2,
       "storeys": 3,
       "storeyHeights": [
@@ -307,8 +319,18 @@
       "dormerStyle": "pediment",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#181c1a"
-      }
+       "paint": "#181c1a",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#24382c"
+       }
+      },
+      "windowShare": 0.7,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -371,7 +393,7 @@
       "crownCap": "flat",
       "crownShoulder": "concave",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "sash-small-panes",
       "bays": 2,
       "storeys": 3,
       "storeyHeights": [
@@ -383,8 +405,18 @@
       "windowSurround": "sill",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#404238"
-      }
+       "paint": "#404238",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#3c3d3e"
+       }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -459,8 +491,18 @@
       "windowSurround": "sill",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd8cc"
-      }
+       "paint": "#dcd8cc",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1c1c1e"
+       }
+      },
+      "windowShare": 0.62,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -514,7 +556,7 @@
       "gable": "flat",
       "cornice": "simple",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 2,
       "storeys": 4,
       "storeyHeights": [
@@ -527,8 +569,19 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd6c8"
-      }
+       "paint": "#dcd6c8",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1f2023"
+       }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -592,7 +645,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "bays": 2,
       "storeys": 4,
       "storeyHeights": [
@@ -606,8 +659,19 @@
       "dormerStyle": "arched",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2b291e"
-      }
+       "paint": "#2b291e",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1d1f21"
+       }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -683,7 +747,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#424a46"
-      }
+      },
+      "windowShare": 0.57,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -761,8 +831,19 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e485a"
-      }
+       "paint": "#2e485a",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1a1c1d"
+       }
+      },
+      "windowShare": 0.52,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -833,7 +914,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#2e2620"
-      }
+      },
+      "windowShare": 0.68,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -887,7 +974,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -900,8 +987,18 @@
       "dormerStyle": "pediment",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd6c4"
-      }
+       "paint": "#dcd6c4",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1b1e20"
+       }
+      },
+      "windowShare": 0.7,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

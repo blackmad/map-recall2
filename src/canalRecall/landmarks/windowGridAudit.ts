@@ -365,7 +365,7 @@ export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGrid
     glassPanes++;
     const uc = (u0 + u1) / 2, yc = (y0 + y1) / 2;
     // candidate runs: parallel (either sign), pane inside the run, wall surrounding the pane
-    const bySide: ({run: Run; reveal: number; ua: number} | undefined)[] = [undefined, undefined];
+    const found: {run: Run; reveal: number; ua: number; side: number; hit: number}[] = [];
     /** per side the surrounding plane nearest the pane, and the share of the ring it covers */
     const nearest: ({reveal: number; ring: number} | undefined)[] = [undefined, undefined];
     for (const r of runs) {
@@ -390,8 +390,10 @@ export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGrid
       // between the two sides the nearer one wins (an inner face of a thick wall faces the other way and lies further off)
       const side = dot > 0 ? 0 : 1;
       if (!nearest[side] || Math.abs(reveal) < Math.abs(nearest[side]!.reveal)) nearest[side] = {reveal, ring: hit / n};
-      if (!bySide[side] || reveal < bySide[side]!.reveal) bySide[side] = {run: r, reveal, ua: ruc};
+      found.push({run: r, reveal, ua: ruc, side, hit});
     }
+    const bySide: (typeof found[number] | undefined)[] = [undefined, undefined];
+    for (const c of found) if (!found.some(q => q.side !== c.side && isBackOf(c, q)) && !(bySide[c.side] && bySide[c.side]!.reveal <= c.reveal)) bySide[c.side] = c;
     let best = bySide[0] && bySide[1] ? (Math.abs(bySide[0].reveal) <= Math.abs(bySide[1].reveal) ? bySide[0] : bySide[1]) : bySide[0] ?? bySide[1];
     if (o.trimAware && best) {
       const own = best === bySide[0] ? 0 : 1, other = 1 - own;
@@ -476,6 +478,17 @@ export function measureWindowGrid(soup: MaterialSoup, options: Partial<WindowGri
   return {glassPanes, attached, runs: out, panes: panesN, driftFrac, offGrid, drift: wmean(r => r.drift, withDrift), stackDrift: wmean(r => r.stackDrift, withDrift), driftPanes: dN,
     stickerFrac, revealMedian: median(out.flatMap(r => r.panes.map(p => p.reveal))), score: windowGridScore(offGrid, stickerFrac)};
 }
+
+/**
+ * Is `c` only the back of the wall `q` a pane is set into? A wall with both facings in one plane shows the pane as recessed from the one
+ * and as far proud of the other, and a few millimetres of 16-bit rounding (or a cornice over the front) then made a set-in window read as
+ * one standing 0.16 m proud. The planes must coincide (a thin wall has a front and a back apart), the front must surround the pane at
+ * least as well, and glass stuck on a wall stands a few centimetres proud, never `DEEP_TIE`, so it cannot hide here.
+ */
+export function isBackOf(c: {reveal: number; hit: number; run: {plane: {d: number}}}, q: {reveal: number; hit: number; run: {plane: {d: number}}}): boolean {
+  return c.reveal >= DEEP_TIE && q.reveal <= -DEEP_TIE && Math.abs(c.run.plane.d + q.run.plane.d) < 0.06 && q.hit >= c.hit;
+}
+const DEEP_TIE = 0.1;
 
 /** Combined score: half the share of sticker panes, half the share of panes off their column grid (saturating at 50 %:
  *  one column break on a ten-bay wall already flags a fifth of its panes and reads as wrong). */

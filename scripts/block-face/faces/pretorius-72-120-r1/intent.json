@@ -34,11 +34,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#3f3b38",
+      "evidence": "auto-place: osm-only (woonfunctie, winkelfunctie, craft=caterer); fascia colour measured on the strip 2023-01-02 span 1340-1612",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (woonfunctie, winkelfunctie, craft=caterer); fascia colour measured on the strip 2023-01-02 span 1340-1612"
+       "side": "right",
+       "colour": "#2a5a50"
+      }
      }
     },
     "measuredPalette": {
@@ -79,11 +79,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#3e3632",
+      "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2023-01-02 span 1612-1884",
       "residentialDoor": {
-       "side": "right",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2023-01-02 span 1612-1884"
+       "side": "left",
+       "colour": "#c98a1e"
+      }
      }
     },
     "mirror": true,

@@ -16,9 +16,47 @@
  "houses": [
   {
    "pandId": "0363100012171880", "slug": "wface-171880", "address": "Oudezijds Voorburgwal 115",
-   "design": {"fronts": [{"id": "front0", "street": "Oudezijds Voorburgwal", "gable": "bell", "crownCap": "segmental", "storeys": 3, "bays": 3, "atticWindows": 1, "doorBay": 2, "basement": "stoop-and-windows", "cornice": "none", "windows": "sash-small-panes", "hoist": false, "tallGround": true,
-      "storeyBayWidths": {"2": [0.8, 1.4, 0.8]},
-      "crownRise": 1.5, "crownNeckWidth": 0.38, "crownCapRatio": 0.18, "crownCapCornice": {"ledge": 0.12, "projection": 0.095, "frieze": 0.18}, "gableOrnament": {"wings": "scrolls"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Oudezijds Voorburgwal",
+                "gable": "bell",
+                "crownCap": "segmental",
+                "storeys": 3,
+                "bays": 3,
+                "atticWindows": 1,
+                "doorBay": 2,
+                "basement": "stoop-and-windows",
+                "cornice": "none",
+                "windows": "sash-small-panes",
+                "hoist": false,
+                "tallGround": true,
+                "storeyBayWidths": {
+                 "2": [
+                  0.8,
+                  1.4,
+                  0.8
+                 ]
+                },
+                "crownRise": 1.5,
+                "crownNeckWidth": 0.38,
+                "crownCapRatio": 0.18,
+                "crownCapCornice": {
+                 "ledge": 0.12,
+                 "projection": 0.095,
+                 "frieze": 0.18
+                },
+                "gableOrnament": {
+                 "wings": "scrolls"
+                },
+                "windowShare": 0.6,
+                "windowHeights": [
+                 0.62,
+                 0.74,
+                 0.7
+                ]
+               }
+              ],
     "roof": {"material": "black-tile"}, "palette": {"brick": "#36302e", "frame": "cream-painted", "door": "#2a2a2a", "stone": "cream"}},
    "groundFloor": {"use": "residential", "bag": ["woonfunctie"], "photoDate": "2021-03-08", "agreement": "photo-only",
     "note": "Raised ground storey: two tall windows and the door at the right over a basement with a railed stoop; no business."},
@@ -27,7 +65,7 @@
   },
   {
    "pandId": "0363100012171878", "slug": "wface-171878", "address": "Oudezijds Voorburgwal 117",
-   "design": {"fronts": [{"id": "front0", "street": "Oudezijds Voorburgwal", "gable": "cornice", "storeys": 4, "bays": 3, "doorBay": 0, "basement": "stoop-and-windows", "cornice": "heavy", "windows": "sash", "windowProportion": "tall", "hoist": false, "tallGround": false}],
+   "design": {"fronts": [{"id": "front0", "street": "Oudezijds Voorburgwal", "gable": "cornice", "storeys": 4, "bays": 3, "doorBay": 0, "basement": "stoop-and-windows", "cornice": "heavy", "windows": "sash", "windowProportion": "tall", "hoist": false, "tallGround": false, "windowShare": 0.6}],
     "roof": {"material": "bitumen"}, "palette": {"brick": "#4c3830", "frame": "white", "door": "#2a2a2a", "stone": "cream", "cornice": "#d9ccaa"}},
    "groundFloor": {"use": "residential", "bag": ["woonfunctie"], "photoDate": "2021-03-08", "agreement": "photo-only",
     "note": "Door at the left over a stoop, two windows; basement below."},
@@ -47,8 +85,34 @@
   },
   {
    "pandId": "0363100012178728", "slug": "wface-178728", "address": "Oudezijds Voorburgwal 121",
-   "design": {"fronts": [{"id": "front0", "street": "Oudezijds Voorburgwal", "gable": "cornice", "storeys": 4, "bays": 3, "dormers": 1, "dormerStyle": "pediment", "doorBay": null, "basement": "none", "cornice": "bracketed", "windows": "sash", "windowProportion": "tall", "hoist": false, "tallGround": false,
-      "groundFront": {"kind": "pui", "bays": ["window", "window"], "colour": "cream-painted", "evidence": "quay strip 2021-03-08 rows 640-790 (x 564-735): cream timber pui with two windows behind pink panels, chequer-plate stallriser"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Oudezijds Voorburgwal",
+                "gable": "cornice",
+                "storeys": 4,
+                "bays": 3,
+                "dormers": 1,
+                "dormerStyle": "pediment",
+                "doorBay": null,
+                "basement": "none",
+                "cornice": "bracketed",
+                "windows": "sash-small-panes",
+                "windowProportion": "tall",
+                "hoist": false,
+                "tallGround": false,
+                "groundFront": {
+                 "kind": "pui",
+                 "bays": [
+                  "window",
+                  "window"
+                 ],
+                 "colour": "cream-painted",
+                 "evidence": "quay strip 2021-03-08 rows 640-790 (x 564-735): cream timber pui with two windows behind pink panels, chequer-plate stallriser"
+                },
+                "windowShare": 0.72
+               }
+              ],
     "roof": {"material": "slate"}, "palette": {"brick": "#57403a", "frame": "white", "door": "#2a2a2a", "stone": "cream", "cornice": "#d9ccaa"}},
    "groundFloor": {"use": "other", "category": "window-fronted ground floor behind pink panels (BAG industriefunctie); no OSM node", "bag": ["industriefunctie"], "photoDate": "2021-03-08", "agreement": "photo-only",
     "note": "Cream timber pui with two windows covered by pink panels; no legible sign."},
@@ -57,8 +121,33 @@
   },
   {
    "pandId": "0363100012179002", "slug": "wface-179002", "address": "Oudezijds Voorburgwal 123",
-   "design": {"fronts": [{"id": "front0", "street": "Oudezijds Voorburgwal", "gable": "cornice", "storeys": 5, "bays": 3, "doorBay": null, "basement": "none", "cornice": "heavy", "windows": "sash", "windowProportion": "tall", "hoist": false, "tallGround": true,
-      "groundFront": {"kind": "pui", "bays": ["door", "door", "glazed-door"], "colour": "cream-painted", "evidence": "quay strip 2021-03-08 rows 630-790 (x 735-904): cream timber pui with transom lights; dark door left, wide double door centre, narrow glazed door right"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Oudezijds Voorburgwal",
+                "gable": "cornice",
+                "storeys": 5,
+                "bays": 3,
+                "doorBay": null,
+                "basement": "none",
+                "cornice": "heavy",
+                "windows": "sash-small-panes",
+                "windowProportion": "tall",
+                "hoist": false,
+                "tallGround": true,
+                "groundFront": {
+                 "kind": "pui",
+                 "bays": [
+                  "door",
+                  "door",
+                  "glazed-door"
+                 ],
+                 "colour": "cream-painted",
+                 "evidence": "quay strip 2021-03-08 rows 630-790 (x 735-904): cream timber pui with transom lights; dark door left, wide double door centre, narrow glazed door right"
+                },
+                "windowShare": 0.7
+               }
+              ],
     "roof": {"material": "bitumen"}, "palette": {"brick": "#523b32", "frame": "white", "door": "#1f2a3a", "stone": "cream", "cornice": "#d9ccaa"}},
    "groundFloor": {"use": "other", "category": "BAG industriefunctie; doors only, no shop glass; no OSM node", "bag": ["industriefunctie"], "photoDate": "2021-03-08", "agreement": "photo-only",
     "note": "Cream pui with three doors under transom lights; no sign."},
@@ -67,8 +156,32 @@
   },
   {
    "pandId": "0363100012171879", "slug": "wface-171879", "address": "Oudezijds Voorburgwal 125",
-   "design": {"fronts": [{"id": "front0", "street": "Oudezijds Voorburgwal", "gable": "cornice", "storeys": 4, "bays": 3, "doorBay": null, "basement": "none", "cornice": "bracketed", "windows": "sash", "windowProportion": "tall", "hoist": false, "tallGround": false,
-      "groundFront": {"kind": "wall", "bays": ["glazed-door", "window", "glazed-door"], "evidence": "quay strip 2021-03-08 rows 640-790 (x 904-1104): brick piers banded with cream stone, glazed door left, wide display window, glazed door right; pink script lettering on a cream fascia, illegible"}}],
+   "design": {"fronts": [
+               {
+                "id": "front0",
+                "street": "Oudezijds Voorburgwal",
+                "gable": "cornice",
+                "storeys": 4,
+                "bays": 3,
+                "doorBay": null,
+                "basement": "none",
+                "cornice": "bracketed",
+                "windows": "sash-small-panes",
+                "windowProportion": "tall",
+                "hoist": false,
+                "tallGround": false,
+                "groundFront": {
+                 "kind": "wall",
+                 "bays": [
+                  "glazed-door",
+                  "window",
+                  "glazed-door"
+                 ],
+                 "evidence": "quay strip 2021-03-08 rows 640-790 (x 904-1104): brick piers banded with cream stone, glazed door left, wide display window, glazed door right; pink script lettering on a cream fascia, illegible"
+                },
+                "windowShare": 0.72
+               }
+              ],
     "roof": {"material": "bitumen"}, "palette": {"brick": "#513b33", "frame": "white", "door": "#2a2a2a", "stone": "cream", "cornice": "#d9ccaa"}},
    "groundFloor": {"use": "other", "category": "BAG bijeenkomstfunctie; display window with notices, pink lettering illegible; no OSM node", "bag": ["bijeenkomstfunctie"], "photoDate": "2021-03-08", "agreement": "photo-only",
     "note": "Glazed doors either side of a display window between banded brick piers; the fascia lettering is not legible, so no sign is modelled."},

@@ -11,7 +11,7 @@ import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 import {returnsProblems, validateBlockFace} from './intent.ts';
 import {fileTypeLoader} from './typeLibrary.ts';
 import {compileBlockFace} from './compile.ts';
-import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, returnWallColourOn, splitTriangle, statedGroundBays} from './returnGrid.ts';
+import {freeSpan, MEASURED_WHITE, RETURN_FRAME_WHITE, RETURN_GRID_MIN_WIDTH, returnFrameHex, returnGridExtras, returnDoorCap, returnGroundBays, RETURN_DOOR_SPACING_M, returnUpperOpenings, returnWallColourOn, splitTriangle, statedGroundBays, triangleArea} from './returnGrid.ts';
 import {chunkReturnsEnabled, chunkReturnsOn} from '../look/chunkReturns.ts';
 import {rearEdges} from './rear.ts';
 import {geometryAudit, regressions} from '../landmarks/geometryAudit.ts';
@@ -20,7 +20,9 @@ import {slotForMaterial} from '../look/cityLook.ts';
 import {paintsWindowGrid} from '../glbRaster/windowGrid.ts';
 import {WINDOW_GRID_BAY_M, WINDOW_GRID_STOREY_M} from '../look/windowGridGlsl.ts';
 
-const g = globalThis as {__canalRecallChunkReturns?: boolean};
+const g = globalThis as {__canalRecallChunkReturns?: boolean; __canalRecallReturnRealWindows?: boolean};
+// The painted grid (RETURN_REAL_WINDOWS=0) still says where the windows go, so its tests stay; the real windows have their own below.
+g.__canalRecallReturnRealWindows = false;
 const withFlag = async <R>(v: boolean, f: () => Promise<R> | R): Promise<R> => {
   const prev = g.__canalRecallChunkReturns; g.__canalRecallChunkReturns = v;
   try { return await f(); } finally { if (prev === undefined) delete g.__canalRecallChunkReturns; else g.__canalRecallChunkReturns = prev; }
@@ -398,4 +400,39 @@ test('returns.wall (round 54): validation; a stated colour paints the return wal
   assert.ok(Buffer.from(shipped.chunk.glb).equals(Buffer.from(bare)), 'the held Marnix read leaves the row colour byte-identical');
   assert.ok(Buffer.from((await compile(withWall(wallRead({notDrawn: 'unanchored brick (fallback gain ~1.17x)'})), true)).chunk.glb).equals(Buffer.from(bare)), 'a held read with a white point: byte-identical too');
   assert.ok(!(await materials(bare)).some(m => m.extras.tint === '#816950'));
+});
+
+test('returnUpperOpenings: one window per bay and storey where the grid had it, a middle bar when wide, a cross bar when tall', () => {
+  const o = returnUpperOpenings({sa: 1, bayM: 3, bays: 2, y0: 4, storeyM: 3, storeys: 2, box: [0.2, 0.2, 0.8, 0.8]});
+  assert.equal(o.length, 4);
+  assert.deepEqual([o[0].s0, o[0].s1, o[0].y0, o[0].y1].map(x => +x.toFixed(3)), [1.6, 3.4, 4.6, 6.4]);
+  assert.deepEqual([o[3].s0, o[3].y0].map(x => +x.toFixed(3)), [4.6, 7.6]);
+  assert.equal(o[0].bars.length, 0);
+  assert.equal(+o[0].rail!.toFixed(3), 5.788);
+  assert.equal(returnUpperOpenings({sa: 0, bayM: 4, bays: 1, y0: 0, storeyM: 3, storeys: 1, box: [0.2, 0.3, 0.8, 0.6]})[0].bars.length, 1);
+});
+
+test('triangleArea: the area of flat triangle data', () => assert.equal(triangleArea([0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), 3));
+
+test('real windows: the pilot return has holes with frame and glass, no painted grid, and passes the GLB audit', async () => {
+  const {face, facts, strip} = loadFace('bilder-133467-159649');
+  g.__canalRecallReturnRealWindows = true;
+  try {
+    const on = await withFlag(true, () => compileBlockFace(face, facts, 'face-bilder-133467-159649', {strip}));
+    const r = on.returns!.find(x => x.pandId.endsWith('133467'))!;
+    assert.equal(r.windows, 9);
+    assert.ok(r.windowTriangles! > 9 * 20 && r.windowTriangles! < 9 * 50, `${r.windowTriangles} triangles`);
+    assert.equal((await materials(on.chunk.glb)).some(m => m.extras.windowGrid === true), false);
+    assert.deepEqual(on.gates.filter(x => !x.pass).map(x => x.id), []);
+  } finally { g.__canalRecallReturnRealWindows = false; }
+});
+
+test('real windows: a ground floor copied from the front has real windows too', async () => {
+  const {face, facts, strip} = loadFace('luthuli-22-32');
+  g.__canalRecallReturnRealWindows = true;
+  try {
+    const on = await withFlag(true, () => compileBlockFace(face, facts, 'face-luthuli-22-32', {strip}));
+    assert.ok(on.returns!.some(r => r.edges.some(e => e.ground?.bays?.includes('w'))), 'the face copies a ground floor with windows');
+    assert.equal((await materials(on.chunk.glb)).some(m => m.extras.windowGrid === true), false);
+  } finally { g.__canalRecallReturnRealWindows = false; }
 });

@@ -32,23 +32,70 @@
       "hoist": false,
       "gable": "cornice",
       "cornice": "heavy",
-      "entablature": {"rise": 1.4, "cap": 0.35, "frieze": "trim", "architrave": 0.14},
+      "entablature": {
+       "rise": 1.4,
+       "cap": 0.35,
+       "frieze": "trim",
+       "architrave": 0.14
+      },
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
-      "storeyHeights": [3.8, 3.6, 3.5, 3.5],
+      "storeyHeights": [
+       3.8,
+       3.6,
+       3.5,
+       3.5
+      ],
       "windowSurround": "stone-lintel",
-      "bayWindows": {"bays": {"from": 1, "to": 1}, "storeys": [1], "finish": "painted", "cap": "flat"},
-      "balconies": {"storeys": [2], "bays": [1], "style": "stone-console", "rail": "iron"},
+      "bayWindows": {
+       "bays": {
+        "from": 1,
+        "to": 1
+       },
+       "storeys": [
+        1
+       ],
+       "finish": "painted",
+       "cap": "flat"
+      },
+      "balconies": {
+       "storeys": [
+        2
+       ],
+       "bays": [
+        1
+       ],
+       "style": "stone-console",
+       "rail": "iron"
+      },
       "dormers": 1,
       "dormerStyle": "arched",
       "dormerBody": "stone",
-      "dormerWindow": {"light": 0.9, "apron": 0.2, "tall": 1.1},
+      "dormerWindow": {
+       "light": 0.9,
+       "apron": 0.2,
+       "tall": 1.1
+      },
       "partyClip": true,
       "retailSlot": {
-       "paint": "#222422"
-      }
+       "paint": "#222422",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1a1c1e"
+       }
+      },
+      "windowShare": 0.6,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -194,20 +241,37 @@
       "basement": "none",
       "hoist": false,
       "gable": "point",
-      "crownBays": {"from": 1, "to": 1},
+      "crownBays": {
+       "from": 1,
+       "to": 1
+      },
       "crownRise": 0.9,
       "cornice": "simple",
       "doorBay": null,
-      "windows": "casement-toplight",
+      "windows": "plain",
       "bays": 3,
       "storeys": 3,
-      "storeyHeights": [3.5, 3.2, 3.2],
+      "storeyHeights": [
+       3.5,
+       3.2,
+       3.2
+      ],
       "windowSurround": "stone-lintel",
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#222422"
-      }
+       "paint": "#222422",
+       "residentialDoor": {
+        "side": "left",
+        "colour": "#1a1a1a"
+       }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

@@ -149,9 +149,9 @@ function unitWins(e: Run): Win[] {
   }
   // the open stair: a dark passage to the first landing and the tall grille light over it
   // (two cuts: the stone base and the brick band over it are separate band faces; a 10 cm stone lintel stays between them)
-  out.push({s: c, w: 1.15, y: [0.62, H.stone - 0.06], o: {depth: 0.9, edge: 0.02, frame: 'stone', back: 'dark', cols: 1}});
-  out.push({s: c, w: 1.15, y: [H.stone + 0.06, 3.8], o: {depth: 0.9, edge: 0.02, frame: 'brick', back: 'dark', cols: 1}});
-  out.push({s: c, w: 1.05, y: [3.95, 5.72], o: WIN({frame: 'dark', back: 'dark', cols: 4, rows: 5, depth: 0.2, edge: 0.05, bar: 0.05})});
+  out.push({across: true, s: c, w: 1.15, y: [0.62, H.stone - 0.06], o: {depth: 0.9, edge: 0.02, frame: 'stone', back: 'dark', cols: 1}});
+  out.push({across: true, s: c, w: 1.15, y: [H.stone + 0.06, 3.8], o: {depth: 0.9, edge: 0.02, frame: 'brick', back: 'dark', cols: 1}});
+  out.push({across: true, s: c, w: 1.05, y: [3.95, 5.72], o: WIN({frame: 'dark', back: 'dark', cols: 4, rows: 5, depth: 0.2, edge: 0.05, bar: 0.05})});
   return out;
 }
 

@@ -144,7 +144,10 @@
        ]
       },
       "retailSlot": {
-       "paint": "black"
+       "paint": "black",
+       "residentialDoor": {
+        "side": "left"
+       }
       }
      }
     ],
@@ -218,7 +221,10 @@
        ]
       },
       "retailSlot": {
-       "paint": "grey-painted"
+       "paint": "grey-painted",
+       "residentialDoor": {
+        "side": "right"
+       }
       }
      }
     ],
@@ -290,7 +296,10 @@
       "windows": "sash",
       "hoist": true,
       "retailSlot": {
-       "paint": "black-painted"
+       "paint": "black-painted",
+       "residentialDoor": {
+        "side": "right"
+       }
       }
      }
     ],
@@ -414,7 +423,7 @@
        5,
        5
       ],
-      "doorBay": 1,
+      "doorBay": null,
       "basement": "none",
       "cornice": "simple",
       "windows": "sash",
@@ -497,7 +506,10 @@
       "windows": "sash",
       "hoist": false,
       "retailSlot": {
-       "paint": "dark-red"
+       "paint": "dark-red",
+       "residentialDoor": {
+        "side": "right"
+       }
       }
      }
     ],
@@ -576,7 +588,10 @@
        ]
       },
       "retailSlot": {
-       "paint": "#3c4246"
+       "paint": "#3c4246",
+       "residentialDoor": {
+        "side": "right"
+       }
       }
      }
     ],
@@ -641,6 +656,20 @@
        "read": "three windows per storey"
       }
      }
+    ],
+    "ground": [
+     {
+      "street": "Keizersgracht",
+      "finish": "brick",
+      "openings": "p",
+      "evidence": {
+       "source": "panorama",
+       "pano": "recording_2025-07-14_06-43-08_01364",
+       "capturedAt": "2025-07-14",
+       "readBy": "Claude (windowless walls 2026-12-22)",
+       "read": "two shop windows (drawn from wall-windows.json)"
+      }
+     }
     ]
    },
    "slug": "uface-178865",
@@ -667,7 +696,10 @@
        ]
       },
       "retailSlot": {
-       "paint": "white"
+       "paint": "white",
+       "residentialDoor": {
+        "side": "left"
+       }
       }
      }
     ],
