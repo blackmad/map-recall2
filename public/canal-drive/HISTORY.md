@@ -7,6 +7,7 @@
   byte for byte the same. Each file carries a sign of its buildings and neighbours with all their data, the streets and the settings (`houseSign`); a job with another sign is built as before. The site also compares the building code
   (`scripts/houses/housesSource.ts`). First seen wrong: a square built before the tiles next to it were there; the builder now waits for every tile within 500 m.
 - `.github/workflows/finished-houses.yml` builds the city in twelve shares and publishes it to rideamsterdam-houses.pages.dev, after each change of the building code.
+  Its first run (31 Dec) took 26 minutes and made 10,527 files, 316 MB, but published nothing: 52 squares at the city's edge and on the water waited for a map tile that holds no houses there. The builder no longer waits for those.
 - Three rides each way, phone-sized, 40 m/s, 20 Mbit/s: door detail ready 217, 255, 262 m ahead against 129, 188, 193; windows 216, 240, 242 against 245, 249, 252; hand-made models 309, 311, 314 against 317, 323, 333; the worker busy 6 s against 15; long
   tasks 2 to 4 against 4 to 8; building shapes in memory 87 MB against 75 to 81. An earlier single ride (253 m against 46) overstated the gain: its ride without files was a slow one.
 - Far shells are not read from files: at 0.7 MB each they held up everything on that connection (windows and doors 106 to 181 m). The files are asked for after the hand-made models (`priority: 'low'`).

@@ -79,7 +79,9 @@ async function open() {
       tb.detailTiles = new Set(); tb.roomTiles = new Set(); tb.cellRoomTiles = new Set();
       tiles.preloadArea({ west: pad[0], south: pad[1], east: pad[2], north: pad[3] });
     };
-    w.__loading = () => `${H.need.filter(k => !tiles.cache.has(k) && !tiles.empty.has(k)).length + tiles.queue.length + tiles.controllers.size + (tiles.styling ? 1 : 0)}/${tb.lastFeatures.length}`;
+    // A tile on the list whose part near here holds no houses is never asked for.
+    const comes = (k: string) => { const [, x, y] = k.split('/').map(Number); return tiles.ringCellsOf({ x, y }).length > 0; };
+    w.__loading = () => `${H.need.filter(k => !tiles.cache.has(k) && !tiles.empty.has(k) && comes(k)).length + tiles.queue.length + tiles.controllers.size + (tiles.styling ? 1 : 0)}/${tb.lastFeatures.length}`;
     w.__build = (keys: string[]) => {
       tb.detailTiles = new Set(keys); tb.setFeaturesNow(tb.lastFeatures);
       const wanted = [...tb.sourceGroups].filter(([k]: [string, unknown]) => /^(near|extras):/.test(k) && tb.detailTiles.has(k.replace(/^\w+:/, '')));

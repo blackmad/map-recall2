@@ -10,6 +10,7 @@ on:
     paths:
       - public/canal-drive/js/three-buildings-worker.bundle.js
       - src/canalRecall/finishedHouses/**
+      - scripts/houses/**
       - .github/workflows/finished-houses.yml
   workflow_dispatch:
     inputs:
