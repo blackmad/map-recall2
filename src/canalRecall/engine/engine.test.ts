@@ -772,3 +772,91 @@ test('shadowFilterFromSearch defaults to PCFShadowMap and accepts ?shadowFilter=
   assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=pcfsoft'), 2);
   assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=unknown'), 1);
 });
+
+test('OwnWorldView.sync() empties riderLevelCache so a road first queried 25 m away is answered afresh within 20 m', async () => {
+  const { OwnWorldView } = await import('./ownWorldView');
+  const { RiderLevel, sameLevel } = await import('../ownGround/riderLevel');
+  const { toLocal } = await import('../ownGround/groundStore');
+  const { worldToLngLat } = await import('./gameCamera');
+
+  // Loader frame where 3 world px = 1 m around central Amsterdam (4.89, 52.37).
+  const loader = { _lastCenterLng: 4.89, _lastCenterLat: 52.37, _lastOffsetX: 0, _lastOffsetY: 0 };
+  const [roadLocalX, roadLocalY] = toLocal(...worldToLngLat(0, 0, loader));
+  const riderLevel = new RiderLevel();
+  const bridgeDeckZ = 4.5;
+  let groundCalls = 0;
+
+  // Rider starts on the lower street (z = 0) 25 m south of the elevated bridge road (> LEVEL_NEAR_M = 20 m).
+  riderLevel.settle(roadLocalX, roadLocalY - 25, 0);
+
+  const fake: any = {
+    ready: true,
+    fastRiderLevel: true,
+    riderLevelCache: new Map<string, boolean>(),
+    riderLevelSurfaceRev: undefined,
+    riderSurface: () => fake._ownGround,
+    _ownGround: {
+      ready: true,
+      surfaceRevision: 1,
+      update() {},
+      setHeading() {},
+      setEyeAtRider() {},
+      wayOnRiderLevel(lngLat: [number, number], _bridge: boolean): boolean {
+        groundCalls++;
+        const [wx, wy] = toLocal(lngLat[0], lngLat[1]);
+        return sameLevel(bridgeDeckZ, riderLevel.zNear(wx, wy));
+      },
+    },
+    solver: {
+      request: () => ({ lngLat: [4.89, 52.37] as [number, number], subject: [4.89, 52.37] as [number, number], zoom: 17, bearing: 0, pitch: 45, introFlat: 0, detached: false, needsClearance: false }),
+      applyClearance: (v: { pitch: number }) => v.pitch,
+    },
+    pitchForViewMode: () => 45,
+    zoomOffsetForViewMode: () => 0,
+    above: false,
+    revealSurface: { shouldPrime: () => false },
+    riderSurfaceM: 0,
+    fps: false,
+    follow: false,
+    fpsDrawn: false,
+    clearEyeFor: (v: { zoom: number }, pitch: number) => ({ pitch, zoom: v.zoom }),
+    groundView: true,
+    groundBasesAerialOn: false,
+    syncGroundConsumers() {},
+    updateFarShells() {},
+    cameraMap: { camera: { maxPitch: 75, maxZoom: 22 }, jumpTo() {} },
+    fpsLensSet: false,
+    updateViewPriority() {},
+    host: { maxFps: 60 },
+    fpsCapQuery: '',
+    extras: { tick() {}, setSuspended() {} },
+    prewarmLabelOcclusion() {},
+    prewarmClearance() {},
+    updateRiderCover() {},
+    recordMotion() {},
+    projectWorld: () => [0, 0],
+  };
+
+  // Frame 1: at 25 m away (> 20 m), zNear is null so unknown height passes (true), and sub-steps hit the per-frame cache.
+  assert.equal((OwnWorldView.prototype as any).wayOnRiderLevel.call(fake, 0, 0, true, loader), true);
+  assert.equal((OwnWorldView.prototype as any).wayOnRiderLevel.call(fake, 0, 0, true, loader), true);
+  assert.equal(groundCalls, 1, 'cached across sub-steps within the same frame');
+  assert.equal(fake.riderLevelCache.size, 1);
+
+  // Frame 2: sync() runs and the rider advances to 15 m away (within LEVEL_NEAR_M = 20 m), still at z = 0.
+  const g = globalThis as { CANVAS_W?: number };
+  const prevCanvasW = g.CANVAS_W;
+  g.CANVAS_W = 1200;
+  try {
+    const cam: any = { viewMode: 'chase' };
+    const canvas: any = { getBoundingClientRect: () => ({ width: 1200, height: 800 }) };
+    (OwnWorldView.prototype as any).sync.call(fake, cam, loader, canvas);
+  } finally {
+    if (prevCanvasW === undefined) delete g.CANVAS_W; else g.CANVAS_W = prevCanvasW;
+  }
+  assert.equal(fake.riderLevelCache.size, 0, 'OwnWorldView.sync() emptied riderLevelCache');
+
+  riderLevel.settle(roadLocalX, roadLocalY - 15, 0);
+  assert.equal((OwnWorldView.prototype as any).wayOnRiderLevel.call(fake, 0, 0, true, loader), false, 're-queried afresh within 20 m: elevated bridge road is rejected');
+  assert.equal(groundCalls, 2);
+});
