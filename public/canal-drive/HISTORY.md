@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The live game takes its building models from their own project (2026-12-31)
+
+- `stage` in `src/canalRecall/modelProjects.json` is `use`: models come from `rideamsterdam-models.pages.dev`, and from the page's own address when that fails. `?modelHost=0` asks the page alone.
+- **Compared on the live site from a cloud computer,** 40 models, eight times each, taking turns: 430 to 648 ms from the new address (middle 462), 502 to 684 from the site (middle 606). The first model came after about
+  55 ms either way in most tries, with two slow ones (274 and 169 ms) at the new address, which a browser has to connect to first. 190 files were equal byte for byte, both sent with brotli.
+- A ride with it loaded all its models without a failure (17), as did one without (32). They start in different places, so the counts don't compare.
+
 ## Valley's windows stand in front of its walls (2026-12-26)
 
 - 61 of the 71 outlines in Valley's survey run the other way round, so their walls faced inward. The export step that puts a window "just in front" of its wall then put it 1.5 to
