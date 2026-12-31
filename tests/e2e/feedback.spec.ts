@@ -83,8 +83,10 @@ test('game feedback freezes updates and releases controls when closed', async ({
   await expect(async () => {
     // A slow machine can open the dialog and still call the click late: it is open, so do not press again.
     if (await page.evaluate(() => (window as any).canalRecallGame._feedbackOpen === true)) return;
-    if (test.info().project.name === 'iphone') await page.touchscreen.tap(195, 260);
-    await page.locator('.cf-launch').click({ timeout: test.info().project.name === 'iphone' ? 2_500 : 30_000 });
+    if (test.info().project.name === 'iphone') {
+      if (!await page.locator('#pause-card').isVisible()) await page.locator('#open-pause').click({ timeout: 2_500 });
+      await page.locator('[data-pause-action="report"]').click({ timeout: 2_500 });
+    } else await page.locator('.cf-launch').click({ timeout: 30_000 });
   }).toPass({ timeout: 90_000 });
   await page.evaluate(() => clearInterval((window as any).__stir));
   expect(await page.evaluate(() => (window as any).canalRecallGame._feedbackOpen)).toBe(true);

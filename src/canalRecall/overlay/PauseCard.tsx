@@ -30,7 +30,17 @@ export function PauseCard({ model, onAction }: { model: PauseCardModel; onAction
             </button>
           ))}
         </div>
+        {model.more?.length ? (
+          <div className="pause-more">
+            {model.more.map(action => (
+              <button key={action.id} type="button" data-pause-action={action.id} className="ui-button" onClick={() => onAction(action.id)}>
+                {action.caption}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <p className="ui-numbers">{model.stats}</p>
+        {model.build ? <p className="pause-build">{model.build}</p> : null}
       </section>
     </div>
   );

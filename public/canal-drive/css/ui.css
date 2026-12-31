@@ -145,6 +145,11 @@
 .pause-actions { display: grid; gap: 8px; }
 .pause-actions .ui-button { width: 100%; }
 .pause-card .ui-numbers { margin: 14px 0 0; color: var(--day-ink-muted); }
+/* A phone has one button on the ride, so what stands in the corner elsewhere is here (game/pauseCard.ts). */
+.pause-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.pause-more .ui-button { width: 100%; min-width: 0; }
+.pause-more .ui-button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pause-card .pause-build { margin: 4px 0 0; color: var(--day-ink-muted); font-size: 12px; }
 
 /* ---- A place or a neighbourhood you ride past ----
    A place: the yellow card, on the bottom edge of the screen, with the place itself standing at its right (DESIGN.md,

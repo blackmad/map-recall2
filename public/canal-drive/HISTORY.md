@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## A phone's ride shows less (2026-12-31)
+
+- David, with a picture of a free ride's start on the Westermarkt: "this UI is chaos". Fifteen things stood on it, four of them settings, help, "Report a problem" and the build number, which also came back
+  after every tap on the map.
+- A phone's ride now has one pause button under the map (`utilityTuck.ts` `pause-button`; phones had no way to pause at all). The pause card has settings, how to play, the report and the version
+  (`pauseCard.ts` `more`). A computer keeps its corner buttons.
+- Until the bike sets off: no line about the street's name, no fact card, no count of streets met and no button for turning round
+  (`viewport.parked`). They come once it rides, and the two arrows do not move. A phone has no "Start" tag beside the bike any more.
+- One place marker at a time instead of up to six: the one whose card is open, else the one already named, else the nearest. Half as many names on the map (`labelPlan.ts` `PHONE_AREA`).
+- Place markers and the "Tap an arrow" line are white plates with 4 px corners in Cabin, on every screen; the orange dot is gone.
 ## The live game takes its building models from their own project (2026-12-31)
 
 - `stage` in `src/canalRecall/modelProjects.json` is `use`: models come from `rideamsterdam-models.pages.dev`, and from the page's own address when that fails. `?modelHost=0` asks the page alone.

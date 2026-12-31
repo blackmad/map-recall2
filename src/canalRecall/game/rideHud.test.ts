@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { CARD_STRIP, dpadLayout } from '../touchControls.ts';
+import { CARD_STRIP, dpadLayout, isInsideDpad, streetPadButtonAt } from '../touchControls.ts';
 import test from 'node:test';
 import { hudLayout } from '../hudLayout.ts';
 import { COMPACT_MAX_BACKING_SCALE, hudBackingCapFromSearch, MAX_BACKING_SCALE, resolveViewport } from '../viewport.ts';
@@ -52,6 +52,19 @@ test('the turn buttons stand above the card strip, and only a card higher than t
   assert.equal(bottomOf(), bottomOf(CARD_STRIP));
   assert.equal(bottomOf(), bottomOf(120));
   assert.ok(bottomOf(230) <= viewport.height - 230);
+});
+
+test('turning round is offered once the bike has set off; the two arrows do not move', () => {
+  const viewport = { ...resolveViewport({ windowWidth: 402, windowHeight: 712, touch: true }), streetPad: true };
+  const parked = dpadLayout({ ...viewport, parked: true })!, riding = dpadLayout(viewport)!;
+  assert.equal(parked.buttons!.back, null);
+  assert.deepEqual(parked.buttons!.left, riding.buttons!.left);
+  assert.deepEqual(parked.buttons!.right, riding.buttons!.right);
+  const back = riding.buttons!.back!, at = { x: back.x + back.width / 2, y: back.y + 6 };
+  assert.equal(streetPadButtonAt(at, riding), 'back');
+  assert.equal(isInsideDpad(at, riding), true);
+  assert.equal(isInsideDpad(at, parked), false);
+  assert.equal(streetPadButtonAt(at, parked), 'right');
 });
 
 test('the turn to find is said above the sign, and never over a withheld name', () => {

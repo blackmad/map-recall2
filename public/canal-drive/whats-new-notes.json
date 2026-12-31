@@ -2,6 +2,24 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-31",
+      "title": "A calmer screen on a phone",
+      "text": "A ride on a phone starts with your street, the map and two arrows. Settings, help and Report a problem are behind one new pause button. The story of the street's name comes once you ride, and one place is named at a time instead of up to six.",
+      "where": [4.884, 52.37405],
+      "images": [
+        {
+          "src": "whats-new/2026-12-31-calm-phone-before.jpg",
+          "alt": "The start of a ride on the Westermarkt on a phone: a street sign, a text, settings, help, Report a problem, a build number, three round arrows and a hint, over the city",
+          "caption": "Before, at the start of a ride"
+        },
+        {
+          "src": "whats-new/2026-12-31-calm-phone-after.jpg",
+          "alt": "The same place: a street sign, the map, a pause button, two arrows and the line Tap an arrow to set off",
+          "caption": "After, the same moment"
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "title": "Windows stay put as you ride up on a phone",
       "text": "On a phone, a far building is drawn simply and gets its detail as you come closer. Its rows of windows used to jump by part of a storey at that moment, and for a third of a second you saw both rows through each other. The far building now has its windows where the near one has them, so only the detail fades in.",
