@@ -3,7 +3,7 @@
 // pavement, and the sun shone through under them (the Bijenkorf, 52.373641,4.893909). Every vertex at floor level goes down,
 // except of a face that looks up: a floor inside stays a floor.
 import type { BufferAttribute, InterleavedBufferAttribute, Matrix4, Mesh, Object3D } from 'three';
-import { ensureGeometryBounds, positionsOf } from '../rendererShared/fastBounds.js';
+import { ensureGeometryBounds, borrowPositions } from '../rendererShared/fastBounds.js';
 
 export const FOOT = {
   /** How far the foot goes down, and up to which height over the model's zero a vertex belongs to it, m. */
@@ -41,7 +41,7 @@ export function sinkFootSteps(three: FootThree, root: Object3D): (() => void)[] 
     if (!geometry || !p || done.has(geometry) || (mesh as { isInstancedMesh?: boolean }).isInstancedMesh || (mesh as { isSkinnedMesh?: boolean }).isSkinnedMesh) return;
     done.add(geometry);
     const m = toRoot.clone().multiply(mesh.matrixWorld), back = m.clone().invert(), e = m.elements;
-    const xyz = positionsOf(p as unknown as Parameters<typeof positionsOf>[0]);
+    const xyz = borrowPositions(p as unknown as Parameters<typeof borrowPositions>[0]);
     let out: Float32Array | null = null;
     for (let i = 0; i < p.count; i++) {
       const x = xyz[i * 3], y = xyz[i * 3 + 1], z = xyz[i * 3 + 2];
@@ -74,7 +74,7 @@ export function sinkFoot(three: FootThree, root: Object3D): number {
     if (!geometry || !p || done.has(geometry) || (mesh as { isInstancedMesh?: boolean }).isInstancedMesh || (mesh as { isSkinnedMesh?: boolean }).isSkinnedMesh) return;
     done.add(geometry);
     const m = toRoot.clone().multiply(mesh.matrixWorld), back = m.clone().invert(), e = m.elements;
-    const xyz = positionsOf(p as unknown as Parameters<typeof positionsOf>[0]);
+    const xyz = borrowPositions(p as unknown as Parameters<typeof borrowPositions>[0]);
     let out: Float32Array | null = null;
     for (let i = 0; i < p.count; i++) {
       const x = xyz[i * 3], y = xyz[i * 3 + 1], z = xyz[i * 3 + 2];

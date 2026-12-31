@@ -114,6 +114,9 @@ function isIdentityMatrix4(e: ArrayLike<number>): boolean {
     && e[12] === 0 && e[13] === 0 && e[14] === 0 && e[15] === 1;
 }
 
+/** Used by one mesh after another. */
+let paneScratch = new Float32Array(0);
+
 function prepareMeshPanes(THREE: any, o: any, inverse: any, rel: any): boolean {
   const position = o.isMesh && o.geometry?.getAttribute('position'), layer = o.isMesh && o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
   if (!position || !layer || o.isInstancedMesh || o.geometry.getAttribute('pane')) return false;
@@ -128,7 +131,9 @@ function prepareMeshPanes(THREE: any, o: any, inverse: any, rel: any): boolean {
   if (isIdentityMatrix4(rel.elements) && !position.isInterleavedBufferAttribute && !position.normalized && position.itemSize === 3 && position.array instanceof Float32Array) {
     xyz = position.array;
   } else {
-    const buf = new Float32Array(position.count * 3), at = verticesThrough(position, rel.elements);
+    // As 32-bit numbers, which is what the panes were always measured from. Only the glass is asked for.
+    if (paneScratch.length < position.count * 3) paneScratch = new Float32Array(Math.ceil(position.count * 3.75));
+    const buf = paneScratch.subarray(0, position.count * 3), at = verticesThrough(position, rel.elements);
     for (const i of glass) { buf[i * 3] = at[i * 3]; buf[i * 3 + 1] = at[i * 3 + 1]; buf[i * 3 + 2] = at[i * 3 + 2]; }
     xyz = buf;
   }
