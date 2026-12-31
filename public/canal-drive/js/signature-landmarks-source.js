@@ -2469,7 +2469,7 @@ export class SignatureLandmarks {
     }
     group.updateMatrix();
     const apBatch = this._ensureApertureBatch(holderMatrix);
-    return attachRetailFit(
+    const added = attachRetailFit(
       THREE,
       spec,
       imported,
@@ -2477,6 +2477,14 @@ export class SignatureLandmarks {
       (lng, lat) => this.maplibregl.MercatorCoordinate.fromLngLat([lng, lat], 0),
       apBatch,
     );
+    // A hand-fitted shop front joins a model whose shaders are ready: its own is built before it shows, not inside a frame.
+    const fit = this.sharedFrame?.compileAsync && imported.children.find(o => o.name === 'retail-fit' && !o.userData.warmed);
+    if (fit) {
+      fit.userData.warmed = true;
+      fit.visible = false;
+      this.sharedFrame.compileAsync(fit).then(() => { fit.visible = true; this.map?.triggerRepaint(); });
+    }
+    return added;
   }
 
   _attachPendingApertures() {

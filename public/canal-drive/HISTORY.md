@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Fewer things drawn from the saddle (2026-12-31)
+
+- From the bike's own height the far map is a strip under the horizon: the own ground covers 400 to 600 m round the rider, and past that level ground is under 3 px high. Its streets and rails were still drawn there, 35 of a phone's 300 draws and 100,000 of its 1.12 million triangles. They are now skipped in such a strip (`engine/farMapBand.ts`; `?farLines=1` draws them). From higher up, or while the ground is still loading, they are drawn as before.
+- Four phone pictures with and without: open water behind Centraal, the Amstel and the Leidseplein are the same to the pixel; in the polder 14 pixels differ by at most 8 of 255.
+- A hand-fitted shop front (the American Hotel's) built its shader inside a frame. On David's iPhone one such build took 0.46 s, though which shader that was is not recorded. It is now built first and shown after; the test ride has none left.
+- The test ride needs the site's ready-made ground to say anything about the far map: `build-finished-ground.ts --cells=… --details=touch,full`, then `?finishedGround=1`. Without it the covered distance is 0.
+
 ## The building list without its outlines (2026-12-31)
 
 - `signature-placement.bundle.js`, the list of hand-made buildings every visitor loads first, goes from 6.62 to 3.20 MB (gzipped 1.45 to 0.58). On a processor slowed four times it opens in 0.21 s instead of 0.42 and holds 3.9 MB instead of 10.6.
