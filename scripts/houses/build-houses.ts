@@ -81,7 +81,11 @@ async function open() {
     };
     // A tile on the list whose part near here holds no houses is never asked for.
     const comes = (k: string) => { const [, x, y] = k.split('/').map(Number); return tiles.ringCellsOf({ x, y }).length > 0; };
-    w.__loading = () => `${H.need.filter(k => !tiles.cache.has(k) && !tiles.empty.has(k) && comes(k)).length + tiles.queue.length + tiles.controllers.size + (tiles.styling ? 1 : 0)}/${tb.lastFeatures.length}`;
+    // Houses go tiles -> publish stages -> houses drawn, a frame or more each: on a slow machine the last step came late
+    // and dense squares read as "no houses" (31 Dec 2026).
+    const handedOn = () => !g.vectorMap._publishStages?.pending && tb.lastFeatures === (g.vectorMap._tileFeatures ?? tb.lastFeatures) && tb.lastFeatures.length === tiles.cache.collection().features.length;
+    w.__inside = ([w0, s0, e0, n0]: number[]) => tiles.cache.collection().features.filter((f: any) => { let c = f.geometry.coordinates; while (Array.isArray(c[0])) c = c[0]; return c[0] > w0 && c[0] < e0 && c[1] > s0 && c[1] < n0; }).length;
+    w.__loading = () => `${H.need.filter(k => !tiles.cache.has(k) && !tiles.empty.has(k) && comes(k)).length + tiles.queue.length + tiles.controllers.size + (tiles.styling ? 1 : 0) + (handedOn() ? 0 : 1)}/${tb.lastFeatures.length}`;
     w.__build = (keys: string[]) => {
       tb.detailTiles = new Set(keys); tb.setFeaturesNow(tb.lastFeatures);
       const wanted = [...tb.sourceGroups].filter(([k]: [string, unknown]) => /^(near|extras):/.test(k) && tb.detailTiles.has(k.replace(/^\w+:/, '')));
@@ -112,7 +116,11 @@ for (const stop of stops) {
       const recorded = (await takeRecorded(page)).filter(r => keys.includes(r.key.replace(/^\w+:/, ''))), done = await packAll(out, recorded, squares);
       bytes += done.bytes; left.push(...done.left);
       console.log(`${stop} ${recorded.length} of ${n} chunks, ${(done.bytes / 1e6).toFixed(1)} MB; loaded in ${((t2 - t1) / 1000).toFixed(1)} s, built and packed in ${((Date.now() - t2) / 1000).toFixed(1)} s`);
-    } else console.log(`${stop} no houses, ${((Date.now() - t1) / 1000).toFixed(1)} s`);
+    } else {
+      const inside = await page.evaluate(b => (window as any).__inside(b), box);
+      if (inside > 20) throw new Error(`${inside} buildings loaded, none grouped`);
+      console.log(`${stop} no houses, ${inside} buildings, ${((Date.now() - t1) / 1000).toFixed(1)} s`);
+    }
   } catch (error) {
     missed.push(stop); console.log(`${stop} NOT FINISHED: ${String((error as Error).message).slice(0, 200)}`);
     await page.context().close().catch(() => {}); page = await open();
