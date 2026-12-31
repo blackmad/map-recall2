@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The building list without its outlines (2026-12-31)
+
+- `signature-placement.bundle.js`, the list of hand-made buildings every visitor loads first, goes from 6.62 to 3.20 MB (gzipped 1.45 to 0.58). On a processor slowed four times it opens in 0.21 s instead of 0.42 and holds 3.9 MB instead of 10.6.
+- More than half of it was outlines, and the page reads an outline only when a drawn building is tapped or pointed at. They are now in `landmark-outlines/14-x-y.json`, 59 files, one fetched when a building in that square is first drawn (`src/canalRecall/landmarks/outlines.ts`; `npm run build:canal-landmark-outlines`, part of the build).
+- Also left out: wall colours (baked into the models, read by no page), file sizes of the levels of detail, and all but 16 characters of the fingerprints. Twelve buildings had a bare ring in metres for an outline, which no tap could use; they have none now.
+- Checked at the Westerkerk, phone-sized, before and after: the same 38 models at the same levels, and the same buildings with the same outlines under a grid of taps.
+
 ## Ready-made house detail: a trial, off (2026-12-31)
 
 - `?finishedHouses=1` reads the windows and door detail of houses from files instead of building them. Reading one takes the worker 3 to 5 ms; building it, 0.2 to 1 s.

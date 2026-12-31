@@ -21,8 +21,9 @@ The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Lef
 
 - **Ready-made house detail per map square** (HISTORY "Ready-made house detail: a trial, off"): the whole city is built and published by `finished-houses.yml`, behind `?finishedHouses=1`. Left: David's iPhone ride with and without; then on or off for good.
   The gain in the cloud is moderate (doors some 75 m earlier, the worker 60 % less busy, windows no earlier), 6 to 12 MB more memory. Computers (z16 squares) have no files.
+  David's iPhone, 31 Dec, two rides a side: 53.1 and 49.0 frames a second with files, 48.7 and 46.1 without; pauses 2 and 8 against 9 and 6. A lean, no proof; off until it is ridden once more.
 - **The phone's frame under 16.7 ms**: the far map's 45 draws while riding, the bike's 14, the HUD's redraw. Time each on David's iPhone.
-- **A start that does not grow with the city**: `signature-placement.bundle.js` holds 8.8 MB for some 2,400 models. Split it by map square, take the notes out, load each JSON once.
+- **A start that does not grow with the city**: the building list is 0.58 MB (HISTORY "The building list without its outlines") and still grows about 0.25 KB a building. Next largest: credits 55 KB, ids 32 KB, versions 35 KB.
 - **Ordinary hand-made houses in the same squares**, then a stress scene at the density of a finished city.
 - Computers rebuild some near squares twice while the city streams in (7 of 31 jobs in one ride, 16 of 91 s of worker time): find out why.
 
