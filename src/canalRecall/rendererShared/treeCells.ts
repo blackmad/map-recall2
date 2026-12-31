@@ -20,6 +20,7 @@
 import { compileTreeSourceSliced, lift, type Bounds, type TreeEmit, type TreeInstanceSource, type TreeRecord } from './treeInstances.ts';
 import { CULL_MARGIN, CULL_SHRINK, meets, type CullStats } from './instanceCull.ts';
 import { SHADOW_ONLY_LAYER } from './shadowStandIns.js';
+import { uploadFirst } from './uploadPart.ts';
 import type { Band } from '../trees/treeReach.ts';
 
 /** Cell side, metres. */
@@ -714,9 +715,9 @@ export class BatchCull {
     } else for (let i = 0; i < n; i++) one(i);
     this.rest.set(planes, segs, CULL_MARGIN, now);
     this.keptCount = k; this.mesh.count = k; this.stats.kept = k; this.stats.uploads++;
-    upload(this.mesh.instanceMatrix, k * 16);
-    upload(this.mesh.instanceColor, k * 3);
-    if (fa) upload(fa, k);
+    uploadFirst(this.mesh.instanceMatrix, k * 16);
+    uploadFirst(this.mesh.instanceColor, k * 3);
+    if (fa) uploadFirst(fa, k);
     return true;
   }
   /** Whether the kept set holds every instance the view grown by `slack` meets. */
@@ -761,10 +762,10 @@ export class BatchCull {
     this.lodEye.x = eye.x; this.lodEye.y = eye.y; this.lodEye.z = eye.z; this.lodBands = lod.bands.flat(); this.lodShadowM = shadowM;
     this.keptCount = this.stats.kept = kept; this.stats.uploads++;
     for (const { mesh, k } of to) {
-      mesh.count = k; upload(mesh.instanceMatrix, k * 16); upload(mesh.instanceColor, k * 3);
-      if (mesh.geometry.attributes.treeFade) upload(mesh.geometry.attributes.treeFade, k);
+      mesh.count = k; uploadFirst(mesh.instanceMatrix, k * 16); uploadFirst(mesh.instanceColor, k * 3);
+      if (mesh.geometry.attributes.treeFade) uploadFirst(mesh.geometry.attributes.treeFade, k);
     }
-    if (cast) { this.shadow.count = casting; upload(this.shadow.instanceMatrix, casting * 16); }
+    if (cast) { this.shadow.count = casting; uploadFirst(this.shadow.instanceMatrix, casting * 16); }
   }
 }
 /** The level meshes after the first, each level's band (live: the reach grows from the air), and how far trees cast shadows. */
@@ -830,11 +831,6 @@ export function segSide(planes: any[], sg: BatchSeg, margin: number): -1 | 0 | 1
   return inside ? 1 : 0;
 }
 
-function upload(attribute: any, count: number): void {
-  attribute.clearUpdateRanges?.();
-  if (count > 0) attribute.addUpdateRange?.(0, count);
-  attribute.needsUpdate = true;
-}
 
 /**
  * `?treesTiles=0` (or `window.__canalRecallTreesTiles = false`) turns the street-level cells off: the rebuild path as

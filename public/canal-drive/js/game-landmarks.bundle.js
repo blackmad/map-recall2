@@ -6517,7 +6517,9 @@ ${register}` : detail,
       const ahead = pathAhead(player, routePath);
       const reach = ahead.reduce((sum, point, i) => i ? sum + Math.hypot(point.x - ahead[i - 1].x, point.y - ahead[i - 1].y) : 0, 0) + DRIVE_BY_RADIUS;
       const sightReach = Math.max(reach, BUILDING_SIGHT_M * 3 * PIXELS_PER_METER);
+      const { x: riderX, y: riderY } = this.player, far = Math.max(sightReach, LANDMARK_IMAGE_PREFETCH_RADIUS);
       for (const landmark of this.landmarks) {
+        if ((Math.abs(landmark.x - riderX) > far || Math.abs(landmark.y - riderY) > far) && (landmark.ownX === void 0 || Math.abs(landmark.ownX - riderX) > far || Math.abs(landmark.ownY - riderY) > far)) continue;
         const distance = Math.min(
           Math.hypot(landmark.x - this.player.x, landmark.y - this.player.y),
           landmark.ownX === void 0 ? Infinity : Math.hypot(landmark.ownX - this.player.x, landmark.ownY - this.player.y)

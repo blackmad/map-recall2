@@ -5,9 +5,26 @@ import { linearOf } from '../markets/stallKit';
 export type V = [number, number, number];
 export interface IconArrays { positions: Float32Array; colours: Float32Array; triangles: number; /** Only of a rounded model; without them every face is flat. */ normals?: Float32Array }
 
+/** Numbers that grow in place: a model of 20,000 triangles leaves no trail of small lists for the browser to clean up in a ride. */
+class Numbers {
+  a = new Float64Array(288); n = 0;
+  room(more: number): void {
+    if (this.n + more <= this.a.length) return;
+    const next = new Float64Array(Math.max(this.a.length * 2, this.n + more)); next.set(this.a.subarray(0, this.n)); this.a = next;
+  }
+  put(x: number, y: number, z: number): void { this.room(3); const { a, n } = this; a[n] = x; a[n + 1] = y; a[n + 2] = z; this.n = n + 3; }
+  all(from: ArrayLike<number>, count: number): void { this.room(count); const { a, n } = this; for (let i = 0; i < count; i++) a[n + i] = from[i]; this.n = n + count; }
+}
+const colours = new Map<string, readonly [number, number, number]>();
+function colourOf(hex: string): readonly [number, number, number] { let c = colours.get(hex); if (!c) colours.set(hex, c = linearOf(hex)); return c; }
+
 export class IconSoup {
-  private readonly p: number[] = []; private readonly c: number[] = [];
-  tri(a: V, b: V, d: V, hex: string): void { const col = linearOf(hex); for (const v of [a, b, d]) { this.p.push(...v); this.c.push(...col); } }
+  private readonly p = new Numbers(); private readonly c = new Numbers();
+  tri(a: V, b: V, d: V, hex: string): void {
+    const { p, c } = this, k = colourOf(hex);
+    p.put(a[0], a[1], a[2]); p.put(b[0], b[1], b[2]); p.put(d[0], d[1], d[2]);
+    for (let i = 0; i < 3; i++) c.put(k[0], k[1], k[2]);
+  }
   /** a, b, d, e counter-clockwise seen from outside. */
   quad(a: V, b: V, d: V, e: V, hex: string): void { this.tri(a, b, d, hex); this.tri(a, d, e, hex); }
   /** Thin cloth or board, seen from both sides. */
@@ -69,22 +86,22 @@ export class IconSoup {
   }
   /** Another soup set down at x, y, z and turned by `yaw`; `rise` lifts it by so much a metre to the east, over ground that slopes a little. */
   add(part: IconSoup, x: number, y: number, z = 0, yaw = 0, rise = 0): void {
-    const c = Math.cos(yaw), s = Math.sin(yaw), q = part.p;
-    for (let i = 0; i < q.length; i += 3) { const e = x + q[i] * c - q[i + 1] * s; this.p.push(e, y + q[i] * s + q[i + 1] * c, z + q[i + 2] + e * rise); }
-    for (const v of part.c) this.c.push(v);
+    const c = Math.cos(yaw), s = Math.sin(yaw), q = part.p.a, n = part.p.n; this.p.room(n);
+    for (let i = 0; i < n; i += 3) { const e = x + q[i] * c - q[i + 1] * s; this.p.put(e, y + q[i] * s + q[i + 1] * c, z + q[i + 2] + e * rise); }
+    this.c.all(part.c.a, part.c.n);
   }
   /** A finished model set down the same way. */
   arrays(part: IconArrays, x: number, y: number, z = 0, yaw = 0): void {
     const c = Math.cos(yaw), s = Math.sin(yaw), q = part.positions;
-    for (let i = 0; i < q.length; i += 3) this.p.push(x + q[i] * c - q[i + 1] * s, y + q[i] * s + q[i + 1] * c, z + q[i + 2]);
-    for (const v of part.colours) this.c.push(v);
+    for (let i = 0; i < q.length; i += 3) this.p.put(x + q[i] * c - q[i + 1] * s, y + q[i] * s + q[i + 1] * c, z + q[i + 2]);
+    this.c.all(part.colours, part.colours.length);
   }
   /** Another soup, `k` times as large, at the origin. */
-  addScaled(part: IconSoup, k: number): void { for (const v of part.p) this.p.push(v * k); for (const v of part.c) this.c.push(v); }
+  addScaled(part: IconSoup, k: number): void { const q = part.p.a, n = part.p.n; this.p.room(n); for (let i = 0; i < n; i += 3) this.p.put(q[i] * k, q[i + 1] * k, q[i + 2] * k); this.c.all(part.c.a, part.c.n); }
   /** `smooth` rounds the shading over edges that bend less than so many degrees. */
   done(smooth = 0): IconArrays {
-    const positions = Float32Array.from(this.p);
-    return { positions, colours: Float32Array.from(this.c), triangles: this.p.length / 9, ...(smooth ? { normals: roundedNormals(positions, smooth) } : {}) };
+    const positions = new Float32Array(this.p.a.subarray(0, this.p.n));
+    return { positions, colours: new Float32Array(this.c.a.subarray(0, this.c.n)), triangles: this.p.n / 9, ...(smooth ? { normals: roundedNormals(positions, smooth) } : {}) };
   }
 }
 
@@ -92,26 +109,34 @@ export class IconSoup {
 export function roundedNormals(p: Float32Array, degrees: number): Float32Array {
   const faces = p.length / 9, face = new Float64Array(faces * 3), length = new Float64Array(faces), limit = Math.cos(degrees * Math.PI / 180), out = new Float32Array(p.length);
   // Corners within a tenth of a millimetre are one. Numbers, not text, name them: the lizards alone have 60,000.
-  const columns = new Map<number, number>(), points = new Map<number, number>(), meet: number[][] = [], corner = new Int32Array(faces * 3), WIDE = 2 ** 26;
+  const columns = new Map<number, number>(), points = new Map<number, number>(), corner = new Int32Array(faces * 3), WIDE = 2 ** 26;
   const pointAt = (i: number): number => {
     const xy = Math.round(p[i] * 1e4) * WIDE + Math.round(p[i + 1] * 1e4);
     let column = columns.get(xy); if (column === undefined) columns.set(xy, column = columns.size);
     const xyz = column * WIDE + Math.round(p[i + 2] * 1e4) + WIDE / 2;
-    let point = points.get(xyz); if (point === undefined) { points.set(xyz, point = points.size); meet.push([]); }
+    let point = points.get(xyz); if (point === undefined) points.set(xyz, point = points.size);
     return point;
   };
   for (let f = 0; f < faces; f++) {
     const o = f * 9, ux = p[o + 3] - p[o], uy = p[o + 4] - p[o + 1], uz = p[o + 5] - p[o + 2], vx = p[o + 6] - p[o], vy = p[o + 7] - p[o + 1], vz = p[o + 8] - p[o + 2];
-    const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx]; face.set(n, f * 3); length[f] = Math.hypot(...n);
-    for (let k = 0; k < 3; k++) meet[corner[f * 3 + k] = pointAt(o + k * 3)].push(f);
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; face[f * 3] = nx; face[f * 3 + 1] = ny; face[f * 3 + 2] = nz; length[f] = Math.hypot(nx, ny, nz);
+    for (let k = 0; k < 3; k++) corner[f * 3 + k] = pointAt(o + k * 3);
   }
+  // The faces at a point, in order, one point after another in one list.
+  const from = new Int32Array(points.size + 1), meet = new Int32Array(corner.length);
+  for (let i = 0; i < corner.length; i++) from[corner[i] + 1]++;
+  for (let i = 0; i < points.size; i++) from[i + 1] += from[i];
+  const next = from.slice();
+  for (let i = 0; i < corner.length; i++) meet[next[corner[i]]++] = (i / 3) | 0;
   for (let f = 0; f < faces; f++) for (let k = 0; k < 3; k++) {
     let x = 0, y = 0, z = 0;
-    for (const g of meet[corner[f * 3 + k]]) {
-      const d = face[f * 3] * face[g * 3] + face[f * 3 + 1] * face[g * 3 + 1] + face[f * 3 + 2] * face[g * 3 + 2];
+    const point = corner[f * 3 + k];
+    for (let i = from[point]; i < from[point + 1]; i++) {
+      const g = meet[i], d = face[f * 3] * face[g * 3] + face[f * 3 + 1] * face[g * 3 + 1] + face[f * 3 + 2] * face[g * 3 + 2];
       if (g === f || d > limit * length[f] * length[g]) { x += face[g * 3]; y += face[g * 3 + 1]; z += face[g * 3 + 2]; }
     }
-    const l = Math.hypot(x, y, z); out.set(l > 0 ? [x / l, y / l, z / l] : [0, 0, 1], f * 9 + k * 3);
+    const l = Math.hypot(x, y, z), o = f * 9 + k * 3;
+    if (l > 0) { out[o] = x / l; out[o + 1] = y / l; out[o + 2] = z / l; } else out[o + 2] = 1;
   }
   return out;
 }

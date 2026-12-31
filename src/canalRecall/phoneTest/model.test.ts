@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { restText, whyText } from './why.ts';
+import { pausesText, restText, whyText } from './why.ts';
 import { classifyHitches } from '../engine/hitchClassify.ts';
 import { housesText, nearestBare, atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
@@ -172,6 +172,15 @@ test('slow frames without a cause: what the middle one was made of, how many fol
   assert.match(whyText({ byClass, causes: [{ cause: 'unknown', n: 4, totalMs: 200, maxMs: 50 }], byKindAll: {} }, rafs, 'rest 4x'), /unknown 200 \| rest 4x$/);
 });
 
+test('every pause is told in the order of the ride, with when the browser cleaned up memory, before anything that may be cut off', () => {
+  const at = (endT: number, ms: number, cls: string, cause: string, idle = 0) => ({ atS: endT / 1000, endT, ms, class: cls, cause, parts: { arrival: {}, submit: 5, frame: 10, unnamed: null, idle } }) as unknown as Parameters<typeof pausesText>[0][number];
+  const hitches = [at(12000, 243, 'frame', 'frame beforeRender · engine-overview'), at(3400, 457, 'compile', 'compile 1 program'), at(5000, 60, 'frame', 'frame world sync'), at(20000, 421, 'gpu present', 'gpu present stamp gap 421 ms', 400)];
+  const text = pausesText(hitches, [12100, 5010]);
+  assert.equal(text, 'pauses 3: 3.4s 457 compile 1 program; 12.0s 243+m frame engine-overview; 20.0s 421 waited');
+  assert.equal(pausesText([hitches[2]]), 'pauses 0');
+  assert.match(whyText({ byClass: [], causes: [], byKindAll: {} }, [], '', text), /^pauses 3: /);
+});
+
 test('the houses test rides both ways twice, plain first and last, and says how near a bare house was', () => {
   assert.deepEqual(planRides('houses', ''), ['houses-built', 'houses-ready', 'houses-ready', 'houses-built']);
   assert.deepEqual(['houses-built', 'houses-ready'].map(id => new URLSearchParams(rideQuery(id)).get('finishedHouses')), ['0', '1']);
@@ -184,7 +193,7 @@ test('the houses test rides both ways twice, plain first and last, and says how 
   assert.ok(east > 180 && east < 380, String(east));
   assert.equal(bare(...groups.keys()), null, 'a square without houses is not waited for');
   const stats = { used: 34, otherSign: 1, noFile: 5, failed: 0 };
-  assert.equal(housesText([null, 40, 90, 150], { stats, off: null }, true), 'houses without windows or doors: within 50 m in 1, 100 m in 2, 200 m in 3 of 4 looks; 34 from files, 6 built');
+  assert.equal(housesText([null, 40, 90, 150], { stats, off: null }, true), 'bare houses within 50 m 1, 100 m 2, 200 m 3 of 4 looks; 34 from files, 6 built');
   assert.match(housesText([null], { stats, off: 'made by other building code' }, true), /no files: made by other building code$/);
   assert.ok(!housesText([null], { stats, off: 'index not read' }).includes('files'));
 });
