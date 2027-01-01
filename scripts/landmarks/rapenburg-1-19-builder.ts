@@ -130,5 +130,5 @@ export function buildRapenburg119(_w: number, _d: number, b: BuildingTools) {
   raiseRow(b, raw, q, rings, {
     0: {depth: 23, eaves: 17.2, ridge: 17.3, run: 2}, 4: {depth: 12, eaves: 10.2, ridge: 10.4, run: 1}, 1: {depth: 12, eaves: 10.1, ridge: 13.0, rear: 8, ...seat(2, 10.0)}, 5: {depth: 11.8, eaves: 10.1, ridge: 13.0, rear: 8, ...seat(3, 10.0)}, 2: {depth: 11.8, eaves: 10.3, ridge: 12.8, ...seat(4, 10.2)},
     3: {depth: 8.9, eaves: 11.2, ridge: 11.25, run: 2}, 6: {depth: 9.9, eaves: 13.7, ridge: 13.75, run: 2}, 7: {street: {a: S2.A, n: S2.N}, depth: 9, eaves: 11.5, ridge: 11.55, run: 2},
-  }, {walls: [C.h1, C.h5, C.h13, C.h15, C.h1, C.h5, C.h15, C.h15], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.cream, null, null, C.leaf]}, [f1, f3, f5, f7, f13, f15, f19, f19s, f19r], [L0, S1, S2]);
+  }, {walls: [C.h1, C.h5, C.h13, C.h15, C.h1, C.h5, C.h15, C.h15], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.cream, null, null, C.leaf], plainLeaves: true}, [f1, f3, f5, f7, f13, f15, f19, f19s, f19r], [L0, S1, S2]);
 }

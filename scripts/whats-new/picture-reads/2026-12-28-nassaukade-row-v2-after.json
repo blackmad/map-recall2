@@ -1,0 +1,32 @@
+{
+  "pic": "2026-12-28-nassaukade-row-v2-after",
+  "sha": "fdf656a77f36ab74",
+  "at": "52.375876,4.876178,285",
+  "photo": "2025, 20 m away",
+  "faults": [
+    {
+      "kind": "detail",
+      "where": "house-white-pilasters (26-42 % from the left)",
+      "what": "arched door is nearly level with the wall, little porch depth",
+      "answer": "not a fault: the door stands 45 cm back; seen from straight ahead"
+    },
+    {
+      "kind": "detail",
+      "where": "brown-white-balconies (57-74 % from the left)",
+      "what": "black band above the ground floor jumps in height at the joint with the next front",
+      "answer": "fixed: one band over both fronts"
+    },
+    {
+      "kind": "detail",
+      "where": "brown-white-balconies (57-74 % from the left)",
+      "what": "double door level with the wall, no porch; photo has a recessed door up steps",
+      "answer": "fixed: a real porch now; picture taken again"
+    },
+    {
+      "kind": "detail",
+      "where": "brown-black-balconies (74-93 % from the left)",
+      "what": "red double doors level with the wall where the photo has an open tiled porch",
+      "answer": "fixed: a real porch now; picture taken again"
+    }
+  ]
+}

@@ -86,7 +86,8 @@ function modern(b: BuildingTools) {
   F.wall(rect(10.1, F.len, 0, foot), [doorHole(entry), {t: 12.72, w: 0.4, y0: 0.6, y1: 2.3}, {t: 14.0, w: 1.45, y0: 0.05, y1: y(3.7)}], C.mod, 0, 0.24); stairDoor(F, entry); F.patch(12.52, 12.92, 0.6, 2.3, -0.1, C.white);
   F.patch(13.27, 14.73, 0.05, y(3.7), -0.18, C.ink); for (let k = 0; k < 6; k++) F.box(13.3, 14.7, 2.0 + k * 0.2, 2.07 + k * 0.2, -0.18, -0.1, C.band); F.box(13.3, 13.36, 0.1, 1.9, -0.18, -0.1, C.band); F.box(13.97, 14.03, 0.1, 1.9, -0.18, -0.1, C.band); F.box(11.35, 12.95, y(2.78), y(3.75), 0, 0.09, C.white);
   const L = S.len, back: Door = {t: 1.2, w: 0.95, y: 2.2, top: 2.75, c: C.ink, frame: C.band}, into: Door = {t: 7.55, w: 2.1, y: 2.1, top: 2.62, c: C.band, frame: C.band, glass: true};
-  pui(S, {t0: 0, t1: L, top: foot, c: C.mod, doors: [back, into], lights: glass(0.7, 3.05, [[2.45, 5.85], [9.0, 10.9], [11.5, 12.1], [12.55, 14.1], [14.45, 15.05], [15.7, 16.95], [17.5, 18.1], [18.5, 20.95]]), trim: false, board: false, plinth: false});
+  // Xenos's Bilderdijkstraat glass is open bays the live shop furnishes (ride note ee5ffaf3, "why blurry?": a flat picture stood on the whole wall)
+  pui(S, {t0: 0, t1: L, top: foot, c: C.mod, doors: [back, into], bays: [[2.45, 5.85, y(3.05)], [9.0, 20.95, y(3.05)]], trim: false, board: false, plinth: false});
   K.wall(rect(0, m, 0, foot), glass(0.55, 3.05, [[0.36, 2.78]]), C.mod, 0, 0.22); glass(0.55, 3.05, [[0.36, 2.78]]).forEach(h => sash(K, h, {split: 0}));
   sweep(b, [NW, W1, W2, P(10.1)], [[0, y(3.12)], [0.09, y(3.12)], [0.09, y(3.76)], [0, y(3.76)]], C.band);
 }

@@ -105,5 +105,5 @@ export function buildBrouwersgracht8898(_w: number, _d: number, b: BuildingTools
   raiseRow(b, raw, q, rings, {
     0: {depth: 10.2, eaves: 10.3, ridge: 12.9, rear: 8.5, ...seat(0, 10.2)}, 1: {depth: 10.4, eaves: 13.9, ridge: 14.6, run: 3, rear: 9}, 2: {depth: 10.4, eaves: 14.2, ridge: 14.7, run: 3, rear: 9}, 3: {depth: 13.2, eaves: 11.3, ridge: 14.3, rear: 9.6, ...seat(3, 11.2)},
     4: {street: {a: L90.A, n: L90.N}, depth: 11, eaves: 9.8, ridge: 12.4, rear: 8, across: true, acrossOnFront: true, steps: [gableSeat(rings[4][0], rings[4][1], 9.72)]}, 5: {street: {a: L88.A, n: L88.N}, depth: 10.6, eaves: 10.6, ridge: 13.3, across: true, acrossOnFront: true, steps: [gableSeat(rings[5][0], rings[5][1], 10.5)]},
-  }, {walls: [C.brown, C.brown, C.black, C.brown, C.h90, C.h88], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf]}, [f98, f96, f94, f92, f90, f88, f88s], [L0, L90, L88, S88]);
+  }, {walls: [C.brown, C.brown, C.black, C.brown, C.h90, C.h88], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf], plainLeaves: true}, [f98, f96, f94, f92, f90, f88, f88s], [L0, L90, L88, S88]);
 }

@@ -38,6 +38,36 @@ storey is left out of the comparison, because shops change; a gable or dormer ma
   not from the single files. `check:type-packs` in the gate says when it was forgotten.
 - `designs.test.ts`: every house placed once, no front that can be looked through.
 
+- `frontFaults.test.ts` (in `test:building-types`, so in the gate) measures every front as a rider sees it, and the joints between the
+  placed houses. It fails on the faults of the next list.
+
+### What a rider stopped at (David, 1 January 2027), and what to do
+
+Measured (`frontFaults.ts`, `gutters.ts`), on every design:
+
+- A stripe or course that runs on across a door, porch or window. Draw the porch before `h.stripes` and `h.course`, which stop at every
+  opening drawn before them; in a line house use `coursesPast`.
+- A front door painted on the wall, or less than 10 cm deep. Use `porch` (its `archPorch` is a real hole), `doors`, or `inset` for coach
+  doors, garages and round-headed shop doors. Nothing that is a hole in the photo may be a dark face on the wall.
+- An open landing, loggia or porch with a pale back. In the photo such a hole is the darkest part of the front, whatever its walls are
+  painted: give the back a dark colour.
+- A dark board by itself over a shop front. Look at the newest photo what it is: a sign gets its name (`sign`), an iron beam its bolts and
+  edge, and a sign that has gone since goes here too.
+- A gutter that steps a few centimetres between joined houses. `place.ts` gives joined houses of one height one level. Houses of one row
+  get one roof edge `e` in their designs: read the whole row off one photo.
+
+To look at yourself, because no number says it:
+
+- A ground storey that is all black, or boarded up: look at the older years too. No. 161511 was drawn with the builders' hoarding of 2024 as
+  its front; the photos of 2016 to 2023 show a cream shop window. `altc.mts` prints every year side by side.
+- Two bricks in one front: hold the game's frame beside a photo in shade and one in sun. The game makes red redder; the step between the
+  two should be as soft as in the photo.
+- White corner blocks, piers and bands that stop in the middle of a front: check on the photo where they end, also on the house next door.
+  Stepped corner stones are `quoins`; a smooth or banded strip up the edge is `strips`. Eight houses on the Nassaukade had the first where
+  the photo shows the second. A test counts the uses of `quoins` in the designs, so a new one is a decision, made with the photo open.
+- Before a picture is published, look at it at full size, door by door, and along the roof edge from joint to joint. `picture:read` asks
+  its reader the same four questions since that day.
+
 Shops: a building type has no live shop, so a house with an open shop stays out of `rows.ts` until it can have one.
 
 ## Houses as one line
