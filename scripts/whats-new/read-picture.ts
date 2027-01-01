@@ -1,8 +1,9 @@
 /**
  * Read a What's New picture against the street photo before it is published.
  *
- *   npm run picture:read -- --pic after.jpg --at lat,lng,heading [--pic … --at …] [--boat]
+ *   npm run picture:read -- --pic after.jpg --at lat,lng,heading [--pic … --at …] [--boat] [--photo own.jpg …]
  *       writes the picture, three enlarged parts, the street photo and the reader's instructions to .cache/picture-read/
+ *       (--photo, one per --pic: a street photo you cut yourself, for when the city's search is down or the house stood in scaffolding)
  *   npm run picture:read -- --judge .cache/picture-read/forms.json
  *       turns the reader's forms into faults, and keeps them in scripts/whats-new/picture-reads/
  *
@@ -82,10 +83,11 @@ export const keptRead = (pic: string): Read | null => { const f = join(READS, `$
 const all = (args: string[], name: string): string[] => args.flatMap((a, i) => (a === `--${name}` && args[i + 1] ? [args[i + 1]] : []));
 const nameOf = (file: string): string => basename(file).replace(/\.(jpe?g|png|webp)$/i, '');
 
-async function prepare(pics: string[], ats: string[], boat: boolean): Promise<void> {
+async function prepare(pics: string[], ats: string[], boat: boolean, own: string[] = []): Promise<void> {
   if (pics.length !== ats.length) throw new Error('give each --pic its own --at lat,lng,heading (the pose from npm run frame)');
+  if (own.length && own.length !== pics.length) throw new Error('give --photo for every --pic, or for none');
   if (new Set(pics.map(nameOf)).size !== pics.length) throw new Error('two pictures have the same file name');
-  const poses = ats.map(parsePose), gone = pics.filter(p => !existsSync(p));
+  const poses = ats.map(parsePose), gone = [...pics, ...own].filter(p => !existsSync(p));
   if (gone.length) throw new Error(`no such picture: ${gone.join(', ')}`);
   rmSync(WORK, { recursive: true, force: true });
   mkdirSync(WORK, { recursive: true });
@@ -93,7 +95,7 @@ async function prepare(pics: string[], ats: string[], boat: boolean): Promise<vo
   for (const [i, file] of pics.entries()) {
     const bytes = readFileSync(file), pic = nameOf(file), { width, height } = await sharp(bytes).metadata();
     let photo = 'none within 30 m';
-    try {
+    if (own[i]) { photo = 'cut by hand'; await sharp(own[i]).jpeg({ quality: 92 }).toFile(join(WORK, `${pic}-photo.jpg`)); } else try {
       const got = await streetPhoto(poses[i], 65, width! / height!, boat);
       if (got) { photo = `${got.year}, ${got.distM.toFixed(0)} m away`; writeFileSync(join(WORK, `${pic}-photo.jpg`), got.image); }
     } catch (e) { photo = `failed: ${(e as Error).message.slice(0, 100)}`; }
@@ -129,7 +131,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2), forms = all(args, 'judge'), pics = all(args, 'pic');
   try {
     if (forms.length) judge(forms);
-    else if (pics.length) { restartBehindProxy(); await prepare(pics, all(args, 'at'), args.includes('--boat')); }
-    else { console.log('npm run picture:read -- --pic after.jpg --at lat,lng,heading [--pic … --at …] [--boat]\nnpm run picture:read -- --judge forms.json'); process.exitCode = 2; }
+    else if (pics.length) { restartBehindProxy(); await prepare(pics, all(args, 'at'), args.includes('--boat'), all(args, 'photo')); }
+    else { console.log('npm run picture:read -- --pic after.jpg --at lat,lng,heading [--pic … --at …] [--boat] [--photo own.jpg …]\nnpm run picture:read -- --judge forms.json'); process.exitCode = 2; }
   } catch (e) { console.error((e as Error).message); process.exitCode = 1; }
 }

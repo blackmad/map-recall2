@@ -29,6 +29,8 @@ export interface Design {
   draw: (h: House) => void;
   /** the pavement storey, by name; a house picks one */
   grounds: Record<string, (h: House) => void>;
+  /** a house on a corner, by its outline: [x, z] from the front's left end, to its right end, and round the back (z below 0). `draw` holds the
+   *  other street walls by edge number (the front is 0), each drawn from its own left end at 0 with the heights of the front; an edge without one is plain */ outline?: {ring: Pt[]; draw: Record<number, (h: House) => void>};
 }
 /** One house that takes a design. */
 export interface Twin {/** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** another wall colour on this house */ tint?: string}
@@ -208,10 +210,22 @@ export function unitOf(d: Design, ground: string, mirror = false, tint?: string)
   const tools = {add} as unknown as BuildingTools, h = new House(tools, l, r, d.e), draw = d.grounds[ground];
   if (!draw) throw new Error(`${d.id}: no ground storey ${ground}`);
   d.draw(h); draw(h); h.wall();
+  if (d.outline) { // the same pen, turned to each street wall
+    const {ring} = d.outline;
+    for (const [n, draw] of Object.entries(d.outline.draw)) {
+      const [a, b] = [ring[+n], ring[(+n + 1) % ring.length]], len = Math.hypot(b[0] - a[0], b[1] - a[1]), [u, w] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+      const turn = new T.Matrix4().set(u, 0, -w, a[0], 0, 1, 0, 0, w, 0, u, a[1], 0, 0, 0, 1);
+      const wall = new House({add: (g: T.BufferGeometry, c: Col) => add(g.clone().applyMatrix4(turn), c)} as unknown as BuildingTools, 0, len, d.e); draw(wall); wall.wall();
+    }
+  }
   // the sides, the back and the flat roof behind the slope
   const [up, lean] = d.roof ?? [0.5, 1.8], top = d.e + up, foot = base - 1.3;
-  mansard(h.p, h.k, {eaves: d.e, roof: top, lean}, [[l, r]]);
   const q = (a: V3, b: V3, c: V3, e: V3, m: Col) => h.p.quad(a, b, c, e, m);
+  if (d.outline) { // plain walls on the other edges, and a roof that rises behind every gutter
+    const {ring, draw} = d.outline, N = ring.length, mid = ring.reduce((m, p): Pt => [m[0] + p[0] / N, m[1] + p[1] / N], [0, 0] as Pt), up = ring.map((p): Pt => { const k = Math.min(0.3, lean / Math.hypot(p[0] - mid[0], p[1] - mid[1])); return [p[0] + (mid[0] - p[0]) * k, p[1] + (mid[1] - p[1]) * k]; });
+    ring.forEach((a, i) => { const j = (i + 1) % N, b = ring[j]; if (i && !draw[i]) q([a[0], foot, a[1]], [b[0], foot, b[1]], [b[0], d.e, b[1]], [a[0], d.e, a[1]], WALL); q([a[0], d.e, a[1]], [b[0], d.e, b[1]], [up[j][0], top, up[j][1]], [up[i][0], top, up[i][1]], h.k.roof); h.p.tris([[up[i][0], top, up[i][1]], [up[j][0], top, up[j][1]], [mid[0], top, mid[1]]], FLAT); });
+  } else {
+  mansard(h.p, h.k, {eaves: d.e, roof: top, lean}, [[l, r]]);
   q([r, foot, -D], [l, foot, -D], [l, top, -D], [r, top, -D], WALL);
   for (const x of [l, r]) {
     const w = h.shared.find(v => v.x === x), fan = (o: V3[]) => { for (let i = 1; i + 1 < o.length; i++) h.p.tris(x === l ? [o[0], o[i], o[i + 1]] : [o[0], o[i + 1], o[i]], WALL); };
@@ -219,6 +233,7 @@ export function unitOf(d: Design, ground: string, mirror = false, tint?: string)
     if (w) { fan([[x, foot, -D], [x, foot, 0], [x, w.y0, 0], [x, w.y0, -D]]); fan([[x, w.y0, -D], [x, w.y0, -w.depth], [x, w.y1, -w.depth], [x, w.y1, -D]]); }
   }
   q([l, top, -lean], [r, top, -lean], [r, top, -D], [l, top, -D], FLAT);
+  }
   const flip = ([a, z, y0, y1]: Box): Box => { const [q, n] = [s * (a - (l + r) / 2), s * (z - (l + r) / 2)]; return [Math.min(q, n), Math.max(q, n), y0 - base, y1 - base]; }, round = (h: Pt[]): Box => { const t = h.map(v => v[0]), y = h.map(v => v[1]); return [Math.min(...t), Math.max(...t), Math.min(...y), Math.max(...y)]; };
   return {mesh, openings: h.holes.map(q => flip(round(q))), entrances: h.entrances.map(flip), nominal: {L0: d.W, W0: D, E0: +(d.e - base).toFixed(2)}, ...(h.shared.length ? {half: ((h.shared[0].x === r) !== mirror ? 1 : -1) as 1 | -1} : {})};
 }
