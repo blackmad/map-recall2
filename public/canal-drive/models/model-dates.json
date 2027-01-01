@@ -6856,9 +6856,14 @@
       "version": "ce8c3678f1a53291",
       "dateSource": "asset-update"
     },
+    "figure-decoupee.lod1": {
+      "updatedAt": "2027-01-01T15:41:16.651Z",
+      "version": "513792213523fc2b",
+      "dateSource": "asset-update"
+    },
     "figure-decoupee.lod2": {
-      "updatedAt": "2027-01-01T10:58:55.606Z",
-      "version": "90070b6337a153ca",
+      "updatedAt": "2027-01-01T15:41:16.651Z",
+      "version": "2a92c795cf97e9c6",
       "dateSource": "asset-update"
     },
     "fire-station-anton": {
@@ -7707,8 +7712,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-115-121": {
-      "updatedAt": "2027-01-01T11:46:04.185Z",
-      "version": "d956d0caaba72919",
+      "updatedAt": "2027-01-01T15:49:16.679Z",
+      "version": "53148d64591a3bf8",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-115-121.lod1": {
@@ -7972,8 +7977,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-22-30": {
-      "updatedAt": "2027-01-01T11:45:06.029Z",
-      "version": "d108a7cd76834adf",
+      "updatedAt": "2027-01-01T15:51:16.623Z",
+      "version": "38ace8f31bbde72c",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-22-30.lod1": {
@@ -12802,13 +12807,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84.lod1": {
-      "updatedAt": "2026-12-26T23:56:34.533Z",
-      "version": "7f2d297541169af5",
+      "updatedAt": "2027-01-01T15:41:16.723Z",
+      "version": "838f65894fb7a08a",
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84.lod2": {
-      "updatedAt": "2026-12-26T23:56:34.533Z",
-      "version": "567ec66ca49bef1e",
+      "updatedAt": "2027-01-01T15:41:16.727Z",
+      "version": "6ddd5cb25e27aae6",
       "dateSource": "asset-update"
     },
     "kinkerstraat-65-87": {
@@ -17837,8 +17842,8 @@
       "dateSource": "asset-update"
     },
     "nieuwezijds-voorburgwal-159-177.lod2": {
-      "updatedAt": "2026-12-26T04:36:42.717Z",
-      "version": "47dbfb4f95b2f012",
+      "updatedAt": "2027-01-01T15:41:16.775Z",
+      "version": "aab466dfcbc1b574",
       "dateSource": "asset-update"
     },
     "nieuwmarkt-14": {
@@ -26522,13 +26527,13 @@
       "dateSource": "asset-update"
     },
     "vijzelstraat-103.lod1": {
-      "updatedAt": "2026-12-27T08:46:24.350Z",
-      "version": "c0947a669d94ae18",
+      "updatedAt": "2027-01-01T15:41:16.939Z",
+      "version": "369a1269f01a7cbd",
       "dateSource": "asset-update"
     },
     "vijzelstraat-103.lod2": {
-      "updatedAt": "2026-12-27T08:46:25.090Z",
-      "version": "e029f4963fb10a3a",
+      "updatedAt": "2027-01-01T15:41:16.939Z",
+      "version": "64c2cc2e918a4ae4",
       "dateSource": "asset-update"
     },
     "vijzelstraat-49": {

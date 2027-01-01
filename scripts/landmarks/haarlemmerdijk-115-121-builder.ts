@@ -34,7 +34,7 @@ for (const k of [2, 3]) rings[k] = q.settle(rings[k].map(p => { const d = (p[0] 
     longBand(t, F, 0, F.len, 2.56, 2.94, 0.07, C.cream); longBand(t, F, 0, F.len, 2.94, 3.06, 0.2, C.cream); longBand(t, F, 0, F.len, 3.06, 3.16, 0.3, C.hard);
     slab(t, F.f, 2.72, 0.03, 2.7, 0.44, 0.07, C.iron, 0); slab(t, F.f, 2.7, 0.47, 2.66, 0.07, 0.14, C.white, 0); for (const s of [1.36, 4.04]) slab(t, F.f, s, 0.54, 0.1, 2.0, 0.08, C.white, 0); slab(t, F.f, 2.7, 2.12, 2.6, 0.07, 0.07, C.white, 0); slab(t, F.f, 4.39, 0.03, 0.5, 2.5, 0.05, C.b115, 0);
     for (const s of b115) for (const y of y115) { surround(t, F, s, 0.94, y, C.white); slab(t, F.f, s, y[0] + (y[1] - y[0]) * 0.3, 0.94, 0.09, 0.07, C.white, -0.06); fan(t, F, s, y[1] + 0.12, 1.1, C.b115, 0.22); }
-    bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: a115, neckHalf: 1.03, shoulderY: 10.3, clawTopY: 11.85, corniceY: 12.2, corniceH: 0.26, corniceHalf: 1.2, apexY: 13.1, thick: 0.35, crown: 'segment'}, {brick: C.b115, stone: C.hard, frame: C.frame, footY: 9.2, feet: {kind: 'scroll', r: 0.22}, band: 0.12, lights: [{s: a115, w: 0.72, y: [9.92, 10.8], frame: C.white, depth: 0.01, ring: {w: 0.08, c: C.white}, sill: C.white}]});
+    bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: a115, neckHalf: 1.03, shoulderY: 10.3, clawTopY: 11.85, corniceY: 12.2, corniceH: 0.26, corniceHalf: 1.2, apexY: 13.1, thick: 0.35, crown: 'segment'}, {brick: C.b115, stone: C.hard, frame: C.frame, footY: 9.2, feet: {kind: 'scroll', r: 0.22}, band: 0.12, lights: [{s: a115, w: 0.72, y: [9.92, 10.8], frame: C.white, depth: 0.12, ring: {w: 0.08, c: C.white}, sill: C.white}]});
     crest(t, F.f, a115, 13.02, 0.8, 'palmette', C.hard, 0.02); drawHoistBeam(t, F, a115, 12.3, {c: C.hard, reach: 1.2, out: 0.06});
   });
 
@@ -56,7 +56,7 @@ for (const k of [2, 3]) rings[k] = q.settle(rings[k].map(p => { const d = (p[0] 
       const m = (o.bay[0] + o.bay[1]) / 2, w = o.bay[1] - o.bay[0]; slab(t, F.f, m, 0.03, w + 0.12, 0.36, 0.06, C.hard, 0); slab(t, F.f, m, 0.39, w + 0.16, 0.08, 0.13, C.white, 0); for (const s of o.bay) slab(t, F.f, s, 0.47, 0.1, 1.9, 0.09, C.white, 0);
       // the glass of the shop's own door
       for (const s of o.win) { surround(t, F, s, 1.14, o.y, C.white); fan(t, F, s, o.y[1] + 0.13, 1.3, C.b119, 0.24); } pins(t, F, [[0.26, 5.2], [0.3, 4.3], [F.len - 0.28, 5.2], [F.len - 0.28, 4.3]]); fan(t, F, o.axis, o.loft[1] + 0.12, 0.95, C.b119, 0.2, 0.05);
-      bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: o.axis, neckHalf: o.neck, shoulderY: o.foot, clawTopY: 7.75, corniceY: o.cornice, corniceH: 0.24, corniceHalf: o.ears, apexY: 8.88, thick: 0.35, crown: 'segment'}, {brick: C.b119, stone: C.white, frame: C.frame, footY: 5.5, feet: {kind: 'carved', w: 0.86, h: 0.78}, band: 0.13, lights: [{s: o.axis, w: 0.7, y: o.loft, cols: 2, rows: 2, frame: C.white, depth: 0.01, ring: {w: 0.09, c: C.white}, sill: C.white}]});
+      bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: o.axis, neckHalf: o.neck, shoulderY: o.foot, clawTopY: 7.75, corniceY: o.cornice, corniceH: 0.24, corniceHalf: o.ears, apexY: 8.88, thick: 0.35, crown: 'segment'}, {brick: C.b119, stone: C.white, frame: C.frame, footY: 5.5, feet: {kind: 'carved', w: 0.86, h: 0.78}, band: 0.13, lights: [{s: o.axis, w: 0.7, y: o.loft, cols: 2, rows: 2, frame: C.white, depth: 0.12, ring: {w: 0.09, c: C.white}, sill: C.white}]});
       crest(t, F.f, o.axis, 8.8, 0.72, 'palmette', C.white, 0.02); drawHoistBeam(t, F, o.axis + 0.08, 8.3, {c: C.hard, reach: 1.1, out: 0.06});
     });
   };

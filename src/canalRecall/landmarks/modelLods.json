@@ -13677,15 +13677,15 @@
   }
  },
  "haarlemmerdijk-22-30": {
-  "sourceHash": "efc8e32294f4cf14",
+  "sourceHash": "38ace8f31bbde72c",
   "buildVersion": 2,
-  "bytes": 52700,
-  "triangles": 2068,
+  "bytes": 49880,
+  "triangles": 1878,
   "lod2": {
-   "sourceHash": "efc8e32294f4cf14",
+   "sourceHash": "38ace8f31bbde72c",
    "buildVersion": 6,
-   "bytes": 15820,
-   "triangles": 419,
+   "bytes": 16080,
+   "triangles": 420,
    "cap": 420
   }
  },
@@ -14178,14 +14178,14 @@
   }
  },
  "haarlemmerdijk-115-121": {
-  "sourceHash": "c76bc33c24b75e86",
+  "sourceHash": "53148d64591a3bf8",
   "buildVersion": 2,
-  "bytes": 56192,
-  "triangles": 2313,
+  "bytes": 54524,
+  "triangles": 2209,
   "lod2": {
-   "sourceHash": "c76bc33c24b75e86",
+   "sourceHash": "53148d64591a3bf8",
    "buildVersion": 6,
-   "bytes": 14400,
+   "bytes": 14588,
    "triangles": 419,
    "cap": 420
   }
